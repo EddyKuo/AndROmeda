@@ -342,13 +342,18 @@ public static class EnterSequence
         SendCoupleStats(p, st);
         p.Send(new ZcAttackRange { CurrentAttRange = (short)st.Rhw.Range });
         Par(p, Sp.Aspd, st.Amotion);
-        // RENEWAL: trait stats (clif.cpp:4175-4196). Trait points need a 4th job, which is not
-        // ported yet, so pc_need_trait_point is 0 like rathena sends for other jobs.
+        // RENEWAL: trait stats (clif.cpp:4175-4196), and what the next point of each costs. With 0 the client takes a trait
+        // for full: until 2026-12-26 nobody of a 4th job could spend trait points after a new login.
         var c2 = p.Character;
         SendTraitStats(p);
         int[] derived = [st.Patk, st.Smatk, st.Res, st.Mres, st.Hplus, st.Crate, c2.TraitPoint, c2.Ap, c2.MaxAp];
         for (var i = 0; i < derived.Length; i++) Par(p, (ushort)(225 + i), derived[i]);
-        for (ushort id = 247; id <= 252; id++) p.Send(new ZcStatusChange { StatusId = id, Value = 0 });
+        for (var sp = ScriptStats.Pow; sp <= ScriptStats.Crt; sp++)
+            p.Send(new ZcStatusChange
+            {
+                StatusId = (ushort)(ScriptStats.UPow + sp - ScriptStats.Pow),
+                Value = (byte)(data is null ? 0 : ScriptStats.NeedTraitPoints(p, data, sp, 1)),
+            });
     }
 
     /// <summary>

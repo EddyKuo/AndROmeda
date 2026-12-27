@@ -22,6 +22,7 @@
 //   is stopped at once so no further step happens on the old map. It vanishes with CLR_TELEPORT
 //   instead of CLR_OUTSIGHT, and count_rewarp / pc_job_can_entermap are not checked.
 // - Hiding (pc_ishiding, SC_CAMOUFLAGE) does not exist yet, so only death blocks a warp.
+using RoServer.Core.Status;
 using RoServer.Core.Units;
 using RoServer.Core.Primitives;
 
@@ -218,6 +219,8 @@ public sealed partial class MapInstance
         return false;
     }
 
+    private const int ScCamouflage = 348;
+
     /// <summary>npc_touch_areanpc: 0 not touched, 1 touched, 2 warped.</summary>
     private int TouchNpc(Player p, int x, int y, Npc nd)
     {
@@ -227,7 +230,8 @@ public sealed partial class MapInstance
         switch (nd.Subtype)
         {
             case NpcSubtype.Warp:
-                if (p.IsDead) break; // hidden or dead chars cannot use warps
+                if (p.IsDead || (!nd.Spawn.TriggerOnHidden && (StatusChange.IsHiding(p) || p.Sc.Has(ScCamouflage))))
+                    break; // hidden or dead chars cannot use warps
                 if (World is null || nd.Spawn.WarpMap is null) break;
                 StopWalking(p);
                 _ = World.WarpAsync(p, nd.Spawn.WarpMap, nd.Spawn.WarpX, nd.Spawn.WarpY);
@@ -256,6 +260,7 @@ public sealed partial class MapInstance
         var st = NpcPlayerState.Of(p);
         if (st.OnTouchFirst.Contains(nd.Id)) return 0;
         if (!nd.Spawn.HasOnTouchFirst) return 1; // event not found: return ontouch
+        if (StatusChange.IsHiding(p)) return 0; // npc_event (npc.cpp:1807-1809): the area stays unassigned, and no click either
         RunOnTouchFirst(p, nd);
         return 0;
     }
@@ -301,7 +306,7 @@ public sealed partial class MapInstance
                 // map_forcountinarea(npc_touch_areanpc_sub, ..., 1, BL_PC, sd->id, name): the first other player inside
                 foreach (var other in Players)
                 {
-                    if (other == p || other.IsDead || !nd.InArea(other.X, other.Y)) continue;
+                    if (other == p || other.IsDead || StatusChange.IsHiding(other) || !nd.InArea(other.X, other.Y)) continue;
                     RunOnTouchFirst(other, nd);
                     break;
                 }
@@ -322,8 +327,9 @@ public sealed partial class MapInstance
             var listed = nd.CloakListed(target);
             if (!listed && option != changed) nd.SetCloakListed(target, true);
             else if (listed && option == changed) nd.SetCloakListed(target, false);
-            if (nd.Map != this || !nd.Visible || nd.IsInvisible) return;
-            if (!warpLike)
+            if (nd.Map != this) return;
+            if (!nd.Visible || nd.IsInvisible) { } // nothing to show
+            else if (!warpLike)
                 target.Send(new Protocol.ZcStateChange { Aid = (uint)nd.Id, EffectState = changed }); // clif_changeoption_target
             else if ((changed & (UnitOption.OptionHide | UnitOption.OptionCloak)) != 0)
                 target.Send(new Protocol.ZcNotifyVanish { Gid = (uint)nd.Id, Type = (byte)VanishType.OutOfSight });
@@ -352,9 +358,10 @@ public sealed partial class MapInstance
         // map_foreachinmap(npc_cloaked_sub, nd.m, BL_PC, nd.id) (npc.cpp:1097): the option changed, so the players on
         // the NPC's map drop it from their lists. A player on another map keeps the entry until a map change clears it.
         foreach (var pl in Players) nd.SetCloakListed(pl, false);
-        if (nd.Map != this || !nd.Visible) return; // map not loaded or never shown: PlaceNpc honours the state
+        if (nd.Map != this) return; // map not loaded: PlaceNpc honours the state
         var shown = _units.ContainsKey(nd.Id);
-        if (nd.IsInvisible)
+        if (!nd.Visible) { } // never shown (class -1), but its area counts: the squares and the way out of the dancers' exam
+        else if (nd.IsInvisible)
         {
             if (shown) { Remove(nd, VanishType.OutOfSight, keepBlock: true); nd.Map = this; } // clif_clearunit_area(CLR_OUTSIGHT); it stays in its block
         }

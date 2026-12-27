@@ -253,8 +253,8 @@ cmake --build build --config Release --target ro_city_viewer ro_city_export ro_c
 
 | 產物 | 位置 |
 | --- | --- |
-| `ro_city_viewer.exe` | `build/ro_city/Release/`，安裝後也在 `dist/` |
-| `ro_city_export.exe` | 只在 `build/ro_city/Release/`，沒有安裝規則 |
+| `ro_city_viewer.exe` | `build/ro_city/Release/`，開發工具，不裝進 `dist/` |
+| `ro_city_export.exe` | `build/ro_city/Release/`，沒有安裝規則 |
 
 Blender 端需要 Blender 5.3 和 Python 加 Pillow。繪製瓦片和木匾時使用 Windows 內建的標楷體與微軟正黑體。
 

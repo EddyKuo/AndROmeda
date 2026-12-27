@@ -1,0 +1,103 @@
+# yaml-language-server: $schema=../../schemas/job.schema.json
+# ============================================================================
+# 跆拳少年少女 → 拳聖 → 拳皇 → 天帝（月光）
+#
+# 太陽路線請改用 taekwon_sky_emperor.yaml。
+# 三轉的打法是朔月腳接滿月腳：前一招會隱身，後一招只有隱身時放得出來，放完就現身，所以兩招輪流。
+# 四轉靠天地一月把月亮推到午夜，再一直放天晨一月。
+# 指定地圖和怪物的技能（感覺、憎惡）改了就很難重來，請自己用，這裡不會幫你用。
+# SP 不夠就坐下，所以要把 sit_auto 打開。
+# 還沒學會的技能會自動略過。不想用的招，在那幾行前面加 #。
+# ============================================================================
+
+combat:
+  preferred_distance: 1
+  max_distance: 9               # 飛腳踢的距離
+  kite_when_closer_than: 0
+  basic_attack_fallback: true
+
+buffs:
+  - skill: 月亮英姿             # 三轉。三種英姿同時只能有一種
+    use_learned_max: true
+    sp_above: 25%
+    when_status_missing: [月亮英姿]
+
+
+  - skill: 月亮光輝             # 滿月腳更痛
+    use_learned_max: true
+    sp_above: 40%
+    when_status_active: [月亮英姿]
+    when_status_missing: [月亮光輝]
+
+  - skill: 天氣地神             # 四轉，要用掉 120 點 AP
+    use_learned_max: true
+    sp_above: 25%
+    ap_above: 119
+    when_status_missing: [天氣地神]
+
+  - skill: 迴旋準備             # 準備是開關，開著就不用再放
+    use_learned_max: true
+    when_status_missing: [迴旋準備]
+
+  - skill: 踢準備
+    use_learned_max: true
+    when_status_missing: [踢準備]
+
+  - skill: 還擊準備
+    use_learned_max: true
+    when_status_missing: [還擊準備]
+
+combo_skills:
+  # 開著準備打普攻，有機率可以接腳技
+  - skill: 迴旋踢               # 踢周圍 2 格
+    use_learned_max: true
+    after_skill: 迴旋準備
+    sp_above: 10%
+
+  - skill: 轉身踢
+    use_learned_max: true
+    after_skill: 踢準備
+    sp_above: 10%
+
+  - skill: 還擊踢
+    use_learned_max: true
+    after_skill: 還擊準備
+    sp_above: 10%
+
+attack_skills:
+  # 四轉。沒有天氣地神時，午夜放天晨一月最痛；月亮不在午夜，就放天地一月往前推
+  - skill: 天氣神月
+    use_learned_max: true
+    sp_above: 20%
+    when_status_active: [天氣地神]
+
+  - skill: 天月               # 四轉，三連招的最後一招，前兩招放完才放得出來
+    use_learned_max: true
+    sp_above: 15%
+  - skill: 天晨一月
+    use_learned_max: true
+    sp_above: 15%
+    when_status_active: [EFST_MIDNIGHT_MOON, EFST_SKY_ENCHANT]
+
+  - skill: 天地一月
+    use_learned_max: true
+    sp_above: 15%
+    when_status_missing: [EFST_MIDNIGHT_MOON]
+
+  # 三轉，要先有月亮英姿。都是以自己為中心 3 格
+  - skill: 滿月腳
+    use_learned_max: true
+    sp_above: 10%
+    when_status_active: [朔月腳]
+
+  - skill: 朔月腳               # 開著再放一次會關掉
+    use_learned_max: true
+    sp_above: 25%
+    when_status_active: [月亮英姿]
+    when_status_missing: [朔月腳]
+
+  # 一轉
+  - skill: 飛腳踢               # 會跳到目標旁邊
+    use_learned_max: true
+    sp_above: 30%
+    dist_range: [2, 9]

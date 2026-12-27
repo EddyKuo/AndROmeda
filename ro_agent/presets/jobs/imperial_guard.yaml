@@ -1,0 +1,105 @@
+# yaml-language-server: $schema=../../schemas/job.schema.json
+# ============================================================================
+# 劍士 → 十字軍 → 聖殿十字軍 → 皇家禁衛隊 → 帝國聖衛軍：長矛
+#
+# 輸出打法，一直開著攻擊架式。四轉的光輝刺擊只能拿單手長矛，三轉以前拿雙手長矛比較痛。
+# 聖十字型請用 imperial_guard_cross.yaml，盾牌型請用 imperial_guard_shield.yaml。
+# 要當坦，照下面的說明換成防禦架式。
+# 還沒學會的技能會自動略過。不想用的招，在那幾行前面加 #。
+# ============================================================================
+
+combat:
+  preferred_distance: 1         # 普攻要貼身，加農砲攻擊和光輝刺擊 7 格內就放
+  max_distance: 7
+  kite_when_closer_than: 0
+  basic_attack_fallback: true
+
+buffs:
+  - skill: 霸體               # 被圍時才開，避免一直被打斷
+    use_learned_max: true
+    sp_above: 20%
+    min_aggressives: 2
+    when_status_missing: [霸體]
+
+  - skill: 自動防禦           # 要拿盾
+    use_learned_max: true
+    sp_above: 20%
+    when_status_missing: [自動防禦]
+
+  - skill: 長矛加速術         # 要拿長矛
+    use_learned_max: true
+    sp_above: 25%
+    when_status_missing: [長矛加速術]
+
+  - skill: 威信               # 三轉，提高防禦。唱 3 秒，沒有怪時才開
+    use_learned_max: true
+    sp_above: 35%
+    only_when_safe: true
+    when_status_missing: [威信]
+
+  # 兩種架式只能選一種。要當坦時，把這段的「攻擊架式」都改成「防禦架式」，
+  # 並拿掉下面「回彈神盾」那段前面的 #
+  - skill: 攻擊架式           # 四轉。沒有這個狀態，後面幾招放不出來
+    use_learned_max: true
+    sp_above: 25%
+    when_status_missing: [攻擊架式]
+
+  # - skill: 回彈神盾
+  #   use_learned_max: true
+  #   sp_above: 30%
+  #   when_status_active: [防禦架式]
+  #   when_status_missing: [回彈神盾]
+
+attack_skills:
+  # 四轉
+  - skill: 末日審判           # 要 15 點 AP。放過以後長矛技能會變強
+    use_learned_max: true
+    sp_above: 25%
+    ap_above: 14
+    when_status_missing: [末日審判]
+
+  - skill: 光輝刺擊           # 要拿單手長矛
+    use_learned_max: true
+    sp_above: 25%
+
+  - skill: 帝國十字斬         # 四轉，光輝刺擊還在冷卻時用
+    use_learned_max: true
+    sp_above: 30%
+  - skill: 瞬間斬擊           # 3 格內的範圍技
+    use_learned_max: true
+    sp_above: 25%
+    dist_range: [0, 3]
+
+  # 三轉，要拿長矛
+  - skill: 支配烙印           # 以自己為中心
+    use_learned_max: true
+    sp_above: 30%
+    min_safe_hits: 2
+
+  - skill: 加農砲攻擊         # 範圍技，7 格內
+    use_learned_max: true
+    sp_above: 25%
+
+  - skill: 支配烙印           # 單隻，SP 多才用
+    use_learned_max: true
+    sp_above: 45%
+
+  - skill: 放逐攻擊           # 打單隻
+    use_learned_max: true
+    sp_above: 35%
+
+  # 進階二轉以下
+  - skill: 聖十字攻擊         # 拿雙手長矛時傷害加倍
+    use_learned_max: true
+    sp_above: 25%
+
+  - skill: 怒爆
+    use_learned_max: true
+    sp_above: 35%
+    min_safe_hits: 3
+    min_hp_after: 50%
+
+  - skill: 狂擊
+    use_learned_max: true
+    sp_above: 25%
+    min_sp_after: 15%

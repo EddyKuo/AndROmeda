@@ -1,0 +1,124 @@
+# yaml-language-server: $schema=../../schemas/job.schema.json
+# ============================================================================
+# 弓箭手 → 獵人 → 神射手 → 遊俠 → 風鷹狩獵者：箭雨，一次打一群
+#
+# 兩隻以上聚在一起就用範圍技，只剩一隻時用單體技收尾。箭用得快，要多帶。
+# 還沒學會的技能會自動略過。不想用的招，在那幾行前面加 #。
+# ============================================================================
+
+combat:
+  preferred_distance: 6         # 想和怪保持 6 格，後退時也退到這麼遠
+  max_distance: 9               # 弓射不到時先走近，走到射得到就停
+  kite_when_closer_than: 3      # 怪走到 3 格內就先後退，0＝不後退
+  auto_ammo:                    # 前面的用完換下一種。這兩種普隆德拉都有賣
+    - 銀箭矢
+    - 箭矢
+  basic_attack_fallback: true   # 沒有技能可用就普攻
+
+# 缺少狀態時自動補上
+buffs:
+  - skill: 心神凝聚
+    use_learned_max: true
+    sp_above: 25%
+    when_status_missing: [心神凝聚]
+
+  - skill: 風之步               # 進階二轉，移動和迴避變高，維持很久
+    use_learned_max: true
+    sp_above: 50%
+    only_when_safe: true
+    when_status_missing: [風之步]
+
+  - skill: 狙殺瞄準             # 進階二轉，只維持 30 秒，SP 多才補
+    use_learned_max: true
+    sp_above: 60%
+    only_when_safe: true
+    when_status_missing: [狙殺瞄準]
+
+  - skill: 菁英狙擊             # 三轉。攻擊變高，防禦變很低
+    use_learned_max: true
+    sp_above: 50%
+    hp_above: 70%
+    only_when_safe: true
+    when_status_missing: [菁英狙擊]
+
+  - skill: 憤怒暴風             # 四轉，要用掉 120 點 AP 和 300 SP
+    use_learned_max: true
+    sp_above: 25%
+    ap_above: 119
+    when_status_missing: [憤怒暴風]
+
+  - skill: 微風恐懼             # 三轉，要拿弓。瞄準標靶靠它多射幾箭
+    use_learned_max: true
+    sp_above: 30%
+    when_status_missing: [微風恐懼]
+
+# 攻擊技能。由上往下選第一個符合條件的
+attack_skills:
+  - skill: 八風標記             # 四轉，做記號累積 AP。看不到怪身上的狀態，所以用秒數隔開
+    use_learned_max: true
+    sp_above: 30%
+    cooldown_sec: 45
+    forbid_mount: [騎狼]
+
+  - skill: 毀滅風暴             # 四轉主力，一次用 5 支箭
+    use_learned_max: true
+    sp_above: 20%
+    min_safe_hits: 2
+    forbid_mount: [騎狼]
+
+  - skill: 箭雨風暴             # 三轉主力，一次用 5 支箭
+    use_learned_max: true
+    sp_above: 20%
+    min_safe_hits: 2
+    forbid_mount: [騎狼]
+
+  - skill: 銳利射擊             # 進階二轉，也會波及旁邊的怪
+    use_learned_max: true
+    sp_above: 30%
+    min_safe_hits: 2
+    forbid_mount: [騎狼]
+
+  - skill: 箭雨                 # 一、二轉主力，會把怪推開
+    use_learned_max: true
+    sp_above: 20%
+    min_safe_hits: 2
+    forbid_mount: [騎狼]
+
+  - skill: 狂野疾行           # 四轉，要帶獵鷹。用 5 點 AP，20 秒一次，傷害比漸進狙擊高
+    use_learned_max: true
+    sp_above: 30%
+    ap_above: 4
+    forbid_mount: [騎狼]
+  - skill: 漸進狙擊             # 四轉，只剩一隻時用
+    use_learned_max: true
+    sp_above: 40%
+    forbid_mount: [騎狼]
+
+  - skill: 瞄準標靶             # 三轉，只剩一隻時用
+    use_learned_max: true
+    sp_above: 40%
+    when_status_active: [微風恐懼]
+    forbid_mount: [騎狼]
+
+  - skill: 獵鷹狙擊           # 四轉，要帶獵鷹。用 12 點 AP
+    use_learned_max: true
+    sp_above: 30%
+    ap_above: 11
+  - skill: 獵鷹奇襲           # 四轉，要帶獵鷹
+    use_learned_max: true
+    sp_above: 40%
+  - skill: 二連矢               # 只剩一隻時用
+    use_learned_max: true
+    sp_above: 40%
+    min_sp_after: 30%
+    forbid_mount: [騎狼]
+
+# 自動換裝。背包沒有這件裝備就不會換
+equip_rules:
+  - name: 武器損壞時換備用弓
+    when_weapon_broken: true
+    right_hand: "十字弓 #1711"  # 同名的有好幾把，用編號指定三個洞的這把
+
+mount_and_mech:
+  dismount_cash_halter_in_combat: true
+  warg_policy: dismount_for_bow_skills

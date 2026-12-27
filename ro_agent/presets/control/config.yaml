@@ -1,0 +1,197 @@
+# yaml-language-server: $schema=../../schemas/config.schema.json
+# ============================================================================
+# ro-agent 主設定檔的預設值
+#
+# 這個檔案會隨更新換新，請不要直接改。想改的項目寫到自己的設定目錄：
+#   control/config.yaml            所有角色共用
+#   profiles/<方案>/config.yaml    只有這個方案用
+# 只要寫想改的欄位，其他沿用這裡的值。清單（前面有「-」或寫成 [ ] 的）會整串換掉。
+# 存檔後在遊戲內重載 YAML 才會生效；寫錯時會指出哪個檔案的第幾行，並繼續用舊設定。
+# ============================================================================
+
+# observe＝只預覽下一步會做什麼，不操作（新設定先用這個看看）
+# active ＝正式操作，還要在遊戲內確認一次
+mode: observe
+
+# 職業打法檔。換職業改這一行就好，可以用的檔案在 presets/jobs/
+# 還沒學會的技能會自動略過，所以從一轉到四轉可以用同一份
+includes:
+  - jobs/bow_ranged.yaml
+
+# 要用哪個角色。帳號、密碼與 PIN 不寫在這裡
+character:
+  name: ""
+  fallback_names: []          # 創角時名稱被用掉，就依序試這些
+  create_if_missing: false    # true＝找不到角色時自動建立
+  preferred_slot: 0
+  race: human                 # human＝人類初學者，doram＝喵族召喚師
+  sex: male
+  hair_style: 4               # 人類 1 到 23，喵族 1 到 6
+  hair_color: 2               # 0 到 8
+
+# 什麼時候停。任何一項達到就停，0 代表不限制
+goal:
+  base_level: 0
+  job_level: 0
+  max_minutes: 60
+  max_zeny_spent: 50000       # 用完就不再買東西，繼續練功。共用設定與方案都有寫時，取較小的
+  max_deaths: 1
+  kill_counts: {}             # 例：{ 瘋兔: 50 }
+  collect_items: {}           # 例：{ 三葉幸運草: 30 }
+
+# 每天的休息時段，例：[{ start: "23:30", end: "07:00" }]
+break_schedule: []
+
+# 練功地圖與巡邏路線
+lock_map:
+  map: prt_fild08             # 普隆德拉南門外
+  center: [160, 185]          # 活動範圍的中心 [X, Y]
+  radius: [35, 35]            # 離中心最遠幾格 [X 方向, Y 方向]
+  waypoints:                  # 巡邏點，依序走
+    - [155, 190]
+    - [175, 180]
+    - [165, 155]
+    - [140, 170]
+  avoid_zones: []             # 不准進去的地方，例：[{ center: [120, 90], radius: 8 }]
+  retreat_point: [170, 350]   # 撤退時要去的座標
+  attack_mode: active         # none＝不打怪，retaliate＝只反擊，active＝主動找怪
+  check_line_of_sight: true
+  respect_other_parties: true # 不搶別人正在打的怪
+  allow_target_switch: true   # 有高威脅的怪貼身時可以換目標
+  max_chase_cells: 14
+  give_up_after_misses: 8     # 連續幾次沒打中就放棄
+  max_hostiles: 3             # 同時被超過幾隻怪打就先保命
+
+# 備用練功區，例：[{ map: pay_fild01, search_timeout_sec: 90 }]
+fallback_areas: []
+
+# 喝水與解異常。由上往下檢查，保命的放最上面，身上沒有的跳過
+# 55% 是上限的比例，800 是固定數值
+# 自動選藥水（items.yaml 的 potions）會買的每一種都要在這裡，不然買了不喝
+# 撿到的蘋果、肉、牛奶這些食物不用寫，potions 的 eat_found 會決定。寫在這裡的就照這裡的條件
+recovery_items:
+  - { item: 天地樹果實, hp_below: 20%, cooldown_sec: 0.5 }
+  - { item: 白色糖漿, hp_below: 50% }
+  - { item: 黃色糖漿, hp_below: 50% }
+  - { item: 白色藥水, hp_below: 55% }
+  - { item: 紅色糖漿, hp_below: 60% }
+  - { item: 黃色藥水, hp_below: 65% }
+  - { item: 赤色藥水, hp_below: 70% }
+  - { item: 紅色藥水, hp_below: 70% }
+  - { item: 初學者專用藥水, hp_below: 70% }
+  - { item: 蘆薈葉子, hp_below: 55% }
+  - { item: 西納雷葉子, hp_below: 65% }
+  - { item: '白色纖細藥水 #547', hp_below: 55% }
+  - { item: 黃色纖細藥水, hp_below: 65% }
+  - { item: '紅色纖細藥水 #545', hp_below: 70% }
+  - { item: 白色藥草, hp_below: 75% }
+  - { item: 蝦子, hp_below: 70% }
+  - { item: 麵包, hp_below: 75% }
+  - { item: 黃色藥草, hp_below: 78% }
+  - { item: 紅色藥草, hp_below: 78% }
+  - { item: 貓薄荷果實, hp_below: 80% }  # 幾乎沒有重量，血少的時候一次要吃好幾個
+  - { item: 藍色藥水, sp_below: 20%, cooldown_sec: 1.0 }
+  - { item: 藍色糖漿, sp_below: 20%, cooldown_sec: 1.0 }
+  - { item: 綠色藥水, when_status_active: [中毒, 沉默, 黑暗], cooldown_sec: 1.0 }
+
+# 坐下休息。負重 70% 以上不會自然回復，那時不會坐
+sit_auto:
+  enabled: true
+  hp_enter: 45%
+  hp_exit: 85%
+  sp_enter: 20%
+  sp_exit: 60%
+  only_when_needed: true      # HP 低就喝水，沒水就回城買，買不起才坐下；SP 低時，會普攻的職業繼續打
+  instead_of_items: false     # true＝補血道具用完也繼續打，靠坐下回血。只適合打不死人的怪
+
+# 緊急瞬移，符合任何一項就瞬移
+teleport_auto:
+  enabled: true
+  prefer_skill: true          # 先用瞬間移動，不能用才用蒼蠅翅膀
+  hp_below: 20%
+  min_threat_weight: 4.0      # 身邊怪物的威脅權重總和，權重寫在 monsters.yaml
+  single_hit_damage: 30%      # 一下就被打掉最大 HP 的三成以上。也可以寫固定的傷害，例如 1500
+  on_deadly_blow: true
+
+# 瞬移找怪：附近沒有可打的怪就飛到別處。髮夾＋克瑞米卡片這類裝備給的瞬間移動也能用
+# 開啟後整張地圖都是練功範圍，不看 lock_map 的 center、radius 與 polygon；禁入區 avoid_zones 照樣有效
+teleport_search:
+  enabled: false
+  after_sec: 3
+  keep_sp: 20%
+  use_wings: false            # true＝不能用技能時改用蒼蠅翅膀，會花錢
+  free_wings: false           # true＝use_wings 是 false 時，仍用新手課送的，不花錢
+  keep_wings: 10
+
+# 撿東西。要撿什麼寫在 items.yaml
+loot:
+  mode: after_kill_or_safe    # none＝不撿，after_kill＝打完才撿，after_kill_or_safe＝安全時順路撿
+  max_distance: 12            # 離角色幾格內的東西才撿。弓手在遠處打死怪，寫太小會漏撿
+  min_free_slots: 3
+
+# 回城整補，預設關閉
+town_service:
+  enabled: false
+  save_map: prontera
+  return_weight_pct: 65       # 負重 65% 就回城，只寫數字
+  resume_weight_pct: 55       # 降到 55% 以下才出城
+  min_zeny_reserve: 5000      # 身上至少留多少。共用設定與方案都有寫時，取較大的
+  max_fare: 0                 # 一趟最多付多少給城裡的卡普拉傳送，至少少走 2 張地圖才付。0＝只走免費的路
+  storage_npc: "prontera 151 29"
+  shop_npc: "prt_in 126 76"
+  repair_npc: "prt_in 63 54"
+  auto_storage: false
+  auto_sell_whitelist: false  # 只賣 items.yaml 的 sell_whitelist
+  auto_repair: false
+
+# 寵物、生命體與傭兵。沒有帶就不會用到
+companions:
+  pet:
+    auto_feed: true
+    feed_hunger_below: 25
+  homunculus:
+    auto_feed: true
+    feed_hunger_below: 18
+    sync_ignore_monsters: true
+    # 不開：生命體 HP 要在 80% 以上才放得出安息，血少時收不回來
+    rest_hp_below: null
+  mercenary:
+    sync_ignore_monsters: true
+
+# 組隊跟隨
+party_follow:
+  enabled: false
+  leader_name: ""
+  distance_range: [3, 6]
+  lost_leader_wait_sec: 15
+  assist_leader: true         # 打隊長正在打的怪
+  protect_members: []
+
+quest_goals: []
+
+# 自動轉職，預設不轉。寫最後想當的職業，到那裡的每一次轉職和轉生都會自己去做。轉了不能復原
+job_change: []                # 例：盧恩龍爵
+                              # 例：[{ to: 劍士, then: 劍士練功 }, { to: 騎士, at_job_level: 50 }]
+                              # 例：[{ to: 騎士, npc: prontera 100 100, options: [騎士] }]，NPC 說一次話就轉好的伺服器
+
+# 自動配點，預設關閉。只照下面的順序點，不會洗點
+growth_plan:
+  enabled: false
+  stat_targets: []            # 例：[{ stat: dex, until: 60 }, { stat: agi, until: 60 }]
+  skill_targets: []           # 例：[{ skill: AC_OWL, level: 10 }, { skill: 心神凝聚, level: 10 }]
+
+# 這個伺服器有哪些功能
+server_features:
+  auto_loot: unknown          # 確認是 full 才會略過地上的東西
+  tw_warper: false
+  novice_academy: false       # true＝初學者先到依斯魯得的克里圖拉學院註冊，領藥水和裝備
+
+# 意外狀況的處理
+safety:
+  keep_going: true            # 斷線重連後、被傳走、NPC 沒反應、你碰過滑鼠鍵盤之後，都自己接著做
+                              # 按暫停或停止、緊急停止、達到停機目標才會真的停
+  resume_after_sec: 30        # 你碰過鍵盤或滑鼠後，幾秒沒再動就自動繼續
+  retry_times: 20             # 卡住、到不了、NPC 不理人、補給買不齊時自動再試幾次才暫停，打倒怪物後重新計算
+                              # 0＝一遇到就暫停。keep_going 開著時會一直試
+  on_death: pause             # pause＝暫停，respawn＝回存檔點，先回血、整備再出發，wait＝等隊友復活再繼續
+                              # wait 時 2 分鐘沒人來，或 5 分鐘內倒下 5 次，就會暫停

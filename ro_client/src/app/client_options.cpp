@@ -4,6 +4,7 @@
 #include "app/hd_pack.hpp"
 
 #include "render/supersample_plan.hpp"
+#include "ro/data_files.hpp"
 #include "ui/ui_scale.hpp"
 #include "ui/window_chrome.hpp"
 
@@ -12,6 +13,7 @@
 #include <algorithm>
 #include <cctype>
 #include <cmath>
+#include <filesystem>
 #include <iostream>
 #include <sstream>
 #include <stdexcept>
@@ -55,18 +57,21 @@ void usage() {
                  "                  [--sweep-limit N] [--sweep-stay 1]] [--sweep-partner MAP,X,Y (a sweep's idle ally)]\n"
                  "                 [--control FILE] [--control-mode observe|input] [--event-log FILE]\n"
                  "                 [--walk-trace FILE] [--walk-test \"down X,Y;wait MS;move X,Y;up;click X,Y;quit\"]\n"
-                 "                 [--no-smooth-camera] [--no-msaa] [--graphics \"vignette on;fov 24\"] [--gpu-timing] [--post-bench N]\n"
+                 "                 [--no-smooth-camera] [--no-msaa] [--graphics \"vignette on;fov 24\"] [--gpu-timing] [--post-bench N] [--frame-log FILE] [--resource-log FILE]\n"
                  "                 [--hd-pack on|off] [--hd-pack-dir DIR] [--city-dir DIR] [--sky \"18:30;rain\"]\n"
+                 "                 [--no-plugins | [--plugin-dir DIR] [--plugin ID]... [--plugin-attach FILE]\n"
+                 "                  [--plugin-allow-active ID]... [--control-may-grant] [--instance NAME]]\n"
                  "Sources are mounted in increasing priority. Without sources, assets/twro/*.grf and\n"
-                 "appearance_db.json (or build/appearance_db.json) are looked up beside the program,\n"
-                 "in its parent folders and in the working directory.\n"
+                 "data/tables/appearance_db.json (or build/appearance_db.json) are looked up beside the\n"
+                 "program, in its parent folders and in the working directory. ro_client.ini beside the\n"
+                 "program may name other places: grf = DIR, hd = DIR, city = DIR or FILE.\n"
                  "HD texture packs (*.grf in assets/hd, or --hd-pack-dir) are read before every other\n"
                  "source for map and model textures when switched on (--hd-pack on, or the settings\n"
                  "window, which switches the shown map at once); they are off by default.\n"
                  "Remade 3D cities (<map>.glb in assets/city, or --city-dir) are drawn in place of the\n"
                  "map's own models; /city or the graphics window switches them.\n"
                  "--online logs in to rathena and enters the selected character's map instead of --map;\n"
-                 "the packet length table (packet_lengths_20260219.txt, or protocol/ in a source tree)\n"
+                 "the packet length table (packet_lengths_20260219.txt beside the other tables)\n"
                  "is looked up the same way. Left click walks, right drag rotates, the wheel zooms,\n"
                  "Escape quits.\n";
 }
@@ -113,6 +118,11 @@ void check(Options& options) {
         }
         whole_number(text.substr(first + 1, second - first - 1), format);
         whole_number(text.substr(second + 1), format);
+    }
+    if (const auto& name = options.instance; !name.empty()) { // plugins: shown in lists, written to a file
+        if (name.size() > 64 || std::ranges::any_of(name, [](unsigned char c) { return c < 0x20 || c == 0x7f; })) {
+            throw std::invalid_argument("--instance: at most 64 bytes, no control characters");
+        }
     }
     const auto colon = options.web_server.rfind(':');
     const char* web_format = "--web-server: HOST:PORT (PORT 1..65535)";
@@ -163,6 +173,34 @@ std::optional<Options> parse(int argc, char** argv) {
         }
         if (arg == "--render-scale-msaa") {
             options.render_scale_msaa = std::clamp(std::stoi(value()), 0, 16);
+            continue;
+        }
+        if (arg == "--no-plugins") { // plugins
+            options.no_plugins = true;
+            continue;
+        }
+        if (arg == "--control-may-grant") {
+            options.control_may_grant = true;
+            continue;
+        }
+        if (arg == "--plugin-dir" || arg == "--plugin-attach" || arg == "--plugin-ipc-file" || arg == "--instance") {
+            auto text = value();
+            if (text.empty()) throw std::invalid_argument(arg + ": a value");
+            (arg == "--plugin-dir" ? options.plugin_dir : arg == "--instance" ? options.instance : options.plugin_attach) = std::move(text);
+            if (arg == "--plugin-ipc-file") options.plugin_ipc_folder = true;
+            continue;
+        }
+        if (arg == "--plugin-policy") {
+            options.plugin_policy = value();
+            if (options.plugin_policy.empty()) throw std::invalid_argument(arg + ": a value");
+            continue;
+        }
+        if (arg == "--plugin") {
+            options.plugins.push_back(value());
+            continue;
+        }
+        if (arg == "--plugin-allow-active") {
+            options.plugin_allow_active.insert(value());
             continue;
         }
         if (arg == "--map") options.map = value();
@@ -305,8 +343,10 @@ std::optional<Options> parse(int argc, char** argv) {
             for (std::string line; std::getline(lines, line, ';');) {
                 if (!line.empty()) (arg == "--sky" ? options.sky : options.graphics).push_back(line);
             }
-        } else if (arg == "--gpu-timing" || arg == "--post-bench") { // hd2d
+        } else if (arg == "--gpu-timing" || arg == "--post-bench" || arg == "--frame-log" || arg == "--resource-log") { // hd2d; frame_log.hpp
             if (arg == "--post-bench") options.post_bench = std::stoi(value()); // hd2d phase 2
+            else if (arg == "--frame-log") options.frame_log = value();
+            else if (arg == "--resource-log") options.resource_log = value();
             else options.gpu_timing = true;
         }
         else if (arg == "--pincode") options.account.pincode = value();
@@ -339,6 +379,27 @@ std::optional<Options> parse(int argc, char** argv) {
     return options;
 }
 
+const char* plugins_off(const Options& options) {
+    if (options.no_plugins) return "--no-plugins";
+    if (!options.online) return "offline";
+    // Every flag that plays by itself or ends the run after a check: a plugin would change its result.
+    static constexpr const char* tests[]{
+        "--ui-test", "--skill-sweep", "--sweep-partner", "--effect-sweep", "--effect-test", "--mount-check",
+        "--pincode-ui-test", "--screenshot", "--walk-test", "--auto-attack", "--auto-pickup", "--use-test",
+        "--stat-test", "--skill-up-test", "--skill-use-test", "--skill-ground-test", "--chat-test", "--party-test",
+        "--family-test", "--trade-test", "--room-test", "--friend-test", "--guild-test", "--whisper-test",
+        "--npc-test", "--equip-test", "--drop-test", "--respawn-test", "--hotkey-test", "--skill-scroll-test",
+        "--skill-hotkey-test", "--shop-test", "--storage-test", "--cart-test", "--storage-cart-test", "--vend-test",
+        "--vend-buy-test", "--buystore-test", "--buystore-sell-test", "--store-search-test", "--guild-skill-test",
+        "--skill-tab-test", "--skill-toggle-test", "--lock-on-test", "--blur-test", "--status-test", "--sit-test",
+        "--disconnect-test", "--post-bench",
+    };
+    for (const char* flag : tests) {
+        if (options.given.contains(flag)) return flag;
+    }
+    return nullptr;
+}
+
 std::string utf8(const std::filesystem::path& path) {
     const auto text = path.u8string();
     return {text.begin(), text.end()};
@@ -349,36 +410,46 @@ std::string lower(std::string text) {
     return text;
 }
 
+std::filesystem::path table_file(const Options& options, const char* name) {
+    return std::filesystem::path(reinterpret_cast<const char8_t*>(options.appearance.c_str())).parent_path() / name;
+}
+
+void mount_folder(Options& options, const std::filesystem::path& folder) {
+    std::error_code error;
+    std::vector<std::filesystem::path> grfs;
+    for (const auto& entry : std::filesystem::directory_iterator(folder, error)) {
+        const auto extension = lower(utf8(entry.path().extension()));
+        if (entry.is_regular_file() && (extension == ".grf" || extension == ".gpf")) grfs.push_back(entry.path());
+    }
+    // Last mount wins: data0.grf first, data.grf last, others between.
+    for (const auto& grf : hd_pack::order_base_grfs(std::move(grfs))) options.sources.push_back(utf8(grf));
+}
+
 // Fills in missing sources and appearance table so the program also starts by
 // double-clicking it in dist/ (the same search as ro_studio).
 void discover(Options& options) {
-    std::vector<std::filesystem::path> bases;
-    if (const char* base = SDL_GetBasePath()) {
-        auto dir = std::filesystem::path(reinterpret_cast<const char8_t*>(base));
-        if (!dir.has_filename()) dir = dir.parent_path();
-        for (int i = 0; i < 4; ++i) {
-            bases.push_back(dir);
-            if (dir.parent_path() == dir) break;
-            dir = dir.parent_path();
-        }
-    }
-    bases.push_back(std::filesystem::current_path());
+    const char* program = SDL_GetBasePath();
+    const auto bases = ro::data::bases(program ? std::filesystem::path(reinterpret_cast<const char8_t*>(program)) : std::filesystem::path{});
     options.bases = bases;
+    // What the command line leaves open, ro_client.ini may say (ro/data_files.hpp), and the search is last.
+    const auto places = ro::data::find_places(bases);
+    if (!places.file.empty()) std::cerr << "places: " << utf8(places.file) << '\n';
+    for (const auto& line : places.mistakes) std::cerr << "places: not understood, left out: " << line << '\n';
+    std::error_code error;
+    const auto usable = [&](const char* key, const std::filesystem::path& place) {
+        if (place.empty() || std::filesystem::exists(place, error)) return !place.empty();
+        std::cerr << "places: " << key << " is not there, looking elsewhere: " << utf8(place) << '\n';
+        return false;
+    };
+    if (options.sources.empty() && usable("grf", places.grf)) mount_folder(options, places.grf);
+    if (options.hd_pack_dir.empty() && usable("hd", places.hd)) options.hd_pack_dir = utf8(places.hd);
+    if (options.city_dir.empty() && usable("city", places.city)) options.city_dir = utf8(places.city);
     if (!options.hd_pack_dir.empty()) {
         const auto dir = std::filesystem::path(reinterpret_cast<const char8_t*>(options.hd_pack_dir.c_str()));
         for (const auto& pack : hd_pack::find_packs(dir)) options.hd_packs.push_back(utf8(pack));
     }
-    std::error_code error;
     for (const auto& base : bases) {
-        if (options.sources.empty()) {
-            std::vector<std::filesystem::path> grfs;
-            for (const auto& entry : std::filesystem::directory_iterator(base / "assets" / "twro", error)) {
-                const auto extension = lower(utf8(entry.path().extension()));
-                if (entry.is_regular_file() && (extension == ".grf" || extension == ".gpf")) grfs.push_back(entry.path());
-            }
-            // Last mount wins: data0.grf first, data.grf last, others between.
-            for (const auto& grf : hd_pack::order_base_grfs(std::move(grfs))) options.sources.push_back(utf8(grf));
-        }
+        if (options.sources.empty()) mount_folder(options, base / "assets" / "twro");
         // HD texture packs: the first base with any *.grf in assets/hd.
         if (options.hd_packs.empty() && options.hd_pack_dir.empty()) {
             for (const auto& pack : hd_pack::find_packs(base / std::filesystem::path(hd_pack::folder))) {
@@ -388,15 +459,9 @@ void discover(Options& options) {
         if (options.city_dir.empty() && std::filesystem::is_directory(base / "assets" / "city", error)) {
             options.city_dir = utf8(base / "assets" / "city");
         }
-        if (options.appearance.empty()) {
-            for (const auto& candidate : {base / "appearance_db.json", base / "build" / "appearance_db.json"}) {
-                if (std::filesystem::is_regular_file(candidate, error)) {
-                    options.appearance = utf8(candidate);
-                    break;
-                }
-            }
-        }
     }
+    const std::filesystem::path given(reinterpret_cast<const char8_t*>(options.appearance.c_str()));
+    options.appearance = utf8(given.empty() ? ro::data::find_table(bases, "appearance_db.json") : ro::data::moved(given));
 }
 
 } // namespace client

@@ -2,6 +2,8 @@
 
 #include "ui/ui_scale.hpp"
 
+#include "app/plugin_session.hpp" // agent
+#include "app/window_view.hpp"
 #include "audio/audio.hpp"
 #include "audio/bgm.hpp"
 #include "login/char_manage_ui.hpp"
@@ -9,8 +11,13 @@
 #include "net/login_channel.hpp" // review client#19
 #include "render/gl.hpp"
 #include "login/login_messages.hpp"
+#include "login/login_steps.hpp"        // agent
+#include "login/plugin_consent_box.hpp" // agent
 #include "login/login_ui.hpp"
+#include "ui/hotkeys.hpp" // the clipboard keys
 #include "login/pincode_pad.hpp"
+#include "plugins/plugin_consent.hpp" // agent
+#include "plugins/plugin_keys.hpp"    // agent
 #include "windows/status_window.hpp" // job_name
 #include "render/text.hpp"
 #include "ui/ui.hpp"
@@ -57,6 +64,19 @@ namespace {
 class ScreenOverlay {
 public:
     ScreenOverlay() {
+        try {
+            make();
+        } catch (...) {
+            release(); // no destructor for what was not made to the end
+            throw;
+        }
+    }
+    ~ScreenOverlay() { release(); }
+    ScreenOverlay(const ScreenOverlay&) = delete;
+    ScreenOverlay& operator=(const ScreenOverlay&) = delete;
+
+private:
+    void make() {
         const char* vs = R"(#version 330 core
 layout(location = 0) in vec2 a_pos;
 layout(location = 1) in vec2 a_uv;
@@ -72,12 +92,9 @@ uniform sampler2D u_image;
 out vec4 color;
 void main() { color = texture(u_image, v_uv); })";
         program_ = glCreateProgram();
-        const auto v = compile(GL_VERTEX_SHADER, vs), f = compile(GL_FRAGMENT_SHADER, fs);
-        glAttachShader(program_, v);
-        glAttachShader(program_, f);
+        attach(program_, GL_VERTEX_SHADER, vs);
+        attach(program_, GL_FRAGMENT_SHADER, fs);
         glLinkProgram(program_);
-        glDeleteShader(v);
-        glDeleteShader(f);
         GLint ok = 0;
         glGetProgramiv(program_, GL_LINK_STATUS, &ok);
         if (!ok) throw std::runtime_error("login screen shader link failed");
@@ -108,12 +125,9 @@ in vec4 v_color;
 out vec4 color;
 void main() { color = v_color; })";
         neon_program_ = glCreateProgram();
-        const auto nv = compile(GL_VERTEX_SHADER, neon_vs), nf = compile(GL_FRAGMENT_SHADER, neon_fs);
-        glAttachShader(neon_program_, nv);
-        glAttachShader(neon_program_, nf);
+        attach(neon_program_, GL_VERTEX_SHADER, neon_vs);
+        attach(neon_program_, GL_FRAGMENT_SHADER, neon_fs);
         glLinkProgram(neon_program_);
-        glDeleteShader(nv);
-        glDeleteShader(nf);
         glGetProgramiv(neon_program_, GL_LINK_STATUS, &ok);
         if (!ok) throw std::runtime_error("login screen neon shader link failed");
         u_neon_screen_ = glGetUniformLocation(neon_program_, "u_screen");
@@ -126,7 +140,7 @@ void main() { color = v_color; })";
         glEnableVertexAttribArray(1);
         glVertexAttribPointer(1, 4, GL_FLOAT, GL_FALSE, 6 * sizeof(float), reinterpret_cast<void*>(2 * sizeof(float)));
     }
-    ~ScreenOverlay() {
+    void release() {
         glDeleteBuffers(1, &neon_vbo_);
         glDeleteVertexArrays(1, &neon_vao_);
         glDeleteProgram(neon_program_);
@@ -136,9 +150,8 @@ void main() { color = v_color; })";
         glDeleteVertexArrays(1, &vao_);
         glDeleteProgram(program_);
     }
-    ScreenOverlay(const ScreenOverlay&) = delete;
-    ScreenOverlay& operator=(const ScreenOverlay&) = delete;
 
+public:
     // The image at (x, y), scaled to w x h when given.
     // dpi-scale: positions and sizes are logical pixels (ui_scale.hpp); an
     // image with a sharper copy at the current scale draws that copy, one
@@ -230,8 +243,11 @@ private:
         glBindTexture(GL_TEXTURE_2D, texture);
         glDrawArrays(GL_TRIANGLES, 0, 6);
     }
-    static GLuint compile(GLenum type, const char* source) {
+    // The program owns the shader from here on: it goes with it, also after a throw.
+    static void attach(GLuint program, GLenum type, const char* source) {
         const auto shader = glCreateShader(type);
+        glAttachShader(program, shader);
+        glDeleteShader(shader);
         glShaderSource(shader, 1, &source, nullptr);
         glCompileShader(shader);
         GLint ok = 0;
@@ -241,7 +257,6 @@ private:
             glGetShaderInfoLog(shader, sizeof(log), nullptr, log);
             throw std::runtime_error(std::string("login screen shader: ") + log);
         }
-        return shader;
     }
     GLuint program_ = 0, vao_ = 0, vbo_ = 0, texture_ = 0, background_ = 0;
     unsigned background_w_ = 0, background_h_ = 0;
@@ -437,7 +452,7 @@ struct Modal {
 using char_manage::Race;
 constexpr int slots_per_page = 15, grid_columns = 5; // CharSelectV4 defaultMaxSlots 15
 
-class LoginFlow {
+class LoginFlow : private client::game_api::LoginDriver {
 public:
     LoginFlow(SDL_Window* window, ro::net::Account& account, const ro::protocol::PacketLengths& lengths,
               ro::net::Log trace, const LoginScreenOptions& options)
@@ -478,21 +493,56 @@ public:
             while (channel->lines.size() > 6) channel->lines.pop_front();
         };
         if (options.resume) logged_in(*options.resume); // ui-equip-misc: back from the game
-        else if (options.auto_login) start_login();
-        if (!options.initial_message.empty()) show(options.initial_message);
+        else if (options.auto_login) auto_login_pending_ = true;
+        if (auto_login_pending_ && !asking()) auto_login();
+        if (!options.initial_message.empty()) {
+            show(options.initial_message);
+            error_ = login_error(LoginError::disconnected);
+        }
         SDL_StartTextInput(window_);
     }
 
     ~LoginFlow() {
         for (auto& shot : control_shots_) shot->fail("closed", "the login screens closed");
+        if (options_.plugins) options_.plugins->game().leave(); // agent: this flow is its LoginDriver
         SDL_StopTextInput(window_);
     }
 
     std::optional<ro::net::Ticket> run();
 
 private:
+    // --- agent: a plugin's steps (login_steps.hpp) and the question about its permissions
+    using LoginError = client::game_api::LoginError;
+    using LoginView = client::game_api::LoginView;
+    client::control::Json login_call(const std::string& method, const client::control::Json& params,
+                                     std::string& error) override;
+    void take_step(const login_steps::Step& step);
+    [[nodiscard]] LoginView login_view() const;
+    [[nodiscard]] bool asking() const {
+        const auto* consent = options_.plugins ? options_.plugins->consent() : nullptr;
+        return consent && consent->visible();
+    }
+    // The player used the screens by hand: a plugin takes no more steps on them.
+    void player_acted() {
+        if (!options_.plugins) return;
+        player_took_over_ = true;
+        options_.plugins->player_acted(client::game_api::Input::other);
+    }
+    void auto_login() {
+        auto_login_pending_ = false;
+        start_login();
+    }
+    void answer_pin(std::string pin);
+    client::plugins::ConsentBox consent_box_;
+    bool auto_login_pending_ = false; // --user waits for the answer about the plugin
+    bool player_took_over_ = false;
+    std::string error_;               // LoginView::error
+    bool plugin_password_ = false, password_refused_ = false; // who sent the last one, and what became of it
+    bool plugin_pin_ = false, pin_refused_ = false;
+    bool making_ = false; // CH_MAKE_CHAR3 is under way
+
     // --- actions
-    void start_login();
+    void start_login(bool by_plugin = false);
     void logged_in(ro::protocol::LoginAccepted accepted);
     void enter_server(std::size_t index);
     void entered(std::unique_ptr<CharSession> session);
@@ -535,6 +585,8 @@ private:
     void serve_control(const Frame& f);
     [[nodiscard]] client::control::Json control_state() const;
     std::vector<std::unique_ptr<client::control::Pending>> control_shots_;
+    WindowView window_view_;
+    frame_pace::Beat pass_beat_;
     std::uint64_t frame_seq_ = 0;
 
     SDL_Window* window_;
@@ -629,8 +681,11 @@ void LoginFlow::play_button_sound() {
     audio_.play("버튼소리.wav", 1.0f, now_ms_);
 }
 
-void LoginFlow::start_login() {
+void LoginFlow::start_login(bool by_plugin) {
+    auto_login_pending_ = false;
     if (busy()) return;
+    plugin_password_ = by_plugin;
+    if (options_.plugins && !by_plugin) options_.plugins->plugin_account = false;
     if (user_.value.empty()) {
         status_ = "請輸入帳號";
         focus_ = &user_;
@@ -639,6 +694,7 @@ void LoginFlow::start_login() {
     play_button_sound();
     account_.user = user_.value;
     account_.password = password_.value;
+    error_.clear();
     status_ = "登入中…";
     set_stage(Stage::logging_in);
     auto account = account_;
@@ -669,6 +725,7 @@ void LoginFlow::logged_in(ro::protocol::LoginAccepted accepted) {
 void LoginFlow::enter_server(std::size_t index) {
     if (index >= accepted_.servers.size() || enter_task_.valid()) return;
     server_index_ = index;
+    error_.clear();
     play_button_sound();
     {
         std::lock_guard lock(channel_->mutex);
@@ -691,6 +748,8 @@ void LoginFlow::enter_server(std::size_t index) {
 
 void LoginFlow::entered(std::unique_ptr<CharSession> session) {
     session_ = std::move(session);
+    error_.clear();
+    pin_refused_ = false; // the player's own answer passed
     if (session_->characters().empty()) selected_slot_ = 0;
     else selected_slot_ = session_->characters().front().info.slot;
     page_ = selected_slot_ / slots_per_page;
@@ -702,6 +761,7 @@ void LoginFlow::entered(std::unique_ptr<CharSession> session) {
 
 void LoginFlow::back_to_login() {
     session_.reset();
+    making_ = false;
     pad_.close();
     status_.clear();
     password_.value.clear();
@@ -717,6 +777,7 @@ void LoginFlow::start_game() {
     if (entry->delete_at) return;
     play_button_sound();
     std::cerr << "login screen: selecting \"" << entry->info.name << "\" (slot " << int(entry->info.slot) << ")\n";
+    error_.clear();
     session_->select(entry->info);
     set_stage(Stage::selecting);
 }
@@ -746,6 +807,8 @@ void LoginFlow::make_char() {
               << color_ << " sex " << int(sex_) << " job " << job << '\n';
     // CharEngine.js onCharCreationRequest: CH_MAKE_CHAR3 (PACKETVER >= 20151001)
     // with _model.entity.job: 0 human, 4218 Doram (CharCreateCommon.js updateCharacterGrid).
+    error_.clear();
+    making_ = true;
     session_->make_char(name_.value, std::uint8_t(create_slot_), std::uint16_t(hair_), std::uint16_t(color_), job, sex_);
 }
 
@@ -861,6 +924,7 @@ void LoginFlow::apply(const CharSession::Event& event) {
     switch (event.type) {
     case Type::list: break;
     case Type::made:
+        making_ = false;
         // CharEngine.js onCreationSuccess: back to the list with the new character.
         std::cerr << "login screen: made \"" << event.info.name << "\" (char " << event.char_id << ", slot "
                   << int(event.info.slot) << ")\n";
@@ -868,7 +932,11 @@ void LoginFlow::apply(const CharSession::Event& event) {
         focus_ = nullptr;
         set_stage(Stage::chars);
         break;
-    case Type::make_refused: show(messages_.get(make_refused_message(std::uint32_t(event.code)))); break;
+    case Type::make_refused:
+        making_ = false;
+        error_ = login_error(client::game_api::create_refused(event.code), "code " + std::to_string(event.code));
+        show(messages_.get(make_refused_message(std::uint32_t(event.code))));
+        break;
     case Type::delete_reserved:
         std::cerr << "login screen: deletion reserved, result " << event.code << ", " << event.seconds << " s\n";
         if (event.code != 1) {
@@ -886,13 +954,16 @@ void LoginFlow::apply(const CharSession::Event& event) {
     case Type::zone: ticket_ = session_->ticket(); break;
     case Type::select_refused:
         set_stage(Stage::chars);
+        error_ = login_error(LoginError::server_refused, "code " + std::to_string(event.code));
         show(messages_.get(select_refused_message(std::uint32_t(event.code))));
         break;
     case Type::map_unavailable:
         set_stage(Stage::chars);
+        error_ = login_error(LoginError::server_refused, "the map server is not available");
         show(messages_.get(1811));
         break;
     case Type::banned:
+        error_ = login_error(LoginError::server_refused, "code " + std::to_string(event.code));
         show(messages_.get(ban_message(std::uint32_t(event.code))), [this] { back_to_login(); });
         session_.reset();
         break;
@@ -909,6 +980,7 @@ void LoginFlow::apply(const CharSession::Event& event) {
         break;
     case Type::closed:
         if (!ticket_) {
+            error_ = login_error(LoginError::disconnected);
             show(messages_.get(2), [this] { back_to_login(); });
             session_.reset();
         }
@@ -1580,6 +1652,7 @@ bool LoginFlow::run_script(bool& quit) {
         return true;
     }
     const auto& step = steps_[step_];
+    if (!step.starts_with("wait") && !step.starts_with("until") && !step.starts_with("shot")) player_acted(); // agent
     const auto colon = step.find(':');
     const auto verb = step.substr(0, colon);
     const auto arg = colon == std::string::npos ? std::string{} : step.substr(colon + 1);
@@ -1682,6 +1755,115 @@ bool LoginFlow::run_script(bool& quit) {
     return true;
 }
 
+// --- agent: the steps of a plugin ---------------------------------------------
+
+LoginFlow::LoginView LoginFlow::login_view() const {
+    LoginView view;
+    view.error = error_;
+    // A message whose OK leads back to the login form stands for that form.
+    const bool over = modal_ && !modal_->confirm && !session_ && !enter_task_.valid() && !login_task_.valid() &&
+                      stage_ != Stage::servers;
+    if (asking() || (modal_ && modal_->confirm)) view.stage = LoginView::Stage::busy;
+    else if (over) view.stage = LoginView::Stage::login;
+    else switch (stage_) {
+        case Stage::login: view.stage = LoginView::Stage::login; break;
+        case Stage::logging_in: view.stage = LoginView::Stage::busy; break;
+        case Stage::servers: view.stage = LoginView::Stage::servers; break;
+        case Stage::entering:
+            view.stage = pin_ ? LoginView::Stage::pin_pad : LoginView::Stage::entering;
+            if (pin_) view.pin_action = client::game_api::pin_action(int(pin_->state));
+            // A state the table does not name still opens the pad (pad_mode()).
+            if (pin_ && view.pin_action == LoginView::PinAction::none) {
+                view.pin_action = pad_.mode() == PincodePad::Mode::create ? LoginView::PinAction::create : LoginView::PinAction::enter;
+            }
+            break;
+        case Stage::chars: view.stage = LoginView::Stage::chars; break;
+        case Stage::create: view.stage = making_ ? LoginView::Stage::busy : LoginView::Stage::create; break;
+        case Stage::selecting: view.stage = LoginView::Stage::entering; break;
+        }
+    if (stage_ != Stage::login && stage_ != Stage::logging_in) {
+        for (std::size_t i = 0; i < accepted_.servers.size(); ++i) {
+            view.servers.push_back({int(i), accepted_.servers[i].name, int(accepted_.servers[i].users)});
+        }
+    }
+    if (session_) {
+        view.max_slots = session_->usable_slots();
+        for (const auto& entry : session_->characters()) {
+            const auto& c = entry.info;
+            view.slots.push_back({int(c.slot), c.name, int(c.job), int(c.base_level), int(c.job_level), c.map});
+        }
+    }
+    return view;
+}
+
+client::control::Json LoginFlow::login_call(const std::string& method, const client::control::Json& params,
+                                            std::string& error) {
+    const auto view = login_view();
+    login_steps::Facts facts{view};
+    if (session_) {
+        for (const auto& entry : session_->characters()) {
+            if (entry.delete_at) facts.being_deleted.insert(int(entry.info.slot));
+        }
+    }
+    facts.account_known = !account_.user.empty();
+    facts.player_took_over = player_took_over_;
+    facts.password_refused = password_refused_;
+    facts.pin_refused = pin_refused_;
+    auto step = login_steps::parse(method, params, facts, error);
+    if (!step) return {};
+    if (modal_) click("ok"); // what the last step ended with
+    take_step(*step);
+    login_steps::wipe(step->password);
+    login_steps::wipe(step->pin);
+    return client::control::Json(client::control::Json::Object{});
+}
+
+// The same ways in as the player's clicks, so there is one set of checks and packets.
+void LoginFlow::take_step(const login_steps::Step& step) {
+    using Kind = login_steps::Step::Kind;
+    switch (step.kind) {
+    case Kind::login:
+        options_.plugins->plugin_account = step.user.has_value();
+        user_.value = step.user ? *step.user : account_.user;
+        password_.value = step.user ? step.password : account_.password;
+        start_login(true);
+        break;
+    case Kind::server: enter_server(std::size_t(step.index)); break;
+    case Kind::pin:
+        plugin_pin_ = true;
+        answer_pin(step.pin);
+        break;
+    case Kind::select:
+        move_from_.reset();
+        selected_slot_ = step.slot;
+        page_ = selected_slot_ / slots_per_page;
+        start_game();
+        break;
+    case Kind::create:
+        move_from_.reset();
+        set_stage(Stage::chars);
+        selected_slot_ = step.slot;
+        page_ = selected_slot_ / slots_per_page;
+        open_create();
+        name_.value = step.name;
+        race_ = step.doram ? Race::doram : Race::human;
+        sex_ = std::uint8_t(step.sex);
+        hair_ = step.hair_style;
+        color_ = step.hair_color;
+        make_char();
+        break;
+    }
+}
+
+// The worker scrambles it with the seed of this request (ro/pincode.hpp), as it does what the pad gives.
+void LoginFlow::answer_pin(std::string pin) {
+    if (!pin_) return;
+    error_.clear();
+    pin_->answer.set_value(std::move(pin));
+    pin_.reset();
+    pad_.close();
+}
+
 // --- the loop ----------------------------------------------------------------
 
 std::optional<ro::net::Ticket> LoginFlow::run() {
@@ -1693,11 +1875,29 @@ std::optional<ro::net::Ticket> LoginFlow::run() {
         now_ms_ = std::chrono::duration<double, std::milli>(Clock::now() - started).count();
         const Frame f = begin_frame(window_);
         const auto place = pad_place(f);
+        if (options_.plugins) options_.plugins->login_frame(login_view(), *this, double(SDL_GetTicks())); // agent
 
         SDL_Event event;
         while (SDL_PollEvent(&event)) {
             ui_scale::to_logical(event, window_); // dpi-scale: mouse in logical pixels
             cursor_.event(event, now_ms_);        // cursor: enter / leave, buttons
+            // agent: the emergency stop, whatever is on screen. As while typing: no plugin's own key works here.
+            if (options_.plugins && event.type == SDL_EVENT_KEY_DOWN &&
+                client::plugins::handle_key(&options_.plugins->host(), options_.bindings, event.key.key, event.key.mod, true, false)) {
+                player_acted();
+                continue;
+            }
+            // agent: the question about a plugin takes the player's keys and clicks. Only from here, never
+            // from a script or the control socket.
+            if (asking()) {
+                auto& consent = *options_.plugins->consent();
+                if (event.type == SDL_EVENT_KEY_DOWN) {
+                    consent_box_.key(consent, event.key.key, event.key.repeat);
+                } else if (event.type == SDL_EVENT_MOUSE_BUTTON_DOWN && event.button.button == SDL_BUTTON_LEFT) {
+                    consent_box_.mouse_down(consent, int(event.button.x), int(event.button.y));
+                }
+                if (event.type != SDL_EVENT_QUIT && event.type != SDL_EVENT_MOUSE_MOTION) continue;
+            }
             switch (event.type) {
             case SDL_EVENT_QUIT: closed = true; break;
             case SDL_EVENT_MOUSE_MOTION: mouse_ = ui::Rect{int(event.motion.x), int(event.motion.y), 1, 1}; break;
@@ -1705,6 +1905,7 @@ std::optional<ro::net::Ticket> LoginFlow::run() {
                 if (event.button.button != SDL_BUTTON_LEFT) break;
                 const int mx = int(event.button.x), my = int(event.button.y);
                 if (pad_.visible()) {
+                    player_acted();
                     const auto result = pad_.click(mx - place.x, my - place.y);
                     if (pin_ && result != PincodePad::Result::none) {
                         pin_->answer.set_value(result == PincodePad::Result::ok ? pad_.pin() : std::string{});
@@ -1716,7 +1917,7 @@ std::optional<ro::net::Ticket> LoginFlow::run() {
                 // The top panel first; a message box takes every click.
                 for (auto it = panels_.rbegin(); it != panels_.rend(); ++it) {
                     if (const auto* c = it->at(mx, my)) {
-                        if (c->enabled) click(c->id);
+                        if (c->enabled) player_acted(), click(c->id);
                         break;
                     }
                     if (modal_) break;
@@ -1724,9 +1925,11 @@ std::optional<ro::net::Ticket> LoginFlow::run() {
                 break;
             }
             case SDL_EVENT_TEXT_INPUT:
+                player_acted();
                 if (focus_ && !pad_.visible() && (!modal_ || focus_ == &modal_->field)) focus_->type(event.text.text);
                 break;
             case SDL_EVENT_KEY_DOWN:
+                player_acted();
                 if (pad_.visible()) {
                     if (event.key.key == SDLK_RETURN || event.key.key == SDLK_KP_ENTER) {
                         if (pad_.confirm() == PincodePad::Result::ok && pin_) {
@@ -1741,6 +1944,15 @@ std::optional<ro::net::Ticket> LoginFlow::run() {
                     }
                     break;
                 }
+                if (hotkeys::clipboard_key(event.key.key, event.key.mod) == hotkeys::ClipboardKey::paste) {
+                    if (char* held = event.key.repeat ? nullptr : SDL_GetClipboardText()) {
+                        if (focus_ && (!modal_ || focus_ == &modal_->field)) {
+                            for (const auto& one : hotkeys::pasted_characters(held)) focus_->type(one);
+                        }
+                        SDL_free(held);
+                    }
+                    break;
+                }
                 key(event.key.key);
                 break;
             default: break;
@@ -1748,7 +1960,8 @@ std::optional<ro::net::Ticket> LoginFlow::run() {
         }
         serve_control(f);
         bool script_quit = false;
-        run_script(script_quit);
+        if (!asking()) run_script(script_quit);
+        if (auto_login_pending_ && !asking()) auto_login();
         if (script_quit) closed = true;
 
         // Workers.
@@ -1759,11 +1972,14 @@ std::optional<ro::net::Ticket> LoginFlow::run() {
                 std::cerr << "login screen: " << error.what() << '\n';
                 status_.clear();
                 set_stage(Stage::login);
+                error_ = login_steps::refused(error.refusal);
+                if (plugin_password_ && error.refusal.source == ro::net::Refusal::Source::login_refused) password_refused_ = true;
                 show(refusal_text(error.refusal, messages_));
             } catch (const std::exception& error) {
                 std::cerr << "login screen: " << error.what() << '\n';
                 status_.clear();
                 set_stage(Stage::login);
+                error_ = login_error(LoginError::disconnected);
                 show(messages_.get(1) + "\n" + error.what());
             }
         }
@@ -1774,9 +1990,12 @@ std::optional<ro::net::Ticket> LoginFlow::run() {
                 entered(enter_task_.get());
             } catch (const ro::net::RefusedError& error) {
                 std::cerr << "login screen: " << error.what() << '\n';
+                error_ = login_steps::refused(error.refusal);
+                if (plugin_pin_ && error.refusal.source == ro::net::Refusal::Source::pincode) pin_refused_ = true;
                 show(refusal_text(error.refusal, messages_), [this] { back_to_login(); });
             } catch (const std::exception& error) {
                 std::cerr << "login screen: " << error.what() << '\n';
+                error_ = login_error(LoginError::disconnected);
                 show(messages_.get(2) + "\n" + error.what(), [this] { back_to_login(); });
             }
         }
@@ -1788,6 +2007,11 @@ std::optional<ro::net::Ticket> LoginFlow::run() {
                 pin_->shown = true;
                 channel_->request.reset();
                 pad_.open(pad_mode(pin_->state), pin_->seed, pad_prompt(pin_->state, pin_->what));
+                using ro::protocol::PincodeStep;
+                if (const auto why = PincodeStep(pin_->state); why == PincodeStep::wrong || why == PincodeStep::illegal) {
+                    error_ = login_error(LoginError::pin_rejected);
+                    pin_refused_ = pin_refused_ || plugin_pin_;
+                }
                 if (options_.trace) std::cerr << "login screen: keypad for state " << pin_->state << '\n';
             }
         }
@@ -1795,7 +2019,7 @@ std::optional<ro::net::Ticket> LoginFlow::run() {
         if (session_) {
             for (const auto& e : session_->poll()) apply(e);
         }
-        if (auto_select_pending_ && session_ && stage_ == Stage::chars && !modal_) {
+        if (!asking() && auto_select_pending_ && session_ && stage_ == Stage::chars && !modal_) {
             auto_select_pending_ = false;
             const auto& characters = session_->characters();
             const auto chosen = std::ranges::find_if(characters, [&](const ro::net::CharEntry& c) {
@@ -1831,6 +2055,15 @@ std::optional<ro::net::Ticket> LoginFlow::run() {
                           f.height, neon_seconds);
             overlay_.draw(image.image, place.x, place.y, f.width, f.height);
         }
+        // agent: over everything but the cursor, and not one of panels_, whose controls a script can click.
+        const Panel* question = nullptr;
+        if (asking()) {
+            question = &consent_box_.panel(text_, *options_.plugins->consent(), f.width, f.height, mouse_);
+            const auto& image = question->image.image;
+            overlay_.neon(float(question->x), float(question->y), float(image.width), float(image.height), f.width, f.height,
+                          neon_seconds);
+            overlay_.draw(image, question->x, question->y, f.width, f.height);
+        }
         // cursor: DEFAULT, CLICK over an enabled control of the top panel
         // (CursorManager.js bindMouseEvents), drawn over everything.
         if (mouse_ && (!cursor_moved_ || cursor_moved_->x != mouse_->x || cursor_moved_->y != mouse_->y)) {
@@ -1840,11 +2073,14 @@ std::optional<ro::net::Ticket> LoginFlow::run() {
         {
             game_cursor::Scene scene;
             // ui-finish: the PIN keypad's keys and buttons take CLICK too.
-            if (mouse_ && pad_.visible()) {
+            if (question) {
+                const auto* c = mouse_ ? question->at(mouse_->x, mouse_->y) : nullptr;
+                scene.ui_clickable = c && c->enabled;
+            } else if (mouse_ && pad_.visible()) {
                 const auto pad_at = pad_place(f);
                 scene.ui_clickable = pad_.on_button(mouse_->x - pad_at.x, mouse_->y - pad_at.y);
             }
-            if (mouse_ && !pad_.visible()) {
+            if (!question && mouse_ && !pad_.visible()) {
                 for (auto it = panels_.rbegin(); it != panels_.rend(); ++it) {
                     if (const auto* c = it->at(mouse_->x, mouse_->y)) {
                         scene.ui_clickable = c->enabled;
@@ -1868,6 +2104,11 @@ std::optional<ro::net::Ticket> LoginFlow::run() {
         SDL_GL_SwapWindow(window_);
         if (bgm_) bgm_->update();
         audio_.update();
+        // frame_pace.hpp: no more than 60 a second while another window has the keyboard.
+        if (window_view_.look(window_) != frame_pace::View::played) {
+            if (const auto wait = pass_beat_.wait(SDL_GetTicksNS(), frame_pace::hidden_passes)) SDL_DelayNS(wait);
+            (void)pass_beat_.due(SDL_GetTicksNS(), frame_pace::hidden_passes);
+        }
     }
     if (ticket_) {
         // review client#22: back from the game (resume) the form was never

@@ -1,0 +1,121 @@
+# yaml-language-server: $schema=../../schemas/job.schema.json
+# ============================================================================
+# 劍士 → 騎士 → 騎士領主 → 盧恩騎士 → 盧恩龍爵：雙手劍、怪物互擊
+#
+# 拿雙手劍，貼身打。從一轉到四轉都用這一份。
+# 拿長矛請用 dragon_knight_spear.yaml，騎龍噴龍息請用 dragon_knight_breath.yaml。
+# 還沒學會的技能會自動略過。不想用的招，在那幾行前面加 #。
+# ============================================================================
+
+combat:
+  preferred_distance: 1
+  max_distance: 2
+  kite_when_closer_than: 0
+  basic_attack_fallback: true
+
+# 缺少狀態時自動補上
+buffs:
+  - skill: 霸體               # 被圍時才開，避免一直被打斷
+    use_learned_max: true
+    sp_above: 20%
+    min_aggressives: 2
+    when_status_missing: [霸體]
+
+  - skill: 雙手劍攻擊速度增加 # 要拿雙手劍
+    use_learned_max: true
+    sp_above: 25%
+    when_status_missing: [雙手劍攻擊速度增加]
+
+  - skill: 雙劍挌擋           # 騎士領主，要拿雙手劍。被打時才開
+    use_learned_max: true
+    sp_above: 25%
+    min_aggressives: 1
+    when_status_missing: [104]   # 雙劍挌擋的狀態
+
+  - skill: 靈氣劍             # 騎士領主
+    use_learned_max: true
+    sp_above: 30%
+    when_status_missing: [靈氣劍]
+
+  - skill: 集中攻擊           # 攻擊變高、防禦變低，HP 夠才開
+    use_learned_max: true
+    sp_above: 30%
+    hp_above: 60%
+    when_status_missing: [集中攻擊]
+
+  - skill: 魔力劍             # 三轉
+    use_learned_max: true
+    sp_above: 30%
+    when_status_missing: [魔力劍]
+
+  - skill: 死侍武器           # 四轉，還會補 AP
+    use_learned_max: true
+    sp_above: 30%
+    when_status_missing: [死侍武器]
+
+  - skill: 活力之源           # 四轉，要 125 點 AP。每次出手會扣 HP
+    use_learned_max: true
+    sp_above: 30%
+    ap_above: 124
+    hp_above: 70%
+    when_status_missing: [活力之源]
+
+# 攻擊技能。由上往下選第一個符合條件的
+attack_skills:
+  # 四轉：兩隻以上先用範圍技
+  - skill: 橫揮斬             # 要拿雙手劍
+    use_learned_max: true
+    sp_above: 25%
+    min_safe_hits: 2
+
+  - skill: 狂暴粉碎           # 雙手劍型沒有點這一招，會自動略過
+    use_learned_max: true
+    sp_above: 25%
+
+  - skill: 風暴斬擊           # 打單隻
+    use_learned_max: true
+    sp_above: 25%
+
+  - skill: 橫揮斬             # 還沒學到風暴斬擊時，單隻也用
+    use_learned_max: true
+    sp_above: 40%
+
+  # 三轉
+  - skill: 致命爆裂           # 以自己為中心
+    use_learned_max: true
+    sp_above: 25%
+    min_safe_hits: 2
+
+  - skill: 風壓飛刃           # 以自己為中心
+    use_learned_max: true
+    sp_above: 25%
+    min_safe_hits: 2
+
+  - skill: 音速衝擊波         # 打單隻
+    use_learned_max: true
+    sp_above: 40%
+
+  - skill: 致命爆裂           # 還沒學音速衝擊波時，單隻也用
+    use_learned_max: true
+    sp_above: 50%
+
+  # 進階二轉以下
+  - skill: 怪物互擊
+    use_learned_max: true
+    sp_above: 25%
+    min_safe_hits: 2
+
+  - skill: 怒爆
+    use_learned_max: true
+    sp_above: 35%
+    min_safe_hits: 3
+    min_hp_after: 50%
+
+  - skill: 怪物互擊           # 單隻也比狂擊痛，SP 多才用
+    use_learned_max: true
+    sp_above: 50%
+
+  - skill: 狂擊
+    use_learned_max: true
+    sp_above: 25%
+    min_sp_after: 15%

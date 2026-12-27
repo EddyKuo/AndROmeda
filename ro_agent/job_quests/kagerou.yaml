@@ -1,0 +1,285 @@
+# 日影忍者（忍者的極限突破，男性）。女性的月影忍者走同一條路，見 oboro.yaml。格式見 README.md。
+# 看得到的進度是任務編號；做完的考驗會從任務視窗消失，祇園首領只會列出還沒做的，所以每次都選清單裡的第一個。
+job: Kagerou
+name: 日影忍者
+from: Ninja
+ready: true
+quest_ids: [5131, 5132, 5133, 5134, 5135, 5136, 5137, 5138, 5139, 5140, 5141, 5142, 5143, 5144, 5145, 5146]
+script: npc/re/jobs/2e/kagerou_oboro.txt
+more_scripts: [npc/merchants/refine.txt]
+never_sell: [1011, 13074]
+pre:
+  base_level: 99
+  job_level: 70
+  skill_points: 0      # 最後轉職時查
+  sex: male
+  other: [負重要空 200]
+  bring: []
+  empty_handed: false
+  zeny: 30000          # 二級金屬 25 個 25,000，加上蝴蝶翅膀
+steps:
+- when: {no_quest: true}
+  do: talk
+  npc: {name: 忍者公會的秘密通道, map: que_ng, x: 28, y: 156, touch: true}
+  nearest_town: amatsu
+  next: {quest: 5131}
+  source: kagerou_oboro.txt:19-63
+# --- 知識考驗：五十題抽十題，錯一題以內過關 ---
+- when: {quest_any: [5135, 5136, 5139], region: {map: job_ko, x: [64, 87], y: [118, 130]}}
+  do: talk
+  npc: {name: 庫烏佳-加伊, map: job_ko, x: 81, y: 124, touch: false}
+  answers:
+  - {zh: "你不是……", en: "Aren't you..."}
+  - {zh: "是", en: "Yes"}
+  - {ask: "轉職大師的 DEX + LUK 總和是多少？", ask_en: "What is the DEX + LUK total for a Job Master?", zh: "10", en: "10"}
+  - {ask: "忍者的最高職業等級是多少？", ask_en: "What is the highest job level for a ninja?", zh: "70", en: "70"}
+  - {ask: "要精通投擲金幣技能，需要多少技能點數？", ask_en: "How many skill points do you need to master the Throw Coins skill?", zh: "35", en: "35"}
+  - {ask: "下列哪一個是分身術 10 級正確的迴避數與效果持續時間？", ask_en: "Which of the following is the correct number of Evasion and effect duration for Mirror Image level 10?", zh: "最多 5 次與 240 秒", en: "Up to 5 and 240 seconds"}
+  - {ask: "要精通金蟬脫殼，需要多少技能點數？", ask_en: "How many skill points do you need to master the Cicada Skin Shed?", zh: "5", en: "5"}
+  - {ask: "如果小刀投擲修練是 7 級，飛鏢攻擊會增加多少 ATK？", ask_en: "If Dagger Throwing Practice is at 7, how much ATK is added to Shuriken attacks?", zh: "21", en: "21"}
+  - {ask: "投擲飛鏢的基本攻擊距離是多少？", ask_en: "What is the basic attack range for Throw Shuriken?", zh: "9 格", en: "9 blocks"}
+  - {ask: "影子跳躍的最大移動距離是多少？", ask_en: "What is the maximum moving range of Shadow Leap?", zh: "9 格", en: "9 blocks"}
+  - {ask: "投擲金幣 6 級要消耗多少金錢？", ask_en: "How much money is used for Throw Coins level 6?", zh: "3000-6000", en: "3000-6000"}
+  - {ask: "想提升一閃技能的 ATK，最重要的是什麼？", ask_en: "What is the most important aspect of increasing ATK for the Killing Strike skill?", zh: "MAXHP", en: "MAXHP"}
+  - {ask: "達到 STR 能力值後，下列哪一項不是會獲得的效果？", ask_en: "What is not the effect you get after reaching the STR status?", zh: "魔法攻擊增加", en: "Magic attack increase"}
+  - {ask: "達到 INT 能力值後，下列哪一項不是會獲得的效果？", ask_en: "What is not the effect you get after reaching the INT status?", zh: "法杖攻擊增加", en: "Staff attack increase"}
+  - {ask: "達到 DEX 能力值後，下列哪一項不是會獲得的效果？", ask_en: "What is not the effect you get after reaching the DEX status?", zh: "迴避增加", en: "Evasion increase"}
+  - {ask: "達到 AGI 能力值後，下列哪一項不是會獲得的效果？", ask_en: "What is not the effect you get after reaching the AGI status?", zh: "命中增加", en: "Accuracy increase"}
+  - {ask: "達到 VIT 能力值後，下列哪一項不是會獲得的效果？", ask_en: "What is not the effect you get after reaching the VIT status?", zh: "攻擊增加", en: "Attack increase"}
+  - {ask: "達到 LUK 能力值後，下列哪一項不是會獲得的效果？", ask_en: "What is not the effect you get after reaching the LUK status?", zh: "魔法傷害減少", en: "Magic damage decrease"}
+  - {ask: "要強化一閃的攻擊，必須在鞋子上插卡片。下列哪一張是適合插的卡片？", ask_en: "You need to equip a card to your shoes to enhance Killing Strike attack. Which of the following is the appropriate card to equip?", zh: "黑狐卡片", en: "Matyr Card"}
+  - {ask: "使用忍者技能需要觸媒。下列哪一個技能不需要觸媒？", ask_en: "You need a catalyst to use ninja skills. Which of the following skills does not need a catalyst?", zh: "火炎花", en: "Flaming Petals"}
+  - {ask: "使用忍氣 5 級時，STR/INT 會提升多少？", ask_en: "How much does STR/INT go up when Ninja Aura level 5 is used?", zh: "5", en: "5"}
+  - {ask: "你正在狩獵獸人戰士。你會使用哪一種飛刀？", ask_en: "You are hunting the Orc Warrior. Which Kunai would you use?", zh: "Heat Wave Kunai", en: "Heat Wave Kunai"}
+  - {ask: "忍者公會位在哪個村莊？", ask_en: "Which village is the Ninja Guild located in?", zh: "天津", en: "Amatsu"}
+  - {ask: "忍者要如何轉職？", ask_en: "How do Ninjas get promoted?", zh: "None", en: "None"}
+  - {ask: "我們第一次見面時，我旁邊有什麼？", ask_en: "What was next to me when you first met me?", zh: "火盆", en: "A brazier"}
+  - {ask: "要學會一閃技能，小刀投擲修練必須達到幾級？", ask_en: "What is the level of Dagger Throwing Practice you have to reach to learn the Killing Strike skill?", zh: "7", en: "7"}
+  - {ask: "投擲飛刀會對魔物造成幾次攻擊？", ask_en: "How many hits does a Throw Kunai give to a monster?", zh: "3", en: "3"}
+  - {ask: "當你的初風為 4 級時，MATK 和攻擊距離分別是多少？", ask_en: "When your First Wind is at level 4, what will go with the MATK and range?", zh: "MATK500，8 格", en: "MATK500, 8 blocks"}
+  - {ask: "小刀投擲修練 7 級時，下列哪一個技能學不起來？", ask_en: "Which of the following skills can't you learn at Dagger Throwing Practice level 7?", zh: "投擲金幣", en: "Throw Coins"}
+  - {ask: "要學會投擲金幣技能，小刀投擲修練必須達到幾級？", ask_en: "What level do you have to be in Dagger Throwing Practice in order to learn the Throw Coins skill?", zh: "10", en: "10"}
+  - {ask: "爆炎龍的攻擊範圍是多少？", ask_en: "What is the attack range for the Exploding Dragon?", zh: "5*5", en: "5*5"}
+  - {ask: "水遁 7 級的效果時間有多久？", ask_en: "How long is the effect time for the Watery Evasion level 7 skill?", zh: "45 秒", en: "45 seconds"}
+  - {ask: "鎌鼬 4 級的攻擊效果是什麼？", ask_en: "What is the attack effect for Haze Slasher level 4?", zh: "140%", en: "140%"}
+  - {ask: "風魔熱火飛鏢具備多大的威力？", ask_en: "How much power is in the Huuma Blaze Shuriken weapon?", zh: "火球術 5，DEX-2", en: "Fireball 5 , DEX-2"}
+  - {ask: "利劍這把武器具備多大的威力？", ask_en: "How much power is in the Murasame weapon?", zh: "人形爆擊 +10", en: "Human critical +10"}
+  - {ask: "火炎陣 10 級最多可以命中幾次？", ask_en: "What is the maximum hit number for Blaze Shield level 10?", zh: "9", en: "9"}
+  - {ask: "雷擊碎的屬性是什麼？", ask_en: "What is the property of the Lightning Jolt?", zh: "風", en: "Wind"}
+  - {ask: "你要製作對付小型魔物的武器。最適合使用哪一張卡片？", ask_en: "You are creating a weapon for small monsters. What is the best card to use?", zh: "Desert Wolf Card", en: "Desert Wolf Card"}
+  - {ask: "你要製作對付中型魔物的武器。最適合使用哪一張卡片？", ask_en: "You are creating a weapon for mid-sized monsters. What is the best card to use?", zh: "邪骸礦工卡片", en: "Skel Woker Card"}
+  - {ask: "你要製作對付大型魔物的武器。最適合使用哪一張卡片？", ask_en: "You are creating a weapon for huge monsters. What is the best card to use?", zh: "Minorous Card", en: "Minorous Card"}
+  - {ask: "哪一位 NPC 負責幫你轉職？", ask_en: "Which NPC promotes you?", zh: "女武神", en: "Valkyrie"}
+  - {ask: "使用火炎陣技能需要哪一種觸媒？", ask_en: "Which catalyst do you need to use the Blaze Shield skill?", zh: "Flame Stone", en: "Flame Stone"}
+  - {ask: "下列哪一個不是水遁技能的效果？", ask_en: "Which of the following is not an effect of the Watery Evasion skill?", zh: "VIT 減少", en: "VIT decrease"}
+  - {ask: "下列技能與屬性的配對，哪一個是錯誤的？", ask_en: "Which of the following matches are incorrect for skill and property?", zh: "冰閃槍－地", en: "Freezing Spear-Ground"}
+  - {ask: "攻擊地屬性的敵人時，下列哪一個技能最有效？", ask_en: "Which of the following is the best skill to use when attacking a ground property enemy?", zh: "爆炎龍", en: "Exploding Dragon"}
+  - {ask: "要學會爆炎龍技能，忍術修練必須達到幾級？", ask_en: "Which Ninja Mastery skill level do you need to learn the Exploding Dragon skill?", zh: "10", en: "10"}
+  - {ask: "精通榻榻米翻轉時，攻擊範圍是多少？", ask_en: "What is the attack range when you master Flip Tatami?", zh: "3", en: "3"}
+  - {ask: "鐵匠凱巴拉無法製作下列哪一種武器？", ask_en: "What weapon cannot be made by the blacksmith Khaibara?", zh: "風魔翼飛鏢", en: "Humma Wing Shuriken"}
+  - {ask: "下列哪一組是製作垂冰飛刀所需材料的正確搭配？", ask_en: "Which of the following correctly matches material needed to make a Icicle Kunai?", zh: "8個雨雲飛鏢，2個冰閃石", en: "8 Nimbus Shuriken, 2 Ice Stone"}
+  - {ask: "下列哪一種飛刀對地屬性魔物三葉鐵甲蟲的傷害最大？", ask_en: "Which of the following Kunai will give the most damage to the ground property monster, Porcellio?", zh: "Heat Wave Kunai", en: "Heat Wave Kunai"}
+  - {ask: "下列哪一位鐵匠不製作忍者道具？", ask_en: "Which of the following blacksmiths do not create ninja items?", zh: "愛庫", en: "Aiku"}
+  - {ask: "在忍者轉職任務中遇到的可疑男子叫什麼名字？", ask_en: "What is the name of the suspicious man you can meet during the Ninja job change quest?", zh: "Red Leopard Joe", en: "Red Leopard Joe"}
+  next: {quest: 5135, map: job_ko, at: [16, 113]}
+  source: kagerou_oboro.txt:758-992
+# --- 生存考驗：四十格的擲骰子遊戲，每格是自己的一小間，走上告示牌就擲 ---
+- when: {quest_any: [5135, 5137, 5140, 5141], region: {map: job_ko, x: [16, 65], y: [14, 61]}}
+  do: talk
+  npc: {name: 告示牌, map: job_ko, x: 57, y: 16, touch: true}
+  signs: [[57, 16], [49, 16], [41, 16], [33, 16], [25, 16], [17, 16], [17, 24], [17, 32], [17, 40], [17, 48], [17, 56], [22, 60], [30, 60], [38, 60], [46, 60], [54, 60], [62, 60], [62, 51], [62, 43], [62, 35], [62, 27], [57, 23], [49, 23], [41, 23], [33, 23], [25, 23], [25, 32], [25, 40], [25, 48], [30, 52], [38, 52], [46, 52], [54, 52], [54, 43], [54, 35], [49, 31], [41, 31], [33, 31], [33, 40], [38, 44], [46, 41]]
+  answers:
+  - {zh: "開始考驗。", en: "Start the test."}
+  - {zh: "使用10 LP", en: "Use 10 LP"}
+  - {zh: "使用5 LP", en: "Use 5 LP"}
+  - {zh: "出石頭。", en: "Give rock."}
+  - {zh: "繼續擲骰子。", en: "Continue to roll the dice."}
+  - {zh: "移動到第29格", en: "Move to block 29"}   # 第 30 格是陷阱，會退回第 9 格
+  - {zh: "移動到第38格", en: "Move to block 38"}
+  - {zh: "支付LP。", en: "Pay LP."}      # 第 33 格：直接到第 39 格，六次有五次過關
+  - {zh: "照規則來。", en: "Go by the rules."}
+  - {zh: "不設置。", en: "Do not install."}
+  - {zh: "什麼都不做。", en: "Do nothing."}
+  - {zh: "擲第一顆骰子。", en: "Roll the first dice."}
+  - {zh: "擲第二顆骰子。", en: "Roll the second dice."}
+  - {zh: "擲骰子。", en: "Roll the Dice."}
+  - {zh: "擲骰子。", en: "Roll the dice."}
+  retry: 200
+  next: {quest: 5135, map: job_ko, at: [35, 113]}
+  source: kagerou_oboro.txt:994-1924
+# --- 武器考驗：把二級金屬熔成短劍，精煉到 +7 ---
+- when: {quest: 5145, refined: {13074: 7}, region: &forge {map: job_ko, x: [112, 131], y: [118, 130]}}
+  do: talk
+  npc: &joe {name: 紅豹喬伊, map: job_ko, x: 127, y: 125, touch: false}
+  wear: [13074]
+  answers:
+  - {zh: "在這裡。", en: "Here it is."}
+  - {zh: "是", en: "Yes"}
+  next: {quest: 5135}
+  source: kagerou_oboro.txt:2044-2175
+- when: {quest: 5145, region: *forge}
+  do: talk
+  npc: {name: 精煉工具, map: job_ko, x: 121, y: 121, touch: false}
+  wear: [13074]
+  answers:
+  - {zh: "開始精煉。", en: "Start refining."}
+  - {zh: "繼續。", en: "Continue."}
+  retry: 300           # +5 以前必成，之後四成、三成，失敗退一級
+  gives: [{item: 13074, count: 1, refine: 7}]
+  next: {quest: 5145}
+  source: kagerou_oboro.txt:2409-2510
+- when: {quest: 5143, region: *forge}
+  do: talk
+  npc: *joe
+  answers:
+  - {zh: "好，我完成了。", en: "Yes, I'm done."}
+  next: {quest: 5145}
+  source: kagerou_oboro.txt:2020-2043
+- when: {quest: 5142, has: {1011: 25}, region: *forge}
+  do: talk
+  npc: {name: 製作工具, map: job_ko, x: 131, y: 124, touch: false}
+  answers:
+  - {zh: "熔化強化武器金屬-級數二。", en: "Melt Emveretarcon."}
+  - {zh: "短劍模具", en: "Dagger Mold"}
+  - {by_turns: [{zh: "研磨武器", en: "Grind the weapon"}, {zh: "淬火武器", en: "Temper the weapon"}], times: 13}
+  - {zh: "Final Touches", en: "Final Touches"}
+  pages: 400
+  gives: [{item: 13074, count: 1}]
+  next: {quest: 5143}
+  source: kagerou_oboro.txt:2247-2404
+- when: {quest: 5142, region: *forge}      # 百分之一會做壞，金屬要重買
+  do: talk
+  npc: {name: 抽屜, map: job_ko, x: 117, y: 128, touch: false}
+  answers:
+  - {zh: "試著操作看看。", en: "Try to operate it."}
+  next: {map: amatsu, at: [147, 136]}
+  source: kagerou_oboro.txt:2235-2244
+- when: {quest: 5138, region: *forge}
+  do: talk
+  npc: *joe
+  answers:
+  - {zh: "真的好久不見了，喬伊。", en: "Long time indeed, Joe."}
+  - {zh: "真的嗎？在艾音布羅克？", en: "Really? At Einbroch?"}
+  next: {quest: 5142}
+  source: kagerou_oboro.txt:1928-2010
+- when: {quest: 5135, region: *forge}      # 考完了，他送我們回去
+  do: talk
+  npc: *joe
+  next: {map: job_ko, at: [26, 104]}
+  source: kagerou_oboro.txt:2168-2173
+# --- 戰鬥考驗：一大群假目標裡只有一隻叫「一族的秘密」 ---
+- when: {quest: 5146, order: 1, region: &field {map: job_ko, x: [104, 175], y: [18, 83]}}
+  do: talk
+  npc: {name: 祇園首領, map: job_ko, x: 148, y: 46, touch: false}
+  needs_room: {slots: 1, weight: 200}
+  next: {job: Kagerou}
+  source: kagerou_oboro.txt:2516-2657
+- when: {quest: 5146, region: *field}
+  do: trial
+  next: {quest: 5146, order: 1}
+  trial_data:
+    kind: seek
+    map: job_ko
+    box: [104, 18, 175, 83]
+    kill: {name_zh: "一族的秘密", name_en: "Clan Secret"}
+    places: [[142, 24], [130, 34], [140, 38], [125, 44], [118, 56], [108, 62], [122, 66], [134, 60], [145, 56], [158, 46], [163, 42], [166, 54], [160, 64], [150, 70], [136, 74], [120, 74], [140, 80]]
+  source: kagerou_oboro.txt:2685-2757
+# --- 祇園首領 ---
+- when: {quest: 5131, map: job_ko}
+  do: talk
+  npc: &gion {name: 祇園首領, map: job_ko, x: 25, y: 115, touch: false}
+  answers: &story
+  - {zh: "跟她說話。", en: "Talk to him."}
+  - {zh: "不好意思……這裡是哪裡？", en: "Excuse me... where am I?"}
+  - {zh: "他們後來怎麼了？", en: "What happened to them?"}
+  - {zh: "我是忍者。", en: "I'm a Ninja."}
+  - {zh: "問題？", en: "Problem?"}
+  - {zh: "他們真的很忠誠呢。", en: "They were really loyal people."}
+  - {zh: "………", en: "........."}
+  - {zh: "我需要你的教導。", en: "I need your teaching."}
+  - {zh: "4項考驗？", en: "4 tests?"}
+  - {zh: "知識考驗", en: "Test of Knowledge", times: 1}
+  - {zh: "生存考驗", en: "Test of Survival", times: 1}
+  - {zh: "武器考驗", en: "Test of Weaponry", times: 1}
+  - {zh: "戰鬥考驗", en: "Test of Battle", times: 1}
+  - {zh: "熟悉的面孔？", en: "Familiar face?"}
+  - {zh: "後來怎麼樣了？", en: "How did it go afterwards?"}
+  - {zh: "請繼續說一族的故事。", en: "Please continue with the clan story."}
+  - {zh: "這個男人是誰？", en: "Who is this man?"}
+  - {zh: "可以繼續說故事嗎？", en: "Will you continue the story?"}
+  - {zh: "聽起來是個怪人。", en: "Sounds like an odd person."}
+  - {zh: "後來怎麼了？", en: "What happened after?"}
+  - {zh: "我想回到考驗場地。", en: "I want to go back to test site."}
+  - {zh: "回到考驗場地。", en: "Go back to the test site."}
+  needs_room: {slots: 3, weight: 100}
+  next: {quest: 5132}
+  source: kagerou_oboro.txt:100-756
+- when: {quest: 5132, map: job_ko}
+  do: talk
+  npc: *gion
+  answers: *story
+  next: {quest: 5133}
+- when: {quest: 5133, map: job_ko}
+  do: talk
+  npc: *gion
+  answers: *story
+  next: {quest: 5134, map: amatsu, at: [147, 136]}
+- when: {quest: 5134, map: job_ko}
+  do: talk
+  npc: *gion
+  answers: *story
+  next: {quest: 5135}
+- when: {quest_any: [5136, 5139], map: job_ko}
+  do: talk
+  npc: *gion
+  answers: *story
+  next: {quest: 5136, map: job_ko, at: [72, 128]}
+- when: {quest_any: [5137, 5140, 5141], map: job_ko}
+  do: talk
+  npc: *gion
+  answers: *story
+  next: {quest: 5137, map: job_ko, at: [62, 16]}
+- when: {quest_any: [5138, 5142, 5143, 5145], map: job_ko}
+  do: talk
+  npc: *gion
+  answers: *story
+  next: {map: job_ko, at: [121, 129]}
+- when: {quest: 5146, map: job_ko}
+  do: talk
+  npc: *gion
+  answers: *story
+  next: {quest: 5146, map: job_ko, at: [142, 20]}
+- when: {quest: 5135, map: job_ko}
+  do: talk
+  npc: *gion
+  answers: *story
+  inputs: [{kind: text, value: "忍", free: true}]
+  retry: 12
+  next: {quest_any: [5136, 5137, 5138, 5146], one_by_one: true}
+- when: {quest_any: [5134, 5142], lacks: {1011: 25}, zeny: 25000}
+  do: talk
+  npc: {name: 克里斯多福, map: geffen_in, x: 110, y: 172, touch: false}
+  nearest_town: geffen
+  answers:
+  - {zh: "購買金屬", en: "Purchase Metal"}
+  - {zh: "強化武器金屬-級數二 - 1000 Zeny。", en: "Emveretarcon - 1000z."}
+  inputs: [{kind: number, value: 25}]
+  cost: 25000
+  needs_room: {slots: 1, weight: 500}
+  gives: [{item: 1011, count: 25}]
+  source: npc/merchants/refine.txt:24-260
+- when: {quest_any: [5134, 5142], lacks: {1011: 25}}
+  do: gather
+  items: []
+  zeny: 25500          # 錢不夠時先去打怪賺
+- when: {quest_any: [5131, 5132, 5133, 5134, 5135, 5136, 5137, 5138, 5139, 5140, 5141, 5142, 5143, 5145, 5146]}
+  do: talk
+  npc: {name: 有圖畫的牆壁, map: que_ng, x: 21, y: 76, touch: false}
+  nearest_town: amatsu
+  answers:
+  - {zh: "用手摸摸畫。", en: "Touch the drawing with your hand."}
+  - {zh: "進去。", en: "Enter."}
+  next: {map: job_ko, at: [26, 111]}
+  source: kagerou_oboro.txt:65-97
+reward: [{item: 13075, count: 1}]
+

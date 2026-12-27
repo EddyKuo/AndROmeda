@@ -20,7 +20,7 @@
 | `inventory_window.*` | 背包（Alt+E）：三個分頁、圖示與數量、負重；倉庫和手推車也用同一個視窗類別 |
 | `equip_window.*` | 裝備視窗（Alt+Q）：一般與服飾／影子兩頁、角色立繪、箭矢，雙擊卸下；同檔還有丟東西時的數量輸入框 `AmountPrompt` |
 | `item_tooltip.*` | 滑鼠停在物品上的說明框：名稱、備註、插著的卡片、物品說明文字 |
-| `item_source.hpp` | 把背包、手推車、倉庫的物品轉成說明框要的資料，給各種商店清單共用 |
+| `item_source.hpp` | 把背包、手推車、倉庫的物品轉成說明框要的資料，也能轉回來給物品資訊視窗用 |
 | `item_pick_window.*` | 伺服器要玩家「選一個物品」的視窗：孵化寵物蛋、鑑定、插卡、武器精煉、修理 |
 | `equip_misc_data.*` | Esc 選單、查看他人裝備、裝備切換、造箭與製作清單的封包和狀態 |
 | `equip_misc_windows.*` | 持有 `misc_windows` 那些視窗，轉送輸入和繪製 |
@@ -109,6 +109,7 @@
 | `command_table.*` | client 處理的 `/` 指令分類表：視窗、同伴、隊伍好友、公會、聊天室商店、設定 |
 | `command_menu.*` | 小地圖左邊「指令」按鈕打開的選單，點了直接執行，或填進聊天列等玩家補完 |
 | `coverage_extras.*` | `/who`、`/where`、`/memo`、`/ex`、排行榜與 GM 等聊天指令；另有傳送點清單、自動念咒選單、NPC 進度條、連線保持和多種系統訊息 |
+| `plugin_ui_window.*` | 外掛視窗（`/plugin`）：啟動與停止、權限、花費上限，以及外掛自己的面板。用 `--plugin-policy` 啟動時沒有這個視窗：小地圖旁的「Agent」按鈕和 `/plugin` 直接開關外掛的面板，暫停或停止的原因和「繼續」「開始」顯示在面板最上面 |
 | `settings_window.*` | 設定（Alt+O：音量、介面縮放、視窗光框、HD 材質、超取樣等）、表情選單（Alt+L）、指令說明（`/help`） |
 | `standing_resurrection.hpp` | 死亡選單何時出現「原地復活」（背包裡有齊格飛的代幣等條件） |
 
@@ -122,10 +123,10 @@
 - 伺服器打開、等待回覆的視窗（製作清單、露天商店等），關閉時一定要送取消。
 - 有快捷鍵就加在 `../app/key_bindings.cpp`。
 - 部分視窗讀建置時產生的表（`world_info.tsv`、`ui_partials.tsv` 等，由 `tools/datagen/` 的 `build_*.py` 產生）；這些表不進 Git。
-- 相關 CTest：`ro_gps_test`、`ro_map_monsters_test`、`ro_command_table_test`、`ro_item_tooltip_test`、`ro_shop_hover_test`、`ro_shops_inv_test`、`ro_social_test`、`ro_memorial_test`、`ro_bg_queue_test`、`ro_coverage_extras_test`、`ro_skill_desc_test`、`ro_achievement_date_test`、`ro_final_polish_test`、`ro_gameplay_fix_test`、`ro_fx_family_test`、`ro_guild_skill_test`、`ro_unit_counters_test`。
+- 相關 CTest：`ro_gps_test`、`ro_map_monsters_test`、`ro_command_table_test`、`ro_item_tooltip_test`、`ro_item_hover_test`、`ro_shop_hover_test`、`ro_shops_inv_test`、`ro_social_test`、`ro_memorial_test`、`ro_bg_queue_test`、`ro_coverage_extras_test`、`ro_skill_desc_test`、`ro_achievement_date_test`、`ro_final_polish_test`、`ro_gameplay_fix_test`、`ro_fx_family_test`、`ro_guild_skill_test`、`ro_unit_counters_test`。
 
 ```powershell
-ctest --test-dir build -C Release -R "^ro_(gps|map_monsters|command_table|item_tooltip|shop|social|memorial|bg_queue)"
+ctest --test-dir build -C Release -R "^ro_(gps|map_monsters|command_table|item_tooltip|item_hover|shop|social|memorial|bg_queue)"
 ```
 
 ## 相關文件

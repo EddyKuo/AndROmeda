@@ -1,6 +1,7 @@
 // M1 acceptance (docs/2-dev/22-server/227-csharp-server-prd.md §7 M1) over real sockets.
 using System.Buffers.Binary;
 using System.Text;
+using RoServer.Core.Units;
 using RoServer.Protocol;
 
 namespace RoServer.Integration.Tests;
@@ -117,6 +118,41 @@ public sealed class M1Tests(ServerFixture f)
             Assert.Equal(1u, (uint)HcDeleteChar3.Decode(await c.Char.ExpectAsync(HcDeleteChar3.PacketId)).Result);
         }
         finally { data.Char = before; }
+    }
+
+    // Characters inserted with an id of their own left the counter behind, and the next one that a player made broke
+    // the connection (2026-12-25, user report).
+    [Fact]
+    public async Task AnIdThatIsTakenAndADatabaseErrorDoNotBreakTheConnection()
+    {
+        var user = await f.NewEmptyAccountAsync();
+        await using var c = new TestClient(f);
+        Assert.Null(await c.LoginAsync(user, "secret"));
+        await c.EnterCharAsync();
+        var other = (await f.Server.Accounts.FindAsync(await f.NewEmptyAccountAsync()))!.AccountId;
+        await using (var db = await f.Db.OpenAsync())
+        {
+            // three rows that the counter knows nothing of
+            await Dapper.SqlMapper.ExecuteAsync(db, """
+                INSERT INTO "char" (char_id, account_id, char_num, name, last_map, last_x, last_y, save_map, save_x, save_y, sex)
+                SELECT (SELECT last_value FROM char_char_id_seq) + n, @other, n, @name || n, 'prontera', 1, 1, 'prontera', 1, 1, 'F' FROM generate_series(1, 3) n
+                """, new { other, name = "K" + user[1..8] });
+        }
+        await c.Char!.SendAsync(new ChMakeChar { CharName = TestClient.Str("Id" + user[1..8]), Slot = 0, HairStyle = 3, HairColor = 6, Job = 0, Sex = 0 });
+        var made = HcAcceptMakechar.Decode(await c.Char.ExpectAsync(HcAcceptMakechar.PacketId)).Character;
+        Assert.Equal("Id" + user[1..8], (await f.Server.Chars.GetAsync((int)made.Gid))!.Name);
+
+        // slot 1 is taken behind this session's back: refused, and the line stays
+        var aid = (await f.Server.Accounts.FindAsync(user))!.AccountId;
+        await f.Server.Chars.CreateAsync(new CharacterRow
+        {
+            AccountId = aid, CharNum = 1, Name = "S" + user[1..8], MaxHp = 40, Hp = 40, MaxSp = 11, Sp = 11, Hair = 1,
+            LastMap = "prontera", LastX = 1, LastY = 1, SaveMap = "prontera", SaveX = 1, SaveY = 1, Sex = "F",
+        }, []);
+        await c.Char.SendAsync(new ChMakeChar { CharName = TestClient.Str("Sl" + user[1..8]), Slot = 1, HairStyle = 1, Job = 0, Sex = 0 });
+        Assert.Equal((byte)0xFF, HcRefuseMakechar.Decode(await c.Char.ExpectAsync(HcRefuseMakechar.PacketId)).Error);
+        await c.Char.SendAsync(new ChMakeChar { CharName = TestClient.Str("Sl" + user[1..8]), Slot = 2, HairStyle = 1, Job = 0, Sex = 0 });
+        await c.Char.ExpectAsync(HcAcceptMakechar.PacketId);
     }
 
     // char_check_char_name (char.cpp:1334-1390) + chclif_createnewchar_refuse (char_clif.cpp:1208-1232): a name in

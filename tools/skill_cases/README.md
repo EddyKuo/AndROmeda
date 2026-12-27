@@ -4,7 +4,7 @@
 
 ## 內容
 
-- `gen_skill_cases.py`：產生 `cases.json`。每個案例寫明職業、技能、目標、需要的武器與狀態、施放前後的指令，以及怎樣算成功。預設讀 `build/appearance_db.json`、`upstream/rathena`、`dist/ui_partials.tsv`（只選 twRO 有的裝備）。
+- `gen_skill_cases.py`：產生 `cases.json`。每個案例寫明職業、技能、目標、需要的武器與狀態、施放前後的指令，以及怎樣算成功。預設讀 `build/appearance_db.json`、`upstream/rathena`、`build/ui_partials.tsv`（只選 twRO 有的裝備）。
 - `cases.json`：上一支的產物，由 `tools/testing/skill_sweep.py --cases` 使用。公開版不附這個檔案，要自己執行腳本產生。
 - `ledger-setup-notes.tsv`：哪些技能因為前置條件改了而需要重測，由 `tools/testing/skill_ledger.py --notes` 讀取。
 

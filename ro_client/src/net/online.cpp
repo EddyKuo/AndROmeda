@@ -95,6 +95,16 @@ void Online::handle_unclaimed(const ro::protocol::Bytes& packet, World& world, C
     // ranks, fx (apply_fx may call handle() again), extras, partials, social,
     // family, world_info, mail_refine, equip_misc, shop_enchant, window_data,
     // companions); what followed a take is in each adapter (client_modules.cpp).
+    if (feed && packet.size() >= 7) { // agent: answers no module keeps: result.B itemId.L
+        const auto id = ro::protocol::packet_id(packet);
+        const auto food = std::uint32_t(packet[3] | packet[4] << 8 | packet[5] << 16) | std::uint32_t(packet[6]) << 24;
+        if (id == window_data::zc_feed_pet) tap().pet_fed(packet[2] != 0, food);
+        if (id == window_data::zc_feed_mer) tap().homunculus_fed(packet[2] != 0, food);
+        // exp.L pickup.B division.B
+        if (id == ro::protocol::zc_party_option) {
+            tap().party_options(std::uint32_t(packet[2] | packet[3] << 8 | packet[4] << 16) | std::uint32_t(packet[5]) << 24);
+        }
+    }
     for (const auto* module : module_order().claim) {
         if (module->handle(*this, packet, world, hero, map_change)) return;
     }

@@ -49,6 +49,8 @@ struct State {
 
 // PRIM at age ms: appends its triangles; false once its frames are over.
 bool prim(const ro::EffectRow& row, double age_ms, Vec3 anchor, float cell, std::vector<Batch>& out);
+// How long it plays once.
+[[nodiscard]] double length_ms(const ro::EffectRow& row);
 
 // WATERFALL at age ms (it never ends): the four scrolling sheets and the
 // spray, which faces the camera (view: world to eye).

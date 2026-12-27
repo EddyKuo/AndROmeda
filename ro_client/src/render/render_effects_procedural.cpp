@@ -35,6 +35,13 @@ const ro::protocol::SkillUnit* skill_unit_of(const Online& online, std::uint32_t
 }
 } // namespace
 
+std::optional<std::array<float, 2>> ClientApp::ground_unit_at(std::uint32_t id) const {
+    if (const auto* unit = online ? skill_unit_of(*online, id) : nullptr) {
+        return std::array<float, 2>{float((unit->at.x + 0.5) * cell_size), float((unit->at.y + 0.5) * cell_size)};
+    }
+    return std::nullopt;
+}
+
 bool ClientApp::start_procedural_effect(const EffectEvent& event, double now_ms) {
     const int id = std::atoi(event.id.c_str());
     if (!ProceduralFx::handles(id)) return false;
@@ -47,13 +54,14 @@ bool ClientApp::start_procedural_effect(const EffectEvent& event, double now_ms)
     }
     std::uint32_t unit = event.unit;
     unsigned direction = hero.direction;
+    bool test = !online; // --effect-test / --effect-sweep
     float x = float((event.cell.x + 0.5) * cell_size), z = float((event.cell.y + 0.5) * cell_size);
     if (unit) {
         // fx-rest: offline, --effect-test and --effect-sweep play on the hero's
         // stand-in ID (offline_hero.hpp, the same as procedural_hero) since
         // fx-func; without this nothing drawn here started offline.
-        const auto* body = online ? online->unit_body(unit, hero) : unit == procedural_hero ? &hero : nullptr;
-        const auto* ground = online && !body ? skill_unit_of(*online, unit) : nullptr;
+        const Character* body = online ? online->unit_body(unit, hero) : unit == procedural_hero ? &hero : nullptr;
+        const auto ground = !body ? ground_unit_at(unit) : std::nullopt;
         if (!body && !ground) return false;
         if (body) {
             x = float(body->x);
@@ -62,11 +70,11 @@ bool ClientApp::start_procedural_effect(const EffectEvent& event, double now_ms)
         } else {
             // A ground unit's effect (skill_units rows, rn effects.rs line
             // 5450): on its cell for as long as the unit stands.
-            x = float((ground->at.x + 0.5) * cell_size);
-            z = float((ground->at.y + 0.5) * cell_size);
+            x = (*ground)[0];
+            z = (*ground)[1];
         }
-    } else if (!online) {
-        unit = procedural_hero; // --effect-test / --effect-sweep play on the hero
+    } else if (test) {
+        unit = procedural_hero; // these play on the hero
         x = float(hero.x);
         z = float(hero.z);
     }
@@ -92,7 +100,7 @@ bool ClientApp::start_procedural_effect(const EffectEvent& event, double now_ms)
     }
     // fx-rest: the status that played it (Target::Status); offline tests
     // stand for one, so that the status-only effects (744) show.
-    const std::uint32_t status = online ? event.status : fx_proc::status_test;
+    const std::uint32_t status = test ? fx_proc::status_test : event.status;
     fx_proc::Start start{id, unit, {x, y, z}, now_ms, facing, target, status};
     // fx-rest: the sprites' frame counts, for the cards that end with them.
     start.frames = [this](const std::string& sprite, int action) {
@@ -131,13 +139,13 @@ void ClientApp::draw_procedural_effects(double now_ms) {
             x = float(hero.x);
             z = float(hero.z);
         } else {
-            const auto* body = online ? online->unit_body(unit, hero) : nullptr;
+            const Character* body = online ? online->unit_body(unit, hero) : nullptr;
             if (body) {
                 x = float(body->x);
                 z = float(body->z);
-            } else if (const auto* ground = online ? skill_unit_of(*online, unit) : nullptr) {
-                x = float((ground->at.x + 0.5) * cell_size);
-                z = float((ground->at.y + 0.5) * cell_size);
+            } else if (const auto ground = ground_unit_at(unit)) {
+                x = (*ground)[0];
+                z = (*ground)[1];
             } else {
                 return std::nullopt;
             }
@@ -186,18 +194,15 @@ void ClientApp::draw_procedural_sprites(double now_ms, std::array<float, 2> righ
         if (unit == procedural_hero) {
             return Vec3{float(hero.x), world.map->altitude.height_at(float(hero.x), float(hero.z)).value_or(0), float(hero.z)};
         }
-        const auto* body = online ? online->unit_body(unit, hero) : nullptr;
+        const Character* body = online ? online->unit_body(unit, hero) : nullptr;
         if (!body) {
-            const auto* ground = online ? skill_unit_of(*online, unit) : nullptr;
+            const auto ground = ground_unit_at(unit);
             if (!ground) return std::nullopt;
-            const float x = float((ground->at.x + 0.5) * cell_size), z = float((ground->at.y + 0.5) * cell_size);
+            const auto [x, z] = *ground;
             return Vec3{x, world.map->altitude.height_at(x, z).value_or(0), z};
         }
         return Vec3{float(body->x), world.map->altitude.height_at(float(body->x), float(body->z)).value_or(0), float(body->z)};
     };
-    // fx-rest: frames composed with every ACT layer white and opaque, for
-    // the draws whose colour takes the layers' place (SpriteDraw::plain).
-    static std::map<std::tuple<const EffectArt*, std::size_t, std::size_t>, ro::RasterImage> plain_frames;
     for (const auto& draw : procedural_fx.sprites(position_of, now_ms, right, yaw)) {
         if (draw.on_top != on_top) continue;
         auto* art = effect_sprite(draw.sprite);
@@ -208,16 +213,16 @@ void ClientApp::draw_procedural_sprites(double now_ms, std::array<float, 2> righ
         const auto frame = std::size_t(draw.frame) % frames.size();
         const ro::RasterImage* image = nullptr;
         if (draw.plain) {
-            const auto key = std::tuple{static_cast<const EffectArt*>(art), action, frame};
-            auto found = plain_frames.find(key);
-            if (found == plain_frames.end()) {
+            const auto key = std::pair{action, frame};
+            auto found = art->plain_frames.find(key);
+            if (found == art->plain_frames.end()) {
                 std::vector<ro::DrawCommand> commands;
                 for (auto layer : frames[frame].layers) {
                     layer.tint = {255, 255, 255, 255};
                     commands.push_back({0, layer, layer.position.x, layer.position.y});
                 }
                 const auto* sprite = &art->sprite;
-                found = plain_frames
+                found = art->plain_frames
                             .emplace(key, ro::rasterize(commands, [&](std::uint32_t) -> const ro::Sprite* { return sprite; }))
                             .first;
             }

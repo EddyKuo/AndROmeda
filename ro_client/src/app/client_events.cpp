@@ -2,6 +2,8 @@
 // Moved out of main.cpp run() (refactor stages A and D).
 #include "app/camera_tilt.hpp"
 #include "app/client_app.hpp"
+#include "app/client_game_api.hpp"
+#include "plugins/plugin_keys.hpp"
 #include "ui/window_stack.hpp" // ui-finish
 #include "world/look_to.hpp" // sit-turn
 
@@ -33,6 +35,33 @@ void ClientApp::handle_events() {
         if (focus() == hotkeys::TextFocus::none) SDL_StopTextInput(window);
     };
 
+    const auto type_text = [&](const char* utf8) {
+        switch (focus()) {
+        case hotkeys::TextFocus::game_windows: game_windows.text_input(utf8); break;
+        case hotkeys::TextFocus::chat: chat.type(utf8); break;
+        case hotkeys::TextFocus::amount: amount_prompt.type(utf8); break;
+        case hotkeys::TextFocus::npc: npc_window.type(utf8); break;
+        case hotkeys::TextFocus::none: break;
+        }
+    };
+    // Ctrl+V into any box that waits for text; Ctrl+C / Ctrl+X take the whole chat line (the other boxes may hold a
+    // password, so nothing is copied out of them).
+    const auto clipboard = [&](const SDL_KeyboardEvent& key) {
+        if (focus() == hotkeys::TextFocus::none) return false;
+        const auto what = hotkeys::clipboard_key(key.key, key.mod);
+        if (what == hotkeys::ClipboardKey::none) return false;
+        if (key.repeat) return true;
+        if (what == hotkeys::ClipboardKey::paste) {
+            char* held = SDL_GetClipboardText();
+            if (!held) return true;
+            for (const auto& one : hotkeys::pasted_characters(held)) type_text(one.c_str());
+            SDL_free(held);
+        } else if (focus() == hotkeys::TextFocus::chat && !chat.input().empty()) {
+            if (SDL_SetClipboardText(chat.input().c_str()) && what == hotkeys::ClipboardKey::cut) chat.set_input({});
+        }
+        return true;
+    };
+
     SDL_Event event;
     while (SDL_PollEvent(&event)) {
         ui_scale::to_logical(event, window); // dpi-scale: mouse in logical pixels
@@ -53,21 +82,28 @@ void ClientApp::handle_events() {
             }
             continue;
         }
+        // What a program clicks through --control must not give a plugin rights or money (plugin_ui_window.hpp).
+        const bool scripted = event.common.reserved == control_mark && !options.control_may_grant;
+        game_windows.plugin_ui.set_scripted(scripted);
+        // An input method takes the keys for itself and reports only what it is composing.
+        if (event.type == SDL_EVENT_KEY_DOWN || event.type == SDL_EVENT_TEXT_INPUT || event.type == SDL_EVENT_TEXT_EDITING) {
+            typed_ms = double(SDL_GetTicks());
+        }
         switch (event.type) {
         case SDL_EVENT_QUIT: running = false; break;
         case SDL_EVENT_TEXT_INPUT:
-            switch (focus()) {
-            case hotkeys::TextFocus::game_windows: game_windows.text_input(event.text.text); break;
-            case hotkeys::TextFocus::chat: chat.type(event.text.text); break;
-            case hotkeys::TextFocus::amount: amount_prompt.type(event.text.text); break;
-            case hotkeys::TextFocus::npc: npc_window.type(event.text.text); break;
-            case hotkeys::TextFocus::none: break;
-            }
+            type_text(event.text.text);
             break;
         case SDL_EVENT_KEY_DOWN:
+            // plugins: the emergency stop, and the keys a plugin registered.
+            if (game_api && plugins::handle_key(&game_api->host(), game_windows.bindings, event.key.key, event.key.mod,
+                                                focus() != hotkeys::TextFocus::none, !scripted)) {
+                break;
+            }
             // review client#23: a box of GameWindows took the focus after the
             // chat line (both typing): the chat line loses it, keeping its text.
             if (chat.typing && focus() == hotkeys::TextFocus::game_windows) chat.typing = false;
+            if (clipboard(event.key)) break;
             // While typing, keys go to the chat line only, except the
             // shortcuts ChatBox.js onKeyDown still hands to BattleMode with
             // the input focused (hotkeys::chat_passes_shortcut).
@@ -292,6 +328,7 @@ void ClientApp::handle_events() {
             // a left or right press brings it up (MouseMode.js mousedown ->
             // component.focus()).
             const auto pressed_top = top_window_at(event.button.x, event.button.y);
+            const bool info_in_front = item_info_in_front(); // before the press brings another one up
             if (pressed_top && (event.button.button == SDL_BUTTON_LEFT || event.button.button == SDL_BUTTON_RIGHT)) {
                 ui_stack::stack().raise(*pressed_top);
             }
@@ -412,22 +449,11 @@ void ClientApp::handle_events() {
                         break;
                     }
                 }
-                if (pressed_on(MainLayer::inventory) && inventory.visible) {
-                    const auto picked = inventory.pick(event.button.x, event.button.y);
-                    // partials: ItemInfo (InventoryCommon.js onItemInfo), with compare / book below.
-                    const bool info = picked.part == InventoryWindow::Pick::Part::slot &&
-                                      game_windows.partials.bag_right_click(picked.index, window_context());
-                    if (picked.part == InventoryWindow::Pick::Part::slot &&
-                        (game_windows.equip_misc.bag_right_click(picked.index, window_context()) || info)) {
-                        break;
-                    }
+                // An item in any window: its ItemInfo, with compare / book (client_items.cpp).
+                if (const auto pointed = pointed_item(event.button.x, event.button.y)) {
+                    show_item_info(*pointed, info_in_front);
+                    break;
                 }
-            }
-            // A worn item in the equipment window: its ItemInfo window, as in the bag.
-            if (event.button.button == SDL_BUTTON_RIGHT && online && text && pressed_on(MainLayer::equip) &&
-                equip_window.place.visible) {
-                const auto index = equip_window.item_at(event.button.x, event.button.y);
-                if (index && game_windows.partials.bag_right_click(*index, window_context())) break;
             }
             // ui-finish: MapControl.js onMouseDown returns while the mouse is
             // over a window (Mouse.intersect false): no camera turn there.
@@ -917,10 +943,10 @@ void ClientApp::handle_events() {
                         aiming.reset();
                         if (aim.ground) {
                             if (const auto cell = pick(altitude, camera, mx, my, width, height)) {
-                                online->use_skill_ground(aim.skill, *cell, hero, world, aim.level);
+                                online->use_skill_ground(aim.skill, *cell, hero, world, aim.level, aim.range);
                             }
                         } else if (best) {
-                            online->use_skill(aim.skill, best->id, hero, world, aim.level);
+                            online->use_skill(aim.skill, best->id, hero, world, aim.level, aim.range);
                         }
                         break;
                     }

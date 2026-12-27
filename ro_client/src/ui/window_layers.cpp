@@ -34,6 +34,13 @@ std::string_view layer_name(MainLayer layer) {
     return "?";
 }
 
+std::optional<MainLayer> main_layer_named(std::string_view key) {
+    for (const auto layer : main_layer_draw_order) {
+        if (layer_name(layer) == key) return layer;
+    }
+    return std::nullopt;
+}
+
 std::optional<MainLayer> top_layer(const std::function<bool(MainLayer)>& contains) {
     for (auto it = main_layer_draw_order.rbegin(); it != main_layer_draw_order.rend(); ++it) {
         if (contains(*it)) return *it;

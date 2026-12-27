@@ -107,6 +107,8 @@ void ClientApp::run_control() {
                 }
                 pending->answer(Json(Json::Object{{"hd_textures", s.hd_textures}, {"weather", s.weather}}));
             }
+        } else if (cmd == "resources") {
+            pending->answer(resource_usage());
         } else if (cmd == "screenshot") {
             control_shots.push_back(std::move(pending)); // read in present()
         } else {
@@ -657,6 +659,7 @@ Json ClientApp::control_input(const Json& request, std::string& error) {
                     e.wheel.mouse_y = step.y;
                     break;
                 }
+                e.common.reserved = control_mark;
                 SDL_PushEvent(&e);
             }
         } else if (kind == "key") {
@@ -668,6 +671,7 @@ Json ClientApp::control_input(const Json& request, std::string& error) {
             }
             SDL_Event key{};
             key.type = SDL_EVENT_KEY_DOWN;
+            key.common.reserved = control_mark;
             key.key.key = SDL_GetKeyFromName(a["key"].as_string().c_str());
             key.key.scancode = SDL_GetScancodeFromKey(key.key.key, nullptr);
             key.key.mod = mod;
@@ -682,11 +686,17 @@ Json ClientApp::control_input(const Json& request, std::string& error) {
             control_texts.push_back(a["text"].as_string());
             SDL_Event text{};
             text.type = SDL_EVENT_TEXT_INPUT;
+            text.common.reserved = control_mark;
             text.text.text = control_texts.back().c_str();
             text.text.windowID = SDL_GetWindowID(window);
             SDL_PushEvent(&text);
         } else if (kind == "say") {
-            send_typed(a["text"].as_string()); // what Enter on the chat line sends (GM @ commands too)
+            // What Enter on the chat line sends (GM @ commands too). It comes with no event that would mark it.
+            auto& ui = game_windows.plugin_ui;
+            const bool before = ui.scripted();
+            ui.set_scripted(!options.control_may_grant);
+            send_typed(a["text"].as_string());
+            ui.set_scripted(before);
         }
         echo.push(a);
     }

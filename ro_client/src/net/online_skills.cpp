@@ -44,6 +44,7 @@ RO_ONLINE_HANDLER(Online::on_zc_ack_touseskill) {
     using namespace ro::protocol;
     const auto self = ticket_.login.account_id;
     const auto failure = decode_skill_failure(packet);
+    if (feed) tap().skill_refused(failure.skill, failure.cause, int(failure.btype), std::uint32_t(failure.item));
     constexpr std::uint16_t basic_skill = 1; // NV_BASIC
     casts.erase(self);
     // NV_BASIC with cause 0: btype says what the level was too low
@@ -144,6 +145,7 @@ RO_ONLINE_HANDLER(Online::on_zc_add_skill) {
         }
         return;
     }
+    if (feed) tap().skill_level(update.id, update.level);
     auto& skill = skills_[update.id];
     const bool keep = packet_id(packet) == zc_skillinfo_update;
     const auto target = keep ? skill.target : update.target;
@@ -168,6 +170,7 @@ RO_ONLINE_HANDLER(Online::on_zc_useskill_ack) {
     using namespace ro::protocol;
     const auto self = ticket_.login.account_id;
     const auto cast = decode_skill_cast(packet);
+    if (feed) tap().cast_started(cast.source, cast.skill, cast.target, {cast.at.x, cast.at.y}, cast.delay);
     if (cast.delay > 0) casts[cast.source] = {cast.skill, 0, double(cast.delay)};
     // mechanics: Entity.js onEntityCastSkill: Auto Counter has no cast
     // time; its bar runs 1000 ms and the hero is marked for the cancel.
@@ -253,7 +256,16 @@ RO_ONLINE_HANDLER(Online::on_zc_notify_skill) {
     const auto self = ticket_.login.account_id;
     // A damaging skill: the caster attacks, the target flinches.
     const auto hit = decode_skill_hit(packet);
+    if (feed) {
+        const auto ground = skill_units.find(hit.source); // a storm or a trap hits under its own ID
+        const auto caster = ground != skill_units.end() ? ground->second.creator : 0;
+        const bool area = caster || hit.action == dmg_splash || hit.action == dmg_splash_endure;
+        const auto amount = std::max(hit.damage, 0); // below 0: no number (clif_skill_damage)
+        tap().hit(hit.source, hit.target, amount, amount == 0, false, hit.skill, area, caster);
+        if (!area) tap().skill_used(hit.source, hit.skill, hit.target, std::nullopt, true);
+    }
     if (auto cast = casts.find(hit.source); cast != casts.end() && cast_cancel::ends_cast(cast->second.skill, hit.skill)) {
+        if (feed) tap().cast_ended(hit.source, hit.skill, true);
         casts.erase(cast); // fx-rest: only the cast skill's own packet
     }
     auto* source = body_of(hit.source, hero);
@@ -331,11 +343,13 @@ RO_ONLINE_HANDLER(Online::on_zc_use_skill) {
     using namespace ro::protocol;
     const auto self = ticket_.login.account_id;
     const auto used = decode_skill_used(packet);
+    if (feed) tap().skill_used(used.source, used.skill, used.target, std::nullopt, used.ok);
     // combo-window: a Taekwon kick made ready (combo_window.hpp).
     if (const auto kick = combo_window::kick_of_stance(used.skill); kick && used.source == self && used.target == self) {
         hero_combo = {double(SDL_GetTicks()), 0, kick};
     }
     if (auto cast = casts.find(used.source); cast != casts.end() && cast_cancel::ends_cast(cast->second.skill, used.skill)) {
+        if (feed) tap().cast_ended(used.source, used.skill, true);
         casts.erase(cast); // fx-rest: only the cast skill's own packet
     }
     auto* source = body_of(used.source, hero);
@@ -404,7 +418,9 @@ RO_ONLINE_HANDLER(Online::on_zc_notify_groundskill) {
     using namespace ro::protocol;
     const auto self = ticket_.login.account_id;
     const auto ground = decode_ground_skill(packet);
+    if (feed) tap().skill_used(ground.source, ground.skill, 0, game_api::FeedCell{ground.at.x, ground.at.y}, true);
     if (auto cast = casts.find(ground.source); cast != casts.end() && cast_cancel::ends_cast(cast->second.skill, ground.skill)) {
+        if (feed) tap().cast_ended(ground.source, ground.skill, true);
         casts.erase(cast); // fx-rest: only the cast skill's own packet
     }
     // skill-targets: roBrowserLegacy src/Engine/MapEngine/Skill.js
@@ -475,6 +491,10 @@ RO_ONLINE_HANDLER(Online::on_zc_dispel) {
     using namespace ro::protocol;
     const auto self = ticket_.login.account_id;
     const auto caster = decode_dispel(packet);
+    if (feed) {
+        const auto cast = casts.find(caster);
+        tap().cast_ended(caster, cast != casts.end() ? cast->second.skill : 0, false);
+    }
     casts.erase(caster);
     // control (MCP-04): the cast was cancelled; ZC_DISPEL names no skill,
     // so only the hero's own cast (control_casting_) can be named.

@@ -2,6 +2,7 @@
 
 #include "render/text.hpp"
 #include "ui/ui.hpp"
+#include "windows/item_tooltip.hpp"
 
 #include "ro/texture.hpp"
 
@@ -62,6 +63,15 @@ public:
                 int arg = 0, bool enabled = true, bool on = false);
     // A clickable area without drawing anything.
     void area(int x, int y, int w, int h, int action, int arg = 0) { hots_.push_back({{x, y, w, h}, action, arg}); }
+    // The item drawn there: its hover box and, on a right click, its
+    // information (client_items.cpp). Where two overlap the later one wins.
+    void item(int x, int y, int w, int h, const item_tooltip::Source& source) {
+        if (source.item_id) items_.add(x, y, w, h, source);
+    }
+    // The item under a screen point.
+    [[nodiscard]] std::optional<item_tooltip::Source> item_at(float mx, float my) const {
+        return contains(mx, my) ? items_.at(mx - place.x, my - place.y) : std::nullopt;
+    }
     // A one-line input box; focused draws a caret.
     void field(const TextRenderer& text, int x, int y, int w, const std::string& value, bool focused, int action,
                int arg = 0);
@@ -82,6 +92,7 @@ public:
 private:
     ro::RasterImage image_;
     std::vector<Hot> hots_;
+    item_tooltip::Spots items_;
 };
 
 } // namespace ui

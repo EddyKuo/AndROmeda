@@ -38,6 +38,14 @@ inline constexpr int opacity_choices[]{100, 90, 80, 70, 60, 50};
 inline constexpr int default_opacity = 70;
 void set_window_opacity(int percent); // kept to 10..100
 [[nodiscard]] int window_opacity();
+// Window images begun while it lives are solid, whatever the opacity, and do not go stale when that changes: for what
+// the player agrees to, which must be readable over anything.
+struct Opaque {
+    Opaque();
+    ~Opaque();
+    Opaque(const Opaque&) = delete;
+    Opaque& operator=(const Opaque&) = delete;
+};
 // The next of opacity_choices after percent (the first after the last).
 [[nodiscard]] int next_opacity(int percent);
 void canvas(ro::TextureImage& image, int width, int height, ro::Rgba color);

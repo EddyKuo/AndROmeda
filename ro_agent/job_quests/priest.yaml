@@ -1,0 +1,221 @@
+# 祭司二轉。step 由上往下比對，先符合的先做（同一個任務編號會再用 map、area 分開）。
+# 中文是 client 最後顯示的字（dist/twro_text.tsv：同一句英文有很多列時，後面的蓋掉前面的），
+# 所以「Yes.」「No.」「Yes, I do.」和 jobs2_priest.tsv 寫的不同，以這裡為準。
+# README 沒有的欄位：
+#   ask / ask_en：選單前一頁 NPC 說的話裡的片段。題目和選單之間隔一個「下一頁」，要記住上一頁。
+#   area：[x1, y1, x2, y2]，和 map 一起用，表示人在這塊區域裡。
+#   fail：做錯或條件不夠時會怎樣。
+# 考場三關是同一個 trial 步驟：任務編號都是 8012，用座標分辨在哪一關。
+# npc.name 是頭上的名字；對話框第一行的名字不同時寫在 speaker。
+job: Priest
+name: 祭司
+from: Acolyte
+quest_ids: [8009, 8010, 8011, 8012, 8013, 8014, 8015, 8016]
+ready: true
+script: npc/jobs/2-1/priest.txt   # npc/scripts_jobs.conf:15 載入；npc/re 沒有另一份。三位修行者在 npc/re/jobs/1-1/acolyte.txt
+pre:
+  skill_points: 0        # 報名（priest.txt:216）和最後轉職（:489）各查一次
+  sex: any
+  other: []              # 腳本 Job 40 就能報名；Job 50 報名免去朝聖（:241-270）。轉生過的角色不能走這條
+  bring: []              # 不用交東西。考場自備紅色藥水、602 蝴蝶翅膀 1 個（出意外時離開用）
+  empty_handed: false
+  zeny: 0
+steps:
+- when: {no_quest: true}
+  do: talk
+  npc: {name: 神官, speaker: 保羅主教, map: prt_church, x: 16, y: 41, touch: false}
+  nearest_town: prontera   # 普隆德拉 (237,317) 進教堂 (100,60)，走到 (90,81) 傳進左邊房間 (27,19)
+  answers:
+  - {zh: 我想成為祭司。, en: "I want to be a Priest."}
+  - {zh: 是的，我要。, en: "Yes, I do."}
+  - {zh: 我準備好了。, en: "I am ready."}   # Job 50 才有這一個選單
+  inputs: []
+  gives: []
+  next: {quest: 8011, map: job_prist, at: [24, 180]}
+  fail: |
+    技能點沒用完會說「你還有剩餘的技能點數」，Job 不到 40 會說「你還沒有資格成為祭司」，兩種都沒有任務。
+    這段對話要一次看到最後：任務 8009 在答應之後馬上出現，再按幾次「下一頁」才變 8011。中途斷線會停在 8009（見最後一步）。
+  source: priest.txt:184-344
+
+# ---- 只有 Job 40-49 時就報名的人才有 8010。Job 50 才報名的人永遠不會遇到 ----
+- when: {quest: 8010}
+  unseen: |
+    朝聖要照順序見三個人，任務編號一直是 8010，看不出走到哪裡。依序各談一次就好，順序錯不會有損失，只是不算數。
+    對的時候：第一位說「你就是那位想成為祭司的年輕服事吧」，第二位說「歡迎」，第三位說第一項試煉已完成；
+    已經見過的人會叫你快去下一站。每位說完會把存檔點改成他旁邊，全部做完要記得把存檔點改回城裡。
+    升到 50 之後才來也不能跳過，還是要走完。
+  do: talk
+  by_hand: |-
+    朝聖要自己走完：依序找魯帕卡法拉神父（prt_fild03 365 255）、瑪狄妲修女（moc_fild07 41 355）、攸晤斯克神父（prt_fild00 208 218），再回教堂找保羅主教；做完把存檔點改回城裡，再繼續
+  npcs:                # 依序各談一次
+  - {name: 修行中的神父, speaker: 魯帕卡法拉神父, map: prt_fild03, x: 365, y: 255, touch: false}
+  - {name: 修行中的修女, speaker: 瑪狄妲修女, map: moc_fild07, x: 41, y: 355, touch: false}
+  - {name: 修行中的神父, speaker: 攸晤斯克神父, map: prt_fild00, x: 208, y: 218, touch: false}
+  - {name: 神官, speaker: 保羅主教, map: prt_church, x: 16, y: 41, touch: false}   # 最後回來，8010 變 8011
+  nearest_town: prt_fild03   # 三張圖免費傳送師都能直達：prt_fild03、moc_fild07、prt_fild00
+  answers:
+  - {zh: 我準備好了。, en: "I'm ready."}                                            # 朝聖做完，保羅主教
+  - {zh: 抱歉神父，我想再確認一下順序。, en: "Sorry father, I need to check the order."}   # 還沒見第一位就找主教時的選單，只是重講一次
+  inputs: []
+  gives: []
+  next: {quest: 8011, map: job_prist, at: [24, 180]}
+  source: priest.txt:365-428, 1709-1864; npc/re/jobs/1-1/acolyte.txt:113-330
+
+# ---- 第二試煉：job_prist 一張圖分四塊，走到哪一塊看座標 ----
+- when: {quest_any: [8011, 8012], map: job_prist, area: [12, 164, 35, 187]}
+  unseen: |
+    同一格附近有兩個同名的 NPC 輪流出現：(24,187) 是可以報名的，(23,187) 表示有人在考。
+    (23,187) 會說「請稍等一下。現在有另一位服事正在修練場裡。」，關掉後等 30 秒再看，最多等 5 分 2 秒。
+    自己剛考失敗（死亡、斷線、被惡魔送走）也一樣要等上一場的 5 分鐘走完。
+    兩個 NPC 只差一格，agent 會找到當時在場的那一位；還在等的話每 20 秒再問一次。
+  do: talk
+  npc: {name: 彼得 S. 阿爾貝托, speaker: 彼特神父, map: job_prist, x: 24, y: 187, touch: false}
+  nearest_town: ~          # 只能從保羅主教進來，落點 (24,180)
+  retry: 20
+  wait_s: 20
+  answers:
+  - {zh: 是的，我要。, en: "Yes, I do."}      # 第一次才問；答「抱歉……」也一樣會繼續
+  - {zh: 我準備好了。, en: "I'm ready."}       # 對話關閉後馬上開始計時，先補滿 HP/SP、上好天使之賜福和加速術再按
+  inputs: []
+  gives: []
+  next: {quest: 8012, map: job_prist, at: [24, 44]}
+  fail: 選「請等一下。」只是關掉對話；選「我想回去。」會被送到普隆德拉 (234,318)。都沒有損失
+  source: priest.txt:855-1055
+
+- when: {quest: 8012, map: job_prist, areas: [[8, 34, 39, 109], [160, 14, 175, 179], [90, 34, 105, 105]]}
+  do: trial
+  trial: |
+    第一關（不死系），區域 x8-39、y34-109，從 (24,44) 往北走到 (24,109)，直線 61 格。時限從彼特神父按下「關閉」起算 5 分鐘。
+    一進場腳下就跳出彼特神父的說明對話，要先按「下一頁」「關閉」才能走。
+    要打的只有腐屍 1015（Lv17、HP204、攻擊 8-12、不死 1、走得很慢），共 13 隻，全部殺光出口才會有反應。
+    每走進一條橫線才叫出那一排（橫線是整個走廊寬，躲不掉）：
+      y51-53：(18,52)、(24,52)、(30,52)
+      y61-63：(21,62)、(27,62)
+      y71-73：(18,72)、(24,72)、(30,72)
+      y81-83：(21,82)、(27,82)
+      y91-93：(18,92)、(24,92)、(30,92)
+    伺服器給這 13 隻各取一個罪名（Theft、Fury 之類），client 換成種類名，看到的都是「腐屍」。
+    做法：每一排清完再往前，用普攻打（學過神聖之光的先放神聖之光）。治癒術對腐屍也是傷害，但 agent 只拿它補血，用不到。
+    時間估算：Job 50 服事不論智力型或力量型，拿一般鈍器一下約 80-150，三下一隻，攻擊間隔約 1 秒；13 隻約 40-50 秒，
+    加上走路 10 秒、每排確認 1.5 秒、開場對話，全程約 1 分半。空手一下約 25，也只要 2-3 分鐘。沒有不能打的怪，也沒有陷阱。
+    出口是看得見的傳點 (24,109)，範圍 3 格。沒殺光時踩上去什麼都不會發生；殺光後要先走出範圍再踩一次才會觸發。
+    過關：傳到第二關 (168,17)，任務編號不變，仍是 8012。
+    失敗：5 分鐘到，區域內的人被送到普隆德拉 (234,318)，怪消失。死亡回存檔點（這張圖不扣經驗）。
+      斷線也回存檔點。任務都留在 8012，回去找保羅主教從頭再來，次數不限。
+    這張圖不能用瞬間移動和蒼蠅翅膀，可以用蝴蝶翅膀。
+    第二關（誘惑），區域 x160-175、y14-179，從 (168,17) 往北走到 (168,180)，約 159 格。沒有怪，沒有自己的時限。
+    四個惡魔依序擋在 (168,45) 小惡魔、(168,80) 死靈、(168,115) 黑暗之王、(168,150) 巴風特。
+    走進 y 上下 1 格就自動跳對話（左右 8 格，整條走廊都算），不用點，也繞不過去。
+    每段對話按完「下一頁」、選拒絕、再按「關閉」，就能繼續往北走。四個都要拒絕，一共 7 個選單，拒絕的答案列在 answers。
+    這四個是 NPC，不是怪，不能打。
+    選錯任何一個會被丟到危險的迷宮，任務留在 8012，要回去找保羅主教從第一關重來：
+      小惡魔第一題 -> c_tower2 (168,33)；第二題 -> mjolnir_05 (200,200)；死靈 -> gef_dun02 (210,177)；
+      黑暗之王 -> gl_church (145,170)；巴風特 -> glast_01 (200,203)。
+      雖然死靈說會把職業變回初心者，腳本沒有真的這樣做。
+    終點是看得見的傳點 (168,180)，範圍 3 格，踩上去到第三關 (98,40)。
+    第三關（木乃伊），區域 x90-105、y34-105，從 (98,40) 往北走到 (98,105)，直線 61 格。沒有自己的時限。
+    走進 y54-56、y69-71、y84-86 時，左右兩邊 (90,y)、(105,y) 各出現一隻木乃伊 1041
+    （Lv55、HP1899、攻擊 126-147、不死 2、會主動打人、走得比角色慢），共 6 隻。
+    不用打：出口不檢查有沒有殺光。沿著中間 x98 一路往北走就好，約 10 秒。木乃伊每格 300 毫秒，人是 150 毫秒，從 7 格外出現追不上。
+    打不打都可以，也沒有不能打的怪。
+    出口是看得見的傳點 (98,105)，範圍 3 格，走到 y102 就會觸發，傳回教堂 (16,37)，任務變 8013。
+    死亡或斷線回存檔點，任務留在 8012，要從第一關重來。
+  trial_data:
+    kind: course
+    map: job_prist
+    rooms:
+    - box: [8, 34, 39, 109]
+      start: [24, 44]
+      limit_s: 300
+      spawns: [[1015, 18, 52], [1015, 24, 52], [1015, 30, 52], [1015, 21, 62], [1015, 27, 62], [1015, 18, 72], [1015, 24, 72], [1015, 30, 72], [1015, 21, 82], [1015, 27, 82], [1015, 18, 92], [1015, 24, 92], [1015, 30, 92]]
+      legs:                       # 每段的終點過了出怪線，那一排全部看得到
+      - {to: [24, 54], clear: all}
+      - {to: [24, 64], clear: all}
+      - {to: [24, 74], clear: all}
+      - {to: [24, 84], clear: all}
+      - {to: [24, 94], clear: all}
+      - {to: [24, 108], clear: all}
+    - box: [160, 14, 175, 179]
+      start: [168, 17]
+      legs:                       # 四個惡魔的對話用下面的 answers 回答
+      - {to: [168, 178]}
+    - box: [90, 34, 105, 105]
+      start: [98, 40]
+      spawns: [[1041, 90, 55], [1041, 105, 55], [1041, 90, 70], [1041, 105, 70], [1041, 90, 85], [1041, 105, 85]]
+      legs:                       # 沒有 clear：木乃伊跑過去就好
+      - {to: [98, 103]}
+  answers:
+  - {zh: 滾出我的視線，惡魔！, en: "Out of my sight, demon!"}   # 小惡魔
+  - {zh: 閉嘴！, en: "Silence!"}                                # 小惡魔，會先出現一張卡片大圖
+  - {zh: 不交易……死靈。, en: "No deal... Doppelganger."}         # 死靈
+  - {zh: 我絕不會聽你的！, en: "I'll never listen to you!"}      # 死靈
+  - {zh: 神會保護我。, en: "God will protect me."}               # 黑暗之王
+  - {zh: 滾開，邪惡的魔頭！, en: "Begone, vile fiend!"}          # 黑暗之王
+  - {zh: 不，巴風特，你輸了。, en: "No, Baphomet. You lose."}     # 巴風特
+  next: {quest: 8013, map: prt_church, at: [16, 37]}
+  source: priest.txt:1057-1707
+
+- when: {quest_any: [8011, 8012]}   # 人不在 job_prist：第一次按了「請給我一點時間。」，或考試失敗
+  do: talk
+  npc: {name: 神官, speaker: 保羅主教, map: prt_church, x: 16, y: 41, touch: false}
+  nearest_town: prontera
+  answers:
+  - {zh: 我準備好了。, en: "I'm ready."}
+  - {zh: 我再試一次。, en: "I'll try again."}   # 在彼特神父那裡選過等一下或回去的人
+  inputs: []
+  gives: []
+  next: {map: job_prist, at: [24, 180]}   # 任務編號不變
+  source: priest.txt:429-466
+
+- when: {quest_any: [8013, 8014]}
+  unseen: 8014 在第一次跟她說話時就出現。答錯過的人還是 8014，只是第一句不同，題目完全一樣。
+  do: talk
+  npc: {name: 奉獻的修女, map: prt_church, x: 27, y: 24, touch: false}
+  nearest_town: prontera
+  answers:             # 前七題的選項一樣（是。／不是。），要看題目或照順序答。順序：是、否、是、是、否、否、是、我願意
+  - {zh: 是。, en: "Yes.", ask: 你願意將生命奉獻給神嗎, ask_en: "to give your life to God?"}   # 實際錄到的畫面這一句留英文
+  - {zh: 不是。, en: "No.", ask: 濫用神所賜予的神聖能力嗎, ask_en: "selfish, destructive or greedy ends?"}
+  - {zh: 是。, en: "Yes.", ask: 就算對方是完全不認識的陌生人, ask_en: "even complete strangers"}
+  - {zh: 是。, en: "Yes.", ask: 你願意為了他人犧牲自己嗎, ask_en: "sacrifice yourself for the sake of others?"}
+  - {zh: 不是。, en: "No.", ask: 你會在公開場合一再重複同一句話嗎, ask_en: "say the same phrase in public"}
+  - {zh: 不是。, en: "No.", ask: 你會為了幫隊友升級而引來大量魔物嗎, ask_en: "lure many monsters"}
+  - {zh: 是。, en: "Yes.", ask: 你也會不計一切代價追隨神嗎, ask_en: "Will you follow God, no matter what it takes"}
+  - {zh: 我願意。, en: "I do.", ask: 在往後的日子裡都遵守祂的教誨嗎, ask_en: "Will you swear to adhere to his teachings"}
+  inputs: []
+  gives: []
+  next: {quest: 8015}
+  fail: 答錯一題對話就結束，任務留在 8014，馬上可以再找她重答，沒有次數限制
+  source: priest.txt:665-822
+
+- when: {quest: 8015}
+  do: talk
+  npc: {name: 神官, speaker: 保羅主教, map: prt_church, x: 16, y: 41, touch: false}
+  nearest_town: prontera
+  answers: []
+  inputs: []
+  gives: [{item: 1551, count: 1}]
+  next: {job: Priest}   # 任務 8016 變成已完成
+  fail: 技能點沒用完會說「你還有剩餘的技能點數。請先用這些點數提升技能，再回來找我。」，用完再來即可
+  source: priest.txt:488-528
+
+- when: {quest: 8009}
+  unseen: |
+    正常情況看不到。只有在報名對話中途斷線才會停在這裡，而且停在朝聖的狀態。
+    要照 8010 那一步走完三位修行者再找保羅主教，但任務紀錄會一直停在 8009，後面的步驟要改用 NPC 的話判斷。
+  do: talk
+  by_hand: 報名的時候對話斷掉，任務紀錄會一直停在這裡，agent 看不出進度。請自己走完朝聖、考場和奉獻的修女，再找保羅主教轉職
+  npc: {name: 神官, speaker: 保羅主教, map: prt_church, x: 16, y: 41, touch: false}
+  nearest_town: prontera
+  answers: []
+  inputs: []
+  gives: []
+  next: {}
+  source: priest.txt:222-270, 365-428
+reward: [{item: 1551, count: 1, if: Job 50}, {item: 1550, count: 1, if: Job 40-49}]
+hard: |
+  難度低到中。沒有打字、沒有材料、沒有聊天室排隊。
+  1. 第一關要在 5 分鐘內殺光 13 隻分五排才出現的腐屍，漏一隻出口就沒反應。每一排畫面上沒有怪了才往前。
+  2. 第二關的對話是踩到就跳，走路會被打斷。看到對話框就先處理，關掉後繼續往北。
+  3. 考場一次只能一個人，看到 (23,187) 的彼特神父就等。
+  unsure: 走廊裡的腐屍、木乃伊在 snapshot 的 name 欄是種類中文名（依 twro_text.cpp 的查表順序推得，沒有實際進場看過）。試煉只看魔物編號，名字不影響。
+  unsure: 第一關過關後計時器沒有被停掉，5 分鐘到時會清掉整張圖的怪。只會讓第三關更輕鬆，沒有實測。

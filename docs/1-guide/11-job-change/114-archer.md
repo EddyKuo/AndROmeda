@@ -178,7 +178,7 @@
 
 ### 四轉：風鷹狩獵者
 
-伺服器沒有這個轉職的 NPC。等級到了之後由 GM 執行 `@job 4257`。
+去普隆德拉南門內的 `prontera` 160,38 找四轉轉職官，跟他說話就能轉職，條件見 [102 §12](../102-ro-server-quickstart.md#12-四轉轉職官)。連到 rAthena 時沒有這位 NPC，由 GM 執行 `@job 4257`。
 
 ![轉職成風鷹狩獵者](../../images/jobs/windhawk/088.webp)
 
@@ -388,7 +388,7 @@
 
 ### 四轉：天籟頌者
 
-伺服器沒有這個轉職的 NPC。等級到了之後由 GM 執行 `@job 4263`。
+去普隆德拉南門內的 `prontera` 160,38 找四轉轉職官，跟他說話就能轉職，條件見 [102 §12](../102-ro-server-quickstart.md#12-四轉轉職官)。連到 rAthena 時沒有這位 NPC，由 GM 執行 `@job 4263`。
 
 ![轉職成天籟頌者](../../images/jobs/troubadour/101.webp)
 
@@ -549,7 +549,7 @@
 
 ### 四轉：樂之舞靈
 
-伺服器沒有這個轉職的 NPC。等級到了之後由 GM 執行 `@job 4264`。
+去普隆德拉南門內的 `prontera` 160,38 找四轉轉職官，跟他說話就能轉職，條件見 [102 §12](../102-ro-server-quickstart.md#12-四轉轉職官)。連到 rAthena 時沒有這位 NPC，由 GM 執行 `@job 4264`。
 
 ![轉職成樂之舞靈](../../images/jobs/trouvere/082.webp)
 

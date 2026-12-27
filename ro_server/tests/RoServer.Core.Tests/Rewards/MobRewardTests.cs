@@ -34,6 +34,21 @@ public sealed class MobRewardTests
     public void RenewalLevelPenalty(PenaltyType type, int monsterMinusPlayer, int rate) =>
         Assert.Equal(rate, TestData.LevelPenalty.Rate(type, monsterMinusPlayer));
 
+    [Theory]
+    [InlineData(PenaltyType.Exp, MapFlags.NoRenewalExpPenalty)]
+    [InlineData(PenaltyType.Drop, MapFlags.NoRenewalDropPenalty)]
+    public void TheIllusionMapsHaveNoLevelPenalty(PenaltyType type, int flag)
+    {
+        // pc_level_penalty_mod (pc.cpp:13331): each flag is for its own kind, on the map the player stands on
+        var env = new MobWarpTests.Env(mobWarp: 0);
+        var sd = MobWarpTests.AddPlayer(env, env.Src, 24, 22);
+        sd.Character.BaseLevel = 200;
+        Assert.NotEqual(100, TestData.LevelPenalty.Mod(sd, type, Poring, 1));
+        env.World.MapFlags.Values[("src", flag)] = 1;
+        Assert.Equal(100, TestData.LevelPenalty.Mod(sd, type, Poring, 1));
+        Assert.NotEqual(100, TestData.LevelPenalty.Mod(sd, type == PenaltyType.Exp ? PenaltyType.Drop : PenaltyType.Exp, Poring, 1));
+    }
+
     [Fact]
     public void PoringDropRatesWithDefaultConfig()
     {

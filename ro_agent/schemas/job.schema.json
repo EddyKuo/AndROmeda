@@ -1,0 +1,1336 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "ro-agent 職業打法檔 jobs/*.yaml",
+  "$defs": {
+    "Combat": {
+      "additionalProperties": false,
+      "properties": {
+        "preferred_distance": {
+          "default": 1,
+          "description": "想和怪保持幾格：走近時停在這裡，後退時也退到這麼遠。近戰寫 1，弓手約 6。",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "max_distance": {
+          "default": 9,
+          "description": "怪在幾格內就開打。武器或技能打不到時，會先走到打得到的地方。",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "kite_when_closer_than": {
+          "default": 0,
+          "description": "怪比這個距離還近就先後退，退到 preferred_distance 那麼遠再打。0＝不後退。",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "auto_ammo": {
+          "default": [],
+          "description": "想用哪幾種彈藥，最想用的寫最前面。身上有幾種就裝清單裡最前面的那種，用完換下一種。",
+          "items": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "minLength": 1,
+                "type": "string"
+              }
+            ]
+          },
+          "type": "array"
+        },
+        "ammo_optional": {
+          "default": false,
+          "description": "true＝彈藥用完或裝不上也繼續打，只有要用彈藥的招放不出來。false＝回城補給，沒有設定回城就暫停。",
+          "type": "boolean"
+        },
+        "basic_attack_fallback": {
+          "default": true,
+          "description": "true＝沒有技能可用時改用普攻。",
+          "type": "boolean"
+        },
+        "kite_pause_sec": {
+          "default": 1,
+          "description": "〔微調〕後退一步後，幾秒內先攻擊，不再退。",
+          "maximum": 5,
+          "minimum": 0.2,
+          "type": "number"
+        },
+        "cornered_sec": {
+          "default": 10,
+          "description": "〔微調〕退到沒路時，站著打幾秒再試著退。",
+          "maximum": 60,
+          "minimum": 0,
+          "type": "number"
+        }
+      },
+      "type": "object"
+    },
+    "ComboRule": {
+      "additionalProperties": false,
+      "properties": {
+        "off": {
+          "default": false,
+          "description": "true＝暫時不用這一條，不必刪掉。",
+          "type": "boolean"
+        },
+        "hp_below": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "pattern": "^(100|[1-9]?[0-9])%$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "HP 低於這個值才用。寫 55%（上限的比例）或 800（固定數值）。"
+        },
+        "hp_above": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "pattern": "^(100|[1-9]?[0-9])%$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "HP 高於這個值才用。"
+        },
+        "sp_below": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "pattern": "^(100|[1-9]?[0-9])%$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "SP 低於這個值才用。"
+        },
+        "sp_above": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "pattern": "^(100|[1-9]?[0-9])%$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "SP 高於這個值才用。"
+        },
+        "ap_above": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "pattern": "^(100|[1-9]?[0-9])%$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "AP 高於這個值才用（四轉）。"
+        },
+        "spirits_at_least": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "身上至少要有幾顆氣球（或硬幣、靈魂）。"
+        },
+        "spirits_below": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "身上的氣球（或硬幣、靈魂）少於幾顆才用，常用來補滿。"
+        },
+        "forbid_mount": {
+          "default": [],
+          "description": "騎著這些坐騎時不用，例如 [騎狼]。",
+          "items": {
+            "enum": [
+              "騎狼",
+              "魔導機甲",
+              "商城坐騎",
+              "騎乘"
+            ],
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "require_mount": {
+          "default": [],
+          "description": "要騎著這些坐騎才用，例如 [魔導機甲]。",
+          "items": {
+            "enum": [
+              "騎狼",
+              "魔導機甲",
+              "商城坐騎",
+              "騎乘"
+            ],
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "only_when_safe": {
+          "default": false,
+          "description": "true＝沒有怪貼身時才用。",
+          "type": "boolean"
+        },
+        "only_when_fighting": {
+          "default": false,
+          "description": "true＝有要打的怪，或有怪正在打你時才用。",
+          "type": "boolean"
+        },
+        "min_aggressives": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "至少有幾隻怪正在打你才用。"
+        },
+        "when_status_active": {
+          "default": [],
+          "description": "身上有清單裡任一種狀態才用，例如 [中毒, 沉默]。",
+          "items": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "minLength": 1,
+                "type": "string"
+              }
+            ]
+          },
+          "type": "array"
+        },
+        "when_status_missing": {
+          "default": [],
+          "description": "身上沒有這些狀態才用，常用來補 Buff。",
+          "items": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "minLength": 1,
+                "type": "string"
+              }
+            ]
+          },
+          "type": "array"
+        },
+        "min_hp_after": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "pattern": "^(100|[1-9]?[0-9])%$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "扣掉這次消耗後，HP 至少要剩這麼多。"
+        },
+        "min_sp_after": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "pattern": "^(100|[1-9]?[0-9])%$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "扣掉這次消耗後，SP 至少要剩這麼多。"
+        },
+        "min_ap_after": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "pattern": "^(100|[1-9]?[0-9])%$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "扣掉這次消耗後，AP 至少要剩這麼多。"
+        },
+        "min_safe_hits": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "至少會打中幾隻可以打的怪，而且不會波及禁打的怪。"
+        },
+        "monsters": {
+          "default": [],
+          "description": "只對這些怪用。",
+          "items": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "minLength": 1,
+                "type": "string"
+              }
+            ]
+          },
+          "type": "array"
+        },
+        "not_monsters": {
+          "default": [],
+          "description": "不對這些怪用。",
+          "items": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "minLength": 1,
+                "type": "string"
+              }
+            ]
+          },
+          "type": "array"
+        },
+        "target_elements": {
+          "default": [],
+          "description": "只對這些屬性的目標用。屬性未知時不用。",
+          "items": {
+            "enum": [
+              "無",
+              "水",
+              "地",
+              "火",
+              "風",
+              "毒",
+              "聖",
+              "暗",
+              "念",
+              "不死"
+            ],
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "target_races": {
+          "default": [],
+          "description": "只對這些種族的目標用。",
+          "items": {
+            "enum": [
+              "無形",
+              "不死",
+              "動物",
+              "植物",
+              "昆蟲",
+              "魚貝",
+              "惡魔",
+              "人形",
+              "天使",
+              "龍族"
+            ],
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "target_sizes": {
+          "default": [],
+          "description": "只對這些體型的目標用。",
+          "items": {
+            "enum": [
+              "小型",
+              "中型",
+              "大型"
+            ],
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "target_hp_above": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "pattern": "^(100|[1-9]?[0-9])%$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "目標的 HP 高於這個值才用。怪被打過才看得到 HP，還不知道時不用。"
+        },
+        "target_hp_below": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "pattern": "^(100|[1-9]?[0-9])%$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "目標的 HP 低於這個值才用，例如補血用 65%。"
+        },
+        "target_dead": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "true＝只對倒地的隊友用（復活術）。"
+        },
+        "target_status_missing": {
+          "default": [],
+          "description": "目標身上沒有這些狀態才用，例如補天使之賜福。",
+          "items": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "minLength": 1,
+                "type": "string"
+              }
+            ]
+          },
+          "type": "array"
+        },
+        "target_roles": {
+          "default": [],
+          "description": "只對這些職責的隊友用。可以寫：坦克、補師、魔法輸出、遠程輸出、近戰輸出。",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "dist_range": {
+          "anyOf": [
+            {
+              "items": {
+                "minimum": 0,
+                "type": "integer"
+              },
+              "maxItems": 2,
+              "minItems": 2,
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "與目標的距離，寫 [最近, 最遠] 格，例如 [4, 9]。"
+        },
+        "cooldown_sec": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "同一條規則至少隔幾秒才再用一次。"
+        },
+        "max_cast_sec": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "詠唱超過幾秒就不用。放過一次才知道要多久，所以第一次一定會放。"
+        },
+        "skill": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "minLength": 1,
+              "type": "string"
+            }
+          ],
+          "description": "技能名稱、Aegis 符號或編號，例如 二連矢、AC_DOUBLE、46。還沒學會就自動略過。"
+        },
+        "level": {
+          "anyOf": [
+            {
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "固定用第幾級。要用學到的最高級請改寫 use_learned_max。"
+        },
+        "use_learned_max": {
+          "default": false,
+          "description": "true＝用目前學到的最高等級。",
+          "type": "boolean"
+        },
+        "after_skill": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "minLength": 1,
+              "type": "string"
+            }
+          ],
+          "description": "前一招。確認前一招成功後，才接這一招。"
+        }
+      },
+      "required": [
+        "skill",
+        "after_skill"
+      ],
+      "type": "object"
+    },
+    "EquipRule": {
+      "additionalProperties": false,
+      "properties": {
+        "off": {
+          "default": false,
+          "description": "true＝暫時不用這一條，不必刪掉。",
+          "type": "boolean"
+        },
+        "name": {
+          "description": "這條規則的名稱，顯示在面板上，自己看得懂就好。",
+          "type": "string"
+        },
+        "when_weapon_broken": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "true＝武器損壞時換上。"
+        },
+        "target_elements": {
+          "default": [],
+          "description": "目標是這些屬性時換上。",
+          "items": {
+            "enum": [
+              "無",
+              "水",
+              "地",
+              "火",
+              "風",
+              "毒",
+              "聖",
+              "暗",
+              "念",
+              "不死"
+            ],
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "target_races": {
+          "default": [],
+          "description": "目標是這些種族時換上。",
+          "items": {
+            "enum": [
+              "無形",
+              "不死",
+              "動物",
+              "植物",
+              "昆蟲",
+              "魚貝",
+              "惡魔",
+              "人形",
+              "天使",
+              "龍族"
+            ],
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "for_skills": {
+          "default": [],
+          "description": "要用這些技能前換上。",
+          "items": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "minLength": 1,
+                "type": "string"
+              }
+            ]
+          },
+          "type": "array"
+        },
+        "right_hand": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "右手裝備。"
+        },
+        "left_hand": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "左手裝備。"
+        }
+      },
+      "required": [
+        "name"
+      ],
+      "type": "object"
+    },
+    "MountAndMech": {
+      "additionalProperties": false,
+      "properties": {
+        "dismount_cash_halter_in_combat": {
+          "default": false,
+          "description": "true＝騎商城坐騎不能攻擊時，允許再用一次背包裡的坐騎用韁繩（12622）下騎。",
+          "type": "boolean"
+        },
+        "warg_policy": {
+          "default": "keep",
+          "description": "騎狼時的做法。keep＝維持現狀，dismount_for_bow_skills＝為了用弓技，再放一次騎狼術下狼。",
+          "enum": [
+            "keep",
+            "dismount_for_bow_skills"
+          ],
+          "type": "string"
+        },
+        "min_fuel": {
+          "default": 0,
+          "description": "魔導機甲燃料低於幾個就當成不足。0＝不檢查。",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "pause_heat_skills_when_overheated": {
+          "default": false,
+          "description": "true＝過熱時停用機甲的武器招式。機甲是挨打才會加熱，自己出招不會，所以通常不必開。",
+          "type": "boolean"
+        },
+        "auto_repair_below": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "pattern": "^(100|[1-9]?[0-9])%$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "機甲 HP 低於這個值就用修復。背包要有修復工具組，以及對應等級的補血丹 A、B 或 C。"
+        }
+      },
+      "type": "object"
+    },
+    "SkillRule": {
+      "additionalProperties": false,
+      "properties": {
+        "off": {
+          "default": false,
+          "description": "true＝暫時不用這一條，不必刪掉。",
+          "type": "boolean"
+        },
+        "hp_below": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "pattern": "^(100|[1-9]?[0-9])%$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "HP 低於這個值才用。寫 55%（上限的比例）或 800（固定數值）。"
+        },
+        "hp_above": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "pattern": "^(100|[1-9]?[0-9])%$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "HP 高於這個值才用。"
+        },
+        "sp_below": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "pattern": "^(100|[1-9]?[0-9])%$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "SP 低於這個值才用。"
+        },
+        "sp_above": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "pattern": "^(100|[1-9]?[0-9])%$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "SP 高於這個值才用。"
+        },
+        "ap_above": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "pattern": "^(100|[1-9]?[0-9])%$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "AP 高於這個值才用（四轉）。"
+        },
+        "spirits_at_least": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "身上至少要有幾顆氣球（或硬幣、靈魂）。"
+        },
+        "spirits_below": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "身上的氣球（或硬幣、靈魂）少於幾顆才用，常用來補滿。"
+        },
+        "forbid_mount": {
+          "default": [],
+          "description": "騎著這些坐騎時不用，例如 [騎狼]。",
+          "items": {
+            "enum": [
+              "騎狼",
+              "魔導機甲",
+              "商城坐騎",
+              "騎乘"
+            ],
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "require_mount": {
+          "default": [],
+          "description": "要騎著這些坐騎才用，例如 [魔導機甲]。",
+          "items": {
+            "enum": [
+              "騎狼",
+              "魔導機甲",
+              "商城坐騎",
+              "騎乘"
+            ],
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "only_when_safe": {
+          "default": false,
+          "description": "true＝沒有怪貼身時才用。",
+          "type": "boolean"
+        },
+        "only_when_fighting": {
+          "default": false,
+          "description": "true＝有要打的怪，或有怪正在打你時才用。",
+          "type": "boolean"
+        },
+        "min_aggressives": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "至少有幾隻怪正在打你才用。"
+        },
+        "when_status_active": {
+          "default": [],
+          "description": "身上有清單裡任一種狀態才用，例如 [中毒, 沉默]。",
+          "items": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "minLength": 1,
+                "type": "string"
+              }
+            ]
+          },
+          "type": "array"
+        },
+        "when_status_missing": {
+          "default": [],
+          "description": "身上沒有這些狀態才用，常用來補 Buff。",
+          "items": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "minLength": 1,
+                "type": "string"
+              }
+            ]
+          },
+          "type": "array"
+        },
+        "min_hp_after": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "pattern": "^(100|[1-9]?[0-9])%$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "扣掉這次消耗後，HP 至少要剩這麼多。"
+        },
+        "min_sp_after": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "pattern": "^(100|[1-9]?[0-9])%$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "扣掉這次消耗後，SP 至少要剩這麼多。"
+        },
+        "min_ap_after": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "pattern": "^(100|[1-9]?[0-9])%$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "扣掉這次消耗後，AP 至少要剩這麼多。"
+        },
+        "min_safe_hits": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "至少會打中幾隻可以打的怪，而且不會波及禁打的怪。"
+        },
+        "monsters": {
+          "default": [],
+          "description": "只對這些怪用。",
+          "items": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "minLength": 1,
+                "type": "string"
+              }
+            ]
+          },
+          "type": "array"
+        },
+        "not_monsters": {
+          "default": [],
+          "description": "不對這些怪用。",
+          "items": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "minLength": 1,
+                "type": "string"
+              }
+            ]
+          },
+          "type": "array"
+        },
+        "target_elements": {
+          "default": [],
+          "description": "只對這些屬性的目標用。屬性未知時不用。",
+          "items": {
+            "enum": [
+              "無",
+              "水",
+              "地",
+              "火",
+              "風",
+              "毒",
+              "聖",
+              "暗",
+              "念",
+              "不死"
+            ],
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "target_races": {
+          "default": [],
+          "description": "只對這些種族的目標用。",
+          "items": {
+            "enum": [
+              "無形",
+              "不死",
+              "動物",
+              "植物",
+              "昆蟲",
+              "魚貝",
+              "惡魔",
+              "人形",
+              "天使",
+              "龍族"
+            ],
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "target_sizes": {
+          "default": [],
+          "description": "只對這些體型的目標用。",
+          "items": {
+            "enum": [
+              "小型",
+              "中型",
+              "大型"
+            ],
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "target_hp_above": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "pattern": "^(100|[1-9]?[0-9])%$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "目標的 HP 高於這個值才用。怪被打過才看得到 HP，還不知道時不用。"
+        },
+        "target_hp_below": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "pattern": "^(100|[1-9]?[0-9])%$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "目標的 HP 低於這個值才用，例如補血用 65%。"
+        },
+        "target_dead": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "true＝只對倒地的隊友用（復活術）。"
+        },
+        "target_status_missing": {
+          "default": [],
+          "description": "目標身上沒有這些狀態才用，例如補天使之賜福。",
+          "items": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "minLength": 1,
+                "type": "string"
+              }
+            ]
+          },
+          "type": "array"
+        },
+        "target_roles": {
+          "default": [],
+          "description": "只對這些職責的隊友用。可以寫：坦克、補師、魔法輸出、遠程輸出、近戰輸出。",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "dist_range": {
+          "anyOf": [
+            {
+              "items": {
+                "minimum": 0,
+                "type": "integer"
+              },
+              "maxItems": 2,
+              "minItems": 2,
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "與目標的距離，寫 [最近, 最遠] 格，例如 [4, 9]。"
+        },
+        "cooldown_sec": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "同一條規則至少隔幾秒才再用一次。"
+        },
+        "max_cast_sec": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "詠唱超過幾秒就不用。放過一次才知道要多久，所以第一次一定會放。"
+        },
+        "skill": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "minLength": 1,
+              "type": "string"
+            }
+          ],
+          "description": "技能名稱、Aegis 符號或編號，例如 二連矢、AC_DOUBLE、46。還沒學會就自動略過。"
+        },
+        "level": {
+          "anyOf": [
+            {
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "固定用第幾級。要用學到的最高級請改寫 use_learned_max。"
+        },
+        "use_learned_max": {
+          "default": false,
+          "description": "true＝用目前學到的最高等級。",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "skill"
+      ],
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "includes": {
+      "default": [],
+      "description": "先引入的同類檔案，例如 [jobs/我的基礎.yaml]。這個檔案寫的會蓋過它們。",
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "combat": {
+      "$ref": "#/$defs/Combat",
+      "default": {
+        "preferred_distance": 1,
+        "max_distance": 9,
+        "kite_when_closer_than": 0,
+        "auto_ammo": [],
+        "ammo_optional": false,
+        "basic_attack_fallback": true,
+        "kite_pause_sec": 1.0,
+        "cornered_sec": 10.0
+      },
+      "description": "走位、距離、普攻與彈藥。"
+    },
+    "buffs": {
+      "default": [],
+      "description": "自動補的 Buff、姿態與蓄氣，由上往下檢查。",
+      "items": {
+        "$ref": "#/$defs/SkillRule"
+      },
+      "type": "array"
+    },
+    "status_cure_skills": {
+      "default": [],
+      "description": "用來解除異常狀態的技能。",
+      "items": {
+        "$ref": "#/$defs/SkillRule"
+      },
+      "type": "array"
+    },
+    "party_skills": {
+      "default": [],
+      "description": "對隊友用的技能：復活、補血、輔助。",
+      "items": {
+        "$ref": "#/$defs/SkillRule"
+      },
+      "type": "array"
+    },
+    "combo_skills": {
+      "default": [],
+      "description": "連段：前一招成功後要接的招。",
+      "items": {
+        "$ref": "#/$defs/ComboRule"
+      },
+      "type": "array"
+    },
+    "attack_skills": {
+      "default": [],
+      "description": "攻擊技能。順序就是優先順序，由上往下選第一個符合條件的。",
+      "items": {
+        "$ref": "#/$defs/SkillRule"
+      },
+      "type": "array"
+    },
+    "equip_rules": {
+      "default": [],
+      "description": "自動換裝規則。",
+      "items": {
+        "$ref": "#/$defs/EquipRule"
+      },
+      "type": "array"
+    },
+    "mount_and_mech": {
+      "$ref": "#/$defs/MountAndMech",
+      "default": {
+        "dismount_cash_halter_in_combat": false,
+        "warg_policy": "keep",
+        "min_fuel": 0,
+        "pause_heat_skills_when_overheated": false,
+        "auto_repair_below": null
+      },
+      "description": "坐騎與魔導機甲。"
+    }
+  },
+  "type": "object"
+}

@@ -1,6 +1,8 @@
 // ClientApp helpers that act for the player: window context, typed commands, shop, NPC, skills.
 // Moved out of main.cpp run() (refactor stages A and D).
 #include "app/client_app.hpp"
+#include "app/client_game_api.hpp"
+#include "ro/data_files.hpp"
 #include "windows/standing_resurrection.hpp"
 #include "world/look_to.hpp" // sit-turn
 #include "world/target_snap.hpp"
@@ -18,6 +20,7 @@ namespace client {
 // What the windows read; callers check online && text first.
 WindowContext ClientApp::window_context() {
     WindowContext ctx{*text, online ? &online->window_data : nullptr, online ? &online->inventory() : nullptr};
+    if (game_api) ctx.plugins = &game_api->host(); // agent
     ctx.item_name = [&](std::uint32_t item_id) {
         const auto info = db ? db->item_appearance(item_id) : std::nullopt;
         return info ? info->display_name : std::string{};
@@ -77,6 +80,7 @@ WindowContext ClientApp::window_context() {
                     key += "/" + std::to_string(v);
                 }
                 if (const auto found = cache->find(key); found != cache->end()) return found->second;
+                if (cache->size() > 64) cache->clear(); // eight directions of a few looks; every player looked at has one
                 ro::RasterImage image;
                 if (const auto art = resolve_look(*db, files, look, "doll")) {
                     ro::DollPose pose;
@@ -263,19 +267,13 @@ WindowContext ClientApp::window_context() {
         online->ranks.messages = &online->messages;
         // hat_effect_db.tsv beside appearance_db.json (tools/datagen/build_hat_effects.py).
         if (!options.appearance.empty()) {
-            online->fx.load_hats(std::filesystem::path(reinterpret_cast<const char8_t*>(options.appearance.c_str()))
-                                     .parent_path() /
-                                 "hat_effect_db.tsv");
+            online->fx.load_hats(table_file(options, "hat_effect_db.tsv"));
             if (options.trace) std::cerr << "hat_effect_db.tsv: " << online->fx.hat_count() << " hat effects\n";
             // item_delay_db.tsv beside it too (tools/datagen/build_item_delays.py; cooldowns.hpp).
-            const auto delays = online->cooldowns.load_item_delays(
-                std::filesystem::path(reinterpret_cast<const char8_t*>(options.appearance.c_str())).parent_path() /
-                "item_delay_db.tsv");
+            const auto delays = online->cooldowns.load_item_delays(table_file(options, "item_delay_db.tsv"));
             if (options.trace) std::cerr << "item_delay_db.tsv: " << delays << " item delays\n";
             // mob_element_db.tsv (tools/datagen/build_mob_elements.py; world/mob_elements.hpp).
-            const auto elements = mob_element_table.load(
-                std::filesystem::path(reinterpret_cast<const char8_t*>(options.appearance.c_str())).parent_path() /
-                "mob_element_db.tsv");
+            const auto elements = mob_element_table.load(table_file(options, "mob_element_db.tsv"));
             if (options.trace) std::cerr << "mob_element_db.tsv: " << elements << " monsters\n";
         }
     }
@@ -286,22 +284,17 @@ WindowContext ClientApp::window_context() {
         };
         // pet_db.tsv beside appearance_db.json (tools/datagen/build_pet_db.py).
         if (!options.appearance.empty()) {
-            online->companions.pets.load(
-                std::filesystem::path(reinterpret_cast<const char8_t*>(options.appearance.c_str()))
-                    .parent_path() /
-                "pet_db.tsv");
+            online->companions.pets.load(table_file(options, "pet_db.tsv"));
             if (options.trace) {
                 std::cerr << "pet_db.tsv: " << online->companions.pets.job_of_egg.size() << " pets\n";
             }
             // twro_text.tsv beside appearance_db.json (tools/twro_text/build_twro_text.py).
-            const auto twro = std::filesystem::path(reinterpret_cast<const char8_t*>(options.appearance.c_str()))
-                                  .parent_path() /
-                              "twro_text.tsv";
+            const auto twro = table_file(options, "twro_text.tsv");
             if (twro_text.load(twro)) {
-                online->twro_text = &twro_text;
+                online->set_twro_text(twro_text, world);
                 npc_window.translate = &twro_text;
                 // What stays English, gathered while playing (342-twro-text-all.md §8).
-                twro_text.set_missing_log(twro.parent_path() / "twro_text_missing.tsv");
+                twro_text.set_missing_log(ro::data::log_file(twro, "twro_text_missing.tsv"));
                 std::cerr << "twro_text.tsv: " << twro_text.monsters() << " monsters, " << twro_text.npcs()
                           << " NPCs, " << twro_text.dialogue_rows() << " dialogue rows\n";
             }
@@ -552,6 +545,7 @@ void ClientApp::send_window_commands() {
     if (auto prefill = game_windows.world_info.take_prefill()) { // 指令 menu: a command that needs an argument
         chat.set_input(std::move(*prefill));
         chat.typing = true;
+        typed_ms = double(SDL_GetTicks());
         SDL_StartTextInput(window);
     }
     for (const auto& line : online->social.take_commands()) { // social: context menu

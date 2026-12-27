@@ -1,7 +1,7 @@
 #pragma once
 
+#include "world/scene_clock.hpp"
 #include "render/math.hpp"
-#include "render/sprite_filter.hpp" // smooth58
 #include "world/second_body.hpp"
 
 #include "ro/sprite_raster.hpp"
@@ -10,6 +10,7 @@
 
 #include <array>
 #include <cstdint>
+#include <functional>
 #include <map>
 #include <optional>
 #include <random>
@@ -106,6 +107,18 @@ public:
     [[nodiscard]] bool tracked(std::uint32_t unit, std::uint32_t status) const;
     // Spheres round the unit (WarlockSphere.js draws one per summon).
     [[nodiscard]] int spheres(std::uint32_t unit) const;
+    // What is left on units that are not there any more: trails hold up to a dozen pictures each.
+    void forget(const std::function<bool(std::uint32_t)>& gone) {
+        std::erase_if(halo_, gone);
+        for (auto* of : {&auras_, &spheres_}) std::erase_if(*of, [&](const auto& entry) { return gone(entry.first); });
+        std::erase_if(sizes_, [&](const auto& entry) { return gone(entry.first); });
+        std::erase_if(trails_, [&](const auto& entry) { return gone(entry.first); });
+        std::erase_if(ghosts_, [&](const auto& entry) { return gone(entry.first); });
+    }
+    void clear() { // everything at once
+        plays_.clear(), halo_.clear(), turns_.clear(), sizes_.clear(), trails_.clear(), ghosts_.clear(), marks_.clear();
+        auras_.clear(), spheres_.clear();
+    }
 
 private:
     struct Play {
@@ -174,7 +187,7 @@ private:
     std::map<std::uint32_t, int> auras_;   // units with the aura: the preference it was loaded with
     std::map<std::uint32_t, int> spheres_; // units with spheres: how many
 
-    std::mt19937 random_{std::random_device{}()};
+    std::mt19937 random_{client::scene_clock::seed()};
 
     // Drawing.
     struct Quad {
@@ -189,8 +202,6 @@ private:
     };
     void draw(const Quad& quad, const Mat4& projection, const Mat4& view);
     void ensure_program();
-    GLuint program_ = 0, vao_ = 0, vbo_ = 0, texture_ = 0;
+    GLuint program_ = 0, vao_ = 0, vbo_ = 0;
     GLint u_projection_ = -1, u_color_ = -1, u_texture_ = -1;
-    const ro::RasterImage* uploaded_ = nullptr;
-    sprite_filter::Choice uploaded_filter_{}; // smooth58
 };

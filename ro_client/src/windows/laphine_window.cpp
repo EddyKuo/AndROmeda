@@ -122,6 +122,7 @@ void LaphineSysWindow::refresh(const WindowContext& ctx) {
         const int ry = top + int(i) * 32;
         fill(out, pad, ry, half, 30, slot_bg);
         icon_box(panel, ctx, it->item_id, pad + 1, ry + 1);
+        bag_item(panel, ctx, submitted_[i].index, pad, ry, half, 30);
         panel.label(ctx.text, pad + 32, ry + 7,
                     fit(ctx.text, item_label(ctx, it->item_id, refine_of(ctx, submitted_[i].index)) + " x" + std::to_string(submitted_[i].count), half - 34, 12),
                     white, 12);
@@ -134,6 +135,7 @@ void LaphineSysWindow::refresh(const WindowContext& ctx) {
         if (!it || ry > h - 70) break;
         fill(out, pad + half + 12, ry, half, 30, slot_bg);
         icon_box(panel, ctx, it->item_id, pad + half + 13, ry + 1);
+        bag_item(panel, ctx, c.index, pad + half + 12, ry, half, 30);
         panel.label(ctx.text, pad + half + 44, ry + 7,
                     fit(ctx.text, item_label(ctx, it->item_id, refine_of(ctx, c.index)) + " x" + std::to_string(c.count), half - 34, 12), dim, 12);
         if (!waiting_ && int(submitted_.size()) < box->need_count) panel.area(pad + half + 12, ry, half, 30, offer_row, c.index);
@@ -251,6 +253,7 @@ void LaphineUpgWindow::refresh(const WindowContext& ctx) {
         const bool on = chosen_ && *chosen_ == index;
         fill(out, pad, y, w - 2 * pad, 30, on ? row_on : slot_bg);
         icon_box(panel, ctx, it->item_id, pad + 1, y + 1);
+        bag_item(panel, ctx, index, pad, y, w - 2 * pad, 30);
         panel.label(ctx.text, pad + 32, y + 7, fit(ctx.text, item_label(ctx, it->item_id, refine_of(ctx, index)), w - 60, 12),
                     on ? white : dim, 12);
         if (!waiting_) panel.area(pad, y, w - 2 * pad, 30, pick, index);

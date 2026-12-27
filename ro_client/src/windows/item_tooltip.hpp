@@ -28,6 +28,7 @@ struct Item {
     bool usable = false;   // healing, usable, cash: "double-click to use"
     bool card = false;
     bool in_equip_window = false; // the equipment window: "double-click to take off"
+    bool stored = false;   // the storage or the cart: "double-click to take out"
     // shoptip56: the names of the cards in it, how many random options it
     // has and its enchant grade (1..4 = D..A); a line each when set.
     std::vector<std::string> cards;
@@ -43,6 +44,8 @@ struct Source {
     int refine = 0, amount = 0, grade = 0, options = 0;
     bool identified = true;
     std::array<std::uint32_t, 4> cards{};
+    int type = -1;              // rathena item type (ItemType); -1: the packet does not tell
+    std::uint32_t location = 0; // where it is worn; 0: not worn or not told
 };
 
 // The card IDs in an item's four card slots, empty slots left out. None when

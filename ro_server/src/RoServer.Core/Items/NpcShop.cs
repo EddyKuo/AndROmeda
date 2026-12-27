@@ -198,7 +198,8 @@ public static class NpcShop
     public static int Sell(MapInstance map, Player p, IReadOnlyList<(int Index, int Amount)> items)
     {
         var data = map.Data!;
-        var nd = map.FindNpc(NpcPlayerState.Of(p).ShopId);
+        var shopId = NpcPlayerState.Of(p).ShopId;
+        var nd = map.FindNpc(shopId) ?? map.World?.Npcs.Get(shopId); // a floating shop (callshop) has no map
         if (nd is null || !NpcClick.CheckNear(p, nd) || nd.Subtype != NpcSubtype.Shop || nd.Spawn.ShopType != NpcShopType.Shop) return 1;
 
         double z = 0;

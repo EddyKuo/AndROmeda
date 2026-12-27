@@ -213,6 +213,34 @@ public sealed class NpcEventTests
         Assert.Equal(10, t.Global("$@do"));
     }
 
+    /// <summary>
+    /// npc/jobs/2-1/wizard.txt "Room of Water#Door": the room's OnDisable (killmonsterall) comes before the door's own
+    /// monsters. Run after them it took them away, and nobody could become a wizard (seen live, 2026-12-25).
+    /// </summary>
+    [Fact]
+    public void ALabelCalledWithoutAPlayerRunsInsideTheCommand()
+    {
+        var t = new NpcTestApi();
+        t.Runtime.Register(Entry(NpcTestApi.NpcId + 2, "room", """{ end; OnDisable: set $@monsters, 0; end; }"""));
+        t.Runtime.Register(Entry(NpcTestApi.NpcId + 3, "door",
+            """{ end; OnEnable: donpcevent "room::OnDisable"; set $@monsters, $@monsters + 5; end; }"""));
+        t.Click("""{ set $@monsters, 1; donpcevent "door::OnEnable"; end; }""");
+        t.Scheduler.RunAll();
+        Assert.Equal(5, t.Global("$@monsters"));
+    }
+
+    [Fact]
+    public void LabelsThatCallEachOtherWithoutEndDoNotOverflowTheStack()
+    {
+        var t = new NpcTestApi();
+        t.Runtime.Register(Entry(NpcTestApi.NpcId + 2, "ping",
+            """{ end; OnGo: set $@n, $@n + 1; if ($@n < 5000) donpcevent "pong::OnGo"; end; }"""));
+        t.Runtime.Register(Entry(NpcTestApi.NpcId + 3, "pong", """{ end; OnGo: donpcevent "ping::OnGo"; end; }"""));
+        t.Click("""{ donpcevent "ping::OnGo"; end; }""");
+        t.Scheduler.RunAll();
+        Assert.Equal(5000, t.Global("$@n"));
+    }
+
     [Fact]
     public void SleepWithoutAPlayerGoesOnAfterTheTime()
     {

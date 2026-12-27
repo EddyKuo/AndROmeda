@@ -1,0 +1,98 @@
+# yaml-language-server: $schema=../../schemas/job.schema.json
+# ============================================================================
+# 劍士 → 騎士 → 騎士領主 → 盧恩騎士 → 盧恩龍爵：龍息
+#
+# 三轉以前拿長矛練，三轉以後騎龍，在 9 格內噴龍息。
+# 龍息的傷害看目前的 HP 和 SP，所以 HP 低於六成就不噴。要先騎上龍，程式不會自己去租。
+# 還沒學會的技能會自動略過。不想用的招，在那幾行前面加 #。
+# ============================================================================
+
+combat:
+  preferred_distance: 1         # 普攻要貼身，龍息 9 格內就放
+  max_distance: 9
+  kite_when_closer_than: 0
+  basic_attack_fallback: true
+
+buffs:
+  - skill: 霸體               # 被圍時才開，避免一直被打斷
+    use_learned_max: true
+    sp_above: 20%
+    min_aggressives: 2
+    when_status_missing: [霸體]
+
+  - skill: 靈氣劍             # 騎士領主
+    use_learned_max: true
+    sp_above: 30%
+    when_status_missing: [靈氣劍]
+
+  - skill: 集中攻擊           # 攻擊變高、防禦變低，HP 夠才開
+    use_learned_max: true
+    sp_above: 30%
+    hp_above: 60%
+    when_status_missing: [集中攻擊]
+
+attack_skills:
+  # 四轉：先放天龍光環，再噴天龍氣息
+  - skill: 天龍光環           # 這一招要指定怪物，所以寫在這裡
+    use_learned_max: true
+    sp_above: 30%
+    ap_above: 119
+    when_status_missing: [天龍光環]
+
+  - skill: 天龍氣息           # 範圍技
+    use_learned_max: true
+    sp_above: 25%
+    require_mount: [騎乘]
+    hp_above: 60%
+
+  # 三轉：看怪的屬性選火或水
+  - skill: 龍之氣息-水
+    use_learned_max: true
+    sp_above: 25%
+    require_mount: [騎乘]
+    hp_above: 60%
+    target_elements: [火]
+
+  - skill: 龍之氣息           # 火屬性，除了火屬性的怪都用它
+    use_learned_max: true
+    sp_above: 25%
+    require_mount: [騎乘]
+    hp_above: 60%
+    target_elements: [無, 水, 地, 風, 毒, 聖, 暗, 念, 不死]
+
+  - skill: 龍之氣息-水       # 看不出屬性時，或龍之氣息冷卻時
+    use_learned_max: true
+    sp_above: 30%
+    require_mount: [騎乘]
+    hp_above: 60%
+
+  - skill: 百矛穿刺           # HP 不夠噴龍息時用
+    use_learned_max: true
+    sp_above: 35%
+
+  # 進階二轉以下
+  - skill: 騎乘攻擊           # 要騎乘
+    use_learned_max: true
+    sp_above: 25%
+    require_mount: [騎乘]
+    min_safe_hits: 2
+
+  - skill: 螺旋擊刺           # 騎士領主，打單隻
+    use_learned_max: true
+    sp_above: 35%
+
+  - skill: 連刺攻擊           # 體型越大打越多下
+    use_learned_max: true
+    sp_above: 20%
+    target_sizes: [中型, 大型]
+
+  - skill: 怒爆
+    use_learned_max: true
+    sp_above: 35%
+    min_safe_hits: 3
+    min_hp_after: 50%
+
+  - skill: 狂擊
+    use_learned_max: true
+    sp_above: 25%
+    min_sp_after: 15%

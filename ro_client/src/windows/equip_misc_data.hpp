@@ -97,6 +97,8 @@ struct MakeList {
     std::uint16_t make_type = 0;     // ZC_MAKINGITEM_LIST makeItem (CZ_REQ_MAKINGITEM type)
     std::vector<std::uint32_t> items;
 };
+// For the plugin interface: arrow, produce, cooking; empty for none.
+[[nodiscard]] const char* make_kind(MakeList::Kind kind);
 
 class EquipMiscData {
 public:
@@ -119,6 +121,8 @@ public:
     // forging step's star crumbs / elemental stones (CZ_REQMAKINGITEM
     // material_ID, ui-partials).
     void answer_make(std::uint32_t item, std::array<std::uint32_t, 3> materials = {});
+    // The server has forgotten the list (rathena unit_remove_map, pc_dead): closes it without an answer.
+    void drop_make();
     // ui-partials (partials_windows.hpp): MakeItemSelection's material step.
     // Called with the item picked from a produce list; true: that window
     // takes over and answers with answer_make(item, materials).

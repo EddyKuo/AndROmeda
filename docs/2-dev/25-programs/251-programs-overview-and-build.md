@@ -10,13 +10,13 @@
 | --- | --- | --- | --- | --- | --- |
 | `ro_client` | 遊戲 client，也能離線逛地圖 | `ro_client/src/app/main.cpp` | `RO_BUILD_CLIENT`（關） | 是 | [253](253-ro-client-design.md) |
 | `ro_studio` | 資源瀏覽、紙娃娃、物品列表 | `ro_studio/src/main.cpp` | `RO_BUILD_STUDIO`（關） | 是 | [254](254-ro-studio-design.md) |
-| `ro_city_viewer` | 獨立的 3D 地圖檢視器 | `ro_city/viewer/main.cpp` | `RO_BUILD_CITY`（關） | 是 | [255](255-ro-city-design.md) |
+| `ro_city_viewer` | 獨立的 3D 地圖檢視器 | `ro_city/viewer/main.cpp` | `RO_BUILD_CITY`（關） | 否 | [255](255-ro-city-design.md) |
 | `ro_city_export` | 把遊戲地圖匯出給 Blender | `ro_city/export/main.cpp` | `RO_BUILD_CITY`（關） | 否 | [255](255-ro-city-design.md) |
-| `ro_grf_tool` | 列出、解出、檢查、打包 GRF | `tools/src/grf_tool.cpp` | `RO_BUILD_GRF_TOOL`（開） | 是 | [256](256-command-line-tools-design.md) |
-| `ro_lub_dump` | 把遊戲的 Lua 資料表轉成 JSON | `tools/src/lub_dump.cpp` | `RO_BUILD_LUB_TOOLS`（關） | 是 | [256](256-command-line-tools-design.md) |
-| `ro_appearance_audit` | 檢查每個職業、物品的圖檔 | `tools/src/appearance_audit.cpp` | `RO_BUILD_APPEARANCE_AUDIT`（關） | 是 | [256](256-command-line-tools-design.md) |
-| `ro_connect_test` | 沒有畫面的登入測試 | `tools/src/connect_test.cpp` | `RO_BUILD_CONNECT_TEST`（開） | 是 | [256](256-command-line-tools-design.md) |
-| `ro_map_survey` | 掃過所有地圖，列出載不起來的 | `ro_core/tests/manual_map_survey.cpp` | `RO_BUILD_MAP_SURVEY`（關） | 是 | [256](256-command-line-tools-design.md) |
+| `ro_grf_tool` | 列出、解出、檢查、打包 GRF | `tools/src/grf_tool.cpp` | `RO_BUILD_GRF_TOOL`（開） | 否 | [256](256-command-line-tools-design.md) |
+| `ro_lub_dump` | 把遊戲的 Lua 資料表轉成 JSON | `tools/src/lub_dump.cpp` | `RO_BUILD_LUB_TOOLS`（關） | 否 | [256](256-command-line-tools-design.md) |
+| `ro_appearance_audit` | 檢查每個職業、物品的圖檔 | `tools/src/appearance_audit.cpp` | `RO_BUILD_APPEARANCE_AUDIT`（關） | 否 | [256](256-command-line-tools-design.md) |
+| `ro_connect_test` | 沒有畫面的登入測試 | `tools/src/connect_test.cpp` | `RO_BUILD_CONNECT_TEST`（開） | 否 | [256](256-command-line-tools-design.md) |
+| `ro_map_survey` | 掃過所有地圖，列出載不起來的 | `ro_core/tests/manual_map_survey.cpp` | `RO_BUILD_MAP_SURVEY`（關） | 否 | [256](256-command-line-tools-design.md) |
 | `ro_map_media_scan` | 找出地圖缺的貼圖和模型 | `ro_core/tests/manual_map_media_scan.cpp` | `RO_BUILD_MAP_SURVEY`（關） | 否 | [256](256-command-line-tools-design.md) |
 | `ro_gps_test` | 導航的單元測試，也能手動查路線 | `ro_client/tests/gps_test.cpp` | `RO_BUILD_CLIENT` 加 `BUILD_TESTING` | 否 | [256](256-command-line-tools-design.md) |
 | `ro_bgm_probe` | 試播背景音樂 | `ro_client/tests/bgm_probe.cpp` | `RO_BUILD_CLIENT` 加 `BUILD_TESTING` | 否 | [256](256-command-line-tools-design.md) |
@@ -130,12 +130,11 @@ cmd /c mklink /J ro_server\rathena upstream\rathena
 dotnet build ro_server/RoServer.slnx -c Release
 ```
 
-要放到別的資料夾執行，用 `publish`：
+要放到別的資料夾執行，用 `python tools/package/install_server.py dist` 裝進 `dist/server/`（[102 §11](../../1-guide/102-ro-server-quickstart.md#11-發佈到別的資料夾或電腦)）。測試工具用 `publish`：
 
 ```powershell
-dotnet publish ro_server/src/RoServer.Host -c Release -o dist/ro_server
 foreach ($tool in 'Bot', 'Diff', 'Proxy') {
-    dotnet publish "ro_server/tools/RoServer.$tool" -c Release -o dist/ro_server_tools
+    dotnet publish "ro_server/tools/RoServer.$tool" -c Release -o build/ro_server_tools
 }
 ```
 
@@ -159,9 +158,9 @@ dotnet test ro_server/RoServer.slnx -c Release
 ```powershell
 & ./dist/ro_client.exe --help
 & ./dist/ro_client.exe --list-modules
-& ./dist/ro_grf_tool.exe --help
-& ./dist/ro_connect_test.exe --help
-& ./dist/ro_server_tools/ro_diff.exe --help
+& ./build/tools/Release/ro_grf_tool.exe --help
+& ./build/tools/Release/ro_connect_test.exe --help
+& ./build/ro_server_tools/ro_diff.exe --help
 ```
 
 `ro_server` 和 `ro_bot` 沒有 `--help`，加了也會直接啟動：`ro_server` 會去連 PostgreSQL，`ro_bot` 會開始登入假玩家。`ro_client --help` 印完用法後回傳 2，不是錯誤。
@@ -169,9 +168,9 @@ dotnet test ro_server/RoServer.slnx -c Release
 有資源以後，照 [101](../../1-guide/101-build-server-and-client.md) §4 產生外觀表，再試每一支：
 
 ```powershell
-& ./dist/ro_grf_tool.exe info assets/twro/data.grf
+& ./build/tools/Release/ro_grf_tool.exe info assets/twro/data.grf
 & ./dist/ro_client.exe --map prontera --no-prefs --appearance build/appearance_db.json assets/twro/data0.grf assets/twro/data.grf
-& ./dist/ro_studio.exe
+& ./dist/studio/ro_studio.exe
 ```
 
 ## 7. 實測紀錄
@@ -193,7 +192,7 @@ dotnet test ro_server/RoServer.slnx -c Release
 
 1. 決定放哪裡：和畫面無關、只讀檔案的放 `tools/src/`；只有開發時會用的放該專案的 `tests/`；有自己一套畫面的才開新資料夾。
 2. 在對應的 `CMakeLists.txt` 加 `add_executable`，用 `option()` 給它一個開關。重的依賴預設關閉。
-3. 要給使用者用的，呼叫根目錄 `CMakeLists.txt` 的 `ro_install_program()`，它會處理安裝、DLL 和圖示。圖示放 `tools/icons/<程式名>.ico`。
+3. 要給使用者用的，呼叫根目錄 `CMakeLists.txt` 的 `ro_install_program()`，它會處理安裝、DLL 和圖示。`ro_client`、`ro_studio`，和做資料表要用的 `ro_grf_tool`、`ro_lub_dump` 會裝進 `dist/`，其他的歸在 `tools` 元件，平常不裝（[110 §6](../../1-guide/110-dist-layout.md#6-不放進去的東西)）。圖示放 `tools/icons/<程式名>.ico`。
 4. 處理 `--help`，未知的參數要印錯誤並回傳非 0。現有程式還沒全部做到，見 [108](../../1-guide/108-command-line-reference.md)。
 5. 更新這份的一覽表、[108](../../1-guide/108-command-line-reference.md) 的參數表，以及 [212](../21-client/212-source-layout.md) 的目錄說明。
 

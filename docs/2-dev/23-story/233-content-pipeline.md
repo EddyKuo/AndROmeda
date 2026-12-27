@@ -14,7 +14,7 @@
 | --- | --- | --- |
 | .NET SDK | `10.0.405` 以上（`ro_server/global.json`） | 建置與執行 `ro_server`（`net10.0`） |
 | Docker Desktop / Docker Engine | 任一近期版本（`ro_server/docker/compose.yml`） | 啟動 PostgreSQL 17（綁定 `127.0.0.1:5440`） |
-| `ro_client` 與工具組 | `dist/ro_client.exe`、`dist/ro_studio.exe`、`dist/ro_grf_tool.exe`、`dist/ro_lub_dump.exe` | 連線遊玩、預覽圖檔、打包 GRF、解讀 `.lub`（建置見 [101 建置指南](../../1-guide/101-build-server-and-client.md)） |
+| `ro_client` 與工具組 | `dist/ro_client.exe`、`dist/studio/ro_studio.exe`、`build/tools/Release/ro_grf_tool.exe`、`build/tools/Release/ro_lub_dump.exe` | 連線遊玩、預覽圖檔、打包 GRF、解讀 `.lub`（建置見 [101 建置指南](../../1-guide/101-build-server-and-client.md)） |
 | twRO 基礎資源 | `assets/twro/data0.grf`、`data.grf`（選配 `event.grf`）、`assets/twro/System/*.lub` | 客戶端讀取地圖、精靈圖、材質、音效與資料表 |
 | 外觀表與衍生 TSV | `build/appearance_db.json`、`quest_db.tsv`、`ui_partials.tsv`、`hat_effect_db.tsv` | 由 `tools/datagen/*.py` 產生，供 `ro_client` 查表 |
 
@@ -308,7 +308,7 @@ Body:
    `ro_client` 的任務視窗（`Alt+U`，`ro_client/src/windows/quest_window.cpp`）會讀取與 `appearance_db.json` 同目錄下的 `quest_db.tsv`。
    - 先從 twRO 的 lub 產生：
      ```bash
-     python3 tools/datagen/build_quest_db.py --lub-tool dist/ro_lub_dump.exe \
+     python3 tools/datagen/build_quest_db.py --lub-tool build/tools/Release/ro_lub_dump.exe \
        assets/twro/System/OngoingQuestInfoList_True.lub > build/quest_db.tsv
      ```
    - 再把自訂任務加在檔案最後，一行一個，UTF-8，欄位用 Tab 分隔：編號、標題、摘要、說明（`\n` 換行）、Base 經驗、Job 經驗、NPC 圖檔名、X、Y。範例見 [`quest_db.tsv`](examples/courier-story/quest_db.tsv)。重新產生後要再加一次。
@@ -436,9 +436,9 @@ tbl = {
   `tools/datagen/build_ui_partials.py` 讀取 `--system` 目錄下的 `iteminfo_new.lub`、`mapInfo.lub`、`PrivateAirplane_True.lub`：
   ```bash
   python3 tools/datagen/build_ui_partials.py \
-    --lub-tool /abs/path/to/dist/ro_lub_dump.exe \
+    --lub-tool /abs/path/to/build/tools/Release/ro_lub_dump.exe \
     --system assets/twro/System \
-    --grf-tool /abs/path/to/dist/ro_grf_tool.exe \
+    --grf-tool /abs/path/to/build/tools/Release/ro_grf_tool.exe \
     --grf assets/twro/data.grf > build/ui_partials.tsv
   ```
 - **產生 `appearance_db.json`（圖示資源名、裝備部位、`ClassNum` 外觀對照）**：
@@ -458,7 +458,7 @@ tbl = {
 > 頭飾特效表產生指令：
 > ```bash
 > python3 tools/datagen/build_hat_effects.py \
->   --lub-tool /abs/path/to/dist/ro_lub_dump.exe \
+>   --lub-tool /abs/path/to/build/tools/Release/ro_lub_dump.exe \
 >   --grf assets/twro/data.grf > build/hat_effect_db.tsv
 > ```
 
@@ -652,11 +652,11 @@ sequenceDiagram
 ### 7.1 用 `ro_studio` 與 `ro_client` 預覽素材
 
 1. **預覽 SPR / ACT / PAL / BMP / TGA（使用 `ro_studio`）**
-   直接啟動 `dist/ro_studio.exe`，從選單「檔案 → 掛載資料夾…」掛載你的自訂 `data/` 來源資料夾（或「掛載 GRF…」掛載補丁 GRF），即可在：
+   直接啟動 `dist/studio/ro_studio.exe`，從選單「檔案 → 掛載資料夾…」掛載你的自訂 `data/` 來源資料夾（或「掛載 GRF…」掛載補丁 GRF），即可在：
    - **資源瀏覽分頁（`--tab 0`）**：預覽 `.spr`/`.act`（切換動作與方向）、`.bmp`/`.tga`（尺寸與圖像）、`.pal`（16×16 調色盤）、`.gat`（可行走格）、`.rsm`/`.rsm2`（模型文字資訊）。
    - **紙娃娃分頁（`--tab 1`）**：試穿自訂頭飾、武器、披風與染色，或用命令列匯出 8 方向動作序列 PNG：
      ```bash
-     dist/ro_studio.exe assets/twro/data0.grf assets/twro/data.grf custom_patch.grf \
+     dist/studio/ro_studio.exe assets/twro/data0.grf assets/twro/data.grf custom_patch.grf \
        --appearance build/appearance_db.json --doll 4008,5,0,0,0,0,0,0,0,0 --equip 990003
      ```
 2. **預覽 STR 與組合特效（使用 `ro_client --effect-test`）**
@@ -696,12 +696,12 @@ work/custom_patch/
 
 ```bash
 # 資料夾內已含 data/ 層級
-dist/ro_grf_tool.exe pack custom_patch.grf work/custom_patch --version 0x300 --level 6
+build/tools/Release/ro_grf_tool.exe pack custom_patch.grf work/custom_patch --version 0x300 --level 6
 
 # 檢查打包內容與完整性
-dist/ro_grf_tool.exe info custom_patch.grf
-dist/ro_grf_tool.exe list custom_patch.grf
-dist/ro_grf_tool.exe verify custom_patch.grf
+build/tools/Release/ro_grf_tool.exe info custom_patch.grf
+build/tools/Release/ro_grf_tool.exe list custom_patch.grf
+build/tools/Release/ro_grf_tool.exe verify custom_patch.grf
 ```
 
 #### 掛載順序與覆蓋規則
@@ -727,7 +727,7 @@ dist/ro_client.exe --online --host 127.0.0.1 --port 7900 \
 ```bash
 # 1. 重建外觀表（將自訂 item_db 放前面、自訂 iteminfo 與補丁 GRF 放後面）
 python3 tools/datagen/build_appearance.py \
-  --grf-tool dist/ro_grf_tool.exe --lub-tool dist/ro_lub_dump.exe \
+  --grf-tool build/tools/Release/ro_grf_tool.exe --lub-tool build/tools/Release/ro_lub_dump.exe \
   --tables assets/twro/data.grf --job 0:초보자 \
   --job-reference upstream/roBrowserLegacy/src/DB/Jobs \
   --status-reference upstream/roBrowserLegacy/src/DB/Status \
@@ -744,18 +744,18 @@ python3 tools/datagen/build_appearance.py \
 # custom_iteminfo.lub 要先用 Lua 5.1 的 luac 編譯：luac -o custom_iteminfo.lub custom_iteminfo.lua
 
 # 2. 稽核外觀表（確認新道具、職業、精靈圖皆可解析）
-dist/ro_appearance_audit.exe build/appearance_db.json build/appearance_audit.tsv \
+build/tools/Release/ro_appearance_audit.exe build/appearance_db.json build/appearance_audit.tsv \
   assets/twro/data0.grf assets/twro/data.grf custom_patch.grf
 
 # 3. 依異動項目重跑對應 TSV（須與 appearance_db.json 同目錄）
-python3 tools/datagen/build_quest_db.py --lub-tool dist/ro_lub_dump.exe \
+python3 tools/datagen/build_quest_db.py --lub-tool build/tools/Release/ro_lub_dump.exe \
   assets/twro/System/OngoingQuestInfoList_True.lub > build/quest_db.tsv   # 再把自訂任務加在最後（§3.4）
 
-python3 tools/datagen/build_ui_partials.py --lub-tool /abs/path/to/dist/ro_lub_dump.exe \
-  --system assets/twro/System --grf-tool /abs/path/to/dist/ro_grf_tool.exe \
+python3 tools/datagen/build_ui_partials.py --lub-tool /abs/path/to/build/tools/Release/ro_lub_dump.exe \
+  --system assets/twro/System --grf-tool /abs/path/to/build/tools/Release/ro_grf_tool.exe \
   --grf assets/twro/data.grf > build/ui_partials.tsv
 
-python3 tools/datagen/build_hat_effects.py --lub-tool /abs/path/to/dist/ro_lub_dump.exe \
+python3 tools/datagen/build_hat_effects.py --lub-tool /abs/path/to/build/tools/Release/ro_lub_dump.exe \
   --grf assets/twro/data.grf > build/hat_effect_db.tsv
 ```
 

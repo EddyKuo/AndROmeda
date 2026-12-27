@@ -88,6 +88,8 @@ void TwroText::add_row(std::string_view line) {
     } else if (kind == "name" && cells.size() == 3) {
         names_[cells[1]] = cells[2];
         if (cells[1].size() > sent_name_length) names_.try_emplace(cells[1].substr(0, sent_name_length), cells[2]);
+    } else if (kind == "foe" && cells.size() == 3) {
+        foes_[cells[1].substr(0, sent_name_length)] = cells[2];
     } else if (kind == "noun" && cells.size() == 3) {
         nouns_.try_emplace(cells[1], cells[2]);
     } else if (kind == "term" && cells.size() == 3) {
@@ -125,6 +127,11 @@ void TwroText::add_row(std::string_view line) {
 const std::string* TwroText::monster(std::uint32_t class_id) const {
     const auto it = monsters_.find(class_id);
     return it == monsters_.end() ? nullptr : &it->second;
+}
+
+const std::string* TwroText::monster(std::uint32_t class_id, std::string_view name) const {
+    const auto it = foes_.find(std::string(visible(name)));
+    return it == foes_.end() ? monster(class_id) : &it->second;
 }
 
 const std::string* TwroText::npc(const std::string& map, int x, int y, std::string_view name) const {
@@ -352,6 +359,8 @@ void TwroText::note_missing(std::string_view kind, const std::string& english, s
     }
     const std::string key = std::string(kind) + '\t' + flat;
     if (!missing_.insert(key).second) return;
+    std::error_code error;
+    std::filesystem::create_directories(missing_file_.parent_path(), error);
     std::ofstream out(missing_file_, std::ios::binary | std::ios::app);
     out << key << '\t' << where << '\n';
 }

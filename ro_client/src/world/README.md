@@ -14,9 +14,12 @@
 | --- | --- |
 | `world.hpp`、`world.cpp` | `World`（地圖與附近單位）、`Character`（格子、路徑、方向、動作）、`Camera`（角度、距離、投影）、換地圖 |
 | `map_alias.*` | 依 `data/resnametable.txt` 把共用同一份檔案的地圖對到實際檔名 |
+| `server_cells.*` | 讀 `server_cells.tsv`，把伺服器的可走格套到載入的地圖 |
+| `goal_gats.hpp` | 讀目的地地圖的 `.gat`，讓 GPS 出發前就知道目的地在哪個房間 |
 | `renderer_swap.hpp` | 換地圖時安全替換 renderer，載入失敗會留在原地圖 |
 | `actor_sprites.hpp` | NPC 和魔物的圖，同一種單位共用一份 |
 | `item_sprites.hpp` | 地上物品的圖 |
+| `map_cache.hpp` | 怪物、NPC 和特效圖的快取：沒有人在用，而且這張和前兩張地圖都沒用到的才丟掉 |
 
 ### 動作與時間
 
@@ -58,6 +61,8 @@
 | --- | --- |
 | `target_snap.*` | 點擊與技能瞄準自動鎖定附近目標，`/snap`、`/itemsnap` 開關 |
 | `pvp_target.hpp` | PvP、公會戰地圖上，點哪些玩家算攻擊 |
+| `camera_matrices.hpp` | 由目標、朝向、俯角、距離和視角算出鏡頭矩陣 |
+| `scene_clock.hpp`、`scene_ticks.hpp` | 畫面用的亂數種子和時鐘，平常就是 `random_device` 和系統時間 |
 | `camera_rig.*` | HD-2D 鏡頭：平滑跟隨、對話近景、受擊震動、視角 |
 | `line_of_sight.*` | 判斷鏡頭和角色之間有沒有被模型擋住 |
 

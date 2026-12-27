@@ -27,6 +27,7 @@
 | `packets_gen.hpp` | 產生檔：`protocol/packets.yaml` 每個封包的結構、`encode()`、`decode()` |
 | `protocol.hpp` | client 用的封包函式（移動、戰鬥、聊天、裝備、組隊、公會、交易、擺攤等），`PacketLengths` 長度表和 `PacketReader` |
 | `net.hpp` | `Connection`（連線、逾時、取消）、`select_character()` 一次走完登入到選角、`connect_map()` 進地圖伺服器、讀長度表 |
+| `data_files.hpp` | 裝好的 `dist/` 和 repo 裡的檔案各在哪個資料夾：`find_table()`、`log_file()`、`ro_client.ini` |
 | `char_select.hpp` | 一步一步登入和選角：`login()`、`CharSession` 的建角、刪角、取消刪除、選角與事件 |
 | `char_manage.hpp` | 角色改名、換欄位的封包，以及角色資料裡剩餘次數的欄位 |
 | `pincode.hpp` | 選角前的 4 位數 PIN：打亂的數字鍵盤、加密、設定與變更 |

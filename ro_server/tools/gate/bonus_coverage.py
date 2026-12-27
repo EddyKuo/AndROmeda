@@ -12,7 +12,7 @@ Sources, all read at run time:
   upstream/rathena/src/map/script_constants.hpp  bonus names (bAddRace -> SP_ADDRACE)
   upstream/rathena/src/map/*.cpp                 where those fields are read (pre-renewal #ifdef branches dropped)
   upstream/rathena/db/re/item_db_*.yml           how many items use each bonus in their Script, and item_combos.yml
-  dist/appearance_db.json                        twRO item ids (from iteminfo_new.lub); without it every item counts
+  build/appearance_db.json                        twRO item ids (from iteminfo_new.lub); without it every item counts
   ro_server/src/RoServer.Core/Status/BonusPort.cs  Bonus, Bonus2 .. Bonus5: the case SpType.SP_* blocks and the fields
   ro_server/src/RoServer.Core/Data/BonusState.cs  the BonusState fields (declarations only; not counted as reads)
   ro_server/src/**/*.cs                          where those fields are read
@@ -49,7 +49,7 @@ PC_CPP = os.path.join(MAP, "pc.cpp")
 CONSTANTS = os.path.join(MAP, "script_constants.hpp")
 ITEM_DBS = [os.path.join(RATHENA, "db", "re", f) for f in ("item_db_equip.yml", "item_db_etc.yml", "item_db_usable.yml")]
 COMBOS = os.path.join(RATHENA, "db", "re", "item_combos.yml")
-TWRO_ITEMS = os.path.join(ROOT, "dist", "appearance_db.json")
+TWRO_ITEMS = os.path.join(ROOT, "build", "appearance_db.json")
 SRC = os.path.join(SERVER, "src")
 BONUS_PORT = os.path.join(SRC, "RoServer.Core", "Status", "BonusPort.cs")
 # the BonusState fields BonusPort.cs fills are declared here (moved out of BonusPort.cs in Wave 4)
@@ -573,7 +573,7 @@ def fmt_locs(locs, limit=4):
 def markdown(rs, autob, tw):
     s = summary(rs)
     pct = round(100 * s["usesRead"] / s["usesAll"], 1) if s["usesAll"] else 0
-    src = "twRO 的物品（`dist/appearance_db.json`，由 `iteminfo_new.lub` 產生）" if tw else "全部物品（找不到 `dist/appearance_db.json`，沒過濾 twRO）"
+    src = "twRO 的物品（`build/appearance_db.json`，由 `iteminfo_new.lub` 產生）" if tw else "全部物品（找不到 `build/appearance_db.json`，沒過濾 twRO）"
     md = ["# 425 ro_server 物品加成（bonus）涵蓋表", "",
           "> 由 `ro_server/tools/gate/bonus_coverage.py` 產生，不要手改；改了程式就重跑一次。G-S4 閘門會讀同一份結果，`read` 數只能升不能降（`ro_server/tools/gate/baseline.json` 的 `bonusCoverage`）。",
           "",

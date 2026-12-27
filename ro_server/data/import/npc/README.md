@@ -7,13 +7,19 @@ ro_server 在 rAthena 的 NPC 之外額外載入的腳本。啟動時先讀這�
 - `ro_client_test.conf` — 載入 repo 的 `server/npc/ro_client_test.txt`，讓 ro_server 跟 Docker 的 rAthena 有同一組測試 NPC，NPC 編號的起點也相同。
 - `warper_tw.conf` — 載入 `warper_tw.txt`。
 - `warper_tw.txt` — 普隆德拉南門外（`prt_fild08` 166,372）的免費傳送師，ro_server 自己加的 NPC。產生的檔案。
+- `fourth_job_tw.conf` — 載入 `fourth_job_tw.txt`。
+- `fourth_job_tw.txt` — 普隆德拉南門內（`prontera` 160,38）的四轉轉職官，自己寫的腳本，直接改這個檔。條件的出處見 [536](../../../../docs/5-research/53-server/536-fourth-job-change.md)。
+- `library_tw.conf` — 載入 `library_tw.txt`。
+- `library_tw.txt` — 舊圖書館（`prt_in` 157,66）通往新圖書館（`prt_elib`）的傳點，出來照 twRO 回到 `prontera` 192,264。rAthena 沒有進 `prt_elib` 的路，幻影深海洞窟的任務 NPC 傑利蒙就在裡面。加傳點或改位置後要重新產生 `world_info.tsv`（`build_world_info.py --import`），GPS 才知道。
+- `rune_room_tw.conf` — 載入 `rune_room_tw.txt`。
+- `rune_room_tw.txt` — 看不見的 NPC，把沒人用卻還記成有人的盧恩騎士測驗場（`job3_rune02`）空出來。rAthena 的腳本先記有人才傳送，玩家在中間斷線就會卡到重開伺服器。
 
 ## 怎麼修改
 
 - `warper_tw.txt` 由 `tools/datagen/build_warper_npc.py` 產生，不要手改。改產生器或資料後重跑：
 
 ```powershell
-python tools/datagen/build_warper_npc.py --world-info dist/world_info.tsv --report
+python tools/datagen/build_warper_npc.py --world-info build/world_info.tsv --report
 ```
 
 - 新增自己的 NPC：放一個 `.txt`，或寫一個 `.conf` 用 `npc:` 列出檔案。
@@ -22,6 +28,6 @@ python tools/datagen/build_warper_npc.py --world-info dist/world_info.tsv --repo
 
 ## 相關文件
 
-- [102 ro_server 使用說明 §10](../../../../docs/1-guide/102-ro-server-quickstart.md)：免費傳送師
+- [102 ro_server 使用說明 §10](../../../../docs/1-guide/102-ro-server-quickstart.md)：免費傳送師、四轉轉職官
 - [232 C# NPC 操作參考](../../../../docs/2-dev/23-story/232-content-npc-howto.md)
 - [224 Script 設計](../../../../docs/2-dev/22-server/224-script-design.md)

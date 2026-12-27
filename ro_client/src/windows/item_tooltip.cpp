@@ -122,6 +122,8 @@ std::vector<std::string> head_lines(const Item& item) {
     if (item.options > 0) lines.push_back("隨機屬性 " + std::to_string(item.options) + " 項");
     if (item.in_equip_window) {
         lines.emplace_back("雙擊脫下");
+    } else if (item.stored) {
+        lines.emplace_back("雙擊取出");
     } else {
         if (item.worn) lines.emplace_back("已裝備");
         if (item.usable) lines.emplace_back("雙擊使用");

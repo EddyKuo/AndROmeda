@@ -1,0 +1,75 @@
+# yaml-language-server: $schema=../../schemas/plan.schema.json
+# ============================================================================
+# 新手練功：初學者從 1 級練到可以轉職
+#
+# 在普隆德拉南門外打波利，等級高一點再加上瘋兔和綠棉蟲，這些怪都不會主動打人。
+# 不回城、不買東西。要改的只有標著「←」的那幾行。
+#
+# 【自動轉職】在 job_change 寫上職業，Job 10 時就會自己走去公會，還會換上公會送的武器。
+# 【自己轉職】不寫 job_change，練到 Job 10 就停。遊戲裡輸入 /navi 和地點，再按小地圖旁的 GPS：
+#   劍士     /navi izlude_in 74 170      魔法師   /navi geffen_in 164 122
+#   弓箭手   /navi payon_in02 64 69      服事     /navi prt_church 184 39
+#   商人     /navi alberta_in 53 41      盜賊     /navi moc_prydb1 39 127
+#   轉職後把 includes 換成新職業的檔案，goal 的 job_level 改成下一個目標，growth_plan 換成新職業的技能
+# ============================================================================
+
+# ---------- 角色和職業 ----------
+mode: active                    # active＝正式操作，observe＝只看建議
+
+character:
+  name: ""                      # ← 你的角色名稱
+  create_if_missing: false      # ← true＝帳號裡沒有這個角色就幫你建立
+
+# 打法。轉職後換成：
+#   劍士 jobs/swordman_melee.yaml    魔法師 jobs/mage_bolter.yaml    弓箭手 jobs/bow_ranged.yaml
+#   服事 jobs/acolyte_support.yaml   商人 jobs/merchant_melee.yaml   盜賊 jobs/thief_assassin.yaml
+includes: [jobs/novice_basic.yaml]
+
+# 轉成這裡寫的職業，沒寫就不轉。轉了不能復原，要 Job 10、基本技能 9 級。想一路練到四轉，請用「全自動」方案
+#   to 可以寫劍士、魔法師、弓箭手、服事、商人、盜賊等；then 是轉職後改用的方案，弓箭手一定要寫
+#   南門有免費傳送師的伺服器，再加上 server_features: { tw_warper: true }
+#   盜賊和商人先在背包放一個蝴蝶翅膀，才回得來
+job_change: []                  # ← 例：[{ to: 劍士, then: 劍士練功 }]
+
+# ---------- 練到什麼時候 ----------
+goal:                           # 任何一項達到就停，0＝不限制
+  job_level: 10                 # 有寫 job_change 時，算的是轉職後的等級
+  max_minutes: 0
+  max_deaths: 0                 # 死了就回存檔點再出發。0＝不因為死掉而停，短時間連死會先休息
+
+# ---------- 在哪裡打、打什麼 ----------
+# 遊戲裡打 /where 可以看自己在哪張地圖、哪個座標
+lock_map:
+  map: prt_fild08               # 普隆德拉南門外，波利最密的那一帶
+  center: [175, 320]            # 活動範圍的中心
+  radius: [115, 45]             # 離中心最遠幾格 [X 方向, Y 方向]
+  waypoints: [[170, 350], [250, 340], [210, 320], [150, 320], [100, 290], [95, 335]]   # 沒看到怪時依序走
+  retreat_point: [170, 350]     # 撤退時去的地方
+  max_hostiles: 2               # 超過幾隻一起打你就先撤退
+
+monsters:
+  # 剛建立的角色只有 40 HP，所以先只打波利
+  priority_order: ["@others", 瘋兔, 波利]              # 前面的先打
+  ignore_list: [菁英波利, 憤怒波利, 狡猾波利, 迅捷波利, 雄壯瘋兔]   # 不打。HP 是一般波利的五倍以上
+  rules:
+    瘋兔: { min_base_level: 6, threat_weight: 0.5 }    # Base 6 才打
+    綠棉蟲: { min_base_level: 9 }
+
+# ---------- 保命 ----------
+recovery_items:                 # 由上往下，第一個符合又有貨的就用
+  - { item: 初學者專用藥水, hp_below: 50% }
+  - { item: 紅色藥水, hp_below: 50% }
+
+sit_auto:                       # 坐下回血。基本技能 3 級以前還不會坐，站著等
+  hp_enter: 55%                 # 低於這個就坐
+  hp_exit: 90%                  # 回到這個才起來
+  instead_of_items: true        # 沒有補品也繼續打，靠坐下回血
+
+safety:
+  on_death: respawn             # 倒下就回存檔點再走回來，倒下的次數到了 max_deaths 就停
+
+# ---------- 配點 ----------
+growth_plan:                    # 素質點留給你自己點
+  enabled: true
+  skill_targets:
+    - { skill: 基本技能, level: 9 }   # 9 級才能轉職

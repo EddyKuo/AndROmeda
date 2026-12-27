@@ -4,6 +4,7 @@
 #include "sprite_canvas.hpp"
 #include "studio_logic.hpp"
 
+#include "ro/data_files.hpp"
 #include "ro/gat.hpp"
 #include "ro/rsm.hpp"
 #include "ro/sprite_raster.hpp"
@@ -147,15 +148,14 @@ bool StudioWindow::auto_load() {
 
     // Search beside the executable (dist/), its parents (the repo root) and
     // the working directory.
-    QStringList bases;
-    for (QDir dir(QCoreApplication::applicationDirPath());;) {
-        bases << dir.absolutePath();
-        if (bases.size() >= 4 || !dir.cdUp()) break;
-    }
-    bases << QDir::currentPath();
-    for (const auto& base : bases) {
+    const auto places = ro::data::bases(QCoreApplication::applicationDirPath().toStdU16String());
+    // Where the player says the game files are (ro_client.ini), then assets/twro of each base.
+    QStringList folders;
+    if (const auto told = ro::data::find_places(places); !told.grf.empty()) folders << QString::fromStdU16String(told.grf.u16string());
+    for (const auto& base : places) folders << QString::fromStdU16String((base / "assets" / "twro").u16string());
+    for (const auto& folder : folders) {
         if (sources.isEmpty()) {
-            QDir assets(base + "/assets/twro");
+            QDir assets(folder);
             auto grfs = assets.entryList({"*.grf", "*.gpf"}, QDir::Files, QDir::Name | QDir::IgnoreCase);
             if (!grfs.isEmpty()) {
                 // The last mount wins: data0.grf first, data.grf (the full
@@ -169,14 +169,10 @@ bool StudioWindow::auto_load() {
                 for (const auto& name : grfs) sources << assets.absoluteFilePath(name);
             }
         }
-        if (appearance.isEmpty()) {
-            for (const auto& candidate : {base + "/appearance_db.json", base + "/build/appearance_db.json"}) {
-                if (exists(candidate)) {
-                    appearance = QFileInfo(candidate).absoluteFilePath();
-                    break;
-                }
-            }
-        }
+    }
+    if (appearance.isEmpty()) {
+        const auto found = ro::data::find_table(places, "appearance_db.json");
+        if (!found.empty()) appearance = QFileInfo(QString::fromStdU16String(found.u16string())).absoluteFilePath();
     }
     mount_all(sources);
     if (!appearance.isEmpty()) load_appearance(appearance);

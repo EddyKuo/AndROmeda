@@ -2,7 +2,7 @@
 
 > 由 `ro_server/tools/gate/bonus_coverage.py` 產生，不要手改；改了程式就重跑一次。G-S4 閘門會讀同一份結果，`read` 數只能升不能降（`ro_server/tools/gate/baseline.json` 的 `bonusCoverage`）。
 
-rathena 的 `pc_bonus`～`pc_bonus5`（`upstream/rathena/src/map/pc.cpp`）加上 ro_server 的 `BonusPort.cs` 共 264 種加成：read 264、partial 0、unread 0、missing 0。以使用次數算，twRO 的物品（`dist/appearance_db.json`，由 `iteminfo_new.lub` 產生）的加成裡有 100.0% 是 read（25459／25459）。
+rathena 的 `pc_bonus`～`pc_bonus5`（`upstream/rathena/src/map/pc.cpp`）加上 ro_server 的 `BonusPort.cs` 共 264 種加成：read 264、partial 0、unread 0、missing 0。以使用次數算，twRO 的物品（`build/appearance_db.json`，由 `iteminfo_new.lub` 產生）的加成裡有 100.0% 是 read（25459／25459）。
 
 判定方式：
 
@@ -13,7 +13,7 @@ rathena 的 `pc_bonus`～`pc_bonus5`（`upstream/rathena/src/map/pc.cpp`）加�
 
 判定只看原始碼文字：欄位後面接 `=`、`+=`、`|=`、`.Add(` 之類算寫入，其他出現的地方都算讀取。讀的地方不一定是正確的公式位置，所以「read」只代表有人用，細節要對照兩邊列出的位置。`status.*` 欄位是直接改能力值（例如 `bStr`、`bDef`），不另外檢查。`Deferred` 是 autospell、addeff 類：`BonusPort.cs` 先把參數存起來，`Skills/ItemAutoEffects.cs` 再照 rathena 的 helper 整理成清單來用。只在 `PlayerParamsPort.cs`（`readparam`）讀到的欄位，如果 rathena 在 `pc_readparam` 以外也會讀，就不算 read。
 
-「物品數」是 rathena `db/re/item_db_*.yml` 的 `Script` 與 `item_combos.yml` 中用到這個加成的物品或套裝數，只算 twRO 的物品（`dist/appearance_db.json`，由 `iteminfo_new.lub` 產生）。表格依物品數排序。
+「物品數」是 rathena `db/re/item_db_*.yml` 的 `Script` 與 `item_combos.yml` 中用到這個加成的物品或套裝數，只算 twRO 的物品（`build/appearance_db.json`，由 `iteminfo_new.lub` 產生）。表格依物品數排序。
 
 `autobonus` 類指令不是 `pc_bonus`，另外列出使用數：`autobonus` 217、`autobonus2` 31、`autobonus3` 42。
 

@@ -1,0 +1,51 @@
+# 超級初學者（官方任務，從初學者直接轉）。格式見 README.md。
+# 看得到的進度是任務編號。沒有考試，不收學費，也不換存檔點。寶寶初學者可以轉，進階初學者（4001）不行。
+job: SuperNovice
+name: 超級初學者
+from: Novice
+ready: true
+quest_ids: [6010]
+script: npc/jobs/novice/supernovice.txt
+pre:
+  base_level: 45       # 腳本查的。基本技能也要 Lv9（F_CanChangeJob）
+  skill_points: 0      # 腳本不查；agent 每次和任務 NPC 說話前都會先點完
+  sex: any
+  other: []
+  bring: []            # 全部由 agent 收集
+  empty_handed: false
+  zeny: 2200           # 任務不用錢。要去兩趟，每趟最多一根蝴蝶翅膀 1,000，其餘是倉庫手續費
+steps:
+- when: {no_quest: true}
+  do: talk
+  npc: {name: 特智雷洛, map: aldeba_in, x: 223, y: 167, touch: false}
+  nearest_town: aldebaran
+  answers:
+  - {zh: "接受他的邀請。", en: "Accept his offer."}
+  next: {quest: 6010}
+  source: supernovice.txt:110-215
+- when: {quest: 6010, has: {938: 30, 907: 30}}
+  do: talk
+  npc: {name: 特智雷洛, map: aldeba_in, x: 223, y: 167, touch: false}
+  nearest_town: aldebaran
+  answers:
+  - {zh: "那是什麼？", en: "What is that?"}   # 兩個選項的結果一樣
+  next: {job: SuperNovice}
+  source: supernovice.txt:38-105
+- when: {quest: 6010}
+  do: gather
+  items:
+  # 掉落率會因為等級比怪高而打折：樹精剩一半，平均要打三百隻；波波利剩六成，平均八十幾隻。
+  # 初學者的練功路線在 pay_fild01，練功時撿到的枯木汁會先存倉庫，開始任務後再領。
+  - item: 907  # 枯木汁
+    count: 30
+    from:
+    - {monster: 1010, name: 樹精, map: pay_fild01, amount: 181, chance_pct: 20, level: 8, hp: 78}
+    shop: ~
+  - item: 938  # 粘稠液體
+    count: 30
+    from:   # 波波利不會先打人。pay_fild04 有王，agent 會避開
+    - {monster: 1031, name: 波波利, map: pay_fild04, amount: 141, chance_pct: 60, level: 30, hp: 489}
+    - {monster: 1031, name: 波波利, map: prt_fild02, amount: 40, chance_pct: 60, level: 30, hp: 489}
+    shop: ~
+reward: [{item: 2339, count: 1}]
+hard: 要以初學者練到 Base 45，比其他一轉久得多。

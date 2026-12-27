@@ -1,0 +1,65 @@
+# yaml-language-server: $schema=../../schemas/job.schema.json
+# ============================================================================
+# 盜賊 → 流氓 → 神行太保 → 魅影追蹤者 → 深淵追跡者：魔法
+#
+# 四轉以前拿弓打，四轉改用深淵之焰。
+# 自動魅影念咒會跳出選單要你選法術，請自己先開好，開著時普攻會幫你放法術。
+# 還沒學會的技能會自動略過。不想用的招，在那幾行前面加 #。
+# ============================================================================
+
+combat:
+  preferred_distance: 6         # 想和怪保持 6 格，後退時也退到這麼遠
+  max_distance: 9               # 弓射不到時先走近，走到射得到就停
+  kite_when_closer_than: 3      # 怪走到 3 格內就先後退，0＝不後退
+  auto_ammo:                    # 前面的用完換下一種。這兩種普隆德拉都有賣
+    - 銀箭矢
+    - 箭矢
+  basic_attack_fallback: true   # 沒有技能可用就普攻
+
+# 缺少狀態時自動補上
+buffs:
+  - skill: 深淵殺手             # 四轉，要用掉 120 點 AP
+    use_learned_max: true
+    sp_above: 30%
+    ap_above: 119
+    when_status_missing: [深淵殺手]
+
+  - skill: 萬丈深淵             # 四轉，普攻和技能會附帶魔法傷害
+    use_learned_max: true
+    sp_above: 50%
+    when_status_missing: [萬丈深淵]
+
+  # 會跳出選單，程式不會選，所以不自動開
+  # - skill: 自動魅影念咒
+  #   use_learned_max: true
+  #   when_status_missing: [自動魅影念咒]
+
+# 解除異常狀態
+status_cure_skills:
+  - skill: 解毒
+    when_status_active: [中毒]
+
+# 攻擊技能。由上往下選第一個符合條件的
+attack_skills:
+  - skill: 終結深淵攻擊       # 四轉，用 10 點 AP
+    use_learned_max: true
+    sp_above: 30%
+    ap_above: 9
+  - skill: 深淵之焰             # 四轉主力，火屬性，範圍攻擊
+    use_learned_max: true
+    sp_above: 20%
+    target_elements: [無, 地, 風, 毒, 聖, 暗, 念, 不死]
+
+  - skill: 深淵墳場             # 四轉，地面魔法，讀條久。怕火的不多時用它
+    use_learned_max: true
+    sp_above: 50%
+    only_when_safe: true
+
+  - skill: 三角射擊             # 三轉主力，要拿弓
+    use_learned_max: true
+    sp_above: 20%
+
+  - skill: 二連矢               # 二轉主力，要拿弓
+    use_learned_max: true
+    sp_above: 20%
+    min_sp_after: 20%

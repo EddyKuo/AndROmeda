@@ -51,6 +51,12 @@ void item_icon(Panel& panel, const WindowContext& ctx, std::uint32_t item_id, in
     if (const auto* icon = ctx.item_icon ? ctx.item_icon(item_id) : nullptr) blit(out, *icon, x + 1, y + 1);
 }
 
+// An attachment's hover box and information.
+item_tooltip::Source source_of(const MailItem& item) {
+    return {.item_id = item.item_id, .refine = item.refine, .amount = item.count, .grade = item.grade,
+            .identified = item.identified, .cards = item.cards, .type = item.type};
+}
+
 std::string item_label(const WindowContext& ctx, const MailItem& item) {
     std::string name = ctx.name(item.item_id);
     if (item.refine) name = "+" + std::to_string(item.refine) + " " + name;
@@ -296,6 +302,7 @@ void MailReadWindow::refresh(const WindowContext& ctx) {
     int x = pad;
     for (const auto& item : m.items) {
         item_icon(panel, ctx, item.item_id, x, y);
+        panel.item(x, y, 26, 26, source_of(item));
         panel.label_right(ctx.text, x + 26, y + 14, std::to_string(item.count), white, 11);
         x += 30;
     }
@@ -503,6 +510,7 @@ void MailWriteWindow::refresh(const WindowContext& ctx) {
             item_icon(panel, ctx, item.item_id, x, y);
             panel.label_right(ctx.text, x + 26, y + 14, std::to_string(item.count), white, 11);
             panel.area(x, y, 26, 26, remove_item, s);
+            panel.item(x, y, 26, 26, source_of(item));
         } else {
             fill(out, x, y, 26, 26, field_bg);
             frame(out, x, y, 26, 26, slot_edge);

@@ -1,0 +1,132 @@
+# yaml-language-server: $schema=../../schemas/job.schema.json
+# ============================================================================
+# 初學者 → 超級初學者 → 終極初學者（法術）
+#
+# 45 級轉超級初學者後，先用三種箭術挑怪的弱點打；三轉用暴風雪和雷鳴術；四轉主打念力連擊攻擊。
+# HP 很少，詠唱會被打斷，所以會先拉開距離。SP 用得快，請把 sit_auto 打開。
+# 還沒學會的技能會自動略過。不想用的招，在那幾行前面加 #。
+# ============================================================================
+
+combat:
+  preferred_distance: 7
+  max_distance: 9
+  kite_when_closer_than: 3
+  basic_attack_fallback: true   # SP 用完時用普攻頂著
+
+buffs:
+  - skill: 治癒術
+    use_learned_max: true
+    hp_below: 60%
+
+  - skill: 天使之賜福
+    use_learned_max: true
+    sp_above: 30%
+    when_status_missing: [天使之賜福]
+
+  - skill: 加速術
+    use_learned_max: true
+    sp_above: 30%
+    when_status_missing: [加速術]
+
+  - skill: 聖母之頌歌           # 三轉，SP 回得比較快
+    use_learned_max: true
+    sp_above: 40%
+    when_status_missing: [聖母之頌歌]
+
+  - skill: 突破規矩             # 四轉，要用掉 120 點 AP
+    use_learned_max: true
+    sp_above: 30%
+    ap_above: 119
+    when_status_missing: [突破規矩]
+
+status_cure_skills:
+  - skill: 治療術
+    use_learned_max: true
+    when_status_active: [黑暗, 混亂]
+
+attack_skills:
+  # 四轉
+  - skill: 地面重力           # 四轉，以自己為中心，怪靠近才放
+    use_learned_max: true
+    sp_above: 35%
+    min_safe_hits: 2
+  - skill: 地獄毀滅             # 地屬性，以自己為中心，被圍時用
+    use_learned_max: true
+    sp_above: 30%
+    min_safe_hits: 3
+    target_elements: [無, 水, 火, 風, 毒, 聖, 暗, 不死]
+
+  - skill: 雷鳴術風暴           # 風屬性
+    use_learned_max: true
+    sp_above: 25%
+    target_elements: [水]
+
+  - skill: 新霜凍術             # 水屬性
+    use_learned_max: true
+    sp_above: 25%
+    target_elements: [火]
+
+  - skill: 隕石術猛擊         # 四轉，火屬性範圍
+    use_learned_max: true
+    sp_above: 35%
+    min_safe_hits: 2
+    target_elements: [地, 不死, 無, 風, 毒, 暗, 聖, 念]
+  - skill: 念力連擊攻擊         # 念屬性。冷卻短，單隻和成群都用它
+    use_learned_max: true
+    sp_above: 15%
+
+  # 三轉：成群用範圍，單隻用雷鳴術
+  - skill: 暴風雪
+    use_learned_max: true
+    sp_above: 35%
+    min_safe_hits: 3
+    only_when_safe: true
+    target_elements: [無, 地, 火, 風, 毒, 聖, 暗, 念, 不死]
+
+  - skill: 怒雷強擊
+    use_learned_max: true
+    sp_above: 40%
+    min_safe_hits: 3
+    only_when_safe: true
+    target_elements: [水]
+
+  - skill: 隕石術             # 火屬性範圍，讀條很久
+    use_learned_max: true
+    sp_above: 45%
+    min_safe_hits: 3
+    only_when_safe: true
+    target_elements: [地, 不死, 無, 風, 毒, 暗, 聖, 念]
+  - skill: 崩裂術             # 地屬性範圍
+    use_learned_max: true
+    sp_above: 25%
+    target_elements: [風, 火]
+  - skill: 雷鳴術
+    use_learned_max: true
+    sp_above: 20%
+    target_elements: [無, 水, 火, 毒, 聖, 暗, 念, 不死]
+
+  # 二轉：看怪的屬性挑箭術
+  - skill: 火球術             # 火屬性範圍，讀條短
+    use_learned_max: true
+    sp_above: 15%
+    target_elements: [地, 不死, 無, 風, 毒, 暗, 聖, 念]
+  - skill: 雷爆術
+    use_learned_max: true
+    sp_above: 40%
+    min_safe_hits: 3
+    only_when_safe: true
+    target_elements: [無, 水, 火, 毒, 聖, 暗, 念, 不死]
+
+  - skill: 雷擊術
+    use_learned_max: true
+    sp_above: 15%
+    target_elements: [水]
+
+  - skill: 冰箭術
+    use_learned_max: true
+    sp_above: 15%
+    target_elements: [火]
+
+  - skill: 火箭術
+    use_learned_max: true
+    sp_above: 15%

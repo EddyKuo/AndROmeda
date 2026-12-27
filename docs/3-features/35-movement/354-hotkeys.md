@@ -79,8 +79,16 @@
 | :-- | :-- | :-- | :-- | :-- |
 | Alt+P | 截圖 | `Controls/ScreenShot.js:116`～`122`（自己掛 keydown，不在快捷鍵表） | `client_hotkeys.cpp:40` → `present()` 裡的 `take_screenshot`。本專案把它加進可改鍵的表（`ScreenShot`） | ui、真鍵：存出 1920×1200 PNG，左下角有時間戳記、右下角有 `scr_logo.bmp`；聊天框打字中按也有效 |
 | ↑／↓（聊天輸入中） | 叫出之前送出的訊息 | `ChatBox.js:1074`～`1110`；`ChatBox/History.js` | `client_events.cpp:43`～`46` | ui：送出 `/bgm`、`/sound` 後，↑ 顯示 `/sound`、再 ↑ 顯示 `/bgm`、↓ 顯示 `/sound`、再 ↓ 變空白 |
+| Ctrl+V、Shift+Insert（輸入框有焦點時） | 貼上剪貼簿的文字 | 瀏覽器的輸入框本來就有 | `client_events.cpp` 的 `clipboard`；登入畫面在 `login_screen.cpp`。規則見表格下方 | 單元測試 `test_clipboard` |
+| Ctrl+C、Ctrl+Insert／Ctrl+X（聊天輸入中） | 複製／剪下整行輸入 | 同上 | `client_events.cpp` 的 `clipboard` | 按鍵判斷有單元測試 |
 | Enter | 開始／送出聊天 | `ChatBox.js` `KEYS.ENTER` 分支 | `client_events.cpp`（原有） | 真鍵：輸入列出現 `> |` |
 | Esc | 關掉最上層視窗等 | 各元件 `onKeyDown` | 原有 | 原有功能，本輪沒改 |
+
+貼上的規則（2026-12-25 新增）：
+
+- 聊天、數量、NPC 輸入、各視窗的輸入框和登入畫面都能貼。數字欄只收數字，長度照各欄原本的上限。
+- 只貼第一個不是空白的行，不會自動送出。剪貼簿有兩行指令時，要分兩次複製。
+- 輸入框沒有選取功能，所以複製和剪下都是整行。聊天以外的輸入框不能複製，因為裡面可能是密碼。
 
 ### 2.3 本專案自訂（roBrowserLegacy 沒有）
 
@@ -110,6 +118,8 @@
 | `tests/hotkeys_test.cpp`（新） | `ro_hotkeys_test` |
 
 `modules_expected.txt` 沒有改：巨集視窗是 GameWindows 自己的面板，不是新模組，`--list-modules --check` 照樣通過。
+
+2026-12-23 起另外多了一項：緊急停止所有外掛，預設 Ctrl+Shift+F12（`PluginEmergencyStop`，本專案自己加的）。正在打字時也有效，可以在快捷鍵設定改鍵，見 [262 §3](../../2-dev/26-agent/262-client-plugin-platform.md)。
 
 ## 4. 新增的選項與偏好設定
 

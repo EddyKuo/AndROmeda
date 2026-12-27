@@ -3,6 +3,7 @@
 // (docs/9-archive/94-client-features/refactor.md; refactor stages A and D).
 #pragma once
 
+#include "world/scene_clock.hpp"
 #include "net/online.hpp"
 #include "ui/window_layers.hpp" // bugfix 2
 #include "ui/scroll_bar.hpp" // scrollbar-drag
@@ -17,14 +18,20 @@
 #include "world/target_snap.hpp" // target-snap
 #include "world/head_anchor.hpp" // float57
 #include "render/gpu_timer.hpp" // hd2d
+#include "app/frame_log.hpp"
+#include "app/window_view.hpp"
+#include "render/recent_cache.hpp"
+#include "world/map_cache.hpp"
 #include "render/supersample.hpp" // hd-render
 #include "ui/minimap_marks.hpp" // minimap-markers
 #include "world/mob_elements.hpp"
+#include "world/goal_gats.hpp"
 #include "ui/minimap_npcs.hpp"  // minimap-markers: map_npcs.tsv, town icons
 
 #include <SDL3/SDL.h>
 
 #include <deque>
+#include <fstream>
 #include <functional>
 #include <limits>
 #include <memory>
@@ -36,6 +43,8 @@ namespace skill_sweep {
 class Driver; // skill-sweep: --skill-sweep (skill_sweep.hpp)
 class Partner; // skill-sweep: --sweep-partner
 }
+class GameApi;       // agent (client_game_api.hpp)
+class PluginSession; // agent (plugin_session.hpp)
 
 // What run() (client_run.cpp) set up before the game: the mounted files,
 // the window, the login and the fonts. ClientApp keeps references.
@@ -62,8 +71,9 @@ struct ClientStartup {
 // closes; the old run() of main.cpp (client_run.cpp).
 // review client#22: login_account is the account the screens logged in with;
 // main() keeps it for the run started from Escape "char select" (options.resume_login).
+// plugins: main() keeps it over every run; null without a plugin host.
 int run(const Options& options, std::optional<ro::protocol::LoginAccepted>& char_select_resume,
-        std::optional<ro::net::Account>& login_account);
+        std::optional<ro::net::Account>& login_account, PluginSession* plugins = nullptr);
 
 class ClientApp {
 public:
@@ -77,6 +87,9 @@ public:
     void init();   // the session state set up before the first frame
     void frame();  // one frame: the phases below in order
     void finish(); // preferences, music off, the closing trace line
+    // render_overlays.cpp: an action of emotion.spr/.act at an age; null without it. It loops.
+    const ro::RasterImage* emotion_image(int action, double age_ms);
+    [[nodiscard]] bool unit_casting(std::uint32_t unit) const;
 
     // One frame, in order (frame()).
     void update_session(); // Reconnect, --disconnect-test, char select / quit requests, settings, graphics options and music.
@@ -97,6 +110,23 @@ public:
     // The top window group of all under a point (none: the map).
     [[nodiscard]] std::optional<std::string> top_window_at(float x, float y) const;
     [[nodiscard]] bool on_top(MainLayer layer, float x, float y) const;
+    // The item the top window shows under a point, for every window that
+    // lists items (client_items.cpp): its hover box (render_windows.cpp) and
+    // its right click (show_item_info) both ask here.
+    struct PointedItem {
+        // bag: the bag window; worn: the equipment window; stored: the
+        // storage and the cart; listed: a row of any other window.
+        enum class Place { bag, worn, stored, listed } place = Place::listed;
+        ro::protocol::InventoryItem item;
+        item_tooltip::Source source;
+        // item.index is a bag index: only these two show bag items by it.
+        [[nodiscard]] bool in_bag() const { return place == Place::bag || place == Place::worn; }
+    };
+    [[nodiscard]] std::optional<PointedItem> pointed_item(float x, float y) const;
+    // info_in_front: as it was before the click brought the clicked window up.
+    void show_item_info(const PointedItem& pointed, bool info_in_front);
+    // Whether the item information window is open with nothing over it.
+    [[nodiscard]] bool item_info_in_front() const;
     // window-chrome (client_chrome.cpp): close boxes and the neon outline.
     void close_layer(MainLayer layer);
     [[nodiscard]] std::optional<MainLayer> close_box_at(float x, float y) const;
@@ -158,13 +188,18 @@ public:
     // skill-sweep: the chat box lines of this frame (system messages such as
     // "equip arrows first"), true for the error colour.
     std::vector<std::pair<std::string, bool>> sweep_chat;
-    void present(); // Screenshot, buffer swap, FPS limit.
+    bool picture_due();  // Whether this pass is drawn too (frame_pace.hpp).
+    void draw_frame();   // Map, units, effects, windows; takes the packets' effects and sounds.
+    void present();      // show_picture() of a drawn pass, then the wait for the next one.
+    void show_picture(); // Screenshot, buffer swap.
     // control: the test control socket and event record (client_control.cpp, docs/2-dev/21-client/215-mcp-checklist.md).
     void init_control();
     void stop_control();
     void run_control();          // before handle_events(): queued state / input requests
     void control_screenshots();  // in present(), before the swap
     control::Json control_state(const control::Json& request);
+    control::Json resource_usage(); // memory, OpenGL objects, caches (client_resources.cpp)
+    void log_resources();
     control::Json control_input(const control::Json& request, std::string& error);
     std::uint64_t control_event(std::string type, control::Json data);
     [[nodiscard]] bool control_wanted() const { return control_server || control_sink; }
@@ -179,6 +214,8 @@ public:
     // holds Shift / Ctrl / Alt around an action (handled in handle_events()).
     std::array<float, 2> control_cursor{};
     std::uint32_t control_mods_event = 0;
+    // In SDL_CommonEvent::reserved of every input event control_input() pushes: not the player's own hands.
+    static constexpr std::uint32_t control_mark = 0x43545231;
     unsigned control_saved_mods = 0;
     std::string control_map;
 
@@ -243,6 +280,9 @@ public:
     double family_test_at = 0;
     unsigned cutin_shown = 0;
     unsigned npc_map_moves_seen = 0; // clientfix E: Online::map_moves last closed for
+    std::string caches_map;         // the map the caches of what was read were last told of
+    double units_forgotten_ms = 0;
+    void forget_units(); // What is kept for units that are gone.
     Minimap minimap;
     std::string minimap_for;
     // minimap-markers (client_minimap.cpp): the map-wide NPC / warp spots of the
@@ -371,6 +411,8 @@ public:
     static constexpr std::uint32_t procedural_hero = 0xfffffffeu; // the hero offline
     // True when the effect is drawn in code and started (on a unit or cell in sight).
     bool start_procedural_effect(const EffectEvent& event, double now_ms);
+    // Where a ground skill unit stands, if it does.
+    [[nodiscard]] std::optional<std::array<float, 2>> ground_unit_at(std::uint32_t id) const;
     void draw_procedural_effects(double now_ms);
     void draw_procedural_sprites(double now_ms, std::array<float, 2> right, float yaw, bool on_top);
     // fx-rest: the statuses that came on or went off, for the effects drawn in code.
@@ -389,6 +431,7 @@ public:
     // Effect events without a session (offline: --effect-test and the
     // map's RSW effect objects); online ones use online->effect_events.
     std::vector<EffectEvent> offline_effect_events;
+    GoalGats goal_gats;                 // for routes to other maps (Navigator::gat_of)
     Weather weather{files};             // weather.cpp (rain, snow, sakura, fireworks, clouds)
     ScreenEffects screen_effects;       // screen_effects.cpp (poison, blind, illusion)
     PostProcess post_process;           // entity-fx: GraphicsOption effects and scene resolution
@@ -429,11 +472,10 @@ public:
     const std::filesystem::path shop_db_path =
         options.appearance.empty()
             ? std::filesystem::path{}
-            : std::filesystem::path(reinterpret_cast<const char8_t*>(options.appearance.c_str())).parent_path() /
-                  "shop_enchant_db.tsv";
+            : table_file(options, "shop_enchant_db.tsv");
     // What the windows read; callers check online && text first.
     WindowContext window_context();
-    std::mt19937 effect_random{std::random_device{}()};
+    std::mt19937 effect_random{client::scene_clock::seed()};
     // ThreeDEffect.js constructor: positions, sizes and angles of one
     // particle, with its duplicate index for the *Delta fields.
     std::shared_ptr<const Particle> make_particle(const ro::EffectRow& row, int duplicate, std::optional<std::array<float, 3>> other, double start_ms = 0);
@@ -443,12 +485,15 @@ public:
         ro::Sprite sprite;
         ro::Animation animation;
         std::map<std::pair<std::size_t, std::size_t>, ro::RasterImage> frames;
+        // fx-rest: composed with every ACT layer white and opaque, for the
+        // draws whose colour takes the layers' place (SpriteDraw::plain).
+        std::map<std::pair<std::size_t, std::size_t>, ro::RasterImage> plain_frames;
     };
     std::map<std::string, std::shared_ptr<const ro::StrFile>> str_files;
     std::map<std::string, std::string> str_texture_folders; // clientfix C: a fallback STR's own folder
     // Client batch 12: per "STR path\nrow folder", the folder its textures are read from.
     std::map<std::string, std::string> str_texture_picks;
-    std::map<std::string, std::shared_ptr<EffectArt>> effect_art;
+    MapCache<std::string, EffectArt> effect_art;
     // An effect sprite (path without .spr/.act), loaded once; nullptr if missing.
     EffectArt* effect_sprite(const std::string& path);
     // One frame of an effect sprite, rasterized once.
@@ -474,6 +519,7 @@ public:
     double skill_hotkey_next = 0;
     double respawn_test_at = 0;
     AmountPrompt amount_prompt;
+    double typed_ms = -1e18; // SDL_GetTicks of the player's last key or typed text (player_input::typing_now)
     InventoryWindow storage_window;
     unsigned storage_shown = ~0u;
     bool dragging_storage = false;
@@ -539,6 +585,7 @@ public:
     bool equip_test_on = false, equip_test_off = false, drop_test_done = false;
     double equip_test_next = 0;
     NpcWindow npc_window;
+    double npc_quiet_since = 0; // when the window last had a text or a button
     std::uint32_t npc_raised_prompts = 0; // render_windows.cpp: the dialog was raised for this prompt
     TwroText twro_text; // twro_text.tsv: twRO Chinese names and dialogue
     bool npc_test_started = false;
@@ -572,8 +619,17 @@ public:
         bool ground = false;
         std::string name;
         std::uint16_t level = 0; // entity-fx: an item skill's level (ZC_AUTORUN_SKILL)
+        std::uint16_t range = 0; // and its range; it need not be a learned skill
     };
     std::optional<Aim> aiming;
+    // Where the skill of an item goes that a plugin has used (use_item with a target or a cell): it is not left to the
+    // mouse. The server's ZC_AUTORUN_SKILL answers within a moment, or not at all.
+    struct ItemAim {
+        std::uint32_t unit = 0;
+        std::optional<ro::GridPoint> cell;
+        double until_ms = 0;
+    };
+    std::optional<ItemAim> item_aim;
     std::map<std::string, ro::TextureImage> skill_icons;
     const ro::TextureImage* skill_icon(const std::string& aegis);
     // Double-click on a skill row: self skills go off at once, the
@@ -627,6 +683,7 @@ public:
     std::uint32_t camera_map_serial = 0;
     std::string camera_map_name;
     void aim_camera(Vec3 classic_aim, double dt_ms);
+    [[nodiscard]] Vec3 view_focus() const; // the depth of field and the see-through walls: the hero
     // hd2d (311-hd2d.md §3.2): the close-up pitch and screen drop picked by
     // camera_rig::clear_close_up_pitch / fit_drop for this dialog pose (worked out
     // again only when one of these changes), and the points the occluder
@@ -638,6 +695,9 @@ public:
     } close_up_sight;
     std::vector<Vec3> close_up_targets;
     GpuTimer gpu_timer; // hd2d: --gpu-timing
+    FrameLog frame_log; // --frame-log
+    std::ofstream resource_log; // --resource-log (client_resources.cpp)
+    std::uint64_t resource_log_next = 0;
     double post_bench_from_ms = -1; // hd2d phase 2: --post-bench
     // MapEngine.js walkIntervalProcess: ask to walk towards the cell under
     // the window pixel (mx, my), if any (mouse_walk::walk_goal).
@@ -687,7 +747,7 @@ public:
     Drawn draw_marker(const ro::RasterImage& image, const Character& who);
     Drawn draw_unit_model(const unit_model::Prepared& model, const Character& who, const Tint& tint);
     // Name images, rendered once per text and colour.
-    std::map<std::tuple<std::string, std::uint32_t, int>, ro::RasterImage> name_images;
+    RecentCache<std::tuple<std::string, std::uint32_t, int>, ro::RasterImage> name_images; // trimmed between two passes
     const ro::RasterImage& name_image(const std::string& name, ro::Rgba color, int size = 13);
     // Eye-space point to window pixels; nothing when behind the camera.
     std::optional<std::array<float, 2>> to_screen(const std::array<float, 4>& eye, int width, int height);
@@ -701,7 +761,15 @@ public:
     int sit_presses = 0;
     Uint64 last = 0; // set just before the first frame (init())
     // review full A9: the FPS limit's next frame time (was a function static).
-    Uint64 next_frame_ns = 0;
+    // frame_pace.hpp: how often this window's game goes on and is drawn.
+    WindowView window_view;
+    frame_pace::View seen_as = frame_pace::View::played;
+    frame_pace::Rates rates;
+    frame_pace::Beat pass_beat, picture_beat;
+    frame_pace::SyncWatch sync_watch;
+    bool swap_waits = false; // the driver took "wait for the screen"
+    bool drawn = true;       // this pass
+    double skipped_ms = 0;   // of the passes since the last picture, for the map's clock
     // review client#21: a reconnect could not load its map; frame() stops.
     bool session_failed = false;
     double title_timer = 0;
@@ -763,11 +831,14 @@ public:
     // float57: a dying unit's labels keep the height it had alive (world/head_anchor.hpp).
     head_anchor::Held held_heights;
     std::map<std::uint32_t, std::array<float, 2>> heads;
+    std::map<std::uint32_t, std::array<float, 2>> hidden_sign_heads; // hidden NPCs with a waiting room: only its sign shows
     // Unit ID -> where its emotion bubble hangs (world/emotion_anchor.hpp).
     std::map<std::uint32_t, std::array<float, 2>> emotion_spots;
     float depth_of(const Character& who);
     void draw_cart(float depth = std::numeric_limits<float>::infinity());
     LockOnArrow lock_on; // ui-finish
+    // agent: null without a plugin host. The last member: it lets go of the Online before that goes.
+    std::shared_ptr<GameApi> game_api;
 };
 
 } // namespace client

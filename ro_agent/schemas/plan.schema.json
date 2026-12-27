@@ -1,0 +1,5703 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "ro-agent 方案，一個方案一個檔案",
+  "$defs": {
+    "AutoPotions": {
+      "additionalProperties": false,
+      "properties": {
+        "enabled": {
+          "default": false,
+          "description": "true＝補血藥水買哪種、買幾瓶自動算：比較每瓶的回血量、重量和價錢，再看最大 HP、負重和身上的錢。要寫 home 才知道價錢。自己在 each 或 supplies 寫了補血藥水要買幾瓶時，照寫的買，不自動選。",
+          "type": "boolean"
+        },
+        "weight_pct": {
+          "default": 35,
+          "description": "補血藥水最多占負重上限的百分之幾，只寫數字。實際帶多少看打怪時喝多快、撿多重，剛好和背包一起用完。還不知道喝多快的第一趟看 first_trip_pct。",
+          "maximum": 100,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "zeny_pct": {
+          "default": 50,
+          "description": "一趟最多花掉可用 Zeny 的百分之幾，只寫數字。500 Zeny 以內不受這個限制；打轉職任務那隻很耐打的怪時至少用 70%，進長時間的試煉前可以全部花掉。",
+          "maximum": 100,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "first_trip_pct": {
+          "default": 20,
+          "description": "還不知道喝多快的第一趟，補血藥水最多占負重上限的百分之幾。weight_pct 比較小時照 weight_pct。",
+          "maximum": 100,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "keep_after_death": {
+          "default": 5,
+          "description": "復活後先喝藥水補滿血時，每一種至少留幾瓶給路上用。",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "eat_found": {
+          "default": false,
+          "description": "true＝怪掉的食物和飲料撿到就吃，先吃完再喝買來的藥水。補太少的、賣給商店比較划算的不吃，拿去賣。靠技能打怪的職業也吃補 SP 的。自己在 each 寫了怎麼處理的，照寫的。enabled 是 false 也照樣有用。",
+          "type": "boolean"
+        },
+        "never_eat": {
+          "default": [],
+          "description": "撿到也不吃的食物，例如 [蜂膠, 草莓]。寫在這裡的不會因此賣掉，照原本的規則存倉或賣。",
+          "items": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "minLength": 1,
+                "type": "string"
+              }
+            ]
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "AutoUse": {
+      "additionalProperties": false,
+      "properties": {
+        "off": {
+          "default": false,
+          "description": "true＝暫時不用這一條，不必刪掉。",
+          "type": "boolean"
+        },
+        "hp_below": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "pattern": "^(100|[1-9]?[0-9])%$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "HP 低於這個值才用。寫 55%（上限的比例）或 800（固定數值）。"
+        },
+        "hp_above": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "pattern": "^(100|[1-9]?[0-9])%$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "HP 高於這個值才用。"
+        },
+        "sp_below": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "pattern": "^(100|[1-9]?[0-9])%$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "SP 低於這個值才用。"
+        },
+        "sp_above": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "pattern": "^(100|[1-9]?[0-9])%$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "SP 高於這個值才用。"
+        },
+        "ap_above": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "pattern": "^(100|[1-9]?[0-9])%$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "AP 高於這個值才用（四轉）。"
+        },
+        "spirits_at_least": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "身上至少要有幾顆氣球（或硬幣、靈魂）。"
+        },
+        "spirits_below": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "身上的氣球（或硬幣、靈魂）少於幾顆才用，常用來補滿。"
+        },
+        "forbid_mount": {
+          "default": [],
+          "description": "騎著這些坐騎時不用，例如 [騎狼]。",
+          "items": {
+            "enum": [
+              "騎狼",
+              "魔導機甲",
+              "商城坐騎",
+              "騎乘"
+            ],
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "require_mount": {
+          "default": [],
+          "description": "要騎著這些坐騎才用，例如 [魔導機甲]。",
+          "items": {
+            "enum": [
+              "騎狼",
+              "魔導機甲",
+              "商城坐騎",
+              "騎乘"
+            ],
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "only_when_safe": {
+          "default": false,
+          "description": "true＝沒有怪貼身時才用。",
+          "type": "boolean"
+        },
+        "only_when_fighting": {
+          "default": false,
+          "description": "true＝有要打的怪，或有怪正在打你時才用。",
+          "type": "boolean"
+        },
+        "min_aggressives": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "至少有幾隻怪正在打你才用。"
+        },
+        "use": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "items": {
+                "anyOf": [
+                  {
+                    "type": "integer"
+                  },
+                  {
+                    "minLength": 1,
+                    "type": "string"
+                  }
+                ]
+              },
+              "type": "array"
+            }
+          ],
+          "default": [],
+          "description": "用哪個道具。可以寫好幾個，用背包裡有的第一個，例如 [肉, 蘋果]。也可以寫一整類：\"@食物\"、\"@藥草\"、\"@回復藥水\"（只挑能補你寫的 HP 或 SP 的，補得少的先吃），或 加速藥水。"
+        },
+        "cast": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "items": {
+                "anyOf": [
+                  {
+                    "type": "integer"
+                  },
+                  {
+                    "minLength": 1,
+                    "type": "string"
+                  }
+                ]
+              },
+              "type": "array"
+            }
+          ],
+          "default": [],
+          "description": "放哪個技能。可以寫好幾個，用能放的第一個。沒學的略過。"
+        },
+        "do": {
+          "anyOf": [
+            {
+              "enum": [
+                "瞬移",
+                "坐下"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "做什麼。瞬移：和 hp_below 或 min_aggressives 一起寫。坐下：和 hp_below 或 sp_below 一起寫，再用 until 寫休息到多少。"
+        },
+        "never_use": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "items": {
+                "anyOf": [
+                  {
+                    "type": "integer"
+                  },
+                  {
+                    "minLength": 1,
+                    "type": "string"
+                  }
+                ]
+              },
+              "type": "array"
+            }
+          ],
+          "default": [],
+          "description": "內建規則會用、但你不想用的道具。自己一行，不寫條件。"
+        },
+        "never_cast": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "items": {
+                "anyOf": [
+                  {
+                    "type": "integer"
+                  },
+                  {
+                    "minLength": 1,
+                    "type": "string"
+                  }
+                ]
+              },
+              "type": "array"
+            }
+          ],
+          "default": [],
+          "description": "內建規則會放、但你不想放的技能。自己一行，不寫條件。"
+        },
+        "never_do": {
+          "anyOf": [
+            {
+              "enum": [
+                "瞬移",
+                "坐下"
+              ],
+              "type": "string"
+            },
+            {
+              "items": {
+                "enum": [
+                  "瞬移",
+                  "坐下"
+                ],
+                "type": "string"
+              },
+              "type": "array"
+            }
+          ],
+          "default": [],
+          "description": "不要自動做的事：瞬移、坐下。自己一行，不寫條件。"
+        },
+        "status": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "items": {
+                "anyOf": [
+                  {
+                    "type": "integer"
+                  },
+                  {
+                    "minLength": 1,
+                    "type": "string"
+                  }
+                ]
+              },
+              "type": "array"
+            }
+          ],
+          "default": [],
+          "description": "身上有其中一種狀態才用，例如 [中毒, 沉默]。"
+        },
+        "missing": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "items": {
+                "anyOf": [
+                  {
+                    "type": "integer"
+                  },
+                  {
+                    "minLength": 1,
+                    "type": "string"
+                  }
+                ]
+              },
+              "type": "array"
+            }
+          ],
+          "default": [],
+          "description": "身上沒有這個狀態才用。寫狀態名稱，或會給這個狀態的道具，例如 覺醒藥水；加速藥水＝三種都算。"
+        },
+        "ap_below": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "pattern": "^(100|[1-9]?[0-9])%$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "AP 低於這個值才用。只能和 use 一起寫。"
+        },
+        "until": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "pattern": "^(100|[1-9]?[0-9])%$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "do: 坐下 時，休息到這麼多就起來。沒寫就照原本的。"
+        },
+        "friend_hp_below": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "pattern": "^(100|[1-9]?[0-9])%$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "對隊友放：隊友的 HP 低於這個值。"
+        },
+        "friend_dead": {
+          "default": false,
+          "description": "true＝對倒下的隊友放，例如復活術。",
+          "type": "boolean"
+        },
+        "friend_missing": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "items": {
+                "anyOf": [
+                  {
+                    "type": "integer"
+                  },
+                  {
+                    "minLength": 1,
+                    "type": "string"
+                  }
+                ]
+              },
+              "type": "array"
+            }
+          ],
+          "default": [],
+          "description": "對隊友放：隊友身上沒有這個狀態。"
+        },
+        "friend_roles": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "items": {
+                "minLength": 1,
+                "type": "string"
+              },
+              "type": "array"
+            }
+          ],
+          "default": [],
+          "description": "只對這些職責的隊友放。可以寫：坦克、補師、魔法輸出、遠程輸出、近戰輸出。"
+        },
+        "cooldown_sec": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "至少隔幾秒才再用一次。道具沒寫是 0.5 秒，補狀態的道具是 10 秒。"
+        },
+        "keep_at_least": {
+          "default": 0,
+          "description": "每一種至少留幾個不用。只能和 use 一起寫。",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "level": {
+          "anyOf": [
+            {
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "技能固定放第幾級。沒寫就用學到的最高級。"
+        },
+        "min_hp_after": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "pattern": "^(100|[1-9]?[0-9])%$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "放完技能後，HP 至少要剩這麼多。"
+        },
+        "min_sp_after": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "pattern": "^(100|[1-9]?[0-9])%$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "放完技能後，SP 至少要剩這麼多。"
+        },
+        "min_ap_after": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "pattern": "^(100|[1-9]?[0-9])%$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "放完技能後，AP 至少要剩這麼多。"
+        },
+        "max_cast_sec": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "詠唱超過幾秒就不放。"
+        }
+      },
+      "type": "object"
+    },
+    "AvoidZone": {
+      "additionalProperties": false,
+      "properties": {
+        "off": {
+          "default": false,
+          "description": "true＝暫時不用這一條，不必刪掉。",
+          "type": "boolean"
+        },
+        "center": {
+          "description": "中心座標 [X, Y]。",
+          "items": {
+            "minimum": 0,
+            "type": "integer"
+          },
+          "maxItems": 2,
+          "minItems": 2,
+          "type": "array"
+        },
+        "radius": {
+          "description": "離中心幾格以內，直向、橫向、斜向都算。",
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "center",
+        "radius"
+      ],
+      "type": "object"
+    },
+    "Boosts": {
+      "additionalProperties": false,
+      "properties": {
+        "enabled": {
+          "default": false,
+          "description": "true＝自動買、自動喝戰鬥用的藥水。會普攻的職業喝加速藥水（集中、覺醒、菠色克），買等級和職業能喝的最好一種，打怪時沒有加速效果就喝。只靠法術的職業 60 級起買藍色糖漿補 SP。要寫 home 才知道哪裡有賣。",
+          "type": "boolean"
+        },
+        "zeny_pct": {
+          "default": 5,
+          "description": "一趟最多花掉可用 Zeny 的百分之幾，只寫數字。買不起就買差一級的。",
+          "maximum": 100,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "speed": {
+          "default": [
+            657,
+            656,
+            645
+          ],
+          "description": "買哪幾種加速藥水，最想喝的寫前面。職業或等級不能喝的自動略過。[]＝都不買也不喝。",
+          "items": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "minLength": 1,
+                "type": "string"
+              }
+            ]
+          },
+          "type": "array"
+        },
+        "carry": {
+          "default": 2,
+          "description": "加速藥水帶幾瓶出門。一瓶有效半小時，死掉就沒了，所以多帶一瓶。",
+          "maximum": 100,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "syrups": {
+          "default": 10,
+          "description": "只靠法術的職業，藍色糖漿最多帶幾瓶。0＝不買。",
+          "maximum": 500,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "foe_sp_below": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "pattern": "^(100|[1-9]?[0-9])%$",
+              "type": "string"
+            }
+          ],
+          "default": {
+            "value": 60,
+            "percent": true
+          },
+          "description": "打轉職任務指定的怪時，SP 低於這個值就喝藍色糖漿，不必等到快用完。"
+        },
+        "foe_syrups": {
+          "default": 9,
+          "description": "去打任務怪的路上，藍色糖漿至少留幾瓶給那隻怪。多的才在路上喝，SP 低於 15% 時喝。",
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "Break": {
+      "additionalProperties": false,
+      "properties": {
+        "off": {
+          "default": false,
+          "description": "true＝暫時不用這一條，不必刪掉。",
+          "type": "boolean"
+        },
+        "start": {
+          "description": "開始休息的時間，寫成 \"23:30\"。",
+          "pattern": "^([01][0-9]|2[0-3]):[0-5][0-9]$",
+          "type": "string"
+        },
+        "end": {
+          "description": "結束休息的時間，寫成 \"07:00\"。",
+          "pattern": "^([01][0-9]|2[0-3]):[0-5][0-9]$",
+          "type": "string"
+        },
+        "days": {
+          "default": [],
+          "description": "只在星期幾休息，例如 [六, 日]。空白＝每天。休息到隔天早上的，算開始的那一天。",
+          "items": {
+            "enum": [
+              "一",
+              "二",
+              "三",
+              "四",
+              "五",
+              "六",
+              "日"
+            ],
+            "type": "string"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "start",
+        "end"
+      ],
+      "type": "object"
+    },
+    "Cart": {
+      "additionalProperties": false,
+      "properties": {
+        "enabled": {
+          "default": false,
+          "description": "true＝使用手推車。",
+          "type": "boolean"
+        },
+        "refill_to_bag": {
+          "additionalProperties": {
+            "$ref": "#/$defs/CartRefill"
+          },
+          "default": {},
+          "description": "從手推車補到身上的物品。",
+          "type": "object"
+        },
+        "put_loot_when_bag_weight_above": {
+          "default": 48,
+          "description": "負重超過百分之幾，就把戰利品放進手推車。",
+          "maximum": 100,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "potions_hp_times": {
+          "default": [
+            4,
+            10
+          ],
+          "description": "〔微調〕藥水自動選時，身上的補不到最大 HP 的幾倍就從手推車拿，拿到幾倍為止。寫 [最少, 補到]。",
+          "items": {
+            "minimum": 0,
+            "type": "integer"
+          },
+          "maxItems": 2,
+          "minItems": 2,
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "CartRefill": {
+      "additionalProperties": false,
+      "properties": {
+        "bag_min": {
+          "default": 0,
+          "description": "身上少於幾個就從手推車拿。",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "bag_keep": {
+          "default": 0,
+          "description": "拿到身上有幾個。",
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "Character": {
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "default": "",
+          "description": "角色名稱。",
+          "type": "string"
+        },
+        "fallback_names": {
+          "default": [],
+          "description": "創角時名稱被用掉，就依序試這些。",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "create_if_missing": {
+          "default": false,
+          "description": "true＝找不到角色時自動建立（另需授權）。絕不刪除角色。",
+          "type": "boolean"
+        },
+        "preferred_slot": {
+          "default": 0,
+          "description": "優先使用的角色格，從 0 開始。",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "race": {
+          "default": "human",
+          "description": "human＝人類初學者，doram＝喵族召喚師。",
+          "enum": [
+            "human",
+            "doram"
+          ],
+          "type": "string"
+        },
+        "sex": {
+          "default": "male",
+          "description": "male＝男，female＝女。",
+          "enum": [
+            "male",
+            "female"
+          ],
+          "type": "string"
+        },
+        "hair_style": {
+          "default": 1,
+          "description": "髮型編號。人類 1 到 23，喵族 1 到 6。",
+          "maximum": 23,
+          "minimum": 1,
+          "type": "integer"
+        },
+        "hair_color": {
+          "default": 0,
+          "description": "髮色編號，0 到 8。",
+          "maximum": 8,
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "Combat": {
+      "additionalProperties": false,
+      "properties": {
+        "preferred_distance": {
+          "default": 1,
+          "description": "想和怪保持幾格：走近時停在這裡，後退時也退到這麼遠。近戰寫 1，弓手約 6。",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "max_distance": {
+          "default": 9,
+          "description": "怪在幾格內就開打。武器或技能打不到時，會先走到打得到的地方。",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "kite_when_closer_than": {
+          "default": 0,
+          "description": "怪比這個距離還近就先後退，退到 preferred_distance 那麼遠再打。0＝不後退。",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "auto_ammo": {
+          "default": [],
+          "description": "想用哪幾種彈藥，最想用的寫最前面。身上有幾種就裝清單裡最前面的那種，用完換下一種。",
+          "items": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "minLength": 1,
+                "type": "string"
+              }
+            ]
+          },
+          "type": "array"
+        },
+        "ammo_optional": {
+          "default": false,
+          "description": "true＝彈藥用完或裝不上也繼續打，只有要用彈藥的招放不出來。false＝回城補給，沒有設定回城就暫停。",
+          "type": "boolean"
+        },
+        "basic_attack_fallback": {
+          "default": true,
+          "description": "true＝沒有技能可用時改用普攻。",
+          "type": "boolean"
+        },
+        "kite_pause_sec": {
+          "default": 1,
+          "description": "〔微調〕後退一步後，幾秒內先攻擊，不再退。",
+          "maximum": 5,
+          "minimum": 0.2,
+          "type": "number"
+        },
+        "cornered_sec": {
+          "default": 10,
+          "description": "〔微調〕退到沒路時，站著打幾秒再試著退。",
+          "maximum": 60,
+          "minimum": 0,
+          "type": "number"
+        }
+      },
+      "type": "object"
+    },
+    "ComboRule": {
+      "additionalProperties": false,
+      "properties": {
+        "off": {
+          "default": false,
+          "description": "true＝暫時不用這一條，不必刪掉。",
+          "type": "boolean"
+        },
+        "hp_below": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "pattern": "^(100|[1-9]?[0-9])%$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "HP 低於這個值才用。寫 55%（上限的比例）或 800（固定數值）。"
+        },
+        "hp_above": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "pattern": "^(100|[1-9]?[0-9])%$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "HP 高於這個值才用。"
+        },
+        "sp_below": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "pattern": "^(100|[1-9]?[0-9])%$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "SP 低於這個值才用。"
+        },
+        "sp_above": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "pattern": "^(100|[1-9]?[0-9])%$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "SP 高於這個值才用。"
+        },
+        "ap_above": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "pattern": "^(100|[1-9]?[0-9])%$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "AP 高於這個值才用（四轉）。"
+        },
+        "spirits_at_least": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "身上至少要有幾顆氣球（或硬幣、靈魂）。"
+        },
+        "spirits_below": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "身上的氣球（或硬幣、靈魂）少於幾顆才用，常用來補滿。"
+        },
+        "forbid_mount": {
+          "default": [],
+          "description": "騎著這些坐騎時不用，例如 [騎狼]。",
+          "items": {
+            "enum": [
+              "騎狼",
+              "魔導機甲",
+              "商城坐騎",
+              "騎乘"
+            ],
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "require_mount": {
+          "default": [],
+          "description": "要騎著這些坐騎才用，例如 [魔導機甲]。",
+          "items": {
+            "enum": [
+              "騎狼",
+              "魔導機甲",
+              "商城坐騎",
+              "騎乘"
+            ],
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "only_when_safe": {
+          "default": false,
+          "description": "true＝沒有怪貼身時才用。",
+          "type": "boolean"
+        },
+        "only_when_fighting": {
+          "default": false,
+          "description": "true＝有要打的怪，或有怪正在打你時才用。",
+          "type": "boolean"
+        },
+        "min_aggressives": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "至少有幾隻怪正在打你才用。"
+        },
+        "when_status_active": {
+          "default": [],
+          "description": "身上有清單裡任一種狀態才用，例如 [中毒, 沉默]。",
+          "items": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "minLength": 1,
+                "type": "string"
+              }
+            ]
+          },
+          "type": "array"
+        },
+        "when_status_missing": {
+          "default": [],
+          "description": "身上沒有這些狀態才用，常用來補 Buff。",
+          "items": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "minLength": 1,
+                "type": "string"
+              }
+            ]
+          },
+          "type": "array"
+        },
+        "min_hp_after": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "pattern": "^(100|[1-9]?[0-9])%$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "扣掉這次消耗後，HP 至少要剩這麼多。"
+        },
+        "min_sp_after": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "pattern": "^(100|[1-9]?[0-9])%$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "扣掉這次消耗後，SP 至少要剩這麼多。"
+        },
+        "min_ap_after": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "pattern": "^(100|[1-9]?[0-9])%$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "扣掉這次消耗後，AP 至少要剩這麼多。"
+        },
+        "min_safe_hits": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "至少會打中幾隻可以打的怪，而且不會波及禁打的怪。"
+        },
+        "monsters": {
+          "default": [],
+          "description": "只對這些怪用。",
+          "items": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "minLength": 1,
+                "type": "string"
+              }
+            ]
+          },
+          "type": "array"
+        },
+        "not_monsters": {
+          "default": [],
+          "description": "不對這些怪用。",
+          "items": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "minLength": 1,
+                "type": "string"
+              }
+            ]
+          },
+          "type": "array"
+        },
+        "target_elements": {
+          "default": [],
+          "description": "只對這些屬性的目標用。屬性未知時不用。",
+          "items": {
+            "enum": [
+              "無",
+              "水",
+              "地",
+              "火",
+              "風",
+              "毒",
+              "聖",
+              "暗",
+              "念",
+              "不死"
+            ],
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "target_races": {
+          "default": [],
+          "description": "只對這些種族的目標用。",
+          "items": {
+            "enum": [
+              "無形",
+              "不死",
+              "動物",
+              "植物",
+              "昆蟲",
+              "魚貝",
+              "惡魔",
+              "人形",
+              "天使",
+              "龍族"
+            ],
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "target_sizes": {
+          "default": [],
+          "description": "只對這些體型的目標用。",
+          "items": {
+            "enum": [
+              "小型",
+              "中型",
+              "大型"
+            ],
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "target_hp_above": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "pattern": "^(100|[1-9]?[0-9])%$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "目標的 HP 高於這個值才用。怪被打過才看得到 HP，還不知道時不用。"
+        },
+        "target_hp_below": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "pattern": "^(100|[1-9]?[0-9])%$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "目標的 HP 低於這個值才用，例如補血用 65%。"
+        },
+        "target_dead": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "true＝只對倒地的隊友用（復活術）。"
+        },
+        "target_status_missing": {
+          "default": [],
+          "description": "目標身上沒有這些狀態才用，例如補天使之賜福。",
+          "items": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "minLength": 1,
+                "type": "string"
+              }
+            ]
+          },
+          "type": "array"
+        },
+        "target_roles": {
+          "default": [],
+          "description": "只對這些職責的隊友用。可以寫：坦克、補師、魔法輸出、遠程輸出、近戰輸出。",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "dist_range": {
+          "anyOf": [
+            {
+              "items": {
+                "minimum": 0,
+                "type": "integer"
+              },
+              "maxItems": 2,
+              "minItems": 2,
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "與目標的距離，寫 [最近, 最遠] 格，例如 [4, 9]。"
+        },
+        "cooldown_sec": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "同一條規則至少隔幾秒才再用一次。"
+        },
+        "max_cast_sec": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "詠唱超過幾秒就不用。放過一次才知道要多久，所以第一次一定會放。"
+        },
+        "skill": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "minLength": 1,
+              "type": "string"
+            }
+          ],
+          "description": "技能名稱、Aegis 符號或編號，例如 二連矢、AC_DOUBLE、46。還沒學會就自動略過。"
+        },
+        "level": {
+          "anyOf": [
+            {
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "固定用第幾級。要用學到的最高級請改寫 use_learned_max。"
+        },
+        "use_learned_max": {
+          "default": false,
+          "description": "true＝用目前學到的最高等級。",
+          "type": "boolean"
+        },
+        "after_skill": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "minLength": 1,
+              "type": "string"
+            }
+          ],
+          "description": "前一招。確認前一招成功後，才接這一招。"
+        }
+      },
+      "required": [
+        "skill",
+        "after_skill"
+      ],
+      "type": "object"
+    },
+    "Companions": {
+      "additionalProperties": false,
+      "properties": {
+        "fight_along": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "true＝指揮生命體和傭兵跟你打同一隻，false＝不指揮。沒寫＝寵物或生命體的自動餵食、rest_hp_below 有開時才指揮。"
+        },
+        "pet": {
+          "$ref": "#/$defs/Pet",
+          "default": {
+            "auto_feed": false,
+            "feed_hunger_below": 25
+          },
+          "description": "寵物。"
+        },
+        "homunculus": {
+          "$ref": "#/$defs/Homunculus",
+          "default": {
+            "auto_feed": false,
+            "feed_hunger_below": 18,
+            "sync_ignore_monsters": true,
+            "rest_hp_below": null
+          },
+          "description": "生命體。"
+        },
+        "mercenary": {
+          "$ref": "#/$defs/Mercenary",
+          "default": {
+            "sync_ignore_monsters": true
+          },
+          "description": "傭兵。"
+        }
+      },
+      "type": "object"
+    },
+    "CraftArrows": {
+      "additionalProperties": false,
+      "properties": {
+        "enabled": {
+          "default": false,
+          "description": "true＝用撿到的材料做箭。弓箭手系會製作箭矢這個技能才有用：回城買箭以前先做，練功時箭快用完也做。箭比材料值錢才做，不然材料照樣賣掉；之後的練功地圖用得到的先存倉庫。還沒學會時自己去解製箭任務。在 each 寫了某樣材料怎麼處理，就照寫的。",
+          "type": "boolean"
+        }
+      },
+      "type": "object"
+    },
+    "DangerCast": {
+      "additionalProperties": false,
+      "properties": {
+        "off": {
+          "default": false,
+          "description": "true＝暫時不用這一條，不必刪掉。",
+          "type": "boolean"
+        },
+        "skills": {
+          "description": "王開始用這些技能時要反應。",
+          "items": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "minLength": 1,
+                "type": "string"
+              }
+            ]
+          },
+          "type": "array"
+        },
+        "response": {
+          "default": "evade_or_defend",
+          "description": "evade＝走開，defend＝用防禦技，evade_or_defend＝來得及就走開、來不及就防禦，retreat＝撤退。",
+          "enum": [
+            "evade",
+            "defend",
+            "evade_or_defend",
+            "retreat"
+          ],
+          "type": "string"
+        },
+        "defend_skills": {
+          "default": [],
+          "description": "防禦時依序嘗試的技能。",
+          "items": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "minLength": 1,
+                "type": "string"
+              }
+            ]
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "skills"
+      ],
+      "type": "object"
+    },
+    "EachItem": {
+      "anyOf": [
+        {
+          "enum": [
+            "sell",
+            "store",
+            "keep",
+            "skip"
+          ],
+          "type": "string"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "do": {
+              "anyOf": [
+                {
+                  "enum": [
+                    "sell",
+                    "store",
+                    "keep",
+                    "skip"
+                  ],
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "多的怎麼辦：sell＝賣掉，store＝存倉，keep＝留在身上，skip＝不撿。只有這一項時可寫成 熊掌: sell。"
+            },
+            "min": {
+              "anyOf": [
+                {
+                  "minimum": 0,
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "身上少於幾個就回城補。沒寫＝不會為了它回城。"
+            },
+            "keep": {
+              "anyOf": [
+                {
+                  "minimum": 0,
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "出城時帶幾個，先從倉庫拿，多的才賣或存。沒寫＝和 buy_to 一樣。"
+            },
+            "buy_to": {
+              "anyOf": [
+                {
+                  "minimum": 0,
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "倉庫不夠時買到幾個。沒寫＝不花錢買。"
+            },
+            "max_price": {
+              "anyOf": [
+                {
+                  "minimum": 0,
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "一個最多出多少 Zeny，比這貴就不買。0＝不限制。沒寫＝home 那個城的賣價，最多貴到 items 的 max_price_pct。"
+            }
+          },
+          "type": "object"
+        }
+      ]
+    },
+    "Encounter": {
+      "additionalProperties": false,
+      "properties": {
+        "boss": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "這份檔案要打的王。"
+        },
+        "allow_maps": {
+          "default": [],
+          "description": "只在這些地圖套用這份檔案。空清單＝不限地圖。",
+          "items": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "rally_point": {
+          "anyOf": [
+            {
+              "items": {
+                "minimum": 0,
+                "type": "integer"
+              },
+              "maxItems": 2,
+              "minItems": 2,
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "撤退後重新集合的座標 [X, Y]。"
+        },
+        "retreat_on_healer_dead": {
+          "default": true,
+          "description": "true＝補師倒地就撤退。",
+          "type": "boolean"
+        }
+      },
+      "type": "object"
+    },
+    "EquipRule": {
+      "additionalProperties": false,
+      "properties": {
+        "off": {
+          "default": false,
+          "description": "true＝暫時不用這一條，不必刪掉。",
+          "type": "boolean"
+        },
+        "name": {
+          "description": "這條規則的名稱，顯示在面板上，自己看得懂就好。",
+          "type": "string"
+        },
+        "when_weapon_broken": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "true＝武器損壞時換上。"
+        },
+        "target_elements": {
+          "default": [],
+          "description": "目標是這些屬性時換上。",
+          "items": {
+            "enum": [
+              "無",
+              "水",
+              "地",
+              "火",
+              "風",
+              "毒",
+              "聖",
+              "暗",
+              "念",
+              "不死"
+            ],
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "target_races": {
+          "default": [],
+          "description": "目標是這些種族時換上。",
+          "items": {
+            "enum": [
+              "無形",
+              "不死",
+              "動物",
+              "植物",
+              "昆蟲",
+              "魚貝",
+              "惡魔",
+              "人形",
+              "天使",
+              "龍族"
+            ],
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "for_skills": {
+          "default": [],
+          "description": "要用這些技能前換上。",
+          "items": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "minLength": 1,
+                "type": "string"
+              }
+            ]
+          },
+          "type": "array"
+        },
+        "right_hand": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "右手裝備。"
+        },
+        "left_hand": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "左手裝備。"
+        }
+      },
+      "required": [
+        "name"
+      ],
+      "type": "object"
+    },
+    "ExpQuests": {
+      "anyOf": [
+        {
+          "type": "boolean"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "enabled": {
+              "default": false,
+              "description": "true＝順路接。其他幾項都不改時，可以直接寫 exp_quests: true 或 false。",
+              "type": "boolean"
+            },
+            "from_zeny": {
+              "default": 30000,
+              "description": "可用的錢加上要賣的東西有這麼多才接。這些任務只給經驗不給錢，藥水和來回的車錢要自己出。",
+              "minimum": 0,
+              "type": "integer"
+            },
+            "better_by_pct": {
+              "default": 10,
+              "description": "算上來回，經驗要比自己打怪多百分之幾才接，只寫數字。0＝一樣多就接。",
+              "maximum": 500,
+              "minimum": 0,
+              "type": "integer"
+            },
+            "max_min": {
+              "default": 90,
+              "description": "還不知道自己練功多快時，超過幾分鐘打不完就放棄。",
+              "maximum": 600,
+              "minimum": 5,
+              "type": "integer"
+            },
+            "levels_above": {
+              "default": 15,
+              "description": "任務的怪比自己高幾級以內才接。剛轉職、技能還沒學的時候，只接不比自己高的。",
+              "maximum": 100,
+              "minimum": 0,
+              "type": "integer"
+            },
+            "max_hit_pct": {
+              "default": 10,
+              "description": "任務的怪一下打掉最大 HP 的百分之幾以內才接，只寫數字。和現在打的怪差不多痛的也接。",
+              "maximum": 100,
+              "minimum": 1,
+              "type": "integer"
+            },
+            "potion_zeny_pct": {
+              "default": 50,
+              "description": "照現在喝藥水的速度，打完要花掉身上錢的百分之幾以上就放棄，只寫數字。",
+              "maximum": 100,
+              "minimum": 0,
+              "type": "integer"
+            },
+            "try_again_hours": {
+              "default": 6,
+              "description": "放棄的任務，幾小時後才再考慮。",
+              "maximum": 168,
+              "minimum": 0,
+              "type": "number"
+            },
+            "outgrown_levels": {
+              "default": 10,
+              "description": "〔微調〕接了以後升太快，超過任務等級幾級就不打了。已經打完的還是會去領獎勵。",
+              "maximum": 250,
+              "minimum": 1,
+              "type": "integer"
+            }
+          },
+          "type": "object"
+        }
+      ]
+    },
+    "FallbackArea": {
+      "additionalProperties": false,
+      "properties": {
+        "off": {
+          "default": false,
+          "description": "true＝暫時不用這一條，不必刪掉。",
+          "type": "boolean"
+        },
+        "map": {
+          "description": "備用的練功地圖。",
+          "minLength": 1,
+          "type": "string"
+        },
+        "search_timeout_sec": {
+          "default": 90,
+          "description": "主要地圖幾秒找不到怪就換到這裡。",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "min_stay_sec": {
+          "default": 120,
+          "description": "到了之後至少待幾秒，才會再換到下一區。",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "center": {
+          "anyOf": [
+            {
+              "items": {
+                "minimum": 0,
+                "type": "integer"
+              },
+              "maxItems": 2,
+              "minItems": 2,
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "活動範圍的中心 [X, Y]。沒寫就以進場的位置為中心。"
+        },
+        "radius": {
+          "anyOf": [
+            {
+              "items": {
+                "minimum": 0,
+                "type": "integer"
+              },
+              "maxItems": 2,
+              "minItems": 2,
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "離中心最遠幾格 [X 方向, Y 方向]。"
+        },
+        "waypoints": {
+          "default": [],
+          "description": "巡邏點，依序走。",
+          "items": {
+            "items": {
+              "minimum": 0,
+              "type": "integer"
+            },
+            "maxItems": 2,
+            "minItems": 2,
+            "type": "array"
+          },
+          "type": "array"
+        },
+        "avoid_zones": {
+          "default": [],
+          "description": "不准進去的區域：離中心幾格以內（方形），路上也會避開。",
+          "items": {
+            "$ref": "#/$defs/AvoidZone"
+          },
+          "type": "array"
+        },
+        "retreat_point": {
+          "anyOf": [
+            {
+              "items": {
+                "minimum": 0,
+                "type": "integer"
+              },
+              "maxItems": 2,
+              "minItems": 2,
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "撤退時要去的座標 [X, Y]。"
+        }
+      },
+      "required": [
+        "map"
+      ],
+      "type": "object"
+    },
+    "GearCare": {
+      "additionalProperties": false,
+      "properties": {
+        "enabled": {
+          "default": false,
+          "description": "true＝自動換裝和買裝。背包裡比身上好、現在能穿的就換上，等級還沒到的先存倉庫；補給買完還有多的錢，就在 home 那個城買一件明顯比較好的來穿。身上有插卡、附加能力的不換。equip_rules 寫了哪隻手，或這裡寫了那件裝備怎麼處理，就照寫的，不自動換。要買裝得開 town_service。",
+          "type": "boolean"
+        },
+        "zeny_pct": {
+          "default": 50,
+          "description": "買裝備最多花掉多出來的錢的百分之幾，只寫數字。0＝只換撿到的，不買。多出來的錢＝身上的錢，扣掉保留金、再補一趟補給、修理和轉職任務要用的。還在存轉職的錢時，明顯比較好的武器也會買，但價錢要賺得回來。那個部位什麼都沒穿時，不先扣下一趟補給的錢；攻擊力差很多的武器，和試煉前要換的裝備，不受這個比例限制。",
+          "maximum": 100,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "per_trip": {
+          "default": 1,
+          "description": "回城一趟最多換幾件更好的裝備，1 或 2。身上空著的部位不算，錢夠就一次買齊。",
+          "maximum": 2,
+          "minimum": 1,
+          "type": "integer"
+        },
+        "better_weapon_pct": {
+          "default": 20,
+          "description": "攻擊力要高百分之幾，才花錢買新武器。只寫數字，另外至少要多 10。",
+          "maximum": 200,
+          "minimum": 1,
+          "type": "integer"
+        },
+        "better_armour_pct": {
+          "default": 30,
+          "description": "防禦力要高百分之幾，才花錢買新防具。只寫數字，另外至少要多 4。",
+          "maximum": 200,
+          "minimum": 1,
+          "type": "integer"
+        },
+        "save_for_better_pct": {
+          "default": 50,
+          "description": "多花百分之幾以內就有更好的，先存錢等那一件。只寫數字，0＝不等，買得起的就買。",
+          "maximum": 300,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "other_towns_from_level": {
+          "default": 40,
+          "description": "Base 幾級起可以坐免費傳送師去別的城買武器，那裡的要好很多才去。0＝只在 home 買。",
+          "maximum": 275,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "fetch_weapon_times": {
+          "default": 2,
+          "description": "店裡買得起的武器，攻擊力是手上的幾倍，才專程從練功地圖回城買。0＝不專程回去，補給時順便買。",
+          "maximum": 10,
+          "minimum": 0,
+          "type": "number"
+        },
+        "card_slot_points": {
+          "default": 3,
+          "description": "〔微調〕比較裝備時，一個卡片洞算幾點攻擊或防禦。",
+          "maximum": 50,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "effect_points": {
+          "default": 20,
+          "description": "〔微調〕身上那件有特殊效果時多算幾點，免得被數字高一點的換掉。",
+          "maximum": 200,
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "Goal": {
+      "additionalProperties": false,
+      "properties": {
+        "then": {
+          "default": "",
+          "description": "達到等級、時間、擊殺、蒐集、存錢的目標後，接著用哪個方案，不停下來。空白＝停。",
+          "type": "string"
+        },
+        "base_level": {
+          "default": 0,
+          "description": "練到這個 Base 等級就停。0＝不限制。",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "job_level": {
+          "default": 0,
+          "description": "練到這個 Job 等級就停。0＝不限制。",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "max_minutes": {
+          "default": 0,
+          "description": "最多練幾分鐘。0＝不限制。",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "max_zeny_spent": {
+          "default": 0,
+          "description": "〔舊寫法〕請改用 spending。這一趟最多花多少 Zeny，用完就不再買東西、不再存倉，繼續練功。0＝不限制。和 spending 都有寫時，兩個都算，先到的先停。",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "max_deaths": {
+          "default": 0,
+          "description": "死亡幾次就停。0＝不限制。",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "kill_counts": {
+          "additionalProperties": {
+            "minimum": 0,
+            "type": "integer"
+          },
+          "default": {},
+          "description": "要打幾隻，例如 { 瘋兔: 50 }。",
+          "type": "object"
+        },
+        "collect_items": {
+          "additionalProperties": {
+            "minimum": 0,
+            "type": "integer"
+          },
+          "default": {},
+          "description": "這一趟撿到幾個就停，例如 { 三葉幸運草: 30 }。伺服器自動撿的也算，買的和從倉庫拿的不算。",
+          "type": "object"
+        },
+        "zeny": {
+          "default": 0,
+          "description": "擁有這麼多 Zeny 就停，例如 1000000。算身上的，加上已經問到的銀行存款。停之前會先回城賣東西、存倉。0＝不限制。",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "stock": {
+          "additionalProperties": {
+            "minimum": 0,
+            "type": "integer"
+          },
+          "default": {},
+          "description": "手上總共有這麼多就停，例如 { 燃燒的心臟: 100 }。背包、手推車和倉庫都算，不管是哪一次拿到的。倉庫要這次開過才知道裡面有什麼。寫在這裡的東西一定撿、不賣、存倉。寫好幾樣時，全部湊齊才停。",
+          "type": "object"
+        }
+      },
+      "type": "object"
+    },
+    "GrowthPlan": {
+      "additionalProperties": false,
+      "properties": {
+        "enabled": {
+          "default": false,
+          "description": "true＝照下面的順序自動配點（另需授權）。不會自動洗點。",
+          "type": "boolean"
+        },
+        "stat_targets": {
+          "default": [],
+          "description": "素質的配點順序。",
+          "items": {
+            "$ref": "#/$defs/StatTarget"
+          },
+          "type": "array"
+        },
+        "skill_targets": {
+          "default": [],
+          "description": "技能的學習順序。",
+          "items": {
+            "$ref": "#/$defs/SkillGoal"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "Homunculus": {
+      "additionalProperties": false,
+      "properties": {
+        "auto_feed": {
+          "default": false,
+          "description": "true＝自動餵生命體。",
+          "type": "boolean"
+        },
+        "feed_hunger_below": {
+          "default": 18,
+          "description": "飢餓度低於多少就餵，只寫數字。",
+          "maximum": 100,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "sync_ignore_monsters": {
+          "default": true,
+          "description": "true＝生命體正在打 monsters 的禁打怪時，叫牠改打你的目標。要指揮夥伴才有用，見 fight_along。",
+          "type": "boolean"
+        },
+        "rest_hp_below": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "pattern": "^(100|[1-9]?[0-9])%$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "生命體 HP 低於這個值就用安息收回。安息要牠的 HP 還有 80% 以上才放得出來，所以要寫比 80% 高。"
+        }
+      },
+      "type": "object"
+    },
+    "Identify": {
+      "additionalProperties": false,
+      "properties": {
+        "enabled": {
+          "default": false,
+          "description": "true＝沒鑑定的裝備先用放大鏡鑑定，再依規則賣掉或存倉；倉庫裡沒鑑定的也會分批拿出來鑑定。放大鏡一個 40 Zeny，一個鑑定一件，自動買。有學鑑定技能時用技能，不買放大鏡。要開 town_service。",
+          "type": "boolean"
+        },
+        "carry": {
+          "default": 10,
+          "description": "身上備幾個放大鏡，用掉一半才補。",
+          "maximum": 100,
+          "minimum": 1,
+          "type": "integer"
+        },
+        "per_trip": {
+          "default": 30,
+          "description": "回城一趟最多鑑定幾件，連倉庫裡的一起算。沒鑑定完的下一趟再做。",
+          "maximum": 300,
+          "minimum": 1,
+          "type": "integer"
+        },
+        "zeny_pct": {
+          "default": 25,
+          "description": "買放大鏡最多花掉可用 Zeny 的百分之幾，只寫數字。",
+          "maximum": 100,
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "ItemsFile": {
+      "additionalProperties": false,
+      "properties": {
+        "each": {
+          "additionalProperties": {
+            "$ref": "#/$defs/EachItem"
+          },
+          "default": {},
+          "description": "一樣東西一行，要帶幾個、買到幾個、賣掉、存倉或不撿。例如 { 箭矢: { buy_to: 1500 }, 熊掌: sell }。\"@食物\"、\"@精煉材料\" 這種是一整類，有哪些看 範本/存賣清單.txt，只能寫 sell、store、keep 或 skip。\"@equipment\" 是沒穿的裝備，\"@others\" 是其他所有的東西，這兩個只能寫 sell、store 或 keep。單一物品的那一行優先於它的分類，分類優先於這兩個。和下面的清單都寫到同一樣時，以這裡為準。",
+          "type": "object"
+        },
+        "pickup": {
+          "$ref": "#/$defs/Pickup",
+          "default": {
+            "default": "normal",
+            "priority_categories": [],
+            "priority_items": [],
+            "skip_items": [],
+            "zeny_per_weight": [
+              1,
+              100
+            ],
+            "take_all_below_pct": 30,
+            "leave_below_zeny": 500,
+            "last_slot_zeny": 2000,
+            "by_worth": false
+          },
+          "description": "撿東西的規則。"
+        },
+        "max_price_pct": {
+          "default": 120,
+          "description": "在 each 沒寫 max_price 的東西，店裡賣到平常價錢的百分之幾以上就不買。只寫數字，120 是貴兩成。",
+          "maximum": 1000,
+          "minimum": 100,
+          "type": "integer"
+        },
+        "ammo_zeny_pct": {
+          "default": 50,
+          "description": "彈藥最多花掉可用 Zeny 的百分之幾，剩下的才買藥水，只寫數字。存轉職的錢時只用它的五分之二。",
+          "maximum": 100,
+          "minimum": 1,
+          "type": "integer"
+        },
+        "wings_zeny_pct": {
+          "default": 25,
+          "description": "蒼蠅翅膀和蝴蝶翅膀，一趟各自最多花掉可用 Zeny 的百分之幾，只寫數字。",
+          "maximum": 100,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "default_excess": {
+          "default": "store",
+          "description": "〔舊寫法〕請改在 each 寫 \"@others\"。沒列出的戰利品：store＝存倉，keep＝留在身上。",
+          "enum": [
+            "store",
+            "keep"
+          ],
+          "type": "string"
+        },
+        "equipment": {
+          "anyOf": [
+            {
+              "enum": [
+                "sell",
+                "store",
+                "keep"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "〔舊寫法〕請改在 each 寫 \"@equipment\"。沒穿的裝備：sell＝賣掉，store＝存倉，keep＝留在身上。有精煉、插卡、附加能力、綁定、租用、鎖定，或 equip_rules 用到的一律不賣，照 default_excess 處理。空白＝不賣，照 default_excess 處理。"
+        },
+        "supplies": {
+          "additionalProperties": {
+            "$ref": "#/$defs/Supply"
+          },
+          "default": {},
+          "description": "〔舊寫法〕請改在 each 寫數量。隨身補給。",
+          "type": "object"
+        },
+        "potions": {
+          "$ref": "#/$defs/AutoPotions",
+          "default": {
+            "enabled": false,
+            "weight_pct": 35,
+            "zeny_pct": 50,
+            "first_trip_pct": 20,
+            "keep_after_death": 5,
+            "eat_found": false,
+            "never_eat": []
+          },
+          "description": "自動選補血藥水。"
+        },
+        "boosts": {
+          "$ref": "#/$defs/Boosts",
+          "default": {
+            "enabled": false,
+            "zeny_pct": 5,
+            "speed": [
+              657,
+              656,
+              645
+            ],
+            "carry": 2,
+            "syrups": 10,
+            "foe_sp_below": "60%",
+            "foe_syrups": 9
+          },
+          "description": "自動買和喝加速藥水、補 SP 的藥水。"
+        },
+        "skill_items": {
+          "$ref": "#/$defs/SkillItems",
+          "default": {
+            "enabled": false,
+            "zeny_pct": 15,
+            "casts": 200,
+            "weight_pct": 4
+          },
+          "description": "自動買技能要用掉的東西。"
+        },
+        "identify": {
+          "$ref": "#/$defs/Identify",
+          "default": {
+            "enabled": false,
+            "carry": 10,
+            "per_trip": 30,
+            "zeny_pct": 25
+          },
+          "description": "鑑定沒鑑定的裝備。"
+        },
+        "craft_arrows": {
+          "$ref": "#/$defs/CraftArrows",
+          "default": {
+            "enabled": false
+          },
+          "description": "用撿到的材料做箭。"
+        },
+        "gear": {
+          "$ref": "#/$defs/GearCare",
+          "default": {
+            "enabled": false,
+            "zeny_pct": 50,
+            "per_trip": 1,
+            "better_weapon_pct": 20,
+            "better_armour_pct": 30,
+            "save_for_better_pct": 50,
+            "other_towns_from_level": 40,
+            "fetch_weapon_times": 2.0,
+            "card_slot_points": 3,
+            "effect_points": 20
+          },
+          "description": "自動換裝和買裝。"
+        },
+        "cart": {
+          "$ref": "#/$defs/Cart",
+          "default": {
+            "enabled": false,
+            "refill_to_bag": {},
+            "put_loot_when_bag_weight_above": 48,
+            "potions_hp_times": [
+              4,
+              10
+            ]
+          },
+          "description": "手推車。"
+        },
+        "sell_whitelist": {
+          "default": [],
+          "description": "〔舊寫法〕請改在 each 寫 名稱: sell。可以賣給商店的普通物品。沒列在這裡的不賣。",
+          "items": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "minLength": 1,
+                "type": "string"
+              }
+            ]
+          },
+          "type": "array"
+        },
+        "sell_others": {
+          "default": false,
+          "description": "〔舊寫法〕請改在 each 寫 \"@others\": sell。true＝沒列出的普通物品也賣。卡片、精煉過的、綁定的、補給和正在用的東西不賣，裝備看 equipment。",
+          "type": "boolean"
+        },
+        "sell_others_below_zeny": {
+          "default": 0,
+          "description": "回城時身上的 Zeny 少於這個數，那一趟就把沒列出的普通材料也賣掉，不存倉。0＝不這樣做。寶石也賣，倉庫裡的寶石會領出來賣。礦石、精煉用的金屬照樣存倉。",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "groups": {
+          "additionalProperties": {
+            "enum": [
+              "sell",
+              "store",
+              "keep",
+              "skip"
+            ],
+            "type": "string"
+          },
+          "default": {},
+          "description": "由 each 裡「@分類」那幾行寫成，不用自己寫。",
+          "type": "object"
+        },
+        "clear_storage": {
+          "default": false,
+          "description": "true＝倉庫裡依 each 可以賣、整疊值 1,000 Zeny 以上的東西，回城時領出來賣，一趟最多 10 種。倉庫裡的裝備和卡片不動。",
+          "type": "boolean"
+        },
+        "more_supplies_weight_pct": {
+          "default": [
+            8,
+            15
+          ],
+          "description": "〔微調〕彈藥和蒼蠅翅膀用得快、又沒有自己寫數量時會多買，最多占負重上限的百分之幾。寫 [彈藥, 蒼蠅翅膀]。",
+          "items": {
+            "maximum": 100,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "maxItems": 2,
+          "minItems": 2,
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "JobChange": {
+      "additionalProperties": false,
+      "properties": {
+        "off": {
+          "default": false,
+          "description": "true＝暫時不用這一條，不必刪掉。",
+          "type": "boolean"
+        },
+        "to": {
+          "description": "要轉成的職業，寫遊戲裡顯示的名稱或英文名稱，一轉到四轉都可以，例如 騎士、盧恩騎士、Dragon Knight。轉生也算一步，寫 轉生。前面少寫的會自動補上：只寫 盧恩騎士，就會依序轉劍士、騎士、轉生、騎士領主、盧恩騎士。一轉到公會說話就轉，其他的會自己跑官方任務；還沒有自動任務的職業，開始時會提醒，練到那裡就繼續練功。NPC 說一次話就轉好的職業，可以自己寫 npc 和 options。",
+          "minLength": 1,
+          "type": "string"
+        },
+        "at_job_level": {
+          "default": 0,
+          "description": "Job 等級到了才去轉。0＝自動：一轉 10，二轉、轉生和進階二轉 50，三轉和四轉 70。練滿再轉，技能點才不會少。一轉至少 10。",
+          "maximum": 99,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "at_base_level": {
+          "default": 0,
+          "description": "Base 等級到了才去轉。0＝自動：轉生和三轉 99，四轉 200。",
+          "maximum": 275,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "from_job": {
+          "default": "",
+          "description": "現在是這個職業才轉。通常不用寫，會照轉職順序自己判斷。寫了就不會自動補前面的職業。",
+          "type": "string"
+        },
+        "npc": {
+          "default": "",
+          "description": "轉職 NPC 的位置，寫成「地圖 X Y」。內建的一轉沒寫就用內建的。",
+          "type": "string"
+        },
+        "options": {
+          "default": [],
+          "description": "和 NPC 說話時依序要選的選項，要和畫面上的文字完全相同。遇到沒寫的選單就暫停。",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "then": {
+          "default": "",
+          "description": "轉職後改用的方案名稱。沒寫就繼續用這一個。正式操作中換過去不會再問一次。",
+          "type": "string"
+        }
+      },
+      "required": [
+        "to"
+      ],
+      "type": "object"
+    },
+    "JobQuests": {
+      "additionalProperties": false,
+      "properties": {
+        "max_fails": {
+          "default": 10,
+          "description": "同一個試煉連續幾次沒過，就停下來告訴你。",
+          "maximum": 100,
+          "minimum": 1,
+          "type": "integer"
+        },
+        "rest_until_pct": {
+          "default": 95,
+          "description": "進試煉前先休息到 HP 和 SP 有百分之幾，只寫數字。",
+          "maximum": 100,
+          "minimum": 10,
+          "type": "integer"
+        },
+        "rest_min": {
+          "default": 5,
+          "description": "進試煉前最多休息幾分鐘。0＝不休息。",
+          "maximum": 60,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "trial_potions": {
+          "default": 10,
+          "description": "進試煉前，帶的藥水至少要補得到最大 HP 的幾倍，不夠就先回城買。",
+          "maximum": 50,
+          "minimum": 1,
+          "type": "integer"
+        },
+        "boss_potions": {
+          "default": 30,
+          "description": "去打任務指定的王，藥水要買到補得到最大 HP 的幾倍。帶到它的 65% 就出發。",
+          "maximum": 100,
+          "minimum": 1,
+          "type": "integer"
+        },
+        "boss_wings": {
+          "default": 200,
+          "description": "去找任務指定的王，要買幾個蒼蠅翅膀。王只有一隻，要一直飛才找得到。",
+          "maximum": 1000,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "wait_for_wing_min": {
+          "default": 30,
+          "description": "〔微調〕買不起回程的蝴蝶翅膀時，先打怪存錢，最多存幾分鐘就出發。去轉第一次職業時只等它的六分之一。",
+          "maximum": 240,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "next_place_min": {
+          "default": 15,
+          "description": "〔微調〕在一個地方幾分鐘都沒有收集到任務要的東西，就換下一個地方。",
+          "maximum": 120,
+          "minimum": 1,
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "LeaveMap": {
+      "additionalProperties": false,
+      "properties": {
+        "deaths": {
+          "default": 1,
+          "description": "用路線練功時，在同一張地圖死幾次就回前一張。0＝死了也不換。",
+          "maximum": 20,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "deaths_on_my_map": {
+          "default": 3,
+          "description": "地圖是自己在 route 指定的時候，一小時內死幾次才先去別的地方。0＝死了也不換。",
+          "maximum": 20,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "potions_last_min": {
+          "default": 8,
+          "description": "藥水不到幾分鐘就喝光，連續兩次就換簡單一點的地圖。不到它的八分之三（8 分鐘就是 3 分鐘），一次就換。0＝不看。",
+          "maximum": 60,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "money_lasts_min": {
+          "default": 180,
+          "description": "照現在虧錢的速度，錢撐不到幾分鐘就換地圖。0＝虧錢也留著練。",
+          "maximum": 1440,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "levels_before_return": {
+          "default": 3,
+          "description": "太難而離開的地圖，要升幾級才再去。第一次 1 級，每失敗一次多 1 級，最多到這個數。因為虧錢離開的，一次就到這個數。",
+          "maximum": 10,
+          "minimum": 1,
+          "type": "integer"
+        },
+        "try_again_min": {
+          "default": 240,
+          "description": "自己指定的地圖，離開幾分鐘後可以再試，不用等升級，但是錢要夠（when_poor 的 until_zeny）。每失敗一次多等一輪。",
+          "maximum": 1440,
+          "minimum": 1,
+          "type": "integer"
+        },
+        "stay_min": {
+          "default": 3,
+          "description": "〔微調〕怪已經太弱時，至少再待幾分鐘才回城換地圖，免得剛到就走。",
+          "maximum": 60,
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "LockMap": {
+      "additionalProperties": false,
+      "properties": {
+        "map": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "練功地圖的代號，例如 prt_fild08。"
+        },
+        "center": {
+          "anyOf": [
+            {
+              "items": {
+                "minimum": 0,
+                "type": "integer"
+              },
+              "maxItems": 2,
+              "minItems": 2,
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "活動範圍的中心 [X, Y]。"
+        },
+        "radius": {
+          "anyOf": [
+            {
+              "items": {
+                "minimum": 0,
+                "type": "integer"
+              },
+              "maxItems": 2,
+              "minItems": 2,
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "離中心最遠幾格 [X 方向, Y 方向]。"
+        },
+        "polygon": {
+          "default": [],
+          "description": "用多邊形畫活動範圍，至少三個座標。",
+          "items": {
+            "items": {
+              "minimum": 0,
+              "type": "integer"
+            },
+            "maxItems": 2,
+            "minItems": 2,
+            "type": "array"
+          },
+          "type": "array"
+        },
+        "waypoints": {
+          "default": [],
+          "description": "巡邏點，依序走。",
+          "items": {
+            "items": {
+              "minimum": 0,
+              "type": "integer"
+            },
+            "maxItems": 2,
+            "minItems": 2,
+            "type": "array"
+          },
+          "type": "array"
+        },
+        "avoid_zones": {
+          "default": [],
+          "description": "不准進去的區域：離中心幾格以內（方形），路上也會避開。",
+          "items": {
+            "$ref": "#/$defs/AvoidZone"
+          },
+          "type": "array"
+        },
+        "retreat_point": {
+          "anyOf": [
+            {
+              "items": {
+                "minimum": 0,
+                "type": "integer"
+              },
+              "maxItems": 2,
+              "minItems": 2,
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "撤退時要去的座標 [X, Y]。"
+        },
+        "attack_mode": {
+          "default": "active",
+          "description": "none＝不打怪，retaliate＝只反擊，active＝主動找怪。",
+          "enum": [
+            "none",
+            "retaliate",
+            "active"
+          ],
+          "type": "string"
+        },
+        "check_line_of_sight": {
+          "default": true,
+          "description": "true＝遠距攻擊前先確認中間沒有障礙。",
+          "type": "boolean"
+        },
+        "respect_other_parties": {
+          "default": true,
+          "description": "true＝不搶別人正在打的怪。",
+          "type": "boolean"
+        },
+        "allow_target_switch": {
+          "default": true,
+          "description": "true＝有高威脅的怪貼身時可以換目標。",
+          "type": "boolean"
+        },
+        "max_chase_cells": {
+          "default": 14,
+          "description": "追一隻怪最多走幾格。",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "give_up_after_misses": {
+          "default": 8,
+          "description": "連續幾次沒打中就放棄這隻。牠貼著你打、又沒有別的怪可打時，還是會還手。",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "max_hostiles": {
+          "default": 3,
+          "description": "同時被超過幾隻怪打就先保命。圍著的怪每隻打一下，加起來也很輕（最大 HP 的 3%，路上 15%）時不算。",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "detour_times": {
+          "default": 2,
+          "description": "〔微調〕為了繞過牆或樹，最多可以走到 max_chase_cells 的幾倍。",
+          "maximum": 5,
+          "minimum": 1,
+          "type": "number"
+        },
+        "close_cells": {
+          "default": 2,
+          "description": "〔微調〕政策是 aggressive_first 的怪進到幾格內，就先不坐下、不撿東西。",
+          "maximum": 10,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "switch_points": {
+          "default": 15,
+          "description": "〔微調〕新目標的分數要高多少才換過去，allow_target_switch 開著才看。越小換得越勤。",
+          "maximum": 100,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "fight_on_the_way_sec": {
+          "default": 20,
+          "description": "〔微調〕趕路時被怪纏上，停下來打幾秒，打不倒就繼續走，走同樣久再停下來打。0＝不停下來。",
+          "maximum": 120,
+          "minimum": 0,
+          "type": "number"
+        },
+        "search_sec": {
+          "default": 90,
+          "description": "〔微調〕找幾秒還沒有怪，就在畫面上寫出已經找了多久。",
+          "maximum": 600,
+          "minimum": 10,
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "Loot": {
+      "additionalProperties": false,
+      "properties": {
+        "mode": {
+          "default": "after_kill",
+          "description": "none＝不撿，after_kill＝打完才撿，after_kill_or_safe＝安全時順路撿。",
+          "enum": [
+            "none",
+            "after_kill",
+            "after_kill_or_safe"
+          ],
+          "type": "string"
+        },
+        "max_distance": {
+          "default": 12,
+          "description": "離角色幾格內的東西才撿。弓手在遠處打死怪，寫太小會漏撿。",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "min_free_slots": {
+          "default": 3,
+          "description": "背包至少留幾格空位。",
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "Mercenary": {
+      "additionalProperties": false,
+      "properties": {
+        "sync_ignore_monsters": {
+          "default": true,
+          "description": "true＝傭兵正在打 monsters 的禁打怪時，叫牠改打你的目標。要指揮夥伴才有用，見 fight_along。",
+          "type": "boolean"
+        }
+      },
+      "type": "object"
+    },
+    "MonsterRule": {
+      "additionalProperties": false,
+      "properties": {
+        "policy": {
+          "anyOf": [
+            {
+              "enum": [
+                "ignore",
+                "retaliate",
+                "attack",
+                "aggressive_first"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "ignore＝永遠不打，retaliate＝被打才反擊，attack＝主動打，aggressive_first＝優先清掉。"
+        },
+        "teleport": {
+          "default": "none",
+          "description": "none＝不瞬移，on_sight＝看到就瞬移，on_hit＝被打到就瞬移。",
+          "enum": [
+            "none",
+            "on_sight",
+            "on_hit"
+          ],
+          "type": "string"
+        },
+        "threat_weight": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "威脅權重。一般怪 1.0，弱的寫小一點，強的寫大一點。"
+        },
+        "min_base_level": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "角色 Base 等級到這裡才主動打。"
+        },
+        "min_hp": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "pattern": "^(100|[1-9]?[0-9])%$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "角色 HP 有這麼多才主動打。"
+        },
+        "min_sp": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "pattern": "^(100|[1-9]?[0-9])%$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "角色 SP 有這麼多才主動打。"
+        },
+        "interrupt_cast": {
+          "default": false,
+          "description": "true＝牠詠唱時優先打斷。",
+          "type": "boolean"
+        }
+      },
+      "type": "object"
+    },
+    "MonstersFile": {
+      "additionalProperties": false,
+      "properties": {
+        "default_policy": {
+          "default": "attack",
+          "description": "沒有列出的怪怎麼處理。",
+          "enum": [
+            "ignore",
+            "retaliate",
+            "attack",
+            "aggressive_first"
+          ],
+          "type": "string"
+        },
+        "default_threat_weight": {
+          "default": 1.0,
+          "description": "沒有列出的怪的威脅權重。",
+          "minimum": 0,
+          "type": "number"
+        },
+        "attack_looters": {
+          "default": false,
+          "description": "true＝優先打會撿東西的怪。",
+          "type": "boolean"
+        },
+        "priority_order": {
+          "default": [],
+          "description": "攻擊順序，越上面越先打。\"@others\" 代表其他所有的怪。",
+          "items": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "minLength": 1,
+                "type": "string"
+              }
+            ]
+          },
+          "type": "array"
+        },
+        "ignore_list": {
+          "default": [],
+          "description": "永遠不打的怪，可寫編號範圍 \"6001..6046\"。各檔案的清單會加在一起，不會互相取代。",
+          "items": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "minLength": 1,
+                "type": "string"
+              }
+            ]
+          },
+          "type": "array"
+        },
+        "ignore_remove": {
+          "default": [],
+          "description": "從前面檔案（範本、共用設定）的禁打名單移除的怪，例如 [紅草]。",
+          "items": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "minLength": 1,
+                "type": "string"
+              }
+            ]
+          },
+          "type": "array"
+        },
+        "rules": {
+          "additionalProperties": {
+            "$ref": "#/$defs/MonsterRule"
+          },
+          "default": {},
+          "description": "個別怪物的規則，只寫要改的欄位。",
+          "type": "object"
+        }
+      },
+      "type": "object"
+    },
+    "MountAndMech": {
+      "additionalProperties": false,
+      "properties": {
+        "dismount_cash_halter_in_combat": {
+          "default": false,
+          "description": "true＝騎商城坐騎不能攻擊時，允許再用一次背包裡的坐騎用韁繩（12622）下騎。",
+          "type": "boolean"
+        },
+        "warg_policy": {
+          "default": "keep",
+          "description": "騎狼時的做法。keep＝維持現狀，dismount_for_bow_skills＝為了用弓技，再放一次騎狼術下狼。",
+          "enum": [
+            "keep",
+            "dismount_for_bow_skills"
+          ],
+          "type": "string"
+        },
+        "min_fuel": {
+          "default": 0,
+          "description": "魔導機甲燃料低於幾個就當成不足。0＝不檢查。",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "pause_heat_skills_when_overheated": {
+          "default": false,
+          "description": "true＝過熱時停用機甲的武器招式。機甲是挨打才會加熱，自己出招不會，所以通常不必開。",
+          "type": "boolean"
+        },
+        "auto_repair_below": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "pattern": "^(100|[1-9]?[0-9])%$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "機甲 HP 低於這個值就用修復。背包要有修復工具組，以及對應等級的補血丹 A、B 或 C。"
+        }
+      },
+      "type": "object"
+    },
+    "Party": {
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "description": "隊伍名稱，最多 7 個中文字。整個伺服器不能重複。隊員只接受這個隊伍的邀請，其他的都拒絕。",
+          "type": "string"
+        },
+        "leader": {
+          "description": "隊長的角色名稱，要和遊戲裡一模一樣。由隊長建立隊伍、邀請隊員、選地圖和帶路。",
+          "type": "string"
+        },
+        "members": {
+          "description": "其他隊員的角色名稱，例如 [小華, 小美]。最多 11 個，更多就分成兩隊，各寫各的 party。",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "start": {
+          "anyOf": [
+            {
+              "const": "first_job",
+              "type": "string"
+            },
+            {
+              "minimum": 1,
+              "type": "integer"
+            }
+          ],
+          "default": "first_job",
+          "description": "什麼時候開始組隊。first_job＝一轉之後，也可以寫 Base 等級，例如 20。在那之前各練各的。"
+        },
+        "place": {
+          "anyOf": [
+            {
+              "items": {
+                "minimum": 0,
+                "type": "integer"
+              },
+              "maxItems": 2,
+              "minItems": 2,
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "在補給的城裡集合的座標 [X, Y]。沒寫的話，普隆德拉在南門內的大街，其他城在倉庫 NPC 旁邊。"
+        },
+        "wait_min": {
+          "default": 5,
+          "description": "集合時最多等幾分鐘。時間到了就先出發，沒到的人自己跟上。",
+          "maximum": 60,
+          "minimum": 1,
+          "type": "integer"
+        },
+        "share_items": {
+          "default": true,
+          "description": "true＝撿到的東西輪流分給同一張地圖上的隊員，補師和法師也有收入買藥。false＝誰撿到就是誰的。",
+          "type": "boolean"
+        },
+        "home_together": {
+          "default": true,
+          "description": "true＝有隊員回城，隊長就帶大家一起回去補給。false＝那個人自己補給完再跟上，其他人繼續練。",
+          "type": "boolean"
+        },
+        "wait_for_member_sec": {
+          "default": 45,
+          "description": "在野外，隊長最多等一個隊員幾秒，不管是落後、坐著、受傷還是倒下。還在路上的等兩倍。",
+          "maximum": 600,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "hurt_pct": {
+          "default": 35,
+          "description": "隊員 HP 低於百分之幾，隊長就停下來等他，只寫數字。0＝不等。",
+          "maximum": 100,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "behind_cells": {
+          "default": 15,
+          "description": "〔微調〕隊員落後超過幾格，隊長就等他。多 5 格以內算在旁邊。",
+          "maximum": 40,
+          "minimum": 5,
+          "type": "integer"
+        },
+        "alone_min": {
+          "default": 10,
+          "description": "沒有人來集合時，自己先練幾分鐘再等。隊員等不到隊長出城，也是再等這麼久就自己練。",
+          "maximum": 240,
+          "minimum": 1,
+          "type": "integer"
+        },
+        "wait_for_healer_sec": {
+          "default": 25,
+          "description": "倒下時附近有補師，躺著等幾秒讓他用復活術，沒等到才回存檔點。",
+          "maximum": 120,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "no_kill_sec": {
+          "default": 75,
+          "description": "〔微調〕整隊打了幾秒都沒有得到經驗，隊長就帶大家換簡單一點的地圖。",
+          "maximum": 600,
+          "minimum": 10,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "name",
+        "leader",
+        "members"
+      ],
+      "type": "object"
+    },
+    "PartyFollow": {
+      "additionalProperties": false,
+      "properties": {
+        "enabled": {
+          "default": false,
+          "description": "true＝跟著隊長走。",
+          "type": "boolean"
+        },
+        "leader_name": {
+          "default": "",
+          "description": "隊長的角色名稱。",
+          "type": "string"
+        },
+        "distance_range": {
+          "default": [
+            3,
+            6
+          ],
+          "description": "和隊長保持的距離，寫 [最近, 最遠] 格。",
+          "items": {
+            "minimum": 0,
+            "type": "integer"
+          },
+          "maxItems": 2,
+          "minItems": 2,
+          "type": "array"
+        },
+        "lost_leader_wait_sec": {
+          "default": 15,
+          "description": "隊長不見時等幾秒，再不見就暫停；隊長回來會自動繼續。",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "assist_leader": {
+          "default": true,
+          "description": "true＝打隊長正在打的怪。",
+          "type": "boolean"
+        },
+        "protect_members": {
+          "default": [],
+          "description": "優先保護的隊友角色名稱。",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "boss_cells": {
+          "default": 6,
+          "description": "〔微調〕跟著隊長時，自己不打的王要離幾格以上。0＝不特別離遠。",
+          "maximum": 14,
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "Pet": {
+      "additionalProperties": false,
+      "properties": {
+        "auto_feed": {
+          "default": false,
+          "description": "true＝自動餵寵物。",
+          "type": "boolean"
+        },
+        "feed_hunger_below": {
+          "default": 25,
+          "description": "飢餓度低於多少就餵，只寫數字。",
+          "maximum": 100,
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "Pickup": {
+      "additionalProperties": false,
+      "properties": {
+        "default": {
+          "enum": [
+            "normal",
+            "skip"
+          ],
+          "type": "string",
+          "default": "normal",
+          "description": "normal＝沒列出的都撿，skip＝沒列出的都不撿。"
+        },
+        "priority_categories": {
+          "default": [],
+          "description": "最先撿的種類，例如 [card]。",
+          "items": {
+            "enum": [
+              "card",
+              "equipment",
+              "healing",
+              "ammo",
+              "material"
+            ],
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "priority_items": {
+          "default": [],
+          "description": "最先撿的物品，不看重量和價錢，也不賣。想賣其中一種，在 each 寫 名稱: sell。",
+          "items": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "minLength": 1,
+                "type": "string"
+              }
+            ]
+          },
+          "type": "array"
+        },
+        "skip_items": {
+          "default": [],
+          "description": "〔舊寫法〕請改在 each 寫 名稱: skip。不撿的物品。",
+          "items": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "minLength": 1,
+                "type": "string"
+              }
+            ]
+          },
+          "type": "array"
+        },
+        "zeny_per_weight": {
+          "default": [
+            1,
+            100
+          ],
+          "description": "by_worth 開著時，每 1 重量要賣得到多少 Zeny 才撿，寫 [背包空的時候, 背包快滿的時候]。中間慢慢調高。",
+          "items": {
+            "minimum": 1,
+            "type": "integer"
+          },
+          "maxItems": 2,
+          "minItems": 2,
+          "type": "array"
+        },
+        "take_all_below_pct": {
+          "default": 30,
+          "description": "by_worth 開著時，負重不到百分之幾就當背包是空的，超過才越撿越挑。只寫數字，最多 60。",
+          "maximum": 60,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "leave_below_zeny": {
+          "default": 500,
+          "description": "by_worth 開著時，總共賣不到多少錢的，錢多的人不停下來撿。門檻是身上的錢的兩萬分之一，最多到這個數。",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "last_slot_zeny": {
+          "default": 2000,
+          "description": "〔微調〕by_worth 開著時，背包格子快用完，身上還沒有的東西要賣得到多少才撿。",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "by_worth": {
+          "default": false,
+          "description": "true＝看重量和商店的收購價決定撿不撿：背包越滿越挑，又重又便宜的留在地上。卡片、稀有的東西、priority_items、補給、任務要的，和自己在 each 寫了 keep 的一律撿。要開 town_service。",
+          "type": "boolean"
+        }
+      },
+      "type": "object"
+    },
+    "QuestGoal": {
+      "additionalProperties": false,
+      "properties": {
+        "off": {
+          "default": false,
+          "description": "true＝暫時不用這一條，不必刪掉。",
+          "type": "boolean"
+        },
+        "quest": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "string"
+            }
+          ],
+          "description": "任務名稱或編號。"
+        },
+        "auto_turn_in": {
+          "default": false,
+          "description": "true＝完成後自動回報。獎勵要選時仍會暫停。",
+          "type": "boolean"
+        },
+        "npc": {
+          "default": "",
+          "description": "回報任務的 NPC 位置，寫成「地圖 X Y」。沒寫就停下來等玩家回報。",
+          "type": "string"
+        },
+        "options": {
+          "default": [],
+          "description": "回報時依序要選的選項，要和畫面上的文字完全相同。遇到沒寫的選單就暫停。",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "quest"
+      ],
+      "type": "object"
+    },
+    "RecoveryItem": {
+      "additionalProperties": false,
+      "properties": {
+        "off": {
+          "default": false,
+          "description": "true＝暫時不用這一條，不必刪掉。",
+          "type": "boolean"
+        },
+        "hp_below": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "pattern": "^(100|[1-9]?[0-9])%$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "HP 低於這個值才用。寫 55%（上限的比例）或 800（固定數值）。"
+        },
+        "hp_above": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "pattern": "^(100|[1-9]?[0-9])%$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "HP 高於這個值才用。"
+        },
+        "sp_below": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "pattern": "^(100|[1-9]?[0-9])%$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "SP 低於這個值才用。"
+        },
+        "sp_above": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "pattern": "^(100|[1-9]?[0-9])%$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "SP 高於這個值才用。"
+        },
+        "ap_above": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "pattern": "^(100|[1-9]?[0-9])%$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "AP 高於這個值才用（四轉）。"
+        },
+        "spirits_at_least": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "身上至少要有幾顆氣球（或硬幣、靈魂）。"
+        },
+        "spirits_below": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "身上的氣球（或硬幣、靈魂）少於幾顆才用，常用來補滿。"
+        },
+        "forbid_mount": {
+          "default": [],
+          "description": "騎著這些坐騎時不用，例如 [騎狼]。",
+          "items": {
+            "enum": [
+              "騎狼",
+              "魔導機甲",
+              "商城坐騎",
+              "騎乘"
+            ],
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "require_mount": {
+          "default": [],
+          "description": "要騎著這些坐騎才用，例如 [魔導機甲]。",
+          "items": {
+            "enum": [
+              "騎狼",
+              "魔導機甲",
+              "商城坐騎",
+              "騎乘"
+            ],
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "only_when_safe": {
+          "default": false,
+          "description": "true＝沒有怪貼身時才用。",
+          "type": "boolean"
+        },
+        "only_when_fighting": {
+          "default": false,
+          "description": "true＝有要打的怪，或有怪正在打你時才用。",
+          "type": "boolean"
+        },
+        "min_aggressives": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "至少有幾隻怪正在打你才用。"
+        },
+        "when_status_active": {
+          "default": [],
+          "description": "身上有清單裡任一種狀態才用，例如 [中毒, 沉默]。",
+          "items": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "minLength": 1,
+                "type": "string"
+              }
+            ]
+          },
+          "type": "array"
+        },
+        "when_status_missing": {
+          "default": [],
+          "description": "身上沒有這些狀態才用，常用來補 Buff。",
+          "items": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "minLength": 1,
+                "type": "string"
+              }
+            ]
+          },
+          "type": "array"
+        },
+        "item": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "minLength": 1,
+              "type": "string"
+            }
+          ],
+          "description": "要用的道具，例如 白色藥水。寫了好幾個條件時，要全部符合才會用。"
+        },
+        "ap_below": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "pattern": "^(100|[1-9]?[0-9])%$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "AP 低於這個值才用。"
+        },
+        "cooldown_sec": {
+          "default": 0.5,
+          "description": "至少隔幾秒才再用一次。",
+          "minimum": 0,
+          "type": "number"
+        },
+        "keep_at_least": {
+          "default": 0,
+          "description": "身上至少留幾個不用。",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "or_else": {
+          "default": false,
+          "description": "true＝上一條用完了才用這一條。由 auto_use 寫成，不用自己寫。",
+          "type": "boolean"
+        },
+        "mine": {
+          "default": false,
+          "description": "true＝你在 auto_use 寫的，排在撿到的食物前面。不用自己寫。",
+          "type": "boolean"
+        },
+        "after_skills": {
+          "default": 0,
+          "description": "先試 buffs 最前面幾條補血技能，放不出來才用道具。由 auto_use 寫成，不用自己寫。",
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "item"
+      ],
+      "type": "object"
+    },
+    "RouteMap": {
+      "additionalProperties": false,
+      "properties": {
+        "map": {
+          "description": "地圖代號或名稱，例如 pay_fild02。",
+          "minLength": 1,
+          "type": "string"
+        },
+        "levels": {
+          "anyOf": [
+            {
+              "items": {
+                "minimum": 0,
+                "type": "integer"
+              },
+              "maxItems": 2,
+              "minItems": 2,
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Base 等級 [從幾級, 到幾級]，例如 [12, 28]。會待到下一張地圖開始的等級，最後一張不會結束。沒寫＝用這張地圖建議的等級。"
+        }
+      },
+      "required": [
+        "map"
+      ],
+      "type": "object"
+    },
+    "Safety": {
+      "additionalProperties": false,
+      "properties": {
+        "keep_going": {
+          "default": false,
+          "description": "true＝遇到狀況不會停在那裡：斷線重連後、被傳到別張地圖、NPC 沒反應、你碰過滑鼠鍵盤之後，都會自己接著做。只有你按暫停或停止、緊急停止、達到停機目標，才會真的停下來。false＝這些時候都先暫停，等你處理。",
+          "type": "boolean"
+        },
+        "resume_after_sec": {
+          "default": 30,
+          "description": "keep_going 開著時，你碰過鍵盤或滑鼠後，幾秒沒再動就自動繼續。5～3600 秒。",
+          "maximum": 3600,
+          "minimum": 5,
+          "type": "integer"
+        },
+        "login_again": {
+          "default": true,
+          "description": "true＝斷線、伺服器重開或遊戲當掉後，自己重新登入，再接著做。連不上就每次多等一會兒再試，最久隔 5 分鐘，不會放棄。密碼或 PIN 錯、帳號被封鎖、帳號在別的地方登入就不再登入；被 GM 踢下線就不再繼續，原因會寫在畫面上。false＝斷線後停在那裡等你。只管從 ro-agent 啟動的遊戲。",
+          "type": "boolean"
+        },
+        "retry_times": {
+          "default": 0,
+          "description": "只在 keep_going 關著時有用；開著時會一直試，不會暫停。卡住、到不了、NPC 沒開商店、補給買不齊這類問題，自動再試幾次才暫停，每次等久一點，打倒怪物後重新計算。0＝一遇到就暫停。",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "on_death": {
+          "default": "pause",
+          "description": "死亡時：pause＝暫停，respawn＝回存檔點，先回血、整備再出發，wait＝等隊友復活後繼續，wait_for_raise_sec 秒沒人來，或 5 分鐘內倒下 5 次就暫停。",
+          "enum": [
+            "pause",
+            "respawn",
+            "wait"
+          ],
+          "type": "string"
+        },
+        "wait_for_raise_sec": {
+          "default": 120,
+          "description": "on_death 是 wait 時，躺著等隊友復活幾秒。沒人來就暫停，keep_going 開著就回存檔點。",
+          "maximum": 600,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "max_deaths_in_30_min": {
+          "default": 3,
+          "description": "keep_going 關著時，30 分鐘內死幾次就暫停。大於 0 時，5 分鐘內連死兩次也會暫停。0＝兩樣都不看。",
+          "maximum": 50,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "heal_wait_min": {
+          "default": 5,
+          "description": "復活後沒有藥水、也不能坐下時，在城裡等幾分鐘讓 HP 自己回來。0＝不等。用路線練功時一律不等，先去輕鬆的地圖。",
+          "maximum": 30,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "on_storage_full": {
+          "default": "go_on",
+          "description": "倉庫沒有空格、有東西存不進去時：go_on＝帶著那些東西繼續練，pause＝開著倉庫暫停，等你清出空位。",
+          "enum": [
+            "go_on",
+            "pause"
+          ],
+          "type": "string"
+        },
+        "longest_retry_sec": {
+          "default": 300,
+          "description": "〔微調〕同一個問題一直解決不了時，最久隔幾秒再試一次。",
+          "maximum": 1800,
+          "minimum": 5,
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "ServerFeatures": {
+      "additionalProperties": false,
+      "properties": {
+        "auto_loot": {
+          "default": "unknown",
+          "description": "伺服器的自動撿取。unknown＝不確定，確認是 full 才會略過地上的東西。",
+          "enum": [
+            "unknown",
+            "off",
+            "partial",
+            "full"
+          ],
+          "type": "string"
+        },
+        "tw_warper": {
+          "default": false,
+          "description": "true＝確認南門有免費傳送師。",
+          "type": "boolean"
+        },
+        "novice_academy": {
+          "default": false,
+          "description": "true＝依斯魯得的克里圖拉學院有開。一轉前的初學者先去註冊，領 300 瓶藥水和一套裝備，只領一次。",
+          "type": "boolean"
+        }
+      },
+      "type": "object"
+    },
+    "SitAuto": {
+      "additionalProperties": false,
+      "properties": {
+        "enabled": {
+          "default": false,
+          "description": "true＝安全時自動坐下休息。",
+          "type": "boolean"
+        },
+        "hp_enter": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "pattern": "^(100|[1-9]?[0-9])%$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "HP 低於這個值就坐下。"
+        },
+        "hp_exit": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "pattern": "^(100|[1-9]?[0-9])%$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "HP 回到這個值就站起來。買不起藥水時看 when_poor 的 sit_until。"
+        },
+        "sp_enter": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "pattern": "^(100|[1-9]?[0-9])%$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "SP 低於這個值就坐下。"
+        },
+        "sp_exit": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "pattern": "^(100|[1-9]?[0-9])%$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "SP 回到這個值就站起來。"
+        },
+        "only_when_needed": {
+          "default": false,
+          "description": "true＝HP 低就喝補血道具，用完就回城買，買不起才坐下。SP 低只有靠法術打怪或自己補血的職業才坐，會普攻的繼續打。",
+          "type": "boolean"
+        },
+        "always": {
+          "default": [],
+          "description": "這幾項一低就坐下，不管 only_when_needed。由 auto_use 的「do: 坐下」寫成，不用自己寫。",
+          "items": {
+            "enum": [
+              "hp",
+              "sp"
+            ],
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "instead_of_items": {
+          "default": false,
+          "description": "補血道具用完時：true＝繼續打，HP 低了就坐下休息；false＝回城補給或暫停。只適合打不死人的怪。",
+          "type": "boolean"
+        }
+      },
+      "type": "object"
+    },
+    "SkillGoal": {
+      "additionalProperties": false,
+      "properties": {
+        "off": {
+          "default": false,
+          "description": "true＝暫時不用這一條，不必刪掉。",
+          "type": "boolean"
+        },
+        "skill": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "minLength": 1,
+              "type": "string"
+            }
+          ],
+          "description": "要學的技能。"
+        },
+        "level": {
+          "description": "學到第幾級。",
+          "minimum": 1,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "skill",
+        "level"
+      ],
+      "type": "object"
+    },
+    "SkillItems": {
+      "additionalProperties": false,
+      "properties": {
+        "enabled": {
+          "default": false,
+          "description": "true＝自動買技能要用掉的東西：石頭、符咒、特製合金陷阱、藍色魔力礦石、燃料。只買方案裡用到、已經學會的技能要的，而且 home 那個城有賣。用完不會特地回城，那一招先跳過。自己在 each 寫了數量的照寫的。",
+          "type": "boolean"
+        },
+        "zeny_pct": {
+          "default": 15,
+          "description": "一趟最多花掉可用 Zeny 的百分之幾，只寫數字。",
+          "maximum": 100,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "casts": {
+          "default": 200,
+          "description": "每一種帶夠放幾次技能的份量。",
+          "maximum": 2000,
+          "minimum": 1,
+          "type": "integer"
+        },
+        "weight_pct": {
+          "default": 4,
+          "description": "〔微調〕每一種最多占負重上限的百分之幾，只寫數字。",
+          "maximum": 30,
+          "minimum": 1,
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "SkillRule": {
+      "additionalProperties": false,
+      "properties": {
+        "off": {
+          "default": false,
+          "description": "true＝暫時不用這一條，不必刪掉。",
+          "type": "boolean"
+        },
+        "hp_below": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "pattern": "^(100|[1-9]?[0-9])%$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "HP 低於這個值才用。寫 55%（上限的比例）或 800（固定數值）。"
+        },
+        "hp_above": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "pattern": "^(100|[1-9]?[0-9])%$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "HP 高於這個值才用。"
+        },
+        "sp_below": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "pattern": "^(100|[1-9]?[0-9])%$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "SP 低於這個值才用。"
+        },
+        "sp_above": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "pattern": "^(100|[1-9]?[0-9])%$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "SP 高於這個值才用。"
+        },
+        "ap_above": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "pattern": "^(100|[1-9]?[0-9])%$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "AP 高於這個值才用（四轉）。"
+        },
+        "spirits_at_least": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "身上至少要有幾顆氣球（或硬幣、靈魂）。"
+        },
+        "spirits_below": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "身上的氣球（或硬幣、靈魂）少於幾顆才用，常用來補滿。"
+        },
+        "forbid_mount": {
+          "default": [],
+          "description": "騎著這些坐騎時不用，例如 [騎狼]。",
+          "items": {
+            "enum": [
+              "騎狼",
+              "魔導機甲",
+              "商城坐騎",
+              "騎乘"
+            ],
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "require_mount": {
+          "default": [],
+          "description": "要騎著這些坐騎才用，例如 [魔導機甲]。",
+          "items": {
+            "enum": [
+              "騎狼",
+              "魔導機甲",
+              "商城坐騎",
+              "騎乘"
+            ],
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "only_when_safe": {
+          "default": false,
+          "description": "true＝沒有怪貼身時才用。",
+          "type": "boolean"
+        },
+        "only_when_fighting": {
+          "default": false,
+          "description": "true＝有要打的怪，或有怪正在打你時才用。",
+          "type": "boolean"
+        },
+        "min_aggressives": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "至少有幾隻怪正在打你才用。"
+        },
+        "when_status_active": {
+          "default": [],
+          "description": "身上有清單裡任一種狀態才用，例如 [中毒, 沉默]。",
+          "items": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "minLength": 1,
+                "type": "string"
+              }
+            ]
+          },
+          "type": "array"
+        },
+        "when_status_missing": {
+          "default": [],
+          "description": "身上沒有這些狀態才用，常用來補 Buff。",
+          "items": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "minLength": 1,
+                "type": "string"
+              }
+            ]
+          },
+          "type": "array"
+        },
+        "min_hp_after": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "pattern": "^(100|[1-9]?[0-9])%$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "扣掉這次消耗後，HP 至少要剩這麼多。"
+        },
+        "min_sp_after": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "pattern": "^(100|[1-9]?[0-9])%$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "扣掉這次消耗後，SP 至少要剩這麼多。"
+        },
+        "min_ap_after": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "pattern": "^(100|[1-9]?[0-9])%$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "扣掉這次消耗後，AP 至少要剩這麼多。"
+        },
+        "min_safe_hits": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "至少會打中幾隻可以打的怪，而且不會波及禁打的怪。"
+        },
+        "monsters": {
+          "default": [],
+          "description": "只對這些怪用。",
+          "items": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "minLength": 1,
+                "type": "string"
+              }
+            ]
+          },
+          "type": "array"
+        },
+        "not_monsters": {
+          "default": [],
+          "description": "不對這些怪用。",
+          "items": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "minLength": 1,
+                "type": "string"
+              }
+            ]
+          },
+          "type": "array"
+        },
+        "target_elements": {
+          "default": [],
+          "description": "只對這些屬性的目標用。屬性未知時不用。",
+          "items": {
+            "enum": [
+              "無",
+              "水",
+              "地",
+              "火",
+              "風",
+              "毒",
+              "聖",
+              "暗",
+              "念",
+              "不死"
+            ],
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "target_races": {
+          "default": [],
+          "description": "只對這些種族的目標用。",
+          "items": {
+            "enum": [
+              "無形",
+              "不死",
+              "動物",
+              "植物",
+              "昆蟲",
+              "魚貝",
+              "惡魔",
+              "人形",
+              "天使",
+              "龍族"
+            ],
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "target_sizes": {
+          "default": [],
+          "description": "只對這些體型的目標用。",
+          "items": {
+            "enum": [
+              "小型",
+              "中型",
+              "大型"
+            ],
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "target_hp_above": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "pattern": "^(100|[1-9]?[0-9])%$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "目標的 HP 高於這個值才用。怪被打過才看得到 HP，還不知道時不用。"
+        },
+        "target_hp_below": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "pattern": "^(100|[1-9]?[0-9])%$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "目標的 HP 低於這個值才用，例如補血用 65%。"
+        },
+        "target_dead": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "true＝只對倒地的隊友用（復活術）。"
+        },
+        "target_status_missing": {
+          "default": [],
+          "description": "目標身上沒有這些狀態才用，例如補天使之賜福。",
+          "items": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "minLength": 1,
+                "type": "string"
+              }
+            ]
+          },
+          "type": "array"
+        },
+        "target_roles": {
+          "default": [],
+          "description": "只對這些職責的隊友用。可以寫：坦克、補師、魔法輸出、遠程輸出、近戰輸出。",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "dist_range": {
+          "anyOf": [
+            {
+              "items": {
+                "minimum": 0,
+                "type": "integer"
+              },
+              "maxItems": 2,
+              "minItems": 2,
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "與目標的距離，寫 [最近, 最遠] 格，例如 [4, 9]。"
+        },
+        "cooldown_sec": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "同一條規則至少隔幾秒才再用一次。"
+        },
+        "max_cast_sec": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "詠唱超過幾秒就不用。放過一次才知道要多久，所以第一次一定會放。"
+        },
+        "skill": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "minLength": 1,
+              "type": "string"
+            }
+          ],
+          "description": "技能名稱、Aegis 符號或編號，例如 二連矢、AC_DOUBLE、46。還沒學會就自動略過。"
+        },
+        "level": {
+          "anyOf": [
+            {
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "固定用第幾級。要用學到的最高級請改寫 use_learned_max。"
+        },
+        "use_learned_max": {
+          "default": false,
+          "description": "true＝用目前學到的最高等級。",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "skill"
+      ],
+      "type": "object"
+    },
+    "StatTarget": {
+      "additionalProperties": false,
+      "properties": {
+        "off": {
+          "default": false,
+          "description": "true＝暫時不用這一條，不必刪掉。",
+          "type": "boolean"
+        },
+        "stat": {
+          "description": "要點的素質，例如 dex。",
+          "enum": [
+            "str",
+            "agi",
+            "vit",
+            "int",
+            "dex",
+            "luk",
+            "pow",
+            "sta",
+            "wis",
+            "spl",
+            "con",
+            "crt"
+          ],
+          "type": "string"
+        },
+        "until": {
+          "description": "點到多少為止。",
+          "minimum": 1,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "stat",
+        "until"
+      ],
+      "type": "object"
+    },
+    "SummonRule": {
+      "additionalProperties": false,
+      "properties": {
+        "off": {
+          "default": false,
+          "description": "true＝暫時不用這一條，不必刪掉。",
+          "type": "boolean"
+        },
+        "monsters": {
+          "description": "王叫出來的小怪。",
+          "items": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "minLength": 1,
+                "type": "string"
+              }
+            ]
+          },
+          "type": "array"
+        },
+        "when_threatening_support": {
+          "default": false,
+          "description": "true＝小怪威脅到補師時才套用。",
+          "type": "boolean"
+        },
+        "override_priority": {
+          "default": "normal",
+          "description": "highest＝先打這些小怪，normal＝照原本順序。",
+          "enum": [
+            "highest",
+            "normal"
+          ],
+          "type": "string"
+        }
+      },
+      "required": [
+        "monsters"
+      ],
+      "type": "object"
+    },
+    "Supply": {
+      "additionalProperties": false,
+      "properties": {
+        "min": {
+          "default": 0,
+          "description": "身上少於幾個就回城補。",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "keep": {
+          "default": 0,
+          "description": "出城時要帶幾個。",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "buy_to": {
+          "default": 0,
+          "description": "倉庫不夠時買到幾個。0＝不花錢買。",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "max_price": {
+          "default": 0,
+          "description": "一個最多出多少 Zeny，比這貴就不買。0＝不限制。",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "excess": {
+          "default": "store",
+          "description": "多出來的：store＝存倉，keep＝留在身上。",
+          "enum": [
+            "store",
+            "keep"
+          ],
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "TeleportAuto": {
+      "additionalProperties": false,
+      "properties": {
+        "enabled": {
+          "default": false,
+          "description": "true＝危險時自動瞬移。",
+          "type": "boolean"
+        },
+        "prefer_skill": {
+          "default": true,
+          "description": "true＝先用瞬間移動，不能用才用蒼蠅翅膀。",
+          "type": "boolean"
+        },
+        "hp_below": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "pattern": "^(100|[1-9]?[0-9])%$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "HP 低於這個值就瞬移。"
+        },
+        "min_threat_weight": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "身邊怪物的威脅權重加起來達到這個值就瞬移。權重寫在 monsters。圍著的怪每隻打一下，加起來也很輕（最大 HP 的 3%，路上 15%）時不飛。"
+        },
+        "single_hit_damage": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "pattern": "^(100|[1-9]?[0-9])%$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "一下受到超過這麼多傷害就瞬移。寫 30% 是最大 HP 的三成，寫 1500 是固定的傷害。"
+        },
+        "on_deadly_blow": {
+          "default": false,
+          "description": "true＝估計下一擊會死就瞬移。",
+          "type": "boolean"
+        },
+        "critical_below": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "pattern": "^(100|[1-9]?[0-9])%$",
+              "type": "string"
+            }
+          ],
+          "default": {
+            "value": 25,
+            "percent": true
+          },
+          "description": "HP 剩這麼少就算快死了：身邊的怪再弱也當成危險，沒有東西能補血時就逃走。"
+        },
+        "scratch_pct": {
+          "default": 3,
+          "description": "圍著你的怪各打一下，加起來不到最大 HP 的百分之幾，就不因為怪多而逃走（min_threat_weight 和 lock_map 的 max_hostiles）。0＝一律逃走。",
+          "maximum": 100,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "scratch_pct_on_the_way": {
+          "default": 15,
+          "description": "同上，走去練功地圖的路上用這個數字。",
+          "maximum": 100,
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "TeleportSearch": {
+      "additionalProperties": false,
+      "properties": {
+        "enabled": {
+          "default": false,
+          "description": "true＝附近沒有可打的怪就瞬移到別處找，整張地圖都是練功範圍。",
+          "type": "boolean"
+        },
+        "after_sec": {
+          "default": 3,
+          "description": "幾秒找不到怪就瞬移。落地後重新計時。只有買來的翅膀可用、這裡又沒有自己寫數字時，會看這一趟賺多少再決定多走幾秒，剛開始是 longest_walk_sec 的 40%。自己寫了數字就照寫的做。",
+          "minimum": 0,
+          "type": "number"
+        },
+        "longest_walk_sec": {
+          "default": 20,
+          "description": "用買來的翅膀找怪時，最多走幾秒就飛。越小越花錢，找怪越快。0＝和 after_sec 一樣快。",
+          "maximum": 120,
+          "minimum": 0,
+          "type": "number"
+        },
+        "no_saving_above": {
+          "default": 500000,
+          "description": "身上的錢到這麼多，找怪就不省翅膀，照 after_sec 飛。0＝永遠不省。",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "trip_from": {
+          "default": 30,
+          "description": "〔微調〕翅膀用完時，買得起幾個以上才專程回城買。",
+          "maximum": 500,
+          "minimum": 1,
+          "type": "integer"
+        },
+        "keep_sp": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "pattern": "^(100|[1-9]?[0-9])%$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "SP 低於這個值就不用技能找怪，留給逃命與攻擊。"
+        },
+        "use_wings": {
+          "default": false,
+          "description": "true＝不能用瞬間移動時改用蒼蠅翅膀。",
+          "type": "boolean"
+        },
+        "free_wings": {
+          "default": false,
+          "description": "true＝use_wings 是 false 時，仍用新手課送的蒼蠅翅膀找怪，買來的不用。",
+          "type": "boolean"
+        },
+        "keep_wings": {
+          "default": 10,
+          "description": "蒼蠅翅膀至少留幾個，用來逃命。打轉職任務的怪、身上又不到 35,000 Zeny 時，最多只留 5 個。",
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "TimeoutsFile": {
+      "additionalProperties": false,
+      "properties": {
+        "tick_interval_sec": {
+          "default": 0.1,
+          "description": "每隔幾秒判斷一次，0.05 到 5。",
+          "maximum": 5,
+          "minimum": 0.05,
+          "type": "number"
+        },
+        "move_unstuck_sec": {
+          "default": 1.5,
+          "description": "卡住幾秒就換一條路。",
+          "minimum": 0,
+          "type": "number"
+        },
+        "wait_loot_after_kill_sec": {
+          "default": 0.3,
+          "description": "打倒後最多等幾秒，看有沒有掉落物。東西一出現就去撿，不會等滿。",
+          "minimum": 0,
+          "type": "number"
+        },
+        "pickup_giveup_sec": {
+          "default": 3.0,
+          "description": "撿幾秒撿不到就放棄。",
+          "minimum": 0,
+          "type": "number"
+        }
+      },
+      "type": "object"
+    },
+    "TownService": {
+      "additionalProperties": false,
+      "properties": {
+        "enabled": {
+          "default": false,
+          "description": "true＝自動回城整補（另需授權）。",
+          "type": "boolean"
+        },
+        "save_map": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "存檔點所在的地圖代號。"
+        },
+        "return_weight_pct": {
+          "default": 65,
+          "description": "負重到百分之幾就回城，只寫數字。70 以上不會自然回復，必須小於 90。",
+          "maximum": 100,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "resume_weight_pct": {
+          "default": 55,
+          "description": "整補到百分之幾以下才出城，要比回城門檻低。",
+          "maximum": 100,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "min_zeny_reserve": {
+          "default": 0,
+          "description": "〔舊寫法〕請改用 spending。身上至少留多少 Zeny。兩個都有寫時，留較多的。",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "max_fare": {
+          "default": 0,
+          "description": "一趟路最多付多少 Zeny 給城裡的卡普拉傳送。至少少走 2 張地圖才會付，而且最多花掉身上可用的一半。0＝只走免費的路。",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "storage_npc": {
+          "default": "",
+          "description": "倉庫 NPC 的位置，寫成「地圖 X Y」。",
+          "type": "string"
+        },
+        "shop_npc": {
+          "default": "",
+          "description": "商店 NPC 的位置，寫成「地圖 X Y」。",
+          "type": "string"
+        },
+        "more_shops": {
+          "default": [],
+          "description": "shop_npc 沒有賣的補給，再依序去這幾家買，每家寫成「地圖 X Y」。要先選選單才開店的，後面加第幾項，例如賣箭的 prt_in 162 135 1。寫 home 時會自動填。",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "goods": {
+          "additionalProperties": {
+            "additionalProperties": {
+              "type": "integer"
+            },
+            "type": "object"
+          },
+          "default": {},
+          "description": "每家商店賣什麼、賣多少，用來決定要去哪幾家。寫 home 時會自動填，不用自己寫。",
+          "type": "object"
+        },
+        "gear_shops": {
+          "default": [],
+          "description": "買裝備的商店，每家寫成「地圖 X Y」，items.gear 開著時才會去。寫 home 時會自動填。自己寫的店，賣什麼要寫在 goods，不然不知道能買什麼。",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "far_armouries": {
+          "additionalProperties": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "default": {},
+          "description": "別的城鎮的武器店，寫成 城鎮地圖: [「地圖 X Y」]。家裡的店沒有適合的武器時，請免費傳送師送過去買。寫 home 時會自動填。",
+          "type": "object"
+        },
+        "repair_npc": {
+          "default": "",
+          "description": "修裝 NPC 的位置，寫成「地圖 X Y」。",
+          "type": "string"
+        },
+        "auto_storage": {
+          "default": false,
+          "description": "true＝自動存倉與領倉。",
+          "type": "boolean"
+        },
+        "auto_sell_whitelist": {
+          "default": false,
+          "description": "true＝自動賣掉 items 裡寫著要賣的東西。",
+          "type": "boolean"
+        },
+        "auto_repair": {
+          "default": false,
+          "description": "true＝裝備損壞時自動修理。",
+          "type": "boolean"
+        },
+        "hunt_min": {
+          "default": 45,
+          "description": "打算在外面打幾分鐘才回城。藥水、箭和翅膀照每分鐘用掉多少，買夠這麼久的份，負重和錢夠才買得到。",
+          "maximum": 240,
+          "minimum": 5,
+          "type": "integer"
+        },
+        "potions_left_times": {
+          "default": 1.5,
+          "description": "藥水補不到最大 HP 的幾倍，而且也低於 potions_left_pct，就回城買。0＝不為藥水回城。",
+          "maximum": 10,
+          "minimum": 0,
+          "type": "number"
+        },
+        "potions_left_pct": {
+          "default": 25,
+          "description": "藥水剩不到出門時的百分之幾，只寫數字。和 potions_left_times 兩項都低於才回城。0＝不為藥水回城。",
+          "maximum": 90,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "room_for_loot_pct": {
+          "default": 15,
+          "description": "補給最多買到離回城重量還差百分之幾，只寫數字。空位留給撿到的東西。",
+          "maximum": 50,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "rent_mount": {
+          "default": true,
+          "description": "true＝騎士、十字軍、機匠和獵人系的打法需要坐騎、魔導機甲或獵鷹時，自己去租。錢要有租金的兩倍才去。",
+          "type": "boolean"
+        },
+        "potions_worth_min": {
+          "default": 6,
+          "description": "〔微調〕買得起的藥水撐不到幾分鐘，就不專程回城，改坐下休息。沒有寫 route 時才看。",
+          "maximum": 60,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "wing_if_walk_sec": {
+          "default": 60,
+          "description": "〔微調〕要走超過幾秒的路，就先用蝴蝶翅膀回城，再坐免費傳送師。",
+          "maximum": 600,
+          "minimum": 0,
+          "type": "number"
+        },
+        "repair_zeny": {
+          "default": 5000,
+          "description": "〔微調〕修一件裝備要多少錢，用來算要先留多少。自己的伺服器收得不一樣時才改。",
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "WhenPoor": {
+      "additionalProperties": false,
+      "properties": {
+        "below_zeny": {
+          "default": 3000,
+          "description": "可用的錢（扣掉 min_zeny_reserve）加上要賣的東西少於這個數，就先去好賺的地方。沒有彈藥時也看這個數，沒有藥水時看它的一半。",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "until_zeny": {
+          "default": 30000,
+          "description": "賺到這麼多，才回原本的地圖，或回去打轉職任務的怪。不能比 below_zeny 少。",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "sit_until": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "pattern": "^(100|[1-9]?[0-9])%$",
+              "type": "string"
+            }
+          ],
+          "default": {
+            "value": 55,
+            "percent": true
+          },
+          "description": "買不起藥水時，坐到 HP 恢復這麼多就起來，不等到 sit_auto 的 hp_exit。要比 hp_enter 高才有用。"
+        },
+        "from_level": {
+          "default": 45,
+          "description": "〔微調〕Base 幾級起去克魔草原賺錢，還不到就去新手區。",
+          "maximum": 275,
+          "minimum": 1,
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "includes": {
+      "default": [],
+      "description": "引入的打法檔，例如 [jobs/bow_ranged.yaml]，後面的蓋過前面的。最後一份有寫 includes 的設定檔說了算，[] 代表都不引入。",
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "encounter": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Encounter"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "是哪一隻王、在哪些地圖。"
+    },
+    "danger_casts": {
+      "default": [],
+      "description": "看到王讀條或地面危險提示時的反應。",
+      "items": {
+        "$ref": "#/$defs/DangerCast"
+      },
+      "type": "array"
+    },
+    "summon_rules": {
+      "default": [],
+      "description": "小怪的處理方式。",
+      "items": {
+        "$ref": "#/$defs/SummonRule"
+      },
+      "type": "array"
+    },
+    "combat": {
+      "$ref": "#/$defs/Combat",
+      "default": {
+        "preferred_distance": 1,
+        "max_distance": 9,
+        "kite_when_closer_than": 0,
+        "auto_ammo": [],
+        "ammo_optional": false,
+        "basic_attack_fallback": true,
+        "kite_pause_sec": 1.0,
+        "cornered_sec": 10.0
+      },
+      "description": "走位、距離、普攻與彈藥。"
+    },
+    "buffs": {
+      "default": [],
+      "description": "自動補的 Buff、姿態與蓄氣，由上往下檢查。",
+      "items": {
+        "$ref": "#/$defs/SkillRule"
+      },
+      "type": "array"
+    },
+    "status_cure_skills": {
+      "default": [],
+      "description": "用來解除異常狀態的技能。",
+      "items": {
+        "$ref": "#/$defs/SkillRule"
+      },
+      "type": "array"
+    },
+    "party_skills": {
+      "default": [],
+      "description": "對隊友用的技能：復活、補血、輔助。",
+      "items": {
+        "$ref": "#/$defs/SkillRule"
+      },
+      "type": "array"
+    },
+    "combo_skills": {
+      "default": [],
+      "description": "連段：前一招成功後要接的招。",
+      "items": {
+        "$ref": "#/$defs/ComboRule"
+      },
+      "type": "array"
+    },
+    "attack_skills": {
+      "default": [],
+      "description": "攻擊技能。順序就是優先順序，由上往下選第一個符合條件的。",
+      "items": {
+        "$ref": "#/$defs/SkillRule"
+      },
+      "type": "array"
+    },
+    "equip_rules": {
+      "default": [],
+      "description": "自動換裝規則。",
+      "items": {
+        "$ref": "#/$defs/EquipRule"
+      },
+      "type": "array"
+    },
+    "mount_and_mech": {
+      "$ref": "#/$defs/MountAndMech",
+      "default": {
+        "dismount_cash_halter_in_combat": false,
+        "warg_policy": "keep",
+        "min_fuel": 0,
+        "pause_heat_skills_when_overheated": false,
+        "auto_repair_below": null
+      },
+      "description": "坐騎與魔導機甲。"
+    },
+    "mode": {
+      "default": "observe",
+      "description": "observe＝只預覽不操作，active＝正式操作。",
+      "enum": [
+        "observe",
+        "active"
+      ],
+      "type": "string"
+    },
+    "home": {
+      "default": "",
+      "description": "補給的城，寫地圖代號或中文名，例如 payon 或 斐揚。會自動填好存檔點、倉庫、商店和修裝 NPC，並開啟回城、存倉和賣東西。town_service 裡自己寫的優先。空白＝不用。",
+      "type": "string"
+    },
+    "character": {
+      "$ref": "#/$defs/Character",
+      "default": {
+        "name": "",
+        "fallback_names": [],
+        "create_if_missing": false,
+        "preferred_slot": 0,
+        "race": "human",
+        "sex": "male",
+        "hair_style": 1,
+        "hair_color": 0
+      },
+      "description": "要用哪個角色，以及找不到時怎麼建立。"
+    },
+    "goal": {
+      "$ref": "#/$defs/Goal",
+      "default": {
+        "then": "",
+        "base_level": 0,
+        "job_level": 0,
+        "max_minutes": 0,
+        "max_zeny_spent": 0,
+        "max_deaths": 0,
+        "kill_counts": {},
+        "collect_items": {},
+        "zeny": 0,
+        "stock": {}
+      },
+      "description": "什麼時候停。任何一項達到就停。"
+    },
+    "break_schedule": {
+      "default": [],
+      "description": "每天的休息時段。",
+      "items": {
+        "$ref": "#/$defs/Break"
+      },
+      "type": "array"
+    },
+    "lock_map": {
+      "$ref": "#/$defs/LockMap",
+      "default": {
+        "map": null,
+        "center": null,
+        "radius": null,
+        "polygon": [],
+        "waypoints": [],
+        "avoid_zones": [],
+        "retreat_point": null,
+        "attack_mode": "active",
+        "check_line_of_sight": true,
+        "respect_other_parties": true,
+        "allow_target_switch": true,
+        "max_chase_cells": 14,
+        "give_up_after_misses": 8,
+        "max_hostiles": 3,
+        "detour_times": 2.0,
+        "close_cells": 2,
+        "switch_points": 15,
+        "fight_on_the_way_sec": 20.0,
+        "search_sec": 90
+      },
+      "description": "練功地圖、巡邏路線與接戰限制。"
+    },
+    "fallback_areas": {
+      "default": [],
+      "description": "備用練功區。",
+      "items": {
+        "$ref": "#/$defs/FallbackArea"
+      },
+      "type": "array"
+    },
+    "auto_use": {
+      "default": [],
+      "description": "什麼時候用什麼：喝什麼藥水、補什麼狀態、放什麼技能、瞬移、坐下，都寫在這裡，一行一條，由上往下檢查。例如 { hp_below: 55%, use: 紅色藥水 }。你寫的排在內建規則前面，同一樣東西以你寫的為準，其他的照內建。每種打法內建哪幾條，看「範本」的「自動使用清單.txt」。",
+      "items": {
+        "$ref": "#/$defs/AutoUse"
+      },
+      "type": "array"
+    },
+    "auto_use_defaults": {
+      "anyOf": [
+        {
+          "type": "boolean"
+        },
+        {
+          "items": {
+            "enum": [
+              "道具",
+              "技能",
+              "坐下",
+              "瞬移"
+            ],
+            "type": "string"
+          },
+          "type": "array"
+        }
+      ],
+      "default": true,
+      "description": "內建規則要不要用。true＝用；false＝只用你寫在 auto_use 的；[道具, 坐下]＝只留這幾種內建規則。攻擊技能不在這裡，寫在 attack_skills。"
+    },
+    "recovery_items": {
+      "default": [],
+      "description": "喝水與解異常，由上往下檢查，保命的放最上面。寫了就整份換掉內建的，只改幾條請用 auto_use。",
+      "items": {
+        "$ref": "#/$defs/RecoveryItem"
+      },
+      "type": "array"
+    },
+    "sit_auto": {
+      "$ref": "#/$defs/SitAuto",
+      "default": {
+        "enabled": false,
+        "hp_enter": null,
+        "hp_exit": null,
+        "sp_enter": null,
+        "sp_exit": null,
+        "only_when_needed": false,
+        "always": [],
+        "instead_of_items": false
+      },
+      "description": "坐下休息。"
+    },
+    "teleport_auto": {
+      "$ref": "#/$defs/TeleportAuto",
+      "default": {
+        "enabled": false,
+        "prefer_skill": true,
+        "hp_below": null,
+        "min_threat_weight": null,
+        "single_hit_damage": null,
+        "on_deadly_blow": false,
+        "critical_below": "25%",
+        "scratch_pct": 3,
+        "scratch_pct_on_the_way": 15
+      },
+      "description": "緊急瞬移。"
+    },
+    "teleport_search": {
+      "$ref": "#/$defs/TeleportSearch",
+      "default": {
+        "enabled": false,
+        "after_sec": 3.0,
+        "longest_walk_sec": 20.0,
+        "no_saving_above": 500000,
+        "trip_from": 30,
+        "keep_sp": null,
+        "use_wings": false,
+        "free_wings": false,
+        "keep_wings": 10
+      },
+      "description": "瞬移找怪。"
+    },
+    "leave_map": {
+      "$ref": "#/$defs/LeaveMap",
+      "default": {
+        "deaths": 1,
+        "deaths_on_my_map": 3,
+        "potions_last_min": 8,
+        "money_lasts_min": 180,
+        "levels_before_return": 3,
+        "try_again_min": 240,
+        "stay_min": 3
+      },
+      "description": "練不下去時，什麼時候換地圖。寫了 route 才有用。"
+    },
+    "loot": {
+      "$ref": "#/$defs/Loot",
+      "default": {
+        "mode": "after_kill",
+        "max_distance": 12,
+        "min_free_slots": 3
+      },
+      "description": "撿東西。要撿什麼寫在 items。"
+    },
+    "when_poor": {
+      "$ref": "#/$defs/WhenPoor",
+      "default": {
+        "below_zeny": 3000,
+        "until_zeny": 30000,
+        "sit_until": "55%",
+        "from_level": 45
+      },
+      "description": "錢不夠買補給時怎麼辦。"
+    },
+    "town_service": {
+      "$ref": "#/$defs/TownService",
+      "default": {
+        "enabled": false,
+        "save_map": null,
+        "return_weight_pct": 65,
+        "resume_weight_pct": 55,
+        "min_zeny_reserve": 0,
+        "max_fare": 0,
+        "storage_npc": "",
+        "shop_npc": "",
+        "more_shops": [],
+        "goods": {},
+        "gear_shops": [],
+        "far_armouries": {},
+        "repair_npc": "",
+        "auto_storage": false,
+        "auto_sell_whitelist": false,
+        "auto_repair": false,
+        "hunt_min": 45,
+        "potions_left_times": 1.5,
+        "potions_left_pct": 25,
+        "room_for_loot_pct": 15,
+        "rent_mount": true,
+        "potions_worth_min": 6,
+        "wing_if_walk_sec": 60.0,
+        "repair_zeny": 5000
+      },
+      "description": "回城整補。要補什麼寫在 items。"
+    },
+    "companions": {
+      "$ref": "#/$defs/Companions",
+      "default": {
+        "fight_along": null,
+        "pet": {
+          "auto_feed": false,
+          "feed_hunger_below": 25
+        },
+        "homunculus": {
+          "auto_feed": false,
+          "feed_hunger_below": 18,
+          "rest_hp_below": null,
+          "sync_ignore_monsters": true
+        },
+        "mercenary": {
+          "sync_ignore_monsters": true
+        }
+      },
+      "description": "寵物、生命體與傭兵。"
+    },
+    "party_follow": {
+      "$ref": "#/$defs/PartyFollow",
+      "default": {
+        "enabled": false,
+        "leader_name": "",
+        "distance_range": [
+          3,
+          6
+        ],
+        "lost_leader_wait_sec": 15,
+        "assist_leader": true,
+        "protect_members": [],
+        "boss_cells": 6
+      },
+      "description": "跟著一位隊長走，例如真人朋友。每個角色都由程式操作時，改寫 party，不用寫這一段。"
+    },
+    "party": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Party"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "自動組隊練功。每個角色的設定寫同樣的內容，例如 {name: 小隊, leader: 劍客, members: [小華, 小美]}。一轉之前各自練功，之後隊長會建立隊伍、邀請隊員，到城裡集合再一起出發，補給也一起回城。地圖、打法和職責都會自己選，沒寫 route 就是 自動。"
+    },
+    "quest_goals": {
+      "default": [],
+      "description": "要追蹤的任務。",
+      "items": {
+        "$ref": "#/$defs/QuestGoal"
+      },
+      "type": "array"
+    },
+    "job_change": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "items": {
+            "anyOf": [
+              {
+                "minLength": 1,
+                "type": "string"
+              },
+              {
+                "$ref": "#/$defs/JobChange"
+              }
+            ]
+          },
+          "type": "array"
+        }
+      ],
+      "default": [],
+      "description": "自動轉職。寫最後想當的職業就好，例如 盧恩龍爵，到那裡的每一次轉職（包括轉生）都會自己去做。想指定等級或轉職後的方案，就寫成清單，例如 [{ to: 騎士, at_job_level: 50 }, { to: 盧恩龍爵 }]，中間沒寫的會自動補上。空白就不轉。轉職不能復原。"
+    },
+    "build": {
+      "default": "",
+      "description": "照哪個流派自動點素質和技能。自動＝目前職業最適合單人打怪的流派，也可以寫流派的名字，例如 獵鷹，各職業有哪些流派見「範本」的「職業流派.txt」。轉職後自動換成新職業的。growth_plan 裡自己寫的優先。空白＝不用。",
+      "type": "string"
+    },
+    "route": {
+      "default": "",
+      "description": "去哪裡練。自動＝照職業、流派和等級走單人路線，升級後自己換地圖；組隊＝走組隊路線；路線的名字＝走那一條；一張地圖，例如 pay_fild02＝一直待在那裡打怪、回城、再去打；好幾張地圖，例如 [pay_fild02, mjolnir_08]＝由低到高，等級到了就換下一張。有哪些路線和地圖見「範本」的「練功路線.txt」。會一起選好打法、要打的怪、藥水、彈藥和補給的城，方案裡自己寫的優先。不能和 lock_map 的 map 一起寫。空白＝不用。",
+      "oneOf": [
+        {
+          "type": "string"
+        },
+        {
+          "items": {
+            "oneOf": [
+              {
+                "minLength": 1,
+                "type": "string"
+              },
+              {
+                "$ref": "#/$defs/RouteMap"
+              }
+            ]
+          },
+          "type": "array"
+        }
+      ]
+    },
+    "exp_quests": {
+      "$ref": "#/$defs/ExpQuests",
+      "default": {
+        "enabled": false,
+        "from_zeny": 30000,
+        "better_by_pct": 10,
+        "max_min": 90,
+        "levels_above": 15,
+        "max_hit_pct": 10,
+        "potion_zeny_pct": 50,
+        "try_again_hours": 6.0,
+        "outgrown_levels": 10
+      },
+      "description": "順路接可以重複做的討伐任務，經驗比單純打怪多。等級符合、算上來回的路程還是划算才去接，打完自己交，隔天再接。只有一個人練的時候做；自己指定練功地圖時，只接怪就在那張地圖上的。"
+    },
+    "job_quests": {
+      "$ref": "#/$defs/JobQuests",
+      "default": {
+        "max_fails": 10,
+        "rest_until_pct": 95,
+        "rest_min": 5,
+        "trial_potions": 10,
+        "boss_potions": 30,
+        "boss_wings": 200,
+        "wait_for_wing_min": 30,
+        "next_place_min": 15
+      },
+      "description": "打轉職任務的試煉和王。要轉什麼職業寫在 job_change。"
+    },
+    "growth_plan": {
+      "$ref": "#/$defs/GrowthPlan",
+      "default": {
+        "enabled": false,
+        "stat_targets": [],
+        "skill_targets": []
+      },
+      "description": "自動配點，自己寫順序。"
+    },
+    "server_features": {
+      "$ref": "#/$defs/ServerFeatures",
+      "default": {
+        "auto_loot": "unknown",
+        "tw_warper": false,
+        "novice_academy": false
+      },
+      "description": "這個伺服器有哪些功能。"
+    },
+    "safety": {
+      "$ref": "#/$defs/Safety",
+      "default": {
+        "keep_going": false,
+        "resume_after_sec": 30,
+        "login_again": true,
+        "retry_times": 0,
+        "on_death": "pause",
+        "wait_for_raise_sec": 120,
+        "max_deaths_in_30_min": 3,
+        "heal_wait_min": 5,
+        "on_storage_full": "go_on",
+        "longest_retry_sec": 300
+      },
+      "description": "意外狀況的處理方式。"
+    },
+    "monsters": {
+      "$ref": "#/$defs/MonstersFile",
+      "default": {
+        "default_policy": "attack",
+        "default_threat_weight": 1.0,
+        "attack_looters": false,
+        "priority_order": [],
+        "ignore_list": [],
+        "ignore_remove": [],
+        "rules": {}
+      },
+      "description": "各種怪物怎麼對待。"
+    },
+    "items": {
+      "$ref": "#/$defs/ItemsFile",
+      "default": {
+        "each": {},
+        "pickup": {
+          "by_worth": false,
+          "default": "normal",
+          "last_slot_zeny": 2000,
+          "leave_below_zeny": 500,
+          "priority_categories": [],
+          "priority_items": [],
+          "skip_items": [],
+          "take_all_below_pct": 30,
+          "zeny_per_weight": [
+            1,
+            100
+          ]
+        },
+        "max_price_pct": 120,
+        "ammo_zeny_pct": 50,
+        "wings_zeny_pct": 25,
+        "default_excess": "store",
+        "equipment": null,
+        "supplies": {},
+        "potions": {
+          "eat_found": false,
+          "enabled": false,
+          "first_trip_pct": 20,
+          "keep_after_death": 5,
+          "never_eat": [],
+          "weight_pct": 35,
+          "zeny_pct": 50
+        },
+        "boosts": {
+          "carry": 2,
+          "enabled": false,
+          "foe_sp_below": "60%",
+          "foe_syrups": 9,
+          "speed": [
+            657,
+            656,
+            645
+          ],
+          "syrups": 10,
+          "zeny_pct": 5
+        },
+        "skill_items": {
+          "casts": 200,
+          "enabled": false,
+          "weight_pct": 4,
+          "zeny_pct": 15
+        },
+        "identify": {
+          "carry": 10,
+          "enabled": false,
+          "per_trip": 30,
+          "zeny_pct": 25
+        },
+        "craft_arrows": {
+          "enabled": false
+        },
+        "gear": {
+          "better_armour_pct": 30,
+          "better_weapon_pct": 20,
+          "card_slot_points": 3,
+          "effect_points": 20,
+          "enabled": false,
+          "fetch_weapon_times": 2.0,
+          "other_towns_from_level": 40,
+          "per_trip": 1,
+          "save_for_better_pct": 50,
+          "zeny_pct": 50
+        },
+        "cart": {
+          "enabled": false,
+          "potions_hp_times": [
+            4,
+            10
+          ],
+          "put_loot_when_bag_weight_above": 48,
+          "refill_to_bag": {}
+        },
+        "sell_whitelist": [],
+        "sell_others": false,
+        "sell_others_below_zeny": 0,
+        "groups": {},
+        "clear_storage": false,
+        "more_supplies_weight_pct": [
+          8,
+          15
+        ]
+      },
+      "description": "補給、撿取與販賣。"
+    },
+    "timeouts": {
+      "$ref": "#/$defs/TimeoutsFile",
+      "default": {
+        "tick_interval_sec": 0.1,
+        "move_unstuck_sec": 1.5,
+        "wait_loot_after_kill_sec": 0.3,
+        "pickup_giveup_sec": 3.0
+      },
+      "description": "動作的節奏與等待時間。"
+    }
+  },
+  "type": "object"
+}

@@ -130,6 +130,6 @@ public:
 
 private:
     void ensure_program();
-    GLuint program_ = 0, vao_ = 0, vbo_ = 0, texture_ = 0;
+    GLuint program_ = 0, vao_ = 0, vbo_ = 0;
     GLint u_projection_ = -1, u_color_ = -1, u_texture_ = -1;
 };

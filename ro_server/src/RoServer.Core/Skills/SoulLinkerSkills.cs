@@ -177,6 +177,9 @@ public static class SoulLinkerSkills
             if (SkillId == SL_SMA) StatusChange.End(map, src, TaekwonSc.Sma);
             if (EsBlocked(map, src, target, SkillId, lv)) return;
             SkillAttack.Attack(map, BattleFlagType.Magic, src, src, target, SkillId, lv, tick, flag);
+            // skill_attack (skill.cpp:2939-2946): Estin and Estun at level 7 open the 3 seconds for Esma, whatever they hit
+            if (lv >= 7 && SkillId is SL_STIN or SL_STUN && !src.Sc.Has(TaekwonSc.Sma))
+                StatusChange.ScStart1(map, src, src, TaekwonSc.Sma, 100, lv, UnitSkill.Time(map, SL_SMA, lv));
         }
 
         public override void ApplyAdditionalEffects(MapInstance map, Unit src, Unit target, int lv, long tick, int attackType, DamageLevel dmgLv)

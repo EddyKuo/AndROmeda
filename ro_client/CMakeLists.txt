@@ -57,7 +57,8 @@ target_sources(ro_client PRIVATE src/weather/sky.cpp src/weather/sky.hpp src/wea
 # Soul / drain particle shapes and the arrow's flight time (effects-final).
 target_sources(ro_client PRIVATE src/world/three_d_motion.cpp src/world/three_d_motion.hpp)
 # Map aliases from data/resnametable.txt (pvp_y_1-1 -> prontera).
-target_sources(ro_client PRIVATE src/world/map_alias.cpp src/world/map_alias.hpp)
+target_sources(ro_client PRIVATE src/world/map_alias.cpp src/world/map_alias.hpp src/world/goal_gats.hpp
+               src/world/server_cells.cpp src/world/server_cells.hpp)
 # Skill hit / release / before-hit cues and the bow's attack timing (skill-hit-items).
 target_sources(ro_client PRIVATE src/skills/skill_hit_effects.cpp src/skills/skill_hit_effects.hpp)
 # skill-flow: status icon column, skill damage / heal numbers, failure messages.
@@ -71,6 +72,15 @@ target_sources(ro_client PRIVATE src/effects/effect_row_fields.cpp src/effects/e
 # Item use effects by item id (generated table) and a dead unit's labels.
 target_sources(ro_client PRIVATE src/effects/item_use_effects.hpp src/effects/item_use_effects_table.inc src/world/unit_labels.hpp)
 target_sources(ro_client PRIVATE src/app/mouse_walk.cpp src/app/mouse_walk.hpp src/app/grid_selector.cpp src/app/grid_selector.hpp src/app/grid_selector_draw.cpp) # mouse-walk
+# agent (docs/2-dev/26-agent): what a plugin host reads from the client.
+target_sources(ro_client PRIVATE src/game_api/game_port.hpp src/game_api/event_feed.hpp src/game_api/unit_keys.hpp
+               src/game_api/feed_writer.cpp src/game_api/feed_writer.hpp src/game_api/item_fingerprint.cpp src/game_api/item_fingerprint.hpp
+               src/game_api/login_view.cpp src/game_api/login_view.hpp src/game_api/agent_catalog.cpp src/game_api/agent_catalog.hpp
+               src/game_api/attack_evidence.cpp src/game_api/attack_evidence.hpp src/game_api/change_tracker.cpp src/game_api/change_tracker.hpp src/game_api/drop_owners.hpp
+               src/game_api/game_facts.cpp src/game_api/game_facts.hpp src/game_api/item_records.cpp src/game_api/item_records.hpp
+               src/game_api/query_params.cpp src/game_api/query_params.hpp
+               src/game_api/grid_query.cpp src/game_api/grid_query.hpp src/game_api/snapshot_reader.cpp src/game_api/snapshot_reader.hpp
+               src/game_api/snapshot_sections.cpp src/game_api/snapshot_queries.cpp src/game_api/snapshot_internal.hpp)
 target_sources(ro_client PRIVATE src/world/mount_body.cpp src/world/mount_body.hpp src/world/all_riding_bodies.inc src/world/mount_check.cpp
                src/world/mount_check.hpp) # mounts
 target_sources(ro_client PRIVATE src/world/doll_look.cpp src/world/doll_look.hpp src/world/invisible_units.hpp) # shield look, skipped part log
@@ -118,6 +128,7 @@ target_sources(ro_client PRIVATE src/windows/social_data.cpp src/windows/social_
 # hd2d: HD-2D camera, GPU timing (docs/3-features/31-render/311-hd2d.md).
 target_sources(ro_client PRIVATE src/world/camera_rig.cpp src/world/camera_rig.hpp src/app/client_camera.cpp src/render/gpu_timer.cpp src/render/gpu_timer.hpp)
 target_sources(ro_client PRIVATE src/world/line_of_sight.cpp src/world/line_of_sight.hpp)
+target_sources(ro_client PRIVATE src/world/scene_clock.hpp src/world/scene_ticks.hpp src/world/camera_matrices.hpp)
 target_sources(ro_client PRIVATE src/effects/entity_fx.cpp src/effects/entity_fx.hpp src/effects/rank_names.cpp src/effects/rank_names.hpp src/render/graphics_option.cpp src/render/graphics_option.hpp src/render/graphics_option_window.cpp src/render/graphics_option_tables.hpp src/render/post_process.cpp src/render/post_process.hpp)
 # Supersampling: the world drawn bigger and averaged down (hd-render).
 target_sources(ro_client PRIVATE src/render/supersample.cpp src/render/supersample.hpp src/render/supersample_plan.hpp)
@@ -150,19 +161,53 @@ target_sources(ro_client PRIVATE src/ui/scroll_bar.cpp src/ui/scroll_bar.hpp src
 # The animated game cursor (cursor): CursorManager.js.
 target_sources(ro_client PRIVATE src/ui/game_cursor.cpp src/ui/game_cursor.hpp src/ui/game_cursor_ui.cpp)
 # ui-finish: one z-order for all windows, CLICK over the other windows' buttons, the lock-on arrow.
-target_sources(ro_client PRIVATE src/ui/window_stack.hpp src/ui/window_stack.cpp src/app/client_stack.cpp src/ui/game_windows_stack.cpp
+target_sources(ro_client PRIVATE src/ui/window_stack.hpp src/ui/window_stack.cpp src/app/client_stack.cpp src/app/client_items.cpp src/ui/game_windows_stack.cpp
                src/app/lock_on.hpp src/app/lock_on.cpp)
 # control: the test control socket and event record (docs/2-dev/21-client/215-mcp-checklist.md MCP-01..10).
 target_sources(ro_client PRIVATE src/control/control_json.cpp src/control/control_json.hpp src/control/control_events.cpp src/control/control_events.hpp
                src/control/control_server.cpp src/control/control_server.hpp src/app/client_control.cpp src/net/online_control.cpp)
-if(WIN32)
-    target_link_libraries(ro_client PRIVATE ws2_32)
+# plugin host core (docs/2-dev/26-agent/266-plugin-ipc-protocol.md). A library, so its tests build without the
+# client; whoever links it also compiles src/control/control_json.cpp.
+add_library(ro_plugin_host STATIC src/plugins/plugin_host.cpp src/plugins/plugin_host.hpp src/plugins/plugin_host_core.hpp
+            src/plugins/plugin_host_requests.cpp src/plugins/plugin_host_actions.cpp src/plugins/plugin_actions.cpp src/plugins/plugin_actions.hpp
+            src/plugins/plugin_ledger.cpp src/plugins/plugin_ledger.hpp src/plugins/plugin_stream.cpp src/plugins/plugin_stream.hpp
+            src/plugins/plugin_ui.cpp src/plugins/plugin_ui.hpp src/plugins/plugin_ipc_server.cpp src/plugins/plugin_ipc_server.hpp)
+target_compile_features(ro_plugin_host PUBLIC cxx_std_20)
+if(MSVC)
+    target_compile_options(ro_plugin_host PRIVATE /utf-8)
 endif()
+if(WIN32)
+    target_link_libraries(ro_plugin_host PUBLIC ws2_32)
+endif()
+target_link_libraries(ro_client PRIVATE ro_plugin_host)
+if(WIN32)
+    # dwmapi: src/app/window_view.cpp; dxgi, psapi: src/app/process_usage.cpp
+    target_link_libraries(ro_client PRIVATE ws2_32 dwmapi dxgi psapi)
+endif()
+# plugins: manifests, child processes, permissions, the plugin window and the login consent box (262).
+set(RO_PLUGIN_SHELL src/plugins/plugin_manifest.cpp src/plugins/plugin_manifest.hpp src/plugins/private_file.cpp src/plugins/private_file.hpp
+    src/plugins/plugin_log.cpp src/plugins/plugin_log.hpp src/plugins/plugin_process.cpp src/plugins/plugin_process.hpp
+    src/plugins/plugin_instances.cpp src/plugins/plugin_instances.hpp src/plugins/plugin_settings.cpp src/plugins/plugin_settings.hpp
+    src/plugins/plugin_permissions.cpp src/plugins/plugin_permissions.hpp src/plugins/plugin_consent.cpp src/plugins/plugin_consent.hpp
+    src/plugins/plugin_overlay.cpp src/plugins/plugin_overlay.hpp src/plugins/plugin_policy.cpp src/plugins/plugin_policy.hpp)
+target_sources(ro_client PRIVATE ${RO_PLUGIN_SHELL} src/plugins/make_plugin_host.cpp src/plugins/make_plugin_host.hpp src/plugins/attach_host.hpp
+               src/login/plugin_consent_box.cpp src/login/plugin_consent_box.hpp
+               src/login/login_steps.cpp src/login/login_steps.hpp src/app/plugin_session.cpp src/app/plugin_session.hpp
+               src/render/gl_census.cpp src/render/gl_census.hpp src/app/process_usage.cpp src/app/process_usage.hpp src/app/client_resources.cpp
+               src/app/frame_log.cpp src/app/frame_log.hpp src/app/client_game_api.cpp src/app/client_game_api.hpp src/app/client_hands.cpp src/app/client_hands.hpp
+               src/app/player_input.cpp src/app/player_input.hpp src/game_api/action_runner.cpp src/game_api/action_runner.hpp
+               src/game_api/action_plans.cpp src/game_api/action_args.cpp src/game_api/action_args.hpp src/game_api/action_hands.hpp
+               src/game_api/item_rules.cpp src/game_api/item_rules.hpp
+               src/game_api/client_game_port.cpp src/game_api/client_game_port.hpp src/game_api/scene_serials.hpp
+               src/render/plugin_overlay_draw.cpp src/render/plugin_overlay_draw.hpp
+               src/plugins/plugin_keys.cpp src/plugins/plugin_keys.hpp src/windows/plugin_ui_window.cpp src/windows/plugin_ui_window.hpp)
 target_include_directories(ro_client SYSTEM PRIVATE ${stb_SOURCE_DIR} ${dr_libs_SOURCE_DIR})
 target_link_libraries(ro_client PRIVATE ro_core SDL3::SDL3 OpenGL::GL)
 target_link_libraries(ro_client PRIVATE ZLIB::ZLIB)
 # Remade 3D cities (../ro_city).
-target_sources(ro_client PRIVATE src/render/map_city.cpp src/render/map_city.hpp
+target_sources(ro_client PRIVATE src/render/map_city.cpp src/render/map_city.hpp src/render/background_reader.hpp
+               src/render/recent_cache.hpp src/render/image_key.hpp src/render/image_textures.hpp src/world/map_cache.hpp src/ui/chat_wrap.hpp
+               src/app/frame_pace.hpp src/app/window_view.cpp src/app/window_view.hpp
                src/weather/city_sky.cpp src/weather/city_sky.hpp)
 target_link_libraries(ro_client PRIVATE ro_city)
 if(MSVC)
@@ -366,6 +411,52 @@ if(BUILD_TESTING)
         target_compile_options(ro_renderer_swap_test PRIVATE /utf-8)
     endif()
     add_test(NAME ro_renderer_swap_test COMMAND ro_renderer_swap_test)
+    # Monsters' bodies and effect sprites kept for some maps (world/map_cache.hpp).
+    add_executable(ro_map_cache_test tests/map_cache_test.cpp)
+    target_compile_features(ro_map_cache_test PRIVATE cxx_std_20)
+    target_include_directories(ro_map_cache_test PRIVATE src)
+    if(MSVC)
+        target_compile_options(ro_map_cache_test PRIVATE /utf-8)
+    endif()
+    add_test(NAME ro_map_cache_test COMMAND ro_map_cache_test)
+
+    # The chat box's line breaks (ui/chat_wrap.hpp).
+    add_executable(ro_chat_wrap_test tests/chat_wrap_test.cpp src/render/text.cpp)
+    target_compile_features(ro_chat_wrap_test PRIVATE cxx_std_20)
+    target_include_directories(ro_chat_wrap_test PRIVATE src)
+    target_include_directories(ro_chat_wrap_test SYSTEM PRIVATE ${stb_SOURCE_DIR})
+    target_link_libraries(ro_chat_wrap_test PRIVATE ro_core)
+    if(MSVC)
+        target_compile_options(ro_chat_wrap_test PRIVATE /utf-8)
+    endif()
+    add_test(NAME ro_chat_wrap_test COMMAND ro_chat_wrap_test)
+
+    # Pictures and labels kept while they are used (render/recent_cache.hpp, render/image_key.hpp).
+    add_executable(ro_recent_cache_test tests/recent_cache_test.cpp)
+    target_compile_features(ro_recent_cache_test PRIVATE cxx_std_20)
+    target_include_directories(ro_recent_cache_test PRIVATE src)
+    if(MSVC)
+        target_compile_options(ro_recent_cache_test PRIVATE /utf-8)
+    endif()
+    add_test(NAME ro_recent_cache_test COMMAND ro_recent_cache_test)
+
+    # How often a window that is played, beside others or hidden goes on and is drawn (app/frame_pace.hpp).
+    add_executable(ro_frame_pace_test tests/frame_pace_test.cpp)
+    target_compile_features(ro_frame_pace_test PRIVATE cxx_std_20)
+    target_include_directories(ro_frame_pace_test PRIVATE src)
+    if(MSVC)
+        target_compile_options(ro_frame_pace_test PRIVATE /utf-8)
+    endif()
+    add_test(NAME ro_frame_pace_test COMMAND ro_frame_pace_test)
+
+    # A map left before its remade city is read (render/background_reader.hpp).
+    add_executable(ro_background_reader_test tests/background_reader_test.cpp)
+    target_compile_features(ro_background_reader_test PRIVATE cxx_std_20)
+    target_include_directories(ro_background_reader_test PRIVATE src)
+    if(MSVC)
+        target_compile_options(ro_background_reader_test PRIVATE /utf-8)
+    endif()
+    add_test(NAME ro_background_reader_test COMMAND ro_background_reader_test)
     # Item use effects by item id and a dead unit's labels (item_use_effects.hpp, unit_labels.hpp).
     add_executable(ro_item_use_effect_test tests/item_use_effect_test.cpp)
     target_compile_features(ro_item_use_effect_test PRIVATE cxx_std_20)
@@ -649,7 +740,7 @@ if(BUILD_TESTING)
 
     # gps: the GPS step machine and its Kafra and service NPC menu matching (351-gps.md).
     add_executable(ro_gps_test tests/gps_test.cpp src/windows/gps.cpp src/windows/gps_services.cpp src/windows/navigation.cpp
-                   src/windows/world_info_db.cpp)
+                   src/windows/world_info_db.cpp src/world/map_alias.cpp src/world/server_cells.cpp)
     target_include_directories(ro_gps_test PRIVATE src)
     target_link_libraries(ro_gps_test PRIVATE ro_core)
     if(MSVC)
@@ -709,6 +800,26 @@ if(BUILD_TESTING)
     endif()
     target_compile_features(ro_item_tooltip_test PRIVATE cxx_std_20)
     add_test(NAME ro_item_tooltip_test COMMAND ro_item_tooltip_test)
+    # The item under the mouse in the bag / storage / cart, the trade window and panels.
+    add_executable(ro_item_hover_test tests/item_hover_test.cpp src/windows/inventory_window.cpp src/windows/trade_window.cpp
+                   src/windows/item_tooltip.cpp src/ui/ui_panel.cpp src/ui/scroll_bar.cpp src/ui/ui_scale.cpp src/ui/ui.cpp
+                   src/render/text.cpp)
+    target_include_directories(ro_item_hover_test PRIVATE src)
+    target_include_directories(ro_item_hover_test SYSTEM PRIVATE ${stb_SOURCE_DIR})
+    target_link_libraries(ro_item_hover_test PRIVATE ro_core SDL3::SDL3)
+    if(MSVC)
+        target_compile_options(ro_item_hover_test PRIVATE /utf-8)
+    endif()
+    add_test(NAME ro_item_hover_test COMMAND ro_item_hover_test)
+    # The client's copy of the bag after identify, card and refine answers.
+    add_executable(ro_bag_edit_test tests/bag_edit_test.cpp src/ui/window_data.cpp)
+    target_include_directories(ro_bag_edit_test PRIVATE src)
+    target_link_libraries(ro_bag_edit_test PRIVATE ro_core)
+    if(MSVC)
+        target_compile_options(ro_bag_edit_test PRIVATE /utf-8)
+    endif()
+    target_compile_features(ro_bag_edit_test PRIVATE cxx_std_20)
+    add_test(NAME ro_bag_edit_test COMMAND ro_bag_edit_test)
     # shoptip56: the item under the mouse in the NPC shop, market / barter /
     # point shop and cash shop lists, for the item tooltip.
     add_executable(ro_shop_hover_test tests/shop_hover_test.cpp src/windows/shop_window.cpp
@@ -755,6 +866,17 @@ if(BUILD_TESTING)
     endif()
     target_compile_features(ro_control_test PRIVATE cxx_std_20)
     add_test(NAME ro_control_test COMMAND ro_control_test)
+
+    # --resource-log: walking the OpenGL names, bytes of a picture, this process's memory (gl_census.hpp, process_usage.hpp).
+    add_executable(ro_resource_usage_test tests/resource_usage_test.cpp src/app/process_usage.cpp)
+    if(WIN32)
+        target_link_libraries(ro_resource_usage_test PRIVATE dxgi psapi)
+    endif()
+    if(MSVC)
+        target_compile_options(ro_resource_usage_test PRIVATE /utf-8)
+    endif()
+    target_compile_features(ro_resource_usage_test PRIVATE cxx_std_20)
+    add_test(NAME ro_resource_usage_test COMMAND ro_resource_usage_test)
 
     # control: Audio::play_result stages without a device (docs/2-dev/21-client/215-mcp-checklist.md MCP-06).
     add_executable(ro_audio_result_test tests/audio_result_test.cpp src/audio/audio.cpp)
@@ -810,6 +932,48 @@ if(BUILD_TESTING)
     endif()
     target_compile_features(ro_session_test PRIVATE cxx_std_20)
     add_test(NAME ro_session_test COMMAND ro_session_test)
+    # agent: what a plugin's actions are refused for and how they are settled, over a game of plain values.
+    add_executable(ro_action_runner_test tests/action_runner_test.cpp src/game_api/action_runner.cpp src/game_api/action_plans.cpp
+                   src/game_api/action_args.cpp src/game_api/item_rules.cpp src/game_api/item_fingerprint.cpp
+                   src/control/control_json.cpp)
+    target_include_directories(ro_action_runner_test PRIVATE src)
+    target_link_libraries(ro_action_runner_test PRIVATE ro_core)
+    if(MSVC)
+        target_compile_options(ro_action_runner_test PRIVATE /utf-8)
+    endif()
+    target_compile_features(ro_action_runner_test PRIVATE cxx_std_20)
+    add_test(NAME ro_action_runner_test COMMAND ro_action_runner_test)
+    # agent: a plugin's steps on the login screens: arguments, stages, what is never tried twice.
+    add_executable(ro_login_steps_test tests/login_steps_test.cpp src/login/login_steps.cpp src/game_api/login_view.cpp
+                   src/control/control_json.cpp)
+    target_include_directories(ro_login_steps_test PRIVATE src)
+    target_link_libraries(ro_login_steps_test PRIVATE ro_core)
+    if(MSVC)
+        target_compile_options(ro_login_steps_test PRIVATE /utf-8)
+    endif()
+    target_compile_features(ro_login_steps_test PRIVATE cxx_std_20)
+    add_test(NAME ro_login_steps_test COMMAND ro_login_steps_test)
+    # agent: which of the player's own clicks and keys take the character over from a plugin.
+    add_executable(ro_player_input_test tests/player_input_test.cpp src/app/player_input.cpp)
+    target_include_directories(ro_player_input_test PRIVATE src)
+    target_link_libraries(ro_player_input_test PRIVATE ro_core)
+    if(MSVC)
+        target_compile_options(ro_player_input_test PRIVATE /utf-8)
+    endif()
+    target_compile_features(ro_player_input_test PRIVATE cxx_std_20)
+    add_test(NAME ro_player_input_test COMMAND ro_player_input_test)
+    # agent: logging in again after a lost connection, against a made-up login server on this machine.
+    add_executable(ro_reconnect_test tests/reconnect_test.cpp src/app/reconnect.cpp)
+    target_include_directories(ro_reconnect_test PRIVATE src)
+    target_link_libraries(ro_reconnect_test PRIVATE ro_core)
+    if(WIN32)
+        target_link_libraries(ro_reconnect_test PRIVATE ws2_32)
+    endif()
+    if(MSVC)
+        target_compile_options(ro_reconnect_test PRIVATE /utf-8)
+    endif()
+    target_compile_features(ro_reconnect_test PRIVATE cxx_std_20)
+    add_test(NAME ro_reconnect_test COMMAND ro_reconnect_test)
     # skill-sweep: the plan TSV, the resume file, the State setups and the combo steps.
     # batch 5: active guild skills from the guild window and the hotkey bar.
     add_executable(ro_guild_skill_test tests/guild_skill_test.cpp)
@@ -883,4 +1047,97 @@ if(BUILD_TESTING)
         target_compile_options(ro_supersample_test PRIVATE /utf-8)
     endif()
     add_test(NAME ro_supersample_test COMMAND ro_supersample_test)
+    # plugins: manifests with hostile paths, a real child process, private files, saved permissions, marks.
+    add_executable(ro_plugin_child tests/plugin_child.cpp)
+    if(WIN32)
+        target_link_libraries(ro_plugin_child PRIVATE ws2_32)
+    endif()
+    target_compile_features(ro_plugin_child PRIVATE cxx_std_20)
+    add_executable(ro_plugin_shell_test tests/plugin_shell_test.cpp ${RO_PLUGIN_SHELL} src/control/control_json.cpp)
+    target_compile_features(ro_plugin_shell_test PRIVATE cxx_std_20)
+    target_link_libraries(ro_plugin_shell_test PRIVATE ro_core)
+    if(MSVC)
+        target_compile_options(ro_plugin_shell_test PRIVATE /utf-8)
+        target_compile_options(ro_plugin_child PRIVATE /utf-8)
+    endif()
+    add_dependencies(ro_plugin_shell_test ro_plugin_child)
+    add_test(NAME ro_plugin_shell_test COMMAND ro_plugin_shell_test $<TARGET_FILE:ro_plugin_child>)
+    # plugins: the plugin window, the consent box, the keys and make_plugin_host() around a fake core.
+    add_executable(ro_plugin_ui_test tests/plugin_ui_test.cpp ${RO_PLUGIN_SHELL} src/plugins/make_plugin_host.cpp src/plugins/plugin_keys.cpp
+                   src/windows/plugin_ui_window.cpp src/login/plugin_consent_box.cpp src/login/login_ui.cpp src/world/weapon_look.cpp src/skills/skill_hit_effects.cpp
+                   src/world/doll_look.cpp src/control/control_json.cpp src/app/client_options.cpp src/app/hd_pack.cpp src/app/preferences.cpp
+                   src/app/key_bindings.cpp src/ui/ui_panel.cpp src/ui/ui.cpp src/ui/ui_scale.cpp src/ui/minimap_column.cpp src/render/text.cpp
+                   src/windows/command_table.cpp)
+    target_include_directories(ro_plugin_ui_test SYSTEM PRIVATE ${stb_SOURCE_DIR})
+    target_link_libraries(ro_plugin_ui_test PRIVATE ro_core SDL3::SDL3)
+    target_compile_features(ro_plugin_ui_test PRIVATE cxx_std_20)
+    if(MSVC)
+        target_compile_options(ro_plugin_ui_test PRIVATE /utf-8)
+    endif()
+    add_test(NAME ro_plugin_ui_test COMMAND ro_plugin_ui_test)
+    # plugins: make_plugin_host() with the real host, launcher, files and a child process.
+    add_executable(ro_plugin_whole_test tests/plugin_whole_test.cpp ${RO_PLUGIN_SHELL} src/plugins/make_plugin_host.cpp
+                   src/control/control_json.cpp src/app/client_options.cpp src/app/hd_pack.cpp src/app/preferences.cpp src/app/key_bindings.cpp
+                   src/ui/ui_scale.cpp src/windows/command_table.cpp)
+    target_link_libraries(ro_plugin_whole_test PRIVATE ro_core ro_plugin_host SDL3::SDL3)
+    if(MSVC)
+        target_compile_options(ro_plugin_whole_test PRIVATE /utf-8)
+    endif()
+    add_dependencies(ro_plugin_whole_test ro_plugin_child)
+    add_test(NAME ro_plugin_whole_test COMMAND ro_plugin_whole_test $<TARGET_FILE:ro_plugin_child>)
+    # agent (docs/2-dev/26-agent): what a plugin host reads: items, events, names and queries.
+    set(agent_json src/control/control_json.cpp)
+    add_executable(ro_game_api_items_test tests/game_api_items_test.cpp src/game_api/item_fingerprint.cpp src/game_api/item_records.cpp
+                   src/game_api/game_facts.cpp src/game_api/agent_catalog.cpp src/game_api/login_view.cpp ${agent_json})
+    add_executable(ro_game_api_events_test tests/game_api_events_test.cpp src/game_api/attack_evidence.cpp
+                   src/game_api/change_tracker.cpp src/game_api/feed_writer.cpp ${agent_json})
+    add_executable(ro_game_api_query_test tests/game_api_query_test.cpp src/game_api/grid_query.cpp src/game_api/query_params.cpp
+                   src/game_api/agent_catalog.cpp ${agent_json})
+    foreach(name ro_game_api_items_test ro_game_api_events_test ro_game_api_query_test)
+        target_link_libraries(${name} PRIVATE ro_core)
+        target_compile_features(${name} PRIVATE cxx_std_20)
+        if(MSVC)
+            target_compile_options(${name} PRIVATE /utf-8)
+        endif()
+    endforeach()
+    add_test(NAME ro_game_api_items_test COMMAND ro_game_api_items_test)
+    add_test(NAME ro_game_api_events_test COMMAND ro_game_api_events_test)
+    add_test(NAME ro_game_api_query_test COMMAND ro_game_api_query_test ${CMAKE_BINARY_DIR}/agent_catalog.tsv)
+    # The same from real packets: ro_client's own objects without its main().
+    add_executable(ro_snapshot_reader_test tests/snapshot_reader_test.cpp
+                   "$<FILTER:$<TARGET_OBJECTS:ro_client>,EXCLUDE,[/\\\\]main\\.(cpp\\.)?(obj|o)$>")
+    target_link_libraries(ro_snapshot_reader_test PRIVATE ro_core SDL3::SDL3 OpenGL::GL ZLIB::ZLIB ro_city ro_plugin_host)
+    target_compile_features(ro_snapshot_reader_test PRIVATE cxx_std_20)
+    if(WIN32)
+        target_link_libraries(ro_snapshot_reader_test PRIVATE ws2_32 dwmapi dxgi psapi)
+    endif()
+    if(MSVC)
+        target_compile_options(ro_snapshot_reader_test PRIVATE /utf-8)
+    endif()
+    add_test(NAME ro_snapshot_reader_test COMMAND ro_snapshot_reader_test)
+    # agent: ClientApp behind the plugin host: the packets of its actions, and whose input ends them.
+    add_executable(ro_client_game_api_test tests/client_game_api_test.cpp
+                   "$<FILTER:$<TARGET_OBJECTS:ro_client>,EXCLUDE,[/\\\\]main\\.(cpp\\.)?(obj|o)$>")
+    target_link_libraries(ro_client_game_api_test PRIVATE ro_core SDL3::SDL3 OpenGL::GL ZLIB::ZLIB ro_city ro_plugin_host)
+    target_compile_features(ro_client_game_api_test PRIVATE cxx_std_20)
+    if(WIN32)
+        target_link_libraries(ro_client_game_api_test PRIVATE ws2_32 dwmapi dxgi psapi)
+    endif()
+    if(MSVC)
+        target_compile_options(ro_client_game_api_test PRIVATE /utf-8)
+    endif()
+    add_test(NAME ro_client_game_api_test COMMAND ro_client_game_api_test)
+    # plugin host: protocol, epochs, tickets, lease, limits; ro_plugin_test_host is the same host over a small
+    # made-up game for the Python side's tests (not installed).
+    foreach(plugin_target ro_plugin_logic_test ro_plugin_host_test ro_plugin_ipc_test ro_plugin_test_host)
+        string(REGEX REPLACE "^ro_" "" plugin_source ${plugin_target})
+        add_executable(${plugin_target} tests/${plugin_source}.cpp tests/plugin_fakes.hpp src/control/control_json.cpp)
+        target_link_libraries(${plugin_target} PRIVATE ro_plugin_host)
+        if(MSVC)
+            target_compile_options(${plugin_target} PRIVATE /utf-8)
+        endif()
+        if(NOT plugin_target STREQUAL ro_plugin_test_host)
+            add_test(NAME ${plugin_target} COMMAND ${plugin_target})
+        endif()
+    endforeach()
 endif()

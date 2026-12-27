@@ -1,0 +1,104 @@
+# yaml-language-server: $schema=../../schemas/job.schema.json
+# ============================================================================
+# 劍士 → 十字軍 → 聖殿十字軍 → 皇家禁衛隊 → 帝國聖衛軍：聖十字
+#
+# 用聖屬性魔法打，拿單手劍加盾牌。打暗屬性和不死屬性的怪最好。
+# 聖十字審判每次扣自己兩成 HP，所以 HP 要過七成、至少兩隻怪才放。
+# 還沒學會的技能會自動略過。不想用的招，在那幾行前面加 #。
+# ============================================================================
+
+combat:
+  preferred_distance: 1         # 近的怪會自己走過來，四轉 9 格內就放
+  max_distance: 9
+  kite_when_closer_than: 0
+  basic_attack_fallback: true
+
+buffs:
+  - skill: 治癒術             # 十字軍也能學。先補血再喝水
+    use_learned_max: true
+    sp_above: 20%
+    hp_below: 70%
+
+  - skill: 霸體               # 被圍時才開，避免一直被打斷
+    use_learned_max: true
+    sp_above: 20%
+    min_aggressives: 2
+    when_status_missing: [霸體]
+
+  - skill: 自動防禦           # 要拿盾
+    use_learned_max: true
+    sp_above: 20%
+    when_status_missing: [自動防禦]
+
+  - skill: 威信               # 三轉，提高防禦。唱 3 秒，沒有怪時才開
+    use_learned_max: true
+    sp_above: 35%
+    only_when_safe: true
+    when_status_missing: [威信]
+
+  - skill: 抗性聖盾           # 四轉，讓聖十字雨變強。沒有怪貼身時才開
+    use_learned_max: true
+    sp_above: 30%
+    only_when_safe: true
+    when_status_missing: [抗性聖盾]
+
+attack_skills:
+  # 四轉
+  - skill: 交錯審判           # 要 10 點 AP，SP 花得多
+    use_learned_max: true
+    sp_above: 45%
+    ap_above: 9
+
+  - skill: 聖十字雨           # 地面範圍
+    use_learned_max: true
+    sp_above: 25%
+    target_elements: [無, 水, 地, 火, 風, 毒, 暗, 念, 不死]
+
+  - skill: 霸權震域           # 等聖十字雨冷卻時用
+    use_learned_max: true
+    sp_above: 35%
+
+  # 三轉：以自己為中心，打 5 格
+  - skill: 大地毀滅           # 三轉，要拿盾牌，以自己為中心
+    use_learned_max: true
+    sp_above: 30%
+    min_safe_hits: 2
+  - skill: 創世之光           # 要唱 6 秒左右，被打會斷就先開霸體
+    use_learned_max: true
+    sp_above: 30%
+    min_safe_hits: 2
+    target_elements: [無, 水, 地, 火, 風, 毒, 暗, 念, 不死]
+
+  - skill: 創世之光           # 單隻只打暗和不死
+    use_learned_max: true
+    sp_above: 45%
+    target_elements: [暗, 不死]
+
+  - skill: 放逐攻擊           # 三轉，要拿長矛，不用詠唱，打單隻
+    use_learned_max: true
+    sp_above: 15%
+
+  # 二轉
+  - skill: 聖十字審判         # 會扣自己的 HP
+    use_learned_max: true
+    sp_above: 45%
+    hp_above: 70%
+    min_aggressives: 2
+    dist_range: [0, 2]
+    target_elements: [無, 暗, 不死, 念, 毒]
+
+  - skill: 聖十字攻擊         # 聖屬性，不打聖屬性的怪
+    use_learned_max: true
+    sp_above: 25%
+    target_elements: [無, 水, 地, 火, 風, 毒, 暗, 念, 不死]
+
+  - skill: 怒爆
+    use_learned_max: true
+    sp_above: 35%
+    min_safe_hits: 3
+    min_hp_after: 50%
+
+  - skill: 狂擊
+    use_learned_max: true
+    sp_above: 25%
+    min_sp_after: 15%

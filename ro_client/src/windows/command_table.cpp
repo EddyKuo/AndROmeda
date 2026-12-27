@@ -22,6 +22,7 @@ const std::vector<Category>& categories() {
           {"emotion", "表情"},
           {"option", "設定"},
           {"graphics", "畫面設定"},
+          {"plugin", "外掛"},
           {"help", "指令說明"}}},
         {"同伴",
          {{"pet", "寵物"}, {"homun", "生命體"}, {"merc", "傭兵"}, {"homai", "生命體 AI 開關"}, {"mercai", "傭兵 AI 開關"}}},

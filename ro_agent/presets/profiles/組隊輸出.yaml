@@ -1,0 +1,81 @@
+# yaml-language-server: $schema=../../schemas/plan.schema.json
+# ============================================================================
+# 組隊輸出：跟著隊長走，打隊長正在打的怪
+#
+# 適合法師、弓箭手這些傷害高但是撐不住的職業，近戰也可以用。隊長可以是真人，也可以是另一個 ro-agent。
+#
+# 開始前：和隊長組好隊，請隊長把隊伍設成「經驗值平均分配」。整隊等級差不能超過 15 級。
+# 在普隆德拉存檔，倒下或回城後才會很快會合。
+# 沒有打到怪也分得到經驗，但是每隻怪多一個人動手，整隊的經驗就多 25%。
+# 要改的只有標著「←」的那幾行。花錢的上限在「設定.yaml」最上面的 spending。
+# ============================================================================
+
+# ---------- 角色和職業 ----------
+mode: active                    # active＝正式操作，observe＝只看建議
+
+character:
+  name: ""                      # ← 你的角色名稱
+  create_if_missing: false      # true＝帳號裡沒有這個角色就幫你建立
+
+# 打法照職業和流派自動選。要自己指定就改成 includes: [jobs/檔名.yaml]，檔案在 presets/jobs/
+route: 自動
+
+# 自動點素質和技能，點了不能復原。要用就拿掉前面的 #
+# build: 自動
+
+# ---------- 跟誰 ----------
+party_follow:
+  enabled: true
+  leader_name: ""               # ← 隊長的角色名稱，要和遊戲裡一模一樣
+  distance_range: [2, 7]        # 和隊長保持幾格。超過 7 格就先跑回去，不追太遠的怪
+  lost_leader_wait_sec: 60      # 隊長不見時等幾秒，再不見就暫停，隊長回來會自動繼續
+  assist_leader: true           # 先打隊長正在打的怪
+  protect_members: []           # 優先保護的隊友，建議寫補師的角色名稱，例：[小華]
+
+lock_map:                       # 不用寫地圖，隊長在哪就跟到哪
+  attack_mode: active           # 隊長身邊的怪都打。常常引到太多怪時改成 retaliate，只打來打你的
+  max_chase_cells: 10           # 追一隻怪最多走幾格
+  max_hostiles: 4               # 超過幾隻一起打你就先後退
+
+# ---------- 練到什麼時候 ----------
+goal:                           # 任何一項達到就停，0＝不限制
+  max_minutes: 0
+  max_deaths: 0
+
+# ---------- 保命 ----------
+teleport_auto:
+  enabled: false                # 飛走就離開補師了，留在隊長旁邊比較安全
+
+recovery_items:                 # 由上往下，第一個符合又有貨的就用
+  - { item: 白色藥水, hp_below: 35% }
+  - { item: 黃色藥水, hp_below: 50% }
+  - { item: 紅色藥水, hp_below: 50% }
+  - { item: 藍色藥水, sp_below: 20%, cooldown_sec: 1 }
+  - { item: 綠色藥水, when_status_active: [中毒, 沉默, 黑暗], cooldown_sec: 1 }
+
+safety:
+  on_death: wait                # 躺著等隊友復活，等 2 分鐘沒人來就暫停。隊裡沒有補師請改成 respawn
+
+# ---------- 撿東西 ----------
+loot:
+  max_distance: 7               # 幾格內的東西才撿，太遠會跟丟隊長
+
+# ---------- 回城、買賣 ----------
+home: prontera                  # 補給的城。刪掉這一行就不自己回城
+server_features:
+  tw_warper: true               # 普隆德拉南門有免費傳送師，沒有的伺服器改成 false
+
+town_service:
+  return_weight_pct: 69         # 負重到百分之幾就回城。到 70 以上 HP、SP 不會自然恢復
+  resume_weight_pct: 60         # 補貨最多補到這麼重
+
+items:                          # min 少於幾個就回城，buy_to 買到幾個，keep 出城時帶幾個（先從倉庫拿）
+  each:
+    紅色藥水: { min: 0, buy_to: 30 }         # Base 60 以後可以改成 0
+    黃色藥水: { min: 0, buy_to: 30 }
+    白色藥水: { keep: 20 }                   # 一個 1200 Zeny，只從倉庫拿。想買就加 buy_to: 20
+    藍色藥水: { keep: 30 }                   # 普隆德拉沒有賣，先放在倉庫
+    綠色藥水: { keep: 5, buy_to: 5 }
+    箭矢: { min: 0, buy_to: 0 }              # 弓箭手系改成 { min: 200, buy_to: 1000 }
+    "蒼蠅翅膀 #601": { min: 0, buy_to: 0 }   # 跟隊長時不飛
+    "蝴蝶翅膀 #602": { min: 0, buy_to: 2 }

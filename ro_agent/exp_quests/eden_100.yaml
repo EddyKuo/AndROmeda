@@ -1,0 +1,139 @@
+# 伊甸園 Gelkah 的每日任務（Base 100–110）。數字讀自 npc/re/quests/eden/eden_100_111.txt。Job 給的是 6 級以上的數字。
+# 第一次要先交 50 個破碎的鎧甲碎片（Brigan），再去旁邊找 Rohtert 說話，之後才有清單。只列比單純練功多四成以上的。
+family: eden
+name: 伊甸園
+script: [npc/re/quests/eden/eden_100_111.txt, npc/re/quests/eden/eden_common.txt]
+join: eden.yaml
+way_min: 4
+count: 30
+npc: [moc_para01, 37, 95]
+town: prontera
+answers:
+- {zh: "我喜歡接委託！", en: "I like requests!"}
+- {zh: "我才不優柔寡斷！", en: "I am not indecisive!"}
+- {zh: "好，我來幫忙。", en: "Ok, I'll help."}
+- {zh: "討伐任務", en: "Hunting Quests"}
+- {zh: "接受委託。", en: "Accept the request."}
+before:
+- when: {quest: 13002, has: {7054: 50}}
+  do: talk
+  npc: {map: moc_para01, x: 37, y: 95}
+  nearest_town: prontera
+- when: {quest: 13002}
+  do: gather
+  items:
+  - {item: 7054, count: 50, from: [{monster: 1278, map: beach_dun2}]}
+# 他說清單還在寫，要先和 Rohtert 打招呼。
+- when: {heard: {zh: 我正在擬委託清單, en: I am making a request list}}
+  do: talk
+  npc: {map: moc_para01, x: 41, y: 95}
+  nearest_town: prontera
+each:
+- map: alde_dun01
+  level: 100
+  until: 110
+  quest: 13005
+  again: 13006
+  exp: [550000, 148000]
+  count: 22
+  answers:
+  - {zh: "克雷斯特漢姆古城相關委託", en: "Glastheim related request"}
+  - {zh: "討伐捲甲蟲", en: "Arclouse Hunting"}
+- map: gl_sew04
+  level: 100
+  until: 110
+  quest: 13007
+  again: 13008
+  exp: [550000, 186500]
+  answers:
+  - {zh: "克雷斯特漢姆古城相關委託", en: "Glastheim related request"}
+  - {zh: "討伐虎蜥人", en: "Anolian Hunting"}
+- map: gl_sew03
+  level: 100
+  until: 110
+  quest: 13009
+  again: 13010
+  exp: [550000, 186500]
+  answers:
+  - {zh: "克雷斯特漢姆古城相關委託", en: "Glastheim related request"}
+  - {zh: "討伐史汀", en: "Sting Hunting"}
+- map: gl_dun02
+  level: 100
+  until: 110
+  quest: 13011
+  again: 13012
+  exp: [550000, 252000]
+  answers:
+  - {zh: "克雷斯特漢姆古城相關委託", en: "Glastheim related request"}
+  - {zh: "討伐狂暴米諾斯", en: "Majoruros Hunting"}
+- map: spl_fild02
+  level: 100
+  until: 110
+  quest: 13013
+  again: 13014
+  exp: [550000, 148000]
+  answers:
+  - {zh: "灰燼真空相關委託", en: "Ash Vacuum related request"}
+- map: ra_fild01
+  level: 100
+  until: 110
+  quest: 13017
+  again: 13018
+  exp: [550000, 148000]
+  answers:
+  - {zh: "冰穴相關委託", en: "Ice Dungeon related request"}
+  - {zh: "討伐沙漠之狼", en: "Desert Wolf Hunting"}
+- map: ice_dun02
+  level: 100
+  until: 110
+  quest: 13019
+  again: 13020
+  exp: [550000, 148000]
+  answers:
+  - {zh: "冰穴相關委託", en: "Ice Dungeon related request"}
+  - {zh: "討伐雪獸", en: "Snowier Hunting"}
+- map: ice_dun03
+  level: 100
+  until: 110
+  quest: 13021
+  again: 13022
+  exp: [550000, 186500]
+  answers:
+  - {zh: "冰穴相關委託", en: "Ice Dungeon related request"}
+  - {zh: "冰巨人……", en: "Ice Titans..."}
+- map: mag_dun02
+  level: 100
+  until: 110
+  quest: 13023
+  again: 13024
+  exp: [550000, 148000]
+  answers:
+  - {zh: "諾可羅德相關委託", en: "Magma Dungeon related request"}
+  - {zh: "討伐七彩夢魘", en: "Nightmare Terror Hunting"}
+- map: mag_dun02
+  level: 100
+  until: 110
+  quest: 13025
+  again: 13026
+  exp: [550000, 148000]
+  answers:
+  - {zh: "諾可羅德相關委託", en: "Magma Dungeon related request"}
+  - {zh: "討伐七彩飛龍", en: "Deleter Hunting"}
+- map: nif_fild02
+  level: 100
+  until: 110
+  quest: 13040
+  again: 13041
+  exp: [550000, 186500]
+  answers:
+  - {zh: "其他委託", en: "Other requests"}
+  - {zh: "討伐銀月魔女－尼芙菲姆", en: "Loli Ruri Hunting - Niflheim"}
+- map: beach_dun
+  level: 100
+  until: 110
+  quest: 13042
+  again: 13043
+  exp: [550000, 148000]
+  answers:
+  - {zh: "其他委託", en: "Other requests"}
+  - {zh: "討伐米杜沙－克魔島", en: "Medusa Hunting - Comodo"}

@@ -60,7 +60,7 @@
 
 ### 四轉：終極初學者
 
-伺服器沒有這個轉職的 NPC。等級到了之後由 GM 執行 `@job 4307`。
+去普隆德拉南門內的 `prontera` 160,38 找四轉轉職官，跟他說話就能轉職，條件見 [102 §12](../102-ro-server-quickstart.md#12-四轉轉職官)。連到 rAthena 時沒有這位 NPC，由 GM 執行 `@job 4307`。
 
 ![轉職成終極初學者](../../images/jobs/hyper-novice/027.webp)
 
@@ -219,7 +219,7 @@
 
 ### 四轉：流浪忍者
 
-伺服器沒有這個轉職的 NPC。等級到了之後由 GM 執行 `@job 4304`。
+去普隆德拉南門內的 `prontera` 160,38 找四轉轉職官，跟他說話就能轉職，條件見 [102 §12](../102-ro-server-quickstart.md#12-四轉轉職官)。連到 rAthena 時沒有這位 NPC，由 GM 執行 `@job 4304`。
 
 ![轉職成流浪忍者](../../images/jobs/shinkiro/051.webp)
 
@@ -353,7 +353,7 @@
 
 ### 四轉：疾風忍者
 
-伺服器沒有這個轉職的 NPC。等級到了之後由 GM 執行 `@job 4305`。
+去普隆德拉南門內的 `prontera` 160,38 找四轉轉職官，跟他說話就能轉職，條件見 [102 §12](../102-ro-server-quickstart.md#12-四轉轉職官)。連到 rAthena 時沒有這位 NPC，由 GM 執行 `@job 4305`。
 
 ![轉職成疾風忍者](../../images/jobs/shiranui/051.webp)
 
@@ -448,7 +448,7 @@
 
 ### 四轉：夜行使
 
-伺服器沒有這個轉職的 NPC。等級到了之後由 GM 執行 `@job 4306`。
+去普隆德拉南門內的 `prontera` 160,38 找四轉轉職官，跟他說話就能轉職，條件見 [102 §12](../102-ro-server-quickstart.md#12-四轉轉職官)。連到 rAthena 時沒有這位 NPC，由 GM 執行 `@job 4306`。
 
 ![轉職成夜行使](../../images/jobs/night-watch/033.webp)
 

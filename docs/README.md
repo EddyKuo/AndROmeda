@@ -1,6 +1,6 @@
 # 文件總索引
 
-文件分成六類。先找分類，再看編號。
+先找分類，再看編號。
 
 | 分類 | 適合誰看 |
 | --- | --- |
@@ -27,14 +27,15 @@
 | 改 server | [221](2-dev/22-server/221-server-development.md) |
 | 新增劇情 | [231](2-dev/23-story/231-adding-story-quests.md) |
 | 劇情參考的網站 | [236](2-dev/23-story/236-quest-sources.md) |
+| 查 Agent 測試與版本進度 | [28 外掛與 Agent 的測試](2-dev/28-agent-testing/README.md) |
 | 看還有什麼沒做 | [421](4-status/42-coverage/421-client-coverage.md) |
 
 ## 編號規則
 
-- 第一碼是分類，第二碼是小分類，第三碼是文件。例如 `231` 在 `2-dev/23-story/`。`201` 這種第二碼是 0 的，直接放在分類底下。
+- 第一碼是分類，第二碼是小分類，第三碼是文件。例如 `231` 在 `2-dev/23-story/`。`201` 這種第二碼是 0 且沒有專屬小分類的，直接放在分類底下。
 - 編號不重複，檔名和標題都用同一個編號。文件換分類時要換編號，舊編號留著不用。
 - 新文件用該小分類的下一個號碼，並加進那個分類的 README。一個小分類滿 9 份時，開新的小分類。
-- 現行的文件放 1～5，做完或過期的移到 9。
+- 做完或過期的文件移到 9，其餘分類放現行的文件。
 - `55-upstream/` 和 `94-client-features/` 裡面的檔案不編號，只編資料夾。
 - 改完執行 `python tools/docs/build_index.py`，會更新下面的清單，並檢查編號、檔案連結和標題錨點。`python tools/docs/check_urls.py` 檢查外部網址還能不能開。
 
@@ -55,6 +56,7 @@
 | 107 | [用 MCP 操作 client 與 server](1-guide/107-mcp.md) |
 | 108 | [命令列參考](1-guide/108-command-line-reference.md) |
 | 109 | [伺服器與測試工具命令列參考](1-guide/109-server-command-line-reference.md) |
+| 110 | [發佈資料夾 `dist/`](1-guide/110-dist-layout.md) |
 
 **11 job-change**
 
@@ -69,6 +71,46 @@
 | 117 | [盜賊系的轉職流程](1-guide/11-job-change/117-thief.md) |
 | 118 | [跆拳系的轉職流程](1-guide/11-job-change/118-taekwon.md) |
 | 119 | [其他擴充職業的轉職流程](1-guide/11-job-change/119-expanded.md) |
+
+**12 agent-leveling**
+
+| 編號 | 文件 |
+| --- | --- |
+| 121 | [從初心者到二轉前：整體流程與這次做的事](1-guide/12-agent-leveling/121-overview.md) |
+| 122 | [初學者與一轉：從 Base 1 到 Job 50](1-guide/12-agent-leveling/122-novice-and-job-change.md) |
+| 123 | [劍士與商人：從一轉練到 Job 50](1-guide/12-agent-leveling/123-swordman-merchant.md) |
+| 124 | [魔法師與服事：從一轉練到 Job 50](1-guide/12-agent-leveling/124-mage-acolyte.md) |
+| 125 | [弓箭手和盜賊：從轉職練到 Job 50](1-guide/12-agent-leveling/125-archer-thief.md) |
+| 126 | [擴充職業：跆拳、忍者、槍手、超級初學者、召喚師](1-guide/12-agent-leveling/126-expanded-jobs.md) |
+| 127 | [撿、賣、存、鑑定、買](1-guide/12-agent-leveling/127-loot-sell-store-buy.md) |
+| 128 | [該換的裝備：初心者到 Job 50](1-guide/12-agent-leveling/128-equipment.md) |
+| 129 | [怎麼寫 ro-agent 腳本：從一行到 Job 50](1-guide/12-agent-leveling/129-writing-scripts.md) |
+
+**13 training-maps**
+
+| 編號 | 文件 |
+| --- | --- |
+| 131 | [劍士系單人練功地圖：10 級到 275 級](1-guide/13-training-maps/131-swordman.md) |
+| 132 | [商人系單人練功地圖：10 級到 275 級](1-guide/13-training-maps/132-merchant.md) |
+| 133 | [盜賊系單人練功地圖：10 級到 275 級](1-guide/13-training-maps/133-thief.md) |
+| 134 | [魔法師系單人練功地圖，10 到 275 級](1-guide/13-training-maps/134-mage-line.md) |
+| 135 | [服事系單人練功地圖，10 到 275 級](1-guide/13-training-maps/135-acolyte-line.md) |
+| 136 | [弓箭手系單人練功地圖，10 到 275 級](1-guide/13-training-maps/136-archer-line.md) |
+| 137 | [擴充職業單人練功地圖，1 到 275 級](1-guide/13-training-maps/137-expanded-jobs.md) |
+| 138 | [組隊練功地圖](1-guide/13-training-maps/138-party-training-maps.md) |
+| 139 | [組隊練功的證據、副本與來源](1-guide/13-training-maps/139-party-evidence-and-instances.md) |
+
+**14 exp-quests**
+
+| 編號 | 文件 |
+| --- | --- |
+| 141 | [初學者練功，以及可以重複拿經驗的任務](1-guide/14-exp-quests/141-novice-and-exp-quests.md) |
+
+**15 agent-routes**
+
+| 編號 | 文件 |
+| --- | --- |
+| 151 | [單人路線，Base 60 到 275](1-guide/15-agent-routes/151-solo-routes.md) |
 
 ### 2 開發
 
@@ -85,6 +127,7 @@
 | 212 | [程式碼目錄結構](2-dev/21-client/212-source-layout.md) |
 | 213 | [封包表與產生的編解碼](2-dev/21-client/213-packet-table.md) |
 | 214 | [客戶端控制介面與 MCP（首版）](2-dev/21-client/214-mcp-control.md) |
+| 216 | [Client 的負載與記憶體](2-dev/21-client/216-load-and-memory.md) |
 
 **22 server**
 
@@ -130,6 +173,31 @@
 | 257 | [資料產生器與輔助腳本設計](2-dev/25-programs/257-data-generators-design.md) |
 | 258 | [ro_server 設計](2-dev/25-programs/258-ro-server-design.md) |
 | 259 | [伺服器測試工具設計：ro_proxy、ro_diff、ro_bot 與閘門](2-dev/25-programs/259-server-test-tools-design.md) |
+
+**26 agent**
+
+| 編號 | 文件 |
+| --- | --- |
+| 261 | [Client Game API 設計與實作契約](2-dev/26-agent/261-client-game-api.md) |
+| 262 | [Client 外掛平台與生命週期設計](2-dev/26-agent/262-client-plugin-platform.md) |
+| 263 | [RO Client 自動遊玩外掛設計與實作規格](2-dev/26-agent/263-client-agent.md) |
+| 264 | [職業成長打法與可設定戰鬥策略](2-dev/26-agent/264-agent-job-profiles.md) |
+| 265 | [Agent 可修改 YAML 設定檔規格與 OpenKore 對照範本](2-dev/26-agent/265-agent-control-files.md) |
+| 266 | [Client 外掛 IPC 協定與驗收案例](2-dev/26-agent/266-plugin-ipc-protocol.md) |
+| 267 | [RO Agent 第一版 Python 實作與 Console 設計](2-dev/26-agent/267-python-agent-implementation.md) |
+| 268 | [RO Agent 第二階段：多 Client 與隊伍指揮](2-dev/26-agent/268-multi-agent-director.md) |
+| 269 | [RO Agent 第二階段：隊伍 AI、隊形與協作](2-dev/26-agent/269-party-ai-formation.md) |
+
+**28 agent-testing**
+
+| 編號 | 文件 |
+| --- | --- |
+| 281 | [RO Agent 踩雷與測試紀錄](2-dev/28-agent-testing/281-agent-lessons.md) |
+| 282 | [RO Agent 踩雷：走路、戰鬥與技能](2-dev/28-agent-testing/282-agent-lessons-combat.md) |
+| 283 | [RO Agent 踩雷：權限、回城、介面與協定](2-dev/28-agent-testing/283-agent-lessons-town-and-host.md) |
+| 284 | [RO Agent 實測結果](2-dev/28-agent-testing/284-agent-live-results.md) |
+| 285 | [RO Agent 1.0.0 完成總結](2-dev/28-agent-testing/285-agent-1-0-summary.md) |
+| 286 | [RO Agent 1.0.0 改動清單：client、server、agent](2-dev/28-agent-testing/286-agent-1-0-changes.md) |
 
 ### 3 功能說明
 
@@ -189,6 +257,12 @@
 | 353 | [技能瞄準與點擊的自動鎖定（/snap、/itemsnap）](3-features/35-movement/353-target-snap.md) |
 | 354 | [快捷鍵補齊（hotkeys）](3-features/35-movement/354-hotkeys.md) |
 
+**36 items**
+
+| 編號 | 文件 |
+| --- | --- |
+| 361 | [物品說明框與物品資訊（2026-12-25）](3-features/36-items/361-item-hover.md) |
+
 ### 4 現況與測試
 
 **42 coverage**
@@ -208,6 +282,8 @@
 | --- | --- |
 | 501 | [研究過的 Repo 與版本紀錄](5-research/501-repos.md) |
 | 502 | [社群資源與參考網址](5-research/502-references.md) |
+| 503 | [從雙人遠征到可錄製的多人冒險](5-research/503-playable-expeditions.md) |
+| 504 | [各職業的配點與技能](5-research/504-builds-by-job.md) |
 
 **51 foundations**
 
@@ -245,6 +321,9 @@
 | 533 | [資料、設定與腳本](5-research/53-server/533-data-config-scripting.md) |
 | 534 | [缺口、不一致之處與可能的研究方向](5-research/53-server/534-gaps-and-research-directions.md) |
 | 535 | [M1B 封包表：login → char → map（rathena `1c33058`，`PACKETVER 20260219` Main）](5-research/53-server/535-m1b-packets-20260219.md) |
+| 536 | [四轉怎麼轉：各國官方條件、直接轉職和 ro_server 的做法](5-research/53-server/536-fourth-job-change.md) |
+| 537 | [幻影圖和 150 級以上練功圖的入口、怪和等級懲罰](5-research/53-server/537-illusion-maps-and-gates.md) |
+| 538 | [咒術士任務的伺服器規則](5-research/53-server/538-warlock-trial-rathena.md) |
 
 **55 upstream**
 

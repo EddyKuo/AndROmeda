@@ -6,6 +6,8 @@
 | --- | --- | --- |
 | 501 | [參考專案的版本](501-repos.md) | 九個 repo 的固定 commit 與更新方式 |
 | 502 | [社群資源](502-references.md) | 論壇、工具、資料網站 |
+| 503 | [從雙人遠征到可錄製的多人冒險](503-playable-expeditions.md) | Server、Client、Agent 八個發展方向與首關驗收 |
+| 504 | [各職業的配點與技能](504-builds-by-job.md) | 94 個職業從初學者到四轉的素質、特性、技能與出處 |
 
 任務攻略的網站和版本年表在 [236](../2-dev/23-story/236-quest-sources.md)、[237](../2-dev/23-story/237-quest-history.md)。
 

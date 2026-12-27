@@ -1,0 +1,374 @@
+# 魅影追蹤者（三轉）。格式見 README.md。
+# 線索是四間「影子工房」輪流給的：普隆德拉 → 龜島 3 樓 → 普隆德拉 → 拉赫 → 冰洞 2 樓 → 拉赫 → 朱諾 → 尼芙菲姆 → 朱諾
+# → 里希塔樂鎮 → 達納托斯之塔 1 樓 → 里希塔樂鎮。
+# s_atelier 一張圖裡有四間互不相通的店，各走各的門；builder 會算出哪幾個房間通到那位 NPC（rooms_near）。
+job: Shadow_Chaser
+name: 魅影追蹤者
+from: [Rogue, Stalker]
+also: [Shadow_Chaser_T]
+quest_ids: [7160, 7161, 7162, 7163, 7164, 7165, 7166, 7167, 7168, 7169, 7170, 7171, 7172, 7173, 7174, 7175, 7176, 7177, 7178, 7179]
+script: npc/re/jobs/3-2/shadow_chaser.txt
+ready: true
+player: 要單獨打倒三隻 105 級的影子（HP 19 萬到 24 萬，每下約 1,100）。藥水、藍色糖漿和蒼蠅翅膀會自己買，每隻約 10 到 20 萬 Zeny，不夠會先打怪賺錢。
+pre:
+  base_level: 99       # 第一位 NPC 就會查，最後頓克再查一次
+  job_level: 50
+  skill_points: 0      # 最後轉職時才查
+  sex: any
+  other: []
+  bring: []
+  empty_handed: false  # 頓克只查騎乘。沒有負重 0 的條件
+  zeny: 0
+never_sell: [6266, 6267, 6268, 6269]   # 三把鑰匙和大師之刷，丟了就不能重拿
+state_rules: |
+  任務紀錄看得出大部分進度。看不出來的是沒有任何編號的四段：
+  1. 還沒報名（job_sha 0、1）：可怕的大叔第一次只自我介紹，第二次才給 7160。
+  2. 打倒欺瞞之影以後（7）：碰過火焰就在 job3_sha01 的龜殼箱旁邊，離開了要再碰一次藍色火焰。
+  3. 打倒歡喜之影以後（23、24）：身上有 6266、6267，沒有 6268。
+  4. 交出刷子以前（29）身上有 6269；交出以後（30）什麼都沒有，要記 order。
+  程式重開過（order 0）又什麼都沒有時先問可怕的大叔：他說「怎麼樣，解開了嗎？」就是 2 或 4，先去找頓克；頓克不認得就是 2。
+steps:
+# --- 沒有任務編號的幾段 ---
+- name: 龜殼箱
+  when: {no_quest: true, region: {map: job3_sha01, x: [10, 35], y: [70, 95]}}
+  do: talk
+  npc: {name: 龜殼箱, map: job3_sha01, x: 22, y: 78, touch: false}
+  retry: 5
+  how: DECEIVE 旁邊的字母是把 DECEIVE 每個字母往後移 1 到 8 位，箱上的 HONESTY 也要往後移一樣多，再輸入。八組答案都在這裡。
+  answers:
+  - {zh: 摸摸中央。, en: Touch the middle.}
+  inputs:
+  - {kind: text, ask: EFDFJWF, ask_en: EFDFJWF, value: IPOFTUZ}
+  - {kind: text, ask: FGEGKXG, ask_en: FGEGKXG, value: JQPGUVA}
+  - {kind: text, ask: GHFHLYH, ask_en: GHFHLYH, value: KRQHVWB}
+  - {kind: text, ask: HIGIMZI, ask_en: HIGIMZI, value: LSRIWXC}
+  - {kind: text, ask: IJHJNAJ, ask_en: IJHJNAJ, value: MTSJXYD}
+  - {kind: text, ask: JKIKOBK, ask_en: JKIKOBK, value: NUTKYZE}
+  - {kind: text, ask: KLJLPCL, ask_en: KLJLPCL, value: OVULZAF}
+  - {kind: text, ask: LMKMQDM, ask_en: LMKMQDM, value: PWVMABG}
+  needs_room: {slots: 1, weight: 5}
+  gives: [{item: 6266}]
+  next: {quest: 7165}
+  source: shadow_chaser.txt:1932-1994
+- name: 房子形狀的箱子
+  when: {no_quest: true, region: {map: job3_sha01, x: [60, 90], y: [70, 95]}}
+  do: talk
+  npc: {name: 房子形狀的箱子, map: job3_sha01, x: 73, y: 80, touch: false}
+  retry: 5
+  answers:
+  - {zh: 轉動房子。, en: Turn the house.}
+  - {zh: 上下翻過來。, en: Roll it upside down.}
+  inputs:
+  - {kind: text, value: turn and shake, how: 煙囪紙條的數字是字母順序，20 21 18 14／1 14 4／19 8 1 11 5}
+  needs_room: {slots: 1, weight: 5}
+  gives: [{item: 6268}]
+  next: {quest: 7176}
+  source: shadow_chaser.txt:2079-2215
+- name: 把刷子交給頓克
+  when: {no_quest: true, has: {6269: 1}}
+  do: talk
+  npc: {name: 頓克, map: s_atelier, x: 70, y: 66, touch: false}
+  nearest_town: lighthalzen
+  answers:
+  - {zh: 把刷子拿給他看。, en: Show the brush to him.}
+  - {zh: 是。, en: "Yes."}
+  needs_room: {slots: 4, weight: 120}
+  next: {no_quest: true, order: 30}
+  source: shadow_chaser.txt:1417-1449
+- name: 轉職
+  when: {no_quest: true, order: [30, 90]}
+  do: talk
+  npc: {name: 頓克, map: s_atelier, x: 70, y: 66, touch: false}
+  nearest_town: lighthalzen
+  answers:
+  - {zh: 讓我轉職成魅影追蹤者。, en: Change me to Shadow Chaser.}
+  told:
+  - {zh: 維森特。謝絕推銷。, en: Vicente. No Soliciting., order: 7}
+  needs_room: {slots: 4, weight: 120}
+  gives: [{item: 6121}, {item: 6122}, {item: 2795}, {item: 5750}]
+  next: {job: Shadow_Chaser}
+  source: shadow_chaser.txt:1523-1660
+- name: 回去找歡喜之影的火焰
+  when: {no_quest: true, has: {6266: 1, 6267: 1}, lacks: {6268: 1}}
+  do: talk
+  fight_back: true
+  npc: {name: 紅色火焰, map: niflheim, x: 230, y: 276, touch: false}
+  nearest_town: niflheim
+  answers: []
+  next: {map: job3_sha01, at: [73, 87]}
+  source: shadow_chaser.txt:1917-1925
+- name: 再碰一次藍色火焰
+  when: {no_quest: true, order: 7}
+  do: talk
+  fight_back: true
+  npc: {name: 藍色火焰, map: tur_dun03, x: 38, y: 209, touch: false}
+  nearest_town: tur_dun03
+  answers:
+  - {zh: 撿起彈珠。, en: Pick up the marbles.}
+  next: {map: job3_sha01, at: [22, 82]}
+  source: shadow_chaser.txt:1751-1760
+- name: 可怕的大叔的暗號
+  when: {no_quest: true}
+  do: talk
+  npc: {name: 可怕的大叔, map: in_rogue, x: 379, y: 101, touch: false}
+  nearest_town: cmd_fild07
+  retry: 4
+  answers: []
+  told:
+  - {zh: 怎麼樣，解開了嗎？, en: "Ok, have you solved it yet?", order: 90}
+  next: {quest: 7160}
+  # 摩洛哥的少女和旁邊兩位公會會員只是引路，不找也可以
+  source: shadow_chaser.txt:179-300
+# --- 普隆德拉：格雷姆 ---
+- name: 說出暗號
+  when: {quest: 7160}
+  do: talk
+  npc: {name: 管理員, map: s_atelier, x: 65, y: 123, touch: false}
+  nearest_town: prontera
+  retry: 5
+  how: 兩個數字一組，十位數是第幾列、個位數是第幾個字母，解出來是 shadows atelier in prontera。第一次說暗號，第二次才給下一張紙條。
+  answers:
+  - {zh: 出示解開的密碼！, en: "Show the deciphered code!"}
+  - {zh: 密碼說就是這裡……, en: "The code says here's the one..."}
+  - {zh: 我來試試看！, en: "I'll give it a try!"}
+  - {zh: 嗯，我收下了。, en: "Hmm, I'll take it."}
+  inputs:
+  - {kind: text, value: shadows atelier in prontera}
+  next: {quest_any: [7161, 7162, 7163]}
+  source: shadow_chaser.txt:304-412
+- name: 藍色火焰
+  when: {quest_any: [7161, 7162, 7163]}
+  do: talk
+  fight_back: true
+  npc: {name: 藍色火焰, map: tur_dun03, x: 38, y: 209, touch: false}
+  nearest_town: tur_dun03
+  retry: 3
+  how: 三種紙條只差移位數（3、4、5），解出來都是 blue fire in turtle island third floor。
+  answers:
+  - {zh: 撿起來。, en: Pick it up.}
+  - {zh: 你是誰？, en: "Who are you?"}
+  inputs:
+  - {kind: text, value: blue fire in turtle island third floor}
+  next: {quest: 7164}
+  source: shadow_chaser.txt:1680-1737
+- name: 火焰裡的龜殼箱
+  when: {quest: 7164, hunted: true}
+  do: talk
+  fight_back: true
+  npc: {name: 藍色火焰, map: tur_dun03, x: 38, y: 209, touch: false}
+  nearest_town: tur_dun03
+  answers:
+  - {zh: 撿起彈珠。, en: Pick up the marbles.}
+  next: {no_quest: true, order: 7, map: job3_sha01, at: [22, 82]}
+  source: shadow_chaser.txt:1738-1750
+- name: 打倒欺瞞之影
+  when: {quest: 7164}
+  do: gather
+  items:
+  - {kill: 2076, quest: 7164, count: 1, from: [{map: tur_dun03}]}
+  source: shadow_chaser.txt:2513
+- name: 離開龜殼箱的房間
+  when: {quest: 7165, map: job3_sha01}
+  do: talk
+  npc: {name: 龜殼箱, map: job3_sha01, x: 22, y: 78, touch: false}
+  answers:
+  - {zh: 到外面去。, en: Go outside.}
+  next: {map: tur_dun03, at: [40, 201]}
+  source: shadow_chaser.txt:1994-1997
+- name: 把鑰匙拿給格雷姆看
+  when: {quest: 7165}
+  do: talk
+  npc: {name: 管理員, map: s_atelier, x: 65, y: 123, touch: false}
+  nearest_town: prontera
+  answers:
+  - {zh: 把鑰匙拿給他看。, en: Show him the key.}
+  next: {quest: 7166}
+  source: shadow_chaser.txt:441-485
+# --- 拉赫：保羅 ---
+- name: 保羅的紙條
+  when: {quest_any: [7166, 7167]}
+  do: talk
+  npc: {name: 管理員, map: s_atelier, x: 168, y: 65, touch: false}
+  nearest_town: rachel
+  retry: 5
+  answers:
+  - {zh: 我是格雷姆派來的。, en: I was sent by Graham.}
+  - {zh: 我好像懂了。, en: I think I got it.}
+  - {zh: 是！, en: "Yes!"}
+  - {zh: 不，是我照著線索找到的。, en: "No, I found it as the clue."}
+  next: {quest_any: [7168, 7169, 7170]}
+  source: shadow_chaser.txt:623-770
+- name: 寫著數字的箱子（SEED）
+  when: {quest: 7168, region: {map: job3_sha01, x: [10, 35], y: [15, 45]}}
+  do: talk
+  npc: &numbers {name: 寫著數字的箱子, map: job3_sha01, x: 25, y: 28, touch: false}
+  retry: 3
+  how: 保羅給的四個字母是冰洞裡的東西。答案在腳本裡寫死：SEED 是 24，FOOT 是 25，COLD 是 20。
+  answers: &put
+  - {zh: 輸入答案。, en: Input the answer.}
+  inputs: [{kind: number, value: 24}]
+  needs_room: &one {slots: 1, weight: 5}
+  gives: [{item: 6267}]
+  next: {quest: 7172, map: ice_dun02, at: [209, 219]}
+  source: shadow_chaser.txt:2000-2078
+- name: 寫著數字的箱子（FOOT）
+  when: {quest: 7169, region: {map: job3_sha01, x: [10, 35], y: [15, 45]}}
+  do: talk
+  npc: *numbers
+  retry: 3
+  answers: *put
+  inputs: [{kind: number, value: 25}]
+  needs_room: *one
+  gives: [{item: 6267}]
+  next: {quest: 7172, map: ice_dun02, at: [209, 219]}
+  source: shadow_chaser.txt:2000-2078
+- name: 寫著數字的箱子（COLD）
+  when: {quest: 7170, region: {map: job3_sha01, x: [10, 35], y: [15, 45]}}
+  do: talk
+  npc: *numbers
+  retry: 3
+  answers: *put
+  inputs: [{kind: number, value: 20}]
+  needs_room: *one
+  gives: [{item: 6267}]
+  next: {quest: 7172, map: ice_dun02, at: [209, 219]}
+  source: shadow_chaser.txt:2000-2078
+- name: 火焰裡的數字箱
+  when: {quest: 7171, hunted: true}
+  do: talk
+  fight_back: true
+  npc: &red {name: 紅色火焰, map: ice_dun02, x: 206, y: 223, touch: false}
+  nearest_town: ice_dun02
+  answers: []
+  next: {map: job3_sha01, at: [22, 33]}
+  source: shadow_chaser.txt:1799-1805
+- name: 打倒幻影之影
+  when: {quest: 7171}
+  do: gather
+  items:
+  - {kill: 2077, quest: 7171, count: 1, from: [{map: ice_dun02}]}
+  source: shadow_chaser.txt:2514
+- name: 冰洞的紅色火焰
+  when: {quest_any: [7168, 7169, 7170]}
+  do: talk
+  fight_back: true
+  npc: *red
+  nearest_town: ice_dun02
+  answers: []
+  next: {quest: 7171, keep: true}      # 7168 到 7170 還留著
+  source: shadow_chaser.txt:1765-1798
+- name: 告訴保羅找到了
+  when: {quest: 7172}
+  do: talk
+  npc: {name: 管理員, map: s_atelier, x: 168, y: 65, touch: false}
+  nearest_town: rachel
+  answers:
+  - {zh: 我找到鑰匙了。, en: I found the key.}
+  next: {quest: 7173}
+  source: shadow_chaser.txt:780-890
+# --- 朱諾：哈雷德 ---
+- name: 哈雷德的詩
+  when: {quest: 7173}
+  do: talk
+  npc: {name: 管理員, map: s_atelier, x: 167, y: 129, touch: false}
+  nearest_town: yuno
+  retry: 5
+  answers:
+  - {zh: 你是……哈雷德？, en: "You are... Haled?"}
+  inputs:
+  - {kind: text, value: "I know what you did last summer!"}
+  next: {quest: 7174}
+  source: shadow_chaser.txt:895-1010
+- name: 尼芙菲姆的紅色火焰
+  when: {quest: 7174}
+  do: talk
+  fight_back: true
+  npc: &last {name: 紅色火焰, map: niflheim, x: 230, y: 276, touch: false}
+  nearest_town: niflheim
+  answers: []
+  next: {quest: 7175}
+  source: shadow_chaser.txt:1836-1901
+- name: 火焰裡的房子
+  when: {quest: 7175, hunted: true}
+  do: talk
+  fight_back: true
+  npc: *last
+  nearest_town: niflheim
+  answers: []
+  next: {no_quest: true, order: 23, map: job3_sha01, at: [73, 87]}
+  source: shadow_chaser.txt:1902-1911
+- name: 打倒歡喜之影
+  when: {quest: 7175}
+  do: gather
+  items:
+  - {kill: 2078, quest: 7175, count: 1, from: [{map: niflheim}]}
+  source: shadow_chaser.txt:2515
+- name: 離開房子的房間
+  when: {quest: 7176, map: job3_sha01}
+  do: talk
+  npc: {name: 房子形狀的箱子, map: job3_sha01, x: 73, y: 80, touch: false}
+  answers: []
+  next: {map: niflheim, at: [230, 270]}
+  source: shadow_chaser.txt:2209-2213
+- name: 把歡喜之鑰拿給哈雷德看
+  when: {quest: 7176}
+  do: talk
+  npc: {name: 管理員, map: s_atelier, x: 167, y: 129, touch: false}
+  nearest_town: yuno
+  answers:
+  - {zh: 拿出歡喜之鑰。, en: Show the key of pleasure.}
+  next: {quest: 7177}
+  source: shadow_chaser.txt:1011-1120
+# --- 里希塔樂鎮：維森特、頓克 ---
+- name: 維森特
+  when: {quest: 7177}
+  do: talk
+  npc: &vicente {name: 管理員, map: s_atelier, x: 25, y: 75, touch: false}
+  stand: [25, 71]        # 他在櫃台裡，走不到旁邊
+  nearest_town: lighthalzen
+  answers:
+  - {zh: 好啊。, en: Sure.}
+  next: {quest: 7178}
+  source: shadow_chaser.txt:1130-1250
+- name: 石像
+  when: {quest: 7178, map: job3_sha01}
+  do: talk
+  npc: {name: 石像, map: job3_sha01, x: 71, y: 27, touch: false}
+  answers:
+  - {zh: 把鑰匙插進洞裡。, en: Place the key in the holes.}
+  - {zh: 我火大了。, en: "Now I'm pissed off."}
+  gives: [{item: 6269}]
+  next: {quest: 7179}
+  source: shadow_chaser.txt:2216-2275
+- name: 達納托斯之塔的光
+  when: {quest: 7178}
+  do: talk
+  fight_back: true
+  npc: {name: 發光的地方, map: tha_t01, x: 149, y: 228, touch: true}
+  nearest_town: tha_t01
+  reach: 2
+  answers: []
+  next: {map: job3_sha01, at: [71, 36]}
+  source: shadow_chaser.txt:2493-2507
+- name: 離開石像的房間
+  when: {quest: 7179, map: job3_sha01}
+  do: warp
+  npc: {name: 傳點, map: job3_sha01, x: 71, y: 19, touch: true, elsewhere: true}
+  next: {map: tha_t01, at: [149, 224]}
+  source: npc/re/warps/other/jobquests.txt
+- name: 把刷子帶回去
+  when: {quest: 7179}
+  do: talk
+  npc: *vicente
+  stand: [25, 71]
+  nearest_town: lighthalzen
+  answers:
+  - {zh: 把刷子丟過去。, en: Throw the brush.}
+  next: {no_quest: true, order: 29}
+  source: shadow_chaser.txt:1253-1318
+reward:
+- {item: 6121, count: 1}
+- {item: 6122, count: 1}
+- {item: 2795, count: 1}
+- {item: 5750, count: 1}
+hard: 三隻影子都只有一隻，而且在 30 級以上的迷宮裡；裝備太差時會死很多次。

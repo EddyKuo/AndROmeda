@@ -1,0 +1,1173 @@
+builds:
+  - jobs: [swordman]
+    key: twohand
+    style: 雙手劍
+    name: STR+AGI+DEX
+    for: 雙手劍普攻配狂擊，單人練功
+    default: true
+    order: [str 40, agi 40, dex 20, str 60, agi 60, dex 30, str 70, agi 80, dex 40, vit 30, str 80, agi 90, vit 40, luk 18]
+    skills: [NV_BASIC 9, SM_BASH 5, SM_SWORD 1, SM_TWOHAND 5, SM_BASH 10, SM_TWOHAND 10, SM_MAGNUM 5, SM_RECOVERY 5, SM_PROVOKE 5, SM_ENDURE 3, SM_MAGNUM 10, SM_RECOVERY 10]
+    main_skills: [SM_BASH, SM_MAGNUM]
+    values: sourced
+    sources:
+      - https://irowiki.org/wiki/Swordman
+      - https://irowiki.org/wiki/Knight
+    note: "iRO Wiki 的 40 級範例是 STR 26、AGI 50、DEX 20；這裡讓 STR 和 AGI 並進。"
+  - jobs: [swordman]
+    key: spear
+    style: 長矛
+    name: STR+DEX+VIT+AGI
+    for: 騎士和十字軍長矛路線的一轉
+    default: false
+    order: [str 40, agi 30, dex 30, str 60, vit 30, agi 40, dex 40, str 70, vit 50, dex 50, str 80, vit 60, dex 60, str 90, int 15, vit 65, vit 66]
+    skills: [NV_BASIC 9, SM_BASH 5, SM_SWORD 1, SM_TWOHAND 5, SM_BASH 10, SM_TWOHAND 10, SM_MAGNUM 5, SM_RECOVERY 5, SM_PROVOKE 5, SM_ENDURE 3, SM_MAGNUM 10, SM_RECOVERY 10]
+    main_skills: [SM_BASH, SM_MAGNUM]
+    values: inferred
+    sources:
+      - https://irowiki.org/wiki/Knight
+      - https://irowiki.org/wiki/Crusader
+    note: "前半順序騎士和十字軍都能接。"
+  - jobs: [swordman]
+    key: bowling
+    style: 怪物互擊
+    name: STR+VIT+DEX
+    for: 怒爆聚怪練功，體力型
+    default: false
+    order: [str 40, vit 30, dex 20, str 60, vit 40, dex 30, agi 20, str 70, vit 60, dex 40, str 80, agi 40, vit 80, str 90, int 18]
+    skills: [NV_BASIC 9, SM_BASH 5, SM_SWORD 1, SM_TWOHAND 5, SM_BASH 10, SM_TWOHAND 10, SM_MAGNUM 5, SM_RECOVERY 5, SM_PROVOKE 5, SM_ENDURE 3, SM_MAGNUM 10, SM_RECOVERY 10]
+    main_skills: [SM_MAGNUM, SM_BASH]
+    values: sourced
+    sources:
+      - https://irowiki.org/wiki/Swordman
+      - https://irowiki.org/wiki/Knight
+    note: "iRO Wiki 的 40 級範例：STR 40、VIT 30、INT 16、DEX 20。"
+  - jobs: [swordman]
+    key: breath
+    style: 龍息
+    name: VIT+STR+DEX+INT
+    for: 龍息路線的一轉，先靠狂擊和怒爆
+    default: false
+    order: [str 40, vit 30, dex 30, str 50, vit 50, dex 40, int 30, str 60, vit 70, dex 50, agi 30, int 50, vit 80, dex 60, dex 64]
+    skills: [NV_BASIC 9, SM_BASH 5, SM_SWORD 1, SM_TWOHAND 5, SM_BASH 10, SM_TWOHAND 10, SM_MAGNUM 5, SM_RECOVERY 5, SM_PROVOKE 5, SM_ENDURE 3, SM_MAGNUM 10, SM_RECOVERY 10]
+    main_skills: [SM_MAGNUM, SM_BASH]
+    values: inferred
+    sources:
+      - https://irowiki.org/wiki/Swordman
+      - https://www.irowiki.org/wiki/RK
+    note: "龍息要到三轉才有，前面只能先用物理技能練。"
+  - jobs: [swordman]
+    key: grandcross
+    style: 聖十字
+    name: STR+INT+VIT+DEX
+    for: 聖十字路線的一轉，怒爆聚怪練功
+    default: false
+    order: [str 40, vit 30, int 30, dex 20, int 50, vit 50, dex 30, int 70, str 50, vit 60, dex 40, int 80, vit 70, str 60, dex 50, luk 10, luk 18]
+    skills: [NV_BASIC 9, SM_BASH 5, SM_MAGNUM 10, SM_RECOVERY 5, SM_PROVOKE 5, SM_ENDURE 5, SM_BASH 10, SM_RECOVERY 10, SM_PROVOKE 10, SM_ENDURE 9]
+    main_skills: [SM_MAGNUM, SM_BASH]
+    values: sourced
+    sources:
+      - https://irowiki.org/wiki/Swordman
+      - https://irowiki.org/wiki/Crusader
+    note: "iRO Wiki 的 40 級範例：STR 40、VIT 30、INT 16、DEX 20；INT 先多放一點。"
+  - jobs: [swordman]
+    key: shield
+    style: 盾牌
+    name: STR+VIT+DEX
+    for: 盾牌路線的一轉，狂擊和怒爆
+    default: false
+    order: [str 40, vit 40, dex 30, str 60, vit 60, dex 40, str 70, agi 20, vit 70, dex 50, str 80, vit 80, int 20, agi 30, str 85, luk 16]
+    skills: [NV_BASIC 9, SM_BASH 10, SM_RECOVERY 5, SM_PROVOKE 5, SM_ENDURE 5, SM_MAGNUM 9, SM_RECOVERY 10, SM_PROVOKE 10, SM_ENDURE 10]
+    main_skills: [SM_BASH, SM_MAGNUM]
+    values: sourced
+    sources:
+      - https://irowiki.org/wiki/Swordman
+      - https://irowiki.org/wiki/Crusader
+    note: "單手武器配盾牌，不點雙手劍。"
+  - jobs: [knight]
+    key: twohand
+    style: 雙手劍
+    name: STR+AGI+DEX+VIT
+    for: 雙手劍加速普攻，被圍時用怪物互擊
+    default: true
+    order: [str 40, agi 40, dex 20, str 60, agi 60, dex 30, str 70, agi 80, dex 40, vit 30, str 80, agi 90, vit 40, luk 18]
+    skills: [NV_BASIC 9, SM_BASH 5, SM_SWORD 1, SM_TWOHAND 5, SM_BASH 10, SM_TWOHAND 10, SM_MAGNUM 5, SM_RECOVERY 5, SM_PROVOKE 5, SM_ENDURE 3, SM_MAGNUM 10, SM_RECOVERY 10, KN_TWOHANDQUICKEN 10, KN_RIDING 1, KN_CAVALIERMASTERY 5, KN_AUTOCOUNTER 5, KN_BOWLINGBASH 10, KN_SPEARMASTERY 1, KN_PIERCE 5, KN_SPEARSTAB 3, KN_BRANDISHSPEAR 9]
+    main_skills: [KN_TWOHANDQUICKEN, KN_BOWLINGBASH, SM_BASH]
+    values: sourced
+    sources:
+      - https://irowiki.org/wiki/Knight
+      - https://irowiki.org/classic/Knight
+      - https://openpscalc.com/guides/knight-hybrid.html
+    note: "素質在 iRO Wiki 雙手劍 AGI 騎士的範圍內；剩下的技能點放長矛技能當備用。"
+  - jobs: [knight]
+    key: spear
+    style: 長矛
+    name: STR+VIT+DEX+AGI
+    for: 騎乘長矛，連刺打大型、騎乘攻擊清怪
+    default: false
+    order: [str 40, agi 30, dex 30, str 60, vit 30, agi 40, dex 40, str 70, vit 50, dex 50, str 80, vit 60, dex 60, str 90, int 15, vit 65, vit 66]
+    skills: [NV_BASIC 9, SM_BASH 5, SM_SWORD 1, SM_TWOHAND 5, SM_BASH 10, SM_TWOHAND 10, SM_MAGNUM 5, SM_RECOVERY 5, SM_PROVOKE 5, SM_ENDURE 3, SM_MAGNUM 10, SM_RECOVERY 10, KN_SPEARMASTERY 5, KN_PIERCE 5, KN_RIDING 1, KN_SPEARSTAB 3, KN_BRANDISHSPEAR 5, KN_PIERCE 10, KN_BRANDISHSPEAR 10, KN_SPEARMASTERY 10, KN_CAVALIERMASTERY 5, KN_SPEARSTAB 5, KN_SPEARBOOMERANG 5, KN_AUTOCOUNTER 3]
+    main_skills: [KN_PIERCE, KN_BRANDISHSPEAR, KN_SPEARSTAB]
+    values: inferred
+    sources:
+      - https://irowiki.org/wiki/Knight
+      - https://irowiki.org/classic/Knight
+    note: "iRO Wiki 的 SVD 騎士是 VIT 80-99、DEX 40-60；這裡把一些 VIT 挪給 DEX，三轉百矛穿刺用得到。騎乘攻擊一定要騎乘。"
+  - jobs: [knight]
+    key: bowling
+    style: 怪物互擊
+    name: STR+VIT+DEX+AGI
+    for: 體力型，聚怪後用怪物互擊
+    default: false
+    order: [str 40, vit 30, dex 20, str 60, vit 40, dex 30, agi 20, str 70, vit 60, dex 40, str 80, agi 40, vit 80, str 90, int 18]
+    skills: [NV_BASIC 9, SM_BASH 5, SM_SWORD 1, SM_TWOHAND 5, SM_BASH 10, SM_TWOHAND 10, SM_MAGNUM 5, SM_RECOVERY 5, SM_PROVOKE 5, SM_ENDURE 3, SM_MAGNUM 10, SM_RECOVERY 10, KN_TWOHANDQUICKEN 10, KN_RIDING 1, KN_CAVALIERMASTERY 5, KN_AUTOCOUNTER 5, KN_BOWLINGBASH 10, KN_SPEARMASTERY 1, KN_PIERCE 5, KN_SPEARSTAB 3, KN_BRANDISHSPEAR 9]
+    main_skills: [KN_BOWLINGBASH, KN_TWOHANDQUICKEN, SM_MAGNUM]
+    values: sourced
+    sources:
+      - https://irowiki.org/wiki/Knight
+      - https://irowiki.org/classic/Knight
+    note: "iRO Wiki 的 SVD 騎士。怪物互擊的前置要雙手劍加速 10，所以技能和雙手劍型一樣，差在素質和打法。"
+  - jobs: [knight]
+    key: breath
+    style: 龍息
+    name: VIT+STR+DEX+INT
+    for: 龍息路線的二轉，先用長矛練
+    default: false
+    order: [str 40, vit 30, dex 30, str 50, vit 50, dex 40, int 30, str 60, vit 70, dex 50, agi 30, int 50, vit 80, dex 60, dex 64]
+    skills: [NV_BASIC 9, SM_BASH 5, SM_SWORD 1, SM_TWOHAND 5, SM_BASH 10, SM_TWOHAND 10, SM_MAGNUM 5, SM_RECOVERY 5, SM_PROVOKE 5, SM_ENDURE 3, SM_MAGNUM 10, SM_RECOVERY 10, KN_SPEARMASTERY 5, KN_PIERCE 5, KN_RIDING 1, KN_SPEARSTAB 3, KN_BRANDISHSPEAR 5, KN_PIERCE 10, KN_BRANDISHSPEAR 10, KN_SPEARMASTERY 10, KN_CAVALIERMASTERY 5, KN_SPEARSTAB 5, KN_SPEARBOOMERANG 5, KN_AUTOCOUNTER 3]
+    main_skills: [KN_PIERCE, KN_BRANDISHSPEAR]
+    values: inferred
+    sources:
+      - https://irowiki.org/wiki/Knight
+      - https://www.irowiki.org/wiki/RK
+    note: "沒有龍息型二轉的配點資料；技能同長矛型。"
+  - jobs: [lord_knight]
+    key: twohand
+    style: 雙手劍
+    name: STR+AGI+DEX+VIT
+    for: 雙手劍加速普攻，被圍時用怪物互擊
+    default: true
+    order: [str 40, agi 40, dex 20, str 60, agi 60, dex 30, str 70, agi 80, dex 40, vit 30, str 80, agi 90, vit 40, str 85, luk 19]
+    skills: [NV_BASIC 9, SM_BASH 5, SM_SWORD 1, SM_TWOHAND 5, SM_BASH 10, SM_TWOHAND 10, SM_MAGNUM 5, SM_RECOVERY 5, SM_PROVOKE 5, SM_ENDURE 3, SM_MAGNUM 10, SM_RECOVERY 10, KN_TWOHANDQUICKEN 10, KN_RIDING 1, KN_CAVALIERMASTERY 5, LK_AURABLADE 5, KN_AUTOCOUNTER 5, KN_BOWLINGBASH 10, KN_SPEARMASTERY 5, LK_CONCENTRATION 5, LK_PARRYING 10, KN_PIERCE 5, KN_SPEARSTAB 3, KN_BRANDISHSPEAR 2, KN_SPEARMASTERY 8]
+    main_skills: [KN_TWOHANDQUICKEN, LK_AURABLADE, LK_CONCENTRATION, LK_PARRYING, KN_BOWLINGBASH, SM_BASH]
+    values: sourced
+    sources:
+      - https://irowiki.org/wiki/Knight
+      - https://irowiki.org/classic/Lord_Knight
+      - https://myrolife.blogspot.com/2016/05/hybrid-lord-knight-guide-version-13.html
+    note: "沒點狂怒之槍：開了以後不能用技能和補品，不適合自動打怪。"
+  - jobs: [lord_knight]
+    key: spear
+    style: 長矛
+    name: STR+VIT+DEX+AGI
+    for: 螺旋擊刺打單隻，騎乘攻擊清怪
+    default: false
+    order: [str 40, agi 30, dex 30, str 60, vit 30, agi 40, dex 40, str 70, vit 50, dex 50, str 80, vit 60, dex 60, str 90, int 15, vit 65, vit 70, dex 62, vit 71]
+    skills: [NV_BASIC 9, SM_BASH 5, SM_SWORD 1, SM_TWOHAND 5, SM_BASH 10, SM_TWOHAND 10, SM_MAGNUM 5, SM_RECOVERY 5, SM_PROVOKE 5, SM_ENDURE 3, SM_MAGNUM 10, SM_RECOVERY 10, KN_SPEARMASTERY 5, KN_PIERCE 5, KN_RIDING 1, KN_SPEARSTAB 5, LK_SPIRALPIERCE 5, KN_BRANDISHSPEAR 10, KN_CAVALIERMASTERY 5, LK_CONCENTRATION 5, KN_SPEARMASTERY 10, LK_AURABLADE 5, KN_PIERCE 10, LK_HEADCRUSH 5, KN_SPEARBOOMERANG 5, KN_AUTOCOUNTER 3]
+    main_skills: [LK_SPIRALPIERCE, KN_BRANDISHSPEAR, KN_PIERCE, LK_CONCENTRATION, LK_AURABLADE]
+    values: inferred
+    sources:
+      - https://myrolife.blogspot.com/2016/05/hybrid-lord-knight-guide-version-13.html
+      - https://irowiki.org/classic/Lord_Knight
+      - https://irowiki.org/wiki/Knight
+    note: "技能參考 HolySpiritsFury 的 Spiral/Brandish 配法，拿掉雙劍挌擋和狂怒之槍。該指南是舊章節，復興前後不明。"
+  - jobs: [lord_knight]
+    key: bowling
+    style: 怪物互擊
+    name: STR+VIT+DEX+AGI
+    for: 體力型，聚怪後用怪物互擊
+    default: false
+    order: [str 40, vit 30, dex 20, str 60, vit 40, dex 30, agi 20, str 70, vit 60, dex 40, str 80, agi 40, vit 80, str 90, dex 50, int 14, int 16]
+    skills: [NV_BASIC 9, SM_BASH 5, SM_SWORD 1, SM_TWOHAND 5, SM_BASH 10, SM_TWOHAND 10, SM_MAGNUM 5, SM_RECOVERY 5, SM_PROVOKE 5, SM_ENDURE 3, SM_MAGNUM 10, SM_RECOVERY 10, KN_TWOHANDQUICKEN 10, KN_AUTOCOUNTER 5, KN_BOWLINGBASH 10, KN_RIDING 1, KN_CAVALIERMASTERY 5, LK_AURABLADE 5, KN_SPEARMASTERY 5, LK_CONCENTRATION 5, KN_PIERCE 5, KN_SPEARSTAB 3, KN_BRANDISHSPEAR 10, LK_PARRYING 5]
+    main_skills: [KN_BOWLINGBASH, LK_AURABLADE, LK_CONCENTRATION, KN_TWOHANDQUICKEN, SM_MAGNUM]
+    values: sourced
+    sources:
+      - https://irowiki.org/wiki/Knight
+      - https://irowiki.org/classic/Lord_Knight
+      - https://myrolife.blogspot.com/2016/05/hybrid-lord-knight-guide-version-13.html
+    note: "VIT 比 iRO classic 的 WoE 配點低，那邊是 100。"
+  - jobs: [lord_knight]
+    key: breath
+    style: 龍息
+    name: VIT+STR+DEX+INT
+    for: 龍息路線的進階二轉，先用螺旋擊刺練
+    default: false
+    order: [str 40, vit 30, dex 30, str 50, vit 50, dex 40, int 30, str 60, vit 70, dex 50, agi 30, int 50, vit 80, dex 60, int 55, dex 62, dex 66]
+    skills: [NV_BASIC 9, SM_BASH 5, SM_SWORD 1, SM_TWOHAND 5, SM_BASH 10, SM_TWOHAND 10, SM_MAGNUM 5, SM_RECOVERY 5, SM_PROVOKE 5, SM_ENDURE 3, SM_MAGNUM 10, SM_RECOVERY 10, KN_SPEARMASTERY 5, KN_PIERCE 5, KN_RIDING 1, KN_SPEARSTAB 5, LK_SPIRALPIERCE 5, KN_BRANDISHSPEAR 10, KN_CAVALIERMASTERY 5, LK_CONCENTRATION 5, KN_SPEARMASTERY 10, LK_AURABLADE 5, KN_PIERCE 10, LK_HEADCRUSH 5, KN_SPEARBOOMERANG 5, KN_AUTOCOUNTER 3]
+    main_skills: [LK_SPIRALPIERCE, KN_BRANDISHSPEAR, KN_PIERCE, LK_CONCENTRATION]
+    values: inferred
+    sources:
+      - https://myrolife.blogspot.com/2016/05/hybrid-lord-knight-guide-version-13.html
+      - https://www.irowiki.org/wiki/RK
+    note: "沒有龍息型進階二轉的配點資料；技能同長矛型。"
+  - jobs: [rune_knight]
+    key: twohand
+    style: 雙手劍
+    name: STR+LUK+AGI+VIT
+    for: 雙手劍爆擊，致命爆裂清怪
+    default: true
+    order: [str 40, agi 40, dex 20, str 60, agi 60, dex 30, str 70, agi 80, dex 40, vit 30, str 80, agi 90, vit 40, luk 18, str 100, agi 100, luk 60, vit 60, str 110, luk 90, str 120, vit 80, int 30, luk 120, vit 100, int 60, agi 110, dex 50, dex 53]
+    skills: [NV_BASIC 9, SM_BASH 5, SM_SWORD 1, SM_TWOHAND 5, SM_BASH 10, SM_TWOHAND 10, SM_MAGNUM 5, SM_RECOVERY 5, SM_PROVOKE 5, SM_ENDURE 3, SM_MAGNUM 10, SM_RECOVERY 10, KN_TWOHANDQUICKEN 10, KN_RIDING 1, KN_CAVALIERMASTERY 5, KN_AUTOCOUNTER 5, KN_BOWLINGBASH 10, KN_SPEARMASTERY 1, KN_PIERCE 5, KN_SPEARSTAB 3, KN_BRANDISHSPEAR 9, RK_RUNEMASTERY 2, RK_ENCHANTBLADE 5, RK_WINDCUTTER 3, RK_SONICWAVE 2, RK_DEATHBOUND 5, RK_IGNITIONBREAK 5, RK_WINDCUTTER 5, RK_DRAGONTRAINING 5, RK_SONICWAVE 10, RK_ENCHANTBLADE 10, ALL_FULL_THROTTLE 5, RK_RUNEMASTERY 10, RK_DRAGONBREATH 10, RK_DEATHBOUND 9]
+    main_skills: [RK_IGNITIONBREAK, RK_WINDCUTTER, RK_SONICWAVE, RK_ENCHANTBLADE, KN_TWOHANDQUICKEN]
+    values: sourced
+    sources:
+      - https://www.irowiki.org/wiki/RK
+      - https://myntsu.github.io/ragnarok/leinarth.html
+    note: "iRO Wiki 的 Ignition Break 配點：STR 120-125、AGI 90+、VIT 80-100+、INT 1-60、LUK 125；LUK 這裡只到 120，再高太貴。DEX 是低等時補命中用的。"
+  - jobs: [rune_knight]
+    key: spear
+    style: 長矛
+    name: STR+DEX+VIT+AGI
+    for: 百矛穿刺遠距離攻擊
+    default: false
+    order: [str 40, agi 30, dex 30, str 60, vit 30, agi 40, dex 40, str 70, vit 50, dex 50, str 80, vit 60, dex 60, str 90, int 15, vit 65, vit 66, str 100, dex 80, vit 80, str 110, dex 100, agi 60, str 120, vit 100, dex 110, int 30, agi 80, dex 120, agi 90, str 125, dex 125, int 60, luk 30, agi 98, luk 33]
+    skills: [NV_BASIC 9, SM_BASH 5, SM_SWORD 1, SM_TWOHAND 5, SM_BASH 10, SM_TWOHAND 10, SM_MAGNUM 5, SM_RECOVERY 5, SM_PROVOKE 5, SM_ENDURE 3, SM_MAGNUM 10, SM_RECOVERY 10, KN_SPEARMASTERY 5, KN_PIERCE 5, KN_RIDING 1, KN_SPEARSTAB 3, KN_BRANDISHSPEAR 5, KN_PIERCE 10, KN_BRANDISHSPEAR 10, KN_SPEARMASTERY 10, KN_CAVALIERMASTERY 5, KN_SPEARSTAB 5, KN_SPEARBOOMERANG 5, KN_AUTOCOUNTER 3, RK_PHANTOMTHRUST 3, RK_HUNDREDSPEAR 10, RK_DRAGONTRAINING 5, RK_RUNEMASTERY 2, RK_ENCHANTBLADE 5, RK_WINDCUTTER 5, RK_ENCHANTBLADE 10, ALL_FULL_THROTTLE 5, RK_SONICWAVE 2, RK_DEATHBOUND 5, RK_IGNITIONBREAK 5, RK_PHANTOMTHRUST 5, RK_RUNEMASTERY 10, RK_SONICWAVE 9]
+    main_skills: [RK_HUNDREDSPEAR, RK_WINDCUTTER, RK_ENCHANTBLADE]
+    values: sourced
+    sources:
+      - https://www.irowiki.org/wiki/RK
+    note: "iRO Wiki 的 Hundred Spears 配點：STR 120-125、AGI 90+、VIT 80-100+、INT 1-60、DEX 120-125、LUK 1-30。"
+  - jobs: [rune_knight]
+    key: bowling
+    style: 怪物互擊
+    name: STR+DEX+VIT+AGI
+    for: 聚怪後用風壓飛刃，取代怪物互擊
+    default: false
+    order: [str 40, vit 30, dex 20, str 60, vit 40, dex 30, agi 20, str 70, vit 60, dex 40, str 80, agi 40, vit 80, str 90, int 18, str 100, dex 80, agi 60, str 110, vit 100, str 120, agi 80, dex 100, int 30, agi 90, luk 30, str 125, dex 110, vit 110, agi 100, luk 60, int 60, luk 67]
+    skills: [NV_BASIC 9, SM_BASH 5, SM_SWORD 1, SM_TWOHAND 5, SM_BASH 10, SM_TWOHAND 10, SM_MAGNUM 5, SM_RECOVERY 5, SM_PROVOKE 5, SM_ENDURE 3, SM_MAGNUM 10, SM_RECOVERY 10, KN_TWOHANDQUICKEN 10, KN_RIDING 1, KN_CAVALIERMASTERY 5, KN_AUTOCOUNTER 5, KN_BOWLINGBASH 10, KN_SPEARMASTERY 1, KN_PIERCE 5, KN_SPEARSTAB 3, KN_BRANDISHSPEAR 9, RK_RUNEMASTERY 2, RK_ENCHANTBLADE 5, RK_WINDCUTTER 5, RK_DRAGONTRAINING 5, RK_ENCHANTBLADE 10, RK_SONICWAVE 2, RK_DEATHBOUND 5, RK_IGNITIONBREAK 5, RK_PHANTOMTHRUST 3, RK_HUNDREDSPEAR 10, RK_RUNEMASTERY 10, ALL_FULL_THROTTLE 5, RK_SONICWAVE 10, RK_PHANTOMTHRUST 4]
+    main_skills: [RK_WINDCUTTER, RK_IGNITIONBREAK, KN_BOWLINGBASH, RK_ENCHANTBLADE]
+    values: sourced
+    sources:
+      - https://www.irowiki.org/wiki/RK
+    note: "iRO Wiki 的 Wind Cutter 配點：STR 120-125、AGI 90-100、VIT 90-120、DEX 100-110、LUK 30-60、INT 1 或 12-18；INT 和 LUK 超出的部分是剩下的點數。"
+  - jobs: [rune_knight]
+    key: breath
+    style: 龍息
+    name: VIT+INT+DEX+AGI
+    for: 騎龍用龍之氣息清怪，傷害看 HP 和 SP
+    default: false
+    order: [str 40, vit 30, dex 30, str 50, vit 50, dex 40, int 30, str 60, vit 70, dex 50, agi 30, int 50, vit 80, dex 60, dex 64, vit 100, int 80, dex 80, int 100, vit 120, int 120, agi 60, dex 90, agi 80, dex 100, agi 90, str 80, str 100, agi 100, luk 12]
+    skills: [NV_BASIC 9, SM_BASH 5, SM_SWORD 1, SM_TWOHAND 5, SM_BASH 10, SM_TWOHAND 10, SM_MAGNUM 5, SM_RECOVERY 5, SM_PROVOKE 5, SM_ENDURE 3, SM_MAGNUM 10, SM_RECOVERY 10, KN_SPEARMASTERY 5, KN_PIERCE 5, KN_RIDING 1, KN_SPEARSTAB 3, KN_BRANDISHSPEAR 5, KN_PIERCE 10, KN_BRANDISHSPEAR 10, KN_SPEARMASTERY 10, KN_CAVALIERMASTERY 5, KN_SPEARSTAB 5, KN_SPEARBOOMERANG 5, KN_AUTOCOUNTER 3, RK_DRAGONTRAINING 2, RK_DRAGONBREATH 10, RK_DRAGONTRAINING 5, RK_DRAGONBREATH_WATER 10, RK_RUNEMASTERY 10, RK_PHANTOMTHRUST 3, RK_HUNDREDSPEAR 10, ALL_FULL_THROTTLE 5, RK_ENCHANTBLADE 5, RK_PHANTOMTHRUST 5, RK_DRAGONHOWLING 5, RK_WINDCUTTER 4]
+    main_skills: [RK_DRAGONBREATH, RK_DRAGONBREATH_WATER]
+    values: sourced
+    sources:
+      - https://www.irowiki.org/wiki/RK
+    note: "iRO Wiki 的 Dragon Breath 配點：VIT、INT 120-130、DEX 80-120、AGI 90-100、STR 1-30；STR 拉到 100 是為了接四轉。要騎龍。"
+  - jobs: [rune_knight_t]
+    key: twohand
+    style: 雙手劍
+    name: STR+LUK+AGI+VIT
+    for: 雙手劍爆擊，致命爆裂清怪
+    default: true
+    order: [str 40, agi 40, dex 20, str 60, agi 60, dex 30, str 70, agi 80, dex 40, vit 30, str 80, agi 90, vit 40, str 85, luk 19, str 100, agi 100, luk 60, vit 60, str 110, luk 90, str 120, vit 80, int 30, luk 120, vit 100, int 60, agi 110, dex 50, dex 61]
+    skills: [NV_BASIC 9, SM_BASH 5, SM_SWORD 1, SM_TWOHAND 5, SM_BASH 10, SM_TWOHAND 10, SM_MAGNUM 5, SM_RECOVERY 5, SM_PROVOKE 5, SM_ENDURE 3, SM_MAGNUM 10, SM_RECOVERY 10, KN_TWOHANDQUICKEN 10, KN_RIDING 1, KN_CAVALIERMASTERY 5, LK_AURABLADE 5, KN_AUTOCOUNTER 5, KN_BOWLINGBASH 10, KN_SPEARMASTERY 5, LK_CONCENTRATION 5, LK_PARRYING 10, KN_PIERCE 5, KN_SPEARSTAB 3, KN_BRANDISHSPEAR 2, KN_SPEARMASTERY 8, RK_RUNEMASTERY 2, RK_ENCHANTBLADE 5, RK_WINDCUTTER 3, RK_SONICWAVE 2, RK_DEATHBOUND 5, RK_IGNITIONBREAK 5, RK_WINDCUTTER 5, RK_DRAGONTRAINING 5, RK_SONICWAVE 10, RK_ENCHANTBLADE 10, ALL_FULL_THROTTLE 5, RK_RUNEMASTERY 10, RK_DRAGONBREATH 10, RK_DEATHBOUND 9]
+    main_skills: [RK_IGNITIONBREAK, RK_WINDCUTTER, RK_SONICWAVE, RK_ENCHANTBLADE, KN_TWOHANDQUICKEN]
+    values: sourced
+    sources:
+      - https://www.irowiki.org/wiki/RK
+      - https://myntsu.github.io/ragnarok/leinarth.html
+    note: "iRO Wiki 的 Ignition Break 配點：STR 120-125、AGI 90+、VIT 80-100+、INT 1-60、LUK 125；LUK 這裡只到 120，再高太貴。DEX 是低等時補命中用的。"
+  - jobs: [rune_knight_t]
+    key: spear
+    style: 長矛
+    name: STR+DEX+VIT+AGI
+    for: 百矛穿刺遠距離攻擊
+    default: false
+    order: [str 40, agi 30, dex 30, str 60, vit 30, agi 40, dex 40, str 70, vit 50, dex 50, str 80, vit 60, dex 60, str 90, int 15, vit 65, vit 70, dex 62, vit 71, str 100, dex 80, vit 80, str 110, dex 100, agi 60, str 120, vit 100, dex 110, int 30, agi 80, dex 120, agi 90, str 125, dex 125, int 60, luk 30, agi 98, luk 43]
+    skills: [NV_BASIC 9, SM_BASH 5, SM_SWORD 1, SM_TWOHAND 5, SM_BASH 10, SM_TWOHAND 10, SM_MAGNUM 5, SM_RECOVERY 5, SM_PROVOKE 5, SM_ENDURE 3, SM_MAGNUM 10, SM_RECOVERY 10, KN_SPEARMASTERY 5, KN_PIERCE 5, KN_RIDING 1, KN_SPEARSTAB 5, LK_SPIRALPIERCE 5, KN_BRANDISHSPEAR 10, KN_CAVALIERMASTERY 5, LK_CONCENTRATION 5, KN_SPEARMASTERY 10, LK_AURABLADE 5, KN_PIERCE 10, LK_HEADCRUSH 5, KN_SPEARBOOMERANG 5, KN_AUTOCOUNTER 3, RK_PHANTOMTHRUST 3, RK_HUNDREDSPEAR 10, RK_DRAGONTRAINING 5, RK_RUNEMASTERY 2, RK_ENCHANTBLADE 5, RK_WINDCUTTER 5, RK_ENCHANTBLADE 10, ALL_FULL_THROTTLE 5, RK_SONICWAVE 2, RK_DEATHBOUND 5, RK_IGNITIONBREAK 5, RK_PHANTOMTHRUST 5, RK_RUNEMASTERY 10, RK_SONICWAVE 9]
+    main_skills: [RK_HUNDREDSPEAR, RK_WINDCUTTER, RK_ENCHANTBLADE]
+    values: sourced
+    sources:
+      - https://www.irowiki.org/wiki/RK
+    note: "iRO Wiki 的 Hundred Spears 配點：STR 120-125、AGI 90+、VIT 80-100+、INT 1-60、DEX 120-125、LUK 1-30。"
+  - jobs: [rune_knight_t]
+    key: bowling
+    style: 怪物互擊
+    name: STR+DEX+VIT+AGI
+    for: 聚怪後用風壓飛刃，取代怪物互擊
+    default: false
+    order: [str 40, vit 30, dex 20, str 60, vit 40, dex 30, agi 20, str 70, vit 60, dex 40, str 80, agi 40, vit 80, str 90, dex 50, int 14, int 16, str 100, dex 80, agi 60, str 110, vit 100, str 120, agi 80, dex 100, int 30, agi 90, luk 30, str 125, dex 110, vit 110, agi 100, luk 60, int 60, luk 73]
+    skills: [NV_BASIC 9, SM_BASH 5, SM_SWORD 1, SM_TWOHAND 5, SM_BASH 10, SM_TWOHAND 10, SM_MAGNUM 5, SM_RECOVERY 5, SM_PROVOKE 5, SM_ENDURE 3, SM_MAGNUM 10, SM_RECOVERY 10, KN_TWOHANDQUICKEN 10, KN_AUTOCOUNTER 5, KN_BOWLINGBASH 10, KN_RIDING 1, KN_CAVALIERMASTERY 5, LK_AURABLADE 5, KN_SPEARMASTERY 5, LK_CONCENTRATION 5, KN_PIERCE 5, KN_SPEARSTAB 3, KN_BRANDISHSPEAR 10, LK_PARRYING 5, RK_RUNEMASTERY 2, RK_ENCHANTBLADE 5, RK_WINDCUTTER 5, RK_DRAGONTRAINING 5, RK_ENCHANTBLADE 10, RK_SONICWAVE 2, RK_DEATHBOUND 5, RK_IGNITIONBREAK 5, RK_PHANTOMTHRUST 3, RK_HUNDREDSPEAR 10, RK_RUNEMASTERY 10, ALL_FULL_THROTTLE 5, RK_SONICWAVE 10, RK_PHANTOMTHRUST 4]
+    main_skills: [RK_WINDCUTTER, RK_IGNITIONBREAK, KN_BOWLINGBASH, RK_ENCHANTBLADE]
+    values: sourced
+    sources:
+      - https://www.irowiki.org/wiki/RK
+    note: "iRO Wiki 的 Wind Cutter 配點：STR 120-125、AGI 90-100、VIT 90-120、DEX 100-110、LUK 30-60、INT 1 或 12-18；INT 和 LUK 超出的部分是剩下的點數。"
+  - jobs: [rune_knight_t]
+    key: breath
+    style: 龍息
+    name: VIT+INT+DEX+AGI
+    for: 騎龍用龍之氣息清怪，傷害看 HP 和 SP
+    default: false
+    order: [str 40, vit 30, dex 30, str 50, vit 50, dex 40, int 30, str 60, vit 70, dex 50, agi 30, int 50, vit 80, dex 60, int 55, dex 62, dex 66, vit 100, int 80, dex 80, int 100, vit 120, int 120, agi 60, dex 90, agi 80, dex 100, agi 90, str 80, str 100, agi 100, luk 27]
+    skills: [NV_BASIC 9, SM_BASH 5, SM_SWORD 1, SM_TWOHAND 5, SM_BASH 10, SM_TWOHAND 10, SM_MAGNUM 5, SM_RECOVERY 5, SM_PROVOKE 5, SM_ENDURE 3, SM_MAGNUM 10, SM_RECOVERY 10, KN_SPEARMASTERY 5, KN_PIERCE 5, KN_RIDING 1, KN_SPEARSTAB 5, LK_SPIRALPIERCE 5, KN_BRANDISHSPEAR 10, KN_CAVALIERMASTERY 5, LK_CONCENTRATION 5, KN_SPEARMASTERY 10, LK_AURABLADE 5, KN_PIERCE 10, LK_HEADCRUSH 5, KN_SPEARBOOMERANG 5, KN_AUTOCOUNTER 3, RK_DRAGONTRAINING 2, RK_DRAGONBREATH 10, RK_DRAGONTRAINING 5, RK_DRAGONBREATH_WATER 10, RK_RUNEMASTERY 10, RK_PHANTOMTHRUST 3, RK_HUNDREDSPEAR 10, ALL_FULL_THROTTLE 5, RK_ENCHANTBLADE 5, RK_PHANTOMTHRUST 5, RK_DRAGONHOWLING 5, RK_WINDCUTTER 4]
+    main_skills: [RK_DRAGONBREATH, RK_DRAGONBREATH_WATER]
+    values: sourced
+    sources:
+      - https://www.irowiki.org/wiki/RK
+    note: "iRO Wiki 的 Dragon Breath 配點：VIT、INT 120-130、DEX 80-120、AGI 90-100、STR 1-30；STR 拉到 100 是為了接四轉。要騎龍。"
+  - jobs: [dragon_knight]
+    key: twohand
+    style: 雙手劍
+    name: STR+LUK+AGI+VIT
+    for: 雙手劍爆擊，橫揮斬清怪、風暴斬擊打單隻
+    default: true
+    order: [str 40, agi 40, dex 20, str 60, agi 60, dex 30, str 70, agi 80, dex 40, vit 30, str 80, agi 90, vit 40, str 85, luk 19, str 100, agi 100, luk 60, vit 60, str 110, luk 90, str 120, vit 80, int 30, luk 120, vit 100, int 60, agi 110, dex 50, dex 61]
+    traits: [pow 50, crt 30, pow 80, crt 70, pow 110, crt 110, con 72]
+    skills: [NV_BASIC 9, SM_BASH 5, SM_SWORD 1, SM_TWOHAND 5, SM_BASH 10, SM_TWOHAND 10, SM_MAGNUM 5, SM_RECOVERY 5, SM_PROVOKE 5, SM_ENDURE 3, SM_MAGNUM 10, SM_RECOVERY 10, KN_TWOHANDQUICKEN 10, KN_RIDING 1, KN_CAVALIERMASTERY 5, LK_AURABLADE 5, KN_AUTOCOUNTER 5, KN_BOWLINGBASH 10, KN_SPEARMASTERY 5, LK_CONCENTRATION 5, LK_PARRYING 10, KN_PIERCE 5, KN_SPEARSTAB 3, KN_BRANDISHSPEAR 2, KN_SPEARMASTERY 8, RK_RUNEMASTERY 2, RK_ENCHANTBLADE 5, RK_WINDCUTTER 3, RK_SONICWAVE 2, RK_DEATHBOUND 5, RK_IGNITIONBREAK 5, RK_WINDCUTTER 5, RK_DRAGONTRAINING 5, RK_SONICWAVE 10, RK_ENCHANTBLADE 10, ALL_FULL_THROTTLE 5, RK_RUNEMASTERY 10, RK_DRAGONBREATH 10, RK_DEATHBOUND 9, DK_TWOHANDDEF 5, DK_HACKANDSLASHER 10, DK_TWOHANDDEF 10, DK_STORMSLASH 5, DK_SERVANTWEAPON 5, DK_SERVANT_W_SIGN 5, DK_SERVANT_W_PHANTOM 5, DK_SERVANT_W_DEMOL 3, DK_VIGOR 10, DK_SERVANT_W_DEMOL 5, DK_DRAGONIC_PIERCE 4]
+    main_skills: [DK_HACKANDSLASHER, DK_STORMSLASH, DK_SERVANTWEAPON, DK_VIGOR, KN_TWOHANDQUICKEN]
+    values: sourced
+    sources:
+      - https://forum.gamer.com.tw/C.php?bsn=4212&snA=435916
+      - https://forum.gamer.com.tw/C.php?bsn=4212&snA=435991
+      - https://irowiki.org/wiki/Dragon_Knight
+      - https://freyawiki.ragnarevival.com/jobs/muhro/cheverlotte_s_guide_to_becoming_a_daring_dragon_knight
+      - https://wiki.muhro.eu/Hybrid_Dragon_Knight_Luxury_Sub-Guide_by_Sophie/Joan
+    note: "特性：iRO Wiki 是 POW 100、CRT 100、CON 35；MuhRO 指南是 POW 110、CRT 110，CON 72 是 275 級剩下的點數。"
+  - jobs: [dragon_knight]
+    key: spear
+    style: 長矛
+    name: STR+DEX+VIT+AGI
+    for: 雙手長矛，狂暴粉碎清怪、百矛穿刺打遠
+    default: false
+    order: [str 40, agi 30, dex 30, str 60, vit 30, agi 40, dex 40, str 70, vit 50, dex 50, str 80, vit 60, dex 60, str 90, int 15, vit 65, vit 70, dex 62, vit 71, str 100, dex 80, vit 80, str 110, dex 100, agi 60, str 120, vit 100, dex 110, int 30, agi 80, dex 120, agi 90, str 125, dex 125, int 60, luk 30, agi 98, luk 43]
+    traits: [pow 50, con 30, pow 80, con 70, pow 110, con 110, sta 72]
+    skills: [NV_BASIC 9, SM_BASH 5, SM_SWORD 1, SM_TWOHAND 5, SM_BASH 10, SM_TWOHAND 10, SM_MAGNUM 5, SM_RECOVERY 5, SM_PROVOKE 5, SM_ENDURE 3, SM_MAGNUM 10, SM_RECOVERY 10, KN_SPEARMASTERY 5, KN_PIERCE 5, KN_RIDING 1, KN_SPEARSTAB 5, LK_SPIRALPIERCE 5, KN_BRANDISHSPEAR 10, KN_CAVALIERMASTERY 5, LK_CONCENTRATION 5, KN_SPEARMASTERY 10, LK_AURABLADE 5, KN_PIERCE 10, LK_HEADCRUSH 5, KN_SPEARBOOMERANG 5, KN_AUTOCOUNTER 3, RK_PHANTOMTHRUST 3, RK_HUNDREDSPEAR 10, RK_DRAGONTRAINING 5, RK_RUNEMASTERY 2, RK_ENCHANTBLADE 5, RK_WINDCUTTER 5, RK_ENCHANTBLADE 10, ALL_FULL_THROTTLE 5, RK_SONICWAVE 2, RK_DEATHBOUND 5, RK_IGNITIONBREAK 5, RK_PHANTOMTHRUST 5, RK_RUNEMASTERY 10, RK_SONICWAVE 9, DK_CHARGINGPIERCE 10, DK_TWOHANDDEF 5, DK_HACKANDSLASHER 7, DK_DRAGONIC_PIERCE 5, DK_HACKANDSLASHER 10, DK_MADNESS_CRUSHER 5, DK_TWOHANDDEF 10, DK_SERVANTWEAPON 5, DK_SERVANT_W_SIGN 5, DK_SERVANT_W_PHANTOM 5, DK_SERVANT_W_DEMOL 4]
+    main_skills: [DK_MADNESS_CRUSHER, DK_DRAGONIC_PIERCE, DK_HACKANDSLASHER, RK_HUNDREDSPEAR, DK_CHARGINGPIERCE, DK_SERVANTWEAPON]
+    values: inferred
+    sources:
+      - https://forum.gamer.com.tw/C.php?bsn=4212&snA=435916
+      - https://forum.gamer.com.tw/C.php?bsn=4212&snA=435991
+      - https://irowiki.org/wiki/Dragon_Knight
+      - https://www.irowiki.org/wiki/RK
+      - https://freyawiki.ragnarevival.com/jobs/muhro/cheverlotte_s_guide_to_becoming_a_daring_dragon_knight
+    note: "沒有找到四轉長矛的完整配點；素質沿用三轉百矛，特性參考 MuhRO 遠距型的 POW 110、CON 110。要拿雙手長矛。"
+  - jobs: [dragon_knight]
+    key: bowling
+    style: 怪物互擊
+    name: STR+DEX+VIT+AGI
+    for: 聚怪後用狂暴粉碎和橫揮斬
+    default: false
+    order: [str 40, vit 30, dex 20, str 60, vit 40, dex 30, agi 20, str 70, vit 60, dex 40, str 80, agi 40, vit 80, str 90, dex 50, int 14, int 16, str 100, dex 80, agi 60, str 110, vit 100, str 120, agi 80, dex 100, int 30, agi 90, luk 30, str 125, dex 110, vit 110, agi 100, luk 60, int 60, luk 73]
+    traits: [pow 50, con 30, pow 80, con 70, pow 110, con 110, sta 72]
+    skills: [NV_BASIC 9, SM_BASH 5, SM_SWORD 1, SM_TWOHAND 5, SM_BASH 10, SM_TWOHAND 10, SM_MAGNUM 5, SM_RECOVERY 5, SM_PROVOKE 5, SM_ENDURE 3, SM_MAGNUM 10, SM_RECOVERY 10, KN_TWOHANDQUICKEN 10, KN_AUTOCOUNTER 5, KN_BOWLINGBASH 10, KN_RIDING 1, KN_CAVALIERMASTERY 5, LK_AURABLADE 5, KN_SPEARMASTERY 5, LK_CONCENTRATION 5, KN_PIERCE 5, KN_SPEARSTAB 3, KN_BRANDISHSPEAR 10, LK_PARRYING 5, RK_RUNEMASTERY 2, RK_ENCHANTBLADE 5, RK_WINDCUTTER 5, RK_DRAGONTRAINING 5, RK_ENCHANTBLADE 10, RK_SONICWAVE 2, RK_DEATHBOUND 5, RK_IGNITIONBREAK 5, RK_PHANTOMTHRUST 3, RK_HUNDREDSPEAR 10, RK_RUNEMASTERY 10, ALL_FULL_THROTTLE 5, RK_SONICWAVE 10, RK_PHANTOMTHRUST 4, DK_TWOHANDDEF 5, DK_HACKANDSLASHER 10, DK_CHARGINGPIERCE 5, DK_MADNESS_CRUSHER 5, DK_TWOHANDDEF 10, DK_STORMSLASH 5, DK_SERVANTWEAPON 5, DK_SERVANT_W_SIGN 5, DK_SERVANT_W_PHANTOM 5, DK_SERVANT_W_DEMOL 3, DK_VIGOR 6]
+    main_skills: [DK_MADNESS_CRUSHER, DK_HACKANDSLASHER, DK_SERVANTWEAPON, DK_VIGOR]
+    values: inferred
+    sources:
+      - https://forum.gamer.com.tw/C.php?bsn=4212&snA=435916
+      - https://forum.gamer.com.tw/C.php?bsn=4212&snA=435991
+      - https://freyawiki.ragnarevival.com/jobs/muhro/cheverlotte_s_guide_to_becoming_a_daring_dragon_knight
+      - https://irowiki.org/wiki/Dragon_Knight
+      - https://www.irowiki.org/wiki/RK
+    note: "四轉沒有怪物互擊專用的配點；素質沿用三轉風壓飛刃，特性參考 MuhRO 的 Madness Crusher 型 POW 110、CON 110。"
+  - jobs: [dragon_knight]
+    key: breath
+    style: 龍息
+    name: VIT+INT+DEX+STR
+    for: 騎龍用四轉龍息清怪
+    default: false
+    order: [str 40, vit 30, dex 30, str 50, vit 50, dex 40, int 30, str 60, vit 70, dex 50, agi 30, int 50, vit 80, dex 60, int 55, dex 62, dex 66, vit 100, int 80, dex 80, int 100, vit 120, int 120, agi 60, dex 90, agi 80, dex 100, agi 90, str 80, str 100, agi 100, luk 27]
+    traits: [pow 50, con 30, pow 80, con 70, pow 110, con 110, sta 72]
+    skills: [NV_BASIC 9, SM_BASH 5, SM_SWORD 1, SM_TWOHAND 5, SM_BASH 10, SM_TWOHAND 10, SM_MAGNUM 5, SM_RECOVERY 5, SM_PROVOKE 5, SM_ENDURE 3, SM_MAGNUM 10, SM_RECOVERY 10, KN_SPEARMASTERY 5, KN_PIERCE 5, KN_RIDING 1, KN_SPEARSTAB 5, LK_SPIRALPIERCE 5, KN_BRANDISHSPEAR 10, KN_CAVALIERMASTERY 5, LK_CONCENTRATION 5, KN_SPEARMASTERY 10, LK_AURABLADE 5, KN_PIERCE 10, LK_HEADCRUSH 5, KN_SPEARBOOMERANG 5, KN_AUTOCOUNTER 3, RK_DRAGONTRAINING 2, RK_DRAGONBREATH 10, RK_DRAGONTRAINING 5, RK_DRAGONBREATH_WATER 10, RK_RUNEMASTERY 10, RK_PHANTOMTHRUST 3, RK_HUNDREDSPEAR 10, ALL_FULL_THROTTLE 5, RK_ENCHANTBLADE 5, RK_PHANTOMTHRUST 5, RK_DRAGONHOWLING 5, RK_WINDCUTTER 4, DK_DRAGONIC_BREATH 10, DK_CHARGINGPIERCE 10, DK_DRAGONIC_AURA 10, DK_TWOHANDDEF 5, DK_HACKANDSLASHER 10, DK_MADNESS_CRUSHER 5, DK_SERVANTWEAPON 5, DK_SERVANT_W_SIGN 4]
+    main_skills: [DK_DRAGONIC_BREATH, DK_DRAGONIC_AURA, RK_DRAGONBREATH, RK_DRAGONBREATH_WATER]
+    values: sourced
+    sources:
+      - https://forum.gamer.com.tw/C.php?bsn=4212&snA=435916
+      - https://forum.gamer.com.tw/C.php?bsn=4212&snA=435991
+      - https://irowiki.org/wiki/Dragon_Knight
+      - https://freyawiki.ragnarevival.com/jobs/muhro/cheverlotte_s_guide_to_becoming_a_daring_dragon_knight
+      - https://wiki.muhro.eu/Hybrid_Dragon_Knight_Luxury_Sub-Guide_by_Sophie/Joan
+    note: "特性：iRO Wiki 是 POW 100、CON 100、STA 35；MuhRO 是 POW、CON 各 110，STA 放剩下的。"
+  - jobs: [crusader]
+    key: spear
+    style: 長矛
+    name: STR+AGI+VIT+DEX
+    for: 長矛加速普攻，聖十字攻擊打單隻
+    default: true
+    order: [str 40, agi 30, dex 30, str 60, vit 30, agi 50, dex 40, agi 70, str 70, vit 50, agi 80, vit 60, luk 30, dex 42]
+    skills: [NV_BASIC 9, SM_BASH 5, SM_SWORD 1, SM_TWOHAND 5, SM_BASH 10, SM_TWOHAND 10, SM_MAGNUM 5, SM_RECOVERY 5, SM_PROVOKE 5, SM_ENDURE 3, SM_MAGNUM 10, SM_RECOVERY 10, KN_SPEARMASTERY 5, KN_RIDING 1, KN_SPEARMASTERY 10, CR_SPEARQUICKEN 10, CR_TRUST 7, CR_HOLYCROSS 10, KN_CAVALIERMASTERY 5, CR_TRUST 10, CR_AUTOGUARD 3]
+    main_skills: [CR_SPEARQUICKEN, CR_HOLYCROSS, SM_BASH]
+    values: sourced
+    sources:
+      - https://irowiki.org/wiki/Crusader
+      - https://irowiki.org/classic/Crusader
+    note: "iRO Wiki 的 AGI-Spear 十字軍。"
+  - jobs: [crusader]
+    key: grandcross
+    style: 聖十字
+    name: INT+VIT+STR+DEX
+    for: 聚怪後用聖十字審判，自己會用治癒術
+    default: false
+    order: [str 40, vit 30, int 30, dex 20, int 50, vit 50, dex 30, int 70, str 50, vit 60, dex 40, int 80, vit 70, str 60, dex 50, luk 10, luk 18]
+    skills: [NV_BASIC 9, SM_BASH 5, SM_MAGNUM 10, SM_RECOVERY 5, SM_PROVOKE 5, SM_ENDURE 5, SM_BASH 10, SM_RECOVERY 10, SM_PROVOKE 10, SM_ENDURE 9, CR_TRUST 7, CR_HOLYCROSS 6, CR_TRUST 10, CR_GRANDCROSS 10, AL_CURE 1, AL_DP 3, AL_DEMONBANE 5, AL_HEAL 10, KN_RIDING 1, KN_CAVALIERMASTERY 2, KN_SPEARMASTERY 1]
+    main_skills: [CR_GRANDCROSS, CR_HOLYCROSS, AL_HEAL]
+    values: sourced
+    sources:
+      - https://irowiki.org/wiki/Crusader
+      - https://irowiki.org/classic/Crusader
+      - https://openpscalc.com/guides/crusader-grand-cross.html
+    note: "技能照 iRO classic 的 Grand Cross 型，騎乘術少 1 點換長矛熟練 1，三轉才有前置。聖十字審判會扣自己的 HP，要留意補血。"
+  - jobs: [crusader]
+    key: shield
+    style: 盾牌
+    name: STR+VIT+DEX+AGI
+    for: 迴旋盾擊遠距離攻擊，高防禦
+    default: false
+    order: [str 40, vit 40, dex 30, str 60, vit 60, dex 40, str 70, agi 20, vit 70, dex 50, str 80, vit 80, int 20, agi 30, str 85, luk 16]
+    skills: [NV_BASIC 9, SM_BASH 10, SM_RECOVERY 5, SM_PROVOKE 5, SM_ENDURE 5, SM_MAGNUM 9, SM_RECOVERY 10, SM_PROVOKE 10, SM_ENDURE 10, CR_AUTOGUARD 5, CR_SHIELDCHARGE 3, CR_SHIELDBOOMERANG 5, CR_TRUST 5, KN_RIDING 1, KN_CAVALIERMASTERY 5, CR_REFLECTSHIELD 10, CR_TRUST 10, CR_DEFENDER 5, CR_SHIELDCHARGE 5, CR_AUTOGUARD 7, KN_SPEARMASTERY 1]
+    main_skills: [CR_SHIELDBOOMERANG, CR_SHIELDCHARGE, CR_AUTOGUARD, CR_REFLECTSHIELD]
+    values: sourced
+    sources:
+      - https://irowiki.org/wiki/Crusader
+      - https://irowiki.org/classic/Crusader
+    note: "一定要裝盾牌。"
+  - jobs: [paladin]
+    key: spear
+    style: 長矛
+    name: STR+AGI+VIT+DEX
+    for: 長矛加速普攻，聖十字攻擊打單隻
+    default: true
+    order: [str 40, agi 30, dex 30, str 60, vit 30, agi 50, dex 40, agi 70, str 70, vit 50, agi 80, vit 60, luk 30, str 75, dex 44]
+    skills: [NV_BASIC 9, SM_BASH 5, SM_SWORD 1, SM_TWOHAND 5, SM_BASH 10, SM_TWOHAND 10, SM_MAGNUM 5, SM_RECOVERY 5, SM_PROVOKE 5, SM_ENDURE 3, SM_MAGNUM 10, SM_RECOVERY 10, KN_SPEARMASTERY 5, KN_RIDING 1, KN_SPEARMASTERY 10, CR_SPEARQUICKEN 10, CR_TRUST 7, CR_HOLYCROSS 6, KN_CAVALIERMASTERY 5, CR_TRUST 10, CR_AUTOGUARD 10, CR_SHIELDCHARGE 3, CR_SHIELDBOOMERANG 3, CR_REFLECTSHIELD 5, CR_GRANDCROSS 5, CR_HOLYCROSS 7]
+    main_skills: [CR_SPEARQUICKEN, CR_HOLYCROSS, CR_AUTOGUARD, SM_BASH]
+    values: sourced
+    sources:
+      - https://irowiki.org/wiki/Crusader
+      - https://irowiki.org/wiki/RG
+    note: "盾牌和聖十字審判的點數，是為了三轉的盾咒和靈感鋪路。"
+  - jobs: [paladin]
+    key: grandcross
+    style: 聖十字
+    name: INT+VIT+STR+DEX
+    for: 聚怪後用聖十字審判，自己會用治癒術
+    default: false
+    order: [str 40, vit 30, int 30, dex 20, int 50, vit 50, dex 30, int 70, str 50, vit 60, dex 40, int 80, vit 70, str 60, dex 50, luk 10, dex 60, luk 13]
+    skills: [NV_BASIC 9, SM_BASH 5, SM_MAGNUM 10, SM_RECOVERY 5, SM_PROVOKE 5, SM_ENDURE 5, SM_BASH 10, SM_RECOVERY 10, SM_PROVOKE 10, SM_ENDURE 9, CR_TRUST 7, CR_HOLYCROSS 6, CR_TRUST 10, CR_GRANDCROSS 10, AL_CURE 1, AL_DP 3, AL_DEMONBANE 5, AL_HEAL 10, KN_RIDING 1, CR_AUTOGUARD 5, CR_SHIELDCHARGE 3, CR_SHIELDBOOMERANG 3, CR_REFLECTSHIELD 5, KN_CAVALIERMASTERY 5, KN_SPEARMASTERY 1, AL_DEMONBANE 6]
+    main_skills: [CR_GRANDCROSS, CR_HOLYCROSS, AL_HEAL, CR_AUTOGUARD]
+    values: sourced
+    sources:
+      - https://irowiki.org/wiki/Crusader
+      - https://irowiki.org/classic/Paladin
+      - https://irowiki.org/wiki/RG
+    note: "iRO classic 的聖殿十字軍 INT 80-99、STR 1-20，是復興前的數字；復興後的頁面建議 STR 和 INT 都要。盾牌技能是三轉的前置。"
+  - jobs: [paladin]
+    key: shield
+    style: 盾牌
+    name: STR+VIT+DEX+AGI
+    for: 連續盾擊打單隻，高防禦
+    default: false
+    order: [str 40, vit 40, dex 30, str 60, vit 60, dex 40, str 70, agi 20, vit 70, dex 50, str 80, vit 80, int 20, agi 30, str 85, str 90, luk 16]
+    skills: [NV_BASIC 9, SM_BASH 10, SM_RECOVERY 5, SM_PROVOKE 5, SM_ENDURE 5, SM_MAGNUM 9, SM_RECOVERY 10, SM_PROVOKE 10, SM_ENDURE 10, CR_AUTOGUARD 5, CR_SHIELDCHARGE 3, CR_SHIELDBOOMERANG 5, PA_SHIELDCHAIN 5, KN_RIDING 1, KN_CAVALIERMASTERY 5, CR_REFLECTSHIELD 10, CR_TRUST 10, CR_DEFENDER 5, CR_AUTOGUARD 10, CR_HOLYCROSS 6, CR_GRANDCROSS 5, KN_SPEARMASTERY 1, CR_HOLYCROSS 9]
+    main_skills: [PA_SHIELDCHAIN, CR_SHIELDBOOMERANG, CR_AUTOGUARD, CR_REFLECTSHIELD]
+    values: sourced
+    sources:
+      - https://irowiki.org/wiki/Crusader
+      - https://irowiki.org/classic/Paladin
+      - https://irowiki.org/wiki/Rapid_Smiting
+    note: "聖十字的點數是三轉靈感的前置。PRO Wiki 的搜尋結果寫 STR 90-120、VIT 90-110、DEX 60-70，頁面打不開。"
+  - jobs: [royal_guard]
+    key: spear
+    style: 長矛
+    name: STR+LUK+AGI+VIT
+    for: 加農砲攻擊爆擊清怪
+    default: true
+    order: [str 40, agi 30, dex 30, str 60, vit 30, agi 50, dex 40, agi 70, str 70, vit 50, agi 80, vit 60, luk 30, dex 42, str 100, agi 90, luk 60, str 110, luk 90, str 120, vit 80, luk 110, str 125, int 30, luk 120, str 130, luk 125, int 50, vit 90, int 55, int 56]
+    skills: [NV_BASIC 9, SM_BASH 5, SM_SWORD 1, SM_TWOHAND 5, SM_BASH 10, SM_TWOHAND 10, SM_MAGNUM 5, SM_RECOVERY 5, SM_PROVOKE 5, SM_ENDURE 3, SM_MAGNUM 10, SM_RECOVERY 10, KN_SPEARMASTERY 5, KN_RIDING 1, KN_SPEARMASTERY 10, CR_SPEARQUICKEN 10, CR_TRUST 7, CR_HOLYCROSS 10, KN_CAVALIERMASTERY 5, CR_TRUST 10, CR_AUTOGUARD 3, LG_BANISHINGPOINT 5, LG_PINPOINTATTACK 1, LG_CANNONSPEAR 5, LG_MOONSLASHER 3, LG_OVERBRAND 5, LG_BANISHINGPOINT 10, LG_PINPOINTATTACK 5, LG_TRAMPLE 3, LG_PRESTIGE 5, LG_FORCEOFVANGUARD 5, ALL_FULL_THROTTLE 5, LG_RAGEBURST 1, LG_BANDING 5, LG_HESPERUSLIT 5, LG_EXEEDBREAK 5, LG_PIETY 5, LG_MOONSLASHER 5]
+    main_skills: [LG_CANNONSPEAR, LG_OVERBRAND, LG_BANISHINGPOINT, CR_SPEARQUICKEN]
+    values: sourced
+    sources:
+      - https://irowiki.org/wiki/RG
+      - https://ragnarok-guide-phillippines.blogspot.com/p/royal-guard-guide.html
+      - https://www.ptt.cc/bbs/RO/M.1467605097.A.B49.html
+    note: "iRO Wiki 的 Cannon Spear 配點：STR 125-130、AGI 80-100、VIT 80-100、INT 1-90、LUK 125-130。菲律賓指南的 Battle Spear 則是 LUK 低、DEX 中高；PTT 2016 年心得的搜尋摘要寫 STR 約 120、VIT 約 100、DEX 約 100。"
+  - jobs: [royal_guard]
+    key: grandcross
+    style: 聖十字
+    name: INT+DEX+VIT+AGI
+    for: 聖屬性魔法清怪，創世之光加聖十字審判
+    default: false
+    order: [str 40, vit 30, int 30, dex 20, int 50, vit 50, dex 30, int 70, str 50, vit 60, dex 40, int 80, vit 70, str 60, dex 50, luk 10, luk 18, int 100, dex 80, int 120, dex 100, agi 50, vit 80, agi 80, dex 110, int 125, vit 100, dex 120, int 130, agi 90, luk 40, luk 45]
+    skills: [NV_BASIC 9, SM_BASH 5, SM_MAGNUM 10, SM_RECOVERY 5, SM_PROVOKE 5, SM_ENDURE 5, SM_BASH 10, SM_RECOVERY 10, SM_PROVOKE 10, SM_ENDURE 9, CR_TRUST 7, CR_HOLYCROSS 6, CR_TRUST 10, CR_GRANDCROSS 10, AL_CURE 1, AL_DP 3, AL_DEMONBANE 5, AL_HEAL 10, KN_RIDING 1, KN_CAVALIERMASTERY 2, KN_SPEARMASTERY 1, LG_BANISHINGPOINT 10, LG_RAYOFGENESIS 10, LG_PIETY 5, LG_FORCEOFVANGUARD 5, LG_TRAMPLE 3, LG_PRESTIGE 5, ALL_FULL_THROTTLE 5, LG_PINPOINTATTACK 3, LG_RAGEBURST 1, LG_BANDING 5, LG_HESPERUSLIT 5, LG_PINPOINTATTACK 5, LG_MOONSLASHER 5, LG_EXEEDBREAK 5]
+    main_skills: [LG_BANISHINGPOINT, LG_RAYOFGENESIS, CR_GRANDCROSS, LG_PRESTIGE]
+    values: sourced
+    sources:
+      - https://irowiki.org/wiki/RG
+      - https://wiki.muhro.eu/Lxna%27s_Here_Comes_the_(Cross)_Rain_Again_Guide
+    note: "iRO Wiki 的 Genesis Ray 配點：INT 120-130、DEX 90 或 125、AGI 和 VIT 80-100。沒轉生的學不到靈感，多的點放長矛技能。"
+  - jobs: [royal_guard]
+    key: shield
+    style: 盾牌
+    name: STR+VIT+DEX+AGI
+    for: 大地毀滅清怪，重壓盾擊打單隻
+    default: false
+    order: [str 40, vit 40, dex 30, str 60, vit 60, dex 40, str 70, agi 20, vit 70, dex 50, str 80, vit 80, int 20, agi 30, str 85, luk 16, str 100, vit 100, dex 80, str 110, dex 100, vit 110, agi 60, str 120, int 40, agi 80, vit 120, dex 110, int 60, agi 90, luk 30, int 70, luk 58]
+    skills: [NV_BASIC 9, SM_BASH 10, SM_RECOVERY 5, SM_PROVOKE 5, SM_ENDURE 5, SM_MAGNUM 9, SM_RECOVERY 10, SM_PROVOKE 10, SM_ENDURE 10, CR_AUTOGUARD 5, CR_SHIELDCHARGE 3, CR_SHIELDBOOMERANG 5, CR_TRUST 5, KN_RIDING 1, KN_CAVALIERMASTERY 5, CR_REFLECTSHIELD 10, CR_TRUST 10, CR_DEFENDER 5, CR_SHIELDCHARGE 5, CR_AUTOGUARD 7, KN_SPEARMASTERY 1, LG_SHIELDPRESS 10, LG_REFLECTDAMAGE 3, LG_EARTHDRIVE 5, LG_SHIELDSPELL 3, LG_TRAMPLE 3, LG_PRESTIGE 5, LG_FORCEOFVANGUARD 5, LG_REFLECTDAMAGE 5, ALL_FULL_THROTTLE 5, LG_PIETY 5, LG_KINGS_GRACE 5, LG_BANISHINGPOINT 10, LG_PINPOINTATTACK 3, LG_RAGEBURST 1, LG_BANDING 4]
+    main_skills: [LG_EARTHDRIVE, LG_SHIELDPRESS, CR_SHIELDBOOMERANG, LG_PRESTIGE]
+    values: inferred
+    sources:
+      - https://ragnarok-guide-phillippines.blogspot.com/p/royal-guard-guide.html
+      - https://irowiki.org/wiki/RG
+    note: "菲律賓指南只寫高低，沒有數字；iRO Wiki 的 Earth Drive 型還是空的。數值依本機公式推算：大地毀滅看 STR 和 VIT。"
+  - jobs: [royal_guard_t]
+    key: spear
+    style: 長矛
+    name: STR+LUK+AGI+VIT
+    for: 加農砲攻擊爆擊清怪
+    default: true
+    order: [str 40, agi 30, dex 30, str 60, vit 30, agi 50, dex 40, agi 70, str 70, vit 50, agi 80, vit 60, luk 30, str 75, dex 44, str 100, agi 90, luk 60, str 110, luk 90, str 120, vit 80, luk 110, str 125, int 30, luk 120, str 130, luk 125, int 50, vit 90, int 55, int 61]
+    skills: [NV_BASIC 9, SM_BASH 5, SM_SWORD 1, SM_TWOHAND 5, SM_BASH 10, SM_TWOHAND 10, SM_MAGNUM 5, SM_RECOVERY 5, SM_PROVOKE 5, SM_ENDURE 3, SM_MAGNUM 10, SM_RECOVERY 10, KN_SPEARMASTERY 5, KN_RIDING 1, KN_SPEARMASTERY 10, CR_SPEARQUICKEN 10, CR_TRUST 7, CR_HOLYCROSS 6, KN_CAVALIERMASTERY 5, CR_TRUST 10, CR_AUTOGUARD 10, CR_SHIELDCHARGE 3, CR_SHIELDBOOMERANG 3, CR_REFLECTSHIELD 5, CR_GRANDCROSS 5, CR_HOLYCROSS 7, LG_BANISHINGPOINT 5, LG_PINPOINTATTACK 1, LG_CANNONSPEAR 5, LG_MOONSLASHER 3, LG_OVERBRAND 5, LG_SHIELDPRESS 3, LG_REFLECTDAMAGE 3, LG_EARTHDRIVE 2, LG_SHIELDSPELL 3, LG_RAYOFGENESIS 4, LG_PIETY 5, LG_INSPIRATION 5, LG_BANISHINGPOINT 10, LG_PINPOINTATTACK 5, LG_TRAMPLE 3, LG_PRESTIGE 5, ALL_FULL_THROTTLE 5, LG_FORCEOFVANGUARD 3]
+    main_skills: [LG_CANNONSPEAR, LG_OVERBRAND, LG_BANISHINGPOINT, CR_SPEARQUICKEN]
+    values: sourced
+    sources:
+      - https://irowiki.org/wiki/RG
+      - https://ragnarok-guide-phillippines.blogspot.com/p/royal-guard-guide.html
+      - https://www.ptt.cc/bbs/RO/M.1467605097.A.B49.html
+    note: "iRO Wiki 的 Cannon Spear 配點：STR 125-130、AGI 80-100、VIT 80-100、INT 1-90、LUK 125-130。菲律賓指南的 Battle Spear 則是 LUK 低、DEX 中高；PTT 2016 年心得的搜尋摘要寫 STR 約 120、VIT 約 100、DEX 約 100。"
+  - jobs: [royal_guard_t]
+    key: grandcross
+    style: 聖十字
+    name: INT+DEX+VIT+AGI
+    for: 聖屬性魔法清怪，創世之光加聖十字審判
+    default: false
+    order: [str 40, vit 30, int 30, dex 20, int 50, vit 50, dex 30, int 70, str 50, vit 60, dex 40, int 80, vit 70, str 60, dex 50, luk 10, dex 60, luk 13, int 100, dex 80, int 120, dex 100, agi 50, vit 80, agi 80, dex 110, int 125, vit 100, dex 120, int 130, agi 90, luk 40, luk 54]
+    skills: [NV_BASIC 9, SM_BASH 5, SM_MAGNUM 10, SM_RECOVERY 5, SM_PROVOKE 5, SM_ENDURE 5, SM_BASH 10, SM_RECOVERY 10, SM_PROVOKE 10, SM_ENDURE 9, CR_TRUST 7, CR_HOLYCROSS 6, CR_TRUST 10, CR_GRANDCROSS 10, AL_CURE 1, AL_DP 3, AL_DEMONBANE 5, AL_HEAL 10, KN_RIDING 1, CR_AUTOGUARD 5, CR_SHIELDCHARGE 3, CR_SHIELDBOOMERANG 3, CR_REFLECTSHIELD 5, KN_CAVALIERMASTERY 5, KN_SPEARMASTERY 1, AL_DEMONBANE 6, LG_BANISHINGPOINT 10, LG_RAYOFGENESIS 10, LG_PIETY 5, LG_SHIELDPRESS 3, LG_REFLECTDAMAGE 3, LG_EARTHDRIVE 2, LG_SHIELDSPELL 3, LG_INSPIRATION 5, LG_TRAMPLE 3, LG_PRESTIGE 5, LG_FORCEOFVANGUARD 5, ALL_FULL_THROTTLE 5, LG_EARTHDRIVE 5, LG_REFLECTDAMAGE 5, LG_KINGS_GRACE 5]
+    main_skills: [LG_BANISHINGPOINT, LG_RAYOFGENESIS, CR_GRANDCROSS, LG_PRESTIGE]
+    values: sourced
+    sources:
+      - https://irowiki.org/wiki/RG
+      - https://wiki.muhro.eu/Lxna%27s_Here_Comes_the_(Cross)_Rain_Again_Guide
+    note: "iRO Wiki 的 Genesis Ray 配點：INT 120-130、DEX 90 或 125、AGI 和 VIT 80-100。沒轉生的學不到靈感，多的點放長矛技能。"
+  - jobs: [royal_guard_t]
+    key: shield
+    style: 盾牌
+    name: STR+VIT+DEX+AGI
+    for: 大地毀滅清怪，重壓盾擊打單隻
+    default: false
+    order: [str 40, vit 40, dex 30, str 60, vit 60, dex 40, str 70, agi 20, vit 70, dex 50, str 80, vit 80, int 20, agi 30, str 85, str 90, luk 16, str 100, vit 100, dex 80, str 110, dex 100, vit 110, agi 60, str 120, int 40, agi 80, vit 120, dex 110, int 60, agi 90, luk 30, int 70, luk 65]
+    skills: [NV_BASIC 9, SM_BASH 10, SM_RECOVERY 5, SM_PROVOKE 5, SM_ENDURE 5, SM_MAGNUM 9, SM_RECOVERY 10, SM_PROVOKE 10, SM_ENDURE 10, CR_AUTOGUARD 5, CR_SHIELDCHARGE 3, CR_SHIELDBOOMERANG 5, PA_SHIELDCHAIN 5, KN_RIDING 1, KN_CAVALIERMASTERY 5, CR_REFLECTSHIELD 10, CR_TRUST 10, CR_DEFENDER 5, CR_AUTOGUARD 10, CR_HOLYCROSS 6, CR_GRANDCROSS 5, KN_SPEARMASTERY 1, CR_HOLYCROSS 9, LG_SHIELDPRESS 10, LG_REFLECTDAMAGE 3, LG_EARTHDRIVE 5, LG_SHIELDSPELL 3, LG_RAYOFGENESIS 4, LG_PIETY 5, LG_INSPIRATION 5, LG_TRAMPLE 3, LG_PRESTIGE 5, LG_FORCEOFVANGUARD 5, LG_REFLECTDAMAGE 5, ALL_FULL_THROTTLE 5, LG_KINGS_GRACE 5, LG_RAYOFGENESIS 10, LG_BANISHINGPOINT 3]
+    main_skills: [LG_EARTHDRIVE, LG_SHIELDPRESS, CR_SHIELDBOOMERANG, LG_PRESTIGE]
+    values: inferred
+    sources:
+      - https://ragnarok-guide-phillippines.blogspot.com/p/royal-guard-guide.html
+      - https://irowiki.org/wiki/RG
+    note: "菲律賓指南只寫高低，沒有數字；iRO Wiki 的 Earth Drive 型還是空的。數值依本機公式推算：大地毀滅看 STR 和 VIT。"
+  - jobs: [imperial_guard]
+    key: spear
+    style: 長矛
+    name: STR+LUK+AGI+VIT
+    for: 單手長矛加盾，爆擊範圍技能清怪
+    default: true
+    order: [str 40, agi 30, dex 30, str 60, vit 30, agi 50, dex 40, agi 70, str 70, vit 50, agi 80, vit 60, luk 30, str 75, dex 44, str 100, agi 90, luk 60, str 110, luk 90, str 120, vit 80, luk 110, str 125, int 30, luk 120, str 130, luk 125, int 50, vit 90, int 55, int 61]
+    traits: [pow 50, crt 30, pow 80, crt 70, pow 110, crt 110, con 72]
+    skills: [NV_BASIC 9, SM_BASH 5, SM_SWORD 1, SM_TWOHAND 5, SM_BASH 10, SM_TWOHAND 10, SM_MAGNUM 5, SM_RECOVERY 5, SM_PROVOKE 5, SM_ENDURE 3, SM_MAGNUM 10, SM_RECOVERY 10, KN_SPEARMASTERY 5, KN_RIDING 1, KN_SPEARMASTERY 10, CR_SPEARQUICKEN 10, CR_TRUST 7, CR_HOLYCROSS 6, KN_CAVALIERMASTERY 5, CR_TRUST 10, CR_AUTOGUARD 10, CR_SHIELDCHARGE 3, CR_SHIELDBOOMERANG 3, CR_REFLECTSHIELD 5, CR_GRANDCROSS 5, CR_HOLYCROSS 7, LG_BANISHINGPOINT 5, LG_PINPOINTATTACK 1, LG_CANNONSPEAR 5, LG_MOONSLASHER 3, LG_OVERBRAND 5, LG_SHIELDPRESS 3, LG_REFLECTDAMAGE 3, LG_EARTHDRIVE 2, LG_SHIELDSPELL 3, LG_RAYOFGENESIS 4, LG_PIETY 5, LG_INSPIRATION 5, LG_BANISHINGPOINT 10, LG_PINPOINTATTACK 5, LG_TRAMPLE 3, LG_PRESTIGE 5, ALL_FULL_THROTTLE 5, LG_FORCEOFVANGUARD 3, IG_SPEAR_SWORD_M 3, IG_ATTACK_STANCE 3, IG_OVERSLASH 5, IG_SHIELD_MASTERY 5, IG_SHIELD_SHOOTING 3, IG_RADIANT_SPEAR 10, IG_SPEAR_SWORD_M 10, IG_GRAND_JUDGEMENT 10, IG_OVERSLASH 10, IG_ATTACK_STANCE 5, IG_IMPERIAL_CROSS 5, IG_SHIELD_SHOOTING 4]
+    main_skills: [IG_RADIANT_SPEAR, LG_CANNONSPEAR, IG_OVERSLASH, IG_GRAND_JUDGEMENT, IG_ATTACK_STANCE, CR_SPEARQUICKEN]
+    values: sourced
+    sources:
+      - https://irowiki.org/wiki/RG
+      - https://irowiki.org/wiki/Imperial_Guard
+    note: "特性：iRO Wiki 寫 POW 100、CRT 97；這裡補到 110，剩下放 CON。技能順序是看本機技能樹和公式排的，沒有找到四轉長矛的技能點法。"
+  - jobs: [imperial_guard]
+    key: grandcross
+    style: 聖十字
+    name: INT+DEX+VIT+AGI
+    for: 聖十字雨清怪，聖屬性魔法
+    default: false
+    order: [str 40, vit 30, int 30, dex 20, int 50, vit 50, dex 30, int 70, str 50, vit 60, dex 40, int 80, vit 70, str 60, dex 50, luk 10, dex 60, luk 13, int 100, dex 80, int 120, dex 100, agi 50, vit 80, agi 80, dex 110, int 125, vit 100, dex 120, int 130, agi 90, luk 40, luk 54]
+    traits: [spl 50, con 30, spl 80, con 70, spl 110, con 110, sta 72]
+    skills: [NV_BASIC 9, SM_BASH 5, SM_MAGNUM 10, SM_RECOVERY 5, SM_PROVOKE 5, SM_ENDURE 5, SM_BASH 10, SM_RECOVERY 10, SM_PROVOKE 10, SM_ENDURE 9, CR_TRUST 7, CR_HOLYCROSS 6, CR_TRUST 10, CR_GRANDCROSS 10, AL_CURE 1, AL_DP 3, AL_DEMONBANE 5, AL_HEAL 10, KN_RIDING 1, CR_AUTOGUARD 5, CR_SHIELDCHARGE 3, CR_SHIELDBOOMERANG 3, CR_REFLECTSHIELD 5, KN_CAVALIERMASTERY 5, KN_SPEARMASTERY 1, AL_DEMONBANE 6, LG_BANISHINGPOINT 10, LG_RAYOFGENESIS 10, LG_PIETY 5, LG_SHIELDPRESS 3, LG_REFLECTDAMAGE 3, LG_EARTHDRIVE 2, LG_SHIELDSPELL 3, LG_INSPIRATION 5, LG_TRAMPLE 3, LG_PRESTIGE 5, LG_FORCEOFVANGUARD 5, ALL_FULL_THROTTLE 5, LG_EARTHDRIVE 5, LG_REFLECTDAMAGE 5, LG_KINGS_GRACE 5, IG_SHIELD_MASTERY 1, IG_CROSS_RAIN 10, IG_SHIELD_MASTERY 5, IG_HOLY_SHIELD 5, IG_JUDGEMENT_CROSS 10, IG_SPEAR_SWORD_M 7, IG_GUARD_STANCE 3, IG_IMPERIAL_PRESSURE 5, IG_SHIELD_MASTERY 10, IG_SPEAR_SWORD_M 10, IG_GUARDIAN_SHIELD 5, IG_GUARD_STANCE 4]
+    main_skills: [IG_CROSS_RAIN, IG_IMPERIAL_PRESSURE, IG_JUDGEMENT_CROSS, IG_HOLY_SHIELD, LG_RAYOFGENESIS]
+    values: sourced
+    sources:
+      - https://wiki.muhro.eu/Lxna%27s_Here_Comes_the_(Cross)_Rain_Again_Guide
+      - https://irowiki.org/wiki/RG
+      - https://irowiki.org/wiki/Imperial_Guard
+    note: "特性照 MuhRO Lxna 指南：SPL 110、CON 100-110、STA 72；素質只寫 INT 和 DEX 至少 120。"
+  - jobs: [imperial_guard]
+    key: shield
+    style: 盾牌
+    name: STR+VIT+DEX+AGI
+    for: 盾牌投擲遠距離清怪
+    default: false
+    order: [str 40, vit 40, dex 30, str 60, vit 60, dex 40, str 70, agi 20, vit 70, dex 50, str 80, vit 80, int 20, agi 30, str 85, str 90, luk 16, str 100, vit 100, dex 80, str 110, dex 100, vit 110, agi 60, str 120, int 40, agi 80, vit 120, dex 110, int 60, agi 90, luk 30, int 70, luk 65]
+    traits: [pow 50, con 30, pow 80, con 70, pow 110, con 110, sta 72]
+    skills: [NV_BASIC 9, SM_BASH 10, SM_RECOVERY 5, SM_PROVOKE 5, SM_ENDURE 5, SM_MAGNUM 9, SM_RECOVERY 10, SM_PROVOKE 10, SM_ENDURE 10, CR_AUTOGUARD 5, CR_SHIELDCHARGE 3, CR_SHIELDBOOMERANG 5, PA_SHIELDCHAIN 5, KN_RIDING 1, KN_CAVALIERMASTERY 5, CR_REFLECTSHIELD 10, CR_TRUST 10, CR_DEFENDER 5, CR_AUTOGUARD 10, CR_HOLYCROSS 6, CR_GRANDCROSS 5, KN_SPEARMASTERY 1, CR_HOLYCROSS 9, LG_SHIELDPRESS 10, LG_REFLECTDAMAGE 3, LG_EARTHDRIVE 5, LG_SHIELDSPELL 3, LG_RAYOFGENESIS 4, LG_PIETY 5, LG_INSPIRATION 5, LG_TRAMPLE 3, LG_PRESTIGE 5, LG_FORCEOFVANGUARD 5, LG_REFLECTDAMAGE 5, ALL_FULL_THROTTLE 5, LG_KINGS_GRACE 5, LG_RAYOFGENESIS 10, LG_BANISHINGPOINT 3, IG_SHIELD_MASTERY 5, IG_SPEAR_SWORD_M 3, IG_ATTACK_STANCE 2, IG_SHIELD_SHOOTING 5, IG_SHIELD_MASTERY 10, IG_ATTACK_STANCE 3, IG_OVERSLASH 10, IG_SPEAR_SWORD_M 10, IG_ATTACK_STANCE 5, IG_IMPERIAL_CROSS 5, IG_GUARD_STANCE 2, IG_GUARDIAN_SHIELD 5, IG_GUARD_STANCE 5, IG_GRAND_JUDGEMENT 4]
+    main_skills: [IG_SHIELD_SHOOTING, IG_OVERSLASH, LG_EARTHDRIVE, IG_ATTACK_STANCE]
+    values: inferred
+    sources:
+      - https://irowiki.org/wiki/Imperial_Guard
+      - https://ragnarok-guide-phillippines.blogspot.com/p/royal-guard-guide.html
+    note: "沒有找到盾牌型四轉的配點，素質和特性都是推算的。盾牌投擲會讓連續盾擊、重壓盾擊、大地毀滅變強 10 秒。"
+  - jobs: [merchant]
+    key: axe
+    style: 斧頭
+    name: AGI+STR+DEX
+    for: 普攻配金錢攻擊，單人練功
+    default: true
+    order: [str 30, agi 40, dex 20, str 40, agi 60, dex 30, str 60, agi 70, dex 40, vit 30, str 70, agi 80, vit 50, agi 85, luk 20, vit 60]
+    skills: [NV_BASIC 9, MC_INCCARRY 5, MC_DISCOUNT 3, MC_OVERCHARGE 10, MC_PUSHCART 10, MC_INCCARRY 10, MC_DISCOUNT 9, MC_MAMMONITE 10]
+    main_skills: [MC_MAMMONITE]
+    values: sourced
+    sources:
+      - https://irowiki.org/wiki/Merchant
+      - https://irowiki.org/wiki/Blacksmith
+    note: "iRO Wiki 的 40 級範例：STR 20、AGI 52、DEX 20。金錢攻擊會花 Zeny。"
+  - jobs: [merchant]
+    key: cart
+    style: 手推車
+    name: STR+VIT+DEX+AGI
+    for: 手推車攻擊聚怪練功
+    default: false
+    order: [str 40, agi 30, dex 20, str 50, vit 30, dex 30, str 60, vit 40, agi 40, str 70, dex 40, vit 60, str 80, dex 50, vit 70, str 90, luk 20, luk 26]
+    skills: [NV_BASIC 9, MC_INCCARRY 5, MC_DISCOUNT 3, MC_OVERCHARGE 10, MC_PUSHCART 10, MC_INCCARRY 10, MC_DISCOUNT 9, MC_MAMMONITE 10]
+    main_skills: [MC_MAMMONITE, MC_CARTREVOLUTION]
+    values: sourced
+    sources:
+      - https://irowiki.org/wiki/Merchant
+      - https://irowiki.org/wiki/Blacksmith
+      - https://irowiki.org/wiki/Alchemist
+    note: "鐵匠和鍊金術士都能接。手推車攻擊是任務技能，不花技能點，要找 NPC 學；沒學之前用金錢攻擊。"
+  - jobs: [merchant]
+    key: mado
+    style: 機甲
+    name: STR+DEX+VIT+AGI
+    for: 機甲路線的一轉，先靠金錢攻擊
+    default: false
+    order: [str 40, dex 30, agi 30, str 50, dex 40, vit 30, str 60, dex 50, vit 50, agi 40, str 70, dex 60, vit 60, dex 70, int 40, luk 10, luk 22]
+    skills: [NV_BASIC 9, MC_INCCARRY 5, MC_DISCOUNT 3, MC_OVERCHARGE 10, MC_PUSHCART 10, MC_INCCARRY 10, MC_DISCOUNT 9, MC_MAMMONITE 10]
+    main_skills: [MC_MAMMONITE]
+    values: inferred
+    sources:
+      - https://irowiki.org/wiki/Merchant
+      - https://freyawiki.ragnarevival.com/guides/muhro/cannon_meat_s_arm_cannon_triple_laser_guide
+    note: "機甲要到三轉才能搭。"
+  - jobs: [merchant]
+    key: cannon
+    style: 加農砲
+    name: STR+INT+DEX+VIT
+    for: 加農砲路線的一轉，先靠金錢攻擊
+    default: false
+    order: [str 40, agi 20, dex 30, int 20, str 50, dex 40, int 40, vit 30, str 60, dex 50, int 50, agi 40, str 70, vit 50, int 60, dex 60, luk 10, vit 54, luk 20]
+    skills: [NV_BASIC 9, MC_INCCARRY 5, MC_DISCOUNT 3, MC_OVERCHARGE 10, MC_PUSHCART 10, MC_INCCARRY 10, MC_DISCOUNT 9, MC_MAMMONITE 10]
+    main_skills: [MC_MAMMONITE]
+    values: inferred
+    sources:
+      - https://irowiki.org/wiki/Merchant
+      - https://irowiki.org/wiki/Geneticist
+    note: "加農砲要到三轉才有。"
+  - jobs: [merchant]
+    key: acid
+    style: 強酸瓶
+    name: STR+DEX+VIT+INT
+    for: 強酸瓶路線的一轉，先靠金錢攻擊
+    default: false
+    order: [str 40, vit 20, dex 30, int 20, str 50, vit 40, int 40, dex 40, str 60, vit 50, agi 20, int 50, str 70, dex 50, vit 60, str 80, agi 30, luk 20, int 55, luk 26]
+    skills: [NV_BASIC 9, MC_INCCARRY 5, MC_DISCOUNT 3, MC_OVERCHARGE 10, MC_PUSHCART 10, MC_INCCARRY 10, MC_DISCOUNT 9, MC_MAMMONITE 10]
+    main_skills: [MC_MAMMONITE]
+    values: inferred
+    sources:
+      - https://irowiki.org/wiki/Merchant
+      - https://irowiki.org/wiki/Alchemist
+    note: "丟瓶子要到二轉才有。"
+  - jobs: [blacksmith]
+    key: axe
+    style: 斧頭
+    name: AGI+STR+VIT+DEX
+    for: 速度激發加斧頭普攻，單人打怪
+    default: true
+    order: [str 30, agi 40, dex 20, str 40, agi 60, dex 30, str 60, agi 70, dex 40, vit 30, str 70, agi 80, vit 50, agi 85, luk 20, vit 60]
+    skills: [NV_BASIC 9, MC_INCCARRY 5, MC_DISCOUNT 3, MC_OVERCHARGE 10, MC_PUSHCART 10, MC_INCCARRY 10, MC_DISCOUNT 9, MC_MAMMONITE 10, BS_HAMMERFALL 2, BS_ADRENALINE 5, BS_HILTBINDING 1, BS_WEAPONRESEARCH 5, BS_OVERTHRUST 5, BS_WEAPONPERFECT 5, BS_WEAPONRESEARCH 10, BS_MAXIMIZE 5, BS_SKINTEMPER 5, BS_HAMMERFALL 5, BS_REPAIRWEAPON 1, BS_IRON 5, BS_STEEL 1, BS_FINDINGORE 1]
+    main_skills: [BS_ADRENALINE, BS_OVERTHRUST, BS_WEAPONPERFECT, MC_MAMMONITE]
+    values: sourced
+    sources:
+      - https://irowiki.org/wiki/Blacksmith
+      - https://irowiki.org/classic/Blacksmith
+      - https://openpscalc.com/guides/blacksmith-battle-smith.html
+    note: "素質在 iRO Wiki AGI 型的範圍內。最後幾點的鐵製造只是填滿。"
+  - jobs: [blacksmith]
+    key: cart
+    style: 手推車
+    name: STR+VIT+DEX+AGI
+    for: 手推車攻擊聚怪，金錢攻擊打單隻
+    default: false
+    order: [str 40, agi 30, dex 20, str 50, vit 30, dex 30, str 60, vit 40, agi 40, str 70, dex 40, vit 60, str 80, dex 50, vit 70, str 90, luk 20, luk 26]
+    skills: [NV_BASIC 9, MC_INCCARRY 5, MC_DISCOUNT 3, MC_OVERCHARGE 10, MC_PUSHCART 10, MC_INCCARRY 10, MC_DISCOUNT 9, MC_MAMMONITE 10, BS_HAMMERFALL 2, BS_ADRENALINE 5, BS_HILTBINDING 1, BS_WEAPONRESEARCH 5, BS_OVERTHRUST 5, BS_WEAPONPERFECT 5, BS_WEAPONRESEARCH 10, BS_HAMMERFALL 5, BS_MAXIMIZE 5, BS_SKINTEMPER 5, BS_REPAIRWEAPON 1, BS_IRON 5, BS_STEEL 1, BS_FINDINGORE 1]
+    main_skills: [MC_CARTREVOLUTION, MC_MAMMONITE, BS_OVERTHRUST, BS_ADRENALINE]
+    values: sourced
+    sources:
+      - https://irowiki.org/wiki/Blacksmith
+    note: "iRO Wiki 的 Cart Revolution 型。手推車攻擊是任務技能，不花技能點，要找 NPC 學。"
+  - jobs: [blacksmith]
+    key: mado
+    style: 機甲
+    name: STR+DEX+VIT+AGI
+    for: 機甲路線的二轉，先用普攻練
+    default: false
+    order: [str 40, dex 30, agi 30, str 50, dex 40, vit 30, str 60, dex 50, vit 50, agi 40, str 70, dex 60, vit 60, dex 70, int 40, luk 10, luk 22]
+    skills: [NV_BASIC 9, MC_INCCARRY 5, MC_DISCOUNT 3, MC_OVERCHARGE 10, MC_PUSHCART 10, MC_INCCARRY 10, MC_DISCOUNT 9, MC_MAMMONITE 10, BS_HAMMERFALL 2, BS_ADRENALINE 5, BS_HILTBINDING 1, BS_WEAPONRESEARCH 5, BS_OVERTHRUST 5, BS_WEAPONPERFECT 5, BS_WEAPONRESEARCH 10, BS_MAXIMIZE 5, BS_SKINTEMPER 5, BS_HAMMERFALL 5, BS_REPAIRWEAPON 1, BS_IRON 5, BS_STEEL 1, BS_FINDINGORE 1]
+    main_skills: [BS_ADRENALINE, BS_OVERTHRUST, BS_WEAPONPERFECT, MC_MAMMONITE]
+    values: inferred
+    sources:
+      - https://irowiki.org/wiki/Blacksmith
+      - https://freyawiki.ragnarevival.com/guides/muhro/cannon_meat_s_arm_cannon_triple_laser_guide
+    note: "沒有機甲型二轉的配點資料。"
+  - jobs: [blacksmith]
+    key: forge
+    style: 鍛造
+    name: DEX+LUK
+    for: 純鍛造，不能打怪
+    default: false
+    order: [dex 50, luk 50, dex 80, luk 80, dex 99, luk 99, str 9]
+    skills: [NV_BASIC 9, MC_INCCARRY 5, MC_DISCOUNT 3, MC_OVERCHARGE 10, MC_PUSHCART 10, MC_INCCARRY 10, MC_DISCOUNT 9, MC_MAMMONITE 10, BS_HILTBINDING 1, BS_IRON 1, BS_STEEL 1, BS_FINDINGORE 1, BS_IRON 5, BS_STEEL 5, BS_ENCHANTEDSTONE 5, BS_ORIDEOCON 5, BS_WEAPONRESEARCH 10, BS_DAGGER 3, BS_SWORD 3, BS_AXE 3, BS_KNUCKLE 3, BS_MACE 3, BS_TWOHANDSWORD 2]
+    main_skills: [BS_WEAPONRESEARCH, BS_ORIDEOCON]
+    values: sourced
+    sources:
+      - https://irowiki.org/wiki/Blacksmith
+      - https://irowiki.org/classic/Blacksmith
+    note: "照戰鬥型練上來，再洗點換成這套。iRO Wiki 說這個配法現在已經不實用。"
+  - jobs: [whitesmith]
+    key: axe
+    style: 斧頭
+    name: AGI+STR+VIT+DEX
+    for: 速度激發加斧頭普攻，單人打怪
+    default: true
+    order: [str 30, agi 40, dex 20, str 40, agi 60, dex 30, str 60, agi 70, dex 40, vit 30, str 70, agi 80, vit 50, agi 85, luk 20, str 78, dex 45, vit 54]
+    skills: [NV_BASIC 9, MC_INCCARRY 5, MC_DISCOUNT 3, MC_OVERCHARGE 10, MC_PUSHCART 10, MC_INCCARRY 10, MC_DISCOUNT 9, MC_MAMMONITE 10, BS_HAMMERFALL 2, BS_ADRENALINE 5, BS_HILTBINDING 1, BS_WEAPONRESEARCH 5, BS_OVERTHRUST 5, BS_WEAPONPERFECT 5, BS_WEAPONRESEARCH 10, BS_SKINTEMPER 3, WS_MELTDOWN 10, WS_OVERTHRUSTMAX 5, BS_MAXIMIZE 5, BS_HAMMERFALL 5, BS_SKINTEMPER 5, WS_WEAPONREFINE 9, BS_REPAIRWEAPON 1, BS_IRON 1, BS_STEEL 1, BS_FINDINGORE 1]
+    main_skills: [BS_ADRENALINE, BS_OVERTHRUST, BS_WEAPONPERFECT, WS_MELTDOWN, WS_OVERTHRUSTMAX, MC_MAMMONITE]
+    values: sourced
+    sources:
+      - https://irowiki.org/wiki/Blacksmith
+      - https://irowiki.org/classic/Mastersmith
+    note: "復興前的 iRO classic 是 STR 100-120（含加成）、AGI 70-80+、DEX 50-70。沒點手推車終結技，因為前置的手推車攻擊、改裝手推車是任務技能，沒解任務會卡住；武器精練只是填滿。"
+  - jobs: [whitesmith]
+    key: cart
+    style: 手推車
+    name: STR+VIT+DEX+AGI
+    for: 手推車終結技打單隻
+    default: false
+    order: [str 40, agi 30, dex 20, str 50, vit 30, dex 30, str 60, vit 40, agi 40, str 70, dex 40, vit 60, str 80, dex 50, vit 70, str 90, luk 20, agi 50, luk 23, luk 24]
+    skills: [NV_BASIC 9, MC_INCCARRY 5, MC_DISCOUNT 3, MC_OVERCHARGE 10, MC_PUSHCART 10, MC_INCCARRY 10, MC_DISCOUNT 9, MC_MAMMONITE 10, BS_HAMMERFALL 2, BS_ADRENALINE 3, BS_OVERTHRUST 5, BS_HILTBINDING 1, BS_HAMMERFALL 5, MC_CARTREVOLUTION 1, MC_CHANGECART 1, WS_CARTBOOST 1, WS_CARTTERMINATION 10, BS_WEAPONRESEARCH 2, BS_WEAPONPERFECT 5, BS_ADRENALINE 5, BS_WEAPONRESEARCH 10, WS_OVERTHRUSTMAX 5, BS_SKINTEMPER 3, WS_MELTDOWN 10, BS_MAXIMIZE 5, BS_SKINTEMPER 4, BS_IRON 1, BS_STEEL 1, BS_FINDINGORE 1]
+    main_skills: [WS_CARTTERMINATION, WS_CARTBOOST, BS_ADRENALINE, BS_OVERTHRUST, MC_CARTREVOLUTION]
+    values: sourced
+    sources:
+      - https://irowiki.org/classic/Mastersmith
+      - https://irowiki.org/wiki/Blacksmith
+    note: "iRO classic 的 Hybrid Battle 是復興前配點：STR 110-130（含加成）、AGI 和 VIT 50-80、DEX 50-70。手推車要裝滿才痛。手推車攻擊、改裝手推車是任務技能，不花技能點，要找 NPC 學；沒學就學不到手推車加速和手推車終結技。"
+  - jobs: [whitesmith]
+    key: mado
+    style: 機甲
+    name: STR+DEX+VIT+AGI
+    for: 機甲路線的進階二轉，先用普攻練
+    default: false
+    order: [str 40, dex 30, agi 30, str 50, dex 40, vit 30, str 60, dex 50, vit 50, agi 40, str 70, dex 60, vit 60, dex 70, int 40, luk 10, vit 65, dex 75, luk 12]
+    skills: [NV_BASIC 9, MC_INCCARRY 5, MC_DISCOUNT 3, MC_OVERCHARGE 10, MC_PUSHCART 10, MC_INCCARRY 10, MC_DISCOUNT 9, MC_MAMMONITE 10, BS_HAMMERFALL 2, BS_ADRENALINE 5, BS_HILTBINDING 1, BS_WEAPONRESEARCH 5, BS_OVERTHRUST 5, BS_WEAPONPERFECT 5, BS_WEAPONRESEARCH 10, BS_SKINTEMPER 3, WS_MELTDOWN 10, WS_OVERTHRUSTMAX 5, BS_MAXIMIZE 5, BS_HAMMERFALL 5, BS_SKINTEMPER 5, WS_WEAPONREFINE 9, BS_REPAIRWEAPON 1, BS_IRON 1, BS_STEEL 1, BS_FINDINGORE 1]
+    main_skills: [BS_ADRENALINE, BS_OVERTHRUST, BS_WEAPONPERFECT, WS_MELTDOWN, MC_MAMMONITE]
+    values: inferred
+    sources:
+      - https://irowiki.org/wiki/Blacksmith
+      - https://freyawiki.ragnarevival.com/guides/muhro/cannon_meat_s_arm_cannon_triple_laser_guide
+    note: "沒有機甲型二轉的配點資料。"
+  - jobs: [whitesmith]
+    key: forge
+    style: 鍛造
+    name: DEX+LUK
+    for: 純鍛造加武器精練，不能打怪
+    default: false
+    order: [dex 50, luk 50, dex 80, luk 80, dex 99, luk 99, str 9, int 9, vit 9, str 16]
+    skills: [NV_BASIC 9, MC_INCCARRY 5, MC_DISCOUNT 3, MC_OVERCHARGE 10, MC_PUSHCART 10, MC_INCCARRY 10, MC_DISCOUNT 9, MC_MAMMONITE 10, BS_HILTBINDING 1, BS_IRON 1, BS_STEEL 1, BS_FINDINGORE 1, BS_IRON 5, BS_STEEL 5, BS_ENCHANTEDSTONE 5, BS_ORIDEOCON 5, BS_WEAPONRESEARCH 10, WS_WEAPONREFINE 10, BS_DAGGER 3, BS_SWORD 3, BS_AXE 3, BS_KNUCKLE 3, BS_MACE 3, BS_TWOHANDSWORD 3, BS_SPEAR 3, BS_HAMMERFALL 2, BS_ADRENALINE 4]
+    main_skills: [BS_WEAPONRESEARCH, BS_ORIDEOCON, WS_WEAPONREFINE]
+    values: sourced
+    sources:
+      - https://irowiki.org/wiki/Blacksmith
+      - https://irowiki.org/classic/Blacksmith
+    note: "照戰鬥型練上來，再洗點換成這套。iRO Wiki 說這個配法現在已經不實用。"
+  - jobs: [mechanic]
+    key: axe
+    style: 斧頭
+    name: STR+VIT+AGI+DEX
+    for: 斧頭站著打，戰斧颶風清怪
+    default: true
+    order: [str 30, agi 40, dex 20, str 40, agi 60, dex 30, str 60, agi 70, dex 40, vit 30, str 70, agi 80, vit 50, agi 85, luk 20, vit 60, str 100, vit 80, agi 90, dex 70, str 110, vit 100, dex 90, agi 100, str 120, luk 60, dex 100, int 40, luk 80, vit 110, luk 100, int 55, int 62]
+    skills: [NV_BASIC 9, MC_INCCARRY 5, MC_DISCOUNT 3, MC_OVERCHARGE 10, MC_PUSHCART 10, MC_INCCARRY 10, MC_DISCOUNT 9, MC_MAMMONITE 10, BS_HAMMERFALL 2, BS_ADRENALINE 5, BS_HILTBINDING 1, BS_WEAPONRESEARCH 5, BS_OVERTHRUST 5, BS_WEAPONPERFECT 5, BS_WEAPONRESEARCH 10, BS_MAXIMIZE 5, BS_SKINTEMPER 5, BS_HAMMERFALL 5, BS_REPAIRWEAPON 1, BS_IRON 5, BS_STEEL 1, BS_FINDINGORE 1, NC_TRAININGAXE 1, NC_AXETORNADO 5, NC_TRAININGAXE 10, NC_MADOLICENCE 5, NC_MAINFRAME 4, NC_AXEBOOMERANG 5, ALL_FULL_THROTTLE 5, NC_RESEARCHFE 5, NC_POWERSWING 10, NC_MAGMA_ERUPTION 5, NC_SILVERSNIPER 5, NC_MAGICDECOY 5, NC_REPAIR 5]
+    main_skills: [NC_AXETORNADO, NC_AXEBOOMERANG, BS_ADRENALINE, BS_OVERTHRUST]
+    values: inferred
+    sources:
+      - https://irowiki.org/wiki/Mechanic
+    note: "iRO Wiki 的斧頭型標示過時：STR 100、AGI 80-100、VIT 93-100、INT 20-40、DEX 80-100、LUK 20-40，2025 版還是空的。200 級的多餘點數放 STR 和 LUK；本機的戰斧颶風傷害會加 VIT。"
+  - jobs: [mechanic]
+    key: cart
+    style: 手推車
+    name: STR+VIT+AGI+DEX
+    for: 戰斧颶風清怪，金錢攻擊打單隻
+    default: false
+    order: [str 40, agi 30, dex 20, str 50, vit 30, dex 30, str 60, vit 40, agi 40, str 70, dex 40, vit 60, str 80, dex 50, vit 70, str 90, luk 20, luk 26, str 100, vit 80, agi 90, dex 70, str 110, vit 100, dex 90, agi 100, str 120, luk 60, dex 100, int 40, luk 80, vit 110, luk 100, int 55, int 62]
+    skills: [NV_BASIC 9, MC_INCCARRY 5, MC_DISCOUNT 3, MC_OVERCHARGE 10, MC_PUSHCART 10, MC_INCCARRY 10, MC_DISCOUNT 9, MC_MAMMONITE 10, BS_HAMMERFALL 2, BS_ADRENALINE 5, BS_HILTBINDING 1, BS_WEAPONRESEARCH 5, BS_OVERTHRUST 5, BS_WEAPONPERFECT 5, BS_WEAPONRESEARCH 10, BS_HAMMERFALL 5, BS_MAXIMIZE 5, BS_SKINTEMPER 5, BS_REPAIRWEAPON 1, BS_IRON 5, BS_STEEL 1, BS_FINDINGORE 1, NC_TRAININGAXE 1, NC_AXETORNADO 5, NC_TRAININGAXE 10, NC_MADOLICENCE 5, NC_MAINFRAME 4, NC_AXEBOOMERANG 5, ALL_FULL_THROTTLE 5, NC_RESEARCHFE 5, NC_POWERSWING 10, NC_MAGMA_ERUPTION 5, NC_SILVERSNIPER 5, NC_MAGICDECOY 5, NC_REPAIR 5]
+    main_skills: [NC_AXETORNADO, MC_MAMMONITE, BS_ADRENALINE]
+    values: inferred
+    sources:
+      - https://irowiki.org/wiki/Mechanic
+    note: "沒轉生的學不到手推車終結技，三轉後和斧頭型幾乎一樣。"
+  - jobs: [mechanic]
+    key: mado
+    style: 機甲
+    name: DEX+INT+STR+VIT
+    for: 搭機甲用加農砲清怪
+    default: false
+    order: [str 40, dex 30, agi 30, str 50, dex 40, vit 30, str 60, dex 50, vit 50, agi 40, str 70, dex 60, vit 60, dex 70, int 40, luk 10, luk 22, dex 100, str 80, vit 80, int 60, dex 110, int 90, dex 120, str 90, vit 90, int 110, int 120, agi 60, dex 130, luk 30, str 100, luk 45]
+    skills: [NV_BASIC 9, MC_INCCARRY 5, MC_DISCOUNT 3, MC_OVERCHARGE 10, MC_PUSHCART 10, MC_INCCARRY 10, MC_DISCOUNT 9, MC_MAMMONITE 10, BS_HAMMERFALL 2, BS_ADRENALINE 5, BS_HILTBINDING 1, BS_WEAPONRESEARCH 5, BS_OVERTHRUST 5, BS_WEAPONPERFECT 5, BS_WEAPONRESEARCH 10, BS_MAXIMIZE 5, BS_SKINTEMPER 5, BS_HAMMERFALL 5, BS_REPAIRWEAPON 1, BS_IRON 5, BS_STEEL 1, BS_FINDINGORE 1, NC_MADOLICENCE 5, NC_BOOSTKNUCKLE 5, NC_VULCANARM 3, NC_FLAMELAUNCHER 2, NC_COLDSLOWER 2, NC_ARMSCANNON 5, NC_ACCELERATION 1, NC_HOVERING 1, NC_MAINFRAME 4, NC_SELFDESTRUCTION 2, NC_EMERGENCYCOOL 1, NC_SHAPESHIFT 4, NC_F_SIDESLIDE 1, NC_REPAIR 5, ALL_FULL_THROTTLE 5, NC_RESEARCHFE 5, NC_ACCELERATION 3, NC_PILEBUNKER 3, NC_COLDSLOWER 3, NC_FLAMELAUNCHER 3, NC_INFRAREDSCAN 1, NC_ANALYZE 3, NC_MAGNETICFIELD 2, NC_NEUTRALBARRIER 3, NC_B_SIDESLIDE 1, NC_SELFDESTRUCTION 3]
+    main_skills: [NC_ARMSCANNON, NC_VULCANARM, NC_BOOSTKNUCKLE, NC_EMERGENCYCOOL]
+    values: sourced
+    sources:
+      - https://freyawiki.ragnarevival.com/guides/muhro/cannon_meat_s_arm_cannon_triple_laser_guide
+      - https://irowiki.org/wiki/Mechanic
+    note: "Cannon Meat 指南 1-200 級：STR 90+、VIT 90、INT 120+、DEX 120+；AGI 到 60 是照 iRO Wiki。要機甲、燃料和砲彈，不適合當預設。"
+  - jobs: [mechanic_t]
+    key: axe
+    style: 斧頭
+    name: STR+VIT+AGI+DEX
+    for: 斧頭站著打，戰斧颶風清怪
+    default: true
+    order: [str 30, agi 40, dex 20, str 40, agi 60, dex 30, str 60, agi 70, dex 40, vit 30, str 70, agi 80, vit 50, agi 85, luk 20, str 78, dex 45, vit 54, str 100, vit 80, agi 90, dex 70, str 110, vit 100, dex 90, agi 100, str 120, luk 60, dex 100, int 40, luk 80, vit 110, luk 100, int 55, int 69]
+    skills: [NV_BASIC 9, MC_INCCARRY 5, MC_DISCOUNT 3, MC_OVERCHARGE 10, MC_PUSHCART 10, MC_INCCARRY 10, MC_DISCOUNT 9, MC_MAMMONITE 10, BS_HAMMERFALL 2, BS_ADRENALINE 5, BS_HILTBINDING 1, BS_WEAPONRESEARCH 5, BS_OVERTHRUST 5, BS_WEAPONPERFECT 5, BS_WEAPONRESEARCH 10, BS_SKINTEMPER 3, WS_MELTDOWN 10, WS_OVERTHRUSTMAX 5, BS_MAXIMIZE 5, BS_HAMMERFALL 5, BS_SKINTEMPER 5, WS_WEAPONREFINE 9, BS_REPAIRWEAPON 1, BS_IRON 1, BS_STEEL 1, BS_FINDINGORE 1, NC_TRAININGAXE 1, NC_AXETORNADO 5, NC_TRAININGAXE 10, NC_MADOLICENCE 5, NC_MAINFRAME 4, NC_AXEBOOMERANG 5, ALL_FULL_THROTTLE 5, NC_RESEARCHFE 5, NC_POWERSWING 10, NC_MAGMA_ERUPTION 5, NC_SILVERSNIPER 5, NC_MAGICDECOY 5, NC_REPAIR 5]
+    main_skills: [NC_AXETORNADO, NC_AXEBOOMERANG, BS_ADRENALINE, BS_OVERTHRUST]
+    values: inferred
+    sources:
+      - https://irowiki.org/wiki/Mechanic
+    note: "iRO Wiki 的斧頭型標示過時：STR 100、AGI 80-100、VIT 93-100、INT 20-40、DEX 80-100、LUK 20-40，2025 版還是空的。200 級的多餘點數放 STR 和 LUK；本機的戰斧颶風傷害會加 VIT。"
+  - jobs: [mechanic_t]
+    key: cart
+    style: 手推車
+    name: STR+VIT+AGI+DEX
+    for: 戰斧颶風清怪，手推車終結技打單隻
+    default: false
+    order: [str 40, agi 30, dex 20, str 50, vit 30, dex 30, str 60, vit 40, agi 40, str 70, dex 40, vit 60, str 80, dex 50, vit 70, str 90, luk 20, agi 50, luk 23, luk 24, str 100, vit 80, agi 90, dex 70, str 110, vit 100, dex 90, agi 100, str 120, luk 60, dex 100, int 40, luk 80, vit 110, luk 100, int 55, int 69]
+    skills: [NV_BASIC 9, MC_INCCARRY 5, MC_DISCOUNT 3, MC_OVERCHARGE 10, MC_PUSHCART 10, MC_INCCARRY 10, MC_DISCOUNT 9, MC_MAMMONITE 10, BS_HAMMERFALL 2, BS_ADRENALINE 3, BS_OVERTHRUST 5, BS_HILTBINDING 1, BS_HAMMERFALL 5, MC_CARTREVOLUTION 1, MC_CHANGECART 1, WS_CARTBOOST 1, WS_CARTTERMINATION 10, BS_WEAPONRESEARCH 2, BS_WEAPONPERFECT 5, BS_ADRENALINE 5, BS_WEAPONRESEARCH 10, WS_OVERTHRUSTMAX 5, BS_SKINTEMPER 3, WS_MELTDOWN 10, BS_MAXIMIZE 5, BS_SKINTEMPER 4, BS_IRON 1, BS_STEEL 1, BS_FINDINGORE 1, NC_TRAININGAXE 1, NC_AXETORNADO 5, NC_TRAININGAXE 10, NC_MADOLICENCE 5, NC_MAINFRAME 4, NC_AXEBOOMERANG 5, ALL_FULL_THROTTLE 5, NC_RESEARCHFE 5, NC_POWERSWING 10, NC_MAGMA_ERUPTION 5, NC_SILVERSNIPER 5, NC_MAGICDECOY 5, NC_REPAIR 5]
+    main_skills: [NC_AXETORNADO, WS_CARTTERMINATION, BS_ADRENALINE]
+    values: inferred
+    sources:
+      - https://irowiki.org/wiki/Mechanic
+    note: "iRO Wiki 說 Axe/HSCR 型打一般怪很差，適合 MVP 和 PVP。"
+  - jobs: [mechanic_t]
+    key: mado
+    style: 機甲
+    name: DEX+INT+STR+VIT
+    for: 搭機甲用加農砲清怪
+    default: false
+    order: [str 40, dex 30, agi 30, str 50, dex 40, vit 30, str 60, dex 50, vit 50, agi 40, str 70, dex 60, vit 60, dex 70, int 40, luk 10, vit 65, dex 75, luk 12, dex 100, str 80, vit 80, int 60, dex 110, int 90, dex 120, str 90, vit 90, int 110, int 120, agi 60, dex 130, luk 30, str 100, luk 54]
+    skills: [NV_BASIC 9, MC_INCCARRY 5, MC_DISCOUNT 3, MC_OVERCHARGE 10, MC_PUSHCART 10, MC_INCCARRY 10, MC_DISCOUNT 9, MC_MAMMONITE 10, BS_HAMMERFALL 2, BS_ADRENALINE 5, BS_HILTBINDING 1, BS_WEAPONRESEARCH 5, BS_OVERTHRUST 5, BS_WEAPONPERFECT 5, BS_WEAPONRESEARCH 10, BS_SKINTEMPER 3, WS_MELTDOWN 10, WS_OVERTHRUSTMAX 5, BS_MAXIMIZE 5, BS_HAMMERFALL 5, BS_SKINTEMPER 5, WS_WEAPONREFINE 9, BS_REPAIRWEAPON 1, BS_IRON 1, BS_STEEL 1, BS_FINDINGORE 1, NC_MADOLICENCE 5, NC_BOOSTKNUCKLE 5, NC_VULCANARM 3, NC_FLAMELAUNCHER 2, NC_COLDSLOWER 2, NC_ARMSCANNON 5, NC_ACCELERATION 1, NC_HOVERING 1, NC_MAINFRAME 4, NC_SELFDESTRUCTION 2, NC_EMERGENCYCOOL 1, NC_SHAPESHIFT 4, NC_F_SIDESLIDE 1, NC_REPAIR 5, ALL_FULL_THROTTLE 5, NC_RESEARCHFE 5, NC_ACCELERATION 3, NC_PILEBUNKER 3, NC_COLDSLOWER 3, NC_FLAMELAUNCHER 3, NC_INFRAREDSCAN 1, NC_ANALYZE 3, NC_MAGNETICFIELD 2, NC_NEUTRALBARRIER 3, NC_B_SIDESLIDE 1, NC_SELFDESTRUCTION 3]
+    main_skills: [NC_ARMSCANNON, NC_VULCANARM, NC_BOOSTKNUCKLE, NC_EMERGENCYCOOL]
+    values: sourced
+    sources:
+      - https://freyawiki.ragnarevival.com/guides/muhro/cannon_meat_s_arm_cannon_triple_laser_guide
+      - https://irowiki.org/wiki/Mechanic
+    note: "Cannon Meat 指南 1-200 級：STR 90+、VIT 90、INT 120+、DEX 120+；AGI 到 60 是照 iRO Wiki。要機甲、燃料和砲彈，不適合當預設。"
+  - jobs: [meister]
+    key: axe
+    style: 斧頭
+    name: STR+VIT+AGI+DEX
+    for: 斧頭近戰，強力粉碎清怪
+    default: true
+    order: [str 30, agi 40, dex 20, str 40, agi 60, dex 30, str 60, agi 70, dex 40, vit 30, str 70, agi 80, vit 50, agi 85, luk 20, str 78, dex 45, vit 54, str 100, vit 80, agi 90, dex 70, str 110, vit 100, dex 90, agi 100, str 120, luk 60, dex 100, int 40, luk 80, vit 110, luk 100, int 55, int 69]
+    traits: [pow 50, con 30, pow 80, con 70, pow 110, con 110, sta 72]
+    skills: [NV_BASIC 9, MC_INCCARRY 5, MC_DISCOUNT 3, MC_OVERCHARGE 10, MC_PUSHCART 10, MC_INCCARRY 10, MC_DISCOUNT 9, MC_MAMMONITE 10, BS_HAMMERFALL 2, BS_ADRENALINE 5, BS_HILTBINDING 1, BS_WEAPONRESEARCH 5, BS_OVERTHRUST 5, BS_WEAPONPERFECT 5, BS_WEAPONRESEARCH 10, BS_SKINTEMPER 3, WS_MELTDOWN 10, WS_OVERTHRUSTMAX 5, BS_MAXIMIZE 5, BS_HAMMERFALL 5, BS_SKINTEMPER 5, WS_WEAPONREFINE 9, BS_REPAIRWEAPON 1, BS_IRON 1, BS_STEEL 1, BS_FINDINGORE 1, NC_TRAININGAXE 1, NC_AXETORNADO 5, NC_TRAININGAXE 10, NC_MADOLICENCE 5, NC_MAINFRAME 4, NC_AXEBOOMERANG 5, ALL_FULL_THROTTLE 5, NC_RESEARCHFE 5, NC_POWERSWING 10, NC_MAGMA_ERUPTION 5, NC_SILVERSNIPER 5, NC_MAGICDECOY 5, NC_REPAIR 5, MT_TWOAXEDEF 5, MT_AXE_STOMP 5, MT_MIGHTY_SMASH 10, MT_RUSH_QUAKE 10, MT_TWOAXEDEF 10, MT_RUSH_STRIKE 5, MT_POWERFUL_SWING 5, MT_M_MACHINE 1, MT_ABR_M 5, MT_SUMMON_ABR_BATTLE_WARIOR 4, MT_SUMMON_ABR_DUAL_CANNON 4]
+    main_skills: [MT_MIGHTY_SMASH, MT_AXE_STOMP, NC_AXETORNADO, MT_RUSH_QUAKE, BS_ADRENALINE]
+    values: inferred
+    sources:
+      - https://forum.gamer.com.tw/C.php?bsn=4212&snA=435506
+      - https://irowiki.org/wiki/Meister
+      - https://irowiki.org/wiki/Mighty_Smash
+      - https://irowiki.org/wiki/Mechanic
+    note: "iRO Wiki 的斧頭型四轉還是空的。強力粉碎在本機資料不能爆擊，所以特性放 POW 和 CON，不放 CRT。"
+  - jobs: [meister]
+    key: cart
+    style: 手推車
+    name: STR+VIT+AGI+DEX
+    for: 強力粉碎清怪，手推車終結技打單隻
+    default: false
+    order: [str 40, agi 30, dex 20, str 50, vit 30, dex 30, str 60, vit 40, agi 40, str 70, dex 40, vit 60, str 80, dex 50, vit 70, str 90, luk 20, agi 50, luk 23, luk 24, str 100, vit 80, agi 90, dex 70, str 110, vit 100, dex 90, agi 100, str 120, luk 60, dex 100, int 40, luk 80, vit 110, luk 100, int 55, int 69]
+    traits: [pow 50, con 30, pow 80, con 70, pow 110, con 110, sta 72]
+    skills: [NV_BASIC 9, MC_INCCARRY 5, MC_DISCOUNT 3, MC_OVERCHARGE 10, MC_PUSHCART 10, MC_INCCARRY 10, MC_DISCOUNT 9, MC_MAMMONITE 10, BS_HAMMERFALL 2, BS_ADRENALINE 3, BS_OVERTHRUST 5, BS_HILTBINDING 1, BS_HAMMERFALL 5, MC_CARTREVOLUTION 1, MC_CHANGECART 1, WS_CARTBOOST 1, WS_CARTTERMINATION 10, BS_WEAPONRESEARCH 2, BS_WEAPONPERFECT 5, BS_ADRENALINE 5, BS_WEAPONRESEARCH 10, WS_OVERTHRUSTMAX 5, BS_SKINTEMPER 3, WS_MELTDOWN 10, BS_MAXIMIZE 5, BS_SKINTEMPER 4, BS_IRON 1, BS_STEEL 1, BS_FINDINGORE 1, NC_TRAININGAXE 1, NC_AXETORNADO 5, NC_TRAININGAXE 10, NC_MADOLICENCE 5, NC_MAINFRAME 4, NC_AXEBOOMERANG 5, ALL_FULL_THROTTLE 5, NC_RESEARCHFE 5, NC_POWERSWING 10, NC_MAGMA_ERUPTION 5, NC_SILVERSNIPER 5, NC_MAGICDECOY 5, NC_REPAIR 5, MT_TWOAXEDEF 5, MT_AXE_STOMP 5, MT_MIGHTY_SMASH 10, MT_RUSH_QUAKE 10, MT_TWOAXEDEF 10, MT_RUSH_STRIKE 5, MT_POWERFUL_SWING 5, MT_M_MACHINE 1, MT_ABR_M 5, MT_SUMMON_ABR_BATTLE_WARIOR 4, MT_SUMMON_ABR_DUAL_CANNON 4]
+    main_skills: [MT_MIGHTY_SMASH, MT_AXE_STOMP, NC_AXETORNADO, WS_CARTTERMINATION]
+    values: inferred
+    sources:
+      - https://forum.gamer.com.tw/C.php?bsn=4212&snA=435506
+      - https://irowiki.org/wiki/Meister
+      - https://irowiki.org/wiki/Mechanic
+    note: "四轉沒有手推車技能，技能和斧頭型相同。"
+  - jobs: [meister]
+    key: mado
+    style: 機甲
+    name: DEX+INT+STR+VIT
+    for: 搭機甲用閃光衝擊波清怪、三連雷射打單隻
+    default: false
+    order: [str 40, dex 30, agi 30, str 50, dex 40, vit 30, str 60, dex 50, vit 50, agi 40, str 70, dex 60, vit 60, dex 70, int 40, luk 10, vit 65, dex 75, luk 12, dex 100, str 80, vit 80, int 60, dex 110, int 90, dex 120, str 90, vit 90, int 110, int 120, agi 60, dex 130, luk 30, str 100, luk 54]
+    traits: [pow 50, con 30, pow 80, con 70, pow 110, con 110, crt 72]
+    skills: [NV_BASIC 9, MC_INCCARRY 5, MC_DISCOUNT 3, MC_OVERCHARGE 10, MC_PUSHCART 10, MC_INCCARRY 10, MC_DISCOUNT 9, MC_MAMMONITE 10, BS_HAMMERFALL 2, BS_ADRENALINE 5, BS_HILTBINDING 1, BS_WEAPONRESEARCH 5, BS_OVERTHRUST 5, BS_WEAPONPERFECT 5, BS_WEAPONRESEARCH 10, BS_SKINTEMPER 3, WS_MELTDOWN 10, WS_OVERTHRUSTMAX 5, BS_MAXIMIZE 5, BS_HAMMERFALL 5, BS_SKINTEMPER 5, WS_WEAPONREFINE 9, BS_REPAIRWEAPON 1, BS_IRON 1, BS_STEEL 1, BS_FINDINGORE 1, NC_MADOLICENCE 5, NC_BOOSTKNUCKLE 5, NC_VULCANARM 3, NC_FLAMELAUNCHER 2, NC_COLDSLOWER 2, NC_ARMSCANNON 5, NC_ACCELERATION 1, NC_HOVERING 1, NC_MAINFRAME 4, NC_SELFDESTRUCTION 2, NC_EMERGENCYCOOL 1, NC_SHAPESHIFT 4, NC_F_SIDESLIDE 1, NC_REPAIR 5, ALL_FULL_THROTTLE 5, NC_RESEARCHFE 5, NC_ACCELERATION 3, NC_PILEBUNKER 3, NC_COLDSLOWER 3, NC_FLAMELAUNCHER 3, NC_INFRAREDSCAN 1, NC_ANALYZE 3, NC_MAGNETICFIELD 2, NC_NEUTRALBARRIER 3, NC_B_SIDESLIDE 1, NC_SELFDESTRUCTION 3, MT_M_MACHINE 1, MT_SPARK_BLASTER 10, MT_TRIPLE_LASER 5, MT_M_MACHINE 5, MT_ENERGY_CANNONADE 5, MT_ABR_M 10, MT_SUMMON_ABR_BATTLE_WARIOR 4, MT_SUMMON_ABR_DUAL_CANNON 4, MT_SUMMON_ABR_MOTHER_NET 4, MT_SUMMON_ABR_INFINITY 4, MT_TWOAXEDEF 5, MT_AXE_STOMP 3]
+    main_skills: [MT_SPARK_BLASTER, MT_TRIPLE_LASER, NC_ARMSCANNON, NC_EMERGENCYCOOL]
+    values: sourced
+    sources:
+      - https://forum.gamer.com.tw/C.php?bsn=4212&snA=435506
+      - https://freyawiki.ragnarevival.com/guides/muhro/cannon_meat_s_arm_cannon_triple_laser_guide
+      - https://irowiki.org/wiki/Meister
+    note: "特性照加農砲型的 POW 100、CON 97 補滿；三連雷射型是 POW 100、CON 35、CRT 100。指南說閃光衝擊波已經比加農砲好。"
+  - jobs: [alchemist]
+    key: cart
+    style: 手推車
+    name: AGI+STR+VIT+DEX
+    for: 斧頭或劍普攻，單人打怪
+    default: true
+    order: [str 40, agi 40, dex 20, str 50, vit 30, agi 50, dex 30, str 60, agi 60, dex 40, agi 80, str 70, vit 50, luk 20, str 75, dex 53]
+    skills: [NV_BASIC 9, MC_INCCARRY 5, MC_DISCOUNT 3, MC_OVERCHARGE 10, MC_PUSHCART 10, MC_INCCARRY 10, MC_DISCOUNT 9, MC_MAMMONITE 10, AM_AXEMASTERY 5, AM_LEARNINGPOTION 5, AM_PHARMACY 3, AM_POTIONPITCHER 5, AM_AXEMASTERY 10, AM_PHARMACY 6, AM_DEMONSTRATION 5, AM_ACIDTERROR 5, AM_CANNIBALIZE 5, AM_LEARNINGPOTION 10, AM_PHARMACY 9]
+    main_skills: [MC_MAMMONITE, AM_DEMONSTRATION]
+    values: sourced
+    sources:
+      - https://irowiki.org/wiki/Alchemist
+      - https://irowiki.org/classic/Alchemist
+    note: "素質用 iRO Wiki 的 AGI 型，頁面說適合沒錢的新手；手推車攻擊是任務技能，學了就能清小群。"
+  - jobs: [alchemist]
+    key: cannon
+    style: 加農砲
+    name: STR+INT+DEX+VIT
+    for: 加農砲路線的二轉，金錢攻擊和強酸攻擊
+    default: false
+    order: [str 40, agi 20, dex 30, int 20, str 50, dex 40, int 40, vit 30, str 60, dex 50, int 50, agi 40, str 70, vit 50, int 60, dex 60, luk 10, vit 54, luk 20]
+    skills: [NV_BASIC 9, MC_INCCARRY 5, MC_DISCOUNT 3, MC_OVERCHARGE 10, MC_PUSHCART 10, MC_INCCARRY 10, MC_DISCOUNT 9, MC_MAMMONITE 10, AM_AXEMASTERY 5, AM_LEARNINGPOTION 5, AM_PHARMACY 3, AM_POTIONPITCHER 5, AM_AXEMASTERY 10, AM_PHARMACY 6, AM_DEMONSTRATION 5, AM_ACIDTERROR 5, AM_CANNIBALIZE 5, AM_LEARNINGPOTION 10, AM_PHARMACY 9]
+    main_skills: [MC_MAMMONITE, AM_ACIDTERROR, AM_DEMONSTRATION]
+    values: inferred
+    sources:
+      - https://irowiki.org/wiki/Alchemist
+      - https://irowiki.org/wiki/Geneticist
+    note: "沒有加農砲型二轉的配點資料。"
+  - jobs: [alchemist]
+    key: acid
+    style: 強酸瓶
+    name: STR+VIT+DEX+INT
+    for: 丟強酸瓶和火煙瓶，很花錢
+    default: false
+    order: [str 40, vit 20, dex 30, int 20, str 50, vit 40, int 40, dex 40, str 60, vit 50, agi 20, int 50, str 70, dex 50, vit 60, str 80, agi 30, luk 20, int 55, luk 26]
+    skills: [NV_BASIC 9, MC_INCCARRY 5, MC_DISCOUNT 3, MC_OVERCHARGE 10, MC_PUSHCART 10, MC_INCCARRY 10, MC_DISCOUNT 9, MC_MAMMONITE 10, AM_LEARNINGPOTION 5, AM_PHARMACY 5, AM_ACIDTERROR 5, AM_DEMONSTRATION 5, AM_POTIONPITCHER 5, AM_LEARNINGPOTION 10, AM_PHARMACY 10, AM_CANNIBALIZE 5, AM_AXEMASTERY 9]
+    main_skills: [AM_ACIDTERROR, AM_DEMONSTRATION, MC_MAMMONITE]
+    values: inferred
+    sources:
+      - https://irowiki.org/wiki/Alchemist
+      - https://openpscalc.com/guides/alchemist-acid-demonstration.html
+    note: "iRO Wiki 的 Acid Terror 型 INT 是 1；這裡先放 INT，是為了進階後的強酸火煙瓶。頁面說這是有錢人的練法。"
+  - jobs: [alchemist]
+    key: brew
+    style: 製藥
+    name: LUK+DEX+INT
+    for: 製藥，不能打怪
+    default: false
+    order: [dex 40, int 30, luk 40, dex 70, luk 70, int 46, dex 90, luk 94]
+    skills: [NV_BASIC 9, MC_INCCARRY 5, MC_DISCOUNT 3, MC_OVERCHARGE 10, MC_PUSHCART 10, MC_INCCARRY 10, MC_DISCOUNT 9, MC_MAMMONITE 10, AM_LEARNINGPOTION 5, AM_PHARMACY 10, AM_LEARNINGPOTION 10, AM_POTIONPITCHER 5, AM_CP_HELM 5, AM_CP_SHIELD 5, AM_CP_ARMOR 5, AM_CP_WEAPON 5, AM_ACIDTERROR 4]
+    main_skills: [AM_PHARMACY]
+    values: sourced
+    sources:
+      - https://irowiki.org/wiki/Alchemist
+      - https://irowiki.org/classic/Alchemist
+    note: "iRO Wiki 的 Brewer：INT 46、DEX 90、LUK 94。要靠人帶，或照戰鬥型練上來再洗點。"
+  - jobs: [creator]
+    key: cart
+    style: 手推車
+    name: AGI+STR+VIT+DEX
+    for: 斧頭或劍普攻，單人打怪
+    default: true
+    order: [str 40, agi 40, dex 20, str 50, vit 30, agi 50, dex 30, str 60, agi 60, dex 40, agi 80, str 70, vit 50, luk 20, str 75, str 78, luk 23, dex 55]
+    skills: [NV_BASIC 9, MC_INCCARRY 5, MC_DISCOUNT 3, MC_OVERCHARGE 10, MC_PUSHCART 10, MC_INCCARRY 10, MC_DISCOUNT 9, MC_MAMMONITE 10, AM_AXEMASTERY 5, AM_LEARNINGPOTION 5, AM_PHARMACY 3, AM_POTIONPITCHER 5, AM_AXEMASTERY 10, AM_PHARMACY 6, AM_DEMONSTRATION 5, AM_ACIDTERROR 5, AM_CANNIBALIZE 5, CR_ACIDDEMONSTRATION 10, AM_LEARNINGPOTION 10, CR_SLIMPITCHER 10, AM_PHARMACY 9]
+    main_skills: [MC_MAMMONITE, CR_ACIDDEMONSTRATION]
+    values: sourced
+    sources:
+      - https://irowiki.org/wiki/Alchemist
+      - https://irowiki.org/wiki/Creator
+    note: "強酸火煙瓶投擲要瓶子，自動打怪時當備用。"
+  - jobs: [creator]
+    key: cannon
+    style: 加農砲
+    name: STR+INT+DEX+VIT
+    for: 加農砲路線的進階二轉，金錢攻擊和強酸火煙瓶
+    default: false
+    order: [str 40, agi 20, dex 30, int 20, str 50, dex 40, int 40, vit 30, str 60, dex 50, int 50, agi 40, str 70, vit 50, int 60, dex 60, luk 10, vit 54, dex 65, luk 14, luk 24]
+    skills: [NV_BASIC 9, MC_INCCARRY 5, MC_DISCOUNT 3, MC_OVERCHARGE 10, MC_PUSHCART 10, MC_INCCARRY 10, MC_DISCOUNT 9, MC_MAMMONITE 10, AM_AXEMASTERY 5, AM_LEARNINGPOTION 5, AM_PHARMACY 3, AM_POTIONPITCHER 5, AM_AXEMASTERY 10, AM_PHARMACY 6, AM_DEMONSTRATION 5, AM_ACIDTERROR 5, AM_CANNIBALIZE 5, CR_ACIDDEMONSTRATION 10, AM_LEARNINGPOTION 10, CR_SLIMPITCHER 10, AM_PHARMACY 9]
+    main_skills: [MC_MAMMONITE, CR_ACIDDEMONSTRATION]
+    values: inferred
+    sources:
+      - https://irowiki.org/wiki/Creator
+      - https://irowiki.org/wiki/Geneticist
+    note: "iRO Wiki 把所有化學武器保護列為必要，但那是防破壞裝備用的，打一般怪用不到，所以沒點。"
+  - jobs: [creator]
+    key: acid
+    style: 強酸瓶
+    name: STR+VIT+INT+DEX
+    for: 強酸火煙瓶打 VIT 高的怪和 MVP
+    default: false
+    order: [str 40, vit 20, dex 30, int 20, str 50, vit 40, int 40, dex 40, str 60, vit 50, agi 20, int 50, str 70, dex 50, vit 60, str 80, agi 30, luk 20, int 55, int 60, dex 55, luk 22]
+    skills: [NV_BASIC 9, MC_INCCARRY 5, MC_DISCOUNT 3, MC_OVERCHARGE 10, MC_PUSHCART 10, MC_INCCARRY 10, MC_DISCOUNT 9, MC_MAMMONITE 10, AM_LEARNINGPOTION 5, AM_PHARMACY 5, AM_ACIDTERROR 5, AM_DEMONSTRATION 5, AM_POTIONPITCHER 5, CR_ACIDDEMONSTRATION 10, AM_LEARNINGPOTION 10, AM_PHARMACY 10, AM_CANNIBALIZE 5, CR_SLIMPITCHER 10, AM_AXEMASTERY 9]
+    main_skills: [CR_ACIDDEMONSTRATION, AM_ACIDTERROR, AM_DEMONSTRATION]
+    values: inferred
+    sources:
+      - https://irowiki.org/wiki/Creator
+      - https://irowiki.org/wiki/Alchemist
+      - https://irowiki.org/classic/Biochemist
+    note: "iRO Wiki 的 MVP Killer：STR 70-90、VIT 1-50、INT 30-70、DEX 30-50。復興前的 Bomber 是 INT 99、DEX 99。"
+  - jobs: [creator]
+    key: brew
+    style: 製藥
+    name: LUK+DEX+INT
+    for: 製藥，不能打怪
+    default: false
+    order: [dex 40, int 30, luk 40, dex 70, luk 70, int 46, dex 90, luk 94, str 21]
+    skills: [NV_BASIC 9, MC_INCCARRY 5, MC_DISCOUNT 3, MC_OVERCHARGE 10, MC_PUSHCART 10, MC_INCCARRY 10, MC_DISCOUNT 9, MC_MAMMONITE 10, AM_LEARNINGPOTION 5, AM_PHARMACY 10, AM_LEARNINGPOTION 10, AM_POTIONPITCHER 5, CR_SLIMPITCHER 10, AM_CP_HELM 5, AM_CP_SHIELD 5, AM_CP_ARMOR 5, AM_CP_WEAPON 5, CR_FULLPROTECTION 5, AM_ACIDTERROR 5, AM_CANNIBALIZE 4]
+    main_skills: [AM_PHARMACY, CR_SLIMPITCHER]
+    values: sourced
+    sources:
+      - https://irowiki.org/wiki/Alchemist
+      - https://irowiki.org/wiki/Geneticist
+    note: "要靠人帶，或照戰鬥型練上來再洗點。"
+  - jobs: [genetic]
+    key: cart
+    style: 手推車
+    name: STR+LUK+DEX+AGI
+    for: 手推車龍捲風清怪，不用彈藥
+    default: true
+    order: [str 40, agi 40, dex 20, str 50, vit 30, agi 50, dex 30, str 60, agi 60, dex 40, agi 80, str 70, vit 50, luk 20, str 75, dex 53, str 100, dex 70, vit 70, str 110, dex 90, agi 90, str 120, vit 80, dex 100, luk 60, str 125, int 40, luk 90, luk 110, luk 120, vit 84]
+    skills: [NV_BASIC 9, MC_INCCARRY 5, MC_DISCOUNT 3, MC_OVERCHARGE 10, MC_PUSHCART 10, MC_INCCARRY 10, MC_DISCOUNT 9, MC_MAMMONITE 10, AM_AXEMASTERY 5, AM_LEARNINGPOTION 5, AM_PHARMACY 3, AM_POTIONPITCHER 5, AM_AXEMASTERY 10, AM_PHARMACY 6, AM_DEMONSTRATION 5, AM_ACIDTERROR 5, AM_CANNIBALIZE 5, AM_LEARNINGPOTION 10, AM_PHARMACY 9, GN_REMODELING_CART 1, GN_CART_TORNADO 10, GN_REMODELING_CART 5, GN_CARTBOOST 5, GN_TRAINING_SWORD 5, GN_S_PHARMACY 3, GN_BLOOD_SUCKER 3, GN_HELLS_PLANT 5, ALL_FULL_THROTTLE 5, GN_CARTCANNON 5, GN_S_PHARMACY 5, GN_SPORE_EXPLOSION 10, GN_THORNS_TRAP 5, GN_WALLOFTHORN 3, GN_S_PHARMACY 8]
+    main_skills: [GN_CART_TORNADO, GN_CARTBOOST, GN_HELLS_PLANT]
+    values: inferred
+    sources:
+      - https://irowiki.org/wiki/Geneticist
+      - https://irowiki.org/wiki/Biolo
+    note: "iRO Wiki 的 Cart Tornado 型還是空的。素質用 Biolo 的 Mayhemic Thorns 配點，因為 200 級點數就給完，四轉不會再多。手推車龍捲風看手推車重量和 STR（算到 120）。"
+  - jobs: [genetic]
+    key: cannon
+    style: 加農砲
+    name: STR+INT+DEX+VIT
+    for: 手推車加農砲遠距離清怪，要帶砲彈
+    default: false
+    order: [str 40, agi 20, dex 30, int 20, str 50, dex 40, int 40, vit 30, str 60, dex 50, int 50, agi 40, str 70, vit 50, int 60, dex 60, luk 10, vit 54, luk 20, int 80, dex 80, str 90, int 100, dex 100, str 100, int 110, vit 70, agi 60, dex 110, int 120, str 120, vit 80, agi 70, vit 90, agi 80, luk 40, luk 44]
+    skills: [NV_BASIC 9, MC_INCCARRY 5, MC_DISCOUNT 3, MC_OVERCHARGE 10, MC_PUSHCART 10, MC_INCCARRY 10, MC_DISCOUNT 9, MC_MAMMONITE 10, AM_AXEMASTERY 5, AM_LEARNINGPOTION 5, AM_PHARMACY 3, AM_POTIONPITCHER 5, AM_AXEMASTERY 10, AM_PHARMACY 6, AM_DEMONSTRATION 5, AM_ACIDTERROR 5, AM_CANNIBALIZE 5, AM_LEARNINGPOTION 10, AM_PHARMACY 9, GN_REMODELING_CART 2, GN_CARTCANNON 5, GN_REMODELING_CART 5, GN_CARTBOOST 5, GN_CART_TORNADO 10, GN_S_PHARMACY 5, GN_BLOOD_SUCKER 3, GN_HELLS_PLANT 5, GN_SPORE_EXPLOSION 3, GN_DEMONIC_FIRE 3, GN_FIRE_EXPANSION 5, GN_THORNS_TRAP 3, GN_WALLOFTHORN 3, GN_CRAZYWEED 10, GN_TRAINING_SWORD 4]
+    main_skills: [GN_CARTCANNON, GN_CARTBOOST, GN_CART_TORNADO, GN_HELLS_PLANT]
+    values: sourced
+    sources:
+      - https://irowiki.org/wiki/Geneticist
+    note: "iRO Wiki 標示過時的 Cart Cannon 配點：STR 90-125、AGI 60-100+、VIT 60-100+、INT 100-120、DEX 90-125、LUK 1-60+。"
+  - jobs: [genetic]
+    key: acid
+    style: 強酸瓶
+    name: INT+STR+DEX+VIT
+    for: 瘋狂野草清怪，強酸攻擊打單隻
+    default: false
+    order: [str 40, vit 20, dex 30, int 20, str 50, vit 40, int 40, dex 40, str 60, vit 50, agi 20, int 50, str 70, dex 50, vit 60, str 80, agi 30, luk 20, int 55, luk 26, int 80, dex 80, int 100, str 90, dex 100, vit 80, int 110, str 100, agi 50, int 120, vit 96, str 110, dex 110, str 120, luk 39, agi 70, luk 48]
+    skills: [NV_BASIC 9, MC_INCCARRY 5, MC_DISCOUNT 3, MC_OVERCHARGE 10, MC_PUSHCART 10, MC_INCCARRY 10, MC_DISCOUNT 9, MC_MAMMONITE 10, AM_LEARNINGPOTION 5, AM_PHARMACY 5, AM_ACIDTERROR 5, AM_DEMONSTRATION 5, AM_POTIONPITCHER 5, AM_LEARNINGPOTION 10, AM_PHARMACY 10, AM_CANNIBALIZE 5, AM_AXEMASTERY 9, GN_S_PHARMACY 4, GN_SPORE_EXPLOSION 3, GN_DEMONIC_FIRE 3, GN_FIRE_EXPANSION 5, GN_BLOOD_SUCKER 3, GN_HELLS_PLANT 5, GN_S_PHARMACY 5, GN_THORNS_TRAP 3, GN_WALLOFTHORN 3, GN_CRAZYWEED 10, GN_REMODELING_CART 5, GN_CARTCANNON 5, GN_CARTBOOST 3, ALL_FULL_THROTTLE 5, GN_MANDRAGORA 5, GN_SPORE_EXPLOSION 9]
+    main_skills: [GN_CRAZYWEED, AM_ACIDTERROR, GN_HELLS_PLANT]
+    values: inferred
+    sources:
+      - https://irowiki.org/wiki/Geneticist
+    note: "沒轉生的學不到強酸火煙瓶投擲，這個流派建議走轉生。素質同轉生版。"
+  - jobs: [genetic]
+    key: brew
+    style: 製藥
+    name: LUK+DEX+INT
+    for: 製藥和料理，不能打怪
+    default: false
+    order: [dex 40, int 30, luk 40, dex 70, luk 70, int 46, dex 90, luk 94, int 80, luk 110, int 104, dex 110, luk 120, dex 124, luk 130, vit 60, str 60, vit 80, vit 87]
+    skills: [NV_BASIC 9, MC_INCCARRY 5, MC_DISCOUNT 3, MC_OVERCHARGE 10, MC_PUSHCART 10, MC_INCCARRY 10, MC_DISCOUNT 9, MC_MAMMONITE 10, AM_LEARNINGPOTION 5, AM_PHARMACY 10, AM_LEARNINGPOTION 10, AM_POTIONPITCHER 5, AM_CP_HELM 5, AM_CP_SHIELD 5, AM_CP_ARMOR 5, AM_CP_WEAPON 5, AM_ACIDTERROR 4, GN_S_PHARMACY 10, GN_MIX_COOKING 2, GN_CHANGEMATERIAL 1, GN_REMODELING_CART 5, GN_CART_TORNADO 10, GN_CARTBOOST 5, GN_BLOOD_SUCKER 3, GN_HELLS_PLANT 5, GN_CARTCANNON 5, GN_SPORE_EXPLOSION 10, ALL_FULL_THROTTLE 5, GN_THORNS_TRAP 5, GN_WALLOFTHORN 3]
+    main_skills: [GN_S_PHARMACY, GN_MIX_COOKING, GN_CHANGEMATERIAL, AM_PHARMACY]
+    values: sourced
+    sources:
+      - https://irowiki.org/wiki/Geneticist
+    note: "iRO Wiki：INT 104、DEX 124、LUK 130，製藥成功率最高；INT 124、DEX 104 則偏專門配藥。多的點放 VIT 和 STR。"
+  - jobs: [genetic_t]
+    key: cart
+    style: 手推車
+    name: STR+LUK+DEX+AGI
+    for: 手推車龍捲風清怪，不用彈藥
+    default: true
+    order: [str 40, agi 40, dex 20, str 50, vit 30, agi 50, dex 30, str 60, agi 60, dex 40, agi 80, str 70, vit 50, luk 20, str 75, str 78, luk 23, dex 55, str 100, dex 70, vit 70, str 110, dex 90, agi 90, str 120, vit 80, dex 100, luk 60, str 125, int 40, luk 90, luk 110, luk 120, vit 89]
+    skills: [NV_BASIC 9, MC_INCCARRY 5, MC_DISCOUNT 3, MC_OVERCHARGE 10, MC_PUSHCART 10, MC_INCCARRY 10, MC_DISCOUNT 9, MC_MAMMONITE 10, AM_AXEMASTERY 5, AM_LEARNINGPOTION 5, AM_PHARMACY 3, AM_POTIONPITCHER 5, AM_AXEMASTERY 10, AM_PHARMACY 6, AM_DEMONSTRATION 5, AM_ACIDTERROR 5, AM_CANNIBALIZE 5, CR_ACIDDEMONSTRATION 10, AM_LEARNINGPOTION 10, CR_SLIMPITCHER 10, AM_PHARMACY 9, GN_REMODELING_CART 1, GN_CART_TORNADO 10, GN_REMODELING_CART 5, GN_CARTBOOST 5, GN_TRAINING_SWORD 5, GN_S_PHARMACY 3, GN_BLOOD_SUCKER 3, GN_HELLS_PLANT 5, ALL_FULL_THROTTLE 5, GN_CARTCANNON 5, GN_S_PHARMACY 5, GN_SPORE_EXPLOSION 10, GN_THORNS_TRAP 5, GN_WALLOFTHORN 3, GN_S_PHARMACY 8]
+    main_skills: [GN_CART_TORNADO, GN_CARTBOOST, GN_HELLS_PLANT]
+    values: inferred
+    sources:
+      - https://irowiki.org/wiki/Geneticist
+      - https://irowiki.org/wiki/Biolo
+    note: "iRO Wiki 的 Cart Tornado 型還是空的。素質用 Biolo 的 Mayhemic Thorns 配點，因為 200 級點數就給完，四轉不會再多。手推車龍捲風看手推車重量和 STR（算到 120）。"
+  - jobs: [genetic_t]
+    key: cannon
+    style: 加農砲
+    name: STR+INT+DEX+VIT
+    for: 手推車加農砲遠距離清怪，要帶砲彈
+    default: false
+    order: [str 40, agi 20, dex 30, int 20, str 50, dex 40, int 40, vit 30, str 60, dex 50, int 50, agi 40, str 70, vit 50, int 60, dex 60, luk 10, vit 54, dex 65, luk 14, luk 24, int 80, dex 80, str 90, int 100, dex 100, str 100, int 110, vit 70, agi 60, dex 110, int 120, str 120, vit 80, agi 70, vit 90, agi 80, luk 40, luk 52]
+    skills: [NV_BASIC 9, MC_INCCARRY 5, MC_DISCOUNT 3, MC_OVERCHARGE 10, MC_PUSHCART 10, MC_INCCARRY 10, MC_DISCOUNT 9, MC_MAMMONITE 10, AM_AXEMASTERY 5, AM_LEARNINGPOTION 5, AM_PHARMACY 3, AM_POTIONPITCHER 5, AM_AXEMASTERY 10, AM_PHARMACY 6, AM_DEMONSTRATION 5, AM_ACIDTERROR 5, AM_CANNIBALIZE 5, CR_ACIDDEMONSTRATION 10, AM_LEARNINGPOTION 10, CR_SLIMPITCHER 10, AM_PHARMACY 9, GN_REMODELING_CART 2, GN_CARTCANNON 5, GN_REMODELING_CART 5, GN_CARTBOOST 5, GN_CART_TORNADO 10, GN_S_PHARMACY 5, GN_BLOOD_SUCKER 3, GN_HELLS_PLANT 5, GN_SPORE_EXPLOSION 3, GN_DEMONIC_FIRE 3, GN_FIRE_EXPANSION 5, GN_THORNS_TRAP 3, GN_WALLOFTHORN 3, GN_CRAZYWEED 10, GN_TRAINING_SWORD 4]
+    main_skills: [GN_CARTCANNON, GN_CARTBOOST, GN_CART_TORNADO, GN_HELLS_PLANT]
+    values: sourced
+    sources:
+      - https://irowiki.org/wiki/Geneticist
+    note: "iRO Wiki 標示過時的 Cart Cannon 配點：STR 90-125、AGI 60-100+、VIT 60-100+、INT 100-120、DEX 90-125、LUK 1-60+。"
+  - jobs: [genetic_t]
+    key: acid
+    style: 強酸瓶
+    name: INT+STR+DEX+VIT
+    for: 強酸火煙瓶打 MVP，瘋狂野草清怪
+    default: false
+    order: [str 40, vit 20, dex 30, int 20, str 50, vit 40, int 40, dex 40, str 60, vit 50, agi 20, int 50, str 70, dex 50, vit 60, str 80, agi 30, luk 20, int 55, int 60, dex 55, luk 22, int 80, dex 80, int 100, str 90, dex 100, vit 80, int 110, str 100, agi 50, int 120, vit 96, str 110, dex 110, str 120, luk 39, agi 70, luk 56]
+    skills: [NV_BASIC 9, MC_INCCARRY 5, MC_DISCOUNT 3, MC_OVERCHARGE 10, MC_PUSHCART 10, MC_INCCARRY 10, MC_DISCOUNT 9, MC_MAMMONITE 10, AM_LEARNINGPOTION 5, AM_PHARMACY 5, AM_ACIDTERROR 5, AM_DEMONSTRATION 5, AM_POTIONPITCHER 5, CR_ACIDDEMONSTRATION 10, AM_LEARNINGPOTION 10, AM_PHARMACY 10, AM_CANNIBALIZE 5, CR_SLIMPITCHER 10, AM_AXEMASTERY 9, GN_S_PHARMACY 4, GN_SPORE_EXPLOSION 3, GN_DEMONIC_FIRE 3, GN_FIRE_EXPANSION 5, GN_BLOOD_SUCKER 3, GN_HELLS_PLANT 5, GN_S_PHARMACY 5, GN_THORNS_TRAP 3, GN_WALLOFTHORN 3, GN_CRAZYWEED 10, GN_REMODELING_CART 5, GN_CARTCANNON 5, GN_CARTBOOST 3, ALL_FULL_THROTTLE 5, GN_MANDRAGORA 5, GN_SPORE_EXPLOSION 9]
+    main_skills: [CR_ACIDDEMONSTRATION, GN_CRAZYWEED, GN_HELLS_PLANT, GN_FIRE_EXPANSION]
+    values: sourced
+    sources:
+      - https://irowiki.org/wiki/Geneticist
+    note: "iRO Wiki 標示過時的 Mad Scientist 是 PVP 和 WOE 用的：STR 90、VIT 96、INT 100-120、DEX 90、LUK 39+，那時等級上限較低。"
+  - jobs: [genetic_t]
+    key: brew
+    style: 製藥
+    name: LUK+DEX+INT
+    for: 製藥和料理，不能打怪
+    default: false
+    order: [dex 40, int 30, luk 40, dex 70, luk 70, int 46, dex 90, luk 94, str 21, int 80, luk 110, int 104, dex 110, luk 120, dex 124, luk 130, vit 60, str 60, vit 80, vit 92]
+    skills: [NV_BASIC 9, MC_INCCARRY 5, MC_DISCOUNT 3, MC_OVERCHARGE 10, MC_PUSHCART 10, MC_INCCARRY 10, MC_DISCOUNT 9, MC_MAMMONITE 10, AM_LEARNINGPOTION 5, AM_PHARMACY 10, AM_LEARNINGPOTION 10, AM_POTIONPITCHER 5, CR_SLIMPITCHER 10, AM_CP_HELM 5, AM_CP_SHIELD 5, AM_CP_ARMOR 5, AM_CP_WEAPON 5, CR_FULLPROTECTION 5, AM_ACIDTERROR 5, AM_CANNIBALIZE 4, GN_S_PHARMACY 10, GN_MIX_COOKING 2, GN_CHANGEMATERIAL 1, GN_REMODELING_CART 5, GN_CART_TORNADO 10, GN_CARTBOOST 5, GN_BLOOD_SUCKER 3, GN_HELLS_PLANT 5, GN_CARTCANNON 5, GN_SPORE_EXPLOSION 10, ALL_FULL_THROTTLE 5, GN_THORNS_TRAP 5, GN_WALLOFTHORN 3]
+    main_skills: [GN_S_PHARMACY, GN_MIX_COOKING, GN_CHANGEMATERIAL, AM_PHARMACY]
+    values: sourced
+    sources:
+      - https://irowiki.org/wiki/Geneticist
+    note: "iRO Wiki：INT 104、DEX 124、LUK 130，製藥成功率最高；INT 124、DEX 104 則偏專門配藥。多的點放 VIT 和 STR。"
+  - jobs: [biolo]
+    key: cart
+    style: 手推車
+    name: STR+LUK+DEX+AGI
+    for: 混亂的荊棘和手推車龍捲風清怪
+    default: true
+    order: [str 40, agi 40, dex 20, str 50, vit 30, agi 50, dex 30, str 60, agi 60, dex 40, agi 80, str 70, vit 50, luk 20, str 75, str 78, luk 23, dex 55, str 100, dex 70, vit 70, str 110, dex 90, agi 90, str 120, vit 80, dex 100, luk 60, str 125, int 40, luk 90, luk 110, luk 120, vit 89]
+    traits: [pow 50, crt 30, pow 80, crt 70, pow 110, crt 110, con 72]
+    skills: [NV_BASIC 9, MC_INCCARRY 5, MC_DISCOUNT 3, MC_OVERCHARGE 10, MC_PUSHCART 10, MC_INCCARRY 10, MC_DISCOUNT 9, MC_MAMMONITE 10, AM_AXEMASTERY 5, AM_LEARNINGPOTION 5, AM_PHARMACY 3, AM_POTIONPITCHER 5, AM_AXEMASTERY 10, AM_PHARMACY 6, AM_DEMONSTRATION 5, AM_ACIDTERROR 5, AM_CANNIBALIZE 5, CR_ACIDDEMONSTRATION 10, AM_LEARNINGPOTION 10, CR_SLIMPITCHER 10, AM_PHARMACY 9, GN_REMODELING_CART 1, GN_CART_TORNADO 10, GN_REMODELING_CART 5, GN_CARTBOOST 5, GN_TRAINING_SWORD 5, GN_S_PHARMACY 3, GN_BLOOD_SUCKER 3, GN_HELLS_PLANT 5, ALL_FULL_THROTTLE 5, GN_CARTCANNON 5, GN_S_PHARMACY 5, GN_SPORE_EXPLOSION 10, GN_THORNS_TRAP 5, GN_WALLOFTHORN 3, GN_S_PHARMACY 8, BO_BIONICS_M 5, BO_CREEPER 3, BO_WOODENWARRIOR 5, BO_EXPLOSIVE_POWDER 3, BO_MAYHEMIC_THORNS 10, BO_BIONIC_PHARMACY 5, BO_ACIDIFIED_ZONE_GROUND 1, BO_ACIDIFIED_ZONE_WIND 1, BO_ACIDIFIED_ZONE_FIRE 3, BO_ACIDIFIED_ZONE_WATER 3, BO_RESEARCHREPORT 1, BO_BIONICS_M 10, BO_EXPLOSIVE_POWDER 5, BO_MYSTERY_POWDER 5, BO_DUST_EXPLOSION 5, BO_ACIDIFIED_ZONE_FIRE 5]
+    main_skills: [BO_MAYHEMIC_THORNS, GN_CART_TORNADO, BO_WOODENWARRIOR, BO_RESEARCHREPORT, GN_CARTBOOST]
+    values: sourced
+    sources:
+      - https://irowiki.org/wiki/Biolo
+    note: "iRO Wiki 的 Mayhemic Thorns 配點：STR、LUK 125-130，AGI 30-90，VIT 70-80，INT 30-40，DEX 100-110；POW 100、CRT 100、CON 35。本機的神木戰士會讓手推車龍捲風加倍。"
+  - jobs: [biolo]
+    key: cannon
+    style: 加農砲
+    name: STR+INT+DEX+VIT
+    for: 加農砲和混亂的荊棘遠距離清怪
+    default: false
+    order: [str 40, agi 20, dex 30, int 20, str 50, dex 40, int 40, vit 30, str 60, dex 50, int 50, agi 40, str 70, vit 50, int 60, dex 60, luk 10, vit 54, dex 65, luk 14, luk 24, int 80, dex 80, str 90, int 100, dex 100, str 100, int 110, vit 70, agi 60, dex 110, int 120, str 120, vit 80, agi 70, vit 90, agi 80, luk 40, luk 52]
+    traits: [pow 50, con 30, pow 80, con 70, pow 110, con 110, sta 72]
+    skills: [NV_BASIC 9, MC_INCCARRY 5, MC_DISCOUNT 3, MC_OVERCHARGE 10, MC_PUSHCART 10, MC_INCCARRY 10, MC_DISCOUNT 9, MC_MAMMONITE 10, AM_AXEMASTERY 5, AM_LEARNINGPOTION 5, AM_PHARMACY 3, AM_POTIONPITCHER 5, AM_AXEMASTERY 10, AM_PHARMACY 6, AM_DEMONSTRATION 5, AM_ACIDTERROR 5, AM_CANNIBALIZE 5, CR_ACIDDEMONSTRATION 10, AM_LEARNINGPOTION 10, CR_SLIMPITCHER 10, AM_PHARMACY 9, GN_REMODELING_CART 2, GN_CARTCANNON 5, GN_REMODELING_CART 5, GN_CARTBOOST 5, GN_CART_TORNADO 10, GN_S_PHARMACY 5, GN_BLOOD_SUCKER 3, GN_HELLS_PLANT 5, GN_SPORE_EXPLOSION 3, GN_DEMONIC_FIRE 3, GN_FIRE_EXPANSION 5, GN_THORNS_TRAP 3, GN_WALLOFTHORN 3, GN_CRAZYWEED 10, GN_TRAINING_SWORD 4, BO_BIONICS_M 5, BO_EXPLOSIVE_POWDER 3, BO_MAYHEMIC_THORNS 10, BO_BIONIC_PHARMACY 5, BO_ACIDIFIED_ZONE_GROUND 1, BO_ACIDIFIED_ZONE_WIND 1, BO_ACIDIFIED_ZONE_FIRE 5, BO_ACIDIFIED_ZONE_WATER 5, BO_RESEARCHREPORT 1, BO_BIONICS_M 10, BO_EXPLOSIVE_POWDER 5, BO_MYSTERY_POWDER 5, BO_DUST_EXPLOSION 5, BO_CREEPER 3, BO_WOODENWARRIOR 3]
+    main_skills: [BO_MAYHEMIC_THORNS, GN_CARTCANNON, BO_ACIDIFIED_ZONE_FIRE, BO_RESEARCHREPORT]
+    values: sourced
+    sources:
+      - https://irowiki.org/wiki/Geneticist
+      - https://irowiki.org/wiki/Biolo
+    note: "特性照 iRO Wiki：POW 100，其餘放 CON；超過上限的放 STA。"
+  - jobs: [biolo]
+    key: acid
+    style: 強酸瓶
+    name: INT+STR+DEX+VIT
+    for: 四屬性強酸禁地清怪，要帶瓶子
+    default: false
+    order: [str 40, vit 20, dex 30, int 20, str 50, vit 40, int 40, dex 40, str 60, vit 50, agi 20, int 50, str 70, dex 50, vit 60, str 80, agi 30, luk 20, int 55, int 60, dex 55, luk 22, int 80, dex 80, int 100, str 90, dex 100, vit 80, int 110, str 100, agi 50, int 120, vit 96, str 110, dex 110, str 120, luk 39, agi 70, luk 56]
+    traits: [pow 50, con 30, pow 80, con 70, pow 110, con 110, sta 72]
+    skills: [NV_BASIC 9, MC_INCCARRY 5, MC_DISCOUNT 3, MC_OVERCHARGE 10, MC_PUSHCART 10, MC_INCCARRY 10, MC_DISCOUNT 9, MC_MAMMONITE 10, AM_LEARNINGPOTION 5, AM_PHARMACY 5, AM_ACIDTERROR 5, AM_DEMONSTRATION 5, AM_POTIONPITCHER 5, CR_ACIDDEMONSTRATION 10, AM_LEARNINGPOTION 10, AM_PHARMACY 10, AM_CANNIBALIZE 5, CR_SLIMPITCHER 10, AM_AXEMASTERY 9, GN_S_PHARMACY 4, GN_SPORE_EXPLOSION 3, GN_DEMONIC_FIRE 3, GN_FIRE_EXPANSION 5, GN_BLOOD_SUCKER 3, GN_HELLS_PLANT 5, GN_S_PHARMACY 5, GN_THORNS_TRAP 3, GN_WALLOFTHORN 3, GN_CRAZYWEED 10, GN_REMODELING_CART 5, GN_CARTCANNON 5, GN_CARTBOOST 3, ALL_FULL_THROTTLE 5, GN_MANDRAGORA 5, GN_SPORE_EXPLOSION 9, BO_BIONICS_M 3, BO_BIONIC_PHARMACY 5, BO_ACIDIFIED_ZONE_GROUND 1, BO_ACIDIFIED_ZONE_FIRE 5, BO_ACIDIFIED_ZONE_WIND 1, BO_ACIDIFIED_ZONE_WATER 5, BO_RESEARCHREPORT 1, BO_ACIDIFIED_ZONE_GROUND 5, BO_ACIDIFIED_ZONE_WIND 5, BO_BIONICS_M 10, BO_EXPLOSIVE_POWDER 3, BO_MAYHEMIC_THORNS 10, BO_EXPLOSIVE_POWDER 5, BO_MYSTERY_POWDER 5, BO_DUST_EXPLOSION 3]
+    main_skills: [BO_ACIDIFIED_ZONE_FIRE, BO_ACIDIFIED_ZONE_WATER, BO_ACIDIFIED_ZONE_GROUND, BO_ACIDIFIED_ZONE_WIND, BO_RESEARCHREPORT]
+    values: inferred
+    sources:
+      - https://irowiki.org/wiki/Biolo
+      - https://irowiki.org/wiki/Geneticist
+    note: "iRO Wiki 的 Acidified Zone 型還是空的，特性是推算的。"

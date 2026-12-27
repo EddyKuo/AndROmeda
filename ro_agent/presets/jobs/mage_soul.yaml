@@ -1,0 +1,134 @@
+# yaml-language-server: $schema=../../schemas/job.schema.json
+# ============================================================================
+# 魔法師 → 巫師 → 超魔導師 → 咒術士 → 禁咒魔導士：念力
+#
+# 從聖靈召喚一路用到靈魂爆炸和靈魂連擊，大多數屬性都打得動，不必常換招。
+# 終極念力冷卻 5 分鐘，怪貼上來時才開。
+# 還沒學會的技能會自動略過。不想用的招，在那幾行前面加 #。
+# ============================================================================
+
+combat:
+  preferred_distance: 7
+  max_distance: 9
+  kite_when_closer_than: 3
+  basic_attack_fallback: false
+
+buffs:
+  - skill: 能量外套         # 任務技能，受傷時改扣 SP
+    use_learned_max: true
+    sp_above: 50%
+    when_status_missing: [能量外套]
+
+  - skill: 魔法省悟         # 三轉，魔法攻擊取最大值
+    use_learned_max: true
+    sp_above: 50%
+    only_when_safe: true
+    when_status_missing: [魔法省悟]
+
+  - skill: 魔力巔峰         # 四轉，AP 滿 125 才開
+    use_learned_max: true
+    sp_above: 30%
+    ap_above: 124
+    when_status_missing: [魔力巔峰]
+
+  - skill: 終極念力         # 三轉，念屬性大幅加強 60 秒
+    use_learned_max: true
+    sp_above: 70%
+    min_aggressives: 2
+    cooldown_sec: 300
+    when_status_missing: [終極念力]
+
+  - skill: 魔力增幅         # 只加強下一招，安全時才開
+    use_learned_max: true
+    sp_above: 60%
+    only_when_safe: true
+    when_status_missing: [魔力增幅]
+
+attack_skills:
+  # 四轉
+  - skill: 星際突襲         # 用 AP。魔力巔峰開著時才花，免得 AP 攢不滿
+    use_learned_max: true
+    sp_above: 40%
+    ap_above: 14
+    min_safe_hits: 1
+  - skill: 致命放射           # 四轉，單體傷害最高，還會壓低魔法防禦。不死屬性，2 秒一次
+    use_learned_max: true
+    sp_above: 25%
+    target_elements: [無, 水, 地, 火, 風, 毒, 聖, 念]
+
+  - skill: 神秘幻滅         # 暗，兩隻以上在打你才放
+    use_learned_max: true
+    sp_above: 40%
+    min_aggressives: 2
+    target_elements: [無, 地, 水, 火, 風, 聖, 念]
+
+  - skill: 靈魂連擊         # 念，打目標周圍 5 格
+    use_learned_max: true
+    sp_above: 15%
+
+  # 三轉
+  - skill: 毀滅慧星         # 詠唱很久，怪多又沒被貼身時才放
+    use_learned_max: true
+    sp_above: 60%
+    min_safe_hits: 5
+    only_when_safe: true
+
+  - skill: 靈魂爆炸         # 念，不用冷卻，三轉的主力
+    use_learned_max: true
+    sp_above: 15%
+
+  - skill: 碧血隕石         # 火
+    use_learned_max: true
+    sp_above: 30%
+    target_elements: [地, 不死, 無, 風, 毒, 暗]
+
+  - skill: 吸星大法         # 順便補自己的血
+    use_learned_max: true
+    sp_above: 20%
+    hp_below: 60%
+
+  # 二轉
+  - skill: 念力連擊         # 念
+    use_learned_max: true
+    sp_above: 25%
+    target_elements: [念, 不死, 毒, 暗]
+
+  - skill: 雷鳴術          # 風
+    use_learned_max: true
+    sp_above: 25%
+    target_elements: [水]
+
+  - skill: 暴風雪          # 水，打火屬性
+    use_learned_max: true
+    sp_above: 40%
+    target_elements: [火]
+    only_when_safe: true
+
+  - skill: 崩裂術          # 地
+    use_learned_max: true
+    sp_above: 25%
+    target_elements: [風, 火, 無, 不死, 毒]
+
+  - skill: 暴風雪          # 怪還沒貼身時才放
+    use_learned_max: true
+    sp_above: 50%
+    only_when_safe: true
+    target_elements: [地, 無, 毒, 暗]
+
+  - skill: 雷鳴術
+    use_learned_max: true
+    sp_above: 25%
+    target_elements: [地, 無, 火, 聖, 暗]
+
+  # 一轉
+  - skill: 聖靈召喚         # 念，施放快，主力
+    use_learned_max: true
+    sp_above: 8%
+
+  - skill: 心靈爆破         # 念，還沒學聖靈召喚時用
+    use_learned_max: true
+    sp_above: 8%
+
+  - skill: 冰箭術          # 最後才用箭術
+    use_learned_max: true
+    sp_above: 15%

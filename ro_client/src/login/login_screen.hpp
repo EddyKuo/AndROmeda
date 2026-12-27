@@ -1,5 +1,6 @@
 #pragma once
 
+#include "app/key_bindings.hpp"
 #include "control/control_server.hpp"
 #include "ro/net.hpp"
 
@@ -12,6 +13,10 @@
 
 struct SDL_Window;
 class Bgm;
+
+namespace client {
+class PluginSession;
+}
 
 namespace ro {
 class AppearanceDb;
@@ -74,6 +79,10 @@ struct LoginScreenOptions {
     // screenshot are answered here; the game starts its own socket on the
     // same file afterwards.
     client::control::Server* control = nullptr;
+    // agent: the plugin host (app/plugin_session.hpp), pumped on these screens too; its question about
+    // permissions is shown over them. Null without one.
+    client::PluginSession* plugins = nullptr;
+    KeyBindings bindings; // agent: where the player has put the emergency stop, which works here too
 };
 
 // Runs the screens. account gives the server, the PIN options and the

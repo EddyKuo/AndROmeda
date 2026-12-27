@@ -2,6 +2,7 @@
 
 #include "ui/ui_panel.hpp"
 #include "ui/window_context.hpp"
+#include "windows/item_source.hpp"
 
 #include <cstdint>
 #include <string>
@@ -43,6 +44,7 @@ inline void icon_box(ui::Panel& panel, const WindowContext& ctx, std::uint32_t i
     ui::fill(out, x, y, 28, 28, ui::field_bg);
     ui::frame(out, x, y, 28, 28, edge);
     if (const auto* icon = item && ctx.item_icon ? ctx.item_icon(item) : nullptr) ui::blit(out, *icon, x + 2, y + 2);
+    panel.item(x, y, 28, 28, {.item_id = item});
 }
 
 // Item name with "+N" for a refine level.
@@ -59,6 +61,21 @@ inline int refine_of(const WindowContext& ctx, std::uint16_t index) {
         if (e.refine >= 0) return e.refine;
     }
     return item ? item->refine : 0;
+}
+
+// The hover box and information of a bag item's row, with the refine level,
+// cards and grade ShopEnchantData knows of it (as the row shows them).
+inline void bag_item(ui::Panel& panel, const WindowContext& ctx, std::uint16_t index, int x, int y, int w, int h) {
+    const auto* item = ctx.item_at(index);
+    if (!item) return;
+    auto source = item_tooltip::source_of(*item);
+    source.refine = refine_of(ctx, index);
+    if (ctx.shop) {
+        const auto e = ctx.shop->extra(index);
+        if (e.cards != decltype(e.cards){}) source.cards = e.cards;
+        if (e.grade) source.grade = e.grade;
+    }
+    panel.item(x, y, w, h, source);
 }
 
 inline const ro::Rgba red{255, 110, 110, 255}, blue{140, 190, 255, 255};

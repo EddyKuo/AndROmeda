@@ -1,0 +1,256 @@
+"""Talking to the people of a quest. Unlike ``town.talk`` it takes the answers by what is asked, in any order, and goes
+on with a talk that began by walking into somebody."""
+
+from __future__ import annotations
+
+from collections.abc import Mapping, Sequence
+
+from ro_agent.behavior.job_quest import progress
+from ro_agent.behavior.job_quest.state import QuestMemory, QuestTalk
+from ro_agent.behavior.situation import Halt, Hold, Outcome, Situation
+from ro_agent.behavior.town.state import REFUSED, TALKING
+from ro_agent.behavior.town.talk import last_words, plain
+from ro_agent.config.job_quests import Answer, Input, QuestStep, Told
+from ro_agent.engine.types import ActionKind, DialogState, Priority, Ticket, Unit
+from ro_agent.rules.geometry import square_distance
+
+# No window after we spoke to somebody; no next page. Some scripts let one wait for half a minute between pages.
+OPEN_MS, PAGE_MS = 10_000, 35_000
+MAX_TURNS = 150
+# Whoever speaks up while we are farther than this from the people of the step is none of them.
+NEAR_CELLS = 15
+MAX_REFUSALS = 3
+
+
+def is_open(s: Situation) -> bool:
+    return s.frame.dialog is not None and s.frame.dialog.open
+
+
+def begin(s: Situation, q: QuestMemory, npc: Unit, step: QuestStep, label: str) -> Outcome:
+    """Speak to ``npc``; ``go_on`` takes over when the window is open."""
+    if q.talk is None or q.talk.npc != npc.key:
+        q.talk = QuestTalk(npc.key, s.now, s.now, step, label)
+    if s.waiting(*TALKING) is not None:
+        return Hold(f"{label}：等 NPC 回應")
+    if s.memory.town.failed(*TALKING) >= MAX_REFUSALS:
+        q.talk = None
+        return Halt("dialog_stuck", f"{label}：對話連續被拒絕（{_why_refused(s)}）")
+    if _asked(s, q.talk) and s.now - q.talk.last_ms < OPEN_MS:
+        return Hold(f"{label}：等 NPC 回應")
+    if s.now - q.talk.since_ms >= OPEN_MS:
+        q.talk = None
+        return Halt("dialog_stuck", f"{label}：NPC 沒有回應")
+    return s.intent(ActionKind.DIALOG_TALK, {"target": npc.key}, Priority.SUPPORT, label, "開始對話", None)
+
+
+def _far_from_ours(s: Situation, step: QuestStep) -> bool:
+    """A window that opened by itself while we are nowhere near anybody of this step."""
+    me = s.me.cell
+    if step.do != "talk" or step.touch or me is None:
+        return False
+    return all(place != s.me.map or square_distance(me, (x, y)) > NEAR_CELLS for place, x, y in step.npcs)
+
+
+def _asked(s: Situation, talk: QuestTalk) -> bool:
+    """Our greeting has been taken; remembered as page -1, for its ticket is told of only once."""
+    for ticket in (*s.context.open_tickets, *s.frame.tickets):
+        ours = ticket.kind is ActionKind.DIALOG_TALK and ticket.created_ms >= talk.since_ms
+        if ours and ticket.state not in REFUSED:
+            talk.answered, talk.last_ms = -1, max(talk.last_ms, ticket.updated_ms)
+    return talk.answered == -1
+
+
+def _why_refused(s: Situation) -> str:
+    failures = s.memory.town.failures
+    return next((failures[kind][1] for kind in TALKING if kind in failures), "沒有說明")
+
+
+def go_on(s: Situation, q: QuestMemory, step: QuestStep, label: str) -> Outcome:
+    """A window is open: the next page, or the answer to what is asked."""
+    dialog = s.frame.dialog
+    assert dialog is not None
+    talk = q.talk = q.talk or QuestTalk(dialog.npc, s.now, s.now, step, label, stranger=_far_from_ours(s, step))
+    talk.opened = True
+    if dialog.step != talk.step:
+        talk.step, talk.last_ms = dialog.step, s.now
+    if dialog.text and dialog.text != talk.text:
+        talk.text = dialog.text
+        talk.heard += f"{plain(dialog.text)}\n{plain(dialog.server_text)}\n"
+        q.heard = q.heard if talk.stranger else talk.heard
+    talk.told = _told(talk.about.told, dialog) or talk.told
+    _count(talk, (*s.context.open_tickets, *s.frame.tickets), dialog.step, s.now)
+    if s.waiting(*TALKING) is not None:
+        return Hold(f"{label}：等待對話回應")
+    if s.memory.town.failed(*TALKING) >= MAX_REFUSALS:
+        return Halt("dialog_stuck", f"{label}：對話連續被拒絕（{_why_refused(s)}）")
+    if talk.answered == dialog.step or dialog.kind in (None, "waiting"):
+        if s.now - talk.last_ms < PAGE_MS:
+            return Hold(f"{label}：等下一頁")
+        return Halt("dialog_stuck", f"{label}：對話停住沒有下一頁")
+    if talk.turns >= (most := talk.about.pages or MAX_TURNS):
+        return Halt("unknown_dialog", f"{label}：對話超過 {most} 頁還沒結束，交給玩家")
+    return _answer(s, dialog, talk)
+
+
+def _count(talk: QuestTalk, tickets: Sequence[Ticket], shown: int | None, now: int) -> None:
+    """What we have answered, each page once. A quick server shows the next page before we have seen the ticket of the
+    last one, so the page of the ticket is often no longer the one that is open."""
+    for ticket in tickets:
+        page = ticket.args.get("step")
+        if ticket.kind not in TALKING or ticket.state in REFUSED or not isinstance(page, int):
+            continue
+        if ticket.created_ms < talk.since_ms or ticket.operation_id in talk.counted:
+            continue
+        talk.counted.add(ticket.operation_id)
+        talk.turns, talk.last_ms = talk.turns + 1, now
+        if page == shown:
+            talk.answered = page
+        if ticket.kind is ActionKind.DIALOG_CHOOSE:
+            text = plain(str(ticket.args.get("text") or ""))
+            talk.picked[text] = talk.picked.get(text, 0) + 1
+
+
+def _answer(s: Situation, dialog: DialogState, talk: QuestTalk) -> Outcome:
+    label, args = talk.label, {"step": dialog.step}
+    match dialog.kind:
+        case "next":
+            return s.intent(ActionKind.DIALOG_NEXT, args, Priority.SUPPORT, label, "對話下一頁", None)
+        case "close":
+            return s.intent(ActionKind.DIALOG_CLOSE, args, Priority.SUPPORT, label, "結束對話", None)
+        case "menu":
+            learnt = {0, *(skill.skill_id for skill in s.frame.skills or () if skill.level)}
+            index = None
+            for answers in (talk.about.answers, *_of_before(s, talk.about)):
+                index = pick([answer for answer in answers if answer.skill in learnt], dialog, talk.picked)
+                if index is not None:
+                    break
+            if index is None:
+                shown = "／".join(plain(option) for option in dialog.options[:6])
+                return Halt("unknown_dialog", f"{label}：不知道怎麼回答（{shown}），交給玩家")
+            text = dialog.options[index]
+            choice = args | {"option": index, "text": text}
+            return s.intent(ActionKind.DIALOG_CHOOSE, choice, Priority.SUPPORT, label, f"選「{plain(text)}」", None)
+        case "number" | "text" if (given := type_in(talk.about.inputs, dialog, talk.heard)) is not None:
+            if isinstance(given, int):
+                args = args | {"value": given}
+                return s.intent(ActionKind.DIALOG_NUMBER, args, Priority.SUPPORT, label, f"輸入 {given}", None)
+            written = args | {"text": given}
+            return s.intent(ActionKind.DIALOG_TEXT, written, Priority.SUPPORT, label, "輸入文字", None)
+    asked = last_words(dialog.text)
+    return Halt("unknown_dialog", f"{label}：NPC 要求輸入（{asked}），交給玩家")
+
+
+def _of_before(s: Situation, step: QuestStep) -> list[Sequence[Answer]]:
+    """What the same people were told in the steps before this one. Seen live: the connection broke in the interview of
+    the hunters, their log said that it had begun, and they asked from the first question on again."""
+    quest = progress.current(s)
+    if quest is None or step not in quest.steps:
+        return []
+    before = quest.steps[: quest.steps.index(step)]
+    return [known.answers for known in reversed(before) if set(known.npcs) & set(step.npcs)]
+
+
+def pick(answers: Sequence[Answer], dialog: DialogState, picked: Mapping[str, int] | None = None) -> int | None:
+    """The option that is the answer to what was asked last. The window keeps the pages before, and with them their
+    questions; an answer without a question of its own holds when no other does."""
+    options = [plain(option) for option in dialog.options]
+    server = [plain(option) for option in dialog.server_options]
+    text, original = plain(dialog.text), plain(dialog.server_text)
+    best: tuple[float, int] | None = None
+    for answer in answers:
+        if answer.times and sum((picked or {}).get(text, 0) for text in {answer.zh, answer.en}) >= answer.times:
+            continue
+        index = _find(options, (answer.zh, answer.en), answer.nth)
+        index = _find(server, (answer.en,), answer.nth) if index is None else index
+        if index is None:
+            continue
+        where = max(_how_late(text, answer.ask), _how_late(text, answer.ask_en), _how_late(original, answer.ask_en))
+        if (answer.ask or answer.ask_en) and where < 0:
+            continue
+        if best is None or where > best[0]:
+            best = where, index
+    if best is not None:
+        return best[1]
+    # No choice at all: often our own name.
+    return 0 if len(options) == 1 else None
+
+
+def type_in(inputs: Sequence[Input], dialog: DialogState, heard: str = "") -> int | str | None:
+    """What to write, by what was asked last, as with the menus; else by what was said earlier in this talk (``heard``):
+    a riddle may show its number on one page and ask for the answer some pages later."""
+    now = _written(inputs, dialog.kind, dialog.text, dialog.server_text)
+    return _written(inputs, dialog.kind, heard, "") if now is None else now
+
+
+def _written(inputs: Sequence[Input], kind: str | None, shown: str, server: str) -> int | str | None:
+    best: tuple[float, int | str] | None = None
+    for entry in inputs:
+        if isinstance(entry.value, int) is not (kind == "number"):
+            continue
+        # With a colour in it, the question is only where that colour is: a song shows all of its lines at once.
+        read = str if plain(entry.ask_en) != entry.ask_en.strip() else plain
+        text, original = read(shown), read(server)
+        where = max(_how_late(text, entry.ask), _how_late(text, entry.ask_en), _how_late(original, entry.ask_en))
+        if (entry.ask or entry.ask_en) and where < 0:
+            continue
+        if best is None or where > best[0]:
+            best = where, entry.value
+    return None if best is None else best[1]
+
+
+def _told(words: Sequence[Told], dialog: DialogState) -> int:
+    text, original = plain(dialog.text), plain(dialog.server_text)
+    late = [(max(_how_late(text, w.zh), _how_late(text, w.en), _how_late(original, w.en)), w.order) for w in words]
+    where, order = max(late, default=(-1.0, 0))
+    return order if where >= 0 else 0
+
+
+def _find(options: Sequence[str], wanted: Sequence[str], nth: int = 0) -> int | None:
+    found = [index for index, option in enumerate(options) if option in wanted]
+    if len(found) > 1 and nth:
+        return found[nth - 1] if nth <= len(found) else None
+    return found[0] if len(found) == 1 else None
+
+
+def _how_late(text: str, part: str) -> float:
+    """0 to 1, the later the more; below 0: it is not there."""
+    at = text.rfind(part) if part else -1
+    return -1.0 if at < 0 else at / len(text)
+
+
+def _next_in_order(q: QuestMemory, talk: QuestTalk) -> None:
+    step = talk.about
+    if step.told and not talk.told:
+        # Whoever is asked where we are has not said it.
+        return
+    order = talk.told or step.then
+    if not order:
+        return
+    if talk.told and q.order and talk.told < max(q.order, step.then):
+        q.sent_back += 1
+    q.order = order
+
+
+def carried_off(q: QuestMemory) -> None:
+    """Another map in the middle of a talk, or before its window was seen to close: that was the end of it."""
+    if q.talk is not None and q.talk.opened:
+        _next_in_order(q, q.talk)
+
+
+def is_closing(s: Situation, q: QuestMemory) -> bool:
+    return q.talk is not None and q.talk.opened and not is_open(s) and s.waiting(*TALKING) is not None
+
+
+def ended(s: Situation, q: QuestMemory) -> bool:
+    """The window has closed since the last frame."""
+    if q.talk is None or not q.talk.opened or is_open(s) or s.waiting(*TALKING) is not None:
+        return False
+    if q.talk.stranger:
+        # Seen live: the landlord by the door of an inn was taken for one of the people whom an alchemist has to see one
+        # after the other, so the right one was passed over.
+        q.talk = None
+        return False
+    q.said = last_words(q.talk.text)
+    _next_in_order(q, q.talk)
+    q.talk, q.told_ms = None, s.now
+    return True

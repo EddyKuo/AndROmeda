@@ -428,7 +428,7 @@ ro_diff walk --walks FILE [選項]
 ```powershell
 & $proxy --login 7900 --char 7121 --map 7122 --out build/trace.jsonl
 # 另一個視窗：client 連 7000
-& ./dist/ro_client.exe --online --host 127.0.0.1 --port 7000 --appearance dist/appearance_db.json assets/twro/data0.grf assets/twro/data.grf
+& ./dist/ro_client.exe --online --host 127.0.0.1 --port 7000 --appearance dist/data/tables/appearance_db.json assets/twro/data0.grf assets/twro/data.grf
 # 結束後檢查
 & $proxy check build/trace.jsonl
 ```

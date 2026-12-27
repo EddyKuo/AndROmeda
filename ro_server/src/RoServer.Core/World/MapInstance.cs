@@ -357,7 +357,7 @@ public sealed partial class MapInstance
     {
         unit.StepSpeed = StepTime(unit, d);
         unit.StepDue = now + unit.StepSpeed;
-        unit.WalkTimer = Actor.AddTimer(unit.StepDue, _ => Step(unit));
+        unit.WalkTimer = Actor.AddTimer(unit.StepDue, tick => Step(unit, tick));
     }
 
     private static int StepTime(Unit unit, Dir d) =>
@@ -367,7 +367,7 @@ public sealed partial class MapInstance
     /// <summary>CLIF_WALK_TIMER (unit.hpp): a placeholder walk timer that only makes the clif code send walking packets.</summary>
     private static readonly TimerHandle ClifWalkTimer = new() { Cancelled = true };
 
-    private void Step(Unit unit)
+    private void Step(Unit unit, long tick)
     {
         unit.WalkTimer = null;
         if (unit.Map != this || unit.Path is null) return;
@@ -408,7 +408,7 @@ public sealed partial class MapInstance
             if (!StartWalk(unit, unit.X, unit.Y, t.X, t.Y)) StopWalking(unit, sendStop: true);
             return;
         }
-        (int, int, int)? stepSkill = null;
+        (int, int, int)? stepAction = null;
         // A request remembered while walking (ud->stepaction): try it now that the step is done.
         if (unit.StepAction && unit.TargetTo != 0)
         {
@@ -417,11 +417,9 @@ public sealed partial class MapInstance
             unit.TargetTo = 0;
             var (skid, sklv) = (unit.StepSkillId, unit.StepSkillLv); // unit.cpp:474-492
             unit.StepSkillId = unit.StepSkillLv = 0;
-            if (skid != 0)
-                stepSkill = (target, skid, sklv); // run below, once the next step is under way or the walk ended
-            else if (Find(target) is { } tbl && Battle.Combat.CheckVisibility(unit, tbl))
-                Battle.Combat.UnitAttack(this, unit, target, (unit.AttackContinue ? 1 : 0) + 2);
-            if (unit.Path is null || unit.IsWalking) return;
+            // Run below, once the next step is under way or the walk ended. An attack too: between two steps the unit
+            // counts as standing, so it struck, told the client to stop here (clif_fixpos) and then walked on unseen.
+            stepAction = (target, skid, sklv);
         }
         if (unit.PathPos >= unit.Path.Count)
         {
@@ -435,7 +433,7 @@ public sealed partial class MapInstance
             if (unit.TargetTo != 0) Battle.Combat.UpdateChase(this, unit, true);
             RoServer.Core.Units.ScriptUnits.WalkEnded(this, unit); // unit_walktoxy_timer: force_walk off, walk_done_event
             if (unit.Path is null && CellStackWalk(unit)) return; // the step timer is dropped (unit.cpp:770-776)
-            if (stepSkill is { } last) StepSkill(unit, last); // the walk is over: the plain range check
+            if (stepAction is { } last) RunStepAction(unit, last); // the walk is over: the plain range check
             return;
         }
         // unit_walktoxy_nextcell (unit.cpp:194-215): a walking monster checks its skills about once a second; a skill
@@ -447,7 +445,9 @@ public sealed partial class MapInstance
         if (unit is Mob && unit.TargetTo != 0 && Battle.Combat.UpdateChase(this, unit, unit.PathPos == unit.Path.Count - 1))
             return;
         if (unit.Path is null || unit.IsWalking) return;
-        ScheduleStep(unit, Now, unit.Path[unit.PathPos]);
+        // From the tick this step was due at, not from when it ran (unit_walktoxy_timer: unit_walktoxy_nextcell(*bl, false,
+        // tick)): a busy server is late now and then, and a walk that keeps each delay falls cells behind its client.
+        ScheduleStep(unit, tick, unit.Path[unit.PathPos]);
         // unit.cpp:240-245: a unit hit less than MOVE_REFRESH_TIME (MAX_WALK_SPEED, 1000 ms) ago resends its move
         // (clif_move, and clif_walkok to a player) at every cell
         if (unit.DmgTick != 0 && Now - unit.DmgTick < MoveRefreshTime)
@@ -457,17 +457,20 @@ public sealed partial class MapInstance
         }
         // unit_step_timer runs half a step into the next cell, with the walk timer set: a target still out of
         // range - 1 is remembered again, one in range is cast at (and the walk stops)
-        if (stepSkill is { } next) StepSkill(unit, next);
+        if (stepAction is { } next) RunStepAction(unit, next);
     }
 
-    /// <summary>unit_step_timer for a remembered skill (unit.cpp:474-492).</summary>
-    private void StepSkill(Unit unit, (int Target, int Skill, int Lv) r)
+    /// <summary>unit_step_timer for a remembered skill or attack (unit.cpp:474-492).</summary>
+    private void RunStepAction(Unit unit, (int Target, int Skill, int Lv) r)
     {
         if (unit.Map != this) return;
         if (Data?.Skills.Get(r.Skill) is { } sk && (sk.Inf & 0x02) != 0) // INF_GROUND_SKILL: target_to is a cell
             Skills.UnitSkill.UsePos(this, unit, r.Target % Cells.Width, r.Target / Cells.Width, r.Skill, r.Lv);
         else if (Find(r.Target) is { } tbl && Battle.Combat.CheckVisibility(unit, tbl))
-            Skills.UnitSkill.UseId(this, unit, tbl.Id, r.Skill, r.Lv);
+        {
+            if (r.Skill == 0) Battle.Combat.UnitAttack(this, unit, tbl.Id, (unit.AttackContinue ? 1 : 0) + 2);
+            else Skills.UnitSkill.UseId(this, unit, tbl.Id, r.Skill, r.Lv);
+        }
     }
 
     /// <summary>

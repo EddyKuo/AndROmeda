@@ -74,13 +74,13 @@
 
 ### 三轉：拳皇
 
-伺服器沒有這個轉職的 NPC。等級到了之後由 GM 執行 `@job 4239`。
+去普隆德拉南門內的 `prontera` 160,38 找四轉轉職官，跟他說話就能轉職，條件見 [102 §12](../102-ro-server-quickstart.md#12-四轉轉職官)。連到 rAthena 時沒有這位 NPC，由 GM 執行 `@job 4239`。
 
 ![轉職成拳皇](../../images/jobs/sky-emperor/032.webp)
 
 ### 四轉：天帝
 
-伺服器沒有這個轉職的 NPC。等級到了之後由 GM 執行 `@job 4302`。
+去普隆德拉南門內的 `prontera` 160,38 找四轉轉職官，跟他說話就能轉職，條件見 [102 §12](../102-ro-server-quickstart.md#12-四轉轉職官)。連到 rAthena 時沒有這位 NPC，由 GM 執行 `@job 4302`。
 
 ![轉職成天帝](../../images/jobs/sky-emperor/034.webp)
 
@@ -120,13 +120,13 @@
 
 ### 三轉：獵靈士
 
-伺服器沒有這個轉職的 NPC。等級到了之後由 GM 執行 `@job 4240`。
+去普隆德拉南門內的 `prontera` 160,38 找四轉轉職官，跟他說話就能轉職，條件見 [102 §12](../102-ro-server-quickstart.md#12-四轉轉職官)。連到 rAthena 時沒有這位 NPC，由 GM 執行 `@job 4240`。
 
 ![轉職成獵靈士](../../images/jobs/soul-ascetic/027.webp)
 
 ### 四轉：契靈士
 
-伺服器沒有這個轉職的 NPC。等級到了之後由 GM 執行 `@job 4303`。
+去普隆德拉南門內的 `prontera` 160,38 找四轉轉職官，跟他說話就能轉職，條件見 [102 §12](../102-ro-server-quickstart.md#12-四轉轉職官)。連到 rAthena 時沒有這位 NPC，由 GM 執行 `@job 4303`。
 
 ![轉職成契靈士](../../images/jobs/soul-ascetic/029.webp)
 

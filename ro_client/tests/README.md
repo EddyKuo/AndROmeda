@@ -4,7 +4,7 @@
 
 ## 內容
 
-共 88 支 `*_test.cpp`，加上 3 個直接執行 `ro_client` 的登記表檢查，合計 91 個 CTest。CTest 名稱是檔名前面加 `ro_`，例如 `gps_test.cpp` 對應 `ro_gps_test`。
+共 105 支 `*_test.cpp`，加上 3 個直接執行 `ro_client` 的登記表檢查，合計 108 個 CTest。CTest 名稱是檔名前面加 `ro_`，例如 `gps_test.cpp` 對應 `ro_gps_test`。
 
 ### 移動、選取與鏡頭
 
@@ -86,6 +86,7 @@
 | `ui_polish_test.cpp` | 快捷列拖放、標題提示、密語視窗規則、精煉動畫時間 |
 | `game_cursor_test.cpp` | 游標圖案、熱點、動畫、何時換圖 |
 | `item_tooltip_test.cpp` | 物品說明框的文字 |
+| `item_hover_test.cpp` | 倉庫、手推車、交易和一般視窗中，滑鼠下是哪個物品（分頁、捲動） |
 | `shop_hover_test.cpp` | 各種商店清單中，滑鼠下是哪個物品 |
 | `command_table_test.cpp` | 指令選單的表：不重複、點了是執行還是填進聊天列 |
 | `npc_dialog_rules_test.cpp` | NPC 對話每一步按 Esc 的結果、不會開出空視窗 |
@@ -139,6 +140,32 @@
 | `control_test.cpp` | 控制介面的 JSON、事件等待、token、模式與上限 |
 | `mouse_plan_test.cpp` | 控制介面的滑鼠步驟：按鍵、相對移動、雙擊、按住 Shift |
 
+### 外掛
+
+這一組不需要伺服器。`ro_client_game_api_test` 和 `ro_snapshot_reader_test` 連結整個 client 的物件檔，其他只連需要的幾個檔案。
+
+| 檔案 | 驗證的功能 |
+| --- | --- |
+| `plugin_logic_test.cpp` | 操作參數、票據、差異更新、分頁、事件編號、文字清理 |
+| `plugin_host_test.cpp` | 宿主核心：握手、權限、控制權、票據、花費上限、程式的啟動與結束。時間是數字，不必等待 |
+| `plugin_ipc_test.cpp` | 真的 socket：行與大小的限制、佇列、慢速連線 |
+| `plugin_shell_test.cpp` | `plugin.json` 的檢查（含惡意路徑）、啟動與結束程式、私人檔案、保存的權限 |
+| `plugin_ui_test.cpp` | 外掛視窗與面板、登入畫面的同意框、緊急停止鍵、沒有外掛時不建立宿主。第一個參數給資料夾時，另外把視窗存成 BMP |
+| `plugin_whole_test.cpp` | 除了遊戲以外都是真的：宿主、socket、啟動程式、同意、連線檔 |
+| `client_game_api_test.cpp` | 外掛的操作實際送出哪些封包，玩家的哪些輸入會讓它停下 |
+| `snapshot_reader_test.cpp` | 由真的封包產生外掛讀到的快照與事件 |
+| `action_runner_test.cpp` | 每種操作送出前的拒絕，以及送出後的結果 |
+| `login_steps_test.cpp` | 外掛在登入與選角畫面能做的步驟 |
+| `player_input_test.cpp` | 玩家的哪些點擊和按鍵算是接手 |
+| `game_api_items_test.cpp` | 物品紀錄、物品的識別值、數字換成文字 |
+| `game_api_events_test.cpp` | 比較前後狀態得到的事件、誰在打誰 |
+| `game_api_query_test.cpp` | 尋路、視線、商店試算、名稱查詢；`build/` 有 `agent_catalog.tsv` 時多檢查整張表 |
+
+| 共用檔案 | 用途 |
+| --- | --- |
+| `action_fake_hands.hpp`、`fake_plugin_host.hpp`、`plugin_fakes.hpp` | 假的遊戲、宿主、啟動器和連線 |
+| `plugin_child.cpp` | 被測試當成外掛啟動的小程式 `ro_plugin_child` |
+
 ### 登記表檢查與手動程式
 
 | 檔案 | 用途 |
@@ -147,6 +174,11 @@
 | `packet_handlers_expected.txt` | CTest `ro_packet_dispatch`：每個封包都有處理函式、沒有重複登記。另一個 CTest `ro_packet_lengths_builtin` 檢查內建長度和 `protocol/packet_lengths_20260219.txt` 一致 |
 | `bgm_probe.cpp` | 手動程式 `ro_bgm_probe`：試播 BGM，需要音效裝置和 BGM 資料夾，不進 CTest |
 | `twro_text_replay.cpp` | 手動程式 `ro_twro_text_replay`：把錄下的 NPC 對話跑過中文對照表，列出還是英文的句子，不進 CTest |
+| `plugin_test_host.cpp` | 手動程式 `ro_plugin_test_host`：真的外掛宿主加上假的遊戲內容，用來測外掛程式，不進 CTest 也不安裝。改了外掛協定，兩邊的測試都要跑 |
+
+`ro_gps_test` 帶 `--reach`、`--route`、`--walk` 時是手動查路線的工具，用法見 [108 §10.3](../../docs/1-guide/108-command-line-reference.md#103-ro_gps_test)。
+
+外掛程式那一邊的跨程序測試在 [ro_agent/tests/ipc/](../../ro_agent/README.md)，要設環境變數 `RO_PLUGIN_TEST_HOST` 指到 `ro_plugin_test_host` 才會真的跑，沒設就略過。
 
 `ro_mob_elements_test` 和 `ro_npc_markup_test` 會讀建置資料夾裡產生的 `mob_element_db.tsv`、`twro_text.tsv`，有檔案時多做一段整表檢查。
 

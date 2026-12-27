@@ -6,6 +6,7 @@
 #include "ro/gat.hpp"
 
 #include <cstdint>
+#include <map>
 #include <optional>
 #include <set>
 #include <string>
@@ -75,10 +76,23 @@ public:
     // Starts on the Navigator's current target (navi.active()): plans again
     // from (map, cell) with the GPS links. False (and a message) when there
     // is no target or no route.
-    bool start(Navigator& navi, const WorldInfoDb& db, const std::string& map, ro::GridPoint cell, double now_ms);
+    // budget: the most the trip's service NPCs may take (agent, 266 §15 navigate). 0 leaves every service
+    // out; one that names a price over what is left, or no price, is not used. Nothing: no limit.
+    bool start(Navigator& navi, const WorldInfoDb& db, const std::string& map, ro::GridPoint cell, double now_ms,
+               std::optional<std::int64_t> budget = std::nullopt);
+    // How the last trip ended; none while one is running.
+    enum class End { none, arrived, no_route, budget, stuck, service, dialog, dead, stopped };
     // Stops with a chat message (empty: none). The route stays on the
     // minimap; the GPS link filter is taken off the Navigator.
-    void stop(Navigator& navi, const std::string& message);
+    void stop(Navigator& navi, const std::string& message, End end = End::stopped);
+    [[nodiscard]] End end() const { return end_; }
+    // Somebody gave the Navigator another target since start(): the trip no longer goes where it was sent.
+    [[nodiscard]] bool retargeted(const Navigator& navi) const {
+        return navi.target_map() != goal_map_ || navi.target_x() != goal_x_ || navi.target_y() != goal_y_;
+    }
+    // An outside program ordered this trip (it always names a budget). It ends when its target is changed, and a
+    // script of the server (navigateto) does not change it.
+    [[nodiscard]] bool ordered() const { return active() && budget_.has_value(); }
     // The player moved the hero (a ground click, an attack, a pick-up).
     void player_moved(Navigator& navi);
     void on_dialog(const Dialog& dialog);
@@ -116,6 +130,13 @@ public:
     [[nodiscard]] static bool is_kafra(const std::string& name);
     // Whether GPS may use a Navi_Link (walking, or a Kafra teleport it can drive).
     [[nodiscard]] static bool usable_link(const WorldInfoDb::Link& link);
+    // The same with a budget: nothing left leaves only the links that are walked, and who takes nothing.
+    [[nodiscard]] static bool affordable_link(const WorldInfoDb::Link& link, std::optional<std::int64_t> budget);
+    // agent: what a program's trip may cost. The Navigator takes a teleport as
+    // soon as it saves one map, and nobody pays 600 z not to walk through one
+    // door: 0 unless paying saves at least two, or nothing free leads there.
+    [[nodiscard]] static std::int64_t fare(const Navigator& like, const WorldInfoDb& db, const std::string& map,
+                                           ro::GridPoint cell, const std::string& to, int x, int y, std::int64_t budget);
     // gps-services: the menu entry (0-based) GPS picks on the service NPC of
     // a Navi_Link labelled `label` that leads to `map` (Navi_Map name
     // `display`). *destination is set when the entry names the destination,
@@ -133,21 +154,30 @@ private:
     std::vector<Command> drive_dialog(Navigator& navi, const WorldInfoDb& db, const View& view);
     // A service step failed: ban its link, plan again (stop when no route).
     void skip_link(Navigator& navi, const WorldInfoDb& db, const View& view, const std::string& reason);
+    // One menu names every fare of the town, and all its Kafras charge the same (functions_kafras.txt F_KafSet).
+    // Without this a hero with too little asked each of them for each place, up and down the town for minutes.
+    void learn_prices(const Navigator& navi, const WorldInfoDb& db, const Dialog& menu);
 
     Phase phase_ = Phase::off;
     std::string status_, last_message_, map_;
+    End end_ = End::none;
+    std::string goal_map_; // where start() was sent (retargeted)
+    int goal_x_ = 0, goal_y_ = 0;
+    std::optional<std::int64_t> budget_; // what is left of it
+    bool over_budget_ = false;           // a service was left out for its price
     std::set<std::uint32_t> banned_; // Navi_Link ids whose Kafra / service NPC failed
+    std::map<std::uint32_t, std::int64_t> prices_; // by Navi_Link id; kept from trip to trip
     // Walking.
     std::optional<ro::GridPoint> sent_;
     double sent_ms_ = -1e12, moved_ms_ = 0, near_ms_ = -1, unreachable_ms_ = -1;
-    ro::GridPoint last_cell_{};
+    ro::GridPoint last_cell_{}, behind_{}; // where the hero is, and the cell before it
     // A walk the server ignored (its map differs from the client's .gat:
     // rathena drops a request whose path is over 14 cells without a straight
     // line, unit_walktoxy OFFICIAL_WALKPATH): where the hero stood when it was
     // sent, how much shorter the next piece is (0: 14 cells, then 7, 3, 1),
     // and, once one-cell pieces fail too, which side step to try.
-    ro::GridPoint sent_from_{};
-    int shrink_ = 0, side_ = 0;
+    ro::GridPoint sent_from_{}, refused_{~0u, ~0u}; // refused_: the last single cell it would not walk onto
+    int shrink_ = 0, side_ = 0, careful_ = 0;
     // Standing at the nearest cell to a portal the client thinks is blocked:
     // since when, and which cell round the portal to ask for next.
     double at_portal_ms_ = -1;
@@ -162,6 +192,11 @@ private:
     std::optional<Dialog> pending_;
     std::vector<std::string> said_; // lines of the current page (server text)
     double talk_ms_ = 0, pending_ms_ = 0, answered_ms_ = -1; // answered: the last next / choice / close sent
+    // A portal whose NPC says something before it warps (academy.txt #intro_to_izlude): its pages are turned, but
+    // GPS answers no question there.
+    bool portal_talk_ = false;
+    std::vector<Dialog> passing_; // what an NPC said while walking, until it is known who it is
+    bool talks_at_portal(const Navigator& navi, const View& view) const;
     bool seen_dialog_ = false, closed_ = false;            // closed: GPS closed or cancelled the window itself
 };
 

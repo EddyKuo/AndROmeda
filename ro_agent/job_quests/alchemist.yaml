@@ -1,0 +1,397 @@
+# 鍊金術師二轉任務。整理自 rathena npc/jobs/2-2/alchemist.txt（npc/scripts_jobs.conf 第 27 行載入），
+# 中途還會用到 npc/quests/counteragent_mixture.txt（摩肯修塔尹）和 npc/quests/quests_yuno.txt（發仁、發鎮）。
+# README 格式以外多用的欄位（question、note、npc.head、route、retry、name）說明見 blacksmith.yaml 開頭。
+#   when.lacks: 背包沒有某樣東西
+#   more_scripts、stops 見 README
+#   zh: "<自己的角色名>"  選單只有一個選項，就是自己的角色名字，直接選第一個
+job: Alchemist
+name: 鍊金術師
+ready: true
+from: Merchant
+quest_ids: [2028, 2029, 2030, 2031, 2032, 2033, 2034, 2035, 2036, 2037, 2038, 2039, 2040]
+script: npc/jobs/2-2/alchemist.txt
+more_scripts:
+- npc/quests/counteragent_mixture.txt   # 雷賜、阿歐魯風、摩肯修塔尹
+- npc/quests/quests_yuno.txt            # 發仁、發鎮
+- npc/merchants/refine.txt              # 克里斯多福賣攜帶用熔礦爐
+- npc/merchants/alchemist.txt           # 公會銷售員賣藥缽
+player: 先存 130,000 Zeny（報名費 50,000）。倉庫先放好煤礦 5 個和卡勒波迪藥水 1 瓶，可以省下一兩個小時打怪。
+pre:
+  skill_points: 0      # 最後轉職時才檢查，報名不看
+  sex: any
+  other:
+  - 商人職業等級 40 以上才能報名。Job 50 可以跳過拉斯普琴的打字考試
+  - 摩肯修塔尹的「中和劑、混合劑」事件沒有任務紀錄，看不到旗標。agent 在 2036 時一律從頭走一次，解過的再走也沒關係
+  - 身上不要同時有古魔法書 1006 和高級鐵砧 1005，報名後第一次交材料時他會優先收這兩樣。要留著就先存倉庫
+  - 腳本不查手推車和騎乘。達爾文、摩肯修塔尹、發仁、公會銷售員會看負重，快滿時不肯談
+  bring: []            # 有幻想花 710 可以省掉 2033～2038 全部步驟，但沒有實際可行的來源（最高 0.25%）
+  empty_handed: false  # 不用空手。相反地要留負重：105 個攜帶用熔礦爐重 2,100；2037 拿材料時剩餘負重要有 137 以上
+  zeny: 130000         # 報名費 50,000 + 第一批材料最貴 37,500 + 朱諾 2,000 + 空瓶、藥缽、熔礦爐約 2,000 = 91,500，其餘留給蝴蝶翅膀和補品
+never_sell: [612, 756, 757, 974, 1003, 7043, 7068]   # 朱諾要的東西，任務紀錄上看不出要留
+steps:
+# 1. 報名，收 50,000z
+- when: {no_quest: true}
+  do: talk
+  npc: {name: 帕米．吉亞尼諾, head: 鍊金術師 組合員, map: alde_alche, x: 27, y: 185, touch: false}
+  nearest_town: aldebaran
+  route: aldebaran (65,53) 進 alde_alche (20,175)
+  answers:
+  - {zh: "我想成為鍊金術師。", en: "I want to become an Alchemist."}
+  - {zh: "我要申請。", en: "I would like to apply."}
+  - {zh: "<自己的角色名>", en: "<own character name>", note: 選單只有這一項}
+  next: {quest_any: [2028, 2029, 2030]}
+  retry: 身上不到 50,000z 會被拒絕，什麼都不變
+  source: alchemist.txt:81-223
+
+# 2. 交材料。由上往下、第一個符合的先做，所以交貨要排在收集前面
+- when: {quest: 2028, has: {657: 7}}
+  do: talk
+  npc: {name: 帕米．吉亞尼諾, head: 鍊金術師 組合員, map: alde_alche, x: 27, y: 185, touch: false}
+  nearest_town: aldebaran
+  answers: []
+  next: {quest: 2031}
+  source: alchemist.txt:224-299
+- when: {quest: 2029, has: {612: 100}}
+  do: talk
+  npc: {name: 帕米．吉亞尼諾, head: 鍊金術師 組合員, map: alde_alche, x: 27, y: 185, touch: false}
+  nearest_town: aldebaran
+  answers: []
+  next: {quest: 2031}
+  source: alchemist.txt:224-299
+- when: {quest: 2030, has: {1752: 7500}}
+  do: talk
+  npc: {name: 帕米．吉亞尼諾, head: 鍊金術師 組合員, map: alde_alche, x: 27, y: 185, touch: false}
+  nearest_town: aldebaran
+  answers: []
+  next: {quest: 2031}
+  source: alchemist.txt:224-299
+
+# 3. 隨機三選一的材料，都買得到
+- when: {quest: 2028}
+  do: gather
+  items:
+     - {item: 657, name: "菠色克藥水", count: 7,
+       from: [],
+       shop: {map: prt_in, x: 126, y: 76, price: 4500, note: "各城鎮道具商人都有賣（伺服器要開著 feature.barter），共 31,500z"}}
+# 熔礦爐只在對話式商店賣，沒有商店視窗，所以寫成對話。共 15,750z、負重 2,100。多買的 5 個是朱諾要的
+- when: {quest: 2029}
+  do: talk
+  npc: {name: 克里斯多福, map: geffen_in, x: 110, y: 172, touch: false}
+  nearest_town: geffen
+  route: geffen (182,59) → geffen_in (106,177)
+  answers:
+  - {zh: "購買鍛造用品", en: "Purchase Forging Item"}
+  - {zh: "攜帶用熔礦爐 - 150 Zeny", en: "Mini-Furnace - 150 zeny"}
+  inputs: [{kind: number, value: 105, how: 要買的數量，一次最多 500，打 0 取消}]
+  gives: [{item: 612, count: 105}]
+  next: {has: {612: 105}}
+  retry: 錢或負重不夠時他不賣，什麼都不變。低價買進對他無效
+  source: refine.txt:24-120
+- when: {quest: 2030}
+  do: gather
+  items:
+     - {item: 1752, name: "火箭矢", count: 7500,
+       from: [],
+       shop: {map: lhz_in03, x: 258, y: 101, price: 5, note: "共 37,500z、負重 750。aldeba_in 37,47 的箭矢商人也有，但要先回答選單才開店"}}
+
+# 4. 拉斯普琴。Job 50 第一次講話就直接過關
+- when: {quest: 2031}
+  unseen: 職業等級剛好 50 而且沒考過，不出題就過。不到 50，或之前考砸過（任務還是 2031），才要打字算 10～11 題，隨機三套
+  do: talk
+  npc: {name: 拉斯普琴．格雷戈里, head: 怪癖的 鍊金術師, map: alde_alche, x: 175, y: 107, touch: false}
+  nearest_town: aldebaran
+  route: 公會 1 樓 (13,184) → B1 (88,113)，再從 (133,77) → (162,107)
+  answers: []
+  inputs:              # question 是題目那一行。純算式也可以直接算
+  - {kind: number, value: 114, ask: "12 + 23 + 34 + 45", how: "算式"}
+  - {kind: number, value: 389, ask: "1000 - 36 - 227 - 348", how: "算式"}
+  - {kind: number, value: 714, ask: "14 * 17 * 3", how: "算式"}
+  - {kind: number, value: 93, ask: "9765 / 3 / 5 / 7", how: "算式"}
+  - {kind: number, value: 972, ask: "(47 * 28) - (1376 / 4)", how: "算式"}
+  - {kind: number, value: 742, ask: "(2646 / 7) + (13 * 28)", how: "算式"}
+  - {kind: number, value: 909, ask: "12個紅色藥水、1個蝴蝶翅膀和5個蒼蠅翅膀", how: "物價題，照腳本的答案"}
+  - {kind: number, value: 450, ask: "3把彎刀、2頂金屬頭盔和1件長大衣", how: "重量題，照腳本的答案"}
+  - {kind: number, value: 20, ask: "聖職之帽、斗篷、舞會面具、紫蝶髮帶", how: "防禦題，照腳本的答案"}
+  - {kind: number, value: 8800, ask: "用24%的折扣買5頂金屬頭盔", how: "價差題，照腳本的答案"}
+  - {kind: number, value: 123, ask: "13 + 25 + 37 + 48", how: "算式"}
+  - {kind: number, value: 312, ask: "1000 - 58 - 214 - 416", how: "算式"}
+  - {kind: number, value: 864, ask: "12 * 24 * 3", how: "算式"}
+  - {kind: number, value: 351, ask: "10530 / 3 / 5 / 2", how: "算式"}
+  - {kind: number, value: 409, ask: "(35 * 19) - (1792 / 7)", how: "算式"}
+  - {kind: number, value: 704, ask: "(2368 / 8) + (24 * 17)", how: "算式"}
+  - {kind: number, value: 934, ask: "15個綠色藥水、6個放大鏡和4個設置用陷阱道具", how: "物價題，照腳本的答案"}
+  - {kind: number, value: 550, ask: "3把圓柄馬刀、4頂無邊帽和2雙戰士長靴", how: "重量題，照腳本的答案"}
+  - {kind: number, value: 16, ask: "圓盾、長大衣、防毒面具、紅蝶髮帶", how: "防禦題，照腳本的答案"}
+  - {kind: number, value: 8520, ask: "用24%的折扣買緊身便衣", how: "價差題，照腳本的答案"}
+  - {kind: number, value: 798, ask: "6個紅色藥水、7個綠色藥水和8個蒼蠅翅膀", how: "物價題，照腳本的答案"}
+  - {kind: number, value: 480, ask: "2把圓柄馬刀、3頂無邊帽和3雙戰士長靴", how: "重量題，照腳本的答案"}
+  - {kind: number, value: 12, ask: "鏡盾、笑臉面具、皮夾克、絲質外袍", how: "防禦題，照腳本的答案"}
+  - {kind: number, value: 7680, ask: "用24%的折扣買4件鐵製鎧甲", how: "價差題，照腳本的答案"}
+  next: {quest: 2032}
+  retry: 第一次最多錯 1 題，第二次起最多錯 2 題。沒過還是 2031，馬上可以再考
+  source: alchemist.txt:418-781
+
+# 5. 達爾文，報名實驗
+- when: {quest: 2032}
+  unseen: 對話中會冒出一隻狼又馬上死掉，不用理牠。背包放不下東西時他不肯談
+  do: talk
+  npc: {name: 達爾文, head: 研究者, map: alde_alche, x: 13, y: 15, touch: false}
+  nearest_town: aldebaran
+  route: 公會 1 樓 (13,184) → B1 (88,113)，再從 (89,62) → (17,23)
+  answers:
+  - {zh: "我想學習怎麼做實驗。", en: "I want to learn how to experiment."}
+  next: {quest: 2033}
+  source: alchemist.txt:848-926
+
+# 6. 捷徑：身上有幻想花 710，達爾文會先問這朵花，給了就直接去找文森特轉職
+- when: {quest: 2033, has: {710: 1}}
+  unseen: 不想給花的話要先把花存倉，不然他每次都先問花，做不了實驗
+  do: talk
+  npc: {name: 達爾文, head: 研究者, map: alde_alche, x: 13, y: 15, touch: false}
+  nearest_town: aldebaran
+  answers:
+  - {zh: "我就是帶來給你的。", en: "I brought it to give to you."}
+  next: {quest: 2034}
+  source: alchemist.txt:980-1058
+
+# 6b. 實驗。一次做對只要一份材料，做錯全沒收
+- when: {quest: 2033, has: {7134: 3, 713: 3, 507: 1, 508: 1, 509: 1}}
+  do: talk
+  npc: {name: 達爾文, head: 研究者, map: alde_alche, x: 13, y: 15, touch: false}
+  nearest_town: aldebaran
+  answers:
+  - {zh: "準備藥缽。", en: "Prepare the Medicine Bowl."}
+  - {zh: "在藥缽裡放些藥草。", en: "Put some Herbs in the Medicine Bowl."}
+  - {zh: "搗碎藥草。", en: "Crush the Herbs."}
+  - {zh: "倒入乾淨的水。", en: "Pour clean water."}
+  - {zh: "繼續搗碎藥草。", en: "Continue crushing the Herbs."}
+  - {zh: "倒進空瓶裡。", en: "Pour it in an empty bottle."}
+  gives: [{item: 501, count: 1}, {item: 503, count: 1}, {item: 504, count: 1}]
+  next: {quest: 2035}
+  retry: 任何一步選錯，材料全部消失、任務還是 2033，要重新收集
+  source: alchemist.txt:1060-1295
+
+# 6c. 藥缽只在公會裡的對話式商店賣，和達爾文同一棟，先買
+- when: {quest: 2033, lacks: {7134: 3}}
+  do: talk
+  npc: {name: 公會銷售員, map: alde_alche, x: 24, y: 188, touch: false}
+  nearest_town: aldebaran
+  answers:
+  - {zh: "購買材料。", en: "Purchase materials."}
+  - {zh: "藥缽 - 8 Zeny", en: "Medicine Bowl - 8 Zeny"}
+  inputs: [{kind: number, value: 3, how: 藥缽數量，打 0 取消}]
+  gives: [{item: 7134, count: 3}]
+  next: {has: {7134: 3}}
+  source: npc/merchants/alchemist.txt:23-96
+
+# 6d. 其餘的實驗材料
+- when: {quest: 2033}
+  do: gather
+  items:
+     - {item: 713, name: "空瓶", count: 3,
+       from: [],
+       shop: {map: prt_in, x: 126, y: 76, price: 400, note: "各城鎮道具商人（伺服器要開著 feature.barter）"}}
+     - {item: 507, name: "紅色藥草", count: 1,
+       from: [{monster: 1014, name: "魔菇", map: pay_fild08, amount: 148, chance_pct: 10}, {monster: 1078, name: "紅草", map: gef_fild05, amount: 15, chance_pct: 50}],
+       shop: ~,
+       note: "魔菇 18 級、數量多，10% 很快。紅草是不動的植物，每下只扣 1，一張圖十來棵"}
+     - {item: 508, name: "黃色藥草", count: 1,
+       from: [{monster: 1391, name: "啤酒企鵝", map: cmd_fild02, amount: 40, chance_pct: 17.5}, {monster: 1391, name: "啤酒企鵝", map: cmd_fild04, amount: 37, chance_pct: 17.5}, {monster: 1081, name: "黃草", map: moc_fild13, amount: 15, chance_pct: 27.5}],
+       shop: ~,
+       note: "啤酒企鵝 45 級、地屬性，火有利，不主動。lhz_fild02、ein_fild03 也有黃草，但同場有 87 級以上的主動怪"}
+     - {item: 509, name: "白色藥草", count: 1,
+       from: [{monster: 1037, name: "黑蛇", map: mjolnir_03, amount: 140, chance_pct: 5}],
+       shop: ~,
+       note: "黑蛇 70 級、毒屬性、不主動。白草（1082）掉 27.5%，但都長在 gef_dun03、gon_dun03 這種有高等主動怪的地方，所以不排進來"}
+
+# 7. 范．海爾蒙特
+- when: {quest: 2035}
+  do: talk
+  npc: {name: 范．海爾蒙特, head: 實驗專家, map: alde_alche, x: 79, y: 19, touch: false}
+  nearest_town: aldebaran
+  route: 公會 1 樓 (13,184) → B1 (88,113)，再從 (46,77) → (88,17)
+  answers:
+  - {zh: "我想成為鍊金術師。", en: "I want to become an Alchemist."}
+  - {zh: "教我一些東西。", en: "Teach me something."}
+  next: {quest: 2036}
+  source: alchemist.txt:1376-1468
+
+# 8. 摩肯修塔尹的隱藏前置。要依序找雷賜、阿歐魯風、摩肯修塔尹，再回來找海爾蒙特，任務紀錄全程是 2036。
+# 進度完全看不到，所以寫成 stops：從第一個人開始一個一個說，中途停掉就從頭再來。每個人說第二次都不會壞事。
+# 旗標（MISC_QUEST & 4）早就解開的角色也照走一次，只是多花幾分鐘。
+- when: {quest: 2036, has_any: {972: 1, 971: 1}}
+  unseen: 還沒解開時，海爾蒙特問的是「需要哪一樣道具」（柔毛／粘稠液體／家畜血），選什麼都會失敗；解開後才問「哪一樣道具是不需要的」
+  do: talk
+  stops:
+  - npc: {name: 商人 雷賜, head: 雷賜, map: alberta_in, x: 133, y: 55, touch: false}
+    nearest_town: alberta
+    route: alberta (93,205) → alberta_in (114,134)；(114,183) → (148,186)；(159,153) → (117,49)
+    # 沒帶 971／972 時選單只有「聊天／取消」。藥水只是給他看，不會收走
+    answers:
+    - {zh: "談談那些藥水。", en: "Talk about the solutions.", note: 兩種都帶著}
+    - {zh: "談談卡勒波迪藥水", en: "Talk about Karvodailnirol"}
+    - {zh: "談談帝特立米藥水", en: "Talk about Detrimindexta"}
+    - {zh: "談談摩肯修塔尹", en: "Talk About Morgenstein", note: 阿歐魯風那一步已經做過}
+    source: counteragent_mixture.txt:20-300
+  - npc: {name: 阿歐魯風, map: geffen, x: 181, y: 114, touch: false}
+    nearest_town: geffen
+    answers:
+    - {zh: "詢問摩肯修塔尹的事", en: "Ask About Morgenstein"}
+    - {zh: "談談摩肯修塔尹", en: "Talk About Morgenstein", note: 這一步已經做過}
+    source: counteragent_mixture.txt:309-392
+  - npc: {name: 化學家 摩肯修塔尹, head: 摩肯修塔尹, map: geffen_in, x: 141, y: 140, touch: false}
+    nearest_town: geffen
+    route: geffen (182,59) → geffen_in (106,177)；(113,163) → (139,169)；(138,162) → (138,146)
+    # 第一次開口就算完成。前兩個人沒做完時他只會打發你。背包放不下東西時不肯談
+    answers:
+    - {zh: "詢問他的研究。", en: "Ask about his research."}
+    - {zh: "詢問他的研究", en: "Ask about his research", note: 旗標早就有了}
+    source: counteragent_mixture.txt:398-590
+  - npc: {name: 范．海爾蒙特, head: 實驗專家, map: alde_alche, x: 79, y: 19, touch: false}
+    nearest_town: aldebaran
+    answers:
+    - {zh: "我想成為鍊金術師？", en: "I want to become an Alchemist?"}
+    - {zh: "卡勒波迪藥水", en: "Karvodailnirol", ask: "製作中和劑時", note: "兩題選項一樣，要看題目"}
+    - {zh: "帝特立米藥水", en: "Detrimindexta", ask: "製作混合劑時", note: "兩題選項一樣，要看題目"}
+    source: alchemist.txt:1469-1562
+  next: {quest: 2037}
+  retry: 3   # 四個人走三輪都沒有過就停下來
+
+# 8b. 給雷賜看的藥水。971 或 972 有一瓶就行
+- when: {quest: 2036}
+  do: gather
+  items:
+     - {item: 972, name: "卡勒波迪藥水", count: 1,
+       from: [{monster: 1077, name: "毒魔菇", map: mjolnir_06, amount: 100, chance_pct: 0.25}],
+       shop: ~,
+       note: "平均要打 400 隻，等級差掉率減半時 800 隻，大約一小時。只排一張圖，換圖只會白走路。
+         紅菇（1085，ein_fild08 有 13 朵）掉 0.5%，但一分鐘長不到 7 朵。
+         帝特立米 971 更難：黑菇（1084）0.5%、海葵（1068）0.1%。
+         伊甸園市集 paramk 75,102 鍊金術師塔伊賣 972（12,000z）和 971（20,000z），全伺服器每天限 20 個，週三休息，進場方法見 hard；agent 不會去"}
+
+# 9. 尼可拉斯的找字遊戲。隨機三套各 4 題，4 題都要對
+- when: {quest: 2037}
+  unseen: 過關後任務仍然是 2037，再講一次才發材料。發材料時剩餘負重要有 137 以上
+  do: talk
+  npc: {name: 尼可拉斯．弗拉梅爾, head: 首席研究員, map: alde_alche, x: 145, y: 19, touch: false}
+  nearest_town: aldebaran
+  route: 公會 1 樓 (13,184) → B1 (88,113)，再從 (46,104) → (157,17)
+  answers:
+  - {zh: "Brigan?", en: "Brigan?", ask: "t m y a n y e o b n e g p r i"}
+  - {zh: "vendor", en: "vendor", ask: "o n c u t a p j l e r s v m u"}
+  - {zh: "party", en: "party", ask: "t v a r m e g p h e u b o y l"}
+  - {zh: "partizan", en: "partizan", ask: "q z a h n a i n b r d p t n c"}
+  - {zh: "packman", en: "packman", ask: "m p d i c f a r o g n k w a s", note: "同一張選單也有 ragnarok，要看題目"}
+  - {zh: "ragnarok", en: "ragnarok", ask: "g b n o p r e f a r e t a s k"}
+  - {zh: "opening", en: "opening", ask: "u g n i s j e k c e o g n d p"}
+  - {zh: "potionmerchant", en: "potionmerchant", ask: "r o e h n r o m c a i n p t t"}
+  - {zh: "tiger", en: "tiger", ask: "s m i e x b w u n e t a g l r"}
+  - {zh: "endure", en: "endure", ask: "n i e g b o p d s o a u w r v"}
+  - {zh: "evergreen", en: "evergreen", ask: "l r m g r e x t a v i n e d e"}
+  gives:
+  - {item: 974, count: 1, name: 混合劑}
+  - {item: 7068, count: 5, name: 燃燒一半的木材}
+  - {item: 7043, count: 5, name: 黃晶沙}
+  - {item: 756, count: 3, name: 神之金屬原石}
+  - {item: 757, count: 3, name: 鋁原石}
+  next: {quest: 2038}
+  retry: 沒過馬上可以再考
+  source: alchemist.txt:1785-1937
+
+# 10. 朱諾的發仁或發鎮，找一個就好。尼可拉斯只給一部分，煤礦 5 個和熔礦爐 5 個要自己準備。
+# 任務視窗沒寫煤礦、熔礦爐和 2,000z，但是一定要有。全程任務紀錄都是 2038。
+# 材料齊就直接收走加 2,000z，沒有選單。腳本有十分之一的機率什麼都不收、也不給獎勵，但進度已經算過，
+# 接著還會當成第一次見面問要不要幫忙。所以說完一律再去找尼可拉斯；材料被收走的話，下一步（沒有 974）也是找他。
+- when: {quest: 2038, has: {974: 1, 612: 5, 1003: 5, 7068: 5, 7043: 5, 757: 3, 756: 3}}
+  do: talk
+  stops:
+  - npc: {name: 倍因, head: 發仁, map: yuno_in01, x: 103, y: 157, touch: false}   # 發鎮在 100,153，條件一樣
+    nearest_town: yuno
+    route: yuno (48,105) → yuno_in01 (37,176)；(32,182) → (86,164)
+    answers:
+    - {zh: "我幫你收集吧。", en: "I'll get them for you.", note: 十分之一那一支才會問}
+    source: quests_yuno.txt:427-690
+  - npc: {name: 尼可拉斯．弗拉梅爾, head: 首席研究員, map: alde_alche, x: 145, y: 19, touch: false}
+    nearest_town: aldebaran
+    answers: []
+    source: alchemist.txt:1939-1963
+  next: {quest: 2039}
+  retry: 3   # 尼可拉斯若說還沒去朱諾幫忙，多半是錢不到 2,000z
+- when: {quest: 2038, lacks: {974: 1}}
+  do: talk
+  npc: {name: 尼可拉斯．弗拉梅爾, head: 首席研究員, map: alde_alche, x: 145, y: 19, touch: false}
+  nearest_town: aldebaran
+  answers: []
+  next: {quest: 2039}
+  retry: 混合劑若是還沒交就弄丟，可以拿 970、972、713 和 4,000z 請摩肯修塔尹再做，agent 不會做
+  source: alchemist.txt:1939-1963
+- when: {quest: 2038, lacks: {612: 5}}
+  do: talk
+  npc: {name: 克里斯多福, map: geffen_in, x: 110, y: 172, touch: false}
+  nearest_town: geffen
+  route: geffen (182,59) → geffen_in (106,177)
+  answers:
+  - {zh: "購買鍛造用品", en: "Purchase Forging Item"}
+  - {zh: "攜帶用熔礦爐 - 150 Zeny", en: "Mini-Furnace - 150 zeny"}
+  inputs: [{kind: number, value: 5, how: 要買的數量，一次最多 500，打 0 取消}]
+  gives: [{item: 612, count: 5}]
+  next: {has: {612: 5}}
+  retry: 第一批材料抽到熔礦爐的話，那時已經多買了 5 個
+  source: refine.txt:24-120
+- when: {quest: 2038}
+  do: gather
+  items:
+     - {item: 1003, name: "煤礦", count: 5,
+       from: [{monster: 1169, name: "邪骸礦工", map: mjo_dun03, amount: 78, chance_pct: 1}, {monster: 1121, name: "基爾瑟", map: mjo_dun02, amount: 41, chance_pct: 0.75}, {monster: 1169, name: "邪骸礦工", map: mjo_dun02, amount: 23, chance_pct: 1}],
+       shop: ~,
+       note: "沒有一般商店賣，5 個平均要打 500 隻，等級差掉率減半時 1,000 隻。邪骸礦工是不死 1，火、聖有利，會主動攻擊。
+         噴射哥布靈（1280，prt_fild11）有 1.6%，但那張圖有 150 多隻主動的哥布靈和弓箭手，不排進來"}
+     - {item: 7043, name: "黃晶沙", count: 5,
+       from: [{monster: 1165, name: "泥人", map: moc_fild16, amount: 130, chance_pct: 1.75}],
+       shop: ~,
+       note: "尼可拉斯給的，弄丟才要打"}
+     - {item: 7068, name: "燃燒一半的木材", count: 5,
+       from: [],
+       shop: ~,
+       by_hand: "尼可拉斯給的 5 個燃燒一半的木材不見了，請從倉庫拿回來或跟別人買",
+       note: "沒有 90 級以下的怪會掉"}
+     - {item: 756, name: "神之金屬原石", count: 3,
+       from: [{monster: 1149, name: "米洛斯", map: moc_pryd05, amount: 78, chance_pct: 0.98}],
+       shop: ~,
+       note: "尼可拉斯給的，弄丟才要打"}
+     - {item: 757, name: "鋁原石", count: 3,
+       from: [{monster: 1191, name: "邪惡箱", map: moc_pryd06, amount: 35, chance_pct: 1.35}],
+       shop: ~,
+       note: "尼可拉斯給的，弄丟才要打"}
+
+# 11. 轉職
+- when: {quest_any: [2034, 2039]}
+  do: talk
+  npc: {name: 文森特．卡夏洛, head: 精通 鍊金術師, map: alde_alche, x: 101, y: 184, touch: false}
+  nearest_town: aldebaran
+  route: 公會 1 樓 (41,186) → 2 樓 (113,178)
+  answers: []
+  gives: [{item: 7133, count: 1}]
+  next: {job: Alchemist}
+  retry: 技能點沒用完會被拒絕
+  source: alchemist.txt:1666-1758
+reward:
+- {item: 7133, count: 1, if: Job 50}
+- {item: 7127, count: 1, if: "Job 40～49，從 7127、7128、7129、7130、7131、7144 隨機一本"}
+needs:
+- type_number          # 對話式商店的數量；Job 不到 50 才有的算術考試
+- question_text        # 兩題選項一樣、答案不同
+- single_option_menu   # 選自己的角色名字
+- weight_room          # 熔礦爐 2,000、尼可拉斯 137
+- keep_items           # 974、7068、7043、756、757、612、1003 不能被賣店、存倉規則收走
+- attack_plants        # 打紅草、黃草、白草最快
+hard: 沒有試煉場、陷阱、聊天室。難在兩件事：一、摩肯修塔尹的隱藏前置，旗標看不到，只能從選單和題目反推，
+  還要弄到一瓶帝特立米或卡勒波迪藥水；二、5 個煤礦（掉率約 1%）。
+  兩樣都能先放在倉庫，agent 要用時會自己去拿。
+  不想打藥水的人可以自己走伊甸園市集：各城鎮的伊甸園傳送師選「前往伊甸園。」→ moc_para01 31,14，先找 27,35 萊茵伊貝努勒選「加入伊甸園。」「好，我要加入。」
+  （中間要打兩次名字，內容隨意，會拿到伊甸園徽章 22508），從 47,39 的門選「進去。」→ 106,14 → 106,38 選「前往伊甸園市集！」→ paramk 97,17。
+unsure:
+- "unsure: 伊甸園市集的進場路線、庫存和週三以外是否真的營業，只讀過腳本，沒有走過。"
+- "unsure: 掉率用 rathena 資料庫的值，沒有確認 ro_server 執行時的倍率。"
+- "unsure: 朱諾那十分之一不收材料的分支是讀腳本得到的，沒有實測。"
+- "unsure: 找字遊戲的選項和題目在 twRO 文字表裡標成保留英文，畫面應該是英文原文，沒有截圖確認。"

@@ -112,6 +112,7 @@ public:
     void request_reward(std::uint32_t achievement);
     void bank_open();
     void bank_close();
+    void bank_look(); // the balance only: no window opens for the answer
     void bank_deposit(std::int32_t zeny);
     void bank_withdraw(std::int32_t zeny);
     void open_ui(std::uint8_t in_ui_type);
@@ -149,6 +150,10 @@ public:
     std::int64_t bank_money = 0;
     std::string bank_error;
     unsigned bank_version = 0;
+    bool bank_known = false;   // bank_money has been told since the login
+    unsigned bank_answers = 0; // answers to a look, a deposit or a withdrawal
+    int bank_reason = 0;       // of the last one (rathena e_BANKING_DEPOSIT_ACK, e_BANKING_WITHDRAW_ACK); 0: done
+    int bank_looks = 0;        // asked by bank_look() and not answered yet
 
     // --- attendance / UI open ---
     std::optional<std::int32_t> attendance; // ZC_UI_OPEN 7 data: days * 10 + claimed today

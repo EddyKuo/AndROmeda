@@ -1,0 +1,118 @@
+# yaml-language-server: $schema=../../schemas/job.schema.json
+# ============================================================================
+# 商人 → 鐵匠 → 神工匠 → 機械工匠 → 機甲神匠：魔導機甲
+#
+# 二轉以前拿斧頭打，三轉以後搭魔導機甲，9 格內出手。
+# 程式不會自己搭機甲，要先租好、搭上去。
+# 出門前買：魔導戰甲燃料、加農砲彈、火神彈、修復工具組和補血丹，普隆德拉都有賣。
+# 還沒學會的技能會自動略過。不想用的招，在那幾行前面加 #。
+# ============================================================================
+
+combat:
+  preferred_distance: 1         # 搭機甲不用貼身，只是走近一點
+  max_distance: 9
+  kite_when_closer_than: 0
+  auto_ammo:                    # 前面的用完換下一種
+    - 加農砲彈
+    - 鐵加農砲彈
+  ammo_optional: true           # 沒帶砲彈也照打，只有加農砲放不出來
+  basic_attack_fallback: true
+
+buffs:
+  - skill: 大聲吶喊           # 力量上升
+    sp_above: 20%
+    forbid_mount: [魔導機甲]
+    when_status_missing: [大聲吶喊]
+
+  - skill: 速度激發           # 要拿斧頭或鈍器
+    use_learned_max: true
+    sp_above: 25%
+    forbid_mount: [魔導機甲]
+    when_status_missing: [速度激發]
+
+  - skill: 無視體型攻擊
+    use_learned_max: true
+    sp_above: 25%
+    forbid_mount: [魔導機甲]
+    when_status_missing: [無視體型攻擊]
+
+  - skill: 凶砍               # 武器可能會損壞
+    use_learned_max: true
+    sp_above: 25%
+    forbid_mount: [魔導機甲]
+    when_status_missing: [凶砍]
+
+status_cure_skills:
+  - skill: 緊急冷卻           # 背包要有冷卻器和燃料。每 5 秒放一次，要放好幾次才會退熱
+    when_status_active: [過熱]
+    require_mount: [魔導機甲]
+
+attack_skills:
+  # 四轉：要搭機甲
+  - skill: 閃光衝擊波         # 範圍技
+    use_learned_max: true
+    sp_above: 25%
+    require_mount: [魔導機甲]
+    min_safe_hits: 2
+    only_when_safe: true      # 要唸一秒以上，被打到就斷
+
+  - skill: 能量轟炸           # 等閃光衝擊波冷卻時用
+    use_learned_max: true
+    sp_above: 35%
+    require_mount: [魔導機甲]
+    min_safe_hits: 2
+    only_when_safe: true      # 要唸一秒以上，被打到就斷
+
+  - skill: 三連雷射           # 打單隻
+    use_learned_max: true
+    sp_above: 25%
+    require_mount: [魔導機甲]
+
+  - skill: 閃光衝擊波         # 還沒學三連雷射時，單隻也用
+    use_learned_max: true
+    sp_above: 35%
+    require_mount: [魔導機甲]
+    only_when_safe: true
+
+  # 三轉：要搭機甲
+  - skill: 加農砲             # 會用掉砲彈和燃料
+    use_learned_max: true
+    sp_above: 30%
+    require_mount: [魔導機甲]
+    min_safe_hits: 2
+
+  - skill: 火神砲             # 會用掉火神彈，省 SP
+    use_learned_max: true
+    sp_above: 15%
+    require_mount: [魔導機甲]
+
+  - skill: 噴射飛拳           # 沒有火神彈時用
+    use_learned_max: true
+    sp_above: 20%
+    require_mount: [魔導機甲]
+
+  # 沒搭機甲時：拿斧頭打
+  - skill: 戰斧颶風
+    use_learned_max: true
+    sp_above: 25%
+    forbid_mount: [魔導機甲]
+    min_safe_hits: 2
+
+  - skill: 揮斧重擊
+    use_learned_max: true
+    sp_above: 30%
+    forbid_mount: [魔導機甲]
+
+  - skill: 手推車攻擊         # 要先解商人的任務才學得到
+    sp_above: 20%
+    forbid_mount: [魔導機甲]
+    min_safe_hits: 2
+
+  - skill: 手推車攻擊         # 單隻也用，SP 多才放
+    sp_above: 40%
+    forbid_mount: [魔導機甲]
+
+mount_and_mech:
+  min_fuel: 10                  # 魔導戰甲燃料少於 10 個就當成不足
+  # 背包要有修復工具組和補血丹（Lv1–2 用 A、Lv3–4 用 B、Lv5 用 C）。一般治癒對機甲沒有用
+  auto_repair_below: 50%

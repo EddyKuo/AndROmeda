@@ -26,7 +26,7 @@ to them by these names.
             42_studio_items.png      ro_studio --tab 2 --item-filter ...
 
   python tools/mcp/scenarios/manual_shots_case.py --cwd . \\
-      --client dist/ro_client.exe --studio dist/ro_studio.exe \\
+      --client dist/ro_client.exe --studio dist/studio/ro_studio.exe \\
       --appearance build/appearance_db.json --out assets/manual
 
 Account skilltest1 / SkillTest1 (char_id 150008) by default; the character
@@ -524,7 +524,7 @@ def ground_item(r, checks):
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--client", default="dist/ro_client.exe")
-    parser.add_argument("--studio", default="dist/ro_studio.exe")
+    parser.add_argument("--studio", default="dist/studio/ro_studio.exe")
     parser.add_argument("--cwd", default=REPO_ROOT)
     parser.add_argument("--out", default="assets/manual")
     parser.add_argument("--user", default="skilltest1")

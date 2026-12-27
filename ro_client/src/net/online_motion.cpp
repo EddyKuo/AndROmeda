@@ -80,9 +80,16 @@ void Online::schedule_hurts(std::uint32_t target, double attack_ms, int attacked
     for (int i = 0; i < hits; ++i) {
         for (const double at : left ? std::initializer_list<double>{attack_ms + multihit * i, attack_ms + multihit * 1.75 * i}
                                     : std::initializer_list<double>{attack_ms + multihit * i}) {
-            later.at(now + at, [this, target, attacked_mt](Character& hero_now) {
+            // The whole damage is dealt with the first hit, and that is when the server stops the walk.
+            const bool stops = i == 0 && at == attack_ms;
+            later.at(now + at, [this, target, attacked_mt, stops](Character& hero_now) {
                 auto* struck = body_of(target, hero_now);
-                if (struck && !struck->dead()) struck->play(hurt_steps(target, attacked_mt));
+                if (!struck || struck->dead()) return;
+                if (stops && struck->walking()) {
+                    struck->halt();
+                    if (feed && struck == &hero_now) tap().stopped({int(struck->cell.x), int(struck->cell.y)});
+                }
+                struck->play(hurt_steps(target, attacked_mt));
             });
         }
     }

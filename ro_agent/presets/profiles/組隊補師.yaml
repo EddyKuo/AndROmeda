@@ -1,0 +1,81 @@
+# yaml-language-server: $schema=../../schemas/plan.schema.json
+# ============================================================================
+# 組隊補師：跟著隊長走，幫隊友補血、上 Buff、復活
+#
+# 隊長可以是真人，也可以是另一個 ro-agent。隊長換地圖它會跟過去。
+#
+# 開始前：和隊長組好隊，請隊長把隊伍設成「經驗值平均分配」。整隊等級差不能超過 15 級。
+# 在普隆德拉存檔。學會復活術後，倉庫先放一些藍色魔力礦石（吉芬和朱諾有賣），復活一次用一個。
+# 要改的只有標著「←」的那幾行。
+# ============================================================================
+
+# ---------- 角色和職業 ----------
+mode: active                    # active＝正式操作，observe＝只看建議
+
+character:
+  name: ""                      # ← 你的角色名稱
+  create_if_missing: false      # true＝帳號裡沒有這個角色就幫你建立
+
+includes: [jobs/cardinal_party.yaml]   # ← 你的職業。服事到樞機主教都用這一份
+
+# 自動點素質和技能，點了不能復原。要用就拿掉前面的 #
+# build: 輔助
+
+# ---------- 跟誰 ----------
+party_follow:
+  enabled: true
+  leader_name: ""               # ← 隊長的角色名稱，要和遊戲裡一模一樣
+  distance_range: [2, 5]        # 和隊長保持幾格。治癒術 9 格內才放得到
+  lost_leader_wait_sec: 60      # 隊長不見時等幾秒，再不見就暫停，隊長回來會自動繼續
+  assist_leader: true           # 要攻擊時，先打隊長正在打的怪
+  protect_members: []           # 優先保護的隊友，例：[小明, 小華]
+
+lock_map:                       # 不用寫地圖，隊長在哪就跟到哪
+  attack_mode: retaliate        # 被打才還手。隊伍很穩時可以改成 active：SP 有 60% 以上才攻擊，
+                                # 每隻怪多一個人動手，整隊的經驗就多 25%，但是比較容易引到怪
+  max_chase_cells: 8            # 追一隻怪最多走幾格
+  max_hostiles: 5               # 超過幾隻一起打你就先後退
+
+# ---------- 練到什麼時候 ----------
+goal:                           # 任何一項達到就停，0＝不限制
+  max_minutes: 0
+  max_deaths: 0
+
+# ---------- 保命 ----------
+teleport_auto:
+  enabled: false                # 補師飛走，整隊就沒人補血了
+
+recovery_items:                 # 由上往下，第一個符合又有貨的就用
+  - { item: 白色藥水, hp_below: 35% }
+  - { item: 黃色藥水, hp_below: 45% }
+  - { item: 紅色藥水, hp_below: 45% }
+  - { item: 藍色藥水, sp_below: 30%, cooldown_sec: 1 }
+  - { item: 綠色藥水, when_status_active: [中毒, 沉默, 黑暗], cooldown_sec: 1 }   # 沉默時補不了血
+
+sit_auto:                       # 沒有怪的時候坐下回 SP。隊長走遠會站起來跟上
+  sp_enter: 40%
+  sp_exit: 80%
+
+safety:
+  on_death: wait                # 躺著等隊友復活，等 2 分鐘沒人來就暫停。只有你會復活術時請改成 respawn
+
+# ---------- 撿東西 ----------
+loot:
+  mode: none                    # 專心補血，東西給隊友撿
+
+# ---------- 回城、買賣 ----------
+home: prontera                  # 補給的城。刪掉這一行就不自己回城
+server_features:
+  tw_warper: true               # 普隆德拉南門有免費傳送師，沒有的伺服器改成 false
+
+items:                          # min 少於幾個就回城，buy_to 買到幾個，keep 出城時帶幾個（先從倉庫拿）
+  each:
+    藍色魔力礦石: { keep: 10 }               # 復活術用。普隆德拉沒有賣，先放在倉庫
+    藍色藥水: { keep: 40 }                   # 普隆德拉沒有賣，先放在倉庫
+    黃色藥水: { min: 0, buy_to: 20 }
+    紅色藥水: { min: 0, buy_to: 0 }
+    白色藥水: { keep: 10 }
+    綠色藥水: { keep: 5, buy_to: 5 }
+    箭矢: { min: 0, buy_to: 0 }              # 用不到，不買
+    "蒼蠅翅膀 #601": { min: 0, buy_to: 0 }   # 跟隊長時不飛
+    "蝴蝶翅膀 #602": { min: 0, buy_to: 2 }

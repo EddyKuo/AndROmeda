@@ -1,7 +1,7 @@
 #include "effects/body_effects.hpp"
 
 #include "render/gl.hpp"
-#include "render/sprite_filter_gl.hpp" // smooth58
+#include "render/image_textures.hpp"
 #include "world/second_body.hpp"
 
 #include <algorithm>
@@ -75,7 +75,6 @@ bool is_turn(std::string_view key) {
 } // namespace
 
 BodyEffects::~BodyEffects() {
-    if (texture_) glDeleteTextures(1, &texture_);
     if (vbo_) glDeleteBuffers(1, &vbo_);
     if (vao_) glDeleteVertexArrays(1, &vao_);
     if (program_) glDeleteProgram(program_);
@@ -357,7 +356,6 @@ BodyEffects::MarkState BodyEffects::marks(std::uint32_t unit, double now_ms) {
 void BodyEffects::draw_before(std::uint32_t unit, const Sprite& sprite, const Mat4& projection, const Mat4& view,
                               double now_ms) {
     if (!unit) return;
-    uploaded_ = nullptr; // a new picture this frame
     const auto& image = sprite.image;
     if (!image.image.width || !image.image.height) return;
     // EntityRender.js renderElement: the options its statuses add.
@@ -390,12 +388,10 @@ void BodyEffects::draw_before(std::uint32_t unit, const Sprite& sprite, const Ma
             const auto& shot = trail.snapshots[i];
             const auto alpha = second_body::alpha(type, now_ms - shot.at_ms);
             if (!alpha || *alpha <= 0) continue;
-            uploaded_ = nullptr;
             draw({&shot.image, shot.feet, shot.scale, 1, 1, 0, 0,
                   rule.white ? Rgba{1, 1, 1, *alpha} : mapped(shot.tint, *alpha), false, -1.0f - float(i)},
                  projection, view);
         }
-        uploaded_ = nullptr;
     }
     // status-fx: Kagemusya's grey copies (one a tick, 5 behind) and Warg
     // Dash's pale blue ones (one in 10 ticks), after rustnarok-client
@@ -426,12 +422,10 @@ void BodyEffects::draw_before(std::uint32_t unit, const Sprite& sprite, const Ma
             const auto& copy = ghosts.copies[i];
             const auto alpha = second_body::ghost_alpha(copy.kind, now_ms - copy.at_ms);
             const auto tint = second_body::ghost_rule(copy.kind).tint;
-            uploaded_ = nullptr;
             draw({&copy.image, copy.feet, copy.scale, 1, 1, 0, 0, Rgba{tint[0], tint[1], tint[2], *alpha}, false,
                   -1.0f - float(ghosts.copies.size() - i)},
                  projection, view);
         }
-        uploaded_ = nullptr;
         if (ghosts.copies.empty() && kinds.empty()) ghosts_.erase(unit);
     }
     // CasterMarks.js / EntityRender.js renderCasterMarks.
@@ -466,7 +460,6 @@ void BodyEffects::draw_before(std::uint32_t unit, const Sprite& sprite, const Ma
 bool BodyEffects::draw_added(std::uint32_t unit, const Sprite& sprite, const Mat4& projection, const Mat4& view,
                              double now_ms) {
     if (!unit || !marks(unit, now_ms).add) return false;
-    uploaded_ = nullptr; // the tinted picture, not the one draw_before sent
     draw({&sprite.image, sprite.feet, sprite.scale, 1, 1, 0, 0, sprite.tint, true, 0}, projection, view);
     return true;
 }
@@ -557,7 +550,6 @@ void BodyEffects::ensure_program() {
     glEnableVertexAttribArray(0);
     glVertexAttribPointer(1, 2, GL_FLOAT, GL_FALSE, 5 * sizeof(float), reinterpret_cast<const void*>(3 * sizeof(float)));
     glEnableVertexAttribArray(1);
-    glGenTextures(1, &texture_);
 }
 
 void BodyEffects::draw(const Quad& quad, const Mat4& projection, const Mat4& view) {
@@ -568,17 +560,11 @@ void BodyEffects::draw(const Quad& quad, const Mat4& projection, const Mat4& vie
     // grown about the sprite's middle and shifted in sprite pixels.
     const auto eye = transform(view, {quad.feet[0], quad.feet[1], quad.feet[2], 1});
     gl::glActiveTexture(GL_TEXTURE0);
-    glBindTexture(GL_TEXTURE_2D, texture_);
     // smooth58: the body's copies follow the sprite filter switch as the
-    // body does (sprite_filter.hpp); a new image or a new filter uploads.
-    const auto filter = sprite_filter::choose(
+    // body does (sprite_filter.hpp).
+    image_textures().bind(image.image, sprite_filter::choose(
         sprite_filter::smooth(),
-        sprite_filter::pixels_per_texel(quad.scale, projection[5], eye[2], sprite_filter::viewport_height()));
-    if (uploaded_ != quad.image || uploaded_filter_ != filter) {
-        sprite_filter::upload(image.image, filter);
-        uploaded_ = quad.image;
-        uploaded_filter_ = filter;
-    }
+        sprite_filter::pixels_per_texel(quad.scale, projection[5], eye[2], sprite_filter::viewport_height())));
     const float s = quad.scale;
     float left = eye[0] - float(image.origin_x) * s, right = eye[0] + float(image.image.width - image.origin_x) * s;
     float top = eye[1] + float(image.origin_y) * s, bottom = eye[1] - float(image.image.height - image.origin_y) * s;

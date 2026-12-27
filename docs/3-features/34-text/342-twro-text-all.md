@@ -221,7 +221,7 @@ cp build/twro_text.tsv dist/      # cmake --install 不會複製這份表
 
 **靜態統計抓不到的**：執行時才組出來的句子，例如腳本把變數和字串拼在一起。另外，rathena 送出的名稱最多 23 bytes（`NAME_LENGTH`，`upstream/rathena/src/common/mmo.hpp:154`），「Advanced Potion Merchant」會變成「Advanced Potion Merchan」，表裡查不到。`TwroText::add_row` 現在會把長名稱的前 23 bytes 也登記一份。
 
-**查漏紀錄**：client 會把查不到的文字寫進 `twro_text_missing.tsv`，跟 `twro_text.tsv` 放在同一個資料夾（例如 `dist/`）。格式是「種類<TAB>英文<TAB>地圖或來源」，每句只記一次，重開 client 也會沿用已記過的。
+**查漏紀錄**：client 會把查不到的文字寫進 `twro_text_missing.tsv`：從 `dist/` 執行時在 `dist/logs/`，在 repo 裡用 `build/` 的表時在 `build/`。格式是「種類<TAB>英文<TAB>地圖或來源」，每句只記一次，重開 client 也會沿用已記過的。
 
 | 種類 | 記錄時機 |
 | --- | --- |

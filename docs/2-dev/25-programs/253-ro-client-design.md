@@ -420,13 +420,14 @@ ctest --test-dir build -C Release --output-on-failure
 cmake --install build --config Release --prefix dist
 ```
 
-用 Visual Studio 產生器時，建置結果在 `build/ro_client/Release/ro_client.exe`，安裝後在 `dist/ro_client.exe`，旁邊會有需要的 DLL、封包長度表和外觀表產生器。從準備工具到第一次開起來的完整步驟見 [101](../../1-guide/101-build-server-and-client.md)。
+用 Visual Studio 產生器時，建置結果在 `build/ro_client/Release/ro_client.exe`，安裝後在 `dist/ro_client.exe`，旁邊有需要的 DLL，對照表在 `dist/data/tables/`（[110](../../1-guide/110-dist-layout.md)）。從準備工具到第一次開起來的完整步驟見 [101](../../1-guide/101-build-server-and-client.md)。
 
 執行時的資料放法：
 
 ```text
 <repo>/
   dist/ro_client.exe
+  dist/data/tables/               # 安裝後的對照表，內容跟下面兩行相同
   build/appearance_db.json        # 必要：外觀、特效、技能
   build/*.tsv                     # 選配：中文、任務、導航、附魔等
   assets/twro/*.grf               # 必要：遊戲資源

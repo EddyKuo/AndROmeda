@@ -225,6 +225,22 @@ public sealed class TaekwonFamilySkillTests
         Assert.Equal(10, p.Sc.Get(SpiritHandlerSc.MarineFestival)!.Val2);
     }
 
+    /// <summary>skill_attack (skill.cpp:2939-2946): only level 7 of Estin and Estun lets the caster use Esma, and Esma uses it up.</summary>
+    [Theory]
+    [InlineData(SoulLinkerSkills.SL_STUN, 7, true)]
+    [InlineData(SoulLinkerSkills.SL_STIN, 7, true)]
+    [InlineData(SoulLinkerSkills.SL_STUN, 6, false)]
+    public void EstunOpensEsma(int skillId, int lv, bool opens)
+    {
+        var env = new SkillEnv();
+        var p = env.AddPlayer(10, 10, out _);
+        var mob = env.AddMob("PORING", 12, 10);
+        env.Run(() => SkillImpls.Get(skillId)!.CastEndDamageId(env.Map, p, mob, lv, env.Clock.NowMs, 0));
+        Assert.Equal(opens, SoulLinkerSkills.SmaReady(p));
+        env.Run(() => SkillImpls.Get(SoulLinkerSkills.SL_SMA)!.CastEndDamageId(env.Map, p, mob, 10, env.Clock.NowMs, 0));
+        Assert.False(SoulLinkerSkills.SmaReady(p));
+    }
+
     /// <summary>
     /// The TK_READY* stances and TK_DODGE have no Duration in skill_db: status.cpp:10815-10833 makes them
     /// INFINITE_TICK, so they stay until cast again (the sweep saw SC_READYSTORM end 1 ms after it started).

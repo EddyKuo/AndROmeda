@@ -34,6 +34,12 @@ public:
     // Right click on a bag item: the item information window
     // (InventoryCommon.js onItemInfo). Returns true when it opened.
     bool bag_right_click(std::uint16_t index, const WindowContext& ctx);
+    // The same for an item anywhere else (storage, cart, trade, lists):
+    // StorageCommon.js, CartItems.js and Trade.js onItemInfo. in_bag: item.index is a
+    // bag index. Returns whether the window is open afterwards.
+    bool item_right_click(const ro::protocol::InventoryItem& item, bool in_bag);
+    // The item of the top window under a point (the card icons, forging materials).
+    [[nodiscard]] std::optional<item_tooltip::Source> item_at(float x, float y) const;
     // Double-click on a bag item while the forging step is open: a material.
     bool bag_double_click(std::uint16_t index, const WindowContext& ctx);
     // npc-links: an <ITEM> / <ITEMLINK> link in the NPC window (NpcBox.js:
@@ -70,6 +76,7 @@ public:
     // ui-polish: the item information window (its preview / read requests)
     // and the whisper alarm sound (버튼소리.wav, WhisperBox.show).
     ItemInfoWindow& item_info() { return info_; }
+    [[nodiscard]] const ItemInfoWindow& item_info() const { return info_; }
     std::function<void(const std::string&)> play_sound;
     // A bag item dropped at (x, y): a forging material when the forging step is
     // there. True when the point is on one of these windows.

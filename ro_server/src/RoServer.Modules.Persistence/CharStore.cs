@@ -1,6 +1,7 @@
 // Characters (table "char", db/migrations/0001). Field meanings follow rathena's
 // `char` table (upstream/rathena/sql-files/main.sql) so loaded rows mean the same.
 using Dapper;
+using Npgsql;
 using RoServer.Bootstrap;
 using RoServer.Core.Units;
 
@@ -36,6 +37,20 @@ public sealed class CharStore(Db db) : ICharStore
 
     /// <summary>Inserts the character and its start items in one transaction; returns char_id.</summary>
     public async Task<int> CreateAsync(CharacterRow ch, IEnumerable<StartItem> items, int? charId = null)
+    {
+        var start = items.ToList();
+        try { return await InsertAsync(ch, start, charId); }
+        catch (PostgresException e) when (charId is null && e is { SqlState: PostgresErrorCodes.UniqueViolation, ConstraintName: "char_pkey" })
+        {
+            // Rows that were inserted with an id of their own (here, by a tool, by a restored dump) do not move the
+            // identity's counter, so it hands out an id that is taken. Move it past them, never back, and try once more.
+            await using (var c = await db.OpenAsync())
+                await c.ExecuteAsync("""SELECT setval(pg_get_serial_sequence('"char"', 'char_id'), GREATEST(nextval(pg_get_serial_sequence('"char"', 'char_id')), (SELECT max(char_id) FROM "char")))""");
+            return await InsertAsync(ch, start, null);
+        }
+    }
+
+    private async Task<int> InsertAsync(CharacterRow ch, IReadOnlyList<StartItem> items, int? charId)
     {
         await using var c = await db.OpenAsync();
         await using var tx = await c.BeginTransactionAsync();

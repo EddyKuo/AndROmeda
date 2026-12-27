@@ -51,6 +51,51 @@ public sealed class SkillStepActionTests
         Assert.Contains(client.Of<ZcUseskillAck>(), a => a.SkillId == SkillIds.MG_COLDBOLT); // casting began
         Assert.InRange(golem.X - p.X, 8, 9); // stopped there, not at the end of the walk (cast while walking)
     }
+
+    /// <summary>
+    /// An attack asked for on the way (unit.cpp:2937-2946, 474-492): it was tried between two steps, where the player
+    /// counts as standing. It struck from two cells away, sent clif_fixpos and walked on without a word, so the client
+    /// had the player one cell behind from then on (seen live with the ro_agent, 2026-12-24).
+    /// </summary>
+    [Theory]
+    [InlineData(19, 10)] // beside it
+    [InlineData(18, 10)] // two cells away: in reach of an attack asked for on the way
+    public void AnAttackAskedForOnTheWayLeavesTheClientOnTheServersCell(int toX, int toY)
+    {
+        var env = new SkillEnv();
+        var p = KnightSkillTests.Knight(env, 10, 10, out var client);
+        var golem = env.AddMob("GOLEM", 20, 10);
+        Assert.True(env.Run(() => env.Map.RequestWalk(p, toX, toY)));
+        env.Run(() => RoServer.Core.Battle.Combat.UnitAttack(env.Map, p, golem.Id, 1));
+        for (var i = 0; i < 40 && client.Of<ZcNotifyAct>().All(a => a.SrcId != p.Id); i++) env.Advance(100);
+        Assert.Contains(client.Of<ZcNotifyAct>(), a => a.SrcId == p.Id); // it struck
+        Assert.False(p.IsWalking);
+        Assert.Equal((toX, toY), (p.X, p.Y)); // melee: remembered until the walk is over
+        var stop = client.Of<ZcStopmove>().Last(m => m.Aid == (uint)p.Id);
+        Assert.Equal((p.X, p.Y), ((int)stop.X, (int)stop.Y));
+    }
+
+    /// <summary>
+    /// do_timer hands a function the tick its timer was due at (timer.cpp:374-380) and unit_walktoxy_nextcell adds the
+    /// step to that, so a step that runs late does not make the whole walk late.
+    /// </summary>
+    [Fact]
+    public void AStepThatRunsLateDoesNotMakeTheWalkLate()
+    {
+        var env = new SkillEnv();
+        var p = KnightSkillTests.Knight(env, 10, 10, out _);
+        var start = env.Clock.NowMs;
+        Assert.True(env.Run(() => env.Map.RequestWalk(p, 22, 10)));
+        // The map is looked at every 40 ms only: each step of 150 ms runs 10 to 30 ms late.
+        while (p.IsWalking && env.Clock.NowMs < start + 10_000)
+        {
+            env.Clock.Advance(40);
+            env.Map.Actor.Pump();
+        }
+        Assert.Equal((22, 10), (p.X, p.Y));
+        Assert.InRange(env.Clock.NowMs - start, 12 * p.Speed, 12 * p.Speed + 40);
+    }
+
     private const int LgPiety = 2322; // LG_PIETY: Support, no Range in skill_db (range 0), only an SP cost
     private const int JobRoyalGuard = 4066;
 

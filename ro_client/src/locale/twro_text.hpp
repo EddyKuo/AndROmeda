@@ -35,6 +35,8 @@ public:
     std::string own_name;
 
     [[nodiscard]] const std::string* monster(std::uint32_t class_id) const;
+    // The same, but a name a script gave one monster ("Job Change Monster", `foe` rows) comes before its class.
+    [[nodiscard]] const std::string* monster(std::uint32_t class_id, std::string_view name) const;
     // `name` as the server sends it (anything after '#' is ignored).
     [[nodiscard]] const std::string* npc(const std::string& map, int x, int y, std::string_view name) const;
     // One dialogue page or part (the lines said since the last next, close
@@ -87,7 +89,7 @@ private:
     std::map<std::uint32_t, std::string> monsters_;
     std::map<std::tuple<std::string, int, int, std::string>, std::string> npcs_;
     std::map<std::string, std::string> npc_by_name_; // first Chinese name per English name
-    std::map<std::string, std::string> says_, menus_, terms_, talks_, syss_, names_, nouns_;
+    std::map<std::string, std::string> says_, menus_, terms_, talks_, syss_, names_, nouns_, foes_;
     std::vector<Pattern> patterns_;
     std::size_t chat_patterns_ = 0;
     std::filesystem::path missing_file_;

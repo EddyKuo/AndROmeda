@@ -7,11 +7,13 @@
 #include "render/map_renderer.hpp"
 #include "render/math.hpp"
 #include "app/mouse_walk.hpp"
+#include "world/camera_matrices.hpp"
 
 #include "ro/appearance.hpp"
 #include "ro/map_scene.hpp"
 #include "ro/protocol.hpp"
 #include "ro/sprite_raster.hpp"
+#include "world/server_cells.hpp"
 
 #include <array>
 #include <cstdint>
@@ -144,6 +146,20 @@ struct Character {
         place(at);
     }
 
+    // How long the step under way takes.
+    [[nodiscard]] double step_ms() const {
+        if (step == 0 && lead_ms >= 0) return lead_ms; // mouse-walk
+        const auto from = path[step], to = path[step + 1];
+        return from.x != to.x && from.y != to.y ? speed * 14 / 10 : speed;
+    }
+    // A hit that is not endured ends the walk, and the server says nothing of it (mouse_walk::halt_step).
+    void halt() {
+        if (!walking()) return;
+        stop(path[mouse_walk::halt_step(step, step_elapsed, step_ms())]);
+        ++halts;
+    }
+    unsigned halts = 0; // walks ended that way
+
     void update(double ms) {
         if (act) act->elapsed += ms;
         if (!walking()) {
@@ -156,7 +172,7 @@ struct Character {
             const int dx = int(to.x) - int(from.x), dy = int(to.y) - int(from.y);
             direction = direction_of(dx, dy);
             const bool lead = step == 0 && lead_ms >= 0; // mouse-walk
-            const double cost = lead ? lead_ms : (dx && dy) ? speed * 14 / 10 : speed;
+            const double cost = step_ms();
             if (step_elapsed < cost) {
                 const double t = step_elapsed / cost;
                 const double from_x = lead ? lead_x : (from.x + 0.5) * cell_size;
@@ -187,17 +203,8 @@ struct Camera {
     void update(Vec3 target, int width, int height) { update(target, width, height, pitch, distance, vertical_fov); }
     void update(Vec3 target, int width, int height, float drawn_pitch, float drawn_distance, float drawn_fov) {
         view_pitch = drawn_pitch, view_distance = drawn_distance, fov = drawn_fov;
-        const float y = yaw * std::numbers::pi_v<float> / 180, p = drawn_pitch * std::numbers::pi_v<float> / 180;
-        const Vec3 forward{std::sin(y) * std::cos(p), -std::sin(p), std::cos(y) * std::cos(p)};
-        const Vec3 eye{target[0] - forward[0] * drawn_distance, target[1] - forward[1] * drawn_distance,
-                       target[2] - forward[2] * drawn_distance};
-        // ro_core's terrain space has Z pointing north, which is left-handed for
-        // a viewer looking north with Y up. Mirror Z so east is on the right.
-        const Mat4 mirror{1, 0, 0, 0, 0, 1, 0, 0, 0, 0, -1, 0, 0, 0, 0, 1};
-        view = look_at({eye[0], eye[1], -eye[2]}, {target[0], target[1], -target[2]}, {0, 1, 0}) * mirror;
-        // review client#5: a 0-wide window would make aspect 0 (m[0] = inf).
-        projection = perspective(drawn_fov * std::numbers::pi_v<float> / 180,
-                                 float(std::max(width, 1)) / float(std::max(height, 1)), 10, 5000);
+        const auto matrices = camera_matrices(target, yaw, drawn_pitch, drawn_distance, drawn_fov, width, height);
+        projection = matrices.projection, view = matrices.view;
     }
     // Direction added to the character's facing before choosing an ACT action:
     // facing the camera must give action direction 0.
@@ -287,6 +294,7 @@ std::string map_stem(std::string name);
 ro::GridPoint grid(ro::protocol::Cell cell);
 
 struct World {
+    ServerCells cells; // loaded once, for every map entered
     std::string name;
     std::unique_ptr<ro::MapScene> map;
     std::unique_ptr<MapRenderer> renderer;

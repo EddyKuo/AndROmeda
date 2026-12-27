@@ -26,6 +26,10 @@ bool HoldWalk::press(double now_ms) {
     return fire(now_ms);
 }
 
+void HoldWalk::hasten(double now_ms) {
+    if (held()) next_ms_ = std::min(next_ms_, std::max(now_ms, last_ms_ + guard_ms));
+}
+
 bool HoldWalk::due(double now_ms) {
     if (next_ms_ < 0 || now_ms < next_ms_) return false;
     return fire(now_ms);

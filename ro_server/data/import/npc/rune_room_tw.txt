@@ -1,0 +1,30 @@
+//===== ro_server：盧恩騎士測驗場的管理 ==============================
+//= rAthena 的 npc/re/jobs/3-1/rune_knight.txt 先把測驗場記成有人（$@job_rune_test1），才等玩家關掉對話框、傳送過去。
+//= 玩家在這中間斷線，計時器就不會開始，測驗場一直到伺服器重開都是「有人」，誰都考不了：227-csharp-server-prd.md「刻意不同」。
+//= 場內連續 10 分鐘沒有人（測驗最長 482 秒）還記成有人，就照 rAthena 自己的收場步驟把它空出來。
+//====================================================================
+-	script	tw_rune_room	-1,{
+	end;
+OnInit:
+	initnpctimer;
+	end;
+OnTimer60000:
+	if ($@job_rune_test1 == 0 || getmapusers("job3_rune02") > 0)
+		$@tw_rune_room_empty = 0;
+	else if (++$@tw_rune_room_empty >= 10) {
+		$@tw_rune_room_empty = 0;
+		donpcevent "#RK Test Hidden Portal 1::OnDisable";
+		donpcevent "job_rune_edq#1st_tb::OnDisable";
+		donpcevent "job_rune_edq#1st_tc::OnDisable";
+		donpcevent "job_rune_edq#1st_tcmc::OnDisable";
+		donpcevent "job_rune_edq#1st_tcmc2::OnDisable";
+		donpcevent "job_rune_edq#1st_tcnc::OnDisable";
+		donpcevent "job_rune_edq#3rd_tb::OnDisable";
+		donpcevent "job_rune_edq#3rd_tc::OnDisable";
+		donpcevent "#RK Test Hidden Portal 1::OnEnable";
+		$@job_rune_test1 = 0;
+		$@job_rune_test2 = 0;
+	}
+	initnpctimer;
+	end;
+}

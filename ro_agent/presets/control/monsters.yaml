@@ -1,0 +1,107 @@
+# yaml-language-server: $schema=../../schemas/monsters.schema.json
+# ============================================================================
+# 怪物：打不打、先打誰
+#
+# policy   ignore＝永遠不打，retaliate＝被打才反擊，attack＝主動打，
+#          aggressive_first＝優先清掉，坐著也會站起來打
+# teleport none＝不瞬移，on_sight＝看到就瞬移，on_hit＝被打到就瞬移
+#
+# 只寫名稱，就包含所有同名的怪（例如活動用的波利）。只想指定其中一種時寫
+# "名稱 #編號"，要加引號，不然 # 後面會被當成註解；它的規則優先於只寫名稱的。
+# ============================================================================
+
+default_policy: attack
+default_threat_weight: 1.0
+attack_looters: false
+
+# 越上面越先打。"@others" 代表其他所有的怪，寫在它下面的最後才打
+priority_order:
+  - 蜂兵
+  - 羅達蛙
+  - "@others"
+  - 瘋兔
+  - 波利
+
+# 永遠不打的怪。自己的檔案寫的會加進來，不會取代這裡。
+# 想打其中幾種時，在自己的 monsters.yaml 寫 ignore_remove: [紅草]
+ignore_list:
+  - 蟲蛹
+  - 盜蟲卵
+  - 紅草
+  - 黃草
+  - 綠草
+  - 光芒草
+  - "6001..6046"              # 生命體與傭兵的編號範圍
+
+# 個別怪物，只寫要改的欄位
+rules:
+  波利:
+    threat_weight: 0.5        # 兩隻才算 1.0
+
+  瘋兔:
+    threat_weight: 0.5
+
+  蜂兵:
+    policy: aggressive_first
+    min_base_level: 8         # Base 8 級而且 HP 有 80 才主動打
+    min_hp: 80
+    threat_weight: 1.5
+
+  # 王：平常看到就瞬移。要打王時，在方案的 monsters.yaml 改成 policy: attack、teleport: none
+  巴風特:   { policy: ignore, teleport: on_sight }
+  俄塞里斯: { policy: ignore, teleport: on_sight }
+  黃金蟲:   { policy: ignore, teleport: on_sight }
+  皮里恩:   { policy: ignore, teleport: on_sight }
+  天使波利: { policy: ignore, teleport: on_sight }
+  惡魔波利: { policy: ignore, teleport: on_sight }
+  幽靈波利: { policy: ignore, teleport: on_sight }
+  # 一般地圖和迷宮裡會出現的 MVP，依等級由低到高
+  獸人英雄: { policy: ignore, teleport: on_sight }
+  獸人酋長: { policy: ignore, teleport: on_sight }
+  蟻后: { policy: ignore, teleport: on_sight }
+  虎王: { policy: ignore, teleport: on_sight }
+  古埃及王: { policy: ignore, teleport: on_sight }
+  德古拉男爵: { policy: ignore, teleport: on_sight }
+  死靈: { policy: ignore, teleport: on_sight }
+  蜂后: { policy: ignore, teleport: on_sight }
+  月夜貓: { policy: ignore, teleport: on_sight }
+  嗒妮小姐: { policy: ignore, teleport: on_sight }
+  法老王: { policy: ignore, teleport: on_sight }
+  海盜之王: { policy: ignore, teleport: on_sight }
+  冰暴騎士: { policy: ignore, teleport: on_sight }
+  波伊塔塔: { policy: ignore, teleport: on_sight }
+  讓特: { policy: ignore, teleport: on_sight }
+  黑暗之王: { policy: ignore, teleport: on_sight }
+  白素貞: { policy: ignore, teleport: on_sight }
+  青冠龍: { policy: ignore, teleport: on_sight }
+  卡崙: { policy: ignore, teleport: on_sight }
+  元靈武士: { policy: ignore, teleport: on_sight }
+  RSX-0806: { policy: ignore, teleport: on_sight }
+  墨蛇君: { policy: ignore, teleport: on_sight }
+  烏龜將軍: { policy: ignore, teleport: on_sight }
+  塔奧群卡: { policy: ignore, teleport: on_sight }
+  劇毒凱美拉: { policy: ignore, teleport: on_sight }
+  阿特羅斯: { policy: ignore, teleport: on_sight }
+  魔鬼大烏賊: { policy: ignore, teleport: on_sight }
+  齊爾-D-01: { policy: ignore, teleport: on_sight }
+  貝思波: { policy: ignore, teleport: on_sight }
+  迪塔勒泰晤勒斯: { policy: ignore, teleport: on_sight }
+  墮落大神官 悉潘: { policy: ignore, teleport: on_sight }
+  幽暗夢魘: { policy: ignore, teleport: on_sight }
+  女王甲蟲: { policy: ignore, teleport: on_sight }
+  闇●劍士 賽尼亞: { policy: ignore, teleport: on_sight }
+  蘭特克力斯: { policy: ignore, teleport: on_sight }
+  古埃及王-夢魘: { policy: ignore, teleport: on_sight }
+  伊夫利特: { policy: ignore, teleport: on_sight }
+  負傷夢羅克: { policy: ignore, teleport: on_sight }
+  惡夢之巴風特: { policy: ignore, teleport: on_sight }
+  蜘蛛戰車: { policy: ignore, teleport: on_sight }
+  大王喵喵: { policy: ignore, teleport: on_sight }
+  時間支配者: { policy: ignore, teleport: on_sight }
+  R48-85-貝斯帝亞: { policy: ignore, teleport: on_sight }
+  堅硬穆希貝斯寇: { policy: ignore, teleport: on_sight }
+  汙染黑暗之王: { policy: ignore, teleport: on_sight }
+  汙染蜘蛛女王: { policy: ignore, teleport: on_sight }
+  珠寶溫古力安特: { policy: ignore, teleport: on_sight }
+  火焰狼牙: { policy: ignore, teleport: on_sight }
+  變異救世主凱美拉: { policy: ignore, teleport: on_sight }

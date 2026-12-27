@@ -122,6 +122,8 @@ public:
     };
     std::vector<Notice> take_notices() { return std::exchange(notices_, {}); }
     // Effect IDs to play on the hero.
+    // ZC_ACTION_FAILURE 0: the attack or skill needs ammunition that is not worn.
+    bool take_no_ammunition() { return std::exchange(no_ammunition_, false); }
     std::vector<std::string> take_self_effects() { return std::exchange(self_effects_, {}); }
 
     // msgstringtable rows (main.cpp's Online::messages).
@@ -145,6 +147,7 @@ private:
     std::vector<ro::protocol::Bytes> outbox_;
     std::vector<Notice> notices_;
     std::vector<std::string> self_effects_;
+    bool no_ammunition_ = false;
     std::vector<ro::protocol::NpcDialog> dialogs_;
     std::deque<std::string> whisper_names_; // ProcessCommand.js blockNicks
     std::uint16_t warp_skill_ = 0;

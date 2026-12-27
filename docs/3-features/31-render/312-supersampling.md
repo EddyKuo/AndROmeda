@@ -28,7 +28,7 @@
 
 名字、HP 條、視窗、游標都在 `finish` 之後畫，解析度跟原本一樣，文字不會變糊，滑鼠座標和介面座標也完全沒動。
 
-大圖什麼時候重建、什麼時候釋放，由不碰 GL 的 `ro_client/src/render/supersample_plan.hpp` 決定：尺寸或取樣數變了就重建（視窗縮放、DPI 改變都會讓目標的像素尺寸改變），設定回到 1 就釋放。尺寸超過 `GL_MAX_TEXTURE_SIZE`／`GL_MAX_RENDERBUFFER_SIZE` 時直接不開，korangar 遇到大圖放不下也是這樣處理（`upstream/korangar/korangar/src/graphics/engine.rs` `check_ssaa_requirements`）。
+大圖什麼時候重建、什麼時候釋放，由不碰 GL 的 `ro_client/src/render/supersample_plan.hpp` 決定：尺寸或取樣數變了就重建（視窗縮放、DPI 改變都會讓目標的像素尺寸改變），設定回到 1 就釋放。尺寸超過 `GL_MAX_TEXTURE_SIZE`／`GL_MAX_RENDERBUFFER_SIZE` 時直接不開，korangar 遇到大圖放不下也是這樣處理（`upstream/korangar/korangar/src/graphics/engine.rs` `check_ssaa_requirements`）。大圖的總像素上限是 7680×4320，超過時改用小一級的倍率，例如 3840×2160 選 3x 時實際畫 2x（[216](../../2-dev/21-client/216-load-and-memory.md) §3）。
 
 **倍率 1（預設）時**，`begin` 和 `finish` 在呼叫任何 GL 函式之前就 return，畫面走的是原本的路徑（§5.2 有像素比對）。
 

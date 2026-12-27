@@ -22,6 +22,7 @@
 #include <filesystem>
 #include <optional>
 #include <string>
+#include <string_view>
 #include <utility>
 #include <vector>
 
@@ -62,6 +63,14 @@ private:
 // amount prompt and the NPC dialog's text / number input.
 enum class TextFocus { none, game_windows, chat, amount, npc };
 [[nodiscard]] TextFocus text_focus(bool game_windows_typing, bool chat_typing, bool amount_open, bool npc_input);
+
+// The clipboard keys of a text box: Ctrl+V / Shift+Insert, Ctrl+C / Ctrl+Insert, Ctrl+X. Only asked while a box waits
+// for text, so the shortcuts on the same keys stay as they are otherwise.
+enum class ClipboardKey { none, paste, copy, cut };
+[[nodiscard]] ClipboardKey clipboard_key(SDL_Keycode key, SDL_Keymod mod);
+// What a paste types: the first line of the clipboard that is not blank, one UTF-8 character each, so that every box
+// keeps its own limits (digits only, length). No control characters: a paste never sends the line by itself.
+[[nodiscard]] std::vector<std::string> pasted_characters(std::string_view clipboard);
 
 // ChatBox.js updateHeight: HeightList = [0, 0, 42, 84, 126, 168, 210] px,
 // MAGIC_NUMBER = 3 * 14 (three 14 px lines). Index 0 hides the box, 1 keeps

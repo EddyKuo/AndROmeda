@@ -2,6 +2,7 @@
 // game (ClientApp). The part of the old main.cpp run() before the game.
 #include "app/client_app.hpp"
 #include "app/hd_pack.hpp"
+#include "app/plugin_session.hpp"
 #include "render/map_city.hpp"
 #include "world/mount_check.hpp"
 #include "net/online_dispatch.hpp"
@@ -37,7 +38,7 @@ struct WindowGuard {
 } // namespace
 
 int run(const Options& options, std::optional<ro::protocol::LoginAccepted>& char_select_resume,
-        std::optional<ro::net::Account>& login_account) {
+        std::optional<ro::net::Account>& login_account, PluginSession* plugins) {
     ro::Vfs files;
     for (const auto& source : options.sources) {
         const auto path = std::filesystem::path(reinterpret_cast<const char8_t*>(source.c_str()));
@@ -51,7 +52,8 @@ int run(const Options& options, std::optional<ro::protocol::LoginAccepted>& char
         hd_pack::mount(packs);
         for (const auto& pack : hd_pack::packs()) std::cerr << "HD pack " << pack << '\n'; // the ones mounted
     }
-    MapCity::set_folder(std::filesystem::path(reinterpret_cast<const char8_t*>(options.city_dir.c_str())));
+    auto city_dir = std::filesystem::path(reinterpret_cast<const char8_t*>(options.city_dir.c_str()));
+    MapCity::set_folder(city_dir);
     if (!options.mount_check.empty()) return mount_check(options.appearance, files, options.mount_check);
 
     // The window opens first: the login runs on its screen (login_screen.hpp)
@@ -166,6 +168,7 @@ int run(const Options& options, std::optional<ro::protocol::LoginAccepted>& char
     login_options.files = &files;
     login_options.appearance = load_db;
     login_options.mute = options.mute;
+    login_options.plugins = plugins; // agent
     if (!options.no_bgm) {
         login_options.make_bgm = [&](std::uint32_t device) {
             return make_bgm(options.bgm_dir, files, device, options.trace);
@@ -193,7 +196,7 @@ int run(const Options& options, std::optional<ro::protocol::LoginAccepted>& char
         } else if (const auto file = Preferences::default_file()) {
             login_prefs.emplace(*file);
         }
-        if (login_prefs) login_prefs->load();
+        if (login_prefs) login_prefs->load(), login_options.bindings.load(*login_prefs);
     }
     const auto saved_login = login_prefs ? ui_polish::load_login(*login_prefs) : ui_polish::SavedLogin{};
     bool save_id = saved_login.save_id;
@@ -250,7 +253,7 @@ int run(const Options& options, std::optional<ro::protocol::LoginAccepted>& char
                 return 0;
             }
             login_account = account;
-            if (login_prefs) { // ui-polish: WinLoginCommon.js onConnect saves the ID
+            if (login_prefs && !(plugins && plugins->plugin_account)) { // ui-polish: WinLoginCommon.js onConnect saves the ID
                 ui_polish::store_login(*login_prefs, {save_id, account.user});
                 login_prefs->save();
             }

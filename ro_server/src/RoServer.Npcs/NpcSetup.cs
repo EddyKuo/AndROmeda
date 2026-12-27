@@ -322,6 +322,8 @@ public sealed class NpcSetup
 
         public void PostNpc(Action job) => npc.Post(job);
 
+        public bool OnNpcActor => npc.IsCurrent;
+
         public void AfterNpc(int ms, Action job)
         {
             var due = world.Clock.NowMs + Math.Max(ms, 0);

@@ -71,6 +71,11 @@ enum class Filter {
     area,
 };
 
+// The most pixels of the offscreen picture: 2x of a 3840 x 2160 window, some
+// 1.3 GB with 4x MSAA. 3x of it would be 75 million and 2.7 GB. A bigger
+// request takes the next smaller scale.
+inline constexpr long long max_pixels = 7680LL * 4320;
+
 struct Plan {
     bool active = false;
     int width = 0, height = 0; // the offscreen picture, real pixels
@@ -89,6 +94,7 @@ struct Plan {
     const long long bw = (static_cast<long long>(w) * percent + 50) / 100;
     const long long bh = (static_cast<long long>(h) * percent + 50) / 100;
     if (max_size > 0 && (bw > max_size || bh > max_size)) return p;
+    if (bw * bh > max_pixels) return plan(w, h, *(std::find(choices.begin(), choices.end(), percent) - 1), max_size);
     p.active = true;
     p.width = int(bw);
     p.height = int(bh);

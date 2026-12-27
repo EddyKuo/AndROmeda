@@ -1,0 +1,7 @@
+# yaml-language-server: $schema=../../schemas/timeouts.schema.json
+# 動作的節奏與等待時間，單位是秒，一般不用改
+
+tick_interval_sec: 0.10       # 每隔幾秒判斷一次
+move_unstuck_sec: 1.50        # 卡住了，就換一條路
+wait_loot_after_kill_sec: 0.30
+pickup_giveup_sec: 3.00       # 撿不到就放棄

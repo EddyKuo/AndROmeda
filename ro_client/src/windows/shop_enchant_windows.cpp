@@ -200,7 +200,7 @@ bool ShopEnchantWindows::bag_double_click(std::uint16_t index, const WindowConte
 std::optional<item_tooltip::Source> ShopEnchantWindows::item_at(float x, float y) const {
     for (auto it = order_.rbegin(); it != order_.rend(); ++it) {
         if (*it == icons_id || !panel(*it).contains(x, y)) continue;
-        return *it == cash_id ? cash_.item_at(x, y) : std::nullopt;
+        return *it == cash_id ? cash_.item_at(x, y) : panel(*it).item_at(x, y);
     }
     return std::nullopt;
 }

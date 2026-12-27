@@ -41,7 +41,8 @@ Output lines (tab separated; names as the script bytes, Latin-1 round trip,
 so CP949 and UTF-8 names stay what the server sends):
 
     npc   <map> <x> <y> <class> <name>                  (name without "::unique")
-    warp  <map> <x> <y> <to map> <to x> <to y> <name>   (to map empty: unknown)
+    warp  <map> <x> <y> <to map> <to x> <to y> <name> <rx> <ry>   (to map empty: unknown; it takes away
+          whoever comes within rx, ry cells: npc_parse_warp xs, ys, and those of a script NPC)
     boss  <map> <class> <mob_db name>
 
 usage: build_map_npcs.py --rathena upstream/rathena --import ro_server/data/import
@@ -246,6 +247,15 @@ def placement(w1: str):
         return None
 
 
+def reach(kind: str, w4: str) -> tuple[int, int]:
+    """How far round it a warp takes one away. Without a trigger area it has to be clicked: only its own cell."""
+    fields = [field.strip().rstrip("{").strip() for field in w4.split(",")]
+    at = 0 if kind in ("warp", "warp2") else 1  # a script: <sprite>,<xs>,<ys>,{
+    if len(fields) >= at + 2 and fields[at].isdigit() and fields[at + 1].isdigit():
+        return int(fields[at]), int(fields[at + 1])
+    return 0, 0
+
+
 def split_name(w3: str) -> tuple[str, str]:
     """npc_parsename: (name, unique name); the unique name is what duplicate() looks up."""
     if "::" in w3:
@@ -331,9 +341,9 @@ def collect(files: list[str], constants: dict[str, int]):
                 fields = w4.split(",")
                 to = (fields[2].strip(), int(fields[3]), int(fields[4])) if len(fields) >= 5 and \
                     fields[3].strip().isdigit() and fields[4].strip().isdigit() else ("", 0, 0)
-                sources[unique] = {"kind": "warp", "to": to}
+                sources[unique] = {"kind": "warp", "to": to, "reach": reach(kind, w4)}
                 if place:
-                    warps.append((*place, *to, name))
+                    warps.append((*place, *to, name, *reach(kind, w4)))
                 continue
             if kind == "script" or kind in SHOPS:
                 cls = view(w4, constants)
@@ -347,7 +357,7 @@ def collect(files: list[str], constants: dict[str, int]):
                 if place is None or cls is None or cls in SKIP_CLASSES or hidden:
                     continue
                 if cls == WARP_CLASS:
-                    warps.append((*place, *to, name))
+                    warps.append((*place, *to, name, *reach(kind, w4)))
                 else:
                     npcs.append((*place, cls, name))
                 continue
@@ -356,7 +366,8 @@ def collect(files: list[str], constants: dict[str, int]):
                 if place is None or source is None:
                     continue
                 if source["kind"] == "warp":
-                    warps.append((*place, *source["to"], name))
+                    own = reach("warp", w4) if source.get("reach") else reach(kind, w4)
+                    warps.append((*place, *source["to"], name, *(own if any(own) else source.get("reach", own))))
                     sources[unique] = source
                     continue
                 cls = view(w4, constants)
@@ -366,7 +377,7 @@ def collect(files: list[str], constants: dict[str, int]):
                 if cls is None or cls in SKIP_CLASSES or hidden:
                     continue
                 if cls == WARP_CLASS:
-                    warps.append((*place, *source["to"], name))
+                    warps.append((*place, *source["to"], name, *reach(kind, w4)))
                 else:
                     npcs.append((*place, cls, name))
     return npcs, warps, bosses
@@ -378,7 +389,10 @@ def clean(text: str) -> str:
 
 def rows(npcs, warps, bosses, boss_names: dict[int, str]) -> list[str]:
     out = [f"npc\t{m}\t{x}\t{y}\t{cls}\t{clean(name)}" for m, x, y, cls, name in npcs]
-    out += [f"warp\t{m}\t{x}\t{y}\t{to}\t{tx}\t{ty}\t{clean(name)}" for m, x, y, to, tx, ty, name in warps]
+    out += [
+        f"warp\t{m}\t{x}\t{y}\t{to}\t{tx}\t{ty}\t{clean(name)}\t{rx}\t{ry}"
+        for m, x, y, to, tx, ty, name, rx, ry in warps
+    ]
     seen = set()
     for m, cls in bosses:
         if (m, cls) not in seen:

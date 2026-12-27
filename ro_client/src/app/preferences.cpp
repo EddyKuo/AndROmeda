@@ -23,6 +23,14 @@ std::string utf8_path(const std::filesystem::path& path) {
 } // namespace
 
 std::optional<std::filesystem::path> Preferences::default_file() {
+    // Another folder for all that is the user's (settings, plugins, running clients): tests keep to their own.
+    // SDL asks Windows itself for the usual one, so a changed APPDATA does not move it. ro_agent reads this too.
+    if (const char* other = SDL_getenv("RO_CLIENT_DATA_DIR"); other && *other) {
+        const std::filesystem::path chosen(reinterpret_cast<const char8_t*>(other));
+        std::error_code error;
+        std::filesystem::create_directories(chosen, error);
+        return chosen / "preferences.ini";
+    }
     char* folder = SDL_GetPrefPath("ro-research", "ro_client");
     if (!folder) return std::nullopt;
     const std::string text = folder;

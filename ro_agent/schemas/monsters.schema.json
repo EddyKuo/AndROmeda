@@ -1,0 +1,187 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "ro-agent 怪物設定 monsters.yaml",
+  "$defs": {
+    "MonsterRule": {
+      "additionalProperties": false,
+      "properties": {
+        "policy": {
+          "anyOf": [
+            {
+              "enum": [
+                "ignore",
+                "retaliate",
+                "attack",
+                "aggressive_first"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "ignore＝永遠不打，retaliate＝被打才反擊，attack＝主動打，aggressive_first＝優先清掉。"
+        },
+        "teleport": {
+          "default": "none",
+          "description": "none＝不瞬移，on_sight＝看到就瞬移，on_hit＝被打到就瞬移。",
+          "enum": [
+            "none",
+            "on_sight",
+            "on_hit"
+          ],
+          "type": "string"
+        },
+        "threat_weight": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "威脅權重。一般怪 1.0，弱的寫小一點，強的寫大一點。"
+        },
+        "min_base_level": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "角色 Base 等級到這裡才主動打。"
+        },
+        "min_hp": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "pattern": "^(100|[1-9]?[0-9])%$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "角色 HP 有這麼多才主動打。"
+        },
+        "min_sp": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "pattern": "^(100|[1-9]?[0-9])%$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "角色 SP 有這麼多才主動打。"
+        },
+        "interrupt_cast": {
+          "default": false,
+          "description": "true＝牠詠唱時優先打斷。",
+          "type": "boolean"
+        }
+      },
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "default_policy": {
+      "default": "attack",
+      "description": "沒有列出的怪怎麼處理。",
+      "enum": [
+        "ignore",
+        "retaliate",
+        "attack",
+        "aggressive_first"
+      ],
+      "type": "string"
+    },
+    "default_threat_weight": {
+      "default": 1.0,
+      "description": "沒有列出的怪的威脅權重。",
+      "minimum": 0,
+      "type": "number"
+    },
+    "attack_looters": {
+      "default": false,
+      "description": "true＝優先打會撿東西的怪。",
+      "type": "boolean"
+    },
+    "priority_order": {
+      "default": [],
+      "description": "攻擊順序，越上面越先打。\"@others\" 代表其他所有的怪。",
+      "items": {
+        "anyOf": [
+          {
+            "type": "integer"
+          },
+          {
+            "minLength": 1,
+            "type": "string"
+          }
+        ]
+      },
+      "type": "array"
+    },
+    "ignore_list": {
+      "default": [],
+      "description": "永遠不打的怪，可寫編號範圍 \"6001..6046\"。各檔案的清單會加在一起，不會互相取代。",
+      "items": {
+        "anyOf": [
+          {
+            "type": "integer"
+          },
+          {
+            "minLength": 1,
+            "type": "string"
+          }
+        ]
+      },
+      "type": "array"
+    },
+    "ignore_remove": {
+      "default": [],
+      "description": "從前面檔案（範本、共用設定）的禁打名單移除的怪，例如 [紅草]。",
+      "items": {
+        "anyOf": [
+          {
+            "type": "integer"
+          },
+          {
+            "minLength": 1,
+            "type": "string"
+          }
+        ]
+      },
+      "type": "array"
+    },
+    "rules": {
+      "additionalProperties": {
+        "$ref": "#/$defs/MonsterRule"
+      },
+      "default": {},
+      "description": "個別怪物的規則，只寫要改的欄位。",
+      "type": "object"
+    }
+  },
+  "type": "object"
+}

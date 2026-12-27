@@ -1,0 +1,69 @@
+# 伊甸園 Mingmin 的每日任務（Base 111–120）。數字讀自 npc/re/quests/eden/eden_111_120.txt。
+# 第一次要和她聊五次、簽契約，之後才有清單。只列比單純練功多三成以上、又只打一種怪的。
+family: eden
+name: 伊甸園
+script: [npc/re/quests/eden/eden_111_120.txt, npc/re/quests/eden/eden_common.txt]
+join: eden.yaml
+way_min: 4
+count: 30
+npc: [moc_para01, 17, 95]
+town: prontera
+answers:
+- {zh: "我不是。", en: "I am not."}
+- {zh: "找任務！妳是誰？", en: "Quests! Who are you?"}
+- {zh: "伊甸園的委託與研究", en: "Eden Group requests and research"}
+- {zh: "聽起來很危險……我什麼時候可以開始？", en: "Sounds dangerous... when can I start?"}
+- {zh: "什麼叫新僕人？", en: "Waddya mean new servant?"}
+- {zh: "……呃……", en: "......Uh......"}
+- {zh: "魔物研究委託", en: "Request to research monsters"}
+- {zh: "像瘋子一樣亂跳舞", en: "Dance around like a crazy person"}
+- {zh: "不說話，點點頭……", en: "Say nothing and nod..."}
+- {zh: "是的，我的主人……", en: "Yes, my leige..."}
+- {zh: "簽下契約。", en: "Sign the contract."}
+- {zh: "接下委託。", en: "Take the request."}
+each:
+- map: gl_knt01
+  level: 111
+  until: 120
+  quest: 13067
+  again: 13068
+  exp: [700000, 200000]
+  answers:
+  - {zh: "克雷斯特漢姆古城相關委託", en: "Glastheim related requests"}
+  - {zh: "幽靈劍士研究", en: "Raydric Research"}
+- map: gl_cas02
+  level: 111
+  until: 120
+  quest: 13071
+  again: 13072
+  exp: [700000, 200000]
+  answers:
+  - {zh: "克雷斯特漢姆古城相關委託", en: "Glastheim related requests"}
+  - {zh: "邪骸浪人研究", en: "Wanderer Research"}
+- map: tha_t02
+  level: 111
+  until: 120
+  quest: 13073
+  again: 13074
+  exp: [700000, 300000]
+  answers:
+  - {zh: "達納托斯塔相關委託", en: "Thanatos tower related requests"}
+  - {zh: "狂暴邪惡箱研究", en: "Ancient Mimic research"}
+- map: tha_t03
+  level: 111
+  until: 120
+  quest: 13075
+  again: 13076
+  exp: [700000, 300000]
+  answers:
+  - {zh: "達納托斯塔相關委託", en: "Thanatos tower related requests"}
+  - {zh: "死亡魔書研究", en: "Deathword research"}
+- map: man_fild01
+  level: 111
+  until: 120
+  quest: 13083
+  again: 13084
+  exp: [700000, 180000]
+  answers:
+  - {zh: "灰燼真空相關委託", en: "Ash Vacuum related requests"}
+  - {zh: "豬籠草研究", en: "Nepenthes research"}

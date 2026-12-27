@@ -30,9 +30,9 @@ public sealed class ScriptCheckTests(ITestOutputHelper output)
         // 19663 scripts, 3889 spawn sets. That includes npc/custom/ro_client_test.txt (14 shops,
         // 3 scripts) from conf/import/map_conf.txt; ro_server loads the same file through
         // data/import/npc/ro_client_test.conf (M3-5), so the counts are the container's, plus ro_server's own free
-        // warper outside Prontera's south gate (data/import/npc/warper_tw.conf, 1 script; not in the container on purpose,
-        // 227-csharp-server-prd.md 「刻意不同」).
-        Assert.Equal(new DoneLoadingCounts(24186 + 1, 4149, 374, 19663 + 1, 3889), report.DoneLoading);
+        // warper outside Prontera's south gate and its fourth-job NPC (1 script each) and the door to Prontera's new library (library_tw.txt, 2 warps; data/import/npc/*_tw.conf, not in the container on purpose,
+        // 227-csharp-server-prd.md 「刻意不同」), and the keeper of the Rune Knight trial room (rune_room_tw.txt, 1 script).
+        Assert.Equal(new DoneLoadingCounts(24186 + 5, 4149 + 2, 374, 19663 + 3, 3889), report.DoneLoading);
     }
 
     [Fact]

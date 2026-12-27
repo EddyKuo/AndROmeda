@@ -111,7 +111,14 @@ struct InventoryEdit {
     int amount_delta = 0;
     std::optional<bool> identified;
     std::optional<std::uint8_t> refine;
+    std::optional<std::uint16_t> card_from; // bag index of the card that went into this item
 };
+using Bag = std::map<std::uint16_t, ro::protocol::InventoryItem>;
+// Applies one edit; false when the bag has no such item.
+bool apply_edit(Bag& bag, const InventoryEdit& edit);
+
+// For the plugin interface: identify, egg, card, refine, repair; empty for none.
+[[nodiscard]] const char* pick_kind(ItemPick::Kind kind);
 
 class WindowData {
 public:
@@ -167,6 +174,8 @@ public:
     MercState merc;
     unsigned merc_version = 0;
     ItemPick pick_list;
+    // A map move or a death: rathena forgets the list by itself (unit_remove_map, pc_dead clear menuskill_id).
+    void drop_pick();
     unsigned pick_version = 0;
 
 private:

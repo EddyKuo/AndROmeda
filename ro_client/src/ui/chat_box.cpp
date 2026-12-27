@@ -1,5 +1,7 @@
 #include "ui/chat_box.hpp"
 
+#include "ui/chat_wrap.hpp"
+
 #include <algorithm>
 #include <array>
 
@@ -10,34 +12,10 @@ namespace {
 constexpr int box_w = 470, line_h = 17, input_h = 22, tab_h = 18;
 constexpr std::size_t max_lines = 300;
 
-// Byte length of the UTF-8 sequence that starts with c (1 for stray bytes).
-std::size_t sequence_length(unsigned char c) {
-    return c < 0xc0 ? 1 : c < 0xe0 ? 2 : c < 0xf0 ? 3 : 4;
-}
-
-// Splits text into pieces no wider than width pixels at 13 px.
-std::vector<std::string> wrap(const TextRenderer& text, const std::string& line, int width) {
-    std::vector<std::string> pieces;
-    std::size_t start = 0;
-    while (start < line.size()) {
-        std::size_t end = start, fits = start;
-        while (end < line.size()) {
-            end = std::min(line.size(), end + sequence_length(static_cast<unsigned char>(line[end])));
-            if (int(text.render(line.substr(start, end - start), 13, white).image.width) > width) break;
-            fits = end;
-        }
-        if (fits == start) fits = end; // one glyph wider than the box
-        pieces.push_back(line.substr(start, fits - start));
-        start = fits;
-    }
-    if (pieces.empty()) pieces.emplace_back();
-    return pieces;
-}
-
 } // namespace
 
 void ChatBox::add(std::string line, ro::Rgba color, int filter) {
-    lines_.push_back({std::move(line), color, filter});
+    lines_.push_back({std::move(line), color, filter, {}});
     while (lines_.size() > max_lines) lines_.pop_front();
     back_ = 0;
     dirty_ = true;
@@ -169,9 +147,9 @@ const ro::RasterImage& ChatBox::image(const TextRenderer& text) {
             --skip;
             continue;
         }
-        auto pieces = wrap(text, it->text, box_w - 2 * pad);
-        for (auto piece = pieces.rbegin(); piece != pieces.rend() && int(shown.size()) < lines_shown; ++piece) {
-            shown.push_back({*piece, it->color, it->filter});
+        if (it->pieces.empty()) it->pieces = wrap_chat(text, it->text, box_w - 2 * pad);
+        for (auto piece = it->pieces.rbegin(); piece != it->pieces.rend() && int(shown.size()) < lines_shown; ++piece) {
+            shown.push_back({*piece, it->color, it->filter, {}});
         }
     }
     int y = tab_h + 3 + lines_shown * line_h;

@@ -1,0 +1,147 @@
+# 皇家禁衛隊三轉（十字軍、聖殿十字軍都從這裡轉）。中文是 client 畫面上的字（dist/data/tables/twro_text.tsv）。
+# 哈因理希每次說話都查：Base 99、Job 50、技能點 0、沒有騎坐騎、負重空 100（royal_guard.txt:22-44）。
+job: Royal_Guard
+also: [Royal_Guard_T]
+name: 皇家禁衛隊
+from: [Paladin, Crusader]
+ready: true
+script: npc/re/jobs/3-2/royal_guard.txt
+quest_ids: [12090, 12091, 12092, 12093, 12094]
+pre:
+  base_level: 99
+  job_level: 50
+  skill_points: 0
+  sex: any
+  zeny: 0
+  bring: []
+  empty_handed: false
+never_sell: [6274, 6275]
+steps:
+- when: {no_quest: true}
+  do: talk
+  npc: &heinrich {name: 中年紳士, map: prt_cas, x: 172, y: 275, touch: false}
+  nearest_town: prontera
+  needs_room: &room {slots: 3, weight: 100}
+  on_foot: true
+  answers:
+  - {zh: 我以前沒見過你。, en: "I haven't seen you before."}
+  - {zh: 你看起來不像騎士……, en: "You don't look like a Knight..."}
+  - {zh: 只是隨便看看！, en: "Just looking around!"}
+  - {zh: 不知道，你是誰？, en: "Not really, who are you?"}
+  - {zh: 施密茲王的蹤跡？是寶藏嗎？, en: "Schmidzt's trace? Is it a treasure?"}
+  - {zh: 皇家禁衛隊？, en: "Royal Guard?"}
+  - {zh: 不能告訴我嗎？, en: "Can't you tell me?"}
+  - {zh: 我想知道更多。, en: "I want to know more."}
+  next: {quest: 12090}
+  source: royal_guard.txt:50-138
+- when: {quest: 12090}
+  do: talk
+  npc: *heinrich
+  nearest_town: prontera
+  needs_room: *room
+  on_foot: true
+  answers:
+  - {zh: 如果你不信任我，就考驗我吧，老兄。, en: "If you can't trust me, test me pal."}
+  - {zh: 我是認真的！, en: "I'm serious!"}
+  - {zh: 果斷與勇氣, en: "Decision and Bravery"}
+  - {zh: 我要怎麼做才能聽那個故事？, en: "What can I do to hear that story?"}
+  - {zh: 我會試試看。, en: "I will try."}
+  next: {quest: 12091}
+  source: royal_guard.txt:139-203
+- when: {quest: 12091, has: {7097: 100}}
+  do: talk
+  npc: *heinrich
+  nearest_town: prontera
+  needs_room: *room
+  on_foot: true
+  answers: []
+  next: {quest: 12092}
+  source: royal_guard.txt:204-217
+- when: {quest: 12091}
+  do: gather
+  items:
+  # 惡靈波利在 ve_fild03 有 141 隻，沒有王，免費傳送師直達。
+  - {item: 7097, count: 100, from: [{monster: 1836, map: ve_fild03, amount: 141, chance_pct: 15}, {monster: 1383, map: mag_dun01, amount: 30, chance_pct: 11}], shop: ~}
+  source: royal_guard.txt:204-217；mob_db.yml 1836、1383
+- when: {quest: 12092}
+  do: talk
+  npc: *heinrich
+  nearest_town: prontera
+  needs_room: *room
+  on_foot: true
+  answers:
+  - {zh: 好，請繼續說。, en: "Ok tell me more."}
+  - {zh: 還有留下文獻嗎？, en: "Are there still documents?"}
+  - {zh: 所以你尋找他們蹤跡的原因是……, en: "So the reason of finding their traces..."}
+  - {zh: 你進展到哪裡了？, en: "How much progress have you made?"}
+  - {zh: 剩下的蹤跡是？, en: "The rest of the traces?"}
+  - {zh: 真有意思。我可以去那裡嗎？, en: "Interesting. Can I go there?"}
+  - {zh: 我沒開玩笑，我是認真的。, en: "I'm not kidding. I'm serious."}
+  next: {quest: 12093}
+  source: royal_guard.txt:218-291
+- when: {quest: 12093, has: {6274: 1}}
+  do: talk
+  npc: *heinrich
+  nearest_town: prontera
+  needs_room: *room
+  on_foot: true
+  answers:
+  - {zh: 確定不是國王用過的嗎？, en: "Sure it's wasn't used by the King?"}
+  - {zh: 我可以留著它嗎？, en: "Can I keep it?"}
+  gives: [{item: 6275, count: 1}]
+  next: {quest: 12094}
+  source: royal_guard.txt:292-335
+- when: {quest: 12093}
+  unseen: 每挖一次要 5 秒，70 次有 5 次挖到碎布，5 次那一處會消失 60 秒，其餘是石頭。平均 14 次。照圈子一處一處挖，回到同一處時早就又出現了。
+  do: talk
+  npc: {name: 細微的痕跡, map: gl_church, x: 173, y: 88, touch: false}
+  also:
+  - {name: 細微的痕跡, map: gl_church, x: 185, y: 72, touch: false}
+  - {name: 細微的痕跡, map: gl_church, x: 211, y: 94, touch: false}
+  - {name: 細微的痕跡, map: gl_church, x: 185, y: 125, touch: false}
+  - {name: 細微的痕跡, map: gl_church, x: 143, y: 125, touch: false}
+  - {name: 細微的痕跡, map: gl_church, x: 105, y: 115, touch: false}
+  - {name: 細微的痕跡, map: gl_church, x: 126, y: 62, touch: false}
+  - {name: 細微的痕跡, map: gl_church, x: 139, y: 90, touch: false}
+  - {name: 細微的痕跡, map: gl_church, x: 158, y: 103, touch: false}
+  nearest_town: gl_church
+  in_turn: true
+  well_pct: 70
+  fight_back: true
+  retry: 150
+  needs_room: *room
+  answers: []
+  gives: [{item: 6274, count: 1}]
+  next: {quest: 12093}
+  source: royal_guard.txt:448-508
+- when: {quest: 12094, lacks: {6275: 1}}
+  do: talk
+  npc: *heinrich
+  nearest_town: prontera
+  needs_room: *room
+  on_foot: true
+  answers: []
+  gives: [{item: 6275, count: 1}]
+  next: {quest: 12094}
+  source: royal_guard.txt:336-341
+- when: {quest: 12094}
+  do: talk
+  npc: {name: 施密茲王的記憶, map: glast_01, x: 240, y: 366, touch: false}
+  nearest_town: glast_01
+  needs_room: *room
+  on_foot: true
+  answers:
+  - {zh: 我帶來了一件遺物……, en: "I brought a relic..."}
+  - {zh: 你認識哈因理希嗎？, en: "Do you know Heinrich?"}
+  - {zh: 他怎麼能活好幾百……, en: "How has he lived for hundreds..."}
+  - {zh: 這面盾牌有什麼意義？, en: "What's the meaning of this shield?"}
+  - {zh: 那現在呢？我可以走了嗎？, en: "So what now? Can I leave?"}
+  - {zh: 當然，沒問題, en: "Sure, of course"}
+  - {zh: 太好了。, en: "Great."}
+  gives: [{item: 5757, count: 1}, {item: 2795, count: 1}]
+  next: {job: Royal_Guard}
+  source: royal_guard.txt:347-446
+reward:
+- {item: 5757, count: 1}
+- {item: 2795, count: 1}
+hard: 挖痕跡要靠運氣，gl_church 的怪會打斷 5 秒的進度條。

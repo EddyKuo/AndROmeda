@@ -318,7 +318,7 @@
 
 ### 四轉：盧恩龍爵
 
-伺服器沒有這個轉職的 NPC。等級到了之後由 GM 執行 `@job 4252`。
+去普隆德拉南門內的 `prontera` 160,38 找四轉轉職官，跟他說話就能轉職，條件見 [102 §12](../102-ro-server-quickstart.md#12-四轉轉職官)。連到 rAthena 時沒有這位 NPC，由 GM 執行 `@job 4252`。
 
 ![轉職成盧恩龍爵](../../images/jobs/dragon-knight/140.webp)
 
@@ -465,7 +465,7 @@
 
 ### 四轉：帝國聖衛軍
 
-伺服器沒有這個轉職的 NPC。等級到了之後由 GM 執行 `@job 4258`。
+去普隆德拉南門內的 `prontera` 160,38 找四轉轉職官，跟他說話就能轉職，條件見 [102 §12](../102-ro-server-quickstart.md#12-四轉轉職官)。連到 rAthena 時沒有這位 NPC，由 GM 執行 `@job 4258`。
 
 ![轉職成帝國聖衛軍](../../images/jobs/imperial-guard/074.webp)
 

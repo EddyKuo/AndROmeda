@@ -1,0 +1,26 @@
+# yaml-language-server: $schema=../../schemas/plan.schema.json
+# ============================================================================
+# 單張地圖：一直待在同一張地圖練功，打到東西太重或藥水不夠就回城，賣完補好再來
+#
+# 所有職業都能用，打法、藥水、箭和補給的城會照職業和地圖自動選好。升級了也不會自己換地圖。
+# 要改的只有標著「←」的那幾行。花錢的上限在「設定.yaml」最上面的 spending。
+#
+# 想慢慢往高等級的地圖換，就把 route 寫成清單，由低到高，等級到了會自己換下一張。可以照抄的例子：
+#   近戰  route: [pay_fild02, mjo_dun02, mjolnir_03, yuno_fild07, yuno_fild02]
+#   弓箭  route: [pay_fild02, pay_dun00, mjolnir_08, yuno_fild07, ve_fild03, ra_san04, prt_prison]
+#   魔法  route: [pay_dun00, pay_fild07, mjolnir_08, yuno_fild06, mag_dun01, prt_prison]
+# 想自己決定幾級換，就寫 { map: mjolnir_08, levels: [45, 70] }。會待到下一張開始的等級。
+# ============================================================================
+
+mode: active                    # active＝正式操作，observe＝只看建議
+
+character:
+  name: ""                      # ← 你的角色名稱
+  create_if_missing: false      # true＝帳號裡沒有這個角色就幫你建立
+
+route: pay_fild02               # ← 練功地圖的代號或名字。寫好的地圖和適合的等級看「練功路線.txt」最下面
+                                # 不在上面的地圖也可以寫，遊戲裡打 /where 看得到代號
+
+goal:                           # 任何一項達到就停，0＝不限制
+  max_minutes: 0
+  base_level: 0                 # 例：28，練到 28 級就停，再自己換地圖

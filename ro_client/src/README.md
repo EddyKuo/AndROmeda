@@ -15,6 +15,8 @@
 | [audio/](audio/README.md) | 音效、BGM、地圖環境音 |
 | [skills/](skills/README.md) | 技能動作表、技能流程、命中效果、取消詠唱、冷卻、狀態圖示、生命體 AI |
 | [sweep/](sweep/README.md) | `--skill-sweep`、`--effect-sweep` 自動測試 |
+| [plugins/](plugins/README.md) | 外掛宿主：`plugin.json`、啟動外掛程式、權限、本機連線、花費上限、面板 |
+| [game_api/](game_api/README.md) | 外掛讀到的遊戲狀態，以及它能做的操作 |
 | [control/](control/README.md) | 測試用控制 socket、事件紀錄、JSON |
 | [login/](login/README.md) | 登入畫面、伺服器列表、選角、創角、PIN 鍵盤 |
 | [locale/](locale/README.md) | twRO 中文對照、職業名 |
@@ -109,6 +111,15 @@
 | 高 DPI 介面縮放、遊戲游標 | `ui/` | `ui_scale.*`、`game_cursor.*` |
 | 音效、背景音樂、環境音 | `audio/` | `audio.*`、`bgm.*`、`ambient_sound.*` |
 | 中文化：NPC、怪物、對話、職業名 | `locale/` | `twro_text.*`、`job_titles.*` |
+
+### 外掛
+
+| 功能 | 資料夾 | 主要檔案 |
+| --- | --- | --- |
+| 找外掛、啟動與結束外掛程式 | `plugins/`、`app/` | `make_plugin_host.*`、`plugin_manifest.*`、`plugin_process.*`、`plugin_session.*` |
+| 外掛視窗（`/plugin`；有 `--plugin-policy` 時只有外掛的面板）、面板、登入畫面的同意框 | `windows/`、`login/` | `plugin_ui_window.*`、`plugin_consent_box.*` |
+| 緊急停止（Ctrl+Shift+F12） | `plugins/` | `plugin_keys.*` |
+| 外掛的操作：檢查、送出、等結果 | `game_api/`、`app/` | `action_runner.*`、`action_plans.cpp`、`client_hands.*` |
 
 ### 測試與自動化
 

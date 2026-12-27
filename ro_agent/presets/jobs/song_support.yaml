@@ -1,0 +1,102 @@
+# yaml-language-server: $schema=../../schemas/job.schema.json
+# ============================================================================
+# 吟遊詩人／舞孃 → 搞笑藝人／冷豔舞姬 → 宮廷樂師／浪姬舞者 → 天籟頌者／樂之舞靈：組隊演奏
+#
+# 跟在隊伍後面唱歌跳舞，SP 有剩才攻擊。要拿樂器（男）或鞭子（女），拿弓唱不出來。
+# 還是弓箭手時請用 bow_ranged.yaml，單人練功請用 troubadour_trouvere.yaml。
+# 還沒學會的技能會自動略過。不想用的招，在那幾行前面加 #。
+# ============================================================================
+
+combat:
+  preferred_distance: 6
+  max_distance: 9
+  kite_when_closer_than: 3
+  auto_ammo:
+    - 銀箭矢
+    - 火箭矢
+    - 鐵箭矢
+    - 箭矢
+  ammo_optional: true           # 沒有箭也繼續唱歌
+  basic_attack_fallback: false  # 拿樂器普攻要貼著怪，所以不用
+
+# 每一組的歌會互相蓋掉，同一組只留一首。要換歌就把 # 換到另一首
+buffs:
+  - skill: 心神凝聚
+    use_learned_max: true
+    sp_above: 50%
+    when_status_missing: [心神凝聚]
+
+  # 吟遊詩人的歌，唱一次 180 秒，15 格內的隊友都有
+  - skill: 布萊奇之詩           # 縮短詠唱和技能延遲，法師、弓手、補師都用得到
+    use_learned_max: true
+    when_status_missing: [布萊奇之詩]
+  # - skill: 刺客的黃昏         # 攻擊速度，隊友都靠普攻時用
+  #   use_learned_max: true
+  #   when_status_missing: [刺客的黃昏]
+  # - skill: 伊登的蘋果         # HP 上限和回復，坦克撐不住時用
+  #   use_learned_max: true
+  #   when_status_missing: [伊登的蘋果]
+
+  # 舞孃的舞，跳一次 180 秒，15 格內的隊友都有
+  - skill: 為您服務             # SP 上限變高、技能更省 SP
+    use_learned_max: true
+    when_status_missing: [為您服務]
+  # - skill: 女神之吻           # 爆擊，隊友打爆擊時用
+  #   use_learned_max: true
+  #   when_status_missing: [女神之吻]
+  # - skill: 哼唱之音           # 命中，隊友常打不中時用
+  #   use_learned_max: true
+  #   when_status_missing: [哼唱之音]
+
+  # 宮廷樂師的歌，180 秒
+  - skill: 朝風車突擊           # 物理攻擊力
+    use_learned_max: true
+    sp_above: 25%
+    when_status_missing: [朝風車突擊]
+  # - skill: 回音之歌           # 物理防禦
+  #   use_learned_max: true
+  #   sp_above: 25%
+  #   when_status_missing: [回音之歌]
+
+  # 浪姬舞者的舞，180 秒
+  - skill: 月光小夜曲           # 魔法攻擊力
+    use_learned_max: true
+    sp_above: 25%
+    when_status_missing: [月光小夜曲]
+  # - skill: 搖擺舞             # 走路和攻擊速度
+  #   use_learned_max: true
+  #   sp_above: 25%
+  #   when_status_missing: [搖擺舞]
+
+  # 四轉的普隆德拉進行曲、音樂劇插曲這些要用掉喉糖，普隆德拉沒有賣，所以沒有放進來
+
+# 剛趕來或剛復活的隊友身上沒有歌，SP 夠就再唱一次
+party_skills:
+  - skill: 布萊奇之詩
+    use_learned_max: true
+    sp_above: 60%
+    target_status_missing: [布萊奇之詩]
+
+  - skill: 為您服務
+    use_learned_max: true
+    sp_above: 60%
+    target_status_missing: [為您服務]
+
+# 攻擊放最後，SP 要留給唱歌。技能要用箭
+attack_skills:
+  - skill: 節奏戰波             # 四轉
+    use_learned_max: true
+    sp_above: 60%
+    min_safe_hits: 2
+
+  - skill: 奧義箭亂舞           # 進階二轉
+    use_learned_max: true
+    sp_above: 60%
+
+  - skill: 樂器攻擊             # 吟遊詩人
+    use_learned_max: true
+    sp_above: 50%
+
+  - skill: 纏箭投擲             # 舞孃
+    use_learned_max: true
+    sp_above: 50%

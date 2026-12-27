@@ -1,7 +1,10 @@
 // Draw phases 7, 8, 10-12: weather and screen effects, names over heads, HUD, FPS, cursor.
 // Moved out of main.cpp run() (refactor stages A and D).
 #include "app/client_app.hpp"
+#include "world/scene_ticks.hpp"
+#include "render/plugin_overlay_draw.hpp"
 #include "skills/status_icons.hpp"
+#include "ui/room_sign.hpp"
 #include "ui/ui_scale.hpp"
 #include "world/emotion_anchor.hpp"
 
@@ -14,11 +17,56 @@
 
 namespace client {
 
+// An emotion's picture at an age (emotion.spr/.act, read on first use).
+const ro::RasterImage* ClientApp::emotion_image(int emotion_action, double age_ms) {
+    if (!emotion_art_loaded) {
+        emotion_art_loaded = true;
+        const auto spr = files.read("data/sprite/이팩트/emotion.spr");
+        const auto act = files.read("data/sprite/이팩트/emotion.act");
+        if (spr && act) {
+            try {
+                emotion_sprite = ro::read_spr(*spr);
+                emotion_animation = ro::read_act(*act);
+            } catch (const std::exception& error) {
+                std::cerr << "emotion sprite: " << error.what() << '\n';
+                emotion_sprite.reset();
+            }
+        }
+    }
+    if (!emotion_sprite || !emotion_animation) return nullptr;
+    if (emotion_action < 0 || std::size_t(emotion_action) >= emotion_animation->actions.size()) return nullptr;
+    const auto& action = emotion_animation->actions[std::size_t(emotion_action)];
+    if (action.frames.empty()) return nullptr;
+    // review client#7: a NaN or 0 interval falls back to 100 ms as
+    // EntityAttachments.js renderAttachment does
+    // (Math.max(1, attachment.delay || action.delay || 100)).
+    const double interval = double(action.interval);
+    const double frame_ms =
+        std::isnan(interval) || interval == 0 ? 100.0 : std::max(1.0, interval * 24.0);
+    const auto frame = std::size_t(std::max(0.0, age_ms) / frame_ms) % action.frames.size();
+    const auto key = std::pair{emotion_action, frame};
+    auto image = emotion_frames.find(key);
+    if (image == emotion_frames.end()) {
+        std::vector<ro::DrawCommand> commands;
+        // review client#7: each layer at its ACT position (EntityRender.js
+        // renderLayer: offset = layer.pos + pos), not all at (0, 0).
+        for (const auto& layer : action.frames[frame].layers) {
+            commands.push_back({0, layer, layer.position.x, layer.position.y});
+        }
+        image = emotion_frames
+                    .emplace(key, ro::rasterize(commands, [&](std::uint32_t) -> const ro::Sprite* {
+                        return &*emotion_sprite;
+                    }))
+                    .first;
+    }
+    return &image->second;
+}
+
 void ClientApp::render_weather() {
     {
         // Weather and the hero's screen effects (ScreenEffectManager.js),
         // over the scene and under the names and windows.
-        const double now = double(SDL_GetTicks());
+        const double now = scene_clock::now_ms();
         const float zoom = camera.distance / 2.5f; // Camera.zoomFinal: distance = zoom / 2 cells (推論)
         weather.enter_map(world.name, now);
         screen_effects.enter_map(world.name);
@@ -74,15 +122,21 @@ void ClientApp::render_labels() {
     // Names and HP bars above the heads, in screen space after every
     // sprite so nothing covers them.
     heads = {}; // unit ID -> head position on screen
+    hidden_sign_heads = {};
     emotion_spots = {};
     if (text) {
+        client::plugins::draw_mark_labels(*world.renderer, *text, world.map->altitude, camera.projection, camera.view,
+                                          game_windows.plugin_ui.marks(), cell_size, width, height); // plugins
         for (std::size_t i = 0; i < billboards.size(); ++i) {
             const auto& board = billboards[i];
-            // Hidden players and monsters show no name or HP either.
+            // Hidden players and monsters show no name or HP either; a hidden NPC still shows its waiting room.
+            bool hidden = false;
             if (online && board.id && !board.self && !board.item) {
                 if (const auto it = online->actors().find(board.id);
                     it != online->actors().end() && (it->second.info.option & hidden_options)) {
-                    continue;
+                    const auto sign = online->room_signs.find(board.id);
+                    if (sign == online->room_signs.end() || !room_sign::shown_while_hidden(sign->second)) continue;
+                    hidden = true;
                 }
             }
             const auto& who = *board.who;
@@ -94,6 +148,10 @@ void ClientApp::render_labels() {
             const float sx = (clip[0] / clip[3] + 1) * 0.5f * float(width);
             float sy = (1 - clip[1] / clip[3]) * 0.5f * float(height) - 4;
             if (sx < -100 || sx > float(width) + 100 || sy < -50 || sy > float(height) + 50) continue;
+            if (hidden) {
+                hidden_sign_heads[board.id] = {sx, sy};
+                continue;
+            }
             if (board.id) {
                 heads[board.id] = {sx, sy};
                 if (const auto spot = emotion_anchor::screen_over_feet(camera.view, camera.projection,
@@ -228,20 +286,6 @@ void ClientApp::render_labels() {
         // Emotions: data/sprite/이팩트/emotion.spr/.act, the action for the
         // type, looping for three seconds over the head (emotion_spots).
         if (online && (!online->emotes.empty() || !online->fx.quest_marks().empty())) {
-            if (!emotion_art_loaded) {
-                emotion_art_loaded = true;
-                const auto spr = files.read("data/sprite/이팩트/emotion.spr");
-                const auto act = files.read("data/sprite/이팩트/emotion.act");
-                if (spr && act) {
-                    try {
-                        emotion_sprite = ro::read_spr(*spr);
-                        emotion_animation = ro::read_act(*act);
-                    } catch (const std::exception& error) {
-                        std::cerr << "emotion sprite: " << error.what() << '\n';
-                        emotion_sprite.reset();
-                    }
-                }
-            }
             // entity-fx: quest icons (ZC_QUEST_NOTIFY_EFFECT) loop over their NPC
             // (Entity.js onEntityQuestNotifyEffect: attachment, repeat).
             struct Shown {
@@ -259,37 +303,14 @@ void ClientApp::render_labels() {
             }
             for (const auto& [id, emotion_action, age_ms] : shows) {
                 const auto spot = emotion_spots.find(id);
-                if (spot == emotion_spots.end() || !emotion_sprite || !emotion_animation) continue;
-                if (emotion_action < 0 || std::size_t(emotion_action) >= emotion_animation->actions.size()) continue;
-                const auto& action = emotion_animation->actions[std::size_t(emotion_action)];
-                if (action.frames.empty()) continue;
-                // review client#7: a NaN or 0 interval falls back to 100 ms as
-                // EntityAttachments.js renderAttachment does
-                // (Math.max(1, attachment.delay || action.delay || 100)).
-                const double interval = double(action.interval);
-                const double frame_ms =
-                    std::isnan(interval) || interval == 0 ? 100.0 : std::max(1.0, interval * 24.0);
-                const auto frame = std::size_t(std::max(0.0, age_ms) / frame_ms) % action.frames.size();
-                const auto key = std::pair{emotion_action, frame};
-                auto image = emotion_frames.find(key);
-                if (image == emotion_frames.end()) {
-                    std::vector<ro::DrawCommand> commands;
-                    // review client#7: each layer at its ACT position (EntityRender.js
-                    // renderLayer: offset = layer.pos + pos), not all at (0, 0).
-                    for (const auto& layer : action.frames[frame].layers) {
-                        commands.push_back({0, layer, layer.position.x, layer.position.y});
-                    }
-                    image = emotion_frames
-                                .emplace(key, ro::rasterize(commands, [&](std::uint32_t) -> const ro::Sprite* {
-                                    return &*emotion_sprite;
-                                }))
-                                .first;
-                }
+                if (spot == emotion_spots.end()) continue;
+                const auto* image = emotion_image(emotion_action, age_ms);
+                if (!image) continue;
                 // The ACT's (0, 0) at the anchor 100 sprite px over the feet
                 // (emotion_anchor.hpp, EntityAttachments.js head: true);
                 // before it was the top of the body sprite less 78 screen
                 // px, which put the bubble far too high.
-                world.renderer->draw_overlay(image->second, spot->second[0], spot->second[1], width, height);
+                world.renderer->draw_overlay(*image, spot->second[0], spot->second[1], width, height);
             }
         }
         // The hero's status icons (skill-flow §1, status_icons.hpp): a column
@@ -374,8 +395,11 @@ void ClientApp::render_labels() {
         sign_hits.clear();
         if (online && text) {
             for (const auto& [owner, sign] : online->room_signs) {
-                const auto head = heads.find(owner);
-                if (head == heads.end()) continue;
+                auto head = heads.find(owner);
+                if (head == heads.end()) {
+                    head = hidden_sign_heads.find(owner);
+                    if (head == hidden_sign_heads.end()) continue;
+                }
                 const auto box = ui::tooltip(*text, {(sign.type == 0 ? "[\u5bc6] " : "") + sign.title + "  (" +
                                                      std::to_string(sign.users) + "/" + std::to_string(sign.limit) + ")"});
                 const float bx = std::round(head->second[0] - float(box.image.width) / 2);
@@ -439,10 +463,8 @@ void ClientApp::render_labels() {
                     dy = -float(40 + perc * 10);
                     size = 20;
                 }
-                auto color = popup.color;
-                color[3] = std::uint8_t(std::lround((1 - perc) * 15) * 17); // 16 steps: name_images caches by colour
-                world.renderer->draw_overlay(name_image(popup.text, color, size), head->second[0] + dx,
-                                             head->second[1] - 20 + dy, width, height);
+                world.renderer->draw_overlay(name_image(popup.text, popup.color, size), head->second[0] + dx,
+                                             head->second[1] - 20 + dy, width, height, float(1 - perc));
             }
         }
     }
@@ -558,9 +580,10 @@ const ro::RasterImage& ClientApp::name_image(const std::string& name, ro::Rgba c
                                 std::uint32_t(color[0]) << 24 | std::uint32_t(color[1]) << 16 |
                                     std::uint32_t(color[2]) << 8 | std::uint32_t(color[3]),
                                 size};
-    auto found = name_images.find(key);
-    if (found == name_images.end()) found = name_images.emplace(key, text->render(name, float(size), color)).first;
-    return found->second;
+    if (const auto* known = name_images.find(key)) return *known;
+    auto image = text->render(name, float(size), color);
+    const auto bytes = (image.image.pixels.size() + image.image.detail.pixels.size()) * sizeof(ro::Rgba);
+    return name_images.add(key, std::move(image), bytes);
 }
 
 const ro::RasterImage& ClientApp::element_icon(mob_elements::Element element) {

@@ -1,0 +1,110 @@
+# yaml-language-server: $schema=../../schemas/job.schema.json
+# ============================================================================
+# 神槍手 → 叛亂者 → 夜行使（霰彈）
+#
+# 要拿霰彈槍。火力全開從一轉用到三轉，每次用掉 5 發子彈，子彈要帶夠。
+# 根源破壞要用獨頭彈，一發 1,000 Zeny、很重，身上有才放。
+# 四轉的專注瞄準開著就不能走路，練功會卡在原地，所以這裡不用。打王站定不動時再自己開。
+# 還沒學會的技能會自動略過。不想用的招，在那幾行前面加 #。
+# ============================================================================
+
+combat:
+  preferred_distance: 7
+  max_distance: 9
+  kite_when_closer_than: 0      # 三轉的招要怪靠近才打得到，不後退
+  auto_ammo:                    # 有些子彈同名，用編號指定。這三種普隆德拉都有賣
+    - "子彈 #13200"             # 1 Zeny，最划算
+    - "紅色子彈 #13222"         # 攻擊力只多 5，要 5 Zeny
+    - "銀色子彈 #13221"         # 聖屬性。打暗屬性和不死系時移到最上面
+  basic_attack_fallback: true
+
+buffs:
+  - skill: 富翁的財貨           # 三轉，一次補滿 10 枚硬幣
+    use_learned_max: true
+    sp_above: 20%
+    spirits_below: 2
+    cooldown_sec: 5
+
+  - skill: 裝滿硬幣             # 可能失敗，失敗會少一枚
+    use_learned_max: true
+    sp_above: 40%
+    only_when_safe: true
+    spirits_below: 10
+    cooldown_sec: 10
+
+  - skill: 加速子彈             # 三轉，會用掉全部硬幣
+    use_learned_max: true
+    sp_above: 20%
+    spirits_at_least: 1
+    when_status_missing: [加速子彈]
+  - skill: 無限連鎖           # 擴充職業三轉，普攻有機率連射兩發
+    use_learned_max: true
+    sp_above: 30%
+    spirits_at_least: 1
+    when_status_missing: [無限連鎖]
+  - skill: 專注瞄準           # 四轉，要站著不動。放一次開、再放一次關，所以看狀態
+    use_learned_max: true
+    sp_above: 30%
+    when_status_missing: [專注瞄準]
+
+  - skill: 命中率遞增           # 要用掉 4 枚硬幣
+    use_learned_max: true
+    sp_above: 30%
+    spirits_at_least: 4
+    when_status_missing: [命中率遞增]
+
+  - skill: 王牌出手             # 四轉，要用掉 125 點 AP
+    use_learned_max: true
+    sp_above: 20%
+    ap_above: 124
+    when_status_missing: [王牌出手]
+
+attack_skills:
+  # 四轉
+  - skill: 曠野之火             # 目標周圍 3 格
+    use_learned_max: true
+    sp_above: 15%
+
+  - skill: 午夜殞落             # 上一招冷卻時用
+    use_learned_max: true
+    sp_above: 15%
+
+  # 三轉
+  - skill: 夜裡的警惕         # 四轉，以自己為中心，一次 10 發
+    use_learned_max: true
+    sp_above: 25%
+    min_safe_hits: 2
+  - skill: 洞中急火           # 四轉，丟 3 顆手榴彈
+    use_learned_max: true
+    sp_above: 25%
+    min_safe_hits: 3
+  - skill: 初階手榴彈         # 四轉，丟 1 顆手榴彈，範圍
+    use_learned_max: true
+    sp_above: 20%
+    min_safe_hits: 2
+  - skill: 粉碎風暴             # 目標周圍 3 格
+    use_learned_max: true
+    sp_above: 25%
+    min_safe_hits: 2
+
+  - skill: 根源破壞           # 三轉的單體大招，要獨頭彈（一發 1,000 Zeny），怪血厚才用
+    use_learned_max: true
+    sp_above: 30%
+    target_hp_above: 50%
+  - skill: 強制驅逐             # 單隻
+    use_learned_max: true
+    sp_above: 20%
+
+  # 二轉以下
+  - skill: 火力全開             # 前方一片，成群最划算
+    use_learned_max: true
+    sp_above: 10%
+
+  - skill: 全面破壞             # 單隻，放完要等 3 秒
+    use_learned_max: true
+    sp_above: 30%
+    target_hp_above: 60%
+  - skill: 彈片四射           # 會把怪打退，近身才放
+    use_learned_max: true
+    sp_above: 30%
+    dist_range: [0, 2]

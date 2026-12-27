@@ -20,34 +20,38 @@ public sealed class NpcTests(ServerFixture f)
     /// by cell): map_addnpc at start, then OnInit's unloadnpc of the three mailboxes and the two Rebellion shops through
     /// npc_remove_map's swap (npc.cpp:3419-3437). ro_server also has its greeter (content, after OnInit: at the end).
     /// </summary>
+    // With ro_server's own fourth-job NPC (160,38; data/import/npc/fourth_job_tw.*) in it. An unload fills the hole with the
+    // list's last NPC, as in rAthena, so one more NPC moves some others. With its two files taken away the list was the one
+    // captured from rAthena, 166 NPCs in the same order (checked 2026-12-26; the captured list is in this file's history).
     private const string PronteraRathenaOrder =
         "107,215 120,267 133,183 134,221 156,22 177,221 179,184 192,267 204,192 208,154 22,203 237,317 "
-        + "289,203 42,67 45,346 73,100 74,90 84,89 263,279 50,293 156,358 50,228 272,108 174,328 90,115 69,351 "
-        + "82,108 121,77 121,72 150,331 271,68 155,40 155,42 155,44 155,46 155,48 45,67 164,304 248,212 104,49 "
-        + "64,125 58,182 113,42 105,87 248,153 48,58 218,218 220,218 218,120 216,120 148,49 246,62 73,134 "
-        + "232,318 41,337 30,337 299,379 126,335 167,281 144,301 66,111 93,330 247,129 165,232 260,354 262,353 "
-        + "124,297 113,294 197,188 269,326 223,82 150,186 157,187 163,53 275,86 140,181 228,279 150,326 "
-        + "148,326 140,304 163,204 143,181 202,122 109,161 147,305 155,190 146,194 143,203 167,203 165,194 "
-        + "146,181 183,333 149,181 72,352 78,354 73,357 78,357 66,358 152,181 155,181 158,181 140,184 143,184 "
-        + "146,184 149,184 152,184 155,184 158,184 123,83 223,99 229,104 47,339 101,288 54,240 106,116 160,133 "
-        + "149,202 114,77 52,344 154,187 282,208 29,200 160,29 159,326 143,87 145,87 168,228 137,125 80,106 "
-        + "165,89 216,70 88,113 78,150 150,191 164,125 210,209 218,211 130,213 125,208 163,178 178,244 55,350 "
-        + "123,102 156,212 138,183 124,76 170,125 168,125 147,125 152,326 151,29 161,331 271,70 29,207 269,69 "
-        + "269,73 68,68 137,223 141,97 140,331 146,218 155,49 282,200 146,89 165,60 73,140";
+        + "289,203 42,67 45,346 73,100 74,90 84,89 263,279 50,293 156,358 50,228 272,108 174,328 "
+        + "90,115 69,351 82,108 121,77 121,72 150,331 271,68 155,40 155,42 155,44 155,46 155,48 "
+        + "45,67 164,304 248,212 73,134 104,49 64,125 58,182 113,42 105,87 248,153 48,58 218,218 "
+        + "220,218 218,120 216,120 148,49 246,62 232,318 55,350 41,337 30,337 299,379 126,335 167,281 "
+        + "144,301 66,111 93,330 247,129 165,232 260,354 262,353 124,297 113,294 197,188 269,326 223,82 "
+        + "160,38 157,187 163,53 275,86 150,186 228,279 150,326 148,326 140,304 163,204 140,181 202,122 "
+        + "109,161 147,305 155,190 146,194 143,203 167,203 165,194 143,181 183,333 146,181 72,352 78,354 "
+        + "73,357 78,357 66,358 149,181 152,181 155,181 158,181 140,184 143,184 146,184 149,184 152,184 "
+        + "155,184 158,184 123,83 223,99 229,104 47,339 101,288 54,240 106,116 160,133 114,77 52,344 "
+        + "154,187 282,208 29,200 160,29 159,326 143,87 145,87 168,228 137,125 80,106 165,89 149,202 "
+        + "88,113 216,70 150,191 78,150 210,209 218,211 130,213 125,208 163,178 178,244 123,102 73,140 "
+        + "156,212 138,183 124,76 170,125 168,125 164,125 147,125 152,326 161,331 271,70 151,29 269,69 "
+        + "269,73 68,68 137,223 141,97 140,331 146,218 155,49 29,207 282,200 146,89 165,60";
 
     [Fact]
     public void PronteraNpcsAreInRathenasOrderAfterTheOnInitUnloads()
     {
         var expected = PronteraRathenaOrder.Split(' ').Select(c => c.Split(',')).Select(c => (int.Parse(c[0]), int.Parse(c[1]))).ToList();
         var set = expected.ToHashSet();
-        Assert.Equal(166, set.Count);
+        Assert.Equal(167, set.Count);
         // the registry's list when the server started listening (what @mapinfo 2 shows before the map is loaded and what
         // the load places, MapInstance.PlaceNpcs); other tests load and unload NPCs on prontera afterwards. The C#
         // greeter comes after OnInit, at the end.
         var start = f.PronteraNpcsAtStart;
-        Assert.Equal(expected, start.Take(166).ToList());
-        Assert.Equal((153, 188), start[166]);
-        Assert.Equal(167, start.Count);
+        Assert.Equal(expected, start.Take(167).ToList());
+        Assert.Equal((153, 188), start[167]);
+        Assert.Equal(168, start.Count);
     }
 
     [Theory]

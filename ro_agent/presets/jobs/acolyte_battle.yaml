@@ -1,0 +1,124 @@
+# yaml-language-server: $schema=../../schemas/job.schema.json
+# ============================================================================
+# 服事 → 祭司 → 神官 → 大主教 → 樞機主教：戰牧
+#
+# 拿鈍器普攻，Buff 開滿，受傷用治癒術補回來。
+# 三轉的二道聖光讓普攻多打兩道光，四轉改用聖光打擊掃一片。
+# 聖光打擊和破壞擊要拿鈍器或書才放得出來。
+# 還沒學會的技能會自動略過。不想用的招，在那幾行前面加 #。
+# ============================================================================
+
+combat:
+  preferred_distance: 1
+  max_distance: 5
+  kite_when_closer_than: 0
+  basic_attack_fallback: true
+
+buffs:
+  - skill: 治癒術          # 比預設的喝水門檻（65%）早，先補血再喝水
+    use_learned_max: true
+    hp_below: 75%
+
+  - skill: 高階治癒術        # 三轉，HP 低時用
+    use_learned_max: true
+    hp_below: 45%
+
+  - skill: 天使之賜福
+    use_learned_max: true
+    sp_above: 30%
+    when_status_missing: [天使之賜福]
+
+  - skill: 加速術
+    use_learned_max: true
+    sp_above: 30%
+    when_status_missing: [加速術]
+
+  - skill: 神威祈福         # 二轉，加攻擊力，冷卻 30 秒
+    use_learned_max: true
+    sp_above: 30%
+    when_status_missing: [神威祈福]
+
+  - skill: 聖母之頌歌        # 二轉，加快 SP 回復
+    use_learned_max: true
+    sp_above: 15%
+    when_status_missing: [聖母之頌歌]
+
+  - skill: 幸運之頌歌        # 二轉，只有 30 秒，有怪在打你才開
+    use_learned_max: true
+    sp_above: 50%
+    min_aggressives: 1
+    when_status_missing: [幸運之頌歌]
+
+
+  - skill: 聖母之祈福        # 進階二轉，減少受到的傷害
+    use_learned_max: true
+    sp_above: 35%
+    when_status_missing: [聖母之祈福]
+
+  - skill: 霸邪之陣         # 擋掉幾下攻擊，兩隻以上在打你才放
+    use_learned_max: true
+    sp_above: 40%
+    min_aggressives: 2
+    when_status_missing: [霸邪之陣]
+
+  - skill: 二道聖光         # 三轉，普攻會多打兩道光
+    use_learned_max: true
+    sp_above: 15%
+    when_status_missing: [二道聖光]
+
+  - skill: 贖罪           # 三轉，穿透防禦
+    use_learned_max: true
+    sp_above: 30%
+    when_status_missing: [贖罪]
+
+  - skill: 淨化           # 三轉，慢慢回血
+    use_learned_max: true
+    sp_above: 60%
+    only_when_safe: true
+    when_status_missing: [淨化]
+
+  - skill: 祝福讚歌         # 四轉，也會得到 AP
+    use_learned_max: true
+    sp_above: 40%
+    when_status_missing: [祝福讚歌]
+
+  - skill: 神聖防護         # 四轉
+    use_learned_max: true
+    sp_above: 40%
+    when_status_missing: [神聖防護]
+
+  - skill: 全心奉獻         # 四轉，也會得到 AP
+    use_learned_max: true
+    sp_above: 40%
+    when_status_missing: [全心奉獻]
+
+status_cure_skills:
+  - skill: 治療術          # 中了沉默時不能用技能，要靠綠色藥水
+    use_learned_max: true
+    when_status_active: [黑暗, 混亂]
+
+attack_skills:
+  # 四轉
+  - skill: 破壞擊          # 單體，用 12 點 AP
+    use_learned_max: true
+    sp_above: 20%
+    ap_above: 40
+
+
+  - skill: 聖光打擊         # 打目標周圍 3 格，也會得到 AP
+    use_learned_max: true
+    sp_above: 10%
+
+  # 三轉
+  - skill: 審判           # 智力低，只在遠處引怪時用
+    use_learned_max: true
+    sp_above: 60%
+    dist_range: [4, 9]
+    target_elements: [暗, 不死]
+
+  # 二轉
+  - skill: 轉生術          # 有機會直接解決不死的怪
+    use_learned_max: true
+    sp_above: 50%
+    target_elements: [不死]
+    dist_range: [0, 5]

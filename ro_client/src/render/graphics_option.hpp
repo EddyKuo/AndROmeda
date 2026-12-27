@@ -17,6 +17,9 @@ struct GraphicsOptions {
     int screen = 0;     // screen_sizes index; 0 keeps the window as it is
     bool cursor = true; // the game's own cursor (data/sprite/cursors.spr)
     int fps_limit = -1; // -1 match display (vsync), else 30/60/90/120
+    // This client's own, "/graphics backgroundfps N": the most pictures a second while another window has the
+    // keyboard; one that nobody sees gets 20 at most (app/frame_pace.hpp). 0: no difference.
+    int background_fps = 60;
     bool fps = false;   // UI/Components/FPS
     // Graphics.js pixelPerfectSprites is false (sprites filtered LINEAR); this
     // client always drew them NEAREST, so that stays the default here.
@@ -93,6 +96,7 @@ inline constexpr std::array<ScreenSize, 8> screen_sizes{{{-1, -1, "不變"},
                                                          {1680, 1050, "1680 x 1050"},
                                                          {0, 0, "全螢幕"}}};
 inline constexpr std::array<int, 5> fps_limits{-1, 30, 60, 90, 120};
+inline constexpr std::array<int, 4> background_limits{0, 20, 30, 60};
 
 // Preferences keys follow Graphics.js names under "Graphics.".
 void load(const Preferences& prefs, GraphicsOptions& g);

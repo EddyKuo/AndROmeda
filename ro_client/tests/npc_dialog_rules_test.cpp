@@ -36,6 +36,12 @@ int main() {
     for (const auto kind : {Kind::say, Kind::next, Kind::menu, Kind::number, Kind::text})
         check(opens_window(kind), "a dialog step opens the window");
 
+    using npc_dialog_rules::left_over;
+    check(left_over(NpcWait::none, false, 1000), "an answered menu without text goes when nothing comes back");
+    check(!left_over(NpcWait::none, false, 300), "the answer may be on its way");
+    check(!left_over(NpcWait::none, true, 60000), "a page of text stays");
+    check(!left_over(NpcWait::menu, false, 60000), "a menu that waits for the player stays");
+
     if (failures) return 1;
     std::cout << "npc_dialog_rules: ok\n";
     return 0;

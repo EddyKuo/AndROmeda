@@ -1,0 +1,40 @@
+# yaml-language-server: $schema=../../schemas/job.schema.json
+# ============================================================================
+# 盜賊 → 刺客 → 十字刺客
+#
+# 拿拳刃用音速投擲，拿短劍靠二刀連擊普攻。二刀連擊是被動技能，不用寫在這裡。
+# 要練到四轉，請用 shadow_cross.yaml 或 abyss_chaser.yaml。
+# 還沒學會的技能會自動略過。不想用的招，在那幾行前面加 #。
+# ============================================================================
+
+combat:
+  preferred_distance: 1
+  max_distance: 2
+  kite_when_closer_than: 0
+  basic_attack_fallback: true
+
+buffs:
+  - skill: 塗毒                 # 二轉，武器變成毒屬性
+    use_learned_max: true
+    sp_above: 30%
+    when_status_missing: [塗毒]
+
+  # 每次用掉一個毒藥瓶，想用再拿掉前面的 #
+  # - skill: 致命塗毒
+  #   use_learned_max: true
+  #   sp_above: 40%
+  #   when_status_missing: [致命塗毒]
+
+status_cure_skills:
+  - skill: 解毒
+    when_status_active: [中毒]
+
+attack_skills:
+  - skill: 音速投擲             # 二轉，要拿拳刃
+    use_learned_max: true
+    sp_above: 30%
+
+  - skill: 施毒                 # 對不死和毒屬性沒有用，所以列出適合的屬性
+    use_learned_max: true
+    sp_above: 40%
+    target_elements: [無, 水, 地, 火, 風]

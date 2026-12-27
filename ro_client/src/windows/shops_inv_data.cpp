@@ -259,6 +259,7 @@ const ro::protocol::InventoryItem* ShopsInvData::find_item(std::uint32_t item_id
 
 void ShopsInvData::open_store(Store::Kind kind, std::vector<StoreItem> items) {
     store = {};
+    close_when_bought_ = false;
     store.kind = kind;
     store.items = std::move(items);
     ++store_version;
@@ -275,11 +276,15 @@ bool ShopsInvData::handle(std::span<const std::uint8_t> p) {
     case zc_npc_market_purchase_result: { // Store.js onMarketShopResult
         auto [result, bought] = decode_market_result(p);
         traces_.push_back("market result " + std::to_string(result) + ", " + std::to_string(bought.size()) + " lines");
+        market_answer_ = result == 1 ? 0 : result;
+        const bool closes = std::exchange(close_when_bought_, false);
         // PACKETVER >= 20190807: 0 is success (roBrowser also takes 1, the
         // older value); other results are not shown (roBrowser: default break).
         if (result == 0 || result == 1) {
             say("購買完成", false); // msgstringtable 54
-            if (store.kind == Store::Kind::market) {
+            if (store.kind == Store::Kind::market && closes) {
+                close_store();
+            } else if (store.kind == Store::Kind::market) {
                 store.result = std::move(bought);
                 ++store_version;
             }
@@ -509,6 +514,13 @@ void ShopsInvData::submit() {
     ++store_version;
 }
 
+void ShopsInvData::buy_and_close(const std::vector<std::pair<std::uint32_t, std::int32_t>>& items) {
+    if (!market() || items.empty()) return;
+    close_when_bought_ = true;
+    outbox_.push_back(encode_market_purchase(items));
+    traces_.push_back("store purchase: " + std::to_string(items.size()) + " lines");
+}
+
 void ShopsInvData::close_store() {
     // NpcStore.StoreClosePacket (PACKETVER >= 20131223).
     switch (store.kind) {
@@ -519,7 +531,13 @@ void ShopsInvData::close_store() {
     case Store::Kind::none: return;
     }
     traces_.push_back("store closed");
+    drop_store();
+}
+
+void ShopsInvData::drop_store() {
+    if (store.kind == Store::Kind::none) return;
     store = {};
+    close_when_bought_ = false;
     ++store_version;
 }
 

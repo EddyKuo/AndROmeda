@@ -1,0 +1,230 @@
+# 基因學者（三轉）。格式見 README.md。
+# 幾乎都在里希塔樂鎮的基因學者研究室（job3_gen01）裡：安撫德布梨絲 → 用三種植物做種子 → 幫黛米凱柏林撿零件
+# → 在培育區打 100 隻毒魔菇 → 卸下手推車轉職。1 樓和 2 樓用傳點相連。
+job: Genetic
+name: 基因學者
+from: [Alchemist, Creator]
+also: [Genetic_T]
+quest_ids: [2215, 2209, 2210, 2211, 2212, 2213, 2214, 2216, 2217, 2223]
+script: npc/re/jobs/3-2/genetic.txt
+ready: true
+player: 不用準備材料。要打 100 隻毒魔菇（HP 379），最後負重要空 200，還要卸下手推車（車上的東西不會不見，再租一台就看得到）。
+pre:
+  base_level: 99
+  job_level: 50
+  skill_points: 0      # 第一位 NPC 就查，最後再查一次
+  sex: any
+  other:
+  - 最後轉職時不能推手推車，也不能騎乘。中間沒有限制
+  bring: []
+  empty_handed: false
+  zeny: 0
+state_rules: |
+  2215 之後有好幾段編號相同，用 order 分：1 剛接、2 要找餅乾、3 拿到餅乾、5 要聽題目、6 要看植物指南、7 可以採植物。
+  德布梨絲每一段說的話都不同，所以不知道的時候（order 0）就去問她。
+  種子成功率是 17 + Job 等級（三種植物都對時）：Job 50 約 66%，Job 70 約 86%。失敗就交回去重來，不花錢。
+  2217 要撿 11 次散落的東西，同一個撿完會消失 7 秒，所以七個輪流撿；她說「零件應該都收集齊了」才算齊（order 74）。
+  打完 100 隻交給德布梨絲以後任務紀錄是空的（order 76）。重開過就先問鍊金術師公會人員，他會說人在里希塔樂鎮。
+steps:
+- name: 交出好的種子
+  when: {quest: 2215, has: {6273: 1}}
+  do: talk
+  npc: &devries {name: 德布梨絲, map: job3_gen01, x: 25, y: 58, touch: false}
+  nearest_town: lighthalzen
+  answers: []
+  next: {quest: 2216}
+  source: genetic.txt:410-491
+- name: 種子失敗了，交回去重來
+  when: {quest: 2215, has: {6272: 1}}
+  do: talk
+  npc: *devries
+  nearest_town: lighthalzen
+  answers: []
+  next: {quest: 2215, order: 7}
+  source: genetic.txt:410-491
+- name: 做種子
+  when: {quest: 2211}
+  do: talk
+  npc: {name: 實驗桌, map: job3_gen01, x: 7, y: 50, touch: false}
+  nearest_town: lighthalzen
+  retry: 5
+  how: 怎麼處理都不影響結果，只看三種植物對不對和運氣。中間的選單隨機重複，次數不定。
+  answers:
+  - {zh: 進行實驗。, en: Conduct an experiment.}
+  - {zh: 折斷。, en: Break.}
+  - {zh: 燒成灰。, en: Burn into Ashes.}
+  - {zh: 放進試驗燒瓶搖一搖。, en: Put it into a Testing Flask and Shake.}
+  - {zh: 注入試驗種子。, en: Inject it into a testing seed.}
+  - {zh: 試驗種子－A型, en: Testing Seed - Type A}
+  needs_room: {slots: 1, weight: 5}
+  gives: [{item: 6273}]
+  next: {quest: 2215, order: 60}
+  source: genetic.txt:703-762
+- name: 波吉藤蔓
+  when: {quest: 2210}
+  do: talk
+  npc: {name: 波吉藤蔓, map: job3_gen01, x: 42, y: 55, touch: false}
+  nearest_town: lighthalzen
+  answers: &use
+  - {zh: 拿來當作材料。, en: Use it as a material.}
+  next: {quest: 2211}
+  source: genetic.txt:652-690
+- name: 姆卡樹
+  when: {quest: 2209}
+  do: talk
+  npc: {name: 姆卡樹, map: job3_gen01, x: 36, y: 45, touch: false}
+  nearest_town: lighthalzen
+  answers: *use
+  next: {quest: 2210}
+  source: genetic.txt:652-686
+- name: 比吉比吉草
+  when: {quest: 2215, order: 7}
+  do: talk
+  npc: {name: 比吉比吉草, map: job3_gen01, x: 36, y: 55, touch: false}
+  stand: [36, 51]        # 它在書櫃裡，走不到旁邊
+  nearest_town: lighthalzen
+  answers: *use
+  next: {quest: 2209}
+  source: genetic.txt:652-682
+- name: 看植物指南
+  when: {quest: 2215, order: 6}
+  do: talk
+  npc: {name: 植物指南, map: job3_gen01, x: 12, y: 56, touch: false}
+  nearest_town: lighthalzen
+  answers:
+  - {zh: 植物, en: Plants}
+  next: {order: 7}
+  source: genetic.txt:614-635
+- name: 樓上的包裹
+  when: {quest: 2215, order: 2}
+  do: talk
+  npc: {name: 包裹, map: job3_gen01, x: 83, y: 72, touch: false}
+  nearest_town: lighthalzen
+  answers:
+  - {zh: 打開盒子。, en: Open the box.}
+  - {zh: 拿出一袋餅乾。, en: Take out a cookie bag.}
+  next: {order: 3}
+  source: genetic.txt:585-611
+- name: 德布梨絲
+  when: {quest: 2215}
+  do: talk
+  npc: *devries
+  nearest_town: lighthalzen
+  retry: 8
+  answers:
+  - {zh: 我也是盧恩-米德加茲出身的。, en: "I'm also from Rune-Midgarts."}
+  - {zh: 是。, en: "Yes."}
+  - {zh: 我想成為基因學者！, en: I want to become a Geneticist!}
+  - {zh: 是！, en: "Yes!"}
+  - {zh: 沒事。, en: Nothing.}
+  told:
+  - {zh: 看來得先讓德布梨絲冷靜下來才行, en: need to calm down Devries, order: 2}
+  - {zh: 怎麼做才能讓她冷靜下來呢？, en: "What'll make her calm?", order: 2}
+  - {zh: 那就開始吧！, en: "Let's do it!", order: 5}
+  - {zh: 好啦，快點開始吧！, en: "Well, you better get started!", order: 6}
+  - {zh: 快點開始，不然我要尖叫了喔！！！, en: "Better get started, or I'll start to scream!!!", order: 7}
+  next: {order: 2}
+  source: genetic.txt:95-409
+- name: 幫忙的請求
+  when: {quest: 2216}
+  do: talk
+  npc: &demi {name: 黛米凱柏林, map: job3_gen01, x: 91, y: 48, touch: false}
+  nearest_town: lighthalzen
+  answers: []
+  next: {quest: 2217, order: 63}
+  source: genetic.txt:792-819
+- name: 交出零件
+  when: {quest: 2217, order: 74}
+  do: talk
+  npc: *demi
+  nearest_town: lighthalzen
+  answers: []
+  next: {quest: 2223, map: job3_gen01, at: [23, 32]}
+  source: genetic.txt:824-930
+- name: 撿散落的東西
+  when: {quest: 2217}
+  do: talk
+  npc: {name: 散落的東西, map: job3_gen01, x: 84, y: 45, touch: false}
+  also:
+  - {name: 散落的東西, map: job3_gen01, x: 77, y: 41, touch: false}
+  - {name: 散落的東西, map: job3_gen01, x: 78, y: 57, touch: false}
+  - {name: 散落的東西, map: job3_gen01, x: 89, y: 59, touch: false}
+  - {name: 散落的東西, map: job3_gen01, x: 90, y: 51, touch: false}
+  - {name: 散落的東西, map: job3_gen01, x: 83, y: 27, touch: false}
+  - {name: 散落的東西, map: job3_gen01, x: 74, y: 45, touch: false}
+  in_turn: true
+  nearest_town: lighthalzen
+  retry: 40
+  answers: []
+  told:
+  - {zh: 零件應該都收集齊了, en: "I think I've gathered all of the parts", order: 74}
+  next: {order: 74}
+  source: genetic.txt:959-985
+- name: 離開培育區
+  when: {quest: 2223, hunted: true, region: {map: job3_gen01, x: [19, 28], y: [29, 36]}}
+  do: talk             # 中間那格（24,32）踏進去也會被送走，但被十幾隻圍著打時一步都走不動，所以改請門口的告示牌
+  npc: {name: 警告, map: job3_gen01, x: 18, y: 39, touch: false}
+  reach: 10            # 在培育區裡的哪一格都講得到
+  answers:
+  - {zh: 離開培育區。, en: "Get out of the pen."}
+  next: {map: job3_gen01, at: [21, 38]}
+  source: genetic.txt:986-1004
+- name: 打 100 隻毒魔菇
+  when: {quest: 2223, region: {map: job3_gen01, x: [19, 28], y: [29, 36]}}
+  do: trial
+  trial: 培育區裡有 18 隻毒魔菇，7 秒重生，打 100 隻。不會離開，也沒有時限；死掉就再找黛米凱柏林送進來，數量會留著。
+  trial_data:
+    kind: course
+    map: job3_gen01
+    rooms:
+    - box: [19, 29, 28, 36]
+      start: [23, 32]
+      spawns: [[1428, 26, 34], [1428, 23, 33], [1428, 21, 30]]
+      prefer:
+      - {skill: 153, hits: 2}   # 手推車攻擊，一次打旁邊的好幾隻
+      legs:
+      - {to: [23, 32], clear: [1428], hold_s: 1800}
+  next: {hunted: 2223}
+  source: genetic.txt:1040-1057
+- name: 交給德布梨絲
+  when: {quest: 2223, hunted: true}
+  do: talk
+  npc: *devries
+  nearest_town: lighthalzen
+  answers: []
+  next: {no_quest: true, order: 76}
+  source: genetic.txt:492-499
+- name: 進培育區
+  when: {quest: 2223}
+  do: talk
+  npc: *demi
+  nearest_town: lighthalzen
+  answers:
+  - {zh: 是。, en: "Yes."}
+  next: {map: job3_gen01, at: [23, 32]}
+  source: genetic.txt:931-946
+- name: 轉職
+  when: {no_quest: true, order: 76}
+  do: talk
+  unburdened: true      # 推著手推車時德布梨絲不給轉職
+  npc: *devries
+  nearest_town: lighthalzen
+  answers: []
+  needs_room: {slots: 2, weight: 200}
+  next: {job: Genetic}
+  source: genetic.txt:504-574
+- name: 鍊金術師公會人員
+  when: {no_quest: true}
+  do: talk
+  npc: {name: 鍊金術師公會人員, map: alde_alche, x: 35, y: 186, touch: false}
+  nearest_town: aldebaran
+  answers:
+  - {zh: 當然，我想見基因學者。, en: "Of course, I want to meet a Geneticist."}
+  told:
+  - {zh: 就在里希塔樂鎮西邊的鍊金術研究所做研究, en: The infamous Geneticist is studying at the Alchemy Lab in the western part of Lighthalzen., order: 76}
+  next: {quest: 2215, order: 1}
+  source: genetic.txt:21-92
+reward:
+- {item: 5752, count: 1}
+- {item: 2795, count: 1}
+hard: 最後要卸下手推車；培育區出不來也進不去，要靠傳點。

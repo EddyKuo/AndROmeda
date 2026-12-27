@@ -1,5 +1,7 @@
 #include "windows/item_pick_window.hpp"
 
+#include "windows/item_source.hpp"
+
 #include <algorithm>
 
 using namespace ui;
@@ -55,8 +57,11 @@ void ItemPickWindow::refresh(const WindowContext& ctx) {
         std::uint32_t item_id = r.item_id;
         std::uint8_t refine = r.refine;
         bool identified = true;
+        // The row's hover box and information (Panel::item).
+        item_tooltip::Source source{.item_id = r.item_id, .refine = r.refine, .grade = r.grade, .cards = r.cards};
         if (!item_id) {
             if (const auto* item = ctx.item_at(r.index)) {
+                source = item_tooltip::source_of(*item);
                 item_id = item->item_id, refine = item->refine, identified = item->identified;
             }
         }
@@ -70,6 +75,7 @@ void ItemPickWindow::refresh(const WindowContext& ctx) {
         if (!identified) name += "（未鑑定）";
         panel.label(ctx.text, pad + 32, y + 5, name, on ? white : dim);
         panel.area(pad - 2, y, window_w - 2 * pad + 4, row_h - 2, row, i);
+        panel.item(pad - 2, y, window_w - 2 * pad + 4, row_h - 2, source);
     }
     if (int(rows.size()) > shown) panel.label(ctx.text, pad, y, "…還有 " + std::to_string(rows.size() - shown) + " 個", dim);
     panel.button(ctx.text, window_w - pad - 150, h - 30, 70, 22, "確定", ok, 0, selected_.has_value());

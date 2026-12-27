@@ -118,6 +118,10 @@ private:
     std::string current_{under};
     bool current_clickable_ = false;
     std::vector<Draw> draws_;
+    // The images of the last frame, for their memory: asking Windows for
+    // megabytes and giving them back in every frame cost more than copying.
+    // What a frame does not use again is freed at its end.
+    std::vector<ro::RasterImage> spare_;
     std::set<std::string> shown_;
     std::map<std::string, Frame> frames_;
     std::map<std::string, std::vector<PanelShot>> panels_;

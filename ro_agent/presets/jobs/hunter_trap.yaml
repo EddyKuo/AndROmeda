@@ -1,0 +1,134 @@
+# yaml-language-server: $schema=../../schemas/job.schema.json
+# ============================================================================
+# 獵人 → 神射手 → 遊俠 → 風鷹狩獵者：陷阱
+#
+# 程式會把陷阱放在怪站的那一格。伺服器不准爆散、定時爆炸、霜凍、地雷陷阱和榴霰彈放在怪旁邊，
+# 放了一定失敗，所以這裡不用。能用的是三轉的燃燒、冰封陷阱和四轉陷阱，二轉先拿弓打。
+# 特殊合金陷阱普隆德拉有賣，一個約 100 zeny，比練功賺的還快花完，所以不會自動買。背包沒有時會改用弓打。
+# 還沒學會的技能會自動略過。不想用的招，在那幾行前面加 #。
+# ============================================================================
+
+combat:
+  preferred_distance: 3         # 陷阱只能放在 3 格內
+  max_distance: 9               # 弓射不到時先走近，走到射得到就停
+  kite_when_closer_than: 0      # 四轉的陷阱要貼到 1 格才放得到，所以不後退
+  auto_ammo:                    # 前面的用完換下一種。這兩種普隆德拉都有賣
+    - 銀箭矢
+    - 箭矢
+  basic_attack_fallback: true   # 沒有技能可用就普攻
+
+# 缺少狀態時自動補上
+buffs:
+  - skill: 心神凝聚
+    use_learned_max: true
+    sp_above: 25%
+    when_status_missing: [心神凝聚]
+
+  - skill: 風之步               # 進階二轉，移動和迴避變高，維持很久
+    use_learned_max: true
+    sp_above: 50%
+    only_when_safe: true
+    when_status_missing: [風之步]
+
+  - skill: 菁英狙擊             # 三轉。攻擊變高，防禦變很低
+    use_learned_max: true
+    sp_above: 50%
+    hp_above: 70%
+    only_when_safe: true
+    when_status_missing: [菁英狙擊]
+
+# 攻擊技能。由上往下選第一個符合條件的。同一個位置不能疊放，所以每條都隔幾秒
+attack_skills:
+  - skill: 火焰陷阱             # 四轉，一次用 2 個特殊合金陷阱
+    use_learned_max: true
+    sp_above: 30%
+    cooldown_sec: 5
+    target_elements: [無, 地, 風, 毒, 聖, 暗, 念, 不死]
+
+  - skill: 深盲陷阱             # 四轉，暗屬性
+    use_learned_max: true
+    sp_above: 30%
+    cooldown_sec: 5
+    target_elements: [無, 水, 地, 火, 風, 聖]
+
+  - skill: 磐石陷阱             # 四轉，地屬性
+    use_learned_max: true
+    sp_above: 40%
+    cooldown_sec: 5
+    target_elements: [無, 水, 火, 風]
+
+  - skill: 急速陷阱             # 四轉，風屬性
+    use_learned_max: true
+    sp_above: 40%
+    cooldown_sec: 5
+    target_elements: [無, 水, 火]
+
+  - skill: 燃燒陷阱             # 三轉主力，火屬性，會讓怪燃燒
+    use_learned_max: true
+    sp_above: 15%
+    cooldown_sec: 2
+    target_elements: [無, 地, 風, 毒, 聖, 暗, 念, 不死]
+
+  - skill: 冰封陷阱             # 三轉主力，水屬性
+    use_learned_max: true
+    sp_above: 15%
+    cooldown_sec: 2
+    target_elements: [無, 地, 火, 風, 暗, 念, 不死]
+
+  - skill: 榴霰彈             # 三轉，用特製合金陷阱。放好後自己爆炸，一次打一片
+    use_learned_max: true
+    sp_above: 25%
+    cooldown_sec: 3
+  - skill: 爆散陷阱           # 二轉，用陷阱 2 個，火屬性，怪走進去就爆
+    use_learned_max: true
+    sp_above: 25%
+    cooldown_sec: 4
+    target_elements: [無, 地, 風, 毒, 暗, 念, 不死]
+  - skill: 霜凍陷阱           # 二轉，用陷阱 2 個，水屬性
+    use_learned_max: true
+    sp_above: 25%
+    cooldown_sec: 4
+    target_elements: [火, 地]
+  - skill: 定時爆炸陷阱       # 二轉，用陷阱 2 個，風屬性，時間到自己爆
+    use_learned_max: true
+    sp_above: 25%
+    cooldown_sec: 4
+    target_elements: [無, 水, 毒, 暗, 念, 不死]
+  - skill: 地雷陷阱           # 二轉，用陷阱 1 個，地屬性
+    use_learned_max: true
+    sp_above: 20%
+    cooldown_sec: 3
+    target_elements: [無, 風, 火, 毒, 暗, 念, 不死]
+  - skill: 毀滅風暴           # 四轉，範圍，一次 5 支箭
+    use_learned_max: true
+    sp_above: 40%
+  - skill: 漸進狙擊           # 四轉，單體
+    use_learned_max: true
+    sp_above: 30%
+  - skill: 箭雨風暴             # 沒有陷阱時用弓打
+    use_learned_max: true
+    sp_above: 40%
+    min_safe_hits: 2
+    forbid_mount: [騎狼]
+
+  - skill: 箭雨                 # 沒有陷阱時用弓打
+    use_learned_max: true
+    sp_above: 20%
+    min_safe_hits: 2
+    forbid_mount: [騎狼]
+
+  - skill: 二連矢               # 只剩一隻時用
+    use_learned_max: true
+    sp_above: 40%
+    min_sp_after: 30%
+    forbid_mount: [騎狼]
+
+# 自動換裝。背包沒有這件裝備就不會換
+equip_rules:
+  - name: 武器損壞時換備用弓
+    when_weapon_broken: true
+    right_hand: "十字弓 #1711"  # 同名的有好幾把，用編號指定三個洞的這把
+
+mount_and_mech:
+  dismount_cash_halter_in_combat: true
+  warg_policy: dismount_for_bow_skills

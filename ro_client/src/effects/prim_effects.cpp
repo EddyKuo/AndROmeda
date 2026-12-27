@@ -217,6 +217,8 @@ std::shared_ptr<State> start(const ro::EffectRow& row, std::mt19937& random, int
     return nullptr;
 }
 
+double length_ms(const ro::EffectRow& row) { return prim_state(row).frames * prim_tick_ms; }
+
 bool prim(const ro::EffectRow& row, double age_ms, Vec3 anchor, float cell, std::vector<Batch>& out) {
     auto state = prim_state(row);
     // EffectPrim.render: ends after frames ticks.

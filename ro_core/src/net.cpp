@@ -1,4 +1,5 @@
 #include "ro/net.hpp"
+#include "ro/data_files.hpp"
 #include "ro/char_select.hpp"
 #include "ro/pincode.hpp"
 
@@ -380,21 +381,13 @@ Ticket select_character(const Account& account, const PacketLengths& lengths, co
 
 std::unique_ptr<Connection> connect_map(const Ticket& ticket, const PacketLengths& lengths, CancelFlag cancel) {
     auto connection = std::make_unique<Connection>(ticket.zone.ip, ticket.zone.port, lengths, "map", std::move(cancel));
-    connection->send(encode_map_enter(ticket.login.account_id, ticket.zone.char_id, ticket.login.login_id1, tick(),
-                                      ticket.character.sex));
+    connection->send(encode_map_enter(ticket.login, ticket.zone.char_id, tick()));
     return connection;
 }
 
 std::filesystem::path find_packet_lengths(const std::vector<std::filesystem::path>& bases) {
-    // The client's own table (tools/datagen/gen_packet_lengths.py): beside the
-    // program in an installed dist/, or under protocol/ in a source tree.
-    const std::filesystem::path name = packet_length_file;
-    std::error_code error;
-    for (const auto& base : bases) {
-        if (std::filesystem::is_regular_file(base / name, error)) return base / name;
-        if (std::filesystem::is_regular_file(base / "protocol" / name, error)) return base / "protocol" / name;
-    }
-    return {};
+    // The client's own table (tools/datagen/gen_packet_lengths.py).
+    return data::find_table(bases, packet_length_file);
 }
 
 PacketLengths load_packet_lengths(const std::filesystem::path& table, std::size_t* loaded) {

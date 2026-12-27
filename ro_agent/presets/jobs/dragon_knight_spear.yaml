@@ -1,0 +1,111 @@
+# yaml-language-server: $schema=../../schemas/job.schema.json
+# ============================================================================
+# 劍士 → 騎士 → 騎士領主 → 盧恩騎士 → 盧恩龍爵：長矛
+#
+# 拿雙手長矛，從一轉到四轉都用這一份。三轉以後 7 格內就出手。
+# 騎乘攻擊要先騎乘。先到騎士團租大嘴鳥，三轉換騎龍，程式不會自己去租。
+# 還沒學會的技能會自動略過。不想用的招，在那幾行前面加 #。
+# ============================================================================
+
+combat:
+  preferred_distance: 1         # 普攻要貼身，技能 7 格內就放
+  max_distance: 7
+  kite_when_closer_than: 0
+  basic_attack_fallback: true
+
+buffs:
+  - skill: 霸體               # 被圍時才開，避免一直被打斷
+    use_learned_max: true
+    sp_above: 20%
+    min_aggressives: 2
+    when_status_missing: [霸體]
+
+  - skill: 靈氣劍             # 騎士領主
+    use_learned_max: true
+    sp_above: 30%
+    when_status_missing: [靈氣劍]
+
+  - skill: 集中攻擊           # 攻擊變高、防禦變低，HP 夠才開
+    use_learned_max: true
+    sp_above: 30%
+    hp_above: 60%
+    when_status_missing: [集中攻擊]
+
+  - skill: 魔力劍             # 三轉
+    use_learned_max: true
+    sp_above: 30%
+    when_status_missing: [魔力劍]
+
+  - skill: 蓄力刺擊           # 四轉。集滿後連刺、百矛、狂暴粉碎加倍
+    use_learned_max: true
+    sp_above: 30%
+    cooldown_sec: 60
+    when_status_missing: [蓄力刺擊]
+
+  - skill: 死侍武器           # 四轉，還會補 AP
+    use_learned_max: true
+    sp_above: 30%
+    when_status_missing: [死侍武器]
+
+attack_skills:
+  # 四轉，要拿雙手長矛
+  - skill: 狂暴粉碎           # 範圍技，7 格內
+    use_learned_max: true
+    sp_above: 25%
+    min_safe_hits: 2
+
+  - skill: 橫揮斬             # 貼身的範圍技
+    use_learned_max: true
+    sp_above: 30%
+    min_safe_hits: 2
+    dist_range: [0, 2]
+
+  - skill: 狂暴粉碎           # 單隻也是它最痛
+    use_learned_max: true
+    sp_above: 30%
+
+  - skill: 神龍貫刺           # 還沒學狂暴粉碎時用
+    use_learned_max: true
+    sp_above: 30%
+
+  # 三轉
+  - skill: 百矛穿刺           # 7 格內，會打到旁邊的怪
+    use_learned_max: true
+    sp_above: 25%
+
+  - skill: 致命爆裂           # 以自己為中心
+    use_learned_max: true
+    sp_above: 30%
+    min_safe_hits: 2
+
+  - skill: 風壓飛刃           # 以自己為中心。等百矛穿刺冷卻時用
+    use_learned_max: true
+    sp_above: 35%
+    min_safe_hits: 2
+
+  # 進階二轉以下
+  - skill: 騎乘攻擊           # 要騎乘
+    use_learned_max: true
+    sp_above: 25%
+    require_mount: [騎乘]
+    min_safe_hits: 2
+
+  - skill: 螺旋擊刺           # 騎士領主，打單隻
+    use_learned_max: true
+    sp_above: 35%
+
+  - skill: 連刺攻擊           # 體型越大打越多下
+    use_learned_max: true
+    sp_above: 20%
+    target_sizes: [中型, 大型]
+
+  - skill: 怒爆
+    use_learned_max: true
+    sp_above: 35%
+    min_safe_hits: 3
+    min_hp_after: 50%
+
+  - skill: 狂擊
+    use_learned_max: true
+    sp_above: 25%
+    min_sp_after: 15%

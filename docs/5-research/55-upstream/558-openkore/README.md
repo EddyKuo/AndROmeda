@@ -19,6 +19,7 @@ OpenKore 是用 Perl 寫的 Ragnarok Online（RO）**自訂 client ＋自動化�
 | [client-facing-notes.md](client-facing-notes.md) | 專門整理「跟官方 client／官方伺服器協定」相關的事實：支援伺服器清單、各服差異實作、client 版本日期、注入方式、obfuscation、GAT→fld2 |
 | [config-and-tables.md](config-and-tables.md) | `control/`（config.txt、sys.txt、timeouts.txt…）與 `tables/`（servers.txt、packetlist.txt、recvpackets、sync/shuffle、各語系資料表） |
 | [ai-and-automation.md](ai-and-automation.md) | AI 狀態（OFF/MANUAL/AUTO）、`@ai_seq`、`AI::CoreLogic::iterate` 處理順序、Task 框架與 TaskManager、Actor 模型、Slave（生命體／傭兵） |
+| [settings-and-hunting-loop.md](settings-and-hunting-loop.md) | 設定方式、打怪與撿東西、回城循環、失敗後怎麼復原，以及和 ro-agent 的比較與實測時間（版本 `da7c87dfb`） |
 | [field-format.md](field-format.md) | `.fld2` / `.fld2.gz` 格式、tile 位元旗標、`.weight` / `.dist`、`fields/tools/gat_to_fld2.pl` 從 client GAT/GND/RSW 轉檔 |
 | [plugins.md](plugins.md) | 外掛系統（`Plugins.pm` hook 機制）、`plugins/` 內建外掛一覽（含 LatamChecksum、OTP、eventMacro、macro） |
 | [build-and-test.md](build-and-test.md) | Makefile → SCons、XSTools（C/C++ XS 模組）、NetRedirect.dll 建置、單元測試、GitHub Actions CI、發佈腳本 |

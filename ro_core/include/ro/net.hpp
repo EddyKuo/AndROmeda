@@ -145,11 +145,11 @@ using Log = std::function<void(const std::string&)>;
 
 // The packet length table generated from rathena for PACKETVER 20260219
 // (protocol/packet_lengths_20260219.txt, tools/datagen/gen_packet_lengths.py;
-// docs/2-dev/21-client/213-packet-table.md section 7). cmake --install puts it beside
-// ro_client.exe.
+// docs/2-dev/21-client/213-packet-table.md section 7). cmake --install puts it in
+// data/tables/.
 inline constexpr const char* packet_length_file = "packet_lengths_20260219.txt";
-// That file directly under, or under protocol/ of, the first base directory
-// that has it, or an empty path.
+// That file in the first base directory that has it (ro/data_files.hpp
+// find_table), or an empty path.
 [[nodiscard]] std::filesystem::path find_packet_lengths(const std::vector<std::filesystem::path>& bases);
 // Reads a length table file and adds the built-in lengths on top. Throws.
 [[nodiscard]] protocol::PacketLengths load_packet_lengths(const std::filesystem::path& table,

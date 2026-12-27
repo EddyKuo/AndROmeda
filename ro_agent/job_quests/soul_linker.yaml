@@ -1,0 +1,94 @@
+# 悟靈士（官方任務，從跆拳轉）。格式見 README.md。
+# 內心世界（job_soul）一次只能進一個人，三分鐘後送回夢羅克；時間到不會退任務，再找瑪亞就能進去。
+job: Soul_Linker
+name: 悟靈士
+from: Taekwon
+ready: true
+quest_ids: [6005, 6006, 6007, 6008]
+script: npc/jobs/2-2e/SoulLinker.txt
+more_scripts: [npc/other/comodo_gambling.txt]
+pre:
+  base_level: 60       # 腳本不查。不死心臟的來源畢萊特是 52 級，在金字塔地下
+  skill_points: 0      # 進內心世界前查
+  sex: any
+  other: []
+  bring: []
+  empty_handed: false
+  zeny: 105000         # 3克拉鑽石 55,000、永恆玫瑰 41,250，其餘是蝴蝶翅膀和藥水
+never_sell: [732, 748, 929]
+steps:
+- when: {no_quest: true}
+  do: talk
+  npc: &kid {name: 小孩, map: morocc_in, x: 174, y: 30, touch: false}
+  nearest_town: morocc
+  answers:
+  - {zh: "你這小孩也太沒禮貌了吧！", en: "You're awfully rude for a kid!"}
+  - {zh: "悟靈士？", en: "Soul Linker?"}
+  - {zh: "好吧。我該做什麼？", en: "Alright. What do I have to do?"}
+  next: {quest: 6005}
+  source: SoulLinker.txt:66-178
+- when: {quest: 6005, has: {732: 1, 748: 1, 929: 1}}
+  do: talk
+  npc: *kid
+  nearest_town: morocc
+  answers:
+  - {zh: "在這裡。", en: "There you are."}
+  next: {quest: 6006}
+  source: SoulLinker.txt:180-250
+# 蛇女伊絲掉鑽石的機率只有 0.1%，平均要打一千隻。妙勒尼山脈的礦工有賣，錢夠就跟他買；錢不夠才照下面那一步去打。
+- when: {quest: 6005, lacks: {732: 1}, zeny: 56000}
+  do: talk
+  npc: {name: 鐵匠 礦工, map: mjolnir_02, x: 85, y: 362, touch: false}
+  nearest_town: mjolnir_02
+  answers:
+  - {zh: "我想買一些。", en: "I want to buy some."}
+  inputs: [{kind: number, value: 1}]
+  cost: 55000
+  gives: [{item: 732, count: 1}]
+  next: {has: {732: 1}}
+  source: npc/other/comodo_gambling.txt:486-552
+- when: {quest: 6005}
+  do: gather
+  items:
+  - {item: 748, count: 1, from: [], shop: {map: morocc, x: 34, y: 68, price: 41250}}   # 永恆玫瑰，先買，錢才不會花在別的地方
+  - item: 929    # 不死心臟
+    count: 1
+    from:
+    - {monster: 1032, name: 畢萊特, map: moc_pryd05, amount: 65, chance_pct: 45, level: 52, hp: 1642}
+    - {monster: 1032, name: 畢萊特, map: moc_pryd06, amount: 35, chance_pct: 45, level: 52, hp: 1642}
+  - item: 732    # 3克拉鑽石，沒錢買時才打
+    count: 1
+    from:
+    - {monster: 1029, name: 蛇女伊絲, map: moc_pryd04, amount: 62, chance_pct: 0.1, level: 59, hp: 2252}
+- when: {quest: 6006, map: job_soul}
+  do: talk
+  npc: &maia {name: 瑪亞, map: job_soul, x: 35, y: 30, touch: false}   # 落點旁邊那一位會自己開口
+  reach: 6             # 試煉的房間只有腳下一格能站，隔五格說話
+  next: {quest: 6007}
+  source: SoulLinker.txt:347-376
+- when: {quest: 6007, map: job_soul}
+  do: talk
+  npc: {name: 武道家之靈, map: job_soul, x: 30, y: 35, touch: false}
+  reach: 6
+  next: {quest: 6008}
+  source: SoulLinker.txt:501-545
+- when: {quest: 6008, map: job_soul}
+  do: talk
+  npc: *maia
+  answers:
+  - {zh: "成為悟靈士", en: "Become a Soul Linker"}
+  reach: 6
+  next: {job: Soul_Linker, map: morocc}
+  source: SoulLinker.txt:387-466
+- when: {quest_any: [6006, 6007, 6008]}
+  do: talk
+  npc: *kid
+  nearest_town: morocc
+  answers:
+  - {zh: "是", en: "Yes"}
+  next: {map: job_soul, at: [30, 30]}
+  retry: 15            # 別人在裡面時要等，最多三分鐘
+  wait_s: 20
+  source: SoulLinker.txt:265-340
+reward: []
+hard: 3克拉鑽石只有 0.1% 的掉落率，改用買的。

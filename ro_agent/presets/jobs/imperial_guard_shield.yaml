@@ -1,0 +1,91 @@
+# yaml-language-server: $schema=../../schemas/job.schema.json
+# ============================================================================
+# 劍士 → 十字軍 → 聖殿十字軍 → 皇家禁衛隊 → 帝國聖衛軍：盾牌
+#
+# 一定要裝盾牌。丟盾牌的招 9 格內就出手，不用貼身。
+# 還沒學會的技能會自動略過。不想用的招，在那幾行前面加 #。
+# ============================================================================
+
+combat:
+  preferred_distance: 1         # 普攻要貼身，盾牌技能 9 格內就放
+  max_distance: 9
+  kite_when_closer_than: 0
+  basic_attack_fallback: true
+
+buffs:
+  - skill: 霸體               # 被圍時才開，避免一直被打斷
+    use_learned_max: true
+    sp_above: 20%
+    min_aggressives: 2
+    when_status_missing: [霸體]
+
+  - skill: 自動防禦           # 要拿盾
+    use_learned_max: true
+    sp_above: 20%
+    when_status_missing: [自動防禦]
+
+  - skill: 反射盾             # 把近身傷害彈回去
+    use_learned_max: true
+    sp_above: 30%
+    min_aggressives: 1
+    when_status_missing: [反射盾]
+
+  - skill: 威信               # 三轉，提高防禦。唱 3 秒，沒有怪時才開
+    use_learned_max: true
+    sp_above: 35%
+    only_when_safe: true
+    when_status_missing: [威信]
+
+  - skill: 攻擊架式           # 四轉。沒有這個狀態，後面幾招放不出來
+    use_learned_max: true
+    sp_above: 25%
+    when_status_missing: [攻擊架式]
+
+attack_skills:
+  # 四轉
+  - skill: 盾牌投擲           # 範圍技，會讓後面的盾牌技能變強 10 秒
+    use_learned_max: true
+    sp_above: 25%
+
+  - skill: 帝國十字斬         # 四轉，攻擊架式開著才放得出來
+    use_learned_max: true
+    sp_above: 25%
+  - skill: 瞬間斬擊           # 等盾牌投擲冷卻時用，3 格內
+    use_learned_max: true
+    sp_above: 35%
+    dist_range: [0, 3]
+
+  # 三轉
+  - skill: 大地毀滅           # 以自己為中心
+    use_learned_max: true
+    sp_above: 30%
+    min_safe_hits: 2
+
+  - skill: 連續盾擊           # 聖殿十字軍，打單隻
+    use_learned_max: true
+    sp_above: 25%
+
+  - skill: 重壓盾擊
+    use_learned_max: true
+    sp_above: 30%
+
+  # 二轉以下
+  - skill: 聖十字攻擊
+    use_learned_max: true
+    sp_above: 35%
+
+  - skill: 怒爆
+    use_learned_max: true
+    sp_above: 35%
+    min_safe_hits: 3
+    min_hp_after: 50%
+
+  - skill: 狂擊
+    use_learned_max: true
+    sp_above: 25%
+    min_sp_after: 15%
+
+  - skill: 迴旋盾擊           # 只看盾牌多重，後期一下不到兩百，走過去的路上才丟
+    use_learned_max: true
+    sp_above: 20%
+    dist_range: [3, 9]

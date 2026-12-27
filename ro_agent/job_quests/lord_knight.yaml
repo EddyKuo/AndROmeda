@@ -1,0 +1,32 @@
+# 騎士領主（英靈殿，轉生後的二轉）。格式見 README.md。
+# 腳本看的是轉生時記下的 ADVJOB：轉生前是哪個二轉，就只有那一位肯轉，看不到也改不了。他不肯時會說「歡迎來到英靈殿」，
+# 說了五次還是一樣就停下來告訴玩家。這條路沒有任務編號，也不收東西、不收錢。
+job: Lord_Knight
+name: 騎士領主
+from: Swordman_High
+ready: true
+quest_ids: []
+script: [npc/jobs/2-1a/LordKnight.txt, npc/jobs/valkyrie.txt]
+pre:
+  job_level: 50        # 腳本是 40，這個伺服器一律練到 50
+  skill_points: 0      # 轉職時查
+  sex: any
+steps:
+- when: {map: valkyrie}
+  do: talk
+  npc: {name: "Lord Knight", map: valkyrie, x: 44, y: 39, touch: false}
+  answers:
+  - {zh: 是。, en: "Yes."}
+  next: {job: Lord_Knight}
+  hint: 他只收轉生前是騎士的角色，請把轉職設定改成自己那一系
+  source: LordKnight.txt:39-63
+- when: {no_quest: true}
+  do: talk
+  npc: {name: 伊美樂之書, map: yuno_in02, x: 93, y: 207, touch: false}   # 朱諾的賢者城堡內部
+  nearest_town: yuno
+  answers:
+  - {zh: 繼續閱讀。, en: "Continue reading."}
+  next: {map: valkyrie}
+  source: valkyrie.txt:293-313
+leave: valhalla        # 轉完請傳送師送回城，見產生器的 LEAVE
+hard: ADVJOB 看不到。設定的職業要是轉生前那個二轉的進階職業。

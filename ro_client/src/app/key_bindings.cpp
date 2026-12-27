@@ -176,6 +176,8 @@ const std::vector<ShortcutDef>& KeyBindings::defs() {
         {"SmoothSprites", "人物平滑切換（本專案）", alt(SDLK_F10)},
         // Element icons over monsters (graphics_option::toggle_mob_elements); free in the same two files.
         {"MobElements", "魔物屬性圖示切換（本專案）", alt(SDLK_F9)},
+        // plugins/plugin_keys.hpp; own choice: nothing here or in Windows uses it, and one hand reaches it.
+        {"PluginEmergencyStop", "緊急停止所有外掛（本專案）", {SDLK_F12, false, true, true}},
     };
     return list;
 }

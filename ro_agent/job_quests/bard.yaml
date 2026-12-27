@@ -1,0 +1,297 @@
+# 吟遊詩人（官方任務）。格式見 README.md。
+# speaker 是對話裡自稱的名字，只給人看。
+job: Bard
+name: 吟遊詩人
+from: Archer
+quest_ids: [3000, 3001, 3002, 3003, 3004]
+ready: true
+script: npc/jobs/2-2/bard.txt
+more_scripts: [npc/cities/lutie.txt]   # 薑餅城（xmas）的人
+player: 要男性角色，準備 55,000 Zeny（永恆玫瑰 41,250，其餘是藥水和蝴蝶翅膀）。
+pre:
+  skill_points: 0      # 只在最後轉職前查；沒用完會停在 3003，點完再回來不必重唱
+  sex: male
+  other: []            # 薑餅城（xmas）雪人雪雪的故事也要跑，沒有任務編號，在下面 quest 3002 的步驟裡
+  bring: []
+  empty_handed: false
+  zeny: 55000
+never_sell: [629, 703, 704, 708, 709, 710, 748, 749, 1024, 938]   # 好花和坎塔塔要的東西，離用到還有好幾步
+steps:
+- when: {no_quest: true}
+  do: talk
+  npc: {name: 浪跡吟遊詩人, speaker: 阿伊歐樂, map: comodo, x: 226, y: 123, touch: false}
+  nearest_town: comodo
+  answers:
+  - {zh: "可以為我唱首歌嗎？", en: "Could you sing for me, please?"}
+  - {zh: "是的，非常好聽。", en: "Yes, it was very nice."}
+  inputs: []
+  gives: []
+  next: {quest: 3000}
+  fail: >-
+    選別的只是閒聊，任務不變。女性或職業等級不到 40 聽完歌也不會開始。
+  source: bard.txt:87-168
+- when: {quest: 3000}
+  do: talk
+  npc: {name: 浪跡吟遊詩人, speaker: 阿伊歐樂, map: comodo, x: 226, y: 123, touch: false}
+  nearest_town: comodo
+  answers:
+  - {zh: "你的聲音真好聽。", en: "You have a nice voice."}
+  - {zh: "當然有！", en: "Of course!"}
+  inputs: []
+  gives: []
+  next: {quest: 3001}
+  fail: >-
+    選別的只是閒聊，任務不變。
+  source: bard.txt:170-233
+- when: {quest: 3001, has_any: {629: 1, 703: 1, 704: 1, 708: 1, 709: 1, 710: 1, 748: 1, 749: 1}}
+  do: talk
+  npc: {name: 浪跡吟遊詩人, speaker: 阿伊歐樂, map: comodo, x: 226, y: 123, touch: false}
+  nearest_town: comodo
+  answers: []
+  inputs: []
+  gives: []
+  next: {quest: 3002, order: 2}
+  fail: >-
+    只帶花（712）、花束（744）、捧花（745）、花朵頭飾（2207）、噬人樹花（1032）會被退回，東西不扣，任務不變。
+    好花照 629、703、704、708、709、748、749、710 的順序拿一朵。
+  source: bard.txt:234-426
+- when: {quest: 3001}
+  do: gather
+  items:
+  # 永恆玫瑰。八種好花任一種一朵就行，但全都是稀有掉落：最好打的蝗蟲（prt_fild07，西納雷花 703）只有 0.1%，
+  # 紅草的曼特花 708 是 0.5%，整張圖只有 15 棵。Job 50 花 41,250 買一朵快得多。
+  - item: 748
+    count: 1
+    from: []
+    shop: {map: lighthalzen, x: 112, y: 44, price: 41250, also: ["moc_ruins 131 138", "xmas_in 169 34"]}
+  next: {has: {748: 1}}
+  source: npc/merchants/shops.txt:164,195,205
+
+# ---- 薑餅城。十次談話的任務編號都是 3002，NPC 變數 xmas_npc 從 1 走到 11，任務紀錄看不到 ----
+# agent 用 order 記住下一個要找誰（數字＝xmas_npc + 1）。還沒輪到時去找誰都只是閒聊，不會倒退，東西也不會被收走；
+# 唯一會歸零的是太早回去找阿伊歐樂（bard.txt:447）。所以 order 0（不知道，例如剛重新啟動）先問雪人：
+# 選「雪雪？」他每個階段說的話都不同，問了也不會壞。每次和雪人說完也照他的話校正，只有他說故事聽完了才回去唱歌。
+- when: {quest: 3002, order: 0}
+  do: talk
+  npc: {name: 雪人, map: xmas, x: 134, y: 112, touch: false}
+  nearest_town: xmas
+  answers: &snow
+  - {zh: "雪雪？", en: "Snowysnow?"}
+  told: &says       # 他說了哪一句，下一個 order 就是多少
+  - {zh: 我出生在北方, en: "I was born in an area to the north", order: 2}
+  - {zh: 盯著波傑給的紀念品, en: "fixated on Poze's memento", order: 4}
+  - {zh: 你見過波傑了, en: "You've met Poze!", order: 5}
+  - {zh: 毛茸茸的大叔坎塔塔, en: "Uncle Hairy Cantata", order: 6}
+  - {zh: 那包鹽就麻煩你, en: "please deliver that salt for me", order: 8}
+  - {zh: 那可真粗, en: "Now, that's rough!", order: 8}
+  - {zh: 那個無聊的小丑哈修奇, en: "Hashokii, the boring clown?", order: 9}
+  - {zh: 你見過恰魯恰魯了, en: "So you've met Charu Charu?", order: 10}
+  - {zh: 有空要常來找我聊天, en: "please visit me from time to time", order: 12}
+  - {zh: 薑餅城永遠歡迎你, en: "You're always welcome in Lutie", order: 12}
+  source: npc/cities/lutie.txt:463-722
+# 坎塔塔會收走這兩樣，所以交出去以後（order 6 起）就不再收集。只要打得到就一次帶去，不用跑兩趟。
+- when: {quest: 3002, order: [2, 3, 4, 5], lacks: {1024: 1}}
+  do: gather
+  items:
+  - item: 1024  # 墨汁
+    count: 1
+    from:
+    - {monster: 1144, name: 烏賊, map: iz_dun02, amount: 40, chance_pct: 45, level: 47, hp: 1241, element: Water2}
+    shop: ~
+  next: {has: {1024: 1}}
+  source: lutie.txt:318-333
+- when: {quest: 3002, order: [2, 3, 4, 5], lacks: {938: 1}}
+  do: gather
+  items:
+  - item: 938  # 粘稠液體
+    count: 1
+    from:
+    - {monster: 1031, name: 波波利, map: pay_fild04, amount: 141, chance_pct: 60, level: 30, hp: 489, element: Poison1}
+    - {monster: 1031, name: 波波利, map: prt_fild02, amount: 40, chance_pct: 60, level: 30, hp: 489, element: Poison1}
+    shop: ~
+  next: {has: {938: 1}}
+  source: lutie.txt:318-333
+- when: {quest: 3002, order: 2}
+  do: talk
+  npc: {name: 耶誕少女, map: xmas_in, x: 167, y: 173, touch: false}
+  nearest_town: xmas
+  answers: []
+  next: {order: 3}
+  # 杜芙：xmas_npc 1 → 2。xmas (189,278) 的傳點進 xmas_in (168,164)
+  source: npc/cities/lutie.txt:89-117
+- when: {quest: 3002, order: 3}
+  do: talk
+  npc: {name: 雪人, map: xmas, x: 134, y: 112, touch: false}
+  nearest_town: xmas
+  answers: *snow
+  told: *says
+  next: {order: 4}
+  # 雪雪（第一次）：2 → 3
+  source: npc/cities/lutie.txt:512-542
+- when: {quest: 3002, order: 4}
+  do: talk
+  npc: {name: 耶誕青年, map: xmas, x: 117, y: 304, touch: false}
+  nearest_town: xmas
+  answers: []
+  next: {order: 5}
+  # 波傑：3 → 4
+  source: npc/cities/lutie.txt:274-298
+- when: {quest: 3002, order: 5, has: {1024: 1, 938: 1}}
+  do: talk
+  npc: {name: 毛茸茸的大叔, map: xmas, x: 176, y: 236, touch: false}
+  nearest_town: xmas
+  answers: []
+  next: {order: 6}
+  # 坎塔塔：4 → 5，收走墨汁和粘稠液體各 1 個。少一樣只會叫你去拿
+  source: npc/cities/lutie.txt:318-383
+- when: {quest: 3002, order: 6}
+  do: talk
+  npc: {name: 大方的老太太, map: xmas_in, x: 27, y: 103, touch: false}
+  nearest_town: xmas
+  answers: []
+  next: {order: 7}
+  # 塔辰姿：5 → 6，叫你去跟雪雪拿最粗的鹽。xmas (119,162) 的傳點進 xmas_in (36,91)
+  source: npc/cities/lutie.txt:149-184
+- when: {quest: 3002, order: 7}
+  do: talk
+  npc: {name: 雪人, map: xmas, x: 134, y: 112, touch: false}
+  nearest_town: xmas
+  answers: *snow
+  told: *says
+  next: {order: 8}
+  # 雪雪（拿鹽，不是背包物品）：6 → 7
+  source: npc/cities/lutie.txt:586-606
+- when: {quest: 3002, order: 8}
+  do: talk
+  npc: {name: 大方的老太太, map: xmas_in, x: 27, y: 103, touch: false}
+  nearest_town: xmas
+  answers: []
+  next: {order: 9}
+  # 塔辰姿（交鹽）：7 → 8
+  source: npc/cities/lutie.txt:207-255
+- when: {quest: 3002, order: 9}
+  do: talk
+  npc: {name: 耶誕小丑, map: xmas, x: 146, y: 136, touch: false}
+  nearest_town: xmas
+  answers:
+  - {zh: "關於雪雪", en: "About Snowysnow"}
+  next: {order: 10}
+  # 哈修奇：8 → 9
+  source: npc/cities/lutie.txt:791-812
+- when: {quest: 3002, order: 10}
+  do: talk
+  npc: {name: 小鬼頭, map: xmas, x: 208, y: 168, touch: false}
+  nearest_town: xmas
+  answers: []
+  next: {order: 11}
+  # 瑪塞兒：9 → 10。旁邊 206,168 的男孩（恰魯恰魯）不算
+  source: npc/cities/lutie.txt:883-918
+- when: {quest: 3002, order: 11}
+  do: talk
+  npc: {name: 雪人, map: xmas, x: 134, y: 112, touch: false}
+  nearest_town: xmas
+  answers: *snow
+  told: *says
+  next: {order: 12}
+  # 雪雪（禮物，隨機的糖果、餅乾或蛋糕）：10 → 11
+  source: npc/cities/lutie.txt:636-713
+
+- when: {quest: 3002, order: 12}
+  do: talk
+  npc: {name: 浪跡吟遊詩人, speaker: 阿伊歐樂, map: comodo, x: 226, y: 123, touch: false}
+  nearest_town: comodo
+  answers: &change
+  - {zh: "請直接幫我轉職。", en: "Just change my job please."}
+  - {zh: "是的，直接幫我轉職吧。", en: "Yes, just change my job already."}
+  # 任務變 3003 之後，同一段對話直接開始唱歌。五首隨機一首，每首六句，按「下一步」後跳出打字框。
+  # 每一頁都是整首歌，藍字段落結束（^000000）的地方就是這次要打的那句，所以 ask_en 連顏色碼一起比對伺服器原文。
+  # value 和腳本比對的字串逐字相同：大小寫、標點都要一樣。整首歌沒有重複的句子。
+  inputs: &songs
+  # 從前有個男人
+  - {kind: text, value: "There was a man", ask_en: "There was a man^000000"}
+  - {kind: text, value: "who was said to be immortal.", ask_en: "who was said to be immortal.^000000"}
+  - {kind: text, value: "His name Jichfreid,", ask_en: "His name Jichfreid,^000000"}
+  - {kind: text, value: "Son of the hero Jichmunt.", ask_en: "Son of the hero Jichmunt.^000000"}
+  - {kind: text, value: "The evil giant Papner,", ask_en: "The evil giant Papner,^000000"}
+  - {kind: text, value: "Turned into a dragon and ate him.", ask_en: "Turned into a dragon and ate him.^000000"}
+  # 沒錢也沒裝備的商人
+  - {kind: text, value: "A Merchant without money or equipment,", ask_en: "A Merchant without money or equipment,^000000"}
+  - {kind: text, value: "a Merchant that couldn't sell anything.", ask_en: "a Merchant that couldn't sell anything.^000000"}
+  - {kind: text, value: "But he was too proud to beg.", ask_en: "But he was too proud to beg.^000000"}
+  - {kind: text, value: "So he gathered some money selling items.", ask_en: "So he gathered some money selling items.^000000"}
+  - {kind: text, value: "At first he only sold Red Potions.", ask_en: "At first he only sold Red Potions.^000000"}
+  - {kind: text, value: "Some say he sold Sweet Potatoes, too.", ask_en: "Some say he sold Sweet Potatoes, too.^000000"}
+  # 眾神永不衰老
+  - {kind: text, value: "All Gods never age.", ask_en: "All Gods never age.^000000"}
+  - {kind: text, value: "The ever so Beautiful Goddess Eden,", ask_en: "The ever so Beautiful Goddess Eden,^000000"}
+  - {kind: text, value: "Beautiful and graceful Goddess Eden,", ask_en: "Beautiful and graceful Goddess Eden,^000000"}
+  - {kind: text, value: "Odin's daughter-in-law and Bragi's wife.", ask_en: "Odin's daughter-in-law and Bragi's wife.^000000"}
+  - {kind: text, value: "Her sweet apples in her basket,", ask_en: "Her sweet apples in her basket,^000000"}
+  - {kind: text, value: "All thanks to her sweet apples.", ask_en: "All thanks to her sweet apples.^000000"}
+  # 布拉吉，布拉吉
+  - {kind: text, value: "Bragi, Bragi,", ask_en: "Bragi, Bragi,^000000"}
+  - {kind: text, value: "Forever call the poets name.", ask_en: "Forever call the poets name.^000000"}
+  - {kind: text, value: "My songs are his breath,", ask_en: "My songs are his breath,^000000"}
+  - {kind: text, value: "My mind is his will,", ask_en: "My mind is his will,^000000"}
+  - {kind: text, value: "All wandering poets are his people,", ask_en: "All wandering poets are his people,^000000"}
+  - {kind: text, value: "And all praise shall go to him.", ask_en: "And all praise shall go to him.^000000"}
+  # 更響亮，更響亮，更響亮
+  - {kind: text, value: "Louder, louder, louder.", ask_en: "Louder, louder, louder.^000000"}
+  - {kind: text, value: "Give strength to the warriors!", ask_en: "Give strength to the warriors!^000000"}
+  - {kind: text, value: "Shake the sky and roar through the land.", ask_en: "Shake the sky and roar through the land.^000000"}
+  - {kind: text, value: "Make my heart pound again!", ask_en: "Make my heart pound again!^000000"}
+  - {kind: text, value: "Let the castle walls ring.", ask_en: "Let the castle walls ring.^000000"}
+  - {kind: text, value: "This day will never come again!", ask_en: "This day will never come again!^000000"}
+  gives: []
+  next: {job: Bard}
+  source: bard.txt:427-463
+- when: {quest: 3003}
+  do: talk
+  npc: {name: 浪跡吟遊詩人, speaker: 阿伊歐樂, map: comodo, x: 226, y: 123, touch: false}
+  nearest_town: comodo
+  answers: *change
+  inputs: *songs
+  gives: []
+  next: {job: Bard}
+  fail: >-
+    任何一句打錯，六句唱完後才說「你歌詞唱錯了！」，任務停在 3003，再談一次會重抽一首，沒有次數限制和懲罰。
+    唱過之後技能點沒用完會停下，點完再來不必重唱。
+  unseen: >-
+    3003 也可能是已經唱過了：那時不會出打字框，直接出現「是的，直接幫我轉職吧。」的選單，或身上有 60 個樹枝就直接轉職。
+  source: bard.txt:464-1010
+- when: {quest: 3004}
+  do: talk
+  npc: {name: 浪跡吟遊詩人, speaker: 阿伊歐樂, map: comodo, x: 226, y: 123, touch: false}
+  nearest_town: comodo
+  answers:
+  - {zh: "是的，直接幫我轉職吧。", en: "Yes, just change my job already."}
+  inputs: []
+  gives: []
+  next: {job: Bard}
+  unseen: 已經唱過、選了「不，我去準備。」去拿木材。agent 自己不會走到這裡，是接手玩家做到一半的任務。
+  source: bard.txt:1000-1090
+# 可做可不做：唱歌之前身上先有 60 個同一種樹枝，轉職時會換一把樂器。依這個順序找第一個滿 60 個的，收 60 個：
+# 瑪哪樹枝 1019、天地樹枝 1068、智慧樹枝 1067、天地樹枝 1066（1068 和 1066 中文同名，要看編號）。
+optional_items:
+  - item: 1068  # 天地樹枝
+    count: 60
+    from:
+    - {monster: 1010, name: 樹精, map: pay_fild01, amount: 181, chance_pct: 30, level: 8, hp: 78, element: Earth1}
+    - {monster: 1010, name: 樹精, map: mjolnir_09, amount: 34, chance_pct: 30, level: 8, hp: 78, element: Earth1}
+    shop: ~
+  - item: 1066  # 天地樹枝
+    count: 60
+    from:
+    - {monster: 1010, name: 樹精, map: pay_fild01, amount: 181, chance_pct: 10, level: 8, hp: 78, element: Earth1}
+    - {monster: 1010, name: 樹精, map: mjolnir_09, amount: 34, chance_pct: 10, level: 8, hp: 78, element: Earth1}
+    shop: ~
+reward:
+- {item: 1901, count: 1, if: 帶 60 個 1019}
+- {item: 1903, count: 1, if: 帶 60 個 1068 或 1067}
+- {item: 1910, count: 1, if: "帶 60 個 1066、其他三種都不到 60 個，且 Job 50"}
+- {item: 1905, count: 1, if: "帶 60 個 1066、其他三種都不到 60 個，且 Job 40-49"}
+hard: >-
+  沒有戰鬥考場。難處是薑餅城十步沒有任務編號，做法寫在那一段的開頭。要角色是男性。
+  墨汁只有海底洞穴二樓的烏賊（等級 47、血 1241）好打。
+unsure:
+- "unsure: 送樂器時任務完成的是 3004，若當時還是 3003，任務紀錄可能留著一筆 3003；判斷成功要看職業。"

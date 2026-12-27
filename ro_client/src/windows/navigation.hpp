@@ -5,6 +5,7 @@
 #include "ro/gat.hpp"
 
 #include <cstdint>
+#include <cstdlib>
 #include <functional>
 #include <optional>
 #include <set>
@@ -47,9 +48,22 @@ public:
     // service link when services are on.
     std::function<bool(const WorldInfoDb::Link&)> allow;
     // gps-regions: the .gat of a map when the caller has it (the client: the
-    // map the hero is on), so start() knows the area of the start cell and
-    // of the goal cell; null or empty: unknown, the whole map.
+    // map the hero is on, and the goal's from the game files), so start()
+    // knows the area of the start cell and of the goal cell; null or empty:
+    // unknown, the whole map. Valid until the next call.
     std::function<const ro::GatMap*(const std::string& map)> gat_of;
+    // The warps on a map that the server has: whoever walks within (rx, ry) of (x, y) is taken away (rathena
+    // npc_touch_area_npc). walk() goes round those it does not go to, or leaves the way as it is when there is no
+    // other. Empty: none are known.
+    struct Warp {
+        int x = 0, y = 0, rx = 2, ry = 2;
+        [[nodiscard]] bool covers(ro::GridPoint c) const {
+            return std::abs(int(c.x) - x) <= rx && std::abs(int(c.y) - y) <= ry;
+        }
+    };
+    std::function<std::vector<Warp>(const std::string& map)> warps_of;
+    // The server finds its own way to a cell it is asked for: does that way enter a warp walk() goes round?
+    [[nodiscard]] bool enters_warp(const ro::GatMap& gat, ro::GridPoint from, ro::GridPoint to) const;
 
     // The walkable area of a cell: the smallest y * width + x of the cells
     // joined to it by 4-neighbour steps (GatMap::find_path cuts no corner,
@@ -90,6 +104,19 @@ public:
     // When no walk reaches it, the walk goes to the first portal of a chain
     // of portals back into the same map that does (a maze).
     const std::vector<ro::GridPoint>& walk(const ro::GatMap& gat, ro::GridPoint hero, const WorldInfoDb& db);
+    // How many cells are still to be walked: on the hero's map (leg) and to the end of the route (all). On the other maps
+    // from gat_of, the straight line where it knows none. Reads up to one .gat a step: for a question, not for a frame.
+    struct Walk {
+        int leg = 0, all = 0;
+    };
+    // leg_only: all is the leg as well.
+    [[nodiscard]] std::optional<Walk> cells_left(const WorldInfoDb& db, ro::GridPoint hero, bool leg_only = false) const;
+    // The portal back into this map that the last walk() goes to; nullopt: it goes to the step itself.
+    [[nodiscard]] const std::optional<ro::GridPoint>& inner_portal() const { return inner_portal_; }
+    // The server would not walk onto this cell of the map walk() is on, though the client's .gat allows it (twRO's
+    // prontera and rathena's differ in over a thousand cells): walk() goes round it until the map changes, or until
+    // no walk is left without it.
+    void refuse(const ro::GatMap& gat, ro::GridPoint cell);
 
 private:
     std::vector<Step> steps_;
@@ -99,14 +126,27 @@ private:
     int current_ = -1;
     std::vector<ro::GridPoint> walk_;
     ro::GridPoint walk_from_{~0u, ~0u}, walk_to_{~0u, ~0u};
+    std::optional<ro::GridPoint> inner_portal_;
     // Walkable regions of the map walk() last saw (label_regions).
     const ro::GatMap* regions_of_ = nullptr;
     std::string regions_map_;
     std::vector<int> regions_;
+    // The map's cells with the refused ones as walls; empty while the server refused none.
+    std::vector<ro::GridPoint> refused_;
+    std::optional<ro::GatMap> learned_;
+    void forget_refused();
+    // The warps the last walk() goes round.
+    std::vector<Warp> shunned_;
+    std::vector<ro::GridPoint> round_warps(const ro::GatMap& gat, std::vector<ro::GridPoint> path);
+    std::vector<ro::GridPoint> plan_walk(const ro::GatMap& gat, ro::GridPoint hero, ro::GridPoint goal,
+                                         const WorldInfoDb& db);
     void label_regions(const ro::GatMap& gat);
     [[nodiscard]] int region(const ro::GatMap& gat, ro::GridPoint cell) const;
     std::optional<ro::GridPoint> via_portal(const ro::GatMap& gat, const WorldInfoDb& db, ro::GridPoint hero,
-                                            ro::GridPoint target);
+                                            ro::GridPoint target, double* cells = nullptr);
+    // Cells from one place of the map to another, through the portals inside it when it takes them.
+    int cells_between(const ro::GatMap* gat, const WorldInfoDb& db, const std::string& map, ro::GridPoint from,
+                      ro::GridPoint to);
 };
 
 // A "<NAVI>[name]<INFO>map,x,y,0,000,flag</INFO></NAVI>" link in NPC or

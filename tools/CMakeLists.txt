@@ -38,11 +38,23 @@ find_package(Python3 COMPONENTS Interpreter QUIET)
 if(Python3_Interpreter_FOUND AND BUILD_TESTING)
     add_test(NAME ro_refactor_baseline_selftest
              COMMAND ${Python3_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/testing/test_refactor_baseline.py)
+    add_test(NAME ro_agent_stalls_selftest
+             COMMAND ${Python3_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/testing/test_agent_stalls.py)
+    add_test(NAME ro_agent_trips_selftest
+             COMMAND ${Python3_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/testing/test_agent_trips.py)
     add_test(NAME ro_datagen_parsers_selftest
              COMMAND ${Python3_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/testing/test_datagen_parsers.py)
     # minimap-markers: the NPC / warp list from the NPC scripts (tools/datagen/build_map_npcs.py).
     add_test(NAME ro_build_map_npcs_selftest
              COMMAND ${Python3_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/testing/test_build_map_npcs.py)
+    add_test(NAME ro_build_tables_selftest
+             COMMAND ${Python3_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/testing/test_build_tables.py)
+    if(EXISTS ${CMAKE_CURRENT_SOURCE_DIR}/release/test_tidy_dist.py) # not in the public source
+        add_test(NAME ro_tidy_dist_selftest
+                 COMMAND ${Python3_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/release/test_tidy_dist.py)
+        add_test(NAME ro_export_public_selftest
+                 COMMAND ${Python3_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/release/test_export_public.py)
+    endif()
     # Needs numpy and scipy as well; exits 77 (skipped) without them.
     add_test(NAME ro_build_hd_pack_selftest
              COMMAND ${Python3_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/testing/test_build_hd_pack.py)

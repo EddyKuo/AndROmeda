@@ -1,0 +1,105 @@
+# 轉生：Base 99、Job 50 的二轉變成進階初學者（Job_Novice_High），之後照一般初學者的路再轉一次。
+# 進度存在 NPC 變數 valkyrie_Q，client 看不到：1 是捐過錢，2 是讀過書。讀完書才有任務 1000，所以捐款和讀書之間用 order 分。
+# 女武神要求：負重 0、Zeny 0、沒有手推車、獵鷹、坐騎，技能點 0（valkyrie.txt:63、97）。少一項就被送回圖書館，沒有損失。
+job: Novice_High
+name: 轉生
+from: [Knight, Priest, Wizard, Blacksmith, Hunter, Assassin, Crusader, Monk, Sage, Rogue, Alchemist, Bard, Dancer]
+quest_ids: [1000]
+ready: true
+script: npc/jobs/valkyrie.txt
+pre:
+  skill_points: 0        # agent 每一步之前都會先點完
+  sex: any
+  other: []
+  bring: []
+  empty_handed: true     # Weight > 0 || Zeny > 0 || checkcart() || checkfalcon() || checkriding()
+  zeny: 1288000          # 捐款 1,285,000，其他是倉庫費和路上可能要的卡普拉傳送費
+  base_level: 99
+  job_level: 50
+steps:
+# ---- 英靈殿：這裡沒有倉庫，東西在進來以前就存好了 ----
+- when: {quest: 1000, region: {map: valkyrie, x: [39, 58], y: [6, 67]}}
+  do: warp               # 從 (48,8) 往北走，踩 (48,66) 的傳點到 (48,75)
+  light: true
+  npc: {name: 往女武神的傳點, map: valkyrie, x: 48, y: 66, elsewhere: true}
+  back: [48, 60]
+  next: {quest: 1000, map: valkyrie, at: [48, 75]}
+  source: npc/other/valkyrie 的傳點，valkyrie.txt
+- when: {quest: 1000, map: valkyrie}
+  do: talk
+  light: true
+  npc: {name: Valkyrie, map: valkyrie, x: 48, y: 86}
+  gives: [{item: 1202, count: 1}, {item: 2302, count: 1}]
+  next: {job: Novice_High, map: prontera}
+  source: valkyrie.txt:42-213
+# ---- 圖書館地下的傳點迷宮（yuno_in05）。每個出口通到哪裡是隨機的，所以每間房固定走機會最大的那個出口，直到走到為止 ----
+- when: {quest: 1000, region: {map: yuno_in05, x: [150, 197], y: [138, 197]}}
+  do: warp               # 入口，#yun63：一半到十字房，一半到 T 字房
+  light: true
+  npc: {name: 入口的出口, map: yuno_in05, x: 153, y: 141, elsewhere: true}
+  next: {quest: 1000, map: yuno_in05, at: [145, 82]}
+  source: npc/warps/cities/yuno.txt:94-205
+- when: {quest: 1000, region: {map: yuno_in05, x: [164, 197], y: [90, 117]}}
+  do: warp               # 十字房，#yun66：一半回自己這間，一半到 T 字房；其他三個出口只有三分之一
+  light: true
+  npc: {name: 十字房的出口, map: yuno_in05, x: 165, y: 102, elsewhere: true}
+  next: {quest: 1000, map: yuno_in05, at: [145, 82]}
+  source: npc/warps/cities/yuno.txt:94-205
+- when: {quest: 1000, region: {map: yuno_in05, x: [124, 149], y: [70, 85]}}
+  do: warp               # T 字房，#yun70：三分之一到西北房，其他的回十字房或南房
+  light: true
+  npc: {name: T 字房的出口, map: yuno_in05, x: 136, y: 71, elsewhere: true}
+  next: {quest: 1000, map: yuno_in05, at: [16, 185]}
+  source: npc/warps/cities/yuno.txt:94-205
+- when: {quest: 1000, region: {map: yuno_in05, x: [168, 185], y: [8, 53]}}
+  do: warp               # 南房，#yun73：三分之一到 T 字房
+  light: true
+  npc: {name: 南房的出口, map: yuno_in05, x: 176, y: 52, elsewhere: true}
+  next: {quest: 1000, map: yuno_in05, at: [136, 75]}
+  source: npc/warps/cities/yuno.txt:94-205
+- when: {quest: 1000, region: {map: yuno_in05, x: [14, 49], y: [150, 189]}}
+  do: warp               # 西北房，yun76：固定到伊美樂之心的房間。另外三個出口會被丟回去
+  light: true
+  npc: {name: 西北房的出口, map: yuno_in05, x: 31, y: 167, elsewhere: true}
+  next: {quest: 1000, map: yuno_in05, at: [50, 85]}
+  source: npc/warps/cities/yuno.txt:94-205
+- when: {quest: 1000, map: yuno_in05}
+  do: talk               # 沒有對話，點了就傳到 valkyrie (48,8)
+  light: true
+  npc: {name: Heart of Ymir, map: yuno_in05, x: 49, y: 43}
+  stand: [41, 43]        # 它在牆裡，走不到 4 格內；說話可以隔 15 格
+  next: {quest: 1000, map: valkyrie, at: [48, 8]}
+  source: valkyrie.txt（Heart of Ymir）
+# ---- 讀過書：下坐騎、把錢放進銀行，再進迷宮 ----
+- when: {quest: 1000}
+  do: warp
+  bare: true
+  unburdened: true
+  penniless: true
+  npc: {name: 圖書館通往地下的傳點, map: yuno_in02, x: 82, y: 14, elsewhere: true}
+  nearest_town: yuno
+  next: {quest: 1000, map: yuno_in05, at: [192, 194]}
+  source: npc/warps/cities/yuno.txt:88
+# ---- 圖書館 ----
+- when: {no_quest: true, order: 2}
+  do: talk
+  bare: true
+  npc: {name: The Book of Ymir, map: yuno_in02, x: 93, y: 207}
+  nearest_town: yuno
+  next: {quest: 1000}
+  source: valkyrie.txt（Book of Ymir）
+- when: {no_quest: true, order: [0, 1]}
+  do: talk
+  bare: true             # 出發前就先存光，不用捐完再跑一趟倉庫
+  npc: {name: Metheus Sylphe, map: yuno_in02, x: 88, y: 164}
+  nearest_town: yuno
+  cost: 1285000
+  answers:
+  - {zh: 捐款。, en: Donate.}
+  told:                  # 已經捐過的人只會聽到第二句，不會再付一次
+  - {zh: 你的捐款會用在有意義的地方, en: Thank you, your donation will be used for a good cause., order: 2}
+  - {zh: 再次感謝你慷慨捐款, en: "Once again, thank you for your generous donation.", order: 2}
+  next: {order: 2}
+  source: valkyrie.txt:215-260
+reward: []
+hard: 身上什麼都不能有。Zeny 先放進銀行（Ctrl+B，帳號共用），轉生後 agent 自己領回來；裝備在卡普拉倉庫，基本技能 6 級才拿得到。

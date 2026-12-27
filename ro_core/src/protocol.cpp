@@ -298,6 +298,7 @@ std::vector<CharacterInfo> decode_character_list(std::span<const std::uint8_t> p
         info.max_sp = c.maxsp;
         info.skill_point = c.sppoint;
         info.stats = {c.str, c.agi, c.vit, c.int_, c.dex, c.luk};
+        info.option = std::uint32_t(c.effectstate);
         // accessory is the lower headgear, accessory2 the top, accessory3 the
         // middle; robePalette holds the robe (rathena/src/common/packets.hpp).
         info.look = {info.job, std::uint16_t(c.head), std::uint16_t(c.weapon), std::uint16_t(c.shield),
@@ -327,6 +328,10 @@ Bytes encode_map_enter(std::uint32_t account_id, std::uint32_t char_id, std::uin
     if (sex > 1) throw ProtocolError("CZ_ENTER sex must be 0 or 1");
     // rathena reads the tick at 14, Hercules at 18: both get it (header comment).
     return gen::encode(gen::CzEnter2{account_id, char_id, login_id1, client_tick, client_tick, sex});
+}
+
+Bytes encode_map_enter(const LoginAccepted& login, std::uint32_t char_id, std::uint32_t client_tick) {
+    return encode_map_enter(login.account_id, char_id, login.login_id1, client_tick, login.sex);
 }
 
 MapAccepted decode_map_accepted(std::span<const std::uint8_t> p) {
@@ -1633,7 +1638,10 @@ NpcDialog decode_npc_dialog(std::span<const std::uint8_t> p) {
         std::size_t start = 0;
         while (true) {
             const auto colon = all.find(':', start);
-            menu.options.push_back(all.substr(start, colon == std::string::npos ? std::string::npos : colon - start));
+            auto option = all.substr(start, colon == std::string::npos ? std::string::npos : colon - start);
+            // Scripts leave out a choice by an empty text ("a::c"). Neither shown nor counted: the answer is the number
+            // among those that are there (rathena src/map/script.cpp menu_countoptions).
+            if (!option.empty()) menu.options.push_back(std::move(option));
             if (colon == std::string::npos) break;
             start = colon + 1;
         }

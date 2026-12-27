@@ -1,6 +1,7 @@
 #include "windows/refine_window.hpp"
 
 #include "ui/ui_polish.hpp"
+#include "windows/item_source.hpp"
 
 #include <SDL3/SDL_timer.h>
 
@@ -147,6 +148,7 @@ void RefineWindow::refresh(const WindowContext& ctx, std::uint32_t now_s) {
     frame(out, pad, y, 36, 36, gold);
     if (item) {
         if (const auto* icon = ctx.item_icon ? ctx.item_icon(item->item_id) : nullptr) blit(out, *icon, pad + 6, y + 6);
+        panel.item(pad, y, 36, 36, item_tooltip::source_of(*item));
         std::string name = ctx.name(item->item_id);
         if (item->refine) name = "+" + std::to_string(item->refine) + " " + name;
         panel.label(ctx.text, pad + 44, y + 2, name, white);
@@ -209,6 +211,7 @@ void RefineWindow::refresh(const WindowContext& ctx, std::uint32_t now_s) {
             panel.label_right(ctx.text, window_w - pad - 6, y + 2, std::to_string(m.chance) + "%", gold);
             panel.label_right(ctx.text, window_w - pad - 6, y + 16, grouped(m.zeny) + " z", dim, 11);
             panel.area(pad, y, window_w - 2 * pad, row_h - 2, material, int(i));
+            panel.item(pad, y, window_w - 2 * pad, row_h - 2, {.item_id = m.item_id});
         }
         if (st.blessing) {
             // .bsb_overlay: Blacksmith's Blessing, have / needed.
@@ -222,6 +225,7 @@ void RefineWindow::refresh(const WindowContext& ctx, std::uint32_t now_s) {
                         std::to_string(have) + " / " + std::to_string(st.blessing) + "（失敗時不損毀、不降級）",
                         have >= st.blessing ? dim : red, 11);
             panel.area(pad, y, window_w - 2 * pad, row_h - 2, blessing);
+            panel.item(pad, y, window_w - 2 * pad, row_h - 2, {.item_id = mail_refine::blacksmith_blessing});
             y += row_h;
         }
         y += 4;

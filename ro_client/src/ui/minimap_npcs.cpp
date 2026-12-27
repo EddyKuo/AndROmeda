@@ -71,8 +71,12 @@ bool MapNpcs::add_row(std::string_view line) {
     if (f[0] == "npc" && f.size() >= 6) {
         maps_[std::string(f[1])].npcs.push_back({u(f[2]), u(f[3]), to_int(f[4]), std::string(f[5])});
     } else if (f[0] == "warp" && f.size() >= 8) {
-        maps_[std::string(f[1])].warps.push_back(
-            {u(f[2]), u(f[3]), std::string(f[4]), to_int(f[5]), to_int(f[6]), std::string(f[7])});
+        auto& warps = maps_[std::string(f[1])].warps;
+        warps.push_back({u(f[2]), u(f[3]), std::string(f[4]), to_int(f[5]), to_int(f[6]), std::string(f[7])});
+        if (f.size() >= 10) {
+            warps.back().rx = to_int(f[8]);
+            warps.back().ry = to_int(f[9]);
+        }
     } else if (f[0] == "boss" && f.size() >= 4) {
         maps_[std::string(f[1])].bosses.push_back({u(f[2]), std::string(f[3])});
     } else {

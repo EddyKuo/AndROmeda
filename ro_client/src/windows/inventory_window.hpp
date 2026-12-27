@@ -67,6 +67,9 @@ public:
     // mx, my are screen pixels.
     [[nodiscard]] Pick pick(float mx, float my) const;
     [[nodiscard]] const Entry* entry(std::uint16_t index) const;
+    // The item under a screen point, on the shown tab and scroll position
+    // (hover box and right click); nullptr elsewhere.
+    [[nodiscard]] const Entry* item_at(float mx, float my) const;
     // Screen centre of a slot on the current tab, when it is scrolled into view.
     [[nodiscard]] std::optional<std::array<float, 2>> slot_centre(std::uint16_t index) const;
 

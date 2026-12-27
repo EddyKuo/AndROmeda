@@ -37,11 +37,10 @@
 
 同一個技能同時有自己的冷卻和全域延遲時，顯示比較晚結束的那個。
 
-`item_delay_db.tsv` 要放在 `appearance_db.json` 旁邊。`cmake --install` 不會複製它，要手動放進 `dist/`：
+`item_delay_db.tsv` 要放在 `appearance_db.json` 旁邊。產生到 `build/` 後，`cmake --install` 會裝進 `dist/data/tables/`：
 
 ```sh
 python tools/datagen/build_item_delays.py --rathena upstream/rathena > build/item_delay_db.tsv
-cp build/item_delay_db.tsv dist/
 ```
 
 ## 4. 驗證

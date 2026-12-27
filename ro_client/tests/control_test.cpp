@@ -152,12 +152,15 @@ struct Client {
 
 static void server_tests() {
     EventLog log;
-    const auto file = (std::filesystem::temp_directory_path() / "ro_control_test.json").string();
+    // The command line is UTF-8, and so is the path taken from it.
+    const auto path = std::filesystem::temp_directory_path() / u8"ro_control_test 控制 檔.json";
+    const auto utf8 = path.u8string();
+    const std::string file(utf8.begin(), utf8.end());
     Server server(log, "observe");
     std::string error;
     CHECK(server.start(file, &error));
     if (!error.empty()) std::cerr << error << '\n';
-    std::ifstream in(file);
+    std::ifstream in(path);
     std::string first;
     std::getline(in, first);
     const auto info = Json::parse(first);
@@ -188,6 +191,7 @@ static void server_tests() {
         c.send_line(R"({"cmd":"state","id":1})");
         auto reply = c.read_reply();
         CHECK(reply["ok"].as_bool() && reply["result"]["map"].as_string() == "prontera" && reply["id"].as_number() == 1);
+        CHECK(Server::commands("observe").contains("resources") && Server::commands("input").contains("resources"));
         // observe refuses input.
         c.send_line(R"({"cmd":"input","kind":"click","x":1,"y":1})");
         CHECK(c.read_reply()["error"]["code"].as_string() == "not_allowed");
@@ -221,13 +225,18 @@ static void server_tests() {
         // A line over the limit closes the connection.
         c.send_line(std::string(70 * 1024, 'x'));
         CHECK(c.read_reply()["error"]["code"].as_string() == "too_long");
+        const auto last = server.connection();
+        for (int i = 0; i < 100 && server.connection() == last && last != 0; ++i) {
+            std::this_thread::sleep_for(std::chrono::milliseconds(20));
+        }
+        CHECK(server.connection() == 0);
     }
     run = false;
     game.join();
     server.stop();
     in.close();
     std::error_code ignored;
-    std::filesystem::remove(file, ignored);
+    std::filesystem::remove(path, ignored);
 }
 #endif
 

@@ -1,0 +1,159 @@
+# yaml-language-server: $schema=../../schemas/job.schema.json
+# ============================================================================
+# 服事 → 祭司 → 神官 → 大主教 → 樞機主教：驅魔、輔助單練
+#
+# 三轉學會審判之前沒有像樣的攻擊技能，所以先拿鈍器普攻，靠治癒術撐。
+# 二轉有轉生術之後專打不死的怪，三轉改用審判，四轉用制裁謳歌、神聖花雨、聖靈鎮魂。
+# 組隊當補師請改用 acolyte_support.yaml 或 cardinal_party.yaml。
+# 還沒學會的技能會自動略過。不想用的招，在那幾行前面加 #。
+# ============================================================================
+
+combat:
+  preferred_distance: 1
+  max_distance: 9
+  kite_when_closer_than: 0
+  basic_attack_fallback: true
+
+buffs:
+  - skill: 治癒術          # 比預設的喝水門檻（65%）早，先補血再喝水
+    use_learned_max: true
+    hp_below: 75%
+
+  - skill: 高階治癒術        # 三轉，HP 低時用
+    use_learned_max: true
+    hp_below: 45%
+
+  - skill: 天使之賜福
+    use_learned_max: true
+    sp_above: 30%
+    when_status_missing: [天使之賜福]
+
+  - skill: 加速術
+    use_learned_max: true
+    sp_above: 30%
+    when_status_missing: [加速術]
+
+  - skill: 聖母之頌歌        # 二轉，加快 SP 回復
+    use_learned_max: true
+    sp_above: 15%
+    when_status_missing: [聖母之頌歌]
+
+  - skill: 聖母之祈福        # 進階二轉，減少受到的傷害
+    use_learned_max: true
+    sp_above: 35%
+    when_status_missing: [聖母之祈福]
+
+  - skill: 霸邪之陣         # 擋掉幾下攻擊，擋住的時候詠唱不會中斷，所以開打前先放
+    use_learned_max: true
+    sp_above: 40%
+    only_when_safe: true
+    when_status_missing: [霸邪之陣]
+
+  - skill: 霸邪之陣         # 開打後，兩隻以上在打你才放
+    use_learned_max: true
+    sp_above: 40%
+    min_aggressives: 2
+    when_status_missing: [霸邪之陣]
+
+  - skill: 祈禱文          # 三轉，讓怪更怕聖屬性
+    use_learned_max: true
+    sp_above: 50%
+    min_aggressives: 1
+    cooldown_sec: 30
+
+  - skill: 淨化           # 三轉，慢慢回血
+    use_learned_max: true
+    sp_above: 60%
+    only_when_safe: true
+    when_status_missing: [淨化]
+
+  - skill: 光耀天命         # 四轉，魔法攻擊穿透魔法防禦
+    use_learned_max: true
+    sp_above: 40%
+    when_status_missing: [光耀天命]
+
+  - skill: 全心奉獻         # 四轉，也會得到 AP
+    use_learned_max: true
+    sp_above: 40%
+    when_status_missing: [全心奉獻]
+
+  - skill: 爆裂聖光         # 四轉
+    use_learned_max: true
+    sp_above: 40%
+    when_status_missing: [爆裂聖光]
+
+status_cure_skills:
+  - skill: 治療術          # 中了沉默時不能用技能，要靠綠色藥水
+    use_learned_max: true
+    when_status_active: [黑暗, 混亂]
+
+# 對隊友用的，由上往下檢查
+party_skills:
+  - skill: 治癒術
+    use_learned_max: true
+    target_hp_below: 65%
+    sp_above: 15%
+
+attack_skills:
+  # 四轉
+  - skill: 驅魔風暴         # 用 AP，地面範圍
+    use_learned_max: true
+    sp_above: 40%
+    ap_above: 40
+    min_aggressives: 2
+
+  - skill: 制裁謳歌         # 聖，打目標周圍 4 格
+    use_learned_max: true
+    sp_above: 20%
+    target_elements: [暗, 不死, 無, 地, 水, 火, 風, 毒, 念]
+
+  - skill: 神聖花雨         # 聖，打目標周圍 3 格
+    use_learned_max: true
+    sp_above: 20%
+    target_elements: [暗, 不死, 無, 地, 水, 火, 風, 毒, 念]
+
+  - skill: 聖靈鎮魂         # 聖，打目標周圍 3 格
+    use_learned_max: true
+    sp_above: 20%
+    target_elements: [暗, 不死, 無, 地, 水, 火, 風, 毒, 念]
+
+  - skill: 轉生術          # 血多的不死怪：不管還剩多少血，一次有三成以上機會直接解決，傷得越重機會越大
+    use_learned_max: true
+    sp_above: 15%
+    target_hp_above: 4000
+    target_elements: [不死]
+
+  # 三轉
+  - skill: 謳歌           # 每次用掉一個藍色魔力礦石，身上沒有就略過
+    use_learned_max: true
+    sp_above: 30%
+    min_safe_hits: 2
+    target_elements: [暗, 不死, 無]
+
+  - skill: 審判           # 聖，不用冷卻，三轉的主力
+    use_learned_max: true
+    sp_above: 10%
+    target_elements: [暗, 不死, 無, 地, 水, 火, 風, 毒, 念]
+
+  # 二轉
+  - skill: 十字驅魔攻擊       # 要藍色魔力礦石，兩隻以上在打你才放
+    use_learned_max: true
+    sp_above: 40%
+    min_aggressives: 2
+    target_elements: [暗, 不死]
+
+  - skill: 治癒術          # 補的量有一半會變成不死屬性怪物的傷害；放完只停 0.5 秒，轉生術要停 3 秒，所以排前面
+    use_learned_max: true
+    sp_above: 40%
+    target_elements: [不死]
+
+  - skill: 轉生術          # 有機會直接解決不死的怪，沒成功也有傷害
+    use_learned_max: true
+    sp_above: 15%
+    target_elements: [不死]
+
+  # 一轉
+  - skill: 神聖之光         # 任務技能
+    use_learned_max: true
+    sp_above: 20%
+    target_elements: [暗, 不死, 念]

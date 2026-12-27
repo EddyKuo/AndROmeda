@@ -16,6 +16,7 @@ struct Parser {
     std::string_view s;
     std::size_t i = 0;
     std::string error;
+    bool strict = false;
 
     void ws() {
         while (i < s.size() && (s[i] == ' ' || s[i] == '\t' || s[i] == '\n' || s[i] == '\r')) ++i;
@@ -76,7 +77,9 @@ struct Parser {
                     std::uint32_t low = 0;
                     if (!hex4(low)) return false;
                     if (low >= 0xDC00 && low < 0xE000) cp = 0x10000 + ((cp - 0xD800) << 10) + (low - 0xDC00);
+                    else if (strict) return fail("lone surrogate");
                 }
+                if (strict && cp >= 0xD800 && cp < 0xE000) return fail("lone surrogate");
                 utf8(out, cp);
                 break;
             }
@@ -126,6 +129,7 @@ struct Parser {
                 if (i >= s.size() || s[i] != '"') return fail("expected key");
                 std::string key;
                 if (!string(key)) return false;
+                if (strict && members.contains(key)) return fail("duplicate key");
                 ws();
                 if (i >= s.size() || s[i] != ':') return fail("expected :");
                 ++i;
@@ -223,8 +227,8 @@ std::string Json::dump() const {
     return out;
 }
 
-std::optional<Json> Json::parse(std::string_view text, std::string* error) {
-    Parser p{text};
+namespace {
+std::optional<Json> parse_with(Parser p, std::string_view text, std::string* error) {
     Json out;
     if (!p.value(out, 0)) {
         if (error) *error = p.error;
@@ -237,10 +241,59 @@ std::optional<Json> Json::parse(std::string_view text, std::string* error) {
     }
     return out;
 }
+} // namespace
+
+std::optional<Json> Json::parse(std::string_view text, std::string* error) { return parse_with(Parser{text}, text, error); }
+
+std::optional<Json> Json::parse_strict(std::string_view text, std::string* error) {
+    if (!valid_utf8(text)) {
+        if (error) *error = "not UTF-8";
+        return std::nullopt;
+    }
+    Parser p{text};
+    p.strict = true;
+    return parse_with(std::move(p), text, error);
+}
+
+// Bytes of the character at i; 0: there is no whole one.
+static std::size_t utf8_length(std::string_view s, std::size_t i) {
+    const auto c = static_cast<unsigned char>(s[i]);
+    const std::size_t more = c < 0x80 ? 0 : c >= 0xC2 && c < 0xE0 ? 1 : (c & 0xF0) == 0xE0 ? 2 : c >= 0xF0 && c < 0xF5 ? 3 : 4;
+    if (more == 4 || i + more >= s.size()) return 0;
+    std::uint32_t cp = more == 0 ? c : c & (0x3Fu >> more);
+    for (std::size_t k = 1; k <= more; ++k) {
+        const auto next = static_cast<unsigned char>(s[i + k]);
+        if ((next & 0xC0) != 0x80) return 0;
+        cp = (cp << 6) | (next & 0x3F);
+    }
+    if ((more == 2 && cp < 0x800) || (more == 3 && (cp < 0x10000 || cp > 0x10FFFF)) || (cp >= 0xD800 && cp < 0xE000)) return 0;
+    return more + 1;
+}
+
+bool valid_utf8(std::string_view s) {
+    for (std::size_t i = 0; i < s.size();) {
+        const auto length = utf8_length(s, i);
+        if (length == 0) return false;
+        i += length;
+    }
+    return true;
+}
 
 std::string quote(std::string_view s) {
     std::string out = "\"";
-    for (const char c : s) {
+    for (std::size_t i = 0; i < s.size(); ++i) {
+        const char c = s[i];
+        if (static_cast<unsigned char>(c) >= 0x80) {
+            // The server cuts long names at a byte: half a character would make the whole message unreadable.
+            const auto length = utf8_length(s, i);
+            if (length == 0) {
+                out += "\xEF\xBF\xBD";
+            } else {
+                out += s.substr(i, length);
+                i += length - 1;
+            }
+            continue;
+        }
         switch (c) {
         case '"': out += "\\\""; break;
         case '\\': out += "\\\\"; break;

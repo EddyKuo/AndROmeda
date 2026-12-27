@@ -17,6 +17,9 @@
 | [533-data-config-scripting.md](533-data-config-scripting.md) | 資料庫格式、Renewal 和 pre-Renewal、設定檔、NPC script、web／api 服務 |
 | [534-gaps-and-research-directions.md](534-gaps-and-research-directions.md) | 各自的缺口、文件與程式不一致的地方、可能的研究方向 |
 | [535-m1b-packets-20260219.md](535-m1b-packets-20260219.md) | 自研 client 連 rathena（`PACKETVER 20260219` Main）的 M1B 封包表：login → char → map 的封包 ID、長度、欄位 offset、伺服器設定與重連注意事項 |
+| [536-fourth-job-change.md](536-fourth-job-change.md) | 四轉怎麼轉：台、韓、日、iRO 的官方條件，直接轉職服務的做法，ro_server 四轉轉職官照哪些規則做 |
+| [537-illusion-maps-and-gates.md](537-illusion-maps-and-gates.md) | 幻影圖和 150 級以上練功圖：入口、要不要任務、怪和經驗、哪些圖沒有等級懲罰 |
+| [538-warlock-trial-rathena.md](538-warlock-trial-rathena.md) | 咒術士任務的伺服器規則：材料掉給誰、彩虹紅寶石、冰牆的方向和壽命、考場的怪 |
 
 ## 一頁結論
 

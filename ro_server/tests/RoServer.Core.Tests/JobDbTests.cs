@@ -135,4 +135,20 @@ public sealed class StatPointTests
         p.Character.Str = 130;
         Assert.Equal(0, Status.StatPoints.NeedPoints(p, data, World.Sp.Str, 1));
     }
+
+    // clif.cpp:4191-4196: clif_initialstatus tells the cost of the next trait point; 0 means full to the client, and it
+    // was always 0 at login: a Dragon Knight with 7 points could spend none of them (live, 2026-12-26).
+    [Fact]
+    public void AtLoginAFourthJobIsToldWhatATraitPointCosts()
+    {
+        var (p, c, data) = Novice(points: 0, str: 9);
+        World.EnterSequence.SendStatus(p, p.Status, data);
+        Assert.Equal(6, c.Sent.Count(x => x is RoServer.Protocol.ZcStatusChange { StatusId: >= 247 and <= 252, Value: 0 }));
+        c.Sent.Clear();
+        p.Character.Class = (short)TestData.Jobs.JobIds["JOB_DRAGON_KNIGHT"];
+        p.Character.Pow = 110; // full
+        World.EnterSequence.SendStatus(p, p.Status, data);
+        Assert.Contains(c.Sent, x => x is RoServer.Protocol.ZcStatusChange { StatusId: 247, Value: 0 });
+        Assert.Equal(5, c.Sent.Count(x => x is RoServer.Protocol.ZcStatusChange { StatusId: >= 248 and <= 252, Value: 1 }));
+    }
 }

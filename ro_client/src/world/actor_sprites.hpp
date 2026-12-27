@@ -2,10 +2,10 @@
 #pragma once
 
 #include "ro/appearance.hpp"
+#include "world/map_cache.hpp"
 
 #include <cstdint>
 #include <iostream>
-#include <map>
 #include <memory>
 #include <string>
 #include <utility>
@@ -18,7 +18,7 @@ class ActorSprites {
 public:
     std::shared_ptr<const ro::ResolvedAppearance> get(const ro::AppearanceDb& db, const ro::Vfs& files,
                                                       std::uint32_t job, const std::string& act = {}) {
-        if (const auto found = cache_.find({job, act}); found != cache_.end()) return found->second;
+        if (const auto* found = cache_.find({job, act})) return *found;
         std::shared_ptr<const ro::ResolvedAppearance> doll;
         if (db.has_actor(job)) {
             try {
@@ -30,12 +30,15 @@ public:
         } else {
             std::cerr << "actor " << job << ": not in the appearance table\n";
         }
-        cache_.emplace(std::pair{job, act}, doll);
-        return doll;
+        return cache_.add({job, act}, std::move(doll));
     }
+    // At a change to another map (map_cache.hpp).
+    void next_map() { cache_.next_map(); }
+
+    [[nodiscard]] std::size_t size() const { return cache_.size(); }
 
 private:
-    std::map<std::pair<std::uint32_t, std::string>, std::shared_ptr<const ro::ResolvedAppearance>> cache_;
+    MapCache<std::pair<std::uint32_t, std::string>, const ro::ResolvedAppearance> cache_;
 };
 
 } // namespace client

@@ -1,0 +1,193 @@
+# yaml-language-server: $schema=../../schemas/job.schema.json
+# ============================================================================
+# 魔法師 → 巫師 → 超魔導師 → 咒術士 → 禁咒魔導士：冰雷
+#
+# 火屬性用冰，水屬性用雷，兩種都不剋的怪用雷鳴術和崩裂術。
+# 冰刃斬擊、水晶波爆、毀滅颶風以自己為中心，怪要靠近到 5、6 格內才打得到，所以站得比較近。
+# 還沒學會的技能會自動略過。不想用的招，在那幾行前面加 #。
+# ============================================================================
+
+combat:
+  preferred_distance: 5
+  max_distance: 9
+  kite_when_closer_than: 2
+  basic_attack_fallback: false
+
+buffs:
+  - skill: 能量外套         # 任務技能，受傷時改扣 SP
+    use_learned_max: true
+    sp_above: 50%
+    when_status_missing: [能量外套]
+
+  - skill: 魔法省悟         # 三轉，魔法攻擊取最大值
+    use_learned_max: true
+    sp_above: 50%
+    only_when_safe: true
+    when_status_missing: [魔法省悟]
+
+  - skill: 魔力巔峰         # 四轉，AP 滿 125 才開
+    use_learned_max: true
+    sp_above: 30%
+    ap_above: 124
+    when_status_missing: [魔力巔峰]
+
+  - skill: 魔力增幅         # 只加強下一招，安全時才開
+    use_learned_max: true
+    sp_above: 60%
+    only_when_safe: true
+    when_status_missing: [魔力增幅]
+
+attack_skills:
+  # 四轉
+  - skill: 水晶波爆         # 水，以自己為中心 6 格
+    use_learned_max: true
+    sp_above: 40%
+    min_safe_hits: 3
+    target_elements: [火, 地, 無]
+
+  - skill: 毀滅颶風         # 風，以自己為中心 5 格
+    use_learned_max: true
+    sp_above: 40%
+    min_safe_hits: 3
+    target_elements: [水, 無, 地]
+
+  - skill: 冰晶飛瀑           # 四轉，以自己為中心的水屬性範圍
+    use_learned_max: true
+    sp_above: 40%
+    min_safe_hits: 2
+    target_elements: [火, 地, 無]
+  - skill: 龍捲風暴           # 四轉，風屬性範圍
+    use_learned_max: true
+    sp_above: 40%
+    min_safe_hits: 2
+    target_elements: [水, 地, 無]
+  - skill: 暴風加農砲        # 風，單體連放
+    use_learned_max: true
+    sp_above: 20%
+    target_elements: [水]
+
+  - skill: 冰刃斬擊         # 水，以自己為中心 6 格
+    use_learned_max: true
+    sp_above: 20%
+    target_elements: [火, 地, 不死, 無, 毒, 暗, 聖, 念]
+
+  - skill: 暴風加農砲        # 距離太遠或冰打不動時用
+    use_learned_max: true
+    sp_above: 20%
+
+  # 三轉
+  - skill: 寒冰濃霧           # 三轉。先放這招，凍僵術的傷害會多一倍
+    use_learned_max: true
+    sp_above: 45%
+    min_safe_hits: 3
+    cooldown_sec: 8
+    target_elements: [火, 地, 無, 毒, 暗, 聖, 念, 不死]
+  - skill: 凍僵術          # 水，打目標周圍 5 格，三隻以上才放
+    use_learned_max: true
+    sp_above: 30%
+    min_safe_hits: 3
+    target_elements: [火]
+
+  - skill: 凍僵術          # 三隻以上才放
+    use_learned_max: true
+    sp_above: 35%
+    min_safe_hits: 3
+    target_elements: [地, 無, 毒, 暗, 聖, 念, 不死]
+
+  - skill: 靈魂連擊           # 四轉，念屬性單體
+    use_learned_max: true
+    sp_above: 20%
+  - skill: 靈魂爆炸         # 念，不用冷卻，三轉的主力
+    use_learned_max: true
+    sp_above: 20%
+
+  - skill: 連鎖電擊         # 風，會在附近的怪之間跳
+    use_learned_max: true
+    sp_above: 40%
+    target_elements: [水]
+
+  # 怪走近了先凍住。凍住的怪會變成水屬性，下一招用雷最痛
+  - skill: 冰凍術
+    use_learned_max: true
+    sp_above: 15%
+    dist_range: [0, 4]
+    cooldown_sec: 3
+    target_status_missing: [冰凍]
+    target_elements: [無, 地, 火, 風, 毒, 聖, 暗, 念]
+
+  - skill: 冰凍術          # 水屬性的怪貼上來也先凍住，雷鳴術才唸得完
+    use_learned_max: true
+    sp_above: 15%
+    dist_range: [0, 3]
+    min_aggressives: 1
+    cooldown_sec: 1    # 沒凍住就馬上再試
+    target_status_missing: [冰凍]
+    target_elements: [水]
+
+  # 二轉
+  - skill: 雷鳴術          # 風，學會後單體最痛
+    use_learned_max: true
+    sp_above: 25%
+    target_elements: [水]
+
+  - skill: 雷擊術          # 風，還沒學雷鳴術時用
+    use_learned_max: true
+    sp_above: 10%
+    target_elements: [水]
+
+  - skill: 聖靈召喚         # 怪貼上來時詠唱會被打斷，這招只要半秒
+    use_learned_max: true
+    sp_above: 5%
+    dist_range: [0, 3]
+    min_aggressives: 1
+
+  - skill: 暴風雪          # 水，打火屬性
+    use_learned_max: true
+    sp_above: 40%
+    target_elements: [火]
+    only_when_safe: true
+
+  - skill: 崩裂術          # 地
+    use_learned_max: true
+    sp_above: 25%
+    target_elements: [風, 火]
+
+  - skill: 暴風雪          # 怪還沒貼身時才放
+    use_learned_max: true
+    sp_above: 50%
+    only_when_safe: true
+    target_elements: [地, 無, 毒, 暗]
+
+  - skill: 雷鳴術
+    use_learned_max: true
+    sp_above: 30%
+    target_elements: [地, 無, 火, 毒, 暗, 聖, 念, 不死]
+
+  - skill: 怒雷強擊         # 風，兩隻以上在打你才放
+    use_learned_max: true
+    sp_above: 60%
+    min_aggressives: 2
+    target_elements: [水, 地]
+
+  # 一轉
+  - skill: 冰箭術          # 水
+    use_learned_max: true
+    sp_above: 10%
+    target_elements: [火, 地, 不死, 無, 毒, 暗, 聖, 念]
+
+  - skill: 雷擊術          # 還沒學冰箭術，或水屬性打不動時用
+    use_learned_max: true
+    sp_above: 10%
+
+  - skill: 冰箭術
+    use_learned_max: true
+    sp_above: 10%
+  - skill: 碧血隕石           # 三轉，火屬性範圍
+    use_learned_max: true
+    sp_above: 40%
+    target_elements: [不死]
+  - skill: 雷爆術             # 一轉，風屬性範圍，讀條很久
+    use_learned_max: true
+    sp_above: 40%
+    only_when_safe: true
+    target_elements: [水]

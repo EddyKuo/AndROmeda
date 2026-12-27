@@ -1,0 +1,136 @@
+# 祭司、神官三轉大主教。step 由上往下比對，先符合的先做。
+# 2188 前後包含兩段：先去許瓦格密爾泉祈禱，再回來找迪耶神父，任務視窗沒有變化，靠 order 記得；忘了就再去一次泉水，
+# 泉水會直接送回烏姆巴拉。
+# 女神的神殿 job3_arch02：檢查點會看身上有沒有古代卷軸、旁邊是不是卷軸叫出來的傭兵，不對就送回起點，所以一進場就要用卷軸。
+# 玩家打法：https://www.irowiki.org/wiki/Arch_Bishop_Job_Change_Guide （2026-12-26 讀）
+job: Arch_Bishop
+name: 大主教
+from: [High_Priest, Priest]
+also: [Arch_Bishop_T]
+quest_ids: [2187, 2188, 2189, 2190, 2191]
+ready: true
+script: npc/re/jobs/3-1/archbishop.txt
+pre:
+  skill_points: 0        # 開始、進神殿和最後都查
+  sex: any
+  other: [沒有傭兵, 沒有騎乘]
+  bring: []
+  empty_handed: false    # 只要負重留 200
+  zeny: 0
+  base_level: 99
+  job_level: 50
+steps:
+- when: {no_quest: true}
+  do: talk
+  npc: {name: 祈禱的神父, map: prt_church, x: 103, y: 88, touch: false}
+  nearest_town: prontera
+  answers:
+  - {zh: 要怎樣才能變成那樣呢？, en: "How do I become like that?"}
+  - {zh: 是，我想去。, en: "Yes I want to."}
+  next: {quest: 2187}
+  source: archbishop.txt（prt_church,103,88）
+- when: {quest: 2187}
+  do: talk
+  npc: {name: 迪耶神父, map: umbala, x: 139, y: 227, touch: false}
+  nearest_town: umbala
+  answers: []
+  inputs:
+  - {kind: text, value: "I'm here for the Holy Pilgrimage", ask: 嗯，我想跟您說……, ask_en: "Hmm, I wanted to tell you..."}
+  next: {quest: 2188, order: 1}
+  source: archbishop.txt（umbala,139,227）
+- when: {quest: 2188, order: 2}
+  do: talk
+  npc: {name: 迪耶神父, map: umbala, x: 139, y: 227, touch: false}
+  nearest_town: umbala
+  answers:
+  - {zh: 取消。, en: "Cancel."}
+  next: {quest: 2189}
+  source: archbishop.txt（umbala,139,227）
+- when: {quest: 2188, has: {523: 1}}
+  do: talk
+  takes: false
+  npc: {name: 許瓦格密爾泉, map: yggdrasil01, x: 220, y: 47, touch: true}
+  nearest_town: umbala
+  answers:
+  - {zh: 冥想之道。, en: "The way of meditation."}
+  inputs:
+  - {kind: text, value: sloth, free: true, ask: 我犯過什麼樣的過錯呢？, ask_en: "What kind of faults have I had?"}
+  next: {quest: 2188, order: 2, map: umbala, at: [138, 219]}
+  source: archbishop.txt（yggdrasil01,220,47）
+# 聖水沒有人賣也沒有怪掉（db/re），要學聖水製造（31），站在水裡用掉一個空瓶。迪耶神父附近就有水。
+- when: {quest: 2188, has: {713: 1}}
+  do: cast
+  skill: 31
+  water: true
+  at: {map: umbala, x: 137, y: 197}
+  nearest_town: umbala
+  gives: [{item: 523, count: 1}]
+  next: {has: {523: 1}}
+  source: db/re/skill_db.yml（AL_HOLYWATER，State Water）
+- when: {quest: 2188}
+  do: gather
+  items:
+  - {item: 713, count: 2, from: [], shop: {map: yuno, x: 218, y: 97}}
+  source: npc/merchants/shops.txt
+- when: {quest: 2189}
+  do: talk
+  npc: {name: 薇妞, map: hu_in01, x: 205, y: 204, touch: false}
+  nearest_town: hugel
+  answers:
+  - {zh: 跟她說話。, en: "Talk to her."}
+  - {zh: 夢？什麼樣的夢？, en: "A dream? What kind of dream?"}
+  - {zh: 我幫您去調查。, en: "I'll investgate for you."}
+  next: {quest: 2190}
+  source: archbishop.txt（hu_in01,205,204）
+
+# --- 女神的神殿 ---
+- when: {quest_any: [2190, 2191], map: job3_arch01}
+  do: talk
+  away_s: 680              # 有人在考時躲起來，最多 605 秒
+  retry: 10
+  wait_s: 20
+  npc: {name: 巴基力, map: job3_arch01, x: 29, y: 34, touch: false}
+  answers:
+  - {zh: 是, en: "Yes"}
+  - {zh: 要怎麼做？, en: "How can I do that?"}
+  needs_room: {slots: 4, weight: 200}
+  strips: true             # 身上的裝備會全部脫下來
+  next: {quest: 2191, map: job3_arch02, at: [119, 49]}
+  source: archbishop.txt（job3_arch01,29,34）
+- when: {quest: 2191, map: job3_arch02}
+  do: trial
+  trial: |
+    限時 10 分鐘。進場拿到卷軸 12381，馬上用掉，叫出巴基力的分身（傭兵 2037）再往前走。
+    一路跑到 (113,322-332) 打倒巴基力的惡夢（2036，11,780 HP，不死屬性 3，攻擊 1014），解除傭兵契約才能和 (113,327) 的巴基力說話，
+    拿到卷軸 12382，叫出第二個分身（2038），再跑到 (239-249,41-51) 打倒第二隻。這次不用解除傭兵。
+    和 (244,46) 的巴基力說話後跑到 (279,234)，路上的史古苟和佛路斯不用打。時間到或死亡都從頭來。
+  trial_data:
+    kind: errand
+    map: job3_arch02
+    start: [119, 49]
+    out: [job3_arch01, 29, 29]
+    limit_s: 600
+    acts:
+    # 惡夢是不死屬性，治癒術不用詠唱、打一下就是一成五；轉生術要唱一秒，被牠一下一千打斷就白唱了。
+    - {text: 用古代卷軸叫出巴基力的分身, use: 12381}
+    - {text: 打倒第一個巴基力的惡夢, prefer: [{skill: 28}], kill: [2036], to: [113, 326], near: 4, then: [113, 327]}
+    - {text: 解除傭兵契約, dismiss: true}
+    - {text: 和巴基力說話, to: [113, 327], gives: 12382}
+    - {text: 用新的卷軸叫出分身, use: 12382, begun: 12382}
+    - {text: 打倒第二個巴基力的惡夢, prefer: [{skill: 28}], kill: [2036], to: [244, 46], near: 4, then: [244, 46]}
+    - {text: 和巴基力說話, to: [244, 46], gives: 2798}
+    - {text: 跑到神殿中央, to: [279, 234], near: 3, last: true, begun: 2798}
+  next: {job: Arch_Bishop}
+  source: archbishop.txt（job3_arch02）
+- when: {quest_any: [2190, 2191]}
+  do: talk
+  npc: {name: 巴基力的幻影, map: odin_tem02, x: 281, y: 275, comes_out: [282, 263], touch: false}
+  nearest_town: odin_tem02
+  fight_back: true         # 從入口走到幻影要兩百多格，沿路都是一下五千的女武神
+  answers:
+  - {zh: 觸碰巴基力的幻影。, en: "Touch Valkyrie's Illusion."}
+  next: {map: job3_arch01, at: [29, 29]}
+  source: archbishop.txt（odin_tem02,282,263 和 281,275）
+never_sell: [523, 713, 2798, 6154, 12381, 12382]
+reward: [{item: 5747, count: 1}, {item: 2795, count: 1}]
+hard: 女神的神殿有 10 分鐘限制，路上的怪要跑過去，被打死或走錯就從頭來。

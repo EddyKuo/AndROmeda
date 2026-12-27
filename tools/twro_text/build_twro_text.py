@@ -168,10 +168,11 @@ def main():
                 line = line.rstrip("\r\n")
                 # Rows still to translate (empty Chinese) are left out.
                 # twro-text-all adds talk / sys / name rows (three cells) and
+                # foe <English> <Chinese> (a name a script gives one monster) and
                 # mobname <id> <English> <Chinese> for monsters twRO's
                 # navi_mob_tw.lub lacks (its own name stays first). {keep}
                 # marks a row left in English on purpose (tools/twro_text/twro_text_check.py).
-                if line.startswith(("say\t", "menu\t", "term\t", "talk\t", "sys\t", "name\t")) and \
+                if line.startswith(("say\t", "menu\t", "term\t", "talk\t", "sys\t", "name\t", "foe\t")) and \
                         line.count("\t") == 2 and line.split("\t")[2] not in ("", "{keep}"):
                     out.append(line)
                     dialogue += 1

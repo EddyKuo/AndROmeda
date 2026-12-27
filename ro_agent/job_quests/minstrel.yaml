@@ -1,0 +1,263 @@
+# 宮廷樂師（三轉）。格式見 README.md。
+# 每一步都有自己的任務編號，所以斷線、死掉都能接下去。NPC 變數 job_min 從 1 走到 28，和任務編號同步，
+# 只有兩段看不出來：許埃爾的音癡（7、8 都是 11141），和冰洞、普隆德拉一連串踩了就傳的點。
+job: Minstrel
+name: 宮廷樂師
+from: [Bard, Clown]
+also: [Minstrel_T]
+quest_ids: [11135, 11136, 11137, 11138, 11139, 11140, 11141, 11142, 11143, 11144, 11145, 11146, 11147, 11148, 11149,
+  11150, 11151, 11152, 11153, 11154]
+script: npc/re/jobs/3-2/minstrel.txt
+more_scripts: [npc/airports/hugel.txt, npc/quests/thana_quest.txt]
+ready: true
+player: 要跑遍大半個世界，準備 6,200 Zeny 搭飛空艇和進薩納托斯之塔，還要打倒 33 隻玩偶熊（91 級），帶回復藥水。
+leave: minstrels        # 轉完站在沒有路出去的房間，再找他一次就會送我們出來
+pre:
+  base_level: 99
+  job_level: 50
+  skill_points: 0      # 最後在普隆德拉才查，報名時不查
+  sex: male
+  other: []
+  bring: []
+  empty_handed: false
+  zeny: 6200
+never_sell: [6270, 6271]
+steps:
+- name: 艾爾貝塔的卡利安
+  when: {no_quest: true}
+  do: talk
+  npc: &alberta {name: 吟遊詩人, map: alberta, x: 196, y: 133, touch: false}
+  nearest_town: alberta
+  answers:
+  - {zh: 好。, en: Ok.}
+  next: {quest: 11135}
+  source: minstrel.txt:20-140
+- name: 熱心的女人
+  when: {quest: 11135}
+  do: talk
+  npc: {name: 熱心的女人, map: prontera, x: 141, y: 97, touch: false}
+  nearest_town: prontera
+  answers: []
+  next: {quest: 11136}
+  source: minstrel.txt:253-285
+- name: 戴眼鏡的人
+  when: {quest: 11136}
+  do: talk
+  npc: {name: 戴眼鏡的人, map: prontera, x: 140, y: 331, touch: false}
+  nearest_town: prontera
+  answers: []
+  next: {quest: 11137}
+  source: minstrel.txt:287-319
+- name: 道具店前的女人
+  when: {quest: 11137}
+  do: talk
+  npc: {name: 女人, map: prontera, x: 146, y: 218, touch: false}
+  nearest_town: prontera
+  answers: []
+  next: {quest: 11138}
+  source: minstrel.txt:321-350
+- name: 回報卡利安
+  when: {quest: 11138}
+  do: talk
+  npc: *alberta
+  nearest_town: alberta
+  answers: []
+  next: {quest: 11139}
+  source: minstrel.txt:160-190
+# 卡利安在國內線的飛空艇上。許埃爾的碼頭踩上去付錢就上船，不用等船靠岸；別的城市要等。
+- name: 許埃爾的飛空艇碼頭
+  when: {quest: 11139, not_map: airplane}
+  do: talk
+  npc: {name: 登船口, map: hugel, x: 178, y: 142, touch: true}
+  nearest_town: hugel
+  answers:
+  - {zh: 是, en: "Yes"}
+  next: {quest: 11139, map: airplane, at: [244, 58]}
+  source: airports/hugel.txt:16-40
+- name: 飛空艇上的卡利安
+  when: {quest: 11139, map: airplane}
+  do: talk
+  npc: {name: 卡利安, map: airplane, x: 222, y: 67, touch: false}
+  answers: []
+  next: {quest: 11140, map: hu_in01, at: [267, 8]}
+  source: minstrel.txt:352-371
+- name: 旅館裡的卡利安
+  when: {quest: 11140}
+  do: talk
+  npc: &inn {name: 卡利安, map: hu_in01, x: 267, y: 5, touch: false}
+  nearest_town: hugel
+  answers: []
+  next: {quest: 11141}
+  source: minstrel.txt:373-400
+- name: 酒館的音癡
+  when: {quest: 11141}
+  do: talk
+  npc: {name: 音癡, map: hu_in01, x: 361, y: 103, touch: false}
+  nearest_town: hugel
+  retry: 6
+  how: 第一次聽他說故事，第二次聽他唱歌；聽完 HP 和 SP 會少 90%
+  answers:
+  - {zh: 繼續聽下去。, en: Keep listening.}
+  next: {quest: 11142}
+  source: minstrel.txt:478-690
+- name: 告訴卡利安
+  when: {quest: 11142}
+  do: talk
+  npc: *inn
+  nearest_town: hugel
+  answers: []
+  next: {quest: 11143}
+  source: minstrel.txt:414-465
+- name: 薩納托斯之塔的看守人
+  when: {quest: 11143, not_map: tha_scene01}
+  do: talk
+  npc: {name: 塔的看守人, map: hu_fild01, x: 140, y: 163, touch: false}
+  nearest_town: hu_fild01
+  fight_back: true             # 黃諾博斯和諾博斯會成群追過來
+  how: 入場費 5,000 Zeny
+  answers:
+  - {zh: 進入塔內, en: Enter the tower}
+  - {zh: 進入, en: Enter}
+  next: {quest: 11143, map: tha_scene01, at: [131, 220]}
+  source: quests/thana_quest.txt:18-140
+- name: 薩納托斯之塔前面的紙條
+  when: {quest: 11143, map: tha_scene01}
+  do: talk
+  npc: {name: 紙條, map: tha_scene01, x: 140, y: 200, touch: true}
+  reach: 3
+  answers: []
+  next: {quest: 11144}
+  source: minstrel.txt:712-745
+- name: 朱諾的照相館
+  when: {quest: 11144}
+  do: talk
+  npc: {name: 喀立克, map: yuno, x: 143, y: 170, touch: false}
+  nearest_town: yuno
+  answers: []
+  next: {quest: 11145}
+  source: minstrel.txt:830-920
+- name: 交出玩偶熊
+  when: {quest: 11145, hunted: true}
+  do: talk
+  npc: {name: 小女孩, map: lighthalzen, x: 155, y: 119, touch: true}
+  nearest_town: lighthalzen
+  reach: 3
+  answers: []
+  next: {quest: 11146}
+  source: minstrel.txt:940-1020
+- name: 玩偶熊 33 隻
+  when: {quest: 11145}
+  do: gather
+  items:
+  - {kill: 1622, quest: 11145, count: 33, from: [{map: ein_fild03}]}
+  source: quest_db 11145
+- name: 冰洞
+  # 踩了就一站一站往裡面傳，最後一站扣 90% HP、送到拉赫的旅館。中途停住，就去踩別的點。
+  when: {quest: 11146}
+  do: warp
+  npc: {name: 冰洞的腳印, map: ice_dun01, x: 157, y: 15, touch: true}
+  nearest_town: ice_dun01
+  reach: 2
+  retry: 24
+  also:
+  - {name: 冰洞的腳印, map: ice_dun01, x: 157, y: 23, touch: true}
+  - {name: 冰洞的腳印, map: ice_dun01, x: 141, y: 41, touch: true}
+  - {name: 冰洞的腳印, map: ice_dun01, x: 120, y: 35, touch: true}
+  - {name: 冰洞的腳印, map: ice_dun01, x: 104, y: 30, touch: true}
+  - {name: 冰洞的腳印, map: ice_dun01, x: 86, y: 23, touch: true}
+  - {name: 冰洞的腳印, map: ice_dun01, x: 75, y: 19, touch: true}
+  - {name: 冰洞的腳印, map: ice_dun01, x: 56, y: 12, touch: true}
+  - {name: 冰洞的腳印, map: ice_dun01, x: 29, y: 26, touch: true}
+  - {name: 冰洞的腳印, map: ice_dun01, x: 25, y: 46, touch: true}
+  - {name: 冰洞的腳印, map: ice_dun01, x: 20, y: 66, touch: true}
+  - {name: 冰洞的腳印, map: ice_dun01, x: 22, y: 85, touch: true}
+  in_turn: true
+  next: {quest: 11147, map: ra_in01, at: [361, 129]}
+  source: minstrel.txt:1031-1280
+- name: 拉赫旅館的老婆婆
+  when: {quest: 11147}
+  do: talk
+  npc: {name: 老婆婆, map: ra_in01, x: 358, y: 130, touch: false}
+  nearest_town: rachel
+  answers: []
+  next: {quest: 11148}
+  source: minstrel.txt:1300-1360
+- name: 獨木舟
+  when: {quest: 11148}
+  do: talk
+  npc: {name: 告示, map: ve_fild07, x: 131, y: 132, touch: false}
+  nearest_town: veins
+  answers:
+  - {zh: 搭獨木舟。, en: Take the kayak.}
+  - {zh: 把水倒掉。, en: Throw the water out.}
+  next: {quest: 11149, map: comodo, at: [184, 108]}
+  source: minstrel.txt:1375-1480
+- name: 克魔島的岸邊
+  when: {quest: 11149}
+  do: talk
+  npc: {name: 卡利安, map: comodo, x: 184, y: 108, touch: true}
+  nearest_town: comodo
+  reach: 2
+  answers: []
+  next: {quest: 11150}
+  source: minstrel.txt:1482
+- name: 獨木舟高手
+  when: {quest: 11150}
+  do: talk
+  npc: {name: 獨木舟高手, map: comodo, x: 192, y: 119, touch: false}
+  nearest_town: comodo
+  answers: []
+  next: {quest: 11151}
+  source: minstrel.txt
+- name: 烤肉的女人
+  when: {quest: 11151}
+  do: talk
+  npc: {name: 烤肉的女人, map: comodo, x: 159, y: 316, touch: false}
+  nearest_town: comodo
+  answers: []
+  next: {quest: 11152}
+  source: minstrel.txt
+- name: 衣斯市綠洲旁的消息
+  when: {quest: 11152}
+  do: talk
+  npc: {name: 卡利安, map: moc_fild16, x: 206, y: 232, touch: true}
+  nearest_town: moc_fild16
+  reach: 3
+  answers:
+  - {zh: 接受。, en: Accept.}
+  next: {quest: 11153}
+  source: minstrel.txt
+- name: 艾爾帕蘭的鐘塔
+  when: {quest: 11153}
+  do: talk
+  npc: {name: 卡利安, map: aldebaran, x: 140, y: 130, touch: true}
+  nearest_town: aldebaran
+  reach: 3
+  answers: []
+  next: {quest: 11154}
+  source: minstrel.txt
+- name: 普隆德拉的城門
+  when: {quest: 11154, not_map: prt_in}
+  do: talk
+  npc: {name: 卡利安, map: prontera, x: 155, y: 40, touch: true}
+  nearest_town: prontera
+  retry: 10
+  also:
+  - {name: 卡利安, map: prontera, x: 155, y: 42, touch: true}
+  - {name: 卡利安, map: prontera, x: 155, y: 44, touch: true}
+  - {name: 卡利安, map: prontera, x: 155, y: 46, touch: true}
+  - {name: 卡利安, map: prontera, x: 155, y: 48, touch: true}
+  in_turn: true
+  answers: []
+  needs_room: {slots: 2, weight: 350}
+  next: {quest: 11154, map: prt_in, at: [101, 174]}
+  source: minstrel.txt
+- name: 宮廷樂師宋
+  when: {quest: 11154, map: prt_in}
+  do: talk
+  npc: {name: 卡利安, map: prt_in, x: 94, y: 172, touch: false}
+  nearest_town: prontera
+  answers: []
+  needs_room: {slots: 2, weight: 350}
+  next: {job: Minstrel}
+  source: minstrel.txt

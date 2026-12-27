@@ -5,6 +5,7 @@
 
 #include "connect_timing.hpp"
 #include "utf8_args.hpp"
+#include "ro/data_files.hpp"
 #include "ro/net.hpp"
 #include "ro/protocol.hpp"
 
@@ -180,16 +181,9 @@ int main(int argc, char** argv) try {
         }
     }
     // Beside the program, up to three parents and the working directory.
-    std::vector<std::filesystem::path> bases;
     std::error_code error;
-    auto dir = std::filesystem::absolute(ro_tools::utf8_path(args.empty() ? std::string{} : args[0]), error)
-                   .parent_path();
-    for (int i = 0; i < 4 && !dir.empty(); ++i) {
-        bases.push_back(dir);
-        if (dir.parent_path() == dir) break;
-        dir = dir.parent_path();
-    }
-    bases.push_back(std::filesystem::current_path());
+    const auto bases = ro::data::bases(
+        std::filesystem::absolute(ro_tools::utf8_path(args.empty() ? std::string{} : args[0]), error).parent_path());
     const auto table = options.lengths_file.empty() ? ro::net::find_packet_lengths(bases)
                                                     : ro_tools::utf8_path(options.lengths_file);
     if (table.empty()) {

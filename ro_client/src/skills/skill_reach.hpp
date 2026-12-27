@@ -22,6 +22,7 @@
 
 #include <algorithm>
 #include <cmath>
+#include <cstdint>
 #include <cstdlib>
 #include <optional>
 #include <vector>
@@ -65,6 +66,37 @@ inline constexpr std::size_t max_steps = 30;
     const auto last = std::min(path.size() - 1, max_steps);
     for (std::size_t i = 1; i <= last; ++i) {
         if (in_range(path[i], target, range)) return path[i];
+    }
+    return path[last];
+}
+
+// Whether nothing stands between two cells. blocks(cell): a shot does not pass there. The cells of the line are the
+// ones a straight line of max(|dx|, |dy|) steps goes through; rathena asks the same before every blow
+// (unit_attack_timer_sub, path_search_long) and drops the attack without an answer, so a walk must not end behind a wall.
+template <class Blocks> [[nodiscard]] bool clear_shot(ro::GridPoint from, ro::GridPoint to, const Blocks& blocks) {
+    const int steps = distance(from, to);
+    for (int i = 1; i < steps; ++i) {
+        const auto at = [&](std::uint32_t a, std::uint32_t b) {
+            return std::uint32_t(std::lround(double(a) + (double(b) - double(a)) * i / steps));
+        };
+        if (blocks(ro::GridPoint{at(from.x, to.x), at(from.y, to.y)})) return false;
+    }
+    return true;
+}
+
+// Where to walk when the server says the target of an attack is too far (ZC_ATTACK_FAILURE_FOR_DISTANCE): along path
+// (from the hero, both ends included) to the first cell the weapon reaches the target from, and no nearer: a bow is
+// not carried up to the monster. At least one step, since the server just refused from here. Counted in square
+// distance as well, so that a melee weapon ends on the neighbouring cell. nullopt: already beside it.
+template <class Blocks>
+[[nodiscard]] std::optional<ro::GridPoint> attack_goal(const std::vector<ro::GridPoint>& path, ro::GridPoint target,
+                                                       int range, const Blocks& blocks) {
+    if (path.size() < 3) return std::nullopt;
+    const auto last = std::min(path.size() - 2, max_steps);
+    for (std::size_t i = 1; i <= last; ++i) {
+        if (distance(path[i], target) <= range && in_range(path[i], target, range) && clear_shot(path[i], target, blocks)) {
+            return path[i];
+        }
     }
     return path[last];
 }

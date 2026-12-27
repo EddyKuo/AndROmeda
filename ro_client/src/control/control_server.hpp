@@ -41,6 +41,7 @@ struct Limits {
 // A request the game thread answers. Exactly one of answer() / fail() once.
 struct Pending {
     Json request;
+    std::uint64_t connection = 0; // Server::connection() it came over
     std::promise<Json> reply;
     void answer(Json result);
     void fail(const std::string& code, const std::string& message);
@@ -63,6 +64,9 @@ public:
     [[nodiscard]] const std::string& token() const { return token_; }
     [[nodiscard]] const std::string& mode() const { return mode_; }
 
+    // The connection there is now, another number for each; 0 when nobody is connected.
+    [[nodiscard]] std::uint64_t connection() const { return connection_; }
+
     // The commands a mode may use (also what the MCP adapter lists).
     static std::set<std::string> commands(const std::string& mode);
 
@@ -80,6 +84,8 @@ private:
     std::uint16_t port_ = 0;
     std::string token_;
     std::atomic<bool> stopping_{false};
+    std::atomic<std::uint64_t> connection_{0};
+    std::uint64_t connections_ = 0; // so far (server thread)
     std::thread thread_;
     std::mutex queue_mutex_;
     std::deque<std::unique_ptr<Pending>> queue_;

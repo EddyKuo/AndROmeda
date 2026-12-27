@@ -3,6 +3,7 @@
 #include "render/text.hpp"
 #include "ui/ui.hpp"
 
+#include "ro/protocol.hpp"
 #include "ro/texture.hpp"
 
 #include <array>
@@ -20,6 +21,7 @@ public:
         std::string name;
         const ro::TextureImage* icon = nullptr;
         std::uint32_t amount = 0;
+        ro::protocol::InventoryItem item; // for its hover box and information
     };
     struct Side {
         std::vector<Entry> items;
@@ -40,6 +42,9 @@ public:
     [[nodiscard]] int height() const;
     [[nodiscard]] bool contains(float mx, float my) const;
     [[nodiscard]] Part pick(float mx, float my) const;
+    // The offered item (either side) under a screen point; Trade.js shows its
+    // name on hover and its ItemInfo on a right click.
+    [[nodiscard]] const Entry* item_at(float mx, float my) const;
     [[nodiscard]] std::array<float, 2> button_centre(Part part) const;
     [[nodiscard]] bool enabled(Part part) const;
     const ro::RasterImage& image(const TextRenderer& text);

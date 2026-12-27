@@ -1,0 +1,105 @@
+# yaml-language-server: $schema=../../schemas/job.schema.json
+# ============================================================================
+# 跆拳少年少女 → 拳聖 → 拳皇 → 天帝（太陽）
+#
+# 月光路線請改用 taekwon_moon.yaml。
+# 指定地圖和怪物的技能（感覺、憎惡）改了就很難重來，請自己用，這裡不會幫你用。
+# 還沒學會的技能會自動略過。不想用的招，在那幾行前面加 #。
+#
+# 適合什麼地圖和怪：要貼身打，所以找一次來一兩隻的近戰怪。
+#   天帝   200～215 級   verus01 的綠惡靈之霧、修復機器人、探索機器人，這裡實測過
+# 不適合：HP 上百萬的四轉地圖（商店等級的裝備打不動）、一次圍上來四隻以上的怪、王。
+# 二轉前靠普攻接腳技；三轉後靠技能，SP 不夠就坐下，所以要把 sit_auto 打開。
+# ============================================================================
+
+combat:
+  preferred_distance: 1
+  max_distance: 9               # 飛腳踢的距離
+  kite_when_closer_than: 0
+  basic_attack_fallback: true
+
+buffs:
+  - skill: 太陽英姿             # 三轉。三種英姿同時只能有一種
+    use_learned_max: true
+    sp_above: 25%
+    when_status_missing: [太陽英姿]
+
+
+  - skill: 太陽光輝
+    use_learned_max: true
+    sp_above: 40%
+    when_status_active: [太陽英姿]
+    when_status_missing: [太陽光輝]
+
+  - skill: 天氣地神             # 四轉，要用掉 120 點 AP
+    use_learned_max: true
+    sp_above: 25%
+    ap_above: 119
+    when_status_missing: [天氣地神]
+
+  - skill: 迴旋準備             # 準備是開關，開著就不用再放
+    use_learned_max: true
+    when_status_missing: [迴旋準備]
+
+  - skill: 踢準備
+    use_learned_max: true
+    when_status_missing: [踢準備]
+
+  - skill: 還擊準備
+    use_learned_max: true
+    when_status_missing: [還擊準備]
+
+combo_skills:
+  - skill: 太陽爆炸             # 三轉，以自己為中心，只能接在紅焰腳後面
+    use_learned_max: true
+    after_skill: 紅焰腳
+    sp_above: 30%
+
+  # 開著準備打普攻，有機率可以接腳技
+  - skill: 迴旋踢               # 踢周圍 2 格
+    use_learned_max: true
+    after_skill: 迴旋準備
+    sp_above: 10%
+
+  - skill: 轉身踢
+    use_learned_max: true
+    after_skill: 踢準備
+    sp_above: 10%
+
+  - skill: 還擊踢
+    use_learned_max: true
+    after_skill: 還擊準備
+    sp_above: 10%
+
+attack_skills:
+  # 四轉。每放一次天地一陽，太陽就往前走一步：日出、正午、日落。前兩招要在對的時候才放得出來
+  - skill: 天氣神陽             # 有天氣地神時最痛的一招
+    use_learned_max: true
+    sp_above: 20%
+    when_status_active: [天氣地神]
+
+  - skill: 天晨一陽             # 實測同樣的 SP，傷害約是天陽的三倍，所以排前面
+    use_learned_max: true
+    sp_above: 20%
+    when_status_active: [EFST_RISING_SUN, EFST_NOON_SUN, EFST_SKY_ENCHANT]
+
+  - skill: 天陽
+    use_learned_max: true
+    sp_above: 20%
+    when_status_active: [EFST_NOON_SUN, EFST_SUNSET_SUN]
+
+  - skill: 天地一陽
+    use_learned_max: true
+    sp_above: 30%
+
+  # 三轉，要先有太陽英姿
+  - skill: 紅焰腳
+    use_learned_max: true
+    sp_above: 25%
+    when_status_active: [太陽英姿]
+
+  # 一轉
+  - skill: 飛腳踢               # 會跳到目標旁邊
+    use_learned_max: true
+    sp_above: 30%
+    dist_range: [2, 9]

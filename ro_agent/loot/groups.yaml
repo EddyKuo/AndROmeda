@@ -1,0 +1,1468 @@
+# 掉落物分組：哪些存倉、哪些賣掉。tools/datagen/build_agent_keep.py 由這份檔案產生
+#   ro_agent/src/ro_agent/rules/keep_table.py（程式讀的表）
+#   ro_agent/presets/keep_list.txt（玩家看的「範本/存賣清單.txt」）
+#
+# 每一組：
+#   do     store = 預設存倉，sell = 預設賣掉。玩家可以在 YAML 設定裡用「@組名」改掉。
+#   about  一句話說明這組是什麼、為什麼存或賣。
+#   parts  同一個理由的物品放在一起。why 是理由，source 是根據（rathena: 開頭的是 rAthena 裡的檔案，
+#          其餘是這個 repo 的檔案或網址），most 是最多留幾個，all 是全部都留。
+#          物品寫成「中文名 #id」，要用不同的數量就寫 { "中文名 #id": 數量 }。
+#
+# 一件物品只能在一組。卡片一律不賣，不要列進來。沒有列到的雜物和裝備照 @others、@equipment 的設定走。
+# 完整的根據、網址和讀取日期在 docs/1-guide/12-agent-leveling/12d-what-to-keep.md。
+
+精煉材料:
+  do: store
+  about: 精煉武器和防具用的金屬，存倉。
+  parts:
+    - why: 武器和防具精煉都要用，舊武器換成有洞的也要它
+      source: [rathena:db/re/refine.yml, rathena:npc/merchants/socket_enchant.txt, https://irowiki.org/wiki/Refinement_System, https://irowiki.org/wiki/Socket_Enchant]
+      most: 60
+      items:
+        - "神之金屬 #984"
+        - "鋁 #985"
+    - why: 5 個可以換 1 個神之金屬或鋁
+      source: [rathena:npc/merchants/refine.txt, https://irowiki.org/wiki/Refinement_System]
+      most: 50
+      items:
+        - "神之金屬原石 #756"
+        - "鋁原石 #757"
+    - why: 精煉一、二級武器用。商店買得到，留一些就好
+      source: [rathena:db/re/refine.yml]
+      most: 20
+      items:
+        - "強化武器金屬-級數一 #1010"
+        - "強化武器金屬-級數二 #1011"
+    - why: +10 以上精煉用
+      source: [rathena:db/re/refine.yml, https://irowiki.org/wiki/Refinement_System, https://freyawiki.ragnarevival.com/guides/muhro/quick_newbie_guide]
+      most: 20
+      items:
+        - "鈣礦石 #6223"
+        - "鈽鐳礦石 #6224"
+    - why: 加 50,000 Zeny 可以換成鈣礦石
+      source: [rathena:npc/re/merchants/barters/refine.yml]
+      most: 10
+      items:
+        - "精製鈽鐳 #6090"
+    - why: 影子裝備和第 17 章以後的裝備精煉、附魔用，商店不收
+      source: [rathena:db/re/item_enchant.yml]
+      most: all
+      items:
+        - "影子神秘原石 #25728"
+        - "影子神秘金屬 #25729"
+        - "鍺金原石 #25730"
+        - "鍺金石 #25731"
+
+屬性石:
+  do: store
+  about: 四種屬性的礦石和原石，做屬性箭、卷軸和召喚精靈用，存倉。
+  parts:
+    - why: 做屬性箭矢和屬性卷軸，10 個合成 1 個原石
+      source: [rathena:db/create_arrow_db.yml, rathena:db/re/produce_db.txt, https://irowiki.org/wiki/Arrow_Crafting]
+      most: 30
+      items:
+        - "火靈礦石 #990"
+        - "水靈礦石 #991"
+        - "風靈礦石 #992"
+        - "地靈礦石 #993"
+    - why: 拳聖轉職各要 1 個，也能做屬性武器和屬性箭矢
+      source: [rathena:db/create_arrow_db.yml, rathena:db/re/produce_db.txt, rathena:npc/jobs/2-1e/StarGladiator.txt, https://freyawiki.ragnarevival.com/guides/muhro/quick_newbie_guide]
+      most: 10
+      items:
+        - "火靈原石 #994"
+        - "水靈原石 #995"
+        - "風靈原石 #996"
+        - "土靈原石 #997"
+
+製作材料:
+  do: store
+  about: 鍛造、製藥、盧恩石、做毒和放技能要用的材料，存倉。
+  parts:
+    - why: 鍛造武器的底材，鐵匠要用很多
+      source: [rathena:db/re/produce_db.txt]
+      most: 50
+      items:
+        - { "鐵 #998": 100 }
+        - { "鋼鐵 #999": 30 }
+        - { "鐵礦石 #1002": 100 }
+        - "煤礦 #1003"
+    - why: 鍛造強力武器用，10 個粉末做 1 個角
+      source: [rathena:db/re/produce_db.txt]
+      most: 100
+      items:
+        - { "星星的角 #1000": 5 }
+        - { "星星的粉末 #1001": 20 }
+    - why: 鐵匠和鍊金術師的轉職、四級武器任務和鍛造要用
+      source: [rathena:db/re/produce_db.txt, rathena:npc/quests/lvl4_weapon_quest.txt]
+      most: 2
+      items:
+        - "高級鐵砧 #1005"
+    - why: 法師系、服事系很多技能一次用掉一個
+      source: [rathena:db/re/skill_db.yml]
+      most: 50
+      items:
+        - "黃色魔力礦石 #715"
+        - "紅色魔力礦石 #716"
+        - "藍色魔力礦石 #717"
+    - why: 獵人和巡守放陷阱用，商店不收
+      source: [rathena:db/re/skill_db.yml]
+      most: all
+      items:
+        - "設置用陷阱道具 #1065"
+        - "特殊合金陷阱 #7940"
+    - why: 撒水祈福、聖靈降臨祈禱和虔誠這三個技能要用
+      source: [rathena:db/re/skill_db.yml]
+      most: 50
+      items:
+        - "聖水 #523"
+    - why: 易燃之網要用，智者的技能
+      source: [rathena:db/re/skill_db.yml]
+      most: 50
+      items:
+        - "蜘蛛絲 #1025"
+    - why: 基因學者的技能用，商店沒有賣
+      source: [rathena:db/re/skill_db.yml]
+      most: 20
+      items:
+        - "炸藥粉 #6213"
+        - "煙幕粉 #6214"
+        - "催淚瓦斯 #6215"
+        - "油瓶 #6216"
+        - { "曼陀羅魔花盆 #6217": 10 }
+    - why: 吟遊詩人和舞孃三轉以後的技能用
+      source: [rathena:db/re/skill_db.yml]
+      most: 20
+      items:
+        - "傷心淚水 #6144"
+    - why: 盧恩騎士做盧恩石用，一顆要一兩個
+      source: [rathena:db/re/produce_db.txt, https://www.inven.co.kr/board/ro/1951/4772]
+      most: 20
+      items:
+        - "光粒 #7938"
+        - "古老樹枝 #7939"
+        - { "老舊魔法圖 #7099": 10 }
+    - why: 盧恩石的底材，商店不收
+      source: [rathena:db/re/produce_db.txt, https://www.inven.co.kr/board/ro/1951/4772, https://hazyforest.com/zeny_guide]
+      most: all
+      items:
+        - "高級盧恩原石 #12734"
+        - "古代盧恩原石 #12735"
+        - "神秘盧恩原石 #12736"
+        - "珍貴盧恩原石 #12738"
+    - why: 十字斬首者做毒用，商店不收
+      source: [rathena:db/re/produce_db.txt]
+      most: all
+      items:
+        - "毒夾竹桃 #7932"
+        - "毒馬櫻丹 #7933"
+        - "毒香草 #7934"
+        - "蛇足毒草 #7935"
+        - "毒山莨菪 #7936"
+        - "大王黛粉毒葉 #7937"
+    - why: 鍊金術師做鹽酸瓶、護貝藥、植物瓶和刺錘瓶用
+      source: [rathena:db/re/produce_db.txt]
+      most: 30
+      items:
+        - "不死心臟 #929"
+        - "人魚之心 #950"
+        - "酒精 #970"
+        - "卡勒波迪藥水 #972"
+        - "噬人樹花 #1032"
+        - "茲諾克之牙 #1044"
+        - "血管 #1050"
+        - "腦管 #1051"
+        - "透明之布 #1059"
+        - "魔女之星沙 #1061"
+        - "空藥瓶 #1093"
+    - why: 日影忍者和機匠的技能、裝置膠囊用
+      source: [rathena:db/re/skill_db.yml, rathena:db/re/produce_db.txt]
+      most: 5
+      items:
+        - "神之金屬錘子 #615"
+    - why: 十字斬首者做麻醉、麻痺和熱病之毒用，一次要 10 到 20 個
+      source: [rathena:db/re/produce_db.txt, https://www.inven.co.kr/board/ro/1951/4772]
+      most: 20
+      items:
+        - "粘稠的毒 #7565"
+        - "牛蛙之皮 #7155"
+        - "虎蜥皮 #7003"
+
+製箭材料:
+  do: store
+  about: 弓箭手用「製作箭矢」做箭，一個可以換幾十到幾百支。每種留到夠做約 3,000 支，存倉。
+  parts:
+    - why: 做火箭矢
+      source: [rathena:db/create_arrow_db.yml, https://irowiki.org/wiki/Arrow_Crafting]
+      most: all
+      items:
+        - { "火柴 #7035": 3 }
+        - { "燃燒一半的木材 #7068": 12 }
+        - { "燃燒的心臟 #7097": 20 }
+        - { "火種 #7098": 30 }
+        - { "火龍的麟片 #7451": 10 }
+    - why: 做水靈箭矢
+      source: [rathena:db/create_arrow_db.yml, https://irowiki.org/wiki/Arrow_Crafting]
+      most: all
+      items:
+        - { "鰓刺 #956": 20 }
+        - { "人魚之牙 #1053": 10 }
+        - { "卡崙之牙 #7036": 10 }
+        - { "冰塊一角 #7066": 30 }
+        - { "冰心臟 #7561": 30 }
+    - why: 做地靈箭矢，還有昏迷箭矢
+      source: [rathena:db/create_arrow_db.yml, https://irowiki.org/wiki/Arrow_Crafting]
+      most: all
+      items:
+        - { "石頭一角 #7067": 30 }
+    - why: 做影子箭矢
+      source: [rathena:db/create_arrow_db.yml, https://irowiki.org/wiki/Arrow_Crafting]
+      most: all
+      items:
+        - { "傲慢之像 #7019": 3 }
+        - { "鐘塔鑰匙 #7027": 30 }
+        - { "無顱武士的鎧甲一角 #7210": 20 }
+        - { "黑色水晶碎片 #7315": 30 }
+        - { "黑暗的意志 #7340": 30 }
+        - { "黑暗的盧恩 #7511": 10 }
+        - { "紅色黑暗的意志 #7566": 15 }
+        - { "搖晃的骷髏 #7752": 30 }
+    - why: 做神之金屬箭矢，攻擊力 50
+      source: [rathena:db/create_arrow_db.yml, https://irowiki.org/wiki/Arrow_Crafting]
+      most: all
+      items:
+        - { "老舊劍柄 #7022": 3 }
+        - { "鐘塔之鑰 #7026": 30 }
+        - { "骷髏鎧甲的一角 #7450": 6 }
+    - why: 做銳利箭矢，爆擊率加 20
+      source: [rathena:db/create_arrow_db.yml, https://irowiki.org/wiki/Arrow_Crafting]
+      most: all
+      items:
+        - { "受損的鑽石 #733": 30 }
+        - { "尖銳的葉子 #7100": 30 }
+        - { "昆蟲的長腿 #7316": 30 }
+        - { "斷柄之刀 #7023": 5 }
+        - { "血染之刀 #7024": 5 }
+    - why: 做風靈箭矢
+      source: [rathena:db/create_arrow_db.yml, https://irowiki.org/wiki/Arrow_Crafting]
+      most: all
+      items:
+        - { "貓眼石 #7263": 15 }
+        - { "藍色寶珠 #7446": 30 }
+    - why: 做銀箭矢或神聖箭矢，打不死和惡魔用
+      source: [rathena:db/create_arrow_db.yml, https://irowiki.org/wiki/Arrow_Crafting]
+      most: all
+      items:
+        - { "剎勒空結晶 #912": 30 }
+        - { "金色手環 #7435": 10 }
+        - { "黃色寶珠 #7448": 30 }
+    - why: 做毒屬性的鐵鏽箭矢和鋼鐵箭矢
+      source: [rathena:db/create_arrow_db.yml, https://irowiki.org/wiki/Arrow_Crafting]
+      most: all
+      items:
+        - { "老舊的十字鎬 #7318": 30 }
+        - { "老舊的鐵板 #7319": 30 }
+        - { "斷裂的農器具 #7753": 30 }
+    - why: 其他寶珠，做火、毒和地靈箭矢
+      source: [rathena:db/create_arrow_db.yml, https://irowiki.org/wiki/Arrow_Crafting]
+      most: all
+      items:
+        - { "綠色寶珠 #7445": 30 }
+        - { "紅色寶珠 #7447": 30 }
+
+任務材料:
+  do: store
+  about: 轉職、頭飾、四級武器和副本兌換要交的東西，存倉。
+  parts:
+    - why: 建公會要 1 個，頭飾任務也要。商店只付 1 Zeny，賣掉不划算
+      source: [rathena:npc/quests/lvl4_weapon_quest.txt, rathena:npc/quests/newgears/2004_headgears.txt]
+      most: all
+      items:
+        - "華麗金屬 #714"
+    - why: 女王和蜂后頭飾各要 3 個，做力量根源盧恩石也要 3 個。商店一個收 75,000，多的賣掉
+      source: [rathena:npc/quests/newgears/2004_headgears.txt, rathena:db/re/produce_db.txt, https://www.inven.co.kr/board/ro/1951/4772]
+      most: 3
+      items:
+        - "黃金 #969"
+    - why: 小天使雕像任務要 10 個
+      source: [rathena:npc/re/quests/newgears/2010_headgears.txt, https://irowiki.org/wiki/Headgear_Ingredients]
+      most: 10
+      items:
+        - "白雲母 #7292"
+    - why: 轉職要用的證物，商店只付 1 Zeny
+      source: [ro_agent/job_quests]
+      most: 3
+      items:
+        - "忠誠之證 #1004"
+        - "古魔法書 #1006"
+        - "慧眼 #1007"
+        - "泯滅之心 #1008"
+        - "神之手 #1009"
+    - why: 吟遊詩人和鍊金術師轉職用的花草
+      source: [ro_agent/job_quests/bard.yaml, ro_agent/job_quests/alchemist.yaml]
+      most: 3
+      items:
+        - "西納雷花 #703"
+        - "蘆薈 #704"
+        - "曼特花 #708"
+        - "迷幻藥 #709"
+        - "幻想花 #710"
+    - why: 吟遊詩人、悟靈士轉職和頭飾任務
+      source: [ro_agent/job_quests/bard.yaml, rathena:npc/quests/newgears/2005_headgears.txt]
+      most: 1
+      items:
+        - "永恆玫瑰 #748"
+        - "冰雕玫瑰 #749"
+    - why: 忍者和鍊金術師的轉職任務
+      source: [ro_agent/job_quests/ninja.yaml, ro_agent/job_quests/alchemist.yaml]
+      most: 10
+      items:
+        - "賽依伐 #7053"
+        - "黃晶沙 #7043"
+    - why: 兔耳髮圈任務要 1 個。商店一個收 40,000，多的賣掉
+      source: [rathena:npc/quests/bunnyband.txt, https://irowiki.org/wiki/Headgear_Ingredients]
+      most: 1
+      items:
+        - "四葉幸運草 #706"
+    - why: 妖劍、闇噬和死神之劍任務
+      source: [rathena:npc/quests/doomed_swords.txt]
+      most: 1
+      items:
+        - "小樹枝 #7018"
+        - "惡夢之石 #7020"
+        - "盲人之證 #7021"
+    - why: 朱貝洛斯古城開門要各 1 個，達納托斯塔召喚王要各 1 個
+      source: [rathena:npc/quests/quests_juperos.txt, rathena:npc/quests/thana_quest.txt]
+      most: 1
+      items:
+        - "頂飾的碎片 #7356"
+        - "頂飾的碎片 #7357"
+        - "頂飾的碎片 #7358"
+        - "頂飾的碎片 #7359"
+        - "苦惱的碎片 #7436"
+        - "悲哀的碎片 #7437"
+        - "憎恨的碎片 #7438"
+        - "絕望的碎片 #7439"
+    - why: 染色用，也是頭飾任務的材料
+      source: [rathena:npc/quests/newgears/2004_headgears.txt]
+      most: 1
+      items:
+        - "黑色染料 #983"
+    - why: 幻影地區兌換幻影石和幻影裝備用
+      source: [rathena:npc/re/merchants/barters/enchan_illusion_dungeons.yml]
+      most: 20
+      items:
+        - "朦朧夢境碎片 #25256"
+        - "血跡情書 #25257"
+        - "勇士斷箭 #25258"
+        - "蝙蝠短毛 #25263"
+        - "噩夢結塊 #25264"
+        - "發光孢子 #25265"
+        - "乾燥天地樹葉 #25266"
+        - "可疑魔法陣 #25267"
+        - "凍石碎片 #25297"
+        - "靈魂寶石 #25298"
+        - "雪球 #25299"
+        - "黑暗靈魂碎片 #25311"
+        - "漂亮舊娃娃 #25312"
+        - "小龜殼碎片 #25313"
+        - "羅斯里安靈魂石 #25615"
+        - "綠色熊皮軟糖 #25616"
+        - "頂級蒼蠅娃娃 #25617"
+        - "哥德式瓷娃娃 #25618"
+        - "雨檀徽章 #25633"
+        - "伍坦防禦者盾牌碎片 #25634"
+        - "伍坦戰士羽毛 #25635"
+        - "彈弓碎石 #25636"
+        - "青青髮葉 #25637"
+        - "巨石徽章 #25638"
+        - "雷擊石塊 #25639"
+        - "花盆石塊 #25640"
+        - "淤泥彈珠 #25641"
+        - "懦弱蠕蟲 #25642"
+        - "深海蛤蜊外殼 #25892"
+        - "深海魚尾 #25893"
+        - "腐爛深海魚 #25894"
+        - "深海海星 #25895"
+        - "深海大閘蟹 #25896"
+        - "深淵精華 #25899"
+        - "極度乾沙 #1000504"
+        - "混濁的液體 #1000505"
+        - "蟻識之殼 #1000506"
+        - "螞蟻觸角 #1000510"
+        - "螞蟻小腿 #1000511"
+        - "螞蟻下巴 #1000512"
+        - "危險的蟻酸 #1000513"
+        - "基爾瑟仿真帽 #1000514"
+        - "木柄小鏟 #1000515"
+        - "蝙蝠顎骨 #1000516"
+        - "蝙蝠毛球 #1000517"
+    - why: 第 17 章裝備的兌換和附魔用
+      source: [rathena:npc/re/merchants/barters/quests_17_1.yml]
+      most: all
+      items:
+        - "武器殘骸 #25668"
+        - "神秘零件 #25669"
+        - { "核心元件 #25723": 5 }
+    - why: 洛奇之心地區武器、生體實驗和時間花園的兌換材料，商店不收
+      source: [rathena:npc/re/merchants/nightmare_biolab.txt, rathena:npc/re/quests/garden_of_time.txt]
+      most: all
+      items:
+        - "邪念碎片 #22687"
+        - "咒怨碎片 #23016"
+        - "寧靜的能量碎片 #25127"
+        - "微弱的能量碎片 #25128"
+        - "不穩的能量碎片 #25129"
+        - "不祥的能量碎片 #25130"
+        - "墮落的能量碎片 #25131"
+        - "紅色神力礦石 #25809"
+        - "綠色神力礦石 #25810"
+        - "橘色神力礦石 #25811"
+        - "紫色神力礦石 #25812"
+        - "白色神力礦石 #25813"
+        - "超神力礦石 #25814"
+        - "被汙染的阿格尼之怒 #1001433"
+        - "被汙染的阿奎亞之怒 #1001434"
+        - "被汙染的梵圖斯之怒 #1001435"
+        - "被汙染的泰拉之怒 #1001436"
+
+好補品:
+  do: store
+  about: 打王和危險時喝的藥水，商店難買或很貴，存倉。
+  parts:
+    - why: 一口補滿 HP 和 SP
+      source: [rathena:db/re/item_db_usable.yml, https://wiki.muhro.eu/Penghaw%27s_Newbie_Guide_To_Mid_Game]
+      most: 10
+      items:
+        - "天地樹果實 #607"
+    - why: 補一半 HP 和 SP
+      source: [rathena:db/re/item_db_usable.yml]
+      most: 10
+      items:
+        - "天地樹芽 #608"
+    - why: 救活隊友，不會復活術也能用
+      source: [rathena:db/re/item_db_usable.yml]
+      most: 3
+      items:
+        - "天地樹葉子 #610"
+    - why: 補 SP。一般商店沒有賣
+      source: [rathena:db/re/item_db_usable.yml]
+      most: 20
+      items:
+        - "藍色藥水 #505"
+    - why: 加快攻擊速度，商店有賣，留幾瓶就好
+      source: [rathena:db/re/item_db_usable.yml]
+      most: 5
+      items:
+        - "集中藥水 #645"
+        - "覺醒藥水 #656"
+    - why: 補得多又輕，商店不收
+      source: [rathena:db/re/item_db_usable.yml]
+      most: all
+      items:
+        - "白色纖細藥水 #547"
+
+好裝備:
+  do: store
+  about: 有洞或能力好的防具，每種留一件，存倉。
+  parts:
+    - why: 有洞的基本防具，插卡後可以用很久。商店只賣沒有洞的
+      source: [rathena:db/re/item_db_equip.yml, https://irowiki.org/wiki/Hidden_Enchant, https://www.ludo.guide/guide/ragnarok-online/price-misconceptions]
+      most: 1
+      items:
+        - "圓盾 #2104"
+        - "鋼盾 #2106"
+        - "鏡盾 #2108"
+        - "長靴 #2404"
+        - "戰士長靴 #2406"
+        - "披肩 #2504"
+        - "斗篷 #2506"
+        - "大衣 #2308"
+        - "長大衣 #2310"
+        - "鐵製鎧甲 #2313"
+        - "鋼鐵鎖子甲 #2315"
+        - "鋼鐵鎧甲 #2317"
+        - "絲質外袍 #2322"
+        - "聖職之衣 #2326"
+        - "緊身便衣 #2331"
+        - "秘銀之衣 #2333"
+        - "盜賊之衣 #2336"
+    - why: 改版後的有洞防具，防禦比舊的高
+      source: [rathena:db/re/item_db_equip.yml]
+      most: 1
+      items:
+        - "銀盾 #2146"
+        - "圓形鋁盾 #2147"
+        - "薔薇鋼盾 #2148"
+        - "皎潔長袍 #15012"
+        - "克萊爾外套 #15013"
+        - "鋁合金鎧甲 #15014"
+    - why: 鎧甲有屬性又有洞，打王換著穿
+      source: [rathena:db/re/item_db_equip.yml]
+      most: 1
+      items:
+        - "火鱗鎧甲 #2345"
+        - "水鱗鎧甲 #2347"
+    - why: 有洞又有能力的盾牌
+      source: [rathena:db/re/item_db_equip.yml]
+      most: 1
+      items:
+        - "石製圓盾 #2114"
+        - "巴基力亞鋼盾 #2115"
+        - "謊言紀錄本 #2121"
+        - "歐羅萊昂的鐵盤 #2123"
+        - "刺針盾牌 #2124"
+        - "強硬鋼盾 #2125"
+        - "十字鋼盾 #2130"
+        - "魔力寶典第1部 #2131"
+        - "競技之盾 #2133"
+        - "那迦鱗片盾牌 #2134"
+        - "暗影之盾 #2135"
+        - "鈽鐳金盾 #2138"
+        - "帝國黃金盾 #2153"
+        - "葛帔尼亞的古書(水) #2161"
+        - "誓言之書(貳) #2162"
+    - why: 有洞又有能力的身體防具
+      source: [rathena:db/re/item_db_equip.yml]
+      most: 1
+      items:
+        - "毛皮大衣 #2311"
+        - "秘衣 美德 #2318"
+        - "秘衣 惡德 #2319"
+        - "西裝外套 #2320"
+        - "奧丁的祝福 #2353"
+        - "忍服 血櫻 #2359"
+        - "隕石鋼鐵鎧甲 #2364"
+        - "歐羅萊昂的制服 #2365"
+        - "神聖的衣裳 #2366"
+        - "剪裁服裝 #2367"
+        - "魔法外套 #2372"
+        - "天衣月舞 #2373"
+        - "急速衝刺鎧甲 #2387"
+        - "中東衣 #2388"
+        - "那迦鱗片鎧甲 #2389"
+        - "改良型緊身衣 #2390"
+        - "生命鍊結 #2391"
+        - "暴躁龍內衣 #2399"
+        - "骷髏鎧甲 #15000"
+        - "印尼傳統鎧甲 #15032"
+    - why: 巴基力套裝和魔王套裝
+      source: [rathena:db/re/item_db_equip.yml, rathena:db/re/item_combos.yml, https://www.irowiki.org/wiki/Equipment_Sets]
+      most: 1
+      items:
+        - "巴基力的鎧甲 #2357"
+        - "巴基力的長靴 #2421"
+        - "巴基力的斗篷 #2524"
+        - "魔王的外袍 #2374"
+        - "魔王的鎧甲 #2375"
+        - "魔王的長靴 #2433"
+        - "魔王的斗篷 #2537"
+    - why: 天使套裝，初學者和超級初學者穿
+      source: [rathena:db/re/item_db_equip.yml, rathena:db/re/item_combos.yml, https://www.irowiki.org/wiki/Equipment_Sets]
+      most: 1
+      items:
+        - "天使之守護 #2355"
+        - "天使之降臨 #2420"
+        - "天使之溫暖 #2521"
+        - "天使之保護 #2116"
+        - "天使之吻 #5125"
+    - why: 有洞又有能力的披肩和鞋子
+      source: [rathena:db/re/item_db_equip.yml]
+      most: 1
+      items:
+        - "高級輕便鞋 #2422"
+        - "防水長靴 #2424"
+        - "急速衝刺靴 #2440"
+        - "專業舞鞋 #2465"
+        - "薄紗圍巾 #2513"
+        - "龍的呼吸 #2527"
+        - "羊毛領巾 #2528"
+        - "騎乘之徽章 #2530"
+        - "巫普斗篷 #2531"
+        - "迷思力魔法斗篷 #2532"
+        - "魔王的表皮披肩 #2536"
+        - "三角狂獅獸之外皮 #2544"
+        - "雅樂披肩 #2545"
+    - why: 沒有洞，但是套裝的一部分
+      source: [rathena:db/re/item_db_equip.yml, rathena:db/re/item_combos.yml, https://www.irowiki.org/wiki/Equipment_Sets]
+      most: 1
+      items:
+        - "哥夫內的鎧甲 #2354"
+        - "傅里哥長靴 #2417"
+        - "迪塔樂長靴 #2418"
+        - "哥夫內軍靴 #2419"
+        - "黑色皮革長靴 #2425"
+        - "獵鷹披肩 #2516"
+        - "貝利的斗篷 #2517"
+        - "摩菲斯披肩 #2518"
+        - "茉莉雅娜斗篷 #2519"
+        - "哥夫內肩飾 #2520"
+        - "騎乘之徽章 #2529"
+    - why: 三轉以後各職業的套裝
+      source: [rathena:db/re/item_db_equip.yml, rathena:db/re/item_combos.yml, https://www.irowiki.org/wiki/Equipment_Sets]
+      most: 1
+      items:
+        - "鈦合金外袍 #15025"
+        - "水精靈外袍 #15026"
+        - "赤火焰外袍 #15027"
+        - "叢林王外袍 #15028"
+        - "慈悲外袍 #15029"
+        - "審判外袍 #15030"
+        - "烏魯鎧甲 #15036"
+        - "費歐茲鎧甲 #15037"
+        - "沙巴赫風衣 #15038"
+        - "納福風衣 #15039"
+        - "天使羽翼戰袍 #15042"
+        - "惡魔羽翼戰袍 #15043"
+        - "綠色研究服 #15044"
+    - why: 喵族專用，照等級換
+      source: [rathena:db/re/item_db_equip.yml]
+      most: 1
+      items:
+        - "喵族專屬外套 #15126"
+        - "喵族高級外套 #15129"
+        - "喵族優雅外套 #15156"
+        - "喵族專屬斗篷 #20788"
+        - "喵族高級斗篷 #20789"
+        - "喵族優雅斗篷 #20790"
+        - "喵族專屬鞋子 #22083"
+        - "喵族高級鞋子 #22084"
+        - "喵族優雅鞋子 #22085"
+    - why: 175 級的熔岩獸皮裝備
+      source: [rathena:db/re/item_db_equip.yml, rathena:db/re/item_combos.yml, https://www.irowiki.org/wiki/Equipment_Sets]
+      most: 1
+      items:
+        - "熔岩獸皮鎧甲 #15378"
+        - "熔岩獸皮外套 #15379"
+        - "熔岩獸皮外袍 #15380"
+        - "熔岩獸皮斗篷 #20935"
+        - "熔岩獸皮披肩 #20936"
+        - "熔岩獸皮頭巾 #20937"
+        - "熔岩獸皮長靴 #22199"
+        - "熔岩獸皮短靴 #22200"
+        - "熔岩獸皮便鞋 #22201"
+
+好武器:
+  do: store
+  about: 可以用很久的有洞武器，每種留一把，存倉。
+  parts:
+    - why: 緋紅色武器，攻擊力跟著等級和精煉一起長，玩家也會收
+      source: [rathena:db/re/item_db_equip.yml, https://hazyforest.com/zeny_guide, https://freyawiki.ragnarevival.com/guides/muhro/quick_newbie_guide]
+      most: 1
+      items:
+        - "緋紅色長矛 #1443"
+        - "緋紅色騎兵之劍 #13454"
+        - "緋紅色雙手斧 #28106"
+        - "緋紅色騎士長矛 #1498"
+        - "緋紅色魔杖 #2025"
+        - "緋紅色雙手巨劍 #21015"
+        - "緋紅色聖言之書 #28604"
+        - "緋紅色天弓 #18130"
+        - "緋紅色大駒短劍 #28705"
+        - "緋紅色風魔飛鏢 #13327"
+        - "緋紅色拳刃 #28007"
+        - "緋紅色拳套 #1839"
+        - "緋紅色鐵錘 #16040"
+        - "緋紅色小提琴 #1939"
+        - "緋紅色左輪手槍 #13127"
+        - "緋紅色權仗 #1680"
+        - "緋紅色鋼鐵鞭子 #1995"
+    - why: 150 級的武器
+      source: [rathena:db/re/item_db_equip.yml]
+      most: 1
+      items:
+        - "普萊德鋼斧 #520002"
+        - "合金烙印長槍 #32013"
+        - "格雷特尼光矛 #530002"
+        - "希波克里西銳劍 #500007"
+        - "印祖迪亞纏線劍 #500008"
+        - "盧克蘇里亞長矛 #630003"
+        - "普萊特斯通手杖 #640005"
+        - "希波克里西巨劍 #600008"
+        - "斯洛夫技術圖書 #540004"
+        - "斯洛夫聖書 #540005"
+        - "蘇佩爾維亞天弓 #700007"
+        - "古拉根槍弩 #700008"
+        - "普里格蒂亞強弩 #700009"
+        - "雷士光劍 #510008"
+        - "古拉提斯短劍 #510009"
+        - "無法者機關槍 #28241"
+        - "羅斯特機關槍 #830001"
+        - "無法者榴彈發射器 #28243"
+        - "羅斯特榴彈槍 #840000"
+        - "雷士大齒輪飛鏢 #650003"
+        - "阿瓦里提亞拳刃 #610006"
+        - "伊拉皮斯特拳套 #560004"
+        - "恩比聖光棒 #590006"
+        - "普里格蒂亞電吉他 #570005"
+        - "無法者左輪手槍 #13146"
+        - "無法者來福槍 #28240"
+        - "羅斯特來福槍 #810000"
+        - "無法者霰彈槍 #28242"
+        - "羅斯特霰彈槍 #820000"
+        - "格萊德魔杖 #550008"
+        - "奧可軒狐尾杖 #550009"
+        - "普里格蒂亞光鞭 #580005"
+    - why: 175 級的武器
+      source: [rathena:db/re/item_db_equip.yml]
+      most: 1
+      items:
+        - "王室騎士長矛 #26016"
+        - "藍焰彩杖 #2049"
+        - "業火魔杖 #26138"
+        - "寒冰魔杖 #26139"
+        - "王室騎士巨劍 #21039"
+        - "囚犯日記本 #28619"
+    - why: 100 級上下、有洞、可以加強三轉技能的武器
+      source: [rathena:db/re/item_db_equip.yml]
+      most: 1
+      items:
+        - "帝國長矛 #1433"
+        - "劇毒長槍 #1447"
+        - "元素起源 #28608"
+        - "元戎弩 #18109"
+        - "超異能十字弓 #18110"
+        - "束縛之弓 #18111"
+        - "巡守隊天弓 #18145"
+        - "齒輪短劍 #13061"
+        - "紫光短刀 #28721"
+        - "風魔飛鏢之飄花 #13313"
+        - "風魔飛鏢之百花瓣 #13332"
+        - "杜爾迦拳刃 #1287"
+        - "特務拳刃 #1290"
+        - "黃龍拳套 #1830"
+        - "霹靂鐵錘 #16003"
+        - "紅色乙太包 #16010"
+        - "綠花草梗笛 #1930"
+        - "嬉皮摩登吉他 #1944"
+        - "心靈智慧魔杖 #1654"
+        - "元氣之光魔杖 #1659"
+        - "植物梗鞭 #1984"
+        - "嬉皮七彩皮鞭 #26200"
+        - "礦工十字鎬 #28116"
+    - why: 喵族專用的狐尾草，照等級換。140 和 175 級的商店收 50,000 以上，先賣掉
+      source: [rathena:db/re/item_db_equip.yml]
+      most: 1
+      items:
+        - "神秘狐尾草手杖 #1690"
+        - "奇妙狐尾草手杖 #1691"
+        - "狐尾草模型 #1694"
+        - "精美狐尾草模型 #1695"
+    - why: 70 級上下有洞的四級武器和特效武器
+      source: [rathena:db/re/item_db_equip.yml, rathena:db/re/item_combos.yml, https://www.irowiki.org/wiki/Equipment_Sets]
+      most: 1
+      items:
+        - "太九連 #1181"
+        - "血靈魔劍 #1182"
+        - "死亡引導者 #1186"
+        - "肌肉切斷器 #1176"
+        - "名刀不知火 #21003"
+        - "破壞之杖 #2000"
+        - "女神之杖 #2005"
+        - "詛咒琴弓 #1741"
+        - "伊克希恩的羽翼 #1737"
+        - "豬籠草之精弓 #1740"
+        - "追跡者短劍 #13038"
+        - "毒鋸短劍 #13047"
+        - "解剖刀 #13027"
+        - "野獸的指甲 #1268"
+        - "血淚拳刃 #1271"
+        - "血觿拳刃 #1295"
+        - "大百科全書 #1564"
+        - "古老魔法書 #1573"
+        - "暴風雪法杖 #1646"
+        - "克羅琪聖杖 #1647"
+        - "紳士的權杖 #1629"
+        - "豬籠草之豎琴 #1926"
+        - "電鰻鞭 #1972"
+        - "豬籠草之莖鞭 #1979"
+        - "鐵球鞭錘 #1980"
+        - "大提琴 #1925"
+        - "露娜平底鍋 #1544"
+        - "秘錘冷月 #16024"
+        - "手杖劍 #1668"
+        - "四大屬性魔劍 #13414"
+        - "狂暴颶風斧 #1377"
+        - "巨人斧 #1387"
+        - "克裡希納拳刃 #1284"
+        - "恰克蘭拳刃 #1285"
+        - "魔法經典 #1572"
+        - "里奇的骷髏魔杖 #1624"
+        - "雙發神弓 #1736"
+        - "獵鷹閃電弓 #1745"
+        - "連擊的套甲 #1822"
+        - "沙漠風暴 #13035"
+        - "風魔輪飛鏢 #13302"
+        - "風魔飛鏢明淨 #13304"
+        - "荒野的無法者 #13107"
+        - "THUNDER-P #13169"
+        - "操作桿來福槍 #13170"
+        - "智慧之錘 #16000"
+        - "紅手提包 #16001"
+
+頭飾:
+  do: store
+  about: 商店只收 10 Zeny 的頭飾，賣掉最不划算。每種留一個。
+  parts:
+    - why: 有能力或好看，任務拿不到或很麻煩
+      source: [rathena:db/re/item_db_equip.yml]
+      most: 1
+      items:
+        - "花朵頭飾 #2207"
+        - "貓耳髮圈 #2213"
+        - "后冠 #2234"
+        - "王冠 #2235"
+        - "黃金帽 #2246"
+        - "黃金冠冕 #2249"
+        - "魔法帽 #2252"
+        - "向日葵頭飾 #2253"
+        - "天使髮圈 #2254"
+        - "惡魔髮圈 #2255"
+        - "山羊頭盔 #2256"
+        - "獸角頭飾 #2257"
+        - "尖角髮圈 #2258"
+        - "竹蜻蜓髮圈 #2259"
+        - "小丑鼻子 #2262"
+        - "時髦眼罩 #2263"
+        - "殭屍帽 #2264"
+        - "侍衛口罩 #2265"
+        - "金屬口罩 #2266"
+        - "花葉 #2269"
+        - "草葉 #2270"
+        - "停止標誌頭飾 #2272"
+        - "亡者髮箍 #2274"
+        - "頭巾 #2275"
+        - "大眼睛眼鏡 #2276"
+        - "護士帽 #2277"
+        - "火線頭飾 #2279"
+        - "光環 #2282"
+        - "蘋果頭飾 #2285"
+        - "妖精長耳朵飾 #2286"
+        - "海盜頭巾 #2287"
+        - "整人面具 #2288"
+        - "糞便帽 #2289"
+        - "蝴蝶假面 #2291"
+        - "星星髮夾 #2294"
+        - "望遠鏡 #2296"
+        - "哥布靈面具 #2297"
+        - "觸角頭飾 #2298"
+        - "獸人頭盔 #2299"
+        - "首領冠冕 #5002"
+        - "小丑帽 #5003"
+        - "防毒面具 #5005"
+        - "領導者頭箍 #5007"
+        - "花冠 #5008"
+        - "安全帽 #5009"
+        - "印地安髮箍 #5010"
+        - "天線頭飾 #5011"
+        - "學士帽 #5012"
+        - "劍士頭盔 #5014"
+        - "蛋殼帽 #5015"
+        - "骨製頭盔 #5017"
+        - "海盜船長帽 #5019"
+        - "熊貓帽 #5030"
+        - "波利帽 #5035"
+        - "水果皮帽 #5037"
+        - "丸子頭飾 #5042"
+        - "魔術師帽 #5045"
+        - "妖道帽 #5046"
+        - "人面獅身帽 #5053"
+        - "惡魔女僕的角 #5066"
+        - "惡魔侍者的角 #5072"
+        - "紅色小髮帶 #5085"
+        - "無表情的假面 #5087"
+        - "嚇壞眼的假面 #5088"
+        - "討厭的假面 #5089"
+        - "哥布靈首領假面 #5090"
+        - "刺客口罩 #5096"
+        - "黑色眼罩 #5104"
+        - "啤酒企鵝之帽 #5111"
+        - "憤怒的嘴 #5113"
+        - "香蕉帽 #5116"
+        - "小狗髮圈 #5118"
+    - why: 有洞的頭飾，可以插卡
+      source: [rathena:db/re/item_db_equip.yml]
+      most: 1
+      items:
+        - "紫蝶髮帶 #2209"
+        - "聖職之帽 #2217"
+        - "漁夫帽 #2221"
+        - "防風皮革眼鏡 #2225"
+        - "無邊帽 #2227"
+        - "金屬頭盔 #2229"
+        - "寶石頭盔 #2231"
+        - "頭箍 #2233"
+        - "修女的帽子 #5093"
+        - "超級初學者之帽 #5119"
+        - "軟呢帽 #5120"
+        - "毛無邊帽 #5123"
+        - "傀儡娃娃 #5141"
+        - "山羊頭盔 #5160"
+        - "骨製頭盔 #5162"
+        - "妖君帽 #5367"
+        - "龍骨頭具 #5398"
+        - "曼陀蘿魔花帽子 #5399"
+        - "黑暗巴西里昂冠 #5808"
+        - "受詛咒的書 #18752"
+        - "單眼眼鏡 #18874"
+    - why: 沒有洞，但是套裝的一部分或加能力
+      source: [rathena:db/re/item_db_equip.yml, rathena:db/re/item_combos.yml, https://www.irowiki.org/wiki/Equipment_Sets]
+      most: 1
+      items:
+        - "魔術無邊帽 #5122"
+        - "菲力卡的頭箍 #5124"
+        - "摩菲斯的頭巾 #5126"
+        - "茉莉雅娜的頭盔 #5127"
+        - "哥夫內的頭具 #5128"
+        - "貝雷帽 #5172"
+    - why: 戴在嘴上，可以和其他頭飾一起戴
+      source: [rathena:db/re/item_db_equip.yml]
+      most: 1
+      items:
+        - "香菸 #2267"
+        - "煙斗 #2268"
+    - why: 服飾，只換外觀。掉率 0.5% 以下，很難拿到
+      source: [rathena:db/re/item_db_equip.yml]
+      most: 1
+      items:
+        - "(服飾)符文頭箍 #19961"
+        - "(服飾)主教冠 #19962"
+        - "(服飾)螺絲起子髮夾(紅) #19963"
+        - "(服飾)螺絲起子髮夾(黃) #19964"
+        - "(服飾)影子冠冕 #19965"
+        - "(服飾)宮廷樂師天籟帽子 #19966"
+        - "(服飾)麥得斯之耳語 #19967"
+        - "(服飾)魔力石帽子 #19968"
+        - "(服飾)燃燒之魂 #19969"
+        - "(服飾)徐風之耳語 #19970"
+        - "(服飾)垂死天鵝 #19971"
+        - "(服飾)守護之冠 #19972"
+        - "(服飾)骸骨頭箍 #19973"
+        - "(服飾)斑紋兔連帽披肩 #19974"
+        - "(服飾)沉默正法 #20391"
+        - "(服飾)神射手風鏡 #20392"
+        - "(服飾)施密特頭盔 #20393"
+
+飾品:
+  do: store
+  about: 有洞或加能力的飾品，每種留一個，存倉。
+  parts:
+    - why: 可以插飾品卡片，每個職業都能戴
+      source: [rathena:db/re/item_db_equip.yml]
+      most: 2
+      items:
+        - "髮夾 #2607"
+    - why: 加 1 點素質又有洞，90 級起可以戴，也是 2012 年頭飾任務的材料
+      source: [rathena:db/re/item_db_equip.yml, rathena:npc/re/quests/newgears/2012_headgears.txt]
+      most: 1
+      items:
+        - "力量戒指 #2621"
+        - "智力耳環 #2622"
+        - "防禦手套 #2624"
+        - "敏捷別針 #2625"
+        - "幸運珠鏈 #2626"
+    - why: 加 2 點素質，商店沒有賣
+      source: [rathena:db/re/item_db_equip.yml]
+      most: 1
+      items:
+        - "力量戒指 #2601"
+        - "智力耳環 #2602"
+        - "體力項鏈 #2603"
+        - "防禦手套 #2604"
+        - "敏捷別針 #2605"
+    - why: 有洞的飾品
+      source: [rathena:db/re/item_db_equip.yml]
+      most: 1
+      items:
+        - "皮帶 #2627"
+        - "歐羅萊昂的手套 #2701"
+        - "專家戒指 #2703"
+        - "骷髏戒指 #2715"
+        - "圖書館員的手套 #2716"
+        - "瘋兔別針 #2718"
+        - "巫蠱之手 #2728"
+        - "赤焰小惡魔魔戒 #2729"
+        - "捕蟲堇花束 #2745"
+        - "亞麻手套 #2749"
+        - "藍眼珠戒 #2783"
+        - "水珠別針 #2787"
+        - "鈽鐳戒指 #2789"
+        - "暗黑幸運珠鏈 #2898"
+        - "音波擴增器 #2899"
+        - "急速衝刺手套 #2935"
+    - why: 沒有洞，但是能力好或是套裝的一部分
+      source: [rathena:db/re/item_db_equip.yml, rathena:db/re/item_combos.yml, https://www.irowiki.org/wiki/Equipment_Sets]
+      most: 1
+      items:
+        - "摩菲斯戒指 #2648"
+        - "摩菲斯臂環 #2649"
+        - "茉莉雅娜腰帶 #2650"
+        - "茉莉雅娜墜子 #2651"
+        - "火忍西怒畢的腰帶 #2654"
+        - "過度的改變 #2656"
+        - "晚禱鐘核心01 #2659"
+        - "晚禱鐘核心02 #2660"
+        - "晚禱鐘核心03 #2661"
+        - "晚禱鐘核心04 #2662"
+        - "神明戒指 #2677"
+        - "火焰國王戒指 #2678"
+        - "共鳴戒指 #2679"
+        - "下級精靈的戒指 #2680"
+        - "封印的紅色綢緞 #2700"
+        - "懷錶 #2717"
+        - "鋼鐵護腕 #2719"
+        - "伊卡魯斯之羽翼別針 #2726"
+        - "神射手的領巾 #2727"
+        - "天使之戒 #2743"
+        - "急速衝刺戒 #2744"
+        - "冷靜情緒 #2746"
+        - "黑貓墜子 #2747"
+        - "詛咒之星 #2748"
+    - why: 商店只收 1 到 5,000，能力還有用
+      source: [rathena:db/re/item_db_equip.yml]
+      most: 1
+      items:
+        - "智慧手套 #2617"
+        - "黑狐頸鏈 #2618"
+        - "神射手套 #2619"
+        - "怪盜戒指 #2620"
+        - "受詛咒的幸運別針 #2652"
+    - why: 喵族專用
+      source: [rathena:db/re/item_db_equip.yml]
+      most: 1
+      items:
+        - "青澀草項鍊 #28380"
+        - "萌萌草項鍊 #28381"
+        - "護符草項鍊 #28382"
+    - why: 三轉以後各職業的飾品
+      source: [rathena:db/re/item_db_equip.yml, rathena:db/re/item_combos.yml, https://www.irowiki.org/wiki/Equipment_Sets]
+      most: 1
+      items:
+        - "靈力之球 #2853"
+        - "鈦合金靈球 #2859"
+        - "水精靈靈球 #2860"
+        - "赤火焰靈球 #2861"
+        - "叢林王靈球 #2862"
+        - "治癒之戒 #2864"
+        - "聖堂之戒 #2865"
+        - "大主教之戒 #2866"
+        - "烏魯印鑑 #2883"
+        - "費歐茲印鑑 #2884"
+        - "沙巴赫魔戒 #2886"
+        - "納福魔戒 #2887"
+        - "天使羽翼胸針 #2890"
+        - "惡魔羽翼胸針 #2891"
+        - "刺客的手銬 #2892"
+        - "修羅金屬手套 #2894"
+
+箱子:
+  do: store
+  about: 打開會拿到隨機物品的箱子和卡片冊，存著自己開。
+  parts:
+    - why: 會開出隨機的裝備和道具，商店不收
+      source: [rathena:db/re/item_group_db.yml, https://wiki.muhro.eu/Penghaw%27s_Newbie_Guide_To_Mid_Game]
+      most: all
+      items:
+        - "神秘箱子 #603"
+        - "神秘紫箱 #617"
+    - why: 會開出隨機的卡片
+      source: [rathena:db/re/item_group_db.yml, https://wiki.muhro.eu/Penghaw%27s_Newbie_Guide_To_Mid_Game]
+      most: all
+      items:
+        - "老舊收集冊 #616"
+        - "具有魔力的卡片冊子 #12246"
+    - why: 叫出隨機的魔物，打王和找卡片用
+      source: [rathena:db/re/item_group_db.yml]
+      most: all
+      items:
+        - "枯樹枝 #604"
+    - why: 禮物箱和活動箱子
+      source: [rathena:db/re/item_group_db.yml]
+      most: 10
+      items:
+        - "禮物箱 #644"
+        - "禮盒 #664"
+        - "禮盒 #665"
+        - "禮盒 #666"
+        - "禮盒 #667"
+        - "紅包 #668"
+        - { "面具褔袋 #12107": 2 }
+        - "水果禮盒 #12573"
+        - "老舊錢袋 #12612"
+        - "高級武器箱子 #12623"
+
+寵物道具:
+  do: store
+  about: 抓寵物用的東西，多半很難掉。每種留 1 個，多的賣掉。
+  parts:
+    - why: 抓寵物用，掉率多半在 1% 以下
+      source: [rathena:db/re/pet_db.yml]
+      most: 1
+      items:
+        - "青澀蘋果 #619"
+        - "濃縮柳橙汁 #620"
+        - "苦味草 #621"
+        - "彩色紅蘿蔔 #622"
+        - "變態蚯蚓 #623"
+        - "腐臭之魚 #624"
+        - "鏽鐵 #625"
+        - "魔物飲料 #626"
+        - "魔物牛奶 #627"
+        - "營養大骨 #628"
+        - "呢喃花 #629"
+        - "青苔 #630"
+        - "青嫩毒草 #631"
+        - "營養蚯蚓 #632"
+        - "魔物番薯 #633"
+        - "魔物香蕉 #634"
+        - "魔物掃把 #637"
+        - "純潔銀刃 #638"
+        - "馴服手鐲 #639"
+        - "閃爍之石 #640"
+        - "黑暗合約書 #641"
+        - "惡魔召喚書 #642"
+        - "紅色蠟燭 #660"
+        - "搖曳的圍裙 #661"
+        - "光滑柔軟草 #12359"
+        - "美艷手鏡 #12368"
+        - "少年的情書 #12373"
+        - "火焰冰 #12374"
+        - "擔擔麵 #12395"
+        - "樹液果凍 #23187"
+        - "小娃娃針 #23189"
+        - "靈驗繃帶 #23256"
+        - "暗黑聖經 #100796"
+        - "綜合水果陷阱 #101331"
+    - why: 把抓到的寵物蛋孵出來要用一個
+      source: [rathena:db/re/pet_db.yml]
+      most: 1
+      items:
+        - "攜帶用孵蛋器 #643"
+
+頭飾材料:
+  do: sell
+  about: 做頭飾要交的一般掉落物，一次要幾十到幾千個，先賣掉。想做頭飾就改成 store，會留到夠做一頂。
+  parts:
+    - why: 2004 年的頭飾任務
+      source: [rathena:npc/quests/newgears/2004_headgears.txt, https://irowiki.org/wiki/Headgear_Ingredients]
+      most: 300
+      items:
+        - { "傑勒比結晶 #909": 1000 }
+        - { "毛 #914": 200 }
+        - "香菇芽孢 #921"
+        - { "腐爛繃帶 #930": 500 }
+        - { "獸人戰士之證 #931": 100 }
+        - { "變身葉子 #945": 600 }
+        - { "腐爛鱗片 #959": 300 }
+        - { "狐狸尾巴 #1022": 999 }
+        - { "橡實 #1026": 1000 }
+        - { "指針 #1095": 3000 }
+        - { "沙漠之狼之指甲 #7030": 108 }
+        - { "毛線 #7038": 500 }
+        - { "七彩大嘴鳥之羽 #7101": 10 }
+        - { "光滑的紙 #7111": 100 }
+        - { "燃燒的馬蹄鐵 #7120": 4 }
+        - "竹筒 #7150"
+        - { "油紙 #7151": 100 }
+        - "拉鏈熊毛皮 #7161"
+        - { "柔軟的草葉 #7194": 108 }
+        - "強韌木藤條 #7197"
+        - { "黑貓娃娃 #7206": 300 }
+        - { "繡針包 #7213": 100 }
+        - "紅色圍巾 #7216"
+        - { "纏線筒 #7217": 100 }
+        - { "綠色粘稠物 #7220": 400 }
+        - { "獸人英雄之證 #968": 100 }
+    - why: 2005、2006 和 2010 年的頭飾任務
+      source: [rathena:npc/quests/newgears/2005_headgears.txt, rathena:npc/quests/newgears/2006_headgears.txt, rathena:npc/re/quests/newgears/2010_headgears.txt, https://irowiki.org/wiki/Headgear_Ingredients]
+      most: 1
+      items:
+        - { "破舊平底鍋 #7031": 50 }
+        - { "豹紋內褲 #7267": 999 }
+        - { "嬰兒的奶瓶 #7270": 1 }
+        - { "紅色流蘇 #7301": 1887 }
+        - { "牛鼻環 #941": 1 }
+        - { "粘稠液體 #938": 99 }
+        - { "發亮鱗片 #954": 300 }
+        - { "橡皮筋 #7200": 10 }
+        - { "木塊 #7201": 500 }
+        - { "回憶書籤 #7015": 20 }
+        - { "野豬毛 #1028": 100 }
+        - { "墨汁 #1024": 100 }
+        - { "青蛙蛋 #908": 100 }
+        - { "羽毛 #916": 500 }
+        - { "鱗片皮膚 #936": 50 }
+        - { "毒牙 #937": 100 }
+        - { "害羞之服 #7165": 100 }
+        - { "柔軟的綢緞布 #7166": 100 }
+        - { "血光的盧恩 #7563": 1000 }
+    - why: 各城鎮的頭飾任務
+      source: [rathena:npc/quests/quests_alberta.txt, rathena:npc/quests/quests_lutie.txt, rathena:npc/quests/quests_comodo.txt, rathena:npc/quests/quests_payon.txt, https://irowiki.org/wiki/Headgear_Ingredients]
+      most: 1
+      items:
+        - { "惡魔角 #923": 20 }
+        - { "堅硬外皮 #943": 1200 }
+        - { "虎掌 #1030": 10 }
+        - { "龍鱗 #1036": 450 }
+        - { "蛇髮 #1048": 50 }
+        - { "人魚嘴巴 #1054": 450 }
+        - { "黴菌粉末 #7001": 50 }
+        - { "珊瑚 #7013": 1200 }
+        - { "柔軟的羽毛 #7063": 600 }
+        - { "枯木汁 #907": 100 }
+        - { "柔毛 #949": 330 }
+        - { "瑪哪樹枝 #1019": 120 }
+        - { "小惡魔角 #1038": 600 }
+        - { "韓服 #1049": 4 }
+        - { "老舊犯人服 #1099": 1500 }
+        - { "強韌鱗梗 #7012": 200 }
+        - { "愛麗絲的圍裙 #7047": 100 }
+        - { "獅鷲獸的指甲 #7048": 40 }
+        - { "蜻蜓的翅膀 #7064": 500 }
+        - { "海獺的皮革 #7065": 300 }
+        - { "破裂的鎧甲一角 #7069": 500 }
+        - { "歐拉歐拉 #701": 5 }
+        - { "玻璃珠 #746": 20 }
+        - { "水晶鏡子 #747": 1 }
+        - { "哀唱草 #707": 1 }
+
+寶石:
+  do: sell
+  about: 寶石和鑽石，商店多半一個收 2,250 到 27,500。只有少數任務要用，賣掉。
+  parts:
+    - why: 只有少數任務和鍛造要一兩個，多數商店買得到
+      source: [rathena:npc/quests, rathena:npc/merchants/shops.txt, https://www.ludo.guide/guide/ragnarok-online/price-misconceptions]
+      most: all
+      items:
+        - "深紅寶石 #718"
+        - "綠寶石 #721"
+        - "珍珠 #722"
+        - "紅寶石 #723"
+        - "詛咒紅寶石 #724"
+        - "大紅寶石 #725"
+        - "藍寶石 #726"
+        - "白寶石 #727"
+        - "黃寶石 #728"
+        - "青綠寶石 #729"
+        - "1克拉鑽石 #730"
+        - "2克拉鑽石 #731"
+        - "3克拉鑽石 #732"
+        - "寶石原石 #7300"
+    - why: 四級武器任務，一把武器要其中一種 30 個。30 個賣商店就有 45,000，先賣掉
+      source: [rathena:npc/quests/lvl4_weapon_quest.txt]
+      most: all
+      items:
+        - "橄欖石 #7289"
+        - "金雲母 #7290"
+        - "瑪瑙 #7291"
+        - "玫瑰石英 #7293"
+        - "綠松石 #7294"
+        - "黃水晶 #7295"
+        - "輝石 #7296"
+        - "黑雲母 #7297"
+    - why: 裝備升階要各 1 個，只有五級武器和二級防具能升階
+      source: [rathena:npc/re/merchants/barters/enchantgrade.yml, https://freyawiki.ragnarevival.com/guides/muhro/quick_newbie_guide]
+      most: all
+      items:
+        - "紫寶石 #719"
+        - "天藍寶石 #720"
+
+高價雜物:
+  do: sell
+  about: 沒有用處、但是商店收得貴的東西，賣掉。
+  parts:
+    - why: 腳本和製作都沒有用到，商店付得最多
+      source: [rathena:npc, rathena:db]
+      most: all
+      items:
+        - "老舊寶箱 #7444"
+    - why: 公會的女神鎧甲任務要 100 個，一般玩家用不到。弓箭手也能拿它做箭
+      source: [rathena:npc/quests/okolnir.txt, rathena:db/create_arrow_db.yml, https://www.divine-pride.net/database/item/7510]
+      most: all
+      items:
+        - "巴哈拉的花 #7510"
+    - why: 生命體進化要 1 個，只有鍊金術師用得到
+      source: [rathena:db/re/item_db_usable.yml]
+      most: all
+      items:
+        - "賢者之石 #12040"
+    - why: 娃娃和禮品。只有交換娃娃的任務會收，每種 1 個
+      source: [rathena:npc/quests/quests_alberta.txt, https://www.ludo.guide/guide/ragnarok-online/price-misconceptions]
+      most: all
+      items:
+        - "紅色相框 #734"
+        - "化妝品 #739"
+        - "瘋兔娃娃 #740"
+        - "蒼蠅娃娃 #742"
+        - "魔菇娃娃 #743"
+        - "巴風特娃娃 #750"
+        - "俄塞里斯娃娃 #751"
+        - "搖滾蝗蟲娃娃 #752"
+        - "溜溜猴娃娃 #753"
+        - "狸貓娃娃 #754"
+        - "殭屍娃娃 #7277"
+    - why: 沒有任務要，或只有冷門任務要的魔物掉落物
+      source: [rathena:npc, https://hazyforest.com/zeny_guide]
+      most: all
+      items:
+        - "小惡魔翅膀 #1039"
+        - "絢麗精靈翅膀 #6557"
+        - "楓葉書籤 #6560"
+        - "塵埃 #6561"
+        - "老舊湯匙 #7016"
+        - "行刑者手套 #7017"
+        - "破碎的法老王象徵 #7113"
+        - "太極盤 #7169"
+        - "羅誡塔石頭碎片 #7211"
+        - "扭曲的自畫像 #7223"
+        - "懷錶 #7513"
+    - why: 沒有好用處的消耗品
+      source: [rathena:db/re/item_db_usable.yml]
+      most: all
+      items:
+        - "曼特療傷藥 #605"
+        - "蘆薈汁液 #606"
+        - "黃金錘子 #614"
+        - "料理王歐羅萊昂1集 #11002"
+        - "世紀末卡普拉傳說1集 #11003"
+        - "高級料理器具 #12127"
+        - "宮廷料理器具 #12128"
+        - "幻想料理器具 #12129"
+        - "6等料理書 #7477"
+        - "7等料理書 #7478"
+        - "8等料理書 #7479"
+        - "9等料理書 #7480"
+        - "10等料理書 #7481"
+        - "組織的團結力。 #658"
+        - "馬牌 #662"
+
+回復藥水:
+  do: sell
+  about: 普通的補血藥水和解毒藥水。打怪時先喝撿到的，要帶的份會留著，剩下的賣掉。
+  parts:
+    - why: 商店隨時買得到
+      source: [rathena:npc/merchants/shops.txt]
+      most: all
+      items:
+        - "紅色藥水 #501"
+        - "赤色藥水 #502"
+        - "黃色藥水 #503"
+        - "白色藥水 #504"
+        - "綠色藥水 #506"
+        - "萬能藥 #525"
+        - "紅色纖細藥水 #545"
+        - "黃色纖細藥水 #546"
+
+食物:
+  do: sell
+  about: 魔物掉的食物和料理，補得少又重。能補血的先在打怪時吃掉，剩下的賣掉。
+  parts:
+    - why: 補得少，商店多半買得到
+      source: [rathena:db/re/item_db_usable.yml]
+      most: all
+      items:
+        - "蘋果 #512"
+        - "香蕉 #513"
+        - "葡萄 #514"
+        - "紅蘿蔔 #515"
+        - "蕃薯 #516"
+        - "肉 #517"
+        - "牛奶 #519"
+        - "糖果 #529"
+        - "柺杖糖 #530"
+        - "蘋果汁 #531"
+        - "香蕉汁 #532"
+        - "葡萄汁 #533"
+        - "紅蘿蔔汁 #534"
+        - "南瓜 #535"
+        - "霜淇淋 #536"
+        - "薑餅 #538"
+        - "小蛋糕 #539"
+        - "起士 #548"
+        - "美味蕃薯 #549"
+        - "仙貝 #550"
+        - "包子 #553"
+        - "巧克力 #558"
+        - "白色巧克力 #561"
+        - "肉粽 #564"
+        - "蝦子 #567"
+        - "檸檬 #568"
+        - "紅色吉祥糖果 #570"
+        - "幸運的柺杖糖 #571"
+        - "幸運的薑餅 #572"
+        - "蛋 #574"
+        - "榴槤 #576"
+        - "草莓 #578"
+        - "好吃的魚 #579"
+        - "麵包 #580"
+        - "食用香菇 #581"
+        - "柳橙 #582"
+        - "紅色榴槤 #587"
+        - "酸奶油烙餅 #594"
+        - "洋菇烙餅 #595"
+        - "年糕 #663"
+        - "穆拉柑橘 #11520"
+        - "熊皮軟糖 #11620"
+        - "沙朗牛排 #11706"
+        - "烤牛肉 #11707"
+        - "飽足感的糕餅 #12196"
+        - "鹹鹹的糕餅 #12197"
+        - "烤香腸 #12337"
+        - "小水瓶 #12353"
+    - why: 商店收得貴，蜂蜜和蜂膠只有鍊金術師製藥用得到
+      source: [rathena:db/re/produce_db.txt]
+      most: all
+      items:
+        - "蜂蜜 #518"
+        - "瑪絲黛拉果實 #522"
+        - "蜂膠 #526"
+    - why: 加 7 到 10 點素質 20 分鐘，商店一份收 20,000 到 50,000
+      source: [rathena:db/re/item_db_usable.yml]
+      most: all
+      items:
+        - "不死之湯 #12085"
+        - "鱷魚烤肉蔬菜蒸 #12087"
+        - "蒸沙漠蠍子 #12090"
+        - "禾貝勒開米勒之酒 #12095"
+
+藥草:
+  do: sell
+  about: 各色藥草和葉子。能補血的先在打怪時吃掉，剩下的賣掉。會製藥的角色才需要存。
+  parts:
+    - why: 補得很少，只有製藥用得到
+      source: [rathena:db/re/produce_db.txt]
+      most: all
+      items:
+        - "紅色藥草 #507"
+        - "黃色藥草 #508"
+        - "白色藥草 #509"
+        - "藍色藥草 #510"
+        - "綠色藥草 #511"
+        - "西納雷葉子 #520"
+        - "蘆薈葉子 #521"
+
+卷軸:
+  do: sell
+  about: 用一次就沒有的魔法卷軸，程式不會用，商店收 500 到 1,000，賣掉。
+  parts:
+    - why: 威力是固定等級，練功用不到
+      source: [rathena:db/re/item_db_usable.yml]
+      most: all
+      items:
+        - "老舊卷軸 #618"
+        - "地震術等級3 #686"
+        - "地震術等級5 #687"
+        - "冰箭術等級3 #688"
+        - "冰箭術等級5 #689"
+        - "火箭術等級3 #690"
+        - "火箭術等級5 #691"
+        - "雷擊術等級3 #692"
+        - "雷擊術等級5 #693"
+        - "聖靈召喚等級3 #694"
+        - "聖靈召喚等級5 #695"
+        - "火球術等級5 #697"
+        - "火焰之壁等級5 #699"
+        - "冰凍術等級1 #700"
+        - "冰凍術等級5 #12000"
+        - "治癒術等級3 #12001"
+        - "治癒術等級5 #12002"

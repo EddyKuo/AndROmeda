@@ -195,6 +195,41 @@ RasterImage rasterize(std::span<const DrawCommand> commands, const SpriteLookup&
         // Pixel centres outside the layer's own bounds cannot sample it.
         const auto first_x = unsigned(std::floor(layer.left) - x0), end_x = unsigned(std::ceil(layer.right) - x0);
         const auto first_y = unsigned(std::floor(layer.top) - y0), end_y = unsigned(std::ceil(layer.bottom) - y0);
+        // An opaque texel under a white tint replaces what is below it, and a transparent one changes nothing:
+        // the sums further down give exactly that. Nearly every texel of a unit is one of the two, and a crowd
+        // is drawn anew each frame.
+        const bool white = layer.tint == Rgba{255, 255, 255, 255};
+        const auto plain = [white](const Rgba& texel, Rgba& target) {
+            if (texel[3] == 0) return true;
+            if (!white || texel[3] != 255) return false;
+            target = texel;
+            return true;
+        };
+        if (layer.exact && white) {
+            // The same texels as below, counted in whole numbers: the position is a whole pixel and a step is one
+            // texel, to the left when mirrored.
+            const bool mirrored = layer.a < 0;
+            const auto w = std::int64_t(layer.image.width), h = std::int64_t(layer.image.height);
+            const auto from_x = std::int64_t(x0) - std::int64_t(layer.x), from_y = std::int64_t(y0) - std::int64_t(layer.y);
+            bool copied = true;
+            for (unsigned py = first_y; py < end_y && copied; ++py) {
+                const auto v = from_y + py + h / 2;
+                if (v < 0 || v >= h) continue;
+                const auto* row = &layer.image.pixels[std::size_t(v * w)];
+                auto* targets = &result.image.pixels[std::size_t(py) * width];
+                for (unsigned px = first_x; px < end_x; ++px) {
+                    const auto u = mirrored ? w / 2 - 1 - (from_x + px) : from_x + px + w / 2;
+                    if (u < 0 || u >= w) continue;
+                    // A half transparent texel: the whole layer again below, where drawing an opaque one twice
+                    // changes nothing.
+                    if (!plain(row[u], targets[px])) {
+                        copied = false;
+                        break;
+                    }
+                }
+            }
+            if (copied) continue;
+        }
         for (unsigned py = first_y; py < end_y; ++py) {
             for (unsigned px = first_x; px < end_x; ++px) {
                 // Sample at the destination pixel centre.
@@ -211,9 +246,10 @@ RasterImage rasterize(std::span<const DrawCommand> commands, const SpriteLookup&
                     sampled = layer.image.pixels[std::size_t(v) * layer.image.width + std::size_t(u)];
                 }
                 const auto& source = sampled;
+                auto& target = result.image.pixels[std::size_t(py) * width + px];
+                if (plain(source, target)) continue;
                 const double alpha = source[3] / 255.0 * layer.tint[3] / 255.0;
                 if (alpha <= 0) continue;
-                auto& target = result.image.pixels[std::size_t(py) * width + px];
                 const double kept = target[3] / 255.0 * (1 - alpha);
                 const double out = alpha + kept;
                 for (int i = 0; i < 3; ++i) {

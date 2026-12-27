@@ -472,6 +472,8 @@ struct CharacterInfo {
     std::int32_t zeny = 0, job_level = 0;
     std::int16_t status_point = 0, skill_point = 0;
     std::array<std::uint8_t, 6> stats{};
+    // effectstate: mounts, madogear, cart. The map server does not repeat it when the character enters.
+    std::uint32_t option = 0;
 };
 
 inline constexpr std::size_t character_info_size = 175;
@@ -500,6 +502,8 @@ struct ZoneServer {
 // (packet document §3.4); both get the tick.
 [[nodiscard]] Bytes encode_map_enter(std::uint32_t account_id, std::uint32_t char_id, std::uint32_t login_id1,
                                      std::uint32_t client_tick, std::uint8_t sex);
+// The sex is the account's: the char server checks CZ_ENTER2 against it (char_clif.cpp node->sex), not the character's.
+[[nodiscard]] Bytes encode_map_enter(const LoginAccepted& login, std::uint32_t char_id, std::uint32_t client_tick);
 
 struct MapAccepted {
     std::uint32_t server_tick = 0;

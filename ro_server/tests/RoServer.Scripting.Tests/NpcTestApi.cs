@@ -180,7 +180,7 @@ public sealed class FakeDialog : IDialogApi
 /// </summary>
 public sealed class ManualScheduler : IScriptScheduler
 {
-    private readonly Queue<Action> _jobs = new();
+    private readonly Queue<(bool Npc, Action Job)> _jobs = new();
     private readonly List<(long Due, long Seq, Action Job)> _timers = [];
     private long _seq;
     public List<int> Sleeps { get; } = [];
@@ -189,9 +189,11 @@ public sealed class ManualScheduler : IScriptScheduler
 
     public long NowMs => Now;
 
-    public void Post(int charId, Action job) { lock (_jobs) _jobs.Enqueue(job); }
+    public void Post(int charId, Action job) { lock (_jobs) _jobs.Enqueue((charId == 0, job)); }
 
     public void PostNpc(Action job) => Post(0, job);
+
+    public bool OnNpcActor { get; private set; }
 
     public void After(int charId, int ms, Action job)
     {
@@ -207,9 +209,11 @@ public sealed class ManualScheduler : IScriptScheduler
         var n = 0;
         while (true)
         {
-            Action? job;
-            lock (_jobs) if (!_jobs.TryDequeue(out job)) return n;
-            job();
+            (bool Npc, Action Job) next;
+            lock (_jobs) if (!_jobs.TryDequeue(out next)) return n;
+            OnNpcActor = next.Npc;
+            try { next.Job(); }
+            finally { OnNpcActor = false; }
             n++;
         }
     }

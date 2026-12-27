@@ -43,7 +43,7 @@ def check(path: str, strict: bool) -> tuple[int, int, int]:
                 bad += 1
                 continue
             english, chinese = c[2], c[3]
-        elif c[0] in ("say", "menu", "term", "talk", "sys", "name"):
+        elif c[0] in ("say", "menu", "term", "talk", "sys", "name", "foe"):
             if len(c) != 3:
                 print(f"{path}:{n}: needs 3 cells, has {len(c)}")
                 bad += 1

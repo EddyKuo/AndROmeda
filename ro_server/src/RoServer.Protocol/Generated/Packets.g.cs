@@ -7841,6 +7841,35 @@ public sealed class CzStatusChange : IPacket
     }
 }
 
+/// <summary>CZ_ADVANCED_STATUS_CHANGE 0x0b24, c2s (map), 6 bytes (upstream/rathena/src/map/packets.hpp:185-190 (clif_parse_traitstatus_up; upstream/rathena/src/map/clif.cpp:12735-12752)).</summary>
+public sealed class CzAdvancedStatusChange : IPacket
+{
+    public const ushort PacketId = 0x0b24;
+    public const int PacketLength = 6;
+    public const string PacketName = "CZ_ADVANCED_STATUS_CHANGE";
+    ushort IPacket.Id => PacketId;
+    public ushort StatusId { get; set; }
+    public short Amount { get; set; }
+
+    public byte[] Encode()
+    {
+        var w = new PacketWriter(6, PacketName);
+        w.U16(0, PacketId);
+        w.U16(2 + 0, this.StatusId);
+        w.I16(2 + 2, this.Amount);
+        return w.Take();
+    }
+
+    public static CzAdvancedStatusChange Decode(ReadOnlySpan<byte> bytes)
+    {
+        var r = new PacketReader(bytes, 6, PacketName);
+        var p = new CzAdvancedStatusChange();
+        p.StatusId = r.U16(2 + 0);
+        p.Amount = r.I16(2 + 2);
+        return p;
+    }
+}
+
 /// <summary>ZC_STATUS_CHANGE_ACK 0x00bc, s2c (map), 6 bytes (upstream/rathena/src/map/packets_struct.hpp:4213-4219).</summary>
 public sealed class ZcStatusChangeAck : IPacket
 {
@@ -17829,6 +17858,121 @@ public sealed class ZcHighjump : IPacket
     }
 }
 
+/// <summary>CZ_REQ_ITEMCOMPOSITION_LIST 0x017a, c2s (map), 4 bytes (upstream/rathena/src/map/packets.hpp:1883-1887 (clif_parse_UseCard; client index of the card)).</summary>
+public sealed class CzReqItemcompositionList : IPacket
+{
+    public const ushort PacketId = 0x017a;
+    public const int PacketLength = 4;
+    public const string PacketName = "CZ_REQ_ITEMCOMPOSITION_LIST";
+    ushort IPacket.Id => PacketId;
+    public ushort Index { get; set; }
+
+    public byte[] Encode()
+    {
+        var w = new PacketWriter(4, PacketName);
+        w.U16(0, PacketId);
+        w.U16(2 + 0, this.Index);
+        return w.Take();
+    }
+
+    public static CzReqItemcompositionList Decode(ReadOnlySpan<byte> bytes)
+    {
+        var r = new PacketReader(bytes, 4, PacketName);
+        var p = new CzReqItemcompositionList();
+        p.Index = r.U16(2 + 0);
+        return p;
+    }
+}
+
+/// <summary>ZC_ITEMCOMPOSITION_LIST 0x017b, s2c (map), variable (upstream/rathena/src/map/clif.cpp:7073-7126 (clif_use_card writes one client index per item, as ZC_ITEMIDENTIFY_LIST does)).</summary>
+public sealed class ZcItemcompositionList : IPacket
+{
+    public const ushort PacketId = 0x017b;
+    public const int PacketLength = -1;
+    public const string PacketName = "ZC_ITEMCOMPOSITION_LIST";
+    ushort IPacket.Id => PacketId;
+    public List<ZcItemidentifyListSub> Items { get; set; } = [];
+
+    public byte[] Encode()
+    {
+        var size = 4 + Items.Count * ZcItemidentifyListSub.Size;
+        var w = new PacketWriter(size, PacketName);
+        w.U16(0, PacketId);
+        w.U16(2, checked((ushort)size));
+        for (var i = 0; i < Items.Count; i++) Items[i].Write(w, 4 + i * ZcItemidentifyListSub.Size);
+        return w.Take();
+    }
+
+    public static ZcItemcompositionList Decode(ReadOnlySpan<byte> bytes)
+    {
+        var r = new PacketReader(bytes, 4, PacketName);
+        var p = new ZcItemcompositionList();
+        for (var at = 4; at + ZcItemidentifyListSub.Size <= r.Length; at += ZcItemidentifyListSub.Size) p.Items.Add(ZcItemidentifyListSub.Read(r, at));
+        return p;
+    }
+}
+
+/// <summary>CZ_REQ_ITEMCOMPOSITION 0x017c, c2s (map), 6 bytes (upstream/rathena/src/map/packets.hpp:1889-1894 (clif_parse_InsertCard)).</summary>
+public sealed class CzReqItemcomposition : IPacket
+{
+    public const ushort PacketId = 0x017c;
+    public const int PacketLength = 6;
+    public const string PacketName = "CZ_REQ_ITEMCOMPOSITION";
+    ushort IPacket.Id => PacketId;
+    public ushort IndexCard { get; set; }
+    public ushort IndexEquip { get; set; }
+
+    public byte[] Encode()
+    {
+        var w = new PacketWriter(6, PacketName);
+        w.U16(0, PacketId);
+        w.U16(2 + 0, this.IndexCard);
+        w.U16(2 + 2, this.IndexEquip);
+        return w.Take();
+    }
+
+    public static CzReqItemcomposition Decode(ReadOnlySpan<byte> bytes)
+    {
+        var r = new PacketReader(bytes, 6, PacketName);
+        var p = new CzReqItemcomposition();
+        p.IndexCard = r.U16(2 + 0);
+        p.IndexEquip = r.U16(2 + 2);
+        return p;
+    }
+}
+
+/// <summary>ZC_ACK_ITEMCOMPOSITION 0x017d, s2c (map), 7 bytes (upstream/rathena/src/map/packets.hpp:1127-1133 (clif_insert_card; 0 success, 1 failure)).</summary>
+public sealed class ZcAckItemcomposition : IPacket
+{
+    public const ushort PacketId = 0x017d;
+    public const int PacketLength = 7;
+    public const string PacketName = "ZC_ACK_ITEMCOMPOSITION";
+    ushort IPacket.Id => PacketId;
+    public ushort EquipIndex { get; set; }
+    public ushort CardIndex { get; set; }
+    public byte Result { get; set; }
+
+    public byte[] Encode()
+    {
+        var w = new PacketWriter(7, PacketName);
+        w.U16(0, PacketId);
+        w.U16(2 + 0, this.EquipIndex);
+        w.U16(2 + 2, this.CardIndex);
+        w.U8(2 + 4, this.Result);
+        return w.Take();
+    }
+
+    public static ZcAckItemcomposition Decode(ReadOnlySpan<byte> bytes)
+    {
+        var r = new PacketReader(bytes, 7, PacketName);
+        var p = new ZcAckItemcomposition();
+        p.EquipIndex = r.U16(2 + 0);
+        p.CardIndex = r.U16(2 + 2);
+        p.Result = r.U8(2 + 4);
+        return p;
+    }
+}
+
 /// <summary>ZC_ITEMIDENTIFY_LIST 0x0177, s2c (map), variable (upstream/rathena/src/map/clif.cpp:7146-7171 (clif_item_identify_list; MC_IDENTIFY, Magnifier)).</summary>
 public sealed class ZcItemidentifyList : IPacket
 {
@@ -22639,6 +22783,7 @@ public static class PacketTable
         new(0x0bf5, 6, "CZ_REQ_TAKEOFF_EQUIP_ALL", true, "map"),
         new(0x0bae, 3, "ZC_ACK_TAKEOFF_EQUIP_ALL", false, "map"),
         new(0x00bb, 5, "CZ_STATUS_CHANGE", true, "map"),
+        new(0x0b24, 6, "CZ_ADVANCED_STATUS_CHANGE", true, "map"),
         new(0x00bc, 6, "ZC_STATUS_CHANGE_ACK", false, "map"),
         new(0x0acc, 18, "ZC_NOTIFY_EXP2", false, "map"),
         new(0x0148, 8, "ZC_RESURRECTION", false, "map"),
@@ -22959,6 +23104,10 @@ public static class PacketTable
         new(0x011e, 3, "ZC_ACK_REMEMBER_WARPPOINT", false, "map"),
         new(0x0189, 4, "ZC_NOTIFY_MAPINFO", false, "map"),
         new(0x01ff, 10, "ZC_HIGHJUMP", false, "map"),
+        new(0x017a, 4, "CZ_REQ_ITEMCOMPOSITION_LIST", true, "map"),
+        new(0x017b, -1, "ZC_ITEMCOMPOSITION_LIST", false, "map"),
+        new(0x017c, 6, "CZ_REQ_ITEMCOMPOSITION", true, "map"),
+        new(0x017d, 7, "ZC_ACK_ITEMCOMPOSITION", false, "map"),
         new(0x0177, -1, "ZC_ITEMIDENTIFY_LIST", false, "map"),
         new(0x0178, 4, "CZ_REQ_ITEMIDENTIFY", true, "map"),
         new(0x0179, 5, "ZC_ACK_ITEMIDENTIFY", false, "map"),
@@ -23279,6 +23428,7 @@ public static class PacketTable
             [0x0bf5] = b => CzReqTakeoffEquipAll.Decode(b),
             [0x0bae] = b => ZcAckTakeoffEquipAll.Decode(b),
             [0x00bb] = b => CzStatusChange.Decode(b),
+            [0x0b24] = b => CzAdvancedStatusChange.Decode(b),
             [0x00bc] = b => ZcStatusChangeAck.Decode(b),
             [0x0acc] = b => ZcNotifyExp2.Decode(b),
             [0x0148] = b => ZcResurrection.Decode(b),
@@ -23599,6 +23749,10 @@ public static class PacketTable
             [0x011e] = b => ZcAckRememberWarppoint.Decode(b),
             [0x0189] = b => ZcNotifyMapinfo.Decode(b),
             [0x01ff] = b => ZcHighjump.Decode(b),
+            [0x017a] = b => CzReqItemcompositionList.Decode(b),
+            [0x017b] = b => ZcItemcompositionList.Decode(b),
+            [0x017c] = b => CzReqItemcomposition.Decode(b),
+            [0x017d] = b => ZcAckItemcomposition.Decode(b),
             [0x0177] = b => ZcItemidentifyList.Decode(b),
             [0x0178] = b => CzReqItemidentify.Decode(b),
             [0x0179] = b => ZcAckItemidentify.Decode(b),

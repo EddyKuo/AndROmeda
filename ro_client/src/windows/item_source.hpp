@@ -16,10 +16,36 @@ namespace item_tooltip {
     source.identified = item.identified;
     source.cards = item.cards;
     source.grade = item.grade;
+    source.type = item.type;
+    source.location = item.location;
     for (std::size_t i = 0; i < item.option_count && i < item.options.size(); ++i) {
         source.options += item.options[i].index != 0;
     }
     return source;
+}
+
+// The other way round, for the item information window of a row in a list
+// (its right click). slots: the item's card slots in iteminfo. Where the
+// packet told no type, one with card slots, cards or a refine level is taken
+// for equipment, so the window shows its cards (own choice).
+[[nodiscard]] inline ro::protocol::InventoryItem inventory_item_of(const Source& source, int slots) {
+    ro::protocol::InventoryItem item;
+    item.item_id = source.item_id;
+    item.amount = std::uint16_t(source.amount > 0 ? source.amount : 1);
+    item.refine = std::uint8_t(source.refine);
+    item.grade = std::uint8_t(source.grade);
+    item.identified = source.identified;
+    item.cards = source.cards;
+    item.location = source.location;
+    if (source.type >= 0) {
+        item.type = std::uint8_t(source.type);
+    } else {
+        const bool gear = slots > 0 || source.refine > 0 || !card_ids(source.cards).empty();
+        item.type = gear ? ro::protocol::it_armor : ro::protocol::it_etc;
+    }
+    item.equipment = item.type == ro::protocol::it_weapon || item.type == ro::protocol::it_armor ||
+                     item.type == ro::protocol::it_shadowgear;
+    return item;
 }
 
 } // namespace item_tooltip

@@ -372,6 +372,7 @@ void RouletteWindow::refresh(const WindowContext& ctx) {
         frame(out, x, cy, cell, cell, on ? gold : row_now ? border : slot_edge);
         if (const auto* icon = ctx.item_icon ? ctx.item_icon(s.item) : nullptr) blit(out, *icon, x + 8, y + s.row * (cell + 6) + 4);
         panel.label_right(ctx.text, x + cell - 2, cy + cell - 14, std::to_string(s.count), white, 10);
+        panel.item(x, cy, cell, cell, {.item_id = s.item});
     }
     y += rows * (cell + 6) + 4;
     std::string status;

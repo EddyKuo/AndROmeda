@@ -44,6 +44,7 @@ RO_ONLINE_HANDLER(Online::on_zc_accept_enter) {
     hero.sitting = false;
     hero.stop({entered.x, entered.y});
     hero.direction = sprite_direction(entered.direction);
+    if (feed) tap().stopped({entered.x, entered.y});
     status_ = "accepted at (" + std::to_string(entered.x) + ", " + std::to_string(entered.y) + ")";
 }
 
@@ -67,11 +68,19 @@ RO_ONLINE_HANDLER(Online::on_zc_npcack_mapmove) {
     deal_npc.reset();
     buy_list.reset();
     sell_list.reset();
+    window_data.drop_pick();
+    equip_misc.drop_make();
+    shops_inv.drop_store(); // a plugin would take it for a shop that can still be bought from
     if (!cutin.image.empty()) {
         cutin.image.clear();
         ++cutin_version;
     }
     ++map_moves;
+    // Of units that are not here any more; the server sends a cart with its owner, a name is asked for again.
+    carts.clear();
+    death_sync_.clear();
+    names_asked_.clear();
+    std::erase_if(name_info, [&](const auto& entry) { return entry.first != self(); });
     popups.clear();
     skill_units.clear();
     unit_statuses.clear();
@@ -97,11 +106,13 @@ RO_ONLINE_HANDLER(Online::on_zc_npcack_mapmove) {
     chase_pending_ = false;
     chase_tries_ = 0;
     target_ = 0;
-    if (dead_) hp_ = max_hp_; // respawn; the real value follows in ZC_PAR_CHANGE
-    dead_ = false;
+    dead_ = false; // hp_ is right already: rathena pc_respawn sends the HP (pc_setrestartvalue) before the move (pc_setpos)
     stand_pending_ = false;
     hero.act.reset();
     hero.sitting = false;
+    if (feed) tap().map_changed(name, {moved.x, moved.y});
+    // Not the first load: the server may still be reading the character then, and drops what comes before that.
+    const bool in_game = initialized_;
     if (name != world.name) map_change(name);
     hero.stop({moved.x, moved.y});
     // The client has loaded the map: rathena now spawns the hero and
@@ -111,6 +122,7 @@ RO_ONLINE_HANDLER(Online::on_zc_npcack_mapmove) {
     initialized_ = true;
     next_time_sync_ = ro::net::Clock::now();
     ready_at_ = ro::net::Clock::now() + std::chrono::seconds(1);
+    load_property_ = in_game ? std::optional(world_info.pvp_version) : std::nullopt;
     status_ = "online";
 }
 

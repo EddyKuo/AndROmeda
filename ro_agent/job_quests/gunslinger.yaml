@@ -1,0 +1,106 @@
+# 槍手（官方任務，從初學者直接轉）。格式見 README.md。
+# 看得到的進度是任務編號。整個任務沒有考試，也沒有失敗後退回前面的情況；不收學費，也不換存檔點。
+# 腳本另外擋兩種人：寶寶職業不能轉，進階初學者（4001）也不能轉。
+job: Gunslinger
+name: 槍手
+from: Novice
+ready: true
+quest_ids: [6020, 6021, 6022, 6023, 6024]
+script: npc/jobs/1-1e/gunslinger.txt
+pre:
+  # 基本技能要 Lv9（F_CanChangeJob），也就是 Job 10。
+  # 腳本不看 Base 等級，這是為了打瓢蟲（Lv21，HP 212，不會先打人）。DEX、AGI 配點、拿新手短劍的初學者，
+  # Base 25 打一隻約掉八成血，30 級約四成五（照公式估的，沒有實測）。
+  base_level: 30
+  skill_points: 0      # 最後轉職時查
+  sex: any
+  other: []
+  bring: []            # 全部由 agent 收集
+  empty_handed: false
+  # 剎勒空結晶 360 × 3 ＝ 1,080、牛奶 25；來回要三趟，每趟最多一根蝴蝶翅膀 1,000；其餘是倉庫手續費。
+  zeny: 4500
+steps:
+- when: {no_quest: true}
+  do: talk
+  npc: {name: 米勒大師, map: que_ng, x: 152, y: 167, touch: false}   # 從艾音布羅克 136,199 的傳點進去
+  nearest_town: einbroch
+  answers:
+  - {zh: "我想成為神槍手。", en: "I want to become a Gunslinger."}
+  - {zh: "好啊！", en: "Sure!"}
+  next: {quest: 6020}
+  source: gunslinger.txt:31
+- when: {quest: 6020}
+  do: talk
+  npc: {name: 黃牛角, map: payon, x: 184, y: 65, touch: false}
+  nearest_town: payon
+  next: {quest: 6021}
+  source: gunslinger.txt:218
+- when: {quest: 6021, has: {912: 3, 914: 3, 1019: 1, 935: 10, 511: 3, 1013: 3, 519: 1}}
+  # 這時他只收前六種。牛奶是下一段要的，一起帶去就不用多跑一趟。
+  do: talk
+  npc: {name: 黃牛角, map: payon, x: 184, y: 65, touch: false}
+  nearest_town: payon
+  next: {quest: 6022}
+  source: gunslinger.txt:218
+- when: {quest: 6021}
+  do: gather
+  items:
+  - {item: 912, count: 3, from: [], shop: {map: geffen_in, x: 74, y: 144, price: 360}}   # 剎勒空結晶。37 級以上的怪才會掉，所以用買的
+  - {item: 519, count: 1, from: [], shop: {map: prontera, x: 73, y: 134, price: 25}}   # 牛奶
+  - item: 1013  # 彩色昆蟲外殼
+    count: 3
+    from:
+    - {monster: 1174, name: 瓢蟲, map: prt_fild02, amount: 188, chance_pct: 45, level: 21, hp: 212}
+    - {monster: 1174, name: 瓢蟲, map: pay_fild07, amount: 26, chance_pct: 45, level: 21, hp: 212}
+    shop: ~
+  # 等級比怪高 16 級以上，掉落率剩一半，所以平均要打兩百隻左右。只寫一張圖：別張的樹精少很多，換過去更慢。
+  # 初學者的練功路線就在這張圖，練功時撿到會先存倉庫，開始任務後再領。
+  - item: 1019  # 瑪哪樹枝
+    count: 1
+    from:
+    - {monster: 1010, name: 樹精, map: pay_fild01, amount: 181, chance_pct: 1, level: 8, hp: 78}
+    shop: ~
+  - item: 935  # 堅硬外殼
+    count: 10
+    from:
+    - {monster: 1011, name: 蒼蠅, map: gef_fild00, amount: 160, chance_pct: 70, level: 5}
+    - {monster: 1011, name: 蒼蠅, map: moc_fild07, amount: 46, chance_pct: 70, level: 5}
+    shop: ~
+  - item: 914  # 毛
+    count: 3
+    from:
+    - {monster: 1007, name: 綠棉蟲, map: prt_fild06, amount: 149, chance_pct: 70, level: 6}
+    - {monster: 1007, name: 綠棉蟲, map: pay_fild03, amount: 130, chance_pct: 70, level: 6}
+    shop: ~
+  - item: 511  # 綠色藥草
+    count: 3
+    from:
+    - {monster: 1007, name: 綠棉蟲, map: prt_fild06, amount: 149, chance_pct: 30, level: 6}
+    - {monster: 1007, name: 綠棉蟲, map: pay_fild03, amount: 130, chance_pct: 30, level: 6}
+    shop: ~
+- when: {quest: 6022}
+  do: talk
+  npc: {name: 黃牛角, map: payon, x: 184, y: 65, touch: false}
+  nearest_town: payon
+  next: {quest: 6023}
+  source: gunslinger.txt:218
+- when: {quest: 6023, has: {519: 1}}
+  do: talk
+  npc: {name: 黃牛角, map: payon, x: 184, y: 65, touch: false}
+  nearest_town: payon
+  next: {quest: 6024}
+  source: gunslinger.txt:218
+- when: {quest: 6023}
+  do: gather
+  items:
+  - {item: 519, count: 1, from: [], shop: {map: prontera, x: 73, y: 134, price: 25}}
+- when: {quest: 6024}
+  do: talk
+  npc: {name: 米勒大師, map: que_ng, x: 152, y: 167, touch: false}
+  nearest_town: einbroch
+  next: {job: Gunslinger}
+  source: gunslinger.txt:150-190
+never_sell: [519]
+# 新手專用來福槍、彈藥桶（子彈 500 發一桶）、銀色彈藥桶。來福槍用不了五連擊和亡命之徒，要換左輪手槍（10 級，4,500 Zeny 起）。
+reward: [{item: 13180, count: 1}, {item: 12149, count: 2}, {item: 12151, count: 1}]
+hard: 瑪哪樹枝只有 1% 的機率掉，最花時間。

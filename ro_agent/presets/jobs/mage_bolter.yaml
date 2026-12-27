@@ -1,0 +1,125 @@
+# yaml-language-server: $schema=../../schemas/job.schema.json
+# ============================================================================
+# 魔法師 → 巫師 → 超魔導師：看屬性放箭術
+#
+# 火剋地和不死，水剋火，風剋水，地剋風。怪的屬性不明時，有寫屬性的規則不會用。
+# 還沒學會的技能會自動略過。不想用的招，在那幾行前面加 #。
+#
+# 適合什麼地圖和怪：等級和你差不多或低一些，一次只來一兩隻，屬性剛好被剋的怪。
+#   魔法師 25～35 級   moc_fild01 的摩卡（地屬性，不主動打人）
+#   巫師   45～55 級   gef_fild03、gef_fild10 的獸人（地屬性）
+#   巫師   60～75 級   moc_fild16 的泥人和蚯蚓（地屬性），這裡實測過
+# 不適合：一次來四隻以上、會石化的怪（米杜沙）、一群遠程怪、比你高 20 級以上的怪。
+# 帶 50 瓶白色藥水和 20 個蒼蠅翅膀。別帶太多：負重到 70% 就不會自然回 SP，坐著也沒用。
+# 把 sit_auto 打開，SP 不夠才會坐下休息。
+# ============================================================================
+
+combat:
+  preferred_distance: 7
+  max_distance: 9
+  kite_when_closer_than: 3      # 怪走到 3 格內就先後退
+  basic_attack_fallback: false  # 不用法杖敲怪，SP 不夠就坐下休息
+
+# 什麼時候用什麼，可以自己改。拿掉每行最前面的「#」就生效，排在內建的前面，沒寫到的照內建。
+# 內建的全部在「範本」的「自動使用清單.txt」。
+# auto_use:
+#   - { sp_below: 30%, until: 80%, do: 坐下 }                   # SP 低於 30% 就坐，到 80% 才起來
+#   - { sp_below: 10%, use: 藍色藥水, keep_at_least: 3 }        # 留 3 瓶
+#   - { hp_below: 60%, use: [紅色藥水, 黃色藥水] }
+#   - { missing: 能量外套, cast: 能量外套, sp_above: 50% }
+
+buffs:
+  - skill: 能量外套
+    use_learned_max: true
+    sp_above: 50%
+    when_status_missing: [能量外套]
+
+attack_skills:
+  # 二轉：怪聚在一起而且身邊安全時才放大範圍技
+  - skill: 暴風雪
+    use_learned_max: true
+    sp_above: 40%
+    min_safe_hits: 3
+    only_when_safe: true
+
+  - skill: 怒雷強擊
+    use_learned_max: true
+    sp_above: 40%
+    min_safe_hits: 3
+    only_when_safe: true
+    target_elements: [水]
+
+  - skill: 雷鳴術               # 風
+    use_learned_max: true
+    sp_above: 30%
+    only_when_safe: true
+    target_elements: [水, 無, 風]
+
+  - skill: 崩裂術               # 地
+    use_learned_max: true
+    sp_above: 25%
+    only_when_safe: true
+    target_elements: [風, 火]
+
+  # 怪走近了先凍住，牠就打不到你。凍住的怪會變成水屬性，下一招用雷擊術，傷害最高
+  # 不要一看到就放：常常凍不住，實測 10 分鐘，每隻怪多挨四成左右的傷害
+  - skill: 冰凍術
+    use_learned_max: true
+    sp_above: 15%
+    dist_range: [0, 4]
+    cooldown_sec: 3               # 沒凍住的話，中間先放別招
+    target_status_missing: [冰凍]
+    target_elements: [無, 地, 火, 風, 毒, 聖, 暗, 念]
+
+  - skill: 雷擊術
+    use_learned_max: true
+    sp_above: 15%
+    target_elements: [水]
+
+  # 沒凍住、怪已經貼上來：箭術會一直被打斷，改放聖靈召喚，詠唱只要半秒
+  - skill: 聖靈召喚
+    use_learned_max: true
+    sp_above: 5%
+    dist_range: [0, 3]
+
+  # 一轉：火球術會波及旁邊 3 格，至少兩隻才放
+  - skill: 火球術
+    use_learned_max: true
+    sp_above: 15%
+    min_safe_hits: 2
+    target_elements: [地, 不死, 無, 風]
+
+  # 一轉：單體箭術。怪還沒打到你時才放
+  - skill: 火箭術
+    use_learned_max: true
+    sp_above: 15%
+    only_when_safe: true
+    target_elements: [地, 不死]
+
+  - skill: 冰箭術
+    use_learned_max: true
+    sp_above: 15%
+    only_when_safe: true
+    target_elements: [火]
+
+  - skill: 地震術               # 二轉
+    use_learned_max: true
+    sp_above: 15%
+    only_when_safe: true
+    target_elements: [風]
+
+  # 其他屬性或屬性不明，都用這一招
+  - skill: 火箭術
+    use_learned_max: true
+    sp_above: 15%
+    only_when_safe: true
+
+  # 正在被打，怪在 3 格外（遠程怪，或剛退開）
+  - skill: 聖靈召喚
+    use_learned_max: true
+    sp_above: 5%
+
+  # 還沒學聖靈召喚的人，被打也只能放箭術
+  - skill: 火箭術
+    use_learned_max: true
+    sp_above: 15%

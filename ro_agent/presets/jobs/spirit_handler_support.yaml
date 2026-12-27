@@ -1,0 +1,128 @@
+# yaml-language-server: $schema=../../schemas/job.schema.json
+# ============================================================================
+# 召喚師 → 魂靈師（輔助，海鮮系）
+#
+# 先照顧隊友，再打怪。單人時用獼猴桃梗槍慢慢打。四轉用玄鹿砲，沒學就繼續用獼猴桃梗槍。
+# 蝦群要蝦子，商店沒賣，前面有 #。有蝦子再拿掉 #。
+# 還沒學會的技能會自動略過。不想用的招，在那幾行前面加 #。
+# ============================================================================
+
+combat:
+  preferred_distance: 6
+  max_distance: 9
+  kite_when_closer_than: 3
+  basic_attack_fallback: true
+
+buffs:
+  - skill: 活蝦                 # 慢慢回復 HP
+    use_learned_max: true
+    sp_above: 30%
+    hp_below: 80%
+    when_status_missing: [活蝦]
+
+  - skill: 鮪魚肚肉             # 一次補很多 HP
+    use_learned_max: true
+    sp_above: 20%
+    hp_below: 45%
+    cooldown_sec: 5
+
+  - skill: 捲甲蟲暴衝           # 走得快、加敏捷
+    use_learned_max: true
+    sp_above: 40%
+    when_status_missing: [捲甲蟲暴衝]
+  - skill: 急速交流           # 四轉，用 125 點 AP
+    use_learned_max: true
+    sp_above: 30%
+    ap_above: 124
+    when_status_missing: [急速交流]
+
+  - skill: 鮪魚派對             # 擋下一部分傷害
+    use_learned_max: true
+    sp_above: 40%
+    hp_below: 70%
+    when_status_missing: [鮪魚派對]
+
+  - skill: 舔毛                 # 加迴避
+    use_learned_max: true
+    sp_above: 50%
+    when_status_missing: [舔毛]
+
+# 對隊友用的，組隊時才有作用
+party_skills:
+  - skill: 鮪魚肚肉
+    use_learned_max: true
+    target_hp_below: 60%
+    sp_above: 15%
+
+  - skill: 活蝦
+    use_learned_max: true
+    target_hp_below: 85%
+    target_status_missing: [活蝦]
+    sp_above: 25%
+
+  - skill: 鮪魚派對
+    use_learned_max: true
+    target_roles: [坦克]
+    target_status_missing: [鮪魚派對]
+    sp_above: 35%
+
+  - skill: 神龜海洋慶典         # 四轉，周圍 6 格
+    use_learned_max: true
+    target_status_missing: [神龜海洋慶典]
+    sp_above: 35%
+
+  - skill: 神龜沙雕節
+    use_learned_max: true
+    target_status_missing: [神龜沙雕節]
+    sp_above: 35%
+
+  # - skill: 蝦群                 # 每次要用掉一隻蝦子
+  #   use_learned_max: true
+  #   target_status_missing: [蝦群]
+  #   sp_above: 40%
+
+attack_skills:
+  # 四轉
+  - skill: 玄鹿砲
+    use_learned_max: true
+    sp_above: 25%
+
+  # 一轉
+  - skill: 貓薄荷隕石
+    use_learned_max: true
+    sp_above: 40%
+    min_safe_hits: 3
+
+  # 獼猴桃梗槍的屬性看等級：1 級地、2 級火、3 級水、4 級風、5 級念
+  - skill: 獼猴桃梗槍
+    level: 1
+    sp_above: 10%
+    target_elements: [火]
+
+  - skill: 獼猴桃梗槍
+    level: 2
+    sp_above: 10%
+    target_elements: [地, 不死]
+
+  - skill: 獼猴桃梗槍
+    level: 4
+    sp_above: 10%
+    target_elements: [水]
+
+  - skill: 獼猴桃梗槍
+    level: 3
+    sp_above: 10%
+    target_elements: [無, 風, 毒, 聖, 暗]
+
+  - skill: 獼猴桃梗槍           # 其他（念屬性或看不出屬性）
+    use_learned_max: true
+    sp_above: 10%
+
+  - skill: 抓傷                 # 還沒學獼猴桃梗槍時用
+    use_learned_max: true
+    sp_above: 20%
+    min_safe_hits: 2
+
+  - skill: 狠咬
+    level: 1
+    sp_above: 20%

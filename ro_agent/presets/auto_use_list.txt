@@ -1,0 +1,532 @@
+自動使用清單：每種打法內建的規則
+
+這份清單只給你看，改了沒有作用。每一行都可以抄到「設定.yaml」的 auto_use 底下再改：
+
+plans:
+  我的方案:
+    auto_use:
+      - { hp_below: 60%, use: [肉, 蘋果, 紅色藥水] }
+
+撿到的食物會先吃，不在下面（items.potions 的 eat_found）。
+你寫的排在內建的前面。同一樣東西、同樣用途的，以你寫的為準，內建那一行就不用了；沒寫到的照內建。
+不要內建的某一條，寫 { never_use: 白色藥水 }、{ never_cast: 加速術 } 或 { never_do: 坐下 }。
+全部都不要，在方案裡加一行 auto_use_defaults: false。
+攻擊技能不在這裡，看「範本」裡同名打法檔的 attack_skills。
+
+════ 所有打法都一樣的 ════
+  - { hp_below: 20%, do: 瞬移 }　# 另外還看 teleport_auto 的 min_threat_weight 4.0、single_hit_damage 30%、on_deadly_blow
+  - { min_aggressives: 4, do: 瞬移 }　# 打得很痛才飛
+  - { hp_below: 20%, use: 天地樹果實 }
+  - { hp_below: 50%, use: 白色糖漿 }
+  - { hp_below: 50%, use: 黃色糖漿 }
+  - { hp_below: 55%, use: 白色藥水 }
+  - { hp_below: 60%, use: 紅色糖漿 }
+  - { hp_below: 65%, use: 黃色藥水 }
+  - { hp_below: 70%, use: 赤色藥水 }
+  - { hp_below: 70%, use: 紅色藥水 }
+  - { hp_below: 70%, use: 初學者專用藥水 }
+  - { hp_below: 55%, use: 蘆薈葉子 }
+  - { hp_below: 65%, use: 西納雷葉子 }
+  - { hp_below: 55%, use: "白色纖細藥水 #547" }
+  - { hp_below: 65%, use: 黃色纖細藥水 }
+  - { hp_below: 70%, use: "紅色纖細藥水 #545" }
+  - { hp_below: 75%, use: 白色藥草 }
+  - { hp_below: 70%, use: 蝦子 }
+  - { hp_below: 75%, use: 麵包 }
+  - { hp_below: 78%, use: 黃色藥草 }
+  - { hp_below: 78%, use: 紅色藥草 }
+  - { hp_below: 80%, use: 貓薄荷果實 }
+  - { sp_below: 20%, cooldown_sec: 1, use: 藍色藥水 }
+  - { sp_below: 20%, cooldown_sec: 1, use: 藍色糖漿 }
+  - { status: [中毒, 沉默, 黑暗], cooldown_sec: 1, use: 綠色藥水 }
+  - { missing: 加速藥水, use: 加速藥水, only_when_fighting: true }　# 會普攻的職業才喝。要買幾瓶在 items 的 boosts
+  - { hp_below: 45%, until: 85%, do: 坐下 }　# 有藥水或買得起時不坐
+  - { sp_below: 20%, until: 60%, do: 坐下 }　# 會普攻、不靠技能補血的不坐
+
+════ 各種打法的技能 ════
+
+【盜賊 → 流氓 → 神行太保 → 魅影追蹤者 → 深淵追跡者：弓】
+  - { missing: 深淵殺手, sp_above: 30%, ap_above: 119, cast: 深淵殺手 }
+  - { status: 中毒, cast: 解毒 }
+
+【服事 → 祭司 → 神官 → 大主教 → 樞機主教：戰牧】
+  - { hp_below: 75%, cast: 治癒術 }
+  - { hp_below: 45%, cast: 高階治癒術 }
+  - { missing: 天使之賜福, sp_above: 30%, cast: 天使之賜福 }
+  - { missing: 加速術, sp_above: 30%, cast: 加速術 }
+  - { missing: 神威祈福, sp_above: 30%, cast: 神威祈福 }
+  - { missing: 聖母之頌歌, sp_above: 15%, cast: 聖母之頌歌 }
+  - { missing: 幸運之頌歌, sp_above: 50%, min_aggressives: 1, cast: 幸運之頌歌 }
+  - { missing: 聖母之祈福, sp_above: 35%, cast: 聖母之祈福 }
+  - { missing: 霸邪之陣, sp_above: 40%, min_aggressives: 2, cast: 霸邪之陣 }
+  - { missing: 二道聖光, sp_above: 15%, cast: 二道聖光 }
+  - { missing: 贖罪, sp_above: 30%, cast: 贖罪 }
+  - { missing: 淨化, sp_above: 60%, only_when_safe: true, cast: 淨化 }
+  - { missing: 祝福讚歌, sp_above: 40%, cast: 祝福讚歌 }
+  - { missing: 神聖防護, sp_above: 40%, cast: 神聖防護 }
+  - { missing: 全心奉獻, sp_above: 40%, cast: 全心奉獻 }
+  - { status: [黑暗, 混亂], cast: 治療術 }
+
+【服事 → 祭司 → 神官 → 大主教 → 樞機主教：驅魔、輔助單練】
+  - { hp_below: 75%, cast: 治癒術 }
+  - { hp_below: 45%, cast: 高階治癒術 }
+  - { missing: 天使之賜福, sp_above: 30%, cast: 天使之賜福 }
+  - { missing: 加速術, sp_above: 30%, cast: 加速術 }
+  - { missing: 聖母之頌歌, sp_above: 15%, cast: 聖母之頌歌 }
+  - { missing: 聖母之祈福, sp_above: 35%, cast: 聖母之祈福 }
+  - { missing: 霸邪之陣, sp_above: 40%, only_when_safe: true, cast: 霸邪之陣 }
+  - { missing: 霸邪之陣, sp_above: 40%, min_aggressives: 2, cast: 霸邪之陣 }
+  - { sp_above: 50%, min_aggressives: 1, cooldown_sec: 30, cast: 祈禱文 }
+  - { missing: 淨化, sp_above: 60%, only_when_safe: true, cast: 淨化 }
+  - { missing: 光耀天命, sp_above: 40%, cast: 光耀天命 }
+  - { missing: 全心奉獻, sp_above: 40%, cast: 全心奉獻 }
+  - { missing: 爆裂聖光, sp_above: 40%, cast: 爆裂聖光 }
+  - { status: [黑暗, 混亂], cast: 治療術 }
+  - { friend_hp_below: 65%, sp_above: 15%, cast: 治癒術 }
+
+【服事 → 祭司 → 神官：輔助】
+  - { hp_below: 75%, cast: 治癒術 }
+  - { missing: 天使之賜福, sp_above: 30%, cast: 天使之賜福 }
+  - { missing: 加速術, sp_above: 30%, cast: 加速術 }
+  - { missing: 聖母之頌歌, sp_above: 20%, cast: 聖母之頌歌 }
+  - { missing: 聖母之祈福, sp_above: 35%, cast: 聖母之祈福 }
+  - { status: [黑暗, 混亂], cast: 治療術 }
+  - { friend_dead: true, cast: 復活術 }
+  - { friend_hp_below: 65%, sp_above: 15%, cast: 治癒術 }
+  - { friend_hp_below: 80%, friend_missing: 霸邪之陣, sp_above: 30%, cast: 霸邪之陣 }
+  - { friend_missing: 聖母之祈福, sp_above: 35%, cast: 聖母之祈福 }
+  - { friend_missing: 天使之賜福, sp_above: 30%, cast: 天使之賜福 }
+  - { friend_missing: 加速術, sp_above: 30%, cast: 加速術 }
+
+【魔法師 → 巫師 → 超魔導師 → 咒術士 → 禁咒魔導士】
+  - { missing: 能量外套, sp_above: 50%, cast: 能量外套 }
+  - { missing: 魔力增幅, sp_above: 50%, only_when_safe: true, cast: 魔力增幅 }
+  - { missing: 魔法省悟, sp_above: 50%, only_when_safe: true, cast: 魔法省悟 }
+
+【十字刺客 → 十字斬首者：心靈震波】
+  - { missing: 致命塗毒, sp_above: 50%, min_aggressives: 1, cast: 致命塗毒 }
+  - { status: 中毒, cast: 解毒 }
+
+【盜賊 → 刺客 → 十字刺客 → 十字斬首者 → 十字影武：爆發】
+  - { missing: 致命塗毒, sp_above: 50%, min_aggressives: 1, cast: 致命塗毒 }
+  - { missing: 迷惑魅影, sp_above: 40%, cast: 迷惑魅影 }
+  - { missing: 魅影強化, sp_above: 30%, ap_above: 155, cast: 魅影強化 }
+  - { status: 中毒, cast: 解毒 }
+
+【盜賊 → 刺客 → 十字刺客 → 十字斬首者 → 十字影武：雙刀】
+  - { missing: 致命塗毒, sp_above: 50%, min_aggressives: 1, cast: 致命塗毒 }
+  - { missing: 武器抵禦, sp_above: 30%, cast: 武器抵禦 }
+  - { missing: 迷惑魅影, sp_above: 40%, cast: 迷惑魅影 }
+  - { missing: 魅影強化, sp_above: 30%, ap_above: 155, cast: 魅影強化 }
+  - { missing: 幻影步, sp_above: 50%, min_aggressives: 3, cast: 幻影步 }
+  - { status: 中毒, cast: 解毒 }
+
+【弓箭手 → 吟遊詩人／舞孃 → 搞笑藝人／冷豔舞姬 → 宮廷樂師／浪姬舞者 → 天籟頌者／樂之舞靈：箭雨、音波、輔助單練】
+  - { missing: 心神凝聚, sp_above: 25%, cast: 心神凝聚 }
+  - { missing: 朝風車突擊, sp_above: 50%, only_when_safe: true, cast: 朝風車突擊 }
+  - { missing: 搖擺舞, sp_above: 50%, only_when_safe: true, cast: 搖擺舞 }
+  - { missing: 神秘交響曲, sp_above: 50%, ap_above: 124, cast: 神秘交響曲 }
+
+【商人 → 鍊金術師 → 創造者 → 基因學者 → 生命締造者：手推車】
+  - { missing: 大聲吶喊, sp_above: 20%, cast: 大聲吶喊 }
+  - { missing: "手推車加速 #461", sp_above: 30%, cast: "手推車加速 #2478" }
+  - { missing: 研究報告, sp_above: 30%, ap_above: 99, only_when_safe: true, cast: 研究報告 }
+
+【商人 → 鍊金術師 → 創造者 → 基因學者 → 生命締造者：強酸瓶】
+  - { missing: 大聲吶喊, sp_above: 20%, cast: 大聲吶喊 }
+  - { missing: "手推車加速 #461", sp_above: 30%, cast: "手推車加速 #2478" }
+  - { missing: 研究報告, sp_above: 30%, ap_above: 99, only_when_safe: true, cast: 研究報告 }
+
+【商人 → 鍊金術師 → 創造者 → 基因學者 → 生命締造者：加農砲】
+  - { missing: 大聲吶喊, sp_above: 20%, cast: 大聲吶喊 }
+  - { missing: "手推車加速 #461", sp_above: 30%, cast: "手推車加速 #2478" }
+  - { missing: 研究報告, sp_above: 30%, ap_above: 99, only_when_safe: true, cast: 研究報告 }
+
+【弓箭手 → 獵人 → 神射手 → 遊俠 → 風鷹狩獵者：保持距離射擊】
+  - { missing: 心神凝聚, sp_above: 25%, cast: 心神凝聚 }
+  - { missing: 狙殺瞄準, sp_above: 30%, only_when_safe: true, cast: 狙殺瞄準 }
+  - { missing: 風之步, sp_above: 50%, only_when_safe: true, cast: 風之步 }
+  - { missing: 憤怒暴風, sp_above: 25%, ap_above: 119, cast: 憤怒暴風 }
+  - { missing: 微風恐懼, sp_above: 30%, cast: 微風恐懼 }
+  - { missing: 菁英狙擊, hp_above: 70%, sp_above: 30%, only_when_safe: true, cast: 菁英狙擊 }
+
+【弓箭手 → 獵人 → 神射手 → 遊俠 → 風鷹狩獵者：箭雨，一次打一群】
+  - { missing: 心神凝聚, sp_above: 25%, cast: 心神凝聚 }
+  - { missing: 風之步, sp_above: 50%, only_when_safe: true, cast: 風之步 }
+  - { missing: 狙殺瞄準, sp_above: 60%, only_when_safe: true, cast: 狙殺瞄準 }
+  - { missing: 菁英狙擊, hp_above: 70%, sp_above: 50%, only_when_safe: true, cast: 菁英狙擊 }
+  - { missing: 憤怒暴風, sp_above: 25%, ap_above: 119, cast: 憤怒暴風 }
+  - { missing: 微風恐懼, sp_above: 30%, cast: 微風恐懼 }
+
+【服事 → 祭司 → 神官 → 大主教 → 樞機主教：組隊支援】
+  - { hp_below: 60%, cast: 治癒術 }
+  - { missing: 聖母之頌歌, sp_above: 20%, cast: 聖母之頌歌 }
+  - { missing: 天使之賜福, sp_above: 45%, cast: 慈悲術 }
+  - { missing: 加速術, sp_above: 45%, cast: 純白百合花 }
+  - { missing: 天使之賜福, sp_above: 30%, cast: 天使之賜福 }
+  - { missing: 加速術, sp_above: 30%, cast: 加速術 }
+  - { missing: 天使之障壁, sp_above: 45%, cast: 天使之障壁 }
+  - { missing: 神威祈福, sp_above: 45%, cast: 神威祈福 }
+  - { missing: 犧牲祈福, sp_above: 45%, cast: 犧牲祈福 }
+  - { missing: 神聖權能, sp_above: 30%, ap_above: 139, cast: 神聖權能 }
+  - { missing: 淨化, sp_above: 65%, cast: 淨化 }
+  - { missing: 聖母之祈福, sp_above: 35%, cast: 聖母之祈福 }
+  - { status: [黑暗, 混亂], cast: 治療術 }
+  - { friend_dead: true, cast: 復活術 }
+  - { friend_hp_below: 40%, cast: 聖光治癒 }
+  - { friend_hp_below: 60%, sp_above: 15%, cast: 博愛治癒 }
+  - { friend_hp_below: 50%, sp_above: 15%, cast: 高階治癒術 }
+  - { friend_hp_below: 60%, sp_above: 45%, cooldown_sec: 4, cast: 燦爛聖光 }
+  - { friend_hp_below: 70%, sp_above: 15%, cast: 治癒術 }
+  - { friend_hp_below: 80%, friend_missing: 霸邪之陣, sp_above: 50%, cast: 感恩歌 }
+  - { friend_hp_below: 80%, friend_missing: 霸邪之陣, sp_above: 30%, cast: 霸邪之陣 }
+  - { friend_missing: 聖母之祈福, sp_above: 35%, cast: 聖母之祈福 }
+  - { friend_missing: 天使之賜福, sp_above: 30%, cast: 天使之賜福 }
+  - { friend_missing: 加速術, sp_above: 30%, cast: 加速術 }
+  - { friend_missing: 治癒誓言, friend_roles: 坦克, sp_above: 35%, cast: 治癒誓言 }
+  - { friend_missing: 祝福讚歌, friend_roles: [坦克, 近戰輸出, 遠程輸出], sp_above: 45%, cast: 祝福讚歌 }
+  - { friend_missing: 全心奉獻, friend_roles: 魔法輸出, sp_above: 45%, cast: 全心奉獻 }
+  - { friend_missing: 聖典, friend_roles: 魔法輸出, sp_above: 50%, cast: 聖典 }
+
+【盜賊 → 流氓 → 神行太保 → 魅影追蹤者 → 深淵追跡者：短劍】
+  - { missing: 深淵殺手, sp_above: 30%, ap_above: 119, cast: 深淵殺手 }
+  - { missing: 萬丈深淵, sp_above: 50%, cast: 萬丈深淵 }
+  - { missing: 霸王魂, sp_above: 50%, cooldown_sec: 30, cast: 霸王魂 }
+  - { status: 中毒, cast: 解毒 }
+
+【盜賊 → 流氓 → 神行太保 → 魅影追蹤者 → 深淵追跡者：魔法】
+  - { missing: 深淵殺手, sp_above: 30%, ap_above: 119, cast: 深淵殺手 }
+  - { missing: 萬丈深淵, sp_above: 50%, cast: 萬丈深淵 }
+  - { status: 中毒, cast: 解毒 }
+
+【劍士 → 騎士 → 騎士領主 → 盧恩騎士 → 盧恩龍爵：雙手劍、怪物互擊】
+  - { missing: 霸體, sp_above: 20%, min_aggressives: 2, cast: 霸體 }
+  - { missing: 雙手劍攻擊速度增加, sp_above: 25%, cast: 雙手劍攻擊速度增加 }
+  - { missing: 104, sp_above: 25%, min_aggressives: 1, cast: 雙劍挌擋 }
+  - { missing: 靈氣劍, sp_above: 30%, cast: 靈氣劍 }
+  - { missing: 集中攻擊, hp_above: 60%, sp_above: 30%, cast: 集中攻擊 }
+  - { missing: 魔力劍, sp_above: 30%, cast: 魔力劍 }
+  - { missing: 死侍武器, sp_above: 30%, cast: 死侍武器 }
+  - { missing: 活力之源, hp_above: 70%, sp_above: 30%, ap_above: 124, cast: 活力之源 }
+
+【劍士 → 騎士 → 騎士領主 → 盧恩騎士 → 盧恩龍爵：龍息】
+  - { missing: 霸體, sp_above: 20%, min_aggressives: 2, cast: 霸體 }
+  - { missing: 靈氣劍, sp_above: 30%, cast: 靈氣劍 }
+  - { missing: 集中攻擊, hp_above: 60%, sp_above: 30%, cast: 集中攻擊 }
+
+【劍士 → 騎士 → 騎士領主 → 盧恩騎士 → 盧恩龍爵：長矛】
+  - { missing: 霸體, sp_above: 20%, min_aggressives: 2, cast: 霸體 }
+  - { missing: 靈氣劍, sp_above: 30%, cast: 靈氣劍 }
+  - { missing: 集中攻擊, hp_above: 60%, sp_above: 30%, cast: 集中攻擊 }
+  - { missing: 魔力劍, sp_above: 30%, cast: 魔力劍 }
+  - { missing: 蓄力刺擊, sp_above: 30%, cooldown_sec: 60, cast: 蓄力刺擊 }
+  - { missing: 死侍武器, sp_above: 30%, cast: 死侍武器 }
+
+【魔法師 → 賢者 → 智者 → 妖術師 → 元素支配者】
+  - { sp_below: 40%, hp_above: 80%, only_when_safe: true, min_hp_after: 60%, cast: HP轉換 }
+
+【神槍手 → 叛亂者 → 夜行使（格林）】
+  - { missing: 格林狂熱, sp_above: 20%, cast: 格林狂熱 }
+  - { sp_above: 20%, spirits_below: 2, cooldown_sec: 5, cast: 富翁的財貨 }
+  - { sp_above: 40%, spirits_below: 10, only_when_safe: true, cooldown_sec: 10, cast: 裝滿硬幣 }
+  - { missing: 加速子彈, sp_above: 20%, spirits_at_least: 1, cast: 加速子彈 }
+  - { missing: 無限連鎖, sp_above: 30%, spirits_at_least: 1, cast: 無限連鎖 }
+  - { missing: 專注瞄準, sp_above: 30%, cast: 專注瞄準 }
+  - { missing: 命中率遞增, sp_above: 30%, spirits_at_least: 4, cast: 命中率遞增 }
+  - { missing: 王牌出手, sp_above: 20%, ap_above: 124, cast: 王牌出手 }
+
+【神槍手 → 叛亂者 → 夜行使（霰彈）】
+  - { sp_above: 20%, spirits_below: 2, cooldown_sec: 5, cast: 富翁的財貨 }
+  - { sp_above: 40%, spirits_below: 10, only_when_safe: true, cooldown_sec: 10, cast: 裝滿硬幣 }
+  - { missing: 加速子彈, sp_above: 20%, spirits_at_least: 1, cast: 加速子彈 }
+  - { missing: 無限連鎖, sp_above: 30%, spirits_at_least: 1, cast: 無限連鎖 }
+  - { missing: 專注瞄準, sp_above: 30%, cast: 專注瞄準 }
+  - { missing: 命中率遞增, sp_above: 30%, spirits_at_least: 4, cast: 命中率遞增 }
+  - { missing: 王牌出手, sp_above: 20%, ap_above: 124, cast: 王牌出手 }
+
+【獵人 → 神射手 → 遊俠 → 風鷹狩獵者：獵鷹】
+  - { missing: 心神凝聚, sp_above: 25%, cast: 心神凝聚 }
+  - { missing: 微風恐懼, sp_above: 30%, cast: 微風恐懼 }
+  - { missing: 風之步, sp_above: 50%, only_when_safe: true, cast: 風之步 }
+  - { missing: 狙殺瞄準, sp_above: 60%, only_when_safe: true, cast: 狙殺瞄準 }
+  - { missing: 菁英狙擊, hp_above: 70%, sp_above: 50%, only_when_safe: true, cast: 菁英狙擊 }
+
+【獵人 → 神射手 → 遊俠 → 風鷹狩獵者：陷阱】
+  - { missing: 心神凝聚, sp_above: 25%, cast: 心神凝聚 }
+  - { missing: 風之步, sp_above: 50%, only_when_safe: true, cast: 風之步 }
+  - { missing: 菁英狙擊, hp_above: 70%, sp_above: 50%, only_when_safe: true, cast: 菁英狙擊 }
+
+【初學者 → 超級初學者 → 終極初學者（近戰）】
+  - { hp_below: 60%, cast: 治癒術 }
+  - { missing: 天使之賜福, sp_above: 30%, cast: 天使之賜福 }
+  - { missing: 加速術, sp_above: 30%, cast: 加速術 }
+  - { missing: 自動防禦, sp_above: 30%, cast: 自動防禦 }
+  - { missing: 聖母之頌歌, sp_above: 40%, cast: 聖母之頌歌 }
+  - { missing: 心神凝聚, sp_above: 40%, cast: 心神凝聚 }
+  - { missing: 突破極限, sp_above: 20%, ap_above: 119, cast: 突破極限 }
+  - { status: [黑暗, 混亂], cast: 治療術 }
+
+【初學者 → 超級初學者 → 終極初學者（法術）】
+  - { hp_below: 60%, cast: 治癒術 }
+  - { missing: 天使之賜福, sp_above: 30%, cast: 天使之賜福 }
+  - { missing: 加速術, sp_above: 30%, cast: 加速術 }
+  - { missing: 聖母之頌歌, sp_above: 40%, cast: 聖母之頌歌 }
+  - { missing: 突破規矩, sp_above: 30%, ap_above: 119, cast: 突破規矩 }
+  - { status: [黑暗, 混亂], cast: 治療術 }
+
+【劍士 → 十字軍 → 聖殿十字軍 → 皇家禁衛隊 → 帝國聖衛軍：長矛】
+  - { missing: 霸體, sp_above: 20%, min_aggressives: 2, cast: 霸體 }
+  - { missing: 自動防禦, sp_above: 20%, cast: 自動防禦 }
+  - { missing: 長矛加速術, sp_above: 25%, cast: 長矛加速術 }
+  - { missing: 威信, sp_above: 35%, only_when_safe: true, cast: 威信 }
+  - { missing: 攻擊架式, sp_above: 25%, cast: 攻擊架式 }
+
+【劍士 → 十字軍 → 聖殿十字軍 → 皇家禁衛隊 → 帝國聖衛軍：聖十字】
+  - { hp_below: 70%, sp_above: 20%, cast: 治癒術 }
+  - { missing: 霸體, sp_above: 20%, min_aggressives: 2, cast: 霸體 }
+  - { missing: 自動防禦, sp_above: 20%, cast: 自動防禦 }
+  - { missing: 威信, sp_above: 35%, only_when_safe: true, cast: 威信 }
+  - { missing: 抗性聖盾, sp_above: 30%, only_when_safe: true, cast: 抗性聖盾 }
+
+【劍士 → 十字軍 → 聖殿十字軍 → 皇家禁衛隊 → 帝國聖衛軍：盾牌】
+  - { missing: 霸體, sp_above: 20%, min_aggressives: 2, cast: 霸體 }
+  - { missing: 自動防禦, sp_above: 20%, cast: 自動防禦 }
+  - { missing: 反射盾, sp_above: 30%, min_aggressives: 1, cast: 反射盾 }
+  - { missing: 威信, sp_above: 35%, only_when_safe: true, cast: 威信 }
+  - { missing: 攻擊架式, sp_above: 25%, cast: 攻擊架式 }
+
+【服事 → 武道家 → 武術宗師 → 修羅 → 聖裁者：連段】
+  - { sp_above: 30%, spirits_below: 5, only_when_safe: true, cast: 狂蓄氣 }
+  - { sp_above: 25%, spirits_below: 5, only_when_safe: true, cast: 蓄氣 }
+  - { missing: 爆氣, sp_above: 40%, spirits_at_least: 5, cast: 爆氣 }
+  - { missing: "首章:信仰之力", sp_above: 20%, cast: "首章:信仰之力" }
+  - { missing: 堅毅信念, sp_above: 30%, cast: 堅毅信念 }
+  - { hp_below: 50%, only_when_safe: true, cast: 治癒術 }
+
+【魔法師 → 巫師 → 超魔導師：看屬性放箭術】
+  - { missing: 能量外套, sp_above: 50%, cast: 能量外套 }
+
+【魔法師 → 巫師 → 超魔導師 → 咒術士 → 禁咒魔導士：火】
+  - { missing: 能量外套, sp_above: 50%, cast: 能量外套 }
+  - { missing: 魔法省悟, sp_above: 50%, only_when_safe: true, cast: 魔法省悟 }
+  - { missing: 魔力巔峰, sp_above: 30%, ap_above: 124, cast: 魔力巔峰 }
+  - { missing: 魔力增幅, sp_above: 60%, only_when_safe: true, cast: 魔力增幅 }
+
+【魔法師 → 巫師 → 超魔導師 → 咒術士 → 禁咒魔導士：冰雷】
+  - { missing: 能量外套, sp_above: 50%, cast: 能量外套 }
+  - { missing: 魔法省悟, sp_above: 50%, only_when_safe: true, cast: 魔法省悟 }
+  - { missing: 魔力巔峰, sp_above: 30%, ap_above: 124, cast: 魔力巔峰 }
+  - { missing: 魔力增幅, sp_above: 60%, only_when_safe: true, cast: 魔力增幅 }
+
+【魔法師 → 巫師 → 超魔導師 → 咒術士 → 禁咒魔導士：念力】
+  - { missing: 能量外套, sp_above: 50%, cast: 能量外套 }
+  - { missing: 魔法省悟, sp_above: 50%, only_when_safe: true, cast: 魔法省悟 }
+  - { missing: 魔力巔峰, sp_above: 30%, ap_above: 124, cast: 魔力巔峰 }
+  - { missing: 終極念力, sp_above: 70%, min_aggressives: 2, cooldown_sec: 300, cast: 終極念力 }
+  - { missing: 魔力增幅, sp_above: 60%, only_when_safe: true, cast: 魔力增幅 }
+
+【商人 → 鐵匠 → 神工匠 → 機械工匠 → 機甲神匠：斧頭、手推車】
+  - { missing: 大聲吶喊, sp_above: 20%, cast: 大聲吶喊 }
+  - { missing: 速度激發, sp_above: 25%, cast: 速度激發 }
+  - { missing: 無視體型攻擊, sp_above: 25%, cast: 無視體型攻擊 }
+  - { missing: 凶砍, sp_above: 25%, cast: 凶砍 }
+  - { missing: "手推車加速 #118", sp_above: 30%, cast: "手推車加速 #387" }
+
+【商人 → 鐵匠 → 神工匠 → 機械工匠 → 機甲神匠：魔導機甲】
+  - { missing: 大聲吶喊, sp_above: 20%, forbid_mount: [魔導機甲], cast: 大聲吶喊 }
+  - { missing: 速度激發, sp_above: 25%, forbid_mount: [魔導機甲], cast: 速度激發 }
+  - { missing: 無視體型攻擊, sp_above: 25%, forbid_mount: [魔導機甲], cast: 無視體型攻擊 }
+  - { missing: 凶砍, sp_above: 25%, forbid_mount: [魔導機甲], cast: 凶砍 }
+  - { status: 過熱, require_mount: [魔導機甲], cast: 緊急冷卻 }
+
+【商人 → 鐵匠 → 神工匠：近戰】
+  - { missing: 大聲吶喊, sp_above: 20%, cast: 大聲吶喊 }
+  - { missing: 速度激發, sp_above: 25%, cast: 速度激發 }
+  - { missing: 無視體型攻擊, sp_above: 25%, cast: 無視體型攻擊 }
+  - { missing: 凶砍, sp_above: 25%, cast: 凶砍 }
+
+【服事 → 武道家 → 武術宗師 → 修羅 → 聖裁者：阿修羅單練】
+  - { hp_below: 60%, cast: 治癒術 }
+  - { missing: 天使之賜福, sp_above: 30%, cast: 天使之賜福 }
+  - { missing: 加速術, sp_above: 30%, cast: 加速術 }
+  - { sp_above: 15%, spirits_below: 2, cast: 狂蓄氣 }
+  - { sp_above: 15%, spirits_below: 5, only_when_safe: true, cast: 蓄氣 }
+  - { missing: 爆氣, sp_above: 30%, spirits_at_least: 5, cast: 爆氣 }
+  - { missing: 潛龍昇天, sp_above: 40%, cast: 潛龍昇天 }
+  - { missing: "點穴-活", sp_above: 50%, spirits_at_least: 1, only_when_safe: true, cast: "點穴-活" }
+  - { sp_below: 30%, spirits_at_least: 3, cast: 吸氣攻 }
+  - { missing: "首章:信仰之力", sp_above: 20%, cast: "首章:信仰之力" }
+  - { missing: 堅毅信念, sp_above: 30%, cast: 堅毅信念 }
+  - { status: "首章:信仰之力", missing: "次章:審判者", sp_above: 30%, ap_above: 60, cast: "次章:審判者" }
+  - { status: "次章:審判者", missing: "最終章:驅魔火焰", sp_above: 30%, ap_above: 100, cast: "最終章:驅魔火焰" }
+
+【服事 → 武道家 → 武術宗師 → 修羅 → 聖裁者：連技單練】
+  - { hp_below: 60%, cast: 治癒術 }
+  - { missing: 天使之賜福, sp_above: 30%, cast: 天使之賜福 }
+  - { missing: 加速術, sp_above: 30%, cast: 加速術 }
+  - { sp_above: 15%, spirits_below: 2, cast: 狂蓄氣 }
+  - { sp_above: 15%, spirits_below: 5, only_when_safe: true, cast: 蓄氣 }
+  - { missing: 爆氣, sp_above: 30%, spirits_at_least: 5, cast: 爆氣 }
+  - { missing: 潛龍昇天, sp_above: 40%, cast: 潛龍昇天 }
+  - { missing: "點穴-活", sp_above: 50%, spirits_at_least: 1, only_when_safe: true, cast: "點穴-活" }
+  - { sp_below: 30%, spirits_at_least: 3, cast: 吸氣攻 }
+  - { missing: "首章:信仰之力", sp_above: 20%, cast: "首章:信仰之力" }
+  - { missing: 堅毅信念, sp_above: 30%, cast: 堅毅信念 }
+
+【神槍手 → 叛亂者 → 夜行使（手槍）】
+  - { sp_above: 20%, spirits_below: 2, cooldown_sec: 5, cast: 富翁的財貨 }
+  - { sp_above: 40%, spirits_below: 10, only_when_safe: true, cooldown_sec: 10, cast: 裝滿硬幣 }
+  - { missing: 加速子彈, sp_above: 20%, spirits_at_least: 1, cast: 加速子彈 }
+  - { missing: 無限連鎖, sp_above: 30%, spirits_at_least: 1, cast: 無限連鎖 }
+  - { missing: 專注瞄準, sp_above: 30%, cast: 專注瞄準 }
+  - { missing: 命中率遞增, sp_above: 30%, spirits_at_least: 4, cast: 命中率遞增 }
+  - { missing: 王牌出手, sp_above: 20%, ap_above: 124, cast: 王牌出手 }
+
+【忍者 → 日影忍者／月影忍者 → 流浪忍者／疾風忍者（忍術）】
+  - { missing: 金蟬脫殼, sp_above: 30%, cast: 金蟬脫殼 }
+  - { hp_below: 60%, missing: 明鏡止水, sp_above: 20%, only_when_safe: true, cast: 明鏡止水 }
+  - { missing: 十六夜, sp_above: 40%, cast: 十六夜 }
+  - { sp_above: 40%, spirits_below: 10, cooldown_sec: 6, cast: "火符:炎天" }
+
+【忍者 → 日影忍者／月影忍者 → 流浪忍者／疾風忍者（近戰）】
+  - { missing: 金蟬脫殼, sp_above: 30%, cast: 金蟬脫殼 }
+  - { missing: 念, hp_above: 80%, sp_above: 50%, cast: 念 }
+  - { missing: 十六夜, sp_above: 40%, cast: 十六夜 }
+
+【忍者 → 日影忍者／月影忍者 → 流浪忍者／疾風忍者（投擲）】
+  - { missing: 金蟬脫殼, sp_above: 30%, cast: 金蟬脫殼 }
+  - { missing: 念, hp_above: 80%, sp_above: 50%, cast: 念 }
+  - { missing: 十六夜, sp_above: 40%, cast: 十六夜 }
+
+【初學者】
+  - { hp_below: 50%, sp_above: 3, only_when_safe: true, cooldown_sec: 2, cast: 緊急治療 }
+
+【劍士 → 騎士／十字軍 → … → 盧恩龍爵／帝國聖衛軍：組隊坦克】
+  - { missing: 防禦架式, sp_above: 20%, cast: 防禦架式 }
+  - { missing: 自動防禦, sp_above: 20%, cast: 自動防禦 }
+  - { missing: 霸體, sp_above: 15%, min_aggressives: 2, cast: 霸體 }
+  - { status: 防禦架式, missing: 守護神盾, sp_above: 20%, ap_above: 34, min_aggressives: 3, cast: 守護神盾 }
+  - { status: 防禦架式, missing: 回彈神盾, sp_above: 30%, min_aggressives: 3, cast: 回彈神盾 }
+  - { missing: 抗性聖盾, sp_above: 30%, cast: 抗性聖盾 }
+  - { missing: 威信, sp_above: 30%, min_aggressives: 3, cast: 威信 }
+  - { missing: 反射盾, sp_above: 30%, cast: 反射盾 }
+  - { missing: 長矛加速術, sp_above: 25%, cast: 長矛加速術 }
+  - { missing: 雙手劍攻擊速度增加, sp_above: 25%, cast: 雙手劍攻擊速度增加 }
+  - { missing: 104, sp_above: 25%, min_aggressives: 1, cast: 雙劍挌擋 }
+  - { friend_missing: 犧牲, friend_roles: 補師, hp_above: 60%, sp_above: 15%, cast: 犧牲 }
+
+【魔法師 → 賢者 → 智者 → 妖術師 → 元素支配者：元素、輔助】
+  - { missing: 能量外套, sp_above: 50%, cast: 能量外套 }
+  - { sp_below: 40%, hp_above: 80%, only_when_safe: true, min_hp_after: 60%, cast: HP轉換 }
+  - { missing: 咒力賦予, sp_above: 30%, cast: 咒力賦予 }
+  - { missing: 打擊強化, sp_above: 40%, cast: 打擊強化 }
+  - { missing: 雙倍投擲, sp_above: 40%, cast: 雙倍投擲 }
+
+【魔法師 → 賢者 → 智者 → 妖術師 → 元素支配者：魔拳】
+  - { missing: 能量外套, sp_above: 50%, cast: 能量外套 }
+  - { sp_below: 40%, hp_above: 80%, only_when_safe: true, min_hp_after: 60%, cast: HP轉換 }
+  - { missing: 咒力賦予, sp_above: 30%, cast: 咒力賦予 }
+  - { missing: 雙倍投擲, sp_above: 40%, cast: 雙倍投擲 }
+  - { missing: 打擊強化, sp_above: 40%, cast: 打擊強化 }
+
+【盜賊 → 刺客 → 十字刺客 → 十字斬首者 → 十字影武】
+  - { missing: 塗毒, sp_above: 30%, cast: 塗毒 }
+  - { missing: 致命塗毒, sp_above: 50%, min_aggressives: 1, cast: 致命塗毒 }
+  - { missing: 迷惑魅影, sp_above: 40%, cast: 迷惑魅影 }
+  - { missing: 武器抵禦, sp_above: 30%, cast: 武器抵禦 }
+  - { missing: 魅影強化, sp_above: 30%, ap_above: 155, cast: 魅影強化 }
+  - { status: 中毒, cast: 解毒 }
+
+【吟遊詩人／舞孃 → 搞笑藝人／冷豔舞姬 → 宮廷樂師／浪姬舞者 → 天籟頌者／樂之舞靈：組隊演奏】
+  - { missing: 心神凝聚, sp_above: 50%, cast: 心神凝聚 }
+  - { missing: 布萊奇之詩, cast: 布萊奇之詩 }
+  - { missing: 為您服務, cast: 為您服務 }
+  - { missing: 朝風車突擊, sp_above: 25%, cast: 朝風車突擊 }
+  - { missing: 月光小夜曲, sp_above: 25%, cast: 月光小夜曲 }
+  - { friend_missing: 布萊奇之詩, sp_above: 60%, cast: 布萊奇之詩 }
+  - { friend_missing: 為您服務, sp_above: 60%, cast: 為您服務 }
+
+【跆拳少年少女 → 悟靈士 → 獵靈士 → 契靈士（魔法）】
+  - { missing: 凱阿希, sp_above: 50%, cast: 凱阿希 }
+  - { missing: 靈魂蓄積, sp_above: 40%, cast: 靈魂蓄積 }
+  - { missing: 靈魂收割, sp_above: 40%, only_when_safe: true, cast: 靈魂收割 }
+  - { missing: 迴旋準備, cast: 迴旋準備 }
+  - { missing: 法師符, sp_above: 30%, cast: 法師符 }
+
+【跆拳少年少女 → 悟靈士 → 獵靈士 → 契靈士（靈擊）】
+  - { missing: 凱阿希, sp_above: 50%, cast: 凱阿希 }
+  - { missing: 靈魂蓄積, sp_above: 40%, cast: 靈魂蓄積 }
+  - { missing: 靈魂收割, sp_above: 40%, only_when_safe: true, cast: 靈魂收割 }
+  - { status: 靈魂蓄積, sp_above: 20%, spirits_below: 5, cast: 靈魂聚集 }
+  - { missing: 迴旋準備, cast: 迴旋準備 }
+  - { missing: 法師符, sp_above: 30%, cast: 法師符 }
+
+【跆拳少年少女 → 悟靈士 → 獵靈士 → 契靈士（輔助）】
+  - { missing: 凱阿希, sp_above: 50%, cast: 凱阿希 }
+  - { missing: 凱易特, sp_above: 60%, min_aggressives: 2, cast: 凱易特 }
+  - { missing: 靈魂蓄積, sp_above: 40%, cast: 靈魂蓄積 }
+  - { missing: 靈魂收割, sp_above: 40%, only_when_safe: true, cast: 靈魂收割 }
+  - { missing: 迴旋準備, cast: 迴旋準備 }
+  - { missing: 法師符, sp_above: 30%, cast: 法師符 }
+  - { friend_missing: 巨人靈魂, friend_roles: 坦克, sp_above: 40%, cast: 巨人靈魂 }
+  - { friend_missing: 精靈靈魂, friend_roles: [魔法輸出, 補師], sp_above: 40%, cast: 精靈靈魂 }
+  - { friend_missing: 隼鷹靈魂, friend_roles: [遠程輸出, 近戰輸出], sp_above: 40%, cast: 隼鷹靈魂 }
+
+【召喚師 → 魂靈師（物理，動物系）】
+  - { hp_below: 80%, missing: 活蝦, sp_above: 30%, cast: 活蝦 }
+  - { hp_below: 45%, sp_above: 20%, cooldown_sec: 5, cast: 鮪魚肚肉 }
+  - { missing: 捲甲蟲暴衝, sp_above: 40%, cast: 捲甲蟲暴衝 }
+  - { missing: 急速交流, sp_above: 30%, ap_above: 124, cast: 急速交流 }
+  - { missing: 嘶嘶聲, sp_above: 40%, cast: 嘶嘶聲 }
+  - { friend_hp_below: 50%, sp_above: 20%, cast: 鮪魚肚肉 }
+  - { friend_hp_below: 80%, friend_missing: 活蝦, sp_above: 30%, cast: 活蝦 }
+
+【召喚師 → 魂靈師（魔法，植物系）】
+  - { hp_below: 80%, missing: 活蝦, sp_above: 30%, cast: 活蝦 }
+  - { hp_below: 45%, sp_above: 20%, cooldown_sec: 5, cast: 鮪魚肚肉 }
+  - { missing: 捲甲蟲暴衝, sp_above: 40%, cast: 捲甲蟲暴衝 }
+  - { missing: 急速交流, sp_above: 30%, ap_above: 124, cast: 急速交流 }
+  - { missing: EFST_COLORS_OF_HYUN_ROK_6, sp_above: 30%, level: 6, cast: 玄鹿五色角 }
+  - { friend_hp_below: 50%, sp_above: 20%, cast: 鮪魚肚肉 }
+  - { friend_hp_below: 80%, friend_missing: 活蝦, sp_above: 30%, cast: 活蝦 }
+
+【召喚師 → 魂靈師（輔助，海鮮系）】
+  - { hp_below: 80%, missing: 活蝦, sp_above: 30%, cast: 活蝦 }
+  - { hp_below: 45%, sp_above: 20%, cooldown_sec: 5, cast: 鮪魚肚肉 }
+  - { missing: 捲甲蟲暴衝, sp_above: 40%, cast: 捲甲蟲暴衝 }
+  - { missing: 急速交流, sp_above: 30%, ap_above: 124, cast: 急速交流 }
+  - { hp_below: 70%, missing: 鮪魚派對, sp_above: 40%, cast: 鮪魚派對 }
+  - { missing: 舔毛, sp_above: 50%, cast: 舔毛 }
+  - { friend_hp_below: 60%, sp_above: 15%, cast: 鮪魚肚肉 }
+  - { friend_hp_below: 85%, friend_missing: 活蝦, sp_above: 25%, cast: 活蝦 }
+  - { friend_missing: 鮪魚派對, friend_roles: 坦克, sp_above: 35%, cast: 鮪魚派對 }
+  - { friend_missing: 神龜海洋慶典, sp_above: 35%, cast: 神龜海洋慶典 }
+  - { friend_missing: 神龜沙雕節, sp_above: 35%, cast: 神龜沙雕節 }
+
+【劍士 → 騎士 → 騎士領主：近戰】
+  - { missing: 霸體, sp_above: 20%, min_aggressives: 2, cast: 霸體 }
+  - { missing: 雙手劍攻擊速度增加, sp_above: 25%, cast: 雙手劍攻擊速度增加 }
+  - { missing: 104, sp_above: 25%, min_aggressives: 1, cast: 雙劍挌擋 }
+
+【跆拳少年少女 → 拳聖 → 拳皇 → 天帝（月光）】
+  - { missing: 月亮英姿, sp_above: 25%, cast: 月亮英姿 }
+  - { status: 月亮英姿, missing: 月亮光輝, sp_above: 40%, cast: 月亮光輝 }
+  - { missing: 天氣地神, sp_above: 25%, ap_above: 119, cast: 天氣地神 }
+  - { missing: 迴旋準備, cast: 迴旋準備 }
+  - { missing: 踢準備, cast: 踢準備 }
+  - { missing: 還擊準備, cast: 還擊準備 }
+
+【跆拳少年少女 → 拳聖 → 拳皇 → 天帝（太陽）】
+  - { missing: 太陽英姿, sp_above: 25%, cast: 太陽英姿 }
+  - { status: 太陽英姿, missing: 太陽光輝, sp_above: 40%, cast: 太陽光輝 }
+  - { missing: 天氣地神, sp_above: 25%, ap_above: 119, cast: 天氣地神 }
+  - { missing: 迴旋準備, cast: 迴旋準備 }
+  - { missing: 踢準備, cast: 踢準備 }
+  - { missing: 還擊準備, cast: 還擊準備 }
+
+【盜賊 → 刺客 → 十字刺客】
+  - { missing: 塗毒, sp_above: 30%, cast: 塗毒 }
+  - { status: 中毒, cast: 解毒 }
+
+【弓箭手 → 吟遊詩人／舞孃 → 搞笑藝人／冷豔舞姬 → 宮廷樂師／浪姬舞者 → 天籟頌者／樂之舞靈】
+  - { missing: 心神凝聚, sp_above: 25%, cast: 心神凝聚 }

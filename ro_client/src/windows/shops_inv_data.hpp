@@ -142,8 +142,17 @@ public:
     bool add(std::size_t row, int delta);
     // NpcStore.submit: sends the purchase list and empties it.
     void submit();
+    // The market's list while something can be bought from it; null once it shows what was bought.
+    [[nodiscard]] const shops_inv::Store* market() const {
+        return store.kind == shops_inv::Store::Kind::market && !store.result ? &store : nullptr;
+    }
+    // For a plugin: sends this list, whatever is in the window's own. Nobody would click the result away, and the
+    // server lets one do nothing else while the market is open, so a success closes it.
+    void buy_and_close(const std::vector<std::pair<std::uint32_t, std::int32_t>>& items);
     // NpcStore.onRemove / StoreClosePacket: closes the window and tells the server.
     void close_store();
+    // The server has ended it by itself (a map change): gone without a word to it.
+    void drop_store();
     [[nodiscard]] std::int64_t total_price() const;  // NpcStore.calculateCost
     [[nodiscard]] std::int64_t total_weight() const; // NpcStore.calculateWeight (all kinds here)
     // The ordinary NPC shop (shop_window.hpp) was closed: CZ_NPC_TRADE_QUIT
@@ -177,6 +186,9 @@ public:
     // ConvertItems.validItemSend: ok sends the list, otherwise action 0.
     void send_materials(bool ok, const std::vector<std::pair<std::uint16_t, std::uint16_t>>& items);
 
+    // ZC_NPC_MARKET_PURCHASE_RESULT, once: 0 is success.
+    std::optional<int> take_market_answer() { return std::exchange(market_answer_, std::nullopt); }
+
     std::vector<ro::protocol::Bytes> take_outbox() { return std::exchange(outbox_, {}); }
     struct Notice {
         std::string text;
@@ -187,6 +199,8 @@ public:
     std::vector<std::string> take_traces() { return std::exchange(traces_, {}); }
 
 private:
+    std::optional<int> market_answer_;
+    bool close_when_bought_ = false;
     [[nodiscard]] std::string name(std::uint32_t item_id) const;
     void say(std::string text, bool error);
     void open_store(shops_inv::Store::Kind kind, std::vector<shops_inv::StoreItem> items);

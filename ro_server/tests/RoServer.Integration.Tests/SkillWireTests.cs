@@ -42,6 +42,24 @@ public sealed class SkillWireTests(ServerFixture f)
         Assert.Fail("no ZC_USESKILL_ACK");
     }
 
+    /// <summary>CZ_ADVANCED_STATUS_CHANGE spends trait points (clif_parse_traitstatus_up); a trait nobody has is refused.</summary>
+    [Fact]
+    public async Task FourthJobRaisesATrait()
+    {
+        var user = await f.NewAccountWithCharAsync("izlude", 128, 110);
+        await using var c = new TestClient(f);
+        await c.EnterMapAsync(user);
+        var charId = (int)c.CharList!.Characters[0].Gid;
+        Assert.True((await Gm(charId, "@jobchange 4252")).Ok); // Dragon Knight
+        Assert.True((await Gm(charId, "@blvl 230")).Ok);
+        await c.Map!.DrainAsync(0.3);
+        await c.Map.SendAsync(new CzAdvancedStatusChange { StatusId = 219, Amount = 2 }); // SP_POW
+        var ack = ZcStatusChangeAck.Decode(await c.Map.ExpectAsync(ZcStatusChangeAck.PacketId));
+        Assert.Equal((219, 1, 2), (ack.StatusId, ack.Ok, ack.Value));
+        await c.Map.SendAsync(new CzAdvancedStatusChange { StatusId = 219, Amount = 0 });
+        Assert.Equal(0, ZcStatusChangeAck.Decode(await c.Map.ExpectAsync(ZcStatusChangeAck.PacketId)).Ok);
+    }
+
     [Fact]
     public async Task MageLearnsFireBoltAndKillsAPoring()
     {

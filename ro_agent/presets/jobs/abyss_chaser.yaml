@@ -1,0 +1,68 @@
+# yaml-language-server: $schema=../../schemas/job.schema.json
+# ============================================================================
+# 盜賊 → 流氓 → 神行太保 → 魅影追蹤者 → 深淵追跡者：弓
+#
+# 預設是拿弓的打法。抄襲來的技能會變，不要寫在這裡，免得被蓋掉後沒招可用。
+# 想改成短劍，看 attack_skills 最下面的說明。
+# 還沒學會的技能會自動略過。不想用的招，在那幾行前面加 #。
+# ============================================================================
+
+combat:
+  preferred_distance: 6
+  max_distance: 9
+  kite_when_closer_than: 3
+  auto_ammo:
+    - 銀箭矢
+    - 火箭矢
+    - 鐵箭矢
+    - 箭矢
+  basic_attack_fallback: true
+
+buffs:
+  - skill: 深淵殺手             # 四轉，要用掉 120 點 AP
+    use_learned_max: true
+    sp_above: 30%
+    ap_above: 119
+    when_status_missing: [深淵殺手]
+
+  # 自動魅影念咒會跳出選單要你選法術，請自己先開好
+  # - skill: 自動魅影念咒
+  #   use_learned_max: true
+  #   when_status_missing: [自動魅影念咒]
+
+status_cure_skills:
+  - skill: 解毒
+    when_status_active: [中毒]
+
+attack_skills:
+  # 四轉，要拿弓
+  - skill: 追襲射擊
+    use_learned_max: true
+    sp_above: 25%
+
+  - skill: 突擊滑行           # 四轉，近身才放。放完一分鐘內追襲射擊和連鎖射擊更強
+    use_learned_max: true
+    sp_above: 25%
+    dist_range: [0, 2]
+  - skill: 連鎖射擊           # 四轉，一次要 7 支箭，會彈到旁邊的怪
+    use_learned_max: true
+    sp_above: 30%
+  - skill: 狂暴射擊
+    use_learned_max: true
+    sp_above: 30%
+
+  # 三轉，要拿弓
+  - skill: 三角射擊
+    use_learned_max: true
+    sp_above: 25%
+
+  # 二轉，要拿弓
+  - skill: 二連矢
+    use_learned_max: true
+    sp_above: 20%
+    min_sp_after: 20%
+
+  # 短劍打法：拿掉前面的 #，把上面的弓技加上 #，並把 preferred_distance 改成 1
+  # - skill: 靈巧刺擊
+  #   use_learned_max: true
+  #   sp_above: 25%

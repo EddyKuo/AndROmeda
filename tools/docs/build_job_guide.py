@@ -2,7 +2,7 @@
 """Writes the illustrated job change guide, docs/1-guide/11-job-change/112 to 119, and the generated part of 111.
 
 Source: a recording of the job paths played by the real client (tools/mcp/scenarios/job_paths_case.py, WORK/<path>/
-steps.jsonl and the pictures), the steps of job_paths.json, the names of dist/ui_partials.tsv and the notes below.
+steps.jsonl and the pictures), the steps of job_paths.json, the names of build/ui_partials.tsv and the notes below.
 
   python tools/docs/build_job_guide.py --work F:/tmp/jobshots [--log]
 
@@ -30,7 +30,7 @@ TITLES = {"novice": "新手", "first": "一轉", "second": "二轉", "rebirth": 
 
 def partials():
     items, maps = {}, {}
-    with open(os.path.join(ROOT, "dist", "ui_partials.tsv"), encoding="utf-8") as f:
+    with open(os.path.join(ROOT, "build", "ui_partials.tsv"), encoding="utf-8") as f:
         for line in f:
             p = line.rstrip("\r\n").split("\t")
             if p[0] == "item" and len(p) > 3:
@@ -220,7 +220,7 @@ class Guide:
             out += TABLES[job] + [""]
         body = self.steps(path, visits)
         if any(c.startswith("@job ") for c in commands) or (stage == "fourth" and job not in (4259, 4308)) or job in (4239, 4240):
-            out += [f"伺服器沒有這個轉職的 NPC。等級到了之後由 GM 執行 `@job {job}`。", ""]
+            out += [f"去普隆德拉南門內的 `prontera` 160,38 找四轉轉職官，跟他說話就能轉職，條件見 [102 §12](../102-ro-server-quickstart.md#12-四轉轉職官)。連到 rAthena 時沒有這位 NPC，由 GM 執行 `@job {job}`。", ""]
         else:
             out += body
         if shot:

@@ -4192,6 +4192,20 @@ void decode(std::span<const std::uint8_t> bytes, CzStatusChange& packet) {
     packet.amount = in.get<std::uint8_t>(2 + 2);
 }
 
+Bytes encode(const CzAdvancedStatusChange& packet) {
+    Out o(6, "CZ_ADVANCED_STATUS_CHANGE");
+    o.put<std::uint16_t>(0, CzAdvancedStatusChange::id);
+    o.put<std::uint16_t>(2 + 0, packet.status_id);
+    o.put<std::int16_t>(2 + 2, packet.amount);
+    return o.take();
+}
+
+void decode(std::span<const std::uint8_t> bytes, CzAdvancedStatusChange& packet) {
+    const In in(bytes, 6, "CZ_ADVANCED_STATUS_CHANGE");
+    packet.status_id = in.get<std::uint16_t>(2 + 0);
+    packet.amount = in.get<std::int16_t>(2 + 2);
+}
+
 Bytes encode(const ZcStatusChangeAck& packet) {
     Out o(6, "ZC_STATUS_CHANGE_ACK");
     o.put<std::uint16_t>(0, ZcStatusChangeAck::id);
@@ -9225,6 +9239,63 @@ void decode(std::span<const std::uint8_t> bytes, ZcHighjump& packet) {
     packet.y = in.get<std::uint16_t>(2 + 6);
 }
 
+Bytes encode(const CzReqItemcompositionList& packet) {
+    Out o(4, "CZ_REQ_ITEMCOMPOSITION_LIST");
+    o.put<std::uint16_t>(0, CzReqItemcompositionList::id);
+    o.put<std::uint16_t>(2 + 0, packet.index);
+    return o.take();
+}
+
+void decode(std::span<const std::uint8_t> bytes, CzReqItemcompositionList& packet) {
+    const In in(bytes, 4, "CZ_REQ_ITEMCOMPOSITION_LIST");
+    packet.index = in.get<std::uint16_t>(2 + 0);
+}
+
+Bytes encode(const ZcItemcompositionList& packet) {
+    const std::size_t size = 4 + packet.items.size() * ZcItemidentifyListSub::size;
+    Out o(size, "ZC_ITEMCOMPOSITION_LIST");
+    o.put<std::uint16_t>(0, ZcItemcompositionList::id);
+    o.put<std::uint16_t>(2, std::uint16_t(size));
+    for (std::size_t i = 0; i < packet.items.size(); ++i) put_ZcItemidentifyListSub(o, 4 + i * ZcItemidentifyListSub::size, packet.items[i]);
+    return o.take();
+}
+
+void decode(std::span<const std::uint8_t> bytes, ZcItemcompositionList& packet) {
+    const In in(bytes, 4, "ZC_ITEMCOMPOSITION_LIST");
+    packet.items.clear();
+    for (std::size_t at = 4; at + ZcItemidentifyListSub::size <= in.length(); at += ZcItemidentifyListSub::size) packet.items.push_back(get_ZcItemidentifyListSub(in, at));
+}
+
+Bytes encode(const CzReqItemcomposition& packet) {
+    Out o(6, "CZ_REQ_ITEMCOMPOSITION");
+    o.put<std::uint16_t>(0, CzReqItemcomposition::id);
+    o.put<std::uint16_t>(2 + 0, packet.index_card);
+    o.put<std::uint16_t>(2 + 2, packet.index_equip);
+    return o.take();
+}
+
+void decode(std::span<const std::uint8_t> bytes, CzReqItemcomposition& packet) {
+    const In in(bytes, 6, "CZ_REQ_ITEMCOMPOSITION");
+    packet.index_card = in.get<std::uint16_t>(2 + 0);
+    packet.index_equip = in.get<std::uint16_t>(2 + 2);
+}
+
+Bytes encode(const ZcAckItemcomposition& packet) {
+    Out o(7, "ZC_ACK_ITEMCOMPOSITION");
+    o.put<std::uint16_t>(0, ZcAckItemcomposition::id);
+    o.put<std::uint16_t>(2 + 0, packet.equip_index);
+    o.put<std::uint16_t>(2 + 2, packet.card_index);
+    o.put<std::uint8_t>(2 + 4, packet.result);
+    return o.take();
+}
+
+void decode(std::span<const std::uint8_t> bytes, ZcAckItemcomposition& packet) {
+    const In in(bytes, 7, "ZC_ACK_ITEMCOMPOSITION");
+    packet.equip_index = in.get<std::uint16_t>(2 + 0);
+    packet.card_index = in.get<std::uint16_t>(2 + 2);
+    packet.result = in.get<std::uint8_t>(2 + 4);
+}
+
 Bytes encode(const ZcItemidentifyList& packet) {
     const std::size_t size = 4 + packet.items.size() * ZcItemidentifyListSub::size;
     Out o(size, "ZC_ITEMIDENTIFY_LIST");
@@ -11714,6 +11785,7 @@ std::optional<Bytes> reencode(std::string_view name, std::span<const std::uint8_
     if (name == "CZ_REQ_TAKEOFF_EQUIP_ALL") return encode(decode_as<CzReqTakeoffEquipAll>(bytes));
     if (name == "ZC_ACK_TAKEOFF_EQUIP_ALL") return encode(decode_as<ZcAckTakeoffEquipAll>(bytes));
     if (name == "CZ_STATUS_CHANGE") return encode(decode_as<CzStatusChange>(bytes));
+    if (name == "CZ_ADVANCED_STATUS_CHANGE") return encode(decode_as<CzAdvancedStatusChange>(bytes));
     if (name == "ZC_STATUS_CHANGE_ACK") return encode(decode_as<ZcStatusChangeAck>(bytes));
     if (name == "ZC_NOTIFY_EXP2") return encode(decode_as<ZcNotifyExp2>(bytes));
     if (name == "ZC_RESURRECTION") return encode(decode_as<ZcResurrection>(bytes));
@@ -12035,6 +12107,10 @@ std::optional<Bytes> reencode(std::string_view name, std::span<const std::uint8_
     if (name == "ZC_ACK_REMEMBER_WARPPOINT") return encode(decode_as<ZcAckRememberWarppoint>(bytes));
     if (name == "ZC_NOTIFY_MAPINFO") return encode(decode_as<ZcNotifyMapinfo>(bytes));
     if (name == "ZC_HIGHJUMP") return encode(decode_as<ZcHighjump>(bytes));
+    if (name == "CZ_REQ_ITEMCOMPOSITION_LIST") return encode(decode_as<CzReqItemcompositionList>(bytes));
+    if (name == "ZC_ITEMCOMPOSITION_LIST") return encode(decode_as<ZcItemcompositionList>(bytes));
+    if (name == "CZ_REQ_ITEMCOMPOSITION") return encode(decode_as<CzReqItemcomposition>(bytes));
+    if (name == "ZC_ACK_ITEMCOMPOSITION") return encode(decode_as<ZcAckItemcomposition>(bytes));
     if (name == "ZC_ITEMIDENTIFY_LIST") return encode(decode_as<ZcItemidentifyList>(bytes));
     if (name == "CZ_REQ_ITEMIDENTIFY") return encode(decode_as<CzReqItemidentify>(bytes));
     if (name == "ZC_ACK_ITEMIDENTIFY") return encode(decode_as<ZcAckItemidentify>(bytes));

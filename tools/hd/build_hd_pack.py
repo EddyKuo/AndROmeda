@@ -62,7 +62,7 @@ def find_repo_root():
 
 
 def default_grf_tool(root):
-    for build in ("build/tools/Release/ro_grf_tool.exe", "build/tools/ro_grf_tool", "dist/ro_grf_tool.exe"):
+    for build in ("build/tools/Release/ro_grf_tool.exe", "build/tools/ro_grf_tool"):
         path = os.path.join(root, build)
         if os.path.exists(path):
             return path

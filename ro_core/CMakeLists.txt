@@ -3,7 +3,7 @@ find_package(nlohmann_json REQUIRED CONFIG)
 if(NOT WIN32)
     find_package(Iconv REQUIRED)
 endif()
-add_library(ro_core STATIC src/grf.cpp src/grf_writer.cpp src/sprite.cpp src/gat.cpp src/gnd.cpp src/terrain.cpp src/rsw.cpp src/rsm.cpp src/paperdoll.cpp src/appearance.cpp src/rsm_pose.cpp src/rsm_mesh.cpp src/map_scene.cpp src/texture.cpp src/texture_hd.cpp src/sprite_raster.cpp src/protocol.cpp src/packets_gen.cpp src/net.cpp src/char_select.cpp src/char_list_pages.cpp src/char_manage.cpp src/str.cpp src/mp3_table.cpp src/pincode.cpp
+add_library(ro_core STATIC src/grf.cpp src/grf_writer.cpp src/sprite.cpp src/gat.cpp src/gnd.cpp src/terrain.cpp src/rsw.cpp src/rsm.cpp src/paperdoll.cpp src/appearance.cpp src/rsm_pose.cpp src/rsm_mesh.cpp src/map_scene.cpp src/texture.cpp src/texture_hd.cpp src/sprite_raster.cpp src/protocol.cpp src/packets_gen.cpp src/net.cpp src/data_files.cpp src/char_select.cpp src/char_list_pages.cpp src/char_manage.cpp src/str.cpp src/mp3_table.cpp src/pincode.cpp
     src/gr2.cpp src/gr2_oodle0.cpp src/gr2_bink.cpp src/gr2_pose.cpp)
 target_compile_features(ro_core PUBLIC cxx_std_20)
 target_include_directories(ro_core PUBLIC include)
@@ -133,6 +133,11 @@ if(BUILD_TESTING)
         target_compile_definitions(ro_net_test PRIVATE NOMINMAX WIN32_LEAN_AND_MEAN)
     endif()
     add_test(NAME ro_net COMMAND ro_net_test)
+
+    # Where an installed dist/ and a source tree keep their files (ro/data_files.hpp).
+    add_executable(ro_data_files_test tests/data_files_test.cpp)
+    target_link_libraries(ro_data_files_test PRIVATE ro_core)
+    add_test(NAME ro_data_files COMMAND ro_data_files_test)
 
     add_executable(ro_rsw_test tests/rsw_test.cpp)
     target_link_libraries(ro_rsw_test PRIVATE ro_core)

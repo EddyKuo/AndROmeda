@@ -44,12 +44,18 @@ RO_ONLINE_HANDLER(Online::on_zc_couplestatus) {
     const auto stat = decode_couple_status(packet);
     sheet_.set(std::uint16_t(stat.id), stat.base);
     sheet_.set_bonus(std::uint16_t(stat.id), stat.bonus);
+    // The end of a warp inside the map (online.hpp ready()): the stats follow the units in sight.
+    if (load_property_ && world_info.pvp_version != *load_property_) {
+        load_property_.reset();
+        ready_at_ = ro::net::Clock::now();
+    }
 }
 
 RO_ONLINE_HANDLER(Online::on_zc_status_change_ack) {
     using namespace ro::protocol;
     // A value over 255 follows as ZC_COUPLESTATUS (rathena pc_statusup).
     const auto ack = decode_status_up_result(packet);
+    if (feed) tap().stat_answer(ack.id, ack.ok, ack.value);
     if (ack.ok && ack.value < 255) sheet_.set(ack.id, ack.value);
     if (!ack.ok) status_ = "cannot raise that stat";
     if (link_->trace) {

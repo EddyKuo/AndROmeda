@@ -185,11 +185,12 @@ public:
     bool hide_models = false;
 
     // A screen-space image (labels): its origin lands on pixel (x, y) of a
-    // width x height viewport, top-left origin, drawn over everything.
-    void draw_overlay(const ro::RasterImage& image, float x, float y, int width, int height);
+    // width x height viewport, top-left origin, drawn over everything. alpha
+    // fades it, but not a window's while the windows are recorded.
+    void draw_overlay(const ro::RasterImage& image, float x, float y, int width, int height, float alpha = 1);
     // ui-finish: draw_overlay without the window recorder and the cursor
     // probe (window_stack.hpp flush).
-    void draw_overlay_now(const ro::RasterImage& image, float x, float y, int width, int height);
+    void draw_overlay_now(const ro::RasterImage& image, float x, float y, int width, int height, float alpha = 1);
     // window-chrome: screen-space triangles with a colour per vertex
     // (x, y, r, g, b, a each, logical pixels), added light when `additive`.
     void draw_overlay_triangles(const std::vector<std::array<float, 6>>& vertices, int width, int height,
@@ -273,6 +274,9 @@ private:
     // layer on worker threads and uploads them here, before init() asks
     // for them one by one.
     void preload_hd_textures(const ro::MapScene& map);
+    // The same for the map's own files, after the HD layer.
+    void preload_original_textures(const ro::MapScene& map);
+    [[nodiscard]] std::vector<std::string> textures_to_load(const ro::MapScene& map) const; // not in textures_ yet
     void set_hd_cutoff(); // hd_cutoff_ for the current framebuffer (hd_pack::coverage_cutoff)
     void release(); // frees every GL object; safe on a half-built renderer
     Mesh upload(const std::vector<float>& vertices, std::vector<Batch> batches, GLenum usage);
@@ -282,7 +286,7 @@ private:
     // hd_pack.hpp: the HD layer as it was when this map was loaded (null: off).
     const ro::Vfs* hd_files_ = hd_pack::active();
     const ro::MapScene& map_;
-    GLuint program_ = 0, white_ = 0, lightmap_ = 0, tile_color_ = 0, sprite_ = 0;
+    GLuint program_ = 0, white_ = 0, lightmap_ = 0, tile_color_ = 0;
     GLint u_tile_color_ = -1, u_use_tile_color_ = -1, u_coverage_ = -1;
     GLint u_projection_, u_view_, u_model_, u_texture_, u_lightmap_, u_use_lightmap_, u_lit_, u_light_dir_,
         u_diffuse_, u_ambient_, u_env_, u_tint_, u_effect_, u_alpha_cut_ = -1, u_normal_ = -1, u_depth_pull_, u_fog_use_, u_fog_near_, u_fog_far_, u_fog_color_,

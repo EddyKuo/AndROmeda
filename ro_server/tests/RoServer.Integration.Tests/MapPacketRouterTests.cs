@@ -72,6 +72,8 @@ public sealed class MapPacketRouterTests
         (CzReqMakingarrow.PacketId, RouteGate.OnMap, true, OnMap),
         (CzSelectautospell.PacketId, RouteGate.OnMap, true, OnMap),
         (CzSkillSelectResponse.PacketId, RouteGate.OnMap, true, OnMap),
+        (CzReqItemcompositionList.PacketId, RouteGate.OnMap, true, OnMap),
+        (CzReqItemcomposition.PacketId, RouteGate.OnMap, true, OnMap),
         (CzReqItemidentify.PacketId, RouteGate.OnMap, true, OnMap),
         (CzReqItemrepair2.PacketId, RouteGate.OnMap, true, OnMap),
         (CzReqWeaponrefine.PacketId, RouteGate.OnMap, true, OnMap),
@@ -83,6 +85,7 @@ public sealed class MapPacketRouterTests
         (CzRememberWarppoint.PacketId, RouteGate.OnMap, true, OnMap | Alive),
         (CzUpgradeSkilllevel.PacketId, RouteGate.OnMap, true, OnMap),
         (CzStatusChange.PacketId, RouteGate.OnMap, true, OnMap),
+        (CzAdvancedStatusChange.PacketId, RouteGate.OnMap, true, OnMap),
         (CzReqWearEquip.PacketId, RouteGate.OnMap, true, OnMap),
         (CzUseItem2.PacketId, RouteGate.OnMap, true, OnMap),
         (CzItemPickup2.PacketId, RouteGate.OnMap, true, OnMap),
@@ -248,7 +251,7 @@ public sealed class MapPacketRouterTests
     [Fact]
     public void TheRoutingTableIsPinned()
     {
-        Assert.Equal(195, Table.Length);
+        Assert.Equal(198, Table.Length);
         Assert.Equal(23, GuildRows.Count());
         var expected = Table.Concat(GuildRows).ToList();
         Assert.Equal(expected.Count, expected.Select(e => e.Item1).Distinct().Count());

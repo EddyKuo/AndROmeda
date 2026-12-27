@@ -7,9 +7,11 @@
 #include "ro/net.hpp"
 #include "ro/protocol.hpp"
 
+
 #include <cstdint>
 #include <filesystem>
 #include <map>
+#include <memory>
 #include <optional>
 #include <set>
 #include <string>
@@ -138,6 +140,8 @@ struct Options {
     // prints GPU times (gpu_timer.hpp).
     std::vector<std::string> graphics;
     bool gpu_timing = false;
+    std::string frame_log; // --frame-log FILE (frame_log.hpp)
+    std::string resource_log; // --resource-log FILE (client_resources.cpp)
     bool weather = true; // weather-switch: --no-weather (settings window 天氣)
     // glow-styles: --no-window-glow, --window-glow 0..7 (settings window 視窗光框; window_chrome::Style).
     bool window_glow = true;
@@ -169,16 +173,35 @@ struct Options {
     std::string web_host = "127.0.0.1";
     std::uint16_t web_port = 8888;
     std::vector<std::filesystem::path> bases; // filled by discover()
+    // plugins (docs/2-dev/26-agent/262-client-plugin-platform.md, plugins/make_plugin_host.hpp).
+    bool no_plugins = false;                // --no-plugins: no scan, no socket, no child programs
+    std::string plugin_dir;                 // --plugin-dir DIR: holds <id>/plugin.json (default: plugins/ beside the program)
+    std::vector<std::string> plugins;       // --plugin ID: switched on at start
+    std::string plugin_attach;              // --plugin-attach FILE (or --plugin-ipc-file): wait for the plugin to connect
+                                            // by itself, with the connection details in FILE
+    bool plugin_ipc_folder = false;         // --plugin-ipc-file: whoever started this client made the folder of FILE
+                                            // for it alone, so it goes at the end when nothing else is in it
+    std::string plugin_policy;              // --plugin-policy FILE: what the player allows, from the settings file of the
+                                            // program that started this client (plugins/plugin_policy.hpp). Read again
+                                            // when it changes; the game then has no plugin window, only the plugin's panel
+    std::set<std::string> plugin_allow_active; // --plugin-allow-active ID: may play in this run without asking again
+    bool control_may_grant = false;         // --control-may-grant: --control clicks may allow, permit and raise limits
+                                            // in the plugin window (tests)
+    std::string instance;                   // --instance NAME: this client's label for programs started outside
 };
 
 void usage();
 std::vector<std::string> split(const std::string& text);
 std::optional<ro::GridPoint> point(const std::string& text);
 std::optional<Options> parse(int argc, char** argv);
+// Why this run has no plugins (a test mode, offline, --no-plugins), or null when it may have them.
+const char* plugins_off(const Options& options);
 std::string utf8(const std::filesystem::path& path);
 std::string lower(std::string text);
 // Fills in missing sources and appearance table so the program also starts by
 // double-clicking it in dist/ (the same search as ro_studio).
 void discover(Options& options);
+// Another table of the folder appearance_db.json was found in (after discover(); ro/data_files.hpp).
+[[nodiscard]] std::filesystem::path table_file(const Options& options, const char* name);
 
 } // namespace client

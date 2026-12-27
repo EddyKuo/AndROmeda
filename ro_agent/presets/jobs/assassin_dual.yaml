@@ -1,0 +1,88 @@
+# yaml-language-server: $schema=../../schemas/job.schema.json
+# ============================================================================
+# 盜賊 → 刺客 → 十字刺客 → 十字斬首者 → 十字影武：雙刀
+#
+# 兩手都拿短劍，以普攻為主。程式不會幫你穿第二把，請自己先裝好。
+# 還沒學會的技能會自動略過。不想用的招，在那幾行前面加 #。
+# ============================================================================
+
+combat:
+  preferred_distance: 1
+  max_distance: 7
+  kite_when_closer_than: 0
+  basic_attack_fallback: true
+
+# 缺少狀態時自動補上
+buffs:
+  - skill: 致命塗毒             # 進階二轉，攻擊大增。伺服器的資料只收 SP，若要毒藥瓶會放不出來
+    use_learned_max: true
+    sp_above: 50%
+    min_aggressives: 1
+    when_status_missing: [致命塗毒]
+
+  - skill: 武器抵禦             # 三轉，擋下攻擊後才能用永恆斬擊
+    use_learned_max: true
+    sp_above: 30%
+    when_status_missing: [武器抵禦]
+
+  - skill: 迷惑魅影             # 四轉
+    use_learned_max: true
+    sp_above: 40%
+    when_status_missing: [迷惑魅影]
+
+  - skill: 魅影強化             # 四轉，低等級要的 AP 比較多，150 以上才穩定放得出來
+    use_learned_max: true
+    sp_above: 30%
+    ap_above: 155
+    when_status_missing: [魅影強化]
+
+  - skill: 幻影步               # 三轉，迴避大增，結束後會變慢。被圍才用
+    use_learned_max: true
+    sp_above: 50%
+    min_aggressives: 3
+    when_status_missing: [幻影步]
+
+
+# 解除異常狀態
+status_cure_skills:
+  - skill: 解毒
+    when_status_active: [中毒]
+
+# 攻擊技能。由上往下選第一個符合條件的
+attack_skills:
+  - skill: 神力撞擊           # 四轉，以自己為中心。放完 10 秒內其他絕招更強
+    use_learned_max: true
+    sp_above: 30%
+    min_safe_hits: 1
+  - skill: 永恆斬擊             # 四轉主力，要先用十字斬擊或神力撞擊
+    use_learned_max: true
+    sp_above: 20%
+    when_status_active: ["神力撞擊 #1107"]
+
+  - skill: 十字斬擊             # 四轉，打一群，也讓永恆斬擊能用 10 秒
+    use_learned_max: true
+    sp_above: 30%
+    when_status_missing: ["神力撞擊 #1107"]
+
+  - skill: 暗影刺擊             # 四轉，單體
+    use_learned_max: true
+    sp_above: 30%
+
+  - skill: 致命爪痕             # 三轉，60 秒一次，留給血多的怪
+    use_learned_max: true
+    sp_above: 30%
+    cooldown_sec: 60
+
+  - skill: 十字斬               # 三轉主力，打得到 7 格
+    use_learned_max: true
+    sp_above: 30%
+
+  - skill: 黑暗瞬間             # 進階二轉，打自己周圍
+    use_learned_max: true
+    sp_above: 50%
+    min_safe_hits: 3
+
+  - skill: 施毒                 # 一轉。對不死和毒屬性沒有用，所以列出適合的屬性
+    use_learned_max: true
+    sp_above: 40%
+    target_elements: [無, 水, 地, 火, 風]

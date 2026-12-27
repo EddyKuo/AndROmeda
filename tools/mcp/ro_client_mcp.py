@@ -241,6 +241,7 @@ _STATE_FIELDS = ["canvas", "scene", "hero", "windows", "focus", "aim", "units", 
 _EVENT_TYPES = ["input", "map", "skill_use", "skill_cast", "skill_result", "skill_hit", "skill_cancel", "skill_unit",
                 "effect", "effect_draw", "sound", "asset_missing", "sweep_start", "sweep_row"]
 
+
 TOOLS = [
     {
         "name": "state",

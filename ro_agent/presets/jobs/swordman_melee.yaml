@@ -1,0 +1,64 @@
+# yaml-language-server: $schema=../../schemas/job.schema.json
+# ============================================================================
+# 劍士 → 騎士 → 騎士領主：近戰
+#
+# 劍士系通用的省 SP 打法。要練到四轉，請用 dragon_knight.yaml 或 imperial_guard.yaml。
+# 還沒學會的技能會自動略過。不想用的招，在那幾行前面加 #。
+# ============================================================================
+
+combat:
+  preferred_distance: 1
+  max_distance: 2
+  kite_when_closer_than: 0
+  basic_attack_fallback: true
+
+# 缺少狀態時自動補上
+# 什麼時候用什麼，可以自己改。拿掉每行最前面的「#」就生效，排在內建的前面，沒寫到的照內建。
+# 內建的全部在「範本」的「自動使用清單.txt」。
+# auto_use:
+#   - { hp_below: 75%, use: [肉, 紅色藥草, 紅色藥水] }          # 背包裡有的第一種
+#   - { hp_below: 45%, use: [白色藥水, 黃色藥水] }
+#   - { missing: 加速藥水, use: 加速藥水, only_when_fighting: true }   # 三種加速藥水，先喝最快的
+#   - { missing: 霸體, cast: 霸體, min_aggressives: 2 }         # 內建是 3 隻以上圍著你才開
+#   - { hp_below: 20%, do: 瞬移 }
+
+buffs:
+  - skill: 霸體                 # 被圍時才開，避免一直被打斷
+    use_learned_max: true       # 用目前學到的最高等級
+    sp_above: 20%
+    min_aggressives: 2
+    when_status_missing: [霸體]
+
+  - skill: 雙手劍攻擊速度增加   # 要拿雙手劍
+    use_learned_max: true
+    sp_above: 25%
+    when_status_missing: [雙手劍攻擊速度增加]
+
+  - skill: 雙劍挌擋             # 騎士領主，要拿雙手劍，一半的普攻與物理技能打不中
+    use_learned_max: true
+    sp_above: 25%
+    min_aggressives: 1
+    when_status_missing: [104]   # 雙劍挌擋的狀態
+
+# 攻擊技能。由上往下選第一個符合條件的
+attack_skills:
+  - skill: 怒爆                 # 會消耗 HP，也會把怪推開
+    use_learned_max: true
+    min_safe_hits: 3            # 至少打中 3 隻，而且不會波及禁打的怪
+    sp_above: 30%
+    min_hp_after: 50%           # 用完後 HP 至少要剩一半
+
+  - skill: 怪物互擊
+    use_learned_max: true
+    min_safe_hits: 2
+    sp_above: 25%
+
+  - skill: 連刺攻擊             # 要拿長矛，對大型怪較有利
+    use_learned_max: true
+    sp_above: 30%
+    target_sizes: [中型, 大型]
+
+  - skill: 狂擊
+    use_learned_max: true
+    sp_above: 25%
+    min_sp_after: 15%           # 用完後 SP 至少要剩 15%

@@ -81,7 +81,7 @@ $grfs = @('assets/twro/data0.grf')
 if (Test-Path -LiteralPath 'assets/twro/event.grf') { $grfs += 'assets/twro/event.grf' }
 $grfs += 'assets/twro/data.grf'
 
-& ./dist/ro_client.exe --online --host 127.0.0.1 --port 7900 --appearance dist/appearance_db.json @grfs
+& ./dist/ro_client.exe --online --host 127.0.0.1 --port 7900 --appearance dist/data/tables/appearance_db.json @grfs
 ```
 
 在登入畫面輸入第 4 節建的帳號密碼，選伺服器 `ro_server`，再選角色就能進遊戲。重點是 `--port 7900`；連 rAthena 時才用 6900。`ro_client` 的其他參數見 [108](108-command-line-reference.md#2-ro_client)，GM 指令見 [104 GM 測試手冊](104-gm-commands.md)。
@@ -162,7 +162,7 @@ ro_server 在普隆德拉南門外放了一位「免費傳送師」。從南門�
 地點清單由 `tools/datagen/build_warper_npc.py` 產生，不要手改 `ro_server/data/import/npc/warper_tw.txt`。twRO 地圖名稱或 rAthena 資料更新後重跑：
 
 ```powershell
-python tools/datagen/build_warper_npc.py --world-info dist/world_info.tsv --report
+python tools/datagen/build_warper_npc.py --world-info build/world_info.tsv --report
 ```
 
 改完重開 ro_server 才會生效。跟 rAthena 不同的地方記在 [差異清單](../4-status/42-coverage/426-rathena-diff.md)。
@@ -171,79 +171,82 @@ python tools/datagen/build_warper_npc.py --world-info dist/world_info.tsv --repo
 
 `dotnet build` 的產物在 `build/` 底下，平常在 repo 裡用就好。要拿到別台電腦執行，用 `dotnet publish`。
 
-### 11.1 產生執行檔
-
-目標電腦不想裝 .NET 時，把執行環境一起包進去：
+### 11.1 裝進 `dist/server/`
 
 ```powershell
-$out = 'dist/ro_server_deploy/ro_server/bin'
-dotnet publish ro_server/src/RoServer.Host -c Release -r win-x64 --self-contained true -o $out
+python tools/package/install_server.py dist --self-contained
 ```
 
-三支測試工具（一般不用帶）：
+`--self-contained` 會把 .NET 一起包進去。目標電腦有 ASP.NET Core Runtime 10 的話可以不加，檔案小很多。`upstream/rathena` 不在這個 checkout 時，用 `--rathena <路徑>` 指定。
+
+測試用 NPC（免費商店等，`server/npc/ro_client_test.txt`）不會帶進去。要用的話，把檔案和 `ro_client_test.conf` 自己放進 `data/import/npc/`，並改 `.conf` 裡的路徑。
+
+重跑會更新程式和資料，`conf/` 與 `data/import/conf/` 裡已經有的設定檔不會動。伺服器要先關掉。
+
+三支測試工具一般不用帶，需要時自己發佈到 `dist/` 以外的地方：
 
 ```powershell
 foreach ($tool in 'Bot', 'Diff', 'Proxy') {
-    dotnet publish "ro_server/tools/RoServer.$tool" -c Release -r win-x64 --self-contained true -o "dist/ro_server_tools/$tool"
+    dotnet publish "ro_server/tools/RoServer.$tool" -c Release -r win-x64 --self-contained true -o "build/ro_server_tools/$tool"
 }
 ```
 
-- 目標電腦有 .NET 10 的話，拿掉 `-r win-x64 --self-contained true`，檔案會小很多。伺服器需要的是 ASP.NET Core Runtime 10，工具只要 .NET Runtime 10。
-- 不需要 server MCP 時加 `-p:EnableMcp=false`，就不用 ASP.NET Core。
-- 整個輸出資料夾都要帶走，只有 `ro_server.exe` 不能執行。也不要加 `-p:PublishSingleFile=true`：伺服器啟動時會在程式資料夾裡找 `RoServer.Modules.*.dll`，包成單檔就找不到 MCP 模組。
+不要加 `-p:PublishSingleFile=true`：伺服器啟動時會在程式資料夾裡找 `RoServer.Modules.*.dll`，包成單檔就找不到 MCP 模組。
 
-### 11.2 要一起帶的檔案
-
-執行檔裡只有程式和資料庫遷移。遊戲資料要放成下面的樣子，這樣設定檔的相對路徑不用改：
+### 11.2 裡面有什麼
 
 ```text
-ro_server_deploy/
-  protocol/
-    packet_lengths_20260219.txt
-  ro_server/
-    RoServer.slnx              用來認出 ro_server 資料夾，一定要有
+dist/
+  data/tables/packet_lengths_20260219.txt   跟 client 共用
+  server/
+    program/                   ro_server.exe
+    RoServer.slnx              用來認出伺服器資料夾，一定要有
     conf/ro_server.json
     data/import/               自己的物品、NPC、數值設定
+    docker/compose.yml         資料庫
     rathena/                   rAthena 的資料，見下表
-    plugins/                   有用外掛才需要
-    bin/                       上一步的輸出
+    plugins/                   有用外掛時自己放
+    run/                       開了 server MCP 才會出現，裡面有權杖，不要給別人
 ```
 
-`RoServer.slnx` 只看檔案在不在，內容不重要。沒有它的話，程式會把目前資料夾當成 `ro_server/`，換個地方啟動就找不到檔案。
-
-`rathena/` 在同一台電腦用 junction 就好（第 1 節的做法）。換電腦要帶這些：
-
-| 路徑 | 內容 |
+| `rathena/` 裡的路徑 | 內容 |
 | --- | --- |
 | `db/`、`conf/`、`npc/` | 遊戲資料、設定、NPC 腳本 |
 | `sql-files/roulette_default_data.sql` | 幸運輪盤的預設獎品 |
-| `src/`（用到 `map/`、`common/`、`config/`、`custom/`） | 伺服器從 rAthena 的原始碼讀指令名稱和常數，不是拿來編譯 |
+| `src/`（`map/`、`common/`、`config/`、`custom/` 的原始碼） | 伺服器從 rAthena 的原始碼讀指令名稱和常數，不是拿來編譯 |
 
-```powershell
-$to = 'dist/ro_server_deploy'
-New-Item -ItemType Directory -Force "$to/protocol", "$to/ro_server/data", "$to/ro_server/rathena" | Out-Null
-Copy-Item protocol/packet_lengths_20260219.txt "$to/protocol/"
-Copy-Item ro_server/RoServer.slnx "$to/ro_server/"
-Copy-Item -Recurse ro_server/conf "$to/ro_server/"
-Copy-Item -Recurse ro_server/data/import "$to/ro_server/data/"
-foreach ($d in 'db', 'conf', 'npc', 'sql-files', 'src') {
-    Copy-Item -Recurse "upstream/rathena/$d" "$to/ro_server/rathena/$d"
-}
-```
-
-rAthena 的檔案有自己的授權，要給別人之前先看 [THIRD_PARTY_NOTICES.md](../../THIRD_PARTY_NOTICES.md)。
+rAthena 是 GPL-3.0，授權檔會一起放進去。要給別人之前先看 [THIRD_PARTY_NOTICES.md](../../THIRD_PARTY_NOTICES.md)。
 
 ### 11.3 資料庫
 
-目標電腦也要有 PostgreSQL 17。用 Docker 的話，把 `ro_server/docker/compose.yml` 一起帶過去，照第 3 節啟動。用自己裝的，就改 `conf/ro_server.json` 的 `Database`。資料表由伺服器啟動時自己建，資料庫不存在也會先建立，帳號要有建資料庫的權限。
+目標電腦也要有 PostgreSQL 17。用 Docker 的話，`dist/start_ro_server.bat` 會先啟動資料庫再開伺服器。用自己裝的，就改 `conf/ro_server.json` 的 `Database`。資料表由伺服器啟動時自己建，資料庫不存在也會先建立，帳號要有建資料庫的權限。
 
 資料庫第一次啟動要建立檔案，大約 20 秒後才接受連線，太早執行會看到 `NpgsqlException`。先用 `docker compose ps` 確認狀態是 healthy，再照這個順序檢查：
 
 ```powershell
-cd dist/ro_server_deploy/ro_server
-./bin/ro_server.exe --script-check      # 不用資料庫，確認 rathena 和 data 都讀得到
-./bin/ro_server.exe --migrate           # 確認連得到資料庫
-./bin/ro_server.exe
+cd dist/server
+./program/ro_server.exe --script-check      # 不用資料庫，確認 rathena 和 data 都讀得到
+./program/ro_server.exe --migrate           # 確認連得到資料庫
+./program/ro_server.exe
 ```
 
 [回使用說明](README.md)
+
+## 12. 四轉轉職官
+
+普隆德拉南門內的 `prontera` 160,38 有一位「四轉轉職官」，跟他說一次話就能轉成四轉，不用解任務，也不收錢。這是 ro_server 自己加的，twRO 和 rAthena 都沒有。
+
+| 你現在是 | 可以轉成 | 等級 |
+| --- | --- | --- |
+| 轉生過的三轉 | 各自的四轉 | Base 200、Job 70 |
+| 拳皇、獵靈士、日影忍者、月影忍者、叛亂者、擴充型超級初學者 | 各自的四轉 | Base 200、Job 70 |
+| 召喚師 | 魂靈師 | Base 200、Job 60 |
+| 拳聖、悟靈士 | 拳皇、獵靈士（三轉） | Base 99、Job 50 |
+
+去之前先做好這幾件事，缺哪一項他會告訴你：
+
+- 技能點用完。
+- 下坐騎。手推車、獵鷹和狼可以留著。
+- 背包空一格，轉四轉會拿到沙漏項鍊。
+
+轉職之後 Job 從 1 開始，學過的技能都在，並多出 7 點特性素質點，在能力值視窗分配。沒轉生過的三轉不能四轉，ro_server 目前也沒有官方那種補轉生的服務。官方規則和出處見 [536](../5-research/53-server/536-fourth-job-change.md)。

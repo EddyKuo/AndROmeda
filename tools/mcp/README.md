@@ -4,7 +4,7 @@
 
 ## 內容
 
-- `ro_client_mcp.py`：MCP stdio 轉接程式。`ro_client` 用 `--control FILE` 啟動時，會把連接埠和這次執行專用的權杖寫進檔案；這支腳本讀檔、連上 client，提供 `state`、`input`、`wait_event`、`screenshot` 四個工具。參數在送進遊戲前逐欄檢查。`--mode observe` 不提供 `input`。client 重開後會自動重新連線。
+- `ro_client_mcp.py`：MCP stdio 轉接程式。`ro_client` 用 `--control FILE` 啟動時，會把連接埠和這次執行專用的權杖寫進檔案；這支腳本讀檔、連上 client，提供 `state`、`input`、`wait_event`、`camera`、`screenshot` 五個工具。參數在送進遊戲前逐欄檢查。`--mode observe` 不提供 `input`，`camera` 只能用 `get`。client 重開後會自動重新連線。
 - `scenarios/`：啟動真的 client、送操作、截圖並檢查結果的腳本，見 [scenarios/README.md](scenarios/README.md)。它們也用這支腳本裡的 `ControlClient`。
 
 ## 從哪裡開始看

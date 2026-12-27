@@ -1,5 +1,6 @@
 #pragma once
 
+#include "world/scene_clock.hpp"
 #include "effects/body_effects.hpp"
 #include "effects/level99_bubble.hpp"
 #include "render/map_renderer.hpp"
@@ -103,6 +104,7 @@ public:
     [[nodiscard]] std::optional<std::array<float, 4>> body_color(std::uint32_t unit, double now_ms, bool casting = false);
     // The rest of what effects do to a unit's body (body_effects.hpp).
     [[nodiscard]] BodyEffects& body() { return body_; }
+    void clear() { bodies_.clear(), quakes_.clear(), body_.clear(); } // everything at once
     // Camera.js processQuake: how far to move the camera's target sideways
     // this frame (world units along the screen's right on the ground).
     [[nodiscard]] float quake_side(double now_ms);
@@ -145,7 +147,7 @@ private:
     };
     std::vector<Quake> quakes_;
     std::uint32_t counter_ = 0;
-    std::mt19937 random_{std::random_device{}()};
+    std::mt19937 random_{client::scene_clock::seed()};
 
     GLuint program_ = 0, vao_ = 0, vbo_ = 0;
     GLint u_projection_ = -1, u_view_ = -1, u_uv_ = -1, u_bias_ = -1, u_color_ = -1, u_mode_ = -1,

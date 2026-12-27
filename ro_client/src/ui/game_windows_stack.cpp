@@ -31,10 +31,27 @@ bool GameWindows::layer_contains(std::string_view key, float x, float y) const {
     if (key == "shop_enchant") return shop_enchant.contains(x, y);
     // gps: the same for the GPS / 取消 / 指令 buttons (world_info draw_under).
     if (key == "world_info") return world_info.windows_contain(x, y);
+    if (key == "plugins") return plugin_ui.windows_contain(x, y); // the same for its button
     for (const auto* module : client::module_order().draw) {
         if (module->name() == key) return module->contains(*this, x, y);
     }
     return false;
+}
+
+std::optional<item_tooltip::Source> GameWindows::item_at(std::string_view key, float x, float y) const {
+    if (key == "game_windows") {
+        for (auto it = order_.rbegin(); it != order_.rend(); ++it) {
+            const auto& p = const_cast<GameWindows*>(this)->panel(*it);
+            if (p.contains(x, y)) return p.item_at(x, y);
+        }
+        return std::nullopt;
+    }
+    if (key == "shops_inv") return shops_inv.item_at(x, y);
+    if (key == "shop_enchant") return shop_enchant.item_at(x, y);
+    if (key == "mail_refine") return mail_refine.item_at(x, y);
+    if (key == "equip_misc") return equip_misc.item_at(x, y);
+    if (key == "partials") return partials.item_at(x, y);
+    return std::nullopt;
 }
 
 std::vector<std::string> GameWindows::layers_top_first() const {

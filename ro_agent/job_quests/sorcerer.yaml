@@ -1,0 +1,186 @@
+# 賢者、智者三轉妖術師。step 由上往下比對，先符合的先做。
+# 探測柱：放 3 個屬性礦石，9/70 得到第一種試劑、6/70 得到第二種（身上已有就算失敗），1/70 變成大塊礦石，其餘都碎掉。
+#   gon_dun02 用 992：紅 6277、黑 6278；ice_dun01 用 991：黑 6278、透明 6276；
+#   thor_v01 用 990：透明 6276、黑 6278；mjo_dun03 用 993：紅 6277、透明 6276。
+# 紅色試劑只有 gon_dun02 和 mjo_dun03 有。993 沒有好打的怪（最高 0.6%），992 有巨大大嘴鳥（5%，yuno_fild08 一百多隻）；
+# 991 有黑蘑菇（8%，lou_dun01 五秒重生）。所以先在 gon_dun02 拿到紅色（有 993 就在 mjo_dun03），再到 ice_dun01 拿剩下的。
+# 期望值（自算）：紅色約 8 次＝23 個 992，另外兩種約 15 次＝44 個 991。iRO Wiki 建議準備 100 個以上：
+# https://www.irowiki.org/wiki/Sorcerer_Job_Change_Guide （2026-12-26 讀）
+job: Sorcerer
+name: 妖術師
+from: [Professor, Sage]
+also: [Sorcerer_T]
+quest_ids: [12096, 12097, 12098]
+ready: true
+script: npc/re/jobs/3-2/sorcerer.txt
+pre:
+  skill_points: 0        # 每次說話都查
+  sex: any
+  other: []
+  bring: []
+  empty_handed: false    # 只要負重留 100
+  zeny: 0
+  base_level: 99
+  job_level: 50
+steps:
+# 交完試劑後任務從視窗消失，和還沒開始看起來一樣；記得就直接去找卡拉卡斯，不記得就先問梅利托。
+- when: {no_quest: true, order: 1}
+  do: talk
+  npc: {name: 卡拉卡斯, map: gef_tower, x: 113, y: 161, touch: false}
+  nearest_town: geffen
+  answers: []
+  needs_room: {slots: 2, weight: 110}
+  gives: [{item: 5756, count: 1}, {item: 2795, count: 1}]
+  next: {job: Sorcerer}
+  source: sorcerer.txt:325-366
+- when: {no_quest: true}
+  unseen: 第一次說話只登記名字，任務視窗沒有變化，再說一次才拿到 12096。
+  do: talk
+  npc: {name: 梅利托, map: gef_tower, x: 102, y: 34, touch: false}
+  nearest_town: geffen
+  needs_room: {slots: 2, weight: 110}
+  answers:
+  - {zh: 你知道妖術師嗎？, en: "Do you know about Sorcerers?"}
+  - {zh: 火之精靈引領我來到這裡。, en: "The spirit of fire led me here."}
+  - {zh: 寫下名字。, en: "Write name."}
+  - {zh: 好，沒問題。, en: "Yes, I can."}
+  - {zh: 他們能和精靈打交道。, en: "They can deal with the spirits."}
+  - {zh: 我要參加考試。, en: "I will take the test."}
+  told:
+  - {zh: 考試進行得如何？嗯，卡拉卡斯有點懶散, en: "How about your test? Well, Karacas is a little lazy", order: 1}
+  next: {quest: 12096}
+  source: sorcerer.txt:18-141
+
+- when: {quest: 12096}
+  do: talk
+  npc: {name: 卡拉卡斯, map: gef_tower, x: 113, y: 161, touch: false}
+  nearest_town: geffen
+  answers:
+  - {zh: 啊……不好意思～, en: "Ah... excuse me~"}
+  - {zh: 嗯哼！！！～, en: "Hm hm!!!~"}
+  - {zh: 梅利托叫我來找你。, en: "Merito told me to visit you."}
+  - {zh: 是的，我準備好了。, en: "Yes, I am."}
+  - {zh: 啊……先生，這真的辦得到嗎？, en: "Ahh... sir. Is that really possible?"}
+  - {zh: 所以和精靈交流就是……, en: "So communicating with spirits..."}
+  next: {quest: 12097}
+  source: sorcerer.txt:164-245
+
+- when: {quest: 12097, has: {990: 3, 991: 3, 992: 3, 993: 3}}
+  do: talk
+  takes: false           # 只看有沒有，不收
+  npc: {name: 卡拉卡斯, map: gef_tower, x: 113, y: 161, touch: false}
+  nearest_town: geffen
+  answers:
+  - {zh: 接下來該做什麼？, en: "What should I do next?"}
+  - {zh: 所以我需要屬性礦石……, en: "So I need the property stones..."}
+  - {zh: 礦石用完了怎麼辦？, en: "What if I run out of stones?"}
+  - {zh: 那試劑是……？, en: "So the reagent is...?"}
+  - {zh: 不是。, en: "No."}
+  next: {quest: 12098}
+  source: sorcerer.txt:246-337
+- when: {quest: 12097}
+  do: gather
+  items:
+  - {item: 992, count: 3, from: [{monster: 1369, map: yuno_fild08}, {monster: 1369, map: yuno_fild09}], shop: ~}
+  - {item: 991, count: 3, from: [{monster: 1084, map: lou_dun01, few: true}, {monster: 1084, map: iz_dun02}], shop: ~}
+  - {item: 990, count: 3, from: [{monster: 1085, map: ein_fild08}, {monster: 1085, map: ein_fild09}, {monster: 1085, map: moc_fild13}], shop: ~}
+  - {item: 993, count: 3, from: [{monster: 1020, map: gef_fild04}, {monster: 1128, map: pay_fild09}, {monster: 1127, map: moc_fild17}], shop: ~}
+  source: db/re/mob_db.yml
+
+- when: {quest: 12098, has: {6276: 1, 6277: 1, 6278: 1}}
+  do: talk
+  npc: {name: 卡拉卡斯, map: gef_tower, x: 113, y: 161, touch: false}
+  nearest_town: geffen
+  answers:
+  - {zh: 這樣就可以了嗎？, en: "Is this all I need to do?"}
+  next: {no_quest: true, order: 1}   # 試劑交出去，任務消失，再說一次才轉職
+  source: sorcerer.txt:297-311
+
+# 每一種礦石存到一批才出發；人已經在那張地圖，就用到剩不到 3 個為止。
+# 身上夠 30 個 993 就走 mjo_dun03（怪的等級 30～50）。gon_dun02 一落地就有三、四隻會遠距離打人的怪，法術一直被打斷，
+# 99/70 的智者實測 4 次全倒在離探測杖 31 格的地方。993 自己打很慢，所以不排成預設要收集的東西。
+- when: {quest: 12098, lacks: {6277: 1}, map: mjo_dun03, has: {993: 3}}
+  do: talk
+  retry: 100
+  fight_back: true
+  well_pct: 70
+  npc: {name: 精靈探測杖, map: mjo_dun03, x: 200, y: 141, touch: false}
+  nearest_town: mjo_dun03
+  answers: []
+  gives: [{item: 6277, count: 1}]
+  needs_room: {slots: 1, weight: 0}
+  next: {has: {6277: 1}}
+  source: sorcerer.txt:376-427
+- when: {quest: 12098, lacks: {6277: 1}, has: {993: 30}}
+  do: talk
+  retry: 100
+  fight_back: true
+  well_pct: 70
+  npc: {name: 精靈探測杖, map: mjo_dun03, x: 200, y: 141, touch: false}
+  nearest_town: mjo_dun03
+  answers: []
+  gives: [{item: 6277, count: 1}]
+  needs_room: {slots: 1, weight: 0}
+  next: {has: {6277: 1}}
+  source: sorcerer.txt:376-427
+- when: {quest: 12098, lacks: {6277: 1}, map: gon_dun02, has: {992: 3}}
+  do: talk
+  retry: 100
+  fight_back: true       # 旁邊有會主動打人的怪
+  well_pct: 70
+  npc: {name: 精靈探測杖, map: gon_dun02, x: 195, y: 190, touch: false}
+  nearest_town: gon_dun02
+  answers: []
+  gives: [{item: 6277, count: 1}]
+  needs_room: {slots: 1, weight: 0}
+  next: {has: {6277: 1}}
+  source: sorcerer.txt:376-427
+- when: {quest: 12098, lacks: {6277: 1}, has: {992: 30}}
+  do: talk
+  retry: 100
+  fight_back: true       # 旁邊有會主動打人的怪
+  well_pct: 70
+  npc: {name: 精靈探測杖, map: gon_dun02, x: 195, y: 190, touch: false}
+  nearest_town: gon_dun02
+  answers: []
+  gives: [{item: 6277, count: 1}]
+  needs_room: {slots: 1, weight: 0}
+  next: {has: {6277: 1}}
+  source: sorcerer.txt:376-427
+- when: {quest: 12098, lacks: {6277: 1}}
+  do: gather
+  items:
+  - {item: 992, count: 30, from: [{monster: 1369, map: yuno_fild08}, {monster: 1369, map: yuno_fild09}], shop: ~}
+  source: db/re/mob_db.yml
+- when: {quest: 12098, map: ice_dun01, has: {991: 3}}
+  do: talk
+  retry: 100
+  fight_back: true       # 旁邊有會主動打人的怪
+  well_pct: 70
+  npc: {name: 精靈探測杖, map: ice_dun01, x: 274, y: 274, touch: false}
+  nearest_town: ice_dun01
+  answers: []
+  gives: [{item: 6276, count: 1}, {item: 6278, count: 1}]
+  needs_room: {slots: 1, weight: 0}
+  next: {has: {6276: 1, 6278: 1}}
+  source: sorcerer.txt:376-427
+- when: {quest: 12098, has: {991: 30}}
+  do: talk
+  retry: 100
+  fight_back: true       # 旁邊有會主動打人的怪
+  well_pct: 70
+  npc: {name: 精靈探測杖, map: ice_dun01, x: 274, y: 274, touch: false}
+  nearest_town: ice_dun01
+  answers: []
+  gives: [{item: 6276, count: 1}, {item: 6278, count: 1}]
+  needs_room: {slots: 1, weight: 0}
+  next: {has: {6276: 1, 6278: 1}}
+  source: sorcerer.txt:376-427
+- when: {quest: 12098}
+  do: gather
+  items:
+  - {item: 991, count: 30, from: [{monster: 1084, map: lou_dun01, few: true}, {monster: 1084, map: iz_dun02}], shop: ~}
+  source: db/re/mob_db.yml
+never_sell: [6276, 6277, 6278]
+reward: [{item: 5756, count: 1}, {item: 2795, count: 1}]
+hard: 試劑看運氣，礦石可能要打好幾批。

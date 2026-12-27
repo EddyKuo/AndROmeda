@@ -138,7 +138,7 @@ flowchart LR
 | CMake 選項 | `RO_BUILD_STUDIO`，預設 `OFF` |
 | 相依 | Qt 6.5 以上的 Widgets、`ro_core` 及它的 zlib 等相依 |
 | 目標 | `ro_studio_logic`（靜態函式庫）、`ro_studio`、`ro_studio_logic_test` |
-| 產物 | `build/ro_studio/Release/ro_studio.exe`，安裝後在 `dist/ro_studio.exe` |
+| 產物 | `build/ro_studio/Release/ro_studio.exe`，安裝後在 `dist/studio/ro_studio.exe` |
 
 ```powershell
 cmake -S . -B build -DRO_BUILD_STUDIO=ON -DCMAKE_PREFIX_PATH=<Qt 的安裝路徑>
@@ -150,7 +150,7 @@ cmake --install build --config Release --prefix dist
 
 幾個容易卡住的地方：
 
-- Windows 建置後會自動執行 `windeployqt`，把 Qt DLL 和平台外掛放到執行檔旁，安裝時對 `dist/` 再做一次。`windeployqt` 從 `qmake` 的同一個資料夾找，找不到就略過這一步，這時要自己複製 Qt DLL。
+- Windows 建置後會自動執行 `windeployqt`，把 Qt DLL 和平台外掛放到執行檔旁，安裝時對 `dist/studio/` 再做一次。`windeployqt` 從 `qmake` 的同一個資料夾找，找不到就略過這一步，這時要自己複製 Qt DLL。
 - 原始碼有繁體中文字串，MSVC 要加 `/utf-8`，CMake 已經設好。
 - 執行檔是視窗程式（`WIN32_EXECUTABLE`），命令列的錯誤訊息在一般主控台不一定看得到。寫腳本時請檢查回傳值。
 - macOS 上是 app bundle，安裝規則有對應的 `BUNDLE DESTINATION`。
@@ -182,8 +182,8 @@ ctest --test-dir build -C Release -R ro_studio_logic --output-on-failure
 視窗本身沒有自動測試，手動檢查用命令列比較快：
 
 ```powershell
-dist/ro_studio.exe --tab 1 --doll 4008,5,0,0,0,0,0,0,0,0 --equip 2254,1163 --screenshot doll.png
-dist/ro_studio.exe --doll 1,5,0,0,0,0,0,0,2,0 --export-sequence frames
+dist/studio/ro_studio.exe --tab 1 --doll 4008,5,0,0,0,0,0,0,0,0 --equip 2254,1163 --screenshot doll.png
+dist/studio/ro_studio.exe --doll 1,5,0,0,0,0,0,0,2,0 --export-sequence frames
 ```
 
 第一行看身體、頭、頭飾和武器有沒有對齊；第二行檢查輸出的 PNG 是否同尺寸。整份外觀表的檢查交給 `ro_appearance_audit`（[256 §6](256-command-line-tools-design.md#6-ro_appearance_audit外觀稽核)），它會跑過每個職業和每件物品。

@@ -100,6 +100,7 @@ float detail_scale() {
 
 namespace {
 int opacity_percent = default_opacity;
+int solid = 0; // Opaque objects alive
 
 // A window image's fill colour with its alpha times the image's opacity.
 ro::Rgba see_through(const ro::TextureImage& image, ro::Rgba color) {
@@ -115,6 +116,9 @@ void set_window_opacity(int percent) { opacity_percent = std::clamp(percent, 10,
 
 int window_opacity() { return opacity_percent; }
 
+Opaque::Opaque() { ++solid; }
+Opaque::~Opaque() { --solid; }
+
 int next_opacity(int percent) {
     const auto* at = std::find(std::begin(opacity_choices), std::end(opacity_choices), percent);
     if (at == std::end(opacity_choices) || ++at == std::end(opacity_choices)) return opacity_choices[0];
@@ -125,7 +129,7 @@ void canvas(ro::TextureImage& image, int width, int height, ro::Rgba color) {
     image.width = unsigned(std::max(width, 0));
     image.height = unsigned(std::max(height, 0));
     image.detail = {};
-    image.detail.opacity = opacity_percent; // window-alpha
+    image.detail.opacity = solid ? 0 : opacity_percent; // window-alpha; 0: not see-through
     color = see_through(image, color);
     image.pixels.assign(std::size_t(image.width) * image.height, color);
     if (const float s = detail_scale(); s > 0) {

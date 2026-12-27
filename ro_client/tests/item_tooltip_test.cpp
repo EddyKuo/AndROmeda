@@ -108,6 +108,11 @@ int main() {
     const auto potion_row = head_lines(item_of(stack, [](std::uint32_t) { return std::string("紅色藥水"); }));
     require(potion_row.size() == 1 && potion_row[0] == "紅色藥水 x5", "a stack from a shop row: no bag notes");
 
+    // In the storage and the cart a double click takes the item out, whatever it is.
+    potion.stored = true;
+    const auto kept = head_lines(potion);
+    require(kept.size() == 2 && kept[0] == "紅色藥水 x3" && kept[1] == "雙擊取出", "storage potion");
+
     Spots spots;
     require(!spots.at(5, 5), "no spots, nothing");
     spots.add(10, 20, 100, 30, carded);

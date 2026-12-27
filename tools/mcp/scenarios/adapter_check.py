@@ -116,7 +116,7 @@ def main():
         check("initialize", init and init["result"]["serverInfo"]["name"] == "ro-client-control")
         host.send("notifications/initialized", notify=True)
         names = [t["name"] for t in host.request("tools/list")["result"]["tools"]]
-        check("tools/list has 4 tools", names == ["state", "input", "wait_event", "screenshot"], str(names))
+        check("tools/list has 5 tools", names == ["state", "input", "wait_event", "camera", "screenshot"], str(names))
 
         state = structured(host.tool("state", {}))
         canvas = state.get("canvas", {})

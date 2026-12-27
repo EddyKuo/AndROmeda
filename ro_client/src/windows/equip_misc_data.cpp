@@ -284,6 +284,22 @@ void EquipMiscData::full_switch(double now_ms) {
     outbox_.push_back(Out(2, cz_req_fullswitch).b);
 }
 
+const char* make_kind(MakeList::Kind kind) {
+    switch (kind) {
+    case MakeList::Kind::arrow: return "arrow";
+    case MakeList::Kind::produce: return "produce";
+    case MakeList::Kind::cooking: return "cooking";
+    case MakeList::Kind::none: break;
+    }
+    return "";
+}
+
+void EquipMiscData::drop_make() {
+    if (make.kind == MakeList::Kind::none) return;
+    make = {};
+    ++make_version;
+}
+
 void EquipMiscData::answer_make(std::uint32_t item, std::array<std::uint32_t, 3> materials) {
     switch (make.kind) {
     case MakeList::Kind::arrow: outbox_.push_back(Out(6, cz_req_makingarrow).u32(2, item).b); break;

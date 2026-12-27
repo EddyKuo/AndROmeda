@@ -1,0 +1,74 @@
+# yaml-language-server: $schema=../../schemas/job.schema.json
+# ============================================================================
+# 商人 → 鍊金術師 → 創造者 → 基因學者 → 生命締造者：加農砲
+#
+# 二轉以前貼身打，三轉以後用手推車加農砲遠遠地轟。砲彈普隆德拉有賣。
+# 手推車要裝東西才痛，一定要拉著手推車。
+# 還沒學會的技能會自動略過。不想用的招，在那幾行前面加 #。
+# ============================================================================
+
+combat:
+  preferred_distance: 1         # 普攻要貼身，砲在 9 格內就放
+  max_distance: 9
+  kite_when_closer_than: 0
+  auto_ammo:                    # 前面的用完換下一種
+    - 加農砲彈
+    - 鐵加農砲彈
+  ammo_optional: true           # 沒帶砲彈也照打，只有加農砲放不出來
+  basic_attack_fallback: true
+
+buffs:
+  - skill: 大聲吶喊           # 力量上升
+    sp_above: 20%
+    when_status_missing: [大聲吶喊]
+
+  - skill: "手推車加速 #2478" # 基因學者。神工匠有同名的技能，所以寫編號
+    use_learned_max: true
+    sp_above: 30%
+    when_status_missing: ["手推車加速 #461"]
+
+  - skill: 研究報告           # 四轉，要 100 點 AP
+    sp_above: 30%
+    ap_above: 99
+    only_when_safe: true
+    when_status_missing: [研究報告]
+
+attack_skills:
+  # 四轉
+  - skill: 星塵炸裂           # 四轉，先放神秘粉末才放得出來（agent 自己會看）
+    use_learned_max: true
+    sp_above: 20%
+  - skill: 神秘粉末           # 四轉，範圍，放完一分鐘內可以放星塵炸裂
+    use_learned_max: true
+    sp_above: 25%
+  - skill: 混亂的荊棘         # 範圍技，9 格內
+    use_learned_max: true
+    sp_above: 25%
+
+  # 三轉，要有手推車
+  - skill: 爆炸炸藥           # 四轉，以自己為中心的範圍
+    use_learned_max: true
+    sp_above: 35%
+    min_safe_hits: 2
+  - skill: 手推車龍捲風       # 怪走到旁邊了就用這一招，比加農砲快
+    use_learned_max: true
+    sp_above: 20%
+    dist_range: [0, 2]
+
+  - skill: 手推車加農砲       # 會用掉砲彈，唱 3 秒左右，11 格內
+    use_learned_max: true
+    sp_above: 25%
+
+  # 一轉
+  - skill: 手推車攻擊         # 要先解商人的任務才學得到。會把怪推開
+    sp_above: 20%
+    min_safe_hits: 2
+
+  - skill: 手推車攻擊         # 單隻也用，SP 多才放
+    sp_above: 40%
+
+  # 下面的招每次都要花 Zeny，想用再拿掉前面的 #。
+  # 先在 設定.yaml 的 spending 設好花費上限
+  # - skill: 金錢攻擊           # 每次最多花 1000 Zeny
+  #   use_learned_max: true
+  #   sp_above: 25%

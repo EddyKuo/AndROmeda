@@ -51,9 +51,18 @@ public:
     [[nodiscard]] float volume() const { return master_; }
     // Frees streams that have finished. Call once a frame.
     void update();
+    // At a change to another map: sounds not played on this one and the two before it go (world/map_cache.hpp).
+    void next_map();
     [[nodiscard]] bool open() const { return device_ != 0; }
     // The SDL playback device (0 without one); bgm.hpp binds its stream to it.
     [[nodiscard]] std::uint32_t device() const { return device_; }
+    // Decoded sounds kept in memory (--resource-log).
+    [[nodiscard]] std::size_t clip_count() const { return clips_.size(); }
+    [[nodiscard]] std::size_t clip_bytes() const {
+        std::size_t sum = 0;
+        for (const auto& [name, clip] : clips_) sum += clip.pcm.size();
+        return sum;
+    }
 
 private:
     struct Clip {
@@ -62,6 +71,7 @@ private:
         std::vector<std::uint8_t> pcm;
         double last_ms = -1e9;
         int playing = 0;
+        unsigned map = 0; // the last one it was played on
     };
     struct Playing {
         SDL_AudioStream* stream = nullptr;
@@ -70,6 +80,7 @@ private:
     Loader loader_;
     std::uint32_t device_ = 0;
     std::map<std::string, Clip> clips_;
+    unsigned map_ = 0;
     std::vector<Playing> playing_;
     float master_ = 0.5f;
 };

@@ -106,6 +106,22 @@ public sealed class LiveCompare19Tests
         Assert.Equal(0, p.Character.TraitPoint);
     }
 
+    // clif_initialstatus sends SP_UPOW..SP_UCRT too (clif.cpp:4191-4196). Live (2026-12-26): ro_server said 0 at login, so
+    // the client showed no "+" for the traits of a fourth job, and ro-agent never spent a point.
+    [Theory]
+    [InlineData(4261, 0, 1)]
+    [InlineData(4261, 110, 0)] // the maximum
+    [InlineData(4067, 0, 0)] // no trait job
+    public void TheLoginTellsWhatTheNextTraitPointCosts(short job, int pow, int cost)
+    {
+        var env = new SkillEnv();
+        var p = env.AddPlayer(10, 10, out var client, job: job, baseLv: 200);
+        p.Character.Pow = (short)pow;
+        client.Sent.Clear();
+        env.Run(() => EnterSequence.SendStatus(p, p.Status, env.Data));
+        Assert.Contains(client.Sent, x => x is RoServer.Protocol.ZcStatusChange { StatusId: ScriptStats.UPow } s && s.Value == cost);
+    }
+
     // skill.cpp:3067-3080: a Claymore / Blast Mine / Flasher / Freezing Trap hit from the trap is shown from the caster as
     // a splash at the shown level; Land Mine from the trap at level -1. Live (batch 19): rathena's Claymore hit came from
     // the Hunter, ro_server's from the trap; Land Mine showed level -1 against 5.

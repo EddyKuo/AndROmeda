@@ -1,0 +1,127 @@
+# 浪姬舞者（三轉）。格式見 README.md。
+# NPC 變數 job_wan 走到 10，任務編號比它少：沒有任務時分不出 0 和 1（用 order），2218 是 2、3，2219 是 4、5，
+# 2222 是 8、9。除了 2222，同一個人多說一次就會往下走。
+job: Wanderer
+name: 浪姬舞者
+from: [Dancer, Gypsy]
+also: [Wanderer_T]
+quest_ids: [2218, 2219, 2220, 2221, 2222]
+script: npc/re/jobs/3-2/wanderer.txt
+ready: true
+player: 要在 10 分鐘內打倒 50 隻黃諾博斯（84 級），帶回復藥水。
+pre:
+  base_level: 99
+  job_level: 50
+  skill_points: 0      # 最後在薑餅城才查
+  sex: female
+  other: []
+  bring: []
+  empty_handed: false
+  zeny: 0
+steps:
+- name: 薑餅城的舞孃迷
+  when: {no_quest: true, order: 0}
+  do: talk
+  npc: {name: 想當浪跡舞者的 昭伊, map: xmas, x: 162, y: 209, touch: false}
+  nearest_town: xmas
+  answers:
+  - {zh: 金舞孃？, en: "Dancer Kim?"}
+  - {zh: 表演在哪裡？, en: "Where is the performance?"}
+  next: {no_quest: true, order: 1}
+  source: wanderer.txt:21-130
+- name: 表演的管理員
+  when: {no_quest: true, order: 1}
+  do: talk
+  npc: {name: 表演管理員, map: xmas, x: 132, y: 143, touch: false}
+  nearest_town: xmas
+  answers:
+  - {zh: 怎麼了？, en: "What's the matter?"}
+  - {zh: 出了什麼問題嗎？, en: "Is there a problem?"}
+  - {zh: 表演者出了什麼狀況？, en: "The performers caused trouble?"}
+  - {zh: 啊，好的。, en: "Ah, okay."}
+  inputs:
+  - {kind: text, value: 妳好, free: true}
+  next: {quest: 2218}
+  source: wanderer.txt:160-330
+- name: 沒精神的樂師
+  when: {quest: 2218}
+  do: talk
+  npc: &song {name: 沒精神的樂師, map: comodo, x: 140, y: 86, touch: false}
+  nearest_town: comodo
+  retry: 30
+  how: 第二次要用技能叫醒他。女神之吻一次就成功；驚聲尖叫沒有練到 5 級時只有兩成機會，失敗會被送到克魔島海邊
+  answers:
+  - {zh: 這首歌好奇怪。, en: "That's a weird song."}
+  - {zh: 金舞孃在哪裡？, en: "Where is Dancer Kim?"}
+  - {zh: 使用女神之吻, en: Use Lucky Luck, skill: 329}
+  - {zh: 使用驚聲尖叫, en: Use Dazzler}
+  next: {quest: 2219}
+  source: wanderer.txt:340-520
+- name: 發呆的小姐
+  when: {quest: 2219}
+  do: talk
+  npc: {name: 發呆的小姐, map: hu_in01, x: 305, y: 251, touch: false}
+  nearest_town: hugel
+  answers:
+  - {zh: 喂，別放棄啊。, en: "Hey, don't give up."}
+  - {zh: 我們一起努力吧。, en: "Let's work together."}
+  next: {quest: 2220}
+  source: wanderer.txt:530-700
+- name: 開始特訓
+  when: {quest: 2220}
+  do: talk
+  npc: &kim {name: 金舞孃, map: hu_fild05, x: 342, y: 130, touch: false}
+  nearest_town: hu_fild05
+  fight_back: true
+  stock_up: true
+  gear_up: 65000       # 實測：角弓、棉襯衫、958 Zeny 去打，十分鐘裡喝光九十瓶赤色藥水只打了 6 隻就死；一隻要在 12 秒內打倒
+  answers:
+  - {zh: 是。, en: "Yes."}
+  next: {quest: 2221}
+  source: wanderer.txt:710-760
+- name: 十分鐘到了
+  when: {quest: 2221, timer: over}
+  how: 就算已經打完 50 隻，超過時間也要重來
+  do: talk
+  npc: *kim
+  nearest_town: hu_fild05
+  fight_back: true
+  stock_up: true
+  gear_up: 65000
+  answers: []
+  next: {quest: 2220}
+  source: wanderer.txt:826-835
+- name: 特訓結束
+  when: {quest: 2221, hunted: true}
+  do: talk
+  npc: *kim
+  nearest_town: hu_fild05
+  fight_back: true
+  answers:
+  - {zh: 沒問題！, en: "No problem!"}
+  next: {quest: 2222}
+  source: wanderer.txt:760-830
+- name: 黃諾博斯 50 隻
+  when: {quest: 2221}
+  do: gather
+  items:
+  - {kill: 1718, quest: 2221, count: 50, from: [{map: hu_fild05}]}
+  source: quest_db 2221
+- name: 告訴樂師
+  when: {quest: 2222, order: 0}
+  do: talk
+  npc: *song
+  nearest_town: comodo
+  answers: []
+  next: {quest: 2222, order: 1}
+  source: wanderer.txt:500-540
+- name: 薑餅城的表演
+  when: {quest: 2222, order: 1}
+  do: talk
+  unseen: 她平常不在，要踩到 (148,131) 三格內才出現，跳完舞又不見。沒踩到時，旁邊 (146,136) 的小丑會被當成她。
+  npc: {name: 金舞孃, map: xmas, x: 147, y: 135, comes_out: [148, 131], touch: false}
+  nearest_town: xmas
+  answers: []
+  needs_room: {slots: 2, weight: 50}
+  next: {job: Wanderer}
+  source: wanderer.txt:881-1040

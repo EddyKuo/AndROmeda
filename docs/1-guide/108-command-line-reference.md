@@ -36,14 +36,14 @@ $work = "$env:TEMP/ro-work"; New-Item -ItemType Directory -Force $work | Out-Nul
 | 程式 | CMake 選項 | 預設 | 會裝進 `dist/` |
 | --- | --- | --- | --- |
 | `ro_client` | `RO_BUILD_CLIENT` | OFF | 會 |
-| `ro_studio` | `RO_BUILD_STUDIO` | OFF | 會 |
-| `ro_grf_tool` | `RO_BUILD_GRF_TOOL` | ON | 會 |
-| `ro_connect_test` | `RO_BUILD_CONNECT_TEST` | ON | 會 |
-| `ro_lub_dump` | `RO_BUILD_LUB_TOOLS` | OFF | 會 |
-| `ro_appearance_audit` | `RO_BUILD_APPEARANCE_AUDIT` | OFF | 會 |
-| `ro_map_survey` | `RO_BUILD_MAP_SURVEY` | OFF | 會 |
+| `ro_studio` | `RO_BUILD_STUDIO` | OFF | 會，在 `dist/studio/` |
+| `ro_grf_tool` | `RO_BUILD_GRF_TOOL` | ON | 不會，在 `build/tools/Release/` |
+| `ro_connect_test` | `RO_BUILD_CONNECT_TEST` | ON | 不會，在 `build/tools/Release/` |
+| `ro_lub_dump` | `RO_BUILD_LUB_TOOLS` | OFF | 不會，在 `build/tools/Release/` |
+| `ro_appearance_audit` | `RO_BUILD_APPEARANCE_AUDIT` | OFF | 不會，在 `build/tools/Release/` |
+| `ro_map_survey` | `RO_BUILD_MAP_SURVEY` | OFF | 不會，在 `build/ro_core/Release/` |
 | `ro_map_media_scan` | `RO_BUILD_MAP_SURVEY` | OFF | 不會，在 `build/ro_core/Release/` |
-| `ro_city_viewer` | `RO_BUILD_CITY` | OFF | 會 |
+| `ro_city_viewer` | `RO_BUILD_CITY` | OFF | 不會，在 `build/ro_city/Release/` |
 | `ro_city_export` | `RO_BUILD_CITY` | OFF | 不會，在 `build/ro_city/Release/` |
 | `ro_bgm_probe`、`ro_twro_text_replay`、`ro_gps_test` | `RO_BUILD_CLIENT` 加 `BUILD_TESTING` | — | 不會，在 `build/ro_client/Release/` |
 
@@ -51,15 +51,15 @@ $work = "$env:TEMP/ro-work"; New-Item -ItemType Directory -Force $work | Out-Nul
 
 ### 1.3 自動找檔案
 
-`ro_client` 和 `ro_studio` 沒拿到路徑時，會依序看這幾個資料夾：執行檔所在的資料夾、它的上一層、上兩層、上三層，最後是目前的工作目錄。
+`ro_client` 和 `ro_studio` 沒拿到路徑時，會依序看這幾個資料夾：執行檔所在的資料夾、它的上一層、上兩層、上三層，最後是目前的工作目錄。GRF、HD 材質包和 3D 地圖放在別處時，可以寫在 `ro_client.ini`，見 [110 §2](110-dist-layout.md#2-程式怎麼找檔案)。
 
 | 找什麼 | 找的位置 | 規則 |
 | --- | --- | --- |
 | GRF | `assets/twro/*.grf`、`*.gpf` | 用第一個有檔案的資料夾。掛載順序是 `data0.grf`、其他檔案依檔名、`data.grf`，後掛的優先 |
-| 外觀表 | `appearance_db.json`，再來 `build/appearance_db.json` | 用第一個找到的 |
+| 外觀表 | `data/tables/appearance_db.json`，再來 `appearance_db.json`（舊的 `dist/`）、`build/appearance_db.json` | 用第一個找到的 |
 | HD 材質包（只有 `ro_client`） | `assets/hd/*.grf` | 用第一個有檔案的資料夾，依檔名排序，後面的優先。找到了也要另外打開才會用，見 [§2.4](#24-資源與檔案) 的 `--hd-pack` |
 | 3D 重製地圖（只有 `ro_client`） | `assets/city/` | 用第一個存在的資料夾 |
-| 封包長度表（`ro_client --online`、`ro_connect_test`） | `packet_lengths_20260219.txt`，再來 `protocol/packet_lengths_20260219.txt` | 用第一個找到的 |
+| 封包長度表（`ro_client --online`、`ro_connect_test`） | 跟外觀表相同，最後再看 `protocol/packet_lengths_20260219.txt` | 用第一個找到的 |
 
 任務、世界地圖、小地圖 NPC、中文名稱、冷卻時間這些附屬表（`quest_db.tsv`、`world_info.tsv`、`map_npcs.tsv`、`twro_text.tsv`、`item_delay_db.tsv` 等）沒有自己的選項，`ro_client` 從外觀表所在的資料夾讀。用 `--appearance` 換了外觀表，附屬表也要放到同一個資料夾。
 
@@ -175,6 +175,8 @@ dist/ro_client.exe --map prontera --no-prefs --mute --screenshot $work/prontera.
 | `--map-time MS` | 0 | 都可 | 模型動畫和水面從第幾毫秒開始 |
 | `--chrome-time 秒` | 不固定 | 都可 | 把視窗外框的霓虹光停在這個時間點，截圖才能重複 |
 | `--gpu-timing` | 關 | 都可 | 在 stderr 印出 GPU 時間 |
+| `--frame-log 檔案` | 關 | 都可 | 每格寫一列 CSV：影格時間、外掛宿主的時間、快照次數與位元組。整理成百分位數用 `ro_agent/tests/manual/measure.py` |
+| `--resource-log 檔案` | 關 | 都可 | 每 10 秒寫一行 JSON：記憶體、GPU 記憶體、handle、OpenGL 物件和快取的數量，用來查洩漏。欄位見 [214 §3.3](../2-dev/21-client/214-mcp-control.md) |
 | `--post-bench N` | 關 | 都可 | 第一張地圖載完 5 秒後，把後處理連跑 N 次，印出每次的 GPU 毫秒數 |
 
 `--graphics` 每一項寫成「鍵 值」。開關的值是 `on` 或 `off`（`1`、`true` 也算開，其他都算關）：
@@ -183,9 +185,9 @@ dist/ro_client.exe --map prontera --no-prefs --mute --screenshot $work/prontera.
 | --- | --- |
 | 開關 | `hd2d`（一次開關整組）、`cursor`、`fps`、`pixelPerfectSprites`、`bloom`、`blur`、`casEnabled`、`fxaaEnabled`、`cartoonEnabled`、`vibranceEnabled`、`performanceMode`、`vignette`、`colorGrading`、`toneMapping`、`bloomMips`、`smoothCamera`、`dialogCamera`、`cameraShake`、`dof`、`ambientDust`、`ambientSunbeams`、`ambientByMap`、`monsterElements`、`remadeCity`、`citySky`、`citySmooth` |
 | 數值，括號內是範圍 | `bloomIntensity`（0.1～3）、`blurIntensity`（2～10）、`blurArea`（3～20）、`casContrast`、`casSharpening`、`fxaaSubpix`（都是 0～1）、`fxaaEdgeThreshold`（0.063～0.333）、`cartoonPower`（0.1～9.9）、`cartoonEdgeSlope`（1.5～5.9）、`vibrance`（-0.9～0.9）、`occluderFadeOpacity`（0～0.8）、`occluderFadeRadius`（1.5～12.5）、`vignetteStrength`、`warmCool`（都是 0～1）、`fov`（15～30）、`dofStrength`、`dofAperture`、`dofTilt`（都是 0～1） |
-| 其他 | `quality`（25～100，5 一格）、`viewArea`（4～20）、`fpslimit`（`-1` 跟螢幕同步、`30`、`60`、`90`、`120`）、`screensize`（0～7：不變、640×480、800×600、1024×768、1280×800、1400×900、1680×1050、全螢幕）、`occluderFade`（`off`、`dither`、`alpha`） |
+| 其他 | `quality`（25～100，5 一格）、`viewArea`（4～20）、`fpslimit`（`-1` 跟螢幕同步、`30`、`60`、`90`、`120`）、`backgroundfps`（視窗沒有鍵盤焦點時每秒最多畫幾張：`0` 不限、`20`、`30`、`60`，預設 `60`；完全看不到的視窗最多 20 張）、`screensize`（0～7：不變、640×480、800×600、1024×768、1280×800、1400×900、1680×1050、全螢幕）、`occluderFade`（`off`、`dither`、`alpha`） |
 
-數值超出範圍時會拉回範圍內，只有 `fpslimit` 會拒絕清單以外的值。各項的效果見 [311](../3-features/31-render/311-hd2d.md)。
+數值超出範圍時會拉回範圍內，`fpslimit` 和 `backgroundfps` 會拒絕清單以外的值。各項的效果見 [311](../3-features/31-render/311-hd2d.md)。
 
 ### 2.8 介面與視窗
 
@@ -230,6 +232,42 @@ dist/ro_client.exe --map prontera --no-prefs --mute --screenshot $work/prontera.
 
 自動重連依序等 3、6、12、24、30、30 秒，最多 6 次。按 F12 立刻再試。
 
+### 2.10.1 外掛
+
+外掛是另外執行的程式，例如自動遊玩的 [ro-agent](../../ro_agent/README.md)。設計見 [262](../2-dev/26-agent/262-client-plugin-platform.md)。
+
+| 寫法 | 預設 | 模式 | 作用 |
+| --- | --- | --- | --- |
+| `--no-plugins` | 關 | 都可 | 完全不用外掛：不讀外掛資料夾、不開連線、不啟動任何程式 |
+| `--plugin-dir DIR` | 程式旁的 `plugins/` | 線上 | 外掛資料夾，每個外掛一個子資料夾 |
+| `--plugin ID` | 不啟動 | 線上 | 一開始就啟動這個外掛，可以重複。還缺必要權限時，登入畫面會先問你 |
+| `--plugin-attach FILE`、`--plugin-ipc-file FILE` | 關 | 線上 | 兩個寫法作用相同：不自己啟動外掛，等你另外開的程式連進來，連線資訊寫在 `FILE`。對象是第一個 `--plugin`；沒寫時，要剛好只裝了一個外掛 |
+| `--plugin-allow-active ID` | 每次都問 | 線上 | 這次執行不再詢問這個外掛能不能自動操作，可以重複。按過緊急停止就失效 |
+| `--plugin-policy FILE` | 關 | 線上 | 外掛的權限、花費上限和要不要先問都從 `FILE`（JSON）讀，遊戲裡只剩外掛自己的面板。檔案有錯時不採用，照沒有這個參數的方式執行。`開始.cmd` 會自動帶，格式見 [262 §3.1](../2-dev/26-agent/262-client-plugin-platform.md) |
+| `--instance NAME` | 空的 | 線上 | 視窗名稱，讓外面的程式分辨是哪一個遊戲。最長 64 位元組 |
+
+離線看地圖，或帶了自動測試的參數（§2.12～§2.16 大部分的測試，加上 `--screenshot`）時，外掛一律不啟動。
+
+**不想記參數的話**，用 ro-agent 資料夾裡的 `start-agent.cmd`（在 `ro_agent.exe` 旁邊，原始檔是 `ro_agent/packaging/start-agent.cmd`）。直接點兩下會出現選單，它會幫你開遊戲並帶好上面的參數。也可以指定方案直接開始：
+
+```bat
+start-agent.cmd "新手練功"
+start-agent.cmd "遠程獵人" --character 角色名稱 --observe
+```
+
+| 參數 | 說明 |
+| --- | --- |
+| 方案名稱 | 現成的有新手練功、遠程獵人、瞬移找怪、坦克帶隊、組隊輸出、組隊補師、組隊補助，也可以是自己建立的 |
+| `--character NAME` | 指定角色 |
+| `--observe` | 只看建議，不登入也不操作 |
+| `--allow-active` | 進地圖後不再問能不能自動操作，只對這一次有效。平常問不問由 `設定.yaml` 的 `ask_in_game` 決定，預設不問 |
+
+從選單建立「新手練功」時，會問 Job 10 之後要不要自動轉職。直接按 Enter 就是不轉。轉職不能復原，設定方式見 [265 §5.8](../2-dev/26-agent/265-agent-control-files.md)。
+
+找不到 `ro_agent.exe` 時會說明原因並以代碼 3 結束。各方案適合誰、開始前要準備什麼，見 [ro_agent 的說明](../../ro_agent/README.md#現成的方案)。
+
+環境變數 `RO_CLIENT_DATA_DIR` 可以把偏好設定、外掛的設定、紀錄和連線檔全部換到另一個資料夾，`ro_client` 和 ro-agent 都會看它。測試時一定要設，才不會改到自己平常的設定。只改 `APPDATA` 沒有用，`ro_client` 不看它。
+
 ### 2.11 紀錄、控制介面與截圖
 
 | 寫法 | 預設 | 模式 | 作用 |
@@ -237,6 +275,7 @@ dist/ro_client.exe --map prontera --no-prefs --mute --screenshot $work/prontera.
 | `--trace` | 關 | 都可 | 在 stderr 印出收送的封包、移動、效果、音效、點到哪個視窗等紀錄。離線時沒有封包，只有效果、音效這類本機的部分 |
 | `--control FILE` | 關 | 都可 | 在 `127.0.0.1` 開一個隨機 port 的控制介面，把 port 和 token 寫進 `FILE`。登入畫面也能用。詳見 [107](107-mcp.md)、[214](../2-dev/21-client/214-mcp-control.md) |
 | `--control-mode observe\|input` | `input` | 都可 | `observe` 只能看，不能送輸入。要配 `--control` |
+| `--control-may-grant` | 關 | 線上 | 只給測試用。沒加的話，`--control` 送的點擊和按鍵不能在 `/plugin` 視窗按「允許」、開權限或改花費上限，只能拒絕、收回和停止。登入畫面的同意框加了也一樣點不到。用 `--plugin-policy` 時沒有 `/plugin` 視窗，沒加的話改成不能解除遊戲對外掛的暫停 |
 | `--event-log FILE` | 關 | 都可 | 把事件一行一筆 JSON 附加到 `FILE`。不用 `--control` 也可以單獨用 |
 | `--walk-trace FILE` | 關 | 都可 | 每一格記錄角色和鏡頭的位置（TSV），檔案會先清空 |
 | `--screenshot FILE.bmp` | 關 | 都可 | 畫到指定的格數後存 BMP，然後結束 |
@@ -443,19 +482,20 @@ dist/ro_client.exe --online --user tester2 --password tester --no-prefs --sweep-
 dist/ro_client.exe --online --user tester --password tester --no-prefs --skill-sweep $work/plan.tsv --sweep-out $work/sweep --sweep-ally Tester2 --sweep-skills 28,34
 ```
 
+
 ## 3. `ro_studio`
 
 原始碼：`ro_studio/src/main.cpp`。介面操作見 [103 §3](103-tools-usage.md#3-ro_studio資源瀏覽紙娃娃物品列表)。
 
 ```powershell
 # 直接打開，載入上次的資源
-dist/ro_studio.exe
+dist/studio/ro_studio.exe
 # 用物品 ID 穿裝備
-dist/ro_studio.exe --doll 4008,5,0,0,0,0,0,0,0,0 --equip 2254,1163
+dist/studio/ro_studio.exe --doll 4008,5,0,0,0,0,0,0,0,0 --equip 2254,1163
 # 匯出 8 個方向的動作
-dist/ro_studio.exe --doll 1,5,0,0,0,0,0,0,2,0 --head-direction 1 --export-sequence $work/swordman_sit
+dist/studio/ro_studio.exe --doll 1,5,0,0,0,0,0,0,2,0 --head-direction 1 --export-sequence $work/swordman_sit
 # 打開物品列表並過濾
-dist/ro_studio.exe --tab 2 --item-filter 天使
+dist/studio/ro_studio.exe --tab 2 --item-filter 天使
 ```
 
 | 寫法 | 預設 | 作用 |
@@ -484,10 +524,10 @@ dist/ro_studio.exe --tab 2 --item-filter 天使
 原始碼：`tools/src/grf_tool.cpp`。
 
 ```powershell
-dist/ro_grf_tool.exe info assets/twro/data.grf
-dist/ro_grf_tool.exe extract assets/twro/data.grf data/prontera.rsw $work/prontera.rsw
-dist/ro_grf_tool.exe pack $work/my.grf $work/texture_only --prefix data/ --level 0
-dist/ro_grf_tool.exe map-textures --grf assets/twro/data0.grf --grf assets/twro/data.grf --map prontera
+build/tools/Release/ro_grf_tool.exe info assets/twro/data.grf
+build/tools/Release/ro_grf_tool.exe extract assets/twro/data.grf data/prontera.rsw $work/prontera.rsw
+build/tools/Release/ro_grf_tool.exe pack $work/my.grf $work/texture_only --prefix data/ --level 0
+build/tools/Release/ro_grf_tool.exe map-textures --grf assets/twro/data0.grf --grf assets/twro/data.grf --map prontera
 ```
 
 | 子命令 | 作用 |
@@ -526,9 +566,9 @@ dist/ro_grf_tool.exe map-textures --grf assets/twro/data0.grf --grf assets/twro/
 原始碼：`tools/src/lub_dump.cpp`。把編譯過的 Lua 5.1 資料表跑一次，結果印成 JSON。
 
 ```powershell
-dist/ro_lub_dump.exe assets/twro/System/iteminfo_new.lub > $work/iteminfo.json
-dist/ro_lub_dump.exe --grf assets/twro/data.grf "data/luafiles514/lua files/datainfo/accessoryid.lub" "data/luafiles514/lua files/datainfo/accname.lub"
-dist/ro_lub_dump.exe --record InsertEvolutionRecipeLGU --record InsertPetAutoFeeding assets/twro/System/PetEvolutionCln.lub
+build/tools/Release/ro_lub_dump.exe assets/twro/System/iteminfo_new.lub > $work/iteminfo.json
+build/tools/Release/ro_lub_dump.exe --grf assets/twro/data.grf "data/luafiles514/lua files/datainfo/accessoryid.lub" "data/luafiles514/lua files/datainfo/accname.lub"
+build/tools/Release/ro_lub_dump.exe --record InsertEvolutionRecipeLGU --record InsertPetAutoFeeding assets/twro/System/PetEvolutionCln.lub
 ```
 
 Windows 內建的 PowerShell 5.1 用 `>` 存檔會變成 UTF-16，後面的程式可能讀不懂。要存檔請用 PowerShell 7，或在 cmd 裡執行。
@@ -552,9 +592,9 @@ Windows 內建的 PowerShell 5.1 用 `>` 存檔會變成 UTF-16，後面的程�
 原始碼：`tools/src/connect_test.cpp`。登入、選角、進地圖、停留，然後統計收到的封包。
 
 ```powershell
-dist/ro_connect_test.exe
-dist/ro_connect_test.exe --port 7900 --stay 5 --verbose
-dist/ro_connect_test.exe --char Tester --stay 30 --reconnect 2
+build/tools/Release/ro_connect_test.exe
+build/tools/Release/ro_connect_test.exe --port 7900 --stay 5 --verbose
+build/tools/Release/ro_connect_test.exe --char Tester --stay 30 --reconnect 2
 ```
 
 | 寫法 | 預設 | 範圍 | 作用 |
@@ -582,9 +622,9 @@ ro_appearance_audit APPEARANCE.json REPORT.tsv ARCHIVE_OR_DIRECTORY...
 
 ```powershell
 # 用全部的 GRF
-dist/ro_appearance_audit.exe build/appearance_db.json $work/audit.tsv assets/twro/data0.grf assets/twro/data.grf
+build/tools/Release/ro_appearance_audit.exe build/appearance_db.json $work/audit.tsv assets/twro/data0.grf assets/twro/data.grf
 # 多疊一個自己的資料夾
-dist/ro_appearance_audit.exe build/appearance_db.json $work/audit.tsv assets/twro/data0.grf assets/twro/data.grf $work/my_sprites
+build/tools/Release/ro_appearance_audit.exe build/appearance_db.json $work/audit.tsv assets/twro/data0.grf assets/twro/data.grf $work/my_sprites
 ```
 
 | 參數 | 作用 |
@@ -600,7 +640,7 @@ dist/ro_appearance_audit.exe build/appearance_db.json $work/audit.tsv assets/twr
 原始碼：`ro_core/tests/manual_map_survey.cpp`、`ro_core/tests/manual_map_media_scan.cpp`。兩支都沒有 `--` 選項。
 
 ```powershell
-dist/ro_map_survey.exe
+build/ro_core/Release/ro_map_survey.exe
 build/ro_core/Release/ro_map_media_scan.exe
 build/ro_core/Release/ro_map_media_scan.exe assets/twro prontera
 ```
@@ -620,11 +660,11 @@ build/ro_core/Release/ro_map_media_scan.exe assets/twro prontera
 # 從 GRF 匯出原版地圖和可走格
 build/ro_city/Release/ro_city_export.exe assets/twro payon $work/payon
 # 開視窗看匯出的原版地圖，畫出可走格
-dist/ro_city_viewer.exe $work/payon/payon_original.glb --walk $work/payon/payon.walk --grid
+build/ro_city/Release/ro_city_viewer.exe $work/payon/payon_original.glb --walk $work/payon/payon.walk --grid
 # 重製版和原版對照，按 Tab 切換
-dist/ro_city_viewer.exe assets/city/payon.glb --original $work/payon/payon_original.glb --walk $work/payon/payon.walk
+build/ro_city/Release/ro_city_viewer.exe assets/city/payon.glb --original $work/payon/payon_original.glb --walk $work/payon/payon.walk
 # 截一張下雨的傍晚
-dist/ro_city_viewer.exe assets/city/payon.glb --cell 155,180 --time 18:30 --weather rain --at 40 --shot $work/rain.png
+build/ro_city/Release/ro_city_viewer.exe assets/city/payon.glb --cell 155,180 --time 18:30 --weather rain --at 40 --shot $work/rain.png
 ```
 
 ### 9.1 `ro_city_viewer`
@@ -639,12 +679,13 @@ dist/ro_city_viewer.exe assets/city/payon.glb --cell 155,180 --time 18:30 --weat
 | `--cell X,Y` | 地圖中央 | 看哪一格 |
 | `--yaw 角度`、`--pitch 角度`、`--distance 距離` | `0`、`50`、`400` | 鏡頭 |
 | `--size WxH` | `1920x1200` | 視窗或圖片大小，每邊 64～8192 |
-| `--time auto\|H:MM` | `auto` | 時刻，`auto` 是半小時過完一天。有 `--shot` 或 `--bench` 時預設固定在 9:42 |
-| `--weather auto\|clear\|cloudy\|rain\|snow\|fog` | `auto` | 天氣。有 `--shot` 或 `--bench` 時預設 `clear` |
+| `--time auto\|H:MM` | `auto` | 時刻，`auto` 是半小時過完一天。有 `--shot`、`--bench` 或 `--check-numbers` 時預設固定在 9:42 |
+| `--weather auto\|clear\|cloudy\|rain\|snow\|fog` | `auto` | 天氣。有 `--shot`、`--bench` 或 `--check-numbers` 時預設 `clear` |
 | `--at 秒` | `0` | 水波、雲和雨走到第幾秒，截圖用 |
 | `--aa 1\|2` | `2` | 反鋸齒倍率，1 是關掉加強 |
 | `--shot FILE.png` | 無 | 畫一張圖後結束 |
 | `--bench N` | 無 | 畫 N 格，印出平均時間後結束 |
+| `--check-numbers N` | 無 | 畫 N 個時刻，數出值是 NaN 或無限大的像素後結束，有的話結束碼是 1。這種像素在 client 的光暈裡會變成黑塊，見 [243](../2-dev/24-city/243-sky-and-weather.md) |
 | `--show-original` | 關 | 一開始就顯示原版，配 `--original` |
 | `--grid` | 關 | 畫出可走格，配 `--walk` |
 | `--no-person` | 畫 | 不畫站在地圖上的人 |
@@ -711,19 +752,21 @@ build/ro_client/Release/ro_twro_text_replay.exe build/twro_text.tsv $work/left.t
 
 ### 10.3 `ro_gps_test`
 
-不帶參數就是 ctest 跑的單元測試，另外有兩個手動查路線的用法。原始碼：`ro_client/tests/gps_test.cpp`。GPS 的說明見 [351](../3-features/35-movement/351-gps.md)。
+不帶參數就是 ctest 跑的單元測試，另外有三個手動查路線的用法。原始碼：`ro_client/tests/gps_test.cpp`。GPS 的說明見 [351](../3-features/35-movement/351-gps.md)。
 
 ```powershell
 build/ro_client/Release/ro_gps_test.exe
 build/ro_client/Release/ro_gps_test.exe --reach build/world_info.tsv prontera
 build/ro_client/Release/ro_gps_test.exe --route build/world_info.tsv prontera 156 191 payon
+build/ro_client/Release/ro_gps_test.exe --walk client.gat server.gat 146 124 156 191
 ```
 
 | 寫法 | 作用 |
 | --- | --- |
 | `--reach WORLD_INFO.tsv [MAP]` | 從 `MAP`（預設 `prontera`）出發，統計走得到哪些地圖 |
 | `--route WORLD_INFO.tsv MAP X Y TO_MAP` | 印出從這一格到目標地圖的每一步 |
+| `--walk CLIENT.gat SERVER.gat X Y TO_X TO_Y [NPC_X NPC_Y]` | 模擬 GPS 走到傳點。GPS 只看第一份地形，伺服器用第二份，可以多放一個 NPC。查「走到某處就不動」時用，見 [351 §11](../3-features/35-movement/351-gps.md) |
 
-這兩個選項要是第一個參數，參數數量不夠時會改跑單元測試。結束碼：0 通過；1 檔案讀不到、找不到路線，或測試失敗。
+這三個選項要是第一個參數，參數數量不對時會改跑單元測試。結束碼：0 通過；1 檔案讀不到、找不到路線、模擬 180 秒還沒走到，或測試失敗。
 
 [回使用說明](README.md)

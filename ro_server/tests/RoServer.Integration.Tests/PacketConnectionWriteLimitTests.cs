@@ -41,6 +41,8 @@ public sealed class PacketConnectionWriteLimitTests
             var limit = Field<CancellationTokenSource>(conn, "_writeLimit");
             for (var i = 0; i < 200; i++) conn.SendRaw(packet);
             await ReadAsync(packet.Length * 200);
+            // the peer can have the last bytes just before the writer counts them off
+            for (var i = 0; conn.QueuedBytes != 0 && i < 100; i++) await Task.Delay(50);
             Assert.Equal(0, conn.QueuedBytes);
             Assert.Same(limit, Field<CancellationTokenSource>(conn, "_writeLimit")); // before R4-2: a new source per packet
 

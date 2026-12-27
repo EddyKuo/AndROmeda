@@ -516,8 +516,14 @@ void WorldInfoWindows::follow_server(const WindowContext& ctx) {
         if (cell) display += " (" + std::to_string(r.x) + "," + std::to_string(r.y) + ")";
         // rathena script.hpp NAV_*: 1 airship, 10 scroll, 100 Kafra (sums);
         // anything but NAV_NONE allows service links.
-        navigate(r.map, cell ? r.x : -1, cell ? r.y : -1, r.services != 0, display);
-        if (!r.hide_window && navi.active()) show(nav_id, true);
+        // A script names a place just because the hero walks past (academy.txt OnTouch, navigateto int_land): that
+        // must not send a trip that is under way somewhere else.
+        if (gps.active()) {
+            if (data_) data_->say("GPS 還在走，沒有改去 " + display, {180, 200, 255, 255});
+        } else {
+            navigate(r.map, cell ? r.x : -1, cell ? r.y : -1, r.services != 0, display);
+            if (!r.hide_window && navi.active()) show(nav_id, true);
+        }
         w.navi.reset();
     }
     if (w.captcha_version != seen_captcha_) {

@@ -28,7 +28,7 @@
   ```
 
   `upstream/` 沒有內容時不檢查 README 提到的檔名是否存在；放在別處時用 `--upstream DIR` 指定。`.github/`、`upstream/` 和 `docs/` 的歸檔文件不在檢查範圍。
-- `build_job_paths.py` 讀 `dist/twro_text.tsv`，`build_job_guide.py` 還讀 `dist/ui_partials.tsv`，要先產生這些表並複製到 `dist/`。238 標記外的文字是手寫的，腳本不會動。
+- `build_job_paths.py` 讀 `build/twro_text.tsv`，`build_job_guide.py` 還讀 `build/ui_partials.tsv`，要先產生這些表。238 標記外的文字是手寫的，腳本不會動。
 - `build_job_guide.py --work DIR` 執行時會先刪掉整個 `docs/images/jobs/` 再重寫，並覆寫 112～119。這些檔案裡手加的內容會不見，要改說明請改 `job_guide_notes.py`。
 - 文件編號規則寫在 [docs/README.md](../../docs/README.md)。
 

@@ -37,6 +37,7 @@ C++20 靜態函式庫，負責讀 RO 的資源檔（GRF、SPR／ACT、地圖、�
 | 由 `protocol/packets.yaml` 產生的結構與 `encode()`／`decode()` | `packets_gen.hpp` | `packets_gen.cpp`、`packets_gen_io.hpp` | `ro_packets_gen`、`ro_packets_gen_fresh` |
 | 給 client 用的 `encode_*`／`decode_*`，以及把 TCP 資料切成封包的 `PacketReader` | `protocol.hpp` | `protocol.cpp` | `ro_protocol`、`ro_packets_gen` |
 | 封包長度表 `packet_lengths_20260219.txt` | `protocol.hpp`：`PacketLengths`；`net.hpp`：`load_packet_lengths()` | `protocol.cpp`、`net.cpp` | `ro_packet_lengths`、`ro_packet_lengths_vs_robrowser` |
+| 對照表和設定檔的位置 | `data_files.hpp`：`find_table()`、`find_places()` | `data_files.cpp` | `ro_data_files` |
 | TCP 連線、逾時、取消 | `net.hpp`：`Connection` | `net.cpp` | `ro_net` |
 | 登入、角色清單、建角、刪角 | `char_select.hpp`：`login()`、`CharSession` | `char_select.cpp`、`char_list_pages.cpp` | `ro_char_select` |
 | 角色改名、換欄位 | `char_manage.hpp` | `char_manage.cpp` | `ro_char_select` |

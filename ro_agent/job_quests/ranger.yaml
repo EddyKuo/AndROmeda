@@ -1,0 +1,196 @@
+# 遊俠（官方任務）。產生 presets/job_quests.json 用，格式見 README.md。
+# 三關考試（trial_data 的 kind: ranger）由 behavior/job_quest/ranger.py 自己考。
+# 看不出來的狀態：變數 job_ranger01 1–8；任務視窗的 8254–8262 與它同步，只有 8260、8261 是考試中途才有。
+job: Ranger
+name: 遊俠
+from: [Sniper, Hunter]
+also: [Ranger_T]
+quest_ids: [8254, 8255, 8256, 8257, 8258, 8259, 8260, 8261, 8262]
+ready: true
+script: npc/re/jobs/3-1/ranger.txt
+leave: rangers        # 轉完站在沒有路出去的房間，再找他一次就會送我們出來
+pre:
+  base_level: 99
+  job_level: 50
+  skill_points: 0
+  sex: any
+  empty_handed: true
+  zeny: 0
+  note: >-
+    生存教官要負重 0 才肯考：裝備全脫、東西全存倉。之後只能帶教官給的弓（1703）、箭矢（1750）和新手蒼蠅翅膀（12323），
+    負重超過 50 術課考官就不讓考。考試一次一個人，前面有人就在等候室排隊。
+steps:
+- when: {no_quest: true}
+  do: talk
+  npc: &rescue {name: 生存教官 瑞斯可, map: tur_dun01, x: 156, y: 36, touch: false}
+  nearest_town: tur_dun01
+  route: [免費傳送師 -> tur_dun01；或 alberta -> 船 -> tur_dun01]
+  answers:
+  - {zh: "我是來轉職成遊俠的。", en: "I came here to become to a Ranger."}
+  - {zh: "我現在就想成為遊俠。", en: "I want to be a Ranger already."}
+  next: {quest: 8254, map: alberta}
+  source: ranger.txt:27-126
+- when: {quest: 8254}
+  do: talk
+  bare: true
+  npc: *rescue
+  nearest_town: tur_dun01
+  answers: []
+  next: {quest: 8255}
+  source: ranger.txt:127-163
+- when: {quest: 8255}
+  do: talk
+  bare: true
+  npc: *rescue
+  nearest_town: tur_dun01
+  answers:
+  - {zh: "我要參加測驗", en: "I'll take the test"}
+  - {zh: "是的，我準備好了", en: "Yes, I'm ready"}
+  gives:
+  - {item: 1703, count: 1}
+  - {item: 12323, count: 10}
+  - {item: 1750, count: 500}
+  next: {quest: 8256}
+  source: ranger.txt:166-222
+- when: {quest: 8256}
+  do: talk
+  light: true
+  npc: &teardrop {name: 術課考官 提耶德魯, map: tur_dun01, x: 91, y: 169, touch: false}
+  nearest_town: tur_dun01
+  route: [從 156 36 走到西北邊；負重超過 50 會被送回 162 33]
+  answers:
+  - {zh: "我是來考試的。", en: "I came for the test."}
+  next: {quest: 8257}
+  source: ranger.txt:315-392
+- when: {quest: 8257, lacks: {7064: 1}}
+  do: gather
+  light: true
+  arms: [1750]
+  npc: *teardrop
+  nearest_town: tur_dun01
+  items:
+  # 還要打倒 1 隻（任務視窗在數）：翅膀只從牠身上來，自己打到就一起算到。
+  - item: 7064
+    count: 1
+    from: [{monster: 1321, map: tur_dun01}]
+  next: {quest: 8257}
+  source: ranger.txt:393-425
+- when: {quest: 8257, has: {7064: 1}}
+  do: talk
+  light: true
+  npc: *teardrop
+  nearest_town: tur_dun01
+  answers: []
+  next: {quest: 8258}
+  source: ranger.txt:393-413
+- when: {quest: 8258}
+  do: talk
+  light: true
+  npc: *teardrop
+  nearest_town: tur_dun01
+  answers:
+  - {zh: "喔，你吃吧", en: "Oh, just eat up"}
+  - {zh: "前往實戰測驗場！", en: "Let's go to the practical test field!"}
+  next: {quest: 8259, map: job3_rang01, at: [30, 36]}
+  source: ranger.txt:433-507
+- when: {quest: 8259, map: job3_rang01, area: [80, 30, 100, 47]}
+  do: talk
+  light: true
+  npc: &master {name: 遊俠 大師, map: job3_rang01, x: 90, y: 43, touch: false}
+  unburdened: true             # 帶著獵鷹或騎著狼，他不說話
+  answers: &ready
+  - {zh: "我準備好了", en: "I am ready"}
+  - {zh: "是！", en: "Yes!"}
+  # 說第一句話任務就變成 8262，談完就轉職。
+  next: {job: Ranger}
+  source: ranger.txt:1652-1745
+- when: {quest: 8259, map: job3_rang01}
+  do: trial
+  light: true
+  wear: [1703]
+  arms: [1750]
+  # 前一個人考完才輪到。
+  trial_data:
+    kind: ranger
+    map: job3_rang01
+    waits:
+    - {box: [20, 28, 42, 48], stand: [30, 42], room: [實戰測驗等候室, Practical Test Waiting Room], saves: false}
+  next: {quest: 8259, map: job3_rang02, at: [45, 48]}
+  source: ranger.txt:682-865
+- when: {quest: 8259, map: job3_rang02}
+  do: trial
+  light: true
+  wear: [1703]
+  arms: [1750]
+  answers:
+  - {zh: "羅斯特先生要我把這個交給你。", en: "Mr. Rust asked me to give this to you."}
+  trial_data:
+    kind: ranger
+    map: job3_rang02
+    rooms:
+    # 20 波，每 7 秒一波，5 秒後消失。只有名字正好是波利的算分，打錯扣一分，15 分過關。
+    - {test: name, box: [30, 34, 60, 63], stand: [44, 48], kill: [波利, Poring]}
+    # 26 秒後植物和羅斯特才出來；210 秒時結束。文件把負重塞到 90% 以上，拿了就不能攻擊，所以先清路再去領。
+    - test: bombs
+      box: [105, 15, 185, 85]
+      staff: [111, 56]
+      errand_s: 150
+      limit_s: 210
+      bombs: 12258
+      papers: 6156
+      potion: 569
+      # 從 map_cache 算出來的路，角落之間走直線；踩得到 136 21 旁邊的補血點。
+      way: [[113, 58], [117, 54], [117, 23], [124, 23], [130, 17], [136, 23], [136, 29], [142, 29], [154, 41],
+        [156, 46], [163, 46], [175, 58], [175, 66], [180, 71], [180, 78]]
+      plants: [[1020, 112, 45], [1020, 114, 45], [1020, 116, 45], [1368, 116, 41], [1368, 112, 41], [1118, 111, 34],
+        [1118, 110, 30], [1118, 112, 30], [1118, 114, 30], [1118, 116, 30], [1500, 115, 23], [1780, 117, 22],
+        [1368, 114, 21], [1988, 126, 19], [1368, 135, 23], [1781, 135, 25], [1368, 139, 34], [1781, 137, 36],
+        [1368, 144, 41], [1500, 152, 41], [1781, 158, 56], [1368, 160, 56], [1780, 165, 48], [1781, 168, 49],
+        [1118, 170, 53], [1500, 168, 56], [1368, 170, 59], [1368, 176, 60], [1780, 174, 63]]
+      # 按這個順序打，每一隻都站得到牠和其他活著的植物都打不到的格子。會要命的是苗娃佩瑞絲（8 格，會詛咒、石化）、
+      # 豬籠草（7 格，會把人定在原地，實測 4 秒就倒）和捕蟲草（7 格）。116, 30 的噬人花擋在路上才打，其他矮的跑過去就好。
+      # (117, 22) 和 (165, 48) 的捕蠅草貼著路，每 0.7 秒咬 650～870，被咬還會停步。99/70 神射手（HP 6219）實測三次都倒在
+      # 這兩隻旁邊，所以也站在牠們咬不到的地方先打掉。兩隻約多花 28 秒，打完還剩 75 秒左右。
+      shoot: [[116, 30], [115, 23], [126, 19], [117, 22], [135, 25], [137, 36], [152, 41], [165, 48], [168, 49], [168, 56]]
+    # 吹笛子叫出傭兵狼，再說一次話就被石化 120 秒。蛋每 5 秒一顆、10 秒後消失，20 顆打掉 10 顆過關。
+    - {test: wolf, box: [235, 34, 268, 64], staff: [251, 49], flute: 12380, eggs: [1047]}
+  next: {quest: 8259, map: job3_rang01, at: [89, 38]}
+  fail: 三關任一關沒過、時間到或死掉：回烏龜島 93 165（死掉回存檔點），任務停在 8259，從第一關重考。
+  source: ranger.txt:866-1640
+# 上次考試剩的新手藥水每瓶重 1，100 瓶就超過 50。
+- when: {quest: 8259, has: {569: 1}}
+  do: use
+  light: true
+  use: [{item: 569}]
+  next: {quest: 8259}
+- when: {quest: 8259}
+  do: talk
+  light: true
+  npc: *teardrop
+  nearest_town: tur_dun01
+  answers:
+  - {zh: "前往實戰測驗場！", en: "Go to the practical test field!"}
+  next: {quest: 8259, map: job3_rang01, at: [30, 36]}
+  source: ranger.txt:508-556
+- when: {quest: 8262, map: job3_rang01}
+  do: talk
+  light: true
+  npc: *master
+  unburdened: true             # 帶著獵鷹或騎著狼，他不說話
+  answers: *ready
+  next: {job: Ranger}
+  source: ranger.txt:1652-1745
+- when: {quest: 8262}
+  do: talk
+  light: true
+  npc: *teardrop
+  nearest_town: tur_dun01
+  answers:
+  - {zh: "去", en: "Go"}
+  next: {quest: 8262, map: job3_rang01, at: [89, 38]}
+  source: ranger.txt:574-592
+reward:
+- {item: 5748, count: 1}
+- {item: 2795, count: 1}
+- {item: 6124, count: 1}
+player: 先把裝備脫光、東西存倉（負重 0），再去烏龜島找生存教官。

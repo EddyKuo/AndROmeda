@@ -15,6 +15,9 @@ OpenGL 3.3 繪圖：地圖、單位、特效的繪製入口、文字、介面貼
 | `gl.hpp`、`gl.cpp` | 載入 OpenGL 3.3 core 的函式（經由 `SDL_GL_GetProcAddress`） |
 | `math.hpp` | 4×4 矩陣、投影、法線矩陣 |
 | `text.hpp`、`text.cpp` | 用 stb_truetype 把 UTF-8 文字畫成圖 |
+| `image_textures.hpp`、`image_key.hpp` | 視窗、名字、單位這類一張一張畫的圖：內容沒變就不重傳到顯示卡，用大小和像素總和判斷是不是同一張 |
+| `recent_cache.hpp` | 有容量上限的快取，超過時先丟最久沒用的 |
+| `background_reader.hpp` | 在另一條執行緒讀大檔案（例如 3D 城市），換地圖時可以放棄沒讀完的 |
 
 ### 地圖
 
@@ -37,6 +40,7 @@ OpenGL 3.3 繪圖：地圖、單位、特效的繪製入口、文字、介面貼
 | `render_effects.cpp` | 技能特效、光環、氣彈和對應的音效 |
 | `render_effects_procedural.cpp` | 把程式繪製的特效接進特效迴圈和單位繪製 |
 | `render_overlays.cpp` | 天氣與全螢幕狀態效果、名字與血條、左上角資訊、FPS、滑鼠游標 |
+| `plugin_overlay_draw.*` | 外掛在地上畫的標記（格子、範圍、路徑）和文字，沒有外掛時不畫 |
 | `render_windows.cpp` | 小地圖、所有視窗、物品說明框 |
 
 ### 單位與特效的輔助計算
@@ -54,6 +58,7 @@ OpenGL 3.3 繪圖：地圖、單位、特效的繪製入口、文字、介面貼
 | `graphics_option.*` | 全部畫面設定值、存取，以及 `/graphics`、`/smooth`、`/element`、`/city` 指令 |
 | `graphics_option_window.cpp`、`graphics_option_tables.hpp` | 「畫面設定」視窗，以及開關與滑桿的對照表 |
 | `post_process.*` | 後處理：光暈、模糊、FXAA、CAS 銳化、卡通線條、鮮豔度、景深、色調映射、調色、暗角 |
+| `gl_census.*` | 數還活著的 OpenGL 物件和它們的大小，查洩漏用 |
 | `dof_math.hpp` | 景深的模糊量計算 |
 | `supersample.*`、`supersample_plan.hpp` | 超取樣：以 1.5、2、3 倍解析度繪製再縮回；後者是尺寸、濾鏡、何時重建緩衝的純計算 |
 | `gpu_timer.*` | `--gpu-timing`：量場景與後處理的 GPU 時間 |

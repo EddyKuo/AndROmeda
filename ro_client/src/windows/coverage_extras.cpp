@@ -321,6 +321,7 @@ bool CoverageExtras::handle(std::span<const std::uint8_t> p, double now_ms) {
     }
     case zc_action_failure: { // Main.js onActionFailure, msg 242..245.
         const auto code = u16(p, 2);
+        no_ammunition_ = no_ammunition_ || code == 0;
         if (code == 0) say(msg(242, "請先裝備箭矢"), error);
         else if (code == 1) say(msg(243, "負重過大，無法攻擊或使用技能"), error);
         else if (code == 2) say(msg(244, "負重過大，無法使用技能"), error);

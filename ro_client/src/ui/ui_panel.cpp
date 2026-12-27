@@ -28,6 +28,7 @@ ro::TextureImage& Panel::begin(const TextRenderer& text, int w, int h, const std
                                const std::string& hint) {
     image_ = window(text, w, h, title, {});
     hots_.clear();
+    items_.clear();
     auto& out = image_.image;
     // Close box at the right end of the title bar; the hint sits left of it.
     const int box = title_h - 8;

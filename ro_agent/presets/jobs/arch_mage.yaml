@@ -1,0 +1,112 @@
+# yaml-language-server: $schema=../../schemas/job.schema.json
+# ============================================================================
+# 魔法師 → 巫師 → 超魔導師 → 咒術士 → 禁咒魔導士
+#
+# 先找剋屬性的招，怪多就放範圍技。
+# 還沒學會的技能會自動略過。不想用的招，在那幾行前面加 #。
+# ============================================================================
+
+combat:
+  preferred_distance: 7
+  max_distance: 9
+  kite_when_closer_than: 3
+  basic_attack_fallback: false
+
+buffs:
+  - skill: 能量外套
+    use_learned_max: true
+    sp_above: 50%
+    when_status_missing: [能量外套]
+
+  - skill: 魔力增幅             # 只加強下一招，安全時才開
+    use_learned_max: true
+    sp_above: 50%
+    only_when_safe: true
+    when_status_missing: [魔力增幅]
+
+  - skill: 魔法省悟             # 三轉
+    use_learned_max: true
+    sp_above: 50%
+    only_when_safe: true
+    when_status_missing: [魔法省悟]
+
+attack_skills:
+  # 四轉
+  - skill: 豔紅魔矢             # 火
+    use_learned_max: true
+    sp_above: 30%
+    target_elements: [地, 不死]
+
+  - skill: 靈魂連擊         # 念，打目標周圍 5 格
+    use_learned_max: true
+    sp_above: 30%
+    min_safe_hits: 2
+
+  - skill: 水晶波爆             # 水，以自己為中心
+    use_learned_max: true
+    sp_above: 30%
+    min_safe_hits: 3
+    target_elements: [火]
+
+  - skill: 靈魂連擊             # 只有一隻也用
+    use_learned_max: true
+    sp_above: 30%
+
+  # 三轉
+  - skill: 碧血隕石             # 火
+    use_learned_max: true
+    sp_above: 30%
+    min_safe_hits: 3
+
+  - skill: 連鎖電擊             # 風，會在附近的怪之間跳
+    use_learned_max: true
+    sp_above: 30%
+    target_elements: [水]
+
+  - skill: 靈魂爆炸         # 念，不用冷卻，三轉的主力
+    use_learned_max: true
+    sp_above: 20%
+
+  # 二轉
+  - skill: 暴風雪               # 水
+    use_learned_max: true
+    sp_above: 40%
+    min_safe_hits: 3
+    only_when_safe: true
+
+  - skill: 雷鳴術               # 風
+    use_learned_max: true
+    sp_above: 30%
+    only_when_safe: true
+    target_elements: [水, 無, 風]
+
+  - skill: 崩裂術               # 地
+    use_learned_max: true
+    sp_above: 25%
+    only_when_safe: true
+    target_elements: [風, 火]
+
+  # 一轉
+  - skill: 火箭術
+    use_learned_max: true
+    sp_above: 15%
+    target_elements: [地, 不死]
+
+  - skill: 冰箭術
+    use_learned_max: true
+    sp_above: 15%
+    target_elements: [火]
+
+  - skill: 雷擊術
+    use_learned_max: true
+    sp_above: 15%
+    target_elements: [水]
+
+  # 其他屬性或屬性不明，只有一隻怪也用
+  - skill: 豔紅魔矢             # 四轉
+    use_learned_max: true
+    sp_above: 30%
+
+  - skill: 火箭術
+    use_learned_max: true
+    sp_above: 25%

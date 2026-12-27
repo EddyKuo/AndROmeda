@@ -53,7 +53,7 @@ def main():
     parser.add_argument("--password", default="tester")
     parser.add_argument("--char-id", type=int, default=150007)
     parser.add_argument("--port", type=int, default=7900)
-    parser.add_argument("--appearance", default="dist/appearance_db.json")
+    parser.add_argument("--appearance", default="dist/data/tables/appearance_db.json")
     args = parser.parse_args()
     out = os.path.abspath(args.out)
     os.makedirs(out, exist_ok=True)

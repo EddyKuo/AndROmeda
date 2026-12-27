@@ -1,0 +1,172 @@
+# 單張地圖的練功、打寶腳本。方案裡寫 route: pay_fild02（或 title 的名字）就會用。
+# tools/datagen/build_agent_maps.py 會核對：怪真的在那張圖、賣的東西真的會掉、城裡買得到箭，再寫成 presets/maps.json。
+#
+# levels   適合的等級 [從, 到]。只在一次寫好幾張地圖時，用來決定幾級換過去
+# purpose  打寶＝賣掉落物最賺，練功＝經驗最多，卡片＝主要等卡片
+# who      近戰、弓箭、魔法，打起來最順的職業。其他職業也能用
+# hunt     主動打的怪。沒寫到的被打才還手，王和小王看到就瞬移離開
+# element  打這些怪最快的屬性，給武器和法術參考。箭由程式自己挑，不用寫
+# sell     主要收入，一定賣。那張圖掉的其他普通材料也會賣；卡片、精煉材料、魔力礦石會存倉
+# 收入和等級都是用伺服器資料算的，沒有實際打過。
+maps:
+- map: pay_fild02
+  title: 斐揚青蛇
+  levels: [12, 28]
+  purpose: 打寶
+  who: [近戰, 弓箭, 魔法]
+  home: prontera
+  hunt: [SNAKE, SPORE, WORM_TAIL, C3_SNAKE]
+  element: 火
+  sell: [蛇鱗, 草莓, 毒牙, 香菇芽孢, 鱗片梗]
+  note: 全部都不會先動手，離斐揚兩張地圖，走路就能來回。青蛇卡片和魔菇卡片約千分之一。
+- map: pay_dun00
+  title: 斐揚腐屍
+  levels: [16, 36]
+  purpose: 卡片
+  who: [近戰, 弓箭, 魔法]
+  home: prontera
+  hunt: [ZOMBIE, SKELETON, POPORING, FARMILIAR, C4_ZOMBIE]
+  element: 火、聖
+  sell: [亡者指甲, 白寶石, 死人遺骨, 粘稠液體]
+  note: 腐屍會先動手，其他不會。腐屍、邪骸戰士和波波利的卡片都約千分之一。
+- map: pay_fild07
+  title: 斐揚大腳熊
+  levels: [22, 36]
+  purpose: 練功
+  who: [魔法]
+  home: prontera
+  hunt: [BIGFOOT, CARAMEL, CREAMY, STAINER, C3_BIGFOOT]
+  element: 火
+  sell: [熊掌, 刺蝟尖刺, 蜂蜜, 蝴蝶翅膀粉末, 動物外皮, 彩色昆蟲外殼]
+  note: 怪很多，都不會先動手，可以站著慢慢唱法術。
+- map: xmas_dun01
+  title: 玩具工廠甜餅人
+  levels: [32, 48]
+  purpose: 打寶
+  who: [近戰]
+  home: prontera
+  hunt: [COOKIE_XMAS, COOKIE, MYSTCASE, MARIN, POPORING, C3_COOKIE]
+  avoid: [MASTERING, ANGELING]
+  element: 無
+  sell: [薑餅, 小蛋糕, 珍珠, 料理王歐羅萊昂1集, 粘稠液體]
+  note: 薑餅一個賣 500。看到波利之王和天使波利會瞬移離開。2 樓更賺，但是有 MVP。
+- map: mjo_dun02
+  title: 廢礦土撥鼠
+  levels: [38, 52]
+  purpose: 練功
+  who: [近戰]
+  home: prontera
+  hunt: [MARTIN, GIEARTH, SKEL_WORKER, DRAINLIAR, C2_MARTIN]
+  element: 火
+  sell: [鼠指甲, 鼠鬚, 老妖精鬍鬚, 手提燈, 紅色蝙蝠翅膀]
+  note: 邪骸礦工和紅蝙蝠會先動手，其他不會。
+- map: cmd_fild04
+  title: 克魔海獺
+  levels: [45, 62]
+  purpose: 打寶
+  who: [弓箭, 魔法]
+  home: prontera
+  hunt: [SEE_OTTER, GALAPAGO, CRAB, SHELLFISH, C3_SEE_OTTER]
+  element: 風
+  sell: [海獺的皮革, 賽依伐, 珍珠, 玻璃珠, 蛤蜊外殼, 藍寶石]
+  note: 海獺會先動手，數量很多。回普隆德拉補給，每趟用一個蝴蝶翅膀；存在克魔島的話就走不回來了。
+- map: mjolnir_08
+  title: 妙勒尼巨象甲蟲
+  levels: [50, 66]
+  purpose: 練功
+  who: [弓箭, 魔法]
+  home: prontera
+  hunt: [KIND_OF_BEETLE, FLORA, SAVAGE, C4_KIND_OF_BEETLE]
+  element: 火
+  sell: [巨象甲蟲之螯, 昆蟲硬殼, 噬人樹花, 野豬毛, 昆蟲觸角]
+  note: 只有噬人花會先動手，牠站著不動，離遠一點打。
+- map: mjolnir_03
+  title: 妙勒尼黑蛇
+  levels: [62, 78]
+  purpose: 練功
+  who: [近戰]
+  home: prontera
+  hunt: [SIDE_WINDER, DRILLER, MANTIS, C3_SIDE_WINDER]
+  element: 火
+  sell: [發亮鱗片, 剎勒空結晶, 傘蜥頸, 螳螂臂, 蛇鱗, 毒牙]
+  note: 全部都會先動手。
+- map: yuno_fild07
+  title: 朱諾魔羌
+  levels: [76, 92]
+  purpose: 練功
+  who: [近戰, 弓箭]
+  home: prontera
+  hunt: [GOAT, HARPY, GRAND_PECO, C3_GOAT]
+  element: 水
+  sell: [哈比的羽毛, 魔羌之角, 魔羌之毛皮, 哈比的指甲, 瑪絲黛拉果實, 七彩大嘴鳥之羽]
+  note: 只有鳥人哈比會先動手。經驗和收入都不錯。
+- map: ein_fild08
+  title: 艾音金屬波利
+  levels: [78, 94]
+  purpose: 練功
+  who: [近戰]
+  home: prontera
+  hunt: [METALING, PORCELLIO, C2_METALING]
+  element: 火
+  sell: [巨大傑勒比結晶, 軟管, 朱畢雷, 生鏽的螺絲]
+  note: 都不會先動手，離城一張地圖。金屬波利會打掉手上的武器。
+- map: yuno_fild06
+  title: 朱諾沙妖
+  levels: [78, 98]
+  purpose: 打寶
+  who: [近戰, 魔法]
+  home: prontera
+  hunt: [SLEEPER, GEOGRAPHER, C5_SLEEPER]
+  element: 火
+  sell: [土靈原石, 砂團, 黃玉碎片, 噬人樹花, 噬人樹根, 黃晶沙]
+  note: 土靈原石一顆賣 1500，是這 16 張裡算起來最賺的一批。全部都會先動手，沙妖會降低遠程傷害，弓箭比較慢。
+- map: yuno_fild02
+  title: 朱諾沙妖哈比
+  levels: [90, 175]
+  purpose: 打寶
+  who: [近戰, 魔法]
+  home: prontera
+  hunt: [SLEEPER, HARPY, GRAND_PECO, C1_SLEEPER]
+  element: 火
+  sell: [土靈原石, 砂團, 黃玉碎片, 哈比的羽毛, 哈比的指甲, 瑪絲黛拉果實, 七彩大嘴鳥之羽, 黃晶沙]
+  note: 怪比朱諾沙妖那張更多，適合等級高了以後一直待著賺錢。全部都會先動手。
+- map: mag_dun01
+  title: 諾可羅德爆炎蝙蝠
+  levels: [95, 116]
+  purpose: 練功
+  who: [魔法]
+  home: prontera
+  hunt: [EXPLOSION, LAVA_GOLEM, KAHO, BLAZZER, C4_EXPLOSION]
+  element: 水
+  sell: [燃燒的心臟, 凝固的岩漿, 瑪絲黛拉果實, 炙熱的毛, 紅色蝙蝠翅膀, 火種]
+  note: 全是火屬性，用水或冰的法術。全部都會先動手，打人很痛。
+- map: ve_fild03
+  title: 菲音斯岩漿波利
+  levels: [100, 118]
+  purpose: 練功
+  who: [弓箭]
+  home: prontera
+  hunt: [MAGMARING, MUSCIPULAR, DROSERA, C1_MAGMARING]
+  element: 水
+  sell: [燃燒的心臟, 粘稠的毒, 曼陀羅魔花盆, 噬人樹花, 噬人樹根]
+  note: 岩漿波利不會先動手，兩種食人草會，但牠們站著不動。離城很遠，回城要用蝴蝶翅膀。
+- map: ra_san04
+  title: 拉赫埃奇歐
+  levels: [118, 142]
+  purpose: 練功
+  who: [近戰, 弓箭]
+  home: prontera
+  hunt: [ECHIO, AGAV, C3_ECHIO]
+  element: 無
+  sell: [血光的盧恩, 鬼異帽子, 魔女之星沙]
+  note: 全部都會先動手，打人很痛。離城很遠，回城要用蝴蝶翅膀。
+- map: prt_prison
+  title: 地下監獄塔皮
+  levels: [140, 165]
+  purpose: 練功
+  who: [弓箭, 魔法]
+  home: prontera
+  hunt: [TAFFY, FROZENWOLF, WATCHER]
+  element: 火
+  sell: [刺蝟尖刺, 榴槤, 冰雕玫瑰, 冰塊一角, 賽依伐, 風靈原石]
+  note: 冰雕玫瑰賣 17500，但是很少掉。塔皮不會先動手，冰狼和觀察者會。

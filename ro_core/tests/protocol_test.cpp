@@ -53,6 +53,8 @@ void encoders() {
     const auto map = encode_map_enter(2000000, 150000, 0x11223344, 0xaabbccdd, 1);
     require(map.size() == 23 && map[0] == 0x36 && map[1] == 0x04, "CZ_ENTER2 0x0436, 23 bytes");
     require(map[14] == 0xdd && map[18] == 0xdd && map[22] == 1, "CZ_ENTER2 tick at 14 and 18, sex at 22");
+    require(encode_map_enter(accepted, 150000, 0xaabbccdd) == encode_map_enter(2000000, 150000, 0x11223344, 0xaabbccdd, 1),
+            "CZ_ENTER2 of a login carries the sex of the account");
     require(encode_select_char(2) == Bytes{0x66, 0x00, 2}, "CH_SELECT_CHAR");
     require(encode_actor_init() == Bytes{0x7d, 0x00}, "CZ_NOTIFY_ACTORINIT");
     require(encode_request_time(1).size() == 6 && encode_request_time(1)[0] == 0x60, "CZ_REQUEST_TIME2");
@@ -98,11 +100,13 @@ void decoders() {
     put16(list, at(94), 6);
     list[at(132)] = 5;
     list[at(137)] = 8;
+    put32(list, at(36), 0x400000);
     const auto chars = decode_character_list(list);
     require(chars[0].base_exp == 1006 && chars[0].zeny == 500 && chars[0].job_exp == 389 && chars[0].job_level == 10 &&
                 chars[0].status_point == 9 && chars[0].skill_point == 6 && chars[0].stats[0] == 5 &&
                 chars[0].stats[5] == 8,
             "CHARACTER_INFO levels and points");
+    require(chars[0].option == 0x400000, "CHARACTER_INFO effect state");
     require(chars.size() == 1, "HC_ACCEPT_ENTER count");
     require(chars[0].char_id == 150000 && chars[0].hp == 40 && chars[0].max_hp == 45 && chars[0].job == 7 &&
                 chars[0].base_level == 99 && chars[0].name == "Tester" && chars[0].slot == 2 &&
@@ -657,9 +661,9 @@ void npc() {
     Bytes menu{0xb7, 0x00, 0, 0, 5, 0, 0, 0, 'A', ':', 'B', ':', ':', 'C', 0};
     menu[2] = std::uint8_t(menu.size());
     const auto list = decode_npc_dialog(menu);
-    require(list.kind == NpcDialog::Kind::menu && list.options.size() == 4 && list.options[1] == "B" &&
-                list.options[2].empty() && list.options[3] == "C",
-            "ZC_MENU_LIST");
+    require(list.kind == NpcDialog::Kind::menu && list.options.size() == 3 && list.options[1] == "B" &&
+                list.options[2] == "C",
+            "ZC_MENU_LIST, an empty option is none");
     require(decode_npc_dialog(Bytes{0xb5, 0x00, 5, 0, 0, 0}).kind == NpcDialog::Kind::next, "ZC_WAIT_DIALOG");
 }
 

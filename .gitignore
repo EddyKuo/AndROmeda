@@ -2,6 +2,7 @@
 /assets/
 /build/
 /dist/
+/dist-removed-*/
 /CMakeUserPresets.json
 # ro_server/rathena is a junction to upstream/rathena, never a copy (docs/2-dev/22-server/227-csharp-server-prd.md §4.4 F10).
 /ro_server/rathena
@@ -45,3 +46,6 @@ __pycache__/
 *.lub
 *.pth
 !/docs/images/**
+
+# Local Python environment for the tool tests
+.venv/

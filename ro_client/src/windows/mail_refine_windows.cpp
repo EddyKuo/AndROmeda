@@ -99,6 +99,13 @@ bool MailRefineWindows::contains(float x, float y) const {
     return false;
 }
 
+std::optional<item_tooltip::Source> MailRefineWindows::item_at(float x, float y) const {
+    for (auto it = order_.rbegin(); it != order_.rend(); ++it) {
+        if (panel(*it).contains(x, y)) return panel(*it).item_at(x, y);
+    }
+    return std::nullopt;
+}
+
 bool MailRefineWindows::mouse_down(float x, float y, int clicks, const WindowContext& ctx, std::uint32_t now_s) {
     for (auto it = order_.rbegin(); it != order_.rend(); ++it) {
         const int id = *it;

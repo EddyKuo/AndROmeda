@@ -1,0 +1,15 @@
+# ro_server's own changes to skills. rAthena's db/skill_db.yml imports db/import/skill_db.yml last; ro_server
+# reads this file in its place, so an entry here changes only the fields it writes (same Id).
+# Format: upstream/rathena/doc/yaml/db/skill_db.yml.
+#
+# AL_TELEPORT costs no SP (rAthena: 10 at level 1, 9 at level 2), for everyone who has the skill: acolytes and
+# whoever wears a Creamy Card.
+Header:
+  Type: SKILL_DB
+  Version: 4
+
+Body:
+  - Id: 26
+    Name: AL_TELEPORT
+    Requires:
+      SpCost: 0

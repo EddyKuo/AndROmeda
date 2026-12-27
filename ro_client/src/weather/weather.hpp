@@ -1,5 +1,6 @@
 #pragma once
 
+#include "world/scene_clock.hpp"
 #include "render/map_fog.hpp"
 #include "render/map_renderer.hpp"
 #include "render/math.hpp"
@@ -249,7 +250,7 @@ private:
     std::array<float, 4> overlay_{};
     std::map<std::string, std::unique_ptr<Art>> art_;
     std::set<std::string> missing_;
-    std::mt19937 random_{std::random_device{}()};
+    std::mt19937 random_{client::scene_clock::seed()};
     std::size_t drawn_ = 0;
 
     GLuint program_ = 0, vao_ = 0, vbo_ = 0;

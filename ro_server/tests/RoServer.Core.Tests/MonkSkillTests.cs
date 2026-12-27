@@ -243,13 +243,15 @@ public sealed class MonkSkillTests
     public void SpheresFollowThePlayerToAnotherMap()
     {
         var env = new SkillEnv();
-        var p = Monk(env, 10, 10, out _);
+        var p = Monk(env, 10, 10, out var client);
         Spheres(env, p, 2);
         env.Run(() => env.Map.Remove(p, World.VanishType.OutOfSight));
         Assert.Equal(2, p.SkillState.SpiritBall);
         Assert.DoesNotContain(p, env.Run(() => env.Map.Units.ToList()));
+        client.Clear();
         env.Run(() => env.Map.Add(p));
         Assert.Equal(2, p.SkillState.SpiritBall);
+        Assert.Contains(client.Of<Protocol.ZcSpirits>(), z => z.Aid == (uint)p.Id && z.Num == 2); // the client forgot them with the map
         env.Advance(600_000);
         Assert.Equal(0, p.SkillState.SpiritBall);
     }

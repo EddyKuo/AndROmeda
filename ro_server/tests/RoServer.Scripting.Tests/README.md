@@ -58,6 +58,8 @@
 | `NpcEventTests` | NPC 的事件標籤和計時器 | `Runtime/NpcRuntime.cs`、`Runtime/NpcRuntime.*.cs` |
 | `NpcPlacementTests` | NPC 出現在哪張地圖、哪一格 | `Runtime/NpcPlacements.cs` |
 | `NpcUnloadTests` | 卸下 NPC | `Runtime/NpcRuntime.cs` |
+| `FourthJobNpcTests` | 四轉 NPC 收哪些職業、要什麼條件、缺什麼會一次說完 | `ro_server/data/import/npc/fourth_job_tw.txt` |
+| `RuneRoomNpcTests` | 盧恩騎士考場被占住卻沒有人時，會空出來 | `ro_server/data/import/npc/rune_room_tw.txt` |
 | `ItemScriptTests`、`ItemScriptConcurrencyTests` | 使用和裝備道具時執行的腳本，多張地圖同時執行也正確 | `ItemScripts.cs` |
 | `ContentRuntimeTests`、`ContentRuntimeWave0Tests` | C# 內容的載入和熱重載：點 NPC 時剛好重載、新內容啟動失敗時退回舊版、等舊的計時器做完 | `ContentHost/` |
 | `PluginHostTests` | 外掛的載入、卸下、設定、名稱衝突和換版 | `ContentHost/PluginHost.cs` |

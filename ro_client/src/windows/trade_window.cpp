@@ -66,6 +66,17 @@ TradeWindow::Part TradeWindow::pick(float mx, float my) const {
     return Part::none;
 }
 
+const TradeWindow::Entry* TradeWindow::item_at(float mx, float my) const {
+    if (!contains(mx, my)) return nullptr;
+    const int px = int(mx - place.x), py = int(my - place.y);
+    if (py < list_top || py >= list_top + list_h) return nullptr;
+    const auto row = std::size_t((py - list_top) / row_h);
+    // The columns as image() draws them: theirs left, mine right.
+    const auto in = [&](int x) { return px >= x && px < x + side_w; };
+    const Side* side = in(pad) ? &theirs : in(pad * 2 + side_w) ? &mine : nullptr;
+    return side && row < side->items.size() ? &side->items[row] : nullptr;
+}
+
 const ro::RasterImage& TradeWindow::image(const TextRenderer& text) {
     if (!dirty_ && image_.image.width) return image_;
     dirty_ = false;

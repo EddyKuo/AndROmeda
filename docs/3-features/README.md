@@ -55,9 +55,19 @@
 
 | 編號 | 文件 | 內容 | 主要程式 |
 | --- | --- | --- | --- |
-| 351 | [GPS 自動尋路](35-movement/351-gps.md) | 跨地圖導航、自己走、找卡普拉 | [`windows/`](../../ro_client/src/windows/README.md) `gps.cpp`、`gps_services.cpp`；[`app/`](../../ro_client/src/app/README.md) `client_gps.cpp` |
+| 351 | [GPS 自動尋路](35-movement/351-gps.md) | 跨地圖導航、自己走、找卡普拉、繞開走不過去的格子 | [`windows/`](../../ro_client/src/windows/README.md) `gps.cpp`、`gps_services.cpp`；[`app/`](../../ro_client/src/app/README.md) `client_gps.cpp` |
 | 352 | [坐著轉向](35-movement/352-sit-turn.md) | 坐著或按住 Shift 點地面時轉身 | [`world/`](../../ro_client/src/world/README.md) `look_to.hpp` |
 | 353 | [自動鎖定](35-movement/353-target-snap.md) | 技能瞄準與點擊靠近目標時自動吸附 | [`world/`](../../ro_client/src/world/README.md) `target_snap.cpp`；[`app/`](../../ro_client/src/app/README.md) `client_snap.cpp` |
 | 354 | [快捷鍵對照表](35-movement/354-hotkeys.md) | 所有按鍵與自訂方式 | [`app/`](../../ro_client/src/app/README.md) `key_bindings.cpp`、`client_hotkeys.cpp` |
+
+## 36 物品
+
+| 編號 | 文件 | 內容 | 主要程式 |
+| --- | --- | --- | --- |
+| 361 | [物品說明框與物品資訊](36-items/361-item-hover.md) | 倉庫、手推車、交易、郵件等視窗的說明框，按右鍵看完整資訊 | [`app/`](../../ro_client/src/app/README.md) `client_items.cpp`；[`windows/`](../../ro_client/src/windows/README.md) `item_tooltip.cpp`、`item_source.hpp` |
+
+## 外掛與自動遊玩
+
+外掛視窗、同意框、緊急停止和自動遊玩程式 ro-agent 的說明放在開發文件：[262 外掛平台](../2-dev/26-agent/262-client-plugin-platform.md)、[263 自動遊玩](../2-dev/26-agent/263-client-agent.md)。玩家的使用說明在 [ro_agent/README](../../ro_agent/README.md)。
 
 [回文件總索引](../README.md)

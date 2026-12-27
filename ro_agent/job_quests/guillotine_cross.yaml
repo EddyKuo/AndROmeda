@@ -1,0 +1,376 @@
+# 十字斬首者三轉（刺客、十字刺客都從這裡轉）。中文是 client 畫面上的字（dist/data/tables/twro_text.tsv）。
+# 公會總部 job3_guil01 是一張圖裡六個互不相通的房間，用 region 分：入口、酒館、走廊、梅雪、艾絲緹妲、貝爾卡塞。
+# 走廊的四個門要看任務進度才讓人過，client 的導航不認得，所以寫成 do: warp。
+job: Guillotine_Cross
+also: [Guillotine_Cross_T]
+name: 十字斬首者
+from: [Assassin_Cross, Assassin]
+ready: true
+script: npc/re/jobs/3-1/guillotine_cross.txt
+more_scripts: [npc/re/warps/other/jobquests.txt]
+quest_ids: [7091, 7096, 7097, 7098, 7099, 7101, 7102, 7103, 7104, 7105, 7106, 7107, 7108, 7109, 7110, 7111, 7112, 7113, 7114]
+pre:
+  base_level: 99
+  job_level: 50
+  skill_points: 0
+  sex: any
+  zeny: 0
+  bring: []
+  empty_handed: false
+  not_reborn: >-
+    沒有轉生的刺客 HP 太低，十字斬首者的宅邸那關很難過（實測每次都倒在裡面），建議先轉生成十字刺客再轉。
+    只寫 job_change: 十字斬首者，中間的轉生就會自動補上
+never_sell: [6150]
+steps:
+# ---- 房間裡的門。先寫，因為站在哪一間決定下一步往哪走 ----
+- name: 離開梅雪的房間
+  when: {quest_any: [7103, 7109, 7096, 7097, 7098, 7099], region: &mayshell_room {map: job3_guil01, x: [6, 19], y: [4, 23]}}
+  do: warp
+  npc: {name: ~, unit: ~, map: job3_guil01, x: 11, y: 4, touch: true}
+  back: [12, 8]
+  next: {region: &corridor {map: job3_guil01, x: [48, 65], y: [44, 55]}, at: [51, 50]}
+  source: more_scripts gate_to_guil08
+- name: 離開艾絲緹妲的房間
+  when: {quest: 7107, region: &estillda_room {map: job3_guil01, x: [74, 87], y: [6, 27]}}
+  do: warp
+  npc: {name: ~, unit: ~, map: job3_guil01, x: 79, y: 27, touch: true}
+  back: [79, 23]
+  next: {region: *corridor, at: [51, 50]}
+  source: more_scripts gate_to_guil10
+- name: 從走廊回酒館
+  when: {quest_any: [7103, 7107, 7109], region: *corridor}
+  do: warp
+  npc: {name: ~, unit: ~, map: job3_guil01, x: 65, y: 50, touch: true}
+  back: [61, 50]
+  next: {region: &pub {map: job3_guil01, x: [64, 91], y: [74, 97]}, at: [83, 77]}
+  source: more_scripts gate_to_guil06
+
+- name: 從入口進酒館
+  when: {quest_any: [7101, 7102, 7103, 7106, 7108, 7111, 7096, 7097, 7098, 7099], region: {map: job3_guil01, x: [6, 25], y: [48, 95]}}
+  do: warp   # 妲吾拉站在吧檯後面，不是能走的格子，client 的導航在入口這一間算不出路
+  npc: {name: ~, unit: ~, map: job3_guil01, x: 18, y: 48, touch: true}
+  back: [18, 53]
+  next: {region: *pub, at: [68, 91]}
+  source: more_scripts gate_to_guil03
+
+# ---- 接委託 ----
+- when: {no_quest: true}
+  do: talk
+  npc: {name: 公會會員, map: que_job01, x: 75, y: 96, touch: false}
+  nearest_town: morocc
+  answers:
+  - {zh: "……", en: "....."}
+  - {zh: 是什麼樣的委託？, en: "What is the request?"}
+  - {zh: 我願意做。, en: "I'll do it."}
+  next: {quest: 7101}
+  source: guillotine_cross.txt:25-168
+- when: {quest: 7101}
+  do: talk
+  npc: &daora {name: 妲吾拉, map: job3_guil01, x: 82, y: 95, touch: false}
+  nearest_town: veins
+  answers:
+  - {zh: "......", en: "......"}
+  next: {quest: 7102}
+  source: guillotine_cross.txt:241-310
+- when: {quest: 7102, region: *mayshell_room}
+  do: talk
+  npc: &mayshell {name: 梅雪, map: job3_guil01, x: 16, y: 20, touch: false}
+  needs_room: &room {slots: 2, weight: 100}
+  answers:
+  - {zh: 好……, en: "Ok..."}
+  next: {quest: 7103}
+  source: guillotine_cross.txt:844-895
+- when: {quest: 7102, region: *corridor}
+  do: warp
+  npc: &to_mayshell {name: ~, unit: ~, map: job3_guil01, x: 51, y: 55, touch: true}
+  back: [51, 51]
+  next: {region: *mayshell_room, at: [12, 7]}
+  source: guillotine_cross.txt:3820-3836
+- when: {quest: 7102}
+  do: warp
+  npc: &to_corridor {name: ~, unit: ~, map: job3_guil01, x: 80, y: 77, touch: true}
+  nearest_town: veins
+  back: [80, 81]
+  next: {region: *corridor, at: [60, 50]}
+  source: guillotine_cross.txt:3807-3819
+
+# ---- 埋伏艾絲緹妲。玫麗莎說的時間要等 50 分鐘，沒抓到再等 10 分鐘 ----
+- when: {quest_any: [7104, 7105], timer: running}
+  do: wait
+  text: 等艾絲緹妲經過死巷
+  source: guillotine_cross.txt:2093-2098；quest_db.yml 7104、7105
+- name: 在死巷抓住艾絲緹妲
+  when: {quest_any: [7104, 7105], timer: over}
+  unseen: DEX＋ASPD＋CRI 超過 209 一定抓得到，不到 191 是三分之一，沒抓到變 7105。
+  do: talk
+  npc: {name: ~, unit: ~, map: veins, x: 337, y: 284, touch: true}   # 踩進 334-340, 281-287
+  nearest_town: veins
+  back: [337, 276]
+  retry: 5
+  answers:
+  - {zh: 發動奇襲。, en: "Make a surprise attack."}
+  - {zh: 是誰派妳來的？, en: "Who sent you?"}
+  - {zh: 安慰她。, en: "Calm her down."}
+  - {zh: 你們約什麼時候見面？, en: "When are you supposed to meet?"}
+  next: {quest: 7106}
+  source: guillotine_cross.txt:2090-2201
+- when: {quest: 7106, order: 2, region: *estillda_room}
+  do: talk
+  npc: {name: 艾絲緹妲, map: job3_guil01, x: 79, y: 15, touch: false}
+  answers:
+  - {zh: 你還好嗎？, en: "Are you ok?"}
+  - {zh: 妳看起來不像菲音斯人, en: "You don't look like you're from Veins"}
+  - {zh: 妳是一個人來的嗎？, en: "You came here with alone?"}
+  - {zh: 妳能告訴我什麼？, en: "What can you tell me?"}
+  - {zh: 妳睡在哪裡？, en: "Where did you sleep?"}
+  - {zh: 你們約什麼時候見面？, en: "When are you supposed to meet?"}
+  next: {quest: 7107}
+  source: guillotine_cross.txt:2213-2330
+- when: {quest: 7106, order: 2, region: *corridor}
+  do: warp
+  npc: &to_the_others {name: ~, unit: ~, map: job3_guil01, x: 51, y: 44, touch: true}
+  back: [51, 48]
+  next: {region: *estillda_room, at: [79, 23]}
+  source: guillotine_cross.txt:3837-3849
+- when: {quest: 7106, order: 2}
+  do: warp
+  npc: *to_corridor
+  nearest_town: veins
+  back: [80, 81]
+  next: {region: *corridor, at: [60, 50]}
+  source: guillotine_cross.txt:3807-3819
+- when: {quest: 7106}
+  unseen: 報告過了沒有，任務紀錄看不出來。再說一次她只會說艾絲緹妲在房間裡，沒有壞處。
+  do: talk
+  npc: *daora
+  nearest_town: veins
+  answers:
+  - {zh: 對，我說了。, en: "Yes,I did."}
+  - {zh: 不，我只是保護……, en: "No, I just protect..."}
+  next: {quest: 7106, order: 2}
+  source: guillotine_cross.txt:340-377
+
+# ---- 地下倉庫的蒲公英幹部。要等 3 小時 ----
+- name: 地下倉庫，打倒蒲公英幹部，拿宅邸鑰匙
+  when: {quest: 7107, map: job3_guil02}
+  do: trial
+  trial_data:
+    kind: errand
+    map: job3_guil02
+    start: [34, 44]
+    limit_s: 295
+    acts:
+    - {text: 走向穿黑衣的男子, to: [48, 43], near: 1, treads: true, calls: 2031}   # 踩進 47-55, 39-47
+    - {text: 打倒蒲公英幹部, kill: [2031], to: [48, 43], near: 6, then: [49, 43]}
+    - {text: 搜他的身上, to: [49, 43], speaks: true, last: true}
+  answers:
+  - {zh: "......", en: "......"}
+  - {zh: 你昏頭了……, en: "You lost your head..."}
+  next: {quest: 7108}
+  source: guillotine_cross.txt:2371-2535
+- when: {quest: 7107, timer: running}
+  do: wait
+  text: 等到地下倉庫會合的時間
+  source: guillotine_cross.txt:2355-2358；quest_db.yml 7107
+- when: {quest: 7107, timer: over}
+  do: talk
+  npc: {name: ~, unit: ~, map: veins, x: 206, y: 56, touch: true}   # 踩進 205-207, 55-57
+  nearest_town: veins
+  needs_room: *room
+  back: [206, 62]
+  retry: 20
+  wait_s: 30           # 裡面有別人時門鎖著
+  answers:
+  - {zh: 進去。, en: "Go inside."}
+  next: {map: job3_guil02}
+  source: guillotine_cross.txt:2332-2369
+
+# ---- 鑰匙是誰的 ----
+- when: {quest: 7108, order: 2, region: *mayshell_room}
+  do: talk
+  npc: *mayshell
+  needs_room: *room
+  answers:
+  - {zh: 把鑰匙交給他。, en: "Give a key to him."}
+  next: {quest: 7109}
+  source: guillotine_cross.txt:916-957
+- when: {quest: 7108, order: 2, region: *corridor}
+  do: warp
+  npc: *to_mayshell
+  back: [51, 51]
+  next: {region: *mayshell_room, at: [12, 7]}
+  source: guillotine_cross.txt:3820-3836
+- when: {quest: 7108, order: 2}
+  do: warp
+  npc: *to_corridor
+  nearest_town: veins
+  back: [80, 81]
+  next: {region: *corridor, at: [60, 50]}
+  source: guillotine_cross.txt:3807-3819
+- when: {quest: 7108}
+  unseen: 問過沒有，任務紀錄看不出來。再問一次沒有壞處。
+  do: talk
+  npc: {name: 俄斯特 拉發, map: ra_in01, x: 175, y: 196, touch: false}
+  nearest_town: rachel
+  answers:
+  - {zh: 您認得這把鑰匙嗎？, en: "Do you know this key?"}
+  - {zh: 我只是撿到的。, en: "I just picked it up."}
+  - {zh: 我要找出它的主人。, en: "I'm going to find the owner."}
+  - {zh: 這樣就夠了。, en: "That should be enough."}
+  next: {quest: 7108, order: 2}
+  source: guillotine_cross.txt:2583-2660
+
+# ---- 宅邸。圍欄的洞在左上，沿著北牆走到底往南，後門進去就是祭司 ----
+- name: 潛入宅邸，解決拉赫的祭司，從後門離開
+  when: {quest: 7110, map: job3_guil03}
+  do: trial
+  trial_data:
+    kind: errand
+    map: job3_guil03
+    start: [22, 70]
+    limit_s: 900
+    guards: [1866, 1985]
+    sees: [1866]              # 狗看得到隱身的人，追上來就先打掉。守衛有 45000 HP，看不到隱身的人，不用打
+    acts:
+    - {text: 鑽過鐵絲網, to: [54, 79], near: 0, treads: true, carries: [57, 79]}
+    - {text: 沿北牆走到最東邊, to: [131, 76], near: 3, cloaked: true}    # 不經過 97-99, 42-68 的窗下，那裡會叫出守衛
+    # 後門（133,52）和屋內（117,51）的守衛點各管前後左右 5 格，隱身的人走過去不會觸發，被看到就各跑出 4 個守衛和 2 隻狗
+    - {text: 往南走進後門, to: [126, 51], near: 2, cloaked: true}
+    - {text: 繞到祭司背後, to: [110, 53], near: 1, cloaked: true}     # x 要在 111 以下，出了屋內守衛的範圍才現身
+    - {text: 找拉赫的祭司, to: [111, 51], speaks: true, calls: 2030}
+    - {text: 打倒拉赫的祭司, kill: [2030], to: [110, 53], near: 1}
+    - {text: 從後門出去找倫札克, to: [146, 70], last: true, speaks: true, cloaked: true}
+  answers:
+  - {zh: 鑽進空隙。, en: "Climb into the space."}
+  next: {quest: 7111}
+  source: guillotine_cross.txt:2747-3591
+- when: {quest_any: [7109, 7110]}
+  do: talk
+  npc: {name: 少女, map: ve_fild02, x: 330, y: 384, touch: false}
+  stock_up: true       # 祭司有 240500 HP，要打兩分鐘左右
+  nearest_town: ve_fild02
+  retry: 40
+  wait_s: 30           # 宅邸一次一個人。上一次死在裡面，要等滿 15 分鐘才會重新開放
+  answers:
+  - {zh: 我知道了。, en: "I got it."}
+  next: {quest: 7110, map: job3_guil03}
+  source: guillotine_cross.txt:2668-2745
+
+# ---- 評分、轉職 ----
+- when: {quest: 7111, region: *mayshell_room}
+  do: talk
+  npc: *mayshell
+  needs_room: *room
+  answers: []
+  next: {quest_any: [7096, 7097, 7098, 7099]}
+  source: guillotine_cross.txt:962-1081
+- when: {quest: 7111, region: *corridor}
+  do: warp
+  npc: *to_mayshell
+  back: [51, 51]
+  next: {region: *mayshell_room, at: [12, 7]}
+  source: guillotine_cross.txt:3820-3836
+- when: {quest: 7111}
+  do: warp
+  npc: *to_corridor
+  nearest_town: veins
+  back: [80, 81]
+  next: {region: *corridor, at: [60, 50]}
+  source: guillotine_cross.txt:3807-3819
+- when: {quest_any: [7096, 7097, 7098, 7099], region: &bercasell_room {map: job3_guil01, x: [138, 151], y: [40, 61]}}
+  do: talk
+  npc: {name: 貝爾卡塞, map: job3_guil01, x: 148, y: 53, touch: false}
+  needs_room: *room
+  answers:
+  - {zh: 我想成為十字斬首者。, en: "I want to be a Guillotine Cross."}
+  - {zh: 好，幫我轉職。, en: "Yes, change my job."}
+  next: {job: Guillotine_Cross}
+  gives: [{item: 2795, count: 1}, {item: 5755, count: 1}]
+  source: guillotine_cross.txt:3594-3757
+- when: {quest_any: [7096, 7097, 7098, 7099], region: *corridor}
+  do: warp
+  npc: *to_the_others
+  back: [51, 48]
+  next: {region: *bercasell_room, at: [144, 57]}
+  source: guillotine_cross.txt:3837-3849
+- when: {quest_any: [7096, 7097, 7098, 7099]}
+  do: warp
+  npc: *to_corridor
+  nearest_town: veins
+  back: [80, 81]
+  next: {region: *corridor, at: [60, 50]}
+  source: guillotine_cross.txt:3807-3819
+
+# ---- 三個目擊者。這幾個任務（7091、7112-7114）之後一直留在任務紀錄裡，所以排在後面 ----
+- name: 找玫麗莎問人在哪裡
+  when: {quest: 7114}
+  unseen: 三份情報對起來才算（變數，任務紀錄看不出來）。玫麗莎不理人時，再找馬特莉重對一次。
+  do: talk
+  retry: 4
+  stops:
+  - npc: &melissa {name: 少女, map: veins, x: 223, y: 180, touch: false}
+    nearest_town: veins
+    answers:
+    - {zh: 你知道些什麼嗎？, en: "Do you know something?"}
+    - {zh: 交給我吧。, en: "Let me do it."}
+    - {zh: 女生, en: "A girl"}
+    - {zh: 淺黃色, en: "Light yellowish"}
+    - {zh: 年輕。, en: "Young."}
+    - {zh: 摸摸玫麗莎的頭。, en: "Pat Melissa on the head."}
+  - npc: &madelle {name: 外場服務生, map: ve_in, x: 228, y: 108, touch: false}
+    nearest_town: veins
+    answers: &summary
+    - {zh: 來吧。, en: "Do it."}
+    - {zh: 住處不明, en: "The residence is unclear"}
+    - {zh: 馬特莉看到的是 2……, en: "Madelle witnessed 2..."}
+  next: {quest: 7104}
+  source: guillotine_cross.txt:170-240、:1919-2088
+- when: {quest: 7113}
+  do: talk
+  npc: {name: 義警, map: veins, x: 291, y: 215, touch: false}
+  nearest_town: veins
+  answers:
+  - {zh: 你認識托羅班嗎？, en: "Do you know Trovan?"}
+  - {zh: 確認情報。, en: "Check information."}
+  - {zh: 住處不明, en: "The residence is unclear"}
+  - {zh: 馬特莉看到的是 2……, en: "Madelle witnessed 2..."}
+  next: {quest: 7114, keep: true}
+  source: guillotine_cross.txt:1545-1650
+- when: {quest: 7112}
+  do: talk
+  npc: {name: 年輕商人, map: ve_in, x: 246, y: 303, touch: false}
+  nearest_town: veins
+  answers:
+  - {zh: 你認識格雷布嗎？, en: "Do you know Crave?"}
+  - {zh: 你這幾天有看到陌生人嗎？, en: "Did you see a stranger these past days?"}
+  - {zh: 來吧。, en: "Do it."}
+  next: {quest: 7113, keep: true}
+  source: guillotine_cross.txt:1349-1440
+- when: {quest: 7091}
+  do: talk
+  npc: *madelle
+  nearest_town: veins
+  answers:
+  - {zh: 妳是……, en: "You are..."}
+  - {zh: 我在找馬特莉……, en: "I'm looking for Madelle..."}
+  - {zh: 有沒有可疑的客人？, en: "Was there a suspicious guest?"}
+  - {zh: 可以跟我說說他們的事嗎？, en: "Can you tell me about them?"}
+  - {zh: 來吧。, en: "Do it."}
+  next: {quest: 7112, keep: true}
+  source: guillotine_cross.txt:1116-1196
+
+# ---- 打聽消息，請妲吾拉幫忙（只多一個任務紀錄，評分不影響轉職）。7103 在問目擊者時還在，所以排在他們後面 ----
+- when: {quest: 7103}
+  unseen: 第一次只是開場，第二次才問要不要幫忙。
+  do: talk
+  npc: *daora
+  nearest_town: veins
+  retry: 4
+  answers:
+  - {zh: 給我 1 杯。, en: "Give me 1 glass."}
+  - {zh: 請她幫忙。, en: "Ask for help."}
+  next: {quest: 7091, keep: true}
+  source: guillotine_cross.txt:391-464
+reward:
+- {item: 5755, count: 1}
+- {item: 2795, count: 1}

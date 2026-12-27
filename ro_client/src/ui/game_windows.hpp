@@ -22,6 +22,7 @@
 #include "windows/world_info_windows.hpp"
 #include "windows/memorial_window.hpp" // memorial
 #include "windows/bg_queue_window.hpp" // bg_queue
+#include "windows/plugin_ui_window.hpp" // plugins
 
 #include <SDL3/SDL_keycode.h>
 
@@ -74,6 +75,8 @@ public:
     MemorialWindow memorial;
     // Battleground queue window (bg_queue_window.hpp; bg_queue).
     BgQueueWindow bg_queue;
+    // The plugin window, the plugins' panels and map marks (plugin_ui_window.hpp; plugins).
+    PluginUi plugin_ui;
     // Announce bar, item obtain box, map name, item information, whisper
     // boxes, Private Airship, prompts, forging materials, slot machine
     // (partials_windows.hpp).
@@ -104,6 +107,9 @@ public:
     [[nodiscard]] static std::vector<std::string> layer_keys();
     [[nodiscard]] static bool owns_layer(std::string_view key);
     [[nodiscard]] bool layer_contains(std::string_view key, float x, float y) const;
+    // The item a group's top window shows under a point (hover box and
+    // right click, client_items.cpp).
+    [[nodiscard]] std::optional<item_tooltip::Source> item_at(std::string_view key, float x, float y) const;
 
     // --- ui-polish (ui_polish_windows.cpp) ---
     // BasicInfo's menu buttons, under main.cpp's basic information box

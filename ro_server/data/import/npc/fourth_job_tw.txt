@@ -1,0 +1,123 @@
+//===== ro_server：普隆德拉的四轉轉職官 ==============================
+//= ro_server 自有的 NPC，自己寫的腳本（227-csharp-server-prd.md「刻意不同」）。
+//= rAthena 沒有四轉（魂靈師除外）和拳皇、獵靈士的轉職腳本，由這位 NPC 直接轉職，不用解任務。
+//= 條件和獎勵照官方：基本 200、職業 70（召喚師 60），轉生過的三轉，技能點用完，下坐騎；給沙漏項鍊。
+//= 出處見 docs/5-research/53-server/536-fourth-job-change.md。
+//====================================================================
+prontera,160,38,4	script	四轉轉職官#tw_fourth	4_F_VALKYRIE2,{
+	// One row for each job we take: what it is now, what it becomes, the base and the job level, and the new name.
+	setarray .@from,
+		Job_Rune_Knight_T, Job_Royal_Guard_T, Job_Warlock_T, Job_Sorcerer_T, Job_Ranger_T,
+		Job_Minstrel_T, Job_Wanderer_T, Job_Arch_Bishop_T, Job_Sura_T, Job_Mechanic_T,
+		Job_Genetic_T, Job_Guillotine_Cross_T, Job_Shadow_Chaser_T,
+		Job_Star_Emperor, Job_Soul_Reaper, Job_Kagerou, Job_Oboro, Job_Rebellion, Job_Super_Novice_E, Job_Summoner,
+		Job_Star_Gladiator, Job_Soul_Linker;
+	setarray .@to,
+		Job_Dragon_Knight, Job_Imperial_Guard, Job_Arch_Mage, Job_Elemental_Master, Job_Windhawk,
+		Job_Troubadour, Job_Trouvere, Job_Cardinal, Job_Inquisitor, Job_Meister,
+		Job_Biolo, Job_Shadow_Cross, Job_Abyss_Chaser,
+		Job_Sky_Emperor, Job_Soul_Ascetic, Job_Shinkiro, Job_Shiranui, Job_Night_Watch, Job_Hyper_Novice, Job_Spirit_Handler,
+		Job_Star_Emperor, Job_Soul_Reaper;
+	setarray .@name$,
+		"盧恩龍爵（Dragon Knight）", "帝國聖衛軍（Imperial Guard）", "禁咒魔導士（Arch Mage）",
+		"元素支配者（Elemental Master）", "風鷹狩獵者（Windhawk）",
+		"天籟頌者（Troubadour）", "樂之舞靈（Trouvere）", "樞機主教（Cardinal）", "聖裁者（Inquisitor）", "機甲神匠（Meister）",
+		"生命締造者（Biolo）", "十字影武（Shadow Cross）", "深淵追跡者（Abyss Chaser）",
+		"天帝（Sky Emperor）", "契靈士（Soul Ascetic）", "流浪忍者（Shinkiro）", "疾風忍者（Shiranui）",
+		"夜行使（Night Watch）", "終極初學者（Hyper Novice）", "魂靈師（Spirit Handler）",
+		"拳皇（Star Emperor）", "獵靈士（Soul Reaper）";
+	.@thirds = 20; // rows from here on are third jobs
+
+	.@row = inarray(.@from, Class);
+	mes "[四轉轉職官]";
+	if (.@row < 0) {
+		if (inarray(.@to, Class) >= 0) {
+			mes "你已經是四轉職業了，我沒有什麼可以再教你的。";
+			mes "特性素質點和新的技能點，記得分配。";
+			close;
+		}
+		if ((eaclass() & EAJL_THIRD) && !(eaclass() & (EAJL_UPPER | EAJL_FOURTH))) {
+			mes "你的三轉不是轉生之後轉的。";
+			mes "只有^0000FF轉生過^000000的三轉職業才能四轉。";
+			close;
+		}
+		mes "我能替這些人直接轉職：";
+		mes "‧轉生過的三轉職業，轉成四轉。";
+		mes "‧拳皇、獵靈士、日影忍者、月影忍者、叛亂者、擴充型超級初學者和召喚師，轉成各自的四轉。";
+		mes "‧拳聖轉成拳皇，悟靈士轉成獵靈士。";
+		next;
+		mes "[四轉轉職官]";
+		mes "四轉要基本等級 200、職業等級 70，召喚師是職業等級 60。";
+		mes "拳皇和獵靈士要基本等級 99、職業等級 50。";
+		mes "等你的職業和等級都到了，再來找我。";
+		close;
+	}
+
+	.@third = .@row >= .@thirds;
+	.@base = .@third ? 99 : 200;
+	.@job = .@third ? 50 : (Class == Job_Summoner ? 60 : 70);
+
+	mes "你下一個職業是^0000FF" + .@name$[.@row] + "^000000。";
+	.@wrong = 0;
+	if (BaseLevel < .@base) {
+		mes "‧基本等級要 " + .@base + "，你現在是 " + BaseLevel + "。";
+		.@wrong++;
+	}
+	if (JobLevel < .@job) {
+		mes "‧職業等級要 " + .@job + "，你現在是 " + JobLevel + "。";
+		.@wrong++;
+	}
+	if (SkillPoint > 0) {
+		mes "‧技能點要用完，你還有 " + SkillPoint + " 點。";
+		.@wrong++;
+	}
+	if (checkriding() || checkdragon() || checkmadogear() || ismounting() || checkoption(Option_Wugrider)) {
+		mes "‧要先下坐騎。";
+		.@wrong++;
+	}
+	if (!.@third && !checkweight(490087, 1)) {
+		mes "‧背包要空一格，放得下沙漏項鍊。";
+		.@wrong++;
+	}
+	if (.@wrong) {
+		mes "都做到之後，再來找我。";
+		close;
+	}
+
+	mes "條件都符合了，不用解任務，我現在就能替你轉職。";
+	next;
+	mes "[四轉轉職官]";
+	mes "‧職業等級會從 1 重新開始，學會的技能都留著。";
+	if (!.@third)
+		mes "‧會多出特性素質點，還會拿到一條沙漏項鍊。";
+	mes "‧轉職之後^FF0000不能變回來^000000。";
+	mes "要轉職成" + .@name$[.@row] + "嗎？";
+	next;
+	if (select("是，現在就轉職:我再想想") == 2) {
+		mes "[四轉轉職官]";
+		mes "不急，想好了再來。";
+		close;
+	}
+
+	// What was checked may have changed while the menu was open.
+	if (Class != .@from[.@row] || BaseLevel < .@base || JobLevel < .@job || SkillPoint > 0
+	    || (!.@third && !checkweight(490087, 1))
+	    || checkriding() || checkdragon() || checkmadogear() || ismounting() || checkoption(Option_Wugrider)) {
+		mes "[四轉轉職官]";
+		mes "你的狀況和剛才不一樣了，請再跟我說一次。";
+		close;
+	}
+	jobchange .@to[.@row];
+	if (!.@third)
+		getitem 490087, 1; // 4th_Q_Necklace, what every official quest gives
+	specialeffect2 EF_ANGEL2;
+	mes "[四轉轉職官]";
+	mes "恭喜，你現在是^0000FF" + .@name$[.@row] + "^000000了。";
+	if (!.@third)
+		mes "特性素質點在能力值視窗裡分配。";
+	close;
+
+OnInit:
+	questinfo(QTYPE_JOB, QMARK_YELLOW, "BaseLevel >= 200 && SkillPoint == 0 && (JobLevel >= 70 && (Class >= Job_Rune_Knight_T && Class <= Job_Guillotine_Cross_T || Class >= Job_Royal_Guard_T && Class <= Job_Shadow_Chaser_T || Class == Job_Star_Emperor || Class == Job_Soul_Reaper || Class == Job_Kagerou || Class == Job_Oboro || Class == Job_Rebellion || Class == Job_Super_Novice_E) || JobLevel >= 60 && Class == Job_Summoner)");
+	end;
+}

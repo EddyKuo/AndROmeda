@@ -1,0 +1,451 @@
+# 武道家（武僧）二轉。step 由上往下比對，先符合的先做（同一個任務編號會再用 map、area、has 分開）。
+# 中文是 client 最後顯示的字（dist/twro_text.tsv）。表裡標 {keep} 或沒有的句子畫面上是英文，zh 就照寫英文。
+# README 沒有的欄位：
+#   fail：做錯或條件不夠時會怎樣。
+# npc.name 是頭上的名字；對話框第一行的名字不同時寫在 speaker。
+job: Monk
+name: 武道家
+from: Acolyte
+quest_ids: [3016, 3017, 3018, 3019, 3020, 3021, 3022, 3023, 3024, 3025, 3026, 3027, 3028, 3029, 3031, 3032]   # 沒有 3030
+ready: true
+script: npc/jobs/2-2/monk.txt   # npc/scripts_jobs.conf:31 載入；npc/re 沒有另一份
+player: 材料隨機抽一組，不能重抽；馬拉松約要跑 37 分鐘。身上的綠色藥水最後會全部喝掉，想留就先存倉庫。
+pre:
+  skill_points: 0        # 長老每次說話都先查，有剩就不理人
+  sex: any
+  other: []              # Job 40 就能報名。轉生過的角色不能走這條
+  bring: []              # 材料是七組隨機抽一組，抽到才知道
+  empty_handed: false
+  zeny: 0
+  # 沒有負重、裝備或手推車的條件。只有最後一步：身上不能有任何綠色藥水（506），自己帶的也算
+steps:
+# 去修道院：免費傳送師到 prt_fild03，走到 (371,256) 進 prt_monk (25,248)。傳送師不能直達 prt_monk、monk_in、monk_test。
+# prt_monk 的 (59,247) 前後 x53-65、y245-249 是守門修道僧的感應區，每次經過都會跳對話，按關閉就好。
+# 還沒報名時那段是「竟敢踏進這棟神聖的建築」，沒有選單，也不會報名；要再點他一次才會問名字。
+- when: {no_quest: true}
+  unseen: |
+    第一次來會先叫你報名字和職業等級（第一組選單），再問來做什麼。
+    以前選過「參觀」或 Job 不夠時來過的人，只會出現「我想成為武道家。」那一個選單（結尾是句號，不是刪節號）。
+  do: talk
+  npc: {name: 修道僧, speaker: 道虎布, map: prt_monk, x: 59, y: 247, touch: false}
+  nearest_town: prt_fild03
+  answers:
+  - {zh: 告訴他。, en: "Tell him."}                              # 選「不理他。」會被丟回 prt_fild03 (357,256)
+  - {zh: 我想成為武道家……, en: "I wish to become a monk..."}
+  - {zh: 我想成為武道家。, en: "I wish to become a monk."}
+  inputs: []
+  gives: []
+  next: {quest: 3016}
+  fail: Job 不到 40 會說「你看起來還沒準備好成為武道家」，沒有任務，以後再來
+  source: monk.txt:40-150
+
+- when: {quest: 3016}
+  do: talk
+  npc: {name: 長老, map: monk_in, x: 99, y: 58, touch: false}
+  nearest_town: prt_fild03   # prt_monk (245,106) 進 monk_in (98,30)；出來走 (98,27)
+  answers:
+  - {zh: 是。, en: "Yes."}
+  inputs: []
+  gives: []
+  next: {quest_any: [3017, 3018, 3019, 3020, 3021, 3022, 3023]}   # 隨機一組，不能重抽
+  fail: 技能點沒用完會說「如果還有沒用掉的技能點數，轉職時會全部消失」，任務不動
+  source: monk.txt:326-414
+
+# ---- 七組材料。抽到哪一組看任務編號 ----
+# 3021、3022、3023 任務視窗的說明文字抄到別組，清單欄才是對的；一律以任務編號為準。
+# chance_pct 是 mob_db 的原始機率，伺服器倍率 1 倍。等級差會再打折（db/re/level_penalty.yml）：
+# 差 4-6 級 90%、7-9 級 80%、10-12 級 70%、13-15 級 60%、16 級以上 50%。
+# 伊甸園市集的鍊金術師艾爾（paramk 80,104）沒有賣 905 和 7033：npc/re/merchants 的清單裡沒有，其他商店也買不到，所以只能打。
+# few: true 是那張圖只有 4-6 株，比產生程式要的 10 隻少，但走得到、附近的怪也弱，值得輪流去採。
+# 遇難船（treasure_n1、treasure_n2）的草 50 秒就重生，但不能用：免費傳送師放人的房間是封死的，只占整張圖的 1% 和 19%。
+- when: {quest: 3017, has: {938: 5, 1055: 10, 511: 20}}
+  do: talk
+  npc: {name: 長老, map: monk_in, x: 99, y: 58, touch: false}
+  nearest_town: prt_fild03
+  answers: []
+  inputs: []
+  gives: []
+  next: {quest: 3024}
+  source: monk.txt:415-445
+- when: {quest: 3017}
+  do: gather
+  items:
+  - {item: 938, count: 5, from: [{monster: 1031, map: pay_fild04, amount: 141, chance_pct: 60}, {monster: 1031, map: prt_fild02, amount: 40, chance_pct: 60}, {monster: 1031, map: prt_fild03, amount: 38, chance_pct: 60}], shop: ~}   # 粘稠液體；波波利 Lv30 HP489，不主動打人
+  - {item: 1055, count: 10, from: [{monster: 1127, map: moc_fild17, amount: 170, chance_pct: 45}, {monster: 1127, map: moc_fild16, amount: 30, chance_pct: 45}], shop: ~}   # 蚯蚓皮；蚯蚓 Lv63 HP2347 攻擊 194，不主動打人；同圖有主動的泥人 Lv61
+  - {item: 511, count: 20, from: [{monster: 1007, map: prt_fild06, amount: 149, chance_pct: 30}, {monster: 1007, map: pay_fild03, amount: 130, chance_pct: 30}, {monster: 1080, map: ayo_fild01, amount: 10, chance_pct: 35}], shop: ~}   # 綠色藥草；綠棉蟲 Lv6 HP59；綠草每下固定扣 1、HP5，10 秒就重生
+- when: {quest: 3018, has: {942: 20, 1002: 5, 510: 3}}
+  do: talk
+  npc: {name: 長老, map: monk_in, x: 99, y: 58, touch: false}
+  nearest_town: prt_fild03
+  answers: []
+  inputs: []
+  gives: []
+  next: {quest: 3024}
+  source: monk.txt:446-476
+- when: {quest: 3018}
+  do: gather
+  items:
+  - {item: 942, count: 20, from: [{monster: 1057, map: prt_fild03, amount: 127, chance_pct: 45}, {monster: 1057, map: ayo_fild02, amount: 82, chance_pct: 45}], shop: ~}   # 猴子尾巴；溜溜猴 Lv38 HP694，不主動打人。prt_fild03 就是修道院門口那張圖
+  - {item: 1002, count: 5, from: [{monster: 1008, map: gef_fild07, amount: 134, chance_pct: 5}, {monster: 1011, map: gef_fild00, amount: 160, chance_pct: 2}], shop: ~}   # 鐵礦石；蟲蛹 Lv4 HP51 不會動；打折後約 200 隻才有 5 個，是這組最慢的。身上或倉庫有就先用
+  - {item: 510, count: 3, from: [{monster: 1079, map: mjolnir_02, amount: 6, chance_pct: 27.5, few: true}, {monster: 1079, map: mjolnir_01, amount: 5, chance_pct: 27.5, few: true}, {monster: 1079, map: gef_fild02, amount: 4, chance_pct: 27.5, few: true}], shop: ~}   # 藍色藥草；藍草每下固定扣 1、HP10，6 分鐘重生，平均要採 11 株，三張圖輪流採。同圖的怪 Lv21-38
+- when: {quest: 3019, has: {905: 30, 909: 5, 955: 10}}
+  do: talk
+  npc: {name: 長老, map: monk_in, x: 99, y: 58, touch: false}
+  nearest_town: prt_fild03
+  answers: []
+  inputs: []
+  gives: []
+  next: {quest: 3024}
+  source: monk.txt:477-507
+- when: {quest: 3019}
+  do: gather
+  items:
+  - {item: 905, count: 30, from: [{monster: 1020, map: gef_fild04, amount: 125, chance_pct: 80}], shop: ~}   # 植物梗；曼陀羅魔花 Lv13 HP140，不會走路但射程 4
+  - {item: 909, count: 5, from: [{monster: 1002, map: prt_fild08, amount: 87, chance_pct: 70}, {monster: 1113, map: moc_fild07, amount: 214, chance_pct: 70}, {monster: 1011, map: gef_fild04, amount: 25, chance_pct: 20}], shop: ~}   # 傑勒比結晶；波利、土波利；gef_fild04 打植物梗時順便撿蒼蠅的也行
+  - {item: 955, count: 10, from: [{monster: 1105, map: cmd_fild08, amount: 62, chance_pct: 45}, {monster: 1160, map: cmd_fild08, amount: 62, chance_pct: 45}, {monster: 1095, map: cmd_fild08, amount: 62, chance_pct: 45}], shop: ~}   # 昆蟲外殼；cmd_fild08 三種螞蟻共 186 隻，掉率相同，HP 480-537，不主動打人
+- when: {quest: 3020, has: {943: 5, 935: 20, 912: 5}}
+  do: talk
+  npc: {name: 長老, map: monk_in, x: 99, y: 58, touch: false}
+  nearest_town: prt_fild03
+  answers: []
+  inputs: []
+  gives: []
+  next: {quest: 3024}
+  source: monk.txt:508-538
+- when: {quest: 3020}
+  do: gather
+  items:
+  - {item: 943, count: 5, from: [{monster: 1035, map: gef_dun00, amount: 30, chance_pct: 26.68}, {monster: 1067, map: iz_dun02, amount: 60, chance_pct: 5}, {monster: 1035, map: mjolnir_12, amount: 43, chance_pct: 26.68}], shop: ~}   # 堅硬外皮；赤蒼蠅 Lv63 HP1902 攻擊 153，主動、很快、迴避高；這組最難的一項。gef_dun00 其他的怪只有 Lv26-30；mjolnir_12 還有主動的螳螂 Lv65，放最後。iz_dun02 的 1067 Lv48 HP1229，掉得少但打得動
+  - {item: 935, count: 20, from: [{monster: 1011, map: gef_fild00, amount: 160, chance_pct: 70}, {monster: 1042, map: moc_fild13, amount: 140, chance_pct: 45}, {monster: 1094, map: prt_fild04, amount: 111, chance_pct: 30}], shop: ~}   # 堅硬外殼；蒼蠅 Lv5 HP48，最快
+  - {item: 912, count: 5, from: [{monster: 1317, map: cmd_fild02, amount: 162, chance_pct: 21.83}, {monster: 1392, map: prt_fild11, amount: 50, chance_pct: 12.5}], shop: {npc: 商人, map: geffen_in, x: 74, y: 144, price: 360}}   # 剎勒空結晶；直接買：吉芬 (43,85) 進門，5 個 1800 zeny
+- when: {quest: 3021, has: {7053: 5, 509: 10, 508: 10}}
+  do: talk
+  npc: {name: 長老, map: monk_in, x: 99, y: 58, touch: false}
+  nearest_town: prt_fild03
+  answers: []
+  inputs: []
+  gives: []
+  next: {quest: 3024}
+  source: monk.txt:539-569
+- when: {quest: 3021}
+  do: gather
+  items:
+  - {item: 7053, count: 5, from: [{monster: 1391, map: cmd_fild02, amount: 40, chance_pct: 26.68}, {monster: 1273, map: gef_fild03, amount: 160, chance_pct: 23.28}, {monster: 1254, map: cmd_fild07, amount: 116, chance_pct: 15}], shop: ~}   # 賽依伐；啤酒企鵝 Lv45 HP982，還會掉黃色藥草 17.5%；獸人女戰士主動、隻數最多
+  - {item: 509, count: 10, from: [{monster: 1082, map: pay_dun02, amount: 6, chance_pct: 27.5, few: true}, {monster: 1082, map: orcsdun01, amount: 5, chance_pct: 27.5, few: true}, {monster: 1082, map: gef_dun01, amount: 10, chance_pct: 27.5}], shop: ~}   # 白色藥草；白草每下固定扣 1、HP7，3 分鐘重生，平均要採 37 株，這組最慢的一項。pay_dun02、orcsdun01 的怪多半 Lv34-59，有些會主動打人。gef_dun01 有主動的夢魘 Lv69，走得到的又不到 10 株，產生程式不會用
+  - {item: 508, count: 10, from: [{monster: 1081, map: moc_fild13, amount: 15, chance_pct: 27.5}, {monster: 1391, map: cmd_fild02, amount: 40, chance_pct: 17.5}], shop: ~}   # 黃色藥草；黃草 3 分鐘重生，同圖的鋼鐵蒼蠅 Lv48 會主動打人
+- when: {quest: 3022, has: {913: 10, 948: 5, 7033: 20}}
+  do: talk
+  npc: {name: 長老, map: monk_in, x: 99, y: 58, touch: false}
+  nearest_town: prt_fild03
+  answers: []
+  inputs: []
+  gives: []
+  next: {quest: 3024}
+  source: monk.txt:570-600
+- when: {quest: 3022}
+  do: gather
+  items:
+  - {item: 913, count: 10, from: [{monster: 1005, map: prt_sewb1, amount: 66, chance_pct: 27.5}, {monster: 1005, map: moc_pryd01, amount: 72, chance_pct: 27.5}], shop: ~}   # 蝙蝠牙；吸血蝙蝠 Lv24 HP330，不主動打人
+  - {item: 948, count: 5, from: [{monster: 1060, map: pay_fild07, amount: 174, chance_pct: 45}, {monster: 1060, map: mjolnir_01, amount: 23, chance_pct: 45}], shop: ~}   # 熊掌；大腳熊 Lv29 HP506
+  - {item: 7033, count: 20, from: [{monster: 1085, map: mjolnir_09, amount: 11, chance_pct: 50}, {monster: 1085, map: prt_fild10, amount: 16, chance_pct: 50}, {monster: 1077, map: mjolnir_06, amount: 100, chance_pct: 45}], shop: ~}   # 毒魔菇芽孢；紅菇每下固定扣 1、HP5，mjolnir_09 3 分鐘重生，同圖的怪只有 Lv8-14；毒魔菇 Lv26 HP379 主動
+- when: {quest: 3023, has: {1027: 5, 1025: 20, 1042: 10}}
+  do: talk
+  npc: {name: 長老, map: monk_in, x: 99, y: 58, touch: false}
+  nearest_town: prt_fild03
+  answers: []
+  inputs: []
+  gives: []
+  next: {quest: 3024}
+  source: monk.txt:601-631
+- when: {quest: 3023}
+  do: gather
+  items:
+  - {item: 1027, count: 5, from: [{monster: 1103, map: mjolnir_01, amount: 167, chance_pct: 45}, {monster: 1103, map: pay_fild07, amount: 40, chance_pct: 45}], shop: ~}   # 刺蝟尖刺；刺蝟蟲 Lv25 HP319
+  - {item: 1025, count: 20, from: [{monster: 1100, map: mjolnir_10, amount: 194, chance_pct: 45}, {monster: 1100, map: mjolnir_11, amount: 45, chance_pct: 45}], shop: ~}   # 蜘蛛絲；艾斯蜘蛛 Lv47 HP1300，主動、會下毒
+  - {item: 1042, count: 10, from: [{monster: 1099, map: mjolnir_11, amount: 170, chance_pct: 26.68}, {monster: 1099, map: mjolnir_05, amount: 166, chance_pct: 26.68}, {monster: 1100, map: mjolnir_10, amount: 194, chance_pct: 2.5}], shop: ~}   # 昆蟲後腳；艾吉歐蜈蚣 Lv75 HP3570 攻擊 270，主動；七組裡最難的一項，約要 40 隻。打不動就在艾斯蜘蛛身上慢慢等
+- when: {quest_any: [3024, 3025]}
+  unseen: |
+    3024 是第一次，會先問準備好了沒。3025 是念錯過，直接重念一遍。
+    誓詞有三篇，隨機一篇，每篇十句，他一句一頁念完，接著連續十個選單，每個選單都是同樣那十句（順序不同），要照原順序選。
+    不用打字，全部是選項，所以寫在 answers，不是 inputs。
+    選下去的那一句會馬上顯示在對話框，中間沒有「下一頁」，所以每句的 ask 是它的前一句。
+    第一個選單之前最後一頁一定是「et Spiritus Sancti.」，三篇都一樣；那個選單裡只會有其中一篇的第一句。
+  do: talk
+  npc: {name: 道武俠, map: prt_monk, x: 251, y: 255, touch: false}
+  nearest_town: prt_fild03
+  answers:                      # 兩句拉丁文在畫面上是英文字母原文，所以只寫 ask_en
+  - {zh: 是。, en: "Yes."}      # 只有 3024 才問
+  # 第一篇
+  - {zh: "我追尋著", en: "I seek the path", ask_en: "et Spiritus Sancti."}
+  - {zh: "開悟之道。", en: "of enlightenment.", ask: "我追尋著", ask_en: "I seek the path"}
+  - {zh: "我們武道家", en: "We monks", ask: "開悟之道。", ask_en: "of enlightenment."}
+  - {zh: "必將堅守", en: "shall hold true", ask: "我們武道家", ask_en: "We monks"}
+  - {zh: "自己的信仰，", en: "to what we believe", ask: "必將堅守", ask_en: "shall hold true"}
+  - {zh: "並守護他人，", en: "and will help protect others", ask: "自己的信仰，", ask_en: "to what we believe"}
+  - {zh: "憑藉著", en: "through the teachings", ask: "並守護他人，", ask_en: "and will help protect others"}
+  - {zh: "一生所學的教誨。", en: "we learn through our lives.", ask: "憑藉著", ask_en: "through the teachings"}
+  - {zh: "In nomine Patris, et Filii", en: "In nomine Patris, et Filii", ask: "一生所學的教誨。", ask_en: "we learn through our lives."}
+  # 第二篇
+  - {zh: "我誓言奉行", en: "I commit myself to", ask_en: "et Spiritus Sancti."}
+  - {zh: "veritas 與 aequitas。", en: "veritas and aequitas.", ask: "我誓言奉行", ask_en: "I commit myself to"}
+  - {zh: "我將走在", en: "I will follow my path", ask: "veritas 與 aequitas。", ask_en: "veritas and aequitas."}
+  - {zh: "通往開悟與純潔的路上。", en: "to enlightenment and purity.", ask: "我將走在", ask_en: "I will follow my path"}
+  - {zh: "我將以生命", en: "I will protect my", ask: "通往開悟與純潔的路上。", ask_en: "to enlightenment and purity."}
+  - {zh: "守護我的兄弟。", en: "brothers with my life.", ask: "我將以生命", ask_en: "I will protect my"}
+  - {zh: "邪惡永遠無法", en: "Evil shall never be", ask: "守護我的兄弟。", ask_en: "brothers with my life."}
+  - {zh: "在我有生之年得勝。", en: "victorious while I breathe.", ask: "邪惡永遠無法", ask_en: "Evil shall never be"}
+  - {zh: "In nomine Patris, et Filii", en: "In nomine Patris, et Filii", ask: "在我有生之年得勝。", ask_en: "victorious while I breathe."}
+  # 第三篇
+  - {zh: "我們將成為牧者，", en: "And shepherds we shall be,", ask_en: "et Spiritus Sancti."}
+  - {zh: "為了祢，我主，為了祢。", en: "for thee my lord for thee.", ask: "我們將成為牧者，", ask_en: "And shepherds we shall be,"}
+  - {zh: "力量已然降臨", en: "Power hath descended forth", ask: "為了祢，我主，為了祢。", ask_en: "for thee my lord for thee."}
+  - {zh: "自祢的手中，", en: "from the hand", ask: "力量已然降臨", ask_en: "Power hath descended forth"}
+  - {zh: "使我們的雙足迅速", en: "so our feet may swiftly carry", ask: "自祢的手中，", ask_en: "from the hand", nth: 1}   # 這個選單裡同一句出現兩次（第 4、第 6），只有第 4 個算對（monk.txt:1499-1505）
+  - {zh: "執行祢的命令。我們將", en: "out thy command. And we shall", ask: "使我們的雙足迅速", ask_en: "so our feet may swiftly carry"}
+  - {zh: "為祢匯流成河，", en: "flow a river forth to thee and", ask: "執行祢的命令。我們將", ask_en: "out thy command. And we shall"}
+  - {zh: "河中永遠充滿靈魂。", en: "teeming with souls shall it ever be", ask: "為祢匯流成河，", ask_en: "flow a river forth to thee and"}
+  - {zh: "In nomine Patris, et Filii", en: "In nomine Patris, et Filii", ask: "河中永遠充滿靈魂。", ask_en: "teeming with souls shall it ever be"}
+  - {zh: "et Spiritus Sancti.", en: "et Spiritus Sancti.", ask_en: "In nomine Patris, et Filii"}   # 三篇共用的最後一句
+  inputs: []
+  gives: []
+  next: {quest: 3026}
+  fail: 十句全對才過。錯了會說「看來你沒有專心聽……」，任務留在 3025，馬上可以再找他，沒有次數限制
+  source: monk.txt:906-1684
+
+- when: {quest: 3026}
+  do: talk
+  npc: {name: 富海, map: prt_monk, x: 57, y: 179, touch: false}
+  nearest_town: prt_fild03
+  answers:
+  - {zh: ……打擾一下……？, en: "...excuse me...?"}
+  - {zh: 是道武俠叫我來的。, en: "Touha sent me."}
+  - {zh: 我們念誦了神聖的誓詞。, en: "We recited a holy pledge."}
+  - {zh: 他改造了我的身體。, en: "He modified my body."}
+  - {zh: 馬拉松, en: "Marathon"}     # 一律選這個，理由寫在下一節。另一個是「採香菇」(Gathering mushrooms)，變 3027
+  inputs: []
+  gives: []
+  next: {quest: 3028}
+  fail: 選錯只是結束對話，再找他一次就好
+  source: monk.txt:1685-1810
+
+# ---- 耐力測驗：馬拉松 3028 或採香菇 3027，過一個就好 ----
+# agent 一律跑馬拉松：約 37 分鐘，但是沒有怪、沒有時限、路線固定，踩錯只是那一圈重跑。
+# 採香菇約 20-25 分鐘，可是香菇隨機長在整張圖，要打 1500 下左右，還有盜蟲搶東西、別的考生分香菇，所以沒做。
+# 圈數不用數：伺服器自己記，斷線和死亡也不會少。第 9 次踩線時任務變 3029，再跑一圈就會被送出去，看得到的狀態就夠了。
+- when: {quest: 3028, map: monk_test, areas: [[0, 0, 20, 399], [370, 0, 399, 399], [0, 0, 399, 20], [0, 380, 399, 399]]}
+  unseen: |
+    monk_test 一張圖分很多塊。四條邊合起來就是外圈跑道，助教房間、道文房間和三座迷宮都在裡面，不會碰到這四條。
+    每踩一次測驗監督員就被傳回 (385,388)，畫面上沒有圈數；踩到陷阱是傳到 (387,387)，那一圈不算。
+    第 9 圈完成時任務變 3029，全圖廣播「現在！這是最後一圈！！」。
+  do: trial
+  trial: |
+    繞 monk_test 外圈跑 10 圈，逆時針（先往西，再往南、往東、往北）。從 (385,388) 起跑（第一圈 (386,387)），
+    終點是傳點 (387,350)，範圍 x385-389、y348-352。不能倒著跑：起點和終點之間從北邊過不去。
+    沒有時限，沒有怪，也沒有要殺的東西。一圈 1470 格，一般速度約 220 秒，10 圈約 37 分鐘；全程上加速術會快四分之一左右。
+    看不見的陷阱，踩到就傳回 (387,387)：
+      x38-39、y387-389；x10-12、y158-159；x8-14、y30-31；x70-71、y11-13；x184-189、y8-14；x386-388、y42-43
+    腳本裡還有幾格單格陷阱，在這個伺服器不會觸發，路線一樣避開，所以 avoid 比上面寬一點：
+      (82-83,384-385)、(38-39,386)、(13,158-159)、(15,30-31)、(70-71,10)、(389,42-43)
+    路線每一段都是直線或 45 度斜線，每一格都對過 map_cache，和最近的陷阱（連不會觸發的）中間至少空一格。
+    轉角都停準（near 0）。(182,8)-(182,6)、(191,6)-(191,8) 要走直角：凹口的牆角不能斜切。
+    不要跟 (386,388) 的助教（武道家見習生）選「放棄。」，會變成 3027 採香菇。
+    斷線或死亡回存檔點，圈數會保留，回去找 (329,61) 的助教再進場繼續跑。
+    這張圖不能用瞬間移動和蒼蠅翅膀，可以用蝴蝶翅膀。
+  trial_data: &lap
+    kind: course
+    map: monk_test
+    rooms:
+    - box: [0, 0, 399, 399]
+      buffs: true   # 加速術：37 分鐘變 28 分鐘左右
+      start: [385, 388]
+      avoid: [[82, 384, 83, 385], [38, 386, 39, 389], [10, 158, 13, 159], [8, 30, 15, 31], [70, 10, 71, 13], [184, 8, 189, 14], [386, 42, 389, 43]]
+      legs:
+      - {to: [383, 390], near: 0}
+      - {to: [76, 390], near: 0}
+      - {to: [70, 384], near: 0}
+      - {to: [15, 384], near: 0}
+      - {to: [15, 33], near: 0}
+      - {to: [17, 33], near: 0}
+      - {to: [17, 28], near: 0}
+      - {to: [15, 28], near: 0}
+      - {to: [15, 8], near: 0}
+      - {to: [182, 8], near: 0}
+      - {to: [182, 6], near: 0}
+      - {to: [191, 6], near: 0}
+      - {to: [191, 8], near: 0}
+      - {to: [391, 8], near: 0}
+      - {to: [391, 344], near: 0}
+      - {to: [387, 348], near: 0}
+  next: {quest: 3029, map: monk_test, at: [385, 388]}
+  source: monk.txt:1935-2027
+- when: {quest: 3029, map: monk_test, areas: [[0, 0, 20, 399], [370, 0, 399, 399], [0, 0, 399, 20], [0, 380, 399, 399]]}
+  unseen: 測驗已經過了，但人還在跑道上，走不回道文那裡。再跑一圈就會被送出去，不必花蝴蝶翅膀再走回來。
+  do: trial
+  trial: 最後一圈，路線和前面一樣。踩線後跳出「你現在可以去見道文了」，按關閉就傳到 prt_monk (194,168)，任務仍是 3029。
+  trial_data: *lap
+  next: {quest: 3029, map: prt_monk, at: [194, 168]}
+  source: monk.txt:1984-1992
+- when: {quest: 3028}
+  unseen: |
+    兩個測驗他都放人進去，一定要選和任務編號相同的那個。
+    選錯照樣能做完，但任務編號換不過去，會一直停在 3027 或 3028，後面就認不出走到哪了。
+  do: talk
+  npc: {name: 助教, map: monk_test, x: 329, y: 61, touch: false}
+  nearest_town: prt_fild03   # prt_monk (192,172) 進 monk_test (329,50)
+  answers:
+  - {zh: 自制力－馬拉松, en: "Self-Control - Marathon"}            # 傳到 (386,387)
+  inputs: []
+  gives: []
+  next: {quest: 3028, map: monk_test, at: [386, 387]}
+  source: monk.txt:1884-1918
+
+# 下面三步只有玩家自己選了採香菇（或在跑道上選「放棄。」）才會遇到。身上沒有香菇就去放棄，換成馬拉松。
+- when: {quest: 3027, has_any: {1069: 1, 1070: 1}}
+  unseen: 兩種香菇都看背包數量。過關條件是「其中一種 30 個以上，而且另一種至少 1 個」。
+  do: trial
+  by_hand: 你已經開始採香菇了，請自己採完交給助教；想改成讓我跑馬拉松，就把兩種香菇都存進倉庫，再繼續
+  trial: |
+    job_monk 是一張和修道院同樣大小的圖，從 (226,175) 進來。打盜賊菇 1182 撿香菇，交給 (225,180) 的助教。
+    盜賊菇 70 隻：HP 15，每下固定扣 1，要打 15 下，不會動也不還手。掉毒香菇 1069（15%）、惡臭香菇 1070（30%），不受等級差影響。
+    圖上還有 20 隻盜蟲 1051 會撿走地上的東西，打完要馬上撿；盜蟲可以打，打死會吐出來。
+    估計要打 100 隻左右、1500 下，20-25 分鐘再加走路。攻速越快越省。沒有時限，別人也能進來一起打。
+    過關：和助教說話，沒有選單，香菇全部收走，任務變 3029，傳到 prt_monk (194,168)。
+    數量不夠時跟他說話不會有損失：會說「你帶來的香菇不夠」，選哪個都只叫你繼續。
+    其中一種是 0 個時會重講規則，最後一個選單選「不是。」繼續；選「是。」是放棄，香菇全收走，任務變 3028（改跑馬拉松）。
+    斷線或死亡回存檔點，香菇還在，再找助教進場。這張圖不能瞬移，可以用蝴蝶翅膀。
+  next: {quest: 3029}
+  source: monk.txt:2028-2118, 2606-2607
+- when: {quest: 3027, map: job_monk}
+  do: talk
+  npc: {name: 助教, map: job_monk, x: 225, y: 180, touch: false}
+  nearest_town: ~
+  answers:
+  - {zh: 是。, en: "Yes."}      # 放棄採香菇
+  inputs: []
+  gives: []
+  next: {quest: 3028, map: prt_monk, at: [194, 168]}
+  source: monk.txt:2050-2095
+- when: {quest: 3027}
+  do: talk
+  npc: {name: 助教, map: monk_test, x: 329, y: 61, touch: false}
+  nearest_town: prt_fild03
+  answers:
+  - {zh: 忍耐力－採香菇, en: "Tolerance - Gathering Mushrooms"}    # 傳到 job_monk (226,175)
+  inputs: []
+  gives: []
+  next: {quest: 3027, map: job_monk, at: [226, 175]}
+  source: monk.txt:1884-1914
+
+- when: {quest: 3029}
+  do: talk
+  npc: {name: 道文, map: monk_test, x: 319, y: 139, touch: false}
+  nearest_town: prt_fild03   # prt_monk (192,172) -> monk_test (329,50)；(329,76) -> (259,118)；(272,125) -> (301,127)
+  answers: []
+  inputs: []
+  gives: []
+  next: {quest: 3031, map: monk_test, at: [88, 74]}   # 對話關閉後傳到考試監督房間 (88,74)，直接接迷宮
+  source: monk.txt:2161-2189
+
+# ---- 迷宮 ----
+- when: {quest: 3031, map: monk_test, area: [80, 70, 97, 93]}
+  unseen: 三位考試監督同名，要用座標分。選 (82,85) 的那位，他的迷宮最短、必經的怪最少。
+  do: talk
+  npc: {name: 考試 監督, map: monk_test, x: 82, y: 85, touch: false}
+  nearest_town: ~
+  answers:
+  - {zh: 是！, en: "Yes!"}
+  inputs: []
+  gives: []
+  next: {quest: 3031, map: monk_test, at: [125, 277]}
+  source: monk.txt:2232-2262
+- when: {quest: 3031, map: monk_test, area: [120, 255, 170, 300]}
+  do: trial
+  trial: |
+    迷宮一：從 (125,277) 走到傳點 (166,278)，範圍 1 格，路線 113 格（最短 105 格，但會斜切牆角）。沒有時限，出口不檢查有沒有殺光，跑過去就好。
+    道文說要殺光一切，腳本沒有檢查。
+    地上有看不見的 3x3 感應點，每踩進去一次就叫出一批主動怪，再踩會再叫，所以走過就不要回頭：
+      躲不掉的：(144,277) 腐屍 1015 四隻；(156,261) 木乃伊 1041 一隻
+      照路線就碰不到的（寫在 avoid）：(134,291) 腐屍四隻；(149,268) 腐屍五隻；(157,284) 木乃伊一隻
+    腐屍 Lv17 HP204 很慢。木乃伊 Lv55 HP1899 攻擊 126-147，走得比角色慢。全程跑過去，不出手，只喝補血藥水。
+    迷宮裡沒有陷阱，也沒有不能打的怪。
+    到出口會跳「做得好。請回去找道文，他在等你。」，按關閉後傳到 prt_monk (196,168)，任務仍是 3031。不必記住：找道文就知道。
+    失敗：死亡、斷線、蝴蝶翅膀都回存檔點，任務留在 3031，去找道文會再送回 (88,74)，次數不限。
+    另外兩座備用（不建議）：
+      監督 (88,91)：(125,177) -> (166,178)，143 格，必經 (150,164) 腐屍四隻、(158,192) 木乃伊一隻、(162,182) 腐屍五隻
+      監督 (95,85)：(230,277) -> (270,278)，135 格，必經 (249,277) 腐屍四隻、(252,284) 木乃伊一隻、(257,285) 腐屍六隻
+  trial_data:
+    kind: course
+    map: monk_test
+    rooms:
+    - box: [120, 255, 170, 300]
+      start: [125, 277]
+      avoid: [[133, 290, 135, 292], [148, 267, 150, 269], [156, 283, 158, 285]]   # 不是陷阱，是繞得過的叫怪感應點
+      spawns: [[1015, 144, 277], [1015, 144, 277], [1015, 144, 277], [1015, 144, 277], [1041, 156, 261]]
+      legs:                     # 沒寫 clear：全程不出手，跑過去
+      - {to: [145, 277], near: 0}
+      - {to: [145, 282], near: 0}
+      - {to: [150, 282], near: 0}
+      - {to: [150, 286], near: 0}
+      - {to: [147, 286], near: 0}
+      - {to: [147, 295], near: 0}
+      - {to: [151, 295], near: 0}
+      - {to: [151, 289], near: 0}
+      - {to: [154, 289], near: 0}
+      - {to: [154, 279], near: 0}
+      - {to: [157, 276], near: 0}
+      - {to: [157, 260], near: 0}
+      - {to: [161, 260], near: 0}
+      - {to: [161, 265], near: 0}
+      - {to: [165, 265], near: 0}
+      - {to: [165, 277], near: 0}
+  next: {quest: 3031, map: prt_monk, at: [196, 168]}
+  source: monk.txt:2264-2551
+- when: {quest: 3031}   # 人在別的地方
+  unseen: |
+    過關和沒過的任務編號一樣，直接找道文就知道：
+    說「做得好！！我就知道你能通過！」表示過了，給一瓶綠色藥水，任務變 3032；
+    說「嗯……你失敗了？」表示沒過，關閉後送回 (88,74) 重考。
+  do: talk
+  npc: {name: 道文, map: monk_test, x: 319, y: 139, touch: false}
+  nearest_town: prt_fild03
+  answers: []
+  inputs: []
+  gives: [{item: 506, count: 1}]
+  next: {quest: 3032}
+  source: monk.txt:2190-2214
+
+- when: {quest: 3032, has: {506: 1}}
+  unseen: 腳本只看背包裡有沒有綠色藥水，不管是哪一瓶、有沒有喝。
+  do: use
+  use: [{item: 506}]   # 全部喝掉
+  next: {quest: 3032}
+  fail: 沒處理完就去找長老，會說「你必須喝下那瓶綠色藥水」，沒有損失
+  source: monk.txt:658-663
+- when: {quest: 3032}
+  do: talk
+  npc: {name: 長老, map: monk_in, x: 99, y: 58, touch: false}
+  nearest_town: prt_fild03
+  answers:             # 前七題的選項一樣，要看題目或照順序答。順序：是、否、是、是、否、否、是、立誓
+  - {zh: 是。, en: "Yes.", ask: 你願意將餘生奉獻給對純潔的追求嗎, ask_en: "pursuit of purity?"}
+  - {zh: 不是。, en: "No.", ask: 來謀取個人利益嗎, ask_en: "use for personal benefit?"}
+  - {zh: 是。, en: "Yes.", ask: 你會懲罰那些違背, ask_en: "Will you punishing those who are against"}
+  - {zh: 是。, en: "Yes.", ask: 並為了達成目的犧牲自己嗎, ask_en: "sacrifice yourself as a means to an end?"}
+  - {zh: 不是。, en: "No.", ask: 去引一群魔物跟著你嗎, ask_en: "gathering monsters to follow you?"}
+  - {zh: 不是。, en: "No.", ask: 一直重複大喊同樣的話嗎, ask_en: "shout the same things over and over again"}
+  - {zh: 是。, en: "Yes.", ask: 為他人而死嗎, ask_en: "Are you willing to die for others"}
+  - {zh: 我發誓遵守這些誓約。, en: "I vow to keep these oaths.", ask: 你將遵守這些誓約, ask_en: "make your oath"}   # 腳本前面多一個空格，比對時會去掉頭尾空白
+  inputs: []
+  gives: [{item: 1804, count: 1}]
+  next: {job: Monk}   # 任務 3032 變成已完成
+  fail: 答錯一題對話就結束，任務留在 3032，馬上可以再找他重答，沒有次數限制
+  source: monk.txt:657-870
+reward: [{item: 1804, count: 1, if: Job 50}, {item: 1801, count: 1, if: Job 40-49}]
+hard: |
+  沒有打字、沒有聊天室排隊、沒有裝備或負重條件。
+  1. 材料隨機抽一組，不能重抽。最難的是 3023 的昆蟲後腳（艾吉歐蜈蚣 Lv75）和 3020 的堅硬外皮（赤蒼蠅 Lv63），
+     Base 50-60 很可能打不動，要請玩家自己準備。倉庫裡有就會先拿來用。
+  2. 誓詞十句要照順序，中間不會告訴你對錯。
+  3. 馬拉松要照固定路線避開看不見的陷阱跑 10 圈，約 37 分鐘。
+  4. 迷宮過關後任務編號不變，靠道文分辨。
+  5. 最後要把身上的綠色藥水喝光。
+  unsure: 走廊和迷宮的路線是用 rAthena 的地圖格子算出來的，沒有實際跑過。

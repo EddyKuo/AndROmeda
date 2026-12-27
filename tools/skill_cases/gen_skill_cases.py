@@ -23,7 +23,7 @@ Sources (all read only): appearance_db.json (twRO skill tree, names, effect
 IDs from roBrowserLegacy SkillEffect.js), rathena db/re/skill_db.yml,
 db/re/item_db_*.yml, db/re/mob_db.yml, db/re/status.yml, src/map/skill.cpp,
 src/map/skills/**, roBrowserLegacy src/DB/Status/StatusConst.js, the twRO
-item table (dist/ui_partials.tsv rows "item"), and the ledger notes
+item table (build/ui_partials.tsv rows "item"), and the ledger notes
 (docs/4-status/43-testing/431-skill-ledger-notes.tsv) for rules found in earlier rounds.
 
   python tools/skill_cases/gen_skill_cases.py            # defaults below
@@ -631,7 +631,7 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--appearance", default=os.path.join(ROOT, "build", "appearance_db.json"))
     ap.add_argument("--rathena", default=os.path.join(ROOT, "upstream", "rathena"))
-    ap.add_argument("--twro-items", default=os.path.join(ROOT, "dist", "ui_partials.tsv"))
+    ap.add_argument("--twro-items", default=os.path.join(ROOT, "build", "ui_partials.tsv"))
     ap.add_argument("--notes", default=os.path.join(ROOT, "docs", "4-status", "43-testing", "431-skill-ledger-notes.tsv"))
     ap.add_argument("--old-plan", default=os.path.join(ROOT, "build", "skill_list.tsv"),
                     help="the round-2 plan, to mark cases whose setup changed")

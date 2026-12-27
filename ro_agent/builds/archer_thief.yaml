@@ -1,0 +1,1641 @@
+builds:
+- jobs: [archer]
+  key: bow
+  style: 弓箭
+  name: DEX+AGI+INT
+  for: 二連矢加普攻，一次打一隻
+  default: true
+  order: [dex 30, agi 20, dex 50, agi 35, dex 70, agi 50, int 15, dex 80, agi 70, dex 90, int 25, agi 80, dex 99,
+    agi 90, int 36]
+  skills: [NV_BASIC 9, AC_DOUBLE 5, AC_OWL 3, AC_VULTURE 3, AC_DOUBLE 10, AC_CONCENTRATION 5, AC_OWL 10, AC_VULTURE
+      10, AC_CONCENTRATION 10, AC_SHOWER 9]
+  main_skills: [AC_DOUBLE, AC_CONCENTRATION]
+  values: sourced
+  sources: ['https://irowiki.org/wiki/Archer', 'https://irowiki.org/wiki/Hunter', 'https://openpscalc.com/guides/hunter-double-strafe.html']
+  note: iRO Wiki 的 40 級建議是 DEX 53、AGI 30，之後接獵人的 A+D+I。獵鷹流與戰鬥流的詩人、舞孃也從這條開始
+- jobs: [archer]
+  key: shower
+  style: 箭雨
+  name: DEX+VIT+INT
+  for: 箭雨打成群的怪
+  default: false
+  order: [dex 40, int 10, vit 10, dex 60, int 20, vit 30, dex 80, int 30, vit 50, dex 90, int 40, vit 70, int 50,
+    vit 90, int 52]
+  skills: [NV_BASIC 9, AC_DOUBLE 5, AC_SHOWER 5, AC_OWL 3, AC_VULTURE 3, AC_SHOWER 10, AC_CONCENTRATION 5, AC_OWL
+      10, AC_VULTURE 10, AC_CONCENTRATION 10, AC_DOUBLE 9]
+  main_skills: [AC_SHOWER, AC_CONCENTRATION]
+  values: sourced
+  sources: ['https://irowiki.org/wiki/Archer', 'https://irowiki.org/wiki/Hunter']
+  note: iRO Wiki 的 40 級建議是 DEX 52、VIT 20、INT 20。陷阱流與輔助流也從這條開始
+- jobs: [hunter]
+  key: bow
+  style: 弓箭
+  name: AGI+DEX+INT
+  for: 二連矢加普攻，單人打一般怪
+  default: true
+  order: [dex 30, agi 20, dex 50, agi 35, dex 70, agi 50, int 15, dex 80, agi 70, dex 90, int 25, agi 80, dex 99,
+    agi 90, int 36]
+  skills: [NV_BASIC 9, AC_DOUBLE 5, AC_OWL 3, AC_VULTURE 3, AC_DOUBLE 10, AC_CONCENTRATION 5, AC_OWL 10, AC_VULTURE
+      10, AC_CONCENTRATION 10, AC_SHOWER 9, HT_BEASTBANE 1, HT_FALCON 1, HT_BLITZBEAT 5, HT_STEELCROW 10, HT_SKIDTRAP
+      1, HT_ANKLESNARE 5, HT_BEASTBANE 10, HT_LANDMINE 1, HT_FLASHER 1, HT_SANDMAN 1, HT_FREEZINGTRAP 1, HT_SHOCKWAVE
+      1, HT_BLASTMINE 1, HT_CLAYMORETRAP 1, HT_REMOVETRAP 1, HT_CLAYMORETRAP 5, HT_FREEZINGTRAP 5, HT_DETECTING
+      1]
+  main_skills: [AC_DOUBLE, AC_CONCENTRATION]
+  values: sourced
+  sources: ['https://openpscalc.com/guides/hunter-double-strafe.html', 'https://lokagamers.gitbook.io/rowiki/guide/class-guide/hunter',
+    'https://irowiki.org/classic/Hunter', 'https://irowiki.org/wiki/Hunter']
+  note: A+D+I 出自復興前資料（DEX 99、AGI 90、INT 30；經典版 iRO Wiki 為 INT 9）。復興後 iRO Wiki 沒有這一套，它的普攻流改點 AGI 90、DEX 90、LUK 50
+    至 60。rAthena 復興後獵鷹傷害看 AGI 與 DEX，INT 只供 SP 與詠唱
+- jobs: [hunter]
+  key: falcon
+  style: 獵鷹
+  name: AGI+DEX+LUK
+  for: 快速普攻，靠幸運讓獵鷹自動出擊
+  default: false
+  order: [dex 30, agi 20, dex 50, agi 35, dex 60, agi 60, luk 20, dex 70, agi 80, luk 30, dex 80, agi 90, luk 40,
+    dex 90, luk 52]
+  skills: [NV_BASIC 9, AC_DOUBLE 5, AC_OWL 3, AC_VULTURE 3, AC_DOUBLE 10, AC_CONCENTRATION 5, AC_OWL 10, AC_VULTURE
+      10, AC_CONCENTRATION 10, AC_SHOWER 9, HT_BEASTBANE 1, HT_FALCON 1, HT_BLITZBEAT 5, HT_STEELCROW 10, HT_BEASTBANE
+      10, HT_SKIDTRAP 1, HT_ANKLESNARE 5, HT_LANDMINE 1, HT_FLASHER 1, HT_SANDMAN 1, HT_FREEZINGTRAP 1, HT_SHOCKWAVE
+      1, HT_BLASTMINE 1, HT_CLAYMORETRAP 1, HT_REMOVETRAP 1, HT_DETECTING 4, HT_SPRINGTRAP 5]
+  main_skills: [HT_BLITZBEAT, AC_CONCENTRATION]
+  values: sourced
+  sources: ['https://irowiki.org/wiki/Hunter', 'https://irowiki.org/classic/Hunter']
+  note: iRO Wiki 復興後版本為 AGI 90、DEX 90、LUK 50，並推薦給裝備少的新手。省 SP，但練功較慢。獵鷹出擊機率看 LUK
+- jobs: [hunter]
+  key: shower
+  style: 箭雨
+  name: DEX+VIT+INT
+  for: 箭雨打成群的怪，體力撐場
+  default: false
+  order: [dex 40, int 10, vit 10, dex 60, int 20, vit 30, dex 80, int 30, vit 50, dex 90, int 40, vit 70, int 50,
+    vit 90, int 52]
+  skills: [NV_BASIC 9, AC_DOUBLE 5, AC_SHOWER 5, AC_OWL 3, AC_VULTURE 3, AC_SHOWER 10, AC_CONCENTRATION 5, AC_OWL
+      10, AC_VULTURE 10, AC_CONCENTRATION 10, AC_DOUBLE 9, HT_BEASTBANE 1, HT_FALCON 1, HT_BLITZBEAT 5, HT_SKIDTRAP
+      1, HT_ANKLESNARE 5, HT_LANDMINE 1, HT_FLASHER 1, HT_SANDMAN 1, HT_FREEZINGTRAP 1, HT_SHOCKWAVE 1, HT_BLASTMINE
+      1, HT_CLAYMORETRAP 1, HT_REMOVETRAP 1, HT_CLAYMORETRAP 5, HT_STEELCROW 10, HT_FREEZINGTRAP 5, HT_BEASTBANE
+      10, HT_DETECTING 1]
+  main_skills: [AC_SHOWER, AC_CONCENTRATION]
+  values: sourced
+  sources: ['https://irowiki.org/wiki/Hunter']
+  note: 要配合屬性箭
+- jobs: [hunter]
+  key: trap
+  style: 陷阱
+  name: DEX+INT+VIT
+  for: 爆散、爆炸與冰凍陷阱打怪
+  default: false
+  order: [dex 40, int 10, vit 10, dex 60, int 30, dex 70, int 60, vit 20, dex 80, int 80, vit 30, dex 90, int 90,
+    vit 52]
+  skills: [NV_BASIC 9, AC_DOUBLE 5, AC_SHOWER 5, AC_OWL 3, AC_VULTURE 3, AC_SHOWER 10, AC_CONCENTRATION 5, AC_OWL
+      10, AC_VULTURE 10, AC_CONCENTRATION 10, AC_DOUBLE 9, HT_LANDMINE 5, HT_SKIDTRAP 1, HT_FLASHER 1, HT_FREEZINGTRAP
+      1, HT_SANDMAN 1, HT_BLASTMINE 1, HT_ANKLESNARE 1, HT_SHOCKWAVE 1, HT_CLAYMORETRAP 5, HT_ANKLESNARE 5, HT_FREEZINGTRAP
+      5, HT_BLASTMINE 5, HT_REMOVETRAP 1, HT_SHOCKWAVE 5, HT_SANDMAN 5, HT_BEASTBANE 1, HT_FALCON 1, HT_BLITZBEAT
+      5, HT_DETECTING 3, HT_STEELCROW 1]
+  main_skills: [HT_CLAYMORETRAP, HT_BLASTMINE, HT_FREEZINGTRAP, HT_LANDMINE, HT_ANKLESNARE]
+  values: sourced
+  sources: ['https://irowiki.org/wiki/Hunter']
+  note: 陷阱要消耗陷阱道具，自動打怪需先備料。傷害看 DEX 與 INT，和武器無關
+- jobs: [sniper]
+  key: bow
+  style: 弓箭
+  name: AGI+DEX+INT
+  for: 二連矢加普攻，單人打一般怪，成群時用銳利射擊
+  default: true
+  order: [dex 30, agi 20, dex 50, agi 35, dex 70, agi 50, int 15, dex 80, agi 70, dex 90, int 25, agi 80, dex 99,
+    agi 90, int 45]
+  skills: [NV_BASIC 9, AC_DOUBLE 5, AC_OWL 3, AC_VULTURE 3, AC_DOUBLE 10, AC_CONCENTRATION 5, AC_OWL 10, AC_VULTURE
+      10, AC_CONCENTRATION 10, AC_SHOWER 9, HT_BEASTBANE 1, HT_FALCON 1, SN_SHARPSHOOTING 5, SN_SIGHT 10, HT_BLITZBEAT
+      5, HT_STEELCROW 3, SN_FALCONASSAULT 5, SN_WINDWALK 10, HT_STEELCROW 10, HT_SKIDTRAP 1, HT_ANKLESNARE 5, HT_LANDMINE
+      1, HT_FLASHER 1, HT_SANDMAN 1, HT_FREEZINGTRAP 1, HT_SHOCKWAVE 1, HT_BLASTMINE 1, HT_CLAYMORETRAP 1, HT_REMOVETRAP
+      1, HT_BEASTBANE 9]
+  main_skills: [AC_DOUBLE, AC_CONCENTRATION, SN_SHARPSHOOTING, SN_SIGHT, SN_WINDWALK]
+  values: sourced
+  sources: ['https://openpscalc.com/guides/hunter-double-strafe.html', 'https://lokagamers.gitbook.io/rowiki/guide/class-guide/hunter',
+    'https://irowiki.org/classic/Sniper', 'https://irowiki.org/wiki/Sniper']
+  note: A+D+I 出自復興前資料（DEX 99、AGI 90、INT 30；經典版 iRO Wiki 為 INT 9）。復興後 iRO Wiki 沒有這一套，它的普攻流改點 AGI 90、DEX 90、LUK 50
+    至 60。rAthena 復興後獵鷹傷害看 AGI 與 DEX，INT 只供 SP 與詠唱。iRO Wiki 的銳利射擊流是 DEX 90、VIT 90、LUK 60、AGI 1，單人打怪較不靈活
+- jobs: [sniper]
+  key: falcon
+  style: 獵鷹
+  name: AGI+DEX+LUK
+  for: 快速普攻，靠幸運讓獵鷹自動出擊
+  default: false
+  order: [dex 30, agi 20, dex 50, agi 35, dex 60, agi 60, luk 20, dex 70, agi 80, luk 30, dex 80, agi 90, luk 40,
+    dex 90, luk 60]
+  skills: [NV_BASIC 9, AC_DOUBLE 5, AC_OWL 3, AC_VULTURE 3, AC_DOUBLE 10, AC_CONCENTRATION 5, AC_OWL 10, AC_VULTURE
+      10, AC_CONCENTRATION 10, AC_SHOWER 9, HT_BEASTBANE 1, HT_FALCON 1, HT_BLITZBEAT 5, HT_STEELCROW 3, SN_FALCONASSAULT
+      5, HT_STEELCROW 10, SN_SIGHT 10, SN_WINDWALK 10, HT_SKIDTRAP 1, HT_ANKLESNARE 5, HT_LANDMINE 1, HT_FLASHER
+      1, HT_SANDMAN 1, HT_FREEZINGTRAP 1, HT_SHOCKWAVE 1, HT_BLASTMINE 1, HT_CLAYMORETRAP 1, HT_REMOVETRAP 1, HT_BEASTBANE
+      10, HT_DETECTING 4]
+  main_skills: [SN_FALCONASSAULT, HT_BLITZBEAT, AC_CONCENTRATION, SN_SIGHT, SN_WINDWALK]
+  values: sourced
+  sources: ['https://irowiki.org/wiki/Sniper', 'https://irowiki.org/classic/Hunter']
+  note: iRO Wiki 復興後版本為 AGI 90、DEX 90、LUK 60，並推薦給裝備少的新手。省 SP，但練功較慢。獵鷹出擊機率看 LUK
+- jobs: [sniper]
+  key: shower
+  style: 箭雨
+  name: DEX+VIT+INT
+  for: 箭雨打成群的怪，體力撐場
+  default: false
+  order: [dex 40, int 10, vit 10, dex 60, int 20, vit 30, dex 80, int 30, vit 50, dex 90, int 40, vit 70, int 50,
+    vit 90, int 60]
+  skills: [NV_BASIC 9, AC_DOUBLE 5, AC_SHOWER 5, AC_OWL 3, AC_VULTURE 3, AC_SHOWER 10, AC_CONCENTRATION 5, AC_OWL
+      10, AC_VULTURE 10, AC_CONCENTRATION 10, AC_DOUBLE 9, HT_BEASTBANE 1, HT_FALCON 1, SN_SIGHT 10, SN_SHARPSHOOTING
+      5, SN_WINDWALK 10, HT_SKIDTRAP 1, HT_ANKLESNARE 5, HT_BLITZBEAT 5, HT_STEELCROW 3, SN_FALCONASSAULT 5, HT_LANDMINE
+      1, HT_FLASHER 1, HT_SANDMAN 1, HT_FREEZINGTRAP 1, HT_SHOCKWAVE 1, HT_BLASTMINE 1, HT_CLAYMORETRAP 1, HT_REMOVETRAP
+      1, HT_STEELCROW 10, HT_BEASTBANE 9]
+  main_skills: [AC_SHOWER, AC_CONCENTRATION, SN_SHARPSHOOTING, SN_SIGHT]
+  values: sourced
+  sources: ['https://irowiki.org/wiki/Sniper']
+  note: 要配合屬性箭
+- jobs: [sniper]
+  key: trap
+  style: 陷阱
+  name: DEX+INT+VIT
+  for: 爆散、爆炸與冰凍陷阱打怪
+  default: false
+  order: [dex 40, int 10, vit 10, dex 60, int 30, dex 70, int 60, vit 20, dex 80, int 80, vit 30, dex 90, int 90,
+    vit 60]
+  skills: [NV_BASIC 9, AC_DOUBLE 5, AC_SHOWER 5, AC_OWL 3, AC_VULTURE 3, AC_SHOWER 10, AC_CONCENTRATION 5, AC_OWL
+      10, AC_VULTURE 10, AC_CONCENTRATION 10, AC_DOUBLE 9, HT_LANDMINE 5, HT_SKIDTRAP 1, HT_FLASHER 1, HT_FREEZINGTRAP
+      1, HT_SANDMAN 1, HT_BLASTMINE 1, HT_ANKLESNARE 1, HT_SHOCKWAVE 1, HT_CLAYMORETRAP 5, HT_ANKLESNARE 5, HT_FREEZINGTRAP
+      5, HT_BLASTMINE 5, HT_REMOVETRAP 1, HT_SHOCKWAVE 5, HT_SANDMAN 5, HT_BEASTBANE 1, HT_FALCON 1, HT_BLITZBEAT
+      5, HT_STEELCROW 1, SN_WINDWALK 10, SN_SIGHT 10, HT_DETECTING 3]
+  main_skills: [HT_CLAYMORETRAP, HT_BLASTMINE, HT_FREEZINGTRAP, HT_LANDMINE, HT_ANKLESNARE]
+  values: sourced
+  sources: ['https://irowiki.org/wiki/Sniper']
+  note: 陷阱要消耗陷阱道具，自動打怪需先備料。傷害看 DEX 與 INT，和武器無關
+- jobs: [ranger]
+  key: bow
+  style: 弓箭
+  name: AGI+DEX+LUK+INT+VIT
+  for: 瞄準標靶加箭雨風暴，單人打怪
+  default: true
+  order: [dex 30, agi 20, dex 50, agi 35, dex 70, agi 50, int 15, dex 80, agi 70, dex 90, int 25, agi 80, dex 99,
+    agi 90, int 36, vit 30, dex 110, vit 50, luk 40, agi 95, luk 70, vit 70, int 60, dex 120, luk 100, vit 90, agi
+      100, luk 120, dex 130, int 80]
+  skills: [NV_BASIC 9, AC_DOUBLE 5, AC_OWL 3, AC_VULTURE 3, AC_DOUBLE 10, AC_CONCENTRATION 5, AC_OWL 10, AC_VULTURE
+      10, AC_CONCENTRATION 10, AC_SHOWER 9, HT_BEASTBANE 1, HT_FALCON 1, HT_BLITZBEAT 5, HT_STEELCROW 10, HT_SKIDTRAP
+      1, HT_ANKLESNARE 5, HT_BEASTBANE 10, HT_LANDMINE 1, HT_FLASHER 1, HT_SANDMAN 1, HT_FREEZINGTRAP 1, HT_SHOCKWAVE
+      1, HT_BLASTMINE 1, HT_CLAYMORETRAP 1, HT_REMOVETRAP 1, HT_CLAYMORETRAP 5, HT_FREEZINGTRAP 5, HT_DETECTING
+      1, RA_AIMEDBOLT 5, RA_ARROWSTORM 10, RA_RANGERMAIN 1, RA_CAMOUFLAGE 1, RA_FEARBREEZE 5, RA_UNLIMIT 5, RA_RANGERMAIN
+      10, RA_RESEARCHTRAP 10, RA_AIMEDBOLT 10, RA_CAMOUFLAGE 5, ALL_FULL_THROTTLE 5, RA_WUGMASTERY 1, RA_TOOTHOFWUG
+      1, RA_WUGSTRIKE 5, RA_TOOTHOFWUG 3]
+  main_skills: [RA_ARROWSTORM, RA_AIMEDBOLT, RA_UNLIMIT, RA_FEARBREEZE]
+  values: sourced
+  sources: ['https://irowiki.org/wiki/Ranger']
+  note: 接續 A+D+I，三轉後再補 VIT 與 LUK。由獵人直接三轉沒有銳利射擊，改用瞄準標靶，所以 LUK 是照 iRO Wiki 的混合流（175 級 LUK 120）點
+- jobs: [ranger]
+  key: falcon
+  style: 獵鷹
+  name: AGI+DEX+LUK+VIT+INT
+  for: 快速普攻，獵鷹與戰狼自動出擊
+  default: false
+  order: [dex 30, agi 20, dex 50, agi 35, dex 60, agi 60, luk 20, dex 70, agi 80, luk 30, dex 80, agi 90, luk 40,
+    dex 90, luk 52, vit 30, agi 100, luk 70, dex 100, vit 50, luk 90, int 30, dex 110, vit 60, luk 110, agi 110,
+    dex 120, vit 80, luk 120, agi 120, int 80]
+  skills: [NV_BASIC 9, AC_DOUBLE 5, AC_OWL 3, AC_VULTURE 3, AC_DOUBLE 10, AC_CONCENTRATION 5, AC_OWL 10, AC_VULTURE
+      10, AC_CONCENTRATION 10, AC_SHOWER 9, HT_BEASTBANE 1, HT_FALCON 1, HT_BLITZBEAT 5, HT_STEELCROW 10, HT_BEASTBANE
+      10, HT_SKIDTRAP 1, HT_ANKLESNARE 5, HT_LANDMINE 1, HT_FLASHER 1, HT_SANDMAN 1, HT_FREEZINGTRAP 1, HT_SHOCKWAVE
+      1, HT_BLASTMINE 1, HT_CLAYMORETRAP 1, HT_REMOVETRAP 1, HT_DETECTING 4, HT_SPRINGTRAP 5, RA_WUGMASTERY 1, RA_TOOTHOFWUG
+      1, RA_WUGSTRIKE 5, RA_TOOTHOFWUG 10, RA_AIMEDBOLT 5, RA_ARROWSTORM 5, RA_RANGERMAIN 1, RA_CAMOUFLAGE 1, RA_FEARBREEZE
+      5, RA_UNLIMIT 5, RA_RANGERMAIN 10, RA_ARROWSTORM 10, RA_RESEARCHTRAP 10, ALL_FULL_THROTTLE 5, RA_WUGBITE 2]
+  main_skills: [RA_WUGSTRIKE, RA_FEARBREEZE, RA_UNLIMIT, HT_BLITZBEAT, AC_CONCENTRATION]
+  values: sourced
+  sources: ['https://irowiki.org/wiki/Ranger']
+  note: iRO Wiki 的自動戰狼流（標為舊版）175 級為 AGI 100、DEX 120、LUK 120、VIT 100、INT 50，偏重打王。四轉前獵鷹與戰狼只能擇一
+- jobs: [ranger]
+  key: shower
+  style: 箭雨
+  name: DEX+INT+VIT+AGI
+  for: 箭雨風暴大範圍清怪
+  default: false
+  order: [dex 40, int 10, vit 10, dex 60, int 20, vit 30, dex 80, int 30, vit 50, dex 90, int 40, vit 70, int 50,
+    vit 90, int 52, int 70, dex 110, agi 30, int 90, dex 120, agi 60, int 110, agi 90, int 120, dex 130, luk 91]
+  skills: [NV_BASIC 9, AC_DOUBLE 5, AC_SHOWER 5, AC_OWL 3, AC_VULTURE 3, AC_SHOWER 10, AC_CONCENTRATION 5, AC_OWL
+      10, AC_VULTURE 10, AC_CONCENTRATION 10, AC_DOUBLE 9, HT_BEASTBANE 1, HT_FALCON 1, HT_BLITZBEAT 5, HT_SKIDTRAP
+      1, HT_ANKLESNARE 5, HT_LANDMINE 1, HT_FLASHER 1, HT_SANDMAN 1, HT_FREEZINGTRAP 1, HT_SHOCKWAVE 1, HT_BLASTMINE
+      1, HT_CLAYMORETRAP 1, HT_REMOVETRAP 1, HT_CLAYMORETRAP 5, HT_STEELCROW 10, HT_FREEZINGTRAP 5, HT_BEASTBANE
+      10, HT_DETECTING 1, RA_AIMEDBOLT 5, RA_ARROWSTORM 6, RA_RESEARCHTRAP 1, RA_ARROWSTORM 10, RA_RANGERMAIN 1,
+    RA_CAMOUFLAGE 5, RA_RESEARCHTRAP 10, RA_FEARBREEZE 5, RA_UNLIMIT 5, RA_RANGERMAIN 10, RA_AIMEDBOLT 10, ALL_FULL_THROTTLE
+      5, RA_WUGMASTERY 1, RA_TOOTHOFWUG 1, RA_WUGSTRIKE 5, RA_TOOTHOFWUG 3]
+  main_skills: [RA_ARROWSTORM, RA_UNLIMIT, RA_CAMOUFLAGE]
+  values: sourced
+  sources: ['https://irowiki.org/wiki/Ranger']
+  note: iRO Wiki 2025 年版箭雨風暴流為 AGI 90、VIT 90、INT 120、DEX 120 至 130，約 130 級後才好用
+- jobs: [ranger]
+  key: trap
+  style: 陷阱
+  name: DEX+INT+VIT+LUK
+  for: 榴霰彈與燃燒、冰凍陷阱打怪
+  default: false
+  order: [dex 40, int 10, vit 10, dex 60, int 30, dex 70, int 60, vit 20, dex 80, int 80, vit 30, dex 90, int 90,
+    vit 52, vit 70, dex 100, int 100, vit 90, dex 110, str 30, luk 30, dex 120, int 110, vit 110, luk 60, int 120,
+    str 50, luk 77, agi 89]
+  skills: [NV_BASIC 9, AC_DOUBLE 5, AC_SHOWER 5, AC_OWL 3, AC_VULTURE 3, AC_SHOWER 10, AC_CONCENTRATION 5, AC_OWL
+      10, AC_VULTURE 10, AC_CONCENTRATION 10, AC_DOUBLE 9, HT_LANDMINE 5, HT_SKIDTRAP 1, HT_FLASHER 1, HT_FREEZINGTRAP
+      1, HT_SANDMAN 1, HT_BLASTMINE 1, HT_ANKLESNARE 1, HT_SHOCKWAVE 1, HT_CLAYMORETRAP 5, HT_ANKLESNARE 5, HT_FREEZINGTRAP
+      5, HT_BLASTMINE 5, HT_REMOVETRAP 1, HT_SHOCKWAVE 5, HT_SANDMAN 5, HT_BEASTBANE 1, HT_FALCON 1, HT_BLITZBEAT
+      5, HT_DETECTING 3, HT_STEELCROW 1, RA_RESEARCHTRAP 3, RA_CLUSTERBOMB 5, RA_DETONATOR 1, RA_FIRINGTRAP 5, RA_ICEBOUNDTRAP
+      5, RA_RESEARCHTRAP 10, RA_MAGENTATRAP 1, RA_COBALTTRAP 1, RA_MAIZETRAP 1, RA_VERDURETRAP 1, RA_RANGERMAIN
+      1, RA_CAMOUFLAGE 5, RA_ELECTRICSHOCKER 5, RA_RANGERMAIN 10, RA_AIMEDBOLT 5, RA_ARROWSTORM 9, ALL_FULL_THROTTLE
+      5]
+  main_skills: [RA_CLUSTERBOMB, RA_FIRINGTRAP, RA_ICEBOUNDTRAP, RA_DETONATOR]
+  values: sourced
+  sources: ['https://irowiki.org/wiki/Ranger']
+  note: iRO Wiki 標為舊版：175 級 STR 50、VIT 120、INT 94、DEX 120、LUK 77，特性 POW 100、CON 97；裝備要求高、打怪慢。三轉以上的陷阱消耗特殊合金陷阱
+- jobs: [ranger_t]
+  key: bow
+  style: 弓箭
+  name: AGI+DEX+LUK+INT+VIT
+  for: 銳利射擊加箭雨風暴，單人打怪
+  default: true
+  order: [dex 30, agi 20, dex 50, agi 35, dex 70, agi 50, int 15, dex 80, agi 70, dex 90, int 25, agi 80, dex 99,
+    agi 90, int 36, vit 30, dex 110, vit 50, luk 40, agi 95, luk 70, vit 70, int 60, dex 120, luk 100, vit 90, agi
+      100, luk 120, dex 130, int 80]
+  skills: [NV_BASIC 9, AC_DOUBLE 5, AC_OWL 3, AC_VULTURE 3, AC_DOUBLE 10, AC_CONCENTRATION 5, AC_OWL 10, AC_VULTURE
+      10, AC_CONCENTRATION 10, AC_SHOWER 9, HT_BEASTBANE 1, HT_FALCON 1, SN_SHARPSHOOTING 5, SN_SIGHT 10, HT_BLITZBEAT
+      5, HT_STEELCROW 3, SN_FALCONASSAULT 5, SN_WINDWALK 10, HT_STEELCROW 10, HT_SKIDTRAP 1, HT_ANKLESNARE 5, HT_LANDMINE
+      1, HT_FLASHER 1, HT_SANDMAN 1, HT_FREEZINGTRAP 1, HT_SHOCKWAVE 1, HT_BLASTMINE 1, HT_CLAYMORETRAP 1, HT_REMOVETRAP
+      1, HT_BEASTBANE 9, RA_AIMEDBOLT 5, RA_ARROWSTORM 10, RA_RANGERMAIN 1, RA_CAMOUFLAGE 1, RA_FEARBREEZE 5, RA_UNLIMIT
+      5, RA_RANGERMAIN 10, RA_RESEARCHTRAP 10, RA_AIMEDBOLT 10, RA_CAMOUFLAGE 5, ALL_FULL_THROTTLE 5, RA_WUGMASTERY
+      1, RA_TOOTHOFWUG 1, RA_WUGSTRIKE 5, RA_TOOTHOFWUG 3]
+  main_skills: [SN_SHARPSHOOTING, SN_SIGHT, SN_WINDWALK, RA_ARROWSTORM, RA_AIMEDBOLT, RA_UNLIMIT, RA_FEARBREEZE]
+  values: sourced
+  sources: ['https://irowiki.org/wiki/Ranger']
+  note: 接續 A+D+I，三轉後再補 VIT 與 LUK。iRO Wiki 2025 年版以銳利射擊為三轉最強也最省錢的一套：AGI 90 以上、VIT 90、INT 60 至 90、DEX 120 至 130、LUK
+    120 至 126
+- jobs: [ranger_t]
+  key: falcon
+  style: 獵鷹
+  name: AGI+DEX+LUK+VIT+INT
+  for: 快速普攻，獵鷹與戰狼自動出擊
+  default: false
+  order: [dex 30, agi 20, dex 50, agi 35, dex 60, agi 60, luk 20, dex 70, agi 80, luk 30, dex 80, agi 90, luk 40,
+    dex 90, luk 52, vit 30, agi 100, luk 70, dex 100, vit 50, luk 90, int 30, dex 110, vit 60, luk 110, agi 110,
+    dex 120, vit 80, luk 120, agi 120, int 80]
+  skills: [NV_BASIC 9, AC_DOUBLE 5, AC_OWL 3, AC_VULTURE 3, AC_DOUBLE 10, AC_CONCENTRATION 5, AC_OWL 10, AC_VULTURE
+      10, AC_CONCENTRATION 10, AC_SHOWER 9, HT_BEASTBANE 1, HT_FALCON 1, HT_BLITZBEAT 5, HT_STEELCROW 3, SN_FALCONASSAULT
+      5, HT_STEELCROW 10, SN_SIGHT 10, SN_WINDWALK 10, HT_SKIDTRAP 1, HT_ANKLESNARE 5, HT_LANDMINE 1, HT_FLASHER
+      1, HT_SANDMAN 1, HT_FREEZINGTRAP 1, HT_SHOCKWAVE 1, HT_BLASTMINE 1, HT_CLAYMORETRAP 1, HT_REMOVETRAP 1, HT_BEASTBANE
+      10, HT_DETECTING 4, RA_WUGMASTERY 1, RA_TOOTHOFWUG 1, RA_WUGSTRIKE 5, RA_TOOTHOFWUG 10, RA_AIMEDBOLT 5, RA_ARROWSTORM
+      5, RA_RANGERMAIN 1, RA_CAMOUFLAGE 1, RA_FEARBREEZE 5, RA_UNLIMIT 5, RA_RANGERMAIN 10, RA_ARROWSTORM 10, RA_RESEARCHTRAP
+      10, ALL_FULL_THROTTLE 5, RA_WUGBITE 2]
+  main_skills: [RA_WUGSTRIKE, RA_FEARBREEZE, RA_UNLIMIT, SN_FALCONASSAULT, SN_SIGHT, SN_WINDWALK]
+  values: sourced
+  sources: ['https://irowiki.org/wiki/Ranger']
+  note: iRO Wiki 的自動戰狼流（標為舊版）175 級為 AGI 100、DEX 120、LUK 120、VIT 100、INT 50，偏重打王。四轉前獵鷹與戰狼只能擇一
+- jobs: [ranger_t]
+  key: shower
+  style: 箭雨
+  name: DEX+INT+VIT+AGI
+  for: 箭雨風暴大範圍清怪
+  default: false
+  order: [dex 40, int 10, vit 10, dex 60, int 20, vit 30, dex 80, int 30, vit 50, dex 90, int 40, vit 70, int 50,
+    vit 90, int 52, int 70, dex 110, agi 30, int 90, dex 120, agi 60, int 110, agi 90, int 120, dex 130, luk 91]
+  skills: [NV_BASIC 9, AC_DOUBLE 5, AC_SHOWER 5, AC_OWL 3, AC_VULTURE 3, AC_SHOWER 10, AC_CONCENTRATION 5, AC_OWL
+      10, AC_VULTURE 10, AC_CONCENTRATION 10, AC_DOUBLE 9, HT_BEASTBANE 1, HT_FALCON 1, SN_SIGHT 10, SN_SHARPSHOOTING
+      5, SN_WINDWALK 10, HT_SKIDTRAP 1, HT_ANKLESNARE 5, HT_BLITZBEAT 5, HT_STEELCROW 3, SN_FALCONASSAULT 5, HT_LANDMINE
+      1, HT_FLASHER 1, HT_SANDMAN 1, HT_FREEZINGTRAP 1, HT_SHOCKWAVE 1, HT_BLASTMINE 1, HT_CLAYMORETRAP 1, HT_REMOVETRAP
+      1, HT_STEELCROW 10, HT_BEASTBANE 9, RA_AIMEDBOLT 5, RA_ARROWSTORM 6, RA_RESEARCHTRAP 1, RA_ARROWSTORM 10,
+    RA_RANGERMAIN 1, RA_CAMOUFLAGE 5, RA_RESEARCHTRAP 10, RA_FEARBREEZE 5, RA_UNLIMIT 5, RA_RANGERMAIN 10, RA_AIMEDBOLT
+      10, ALL_FULL_THROTTLE 5, RA_WUGMASTERY 1, RA_TOOTHOFWUG 1, RA_WUGSTRIKE 5, RA_TOOTHOFWUG 3]
+  main_skills: [RA_ARROWSTORM, RA_UNLIMIT, RA_CAMOUFLAGE]
+  values: sourced
+  sources: ['https://irowiki.org/wiki/Ranger']
+  note: iRO Wiki 2025 年版箭雨風暴流為 AGI 90、VIT 90、INT 120、DEX 120 至 130，約 130 級後才好用
+- jobs: [ranger_t]
+  key: trap
+  style: 陷阱
+  name: DEX+INT+VIT+LUK
+  for: 榴霰彈與燃燒、冰凍陷阱打怪
+  default: false
+  order: [dex 40, int 10, vit 10, dex 60, int 30, dex 70, int 60, vit 20, dex 80, int 80, vit 30, dex 90, int 90,
+    vit 52, vit 70, dex 100, int 100, vit 90, dex 110, str 30, luk 30, dex 120, int 110, vit 110, luk 60, int 120,
+    str 50, luk 77, agi 89]
+  skills: [NV_BASIC 9, AC_DOUBLE 5, AC_SHOWER 5, AC_OWL 3, AC_VULTURE 3, AC_SHOWER 10, AC_CONCENTRATION 5, AC_OWL
+      10, AC_VULTURE 10, AC_CONCENTRATION 10, AC_DOUBLE 9, HT_LANDMINE 5, HT_SKIDTRAP 1, HT_FLASHER 1, HT_FREEZINGTRAP
+      1, HT_SANDMAN 1, HT_BLASTMINE 1, HT_ANKLESNARE 1, HT_SHOCKWAVE 1, HT_CLAYMORETRAP 5, HT_ANKLESNARE 5, HT_FREEZINGTRAP
+      5, HT_BLASTMINE 5, HT_REMOVETRAP 1, HT_SHOCKWAVE 5, HT_SANDMAN 5, HT_BEASTBANE 1, HT_FALCON 1, HT_BLITZBEAT
+      5, HT_STEELCROW 1, SN_WINDWALK 10, SN_SIGHT 10, HT_DETECTING 3, RA_RESEARCHTRAP 3, RA_CLUSTERBOMB 5, RA_DETONATOR
+      1, RA_FIRINGTRAP 5, RA_ICEBOUNDTRAP 5, RA_RESEARCHTRAP 10, RA_MAGENTATRAP 1, RA_COBALTTRAP 1, RA_MAIZETRAP
+      1, RA_VERDURETRAP 1, RA_RANGERMAIN 1, RA_CAMOUFLAGE 5, RA_ELECTRICSHOCKER 5, RA_RANGERMAIN 10, RA_AIMEDBOLT
+      5, RA_ARROWSTORM 9, ALL_FULL_THROTTLE 5]
+  main_skills: [RA_CLUSTERBOMB, RA_FIRINGTRAP, RA_ICEBOUNDTRAP, RA_DETONATOR]
+  values: sourced
+  sources: ['https://irowiki.org/wiki/Ranger']
+  note: iRO Wiki 標為舊版：175 級 STR 50、VIT 120、INT 94、DEX 120、LUK 77，特性 POW 100、CON 97；裝備要求高、打怪慢。三轉以上的陷阱消耗特殊合金陷阱
+- jobs: [windhawk]
+  key: bow
+  style: 弓箭
+  name: AGI+DEX+LUK+INT+VIT
+  for: 漸進狙擊加銳利射擊，單人打怪
+  default: true
+  order: [dex 30, agi 20, dex 50, agi 35, dex 70, agi 50, int 15, dex 80, agi 70, dex 90, int 25, agi 80, dex 99,
+    agi 90, int 36, vit 30, dex 110, vit 50, luk 40, agi 95, luk 70, vit 70, int 60, dex 120, luk 100, vit 90, agi
+      100, luk 120, dex 130, int 80]
+  traits: [pow 40, crt 40, pow 80, crt 80, con 35, pow 110, crt 110, con 72]
+  skills: [NV_BASIC 9, AC_DOUBLE 5, AC_OWL 3, AC_VULTURE 3, AC_DOUBLE 10, AC_CONCENTRATION 5, AC_OWL 10, AC_VULTURE
+      10, AC_CONCENTRATION 10, AC_SHOWER 9, HT_BEASTBANE 1, HT_FALCON 1, SN_SHARPSHOOTING 5, SN_SIGHT 10, HT_BLITZBEAT
+      5, HT_STEELCROW 3, SN_FALCONASSAULT 5, SN_WINDWALK 10, HT_STEELCROW 10, HT_SKIDTRAP 1, HT_ANKLESNARE 5, HT_LANDMINE
+      1, HT_FLASHER 1, HT_SANDMAN 1, HT_FREEZINGTRAP 1, HT_SHOCKWAVE 1, HT_BLASTMINE 1, HT_CLAYMORETRAP 1, HT_REMOVETRAP
+      1, HT_BEASTBANE 9, RA_AIMEDBOLT 5, RA_ARROWSTORM 10, RA_RANGERMAIN 1, RA_CAMOUFLAGE 1, RA_FEARBREEZE 5, RA_UNLIMIT
+      5, RA_RANGERMAIN 10, RA_RESEARCHTRAP 10, RA_AIMEDBOLT 10, RA_CAMOUFLAGE 5, ALL_FULL_THROTTLE 5, RA_WUGMASTERY
+      1, RA_TOOTHOFWUG 1, RA_WUGSTRIKE 5, RA_TOOTHOFWUG 3, WH_CRESCIVE_BOLT 3, WH_NATUREFRIENDLY 5, WH_CRESCIVE_BOLT
+      10, WH_GALESTORM 5, WH_WIND_SIGN 5, WH_CALAMITYGALE 1, WH_GALESTORM 10, WH_HAWK_M 1, WH_HAWKRUSH 5, WH_WILD_WALK
+      5, WH_HAWKBOOMERANG 5, WH_ADVANCED_TRAP 5, WH_DEEPBLINDTRAP 5, WH_SOLIDTRAP 2]
+  main_skills: [WH_CRESCIVE_BOLT, WH_GALESTORM, WH_WIND_SIGN, WH_CALAMITYGALE, SN_SHARPSHOOTING, SN_SIGHT, SN_WINDWALK,
+    RA_ARROWSTORM, RA_AIMEDBOLT, RA_UNLIMIT, RA_FEARBREEZE]
+  values: sourced
+  sources: ['https://irowiki.org/wiki/Ranger', 'https://irowiki.org/wiki/Windhawk', 'https://wiki.muhro.eu/Wind_Hawk_Guide_by_Hurt_Locker']
+  note: 接續 A+D+I，三轉後再補 VIT 與 LUK。iRO Wiki 2025 年版以銳利射擊為三轉最強也最省錢的一套：AGI 90 以上、VIT 90、INT 60 至 90、DEX 120 至 130、LUK
+    120 至 126。特性以 iRO Wiki 銳利射擊流的 POW 100、CRT 100、CON 35 為底，再補滿 285 點；MuhRO 攻略是 POW 105、CRT 105、CON 70
+- jobs: [windhawk]
+  key: falcon
+  style: 獵鷹
+  name: AGI+DEX+LUK+VIT+INT
+  for: 快速普攻，獵鷹與戰狼自動出擊
+  default: false
+  order: [dex 30, agi 20, dex 50, agi 35, dex 60, agi 60, luk 20, dex 70, agi 80, luk 30, dex 80, agi 90, luk 40,
+    dex 90, luk 52, vit 30, agi 100, luk 70, dex 100, vit 50, luk 90, int 30, dex 110, vit 60, luk 110, agi 110,
+    dex 120, vit 80, luk 120, agi 120, int 80]
+  traits: [con 50, pow 50, con 100, pow 100, crt 35, con 110, pow 110, crt 72]
+  skills: [NV_BASIC 9, AC_DOUBLE 5, AC_OWL 3, AC_VULTURE 3, AC_DOUBLE 10, AC_CONCENTRATION 5, AC_OWL 10, AC_VULTURE
+      10, AC_CONCENTRATION 10, AC_SHOWER 9, HT_BEASTBANE 1, HT_FALCON 1, HT_BLITZBEAT 5, HT_STEELCROW 3, SN_FALCONASSAULT
+      5, HT_STEELCROW 10, SN_SIGHT 10, SN_WINDWALK 10, HT_SKIDTRAP 1, HT_ANKLESNARE 5, HT_LANDMINE 1, HT_FLASHER
+      1, HT_SANDMAN 1, HT_FREEZINGTRAP 1, HT_SHOCKWAVE 1, HT_BLASTMINE 1, HT_CLAYMORETRAP 1, HT_REMOVETRAP 1, HT_BEASTBANE
+      10, HT_DETECTING 4, RA_WUGMASTERY 1, RA_TOOTHOFWUG 1, RA_WUGSTRIKE 5, RA_TOOTHOFWUG 10, RA_AIMEDBOLT 5, RA_ARROWSTORM
+      5, RA_RANGERMAIN 1, RA_CAMOUFLAGE 1, RA_FEARBREEZE 5, RA_UNLIMIT 5, RA_RANGERMAIN 10, RA_ARROWSTORM 10, RA_RESEARCHTRAP
+      10, ALL_FULL_THROTTLE 5, RA_WUGBITE 2, WH_HAWK_M 1, WH_HAWKRUSH 5, WH_NATUREFRIENDLY 5, WH_HAWKBOOMERANG 5,
+    WH_WILD_WALK 5, WH_CRESCIVE_BOLT 3, WH_GALESTORM 10, WH_WIND_SIGN 5, WH_CALAMITYGALE 1, WH_CRESCIVE_BOLT 10,
+    WH_ADVANCED_TRAP 5, WH_DEEPBLINDTRAP 5, WH_SOLIDTRAP 2]
+  main_skills: [WH_HAWKRUSH, WH_HAWKBOOMERANG, RA_FEARBREEZE, RA_UNLIMIT, SN_FALCONASSAULT, SN_SIGHT, SN_WINDWALK]
+  values: sourced
+  sources: ['https://irowiki.org/wiki/Ranger', 'https://irowiki.org/wiki/Windhawk', 'https://wiki.muhro.eu/Wind_Hawk_Guide_by_Hurt_Locker']
+  note: iRO Wiki 的自動戰狼流（標為舊版）175 級為 AGI 100、DEX 120、LUK 120、VIT 100、INT 50，偏重打王。獵鷹奇襲的自動出擊機率與傷害看 CON，所以先點 CON；iRO
+    Wiki 為 POW 100、CON 100、CRT 35
+- jobs: [windhawk]
+  key: shower
+  style: 箭雨
+  name: DEX+INT+VIT+AGI
+  for: 毀滅風暴大範圍清怪
+  default: false
+  order: [dex 40, int 10, vit 10, dex 60, int 20, vit 30, dex 80, int 30, vit 50, dex 90, int 40, vit 70, int 50,
+    vit 90, int 52, int 70, dex 110, agi 30, int 90, dex 120, agi 60, int 110, agi 90, int 120, dex 130, luk 91]
+  traits: [pow 50, con 50, pow 100, con 100, crt 35, pow 110, con 110, crt 72]
+  skills: [NV_BASIC 9, AC_DOUBLE 5, AC_SHOWER 5, AC_OWL 3, AC_VULTURE 3, AC_SHOWER 10, AC_CONCENTRATION 5, AC_OWL
+      10, AC_VULTURE 10, AC_CONCENTRATION 10, AC_DOUBLE 9, HT_BEASTBANE 1, HT_FALCON 1, SN_SIGHT 10, SN_SHARPSHOOTING
+      5, SN_WINDWALK 10, HT_SKIDTRAP 1, HT_ANKLESNARE 5, HT_BLITZBEAT 5, HT_STEELCROW 3, SN_FALCONASSAULT 5, HT_LANDMINE
+      1, HT_FLASHER 1, HT_SANDMAN 1, HT_FREEZINGTRAP 1, HT_SHOCKWAVE 1, HT_BLASTMINE 1, HT_CLAYMORETRAP 1, HT_REMOVETRAP
+      1, HT_STEELCROW 10, HT_BEASTBANE 9, RA_AIMEDBOLT 5, RA_ARROWSTORM 6, RA_RESEARCHTRAP 1, RA_ARROWSTORM 10,
+    RA_RANGERMAIN 1, RA_CAMOUFLAGE 5, RA_RESEARCHTRAP 10, RA_FEARBREEZE 5, RA_UNLIMIT 5, RA_RANGERMAIN 10, RA_AIMEDBOLT
+      10, ALL_FULL_THROTTLE 5, RA_WUGMASTERY 1, RA_TOOTHOFWUG 1, RA_WUGSTRIKE 5, RA_TOOTHOFWUG 3, WH_CRESCIVE_BOLT
+      3, WH_GALESTORM 10, WH_NATUREFRIENDLY 5, WH_WIND_SIGN 5, WH_CALAMITYGALE 1, WH_CRESCIVE_BOLT 10, WH_HAWK_M
+      1, WH_HAWKRUSH 3, WH_WILD_WALK 5, WH_HAWKRUSH 5, WH_HAWKBOOMERANG 5, WH_ADVANCED_TRAP 5, WH_DEEPBLINDTRAP
+      5, WH_SOLIDTRAP 2]
+  main_skills: [WH_GALESTORM, WH_CALAMITYGALE, WH_WIND_SIGN, RA_ARROWSTORM, RA_UNLIMIT, RA_CAMOUFLAGE]
+  values: inferred
+  sources: ['https://irowiki.org/wiki/Ranger', 'https://irowiki.org/wiki/Windhawk', 'https://wiki.muhro.eu/Wind_Hawk_Guide_by_Hurt_Locker']
+  note: iRO Wiki 2025 年版箭雨風暴流為 AGI 90、VIT 90、INT 120、DEX 120 至 130，約 130 級後才好用。毀滅風暴流原文 LUK 120 至 126、INT 60 至 90，這裡沿用前職業的高
+    INT，LUK 因此較低；特性以原文 POW 100、CON 100、CRT 35 為底
+- jobs: [windhawk]
+  key: trap
+  style: 陷阱
+  name: DEX+INT+VIT+LUK
+  for: 深盲、烈焰等四轉陷阱打怪
+  default: false
+  order: [dex 40, int 10, vit 10, dex 60, int 30, dex 70, int 60, vit 20, dex 80, int 80, vit 30, dex 90, int 90,
+    vit 52, vit 70, dex 100, int 100, vit 90, dex 110, str 30, luk 30, dex 120, int 110, vit 110, luk 60, int 120,
+    str 50, luk 77, agi 89]
+  traits: [con 50, pow 50, con 100, pow 100, crt 35, con 110, pow 110, crt 72]
+  skills: [NV_BASIC 9, AC_DOUBLE 5, AC_SHOWER 5, AC_OWL 3, AC_VULTURE 3, AC_SHOWER 10, AC_CONCENTRATION 5, AC_OWL
+      10, AC_VULTURE 10, AC_CONCENTRATION 10, AC_DOUBLE 9, HT_LANDMINE 5, HT_SKIDTRAP 1, HT_FLASHER 1, HT_FREEZINGTRAP
+      1, HT_SANDMAN 1, HT_BLASTMINE 1, HT_ANKLESNARE 1, HT_SHOCKWAVE 1, HT_CLAYMORETRAP 5, HT_ANKLESNARE 5, HT_FREEZINGTRAP
+      5, HT_BLASTMINE 5, HT_REMOVETRAP 1, HT_SHOCKWAVE 5, HT_SANDMAN 5, HT_BEASTBANE 1, HT_FALCON 1, HT_BLITZBEAT
+      5, HT_STEELCROW 1, SN_WINDWALK 10, SN_SIGHT 10, HT_DETECTING 3, RA_RESEARCHTRAP 3, RA_CLUSTERBOMB 5, RA_DETONATOR
+      1, RA_FIRINGTRAP 5, RA_ICEBOUNDTRAP 5, RA_RESEARCHTRAP 10, RA_MAGENTATRAP 1, RA_COBALTTRAP 1, RA_MAIZETRAP
+      1, RA_VERDURETRAP 1, RA_RANGERMAIN 1, RA_CAMOUFLAGE 5, RA_ELECTRICSHOCKER 5, RA_RANGERMAIN 10, RA_AIMEDBOLT
+      5, RA_ARROWSTORM 9, ALL_FULL_THROTTLE 5, WH_ADVANCED_TRAP 3, WH_DEEPBLINDTRAP 5, WH_ADVANCED_TRAP 5, WH_SOLIDTRAP
+      5, WH_SWIFTTRAP 5, WH_FLAMETRAP 5, WH_NATUREFRIENDLY 5, WH_CRESCIVE_BOLT 3, WH_GALESTORM 10, WH_WIND_SIGN
+      5, WH_CALAMITYGALE 1, WH_CRESCIVE_BOLT 10, WH_HAWK_M 1, WH_HAWKRUSH 2]
+  main_skills: [WH_DEEPBLINDTRAP, WH_SOLIDTRAP, WH_SWIFTTRAP, WH_FLAMETRAP, RA_CLUSTERBOMB, RA_FIRINGTRAP, RA_ICEBOUNDTRAP,
+    RA_DETONATOR]
+  values: inferred
+  sources: ['https://irowiki.org/wiki/Ranger', 'https://irowiki.org/wiki/Windhawk', 'https://wiki.muhro.eu/Wind_Hawk_Guide_by_Hurt_Locker']
+  note: iRO Wiki 標為舊版：175 級 STR 50、VIT 120、INT 94、DEX 120、LUK 77，特性 POW 100、CON 97；裝備要求高、打怪慢。三轉以上的陷阱消耗特殊合金陷阱
+- jobs: [bard]
+  key: battle
+  style: 戰鬥
+  name: DEX+INT+VIT+AGI
+  for: 樂器攻擊單打，自己補歌舞
+  default: true
+  order: [dex 30, agi 20, dex 50, agi 35, dex 60, int 20, vit 15, int 40, dex 70, vit 30, agi 50, int 60, dex 80,
+    vit 50, dex 90, int 71]
+  skills: [NV_BASIC 9, AC_DOUBLE 5, AC_OWL 3, AC_VULTURE 3, AC_DOUBLE 10, AC_CONCENTRATION 5, AC_OWL 10, AC_VULTURE
+      10, AC_CONCENTRATION 10, AC_SHOWER 9, BA_MUSICALLESSON 3, BA_MUSICALSTRIKE 5, BA_MUSICALLESSON 10, BD_ADAPTATION
+      1, BA_DISSONANCE 3, BA_POEMBRAGI 10, BD_ENCORE 1, BA_DISSONANCE 5, BA_ASSASSINCROSS 10, BA_APPLEIDUN 7]
+  main_skills: [BA_MUSICALSTRIKE, AC_DOUBLE, BA_POEMBRAGI]
+  values: inferred
+  sources: ['https://irowiki.org/wiki/Bard', 'https://irowiki.org/classic/Bard']
+  note: iRO Wiki 復興後的樂器攻擊流為 INT 90、DEX 90、VIT 50、AGI 1，AGI 50 參考經典版戰鬥詩人。樂器攻擊要裝備樂器，二連矢要裝備弓。經典版的打怪配點改為 DEX 99、AGI
+    50、VIT 80
+- jobs: [bard]
+  key: shower
+  style: 箭雨
+  name: DEX+VIT+INT
+  for: 裝弓用箭雨打成群的怪
+  default: false
+  order: [dex 40, int 10, vit 10, dex 60, int 20, vit 30, dex 80, int 30, vit 50, dex 90, int 40, vit 70, int 50,
+    vit 90, int 52]
+  skills: [NV_BASIC 9, AC_DOUBLE 5, AC_SHOWER 5, AC_OWL 3, AC_VULTURE 3, AC_SHOWER 10, AC_CONCENTRATION 5, AC_OWL
+      10, AC_VULTURE 10, AC_CONCENTRATION 10, AC_DOUBLE 9, BA_MUSICALLESSON 3, BA_MUSICALSTRIKE 1, BA_MUSICALLESSON
+      10, BD_ADAPTATION 1, BA_DISSONANCE 3, BA_POEMBRAGI 10, BD_ENCORE 1, BA_ASSASSINCROSS 10, BA_APPLEIDUN 7, BA_MUSICALSTRIKE
+      5, BA_DISSONANCE 5]
+  main_skills: [AC_SHOWER, AC_CONCENTRATION]
+  values: sourced
+  sources: ['https://irowiki.org/wiki/Bard']
+  note: iRO Wiki 復興後為 DEX 90、VIT 90、INT 50，並說練功比樂器攻擊快。三轉後請改選戰鬥（大暴雨）或音波
+- jobs: [bard]
+  key: support
+  style: 輔助
+  name: DEX+INT+VIT
+  for: 布萊奇之詩等歌舞支援隊友，也能自保
+  default: false
+  order: [dex 40, int 10, vit 10, dex 50, int 40, vit 30, dex 60, int 60, vit 50, dex 70, int 80, vit 70, dex 80,
+    vit 77]
+  skills: [NV_BASIC 9, AC_DOUBLE 5, AC_SHOWER 5, AC_OWL 3, AC_VULTURE 3, AC_SHOWER 10, AC_CONCENTRATION 5, AC_OWL
+      10, AC_VULTURE 10, AC_CONCENTRATION 10, AC_DOUBLE 9, BA_MUSICALLESSON 1, BD_ADAPTATION 1, BA_DISSONANCE 3,
+    BA_POEMBRAGI 10, BA_MUSICALLESSON 10, BD_ENCORE 1, BA_APPLEIDUN 10, BA_ASSASSINCROSS 10, BA_DISSONANCE 5, BA_MUSICALSTRIKE
+      2]
+  main_skills: [BA_POEMBRAGI, BA_ASSASSINCROSS, BA_APPLEIDUN, BD_ENCORE, AC_SHOWER]
+  values: sourced
+  sources: ['https://irowiki.org/wiki/Minstrel', 'https://irowiki.org/wiki/Bard']
+  note: iRO Wiki 的全輔助詩人為 VIT 60 至 80、INT 80 至 99、DEX 70 至 80。獨自打怪很慢。三轉要走音波也從這條開始
+- jobs: [clown]
+  key: battle
+  style: 戰鬥
+  name: DEX+INT+VIT+AGI
+  for: 奧義箭亂舞與樂器攻擊單打，自己補歌舞
+  default: true
+  order: [dex 30, agi 20, dex 50, agi 35, dex 60, int 20, vit 15, int 40, dex 70, vit 30, agi 50, int 60, dex 80,
+    vit 50, dex 90, int 77]
+  skills: [NV_BASIC 9, AC_DOUBLE 5, AC_OWL 3, AC_VULTURE 3, AC_DOUBLE 10, AC_CONCENTRATION 5, AC_OWL 10, AC_VULTURE
+      10, AC_CONCENTRATION 10, AC_SHOWER 9, BA_MUSICALLESSON 3, BA_MUSICALSTRIKE 5, CG_ARROWVULCAN 10, BA_MUSICALLESSON
+      10, BD_ADAPTATION 1, BA_DISSONANCE 3, BA_POEMBRAGI 10, BD_ENCORE 1, CG_MARIONETTE 1, CG_SPECIALSINGER 1, CG_TAROTCARD
+      5, BA_ASSASSINCROSS 10, BA_DISSONANCE 5, BA_APPLEIDUN 10]
+  main_skills: [CG_ARROWVULCAN, BA_MUSICALSTRIKE, AC_DOUBLE, BA_POEMBRAGI]
+  values: inferred
+  sources: ['https://irowiki.org/wiki/Bard', 'https://irowiki.org/classic/Bard', 'https://irowiki.org/classic/Gypsy',
+    'https://wiki.muhro.eu/The_Performer''s_Life_By_Conga_Lyne']
+  note: iRO Wiki 復興後的樂器攻擊流為 INT 90、DEX 90、VIT 50、AGI 1，AGI 50 參考經典版戰鬥詩人。樂器攻擊要裝備樂器，二連矢要裝備弓。經典版的打怪配點改為 DEX 99、AGI
+    50、VIT 80
+- jobs: [clown]
+  key: shower
+  style: 箭雨
+  name: DEX+VIT+INT
+  for: 裝弓用箭雨打成群的怪
+  default: false
+  order: [dex 40, int 10, vit 10, dex 60, int 20, vit 30, dex 80, int 30, vit 50, dex 90, int 40, vit 70, int 50,
+    vit 90, int 60]
+  skills: [NV_BASIC 9, AC_DOUBLE 5, AC_SHOWER 5, AC_OWL 3, AC_VULTURE 3, AC_SHOWER 10, AC_CONCENTRATION 5, AC_OWL
+      10, AC_VULTURE 10, AC_CONCENTRATION 10, AC_DOUBLE 9, BA_MUSICALLESSON 3, BA_MUSICALSTRIKE 1, CG_ARROWVULCAN
+      10, BA_MUSICALLESSON 10, BD_ADAPTATION 1, BA_DISSONANCE 3, BA_POEMBRAGI 10, BD_ENCORE 1, CG_MARIONETTE 1,
+    CG_SPECIALSINGER 1, BA_MUSICALSTRIKE 5, BA_ASSASSINCROSS 10, BA_APPLEIDUN 10, CG_TAROTCARD 5, BA_DISSONANCE
+      5]
+  main_skills: [AC_SHOWER, AC_CONCENTRATION, CG_ARROWVULCAN]
+  values: sourced
+  sources: ['https://irowiki.org/wiki/Bard']
+  note: iRO Wiki 復興後為 DEX 90、VIT 90、INT 50，並說練功比樂器攻擊快。三轉後請改選戰鬥（大暴雨）或音波
+- jobs: [clown]
+  key: support
+  style: 輔助
+  name: DEX+INT+VIT
+  for: 布萊奇之詩等歌舞支援隊友，也能自保
+  default: false
+  order: [dex 40, int 10, vit 10, dex 50, int 40, vit 30, dex 60, int 60, vit 50, dex 70, int 80, vit 70, dex 80,
+    vit 83]
+  skills: [NV_BASIC 9, AC_DOUBLE 5, AC_SHOWER 5, AC_OWL 3, AC_VULTURE 3, AC_SHOWER 10, AC_CONCENTRATION 5, AC_OWL
+      10, AC_VULTURE 10, AC_CONCENTRATION 10, AC_DOUBLE 9, BA_MUSICALLESSON 1, BD_ADAPTATION 1, BA_DISSONANCE 3,
+    BA_POEMBRAGI 10, BA_MUSICALLESSON 10, BD_ENCORE 1, CG_MARIONETTE 1, CG_SPECIALSINGER 1, BA_APPLEIDUN 10, BA_ASSASSINCROSS
+      10, BA_WHISTLE 10, CG_TAROTCARD 5, BA_DISSONANCE 5, BA_MUSICALSTRIKE 5]
+  main_skills: [BA_POEMBRAGI, BA_ASSASSINCROSS, BA_APPLEIDUN, BD_ENCORE, AC_SHOWER]
+  values: sourced
+  sources: ['https://irowiki.org/wiki/Minstrel', 'https://irowiki.org/wiki/Bard']
+  note: iRO Wiki 的全輔助詩人為 VIT 60 至 80、INT 80 至 99、DEX 70 至 80。獨自打怪很慢。三轉要走音波也從這條開始
+- jobs: [minstrel]
+  key: battle
+  style: 戰鬥
+  name: DEX+AGI+INT+VIT+LUK
+  for: 大暴雨清成群的怪
+  default: true
+  order: [dex 30, agi 20, dex 50, agi 35, dex 60, int 20, vit 15, int 40, dex 70, vit 30, agi 50, int 60, dex 80,
+    vit 50, dex 90, int 71, agi 80, dex 100, int 80, agi 100, vit 60, dex 110, int 90, agi 110, luk 40, dex 120,
+    vit 72, int 100, agi 120, luk 72, int 120, vit 87]
+  skills: [NV_BASIC 9, AC_DOUBLE 5, AC_OWL 3, AC_VULTURE 3, AC_DOUBLE 10, AC_CONCENTRATION 5, AC_OWL 10, AC_VULTURE
+      10, AC_CONCENTRATION 10, AC_SHOWER 9, BA_MUSICALLESSON 3, BA_MUSICALSTRIKE 5, BA_MUSICALLESSON 10, BD_ADAPTATION
+      1, BA_DISSONANCE 3, BA_POEMBRAGI 10, BD_ENCORE 1, BA_DISSONANCE 5, BA_ASSASSINCROSS 10, BA_APPLEIDUN 7, WM_SEVERE_RAINSTORM
+      5, WM_LESSON 10, WM_LULLABY_DEEPSLEEP 1, MI_RUSH_WINDMILL 5, WM_FRIGG_SONG 5, MI_ECHOSONG 1, MI_HARMONIZE
+      1, WM_SONG_OF_MANA 5, WM_DANCE_WITH_WUG 5, WM_REVERBERATION 5, WM_METALICSOUND 5, WM_LERADS_DEW 5, WM_POEMOFNETHERWORLD
+      3, WM_VOICEOFSIREN 5, ALL_FULL_THROTTLE 5, WM_GREAT_ECHO 3]
+  main_skills: [WM_SEVERE_RAINSTORM, BA_MUSICALSTRIKE, MI_RUSH_WINDMILL]
+  values: sourced
+  sources: ['https://irowiki.org/wiki/Maestro']
+  note: iRO Wiki 2025 年版大暴雨流：AGI 120、DEX 120、INT 100 至 120、VIT 72、LUK 72。大暴雨冷卻較長，空檔用樂器攻擊
+- jobs: [minstrel]
+  key: sonic
+  style: 音波
+  name: INT+AGI+DEX+VIT+LUK
+  for: 殘響與重金屬音樂的魔法輸出
+  default: false
+  order: [dex 40, int 10, vit 10, dex 50, int 40, vit 30, dex 60, int 60, vit 50, dex 70, int 80, vit 70, dex 80,
+    vit 77, int 100, int 110, agi 60, luk 30, int 120, agi 90, luk 50, dex 90, agi 110, luk 72, int 125, agi 120,
+    dex 117, vit 79]
+  skills: [NV_BASIC 9, AC_DOUBLE 5, AC_SHOWER 5, AC_OWL 3, AC_VULTURE 3, AC_SHOWER 10, AC_CONCENTRATION 5, AC_OWL
+      10, AC_VULTURE 10, AC_CONCENTRATION 10, AC_DOUBLE 9, BA_MUSICALLESSON 1, BD_ADAPTATION 1, BA_DISSONANCE 3,
+    BA_POEMBRAGI 10, BA_MUSICALLESSON 10, BD_ENCORE 1, BA_APPLEIDUN 10, BA_ASSASSINCROSS 10, BA_DISSONANCE 5, BA_MUSICALSTRIKE
+      2, WM_REVERBERATION 5, WM_LESSON 5, WM_METALICSOUND 10, WM_LESSON 10, WM_LULLABY_DEEPSLEEP 1, MI_HARMONIZE
+      5, MI_RUSH_WINDMILL 1, MI_ECHOSONG 1, WM_SONG_OF_MANA 5, WM_FRIGG_SONG 5, WM_DANCE_WITH_WUG 1, WM_SATURDAY_NIGHT_FEVER
+      3, WM_MELODYOFSINK 3, WM_SOUND_OF_DESTRUCTION 1, WM_LERADS_DEW 1, WM_BEYOND_OF_WARCRY 1, WM_UNLIMITED_HUMMING_VOICE
+      5, WM_POEMOFNETHERWORLD 3, WM_VOICEOFSIREN 5, WM_LERADS_DEW 4]
+  main_skills: [WM_REVERBERATION, WM_METALICSOUND, WM_UNLIMITED_HUMMING_VOICE]
+  values: sourced
+  sources: ['https://irowiki.org/wiki/Maestro']
+  note: iRO Wiki：AGI 120、VIT 72、INT 125、DEX 80、LUK 72，起步容易但後期成長有限。一轉與二轉請先選輔助
+- jobs: [minstrel]
+  key: support
+  style: 輔助
+  name: VIT+INT+DEX+AGI+LUK
+  for: 歌舞合奏支援隊友，殘響自保
+  default: false
+  order: [dex 40, int 10, vit 10, dex 50, int 40, vit 30, dex 60, int 60, vit 50, dex 70, int 80, vit 70, dex 80,
+    vit 77, vit 90, int 90, dex 90, agi 25, vit 100, dex 100, luk 40, vit 110, int 100, agi 60, luk 77, vit 120,
+    agi 80, int 120, agi 113]
+  skills: [NV_BASIC 9, AC_DOUBLE 5, AC_SHOWER 5, AC_OWL 3, AC_VULTURE 3, AC_SHOWER 10, AC_CONCENTRATION 5, AC_OWL
+      10, AC_VULTURE 10, AC_CONCENTRATION 10, AC_DOUBLE 9, BA_MUSICALLESSON 1, BD_ADAPTATION 1, BA_DISSONANCE 3,
+    BA_POEMBRAGI 10, BA_MUSICALLESSON 10, BD_ENCORE 1, BA_APPLEIDUN 10, BA_ASSASSINCROSS 10, BA_DISSONANCE 5, BA_MUSICALSTRIKE
+      2, WM_LESSON 10, WM_FRIGG_SONG 5, WM_LULLABY_DEEPSLEEP 1, MI_RUSH_WINDMILL 5, MI_ECHOSONG 5, MI_HARMONIZE
+      5, WM_REVERBERATION 5, WM_SONG_OF_MANA 5, WM_DANCE_WITH_WUG 5, WM_METALICSOUND 5, WM_LERADS_DEW 2, WM_SIRCLEOFNATURE
+      3, WM_DEADHILLHERE 5, WM_POEMOFNETHERWORLD 3, WM_VOICEOFSIREN 5]
+  main_skills: [BA_POEMBRAGI, WM_FRIGG_SONG, MI_RUSH_WINDMILL, MI_ECHOSONG, MI_HARMONIZE, WM_REVERBERATION]
+  values: sourced
+  sources: ['https://irowiki.org/wiki/Wanderer']
+  note: iRO Wiki 隊伍輔助流 175 級：VIT 122、INT 93、DEX 100、AGI 80、LUK 89；詩人系沿用舞孃系頁面的數值
+- jobs: [minstrel_t]
+  key: battle
+  style: 戰鬥
+  name: DEX+AGI+INT+VIT+LUK
+  for: 大暴雨清成群的怪
+  default: true
+  order: [dex 30, agi 20, dex 50, agi 35, dex 60, int 20, vit 15, int 40, dex 70, vit 30, agi 50, int 60, dex 80,
+    vit 50, dex 90, int 71, agi 80, dex 100, int 80, agi 100, vit 60, dex 110, int 90, agi 110, luk 40, dex 120,
+    vit 72, int 100, agi 120, luk 72, int 120, vit 87]
+  skills: [NV_BASIC 9, AC_DOUBLE 5, AC_OWL 3, AC_VULTURE 3, AC_DOUBLE 10, AC_CONCENTRATION 5, AC_OWL 10, AC_VULTURE
+      10, AC_CONCENTRATION 10, AC_SHOWER 9, BA_MUSICALLESSON 3, BA_MUSICALSTRIKE 5, CG_ARROWVULCAN 10, BA_MUSICALLESSON
+      10, BD_ADAPTATION 1, BA_DISSONANCE 3, BA_POEMBRAGI 10, BD_ENCORE 1, CG_MARIONETTE 1, CG_SPECIALSINGER 1, CG_TAROTCARD
+      5, BA_ASSASSINCROSS 10, BA_DISSONANCE 5, BA_APPLEIDUN 10, WM_SEVERE_RAINSTORM 5, WM_LESSON 10, WM_LULLABY_DEEPSLEEP
+      1, MI_RUSH_WINDMILL 5, WM_FRIGG_SONG 5, MI_ECHOSONG 1, MI_HARMONIZE 1, WM_SONG_OF_MANA 5, WM_DANCE_WITH_WUG
+      5, WM_REVERBERATION 5, WM_METALICSOUND 5, WM_LERADS_DEW 5, WM_POEMOFNETHERWORLD 3, WM_VOICEOFSIREN 5, ALL_FULL_THROTTLE
+      5, WM_GREAT_ECHO 3]
+  main_skills: [WM_SEVERE_RAINSTORM, BA_MUSICALSTRIKE, MI_RUSH_WINDMILL]
+  values: sourced
+  sources: ['https://irowiki.org/wiki/Maestro']
+  note: iRO Wiki 2025 年版大暴雨流：AGI 120、DEX 120、INT 100 至 120、VIT 72、LUK 72。大暴雨冷卻較長，空檔用樂器攻擊
+- jobs: [minstrel_t]
+  key: sonic
+  style: 音波
+  name: INT+AGI+DEX+VIT+LUK
+  for: 殘響與重金屬音樂的魔法輸出
+  default: false
+  order: [dex 40, int 10, vit 10, dex 50, int 40, vit 30, dex 60, int 60, vit 50, dex 70, int 80, vit 70, dex 80,
+    vit 77, int 100, int 110, agi 60, luk 30, int 120, agi 90, luk 50, dex 90, agi 110, luk 72, int 125, agi 120,
+    dex 117, vit 79]
+  skills: [NV_BASIC 9, AC_DOUBLE 5, AC_SHOWER 5, AC_OWL 3, AC_VULTURE 3, AC_SHOWER 10, AC_CONCENTRATION 5, AC_OWL
+      10, AC_VULTURE 10, AC_CONCENTRATION 10, AC_DOUBLE 9, BA_MUSICALLESSON 1, BD_ADAPTATION 1, BA_DISSONANCE 3,
+    BA_POEMBRAGI 10, BA_MUSICALLESSON 10, BD_ENCORE 1, CG_MARIONETTE 1, CG_SPECIALSINGER 1, BA_APPLEIDUN 10, BA_ASSASSINCROSS
+      10, BA_WHISTLE 10, CG_TAROTCARD 5, BA_DISSONANCE 5, BA_MUSICALSTRIKE 5, WM_REVERBERATION 5, WM_LESSON 5, WM_METALICSOUND
+      10, WM_LESSON 10, WM_LULLABY_DEEPSLEEP 1, MI_HARMONIZE 5, MI_RUSH_WINDMILL 1, MI_ECHOSONG 1, WM_SONG_OF_MANA
+      5, WM_FRIGG_SONG 5, WM_DANCE_WITH_WUG 1, WM_SATURDAY_NIGHT_FEVER 3, WM_MELODYOFSINK 3, WM_SOUND_OF_DESTRUCTION
+      1, WM_LERADS_DEW 1, WM_BEYOND_OF_WARCRY 1, WM_UNLIMITED_HUMMING_VOICE 5, WM_POEMOFNETHERWORLD 3, WM_VOICEOFSIREN
+      5, WM_LERADS_DEW 4]
+  main_skills: [WM_REVERBERATION, WM_METALICSOUND, WM_UNLIMITED_HUMMING_VOICE]
+  values: sourced
+  sources: ['https://irowiki.org/wiki/Maestro']
+  note: iRO Wiki：AGI 120、VIT 72、INT 125、DEX 80、LUK 72，起步容易但後期成長有限。一轉與二轉請先選輔助
+- jobs: [minstrel_t]
+  key: support
+  style: 輔助
+  name: VIT+INT+DEX+AGI+LUK
+  for: 歌舞合奏支援隊友，殘響自保
+  default: false
+  order: [dex 40, int 10, vit 10, dex 50, int 40, vit 30, dex 60, int 60, vit 50, dex 70, int 80, vit 70, dex 80,
+    vit 77, vit 90, int 90, dex 90, agi 25, vit 100, dex 100, luk 40, vit 110, int 100, agi 60, luk 77, vit 120,
+    agi 80, int 120, agi 113]
+  skills: [NV_BASIC 9, AC_DOUBLE 5, AC_SHOWER 5, AC_OWL 3, AC_VULTURE 3, AC_SHOWER 10, AC_CONCENTRATION 5, AC_OWL
+      10, AC_VULTURE 10, AC_CONCENTRATION 10, AC_DOUBLE 9, BA_MUSICALLESSON 1, BD_ADAPTATION 1, BA_DISSONANCE 3,
+    BA_POEMBRAGI 10, BA_MUSICALLESSON 10, BD_ENCORE 1, CG_MARIONETTE 1, CG_SPECIALSINGER 1, BA_APPLEIDUN 10, BA_ASSASSINCROSS
+      10, BA_WHISTLE 10, CG_TAROTCARD 5, BA_DISSONANCE 5, BA_MUSICALSTRIKE 5, WM_LESSON 10, WM_FRIGG_SONG 5, WM_LULLABY_DEEPSLEEP
+      1, MI_RUSH_WINDMILL 5, MI_ECHOSONG 5, MI_HARMONIZE 5, WM_REVERBERATION 5, WM_SONG_OF_MANA 5, WM_DANCE_WITH_WUG
+      5, WM_METALICSOUND 5, WM_LERADS_DEW 2, WM_SIRCLEOFNATURE 3, WM_DEADHILLHERE 5, WM_POEMOFNETHERWORLD 3, WM_VOICEOFSIREN
+      5]
+  main_skills: [BA_POEMBRAGI, WM_FRIGG_SONG, MI_RUSH_WINDMILL, MI_ECHOSONG, MI_HARMONIZE, WM_REVERBERATION]
+  values: sourced
+  sources: ['https://irowiki.org/wiki/Wanderer']
+  note: iRO Wiki 隊伍輔助流 175 級：VIT 122、INT 93、DEX 100、AGI 80、LUK 89；詩人系沿用舞孃系頁面的數值
+- jobs: [troubadour]
+  key: battle
+  style: 戰鬥
+  name: DEX+AGI+INT+VIT+LUK
+  for: 節奏射擊、玫瑰箭矢加大暴雨
+  default: true
+  order: [dex 30, agi 20, dex 50, agi 35, dex 60, int 20, vit 15, int 40, dex 70, vit 30, agi 50, int 60, dex 80,
+    vit 50, dex 90, int 71, agi 80, dex 100, int 80, agi 100, vit 60, dex 110, int 90, agi 110, luk 40, dex 120,
+    vit 72, int 100, agi 120, luk 72, int 120, vit 87]
+  traits: [con 50, pow 50, con 100, pow 100, con 110, pow 110, wis 44, sta 28]
+  skills: [NV_BASIC 9, AC_DOUBLE 5, AC_OWL 3, AC_VULTURE 3, AC_DOUBLE 10, AC_CONCENTRATION 5, AC_OWL 10, AC_VULTURE
+      10, AC_CONCENTRATION 10, AC_SHOWER 9, BA_MUSICALLESSON 3, BA_MUSICALSTRIKE 5, CG_ARROWVULCAN 10, BA_MUSICALLESSON
+      10, BD_ADAPTATION 1, BA_DISSONANCE 3, BA_POEMBRAGI 10, BD_ENCORE 1, CG_MARIONETTE 1, CG_SPECIALSINGER 1, CG_TAROTCARD
+      5, BA_ASSASSINCROSS 10, BA_DISSONANCE 5, BA_APPLEIDUN 10, WM_SEVERE_RAINSTORM 5, WM_LESSON 10, WM_LULLABY_DEEPSLEEP
+      1, MI_RUSH_WINDMILL 5, WM_FRIGG_SONG 5, MI_ECHOSONG 1, MI_HARMONIZE 1, WM_SONG_OF_MANA 5, WM_DANCE_WITH_WUG
+      5, WM_REVERBERATION 5, WM_METALICSOUND 5, WM_LERADS_DEW 5, WM_POEMOFNETHERWORLD 3, WM_VOICEOFSIREN 5, ALL_FULL_THROTTLE
+      5, WM_GREAT_ECHO 3, TR_RHYTHMSHOOTING 5, TR_STAGE_MANNER 5, TR_ROSEBLOSSOM 5, TR_SOUNDBLEND 5, TR_GEF_NOCTURN
+      1, TR_JAWAII_SERENADE 5, TR_AIN_RHAPSODY 1, TR_PRON_MARCH 5, TR_MUSICAL_INTERLUDE 5, TR_METALIC_FURY 1, TR_MYSTIC_SYMPHONY
+      1, TR_NIPELHEIM_REQUIEM 1, TR_ROKI_CAPRICCIO 1, TR_KVASIR_SONATA 1, TR_RETROSPECTION 1, TR_NIPELHEIM_REQUIEM
+      5, TR_ROKI_CAPRICCIO 5, TR_AIN_RHAPSODY 5, TR_GEF_NOCTURN 5]
+  main_skills: [TR_ROSEBLOSSOM, TR_RHYTHMSHOOTING, TR_SOUNDBLEND, WM_SEVERE_RAINSTORM, BA_MUSICALSTRIKE, MI_RUSH_WINDMILL]
+  values: sourced
+  sources: ['https://forum.gamer.com.tw/C.php?bsn=4212&snA=436125', 'https://irowiki.org/wiki/Maestro', 'https://wiki.muhro.eu/XoSofiya%27s_(Let%27s_Get)_Physical_Performer_Guide',
+    'https://wiki.muhro.eu/The_Performer''s_Life_By_Conga_Lyne']
+  note: iRO Wiki 2025 年版大暴雨流：AGI 120、DEX 120、INT 100 至 120、VIT 72、LUK 72。大暴雨冷卻較長，空檔用樂器攻擊。MuhRO 實例的特性為 POW 110、CON
+    110，其餘給 WIS 與 STA；作者說物理流是冷門，主流是音波流的金屬狂怒
+- jobs: [troubadour]
+  key: sonic
+  style: 音波
+  name: INT+AGI+DEX+VIT+LUK
+  for: 金屬狂怒的魔法輸出
+  default: false
+  order: [dex 40, int 10, vit 10, dex 50, int 40, vit 30, dex 60, int 60, vit 50, dex 70, int 80, vit 70, dex 80,
+    vit 77, int 100, int 110, agi 60, luk 30, int 120, agi 90, luk 50, dex 90, agi 110, luk 72, int 125, agi 120,
+    dex 117, vit 79]
+  traits: [spl 50, con 50, spl 100, con 100, spl 110, con 110, wis 44, sta 28]
+  skills: [NV_BASIC 9, AC_DOUBLE 5, AC_SHOWER 5, AC_OWL 3, AC_VULTURE 3, AC_SHOWER 10, AC_CONCENTRATION 5, AC_OWL
+      10, AC_VULTURE 10, AC_CONCENTRATION 10, AC_DOUBLE 9, BA_MUSICALLESSON 1, BD_ADAPTATION 1, BA_DISSONANCE 3,
+    BA_POEMBRAGI 10, BA_MUSICALLESSON 10, BD_ENCORE 1, CG_MARIONETTE 1, CG_SPECIALSINGER 1, BA_APPLEIDUN 10, BA_ASSASSINCROSS
+      10, BA_WHISTLE 10, CG_TAROTCARD 5, BA_DISSONANCE 5, BA_MUSICALSTRIKE 5, WM_REVERBERATION 5, WM_LESSON 5, WM_METALICSOUND
+      10, WM_LESSON 10, WM_LULLABY_DEEPSLEEP 1, MI_HARMONIZE 5, MI_RUSH_WINDMILL 1, MI_ECHOSONG 1, WM_SONG_OF_MANA
+      5, WM_FRIGG_SONG 5, WM_DANCE_WITH_WUG 1, WM_SATURDAY_NIGHT_FEVER 3, WM_MELODYOFSINK 3, WM_SOUND_OF_DESTRUCTION
+      1, WM_LERADS_DEW 1, WM_BEYOND_OF_WARCRY 1, WM_UNLIMITED_HUMMING_VOICE 5, WM_POEMOFNETHERWORLD 3, WM_VOICEOFSIREN
+      5, WM_LERADS_DEW 4, TR_SOUNDBLEND 1, TR_METALIC_FURY 5, TR_STAGE_MANNER 5, TR_SOUNDBLEND 5, TR_RHYTHMICAL_WAVE
+      5, TR_GEF_NOCTURN 1, TR_JAWAII_SERENADE 5, TR_AIN_RHAPSODY 1, TR_PRON_MARCH 5, TR_MUSICAL_INTERLUDE 5, TR_RHYTHMSHOOTING
+      3, TR_ROSEBLOSSOM 5, TR_MYSTIC_SYMPHONY 1, TR_NIPELHEIM_REQUIEM 1, TR_ROKI_CAPRICCIO 1, TR_KVASIR_SONATA 1,
+    TR_RETROSPECTION 1, TR_GEF_NOCTURN 5, TR_AIN_RHAPSODY 5, TR_RHYTHMSHOOTING 4]
+  main_skills: [TR_METALIC_FURY, TR_SOUNDBLEND, TR_RHYTHMICAL_WAVE, WM_REVERBERATION, WM_METALICSOUND, WM_UNLIMITED_HUMMING_VOICE]
+  values: sourced
+  sources: ['https://forum.gamer.com.tw/C.php?bsn=4212&snA=436125', 'https://irowiki.org/wiki/Maestro', 'https://wiki.muhro.eu/The_Performer''s_Life_By_Conga_Lyne']
+  note: iRO Wiki：AGI 120、VIT 72、INT 125、DEX 80、LUK 72，起步容易但後期成長有限；特性 SPL 100、CON 97。MuhRO 攻略稱金屬狂怒是四轉主流輸出。一轉與二轉請先選輔助
+- jobs: [troubadour]
+  key: support
+  style: 輔助
+  name: VIT+INT+DEX+AGI+LUK
+  for: 歌舞合奏支援隊友，殘響自保
+  default: false
+  order: [dex 40, int 10, vit 10, dex 50, int 40, vit 30, dex 60, int 60, vit 50, dex 70, int 80, vit 70, dex 80,
+    vit 77, vit 90, int 90, dex 90, agi 25, vit 100, dex 100, luk 40, vit 110, int 100, agi 60, luk 77, vit 120,
+    agi 80, int 120, agi 113]
+  traits: [sta 40, wis 40, con 40, sta 80, wis 80, con 90, spl 25, sta 97]
+  skills: [NV_BASIC 9, AC_DOUBLE 5, AC_SHOWER 5, AC_OWL 3, AC_VULTURE 3, AC_SHOWER 10, AC_CONCENTRATION 5, AC_OWL
+      10, AC_VULTURE 10, AC_CONCENTRATION 10, AC_DOUBLE 9, BA_MUSICALLESSON 1, BD_ADAPTATION 1, BA_DISSONANCE 3,
+    BA_POEMBRAGI 10, BA_MUSICALLESSON 10, BD_ENCORE 1, CG_MARIONETTE 1, CG_SPECIALSINGER 1, BA_APPLEIDUN 10, BA_ASSASSINCROSS
+      10, BA_WHISTLE 10, CG_TAROTCARD 5, BA_DISSONANCE 5, BA_MUSICALSTRIKE 5, WM_LESSON 10, WM_FRIGG_SONG 5, WM_LULLABY_DEEPSLEEP
+      1, MI_RUSH_WINDMILL 5, MI_ECHOSONG 5, MI_HARMONIZE 5, WM_REVERBERATION 5, WM_SONG_OF_MANA 5, WM_DANCE_WITH_WUG
+      5, WM_METALICSOUND 5, WM_LERADS_DEW 2, WM_SIRCLEOFNATURE 3, WM_DEADHILLHERE 5, WM_POEMOFNETHERWORLD 3, WM_VOICEOFSIREN
+      5, TR_STAGE_MANNER 5, TR_GEF_NOCTURN 1, TR_JAWAII_SERENADE 5, TR_AIN_RHAPSODY 1, TR_MUSICAL_INTERLUDE 5, TR_PRON_MARCH
+      5, TR_SOUNDBLEND 5, TR_METALIC_FURY 3, TR_ROKI_CAPRICCIO 5, TR_NIPELHEIM_REQUIEM 5, TR_KVASIR_SONATA 1, TR_RETROSPECTION
+      1, TR_AIN_RHAPSODY 5, TR_GEF_NOCTURN 5, TR_RHYTHMSHOOTING 3, TR_ROSEBLOSSOM 5, TR_MYSTIC_SYMPHONY 1]
+  main_skills: [BA_POEMBRAGI, WM_FRIGG_SONG, MI_RUSH_WINDMILL, MI_ECHOSONG, MI_HARMONIZE, WM_REVERBERATION, TR_MUSICAL_INTERLUDE,
+    TR_JAWAII_SERENADE, TR_PRON_MARCH]
+  values: inferred
+  sources: ['https://forum.gamer.com.tw/C.php?bsn=4212&snA=436125', 'https://irowiki.org/wiki/Wanderer']
+  note: iRO Wiki 隊伍輔助流 175 級：VIT 122、INT 93、DEX 100、AGI 80、LUK 89；詩人系沿用舞孃系頁面的數值。沒有找到四轉輔助的特性數值，此處為推估，偏向存活
+- jobs: [dancer]
+  key: battle
+  style: 戰鬥
+  name: INT+DEX+VIT+AGI
+  for: 纏箭投擲單打，自己補歌舞
+  default: true
+  order: [dex 30, agi 20, dex 50, agi 35, dex 60, int 20, vit 15, int 40, dex 70, vit 30, agi 50, int 60, dex 80,
+    vit 50, dex 90, int 71]
+  skills: [NV_BASIC 9, AC_DOUBLE 5, AC_OWL 3, AC_VULTURE 3, AC_DOUBLE 10, AC_CONCENTRATION 5, AC_OWL 10, AC_VULTURE
+      10, AC_CONCENTRATION 10, AC_SHOWER 9, DC_DANCINGLESSON 3, DC_THROWARROW 5, DC_DANCINGLESSON 10, BD_ADAPTATION
+      1, DC_UGLYDANCE 3, DC_SERVICEFORYOU 10, BD_ENCORE 1, DC_UGLYDANCE 5, DC_FORTUNEKISS 10, DC_HUMMING 7]
+  main_skills: [DC_THROWARROW, AC_DOUBLE, DC_SERVICEFORYOU]
+  values: inferred
+  sources: ['https://irowiki.org/wiki/Dancer', 'https://irowiki.org/classic/Dancer']
+  note: iRO Wiki 復興後的纏箭投擲流為 INT 90、DEX 90、VIT 50、AGI 1。I+D+V+A 就是這組屬性，這裡減少 INT，把 AGI 點到 50。纏箭投擲要裝備鞭子，二連矢要裝備弓。經典版的打怪配點改為
+    DEX 99、AGI 80 至 99、INT 9 至 53
+- jobs: [dancer]
+  key: shower
+  style: 箭雨
+  name: DEX+VIT+INT
+  for: 裝弓用箭雨打成群的怪
+  default: false
+  order: [dex 40, int 10, vit 10, dex 60, int 20, vit 30, dex 80, int 30, vit 50, dex 90, int 40, vit 70, int 50,
+    vit 90, int 52]
+  skills: [NV_BASIC 9, AC_DOUBLE 5, AC_SHOWER 5, AC_OWL 3, AC_VULTURE 3, AC_SHOWER 10, AC_CONCENTRATION 5, AC_OWL
+      10, AC_VULTURE 10, AC_CONCENTRATION 10, AC_DOUBLE 9, DC_DANCINGLESSON 3, DC_THROWARROW 1, DC_DANCINGLESSON
+      10, BD_ADAPTATION 1, DC_UGLYDANCE 3, DC_SERVICEFORYOU 10, BD_ENCORE 1, DC_FORTUNEKISS 10, DC_HUMMING 7, DC_THROWARROW
+      5, DC_UGLYDANCE 5]
+  main_skills: [AC_SHOWER, AC_CONCENTRATION]
+  values: sourced
+  sources: ['https://irowiki.org/wiki/Dancer']
+  note: iRO Wiki 復興後為 DEX 90、VIT 90、INT 50，並說練功比纏箭投擲快。三轉後請改選戰鬥（大暴雨）或音波
+- jobs: [dancer]
+  key: support
+  style: 輔助
+  name: DEX+INT+VIT
+  for: 為您服務等歌舞支援隊友，也能自保
+  default: false
+  order: [dex 40, int 10, vit 10, dex 50, int 40, vit 30, dex 60, int 60, vit 50, dex 70, int 80, vit 70, dex 80,
+    vit 77]
+  skills: [NV_BASIC 9, AC_DOUBLE 5, AC_SHOWER 5, AC_OWL 3, AC_VULTURE 3, AC_SHOWER 10, AC_CONCENTRATION 5, AC_OWL
+      10, AC_VULTURE 10, AC_CONCENTRATION 10, AC_DOUBLE 9, DC_DANCINGLESSON 1, BD_ADAPTATION 1, DC_UGLYDANCE 3,
+    DC_SERVICEFORYOU 10, DC_DANCINGLESSON 10, BD_ENCORE 1, DC_HUMMING 10, DC_FORTUNEKISS 10, DC_UGLYDANCE 5, DC_THROWARROW
+      2]
+  main_skills: [DC_SERVICEFORYOU, DC_FORTUNEKISS, DC_HUMMING, BD_ENCORE, AC_SHOWER]
+  values: inferred
+  sources: ['https://irowiki.org/wiki/Minstrel', 'https://irowiki.org/wiki/Dancer']
+  note: iRO Wiki 的全輔助詩人為 VIT 60 至 80、INT 80 至 99、DEX 70 至 80；舞孃沒有獨立的復興後輔助數值，沿用同一組。獨自打怪很慢。三轉要走音波也從這條開始
+- jobs: [gypsy]
+  key: battle
+  style: 戰鬥
+  name: INT+DEX+VIT+AGI
+  for: 奧義箭亂舞與纏箭投擲單打，自己補歌舞
+  default: true
+  order: [dex 30, agi 20, dex 50, agi 35, dex 60, int 20, vit 15, int 40, dex 70, vit 30, agi 50, int 60, dex 80,
+    vit 50, dex 90, int 77]
+  skills: [NV_BASIC 9, AC_DOUBLE 5, AC_OWL 3, AC_VULTURE 3, AC_DOUBLE 10, AC_CONCENTRATION 5, AC_OWL 10, AC_VULTURE
+      10, AC_CONCENTRATION 10, AC_SHOWER 9, DC_DANCINGLESSON 3, DC_THROWARROW 5, CG_ARROWVULCAN 10, DC_DANCINGLESSON
+      10, BD_ADAPTATION 1, DC_UGLYDANCE 3, DC_SERVICEFORYOU 10, BD_ENCORE 1, CG_MARIONETTE 1, CG_SPECIALSINGER 1,
+    CG_TAROTCARD 5, DC_FORTUNEKISS 10, DC_UGLYDANCE 5, DC_HUMMING 10]
+  main_skills: [CG_ARROWVULCAN, DC_THROWARROW, AC_DOUBLE, DC_SERVICEFORYOU]
+  values: inferred
+  sources: ['https://irowiki.org/wiki/Dancer', 'https://irowiki.org/classic/Dancer', 'https://irowiki.org/classic/Gypsy',
+    'https://wiki.muhro.eu/The_Performer''s_Life_By_Conga_Lyne']
+  note: iRO Wiki 復興後的纏箭投擲流為 INT 90、DEX 90、VIT 50、AGI 1。I+D+V+A 就是這組屬性，這裡減少 INT，把 AGI 點到 50。纏箭投擲要裝備鞭子，二連矢要裝備弓。經典版的打怪配點改為
+    DEX 99、AGI 80 至 99、INT 9 至 53
+- jobs: [gypsy]
+  key: shower
+  style: 箭雨
+  name: DEX+VIT+INT
+  for: 裝弓用箭雨打成群的怪
+  default: false
+  order: [dex 40, int 10, vit 10, dex 60, int 20, vit 30, dex 80, int 30, vit 50, dex 90, int 40, vit 70, int 50,
+    vit 90, int 60]
+  skills: [NV_BASIC 9, AC_DOUBLE 5, AC_SHOWER 5, AC_OWL 3, AC_VULTURE 3, AC_SHOWER 10, AC_CONCENTRATION 5, AC_OWL
+      10, AC_VULTURE 10, AC_CONCENTRATION 10, AC_DOUBLE 9, DC_DANCINGLESSON 3, DC_THROWARROW 1, CG_ARROWVULCAN 10,
+    DC_DANCINGLESSON 10, BD_ADAPTATION 1, DC_UGLYDANCE 3, DC_SERVICEFORYOU 10, BD_ENCORE 1, CG_MARIONETTE 1, CG_SPECIALSINGER
+      1, DC_THROWARROW 5, DC_FORTUNEKISS 10, DC_HUMMING 10, CG_TAROTCARD 5, DC_UGLYDANCE 5]
+  main_skills: [AC_SHOWER, AC_CONCENTRATION, CG_ARROWVULCAN]
+  values: sourced
+  sources: ['https://irowiki.org/wiki/Dancer']
+  note: iRO Wiki 復興後為 DEX 90、VIT 90、INT 50，並說練功比纏箭投擲快。三轉後請改選戰鬥（大暴雨）或音波
+- jobs: [gypsy]
+  key: support
+  style: 輔助
+  name: DEX+INT+VIT
+  for: 為您服務等歌舞支援隊友，也能自保
+  default: false
+  order: [dex 40, int 10, vit 10, dex 50, int 40, vit 30, dex 60, int 60, vit 50, dex 70, int 80, vit 70, dex 80,
+    vit 83]
+  skills: [NV_BASIC 9, AC_DOUBLE 5, AC_SHOWER 5, AC_OWL 3, AC_VULTURE 3, AC_SHOWER 10, AC_CONCENTRATION 5, AC_OWL
+      10, AC_VULTURE 10, AC_CONCENTRATION 10, AC_DOUBLE 9, DC_DANCINGLESSON 1, BD_ADAPTATION 1, DC_UGLYDANCE 3,
+    DC_SERVICEFORYOU 10, DC_DANCINGLESSON 10, BD_ENCORE 1, CG_MARIONETTE 1, CG_SPECIALSINGER 1, DC_HUMMING 10, DC_FORTUNEKISS
+      10, DC_DONTFORGETME 10, CG_TAROTCARD 5, DC_UGLYDANCE 5, DC_THROWARROW 5]
+  main_skills: [DC_SERVICEFORYOU, DC_FORTUNEKISS, DC_HUMMING, BD_ENCORE, AC_SHOWER]
+  values: inferred
+  sources: ['https://irowiki.org/wiki/Minstrel', 'https://irowiki.org/wiki/Dancer', 'https://irowiki.org/classic/Gypsy']
+  note: iRO Wiki 的全輔助詩人為 VIT 60 至 80、INT 80 至 99、DEX 70 至 80；舞孃沒有獨立的復興後輔助數值，沿用同一組。獨自打怪很慢。三轉要走音波也從這條開始
+- jobs: [wanderer]
+  key: battle
+  style: 戰鬥
+  name: DEX+AGI+INT+VIT+LUK
+  for: 大暴雨清成群的怪
+  default: true
+  order: [dex 30, agi 20, dex 50, agi 35, dex 60, int 20, vit 15, int 40, dex 70, vit 30, agi 50, int 60, dex 80,
+    vit 50, dex 90, int 71, agi 80, dex 100, int 80, agi 100, vit 60, dex 110, int 90, agi 110, luk 40, dex 120,
+    vit 72, int 100, agi 120, luk 72, int 120, vit 87]
+  skills: [NV_BASIC 9, AC_DOUBLE 5, AC_OWL 3, AC_VULTURE 3, AC_DOUBLE 10, AC_CONCENTRATION 5, AC_OWL 10, AC_VULTURE
+      10, AC_CONCENTRATION 10, AC_SHOWER 9, DC_DANCINGLESSON 3, DC_THROWARROW 5, DC_DANCINGLESSON 10, BD_ADAPTATION
+      1, DC_UGLYDANCE 3, DC_SERVICEFORYOU 10, BD_ENCORE 1, DC_UGLYDANCE 5, DC_FORTUNEKISS 10, DC_HUMMING 7, WM_SEVERE_RAINSTORM
+      5, WM_LESSON 10, WM_LULLABY_DEEPSLEEP 1, WA_SWING_DANCE 5, WM_FRIGG_SONG 5, WA_SYMPHONY_OF_LOVER 1, WA_MOONLIT_SERENADE
+      1, WM_SONG_OF_MANA 5, WM_DANCE_WITH_WUG 5, WM_REVERBERATION 5, WM_METALICSOUND 5, WM_LERADS_DEW 5, WM_POEMOFNETHERWORLD
+      3, WM_VOICEOFSIREN 5, ALL_FULL_THROTTLE 5, WM_GREAT_ECHO 3]
+  main_skills: [WM_SEVERE_RAINSTORM, DC_THROWARROW, WA_SWING_DANCE]
+  values: sourced
+  sources: ['https://irowiki.org/wiki/Wanderer']
+  note: iRO Wiki 2025 年版大暴雨流：AGI 120、DEX 120、INT 100 至 120、VIT 72、LUK 72。大暴雨冷卻較長，空檔用纏箭投擲
+- jobs: [wanderer]
+  key: sonic
+  style: 音波
+  name: INT+AGI+DEX+VIT+LUK
+  for: 殘響與重金屬音樂的魔法輸出
+  default: false
+  order: [dex 40, int 10, vit 10, dex 50, int 40, vit 30, dex 60, int 60, vit 50, dex 70, int 80, vit 70, dex 80,
+    vit 77, int 100, int 110, agi 60, luk 30, int 120, agi 90, luk 50, dex 90, agi 110, luk 72, int 125, agi 120,
+    dex 117, vit 79]
+  skills: [NV_BASIC 9, AC_DOUBLE 5, AC_SHOWER 5, AC_OWL 3, AC_VULTURE 3, AC_SHOWER 10, AC_CONCENTRATION 5, AC_OWL
+      10, AC_VULTURE 10, AC_CONCENTRATION 10, AC_DOUBLE 9, DC_DANCINGLESSON 1, BD_ADAPTATION 1, DC_UGLYDANCE 3,
+    DC_SERVICEFORYOU 10, DC_DANCINGLESSON 10, BD_ENCORE 1, DC_HUMMING 10, DC_FORTUNEKISS 10, DC_UGLYDANCE 5, DC_THROWARROW
+      2, WM_REVERBERATION 5, WM_LESSON 5, WM_METALICSOUND 10, WM_LESSON 10, WM_LULLABY_DEEPSLEEP 1, WA_MOONLIT_SERENADE
+      5, WA_SWING_DANCE 1, WA_SYMPHONY_OF_LOVER 1, WM_SONG_OF_MANA 5, WM_FRIGG_SONG 5, WM_DANCE_WITH_WUG 1, WM_SATURDAY_NIGHT_FEVER
+      3, WM_MELODYOFSINK 3, WM_SOUND_OF_DESTRUCTION 1, WM_LERADS_DEW 1, WM_BEYOND_OF_WARCRY 1, WM_UNLIMITED_HUMMING_VOICE
+      5, WM_POEMOFNETHERWORLD 3, WM_VOICEOFSIREN 5, WM_LERADS_DEW 4]
+  main_skills: [WM_REVERBERATION, WM_METALICSOUND, WM_UNLIMITED_HUMMING_VOICE]
+  values: sourced
+  sources: ['https://irowiki.org/wiki/Wanderer']
+  note: iRO Wiki：AGI 120、VIT 72、INT 125、DEX 80、LUK 72，起步容易但後期成長有限。一轉與二轉請先選輔助
+- jobs: [wanderer]
+  key: support
+  style: 輔助
+  name: VIT+INT+DEX+AGI+LUK
+  for: 歌舞合奏支援隊友，殘響自保
+  default: false
+  order: [dex 40, int 10, vit 10, dex 50, int 40, vit 30, dex 60, int 60, vit 50, dex 70, int 80, vit 70, dex 80,
+    vit 77, vit 90, int 90, dex 90, agi 25, vit 100, dex 100, luk 40, vit 110, int 100, agi 60, luk 77, vit 120,
+    agi 80, int 120, agi 113]
+  skills: [NV_BASIC 9, AC_DOUBLE 5, AC_SHOWER 5, AC_OWL 3, AC_VULTURE 3, AC_SHOWER 10, AC_CONCENTRATION 5, AC_OWL
+      10, AC_VULTURE 10, AC_CONCENTRATION 10, AC_DOUBLE 9, DC_DANCINGLESSON 1, BD_ADAPTATION 1, DC_UGLYDANCE 3,
+    DC_SERVICEFORYOU 10, DC_DANCINGLESSON 10, BD_ENCORE 1, DC_HUMMING 10, DC_FORTUNEKISS 10, DC_UGLYDANCE 5, DC_THROWARROW
+      2, WM_LESSON 10, WM_FRIGG_SONG 5, WM_LULLABY_DEEPSLEEP 1, WA_SWING_DANCE 5, WA_SYMPHONY_OF_LOVER 5, WA_MOONLIT_SERENADE
+      5, WM_REVERBERATION 5, WM_SONG_OF_MANA 5, WM_DANCE_WITH_WUG 5, WM_METALICSOUND 5, WM_LERADS_DEW 2, WM_SIRCLEOFNATURE
+      3, WM_DEADHILLHERE 5, WM_POEMOFNETHERWORLD 3, WM_VOICEOFSIREN 5]
+  main_skills: [DC_SERVICEFORYOU, WM_FRIGG_SONG, WA_SWING_DANCE, WA_SYMPHONY_OF_LOVER, WA_MOONLIT_SERENADE, WM_REVERBERATION]
+  values: sourced
+  sources: ['https://irowiki.org/wiki/Wanderer']
+  note: iRO Wiki 隊伍輔助流 175 級：VIT 122、INT 93、DEX 100、AGI 80、LUK 89
+- jobs: [wanderer_t]
+  key: battle
+  style: 戰鬥
+  name: DEX+AGI+INT+VIT+LUK
+  for: 大暴雨清成群的怪
+  default: true
+  order: [dex 30, agi 20, dex 50, agi 35, dex 60, int 20, vit 15, int 40, dex 70, vit 30, agi 50, int 60, dex 80,
+    vit 50, dex 90, int 71, agi 80, dex 100, int 80, agi 100, vit 60, dex 110, int 90, agi 110, luk 40, dex 120,
+    vit 72, int 100, agi 120, luk 72, int 120, vit 87]
+  skills: [NV_BASIC 9, AC_DOUBLE 5, AC_OWL 3, AC_VULTURE 3, AC_DOUBLE 10, AC_CONCENTRATION 5, AC_OWL 10, AC_VULTURE
+      10, AC_CONCENTRATION 10, AC_SHOWER 9, DC_DANCINGLESSON 3, DC_THROWARROW 5, CG_ARROWVULCAN 10, DC_DANCINGLESSON
+      10, BD_ADAPTATION 1, DC_UGLYDANCE 3, DC_SERVICEFORYOU 10, BD_ENCORE 1, CG_MARIONETTE 1, CG_SPECIALSINGER 1,
+    CG_TAROTCARD 5, DC_FORTUNEKISS 10, DC_UGLYDANCE 5, DC_HUMMING 10, WM_SEVERE_RAINSTORM 5, WM_LESSON 10, WM_LULLABY_DEEPSLEEP
+      1, WA_SWING_DANCE 5, WM_FRIGG_SONG 5, WA_SYMPHONY_OF_LOVER 1, WA_MOONLIT_SERENADE 1, WM_SONG_OF_MANA 5, WM_DANCE_WITH_WUG
+      5, WM_REVERBERATION 5, WM_METALICSOUND 5, WM_LERADS_DEW 5, WM_POEMOFNETHERWORLD 3, WM_VOICEOFSIREN 5, ALL_FULL_THROTTLE
+      5, WM_GREAT_ECHO 3]
+  main_skills: [WM_SEVERE_RAINSTORM, DC_THROWARROW, WA_SWING_DANCE]
+  values: sourced
+  sources: ['https://irowiki.org/wiki/Wanderer']
+  note: iRO Wiki 2025 年版大暴雨流：AGI 120、DEX 120、INT 100 至 120、VIT 72、LUK 72。大暴雨冷卻較長，空檔用纏箭投擲
+- jobs: [wanderer_t]
+  key: sonic
+  style: 音波
+  name: INT+AGI+DEX+VIT+LUK
+  for: 殘響與重金屬音樂的魔法輸出
+  default: false
+  order: [dex 40, int 10, vit 10, dex 50, int 40, vit 30, dex 60, int 60, vit 50, dex 70, int 80, vit 70, dex 80,
+    vit 77, int 100, int 110, agi 60, luk 30, int 120, agi 90, luk 50, dex 90, agi 110, luk 72, int 125, agi 120,
+    dex 117, vit 79]
+  skills: [NV_BASIC 9, AC_DOUBLE 5, AC_SHOWER 5, AC_OWL 3, AC_VULTURE 3, AC_SHOWER 10, AC_CONCENTRATION 5, AC_OWL
+      10, AC_VULTURE 10, AC_CONCENTRATION 10, AC_DOUBLE 9, DC_DANCINGLESSON 1, BD_ADAPTATION 1, DC_UGLYDANCE 3,
+    DC_SERVICEFORYOU 10, DC_DANCINGLESSON 10, BD_ENCORE 1, CG_MARIONETTE 1, CG_SPECIALSINGER 1, DC_HUMMING 10, DC_FORTUNEKISS
+      10, DC_DONTFORGETME 10, CG_TAROTCARD 5, DC_UGLYDANCE 5, DC_THROWARROW 5, WM_REVERBERATION 5, WM_LESSON 5,
+    WM_METALICSOUND 10, WM_LESSON 10, WM_LULLABY_DEEPSLEEP 1, WA_MOONLIT_SERENADE 5, WA_SWING_DANCE 1, WA_SYMPHONY_OF_LOVER
+      1, WM_SONG_OF_MANA 5, WM_FRIGG_SONG 5, WM_DANCE_WITH_WUG 1, WM_SATURDAY_NIGHT_FEVER 3, WM_MELODYOFSINK 3,
+    WM_SOUND_OF_DESTRUCTION 1, WM_LERADS_DEW 1, WM_BEYOND_OF_WARCRY 1, WM_UNLIMITED_HUMMING_VOICE 5, WM_POEMOFNETHERWORLD
+      3, WM_VOICEOFSIREN 5, WM_LERADS_DEW 4]
+  main_skills: [WM_REVERBERATION, WM_METALICSOUND, WM_UNLIMITED_HUMMING_VOICE]
+  values: sourced
+  sources: ['https://irowiki.org/wiki/Wanderer']
+  note: iRO Wiki：AGI 120、VIT 72、INT 125、DEX 80、LUK 72，起步容易但後期成長有限。一轉與二轉請先選輔助
+- jobs: [wanderer_t]
+  key: support
+  style: 輔助
+  name: VIT+INT+DEX+AGI+LUK
+  for: 歌舞合奏支援隊友，殘響自保
+  default: false
+  order: [dex 40, int 10, vit 10, dex 50, int 40, vit 30, dex 60, int 60, vit 50, dex 70, int 80, vit 70, dex 80,
+    vit 77, vit 90, int 90, dex 90, agi 25, vit 100, dex 100, luk 40, vit 110, int 100, agi 60, luk 77, vit 120,
+    agi 80, int 120, agi 113]
+  skills: [NV_BASIC 9, AC_DOUBLE 5, AC_SHOWER 5, AC_OWL 3, AC_VULTURE 3, AC_SHOWER 10, AC_CONCENTRATION 5, AC_OWL
+      10, AC_VULTURE 10, AC_CONCENTRATION 10, AC_DOUBLE 9, DC_DANCINGLESSON 1, BD_ADAPTATION 1, DC_UGLYDANCE 3,
+    DC_SERVICEFORYOU 10, DC_DANCINGLESSON 10, BD_ENCORE 1, CG_MARIONETTE 1, CG_SPECIALSINGER 1, DC_HUMMING 10, DC_FORTUNEKISS
+      10, DC_DONTFORGETME 10, CG_TAROTCARD 5, DC_UGLYDANCE 5, DC_THROWARROW 5, WM_LESSON 10, WM_FRIGG_SONG 5, WM_LULLABY_DEEPSLEEP
+      1, WA_SWING_DANCE 5, WA_SYMPHONY_OF_LOVER 5, WA_MOONLIT_SERENADE 5, WM_REVERBERATION 5, WM_SONG_OF_MANA 5,
+    WM_DANCE_WITH_WUG 5, WM_METALICSOUND 5, WM_LERADS_DEW 2, WM_SIRCLEOFNATURE 3, WM_DEADHILLHERE 5, WM_POEMOFNETHERWORLD
+      3, WM_VOICEOFSIREN 5]
+  main_skills: [DC_SERVICEFORYOU, WM_FRIGG_SONG, WA_SWING_DANCE, WA_SYMPHONY_OF_LOVER, WA_MOONLIT_SERENADE, WM_REVERBERATION]
+  values: sourced
+  sources: ['https://irowiki.org/wiki/Wanderer']
+  note: iRO Wiki 隊伍輔助流 175 級：VIT 122、INT 93、DEX 100、AGI 80、LUK 89
+- jobs: [trouvere]
+  key: battle
+  style: 戰鬥
+  name: DEX+AGI+INT+VIT+LUK
+  for: 節奏射擊、玫瑰箭矢加大暴雨
+  default: true
+  order: [dex 30, agi 20, dex 50, agi 35, dex 60, int 20, vit 15, int 40, dex 70, vit 30, agi 50, int 60, dex 80,
+    vit 50, dex 90, int 71, agi 80, dex 100, int 80, agi 100, vit 60, dex 110, int 90, agi 110, luk 40, dex 120,
+    vit 72, int 100, agi 120, luk 72, int 120, vit 87]
+  traits: [con 50, pow 50, con 100, pow 100, con 110, pow 110, wis 44, sta 28]
+  skills: [NV_BASIC 9, AC_DOUBLE 5, AC_OWL 3, AC_VULTURE 3, AC_DOUBLE 10, AC_CONCENTRATION 5, AC_OWL 10, AC_VULTURE
+      10, AC_CONCENTRATION 10, AC_SHOWER 9, DC_DANCINGLESSON 3, DC_THROWARROW 5, CG_ARROWVULCAN 10, DC_DANCINGLESSON
+      10, BD_ADAPTATION 1, DC_UGLYDANCE 3, DC_SERVICEFORYOU 10, BD_ENCORE 1, CG_MARIONETTE 1, CG_SPECIALSINGER 1,
+    CG_TAROTCARD 5, DC_FORTUNEKISS 10, DC_UGLYDANCE 5, DC_HUMMING 10, WM_SEVERE_RAINSTORM 5, WM_LESSON 10, WM_LULLABY_DEEPSLEEP
+      1, WA_SWING_DANCE 5, WM_FRIGG_SONG 5, WA_SYMPHONY_OF_LOVER 1, WA_MOONLIT_SERENADE 1, WM_SONG_OF_MANA 5, WM_DANCE_WITH_WUG
+      5, WM_REVERBERATION 5, WM_METALICSOUND 5, WM_LERADS_DEW 5, WM_POEMOFNETHERWORLD 3, WM_VOICEOFSIREN 5, ALL_FULL_THROTTLE
+      5, WM_GREAT_ECHO 3, TR_RHYTHMSHOOTING 5, TR_STAGE_MANNER 5, TR_ROSEBLOSSOM 5, TR_SOUNDBLEND 5, TR_GEF_NOCTURN
+      1, TR_JAWAII_SERENADE 5, TR_AIN_RHAPSODY 1, TR_PRON_MARCH 5, TR_MUSICAL_INTERLUDE 5, TR_METALIC_FURY 1, TR_MYSTIC_SYMPHONY
+      1, TR_NIPELHEIM_REQUIEM 1, TR_ROKI_CAPRICCIO 1, TR_KVASIR_SONATA 1, TR_RETROSPECTION 1, TR_NIPELHEIM_REQUIEM
+      5, TR_ROKI_CAPRICCIO 5, TR_AIN_RHAPSODY 5, TR_GEF_NOCTURN 5]
+  main_skills: [TR_ROSEBLOSSOM, TR_RHYTHMSHOOTING, TR_SOUNDBLEND, WM_SEVERE_RAINSTORM, DC_THROWARROW, WA_SWING_DANCE]
+  values: sourced
+  sources: ['https://forum.gamer.com.tw/C.php?bsn=4212&snA=436125', 'https://irowiki.org/wiki/Wanderer', 'https://wiki.muhro.eu/XoSofiya%27s_(Let%27s_Get)_Physical_Performer_Guide',
+    'https://wiki.muhro.eu/The_Performer''s_Life_By_Conga_Lyne']
+  note: iRO Wiki 2025 年版大暴雨流：AGI 120、DEX 120、INT 100 至 120、VIT 72、LUK 72。大暴雨冷卻較長，空檔用纏箭投擲。MuhRO 實例的特性為 POW 110、CON
+    110，其餘給 WIS 與 STA；作者說物理流是冷門，主流是音波流的金屬狂怒
+- jobs: [trouvere]
+  key: sonic
+  style: 音波
+  name: INT+AGI+DEX+VIT+LUK
+  for: 金屬狂怒的魔法輸出
+  default: false
+  order: [dex 40, int 10, vit 10, dex 50, int 40, vit 30, dex 60, int 60, vit 50, dex 70, int 80, vit 70, dex 80,
+    vit 77, int 100, int 110, agi 60, luk 30, int 120, agi 90, luk 50, dex 90, agi 110, luk 72, int 125, agi 120,
+    dex 117, vit 79]
+  traits: [spl 50, con 50, spl 100, con 100, spl 110, con 110, wis 44, sta 28]
+  skills: [NV_BASIC 9, AC_DOUBLE 5, AC_SHOWER 5, AC_OWL 3, AC_VULTURE 3, AC_SHOWER 10, AC_CONCENTRATION 5, AC_OWL
+      10, AC_VULTURE 10, AC_CONCENTRATION 10, AC_DOUBLE 9, DC_DANCINGLESSON 1, BD_ADAPTATION 1, DC_UGLYDANCE 3,
+    DC_SERVICEFORYOU 10, DC_DANCINGLESSON 10, BD_ENCORE 1, CG_MARIONETTE 1, CG_SPECIALSINGER 1, DC_HUMMING 10, DC_FORTUNEKISS
+      10, DC_DONTFORGETME 10, CG_TAROTCARD 5, DC_UGLYDANCE 5, DC_THROWARROW 5, WM_REVERBERATION 5, WM_LESSON 5,
+    WM_METALICSOUND 10, WM_LESSON 10, WM_LULLABY_DEEPSLEEP 1, WA_MOONLIT_SERENADE 5, WA_SWING_DANCE 1, WA_SYMPHONY_OF_LOVER
+      1, WM_SONG_OF_MANA 5, WM_FRIGG_SONG 5, WM_DANCE_WITH_WUG 1, WM_SATURDAY_NIGHT_FEVER 3, WM_MELODYOFSINK 3,
+    WM_SOUND_OF_DESTRUCTION 1, WM_LERADS_DEW 1, WM_BEYOND_OF_WARCRY 1, WM_UNLIMITED_HUMMING_VOICE 5, WM_POEMOFNETHERWORLD
+      3, WM_VOICEOFSIREN 5, WM_LERADS_DEW 4, TR_SOUNDBLEND 1, TR_METALIC_FURY 5, TR_STAGE_MANNER 5, TR_SOUNDBLEND
+      5, TR_RHYTHMICAL_WAVE 5, TR_GEF_NOCTURN 1, TR_JAWAII_SERENADE 5, TR_AIN_RHAPSODY 1, TR_PRON_MARCH 5, TR_MUSICAL_INTERLUDE
+      5, TR_RHYTHMSHOOTING 3, TR_ROSEBLOSSOM 5, TR_MYSTIC_SYMPHONY 1, TR_NIPELHEIM_REQUIEM 1, TR_ROKI_CAPRICCIO
+      1, TR_KVASIR_SONATA 1, TR_RETROSPECTION 1, TR_GEF_NOCTURN 5, TR_AIN_RHAPSODY 5, TR_RHYTHMSHOOTING 4]
+  main_skills: [TR_METALIC_FURY, TR_SOUNDBLEND, TR_RHYTHMICAL_WAVE, WM_REVERBERATION, WM_METALICSOUND, WM_UNLIMITED_HUMMING_VOICE]
+  values: sourced
+  sources: ['https://forum.gamer.com.tw/C.php?bsn=4212&snA=436125', 'https://irowiki.org/wiki/Wanderer', 'https://wiki.muhro.eu/The_Performer''s_Life_By_Conga_Lyne']
+  note: iRO Wiki：AGI 120、VIT 72、INT 125、DEX 80、LUK 72，起步容易但後期成長有限；特性 SPL 100、CON 97。MuhRO 攻略稱金屬狂怒是四轉主流輸出。一轉與二轉請先選輔助
+- jobs: [trouvere]
+  key: support
+  style: 輔助
+  name: VIT+INT+DEX+AGI+LUK
+  for: 歌舞合奏支援隊友，殘響自保
+  default: false
+  order: [dex 40, int 10, vit 10, dex 50, int 40, vit 30, dex 60, int 60, vit 50, dex 70, int 80, vit 70, dex 80,
+    vit 77, vit 90, int 90, dex 90, agi 25, vit 100, dex 100, luk 40, vit 110, int 100, agi 60, luk 77, vit 120,
+    agi 80, int 120, agi 113]
+  traits: [sta 40, wis 40, con 40, sta 80, wis 80, con 90, spl 25, sta 97]
+  skills: [NV_BASIC 9, AC_DOUBLE 5, AC_SHOWER 5, AC_OWL 3, AC_VULTURE 3, AC_SHOWER 10, AC_CONCENTRATION 5, AC_OWL
+      10, AC_VULTURE 10, AC_CONCENTRATION 10, AC_DOUBLE 9, DC_DANCINGLESSON 1, BD_ADAPTATION 1, DC_UGLYDANCE 3,
+    DC_SERVICEFORYOU 10, DC_DANCINGLESSON 10, BD_ENCORE 1, CG_MARIONETTE 1, CG_SPECIALSINGER 1, DC_HUMMING 10, DC_FORTUNEKISS
+      10, DC_DONTFORGETME 10, CG_TAROTCARD 5, DC_UGLYDANCE 5, DC_THROWARROW 5, WM_LESSON 10, WM_FRIGG_SONG 5, WM_LULLABY_DEEPSLEEP
+      1, WA_SWING_DANCE 5, WA_SYMPHONY_OF_LOVER 5, WA_MOONLIT_SERENADE 5, WM_REVERBERATION 5, WM_SONG_OF_MANA 5,
+    WM_DANCE_WITH_WUG 5, WM_METALICSOUND 5, WM_LERADS_DEW 2, WM_SIRCLEOFNATURE 3, WM_DEADHILLHERE 5, WM_POEMOFNETHERWORLD
+      3, WM_VOICEOFSIREN 5, TR_STAGE_MANNER 5, TR_GEF_NOCTURN 1, TR_JAWAII_SERENADE 5, TR_AIN_RHAPSODY 1, TR_MUSICAL_INTERLUDE
+      5, TR_PRON_MARCH 5, TR_SOUNDBLEND 5, TR_METALIC_FURY 3, TR_ROKI_CAPRICCIO 5, TR_NIPELHEIM_REQUIEM 5, TR_KVASIR_SONATA
+      1, TR_RETROSPECTION 1, TR_AIN_RHAPSODY 5, TR_GEF_NOCTURN 5, TR_RHYTHMSHOOTING 3, TR_ROSEBLOSSOM 5, TR_MYSTIC_SYMPHONY
+      1]
+  main_skills: [DC_SERVICEFORYOU, WM_FRIGG_SONG, WA_SWING_DANCE, WA_SYMPHONY_OF_LOVER, WA_MOONLIT_SERENADE, WM_REVERBERATION,
+    TR_MUSICAL_INTERLUDE, TR_JAWAII_SERENADE, TR_PRON_MARCH]
+  values: inferred
+  sources: ['https://forum.gamer.com.tw/C.php?bsn=4212&snA=436125', 'https://irowiki.org/wiki/Wanderer']
+  note: iRO Wiki 隊伍輔助流 175 級：VIT 122、INT 93、DEX 100、AGI 80、LUK 89。沒有找到四轉輔助的特性數值，此處為推估，偏向存活
+- jobs: [thief]
+  key: dagger
+  style: 匕首
+  name: AGI+STR+DEX
+  for: 短劍普攻加二刀連擊，靠迴避打怪
+  default: true
+  order: [agi 30, str 20, dex 15, agi 45, str 40, dex 25, agi 60, str 60, dex 40, agi 70, str 70, luk 15, vit 25,
+    agi 80, str 80, dex 45, luk 20, vit 51]
+  skills: [NV_BASIC 9, TF_DOUBLE 5, TF_MISS 5, TF_DOUBLE 10, TF_MISS 10, TF_POISON 5, TF_STEAL 5, TF_HIDING 2, TF_POISON
+      10, TF_DETOXIFY 1, TF_STEAL 10, TF_HIDING 8]
+  main_skills: [TF_POISON]
+  values: sourced
+  sources: ['https://irowiki.org/wiki/Thief']
+  note: iRO Wiki 的 40 級建議是 AGI 52、STR 20、DEX 20。刺客各流派與匕首流流氓都從這條開始
+- jobs: [thief]
+  key: bow
+  style: 弓箭
+  name: DEX+AGI
+  for: 拿弓在遠處普攻
+  default: false
+  order: [dex 30, agi 25, dex 45, agi 40, dex 60, agi 50, dex 70, agi 60, vit 20, int 15, dex 80, agi 70, vit 40,
+    dex 90, agi 80, vit 50, int 36]
+  skills: [NV_BASIC 9, TF_MISS 10, TF_STEAL 5, TF_HIDING 5, TF_DOUBLE 10, TF_POISON 10, TF_DETOXIFY 1, TF_STEAL
+      10, TF_HIDING 8]
+  main_skills: []
+  values: sourced
+  sources: ['https://irowiki.org/wiki/Thief']
+  note: iRO Wiki 的 40 級建議是 AGI 43、DEX 43，並註明是冷門玩法；二刀連擊對弓無效。要走弓箭或魔法流的流氓從這條開始
+- jobs: [assassin]
+  key: katar
+  style: 拳刃
+  name: STR+AGI+DEX+LUK
+  for: 拳刃普攻帶暴擊，音速投擲收尾
+  default: true
+  order: [agi 30, str 20, dex 15, agi 45, str 40, dex 20, agi 60, str 60, luk 15, dex 30, agi 70, str 70, luk 30,
+    agi 80, str 80, dex 40, luk 40, vit 41]
+  skills: [NV_BASIC 9, TF_DOUBLE 5, TF_MISS 5, TF_DOUBLE 10, TF_MISS 10, TF_POISON 5, TF_STEAL 5, TF_HIDING 2, TF_POISON
+      10, TF_DETOXIFY 1, TF_STEAL 10, TF_HIDING 8, AS_KATAR 10, AS_SONICBLOW 5, AS_ENCHANTPOISON 5, AS_SONICBLOW
+      10, AS_CLOAKING 3, AS_ENCHANTPOISON 10, AS_RIGHT 2, AS_LEFT 5, AS_GRIMTOOTH 5, AS_RIGHT 5, AS_CLOAKING 4]
+  main_skills: [AS_SONICBLOW, AS_ENCHANTPOISON]
+  values: inferred
+  sources: ['https://irowiki.org/wiki/Assassin', 'https://irowiki.org/classic/Assassin']
+  note: iRO Wiki 復興後刺客為 STR 60 至 90、AGI 70 至 90、VIT 50 至 80、DEX 40 至 60、LUK 40。這些數值 99 級無法全部點到，所以 VIT 低於原文範圍。iRO
+    Wiki 認為復興後拳刃優於雙刀
+- jobs: [assassin]
+  key: dual
+  style: 雙刀
+  name: STR+AGI+DEX+LUK
+  for: 兩手短劍普攻
+  default: false
+  order: [agi 30, str 20, dex 15, agi 45, str 40, dex 25, agi 60, str 60, dex 40, agi 70, str 75, dex 50, agi 80,
+    luk 20, str 85, vit 37]
+  skills: [NV_BASIC 9, TF_DOUBLE 5, TF_MISS 5, TF_DOUBLE 10, TF_MISS 10, TF_POISON 5, TF_STEAL 5, TF_HIDING 2, TF_POISON
+      10, TF_DETOXIFY 1, TF_STEAL 10, TF_HIDING 8, AS_RIGHT 5, AS_LEFT 5, AS_ENCHANTPOISON 10, AS_KATAR 4, AS_SONICBLOW
+      10, AS_CLOAKING 3, AS_KATAR 10, AS_CLOAKING 9]
+  main_skills: [AS_ENCHANTPOISON]
+  values: inferred
+  sources: ['https://irowiki.org/wiki/Assassin', 'https://irowiki.org/classic/Assassin']
+  note: iRO Wiki 復興後刺客為 STR 60 至 90、AGI 70 至 90、VIT 50 至 80、DEX 40 至 60、LUK 40。這些數值 99 級無法全部點到，所以 VIT 低於原文範圍。iRO
+    Wiki 註明雙刀段落可能過時，建議改用拳刃
+- jobs: [assassin]
+  key: burst
+  style: 爆發
+  name: STR+AGI+DEX
+  for: 拳刃音速投擲，一次爆發打倒
+  default: false
+  order: [agi 30, str 20, dex 15, agi 45, str 50, dex 25, str 70, agi 55, dex 40, vit 20, str 80, dex 50, agi 70,
+    str 90, vit 52]
+  skills: [NV_BASIC 9, TF_DOUBLE 5, TF_MISS 5, TF_DOUBLE 10, TF_MISS 10, TF_POISON 5, TF_STEAL 5, TF_HIDING 2, TF_POISON
+      10, TF_DETOXIFY 1, TF_STEAL 10, TF_HIDING 8, AS_KATAR 4, AS_SONICBLOW 10, AS_KATAR 10, AS_CLOAKING 2, AS_GRIMTOOTH
+      5, AS_ENCHANTPOISON 5, AS_CLOAKING 3, AS_RIGHT 2, AS_LEFT 5, AS_ENCHANTPOISON 10, AS_RIGHT 5, AS_CLOAKING
+      4]
+  main_skills: [AS_SONICBLOW, AS_GRIMTOOTH]
+  values: inferred
+  sources: ['https://irowiki.org/classic/Assassin_Cross', 'https://irowiki.org/classic/Assassin']
+  note: 只有復興前資料：總值 STR 110 至 130、AGI 80 至 100、VIT 40 至 60、DEX 50 至 70。很耗 SP
+- jobs: [assassin_cross]
+  key: katar
+  style: 拳刃
+  name: STR+AGI+DEX+LUK
+  for: 拳刃普攻帶暴擊，音速投擲收尾
+  default: true
+  order: [agi 30, str 20, dex 15, agi 45, str 40, dex 20, agi 60, str 60, luk 15, dex 30, agi 70, str 70, luk 30,
+    agi 80, str 80, dex 40, luk 40, vit 49]
+  skills: [NV_BASIC 9, TF_DOUBLE 5, TF_MISS 5, TF_DOUBLE 10, TF_MISS 10, TF_POISON 5, TF_STEAL 5, TF_HIDING 2, TF_POISON
+      10, TF_DETOXIFY 1, TF_STEAL 10, TF_HIDING 8, AS_KATAR 7, ASC_KATAR 5, AS_KATAR 10, AS_SONICBLOW 10, AS_ENCHANTPOISON
+      5, ASC_CDP 1, ASC_EDP 5, AS_RIGHT 3, AS_CLOAKING 3, AS_ENCHANTPOISON 6, ASC_BREAKER 1, ASC_METEORASSAULT 10,
+    AS_LEFT 5, AS_RIGHT 5, AS_GRIMTOOTH 5, AS_ENCHANTPOISON 9]
+  main_skills: [AS_SONICBLOW, AS_ENCHANTPOISON, ASC_EDP]
+  values: inferred
+  sources: ['https://irowiki.org/wiki/Assassin', 'https://irowiki.org/classic/Assassin_Cross']
+  note: iRO Wiki 復興後刺客為 STR 60 至 90、AGI 70 至 90、VIT 50 至 80、DEX 40 至 60、LUK 40。這些數值 99 級無法全部點到，所以 VIT 低於原文範圍。iRO
+    Wiki 認為復興後拳刃優於雙刀
+- jobs: [assassin_cross]
+  key: dual
+  style: 雙刀
+  name: STR+AGI+DEX+LUK
+  for: 兩手短劍普攻
+  default: false
+  order: [agi 30, str 20, dex 15, agi 45, str 40, dex 25, agi 60, str 60, dex 40, agi 70, str 75, dex 50, agi 80,
+    luk 20, str 85, vit 46]
+  skills: [NV_BASIC 9, TF_DOUBLE 5, TF_MISS 5, TF_DOUBLE 10, TF_MISS 10, TF_POISON 5, TF_STEAL 5, TF_HIDING 2, TF_POISON
+      10, TF_DETOXIFY 1, TF_STEAL 10, TF_HIDING 8, AS_RIGHT 5, AS_LEFT 5, AS_ENCHANTPOISON 5, ASC_CDP 1, ASC_EDP
+      5, AS_ENCHANTPOISON 10, AS_KATAR 5, AS_SONICBLOW 5, AS_CLOAKING 3, ASC_BREAKER 1, ASC_METEORASSAULT 10, AS_SONICBLOW
+      10, AS_KATAR 10, AS_GRIMTOOTH 5, ASC_KATAR 4]
+  main_skills: [AS_ENCHANTPOISON, ASC_EDP]
+  values: inferred
+  sources: ['https://irowiki.org/wiki/Assassin', 'https://irowiki.org/classic/Assassin']
+  note: iRO Wiki 復興後刺客為 STR 60 至 90、AGI 70 至 90、VIT 50 至 80、DEX 40 至 60、LUK 40。這些數值 99 級無法全部點到，所以 VIT 低於原文範圍。iRO
+    Wiki 註明雙刀段落可能過時，建議改用拳刃
+- jobs: [assassin_cross]
+  key: burst
+  style: 爆發
+  name: STR+AGI+DEX
+  for: 拳刃音速投擲，一次爆發打倒，成群用黑暗瞬間
+  default: false
+  order: [agi 30, str 20, dex 15, agi 45, str 50, dex 25, str 70, agi 55, dex 40, vit 20, str 80, dex 50, agi 70,
+    str 90, vit 59]
+  skills: [NV_BASIC 9, TF_DOUBLE 5, TF_MISS 5, TF_DOUBLE 10, TF_MISS 10, TF_POISON 5, TF_STEAL 5, TF_HIDING 2, TF_POISON
+      10, TF_DETOXIFY 1, TF_STEAL 10, TF_HIDING 8, AS_KATAR 4, AS_SONICBLOW 10, AS_KATAR 7, ASC_KATAR 5, AS_ENCHANTPOISON
+      5, ASC_CDP 1, ASC_EDP 5, AS_KATAR 10, AS_RIGHT 3, AS_CLOAKING 3, AS_ENCHANTPOISON 6, ASC_BREAKER 1, ASC_METEORASSAULT
+      10, AS_LEFT 5, AS_GRIMTOOTH 5, AS_RIGHT 5, AS_CLOAKING 6]
+  main_skills: [AS_SONICBLOW, ASC_METEORASSAULT, ASC_EDP]
+  values: inferred
+  sources: ['https://irowiki.org/classic/Assassin_Cross', 'https://irowiki.org/classic/Assassin']
+  note: 只有復興前資料：總值 STR 110 至 130、AGI 80 至 100、VIT 40 至 60、DEX 50 至 70。很耗 SP
+- jobs: [assassin_cross]
+  key: breaker
+  style: 心靈震波
+  name: STR+INT+AGI
+  for: 心靈震波遠距離單打
+  default: false
+  order: [agi 30, str 20, dex 15, agi 45, str 40, int 30, dex 25, int 50, str 60, dex 30, int 70, str 80, vit 25,
+    int 85, vit 45]
+  skills: [NV_BASIC 9, TF_DOUBLE 5, TF_MISS 5, TF_DOUBLE 10, TF_MISS 10, TF_POISON 5, TF_STEAL 5, TF_HIDING 2, TF_POISON
+      10, TF_DETOXIFY 1, TF_STEAL 10, TF_HIDING 8, AS_ENCHANTPOISON 6, AS_CLOAKING 3, ASC_BREAKER 10, ASC_CDP 1,
+    ASC_EDP 5, AS_KATAR 5, AS_SONICBLOW 5, AS_RIGHT 3, ASC_METEORASSAULT 10, AS_KATAR 10, AS_SONICBLOW 10, AS_LEFT
+      5, AS_RIGHT 5, ASC_KATAR 4]
+  main_skills: [ASC_BREAKER, ASC_EDP, ASC_METEORASSAULT]
+  values: inferred
+  sources: ['https://irowiki.org/classic/Assassin_Cross']
+  note: 只有復興前資料：總值 STR 90 至 100、INT 100 至 110、AGI 1 至 10、VIT 20 至 50、DEX 30 至 50。AGI 45 是一轉時留下的。刺客沒有這項技能，先選爆發
+- jobs: [guillotine_cross]
+  key: katar
+  style: 拳刃
+  name: LUK+STR+AGI+DEX+VIT
+  for: 迴旋刀刃加迴旋十字斬清成群的怪
+  default: true
+  order: [agi 30, str 20, dex 15, agi 45, str 40, dex 20, agi 60, str 60, luk 15, dex 30, agi 70, str 70, luk 30,
+    agi 80, str 80, dex 40, luk 40, vit 41, str 90, agi 100, vit 50, luk 60, str 100, vit 70, dex 50, luk 80, str
+      110, vit 80, dex 60, luk 100, str 120, agi 110, vit 90, luk 120, dex 95]
+  skills: [NV_BASIC 9, TF_DOUBLE 5, TF_MISS 5, TF_DOUBLE 10, TF_MISS 10, TF_POISON 5, TF_STEAL 5, TF_HIDING 2, TF_POISON
+      10, TF_DETOXIFY 1, TF_STEAL 10, TF_HIDING 8, AS_KATAR 10, AS_SONICBLOW 5, AS_ENCHANTPOISON 5, AS_SONICBLOW
+      10, AS_CLOAKING 3, AS_ENCHANTPOISON 10, AS_RIGHT 2, AS_LEFT 5, AS_GRIMTOOTH 5, AS_RIGHT 5, AS_CLOAKING 4,
+    GC_ROLLINGCUTTER 5, GC_CROSSRIPPERSLASHER 5, GC_CROSSIMPACT 5, GC_RESEARCHNEWPOISON 10, GC_DARKILLUSION 5, GC_DARKCROW
+      5, GC_CLOAKINGEXCEED 5, GC_PHANTOMMENACE 1, GC_HALLUCINATIONWALK 5, GC_WEAPONBLOCKING 3, GC_CREATENEWPOISON
+      1, GC_POISONINGWEAPON 5, GC_VENOMIMPRESS 5, ALL_FULL_THROTTLE 5, GC_WEAPONBLOCKING 5, GC_ANTIDOTE 1, GC_VENOMPRESSURE
+      1]
+  main_skills: [GC_ROLLINGCUTTER, GC_CROSSRIPPERSLASHER, AS_ENCHANTPOISON]
+  values: sourced
+  sources: ['https://irowiki.org/wiki/Guillotine_Cross', 'https://www.idrowiki.org/klasik/Guillotine_Cross']
+  note: iRO Wiki 迴旋刀刃流為 STR 90 至 125、AGI 90 至 125、VIT 80 至 100、DEX 60 或 90 至 100、LUK 60 至 126，稱為主要練功打法
+- jobs: [guillotine_cross]
+  key: dual
+  style: 雙刀
+  name: LUK+AGI+STR+DEX+VIT
+  for: 兩手短劍高速暴擊普攻
+  default: false
+  order: [agi 30, str 20, dex 15, agi 45, str 40, dex 25, agi 60, str 60, dex 40, agi 70, str 75, dex 50, agi 80,
+    luk 20, str 85, vit 37, agi 100, luk 50, vit 50, agi 110, luk 70, vit 70, dex 60, str 95, luk 90, agi 120, str
+      100, vit 80, luk 110, dex 80, luk 120, str 120]
+  skills: [NV_BASIC 9, TF_DOUBLE 5, TF_MISS 5, TF_DOUBLE 10, TF_MISS 10, TF_POISON 5, TF_STEAL 5, TF_HIDING 2, TF_POISON
+      10, TF_DETOXIFY 1, TF_STEAL 10, TF_HIDING 8, AS_RIGHT 5, AS_LEFT 5, AS_ENCHANTPOISON 10, AS_KATAR 4, AS_SONICBLOW
+      10, AS_CLOAKING 3, AS_KATAR 10, AS_CLOAKING 9, GC_CROSSIMPACT 5, GC_RESEARCHNEWPOISON 10, GC_VENOMIMPRESS
+      5, GC_DARKILLUSION 5, GC_DARKCROW 5, GC_CLOAKINGEXCEED 5, GC_PHANTOMMENACE 1, GC_HALLUCINATIONWALK 5, GC_WEAPONBLOCKING
+      5, GC_COUNTERSLASH 10, GC_CREATENEWPOISON 1, GC_POISONINGWEAPON 5, ALL_FULL_THROTTLE 5, GC_ROLLINGCUTTER 2]
+  main_skills: [GC_DARKCROW, GC_HALLUCINATIONWALK, GC_CROSSIMPACT, AS_ENCHANTPOISON]
+  values: sourced
+  sources: ['https://irowiki.org/wiki/Guillotine_Cross', 'https://www.idrowiki.org/klasik/Guillotine_Cross']
+  note: iRO Wiki 雙刀暴擊流 175 級為 STR 80 至 100、AGI 110 至 120、VIT 70 至 94、DEX 40 至 80、LUK 90 至 126，並建議 185 級前先用迴旋刀刃練功
+- jobs: [guillotine_cross]
+  key: burst
+  style: 爆發
+  name: STR+LUK+AGI+VIT+DEX
+  for: 十字斬爆發單打
+  default: false
+  order: [agi 30, str 20, dex 15, agi 45, str 50, dex 25, str 70, agi 55, dex 40, vit 20, str 80, dex 50, agi 70,
+    str 90, vit 52, str 100, vit 60, agi 80, luk 40, str 110, vit 70, dex 60, luk 70, str 120, agi 90, vit 90, luk
+      100, str 125, luk 125, dex 92]
+  skills: [NV_BASIC 9, TF_DOUBLE 5, TF_MISS 5, TF_DOUBLE 10, TF_MISS 10, TF_POISON 5, TF_STEAL 5, TF_HIDING 2, TF_POISON
+      10, TF_DETOXIFY 1, TF_STEAL 10, TF_HIDING 8, AS_KATAR 4, AS_SONICBLOW 10, AS_KATAR 10, AS_CLOAKING 2, AS_GRIMTOOTH
+      5, AS_ENCHANTPOISON 5, AS_CLOAKING 3, AS_RIGHT 2, AS_LEFT 5, AS_ENCHANTPOISON 10, AS_RIGHT 5, AS_CLOAKING
+      4, GC_CROSSIMPACT 5, GC_DARKILLUSION 5, GC_DARKCROW 5, GC_RESEARCHNEWPOISON 10, GC_VENOMIMPRESS 5, GC_ROLLINGCUTTER
+      5, GC_CROSSRIPPERSLASHER 5, GC_CLOAKINGEXCEED 5, GC_PHANTOMMENACE 1, GC_HALLUCINATIONWALK 5, GC_WEAPONBLOCKING
+      5, GC_CREATENEWPOISON 1, GC_POISONINGWEAPON 5, ALL_FULL_THROTTLE 5, GC_COUNTERSLASH 2]
+  main_skills: [GC_CROSSIMPACT, GC_DARKCROW, AS_ENCHANTPOISON]
+  values: sourced
+  sources: ['https://irowiki.org/wiki/Guillotine_Cross']
+  note: iRO Wiki 十字斬流為 STR 125、AGI 90、VIT 90、LUK 125、DEX 1 至 90
+- jobs: [guillotine_cross_t]
+  key: katar
+  style: 拳刃
+  name: LUK+STR+AGI+DEX+VIT
+  for: 迴旋刀刃加迴旋十字斬清成群的怪
+  default: true
+  order: [agi 30, str 20, dex 15, agi 45, str 40, dex 20, agi 60, str 60, luk 15, dex 30, agi 70, str 70, luk 30,
+    agi 80, str 80, dex 40, luk 40, vit 41, str 90, agi 100, vit 50, luk 60, str 100, vit 70, dex 50, luk 80, str
+      110, vit 80, dex 60, luk 100, str 120, agi 110, vit 90, luk 120, dex 95]
+  skills: [NV_BASIC 9, TF_DOUBLE 5, TF_MISS 5, TF_DOUBLE 10, TF_MISS 10, TF_POISON 5, TF_STEAL 5, TF_HIDING 2, TF_POISON
+      10, TF_DETOXIFY 1, TF_STEAL 10, TF_HIDING 8, AS_KATAR 7, ASC_KATAR 5, AS_KATAR 10, AS_SONICBLOW 10, AS_ENCHANTPOISON
+      5, ASC_CDP 1, ASC_EDP 5, AS_RIGHT 3, AS_CLOAKING 3, AS_ENCHANTPOISON 6, ASC_BREAKER 1, ASC_METEORASSAULT 10,
+    AS_LEFT 5, AS_RIGHT 5, AS_GRIMTOOTH 5, AS_ENCHANTPOISON 9, GC_ROLLINGCUTTER 5, GC_CROSSRIPPERSLASHER 5, GC_CROSSIMPACT
+      5, GC_RESEARCHNEWPOISON 10, GC_DARKILLUSION 5, GC_DARKCROW 5, GC_CLOAKINGEXCEED 5, GC_PHANTOMMENACE 1, GC_HALLUCINATIONWALK
+      5, GC_WEAPONBLOCKING 3, GC_CREATENEWPOISON 1, GC_POISONINGWEAPON 5, GC_VENOMIMPRESS 5, ALL_FULL_THROTTLE 5,
+    GC_WEAPONBLOCKING 5, GC_ANTIDOTE 1, GC_VENOMPRESSURE 1]
+  main_skills: [GC_ROLLINGCUTTER, GC_CROSSRIPPERSLASHER, ASC_EDP]
+  values: sourced
+  sources: ['https://irowiki.org/wiki/Guillotine_Cross', 'https://www.idrowiki.org/klasik/Guillotine_Cross']
+  note: iRO Wiki 迴旋刀刃流為 STR 90 至 125、AGI 90 至 125、VIT 80 至 100、DEX 60 或 90 至 100、LUK 60 至 126，稱為主要練功打法
+- jobs: [guillotine_cross_t]
+  key: dual
+  style: 雙刀
+  name: LUK+AGI+STR+DEX+VIT
+  for: 兩手短劍高速暴擊普攻
+  default: false
+  order: [agi 30, str 20, dex 15, agi 45, str 40, dex 25, agi 60, str 60, dex 40, agi 70, str 75, dex 50, agi 80,
+    luk 20, str 85, vit 37, agi 100, luk 50, vit 50, agi 110, luk 70, vit 70, dex 60, str 95, luk 90, agi 120, str
+      100, vit 80, luk 110, dex 80, luk 120, str 120]
+  skills: [NV_BASIC 9, TF_DOUBLE 5, TF_MISS 5, TF_DOUBLE 10, TF_MISS 10, TF_POISON 5, TF_STEAL 5, TF_HIDING 2, TF_POISON
+      10, TF_DETOXIFY 1, TF_STEAL 10, TF_HIDING 8, AS_RIGHT 5, AS_LEFT 5, AS_ENCHANTPOISON 5, ASC_CDP 1, ASC_EDP
+      5, AS_ENCHANTPOISON 10, AS_KATAR 5, AS_SONICBLOW 5, AS_CLOAKING 3, ASC_BREAKER 1, ASC_METEORASSAULT 10, AS_SONICBLOW
+      10, AS_KATAR 10, AS_GRIMTOOTH 5, ASC_KATAR 4, GC_CROSSIMPACT 5, GC_RESEARCHNEWPOISON 10, GC_VENOMIMPRESS 5,
+    GC_DARKILLUSION 5, GC_DARKCROW 5, GC_CLOAKINGEXCEED 5, GC_PHANTOMMENACE 1, GC_HALLUCINATIONWALK 5, GC_WEAPONBLOCKING
+      5, GC_COUNTERSLASH 10, GC_CREATENEWPOISON 1, GC_POISONINGWEAPON 5, ALL_FULL_THROTTLE 5, GC_ROLLINGCUTTER 2]
+  main_skills: [GC_DARKCROW, GC_HALLUCINATIONWALK, GC_CROSSIMPACT, ASC_EDP]
+  values: sourced
+  sources: ['https://irowiki.org/wiki/Guillotine_Cross', 'https://www.idrowiki.org/klasik/Guillotine_Cross']
+  note: iRO Wiki 雙刀暴擊流 175 級為 STR 80 至 100、AGI 110 至 120、VIT 70 至 94、DEX 40 至 80、LUK 90 至 126，並建議 185 級前先用迴旋刀刃練功
+- jobs: [guillotine_cross_t]
+  key: burst
+  style: 爆發
+  name: STR+LUK+AGI+VIT+DEX
+  for: 十字斬爆發單打
+  default: false
+  order: [agi 30, str 20, dex 15, agi 45, str 50, dex 25, str 70, agi 55, dex 40, vit 20, str 80, dex 50, agi 70,
+    str 90, vit 52, str 100, vit 60, agi 80, luk 40, str 110, vit 70, dex 60, luk 70, str 120, agi 90, vit 90, luk
+      100, str 125, luk 125, dex 92]
+  skills: [NV_BASIC 9, TF_DOUBLE 5, TF_MISS 5, TF_DOUBLE 10, TF_MISS 10, TF_POISON 5, TF_STEAL 5, TF_HIDING 2, TF_POISON
+      10, TF_DETOXIFY 1, TF_STEAL 10, TF_HIDING 8, AS_KATAR 4, AS_SONICBLOW 10, AS_KATAR 7, ASC_KATAR 5, AS_ENCHANTPOISON
+      5, ASC_CDP 1, ASC_EDP 5, AS_KATAR 10, AS_RIGHT 3, AS_CLOAKING 3, AS_ENCHANTPOISON 6, ASC_BREAKER 1, ASC_METEORASSAULT
+      10, AS_LEFT 5, AS_GRIMTOOTH 5, AS_RIGHT 5, AS_CLOAKING 6, GC_CROSSIMPACT 5, GC_DARKILLUSION 5, GC_DARKCROW
+      5, GC_RESEARCHNEWPOISON 10, GC_VENOMIMPRESS 5, GC_ROLLINGCUTTER 5, GC_CROSSRIPPERSLASHER 5, GC_CLOAKINGEXCEED
+      5, GC_PHANTOMMENACE 1, GC_HALLUCINATIONWALK 5, GC_WEAPONBLOCKING 5, GC_CREATENEWPOISON 1, GC_POISONINGWEAPON
+      5, ALL_FULL_THROTTLE 5, GC_COUNTERSLASH 2]
+  main_skills: [GC_CROSSIMPACT, GC_DARKCROW, ASC_EDP]
+  values: sourced
+  sources: ['https://irowiki.org/wiki/Guillotine_Cross']
+  note: iRO Wiki 十字斬流為 STR 125、AGI 90、VIT 90、LUK 125、DEX 1 至 90
+- jobs: [guillotine_cross_t]
+  key: breaker
+  style: 心靈震波
+  name: STR+INT+DEX+VIT+AGI
+  for: 心靈震波遠距離單打
+  default: false
+  order: [agi 30, str 20, dex 15, agi 45, str 40, int 30, dex 25, int 50, str 60, dex 30, int 70, str 80, vit 25,
+    int 85, vit 35, str 100, int 100, vit 60, dex 60, str 110, int 110, vit 80, dex 80, agi 60, str 120, int 120,
+    vit 90, dex 100, agi 80, luk 69]
+  skills: [NV_BASIC 9, TF_DOUBLE 5, TF_MISS 5, TF_DOUBLE 10, TF_MISS 10, TF_POISON 5, TF_STEAL 5, TF_HIDING 2, TF_POISON
+      10, TF_DETOXIFY 1, TF_STEAL 10, TF_HIDING 8, AS_ENCHANTPOISON 6, AS_CLOAKING 3, ASC_BREAKER 10, ASC_CDP 1,
+    ASC_EDP 5, AS_KATAR 5, AS_SONICBLOW 5, AS_RIGHT 3, ASC_METEORASSAULT 10, AS_KATAR 10, AS_SONICBLOW 10, AS_LEFT
+      5, AS_RIGHT 5, ASC_KATAR 4, GC_CROSSIMPACT 5, GC_DARKILLUSION 5, GC_DARKCROW 5, GC_RESEARCHNEWPOISON 10, GC_VENOMIMPRESS
+      5, GC_ROLLINGCUTTER 5, GC_CROSSRIPPERSLASHER 5, GC_CLOAKINGEXCEED 5, GC_PHANTOMMENACE 1, GC_HALLUCINATIONWALK
+      5, GC_WEAPONBLOCKING 5, GC_CREATENEWPOISON 1, GC_POISONINGWEAPON 5, ALL_FULL_THROTTLE 5, GC_COUNTERSLASH 2]
+  main_skills: [ASC_BREAKER, GC_DARKCROW, ASC_EDP]
+  values: inferred
+  sources: ['https://irowiki.org/wiki/Guillotine_Cross', 'https://irowiki.org/classic/Assassin_Cross']
+  note: iRO Wiki 只說明玩法，沒有列數值。rAthena 復興後傷害加成看 STR 與 INT。十字影武沒有這一套的資料，四轉請改選爆發
+- jobs: [shadow_cross]
+  key: katar
+  style: 拳刃
+  name: LUK+STR+AGI+DEX+VIT
+  for: 野蠻衝擊清成群的怪
+  default: true
+  order: [agi 30, str 20, dex 15, agi 45, str 40, dex 20, agi 60, str 60, luk 15, dex 30, agi 70, str 70, luk 30,
+    agi 80, str 80, dex 40, luk 40, vit 41, str 90, agi 100, vit 50, luk 60, str 100, vit 70, dex 50, luk 80, str
+      110, vit 80, dex 60, luk 100, str 120, agi 110, vit 90, luk 120, dex 95]
+  traits: [pow 50, crt 40, pow 100, crt 100, con 35, pow 110, crt 110, con 72]
+  skills: [NV_BASIC 9, TF_DOUBLE 5, TF_MISS 5, TF_DOUBLE 10, TF_MISS 10, TF_POISON 5, TF_STEAL 5, TF_HIDING 2, TF_POISON
+      10, TF_DETOXIFY 1, TF_STEAL 10, TF_HIDING 8, AS_KATAR 7, ASC_KATAR 5, AS_KATAR 10, AS_SONICBLOW 10, AS_ENCHANTPOISON
+      5, ASC_CDP 1, ASC_EDP 5, AS_RIGHT 3, AS_CLOAKING 3, AS_ENCHANTPOISON 6, ASC_BREAKER 1, ASC_METEORASSAULT 10,
+    AS_LEFT 5, AS_RIGHT 5, AS_GRIMTOOTH 5, AS_ENCHANTPOISON 9, GC_ROLLINGCUTTER 5, GC_CROSSRIPPERSLASHER 5, GC_CROSSIMPACT
+      5, GC_RESEARCHNEWPOISON 10, GC_DARKILLUSION 5, GC_DARKCROW 5, GC_CLOAKINGEXCEED 5, GC_PHANTOMMENACE 1, GC_HALLUCINATIONWALK
+      5, GC_WEAPONBLOCKING 3, GC_CREATENEWPOISON 1, GC_POISONINGWEAPON 5, GC_VENOMIMPRESS 5, ALL_FULL_THROTTLE 5,
+    GC_WEAPONBLOCKING 5, GC_ANTIDOTE 1, GC_VENOMPRESSURE 1, SHC_SHADOW_SENSE 3, SHC_SAVAGE_IMPACT 10, SHC_SHADOW_SENSE
+      7, SHC_ENCHANTING_SHADOW 5, SHC_POTENT_VENOM 3, SHC_SHADOW_EXCEED 10, SHC_POTENT_VENOM 10, SHC_IMPACT_CRATER
+      5, SHC_SHADOW_SENSE 10, SHC_DANCING_KNIFE 5, SHC_ETERNAL_SLASH 4]
+  main_skills: [SHC_SAVAGE_IMPACT, SHC_IMPACT_CRATER, SHC_SHADOW_EXCEED, SHC_ENCHANTING_SHADOW, GC_ROLLINGCUTTER,
+    GC_CROSSRIPPERSLASHER, ASC_EDP]
+  values: sourced
+  sources: ['https://forum.gamer.com.tw/C.php?bsn=4212&snA=434443', 'https://irowiki.org/wiki/Guillotine_Cross', 'https://www.idrowiki.org/klasik/Guillotine_Cross', 'https://irowiki.org/wiki/SX',
+    'https://freyawiki.ragnarevival.com/guides/muhro/niru_s_guide_to_becoming_a_semi-pro_sx']
+  note: iRO Wiki 迴旋刀刃流為 STR 90 至 125、AGI 90 至 125、VIT 80 至 100、DEX 60 或 90 至 100、LUK 60 至 126，稱為主要練功打法。niru 攻略的特性為
+    POW 100、CRT 100、CON 35，野蠻衝擊是主要打怪技能
+- jobs: [shadow_cross]
+  key: dual
+  style: 雙刀
+  name: LUK+AGI+STR+DEX+VIT
+  for: 永恆斬擊與暗影刺擊
+  default: false
+  order: [agi 30, str 20, dex 15, agi 45, str 40, dex 25, agi 60, str 60, dex 40, agi 70, str 75, dex 50, agi 80,
+    luk 20, str 85, vit 37, agi 100, luk 50, vit 50, agi 110, luk 70, vit 70, dex 60, str 95, luk 90, agi 120, str
+      100, vit 80, luk 110, dex 80, luk 120, str 120]
+  traits: [pow 50, crt 40, pow 100, crt 100, con 35, pow 110, crt 110, con 72]
+  skills: [NV_BASIC 9, TF_DOUBLE 5, TF_MISS 5, TF_DOUBLE 10, TF_MISS 10, TF_POISON 5, TF_STEAL 5, TF_HIDING 2, TF_POISON
+      10, TF_DETOXIFY 1, TF_STEAL 10, TF_HIDING 8, AS_RIGHT 5, AS_LEFT 5, AS_ENCHANTPOISON 5, ASC_CDP 1, ASC_EDP
+      5, AS_ENCHANTPOISON 10, AS_KATAR 5, AS_SONICBLOW 5, AS_CLOAKING 3, ASC_BREAKER 1, ASC_METEORASSAULT 10, AS_SONICBLOW
+      10, AS_KATAR 10, AS_GRIMTOOTH 5, ASC_KATAR 4, GC_CROSSIMPACT 5, GC_RESEARCHNEWPOISON 10, GC_VENOMIMPRESS 5,
+    GC_DARKILLUSION 5, GC_DARKCROW 5, GC_CLOAKINGEXCEED 5, GC_PHANTOMMENACE 1, GC_HALLUCINATIONWALK 5, GC_WEAPONBLOCKING
+      5, GC_COUNTERSLASH 10, GC_CREATENEWPOISON 1, GC_POISONINGWEAPON 5, ALL_FULL_THROTTLE 5, GC_ROLLINGCUTTER 2,
+    SHC_SHADOW_SENSE 5, SHC_DANCING_KNIFE 3, SHC_ETERNAL_SLASH 5, SHC_CROSS_SLASH 5, SHC_DANCING_KNIFE 5, SHC_SHADOW_STAB
+      5, SHC_SHADOW_SENSE 7, SHC_ENCHANTING_SHADOW 5, SHC_POTENT_VENOM 3, SHC_SHADOW_EXCEED 10, SHC_POTENT_VENOM
+      10, SHC_SHADOW_SENSE 10, SHC_SAVAGE_IMPACT 4]
+  main_skills: [SHC_ETERNAL_SLASH, SHC_SHADOW_STAB, SHC_CROSS_SLASH, SHC_SHADOW_EXCEED, GC_DARKCROW, GC_HALLUCINATIONWALK,
+    GC_CROSSIMPACT, ASC_EDP]
+  values: inferred
+  sources: ['https://forum.gamer.com.tw/C.php?bsn=4212&snA=434443', 'https://irowiki.org/wiki/Guillotine_Cross', 'https://www.idrowiki.org/klasik/Guillotine_Cross', 'https://irowiki.org/wiki/SX']
+  note: iRO Wiki 雙刀暴擊流 175 級為 STR 80 至 100、AGI 110 至 120、VIT 70 至 94、DEX 40 至 80、LUK 90 至 126，並建議 185 級前先用迴旋刀刃練功。沒有找到四轉雙刀的特性數值，沿用拳刃暴擊流
+- jobs: [shadow_cross]
+  key: burst
+  style: 爆發
+  name: STR+LUK+AGI+VIT+DEX
+  for: 致命影爪與野蠻衝擊，搭配十字斬爆發單打
+  default: false
+  order: [agi 30, str 20, dex 15, agi 45, str 50, dex 25, str 70, agi 55, dex 40, vit 20, str 80, dex 50, agi 70,
+    str 90, vit 52, str 100, vit 60, agi 80, luk 40, str 110, vit 70, dex 60, luk 70, str 120, agi 90, vit 90, luk
+      100, str 125, luk 125, dex 92]
+  traits: [pow 50, crt 40, pow 100, crt 100, con 35, pow 110, crt 110, con 72]
+  skills: [NV_BASIC 9, TF_DOUBLE 5, TF_MISS 5, TF_DOUBLE 10, TF_MISS 10, TF_POISON 5, TF_STEAL 5, TF_HIDING 2, TF_POISON
+      10, TF_DETOXIFY 1, TF_STEAL 10, TF_HIDING 8, AS_KATAR 4, AS_SONICBLOW 10, AS_KATAR 7, ASC_KATAR 5, AS_ENCHANTPOISON
+      5, ASC_CDP 1, ASC_EDP 5, AS_KATAR 10, AS_RIGHT 3, AS_CLOAKING 3, AS_ENCHANTPOISON 6, ASC_BREAKER 1, ASC_METEORASSAULT
+      10, AS_LEFT 5, AS_GRIMTOOTH 5, AS_RIGHT 5, AS_CLOAKING 6, GC_CROSSIMPACT 5, GC_DARKILLUSION 5, GC_DARKCROW
+      5, GC_RESEARCHNEWPOISON 10, GC_VENOMIMPRESS 5, GC_ROLLINGCUTTER 5, GC_CROSSRIPPERSLASHER 5, GC_CLOAKINGEXCEED
+      5, GC_PHANTOMMENACE 1, GC_HALLUCINATIONWALK 5, GC_WEAPONBLOCKING 5, GC_CREATENEWPOISON 1, GC_POISONINGWEAPON
+      5, ALL_FULL_THROTTLE 5, GC_COUNTERSLASH 2, SHC_SHADOW_SENSE 3, SHC_SAVAGE_IMPACT 10, SHC_SHADOW_SENSE 7, SHC_ENCHANTING_SHADOW
+      5, SHC_POTENT_VENOM 3, SHC_SHADOW_EXCEED 10, SHC_IMPACT_CRATER 5, SHC_DANCING_KNIFE 5, SHC_ETERNAL_SLASH 3,
+    SHC_SHADOW_STAB 5, SHC_FATAL_SHADOW_CROW 6]
+  main_skills: [SHC_FATAL_SHADOW_CROW, SHC_SAVAGE_IMPACT, SHC_SHADOW_EXCEED, GC_CROSSIMPACT, GC_DARKCROW, ASC_EDP]
+  values: sourced
+  sources: ['https://forum.gamer.com.tw/C.php?bsn=4212&snA=434443', 'https://irowiki.org/wiki/Guillotine_Cross', 'https://irowiki.org/wiki/SX', 'https://freyawiki.ragnarevival.com/guides/muhro/niru_s_guide_to_becoming_a_semi-pro_sx']
+  note: iRO Wiki 十字斬流為 STR 125、AGI 90、VIT 90、LUK 125、DEX 1 至 90，特性 POW 100、CRT 97。niru 攻略的特性為 POW 100、CRT 100、CON
+    35，野蠻衝擊是主要打怪技能
+- jobs: [rogue]
+  key: dagger
+  style: 匕首
+  name: STR+AGI+DEX+VIT
+  for: 短劍普攻加二刀連擊，邊打邊偷
+  default: true
+  order: [agi 30, str 20, dex 15, agi 45, str 40, dex 25, agi 60, str 60, dex 40, agi 70, str 70, luk 15, vit 25,
+    agi 80, str 80, dex 45, luk 20, vit 51]
+  skills: [NV_BASIC 9, TF_DOUBLE 5, TF_MISS 5, TF_DOUBLE 10, TF_MISS 10, TF_POISON 5, TF_STEAL 5, TF_HIDING 2,
+      TF_POISON 10, TF_DETOXIFY 1, TF_STEAL 10, TF_HIDING 8, RG_SNATCHER 4, RG_STEALCOIN 4, RG_BACKSTAP 10,
+      RG_TUNNELDRIVE 2, RG_RAID 5, SM_SWORD 8, RG_INTIMIDATE 5, RG_PLAGIARISM 10, RG_TUNNELDRIVE 3]
+  main_skills: [RG_BACKSTAP, RG_RAID]
+  values: sourced
+  sources: ['https://irowiki.org/wiki/Rogue', 'https://irowiki.org/classic/Rogue']
+  note: iRO Wiki 復興後為 STR 70 至 90、AGI 60 至 90、VIT 50 至 80、DEX 40 至 70、LUK 20 至 40。原文靠抄襲的怪物互擊等技能練功，自動程式未必抄得到
+- jobs: [rogue]
+  key: bow
+  style: 弓箭
+  name: DEX+AGI+VIT+INT
+  for: 拿弓用二連矢遠距離打怪
+  default: false
+  order: [dex 30, agi 25, dex 45, agi 40, dex 60, agi 50, dex 70, agi 60, vit 20, int 15, dex 80, agi 70, vit 40,
+    dex 90, agi 80, vit 50, int 36]
+  skills: [NV_BASIC 9, TF_MISS 10, TF_STEAL 5, TF_HIDING 5, TF_DOUBLE 10, TF_POISON 10, TF_DETOXIFY 1, TF_STEAL
+      10, TF_HIDING 8, AC_VULTURE 10, AC_DOUBLE 10, RG_SNATCHER 4, RG_STEALCOIN 4, RG_BACKSTAP 4, RG_TUNNELDRIVE
+      2, RG_RAID 5, RG_INTIMIDATE 5, RG_PLAGIARISM 5]
+  main_skills: [AC_DOUBLE]
+  values: sourced
+  sources: ['https://irowiki.org/wiki/Rogue', 'https://irowiki.org/classic/Rogue']
+  note: iRO Wiki 復興後為 DEX 70 至 90、AGI 50 至 80、VIT 50 至 80。原文二連矢 5、抄襲 10；自動打怪未必抄得到技能，這裡改成二連矢 10、抄襲 5
+- jobs: [rogue]
+  key: magic
+  style: 魔法
+  name: AGI+INT+DEX+VIT
+  for: 先拿弓練功，為自動魅影念咒鋪路
+  default: false
+  order: [dex 30, agi 25, dex 45, agi 40, dex 60, agi 50, int 40, dex 70, int 60, agi 70, int 80, vit 20, agi 80,
+    vit 25]
+  skills: [NV_BASIC 9, TF_MISS 10, TF_STEAL 5, TF_HIDING 5, TF_DOUBLE 10, TF_POISON 10, TF_DETOXIFY 1, TF_STEAL
+      10, TF_HIDING 8, AC_VULTURE 10, AC_DOUBLE 4, RG_SNATCHER 4, RG_STEALCOIN 4, RG_BACKSTAP 4, RG_TUNNELDRIVE
+      2, RG_RAID 5, RG_INTIMIDATE 5, RG_PLAGIARISM 10, RG_TUNNELDRIVE 3]
+  main_skills: [AC_DOUBLE]
+  values: inferred
+  sources: ['https://irowiki.org/wiki/Rogue', 'https://irowiki.org/wiki/Shadow_Chaser']
+  note: 三轉前沒有自己的攻擊魔法，練功比弓箭流慢，只給確定要走魔法流的人
+- jobs: [stalker]
+  key: dagger
+  style: 匕首
+  name: STR+AGI+DEX+VIT
+  for: 短劍普攻加二刀連擊，邊打邊偷
+  default: true
+  order: [agi 30, str 20, dex 15, agi 45, str 40, dex 25, agi 60, str 60, dex 40, agi 70, str 70, luk 15, vit 25,
+    agi 80, str 80, dex 45, luk 20, vit 58]
+  skills: [NV_BASIC 9, TF_DOUBLE 5, TF_MISS 5, TF_DOUBLE 10, TF_MISS 10, TF_POISON 5, TF_STEAL 5, TF_HIDING 2,
+      TF_POISON 10, TF_DETOXIFY 1, TF_STEAL 10, TF_HIDING 8, RG_SNATCHER 4, RG_STEALCOIN 4, RG_BACKSTAP 10,
+      RG_TUNNELDRIVE 2, RG_RAID 5, SM_SWORD 8, RG_INTIMIDATE 5, RG_PLAGIARISM 10, RG_TUNNELDRIVE 3, ST_PRESERVE 1,
+      ST_REJECTSWORD 5, SM_SWORD 10, RG_SNATCHER 10, ST_CHASEWALK 5, RG_STEALCOIN 5]
+  main_skills: [RG_BACKSTAP, RG_RAID]
+  values: sourced
+  sources: ['https://irowiki.org/wiki/Rogue', 'https://irowiki.org/classic/Rogue', 'https://irowiki.org/classic/Stalker']
+  note: iRO Wiki 復興後為 STR 70 至 90、AGI 60 至 90、VIT 50 至 80、DEX 40 至 70、LUK 20 至 40。原文靠抄襲的怪物互擊等技能練功，自動程式未必抄得到
+- jobs: [stalker]
+  key: bow
+  style: 弓箭
+  name: DEX+AGI+VIT+INT
+  for: 拿弓用二連矢遠距離打怪
+  default: false
+  order: [dex 30, agi 25, dex 45, agi 40, dex 60, agi 50, dex 70, agi 60, vit 20, int 15, dex 80, agi 70, vit 40,
+    dex 90, agi 80, vit 50, int 46]
+  skills: [NV_BASIC 9, TF_MISS 10, TF_STEAL 5, TF_HIDING 5, TF_DOUBLE 10, TF_POISON 10, TF_DETOXIFY 1, TF_STEAL
+      10, TF_HIDING 8, AC_VULTURE 10, AC_DOUBLE 10, RG_SNATCHER 4, RG_STEALCOIN 4, RG_BACKSTAP 4, RG_TUNNELDRIVE
+      2, RG_RAID 5, RG_INTIMIDATE 5, RG_PLAGIARISM 5, RG_PLAGIARISM 10, ST_PRESERVE 1, RG_TUNNELDRIVE 3, ST_CHASEWALK
+      5, RG_SNATCHER 10, RG_BACKSTAP 6]
+  main_skills: [AC_DOUBLE]
+  values: sourced
+  sources: ['https://irowiki.org/wiki/Rogue', 'https://irowiki.org/classic/Rogue', 'https://irowiki.org/classic/Stalker']
+  note: iRO Wiki 復興後為 DEX 70 至 90、AGI 50 至 80、VIT 50 至 80。原文二連矢 5、抄襲 10；自動打怪未必抄得到技能，這裡改成二連矢 10、抄襲 5
+- jobs: [stalker]
+  key: magic
+  style: 魔法
+  name: AGI+INT+DEX+VIT
+  for: 先拿弓練功，為自動魅影念咒鋪路
+  default: false
+  order: [dex 30, agi 25, dex 45, agi 40, dex 60, agi 50, int 40, dex 70, int 60, agi 70, int 80, vit 20, agi 80,
+    vit 37]
+  skills: [NV_BASIC 9, TF_MISS 10, TF_STEAL 5, TF_HIDING 5, TF_DOUBLE 10, TF_POISON 10, TF_DETOXIFY 1, TF_STEAL
+      10, TF_HIDING 8, AC_VULTURE 10, AC_DOUBLE 4, RG_SNATCHER 4, RG_STEALCOIN 4, RG_BACKSTAP 4, RG_TUNNELDRIVE
+      2, RG_RAID 5, RG_INTIMIDATE 5, RG_PLAGIARISM 10, RG_TUNNELDRIVE 3, ST_PRESERVE 1, ST_CHASEWALK 5, AC_DOUBLE
+      10, ST_REJECTSWORD 5, RG_SNATCHER 7]
+  main_skills: [AC_DOUBLE]
+  values: inferred
+  sources: ['https://irowiki.org/wiki/Rogue', 'https://irowiki.org/wiki/Shadow_Chaser']
+  note: 三轉前沒有自己的攻擊魔法，練功比弓箭流慢，只給確定要走魔法流的人
+- jobs: [shadow_chaser]
+  key: dagger
+  style: 匕首
+  name: STR+AGI+DEX+VIT+INT
+  for: 致命威脅範圍攻擊近身打怪
+  default: true
+  order: [agi 30, str 20, dex 15, agi 45, str 40, dex 25, agi 60, str 60, dex 40, agi 70, str 70, luk 15, vit 25,
+    agi 80, str 80, dex 45, luk 20, vit 51, agi 100, str 90, vit 60, dex 70, agi 110, str 100, int 30, dex 80, vit
+      70, agi 120, str 110, int 50, dex 90, luk 50, str 120, int 70, vit 80, dex 100, luk 89]
+  skills: [NV_BASIC 9, TF_DOUBLE 5, TF_MISS 5, TF_DOUBLE 10, TF_MISS 10, TF_POISON 5, TF_STEAL 5, TF_HIDING 2,
+      TF_POISON 10, TF_DETOXIFY 1, TF_STEAL 10, TF_HIDING 8, RG_SNATCHER 4, RG_STEALCOIN 4, RG_BACKSTAP 10,
+      RG_TUNNELDRIVE 2, RG_RAID 5, SM_SWORD 8, RG_INTIMIDATE 5, RG_PLAGIARISM 10, RG_TUNNELDRIVE 3, SC_FATALMENACE 10,
+      SC_REPRODUCE 10, SC_AUTOSHADOWSPELL 10, ALL_FULL_THROTTLE 5, SC_SHADOWFORM 5, SC_DEADLYINFECT 5, SC_BODYPAINT 5,
+      SC_ENERVATION 3, SC_GROOMY 3, SC_IGNORANCE 3, SC_WEAKNESS 3, SC_LAZINESS 3, SC_UNLUCKY 3, SC_INVISIBILITY 1]
+  main_skills: [SC_FATALMENACE]
+  values: sourced
+  sources: ['https://irowiki.org/wiki/Shadow_Chaser']
+  note: iRO Wiki 2025 年版致命威脅流：STR 120、AGI 120、VIT 70 至 80、INT 70、DEX 90 至 110、LUK 70 至 80。致命威脅會隨機移動位置
+- jobs: [shadow_chaser]
+  key: bow
+  style: 弓箭
+  name: DEX+AGI+LUK+INT+VIT
+  for: 三角射擊遠距離單打
+  default: false
+  order: [dex 30, agi 25, dex 45, agi 40, dex 60, agi 50, dex 70, agi 60, vit 20, int 15, dex 80, agi 70, vit 40,
+    dex 90, agi 80, vit 50, int 36, dex 100, agi 90, vit 60, int 50, dex 110, agi 100, vit 70, int 60, dex 120,
+    luk 50, vit 90, agi 110, int 80, luk 80, dex 130, luk 100, int 103]
+  skills: [NV_BASIC 9, TF_MISS 10, TF_STEAL 5, TF_HIDING 5, TF_DOUBLE 10, TF_POISON 10, TF_DETOXIFY 1, TF_STEAL
+      10, TF_HIDING 8, AC_VULTURE 10, AC_DOUBLE 10, RG_SNATCHER 4, RG_STEALCOIN 4, RG_BACKSTAP 4, RG_TUNNELDRIVE
+      2, RG_RAID 5, RG_INTIMIDATE 5, RG_PLAGIARISM 5, SC_TRIANGLESHOT 10, SC_ESCAPE 5, SC_REPRODUCE 10, SC_AUTOSHADOWSPELL
+      10, ALL_FULL_THROTTLE 5, SC_FATALMENACE 10, SC_BODYPAINT 5, SC_ENERVATION 3, SC_GROOMY 3, SC_IGNORANCE 3,
+    SC_WEAKNESS 3, SC_LAZINESS 1, SC_UNLUCKY 1]
+  main_skills: [SC_TRIANGLESHOT, AC_DOUBLE]
+  values: inferred
+  sources: ['https://irowiki.org/wiki/Shadow_Chaser', 'https://idrowiki.org/klasik/Shadow_Chaser']
+  note: iRO Wiki：AGI 80 至 120、VIT 60 至 90、INT 60 至 70、DEX 110 至 120、LUK 1 至 30。這裡 LUK 點到 100，是為了接四轉的暴擊弓流。原文的殘影炸彈前置要
+    11 點以上的塗鴉系技能，已省略
+- jobs: [shadow_chaser]
+  key: magic
+  style: 魔法
+  name: INT+AGI+DEX+VIT+LUK
+  for: 普攻觸發自動魅影念咒的魔法輸出
+  default: false
+  order: [dex 30, agi 25, dex 45, agi 40, dex 60, agi 50, int 40, dex 70, int 60, agi 70, int 80, vit 20, agi 80,
+    vit 25, int 100, agi 90, dex 80, vit 60, int 110, agi 100, dex 90, vit 80, luk 40, int 120, dex 100, vit 100,
+    luk 80, agi 110, dex 121, vit 101]
+  skills: [NV_BASIC 9, TF_MISS 10, TF_STEAL 5, TF_HIDING 5, TF_DOUBLE 10, TF_POISON 10, TF_DETOXIFY 1, TF_STEAL
+      10, TF_HIDING 8, AC_VULTURE 10, AC_DOUBLE 4, RG_SNATCHER 4, RG_STEALCOIN 4, RG_BACKSTAP 4, RG_TUNNELDRIVE
+      2, RG_RAID 5, RG_INTIMIDATE 5, RG_PLAGIARISM 10, RG_TUNNELDRIVE 3, SC_REPRODUCE 10, SC_AUTOSHADOWSPELL 10,
+    ALL_FULL_THROTTLE 5, SC_FATALMENACE 10, SC_SHADOWFORM 5, SC_DEADLYINFECT 5, SC_BODYPAINT 5, SC_ENERVATION 3,
+    SC_GROOMY 3, SC_IGNORANCE 3, SC_WEAKNESS 3, SC_LAZINESS 3, SC_UNLUCKY 3, SC_INVISIBILITY 1]
+  main_skills: [SC_AUTOSHADOWSPELL, SC_REPRODUCE]
+  values: inferred
+  sources: ['https://irowiki.org/wiki/Shadow_Chaser', 'https://idrowiki.org/klasik/Shadow_Chaser']
+  note: iRO Wiki 自動念咒流：AGI 100 至 120、INT 95、DEX 70、VIT 30 至 90、LUK 30 至 40。要先抄到攻擊魔法才有用，沒抄到時改用弓
+- jobs: [shadow_chaser_t]
+  key: dagger
+  style: 匕首
+  name: STR+AGI+DEX+VIT+INT
+  for: 致命威脅範圍攻擊近身打怪
+  default: true
+  order: [agi 30, str 20, dex 15, agi 45, str 40, dex 25, agi 60, str 60, dex 40, agi 70, str 70, luk 15, vit 25,
+    agi 80, str 80, dex 45, luk 20, vit 51, agi 100, str 90, vit 60, dex 70, agi 110, str 100, int 30, dex 80, vit
+      70, agi 120, str 110, int 50, dex 90, luk 50, str 120, int 70, vit 80, dex 100, luk 89]
+  skills: [NV_BASIC 9, TF_DOUBLE 5, TF_MISS 5, TF_DOUBLE 10, TF_MISS 10, TF_POISON 5, TF_STEAL 5, TF_HIDING 2,
+      TF_POISON 10, TF_DETOXIFY 1, TF_STEAL 10, TF_HIDING 8, RG_SNATCHER 4, RG_STEALCOIN 4, RG_BACKSTAP 10,
+      RG_TUNNELDRIVE 2, RG_RAID 5, SM_SWORD 8, RG_INTIMIDATE 5, RG_PLAGIARISM 10, RG_TUNNELDRIVE 3, ST_PRESERVE 1,
+      ST_REJECTSWORD 5, SM_SWORD 10, RG_SNATCHER 10, ST_CHASEWALK 5, RG_STEALCOIN 5, SC_FATALMENACE 10, SC_REPRODUCE
+      10, SC_AUTOSHADOWSPELL 10, ALL_FULL_THROTTLE 5, SC_SHADOWFORM 5, SC_DEADLYINFECT 5, SC_BODYPAINT 5,
+      SC_ENERVATION 3, SC_GROOMY 3, SC_IGNORANCE 3, SC_WEAKNESS 3, SC_LAZINESS 3, SC_UNLUCKY 3, SC_INVISIBILITY 1]
+  main_skills: [SC_FATALMENACE]
+  values: sourced
+  sources: ['https://irowiki.org/wiki/Shadow_Chaser']
+  note: iRO Wiki 2025 年版致命威脅流：STR 120、AGI 120、VIT 70 至 80、INT 70、DEX 90 至 110、LUK 70 至 80。致命威脅會隨機移動位置
+- jobs: [shadow_chaser_t]
+  key: bow
+  style: 弓箭
+  name: DEX+AGI+LUK+INT+VIT
+  for: 三角射擊遠距離單打
+  default: false
+  order: [dex 30, agi 25, dex 45, agi 40, dex 60, agi 50, dex 70, agi 60, vit 20, int 15, dex 80, agi 70, vit 40,
+    dex 90, agi 80, vit 50, int 36, dex 100, agi 90, vit 60, int 50, dex 110, agi 100, vit 70, int 60, dex 120,
+    luk 50, vit 90, agi 110, int 80, luk 80, dex 130, luk 100, int 103]
+  skills: [NV_BASIC 9, TF_MISS 10, TF_STEAL 5, TF_HIDING 5, TF_DOUBLE 10, TF_POISON 10, TF_DETOXIFY 1, TF_STEAL
+      10, TF_HIDING 8, AC_VULTURE 10, AC_DOUBLE 10, RG_SNATCHER 4, RG_STEALCOIN 4, RG_BACKSTAP 4, RG_TUNNELDRIVE
+      2, RG_RAID 5, RG_INTIMIDATE 5, RG_PLAGIARISM 5, RG_PLAGIARISM 10, ST_PRESERVE 1, RG_TUNNELDRIVE 3, ST_CHASEWALK
+      5, RG_SNATCHER 10, RG_BACKSTAP 6, SC_TRIANGLESHOT 10, SC_ESCAPE 5, SC_REPRODUCE 10, SC_AUTOSHADOWSPELL 10,
+    ALL_FULL_THROTTLE 5, SC_FATALMENACE 10, SC_BODYPAINT 5, SC_ENERVATION 3, SC_GROOMY 3, SC_IGNORANCE 3, SC_WEAKNESS
+      3, SC_LAZINESS 1, SC_UNLUCKY 1]
+  main_skills: [SC_TRIANGLESHOT, AC_DOUBLE]
+  values: inferred
+  sources: ['https://irowiki.org/wiki/Shadow_Chaser', 'https://idrowiki.org/klasik/Shadow_Chaser']
+  note: iRO Wiki：AGI 80 至 120、VIT 60 至 90、INT 60 至 70、DEX 110 至 120、LUK 1 至 30。這裡 LUK 點到 100，是為了接四轉的暴擊弓流。原文的殘影炸彈前置要
+    11 點以上的塗鴉系技能，已省略
+- jobs: [shadow_chaser_t]
+  key: magic
+  style: 魔法
+  name: INT+AGI+DEX+VIT+LUK
+  for: 普攻觸發自動魅影念咒的魔法輸出
+  default: false
+  order: [dex 30, agi 25, dex 45, agi 40, dex 60, agi 50, int 40, dex 70, int 60, agi 70, int 80, vit 20, agi 80,
+    vit 25, int 100, agi 90, dex 80, vit 60, int 110, agi 100, dex 90, vit 80, luk 40, int 120, dex 100, vit 100,
+    luk 80, agi 110, dex 121, vit 101]
+  skills: [NV_BASIC 9, TF_MISS 10, TF_STEAL 5, TF_HIDING 5, TF_DOUBLE 10, TF_POISON 10, TF_DETOXIFY 1, TF_STEAL
+      10, TF_HIDING 8, AC_VULTURE 10, AC_DOUBLE 4, RG_SNATCHER 4, RG_STEALCOIN 4, RG_BACKSTAP 4, RG_TUNNELDRIVE
+      2, RG_RAID 5, RG_INTIMIDATE 5, RG_PLAGIARISM 10, RG_TUNNELDRIVE 3, ST_PRESERVE 1, ST_CHASEWALK 5, AC_DOUBLE
+      10, ST_REJECTSWORD 5, RG_SNATCHER 7, SC_REPRODUCE 10, SC_AUTOSHADOWSPELL 10, ALL_FULL_THROTTLE 5, SC_FATALMENACE
+      10, SC_SHADOWFORM 5, SC_DEADLYINFECT 5, SC_BODYPAINT 5, SC_ENERVATION 3, SC_GROOMY 3, SC_IGNORANCE 3, SC_WEAKNESS
+      3, SC_LAZINESS 3, SC_UNLUCKY 3, SC_INVISIBILITY 1]
+  main_skills: [SC_AUTOSHADOWSPELL, SC_REPRODUCE]
+  values: inferred
+  sources: ['https://irowiki.org/wiki/Shadow_Chaser', 'https://idrowiki.org/klasik/Shadow_Chaser']
+  note: iRO Wiki 自動念咒流：AGI 100 至 120、INT 95、DEX 70、VIT 30 至 90、LUK 30 至 40。要先抄到攻擊魔法才有用，沒抄到時改用弓
+- jobs: [abyss_chaser]
+  key: dagger
+  style: 匕首
+  name: STR+AGI+DEX+VIT+INT
+  for: 靈巧刺擊與深淵匕首近身打怪
+  default: true
+  order: [agi 30, str 20, dex 15, agi 45, str 40, dex 25, agi 60, str 60, dex 40, agi 70, str 70, luk 15, vit 25,
+    agi 80, str 80, dex 45, luk 20, vit 51, agi 100, str 90, vit 60, dex 70, agi 110, str 100, int 30, dex 80, vit
+      70, agi 120, str 110, int 50, dex 90, luk 50, str 120, int 70, vit 80, dex 100, luk 89]
+  traits: [pow 60, con 40, pow 110, con 110, crt 72]
+  skills: [NV_BASIC 9, TF_DOUBLE 5, TF_MISS 5, TF_DOUBLE 10, TF_MISS 10, TF_POISON 5, TF_STEAL 5, TF_HIDING 2,
+      TF_POISON 10, TF_DETOXIFY 1, TF_STEAL 10, TF_HIDING 8, RG_SNATCHER 4, RG_STEALCOIN 4, RG_BACKSTAP 10,
+      RG_TUNNELDRIVE 2, RG_RAID 5, SM_SWORD 8, RG_INTIMIDATE 5, RG_PLAGIARISM 10, RG_TUNNELDRIVE 3, ST_PRESERVE 1,
+      ST_REJECTSWORD 5, SM_SWORD 10, RG_SNATCHER 10, ST_CHASEWALK 5, RG_STEALCOIN 5, SC_FATALMENACE 10, SC_REPRODUCE
+      10, SC_AUTOSHADOWSPELL 10, ALL_FULL_THROTTLE 5, SC_SHADOWFORM 5, SC_DEADLYINFECT 5, SC_BODYPAINT 5,
+      SC_ENERVATION 3, SC_GROOMY 3, SC_IGNORANCE 3, SC_WEAKNESS 3, SC_LAZINESS 3, SC_UNLUCKY 3, SC_INVISIBILITY 1,
+      ABC_DAGGER_AND_BOW_M 3, ABC_ABYSS_DAGGER 5, ABC_DAGGER_AND_BOW_M 5, ABC_DEFT_STAB 10, ABC_ABYSS_SLAYER 10,
+      ABC_DAGGER_AND_BOW_M 10, ABC_HIT_AND_SLIDING 5, ABC_CHASING_BREAK 5, ABC_UNLUCKY_RUSH 5, ABC_MAGIC_SWORD_M 5,
+      ABC_FROM_THE_ABYSS 4]
+  main_skills: [ABC_DEFT_STAB, ABC_ABYSS_DAGGER, ABC_CHASING_BREAK, ABC_ABYSS_SLAYER, SC_FATALMENACE]
+  values: sourced
+  sources: ['https://irowiki.org/wiki/Shadow_Chaser', 'https://wiki.muhro.eu/Melee_Abyss_Chaser_Guide_by_Satsujinhan',
+    'https://irowiki.org/wiki/Abyss_Slayer', 'https://forum.gamer.com.tw/C.php?bsn=4212&snA=436327']
+  note: iRO Wiki 2025 年版致命威脅流：STR 120、AGI 120、VIT 70 至 80、INT 70、DEX 90 至 110、LUK 70 至 80。近戰深淵追跡者攻略以 STR 120、AGI
+    120 為主、靈巧刺擊優先（該頁打不開，只看到搜尋摘要）。巴哈 2024 年的物理刀一篇是 POW 100、CON 97：靈巧刺擊和深淵匕首都不會爆擊，CRT 放最後
+- jobs: [abyss_chaser]
+  key: bow
+  style: 弓箭
+  name: DEX+AGI+LUK+INT+VIT
+  for: 狂暴射擊與追襲射擊遠距離單打
+  default: false
+  order: [dex 30, agi 25, dex 45, agi 40, dex 60, agi 50, dex 70, agi 60, vit 20, int 15, dex 80, agi 70, vit 40,
+    dex 90, agi 80, vit 50, int 36, dex 100, agi 90, vit 60, int 50, dex 110, agi 100, vit 70, int 60, dex 120,
+    luk 50, vit 90, agi 110, int 80, luk 80, dex 130, luk 100, int 103]
+  traits: [con 60, pow 50, con 110, pow 110, crt 72]
+  skills: [NV_BASIC 9, TF_MISS 10, TF_STEAL 5, TF_HIDING 5, TF_DOUBLE 10, TF_POISON 10, TF_DETOXIFY 1, TF_STEAL
+      10, TF_HIDING 8, AC_VULTURE 10, AC_DOUBLE 10, RG_SNATCHER 4, RG_STEALCOIN 4, RG_BACKSTAP 4, RG_TUNNELDRIVE
+      2, RG_RAID 5, RG_INTIMIDATE 5, RG_PLAGIARISM 5, RG_PLAGIARISM 10, ST_PRESERVE 1, RG_TUNNELDRIVE 3, ST_CHASEWALK
+      5, RG_SNATCHER 10, RG_BACKSTAP 6, SC_TRIANGLESHOT 10, SC_ESCAPE 5, SC_REPRODUCE 10, SC_AUTOSHADOWSPELL 10,
+    ALL_FULL_THROTTLE 5, SC_FATALMENACE 10, SC_BODYPAINT 5, SC_ENERVATION 3, SC_GROOMY 3, SC_IGNORANCE 3, SC_WEAKNESS
+      3, SC_LAZINESS 1, SC_UNLUCKY 1, ABC_DAGGER_AND_BOW_M 3, ABC_HIT_AND_SLIDING 3, ABC_CHASING_SHOT 5, ABC_CHAIN_REACTION_SHOT
+      3, ABC_DAGGER_AND_BOW_M 5, ABC_FRENZY_SHOT 10, ABC_DAGGER_AND_BOW_M 10, ABC_ABYSS_DAGGER 5, ABC_DEFT_STAB
+      5, ABC_ABYSS_SLAYER 10, ABC_CHAIN_REACTION_SHOT 5, ABC_HIT_AND_SLIDING 5, ABC_DEFT_STAB 9]
+  main_skills: [ABC_FRENZY_SHOT, ABC_CHASING_SHOT, ABC_HIT_AND_SLIDING, ABC_CHAIN_REACTION_SHOT, ABC_ABYSS_SLAYER,
+    SC_TRIANGLESHOT, AC_DOUBLE]
+  values: sourced
+  sources: ['https://irowiki.org/wiki/Shadow_Chaser', 'https://idrowiki.org/klasik/Shadow_Chaser', 'https://wiki.muhro.eu/Frenzied_Guide_to_Ranged_AC']
+  note: iRO Wiki：AGI 80 至 120、VIT 60 至 90、INT 60 至 70、DEX 110 至 120、LUK 1 至 30。MuhRO 攻略為 DEX 130、AGI 100 至 120、LUK
+    100 至 125、VIT 100、INT 100（含加成），特性 POW 110、CON 110、CRT 72，並先點 CON。原文的殘影炸彈前置要 11 點以上的塗鴉系技能，已省略
+- jobs: [abyss_chaser]
+  key: magic
+  style: 魔法
+  name: INT+AGI+DEX+VIT+LUK
+  for: 深淵墳場與深淵之焰的魔法輸出
+  default: false
+  order: [dex 30, agi 25, dex 45, agi 40, dex 60, agi 50, int 40, dex 70, int 60, agi 70, int 80, vit 20, agi 80,
+    vit 25, int 100, agi 90, dex 80, vit 60, int 110, agi 100, dex 90, vit 80, luk 40, int 120, dex 100, vit 100,
+    luk 80, agi 110, dex 121, vit 101]
+  traits: [spl 60, con 50, spl 110, con 110, wis 44, sta 28]
+  skills: [NV_BASIC 9, TF_MISS 10, TF_STEAL 5, TF_HIDING 5, TF_DOUBLE 10, TF_POISON 10, TF_DETOXIFY 1, TF_STEAL
+      10, TF_HIDING 8, AC_VULTURE 10, AC_DOUBLE 4, RG_SNATCHER 4, RG_STEALCOIN 4, RG_BACKSTAP 4, RG_TUNNELDRIVE
+      2, RG_RAID 5, RG_INTIMIDATE 5, RG_PLAGIARISM 10, RG_TUNNELDRIVE 3, ST_PRESERVE 1, ST_CHASEWALK 5, AC_DOUBLE
+      10, ST_REJECTSWORD 5, RG_SNATCHER 7, SC_REPRODUCE 10, SC_AUTOSHADOWSPELL 10, ALL_FULL_THROTTLE 5, SC_FATALMENACE
+      10, SC_SHADOWFORM 5, SC_DEADLYINFECT 5, SC_BODYPAINT 5, SC_ENERVATION 3, SC_GROOMY 3, SC_IGNORANCE 3, SC_WEAKNESS
+      3, SC_LAZINESS 3, SC_UNLUCKY 3, SC_INVISIBILITY 1, ABC_MAGIC_SWORD_M 5, ABC_FROM_THE_ABYSS 1, ABC_ABYSS_SQUARE
+      5, ABC_FROM_THE_ABYSS 3, ABC_ABYSS_FLAME 5, ABC_MAGIC_SWORD_M 10, ABC_FROM_THE_ABYSS 5, ABC_ABYSS_STRIKE 10,
+    ABC_DAGGER_AND_BOW_M 5, ABC_ABYSS_DAGGER 5, ABC_DEFT_STAB 5, ABC_ABYSS_SLAYER 9]
+  main_skills: [ABC_ABYSS_SQUARE, ABC_ABYSS_FLAME, ABC_FROM_THE_ABYSS, ABC_ABYSS_SLAYER, SC_AUTOSHADOWSPELL, SC_REPRODUCE]
+  values: inferred
+  sources: ['https://irowiki.org/wiki/Shadow_Chaser', 'https://idrowiki.org/klasik/Shadow_Chaser', 'https://wiki.muhro.eu/General_Magic_and_Auto_Attack_Abyss_Chaser_Luxury_Sub-Guide_by_Sophie/Joan']
+  note: iRO Wiki 自動念咒流：AGI 100 至 120、INT 95、DEX 70、VIT 30 至 90、LUK 30 至 40。要先抄到攻擊魔法才有用，沒抄到時改用弓。MuhRO 攻略為 INT 100
+    至 120、VIT 84 至 130、AGI 80 至 130，特性 SPL 90 至 110、CON 90 至 110，其餘給 WIS 與 STA

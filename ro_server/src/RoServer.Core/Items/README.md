@@ -15,6 +15,7 @@
 | `Cart.cs` | 商人手推車的存取與換外觀 |
 | `InventoryExpansion.cs` | 用擴充券增加背包格數 |
 | `MergeItem.cs` | 把相同但分開放的道具合併成一疊 |
+| `InsertCard.cs` | 插卡：列出能插這張卡的裝備，並把卡片放進空的卡槽 |
 | `Rentals.cs` | 租用道具的到期提醒與收回 |
 | `BrokenItems.cs` | 找出損壞的裝備並修理 |
 | `ICharVariables.cs` | 讓 Core 讀寫永久角色變數的介面（例如輪盤點數） |

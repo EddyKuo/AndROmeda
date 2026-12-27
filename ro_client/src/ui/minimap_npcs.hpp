@@ -19,7 +19,7 @@ class WorldInfoDb;
 // reads the NPC scripts of rathena npc/re/scripts_main.conf and ro_server's
 // import confs). Rows:
 //   npc  <map> <x> <y> <class> <name>
-//   warp <map> <x> <y> <to map> <to x> <to y> <name>   (to map empty: unknown)
+//   warp <map> <x> <y> <to map> <to x> <to y> <name> [<rx> <ry>]   (to map empty: unknown)
 //   boss <map> <class> <mob_db name>                   (boss_monster spawns)
 class MapNpcs {
 public:
@@ -33,6 +33,7 @@ public:
         std::string to_map;
         int to_x = 0, to_y = 0;
         std::string name;
+        int rx = 2, ry = 2; // how far round it takes one away; 2: what most have, for a table without them
     };
     struct Boss {
         std::uint32_t job = 0;

@@ -7,17 +7,6 @@
 
 namespace client {
 
-namespace {
-
-std::optional<MainLayer> main_layer_named(std::string_view key) {
-    for (const auto layer : main_layer_draw_order) {
-        if (layer_name(layer) == key) return layer;
-    }
-    return std::nullopt;
-}
-
-} // namespace
-
 void ClientApp::init_window_stack() {
     // The drawing order before anything is raised: ClientApp's windows
     // (render_windows.cpp), then GameWindows (its panels, then the modules).

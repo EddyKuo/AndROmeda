@@ -50,6 +50,45 @@ TextFocus text_focus(bool game_windows_typing, bool chat_typing, bool amount_ope
     return TextFocus::none;
 }
 
+ClipboardKey clipboard_key(SDL_Keycode key, SDL_Keymod mod) {
+    const bool ctrl = (mod & SDL_KMOD_CTRL) != 0, shift = (mod & SDL_KMOD_SHIFT) != 0;
+    if (mod & (SDL_KMOD_ALT | SDL_KMOD_MODE)) return ClipboardKey::none; // AltGraph: typing
+    if (ctrl && !shift) {
+        if (key == SDLK_V) return ClipboardKey::paste;
+        if (key == SDLK_C || key == SDLK_INSERT) return ClipboardKey::copy;
+        if (key == SDLK_X) return ClipboardKey::cut;
+    }
+    if (shift && !ctrl && key == SDLK_INSERT) return ClipboardKey::paste;
+    return ClipboardKey::none;
+}
+
+std::vector<std::string> pasted_characters(std::string_view clipboard) {
+    constexpr std::size_t most = 200; // ChatBox::type takes no more bytes than this either
+    std::vector<std::string> out;
+    std::size_t blanks = 0; // at the end of out
+    for (std::size_t at = 0; at < clipboard.size() && out.size() < most;) {
+        const auto lead = static_cast<unsigned char>(clipboard[at]);
+        if (lead == '\n' || lead == '\r') {
+            if (!out.empty()) break;
+            ++at;
+            continue;
+        }
+        const std::size_t size = lead < 0x80 ? 1 : (lead & 0xe0) == 0xc0 ? 2 : (lead & 0xf0) == 0xe0 ? 3 : (lead & 0xf8) == 0xf0 ? 4 : 0;
+        if (size == 0 || at + size > clipboard.size()) { // not UTF-8
+            ++at;
+            continue;
+        }
+        const auto one = clipboard.substr(at, size);
+        at += size;
+        const bool blank = lead == ' ' || lead == '\t';
+        if ((blank && out.empty()) || (!blank && lead < 0x20) || lead == 0x7f || one == "\xef\xbb\xbf") continue;
+        out.emplace_back(blank ? std::string_view(" ") : one);
+        blanks = blank ? blanks + 1 : 0;
+    }
+    out.resize(out.size() - blanks);
+    return out;
+}
+
 bool chat_passes_shortcut(SDL_Keycode key, SDL_Keymod mod) {
     if (key >= SDLK_F1 && key <= SDLK_F10) return true;
     if (key >= SDLK_F13 && key <= SDLK_F24) return true;

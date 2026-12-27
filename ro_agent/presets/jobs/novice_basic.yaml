@@ -1,0 +1,21 @@
+# yaml-language-server: $schema=../../schemas/job.schema.json
+# ============================================================================
+# 初學者
+#
+# 只靠普攻和補品練到轉職。還沒學會的技能會自動略過。不想用的招，在那幾行前面加 #。
+# 轉職後，把 config.yaml 的 includes 換成新職業的檔案。
+# ============================================================================
+
+combat:
+  preferred_distance: 1         # 近戰貼身打
+  max_distance: 1
+  kite_when_closer_than: 0      # 0＝不後退
+  basic_attack_fallback: true   # 沒有技能可用就普攻
+
+# 自己身上的技能，由上往下檢查
+buffs:
+  - skill: 緊急治療             # 回復量很少，只在安全時用
+    hp_below: 50%
+    sp_above: 3
+    only_when_safe: true
+    cooldown_sec: 2

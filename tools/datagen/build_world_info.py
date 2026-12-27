@@ -197,16 +197,17 @@ def navigation(args):
 # few cells off rathena's warp cells, e.g. gef_dun00 105,167 against 107,169;
 # 5 adds 157 of rathena's 4082 Renewal warps, 0 would add 400 near copies).
 WARP_NEAR = 5
+WARP_SAME = 2  # as near as this it is the same door
 RATHENA_LINK_ID = 1_000_000  # twRO's Navi_Link ids end at 30350 (2026-12 GRF)
 
 
-def rathena_warps(rathena):
+def rathena_warps(rathena, extra=None):
     """(map, x, y, to map, to x, to y, name) of every warp / warp2 line in the
-    scripts rathena loads for Renewal (npc.cpp npc_parse_warp: <map>,<x>,<y>,
+    scripts rathena loads for Renewal, and of ro_server's own in extra (npc.cpp npc_parse_warp: <map>,<x>,<y>,
     <dir> TAB warp TAB <name> TAB <xs>,<ys>,<to map>,<to x>,<to y>)."""
     import build_map_npcs as npcs
     out = []
-    for path in npcs.npc_files(rathena, None):
+    for path in npcs.npc_files(rathena, extra):
         with open(path, encoding="latin-1") as f:
             text = f.read()
         for w1, w2, w3, w4, _ in npcs.top_level(text):
@@ -217,6 +218,26 @@ def rathena_warps(rathena):
             if place and len(fields) >= 5 and fields[3].isdigit() and fields[4].isdigit():
                 out.append((*place, fields[2], int(fields[3]), int(fields[4]), npcs.split_name(w3)[0]))
     return out
+
+
+def without_other_ends(nav_lines, warps):
+    """nav_lines without the portals that lead elsewhere on the server: a warp of the server within WARP_SAME cells goes
+    to another map, and none within WARP_NEAR goes where twRO's does. GPS walked to and fro for ever between prontera
+    192,267 (twRO: prt_elib, the new library) and prt_in, where rathena's door leads."""
+    here = {}
+    for m, x, y, to, *_ in warps:
+        here.setdefault(m, []).append((x, y, to))
+    kept = []
+    for line in nav_lines:
+        f = line.split("\t")
+        if f[0] == "link" and f[3] == "200":
+            near = [(max(abs(x - num(f[7])), abs(y - num(f[8]))), to) for x, y, to in here.get(f[1], ())]
+            if any(far <= WARP_SAME for far, _ in near) and not any(far <= WARP_NEAR and to == f[9] for far, to in near):
+                print(f"left out: {f[1]} {f[7]},{f[8]} -> {f[9]}, on the server -> "
+                      + ", ".join(sorted({to for far, to in near if far <= WARP_SAME})), file=sys.stderr)
+                continue
+        kept.append(line)
+    return kept
 
 
 def rathena_link_rows(nav_lines, warps):
@@ -440,6 +461,7 @@ def main():
     parser.add_argument("--system", required=True, help="client System folder (achievement_list.lub, ...)")
     parser.add_argument("--robrowser", required=True, help="roBrowserLegacy checkout (src/DB/Map/WorldMap.js)")
     parser.add_argument("--rathena", help="rathena checkout: adds its Renewal warps twRO's Navi_Link lacks")
+    parser.add_argument("--import", dest="extra", help="ro_server/data/import: its own warps too")
     parser.add_argument("--gat-grf", action="append", default=[],
                         help="GRF with the maps' .gat, in the client's mount order (data0.grf first, data.grf last; "
                              "the last one with the file wins): adds each link's walkable areas")
@@ -447,11 +469,19 @@ def main():
 
     nav = navigation(args)
     if args.rathena:
-        nav += rathena_link_rows(nav, rathena_warps(args.rathena))
+        warps = rathena_warps(args.rathena, args.extra)
+        nav = without_other_ends(nav, warps)
+        nav += rathena_link_rows(nav, warps)
     if args.gat_grf:
         maps = {f[1] for f in (line.split("\t") for line in nav) if f[0] in ("map", "link")}
         gats = map_gats(args.grf_tool, args.gat_grf, maps)
         print(f"gat: {sum(g is not None for g in gats.values())} of {len(gats)} maps", file=sys.stderr)
+        if args.rathena:  # ro_client walks on the server's cells (server_cells.tsv), so its areas are theirs
+            from build_warper_npc import read_map_cache
+            for name, (width, height, types) in read_map_cache(Path(args.rathena)).items():
+                gat = gats.get(name.lower())
+                if gat is not None and (gat.width, gat.height) == (width, height):
+                    gat.walkable = bytearray(kind not in (1, 5) for kind in types)
         nav = link_region_rows(nav, lambda m: gats.get(m.lower()))
     lines = world_maps(args.robrowser) + nav + achievements(args) + attendance(args) + towninfo(args)
     with tempfile.TemporaryDirectory() as folder:

@@ -244,8 +244,8 @@ L_16:
 	if (.@s > 5) goto L_Bye;
 	setarray .@m$, "hu_fild01", "hu_fild02", "hu_fild04", "hu_fild05", "hu_fild06";
 	setarray .@n$, "達納托斯塔台前", "毀葛原野", "毀葛原野", "毀葛深淵湖水", "毀葛原野";
-	setarray .@x, 135, 22, 34, 177, 34;
-	setarray .@y, 42, 168, 126, 211, 119;
+	setarray .@x, 140, 22, 34, 347, 34;
+	setarray .@y, 158, 168, 126, 130, 119;
 	callsub S_Go, .@m$[.@s - 1], .@n$[.@s - 1], .@x[.@s - 1], .@y[.@s - 1];
 	end;
 L_17:

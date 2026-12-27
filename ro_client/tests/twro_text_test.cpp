@@ -35,6 +35,10 @@ int main() {
 
     require(t.monster(1002) && *t.monster(1002) == "波利");
     require(!t.monster(1003));
+    // hunter.txt: only the zombies *named* "Job Change Monster" count, among other zombies.
+    t.add_row("foe\tJob Change Monster\t轉職用魔物");
+    require(*t.monster(1002, "Job Change Monster") == "轉職用魔物" && *t.monster(1002, "Job Change Monster#1") == "轉職用魔物");
+    require(*t.monster(1002, "Poring") == "波利" && !t.monster(1003, "Poring"));
     require(t.npc("prontera", 29, 207, "Kafra Employee#prt") && *t.npc("prontera", 29, 207, "Kafra Employee") == "卡普拉 職員");
     require(!t.npc("prontera", 30, 207, "Kafra Employee"));
 

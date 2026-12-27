@@ -1,0 +1,53 @@
+# yaml-language-server: $schema=../../schemas/encounter.schema.json
+# ============================================================================
+# 蜂后（mjolnir_04，等級 78，HP 378,000，120～130 分鐘重生）
+#
+# 用法：全隊每個人的方案都寫
+#   includes: [jobs/swordman_melee.yaml, encounters/mistress.yaml]   # 前面換成自己的職業
+#   teleport_auto: { enabled: false }     # 不關掉，被小怪圍住就會飛走
+#   safety: { on_death: wait }            # 倒下就等補師復活
+#   goal: { max_deaths: 0 }
+#   monsters: { default_policy: retaliate, rules: { 蜂后: { policy: attack, teleport: none } } }
+#   recovery_items: [{ item: 綠色藥水, when_status_active: [沉默] }, { item: 白色藥水, hp_below: 60% }]
+#
+# 帶隊的坦克再寫 lock_map，照這些點繞全圖找王：
+#   lock_map:
+#     map: mjolnir_04
+#     max_hostiles: 12
+#     waypoints: [
+#       [172, 196], [180, 220], [76, 348], [116, 364], [180, 368], [256, 356], [324, 340], [352, 268],
+#       [348, 164], [348, 120], [340, 72], [180, 32], [88, 52], [28, 180], [44, 268], [60, 296],
+#       [104, 308], [252, 316], [292, 300], [332, 224], [308, 184], [300, 128], [268, 88], [228, 72],
+#       [180, 76], [124, 96], [96, 152], [84, 224], [148, 296], [228, 300], [288, 232], [252, 140],
+#       [216, 116], [172, 128], [132, 164], [128, 236], [188, 284], [236, 224], [216, 184], [192, 164],
+#     ]
+# 其他人寫（隊長名稱換成坦克的角色名稱）：
+#   party_follow: { enabled: true, leader_name: 坦克 }
+# 補師除了跟隨，再寫這行，不然會走過去敲王：
+#   lock_map: { attack_mode: none }
+#
+# 建議 130 級以上：坦克 1、補師 1、遠程輸出 2。
+# 屬性：風 4，用地屬性打。坦克一定要穿風屬性鎧甲（土人卡片），再喝風抵抗藥。
+# 注意（傷害是沒扣防禦的估計值）：
+# - 28 級怒雷強擊是瞬發，合計約 62,000，穿對鎧甲剩約 16,000。
+# - HP 80% 以下會讓附近的人全部沉默，每個人帶綠色藥水。
+# - 沒人打時常常瞬移，地圖通道又繞，走完全圖約 10 分鐘。敏捷 186，命中不夠會一直落空。
+#
+# 一個人打：建議 165 級以上（估計值，先看自己撐不撐得住）。不用 party_follow，改寫
+#   safety: { on_death: respawn }
+#   goal: { max_deaths: 3 }
+#   lock_map: { map: mjolnir_04, max_hostiles: 12 }
+#   teleport_search: { enabled: true, after_sec: 2, use_wings: true }   # 不會瞬間移動就用蒼蠅翅膀
+# ============================================================================
+
+encounter:
+  boss: 蜂后
+  allow_maps: [mjolnir_04]
+  rally_point: [112, 220]     # 撤退後集合的座標，在傳送員落點附近，補師復活回來也近
+  retreat_on_healer_dead: true
+
+# 叫出來的小怪威脅到補師時先清掉
+summon_rules:
+  - monsters: [G_GIANT_HONET]
+    when_threatening_support: true
+    override_priority: highest

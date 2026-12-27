@@ -121,6 +121,20 @@ int main() {
     const auto again = effect_order::next_repeat(rep, t316, in);
     check(again && approx(*again, 1200) && t316.repeated, "restart 300 ms before the end");
     check(!effect_order::next_repeat(rep, t316, in), "only once per copy");
+    // On a unit or a cell that nothing ends it on: 20 s, not until the map changes.
+    const auto played_ms = [&](bool persistent, double repeat_end) {
+        effect_order::Tag tag;
+        double start = 1000;
+        for (int copies = 0; copies < 1000; ++copies) {
+            const auto next = effect_order::next_repeat(rep, tag, {persistent, start, start + 501, 500, repeat_end, false});
+            if (!next) break;
+            start = *next, tag.repeated = false;
+        }
+        return start - 1000;
+    };
+    check(played_ms(false, 0) < effect_order::unended_repeat_ms && played_ms(false, 0) > 19000, "a hit's repeating row ends");
+    check(played_ms(true, 0) > 190000, "a ground unit's goes on");
+    check(played_ms(false, 60000) > 50000, "a cast's until the cast ends");
     // Effect 138 (delayOffset 1000, duration 5000), persistent through its
     // owner: the repeat copy starts 1000 late and ends 1000 after that +5000.
     ro::EffectRow r138;

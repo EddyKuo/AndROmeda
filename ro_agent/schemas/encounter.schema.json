@@ -1,0 +1,199 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "ro-agent 首領戰設定 encounters/*.yaml",
+  "$defs": {
+    "DangerCast": {
+      "additionalProperties": false,
+      "properties": {
+        "off": {
+          "default": false,
+          "description": "true＝暫時不用這一條，不必刪掉。",
+          "type": "boolean"
+        },
+        "skills": {
+          "description": "王開始用這些技能時要反應。",
+          "items": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "minLength": 1,
+                "type": "string"
+              }
+            ]
+          },
+          "type": "array"
+        },
+        "response": {
+          "default": "evade_or_defend",
+          "description": "evade＝走開，defend＝用防禦技，evade_or_defend＝來得及就走開、來不及就防禦，retreat＝撤退。",
+          "enum": [
+            "evade",
+            "defend",
+            "evade_or_defend",
+            "retreat"
+          ],
+          "type": "string"
+        },
+        "defend_skills": {
+          "default": [],
+          "description": "防禦時依序嘗試的技能。",
+          "items": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "minLength": 1,
+                "type": "string"
+              }
+            ]
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "skills"
+      ],
+      "type": "object"
+    },
+    "Encounter": {
+      "additionalProperties": false,
+      "properties": {
+        "boss": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "這份檔案要打的王。"
+        },
+        "allow_maps": {
+          "default": [],
+          "description": "只在這些地圖套用這份檔案。空清單＝不限地圖。",
+          "items": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "rally_point": {
+          "anyOf": [
+            {
+              "items": {
+                "minimum": 0,
+                "type": "integer"
+              },
+              "maxItems": 2,
+              "minItems": 2,
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "撤退後重新集合的座標 [X, Y]。"
+        },
+        "retreat_on_healer_dead": {
+          "default": true,
+          "description": "true＝補師倒地就撤退。",
+          "type": "boolean"
+        }
+      },
+      "type": "object"
+    },
+    "SummonRule": {
+      "additionalProperties": false,
+      "properties": {
+        "off": {
+          "default": false,
+          "description": "true＝暫時不用這一條，不必刪掉。",
+          "type": "boolean"
+        },
+        "monsters": {
+          "description": "王叫出來的小怪。",
+          "items": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "minLength": 1,
+                "type": "string"
+              }
+            ]
+          },
+          "type": "array"
+        },
+        "when_threatening_support": {
+          "default": false,
+          "description": "true＝小怪威脅到補師時才套用。",
+          "type": "boolean"
+        },
+        "override_priority": {
+          "default": "normal",
+          "description": "highest＝先打這些小怪，normal＝照原本順序。",
+          "enum": [
+            "highest",
+            "normal"
+          ],
+          "type": "string"
+        }
+      },
+      "required": [
+        "monsters"
+      ],
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "includes": {
+      "default": [],
+      "description": "先引入的同類檔案，例如 [encounters/baphomet.yaml]。",
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "encounter": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Encounter"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "是哪一隻王、在哪些地圖。"
+    },
+    "danger_casts": {
+      "default": [],
+      "description": "看到王讀條或地面危險提示時的反應。",
+      "items": {
+        "$ref": "#/$defs/DangerCast"
+      },
+      "type": "array"
+    },
+    "summon_rules": {
+      "default": [],
+      "description": "小怪的處理方式。",
+      "items": {
+        "$ref": "#/$defs/SummonRule"
+      },
+      "type": "array"
+    }
+  },
+  "type": "object"
+}

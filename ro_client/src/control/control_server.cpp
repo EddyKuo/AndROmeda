@@ -25,6 +25,7 @@ static int current_pid() { return int(getpid()); }
 #include <algorithm>
 #include <chrono>
 #include <cmath>
+#include <filesystem>
 #include <fstream>
 #include <iostream>
 #include <random>
@@ -108,7 +109,7 @@ Json error_reply(const Json& id, const std::string& code, const std::string& mes
 }
 
 std::set<std::string> Server::commands(const std::string& mode) {
-    std::set<std::string> out{"ping", "state", "screenshot", "wait_event", "events", "cancel"};
+    std::set<std::string> out{"ping", "state", "screenshot", "wait_event", "events", "cancel", "resources"};
     if (mode == "input") out.insert({"input", "settings"}); // settings: hd_textures (hd_pack.hpp)
     return out;
 }
@@ -146,7 +147,7 @@ bool Server::start(const std::string& connection_file, std::string* error) {
     listener_ = std::intptr_t(s);
     Json info;
     info.set("port", unsigned(port_)).set("token", token_).set("pid", current_pid()).set("mode", mode_);
-    std::ofstream out(connection_file, std::ios::trunc);
+    std::ofstream out(std::filesystem::path(reinterpret_cast<const char8_t*>(connection_file.c_str())), std::ios::trunc);
     out << info.dump() << '\n';
     if (!out) {
         if (error) *error = "cannot write " + connection_file;
@@ -200,6 +201,12 @@ void Server::handle(std::intptr_t sock_value) {
         send_all(sock, error_reply(Json(), "bad_token", "the first line must be the token from the connection file").dump() + "\n");
         return;
     }
+    // Known before the first answer, gone however this ends.
+    connection_ = ++connections_;
+    const struct Leave {
+        std::atomic<std::uint64_t>& connection;
+        ~Leave() { connection = 0; }
+    } leave{connection_};
     send_all(sock, Json(Json::Object{{"ok", true}, {"mode", mode_}}).dump() + "\n");
     pending_line_.clear();
     while (!stopping_) {
@@ -259,6 +266,7 @@ Json Server::dispatch(const Json& request, std::intptr_t sock, bool& keep) {
 Json Server::on_game_thread(const Json& request) {
     auto pending = std::make_unique<Pending>();
     pending->request = request;
+    pending->connection = connection_;
     auto future = pending->reply.get_future();
     {
         std::lock_guard lock(queue_mutex_);

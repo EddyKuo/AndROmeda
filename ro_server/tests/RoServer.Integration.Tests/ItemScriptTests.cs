@@ -73,6 +73,41 @@ public sealed class ItemScriptTests(ServerFixture f)
     }
 
     [Fact]
+    public async Task ACreamyCardPutIntoAClipIsStillThereAfterARelogAndTeachesTeleport()
+    {
+        // The packets a double click on a card sends (clif_parse_UseCard, clif_parse_InsertCard): the server had no route
+        // for them, so nothing happened. Creamy_Card (4040): skill "AL_TELEPORT",1 (skill 26).
+        const int clip = 2607, card = 4040, teleport = 26;
+        var user = await f.NewAccountWithCharAsync();
+        var cid = 0;
+        await using (var c = new TestClient(f))
+        {
+            await c.EnterMapAsync(user);
+            cid = (int)c.CharList!.Characters[0].Gid;
+            await Gm(cid, $"@item {clip}");
+            await Gm(cid, $"@item {card}");
+            var (clipIndex, cardIndex) = ((ushort)(IndexOf(Get(cid), clip) + 2), (ushort)(IndexOf(Get(cid), card) + 2));
+            await c.Map!.DrainAsync(0.3);
+            await c.Map.SendAsync(new CzReqItemcompositionList { Index = cardIndex });
+            var list = await Expect(c.Map, ZcItemcompositionList.PacketId, b => ZcItemcompositionList.Decode(b));
+            Assert.Equal([clipIndex], list.Items.Select(i => i.Index));
+            await c.Map.SendAsync(new CzReqItemcomposition { IndexCard = cardIndex, IndexEquip = clipIndex });
+            var ack = await Expect(c.Map, ZcAckItemcomposition.PacketId, b => ZcAckItemcomposition.Decode(b));
+            Assert.Equal((clipIndex, cardIndex, (byte)0), (ack.EquipIndex, ack.CardIndex, ack.Result));
+            Assert.DoesNotContain(Get(cid).Items, i => i.ItemId == card);
+        }
+        await TestWait.Until(() => f.Server.World.OnlineByChar(cid) is null); // saved when the line closes
+
+        await using var again = new TestClient(f);
+        await again.EnterMapAsync(user);
+        Assert.DoesNotContain(Get(cid).Items, i => i.ItemId == card);
+        await again.Map!.DrainAsync(0.3);
+        await again.Map.SendAsync(new CzReqWearEquip { Index = (ushort)(IndexOf(Get(cid), clip) + 2), Position = 0x88 });
+        var player = f.Server.World.OnlineByChar(cid)!;
+        await TestWait.Until(() => player.SkillState.ItemSkills.GetValueOrDefault(teleport) == 1);
+    }
+
+    [Fact]
     public async Task RedPotionHealsWithTheVitRate()
     {
         var (c, cid) = await EnterAsync();

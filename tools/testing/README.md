@@ -16,6 +16,13 @@ client 的技能實測、特效掃描、重構前後比對，以及規則檢查�
 | `effect_scan.py` | 離線播放每個特效，依畫面變化分成畫得出、沒畫出、缺檔、未支援 | 每個特效一列的 TSV |
 | `effect_paths_scan.py` | 找出特效用到但 GRF 裡沒有的檔案 | 缺檔 TSV |
 
+### ro-agent 實測紀錄
+
+| 腳本 | 用途 | 輸出 |
+| --- | --- | --- |
+| `agent_stalls.py` | 讀 ro-agent 的紀錄（`state/replays/*.jsonl`），列出角色站著 5 秒以上什麼都沒做的段落，依原因加總。電腦整台停住的時間不算，合理的等待另外列 | 每個原因一列的表，`--out` 另存每段一列的 JSONL |
+| `agent_trips.py` | 讀 ro-agent 的紀錄，算多久回城一次、為什麼回城、出城和回城時背包裝了什麼，以及每小時打幾隻、賺多少、花多少 | 每個角色一列，加上全部的中位數；`--each` 每趟一列，`--out` 存成 JSON Lines |
+
 ### 比對與規則檢查
 
 | 腳本 | 用途 | CTest 名稱 |
@@ -32,6 +39,9 @@ client 的技能實測、特效掃描、重構前後比對，以及規則檢查�
 | `test_build_map_npcs.py` | `build_map_npcs.py`：腳本載入順序、傳點、複製與隱藏的 NPC、首領 | `ro_build_map_npcs_selftest` |
 | `test_build_hd_pack.py` | `build_hd_pack.py`：鏤空暗邊、快取鍵、縮成兩倍 | `ro_build_hd_pack_selftest` |
 | `test_refactor_baseline.py` | `refactor_baseline.py compare` 抓得到缺少、當掉、逾時的情境 | `ro_refactor_baseline_selftest` |
+| `test_agent_stalls.py` | `agent_stalls.py`：什麼算站著不動，沒有資料的時間和有用的休息不算 | `ro_agent_stalls_selftest` |
+| `test_agent_trips.py` | `agent_trips.py`：怎樣算回城一趟，收入和花費怎麼加總 | `ro_agent_trips_selftest` |
+| `test_build_tables.py` | `build_tables.py`：在假的 `dist/` 裡重做資料表 | `ro_build_tables_selftest` |
 | `test_test_backend.py` | 情境腳本用的資料備份與還原 `test_backend.py` | 沒有登記 |
 
 ## 從哪裡開始看

@@ -82,4 +82,8 @@ void ClientApp::aim_camera(Vec3 classic_aim, double dt_ms) {
     camera.update(camera_target, width, height, pose.pitch, pose.distance, pose.fov);
 }
 
+Vec3 ClientApp::view_focus() const {
+    return {float(hero.x), world.map->altitude.height_at(hero.x, hero.z).value_or(0), float(hero.z)};
+}
+
 } // namespace client

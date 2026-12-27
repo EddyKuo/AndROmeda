@@ -29,6 +29,7 @@ namespace effect_order {
 struct Tag {
     std::string effect_id;  // EF_Inst_Par effectID: the uid of an SPR attachment
     bool no_delay = false;  // a repeat (EF_Inst_Par noDelay)
+    std::optional<double> first_ms; // when the first of the repeats started
     bool repeated = false;  // effect._AlreadyRepeated
     bool replaced = false;  // removed by a newer non-stackable SPR of the same uid
     double cast_end_ms = 0; // castLoop: EF_Init_Par castEndTick (0: no cast time)
@@ -73,6 +74,13 @@ enum class CastLoop { none, looping, ended };
 // repeatDelay: the row's, else EF_Init_Par's (0). duration_ms: the row's,
 // else EF_Init_Par duration (0: none). repeat_end_ms: EF_Init_Par repeatEnd
 // (castLoop: the cast end), 0 for none.
+// A row's own `repeat` on an effect that nothing ends (a hit, an NPC's
+// specialeffect; not a ground unit's, a status's, a hat's or the map's): in
+// roBrowserLegacy it goes on until its unit leaves or the map changes, so every
+// cast on the hero added one more for good. Here it ends after this long
+// (推論: the original's time is not known).
+inline constexpr double unended_repeat_ms = 20000;
+
 struct RepeatInput {
     bool persistent = false; // EF_Init_Par persistent (a ground unit's or an endless effect)
     double start_ms = 0, now_ms = 0, duration_ms = 0, repeat_end_ms = 0;

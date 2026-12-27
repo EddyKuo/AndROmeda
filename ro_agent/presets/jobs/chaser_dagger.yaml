@@ -1,0 +1,78 @@
+# yaml-language-server: $schema=../../schemas/job.schema.json
+# ============================================================================
+# 盜賊 → 流氓 → 神行太保 → 魅影追蹤者 → 深淵追跡者：短劍
+#
+# 以普攻和二刀連擊為主，SP 夠時用範圍技。二刀連擊是被動技能，不用寫在這裡。
+# 抄襲來的技能會變，不要寫在這裡，免得被蓋掉後沒招可用。
+# 還沒學會的技能會自動略過。不想用的招，在那幾行前面加 #。
+# ============================================================================
+
+combat:
+  preferred_distance: 1
+  max_distance: 2
+  kite_when_closer_than: 0
+  basic_attack_fallback: true
+
+# 缺少狀態時自動補上
+buffs:
+  - skill: 深淵殺手             # 四轉，要用掉 120 點 AP
+    use_learned_max: true
+    sp_above: 30%
+    ap_above: 119
+    when_status_missing: [深淵殺手]
+
+  - skill: 萬丈深淵             # 四轉，普攻和技能會附帶魔法傷害
+    use_learned_max: true
+    sp_above: 50%
+    when_status_missing: [萬丈深淵]
+
+  - skill: 霸王魂               # 進階二轉，有機率把傷害反彈回去
+    use_learned_max: true
+    sp_above: 50%
+    when_status_missing: [霸王魂]
+    # 擋三下就沒了。每次都補，25 秒就放掉 8 次、240 SP
+    cooldown_sec: 30
+
+# 解除異常狀態
+status_cure_skills:
+  - skill: 解毒
+    when_status_active: [中毒]
+
+# 攻擊技能。由上往下選第一個符合條件的
+attack_skills:
+  - skill: 突擊滑行           # 四轉，傷害最高。放完一分鐘內，下面兩招更強
+    use_learned_max: true
+    sp_above: 20%
+  - skill: 不幸衝擊           # 四轉
+    use_learned_max: true
+    sp_above: 20%
+    when_status_active: [突擊滑行]
+  - skill: 追擊突斷           # 四轉
+    use_learned_max: true
+    sp_above: 20%
+  - skill: 靈巧刺擊             # 四轉主力，範圍攻擊，沒有讀條
+    use_learned_max: true
+    sp_above: 15%
+
+  - skill: 深淵匕首             # 四轉，打自己周圍，要拿短劍或單手劍
+    use_learned_max: true
+    sp_above: 30%
+    min_safe_hits: 2
+
+  - skill: 致命威脅             # 三轉，打一群
+    use_learned_max: true
+    sp_above: 20%
+    min_safe_hits: 2
+
+  - skill: 致命威脅             # 只有一隻時，SP 多才用
+    use_learned_max: true
+    sp_above: 60%
+
+  - skill: 背刺                 # 二轉，單體
+    use_learned_max: true
+    sp_above: 30%
+
+  - skill: 施毒                 # 一轉。對不死和毒屬性沒有用，所以列出適合的屬性
+    use_learned_max: true
+    sp_above: 40%
+    target_elements: [無, 水, 地, 火, 風]

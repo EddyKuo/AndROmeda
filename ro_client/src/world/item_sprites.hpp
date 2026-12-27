@@ -25,6 +25,8 @@ public:
         return doll;
     }
 
+    [[nodiscard]] std::size_t size() const { return cache_.size(); }
+
 private:
     std::map<std::uint32_t, std::shared_ptr<const ro::ResolvedAppearance>> cache_;
 };

@@ -23,6 +23,9 @@ class PartialsData;  // partials_data.hpp
 class SocialData;    // social_data.hpp
 class MemorialData;  // memorial_data.hpp
 class BgQueueData;   // bg_queue_data.hpp
+namespace client::game_api {
+class PluginHost; // host_api.hpp
+}
 
 // What the windows in game_windows.hpp read while drawing: the font, the
 // server state (null offline), the bag and item names and icons.
@@ -50,6 +53,8 @@ struct WindowContext {
     MemorialData* memorial = nullptr;
     // Battleground queue (bg_queue_data.hpp; null offline).
     BgQueueData* bg_queue = nullptr;
+    // The plugin host (host_api.hpp; null: this run has no plugins).
+    client::game_api::PluginHost* plugins = nullptr;
 
     [[nodiscard]] std::string name(std::uint32_t item_id) const {
         auto out = item_name ? item_name(item_id) : std::string{};

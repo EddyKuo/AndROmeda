@@ -1,0 +1,325 @@
+# 刺客二轉。格式見 README.md；多出來的欄位：
+#   when.region     同一張圖裡用座標分區。in_moc_16 的八個房間互不相通，只靠傳送，所以座標區一定分得清
+#   answers.ask     那一題的題目。選項在別題也是正解時，要先對題目再選（見 quiz 步驟的說明）
+#   needs_room      這一步之後會拿到東西，背包要先空幾格、負重要空多少（玩家看到的數字）
+# 中文是 client 實際畫出來的字：選單的中文全遊戲共用一張表，同一句英文以最後一個檔案為準，所以少數和 jobs2_assassin.tsv 不同。
+job: Assassin
+name: 刺客
+from: Thief
+quest_ids: [8001, 8002, 8003, 8004, 8005, 8006, 8007, 8008]   # 8000 是「放棄轉職」，重新報名會換成 8001
+script: npc/jobs/2-1/assassin.txt
+ready: true
+player: 背包留 2 格空位、負重留 130。最後和工會長說話時不要斷線，斷了只能請 GM 處理。
+pre:
+  skill_points: 0
+  job_level: 40        # 49 以上才能自己挑有洞的武器，40 到 48 是隨機給沒有洞的
+  sex: any
+  other: []
+  bring: []
+  empty_handed: false  # 沒有負重條件
+  free_slots: 2        # 工會長會給武器（最重 120）和泯滅之心（重 10）。背包滿或過重時會掉在地上，之後立刻被傳走，任務就卡死
+  zeny: 0
+  fare_home: 1200      # 存檔點會變成夢羅克 100,100，卡普拉到普隆德拉 1,200
+  equip: 短劍或拳刃以外的單體武器都可以。不要帶會自動放範圍技能的裝備、寵物或傭兵，也不要組隊
+state_rules: |
+  步驟順序照這個排：先看座標區，再看任務編號。失敗後從入口重來時，舊編號不會消失，任務紀錄可能同時有 8001、8002 和 8004，
+  這時只有座標準。八個區（x 範圍、y 範圍）：
+    入口 14-23, 8-37；報名室 12-27, 72-99；筆試與等候室 12-27, 140-169；標靶場 60-93, 136-177；
+    潛行場 64-111, 46-105；迷宮前室 176-187, 160-187；迷宮 148-187, 74-117
+  in_moc_16 是不能瞬移、不能存檔的圖，斷線會回到存檔點。過標靶場的門之前，存檔點是自己原本的城鎮；
+  過門之後變成 in_moc_16 16,13（入口）；踩進迷宮前室的傳送點第三次後是 181,183，進迷宮後是 167,110；見到工會長後是 morocc 100,100。
+steps:
+- name: 交項鍊，轉職
+  when: {quest: 8007, has: {1008: 1}}
+  do: talk
+  npc: {name: 老手刺客'修伊', unit: 工會員, map: in_moc_16, x: 19, y: 33, touch: false}
+  nearest_town: moc_fild16
+  answers: []
+  how: 技能點仍要是 0。人在外面時從 moc_fild16 進來。
+  next: {job: Assassin, quest_done: 8008}
+  source: assassin.txt:101-138
+- name: 項鍊不見了
+  when: {quest: 8007, lacks: {1008: 1}}
+  do: talk
+  by_hand: 工會長給的泯滅之心不在背包裡。先看倉庫有沒有；真的不見就回不了迷宮，只能請 GM 處理
+  answers: []
+  source: assassin.txt:139-160
+- name: 走迷宮見工會長
+  when: {quest_any: [8005, 8006], region: {map: in_moc_16, x: [148, 187], y: [74, 117]}}
+  do: trial
+  npc: {name: 工會長, unit: 工會長, map: in_moc_16, x: 149, y: 80, touch: true}   # 踩 148-150, 79-81
+  needs_room: &room {slots: 2, weight: 130}   # 卡塔勒拳刃 120、泯滅之心 10。放不下會掉在地上，任務就卡死
+  trial_data:
+    kind: course
+    map: in_moc_16
+    rooms:
+    - box: [148, 74, 187, 117]
+      start: [167, 113]
+      saves: true          # 踩到歡迎詞時是 167,110，見到工會長後是 morocc 100,100
+      legs:                # 127 格，每一格都對過地圖
+      - {to: [167, 108], near: 0}
+      - {to: [162, 103], near: 0}
+      - {to: [156, 103], near: 0}
+      - {to: [156, 101], near: 0}
+      - {to: [159, 101], near: 0}
+      - {to: [159, 99], near: 0}
+      - {to: [157, 99], near: 0}
+      - {to: [157, 96], near: 0}
+      - {to: [149, 96], near: 0}
+      - {to: [149, 92], near: 0}
+      - {to: [161, 92], near: 0}
+      - {to: [161, 97], near: 0}
+      - {to: [163, 97], near: 0}
+      - {to: [163, 88], near: 0}
+      - {to: [168, 88], near: 0}
+      - {to: [168, 86], near: 0}
+      - {to: [165, 86], near: 0}
+      - {to: [165, 84], near: 0}
+      - {to: [167, 84], near: 0}
+      - {to: [167, 74], near: 0}
+      - {to: [160, 74], near: 0}
+      - {to: [160, 79], near: 0}
+      - {to: [154, 79], near: 0}
+      - {to: [154, 77], near: 0}
+      - {to: [153, 77], near: 0}
+      - {to: [153, 75], near: 0}
+      - {to: [148, 75], near: 0}
+      - {to: [148, 80], near: 0}
+      - {to: [149, 81], near: 0}
+  needs: [no_disconnect]
+  trial: |
+    沒有怪、沒有陷阱、沒有時限。牆都在地圖的可走格子資料裡，一般尋路就走得到。
+    路上會跳出工會長的對話，按關閉再繼續走：164-170, 109-111（歡迎詞）、148-150, 94-96、164,88。其他幾處在岔路上，不照 legs 走才會碰到。
+    到工會長旁邊會問幾題，怎麼答都會過，沒有分數。最後給武器和泯滅之心，再傳回入口 17,19。
+  answers:
+  - {zh: "更強的力量。", en: "More power."}
+  - {zh: "錢～", en: "Money~"}
+  - {zh: "我會馬上去狩獵。", en: "I would go hunt right away."}
+  - {zh: "我會快速升級。", en: "I would level up fast."}
+  - {zh: "卡塔勒拳刃", en: "Katar", note: "職業等級 49 以上才有。1253 有 2 洞、攻擊 148，裝備等級 33。也可以選拳刃 1251（3 洞）、笨拙短劍 1208（4 洞）、長柄短劍 1220（3 洞）"}
+  gives: [{item: 1008, count: 1}, {item: 1253, count: 1}]
+  on_fail: |
+    對話中途關掉但人還在：走開再踩一次，他會抱怨一句並重設，再踩第三次就從頭問。
+    對話中途斷線：卡死，見 hard。所以這段對話開始後不能登出、不能關 client、不能重啟伺服器，也不要放著不按。
+  next: {quest: 8007, has: {1008: 1}, region: {map: in_moc_16, x: [14, 23], y: [8, 37]}, at: [17, 19]}
+  source: assassin.txt:1618-2183
+- name: 迷宮前室，踩三次傳送點
+  when: {quest_any: [8005, 8006], region: {map: in_moc_16, x: [176, 187], y: [160, 187]}}
+  do: warp
+  npc: {name: ~, unit: ~, map: in_moc_16, x: 182, y: 169, touch: true}   # 樣子是傳送點，踩 181-183, 168-170
+  repeat: 3           # 只給測試的假世界看。程式是人還在這個房間就再踩一次
+  how: 前兩次會把人傳回同一間的 181,183，這是正常的，不是失敗。第一次踩完編號變 8006，第三次才傳到 167,113。沒有對話。
+  next: {quest: 8006, region: {map: in_moc_16, x: [148, 187], y: [74, 117]}, at: [167, 113]}
+  source: assassin.txt:1601-1616
+- name: 潛行場，不殺怪走到對面
+  when: {quest_any: [8004, 8005, 8006], region: {map: in_moc_16, x: [64, 111], y: [46, 105]}}
+  do: trial
+  npc: {name: 丹驖, unit: 丹驖, map: in_moc_16, x: 89, y: 98, touch: true}   # 踩進 84-94, 97-99，擋在路上，一定會碰到
+  answers:
+  - {zh: "我要再試一次！", en: "I'm gonna try it again!", note: "第二次碰到他才會問，同時補滿 HP、SP"}
+  never:
+  - {zh: "我……我放棄！", en: "I... I quit!", note: "任務變回 8000，全部重來，含筆試"}
+  needs: [no_kill, run_past, wait_timer]
+  area: {map: in_moc_16, x: [64, 111], y: [46, 105], start: [87, 102]}
+  trial_data:
+    kind: course
+    map: in_moc_16
+    rooms:
+    - box: [64, 46, 111, 105]
+      start: [87, 102]
+      saves: true          # 進門時存檔點換成 in_moc_16 16,13
+      legs:
+      - {to: [87, 104], near: 0, hold_s: 100}   # 先不碰丹驖：怪生出來後會走動，越晚生越好
+      - {to: [87, 98], near: 1}                 # 碰丹驖，聽完說明才生怪
+      - {to: [87, 104], near: 0, hold_s: 85}    # 等計時到，怪全部消失
+      - {to: [87, 79], near: 2}                 # 又會碰到丹驖一次，選「我要再試一次！」補滿血，不會生怪
+      - {to: [90, 76], near: 2}
+      - {to: [90, 53], near: 2}
+      - {to: [87, 48], near: 1}
+  monsters:
+  - {monster: 1041, name: 木乃伊, lv: 55, count: 21, spawn: "y=77 一排 x 77-90，y=55-56 兩群 x 78-81 和 91-97", aggressive: true}
+  - {monster: 1068, name: 海葵, lv: 34, count: 8, spawn: "x 76、79、96、99 × y 62、65", aggressive: true, range: 7, moves: false}
+  exit: {name: 巴爾卡帝, x: 87, y: 48, zone: [85, 46, 89, 50], to: [181, 183]}
+  trial: |
+    第一次踩到丹驖時聽說明，關掉對話那一刻才生出 29 隻怪。目標是走到 87,48 的巴爾卡帝，一隻怪都不能殺。沒有時間限制。
+
+    走法是等怪消失。標靶場打死第 6 隻時會開始一個 187 秒的計時，時間到就清掉這裡所有的怪，而且不會再生：
+    1. 進場先站在 87,104 等 100 秒。從標靶場走出來要 5 到 60 秒，所以這時計時走了 105 到 160 秒。
+    2. 碰丹驖、聽完說明，怪才生出來，離計時到還有幾十秒。一定要在計時到之前聽完，之後才生的怪不會消失。
+    3. 退回 87,104 再等 85 秒。最近的木乃伊在 y=77，隔 27 格，牠們的視野只有 10 格，閒晃幾十秒走不過來。總共超過 187 秒，怪都不見了。
+    4. 再碰到丹驖時選「我要再試一次！」，順便補滿血，然後照路線走到底。這次對話不會生怪。
+    程式重開過、或在標靶場拖太久時，計時對不上，怪可能還在，那就直接跑過去：路線走中間的走道 x 84-93，木乃伊每格 300 毫秒，
+    人走一格 150 毫秒，追不上；海葵不會走，射程 7 格，走 x 87 到 90 打不到多少。途中不還手。
+  on_fail: |
+    殺死任何一隻怪：清掉所有怪、傳回 87,102，編號不變，再碰丹驖會重新說明並生怪（計時還沒到的話一樣會消失）。
+    死掉或斷線：回到 in_moc_16 16,13 的入口。找工會員選「不管怎樣，我都要成為刺客！」，再報名一次、再打一次標靶場；筆試不用重考。
+    這條路上編號一直是 8004，只能靠座標區判斷。
+  next: {quest: 8005, region: {map: in_moc_16, x: [176, 187], y: [160, 187]}, at: [181, 183]}
+  source: assassin.txt:1457-1599
+- name: 標靶場，只打「轉職目標」
+  # 放在筆試前面：重來一趟時，任務紀錄會同時有 8002 和 8003 以後的編號，筆試不用再考
+  when: {quest_any: [8003, 8004, 8005, 8006], map: in_moc_16, areas: [[12, 140, 27, 169], [60, 136, 93, 177]]}
+  do: trial
+  npc: {name: 巴爾卡帝, unit: 轉職考試 服務人員, map: in_moc_16, x: 21, y: 165, touch: true}   # 踩進 17-25, 161-169
+  answers:
+  - {zh: "繼續！", en: "Continue!", note: "失敗過才會問"}
+  never:
+  - {zh: "暫時放棄轉職測驗。", en: "Quit the job change test for now.", note: "任務變回 8000，全部重來，含筆試"}
+  needs: [chat_room, kill_named_only, avoid_cells]
+  chat_room: {name: 等候室, name_en: Standby Room, map: in_moc_16, x: 21, y: 165, stand: [21, 164], limit: 10, starts_with: 1}
+  trial_data:
+    kind: arena
+    waiting: {box: [12, 140, 27, 169], saves: false}   # 在這裡死掉或斷線會回自己的城鎮，存檔點還沒換
+    arena: {start: [66, 151], box: [60, 136, 93, 177], limit_ms: 186000}
+    kill: {name_zh: 轉職目標, name_en: Job change target, count: 6}
+    targets:             # 出生點。怪會走動，以畫面上的位置和名字為準
+    - {at: [88, 152], monster: 1002}
+    - {at: [90, 143], monster: 1113}
+    - {at: [62, 161], monster: 1002}
+    - {at: [74, 167], monster: 1031}
+    - {at: [77, 173], monster: 1002}
+    - {at: [85, 169], monster: 1063}
+    # 每一格都是一個看不見的陷阱 [x1, y1, x2, y2]，共 84 格，產生器逐格對過腳本
+    trap_boxes: [[62, 168, 63, 169], [64, 162, 65, 163], [64, 174, 65, 175], [66, 170, 67, 171], [68, 158, 69, 159], [72, 166, 73, 169], [72, 174, 73, 175], [78, 168, 79, 169], [80, 172, 83, 173], [84, 150, 85, 151], [84, 160, 89, 161], [86, 146, 87, 147], [86, 154, 87, 155], [86, 166, 87, 167], [88, 174, 89, 175], [90, 150, 91, 151], [90, 164, 91, 165]]
+    exit: {at: [87, 137], near: 1}   # 踩 85-89, 136-138，打完六隻才會開。沒有開關
+  trial: |
+    先聽完說明，再進聊天室「Standby Room」（掛在看不見的 NPC 上，牌子在 21,165）。只要一個人就會開始，立刻被傳到 66,151。
+    有別人在考時就在聊天室裡等，不要離開；前一個人考完會自動輪到。前一個人死掉或斷線，最多要等 187 秒。
+    開始後第 5 秒宣布計時，第 186 秒把場內的人全部傳回 19,161。所以實際有約 180 秒。
+
+    要打 6 隻名叫「轉職目標」的怪：波利 3 隻、瘋兔 1 隻、土波利 1 隻、波波利 1 隻，最多 489 HP。
+    另外有 36 隻假目標，只要打死一隻就失敗。假目標的英文名很像（Job change targets、Jobs change target、Job changes target、
+    Job change creature……），一定要整個字串完全等於 Job change target。client 畫面上假目標會顯示成「波利」「瘋兔」「土波利」「波波利」，只有真的顯示「轉職目標」。
+    這幾種怪都不會先動手。打錯沒打死不算失敗，馬上停手就好；被假目標反擊也不要還手。只用普通攻擊或單體技能，不要用範圍技能。
+
+    地上有 84 格看不見的陷阱（avoid），踩到一格就失敗，連路過都算。伺服器自己算的路會穿過陷阱，所以每次移動只走一段橫、直或正斜線，
+    而且先確認整段沒有陷阱。不要讓 client 自動追怪：先自己走到怪旁邊再出手，怪站在陷阱上就從隔壁格打。怪會走動，也可能走到假目標中間。
+    拿短劍時走到相鄰的八格就打得到；拿弓時站遠一點射，程式照手上武器的射程決定。
+
+    打死第 6 隻後編號變 8004，場上的怪和陷阱都停用，南邊 87,137 的門打開（踩 85-89, 136-138）。時間限制也取消，但不要停留，直接走過去。
+  on_fail: |
+    打死假目標、踩陷阱或時間到，都傳回 19,161，編號仍是 8003。再聽一次巴爾卡帝，選「繼續！」，重新進聊天室。不用重考筆試，次數沒有上限。
+    在場內死掉會回自己的存檔點，要從 moc_fild16 重走。工會員會再問一次要不要當刺客，之後不用重考筆試（無名者只說一句話）。
+  next: {quest: 8004, region: {map: in_moc_16, x: [64, 111], y: [46, 105]}, at: [87, 102]}
+  source: assassin.txt:1094-1455
+- name: 無名者的筆試
+  when: {quest: 8002, region: {map: in_moc_16, x: [12, 27], y: [140, 169]}}
+  do: talk
+  npc: {name: 無名者, unit: ~, map: in_moc_16, x: 19, y: 154, touch: true}   # 看不見，沒有圖。踩進 11-27, 152-156 就開始
+  nearest_town: moc_fild16
+  retry: 8
+  how: |
+    十題隨機一套，共三套，要 90 分以上，也就是最多錯一題。下面的答案全對是 100 分。
+    選單題先對 ask 再選，因為有兩題的錯誤選項剛好是別題的正解：第 2 套第 2 題的「沙漠之狼」、第 2 套第 9 題的「魔菇」，
+    中文還多一個第 3 套第 10 題的「白幽靈卡片」。數字題（30、10）也要對題目。
+    考過以後再踩到只會說一句話，按關閉繼續往北走。
+  answers:
+  - {zh: "你只會嘴上說說。我向你挑戰！", en: "You're all talk. I challenge you!", note: "第一次來"}
+  - {zh: "哼，我全都知道。", en: "Hmpf, I know it all.", note: "「……技能？」「……能力值？」只是說明，會回到同一個選單"}
+  - {zh: "我要再次挑戰你！", en: "I challenge you again!", note: "考失敗或中途斷掉後再來"}
+  # 第 1 套
+  - {set: 1, ask: "1. 請選出學習無影之牙時不需要的技能。", ask_en: "1. Choose skill that is not required", zh: "右手修練 2 級", en: "Right hand Mastery level 2", source: "assassin.txt:847"}
+  - {set: 1, ask: "2. 塗毒帶有什麼屬性？", ask_en: "2. What property does Enchant Poison", zh: "毒", en: "Poison", source: "assassin.txt:852"}
+  - {set: 1, ask: "3. 右手修練 4 級的效果是什麼？", ask_en: "3. How does Level 4 Right Hand Mastery", zh: "回復被降低傷害的 90%", en: "Recover 90% of damage decrease", source: "assassin.txt:857"}
+  - {set: 1, ask: "4. 使用病毒散撥需要什麼道具？", ask_en: "4. What is the item required", zh: "紅色魔力礦石", en: "Red Gemstone", source: "assassin.txt:862"}
+  - {set: 1, ask: "5. 塗毒達到 5 級後可以學什麼技能？", ask_en: "5. Which skill can you learn when", zh: "病毒散撥", en: "Venom Dust", source: "assassin.txt:867"}
+  - {set: 1, ask: "6. 下列技能中，哪一個能讓你在隱形狀態下行走？", ask_en: "6. Among the following skills", zh: "偽裝", en: "Cloaking", source: "assassin.txt:872"}
+  - {set: 1, ask: "7. 請選出和毒性感染無關的條件。", ask_en: "7. Choose the condition that is unrelated", zh: "紅色魔力礦石。", en: "Red Gemstone.", source: "assassin.txt:877"}
+  - {set: 1, ask: "8. 插了螃蟹卡片的武器", ask_en: "8. Which monster is weak to a weapon", zh: "長老樹精", en: "Elder Willow", source: "assassin.txt:882"}
+  - {set: 1, ask: "9. 二刀連擊需要消耗多少 SP？", ask_en: "9. How much SP does", zh: "它是被動技能，所以消耗 0 SP。", en: "It's a passive skill, so SP use is 0.", source: "assassin.txt:888"}
+  - {set: 1, ask: "10. 在依斯魯得島地下洞穴狩獵時", ask_en: "10. What is the best elemental Main Gauche", zh: "風屬性笨拙短劍", en: "Wind Main Gauche", source: "assassin.txt:893"}
+  # 第 2 套
+  - {set: 2, ask: "會掉落有洞的卡塔勒拳刃", ask_en: "drops a slotted Katar?", zh: "沙漠之狼", en: "Desert Wolf", source: "assassin.txt:901"}
+  - {set: 2, ask: "會掉落有洞的拳刃", ask_en: "drops a slotted Jur?", zh: "土撥鼠", en: "Martin", source: "assassin.txt:907"}
+  - {set: 2, ask: "3. 哪一個職業能製作屬性武器？", ask_en: "3. Which class is allowed to craft", zh: "鐵匠", en: "Blacksmith", source: "assassin.txt:912"}
+  - {set: 2, ask: "4. 請選出不屬於拳刃類的武器。", ask_en: "4. Choose the weapon which is not", zh: "長柄短劍", en: "Gladius", source: "assassin.txt:917"}
+  - {set: 2, ask: "5. 依斯魯得島地下洞穴的魔物是什麼屬性？", ask_en: "5. What property do Izlude dungeon", zh: "水", en: "Water", source: "assassin.txt:922"}
+  - {set: 2, ask: "不能成為可愛的寵物", ask_en: "cannot be a Cute Pet?", zh: "羅達蛙", en: "Roda Frog", source: "assassin.txt:928"}
+  - {set: 2, ask: "7. 請選出火屬性短劍最有效的魔物。", ask_en: "7. Choose a monster that Fire property", zh: "榔頭哥布靈", en: "Hammer Goblin", source: "assassin.txt:933"}
+  - {set: 2, ask: "8. 請從下列選出無屬性的拳刃：", ask_en: "8. Choose the non-elemental Katar", zh: "刺殺拳刃", en: "Infiltrator", source: "assassin.txt:938"}
+  - {set: 2, ask: "9. 哪一種是稀有魔物？", ask_en: "9. Which is the uncommon monster?", zh: "幽靈波利", en: "Ghostring", source: "assassin.txt:943"}
+  - {set: 2, ask: "不是不死屬性的魔物。", ask_en: "that is not Undead.", zh: "魔菇", en: "Spore", source: "assassin.txt:949"}
+  # 第 3 套
+  - {set: 3, ask: "1. 「殘影」技能 10 級時", ask_en: "1. Choose the correct amount of the maximum dodge", zh: "30", en: "30", source: "assassin.txt:956"}
+  - {set: 3, ask: "2. 請選出能偵測隱匿／偽裝中的盜賊與刺客的魔物。", ask_en: "2. Choose a monster which detects", zh: "白蟻", en: "Andre", source: "assassin.txt:961"}
+  - {set: 3, ask: "3. 請選出刺客無法同時使用的武器組合。", ask_en: "3. Choose a group of weapons", zh: "卡塔勒拳刃＋笨拙短劍", en: "Katar + Maingauche", source: "assassin.txt:966"}
+  - {set: 3, ask: "4. 請選出盜賊可以轉職的城鎮。", ask_en: "4. Choose the town where Thieves", zh: "夢羅克", en: "Morocc", source: "assassin.txt:971"}
+  - {set: 3, ask: "5. 請選出不影響 AGI 能力值的卡片。", ask_en: "5. Choose a card that does not affect", zh: "白幽靈卡片", en: "Whisper Card", source: "assassin.txt:976"}
+  - {set: 3, ask: "6. 請選出刺客職業正確的專長。", ask_en: "6. Choose the correct specialty", zh: "出色的閃避能力", en: "Excellent dodge ability", source: "assassin.txt:981"}
+  - {set: 3, ask: "7. 請選出刺客在職業等級 50 時", ask_en: "7. Choose the maximum AGI bonus", zh: "10", en: "10", source: "assassin.txt:986"}
+  - {set: 3, ask: "8. 請選出刺客無法裝備的道具。", ask_en: "8. Choose the item that an Assassin", zh: "金屬頭盔", en: "Helm", source: "assassin.txt:991"}
+  - {set: 3, ask: "9. 請選出盜賊的轉職道具。", ask_en: "9. Choose the job change item for Thief", zh: "惡臭香菇", en: "Orange Gooey Mushroom", source: "assassin.txt:996"}
+  - {set: 3, ask: "10. 請選出一般來說對刺客幫助最小的卡片。", ask_en: "10. Choose a card that would typically", zh: "長老樹精卡片", en: "Elder Willow card", source: "assassin.txt:1007"}
+  never:
+  - {zh: "我好像嚇到尿褲子了！", en: "I think I crapped my pants!", note: "只會關掉對話，要走出去再進來"}
+  - {zh: "救救我，要怎樣才能通過？", en: "Help me, how do I pass?", note: "會被趕到 moc_fild16 206,151"}
+  next: {quest: 8003}
+  on_fail: 傳回報名室 19,76，編號仍是 8002，做上一步，再找卡伊求情
+  source: assassin.txt:664-1091
+- name: 報名室找卡伊：填申請書，筆試沒過或重來也是找他
+  when: {quest_any: [8001, 8002, 8003, 8004, 8005, 8006], region: {map: in_moc_16, x: [12, 27], y: [72, 99]}}
+  do: talk
+  npc: {name: 刺客「卡伊」, unit: 工會相關人員, map: in_moc_16, x: 25, y: 90, touch: true}   # 踩進 23-27, 88-92 才算，直接點他只會叫你走近
+  nearest_town: moc_fild16
+  how: |
+    第一次來是填申請書，編號 8001 變 8002；半路死掉重來時他會再問一次，編號不變，照樣送進去。
+    筆試沒過被送回來時，他說「咦……？！你沒過？」這類的話，選單是三個求情的選項。兩種選單的選項都不一樣，所以寫在同一步。
+  answers:
+  - {zh: "是的，我準備好了。", en: "Yes, I am. ", note: "英文結尾有一個空白。這句和流氓、賢者等檔案共用中文，舊版 client 顯示成英文 Yes, I am."}
+  - {zh: "是的，我想當刺客。", en: "Yes, I want to be an Assassin.", note: "只有誤選「不，我不是。」後才會出現"}
+  - {zh: "……閉嘴，我不需要你幫忙！", en: "...Shut up, I don't need your help!", note: "筆試沒過才有。三個選項只有這個能再進考場"}
+  - {zh: "……我懂了。", en: "...Got you.", note: "接著講一頁隨機提示，然後傳回 19,144"}
+  never:
+  - {zh: "不是。", en: "No.", note: "會取消任務並傳回 moc_fild16 206,229"}
+  - {zh: "……我不太懂。", en: "...I'm confused.", note: "會被傳到時計塔 c_tower4 64,76"}
+  - {zh: "求求你，給我提示。", en: "I beg you, give me hints.", note: "只會關掉對話，走出去再走進來重選"}
+  - {zh: "不准笑我！快給我提示！", en: "Don't laugh at me! Now, give me hints!", note: "同上"}
+  next: {quest: 8002, region: {map: in_moc_16, x: [12, 27], y: [140, 169]}, at: [19, 144]}
+  source: assassin.txt:293-660
+- name: 進刺客公會找工會員報名
+  when: {no_quest: true}   # 任務紀錄只有 8000（放棄過）也算沒開始，會換成 8001
+  do: talk
+  npc: {name: 兇悍的男子, unit: 工會員, map: in_moc_16, x: 19, y: 33, touch: false}
+  nearest_town: moc_fild16
+  needs_room: *room
+  path:
+  - 傳送師落在 moc_fild16 125,380，走到 205,291（約 450 格），再往北踩 205,296 的傳送點，進到 in_moc_16 18,11
+  - 直走 [[18, 11], [19, 12], [19, 31]]
+  answers:
+  - {zh: "好。我已經扒完最後一個口袋了。", en: "Yes. I've picked my last pocket."}
+  never:
+  - {zh: "唉，我得休息一下。", en: "Oh man, I gotta take a break."}
+  - {zh: "以後再說，我得先去偷點東西。", en: "Maybe later, I need to steal some things first."}
+  next: {quest: 8001, region: {map: in_moc_16, x: [12, 27], y: [72, 99]}, at: [19, 76]}
+  source: assassin.txt:50-290
+- name: 半路死掉或斷線，回入口找工會員重新進去
+  when: {quest_any: [8001, 8002, 8003, 8004, 8005, 8006]}   # 放在分區的步驟後面：人不在任何一關裡才輪到這一步
+  do: talk
+  npc: {name: 兇悍的男子, unit: 工會員, map: in_moc_16, x: 19, y: 33, touch: false}
+  nearest_town: moc_fild16
+  needs_room: *room
+  answers:
+  - {zh: "好。我已經扒完最後一個口袋了。", en: "Yes. I've picked my last pocket."}
+  - {zh: "不管怎樣，我都要成為刺客！", en: "I will become an Assassin no matter what!", note: "只在潛行場死掉或斷線後回來時出現，會先補滿 HP、SP"}
+  never:
+  - {zh: "唉，我得休息一下。", en: "Oh man, I gotta take a break."}
+  - {zh: "以後再說，我得先去偷點東西。", en: "Maybe later, I need to steal some things first."}
+  next: {region: {map: in_moc_16, x: [12, 27], y: [72, 99]}, at: [19, 76]}
+  unseen: |
+    平常問要不要當刺客；潛行場失敗過的話先說「喂，別擺出那種臉。」，答完編號不會變，仍是 8004。
+    說話的人變成「老手刺客'修伊'」又叫你去找項鍊，就是卡死了（見 hard）。
+  source: assassin.txt:50-290
+reward:
+- {item: 1253, count: 1, if: Job 50, note: 職業等級 49 以上可以從四把有洞武器挑一把，這裡選卡塔勒拳刃}
+- {item_any: [1207, 1250, 1216, 1201, 1252], count: 1, if: 職業等級 40 到 48，隨機一把沒有洞的}
+hard: |
+  1. 標靶場最難：3 分鐘內要找出 6 隻指定名稱的怪，又不能殺錯、不能踩 84 格看不見的陷阱。需要「依名稱鎖定」「關掉自動反擊」「繞開指定格子走路」三個能力，
+     而且移動要自己切成短直線，不能交給伺服器尋路。失敗沒有代價，可以一直重試。
+  2. 進聊天室排隊。
+  3. 工會長對話中途斷線會永久卡住：變數已經改掉，存檔點也換成夢羅克，回到入口時修伊只會叫你去找項鍊，沒有別的路回迷宮，只能請 GM 處理。泯滅之心掉了也是。
+     對話前先確認背包有 2 格空位、負重夠。
+unsure:
+- 等候室的牌子在 agent 收到的資料裡是 Standby Room 還是「等候室」沒有實測，所以兩個都收。
+- agent 拿到的怪物名稱是伺服器原文還是 client 翻好的中文，沒有實測，所以兩種都認。
+- 等 187 秒讓怪消失是讀腳本推出來的，還沒在 ro_server 上試過。別人剛好在這段時間進標靶場也會讓怪提早消失。
+- 怪的行走時間用預設走速 150 毫秒估的。

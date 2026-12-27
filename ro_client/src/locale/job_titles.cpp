@@ -90,7 +90,40 @@ const std::map<std::uint16_t, const char*> chinese_names{
     {4085, "遊俠"}, // JOB_RANGER_T2: msgstringtable ID 1650 (推論: 同名)
     {4086, "機械工匠"}, // JOB_MECHANIC2: msgstringtable ID 1652 (推論: 同名)
     {4087, "機械工匠"}, // JOB_MECHANIC_T2: msgstringtable ID 1652 (推論: 同名)
+    // The later jobs are not in msgstringtable; so they are called in the texts of twRO's own System/iteminfo_new.lub.
+    {4190, "擴充型超級初學者"}, // JOB_SUPER_NOVICE_E; the item texts call it 超級初學者 like the job before (推論)
+    {4211, "日影忍者"}, // JOB_KAGEROU
+    {4212, "月影忍者"}, // JOB_OBORO
+    {4215, "叛亂者"}, // JOB_REBELLION
     {4218, "召喚師"}, // JOB_SUMMONER: msgstringtable ID 3019
+    {4239, "拳皇"}, // JOB_STAR_EMPEROR
+    {4240, "獵靈士"}, // JOB_SOUL_REAPER
+    {4243, "拳皇"}, // JOB_STAR_EMPEROR2
+    {4252, "盧恩龍爵"}, // JOB_DRAGON_KNIGHT
+    {4253, "機甲神匠"}, // JOB_MEISTER
+    {4254, "十字影武"}, // JOB_SHADOW_CROSS
+    {4255, "禁咒魔導士"}, // JOB_ARCH_MAGE
+    {4256, "樞機主教"}, // JOB_CARDINAL
+    {4257, "風鷹狩獵者"}, // JOB_WINDHAWK
+    {4258, "帝國聖衛軍"}, // JOB_IMPERIAL_GUARD
+    {4259, "生命締造者"}, // JOB_BIOLO
+    {4260, "深淵追跡者"}, // JOB_ABYSS_CHASER
+    {4261, "元素支配者"}, // JOB_ELEMENTAL_MASTER
+    {4262, "聖裁者"}, // JOB_INQUISITOR
+    {4263, "天籟頌者"}, // JOB_TROUBADOUR
+    {4264, "樂之舞靈"}, // JOB_TROUVERE
+    {4278, "風鷹狩獵者"}, // JOB_WINDHAWK2
+    {4279, "機甲神匠"}, // JOB_MEISTER2
+    {4280, "盧恩龍爵"}, // JOB_DRAGON_KNIGHT2
+    {4281, "帝國聖衛軍"}, // JOB_IMPERIAL_GUARD2
+    {4302, "天帝"}, // JOB_SKY_EMPEROR
+    {4303, "契靈士"}, // JOB_SOUL_ASCETIC
+    {4304, "流浪忍者"}, // JOB_SHINKIRO
+    {4305, "疾風忍者"}, // JOB_SHIRANUI
+    {4306, "夜行使"}, // JOB_NIGHT_WATCH
+    {4307, "終極初學者"}, // JOB_HYPER_NOVICE
+    {4308, "魂靈師"}, // JOB_SPIRIT_HANDLER
+    {4316, "天帝"}, // JOB_SKY_EMPEROR2
 };
 
 std::map<std::uint16_t, std::string>& titles() {

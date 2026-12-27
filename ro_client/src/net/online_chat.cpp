@@ -72,6 +72,7 @@ RO_ONLINE_HANDLER(Online::on_zc_refuse_enter_room) {
     static constexpr const char* why[]{"聊天室已滿", "密碼錯誤", "被踢出過", "", "Zeny 不足", "等級太低",
                                        "等級太高", "職業不符"};
     const auto result = decode_chatroom_value(packet);
+    if (feed) tap().room_refused(int(result));
     if (result != 3) chat_lines.push_back({std::string("無法進入聊天室：") + (result < 8 ? why[result] : "原因不明"),
                                            ro::Rgba{255, 120, 120, 255}});
 }

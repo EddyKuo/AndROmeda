@@ -46,23 +46,22 @@ GRF 內的路徑多半是韓文。Windows 傳給 `main()` 的參數已轉成系�
 
 ### 2.3 建置
 
-| CMake 選項 | 預設 | 建出什麼 | 安裝到 `dist/` |
-| --- | --- | --- | --- |
-| `RO_BUILD_GRF_TOOL` | `ON` | `ro_grf_tool` | 是 |
-| `RO_BUILD_CONNECT_TEST` | `ON` | `ro_connect_test` | 是，連同封包長度表 |
-| `RO_BUILD_LUB_TOOLS` | `OFF` | `ro_lub_dump` | 是 |
-| `RO_BUILD_APPEARANCE_AUDIT` | `OFF` | `ro_appearance_audit` | 是 |
-| `RO_BUILD_MAP_SURVEY` | `OFF` | `ro_map_survey`、`ro_map_media_scan` | 只有 `ro_map_survey` |
+| CMake 選項 | 預設 | 建出什麼 |
+| --- | --- | --- |
+| `RO_BUILD_GRF_TOOL` | `ON` | `ro_grf_tool` |
+| `RO_BUILD_CONNECT_TEST` | `ON` | `ro_connect_test` |
+| `RO_BUILD_LUB_TOOLS` | `OFF` | `ro_lub_dump` |
+| `RO_BUILD_APPEARANCE_AUDIT` | `OFF` | `ro_appearance_audit` |
+| `RO_BUILD_MAP_SURVEY` | `OFF` | `ro_map_survey`、`ro_map_media_scan` |
 
 一次全部建出來：
 
 ```powershell
 cmake -S . -B build -DRO_BUILD_LUB_TOOLS=ON -DRO_BUILD_APPEARANCE_AUDIT=ON -DRO_BUILD_MAP_SURVEY=ON
 cmake --build build --config Release --target ro_grf_tool ro_connect_test ro_lub_dump ro_appearance_audit ro_map_survey ro_map_media_scan
-cmake --install build --config Release --prefix dist
 ```
 
-執行檔在 `build/tools/Release/`，兩支地圖工具在 `build/ro_core/Release/`。`ro_core` 需要 zlib，`ro_lub_dump` 另外需要 `nlohmann_json`，並在 configure 時下載 Lua 5.1.5 原始碼。環境準備見 [251](251-programs-overview-and-build.md)。
+執行檔在 `build/tools/Release/`，兩支地圖工具在 `build/ro_core/Release/`。它們是開發工具，不裝進 `dist/`。`ro_core` 需要 zlib，`ro_lub_dump` 另外需要 `nlohmann_json`，並在 configure 時下載 Lua 5.1.5 原始碼。環境準備見 [251](251-programs-overview-and-build.md)。
 
 ### 2.4 從零做的順序
 
@@ -135,7 +134,7 @@ flowchart TB
 
 ```powershell
 ctest --test-dir build -C Release -R "ro_grf" --output-on-failure
-dist/ro_grf_tool.exe verify assets/twro/data.grf
+build/tools/Release/ro_grf_tool.exe verify assets/twro/data.grf
 ```
 
 `ro_grf_writer` 涵蓋兩種版本、壓縮等級 0／6／9、空檔、3 MiB 檔、韓文路徑、重複路徑、輸出已存在、未完成就結束，以及 0x200 的位移上限。`verify` 對真實資源解壓每一個檔案。
@@ -329,7 +328,7 @@ sequenceDiagram
 
 ```powershell
 ctest --test-dir build -C Release -R "ro_connect_timing|ro_net" --output-on-failure
-dist/ro_connect_test.exe --stay 5 --verbose
+build/tools/Release/ro_connect_test.exe --stay 5 --verbose
 ```
 
 長度表的搜尋順序是執行檔旁、往上三層、目前工作目錄，每一層都會找 `packet_lengths_20260219.txt` 和 `protocol/` 底下的同名檔。
@@ -395,7 +394,7 @@ flowchart TB
 ### 6.7 命令列與驗證
 
 ```powershell
-dist/ro_appearance_audit.exe build/appearance_db.json build/appearance_audit.tsv assets/twro/data0.grf assets/twro/data.grf
+build/tools/Release/ro_appearance_audit.exe build/appearance_db.json build/appearance_audit.tsv assets/twro/data0.grf assets/twro/data.grf
 ```
 
 回傳值：檔案檢查、角色檢查有任何失敗，或物品出現 `not_composed`、`error…`，都回傳 1；參數不足回傳 2。它需要遊戲資源，所以不在 `ctest` 裡。合成規則由 `ro_paperdoll`、`ro_appearance` 測試。
@@ -449,7 +448,7 @@ flowchart LR
 
 ```powershell
 cmake --build build --config Release --target ro_map_survey
-dist/ro_map_survey.exe assets/twro
+build/ro_core/Release/ro_map_survey.exe assets/twro
 ```
 
 數字變差就是改壞了。確認某種版本的規則後，再造一個小檔案加進 `ro_map_scene` 或 `ro_rsw` 測試，讓沒有資源的電腦也能檢查。

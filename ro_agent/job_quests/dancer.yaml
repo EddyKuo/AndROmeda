@@ -1,0 +1,322 @@
+# 舞孃（官方任務）。格式見 README.md。
+# index 第幾個選項（從 1 算）和 with 選單裡同時有的選項只給人看；order 是同一任務編號下的先後。
+job: Dancer
+name: 舞孃
+from: Archer
+quest_ids: [7000, 7001, 7002, 7003, 7004, 7005, 7006]
+ready: true
+script: npc/jobs/2-2/dancer.txt
+player: 要女性角色，準備 30,000 Zeny（學費 10,000，最貴的一組材料要買 18,000 的戰士長靴）。
+pre:
+  skill_points: 0      # 保羅瓦朱每次都先查
+  sex: female
+  other: []
+  bring: []
+  empty_handed: false
+  zeny: 30000          # 學費 10,000，加上最貴的一組材料（7002 的戰士長靴 18,000）
+steps:
+# 舞蹈學校 job_duncer 沒有傳送師，也沒有走得進去的傳點，只能找克魔島的柏勒 羅本送進去，落在 70,49。
+# 出口是 69,43，走上去會回到 comodo 185,156。所以每次要找學校裡的人，都先看人在不在 job_duncer。
+- when: {no_quest: true, not_map: job_duncer}
+  do: talk
+  npc: &robin {name: 柏勒 羅本, map: comodo, x: 193, y: 151, touch: false}
+  nearest_town: comodo
+  answers: &in
+  - {zh: "前往轉職場地", en: "Go to the Job Change Area"}
+  next: &school {map: job_duncer, at: [70, 49]}
+  source: dancer.txt:44-77
+- when: {quest_any: [7000, 7004, 7005, 7006], not_map: job_duncer}
+  do: talk
+  npc: *robin
+  nearest_town: comodo
+  answers: *in
+  next: *school
+  source: dancer.txt:44-77
+- when: {no_quest: true}
+  do: talk
+  npc: {name: 耶伊樂, map: job_duncer, x: 43, y: 93, touch: false}
+  answers:
+  - {zh: "填寫申請書。", en: "Fill out the application."}
+  inputs: []
+  gives: []
+  next: {quest: 7000}
+  source: dancer.txt:142-214
+- when: {quest: 7000}
+  do: talk
+  npc: {name: 耶伊樂, map: job_duncer, x: 43, y: 93, touch: false}
+  answers: []
+  inputs: []
+  gives: []
+  next: {quest_any: [7001, 7002, 7003]}
+  fail: >-
+    這次談話隨機指定一組材料：7001 兩成、7002 一成、7003 七成，之後不會變。
+  source: dancer.txt:226-289
+- when: {quest: 7001, not_map: job_duncer, has: {938: 20, 909: 3, 501: 5, 2403: 1}, zeny: 12000}
+  do: talk
+  npc: *robin
+  nearest_town: comodo
+  takes: false
+  answers: *in
+  next: *school
+  source: dancer.txt:44-77
+- when: {quest: 7001, map: job_duncer, has: {938: 20, 909: 3, 501: 5, 2403: 1}, zeny: 10000}
+  order: 1
+  do: talk
+  takes: false
+  npc: {name: 耶伊樂, map: job_duncer, x: 43, y: 93, touch: false}
+  answers: []
+  inputs: []
+  gives: []
+  next: {quest: 7004}
+  fail: >-
+    缺東西或 zeny 不到 10,000 只會再唸一次清單。過關只扣 zeny，腳本沒有收走材料。鞋子要沒有插槽的那一種。
+  source: dancer.txt:290-337
+- when: {quest: 7001}
+  order: 2
+  do: gather
+  items:
+  - item: 938  # 粘稠液體
+    count: 20
+    from:
+    - {monster: 1031, name: 波波利, map: pay_fild04, amount: 141, chance_pct: 60, level: 30, hp: 489, element: Poison1}
+    - {monster: 1031, name: 波波利, map: prt_fild02, amount: 40, chance_pct: 60, level: 30, hp: 489, element: Poison1}
+    - {monster: 1127, name: 蚯蚓, map: moc_fild17, amount: 170, chance_pct: 15, level: 63, hp: 2347, element: Earth2}
+    shop: ~
+  - item: 909  # 傑勒比結晶
+    count: 3
+    from:
+    - {monster: 1113, name: 土波利, map: moc_fild07, amount: 214, chance_pct: 70, level: 2, hp: 46, element: Fire1}
+    - {monster: 1002, name: 波利, map: prt_fild08, amount: 87, chance_pct: 70, level: 1, hp: 55, element: Water1}
+    shop: ~
+  - item: 501  # 紅色藥水
+    count: 5
+    from: []
+    shop: {map: cmd_in01, x: 79, y: 182, price: 10}
+  - item: 2403  # 長靴
+    count: 1
+    from: []
+    shop: {map: payon_in01, x: 7, y: 119, price: 3500, also: ["prt_in 172 132"]}
+  zeny: 12000   # 東西齊了但錢不夠時，先去打怪賺到這個數
+  next: {has: {938: 20, 909: 3, 501: 5, 2403: 1}}
+  source: dancer.txt:292-302, db/re/mob_db.yml, npc/re/mobs
+- when: {quest: 7002, not_map: job_duncer, has: {1055: 5, 2405: 1}, zeny: 12000}
+  do: talk
+  npc: *robin
+  nearest_town: comodo
+  takes: false
+  answers: *in
+  next: *school
+  source: dancer.txt:44-77
+- when: {quest: 7002, map: job_duncer, has: {1055: 5, 2405: 1}, zeny: 10000}
+  order: 1
+  do: talk
+  takes: false
+  npc: {name: 耶伊樂, map: job_duncer, x: 43, y: 93, touch: false}
+  answers: []
+  inputs: []
+  gives: []
+  next: {quest: 7004}
+  fail: >-
+    缺東西或 zeny 不到 10,000 只會再唸一次清單。過關只扣 zeny，腳本沒有收走材料。鞋子要沒有插槽的那一種。
+  source: dancer.txt:290-337
+- when: {quest: 7002}
+  order: 2
+  do: gather
+  items:
+  - item: 1055  # 蚯蚓皮
+    count: 5
+    from:
+    - {monster: 1127, name: 蚯蚓, map: moc_fild17, amount: 170, chance_pct: 45, level: 63, hp: 2347, element: Earth2}
+    shop: ~
+  - item: 2405  # 戰士長靴
+    count: 1
+    from: []
+    shop: {map: cmd_in01, x: 117, y: 165, price: 18000}
+  zeny: 12000   # 同上
+  next: {has: {1055: 5, 2405: 1}}
+  source: dancer.txt:292-302, db/re/mob_db.yml, npc/re/mobs
+- when: {quest: 7003, not_map: job_duncer, has: {965: 2, 503: 5, 909: 20, 1020: 10, 2401: 1}, zeny: 12000}
+  do: talk
+  npc: *robin
+  nearest_town: comodo
+  takes: false
+  answers: *in
+  next: *school
+  source: dancer.txt:44-77
+- when: {quest: 7003, map: job_duncer, has: {965: 2, 503: 5, 909: 20, 1020: 10, 2401: 1}, zeny: 10000}
+  order: 1
+  do: talk
+  takes: false
+  npc: {name: 耶伊樂, map: job_duncer, x: 43, y: 93, touch: false}
+  answers: []
+  inputs: []
+  gives: []
+  next: {quest: 7004}
+  fail: >-
+    缺東西或 zeny 不到 10,000 只會再唸一次清單。過關只扣 zeny，腳本沒有收走材料。鞋子要沒有插槽的那一種。
+  source: dancer.txt:290-337
+- when: {quest: 7003}
+  order: 2
+  do: gather
+  items:
+  - item: 965  # 蛤蜊外殼
+    count: 2
+    from:
+    - {monster: 1323, name: 海獺, map: cmd_fild04, amount: 149, chance_pct: 27.5, level: 48, hp: 1474, element: Water3}
+    - {monster: 1074, name: 貝殼魔靈, map: hu_fild06, amount: 87, chance_pct: 27.5, level: 50, hp: 1326, element: Water1}
+    shop: {map: comodo, x: 296, y: 125, price: 56}
+  - item: 503  # 黃色藥水
+    count: 5
+    from: []
+    shop: {map: cmd_in01, x: 79, y: 182, price: 180}
+  - item: 909  # 傑勒比結晶
+    count: 20
+    from:
+    - {monster: 1113, name: 土波利, map: moc_fild07, amount: 214, chance_pct: 70, level: 2, hp: 46, element: Fire1}
+    - {monster: 1002, name: 波利, map: prt_fild08, amount: 87, chance_pct: 70, level: 1, hp: 55, element: Water1}
+    shop: ~
+  - item: 1020  # 長髮
+    count: 10
+    from:
+    - {monster: 1170, name: 鬼女, map: pay_dun03, amount: 70, chance_pct: 45, level: 64, hp: 2528, element: Water1}
+    shop: ~
+  - item: 2401  # 輕便鞋
+    count: 1
+    from: []
+    shop: {map: payon_in01, x: 7, y: 119, price: 400, also: ["prt_in 172 132"]}
+  zeny: 12000   # 東西齊了但錢不夠時，先去打怪賺到這個數
+  next: {has: {965: 2, 503: 5, 909: 20, 1020: 10, 2401: 1}}
+  source: dancer.txt:292-302, db/re/mob_db.yml, npc/re/mobs
+- when: {quest: 7004}
+  do: talk
+  npc: {name: 保羅瓦朱, map: job_duncer, x: 95, y: 93, touch: false}
+  answers:
+  # 前往考場：面試過了再談一次才會出現
+  - {zh: "前往考場。", en: "Go to the testing area."}
+  # 面試：三組題目隨機一組，每組十題，每題 10 分，要超過 70 分。照下面選，第 2 組是 90 分，其他 100 分。
+  # 第 1 組第 2、6、10 題光看選項文字會選錯，要一起看 ask、with 或 index。
+  # 第 1 組
+  - {zh: "爆擊率", en: "Critical Attack Rate", ask: 女神之吻, index: 4}
+  - {zh: "雷擊術", en: "Lightning Bolt", ask: 不能算是舞蹈, index: 5}
+  - {zh: "會跳舞的人。", en: "A person who dances.", ask: 最能形容舞孃, index: 3}
+  - {zh: "有很多盜賊。", en: "A lot of Thieves.", ask: 和克魔島沒有關係, index: 5}
+  - {zh: "克魔島海邊", en: "Comodo Beach", ask: 發樂斯燈塔島東北方, index: 3}
+  - {zh: "保羅瓦朱", en: "Bijou", ask: 最美麗的舞者, index: 2, with: 邦久爾}
+  - {zh: "吟遊詩人", en: "Bard", ask: 一起合奏演出, index: 2}
+  - {zh: "閃爍之石", en: "Shining Stone", ask: 不是克魔島的特產, index: 4}
+  - {zh: "穆", en: "Moo", ask: 賭場的經理是誰, index: 2}
+  - {zh: "耶伊樂", en: "Aile", ask: 誰負責受理, index: 2, with: 雅典娜}
+  # 第 2 組
+  - {zh: "增加經驗值。", en: "Increases experience.", ask: 經驗值倍增, index: 3}
+  - {zh: "批評舞伴。", en: "Criticize your partner.", ask: 最沒禮貌, index: 4}
+  - {zh: "直接指出對方的錯誤。", en: "Point out the mistake.", ask: 哪一種反應不恰當, index: 2}
+  - {zh: "克魔島", en: "Comodo", ask: 哪個城鎮可以轉職, index: 4}
+  - {zh: "3", en: "3", ask: 幾座地下城, index: 3}
+  - {zh: "艾吉歐蜈蚣", en: "Argiope", ask: 不是可愛寵物魔物, index: 2}
+  - {zh: "保羅瓦朱", en: "Bijou", ask: 最優雅的舞者, index: 2, with: 蛇女伊絲}
+  # 正解被腳本自己的冒號切成兩個選項，和第 1 個一樣顯示「卡普拉總部」，分不出來。這題選錯的，還有 90 分。
+  - {zh: "卡普拉西部總部", en: "Kafra West Headquarters", ask: 正確名稱是什麼, index: 2}
+  - {zh: "保羅瓦朱", en: "Bijou", ask: 我叫什麼名字, index: 3, with: 保羅娃珠}
+  - {zh: "讓範圍內陷入睡眠狀態。", en: "Casts the Sleep effect on the area.", ask: 搖籃曲, index: 2}
+  # 第 3 組
+  - {zh: "提升舞蹈技能的效果", en: "Increases the effect of dancing skills", ask: 練習舞蹈, index: 2}
+  - {zh: "踢踏舞", en: "Tap Dance", ask: 穿著特製的鞋子, index: 1, with: 心神凝聚}
+  - {zh: "使用雙手劍。", en: "Uses Two-handed swords.", ask: 不是舞孃的特色, index: 4}
+  - {zh: "克魔島", en: "Comodo", ask: 舞孃最多, index: 4}
+  - {zh: "保羅瓦朱", en: "Bijou", ask: 跳得最美, index: 2, with: 蛇女伊絲}
+  - {zh: "跳舞", en: "Dancing", ask: 最擅長什麼, index: 3}
+  - {zh: "穆", en: "Moo", ask: 賭場的經理是誰, index: 2}
+  - {zh: "雙手巨劍", en: "Two-handed Sword", ask: 無法裝備, index: 2}
+  - {zh: "是", en: "Yes", ask: 又煩又討人厭, index: 1}
+  - {zh: "長老樹精", en: "Elder Willow", ask: 爵士樂手, index: 5}
+  inputs: []
+  gives: []
+  next: {quest: 7005, map: job_duncer, at: [105, 109]}
+  fail: >-
+    80 分以上才過（要大於 70）。沒過停在 7004，再談一次重抽一組題目，沒有懲罰。選自己的名字會倒扣 10 分。
+  unseen: >-
+    7004 包含面試前、沒考過、考過了三種狀態：開頭出題就是還沒過；出現「聽取說明。」「前往考場。」的選單就是過了。
+    面試過關後對話會結束，要再談一次才能選「前往考場。」。
+  source: dancer.txt:418-855
+# 候考區、舞台和學校在同一張地圖，但互不相通，用格子分。舞台那兩塊寫在候考區前面，因為 y 113、114 也在舞台上。
+- when: {quest: 7005, map: job_duncer, areas: [[68, 106, 70, 114], [65, 109, 73, 111], [100, 104, 115, 167], [24, 115, 99, 167], [24, 104, 39, 114]]}
+  order: 1
+  do: trial
+  trial: >-
+    從 105,109 走到 33,153 附近（約 118 格），加入「等候室」（32,154）的聊天室；同一格還有一位只會說話的皮歐金，不要點他。
+    沒人在考就立刻被傳到舞台中央 69,110 開始計時；有人在考就留在聊天室等。一次一人，最多 20 人。
+    舞台是十字形，剛好由五個 3x3 方塊拼成，沒有別的格子可以站：上 69,113、下 69,107、左 66,110、右 72,110、中 69,110。
+    每一拍會先公告方向，幾秒後除了正確的方塊以外全部變成感應區；那時站錯格就失敗。感應區看不見，client 只看得到公告和人物位置。
+    照 dance 表走就好：在 say 之後、before 之前走進方塊正中央，站到 until。五塊之間最遠 6 格，每拍至少有 2 秒。
+    公告裡「先左再右」「左、中、右、上」只檢查最後一個位置，中間不用走。「心神凝聚」和「箭雨」只是喊話，腳本不檢查，不要放。
+    第 82 秒在下方出現一隻波利，不用打，第 89 秒會消失。第 89 秒站在中間那一直排（x 68-70）就過關，任務變 7006，傳到 comodo 188,162。
+    那一刻若站在左邊或右邊，伺服器內部也算過，但任務紀錄不會變，所以一定要在中央。
+    失敗：公告「你缺乏節奏感……」，傳到 comodo 188,162，任務仍是 7005，次數不限、沒有懲罰。
+  chat_room: {name: 等候室, map: job_duncer, x: 32, y: 154, stand: [33, 153], limit: 20}
+  answers: []
+  inputs: []
+  gives: []
+  next: {quest: 7006, map: comodo}
+  trial_data:
+    kind: dance
+    map: job_duncer
+    waits:   # 不會改存檔點（job_duncer 是 nosave）
+    - {box: [100, 104, 115, 167], stand: [33, 153], room: [等候室, Waiting Room], saves: false}
+    - {box: [24, 115, 99, 167], stand: [33, 153], room: [等候室, Waiting Room], saves: false}
+    - {box: [24, 104, 39, 114], stand: [33, 153], room: [等候室, Waiting Room], saves: false}
+    stage: [[68, 106, 70, 114], [65, 109, 73, 111]]
+    start: [69, 110]
+    pass: [68, 106, 70, 114]          # 第 89 秒要站在這裡，任務才會變 7006
+    out: [comodo, 188, 162]           # 過關和踩錯都送到這裡
+    squares: {up: [69, 113], down: [69, 107], left: [66, 110], right: [72, 110], center: [69, 110]}
+    half: 1          # 每塊是中心上下左右各一格
+    # 毫秒從被傳到 69,110 起算。say 公告的時間和內容；go 要站的方塊；before 之前要站好；until 之後才能離開。
+    dance:
+    - {say: 5000, zh: "上！", go: up, before: 7000, until: 8000}
+    - {say: 8000, zh: "下！", go: down, before: 11000, until: 12000}
+    - {say: 12000, zh: "左～！", go: left, before: 15000, until: 16000}
+    - {say: 16000, zh: "先左，再右～！", go: right, before: 19000, until: 20000}
+    - {say: 20000, zh: "回到中央～！", go: center, before: 23000, until: 30000}
+    - {say: 30000, zh: "左！", go: left, before: 34000, until: 35000}
+    - {say: 35000, zh: "下！", go: right, before: 40000, until: 43000}  # 喊下但不檢查，40 秒檢查的是右，現在就往右走
+    - {say: 38500, zh: "先下，再右～", go: right, before: 40000, until: 43000}
+    - {say: 43000, zh: "左、中、右、上！", go: up, before: 49000, until: 50000}
+    - {say: 50000, zh: "右！", go: right, before: 53000, until: 54000}
+    - {say: 54000, zh: "左、中、下、上～！", go: up, before: 60000, until: 61000}
+    - {say: 61000, zh: "再一次～左、中、下、上～！", go: up, before: 66000, until: 67000}
+    - {say: 67000, zh: "下～！", go: down, before: 69000, until: 70000}
+    - {say: 70000, zh: "左！", go: left, before: 74000, until: 75000}
+    - {say: 75000, zh: "中央！", go: center, before: 80000, until: 81000}
+    - {say: 81000, zh: "好，結束～「箭雨！」", go: center, before: 89000, until: 89000}
+  source: dancer.txt:948-1300
+- when: {quest: 7005}
+  order: 2
+  do: talk
+  npc: {name: 保羅瓦朱, map: job_duncer, x: 95, y: 93, touch: false}
+  answers: []
+  inputs: []
+  gives: []
+  next: {map: job_duncer, at: [105, 109]}   # 傳到候考區
+  unseen: >-
+    舞蹈沒過會被送到 comodo 188,162，任務仍是 7005。從柏勒 羅本進去再找保羅瓦朱，不用選，直接送到候考區。
+  source: dancer.txt:856-864
+- when: {quest: 7006}
+  do: talk
+  npc: {name: 保羅瓦朱, map: job_duncer, x: 95, y: 93, touch: false}
+  answers: []
+  inputs: []
+  gives: []
+  next: {job: Dancer}
+  unseen: >-
+    過關後人在 comodo 188,162，從柏勒 羅本（193,151）進去再找她，對話看到最後。
+  source: dancer.txt:866-912
+reward:
+- {item: 1953, count: 1, if: Job 50}
+- {item: 1950, count: 1, if: Job 40-49}
+hard: >-
+  舞蹈照時間表走 89 秒。agent 看不到地圖公告，時間從被放到 69,110 那一刻算；每一拍至少有 2 秒可以走，最遠 6 格只要 0.9 秒。
+  失敗沒有懲罰，會自己從柏勒 羅本重新進去再考，連續 10 次沒過會告訴玩家，隔一下再繼續試。
+  材料最麻煩的是 7003（七成機率）的長髮 10 個，只有斐揚洞穴四樓（pay_dun03）的鬼女好打，等級 64、血 2528；
+  7002 的蚯蚓皮要打等級 63 的蚯蚓。要角色是女性。
+unsure:
+- "unsure: 開始計時和畫面收到傳送之間的延遲沒有實測。算進去以後最緊的一拍（第 67 秒從上走到下）還剩約 0.9 秒。"

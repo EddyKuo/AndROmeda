@@ -1,0 +1,506 @@
+# 組隊練功路線（AREA party）
+#
+# mode: party 的路線給隊長用，隊友用 party_follow 跟著走。
+# party 是五個人的建議組合，人不夠就從最後面開始少。party_two 是只有兩個人時的組合。兩個都是給人看的，程式目前不讀。
+#
+# 組隊經驗的規則（rAthena 的 party.cpp、mob.cpp 和 conf，ro_server 相同）：
+#   - 要在遊戲裡設成平均分配，隊伍裡等級最高和最低最多差 15 級
+#   - 平均分給同一張地圖上活著的隊友，死掉或在別張地圖的分不到
+#   - 每隻怪多一個隊友動手，經驗多 25%。全隊都動手時，2 人各拿 62.5%，3 人 50%，4 人 43.75%，5 人 40%
+#   - 等級懲罰照每個人自己的等級算
+# dps 是整隊加起來的估計傷害，targets 是一次打到幾隻。都是假設，不是實測。
+# 兩個人時傷害大約只有一半，建議等到每一段的中間等級再換過去，之前留在上一張圖。
+# note 寫的攻擊力是怪物資料裡的數字，還沒扣掉防禦。
+# 地圖的排名用 rank_hunting_spots.py 算，算出來的是整隊的經驗，還沒分給每個人。
+
+# 每個組合的第一個是隊長。樂師也可以換成同階的舞者，跳為您服務。
+compositions:
+  tank_first: &tank_first
+    - { role: tank, jobs: [swordman], style: 盾牌, why: 走前面吸怪，狂擊打單隻 }
+    - { role: heal, jobs: [acolyte], style: 輔助, why: 治癒術、天使之賜福、加速術，治癒術也能打不死的怪 }
+    - { role: area, jobs: [mage], style: 火, why: 火屬性打得動這個等級大部分的怪 }
+    - { role: ranged, jobs: [archer], style: 箭雨, why: 怪聚過來時用箭雨 }
+    - { role: ranged, jobs: [archer], style: 弓箭, why: 先射遠處的怪，每隻怪都有人多打一下 }
+  tank_first_two: &tank_first_two
+    - { role: tank, jobs: [swordman], style: 盾牌, why: 走前面吸怪，狂擊打單隻 }
+    - { role: heal, jobs: [acolyte], style: 輔助, why: 隊長不用一直喝水，治癒術也能幫忙打不死的怪 }
+  tank_second_fire: &tank_second_fire
+    - { role: tank, jobs: [crusader, paladin], style: 盾牌, why: 自動防禦擋傷害，犧牲保護補師。騎士帶隊用怪物互擊 }
+    - { role: heal, jobs: [priest, high_priest], style: 輔助, why: 聖母之頌歌讓整隊回 SP，還有霸邪之陣 }
+    - { role: area, jobs: [wizard, high_wizard], style: 火, why: 範圍技清怪，對地屬性和不死的怪最有效 }
+    - { role: ranged, jobs: [hunter, sniper], style: 箭雨, why: 補掉法師沒打死的怪 }
+    - { role: support, jobs: [bard, clown], style: 輔助, why: 布萊奇之詩縮短法師的詠唱 }
+  tank_second_fire_two: &tank_second_fire_two
+    - { role: tank, jobs: [crusader, paladin], style: 盾牌, why: 自動防禦擋傷害，犧牲保護補師。騎士帶隊用怪物互擊 }
+    - { role: heal, jobs: [priest, high_priest], style: 輔助, why: 隊長圍一圈怪慢慢打，補師顧血。隊長學聖十字審判的話清得更快 }
+  tank_second_ice: &tank_second_ice
+    - { role: tank, jobs: [crusader, paladin], style: 盾牌, why: 自動防禦擋傷害，犧牲保護補師。騎士帶隊用怪物互擊 }
+    - { role: heal, jobs: [priest, high_priest], style: 輔助, why: 聖母之頌歌讓整隊回 SP，還有霸邪之陣 }
+    - { role: area, jobs: [wizard, high_wizard], style: 冰雷, why: 這裡大多是火屬性的怪，用水屬性打 }
+    - { role: ranged, jobs: [hunter, sniper], style: 箭雨, why: 帶水屬性的箭 }
+    - { role: support, jobs: [bard, clown], style: 輔助, why: 布萊奇之詩縮短法師的詠唱 }
+  tank_second_ice_two: &tank_second_ice_two
+    - { role: tank, jobs: [crusader, paladin], style: 盾牌, why: 自動防禦擋傷害，犧牲保護補師。騎士帶隊用怪物互擊 }
+    - { role: heal, jobs: [priest, high_priest], style: 輔助, why: 隊長圍一圈怪慢慢打，補師顧血。隊長學聖十字審判的話清得更快 }
+  tank_third: &tank_third
+    - { role: tank, jobs: [royal_guard, royal_guard_t], style: 盾牌, why: 威信、自動防禦撐住，犧牲保護補師。盧恩騎士帶隊用怪物互擊 }
+    - { role: heal, jobs: [arch_bishop, arch_bishop_t], style: 輔助, why: 慈悲術、純白百合花、燦爛聖光一次照顧整隊 }
+    - { role: area, jobs: [warlock, warlock_t], style: 火, why: 隊長聚好怪，一次清掉。無屬性的怪很多，不要用念力 }
+    - { role: ranged, jobs: [ranger, ranger_t], style: 箭雨, why: 箭雨清怪，不受魔法防禦影響 }
+    - { role: support, jobs: [minstrel, minstrel_t], style: 輔助, why: 布萊奇之詩，加上物理攻擊力的歌 }
+  tank_third_two: &tank_third_two
+    - { role: tank, jobs: [royal_guard, royal_guard_t], style: 盾牌, why: 威信、自動防禦撐住，犧牲保護補師。盧恩騎士帶隊用怪物互擊 }
+    - { role: ranged, jobs: [ranger, ranger_t], style: 箭雨, why: 怪的 HP 變多，兩個人時先補傷害，隊長靠藥水撐。撐不住就改帶大主教 }
+  tank_fourth: &tank_fourth
+    - { role: tank, jobs: [imperial_guard], style: 盾牌, why: 防禦架式和守護神盾，犧牲保護補師。盧恩龍爵帶隊用怪物互擊 }
+    - { role: heal, jobs: [cardinal], style: 輔助, why: 祝福讚歌、全心奉獻提高輸出，聖光治癒救急 }
+    - { role: area, jobs: [arch_mage], style: 火, why: 一次清掉聚好的怪。無屬性的怪很多，不要用念力 }
+    - { role: ranged, jobs: [windhawk], style: 箭雨, why: 物理輸出，補掉剩下的怪 }
+    - { role: support, jobs: [troubadour], style: 輔助, why: 布萊奇之詩，加上物理攻擊力的歌 }
+  tank_fourth_two: &tank_fourth_two
+    - { role: tank, jobs: [imperial_guard], style: 盾牌, why: 防禦架式和守護神盾，犧牲保護補師。盧恩龍爵帶隊用怪物互擊 }
+    - { role: ranged, jobs: [windhawk], style: 箭雨, why: 怪的 HP 太多，兩個人時先補傷害。撐不住就留在上一張圖 }
+  smith_first: &smith_first
+    - { role: area, jobs: [merchant], style: 斧頭, why: 走前面，手推車攻擊打靠過來的怪 }
+    - { role: heal, jobs: [acolyte], style: 輔助, why: 治癒術、天使之賜福、加速術，治癒術也能打不死的怪 }
+    - { role: area, jobs: [mage], style: 火, why: 火屬性打得動這個等級大部分的怪 }
+    - { role: ranged, jobs: [archer], style: 箭雨, why: 怪聚過來時用箭雨 }
+    - { role: ranged, jobs: [archer], style: 弓箭, why: 先射遠處的怪，每隻怪都有人多打一下 }
+  smith_first_two: &smith_first_two
+    - { role: area, jobs: [merchant], style: 斧頭, why: 走前面，手推車攻擊打靠過來的怪 }
+    - { role: heal, jobs: [acolyte], style: 輔助, why: 隊長不用一直喝水，治癒術也能幫忙打不死的怪 }
+  smith_second_fire: &smith_second_fire
+    - { role: area, jobs: [blacksmith, whitesmith], style: 斧頭, why: 速度激發幫拿斧頭和鈍器的隊友加攻擊速度 }
+    - { role: heal, jobs: [priest, high_priest], style: 輔助, why: 聖母之頌歌讓整隊回 SP，還有霸邪之陣 }
+    - { role: area, jobs: [wizard, high_wizard], style: 火, why: 範圍技清怪，對地屬性和不死的怪最有效 }
+    - { role: ranged, jobs: [hunter, sniper], style: 箭雨, why: 補掉法師沒打死的怪 }
+    - { role: support, jobs: [bard, clown], style: 輔助, why: 布萊奇之詩縮短法師的詠唱 }
+  smith_second_fire_two: &smith_second_fire_two
+    - { role: area, jobs: [blacksmith, whitesmith], style: 斧頭, why: 速度激發幫拿斧頭和鈍器的隊友加攻擊速度 }
+    - { role: heal, jobs: [priest, high_priest], style: 輔助, why: 隊長圍一圈怪慢慢打，補師顧血。隊長學聖十字審判的話清得更快 }
+  smith_second_ice: &smith_second_ice
+    - { role: area, jobs: [blacksmith, whitesmith], style: 斧頭, why: 速度激發幫拿斧頭和鈍器的隊友加攻擊速度 }
+    - { role: heal, jobs: [priest, high_priest], style: 輔助, why: 聖母之頌歌讓整隊回 SP，還有霸邪之陣 }
+    - { role: area, jobs: [wizard, high_wizard], style: 冰雷, why: 這裡大多是火屬性的怪，用水屬性打 }
+    - { role: ranged, jobs: [hunter, sniper], style: 箭雨, why: 帶水屬性的箭 }
+    - { role: support, jobs: [bard, clown], style: 輔助, why: 布萊奇之詩縮短法師的詠唱 }
+  smith_second_ice_two: &smith_second_ice_two
+    - { role: area, jobs: [blacksmith, whitesmith], style: 斧頭, why: 速度激發幫拿斧頭和鈍器的隊友加攻擊速度 }
+    - { role: heal, jobs: [priest, high_priest], style: 輔助, why: 隊長圍一圈怪慢慢打，補師顧血。隊長學聖十字審判的話清得更快 }
+  smith_third: &smith_third
+    - { role: area, jobs: [mechanic, mechanic_t], style: 斧頭, why: 戰斧颶風打圍過來的怪，HP 也夠多 }
+    - { role: heal, jobs: [arch_bishop, arch_bishop_t], style: 輔助, why: 慈悲術、純白百合花、燦爛聖光一次照顧整隊 }
+    - { role: area, jobs: [warlock, warlock_t], style: 火, why: 隊長聚好怪，一次清掉。無屬性的怪很多，不要用念力 }
+    - { role: ranged, jobs: [ranger, ranger_t], style: 箭雨, why: 箭雨清怪，不受魔法防禦影響 }
+    - { role: support, jobs: [minstrel, minstrel_t], style: 輔助, why: 布萊奇之詩，加上物理攻擊力的歌 }
+  smith_third_two: &smith_third_two
+    - { role: area, jobs: [mechanic, mechanic_t], style: 斧頭, why: 戰斧颶風打圍過來的怪，HP 也夠多 }
+    - { role: ranged, jobs: [ranger, ranger_t], style: 箭雨, why: 怪的 HP 變多，兩個人時先補傷害，隊長靠藥水撐。撐不住就改帶大主教 }
+  smith_fourth: &smith_fourth
+    - { role: area, jobs: [meister], style: 斧頭, why: 強力粉碎打圍過來的怪，HP 也夠多 }
+    - { role: heal, jobs: [cardinal], style: 輔助, why: 祝福讚歌、全心奉獻提高輸出，聖光治癒救急 }
+    - { role: area, jobs: [arch_mage], style: 火, why: 一次清掉聚好的怪。無屬性的怪很多，不要用念力 }
+    - { role: ranged, jobs: [windhawk], style: 箭雨, why: 物理輸出，補掉剩下的怪 }
+    - { role: support, jobs: [troubadour], style: 輔助, why: 布萊奇之詩，加上物理攻擊力的歌 }
+  smith_fourth_two: &smith_fourth_two
+    - { role: area, jobs: [meister], style: 斧頭, why: 強力粉碎打圍過來的怪，HP 也夠多 }
+    - { role: ranged, jobs: [windhawk], style: 箭雨, why: 怪的 HP 太多，兩個人時先補傷害。撐不住就留在上一張圖 }
+
+routes:
+  - key: party_tank_lead
+    name: 坦克帶隊練功
+    jobs: [swordman, swordman_high, knight, lord_knight, rune_knight, rune_knight_t, dragon_knight,
+           crusader, paladin, royal_guard, royal_guard_t, imperial_guard]
+    styles: []
+    mode: party
+    script: jobs/party_tank.yaml
+    steps:
+      - levels: [20, 32]
+        map: pay_dun00
+        hunt: [SKELETON, POPORING, FARMILIAR, ZOMBIE, C4_ZOMBIE]
+        avoid: []
+        home: prontera
+        dps: 140
+        range: 3
+        targets: 2
+        element: Neutral
+        potions: [紅色藥水]
+        values: calculated
+        sources: []
+        party: *tank_first
+        party_two: *tank_first_two
+        note: 斐揚洞穴 1 樓，大多是會主動打人的不死怪，攻擊力只有 50 左右。20 級時外面不打人的怪算起來快一點，這裡是拿來練習組隊的。
+      - levels: [32, 48]
+        map: orcsdun01
+        hunt: [ORC_ZOMBIE, ORC_SKELETON, STEEL_CHONCHON, DRAINLIAR, FARMILIAR, C5_ORC_ZOMBIE]
+        avoid: []
+        home: prontera
+        dps: 450
+        range: 3
+        targets: 3
+        element: Neutral
+        potions: [紅色藥水, 黃色藥水]
+        values: both
+        sources:
+          - https://irowiki.org/wiki/Leveling_Spots
+          - https://chrono-realm.com/wiki/index.php/New_Player_Guide
+        party: *tank_first
+        party_two: *tank_first_two
+        note: 吉芬獸人地下洞穴 1 樓，怪很密，會主動打人。iRO wiki 寫 38 到 71 級，另一份攻略寫 36 到 71 級。帶火屬性武器更快。
+      - levels: [48, 68]
+        map: orcsdun02
+        hunt: [ORC_SKELETON, ZENORC, DRAINLIAR, STEEL_CHONCHON, C1_ORC_SKELETON]
+        avoid: [ORC_ARCHER]
+        home: prontera
+        dps: 750
+        range: 3
+        targets: 3
+        element: Neutral
+        potions: [黃色藥水]
+        values: both
+        sources:
+          - https://www.irowiki.org/wiki/Leveling_Spots/Old
+        party: *tank_second_fire
+        party_two: *tank_second_fire_two
+        note: 吉芬獸人地下洞穴 2 樓。iRO wiki 的舊頁面推薦 3 個人在 45 到 70 級來。53 級左右野外的地圖算起來快兩到三成，但是怪比較散。獸人弓箭手射得遠又痛，先不打。
+      - levels: [68, 78]
+        map: yuno_fild07
+        hunt: [GOAT, HARPY, GRAND_PECO, C3_GOAT]
+        avoid: []
+        home: prontera
+        dps: 1500
+        range: 3
+        targets: 3
+        element: Neutral
+        potions: [黃色藥水]
+        values: calculated
+        sources: []
+        party: *tank_second_ice
+        party_two: *tank_second_ice_two
+        note: 爾邁斯峽谷，魔羌和七彩大嘴鳥是火屬性。鳥人哈比會讓人沉默，補師要帶綠色藥水。
+      - levels: [78, 94]
+        map: dew_dun02
+        hunt: [BUTOIJO, BANASPATY, C2_BANASPATY]
+        avoid: []
+        home: prontera
+        dps: 2300
+        range: 3
+        targets: 4
+        element: Neutral
+        potions: [黃色藥水]
+        values: calculated
+        sources: []
+        party: *tank_second_ice
+        party_two: *tank_second_ice_two
+        note: 伊斯坦納洞穴，怪全部是火屬性又會主動打人，水屬性的箭和魔法很好用。布托異竺會放火柱，看到地上的火就走開。
+      - levels: [94, 104]
+        map: mag_dun02
+        hunt: [NIGHTMARE_TERROR, DELETER_, DELETER, BLAZZER, DIABOLIC, GIG, C4_NIGHTMARE_TERROR]
+        avoid: []
+        home: prontera
+        dps: 4000
+        range: 3
+        targets: 4
+        element: Neutral
+        potions: [黃色藥水, 白色藥水]
+        values: both
+        sources:
+          - https://irowiki.org/wiki/Leveling_Spots
+        party: *tank_second_ice
+        party_two: *tank_second_ice_two
+        note: 朱諾的諾可羅德 2 樓，怪非常密，iRO wiki 寫 92 到 121 級。一下可以打 900，沒有補師不要來，先在上一張圖多練幾級。坦克穿火屬性的衣服。
+      - levels: [104, 113]
+        map: juperos_01
+        hunt: [VENATU_3, VENATU_1, VENATU_4, VENATU_2, C4_VENATU_1, DIMIK_1, DIMIK_2, DIMIK_3, DIMIK_4]
+        avoid: []
+        home: prontera
+        dps: 7000
+        range: 3
+        targets: 4
+        element: Neutral
+        potions: [黃色藥水, 白色藥水]
+        values: both
+        sources:
+          - https://irowiki.org/wiki/Leveling_Spots
+        party: *tank_third
+        party_two: *tank_third_two
+        note: 一張圖約 290 隻怪，全都會主動打人。iRO wiki 寫 98 到 133 級。凡娜圖在 2 格外就打得到人，後排不要站太近。
+      - levels: [113, 130]
+        map: abbey02
+        hunt: [ZOMBIE_SLAUGHTER, RAGGED_ZOMBIE, FLAME_SKULL, C1_ZOMBIE_SLAUGHTER]
+        avoid: [NECROMANCER, FALLINGBISHOP]
+        home: prontera
+        dps: 11000
+        range: 3
+        targets: 3
+        element: Holy
+        potions: [黃色藥水, 白色藥水]
+        values: both
+        sources:
+          - https://www.inven.co.kr/board/ro/1957/1840
+          - https://ro.inven.co.kr/dataninfo/area/view.php?class=1934&idx=190
+          - https://www.4gamer.net/games/001/G000183/20080225035/
+        party: *tank_third
+        party_two: *tank_third_two
+        note: 無名島修道院地下 1 樓，304 隻幾乎都是不死屬性，密度最高。補師也能打，火和聖最有效。王會出現，看到就飛走。
+      - levels: [130, 170]
+        map: ice_d03_i
+        hunt: [ILL_GAZETI, ILL_SNOWIER, ILL_ICE_TITAN, ILL_ICEICLE]
+        avoid: []
+        home: prontera
+        dps: 20000
+        range: 3
+        targets: 3
+        element: Wind
+        potions: [黃色藥水, 白色藥水]
+        values: calculated
+        sources:
+          - https://irowiki.org/wiki/Illusion_Dungeons
+          - https://www.ptt.cc/bbs/RO/M.1612140302.A.198.html
+        party: *tank_third
+        party_two: *tank_third_two
+        note: 極凍幻影，要 Base 120。傳送師到拉赫冰穴 2 樓，往南走到 150, 11 的洞口。怪的血約 6 萬，全是水屬性，單下一千多，沒有王。幻影圖沒有等級懲罰。實測五個人拿商店武器：142 級每人每分鐘 2 到 3 千萬經驗，比圖書館多三倍，沒有人倒下；125 級只有 8 百萬，法師倒下一次，所以排在 130。
+      - levels: [170, 210]
+        map: tur_d03_i
+        hunt: [ILL_PERMETER, ILL_SOLIDER]
+        avoid: []
+        home: prontera
+        dps: 35000
+        range: 3
+        targets: 3
+        element: Fire
+        potions: [黃色藥水, 白色藥水]
+        values: calculated
+        sources:
+          - https://forum.gamer.com.tw/C.php?bsn=4212&snA=432859
+          - https://www.inven.co.kr/board/ro/1957/1840
+        party: *tank_third
+        party_two: *tank_third_two
+        note: 死寂良龜村，要 Base 150，艾爾貝塔 211, 28 的騎士帶路。只有兩種烏龜，血五十多萬，單下約三千，沒有王。實測五個人拿商店武器：168 級每人每分鐘 4 到 7 千萬經驗，185 級 5 千萬，205 級換成四轉後 1.7 億，三次都沒有人倒下。隊長曾經剩 2% HP。
+      - levels: [210, 276]
+        map: com_d02_i
+        hunt: [ILL_WOOTAN_SHOOTER, ILL_MEGALITH, ILL_STONE_SHOOTER, ILL_WOOTAN_FIGHTER, ILL_STALACTIC_GOLEM, ILL_TRI_JOINT]
+        avoid: [ILL_TAO_GUNKA, ILL_WOOTAN_DEFENDER]
+        home: prontera
+        dps: 200000
+        range: 3
+        targets: 3
+        element: Neutral
+        potions: [黃色藥水, 白色藥水]
+        values: calculated
+        sources:
+          - https://irowiki.org/wiki/Leveling_Spots
+          - https://www.inven.co.kr/board/ro/1957/2242
+        party: *tank_fourth
+        party_two: *tank_fourth_two
+        note: 北邊洞穴盧安達的幻影圖，要 Base 160。海灘地洞 2 樓 248, 254 的藍色圖騰摸一下就進去。怪的血約 70 萬，單下三千，打滿一定數量會出王，看到就飛走。實測五個 Base 215、拿商店武器的四轉，每人每分鐘 2 億經驗，沒有人倒下；205 級只有 8 千萬，法師倒下一次，所以排在 210。更高級的圖用商店武器都站不住，見 138。
+
+  - key: party_smith_lead
+    name: 鐵匠帶隊練功
+    jobs: [merchant, blacksmith, whitesmith, mechanic, mechanic_t, meister]
+    styles: []
+    mode: party
+    script: jobs/meister.yaml
+    steps:
+      - levels: [20, 25]
+        map: pay_dun00
+        hunt: [SKELETON, POPORING, FARMILIAR, ZOMBIE]
+        avoid: [C4_ZOMBIE]
+        home: prontera
+        dps: 140
+        range: 3
+        targets: 2
+        element: Neutral
+        potions: [紅色藥水]
+        values: calculated
+        sources: []
+        party: *smith_first
+        party_two: *smith_first_two
+        note: 松鼠要到 25 級左右才打得划算，先在這裡打不死怪。腐屍會先打人，走得慢，一次攻擊只有 50 左右。
+      - levels: [25, 38]
+        map: gef_fild09
+        hunt: [COCO, RODA_FROG, C1_COCO]
+        avoid: []
+        home: prontera
+        dps: 140
+        range: 3
+        targets: 2
+        element: Neutral
+        potions: [紅色藥水]
+        values: calculated
+        sources: []
+        party: *smith_first
+        party_two: *smith_first_two
+        note: 松鼠很多，都不會先打人，但會撿地上的東西。
+      - levels: [38, 46]
+        map: prt_fild09
+        hunt: [MAGNOLIA, METALLER, C5_MAGNOLIA]
+        avoid: []
+        home: prontera
+        dps: 380
+        range: 3
+        targets: 3
+        element: Neutral
+        potions: [紅色藥水, 黃色藥水]
+        values: calculated
+        sources: []
+        party: *smith_first
+        party_two: *smith_first_two
+        note: 怪很多，都不會先打人。
+      - levels: [46, 56]
+        map: mjolnir_08
+        hunt: [KIND_OF_BEETLE, SAVAGE, FLORA, C4_KIND_OF_BEETLE]
+        avoid: []
+        home: prontera
+        dps: 700
+        range: 3
+        targets: 3
+        element: Neutral
+        potions: [黃色藥水]
+        values: calculated
+        sources: []
+        party: *smith_second_fire
+        party_two: *smith_second_fire_two
+        note: 妙勒尼山脈南區，一張圖有 169 隻巨象甲蟲，全部是地屬性，火最有效。
+      - levels: [56, 68]
+        map: um_fild02
+        hunt: [WOOTAN_FIGHTER, STONE_SHOOTER, WOOTAN_SHOOTER, C4_WOOTAN_FIGHTER]
+        avoid: [CHOCO]
+        home: prontera
+        dps: 1000
+        range: 3
+        targets: 3
+        element: Neutral
+        potions: [黃色藥水]
+        values: calculated
+        sources: []
+        party: *smith_second_ice
+        party_two: *smith_second_ice_two
+        note: 汶巴拉的滬家森林。石砲火樹和伍坦彈弓手在 10 格外就會打人，看到先清掉。60 級以後其他地圖算起來快一成左右。
+      - levels: [68, 78]
+        map: yuno_fild07
+        hunt: [GOAT, HARPY, GRAND_PECO, C3_GOAT]
+        avoid: []
+        home: prontera
+        dps: 1500
+        range: 3
+        targets: 3
+        element: Neutral
+        potions: [黃色藥水]
+        values: calculated
+        sources: []
+        party: *smith_second_ice
+        party_two: *smith_second_ice_two
+        note: 爾邁斯峽谷，魔羌和七彩大嘴鳥是火屬性。鳥人哈比會讓人沉默，補師要帶綠色藥水。
+      - levels: [78, 94]
+        map: lhz_fild02
+        hunt: [BREEZE, DEMON_PUNGUS, RAFFLESIA, STEM_WORM, METALING, C1_STEM_WORM]
+        avoid: []
+        home: prontera
+        dps: 2300
+        range: 3
+        targets: 4
+        element: Neutral
+        potions: [黃色藥水]
+        values: calculated
+        sources: []
+        party: *smith_second_fire
+        party_two: *smith_second_fire_two
+        note: 里希塔樂鎮外的死神峽谷，攻擊力比同等級的洞窟低。金屬波利會卸下武器，天邪鬼會把人石化。
+      - levels: [94, 104]
+        map: dew_dun02
+        hunt: [BUTOIJO, BANASPATY, C2_BANASPATY]
+        avoid: []
+        home: prontera
+        dps: 4000
+        range: 3
+        targets: 4
+        element: Neutral
+        potions: [黃色藥水, 白色藥水]
+        values: calculated
+        sources: []
+        party: *smith_second_ice
+        party_two: *smith_second_ice_two
+        note: 伊斯坦納洞穴，怪全部是火屬性又會主動打人，水屬性的箭和魔法很好用。這裡一下最多 500 左右，比諾可羅德安全。
+      - levels: [104, 113]
+        map: juperos_01
+        hunt: [VENATU_3, VENATU_1, VENATU_4, VENATU_2, C4_VENATU_1, DIMIK_1, DIMIK_2, DIMIK_3, DIMIK_4]
+        avoid: []
+        home: prontera
+        dps: 7000
+        range: 3
+        targets: 4
+        element: Neutral
+        potions: [黃色藥水, 白色藥水]
+        values: both
+        sources:
+          - https://irowiki.org/wiki/Leveling_Spots
+        party: *smith_third
+        party_two: *smith_third_two
+        note: 一張圖約 290 隻怪，全都會主動打人。iRO wiki 寫 98 到 133 級。凡娜圖在 2 格外就打得到人，後排不要站太近。
+      - levels: [113, 130]
+        map: ra_san04
+        hunt: [ECHIO, AGAV, SEEKER, HODREMLIN, C3_ECHIO]
+        avoid: []
+        home: prontera
+        dps: 11000
+        range: 3
+        targets: 5
+        element: Neutral
+        potions: [黃色藥水, 白色藥水]
+        values: calculated
+        sources: []
+        party: *smith_third
+        party_two: *smith_third_two
+        note: 拉赫神殿聖域，怪會主動打人，還會用沉默、詛咒和減速，補師要帶綠色藥水。這裡的怪是無屬性 4 級，念屬性的魔法打不太動，法師改用火或冰雷。
+      - levels: [130, 175]
+        map: ice_d03_i
+        hunt: [ILL_GAZETI, ILL_SNOWIER, ILL_ICE_TITAN, ILL_ICEICLE]
+        avoid: []
+        home: prontera
+        dps: 20000
+        range: 3
+        targets: 3
+        element: Wind
+        potions: [黃色藥水, 白色藥水]
+        values: calculated
+        sources:
+          - https://irowiki.org/wiki/Illusion_Dungeons
+          - https://www.ptt.cc/bbs/RO/M.1612140302.A.198.html
+        party: *smith_third
+        party_two: *smith_third_two
+        note: 極凍幻影，要 Base 120。傳送師到拉赫冰穴 2 樓，往南走到 150, 11 的洞口。怪的血約 6 萬，全是水屬性，單下一千多，沒有王。幻影圖沒有等級懲罰。鐵匠帶隊沒有實測，級數比坦克帶隊晚一點（推論）。
+      - levels: [175, 210]
+        map: tur_d03_i
+        hunt: [ILL_PERMETER, ILL_SOLIDER]
+        avoid: []
+        home: prontera
+        dps: 35000
+        range: 3
+        targets: 3
+        element: Fire
+        potions: [黃色藥水, 白色藥水]
+        values: calculated
+        sources:
+          - https://forum.gamer.com.tw/C.php?bsn=4212&snA=432859
+          - https://www.inven.co.kr/board/ro/1957/1840
+        party: *smith_third
+        party_two: *smith_third_two
+        note: 死寂良龜村，要 Base 150，艾爾貝塔 211, 28 的騎士帶路。只有兩種烏龜，血五十多萬，單下約三千，沒有王。鐵匠帶隊沒有實測，級數比坦克帶隊晚一點（推論）。
+      - levels: [210, 276]
+        map: com_d02_i
+        hunt: [ILL_WOOTAN_SHOOTER, ILL_MEGALITH, ILL_STONE_SHOOTER, ILL_WOOTAN_FIGHTER, ILL_STALACTIC_GOLEM, ILL_TRI_JOINT]
+        avoid: [ILL_TAO_GUNKA, ILL_WOOTAN_DEFENDER]
+        home: prontera
+        dps: 200000
+        range: 3
+        targets: 3
+        element: Neutral
+        potions: [黃色藥水, 白色藥水]
+        values: calculated
+        sources:
+          - https://irowiki.org/wiki/Leveling_Spots
+          - https://www.inven.co.kr/board/ro/1957/2242
+        party: *smith_fourth
+        party_two: *smith_fourth_two
+        note: 北邊洞穴盧安達的幻影圖，要 Base 160。海灘地洞 2 樓 248, 254 的藍色圖騰摸一下就進去。怪的血約 70 萬，單下三千，打滿一定數量會出王，看到就飛走。鐵匠帶隊沒有實測，級數比坦克帶隊晚一點（推論）。

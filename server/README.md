@@ -7,6 +7,7 @@
 - `docker-compose.yml`：兩個服務 `db`、`rathena`，以及要掛進容器的設定和 SQL。連接埠 login 6900、char 6121、map 5121，只開在 127.0.0.1。
 - `rathena.Dockerfile`：在 Ubuntu 上用 CMake 編譯 rAthena，`PACKETVER` 是建置參數。
 - `start.sh`：容器內依序啟動 login、char、map 三個伺服器，任何一個結束就把其他的正常停止。
+- `start_rathena.bat`、`stop_rathena.bat`：雙擊啟動、停止這兩個容器。`rathena.bat`：用 `dist/ro_client.exe` 連上來。
 - `conf/`：覆寫 rAthena 設定，見 [conf/README.md](conf/README.md)。
 - `db/`：要放進 rAthena `db/import/` 的資料，見 [db/README.md](db/README.md)。
 - `npc/`：測試用 NPC 腳本，見 [npc/README.md](npc/README.md)。

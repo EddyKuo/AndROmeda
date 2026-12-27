@@ -1,0 +1,132 @@
+# yaml-language-server: $schema=../../schemas/job.schema.json
+# ============================================================================
+# 跆拳少年少女 → 悟靈士 → 獵靈士 → 契靈士（靈擊）
+#
+# 三轉用艾斯帕接艾斯核。四轉用靈魂聚集把靈魂補滿，再放死靈淨化：
+# 身上的靈魂越多越痛，會一次全部用掉，所以至少存到 15 顆才放。
+# 這些招的屬性跟著武器走，想換屬性就自己放溫暖的風：
+#   1 級地、2 級風、3 級水、4 級火、5 級念、6 級暗、7 級聖
+# 四轉的符咒要用渡靈符，身上有才放。前面有 # 的預設不放。
+# 一轉（跆拳）靠普攻接迴旋踢。轉成悟靈士後腳技就不能用了。
+# 還沒學會的技能會自動略過。不想用的招，在那幾行前面加 #。
+# ============================================================================
+
+combat:
+  preferred_distance: 5
+  max_distance: 9
+  kite_when_closer_than: 2
+  basic_attack_fallback: true   # 一轉只有普攻和腳技
+
+buffs:
+  - skill: 凱阿希               # 二轉，被打時用 SP 回 HP
+    use_learned_max: true
+    sp_above: 50%
+    when_status_missing: [凱阿希]
+
+  - skill: 靈魂蓄積             # 三轉，自動生靈魂。開著再放會關掉
+    use_learned_max: true
+    sp_above: 40%
+    when_status_missing: [靈魂蓄積]
+
+  - skill: 靈魂收割             # 三轉，打怪時有機率多拿靈魂
+    use_learned_max: true
+    sp_above: 40%
+    when_status_missing: [靈魂收割]
+    only_when_safe: true
+
+  - skill: 靈魂聚集             # 四轉，一次補滿靈魂。沒有靈魂蓄積時，伺服器不讓放
+    use_learned_max: true
+    sp_above: 20%
+    spirits_below: 5
+    when_status_active: [靈魂蓄積]
+
+  - skill: 迴旋準備             # 一轉用
+    use_learned_max: true
+    when_status_missing: [迴旋準備]
+  - skill: 法師符             # 四轉，魔法攻擊力上升。用一張符
+    use_learned_max: true
+    sp_above: 30%
+    when_status_missing: [法師符]
+
+combo_skills:
+  - skill: 迴旋踢               # 一轉，踢周圍 2 格
+    use_learned_max: true
+    after_skill: 迴旋準備
+    sp_above: 10%
+
+attack_skills:
+  # 四轉，以自己為中心 6 格
+  - skill: 死靈淨化
+    use_learned_max: true
+    sp_above: 10%
+    spirits_at_least: 15
+
+  # 三轉
+  - skill: 四方五行陣         # 四轉，用 35 點 AP。要先放過玄武符
+    use_learned_max: true
+    sp_above: 30%
+    ap_above: 34
+  - skill: 四方神符           # 四轉，一次 3 張符，前面放過的符越多打越多下
+    use_learned_max: true
+    sp_above: 20%
+    when_status_active: [EFST_T_FOURTH_GOD, EFST_T_FIVETH_GOD]
+  - skill: 玄武符             # 四轉，地面範圍
+    use_learned_max: true
+    sp_above: 20%
+    when_status_active: [EFST_T_THIRD_GOD]
+  - skill: 朱雀符             # 四轉，範圍
+    use_learned_max: true
+    sp_above: 20%
+    when_status_active: [EFST_T_SECOND_GOD]
+  - skill: 白虎符             # 四轉，以自己為中心的範圍
+    use_learned_max: true
+    sp_above: 20%
+    when_status_active: [EFST_T_FIRST_GOD]
+  - skill: 青龍符             # 四轉，單體。青龍、白虎、朱雀、玄武照順序放，威力會往上加
+    use_learned_max: true
+    sp_above: 15%
+  - skill: 艾斯敦               # 打昏中型怪 1.5 秒，靠近的怪才不會打斷後面 1 秒多的詠唱
+    use_learned_max: true
+    sp_above: 20%
+    target_sizes: [中型]
+    dist_range: [0, 4]
+    target_status_missing: [昏迷]
+    cooldown_sec: 1.5
+
+  - skill: 艾斯核               # 放過艾斯帕才能用，打周圍 4 格
+    use_learned_max: true
+    sp_above: 20%
+    spirits_at_least: 1
+    when_status_active: [EFST_USE_SKILL_SP_SPA]
+
+  - skill: 邪靈爆炸           # 三轉，範圍
+    use_learned_max: true
+    sp_above: 40%
+    min_safe_hits: 3
+    target_elements: [無, 水, 地, 火, 風, 毒, 聖, 念]
+  - skill: 艾斯哈             # 三轉。用一顆靈魂，單體
+    use_learned_max: true
+    sp_above: 15%
+    spirits_at_least: 5
+  - skill: 艾斯帕               # 學滿 10 級前，每次要用掉一顆靈魂
+    use_learned_max: true
+    sp_above: 15%
+
+  # 二轉：艾斯提只對小型有效，中型大型用艾斯敦。艾斯麻要先打中一次才能用
+  - skill: 艾斯麻
+    use_learned_max: true
+    sp_above: 15%
+    when_status_active: [艾斯麻]
+
+  - skill: 艾斯提
+    use_learned_max: true
+    sp_above: 15%
+    target_sizes: [小型]
+
+  - skill: 艾斯敦
+    use_learned_max: true
+    sp_above: 15%
+  - skill: 竊魂平安符         # 四轉，打怪還會回 SP，所以 SP 少時才用
+    use_learned_max: true
+    sp_below: 40%
+

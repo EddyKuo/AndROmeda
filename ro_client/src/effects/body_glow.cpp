@@ -1,7 +1,7 @@
 #include "effects/body_glow.hpp"
 
 #include "render/gl.hpp"
-#include "render/sprite_filter_gl.hpp" // smooth58
+#include "render/image_textures.hpp"
 
 #include <algorithm>
 #include <cmath>
@@ -193,7 +193,6 @@ GLuint compile(GLenum type, const char* source) {
 } // namespace
 
 BodyGlowDraw::~BodyGlowDraw() {
-    if (texture_) glDeleteTextures(1, &texture_);
     if (vbo_) glDeleteBuffers(1, &vbo_);
     if (vao_) glDeleteVertexArrays(1, &vao_);
     if (program_) glDeleteProgram(program_);
@@ -233,7 +232,6 @@ void BodyGlowDraw::ensure_program() {
     glEnableVertexAttribArray(0);
     glVertexAttribPointer(1, 2, GL_FLOAT, GL_FALSE, 5 * sizeof(float), reinterpret_cast<const void*>(3 * sizeof(float)));
     glEnableVertexAttribArray(1);
-    glGenTextures(1, &texture_);
 }
 
 void BodyGlowDraw::draw(const ro::RasterImage& image, Vec3 feet, float scale, const std::vector<body_glow::Copy>& copies,
@@ -241,10 +239,9 @@ void BodyGlowDraw::draw(const ro::RasterImage& image, Vec3 feet, float scale, co
     if (copies.empty() || !image.image.width || !image.image.height) return;
     ensure_program();
     gl::glActiveTexture(GL_TEXTURE0);
-    glBindTexture(GL_TEXTURE_2D, texture_);
     // smooth58: the copies follow the sprite filter switch as the body does.
     const auto feet_eye = transform(view, {feet[0], feet[1], feet[2], 1});
-    sprite_filter::upload(image.image, sprite_filter::choose(sprite_filter::smooth(),
+    image_textures().bind(image.image, sprite_filter::choose(sprite_filter::smooth(),
                                                              sprite_filter::pixels_per_texel(
                                                                  scale, projection[5], feet_eye[2],
                                                                  sprite_filter::viewport_height())));

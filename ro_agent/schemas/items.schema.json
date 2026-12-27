@@ -1,0 +1,807 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "ro-agent 物品設定 items.yaml",
+  "$defs": {
+    "AutoPotions": {
+      "additionalProperties": false,
+      "properties": {
+        "enabled": {
+          "default": false,
+          "description": "true＝補血藥水買哪種、買幾瓶自動算：比較每瓶的回血量、重量和價錢，再看最大 HP、負重和身上的錢。要寫 home 才知道價錢。自己在 each 或 supplies 寫了補血藥水要買幾瓶時，照寫的買，不自動選。",
+          "type": "boolean"
+        },
+        "weight_pct": {
+          "default": 35,
+          "description": "補血藥水最多占負重上限的百分之幾，只寫數字。實際帶多少看打怪時喝多快、撿多重，剛好和背包一起用完。還不知道喝多快的第一趟看 first_trip_pct。",
+          "maximum": 100,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "zeny_pct": {
+          "default": 50,
+          "description": "一趟最多花掉可用 Zeny 的百分之幾，只寫數字。500 Zeny 以內不受這個限制；打轉職任務那隻很耐打的怪時至少用 70%，進長時間的試煉前可以全部花掉。",
+          "maximum": 100,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "first_trip_pct": {
+          "default": 20,
+          "description": "還不知道喝多快的第一趟，補血藥水最多占負重上限的百分之幾。weight_pct 比較小時照 weight_pct。",
+          "maximum": 100,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "keep_after_death": {
+          "default": 5,
+          "description": "復活後先喝藥水補滿血時，每一種至少留幾瓶給路上用。",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "eat_found": {
+          "default": false,
+          "description": "true＝怪掉的食物和飲料撿到就吃，先吃完再喝買來的藥水。補太少的、賣給商店比較划算的不吃，拿去賣。靠技能打怪的職業也吃補 SP 的。自己在 each 寫了怎麼處理的，照寫的。enabled 是 false 也照樣有用。",
+          "type": "boolean"
+        },
+        "never_eat": {
+          "default": [],
+          "description": "撿到也不吃的食物，例如 [蜂膠, 草莓]。寫在這裡的不會因此賣掉，照原本的規則存倉或賣。",
+          "items": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "minLength": 1,
+                "type": "string"
+              }
+            ]
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "Boosts": {
+      "additionalProperties": false,
+      "properties": {
+        "enabled": {
+          "default": false,
+          "description": "true＝自動買、自動喝戰鬥用的藥水。會普攻的職業喝加速藥水（集中、覺醒、菠色克），買等級和職業能喝的最好一種，打怪時沒有加速效果就喝。只靠法術的職業 60 級起買藍色糖漿補 SP。要寫 home 才知道哪裡有賣。",
+          "type": "boolean"
+        },
+        "zeny_pct": {
+          "default": 5,
+          "description": "一趟最多花掉可用 Zeny 的百分之幾，只寫數字。買不起就買差一級的。",
+          "maximum": 100,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "speed": {
+          "default": [
+            657,
+            656,
+            645
+          ],
+          "description": "買哪幾種加速藥水，最想喝的寫前面。職業或等級不能喝的自動略過。[]＝都不買也不喝。",
+          "items": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "minLength": 1,
+                "type": "string"
+              }
+            ]
+          },
+          "type": "array"
+        },
+        "carry": {
+          "default": 2,
+          "description": "加速藥水帶幾瓶出門。一瓶有效半小時，死掉就沒了，所以多帶一瓶。",
+          "maximum": 100,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "syrups": {
+          "default": 10,
+          "description": "只靠法術的職業，藍色糖漿最多帶幾瓶。0＝不買。",
+          "maximum": 500,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "foe_sp_below": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "pattern": "^(100|[1-9]?[0-9])%$",
+              "type": "string"
+            }
+          ],
+          "default": {
+            "value": 60,
+            "percent": true
+          },
+          "description": "打轉職任務指定的怪時，SP 低於這個值就喝藍色糖漿，不必等到快用完。"
+        },
+        "foe_syrups": {
+          "default": 9,
+          "description": "去打任務怪的路上，藍色糖漿至少留幾瓶給那隻怪。多的才在路上喝，SP 低於 15% 時喝。",
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "Cart": {
+      "additionalProperties": false,
+      "properties": {
+        "enabled": {
+          "default": false,
+          "description": "true＝使用手推車。",
+          "type": "boolean"
+        },
+        "refill_to_bag": {
+          "additionalProperties": {
+            "$ref": "#/$defs/CartRefill"
+          },
+          "default": {},
+          "description": "從手推車補到身上的物品。",
+          "type": "object"
+        },
+        "put_loot_when_bag_weight_above": {
+          "default": 48,
+          "description": "負重超過百分之幾，就把戰利品放進手推車。",
+          "maximum": 100,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "potions_hp_times": {
+          "default": [
+            4,
+            10
+          ],
+          "description": "〔微調〕藥水自動選時，身上的補不到最大 HP 的幾倍就從手推車拿，拿到幾倍為止。寫 [最少, 補到]。",
+          "items": {
+            "minimum": 0,
+            "type": "integer"
+          },
+          "maxItems": 2,
+          "minItems": 2,
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "CartRefill": {
+      "additionalProperties": false,
+      "properties": {
+        "bag_min": {
+          "default": 0,
+          "description": "身上少於幾個就從手推車拿。",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "bag_keep": {
+          "default": 0,
+          "description": "拿到身上有幾個。",
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "CraftArrows": {
+      "additionalProperties": false,
+      "properties": {
+        "enabled": {
+          "default": false,
+          "description": "true＝用撿到的材料做箭。弓箭手系會製作箭矢這個技能才有用：回城買箭以前先做，練功時箭快用完也做。箭比材料值錢才做，不然材料照樣賣掉；之後的練功地圖用得到的先存倉庫。還沒學會時自己去解製箭任務。在 each 寫了某樣材料怎麼處理，就照寫的。",
+          "type": "boolean"
+        }
+      },
+      "type": "object"
+    },
+    "EachItem": {
+      "anyOf": [
+        {
+          "enum": [
+            "sell",
+            "store",
+            "keep",
+            "skip"
+          ],
+          "type": "string"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "do": {
+              "anyOf": [
+                {
+                  "enum": [
+                    "sell",
+                    "store",
+                    "keep",
+                    "skip"
+                  ],
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "多的怎麼辦：sell＝賣掉，store＝存倉，keep＝留在身上，skip＝不撿。只有這一項時可寫成 熊掌: sell。"
+            },
+            "min": {
+              "anyOf": [
+                {
+                  "minimum": 0,
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "身上少於幾個就回城補。沒寫＝不會為了它回城。"
+            },
+            "keep": {
+              "anyOf": [
+                {
+                  "minimum": 0,
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "出城時帶幾個，先從倉庫拿，多的才賣或存。沒寫＝和 buy_to 一樣。"
+            },
+            "buy_to": {
+              "anyOf": [
+                {
+                  "minimum": 0,
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "倉庫不夠時買到幾個。沒寫＝不花錢買。"
+            },
+            "max_price": {
+              "anyOf": [
+                {
+                  "minimum": 0,
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "一個最多出多少 Zeny，比這貴就不買。0＝不限制。沒寫＝home 那個城的賣價，最多貴到 items 的 max_price_pct。"
+            }
+          },
+          "type": "object"
+        }
+      ]
+    },
+    "GearCare": {
+      "additionalProperties": false,
+      "properties": {
+        "enabled": {
+          "default": false,
+          "description": "true＝自動換裝和買裝。背包裡比身上好、現在能穿的就換上，等級還沒到的先存倉庫；補給買完還有多的錢，就在 home 那個城買一件明顯比較好的來穿。身上有插卡、附加能力的不換。equip_rules 寫了哪隻手，或這裡寫了那件裝備怎麼處理，就照寫的，不自動換。要買裝得開 town_service。",
+          "type": "boolean"
+        },
+        "zeny_pct": {
+          "default": 50,
+          "description": "買裝備最多花掉多出來的錢的百分之幾，只寫數字。0＝只換撿到的，不買。多出來的錢＝身上的錢，扣掉保留金、再補一趟補給、修理和轉職任務要用的。還在存轉職的錢時，明顯比較好的武器也會買，但價錢要賺得回來。那個部位什麼都沒穿時，不先扣下一趟補給的錢；攻擊力差很多的武器，和試煉前要換的裝備，不受這個比例限制。",
+          "maximum": 100,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "per_trip": {
+          "default": 1,
+          "description": "回城一趟最多換幾件更好的裝備，1 或 2。身上空著的部位不算，錢夠就一次買齊。",
+          "maximum": 2,
+          "minimum": 1,
+          "type": "integer"
+        },
+        "better_weapon_pct": {
+          "default": 20,
+          "description": "攻擊力要高百分之幾，才花錢買新武器。只寫數字，另外至少要多 10。",
+          "maximum": 200,
+          "minimum": 1,
+          "type": "integer"
+        },
+        "better_armour_pct": {
+          "default": 30,
+          "description": "防禦力要高百分之幾，才花錢買新防具。只寫數字，另外至少要多 4。",
+          "maximum": 200,
+          "minimum": 1,
+          "type": "integer"
+        },
+        "save_for_better_pct": {
+          "default": 50,
+          "description": "多花百分之幾以內就有更好的，先存錢等那一件。只寫數字，0＝不等，買得起的就買。",
+          "maximum": 300,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "other_towns_from_level": {
+          "default": 40,
+          "description": "Base 幾級起可以坐免費傳送師去別的城買武器，那裡的要好很多才去。0＝只在 home 買。",
+          "maximum": 275,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "fetch_weapon_times": {
+          "default": 2,
+          "description": "店裡買得起的武器，攻擊力是手上的幾倍，才專程從練功地圖回城買。0＝不專程回去，補給時順便買。",
+          "maximum": 10,
+          "minimum": 0,
+          "type": "number"
+        },
+        "card_slot_points": {
+          "default": 3,
+          "description": "〔微調〕比較裝備時，一個卡片洞算幾點攻擊或防禦。",
+          "maximum": 50,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "effect_points": {
+          "default": 20,
+          "description": "〔微調〕身上那件有特殊效果時多算幾點，免得被數字高一點的換掉。",
+          "maximum": 200,
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "Identify": {
+      "additionalProperties": false,
+      "properties": {
+        "enabled": {
+          "default": false,
+          "description": "true＝沒鑑定的裝備先用放大鏡鑑定，再依規則賣掉或存倉；倉庫裡沒鑑定的也會分批拿出來鑑定。放大鏡一個 40 Zeny，一個鑑定一件，自動買。有學鑑定技能時用技能，不買放大鏡。要開 town_service。",
+          "type": "boolean"
+        },
+        "carry": {
+          "default": 10,
+          "description": "身上備幾個放大鏡，用掉一半才補。",
+          "maximum": 100,
+          "minimum": 1,
+          "type": "integer"
+        },
+        "per_trip": {
+          "default": 30,
+          "description": "回城一趟最多鑑定幾件，連倉庫裡的一起算。沒鑑定完的下一趟再做。",
+          "maximum": 300,
+          "minimum": 1,
+          "type": "integer"
+        },
+        "zeny_pct": {
+          "default": 25,
+          "description": "買放大鏡最多花掉可用 Zeny 的百分之幾，只寫數字。",
+          "maximum": 100,
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "Pickup": {
+      "additionalProperties": false,
+      "properties": {
+        "default": {
+          "enum": [
+            "normal",
+            "skip"
+          ],
+          "type": "string",
+          "default": "normal",
+          "description": "normal＝沒列出的都撿，skip＝沒列出的都不撿。"
+        },
+        "priority_categories": {
+          "default": [],
+          "description": "最先撿的種類，例如 [card]。",
+          "items": {
+            "enum": [
+              "card",
+              "equipment",
+              "healing",
+              "ammo",
+              "material"
+            ],
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "priority_items": {
+          "default": [],
+          "description": "最先撿的物品，不看重量和價錢，也不賣。想賣其中一種，在 each 寫 名稱: sell。",
+          "items": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "minLength": 1,
+                "type": "string"
+              }
+            ]
+          },
+          "type": "array"
+        },
+        "skip_items": {
+          "default": [],
+          "description": "〔舊寫法〕請改在 each 寫 名稱: skip。不撿的物品。",
+          "items": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "minLength": 1,
+                "type": "string"
+              }
+            ]
+          },
+          "type": "array"
+        },
+        "zeny_per_weight": {
+          "default": [
+            1,
+            100
+          ],
+          "description": "by_worth 開著時，每 1 重量要賣得到多少 Zeny 才撿，寫 [背包空的時候, 背包快滿的時候]。中間慢慢調高。",
+          "items": {
+            "minimum": 1,
+            "type": "integer"
+          },
+          "maxItems": 2,
+          "minItems": 2,
+          "type": "array"
+        },
+        "take_all_below_pct": {
+          "default": 30,
+          "description": "by_worth 開著時，負重不到百分之幾就當背包是空的，超過才越撿越挑。只寫數字，最多 60。",
+          "maximum": 60,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "leave_below_zeny": {
+          "default": 500,
+          "description": "by_worth 開著時，總共賣不到多少錢的，錢多的人不停下來撿。門檻是身上的錢的兩萬分之一，最多到這個數。",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "last_slot_zeny": {
+          "default": 2000,
+          "description": "〔微調〕by_worth 開著時，背包格子快用完，身上還沒有的東西要賣得到多少才撿。",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "by_worth": {
+          "default": false,
+          "description": "true＝看重量和商店的收購價決定撿不撿：背包越滿越挑，又重又便宜的留在地上。卡片、稀有的東西、priority_items、補給、任務要的，和自己在 each 寫了 keep 的一律撿。要開 town_service。",
+          "type": "boolean"
+        }
+      },
+      "type": "object"
+    },
+    "SkillItems": {
+      "additionalProperties": false,
+      "properties": {
+        "enabled": {
+          "default": false,
+          "description": "true＝自動買技能要用掉的東西：石頭、符咒、特製合金陷阱、藍色魔力礦石、燃料。只買方案裡用到、已經學會的技能要的，而且 home 那個城有賣。用完不會特地回城，那一招先跳過。自己在 each 寫了數量的照寫的。",
+          "type": "boolean"
+        },
+        "zeny_pct": {
+          "default": 15,
+          "description": "一趟最多花掉可用 Zeny 的百分之幾，只寫數字。",
+          "maximum": 100,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "casts": {
+          "default": 200,
+          "description": "每一種帶夠放幾次技能的份量。",
+          "maximum": 2000,
+          "minimum": 1,
+          "type": "integer"
+        },
+        "weight_pct": {
+          "default": 4,
+          "description": "〔微調〕每一種最多占負重上限的百分之幾，只寫數字。",
+          "maximum": 30,
+          "minimum": 1,
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "Supply": {
+      "additionalProperties": false,
+      "properties": {
+        "min": {
+          "default": 0,
+          "description": "身上少於幾個就回城補。",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "keep": {
+          "default": 0,
+          "description": "出城時要帶幾個。",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "buy_to": {
+          "default": 0,
+          "description": "倉庫不夠時買到幾個。0＝不花錢買。",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "max_price": {
+          "default": 0,
+          "description": "一個最多出多少 Zeny，比這貴就不買。0＝不限制。",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "excess": {
+          "default": "store",
+          "description": "多出來的：store＝存倉，keep＝留在身上。",
+          "enum": [
+            "store",
+            "keep"
+          ],
+          "type": "string"
+        }
+      },
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "each": {
+      "additionalProperties": {
+        "$ref": "#/$defs/EachItem"
+      },
+      "default": {},
+      "description": "一樣東西一行，要帶幾個、買到幾個、賣掉、存倉或不撿。例如 { 箭矢: { buy_to: 1500 }, 熊掌: sell }。\"@食物\"、\"@精煉材料\" 這種是一整類，有哪些看 範本/存賣清單.txt，只能寫 sell、store、keep 或 skip。\"@equipment\" 是沒穿的裝備，\"@others\" 是其他所有的東西，這兩個只能寫 sell、store 或 keep。單一物品的那一行優先於它的分類，分類優先於這兩個。和下面的清單都寫到同一樣時，以這裡為準。",
+      "type": "object"
+    },
+    "pickup": {
+      "$ref": "#/$defs/Pickup",
+      "default": {
+        "default": "normal",
+        "priority_categories": [],
+        "priority_items": [],
+        "skip_items": [],
+        "zeny_per_weight": [
+          1,
+          100
+        ],
+        "take_all_below_pct": 30,
+        "leave_below_zeny": 500,
+        "last_slot_zeny": 2000,
+        "by_worth": false
+      },
+      "description": "撿東西的規則。"
+    },
+    "max_price_pct": {
+      "default": 120,
+      "description": "在 each 沒寫 max_price 的東西，店裡賣到平常價錢的百分之幾以上就不買。只寫數字，120 是貴兩成。",
+      "maximum": 1000,
+      "minimum": 100,
+      "type": "integer"
+    },
+    "ammo_zeny_pct": {
+      "default": 50,
+      "description": "彈藥最多花掉可用 Zeny 的百分之幾，剩下的才買藥水，只寫數字。存轉職的錢時只用它的五分之二。",
+      "maximum": 100,
+      "minimum": 1,
+      "type": "integer"
+    },
+    "wings_zeny_pct": {
+      "default": 25,
+      "description": "蒼蠅翅膀和蝴蝶翅膀，一趟各自最多花掉可用 Zeny 的百分之幾，只寫數字。",
+      "maximum": 100,
+      "minimum": 0,
+      "type": "integer"
+    },
+    "default_excess": {
+      "default": "store",
+      "description": "〔舊寫法〕請改在 each 寫 \"@others\"。沒列出的戰利品：store＝存倉，keep＝留在身上。",
+      "enum": [
+        "store",
+        "keep"
+      ],
+      "type": "string"
+    },
+    "equipment": {
+      "anyOf": [
+        {
+          "enum": [
+            "sell",
+            "store",
+            "keep"
+          ],
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "〔舊寫法〕請改在 each 寫 \"@equipment\"。沒穿的裝備：sell＝賣掉，store＝存倉，keep＝留在身上。有精煉、插卡、附加能力、綁定、租用、鎖定，或 equip_rules 用到的一律不賣，照 default_excess 處理。空白＝不賣，照 default_excess 處理。"
+    },
+    "supplies": {
+      "additionalProperties": {
+        "$ref": "#/$defs/Supply"
+      },
+      "default": {},
+      "description": "〔舊寫法〕請改在 each 寫數量。隨身補給。",
+      "type": "object"
+    },
+    "potions": {
+      "$ref": "#/$defs/AutoPotions",
+      "default": {
+        "enabled": false,
+        "weight_pct": 35,
+        "zeny_pct": 50,
+        "first_trip_pct": 20,
+        "keep_after_death": 5,
+        "eat_found": false,
+        "never_eat": []
+      },
+      "description": "自動選補血藥水。"
+    },
+    "boosts": {
+      "$ref": "#/$defs/Boosts",
+      "default": {
+        "enabled": false,
+        "zeny_pct": 5,
+        "speed": [
+          657,
+          656,
+          645
+        ],
+        "carry": 2,
+        "syrups": 10,
+        "foe_sp_below": "60%",
+        "foe_syrups": 9
+      },
+      "description": "自動買和喝加速藥水、補 SP 的藥水。"
+    },
+    "skill_items": {
+      "$ref": "#/$defs/SkillItems",
+      "default": {
+        "enabled": false,
+        "zeny_pct": 15,
+        "casts": 200,
+        "weight_pct": 4
+      },
+      "description": "自動買技能要用掉的東西。"
+    },
+    "identify": {
+      "$ref": "#/$defs/Identify",
+      "default": {
+        "enabled": false,
+        "carry": 10,
+        "per_trip": 30,
+        "zeny_pct": 25
+      },
+      "description": "鑑定沒鑑定的裝備。"
+    },
+    "craft_arrows": {
+      "$ref": "#/$defs/CraftArrows",
+      "default": {
+        "enabled": false
+      },
+      "description": "用撿到的材料做箭。"
+    },
+    "gear": {
+      "$ref": "#/$defs/GearCare",
+      "default": {
+        "enabled": false,
+        "zeny_pct": 50,
+        "per_trip": 1,
+        "better_weapon_pct": 20,
+        "better_armour_pct": 30,
+        "save_for_better_pct": 50,
+        "other_towns_from_level": 40,
+        "fetch_weapon_times": 2.0,
+        "card_slot_points": 3,
+        "effect_points": 20
+      },
+      "description": "自動換裝和買裝。"
+    },
+    "cart": {
+      "$ref": "#/$defs/Cart",
+      "default": {
+        "enabled": false,
+        "refill_to_bag": {},
+        "put_loot_when_bag_weight_above": 48,
+        "potions_hp_times": [
+          4,
+          10
+        ]
+      },
+      "description": "手推車。"
+    },
+    "sell_whitelist": {
+      "default": [],
+      "description": "〔舊寫法〕請改在 each 寫 名稱: sell。可以賣給商店的普通物品。沒列在這裡的不賣。",
+      "items": {
+        "anyOf": [
+          {
+            "type": "integer"
+          },
+          {
+            "minLength": 1,
+            "type": "string"
+          }
+        ]
+      },
+      "type": "array"
+    },
+    "sell_others": {
+      "default": false,
+      "description": "〔舊寫法〕請改在 each 寫 \"@others\": sell。true＝沒列出的普通物品也賣。卡片、精煉過的、綁定的、補給和正在用的東西不賣，裝備看 equipment。",
+      "type": "boolean"
+    },
+    "sell_others_below_zeny": {
+      "default": 0,
+      "description": "回城時身上的 Zeny 少於這個數，那一趟就把沒列出的普通材料也賣掉，不存倉。0＝不這樣做。寶石也賣，倉庫裡的寶石會領出來賣。礦石、精煉用的金屬照樣存倉。",
+      "minimum": 0,
+      "type": "integer"
+    },
+    "groups": {
+      "additionalProperties": {
+        "enum": [
+          "sell",
+          "store",
+          "keep",
+          "skip"
+        ],
+        "type": "string"
+      },
+      "default": {},
+      "description": "由 each 裡「@分類」那幾行寫成，不用自己寫。",
+      "type": "object"
+    },
+    "clear_storage": {
+      "default": false,
+      "description": "true＝倉庫裡依 each 可以賣、整疊值 1,000 Zeny 以上的東西，回城時領出來賣，一趟最多 10 種。倉庫裡的裝備和卡片不動。",
+      "type": "boolean"
+    },
+    "more_supplies_weight_pct": {
+      "default": [
+        8,
+        15
+      ],
+      "description": "〔微調〕彈藥和蒼蠅翅膀用得快、又沒有自己寫數量時會多買，最多占負重上限的百分之幾。寫 [彈藥, 蒼蠅翅膀]。",
+      "items": {
+        "maximum": 100,
+        "minimum": 0,
+        "type": "integer"
+      },
+      "maxItems": 2,
+      "minItems": 2,
+      "type": "array"
+    }
+  },
+  "type": "object"
+}

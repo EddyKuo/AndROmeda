@@ -5,6 +5,7 @@ AndROmeda（仙女座）是非官方的 Ragnarok Online 專案，包含：
 - **`ro_client`**：C++20、SDL3、OpenGL 寫的遊戲客戶端，讀 twRO（台灣仙境傳說）的遊戲資源，介面和 NPC 對話都是繁體中文。
 - **`ro_server`**：C#（.NET 10）寫的伺服器，資料存 PostgreSQL，還在開發中。
 - **`ro_city`**：把城市、野外和迷宮換成 3D 模型的繪圖函式庫，附 Blender 建模腳本、匯出工具和檢視器。
+- **`ro-agent`**：自動遊玩程式，會自己打怪撿物、回城買賣、換地圖和轉職，規則寫在一個 YAML 檔裡。
 - **`ro_studio`**：遊戲資源瀏覽器，可以試穿紙娃娃、匯出 PNG。
 
 client 也可以連自己架的 [rAthena](https://github.com/rathena/rathena)（PACKETVER 20260219）。除了原版的玩法，另外加了 GPS 自動尋路、HD-2D 畫面效果、AI 放大的 HD 材質，還有一套讓程式自動操作 client 的測試介面。名字取自仙女座：「仙女」呼應「仙境傳說」，英文名中間藏著 RO。
@@ -17,7 +18,7 @@ client 也可以連自己架的 [rAthena](https://github.com/rathena/rathena)（
 
 > **這是愛好者專案，不是官方產品。** Ragnarok Online 是 Gravity Co., Ltd. 的商標，本專案和 Gravity、twRO 營運商都沒有關係。repo 裡沒有任何遊戲資源（GRF、圖片、音效），要自己從官方下載 twRO。本專案只連自己架的伺服器，**不能也不該拿去連官方伺服器**。截圖裡的遊戲畫面 © Gravity Co., Ltd. & Lee MyoungJin (studio DTDS)。
 
-**想玩**：[最快的開始方式](#最快的開始方式) · [安裝與建置](#安裝與建置) · [使用方法](#使用方法) · [畫面與特效](#畫面與特效的改進) · [3D 重製地圖](#3d-重製地圖)
+**想玩**：[最快的開始方式](#最快的開始方式) · [安裝與建置](#安裝與建置) · [使用方法](#使用方法) · [自動遊玩 ro-agent](#自動遊玩-ro-agent) · [畫面與特效](#畫面與特效的改進) · [3D 重製地圖](#3d-重製地圖)
 
 **找文件**：[文件總索引](docs/README.md) · [從研究到執行檔](docs/2-dev/202-from-research-to-programs.md) · [建出全部執行檔](docs/2-dev/25-programs/251-programs-overview-and-build.md) · [命令列參數](docs/1-guide/108-command-line-reference.md) · [每支程式的設計](docs/2-dev/README.md#25-程式設計文件)
 
@@ -31,8 +32,9 @@ client 也可以連自己架的 [rAthena](https://github.com/rathena/rathena)（
 | 看 3D 重製地圖 | 再加 Blender 5.3 | 安裝 1～3，再照 [3D 重製地圖](#3d-重製地圖) 自己建出來 |
 | 在自己電腦上玩 | 再加 Docker Desktop | 安裝 1～5，用 rAthena |
 | 試 C# 伺服器、自己寫劇情 | 再加 .NET SDK 10 | 安裝 1～3，再看 [自研伺服器](#自研伺服器-ro_server) |
+| 讓角色自己練功、打寶 | 先能用 `ro_server` 玩 | 看 [自動遊玩 ro-agent](#自動遊玩-ro-agent) |
 
-每次要玩時只要做兩件事：啟動伺服器、打開 client。
+每次要玩時只要做兩件事：啟動伺服器、打開 client。用 ro-agent 時它會自己打開 client。
 
 ## 和原版 twRO 的差異
 
@@ -63,6 +65,7 @@ client 也可以連自己架的 [rAthena](https://github.com/rathena/rathena)（
 | 小地圖標記 | 顯示 NPC 和傳送點，連 `ro_server` 時也標出同地圖的 MVP 和小王 |
 | 離線看地圖 | `--map prontera` 不連伺服器也能逛任何一張地圖 |
 | `ro_studio` | GRF 瀏覽、紙娃娃試穿、物品列表、匯出 PNG |
+| 自動遊玩 | `ro-agent` 操作角色打怪、買賣、換地圖、轉職和組隊，遊戲裡有面板可以隨時暫停。見 [自動遊玩 ro-agent](#自動遊玩-ro-agent) |
 | 自動測試介面 | `--control` 讓程式（或 AI 代理）讀狀態、送滑鼠鍵盤、截圖。79 個職業、1,137 個技能都用它自動施放並截圖驗證過 |
 
 **和原版不一樣、還沒做完的：**
@@ -79,7 +82,7 @@ client 也可以連自己架的 [rAthena](https://github.com/rathena/rathena)（
 
 `ro_server/` 是用 C#（.NET 10）寫的伺服器，login、char、map 跑在同一個程式裡，資料存在 PostgreSQL。遊戲規則以 rAthena Renewal 為準。遊戲資料和 NPC 腳本直接讀 `upstream/rathena`，協定同樣是 PACKETVER 20260219 Main，所以 `ro_client` 不用改就能連。目前還在開發，正式遊玩請用 rAthena。
 
-目前進度（2026-12-23）：
+目前進度（2026-12-27）：
 
 - 一轉到四轉的技能都做了，其中一部分和 rAthena 同時開起來比對過；做不到的記成可接受的差異並寫明原因（[技能涵蓋](docs/4-status/42-coverage/423-server-skills-coverage.md)）。
 - 普隆德拉、依斯魯得、吉芬、斐揚、夢羅克、艾爾貝塔六個城鎮的 NPC 腳本，自動爬行對話後語句涵蓋率 84.8%、分支 73.2%。
@@ -92,7 +95,7 @@ client 也可以連自己架的 [rAthena](https://github.com/rathena/rathena)（
 - 騎商城坐騎時不能用技能和普通攻擊，騎狼只能用狼的技能，跟 rAthena 相同。
 - 商城、限量商店和輪盤任何一步失敗都整筆還原，不會只扣錢不給東西。
 - 關機時先關掉連線，等玩家最後的動作和跨地圖交易存好，才做最後一次存檔；連接埠被占用時立刻停下並顯示原因。
-- 自動測試 6,335 個，分在 7 個測試專案，都在本機跑。每個測試檔驗證什麼，見 [ro_server/tests](ro_server/tests/README.md)。
+- 自動測試 6,432 個，分在 7 個測試專案，都在本機跑。每個測試檔驗證什麼，見 [ro_server/tests](ro_server/tests/README.md)。
 
 | 免費傳送師的選單 | 商城 |
 | --- | --- |
@@ -118,6 +121,108 @@ dist/ro_client.exe --online --host 127.0.0.1 --port 7900
 ```
 
 完整說明見 [ro_server 使用說明](docs/1-guide/102-ro-server-quickstart.md)，怎麼改見 [Server 開發指南](docs/2-dev/22-server/221-server-development.md)。
+
+## 自動遊玩 ro-agent
+
+`ro-agent` 是跟 client 分開執行的 Python 程式。它打開遊戲、登入，然後自己操作角色：打怪、撿東西、喝水、回城買賣、再出門。要去哪裡、賣什麼、留什麼、什麼時候喝藥水，都寫在一個 `設定.yaml`，存檔後一兩秒就生效。
+
+![ro-agent 在克魔島海邊打寶，右邊是遊戲裡的面板](docs/images/agent_hunting.jpg)
+
+> 只能用在自己架設、或明確允許自動遊玩的伺服器。
+
+### 會做的事
+
+| 功能 | 說明 |
+| --- | --- |
+| 打怪、撿物 | 照職業選打法，先打完手上這隻、撿完東西，才找下一隻。附近沒有怪時用蒼蠅翅膀找 |
+| 回城整理 | 負重到門檻或補給快用完就回城：鑑定、存倉、賣、買，再傳送回練功地圖 |
+| 選地圖 | 照職業和等級自己換；也可以只待一張地圖，或自己排一串 |
+| 用補品和技能 | 血量多少喝什麼、少了什麼狀態就補、被圍時飛走。每一條都能改 |
+| 存、賣、留、不撿 | 每樣東西各寫一行，也能整類一起寫，例如 `"@寶石": sell` |
+| 配點 | 照流派點素質和技能，換上撿到的好裝備 |
+| 轉職 | 自己跑一轉到四轉的任務：報名、收集材料、考試、轉職，再回去練功 |
+| 組隊 | 幾個角色自己集合、組隊、跟著隊長換圖，有坦克、輸出、補師、補助四種角色 |
+| 目標 | 練到某個等級、存到一筆錢、收集夠材料，就停下或換另一個方案 |
+| 倒下 | 回存檔點整補，先去較弱的地圖練，升級後再回來 |
+
+### 開始使用
+
+先確認自己能用 `ro_client` 登入伺服器，再做下面三步。從原始碼開始的人，要先打包一次，把 `ro-agent` 資料夾裝進 `dist/`，指令在 [打包與安裝](ro_agent/README.md#打包與安裝)；用現成資料夾玩的人不用裝 Python。
+
+1. 點兩下 `dist/ro-agent/開始.cmd`，選「1 開始玩」。
+2. 選一個範本，輸入角色名稱、伺服器位址（`ro_server` 是 `127.0.0.1:7900`）和帳號密碼。
+3. 遊戲會自己打開、登入、開始。之後再點兩下，選同一個方案就好。
+
+![開始選單](docs/images/agent_menu.png)
+
+想連選單都跳過，在 `設定.yaml` 的 `start` 寫上方案名稱。帳號密碼沒有加密，存在同一個檔案裡，檔案只有你的 Windows 帳號讀得到；要把資料夾給別人時記得清掉。
+
+### 選哪個範本
+
+| 範本 | 適合 |
+| --- | --- |
+| 穩定打寶-近戰、-弓箭、-魔法 | 掛著好幾個小時，賺錢、存材料、慢慢升級。Base 12 以上，第一次用建議選這個 |
+| 全自動 | 從初學者開始，照等級換地圖，轉職也自己去。還沒有從頭到尾跑完過 |
+| 新手練功 | 新角色練到 Job 10，可以接著自動轉職 |
+| 單張地圖、打寶 | 固定待在一張地圖，或等級到了換更賺的 |
+| 存錢、收集材料 | 湊到指定的 Zeny 或材料就停 |
+| 自動組隊 | 每個角色一個帳號，一起練功 |
+
+`範本` 資料夾裡另外有每種職業各一份完整的方案。
+
+### 自己寫方案
+
+最少寫方案名稱、角色和 `route` 三行就能跑，想改什麼再加什麼：
+
+```yaml
+plans:
+  弓手打寶:
+    character: { name: 你的角色名稱 }
+    route:                                       # 等級到了就換下一張
+      - { map: pay_dun00, levels: [20, 75] }     # 斐揚洞穴
+      - { map: cmd_fild04, levels: [75, 200] }   # 克魔島海邊
+    build: 自動                                  # 自動點素質和技能，點了不能復原
+    auto_use:                                    # 由上往下看
+      - { hp_below: 50%, use: [黃色藥水, 紅色藥水] }
+      - { missing: 加速藥水, use: 加速藥水, only_when_fighting: true }
+      - { hp_below: 20%, do: 瞬移 }
+    items:
+      each:
+        "@寶石": sell                            # sell 賣掉、store 存倉、keep 留著、skip 不撿
+        "@精煉材料": store
+        "蒼蠅翅膀 #601": { min: 20, buy_to: 60 } # 少於 20 個就回城補到 60
+```
+
+寫錯時會說第幾行、哪裡錯、可以怎麼改。從頭教起的說明和可以照抄的範例在 [怎麼寫設定檔](docs/1-guide/12-agent-leveling/12f-how-to-write-yaml.md)，每個選項的意思和預設值在 `範本/全部選項.yaml`。
+
+### 看它在做什麼
+
+ro-agent 的視窗有五頁，用滑鼠點或按 1～5 切換：
+
+![總覽：走到哪一步、正在做什麼、每小時經驗、補給夠不夠](docs/images/agent_overview.png)
+
+| 紀錄：每個動作和原因 | 物品：背包裡的東西會賣、會存還是留著 |
+| --- | --- |
+| ![紀錄頁](docs/images/agent_log.png) | ![物品頁](docs/images/agent_items.png) |
+
+「設定」頁列出每個生效的值寫在哪個檔案第幾行，「詳情」頁用來找問題。
+
+| 按鍵 | 作用 |
+| --- | --- |
+| F1、F2、F3 | 開始、暫停、立刻停止 |
+| F4、F5 | 重新讀設定、換方案 |
+| F9 | 換深色或淺色 |
+| Q | 離開 |
+
+遊戲裡按小地圖旁的「Agent」會開關面板，同樣能開始、暫停、停止、換方案和打開設定檔。你自己走一步或放技能，它就先暫停，停手 30 秒後才接著做。不要它自己接回去，就在 `設定.yaml` 寫 `safety: { keep_going: false }`。**Ctrl+Shift+F12** 隨時能強制停止，打字時也有效。
+
+### 測到哪裡
+
+- 用 1 倍經驗、1 倍掉寶跑過長時間打寶：弓箭手在斐揚洞穴 237 分鐘打了 1,087 隻，一次都沒倒下，Zeny 從 50,000 變成 77,494；82 級的騎士和刺客各跑 147 分鐘，也沒倒下（[數字](docs/2-dev/28-agent-testing/results/farm-plans.md)）。
+- 二十條職業路線都從初心者轉到最後一個職業。等級、Zeny 和怪掉的材料是 GM 給的，途中也邊測邊修，所以只證明任務會自己跑完，不代表能從零一路練到四轉（[結果](docs/2-dev/28-agent-testing/results/all-twenty.md)）。
+- 只在本專案的 `ro_server` 上測過。打王的路線還沒實際打過，多數地圖的收入是用伺服器資料估的。
+
+更多說明：[各職業怎麼練](docs/1-guide/12-agent-leveling/README.md) · [穩定打寶](docs/1-guide/12-agent-leveling/12c-steady-farming.md) · [`ro_agent` 的完整說明](ro_agent/README.md) · [設計文件](docs/2-dev/26-agent/README.md)
 
 ## 畫面與特效的改進
 
@@ -356,7 +461,7 @@ ctest --test-dir build -C Release
 cmake --install build --config Release --prefix dist
 ```
 
-`<vcpkg>`、`<Qt>` 換成你的安裝位置。裝好後執行檔、DLL 和封包長度表都在 `dist/`，不用設定 `PATH`。Linux 也能建置（GCC 13、Qt 6.5 以上）。每個選項和常見錯誤見 [建置指南](docs/1-guide/101-build-server-and-client.md)。上面的指令只建主要程式；連 3D 地圖檢視器、地圖普查工具和 C# 伺服器一起建，見 [建出全部執行檔](docs/2-dev/25-programs/251-programs-overview-and-build.md)。
+`<vcpkg>`、`<Qt>` 換成你的安裝位置。裝好後遊戲、DLL 和對照表都在 `dist/`，不用設定 `PATH`，裡面有什麼見 [110](docs/1-guide/110-dist-layout.md)。開發工具留在 `build/tools/Release/`。Linux 也能建置（GCC 13、Qt 6.5 以上）。每個選項和常見錯誤見 [建置指南](docs/1-guide/101-build-server-and-client.md)。上面的指令只建主要程式；連 3D 地圖檢視器、地圖普查工具和 C# 伺服器一起建，見 [建出全部執行檔](docs/2-dev/25-programs/251-programs-overview-and-build.md)。
 
 `upstream/` 是九個參考專案的 Git submodule（rAthena、roBrowserLegacy 等），產生資料表和架伺服器時會用到，只讀不改。
 
@@ -366,7 +471,7 @@ cmake --install build --config Release --prefix dist
 
 ```powershell
 python tools/datagen/build_appearance.py `
-  --grf-tool dist/ro_grf_tool.exe --lub-tool dist/ro_lub_dump.exe `
+  --grf-tool build/tools/Release/ro_grf_tool.exe --lub-tool build/tools/Release/ro_lub_dump.exe `
   --tables assets/twro/data.grf --job 0:초보자 `
   --job-reference upstream/roBrowserLegacy/src/DB/Jobs --status-reference upstream/roBrowserLegacy/src/DB/Status `
   --effect-reference upstream/roBrowserLegacy/src/DB `
@@ -376,7 +481,7 @@ python tools/datagen/build_appearance.py `
   --item-db upstream/rathena/db/re/item_db_equip.yml --item-db upstream/Hercules/db/re/item_db.conf `
   assets/twro/data0.grf assets/twro/data.grf > build/appearance_db.json
 
-python tools/twro_text/build_twro_text.py --lub-tool (Resolve-Path dist/ro_lub_dump.exe) `
+python tools/twro_text/build_twro_text.py --lub-tool (Resolve-Path build/tools/Release/ro_lub_dump.exe) `
   --grf assets/twro/data.grf --grf assets/twro/data0.grf --rathena upstream/rathena `
   --out build/twro_text.tsv --report build/twro_text_missing.tsv
 ```
@@ -396,7 +501,7 @@ docker compose -f server/docker-compose.yml logs -f rathena # 出現 Map Server 
 測試帳號是 `tester`／`tester`。可以先用無畫面的連線測試確認登入、選角、進地圖都通：
 
 ```powershell
-dist/ro_connect_test.exe --user tester --password tester --char Tester --stay 5
+build/tools/Release/ro_connect_test.exe --user tester --password tester --char Tester --stay 5
 ```
 
 備份、重設資料庫和 GM 指令見 [建置指南](docs/1-guide/101-build-server-and-client.md) §2、[GM 測試指令](docs/1-guide/104-gm-commands.md)。
@@ -408,7 +513,7 @@ dist/ro_client.exe --map prontera     # 離線逛地圖，不連伺服器
 dist/ro_client.exe                    # 連本機 rAthena，從登入畫面開始
 ```
 
-client 會自己往上找 `assets/twro/*.grf`、`build/appearance_db.json` 和封包長度表，在 `dist/` 裡直接雙擊也能開。連其他主機加 `--host`、`--port`，所有參數見 [工具手冊](docs/1-guide/103-tools-usage.md) §4。
+client 會自己找 `assets/twro/*.grf`、外觀表和封包長度表，在 `dist/` 裡直接雙擊也能開。遊戲檔案放在別處時，寫在 `dist/ro_client.ini`（[110 §2](docs/1-guide/110-dist-layout.md#2-程式怎麼找檔案)）。連其他主機加 `--host`、`--port`，所有參數見 [工具手冊](docs/1-guide/103-tools-usage.md) §4。
 
 ## 使用方法
 
@@ -572,7 +677,7 @@ client 會自己往上找 `assets/twro/*.grf`、`build/appearance_db.json` 和�
 
 ### `ro_studio`：資源瀏覽、紙娃娃、物品列表
 
-雙擊 `dist/ro_studio.exe`，會自己找 `assets/twro/` 和外觀表。
+雙擊 `dist/studio/ro_studio.exe`，會自己找 `assets/twro/` 和外觀表。
 
 - **資源瀏覽**：GRF 的目錄樹，預覽 SPR／ACT 動作、BMP／TGA、調色盤、GAT 可走範圍、RSM 模型資訊；右鍵「匯出原始檔…」。
 - **紙娃娃**：選性別、職業、髮型、髮色、頭飾、武器、盾、披風，看 8 個方向的每個動作，匯出 PNG 或整組動作序列。
@@ -601,6 +706,10 @@ build/ro_server/bin/RoServer.Host/Release/net10.0/ro_server.exe --mcp
 ```
 
 server 端怎麼加進 Claude Code、每一級能做什麼，見 [用 MCP 操作 client 與 server](docs/1-guide/107-mcp.md)。
+
+### 讓角色自己玩
+
+點兩下 `dist/ro-agent/開始.cmd`。怎麼設定、會做什麼，見 [自動遊玩 ro-agent](#自動遊玩-ro-agent)。
 
 ### 常見問題
 
@@ -631,6 +740,7 @@ flowchart LR
     CLIENT <-->|"PACKETVER 20260219"| SERVER
     CLIENT <-->|"PACKETVER 20260219"| RATHENA["rAthena"]
     SERVER --> PG[("PostgreSQL")]
+    AGENT["ro_agent<br/>自動遊玩"] <-->|"具名管道"| CLIENT
 ```
 
 ### 共用核心 ro_core
@@ -701,6 +811,19 @@ flowchart LR
 | 用 C# 寫的 NPC 和劇情 | [`RoServer.Content`](ro_server/src/RoServer.Content/README.md) | — |
 | GM 指令、server MCP | [`RoServer.Modules.Gm`](ro_server/src/RoServer.Modules.Gm/README.md)、[`RoServer.Modules.Mcp`](ro_server/src/RoServer.Modules.Mcp/README.md) | — |
 | 存檔 | [`RoServer.Modules.Persistence`](ro_server/src/RoServer.Modules.Persistence/README.md)，資料表在 [`db/migrations`](ro_server/db/migrations/README.md) | — |
+
+### 自動遊玩 ro-agent
+
+程式在 [`ro_agent/src/ro_agent`](ro_agent/README.md)（Python），透過具名管道和 client 的外掛介面溝通，不讀記憶體，也不碰封包。
+
+| 功能 | 程式 |
+| --- | --- |
+| 打怪、撿物、補血、逃命、組隊的判斷 | `behavior/`：`combat.py`、`loot.py`、`recovery.py`、`escape.py`、`party.py` |
+| 回城：存倉、賣、買、鑑定、修理、傳送 | `behavior/town/` |
+| 轉職任務 | `behavior/job_quest/`，每個職業的步驟在 [`job_quests/`](ro_agent/job_quests/README.md) |
+| 讀 `設定.yaml`、檢查欄位 | `config/` |
+| 視窗的五個頁面 | `ui/` |
+| client 端的外掛介面、權限和遊戲內面板 | [`ro_client/src/plugins`](ro_client/src/plugins/README.md)、[`ro_client/src/game_api`](ro_client/src/game_api/README.md) |
 
 ### 工具、資料與測試
 
@@ -813,6 +936,7 @@ NPC 對話、NPC 名、怪物名和系統訊息的中文都在 `tools/twro_text/
 | [`ro_client/`](ro_client/README.md) | SDL3＋OpenGL 遊戲 client |
 | [`ro_city/`](ro_city/README.md) | 3D 地圖：讀檔與繪圖函式庫、匯出工具、檢視器、Blender 建模腳本 |
 | [`ro_studio/`](ro_studio/README.md) | Qt 6 資源瀏覽、紙娃娃、物品列表 |
+| [`ro_agent/`](ro_agent/README.md) | Python 自動遊玩程式：行為、設定格式、現成方案、視窗、打包 |
 | [`tools/`](tools/README.md) | 命令列工具、資料產生器、翻譯表、測試腳本、自動控制介面 |
 | [`protocol/`](protocol/README.md) | 封包定義與封包長度表 |
 | [`server/`](server/README.md) | 本機 rAthena＋MariaDB 的 Docker Compose 設定 |

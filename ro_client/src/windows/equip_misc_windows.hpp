@@ -44,7 +44,13 @@ public:
     bool bag_double_click(std::uint16_t index, const WindowContext& ctx);
     // A right click on a bag item: equipment opens ItemCompare, an item with
     // a book (data/book/<id>.txt) opens MakeReadBook. Returns true when used.
-    bool bag_right_click(std::uint16_t index, const WindowContext& ctx);
+    bool bag_right_click(std::uint16_t index, const WindowContext& ctx, const ui::Panel& info);
+    // The same for an item anywhere else (storage, cart, trade, lists);
+    // in_bag: item.index is a bag index.
+    bool item_right_click(const ro::protocol::InventoryItem& item, bool in_bag, const WindowContext& ctx,
+                          const ui::Panel& info);
+    // The item of the top window under a point (equipment view, switch, compare, making lists).
+    [[nodiscard]] std::optional<item_tooltip::Source> item_at(float x, float y) const;
     // ui-polish: a bag item dropped at (x, y) (SwitchEquip onDrop); true
     // when the point is on one of these windows.
     bool bag_drop(std::uint16_t index, float x, float y, const WindowContext& ctx);

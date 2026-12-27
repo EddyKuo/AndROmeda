@@ -1,0 +1,95 @@
+# yaml-language-server: $schema=../../schemas/job.schema.json
+# ============================================================================
+# 忍者 → 日影忍者／月影忍者 → 流浪忍者／疾風忍者（投擲）
+#
+# 主打飛刀和飛鏢，在普隆德拉的武器店都買得到：飛刀一把 30 Zeny，飛鏢 2～20 Zeny。
+# 四轉的飛刀招一次用 2～5 把飛刀。飛刀用完就換飛鏢，兩種都沒有就用普攻。
+# 炸彈飛刀要爆炸飛刀，100 級才能用，一把 100 Zeny，打一般怪會虧錢；帶了才會放。
+# 風魔飛鏢商店沒賣，所以不寫用它的招。
+# 忍術請改用 ninja_magic.yaml，近戰請改用 ninja_melee.yaml。
+# 還沒學會的技能會自動略過。不想用的招，在那幾行前面加 #。
+# ============================================================================
+
+combat:
+  preferred_distance: 7
+  max_distance: 9
+  kite_when_closer_than: 3
+  auto_ammo:                    # 由強到弱
+    - "飛刀 #1220001"           # 要用飛刀的招在前面，飛鏢給投擲飛鏢用
+    - "火焰飛刀 #13258"
+    - "垂冰飛刀 #13255"
+    - "強風飛刀 #13257"
+    - "黑土飛刀 #13256"
+    - "刺針飛鏢 #13254"
+    - "銳葉飛鏢 #13253"
+    - "閃光飛鏢 #13252"
+    - "雨雲飛鏢 #13251"
+    - "飛鏢 #13250"
+  ammo_optional: true           # 沒有飛鏢時改用普攻，不必停下來
+  basic_attack_fallback: true
+
+buffs:
+  - skill: 金蟬脫殼             # 躲開幾次攻擊
+    use_learned_max: true
+    sp_above: 30%
+    when_status_missing: [金蟬脫殼]
+
+  - skill: 念                   # 加力量和智力，會扣 HP
+    use_learned_max: true
+    sp_above: 50%
+    hp_above: 80%
+    when_status_missing: [念]
+
+  - skill: 十六夜               # 三轉，加魔攻，縮短詠唱
+    use_learned_max: true
+    sp_above: 40%
+    when_status_missing: [十六夜]
+
+attack_skills:
+  # ---- 四轉 ----
+  - skill: 飛刀 - 噩夢     # 四轉，用 20 點 AP
+    use_learned_max: true
+    sp_above: 15%
+    ap_above: 19
+  - skill: 飛刀 - 旋轉     # 四轉，以自己為中心，一次 5 支苦無，2 秒一次
+    use_learned_max: true
+    sp_above: 15%
+  - skill: 飛刀–扭曲         # 四轉，地面範圍，一次 2 支苦無
+    use_learned_max: true
+    sp_above: 15%
+  - skill: 飛刀 - 曲折     # 四轉，以自己為中心，一次 5 支苦無，2 秒一次
+    use_learned_max: true
+    sp_above: 20%
+    min_safe_hits: 2
+  - skill: 詭影 - 噩夢     # 四轉，用 20 點 AP
+    use_learned_max: true
+    sp_above: 15%
+    ap_above: 19
+  - skill: 詭影狩獵             # 不用道具，怪靠近時用
+    use_learned_max: true
+    sp_above: 15%
+  - skill: 詭影舞動           # 以自己為中心
+    use_learned_max: true
+    sp_above: 20%
+    min_safe_hits: 1
+  - skill: 詭影閃光
+    use_learned_max: true
+    sp_above: 20%
+
+  # ---- 三轉 ----
+  - skill: 炸彈飛刀             # 每次用掉一把爆炸飛刀，打目標周圍 2 格
+    use_learned_max: true
+    sp_above: 20%
+
+  - skill: 八方飛刀           # 三轉，以自己為中心，一次 2 支苦無
+    use_learned_max: true
+    sp_above: 25%
+    min_safe_hits: 2
+
+  # ---- 一轉 ----
+  - skill: 投擲飛刀           # 一轉，一次 1 支苦無
+    use_learned_max: true
+    sp_above: 10%
+  - skill: 投擲飛鏢             # 每次用掉一個飛鏢
+    use_learned_max: true
+    sp_above: 5%

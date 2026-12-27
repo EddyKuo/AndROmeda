@@ -1,0 +1,114 @@
+# yaml-language-server: $schema=../../schemas/job.schema.json
+# ============================================================================
+# 商人 → 鐵匠 → 神工匠 → 機械工匠 → 機甲神匠：斧頭、手推車
+#
+# 拿雙手斧貼身打，從一轉到四轉都用這一份。預設不用要花 Zeny 的招。
+# 要搭魔導機甲，請用 meister_mech.yaml。召喚 ABR 要花材料，請自己先召喚好。
+# 還沒學會的技能會自動略過。不想用的招，在那幾行前面加 #。
+# ============================================================================
+
+combat:
+  preferred_distance: 1
+  max_distance: 2
+  kite_when_closer_than: 0
+  basic_attack_fallback: true
+
+buffs:
+  - skill: 大聲吶喊           # 力量上升
+    sp_above: 20%
+    when_status_missing: [大聲吶喊]
+
+  - skill: 速度激發           # 要拿斧頭或鈍器
+    use_learned_max: true
+    sp_above: 25%
+    when_status_missing: [速度激發]
+
+  - skill: 無視體型攻擊
+    use_learned_max: true
+    sp_above: 25%
+    when_status_missing: [無視體型攻擊]
+
+  - skill: 凶砍               # 武器可能會損壞
+    use_learned_max: true
+    sp_above: 25%
+    when_status_missing: [凶砍]
+
+  - skill: "手推車加速 #387" # 神工匠，要有手推車。基因學者有同名的技能，所以寫編號
+    use_learned_max: true
+    sp_above: 30%
+    when_status_missing: ["手推車加速 #118"]
+
+  # - skill: 凶砍最大值         # 每次 5000 Zeny
+  #   use_learned_max: true
+  #   sp_above: 30%
+  #   when_status_missing: [凶砍最大值]
+
+attack_skills:
+  # 四轉，要拿斧頭，都以自己為中心
+  - skill: 衝擊撼動           # 要 125 點 AP
+    use_learned_max: true
+    sp_above: 30%
+    ap_above: 124
+    min_safe_hits: 2
+
+  - skill: 戰斧踏滅           # 先放這一招，30 秒內強力粉碎和戰斧颶風會變強
+    use_learned_max: true
+    sp_above: 25%
+    when_status_missing: [戰斧踏滅]
+
+  - skill: 強力粉碎
+    use_learned_max: true
+    sp_above: 25%
+
+  - skill: 戰斧踏滅           # 等強力粉碎冷卻時用
+    use_learned_max: true
+    sp_above: 35%
+
+  - skill: 衝鋒斬擊
+    use_learned_max: true
+    sp_above: 45%
+
+  # 三轉
+  - skill: 爆發橫掃           # 四轉，範圍，要拿雙手斧
+    use_learned_max: true
+    sp_above: 25%
+  - skill: 迴旋斧             # 三轉，丟出斧頭，可以打遠一點的怪
+    use_learned_max: true
+    sp_above: 25%
+  - skill: 岩漿噴發           # 三轉，腳邊噴火，不看武器
+    use_learned_max: true
+    sp_above: 35%
+    min_safe_hits: 3
+  - skill: 戰斧颶風           # 以自己為中心
+    use_learned_max: true
+    sp_above: 25%
+    min_safe_hits: 2
+
+  - skill: 揮斧重擊           # 打單隻
+    use_learned_max: true
+    sp_above: 30%
+
+  - skill: 戰斧颶風           # 單隻也用，SP 多才放
+    use_learned_max: true
+    sp_above: 50%
+
+  # 一轉
+  - skill: 手推車攻擊         # 要先解商人的任務才學得到。會把怪推開
+    sp_above: 20%
+    min_safe_hits: 2
+
+  - skill: 手推車攻擊         # 單隻也用，SP 多才放
+    sp_above: 40%
+
+  # 下面的招每次都要花 Zeny，想用再拿掉前面的 #。
+  # 先在 設定.yaml 的 spending 設好花費上限
+  # 金錢攻擊平常不要開：10 級一次花 1000 Zeny，只比普攻多打 5 倍攻擊力，大約 1 Zeny 換 1 點傷害。
+  # 練功點的怪每 1 點 HP 賣不到 0.4 Zeny，用越多虧越多。規則也沒有「錢夠多才用」的條件，只能趕時間時自己開
+  # - skill: 金錢攻擊           # 每次最多花 1000 Zeny
+  #   use_learned_max: true
+  #   sp_above: 25%
+
+  # - skill: 手推車終結技       # 每次 1500 Zeny，要先開手推車加速
+  #   use_learned_max: true
+  #   sp_above: 25%
+  #   when_status_active: ["手推車加速 #118"]

@@ -42,10 +42,18 @@ public:
     [[nodiscard]] const ro::protocol::InventoryItem& item() const { return item_; }
     ui::Panel panel;
     ItemInfoWindow() { panel.place = {false, 480, 200}; }
-    // Opens on this item; the same item ID again closes (InventoryCommon.js
-    // onItemInfo: ItemInfo.uid === item.ITID). Returns whether it is open.
-    bool toggle(const ro::protocol::InventoryItem& item);
-    void show(const ro::protocol::InventoryItem& item);
+    // Opens on this item; the same item again closes (InventoryCommon.js
+    // onItemInfo: ItemInfo.uid === item.ITID; here the bag index counts too). Returns whether it is open.
+    // in_bag: item.index is a bag index, so the window follows that item's
+    // changes; the storage, the cart and lists number theirs on their own.
+    bool toggle(const ro::protocol::InventoryItem& item, bool in_bag = false);
+    void show(const ro::protocol::InventoryItem& item, bool in_bag = false);
+    // Whether it is open on this very item. List rows have no index: their
+    // cards and levels tell them apart.
+    [[nodiscard]] bool shows(const ro::protocol::InventoryItem& item, bool in_bag) const {
+        return panel.place.visible && item_.item_id == item.item_id && item_.index == item.index && in_bag_ == in_bag &&
+               item_.cards == item.cards && item_.refine == item.refine && item_.grade == item.grade;
+    }
     [[nodiscard]] std::uint32_t item_id() const { return panel.place.visible ? item_.item_id : 0; }
     void refresh(const WindowContext& ctx, const PartialsDb& db);
     void on_hot(const ui::Hot& hot);
@@ -54,6 +62,7 @@ public:
 private:
     const ro::TextureImage* picture(const WindowContext& ctx, const std::string& resource);
     ro::protocol::InventoryItem item_;
+    bool in_bag_ = false;
     Request request_ = Request::none;
     int first_line_ = 0;
     bool dirty_ = true;

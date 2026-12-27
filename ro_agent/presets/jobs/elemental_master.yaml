@@ -1,0 +1,99 @@
+# yaml-language-server: $schema=../../schemas/job.schema.json
+# ============================================================================
+# 魔法師 → 賢者 → 智者 → 妖術師 → 元素支配者
+#
+# 用地面範圍技蓋住聚在一起的怪。會走動的王離開範圍後，不要在原地一直疊。
+# 精靈召喚要花材料，請自己先召喚好。
+# 還沒學會的技能會自動略過。不想用的招，在那幾行前面加 #。
+# ============================================================================
+
+combat:
+  preferred_distance: 6
+  max_distance: 9
+  kite_when_closer_than: 3
+  basic_attack_fallback: true   # 賢者可以邊普攻邊觸發自動念咒
+
+buffs:
+  - skill: HP轉換               # 用 HP 換 SP，HP 夠多才用
+    use_learned_max: true
+    sp_below: 40%
+    hp_above: 80%
+    min_hp_after: 60%
+    only_when_safe: true
+
+  # 自動念咒會跳出選單要你選法術，請自己先開好
+  # - skill: 自動念咒
+  #   use_learned_max: true
+  #   when_status_missing: [自動念咒]
+
+attack_skills:
+  # 四轉：依屬性挑一種地面技，只有一隻怪也用
+  - skill: 鑽石風暴             # 水
+    use_learned_max: true
+    sp_above: 30%
+    target_elements: [火]
+
+  - skill: 雷霆陣地             # 風
+    use_learned_max: true
+    sp_above: 30%
+    target_elements: [水]
+
+  - skill: 灼熱岩漿             # 火
+    use_learned_max: true
+    sp_above: 30%
+    target_elements: [地, 不死]
+
+  - skill: 大地驅動             # 地
+    use_learned_max: true
+    sp_above: 30%
+    target_elements: [風]
+
+  - skill: 鑽石風暴             # 其他屬性或屬性不明
+    use_learned_max: true
+    sp_above: 30%
+
+  # 三轉：這幾招各冷卻 5 秒，輪著放
+  - skill: 聖槍刺擊             # 風和地，打目標周圍 4 格
+    use_learned_max: true
+    sp_above: 30%
+
+  - skill: 鑽石星塵             # 水
+    use_learned_max: true
+    sp_above: 30%
+    target_elements: [火]
+
+  - skill: 大地墳場             # 地
+    use_learned_max: true
+    sp_above: 30%
+    target_elements: [風]
+
+  - skill: 超自然波
+    use_learned_max: true
+    sp_above: 30%
+    min_safe_hits: 3
+
+  # 二轉
+  - skill: 崩裂術               # 地
+    use_learned_max: true
+    sp_above: 25%
+    min_safe_hits: 2
+
+  # 一轉
+  - skill: 火箭術
+    use_learned_max: true
+    sp_above: 15%
+    target_elements: [地, 不死]
+
+  - skill: 冰箭術
+    use_learned_max: true
+    sp_above: 15%
+    target_elements: [火]
+
+  - skill: 雷擊術
+    use_learned_max: true
+    sp_above: 15%
+    target_elements: [水]
+
+  - skill: 火箭術               # 其他屬性或屬性不明
+    use_learned_max: true
+    sp_above: 25%

@@ -27,19 +27,24 @@ if(WIN32)
         cmake_path(GET _qmake PARENT_PATH _qt_bin)
         find_program(RO_WINDEPLOYQT windeployqt HINTS "${_qt_bin}" NO_DEFAULT_PATH)
     endif()
+    # Texts and shader compilers a QWidget program never loads (dxcompiler.dll alone is 14 MB).
+    set(RO_WINDEPLOYQT_LEAVE_OUT --no-translations --no-system-d3d-compiler --no-system-dxc-compiler
+        --no-opengl-sw --no-compiler-runtime)
     if(RO_WINDEPLOYQT)
         add_custom_command(TARGET ro_studio POST_BUILD
-            COMMAND "${RO_WINDEPLOYQT}" --no-translations --no-system-d3d-compiler --no-opengl-sw
+            COMMAND "${RO_WINDEPLOYQT}" ${RO_WINDEPLOYQT_LEAVE_OUT}
                     "$<TARGET_FILE:ro_studio>"
             VERBATIM)
     endif()
 endif()
 
 ro_install_program(ro_studio)
+install(FILES "${CMAKE_SOURCE_DIR}/tools/package/LGPL-3.0.txt" DESTINATION licenses RENAME Qt6-LGPL-3.0.txt)
 if(WIN32 AND RO_WINDEPLOYQT)
     # Qt DLLs and plugin folders next to the installed executable.
-    install(CODE "execute_process(COMMAND \"${RO_WINDEPLOYQT}\" --no-translations --no-system-d3d-compiler
-                  --no-opengl-sw \"\${CMAKE_INSTALL_PREFIX}/$<TARGET_FILE_NAME:ro_studio>\"
+    list(JOIN RO_WINDEPLOYQT_LEAVE_OUT " " leave_out)
+    install(CODE "execute_process(COMMAND \"${RO_WINDEPLOYQT}\" ${leave_out}
+                  \"\${CMAKE_INSTALL_PREFIX}/studio/$<TARGET_FILE_NAME:ro_studio>\"
                   COMMAND_ERROR_IS_FATAL ANY)")
 endif()
 

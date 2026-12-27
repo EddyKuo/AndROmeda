@@ -16,6 +16,7 @@
 #include <SDL3/SDL.h>
 
 #include <algorithm>
+#include <chrono>
 #include <cmath>
 #include <filesystem>
 #include <iostream>
@@ -126,7 +127,11 @@ void enter(World& world, const ro::Vfs& files, const std::string& name) {
     // caught by Online::update) leaves the old map drawn instead of a null
     // renderer. The renderer keeps a reference to *map; moving the unique_ptr
     // keeps that address.
+    const auto started = std::chrono::steady_clock::now();
+    const auto seconds = [&] { return std::chrono::duration<double>(std::chrono::steady_clock::now() - started).count(); };
     auto map = std::make_unique<ro::MapScene>(load_scene(files, name));
+    if (const auto cells = world.cells.apply(name, map->altitude)) std::cerr << cells << " cells as the server has them\n";
+    const double read = seconds();
     // hd_pack.hpp: a map loaded with the HD pack holds up to about 1 GB of
     // textures (and the GL driver as much private memory). Built first, the
     // new renderer would put two maps' worth on top of each other, so that
@@ -168,7 +173,7 @@ void enter(World& world, const ro::Vfs& files, const std::string& name) {
     std::cerr << stats.terrain_triangles << " terrain and " << stats.model_triangles << " model triangles, "
               << stats.missing_textures << " textures missing";
     if (world.renderer->uses_hd_pack()) std::cerr << ", " << stats.hd_textures << " from the HD pack"; // hd_pack.hpp
-    std::cerr << '\n';
+    std::cerr << ", read in " << read << " s, textures and buffers in " << seconds() - read << " s\n";
     if (world.renderer->uses_hd_pack()) {
         std::cerr << "HD pack: " << stats.texture_bytes / (1024 * 1024) << " MiB of map textures (RGBA8 with mipmaps)\n";
     }

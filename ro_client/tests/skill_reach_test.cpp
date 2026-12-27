@@ -99,6 +99,22 @@ int main() {
         check(cells.size() == 6, "cells off the map edge are left out");
     }
 
+    // An attack the server refused as too far: up to where the weapon reaches, not up to the monster.
+    {
+        using skill_reach::attack_goal;
+        const auto open = [](ro::GridPoint) { return false; };
+        check(attack_goal(line(0, 9, 5), {9, 5}, 5, open) == ro::GridPoint{4, 5}, "a bow of range 5 stops 5 cells away");
+        check(attack_goal(line(0, 9, 5), {9, 5}, 1, open) == ro::GridPoint{8, 5}, "a melee weapon goes to the neighbour");
+        std::vector<ro::GridPoint> slope;
+        for (std::uint32_t i = 0; i <= 9; ++i) slope.push_back({i, i});
+        check(attack_goal(slope, {9, 9}, 5, open) == ro::GridPoint{5, 5}, "a diagonal is longer than its cells");
+        check(attack_goal(line(4, 9, 5), {9, 5}, 5, open) == ro::GridPoint{5, 5}, "refused from here: one step at least");
+        const auto wall = [](ro::GridPoint cell) { return cell.x == 6; };
+        check(attack_goal(line(0, 9, 5), {9, 5}, 5, wall) == ro::GridPoint{6, 5}, "not behind a wall");
+        check(attack_goal(line(0, 50, 5), {50, 5}, 5, open) == ro::GridPoint{30, 5}, "a long way in parts");
+        check(!attack_goal(line(8, 9, 5), {9, 5}, 1, open), "beside it already");
+    }
+
     if (failures) return 1;
     std::puts("skill_reach_test: ok");
     return 0;

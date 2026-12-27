@@ -13,7 +13,9 @@
 // Logging back in after the map-server connection drops (socket closed, a
 // read or write error, or the server's SC_NOTIFY_BAN). The login and
 // character selection run on a worker thread so the window keeps drawing;
-// tries are spaced 3, 6, 12, 24, 30, 30 s apart and stop after six.
+// tries are spaced 3, 6, 12, 24, 30, 30 s apart and stop after six; with
+// keep_trying() they go on, one every 60 s, until the server refuses the
+// account itself.
 //
 // roBrowserLegacy has no automatic reconnect: an unexpected close of the
 // map socket only shows "Disconnected from Server."
@@ -43,6 +45,14 @@ public:
     [[nodiscard]] std::optional<Session> update();
     // Back in the map: the next loss starts counting from one again.
     void settled();
+    // Nobody may be there to press F12 (a plugin plays from its settings
+    // file): do not stop after max_tries. In turn a refusal that will not go
+    // away by itself (final_refusal) ends it at once.
+    void keep_trying(bool on) { endless_ = on; }
+    // The wait before the next try after so many; nullopt: no more.
+    [[nodiscard]] static std::optional<double> wait_s(int tries, bool endless);
+    // The password, a ban, the PIN, or another login that took the account.
+    [[nodiscard]] static bool final_refusal(const std::exception& error);
     // Retry now (skips the wait), after giving up too.
     void retry_now();
 
@@ -80,6 +90,7 @@ private:
     bool trace_ = false;
     State state_ = State::idle;
     int tries_ = 0;
+    bool endless_ = false, refused_ = false;
     Clock::time_point next_{};
     std::string reason_, last_error_;
     std::future<Session> pending_;

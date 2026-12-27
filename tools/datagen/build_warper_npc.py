@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Builds ro_server's free teleport NPC outside Prontera's south gate (ro_server only, not twRO or rAthena).
 
-  python tools/datagen/build_warper_npc.py --world-info dist/world_info.tsv
-  python tools/datagen/build_warper_npc.py --world-info dist/world_info.tsv --check
+  python tools/datagen/build_warper_npc.py --world-info build/world_info.tsv
+  python tools/datagen/build_warper_npc.py --world-info build/world_info.tsv --check
 
 Writes ro_server/data/import/npc/warper_tw.txt, a script in the rAthena script
 dialect, with every town, field and dungeon the server loads.
@@ -56,6 +56,9 @@ EXTRA_TOWNS = ['harboro1']
 # Same town, other channels or copies.
 SKIP_TOWNS = {'izlude_a', 'izlude_b', 'izlude_c', 'izlude_d', 'prontera1'}
 # Spawn lists that are not one field region or one dungeon.
+# Where the name of the map says something else than its busiest entrance: "in front of the tower of Thanatos" is where
+# one comes out of it (npc/warps/dungeons/tha_t.txt), and not the far end, with 120 cells of Novus in between.
+CELLS = {'hu_fild01': (140, 158)}
 SKIP_MOB_FILES = {'championmobs', 'towns', 'prt_cas', 'gld_dunSE', 'gld_re', 'int_land'}
 PAGE = 35  # entries per menu page (plus 上一頁 / 下一頁 / 回上一層 / 離開)
 
@@ -216,6 +219,24 @@ def mob_groups(rathena: Path) -> tuple[list[tuple[str, list[str]]], list[tuple[s
     return fields, dungeons
 
 
+def largest_part(xs, ys, gat):
+    left = {at for at, kind in enumerate(gat) if kind not in (1, 5)}
+    best: set[int] = set()
+    while len(left) > len(best):
+        todo = [left.pop()]
+        part = set(todo)
+        while todo:
+            at = todo.pop()
+            x = at % xs
+            near = [at - xs, at + xs, *([at - 1] if x else []), *([at + 1] if x < xs - 1 else [])]
+            found = [to for to in near if to in left]
+            left.difference_update(found)
+            part.update(found)
+            todo += found
+        best = max(best, part, key=len)
+    return best
+
+
 def pick_cell(name, cache, areas, candidates):
     xs, ys, gat = cache[name]
 
@@ -224,15 +245,18 @@ def pick_cell(name, cache, areas, candidates):
             return False
         return not any(x0 - 1 <= x <= x1 + 1 and y0 - 1 <= y <= y1 + 1 for x0, y0, x1, y1 in areas.get(name, ()))
 
+    # A field may have an island (hu_fild05, the Abyss Lake, where a quest sets one down): nobody walks off it. The
+    # rooms of a dungeon are apart from each other as they should be.
+    main, field = largest_part(xs, ys, gat), '_fild' in name
     for c in candidates:
         for (x, y), _ in sorted(c.items(), key=lambda kv: (-kv[1], kv[0])):
-            if ok(x, y):
+            if ok(x, y) and (not field or x + y * xs in main):
                 return x, y
     cx, cy = xs // 2, ys // 2
     for r in range(max(xs, ys)):
         for dy in range(-r, r + 1):
             for dx in range(-r, r + 1):
-                if max(abs(dx), abs(dy)) == r and ok(cx + dx, cy + dy):
+                if max(abs(dx), abs(dy)) == r and ok(cx + dx, cy + dy) and (not field or cx + dx + (cy + dy) * xs in main):
                     return cx + dx, cy + dy
     return None
 
@@ -277,7 +301,7 @@ def build(world_info: Path, rathena: Path):
             skipped['no twRO name'].append(m)
             return None
         cand = [Counter([go[m]]) if m in go else Counter(), saves.get(m, Counter()), dests.get(m, Counter()), links.get(m, Counter())] if town else \
-            [dests.get(m, Counter()), links.get(m, Counter())]
+            [Counter([CELLS[m]] if m in CELLS else []), dests.get(m, Counter()), links.get(m, Counter())]
         cell = pick_cell(m, cache, areas, cand)
         if cell is None:
             skipped['no walkable cell'].append(m)

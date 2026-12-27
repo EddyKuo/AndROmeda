@@ -118,8 +118,22 @@ void PartialsWindows::close_box(int id) {
 bool PartialsWindows::bag_right_click(std::uint16_t index, const WindowContext& ctx) {
     const auto* item = ctx.item_at(index);
     if (!item) return false;
-    if (info_.toggle(*item)) raise(info_id);
+    item_right_click(*item, true);
     return true;
+}
+
+bool PartialsWindows::item_right_click(const ro::protocol::InventoryItem& item, bool in_bag) {
+    const bool open = info_.toggle(item, in_bag);
+    if (open) raise(info_id);
+    return open;
+}
+
+std::optional<item_tooltip::Source> PartialsWindows::item_at(float x, float y) const {
+    if (slot_.contains(x, y, screen_w_, screen_h_) || prompt_.panel.contains(x, y)) return std::nullopt;
+    for (auto it = order_.rbegin(); it != order_.rend(); ++it) {
+        if (const auto* p = panel(*it); p && p->contains(x, y)) return p->item_at(x, y);
+    }
+    return std::nullopt;
 }
 
 bool PartialsWindows::toggle_item_info(std::uint32_t item_id) {

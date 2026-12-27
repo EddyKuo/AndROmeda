@@ -1,0 +1,33 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "ro-agent 動作節奏設定 timeouts.yaml",
+  "additionalProperties": false,
+  "properties": {
+    "tick_interval_sec": {
+      "default": 0.1,
+      "description": "每隔幾秒判斷一次，0.05 到 5。",
+      "maximum": 5,
+      "minimum": 0.05,
+      "type": "number"
+    },
+    "move_unstuck_sec": {
+      "default": 1.5,
+      "description": "卡住幾秒就換一條路。",
+      "minimum": 0,
+      "type": "number"
+    },
+    "wait_loot_after_kill_sec": {
+      "default": 0.3,
+      "description": "打倒後最多等幾秒，看有沒有掉落物。東西一出現就去撿，不會等滿。",
+      "minimum": 0,
+      "type": "number"
+    },
+    "pickup_giveup_sec": {
+      "default": 3.0,
+      "description": "撿幾秒撿不到就放棄。",
+      "minimum": 0,
+      "type": "number"
+    }
+  },
+  "type": "object"
+}

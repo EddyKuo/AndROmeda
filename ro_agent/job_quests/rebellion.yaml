@@ -1,0 +1,189 @@
+# 叛亂者（官方任務，從槍手直接轉，不用轉生）。格式見 README.md。
+# 看得到的進度是任務編號。12342 完成後、12343 開始前任務視窗是空的，這時人一定在伊凡那個房間，所以那一步要排在最前面。
+# 兩段考試都是「變身」180 秒：變身狀態（EFST 621）沒了就是時間到。
+job: Rebellion
+name: 叛亂者
+from: Gunslinger
+ready: true
+quest_ids: [12340, 12341, 12342, 12343, 12344, 12345]
+script: npc/re/jobs/2e/rebellion.txt
+never_sell: [6746, 6747, 13118]
+pre:
+  base_level: 99
+  job_level: 70
+  skill_points: 0      # 最後轉職時查
+  sex: any
+  other: [最後要空出 100 負重]
+  bring: []
+  empty_handed: false
+  zeny: 2000           # 任務不用錢，留給兩根蝴蝶翅膀
+steps:
+# --- 靶場（伊凡） ---
+- when: {no_quest: true, region: {map: job_gun, x: [108, 143], y: [110, 139]}}
+  do: talk
+  npc: &ivan {name: 伊凡．希多連科, map: job_gun, x: 120, y: 138, touch: false}
+  next: {quest: 12343, map: job_gun, at: [102, 146]}
+  source: rebellion.txt 的 Ivan Sidorenko#1
+- when: {quest: 12343, region: {map: job_gun, x: [108, 143], y: [110, 139]}}
+  do: talk
+  npc: *ivan
+  retry: 20
+  next: {quest: 12345, map: job_gun, at: [210, 132]}   # 沒過就馬上重考，再送進靶場
+  next_until_passed: {quest: 12343, map: job_gun, at: [102, 146]}
+  source: rebellion.txt 的 Ivan Sidorenko#1
+- when: {quest: 12343, map: job_gun, areas: [[86, 141, 109, 163], [88, 89, 107, 128], [125, 89, 163, 115], [151, 132, 165, 164], [116, 146, 136, 163]]}
+  do: trial
+  next: {quest: 12343, map: job_gun, at: [120, 130]}
+  # 五段靶場，傳點相接。只能打「標準靶」（3169）10 個，打到 3 個「瑕疵靶」（3170）就沒過。靶子只有 1 HP，倒了馬上在別處再立起來。
+  trial_data:
+    kind: course
+    map: job_gun
+    out: [job_gun, 120, 130]
+    rooms:
+    - box: [86, 141, 109, 163]
+      start: [102, 146]
+      limit_s: 180
+      spawns: [[3169, 90, 145], [3169, 95, 144], [3170, 93, 146]]
+      legs:
+      - {to: [88, 144], near: 2, clear: [3169]}
+    - box: [88, 89, 107, 128]
+      start: [93, 123]
+      limit_s: 180
+      spawns: [[3169, 94, 118], [3169, 95, 97], [3170, 93, 110]]
+      legs:
+      - {to: [94, 100], clear: [3169]}
+      - {to: [105, 97], near: 2, clear: [3169]}
+    - box: [125, 89, 163, 115]
+      start: [125, 98]
+      limit_s: 180
+      spawns: [[3169, 150, 100], [3170, 148, 99]]
+      legs:
+      - {to: [127, 103], clear: [3169]}
+      - {to: [142, 103], clear: [3169]}
+      - {to: [152, 101], clear: [3169]}
+      - {to: [156, 115], near: 2, clear: [3169]}
+    - box: [151, 132, 165, 164]
+      start: [157, 137]
+      limit_s: 180
+      spawns: [[3169, 157, 150], [3170, 158, 145]]
+      legs:
+      - {to: [156, 146], clear: [3169]}
+      - {to: [152, 154], near: 2, clear: [3169]}
+    - box: [116, 146, 136, 163]
+      start: [135, 154]
+      limit_s: 180
+      spawns: [[3169, 120, 158], [3170, 125, 159]]
+      legs:
+      - {to: [127, 155], clear: [3169]}
+      - {to: [130, 146], near: 2, clear: [3169]}
+  source: rebellion.txt 的 #target、#nontarget、shootingrange
+- when: {quest: 12345, map: job_gun}
+  do: talk
+  npc: {name: 伊凡．希多連科, map: job_gun, x: 220, y: 132, touch: false}
+  needs_room: {slots: 1, weight: 120}
+  next: {job: Rebellion}
+  source: rebellion.txt 的 Ivan Sidorenko#2
+# --- 工廠（艾爾溫） ---
+- when: {quest: 12341, region: &foundry {map: job_gun, x: [112, 165], y: [10, 50]}}
+  do: talk
+  npc: &elwin {name: 艾爾溫．柯尼克, map: job_gun, x: 117, y: 46, touch: false}
+  answers: &listen
+  - {zh: "好。", en: "Okay."}
+  - {zh: "明白了。", en: "Got it."}
+  turns: {status: 621, for_s: 180}
+  next: {quest: 12342}
+  source: rebellion.txt 的 Elwin Conick#2
+- when: {quest: 12342, region: *foundry, not_status: 621}
+  do: talk
+  npc: *elwin
+  answers: *listen
+  retry: 20                       # 有上一輪剩下的東西時，每收走一種就要再說一次
+  turns: {status: 621, for_s: 180}
+  next: {quest: 12342}
+  source: rebellion.txt 的 Elwin Conick#2
+- when: {quest: 12342, region: *foundry, status: 621}
+  do: trial
+  npc: {name: 熔爐控制器, map: job_gun, x: 165, y: 18, touch: false}
+  answers:
+  - {zh: "開始。", en: "Begin."}
+  next: {quest: 12342, map: job_gun, at: [196, 35]}
+  # 開動 3.5 秒後，約 21 秒內掉 30 個廢品（6746），其中三成旁邊再掉一個要的（6747）。鐵砧每次用掉 5 個，四成機會成功，所以多撿幾份。
+  trial_data:
+    kind: harvest
+    map: job_gun
+    box: [112, 10, 165, 50]
+    item: 6747
+    enough: 5
+    want: 15
+    again_s: 43
+    stand: [135, 26]
+    door: [165, 22]
+    status: 621
+    leave_s: 50
+  source: rebellion.txt 的 Furnace Controller#1、#2
+- when: {quest: 12342, has: {13118: 1}, region: &assembly {map: job_gun, x: [194, 233], y: [16, 50]}}
+  do: talk
+  npc: {name: 艾爾溫．柯尼克, map: job_gun, x: 198, y: 39, touch: false}
+  next: {no_quest: true, map: job_gun, at: [120, 133]}
+  source: rebellion.txt 的 Elwin Conick#3
+- when: {quest: 12342, has: {6747: 5}, status: 621, region: *assembly}
+  do: talk
+  npc: {name: 自動鐵砧, map: job_gun, x: 214, y: 36, touch: false}
+  answers:
+  - {zh: "開始。", en: "Begin."}
+  retry: 10
+  gives: [{item: 13118, count: 1}]
+  next: {quest: 12342}
+  source: rebellion.txt 的 Auto Anvil#1
+- when: {quest: 12342, region: *assembly}   # 沒做成，回去再撿
+  do: warp
+  npc: {name: 傳點, map: job_gun, x: 197, y: 49, touch: true}
+  reach: 2
+  back: [197, 44]
+  next: {quest: 12342, map: job_gun, at: [157, 21]}
+  source: rebellion.txt 的 rebelroom#4
+# --- 進去的路 ---
+- when: {quest_any: [12341, 12342, 12343], region: {map: job_gun, x: [10, 27], y: [10, 39]}}
+  do: talk
+  npc: {name: 艾爾溫．柯尼克, map: job_gun, x: 19, y: 24, touch: false}
+  answers:
+  - {zh: "什麼？！", en: "WHAT?!"}
+  - {zh: "……我簽。", en: "...I'll sign."}
+  - {zh: "來吧。", en: "Do it."}
+  next: {map: job_gun, at: [117, 41]}
+  source: rebellion.txt 的 Elwin Conick#1
+- when: {quest_any: [12340, 12341, 12342, 12343], region: {map: job_gun, x: [56, 87], y: [20, 39]}}
+  do: talk
+  npc: {name: 庫貝提諾夫, map: job_gun, x: 86, y: 29, touch: false}
+  answers:
+  - {zh: "我被誤認成罪犯了！", en: "I'm mistaken for a criminal!."}
+  - {zh: "他已經被抓了？", en: "He was captured already?"}
+  - {zh: "你們得想想辦法啊！", en: "You have to do something!"}
+  - {zh: "你要我當賞金獵人？", en: "You want me become a bounty hunter?"}
+  - {zh: "看來我沒得選了。", en: "I don't think I have a choice."}
+  - {zh: "帶我去找艾爾溫．柯尼克。", en: "Send me to Elwin Conick."}
+  next: {quest: 12341, map: job_gun, at: [19, 15]}
+  source: rebellion.txt 的 Kulbertinov
+- when: {quest_any: [12340, 12341, 12342, 12343], not_map: job_gun}
+  do: talk
+  npc: {name: 保鑣, map: einbroch, x: 54, y: 97, touch: false}
+  nearest_town: einbroch
+  answers:
+  - {zh: "我不是你以為的那個罪犯！", en: "I'm not the criminal you think I am!"}
+  - {zh: "我想跟發海報的人談談。", en: "I want to talk to the poster publisher."}
+  - {zh: "我想進去。", en: "I want in."}
+  next: {map: job_gun, at: [81, 29]}
+  source: rebellion.txt 的 Bouncer
+- when: {no_quest: true}
+  do: talk
+  npc: {name: 可疑的男子, map: moc_fild12, x: 261, y: 318, touch: true}
+  nearest_town: morocc
+  reach: 2
+  answers:
+  - {zh: "你說什麼？", en: "Say what?"}
+  - {zh: "是很像，但那不是我。", en: "I see the resemblance, but that's not me."}
+  - {zh: "趕快逃跑。", en: "Make a run for it."}
+  next: {quest: 12340, map: moc_fild12, at: [186, 83]}
+  source: rebellion.txt 的第一個 NPC
+reward: [{item: 13119, count: 1}]
+hard: 工廠那一段看運氣：掉多少零件、鐵砧四成成功都是亂數，沒過就重來，沒有次數限制。

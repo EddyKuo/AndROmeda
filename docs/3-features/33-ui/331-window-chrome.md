@@ -83,7 +83,7 @@
 | `ro_client/src/app/client_update.cpp` | 伺服器有列、但不在任何分頁上的技能，放進最後的「其他」分頁 |
 | `ro_client/src/windows/skill_window.cpp` | 技能更新時留在原本的分頁；分頁變多時，名稱放不下就自動縮小字 |
 
-改了 `build_appearance.py`，要照 [103-tools-usage.md](../../1-guide/103-tools-usage.md) §5 重新產生 `build/appearance_db.json`，再複製到 `dist/`。
+改了 `build_appearance.py`，要照 [103-tools-usage.md](../../1-guide/103-tools-usage.md) §5 重新產生 `build/appearance_db.json`，再跑 `cmake --install`。
 
 樞機主教現在有 6 個分頁：Novice、Acolyte、Priest、High Priest、Arch Bishop、Cardinal。分頁名稱來自 twRO 的 `pcjobname.lub`，是英文。
 

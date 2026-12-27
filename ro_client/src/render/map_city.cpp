@@ -1,5 +1,7 @@
 #include "render/map_city.hpp"
 
+#include "render/background_reader.hpp"
+
 #include "ro/grf.hpp"
 #include "ro/sprite_raster.hpp"
 #include "ro_city/casters.hpp"
@@ -10,7 +12,6 @@
 #include <SDL3/SDL.h>
 
 #include <chrono>
-#include <future>
 #include <algorithm>
 #include <cctype>
 #include <iostream>
@@ -21,8 +22,6 @@
 
 namespace {
 
-using Loading = std::future<ro_city::City>;
-
 std::filesystem::path& folder() {
     static std::filesystem::path instance;
     return instance;
@@ -30,8 +29,10 @@ std::filesystem::path& folder() {
 
 // --city-dir may name a .grf holding the <map>.glb files at its root instead
 // of a folder (ro_grf_tool pack city.grf FOLDER). Opened once, then only read.
+// A copy of GrfArchive shares the open file: a city still being read keeps it
+// open while the next login opens the folder again.
 struct Archive {
-    std::unique_ptr<ro::GrfArchive> grf;
+    std::optional<ro::GrfArchive> grf;
     std::unordered_set<std::string> names; // lower case
 };
 Archive& archive() {
@@ -44,30 +45,27 @@ std::string lower(std::string text) {
     return text;
 }
 
-// A city still being read when its map is left: waiting for it would hold up
-// the next map, so it is kept here and taken back when the map is entered again.
-struct Left {
-    std::filesystem::path file;
-    Loading city;
-};
-Left& left() {
-    static Left instance;
+using Reader = BackgroundReader<ro_city::City>;
+Reader& reader() {
+    static Reader instance;
     return instance;
 }
-
-bool ready(const Loading& city) { return city.wait_for(std::chrono::seconds(0)) == std::future_status::ready; }
 
 std::string utf8(const std::filesystem::path& path) {
     const auto text = path.u8string();
     return {text.begin(), text.end()};
 }
 
-ro_city::City load(const std::filesystem::path& file) {
-    const auto& pack = archive();
-    if (!pack.grf) return ro_city::load_city(file);
-    auto bytes = pack.grf->read(utf8(file.filename()));
-    if (!bytes) throw std::runtime_error("not in the archive");
-    return ro_city::load_city(std::string(reinterpret_cast<const char*>(bytes->data()), bytes->size()), file);
+// load_city() itself cannot be stopped: 0.8 to 5 s for a town.
+std::optional<ro_city::City> load(const std::filesystem::path& file, const std::optional<ro::GrfArchive>& pack,
+                                  const Reader::Wanted& wanted) {
+    if (!pack) return ro_city::load_city(file);
+    auto read = pack->read(utf8(file.filename()));
+    if (!read) throw std::runtime_error("not in the archive");
+    if (!wanted()) return std::nullopt;
+    std::string bytes(reinterpret_cast<const char*>(read->data()), read->size());
+    read.reset(); // up to 180 MB, not needed while the pictures are decoded
+    return ro_city::load_city(std::move(bytes), file);
 }
 
 void* get_proc(const char* name) { return reinterpret_cast<void*>(SDL_GL_GetProcAddress(name)); }
@@ -81,7 +79,7 @@ void MapCity::set_folder(std::filesystem::path path) {
     std::error_code error;
     if (folder().empty() || !std::filesystem::is_regular_file(folder(), error)) return;
     try {
-        pack.grf = std::make_unique<ro::GrfArchive>(folder());
+        pack.grf.emplace(folder());
         for (const auto& name : pack.grf->paths())
             if (name.ends_with(".glb")) pack.names.insert(lower(name));
         std::cerr << "City: " << utf8(folder()) << ", " << pack.names.size() << " maps\n";
@@ -105,7 +103,7 @@ std::optional<std::filesystem::path> MapCity::file_of(const std::string& map) {
 
 struct MapCity::Impl {
     std::filesystem::path file;
-    Loading loading;
+    Reader::Ticket loading;
     std::unique_ptr<ro_city::Renderer> renderer;
     bool failed = false;
     ro_city::Frame last; // of draw()
@@ -114,8 +112,9 @@ struct MapCity::Impl {
 
     void start() {
         started = std::chrono::steady_clock::now();
-        if (auto& old = left(); old.city.valid() && old.file == file) loading = std::move(old.city);
-        else loading = std::async(std::launch::async, [path = file] { return load(path); });
+        loading = reader().start(utf8(file), [path = file, pack = archive().grf](const Reader::Wanted& wanted) {
+            return load(path, pack, wanted);
+        });
     }
 
     [[nodiscard]] double seconds() const {
@@ -125,15 +124,16 @@ struct MapCity::Impl {
     bool prepare() {
         if (renderer) return true;
         if (failed) return false;
-        if (!loading.valid()) start();
-        if (!ready(loading)) return false;
+        if (!loading) start();
+        if (!reader().ready(loading)) return false;
         try {
-            const auto city = loading.get();
+            auto city = reader().take(std::exchange(loading, {}));
             const double read = seconds();
             renderer = std::make_unique<ro_city::Renderer>(city, get_proc);
             std::cerr << "City: " << utf8(file) << ", " << city.instances.size() << " objects, " << city.triangles()
                       << " triangles, " << renderer->stats().texture_bytes / (1024 * 1024) << " MiB of textures, read in "
                       << read << " s, sent to the graphics card in " << seconds() - read << " s\n";
+            reader().dispose(std::move(city));
         } catch (const std::exception& error) {
             failed = true;
             std::cerr << "City: " << utf8(file) << ": " << error.what() << " (the original map stays)\n";
@@ -177,12 +177,7 @@ struct MapCity::Impl {
 
 MapCity::MapCity(std::filesystem::path file) : impl_(std::make_unique<Impl>()) { impl_->file = std::move(file); }
 
-MapCity::~MapCity() {
-    auto& my = *impl_;
-    // Replacing an unfinished one would wait for it: then this one waits instead.
-    if (my.loading.valid() && !ready(my.loading) && (!left().city.valid() || ready(left().city)))
-        left() = {my.file, std::move(my.loading)};
-}
+MapCity::~MapCity() { reader().leave(std::move(impl_->loading)); }
 
 namespace {
 int drawn_frames = 0; // main thread only (draw())

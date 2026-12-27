@@ -106,6 +106,30 @@ void test_options() {
             "--web-server checked");
 }
 
+// plugins (262 §2): the flags, and which runs never have plugins.
+void test_plugin_flags() {
+    const auto none = parse({"--online"});
+    require(none.plugins.empty() && none.plugin_attach.empty() && !none.no_plugins && !plugins_off(none), "no plugin flag");
+    const auto all = parse({"--online", "--plugin-dir", "D:/外 掛", "--plugin", "a", "--plugin", "b", "--plugin-attach", "f.json",
+                            "--plugin-allow-active", "a", "--plugin-policy", "規則.json", "--instance", "主號", "--control-may-grant"});
+    require(!none.control_may_grant && all.control_may_grant, "--control may not grant unless it is said");
+    require(all.plugin_dir == "D:/外 掛" && all.plugins == std::vector<std::string>{"a", "b"} && all.plugin_attach == "f.json" &&
+                all.plugin_allow_active.contains("a") && all.plugin_allow_active.size() == 1 && all.instance == "主號" &&
+                all.plugin_policy == "規則.json" && none.plugin_policy.empty(),
+            "every plugin flag");
+    require(parse({"--online", "--plugin-ipc-file", "g.json"}).plugin_attach == "g.json", "--plugin-ipc-file is --plugin-attach");
+    require(parse({"--online", "--plugin-ipc-file", "g.json"}).plugin_ipc_folder && !parse({"--online", "--plugin-attach", "g.json"}).plugin_ipc_folder,
+            "only the folder of --plugin-ipc-file goes with the client");
+    require(refused({"--plugin-policy"}) && refused({"--plugin-policy", ""}) && refused({"--plugin"}) && refused({"--plugin-attach"}) && refused({"--instance", "a\nb"}) &&
+                refused({"--instance", std::string(65, 'a').c_str()}),
+            "missing values and unusable names");
+    require(plugins_off(parse({"--online", "--no-plugins", "--plugin", "a"})) != nullptr, "--no-plugins wins over --plugin");
+    require(plugins_off(parse({"--map", "prontera"})) != nullptr, "offline: no plugins");
+    for (const char* test : {"--ui-test", "--skill-sweep", "--effect-sweep", "--effect-test"}) {
+        require(plugins_off(parse({"--online", "--plugin", "a", test, "1"})) == std::string(test), "a test mode switches plugins off");
+    }
+}
+
 // review client#11 (user decision 2026-12-08): what only animates takes at
 // most 250 ms a frame; walking keeps the whole step (not clamped here).
 void test_frame_step() {
@@ -132,6 +156,7 @@ int main() {
     try {
         test_channel();
         test_options();
+        test_plugin_flags();
         test_frame_step();
     } catch (const std::exception& error) {
         std::cerr << "FAIL: " << error.what() << '\n';

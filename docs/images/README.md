@@ -47,6 +47,7 @@
 | `window_glow.jpg` | 8 種視窗光框 |
 | `warper.jpg` | 免費傳送師的選單 |
 | `mob_elements.jpg` | 魔物的屬性圖示 |
+| `item_hover.jpg` | 倉庫的物品說明框和物品資訊 |
 
 **畫質**
 
@@ -83,6 +84,17 @@
 | `story_field.jpg` | 範例劇情：野外的 NPC |
 | `story_quest.jpg` | 範例劇情：任務視窗 |
 
+**ro-agent**
+
+| 圖片 | 內容 |
+| --- | --- |
+| `agent_hunting.jpg` | 在克魔島海邊打寶，開著遊戲裡的面板 |
+| `agent_menu.png` | 開始選單 |
+| `agent_overview.png` | 總覽頁 |
+| `agent_log.png` | 紀錄頁 |
+| `agent_items.png` | 物品頁 |
+| `agent_settings.png` | 設定頁 |
+
 `jobs/` 是轉職圖文指南的截圖，由程式產生，見 [jobs/README.md](jobs/README.md)。
 
 ## 怎麼重拍或新增
@@ -90,5 +102,6 @@
 - 「整個畫面」「視窗」「畫質」的圖大多用 `tools/mcp/scenarios/readme_shots_case.py` 重拍。它會建一個暫用的 `ro_server` 資料庫和角色，PNG 先存到 `--out`，看過之後加 `--publish` 才轉成 JPEG 寫進這裡。畫面上只能出現這支腳本建的角色。為了看得清楚，視窗不透明度用 90%（預設 70%）。
 - `play_*.jpg` 是同一支腳本的 `city` 步驟，要加 `--city-dir` 指到自己建好的 3D 地圖。
 - `town_*.jpg` 和 `compare_*.jpg` 用 client 的離線截圖拍：`ro_client --map geffen --cell 119,110 --sky "18:00;clear" --distance 800 --pitch 35 --no-fog --no-labels --city-dir <資料夾> --screenshot out.bmp`。
-- `weather_sky.jpg`、`mob_elements.jpg`、HD 材質包、Studio 和範例劇情的圖要另外拍。
-- 新增圖片用 JPEG，檔名照現有的寫法（小寫英文和底線），並加進上面的表。只放 client 畫面截圖，不要放解出來的遊戲原始素材。
+- `weather_sky.jpg`、`mob_elements.jpg`、`item_hover.jpg`、HD 材質包、Studio 和範例劇情的圖要另外拍。
+- `agent_*` 用測試伺服器和測試角色拍。遊戲畫面從 `--control` 截圖。視窗各頁由 Textual 的 `export_screenshot()` 存成 SVG，再用 Edge 的 headless 模式轉成 PNG；要先把 SVG 裡中文字的 `textLength` 改成一字兩格，不然字會擠在一起。遊戲視窗縮到最小時截圖是全黑的，要放在其他視窗後面。
+- 新增圖片用 JPEG，ro-agent 視窗這種全是文字的用 PNG，檔名照現有的寫法（小寫英文和底線），並加進上面的表。只放 client 和 ro-agent 的畫面截圖，不要放解出來的遊戲原始素材。

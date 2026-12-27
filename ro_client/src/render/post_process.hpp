@@ -41,6 +41,7 @@ class PostProcess {
 public:
     PostProcess() = default;
     ~PostProcess();
+    void release_buffers(); // The scene's and all passes'; the programs stay.
     PostProcess(const PostProcess&) = delete;
     PostProcess& operator=(const PostProcess&) = delete;
 
@@ -89,6 +90,7 @@ private:
 
     bool ready_ = false, failed_ = false, active_ = false, last_active_ = false;
     int screen_w_ = 0, screen_h_ = 0;
+    GLuint output_ = 0; // the framebuffer the finished picture goes to: the window
     GraphicsOptions g_;
     std::array<Target, 2> ping_{};
     Target bloom_{};
@@ -102,6 +104,7 @@ private:
     GLuint copy_ = 0, vibrance_ = 0, cas_ = 0, fxaa_ = 0, cartoon_ = 0, blur_ = 0, bloom_pre_ = 0, bloom_mix_ = 0;
     GLuint bloom_down_ = 0, bloom_up_ = 0, grade_ = 0; // hd2d
     // hd2d phase 2: depth of field.
+    void release_depth();
     GLuint dof_ = 0, depth_fbo_ = 0, depth_texture_ = 0;
     int depth_w_ = 0, depth_h_ = 0;
     bool depth_broken_ = false;

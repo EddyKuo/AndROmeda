@@ -149,6 +149,12 @@ def main() -> int:
             'link\troom\t3\t200\t1\tc\t\t50\t50\tother\t1\t1\t-1\t-1',
             'npc\troom\t4\t0\t0\tx\t\t1\t1'])
 
+    # server_cells.tsv: runs of cells that one side can walk on and the other cannot, with the server's type.
+    cells = load('build_server_cells')
+    check('server cells: runs of one type', cells.rows('m', 5, 2, bytes([1, 1, 1, 0, 1, 0, 1, 0, 0, 1]), bytes([1, 1, 5, 1, 0, 0, 3, 3, 3, 0])) ==
+          ['map\tm\t5\t2', 'row\tm\t0\t0\t1\t1', 'row\tm\t0\t2\t2\t5', 'row\tm\t1\t0\t0\t0', 'row\tm\t1\t2\t3\t3'])
+    check('server cells: nothing when both agree', cells.rows('m', 2, 1, bytes([1, 0]), bytes([0, 5])) == [])
+
     appearance = load('build_appearance')
     strip = appearance.strip_js_comments
     # The old regex stopped a // comment at its first quote.

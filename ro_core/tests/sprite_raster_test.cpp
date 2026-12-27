@@ -78,6 +78,26 @@ void raster_checks() {
     }
     require(red_left);
 
+    // A layer that starts with opaque texels and has a half transparent one, over another layer and mirrored too:
+    // the opaque ones replace what is there, a clear one leaves it, the half transparent one mixes once.
+    ro::Sprite mixed;
+    mixed.true_color.push_back({3, 1, {10, 20, 30, 255, 1, 2, 3, 0, 0, 0, 255, 128}});
+    mixed.true_color.push_back({3, 1, {200, 0, 0, 255, 200, 0, 0, 255, 200, 0, 0, 255}});
+    for (const bool turned : {false, true}) {
+        // Turned over its middle, an odd image lands one pixel to the left.
+        ro::DrawCommand below{0, layer(1), 0, 0}, above{0, layer(0, turned), turned ? 1 : 0, 0};
+        below.layer.true_color = above.layer.true_color = true;
+        const ro::DrawCommand both[]{below, above};
+        out = ro::rasterize(both, [&](std::uint32_t) { return &mixed; });
+        std::vector<ro::Rgba> seen;
+        for (const auto& pixel : out.image.pixels) {
+            if (pixel[3]) seen.push_back(pixel);
+        }
+        std::vector<ro::Rgba> wanted{{10, 20, 30, 255}, {200, 0, 0, 255}, {100, 0, 128, 255}};
+        if (turned) std::swap(wanted.front(), wanted.back());
+        require(seen == wanted);
+    }
+
     // Tint multiplies colour and alpha; unknown assets are skipped.
     ro::DrawCommand tinted{7, layer(0), 0, 0};
     tinted.layer.tint = {128, 255, 255, 255};

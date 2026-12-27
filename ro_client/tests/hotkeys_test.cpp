@@ -15,6 +15,28 @@ void require(bool condition, const std::string& message) {
     if (!condition) throw std::runtime_error(message);
 }
 
+void test_clipboard() {
+    using enum hotkeys::ClipboardKey;
+    require(hotkeys::clipboard_key(SDLK_V, SDL_KMOD_LCTRL) == paste, "ctrl+v");
+    require(hotkeys::clipboard_key(SDLK_INSERT, SDL_KMOD_RSHIFT) == paste, "shift+insert");
+    require(hotkeys::clipboard_key(SDLK_C, SDL_KMOD_LCTRL) == copy, "ctrl+c");
+    require(hotkeys::clipboard_key(SDLK_X, SDL_KMOD_LCTRL | SDL_KMOD_NUM) == cut, "ctrl+x with num lock");
+    require(hotkeys::clipboard_key(SDLK_V, SDL_KMOD_NONE) == none, "v is a letter");
+    require(hotkeys::clipboard_key(SDLK_V, SDL_KMOD_LCTRL | SDL_KMOD_RALT) == none, "AltGr is typing");
+
+    const auto pasted = [](std::string_view clip) {
+        std::string out;
+        for (const auto& one : hotkeys::pasted_characters(clip)) out += one;
+        return out;
+    };
+    require(pasted("@item 2607:4040") == "@item 2607:4040", "a command");
+    require(pasted("\r\n  \n @item 601\t100  \r\n@item 2") == "@item 601 100", "first line that is not blank");
+    require(hotkeys::pasted_characters("普隆德拉").size() == 4 && pasted("普隆德拉") == "普隆德拉", "whole characters");
+    require(pasted("a\x01\x7f\xff" "b\xe5\xb0") == "ab", "control characters and broken UTF-8");
+    require(pasted("").empty() && pasted(" \n ").empty(), "nothing to paste");
+    require(hotkeys::pasted_characters(std::string(5000, 'a')).size() == 200, "not without end");
+}
+
 void test_history() {
     // History.js: push, previous stops at the oldest, next goes past the newest to "".
     hotkeys::ChatHistory h;
@@ -171,6 +193,7 @@ int main() {
         test_bindings();
         test_text_focus();
         test_shortcut_capture();
+        test_clipboard();
     } catch (const std::exception& error) {
         std::cerr << "FAIL: " << error.what() << '\n';
         return 1;

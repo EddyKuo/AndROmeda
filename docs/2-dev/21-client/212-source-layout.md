@@ -63,7 +63,7 @@
 
 - **推算 repo 根目錄**：`skill_sweep.py`、`skill_sweep_parallel.py`、`effect_scan.py`、`refactor_baseline.py` 從自己的位置往上推兩層。
 - **翻譯表的預設位置**：`build_twro_text.py`、`twro_text_prepare.py`、`twro_text_gaps.py` 預設讀 `tools/twro_text/tables/`。
-- **安裝**：`cmake --install` 把 `tools/datagen/build_appearance.py` 複製到 `dist/`。
+- **安裝**：`cmake --install` 從 `tools/package/` 拿啟動檔和說明；`dist/` 的內容見 [110](../../1-guide/110-dist-layout.md)。
 
 ## 5. 搬檔案之後怎麼確認
 

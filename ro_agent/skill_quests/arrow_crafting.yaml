@@ -1,0 +1,48 @@
+# 製作箭矢（弓箭手的任務技能，147）。產生 presets/skill_quests.json 用，格式見 README.md。
+# 爵納利（Roberto）不看任務視窗，只看背包：五樣都帶齊再找他，他會一次收走並教會技能，中間沒有選單。
+skill: 147
+name: 製作箭矢
+# 弓箭手 Job 30 起，獵人、詩人、舞孃（和之後的職業）不限 Job。
+jobs: [Archer, Hunter, Bard, Dancer]
+first_job_level: 30
+# 腳本沒有等級限制。樹枝要打 55 級的將軍魔碑，太早去只會浪費藥水。
+base_level: 50
+script: npc/quests/skills/archer_skills.txt
+steps:
+- when: {has: {907: 20, 921: 7, 906: 41, 1019: 13, 501: 1}}
+  do: talk
+  npc: {name: 爵 納利, map: moc_ruins, x: 118, y: 99, touch: false}
+  nearest_town: moc_ruins
+  answers: []
+  source: archer_skills.txt（Roberto）
+- when: {}
+  do: gather
+  items:
+  - item: 907  # 枯木汁
+    count: 20
+    from:
+    - {monster: 1010, name: 樹精, map: pay_fild01, amount: 181, chance_pct: 20, level: 8}
+    - {monster: 1033, name: 樹怪, map: prt_fild10, amount: 157, chance_pct: 45, level: 34}
+    shop: ~
+  - item: 921  # 香菇芽孢
+    count: 7
+    from:
+    - {monster: 1014, name: 魔菇, map: pay_fild08, amount: 148, chance_pct: 80, level: 18}
+    - {monster: 1014, name: 魔菇, map: pay_fild06, amount: 30, chance_pct: 80, level: 18}
+    shop: ~
+  - item: 906  # 鱗片梗
+    count: 41
+    from:
+    - {monster: 1024, name: 狸藻, map: pay_fild06, amount: 140, chance_pct: 27.5, level: 17}
+    - {monster: 1024, name: 狸藻, map: pay_fild08, amount: 31, chance_pct: 27.5, level: 17}
+    shop: ~
+  - item: 1019  # 瑪哪樹枝
+    count: 13
+    from:
+    - {monster: 1277, name: 將軍魔碑, map: pay_fild10, amount: 129, chance_pct: 10, level: 55}
+    - {monster: 1495, name: 石砲火樹, map: um_fild01, amount: 40, chance_pct: 10, level: 64}
+    shop: ~
+  - item: 501  # 紅色藥水
+    count: 1
+    from: []
+    shop: {map: prt_in, x: 126, y: 76}

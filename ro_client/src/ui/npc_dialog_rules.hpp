@@ -46,4 +46,12 @@ enum class Escape {
     return kind != Kind::close && kind != Kind::clear;
 }
 
+// A menu without a line of text, answered, and nothing came back: the script is over (`callshop` and `end`, or `npctalk`
+// and `end`; lasagna_npcs.txt:1299-1312), and rathena sends no packet for that. The window would stay empty, without a
+// button, and Esc does nothing there. A script that only pauses opens it again with its next line.
+inline constexpr double left_over_ms = 1000;
+[[nodiscard]] constexpr bool left_over(NpcWait wait, bool has_text, double quiet_ms) {
+    return wait == NpcWait::none && !has_text && quiet_ms >= left_over_ms;
+}
+
 } // namespace npc_dialog_rules

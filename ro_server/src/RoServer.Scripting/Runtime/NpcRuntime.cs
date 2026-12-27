@@ -30,7 +30,8 @@
 //   Await, and the answer is posted back to the player's map queue (IScriptScheduler).
 // - sd->npc_id is the Game API dialog session: opened when the script starts, released when
 //   it ends (Dialog.Release sends nothing, like script_detach_state).
-// - donpcevent runs the label on the NPC event actor after the current command, not inside it.
+// - donpcevent of a script with a player runs the label on the NPC event actor after the script's current run, not
+//   inside it. Between scripts without a player it runs inside the command, like rathena.
 // - A player can run one script: a timer event attached to a player who already runs one, or attachrid
 //   onto a busy player, does not back up and replace the running script (st->bk_st); the timer
 //   event is skipped and attachrid attaches without a dialog.
@@ -61,6 +62,9 @@ public interface IScriptScheduler
 
     /// <summary>Runs job on the NPC event actor (scripts without a player).</summary>
     void PostNpc(Action job) => Post(0, job);
+
+    /// <summary>Is the caller a job of the NPC event actor?</summary>
+    bool OnNpcActor => false;
 
     /// <summary>Runs job on the NPC event actor after ms milliseconds (OnTimer, sleep without a player, the clock).</summary>
     void AfterNpc(int ms, Action job) => After(0, ms, job);
@@ -371,7 +375,9 @@ public sealed partial class NpcRuntime : INpcScriptHost, IScriptClock
 
     /// <summary>
     /// npc_event_do (donpcevent): "NPC::label" without a player, "::label" for every NPC. Runs on the NPC event
-    /// actor after the current job; returns how many events it found.
+    /// actor: at once for a script that is there itself (run_script inside the command: the wizard test's door clears
+    /// the room by the room's OnDisable and then sets its own monsters), else after the current job. Returns how many
+    /// events it found.
     /// </summary>
     public int DoEvent(string name)
     {
@@ -387,17 +393,29 @@ public sealed partial class NpcRuntime : INpcScriptHost, IScriptClock
                     return p >= 0 && string.Equals(buf, CType.Latin1(e.Key.AsSpan(p)), StringComparison.OrdinalIgnoreCase) && Live(e.Data);
                 });
             }
-            if (count > 0) _scheduler.PostNpc(() => DoAll(name[2..], 0));
+            if (count > 0) NowOrPosted(() => DoAll(name[2..], 0));
             return count;
         }
         List<EventData> found;
         lock (_gate) found = _eventsNoCase.TryGetValue(name, out var l) ? [.. l.Where(Live)] : [];
         if (found.Count > 0)
-            _scheduler.PostNpc(() =>
+            NowOrPosted(() =>
             {
                 foreach (var ev in found) RunNpc(ev.Npc, ev.Pos);
             });
         return found.Count;
+    }
+
+    /// <summary>Labels that call each other without end would overflow the stack: from this depth on they are posted.</summary>
+    private const int MaxEventDepth = 32;
+    private int _eventDepth; // only touched on the NPC event actor
+
+    private void NowOrPosted(Action job)
+    {
+        if (!_scheduler.OnNpcActor || _eventDepth >= MaxEventDepth) { _scheduler.PostNpc(job); return; }
+        _eventDepth++;
+        try { job(); }
+        finally { _eventDepth--; }
     }
 
     // ------------------------------------------------------------------ events with a player

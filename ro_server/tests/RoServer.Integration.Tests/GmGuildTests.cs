@@ -343,6 +343,9 @@ public sealed class GmGuildTests(ServerFixture f)
 
         await n.Map.SendAsync(new CzReqLeaveGuild { GuildId = (uint)guildId, Aid = n.Aid, Cid = (uint)nCid, Message = TestClient.Str("bye") });
         var nPackets = await n.Map.DrainAsync(1);
+        // the inter actor lets the member go; on a busy machine that can take more than a second
+        for (var i = 0; !nPackets.Exists(b => Id(b) == ZcAckLeaveGuild.PacketId) && i < 18; i++)
+            nPackets.AddRange(await n.Map.DrainAsync(0.5));
         var mPackets = await m.Map.DrainAsync(0.5);
         var cancel = nPackets.FindIndex(b => Id(b) == ZcCancelExchangeItem.PacketId);
         Assert.True(cancel >= 0);

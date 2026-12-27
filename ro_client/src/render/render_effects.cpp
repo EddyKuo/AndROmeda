@@ -3,6 +3,7 @@
 #include "app/client_app.hpp"
 #include "effects/effect_path_fallback.hpp" // clientfix C
 #include "app/offline_hero.hpp"
+#include "world/scene_ticks.hpp"
 #include "render/str_layout.hpp"
 
 #include <algorithm>
@@ -42,7 +43,7 @@ void ClientApp::render_effects() {
     // Skill effects, over the units (roBrowserLegacy EffectManager
     // spamSTR / spamSprite; only STR and SPR rows are played).
     if (db) {
-        const double now = double(SDL_GetTicks());
+        const double now = scene_clock::now_ms();
         world.renderer->trace_missing = options.trace; // skill-fx: effect textures not found
         world.renderer->hide_models = options.no_models;
         auto& effect_events = online ? online->effect_events : offline_effect_events;
@@ -153,9 +154,10 @@ void ClientApp::render_effects() {
         screen_effects.enter_map(world.name);
         take_procedural_statuses(effect_events, now); // fx-rest: statuses on and off
         for (const auto& event : effect_events) {
+            double began = now;
             const auto* rows = db->effect(event.id);
             if (!rows && online) rows = online->fx.effect_rows(event.id); // entity-fx: hat effects
-            const bool in_code = start_procedural_effect(event, now); // fx-proc: effects drawn in code
+            const bool in_code = start_procedural_effect(event, began); // fx-proc: effects drawn in code
             // control (MCP-05): what this event picked; "effect_draw" follows when it first draws.
             std::uint64_t control_seq = 0;
             control::Json control_data;
@@ -188,20 +190,26 @@ void ClientApp::render_effects() {
                 x = (*event.spot)[0];
                 z = (*event.spot)[1];
             }
+            // Where the event's other unit is.
+            const auto other_at = [&]() -> std::optional<std::array<float, 2>> {
+                const auto* body = event.other ? unit_body(event.other) : nullptr;
+                if (!body) return std::nullopt;
+                return std::array<float, 2>{float(body->x), float(body->z)};
+            };
             for (const auto& row : *rows) {
                 if (!row.sound.empty()) {
                     auto name = row.sound;
                     if (const auto at = name.find("%d"); at != std::string::npos) {
                         const int low = row.rand[0], high = std::max(row.rand[0], row.rand[1]);
-                        name.replace(at, 2, std::to_string(low + int(SDL_GetTicks() % unsigned(high - low + 1))));
+                        name.replace(at, 2, std::to_string(low + int(Uint64(began) % unsigned(high - low + 1))));
                     }
-                    pending_sounds.push_back({name + ".wav", now + row.delay, x, z});
+                    pending_sounds.push_back({name + ".wav", began + row.delay, x, z});
                     continue;
                 }
                 auto file = row.file;
                 if (const auto at = file.find("%d"); at != std::string::npos) {
                     const int low = row.rand[0], high = std::max(row.rand[0], row.rand[1]);
-                    file.replace(at, 2, std::to_string(low + int(SDL_GetTicks() % unsigned(high - low + 1))));
+                    file.replace(at, 2, std::to_string(low + int(Uint64(began) % unsigned(high - low + 1))));
                 }
                 const auto path = without_parent_steps(
                     row.sprite_absolute ? file
@@ -212,9 +220,9 @@ void ClientApp::render_effects() {
                 if (TrackEffects::handles(row.func)) { // fx-family (track_effects.hpp)
                     TrackEffects::Start start{event.unit, is_hero_unit(event.unit, online ? std::optional<std::uint32_t>(online->self()) : std::nullopt),
                                               {x, world.map->altitude.height_at(x, z).value_or(0), z}, {},
-                                              event.hits, now};
-                    if (const auto* distant = event.other ? unit_body(event.other) : nullptr) {
-                        const float ox = float(distant->x), oz = float(distant->z);
+                                              event.hits, began};
+                    if (const auto distant = other_at()) {
+                        const auto [ox, oz] = *distant;
                         start.other = Vec3{ox, world.map->altitude.height_at(ox, oz).value_or(0), oz};
                     } else {
                         // EffectManager.spamEffect: no other unit, 5 cells west and 5 north.
@@ -232,7 +240,7 @@ void ClientApp::render_effects() {
                     continue;
                 }
                 if (Weather::handles(row.func)) {
-                    if (weather.start(row.func_arg, std::atoi(event.id.c_str()), now) && options.trace) {
+                    if (weather.start(row.func_arg, std::atoi(event.id.c_str()), began) && options.trace) {
                         std::cerr << "effect " << event.id << ": Weather " << row.func_arg << '\n';
                     }
                     continue;
@@ -245,10 +253,10 @@ void ClientApp::render_effects() {
                     continue;
                 }
                 if (FuncEffects::handles(row.func)) {
-                    auto play = func_effects.spawn(row, {event.unit, event.other, event.skill, event.duration_ms}, now);
+                    auto play = func_effects.spawn(row, {event.unit, event.other, event.skill, event.duration_ms}, began);
                     if (options.trace) std::cerr << "effect " << event.id << ": " << row.func << ' ' << row.func_arg.substr(0, 60) << '\n';
                     if (!play) continue;
-                    PlayingEffect playing{&row, path, row.attached ? event.unit : 0u, event.skill_unit, x, z, now,
+                    PlayingEffect playing{&row, path, row.attached ? event.unit : 0u, event.skill_unit, x, z, began,
                                           nullptr, event.endless, event.owner, event.status};
                     playing.lifetime_ms = event.duration_ms;
                     playing.func = std::move(play);
@@ -257,7 +265,7 @@ void ClientApp::render_effects() {
                 }
                 if (row.func == "CastCircle" || row.func == "CastRing" || row.func == "CastCone" ||
                     row.func == "CastFunnel") {
-                    PlayingEffect playing{&row, path, event.unit, 0, x, z, now};
+                    PlayingEffect playing{&row, path, event.unit, 0, x, z, began};
                     playing.lifetime_ms = event.duration_ms;
                     playing_effects.push_back(std::move(playing));
                     if (options.trace) std::cerr << "effect " << event.id << ": " << row.func << ' ' << row.func_arg << '\n';
@@ -265,7 +273,7 @@ void ClientApp::render_effects() {
                 }
                 if (row.func == "LockOnTarget") {
                     if (!event.unit || event.duration_ms <= 0) continue;
-                    PlayingEffect playing{&row, path, event.unit, 0, x, z, now};
+                    PlayingEffect playing{&row, path, event.unit, 0, x, z, began};
                     playing.lifetime_ms = event.duration_ms;
                     playing_effects.push_back(std::move(playing));
                     if (options.trace) std::cerr << "effect " << event.id << ": LockOnTarget " << event.duration_ms << " ms\n";
@@ -300,9 +308,9 @@ void ClientApp::render_effects() {
                         plan->spikes.push_back(spike);
                     };
                     if (path_line) {
-                        const auto* distant = event.other ? unit_body(event.other) : nullptr;
+                        const auto distant = other_at();
                         if (!distant) continue;
-                        const float dx = float(distant->x) - x, dy = float(distant->z) - z;
+                        const float dx = (*distant)[0] - x, dy = (*distant)[1] - z;
                         const float distance = std::hypot(dx, dy);
                         const float ux = distance > 0 ? dx / distance : 1, uy = distance > 0 ? dy / distance : 0;
                         for (int tick = 0; tick < 150; ++tick) {
@@ -315,7 +323,7 @@ void ClientApp::render_effects() {
                         for (int i = 0; i < 8; ++i) make(0, 0, 0);
                         plan->life = 100;
                     }
-                    PlayingEffect playing{&row, path, 0u, 0, x, z, now};
+                    PlayingEffect playing{&row, path, 0u, 0, x, z, began};
                     playing.spikes = std::move(plan);
                     playing_effects.push_back(std::move(playing));
                     if (options.trace) {
@@ -342,7 +350,7 @@ void ClientApp::render_effects() {
                         bolt.flight = int(std::ceil(60 / -bolt.step[2]));
                         plan->bolts.push_back(bolt);
                     }
-                    PlayingEffect playing{&row, path, row.attached ? event.unit : 0u, 0, x, z, now};
+                    PlayingEffect playing{&row, path, row.attached ? event.unit : 0u, 0, x, z, began};
                     playing.bolts = std::move(plan);
                     playing_effects.push_back(std::move(playing));
                     if (options.trace) std::cerr << "effect " << event.id << ": BoltRain " << row.func_arg << " x" << event.hits << '\n';
@@ -351,17 +359,12 @@ void ClientApp::render_effects() {
                 if (row.trail) {
                     // Trail.js: its spawn rows (QuadHorn) along the path,
                     // planned now (prim_effects.cpp).
-                    std::optional<std::array<float, 2>> other;
-                    if (event.other) {
-                        if (const auto* distant = unit_body(event.other)) {
-                            other = std::array<float, 2>{float(distant->x), float(distant->z)};
-                        }
-                    }
+                    const auto other = other_at();
                     const auto spawns = prim_effects::plan_trail(row, {x, z}, other, cell_size, effect_random);
                     for (const auto& spawn : spawns) {
                         for (const auto& each : row.spawn) {
                             playing_effects.push_back({&each, "data/texture/" + each.file, 0u, 0, spawn.x, spawn.z,
-                                                       now + row.delay + spawn.delay_ms + each.delay, make_horn(each)});
+                                                       began + row.delay + spawn.delay_ms + each.delay, make_horn(each)});
                         }
                     }
                     if (options.trace) std::cerr << "effect " << event.id << ": TRAIL x" << spawns.size() << '\n';
@@ -370,7 +373,7 @@ void ClientApp::render_effects() {
                 if (row.rsm) {
                     // RsmEffect.js (rsm_effects.cpp): plays until its owner goes.
                     playing_effects.push_back({&row, RsmEffects::path(row), row.attached ? event.unit : 0u,
-                                               event.skill_unit, x, z, now + row.delay, nullptr, event.endless,
+                                               event.skill_unit, x, z, began + row.delay, nullptr, event.endless,
                                                event.owner, event.status});
                     if (options.trace) std::cerr << "effect " << event.id << ": RSM " << RsmEffects::path(row) << '\n';
                     continue;
@@ -378,7 +381,7 @@ void ClientApp::render_effects() {
                 if (row.prim || row.waterfall || row.area_spawn) {
                     // EffectPrim.js, WaterfallEffect.js, AreaSpawner.js (prim_effects.cpp).
                     PlayingEffect playing{&row, path, row.attached ? event.unit : 0u, event.skill_unit, x, z,
-                                          now + row.delay, nullptr, event.endless, event.owner, event.status};
+                                          began + row.delay, nullptr, event.endless, event.owner, event.status};
                     int level = 0, range = 0;
                     if (online)
                         if (const auto unit = online->skill_units.find(event.skill_unit); unit != online->skill_units.end()) {
@@ -396,7 +399,7 @@ void ClientApp::render_effects() {
                 }
                 if (row.quad_horn) {
                     playing_effects.push_back({&row, path, row.attached ? event.unit : 0u, event.skill_unit, x,
-                                               z, now + row.delay, make_horn(row), event.endless,
+                                               z, began + row.delay, make_horn(row), event.endless,
                                                event.owner, event.status});
                     if (options.trace) std::cerr << "effect " << event.id << ": " << path << '\n';
                     continue;
@@ -404,13 +407,11 @@ void ClientApp::render_effects() {
                 if (row.three_d) {
                     // The other side, in cells from this one (fromSrc/toSrc).
                     std::optional<std::array<float, 3>> other;
-                    if (event.other) {
-                        if (const auto* distant = unit_body(event.other)) {
-                            const float here = world.map->altitude.height_at(x, z).value_or(0);
-                            const float there = world.map->altitude.height_at(float(distant->x), float(distant->z)).value_or(0);
-                            other = std::array<float, 3>{(float(distant->x) - x) / cell_size,
-                                                         (float(distant->z) - z) / cell_size, (there - here) / cell_size};
-                        }
+                    if (const auto distant = other_at()) {
+                        const auto [ox, oz] = *distant;
+                        const float here = world.map->altitude.height_at(x, z).value_or(0);
+                        const float there = world.map->altitude.height_at(ox, oz).value_or(0);
+                        other = std::array<float, 3>{(ox - x) / cell_size, (oz - z) / cell_size, (there - here) / cell_size};
                     }
                     // EffectManager.spamEffect: without the other unit,
                     // otherPosition is 5 cells west and 5 north.
@@ -424,8 +425,8 @@ void ClientApp::render_effects() {
                     const double between = gap == row.numbers.end() ? 200 : gap->second;
                     for (int copy = 0; copy < copies; ++copy) {
                         playing_effects.push_back({&row, path, row.attached ? event.unit : 0u, event.skill_unit, x,
-                                                   z, now + row.delay + between * copy,
-                                                   make_particle(row, copy, other, now + row.delay + between * copy),
+                                                   z, began + row.delay + between * copy,
+                                                   make_particle(row, copy, other, began + row.delay + between * copy),
                                                    event.endless, event.owner,
                                                    event.status});
                     }
@@ -433,7 +434,7 @@ void ClientApp::render_effects() {
                     continue;
                 }
                 playing_effects.push_back(
-                    {&row, path, row.attached ? event.unit : 0u, event.skill_unit, x, z, now + row.delay,
+                    {&row, path, row.attached ? event.unit : 0u, event.skill_unit, x, z, began + row.delay,
                      nullptr, event.endless, event.owner, event.status});
                 playing_effects.back().lifetime_ms = event.duration_ms;
                 if (options.trace) {
@@ -473,7 +474,7 @@ void ClientApp::render_effects() {
                 added.order.effect_id = event.id;
                 added.order.owner = event.unit; // cast_cancel.hpp
                 if (effect_order::cast_loop(*added.row) && event.duration_ms > 0) {
-                    added.order.cast_end_ms = now + event.duration_ms;
+                    added.order.cast_end_ms = began + event.duration_ms;
                 }
                 if (effect_order::replaces(*added.row) && added.unit) {
                     for (std::size_t j = 0; j < i; ++j) {
@@ -650,17 +651,19 @@ void ClientApp::render_effects() {
         }
         audio.update();
         std::vector<PlayingEffect> still_playing;
-        for (auto& effect : playing_effects) {
+        for (std::size_t playing_index = 0; playing_index < playing_effects.size(); ++playing_index) {
+            auto& effect = playing_effects[playing_index];
             if (effect.order.replaced) continue; // effect_order.hpp: stackable
-            // A ground unit's effect loops until the unit is gone.
-            if (effect.skill_unit && (!online || !online->skill_units.contains(effect.skill_unit))) continue;
-            // An endless effect stops when its owner leaves or the status ends.
-            if (effect.endless && effect.owner) {
-                if (!unit_body(effect.owner)) continue;
-                if (BodyEffects::tracks(effect.status)) {
-                    if (!func_effects.body().tracked(effect.owner, effect.status)) continue;
-                } else if (effect.status && !online->has_status(effect.owner, effect.status)) continue;
-            }
+            const auto ended = [&] {
+                // A ground unit's effect loops until the unit is gone.
+                if (effect.skill_unit && (!online || !online->skill_units.contains(effect.skill_unit))) return true;
+                // An endless effect stops when its owner leaves or the status ends.
+                if (!effect.endless || !effect.owner) return false;
+                if (!unit_body(effect.owner)) return true;
+                if (BodyEffects::tracks(effect.status)) return !func_effects.body().tracked(effect.owner, effect.status);
+                return effect.status && !online->has_status(effect.owner, effect.status);
+            };
+            if (ended()) continue;
             if (effect.unit) {
                 const auto* body = unit_body(effect.unit);
                 if (!body) continue; // the unit left
@@ -698,7 +701,7 @@ void ClientApp::render_effects() {
                 const FuncEffects::Frame frame{
                     camera.projection, camera.view, *world.renderer,
                     [&](float wx, float wz) { return world.map->altitude.height_at(wx, wz).value_or(feet_y); },
-                    [&](std::uint32_t unit) { return online && online->casts.contains(unit); }, now};
+                    [&](std::uint32_t unit) { return unit_casting(unit); }, now};
                 done = func_effects.draw(*effect.row, *effect.func, anchor, age, effect.lifetime_ms, effect.loops(), frame);
             } else if (effect.row->func == "CastCircle") {
                 // CastCircleSim.js: three leaning bands (foot 4.5/5/5.5,
@@ -1645,7 +1648,8 @@ void ClientApp::render_effects() {
                     const auto index = std::size_t(age / frame_ms);
                     std::size_t frame = frames.empty() ? 0 : std::min(index, frames.size() - 1);
                     if (effect.row->repeat || (effect.loops() && !play.stop_at_end)) {
-                        done = effect.row->duration > 0 && !effect.loops() ? age >= effect.row->duration : false;
+                        const double life = effect.row->duration > 0 ? effect.row->duration : effect_order::unended_repeat_ms;
+                        done = !effect.loops() && age >= life;
                         if (!frames.empty()) frame = index % frames.size();
                     } else {
                         // stopAtEnd: hold the last frame while the effect lasts
@@ -1883,8 +1887,8 @@ auto ClientApp::make_horn(const ro::EffectRow& row) -> std::shared_ptr<const Par
 
 // An effect sprite (path without .spr/.act), loaded once; nullptr if missing.
 auto ClientApp::effect_sprite(const std::string& path) -> EffectArt* {
-    auto found = effect_art.find(path);
-    if (found == effect_art.end()) {
+    const auto* found = effect_art.find(path);
+    if (!found) {
         std::shared_ptr<EffectArt> loaded;
         auto spr = files.read(path + ".spr");
         auto act = files.read(path + ".act");
@@ -1901,7 +1905,7 @@ auto ClientApp::effect_sprite(const std::string& path) -> EffectArt* {
         }
         if (spr && act) {
             try {
-                loaded = std::make_shared<EffectArt>(EffectArt{ro::read_spr(*spr), ro::read_act(*act), {}});
+                loaded = std::make_shared<EffectArt>(EffectArt{ro::read_spr(*spr), ro::read_act(*act), {}, {}});
             } catch (const std::exception& error) {
                 std::cerr << "effect " << path << ": " << error.what() << '\n';
                 control_asset_missing(path + ".spr", error.what());
@@ -1910,9 +1914,9 @@ auto ClientApp::effect_sprite(const std::string& path) -> EffectArt* {
             std::cerr << "effect " << path << ".spr not found\n";
             control_asset_missing(path + (spr ? ".act" : ".spr"), "not found");
         }
-        found = effect_art.emplace(path, std::move(loaded)).first;
+        found = &effect_art.add(path, std::move(loaded));
     }
-    return found->second.get();
+    return found->get();
 }
 
 // One frame of an effect sprite, rasterized once.

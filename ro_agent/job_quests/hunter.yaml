@@ -1,0 +1,568 @@
+# 獵人（官方任務）。產生 presets/job_quests.json 用，格式見 README.md。
+# 陷阱座標和路線由 hunter.txt 與 rathena 的 map_cache（跟客戶端 GRF 的 GAT 比對過）算出來。
+# README 沒列的欄位：order 同一個任務編號下的先後；unseen 看不出來的狀態；ask 題目；trial_data 給程式用的考場資料。
+job: Hunter
+name: 獵人
+from: Archer
+quest_ids: [4000, 4001, 4002, 4003, 4004, 4005, 4006, 4007, 4008, 4009, 4010, 4011, 4012, 4013]
+ready: true
+script: npc/jobs/2-1/hunter.txt
+pre:
+  skill_points: 0      # 公會員每次都先查，技能點沒用完就不往下說
+  sex: any
+  other: []
+  bring: []
+  empty_handed: false
+  zeny: 0
+  fare_home: 1200      # 存檔點會變成斐揚 104,99，卡普拉到普隆德拉 1,200
+  note: >-
+    腳本只要求職業等級 40，專案規定 50。要自己帶弓；第一次進考場前會送 200 支銀箭矢（1751），重考不再送。
+steps:
+- when: {no_quest: true}
+  do: talk
+  npc: {name: 獵人 公會員, map: hu_in01, x: 386, y: 373, touch: false}
+  nearest_town: hugel
+  route: [hugel 206 228 -> hu_in01 381 368]
+  answers:
+  - {zh: "是的，我就是為此而來。", en: "Yes. That's what I'm here for."}
+  - {zh: "好～現在就開始吧。", en: "Yes~ Let's start now."}
+  - {zh: "低調地問問路過的人。", en: "Quietly ask a person passing by."}
+  - {zh: "利用卡普拉服務。", en: "Use the Kafra service."}
+  - {zh: "賣掉用不到的物品。", en: "Sell items I do not need."}
+  - {zh: "回城鎮去。", en: "Go back to town."}
+  - {zh: "不好意思，可以麻煩幫我治癒一下嗎？", en: "Would it be possible to get a Heal, please?"}
+  - {zh: "開個聊天室等人上門。", en: "Open a chatroom and wait."}
+  - {zh: "分他一些物品和 Zeny。", en: "Give some of my items and Zeny."}
+  - {zh: "告訴他該往哪裡走。", en: "Tell them which way to go."}
+  - {zh: "先在旁邊看，對方求救時再出手。", en: "Watch, then attack when asked for help."}
+  - {zh: "試著找出失主。", en: "Try to find the owner."}
+  inputs: []
+  gives: []
+  next: {quest: 4001}
+  fail: >-
+    十題每題 10 分，照這組選是 100 分；90 分也過。低於 90 停在 4000，再找同一個人重考，沒有懲罰。
+  source: hunter.txt:196-417
+- when: {quest: 4000}
+  do: talk
+  npc: {name: 獵人 公會員, map: hu_in01, x: 386, y: 373, touch: false}
+  nearest_town: hugel
+  route: [hugel 206 228 -> hu_in01 381 368]
+  answers:
+  - {zh: "低調地問問路過的人。", en: "Quietly ask a person passing by."}
+  - {zh: "利用卡普拉服務。", en: "Use the Kafra service."}
+  - {zh: "賣掉用不到的物品。", en: "Sell items I do not need."}
+  - {zh: "回城鎮去。", en: "Go back to town."}
+  - {zh: "不好意思，可以麻煩幫我治癒一下嗎？", en: "Would it be possible to get a Heal, please?"}
+  - {zh: "開個聊天室等人上門。", en: "Open a chatroom and wait."}
+  - {zh: "分他一些物品和 Zeny。", en: "Give some of my items and Zeny."}
+  - {zh: "告訴他該往哪裡走。", en: "Tell them which way to go."}
+  - {zh: "先在旁邊看，對方求救時再出手。", en: "Watch, then attack when asked for help."}
+  - {zh: "試著找出失主。", en: "Try to find the owner."}
+  inputs: []
+  gives: []
+  next: {quest: 4001}
+  unseen: >-
+    4000 代表面試開始過，但沒考過或中途斷了。這時沒有前面兩個選單，直接出題（中途斷線的話會從頭問，選單和 no_quest 那步相同）。
+  source: hunter.txt:229-417
+- when: {quest: 4001}
+  do: talk
+  npc: {name: 獵人公會 考試報名人員, map: hu_in01, x: 382, y: 382, touch: false}
+  nearest_town: hugel
+  route: []
+  answers:
+  - {zh: "是的，沒錯。", en: "Yes, that is correct."}
+  inputs: []
+  gives: []
+  next: {quest_any: [4002, 4003, 4004, 4005, 4006, 4007, 4008]}
+  fail: >-
+    選「才不是」兩次會被趕到 hugel 208,223，任務不變，回來再談即可。
+  source: hunter.txt:455-533
+- when: {quest: 4002, has: {928: 5, 1019: 5, 509: 3}}
+  order: 1
+  do: talk
+  npc: {name: 獵人公會 考試報名人員, map: hu_in01, x: 382, y: 382, touch: false}
+  nearest_town: hugel
+  route: [hugel 206 228 -> hu_in01 381 368]
+  answers: []
+  inputs: []
+  gives: []
+  next: {quest: 4009}
+  fail: >-
+    東西沒帶齊只會再唸一次清單，不扣東西。
+  source: hunter.txt:534-608
+- when: {quest: 4002}
+  order: 2
+  do: gather
+  items:
+  - item: 928  # 昆蟲觸角
+    count: 5
+    from:
+    - {monster: 1054, name: 瑪勒盜蟲, map: prt_sewb4, amount: 70, chance_pct: 27.5, level: 30, hp: 537, element: Dark1}
+    - {monster: 1054, name: 瑪勒盜蟲, map: prt_sewb3, amount: 65, chance_pct: 27.5, level: 30, hp: 537, element: Dark1}
+    - {monster: 1114, name: 獵蠅, map: mjolnir_12, amount: 162, chance_pct: 10, level: 62, hp: 1849, element: Wind2}
+    shop: ~
+  - item: 1019  # 瑪哪樹枝
+    count: 5
+    from:
+    - {monster: 1277, name: 將軍魔碑, map: pay_fild10, amount: 129, chance_pct: 10, level: 55, hp: 1405, element: Fire2}
+    - {monster: 1495, name: 石砲火樹, map: um_fild01, amount: 40, chance_pct: 10, level: 64, hp: 1840, element: Fire3}
+    - {monster: 1010, name: 樹精, map: pay_fild01, amount: 181, chance_pct: 1, level: 8, hp: 78, element: Earth1}
+    shop: ~
+  - item: 509  # 白色藥草
+    count: 3
+    from:
+    - {monster: 1037, name: 黑蛇, map: mjolnir_03, amount: 140, chance_pct: 5, level: 70, hp: 2698, element: Poison1}
+    - {monster: 1082, name: 白草, map: gon_dun03, amount: 13, chance_pct: 27.5, level: 1, hp: 7, element: Earth1}
+    - {monster: 1032, name: 畢萊特, map: moc_pryd05, amount: 65, chance_pct: 3, level: 52, hp: 1642, element: Undead1}
+    shop: ~
+  next: {has: {928: 5, 1019: 5, 509: 3}}
+  source: hunter.txt:481-517, db/re/mob_db.yml, npc/re/mobs
+- when: {quest: 4003, has: {925: 3, 932: 5, 511: 3}}
+  order: 1
+  do: talk
+  npc: {name: 獵人公會 考試報名人員, map: hu_in01, x: 382, y: 382, touch: false}
+  nearest_town: hugel
+  route: [hugel 206 228 -> hu_in01 381 368]
+  answers: []
+  inputs: []
+  gives: []
+  next: {quest: 4009}
+  fail: >-
+    東西沒帶齊只會再唸一次清單，不扣東西。
+  source: hunter.txt:534-608
+- when: {quest: 4003}
+  order: 2
+  do: gather
+  items:
+  - item: 925  # 鳥嘴
+    count: 3
+    from:
+    - {monster: 1019, name: 大嘴鳥, map: moc_fild02, amount: 153, chance_pct: 45, level: 25, hp: 354, element: Fire1}
+    - {monster: 1019, name: 大嘴鳥, map: moc_fild01, amount: 93, chance_pct: 45, level: 25, hp: 354, element: Fire1}
+    shop: {map: moc_ruins, x: 93, y: 53, price: 48}
+  - item: 932  # 死人遺骨
+    count: 5
+    from:
+    - {monster: 1028, name: 邪骸士兵, map: pay_dun01, amount: 53, chance_pct: 27.5, level: 34, hp: 691, element: Undead1}
+    - {monster: 1028, name: 邪骸士兵, map: pay_dun02, amount: 45, chance_pct: 27.5, level: 34, hp: 691, element: Undead1}
+    - {monster: 1076, name: 邪骸戰士, map: pay_dun00, amount: 35, chance_pct: 16, level: 27, hp: 445, element: Undead1}
+    shop: ~
+  - item: 511  # 綠色藥草
+    count: 3
+    from:
+    - {monster: 1007, name: 綠棉蟲, map: prt_fild06, amount: 149, chance_pct: 30, level: 6, hp: 59, element: Earth1}
+    - {monster: 1007, name: 綠棉蟲, map: pay_fild03, amount: 130, chance_pct: 30, level: 6, hp: 59, element: Earth1}
+    - {monster: 1031, name: 波波利, map: pay_fild04, amount: 141, chance_pct: 10, level: 30, hp: 489, element: Poison1}
+    shop: ~
+  next: {has: {925: 3, 932: 5, 511: 3}}
+  source: hunter.txt:481-517, db/re/mob_db.yml, npc/re/mobs
+- when: {quest: 4004, has: {1013: 3, 919: 3, 507: 5}}
+  order: 1
+  do: talk
+  npc: {name: 獵人公會 考試報名人員, map: hu_in01, x: 382, y: 382, touch: false}
+  nearest_town: hugel
+  route: [hugel 206 228 -> hu_in01 381 368]
+  answers: []
+  inputs: []
+  gives: []
+  next: {quest: 4009}
+  fail: >-
+    東西沒帶齊只會再唸一次清單，不扣東西。
+  source: hunter.txt:534-608
+- when: {quest: 4004}
+  order: 2
+  do: gather
+  items:
+  - item: 1013  # 彩色昆蟲外殼
+    count: 3
+    from:
+    - {monster: 1174, name: 瓢蟲, map: prt_fild02, amount: 188, chance_pct: 45, level: 21, hp: 212, element: Wind1}
+    - {monster: 1174, name: 瓢蟲, map: pay_fild07, amount: 26, chance_pct: 45, level: 21, hp: 212, element: Wind1}
+    shop: ~
+  - item: 919  # 動物外皮
+    count: 3
+    from:
+    - {monster: 1167, name: 小野豬, map: mjolnir_09, amount: 159, chance_pct: 45, level: 14, hp: 127, element: Earth1}
+    - {monster: 1107, name: 沙漠幼狼, map: moc_fild11, amount: 137, chance_pct: 27.5, level: 14, hp: 113, element: Fire1}
+    - {monster: 1103, name: 刺蝟蟲, map: mjolnir_01, amount: 167, chance_pct: 27.5, level: 25, hp: 319, element: Earth1}
+    shop: {map: moc_ruins, x: 93, y: 53, price: 27}
+  - item: 507  # 紅色藥草
+    count: 5
+    from:
+    - {monster: 1014, name: 魔菇, map: pay_fild08, amount: 148, chance_pct: 10, level: 18, hp: 223, element: Water1}
+    - {monster: 1025, name: 青蛇, map: pay_fild02, amount: 142, chance_pct: 8, level: 18, hp: 203, element: Earth1}
+    - {monster: 1078, name: 紅草, map: pay_dun00, amount: 15, chance_pct: 50, level: 1, hp: 5, element: Earth1}
+    shop: ~
+  next: {has: {1013: 3, 919: 3, 507: 5}}
+  source: hunter.txt:481-517, db/re/mob_db.yml, npc/re/mobs
+- when: {quest: 4005, has: {947: 3, 7033: 3, 914: 10}}
+  order: 1
+  do: talk
+  npc: {name: 獵人公會 考試報名人員, map: hu_in01, x: 382, y: 382, touch: false}
+  nearest_town: hugel
+  route: [hugel 206 228 -> hu_in01 381 368]
+  answers: []
+  inputs: []
+  gives: []
+  next: {quest: 4009}
+  fail: >-
+    東西沒帶齊只會再唸一次清單，不扣東西。
+  source: hunter.txt:534-608
+- when: {quest: 4005}
+  order: 2
+  do: gather
+  items:
+  - item: 947  # 硬角
+    count: 3
+    from:
+    - {monster: 1128, name: 鍬形蟲, map: pay_fild09, amount: 181, chance_pct: 27.5, level: 32, hp: 564, element: Earth1}
+    - {monster: 1128, name: 鍬形蟲, map: prt_fild03, amount: 38, chance_pct: 27.5, level: 32, hp: 564, element: Earth1}
+    shop: ~
+  - item: 7033  # 毒魔菇芽孢
+    count: 3
+    from:
+    - {monster: 1077, name: 毒魔菇, map: mjolnir_06, amount: 100, chance_pct: 45, level: 26, hp: 379, element: Poison1}
+    - {monster: 1077, name: 毒魔菇, map: gef_dun00, amount: 25, chance_pct: 45, level: 26, hp: 379, element: Poison1}
+    shop: ~
+  - item: 914  # 毛
+    count: 10
+    from:
+    - {monster: 1007, name: 綠棉蟲, map: prt_fild06, amount: 149, chance_pct: 70, level: 6, hp: 59, element: Earth1}
+    - {monster: 1007, name: 綠棉蟲, map: pay_fild03, amount: 130, chance_pct: 70, level: 6, hp: 59, element: Earth1}
+    shop: ~
+  next: {has: {947: 3, 7033: 3, 914: 10}}
+  source: hunter.txt:481-517, db/re/mob_db.yml, npc/re/mobs
+- when: {quest: 4006, has: {935: 9, 955: 9, 508: 9}}
+  order: 1
+  do: talk
+  npc: {name: 獵人公會 考試報名人員, map: hu_in01, x: 382, y: 382, touch: false}
+  nearest_town: hugel
+  route: [hugel 206 228 -> hu_in01 381 368]
+  answers: []
+  inputs: []
+  gives: []
+  next: {quest: 4010}
+  fail: >-
+    東西沒帶齊只會再唸一次清單，不扣東西。
+  source: hunter.txt:534-608
+- when: {quest: 4006}
+  order: 2
+  do: gather
+  items:
+  - item: 935  # 堅硬外殼
+    count: 9
+    from:
+    - {monster: 1011, name: 蒼蠅, map: gef_fild00, amount: 160, chance_pct: 70, level: 5, hp: 48, element: Wind1}
+    - {monster: 1128, name: 鍬形蟲, map: pay_fild09, amount: 181, chance_pct: 27.5, level: 32, hp: 564, element: Earth1}
+    - {monster: 1094, name: 蝸牛, map: prt_fild04, amount: 111, chance_pct: 30, level: 19, hp: 265, element: Water1}
+    shop: ~
+  - item: 955  # 昆蟲外殼
+    count: 9
+    from:
+    - {monster: 1160, name: 工蟻, map: cmd_fild08, amount: 62, chance_pct: 45, level: 32, hp: 508, element: Earth1}
+    - {monster: 1105, name: 兵蟻, map: cmd_fild08, amount: 62, chance_pct: 45, level: 31, hp: 480, element: Earth1}
+    - {monster: 1051, name: 盜蟲, map: prt_sewb2, amount: 70, chance_pct: 30, level: 21, hp: 238, element: Neutral3}
+    shop: ~
+  - item: 508  # 黃色藥草
+    count: 9
+    from:
+    - {monster: 1391, name: 啤酒企鵝, map: cmd_fild02, amount: 40, chance_pct: 17.5, level: 45, hp: 982, element: Earth1}
+    - {monster: 1391, name: 啤酒企鵝, map: cmd_fild04, amount: 37, chance_pct: 17.5, level: 45, hp: 982, element: Earth1}
+    - {monster: 1081, name: 黃草, map: yuno_fild01, amount: 23, chance_pct: 27.5, level: 1, hp: 6, element: Earth1}
+    shop: ~
+  next: {has: {935: 9, 955: 9, 508: 9}}
+  source: hunter.txt:481-517, db/re/mob_db.yml, npc/re/mobs
+- when: {quest: 4007, has: {913: 3, 938: 1, 948: 1}}
+  order: 1
+  do: talk
+  npc: {name: 獵人公會 考試報名人員, map: hu_in01, x: 382, y: 382, touch: false}
+  nearest_town: hugel
+  route: [hugel 206 228 -> hu_in01 381 368]
+  answers: []
+  inputs: []
+  gives: []
+  next: {quest: 4010}
+  fail: >-
+    東西沒帶齊只會再唸一次清單，不扣東西。
+  source: hunter.txt:534-608
+- when: {quest: 4007}
+  order: 2
+  do: gather
+  items:
+  - item: 913  # 蝙蝠牙
+    count: 3
+    from:
+    - {monster: 1005, name: 吸血蝙蝠, map: moc_pryd01, amount: 72, chance_pct: 27.5, level: 24, hp: 330, element: Dark1}
+    - {monster: 1005, name: 吸血蝙蝠, map: prt_sewb1, amount: 66, chance_pct: 27.5, level: 24, hp: 330, element: Dark1}
+    shop: ~
+  - item: 938  # 粘稠液體
+    count: 1
+    from:
+    - {monster: 1031, name: 波波利, map: pay_fild04, amount: 141, chance_pct: 60, level: 30, hp: 489, element: Poison1}
+    - {monster: 1031, name: 波波利, map: prt_maze03, amount: 52, chance_pct: 60, level: 30, hp: 489, element: Poison1}
+    - {monster: 1127, name: 蚯蚓, map: moc_fild17, amount: 170, chance_pct: 15, level: 63, hp: 2347, element: Earth2}
+    shop: ~
+  - item: 948  # 熊掌
+    count: 1
+    from:
+    - {monster: 1060, name: 大腳熊, map: pay_fild07, amount: 174, chance_pct: 45, level: 29, hp: 506, element: Earth1}
+    - {monster: 1060, name: 大腳熊, map: mjolnir_01, amount: 23, chance_pct: 45, level: 29, hp: 506, element: Earth1}
+    shop: ~
+  next: {has: {913: 3, 938: 1, 948: 1}}
+  source: hunter.txt:481-517, db/re/mob_db.yml, npc/re/mobs
+- when: {quest: 4008, has: {1027: 2, 942: 1, 1026: 1}}
+  order: 1
+  do: talk
+  npc: {name: 獵人公會 考試報名人員, map: hu_in01, x: 382, y: 382, touch: false}
+  nearest_town: hugel
+  route: [hugel 206 228 -> hu_in01 381 368]
+  answers: []
+  inputs: []
+  gives: []
+  next: {quest: 4010}
+  fail: >-
+    東西沒帶齊只會再唸一次清單，不扣東西。
+  source: hunter.txt:534-608
+- when: {quest: 4008}
+  order: 2
+  do: gather
+  items:
+  - item: 1027  # 刺蝟尖刺
+    count: 2
+    from:
+    - {monster: 1103, name: 刺蝟蟲, map: mjolnir_01, amount: 167, chance_pct: 45, level: 25, hp: 319, element: Earth1}
+    - {monster: 1103, name: 刺蝟蟲, map: pay_fild07, amount: 40, chance_pct: 45, level: 25, hp: 319, element: Earth1}
+    shop: ~
+  - item: 942  # 猴子尾巴
+    count: 1
+    from:
+    - {monster: 1057, name: 溜溜猴, map: prt_fild03, amount: 127, chance_pct: 45, level: 38, hp: 694, element: Earth1}
+    - {monster: 1057, name: 溜溜猴, map: ayo_fild02, amount: 82, chance_pct: 45, level: 38, hp: 694, element: Earth1}
+    shop: ~
+  - item: 1026  # 橡實
+    count: 1
+    from:
+    - {monster: 1104, name: 松鼠, map: gef_fild02, amount: 172, chance_pct: 45, level: 38, hp: 694, element: Earth1}
+    - {monster: 1104, name: 松鼠, map: gef_fild09, amount: 98, chance_pct: 45, level: 38, hp: 694, element: Earth1}
+    shop: ~
+  next: {has: {1027: 2, 942: 1, 1026: 1}}
+  source: hunter.txt:481-517, db/re/mob_db.yml, npc/re/mobs
+- when: {quest: 4009}
+  do: talk
+  npc: {name: 獵人, map: payon_in03, x: 131, y: 7, touch: false}
+  nearest_town: payon
+  route: [payon 189 233 -> payon_in03 149 39, payon_in03 158 32 -> payon_in03 130 14]
+  answers:
+  - {zh: "開始考試。", en: "Begin test."}
+  inputs: []
+  gives: [{item: 1751, count: 200}]
+  next: {quest: 4011, map: job_hunte}
+  fail: >-
+    其他三個選項只有說明，說完就結束對話，要重新談。
+  source: hunter.txt:626-679
+- when: {quest: 4010}
+  do: talk
+  npc: {name: 獵人, map: payon_in02, x: 21, y: 31, touch: false}
+  nearest_town: pay_arche
+  route: [pay_arche 145 165 -> payon_in02 64 60, payon_in02 75 67 -> payon_in02 13 25]
+  answers:
+  - {zh: "開始考試。", en: "Begin test."}
+  inputs: []
+  gives: [{item: 1751, count: 200}]
+  next: {quest: 4011, map: job_hunte}
+  source: hunter.txt:783-841
+- when: {quest: 4011, not_map: job_hunte}
+  do: talk
+  npc: {name: 獵人, map: payon_in02, x: 21, y: 31, touch: false}
+  also: [{name: 獵人, map: payon_in03, x: 131, y: 7, touch: false}]
+  nearest_town: pay_arche
+  route: [pay_arche 145 165 -> payon_in02 64 60, payon_in02 75 67 -> payon_in02 13 25]
+  answers:
+  - {zh: "開始考試。", en: "Begin test."}
+  - {zh: "好，開始吧。", en: "Yes, let's start."}
+  - {zh: "好，開始吧……", en: "Okay. Let's start..."}
+  inputs: []
+  gives: []
+  next: {map: job_hunte}
+  unseen: >-
+    考過一次沒過、或離開考場之後。payon_in03 131,7 的那位也收（最後一個選單的字是「好，開始吧……」），哪個近找哪個。不再送箭。
+  source: hunter.txt:698-753,867-932
+- when: {quest: 4011, map: job_hunte}
+  do: trial
+  trial: >-
+    一、候考區是 x 164-187、y 18-41（傳進來在 176,22）。走進嚮導（解說員 178,32，感應範圍 x 173-183、y 30-34）
+    會自動開對話：第一次會把儲存點設在這裡；考過沒過再碰到，會把 HP/SP 補滿，選「繼續挑戰。」。選「放棄。」會送回
+    payon_in02 21,27，任務仍是 4011。
+    二、走到 176,36 附近，加入「等候室」（178,38）的聊天室。沒人在考就立刻被傳到 90,67 開考；有人在考就留在
+    聊天室裡等，不要離開。一次一人，最多 10 人。
+    三、考場 x 50-129、y 64-143。從進場起 195 秒會被整場清出去（公告說的 3 分鐘是從第 14 秒起算）。
+    打倒 4 隻名字剛好是「轉職用魔物」（Job Change Monster）的怪；一共 6 隻。其他名字的怪打死一隻就立刻失敗。
+    名字是唯一的分別，外型和怪物編號都一樣。不能用箭雨之類的範圍技能，也不能讓夥伴幫打。
+    四、第 4 隻倒下時其他怪全部消失，公告「好，幹得好……現在，去找地圖中央的開關」，開關出現在 93,101
+    （感應 92-94,100-102）。走進去選「脫出」。
+    五、出口在 89,139（感應 87-91,137-141），走進去就過，任務變 4012，隨機傳到 payon_in02 21,27 或 payon_in03 128,7。
+    失敗：踩到看不見的陷阱、打死別的怪、開關選「重新考試」都會馬上傳回 176,22，任務仍是 4011，考場立刻重開，重新進聊天室就好。
+    時間到是第 195 秒傳回，第 197 秒重開。死掉的話回儲存點，考場要等 197 秒計時跑完才重開。次數沒有限制，也沒有經驗懲罰（nopenalty）。
+    地圖不能瞬間移動（noteleport）。
+  chat_room: {name: 等候室, map: job_hunte, x: 178, y: 38, stand: [176, 36], limit: 10}
+  answers:
+  - {zh: "繼續挑戰。", en: "Keep trying."}
+  - {zh: "脫出", en: "Escape"}
+  inputs: []
+  gives: []
+  next: {quest: 4012}
+  needs: [chat_room, trap_map, kill_by_exact_name, no_area_skill, straight_leg_walk]
+  trial_data:
+    kind: arena
+    waiting: {arrive: [176, 22], box: [164, 18, 187, 41], guide: [178, 32], guide_touch: [173, 30, 183, 34]}
+    arena: {start: [90, 67], box: [50, 64, 129, 143], limit_ms: 195000, reopen_ms: 197000}
+    kill: {name_zh: 轉職用魔物, name_en: Job Change Monster, count: 4}
+    # 出生點。只寫了剛好同名才算的那 6 隻；怪會走動，要以畫面上的位置和名字為準。
+    targets:
+    - {id: F, at: [90, 92], monster: 1015, looks_like: 腐屍, hp: 204, decoys_within_2: 3}
+    - {id: B, at: [114, 78], monster: 1015, looks_like: 腐屍, hp: 204, decoys_within_2: 0}
+    - {id: E, at: [125, 70], monster: 1016, looks_like: 邪骸弓箭手, hp: 1458, decoys_within_2: 3}
+    - {id: A, at: [67, 80], monster: 1015, looks_like: 腐屍, hp: 204, decoys_within_2: 1}
+    - {id: D, at: [53, 73], monster: 1041, looks_like: 木乃伊, hp: 1899, decoys_within_2: 3}
+    - {id: C, at: [89, 127], monster: 1002, looks_like: 波利, hp: 55, decoys_within_2: 1}
+    never_kill_names: ["Anolian", "Anselmo", "Attack Speed 184", "Binnie", "Darrel", "Do Not Hit Me", "Help Me", "Hunter Change Monster", "Job Test Monster", "Job Tester Monster", "Job Transfer Monster", "Monster Sample", "Not Me", "Rex"]
+    never_kill:  # [x, y, 怪物 id, 名字]，30 隻
+    - [85, 100, 1016, "Job Test Monster"]
+    - [72, 102, 1041, "Job Test Monster"]
+    - [108, 103, 1015, "Job Test Monster"]
+    - [88, 127, 1002, "Job Test Monster"]
+    - [125, 69, 1015, "Job Test Monster"]
+    - [77, 112, 1016, "Job Tester Monster"]
+    - [53, 106, 1015, "Job Tester Monster"]
+    - [53, 73, 1002, "Job Tester Monster"]
+    - [125, 70, 1015, "Job Tester Monster"]
+    - [90, 91, 1015, "Job Tester Monster"]
+    - [67, 80, 1015, "Hunter Change Monster"]
+    - [77, 112, 1016, "Hunter Change Monster"]
+    - [53, 106, 1015, "Hunter Change Monster"]
+    - [53, 73, 1015, "Hunter Change Monster"]
+    - [125, 70, 1015, "Hunter Change Monster"]
+    - [90, 91, 1041, "Job Transfer Monster"]
+    - [85, 100, 1002, "Job Transfer Monster"]
+    - [72, 102, 1015, "Job Transfer Monster"]
+    - [108, 103, 1015, "Job Transfer Monster"]
+    - [77, 112, 1015, "Job Transfer Monster"]
+    - [112, 139, 1015, "Binnie"]
+    - [112, 139, 1015, "Darrel"]
+    - [112, 139, 1015, "Rex"]
+    - [112, 139, 1015, "Anselmo"]
+    - [90, 91, 1015, "Anolian"]
+    - [53, 73, 1002, "Monster Sample"]
+    - [53, 106, 1015, "Not Me"]
+    - [77, 112, 1015, "Help Me"]
+    - [72, 102, 1015, "Do Not Hit Me"]
+    - [108, 103, 1015, "Attack Speed 184"]
+    # 每段都是水平、垂直或 45 度的直線；一次只送一段（長的切成 14 格以內），伺服器走的就是這條線。
+    # 全程不踩陷阱，除了 87-93,99-108 那一小段之外，離陷阱至少兩格。射程不足 9 格（沒有蒼鷹之眼）時要再走近，用下面的 traps 算路。
+    legs:
+    - {to: shoot_F, path: [[90, 67], [90, 82]], target: [90, 92], range: 10}
+    - {to: shoot_B, path: [[90, 82], [90, 76], [105, 76]], target: [114, 78], range: 9}
+    - {to: shoot_E, path: [[105, 76], [116, 76]], target: [125, 70], range: 9}
+    - {to: shoot_A, path: [[116, 76], [76, 76]], target: [67, 80], range: 9}
+    - {to: shoot_D, path: [[76, 76], [62, 76]], target: [53, 73], range: 9}
+    to_switch:
+      from_90_76: [[90, 76], [90, 78], [95, 83], [110, 83], [110, 100], [105, 100], [105, 88], [95, 88], [88, 95], [88, 100], [92, 100]]  # 82 格，貼著陷阱的格子 2
+      from_shoot_B: [[105, 76], [107, 76], [107, 80], [110, 83], [110, 100], [105, 100], [105, 88], [95, 88], [88, 95], [88, 100], [92, 100]]  # 69 格，貼著陷阱的格子 2
+      from_shoot_E: [[116, 76], [117, 77], [117, 100], [105, 100], [105, 88], [95, 88], [88, 95], [88, 100], [92, 100]]  # 74 格，貼著陷阱的格子 2
+      from_shoot_A: [[76, 76], [69, 76], [69, 101], [76, 108], [84, 108], [85, 109], [88, 109], [88, 100], [92, 100]]  # 64 格，貼著陷阱的格子 8
+      from_shoot_D: [[62, 76], [62, 100], [69, 107], [83, 107], [85, 109], [88, 109], [88, 100], [92, 100]]  # 63 格，貼著陷阱的格子 8
+    switch: {at: [93, 101], touch: [92, 100, 94, 102]}
+    to_exit:
+      east: [[92, 100], [88, 100], [88, 95], [95, 88], [105, 88], [105, 102], [110, 102], [110, 124], [97, 124], [91, 130], [91, 137]]  # 93 格，貼著陷阱的格子 2
+      west: [[92, 100], [88, 100], [88, 109], [83, 109], [81, 107], [69, 107], [69, 124], [87, 124], [87, 137]]  # 80 格，貼著陷阱的格子 8
+    exit: {at: [89, 139], touch: [87, 137, 91, 141]}
+    # 陷阱：[中心 x, 中心 y, 左右各幾格, 上下各幾格]。看不見，走過就觸發。65,93 在腳本裡沒寫範圍，不會觸發，一樣避開。
+    traps:
+    - [[52, 66, 0, 0], [52, 68, 0, 1], [52, 86, 0, 0], [52, 87, 0, 0], [52, 90, 0, 0], [52, 91, 0, 0], [52, 122, 0, 1], [52, 132, 0, 0]]
+    - [[52, 134, 0, 1], [52, 138, 0, 0], [52, 140, 0, 1], [53, 66, 0, 0], [53, 68, 0, 1], [53, 86, 0, 0], [53, 87, 0, 0], [53, 90, 0, 0]]
+    - [[53, 91, 0, 0], [53, 100, 1, 0], [53, 102, 1, 1], [53, 120, 1, 0], [53, 132, 0, 0], [53, 134, 0, 1], [53, 138, 0, 0], [53, 140, 0, 1]]
+    - [[54, 68, 0, 0], [54, 70, 0, 1], [54, 80, 0, 1], [54, 92, 0, 0], [54, 93, 0, 0], [54, 108, 0, 0], [54, 110, 0, 1], [54, 121, 0, 0]]
+    - [[54, 140, 0, 0], [54, 141, 0, 0], [55, 68, 0, 0], [55, 70, 0, 1], [55, 78, 0, 0], [55, 80, 0, 0], [55, 80, 0, 1], [55, 92, 0, 0]]
+    - [[55, 93, 0, 0], [55, 100, 0, 0], [55, 102, 0, 1], [55, 108, 0, 0], [55, 110, 0, 1], [55, 120, 0, 0], [55, 121, 0, 0], [55, 140, 0, 0]]
+    - [[55, 141, 0, 0], [59, 66, 1, 0], [59, 67, 1, 0], [61, 66, 0, 0], [61, 67, 0, 0], [62, 138, 0, 0], [62, 140, 0, 1], [63, 138, 0, 0]]
+    - [[63, 140, 0, 1], [64, 80, 0, 0], [64, 82, 0, 1], [64, 92, 0, 0], [64, 93, 0, 0], [64, 106, 0, 0], [64, 107, 0, 0], [64, 112, 0, 0]]
+    - [[64, 113, 0, 0], [64, 128, 0, 0], [64, 129, 0, 0], [64, 140, 0, 0], [64, 141, 0, 0], [65, 80, 0, 0], [65, 82, 0, 1], [65, 92, 0, 0]]
+    - [[65, 93, 0, 0], [65, 106, 0, 0], [65, 107, 0, 0], [65, 112, 0, 0], [65, 113, 0, 0], [65, 128, 0, 0], [65, 129, 0, 0], [65, 140, 0, 0]]
+    - [[65, 141, 0, 0], [66, 78, 0, 0], [66, 79, 0, 0], [66, 88, 0, 0], [66, 89, 0, 0], [66, 100, 0, 0], [66, 101, 0, 0], [66, 116, 0, 0]]
+    - [[66, 117, 0, 0], [66, 120, 0, 0], [66, 121, 0, 0], [67, 78, 0, 0], [67, 79, 0, 0], [67, 88, 0, 0], [67, 89, 0, 0], [67, 100, 0, 0]]
+    - [[67, 101, 0, 0], [67, 116, 0, 0], [67, 117, 0, 0], [67, 120, 0, 0], [67, 121, 0, 0], [68, 66, 0, 0], [68, 68, 0, 1], [68, 126, 0, 0]]
+    - [[68, 127, 0, 0], [69, 66, 0, 0], [69, 68, 0, 1], [69, 126, 0, 0], [69, 127, 0, 0], [72, 138, 0, 0], [72, 140, 0, 1], [73, 140, 0, 1]]
+    - [[74, 78, 0, 0], [74, 79, 0, 0], [74, 98, 0, 0], [74, 99, 0, 0], [75, 78, 0, 0], [75, 79, 0, 0], [75, 128, 1, 0], [75, 129, 1, 0]]
+    - [[76, 66, 0, 0], [76, 67, 0, 0], [76, 94, 0, 0], [76, 95, 0, 0], [76, 99, 1, 0], [76, 104, 0, 0], [76, 105, 0, 0], [76, 114, 0, 0]]
+    - [[76, 115, 0, 0], [77, 66, 0, 0], [77, 67, 0, 0], [77, 94, 0, 0], [77, 95, 0, 0], [77, 98, 2, 0], [77, 114, 0, 0], [77, 115, 0, 0]]
+    - [[77, 128, 0, 0], [77, 129, 0, 0], [78, 80, 0, 0], [78, 81, 0, 0], [78, 92, 0, 0], [78, 93, 0, 0], [78, 101, 0, 2], [78, 140, 0, 0]]
+    - [[78, 141, 0, 0], [79, 80, 0, 0], [79, 81, 0, 0], [79, 92, 0, 0], [79, 93, 0, 0], [79, 101, 0, 2], [79, 140, 0, 0], [79, 141, 0, 0]]
+    - [[80, 110, 0, 0], [80, 111, 0, 0], [81, 105, 4, 0], [81, 110, 0, 0], [81, 111, 0, 0], [82, 68, 0, 0], [82, 69, 0, 0], [82, 78, 0, 0]]
+    - [[82, 79, 0, 0], [82, 100, 0, 0], [82, 101, 0, 0], [82, 104, 5, 0], [82, 116, 0, 0], [82, 117, 0, 0], [82, 126, 0, 0], [82, 127, 0, 0]]
+    - [[82, 138, 0, 0], [82, 139, 0, 0], [83, 68, 0, 0], [83, 69, 0, 0], [83, 78, 0, 0], [83, 79, 0, 0], [83, 100, 0, 0], [83, 101, 0, 0]]
+    - [[83, 116, 0, 0], [83, 117, 0, 0], [83, 126, 0, 0], [83, 127, 0, 0], [83, 138, 0, 0], [83, 139, 0, 0], [86, 92, 0, 0], [86, 93, 0, 0]]
+    - [[86, 106, 0, 1], [86, 114, 0, 0], [86, 115, 0, 0], [87, 92, 0, 0], [87, 93, 0, 0], [87, 106, 0, 1], [87, 114, 0, 0], [87, 115, 0, 0]]
+    - [[90, 96, 0, 0], [90, 97, 0, 0], [90, 108, 0, 6], [90, 115, 0, 0], [91, 96, 0, 0], [91, 97, 0, 0], [91, 102, 0, 0], [91, 108, 0, 5]]
+    - [[92, 98, 0, 0], [92, 114, 1, 0], [92, 115, 1, 0], [94, 78, 0, 0], [94, 79, 0, 0], [94, 99, 1, 0], [94, 106, 0, 0], [94, 108, 0, 1]]
+    - [[95, 78, 0, 0], [95, 79, 0, 0], [95, 98, 2, 0], [95, 108, 0, 0], [95, 109, 0, 0], [96, 66, 0, 0], [96, 67, 0, 0], [96, 102, 0, 3]]
+    - [[96, 107, 1, 0], [96, 128, 0, 0], [96, 129, 0, 0], [97, 66, 0, 0], [97, 67, 0, 0], [97, 102, 0, 3], [97, 106, 2, 0], [97, 128, 0, 0]]
+    - [[97, 129, 0, 0], [98, 109, 0, 2], [99, 94, 1, 0], [99, 95, 1, 0], [99, 109, 0, 2], [99, 138, 1, 0], [99, 139, 1, 0], [100, 68, 0, 0]]
+    - [[100, 69, 0, 0], [100, 92, 0, 0], [100, 93, 0, 0], [100, 126, 0, 0], [100, 127, 0, 0], [101, 68, 0, 0], [101, 69, 0, 0], [101, 80, 1, 0]]
+    - [[101, 81, 1, 0], [101, 92, 0, 0], [101, 94, 0, 1], [101, 126, 0, 0], [101, 127, 0, 0], [101, 138, 0, 0], [101, 139, 0, 0], [102, 90, 0, 0]]
+    - [[102, 91, 0, 0], [102, 98, 0, 0], [102, 99, 0, 0], [102, 116, 0, 0], [102, 117, 0, 0], [103, 80, 0, 0], [103, 81, 0, 0], [103, 90, 0, 0]]
+    - [[103, 91, 0, 0], [103, 98, 0, 0], [103, 99, 0, 0], [103, 108, 3, 0], [103, 109, 3, 0], [103, 116, 0, 0], [103, 117, 0, 0], [104, 78, 0, 0]]
+    - [[104, 79, 0, 0], [105, 78, 0, 0], [105, 79, 0, 0], [106, 104, 0, 0], [106, 105, 0, 0], [106, 128, 0, 0], [106, 129, 0, 0], [106, 138, 0, 0]]
+    - [[106, 140, 0, 1], [107, 66, 1, 0], [107, 67, 1, 0], [107, 104, 0, 0], [107, 105, 0, 0], [107, 128, 0, 0], [107, 129, 0, 0], [107, 138, 0, 0]]
+    - [[107, 140, 0, 1], [109, 66, 0, 0], [109, 67, 0, 0], [110, 78, 0, 0], [110, 79, 0, 0], [111, 78, 0, 0], [111, 79, 0, 0], [112, 90, 0, 0]]
+    - [[112, 91, 0, 0], [112, 102, 0, 0], [112, 104, 0, 1], [112, 110, 0, 0], [112, 111, 0, 0], [112, 126, 0, 0], [112, 127, 0, 0], [112, 140, 0, 0]]
+    - [[112, 141, 0, 0], [113, 90, 0, 0], [113, 91, 0, 0], [113, 102, 0, 0], [113, 104, 0, 1], [113, 110, 0, 0], [113, 111, 0, 0], [113, 126, 0, 0]]
+    - [[113, 127, 0, 0], [113, 140, 0, 0], [113, 141, 0, 0], [114, 80, 0, 0], [114, 81, 0, 0], [114, 84, 0, 0], [114, 85, 0, 0], [114, 96, 0, 0]]
+    - [[114, 97, 0, 0], [114, 114, 0, 0], [114, 115, 0, 0], [114, 118, 0, 0], [114, 119, 0, 0], [115, 80, 0, 0], [115, 81, 0, 0], [115, 84, 0, 0]]
+    - [[115, 85, 0, 0], [115, 96, 0, 0], [115, 97, 0, 0], [115, 114, 0, 0], [115, 115, 0, 0], [115, 118, 0, 0], [115, 119, 0, 0], [116, 140, 0, 0]]
+    - [[116, 141, 0, 0], [117, 68, 1, 0], [117, 69, 1, 0], [117, 140, 0, 0], [117, 141, 0, 0], [119, 68, 0, 0], [119, 69, 0, 0], [120, 138, 0, 0]]
+    - [[120, 139, 0, 0], [121, 138, 0, 0], [121, 139, 0, 0], [124, 66, 0, 0], [124, 67, 0, 0], [124, 78, 0, 0], [124, 79, 0, 0], [124, 118, 0, 0]]
+    - [[124, 120, 0, 1], [124, 130, 0, 0], [124, 131, 0, 0], [125, 66, 0, 0], [125, 67, 0, 0], [125, 78, 0, 0], [125, 79, 0, 0], [125, 96, 1, 0]]
+    - [[125, 97, 1, 0], [125, 118, 0, 0], [125, 120, 0, 1], [125, 130, 0, 0], [125, 131, 0, 0], [126, 70, 0, 0], [126, 71, 0, 0], [126, 82, 0, 0]]
+    - [[126, 83, 0, 0], [126, 86, 0, 0], [126, 87, 0, 0], [126, 106, 0, 0], [126, 108, 0, 1], [126, 126, 0, 0], [126, 127, 0, 0], [126, 136, 0, 0]]
+    - [[126, 139, 0, 2], [127, 70, 0, 0], [127, 71, 0, 0], [127, 82, 0, 0], [127, 83, 0, 0], [127, 86, 0, 0], [127, 87, 0, 0], [127, 96, 0, 0]]
+    - [[127, 97, 0, 0], [127, 108, 0, 1], [127, 126, 0, 0], [127, 127, 0, 0], [127, 136, 0, 0], [127, 139, 0, 2]]
+    # map_cache 裡和陷阱同樣是凹格、但腳本沒放陷阱的格子，保守起見也避開
+    also_avoid: [[53, 121], [53, 122], [53, 123], [54, 78], [73, 138], [92, 99], [127, 106]]
+  source: hunter.txt:966-1261（考場）, 1263-末（陷阱）
+- when: {quest: 4012}
+  do: talk
+  npc: {name: 獵人, map: payon_in02, x: 21, y: 31, touch: false}
+  also: [{name: 獵人, map: payon_in03, x: 131, y: 7, touch: false}]
+  nearest_town: pay_arche
+  route: [pay_arche 145 165 -> payon_in02 64 60, payon_in02 75 67 -> payon_in02 13 25]
+  answers: []
+  inputs: []
+  gives: [{item: 1007, count: 1}]
+  next: {quest: 4013}
+  unseen: >-
+    出口隨機傳到兩位公會會長其中一位旁邊；payon_in03 131,7 那位也一樣給。在 payon_in03 就找那一位，在 payon_in02 就找這一位。
+  source: hunter.txt:754-766,933-947,1244-1261
+- when: {quest: 4013, has: {1007: 1}}
+  do: talk
+  npc: {name: 獵人 公會員, map: hu_in01, x: 386, y: 373, touch: false}
+  nearest_town: hugel
+  route: [hugel 206 228 -> hu_in01 381 368]
+  answers: []
+  inputs: []
+  gives: []
+  next: {job: Hunter}
+  fail: >-
+    慧眼（1007）不見了就轉不了，腳本不會補發，千萬不能賣掉或存倉後忘記。技能點沒用完也會被擋。
+  source: hunter.txt:102-106,155-195
+reward:
+- {item: 1718, count: 1, if: Job 50}
+- {item: 1710, count: 1, if: Job 40-49}
+hard: >-
+  最難的是試煉場：要會加入聊天室，陷阱看不見，而且只有名字能分辨該打哪一隻。
+  建議照 trial_data 走固定直線：F（90,82 往北射）→ B → E → A，四隻加起來不用打木乃伊；四隻倒下後怪全部消失，
+  再照 to_switch、to_exit 走。考場裡關掉自動選怪、自動撿物、範圍技能和自動追擊，被別的怪追打只補血不還手。
+  全程走路約 220 格（基本速度約 33 秒），時間很夠。材料以 4002、4006 最花時間（瑪哪樹枝、白色藥草、黃色藥草沒有商店賣）。
+unsure:
+- "unsure: 腐屍和木乃伊會主動追人，走位被追擊時會不會被打到停下來偏離直線，沒有實測。"
+- "unsure: 怪物掉落機率是資料庫原值；等級差 16 級以上伺服器會再打對折（level_penalty.yml）。"
+- "unsure: 白草（1082）所在的 gon_dun03 有高等怪，只看出生數和血量，沒有實測好不好走。"

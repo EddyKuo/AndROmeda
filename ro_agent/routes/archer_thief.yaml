@@ -1,0 +1,2025 @@
+# 弓箭手系和盜賊系的單人練功路線。數值是用伺服器的怪物資料估的，裝備以商店買得到的為準。
+routes:
+- key: bow
+  name: 弓箭單人練功
+  jobs: [archer, archer_high, hunter, sniper, ranger, ranger_t, windhawk]
+  styles: [弓箭]
+  mode: solo
+  script: jobs/bow_ranged.yaml
+  steps:
+  - levels: [10, 18]
+    map: pay_fild02
+    hunt: [SNAKE, WORM_TAIL, SPORE]
+    avoid: []
+    home: prontera
+    dps: 120
+    range: 9
+    targets: 1
+    element: Neutral
+    ammo: [箭矢]
+    potions: [紅色藥水]
+    values: both
+    sources: ['https://www.irowiki.org/wiki/Leveling_Spots/Old']
+    note: 怪都不主動攻擊，沒有王，掉的東西也值錢。剛開始血少，蛇咬一口就喝水，不要一次引兩隻。
+  - levels: [18, 34]
+    map: pay_dun00
+    hunt: [ZOMBIE, SKELETON, FARMILIAR, POPORING]
+    avoid: []
+    home: prontera
+    dps: 150
+    range: 9
+    targets: 1
+    element: Holy
+    ammo: [銀箭矢, 箭矢]
+    potions: [紅色藥水]
+    values: both
+    sources: ['https://irowiki.org/wiki/Leveling_Spots', 'https://chrono-realm.com/wiki/index.php/New_Player_Guide']
+    note: 骷髏和殭屍是不死屬性，銀箭矢傷害更高，賣錢也多。殭屍會主動攻擊但走得很慢。沒有王。
+  - levels: [34, 48]
+    map: mjo_dun02
+    hunt: [DRAINLIAR, SKEL_WORKER, GIEARTH, MARTIN]
+    avoid: []
+    home: prontera
+    dps: 300
+    range: 9
+    targets: 1
+    element: Holy
+    ammo: [銀箭矢, 箭矢]
+    potions: [赤色藥水, 紅色藥水]
+    values: calculated
+    sources: []
+    note: 土撥鼠和基爾瑟不主動攻擊，邪骸礦工是不死屬性，銀箭矢剛好剋牠。沒有王。
+  - levels: [48, 62]
+    map: cmd_fild04
+    hunt: [SEE_OTTER, GALAPAGO, SHELLFISH, CRAB, ASTER]
+    avoid: [C3_SEE_OTTER]
+    home: prontera
+    dps: 440
+    range: 9
+    targets: 1
+    element: Wind
+    ammo: [風靈箭矢, 箭矢]
+    potions: [赤色藥水, 紅色藥水]
+    values: calculated
+    sources: []
+    note: 海獺一隻在掉寶 1 倍時平均賣 86 Zeny，是這個等級最值錢的怪之一。經驗慢一點，但轉生要的 1,285,000 Zeny 從這裡就開始存，整段算起來比較快。都是水屬性，海獺會先動手，沒有王。
+  - levels: [62, 76]
+    map: yuno_fild08
+    hunt: [GOAT, GRAND_PECO, GEOGRAPHER]
+    avoid: []
+    home: prontera
+    dps: 570
+    range: 9
+    targets: 1
+    element: Holy
+    ammo: [銀箭矢, 箭矢]
+    potions: [紅色糖漿, 赤色藥水]
+    values: calculated
+    sources: []
+    note: 七彩大嘴鳥和魔羌不主動攻擊，只有不會走路的邪惡向日葵會。沒有王。
+  - levels: [76, 92]
+    map: gl_church
+    hunt: [EVIL_DRUID, WRAITH, MIMIC]
+    avoid: []
+    home: prontera
+    dps: 720
+    range: 9
+    targets: 1
+    element: Holy
+    ammo: [銀箭矢, 箭矢]
+    potions: [紅色糖漿, 赤色藥水]
+    values: both
+    sources: ['https://www.irowiki.org/wiki/Leveling_Spots/Old']
+    note: 闇神官和惡靈都是不死屬性，用銀箭矢時估計經驗在前三名。會主動攻擊，也會讓人黑暗、詛咒，綠色藥水要帶。沒有王。
+  - levels: [92, 110]
+    map: mag_dun01
+    hunt: [EXPLOSION, KAHO, BLAZZER, LAVA_GOLEM, GRIZZLY, C4_EXPLOSION]
+    avoid: []
+    home: prontera
+    dps: 2200
+    range: 9
+    targets: 1
+    element: Water
+    ammo: [銀箭矢, 箭矢]
+    potions: [紅色糖漿, 赤色藥水]
+    values: calculated
+    sources: []
+    note: 全是火屬性怪，不要用火屬性攻擊。怪很密，血低於一半先離開。沒有王。
+  - levels: [110, 140]
+    map: thor_v02
+    hunt: [KNOCKER, C3_KNOCKER, IMP, KAHO, MAGMARING]
+    avoid: [SALAMANDER, BOW_GUARDIAN, SWORD_GUARDIAN]
+    home: prontera
+    dps: 4700
+    range: 9
+    targets: 1
+    element: Poison
+    ammo: [銀箭矢, 箭矢]
+    potions: [黃色糖漿, 紅色糖漿]
+    values: calculated
+    sources: []
+    note: 礦坑小精靈占大多數，是地屬性，會先動手。炙燄魔和卡浩是火屬性，會放火。三隻小王各一隻，看到就走開。
+  - levels: [140, 200]
+    map: ice_d03_i
+    hunt: [ILL_GAZETI, ILL_SNOWIER, ILL_ICE_TITAN, ILL_ICEICLE]
+    avoid: []
+    home: prontera
+    dps: 10800
+    range: 9
+    targets: 1
+    element: Wind
+    ammo: [銀箭矢, 箭矢]
+    potions: [黃色糖漿, 紅色糖漿]
+    values: calculated
+    sources: ['https://irowiki.org/wiki/Illusion_Dungeons', 'https://www.ptt.cc/bbs/RO/M.1612140302.A.198.html']
+    note: 幻影圖沒有等級懲罰，120 級到兩百多級都拿滿額經驗，可以待很久。傳送師到拉赫冰穴 2 樓，往南走到 (150, 11) 的洞口進去。全是水屬性，用風屬性最快。會先動手，單下一千多；堅硬冰柱不會走，但打得到遠處。沒有王。
+  - levels: [200, 235]
+    map: iz_d04_i
+    hunt: [ILL_SROPHO, ILL_DEVIACE, ILL_MERMAN, ILL_OBEAUNE, ILL_MARSE]
+    avoid: [ILL_KRAKEN]
+    home: prontera
+    dps: 90000
+    range: 9
+    targets: 1
+    element: Wind
+    ammo: [銀箭矢, 箭矢]
+    potions: [白色糖漿, 黃色糖漿]
+    values: calculated
+    sources: ['https://forum.gamer.com.tw/C.php?bsn=4212&snA=439715', 'https://www.inven.co.kr/board/ro/1957/2242']
+    note: 幻影圖沒有等級懲罰。225 隻全是水屬性，很密，用風屬性最快。會先動手，單下兩三千，HP 留六成以上。第一次進去前，程式會自己去依斯魯得和普隆德拉圖書館把話講完。打滿一定數量會出王，看到就飛走。
+  - levels: [235, 276]
+    map: com_d02_i
+    hunt: [ILL_WOOTAN_SHOOTER, ILL_STALACTIC_GOLEM, ILL_MEGALITH, ILL_TRI_JOINT]
+    avoid: [ILL_TAO_GUNKA, ILL_WOOTAN_DEFENDER]
+    home: prontera
+    dps: 89600
+    range: 9
+    targets: 2
+    element: Fire
+    ammo: [火箭矢, 箭矢]
+    potions: [白色藥水]
+    values: calculated
+    sources: ['https://irowiki.org/wiki/Leveling_Spots', 'https://www.inven.co.kr/board/ro/1957/2242']
+    note: 幻影圖沒有等級懲罰，也不用任務。海灘地洞 2 樓 (248, 254) 的藍色圖騰摸一下就進去。每點血給的經驗在 160 級以上的圖裡最多。隨時有 150 隻，三種一組，打滿一定數量會出王，看到就飛走。會先動手，單下三千，HP 留六成以上。實測 Base 235 的風鷹獵人 81 秒 13 隻，每隻掉 3,800 HP，經驗是深淵海底洞穴的兩倍。
+- key: bow_shower
+  name: 箭雨單人練功
+  jobs: [archer, archer_high, hunter, sniper, ranger, ranger_t, windhawk]
+  styles: [箭雨]
+  mode: solo
+  script: jobs/bow_shower.yaml
+  steps:
+  - levels: [10, 18]
+    map: pay_fild02
+    hunt: [SNAKE, WORM_TAIL, SPORE]
+    avoid: []
+    home: prontera
+    dps: 110
+    range: 9
+    targets: 1
+    element: Neutral
+    ammo: [箭矢]
+    potions: [紅色藥水]
+    values: both
+    sources: ['https://www.irowiki.org/wiki/Leveling_Spots/Old']
+    note: 怪都不主動攻擊，沒有王，掉的東西也值錢。剛開始血少，蛇咬一口就喝水，不要一次引兩隻。
+  - levels: [18, 34]
+    map: pay_dun00
+    hunt: [ZOMBIE, SKELETON, FARMILIAR, POPORING]
+    avoid: []
+    home: prontera
+    dps: 140
+    range: 9
+    targets: 1
+    element: Holy
+    ammo: [銀箭矢, 箭矢]
+    potions: [紅色藥水]
+    values: both
+    sources: ['https://irowiki.org/wiki/Leveling_Spots', 'https://chrono-realm.com/wiki/index.php/New_Player_Guide']
+    note: 骷髏和殭屍是不死屬性，銀箭矢傷害更高，賣錢也多。殭屍會主動攻擊但走得很慢。沒有王。
+  - levels: [34, 48]
+    map: mjo_dun02
+    hunt: [DRAINLIAR, SKEL_WORKER, GIEARTH, MARTIN]
+    avoid: []
+    home: prontera
+    dps: 260
+    range: 9
+    targets: 1
+    element: Holy
+    ammo: [銀箭矢, 箭矢]
+    potions: [赤色藥水, 紅色藥水]
+    values: calculated
+    sources: []
+    note: 土撥鼠和基爾瑟不主動攻擊，邪骸礦工是不死屬性，銀箭矢剛好剋牠。沒有王。
+  - levels: [48, 64]
+    map: cmd_fild04
+    hunt: [SEE_OTTER, GALAPAGO, SHELLFISH, CRAB, ASTER]
+    avoid: [C3_SEE_OTTER]
+    home: prontera
+    dps: 360
+    range: 9
+    targets: 2
+    element: Wind
+    ammo: [風靈箭矢, 箭矢]
+    potions: [赤色藥水, 紅色藥水]
+    values: calculated
+    sources: []
+    note: 海獺一隻在掉寶 1 倍時平均賣 86 Zeny，是這個等級最值錢的怪之一。經驗慢一點，但轉生要的 1,285,000 Zeny 從這裡就開始存，整段算起來比較快。都是水屬性，海獺會先動手，沒有王。
+  - levels: [64, 75]
+    map: gl_church
+    hunt: [EVIL_DRUID, WRAITH, MIMIC, C5_EVIL_DRUID]
+    avoid: []
+    home: prontera
+    dps: 900
+    range: 9
+    targets: 2
+    element: Holy
+    ammo: [銀箭矢, 箭矢]
+    potions: [紅色糖漿, 赤色藥水]
+    values: calculated
+    sources: ['https://www.irowiki.org/wiki/Leveling_Spots/Old']
+    note: 闇神官和惡靈都是不死屬性，用銀箭矢時估計經驗在前三名。會主動攻擊，也會讓人黑暗、詛咒，綠色藥水要帶。沒有王。
+  - levels: [75, 90]
+    map: dew_dun02
+    hunt: [BANASPATY, BUTOIJO, C2_BANASPATY]
+    avoid: []
+    home: prontera
+    dps: 1100
+    range: 9
+    targets: 2
+    element: Water
+    ammo: [銀箭矢, 箭矢]
+    potions: [紅色糖漿, 赤色藥水]
+    values: calculated
+    sources: ['https://www.inven.co.kr/board/ro/1957/2217', 'https://forum.gamer.com.tw/C.php?bsn=4212&snA=422814']
+    note: 全是火屬性，攻擊不高，藥水用得少。150 到 200 級單人很慢：NPC 裝備打不動同級的怪，只能打低等怪，有隊伍或任務就先去。會先動手的：巴拿斯帕堤、布托異竺。加強版的怪很耐打，別碰。
+  - levels: [90, 115]
+    map: mag_dun01
+    hunt: [EXPLOSION, KAHO, BLAZZER, LAVA_GOLEM, GRIZZLY, C4_EXPLOSION]
+    avoid: []
+    home: prontera
+    dps: 1900
+    range: 9
+    targets: 2
+    element: Water
+    ammo: [銀箭矢, 箭矢]
+    potions: [紅色糖漿, 赤色藥水]
+    values: calculated
+    sources: []
+    note: 全是火屬性怪，不要用火屬性攻擊。怪很密，血低於一半先離開。沒有王。
+  - levels: [115, 150]
+    map: thor_v02
+    hunt: [KNOCKER, IMP, KAHO, C3_KNOCKER, MAGMARING]
+    avoid: [SALAMANDER, BOW_GUARDIAN, SWORD_GUARDIAN]
+    home: prontera
+    dps: 4300
+    range: 9
+    targets: 3
+    element: Fire
+    ammo: [銀箭矢, 箭矢]
+    potions: [黃色糖漿, 紅色糖漿]
+    values: calculated
+    sources: []
+    note: 礦坑小精靈占大多數，是地屬性，會先動手。炙燄魔和卡浩是火屬性，會放火。三隻小王各一隻，看到就走開。
+  - levels: [150, 165]
+    map: prt_q
+    hunt: [ZOMBIE_GUARD, IMMOTAL_CORPS, GHOUL, HUNTER_FLY, IMMORTAL_CO_CMDER]
+    avoid: []
+    home: prontera
+    dps: 6900
+    range: 9
+    targets: 3
+    element: Holy
+    ammo: [銀箭矢, 箭矢]
+    potions: [黃色糖漿, 紅色糖漿]
+    values: calculated
+    sources: ['https://irowiki.org/wiki/Leveling_Spots']
+    note: 殭屍衛士是不死屬性，銀箭矢打起來估計經驗第二名。看到不死軍團軍官就走開。沒有王。
+  - levels: [165, 205]
+    map: ice_d03_i
+    hunt: [ILL_GAZETI, ILL_SNOWIER, ILL_ICE_TITAN, ILL_ICEICLE]
+    avoid: []
+    home: prontera
+    dps: 11200
+    range: 9
+    targets: 3
+    element: Wind
+    ammo: [銀箭矢, 箭矢]
+    potions: [黃色糖漿, 紅色糖漿]
+    values: calculated
+    sources: ['https://irowiki.org/wiki/Illusion_Dungeons', 'https://www.ptt.cc/bbs/RO/M.1612140302.A.198.html']
+    note: 幻影圖沒有等級懲罰，120 級到兩百多級都拿滿額經驗，可以待很久。傳送師到拉赫冰穴 2 樓，往南走到 (150, 11) 的洞口進去。全是水屬性，用風屬性最快。會先動手，單下一千多；堅硬冰柱不會走，但打得到遠處。沒有王。
+  - levels: [205, 276]
+    map: iz_d04_i
+    hunt: [ILL_SROPHO, ILL_DEVIACE, ILL_MERMAN, ILL_OBEAUNE, ILL_MARSE]
+    avoid: [ILL_KRAKEN]
+    home: prontera
+    dps: 72000
+    range: 9
+    targets: 3
+    element: Wind
+    ammo: [銀箭矢, 箭矢]
+    potions: [黃色糖漿, 紅色糖漿]
+    values: calculated
+    sources: ['https://forum.gamer.com.tw/C.php?bsn=4212&snA=439715', 'https://www.inven.co.kr/board/ro/1957/2242']
+    note: 幻影圖沒有等級懲罰。225 隻全是水屬性，很密，用風屬性最快。會先動手，單下兩三千，HP 留六成以上。第一次進去前，程式會自己去依斯魯得和普隆德拉圖書館把話講完。打滿一定數量會出王，看到就飛走。
+- key: falcon
+  name: 獵鷹單人練功
+  jobs: [hunter, sniper, ranger, ranger_t, windhawk]
+  styles: [獵鷹]
+  mode: solo
+  script: jobs/hunter_falcon.yaml
+  steps:
+  - levels: [10, 18]
+    map: pay_fild02
+    hunt: [SNAKE, WORM_TAIL, SPORE]
+    avoid: []
+    home: prontera
+    dps: 90
+    range: 9
+    targets: 1
+    element: Neutral
+    ammo: [箭矢]
+    potions: [紅色藥水]
+    values: both
+    sources: ['https://www.irowiki.org/wiki/Leveling_Spots/Old']
+    note: 怪都不主動攻擊，沒有王，掉的東西也值錢。剛開始血少，蛇咬一口就喝水，不要一次引兩隻。
+  - levels: [18, 34]
+    map: pay_dun00
+    hunt: [ZOMBIE, FARMILIAR, SKELETON, POPORING]
+    avoid: []
+    home: prontera
+    dps: 120
+    range: 9
+    targets: 1
+    element: Holy
+    ammo: [銀箭矢, 箭矢]
+    potions: [紅色藥水]
+    values: both
+    sources: ['https://irowiki.org/wiki/Leveling_Spots', 'https://chrono-realm.com/wiki/index.php/New_Player_Guide']
+    note: 骷髏和殭屍是不死屬性，銀箭矢傷害更高，賣錢也多。殭屍會主動攻擊但走得很慢。沒有王。
+  - levels: [34, 48]
+    map: mjo_dun02
+    hunt: [DRAINLIAR, SKEL_WORKER, GIEARTH, MARTIN]
+    avoid: []
+    home: prontera
+    dps: 240
+    range: 9
+    targets: 1
+    element: Holy
+    ammo: [銀箭矢, 箭矢]
+    potions: [赤色藥水, 紅色藥水]
+    values: calculated
+    sources: []
+    note: 土撥鼠和基爾瑟不主動攻擊，邪骸礦工是不死屬性，銀箭矢剛好剋牠。沒有王。
+  - levels: [48, 62]
+    map: cmd_fild04
+    hunt: [SEE_OTTER, GALAPAGO, SHELLFISH, CRAB, ASTER]
+    avoid: [C3_SEE_OTTER]
+    home: prontera
+    dps: 350
+    range: 9
+    targets: 1
+    element: Wind
+    ammo: [風靈箭矢, 箭矢]
+    potions: [赤色藥水, 紅色藥水]
+    values: calculated
+    sources: []
+    note: 海獺一隻在掉寶 1 倍時平均賣 86 Zeny，是這個等級最值錢的怪之一。經驗慢一點，但轉生要的 1,285,000 Zeny 從這裡就開始存，整段算起來比較快。都是水屬性，海獺會先動手，沒有王。
+  - levels: [62, 76]
+    map: yuno_fild08
+    hunt: [GOAT, GRAND_PECO, GEOGRAPHER]
+    avoid: []
+    home: prontera
+    dps: 450
+    range: 9
+    targets: 1
+    element: Holy
+    ammo: [銀箭矢, 箭矢]
+    potions: [紅色糖漿, 赤色藥水]
+    values: calculated
+    sources: []
+    note: 七彩大嘴鳥和魔羌不主動攻擊，只有不會走路的邪惡向日葵會。沒有王。
+  - levels: [76, 92]
+    map: gl_church
+    hunt: [EVIL_DRUID, WRAITH, MIMIC]
+    avoid: []
+    home: prontera
+    dps: 570
+    range: 9
+    targets: 1
+    element: Holy
+    ammo: [銀箭矢, 箭矢]
+    potions: [紅色糖漿, 赤色藥水]
+    values: both
+    sources: ['https://www.irowiki.org/wiki/Leveling_Spots/Old']
+    note: 闇神官和惡靈都是不死屬性，用銀箭矢時估計經驗在前三名。會主動攻擊，也會讓人黑暗、詛咒，綠色藥水要帶。沒有王。
+  - levels: [92, 110]
+    map: mag_dun01
+    hunt: [EXPLOSION, KAHO, BLAZZER, LAVA_GOLEM, GRIZZLY, C4_EXPLOSION]
+    avoid: []
+    home: prontera
+    dps: 1700
+    range: 9
+    targets: 1
+    element: Water
+    ammo: [銀箭矢, 箭矢]
+    potions: [紅色糖漿, 赤色藥水]
+    values: calculated
+    sources: []
+    note: 全是火屬性怪，不要用火屬性攻擊。怪很密，血低於一半先離開。沒有王。
+  - levels: [110, 145]
+    map: thor_v02
+    hunt: [KNOCKER, C3_KNOCKER, IMP, KAHO, MAGMARING]
+    avoid: [SALAMANDER, BOW_GUARDIAN, SWORD_GUARDIAN]
+    home: prontera
+    dps: 3700
+    range: 9
+    targets: 1
+    element: Poison
+    ammo: [銀箭矢, 箭矢]
+    potions: [黃色糖漿, 紅色糖漿]
+    values: calculated
+    sources: []
+    note: 礦坑小精靈占大多數，是地屬性，會先動手。炙燄魔和卡浩是火屬性，會放火。三隻小王各一隻，看到就走開。
+  - levels: [145, 205]
+    map: ice_d03_i
+    hunt: [ILL_GAZETI, ILL_SNOWIER, ILL_ICE_TITAN, ILL_ICEICLE]
+    avoid: []
+    home: prontera
+    dps: 9300
+    range: 9
+    targets: 1
+    element: Wind
+    ammo: [銀箭矢, 箭矢]
+    potions: [黃色糖漿, 紅色糖漿]
+    values: calculated
+    sources: ['https://irowiki.org/wiki/Illusion_Dungeons', 'https://www.ptt.cc/bbs/RO/M.1612140302.A.198.html']
+    note: 幻影圖沒有等級懲罰，120 級到兩百多級都拿滿額經驗，可以待很久。傳送師到拉赫冰穴 2 樓，往南走到 (150, 11) 的洞口進去。全是水屬性，用風屬性最快。會先動手，單下一千多；堅硬冰柱不會走，但打得到遠處。沒有王。
+  - levels: [205, 276]
+    map: iz_d04_i
+    hunt: [ILL_SROPHO, ILL_DEVIACE, ILL_MERMAN, ILL_OBEAUNE, ILL_MARSE]
+    avoid: [ILL_KRAKEN]
+    home: prontera
+    dps: 72000
+    range: 9
+    targets: 1
+    element: Wind
+    ammo: [銀箭矢, 箭矢]
+    potions: [白色糖漿, 黃色糖漿]
+    values: calculated
+    sources: ['https://forum.gamer.com.tw/C.php?bsn=4212&snA=439715', 'https://www.inven.co.kr/board/ro/1957/2242']
+    note: 幻影圖沒有等級懲罰。225 隻全是水屬性，很密，用風屬性最快。會先動手，單下兩三千，HP 留六成以上。第一次進去前，程式會自己去依斯魯得和普隆德拉圖書館把話講完。打滿一定數量會出王，看到就飛走。
+- key: trap
+  name: 陷阱單人練功
+  jobs: [hunter, sniper, ranger, ranger_t, windhawk]
+  styles: [陷阱]
+  mode: solo
+  script: jobs/hunter_trap.yaml
+  steps:
+  - levels: [10, 18]
+    map: pay_fild02
+    hunt: [SNAKE, WORM_TAIL, SPORE]
+    avoid: []
+    home: prontera
+    dps: 70
+    range: 9
+    targets: 1
+    element: Neutral
+    ammo: [箭矢]
+    potions: [紅色藥水]
+    values: both
+    sources: ['https://www.irowiki.org/wiki/Leveling_Spots/Old']
+    note: 怪都不主動攻擊，沒有王，掉的東西也值錢。剛開始血少，蛇咬一口就喝水，不要一次引兩隻。
+  - levels: [18, 34]
+    map: pay_dun00
+    hunt: [ZOMBIE, FARMILIAR, SKELETON, POPORING]
+    avoid: []
+    home: prontera
+    dps: 90
+    range: 9
+    targets: 1
+    element: Holy
+    ammo: [銀箭矢, 箭矢]
+    potions: [紅色藥水]
+    values: both
+    sources: ['https://irowiki.org/wiki/Leveling_Spots', 'https://chrono-realm.com/wiki/index.php/New_Player_Guide']
+    note: 骷髏和殭屍是不死屬性，銀箭矢傷害更高，賣錢也多。殭屍會主動攻擊但走得很慢。沒有王。
+  - levels: [34, 48]
+    map: mjo_dun02
+    hunt: [DRAINLIAR, SKEL_WORKER, GIEARTH, MARTIN]
+    avoid: []
+    home: prontera
+    dps: 180
+    range: 9
+    targets: 1
+    element: Holy
+    ammo: [銀箭矢, 箭矢]
+    potions: [赤色藥水, 紅色藥水]
+    values: calculated
+    sources: []
+    note: 土撥鼠和基爾瑟不主動攻擊，邪骸礦工是不死屬性，銀箭矢剛好剋牠。沒有王。
+  - levels: [48, 64]
+    map: cmd_fild04
+    hunt: [SEE_OTTER, GALAPAGO, SHELLFISH, CRAB, ASTER]
+    avoid: [C3_SEE_OTTER]
+    home: prontera
+    dps: 250
+    range: 9
+    targets: 2
+    element: Wind
+    ammo: [風靈箭矢, 箭矢]
+    potions: [赤色藥水, 紅色藥水]
+    values: calculated
+    sources: []
+    note: 海獺一隻在掉寶 1 倍時平均賣 86 Zeny，是這個等級最值錢的怪之一。經驗慢一點，但轉生要的 1,285,000 Zeny 從這裡就開始存，整段算起來比較快。都是水屬性，海獺會先動手，沒有王。
+  - levels: [64, 75]
+    map: gl_church
+    hunt: [EVIL_DRUID, WRAITH, MIMIC, C5_EVIL_DRUID]
+    avoid: []
+    home: prontera
+    dps: 600
+    range: 9
+    targets: 2
+    element: Holy
+    ammo: [銀箭矢, 箭矢]
+    potions: [紅色糖漿, 赤色藥水]
+    values: calculated
+    sources: ['https://www.irowiki.org/wiki/Leveling_Spots/Old']
+    note: 闇神官和惡靈都是不死屬性，用銀箭矢時估計經驗在前三名。會主動攻擊，也會讓人黑暗、詛咒，綠色藥水要帶。沒有王。
+  - levels: [75, 105]
+    map: dew_dun02
+    hunt: [BANASPATY, BUTOIJO, C2_BANASPATY]
+    avoid: []
+    home: prontera
+    dps: 900
+    range: 9
+    targets: 2
+    element: Water
+    ammo: [銀箭矢, 箭矢]
+    potions: [紅色糖漿, 赤色藥水]
+    values: calculated
+    sources: ['https://www.inven.co.kr/board/ro/1957/2217', 'https://forum.gamer.com.tw/C.php?bsn=4212&snA=422814']
+    note: 全是火屬性，攻擊不高，藥水用得少。150 到 200 級單人很慢：NPC 裝備打不動同級的怪，只能打低等怪，有隊伍或任務就先去。會先動手的：巴拿斯帕堤、布托異竺。加強版的怪很耐打，別碰。
+  - levels: [105, 115]
+    map: mag_dun01
+    hunt: [EXPLOSION, KAHO, BLAZZER, LAVA_GOLEM, GRIZZLY, C4_EXPLOSION]
+    avoid: []
+    home: prontera
+    dps: 1800
+    range: 9
+    targets: 2
+    element: Water
+    ammo: [銀箭矢, 箭矢]
+    potions: [紅色糖漿, 赤色藥水]
+    values: calculated
+    sources: []
+    note: 全是火屬性怪，不要用火屬性攻擊。怪很密，血低於一半先離開。沒有王。
+  - levels: [115, 150]
+    map: thor_v02
+    hunt: [IMP, KAHO, MAGMARING, KNOCKER, C3_KNOCKER]
+    avoid: [SALAMANDER, BOW_GUARDIAN, SWORD_GUARDIAN]
+    home: prontera
+    dps: 2900
+    range: 9
+    targets: 2
+    element: Fire
+    ammo: [銀箭矢, 箭矢]
+    potions: [紅色糖漿, 赤色藥水]
+    values: calculated
+    sources: []
+    note: 礦坑小精靈占大多數，是地屬性，會先動手。炙燄魔和卡浩是火屬性，會放火。三隻小王各一隻，看到就走開。
+  - levels: [150, 180]
+    map: pay_d03_i
+    hunt: [ILL_BON_GUN, ILL_MUNAK, ILL_SOHEE, ILL_ARCHER_SKELETON, ILL_NINE_TAIL, ILL_FURY_HERO]
+    avoid: []
+    home: prontera
+    dps: 5700
+    range: 9
+    targets: 3
+    element: Holy
+    ammo: [銀箭矢, 箭矢]
+    potions: [黃色糖漿, 紅色糖漿]
+    values: calculated
+    sources: ['https://irowiki.org/wiki/Illusion_Dungeons', 'https://forum.gamer.com.tw/C.php?bsn=4212&snA=434047']
+    note: 幻影圖沒有等級懲罰。不死屬性最多，用聖屬性最快；鬼女是水屬性。都會先動手，但攻擊不到一千，打得慢的職業在這裡最安全。沒有王。
+  - levels: [180, 205]
+    map: ice_d03_i
+    hunt: [ILL_GAZETI, ILL_SNOWIER, ILL_ICE_TITAN, ILL_ICEICLE]
+    avoid: []
+    home: prontera
+    dps: 7800
+    range: 9
+    targets: 3
+    element: Wind
+    ammo: [銀箭矢, 箭矢]
+    potions: [黃色糖漿, 紅色糖漿]
+    values: calculated
+    sources: ['https://irowiki.org/wiki/Illusion_Dungeons', 'https://www.ptt.cc/bbs/RO/M.1612140302.A.198.html']
+    note: 幻影圖沒有等級懲罰，120 級到兩百多級都拿滿額經驗，可以待很久。傳送師到拉赫冰穴 2 樓，往南走到 (150, 11) 的洞口進去。全是水屬性，用風屬性最快。會先動手，單下一千多；堅硬冰柱不會走，但打得到遠處。沒有王。
+  - levels: [205, 276]
+    map: iz_d04_i
+    hunt: [ILL_SROPHO, ILL_DEVIACE, ILL_MERMAN, ILL_OBEAUNE, ILL_MARSE]
+    avoid: [ILL_KRAKEN]
+    home: prontera
+    dps: 50400
+    range: 9
+    targets: 3
+    element: Wind
+    ammo: [銀箭矢, 箭矢]
+    potions: [黃色糖漿, 紅色糖漿]
+    values: calculated
+    sources: ['https://forum.gamer.com.tw/C.php?bsn=4212&snA=439715', 'https://www.inven.co.kr/board/ro/1957/2242']
+    note: 幻影圖沒有等級懲罰。225 隻全是水屬性，很密，用風屬性最快。會先動手，單下兩三千，HP 留六成以上。第一次進去前，程式會自己去依斯魯得和普隆德拉圖書館把話講完。打滿一定數量會出王，看到就飛走。
+- key: song
+  name: 詩人舞孃戰鬥單人練功
+  jobs: [bard, clown, minstrel, minstrel_t, troubadour, dancer, gypsy, wanderer, wanderer_t, trouvere]
+  styles: [戰鬥]
+  mode: solo
+  script: jobs/troubadour_trouvere.yaml
+  steps:
+  - levels: [10, 18]
+    map: pay_fild02
+    hunt: [SNAKE, WORM_TAIL, SPORE]
+    avoid: []
+    home: prontera
+    dps: 120
+    range: 9
+    targets: 1
+    element: Neutral
+    ammo: [箭矢]
+    potions: [紅色藥水]
+    values: both
+    sources: ['https://www.irowiki.org/wiki/Leveling_Spots/Old']
+    note: 怪都不主動攻擊，沒有王，掉的東西也值錢。剛開始血少，蛇咬一口就喝水，不要一次引兩隻。
+  - levels: [18, 34]
+    map: pay_dun00
+    hunt: [ZOMBIE, SKELETON, FARMILIAR, POPORING]
+    avoid: []
+    home: prontera
+    dps: 150
+    range: 9
+    targets: 1
+    element: Holy
+    ammo: [銀箭矢, 箭矢]
+    potions: [紅色藥水]
+    values: both
+    sources: ['https://irowiki.org/wiki/Leveling_Spots', 'https://chrono-realm.com/wiki/index.php/New_Player_Guide']
+    note: 骷髏和殭屍是不死屬性，銀箭矢傷害更高，賣錢也多。殭屍會主動攻擊但走得很慢。沒有王。
+  - levels: [34, 50]
+    map: mjo_dun02
+    hunt: [DRAINLIAR, SKEL_WORKER, GIEARTH, MARTIN]
+    avoid: []
+    home: prontera
+    dps: 270
+    range: 9
+    targets: 1
+    element: Holy
+    ammo: [銀箭矢, 箭矢]
+    potions: [赤色藥水, 紅色藥水]
+    values: calculated
+    sources: []
+    note: 土撥鼠和基爾瑟不主動攻擊，邪骸礦工是不死屬性，銀箭矢剛好剋牠。沒有王。
+  - levels: [50, 62]
+    map: cmd_fild04
+    hunt: [SEE_OTTER, GALAPAGO, SHELLFISH, CRAB, ASTER]
+    avoid: [C3_SEE_OTTER]
+    home: prontera
+    dps: 430
+    range: 9
+    targets: 1
+    element: Wind
+    ammo: [風靈箭矢, 箭矢]
+    potions: [赤色藥水, 紅色藥水]
+    values: calculated
+    sources: []
+    note: 海獺一隻在掉寶 1 倍時平均賣 86 Zeny，是這個等級最值錢的怪之一。經驗慢一點，但轉生要的 1,285,000 Zeny 從這裡就開始存，整段算起來比較快。都是水屬性，海獺會先動手，沒有王。
+  - levels: [62, 74]
+    map: yuno_fild08
+    hunt: [GOAT, GRAND_PECO, GEOGRAPHER]
+    avoid: []
+    home: prontera
+    dps: 550
+    range: 9
+    targets: 1
+    element: Holy
+    ammo: [銀箭矢, 箭矢]
+    potions: [紅色糖漿, 赤色藥水]
+    values: calculated
+    sources: []
+    note: 七彩大嘴鳥和魔羌不主動攻擊，只有不會走路的邪惡向日葵會。沒有王。
+  - levels: [74, 90]
+    map: yuno_fild11
+    hunt: [GOAT, GEOGRAPHER]
+    avoid: []
+    home: prontera
+    dps: 670
+    range: 9
+    targets: 1
+    element: Holy
+    ammo: [銀箭矢, 箭矢]
+    potions: [紅色糖漿, 赤色藥水]
+    values: both
+    sources: ['https://www.irowiki.org/wiki/Leveling_Spots/Old']
+    note: 魔羌不主動攻擊，邪惡向日葵不會走路。沒有王。魔羌是火屬性，不要用火屬性攻擊。
+  - levels: [90, 115]
+    map: mag_dun01
+    hunt: [EXPLOSION, KAHO, BLAZZER, LAVA_GOLEM, GRIZZLY, C4_EXPLOSION]
+    avoid: []
+    home: prontera
+    dps: 1800
+    range: 9
+    targets: 1
+    element: Water
+    ammo: [銀箭矢, 箭矢]
+    potions: [紅色糖漿, 赤色藥水]
+    values: calculated
+    sources: []
+    note: 全是火屬性怪，不要用火屬性攻擊。怪很密，血低於一半先離開。沒有王。
+  - levels: [115, 150]
+    map: thor_v02
+    hunt: [KNOCKER, C3_KNOCKER, IMP, KAHO, MAGMARING]
+    avoid: [SALAMANDER, BOW_GUARDIAN, SWORD_GUARDIAN]
+    home: prontera
+    dps: 4700
+    range: 9
+    targets: 1
+    element: Poison
+    ammo: [銀箭矢, 箭矢]
+    potions: [黃色糖漿, 紅色糖漿]
+    values: calculated
+    sources: []
+    note: 礦坑小精靈占大多數，是地屬性，會先動手。炙燄魔和卡浩是火屬性，會放火。三隻小王各一隻，看到就走開。實測 121 級的宮廷樂師在這裡 94 秒 4 隻；在 thor_v01 79 秒只打 1 隻，大半時間在躲小王，還差點倒下。
+  - levels: [150, 235]
+    map: ice_d03_i
+    hunt: [ILL_GAZETI, ILL_SNOWIER, ILL_ICE_TITAN, ILL_ICEICLE]
+    avoid: []
+    home: prontera
+    dps: 9800
+    range: 9
+    targets: 2
+    element: Wind
+    ammo: [銀箭矢, 箭矢]
+    potions: [黃色糖漿, 紅色糖漿]
+    values: calculated
+    sources: ['https://irowiki.org/wiki/Illusion_Dungeons', 'https://www.ptt.cc/bbs/RO/M.1612140302.A.198.html']
+    note: 幻影圖沒有等級懲罰，120 級到兩百多級都拿滿額經驗，可以待很久。傳送師到拉赫冰穴 2 樓，往南走到 (150, 11) 的洞口進去。全是水屬性，用風屬性最快。會先動手，單下一千多；堅硬冰柱不會走，但打得到遠處。沒有王。
+  - levels: [235, 276]
+    map: iz_d04_i
+    hunt: [ILL_SROPHO, ILL_MERMAN, ILL_DEVIACE, ILL_OBEAUNE, ILL_MARSE]
+    avoid: [ILL_KRAKEN]
+    home: prontera
+    dps: 36000
+    range: 9
+    targets: 2
+    element: Wind
+    ammo: [銀箭矢, 箭矢]
+    potions: [黃色糖漿, 紅色糖漿]
+    values: calculated
+    sources: ['https://forum.gamer.com.tw/C.php?bsn=4212&snA=439715', 'https://www.inven.co.kr/board/ro/1957/2242']
+    note: 幻影圖沒有等級懲罰。225 隻全是水屬性，很密，用風屬性最快。會先動手，單下兩三千，HP 留六成以上。第一次進去前，程式會自己去依斯魯得和普隆德拉圖書館把話講完。打滿一定數量會出王，看到就飛走。
+- key: song_sonic
+  name: 詩人舞孃箭雨音波單人練功
+  jobs: [bard, clown, minstrel, minstrel_t, troubadour, dancer, gypsy, wanderer, wanderer_t, trouvere]
+  styles: [箭雨, 音波]
+  mode: solo
+  script: jobs/bard_sonic.yaml
+  steps:
+  - levels: [10, 18]
+    map: pay_fild02
+    hunt: [SNAKE, WORM_TAIL, SPORE]
+    avoid: []
+    home: prontera
+    dps: 110
+    range: 9
+    targets: 1
+    element: Neutral
+    ammo: [箭矢]
+    potions: [紅色藥水]
+    values: both
+    sources: ['https://www.irowiki.org/wiki/Leveling_Spots/Old']
+    note: 怪都不主動攻擊，沒有王，掉的東西也值錢。剛開始血少，蛇咬一口就喝水，不要一次引兩隻。
+  - levels: [18, 34]
+    map: pay_dun00
+    hunt: [ZOMBIE, SKELETON, FARMILIAR, POPORING]
+    avoid: []
+    home: prontera
+    dps: 140
+    range: 9
+    targets: 1
+    element: Holy
+    ammo: [銀箭矢, 箭矢]
+    potions: [紅色藥水]
+    values: both
+    sources: ['https://irowiki.org/wiki/Leveling_Spots', 'https://chrono-realm.com/wiki/index.php/New_Player_Guide']
+    note: 骷髏和殭屍是不死屬性，銀箭矢傷害更高，賣錢也多。殭屍會主動攻擊但走得很慢。沒有王。
+  - levels: [34, 48]
+    map: mjo_dun02
+    hunt: [DRAINLIAR, SKEL_WORKER, GIEARTH, MARTIN]
+    avoid: []
+    home: prontera
+    dps: 260
+    range: 9
+    targets: 1
+    element: Holy
+    ammo: [銀箭矢, 箭矢]
+    potions: [赤色藥水, 紅色藥水]
+    values: calculated
+    sources: []
+    note: 土撥鼠和基爾瑟不主動攻擊，邪骸礦工是不死屬性，銀箭矢剛好剋牠。沒有王。
+  - levels: [48, 64]
+    map: cmd_fild04
+    hunt: [SEE_OTTER, GALAPAGO, SHELLFISH, CRAB, ASTER]
+    avoid: [C3_SEE_OTTER]
+    home: prontera
+    dps: 350
+    range: 9
+    targets: 2
+    element: Wind
+    ammo: [風靈箭矢, 箭矢]
+    potions: [赤色藥水, 紅色藥水]
+    values: calculated
+    sources: []
+    note: 海獺一隻在掉寶 1 倍時平均賣 86 Zeny，是這個等級最值錢的怪之一。經驗慢一點，但轉生要的 1,285,000 Zeny 從這裡就開始存，整段算起來比較快。都是水屬性，海獺會先動手，沒有王。
+  - levels: [64, 75]
+    map: gl_church
+    hunt: [EVIL_DRUID, WRAITH, MIMIC, C5_EVIL_DRUID]
+    avoid: []
+    home: prontera
+    dps: 800
+    range: 9
+    targets: 2
+    element: Holy
+    ammo: [銀箭矢, 箭矢]
+    potions: [紅色糖漿, 赤色藥水]
+    values: calculated
+    sources: ['https://www.irowiki.org/wiki/Leveling_Spots/Old']
+    note: 闇神官和惡靈都是不死屬性，用銀箭矢時估計經驗在前三名。會主動攻擊，也會讓人黑暗、詛咒，綠色藥水要帶。沒有王。
+  - levels: [75, 105]
+    map: dew_dun02
+    hunt: [BANASPATY, BUTOIJO, C2_BANASPATY]
+    avoid: []
+    home: prontera
+    dps: 1200
+    range: 9
+    targets: 2
+    element: Water
+    ammo: [銀箭矢, 箭矢]
+    potions: [紅色糖漿, 赤色藥水]
+    values: calculated
+    sources: ['https://www.inven.co.kr/board/ro/1957/2217', 'https://forum.gamer.com.tw/C.php?bsn=4212&snA=422814']
+    note: 全是火屬性，攻擊不高，藥水用得少。150 到 200 級單人很慢：NPC 裝備打不動同級的怪，只能打低等怪，有隊伍或任務就先去。會先動手的：巴拿斯帕堤、布托異竺。加強版的怪很耐打，別碰。
+  - levels: [105, 145]
+    map: thor_v02
+    hunt: [KAHO, IMP, MAGMARING, KNOCKER, C3_KNOCKER]
+    avoid: [SALAMANDER, BOW_GUARDIAN, SWORD_GUARDIAN]
+    home: prontera
+    dps: 3800
+    range: 9
+    targets: 2
+    element: Poison
+    ammo: [銀箭矢, 箭矢]
+    potions: [紅色糖漿, 赤色藥水]
+    values: calculated
+    sources: []
+    note: 礦坑小精靈占大多數，是地屬性，會先動手。炙燄魔和卡浩是火屬性，會放火。三隻小王各一隻，看到就走開。
+  - levels: [145, 225]
+    map: ice_d03_i
+    hunt: [ILL_GAZETI, ILL_SNOWIER, ILL_ICE_TITAN, ILL_ICEICLE]
+    avoid: []
+    home: prontera
+    dps: 11100
+    range: 9
+    targets: 2
+    element: Wind
+    ammo: [銀箭矢, 箭矢]
+    potions: [黃色糖漿, 紅色糖漿]
+    values: calculated
+    sources: ['https://irowiki.org/wiki/Illusion_Dungeons', 'https://www.ptt.cc/bbs/RO/M.1612140302.A.198.html']
+    note: 幻影圖沒有等級懲罰，120 級到兩百多級都拿滿額經驗，可以待很久。傳送師到拉赫冰穴 2 樓，往南走到 (150, 11) 的洞口進去。全是水屬性，用風屬性最快。會先動手，單下一千多；堅硬冰柱不會走，但打得到遠處。沒有王。
+  - levels: [225, 276]
+    map: iz_d04_i
+    hunt: [ILL_SROPHO, ILL_DEVIACE, ILL_MERMAN, ILL_OBEAUNE, ILL_MARSE]
+    avoid: [ILL_KRAKEN]
+    home: prontera
+    dps: 43500
+    range: 9
+    targets: 2
+    element: Wind
+    ammo: [銀箭矢, 箭矢]
+    potions: [黃色糖漿, 紅色糖漿]
+    values: calculated
+    sources: ['https://forum.gamer.com.tw/C.php?bsn=4212&snA=439715', 'https://www.inven.co.kr/board/ro/1957/2242']
+    note: 幻影圖沒有等級懲罰。225 隻全是水屬性，很密，用風屬性最快。會先動手，單下兩三千，HP 留六成以上。第一次進去前，程式會自己去依斯魯得和普隆德拉圖書館把話講完。打滿一定數量會出王，看到就飛走。
+- key: song_support
+  name: 詩人舞孃輔助單人練功
+  jobs: [bard, clown, minstrel, minstrel_t, troubadour, dancer, gypsy, wanderer, wanderer_t, trouvere]
+  styles: [輔助]
+  mode: solo
+  script: jobs/bard_sonic.yaml
+  steps:
+  - levels: [10, 18]
+    map: pay_fild02
+    hunt: [SNAKE, WORM_TAIL, SPORE]
+    avoid: []
+    home: prontera
+    dps: 60
+    range: 9
+    targets: 1
+    element: Neutral
+    ammo: [箭矢]
+    potions: [紅色藥水]
+    values: both
+    sources: ['https://www.irowiki.org/wiki/Leveling_Spots/Old']
+    note: 怪都不主動攻擊，沒有王，掉的東西也值錢。剛開始血少，蛇咬一口就喝水，不要一次引兩隻。
+  - levels: [18, 34]
+    map: pay_dun00
+    hunt: [ZOMBIE, FARMILIAR, SKELETON, POPORING]
+    avoid: []
+    home: prontera
+    dps: 80
+    range: 9
+    targets: 1
+    element: Holy
+    ammo: [銀箭矢, 箭矢]
+    potions: [紅色藥水]
+    values: both
+    sources: ['https://irowiki.org/wiki/Leveling_Spots', 'https://chrono-realm.com/wiki/index.php/New_Player_Guide']
+    note: 骷髏和殭屍是不死屬性，銀箭矢傷害更高，賣錢也多。殭屍會主動攻擊但走得很慢。沒有王。
+  - levels: [34, 50]
+    map: mjo_dun02
+    hunt: [DRAINLIAR, SKEL_WORKER, GIEARTH, MARTIN]
+    avoid: []
+    home: prontera
+    dps: 150
+    range: 9
+    targets: 1
+    element: Holy
+    ammo: [銀箭矢, 箭矢]
+    potions: [赤色藥水, 紅色藥水]
+    values: calculated
+    sources: []
+    note: 土撥鼠和基爾瑟不主動攻擊，邪骸礦工是不死屬性，銀箭矢剛好剋牠。沒有王。
+  - levels: [50, 62]
+    map: cmd_fild04
+    hunt: [SEE_OTTER, GALAPAGO, SHELLFISH, CRAB, ASTER]
+    avoid: [C3_SEE_OTTER]
+    home: prontera
+    dps: 220
+    range: 9
+    targets: 1
+    element: Wind
+    ammo: [風靈箭矢, 箭矢]
+    potions: [赤色藥水, 紅色藥水]
+    values: calculated
+    sources: []
+    note: 海獺一隻在掉寶 1 倍時平均賣 86 Zeny，是這個等級最值錢的怪之一。經驗慢一點，但轉生要的 1,285,000 Zeny 從這裡就開始存，整段算起來比較快。都是水屬性，海獺會先動手，沒有王。
+  - levels: [62, 74]
+    map: yuno_fild08
+    hunt: [GOAT, GRAND_PECO, GEOGRAPHER]
+    avoid: []
+    home: prontera
+    dps: 280
+    range: 9
+    targets: 1
+    element: Holy
+    ammo: [銀箭矢, 箭矢]
+    potions: [紅色糖漿, 赤色藥水]
+    values: calculated
+    sources: []
+    note: 七彩大嘴鳥和魔羌不主動攻擊，只有不會走路的邪惡向日葵會。沒有王。
+  - levels: [74, 90]
+    map: yuno_fild11
+    hunt: [GOAT, GEOGRAPHER]
+    avoid: []
+    home: prontera
+    dps: 340
+    range: 9
+    targets: 1
+    element: Holy
+    ammo: [銀箭矢, 箭矢]
+    potions: [紅色糖漿, 赤色藥水]
+    values: both
+    sources: ['https://www.irowiki.org/wiki/Leveling_Spots/Old']
+    note: 魔羌不主動攻擊，邪惡向日葵不會走路。沒有王。魔羌是火屬性，不要用火屬性攻擊。
+  - levels: [90, 115]
+    map: mag_dun01
+    hunt: [EXPLOSION, KAHO, BLAZZER, LAVA_GOLEM, GRIZZLY, C4_EXPLOSION]
+    avoid: []
+    home: prontera
+    dps: 1100
+    range: 9
+    targets: 1
+    element: Water
+    ammo: [銀箭矢, 箭矢]
+    potions: [紅色糖漿, 赤色藥水]
+    values: calculated
+    sources: []
+    note: 全是火屬性怪，不要用火屬性攻擊。怪很密，血低於一半先離開。沒有王。
+  - levels: [115, 150]
+    map: thor_v02
+    hunt: [IMP, KAHO, MAGMARING, KNOCKER, C3_KNOCKER]
+    avoid: [SALAMANDER, BOW_GUARDIAN, SWORD_GUARDIAN]
+    home: prontera
+    dps: 2500
+    range: 9
+    targets: 2
+    element: Fire
+    ammo: [銀箭矢, 箭矢]
+    potions: [黃色糖漿, 紅色糖漿]
+    values: calculated
+    sources: []
+    note: 礦坑小精靈占大多數，是地屬性，會先動手。炙燄魔和卡浩是火屬性，會放火。三隻小王各一隻，看到就走開。
+  - levels: [150, 165]
+    map: pay_d03_i
+    hunt: [ILL_BON_GUN, ILL_MUNAK, ILL_SOHEE, ILL_ARCHER_SKELETON, ILL_NINE_TAIL, ILL_FURY_HERO]
+    avoid: []
+    home: prontera
+    dps: 3600
+    range: 9
+    targets: 2
+    element: Holy
+    ammo: [銀箭矢, 箭矢]
+    potions: [黃色糖漿, 紅色糖漿]
+    values: calculated
+    sources: ['https://irowiki.org/wiki/Illusion_Dungeons', 'https://forum.gamer.com.tw/C.php?bsn=4212&snA=434047']
+    note: 幻影圖沒有等級懲罰。不死屬性最多，用聖屬性最快；鬼女是水屬性。都會先動手，但攻擊不到一千，打得慢的職業在這裡最安全。沒有王。
+  - levels: [165, 245]
+    map: ice_d03_i
+    hunt: [ILL_GAZETI, ILL_SNOWIER, ILL_ICE_TITAN, ILL_ICEICLE]
+    avoid: []
+    home: prontera
+    dps: 14000
+    range: 9
+    targets: 2
+    element: Wind
+    ammo: [銀箭矢, 箭矢]
+    potions: [黃色糖漿, 紅色糖漿]
+    values: calculated
+    sources: ['https://irowiki.org/wiki/Illusion_Dungeons', 'https://www.ptt.cc/bbs/RO/M.1612140302.A.198.html']
+    note: 幻影圖沒有等級懲罰，120 級到兩百多級都拿滿額經驗，可以待很久。傳送師到拉赫冰穴 2 樓，往南走到 (150, 11) 的洞口進去。全是水屬性，用風屬性最快。會先動手，單下一千多；堅硬冰柱不會走，但打得到遠處。沒有王。
+  - levels: [245, 276]
+    map: iz_d04_i
+    hunt: [ILL_SROPHO, ILL_MERMAN, ILL_DEVIACE, ILL_OBEAUNE, ILL_MARSE]
+    avoid: [ILL_KRAKEN]
+    home: prontera
+    dps: 27000
+    range: 9
+    targets: 2
+    element: Wind
+    ammo: [銀箭矢, 箭矢]
+    potions: [黃色糖漿, 紅色糖漿]
+    values: calculated
+    sources: ['https://forum.gamer.com.tw/C.php?bsn=4212&snA=439715', 'https://www.inven.co.kr/board/ro/1957/2242']
+    note: 幻影圖沒有等級懲罰。225 隻全是水屬性，很密，用風屬性最快。會先動手，單下兩三千，HP 留六成以上。第一次進去前，程式會自己去依斯魯得和普隆德拉圖書館把話講完。打滿一定數量會出王，看到就飛走。
+- key: katar
+  name: 盜賊拳刃單人練功
+  jobs: [thief, thief_high, assassin, assassin_cross, guillotine_cross, guillotine_cross_t, shadow_cross]
+  styles: [匕首, 拳刃]
+  mode: solo
+  script: jobs/shadow_cross.yaml
+  steps:
+  - levels: [10, 20]
+    map: pay_fild03
+    hunt: [FABRE, PUPA, WILOW, PORING]
+    avoid: []
+    home: prontera
+    dps: 80
+    range: 1
+    targets: 1
+    element: Neutral
+    potions: [紅色藥水]
+    values: calculated
+    sources: []
+    note: 怪又弱又不主動攻擊，沒有王，剛轉職也安全。
+  - levels: [20, 34]
+    map: mjolnir_01
+    hunt: [CREAMY, STAINER, CARAMEL, BIGFOOT]
+    avoid: []
+    home: prontera
+    dps: 130
+    range: 1
+    targets: 1
+    element: Neutral
+    potions: [紅色藥水]
+    values: calculated
+    sources: []
+    note: 怪都不主動攻擊，沒有王，一隻一隻打很穩，賣錢也不錯。
+  - levels: [34, 44]
+    map: pay_dun00
+    hunt: [SKELETON, POPORING, FARMILIAR, ZOMBIE]
+    avoid: []
+    home: prontera
+    dps: 220
+    range: 1
+    targets: 1
+    element: Neutral
+    potions: [赤色藥水, 紅色藥水]
+    values: both
+    sources: ['https://irowiki.org/wiki/Leveling_Spots', 'https://chrono-realm.com/wiki/index.php/New_Player_Guide']
+    note: 一層沒有王，賣錢多。殭屍會主動攻擊但走得很慢，站著一隻一隻打。
+  - levels: [44, 50]
+    map: prt_fild09
+    hunt: [METALLER, MAGNOLIA]
+    avoid: []
+    home: prontera
+    dps: 290
+    range: 1
+    targets: 1
+    element: Neutral
+    potions: [紅色糖漿, 赤色藥水]
+    values: calculated
+    sources: []
+    note: 怪都不主動攻擊，沒有王。普攻慢慢打，SP 不夠也不會有危險。
+  - levels: [50, 62]
+    map: cmd_fild04
+    hunt: [SEE_OTTER, GALAPAGO, SHELLFISH, CRAB, ASTER]
+    avoid: [C3_SEE_OTTER]
+    home: prontera
+    dps: 370
+    range: 1
+    targets: 1
+    element: Neutral
+    potions: [赤色藥水, 紅色藥水]
+    values: calculated
+    sources: []
+    note: 海獺一隻在掉寶 1 倍時平均賣 86 Zeny，是這個等級最值錢的怪之一。經驗慢一點，但轉生要的 1,285,000 Zeny 從這裡就開始存，整段算起來比較快。都是水屬性，海獺會先動手，沒有王。
+  - levels: [62, 74]
+    map: yuno_fild08
+    hunt: [GOAT, GRAND_PECO, GEOGRAPHER]
+    avoid: []
+    home: prontera
+    dps: 520
+    range: 1
+    targets: 1
+    element: Neutral
+    potions: [紅色糖漿, 赤色藥水]
+    values: calculated
+    sources: []
+    note: 七彩大嘴鳥和魔羌不主動攻擊，只有不會走路的邪惡向日葵會。沒有王。
+  - levels: [74, 92]
+    map: ein_fild06
+    hunt: [MOLE]
+    avoid: []
+    home: prontera
+    dps: 630
+    range: 1
+    targets: 1
+    element: Neutral
+    potions: [紅色糖漿, 赤色藥水]
+    values: calculated
+    sources: []
+    note: 摩爾不主動攻擊，但反擊時打得到 9 格。沒有王。金屬波利會卸武器，所以不列入獵物。
+  - levels: [92, 120]
+    map: ve_fild03
+    hunt: [DROSERA, MUSCIPULAR, MAGMARING, C1_MAGMARING]
+    avoid: []
+    home: prontera
+    dps: 3600
+    range: 1
+    targets: 1
+    element: Neutral
+    potions: [紅色糖漿, 赤色藥水]
+    values: calculated
+    sources: ['https://irowiki.org/wiki/Leveling_Spots', 'https://www.irowiki.org/wiki/Leveling_Spots/Old']
+    note: 岩漿波利不主動攻擊，兩種食蟲植物不會走路，捕蟲草打得到 7 格。沒有王。估計更前面的圖怪太痛，這個等級撐不住。
+  - levels: [120, 150]
+    map: thor_v02
+    hunt: [KNOCKER, IMP, KAHO, C3_KNOCKER, MAGMARING]
+    avoid: [SALAMANDER, BOW_GUARDIAN, SWORD_GUARDIAN]
+    home: prontera
+    dps: 8400
+    range: 1
+    targets: 3
+    element: Neutral
+    potions: [黃色糖漿, 紅色糖漿]
+    values: calculated
+    sources: []
+    note: 礦坑小精靈占大多數，是地屬性，會先動手。炙燄魔和卡浩是火屬性，會放火。三隻小王各一隻，看到就走開。
+  - levels: [150, 276]
+    map: ice_d03_i
+    hunt: [ILL_GAZETI, ILL_SNOWIER, ILL_ICE_TITAN, ILL_ICEICLE]
+    avoid: []
+    home: prontera
+    dps: 52600
+    range: 1
+    targets: 2
+    element: Neutral
+    potions: [黃色糖漿, 紅色糖漿]
+    values: calculated
+    sources: ['https://irowiki.org/wiki/Illusion_Dungeons', 'https://www.ptt.cc/bbs/RO/M.1612140302.A.198.html']
+    note: 幻影圖沒有等級懲罰，120 級到兩百多級都拿滿額經驗，可以待很久。傳送師到拉赫冰穴 2 樓，往南走到 (150, 11) 的洞口進去。全是水屬性，用風屬性最快。會先動手，單下一千多；堅硬冰柱不會走，但打得到遠處。沒有王。
+- key: burst
+  name: 刺客爆發單人練功
+  jobs: [assassin, assassin_cross, guillotine_cross, guillotine_cross_t, shadow_cross]
+  styles: [爆發]
+  mode: solo
+  script: jobs/assassin_burst.yaml
+  steps:
+  - levels: [10, 20]
+    map: pay_fild03
+    hunt: [FABRE, PUPA, WILOW, PORING]
+    avoid: []
+    home: prontera
+    dps: 70
+    range: 1
+    targets: 1
+    element: Neutral
+    potions: [紅色藥水]
+    values: calculated
+    sources: []
+    note: 怪又弱又不主動攻擊，沒有王，剛轉職也安全。
+  - levels: [20, 34]
+    map: mjolnir_01
+    hunt: [CREAMY, STAINER, CARAMEL, BIGFOOT]
+    avoid: []
+    home: prontera
+    dps: 110
+    range: 1
+    targets: 1
+    element: Neutral
+    potions: [紅色藥水]
+    values: calculated
+    sources: []
+    note: 怪都不主動攻擊，沒有王，一隻一隻打很穩，賣錢也不錯。
+  - levels: [34, 44]
+    map: pay_dun00
+    hunt: [SKELETON, FARMILIAR, POPORING, ZOMBIE]
+    avoid: []
+    home: prontera
+    dps: 190
+    range: 1
+    targets: 1
+    element: Neutral
+    potions: [赤色藥水, 紅色藥水]
+    values: both
+    sources: ['https://irowiki.org/wiki/Leveling_Spots', 'https://chrono-realm.com/wiki/index.php/New_Player_Guide']
+    note: 一層沒有王，賣錢多。殭屍會主動攻擊但走得很慢，站著一隻一隻打。
+  - levels: [44, 50]
+    map: prt_fild09
+    hunt: [METALLER, MAGNOLIA]
+    avoid: []
+    home: prontera
+    dps: 260
+    range: 1
+    targets: 1
+    element: Neutral
+    potions: [紅色糖漿, 赤色藥水]
+    values: calculated
+    sources: []
+    note: 怪都不主動攻擊，沒有王。普攻慢慢打，SP 不夠也不會有危險。
+  - levels: [50, 62]
+    map: cmd_fild04
+    hunt: [SEE_OTTER, GALAPAGO, SHELLFISH, CRAB, ASTER]
+    avoid: [C3_SEE_OTTER]
+    home: prontera
+    dps: 330
+    range: 1
+    targets: 1
+    element: Neutral
+    potions: [赤色藥水, 紅色藥水]
+    values: calculated
+    sources: []
+    note: 海獺一隻在掉寶 1 倍時平均賣 86 Zeny，是這個等級最值錢的怪之一。經驗慢一點，但轉生要的 1,285,000 Zeny 從這裡就開始存，整段算起來比較快。都是水屬性，海獺會先動手，沒有王。
+  - levels: [62, 74]
+    map: yuno_fild08
+    hunt: [GOAT, GRAND_PECO, GEOGRAPHER]
+    avoid: []
+    home: prontera
+    dps: 460
+    range: 1
+    targets: 1
+    element: Neutral
+    potions: [紅色糖漿, 赤色藥水]
+    values: calculated
+    sources: []
+    note: 七彩大嘴鳥和魔羌不主動攻擊，只有不會走路的邪惡向日葵會。沒有王。
+  - levels: [74, 92]
+    map: ein_fild06
+    hunt: [MOLE]
+    avoid: []
+    home: prontera
+    dps: 560
+    range: 1
+    targets: 1
+    element: Neutral
+    potions: [紅色糖漿, 赤色藥水]
+    values: calculated
+    sources: []
+    note: 摩爾不主動攻擊，但反擊時打得到 9 格。沒有王。金屬波利會卸武器，所以不列入獵物。
+  - levels: [92, 110]
+    map: ve_fild03
+    hunt: [DROSERA, MUSCIPULAR, MAGMARING, C1_MAGMARING]
+    avoid: []
+    home: prontera
+    dps: 2500
+    range: 1
+    targets: 1
+    element: Neutral
+    potions: [紅色糖漿, 赤色藥水]
+    values: calculated
+    sources: ['https://irowiki.org/wiki/Leveling_Spots', 'https://www.irowiki.org/wiki/Leveling_Spots/Old']
+    note: 岩漿波利不主動攻擊，兩種食蟲植物不會走路，捕蟲草打得到 7 格。沒有王。估計更前面的圖怪太痛，這個等級撐不住。
+  - levels: [110, 150]
+    map: thor_v02
+    hunt: [KNOCKER, KAHO, IMP, MAGMARING, C3_KNOCKER]
+    avoid: [SALAMANDER, BOW_GUARDIAN, SWORD_GUARDIAN]
+    home: prontera
+    dps: 6800
+    range: 1
+    targets: 1
+    element: Neutral
+    potions: [黃色糖漿, 紅色糖漿]
+    values: calculated
+    sources: []
+    note: 礦坑小精靈占大多數，是地屬性，會先動手。炙燄魔和卡浩是火屬性，會放火。三隻小王各一隻，看到就走開。
+  - levels: [150, 276]
+    map: ice_d03_i
+    hunt: [ILL_GAZETI, ILL_SNOWIER, ILL_ICE_TITAN, ILL_ICEICLE]
+    avoid: []
+    home: prontera
+    dps: 35700
+    range: 1
+    targets: 1
+    element: Neutral
+    potions: [黃色糖漿, 紅色糖漿]
+    values: calculated
+    sources: ['https://irowiki.org/wiki/Illusion_Dungeons', 'https://www.ptt.cc/bbs/RO/M.1612140302.A.198.html']
+    note: 幻影圖沒有等級懲罰，120 級到兩百多級都拿滿額經驗，可以待很久。傳送師到拉赫冰穴 2 樓，往南走到 (150, 11) 的洞口進去。全是水屬性，用風屬性最快。會先動手，單下一千多；堅硬冰柱不會走，但打得到遠處。沒有王。
+- key: dual
+  name: 刺客雙刀單人練功
+  jobs: [assassin, assassin_cross, guillotine_cross, guillotine_cross_t, shadow_cross]
+  styles: [雙刀]
+  mode: solo
+  script: jobs/assassin_dual.yaml
+  steps:
+  - levels: [10, 20]
+    map: pay_fild03
+    hunt: [FABRE, PUPA, WILOW, PORING]
+    avoid: []
+    home: prontera
+    dps: 80
+    range: 1
+    targets: 1
+    element: Neutral
+    potions: [紅色藥水]
+    values: calculated
+    sources: []
+    note: 怪又弱又不主動攻擊，沒有王，剛轉職也安全。
+  - levels: [20, 34]
+    map: mjolnir_01
+    hunt: [CREAMY, STAINER, CARAMEL, BIGFOOT]
+    avoid: []
+    home: prontera
+    dps: 130
+    range: 1
+    targets: 1
+    element: Neutral
+    potions: [紅色藥水]
+    values: calculated
+    sources: []
+    note: 怪都不主動攻擊，沒有王，一隻一隻打很穩，賣錢也不錯。
+  - levels: [34, 44]
+    map: pay_dun00
+    hunt: [SKELETON, POPORING, FARMILIAR, ZOMBIE]
+    avoid: []
+    home: prontera
+    dps: 220
+    range: 1
+    targets: 1
+    element: Neutral
+    potions: [赤色藥水, 紅色藥水]
+    values: both
+    sources: ['https://irowiki.org/wiki/Leveling_Spots', 'https://chrono-realm.com/wiki/index.php/New_Player_Guide']
+    note: 一層沒有王，賣錢多。殭屍會主動攻擊但走得很慢，站著一隻一隻打。
+  - levels: [44, 64]
+    map: cmd_fild04
+    hunt: [SEE_OTTER, GALAPAGO, SHELLFISH, CRAB, ASTER]
+    avoid: [C3_SEE_OTTER]
+    home: prontera
+    dps: 290
+    range: 1
+    targets: 1
+    element: Neutral
+    potions: [紅色糖漿, 赤色藥水]
+    values: calculated
+    sources: []
+    note: 海獺一隻在掉寶 1 倍時平均賣 86 Zeny，是這個等級最值錢的怪之一。經驗慢一點，但轉生要的 1,285,000 Zeny 從這裡就開始存，整段算起來比較快。都是水屬性，海獺會先動手，沒有王。
+  - levels: [64, 78]
+    map: prt_fild09
+    hunt: [METALLER, MAGNOLIA]
+    avoid: []
+    home: prontera
+    dps: 290
+    range: 1
+    targets: 1
+    element: Neutral
+    potions: [紅色糖漿, 赤色藥水]
+    values: calculated
+    sources: []
+    note: 怪都不主動攻擊，沒有王。普攻慢慢打，SP 不夠也不會有危險。
+  - levels: [78, 95]
+    map: ein_fild06
+    hunt: [MOLE, METALING]
+    avoid: []
+    home: prontera
+    dps: 1000
+    range: 1
+    targets: 1
+    element: Neutral
+    potions: [紅色糖漿, 赤色藥水]
+    values: calculated
+    sources: ['https://www.inven.co.kr/board/ro/1957/2243', 'https://www.inven.co.kr/board/ro/1957/1479']
+    note: 摩爾不主動攻擊，但反擊時打得到 9 格。沒有王。金屬波利會卸武器，所以不列入獵物。
+  - levels: [95, 110]
+    map: ve_fild03
+    hunt: [MAGMARING, MUSCIPULAR, DROSERA, C1_MAGMARING]
+    avoid: []
+    home: prontera
+    dps: 1900
+    range: 1
+    targets: 1
+    element: Neutral
+    potions: [紅色糖漿, 赤色藥水]
+    values: calculated
+    sources: ['https://irowiki.org/wiki/Leveling_Spots', 'https://www.irowiki.org/wiki/Leveling_Spots/Old']
+    note: 岩漿波利不主動攻擊，兩種食蟲植物不會走路，捕蟲草打得到 7 格。沒有王。估計更前面的圖怪太痛，這個等級撐不住。
+  - levels: [110, 145]
+    map: thor_v02
+    hunt: [KNOCKER, KAHO, IMP, MAGMARING, C3_KNOCKER]
+    avoid: [SALAMANDER, BOW_GUARDIAN, SWORD_GUARDIAN]
+    home: prontera
+    dps: 4900
+    range: 1
+    targets: 1
+    element: Neutral
+    potions: [紅色糖漿, 赤色藥水]
+    values: calculated
+    sources: []
+    note: 礦坑小精靈占大多數，是地屬性，會先動手。炙燄魔和卡浩是火屬性，會放火。三隻小王各一隻，看到就走開。
+  - levels: [145, 160]
+    map: prt_prison
+    hunt: [TAFFY, WATCHER, FROZENWOLF]
+    avoid: []
+    home: prontera
+    dps: 7600
+    range: 1
+    targets: 1
+    element: Neutral
+    potions: [黃色糖漿, 紅色糖漿]
+    values: calculated
+    sources: ['https://irowiki.org/wiki/Leveling_Spots']
+    note: 沒有王，怪不密。塔皮不主動攻擊，先打牠。冰狼會冰凍，觀察者打得到 6 格，血要留六成以上。
+  - levels: [160, 276]
+    map: ice_d03_i
+    hunt: [ILL_GAZETI, ILL_SNOWIER, ILL_ICE_TITAN, ILL_ICEICLE]
+    avoid: []
+    home: prontera
+    dps: 38200
+    range: 1
+    targets: 1
+    element: Neutral
+    potions: [黃色糖漿, 紅色糖漿]
+    values: calculated
+    sources: ['https://irowiki.org/wiki/Illusion_Dungeons', 'https://www.ptt.cc/bbs/RO/M.1612140302.A.198.html']
+    note: 幻影圖沒有等級懲罰，120 級到兩百多級都拿滿額經驗，可以待很久。傳送師到拉赫冰穴 2 樓，往南走到 (150, 11) 的洞口進去。全是水屬性，用風屬性最快。會先動手，單下一千多；堅硬冰柱不會走，但打得到遠處。沒有王。
+- key: breaker
+  name: 刺客心靈震波單人練功
+  jobs: [assassin_cross, guillotine_cross_t]
+  styles: [心靈震波]
+  mode: solo
+  script: jobs/assassin_breaker.yaml
+  steps:
+  - levels: [10, 20]
+    map: pay_fild03
+    hunt: [FABRE, PUPA, WILOW, PORING]
+    avoid: []
+    home: prontera
+    dps: 80
+    range: 1
+    targets: 1
+    element: Neutral
+    potions: [紅色藥水]
+    values: calculated
+    sources: []
+    note: 怪又弱又不主動攻擊，沒有王，剛轉職也安全。
+  - levels: [20, 34]
+    map: mjolnir_01
+    hunt: [CREAMY, STAINER, CARAMEL, BIGFOOT]
+    avoid: []
+    home: prontera
+    dps: 130
+    range: 1
+    targets: 1
+    element: Neutral
+    potions: [紅色藥水]
+    values: calculated
+    sources: []
+    note: 怪都不主動攻擊，沒有王，一隻一隻打很穩，賣錢也不錯。
+  - levels: [34, 44]
+    map: pay_dun00
+    hunt: [SKELETON, POPORING, FARMILIAR, ZOMBIE]
+    avoid: []
+    home: prontera
+    dps: 220
+    range: 1
+    targets: 1
+    element: Neutral
+    potions: [赤色藥水, 紅色藥水]
+    values: both
+    sources: ['https://irowiki.org/wiki/Leveling_Spots', 'https://chrono-realm.com/wiki/index.php/New_Player_Guide']
+    note: 一層沒有王，賣錢多。殭屍會主動攻擊但走得很慢，站著一隻一隻打。
+  - levels: [44, 60]
+    map: cmd_fild04
+    hunt: [SEE_OTTER, GALAPAGO, SHELLFISH, CRAB, ASTER]
+    avoid: [C3_SEE_OTTER]
+    home: prontera
+    dps: 290
+    range: 1
+    targets: 1
+    element: Neutral
+    potions: [紅色糖漿, 赤色藥水]
+    values: calculated
+    sources: []
+    note: 海獺一隻在掉寶 1 倍時平均賣 86 Zeny，是這個等級最值錢的怪之一。經驗慢一點，但轉生要的 1,285,000 Zeny 從這裡就開始存，整段算起來比較快。都是水屬性，海獺會先動手，沒有王。
+  - levels: [60, 74]
+    map: yuno_fild08
+    hunt: [GOAT, GRAND_PECO, GEOGRAPHER]
+    avoid: []
+    home: prontera
+    dps: 450
+    range: 4
+    targets: 1
+    element: Neutral
+    potions: [紅色糖漿, 赤色藥水]
+    values: calculated
+    sources: []
+    note: 七彩大嘴鳥和魔羌不主動攻擊，只有不會走路的邪惡向日葵會。沒有王。
+  - levels: [74, 92]
+    map: ein_fild06
+    hunt: [MOLE]
+    avoid: []
+    home: prontera
+    dps: 560
+    range: 4
+    targets: 1
+    element: Neutral
+    potions: [紅色糖漿, 赤色藥水]
+    values: calculated
+    sources: []
+    note: 摩爾不主動攻擊，但反擊時打得到 9 格。沒有王。金屬波利會卸武器，所以不列入獵物。
+  - levels: [92, 110]
+    map: ve_fild03
+    hunt: [DROSERA, MUSCIPULAR, MAGMARING, C1_MAGMARING]
+    avoid: []
+    home: prontera
+    dps: 2000
+    range: 4
+    targets: 1
+    element: Neutral
+    potions: [紅色糖漿, 赤色藥水]
+    values: calculated
+    sources: ['https://irowiki.org/wiki/Leveling_Spots', 'https://www.irowiki.org/wiki/Leveling_Spots/Old']
+    note: 岩漿波利不主動攻擊，兩種食蟲植物不會走路，捕蟲草打得到 7 格。沒有王。估計更前面的圖怪太痛，這個等級撐不住。
+  - levels: [110, 145]
+    map: thor_v02
+    hunt: [KNOCKER, KAHO, IMP, MAGMARING, C3_KNOCKER]
+    avoid: [SALAMANDER, BOW_GUARDIAN, SWORD_GUARDIAN]
+    home: prontera
+    dps: 4900
+    range: 4
+    targets: 1
+    element: Neutral
+    potions: [紅色糖漿, 赤色藥水]
+    values: calculated
+    sources: []
+    note: 礦坑小精靈占大多數，是地屬性，會先動手。炙燄魔和卡浩是火屬性，會放火。三隻小王各一隻，看到就走開。
+  - levels: [145, 160]
+    map: prt_prison
+    hunt: [TAFFY, WATCHER, FROZENWOLF]
+    avoid: []
+    home: prontera
+    dps: 7600
+    range: 4
+    targets: 1
+    element: Neutral
+    potions: [黃色糖漿, 紅色糖漿]
+    values: calculated
+    sources: ['https://irowiki.org/wiki/Leveling_Spots']
+    note: 沒有王，怪不密。塔皮不主動攻擊，先打牠。冰狼會冰凍，觀察者打得到 6 格，血要留六成以上。
+  - levels: [160, 276]
+    map: ice_d03_i
+    hunt: [ILL_GAZETI, ILL_SNOWIER, ILL_ICE_TITAN, ILL_ICEICLE]
+    avoid: []
+    home: prontera
+    dps: 38200
+    range: 4
+    targets: 1
+    element: Neutral
+    potions: [黃色糖漿, 紅色糖漿]
+    values: calculated
+    sources: ['https://irowiki.org/wiki/Illusion_Dungeons', 'https://www.ptt.cc/bbs/RO/M.1612140302.A.198.html']
+    note: 幻影圖沒有等級懲罰，120 級到兩百多級都拿滿額經驗，可以待很久。傳送師到拉赫冰穴 2 樓，往南走到 (150, 11) 的洞口進去。全是水屬性，用風屬性最快。會先動手，單下一千多；堅硬冰柱不會走，但打得到遠處。沒有王。
+- key: rogue_dagger
+  name: 流氓短劍單人練功
+  jobs: [rogue, stalker, shadow_chaser, shadow_chaser_t, abyss_chaser]
+  styles: [匕首]
+  mode: solo
+  script: jobs/chaser_dagger.yaml
+  steps:
+  - levels: [10, 20]
+    map: pay_fild03
+    hunt: [FABRE, PUPA, WILOW, PORING]
+    avoid: []
+    home: prontera
+    dps: 80
+    range: 1
+    targets: 1
+    element: Neutral
+    potions: [紅色藥水]
+    values: calculated
+    sources: []
+    note: 怪又弱又不主動攻擊，沒有王，剛轉職也安全。
+  - levels: [20, 34]
+    map: mjolnir_01
+    hunt: [CREAMY, STAINER, CARAMEL, BIGFOOT]
+    avoid: []
+    home: prontera
+    dps: 130
+    range: 1
+    targets: 1
+    element: Neutral
+    potions: [紅色藥水]
+    values: calculated
+    sources: []
+    note: 怪都不主動攻擊，沒有王，一隻一隻打很穩，賣錢也不錯。
+  - levels: [34, 44]
+    map: pay_dun00
+    hunt: [SKELETON, POPORING, FARMILIAR, ZOMBIE]
+    avoid: []
+    home: prontera
+    dps: 220
+    range: 1
+    targets: 1
+    element: Neutral
+    potions: [赤色藥水, 紅色藥水]
+    values: both
+    sources: ['https://irowiki.org/wiki/Leveling_Spots', 'https://chrono-realm.com/wiki/index.php/New_Player_Guide']
+    note: 一層沒有王，賣錢多。殭屍會主動攻擊但走得很慢，站著一隻一隻打。
+  - levels: [44, 64]
+    map: cmd_fild04
+    hunt: [SEE_OTTER, GALAPAGO, SHELLFISH, CRAB, ASTER]
+    avoid: [C3_SEE_OTTER]
+    home: prontera
+    dps: 290
+    range: 1
+    targets: 1
+    element: Neutral
+    potions: [紅色糖漿, 赤色藥水]
+    values: calculated
+    sources: []
+    note: 海獺一隻在掉寶 1 倍時平均賣 86 Zeny，是這個等級最值錢的怪之一。經驗慢一點，但轉生要的 1,285,000 Zeny 從這裡就開始存，整段算起來比較快。都是水屬性，海獺會先動手，沒有王。
+  - levels: [64, 80]
+    map: prt_fild09
+    hunt: [METALLER, MAGNOLIA]
+    avoid: []
+    home: prontera
+    dps: 290
+    range: 1
+    targets: 1
+    element: Neutral
+    potions: [紅色糖漿, 赤色藥水]
+    values: calculated
+    sources: []
+    note: 怪都不主動攻擊，沒有王。普攻慢慢打，SP 不夠也不會有危險。
+  - levels: [80, 110]
+    map: ra_fild12
+    hunt: [ROWEEN, ANOPHELES, C2_ROWEEN]
+    avoid: []
+    home: prontera
+    dps: 1100
+    range: 1
+    targets: 1
+    element: Neutral
+    potions: [紅色糖漿, 赤色藥水]
+    values: calculated
+    sources: ['https://irowiki.org/wiki/Leveling_Spots', 'https://www.inven.co.kr/board/ro/1957/1425']
+    note: 土狼不會主動攻擊，滿地都是。瘧蚊會主動咬人，先打
+  - levels: [110, 145]
+    map: thor_v02
+    hunt: [KNOCKER, KAHO, IMP, MAGMARING, C3_KNOCKER]
+    avoid: [SALAMANDER, BOW_GUARDIAN, SWORD_GUARDIAN]
+    home: prontera
+    dps: 3400
+    range: 1
+    targets: 2
+    element: Neutral
+    potions: [黃色糖漿, 紅色糖漿]
+    values: calculated
+    sources: []
+    note: 礦坑小精靈占大多數，是地屬性，會先動手。炙燄魔和卡浩是火屬性，會放火。三隻小王各一隻，看到就走開。
+  - levels: [145, 170]
+    map: pay_d03_i
+    hunt: [ILL_BON_GUN, ILL_MUNAK, ILL_SOHEE, ILL_ARCHER_SKELETON, ILL_NINE_TAIL, ILL_FURY_HERO]
+    avoid: []
+    home: prontera
+    dps: 5900
+    range: 1
+    targets: 2
+    element: Neutral
+    potions: [黃色糖漿, 紅色糖漿]
+    values: calculated
+    sources: ['https://irowiki.org/wiki/Illusion_Dungeons', 'https://forum.gamer.com.tw/C.php?bsn=4212&snA=434047']
+    note: 幻影圖沒有等級懲罰。不死屬性最多，用聖屬性最快；鬼女是水屬性。都會先動手，但攻擊不到一千，打得慢的職業在這裡最安全。沒有王。
+  - levels: [170, 276]
+    map: ice_d03_i
+    hunt: [ILL_GAZETI, ILL_SNOWIER, ILL_ICE_TITAN, ILL_ICEICLE]
+    avoid: []
+    home: prontera
+    dps: 49200
+    range: 1
+    targets: 2
+    element: Neutral
+    potions: [黃色糖漿, 紅色糖漿]
+    values: calculated
+    sources: ['https://irowiki.org/wiki/Illusion_Dungeons', 'https://www.ptt.cc/bbs/RO/M.1612140302.A.198.html']
+    note: 幻影圖沒有等級懲罰，120 級到兩百多級都拿滿額經驗，可以待很久。傳送師到拉赫冰穴 2 樓，往南走到 (150, 11) 的洞口進去。全是水屬性，用風屬性最快。會先動手，單下一千多；堅硬冰柱不會走，但打得到遠處。沒有王。
+- key: rogue_bow
+  name: 盜賊流氓弓箭單人練功
+  jobs: [thief, thief_high, rogue, stalker, shadow_chaser, shadow_chaser_t, abyss_chaser]
+  styles: [弓箭]
+  mode: solo
+  script: jobs/abyss_chaser.yaml
+  steps:
+  - levels: [10, 18]
+    map: pay_fild02
+    hunt: [SNAKE, WORM_TAIL, SPORE]
+    avoid: []
+    home: prontera
+    dps: 110
+    range: 9
+    targets: 1
+    element: Neutral
+    ammo: [箭矢]
+    potions: [紅色藥水]
+    values: both
+    sources: ['https://www.irowiki.org/wiki/Leveling_Spots/Old']
+    note: 怪都不主動攻擊，沒有王，掉的東西也值錢。剛開始血少，蛇咬一口就喝水，不要一次引兩隻。
+  - levels: [18, 34]
+    map: pay_dun00
+    hunt: [ZOMBIE, SKELETON, FARMILIAR, POPORING]
+    avoid: []
+    home: prontera
+    dps: 140
+    range: 9
+    targets: 1
+    element: Holy
+    ammo: [銀箭矢, 箭矢]
+    potions: [紅色藥水]
+    values: both
+    sources: ['https://irowiki.org/wiki/Leveling_Spots', 'https://chrono-realm.com/wiki/index.php/New_Player_Guide']
+    note: 骷髏和殭屍是不死屬性，銀箭矢傷害更高，賣錢也多。殭屍會主動攻擊但走得很慢。沒有王。
+  - levels: [34, 48]
+    map: mjo_dun02
+    hunt: [DRAINLIAR, SKEL_WORKER, GIEARTH, MARTIN]
+    avoid: []
+    home: prontera
+    dps: 260
+    range: 9
+    targets: 1
+    element: Holy
+    ammo: [銀箭矢, 箭矢]
+    potions: [赤色藥水, 紅色藥水]
+    values: calculated
+    sources: []
+    note: 土撥鼠和基爾瑟不主動攻擊，邪骸礦工是不死屬性，銀箭矢剛好剋牠。沒有王。
+  - levels: [48, 62]
+    map: cmd_fild04
+    hunt: [SEE_OTTER, GALAPAGO, SHELLFISH, CRAB, ASTER]
+    avoid: [C3_SEE_OTTER]
+    home: prontera
+    dps: 380
+    range: 9
+    targets: 1
+    element: Wind
+    ammo: [風靈箭矢, 箭矢]
+    potions: [赤色藥水, 紅色藥水]
+    values: calculated
+    sources: []
+    note: 海獺一隻在掉寶 1 倍時平均賣 86 Zeny，是這個等級最值錢的怪之一。經驗慢一點，但轉生要的 1,285,000 Zeny 從這裡就開始存，整段算起來比較快。都是水屬性，海獺會先動手，沒有王。
+  - levels: [62, 76]
+    map: yuno_fild08
+    hunt: [GOAT, GRAND_PECO, GEOGRAPHER]
+    avoid: []
+    home: prontera
+    dps: 510
+    range: 9
+    targets: 1
+    element: Holy
+    ammo: [銀箭矢, 箭矢]
+    potions: [紅色糖漿, 赤色藥水]
+    values: calculated
+    sources: []
+    note: 七彩大嘴鳥和魔羌不主動攻擊，只有不會走路的邪惡向日葵會。沒有王。
+  - levels: [76, 92]
+    map: gl_church
+    hunt: [EVIL_DRUID, WRAITH, MIMIC]
+    avoid: []
+    home: prontera
+    dps: 620
+    range: 9
+    targets: 1
+    element: Holy
+    ammo: [銀箭矢, 箭矢]
+    potions: [紅色糖漿, 赤色藥水]
+    values: both
+    sources: ['https://www.irowiki.org/wiki/Leveling_Spots/Old']
+    note: 闇神官和惡靈都是不死屬性，用銀箭矢時估計經驗在前三名。會主動攻擊，也會讓人黑暗、詛咒，綠色藥水要帶。沒有王。
+  - levels: [92, 110]
+    map: mag_dun01
+    hunt: [EXPLOSION, KAHO, BLAZZER, LAVA_GOLEM, GRIZZLY, C4_EXPLOSION]
+    avoid: []
+    home: prontera
+    dps: 2000
+    range: 9
+    targets: 1
+    element: Water
+    ammo: [銀箭矢, 箭矢]
+    potions: [紅色糖漿, 赤色藥水]
+    values: calculated
+    sources: []
+    note: 全是火屬性怪，不要用火屬性攻擊。怪很密，血低於一半先離開。沒有王。
+  - levels: [110, 135]
+    map: thor_v02
+    hunt: [KNOCKER, C3_KNOCKER, IMP, KAHO, MAGMARING]
+    avoid: [SALAMANDER, BOW_GUARDIAN, SWORD_GUARDIAN]
+    home: prontera
+    dps: 3900
+    range: 9
+    targets: 1
+    element: Poison
+    ammo: [銀箭矢, 箭矢]
+    potions: [黃色糖漿, 紅色糖漿]
+    values: calculated
+    sources: []
+    note: 礦坑小精靈占大多數，是地屬性，會先動手。炙燄魔和卡浩是火屬性，會放火。三隻小王各一隻，看到就走開。
+  - levels: [135, 210]
+    map: ice_d03_i
+    hunt: [ILL_GAZETI, ILL_SNOWIER, ILL_ICE_TITAN, ILL_ICEICLE]
+    avoid: []
+    home: prontera
+    dps: 8900
+    range: 9
+    targets: 1
+    element: Wind
+    ammo: [銀箭矢, 箭矢]
+    potions: [黃色糖漿, 紅色糖漿]
+    values: calculated
+    sources: ['https://irowiki.org/wiki/Illusion_Dungeons', 'https://www.ptt.cc/bbs/RO/M.1612140302.A.198.html']
+    note: 幻影圖沒有等級懲罰，120 級到兩百多級都拿滿額經驗，可以待很久。傳送師到拉赫冰穴 2 樓，往南走到 (150, 11) 的洞口進去。全是水屬性，用風屬性最快。會先動手，單下一千多；堅硬冰柱不會走，但打得到遠處。沒有王。
+  - levels: [210, 276]
+    map: iz_d04_i
+    hunt: [ILL_SROPHO, ILL_DEVIACE, ILL_MERMAN, ILL_OBEAUNE, ILL_MARSE]
+    avoid: [ILL_KRAKEN]
+    home: prontera
+    dps: 54100
+    range: 9
+    targets: 1
+    element: Wind
+    ammo: [銀箭矢, 箭矢]
+    potions: [黃色糖漿, 紅色糖漿]
+    values: calculated
+    sources: ['https://forum.gamer.com.tw/C.php?bsn=4212&snA=439715', 'https://www.inven.co.kr/board/ro/1957/2242']
+    note: 幻影圖沒有等級懲罰。225 隻全是水屬性，很密，用風屬性最快。會先動手，單下兩三千，HP 留六成以上。第一次進去前，程式會自己去依斯魯得和普隆德拉圖書館把話講完。打滿一定數量會出王，看到就飛走。
+- key: rogue_magic
+  name: 流氓魔法單人練功
+  jobs: [rogue, stalker, shadow_chaser, shadow_chaser_t, abyss_chaser]
+  styles: [魔法]
+  mode: solo
+  script: jobs/chaser_magic.yaml
+  steps:
+  - levels: [10, 18]
+    map: pay_fild02
+    hunt: [SNAKE, WORM_TAIL, SPORE]
+    avoid: []
+    home: prontera
+    dps: 80
+    range: 9
+    targets: 1
+    element: Neutral
+    ammo: [箭矢]
+    potions: [紅色藥水]
+    values: both
+    sources: ['https://www.irowiki.org/wiki/Leveling_Spots/Old']
+    note: 怪都不主動攻擊，沒有王，掉的東西也值錢。剛開始血少，蛇咬一口就喝水，不要一次引兩隻。
+  - levels: [18, 34]
+    map: pay_dun00
+    hunt: [ZOMBIE, FARMILIAR, SKELETON, POPORING]
+    avoid: []
+    home: prontera
+    dps: 110
+    range: 9
+    targets: 1
+    element: Holy
+    ammo: [銀箭矢, 箭矢]
+    potions: [紅色藥水]
+    values: both
+    sources: ['https://irowiki.org/wiki/Leveling_Spots', 'https://chrono-realm.com/wiki/index.php/New_Player_Guide']
+    note: 骷髏和殭屍是不死屬性，銀箭矢傷害更高，賣錢也多。殭屍會主動攻擊但走得很慢。沒有王。
+  - levels: [34, 48]
+    map: mjo_dun02
+    hunt: [DRAINLIAR, SKEL_WORKER, GIEARTH, MARTIN]
+    avoid: []
+    home: prontera
+    dps: 200
+    range: 9
+    targets: 1
+    element: Holy
+    ammo: [銀箭矢, 箭矢]
+    potions: [赤色藥水, 紅色藥水]
+    values: calculated
+    sources: []
+    note: 土撥鼠和基爾瑟不主動攻擊，邪骸礦工是不死屬性，銀箭矢剛好剋牠。沒有王。
+  - levels: [48, 62]
+    map: cmd_fild04
+    hunt: [SEE_OTTER, GALAPAGO, SHELLFISH, CRAB, ASTER]
+    avoid: [C3_SEE_OTTER]
+    home: prontera
+    dps: 300
+    range: 9
+    targets: 1
+    element: Wind
+    ammo: [風靈箭矢, 箭矢]
+    potions: [赤色藥水, 紅色藥水]
+    values: calculated
+    sources: []
+    note: 海獺一隻在掉寶 1 倍時平均賣 86 Zeny，是這個等級最值錢的怪之一。經驗慢一點，但轉生要的 1,285,000 Zeny 從這裡就開始存，整段算起來比較快。都是水屬性，海獺會先動手，沒有王。
+  - levels: [62, 76]
+    map: yuno_fild08
+    hunt: [GOAT, GRAND_PECO, GEOGRAPHER]
+    avoid: []
+    home: prontera
+    dps: 400
+    range: 9
+    targets: 1
+    element: Holy
+    ammo: [銀箭矢, 箭矢]
+    potions: [紅色糖漿, 赤色藥水]
+    values: calculated
+    sources: []
+    note: 七彩大嘴鳥和魔羌不主動攻擊，只有不會走路的邪惡向日葵會。沒有王。
+  - levels: [76, 92]
+    map: gl_church
+    hunt: [EVIL_DRUID, WRAITH, MIMIC]
+    avoid: []
+    home: prontera
+    dps: 490
+    range: 9
+    targets: 1
+    element: Holy
+    ammo: [銀箭矢, 箭矢]
+    potions: [紅色糖漿, 赤色藥水]
+    values: both
+    sources: ['https://www.irowiki.org/wiki/Leveling_Spots/Old']
+    note: 闇神官和惡靈都是不死屬性，用銀箭矢時估計經驗在前三名。會主動攻擊，也會讓人黑暗、詛咒，綠色藥水要帶。沒有王。
+  - levels: [92, 110]
+    map: mag_dun01
+    hunt: [EXPLOSION, LAVA_GOLEM, KAHO, BLAZZER, GRIZZLY, C4_EXPLOSION]
+    avoid: []
+    home: prontera
+    dps: 1500
+    range: 9
+    targets: 1
+    element: Water
+    ammo: [銀箭矢, 箭矢]
+    potions: [紅色糖漿, 赤色藥水]
+    values: calculated
+    sources: []
+    note: 全是火屬性怪，不要用火屬性攻擊。怪很密，血低於一半先離開。沒有王。
+  - levels: [110, 140]
+    map: man_fild03
+    hunt: [HILLSRION, CENTIPEDE, TATACHO]
+    avoid: [HARDROCK_MOMMOTH]
+    home: prontera
+    dps: 3300
+    range: 9
+    targets: 1
+    element: Fire
+    ammo: [銀箭矢, 箭矢]
+    potions: [黃色糖漿, 紅色糖漿]
+    values: calculated
+    sources: ['https://irowiki.org/wiki/Leveling_Spots']
+    note: 地屬性最多，用火屬性最快。變異蜈蚣會先動手。硬石猛瑪看到就飛走。
+  - levels: [140, 276]
+    map: ice_d03_i
+    hunt: [ILL_GAZETI, ILL_SNOWIER, ILL_ICE_TITAN, ILL_ICEICLE]
+    avoid: []
+    home: prontera
+    dps: 20000
+    range: 9
+    targets: 1
+    element: Wind
+    ammo: [銀箭矢, 箭矢]
+    potions: [黃色糖漿, 紅色糖漿]
+    values: calculated
+    sources: ['https://irowiki.org/wiki/Illusion_Dungeons', 'https://www.ptt.cc/bbs/RO/M.1612140302.A.198.html']
+    note: 幻影圖沒有等級懲罰，120 級到兩百多級都拿滿額經驗，可以待很久。傳送師到拉赫冰穴 2 樓，往南走到 (150, 11) 的洞口進去。全是水屬性，用風屬性最快。會先動手，單下一千多；堅硬冰柱不會走，但打得到遠處。沒有王。

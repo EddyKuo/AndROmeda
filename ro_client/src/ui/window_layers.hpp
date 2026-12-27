@@ -58,6 +58,8 @@ inline constexpr std::array main_layer_draw_order{
 };
 
 [[nodiscard]] std::string_view layer_name(MainLayer layer);
+// The other way round; none for a window that is not ClientApp's own.
+[[nodiscard]] std::optional<MainLayer> main_layer_named(std::string_view key);
 
 // The last layer in main_layer_draw_order for which contains() is true.
 [[nodiscard]] std::optional<MainLayer> top_layer(const std::function<bool(MainLayer)>& contains);

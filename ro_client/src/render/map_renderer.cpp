@@ -5,7 +5,7 @@
 #include "ui/ui_scale.hpp"
 
 #include "render/gl.hpp"
-#include "render/sprite_filter_gl.hpp" // smooth58
+#include "render/image_textures.hpp"
 
 #include "ro/rsm_mesh.hpp"
 #include "ro/terrain.hpp"
@@ -301,6 +301,7 @@ void MapRenderer::init(const ro::MapScene& map) {
         set_hd_cutoff();
         preload_hd_textures(map);
     }
+    preload_original_textures(map); // what the HD layer does not have
 
     // Terrain, batched by texture.
     ro::GroundLightmap lightmap;
@@ -427,12 +428,6 @@ void MapRenderer::init(const ro::MapScene& map) {
     // Unit quad for the billboard, rewritten each frame.
     vertices.assign(6 * stride, 0);
     quad_ = upload(vertices, {}, GL_DYNAMIC_DRAW);
-    glGenTextures(1, &sprite_);
-    // review client#8: the overlays never set the wrap; clamp from the start
-    // so a smoothly enlarged label does not pick up its opposite edge.
-    glBindTexture(GL_TEXTURE_2D, sprite_);
-    glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_S, GL_CLAMP_TO_EDGE);
-    glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_T, GL_CLAMP_TO_EDGE);
 }
 
 MapRenderer::~MapRenderer() { release(); }
@@ -453,7 +448,8 @@ void MapRenderer::release() {
         if (id && id != white_) glDeleteTextures(1, &id);
     }
     textures_.clear();
-    for (auto* id : {&white_, &lightmap_, &tile_color_, &sprite_}) {
+    image_textures().clear();
+    for (auto* id : {&white_, &lightmap_, &tile_color_}) {
         if (*id) glDeleteTextures(1, id);
         *id = 0;
     }
@@ -541,7 +537,7 @@ MapRenderer::HdSwitch MapRenderer::switch_hd_layer(const ro::Vfs* layer) {
     return out;
 }
 
-void MapRenderer::preload_hd_textures(const ro::MapScene& map) {
+std::vector<std::string> MapRenderer::textures_to_load(const ro::MapScene& map) const {
     std::vector<std::string> paths;
     std::unordered_set<std::string> seen;
     const auto want = [&](const std::string& path) {
@@ -550,6 +546,36 @@ void MapRenderer::preload_hd_textures(const ro::MapScene& map) {
     for (const auto& path : map.ground_textures) want(path);
     for (const auto& asset : map.model_assets)
         for (const auto& path : asset.textures) want(path);
+    return paths;
+}
+
+// Decoded on several threads, sent on this one: one after another they held up
+// the picture at every map change. What is missing or cannot be read is left
+// to texture(), which says so.
+void MapRenderer::preload_original_textures(const ro::MapScene& map) {
+    const auto decode = [this](const std::string& path) -> std::optional<hd_pack::Prepared> {
+        try {
+            const auto bytes = files_.read(path);
+            if (!bytes) return std::nullopt;
+            hd_pack::Prepared out;
+            out.levels.push_back(ro::read_map_texture(path, *bytes));
+            return out;
+        } catch (const std::exception&) {
+            return std::nullopt;
+        }
+    };
+    hd_pack::run_parallel(textures_to_load(map), hd_pack::worker_threads(), decode,
+                          [this](const std::string& path, std::optional<hd_pack::Prepared> prepared) {
+                              if (!prepared) return;
+                              textures_.emplace(path, upload_prepared(*prepared));
+                              const auto bytes = hd_pack::rgba_bytes(*prepared);
+                              loaded_[path] = {false, bytes};
+                              stats_.texture_bytes += bytes;
+                          });
+}
+
+void MapRenderer::preload_hd_textures(const ro::MapScene& map) {
+    const auto paths = textures_to_load(map);
     const unsigned max_side = max_texture_size(); // GL: ask on this thread
     hd_pack::prepare_textures(hd_files_, paths, max_side, hd_cutoff_, hd_pack::worker_threads(),
                               [&](const std::string& path, std::optional<hd_pack::Prepared> prepared) {
@@ -818,16 +844,16 @@ void MapRenderer::draw(const Mat4& projection, const Mat4& view) {
     apply_fog(false);
 }
 
-void MapRenderer::draw_overlay(const ro::RasterImage& image, float x, float y, int width, int height) {
+void MapRenderer::draw_overlay(const ro::RasterImage& image, float x, float y, int width, int height, float alpha) {
     if (!image.image.width || !image.image.height || width <= 0 || height <= 0) return;
     // ui-finish: while the windows are recorded (window_stack.hpp) they are
     // drawn later, group by group in the stack's order.
     if (ui_stack::recorder().capture(image, x, y, game_cursor::probe::clickable_now(image))) return;
     game_cursor::probe::note(image, x - float(image.origin_x), y - float(image.origin_y)); // cursor: over a window?
-    draw_overlay_now(image, x, y, width, height);
+    draw_overlay_now(image, x, y, width, height, alpha);
 }
 
-void MapRenderer::draw_overlay_now(const ro::RasterImage& image, float x, float y, int width, int height) {
+void MapRenderer::draw_overlay_now(const ro::RasterImage& image, float x, float y, int width, int height, float alpha) {
     if (!image.image.width || !image.image.height || width <= 0 || height <= 0) return;
     // dpi-scale: x, y, width and height are logical pixels (ui_scale.hpp); the
     // viewport has ui_scale::current() real pixels to each. An image with a
@@ -837,19 +863,10 @@ void MapRenderer::draw_overlay_now(const ro::RasterImage& image, float x, float 
     const bool sharp = detail.scale > 0 && std::abs(detail.scale - scale) < 0.001f && !detail.pixels.empty();
     const bool enlarged = !sharp && std::abs(scale - 1) >= 0.001f;
     gl::glActiveTexture(GL_TEXTURE0); // review client#8: not over unit 1's binding
-    glBindTexture(GL_TEXTURE_2D, sprite_);
-    glPixelStorei(GL_UNPACK_ALIGNMENT, 1);
-    if (sharp) {
-        glTexImage2D(GL_TEXTURE_2D, 0, GL_RGBA8, GLsizei(detail.width), GLsizei(detail.height), 0, GL_RGBA,
-                     GL_UNSIGNED_BYTE, detail.pixels.data());
-    } else {
-        glTexImage2D(GL_TEXTURE_2D, 0, GL_RGBA8, GLsizei(image.image.width), GLsizei(image.image.height), 0, GL_RGBA,
-                     GL_UNSIGNED_BYTE, image.image.pixels.data());
-    }
     // An image without a sharper copy is enlarged smoothly rather than in
     // uneven blocks.
-    glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, enlarged ? GL_LINEAR : GL_NEAREST);
-    glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, enlarged ? GL_LINEAR : GL_NEAREST);
+    if (sharp) image_textures().bind(detail.pixels.data(), detail.width, detail.height, false);
+    else image_textures().bind(image.image.pixels.data(), image.image.width, image.image.height, enlarged);
     // Whole (real) pixels keep the text sharp.
     const float left = std::round((x - float(image.origin_x)) * scale) / scale,
                 top = std::round((y - float(image.origin_y)) * scale) / scale;
@@ -877,12 +894,10 @@ void MapRenderer::draw_overlay_now(const ro::RasterImage& image, float x, float 
     set_model(id);
     glUniform1i(u_lit_, 0);
     glUniform1i(u_use_lightmap_, 0);
-    glUniform4f(u_tint_, 1, 1, 1, 1);
+    glUniform4f(u_tint_, 1, 1, 1, alpha);
     glEnable(GL_BLEND);
     glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA);
     glDisable(GL_DEPTH_TEST);
-    gl::glActiveTexture(GL_TEXTURE0);
-    glBindTexture(GL_TEXTURE_2D, sprite_);
     glUniform1f(u_alpha_cut_, 0.0f); // review client#9 (3): keep antialiased edges
     glDrawArrays(GL_TRIANGLES, 0, 6);
     glUniform1f(u_alpha_cut_, scene_alpha_cut);
@@ -1114,14 +1129,13 @@ void MapRenderer::billboard(const Mat4& projection, const Mat4& view, Vec3 feet,
     // depth offset).
     const auto eye = transform(view, {feet[0], feet[1], feet[2], 1});
     gl::glActiveTexture(GL_TEXTURE0); // review client#8: not over unit 1's binding
-    glBindTexture(GL_TEXTURE_2D, sprite_);
     // smooth58 (sprite_filter.hpp): NEAREST, or LINEAR with the edge colour
     // bled outward and mipmaps when drawn smaller than its texels; picked
     // per draw, so the switch shows on the next frame.
-    sprite_filter::upload(image.image,
-                          sprite_filter::choose(sprite_filter::smooth(),
-                                                sprite_filter::pixels_per_texel(scale, projection[5], eye[2],
-                                                                                sprite_filter::viewport_height())));
+    image_textures().bind(image.image, sprite_filter::choose(sprite_filter::smooth(),
+                                                             sprite_filter::pixels_per_texel(
+                                                                 scale, projection[5], eye[2],
+                                                                 sprite_filter::viewport_height())));
     const float depth_offset = 5.0f;
     const float left = eye[0] - image.origin_x * scale, right = eye[0] + (float(image.image.width) - image.origin_x) * scale;
     const float top = eye[1] + image.origin_y * scale, bottom = eye[1] - (float(image.image.height) - image.origin_y) * scale;
@@ -1149,8 +1163,6 @@ void MapRenderer::billboard(const Mat4& projection, const Mat4& view, Vec3 feet,
     glUniform4f(u_tint_, unit_light_[0], unit_light_[1], unit_light_[2], strength);
     glEnable(GL_BLEND);
     glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA);
-    gl::glActiveTexture(GL_TEXTURE0);
-    glBindTexture(GL_TEXTURE_2D, sprite_);
     apply_fog(true);
     if (!depth_write) glDepthMask(GL_FALSE);
     glDrawArrays(GL_TRIANGLES, 0, 6);

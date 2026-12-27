@@ -1,0 +1,110 @@
+# yaml-language-server: $schema=../../schemas/job.schema.json
+# ============================================================================
+# 忍者 → 日影忍者／月影忍者 → 流浪忍者／疾風忍者（忍術）
+#
+# 看怪的屬性挑忍術。爆炎龍要熱火石、朔風要風靈石，一顆 50 Zeny；四轉的五種砲要對應的符，一張 30 Zeny。
+# 普隆德拉都買得到，ro-agent 會照錢的比例帶一些（items.skill_items），用完就改放不用石頭的招。
+# SP 用得快，請把 sit_auto 打開。
+# 還沒學會的技能會自動略過。不想用的招，在那幾行前面加 #。
+# ============================================================================
+
+combat:
+  preferred_distance: 7
+  max_distance: 9
+  kite_when_closer_than: 3
+  basic_attack_fallback: true
+
+buffs:
+  - skill: 金蟬脫殼             # 躲開幾次攻擊
+    use_learned_max: true
+    sp_above: 30%
+    when_status_missing: [金蟬脫殼]
+
+  - skill: 明鏡止水             # 三轉，慢慢回復 HP 和 SP
+    use_learned_max: true
+    hp_below: 60%
+    sp_above: 20%
+    only_when_safe: true
+    when_status_missing: [明鏡止水]
+
+  - skill: 十六夜               # 三轉，加魔攻，縮短詠唱
+    use_learned_max: true
+    sp_above: 40%
+    when_status_missing: [十六夜]
+  - skill: "火符:炎天"       # 三轉，一次多一個火的符文球，最多 10 個，火系忍術跟著變強
+    use_learned_max: true
+    sp_above: 40%
+    spirits_below: 10       # 滿了再放，伺服器會拒絕
+    cooldown_sec: 6
+
+attack_skills:
+  # ---- 四轉 ----
+  - skill: 暗黑龍 - 噩夢   # 四轉，用 20 點 AP
+    use_learned_max: true
+    sp_above: 20%
+    ap_above: 19
+  - skill: 雷電砲             # 四轉，風屬性範圍
+    use_learned_max: true
+    sp_above: 15%
+    target_elements: [水]
+  - skill: 冷焰砲             # 四轉，水屬性範圍
+    use_learned_max: true
+    sp_above: 15%
+    target_elements: [火]
+  - skill: 金龍砲             # 四轉，地屬性，讀條最短
+    use_learned_max: true
+    sp_above: 15%
+    target_elements: [風, 火]
+  - skill: 火焰砲             # 四轉，火屬性範圍，最常用。打水屬性也比朔風痛得多
+    use_learned_max: true
+    sp_above: 15%
+    target_elements: [水, 地, 不死, 無, 風, 毒, 聖, 暗, 念]
+  - skill: 金龍砲             # 同上，火焰砲還在冷卻時用
+    use_learned_max: true
+    sp_above: 20%
+  - skill: 暗戰砲             # 四轉，以自己為中心的暗屬性範圍
+    use_learned_max: true
+    sp_above: 25%
+    min_safe_hits: 2
+    target_elements: [無, 水, 地, 火, 風, 聖, 念]
+  - skill: 致命融化             # 暗屬性，放完會往後退
+    use_learned_max: true
+    sp_above: 15%
+    dist_range: [0, 5]
+    target_elements: [無, 水, 地, 火, 風, 毒, 聖, 念]
+
+  # ---- 要石頭 ----
+  - skill: 朔風                 # 風屬性，要風靈石
+    use_learned_max: true
+    sp_above: 20%
+    target_elements: [水]
+
+  - skill: 爆炎龍               # 火屬性，要熱火石，打一整片
+    use_learned_max: true
+    sp_above: 20%
+    target_elements: [無, 地, 風, 毒, 聖, 暗, 念, 不死]
+
+  # ---- 不用石頭 ----
+  - skill: 火炎陣             # 在身邊燒一圈，怪靠近才放
+    use_learned_max: true
+    sp_above: 25%
+    min_aggressives: 2
+    cooldown_sec: 8
+    target_elements: [地, 不死, 無, 風, 毒, 暗, 聖, 念]
+  - skill: 雷擊碎             # 風屬性範圍
+    use_learned_max: true
+    sp_above: 20%
+    target_elements: [水]
+  - skill: 風刃                 # 風屬性
+    use_learned_max: true
+    sp_above: 10%
+    target_elements: [水]
+
+  - skill: 冰閃槍               # 水屬性
+    use_learned_max: true
+    sp_above: 10%
+    target_elements: [火]
+
+  - skill: 火炎花               # 火屬性
+    use_learned_max: true
+    sp_above: 10%

@@ -1,0 +1,188 @@
+# yaml-language-server: $schema=../../schemas/job.schema.json
+# ============================================================================
+# 劍士 → 騎士／十字軍 → … → 盧恩龍爵／帝國聖衛軍：組隊坦克
+#
+# 走在最前面吸怪，用防禦架式和盾牌硬撐，再用範圍技能打包圍過來的怪。十字軍系請拿盾。
+# 單人練功請用 dragon_knight.yaml 或 imperial_guard.yaml，傷害比較高。
+# 還沒學會的技能會自動略過。不想用的招，在那幾行前面加 #。
+# ============================================================================
+
+combat:
+  preferred_distance: 1
+  max_distance: 9               # 9 格內就開打，才能用挑釁把遠處的怪叫過來
+  kite_when_closer_than: 0
+  basic_attack_fallback: true
+
+# 缺少狀態時自動補上
+buffs:
+  - skill: 防禦架式             # 四轉，要拿盾。和攻擊架式只能選一種
+    use_learned_max: true
+    sp_above: 20%
+    when_status_missing: [防禦架式]
+
+  - skill: 自動防禦             # 要拿盾
+    use_learned_max: true
+    sp_above: 20%
+    when_status_missing: [自動防禦]
+
+  - skill: 霸體                 # 被圍時才開，避免一直被打斷
+    use_learned_max: true
+    sp_above: 15%
+    min_aggressives: 2
+    when_status_missing: [霸體]
+
+  - skill: 守護神盾             # 四轉，用 35 點 AP 幫身邊的隊友擋傷害
+    use_learned_max: true
+    sp_above: 20%
+    ap_above: 34
+    min_aggressives: 3
+    when_status_active: [防禦架式]
+    when_status_missing: [守護神盾]
+
+  - skill: 回彈神盾             # 四轉
+    use_learned_max: true
+    sp_above: 30%
+    min_aggressives: 3
+    when_status_active: [防禦架式]
+    when_status_missing: [回彈神盾]
+
+  - skill: 抗性聖盾             # 四轉，要拿盾，減少暗和不死屬性的傷害
+    use_learned_max: true
+    sp_above: 30%
+    when_status_missing: [抗性聖盾]
+
+  - skill: 威信                 # 三轉
+    use_learned_max: true
+    sp_above: 30%
+    min_aggressives: 3
+    when_status_missing: [威信]
+
+  - skill: 反射盾               # 要拿盾
+    use_learned_max: true
+    sp_above: 30%
+    when_status_missing: [反射盾]
+
+  # 光之盾會讓你走路和攻擊變慢，遠程怪很多的地圖再拿掉前面的 #
+  # - skill: 光之盾
+  #   use_learned_max: true
+  #   sp_above: 30%
+  #   when_status_missing: [光之盾]
+
+  - skill: 長矛加速術           # 要拿長矛
+    use_learned_max: true
+    sp_above: 25%
+    when_status_missing: [長矛加速術]
+
+  - skill: 雙手劍攻擊速度增加   # 騎士系，要拿雙手劍
+    use_learned_max: true
+    sp_above: 25%
+    when_status_missing: [雙手劍攻擊速度增加]
+
+  - skill: 雙劍挌擋             # 騎士領主，要拿雙手劍，一半的普攻與物理技能打不中
+    use_learned_max: true
+    sp_above: 25%
+    min_aggressives: 1
+    when_status_missing: [104]   # 雙劍挌擋的狀態
+
+# 對隊友用的
+party_skills:
+  - skill: 犧牲                 # 十字軍系，替補師挨打。兩人的 Base 等級要在 10 級以內
+    use_learned_max: true
+    target_roles: [補師]
+    target_status_missing: [犧牲]
+    hp_above: 60%
+    sp_above: 15%
+
+  # 犧牲學到幾級就能保護幾個人，學到 2 級以上再拿掉前面的 #
+  # - skill: 犧牲
+  #   use_learned_max: true
+  #   target_roles: [魔法輸出, 遠程輸出]
+  #   target_status_missing: [犧牲]
+  #   hp_above: 70%
+  #   sp_above: 15%
+
+# 攻擊技能。由上往下選第一個符合條件的
+attack_skills:
+  - skill: 挑釁                 # 把遠處的怪叫過來，隊友身上的也搶得回來。對不死的怪沒有用
+    use_learned_max: true
+    sp_above: 20%
+    dist_range: [3, 9]
+    cooldown_sec: 4
+    target_status_missing: [挑釁]
+    target_elements: [無, 水, 地, 火, 風, 毒, 聖, 暗, 念]
+    target_races: [無形, 動物, 植物, 昆蟲, 魚貝, 惡魔, 人形, 天使, 龍族]
+
+  # 四轉
+  - skill: 聖十字雨             # 地面範圍
+    use_learned_max: true
+    sp_above: 30%
+    min_safe_hits: 3
+
+  - skill: 盾牌投擲             # 要拿盾，會累積 AP
+    use_learned_max: true
+    sp_above: 30%
+
+  - skill: 橫揮斬               # 盧恩龍爵，要拿雙手劍或雙手矛
+    use_learned_max: true
+    sp_above: 25%
+    min_safe_hits: 2
+
+  - skill: 狂暴粉碎             # 盧恩龍爵，要拿雙手劍或雙手矛
+    use_learned_max: true
+    sp_above: 30%
+
+  # 三轉
+  - skill: 大地毀滅             # 要拿盾，以自己為中心
+    use_learned_max: true
+    sp_above: 30%
+    min_safe_hits: 2
+
+  - skill: 加農砲攻擊           # 要拿長矛
+    use_learned_max: true
+    sp_above: 25%
+    min_safe_hits: 2
+
+  - skill: 致命爆裂             # 盧恩騎士，以自己為中心
+    use_learned_max: true
+    sp_above: 25%
+    min_safe_hits: 3
+
+  - skill: 風壓飛刃             # 盧恩騎士，以自己為中心
+    use_learned_max: true
+    sp_above: 25%
+    min_safe_hits: 3
+
+  # 二轉
+  - skill: 聖十字審判           # 會扣自己的 HP，補師在旁邊才划算
+    use_learned_max: true
+    sp_above: 30%
+    min_aggressives: 3
+    dist_range: [0, 2]
+    min_hp_after: 60%
+
+  - skill: 怪物互擊
+    use_learned_max: true
+    sp_above: 25%
+    min_safe_hits: 2
+
+  - skill: 騎乘攻擊             # 要騎大嘴鳥、拿長矛
+    use_learned_max: true
+    sp_above: 25%
+    min_safe_hits: 2
+
+  # 單體
+  - skill: 聖十字攻擊
+    use_learned_max: true
+    sp_above: 35%
+
+  - skill: 狂擊
+    use_learned_max: true
+    sp_above: 35%
+    min_sp_after: 20%           # 留一些 SP 給防禦技能
+
+  # 怒爆會把怪推開，隊友的範圍技能反而打不到，所以預設不用
+  # - skill: 怒爆
+  #   use_learned_max: true
+  #   min_safe_hits: 3
+  #   sp_above: 30%
+  #   min_hp_after: 60%

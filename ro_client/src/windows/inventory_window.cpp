@@ -148,6 +148,11 @@ InventoryWindow::Pick InventoryWindow::pick(float mx, float my) const {
     return result;
 }
 
+const InventoryWindow::Entry* InventoryWindow::item_at(float mx, float my) const {
+    const auto under = pick(mx, my);
+    return under.part == Pick::Part::slot ? entry(under.index) : nullptr;
+}
+
 std::optional<std::array<float, 2>> InventoryWindow::slot_centre(std::uint16_t index) const {
     const auto items = shown();
     for (std::size_t i = 0; i < items.size(); ++i) {

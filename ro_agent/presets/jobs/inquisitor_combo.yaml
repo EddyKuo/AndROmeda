@@ -1,0 +1,125 @@
+# yaml-language-server: $schema=../../schemas/job.schema.json
+# ============================================================================
+# 服事 → 武道家 → 武術宗師 → 修羅 → 聖裁者：連段
+#
+# 先蓄氣，再靠連段輸出。確認前一招成功後才接下一招，時間過了就從頭來。
+# 會大量消耗 HP 或氣球的招，都留了保留量。
+# 還沒學會的技能會自動略過。不想用的招，在那幾行前面加 #。
+# ============================================================================
+
+combat:
+  preferred_distance: 1
+  max_distance: 2
+  kite_when_closer_than: 0
+  basic_attack_fallback: true   # 普攻會觸發六合拳，連段從這裡開始
+
+buffs:
+  - skill: 狂蓄氣               # 進階二轉，一次蓄滿
+    sp_above: 30%
+    only_when_safe: true
+    spirits_below: 5
+
+  - skill: 蓄氣
+    use_learned_max: true
+    sp_above: 25%
+    only_when_safe: true
+    spirits_below: 5          # 已經有 5 顆時，伺服器會拒絕
+
+  - skill: 爆氣                 # 用掉 5 顆氣球
+    use_learned_max: true
+    sp_above: 40%
+    spirits_at_least: 5
+    when_status_missing: [爆氣]
+
+  - skill: "首章:信仰之力"      # 四轉。沒有這個狀態，第二擊和第三擊都放不出來
+    use_learned_max: true
+    sp_above: 20%
+    when_status_missing: ["首章:信仰之力"]
+
+  - skill: 堅毅信念             # 四轉
+    use_learned_max: true
+    sp_above: 30%
+    when_status_missing: [堅毅信念]
+
+  - skill: 治癒術
+    use_learned_max: true
+    hp_below: 50%
+    only_when_safe: true
+
+# 連段。after_skill 是前一招
+combo_skills:
+  # 四轉。技能名稱裡有冒號，所以加上引號
+  - skill: "第三擊:懲治"
+    after_skill: "第二擊:信念"
+    use_learned_max: true
+    sp_above: 15%
+
+  - skill: "第二擊:信念"
+    after_skill: "第一擊:烙印"
+    use_learned_max: true
+    sp_above: 15%
+
+  # 二轉與進階二轉
+  - skill: 氣絕崩擊
+    after_skill: 伏虎拳
+    use_learned_max: true
+    sp_above: 15%
+    spirits_at_least: 1
+
+  - skill: 伏虎拳
+    after_skill: 猛龍誇強
+    use_learned_max: true
+    sp_above: 15%
+    spirits_at_least: 1
+
+  - skill: 猛龍誇強
+    after_skill: 連環全身掌
+    use_learned_max: true
+    sp_above: 15%
+    spirits_at_least: 1
+
+  - skill: 連環全身掌
+    after_skill: 六合拳
+    use_learned_max: true
+    sp_above: 15%
+
+attack_skills:
+  # 四轉
+  - skill: 爆破衝擊             # 以自己為中心 4 格，也會得到 AP
+    use_learned_max: true
+    sp_above: 30%
+    min_safe_hits: 2
+
+  - skill: "第一擊:烙印"
+    use_learned_max: true
+    sp_above: 30%
+
+  - skill: 烈焰爆彈             # 要先開爆氣
+    use_learned_max: true
+    sp_above: 30%
+    when_status_active: [爆氣]
+
+  # 三轉
+  - skill: 天羅地網             # 以自己為中心
+    use_learned_max: true
+    sp_above: 30%
+    min_safe_hits: 3
+
+  - skill: 虎砲                 # 要先開爆氣，會消耗 HP 和 SP
+    use_learned_max: true
+    sp_above: 40%
+    min_hp_after: 50%
+    spirits_at_least: 2
+    when_status_active: [爆氣]
+
+  # 進階二轉：要先開爆氣，只花 10 點 SP
+  - skill: 猛虎硬爬山
+    use_learned_max: true
+    sp_above: 10%
+    when_status_active: [爆氣]
+
+  # 二轉：對防禦高的怪較有利
+  - skill: 浸透勁
+    use_learned_max: true
+    sp_above: 40%
+    spirits_at_least: 1

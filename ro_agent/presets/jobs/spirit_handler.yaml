@@ -1,0 +1,105 @@
+# yaml-language-server: $schema=../../schemas/job.schema.json
+# ============================================================================
+# 召喚師 → 魂靈師（物理，動物系）
+#
+# 小雞啄擊目標血不到一半時傷害加倍，自己的 HP 越滿越痛，所以 HP 不要放太低。
+# 植物系請改用 spirit_handler_magic.yaml，照顧隊友請改用 spirit_handler_support.yaml。
+# 還沒學會的技能會自動略過。不想用的招，在那幾行前面加 #。
+# ============================================================================
+
+combat:
+  preferred_distance: 3         # 技能都打得到 9 格；站近一點，以自己為中心的招才打得到
+  max_distance: 9
+  kite_when_closer_than: 0
+  basic_attack_fallback: true
+
+buffs:
+  - skill: 活蝦                 # 慢慢回復 HP
+    use_learned_max: true
+    sp_above: 30%
+    hp_below: 80%
+    when_status_missing: [活蝦]
+
+  - skill: 鮪魚肚肉             # 一次補很多 HP
+    use_learned_max: true
+    sp_above: 20%
+    hp_below: 45%
+    cooldown_sec: 5
+
+  - skill: 捲甲蟲暴衝           # 走得快、加敏捷
+    use_learned_max: true
+    sp_above: 40%
+    when_status_missing: [捲甲蟲暴衝]
+  - skill: 急速交流           # 四轉，用 125 點 AP
+    use_learned_max: true
+    sp_above: 30%
+    ap_above: 124
+    when_status_missing: [急速交流]
+
+  - skill: 嘶嘶聲               # 加迴避
+    use_learned_max: true
+    sp_above: 40%
+    when_status_missing: [嘶嘶聲]
+
+# 對隊友用的，組隊時才有作用
+party_skills:
+  - skill: 鮪魚肚肉
+    use_learned_max: true
+    target_hp_below: 50%
+    sp_above: 20%
+
+  - skill: 活蝦
+    use_learned_max: true
+    target_hp_below: 80%
+    target_status_missing: [活蝦]
+    sp_above: 30%
+
+combo_skills:
+  - skill: 虎高空亂打           # 四轉，只打得到剛中了鐵虎咆哮的怪
+    use_learned_max: true
+    after_skill: 鐵虎咆哮
+    sp_above: 15%
+    min_safe_hits: 3
+
+attack_skills:
+  # 四轉
+  - skill: 野豬之魂           # 擴充職業的一擊
+    use_learned_max: true
+    sp_above: 25%
+  - skill: 鐵虎咆哮             # 以自己為中心 4 格
+    use_learned_max: true
+    sp_above: 25%
+    min_safe_hits: 3
+
+  - skill: 鐵虎空心爪           # 單隻，主力
+    use_learned_max: true
+    sp_above: 15%
+
+  - skill: 鐵虎亂舞             # 目標周圍 3 格
+    use_learned_max: true
+    sp_above: 20%
+    min_safe_hits: 2
+
+  # 一轉
+  - skill: 瘋兔胡蘿蔔重擊       # 目標周圍 3 格，冷卻 6 秒
+    use_learned_max: true
+    sp_above: 25%
+    min_safe_hits: 2
+
+  - skill: 白鼠創傷             # 血厚的怪先放，冷卻 12 秒
+    use_learned_max: true
+    sp_above: 25%
+    target_hp_above: 60%
+
+  - skill: 小雞啄擊
+    use_learned_max: true
+    sp_above: 10%
+
+  - skill: 抓傷
+    use_learned_max: true
+    sp_above: 20%
+    min_safe_hits: 2
+
+  - skill: 狠咬
+    level: 1
+    sp_above: 20%

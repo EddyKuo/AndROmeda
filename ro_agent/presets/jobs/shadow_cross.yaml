@@ -1,0 +1,91 @@
+# yaml-language-server: $schema=../../schemas/job.schema.json
+# ============================================================================
+# 盜賊 → 刺客 → 十字刺客 → 十字斬首者 → 十字影武
+#
+# 迴旋刀刃先疊層，再用迴旋十字斬。大部分的招要拿拳刃。
+# 還沒學會的技能會自動略過。不想用的招，在那幾行前面加 #。
+# ============================================================================
+
+combat:
+  preferred_distance: 1
+  max_distance: 7
+  kite_when_closer_than: 0
+  basic_attack_fallback: true
+
+buffs:
+  - skill: 塗毒
+    use_learned_max: true
+    sp_above: 30%
+    when_status_missing: [塗毒]
+  - skill: 致命塗毒           # 進階二轉，攻擊力大增
+    use_learned_max: true
+    sp_above: 50%
+    min_aggressives: 1
+    when_status_missing: [致命塗毒]
+  - skill: 迷惑魅影           # 四轉
+    use_learned_max: true
+    sp_above: 40%
+    when_status_missing: [迷惑魅影]
+
+  - skill: 武器抵禦             # 三轉，擋下攻擊後才能用永恆斬擊
+    use_learned_max: true
+    sp_above: 30%
+    when_status_missing: [武器抵禦]
+  - skill: 魅影強化             # 四轉，10 級以下最多要 156 點 AP
+    use_learned_max: true
+    sp_above: 30%
+    ap_above: 155
+    when_status_missing: [魅影強化]
+
+
+status_cure_skills:
+  - skill: 解毒
+    when_status_active: [中毒]
+
+# 確認前一招成功才接
+combo_skills:
+  - skill: 迴旋十字斬           # 層數由迴旋刀刃累積
+    after_skill: 迴旋刀刃
+    use_learned_max: true
+    sp_above: 25%
+    when_status_active: [迴旋刀刃]
+    dist_range: [2, 7]          # 怪已經貼身就繼續用迴旋刀刃
+
+attack_skills:
+  - skill: 神力撞擊           # 四轉，以自己為中心。放完 10 秒內其他絕招更強
+    use_learned_max: true
+    sp_above: 30%
+    min_safe_hits: 1
+  # 四轉
+  - skill: 野蠻衝擊             # 會衝到目標旁邊，王快放大招時別用
+    use_learned_max: true
+    sp_above: 30%
+    min_safe_hits: 2
+
+  - skill: 永恆斬擊             # 用武器抵禦擋下攻擊後的 10 秒內才能用
+    use_learned_max: true
+    sp_above: 30%
+    when_status_active: ["神力撞擊 #1107"]  # 擋下攻擊的狀態，表裡用的是這個名字
+
+  # 三轉
+  - skill: 致命爪痕           # 三轉，60 秒一次
+    use_learned_max: true
+    sp_above: 30%
+    cooldown_sec: 60
+  - skill: 迴旋刀刃             # 以自己為中心
+    use_learned_max: true
+    sp_above: 25%
+    min_safe_hits: 2
+
+  - skill: 十字斬
+    use_learned_max: true
+    sp_above: 25%
+
+  # 二轉
+  - skill: 音速投擲
+    use_learned_max: true
+    sp_above: 30%
+  - skill: 施毒               # 一轉起就有
+    use_learned_max: true
+    sp_above: 40%
+    target_elements: [無, 水, 地, 火, 風]

@@ -17,6 +17,7 @@
 // in client ticks (60 a second), sizes and offsets in sprite pixels (35 to a
 // cell; offsets on the screen plane, y down), alpha 0..254.
 
+#include "world/scene_clock.hpp"
 #include "render/math.hpp"
 #include "ro/appearance.hpp"
 
@@ -100,6 +101,7 @@ public:
               const std::function<void(const Quad&)>& emit);
     // Nothing playing (and no Talk in the last 2 s, so that --effect-test
     // does not say a line every frame; this project's own).
+    void clear() { plays_.clear(), sounds_.clear(), lines_.clear(), quiet_until_ms_ = 0; } // everything at once
     [[nodiscard]] bool idle(double now_ms) const { return plays_.empty() && now_ms >= quiet_until_ms_; }
     // Corners on the screen plane (world units, for MapRenderer::draw_effect)
     // of a texture quad, or of a sprite frame w x h pixels with its origin.
@@ -132,6 +134,6 @@ private:
     std::vector<Sound> sounds_;
     std::vector<std::string> lines_;
     std::map<std::string, std::vector<std::string>> tables_;
-    std::mt19937 random_{std::random_device{}()};
+    std::mt19937 random_{client::scene_clock::seed()};
     double quiet_until_ms_ = 0;
 };

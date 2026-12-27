@@ -1,0 +1,90 @@
+# yaml-language-server: $schema=../../schemas/job.schema.json
+# ============================================================================
+# 弓箭手 → 吟遊詩人／舞孃 → 搞笑藝人／冷豔舞姬 → 宮廷樂師／浪姬舞者 → 天籟頌者／樂之舞靈
+#
+# 預設是單練輸出。組隊要演奏時，看 buffs 最下面的說明。
+# 樂器、鞭子和弓能用的招不同，拿錯武器的招不會成功，不用的請加上 #。
+# 還沒學會的技能會自動略過。不想用的招，在那幾行前面加 #。
+# ============================================================================
+
+combat:
+  preferred_distance: 6
+  max_distance: 9
+  kite_when_closer_than: 3
+  auto_ammo:
+    - 銀箭矢
+    - 火箭矢
+    - 鐵箭矢
+    - 箭矢
+  basic_attack_fallback: true
+
+buffs:
+  - skill: 心神凝聚
+    use_learned_max: true
+    sp_above: 25%
+    when_status_missing: [心神凝聚]
+
+  # 組隊演奏：同時只留一首，拿掉前面的 #
+  # - skill: 布萊奇之詩         # 吟遊詩人，要拿樂器
+  #   use_learned_max: true
+  #   sp_above: 30%
+  #   when_status_missing: [布萊奇之詩]
+  # - skill: 為您服務           # 舞孃，要拿鞭子
+  #   use_learned_max: true
+  #   sp_above: 30%
+  #   when_status_missing: [為您服務]
+
+attack_skills:
+  # 四轉，樂器、鞭子和弓都能放，要裝箭
+  - skill: 混聲烙印             # 讓怪多受傷害，要拿樂器或鞭子。看不到怪身上的狀態，所以用秒數隔開
+    use_learned_max: true
+    sp_above: 60%
+    cooldown_sec: 20
+
+  - skill: 玫瑰箭矢             # 打單隻，物理戰鬥型的主力
+    use_learned_max: true
+    sp_above: 25%
+
+  - skill: 節奏射擊             # 玫瑰箭矢冷卻時用
+    use_learned_max: true
+    sp_above: 25%
+
+  # 四轉
+  - skill: 節奏戰波             # 要拿樂器或鞭子
+    use_learned_max: true
+    sp_above: 30%
+    min_safe_hits: 2
+
+  - skill: 金屬狂怒             # 要拿樂器或鞭子
+    use_learned_max: true
+    sp_above: 30%
+
+  # 三轉：地面範圍，連打十幾下。只有一隻也放，比二連矢強得多
+  - skill: 大暴雨
+    use_learned_max: true
+    sp_above: 30%
+
+  # 進階二轉
+  - skill: 奧義箭亂舞           # 要拿樂器或鞭子
+    use_learned_max: true
+    sp_above: 30%
+
+  # 二轉
+  - skill: 樂器攻擊             # 吟遊詩人
+    use_learned_max: true
+    sp_above: 25%
+
+  - skill: 纏箭投擲             # 舞孃
+    use_learned_max: true
+    sp_above: 25%
+
+  # 一轉，要拿弓
+  - skill: 箭雨
+    use_learned_max: true
+    sp_above: 30%
+    min_safe_hits: 3
+
+  - skill: 二連矢
+    use_learned_max: true
+    sp_above: 20%
+    min_sp_after: 20%

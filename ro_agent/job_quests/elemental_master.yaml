@@ -1,0 +1,30 @@
+# 元素支配者（妖術師，一定要轉生過）。格式見 README.md，條件和出處見 docs/5-research/53-server/536-fourth-job-change.md。
+# rathena 沒有這個職業的轉職腳本，由 ro_server 自己的 NPC 直接轉職。
+job: Elemental_Master
+name: 元素支配者
+from: Sorcerer_T
+ready: true
+quest_ids: []          # 沒有任務紀錄，說一次話就轉職
+script: ro_server/data/import/npc/fourth_job_tw.txt
+pre:
+  base_level: 200
+  job_level: 70
+  skill_points: 0
+  sex: any
+  other: []
+  bring: []
+  empty_handed: false
+  zeny: 0
+steps:
+- when: {no_quest: true}
+  do: talk
+  on_foot: true        # 騎著東西不能轉職；手推車、獵鷹、狼可以留著
+  npc: {name: 四轉轉職官, map: prontera, x: 160, y: 38, touch: false}
+  nearest_town: prontera
+  answers:
+  - {zh: "是，現在就轉職", en: "是，現在就轉職"}   # 腳本本來就是中文
+  needs_room: {slots: 1, weight: 0}
+  gives: [{item: 490087, count: 1}]   # 沙漏項鍊
+  next: {job: Elemental_Master}
+  source: fourth_job_tw.txt
+reward: [{item: 490087, count: 1}]

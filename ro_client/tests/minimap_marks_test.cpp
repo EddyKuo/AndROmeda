@@ -3,6 +3,7 @@
 // of a map, how they merge with the units in sight, and which mark is under
 // the mouse.
 #include "ui/minimap_marks.hpp"
+#include "ui/room_sign.hpp"
 
 #include <cstdlib>
 #include <filesystem>
@@ -146,9 +147,18 @@ void hovering() {
     require(!minimap_marks::hit({}, {}, 1, 1), "no marks");
 }
 
+void hidden_owner_room_sign() {
+    // knight.txt: the arena waiting room hangs on an NPC under hideonnpc.
+    require(room_sign::shown_while_hidden(std::uint8_t{2}), "an NPC waiting room shows over a hidden NPC");
+    require(room_sign::shown_while_hidden(std::uint8_t{3}), "an NPC sign that cannot be clicked too");
+    require(!room_sign::shown_while_hidden(std::uint8_t{1}), "a hidden player's room stays hidden");
+    require(!room_sign::shown_while_hidden(std::uint8_t{0}), "a locked one too");
+}
+
 } // namespace
 
 int main() {
+    hidden_owner_room_sign();
     classify();
     looks();
     navi();

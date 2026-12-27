@@ -1,0 +1,346 @@
+# 盧恩騎士三轉（騎士、騎士領主都從這裡轉）。步驟由上往下比對，先符合的先做。
+# 中文是 client 畫面上的字（dist/data/tables/twro_text.tsv）。盧恩熔爐的 24 段描述沒有中文，畫面上就是英文，所以用 ask_en 比對。
+job: Rune_Knight
+also: [Rune_Knight_T]
+name: 盧恩騎士
+from: [Lord_Knight, Knight]
+ready: true
+script: npc/re/jobs/3-1/rune_knight.txt
+quest_ids: [3200, 3201, 3202, 3203, 3204, 3205, 3206, 3207, 3208, 3209, 3210, 3211, 3212, 3213, 3214, 3215, 3216, 3217, 3218, 3219, 3220]
+pre:
+  base_level: 99
+  job_level: 50        # rune_knight.txt:52、:525
+  skill_points: 0      # 只有最後轉職才查（:516）
+  sex: any
+  zeny: 0
+  bring: []
+  fare_home: 600       # 轉職後的集會所沒有門，沒有蝴蝶翅膀時請裡面的卡普拉送到依斯魯得（functions_kafras.txt）
+  empty_handed: false  # 最後一關前要脫掉武器以外的裝備，總負重 400 以下（:1487-1502）
+  not_reborn: >-
+    沒有轉生的騎士 SP 和藥水不夠，盧恩騎士最後一關很難過（實測三次都沒過），建議先轉生成騎士領主再轉。
+    只寫 job_change: 盧恩騎士，中間的轉生就會自動補上
+never_sell: [12388, 12389, 12390]
+steps:
+# ---- 考場（中央廣場十字形，走得到的地方 x24-53、y26-55）----
+- when: {quest: 3203, map: job3_rune02}
+  do: trial
+  trial: |
+    從 (38,40) 進去，14 秒後開始。前 250 秒一波一波出怪（幽靈劍士 1467、幽靈弓箭手 1453、飛行魔書 1478、阿修羅狂戰士 1484、
+    瑞比歐 1483、狂暴惡靈 1475，出現在任何一格），撐住就好；250 秒時舊的怪消失，出最後一波，300 秒前全部打光就過關，
+    傳回 job3_rune01 (80,65)。過關後任務編號還是 3203，但計時的 3220 會消失，再和盧納里亞說話才變 3204。
+    失敗（時間到或死亡）後要等 3220 的 10 分鐘過完才能再考。
+  trial_data: &arena
+    kind: course
+    map: job3_rune02
+    out: [job3_rune01, 80, 65]
+    rooms:
+    - box: [24, 26, 53, 55]
+      start: [38, 40]
+      limit_s: 310
+      save_s: 264          # 14 秒後開始計時，再過 250 秒舊的怪全部消失，出最後一波
+      round: true
+      spawns: [[1467, 38, 50], [1453, 48, 40], [1453, 30, 40]]
+      waves: [[[1478, 38, 30], [1478, 38, 48]]]
+      legs:
+      - {to: [38, 50], clear: all}
+      - {to: [38, 40], clear: all}
+      - {to: [49, 40], clear: all}
+      - {to: [38, 40], clear: all}
+      - {to: [38, 31], clear: all}
+      - {to: [38, 40], clear: all}
+      - {to: [28, 40], clear: all}
+      - {to: [38, 40], clear: all}
+  next: {map: job3_rune01}
+  source: rune_knight.txt:1566-1760
+- when: {quest: 3217, map: job3_rune02}
+  do: trial
+  trial: |
+    一樣從 (38,40) 進去，14 秒後在 (40,40) 依序出現死神之劍 2039（HP 28980）、獸牙怪 2040（29900）、
+    妖劍 弒光 2041（33350），打死一把才出下一把，480 秒內全部打完就過關，任務變 3218，傳回 job3_rune01 (80,65)。
+    衣服只有進場時才查，但總負重限 400，帶不進去。HP 低於 75% 時用發的盧恩石 12390（每顆擋 2 到 4 下）。
+  trial_data:
+    <<: *arena
+    rooms:
+    - box: [24, 26, 53, 55]
+      start: [38, 40]
+      limit_s: 500
+      round: true
+      # 每把劍要 30 秒左右，SP 用完後只剩普攻，打第二把就會死（2026-12-26 實測兩次）
+      buffs: true
+      mana: {item: 11624, below: 120}     # 設定裡 SP 剩 100 左右就不再放攻擊技能
+      shields: {item: 12390, below: 75, against: [2040, 2041]}
+      spawns: [[2039, 40, 40]]
+      waves: [[[2040, 40, 40]], [[2041, 40, 40]]]
+      legs:
+      - {to: [40, 42], clear: all}
+      - {to: [38, 40], clear: all}
+  next: {quest: 3218, map: job3_rune01}
+  source: rune_knight.txt:1990-2150
+
+# ---- 交件 ----
+- when: {quest: 3219, map: job3_rune01}
+  do: talk
+  npc: &captain {name: 敢死隊隊長底格里斯, map: job3_rune01, x: 80, y: 60, touch: false}
+  needs_room: &room {slots: 3, weight: 100}
+  on_foot: true        # checkriding()，:516
+  answers:
+  - {zh: 一切都準備好了。, en: "Every preparation is done."}
+  gives: [{item: 5746, count: 1}, {item: 2795, count: 1}]
+  next: {job: Rune_Knight}
+  source: rune_knight.txt:488-557
+- when: {quest: 3218, map: job3_rune01}
+  unseen: 身上還有考試用的盧恩石時，第一次說話只收走，要再說一次才變 3219。
+  do: talk
+  npc: &velpino {name: 漆黑盧恩騎士 貝皮諾, map: job3_rune01, x: 114, y: 50, touch: false}
+  retry: 5
+  answers: []
+  next: {quest: 3219}
+  source: rune_knight.txt:1536-1560
+
+# ---- 兩個考場共用的 10 分鐘 ----
+- when: {quest: 3220, timer: running}
+  do: wait
+  source: rune_knight.txt:634、:1493；quest_db.yml 3220 TimeLimit +10mn
+
+# ---- 最後一關帶的藍色糖漿，在這裡先買，總負重只有 400 ----
+# 騎士 99/50 實測：帶 3 瓶第三把劍剩 52% 時沒 SP 了，帶 5 瓶最好的一次剩 8%，都沒過。騎士領主帶 4 瓶過
+- when: {quest: 3217, lacks: {11624: 5}}
+  do: gather
+  items:
+  - {item: 11624, count: 5, keep: true, from: [], shop: {npc: 高級藥水商人, map: prt_in, x: 129, y: 68, zeny: 7000}}
+  source: rune_knight.txt:1504；npc/re/merchants/shops.txt:173
+
+# ---- 去集會所 ----
+- when: {no_quest: true}
+  do: talk
+  npc: {name: 盧恩騎士 馬努埃爾, map: prt_in, x: 162, y: 24, touch: false}
+  nearest_town: prontera
+  answers:
+  - {zh: 好啊，一起喝一杯吧。, en: "Sure, let's have a drink."}
+  - {zh: 我準備好成為盧恩騎士了。, en: "I'm ready to be a Rune Knight."}
+  next: {quest: 3200}
+  source: rune_knight.txt:18-128
+- when: {quest: 3200}
+  do: talk
+  npc: &jungberg {name: 盧恩騎士的引導者 隆貝爾戈, map: glast_01, x: 44, y: 363, touch: false}
+  nearest_town: glast_01
+  answers:
+  - {zh: 我是來成為盧恩騎士的。, en: "I came to be a Rune Knight."}
+  next: {quest: 3201}
+  source: rune_knight.txt:204-229
+- when: {quest: 3201, not_map: job3_rune01}
+  do: talk
+  npc: {name: 敢死隊隊員, map: gl_knt02, x: 150, y: 55, touch: false}
+  nearest_town: gl_knt02
+  answers: []
+  next: {map: job3_rune01}
+  source: rune_knight.txt:291-301
+# 去過集會所以後，隆貝爾戈和城內的敢死隊隊員都會直接送人過去。免費傳送師放人的地方離隆貝爾戈比較近，路上怪也少。
+# 第一關要的裝備和藥水，出發前就要有：集會所裡買不到，古城路上的怪也會打死人。
+- when: {quest_any: [3202, 3203], not_map: job3_rune01}
+  do: talk
+  stock_up: true
+  gear_up: 65000
+  npc: *jungberg
+  nearest_town: glast_01
+  answers:
+  - {zh: 我想去集會所。, en: "I want to go to the gathering place."}
+  next: {map: job3_rune01}
+  source: rune_knight.txt:247-255
+- when: {quest_any: [3204, 3205, 3206, 3214, 3215, 3216, 3217, 3218, 3219], not_map: job3_rune01}
+  do: talk
+  npc: *jungberg
+  nearest_town: glast_01
+  answers:
+  - {zh: 我想去集會所。, en: "I want to go to the gathering place."}
+  next: {map: job3_rune01}
+  source: rune_knight.txt:247-255
+- when: {quest: 3201}
+  do: talk
+  npc: *captain
+  needs_room: *room
+  answers: []
+  next: {quest: 3202}
+  source: rune_knight.txt:308-397
+
+# ---- 第一關：生存 ----
+- when: {quest: 3202}
+  do: talk
+  stock_up: true
+  gear_up: 65000       # 實測：武器攻擊 60、棉襯衫 108 秒死；十字巨劍（180）加鋼鐵鎧甲、約 35 瓶白色糖漿過關
+  npc: &lunarea {name: 盧恩騎士 盧納里亞, map: job3_rune01, x: 90, y: 50, touch: false}
+  retry: 12
+  wait_s: 60           # 考場有別人時，任務編號不變
+  answers: &into_the_field
+  - {zh: 現在前往測驗場。, en: "Move to the test field now."}
+  next: {quest: 3203, map: job3_rune02}
+  source: rune_knight.txt:594-683
+- when: {quest: 3203}
+  unseen: 過關後說話就變 3204；沒過關時出現選單，再考一次。
+  do: talk
+  stock_up: true
+  gear_up: 65000       # 實測：武器攻擊 60、棉襯衫 108 秒死；十字巨劍（180）加鋼鐵鎧甲、約 35 瓶白色糖漿過關
+  npc: *lunarea
+  retry: 12
+  wait_s: 60
+  answers: *into_the_field
+  next_until_passed: {map: job3_rune02}
+  next: {quest: 3204}
+  source: rune_knight.txt:619-657
+- when: {quest: 3204}
+  do: talk
+  npc: *captain
+  needs_room: *room
+  answers: []
+  next: {quest: 3205}
+  source: rune_knight.txt:419-442
+
+# ---- 第二關：看書、收集魔力、做盧恩石 ----
+- when: {quest: 3205}
+  do: talk
+  npc: &renoa {name: 紅蓮盧恩騎士 雷諾亞, map: job3_rune01, x: 55, y: 50, touch: false}
+  answers: []
+  next: {quest: 3206}
+  source: rune_knight.txt:722-747
+- when: {quest: 3206}
+  unseen: 三本書各看完兩章才算一本，看過幾本任務紀錄看不出來。重看沒有壞處，最後再找雷諾亞。
+  do: talk
+  retry: 3
+  stops:
+  - npc: {name: 盧恩與盧恩騎士, map: job3_rune01, x: 40, y: 54, touch: false}
+    answers:
+    - {zh: 盧恩騎士的誕生, en: The birth of Rune Knights}
+    - {zh: 盧恩與魔力, en: Runes and Magic Energy, ask: 後來便被稱為盧恩騎士}
+    - {zh: 停止閱讀, en: Stop Reading, ask: 與盧恩騎士們共享}
+  - npc: {name: 盧恩的原理, map: job3_rune01, x: 43, y: 44, touch: false}
+    answers:
+    - {zh: 盧恩的使用原理, en: The principle use of Runes}
+    - {zh: 盧恩的種類, en: The types of Runes, ask: 它的力量確實有可能被濫用}
+    - {zh: 停止閱讀, en: Stop Reading, ask: Nosiege、Ingz、Fehu、Urj}
+  - npc: {name: 盧恩的製作與使用, map: job3_rune01, x: 50, y: 36, touch: false}
+    answers:
+    - {zh: 盧恩石的製作, en: The Making of Rune Stones}
+    - {zh: 盧恩石能力詳解, en: Rune Stone Ability Details, ask: 進而轉化成盧恩石}
+    - {zh: 第一章, en: Chapter One, ask: 進而轉化成盧恩石}
+    - {zh: 停止閱讀, en: Stop Reading, ask: 以及終結一切的力量}
+  - npc: *renoa
+    answers: []
+  next: {quest: 3207}
+  source: rune_knight.txt:748-795、:976-1160
+- when: {quest: 3207, map: job3_rune01}
+  do: talk
+  npc: *renoa
+  answers:
+  - {zh: 是的，我準備好了。, en: "Yes, I am prepared."}
+  next: {map: mid_camp}
+  source: rune_knight.txt:796-820
+- when: {quest: 3207}
+  do: talk
+  npc: &serpeone {name: 賢者 塞爾培奧尼, map: mid_camp, x: 235, y: 250, touch: false}
+  nearest_town: mid_camp
+  answers: []
+  next: {quest: 3208, with: [3209, 3210, 3211, 3212]}
+  source: rune_knight.txt:1296-1349
+- when: {quest_any: [3209, 3210, 3211, 3212], hunted: true}
+  do: talk
+  npc: *serpeone
+  nearest_town: mid_camp
+  answers:
+  - {zh: 我已經收集到足夠的魔力了。, en: "I've gathered enough energy."}
+  next: {quest: 3213}
+  source: rune_knight.txt:1350-1377
+- when: {quest: 3208}
+  do: gather
+  # 四種都在尼芙菲姆的 nif_fild01，免費傳送師直達。
+  items:
+  - {kill: 1506, quest: 3210, count: 10, from: [{map: nif_fild01}]}   # 假面鬼，56 隻
+  - {kill: 1508, quest: 3211, count: 10, from: [{map: nif_fild01}]}   # 萬聖魔，33 隻
+  - {kill: 1504, quest: 3209, count: 10, from: [{map: nif_fild01}]}   # 無顱武士，22 隻
+  - {kill: 1510, quest: 3212, count: 10, from: [{map: nif_fild01}]}   # 兔斯拉，11 隻
+  source: rune_knight.txt:1330-1348；quest_db.yml 3209-3212
+- when: {quest: 3213, not_map: job3_rune01}
+  do: talk
+  npc: *serpeone
+  nearest_town: mid_camp
+  answers:
+  - {zh: 我現在就要回去。, en: "I want to go back now."}
+  next: {map: job3_rune01}
+  source: rune_knight.txt:1397-1402
+- when: {quest: 3213}
+  do: talk
+  npc: *renoa
+  answers: []
+  next: {quest: 3214}
+  source: rune_knight.txt:826-852
+- when: {quest: 3214}
+  unseen: |
+    要剛好做 20 個，做了幾個任務紀錄看不出來。超過 20 個時腳本不會換任務編號（:884-886 只在等於 20 時 changequest），
+    agent 就分不出步驟，所以每做一個就問雷諾亞一次。名字全部打對就不會失敗。
+  do: talk
+  retry: 26
+  stops:
+  - npc: {name: 盧恩熔爐, map: job3_rune01, x: 58, y: 51, touch: false}
+    answers:
+    - {zh: 使用盧恩熔爐, en: Use the Rune Heating Furnace}
+    inputs: &runes
+    - {kind: text, value: Ehwaz, ask_en: "This red hot spiral is..."}
+    - {kind: text, value: Osilia, ask_en: "The rune flashing with this violet oblique line shape is..."}
+    - {kind: text, value: Mannaz, ask_en: "This live emerald diamond rune is..."}
+    - {kind: text, value: Ansuz, ask_en: "The rune flashing with an emerald round shape is..."}
+    - {kind: text, value: Hagalas, ask_en: "The rune flashing with this sky-blue star shape is..."}
+    - {kind: text, value: Kano, ask_en: "The rune flashing with a red diamond shape is..."}
+    - {kind: text, value: Rhydo, ask_en: "The rune flashing with this sky-blue oblique line shape is..."}
+    - {kind: text, value: Turisus, ask_en: "The rune flashing with this yellow round shape is..."}
+    - {kind: text, value: Dagaz, ask_en: "The rune flashing with this emerald spiral line shape is..."}
+    - {kind: text, value: Sowilo, ask_en: "The rune flashing with this sky-blue fan-shape is..."}
+    - {kind: text, value: Laguz, ask_en: "The rune flashing with this yellow diamond shape is..."}
+    - {kind: text, value: Isia, ask_en: "The rune flashing with this violet spiral line is..."}
+    - {kind: text, value: Pertz, ask_en: "The rune flashing with this silver spiral shape is..."}
+    - {kind: text, value: Verkana, ask_en: "The rune flashing with this gold star shape is..."}
+    - {kind: text, value: Gebo, ask_en: "The rune flashing with this yellow cone shape is..."}
+    - {kind: text, value: Algiz, ask_en: "The rune flashing with this emerald oblique line is..."}
+    - {kind: text, value: Arwez, ask_en: "The rune flashing with this gray diamond is..."}
+    - {kind: text, value: Teiwaz, ask_en: "The rune flashing with this gold sphere is..."}
+    - {kind: text, value: Wunjo, ask_en: "The rune flashing with this emerald star shape is..."}
+    - {kind: text, value: Jera, ask_en: "The rune flashing with this yellow sphere is..."}
+    - {kind: text, value: Nosiege, ask_en: "The rune flashing with this yellow fan-shape is..."}
+    - {kind: text, value: Ingz, ask_en: "The rune flashing with this violet diamond shape is..."}
+    - {kind: text, value: Fehu, ask_en: "The rune flashing with this silver round shape is..."}
+    - {kind: text, value: Urj, ask_en: "The rune flashing with this violet spiral is..."}
+  - npc: *renoa
+    answers:
+    - {zh: 我已經做好20個盧恩石了。, en: "I've made all the 20 rune stones."}
+  next: {quest: 3215}
+  source: rune_knight.txt:853-888、:912-974
+
+# ---- 第三關：三把魔劍 ----
+- when: {quest: 3215}
+  do: talk
+  npc: *captain
+  needs_room: *room
+  answers: []
+  next: {quest: 3216}
+  source: rune_knight.txt:459-480
+- when: {quest: 3216}
+  do: talk
+  npc: *velpino
+  answers: []
+  next: {quest: 3217}
+  source: rune_knight.txt:1447-1479
+- when: {quest: 3217}
+  unseen: 上一次沒過時身上還有盧恩石，第一次說話只收走，要再說一次。
+  do: talk
+  npc: *velpino
+  retry: 14
+  wait_s: 45
+  # 武器和盾牌以外都要脫掉，身上東西的總負重 400 以下（遊戲裡是 4001 以下，十分之一算）。集會所中間就有卡普拉。
+  bare: {hands: true, weight: 390, keep: [11624, 602], kafra: {map: job3_rune01, x: 92, y: 62}}
+  answers:
+  - {zh: 進入最後的測驗場。, en: "Enter the final test field."}
+  gives: [{item: 12389, count: 30}, {item: 12390, count: 30}]
+  next: {map: job3_rune02}
+  source: rune_knight.txt:1480-1535
+reward:
+- {item: 5746, count: 1}
+- {item: 2795, count: 1}
+hard: 第一關在小地圖上撐 5 分鐘，最後一波要在 50 秒內打完；最後一關不能帶防具進場。

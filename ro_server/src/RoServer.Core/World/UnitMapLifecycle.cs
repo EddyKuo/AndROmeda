@@ -83,7 +83,9 @@ public sealed class UnitMapLifecycle
         if (unit is Player p)
         {
             p.OnMap = true;
-            if (!MapInstance.GmHidden(p) && Skills.SpiritCharms.Count(p) > 0) Skills.SpiritCharms.Send(map, p, p); // clif_spawn's clif_spiritcharm goes to AREA, self included (clif.cpp:1723-1724)
+            // clif_spawn's spheres, shields, souls and charms go to AREA, self included (clif.cpp:1707-1724). What went to the
+            // area above has not reached the player, who was not OnMap: after each fly wing the client counted no spheres.
+            if (!MapInstance.GmHidden(p)) Skills.SpiritCounters.Self(p);
             if (!MapInstance.GmHidden(p)) Status.ScDisplay.Spawned(map, p); // clif_spawn BL_PC: clif_efst_status_change_sub(bl, bl, AREA) (clif.cpp:1725)
             if (!MapInstance.GmHidden(p)) HatEffects.Spawned(map, p); // clif_spawn: clif_hat_effects(bl, AREA, bl), the player too (clif.cpp:1760)
             ShowAreaTo(map, p, now); // clif_getareachar for every unit around (clif.cpp:10847)

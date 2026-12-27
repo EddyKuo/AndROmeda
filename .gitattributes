@@ -3,3 +3,8 @@ server/*.sh text eol=lf
 # Packet test vectors (tools/datagen/gen_packets.py).
 protocol/vectors/*.bin binary
 protocol/vectors/*.json text eol=lf
+# cmd.exe needs CRLF to find its labels.
+*.cmd text eol=crlf
+*.bat text eol=crlf
+/tools/package/readme.txt text eol=crlf
+/tools/package/tools_readme.txt text eol=crlf

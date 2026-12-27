@@ -131,6 +131,8 @@ Fetched or found at build time; not stored in this repository.
 | Dapper (ro_server) | Apache-2.0 | <https://github.com/DapperLib/Dapper> |
 | DbUp (ro_server) | MIT | <https://github.com/DbUp/DbUp> |
 | ModelContextProtocol C# SDK (ro_server) | Apache-2.0 | <https://github.com/modelcontextprotocol/csharp-sdk> |
+| Textual, Rich, Typer, Pydantic, ruamel.yaml (ro_agent) | MIT | installed from PyPI; the packaged ro-agent carries their licence texts in `licenses/` |
+| Python (packaged ro_agent) | PSF-2.0 | `ro_agent/packaging/licenses/Python-libraries.txt` |
 | xunit, Testcontainers, coverlet, Microsoft.NET.Test.Sdk (ro_server tests only) | Apache-2.0 (xunit), MIT | not shipped with the server |
 
 Binary releases should ship the licence texts of these libraries next to the

@@ -3,7 +3,7 @@
 // (commit 1c33058), GPL-3.0: PenaltyDatabase::parseBodyNode 526-591,
 // loadingFinished 593-619. pc_level_penalty_mod (pc.cpp:13325-13360) is
 // Items/LevelPenalty.cs.
-// Not ported: the norenewalexppenalty / norenewaldroppenalty map flags.
+// The norenewalexppenalty / norenewaldroppenalty map flags are read there too.
 using static RoServer.Core.Data.RathenaYaml;
 
 namespace RoServer.Core.Data;

@@ -1,10 +1,12 @@
 #include "app/reconnect.hpp"
 
+#include "ro/char_select.hpp"
+
 #include <algorithm>
 #include <iostream>
 
 namespace {
-constexpr double first_wait_s = 3, longest_wait_s = 30;
+constexpr double first_wait_s = 3, longest_wait_s = 30, endless_wait_s = 60;
 } // namespace
 
 Reconnect::Reconnect(ro::net::Account account, const ro::protocol::PacketLengths& lengths, bool trace)
@@ -22,8 +24,28 @@ Reconnect::~Reconnect() {
     pending_.wait();
 }
 
+std::optional<double> Reconnect::wait_s(int tries, bool endless) {
+    if (tries >= max_tries) return endless ? std::optional(endless_wait_s) : std::nullopt;
+    return std::min(longest_wait_s, first_wait_s * double(1 << std::min(tries, 10)));
+}
+
+bool Reconnect::final_refusal(const std::exception& error) {
+    using Source = ro::net::Refusal::Source;
+    if (const auto* refused = dynamic_cast<const ro::net::RefusedError*>(&error)) {
+        switch (refused->refusal.source) {
+        case Source::login_refused: return refused->refusal.code != 7; // rathena loginclif.cpp: 7 is a full server
+        case Source::banned: return refused->refusal.code == 2;        // 1 server closed, 8 still logged in: both pass
+        case Source::pincode: return true;
+        default: return false;
+        }
+    }
+    // While the character is chosen the same SC_NOTIFY_BAN comes as text only (ro_core net.cpp select_character).
+    return std::string_view(error.what()).ends_with(ro::net::ban_text(2));
+}
+
 void Reconnect::lost(const std::string& reason, bool allowed) {
     reason_ = reason;
+    refused_ = false;
     last_error_.clear();
     if (screen_) {
         // Back to the login screen on the next update(), whatever the reason.
@@ -42,20 +64,23 @@ void Reconnect::lost(const std::string& reason, bool allowed) {
 }
 
 void Reconnect::schedule() {
-    if (tries_ >= max_tries) {
+    const auto wait = wait_s(tries_, endless_);
+    if (!wait) {
         state_ = State::gave_up;
         std::cerr << "reconnect: gave up after " << tries_ << " tries\n";
         return;
     }
-    const double wait = std::min(longest_wait_s, first_wait_s * double(1 << std::min(tries_, 10)));
     state_ = State::waiting;
-    next_ = Clock::now() + std::chrono::milliseconds(int(wait * 1000));
-    std::cerr << "reconnect: try " << tries_ + 1 << "/" << max_tries << " in " << wait << " s\n";
+    next_ = Clock::now() + std::chrono::milliseconds(int(*wait * 1000));
+    std::cerr << "reconnect: try " << tries_ + 1;
+    if (!endless_) std::cerr << "/" << max_tries;
+    std::cerr << " in " << *wait << " s\n";
 }
 
 void Reconnect::retry_now() {
     if (state_ == State::trying) return;
     if (state_ == State::gave_up) tries_ = 0;
+    refused_ = false;
     state_ = State::waiting;
     next_ = Clock::now();
 }
@@ -121,6 +146,12 @@ std::optional<Reconnect::Session> Reconnect::update() {
     } catch (const std::exception& error) {
         last_error_ = error.what();
         std::cerr << "reconnect: try " << tries_ << " failed: " << last_error_ << '\n';
+        if (endless_ && final_refusal(error)) {
+            refused_ = true;
+            state_ = State::gave_up;
+            std::cerr << "reconnect: not retrying, the server refuses the account\n";
+            return std::nullopt;
+        }
         schedule();
         return std::nullopt;
     }
@@ -135,18 +166,19 @@ std::string ask_pincode_on_console(const std::string& what) {
 }
 
 std::string Reconnect::progress() const {
+    const auto nth = [&](int n) { return "第 " + std::to_string(n) + (endless_ ? "" : "/" + std::to_string(max_tries)) + " 次"; };
     switch (state_) {
     case State::idle:
     case State::entering: return {};
-    case State::trying: return "第 " + std::to_string(tries_) + "/" + std::to_string(max_tries) + " 次重新登入中…";
+    case State::trying: return nth(tries_) + "重新登入中…";
     case State::waiting: {
         const auto left = std::chrono::duration_cast<std::chrono::seconds>(next_ - Clock::now()).count();
-        auto line = std::to_string(std::max<long long>(0, left) + 1) + " 秒後第 " + std::to_string(tries_ + 1) + "/" +
-                    std::to_string(max_tries) + " 次重試";
+        auto line = std::to_string(std::max<long long>(0, left) + 1) + " 秒後" + nth(tries_ + 1) + "重試";
         if (!last_error_.empty()) line += "（上次：" + last_error_ + "）";
         return line;
     }
     case State::gave_up:
+        if (refused_) return "伺服器拒絕登入，不再自動重試（" + last_error_ + "）；按 F12 重試";
         return last_error_.empty() ? "不再自動重試；按 F12 重試，Esc 結束"
                                    : "重試 " + std::to_string(tries_) + " 次都失敗（" + last_error_ + "）；按 F12 重試";
     }

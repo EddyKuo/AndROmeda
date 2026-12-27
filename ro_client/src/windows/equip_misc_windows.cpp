@@ -262,23 +262,43 @@ void EquipMiscWindows::open_book(std::uint32_t item_id, const WindowContext& ctx
     if (book_.open(*ctx.equip_misc->files, item_id, ctx.name(item_id))) raise(book_id);
 }
 
-bool EquipMiscWindows::bag_right_click(std::uint16_t index, const WindowContext& ctx) {
+bool EquipMiscWindows::bag_right_click(std::uint16_t index, const WindowContext& ctx, const ui::Panel& info) {
     const auto* item = ctx.item_at(index);
+    return item && item_right_click(*item, true, ctx, info);
+}
+
+std::optional<item_tooltip::Source> EquipMiscWindows::item_at(float x, float y) const {
+    for (auto it = order_.rbegin(); it != order_.rend(); ++it) {
+        if (panel(*it).contains(x, y)) return panel(*it).item_at(x, y);
+    }
+    return std::nullopt;
+}
+
+bool EquipMiscWindows::item_right_click(const ro::protocol::InventoryItem& item, bool in_bag, const WindowContext& ctx,
+                                        const ui::Panel& info) {
     auto* data = ctx.equip_misc;
-    if (!item || !data) return false;
+    if (!data) return false;
     using namespace ro::protocol;
-    if (data->files && item->type == it_etc && BookWindow::has_book(*data->files, item->item_id)) {
+    if (data->files && item.type == it_etc && BookWindow::has_book(*data->files, item.item_id)) {
         // ItemInfo.js addEvent: ETC items with data/book/<id>.txt get the book.
-        if (book_.open(*data->files, item->item_id, ctx.name(item->item_id))) raise(book_id);
+        if (book_.open(*data->files, item.item_id, ctx.name(item.item_id))) raise(book_id);
         return true;
     }
-    if (item->type == it_weapon || item->type == it_armor || item->type == it_shadowgear || item->type == it_ammo) {
-        // InventoryCommon.js: the same item again closes the info.
-        if (compare_.panel.place.visible && compare_.item() && compare_.item()->index == index) {
-            compare_.panel.place.visible = false;
-            return true;
-        }
-        compare_.show(*item);
+    if (item.type == it_weapon || item.type == it_armor || item.type == it_shadowgear || item.type == it_ammo) {
+        // InventoryCommon.js onItemInfo: the comparison closes with the information, and opens only when
+        // something else is worn where the item goes.
+        compare_.panel.place.visible = false;
+        const bool other_worn = ctx.inventory && std::any_of(ctx.inventory->begin(), ctx.inventory->end(), [&](const auto& entry) {
+            return !(in_bag && entry.first == item.index) && (entry.second.wear_state & item.location);
+        });
+        if (!info.place.visible || !other_worn) return true;
+        compare_.show(item, in_bag);
+        // ItemCompare.js onAppend: beside the information, never over it. Here to its right, or to its left
+        // where the screen ends.
+        const float info_w = float(info.width() ? info.width() : 280), w = float(ItemCompareWindow::width);
+        const float right = info.place.x + info_w + 4;
+        compare_.panel.place.x = right + w <= float(screen_w_) ? right : std::max(0.f, info.place.x - w - 4);
+        compare_.panel.place.y = info.place.y;
         raise(compare_id);
         return true;
     }

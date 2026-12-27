@@ -15,6 +15,7 @@
 | 212 | [程式碼目錄結構](21-client/212-source-layout.md) | 每個資料夾放什麼 |
 | 213 | [封包表與產生的編解碼](21-client/213-packet-table.md) | `protocol/packets.yaml` 怎麼寫、怎麼產生程式 |
 | 214 | [控制介面與 MCP](21-client/214-mcp-control.md) | client MCP 的工具、欄位、事件和限制 |
+| 216 | [Client 的負載與記憶體](21-client/216-load-and-memory.md) | 什麼時候畫、快取的上限、怎麼量、換地圖的停頓 |
 
 ## 22 Server
 
@@ -62,5 +63,34 @@
 | 257 | [資料產生器](25-programs/257-data-generators-design.md) | `tools/datagen` 等 Python 腳本 |
 | 258 | [ro_server](25-programs/258-ro-server-design.md) | C# 遊戲伺服器 |
 | 259 | [ro_bot、ro_diff、ro_proxy](25-programs/259-server-test-tools-design.md) | 伺服器的驗證工具 |
+
+## 26 Agent 與 Client 外掛
+
+`ro_client` 的本機 IPC 外掛平台、外部獨立自動遊玩程序與 YAML 可修改設定檔設計（[分類索引](26-agent/README.md)），搭配 [21 Client](21-client/README.md) 一次性薄宿主插槽。
+
+| 編號 | 文件 | 內容 |
+| --- | --- | --- |
+| 261 | [Client Game API 設計與實作契約](26-agent/261-client-game-api.md) | 本機 NDJSON IPC、增量快照、操作票據、輸入仲裁與名稱／尋路查詢 |
+| 262 | [Client 外掛平台與生命週期設計](26-agent/262-client-plugin-platform.md) | 獨立外部子程序外掛、權限與控制租約、代繪面板與交付順序 |
+| 263 | [RO Client 自動遊玩外掛設計與實作規格](26-agent/263-client-agent.md) | 外部 `ro-agent` 程序：練功、打王、補給、技能、手動接管及驗收 |
+| 264 | [職業成長打法與可設定戰鬥策略](26-agent/264-agent-job-profiles.md) | 20 條職業路線、技能選擇、`jobs/*.yaml` 流派與規則追蹤 |
+| 265 | [Agent 可修改 YAML 設定檔規格與 OpenKore 對照範本](26-agent/265-agent-control-files.md) | 參考 OpenKore 分檔模型的 YAML 設定檔、JSON Schema 防呆與熱重載 |
+| 266 | [Client 外掛 IPC 協定與驗收案例](26-agent/266-plugin-ipc-protocol.md) | 版本、快照同步、票據防重與驗收 |
+| 267 | [RO Agent 第一版 Python 實作與 Console 設計](26-agent/267-python-agent-implementation.md) | Textual、Mock、Replay、IPC 串接與打包驗收 |
+| 268 | [RO Agent 第二階段：多 Client 與隊伍指揮](26-agent/268-multi-agent-director.md) | 多視窗配對、協作協定、接管與 S2 里程碑 |
+| 269 | [RO Agent 第二階段：隊伍 AI、隊形與協作](26-agent/269-party-ai-formation.md) | 坦補打分工、跟隨、集火、救援及 MVP |
+
+## 28 外掛與 Agent 的測試
+
+改外掛宿主、`ro_agent/` 或做實測之前先讀（[分類索引](28-agent-testing/README.md)）。
+
+| 編號 | 文件 | 內容 |
+| --- | --- | --- |
+| 281 | [RO Agent 踩雷與測試紀錄](28-agent-testing/281-agent-lessons.md) | 速查表、測試環境、佈置場景、建置與合併 |
+| 282 | [RO Agent 踩雷：走路、戰鬥與技能](28-agent-testing/282-agent-lessons-combat.md) | GPS、瞬移、技能沒有回應、狀態、坐騎、隊伍、王、方案 |
+| 283 | [RO Agent 踩雷：權限、回城、介面與協定](28-agent-testing/283-agent-lessons-town-and-host.md) | 權限、控制權、票據、花錢、NPC、介面、封包、打包 |
+| 284 | [RO Agent 實測結果](28-agent-testing/284-agent-live-results.md) | 各職業與功能的實測數字，還沒實測的項目 |
+| 285 | [RO Agent 1.0.0 完成總結](28-agent-testing/285-agent-1-0-summary.md) | 已完成功能、測試結果與後續工作 |
+| 286 | [RO Agent 1.0.0 改動清單](28-agent-testing/286-agent-1-0-changes.md) | client、server、agent 各加了什麼、改了什麼、程式在哪裡 |
 
 [回文件總索引](../README.md)

@@ -1,0 +1,6 @@
+//===== ro_server：普隆德拉新圖書館的傳點 ============================
+//= 舊圖書館（prt_in）西北角 → 新圖書館（prt_elib），出來照 twRO 回到普隆德拉（Navi_Link 17700、17701）。
+//= rAthena 沒有通往 prt_elib 的傳點：227-csharp-server-prd.md「刻意不同」。
+//====================================================================
+prt_in,157,66,0	warp	tw_elib_in	1,1,prt_elib,18,46
+prt_elib,14,46,0	warp	tw_elib_out	1,2,prontera,192,264

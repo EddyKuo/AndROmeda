@@ -1,0 +1,36 @@
+# 朱諾怪物學會的討伐任務：地圖鑑定員就站在練功的地圖上，打 80 隻，原地交，每張圖一天一次（清晨 4 點重算）。
+# 數字讀自 npc/re/quests/juno_monster_society.txt 和 db/re/quest_db.yml，builder 會逐條核對。
+# 欄位說明見 README.md。ra_fild06（Base 93）沒有列：它的討伐任務在上游腳本裡用另一種寫法，還沒有整理。
+family: society
+name: 討伐
+script: npc/re/quests/juno_monster_society.txt
+# 專程去一趟、回來一趟大約幾分鐘。本來就在那張圖上練時不算。
+way_min: 4
+count: 80
+answers:
+- {zh: 接受討伐任務。, en: Receive a subjugation quest.}
+- {zh: 討伐任務, en: Subjugation Quest}
+- {zh: 了解一下情況, en: Listen to the situation}
+- {zh: 收下, en: Accept}
+each:
+- {map: ein_fild06, at: [257, 351], level: 70, quest: 5916, again: 5917, exp: [121320, 110520]}
+- {map: gef_fild06, at: [209, 31], level: 71, quest: 5920, again: 5921, exp: [64133, 57253]}
+- {map: lhz_fild01, at: [240, 107], level: 71, quest: 5918, again: 5919, exp: [81120, 74560]}
+- {map: mal_dun01, at: [141, 126], level: 75, quest: 5926, again: 5927, exp: [90880, 85440]}
+- {map: hu_fild01, at: [133, 157], level: 75, quest: 5924, again: 5925, exp: [110760, 104040]}
+- {map: tur_dun01, at: [159, 46], level: 75, quest: 5922, again: 5923, exp: [86920, 80660]}
+- {map: ein_fild03, at: [135, 46], level: 76, quest: 3471, again: 3472, exp: [146520, 131880]}
+- {map: lhz_fild03, at: [167, 344], level: 77, quest: 3473, again: 3474, exp: [148560, 140040]}
+- {map: tur_dun02, at: [151, 256], level: 80, quest: 5928, again: 5929, exp: [95240, 88580]}
+- {map: tur_dun03, at: [125, 186], level: 80, quest: 5930, again: 5931, exp: [102260, 96700]}
+- {map: ra_fild12, at: [50, 219], level: 80, quest: 3475, again: 3476, exp: [155040, 146520]}
+- {map: ice_dun01, at: [161, 13], level: 85, quest: 3483, again: 3484, exp: [140296, 132912]}
+- {map: ra_fild08, at: [163, 47], level: 85, quest: 3479, again: 3480, exp: [166440, 157920]}
+- {map: ra_fild04, at: [274, 69], level: 86, quest: 8668, again: 8667, exp: [171420, 162480]}
+- {map: ve_fild07, at: [158, 354], level: 86, quest: 3477, again: 3478, exp: [148560, 140040]}
+- {map: ra_fild03, at: [368, 183], level: 86, quest: 8665, again: 8664, exp: [165480, 156750]}
+- {map: ra_fild05, at: [48, 356], level: 87, quest: 8671, again: 8670, exp: [187410, 178020]}
+- {map: ra_fild01, at: [224, 319], level: 88, quest: 8662, again: 8661, exp: [166760, 157960]}
+- {map: ve_fild01, at: [354, 280], level: 90, quest: 3481, again: 3482, exp: [209440, 157920]}
+- {map: ve_fild04, at: [52, 242], level: 90, quest: [8675, 8677], again: 8676, exp: [188600, 173200]}
+- {map: ve_fild03, at: [348, 230], level: 95, quest: 8680, again: 8679, exp: [209440, 193440]}

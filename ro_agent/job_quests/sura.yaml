@@ -1,0 +1,142 @@
+# 修羅三轉，武道家和武術宗師走同一個腳本。step 由上往下比對，先符合的先做。
+# 中文是 client 最後顯示的字（dist/data/tables/twro_text.tsv）。進度變數 job_shu 看不到，對照：
+#   0 沒有任務；1、2 都是 11155；3 是 11156；4 是 11157；5 是 11158；100 完成。
+job: Sura
+also: [Sura_T]          # 武術宗師轉出來的是 Sura_T（4077），武道家轉出來的是 Sura（4070）
+name: 修羅
+from: [Champion, Monk]
+quest_ids: [11155, 11156, 11157, 11158]
+ready: true
+script: npc/re/jobs/3-2/sura.txt   # npc/re/scripts_jobs.conf:33 載入
+leave: sura            # 轉完沒有翅膀時請布魯諾開門，見產生器的 LEAVE
+player: 準備補血藥水，要打 100 隻沙漠之狼，再在客廳撐 5 分鐘。
+pre:
+  skill_points: 0        # 只有最後的師父查（:676）
+  sex: any
+  other: []
+  bring: []
+  empty_handed: false    # 負重要空 350 以上（:680）。不能騎乘（:731），武道家系本來就沒有坐騎
+  zeny: 0
+  base_level: 99         # 金克雷（:26）和師父（:684）都查 Base 99、Job 50
+  job_level: 50          # 武術宗師會等到 70，見產生器的 last_levels
+steps:
+- when: {no_quest: true}
+  do: talk
+  npc: {name: 金克雷, map: ve_in, x: 237, y: 125, touch: false}
+  nearest_town: veins    # 菲音斯 (148,220) 進酒館 ve_in (252,127)
+  answers: []            # 沒有選單，一路下一頁到底
+  inputs: []
+  gives: []
+  next: {quest: 11155}
+  fail: Base 不到 99 或 Job 不到 50 時只會喝酒聊天，沒有任務
+  source: sura.txt:23-157
+
+# 旅館門口的感應區 ve_in (97,149)，前後左右 3 格。整條走道都在裡面，走去找格鬥家的路上一定會踩到，
+# 對話自己跳出來，按完 job_shu 就從 1 變 2。任務編號不變，所以先直接去找她；她只說「好累」就是還沒踩到，再去踩一次。
+- when: {quest: 11155, heard: {zh: 修練好辛苦, en: Training is so tough}}
+  do: talk
+  npc: {name: ？？？, map: ve_in, x: 97, y: 149, touch: true}
+  nearest_town: veins
+  answers: []
+  inputs: []
+  gives: []
+  next: {quest: 11155}
+  source: sura.txt:231-285
+- when: {quest: 11155}
+  do: talk
+  npc: {name: 格鬥家, map: ve_in, x: 98, y: 159, touch: false}
+  nearest_town: veins    # 菲音斯 (130,238) 進 ve_in (99,219)，或旅館其他門
+  retry: 8
+  answers:
+  - {zh: 但我還是想多了解一點。, en: "But I still want to know more."}
+  inputs: []
+  gives: []
+  next: {quest: 11156}
+  source: sura.txt:294-404
+
+- when: {quest: 11156, hunted: true}
+  do: talk
+  npc: {name: 格鬥家, map: ve_in, x: 98, y: 159, touch: false}
+  nearest_town: veins
+  answers: []
+  inputs: []
+  gives: []
+  next: {quest: 11157}
+  source: sura.txt:405-427
+- when: {quest: 11156}
+  do: gather
+  items:
+  - {kill: 1106, quest: 11156, count: 100, from: [{map: ra_fild01, amount: 145}, {map: ra_fild04, amount: 23}]}   # 沙漠之狼 Lv103 HP10244，5 秒重生
+
+- when: {quest: 11157}
+  do: talk
+  npc: {name: 博迪, map: yuno_fild07, x: 254, y: 176, touch: false}
+  nearest_town: yuno_fild07
+  answers: []
+  inputs: []
+  gives: []
+  next: {quest: 11158, map: sword_1-1, at: [215, 244]}   # 對話關閉後傳進去
+  source: sura.txt:473-508
+
+# ---- 客廳：撐 5 分鐘 ----
+- when: {quest: 11158, region: {map: sword_1-1, x: [214, 231], y: [160, 175]}}
+  do: talk
+  npc: {name: 師父, map: sword_1-1, x: 223, y: 167, touch: false}
+  nearest_town: ~
+  needs_room: {slots: 2, weight: 350}
+  answers: []
+  inputs: []
+  gives: []
+  next: {job: Sura}
+  fail: 技能點沒用完、負重空不到 350，或騎著東西，會被擋，任務仍是 11158
+  source: sura.txt:671-745
+- when: {quest: 11158, map: sword_1-1}
+  do: trial
+  trial: |
+    等候區 sword_1-1，從 (215,244) 進來。(223,243) 的聊天室標題「客廳」（英文 Drawing Room，上限 20 人），滿 1 人就開始，
+    把人傳到 sword_2-1 (223,205)。有人在考就等他結束（最多 320 秒），等候室會重新開放。
+  trial_data: &salon
+    kind: course
+    map: sword_2-1
+    out: [yuno_fild07, 255, 178]   # 只給測試用：沒撐過去會在這裡
+    waits:
+    - {map: sword_1-1, box: [214, 236, 231, 251], stand: [221, 241], room: [客廳, Drawing Room], saves: false}
+    rooms:
+    - box: [212, 196, 233, 215]
+      start: [223, 205]
+      limit_s: 325
+      spawns: [[1480, 219, 210], [1479, 219, 210], [1446, 228, 209], [1483, 228, 209], [1480, 228, 201], [1479, 228, 201], [1446, 219, 201], [1483, 219, 201]]
+      waves:
+      - [[1478, 219, 210], [1478, 219, 210], [1478, 228, 209], [1478, 228, 209], [1478, 228, 201], [1478, 228, 201], [1478, 219, 201], [1478, 219, 201]]
+      legs:
+      # 右上角的窄巷（寬 1 格，出怪的四個點都看不到這裡）。站在中間會被 8 隻圍住，99/70 十秒就倒。
+      # 角落最多兩隻打得到，仍在出口那 10 格以內。
+      - {to: [223, 207], near: 0}
+      - {to: [231, 207], near: 0}
+      - {to: [231, 213], near: 0, clear: all, guard: 1, hold_s: 330}
+  next: {quest: 11158, map: sword_1-1, at: [216, 168]}
+  source: sura.txt:510-528
+- when: {quest: 11158, map: sword_2-1}
+  do: trial
+  trial: |
+    房間 x214-231、y198-213。計時從進場算起：33、93、213、273 秒各出一批（6 到 8 隻），153 秒出 8 隻雷得沃德。
+    怪都是主動的：囚禁殭屍 1480、囚禁骷髏 1479、不義之者 1446、利比歐 1483（Lv89-98，HP 6900-9900，攻擊 353-476）、
+    雷得沃德 1478（Lv74，HP 2855）。場上清光時會馬上再補 4 隻，所以不可能清完，只要活著撐到最後。
+    303 秒博迪出現在 (223,205)，305 秒怪全部消失，315 秒中央前後左右 10 格變成出口，站在裡面就會被傳到 sword_1-1 (216,168)。
+    320 秒還留在房裡的人會被傳回 yuno_fild07 (255,178)，任務仍是 11158，找博迪可以再進去。
+    死亡回存檔點，任務不變。
+  trial_data: *salon
+  next: {quest: 11158, map: sword_1-1, at: [216, 168]}
+  source: sura.txt:552-655
+- when: {quest: 11158}   # 人在別的地方：第一次進去後離開、死亡或時間到
+  do: talk
+  npc: {name: 博迪, map: yuno_fild07, x: 254, y: 176, touch: false}
+  nearest_town: yuno_fild07
+  answers: []
+  inputs: []
+  gives: []
+  next: {quest: 11158, map: sword_1-1, at: [215, 244]}
+  source: sura.txt:529-541
+reward: [{item: 5754, count: 1}, {item: 2795, count: 1}]   # 烈焰之魂、青蘋果戒指
+hard: |
+  客廳那 5 分鐘。清光會再補怪，武道家 99/50 沒有好裝備時要靠藥水撐。躲在右上角，只打走過來的，不追怪。

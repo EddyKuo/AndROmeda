@@ -128,39 +128,48 @@ flowchart LR
 
 ### 2.2 從零產生 client 的全部資料
 
-先建好兩支工具並安裝到 `dist/`，在 repo 根目錄依序執行。外觀表的指令比較長，見 [103 §5](../../1-guide/103-tools-usage.md#5-build_appearancepy產生外觀表)。下面是 Bash 寫法。
+先建好兩支工具（在 `build/tools/Release/`）。`python tools/datagen/build_tables.py` 會照順序做完全部，`--check` 先看缺什麼，`--only 表名` 只做一張。安裝好的 `dist/tools/` 裡也有一份（[110 §5](../../1-guide/110-dist-layout.md#5-重做資料表的工具)）。
+
+它執行的就是下面這些指令，要單獨跑時在 repo 根目錄依序執行。外觀表的指令比較長，見 [103 §5](../../1-guide/103-tools-usage.md#5-build_appearancepy產生外觀表)。下面是 Bash 寫法。
 
 ```sh
 export PYTHONUTF8=1
 
 # 1. 只需要資源或 rAthena 的表，彼此沒有先後
-python tools/datagen/build_quest_db.py --lub-tool dist/ro_lub_dump.exe \
+python tools/datagen/build_quest_db.py --lub-tool build/tools/Release/ro_lub_dump.exe \
   assets/twro/System/OngoingQuestInfoList_True.lub > build/quest_db.tsv
-python tools/datagen/build_ui_partials.py --lub-tool dist/ro_lub_dump.exe --system assets/twro/System \
-  --grf-tool dist/ro_grf_tool.exe --grf assets/twro/data.grf > build/ui_partials.tsv
-python tools/datagen/build_hat_effects.py --lub-tool dist/ro_lub_dump.exe --grf assets/twro/data.grf > build/hat_effect_db.tsv
-python tools/datagen/build_pet_db.py --lub-tool dist/ro_lub_dump.exe --grf assets/twro/data.grf \
+python tools/datagen/build_ui_partials.py --lub-tool build/tools/Release/ro_lub_dump.exe --system assets/twro/System \
+  --grf-tool build/tools/Release/ro_grf_tool.exe --grf assets/twro/data.grf > build/ui_partials.tsv
+python tools/datagen/build_hat_effects.py --lub-tool build/tools/Release/ro_lub_dump.exe --grf assets/twro/data.grf > build/hat_effect_db.tsv
+python tools/datagen/build_pet_db.py --lub-tool build/tools/Release/ro_lub_dump.exe --grf assets/twro/data.grf \
   --evolution assets/twro/System/PetEvolutionCln.lub > build/pet_db.tsv
-python tools/datagen/build_shop_enchant_db.py --lub-tool dist/ro_lub_dump.exe --grf assets/twro/data.grf \
+python tools/datagen/build_shop_enchant_db.py --lub-tool build/tools/Release/ro_lub_dump.exe --grf assets/twro/data.grf \
   --item-db upstream/rathena/db/re/item_db_equip.yml --item-db upstream/rathena/db/re/item_db_etc.yml \
   --item-db upstream/rathena/db/re/item_db_usable.yml > build/shop_enchant_db.tsv
 python tools/datagen/build_item_delays.py --rathena upstream/rathena > build/item_delay_db.tsv
 python tools/datagen/build_mob_elements.py --rathena upstream/rathena > build/mob_element_db.tsv
 
 # 2. 世界地圖與導航，約 1 分鐘
-python tools/datagen/build_world_info.py --lub-tool dist/ro_lub_dump.exe --grf-tool dist/ro_grf_tool.exe \
+python tools/datagen/build_world_info.py --lub-tool build/tools/Release/ro_lub_dump.exe --grf-tool build/tools/Release/ro_grf_tool.exe \
   --grf assets/twro/data.grf --system assets/twro/System --robrowser upstream/roBrowserLegacy \
-  --rathena upstream/rathena --gat-grf assets/twro/data0.grf --gat-grf assets/twro/event.grf \
+  --rathena upstream/rathena --import ro_server/data/import --gat-grf assets/twro/data0.grf --gat-grf assets/twro/event.grf \
   --gat-grf assets/twro/data.grf > build/world_info.tsv
 
 # 3. 傳送 NPC 腳本，再產生小地圖的 NPC 表
 python tools/datagen/build_warper_npc.py --world-info build/world_info.tsv
 python tools/datagen/build_map_npcs.py --rathena upstream/rathena --import ro_server/data/import --out build/map_npcs.tsv
 
+# 3b. 伺服器和遊戲檔不同的可走格
+python tools/datagen/build_server_cells.py --grf-tool build/tools/Release/ro_grf_tool.exe --rathena upstream/rathena \
+  --gat-grf assets/twro/data0.grf --gat-grf assets/twro/event.grf --gat-grf assets/twro/data.grf > build/server_cells.tsv
+
 # 4. 外觀表完成後，產生中文名稱與對話
-python tools/twro_text/build_twro_text.py --lub-tool dist/ro_lub_dump.exe \
+python tools/twro_text/build_twro_text.py --lub-tool build/tools/Release/ro_lub_dump.exe \
   --grf assets/twro/data.grf --grf assets/twro/data0.grf --rathena upstream/rathena \
   --appearance build/appearance_db.json --out build/twro_text.tsv --report build/twro_gaps/no_twro_name.tsv
+
+# 5. 前面的表都完成後，產生外掛用的目錄
+python tools/datagen/build_agent_catalog.py --rathena upstream/rathena --tables build > build/agent_catalog.tsv
 ```
 
 第 3 步會改寫 repo 裡的 `ro_server/data/import/npc/warper_tw.txt`。只想確認它是不是最新，加 `--check`。第 4 步之前要先建立 `build/twro_gaps/`。
@@ -171,7 +180,7 @@ python tools/twro_text/build_twro_text.py --lub-tool dist/ro_lub_dump.exe \
 
 client 從 `appearance_db.json` 所在的資料夾找其他 TSV，所以全部放在同一個資料夾。在 repo 內執行時是 `build/`。
 
-`cmake --install` 只會安裝 `map_npcs.tsv`（建置時自動產生）、封包長度表，以及 `build_appearance.py`、`build_map_npcs.py` 兩支腳本。要讓 `dist/` 獨立運作，把 `build/appearance_db.json` 和其餘 `build/*.tsv` 一起複製過去。漏掉某張表時，client 仍可啟動，只有對應的功能缺資料。
+`cmake --install` 把 `build/` 裡 client 會讀的表裝進 `dist/data/tables/`，沒有產生的就略過（[110](../../1-guide/110-dist-layout.md)）。`skill_list.tsv` 和稽核報告只在產生時用，不會裝。漏掉某張表時，client 仍可啟動，只有對應的功能缺資料。
 
 ### 2.4 什麼時候要重跑
 
@@ -253,6 +262,8 @@ client 從 `appearance_db.json` 所在的資料夾找其他 TSV，所以全部�
 
 產生 `world_info.tsv`，給世界地圖、導航、成就、出席獎勵、聲望視窗和小地圖的城鎮圖示使用。
 
+twRO 的傳點和伺服器去處不同時以伺服器為準（`without_other_ends`，目前 5 條，執行時會列出來）；留著的話 GPS 會在兩張地圖之間來回走。`--import` 加上 ro_server 自己的傳點。
+
 | 參數 | 說明 |
 | --- | --- |
 | `--lub-tool`、`--grf-tool` | 必填 |
@@ -289,6 +300,17 @@ client 從 `appearance_db.json` 所在的資料夾找其他 TSV，所以全部�
 | `--out FILE` | 必填 |
 
 CMake 建置時會自動執行。隱形的 NPC、沒有座標的腳本，以及在 `OnInit` 裡把自己關掉的 NPC 不列入。最後一項是推論，活動期間它們可能會出現。說明見 [335](../../3-features/33-ui/335-minimap-markers.md)。
+
+### 3.5.1 外掛用的目錄：`build_agent_catalog.py`
+
+產生 `agent_catalog.tsv`，`ro_client` 啟動外掛時讀它，回答外掛查名稱和資料的要求（`ro_client/src/game_api/agent_catalog.hpp`）。內容是 client 其他表沒有的東西：怪物的種族、體型與等級，物品的重量、洞數與價格，技能的 HP／AP 消耗與範圍，寵物和生命體的飼料，以及地面技能屬於哪一招。
+
+| 參數 | 說明 |
+| --- | --- |
+| `--rathena DIR` | 必填，讀 `db/re` 與 `db/import` |
+| `--tables DIR` | 中文名稱來源：`skill_list.tsv`、`twro_text.tsv`、`ui_partials.tsv`、`world_info.tsv`。少了哪張，那一類就沒有中文名 |
+
+沒有這個檔案時遊戲照常執行，但外掛的 `query.catalog` 會回 `Unsupported`，種族、重量和價格都是未知。
 
 ### 3.6 編譯進 client 的表
 
@@ -382,7 +404,7 @@ flowchart LR
 | `--model-ground FILE` | 同 `--model` | 只用在地面 |
 | `--out FILE` | `assets/hd/<地圖>-hd.grf` | `--all-maps` 時是 `all-hd.grf` |
 | `--assets DIR` | `assets/twro` | |
-| `--grf-tool FILE` | 自動尋找 | 依序找 `build/tools/Release/`、`build/tools/`、`dist/`、PATH |
+| `--grf-tool FILE` | 自動尋找 | 依序找 `build/tools/Release/`、`build/tools/`、PATH |
 | `--pad N` | 8 | 補邊寬度 |
 | `--pad-ground`、`--pad-model` | `wrap`、`reflect` | 另有 `edge`、`none`。水面用 `--pad-ground` |
 | `--alpha` | `model` | 或 `lanczos` |
@@ -411,7 +433,7 @@ flowchart LR
 | `check_readmes.py` | 檢查每個資料夾都有 README.md，而且寫到底下每個檔案 | `[--upstream DIR] [資料夾…]`。有缺就回傳 1 |
 | `check_urls.py` | 檢查外部網址，同一站的請求之間會停頓 | `--all` 加上封存文件。有頁面消失時回傳 1 |
 
-`build_job_paths.py` 讀 `dist/twro_text.tsv`，`build_job_guide.py` 還讀 `dist/ui_partials.tsv`，要先完成 §2.2 並複製到 `dist/`。
+`build_job_paths.py` 讀 `build/twro_text.tsv`，`build_job_guide.py` 還讀 `build/ui_partials.tsv`，要先完成 §2.2。
 
 238 的產生內容放在文件的標記之間，標記外手寫的文字不會動。改好文件後執行：
 
@@ -483,7 +505,7 @@ python tools/docs/build_index.py
 | `login_control_case.py` | 登入與選角畫面的控制 | — | — |
 | `m43_flows_case.py` | 商店、卡普拉、隊伍、交易、擺攤，兩個 server 對照 | — | `--a-user`（必填）、`--a-char-id`（必填）、`--b-user`（必填）、`--b-char-id`（必填）、`--party-name`（`M43Check`）、`--steps`（`shop,kafra,party,trade,vending`）、`--port` |
 | `m43_social_case.py` | 公會、聊天、好友等步驟，由上一支載入，不能單獨執行 | — | — |
-| `manual_shots_case.py` | 使用手冊截圖 | `--client` `dist/ro_client.exe`、`--cwd` repo 根目錄、`--out` `assets/manual`、`--user` `skilltest1`、`--char-name` `SkillTest1`、`--char-id` `150008` | `--studio`（`dist/ro_studio.exe`）、`--port`、`--phases`（`offline,login,game,studio`）、`--steps`（`items,hud,camera,windows,skills,settings,kafra,shop,storage,emote,escape,ground_item,field`） |
+| `manual_shots_case.py` | 使用手冊截圖 | `--client` `dist/ro_client.exe`、`--cwd` repo 根目錄、`--out` `assets/manual`、`--user` `skilltest1`、`--char-name` `SkillTest1`、`--char-id` `150008` | `--studio`（`dist/studio/ro_studio.exe`）、`--port`、`--phases`（`offline,login,game,studio`）、`--steps`（`items,hud,camera,windows,skills,settings,kafra,shop,storage,emote,escape,ground_item,field`） |
 | `memorial_case.py` | 雙人副本 | — | `--leader`（`skilltest3`）、`--leader-id`（`150011`）、`--leader-account`（`2000008`）、`--member`（`skilltest4`）、`--member-id`（`150012`）、`--port` |
 | `minimap_marks_case.py` | 小地圖標記與名稱 | `--user` `skilltest8`、`--char-name` `SkillTest8`、`--char-id` `150016` | `--field`（`prt_fild09`） |
 | `mount_case.py` | 騎乘外觀，兩個 client 互看 | — | `--rider`（必填）、`--rider-char-id`（必填）、`--watcher`（必填）、`--watcher-char-id`（必填）、`--map`（`prt_fild01`）、`--cell`（`226,167`）、`--jobs`（`4256,4054,7`）、`--restore-job`（`4046`）、`--settle-s`（`1.5`） |
@@ -491,7 +513,7 @@ python tools/docs/build_index.py
 | `no_gemstone_case.py` | 免魔力礦石 NPC | `--client` `dist/ro_client.exe`、`--cwd` repo 根目錄、`--user` `skilltest1`、`--char-name` `SkillTest1`、`--char-id` `150008` | `--logins`（`1`）、`--reload`、`--no-hocus` |
 | `npc_links_case.py` | NPC 對話的連結 | `--user` `skilltest9`、`--char-id` `150017` | — |
 | `npc_markup_case.py` | NPC 對話的樣式標籤 | `--user` `skilltest1`、`--char-id` `150008` | — |
-| `npc_menu_scroll_case.py` | 很長的 NPC 選單可以捲動，最後一項點得到 | `--client`、`--cwd`、`--out` 必填 | `--user`、`--password`、`--char-id`、`--port`（`7900`）、`--appearance`（`dist/appearance_db.json`） |
+| `npc_menu_scroll_case.py` | 很長的 NPC 選單可以捲動，最後一項點得到 | `--client`、`--cwd`、`--out` 必填 | `--user`、`--password`、`--char-id`、`--port`（`7900`）、`--appearance`（`dist/data/tables/appearance_db.json`） |
 | `readme_shots_case.py` | README 圖片 | `--client` `dist/ro_client.exe` | `--server`（`build/ro_server` 的 Release 執行檔）、`--steps`（全部步驟）、`--publish`、`--drop` |
 | `scrollbar_case.py` | 捲軸拖曳 | `--user` `skilltest1`、`--char-id` `150008` | `--steps`（`bag,skill,shop`） |
 | `skill_case.py` | 單一技能從按鍵到特效的完整過程 | `--user` 必填、`--password` 必填、`--char-id` 必填 | `--packet-lengths`、`--skills`（`14:10`）、`--job`（`2`）、`--restore-job`（`4046`）、`--mob`（`1002`）、`--watch-s`（`4.0`）、`--mute` |
@@ -629,7 +651,7 @@ flowchart LR
 | --- | --- |
 | `--appearance FILE` | `build/appearance_db.json` |
 | `--rathena DIR` | `upstream/rathena` |
-| `--twro-items FILE` | `dist/ui_partials.tsv`，只選 twRO 有的裝備 |
+| `--twro-items FILE` | `build/ui_partials.tsv`，只選 twRO 有的裝備 |
 | `--notes FILE` | 測試總帳的手寫註記。這個檔案沒有附在公開版，要自己指定 |
 | `--old-plan FILE` | `build/skill_list.tsv`，標出條件有變的案例 |
 | `--old-results FILE` | `assets/skill-test/full2/results.tsv` |
@@ -650,7 +672,7 @@ C++ 程式的圖示寫到 `tools/icons/<程式名>.ico`，CMake 的 `ro_install_
 
 ## 12. 建置、命令列與驗證
 
-腳本不需要建置。要用到的執行檔在 `dist/` 或 `build/tools/Release/`，選項見 [256 §2.3](256-command-line-tools-design.md#23-建置)。參數以上面的表格為準，有命名參數的腳本也可以執行 `python 腳本 --help`；只收位置參數的腳本請看檔案開頭的說明。
+腳本不需要建置。要用到的執行檔在 `build/tools/Release/`，選項見 [256 §2.3](256-command-line-tools-design.md#23-建置)。參數以上面的表格為準，有命名參數的腳本也可以執行 `python 腳本 --help`；只收位置參數的腳本請看檔案開頭的說明。
 
 確認腳本本身和進 Git 的產物：
 
@@ -677,4 +699,3 @@ python tools/docs/build_index.py --check
 - `gen_packet_lengths.py` 只支援 MSVC，其他系統可以使用 repo 內已經產生的表。
 - `build_hd_pack.py` 只支援 CUDA。
 - 情境腳本多半寫死測試帳號、角色和地點，資料庫裡沒有這些角色時要先建立，或用參數指定。
-- `cmake --install` 不會安裝大部分的 TSV，要自己複製。

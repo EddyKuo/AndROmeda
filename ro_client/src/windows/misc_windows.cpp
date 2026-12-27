@@ -1,5 +1,8 @@
 #include "windows/misc_windows.hpp"
+
+#include "windows/item_source.hpp"
 #include "ui/text_colour.hpp"
+#include "windows/item_tooltip.hpp"
 
 #include "ui/chat_tabs.hpp"
 
@@ -284,6 +287,10 @@ void PlayerViewWindow::refresh(const WindowContext& ctx) {
         panel.label(ctx.text, lx + 4, y + 7, slot.name, dim, 12);
         if (found) {
             put_icon(panel, ctx, found->item_id, lx + 92, y + 1);
+            panel.item(lx, y, list_w, row_h - 2,
+                       {.item_id = found->item_id, .refine = found->refine, .grade = found->grade,
+                        .identified = found->identified, .cards = found->cards, .type = found->type,
+                        .location = found->location});
             std::string name = refine_prefix(found->refine) + ctx.name(found->item_id);
             if (!found->identified) name += "（未鑑定）";
             panel.label(ctx.text, lx + 122, y + 1, name, found->damaged ? red : white, 12);
@@ -337,6 +344,7 @@ void SwitchEquipWindow::refresh(const WindowContext& ctx, double now_ms) {
             const auto* item = ctx.item_at(index);
             const std::uint32_t id = item ? item->item_id : 0;
             put_icon(panel, ctx, id, pad + 104, y + 1);
+            if (item) panel.item(pad, y, w - 2 * pad, row_h - 2, item_tooltip::source_of(*item));
             panel.label(ctx.text, pad + 134, y + 7,
                         item ? refine_prefix(item->refine) + ctx.name(id) : "#" + std::to_string(index), white, 12);
             // onSwitchEquipUnEquip: a double-click takes it out.
@@ -364,25 +372,29 @@ void SwitchEquipWindow::on_hot(const Hot& hot, int clicks, const WindowContext& 
 void ItemCompareWindow::refresh(const WindowContext& ctx) {
     if (!item_) return;
     // The item may have moved (worn, dropped): use the bag's copy.
-    const auto* now = ctx.item_at(item_->index);
-    if (!now || now->item_id != item_->item_id) {
-        panel.place.visible = false;
-        return;
+    if (in_bag_) {
+        const auto* now = ctx.item_at(item_->index);
+        if (!now || now->item_id != item_->item_id) {
+            panel.place.visible = false;
+            return;
+        }
+        item_ = *now;
     }
-    item_ = *now;
     const auto& item = *item_;
     // Equipment.isInEquipList(item.location): what is worn where it goes.
     std::vector<const ro::protocol::InventoryItem*> worn;
     if (ctx.inventory) {
         for (const auto& [index, other] : *ctx.inventory) {
-            if (index != item.index && other.wear_state && (other.wear_state & item.location)) worn.push_back(&other);
+            if (!(in_bag_ && index == item.index) && other.wear_state && (other.wear_state & item.location)) worn.push_back(&other);
         }
     }
     // review client#32: dirty_ (show) or a change of this item or of what is
     // worn there redraws; otherwise the last drawing stays.
     const auto item_key = [](const ro::protocol::InventoryItem& it) {
         return std::to_string(it.index) + ":" + std::to_string(it.item_id) + ":" + std::to_string(it.refine) + ":" +
-               std::to_string(int(it.identified)) + ":" + std::to_string(it.location) + ":" + std::to_string(it.type);
+               std::to_string(int(it.identified)) + ":" + std::to_string(it.location) + ":" + std::to_string(it.type) + ":" +
+               std::to_string(it.cards[0]) + "," + std::to_string(it.cards[1]) + "," + std::to_string(it.cards[2]) + "," +
+               std::to_string(it.cards[3]);
     };
     std::string key = item_key(item);
     for (const auto* other : worn) key += "/" + item_key(*other);
@@ -390,7 +402,7 @@ void ItemCompareWindow::refresh(const WindowContext& ctx) {
     dirty_ = false;
     drawn_ = key;
     constexpr int col_w = 230, card_h = 92;
-    const int w = 2 * pad + 2 * col_w + 8;
+    const int w = width;
     const int h = title_h + 8 + std::max<int>(1, int(worn.size())) * (card_h + 4) + 34;
     panel.begin(ctx.text, w, h, "物品比較", "");
     auto& out = panel.canvas();
@@ -399,6 +411,7 @@ void ItemCompareWindow::refresh(const WindowContext& ctx) {
         frame(out, x, y, col_w, card_h, slot_edge);
         panel.label(ctx.text, x + 6, y + 4, heading, gold, 12);
         put_icon(panel, ctx, it.item_id, x + 6, y + 22);
+        panel.item(x, y, col_w, card_h, item_tooltip::source_of(it));
         std::string name = refine_prefix(it.refine) + ctx.name(it.item_id);
         if (!it.identified) name += "（未鑑定）";
         panel.label(ctx.text, x + 38, y + 22, name, white, 12);
@@ -406,6 +419,9 @@ void ItemCompareWindow::refresh(const WindowContext& ctx) {
         static const char* const types[] = {"", "", "", "", "防具", "武器", "", "", "", "", "彈藥", "", "影子裝備"};
         const char* type = it.type < std::size(types) ? types[it.type] : "";
         panel.label(ctx.text, x + 38, y + 58, std::string("類型：") + (*type ? type : "裝備"), dim, 11);
+        std::string cards;
+        for (const auto id : item_tooltip::card_ids(it.cards)) cards += (cards.empty() ? "卡片：" : "、") + ctx.name(id);
+        if (!cards.empty()) panel.label(ctx.text, x + 38, y + 74, ui::Panel::wrap(ctx.text, cards, col_w - 44, 11).front(), gold, 11);
     };
     card(pad, title_h + 8, item, "這件");
     int y = title_h + 8;
@@ -583,6 +599,7 @@ void MakeSelectionWindow::refresh(const WindowContext& ctx) {
         const bool on = id == selected_;
         fill(out, pad, y, w - 2 * pad, row_h - 2, on ? row_on : ro::Rgba{40, 44, 58, 255});
         put_icon(panel, ctx, id, pad + 2, y);
+        panel.item(pad, y, w - 2 * pad, row_h - 2, {.item_id = id});
         panel.label(ctx.text, pad + 34, y + 6, ctx.name(id), white, 12);
         panel.area(pad, y, w - 2 * pad, row_h - 2, row, int(id));
         y += row_h;

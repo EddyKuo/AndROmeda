@@ -13,6 +13,7 @@
 | 107 | [用 MCP 操作 client 與 server](107-mcp.md) | 讓 Claude Code 等 AI 工具看遊戲狀態、操作 client、管理伺服器 |
 | 108 | [C++ 程式的命令列參數](108-command-line-reference.md) | 每支 C++ 執行檔的所有參數、預設值和範例 |
 | 109 | [C# 程式的命令列參數](109-server-command-line-reference.md) | `ro_server`、`ro_bot`、`ro_diff`、`ro_proxy` 的參數與設定檔 |
+| 110 | [發佈資料夾 `dist/`](110-dist-layout.md) | 裡面放什麼、程式怎麼找檔案、怎麼加上伺服器 |
 
 ![主畫面](../images/hud.jpg)
 
@@ -31,5 +32,21 @@
 | 117 | [盜賊系](11-job-change/117-thief.md) | 十字影武、深淵追跡者 |
 | 118 | [跆拳系](11-job-change/118-taekwon.md) | 天帝、契靈士 |
 | 119 | [其他擴充職業](11-job-change/119-expanded.md) | 流浪忍者、疾風忍者、夜行使、終極初學者、魂靈師 |
+
+## 12 用 ro-agent 練功
+
+從初學者練到 Job 50 和二轉的練功點、打法、買賣、裝備、穩定打寶和設定檔寫法，清單在 [12 用 ro-agent 練功](12-agent-leveling/README.md)。
+
+## 13 練功地圖
+
+每種職業單練和組隊各等級段去哪張圖，清單在 [13 練功地圖](13-training-maps/README.md)。
+
+## 14 初學者與經驗任務
+
+初學者 1 到 99 級去哪裡，以及哪些任務可以一直解來升級，在 [14 初學者與經驗任務](14-exp-quests/README.md)。
+
+## 15 ro-agent 的練功路線
+
+ro-agent 自己從 60 級練到 275 級會去哪些圖、怎麼進幻影圖，在 [15 ro-agent 的練功路線](15-agent-routes/README.md)。
 
 [回文件總索引](../README.md)

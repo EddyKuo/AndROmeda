@@ -1,0 +1,626 @@
+# 流氓二轉。格式見 README.md；多出來的欄位：
+#   when.region     同一張圖裡用座標分區。in_rogue 的房間互不相通，只靠傳送
+#   answers.ask     那一題的題目。選項在別題也是正解時，要先對題目再選
+#   when.guess      任務編號分不出是哪位前輩時，猜是這一條路。看過前一個編號就只試那一條；程式重開過就一條一條試，
+#                   被 NPC 打發走（retry 次）就換下一條。見 README.md
+# 中文是 client 實際畫出來的字：選單的中文全遊戲共用一張表，同一句英文以最後一個檔案為準，所以少數和 jobs2_rogue.tsv 不同
+# （例如「安東尼奧」後面沒有英文、「是的，我準備好了。」）。
+job: Rogue
+name: 流氓
+from: Thief
+quest_ids: [2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025, 2026, 2027]
+script: npc/jobs/2-2/rogue.txt
+ready: true
+player: 準備 10,000 Zeny 和 30 瓶以上的回復藥水，背包留 1 格空位，材料另計。
+pre:
+  skill_points: 0
+  job_level: 40        # 50 時給 3 洞的長柄短劍，40 到 49 給 2 洞的
+  sex: any
+  other: []
+  bring: []
+  empty_handed: false  # 沒有負重條件
+  free_slots: 1
+  zeny: 10000          # 交材料時一起收的申請費，別的地方要買材料另外算
+state_rules: |
+  2017 考過筆試；2018、2019、2020、2021 是四組材料；2022、2023、2024、2025 是四位前輩；2026 在闖地道或已闖過；2027 完成。
+  還沒考過筆試時沒有任何編號。in_rogue 不能瞬移、不能存檔，死掉或斷線都回自己的存檔點，任務進度不會退。
+  兩件事編號看不出來：
+  1. 交完材料後編號不變，要再跟司馬斯拉托說一次話才會派前輩。所以拿到 2018 到 2020 時，如果材料不齊，先去跟他說一次話：
+     他說「我看看……該把你派去找誰呢……？」並派人，就是已經交過；他列出清單，就是真的還沒交。
+  2. 2026 分不出是哪位前輩、地道過了沒。先找馬基：過了會直接轉職；她只說「嘿呦……加油啊。」就是還沒過。
+     agent 記得 2022 到 2025 出現過哪一個（when.guess）。程式重開過就四個都去問：不是你的那位會說你不是流氓公會的人，
+     是你的那位會問「重新測驗」。四位都不是，就是地道已經過了，去找馬基。
+steps:
+- name: 馬基的筆試
+  when: {no_quest: true}
+  do: talk
+  npc: {name: 馬基, unit: 流氓 工會員, map: in_rogue, x: 363, y: 122, touch: false}   # 第一次見面時對話框寫「流氓 工會員」
+  nearest_town: cmd_fild07
+  retry: 8
+  path:
+  - 傳送師落在 cmd_fild07 147,370，走到 196,117（約 275 格），踩 193,117 的傳送點，進到 in_rogue 379,46
+  - 到下層的傳送點 [[379, 46], [384, 46], [384, 40], [377, 40], [377, 36], [384, 36], [384, 34], [376, 34]]，踩 375,34，到 380,125
+  - 到馬基旁邊 [[380, 125], [385, 125], [385, 122], [370, 122], [370, 129], [365, 129], [365, 123], [364, 122], [364, 121]]
+  how: |
+    十題隨機一套，共三套，要 90 分以上，最多錯一題。沒過可以馬上再考，沒有懲罰。
+    先對 ask 再選：第 1 套第 6 題的「隱匿」、第 3 套第 3 題的「夢羅克」、第 3 套第 4 題的「艾爾貝塔」是別題的正解，在這幾題是錯的。
+    夢羅克遺址 86,103 的地痞只是給線索，不用找。
+  answers:
+  - {zh: "我準備好了。", en: "I'm ready."}
+  # 第 1 套
+  - {set: 1, ask: "1. 請選出學習潛遁所需要的技能。", ask_en: "1. Choose the skill necessary for learning Stalk.", zh: "隱匿", en: "Hiding", source: "rogue.txt:216"}
+  - {set: 1, ask: "2. 商人10級的低價買進技能，與流氓10級的強制減價技能相比，流氓能多打幾%的折扣？", ask_en: "2. In comparison to the Merchant's Level 10", zh: "1 %", en: "1 %", source: "rogue.txt:222"}
+  - {set: 1, ask: "3. 下列何者是偷錢技能的正確說明？", ask_en: "3. What is the correct description for the skill, Mug", zh: "從魔物身上偷Zeny", en: "Steal Zeny from monsters", source: "rogue.txt:228"}
+  - {set: 1, ask: "4. 發動流氓天國技能需要幾名流氓？", ask_en: "4. How many Rogues does it require", zh: "2名流氓", en: "2 Rogues", source: "rogue.txt:234"}
+  - {set: 1, ask: "5. 請選出卸除頭盔5級後可以學習的技能。", ask_en: "5. Choose the skill that you can learn at", zh: "卸除盾牌", en: "Divest Shield", source: "rogue.txt:240"}
+  - {set: 1, ask: "6. 請選出可以讓使用者在隱匿狀態下移動的技能。", ask_en: "6. Choose the skill which allows", zh: "潛遁", en: "Stalk", source: "rogue.txt:246"}
+  - {set: 1, ask: "7. 請選出可以提高持有者命中率的卡片。", ask_en: "7. Choose the card that increases", zh: "木乃伊卡片。", en: "Mummy Card.", source: "rogue.txt:252"}
+  - {set: 1, ask: "8. 用插了螃蟹卡片（對火屬性傷害增加20%）的武器攻擊時，哪一種魔物受到的傷害會比較高？", ask_en: "8. Choose the monster that receives more damage when", zh: "長老樹精", en: "Elder Willow", source: "rogue.txt:258"}
+  - {set: 1, ask: "9. 使用短劍時，二刀連擊需要消耗多少SP？", ask_en: "9. How much SP does the skill Double Attack", zh: "被動技能，不消耗SP。", en: "Passive skill, no SP required.", source: "rogue.txt:264"}
+  - {set: 1, ask: "10. 請選出在拜蘭島地下城最有效率的短劍。", ask_en: "10. Choose the most efficient dagger", zh: "風屬性笨拙短劍", en: "Wind Main-Gauche", source: "rogue.txt:270"}
+  # 第 2 套
+  - {set: 2, ask: "1. 哪一種魔物會掉落有洞的長柄短劍？", ask_en: "1. Which monster drops a slotted Gladius?", zh: "犬妖", en: "Kobold", source: "rogue.txt:277"}
+  - {set: 2, ask: "2. 哪一種魔物會掉落有洞的笨拙短劍？", ask_en: "2. Which monster drops a slotted Main-Gauche?", zh: "蜂兵", en: "Hornet", source: "rogue.txt:283"}
+  - {set: 2, ask: "3. 請選出能製作特殊藥水的職業。", ask_en: "3. Choose the class that is able to create", zh: "鍊金術師", en: "Alchemist", source: "rogue.txt:289"}
+  - {set: 2, ask: "4. 請選出流氓不能使用的武器。", ask_en: "4. Choose the weapon that Rogues", zh: "卡塔勒拳刃", en: "Katar", source: "rogue.txt:295"}
+  - {set: 2, ask: "5. 請選出魔物蚯蚓的屬性。", ask_en: "5. Choose the property that the monster Hode", zh: "地", en: "Earth", source: "rogue.txt:301"}
+  - {set: 2, ask: "6. 請選出無法馴服成可愛寵物的魔物。", ask_en: "6. Choose the monster that is unable to be tamed", zh: "克瑞米", en: "Creamy", source: "rogue.txt:307"}
+  - {set: 2, ask: "7. 請選出被火屬性短劍攻擊時，受到傷害較高的魔物。", ask_en: "7. Choose the monster that receives more damage from", zh: "榔頭哥布靈", en: "Hammer Goblin", source: "rogue.txt:313"}
+  - {set: 2, ask: "8. 請選出沒有公會城堡的城鎮。", ask_en: "8. Choose the town that doesn't have", zh: "艾爾貝塔", en: "Alberta", source: "rogue.txt:319"}
+  - {set: 2, ask: "9. 請選出會掉落藍色藥草的植物。", ask_en: "9. Choose the plant that drops Blue Herbs.", zh: "藍草", en: "Blue Plant", source: "rogue.txt:325"}
+  - {set: 2, ask: "10. 請選出不是不死屬性的魔物。", ask_en: "10. Choose the monster that does not have", zh: "吸血蝙蝠", en: "Familiar", source: "rogue.txt:338"}
+  # 第 3 套
+  - {set: 3, ask: "1. 盜賊把殘影練到滿級時，迴避率會提高多少%？", ask_en: "1. By what percentage is the flee rate", zh: "30", en: "30", source: "rogue.txt:345"}
+  - {set: 3, ask: "2. 請選出能識破使用隱匿或偽裝技能角色的魔物。", ask_en: "2. Choose the monster that detects", zh: "艾斯蜘蛛", en: "Argos", source: "rogue.txt:351"}
+  - {set: 3, ask: "3. 請選出盜賊轉職成流氓的地點。", ask_en: "3. Choose the location where Thieves", zh: "發樂斯燈塔島", en: "Paros Lighthouse", source: "rogue.txt:357"}
+  - {set: 3, ask: "4. 初學者要在哪個城鎮轉職成盜賊？", ask_en: "4. In which town can Novices", zh: "夢羅克", en: "Morocc", source: "rogue.txt:363"}
+  - {set: 3, ask: "5. 請選出不會影響DEX能力值的卡片。", ask_en: "5. Choose the card that does not affect", zh: "木乃伊卡片", en: "Mummy Card", source: "rogue.txt:369"}
+  - {set: 3, ask: "6. 那麼，當流氓到底酷在哪裡？", ask_en: "6. So what's cool about being a Rogue?", zh: "超級屌啊。", en: "Being totally badass.", source: "rogue.txt:375"}
+  - {set: 3, ask: "7. 盜賊什麼時候可以轉職成流氓？", ask_en: "7. When is it possible to change jobs", zh: "職業等級40時", en: "At Job Level 40", source: "rogue.txt:381"}
+  - {set: 3, ask: "8. 你想把頭髮染成藍色，要去哪個城鎮的哪個方向？以12點鐘方向為北方。", ask_en: "8. You want to dye your hair blue.", zh: "普隆德拉，7點鐘方向", en: "Prontera, 7 o'clock", source: "rogue.txt:394"}
+  - {set: 3, ask: "9. 請選出盜賊轉職任務需要的香菇。", ask_en: "9. Choose the mushroom that is required", zh: "惡臭香菇", en: "Orange Gooey Mushroom", source: "rogue.txt:400"}
+  - {set: 3, ask: "10. 請選出對流氓最沒幫助的卡片。", ask_en: "10. Choose the card that least benefits", zh: "長老樹精卡片", en: "Elder Willow Card", source: "rogue.txt:411"}
+  never:
+  - {zh: "等一下，我還要準備！", en: "Hold on, I need to get ready!"}
+  next: {quest: 2017}
+  source: rogue.txt:57-470
+- name: 向司馬斯拉托領材料清單
+  when: {quest: 2017}
+  do: talk
+  npc: {name: 司馬斯拉托, unit: 司馬斯拉托, map: in_rogue, x: 376, y: 23, touch: false}
+  nearest_town: cmd_fild07
+  path:
+  - 從外面進來 [[379, 46], [384, 46], [384, 42], [378, 42], [369, 33], [369, 25], [376, 25]]
+  - 從馬基那裡過來先走 [[363, 121], [365, 123], [365, 129], [370, 129], [370, 122], [385, 122], [385, 125], [376, 125]]，踩 375,125 到 379,33，再走 [[379, 33], [384, 33], [384, 36], [369, 36], [369, 25], [376, 25]]
+  answers: []
+  how: 隨機抽一組，抽中後不能換。機率是 5/15、5/15、4/15、1/15，對應 2018、2019、2020、2021。
+  next: {quest_any: [2018, 2019, 2020, 2021]}
+  source: rogue.txt:492-700,936-972
+- name: 交材料和 10,000 zeny（第 1 組）
+  when: {quest: 2018, has: {510: 6, 932: 10, 957: 10, 958: 10}, zeny: 10000}
+  do: talk
+  npc: {name: 司馬斯拉托, unit: 司馬斯拉托, map: in_rogue, x: 376, y: 23, touch: false}
+  nearest_town: cmd_fild07
+  answers: []
+  how: |
+    第一次說話收走材料和 10,000 zeny，編號不變。關掉後再說一次（下一步），他才隨機派一位前輩（各 1/3）。
+    材料或錢不夠時只會再唸一次清單，不會收東西。
+  source: rogue.txt:736-842,974-1015
+- name: 交材料和 10,000 zeny（第 2 組）
+  when: {quest: 2019, has: {511: 10, 910: 10, 926: 10, 964: 10}, zeny: 10000}
+  do: talk
+  npc: {name: 司馬斯拉托, unit: 司馬斯拉托, map: in_rogue, x: 376, y: 23, touch: false}
+  nearest_town: cmd_fild07
+  answers: []
+  source: rogue.txt:736-842,974-1015
+- name: 交材料和 10,000 zeny（第 3 組）
+  when: {quest: 2020, has: {508: 10, 948: 10, 935: 10, 940: 10}, zeny: 10000}
+  do: talk
+  npc: {name: 司馬斯拉托, unit: 司馬斯拉托, map: in_rogue, x: 376, y: 23, touch: false}
+  nearest_town: cmd_fild07
+  answers: []
+  source: rogue.txt:736-842,974-1015
+- name: 交 17 種材料和 10,000 zeny
+  when: {quest: 2021, has: {915: 5, 713: 5, 1002: 5, 953: 5, 507: 5, 919: 5, 715: 5, 913: 5, 904: 5, 942: 5, 528: 5, 914: 5, 705: 5, 916: 5, 917: 5, 908: 5, 945: 5}, zeny: 10000}
+  do: talk
+  npc: {name: 司馬斯拉托, unit: 司馬斯拉托, map: in_rogue, x: 376, y: 23, touch: false}
+  nearest_town: cmd_fild07
+  answers: []
+  how: 一次就收走，並固定派到海勒曼梭那條路。會多給一張破舊書頁 1097，後面用不到。
+  gives: [{item: 1097, count: 1}]
+  next: {quest: 2025}
+  source: rogue.txt:658-735
+- name: 問司馬斯拉托要去找誰
+  # 材料交了沒，編號看不出來。剛拿到清單、剛交完、或程式剛開時都先問這一次；他只唸清單就是還沒交，之後才去收集
+  when: {quest_any: [2018, 2019, 2020], guess: 2017}
+  do: talk
+  npc: {name: 司馬斯拉托, unit: 司馬斯拉托, map: in_rogue, x: 376, y: 23, touch: false}
+  nearest_town: cmd_fild07
+  retry: 1
+  answers: []
+  next: {quest_any: [2022, 2023, 2024]}
+  source: rogue.txt:736-842,974-1015
+- name: 收集申請費和材料（第 1 組，機率 5/15）
+  when: {quest: 2018}
+  do: gather
+  zeny: 10000         # 錢不夠時先打怪賺，夠了才去交
+  items:
+  - item: 510   # 藍色藥草
+    count: 6
+    from:
+    # 沒有一張圖超過 9 株，所以寫 few: true。前三張圖的怪 Lv21-38，藍草 6 分鐘重生，輪流採；mjolnir_05 有 Lv65 的怪，不去
+    - {monster: 1079, name: 藍草, map: mjolnir_02, amount: 6, chance_pct: 27.5, few: true}
+    - {monster: 1079, name: 藍草, map: mjolnir_01, amount: 5, chance_pct: 27.5, few: true}
+    - {monster: 1079, name: 藍草, map: gef_fild02, amount: 4, chance_pct: 27.5, few: true}
+    shop: ~
+    note: "沒有商店賣。植物數量少，三張圖輪流撿，也可以花錢跟玩家買"
+  - item: 932   # 死人遺骨
+    count: 10
+    from:
+    - {monster: 1028, name: 邪骸士兵, map: pay_dun01, amount: 53, chance_pct: 27.5, chance_at_base55: 13.75, lv: 34}
+    - {monster: 1152, name: 邪骸獸人, map: orcsdun02, amount: 50, chance_pct: 17.5, chance_at_base55: 17.5, lv: 53}
+    - {monster: 1016, name: 邪骸弓箭手, map: moc_pryd02, amount: 31, chance_pct: 22.5, chance_at_base55: 20.25, lv: 50}
+    shop: ~
+  - item: 957   # 亡者指甲
+    count: 10
+    from:
+    - {monster: 1015, name: 腐屍, map: pay_dun00, amount: 40, chance_pct: 90, chance_at_base55: 45, lv: 17}
+    - {monster: 1015, name: 腐屍, map: gef_dun01, amount: 25, chance_pct: 90, chance_at_base55: 45, lv: 17}
+    shop: ~
+  - item: 958   # 亡者牙齒
+    count: 10
+    from:
+    - {monster: 1036, name: 綠腐屍, map: gef_dun01, amount: 40, chance_pct: 30, chance_at_base55: 27, lv: 61}
+    - {monster: 1036, name: 綠腐屍, map: ayo_dun01, amount: 48, chance_pct: 30, chance_at_base55: 27, lv: 61}
+    - {monster: 1036, name: 綠腐屍, map: nameless_n, amount: 40, chance_pct: 30, chance_at_base55: 27, lv: 61}
+    shop: ~
+    note: "gef_dun01 同時有腐屍，可以一起湊亡者指甲"
+  source: rogue.txt:511,655
+- name: 收集申請費和材料（第 2 組，機率 5/15）
+  when: {quest: 2019}
+  do: gather
+  zeny: 10000
+  items:
+  - item: 511   # 綠色藥草
+    count: 10
+    from:
+    - {monster: 1007, name: 綠棉蟲, map: prt_fild08, amount: 77, chance_pct: 30, chance_at_base55: 15, lv: 6}
+    - {monster: 1007, name: 綠棉蟲, map: pay_fild03, amount: 130, chance_pct: 30, chance_at_base55: 15, lv: 6}
+    - {monster: 1007, name: 綠棉蟲, map: prt_fild06, amount: 149, chance_pct: 30, chance_at_base55: 15, lv: 6}
+    shop: ~
+  - item: 910   # 加勒結晶
+    count: 10
+    from:
+    - {monster: 1094, name: 蝸牛, map: prt_fild04, amount: 111, chance_pct: 20, chance_at_base55: 10, lv: 19}
+    - {monster: 1392, name: 直升機哥布靈, map: prt_fild11, amount: 50, chance_pct: 27.5, chance_at_base55: 22, lv: 48}
+    - {monster: 1066, name: 螃蟹, map: iz_dun01, amount: 60, chance_pct: 15, chance_at_base55: 10.5, lv: 45}
+    shop: {name: 商人, map: geffen_in, x: 74, y: 144, price: 30}   # lhz_in03 249,24 也有賣
+  - item: 926   # 蛇鱗
+    count: 10
+    from:
+    - {monster: 1025, name: 青蛇, map: pay_fild02, amount: 142, chance_pct: 80, chance_at_base55: 40, lv: 18}
+    - {monster: 1025, name: 青蛇, map: pay_fild08, amount: 31, chance_pct: 80, chance_at_base55: 40, lv: 18}
+    - {monster: 1025, name: 青蛇, map: pay_fild06, amount: 30, chance_pct: 80, chance_at_base55: 40, lv: 18}
+    shop: ~
+  - item: 964   # 螃蟹外殼
+    count: 10
+    from:
+    - {monster: 1073, name: 卡拉蟹, map: cmd_fild07, amount: 34, chance_pct: 27.5, chance_at_base55: 19.25, lv: 43}
+    - {monster: 1073, name: 卡拉蟹, map: hu_fild06, amount: 35, chance_pct: 27.5, chance_at_base55: 19.25, lv: 43}
+    - {monster: 1073, name: 卡拉蟹, map: cmd_fild02, amount: 27, chance_pct: 27.5, chance_at_base55: 19.25, lv: 43}
+    shop: {name: 紀念品商人, map: comodo, x: 296, y: 125, price: 90}
+    note: "cmd_fild07 就是流氓公會門口那張圖"
+  source: rogue.txt:512,656
+- name: 收集申請費和材料（第 3 組，機率 4/15）
+  when: {quest: 2020}
+  do: gather
+  zeny: 10000
+  items:
+  - item: 508   # 黃色藥草
+    count: 10
+    from:
+    - {monster: 1391, name: 啤酒企鵝, map: cmd_fild02, amount: 40, chance_pct: 17.5, chance_at_base55: 12.25, lv: 45}
+    - {monster: 1391, name: 啤酒企鵝, map: cmd_fild04, amount: 37, chance_pct: 17.5, chance_at_base55: 12.25, lv: 45}
+    - {monster: 1081, name: 黃草, map: moc_fild13, amount: 15, chance_pct: 27.5, chance_at_base55: 13.75, lv: 1}
+    shop: ~
+  - item: 948   # 熊掌
+    count: 10
+    from:
+    - {monster: 1060, name: 大腳熊, map: pay_fild07, amount: 174, chance_pct: 45, chance_at_base55: 22.5, lv: 29}
+    - {monster: 1060, name: 大腳熊, map: mjolnir_01, amount: 23, chance_pct: 45, chance_at_base55: 22.5, lv: 29}
+    shop: ~
+  - item: 935   # 堅硬外殼
+    count: 10
+    from:
+    - {monster: 1011, name: 蒼蠅, map: gef_fild00, amount: 160, chance_pct: 70, chance_at_base55: 35, lv: 5}
+    - {monster: 1042, name: 綠蒼蠅, map: moc_fild13, amount: 140, chance_pct: 45, chance_at_base55: 36, lv: 48}
+    - {monster: 1094, name: 蝸牛, map: prt_fild04, amount: 111, chance_pct: 30, chance_at_base55: 15, lv: 19}
+    shop: ~
+  - item: 940   # 蝗蟲後腿
+    count: 10
+    from:
+    - {monster: 1052, name: 蝗蟲, map: prt_fild07, amount: 203, chance_pct: 80, chance_at_base55: 40, lv: 15}
+    - {monster: 1058, name: 重金屬蝗蟲, map: cmd_fild09, amount: 155, chance_pct: 32.5, chance_at_base55: 32.5, lv: 55}
+    - {monster: 1058, name: 重金屬蝗蟲, map: prt_fild09, amount: 91, chance_pct: 32.5, chance_at_base55: 32.5, lv: 55}
+    shop: ~
+  source: rogue.txt:513,657
+- name: 收集申請費和材料（第 4 組，機率 1/15，17 種）
+  when: {quest: 2021}
+  do: gather
+  zeny: 10000
+  items:
+  - item: 915   # 蛹殼
+    count: 5
+    from:
+    - {monster: 1008, name: 蟲蛹, map: gef_fild07, amount: 134, chance_pct: 70, chance_at_base55: 35, lv: 4}
+    - {monster: 1048, name: 盜蟲卵, map: prt_sewb1, amount: 106, chance_pct: 50, chance_at_base55: 25, lv: 20}
+    shop: ~
+  - item: 713   # 空瓶
+    count: 5
+    from: []
+    shop: {name: 道具商人, map: cmd_fild07, x: 257, y: 126, price: 400}   # geffen_in 77,167 也有賣
+  - item: 1002   # 鐵礦石
+    count: 5
+    from:
+    - {monster: 1008, name: 蟲蛹, map: gef_fild07, amount: 134, chance_pct: 5, chance_at_base55: 2.5, lv: 4}
+    - {monster: 1011, name: 蒼蠅, map: gef_fild00, amount: 160, chance_pct: 2, chance_at_base55: 1, lv: 5}
+    - {monster: 1094, name: 蝸牛, map: prt_fild04, amount: 111, chance_pct: 2, chance_at_base55: 1, lv: 19}
+    shop: ~
+    note: "最難湊的一項。伊甸園市場 paramk 有賣，一個 10,000 zeny，週三休息；入口是 moc_para01 106,38 的人"
+  - item: 953   # 石心
+    count: 5
+    from:
+    - {monster: 1040, name: 巨石怪, map: cmd_fild06, amount: 165, chance_pct: 45, chance_at_base55: 40.5, lv: 61}
+    - {monster: 1129, name: 鬼火, map: pay_dun04, amount: 30, chance_pct: 32.5, chance_at_base55: 22.75, lv: 66}
+    shop: ~
+  - item: 507   # 紅色藥草
+    count: 5
+    from:
+    - {monster: 1078, name: 紅草, map: gef_fild05, amount: 15, chance_pct: 50, chance_at_base55: 25, lv: 1}
+    - {monster: 1078, name: 紅草, map: pay_dun00, amount: 15, chance_pct: 50, chance_at_base55: 25, lv: 1}
+    - {monster: 1014, name: 魔菇, map: pay_fild08, amount: 148, chance_pct: 10, chance_at_base55: 5, lv: 18}
+    shop: ~
+  - item: 919   # 動物外皮
+    count: 5
+    from:
+    - {monster: 1167, name: 小野豬, map: prt_fild07, amount: 67, chance_pct: 45, chance_at_base55: 22.5, lv: 14}
+    - {monster: 1107, name: 沙漠幼狼, map: moc_fild11, amount: 137, chance_pct: 27.5, chance_at_base55: 13.75, lv: 14}
+    shop: {name: 蒐集品商人, map: morocc, x: 171, y: 103, price: 27}   # moc_ruins 93,53 和 81,113 也有賣
+  - item: 715   # 黃色魔力礦石
+    count: 5
+    from:
+    - {monster: 1380, name: 爆鑽傘蜥, map: mjolnir_04, amount: 162, chance_pct: 19.4, chance_at_base55: 13.58, lv: 65}
+    - {monster: 1040, name: 巨石怪, map: cmd_fild06, amount: 165, chance_pct: 1, chance_at_base55: 0.9, lv: 61}
+    shop: ~
+    note: "用錢換最快：在 cmd_fild07 257,126 的道具商人買藍色魔力礦石 717 二十個（一個 450），到斐揚 payon 173,238 找傑依德，每次 2 換 1，先換 10 個紅色 716，再換 5 個黃色。選「把藍色魔力礦石換成紅色！」「把紅色魔力礦石換成黃色！」，再選「能換多少就換多少。」"
+  - item: 913   # 蝙蝠牙
+    count: 5
+    from:
+    - {monster: 1005, name: 吸血蝙蝠, map: moc_pryd01, amount: 72, chance_pct: 27.5, chance_at_base55: 13.75, lv: 24}
+    - {monster: 1005, name: 吸血蝙蝠, map: prt_sewb1, amount: 66, chance_pct: 27.5, chance_at_base55: 13.75, lv: 24}
+    - {monster: 1111, name: 紅蝙蝠, map: in_sphinx1, amount: 76, chance_pct: 15, chance_at_base55: 12, lv: 47}
+    shop: ~
+  - item: 904   # 蠍子尾巴
+    count: 5
+    from:
+    - {monster: 1001, name: 蠍子, map: moc_fild18, amount: 160, chance_pct: 27.5, chance_at_base55: 13.75, lv: 16}
+    - {monster: 1001, name: 蠍子, map: moc_fild11, amount: 41, chance_pct: 27.5, chance_at_base55: 13.75, lv: 16}
+    shop: ~
+  - item: 942   # 猴子尾巴
+    count: 5
+    from:
+    - {monster: 1057, name: 溜溜猴, map: prt_fild03, amount: 127, chance_pct: 45, chance_at_base55: 22.5, lv: 38}
+    - {monster: 1057, name: 溜溜猴, map: ayo_fild02, amount: 82, chance_pct: 45, chance_at_base55: 22.5, lv: 38}
+    shop: ~
+  - item: 528   # 魔物飼料
+    count: 5
+    from:
+    - {monster: 1146, name: 黑狐, map: in_sphinx2, amount: 32, chance_pct: 25, chance_at_base55: 25, lv: 58}
+    shop: {name: 蒐集品商人, map: morocc, x: 171, y: 103, price: 60}   # moc_ruins 93,53 和 81,113 也有賣
+  - item: 914   # 毛
+    count: 5
+    from:
+    - {monster: 1007, name: 綠棉蟲, map: prt_fild08, amount: 77, chance_pct: 70, chance_at_base55: 35, lv: 6}
+    - {monster: 1007, name: 綠棉蟲, map: pay_fild03, amount: 130, chance_pct: 70, chance_at_base55: 35, lv: 6}
+    shop: ~
+  - item: 705   # 三葉幸運草
+    count: 5
+    from:
+    - {monster: 1063, name: 瘋兔, map: prt_fild01, amount: 196, chance_pct: 70, chance_at_base55: 35, lv: 3}
+    - {monster: 1063, name: 瘋兔, map: prt_fild08, amount: 67, chance_pct: 70, chance_at_base55: 35, lv: 3}
+    shop: ~
+  - item: 916   # 羽毛
+    count: 5
+    from:
+    - {monster: 1049, name: 小雞, map: moc_fild12, amount: 65, chance_pct: 70, chance_at_base55: 35, lv: 9}
+    - {monster: 1050, name: 蛋殼小雞, map: moc_fild12, amount: 65, chance_pct: 70, chance_at_base55: 35, lv: 10}
+    - {monster: 1009, name: 禿鷹, map: moc_fild11, amount: 137, chance_pct: 30, chance_at_base55: 15, lv: 12}
+    shop: ~
+  - item: 917   # 鳥指甲
+    count: 5
+    from:
+    - {monster: 1009, name: 禿鷹, map: moc_fild11, amount: 137, chance_pct: 80, chance_at_base55: 40, lv: 12}
+    - {monster: 1009, name: 禿鷹, map: moc_fild12, amount: 39, chance_pct: 80, chance_at_base55: 40, lv: 12}
+    - {monster: 1009, name: 禿鷹, map: moc_fild18, amount: 34, chance_pct: 80, chance_at_base55: 40, lv: 12}
+    shop: ~
+  - item: 908   # 青蛙蛋
+    count: 5
+    from:
+    - {monster: 1034, name: 達拉蛙, map: beach_dun3, amount: 50, chance_pct: 27.5, chance_at_base55: 16.5, lv: 40}
+    - {monster: 1012, name: 羅達蛙, map: gef_fild01, amount: 112, chance_pct: 5, chance_at_base55: 2.5, lv: 13}
+    - {monster: 1012, name: 羅達蛙, map: prt_fild00, amount: 169, chance_pct: 5, chance_at_base55: 2.5, lv: 13}
+    shop: ~
+  - item: 945   # 變身葉子
+    count: 5
+    from:
+    - {monster: 1056, name: 狸貓, map: mjolnir_06, amount: 70, chance_pct: 27.5, chance_at_base55: 13.75, lv: 29}
+    - {monster: 1056, name: 狸貓, map: ayo_fild01, amount: 40, chance_pct: 27.5, chance_at_base55: 13.75, lv: 29}
+    shop: ~
+    note: "他嘴上說要 10 個，實際只檢查也只收 5 個"
+  source: rogue.txt:514-630,658-735
+- name: 地道（前三條路共用）
+  when: {quest: 2026, map: in_rogue, areas: [[8, 98, 60, 189], [8, 190, 373, 349]]}   # 這兩塊以外、y 98-182 之間是前輩的屋子和馬基那一層
+  do: trial
+  needs: [run_past]
+  trial_data:
+    kind: course
+    map: in_rogue
+    rooms:
+    - box: [8, 98, 373, 349]
+      start: [15, 105]
+      legs:              # 只跑不打。near 2：轉彎前就送出下一段，中間不停
+      - {to: [22, 112], near: 2}
+      - {to: [22, 334], near: 2}
+      - {to: [23, 335], near: 2}
+      - {to: [54, 335], near: 2}
+      - {to: [61, 328], near: 2}
+      - {to: [61, 305], near: 2}
+      - {to: [75, 305], near: 2}
+      - {to: [77, 303], near: 2}
+      - {to: [77, 266], near: 2}
+      - {to: [76, 265], near: 2}
+      - {to: [61, 265], near: 2}
+      - {to: [58, 262], near: 2}
+      - {to: [58, 241], near: 2}
+      - {to: [61, 238], near: 2}
+      - {to: [99, 238], near: 2}
+      - {to: [104, 243], near: 2}
+      - {to: [202, 243], near: 2}
+      - {to: [203, 242], near: 2}
+      - {to: [203, 226], near: 2}
+      - {to: [202, 225], near: 2}
+      - {to: [119, 225], near: 2}
+      - {to: [112, 218], near: 2}
+      - {to: [112, 212], near: 2}
+      - {to: [110, 210], near: 2}
+      - {to: [68, 210], near: 2}
+      - {to: [67, 209], near: 2}
+      - {to: [67, 196], near: 2}
+      - {to: [68, 195], near: 2}
+      - {to: [225, 195], near: 2}
+      - {to: [227, 197], near: 2}
+      - {to: [227, 326], near: 2}
+      - {to: [228, 327], near: 2}
+      - {to: [326, 327], near: 2}
+      - {to: [333, 320], near: 2}
+      - {to: [369, 320], near: 2}
+      - {to: [370, 320], near: 1}
+  exit: {x: 370, y: 320, to: [378, 113]}   # 出口傳到馬基那一層
+  trial: |
+    一條 1,132 格的長走道，沒有時限，不必殺怪，用走的約 3 分鐘。踩到看不見的觸發線就會生怪，下一條線又會把前面的怪清掉。
+    前輩的提示「避開強者，對弱者下手」就是解法：從頭跑到尾，不要停，不要還手。人走一格 150 毫秒，最快的怪是綠腐屍 250 毫秒，深淵騎士 300 毫秒，都追不上。
+    legs 每段都貼著離生怪點最遠的牆。用上面的走速推算，危險的怪最近只到 3 格；腐屍會貼到 1 格，但攻擊只有 20 左右。
+
+    依序會遇到（觸發線 → 怪）：
+      y 183-185 腐屍 6；y 272-274 木乃伊 3；y 332-334 腐屍 4；
+      x 38-40 深淵騎士 1、綠腐屍 1、木乃伊 2（生在 39-42,341，貼南牆 y=335 跑過）；
+      54-62, 308-310 卡利斯格 1（生在 57,301，貼東牆 x=61 下到 y=305 立刻往東），前三批同時清掉；
+      135-143, 242-250 腐屍 6；
+      x 196-198 深淵騎士 1、綠腐屍 1、邪骸弓箭手 1、腐屍 13（生在 176-179, 211-214，貼北牆 y=225 通過）；
+      x 95-97 清掉前面全部，這裡可以停下來補血；
+      x 85-87 木乃伊 3（生在 x=90，貼北牆 y=195）；
+      x 222-224 深淵騎士 3（生在 234-238,186，觸發後立刻往北跑，y 204-210 就清掉）；
+      x 243-245 木乃伊 2、邪骸弓箭手 2、綠腐屍 2（貼北牆 y=327）；x 326 起清掉，之後安全到出口。
+    不要走進 96-106, 259-269（深淵騎士 2）、135-145, 307-317（深淵騎士 1）和 101-103, 330-338（卡利斯格）。legs 不經過。
+
+    強的怪：深淵騎士 Lv122、HP 34,686、攻擊 929，偶爾會遠距離擊退；卡利斯格 Lv118、HP 27,456、攻擊 918。都打不贏，被貼上兩三下就會死。
+    被追上時用隱匿躲：這兩種和不死系都看不到隱匿的人，等牠走開再跑。
+    進去前補滿血，帶回復道具。前面在同一條觸發線上重複進出會再生一批，不要來回走。
+  on_fail: |
+    死掉或斷線回存檔點，編號仍是 2026。回同一位前輩的門，密語一樣，選「重新測驗」再來。次數沒有上限，不用再交材料。
+    in_rogue 死掉不扣經驗值。
+  next: {quest: 2026, region: {map: in_rogue, x: [348, 389], y: [90, 182]}, at: [378, 113]}
+  source: rogue.txt:1656-2005
+- name: 海勒曼梭的地道
+  when: {quest: 2026, map: in_rogue, areas: [[6, 6, 24, 24], [8, 380, 389, 392]]}
+  do: trial
+  needs: [run_past]
+  trial_data:
+    kind: course
+    map: in_rogue
+    rooms:
+    - box: [6, 6, 24, 24]
+      start: [10, 21]
+      legs:
+      - {to: [18, 21], near: 0}
+      - {to: [18, 16], near: 0}
+      - {to: [11, 16], near: 0}
+      - {to: [11, 12], near: 0}
+      - {to: [18, 12], near: 0}
+      - {to: [18, 10], near: 0}
+      - {to: [9, 10], near: 1}
+    - box: [8, 380, 389, 392]
+      start: [389, 389]
+      legs:
+      - {to: [386, 386], near: 2}
+      - {to: [10, 386], near: 2}
+      - {to: [9, 387], near: 1}
+  exit: {x: 9, y: 389, to: [367, 10]}   # 出口傳到司馬斯拉托那一層
+  trial: |
+    在 10,21 的小房間照路線走，踩 8,9 的傳送點到 389,389；再往西直走 380 格到 9,389。沒有時限，不必殺怪，約 1 分鐘。
+    路寬只有 6 格（y 386-391），觸發線一定會踩到：
+      x 247-253 深淵騎士 1（生在 200,389，正前方）；x 197-203 清掉牠，換成腐屍 2；
+      x 147-153 腐屍 1、木乃伊 1；x 97-103 木乃伊 1，都在身邊生出來，跑過去就好。
+    深淵騎士是唯一的危險。牠會迎面走來，人要在牠貼上前踩到 x=203。推算會在 x=203 附近擦身而過，可能挨一下（攻擊 929）。
+    只挨一下死不了，途中會喝藥水。
+  on_fail: 死掉或斷線回存檔點，編號仍是 2026。從 cmd_fild07 355,286 再進屋，直接碰門輸入 3019，不用再找他說話。
+  next: {quest: 2026, region: {map: in_rogue, x: [348, 389], y: [8, 49]}, at: [367, 10]}
+  source: rogue.txt:1273-1397
+- name: 回馬基那裡轉職
+  when: {quest: 2026, guess: 2026, map: in_rogue, areas: [[348, 90, 389, 182], [348, 8, 389, 49]]}
+  retry: 2            # 她只說「嘿呦……加油啊。」就是地道還沒過，回頭去找前輩
+  do: talk
+  npc: {name: 馬基, unit: 流氓 工會員, map: in_rogue, x: 363, y: 122, touch: false}   # 第一次見面時對話框寫「流氓 工會員」
+  nearest_town: cmd_fild07
+  path:
+  - 前三條路的出口 [[378, 113], [384, 113], [384, 117], [377, 117], [370, 124], [370, 129], [365, 129], [365, 123], [364, 122], [364, 121]]
+  - 海勒曼梭那條的出口 [[367, 10], [367, 31], [372, 36], [384, 36], [384, 33], [376, 33]]，踩 375,34 到 380,125，再照筆試那一步走到馬基
+  answers: []
+  how: 技能點要是 0，背包留 1 格。職業先變，最後一頁按關閉後才給短劍，要把對話看完。她只說「嘿呦……加油啊。」就是地道還沒過。
+  next: {job: Rogue, quest_done: 2027}
+  source: rogue.txt:146-190
+- name: 找阿拉甘 Jr.（四條路之一）
+  when: {quest_any: [2022, 2026], guess: 2022, region: {map: in_rogue, x: [240, 256], y: [18, 46]}}
+  do: talk
+  npc: {name: "亞拉甘Jr.", unit: "阿拉甘 Jr.", map: in_rogue, x: 244, y: 39, touch: false}
+  retry: 1            # 不是派來找他的人，他只會叫人滾
+  path:
+  - 屋內 [[246, 25], [251, 30], [251, 43], [245, 43], [245, 38]]
+  answers:
+  - {zh: "好，出發吧。", en: "Yes, let's go."}
+  - {zh: "重新測驗", en: "Re-Test", note: "在地道失敗後回來，前輩改問這個"}
+  never:
+  - {zh: "不要～", en: "Nah~"}
+  next: {quest: 2026, region: {map: in_rogue, x: [8, 373], y: [98, 349]}, at: [15, 105]}
+  exit_back: 踩 244,21 回 cmd_fild09 106,191
+  source: rogue.txt:1399-1483
+- name: 找豪格藍Jr.（四條路之一）
+  when: {quest_any: [2024, 2026], guess: 2024, region: {map: in_rogue, x: [158, 176], y: [28, 40]}}
+  do: talk
+  npc: {name: "忽克連 Jr.", unit: "豪格藍Jr.", map: in_rogue, x: 160, y: 34, touch: false}
+  retry: 1            # 不是派來找他的人，他只會叫人滾
+  path:
+  - 屋內 [[169, 34], [161, 34]]
+  answers:
+  - {zh: "是的，我準備好了。", en: "Yes, I am."}
+  - {zh: "重新測驗", en: "Re-Test", note: "在地道失敗後回來，前輩改問這個"}
+  never:
+  - {zh: "不要～", en: "Nah~"}
+  next: {quest: 2026, region: {map: in_rogue, x: [8, 373], y: [98, 349]}, at: [15, 105]}
+  exit_back: 踩 172,34 回 cmd_fild09 341,143
+  source: rogue.txt:1485-1570
+- name: 找安童尼奧Jr.（四條路之一）
+  when: {quest_any: [2023, 2026], guess: 2023, region: {map: in_rogue, x: [158, 182], y: [100, 114]}}
+  do: talk
+  npc: {name: "安東尼奧 Jr.", unit: "安童尼奧Jr.", map: in_rogue, x: 177, y: 109, touch: false}
+  retry: 1            # 不是派來找他的人，他只會叫人滾
+  path:
+  - 屋內 [[164, 106], [166, 108], [176, 108]]
+  answers:
+  - {zh: "出發吧！", en: "Let's go!"}
+  - {zh: "重新測驗", en: "Re-test", note: "在地道失敗後回來，前輩改問這個"}
+  never:
+  - {zh: "等、等一下～", en: "W-wait~"}
+  next: {quest: 2026, region: {map: in_rogue, x: [8, 373], y: [98, 349]}, at: [15, 105]}
+  exit_back: 踩 161,103 回 cmd_fild04 302,177
+  source: rogue.txt:1571-1655
+- name: 海勒曼梭那條路（只有 2021 會走）
+  when: {quest: 2025}
+  do: talk
+  npc: {name: 海勒曼梭 Jr., unit: 海勒曼梭 Jr, map: in_rogue, x: 272, y: 135, touch: false}
+  nearest_town: cmd_fild07
+  path:
+  - 傳送師落在 cmd_fild07 147,370，走到 349,285（約 200 格），踩 355,286 的傳送點，不用密語，進到 in_rogue 247,126
+  - 屋內 [[247, 126], [254, 133], [272, 133]]
+  answers: []
+  next: {quest: 2026}
+  source: rogue.txt:1228-1271
+- name: 阿拉甘 Jr.的門
+  when: {quest_any: [2022, 2026], guess: 2022}
+  do: talk
+  npc: {name: ？？？, unit: ~, map: cmd_fild09, x: 106, y: 195, touch: true}   # 踩 105, 194, 107, 196。踩上去會問密語，答對才開門；答錯只是關掉，走開再踩就能重試
+  nearest_town: cmd_fild09
+  retry: 3
+  path:
+  - 傳送師落在 cmd_fild09 18,170，走到 106,191（約 270 格），再往北踩門
+  answers:   # 四個空格依序填
+  - {zh: "阿拉缸（Aragham）", en: "Aragham"}
+  - {zh: "從未（never）", en: "never"}
+  - {zh: "囤積過（hoarded）", en: "hoarded"}
+  - {zh: "升級道具。（upgrade items.）", en: "upgrade items."}
+  never:
+  - {zh: "我父親（My father）", en: "My father", note: "那是另一扇門的答案"}
+  - {zh: "升級道具。（upgrade item.）", en: "upgrade item.", note: "少一個 s 就錯"}
+  next: {region: {map: in_rogue, x: [240, 256], y: [18, 46]}, at: [246, 25]}
+  source: rogue.txt:1018-1086
+- name: 豪格藍Jr.的門
+  when: {quest_any: [2024, 2026], guess: 2024}
+  do: talk
+  npc: {name: ？？？, unit: ~, map: cmd_fild09, x: 335, y: 143, touch: true}   # 踩 334, 142, 336, 144。踩上去會問密語，答對才開門；答錯只是關掉，走開再踩就能重試
+  nearest_town: moc_fild18
+  retry: 3
+  path:
+  - 最近的走法是傳送到 moc_fild18 55,170，往西踩 51,170 到 cmd_fild09 363,164，再走到 341,143（約 30 格）。直接傳到 cmd_fild09 要走約 420 格
+  answers:   # 四個空格依序填
+  - {zh: "我父親（My father）", en: "My father"}
+  - {zh: "從未（never）", en: "never"}
+  - {zh: "囤積過（hoarded）", en: "hoarded"}
+  - {zh: "升級道具。（upgrade items.）", en: "upgrade items."}
+  never:
+  - {zh: "阿拉缸（Aragham）", en: "Aragham", note: "那是另一扇門的答案"}
+  - {zh: "升級道具。（upgrade item.）", en: "upgrade item.", note: "少一個 s 就錯"}
+  next: {region: {map: in_rogue, x: [158, 176], y: [28, 40]}, at: [169, 34]}
+  source: rogue.txt:1088-1156
+- name: 安童尼奧Jr.的門
+  when: {quest_any: [2023, 2026], guess: 2023}
+  do: talk
+  npc: {name: ？？？, unit: ~, map: cmd_fild04, x: 304, y: 180, touch: true}   # 踩 303, 179, 305, 181。踩上去會問密語，答對才開門；答錯只是關掉，走開再踩就能重試
+  nearest_town: cmd_fild04
+  retry: 3
+  path:
+  - 傳送師落在 cmd_fild04 25,275，走到 302,177（約 320 格），再踩門
+  answers:   # 四個空格依序填
+  - {zh: "安東尼奧", en: "Antonio"}
+  - {zh: "不喜歡（doesn't enjoy）", en: "doesn't enjoy"}
+  - {zh: "破壞（destroying）", en: "destroying"}
+  - {zh: "升級道具。（upgrade items.）", en: "upgrade items."}
+  never:
+  - {zh: "安安東尼奧（Anntonio）", en: "Anntonio", note: "多一個 n 是陷阱"}
+  - {zh: "不愛（doesn't like）", en: "doesn't like"}
+  next: {region: {map: in_rogue, x: [158, 182], y: [100, 114]}, at: [164, 106]}
+  source: rogue.txt:1158-1226
+- name: 海勒曼梭屋裡的門
+  when: {quest: 2026, guess: 2025}
+  do: talk
+  npc: {name: ~, unit: ~, map: in_rogue, x: 270, y: 130, touch: true}   # 踩 269-271, 129-131
+  back: [275, 131]     # 沒反應時退到這裡再踩。預設的南邊四格隔著牆
+  nearest_town: cmd_fild07
+  retry: 1            # 不是派來找海勒曼梭的人，輸入 3019 只會說密碼換了
+  path:
+  - 從海勒曼梭旁邊走 [[272, 133], [278, 133], [278, 131], [271, 131]]，按下一步後輸入密碼
+  answers: []
+  inputs: [{kind: number, value: 3019, how: 固定的。海勒曼梭在編號變成 2026 後再說一次話會唸出來}]
+  next: {region: {map: in_rogue, x: [6, 24], y: [6, 24]}, at: [10, 21]}
+  source: rogue.txt:1273-1310
+- name: 前輩都問過了，去問馬基
+  when: {quest: 2026, guess: 2026}   # 走過地道、還沒轉職就離開公會時，四位前輩都不認得人
+  do: talk
+  npc: {name: 馬基, unit: 流氓 工會員, map: in_rogue, x: 363, y: 122, touch: false}
+  nearest_town: cmd_fild07
+  retry: 2
+  answers: []
+  next: {job: Rogue, quest_done: 2027}
+  source: rogue.txt:146-190
+reward:
+- {item: 1220, count: 1, if: Job 50}
+- {item: 1219, count: 1, if: 職業等級 40 到 49}
+hard: |
+  1. 材料是隨機的，最花時間。前三組每種 6 到 10 個，不難；第四組要 17 種各 5 個，其中鐵礦石掉落率很低，建議用買的。
+  2. 地道裡有打不贏的深淵騎士和卡利斯格。agent 要有「不還手、照固定路線一直跑」的模式，下一段路要在走完前一段之前就送出，中間不能停。
+  3. 2026 看不出走哪條路，agent 要自己記住前輩是誰。
+  4. 三扇門的選項互相混淆：同樣的四個空格，阿拉甘的門填「阿拉缸」，豪格藍的門填「我父親」。答案要跟門綁在一起，不能全部混成一張表。
+unsure:
+- 地道的安全距離是用怪的走速和直線追人推算的，沒有實測。伺服器延遲或 client 走路停頓會讓距離變短。
+- 踩到只生怪、沒有對話的觸發線時，ro_server 應該不會打斷走路（讀程式碼的結論，沒有實測）。
+- 隱匿能甩開深淵騎士是依牠的種族（人形）推論的，沒有實測。
+- 伊甸園市場的入口和營業日只讀了腳本，沒有走過。

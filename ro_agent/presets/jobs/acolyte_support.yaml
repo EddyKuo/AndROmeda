@@ -1,0 +1,98 @@
+# yaml-language-server: $schema=../../schemas/job.schema.json
+# ============================================================================
+# 服事 → 祭司 → 神官：輔助
+#
+# 先救人、補血，再補 Buff，最後才攻擊。單練也能用。
+# 要練到四轉，請用 cardinal_party.yaml 或 inquisitor_combo.yaml。
+# 還沒學會的技能會自動略過。不想用的招，在那幾行前面加 #。
+# ============================================================================
+
+combat:
+  preferred_distance: 1
+  max_distance: 5
+  kite_when_closer_than: 0
+  basic_attack_fallback: true
+
+# 對自己用的
+# 什麼時候用什麼，可以自己改。拿掉每行最前面的「#」就生效，排在內建的前面，沒寫到的照內建。
+# 內建的全部在「範本」的「自動使用清單.txt」。
+# auto_use:
+#   - { hp_below: 80%, cast: 治癒術 }                           # 寫在藥水上面，先補血，SP 不夠才喝
+#   - { hp_below: 50%, use: [黃色藥水, 白色藥水] }
+#   - { missing: 加速術, cast: 加速術 }
+#   - { friend_hp_below: 70%, cast: 治癒術 }                    # 補隊友
+#   - { friend_missing: 天使之賜福, cast: 天使之賜福 }
+#   - { status: [沉默, 黑暗], use: 綠色藥水 }
+
+buffs:
+  - skill: 治癒術               # 比預設的喝水門檻（65%）早，先補血再喝水
+    use_learned_max: true
+    hp_below: 75%
+
+  - skill: 天使之賜福
+    use_learned_max: true
+    sp_above: 30%
+    when_status_missing: [天使之賜福]
+
+  - skill: 加速術
+    use_learned_max: true
+    sp_above: 30%
+    when_status_missing: [加速術]
+
+  - skill: 聖母之頌歌           # 二轉，加快 SP 回復
+    use_learned_max: true
+    sp_above: 20%
+    when_status_missing: [聖母之頌歌]
+
+  - skill: 聖母之祈福           # 神官，減少受到的傷害
+    use_learned_max: true
+    sp_above: 35%
+    when_status_missing: [聖母之祈福]
+
+status_cure_skills:
+  - skill: 治療術               # 中了沉默時不能用技能，要靠綠色藥水
+    when_status_active: [黑暗, 混亂]
+
+# 對隊友用的，由上往下檢查
+party_skills:
+  - skill: 復活術               # 每次用掉一個藍色魔力礦石。被打時也會試，坦克倒下時怪都會轉來打你
+    use_learned_max: true
+    target_dead: true
+
+  - skill: 治癒術
+    use_learned_max: true
+    target_hp_below: 65%
+    sp_above: 15%
+
+  - skill: 霸邪之陣
+    use_learned_max: true
+    target_hp_below: 80%
+    target_status_missing: [霸邪之陣]
+    sp_above: 30%
+
+  - skill: 聖母之祈福
+    use_learned_max: true
+    target_status_missing: [聖母之祈福]
+    sp_above: 35%
+
+  - skill: 天使之賜福
+    use_learned_max: true
+    target_status_missing: [天使之賜福]
+    sp_above: 30%
+
+  - skill: 加速術
+    use_learned_max: true
+    target_status_missing: [加速術]
+    sp_above: 30%
+
+# 攻擊放最後，SP 要留給治療
+attack_skills:
+  - skill: 轉生術
+    use_learned_max: true
+    sp_above: 50%
+    target_elements: [不死]
+
+  - skill: 神聖之光
+    use_learned_max: true
+    sp_above: 60%
+    target_elements: [暗, 不死]

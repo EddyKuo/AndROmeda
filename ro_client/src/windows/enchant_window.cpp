@@ -169,6 +169,7 @@ void EnchantWindow::refresh(const WindowContext& ctx) {
         const bool on = index_ && *index_ == index;
         fill(out, pad, ly, list_w, 30, on ? row_on : slot_bg);
         icon_box(panel, ctx, it->item_id, pad + 1, ly + 1);
+        bag_item(panel, ctx, index, pad, ly, list_w, 30);
         panel.label(ctx.text, pad + 32, ly + 7, fit(ctx.text, item_label(ctx, it->item_id, refine_of(ctx, index)), list_w - 34, 12),
                     on ? white : dim, 12);
         if (!done_ && !waiting_) panel.area(pad, ly, list_w, 30, item, index);
@@ -182,6 +183,7 @@ void EnchantWindow::refresh(const WindowContext& ctx) {
     } else {
         const auto e = ctx.shop->extra(*index_);
         icon_box(panel, ctx, it->item_id, rx, y, gold);
+        bag_item(panel, ctx, *index_, rx, y, rw, 28);
         panel.label(ctx.text, rx + 34, y + 2, fit(ctx.text, item_label(ctx, it->item_id, refine_of(ctx, *index_)), rw - 34), white);
         panel.label(ctx.text, rx + 34, y + 18, "等級 " + grade_name(e.grade), dim, 11);
         y += 34;
@@ -401,6 +403,7 @@ void EnchantGradeWindow::refresh(const WindowContext& ctx) {
     auto& out = panel.begin(ctx.text, w, h, "裝備等級強化", "@enchantgradeui");
     int y = title_h + 6;
     icon_box(panel, ctx, it ? it->item_id : 0, pad, y, gold);
+    if (it) bag_item(panel, ctx, *index_, pad, y, 28, 28);
     if (it) {
         const auto e = ctx.shop->extra(*index_);
         panel.label(ctx.text, pad + 34, y + 2, fit(ctx.text, item_label(ctx, it->item_id, refine_of(ctx, *index_)), w - 110), white);
@@ -583,6 +586,7 @@ void ItemReformWindow::refresh(const WindowContext& ctx) {
         const bool on = chosen_ && chosen_->index == c.index && chosen_->reform == c.reform;
         fill(out, pad, ly, list_w, 30, on ? row_on : slot_bg);
         icon_box(panel, ctx, it->item_id, pad + 1, ly + 1);
+        bag_item(panel, ctx, c.index, pad, ly, list_w, 30);
         panel.label(ctx.text, pad + 32, ly + 7, fit(ctx.text, item_label(ctx, it->item_id, refine_of(ctx, c.index)), list_w - 34, 12),
                     on ? white : dim, 12);
         if (!waiting_) panel.area(pad, ly, list_w, 30, pick, int(&c - choices.data()));

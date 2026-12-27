@@ -104,10 +104,13 @@ private:
 class ItemCompareWindow {
 public:
     enum Action { preview = 1 };
+    static constexpr int width = 2 * ui::pad + 2 * 230 + 8;
     ui::Panel panel;
     ItemCompareWindow() { panel.place = {false, 300, 160}; }
-    void show(const ro::protocol::InventoryItem& item) {
+    // in_bag: item.index is a bag index (the storage and the cart have their own).
+    void show(const ro::protocol::InventoryItem& item, bool in_bag = true) {
         item_ = item;
+        in_bag_ = in_bag;
         dirty_ = true;
         panel.place.visible = true;
     }
@@ -116,6 +119,7 @@ public:
 
 private:
     std::optional<ro::protocol::InventoryItem> item_;
+    bool in_bag_ = true;
     bool dirty_ = true;
     std::string drawn_; // review client#32: the item and what is worn there, last drawn
 };

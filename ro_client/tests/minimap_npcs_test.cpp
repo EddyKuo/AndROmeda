@@ -74,6 +74,9 @@ void loading() {
     require(loaded.load(file) == 2, "load counts the rows (CRLF too)");
     std::filesystem::remove(file);
     require(MapNpcs{}.load("no/such/map_npcs.tsv") == 0, "a missing file is no error");
+    require(loaded.map("prontera")->warps[0].rx == 2, "a table without the reach of its warps: a usual one");
+    require(loaded.add_row("warp\tprontera\t9\t9\tprt_in\t5\t6\tw\t10\t1"), "a row with it");
+    require(loaded.map("prontera")->warps[1].rx == 10 && loaded.map("prontera")->warps[1].ry == 1, "the reach of a warp");
 }
 
 void spots() {

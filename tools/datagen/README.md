@@ -6,6 +6,8 @@
 
 ### 執行時讀的資料表
 
+一次做完全部：`python tools/datagen/build_tables.py`，先加 `--check` 看缺什麼。
+
 產物寫到 `build/`，client 從 `appearance_db.json` 所在的資料夾找其他 TSV。`warper_tw.txt` 例外，寫進 repo。
 
 | 腳本 | 讀 | 產生 | 用在哪裡 |
@@ -20,7 +22,34 @@
 | `build_mob_elements.py` | rAthena `mob_db.yml` | `mob_element_db.tsv` | 魔物頭上的屬性圖示 |
 | `build_world_info.py` | twRO 導航表、成就、出席、聲望、城鎮資料，roBrowserLegacy 的世界地圖位置，rAthena 傳點 | `world_info.tsv` | 世界地圖、導航與 GPS、成就、出席獎勵、聲望視窗 |
 | `build_map_npcs.py` | 伺服器會載入的 NPC 腳本 | `map_npcs.tsv` | 小地圖上視野外的 NPC、傳點、首領。CMake 建置時自動執行 |
+| `build_server_cells.py` | 遊戲檔的 `.gat`、rAthena 的 `map_cache.dat` | `server_cells.tsv` | client 走路用伺服器的可走格，不會因為走法被拒絕而停住（[351 §12](../../docs/3-features/35-movement/351-gps.md)） |
+| `build_agent_catalog.py` | rAthena 的物品、魔物、技能、寵物、生命體資料表，以及 `--tables` 資料夾裡的 `skill_list.tsv`、`twro_text.tsv`、`ui_partials.tsv`、`world_info.tsv` | `agent_catalog.tsv` | 外掛查詢用的目錄：名稱對編號、魔物種族與體型、物品重量與價格、技能消耗、飼料。沒有這張表，外掛查不到任何名稱 |
+| `build_agent_towns.py` | 伺服器會載入的 NPC 腳本（只取座標、編號和價格）、rAthena 物品資料庫的價格、`world_info.tsv` 的城鎮名稱 | `ro_agent/presets/towns.json` | ro-agent 的 `home: payon`：各城的倉庫、商店、修裝 NPC 在哪裡，商店賣什麼、賣多少。進 Git，不要手改 |
+| `build_agent_gear.py` | rAthena 的 `item_db_equip.yml`、`skill_db.yml` 和職業編號、`ro_server` 的 `item_db.yml`、`build_agent_towns.py` 找到的商店、`agent_catalog.tsv` 的名稱 | `ro_agent/presets/gear.json`、`ro_agent/src/ro_agent/rules/gear_table.py` | ro-agent 自動換裝和買裝：Base 99 以下的裝備誰能穿、值多少，各城賣哪些、多少錢。進 Git，不要手改 |
+| `build_agent_routes.py` | `ro_agent/routes/*.yaml`（手寫的練功路線和 MVP 清單）、rAthena 的魔物出沒點與 `map_cache.dat`、`warper_tw.txt`、`towns.json`、`agent_catalog.tsv` | `ro_agent/presets/routes.json` | ro-agent 的 `route: 自動`（[265 §5.12](../../docs/2-dev/26-agent/265-agent-control-files.md#512-route練功路線)）。檢查怪、王、傳送師和城裡的貨，並算出巡邏路點，有錯就不寫檔。`--check` 只檢查是不是最新。進 Git，不要手改 |
+| `build_agent_maps.py` | `ro_agent/maps/maps.yaml`（手寫的單張地圖腳本）、rAthena 的魔物、掉落、物品與技能資料、`map_cache.dat`、`warper_tw.txt`、`world_info.tsv`、`towns.json`、`agent_catalog.tsv` | `ro_agent/presets/maps.json` | ro-agent 的 `route: pay_fild02`，以及只寫 `lock_map` 的方案（[265 §5.18](../../docs/2-dev/26-agent/265-agent-control-files.md#518-route-寫地圖單張地圖練功和打寶)）。16 張有腳本，另外 303 張只有算出來的資料。檢查怪、掉落物、價錢和走得到的範圍，有錯就不寫檔。`--check` 只檢查是不是最新。進 Git，不要手改 |
+| `build_agent_bows.py` | rAthena 的 `item_db_equip.yml` 和職業編號、ro_server 的 `item_db.yml`，以及 `--tables` 資料夾裡的 `agent_catalog.tsv` | `ro_agent/src/ro_agent/rules/bow_table.py` | ro-agent 手上沒弓時裝哪一把、哪些弓不賣（[265 §5.16](../../docs/2-dev/26-agent/265-agent-control-files.md#516-弓手的弓和其他職業的武器)）。進 Git，不要手改 |
+| `build_agent_weapons.py` | 同上 | `ro_agent/src/ro_agent/rules/weapon_table.py` | ro-agent 右手空著時裝哪一把武器、哪一把不賣（弓以外的職業，[265 §5.16](../../docs/2-dev/26-agent/265-agent-control-files.md#516-弓手的弓和其他職業的武器)）。進 Git，不要手改 |
+| `build_agent_needs.py` | rAthena 的 `skill_db.yml`、物品資料，以及 `ro_agent/presets/`、`ro_agent/builds/` 用到的技能 | `ro_agent/src/ro_agent/rules/needs_table.py`、`ro_agent/tests/unit/config/skill_kinds.json` | 每招要什麼武器、彈藥、狀態和道具，缺了就先跳過（[265 §4.6](../../docs/2-dev/26-agent/265-agent-control-files.md#46-放不出來的技能會先跳過)）；第二個檔給測試查技能是不是攻擊。進 Git，不要手改 |
+| `build_agent_unstorable.py` | rAthena 的 `item_db_*.yml` 和 ro_server 的 `item_db.yml` 裡的 `NoStorage` | `ro_agent/src/ro_agent/rules/unstorable_table.py` | ro-agent 不再拿不能存倉的物品去存。伺服器拒絕時不會說，每件會白等 20 秒。`--check` 只檢查是不是最新。進 Git，不要手改 |
+| `build_agent_keep.py` | `ro_agent/loot/groups.yaml`（人工整理的分組、理由、數量），用 rAthena 的 `item_db_*.yml`、`mob_db.yml`、商店腳本、ro_server 的 `item_db.yml` 和 `agent_catalog.tsv` 核對 | `ro_agent/src/ro_agent/rules/keep_table.py`、`ro_agent/presets/keep_list.txt` | ro-agent 決定掉落物存倉還是賣掉，後者變成玩家的 `範本/存賣清單.txt`。物品名和編號對不上、列了卡片、同一件在兩組、沒有怪掉也沒有商店賣，都會停下來。說明見[12d](../../docs/1-guide/12-agent-leveling/12d-what-to-keep.md)。`--check` 只檢查是不是最新。進 Git，不要手改 |
+| `build_agent_jobs.py` | `ro_agent/job_quests/*.yaml`（從轉職腳本整理的步驟）、rAthena 的轉職腳本、`quest_db.yml`、物品與魔物資料、出沒點、`map_cache.dat`，以及 `--tables` 資料夾裡的 `twro_text.tsv`、`agent_catalog.tsv` | `ro_agent/presets/job_quests.json` | ro-agent 自己跑二轉任務（[265 §5.8](../../docs/2-dev/26-agent/265-agent-control-files.md#58-job_change自動轉職)）。檢查任務編號、NPC 座標、選項文字、材料的掉落和出沒點，再從腳本算出試煉場的陷阱格。進 Git，不要手改 |
+| `build_agent_exp_quests.py` | `ro_agent/exp_quests/*.yaml`，其他來源和上一列相同，另外讀 `level_penalty.yml` | `ro_agent/presets/exp_quests.json` | ro-agent 自己接每天能重做的討伐任務（[265 §5.21](../../docs/2-dev/26-agent/265-agent-control-files.md#521-exp_quests順路接經驗任務)）。檢查 NPC 座標、選項文字、等級、經驗、數量和冷卻任務，再算出那張圖上每隻怪給多少經驗。進 Git，不要手改 |
+| `build_agent_skill_quests.py` | `ro_agent/skill_quests/*.yaml`，其他來源和 `build_agent_jobs.py` 相同 | `ro_agent/presets/skill_quests.json` | ro-agent 自己去學要做任務的技能（[265 §5.26](../../docs/2-dev/26-agent/265-agent-control-files.md#526-itemscraft_arrows用材料做箭)）。另外核對腳本教的技能、Job 等級和收走的材料。進 Git，不要手改 |
+| `build_agent_arrows.py` | rAthena 的 `create_arrow_db.yml`、物品資料，以及 `ro_agent/presets/maps.json` | `ro_agent/src/ro_agent/rules/arrow_table.py` | 哪些材料能做哪些箭、每種箭值多少、每張練功地圖用哪種箭最好（265 §5.26）。`--check` 只檢查是不是最新。進 Git，不要手改 |
+| `rank_hunting_spots.py` | rAthena 的魔物、出沒點、等級懲罰、屬性表和 `map_cache.dat` | 只印到畫面（`--json` 可給程式用） | 依等級、每秒傷害、屬性、射程估算各地圖每小時的經驗和 Zeny，排出練功地點；ro-agent 的練功路線就是用它挑的。數字只適合互相比較 |
+| `compare_agent_routes.py` | 同上，加上 `ro_agent/routes/*.yaml` | 只印到畫面 | 把每一段單人路線和其他去得了的地圖比較：每小時經驗、怪打人多痛。`--below 0.7` 只列比較差的段落。數字只能互相比較 |
+| `rank_farm_maps.py` | 同 `rank_hunting_spots.py` | 只印到畫面 | 依近戰、弓箭、魔法和等級，估算每張地圖扣掉藥水後一小時賺多少 Zeny、撿到多重、哪些東西值錢；「穩定打寶」方案的地圖就是從這裡挑，再連線實測。`--item 7097 --need 100` 列出誰會掉、在哪裡、平均要打幾隻。沒有算回城的時間 |
+| `rank_mage_grounds.py` | 同 `rank_hunting_spots.py` | 只印到畫面 | 替法師系估每張地圖一小時賺多少：一場一場照技能的詠唱、延遲、屬性和被打斷的規則算。`--who fire45`、`ice82`、`soul62` 等，`--map` 只看指定的圖，`--no-wall` 當成不會用火焰之壁。實測對照見[法師系：存錢和被貼身](../../docs/2-dev/28-agent-testing/results/mages.md) |
 | `build_warper_npc.py` | `world_info.tsv`、rAthena 的地圖清單與格子、魔物腳本 | `ro_server/data/import/npc/warper_tw.txt` | `ro_server` 在普隆德拉南門外的免費傳送師。進 Git，不要手改 |
+
+`build_agent_catalog.py` 要等它讀的幾張表完成後再跑，少了哪張，那一類就沒有中文名：
+
+```sh
+python tools/datagen/build_agent_catalog.py --rathena upstream/rathena --tables build > build/agent_catalog.tsv
+```
+
+`build/` 裡有這張表時，`cmake --install` 會一起安裝。
 
 ### 編進程式的表與封包
 

@@ -10,6 +10,7 @@
 #include <iostream>
 #include <map>
 #include <sstream>
+#include <set>
 #include <string>
 
 namespace {
@@ -114,6 +115,36 @@ void recorder_tests() {
     // keep their order, game_windows (nothing drawn) ends below them.
     check(join(stack.order()) == "game_windows chat inventory equip social", "first frame: " + join(stack.order()));
     check(!rec.recording(), "flush ends the recording");
+
+    // The memory of the last frame's images is used again; the pictures are the new ones.
+    {
+        ui_stack::LayerRecorder again;
+        std::vector<const ro::Rgba*> where;
+        std::vector<ro::RasterImage> got;
+        const auto frame = [&](const std::vector<ro::RasterImage>& images) {
+            where.clear(), got.clear();
+            again.begin();
+            for (const auto& image : images) again.capture(image, 0, 0, false);
+            again.flush(stack, [&](const ui_stack::LayerRecorder::Draw& d) {
+                where.push_back(d.image.image.pixels.data());
+                got.push_back(d.image);
+            });
+        };
+        auto big = image_of(40, 40), small = image_of(3, 5);
+        big.image.pixels[7] = {1, 2, 3, 4};
+        big.image.detail = {2, 80, 80, std::vector<ro::Rgba>(6400, ro::Rgba{9, 8, 7, 6}), 90};
+        frame({big, small});
+        const std::set<const ro::Rgba*> first(where.begin(), where.end());
+        small.origin_x = 4;
+        frame({small, big});
+        check(std::set<const ro::Rgba*>(where.begin(), where.end()) == first, "a frame like the last one uses its memory");
+        check(got.size() == 2 && got[0].image.width == 3 && got[0].image.pixels.size() == 15 && got[0].origin_x == 4 &&
+                  got[0].image.detail.scale == 0 && got[0].image.detail.pixels.empty(),
+              "nothing of the image before is left");
+        check(got.size() == 2 && got[1].image.pixels == big.image.pixels && got[1].image.detail.pixels == big.image.detail.pixels &&
+                  got[1].image.detail.scale == 2 && got[1].image.detail.opacity == 90,
+              "the sharp copy comes along");
+    }
 
     // The inventory is clicked: drawn after equip and social.
     stack.raise("inventory");

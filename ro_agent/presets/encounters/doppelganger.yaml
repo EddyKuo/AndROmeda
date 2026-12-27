@@ -1,0 +1,46 @@
+# yaml-language-server: $schema=../../schemas/encounter.schema.json
+# ============================================================================
+# 死靈（gef_dun02，等級 77，HP 380,000，120～130 分鐘重生）
+#
+# 用法：全隊每個人的方案都寫
+#   includes: [jobs/swordman_melee.yaml, encounters/doppelganger.yaml]   # 前面換成自己的職業
+#   teleport_auto: { enabled: false }     # 不關掉，被小怪圍住就會飛走
+#   safety: { on_death: wait }            # 倒下就等補師復活
+#   goal: { max_deaths: 0 }
+#   monsters: { default_policy: retaliate, rules: { 死靈: { policy: attack, teleport: none } } }
+#
+# 帶隊的坦克再寫 lock_map，照這些點繞全圖找王：
+#   lock_map:
+#     map: gef_dun02
+#     max_hostiles: 12
+#     waypoints: [
+#       [196, 60], [200, 100], [204, 172], [204, 208], [164, 208], [140, 172], [104, 188], [64, 204],
+#       [48, 152], [72, 104], [108, 152], [116, 112], [96, 76], [68, 48], [116, 56], [152, 80],
+#       [156, 124],
+#     ]
+# 其他人寫（隊長名稱換成坦克的角色名稱）：
+#   party_follow: { enabled: true, leader_name: 坦克 }
+# 補師除了跟隨，再寫這行，不然會走過去敲王：
+#   lock_map: { attack_mode: none }
+#
+# 建議 150 級以上：坦克 1、補師 2、遠程輸出 2。
+# 屬性：暗 3，用聖屬性打。
+# 注意（傷害是沒扣防禦的估計值）：
+# - HP 80% 以下每 10 秒一次螺旋擊刺，約 46,000。坦克 HP 要有 35,000，霸邪之陣不要斷。
+# - 程式不會把暗之障壁放到坦克腳下，補師有空時可以手動放。
+# - HP 30% 以下攻速變快，最後一段全力輸出。
+#
+# 不建議一個人打。
+# ============================================================================
+
+encounter:
+  boss: 死靈
+  allow_maps: [gef_dun02]
+  rally_point: [211, 63]      # 撤退後集合的座標，在傳送員落點附近，補師復活回來也近
+  retreat_on_healer_dead: true
+
+# 叫出來的小怪威脅到補師時先清掉
+summon_rules:
+  - monsters: [G_NIGHTMARE]
+    when_threatening_support: true
+    override_priority: highest

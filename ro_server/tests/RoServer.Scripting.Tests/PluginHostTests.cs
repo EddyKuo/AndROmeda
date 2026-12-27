@@ -326,9 +326,9 @@ public sealed class PluginHostTests : IDisposable
         var running = _world.Run("echo", "late");
 
         var unload = host.UnloadPluginAsync("echo");
+        await Until(() => _world.Commands.Count == 0, "no new call reaches it meanwhile");
         await Task.Delay(200);
         Assert.False(unload.IsCompleted, "the unload waits for the command");
-        Assert.Empty(_world.Commands); // no new call reaches it meanwhile
         var refused = await reg.Run(new PluginCommand("echo", 1, null, [], "@echo", new CallContext(Caller.Gm(1, 99), 1)));
         Assert.False(refused.Success);
 

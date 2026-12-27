@@ -90,6 +90,7 @@
 #include "world/item_sprites.hpp"
 #include "net/packet_dispatcher.hpp" // refactor stage B
 #include "control/control_events.hpp" // control (docs/2-dev/21-client/215-mcp-checklist.md)
+#include "game_api/feed_writer.hpp"    // agent (docs/2-dev/26-agent/261-client-game-api.md)
 #include <SDL3/SDL.h>
 #include <algorithm>
 #include <iomanip>
@@ -146,6 +147,8 @@ public:
         sheet_.set(sp_zeny, c.zeny), sheet_.set(sp_sp, c.sp), sheet_.set(sp_max_sp, c.max_sp);
         sheet_.set(sp_status_point, c.status_point), sheet_.set(sp_skill_point, c.skill_point);
         for (std::uint16_t i = 0; i < 6; ++i) sheet_.set(std::uint16_t(sp_str + i), c.stats[i]);
+        // ZC_STATE_CHANGE only comes when something changes: who logs in mounted would stand there on foot.
+        self_state = {ticket_.login.account_id, 0, 0, c.option};
         dispatcher(); // refactor stage B: duplicate registrations show at startup
     }
 
@@ -153,6 +156,8 @@ public:
     // After the link dropped: whether logging in again makes sense (not when
     // another login took the account, SC_NOTIFY_BAN 2).
     [[nodiscard]] bool may_retry() const { return ban_code_ != 2; }
+    // @kick (rathena clif_GM_kick, SC_NOTIFY_BAN 15): a few tries are fine, one a minute for ever is not.
+    [[nodiscard]] bool kicked_by_gm() const { return ban_code_ == 15; }
     // --disconnect-test: close the map socket as a lost connection would.
     void drop_link(const std::string& why) {
         status_ = "disconnected: " + why;
@@ -164,6 +169,14 @@ public:
     // (rathena/src/map/clif.cpp clif_parse_LoadEndAck, state.pc_loaded) and
     // drops moves before that; a second's wait is an inference that covered
     // it in the local tests.
+    // Once the character is in, a warp or a door does not wait that long (at every door the hero stood still for that
+    // second, 2026-12-26): rathena handles the
+    // packets in order and the load in one go, with no move delay after it
+    // (clif_parse, clif_parse_LoadEndAck, unit_remove_map_ canmove_tick), and
+    // ro_server queues a walk behind the load (MapServer.Session.LoadEndPending),
+    // so none is dropped. Ready once the answer shows that the units in sight
+    // are told: ZC_MAPPROPERTY_R2, the units, then the stats
+    // (ZC_COUPLESTATUS). Without that answer, after the second as elsewhere.
     [[nodiscard]] bool ready() const { return link_ && initialized_ && ro::net::Clock::now() >= ready_at_; }
     [[nodiscard]] const std::string& status() const { return status_; }
     [[nodiscard]] const ro::net::Ticket& ticket() const { return ticket_; }
@@ -301,6 +314,8 @@ public:
         double since_ms = 0;
     };
     std::map<std::uint32_t, SpiritBalls> spirits;
+    // The hero's souls (ZC_SOULENERGY, Soul Reaper and Soul Ascetic); others' are not kept.
+    int soul_energy = 0;
     // Kagerou / Oboro charms (ZC_SPIRITS_ATTRIBUTE 0x08cf): element 1 water,
     // 2 earth, 3 fire, 4 wind (rathena map.hpp:429-433) and how many.
     struct SpiritCharms {
@@ -376,17 +391,16 @@ public:
 
     // Insert: sit down or stand up. The server answers with ZC_NOTIFY_ACT3
     // types 2 / 3; until then nothing changes on screen.
-    void toggle_sit(const Character& hero) {
-        if (!link_ || !initialized_ || dead_) return;
+    void toggle_sit(const Character& hero) { set_sitting(!hero.sitting, hero); }
+    void set_sitting(bool sit, const Character& hero) {
+        if (!link_ || !initialized_ || dead_ || sit == hero.sitting) return;
+        new_order();
         if (target_) {
             send(ro::protocol::encode_stop_attack());
             target_ = 0;
         }
-        if (hero.sitting) {
-            stand_up();
-        } else {
-            send(ro::protocol::encode_sit(true));
-        }
+        if (sit) send(ro::protocol::encode_sit(true));
+        else stand_up();
     }
 
     // A ground click: walking also ends an attack. rathena refuses to move
@@ -394,6 +408,7 @@ public:
     // stand up first; the server handles the two requests in order.
     void request_move(ro::GridPoint goal, const Character& hero) {
         if (!link_ || !initialized_ || dead_) return;
+        new_order();
         pickup_ = 0;
         pending_ground_.reset(); // clientfix A: MapControl.js onMouseDown clears moveAction
         if (hero.sitting) stand_up();
@@ -420,6 +435,8 @@ public:
     // the client then walks closer and asks again (clif_movetoattack).
     void attack(std::uint32_t id, const Character& hero) {
         if (!link_ || !initialized_ || dead_ || !actors_.contains(id)) return;
+        new_order();
+        ++orders_.sent;
         if (hero.sitting) stand_up();
         pickup_ = 0;
         pending_ground_.reset(); // clientfix A
@@ -453,6 +470,7 @@ public:
         // Already asked for: the item stays until ZC_ITEM_DISAPPEAR, and a
         // second request would only be refused.
         if (found == items_.end() || requested_.contains(id)) return;
+        new_order();
         pending_ground_.reset(); // clientfix A
         if (hero.sitting) stand_up();
         if (target_) {
@@ -482,6 +500,20 @@ public:
     // Ground items a pickup was refused for (tests skip them).
     std::set<std::uint32_t> refused;
     [[nodiscard]] bool picking_up() const { return pickup_ != 0; }
+    // agent (game_api/action_runner.hpp): what is left of the hero's last order, whoever gave it.
+    struct Orders {
+        std::uint64_t given = 0; // orders to walk, sit, attack, cast or pick up
+        std::uint64_t sent = 0;  // attack, skill and pick-up requests that went out
+        std::uint64_t casts = 0; // of given, the skills
+        bool chase_given_up = false;
+    };
+    [[nodiscard]] const Orders& orders() const { return orders_; }
+    [[nodiscard]] std::uint32_t pickup_target() const { return pickup_; }
+    // Drops the pick-up or ground skill still walking into reach; its request never goes out.
+    void drop_approach() {
+        pickup_ = 0;
+        pending_ground_.reset();
+    }
     [[nodiscard]] bool requested(std::uint32_t id) const { return requested_.contains(id); }
 
     // The bag by inventory index; version changes whenever it does.
@@ -1170,6 +1202,7 @@ public:
     // twRO Chinese monster and NPC names in place of rathena's English
     // (twro_text.hpp); null: names as sent.
     const TwroText* twro_text = nullptr;
+    void set_twro_text(const TwroText& table, const World& world);
     [[nodiscard]] std::string skill_name(std::uint16_t id) const {
         if (const auto* info = db ? db->skill(id) : nullptr; info && !info->name.empty()) return info->name;
         if (const auto it = skills_.find(id); it != skills_.end() && !it->second.name.empty()) return it->second.name;
@@ -1185,9 +1218,9 @@ public:
     // the character is walking: then it keeps it as a "step action" and
     // casts once in range (rathena/src/map/unit.cpp unit_walktoxy_timer). So
     // walk towards the target first and send the request right after.
-    // level: an item skill's level (ZC_AUTORUN_SKILL; entity-fx) instead of the learned one.
+    // level, range: an item skill's (ZC_AUTORUN_SKILL; entity-fx) instead of the learned one's.
     void use_skill(std::uint16_t id, std::uint32_t target, const Character& hero, const World& world,
-                   std::uint16_t level = 0) {
+                   std::uint16_t level = 0, int item_range = 0) {
         const auto it = skills_.find(id);
         const std::uint16_t use_level = level ? level : it == skills_.end() ? 0 : it->second.level;
         if (!link_ || !initialized_ || dead_ || !use_level) { // control (MCP-04): why it was not sent
@@ -1195,6 +1228,8 @@ public:
             return;
         }
         pending_ground_.reset(); // clientfix A: the latest request is what counts
+        new_order();
+        ++orders_.casts;
         if (hero.sitting) stand_up();
         // combo-window: a combo skill keeps the attack going and takes the
         // attacked unit as its target (rathena unit.cpp unit_skilluse_id2:
@@ -1211,7 +1246,7 @@ public:
             // player (distance_client; skill_reach.hpp). The walk stops on
             // the first path cell in range, as roBrowserLegacy Skill.js
             // onUseSkill searches the path with the skill's range.
-            const int range = it == skills_.end() ? 1 : it->second.range;
+            const int range = item_range > 0 ? item_range : it == skills_.end() ? 1 : it->second.range;
             if (world.map && !skill_reach::in_range(hero.cell, there, range)) {
                 const auto path = world.map->altitude.find_path(hero.cell, there);
                 if (const auto goal = skill_reach::walk_goal(path, there, range)) move_to(*goal);
@@ -1220,6 +1255,7 @@ public:
         // ChangeCart.onChangeCartSkill (Skill.js onUseSkill): the cart list.
         if (id == shop_enchant::mc_changecart && has_cart_) shop_enchant.change_cart_skill();
         send(ro::protocol::encode_use_skill(use_level, id, target));
+        ++orders_.sent;
         control_skill_attempt(id, target, std::nullopt, use_level, nullptr); // control (MCP-04)
     }
     // clientfix A: out of range, rathena drops CZ_USE_SKILL_TOGROUND from a
@@ -1229,7 +1265,7 @@ public:
     // walk ends (MapEngine.js onWalkEnd). skill_reach.hpp picks the cell;
     // Online::update sends the skill (pending_ground_).
     void use_skill_ground(std::uint16_t id, ro::GridPoint cell, const Character& hero, const World& world,
-                          std::uint16_t level = 0) {
+                          std::uint16_t level = 0, int item_range = 0) {
         const auto it = skills_.find(id);
         const std::uint16_t use_level = level ? level : it == skills_.end() ? 0 : it->second.level;
         pending_ground_.reset(); // the latest request is what counts (MapControl.js clears moveAction)
@@ -1237,8 +1273,10 @@ public:
             control_skill_attempt(id, 0, cell, use_level, !link_ || !initialized_ ? "not_connected" : dead_ ? "dead" : "not_learned");
             return;
         }
+        new_order();
+        ++orders_.casts;
         if (hero.sitting) stand_up();
-        const int range = it == skills_.end() ? 1 : it->second.range;
+        const int range = item_range > 0 ? item_range : it == skills_.end() ? 1 : it->second.range;
         if (world.map && !skill_reach::in_range(hero.cell, cell, range)) {
             if (const auto goal = ground_walk_goal(hero.cell, cell, range, world)) {
                 pickup_ = 0;
@@ -1291,11 +1329,18 @@ private:
     // handler; the reconnect takes over from there.
     void send(const ro::protocol::Bytes& packet) {
         if (!link_ || !send_error_.empty()) return;
+        if (sent_ids && packet.size() >= 2) {
+            sent_ids->push_back(std::uint16_t(packet[0] | packet[1] << 8));
+        }
         try {
             link_->send(packet);
         } catch (const std::exception& error) {
             send_error_ = error.what();
         }
+    }
+    void new_order() {
+        ++orders_.given;
+        orders_.chase_given_up = false;
     }
     // Every sit or stand request stops a walk on the server
     // (clif_parse_ActionRequest_sub calls unit_stop_walking), so a second
@@ -1319,6 +1364,7 @@ private:
     // clientfix A: CZ_USE_SKILL_TOGROUND and its control event.
     void send_skill_ground(std::uint16_t id, std::uint16_t level, ro::GridPoint cell) {
         send(ro::protocol::encode_use_skill_ground(level, id, {std::uint16_t(cell.x), std::uint16_t(cell.y)}));
+        ++orders_.sent;
         control_skill_attempt(id, 0, cell, level, nullptr); // control (MCP-04)
     }
     // clientfix A: the cell to walk to so cell is within range, on a path
@@ -1349,6 +1395,7 @@ private:
     void send_pickup(std::uint32_t id) {
         if (!requested_.insert(id).second) return;
         send(ro::protocol::encode_pickup(id));
+        ++orders_.sent;
         last_pickup_ = id;
     }
     static bool in_reach(ro::GridPoint from, ro::protocol::Cell to) {
@@ -1394,6 +1441,7 @@ private:
     RO_ONLINE_HANDLER(on_zc_notify_effect);
     RO_ONLINE_HANDLER(on_zc_spirits);
     RO_ONLINE_HANDLER(on_zc_spirits_attribute);
+    RO_ONLINE_HANDLER(on_zc_soulenergy);
     RO_ONLINE_HANDLER(on_zc_notify_effect2);
     RO_ONLINE_HANDLER(on_zc_emotion);
     RO_ONLINE_HANDLER(on_zc_resurrection);
@@ -1466,6 +1514,7 @@ private:
     RO_ONLINE_HANDLER(on_zc_add_member_to_group);
     RO_ONLINE_HANDLER(on_zc_delete_member_from_group);
     RO_ONLINE_HANDLER(on_zc_notify_hp_to_groupm);
+    RO_ONLINE_HANDLER(on_zc_notify_memberinfo_to_groupm);
     RO_ONLINE_HANDLER(on_zc_party_join_req);
     RO_ONLINE_HANDLER(on_zc_party_join_req_ack);
     RO_ONLINE_HANDLER(on_zc_notify_chat_party);
@@ -1561,14 +1610,7 @@ private:
     // Bag changes after identify, card and refine answers (window_data.hpp).
     void apply_window_edits() {
         for (const auto& edit : window_data.take_inventory_edits()) {
-            const auto found = inventory_.find(edit.index);
-            if (found == inventory_.end()) continue;
-            auto& item = found->second;
-            if (edit.identified) item.identified = *edit.identified;
-            if (edit.refine) item.refine = *edit.refine;
-            if (edit.amount_delta < 0 && item.amount <= -edit.amount_delta) inventory_.erase(found);
-            else item.amount = std::uint16_t(item.amount + edit.amount_delta);
-            ++inventory_version_;
+            if (apply_edit(inventory_, edit)) ++inventory_version_;
         }
     }
 
@@ -1638,6 +1680,7 @@ private:
     std::int64_t weight_ = 0, max_weight_ = 0;
     bool inventory_loading_ = false;
     std::uint32_t pickup_ = 0, last_pickup_ = 0;
+    Orders orders_;
     std::set<std::uint32_t> requested_; // pickups sent and not yet answered by the item vanishing
     ro::net::Ticket ticket_;
     std::int64_t hp_ = 0, max_hp_ = 0;
@@ -1652,11 +1695,25 @@ private:
     std::set<std::uint32_t> names_asked_;
     bool initialized_ = false;
     ro::net::Clock::time_point next_time_sync_{}, ready_at_{};
+    std::optional<unsigned> load_property_; // loading again, on this map or the next: world_info.pvp_version before the answer
     std::string status_;
 public:
     // control (docs/2-dev/21-client/215-mcp-checklist.md MCP-04): skill events go here when set (ClientApp::init_control).
     control::EventLog* control_log = nullptr;
     std::uint64_t control_frame = 0; // the game frame, for the events (ClientApp::run_control)
+    // agent: what the packets said, for the plugin host (game_api/event_feed.hpp). SnapshotReader sets the
+    // three together while a host runs; all null otherwise, and every handler hook is `if (feed) tap()...`.
+    game_api::EventFeed* feed = nullptr;
+    game_api::UnitKeys *unit_keys = nullptr, *floor_keys = nullptr;
+    [[nodiscard]] game_api::FeedWriter tap() const {
+        return {*feed, *unit_keys, *floor_keys, self(), double(SDL_GetTicks())};
+    }
+    // agent: the IDs of the packets sent while this is set (app/player_input.hpp: what the player's own
+    // clicks and keys asked for); null otherwise.
+    std::vector<std::uint16_t>* sent_ids = nullptr;
+    [[nodiscard]] int attack_range() const { return attack_range_; }
+    [[nodiscard]] bool entered_map() const { return initialized_; }
+    [[nodiscard]] bool bag_loading() const { return inventory_loading_; }
     // online_control.cpp: a record entry; a skill the hero asked for
     // (refused: why the client did not send it); a server answer about a
     // skill (final: the request's last answer).

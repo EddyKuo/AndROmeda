@@ -4,6 +4,7 @@
 // chclif_parse_charselect; packet order recorded in
 // ro_server/tests/golden/rathena-login-tester.jsonl).
 using System.Buffers.Binary;
+using System.Data.Common;
 using System.Text;
 using RoServer.Bootstrap;
 using RoServer.Modules.Network;
@@ -146,7 +147,14 @@ public sealed class CharServer(ServerConfig config, ICharStore chars, AuthRegist
             LastMap = map, LastX = x, LastY = y, SaveMap = map, SaveX = x, SaveY = y, Sex = p.Sex == 0 ? "F" : "M",
         };
         var items = (doram ? Conf.StartItemsDoram : Conf.StartItems).Select(i => new StartItem(i.NameId, i.Amount, i.EquipPos));
-        ch.CharId = await chars.CreateAsync(ch, items);
+        try { ch.CharId = await chars.CreateAsync(ch, items); }
+        catch (DbException e)
+        {
+            // Without an answer the client only sees the line go down. The name may have been taken since we looked.
+            Console.Error.WriteLine($"char: aid {s.Ticket.AccountId} could not create {name}: {e.Message}");
+            conn.Send(new HcRefuseMakechar { Error = (byte)(await chars.NameTakenAsync(name) ? 0 : 0xFF) });
+            return;
+        }
         s.Chars.Add(ch);
         conn.Send(new HcAcceptMakechar { Character = ToInfo(ch, Now) });
         Console.WriteLine($"char: aid {s.Ticket.AccountId} created {name} ({ch.CharId}) in slot {p.Slot}");

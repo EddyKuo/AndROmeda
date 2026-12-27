@@ -45,6 +45,7 @@ void LayerRecorder::reset() {
     current_ = std::string(under);
     current_clickable_ = false;
     draws_.clear();
+    spare_.clear();
     shown_.clear();
     frames_.clear();
 }
@@ -56,7 +57,23 @@ void LayerRecorder::tag(std::string_view key, bool clickable) {
 
 bool LayerRecorder::capture(const ro::RasterImage& image, float x, float y, bool panel_clickable) {
     if (!on_) return false;
-    draws_.push_back({current_, image, x, y, current_clickable_ || panel_clickable});
+    // The smallest spare image with room for both pictures; the assignment
+    // copies every field and keeps the memory.
+    ro::RasterImage kept;
+    const auto room = [](const ro::RasterImage& of) { return of.image.pixels.capacity() + of.image.detail.pixels.capacity(); };
+    auto best = spare_.end();
+    for (auto it = spare_.begin(); it != spare_.end(); ++it) {
+        if (it->image.pixels.capacity() < image.image.pixels.size() ||
+            it->image.detail.pixels.capacity() < image.image.detail.pixels.size()) continue;
+        if (best == spare_.end() || room(*it) < room(*best)) best = it;
+    }
+    if (best != spare_.end()) {
+        std::swap(*best, spare_.back());
+        kept = std::move(spare_.back());
+        spare_.pop_back();
+    }
+    kept = image;
+    draws_.push_back({current_, std::move(kept), x, y, current_clickable_ || panel_clickable});
     // The panel whose image() this is (ui_panel.hpp last_image): keep its
     // buttons for the control state.
     if (ui::last_image == &image && ui::last_image_panel) {
@@ -112,6 +129,8 @@ void LayerRecorder::flush(WindowStack& stack, const std::function<void(const Dra
         if (d.key != under && d.key != over && stack.rank(d.key) < 0) draw(d);
     }
     draw_key(over);
+    spare_.clear();
+    for (auto& d : draws_) spare_.push_back(std::move(d.image));
     draws_.clear();
 }
 

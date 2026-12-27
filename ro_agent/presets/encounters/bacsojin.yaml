@@ -1,0 +1,46 @@
+# yaml-language-server: $schema=../../schemas/encounter.schema.json
+# ============================================================================
+# 白素貞（lou_dun03，等級 97，HP 720,500，116～126 分鐘重生）
+#
+# 用法：全隊每個人的方案都寫
+#   includes: [jobs/swordman_melee.yaml, encounters/bacsojin.yaml]   # 前面換成自己的職業
+#   teleport_auto: { enabled: false }     # 不關掉，被小怪圍住就會飛走
+#   safety: { on_death: wait }            # 倒下就等補師復活
+#   goal: { max_deaths: 0 }
+#   monsters: { default_policy: retaliate, rules: { 白素貞: { policy: attack, teleport: none } } }
+#
+# 帶隊的坦克再寫 lock_map，照這些點繞全圖找王：
+#   lock_map:
+#     map: lou_dun03
+#     max_hostiles: 12
+#     waypoints: [
+#       [160, 60], [232, 44], [244, 72], [240, 116], [236, 152], [236, 192], [236, 240], [196, 244],
+#       [188, 200], [140, 204], [136, 240], [104, 232], [60, 240], [48, 220], [76, 196], [52, 120],
+#       [40, 68], [68, 56], [108, 76], [168, 96], [184, 140], [144, 156],
+#     ]
+# 其他人寫（隊長名稱換成坦克的角色名稱）：
+#   party_follow: { enabled: true, leader_name: 坦克 }
+# 補師除了跟隨，再寫這行，不然會走過去敲王：
+#   lock_map: { attack_mode: none }
+#
+# 建議 150 級以上：坦克 1、補師 2、遠程輸出 2、賢者系 1（附屬性）。
+# 屬性：風 3，用地屬性打。坦克穿水屬性鎧甲（異變魚卡片），再喝水抵抗藥。
+# 注意（傷害是沒扣防禦的估計值）：
+# - 水球術是瞬發，一顆約 5,600，最多 25 顆。走到牆後面，剩下的就打不到。
+# - 牠腳下有神聖領域時會回血，坦克往旁邊帶開。
+# - 會隱形，跟丟時站著等牠出來。敏捷 244，命中不夠會一直落空。
+#
+# 不建議一個人打。
+# ============================================================================
+
+encounter:
+  boss: 白素貞
+  allow_maps: [lou_dun03]
+  rally_point: [164, 89]      # 撤退後集合的座標，在傳送員落點附近，補師復活回來也近
+  retreat_on_healer_dead: true
+
+# 叫出來的小怪威脅到補師時先清掉
+summon_rules:
+  - monsters: [CHUNG_E_]
+    when_threatening_support: true
+    override_priority: highest

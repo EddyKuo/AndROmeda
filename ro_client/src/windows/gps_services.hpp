@@ -36,6 +36,7 @@ struct GpsService {
     std::vector<std::string_view> names;  // a part of the NPC's server or twRO name
     std::vector<Destination> destinations;
     std::vector<std::string_view> go_on; // entries that go on without naming the place
+    bool free = false; // takes no zeny, so his menu names no price: used whatever may be spent
 };
 
 // The kind a Navi_Link label belongs to; nullptr when GPS cannot drive it.

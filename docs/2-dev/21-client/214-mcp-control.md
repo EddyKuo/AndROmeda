@@ -75,11 +75,29 @@ MCP host 的設定範例（Claude Code 的 `.mcp.json`）：
 2026-12-09 加入，給測試切換 HD 材質用：設定視窗只有連線模式才有，離線看地圖時沒有地方按。
 
 - 2026-12-10 起也收 `weather`：`{"cmd":"settings","weather":false}`，效果等於按設定視窗的「天氣」那一列，可以和 `hd_textures` 一起送，兩個都沒給或型別不對時回 `bad_input`；回傳多一個 `weather`（[317-weather-switch.md](../../3-features/31-render/317-weather-switch.md)）。
-- 寫法：`{"cmd":"settings","hd_textures":true}`（或 `false`），直接送到控制 socket，例如 `ControlClient.call(...)`。轉接程式的工具清單沒有它，`adapter_check.py` 檢查的 4 個工具不變。
+- 寫法：`{"cmd":"settings","hd_textures":true}`（或 `false`），直接送到控制 socket，例如 `ControlClient.call(...)`。轉接程式的工具清單沒有它，`adapter_check.py` 檢查的 5 個工具不含它。
 - 只在 `--control-mode input` 下可用，`observe` 會回 `not_allowed`（`control_server.cpp` `Server::commands`，`ro_client/tests/control_test.cpp` 有測）。`hd_textures` 不是 `true`／`false` 時回 `bad_input`。
 - 效果等於按設定視窗的「HD 材質」那一列：改 `ClientSettings::hd_textures` 並把設定版本加一，下一格 `update_session()` 套用，目前的地圖馬上換材質（[313-hd-texture-pack.md](../../3-features/31-render/313-hd-texture-pack.md#設定視窗即時切換2026-12-09)）。回傳 `{"hd_textures": 目前設定}`；換完了沒有，要在之後的影格讀 `state.hd_textures`。
 - 沒加 `--no-prefs` 時，這個改動跟設定視窗一樣會寫回偏好設定的 `Client.hdTextures`（給了 `--hd-pack` 就不寫）。
 - 用法範例：`tools/mcp/scenarios/hd_toggle_case.py --mode offline`。
+
+### 3.3 控制指令 `resources` 和 `--resource-log`（查記憶體洩漏）
+
+2026-12-25 加入，用來看 client 手上握著多少東西、有沒有越跑越多。`observe` 和 `input` 兩種模式都能用，也不是 MCP 工具。
+
+- 寫法：`{"cmd":"resources"}`，直接送到控制 socket。
+- 啟動時加 `--resource-log 檔案`，每 10 秒寫一行同樣內容的 JSON。
+- `process`：私有記憶體、工作集、GPU 記憶體、handle、GDI、USER、執行緒數。
+- `gl`：還活著的 OpenGL 物件，依種類列出數量，貼圖、緩衝和 renderbuffer 另有位元組數。做法是逐一問驅動程式每個編號還在不在，沒有攔截建立和刪除的呼叫，所以 `ro_city` 建的物件也算在內。一次約 4 毫秒，實際花的時間在 `took_ms`。
+- `caches`：名字圖、道具圖、技能圖、音效、角色圖等快取的數量，圖片和音效類另有位元組數。
+
+看數字時留意三件事：
+
+- Windows 把 GPU 記憶體也算進私有記憶體。想知道程式自己用多少，要拿 `private_bytes` 減 `gpu_bytes`。
+- 工作集含有對應到記憶體的 `city.grf`。去過的地圖越多，這個數字越大，但系統缺記憶體時可以直接收回，不是洩漏。
+- 換圖後系統不會馬上收回記憶體。比較前先在同一張地圖站兩分鐘，再和上次站在那裡的數字比。
+
+程式在 `ro_client/src/app/client_resources.cpp`、`ro_client/src/app/process_usage.cpp` 和 `ro_client/src/render/gl_census.cpp`，測試是 `ro_client/tests/resource_usage_test.cpp`。
 
 ## 4. 事件
 

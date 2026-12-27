@@ -25,6 +25,7 @@
 | `client_actions.cpp` | 替玩家做事：送出視窗指令與輸入的文字、商店、NPC、技能、快捷列、走路與轉向、同伴命令 |
 | `client_camera.cpp` | 每格的鏡頭姿勢：一般跟隨，或 HD-2D 的平滑鏡頭、對話近景、受擊震動 |
 | `client_layers.cpp` | 滑鼠下是哪個視窗，點擊交給它 |
+| `client_items.cpp` | 滑鼠下是哪個物品：說明框和右鍵的物品資訊都用它 |
 | `client_stack.cpp` | `ClientApp` 的視窗接上共用的前後順序；選出攻擊目標並畫鎖定箭頭；游標停在按鈕上時換成手形 |
 | `client_chrome.cpp` | `ClientApp` 的視窗加上關閉鈕，所有視窗加上光框 |
 | `client_scrollbars.cpp` | 把滑鼠拖曳接到各視窗的捲軸 |
@@ -40,8 +41,21 @@
 | 檔案 | 實作的功能 |
 | --- | --- |
 | `client_module.hpp` | `ClientModule` 介面：一個功能在連線、輸入、繪製各階段會被呼叫的函式 |
-| `client_modules.cpp` | 17 個模組的轉接，以及每個階段的呼叫順序 |
+| `client_modules.cpp` | 18 個模組的轉接，以及每個階段的呼叫順序 |
 | `module_check.cpp` | `--list-modules [--check FILE]`：列出順序並和登記表比對 |
+
+### 外掛
+
+沒有安裝外掛、加了 `--no-plugins`，或在離線與測試模式時，這幾個檔案都不會建立東西。
+
+| 檔案 | 實作的功能 |
+| --- | --- |
+| `plugin_session.*` | 外掛宿主和它看到的遊戲，從程式啟動到結束只有一份，登入畫面和 `ClientApp` 輪流使用 |
+| `frame_log.*` | `--frame-log`：每格寫一列 CSV：影格時間、外掛宿主用掉的時間、快照次數與位元組 |
+| `client_resources.cpp`、`process_usage.*` | 控制指令 `resources` 和 `--resource-log`：記憶體、handle、OpenGL 物件和快取的數量 |
+| `client_game_api.*` | `ClientApp` 這一側：每格給外掛看什麼，玩家的哪些動作會停下自動操作 |
+| `client_hands.*` | 外掛的操作在 client 裡怎麼執行，呼叫的函式和玩家點擊時相同 |
+| `player_input.*` | 判斷這一格玩家有沒有親手操作 |
 
 ### 輸入、鏡頭與狀態
 
@@ -51,9 +65,10 @@
 | `grid_selector.*`、`grid_selector_draw.cpp` | 滑鼠所在格子的綠色方框：計算位置與繪製 |
 | `camera_tilt.hpp` | Shift+右鍵拖曳或 Shift+滾輪調整俯角，範圍 5～89 度 |
 | `lock_on.*` | 正在攻擊的目標腳下的動畫箭頭 |
-| `reconnect.*` | 斷線後自動重連：最多六次，間隔 3、6、12、24、30、30 秒 |
+| `reconnect.*` | 斷線後自動重連：最多六次，間隔 3、6、12、24、30、30 秒。用設定檔管外掛（`--plugin-policy`）時，六次之後每 60 秒再試，不會停；帳號被別處登入、密碼錯誤或停權就不再試 |
 | `session_hud.*` | 畫面左上角的資訊條：地圖、格子、FPS、連線狀態 |
 | `frame_step.hpp` | 卡頓後動畫一次最多前進 250 ms，走路仍照實際時間補上 |
+| `frame_pace.hpp`、`window_view.*` | 主迴圈多久跑一輪、多久畫一次：視窗被擋住時不畫場景，但網路、外掛和走路照跑。`window_view.*` 每秒問兩次 Windows，看視窗有沒有被別的視窗蓋住、螢幕更新率是多少 |
 | `offline_hero.hpp` | `--map` 離線逛地圖時的主角 |
 
 ## 從哪裡開始看

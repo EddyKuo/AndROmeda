@@ -82,7 +82,7 @@ def enum_values(text, start, prefix, stop=None):
     body = re.sub(r"//[^\n]*", "", body)
     for part in body.split(","):
         part = part.strip()
-        if not part.startswith(prefix):
+        if not part:
             continue
         if "=" in part:
             name, value = (p.strip() for p in part.split("=", 1))
@@ -92,7 +92,8 @@ def enum_values(text, start, prefix, stop=None):
                 current = values.get(value, current + 1)
         else:
             name, current = part, current + 1
-        values[name] = current
+        if name.startswith(prefix):  # the others only count: XXX_EFST_WORLDSTORE_ACTIVE
+            values[name] = current
         if stop and name == stop:
             break
     return values

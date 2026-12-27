@@ -1,0 +1,58 @@
+# yaml-language-server: $schema=../../schemas/items.schema.json
+# ============================================================================
+# 物品：撿什麼、帶多少、賣什麼
+#
+# 沒寫進 sell_whitelist 的東西不會賣，只會存倉或留在身上。沒穿的裝備看 equipment。
+# 穿戴中、精煉過、插了卡、有隨機屬性、綁定或鎖定的裝備，寫了也不會賣。
+# ============================================================================
+
+pickup:
+  default: normal             # normal＝沒列出的都撿，skip＝沒列出的都不撿
+  priority_categories:        # 最先撿的種類：card、equipment、healing、ammo、material
+    - card
+  priority_items:
+    - 鋁
+    - 神之金屬
+  skip_items: []              # 例：[樹根, 空瓶]
+
+# 沒列出的戰利品：store＝存倉，keep＝留在身上
+default_excess: store
+
+# 回城時身上的 Zeny 少於這個數，那一趟就把沒列出的普通材料也賣掉，不存倉。0＝不這樣做
+# 沒有蝴蝶翅膀也買不起時，不管這裡寫多少，都會賣掉普通材料和撿到的補品來換旅費
+# 卡片、寶石、礦石、精煉用的金屬不管怎樣都存倉
+sell_others_below_zeny: 0
+
+# 沒穿的裝備：sell＝賣掉，store＝存倉，keep＝留在身上。有精煉、插卡或附加能力的一律不賣
+equipment: store
+
+# 隨身補給
+#   min     身上少於幾個就回城補（0＝不會為了它回城）
+#   keep    出城時帶幾個
+#   buy_to  倉庫不夠時買到幾個（0＝不花錢買）
+#   excess  多出來的 store＝存倉，keep＝留在身上
+supplies:
+  紅色藥水: { min: 15, keep: 120, buy_to: 120, excess: store }
+  白色藥水: { min: 0, keep: 50, buy_to: 0, excess: store }
+  藍色藥水: { min: 0, keep: 30, buy_to: 0, excess: store }
+  綠色藥水: { min: 0, keep: 10, buy_to: 10, excess: store }
+  "蒼蠅翅膀 #601": { min: 0, keep: 50, buy_to: 50, excess: store }
+  "蝴蝶翅膀 #602": { min: 0, keep: 5, buy_to: 5, excess: store }
+  箭矢: { min: 200, keep: 1500, buy_to: 1500, excess: store }
+  銀箭矢: { min: 0, keep: 1500, buy_to: 0, excess: store }
+  空瓶: { min: 0, keep: 10, buy_to: 0, excess: store }
+
+# 手推車（商人系）
+cart:
+  enabled: false
+  refill_to_bag:
+    白色藥水: { bag_min: 15, bag_keep: 50 }
+  put_loot_when_bag_weight_above: 48
+
+# 可以賣給商店的普通物品，只有列在這裡的才會賣
+sell_whitelist:
+  - 傑勒比結晶
+  - 毛
+  - 三葉幸運草
+  - 樹根
+  - 昆蟲外殼

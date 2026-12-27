@@ -72,7 +72,8 @@ const std::vector<GpsService>& services() {
          {"伊甸園傳送師"},
          {"Eden Teleport Officer", "伊甸園"},
          {{"moc_para01", "Move to Eden Group."}},
-         {}},
+         {},
+         true},
         // Airship Representative in Juno (cities/yuno.txt:342, select :370).
         {"飛空艇宣傳人員",
          {"飛空艇 宣傳人員"},

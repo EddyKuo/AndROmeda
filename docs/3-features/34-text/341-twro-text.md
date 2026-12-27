@@ -76,6 +76,7 @@ NPC 沒對到的多半是以下幾類：
 | `say` | 一段連續的 `mes`。英文的換行在檔案裡寫成 `\n`，中文可以自己重新斷行 |
 | `menu` | `select()`、`prompt()`、`menu`、`setarray ...$` 裡的選項。Kafra 選單是用 `setarray` 組出來的，見 `upstream/rathena/npc/kafras/functions_kafras.txt` |
 | `term` | 填進 `{*}` 的詞：解說員 `F_Navi("地點", ...)` 的地點名，以及 `terms_common.tsv` 手加的詞。中文寫 `{empty}` 表示這個英文字在中文句子裡不需要（is／are、the、複數 s），顯示時拿掉 |
+| `foe` | 腳本給個別怪物取的名字，手寫在 `quest_monsters.tsv`，不是抽出來的。client 先查這個名字，查不到才用該種類的中文名。獵人考場的「Job Change Monster」因此顯示成「轉職用魔物」，不會每隻都寫「腐屍」 |
 
 - 不是字串常值的部分（玩家名、數字、變數）寫成 `{*}`。中文要保留相同數量、相同順序的 `{*}`。
 - `^RRGGBB` 色碼數量也要一樣。
@@ -103,10 +104,11 @@ python tools/twro_text/extract_npc_text.py tools/twro_text/tables/<名稱>.tsv u
 # 產生 client 用的表（放在 appearance_db.json 旁邊）
 python tools/twro_text/build_twro_text.py --lub-tool <絕對路徑>/ro_lub_dump.exe \
   --grf assets/twro/data.grf --grf assets/twro/data0.grf --rathena upstream/rathena \
-  --out build/twro_text.tsv --report build/twro_text_missing.tsv
+  --appearance build/appearance_db.json --out build/twro_text.tsv --report build/twro_text_missing.tsv
 ```
 
 - client 啟動時會讀 `appearance_db.json` 同目錄的 `twro_text.tsv`。讀到時 log 會印出怪物、NPC 與對話列數，例如 `twro_text.tsv: 1184 monsters, 6604 NPCs, 99735 dialogue rows`。client 的數字比 `build_twro_text.py` 印的少，是因為不同檔案裡英文相同的列只算一次。
+- `--appearance` 不能省：少了它，約 1.9 萬列道具名稱（`noun`）會不見，指令也不會報錯。
 - 沒有這個檔就照舊顯示英文。
 - 角色身上保留伺服器原名（`Actor::server_name`），`--npc-test` 用英文或中文名都找得到 NPC。
 

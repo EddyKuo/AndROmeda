@@ -325,6 +325,16 @@ public sealed partial class MapServer
             var r = CzReqItemidentify.Decode(c.Bytes);
             return _ => Core.Skills.MerchantSkills.Identify(c.Player, world.Data, r.Index);
         })
+        .OnMapActor(CzReqItemcompositionList.PacketId, JobGuard.OnMap, c => // clif_parse_UseCard (clif.cpp:13505)
+        {
+            var r = CzReqItemcompositionList.Decode(c.Bytes);
+            return _ => InsertCard.List(c.Player, world.Data, r.Index);
+        })
+        .OnMapActor(CzReqItemcomposition.PacketId, JobGuard.OnMap, c => // clif_parse_InsertCard (clif.cpp:13523)
+        {
+            var r = CzReqItemcomposition.Decode(c.Bytes);
+            return _ => InsertCard.Insert(c.Player, world.Data, r.IndexCard, r.IndexEquip);
+        })
         .OnMapActor(CzReqItemrepair2.PacketId, JobGuard.OnMap, c => // clif_parse_RepairItem (clif.cpp:13266-13288)
         {
             var r = CzReqItemrepair2.Decode(c.Bytes);
@@ -370,6 +380,12 @@ public sealed partial class MapServer
         {
             var r = CzStatusChange.Decode(c.Bytes);
             return _ => StatPoints.Raise(c.Player, world.Data, r.StatusId, r.Amount);
+        })
+        .OnMapActor(CzAdvancedStatusChange.PacketId, JobGuard.OnMap, c => // clif_parse_traitstatus_up (clif.cpp:12740-12752)
+        {
+            var r = CzAdvancedStatusChange.Decode(c.Bytes);
+            if (r.Amount < 0) return null; // a negative increase is only logged there
+            return _ => Core.Status.ScriptStats.TraitStatusUp(c.Player, world.Data, r.StatusId, r.Amount);
         })
 
         // Items and equipment

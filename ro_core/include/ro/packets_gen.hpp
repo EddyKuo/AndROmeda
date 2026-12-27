@@ -3018,6 +3018,18 @@ struct CzStatusChange {
 [[nodiscard]] Bytes encode(const CzStatusChange& packet);
 void decode(std::span<const std::uint8_t> bytes, CzStatusChange& packet);
 
+// CZ_ADVANCED_STATUS_CHANGE 0x0b24, c2s (map), 6 bytes (upstream/rathena/src/map/packets.hpp:185-190 (clif_parse_traitstatus_up; upstream/rathena/src/map/clif.cpp:12735-12752)).
+struct CzAdvancedStatusChange {
+    static constexpr std::uint16_t id = 0x0b24;
+    static constexpr int length = 6;
+    static constexpr const char* name = "CZ_ADVANCED_STATUS_CHANGE";
+    std::uint16_t status_id{};
+    std::int16_t amount{};
+    bool operator==(const CzAdvancedStatusChange&) const = default;
+};
+[[nodiscard]] Bytes encode(const CzAdvancedStatusChange& packet);
+void decode(std::span<const std::uint8_t> bytes, CzAdvancedStatusChange& packet);
+
 // ZC_STATUS_CHANGE_ACK 0x00bc, s2c (map), 6 bytes (upstream/rathena/src/map/packets_struct.hpp:4213-4219).
 struct ZcStatusChangeAck {
     static constexpr std::uint16_t id = 0x00bc;
@@ -7041,6 +7053,53 @@ struct ZcHighjump {
 [[nodiscard]] Bytes encode(const ZcHighjump& packet);
 void decode(std::span<const std::uint8_t> bytes, ZcHighjump& packet);
 
+// CZ_REQ_ITEMCOMPOSITION_LIST 0x017a, c2s (map), 4 bytes (upstream/rathena/src/map/packets.hpp:1883-1887 (clif_parse_UseCard; client index of the card)).
+struct CzReqItemcompositionList {
+    static constexpr std::uint16_t id = 0x017a;
+    static constexpr int length = 4;
+    static constexpr const char* name = "CZ_REQ_ITEMCOMPOSITION_LIST";
+    std::uint16_t index{};
+    bool operator==(const CzReqItemcompositionList&) const = default;
+};
+[[nodiscard]] Bytes encode(const CzReqItemcompositionList& packet);
+void decode(std::span<const std::uint8_t> bytes, CzReqItemcompositionList& packet);
+
+// ZC_ITEMCOMPOSITION_LIST 0x017b, s2c (map), variable (upstream/rathena/src/map/clif.cpp:7073-7126 (clif_use_card writes one client index per item, as ZC_ITEMIDENTIFY_LIST does)).
+struct ZcItemcompositionList {
+    static constexpr std::uint16_t id = 0x017b;
+    static constexpr int length = -1;
+    static constexpr const char* name = "ZC_ITEMCOMPOSITION_LIST";
+    std::vector<ZcItemidentifyListSub> items;
+    bool operator==(const ZcItemcompositionList&) const = default;
+};
+[[nodiscard]] Bytes encode(const ZcItemcompositionList& packet);
+void decode(std::span<const std::uint8_t> bytes, ZcItemcompositionList& packet);
+
+// CZ_REQ_ITEMCOMPOSITION 0x017c, c2s (map), 6 bytes (upstream/rathena/src/map/packets.hpp:1889-1894 (clif_parse_InsertCard)).
+struct CzReqItemcomposition {
+    static constexpr std::uint16_t id = 0x017c;
+    static constexpr int length = 6;
+    static constexpr const char* name = "CZ_REQ_ITEMCOMPOSITION";
+    std::uint16_t index_card{};
+    std::uint16_t index_equip{};
+    bool operator==(const CzReqItemcomposition&) const = default;
+};
+[[nodiscard]] Bytes encode(const CzReqItemcomposition& packet);
+void decode(std::span<const std::uint8_t> bytes, CzReqItemcomposition& packet);
+
+// ZC_ACK_ITEMCOMPOSITION 0x017d, s2c (map), 7 bytes (upstream/rathena/src/map/packets.hpp:1127-1133 (clif_insert_card; 0 success, 1 failure)).
+struct ZcAckItemcomposition {
+    static constexpr std::uint16_t id = 0x017d;
+    static constexpr int length = 7;
+    static constexpr const char* name = "ZC_ACK_ITEMCOMPOSITION";
+    std::uint16_t equip_index{};
+    std::uint16_t card_index{};
+    std::uint8_t result{};
+    bool operator==(const ZcAckItemcomposition&) const = default;
+};
+[[nodiscard]] Bytes encode(const ZcAckItemcomposition& packet);
+void decode(std::span<const std::uint8_t> bytes, ZcAckItemcomposition& packet);
+
 // ZC_ITEMIDENTIFY_LIST 0x0177, s2c (map), variable (upstream/rathena/src/map/clif.cpp:7146-7171 (clif_item_identify_list; MC_IDENTIFY, Magnifier)).
 struct ZcItemidentifyList {
     static constexpr std::uint16_t id = 0x0177;
@@ -8939,7 +8998,7 @@ struct PacketInfo {
     bool client_to_server;
     const char* server;
 };
-inline constexpr std::array<PacketInfo, 634> packets{{
+inline constexpr std::array<PacketInfo, 639> packets{{
     PacketInfo{0x0064, 55, "CA_LOGIN", true, "login"},
     PacketInfo{0x0ac4, -1, "AC_ACCEPT_LOGIN", false, "login"},
     PacketInfo{0x083e, 26, "AC_REFUSE_LOGIN", false, "login"},
@@ -9100,6 +9159,7 @@ inline constexpr std::array<PacketInfo, 634> packets{{
     PacketInfo{0x0bf5, 6, "CZ_REQ_TAKEOFF_EQUIP_ALL", true, "map"},
     PacketInfo{0x0bae, 3, "ZC_ACK_TAKEOFF_EQUIP_ALL", false, "map"},
     PacketInfo{0x00bb, 5, "CZ_STATUS_CHANGE", true, "map"},
+    PacketInfo{0x0b24, 6, "CZ_ADVANCED_STATUS_CHANGE", true, "map"},
     PacketInfo{0x00bc, 6, "ZC_STATUS_CHANGE_ACK", false, "map"},
     PacketInfo{0x0acc, 18, "ZC_NOTIFY_EXP2", false, "map"},
     PacketInfo{0x0148, 8, "ZC_RESURRECTION", false, "map"},
@@ -9420,6 +9480,10 @@ inline constexpr std::array<PacketInfo, 634> packets{{
     PacketInfo{0x011e, 3, "ZC_ACK_REMEMBER_WARPPOINT", false, "map"},
     PacketInfo{0x0189, 4, "ZC_NOTIFY_MAPINFO", false, "map"},
     PacketInfo{0x01ff, 10, "ZC_HIGHJUMP", false, "map"},
+    PacketInfo{0x017a, 4, "CZ_REQ_ITEMCOMPOSITION_LIST", true, "map"},
+    PacketInfo{0x017b, -1, "ZC_ITEMCOMPOSITION_LIST", false, "map"},
+    PacketInfo{0x017c, 6, "CZ_REQ_ITEMCOMPOSITION", true, "map"},
+    PacketInfo{0x017d, 7, "ZC_ACK_ITEMCOMPOSITION", false, "map"},
     PacketInfo{0x0177, -1, "ZC_ITEMIDENTIFY_LIST", false, "map"},
     PacketInfo{0x0178, 4, "CZ_REQ_ITEMIDENTIFY", true, "map"},
     PacketInfo{0x0179, 5, "ZC_ACK_ITEMIDENTIFY", false, "map"},

@@ -1,0 +1,24 @@
+# 幻影調查團：先在普隆德拉城堡找喬爾入團（Base 100，一輩子一次），之後每張幻影地圖打 100 隻，一天一次。
+# 數字讀自 npc/re/quests/illusion_investigation.txt。沒有列的：prt_fild01 迷宮（上游腳本會中斷），
+# tur_d03_i、iz_d04_i（調查員和怪不在同一張圖，而且調查員那張圖要過關卡才進得去），com_d02_i、gef_d01_i（沒有路線）。
+family: illusion
+name: 幻影調查
+script: npc/re/quests/illusion_investigation.txt
+way_min: 5
+count: 100
+answers:
+- {zh: 參與, en: Participate}
+# 還沒入團時調查員說的話，和這時候要先找誰。
+before:
+- when: {heard: {zh: 還沒有加入調查團, en: joined the investigation team yet}}
+  do: talk
+  npc: {map: prt_in, x: 136, y: 34}
+  nearest_town: prontera
+  answers:
+  - {zh: 我要加入, en: "I'm joining"}
+each:
+- {map: pay_d03_i, at: [149, 34], level: 100, quest: 3447, again: 3448, exp: [2500000, 2500000]}
+# 從傳送點走到調查員 3 分半（實測），再走到入口，交的時候還要出來找他。
+- {map: ice_d03_i, npc: [ice_dun02, 142, 18], level: 120, way_min: 12, quest: 3450, again: 3451, exp: [6000000, 6000000]}
+- {map: ein_d02_i, at: [161, 180], level: 150, quest: 3456, again: 3457, exp: [17500000, 12500000]}
+- {map: ant_d02_i, at: [167, 184], level: 160, quest: 3508, again: 3509, exp: [27000000, 18000000]}

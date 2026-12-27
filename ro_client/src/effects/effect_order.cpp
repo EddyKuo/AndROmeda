@@ -63,6 +63,7 @@ std::optional<double> next_repeat(const ro::EffectRow& row, Tag& tag, const Repe
     if (tag.repeated) return std::nullopt;
     const bool repeating = persistent(row, in.persistent) || in.repeat_end_ms > 0;
     if (!repeating) return std::nullopt;
+    if (!tag.first_ms) tag.first_ms = in.start_ms;
     const double offset = number(row, "delayOffset"), late = number(row, "delayLate");
     // Inst.repeatDelay = effect.repeatDelay ? effect.repeatDelay : Init.repeatDelay (0).
     const double repeat_delay = number(row, "repeatDelay");
@@ -74,6 +75,7 @@ std::optional<double> next_repeat(const ro::EffectRow& row, Tag& tag, const Repe
         if (in.repeat_end_ms <= 0 || in.repeat_end_ms > in.now_ms + repeat_delay) restart = in.now_ms + repeat_delay;
     }
     if (!restart) return std::nullopt;
+    if (!in.persistent && in.repeat_end_ms <= 0 && *restart >= *tag.first_ms + unended_repeat_ms) return std::nullopt;
     tag.repeated = true;
     // noDelay: startTick + delayOffset + delayLate (delayStart is not used again).
     return *restart + offset + late;

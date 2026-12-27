@@ -1,0 +1,288 @@
+# 十字軍二轉。step 由上往下比對，先符合的先做（同一個任務編號會再用 map 或 has 分開）。
+# 中文是 client 最後顯示的字（dist/twro_text.tsv：先查 menu，同英文後面的列蓋掉前面的；沒有再查 say），
+# 和 jobs2_crusader.tsv 不同的地方有標。純數字和「25 %」沒有翻譯，照英文顯示。
+# answers 的 ask 是 README 沒有的欄位：選單前一頁 NPC 說的話裡的片段。題目和選單之間隔一個「下一頁」，要記住上一頁。
+job: Crusader
+name: 十字軍
+from: Swordman
+quest_ids: [3006, 3007, 3008, 3009, 3010, 3011, 3012, 3013, 3014, 3015]
+ready: true
+script: [npc/re/jobs/2-2/crusader.txt, npc/jobs/2-2/crusader.txt]   # re 那份只有 NPC 位置和兩個出口，對話和考場在另一份，兩份都會載入
+pre:
+  skill_points: 0        # 報名（crusader.txt:131）和最後轉職（:278）各查一次
+  sex: any
+  other:
+  - 背包裡不要同時有 1004 忠誠之證和 1009 神之手。兩個都有就去找十字軍領袖，會跳過收材料，但任務紀錄不會更新
+    （沒報名的不會出現任務，已有 3006-3008 的會一直停在那裡），之後每一步都看不到任務編號，agent 會停在「沒有進展」。
+    有的話先放倉庫一個。這兩樣的掉落率只有 0.01-0.05%，不會自己打到
+  bring: []              # 幸運珠鏈 2608 由 agent 自己買
+  awaits:                # 商店沒有賣，野外也打不到，要玩家先給。沒有就不報名，照常練功
+  - {item: 523, count: 1}    # 聖水。每次進最後考場收 1 個；時間到不用再付，死亡或斷線要再付，所以建議準備 2-3 個
+  empty_handed: false
+  zeny: 17000            # 幸運珠鏈 15,000，另外留一點倉庫費和補品
+never_sell: [2608, 523]
+steps:
+# 人在考場 job_cru 的兩步排最前面，不然會被後面同一個任務編號的步驟搶走。
+# ---- 忍耐考驗：不殺怪走到底 ----
+- when: {quest: 3010, map: job_cru}
+  do: trial
+  trial: |
+    傳到 job_cru (98,40)，走廊 x90-105、y34-105，整片都能走，沒有陷阱也沒有時限。走到北端 (98,105) 的傳點就過關，
+    碰到 x95-101、y102-105 任一格就會傳走，任務變 3011，傳回 prt_cas (238,94)。
+    重考進場時（選「讓我重新接受測驗。」）傳送後還會多跳一個對話框，內容是「你憑什麼說你不喜歡我的測驗？」。
+    這是腳本少寫一行造成的，不是失敗；要按「下一頁」和「關閉」，不關掉不能走路。
+    一隻都不能殺：殺到任何一隻，馬上傳到 prt_fild05 (353,251)，任務仍是 3010，要從頭找受苦難 者。
+    全程不要攻擊、反擊、放範圍技，不穿會反射傷害的裝備，同伴也不能出手。只走路和喝水。
+    場內的怪：曼陀羅魔花 1020 x12（x94 和 x101，y45、55、65、75、85、95，射程 4，傷害很小）；
+    噬人花 1118 x7（(98,50) (92,60) (104,60) (98,70) (92,80) (104,90) (98,90)，射程 3，攻擊 174）；
+    將軍魔碑 1277 x8（(92,50) (98,50) (104,50) (92,70) (104,70) (98,80) (92,90) (104,90)，射程 3，攻擊 126）；
+    吸血蝙蝠 1005 x9（x98，y50 到 90 每 5 格一隻，會主動追人，攻擊 17）；盜賊菇 1182 x2（(90,34) (105,34)，無害）。
+    噬人花、將軍魔碑和曼陀羅魔花不會移動，經過就好。y47-53、y67-73、y87-93 三段整排都在射程內，不能停。
+    走法（由地圖和射程算出，都是直線或 45 度）：(98,40) → (102,44) → (102,55) → (97,60) → (102,65) → (102,84) → (100,86) → (100,103)。
+    62 步、約 10 秒，21 步在噬人花或將軍魔碑的射程內。用怪的攻擊力和攻擊間隔粗估，全中也約 350 點傷害；直走 28 步、約 600 點。
+    每 346 秒怪會全部消失 1 秒再重生，屬正常。
+    死亡或斷線：回存檔點，這張圖死亡不扣經驗，任務仍是 3010，再找受苦難 者（要戴著幸運珠鏈）。
+    不能用蒼蠅翅膀和瞬間移動，可以用蝴蝶翅膀。
+  trial_data:
+    kind: course
+    map: job_cru
+    rooms:
+    - box: [90, 34, 105, 105]
+      start: [98, 40]
+      spawns: [[1020, 94, 45], [1118, 98, 50], [1277, 92, 50], [1277, 104, 50], [1005, 98, 55], [1118, 104, 60], [1277, 98, 80], [1118, 98, 90], [1182, 90, 34]]
+      legs:                       # 沒有 clear：全程不出手
+      - {to: [102, 44]}
+      - {to: [102, 55]}
+      - {to: [97, 60]}
+      - {to: [102, 65]}
+      - {to: [102, 84]}
+      - {to: [100, 86]}
+      - {to: [100, 103]}
+  next: {quest: 3011, map: prt_cas}
+  source: npc/jobs/2-2/crusader.txt:980-1205、npc/re/jobs/2-2/crusader.txt:28-35
+# ---- 最後考驗：等候室 + 四段打怪 ----
+- when: {quest_any: [3014, 3012, 3015], map: job_cru}
+  unseen: 第 10 隻死的時候 3014 會在考場裡變成 3015，所以 3015 也算在這一步，要把綠腐屍打完才走得出去。
+  do: trial
+  trial: |
+    候考區 job_cru x12-35、y164-187，從 (24,169) 進來。NPC「守護 騎士」(24,187) 只說明規則；同一格有等候室聊天室，
+    標題「等候室」（英文 Waiting Room，上限 20 人），直接進去。沒人在考就立刻傳到 (168,21)；有人在考就在聊天室等，會自動傳送。
+    考場是一條往北的路，x160-175、y14-179，限時 241 秒，走到定點才會出怪：
+    y44-46 出腐屍 1015 x6；y79-81 出邪骸士兵 1028 x3；y114-116 在 (168,110) 出邪骸弓箭手 1016（射程 9）、(168,115) 出木乃伊 1041；
+    y149-151 出綠腐屍 1036 x1（伺服器給的名字是玩家自己的名字，要用魔物 id 認）。
+    總 HP 約 9100，全部主動，除此之外沒有不能打的怪，也沒有陷阱。不要踩 (166-170,15-19)，只是多一個說明對話框。
+    過關條件是前三段 11 隻打死 10 隻，第 10 隻死的時候任務立刻變 3015，之後失敗也不會退回。保險起見全部打完再往前走。
+    拿到 3015 之後才時間到的人會回到候考區，那裡沒有出口，agent 會再考一次走出來，任務不會退回。
+    離開：打死綠腐屍後 (168,180) 的傳點才會開，走到 x165-171、y177-179 傳回 prt_cas (238,94)；拿到 3015 後也可以直接用蝴蝶翅膀。
+    時間到（241 秒）：怪消失，被傳回候考區 (24,169)，不用再付聖水，直接再進一次等候室聊天室。
+    死亡或斷線：回存檔點，不扣經驗，要重找守護 騎士並再付 1 個聖水。考場要等 241 秒跑完才重新開放，別人也要等。
+    候考區沒有出口，想離開只能用蝴蝶翅膀或斷線。
+  trial_data:
+    kind: course
+    map: job_cru
+    waits:
+    - {box: [12, 164, 35, 187], stand: [24, 184], room: [等候室, Waiting Room]}
+    rooms:
+    - box: [160, 14, 175, 179]
+      start: [168, 21]
+      limit_s: 241
+      spawns: [[1015, 168, 45], [1015, 168, 45], [1015, 168, 45], [1015, 168, 45], [1015, 168, 45], [1015, 168, 45], [1028, 168, 80], [1028, 168, 80], [1028, 168, 80], [1016, 168, 110], [1041, 168, 115], [1036, 168, 150]]
+      legs:                       # 每段的終點都過了出怪線 2 格，那一段的怪全部看得到
+      - {to: [168, 48], clear: all}
+      - {to: [168, 83], clear: all}
+      - {to: [168, 118], clear: all}
+      - {to: [168, 153], clear: all}
+      - {to: [168, 178], clear: all}
+  next: {quest: 3015, map: prt_cas}
+  source: npc/jobs/2-2/crusader.txt:1207-1435、npc/re/jobs/2-2/crusader.txt:40-65
+- when: {quest: 3015}
+  do: talk
+  npc: &leader {name: 十字軍 領袖, map: prt_cas, x: 251, y: 75, touch: false}
+  nearest_town: prontera
+  answers: []            # 一路下一頁到底，中途就會變成十字軍，還要繼續按完才拿得到藥水
+  inputs: []
+  gives: [{item: 504, count: 12}]
+  next: {job: Crusader}
+  fail: 技能點沒用完會被擋，任務仍是 3015
+  source: npc/jobs/2-2/crusader.txt:277-310
+# ---- 幸運珠鏈：任何時候沒有就先買 ----
+- when: {lacks: {2608: 1}}
+  do: gather
+  items:
+  - {item: 2608, count: 1, from: [], shop: {name: 修女, map: prt_church, x: 108, y: 124, price: 15000, way: "普隆德拉 (237,317) 進 prt_church (100,60)"}}   # Lv20 以上可戴，初學者不行
+  source: npc/merchants/shops.txt:251
+- when: {no_quest: true}
+  do: talk
+  npc: {name: 十字軍 領袖, map: prt_cas, x: 251, y: 75, touch: false}
+  nearest_town: prontera
+  way: 普隆德拉 (156,358) 進 prt_cas (216,146)；走 (216,184) 到 (93,212)；走 (174,234) 到 (247,107)，三個十字軍 NPC 都在這間。出去是 (247,111)
+  answers:
+  - {zh: 我想為聖戰做準備！, en: "I want to prepare for the Holy War!"}
+  - {zh: 是的，我要。, en: "Yes, I do."}   # jobs2_crusader.tsv 寫「是的，我願意。」，被別的表蓋掉，畫面上是這句
+  inputs: []
+  gives: []
+  next: {quest_any: [3006, 3007, 3008]}   # 三組隨機一組，指定後不能換
+  fail: 技能點沒用完會被擋，任務不會出現
+  source: npc/jobs/2-2/crusader.txt:89-214
+
+# chance_pct 是 mob_db 的原始機率；等級差會再打折（db/re/level_penalty.yml）：差 4-6 級 90%、7-9 級 80%、10-12 級 70%、13-15 級 60%、16 級以上 50%。
+- when: {quest: 3006, has: {957: 10, 959: 10, 1099: 10, 901: 10}}
+  do: talk
+  npc: *leader
+  nearest_town: prontera
+  answers: []
+  inputs: []
+  gives: []
+  next: {quest: 3009}
+  source: npc/jobs/2-2/crusader.txt:215-263
+- when: {quest: 3006}
+  do: gather
+  items:
+  - {item: 957, count: 10, from: [{monster: 1015, map: pay_dun00, amount: 40, chance_pct: 90}, {monster: 1015, map: gef_dun01, amount: 25, chance_pct: 90}], shop: ~}   # 亡者指甲
+  - {item: 959, count: 10, from: [{monster: 1064, map: beach_dun3, amount: 30, chance_pct: 27.5}], shop: ~}   # 腐爛鱗片；只有邪骸食人魚一種來源
+  - {item: 1099, count: 10, from: [{monster: 1271, map: cmd_fild03, amount: 194, chance_pct: 3}, {monster: 1197, map: gl_prison, amount: 38, chance_pct: 17.5}], shop: ~}   # 老舊犯人服；鱷魚人約 330 隻，腐屍戰俘約 115 隻但 Lv89 HP6902 攻擊 353
+  - {item: 901, count: 10, from: [{monster: 1026, map: pay_dun02, amount: 40, chance_pct: 45}, {monster: 1026, map: lou_dun02, amount: 35, chance_pct: 45}], shop: ~}   # 辮子
+- when: {quest: 3007, has: {932: 10, 1043: 10, 1098: 10, 1094: 10}}
+  do: talk
+  npc: *leader
+  nearest_town: prontera
+  answers: []
+  inputs: []
+  gives: []
+  next: {quest: 3009}
+  source: npc/jobs/2-2/crusader.txt:215-263
+- when: {quest: 3007}
+  do: gather
+  items:
+  - {item: 932, count: 10, from: [{monster: 1028, map: pay_dun02, amount: 45, chance_pct: 27.5}, {monster: 1028, map: pay_dun01, amount: 53, chance_pct: 27.5}, {monster: 1152, map: orcsdun02, amount: 50, chance_pct: 17.5}], shop: ~}   # 死人遺骨；和 1094 同在 pay_dun02
+  - {item: 1043, count: 10, from: [{monster: 1153, map: orcsdun01, amount: 80, chance_pct: 27.5}], shop: ~}   # 獸人指甲
+  - {item: 1098, count: 10, from: [{monster: 1248, map: xmas_dun02, amount: 49, chance_pct: 4.5}, {monster: 1196, map: gl_prison1, amount: 30, chance_pct: 17.5}], shop: ~}   # 手銬；玩具士兵約 370 隻（遠程），邪骸戰俘約 115 隻但 Lv91 HP8378 攻擊 370
+  - {item: 1094, count: 10, from: [{monster: 1188, map: pay_dun02, amount: 30, chance_pct: 27.5}], shop: ~}   # 短辮子
+- when: {quest: 3008, has: {958: 10, 930: 10, 1041: 10, 1062: 10}}
+  do: talk
+  npc: *leader
+  nearest_town: prontera
+  answers: []
+  inputs: []
+  gives: []
+  next: {quest: 3009}
+  source: npc/jobs/2-2/crusader.txt:215-263
+- when: {quest: 3008}
+  do: gather
+  items:
+  - {item: 958, count: 10, from: [{monster: 1036, map: gef_dun01, amount: 40, chance_pct: 30}, {monster: 1036, map: ayo_dun01, amount: 48, chance_pct: 30}], shop: ~}   # 亡者牙齒；和 1062 同在 gef_dun01
+  - {item: 930, count: 10, from: [{monster: 1041, map: moc_pryd03, amount: 70, chance_pct: 45}, {monster: 1041, map: moc_pryd02, amount: 31, chance_pct: 45}], shop: ~}   # 腐爛繃帶
+  - {item: 1041, count: 10, from: [{monster: 1169, map: mjo_dun03, amount: 78, chance_pct: 27.5}, {monster: 1169, map: mjo_dun02, amount: 23, chance_pct: 27.5}], shop: ~}   # 手提燈
+  - {item: 1062, count: 10, from: [{monster: 1130, map: gef_dun01, amount: 40, chance_pct: 45}], shop: {name: 道具商人, map: nif_in, x: 145, y: 23, price: 374, way: "傳送到 niflheim，走 (219,199) 進 nif_in (136,14)"}}   # 南瓜頭；直接買最快，不在 Dealer_Update.txt 的移除名單
+
+# ---- 忍耐考驗進場 ----
+- when: {quest_any: [3009, 3010]}
+  unseen: 3010 且不在 job_cru 是上次失敗。
+  do: talk
+  wear: [2608]           # 開口前要戴好，左右飾品欄都可以。兩格都戴滿時會換下一個，轉職後不會自己換回來
+  npc: {name: 受苦難 者, map: prt_cas, x: 238, y: 94, touch: false}
+  nearest_town: prontera
+  answers:
+  - {zh: 我想接受十字軍的測驗。, en: "I'd like to take the Crusader test."}
+  - {zh: 讓我重新接受測驗。, en: "Let me retake the test."}
+  inputs: []
+  gives: []
+  next: {quest: 3010, map: job_cru}
+  fail: 沒戴會說「卻沒有戴著幸運珠鏈」或「你的幸運珠鏈放到哪去了」，任務不變，戴上再說一次
+  source: npc/jobs/2-2/crusader.txt:320-450
+
+# ---- 知識考驗 ----
+- when: {quest_any: [3011, 3012]}
+  unseen: |
+    3012 表示至少考壞過一次。腳本在 3012 之後考過時想從 3011 換成 3013，但身上沒有 3011，所以任務會永遠停在 3012，後面也不會再變。
+    因此 3012 時輪流找三個人，直到有變化：聖堂 騎士（還沒過就會出題）、守護 騎士（過了知識考驗就會送進考場）、
+    十字軍 領袖（最後考驗也過了就會轉職）。還沒輪到的人只會請你先去別處，不會收東西。
+    第一次就考過的人是 3011 直接變 3013，用不到後面兩位。
+  do: talk
+  wear: [2608]           # 給守護 騎士看的
+  in_turn: true
+  retry: 9
+  npc: {name: 聖堂 騎士, map: prt_church, x: 95, y: 127, touch: false}
+  also:
+  - {name: 守護 騎士, map: prt_cas, x: 261, y: 101, touch: false}
+  - {name: 十字軍 領袖, map: prt_cas, x: 251, y: 75, touch: false}
+  nearest_town: prontera
+  way: 普隆德拉 (237,317) 進 prt_church (100,60)
+  answers:               # 三組題目隨機一組，各 10 題 10 分。第一次要 90 分以上；重考 80 分以上。一定要用題目（ask）比對，只看選項會錯
+  # 第一組
+  - {zh: 聖屬性, en: Holy, ask: 攻擊不死系時，哪一種屬性最有效, ask_en: "Which attribute is the most effective in atttacking the Undead"}
+  - {zh: 25 %, en: "25 %", ask: 聖屬性攻擊比火屬性多造成多少傷害, ask_en: "If the monster is a Level 2 Undead, how much more damage does a Holy attack do compared to Fire"}
+  - {zh: 神聖之帽, en: Monk Hat, ask: 哪一樣道具無法從闇神官身上取得, ask_en: "What item can you not get from an Evil Druid"}
+  - {zh: 腐屍戰俘, en: Zombie Prisoner, ask: 哪一種不死系魔物的HP最高, ask_en: "has the highest HP"}
+  - {zh: 海盜之王, en: Drake, ask: 下列魔物中，哪一種的體型與其他不同, ask_en: "Which of the following monsters is a different size than the others"}
+  - {zh: 獸人腐屍卡片, en: Orc Zombie Card, ask: 哪一張卡片能讓你抵抗不死屬性攻擊, ask_en: "Which card grants you tolerance to Undead property attacks"}
+  - {zh: 同村的青梅竹馬, en: Childhood friends in the same village, ask: 僵屍和妖道生前是什麼關係, ask_en: "What was the relationship between Munak and Bongun before they passed away"}
+  - {zh: 邪骸戰士, en: Skeleton, ask: 哪一種不是主動攻擊型, ask_en: "Which of the following monsters is not aggressive"}
+  - {zh: 護符之盾, en: Amulet Shield, ask: 插上僵屍卡片的盾牌叫什麼名字, ask_en: "What is the name of the shield in which a Munak Card has been inserted"}
+  - {zh: 僵屍, en: Munak, ask: 哪一種不會掉落亡者遺物, ask_en: "Which of the following monsters does not drop Memento"}
+  # 第二組
+  - {zh: 蛇女伊絲, en: Isis, ask: 哪一種的屬性與其他不同, ask_en: "Which of the following monsters is a different attribute than the others"}
+  - {zh: 十字日本刀, en: Decussate Tsurugi, ask: 哪一把劍對惡魔系魔物有效, ask_en: "Which sword is effective in attacking Demon monsters"}
+  - {zh: 黃金錘子, en: Golden Hammer, ask: 哪一樣道具不是土人會掉落的, ask_en: "Which item is NOT dropped by Dokebi"}
+  - {zh: 傀儡娃娃, en: Marionette, ask: 哪一種惡魔系魔物的HP最高, ask_en: "Which Demon monster has the most HP"}
+  - {zh: 幽靈波利, en: Ghostring, ask: 哪一種惡魔系魔物的體型與其他不同, ask_en: "Which Demon monster is a different size than the others"}
+  - {zh: 地獄之盾, en: Shield from Hell, ask: 哪一面盾牌能減少惡魔系魔物造成的傷害, ask_en: "Which shield reduces damage inflicted by Demon monsters"}
+  - {zh: 地, en: Earth, ask: 對風魔巫師最有效的是哪一種屬性, ask_en: "Which attribute is the most effective on the Wind Ghost"}   # jobs2_crusader.tsv 寫「地屬性」，畫面上是「地」
+  - {zh: 白幽靈, en: Whisper, ask: 哪一種魔物與其他惡魔系魔物不同, ask_en: "Which monster is different from the other Demon monsters"}
+  - {zh: 念屬性攻擊防禦力增加30%, en: "Increase defense against Ghost attacks by 30 %", ask: 傀儡娃娃卡片有什麼效果, ask_en: "What effect does the Marionette Card have"}
+  - {zh: 在武器上灑聖水再攻擊。, en: "Put Holy Water on a weapon and attack.", ask: 遇到惡魔系魔物時, ask_en: "Which of the following is an effective way to react when encountering a demon monster"}
+  # 第三組
+  - {zh: 3級, en: Level 3, ask: 才能學「天使之擊」, ask_en: "What level of 'Divine Protection' do you need to learn 'Demon Bane?'"}
+  - {zh: "440", en: "440", ask: 5級治癒術能恢復多少HP, ask_en: "If your INT is 30, including INT bonuses from quipment, at level 55, how much HP does Level 5 Heal recover"}
+  - {zh: "21", en: "21", ask: 7級天使之護能讓你對不死系的防禦力增加多少, ask_en: "With Level 7 Divine Protection, by how much is your defense against the Undead increased"}
+  - {zh: 風靈之矛, en: Zephyrus, ask: 能攻擊具有念屬性的夢魘, ask_en: "Which of the following spears can attack Nightmare, which is endowed with the Ghost attribute"}
+  - {zh: 2級, en: Level 2, ask: 才能學「治療術」, ask_en: "What level of 'Heal' do you need to learn 'Cure?'"}
+  - {zh: 正常速度的80%, en: "80 % of normal speed", ask: 學會3級騎兵修練時, ask_en: "What is the attack speed when Level 3 Cavalier Mastery is learned"}
+  - {zh: 只有服事能學這個技能, en: Only Acolytes can learn the skill, ask: 關於天使之擊這個技能, ask_en: "Which of the following is not correct of the Demon Bane skill"}
+  - {zh: "31", en: "31", ask: 7級治癒術要消耗多少SP, ask_en: "How much SP does Level 7 Heal use"}
+  - {zh: 詛咒, en: Curse, ask: 哪一種狀態無法用治療術解除, ask_en: "What status cannot be"}
+  - {zh: 為聖戰做準備的人。, en: "One preparing for the Holy War.", ask: 哪一句最能形容十字軍, ask_en: "What best describes a Crusader"}
+  # 守護 騎士，只有 3012 才會問到
+  - {zh: 我想開始。, en: "I would like to begin."}
+  inputs: []
+  gives: []
+  next: {quest: 3013}    # 從 3012 考過時不會變（見 unseen）
+  fail: 分數不夠變成 3012，會說「真可惜」，馬上可以重考，會再隨機抽一組
+  source: npc/jobs/2-2/crusader.txt:488-787
+
+# ---- 聖水：只有玩家給得了 ----
+- when: {quest_any: [3013, 3014], lacks: {523: 1}}
+  do: gather
+  items:
+  - item: 523
+    count: 1
+    from: []             # Renewal 沒有任何野外怪會掉
+    shop: ~              # 沒有 Zeny 商店賣
+    by_hand: 商店沒有賣，野外也打不到，請向玩家買或請服事系的角色做（天使之淚），放進背包或倉庫再繼續
+    how: |
+      可靠的來源只有服事技能「天使之淚」（AL_HOLYWATER，要空瓶並站在水上），或向其他玩家購買。
+      其他管道：毀葛 (71,83) 的偉吟用 3 個神奇的獎牌換 6 個（要選的那組是蜂膠或聖水，monster_race.txt:2674）。獎牌要賭怪物賽跑，
+      進場 500z、一輪約 5 分鐘，猜中六分之一給 4 個，還要看怪的狀態和打自己的名字，agent 不會做；
+      xmas (240,291) 的黃金手比利用 1 個沾血硬幣換 1 個（HorrorToyFactory_merchants.txt:34）；舊藍箱、舊紫箱極低機率。
+  source: db/re/mob_db.yml、npc/merchants/shops.txt、npc/re/merchants
+# ---- 最後考驗進場、轉職 ----
+- when: {quest_any: [3013, 3014], has: {523: 1}}
+  unseen: 選哪個選項都會先從 3013 變 3014。
+  do: talk
+  wear: [2608]
+  npc: {name: 守護 騎士, map: prt_cas, x: 261, y: 101, touch: false}
+  nearest_town: prontera
+  answers:
+  - {zh: 我想開始。, en: "I would like to begin."}   # 選了就收 1 個聖水。藥水沒備好時選「給我一點時間準備。」
+  inputs: []
+  gives: []
+  next: {quest: 3014, map: job_cru}
+  fail: 沒戴幸運珠鏈說「你沒有裝備幸運珠鏈」；沒有聖水說「戰鬥測驗請準備1個聖水」。兩種都不收東西，補齊再來
+  source: npc/jobs/2-2/crusader.txt:856-944
+reward: [{item: 504, count: 12, if: Job 50}, {item: 504, count: 6, if: Job 40-49}]   # 白色藥水
+hard: |
+  1. 收材料。三組隨機，第三組（3008）最輕鬆；第一組的老舊犯人服要打三百多隻鱷魚人，第二組的手銬要打三百多隻玩具士兵。
+  2. 聖水買不到也打不到，要玩家先給。這是整條任務唯一不能自動的地方。
+  3. 忍耐走廊只走路、不出手；重考時多出來的對話框由試煉的對話處理關掉。
+  4. 最後考場要一段一段往北走才會出怪，走過去、打完、再往前。
+  5. 知識題用題目（ask）比對答案，三組共 30 題。使用者說明 112-swordman.md 的第一組題目答案是錄影時故意答錯的，不能照抄。

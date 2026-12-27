@@ -1,0 +1,212 @@
+# 巫師、超魔導師三轉咒術士。step 由上往下比對，先符合的先做。
+# 師父的房間 spl_in02 x76-86 y102-111 沒有門，從斯普蘭迪德 (141,284) 的扭曲空間進去，由助手送出來；
+# 儒的實驗室在同一張地圖的 x58-63 y228-234，從 (119,322) 走進去。兩間不通，所以用 region 分辨。
+# 兩種材料要戴著儒給的戒指打才會掉，機率各 0.7%（腳本的 bonus，不吃伺服器的掉寶倍率），平均要各打 143 隻。
+# 考場打法：https://www.irowiki.org/wiki/Warlock_Job_Change_Guide （2026-12-26 讀）
+job: Warlock
+name: 咒術士
+from: [High_Wizard, Wizard]
+also: [Warlock_T]
+quest_ids: [11106, 11107, 11108, 11109, 11110, 11111, 11112]
+ready: true
+script: npc/re/jobs/3-1/warlock.txt
+pre:
+  skill_points: 0        # 儒那裡和最後都查
+  sex: any
+  other: []
+  bring: []
+  empty_handed: false    # 只要負重留 350
+  # 6151、6152 不能交易、存倉、放手推車（item_db_etc.yml），掉落只看補最後一下的人戴的戒指（mob.cpp 的 sd->add_drop）。
+  slow: >-
+    轉職成咒術士要自己打兩樣材料，中邪的那迦和中邪的鈽鐳巨人每隻只有 0.7% 會掉，平均各要打 143 隻，材料也不能交易。
+    一個人打會花很多小時、喝很多藥水；有朋友幫忙把怪打到剩一點血，再由這個角色補最後一下，會快很多
+  not_reborn: >-
+    沒有轉生的巫師 HP 太低，咒術士的試煉很難過，建議先轉生成超魔導師再轉。
+    只寫 job_change: 咒術士，中間的轉生就會自動補上
+  zeny: 0
+  base_level: 99
+  job_level: 50
+steps:
+# --- 師父的房間 ---
+- when: {no_quest: true, region: {map: spl_in02, x: [70, 92], y: [98, 116]}}
+  do: talk
+  npc: {name: 伊格諾羅莉亞, map: spl_in02, x: 80, y: 108, touch: false}
+  nearest_town: splendide
+  answers:
+  - {zh: 我不太清楚。你是誰？, en: "I'm not sure. Who are you?"}
+  - {zh: 大法師是什麼？, en: "What is a Warlock?"}
+  - {zh: 我能成為咒術士嗎？, en: "Could I become Warlock?"}
+  - {zh: 我該做什麼？, en: "What do I need to do?"}
+  - {zh: 要怎麼成為咒術士？, en: "How can I be a Warlock?"}
+  next: {quest: 11106}
+  source: warlock.txt:116-212,580-628
+- when: {quest: 11106, region: {map: spl_in02, x: [70, 92], y: [98, 116]}}
+  do: talk
+  npc: {name: 儒, map: spl_in02, x: 77, y: 107, touch: false}
+  nearest_town: splendide
+  answers: []
+  needs_room: {slots: 6, weight: 350}
+  gives: [{item: 2796, count: 1}, {item: 2797, count: 1}]
+  next: {quest: 11107}
+  source: warlock.txt:215-331
+- when: {quest: 11107, region: {map: spl_in02, x: [70, 92], y: [98, 116]}}
+  do: talk
+  npc: {name: 助手, map: spl_in02, x: 78, y: 110, touch: false}
+  nearest_town: splendide
+  answers:
+  - {zh: 離開, en: Leave}
+  next: {quest: 11107, map: splendide, at: [200, 100]}
+  source: warlock.txt:553-578
+- when: {quest: 11108, region: {map: spl_in02, x: [70, 92], y: [98, 116]}}
+  do: talk
+  npc: {name: 伊格諾羅莉亞, map: spl_in02, x: 80, y: 108, touch: false}
+  nearest_town: splendide
+  answers: []
+  next: {quest: 11109}
+  source: warlock.txt:629-672
+- when: {quest_any: [11109, 11110], region: {map: spl_in02, x: [70, 92], y: [98, 116]}}
+  do: talk
+  npc: {name: 助手, map: spl_in02, x: 84, y: 103, touch: false}
+  nearest_town: splendide
+  answers: []
+  needs_room: {slots: 6, weight: 350}
+  gives: [{item: 12384, count: 5}, {item: 12385, count: 5}, {item: 12386, count: 5}, {item: 12387, count: 5}]
+  next: {quest: 11110, map: job3_war01, at: [23, 20]}
+  source: warlock.txt:462-521
+- when: {quest: 11111, region: {map: spl_in02, x: [70, 92], y: [98, 116]}}
+  do: talk
+  passed: true              # 試煉過了，不用再回城補藥水
+  npc: {name: 助手, map: spl_in02, x: 84, y: 103, touch: false}
+  nearest_town: splendide
+  answers: []
+  next: {quest: 11112}
+  source: warlock.txt:522-540
+- when: {quest: 11112, region: {map: spl_in02, x: [70, 92], y: [98, 116]}}
+  do: talk
+  passed: true              # 試煉過了，不用再回城補藥水
+  npc: {name: 伊格諾羅莉亞, map: spl_in02, x: 80, y: 108, touch: false}
+  nearest_town: splendide
+  answers: []
+  needs_room: {slots: 2, weight: 350}
+  next: {job: Warlock}
+  source: warlock.txt:673-726
+
+# --- 考場 ---
+- when: {quest: 11110, map: job3_war01}
+  do: trial
+  trial: 等候室 job3_war01，(29,25) 的聊天室「魔法之間」滿 1 人就開始，傳到 job3_war02 (29,25)。有人在考就等他結束。
+  trial_data: &chamber
+    kind: course
+    map: job3_war02
+    out: [spl_in02, 79, 102]
+    waits:
+    - {map: job3_war01, box: [14, 16, 35, 37], stand: [27, 24], room: [魔法之間, 魔法之室, The chamber of magic], saves: false}
+    rooms:
+    - box: [14, 16, 35, 37]
+      start: [29, 25]
+      spawns: [[2047, 23, 32], [2048, 23, 21], [2049, 34, 32], [2050, 34, 21], [2047, 23, 32], [2048, 23, 21], [2049, 34, 32], [2050, 34, 21]]
+      # 八隻同時圍上來，每隻一下八百，站在中間三秒就倒。(21, 17) 這個死角只有北邊三格可以進出，一道冰牆就封住，
+      # 隔著冰牆照樣能放範圍技。只有娜迦打得到 3 格外，會隔著冰牆打斷詠唱，還會用 HW_GANBANTEIN 解掉冰牆，
+      # 所以在牆外再放兩道火牆把牠們一直推開（2026-12-26 實測）。
+      nook:
+        to: [21, 17]
+        ice: [21, 18]
+        cells: [[20, 18], [21, 18], [22, 18]]
+        fire: [[22, 20], [20, 20]]
+        # 外圈：北邊整排 y=20 封住，娜迦（射程 3）就站不到打得到我們的格子，也就不會放 HW_GANBANTEIN 解掉冰牆。
+        # 冰牆的方向看我們站的位置（map_calc_dir_xy）：[21, 20] 是橫的，[18, 20]、[19, 19] 是斜的，擋住左邊繞進來的路。
+        # [17, 19]、[18, 19] 隔著牆角放不到（2026-12-26 實測），所以第三道放在 [19, 19]。每道要 0.8 秒，第一批來不及，是給第二批用的。
+        ring:
+        - {at: [21, 20], cells: [[19, 20], [20, 20], [21, 20], [22, 20], [23, 20]]}
+        - {at: [18, 20], cells: [[18, 20]]}
+        - {at: [19, 19], cells: [[19, 19]]}
+        from: [2047, 2048, 2049, 2050]
+      # 助手給的彩虹紅寶石各 5 顆，一顆放一次 Lv5 的三轉魔法，不用 SP（item_db_usable.yml 12384～12387）：
+      # 水＝霜霧（3,500%，周圍 5 格）、火＝碧血隕石（3,700%，周圍 3 格）、風＝連鎖電擊、地＝大地奔騰（一直線，不用）。
+      # 水和火會打碎自己的冰牆（frostymisty.cpp、crimsonrock.cpp 的範圍含 BL_SKILL；2026-12-26 實測 7 秒就破），
+      # 所以落點離冰牆要比範圍遠：水固定放在 [22, 24]，剛好蓋到牆外第一排。
+      gems:
+      - {item: 12384, against: [2047, 2048, 2049], spread: 5, hits: 3, every_s: 9, keep: [3, 1], ground: true, at: [22, 24]}
+      - {item: 12384, against: [2047, 2048, 2049], spread: 5, hits: 3, every_s: 9, keep: [3, 1], ground: true, at: [26, 26]}   # 外圈冰牆在的時候
+      - {item: 12385, against: [2047, 2049], spread: 3, hits: 2, every_s: 6, keep: [3, 1]}
+      - {item: 12386, against: [2050], every_s: 4, keep: [2]}
+      - {item: 12385, against: [2035], every_s: 6, keep: [0]}
+      - {item: 12384, against: [2035], every_s: 9, keep: [0], ground: true}
+      prefer:
+      - {skill: 83, against: [2035]}
+      - {skill: 83, hits: 2}
+      - {skill: 89, hits: 2}
+      - {skill: 85, hits: 2}
+      - {skill: 84, against: [2050]}
+      waves:
+      - [[2047, 23, 32], [2048, 23, 21], [2049, 34, 32], [2050, 34, 21], [2047, 23, 32], [2048, 23, 21], [2049, 34, 32], [2050, 34, 21]]
+      - [[1002, 23, 32], [1002, 23, 21], [1002, 34, 32], [1002, 34, 21], [1002, 23, 32], [1002, 23, 21], [1002, 34, 32], [1002, 34, 21]]
+      - [[2035, 29, 27]]
+      legs:
+      - {to: [21, 21], near: 0, clear: all}
+      - {to: [21, 17], near: 0, clear: all, hold_s: 1300}
+  next: {quest: 11111, map: spl_in02, at: [79, 102]}
+  source: warlock.txt:728-798
+- when: {quest: 11110, map: job3_war02}
+  do: trial
+  trial: |
+    兩批各 8 隻（娜迦 2047、黑暗捕蟲堇 2048、鐳礦石魔像 2049、水元素 2050 各 2 隻），每批限 303 秒；
+    再來 8 隻波利（63 秒），最後是 200,500 HP 的空心石 2035（603 秒，不太會打人）。
+    時間到或死亡就回 spl_in02 (79,102)，任務仍是 11110，再和助手說話就能重來。
+  trial_data: *chamber
+  next: {quest: 11111, map: spl_in02, at: [79, 102]}
+  source: warlock.txt:800-1070
+- when: {quest: 11111, map: job3_war02}
+  do: wait             # 石頭碎了 5 秒後腳本會送我們到助手旁邊；自己飛回城再繞回來要多花一分半
+  passed: true          # 藥水剩不多也不回城（2026-12-26 實測：腳本送人之前就用翅膀飛走了）
+  text: 等腳本送我們出去
+  next: {quest: 11111, map: spl_in02, at: [79, 102]}
+  source: warlock.txt:1012-1070（Ebein#E2 OnTimer5000）
+
+# --- 房間外面 ---
+- when: {quest: 11107, has: {6151: 1, 6152: 1}}
+  do: talk
+  take_off: [2796, 2797]     # 兩個戒指要在背包裡，戴著不收
+  npc: {name: 儒, map: spl_in02, x: 60, y: 231, touch: false}
+  nearest_town: splendide
+  answers:
+  - {zh: 我把材料帶來了。, en: "I brought the materials."}
+  next: {quest: 11108}
+  source: warlock.txt:333-460
+- when: {quest: 11107}
+  do: gather
+  wear: [2796, 2797]
+  items:
+  - {item: 6152, count: 1, from: [{monster: 2047, map: spl_fild02, wearing: 2796}], shop: ~}
+  - {item: 6151, count: 1, from: [{monster: 2049, map: spl_fild02, wearing: 2797}], shop: ~}
+  source: db/re/item_db_equip.yml（2796、2797 的 bAddMonsterIdDropItem）
+- when: {no_quest: true}
+  do: talk
+  npc: &gap {name: 扭曲的空間, map: splendide, x: 141, y: 284, touch: true}
+  nearest_town: splendide
+  answers: &hand
+  - {zh: 搜查周圍。, en: "Search the area."}
+  - {zh: 伸出手臂。, en: "Extend arm."}
+  - {zh: 伸出手。, en: "Extend your hand."}
+  next: {no_quest: true, map: spl_in02, at: [79, 102]}
+  source: warlock.txt:26-74
+- when: {quest_any: [11108, 11109, 11110]}
+  do: talk
+  npc: *gap
+  nearest_town: splendide
+  stock_up: true       # 考場兩波怪加虛無之石要喝五十瓶左右（2026-12-26 實測）
+  answers: *hand
+  next: {map: spl_in02, at: [79, 102]}
+  source: warlock.txt:26-74
+- when: {quest_any: [11106, 11111, 11112]}
+  do: talk
+  npc: *gap
+  nearest_town: splendide
+  answers: *hand
+  next: {map: spl_in02, at: [79, 102]}
+  source: warlock.txt:26-74
+never_sell: [2796, 2797, 6151, 6152, 12384, 12385, 12386, 12387]
+reward: [{item: 5753, count: 1}, {item: 2795, count: 1}]
+hard: >-
+  兩種材料掉率只有 0.7%，不受伺服器掉寶倍率影響，平均要打 286 隻、每隻約 46,000 HP。超魔導師 99/70 自己打，在地圖上
+  468 秒只打倒 1 隻（2026-12-26 實測），照這樣推算要三十幾小時；要組隊。考場兩批怪要在 303 秒內清完，靠彩虹紅寶石和角落的冰牆。

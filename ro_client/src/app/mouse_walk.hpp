@@ -27,6 +27,9 @@ public:
     // The press: true when a move request should go out now.
     bool press(double now_ms);
     void release() { next_ms_ = -1; }
+    // A hit ended the walk: held, the next tick comes as soon as the guard allows, not up to 500 ms later.
+    // 推論 (not in roBrowser, which walks on to where the server is not).
+    void hasten(double now_ms);
     // Each frame: true when the timer ran out and a move should go out now.
     bool due(double now_ms);
     [[nodiscard]] bool held() const { return next_ms_ >= 0; }
@@ -70,6 +73,14 @@ struct Lead {
     double x, z, ms;
 };
 [[nodiscard]] Lead lead(double x, double z, ro::GridPoint next, double speed_ms, float cell_size);
+
+// Where on its path a unit stops when a hit makes it flinch: the nearest cell centre. rathena stops it there without
+// a packet, as the client is to do the same (unit.cpp unit_set_walkdelay, unit_stop_walking USW_MOVE_FULL_CELL: a step
+// that is half done is finished; so by default, also with a flinch time of 0 or a hit just before; conf/battle/battle.conf damage_walk_delay: "Officially, when getting hit, you just
+// get stopped on the nearest cell center"). One that goes on walking is resent its walk (MOVE_REFRESH_TIME).
+[[nodiscard]] constexpr std::size_t halt_step(std::size_t step, double elapsed_ms, double step_ms) {
+    return step + (elapsed_ms * 2 >= step_ms ? 1 : 0);
+}
 
 // The hero's own ZC_NOTIFY_PLAYERMOVE: rathena sends it (clif_walkok) at the
 // moment the walk starts (unit_walktoxy_nextcell in rathena/src/map/unit.cpp),

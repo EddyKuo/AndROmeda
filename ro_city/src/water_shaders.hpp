@@ -379,7 +379,8 @@ void main() {
     if (alpha < 0.01) discard;
     vec3 view = normalize(u_eye - v_world);
     vec3 n = normalize(v_normal + 0.45 * vec3(streak - 0.5, 0.0, threads - 0.5) * (0.4 + falling));
-    float facing = abs(dot(n, view)), fresnel = 0.03 + 0.97 * pow(1.0 - facing, 5.0);
+    // Not over 1 by rounding: pow of a negative is no number.
+    float facing = min(abs(dot(n, view)), 1.0), fresnel = 0.03 + 0.97 * pow(1.0 - facing, 5.0);
     float sun = open_sky(v_world.xz);
     if (u_use_shadow && v_shadow.z < 1.0) {
         float lit = 0.0;
@@ -423,9 +424,9 @@ void main() {
     float top = u_spill.y + drop;
     float r = lip + speed * t, y = max(top + 0.35 * (1.0 - s) - 0.5 * 70.0 * t * t, u_spill.y);
     v_world = vec3(u_spill.x + out_way.x * r, y, u_spill.z + out_way.y * r);
-    vec3 tangent = normalize(vec3(out_way.x * speed, -70.0 * t, out_way.y * speed));
-    v_normal = normalize(cross(cross(tangent, vec3(out_way.x, 0.0, out_way.y)), tangent));
-    if (dot(v_normal, vec3(out_way.x, 0.0, out_way.y)) < 0.0) v_normal = -v_normal;
+    // The water goes `speed` outwards and 70 t down: square to that, away from the bowl. (Not by
+    // cross products: at the lip they are of parallel vectors, and normalize(vec3(0)) is no number.)
+    v_normal = normalize(vec3(out_way.x * 70.0 * t, max(speed, 0.001), out_way.y * 70.0 * t));
     v_along = vec2(angle * lip, t);
     gl_Position = u_projection * u_view * vec4(v_world, 1.0);
 }
@@ -453,7 +454,7 @@ void main() {
     if (alpha < 0.01) discard;
     vec3 view = normalize(u_eye - v_world);
     vec3 n = normalize(v_normal + vec3(0.0, 0.0, 0.0) + 0.35 * vec3(streak - 0.5, 0.0, threads - 0.5));
-    float facing = abs(dot(n, view)), fresnel = 0.04 + 0.96 * pow(1.0 - facing, 4.0);
+    float facing = min(abs(dot(n, view)), 1.0), fresnel = 0.04 + 0.96 * pow(1.0 - facing, 4.0);
     float sun = open_sky(v_world.xz);
     vec3 lamps = (lamplight(v_world, n) + lamplight(v_world, -n) * 0.5) * RO_WATER_LAMPS;
     // Light comes through thin water from behind as much as from before.

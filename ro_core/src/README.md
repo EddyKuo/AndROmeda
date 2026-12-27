@@ -34,6 +34,7 @@
 | `packets_gen_io.hpp` | 產生的編解碼用的讀寫函式：小端整數、固定長度文字、IP、座標壓縮 |
 | `protocol.cpp` | client 用的封包函式、長度表讀取（文字表、roBrowserLegacy 或 Hercules 的格式）、`PacketReader` |
 | `net.cpp` | Winsock／BSD socket 連線、登入到進地圖的流程、尋找並載入長度表 |
+| `data_files.cpp` | 找對照表、讀 `ro_client.ini`；版面見 [110](../../docs/1-guide/110-dist-layout.md) |
 | `char_select.cpp` | 登入步驟、角色伺服器連線、建角與刪角的封包和回應 |
 | `char_list_pages.cpp` | 分頁送來的角色清單：要求幾頁、把每頁轉成一般清單 |
 | `char_manage.cpp` | 角色改名、換欄位 |

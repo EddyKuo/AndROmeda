@@ -1,0 +1,200 @@
+# 拳聖（官方任務，從跆拳轉）。格式見 README.md。
+# 腳本的進度記在 STGL_Q（1 到 12），看不到。看得到的任務編號：7007 去找武強、7008 四種原石、7009 祭壇（STGL_Q 3～9）、
+# 7010 星星的東西（10、11）、7011 回去找武強（12）。祭壇的三個房間不相通，用座標就分得出來。
+# 考題有標準答案，照下面選一次就過：太陽滿分 30（25 也過），月亮 30。第三題的星星答錯也過。
+job: Star_Gladiator
+name: 拳聖
+from: Taekwon
+ready: true
+quest_ids: [7007, 7008, 7009, 7010, 7011]
+script: npc/jobs/2-1e/StarGladiator.txt
+more_scripts: [npc/merchants/elemental_trader.txt]
+pre:
+  base_level: 80       # 腳本不查。土靈原石的來源沙妖是 81 級
+  skill_points: 0      # 武強開始時查
+  sex: any
+  other: []
+  bring: []
+  empty_handed: false
+  zeny: 8000           # 任務不用錢，這是每趟的蝴蝶翅膀和藥水
+never_sell: [994, 995, 996, 997, 1000, 1001]
+steps:
+- when: {no_quest: true}
+  do: talk
+  npc: {name: 武賢, map: payon, x: 215, y: 102, touch: false}
+  nearest_town: payon
+  answers:
+  - {zh: "好啊。", en: "Sure."}
+  - {zh: "有，我有興趣！", en: "Yes, I am!"}
+  - {zh: "是的，我要。", en: "Yes, I do."}
+  next: {quest: 7007}
+  source: StarGladiator.txt:22-155
+- when: {quest: 7007}
+  do: talk
+  npc: {name: 武強, map: comodo, x: 172, y: 230, touch: false}
+  nearest_town: comodo
+  answers:
+  - {zh: "好，讓我接受考驗！", en: "Yes, let me take the test!"}
+  next: {quest: 7008}
+  source: StarGladiator.txt:360-437
+- when: {quest: 7008, has: {994: 1, 995: 1, 996: 1, 997: 1, 1000: 1, 1001: 1}}
+  # 他只收四種原石。星星碎片和星星粉末是最後一關要的：沒帶會被雉姬送回斐揚，所以先備齊。
+  do: talk
+  npc: {name: 武強, map: comodo, x: 172, y: 230, touch: false}
+  nearest_town: comodo
+  next: {quest: 7009}
+  source: StarGladiator.txt:438-493
+# 會掉火、水、風靈原石的怪機率都在 0.5% 以下。天津町的拉斯普欽收 8 個同樣的原石換 1 個別種的，換風靈原石要 12 個。
+# 沙妖 12.5% 掉土靈原石，所以打 29 個：12 換風、8 換火、8 換水、留 1。
+- when: {quest: 7008, lacks: {994: 1, 995: 1, 996: 1}, has: {997: 29}}
+  do: talk
+  npc: &trader {name: 拉斯普欽．格雷戈里, map: ama_in02, x: 61, y: 27, touch: false}
+  nearest_town: amatsu
+  answers: &wind
+  - {zh: "需要幫忙嗎？", en: "Do you need help?"}
+  - {zh: "我有一些", en: "I got some"}
+  - {zh: "土靈原石", en: "Great Nature", ask: "你帶了什麼來？", ask_en: "Uh-huh, what did you bring?"}
+  - {zh: "風靈原石", en: "Rough Wind", ask: "嘿嘿，你要哪一個？", ask_en: "HeeHee, what do you want?"}
+  next: {has: {996: 1}}
+  source: elemental_trader.txt
+- when: {quest: 7008, lacks: {994: 1, 995: 1, 996: 1}}
+  do: gather
+  items:
+  - item: 997
+    count: 29
+    from: &sleeper
+    - {monster: 1386, name: 沙妖, map: yuno_fild02, amount: 185, chance_pct: 12.5, level: 81, hp: 4505}
+    - {monster: 1386, name: 沙妖, map: yuno_fild06, amount: 117, chance_pct: 12.5, level: 81, hp: 4505}
+- when: {quest: 7008, lacks: {996: 1}, has: {997: 13}}
+  do: talk
+  npc: *trader
+  nearest_town: amatsu
+  answers: *wind
+  next: {has: {996: 1}}
+  source: elemental_trader.txt
+- when: {quest: 7008, lacks: {994: 1}, has: {997: 9}}
+  do: talk
+  npc: *trader
+  nearest_town: amatsu
+  answers:
+  - {zh: "需要幫忙嗎？", en: "Do you need help?"}
+  - {zh: "我有一些", en: "I got some"}
+  - {zh: "土靈原石", en: "Great Nature", ask: "你帶了什麼來？", ask_en: "Uh-huh, what did you bring?"}
+  - {zh: "火靈原石", en: "Flame Heart", ask: "嘿嘿，你要哪一個？", ask_en: "HeeHee, what do you want?"}
+  next: {has: {994: 1}}
+  source: elemental_trader.txt
+- when: {quest: 7008, lacks: {995: 1}, has: {997: 9}}
+  do: talk
+  npc: *trader
+  nearest_town: amatsu
+  answers:
+  - {zh: "需要幫忙嗎？", en: "Do you need help?"}
+  - {zh: "我有一些", en: "I got some"}
+  - {zh: "土靈原石", en: "Great Nature", ask: "你帶了什麼來？", ask_en: "Uh-huh, what did you bring?"}
+  - {zh: "水靈原石", en: "Mystic Frozen", ask: "嘿嘿，你要哪一個？", ask_en: "HeeHee, what do you want?"}
+  next: {has: {995: 1}}
+  source: elemental_trader.txt
+- when: {quest: 7008, lacks: {996: 1}}
+  do: gather
+  items: [{item: 997, count: 13, from: *sleeper}]
+- when: {quest: 7008, lacks: {994: 1}}
+  do: gather
+  items: [{item: 997, count: 9, from: *sleeper}]
+- when: {quest: 7008, lacks: {995: 1}}
+  do: gather
+  items: [{item: 997, count: 9, from: *sleeper}]
+- when: {quest: 7008}
+  do: gather
+  items: &stars
+  - {item: 997, count: 1, from: *sleeper}
+  - item: 1001   # 星星粉末
+    count: 1
+    from:
+    - {monster: 1165, name: 泥人, map: moc_fild16, amount: 130, chance_pct: 1, level: 61, hp: 2324}
+    - {monster: 1165, name: 泥人, map: moc_fild17, amount: 39, chance_pct: 1, level: 61, hp: 2324}
+  - item: 1000   # 星星碎片
+    count: 1
+    from:
+    - {monster: 1404, name: 米雅畢, map: ama_dun01, amount: 91, chance_pct: 6.25, level: 85, hp: 5083}
+    - {monster: 1278, name: 鐘乳巨石怪, map: beach_dun2, amount: 65, chance_pct: 1.25, level: 68, hp: 2817}
+- when: {quest: 7009, region: {map: job_star, x: [24, 43], y: [12, 41]}}   # 日之房
+  do: talk
+  npc: {name: 達如, map: job_star, x: 29, y: 33, touch: false}
+  answers:
+  - {zh: "太陽。", en: "The Sun."}
+  - {zh: "溫暖", en: "Warmth"}
+  - {zh: "第4日、沙漠、沙粒", en: "4th, Desert, Sand"}
+  next: {quest: 7009, map: job_star, at: [100, 13]}
+  retry: 40            # 上次答錯時要一直和他說話，每次有五分之一的機會放行
+  source: StarGladiator.txt:821-1026
+- when: {quest: 7009, region: {map: job_star, x: [90, 109], y: [12, 41]}}   # 月之房
+  do: talk
+  npc: {name: 沸流, map: job_star, x: 95, y: 33, touch: false}
+  answers:
+  - {zh: "藍月", en: "Blue Moon"}
+  - {zh: "正義", en: "Justice"}
+  - {zh: "第5日、沼澤、狼群", en: "5th, Marsh, Wolves"}
+  next: {quest: 7009, map: job_star, at: [166, 29]}
+  source: StarGladiator.txt:1106-1375
+- when: {quest: 7009, region: {map: job_star, x: [156, 175], y: [12, 41]}}   # 星之房
+  do: talk
+  npc: &cheehee {name: 雉姬, map: job_star, x: 161, y: 33, touch: false}
+  next: {quest: 7010}
+  retry: 60            # 第一次一定只是閒聊，之後每次有五分之一的機會說正事
+  source: StarGladiator.txt:1418-1450
+- when: {quest: 7010, region: {map: job_star, x: [156, 175], y: [12, 41]}, order: 1}
+  do: talk
+  npc: *cheehee
+  answers: &song
+  - {zh: "第25日、深洞、騎士", en: "25th day, Deep Cave, Knights"}
+  next: {quest: 7011}
+  source: StarGladiator.txt:1482-1575
+- when: {quest: 7010, region: {map: job_star, x: [156, 175], y: [12, 41]}, has: {1000: 1, 1001: 1}}
+  do: talk
+  npc: *cheehee
+  answers: *song
+  next: {quest: 7010, order: 1}
+  source: StarGladiator.txt:1451-1472
+- when: {quest: 7010, order: 2, lacks: {1000: 1, 1001: 1}}
+  do: gather
+  items: *stars
+- when: {quest: 7010, order: 2, lacks: {1000: 1}}
+  do: gather
+  items: *stars
+- when: {quest: 7010, order: 2, lacks: {1001: 1}}
+  do: gather
+  items: *stars
+- when: {quest: 7010, region: {map: job_star, x: [156, 175], y: [12, 41]}}
+  # 重新啟動後身上沒有東西：可能已經交了（她就出題），也可能還沒（她會把人送回斐揚）。
+  do: talk
+  npc: *cheehee
+  answers: *song
+  told:
+  - {zh: "星星的碎片……星星的沙……", en: "The pieces of the stars...", order: 2}
+  - {zh: "你有想過從星星感受到哀傷是怎麼回事嗎？", en: "Have you given any thought", order: 1}
+  next: {quest: 7011}
+  source: StarGladiator.txt:1451-1575
+- when: {quest: 7011, map: job_star}
+  do: talk
+  npc: *cheehee
+  answers:
+  - {zh: "是", en: "Yes"}
+  next: {quest: 7011, map: payon, at: [164, 58]}
+  source: StarGladiator.txt:1576-1595
+- when: {quest_any: [7009, 7010]}
+  do: talk
+  npc: {name: 武強, map: comodo, x: 172, y: 230, touch: false}
+  nearest_town: comodo
+  answers:
+  - {zh: "是，我準備好了。", en: "Yes, I am ready."}
+  - {zh: "好，麻煩你了。", en: "Yes, please."}
+  next: {map: job_star, at: [34, 12]}
+  source: StarGladiator.txt:510-633
+- when: {quest: 7011}
+  do: talk
+  npc: {name: 武強, map: comodo, x: 172, y: 230, touch: false}
+  nearest_town: comodo
+  next: {job: Star_Gladiator}
+  source: StarGladiator.txt:634-704
+reward: []
+hard: 四種原石。直接打要上千隻，改用土靈原石換。

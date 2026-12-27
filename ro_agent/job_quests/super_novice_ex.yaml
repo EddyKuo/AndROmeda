@@ -1,0 +1,145 @@
+# 擴充型超級初學者（超級初學者的極限突破）。格式見 README.md。
+# 看得到的進度是任務編號。rathena 的腳本把臺詞改寫過，步驟和官方一樣。
+job: Super_Novice_E
+name: 擴充型超級初學者
+from: SuperNovice
+ready: true
+quest_ids: [5092, 5093, 5094, 5095, 5096, 5097, 5098, 5099, 5100]
+script: npc/re/jobs/novice/supernovice_ex.txt
+more_scripts: [npc/jobs/novice/supernovice.txt, npc/airports/hugel.txt]
+pre:
+  base_level: 99
+  job_level: 99
+  skill_points: 0      # 最後轉職時查
+  sex: any
+  other: [轉職時會脫下所有裝備]
+  bring: []
+  empty_handed: false
+  zeny: 105000         # 給史酷比 100,000、飛行船 1,200，加上蝴蝶翅膀
+steps:
+- when: {no_quest: true}
+  do: talk
+  npc: {name: 亞瑟雷, map: aldeba_in, x: 216, y: 169, touch: false}
+  nearest_town: aldebaran
+  answers:
+  - {zh: "我想變得更強！", en: "I want to be stronger!"}
+  next: {quest: 5092}
+  source: supernovice_ex.txt 的 Esseray_Ex
+- when: {quest: 5092}
+  do: talk
+  npc: &nodor {name: 釣魚的初學者, map: beach_dun2, x: 119, y: 92, touch: false}
+  nearest_town: comodo
+  answers:
+  - {zh: "嗯……不好意思……", en: "Hmm... 'scuse me..."}
+  - {zh: "我替亞瑟雷送東西來……", en: "I have a delivery from Esseray..."}
+  - {zh: "對，沒錯", en: "Yes, right"}
+  next: {quest: 5093}
+  source: supernovice_ex.txt 的 Fishing Novice#sp2
+- when: {quest: 5093}
+  do: talk
+  npc: *nodor
+  nearest_town: comodo
+  answers:
+  - {zh: "你在說什麼啊？！", en: "What are you talking about?!"}
+  - {zh: "有何不可？嘿嘿嘿～", en: "Why not? kehehe~"}
+  - {zh: "對，我一直沒辦法變強。", en: "Yes, I can't get stronger."}
+  - {zh: "來吧！", en: "Let's do this!"}
+  - {zh: "你在開玩笑吧？", en: "Are you kidding me?"}
+  next: {quest_any: [5094, 5095, 5096, 5097]}   # 四種抽一種
+  source: supernovice_ex.txt 的 Fishing Novice#sp2
+- when: {quest: 5094, hunted: true}
+  do: talk
+  npc: *nodor
+  nearest_town: comodo
+  answers:
+  - {zh: "波利", en: "Poring"}
+  next: {quest: 5098}
+- when: {quest: 5094}
+  do: gather
+  items:
+  - {kill: 1002, quest: 5094, count: 1000, from: [{map: prt_fild08}, {map: prt_fild01}]}
+- when: {quest: 5095, hunted: true}
+  do: talk
+  npc: *nodor
+  nearest_town: comodo
+  answers:
+  - {zh: "瘋兔", en: "Lunatic"}
+  next: {quest: 5098}
+- when: {quest: 5095}
+  do: gather
+  items:
+  - {kill: 1063, quest: 5095, count: 1000, from: [{map: prt_fild01}, {map: prt_fild08}]}
+- when: {quest: 5096, hunted: true}
+  do: talk
+  npc: *nodor
+  nearest_town: comodo
+  answers:
+  - {zh: "綠棉蟲", en: "Fabre"}
+  next: {quest: 5098}
+- when: {quest: 5096}
+  do: gather
+  items:
+  - {kill: 1007, quest: 5096, count: 1000, from: [{map: prt_fild06}, {map: pay_fild03}, {map: prt_fild08}]}   # 149、130 隻，五秒重生
+- when: {quest: 5097, hunted: true}
+  do: talk
+  npc: *nodor
+  nearest_town: comodo
+  answers:
+  - {zh: "小雞", en: "Picky"}
+  next: {quest: 5098}
+- when: {quest: 5097}
+  do: gather
+  items:
+  - {kill: 1049, quest: 5097, count: 1000, from: [{map: moc_fild12}]}
+- when: {quest: 5098}
+  do: talk
+  npc: *nodor
+  nearest_town: comodo
+  answers:
+  - {zh: "好，我看", en: "Yes, I will"}
+  retry: 100           # 每次只有一成機會肯說下去
+  wait_s: 1
+  next: {quest: 5099}
+  source: supernovice_ex.txt 的 Fishing Novice#sp2
+# 飛行船（國內線）。上船的地方只有甲板，經過 254,54 的門才到史酷比那一間。
+- when: {quest: 5099, region: {map: airplane, x: [190, 256], y: [20, 80]}}
+  do: warp
+  npc: {name: 船艙門, map: airplane, x: 254, y: 54, touch: true, elsewhere: true}
+  back: [250, 54]
+  next: {quest: 5099, map: airplane, at: [91, 67]}
+  source: npc/warps/other/airplane.txt:67
+- when: {quest: 5099, map: airplane}
+  do: talk
+  npc: {name: 史酷比, map: airplane, x: 33, y: 47, touch: false}
+  answers:
+  - {zh: "喂，你是……史酷比先生嗎？", en: "Hey, are you... Mr. Nudor?"}
+  - {zh: "給100,000 Zeny", en: "Give 100,000 Zeny"}
+  cost: 100000
+  next: {quest: 5100}
+  source: supernovice_ex.txt 的 Nudor#sp2
+- when: {quest: 5099, zeny: 101200}
+  do: talk
+  npc: {name: 飛行船登機口, map: hugel, x: 178, y: 142, touch: true}
+  nearest_town: hugel
+  answers:
+  - {zh: "是", en: "Yes"}
+  next: {quest: 5099, map: airplane, at: [244, 58]}
+  source: npc/airports/hugel.txt
+- when: {quest: 5099}
+  do: gather
+  items: []
+  zeny: 102500         # 錢不夠時先去打怪賺
+- when: {quest: 5100}
+  do: talk
+  npc: *nodor
+  nearest_town: comodo
+  answers:
+  - {zh: "他看起來好餓……", en: "He seemed so hungry..."}
+  - {zh: "呃……", en: "Eh....."}
+  - {zh: "喂……", en: "Hey..."}
+  - {zh: "喂，那不是我的……", en: "Hey, that's not my..."}
+  - {zh: "什麼？！", en: "What?!"}
+  - {zh: "我懂了！", en: "I got it!"}
+  next: {job: Super_Novice_E}
+  source: supernovice_ex.txt 的 Fishing Novice#sp2
+hard: 要打一千隻低等怪物，每種都在一格地圖上有六十到兩百隻，估計一個多小時。

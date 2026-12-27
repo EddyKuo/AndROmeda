@@ -222,7 +222,8 @@ std::vector<std::pair<std::string, ui::Placement*>> GameWindows::placements() {
             {"HomunInformations", &homun_.panel.place}, {"MercenaryInformations", &merc_.panel.place},
             {"Option", &options_.panel.place},        {"Emoticons", &emotion_.panel.place},
             {"CommandHelp", &help_.panel.place},      {"ShortCutOption", &shortcuts_.panel.place},
-            {"ShortCuts", &macro_window.panel.place}}; // hotkeys
+            {"ShortCuts", &macro_window.panel.place}, // hotkeys
+            {"Plugins", &plugin_ui.place()}};
 }
 
 bool GameWindows::typing() const {
@@ -328,6 +329,7 @@ bool GameWindows::mouse_down(float x, float y, int clicks, const WindowContext& 
         }
         return true;
     }
+    if (!top && !(covered_by_main && covered_by_main(x, y)) && plugin_ui.buttons_mouse_down(x, y)) return true; // plugins
     return false;
 }
 
@@ -437,6 +439,7 @@ void GameWindows::set_screen_size(int screen_w, int) {
     shop_enchant.set_screen_width(screen_w);
     mail_refine.set_screen_width(screen_w);
     world_info.set_screen_width(screen_w); // gps: the button column
+    plugin_ui.set_screen_width(screen_w);
 }
 
 void GameWindows::mouse_move(float x, float y, int screen_w, int screen_h) {
@@ -713,7 +716,7 @@ std::optional<GameWindows::TestStep> GameWindows::next_test_step(double now_ms) 
             for (const auto& [index, item] : *last_ctx_->inventory) {
                 if (item.item_id == std::uint32_t(std::stoul(rest))) {
                     partials.bag_right_click(index, *last_ctx_); // partials: ItemInfo
-                    equip_misc.bag_right_click(index, *last_ctx_);
+                    equip_misc.bag_right_click(index, *last_ctx_, partials.item_info().panel);
                     break;
                 }
             }

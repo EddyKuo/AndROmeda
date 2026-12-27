@@ -1,6 +1,7 @@
 // ClientApp frame phases that update state: session, packets, frame start, time step.
 // Moved out of main.cpp run() (refactor stages A and D).
 #include "app/client_app.hpp"
+#include "app/client_game_api.hpp"
 #include "windows/item_source.hpp" // shoptip56
 #include "app/hd_pack.hpp"
 #include "app/frame_step.hpp"
@@ -20,6 +21,8 @@ void ClientApp::update_session() {
     // start the session over with a fresh Online, so units, effects,
     // statuses and windows tied to the old one go away.
     if (online && !online->connected() && reconnect) {
+        // A plugin that plays from its settings file has nobody at the keyboard to press F12.
+        reconnect->keep_trying(game_api && !game_api->host().settings_source().empty() && !online->kicked_by_gm());
         if (!reconnect->active()) reconnect->lost(online->status(), online->may_retry());
         if (auto session = reconnect->update()) {
             const auto zone_map = map_stem(session->ticket.zone.map);
@@ -44,6 +47,7 @@ void ClientApp::update_session() {
                     doll = std::move(rebuilt);
                 }
             }
+            if (game_api) game_api->leave(); // agent
             online.reset();
             online.emplace(options, std::move(session->ticket), std::move(session->link));
             if (db) online->db = &*db;
@@ -137,7 +141,9 @@ void ClientApp::update_session() {
             SDL_SetWindowFullscreen(window, false);
             SDL_SetWindowSize(window, size.w, size.h);
         }
-        SDL_GL_SetSwapInterval(g.fps_limit < 0 ? 1 : 0); // "match display": vsync
+        // "match display": vsync. A driver may refuse it, or take it and not wait (frame_pace.hpp SyncWatch).
+        swap_waits = SDL_GL_SetSwapInterval(g.fps_limit < 0 ? 1 : 0) && g.fps_limit < 0;
+        sync_watch.restart();
         // cursor: CursorManager.js (game_cursor.hpp) drawn over everything;
         // the system cursor when Graphics.cursor is off.
         cursor_rt.enabled = g.cursor;
@@ -153,12 +159,25 @@ void ClientApp::update_session() {
     }
 }
 
+void ClientApp::forget_units() {
+    const auto gone = [&](std::uint32_t unit) { return unit != online->self() && !online->actors().contains(unit); };
+    std::erase_if(body_sounds, [&](const auto& entry) { return gone(entry.first); });
+    func_effects.body().forget(gone);
+}
+
 void ClientApp::update_online() {
     if (online) {
         online->update(world, hero, [&](const std::string& name) {
             enter(world, files, name);
             last = SDL_GetTicksNS(); // review client#11: loading the map is not one time step
         });
+        // An answered menu of a script that is over leaves nothing to look at (npc_dialog_rules::left_over).
+        if (const double now = double(SDL_GetTicks());
+            !npc_window.place.visible || npc_window.wait() != NpcWait::none || !npc_window.plain_text().empty()) {
+            npc_quiet_since = now;
+        } else if (npc_dialog_rules::left_over(NpcWait::none, false, now - npc_quiet_since)) {
+            npc_window.reset();
+        }
         // clientfix E: every map move closes the NPC windows, as roBrowserLegacy
         // MapRenderer.js setMap -> UIManager.removeComponents() does (NpcBox,
         // NpcMenu, NpcStore: their onRemove sends nothing). The dialog and
@@ -166,6 +185,10 @@ void ClientApp::update_online() {
         // Online::on_zc_npcack_mapmove; the ones after it follow below.
         if (online->map_moves != npc_map_moves_seen) {
             npc_map_moves_seen = online->map_moves;
+            // A script that waits for the player did not warp him, so it goes on waiting, and rathena lets nobody walk or
+            // use an item before it has its answer (sd->npc_id; pc_cant_act). Seen with ro-agent: spoken to in the last
+            // steps before a portal, and 36 seconds on one cell of pay_arche.
+            npc_cancel();
             if (npc_window.place.visible || npc_window.npc()) npc_window.reset();
             if (shop.place.visible) shop.close();
             amount_prompt.close();
@@ -177,16 +200,28 @@ void ClientApp::update_online() {
             // new map, keeps them on a warp within the same map).
             std::erase_if(playing_effects, [](const PlayingEffect& effect) { return effect.map_effect == 0; });
             procedural_fx.clear();
+            forget_units();
+            if (world.name != caches_map) {
+                caches_map = world.name;
+                actor_sprites.next_map(), effect_art.next_map(), audio.next_map();
+            }
+        } else if (const double now = double(SDL_GetTicks()); now - units_forgotten_ms > 10000) {
+            units_forgotten_ms = now;
+            forget_units();
         }
         // entity-fx: ZC_AUTORUN_SKILL (Skill.js onAutoCastSkill ->
         // SkillWindow.useSkill): self skills go at once, the others aim.
         if (const auto skill = online->fx.take_autorun()) {
             if (options.trace) std::cerr << "autorun skill " << skill->skill << " level " << skill->level << '\n';
+            const auto aim = std::exchange(item_aim, std::nullopt);
+            const bool ground = (skill->type & ro::protocol::inf_ground) != 0;
             if (skill->type & ro::protocol::inf_self) {
-                online->use_skill(skill->skill, online->self(), hero, world, skill->level);
-            } else if (skill->type) {
-                aiming = Aim{skill->skill, (skill->type & ro::protocol::inf_ground) != 0,
-                             online->skill_name(skill->skill), skill->level};
+                online->use_skill(skill->skill, online->self(), hero, world, skill->level, skill->range);
+            } else if (skill->type && aim && double(SDL_GetTicks()) <= aim->until_ms && ground == aim->cell.has_value()) {
+                if (ground) online->use_skill_ground(skill->skill, *aim->cell, hero, world, skill->level, skill->range);
+                else online->use_skill(skill->skill, aim->unit, hero, world, skill->level, skill->range);
+            } else if (skill->type && !aim) {
+                aiming = Aim{skill->skill, ground, online->skill_name(skill->skill), skill->level, skill->range};
             }
         }
         if (db) {
@@ -1091,6 +1126,7 @@ void ClientApp::update_online() {
             twro_text.own_name = hero_name;
             npc_window.apply(dialog);
             gps_dialog(dialog); // gps: the Kafra pages it answers
+            if (game_api) game_api->note_dialog(dialog); // agent
             using Wait = NpcWindow::Wait;
             if (npc_window.wait() == Wait::number || npc_window.wait() == Wait::text) SDL_StartTextInput(window);
         }
@@ -1290,9 +1326,10 @@ void ClientApp::begin_frame() {
     // pixels (layout, mouse, screen positions); pixel_w / pixel_h the
     // framebuffer (viewport, scene buffer, screenshots).
     // review client#13: HP numbers, damage and chat make new labels all the
-    // time; start the cache over once it is large (between frames, so no
+    // time; the ones not drawn for longest go (between frames, so no
     // reference into it is held).
-    if (ui_scale::update(window) || name_images.size() > 2048) name_images.clear();
+    if (ui_scale::update(window)) name_images.clear();
+    name_images.trim(24u << 20);
     pixel_w = width, pixel_h = height;
     width = ui_scale::logical(pixel_w, ui_scale::current());
     height = ui_scale::logical(pixel_h, ui_scale::current());
@@ -1373,7 +1410,9 @@ void ClientApp::advance() {
                 ++it;
             }
         }
+        const auto halts = hero.halts;
         online->later.run_due(double(SDL_GetTicks()), hero); // skill_hit_effects.hpp
+        if (hero.halts != halts) hold_walk.hasten(double(SDL_GetTicks()));
         for (auto& popup : online->popups) popup.age_ms += anim_ms;
         for (auto& [id, said] : online->speech) said.age_ms += anim_ms;
         for (auto& [id, shown] : online->emotes) shown.age_ms += anim_ms;
@@ -1432,7 +1471,10 @@ void ClientApp::update_companions() {
         // Alt+T); verify-companions: the mercenary too (Client.mercAI, Ctrl+T).
         for (const auto who : {CompanionData::homun, CompanionData::merc}) {
             const bool homun = who == CompanionData::homun;
-            const int mode = std::clamp(homun ? game_windows.settings.homun_ai : game_windows.settings.merc_ai, 0, 2);
+            // agent: a plugin in control gives the companions their orders.
+            const int mode = game_api && game_api->plugin_controls()
+                                 ? 0
+                                 : std::clamp(homun ? game_windows.settings.homun_ai : game_windows.settings.merc_ai, 0, 2);
             HomunAi::View ai;
             ai.owner = online->self();
             ai.owner_cell = hero.cell;

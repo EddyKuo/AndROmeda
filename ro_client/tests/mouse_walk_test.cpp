@@ -58,6 +58,13 @@ void hold_walk() {
     require(!hold.held(), "dropped press leaves no timer");
     require(hold.press(2200), "press at 200 ms sends");
     require(hold.ticks() == 4, "tick count");
+    // A hit ended the walk.
+    hold.hasten(2250);
+    require(!hold.due(2399), "not inside the 200 ms");
+    require(hold.due(2400), "held: asked again at once");
+    hold.release();
+    hold.hasten(3000);
+    require(!hold.due(3000), "not held: a single click is not repeated");
 }
 
 void goals() {
@@ -100,6 +107,9 @@ void camera() {
 }
 
 void walking() {
+    // A hit ends the walk on the nearest cell centre: a step half done is finished.
+    require(mouse_walk::halt_step(3, 70, 150) == 3, "back to the cell it left");
+    require(mouse_walk::halt_step(3, 75, 150) == 4, "on to the next cell");
     require(mouse_walk::cell_at(12.4, 7.6, 5) == ro::GridPoint{2, 1}, "cell under a point");
     // From a centre: one straight cell takes the speed, a diagonal sqrt(2) of it.
     auto l = mouse_walk::lead(7.5, 7.5, {2, 1}, 150, 5);

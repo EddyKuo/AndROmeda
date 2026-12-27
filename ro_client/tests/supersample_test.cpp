@@ -43,6 +43,11 @@ void test_plan() {
     const auto three = plan(1280, 800, 300, 16384);
     require(three.width == 3840 && three.height == 2400 && three.filter == Filter::area, "3x: the 3x3 mean");
     require(!plan(1280, 800, 300, 2048).active, "too big for the GPU: off (korangar check_ssaa_requirements)");
+    const auto big = plan(3840, 2160, 300, 32768);
+    require(big.active && big.width == 7680 && big.height == 4320 && big.filter == Filter::box2_linear, "3x of a 4K window: 2x");
+    require(plan(2560, 1440, 300, 32768).width == 7680, "3x of 2560 x 1440 is no more than that");
+    require(plan(5120, 2880, 200, 32768).width == 7680, "2x of 5K: 1.5x");
+    require(!plan(7680, 4320, 150, 32768).active, "an 8K window: off");
     require(!plan(0, 800, 200, 16384).active && !plan(1280, 0, 200, 16384).active, "a minimised window: off");
     require(!plan(1280, 800, 250, 16384).active, "an unknown scale: off");
     // A DPI change gives a new pixel size, so a new plan.

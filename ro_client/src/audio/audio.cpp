@@ -1,5 +1,7 @@
 #include "audio/audio.hpp"
 
+#include "world/map_cache.hpp" // maps_kept
+
 #include <SDL3/SDL.h>
 
 #include <algorithm>
@@ -38,6 +40,7 @@ const char* Audio::name(PlayResult result) {
 Audio::PlayResult Audio::play_result(const std::string& name, float volume, double now_ms) {
     auto [found, added] = clips_.try_emplace(name);
     Clip& clip = found->second;
+    clip.map = map_;
     if (added) {
         // SoundManager.js loads data/wav/{name}; SDL decodes PCM and ADPCM WAVs.
         if (const auto bytes = loader_(path(name))) {
@@ -93,6 +96,11 @@ int Audio::stop(const std::string& name) {
         return true;
     });
     return stopped;
+}
+
+void Audio::next_map() {
+    ++map_;
+    std::erase_if(clips_, [&](const auto& entry) { return !entry.second.playing && map_ - entry.second.map >= maps_kept; });
 }
 
 void Audio::update() {

@@ -1,0 +1,1188 @@
+# MVP 清單，由划算到不划算。數值取自 rAthena 的 db/re 和 npc/re，不是官方伺服器。
+# respawn_min 是 [最快, 最慢] 幾分鐘重生。tier 1 最好打，5 最難。
+# danger 的傷害是照技能公式算的上限附近，沒扣防禦和減傷；level 是照這些傷害估的，沒有實戰驗證。
+# defend_element 是最該穿的鎧甲屬性，null＝沒有特別需要。encounter 是附的腳本，null＝沒有寫。
+bosses:
+- mob: GOLDEN_BUG
+  name: 黃金蟲
+  map: prt_sewb4
+  others: []
+  respawn_min: [60, 70]
+  level: 65
+  hp: 222750
+  element: Fire 2
+  race: Insect
+  size: Large
+  tier: 2
+  solo:
+    jobs: [ranger, windhawk]
+    style: 弓箭
+    level: 130
+  party:
+    level: 95
+    members:
+    - role: tank
+      jobs: [lord_knight, paladin]
+      why: HP 最多，負責拉住王和小怪
+    - role: healer
+      jobs: [high_priest]
+      why: 補血、霸邪之陣、復活
+    - role: damage
+      jobs: [sniper]
+      why: 從遠處輸出，換箭就能換屬性
+    - role: damage
+      jobs: [sniper]
+      why: 第二個輸出，縮短挨打時間
+  attack_element: Water
+  defend_element: null
+  danger:
+  - {skill: MC_MAMMONITE, what: '22 級，瞬發，約 13,000', answer: '坦克 HP 要有 15,000，霸邪之陣不要斷'}
+  - {skill: CR_REFLECTSHIELD, what: 近戰傷害會反彈回來, answer: 輸出用弓箭或魔法，近戰只留坦克}
+  - {skill: TF_HIDING, what: HP 20% 以下會躲起來補血, answer: 輸出留到最後一段一次打完}
+  drops: [金戒指 20%, 歐拉歐拉 10%, 黃金 5%, 黃金帽 1.25%, 華麗金屬 1.5%, 黃金蟲卡片 0.01%]
+  worth: HP 在 MVP 裡最少，一小時一次，賣 NPC 平均一隻 7,653 Zeny，最適合當第一隻
+  encounter: encounters/golden_thief_bug.yaml
+  values: both
+  sources: ['https://irowiki.org/wiki/MVP']
+  note: 95 級的隊伍來打，一般經驗剩 35%、一般掉寶剩 50%；MVP 經驗和 MVP 獎品不受影響
+- mob: LADY_TANEE
+  name: 嗒妮小姐
+  map: ayo_dun02
+  others: []
+  respawn_min: [420, 430]
+  level: 80
+  hp: 360000
+  element: Wind 3
+  race: Plant
+  size: Large
+  tier: 3
+  solo:
+    jobs: [rune_knight, dragon_knight]
+    style: 雙手劍
+    level: 140
+  party:
+    level: 115
+    members:
+    - role: tank
+      jobs: [rune_knight, royal_guard]
+      why: HP 最多，負責拉住王和小怪
+    - role: healer
+      jobs: [arch_bishop]
+      why: 補血、霸邪之陣、復活
+    - role: damage
+      jobs: [ranger]
+      why: 從遠處輸出，換箭就能換屬性
+    - role: damage
+      jobs: [ranger]
+      why: 第二個輸出，縮短挨打時間
+  attack_element: Earth
+  defend_element: Wind
+  danger:
+  - {skill: NPC_EXPULSION, what: HP 60% 以下，把目標丟到地圖別處, answer: 被丟走的人走回來會合，補師不要離坦克太遠}
+  - {skill: AttackRange, what: 普攻射程 14 格，全隊都打得到, answer: 遠程也要帶夠補品}
+  drops: [禾貝勒開米勒之酒 50%, 蒸沙漠蠍子 25%, 角弓 30%, 3克拉鑽石 20%, 嗒妮小姐卡片 0.01%]
+  worth: 沒有範圍大招，賣 NPC 平均一隻 40,276 Zeny，是這份清單最高的；缺點是 7 小時才重生
+  encounter: encounters/lady_tanee.yaml
+  values: both
+  sources: ['https://irowiki.org/wiki/MVP']
+  note: 固定出在 (150, 90) 附近，不用全圖找。115 級的隊伍來打，一般經驗剩 10%、一般掉寶剩 50%；MVP 經驗和 MVP 獎品不受影響
+- mob: GOPINICH
+  name: 青冠龍
+  map: mosk_dun03
+  others: []
+  respawn_min: [120, 130]
+  level: 97
+  hp: 1120500
+  element: Earth 3
+  race: Brute
+  size: Large
+  tier: 3
+  solo:
+    jobs: [rune_knight, dragon_knight]
+    style: 雙手劍
+    level: 150
+  party:
+    level: 130
+    members:
+    - role: tank
+      jobs: [rune_knight, royal_guard]
+      why: HP 最多，負責拉住王和小怪
+    - role: healer
+      jobs: [arch_bishop]
+      why: 補血、霸邪之陣、復活
+    - role: support
+      jobs: [sorcerer]
+      why: 給近戰的武器附屬性
+    - role: damage
+      jobs: [ranger]
+      why: 從遠處輸出，換箭就能換屬性
+    - role: damage
+      jobs: [ranger]
+      why: 第二個輸出，縮短挨打時間
+  attack_element: Fire
+  defend_element: Fire
+  danger:
+  - {skill: WZ_METEOR, what: 'HP 50% 以下，11 級，一顆約 2,500，一次 15 顆', answer: 掉落範圍太大，走不出去，全隊穿火屬性鎧甲}
+  - {skill: SM_MAGNUM, what: '25 級怒爆，約 17,000', answer: '火屬性鎧甲降到約 4,200'}
+  - {skill: MG_FIREBALL, what: '43 級火球術，瞬發，約 20,000', answer: '火屬性鎧甲降到約 5,000'}
+  - {skill: WZ_QUAGMIRE, what: 走路變慢、敏捷下降, answer: 離遠一點打}
+  drops: [老舊寶箱 25%, 神秘紫箱 20%, 力量戒指 1%, 青冠龍卡片 0.01%]
+  worth: 老舊寶箱 25%（NPC 收 150,000），平均一隻 24,325 Zeny，兩小時一次
+  encounter: encounters/gopinich.yaml
+  values: both
+  sources: ['https://irowiki.org/wiki/MVP']
+  note: 固定出在 (207, 221) 附近。130 級的隊伍來打，一般經驗剩 10%、一般掉寶剩 50%；MVP 經驗和 MVP 獎品不受影響
+- mob: MAYA
+  name: 蟻后
+  map: anthell02
+  others: []
+  respawn_min: [120, 130]
+  level: 55
+  hp: 380000
+  element: Earth 4
+  race: Insect
+  size: Large
+  tier: 1
+  solo:
+    jobs: [rune_knight, dragon_knight]
+    style: 雙手劍
+    level: 100
+  party:
+    level: 80
+    members:
+    - role: tank
+      jobs: [lord_knight, paladin]
+      why: HP 最多，負責拉住王和小怪
+    - role: healer
+      jobs: [high_priest]
+      why: 補血、霸邪之陣、復活
+    - role: damage
+      jobs: [sniper]
+      why: 從遠處輸出，換箭就能換屬性
+    - role: damage
+      jobs: [sniper]
+      why: 第二個輸出，縮短挨打時間
+  attack_element: Fire
+  defend_element: null
+  danger:
+  - {skill: KN_BRANDISHSPEAR, what: '詠唱 0.5 秒，約 5,300，2 格內都會中', answer: 輸出離遠一點}
+  - {skill: NPC_WIDESILENCE, what: HP 80% 以下，附近的人全部沉默，補師補不了血, answer: '每個人帶綠色藥水，recovery_items 寫 when_status_active: [沉默]'}
+  drops: [防禦戒指 1%, 1克拉鑽石 20%, 神秘紫箱 20%, 后冠 1%, 馴服手鐲 2.5%, 蟻后卡片 0.01%]
+  worth: 攻擊力最低的 MVP，等級又低，新隊伍可以拿來練配合
+  encounter: encounters/maya.yaml
+  values: both
+  sources: ['https://irowiki.org/wiki/MVP']
+  note: 地圖很繞，走完全圖要好幾分鐘。80 級的隊伍來打，一般經驗剩 60%、一般掉寶剩 50%；MVP 經驗和 MVP 獎品不受影響。賣 NPC 平均一隻 2,050 Zeny
+- mob: MOONLIGHT
+  name: 月夜貓
+  map: pay_dun04
+  others: []
+  respawn_min: [60, 70]
+  level: 79
+  hp: 324000
+  element: Fire 3
+  race: Demon
+  size: Medium
+  tier: 3
+  solo:
+    jobs: [rune_knight, dragon_knight]
+    style: 雙手劍
+    level: 150
+  party:
+    level: 120
+    members:
+    - role: tank
+      jobs: [rune_knight, royal_guard]
+      why: HP 最多，負責拉住王和小怪
+    - role: healer
+      jobs: [arch_bishop]
+      why: 補血、霸邪之陣、復活
+    - role: damage
+      jobs: [ranger]
+      why: 從遠處輸出，換箭就能換屬性
+    - role: damage
+      jobs: [ranger]
+      why: 第二個輸出，縮短挨打時間
+  attack_element: Water
+  defend_element: null
+  danger:
+  - {skill: MC_MAMMONITE, what: '22 級，瞬發，約 29,000', answer: '坦克 HP 25,000 以上，霸邪之陣不要斷'}
+  - {skill: NPC_WIDESILENCE, what: HP 80% 以下，附近的人全部沉默，補師補不了血, answer: '每個人帶綠色藥水，recovery_items 寫 when_status_active: [沉默]'}
+  - {skill: ST_FULLSTRIP, what: 把裝備脫光, answer: 程式不會自己穿回去，要手動}
+  - {skill: SA_DISPELL, what: 消掉身上的 Buff, answer: 補師會照規則補回去}
+  drops: [黃寶石 5%, 純潔銀刃 3.25%, 月靈短劍 0.5%, 體罰棒 2.5%, 月夜貓卡片 0.01%]
+  worth: HP 少、一小時一次；賣 NPC 平均只有 373 Zeny，主要拿純潔銀刃、月靈短劍和卡片
+  encounter: encounters/moonlight_flower.yaml
+  values: both
+  sources: ['https://irowiki.org/wiki/MVP']
+  note: 傳送落點就在牠的出生點旁邊，全隊補好狀態再過去。地圖上另有 141 級的狂暴小土人和 139 級的邪骸戰士長，不要去惹。120 級的隊伍來打，一般經驗剩 10%、一般掉寶剩 50%；MVP 經驗和 MVP 獎品不受影響
+- mob: ATROCE
+  name: 阿特羅斯
+  map: ra_fild03
+  others: [ra_fild04, ve_fild01, ve_fild02]
+  respawn_min: [180, 190]
+  level: 113
+  hp: 1502000
+  element: Dark 3
+  race: Brute
+  size: Large
+  tier: 3
+  solo:
+    jobs: [rune_knight, dragon_knight]
+    style: 雙手劍
+    level: 165
+  party:
+    level: 150
+    members:
+    - role: tank
+      jobs: [rune_knight, royal_guard]
+      why: HP 最多，負責拉住王和小怪
+    - role: healer
+      jobs: [arch_bishop]
+      why: 補血、霸邪之陣、復活
+    - role: damage
+      jobs: [ranger]
+      why: 從遠處輸出，換箭就能換屬性
+    - role: damage
+      jobs: [ranger]
+      why: 第二個輸出，縮短挨打時間
+  attack_element: Holy
+  defend_element: Fire
+  danger:
+  - {skill: NPC_PULSESTRIKE, what: '瞬發，7 格內約 15,000 並彈開', answer: 遠程站 8 格以外}
+  - {skill: SM_MAGNUM, what: '旁邊有兩個人以上就放，約 18,000', answer: 只留坦克貼身，坦克穿火屬性鎧甲}
+  - {skill: KN_TWOHANDQUICKEN, what: HP 30% 以下攻速大增, answer: 霸邪之陣不要斷，最後一段全力輸出}
+  drops: [毛無邊帽 0.5%, 力量戒指 5%, 神秘紫箱 25%, 阿特羅斯的巨劍 0.5%, 阿特羅斯卡片 0.01%]
+  worth: 四張地圖都有，撲空可以換下一張；大招只打近身的人，力量戒指 5%
+  encounter: encounters/atroce.yaml
+  values: both
+  sources: ['https://irowiki.org/wiki/MVP', 'https://myrolife.blogspot.com/2015/12/cocos-mvp-guide-atroce.html']
+  note: 野外的一般怪也有 95～101 級，會主動打人。150 級的隊伍來打，一般經驗剩 10%、一般掉寶剩 50%；MVP 經驗和 MVP 獎品不受影響。賣 NPC 平均一隻 6,276 Zeny
+- mob: PHARAOH
+  name: 法老王
+  map: in_sphinx5
+  others: []
+  respawn_min: [60, 70]
+  level: 85
+  hp: 900000
+  element: Dark 3
+  race: Demihuman
+  size: Large
+  tier: 3
+  solo:
+    jobs: [rune_knight, dragon_knight]
+    style: 雙手劍
+    level: 145
+  party:
+    level: 125
+    members:
+    - role: tank
+      jobs: [rune_knight, royal_guard]
+      why: HP 最多，負責拉住王和小怪
+    - role: healer
+      jobs: [arch_bishop]
+      why: 補血、霸邪之陣、復活
+    - role: damage
+      jobs: [ranger]
+      why: 從遠處輸出，換箭就能換屬性
+    - role: damage
+      jobs: [ranger]
+      why: 第二個輸出，縮短挨打時間
+  attack_element: Holy
+  defend_element: Dark
+  danger:
+  - {skill: NPC_DARKBLESSING, what: 詠唱 0.8 秒，中了 HP 剩 1, answer: 馬上補血。這個伺服器的程式裡，暗屬性鎧甲擋不掉}
+  - {skill: NPC_DARKSTRIKE, what: '約 9,600 暗屬性魔法', answer: 暗屬性鎧甲完全擋掉}
+  - {skill: MG_THUNDERSTORM, what: '對牠用火球術時 20% 會還一發，約 17,000', answer: 不要對牠用火球術}
+  drops: [3克拉鑽石 50%, 蜂膠 50%, 首領冠冕 2.5%, 天衣 月舞 0.75%, 法老王卡片 0.01%]
+  worth: 3 克拉鑽石 50%，平均一隻 15,647 Zeny，一小時一次；暗屬性鎧甲可以完全擋掉黑暗魔法
+  encounter: encounters/pharaoh.yaml
+  values: both
+  sources: ['https://irowiki.org/wiki/MVP']
+  note: MDEF 269，法師傷害會很低。125 級的隊伍來打，一般經驗剩 10%、一般掉寶剩 50%；MVP 經驗和 MVP 獎品不受影響
+- mob: DRACULA
+  name: 德古拉男爵
+  map: gef_dun01
+  others: []
+  respawn_min: [60, 70]
+  level: 75
+  hp: 350000
+  element: Dark 4
+  race: Demon
+  size: Large
+  tier: 4
+  solo:
+    jobs: [rune_knight, dragon_knight]
+    style: 雙手劍
+    level: 165
+  party:
+    level: 150
+    members:
+    - role: tank
+      jobs: [rune_knight, royal_guard]
+      why: HP 最多，負責拉住王和小怪
+    - role: healer
+      jobs: [arch_bishop]
+      why: 補血、霸邪之陣、復活
+    - role: damage
+      jobs: [ranger]
+      why: 從遠處輸出，換箭就能換屬性
+    - role: damage
+      jobs: [ranger]
+      why: 第二個輸出，縮短挨打時間
+  attack_element: Holy
+  defend_element: null
+  danger:
+  - {skill: NPC_HELLJUDGEMENT, what: 'HP 80% 以下，每 20 秒一次，14 格內約 26,000', answer: 走不出去。補師和法師用暗之障壁，其他人靠 HP 和霸邪之陣}
+  - {skill: NPC_INVISIBLE, what: 隱形，會跟丟, answer: 站著等牠現身}
+  - {skill: NPC_CHANGEUNDEAD, what: 把目標變成不死屬性，天使之賜福和加速術會變成扣血, answer: 等狀態過去再補 Buff}
+  - {skill: NPC_BLOODDRAIN, what: 普攻時吸血，自己會回, answer: 輸出要夠，不然打不完}
+  drops: [3克拉鑽石 50%, 天地樹果實 100%, 伯爵斗篷 0.4%, 貝利斯塔強弩 0.15%, 德古拉伯爵卡片 0.05%]
+  worth: 卡片 0.05% 是其他 MVP 的五倍，平均一隻 17,276 Zeny，一小時一次
+  encounter: encounters/dracula.yaml
+  values: both
+  sources: ['https://irowiki.org/wiki/MVP']
+  note: 150 級的隊伍來打，一般經驗剩 10%、一般掉寶剩 50%；MVP 經驗和 MVP 獎品不受影響
+- mob: PHREEONI
+  name: 皮里恩
+  map: moc_fild17
+  others: []
+  respawn_min: [120, 130]
+  level: 71
+  hp: 300000
+  element: Neutral 3
+  race: Brute
+  size: Large
+  tier: 1
+  solo:
+    jobs: [rune_knight, dragon_knight]
+    style: 雙手劍
+    level: 100
+  party:
+    level: 85
+    members:
+    - role: tank
+      jobs: [lord_knight, paladin]
+      why: HP 最多，負責拉住王和小怪
+    - role: healer
+      jobs: [high_priest]
+      why: 補血、霸邪之陣、復活
+    - role: damage
+      jobs: [sniper]
+      why: 從遠處輸出，換箭就能換屬性
+    - role: damage
+      jobs: [sniper]
+      why: 第二個輸出，縮短挨打時間
+  attack_element: Neutral
+  defend_element: null
+  danger:
+  - {skill: NPC_WIDESTONE, what: HP 80% 以下，附近的人全部石化, answer: 不死屬性鎧甲不會石化，補師優先}
+  - {skill: NPC_ALLHEAL, what: '單下傷害超過 50,000 就把 HP 補滿', answer: '單下傷害壓在 50,000 以下，不要用大招'}
+  drops: [泯滅之心 5%, 星星的角 40%, 幸運短劍 2.5%, 整人面具 1.5%, 皮里恩卡片 0.01%]
+  worth: 沒有高傷害招式，坦克壓力小；主要拿幸運短劍和卡片
+  encounter: encounters/phreeoni.yaml
+  values: both
+  sources: ['https://irowiki.org/wiki/MVP']
+  note: 無屬性，不用換箭。85 級的隊伍來打，一般經驗剩 90%、一般掉寶剩 60%；MVP 經驗和 MVP 獎品不受影響。賣 NPC 平均一隻 995 Zeny
+- mob: EDDGA
+  name: 虎王
+  map: pay_fild10
+  others: []
+  respawn_min: [120, 130]
+  level: 65
+  hp: 947500
+  element: Fire 1
+  race: Brute
+  size: Large
+  tier: 2
+  solo:
+    jobs: [ranger, windhawk]
+    style: 弓箭
+    level: 110
+  party:
+    level: 95
+    members:
+    - role: tank
+      jobs: [lord_knight, paladin]
+      why: HP 最多，負責拉住王和小怪
+    - role: healer
+      jobs: [high_priest]
+      why: 補血、霸邪之陣、復活
+    - role: damage
+      jobs: [sniper]
+      why: 從遠處輸出，換箭就能換屬性
+    - role: damage
+      jobs: [sniper]
+      why: 第二個輸出，縮短挨打時間
+  attack_element: Water
+  defend_element: Fire
+  danger:
+  - {skill: SM_MAGNUM, what: '25 級怒爆，瞬發，約 10,000', answer: 坦克穿火屬性鎧甲，其他人離遠}
+  - {skill: MG_FIREBALL, what: '追人時 43 級火球術，約 8,400', answer: 火屬性鎧甲，或喝火抵抗藥}
+  drops: [虎掌 4%, 煙斗 1.25%, 火靈拳刃 2.5%, 火靈之劍 0.75%, 虎王卡片 0.01%]
+  worth: 走路很慢（一格 0.3 秒），弓手可以一直拉著打；HP 偏多，掉寶普通
+  encounter: encounters/eddga.yaml
+  values: both
+  sources: ['https://irowiki.org/wiki/MVP']
+  note: 95 級的隊伍來打，一般經驗剩 35%、一般掉寶剩 50%；MVP 經驗和 MVP 獎品不受影響。賣 NPC 平均一隻 571 Zeny
+- mob: ORK_HERO
+  name: 獸人英雄
+  map: gef_fild03
+  others: []
+  respawn_min: [60, 70]
+  level: 50
+  hp: 362000
+  element: Earth 2
+  race: Demihuman
+  size: Large
+  tier: 2
+  solo:
+    jobs: [rune_knight, dragon_knight]
+    style: 雙手劍
+    level: 130
+  party:
+    level: 98
+    members:
+    - role: tank
+      jobs: [lord_knight, paladin]
+      why: HP 最多，負責拉住王和小怪
+    - role: healer
+      jobs: [high_priest]
+      why: 補血、霸邪之陣、復活
+    - role: damage
+      jobs: [sniper]
+      why: 從遠處輸出，換箭就能換屬性
+    - role: damage
+      jobs: [sniper]
+      why: 第二個輸出，縮短挨打時間
+  attack_element: Fire
+  defend_element: Wind
+  danger:
+  - {skill: LK_SPIRALPIERCE, what: '詠唱 1 秒，約 16,000', answer: 坦克身上的霸邪之陣不要斷}
+  - {skill: MG_THUNDERSTORM, what: '20 級，詠唱 1.5 秒，約 10,000', answer: 走出範圍}
+  drops: [鋼盾 1.25%, 大紅寶石 20%, 智天使之斧 0.75%, 獸人英雄卡片 0.01%]
+  worth: 一小時一次，主要拿鋼盾、大紅寶石和卡片
+  encounter: encounters/orc_hero.yaml
+  values: both
+  sources: ['https://irowiki.org/wiki/MVP', 'https://myrolife.blogspot.com/2015/12/cocos-mvp-guide-orc-hero.html']
+  note: 98 級的隊伍來打，一般經驗剩 10%、一般掉寶剩 50%；MVP 經驗和 MVP 獎品不受影響。賣 NPC 平均一隻 1,025 Zeny
+- mob: ORC_LORD
+  name: 獸人酋長
+  map: gef_fild10
+  others: []
+  respawn_min: [120, 130]
+  level: 55
+  hp: 552000
+  element: Earth 4
+  race: Demihuman
+  size: Large
+  tier: 2
+  solo:
+    jobs: [rune_knight, dragon_knight]
+    style: 雙手劍
+    level: 150
+  party:
+    level: 98
+    members:
+    - role: tank
+      jobs: [lord_knight, paladin]
+      why: HP 最多，負責拉住王和小怪
+    - role: healer
+      jobs: [high_priest]
+      why: 補血、霸邪之陣、復活
+    - role: damage
+      jobs: [sniper]
+      why: 從遠處輸出，換箭就能換屬性
+    - role: damage
+      jobs: [sniper]
+      why: 第二個輸出，縮短挨打時間
+  attack_element: Fire
+  defend_element: null
+  danger:
+  - {skill: NPC_EARTHQUAKE, what: 'HP 80% 以下，每 30 秒一次，合計約 28,000，不看防禦，由範圍內的人平分', answer: 全隊站近一點分攤，不要散開}
+  - {skill: CR_SHIELDCHARGE, what: 打暈並推開坦克, answer: 坦克多點體力}
+  drops: [獸人英雄之證 55%, 力量戒指 2%, 領導者頭箍 2%, 超重雙手斧 2%, 獸人酋長卡片 0.01%]
+  worth: 人多就好打，單人反而危險；主要拿力量戒指和卡片
+  encounter: encounters/orc_lord.yaml
+  values: both
+  sources: ['https://irowiki.org/wiki/MVP']
+  note: 叫出的獸人弓箭手會放陷阱和箭雨。98 級的隊伍來打，一般經驗剩 10%、一般掉寶剩 50%；MVP 經驗和 MVP 獎品不受影響。賣 NPC 平均一隻 2,101 Zeny
+- mob: MISTRESS
+  name: 蜂后
+  map: mjolnir_04
+  others: []
+  respawn_min: [120, 130]
+  level: 78
+  hp: 378000
+  element: Wind 4
+  race: Insect
+  size: Small
+  tier: 3
+  solo:
+    jobs: [rune_knight, dragon_knight]
+    style: 雙手劍
+    level: 165
+  party:
+    level: 130
+    members:
+    - role: tank
+      jobs: [rune_knight, royal_guard]
+      why: HP 最多，負責拉住王和小怪
+    - role: healer
+      jobs: [arch_bishop]
+      why: 補血、霸邪之陣、復活
+    - role: damage
+      jobs: [ranger]
+      why: 從遠處輸出，換箭就能換屬性
+    - role: damage
+      jobs: [ranger]
+      why: 第二個輸出，縮短挨打時間
+  attack_element: Earth
+  defend_element: Wind
+  danger:
+  - {skill: WZ_JUPITEL, what: '28 級，瞬發，合計約 62,000 風屬性', answer: '坦克一定要穿風屬性鎧甲（剩約 16,000），再喝風抵抗藥'}
+  - {skill: NPC_WIDESILENCE, what: HP 80% 以下，附近的人全部沉默，補師補不了血, answer: '每個人帶綠色藥水，recovery_items 寫 when_status_active: [沉默]'}
+  - {skill: AL_TELEPORT, what: 沒人打時常常瞬移, answer: 看到就黏住，一路跟著打}
+  - {skill: AL_PNEUMA, what: 被遠程打時 20% 放光之障壁, answer: 近戰和法師繼續打}
+  drops: [黃金冠冕 1.25%, 珍珠 30%, 老舊收集冊 5%, 剛尼爾長矛 0.75%, 蜂后卡片 0.01%]
+  worth: 沒有風屬性鎧甲會被秒殺，敏捷 186，命中不夠會一直落空；主要拿黃金冠冕和卡片
+  encounter: encounters/mistress.yaml
+  values: both
+  sources: ['https://irowiki.org/wiki/MVP']
+  note: 地圖通道很繞，走完全圖約 10 分鐘。130 級的隊伍來打，一般經驗剩 10%、一般掉寶剩 50%；MVP 經驗和 MVP 獎品不受影響。賣 NPC 平均一隻 2,488 Zeny
+- mob: DOPPELGANGER
+  name: 死靈
+  map: gef_dun02
+  others: []
+  respawn_min: [120, 130]
+  level: 77
+  hp: 380000
+  element: Dark 3
+  race: Demon
+  size: Medium
+  tier: 4
+  solo: null
+  party:
+    level: 150
+    members:
+    - role: tank
+      jobs: [rune_knight, royal_guard]
+      why: HP 最多，負責拉住王和小怪
+    - role: healer
+      jobs: [arch_bishop]
+      why: 補血、霸邪之陣、復活
+    - role: healer
+      jobs: [arch_bishop]
+      why: 第二個補師：一個倒下時另一個還能復活
+    - role: damage
+      jobs: [ranger]
+      why: 從遠處輸出，換箭就能換屬性
+    - role: damage
+      jobs: [ranger]
+      why: 第二個輸出，縮短挨打時間
+  attack_element: Holy
+  defend_element: null
+  danger:
+  - {skill: LK_SPIRALPIERCE, what: 'HP 80% 以下，每 10 秒一次，詠唱 1 秒，約 46,000', answer: '霸邪之陣不要斷，坦克 HP 35,000 以上'}
+  - {skill: KN_TWOHANDQUICKEN, what: HP 30% 以下攻速更快, answer: 最後一段全力輸出}
+  drops: [尖角髮圈 1.75%, 鋼鐵鎧甲 1.25%, 騎士長矛 2.75%, 雙手重劍 1.1%, 死靈卡片 0.01%]
+  worth: HP 只有 38 萬，打得快；坦克撐不住螺旋擊刺就不用試
+  encounter: encounters/doppelganger.yaml
+  values: both
+  sources: ['https://irowiki.org/wiki/MVP']
+  note: 小惡魔和傀儡娃娃有 90 級以上，清路時小心。150 級的隊伍來打，一般經驗剩 10%、一般掉寶剩 50%；MVP 經驗和 MVP 獎品不受影響。賣 NPC 平均一隻 2,437 Zeny
+- mob: BACSOJIN_
+  name: 白素貞
+  map: lou_dun03
+  others: []
+  respawn_min: [116, 126]
+  level: 97
+  hp: 720500
+  element: Wind 3
+  race: Demihuman
+  size: Large
+  tier: 4
+  solo: null
+  party:
+    level: 150
+    members:
+    - role: tank
+      jobs: [rune_knight, royal_guard]
+      why: HP 最多，負責拉住王和小怪
+    - role: healer
+      jobs: [arch_bishop]
+      why: 補血、霸邪之陣、復活
+    - role: healer
+      jobs: [arch_bishop]
+      why: 第二個補師：一個倒下時另一個還能復活
+    - role: support
+      jobs: [sorcerer]
+      why: 給近戰的武器附屬性
+    - role: damage
+      jobs: [ranger]
+      why: 從遠處輸出，換箭就能換屬性
+    - role: damage
+      jobs: [ranger]
+      why: 第二個輸出，縮短挨打時間
+  attack_element: Earth
+  defend_element: Water
+  danger:
+  - {skill: WZ_WATERBALL, what: '5 級，瞬發，一顆約 5,600，最多 25 顆', answer: 坦克穿水屬性鎧甲、喝水抵抗藥，或走到牆後面擋視線}
+  - {skill: PR_SANCTUARY, what: 站在神聖領域裡會回血, answer: 把牠拉出去再打}
+  - {skill: NPC_INVISIBLE, what: 隱形，會跟丟, answer: 站著等牠現身}
+  drops: [薄紗圍巾 20%, 害羞之服 15%, 神秘紫箱 50%, 白蛇之淚 15%, 白素貞卡片 0.01%]
+  worth: MVP 經驗 200,448，以 72 萬 HP 來說最划算；風險全在水球術，沒有水屬性鎧甲不要碰
+  encounter: encounters/bacsojin.yaml
+  values: both
+  sources: ['https://irowiki.org/wiki/MVP']
+  note: 敏捷 244，近戰和弓手命中不夠會一直落空。150 級的隊伍來打，一般經驗剩 10%、一般掉寶剩 50%；MVP 經驗和 MVP 獎品不受影響。賣 NPC 平均一隻 2,546 Zeny
+- mob: GARM
+  name: 卡崙
+  map: xmas_fild01
+  others: []
+  respawn_min: [120, 130]
+  level: 98
+  hp: 1275500
+  element: Water 4
+  race: Brute
+  size: Large
+  tier: 4
+  solo: null
+  party:
+    level: 150
+    members:
+    - role: tank
+      jobs: [rune_knight, royal_guard]
+      why: HP 最多，負責拉住王和小怪
+    - role: healer
+      jobs: [arch_bishop]
+      why: 補血、霸邪之陣、復活
+    - role: healer
+      jobs: [arch_bishop]
+      why: 第二個補師：一個倒下時另一個還能復活
+    - role: damage
+      jobs: [ranger]
+      why: 從遠處輸出，換箭就能換屬性
+    - role: damage
+      jobs: [ranger]
+      why: 第二個輸出，縮短挨打時間
+  attack_element: Wind
+  defend_element: Water
+  danger:
+  - {skill: WZ_STORMGUST, what: '瞬發，一段約 10,500，最多 10 段', answer: 坦克穿水屬性鎧甲，其他人離坦克 6 格以上}
+  - {skill: NPC_WIDEFREEZE, what: 每 20 秒一次，附近的人全部冰凍, answer: 馬克卡片或不死屬性鎧甲}
+  drops: [卡崙的拳套 2.5%, 冰靈拳刃 2.5%, 水靈之刀 0.75%, 神秘箱子 30%, 卡崙卡片 0.01%]
+  worth: MVP 經驗 227,664，走路慢；全隊沒有防冰凍就打不起來
+  encounter: encounters/garm.yaml
+  values: both
+  sources: ['https://irowiki.org/wiki/MVP']
+  note: 從落點出去就是，地圖上的一般怪很弱。150 級的隊伍來打，一般經驗剩 10%、一般掉寶剩 50%；MVP 經驗和 MVP 獎品不受影響。賣 NPC 平均一隻 1,888 Zeny
+- mob: KNIGHT_OF_WINDSTORM
+  name: 冰暴騎士
+  map: xmas_dun02
+  others: []
+  respawn_min: [60, 70]
+  level: 92
+  hp: 630500
+  element: Wind 4
+  race: Formless
+  size: Large
+  tier: 4
+  solo: null
+  party:
+    level: 150
+    members:
+    - role: tank
+      jobs: [rune_knight, royal_guard]
+      why: HP 最多，負責拉住王和小怪
+    - role: healer
+      jobs: [arch_bishop]
+      why: 補血、霸邪之陣、復活
+    - role: healer
+      jobs: [arch_bishop]
+      why: 第二個補師：一個倒下時另一個還能復活
+    - role: damage
+      jobs: [ranger]
+      why: 從遠處輸出，換箭就能換屬性
+    - role: damage
+      jobs: [ranger]
+      why: 第二個輸出，縮短挨打時間
+  attack_element: Earth
+  defend_element: Water
+  danger:
+  - {skill: WZ_STORMGUST, what: '詠唱 0.5 秒，一段約 8,800，最多 10 段', answer: 走出去少吃幾段，坦克穿水屬性鎧甲}
+  - {skill: NPC_WIDEFREEZE, what: HP 80% 以下，每 10 秒全體冰凍, answer: 馬克卡片或不死屬性鎧甲}
+  drops: [斗篷 2.5%, 天藍寶石 45%, 力量戒指 1%, 神秘紫箱 20%, 冰暴騎士卡片 0.01%]
+  worth: HP 63 萬、一小時一次；全隊要防冰凍，準備成本高
+  encounter: null
+  values: both
+  sources: ['https://irowiki.org/wiki/MVP']
+  note: 150 級的隊伍來打，一般經驗剩 10%、一般掉寶剩 50%；MVP 經驗和 MVP 獎品不受影響。賣 NPC 平均一隻 2,950 Zeny
+- mob: DARK_LORD
+  name: 黑暗之王
+  map: gl_chyard
+  others: [gl_chyard_]
+  respawn_min: [60, 70]
+  level: 96
+  hp: 1190900
+  element: Undead 4
+  race: Demon
+  size: Large
+  tier: 4
+  solo: null
+  party:
+    level: 160
+    members:
+    - role: tank
+      jobs: [rune_knight, royal_guard]
+      why: HP 最多，負責拉住王和小怪
+    - role: healer
+      jobs: [arch_bishop]
+      why: 補血、霸邪之陣、復活
+    - role: healer
+      jobs: [arch_bishop]
+      why: 第二個補師：一個倒下時另一個還能復活
+    - role: damage
+      jobs: [ranger]
+      why: 從遠處輸出，換箭就能換屬性
+    - role: damage
+      jobs: [ranger]
+      why: 第二個輸出，縮短挨打時間
+  attack_element: Holy
+  defend_element: Fire
+  danger:
+  - {skill: NPC_HELLJUDGEMENT, what: '每 10 秒一次，14 格內約 21,000', answer: 補師和法師用暗之障壁，其他人靠 HP}
+  - {skill: WZ_METEOR, what: '一顆約 3,400，一次 15 顆', answer: 全隊火屬性鎧甲}
+  - {skill: NPC_DARKBLESSING, what: 中了 HP 剩 1, answer: 馬上補血}
+  drops: [修女的帽子 5%, 骷髏魔杖 4%, 魔法外套 1.5%, 伯爵斗篷 0.5%, 黑暗之王卡片 0.01%]
+  worth: 兩張地圖各有一隻，一小時一次；隊伍夠硬才值得
+  encounter: null
+  values: both
+  sources: ['https://irowiki.org/wiki/MVP']
+  note: 160 級的隊伍來打，一般經驗剩 10%、一般掉寶剩 50%；MVP 經驗和 MVP 獎品不受影響。賣 NPC 平均一隻 4,166 Zeny
+- mob: DETALE
+  name: 迪塔勒泰晤勒斯
+  map: abyss_03
+  others: []
+  respawn_min: [180, 190]
+  level: 135
+  hp: 6005000
+  element: Dark 3
+  race: Dragon
+  size: Large
+  tier: 5
+  solo: null
+  party:
+    level: 200
+    members:
+    - role: tank
+      jobs: [rune_knight, royal_guard]
+      why: HP 最多，負責拉住王和小怪
+    - role: healer
+      jobs: [arch_bishop]
+      why: 補血、霸邪之陣、復活
+    - role: healer
+      jobs: [arch_bishop]
+      why: 第二個補師：一個倒下時另一個還能復活
+    - role: support
+      jobs: [sorcerer]
+      why: 給近戰的武器附屬性
+    - role: damage
+      jobs: [ranger]
+      why: 從遠處輸出，換箭就能換屬性
+    - role: damage
+      jobs: [ranger]
+      why: 第二個輸出，縮短挨打時間
+  attack_element: Holy
+  defend_element: Fire
+  danger:
+  - {skill: WZ_METEOR, what: '一顆約 3,500，一次 15 顆', answer: 火屬性鎧甲}
+  - {skill: WZ_VERMILION, what: '21 級，約 14,000 風屬性', answer: 走不出去，靠 HP}
+  - {skill: NPC_COMET, what: 有人對牠放地面技能時會還一發, answer: 不要用地面技能}
+  - {skill: NPC_DRAGONFEAR, what: 沉默、暈眩、混亂、出血, answer: 帶萬能藥}
+  drops: [老舊寶箱 25%, 摩菲斯戒指 5%, 摩菲斯臂環 5%, 首領冠冕 2.5%, 迪塔勒泰晤勒斯卡片 0.01%]
+  worth: MVP 經驗 140 萬、平均一隻 27,833 Zeny，後期隊伍的好目標
+  encounter: null
+  values: both
+  sources: ['https://irowiki.org/wiki/MVP']
+  note: 200 級的隊伍來打，一般經驗剩 10%、一般掉寶剩 50%；MVP 經驗和 MVP 獎品不受影響
+- mob: KIEL_
+  name: 齊爾-D-01
+  map: kh_dun02
+  others: []
+  respawn_min: [120, 130]
+  level: 125
+  hp: 2502000
+  element: Dark 2
+  race: Formless
+  size: Medium
+  tier: 5
+  solo: null
+  party:
+    level: 180
+    members:
+    - role: tank
+      jobs: [rune_knight, royal_guard]
+      why: HP 最多，負責拉住王和小怪
+    - role: healer
+      jobs: [arch_bishop]
+      why: 補血、霸邪之陣、復活
+    - role: healer
+      jobs: [arch_bishop]
+      why: 第二個補師：一個倒下時另一個還能復活
+    - role: support
+      jobs: [sorcerer]
+      why: 給近戰的武器附屬性
+    - role: damage
+      jobs: [guillotine_cross, sura]
+      why: 近戰輸出，不怕光之障壁
+    - role: damage
+      jobs: [guillotine_cross, sura]
+      why: 第二個輸出，縮短挨打時間
+  attack_element: Holy
+  defend_element: null
+  danger:
+  - {skill: KN_BRANDISHSPEAR, what: '約 33,000', answer: 只有坦克貼身}
+  - {skill: AL_PNEUMA, what: 被遠程打就放光之障壁, answer: 輸出用法師或近戰}
+  - {skill: NPC_WIDESILENCE, what: HP 80% 以下，附近的人全部沉默，補師補不了血, answer: '每個人帶綠色藥水，recovery_items 寫 when_status_active: [沉默]'}
+  - {skill: NPC_DARKBLESSING, what: 中了 HP 剩 1, answer: 馬上補血}
+  drops: [茉莉雅娜墜子 5%, 茉莉雅娜腰帶 5%, 反擊短劍 2.5%, 生存的魔杖 2.5%, 齊爾-D-01卡片 0.01%]
+  worth: 茉莉雅娜裝備各 5%，MVP 經驗 585,000；要有近戰或魔法輸出
+  encounter: null
+  values: both
+  sources: ['https://irowiki.org/wiki/MVP']
+  note: 180 級的隊伍來打，一般經驗剩 10%、一般掉寶剩 50%；MVP 經驗和 MVP 獎品不受影響。賣 NPC 平均一隻 5,878 Zeny
+- mob: AMON_RA
+  name: 古埃及王
+  map: moc_pryd06
+  others: []
+  respawn_min: [60, 70]
+  level: 69
+  hp: 1009000
+  element: Earth 3
+  race: Demihuman
+  size: Large
+  tier: 4
+  solo: null
+  party:
+    level: 130
+    members:
+    - role: tank
+      jobs: [rune_knight, royal_guard]
+      why: HP 最多，負責拉住王和小怪
+    - role: healer
+      jobs: [arch_bishop]
+      why: 補血、霸邪之陣、復活
+    - role: healer
+      jobs: [arch_bishop]
+      why: 第二個補師：一個倒下時另一個還能復活
+    - role: damage
+      jobs: [ranger]
+      why: 從遠處輸出，換箭就能換屬性
+    - role: damage
+      jobs: [ranger]
+      why: 第二個輸出，縮短挨打時間
+  attack_element: Fire
+  defend_element: Fire
+  danger:
+  - {skill: WZ_METEOR, what: '瞬發，一顆約 2,700，一次 15 顆', answer: 全隊火屬性鎧甲}
+  - {skill: NPC_DARKBLESSING, what: 貼身時每 2 秒 50% 機會放，中了 HP 剩 1, answer: 補師一直補，兩個補師輪流}
+  - {skill: NPC_SUMMONMONSTER, what: 被遠程攻擊或被技能指定時叫小怪, answer: 用近戰打，不要用弓}
+  drops: [3克拉鑽石 55%, 天地樹果實 15%, 防禦戒指 0.25%, 老舊收集冊 2%, 古埃及王卡片 0.01%]
+  worth: 站著不動、位置固定，平均一隻 16,543 Zeny；隕石和小怪一直來，程式現在很難打贏
+  encounter: null
+  values: both
+  sources: ['https://irowiki.org/wiki/MVP', 'https://myrolife.blogspot.com/2015/12/cocos-mvp-guide-amonra.html']
+  note: 固定在 (102, 85)。130 級的隊伍來打，一般經驗剩 10%、一般掉寶剩 50%；MVP 經驗和 MVP 獎品不受影響
+- mob: BAPHOMET
+  name: 巴風特
+  map: prt_maze03
+  others: []
+  respawn_min: [120, 130]
+  level: 81
+  hp: 668000
+  element: Dark 3
+  race: Demon
+  size: Large
+  tier: 5
+  solo: null
+  party:
+    level: 160
+    members:
+    - role: tank
+      jobs: [rune_knight, royal_guard]
+      why: HP 最多，負責拉住王和小怪
+    - role: healer
+      jobs: [arch_bishop]
+      why: 補血、霸邪之陣、復活
+    - role: healer
+      jobs: [arch_bishop]
+      why: 第二個補師：一個倒下時另一個還能復活
+    - role: damage
+      jobs: [ranger]
+      why: 從遠處輸出，換箭就能換屬性
+    - role: damage
+      jobs: [ranger]
+      why: 第二個輸出，縮短挨打時間
+  attack_element: Holy
+  defend_element: null
+  danger:
+  - {skill: NPC_EARTHQUAKE, what: 'HP 80% 以下，合計約 100,000，不看防禦，由範圍內的人平分', answer: 詠唱 2 秒，全隊開加速術跑出 13 格}
+  - {skill: NPC_HELLJUDGEMENT, what: '每 10 秒一次，14 格內約 17,000', answer: 補師和法師用暗之障壁}
+  - {skill: NPC_ALLHEAL, what: '單下傷害超過 50,000 就把 HP 補滿', answer: '單下傷害壓在 50,000 以下，不要用大招'}
+  drops: [死神之鐮 2%, 山羊頭盔 1.5%, 巴風特娃娃 25%, 華麗金屬 2.5%, 巴風特卡片 0.01%]
+  worth: 名氣大、收益普通，隊伍沒練熟不要來
+  encounter: encounters/baphomet.yaml
+  values: both
+  sources: ['https://irowiki.org/wiki/MVP']
+  note: 地圖由很多小區塊組成，要先走到牠在的那一塊。160 級的隊伍來打，一般經驗剩 10%、一般掉寶剩 50%；MVP 經驗和 MVP 獎品不受影響。賣 NPC 平均一隻 2,608 Zeny
+- mob: OSIRIS
+  name: 俄塞里斯
+  map: moc_pryd04
+  others: []
+  respawn_min: [60, 70]
+  level: 68
+  hp: 1175840
+  element: Undead 4
+  race: Undead
+  size: Medium
+  tier: 4
+  solo: null
+  party:
+    level: 150
+    members:
+    - role: tank
+      jobs: [rune_knight, royal_guard]
+      why: HP 最多，負責拉住王和小怪
+    - role: healer
+      jobs: [arch_bishop]
+      why: 補血、霸邪之陣、復活
+    - role: healer
+      jobs: [arch_bishop]
+      why: 第二個補師：一個倒下時另一個還能復活
+    - role: damage
+      jobs: [ranger]
+      why: 從遠處輸出，換箭就能換屬性
+    - role: damage
+      jobs: [ranger]
+      why: 第二個輸出，縮短挨打時間
+  attack_element: Holy
+  defend_element: null
+  danger:
+  - {skill: ASC_METEORASSAULT, what: '每 5 秒一次，2 格內約 30,000', answer: 只有坦克貼身，坦克腳下要有暗之障壁}
+  - {skill: MG_STONECURSE, what: 石化, answer: 不死屬性鎧甲}
+  - {skill: NPC_ALLHEAL, what: '單下傷害超過 50,000 就把 HP 補滿', answer: '單下傷害壓在 50,000 以下，不要用大招'}
+  drops: [王冠 1%, 秘刃 闇嘯 3%, 俄塞里斯娃娃 5%, 神之手 5%, 俄塞里斯卡片 0.01%]
+  worth: HP 118 萬、經驗少，除非要卡片，不然不划算
+  encounter: null
+  values: both
+  sources: ['https://irowiki.org/wiki/MVP']
+  note: 150 級的隊伍來打，一般經驗剩 10%、一般掉寶剩 50%；MVP 經驗和 MVP 獎品不受影響。賣 NPC 平均一隻 1,379 Zeny
+- mob: INCANTATION_SAMURAI
+  name: 元靈武士
+  map: ama_dun03
+  others: []
+  respawn_min: [91, 101]
+  level: 100
+  hp: 901000
+  element: Dark 3
+  race: Demihuman
+  size: Large
+  tier: 5
+  solo: null
+  party:
+    level: 180
+    members:
+    - role: tank
+      jobs: [rune_knight, royal_guard]
+      why: HP 最多，負責拉住王和小怪
+    - role: healer
+      jobs: [arch_bishop]
+      why: 補血、霸邪之陣、復活
+    - role: healer
+      jobs: [arch_bishop]
+      why: 第二個補師：一個倒下時另一個還能復活
+    - role: damage
+      jobs: [ranger]
+      why: 從遠處輸出，換箭就能換屬性
+    - role: damage
+      jobs: [ranger]
+      why: 第二個輸出，縮短挨打時間
+  attack_element: Holy
+  defend_element: null
+  danger:
+  - {skill: NPC_HELLJUDGEMENT, what: '每 10 秒一次，14 格內約 31,000', answer: '補師和法師用暗之障壁，其他人 HP 要 30,000 以上'}
+  - {skill: ASC_BREAKER, what: 被遠程打時會還手, answer: 坦克先拉住再開始射}
+  drops: [風魔飛鏢之暴雨 20%, 刺客口罩 2.5%, 天地樹芽 35%, 秘刀 十六夜月 0.01%, 元靈武士卡片 0.01%]
+  worth: 一開打就每 10 秒全體重傷，風魔飛鏢之暴雨 20% 是主要收入
+  encounter: null
+  values: both
+  sources: ['https://irowiki.org/wiki/MVP']
+  note: 180 級的隊伍來打，一般經驗剩 10%、一般掉寶剩 50%；MVP 經驗和 MVP 獎品不受影響。賣 NPC 平均一隻 6,305 Zeny
+- mob: TURTLE_GENERAL
+  name: 烏龜將軍
+  map: tur_dun04
+  others: []
+  respawn_min: [60, 70]
+  level: 110
+  hp: 1442000
+  element: Earth 2
+  race: Brute
+  size: Large
+  tier: 5
+  solo: null
+  party:
+    level: 180
+    members:
+    - role: tank
+      jobs: [rune_knight, royal_guard]
+      why: HP 最多，負責拉住王和小怪
+    - role: healer
+      jobs: [arch_bishop]
+      why: 補血、霸邪之陣、復活
+    - role: healer
+      jobs: [arch_bishop]
+      why: 第二個補師：一個倒下時另一個還能復活
+    - role: damage
+      jobs: [ranger]
+      why: 從遠處輸出，換箭就能換屬性
+    - role: damage
+      jobs: [ranger]
+      why: 第二個輸出，縮短挨打時間
+  attack_element: Fire
+  defend_element: Water
+  danger:
+  - {skill: WZ_WATERBALL, what: '5 級，一顆約 5,700，最多 25 顆', answer: 水屬性鎧甲，或走到牆後面}
+  - {skill: AS_SONICBLOW, what: '瞬發，約 41,000', answer: '霸邪之陣不要斷，坦克 HP 40,000 以上'}
+  drops: [聖劍 渾沌 0.4%, 天地樹果實 15%, 神秘紫箱 20%, 烏龜將軍卡片 0.01%]
+  worth: 一小時一次，但兩招都能秒坦克
+  encounter: null
+  values: both
+  sources: ['https://irowiki.org/wiki/MVP']
+  note: 180 級的隊伍來打，一般經驗剩 10%、一般掉寶剩 50%；MVP 經驗和 MVP 獎品不受影響。賣 NPC 平均一隻 1,435 Zeny
+- mob: IFRIT
+  name: 伊夫利特
+  map: thor_v03
+  others: []
+  respawn_min: [660, 670]
+  level: 146
+  hp: 6935000
+  element: Fire 4
+  race: Formless
+  size: Large
+  tier: 5
+  solo: null
+  party:
+    level: 220
+    members:
+    - role: tank
+      jobs: [rune_knight, royal_guard]
+      why: HP 最多，負責拉住王和小怪
+    - role: healer
+      jobs: [arch_bishop]
+      why: 補血、霸邪之陣、復活
+    - role: healer
+      jobs: [arch_bishop]
+      why: 第二個補師：一個倒下時另一個還能復活
+    - role: support
+      jobs: [sorcerer]
+      why: 給近戰的武器附屬性
+    - role: damage
+      jobs: [ranger]
+      why: 從遠處輸出，換箭就能換屬性
+    - role: damage
+      jobs: [ranger]
+      why: 第二個輸出，縮短挨打時間
+  attack_element: Water
+  defend_element: Fire
+  danger:
+  - {skill: NPC_EARTHQUAKE, what: 'HP 40% 以下，每 20 秒一次，詠唱 0.5 秒，合計約 250,000，由範圍內的人平分', answer: 全隊站在一起分攤，補師先補滿}
+  - {skill: NPC_FIREBREATH, what: '約 84,000 火屬性', answer: 火屬性鎧甲}
+  - {skill: NPC_PULSESTRIKE, what: '約 42,000，7 格內', answer: 遠程站 8 格以外}
+  drops: [火焰國王戒指 0.5%, 共鳴戒指 0.5%, 神明戒指 15%, 火鱗鎧甲 1%, 伊夫利特卡片 0.01%]
+  worth: MVP 經驗 218 萬最多，11 小時一次；四轉滿編再來
+  encounter: null
+  values: both
+  sources: ['https://irowiki.org/wiki/MVP']
+  note: 220 級的隊伍來打，一般經驗剩 10%、一般掉寶剩 50%；MVP 經驗和 MVP 獎品不受影響。賣 NPC 平均一隻 2,291 Zeny
+- mob: DRAKE
+  name: 海盜之王
+  map: treasure02
+  others: []
+  respawn_min: [120, 130]
+  level: 91
+  hp: 804500
+  element: Undead 1
+  race: Undead
+  size: Medium
+  tier: 5
+  solo: null
+  party:
+    level: 180
+    members:
+    - role: tank
+      jobs: [rune_knight, royal_guard]
+      why: HP 最多，負責拉住王和小怪
+    - role: healer
+      jobs: [arch_bishop]
+      why: 補血、霸邪之陣、復活
+    - role: healer
+      jobs: [arch_bishop]
+      why: 第二個補師：一個倒下時另一個還能復活
+    - role: damage
+      jobs: [ranger]
+      why: 從遠處輸出，換箭就能換屬性
+    - role: damage
+      jobs: [ranger]
+      why: 第二個輸出，縮短挨打時間
+  attack_element: Holy
+  defend_element: Water
+  danger:
+  - {skill: WZ_WATERBALL, what: '10 級，一顆約 6,000，最多 81 顆，持續 12 秒', answer: 水屬性鎧甲加高 MDEF，走到牆後面會停}
+  drops: [海盜船長帽 1.75%, 海東劍 2%, 騎兵之劍 3%, 克拉斯拿雅劍 0.5%, 海盜之王卡片 0.01%]
+  worth: 走路極慢看起來好打，但這個伺服器的水球術不看地形，一次最多 81 顆，不要小看
+  encounter: null
+  values: both
+  sources: ['https://irowiki.org/wiki/MVP']
+  note: 船艙那一區要從地圖裡的傳點進去。180 級的隊伍來打，一般經驗剩 10%、一般掉寶剩 50%；MVP 經驗和 MVP 獎品不受影響。賣 NPC 平均一隻 1,353 Zeny
+- mob: APOCALIPS_H
+  name: 貝思波
+  map: jupe_core
+  others: []
+  respawn_min: [120, 130]
+  level: 128
+  hp: 3802000
+  element: Holy 2
+  race: Brute
+  size: Large
+  tier: 5
+  solo: null
+  party:
+    level: 190
+    members:
+    - role: tank
+      jobs: [rune_knight, royal_guard]
+      why: HP 最多，負責拉住王和小怪
+    - role: healer
+      jobs: [arch_bishop]
+      why: 補血、霸邪之陣、復活
+    - role: healer
+      jobs: [arch_bishop]
+      why: 第二個補師：一個倒下時另一個還能復活
+    - role: damage
+      jobs: [ranger]
+      why: 從遠處輸出，換箭就能換屬性
+    - role: damage
+      jobs: [ranger]
+      why: 第二個輸出，縮短挨打時間
+  attack_element: Dark
+  defend_element: Fire
+  danger:
+  - {skill: WZ_METEOR, what: 詠唱 10 秒，很少放, answer: 打斷，或穿火屬性鎧甲}
+  - {skill: NPC_SUMMONSLAVE, what: 一直補滿 3 隻機械怪, answer: 先清小怪}
+  drops: [3克拉鑽石 20%, 神秘紫箱 55%, 晚禱鐘核心01 0.5%]
+  worth: 招式少，但 HP 380 萬要打很久，MVP 經驗只有 64,935
+  encounter: null
+  values: both
+  sources: ['https://irowiki.org/wiki/MVP']
+  note: 190 級的隊伍來打，一般經驗剩 10%、一般掉寶剩 50%；MVP 經驗和 MVP 獎品不受影響。賣 NPC 平均一隻 8,368 Zeny

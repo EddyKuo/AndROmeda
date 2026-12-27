@@ -58,11 +58,15 @@ public:
     [[nodiscard]] std::string dump() const;
     // Parses one JSON text; nothing on any error (with the reason in *error).
     static std::optional<Json> parse(std::string_view text, std::string* error = nullptr);
+    // The same, also refusing duplicate keys, invalid UTF-8 and lone surrogates (the plugin protocol,
+    // docs/2-dev/26-agent/266-plugin-ipc-protocol.md §1).
+    static std::optional<Json> parse_strict(std::string_view text, std::string* error = nullptr);
 
 private:
     std::variant<std::monostate, bool, double, std::string, std::shared_ptr<Array>, std::shared_ptr<Object>> value_;
 };
 
+bool valid_utf8(std::string_view s);
 // JSON string escaping (quotes included).
 std::string quote(std::string_view s);
 // Standard base64 (RFC 4648), for PNG screenshots.

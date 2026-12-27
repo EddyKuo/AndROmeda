@@ -213,7 +213,7 @@
 
 ### 四轉：機甲神匠
 
-伺服器沒有這個轉職的 NPC。等級到了之後由 GM 執行 `@job 4253`。
+去普隆德拉南門內的 `prontera` 160,38 找四轉轉職官，跟他說話就能轉職，條件見 [102 §12](../102-ro-server-quickstart.md#12-四轉轉職官)。連到 rAthena 時沒有這位 NPC，由 GM 執行 `@job 4253`。
 
 ![轉職成機甲神匠](../../images/jobs/meister/083.webp)
 

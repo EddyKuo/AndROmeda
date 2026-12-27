@@ -14,6 +14,7 @@
 #include "app/client_app.hpp"
 #include "app/client_module.hpp"
 #include "app/client_options.hpp"
+#include "app/plugin_session.hpp"
 #include "net/online_dispatch.hpp"
 
 #include <SDL3/SDL.h>
@@ -52,8 +53,9 @@ int main(int argc, char** argv) {
         // window opens again on the character screen (equip_misc).
         std::optional<ro::protocol::LoginAccepted> char_select_resume;
         std::optional<ro::net::Account> login_account; // review client#22: kept for the next run
+        const auto plugins = PluginSession::make(*options);
         for (;;) {
-            const int code = run(*options, char_select_resume, login_account);
+            const int code = run(*options, char_select_resume, login_account, plugins.get());
             if (!char_select_resume) return code;
             options->resume_login = std::exchange(char_select_resume, std::nullopt);
             options->screenshot.clear(); // a test shot belongs to the first run

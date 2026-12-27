@@ -1,5 +1,6 @@
 #pragma once
 
+#include "world/scene_clock.hpp"
 #include "render/map_renderer.hpp"
 #include "render/math.hpp"
 
@@ -52,7 +53,7 @@ private:
     std::array<float, 3> cloud_color_{1, 1, 1};
     bool display_ = false, ready_ = false;
     std::vector<Cloud> clouds_;
-    std::mt19937 random_{std::random_device{}()};
+    std::mt19937 random_{client::scene_clock::seed()};
     std::size_t drawn_ = 0;
 
     GLuint program_ = 0, vao_ = 0, vbo_ = 0;

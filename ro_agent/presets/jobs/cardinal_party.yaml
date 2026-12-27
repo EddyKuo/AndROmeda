@@ -1,0 +1,187 @@
+# yaml-language-server: $schema=../../schemas/job.schema.json
+# ============================================================================
+# 服事 → 祭司 → 神官 → 大主教 → 樞機主教：組隊支援
+#
+# 順序是救人、補血、補 Buff，SP 有剩才攻擊。跟隨隊長寫在 config.yaml 的 party_follow。
+# 不適合一個人練功：為了留 SP 補血，SP 低於 60% 就不攻擊，也不用普攻，會站著挨打喝水。
+# 大主教開始用整隊一次上的 Buff，沒學到以前一個一個上。
+# 還沒學會的技能會自動略過。不想用的招，在那幾行前面加 #。
+# ============================================================================
+
+combat:
+  preferred_distance: 6         # 站在後面，補得到隊友就好
+  max_distance: 9
+  kite_when_closer_than: 2
+  basic_attack_fallback: false
+
+# 對自己用的
+buffs:
+  - skill: 治癒術
+    use_learned_max: true
+    hp_below: 60%
+
+  - skill: 聖母之頌歌           # 整隊，加快 SP 回復
+    use_learned_max: true
+    sp_above: 20%
+    when_status_missing: [聖母之頌歌]
+
+  - skill: 慈悲術               # 三轉，整隊的天使之賜福
+    use_learned_max: true
+    sp_above: 45%
+    when_status_missing: [天使之賜福]
+
+  - skill: 純白百合花           # 三轉，整隊的加速術
+    use_learned_max: true
+    sp_above: 45%
+    when_status_missing: [加速術]
+
+  - skill: 天使之賜福
+    use_learned_max: true
+    sp_above: 30%
+    when_status_missing: [天使之賜福]
+
+  - skill: 加速術
+    use_learned_max: true
+    sp_above: 30%
+    when_status_missing: [加速術]
+
+  - skill: 天使之障壁           # 整隊，提高防禦
+    use_learned_max: true
+    sp_above: 45%
+    when_status_missing: [天使之障壁]
+
+  - skill: 神威祈福             # 整隊，提高攻擊
+    use_learned_max: true
+    sp_above: 45%
+    when_status_missing: [神威祈福]
+
+  - skill: 犧牲祈福             # 整隊，縮短詠唱
+    use_learned_max: true
+    sp_above: 45%
+    when_status_missing: [犧牲祈福]
+
+  - skill: 神聖權能             # 四轉，整隊，要用掉 140 點 AP
+    use_learned_max: true
+    sp_above: 30%
+    ap_above: 139
+    when_status_missing: [神聖權能]
+
+  - skill: 淨化                 # 三轉，整隊持續回血，很耗 SP
+    use_learned_max: true
+    sp_above: 65%
+    when_status_missing: [淨化]
+
+  - skill: 聖母之祈福
+    use_learned_max: true
+    sp_above: 35%
+    when_status_missing: [聖母之祈福]
+
+status_cure_skills:
+  - skill: 治療術
+    when_status_active: [黑暗, 混亂]
+
+# 對隊友用的，由上往下檢查
+party_skills:
+  - skill: 復活術               # 每次用掉一個藍色魔力礦石。被打時也會試，坦克倒下時怪都會轉來打你
+    use_learned_max: true
+    target_dead: true
+
+  - skill: 聖光治癒             # 四轉，10 秒一次，留給快倒下的人
+    use_learned_max: true
+    target_hp_below: 40%
+
+  - skill: 博愛治癒             # 四轉，也會累積 AP
+    use_learned_max: true
+    target_hp_below: 60%
+    sp_above: 15%
+
+  - skill: 高階治癒術           # 三轉
+    use_learned_max: true
+    target_hp_below: 50%
+    sp_above: 15%
+
+  - skill: 燦爛聖光             # 三轉，整隊補血
+    use_learned_max: true
+    target_hp_below: 60%
+    sp_above: 45%
+    cooldown_sec: 4
+
+  - skill: 治癒術
+    use_learned_max: true
+    target_hp_below: 70%
+    sp_above: 15%
+
+  - skill: 感恩歌               # 三轉，整隊的霸邪之陣
+    use_learned_max: true
+    target_hp_below: 80%
+    target_status_missing: [霸邪之陣]
+    sp_above: 50%
+
+  - skill: 霸邪之陣
+    use_learned_max: true
+    target_hp_below: 80%
+    target_status_missing: [霸邪之陣]
+    sp_above: 30%
+
+  - skill: 聖母之祈福
+    use_learned_max: true
+    target_status_missing: [聖母之祈福]
+    sp_above: 35%
+
+  - skill: 天使之賜福
+    use_learned_max: true
+    target_status_missing: [天使之賜福]
+    sp_above: 30%
+
+  - skill: 加速術
+    use_learned_max: true
+    target_status_missing: [加速術]
+    sp_above: 30%
+
+  - skill: 治癒誓言             # 四轉，隊友身上會定時補血
+    use_learned_max: true
+    target_roles: [坦克]
+    target_status_missing: [治癒誓言]
+    sp_above: 35%
+
+  - skill: 祝福讚歌             # 四轉，物理輸出
+    use_learned_max: true
+    target_roles: [坦克, 近戰輸出, 遠程輸出]
+    target_status_missing: [祝福讚歌]
+    sp_above: 45%
+
+  - skill: 全心奉獻             # 四轉，魔法輸出
+    use_learned_max: true
+    target_roles: [魔法輸出]
+    target_status_missing: [全心奉獻]
+    sp_above: 45%
+
+  - skill: 聖典                 # 三轉，縮短固定詠唱
+    use_learned_max: true
+    target_roles: [魔法輸出]
+    target_status_missing: [聖典]
+    sp_above: 50%
+
+# 攻擊放最後，SP 要留給治療
+attack_skills:
+  - skill: 制裁謳歌             # 四轉
+    use_learned_max: true
+    sp_above: 60%
+    min_sp_after: 40%
+
+  - skill: 審判                 # 三轉
+    use_learned_max: true
+    sp_above: 60%
+    min_sp_after: 40%
+    target_elements: [暗, 不死]
+
+  - skill: 轉生術
+    use_learned_max: true
+    sp_above: 60%
+    min_sp_after: 40%
+    target_elements: [不死]
+
+  # 近戰主教改用這招（要拿鈍器或書），並把 preferred_distance 改成 1
+  # - skill: 聖光打擊
+  #   use_learned_max: true
+  #   sp_above: 40%

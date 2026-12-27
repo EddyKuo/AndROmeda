@@ -65,6 +65,23 @@ public sealed class PartyTests
     private static readonly int[] NoDrops = Enumerable.Repeat(9999, 8).ToArray();
 
     [Fact]
+    public async Task APartyMadeOnTheSpotSeesWhereItsMembersWalk()
+    {
+        // party_send_xy_timer runs from the start of the server (party.cpp do_init_party), not from the first map load
+        // of somebody who is in a party already.
+        var s = new SocialEnv();
+        var a = s.Add(30, 30, out _);
+        var b = s.Add(31, 30, out var cb);
+        await s.Party(a, b);
+        cb.Clear();
+        s.Env.Map.Actor.Post(() => s.Env.Map.Relocate(a, 40, 30));
+        s.Env.Clock.Advance(1000);
+        s.Env.Map.Actor.Pump();
+        var dot = Assert.Single(cb.Of<ZcNotifyPositionToGroupm>());
+        Assert.Equal(((uint)a.AccountId, (short)40, (short)30), (dot.Aid, dot.X, dot.Y));
+    }
+
+    [Fact]
     public async Task CreateInviteAcceptSendsTheMemberListToEveryone()
     {
         var s = new SocialEnv();

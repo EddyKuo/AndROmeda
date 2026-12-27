@@ -28,7 +28,23 @@ struct ModuleAccess {
     static void trace(Online& online, const std::string& line) {
         if (online.link_ && online.link_->trace) online.link_->trace(line);
     }
+    // What a plugin bought. The market gives no reason for a refusal.
+    static void market_answer(Online& online, int code) {
+        if (online.feed) online.tap().buy_answer(code);
+    }
     static void apply_window_edits(Online& online) { online.apply_window_edits(); }
+    // 0179 index.W result.B, after the bag shows it (a plugin's ticket).
+    static void identify_answer(Online& online, const ro::protocol::Bytes& packet) {
+        if (!online.feed || packet.size() < 5 || (packet[0] | packet[1] << 8) != window_data::zc_ack_itemidentify) return;
+        online.tap().identify_answer(packet[2] | packet[3] << 8, packet[4] == 0);
+    }
+    // 018f result.W item.L; 0, 2: made, 1, 3: not (a plugin's ticket).
+    static void make_answer(Online& online, const ro::protocol::Bytes& packet) {
+        if (!online.feed || packet.size() < 8 || (packet[0] | packet[1] << 8) != equip_misc::zc_ack_reqmakingitem) return;
+        const auto item = std::uint32_t(packet[4]) | std::uint32_t(packet[5]) << 8 | std::uint32_t(packet[6]) << 16 |
+                          std::uint32_t(packet[7]) << 24;
+        online.tap().make_answer(item, (packet[2] & 1) == 0);
+    }
     static void apply_fx(Online& online, World& world, Character& hero, const Online::MapChange& map_change) {
         online.apply_fx(world, hero, map_change);
     }
@@ -117,6 +133,7 @@ public:
     bool handle(Online& online, const Bytes& packet, World&, Character&, const MapChange&) const override {
         if (!online.window_data.handle(packet)) return false;
         ModuleAccess::apply_window_edits(online);
+        ModuleAccess::identify_answer(online, packet);
         return true;
     }
     void drain_outbox(Online& online) const override {
@@ -231,7 +248,9 @@ public:
         RO_CLAIM(equip_misc, zc_ack_reqmakingitem);
     }
     bool handle(Online& online, const Bytes& packet, World&, Character&, const MapChange&) const override {
-        return online.equip_misc.handle(packet, now_ms());
+        if (!online.equip_misc.handle(packet, now_ms())) return false;
+        ModuleAccess::make_answer(online, packet);
+        return true;
     }
     void update(Online& online, double now) const override { online.equip_misc.tick(now); }
     void drain_outbox(Online& online) const override {
@@ -424,6 +443,28 @@ public:
     }
 };
 
+// The plugin window, the plugins' panels and the button left of the minimap (plugin_ui_window.hpp). No
+// packets: what plugins do reaches the server through the plugin host's own actions.
+class PluginsModule final : public ClientModule {
+public:
+    std::string_view name() const override { return "plugins"; }
+    bool command(GameWindows& w, const std::string& line, std::string& reply) const override { return w.plugin_ui.command(line, reply); }
+    bool key(GameWindows& w, SDL_Keycode key, SDL_Keymod, const WindowContext&) const override { return w.plugin_ui.key(key); }
+    bool typing(const GameWindows& w) const override { return w.plugin_ui.typing(); }
+    bool text_input(GameWindows& w, const std::string& utf8) const override {
+        if (!w.plugin_ui.typing()) return false;
+        w.plugin_ui.text_input(utf8);
+        return true;
+    }
+    bool contains(const GameWindows& w, float x, float y) const override { return w.plugin_ui.contains(x, y); }
+    bool mouse_down(GameWindows& w, float x, float y, int, const WindowContext& ctx) const override { return w.plugin_ui.mouse_down(x, y, ctx); }
+    void mouse_up(GameWindows& w) const override { w.plugin_ui.mouse_up(); }
+    void mouse_move(GameWindows& w, float x, float y, int sw, int sh) const override { w.plugin_ui.mouse_move(x, y, sw, sh); }
+    bool wheel(GameWindows& w, float x, float y, float dy) const override { return w.plugin_ui.wheel(x, y, dy); }
+    void draw_under(GameWindows& w, const WindowContext& ctx, const Put& put) const override { w.plugin_ui.draw_under(ctx, now_ms(), put); }
+    void draw(GameWindows& w, const WindowContext& ctx, std::uint32_t, const Put& put) const override { w.plugin_ui.draw(ctx, put); }
+};
+
 // Announcements, pickups, whisper boxes, Private Airship (partials_data.hpp, partials_windows.hpp).
 class PartialsModule final : public ClientModule {
 public:
@@ -513,6 +554,10 @@ public:
         RO_CLAIM(coverage, zc_ack_status_gm);
     }
     bool handle(Online& online, const Bytes& packet, World&, Character&, const MapChange&) const override {
+        // Type 0: nobody teleports on this map (rathena NOTIFY_MAPINFO_CANT_TP).
+        const bool barred = packet.size() >= 4 && packet[0] == (coverage::zc_notify_mapinfo & 0xff) &&
+                            packet[1] == (coverage::zc_notify_mapinfo >> 8) && packet[2] == 0 && packet[3] == 0;
+        if (barred && online.feed) online.tap().teleport_barred();
         return online.extras.handle(packet, now_ms());
     }
     void update(Online& online, double now) const override { online.extras.tick(now); }
@@ -520,6 +565,7 @@ public:
         send_outbox(online, online.extras);
         notices_to_chat(online, online.extras);
         for (auto& dialog : online.extras.take_dialogs()) online.dialogs.push_back(std::move(dialog));
+        if (online.extras.take_no_ammunition() && online.feed) online.tap().no_ammunition();
         for (auto& id : online.extras.take_self_effects()) online.effect_events.push_back({std::move(id), online.self(), {}});
     }
 };
@@ -560,6 +606,7 @@ public:
     // handle_unclaimed: the first; ZC_INVENTORY_TAB moves bag items between tabs.
     bool handle(Online& online, const Bytes& packet, World&, Character&, const MapChange&) const override {
         if (!online.shops_inv.handle(packet)) return false;
+        if (const auto code = online.shops_inv.take_market_answer()) ModuleAccess::market_answer(online, *code);
         ModuleAccess::apply_tab_moves(online);
         return true;
     }
@@ -862,6 +909,7 @@ const EquipMiscModule equip_misc_module;
 const ShopEnchantModule shop_enchant_module;
 const CompanionsModule companions_module;
 const WorldInfoModule world_info_module;
+const PluginsModule plugins_module;
 const PartialsModule partials_module;
 const ExtrasModule extras_module;
 const ShopsInvModule shops_inv_module;
@@ -894,43 +942,44 @@ const std::vector<PhaseNames>& phase_names() {
           "shops_inv", "social", "family", "pet_talk", "ranks", "fx", "memorial", "bg_queue"}},
         // GameWindows::command(), before its own window commands.
         {"command",
-         {"partials", "social", "mail_refine", "equip_misc", "shop_enchant", "world_info", "graphics", "memorial", "bg_queue"}},
+         {"partials", "social", "mail_refine", "equip_misc", "shop_enchant", "world_info", "graphics", "memorial", "bg_queue",
+          "plugins"}},
         // GameWindows::key(), before its own shortcuts.
-        {"key", {"partials", "shops_inv", "social", "mail_refine", "shop_enchant", "world_info", "bg_queue", "memorial", "equip_misc"}},
+        {"key", {"plugins", "partials", "shops_inv", "social", "mail_refine", "shop_enchant", "world_info", "bg_queue", "memorial", "equip_misc"}},
         // GameWindows::typing(), after the pet / homunculus name boxes (an or).
-        {"typing", {"mail_refine", "shop_enchant", "world_info", "partials", "social"}},
+        {"typing", {"mail_refine", "shop_enchant", "world_info", "partials", "social", "plugins"}},
         // GameWindows::text_input(): the first one typing takes it, then the name boxes.
-        {"text_input", {"partials", "social", "mail_refine", "shop_enchant", "world_info"}},
+        {"text_input", {"partials", "social", "mail_refine", "shop_enchant", "world_info", "plugins"}},
         // GameWindows::contains() (an or), after the BasicInfo menu, before its own panels.
         // bugfix 2: contains, mouse_down and wheel are the reverse of draw
         // (top window first; --list-modules checks it).
         {"contains",
-         {"bg_queue", "memorial", "partials", "social", "shops_inv", "shop_enchant", "equip_misc", "mail_refine", "graphics",
+         {"plugins", "bg_queue", "memorial", "partials", "social", "shops_inv", "shop_enchant", "equip_misc", "mail_refine", "graphics",
           "world_info"}},
         // GameWindows::mouse_down(), before its own panels, the BasicInfo menu
         // and the cash shop buttons.
         {"mouse_down",
-         {"bg_queue", "memorial", "partials", "social", "shops_inv", "shop_enchant", "equip_misc", "mail_refine", "graphics",
+         {"plugins", "bg_queue", "memorial", "partials", "social", "shops_inv", "shop_enchant", "equip_misc", "mail_refine", "graphics",
           "world_info"}},
         {"mouse_up",
          {"partials", "shops_inv", "social", "mail_refine", "equip_misc", "shop_enchant", "world_info", "graphics",
-          "memorial", "bg_queue"}},
+          "memorial", "bg_queue", "plugins"}},
         {"mouse_move",
          {"partials", "shops_inv", "social", "mail_refine", "equip_misc", "shop_enchant", "world_info", "graphics",
-          "memorial", "bg_queue"}},
+          "memorial", "bg_queue", "plugins"}},
         // GameWindows::wheel(), before the quest and command windows.
         // review full A6: graphics too (it was missing, the wheel went through it).
         {"wheel",
-         {"bg_queue", "memorial", "partials", "social", "shops_inv", "shop_enchant", "equip_misc", "mail_refine", "graphics",
+         {"plugins", "bg_queue", "memorial", "partials", "social", "shops_inv", "shop_enchant", "equip_misc", "mail_refine", "graphics",
           "world_info"}},
         // GameWindows::bag_drop() (ui_polish_windows.cpp): top windows first.
         {"bag_drop", {"partials", "shop_enchant", "equip_misc", "mail_refine"}},
         // GameWindows::draw_under(), before ClientApp's own windows.
-        {"draw_under", {"partials", "shop_enchant", "world_info"}},
+        {"draw_under", {"partials", "shop_enchant", "world_info", "plugins"}},
         // GameWindows::draw(), after its own panels; later ones on top.
         {"draw",
          {"world_info", "graphics", "mail_refine", "equip_misc", "shop_enchant", "shops_inv", "social", "partials",
-          "memorial", "bg_queue"}},
+          "memorial", "bg_queue", "plugins"}},
     };
     return names;
 }
@@ -942,7 +991,7 @@ const std::vector<const ClientModule*>& client_modules() {
         &window_data_module, &mail_refine_module, &equip_misc_module, &shop_enchant_module, &companions_module,
         &world_info_module,  &partials_module,    &extras_module,     &shops_inv_module,    &social_module,
         &family_module,      &pet_talk_module,    &fx_module,         &ranks_module,        &graphics_module,
-        &memorial_module,    &bg_queue_module,
+        &memorial_module,    &bg_queue_module,    &plugins_module,
     };
     return modules;
 }

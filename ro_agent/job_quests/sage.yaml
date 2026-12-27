@@ -1,0 +1,519 @@
+# 賢者二轉。step 由上往下比對，先符合的先做。
+# 中文是 client 最後顯示的字（dist/twro_text.tsv），和 jobs2_sage.tsv 不同的地方有標。
+# README 沒有的欄位（和 knight.yaml 同一種用法）：
+#   ask：選單前一頁 NPC 說的話裡的片段。考題一定要先比對 ask 再選。
+#   fail：失敗時會怎樣。keep: true：要帶在身上，但 NPC 不會收走。
+# chance_pct 是 mob_db 的原始機率；怪物和角色等級差太多會打折（db/re/level_penalty.yml）。
+job: Sage
+name: 賢者
+from: Mage
+quest_ids: [2041, 2046, 2047, 2048, 2049, 2050, 2053, 2054, 2056, 2057, 2058, 2059, 2060, 2061, 2062, 2051, 2052]
+# 2043-2045 只給 Job 40-49 又繳不出學費的人；2055 腳本裡有寫但實際上永遠拿不到（第三組材料也給 2054）。
+script: npc/jobs/2-2/sage.txt   # npc/scripts_jobs.conf 載入，ro_server 沒有改
+ready: true
+pre:
+  skill_points: 0        # 報名和最後轉職各查一次
+  sex: any
+  other: []
+  bring: []              # 報名不用帶東西。實技考以後各題目要的材料見下面
+  empty_handed: false
+  # Job 50 免學費（40-49 要 70000）。抽到歷史要買 12000 的樹葉和 400 的空瓶；再加上方案預設要留在身上的 5000。
+  zeny: 18000
+steps:
+- when: {no_quest: true}
+  do: talk
+  npc: {name: 學院 相關人員, map: yuno_in03, x: 154, y: 35, touch: false}   # 對話框裡自稱 [梅泰伍司 詩夫]
+  nearest_town: yuno     # yuno (323,284) → yuno_in03 (167,22)
+  answers:
+  - {zh: "我想入學。", en: "I want to enroll in the school."}
+  - {zh: "是的，我要。", en: "Yes, I do."}   # jobs2_sage.tsv 寫的不一樣，畫面上是這句
+  - {zh: <自己的角色名>, en: <own character name>}   # 只有一個選項的選單，直接選它
+  inputs: []
+  gives: []
+  next: {quest: 2041}
+  fail: 技能點沒用完會被拒絕
+  source: sage.txt:240-337
+
+- when: {quest: 2041}
+  do: talk
+  npc: {name: 筆試 考試 教授, map: yuno_in03, x: 105, y: 177, touch: false}   # [柯瑞土斯 維爾多]
+  nearest_town: yuno     # 學院內：(167,72) → (179,113)；(173,118) → (120,178)
+  # 三組題目隨機一組，每組 20 題、每題 5 分，80 分過（最多錯 4 題）。沒有開始選單，跟他說話就開考。
+  answers:
+  # 第一組
+  - {ask: "1. 請選出普隆德拉禮品商人不販賣的物品。", zh: "花束", en: "Bouquet"}   # 716
+  - {ask: "2. 請選出買不到雙刃短劍的城市。", zh: "普隆德拉", en: "Prontera"}   # 720
+  - {ask: "3. 請選出離烏龜島最近的城市。", zh: "艾爾貝塔", en: "Alberta"}   # 724
+  # 第一組和第三組的第 4 題問法一樣，選項不同。同樣的題目以寫在前面的優先：有冰波利就選冰波利，沒有才是海星。
+  - {ask: "4. 請選出與其他三者種族不同的魔物。", zh: "冰波利", en: "Marin"}   # 892
+  - {ask: "4. 請選出與其他三者種族不同的魔物。", zh: "海星", en: "Aster"}   # 728
+  - {ask: "5. 請選出與其他三者屬性不同的魔物。", zh: "重金屬蝗蟲", en: "Metaller"}   # 732
+  - {ask: "6. 請選出與其他三者體型不同的魔物。", zh: "幽靈劍士", en: "Raydric"}   # 736
+  - {ask: "7. 請選出不會掉落「酒精」的魔物。", zh: "毒魔菇", en: "Poison Spore"}   # 740
+  - {ask: "8. 請選出與騎士轉職任務無關的 NPC。", zh: "湯瑪斯 塞萬提斯", en: "Thomas Servantes"}   # 744
+  - {ask: "9. 請選出不是普隆德拉居民的 NPC。", zh: "皮娜", en: "Pina"}   # 748
+  - {ask: "10. 請選出戴眼鏡的卡普拉小姐的正確名字。", zh: "萊拉", en: "Leilah"}   # 752
+  - {ask: "11. 使用 7 級雷爆術要消耗多少 SP？", zh: "59", en: "59"}   # 756
+  - {ask: "12. 施放者剩餘 SP 為 50% 時，能量外套技能的傷害減免與 SP 消耗量各是多少？", zh: "傷害 -18% SP 2%", en: "Damage -18% SP2%"}   # 760
+  - {ask: "13. 請選出與魔法師「箭」系技能無關的屬性。", zh: "地", en: "Earth"}   # 764
+  - {ask: "14. 請選出盜賊技能 7 級二刀連擊的正確發動機率與攻擊力。", zh: "35% / 140%", en: "35% / 140%"}   # 768
+  - {ask: "15. 請選出與學習祭司技能十字驅魔攻擊無關的技能。", zh: "天使之護", en: "Divine Protection"}   # 772
+  - {ask: "16. 請選出兔耳髮圈正確的防禦力與能力。", zh: "2 / LUK +2", en: "2 / LUK +2"}   # 776
+  - {ask: "17. 請選出不能裝備鐵製鎧甲的職業。", zh: "弓箭手", en: "Archer"}   # 780
+  - {ask: "18. 請選出能治療所有異常狀態，同時完全恢復 HP 與 SP 的物品。", zh: "天地樹果實", en: "Yggdrasilberry"}   # 784
+  - {ask: "19. 現在統治盧恩-米德加茲王國的是誰？", zh: "特里斯坦 3 世", en: "Tristram the 3rd"}   # 788
+  - {ask: "20. 請選出十字軍信奉的神。", zh: "奧丁", en: "Odin"}   # 792
+  # 第二組
+  - {ask: "1. 請選出夢羅克珠寶商人不販賣的寶石。", zh: "深紅寶石", en: "Garnet"}   # 798
+  - {ask: "2. 請選出無法向 NPC 購買魔物飼料的城市。", zh: "艾爾帕蘭", en: "Al De Baran"}   # 802
+  - {ask: "3. 請選出離迷宮森林最近的城市。", zh: "普隆德拉", en: "Prontera"}   # 806
+  - {ask: "4. 請選出與其他三者種族不同的魔物。", zh: "梅納海葵", en: "Penomena"}   # 810
+  - {ask: "5. 請選出屬性與其他三者不同的魔物。", zh: "基爾瑟", en: "Giearth"}   # 814
+  - {ask: "6. 請選出體型與其他三者不同的魔物。", zh: "艾斯蜘蛛", en: "Argos"}   # 818
+  - {ask: "7. 請選出不會掉落「天地樹葉子」的魔物。", zh: "馬爾杜克", en: "Marduk"}   # 822
+  - {ask: "8. 請選出與祭司轉職任務無關的 NPC。", zh: "文強爵士", en: "Sir Windsor"}   # 826
+  - {ask: "9. 請選出不是夢羅克居民的 NPC。", zh: "安東尼奧", en: "Antonio"}   # 830
+  - {ask: "10. 請選出擁有一頭亮麗藍髮的卡普拉小姐。", zh: "帕薇安", en: "Pavianne"}   # 834
+  - {ask: "11. 請選出與學習魔法師技能火焰之壁無關的技能。", zh: "4 級心靈爆破", en: "lvl 4 Napalm Beat"}   # 838
+  - {ask: "12. 禪心技能學到 6 級時（不受 INT 影響）可以恢復多少 SP？", zh: "18", en: "18"}   # 842
+  - {ask: "13. 魔法師在職業等級 33 時，INT 的加成點數是多少？", zh: "4", en: "4"}   # 846
+  - {ask: "14. 請選出弓箭手技能 5 級心神凝聚正確的 SP 消耗量與持續時間。", zh: "45 / 80 秒", en: "45 / 80 sec"}   # 850
+  - {ask: "15. 請選出與學習鐵匠技能武器值最大化無關的技能。", zh: "強化火屬性", en: "Skin Tempering"}   # 854
+  - {ask: "16. 粉紗髮圈正確的防禦力與能力是什麼？", zh: "1 / SP +20", en: "1 / SP +20"}   # 858
+  - {ask: "17. 請選出不能裝備聖職之衣的職業。", zh: "盜賊", en: "Thief"}   # 862
+  - {ask: "18. 請選出綠色藥水無法治療的異常狀態。", zh: "詛咒", en: "Curse"}   # 866
+  - {ask: "19. 請選出消失在吉芬某處的古代王國的正確名稱。", zh: "葛帔尼亞", en: "Geffenia"}   # 870
+  - {ask: "20. 請選出成為這個世界根源的那棵樹的正確名稱。", zh: "天地樹（Yggdrasil）", en: "Yggdrasil"}   # 874
+  # 第三組
+  - {ask: "1. 請選出吉芬魔法道具商人不販賣的物品。", zh: "大衣", en: "Mantle"}   # 880
+  - {ask: "2. 請選出無法向 NPC 購買厚刃劍的城市。", zh: "艾爾帕蘭", en: "Al De Baran"}   # 884
+  - {ask: "3. 請選出離克雷斯特漢姆古城最近的城市。", zh: "吉芬", en: "Geffen"}   # 888
+  - {ask: "5. 請選出屬性與其他三者不同的魔物。", zh: "狸貓", en: "Smokie"}   # 896
+  - {ask: "6. 請選出體型與其他三者不同的魔物。", zh: "海盜之王", en: "Drake"}   # 900
+  - {ask: "7. 請選出不會掉落「強化武器金屬-級數一」的魔物。", zh: "大嘴鳥蛋", en: "Peco Peco Egg"}   # 904
+  - {ask: "8. 請選出與鐵匠轉職任務無關的 NPC。", zh: "巴卡迪", en: "Barcadi"}   # 908
+  - {ask: "9. 請選出不是艾爾帕蘭居民的 NPC。", zh: "GOD-POING", en: "GOD-POING"}   # 912
+  - {ask: "10. 請選出員工中年紀最小的卡普拉小姐。", zh: "卷毛蘇", en: "Curly Sue"}   # 916
+  - {ask: "11. 請選出 6 級暗之障壁正確的 SP 消耗量與抵擋次數。", zh: "SP 40，7次", en: "SP 40, 7 times"}   # 920
+  - {ask: "12. 請選出 6 級心靈爆破正確的魔法攻擊力。", zh: "MATK * 1.3", en: "MATK * 1.3"}   # 924
+  - {ask: "13. 請選出魔法師轉職任務中，4 號魔法溶液所用的觸媒石。", zh: "1克拉鑽石", en: "1 carat Diamond"}   # 928
+  - {ask: "14. 請選出劍士技能 6 級狂擊正確的攻擊力與 SP 消耗量。", zh: "280% / 15", en: "280% / 15"}   # 932
+  - {ask: "15. 請選出與學習獵人技能爆散陷阱無關的技能。", zh: "陷阱移除", en: "Remove Trap"}   # 936
+  - {ask: "16. 請選出婚禮頭紗正確的防禦力與能力。", zh: "0 / MDEF +5", en: "0 / MDEF +5"}   # 940
+  - {ask: "17. 請選出不能裝備長大衣的職業。", zh: "初學者", en: "Novice"}   # 944
+  - {ask: "18. 請選出不是藍色染料材料的物品。", zh: "卡勒波迪藥水", en: "Karvodailnirol"}   # 948
+  - {ask: "19. 奧丁神創造世界時，是用什麼當作材料？", zh: "伊美樂的心臟", en: "The heart of Ymir"}   # 952
+  - {ask: "20. 請選出傳說能為命中注定之人帶來財富與名聲的金屬。", zh: "華麗金屬", en: "Emperium"}   # 956
+  inputs: []
+  gives: []
+  next: {quest: 2046}
+  fail: 分數不夠任務停在 2041，可以馬上重考，題組會重抽
+  source: sage.txt:639-1031
+
+- when: {quest: 2046, map: job_sage}
+  do: trial
+  trial: |
+    進場落在 job_sage (50,154)，等候區是 x38-61、y154-177。
+    出口傳點 (55,154)，範圍 (54,153)-(56,155)，離落點只有 4 格，踩到會回 yuno_in03 (169,171)，走路要避開。
+    開始：進 (50,165) 的聊天室「Waiting Room」（標題是英文，上限 20 人，沒有密碼、等級、金錢條件）。
+    聊天室有 1 人就自動開始，傳到 (116,97)。一次只能考一人，有人在考就留在聊天室裡等。
+    聊天室的主人是和 測試助理 站在同一格的隱藏 NPC。hideonnpc 只設 OPTION_HIDE，rathena 和 ro_server 照樣送出聊天室，
+    ro_client 也不要求看得到主人（snapshot_sections.cpp）。
+    unsure: 上一段是看原始碼得到的，沒有實測。
+    考場矩形 (100,82)-(131,113)。三回合之間都不補血。
+
+    第 1 回合 180 秒，清掉 16 隻：
+      蒼蠅 1183 八隻（HP 63，會主動打人）(111,102) (120,102) (111,93) (120,93) (107,98) (124,98) (115,106) (115,90)；
+      綠棉蟲 1184 八隻（HP 30）(103,110) (128,110) (103,85) (128,85) (107,106) (124,106) (107,89) (124,89)。
+    第 2 回合 180 秒，清掉 瘋兔 1063 共 24 隻（HP 48，不主動），分成六堆：
+      (111,102) 3 隻、(120,102) 6 隻、(111,93) 6 隻、(120,93) 3 隻、(107,98) 3 隻、(124,98) 3 隻。
+      雷爆術 (21) 或火球術 (17) 一次可以清一堆。
+    第 3 回合 60 秒，只要殺掉生在正中央 (116,97) 的 白幽靈，怪物 id 1179：Lv46、HP 796、念屬性 3 級，會主動打人、隱匿、瞬間移動。
+      用火狩 (10) 照出來再打。火／冰／雷三種箭術傷害正常，心靈爆破 (11) 和聖靈召喚 (13) 是念屬性，傷害 175%。
+      無屬性的武器攻擊只剩一半。
+      同時出現的另外四隻也叫 白幽靈，但 id 是 1185，在 (107,106) (124,106) (107,89) (124,89)，HP 1796、攻擊高。
+      牠們不算數，畫面上名字一樣，要用怪物 id 分辨，不要打。
+      進第 3 回合前先站到離中央 5 到 8 格、又離四個角落遠的地方，例如 (116,104)。
+
+    過關：1179 一死就算過，5 秒後傳到 yuno_in03 (163,180)。任務編號仍是 2046，要再跟術課教授說話。
+    失敗：時間到後 1 秒傳到 yuno (324,258)。死亡回自己的存檔點，所以考前先在 yuno 找卡普拉存檔，(152,187) 或 (327,108)。
+    這張圖死亡不扣經驗、不能存檔、不能傳送。人死了考場要等計時走完才會放下一個人。
+    失敗後任務仍是 2046，回去找術課教授，選單一樣，不收費也不用等。
+  # 三回合在同一個房間，所以寫成同一關：繞著中央走，看到要打的就打。clear 只寫要打的四種，1185 不在裡面，範圍技也會避開牠們。
+  # SP：三回合都不補，共 42 隻。前兩回合的怪 HP 都在 63 以下，Lv 1 的箭術（12 SP）就打得死；整場約用 480 SP，成堆時用火球術更省。
+  # limit_s 是三回合時限的和。
+  trial_data:
+    kind: course
+    map: job_sage
+    waits:
+    - {box: [38, 154, 61, 177], stand: [50, 164], room: [等候室, Waiting Room]}
+    rooms:
+    - box: [100, 82, 131, 113]
+      start: [116, 97]
+      limit_s: 420
+      spawns:
+      - [1183, 111, 102]
+      - [1183, 120, 102]
+      - [1183, 111, 93]
+      - [1183, 120, 93]
+      - [1183, 107, 98]
+      - [1183, 124, 98]
+      - [1183, 115, 106]
+      - [1183, 115, 90]
+      - [1184, 103, 110]
+      - [1184, 128, 110]
+      - [1184, 103, 85]
+      - [1184, 128, 85]
+      - [1184, 107, 106]
+      - [1184, 124, 106]
+      - [1184, 107, 89]
+      - [1184, 124, 89]
+      waves:
+      - [[1063, 111, 102], [1063, 111, 102], [1063, 111, 102], [1063, 120, 102], [1063, 120, 102], [1063, 120, 102],
+         [1063, 120, 102], [1063, 120, 102], [1063, 120, 102], [1063, 111, 93], [1063, 111, 93], [1063, 111, 93],
+         [1063, 111, 93], [1063, 111, 93], [1063, 111, 93], [1063, 120, 93], [1063, 120, 93], [1063, 120, 93],
+         [1063, 107, 98], [1063, 107, 98], [1063, 107, 98], [1063, 124, 98], [1063, 124, 98], [1063, 124, 98]]
+      - [[1179, 116, 97], [1185, 107, 106], [1185, 124, 106], [1185, 107, 89], [1185, 124, 89]]
+      round: true
+      prefer:
+      - {skill: 17, hits: 3, against: [1183, 1184, 1063]}
+      - {skill: 19, level: 1, against: [1183, 1184, 1063]}
+      - {skill: 14, level: 1, against: [1183, 1184, 1063]}
+      - {skill: 20, level: 2, against: [1183, 1184, 1063]}
+      # 白幽靈是念屬性：聖靈召喚 175% 而且詠唱最短；箭術放 Lv 6，免得詠唱太久被打斷。
+      - {skill: 13, against: [1179]}
+      - {skill: 19, level: 6, against: [1179]}
+      - {skill: 14, level: 6, against: [1179]}
+      - {skill: 20, level: 6, against: [1179]}
+      hides: [1179]
+      legs:
+      - {to: [109, 91], clear: [1183, 1184, 1063, 1179]}
+      - {to: [109, 104], clear: [1183, 1184, 1063, 1179]}
+      - {to: [122, 104], clear: [1183, 1184, 1063, 1179]}
+      - {to: [122, 91], clear: [1183, 1184, 1063, 1179]}
+  next: {quest: 2046, map: yuno_in03, at: [163, 180]}
+  source: sage.txt:2547-2880
+
+- when: {quest: 2046}
+  do: talk
+  npc: {name: 術課考試　教授, map: yuno_in03, x: 169, y: 180, touch: false}   # 名字中間是全形空白；[赫密斯 崔斯]
+  nearest_town: yuno     # 學院內：(186,119) → (163,174)
+  unseen: 考場過關前後都是 2046。過關前他會出現選單問準備好了沒；過關後沒有這個選單，他直接指定研究題目，任務換成 2047、2048 或 2049
+  answers:
+  - {zh: "是的，我準備好了。", en: "Yes, I am."}
+  inputs: []
+  gives: []
+  next_until_passed: {map: job_sage}
+  next: {quest_any: [2047, 2048, 2049]}   # 過關後三選一隨機，不能重抽。還沒過關時會被傳到 job_sage (50,154)
+  source: sage.txt:1119-1219
+
+# ---- 歷史線（2047 → 2050 → 2051），最簡單 ----
+- when: {quest: 2047}
+  do: talk
+  npc: {name: 歷史課 教授, map: yuno_in03, x: 62, y: 176, touch: false}   # [斯必安萊利斯]
+  nearest_town: yuno     # 學院內：(153,134) → (62,186)
+  answers:
+  - {zh: "知道，我很清楚。", en: "Yes, I know very well."}
+  - {zh: "是這個世界的生命之源。", en: "It's the source of life in the world."}
+  inputs: []
+  gives: []
+  next: {quest: 2050}
+  source: sage.txt:1299-1358
+- when: {quest: 2050, has_any: {610: 1, 607: 1, 608: 1}}   # 天地樹葉、天地樹果實、天地樹芽，帶一種就好，不會收走
+  do: talk
+  npc: {name: 歷史課 教授, map: yuno_in03, x: 62, y: 176, touch: false}
+  nearest_town: yuno
+  answers: []
+  inputs: []
+  gives: []
+  next: {quest: 2051}
+  source: sage.txt:1359-1484
+- when: {quest: 2050}
+  do: gather
+  items:
+  - {item: 610, count: 1, keep: true, from: [], shop: {npc: 道具商人, map: yuno, x: 218, y: 97, zeny: 12000}}   # yuno (226,107)、yuno_in01 (25,34) 也賣
+  source: sage.txt:1359-1484
+
+# ---- 生物線（2048 → 2053/2054 → 2056-2059 → 2051），材料都只看不收 ----
+- when: {quest: 2048}
+  do: talk
+  npc: {name: 生物學 教授, map: yuno_in03, x: 32, y: 102, touch: false}   # [盧修斯 塞爾蘇斯]
+  nearest_town: yuno     # 另一棟：yuno (278,293) → yuno_in03 (25,15)；(25,56) → (32,92)
+  answers:
+  - {zh: <自己的角色名>, en: <own character name>}
+  - {zh: "大概幾次吧……", en: "A few times, I guess..."}
+  inputs: []
+  gives: []
+  tells: &sets [{zh: 蛤蜊肉, en: Clam Flesh}, {zh: 血管, en: Tendon}]   # 2054 是 A 組還是 B 組，只有這裡聽得到
+  next: {quest_any: [2053, 2054]}
+  source: sage.txt:1736-1800
+- when: {quest: 2053, has: {962: 5, 1052: 5, 1023: 5}}
+  do: talk
+  npc: &bio {name: 生物學 教授, map: yuno_in03, x: 32, y: 102, touch: false}
+  nearest_town: yuno
+  answers: &fish
+  - {zh: "牠們都是水屬性。", en: "They possess water property."}
+  - {zh: "雷擊術。", en: "Lightening Bolt."}
+  inputs: []
+  gives: []
+  next: {quest_any: [2056, 2057, 2058, 2059]}
+  source: sage.txt:1801-1958
+- when: {quest: 2054, heard: {zh: 蛤蜊肉, en: Clam Flesh}, has: {960: 5, 966: 5, 950: 5}}
+  do: talk
+  npc: *bio
+  nearest_town: yuno
+  answers: *fish
+  inputs: []
+  gives: []
+  next: {quest_any: [2056, 2057, 2058, 2059]}
+  source: sage.txt:1801-1958
+- when: {quest: 2054, heard: {zh: 血管, en: Tendon}, has: {1050: 5, 960: 5, 963: 5}}
+  do: talk
+  npc: *bio
+  nearest_town: yuno
+  answers: *fish
+  inputs: []
+  gives: []
+  next: {quest_any: [2056, 2057, 2058, 2059]}
+  source: sage.txt:1801-1958
+- when: {quest: 2053}
+  do: gather
+  items:
+  - {item: 962, count: 5, keep: true, from: [{monster: 1068, map: iz_dun02, amount: 40, chance_pct: 27.5}, {monster: 1144, map: iz_dun02, amount: 40, chance_pct: 15}], shop: ~}   # 觸鬚；海葵、烏賊
+  - {item: 1052, count: 5, keep: true, from: [{monster: 1161, map: iz_dun00, amount: 88, chance_pct: 45}, {monster: 1141, map: iz_dun00, amount: 61, chance_pct: 25}], shop: ~}   # 單細胞；漂浮蟲、水母。nif_in (145,23) 有店賣
+  - {item: 1023, count: 5, keep: true, from: [{monster: 1158, map: iz_dun03, amount: 45, chance_pct: 27.5}, {monster: 1586, map: ayo_dun01, amount: 104, chance_pct: 5.5}], shop: ~}   # 魚尾；劍魚，用雷擊術
+# 2054 有兩組材料，任務紀錄分不出來。教授說到「蛤蜊肉」是 A 組，說到「血管」是 B 組。
+- when: {quest: 2054, heard: {zh: 蛤蜊肉, en: Clam Flesh}}
+  do: gather
+  items:
+  - {item: 960, count: 5, keep: true, from: [{monster: 1066, map: iz_dun01, amount: 60, chance_pct: 45}, {monster: 1066, map: iz_dun00, amount: 20, chance_pct: 45}], shop: ~}   # 鉗子（A、B 都要）；螃蟹
+  - {item: 966, count: 5, keep: true, from: [{monster: 1074, map: hu_fild06, amount: 87, chance_pct: 5}, {monster: 1074, map: cmd_fild07, amount: 34, chance_pct: 5}], shop: ~}   # 蛤蜊肉（A）；貝殼魔靈，平均 100 隻，最慢的一項
+  - {item: 950, count: 5, keep: true, from: [{monster: 1044, map: iz_dun02, amount: 40, chance_pct: 45}], shop: ~}   # 人魚之心（A）；人魚 Lv53 HP1776
+  source: sage.txt:1767-1800, 1801-1808
+- when: {quest: 2054, heard: {zh: 血管, en: Tendon}}
+  do: gather
+  items:
+  - {item: 960, count: 5, keep: true, from: [{monster: 1066, map: iz_dun01, amount: 60, chance_pct: 45}, {monster: 1066, map: iz_dun00, amount: 20, chance_pct: 45}], shop: ~}   # 鉗子（A、B 都要）；螃蟹
+  - {item: 1050, count: 5, keep: true, from: [{monster: 1142, map: iz_dun03, amount: 20, chance_pct: 25}, {monster: 1142, map: iz_dun04, amount: 11, chance_pct: 25}], shop: ~}   # 血管（B）；氣泡蟲，受傷會自爆，離 6 格以上打
+  - {item: 963, count: 5, keep: true, from: [{monster: 1069, map: iz_dun03, amount: 40, chance_pct: 45}, {monster: 1158, map: iz_dun03, amount: 45, chance_pct: 10}], shop: ~}   # 銳利麟片（B）；異變魚 Lv57 HP2203 會主動打人
+  source: sage.txt:1767-1800, 1801-1808
+# agent 重新啟動後會忘記聽過什麼。再跟他說一次話：東西沒帶齊時他會重說要哪三樣，帶齊了就直接往下考。
+- when: {quest: 2054}
+  do: talk
+  npc: *bio
+  nearest_town: yuno
+  answers: *fish
+  inputs: []
+  gives: []
+  tells: *sets
+  next: {}
+  source: sage.txt:1801-1958
+- when: {quest: 2056, has: {1025: 5, 935: 5, 928: 5}}
+  do: talk
+  npc: *bio
+  nearest_town: yuno
+  answers: []
+  inputs: []
+  gives: []
+  next: {quest: 2051}
+  source: sage.txt:1959-2035
+- when: {quest: 2057, has: {947: 5, 946: 5, 1057: 5}}
+  do: talk
+  npc: *bio
+  nearest_town: yuno
+  answers: []
+  inputs: []
+  gives: []
+  next: {quest: 2051}
+  source: sage.txt:1959-2035
+- when: {quest: 2058, has: {1031: 5, 955: 5, 1013: 5}}
+  do: talk
+  npc: *bio
+  nearest_town: yuno
+  answers: []
+  inputs: []
+  gives: []
+  next: {quest: 2051}
+  source: sage.txt:1959-2035
+- when: {quest: 2059, has: {1025: 5, 1031: 5, 943: 5}}
+  do: talk
+  npc: *bio
+  nearest_town: yuno
+  answers: []
+  inputs: []
+  gives: []
+  next: {quest: 2051}
+  source: sage.txt:1959-2035
+- when: {quest: 2056}
+  do: gather
+  items:
+  - {item: 1025, count: 5, keep: true, from: [{monster: 1100, map: mjolnir_10, amount: 194, chance_pct: 45}, {monster: 1100, map: mjolnir_11, amount: 45, chance_pct: 45}], shop: ~}   # 蜘蛛絲；艾斯蜘蛛 Lv47，會主動打人
+  - {item: 935, count: 5, keep: true, from: [{monster: 1042, map: moc_fild13, amount: 140, chance_pct: 45}, {monster: 1011, map: gef_fild00, amount: 160, chance_pct: 70}, {monster: 1094, map: prt_fild04, amount: 111, chance_pct: 30}], shop: ~}   # 堅硬外殼
+  - {item: 928, count: 5, keep: true, from: [{monster: 1054, map: prt_sewb4, amount: 70, chance_pct: 27.5}, {monster: 1054, map: prt_sewb3, amount: 65, chance_pct: 27.5}, {monster: 1114, map: mjolnir_12, amount: 162, chance_pct: 10}], shop: ~}   # 昆蟲觸角
+- when: {quest: 2057}
+  do: gather
+  items:
+  - {item: 947, count: 5, keep: true, from: [{monster: 1128, map: pay_fild09, amount: 181, chance_pct: 27.5}, {monster: 1128, map: prt_fild03, amount: 38, chance_pct: 27.5}], shop: ~}   # 硬角；鍬形蟲
+  - {item: 946, count: 5, keep: true, from: [{monster: 1094, map: prt_fild04, amount: 111, chance_pct: 80}, {monster: 1094, map: prt_fild00, amount: 65, chance_pct: 80}], shop: ~}   # 蝸牛殼
+  - {item: 1057, count: 5, keep: true, from: [{monster: 1114, map: mjolnir_12, amount: 162, chance_pct: 45}, {monster: 1114, map: yuno_fild01, amount: 52, chance_pct: 45}], shop: ~}   # 蛾蝶蟲翅膀粉末；獵蠅 Lv62 風 2，用火箭術，雷擊術打不動
+- when: {quest: 2058}
+  do: gather
+  items:
+  - {item: 1031, count: 5, keep: true, from: [{monster: 1139, map: yuno_fild01, amount: 52, chance_pct: 45}, {monster: 1139, map: mjolnir_05, amount: 44, chance_pct: 45}, {monster: 1139, map: mjolnir_04, amount: 43, chance_pct: 45}], shop: ~}   # 螳螂臂；螳螂 Lv65 HP2363，會主動打人，用火箭術
+  - {item: 955, count: 5, keep: true, from: [{monster: 1105, map: cmd_fild08, amount: 62, chance_pct: 45}, {monster: 1160, map: cmd_fild08, amount: 62, chance_pct: 45}, {monster: 1095, map: cmd_fild08, amount: 62, chance_pct: 45}], shop: ~}   # 昆蟲外殼；三種螞蟻同一張圖
+  - {item: 1013, count: 5, keep: true, from: [{monster: 1174, map: prt_fild02, amount: 188, chance_pct: 45}], shop: ~}   # 彩色昆蟲外殼；瓢蟲
+- when: {quest: 2059}
+  do: gather
+  items:
+  - {item: 1025, count: 5, keep: true, from: [{monster: 1100, map: mjolnir_10, amount: 194, chance_pct: 45}, {monster: 1100, map: mjolnir_11, amount: 45, chance_pct: 45}], shop: ~}   # 蜘蛛絲
+  - {item: 1031, count: 5, keep: true, from: [{monster: 1139, map: yuno_fild01, amount: 52, chance_pct: 45}, {monster: 1139, map: mjolnir_05, amount: 44, chance_pct: 45}, {monster: 1139, map: mjolnir_04, amount: 43, chance_pct: 45}], shop: ~}   # 螳螂臂
+  - {item: 943, count: 5, keep: true, from: [{monster: 1035, map: mjolnir_12, amount: 43, chance_pct: 26.68}, {monster: 1035, map: gef_dun00, amount: 30, chance_pct: 26.68}, {monster: 1067, map: iz_dun02, amount: 60, chance_pct: 5}], shop: ~}   # 堅硬外皮；赤蒼蠅 Lv63 風 2，會主動打人，用火箭術，雷擊術打不動
+
+# ---- 物理線（2049 → 2060 → 2061 → 2062 → 2051），材料都會收走，最麻煩 ----
+- when: {quest: 2049}
+  do: talk
+  npc: &phy {name: 物理學 教授, map: yuno_in03, x: 244, y: 31, touch: false}   # [艾貝西喬勒奇]
+  nearest_town: yuno     # 另一棟：yuno (284,366) → yuno_in03 (224,23)
+  answers: []
+  inputs: []
+  gives: []
+  next: {quest: 2060}
+  source: sage.txt:2167-2190
+- when: {quest: 2060, has: {7049: 30}}
+  do: talk
+  npc: *phy
+  nearest_town: yuno
+  answers: []
+  inputs: []
+  gives: [{item: 991, count: 1}, {item: 992, count: 1}, {item: 993, count: 1}]
+  next: {quest: 2061}
+  source: sage.txt:2191-2243
+- when: {quest: 2060}
+  do: gather
+  items:
+  - {item: 7049, count: 30, from: [{monster: 1074, map: hu_fild06, amount: 87, chance_pct: 2.5}, {monster: 1073, map: hu_fild06, amount: 35, chance_pct: 3.5}, {monster: 1495, map: um_fild01, amount: 40, chance_pct: 5}, {monster: 1498, map: um_fild01, amount: 16, chance_pct: 5}, {monster: 1073, map: cmd_fild07, amount: 34, chance_pct: 3.5}, {monster: 1074, map: cmd_fild07, amount: 34, chance_pct: 2.5}], shop: ~}
+  # 石頭沒有更好的打法：平均要一千隻左右，幾個小時。玩家可以自己去找氣功師，一次拿到 690 顆（每個角色只給一次）：
+  #   gonryun (180,118)，對話框裡自稱 [宋茂斗]，選「有何不可？」。免費傳送師到得了。
+  #   一轉職業要舉 690 顆（每顆重 3，共 2070）。法師負重上限是 2200 + STR×30，身上原有的重量要在 130 + STR×30 以下，
+  #   東西要先存倉庫；拿到後超過負重九成不能攻擊，要馬上把 660 顆丟掉或存倉。agent 不會做這些，所以沒有寫成步驟。
+  #   出處 npc/other/powernpc.txt:17-49, 93-112。
+  source: sage.txt:2191-2205
+- when: {quest: 2061, has: {1754: 50, 1756: 50, 1755: 50}}
+  do: talk
+  npc: *phy
+  nearest_town: yuno
+  answers: []
+  inputs: []
+  gives: []
+  next: {quest: 2062}
+  source: sage.txt:2244-2294
+- when: {quest: 2061}
+  do: gather
+  items:   # 水靈、地靈、風靈箭矢各 50，共 750 zeny，法師也能買
+  # menu: 1 是他的選單第一項「購買箭矢」（Buy Arrows）。開出來的是 marketshop，數量不限。
+  - {item: 1754, count: 50, from: [], shop: {npc: 箭矢商人, map: yuno_in01, x: 99, y: 26, menu: 1, zeny: 5}}
+  - {item: 1756, count: 50, from: [], shop: {npc: 箭矢商人, map: yuno_in01, x: 99, y: 26, menu: 1, zeny: 5}}
+  - {item: 1755, count: 50, from: [], shop: {npc: 箭矢商人, map: yuno_in01, x: 99, y: 26, menu: 1, zeny: 5}}
+  # yuno (117,135) → yuno_in01 (116,37)。geffen_in (22,167)、prt_in (162,135) 也有同樣的商人
+  source: npc/re/merchants/Extended_Ammunition.txt:10-34, 194, 308
+- when: {quest: 2062, has: {523: 1}}
+  do: talk
+  npc: *phy
+  nearest_town: yuno
+  answers: []
+  inputs: []
+  gives: []
+  next: {quest: 2051}
+  source: sage.txt:2295-2358
+- when: {quest: 2062}
+  do: gather
+  items:
+  - item: 523              # 聖水；沒有一般商店，會掉的只有 Lv 138 的王
+    count: 1
+    from: []
+    shop: ~
+    by_hand: 商店沒有賣。請服事系的角色用天使之淚做一瓶，或跟其他玩家買，放進背包後按繼續
+  ways:
+  - 請服事放 天使之淚 做一瓶，或跟其他玩家買。最省事
+  - |
+    自己拿得到的路（要加入伊甸園、花 10000 zeny）：
+    1. prontera (124,76) 伊甸園傳送師，選「前往伊甸園。」到 moc_para01 (31,14)。
+    2. 沒加入過就找 (27,35) 秘書萊茵 伊貝努勒，選「加入伊甸園。」→「好，我要加入。」，會跳兩次文字輸入，填什麼都可以，拿到 22508。
+    3. 和 (47,39) 的門說話選「進去。」到 (106,14)；再找 (106,38) 的 NPC 選「前往伊甸園市集！」到 paramk (97,17)。
+    4. paramk (71,15) 海姆獵人，選「看看物品。」，市集商店買 7642 沾血硬幣 1 枚，10000 zeny。每天全伺服器只有 1 枚，星期三休息。
+    5. 免費傳送師到 xmas，找 (240,291) 黃金手比利，選「聖水（1 枚硬幣）」→「購買」換聖水。負重要剩 1000 以上。
+    出處：npc/re/quests/eden/eden_common.txt:28-130、216-240、320-342；npc/re/merchants/eden_market.txt:42、534-560；npc/re/merchants/HorrorToyFactory_merchants.txt:12-66
+    unsure: 沒有實測；步驟 3 兩個 NPC 和 paramk 的 client 顯示沒有確認
+
+# ---- 論文（三條線共用 2051） ----
+- when: {quest: 2051, has: {916: 1, 919: 1, 1019: 1, 1024: 1, 713: 1}}
+  do: talk
+  # 只有自己題目的那位會收，另外兩位只會打發人，問錯沒有損失。先找剛才教課的那位，忘了就三位輪流問。
+  npc: {name: 歷史課 教授, map: yuno_in03, x: 62, y: 176, touch: false}
+  also:
+  - {name: 生物學 教授, map: yuno_in03, x: 32, y: 102, touch: false}
+  - {name: 物理學 教授, map: yuno_in03, x: 244, y: 31, touch: false}
+  nearest_town: yuno
+  unseen: 2051 看不出是哪一科。之前接過 2047/2050 是歷史，2048/2053-2059 是生物，2049/2060-2062 是物理
+  answers:
+  # 歷史（材料先收走才開始問，答錯任何一題或中途斷線，材料就沒了，要重收）。
+  # 「一棵巨大的梣樹。」在第一題是錯的、在第五題是對的，所以要看 ask。
+  - {ask: "盤踞在海洋中的是", zh: "巨蛇耶夢加得。", en: "A giant snake Yormungandr."}
+  - {zh: "巨人居住的烏特加德、", en: "Utgard, where titans live,"}
+  - {zh: "人類居住的米德加德、", en: "Midgard, where humans live,"}
+  - {zh: "眾神居住的阿斯嘉。", en: "Asgard, where gods live."}
+  - {ask: "天地樹是……", zh: "一棵巨大的梣樹。", en: "A giant ash tree."}
+  - {zh: "阿斯嘉、約頓海姆、尼芙菲姆。", en: "Asgard, Jotunnheim, Niflheim."}
+  - {zh: "可以恢復一半的 HP 與 SP。", en: "can restore half of total HP and SP."}
+  # 生物：六個只有一個選項的選單，不會失敗
+  - {zh: "……魔物的外貌各不相同，", en: ".....Monsters vary by physical appearance,"}
+  - {zh: "……並具有各種不同的屬性。", en: "...and possess various elemental properties."}
+  - {zh: "你必須了解每種魔物的屬性，", en: "You must be aware of each monster's properties,"}
+  - {zh: "……並明白同一種魔法對不同魔物的效果也不同。", en: "...and be aware that certain spells work differently on different monsters."}
+  - {zh: "對聖屬性和暗屬性的魔物要特別小心。", en: "You must be especially careful of holy property and shadow property monsters."}
+  - {zh: "這些魔物最危險，雖然偶爾也很可愛。", en: "These monsters are most dangerous, though occasionally cute."}
+  # 物理：十個選單，選哪個都會過
+  - {zh: "水、地、火、風。", en: "Water, Earth, Fire and Wind."}
+  - {zh: "水屬性魔法剋火屬性，", en: "Magic with water property is strong against fire"}
+  - {zh: "屬性會依魔物種類而不同。", en: "Elemental properties are varied by monster types"}
+  - {zh: "你必須依狀況或地點運用不同的屬性。", en: "You must apply different types of property by the situation or place."}
+  - {zh: "魔法的極限永遠無法得知，", en: "You never know the limits of magic"}
+  - {zh: "不建議太過沉迷於魔法咒文。", en: "It is not suggested to be too addicted to magic spells."}
+  - {zh: "唯有適當地使用魔法並適時休息，", en: "Only pertinent uses of magic, as well as rest"}
+  - {zh: "才能確保戰鬥安全。", en: "will guarantee you a safe battle."}
+  - {zh: "與不同職業的人組成隊伍，", en: "Forming a party with people of different classes"}
+  - {zh: "被視為準備戰鬥的最佳方法。", en: "is considered the best way to ready for battle."}
+  inputs: []
+  gives: [{item: 1550, count: 1}]
+  next: {quest: 2052}
+  fail: 歷史答錯時材料已被收走，任務停在 2051，重收五樣材料再來
+  source: sage.txt:1485-1684（歷史）、2036-2107（生物）、2359-2524（物理）
+- when: {quest: 2051}
+  do: gather
+  items:
+  - {item: 916, count: 1, from: [{monster: 1049, map: moc_fild12, amount: 65, chance_pct: 70}, {monster: 1050, map: moc_fild12, amount: 65, chance_pct: 70}, {monster: 1009, map: moc_fild11, amount: 137, chance_pct: 30}], shop: ~}   # 羽毛
+  - {item: 919, count: 1, from: [{monster: 1167, map: mjolnir_09, amount: 159, chance_pct: 45}, {monster: 1167, map: prt_fild07, amount: 67, chance_pct: 45}], shop: {npc: 蒐集品商人, map: morocc, x: 171, y: 103, zeny: 27}}   # 動物外皮；moc_ruins (81,113)、(93,53) 也賣
+  - {item: 1019, count: 1, from: [{monster: 1277, map: pay_fild10, amount: 129, chance_pct: 10}, {monster: 1495, map: um_fild01, amount: 40, chance_pct: 10}, {monster: 1010, map: pay_fild01, amount: 181, chance_pct: 1}], shop: ~}   # 瑪哪樹枝；將軍魔碑 Lv55 HP1405 火 2，用冰箭術
+  - {item: 1024, count: 1, from: [{monster: 1144, map: iz_dun02, amount: 40, chance_pct: 45}], shop: ~}   # 墨汁；只有烏賊 Lv47 水 2，用雷擊術
+  - {item: 713, count: 1, from: [], shop: {npc: 道具商人, map: yuno, x: 218, y: 97, zeny: 400}}   # 空瓶
+  source: sage.txt:1485-1491, 2036-2042, 2359-2365
+
+- when: {quest: 2052, has: {1550: 1}}
+  do: talk
+  npc: {name: 學院 院長, map: yuno_in02, x: 38, y: 61, touch: false}   # [凱依倫 葛里克]
+  nearest_town: yuno     # yuno (87,321) → yuno_in02 (168,61)
+  answers: []            # 沒有選單
+  inputs: []
+  gives: []
+  next: {job: Sage}
+  fail: 技能點不是 0 會被拒絕。沒帶 1550 也不行，而且書只給一次，賣掉或弄丟就再也轉不了
+  source: sage.txt:128-190
+reward:
+- {item: 1550, count: 1, if: 一律}   # 書，院長看完不收走，轉職後才可以處理
+hard: |
+  1. 實技考的第 3 回合要在 60 秒內找到並殺掉 1179，旁邊四隻同名的 1185 不算。用怪物編號選目標；牠隱匿時用火狩（10）照。
+     沒學火狩的法師只能等牠自己靠過來。
+  2. 研究題目隨機三選一，不能重抽。歷史最快（買一片 12000 的樹葉），生物要連收兩輪共 30 個材料，
+     物理要 30 個石頭（打幾個小時）和 1 個聖水（agent 拿不到，會停下來請玩家準備）。
+  3. 任務紀錄分不出 2054 的兩組材料、也分不出 2051 是哪一科：前者記教授說過的話，後者記剛才跟誰說話，忘了都會重問。
+  1550 書只給一次，拿到後不會賣也不會存倉。生物線的材料、607/608/610 不會被收走，可以轉職後再賣。

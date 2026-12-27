@@ -5,6 +5,7 @@
 #include "world/camera_rig.hpp" // hd2d: hit_trauma
 #include "world/hit_timing.hpp" // float57: number and death timing
 #include "world/mount_body.hpp"
+#include "skills/skill_reach.hpp"
 #include "skills/status_icons.hpp"
 #include "ro/packets_gen.hpp"
 
@@ -32,6 +33,8 @@ void Online::register_units_handlers(Dispatcher& table) {
     RO_ONLINE_PACKET(table, zc_spirits, on_zc_spirits, here);
     RO_ONLINE_PACKET(table, zc_spirits2, on_zc_spirits, here);
     RO_ONLINE_PACKET(table, zc_spirits_attribute, on_zc_spirits_attribute, here);
+    constexpr auto zc_soulenergy = gen::ZcSoulenergy::id;
+    RO_ONLINE_PACKET(table, zc_soulenergy, on_zc_soulenergy, here);
     RO_ONLINE_PACKET(table, zc_notify_effect2, on_zc_notify_effect2, here);
     RO_ONLINE_PACKET(table, zc_notify_effect3, on_zc_notify_effect2, here);
     RO_ONLINE_PACKET(table, zc_emotion, on_zc_emotion, here);
@@ -61,6 +64,7 @@ RO_ONLINE_HANDLER(Online::on_zc_notify_playermove) {
     if (awaiting_move_) {
         round_trip_.observe(std::chrono::duration<double, std::milli>(ro::net::Clock::now() - move_sent_).count());
     }
+    if (feed) tap().moved({move.from.x, move.from.y}, {move.to.x, move.to.y});
     const double skip_cap = round_trip_.skip_cap();
     awaiting_move_ = false;
     const double before_x = hero.x, before_z = hero.z; // mouse-walk: --walk-trace
@@ -81,6 +85,7 @@ RO_ONLINE_HANDLER(Online::on_zc_stopmove) {
     using namespace ro::protocol;
     const auto self = ticket_.login.account_id;
     const auto stop = decode_stop_move(packet);
+    if (feed && stop.id == self) tap().stopped({stop.at.x, stop.at.y});
     if (stop.id == self) hero.stop(grid(stop.at));
     else if (const auto it = actors_.find(stop.id); it != actors_.end()) it->second.motion.stop(grid(stop.at));
 }
@@ -100,6 +105,7 @@ RO_ONLINE_HANDLER(Online::on_zc_unit_idle) {
         effect_events.push_back({"344", unit.id});
     }
     if (appeared && unit.look.job == 45) effect_events.push_back({"321", unit.id, {}, 0, 0, true, unit.id});
+    if (feed) tap().unit_seen(unit.id);
     auto& actor = actors_[unit.id];
     const bool new_look = !actor.doll || !(actor.info.look == unit.look);
     actor.remove_in_ms = -1;
@@ -162,6 +168,12 @@ RO_ONLINE_HANDLER(Online::on_0x0229) {
         it->second.info.body_state = state.body_state;
         it->second.info.health_state = state.health_state;
         it->second.info.option = state.option;
+        // Stone, freeze, stun and sleep: the hit before it stopped the unit on the server, which says nothing
+        // (unit_set_walkdelay, USW_MOVE_FULL_CELL). Drawn walking on, it would be cells away from where it is hit.
+        auto& motion = it->second.motion;
+        if (state.body_state >= 1 && state.body_state <= 4 && motion.walking()) {
+            motion.stop(mouse_walk::cell_at(motion.x, motion.z, cell_size));
+        }
     }
     if (link_->trace) {
         link_->trace("state " + std::to_string(state.id) + " body " + std::to_string(state.body_state) +
@@ -174,6 +186,7 @@ RO_ONLINE_HANDLER(Online::on_zc_msg_state_change) {
     using namespace ro::protocol;
     const auto self = ticket_.login.account_id;
     const auto icon = decode_status_icon(packet);
+    if (feed && unit_statuses[icon.id].contains(icon.type) != icon.on) tap().status(icon.id, icon.type, icon.on);
     {
         // StatusEffects.js: start effects each time the status starts;
         // loop effects once, until the status ends.
@@ -255,7 +268,7 @@ void Online::localize_name(const World& world, Actor& actor) const {
     using ro::protocol::UnitKind;
     const auto kind = UnitKind(actor.info.kind);
     const std::string* chinese = nullptr;
-    if (kind == UnitKind::monster) chinese = twro_text->monster(actor.info.look.job);
+    if (kind == UnitKind::monster) chinese = twro_text->monster(actor.info.look.job, actor.info.name);
     else if (kind == UnitKind::npc || kind == UnitKind::npc2) {
         chinese = twro_text->npc(world.name, int(actor.info.at.x), int(actor.info.at.y), actor.info.name);
     }
@@ -266,6 +279,15 @@ void Online::localize_name(const World& world, Actor& actor) const {
     } else if ((kind == UnitKind::npc || kind == UnitKind::npc2) && actor.info.look.job != 45) {
         // 45: a warp portal (rathena JT_WARPNPC), whose name nobody sees.
         twro_text->note_missing("name", actor.info.name, world.name);
+    }
+}
+
+void Online::set_twro_text(const TwroText& table, const World& world) {
+    twro_text = &table;
+    // The units already in sight at login came before the table.
+    for (auto& [id, actor] : actors_) {
+        if (actor.server_name != actor.info.name) continue;
+        localize_name(world, actor);
     }
 }
 
@@ -281,6 +303,10 @@ RO_ONLINE_HANDLER(Online::on_zc_notify_vanish) {
     const auto self = ticket_.login.account_id;
     const auto gone = decode_vanish(packet);
     constexpr std::uint8_t died = 1; // rathena CLR_DEAD
+    if (feed) {
+        const auto body = actors_.find(gone.id); // character ID 0: a monster that looks like a player
+        tap().unit_vanished(gone.id, gone.type, body != actors_.end() && is_player(gone.id) && body->second.info.char_id);
+    }
     if (gone.id == target_) target_ = 0;
     if (gone.id == self) {
         if (gone.type == died) {
@@ -288,6 +314,11 @@ RO_ONLINE_HANDLER(Online::on_zc_notify_vanish) {
             target_ = 0;
             hero.path.clear();
             hero.die(8, 4);
+            // rathena pc_dead -> pc_close_npc forgets the shop, but state.trading stays until the close packet,
+            // and who is raised where they fell gets no map move.
+            window_data.drop_pick();
+            equip_misc.drop_make();
+            shops_inv.close_store();
             status_ = "dead - press R to respawn";
         }
         return;
@@ -360,6 +391,12 @@ RO_ONLINE_HANDLER(Online::on_zc_notify_act) {
             who->play({pickup, stand});
         }
         return;
+    }
+    if (feed) {
+        const auto amount = std::int64_t(std::max(hit.damage, 0)) + std::max(hit.left_damage, 0);
+        tap().hit(hit.source, hit.target, amount, amount == 0,
+                  hit.type == dmg_critical || hit.type == dmg_multi_hit_critical, 0,
+                  hit.type == dmg_splash || hit.type == dmg_splash_endure);
     }
     auto* source = body_of(hit.source, hero);
     auto* target = body_of(hit.target, hero);
@@ -449,12 +486,19 @@ RO_ONLINE_HANDLER(Online::on_zc_notify_act) {
 RO_ONLINE_HANDLER(Online::on_zc_attack_failure_for_distance) {
     using namespace ro::protocol;
     const auto away = decode_attack_out_of_range(packet);
-    if (away.target != target_ || chase_tries_ >= 5) return;
+    if (away.target != target_) return;
+    if (chase_tries_ >= 5) {
+        orders_.chase_given_up = true;
+        return;
+    }
     ++chase_tries_;
-    // Walk to the last free cell before the target, then ask again.
-    const auto path = world.map->altitude.find_path(hero.cell, grid(away.target_at));
-    if (path.size() >= 3) {
-        move_to(path[std::min<std::size_t>(path.size() - 2, 30)]);
+    // Walk until the weapon reaches the target, then ask again.
+    const auto& altitude = world.map->altitude;
+    const auto target_at = grid(away.target_at);
+    // A cell of type 1 stops arrows too, one of type 5 only feet (rathena map.cpp map_gat2cell).
+    const auto wall = [&](ro::GridPoint cell) { return (altitude.tile(cell).terrain & 0x7fffffffU) == 1; };
+    if (const auto goal = skill_reach::attack_goal(altitude.find_path(hero.cell, target_at), target_at, away.range, wall)) {
+        move_to(*goal);
     } else {
         awaiting_move_ = false;
     }
@@ -525,6 +569,14 @@ RO_ONLINE_HANDLER(Online::on_zc_spirits) {
     if (link_->trace) link_->trace("spirits " + std::to_string(balls.count) + " on " + std::to_string(balls.id));
 }
 
+// ZC_SOULENERGY (rathena clif_soulball)
+RO_ONLINE_HANDLER(Online::on_zc_soulenergy) {
+    using namespace ro::protocol;
+    const auto souls = gen::decode_as<gen::ZcSoulenergy>(packet);
+    if (souls.aid == ticket_.login.account_id) soul_energy = souls.num;
+    if (link_->trace) link_->trace("souls " + std::to_string(souls.num) + " on " + std::to_string(souls.aid));
+}
+
 // zc_spirits_attribute
 RO_ONLINE_HANDLER(Online::on_zc_spirits_attribute) {
     using namespace ro::protocol;
@@ -570,6 +622,7 @@ RO_ONLINE_HANDLER(Online::on_zc_resurrection) {
     // Revived where they lie (a priest's Resurrection, a Yggdrasil
     // Leaf): stand up again.
     const auto id = decode_resurrection(packet);
+    if (feed) tap().resurrected(id);
     if (id == self) {
         dead_ = false;
         hero.act.reset();

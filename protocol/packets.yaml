@@ -2625,6 +2625,16 @@ packets:
       - {name: status_id, type: u16}
       - {name: amount, type: u8}
 
+  - name: CZ_ADVANCED_STATUS_CHANGE
+    id: 0x0b24
+    dir: c2s
+    server: map
+    length: 6
+    source: upstream/rathena/src/map/packets.hpp:185-190 (clif_parse_traitstatus_up; upstream/rathena/src/map/clif.cpp:12735-12752)
+    fields:
+      - {name: status_id, type: u16}
+      - {name: amount, type: i16}
+
   - name: ZC_STATUS_CHANGE_ACK
     id: 0x00bc
     dir: s2c
@@ -6029,6 +6039,45 @@ packets:
       - {name: aid, type: u32}
       - {name: x, type: u16}
       - {name: y, type: u16}
+
+  - name: CZ_REQ_ITEMCOMPOSITION_LIST
+    id: 0x017a
+    dir: c2s
+    server: map
+    length: 4
+    source: upstream/rathena/src/map/packets.hpp:1883-1887 (clif_parse_UseCard; client index of the card)
+    fields:
+      - {name: index, type: u16}
+
+  - name: ZC_ITEMCOMPOSITION_LIST
+    id: 0x017b
+    dir: s2c
+    server: map
+    length: -1
+    source: "upstream/rathena/src/map/clif.cpp:7073-7126 (clif_use_card writes one client index per item, as ZC_ITEMIDENTIFY_LIST does)"
+    fields:
+      - {name: items, type: list ZC_ITEMIDENTIFY_LIST_sub}
+
+  - name: CZ_REQ_ITEMCOMPOSITION
+    id: 0x017c
+    dir: c2s
+    server: map
+    length: 6
+    source: upstream/rathena/src/map/packets.hpp:1889-1894 (clif_parse_InsertCard)
+    fields:
+      - {name: index_card, type: u16}
+      - {name: index_equip, type: u16}
+
+  - name: ZC_ACK_ITEMCOMPOSITION
+    id: 0x017d
+    dir: s2c
+    server: map
+    length: 7
+    source: upstream/rathena/src/map/packets.hpp:1127-1133 (clif_insert_card; 0 success, 1 failure)
+    fields:
+      - {name: equip_index, type: u16}
+      - {name: card_index, type: u16}
+      - {name: result, type: u8}
 
   - name: ZC_ITEMIDENTIFY_LIST
     id: 0x0177

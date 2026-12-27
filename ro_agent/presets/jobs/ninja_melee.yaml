@@ -1,0 +1,103 @@
+# yaml-language-server: $schema=../../schemas/job.schema.json
+# ============================================================================
+# 忍者 → 日影忍者／月影忍者 → 流浪忍者／疾風忍者（近戰）
+#
+# 一轉用霧裡砍劈：打完會躲起來，再接隱身攻擊。三轉用幽冥十字斬。
+# 四轉用三招詭影輪流打，都不用道具，投擲型的忍者四轉後也可以用這一份。
+# 還沒學會的技能會自動略過。不想用的招，在那幾行前面加 #。
+# ============================================================================
+
+combat:
+  preferred_distance: 1
+  max_distance: 9
+  kite_when_closer_than: 0
+  auto_ammo:                    # 由強到弱
+    - "飛刀 #1220001"           # 補幾招飛刀用
+    - "火焰飛刀 #13258"
+    - "垂冰飛刀 #13255"
+    - "強風飛刀 #13257"
+    - "黑土飛刀 #13256"
+    - "刺針飛鏢 #13254"
+    - "銳葉飛鏢 #13253"
+    - "閃光飛鏢 #13252"
+    - "雨雲飛鏢 #13251"
+    - "飛鏢 #13250"
+  ammo_optional: true           # 沒有飛鏢也照打
+  basic_attack_fallback: true
+
+buffs:
+  - skill: 金蟬脫殼             # 躲開幾次攻擊
+    use_learned_max: true
+    sp_above: 30%
+    when_status_missing: [金蟬脫殼]
+
+  - skill: 念                   # 加力量和智力，會扣 HP
+    use_learned_max: true
+    sp_above: 50%
+    hp_above: 80%
+    when_status_missing: [念]
+  - skill: 十六夜             # 忍術讀條變短
+    use_learned_max: true
+    sp_above: 40%
+    when_status_missing: [十六夜]
+
+attack_skills:
+  # 四轉，不用任何道具。都是近身範圍，三招輪流放，一招冷卻時放下一招
+  - skill: 詭影 - 噩夢     # 四轉，用 20 點 AP
+    use_learned_max: true
+    sp_above: 15%
+    ap_above: 19
+  - skill: 詭影閃光
+    use_learned_max: true
+    sp_above: 15%
+
+  - skill: 詭影舞動
+    use_learned_max: true
+    sp_above: 15%
+
+  - skill: 詭影狩獵             # 射程 2 格
+    use_learned_max: true
+    sp_above: 15%
+
+  - skill: 飛刀 - 旋轉     # 四轉，以自己為中心，一次 5 支苦無，2 秒一次
+    use_learned_max: true
+    sp_above: 15%
+  - skill: 飛刀–扭曲         # 四轉，地面範圍，一次 2 支苦無
+    use_learned_max: true
+    sp_above: 15%
+  - skill: 滲透                 # 瞬間到目標旁邊
+    use_learned_max: true
+    sp_above: 20%
+    dist_range: [3, 11]
+
+  # 三轉
+  - skill: 幽冥十字斬           # 會衝到目標旁邊，冷卻 3 秒
+    use_learned_max: true
+    sp_above: 10%
+  - skill: 靈魂阻隔           # 三轉，3 秒一次
+    use_learned_max: true
+    sp_above: 15%
+
+  - skill: 炸彈飛刀             # 要爆炸飛刀，沒帶就跳過
+    use_learned_max: true
+    sp_above: 30%
+    min_safe_hits: 2
+
+  # 一轉
+  - skill: 隱身攻擊             # 只有躲著的時候放得出來
+    use_learned_max: true
+    sp_above: 10%
+    when_status_active: [霧裡砍劈]
+
+  - skill: 霧裡砍劈
+    use_learned_max: true
+    sp_above: 10%
+
+  - skill: 投擲飛刀           # 一轉，要有苦無
+    use_learned_max: true
+    sp_above: 25%
+    dist_range: [3, 9]
+  - skill: 投擲飛鏢             # 遠的先丟一鏢
+    use_learned_max: true
+    sp_above: 30%
+    dist_range: [3, 9]

@@ -1,0 +1,760 @@
+builds:
+  - jobs: [mage, mage_high]
+    key: fire
+    style: 火
+    name: INT+DEX+VIT
+    for: "火球範圍練等，單人打怪"
+    default: true
+    order: [int 30, dex 20, int 53, dex 30, int 70, dex 50, vit 20, int 85, dex 65, vit 40, int 99, dex 80, vit 52]
+    skills: [NV_BASIC 9, MG_FIREBOLT 4, MG_FIREBALL 10, MG_SRECOVERY 5, MG_FIREBOLT 10, MG_SIGHT 1, MG_FIREWALL 5, MG_STONECURSE 1, MG_LIGHTNINGBOLT 4, MG_THUNDERSTORM 1, MG_COLDBOLT 5, MG_FROSTDIVER 1, MG_NAPALMBEAT 1, MG_SRECOVERY 10]
+    main_skills: [MG_FIREBALL, MG_FIREBOLT]
+    values: sourced
+    sources: ["https://irowiki.org/wiki/Mage", "https://wiki.muhro.eu/The_Complete_Elemental_Master_Guide_by_Goldie", "https://irowiki.org/wiki/Wizard"]
+    note: "INT 53／DEX 30 是 iRO Wiki 40 級的建議；最終值取 iRO Wiki 巫師練等配點 INT 90、DEX 60-80 附近，VIT 因點數不足取 52。技能點法依來源點名的主力技能與本機技能樹推定。"
+  - jobs: [mage, mage_high]
+    key: ice_lightning
+    style: 冰雷
+    name: DEX+INT+VIT
+    for: "冰凍後接雷擊，單體與小範圍"
+    order: [int 30, dex 20, int 53, dex 30, int 70, dex 60, vit 20, int 80, dex 80, vit 40, int 90, dex 90, vit 52]
+    skills: [NV_BASIC 9, MG_COLDBOLT 5, MG_LIGHTNINGBOLT 4, MG_FROSTDIVER 5, MG_LIGHTNINGBOLT 10, MG_SRECOVERY 5, MG_THUNDERSTORM 6, MG_COLDBOLT 10, MG_NAPALMBEAT 1, MG_STONECURSE 1, MG_SIGHT 1, MG_SRECOVERY 10, MG_FROSTDIVER 10]
+    main_skills: [MG_FROSTDIVER, MG_LIGHTNINGBOLT, MG_COLDBOLT, MG_THUNDERSTORM]
+    values: sourced
+    sources: ["https://irowiki.org/wiki/Mage", "https://irowiki.org/classic/Wizard"]
+    note: "iRO Wiki 法師 Build II；最終 DEX 較高的配法參考 Classic（復興前）INT 99／DEX 99，並分一部分給 VIT。技能點法依來源點名的主力技能與本機技能樹推定。"
+  - jobs: [mage, mage_high]
+    key: soul
+    style: 念力
+    name: INT+DEX+VIT
+    for: "念屬性單體快攻"
+    order: [int 30, dex 20, int 53, dex 30, int 70, dex 45, vit 20, int 90, dex 60, vit 40, int 99, dex 80, vit 52]
+    skills: [NV_BASIC 9, MG_NAPALMBEAT 4, MG_SOULSTRIKE 10, MG_SRECOVERY 5, MG_COLDBOLT 5, MG_FROSTDIVER 1, MG_LIGHTNINGBOLT 4, MG_THUNDERSTORM 1, MG_NAPALMBEAT 7, MG_STONECURSE 1, MG_SIGHT 1, MG_SRECOVERY 10, MG_NAPALMBEAT 10, MG_SAFETYWALL 6]
+    main_skills: [MG_SOULSTRIKE, MG_NAPALMBEAT]
+    values: inferred
+    sources: ["https://irowiki.org/wiki/Mage", "https://wiki.muhro.eu/Choi%27s_SVS_Arch_Mage_Guide"]
+    note: "沒有來源單獨介紹這個階段；為後續靈魂爆炸、靈魂連擊鋪路。念屬性對無屬性魔物會減傷，打不動時改用冰箭術或雷擊術。"
+  - jobs: [mage, mage_high]
+    key: elemental
+    style: 元素
+    name: INT+DEX+VIT
+    for: "火球與火箭練等，準備轉賢者"
+    order: [int 30, dex 20, int 53, dex 30, int 70, dex 50, vit 20, int 85, dex 60, vit 40, int 99, dex 74, vit 60]
+    skills: [NV_BASIC 9, MG_FIREBOLT 4, MG_FIREBALL 10, MG_SRECOVERY 5, MG_FIREBOLT 10, MG_SIGHT 1, MG_FIREWALL 5, MG_STONECURSE 1, MG_LIGHTNINGBOLT 4, MG_THUNDERSTORM 1, MG_COLDBOLT 5, MG_FROSTDIVER 1, MG_NAPALMBEAT 1, MG_SRECOVERY 10]
+    main_skills: [MG_FIREBALL, MG_FIREBOLT, MG_COLDBOLT]
+    values: sourced
+    sources: ["https://irowiki.org/wiki/Mage", "https://irowiki.org/wiki/Sage", "https://irowiki.org/w/images/0/0f/EMSkillTree.png"]
+    note: "技能與「火」完全相同，所以選「火」的法師也能直接轉賢者走「元素」。"
+  - jobs: [mage, mage_high]
+    key: spell_fist
+    style: 魔拳
+    name: AGI+INT+VIT+DEX+STR
+    for: "三系魔法箭，準備自動念咒"
+    order: [int 30, agi 25, int 45, agi 40, dex 20, int 60, agi 60, vit 20, dex 30, int 70, agi 70, vit 40, str 28, int 80, agi 80, dex 40, vit 50]
+    skills: [NV_BASIC 9, MG_FIREBOLT 10, MG_LIGHTNINGBOLT 10, MG_SRECOVERY 5, MG_COLDBOLT 10, MG_FIREBALL 7, MG_STONECURSE 1, MG_SIGHT 1, MG_SRECOVERY 10]
+    main_skills: [MG_FIREBOLT, MG_LIGHTNINGBOLT, MG_COLDBOLT, MG_FIREBALL]
+    values: sourced
+    sources: ["https://irowiki.org/wiki/Sage", "https://irowiki.org/~himeyasha/skill4/sag.html?10GK1IxeAcBakGAgFaf3Jy"]
+    note: "數值取 iRO Wiki 賢者無靈媒自動念咒配點的低標。該頁的技能模擬器火箭、冰箭、雷擊都是 10 級。"
+  - jobs: [mage, mage_high]
+    key: mage_support
+    style: 輔助
+    name: INT+DEX+VIT
+    for: "暗之障壁與火球，準備走輔助賢者"
+    order: [int 30, dex 20, int 50, dex 30, vit 30, int 60, dex 50, vit 50, int 70, dex 70, vit 65, int 80, dex 80, vit 75, luk 10]
+    skills: [NV_BASIC 9, MG_FIREBOLT 4, MG_FIREBALL 9, MG_SRECOVERY 5, MG_NAPALMBEAT 7, MG_SOULSTRIKE 5, MG_SAFETYWALL 10, MG_STONECURSE 1, MG_SIGHT 1, MG_COLDBOLT 1, MG_LIGHTNINGBOLT 1, MG_SRECOVERY 10]
+    main_skills: [MG_FIREBALL, MG_FIREBOLT, MG_SAFETYWALL]
+    values: inferred
+    sources: ["https://irowiki.org/wiki/Sorcerer", "https://irowiki.org/classic/Scholar"]
+    note: "一轉沒有專屬輔助配點，數值依後續輔助型推定，暗之障壁會消耗藍色魔力礦石。"
+  - jobs: [wizard]
+    key: fire
+    style: 火
+    name: INT+DEX+VIT
+    for: "隕石術與崩裂術範圍打怪"
+    default: true
+    order: [int 30, dex 20, int 53, dex 30, int 70, dex 50, vit 20, int 85, dex 65, vit 40, int 99, dex 80, vit 52]
+    skills: [NV_BASIC 9, MG_FIREBOLT 4, MG_FIREBALL 10, MG_SRECOVERY 5, MG_FIREBOLT 10, MG_SIGHT 1, MG_FIREWALL 5, MG_STONECURSE 1, MG_LIGHTNINGBOLT 4, MG_THUNDERSTORM 1, MG_COLDBOLT 5, MG_FROSTDIVER 1, MG_NAPALMBEAT 1, MG_SRECOVERY 10, WZ_EARTHSPIKE 3, WZ_HEAVENDRIVE 5, WZ_SIGHTRASHER 2, WZ_METEOR 10, WZ_JUPITEL 5, WZ_STORMGUST 10, WZ_ICEWALL 5, WZ_FROSTNOVA 8, WZ_VERMILION 1]
+    main_skills: [WZ_METEOR, WZ_HEAVENDRIVE, MG_FIREBALL, MG_FIREBOLT, WZ_STORMGUST, WZ_JUPITEL]
+    values: sourced
+    sources: ["https://irowiki.org/wiki/Wizard", "https://irowiki.org/wiki/Warlock", "https://irowiki.org/~himeyasha/skill4/wlk.html?10rEeKoXfbdqcBeBebhXcAacdBeBaFqSaSeBdorAIn1"]
+    note: "iRO Wiki 復興後練等配點：VIT 60-80、INT 90、DEX 60-80、LUK 20-40；99 級點數無法全部到位，VIT 取 52、不點 LUK。技能點法依來源點名的主力技能與本機技能樹推定。暴風雪補打火屬性魔物。"
+  - jobs: [wizard]
+    key: ice_lightning
+    style: 冰雷
+    name: DEX+INT+VIT
+    for: "暴風雪與怒雷強擊大範圍"
+    order: [int 30, dex 20, int 53, dex 30, int 70, dex 60, vit 20, int 80, dex 80, vit 40, int 90, dex 90, vit 52]
+    skills: [NV_BASIC 9, MG_COLDBOLT 5, MG_LIGHTNINGBOLT 4, MG_FROSTDIVER 5, MG_LIGHTNINGBOLT 10, MG_SRECOVERY 5, MG_THUNDERSTORM 6, MG_COLDBOLT 10, MG_NAPALMBEAT 1, MG_STONECURSE 1, MG_SIGHT 1, MG_SRECOVERY 10, MG_FROSTDIVER 10, WZ_JUPITEL 5, WZ_STORMGUST 10, WZ_EARTHSPIKE 3, WZ_HEAVENDRIVE 5, WZ_VERMILION 10, WZ_JUPITEL 10, WZ_SIGHTRASHER 2, WZ_METEOR 1, WZ_QUAGMIRE 5, WZ_ICEWALL 1, WZ_ESTIMATION 1, WZ_FROSTNOVA 1]
+    main_skills: [WZ_STORMGUST, WZ_VERMILION, WZ_JUPITEL, WZ_HEAVENDRIVE]
+    values: inferred
+    sources: ["https://irowiki.org/classic/Wizard", "https://irowiki.org/wiki/Wizard", "https://openpscalc.com/guides/wizard-pve-dex.html"]
+    note: "DEX 與 INT 並重的點法來自復興前（INT 99／DEX 99），這裡降到 90／90 換 VIT 52。技能點法依來源點名的主力技能與本機技能樹推定。"
+  - jobs: [wizard]
+    key: soul
+    style: 念力
+    name: INT+DEX+VIT
+    for: "雷鳴術與崩裂術，單體為主"
+    order: [int 30, dex 20, int 53, dex 30, int 70, dex 45, vit 20, int 90, dex 60, vit 40, int 99, dex 80, vit 52]
+    skills: [NV_BASIC 9, MG_NAPALMBEAT 4, MG_SOULSTRIKE 10, MG_SRECOVERY 5, MG_COLDBOLT 5, MG_FROSTDIVER 1, MG_LIGHTNINGBOLT 4, MG_THUNDERSTORM 1, MG_NAPALMBEAT 7, MG_STONECURSE 1, MG_SIGHT 1, MG_SRECOVERY 10, MG_NAPALMBEAT 10, MG_SAFETYWALL 6, WZ_EARTHSPIKE 3, WZ_HEAVENDRIVE 5, WZ_JUPITEL 10, WZ_STORMGUST 10, WZ_SIGHTRASHER 2, WZ_METEOR 10, WZ_VERMILION 1, WZ_QUAGMIRE 5, WZ_ESTIMATION 1, WZ_ICEWALL 1, WZ_EARTHSPIKE 4]
+    main_skills: [MG_SOULSTRIKE, WZ_JUPITEL, WZ_HEAVENDRIVE, WZ_STORMGUST]
+    values: inferred
+    sources: ["https://irowiki.org/wiki/Wizard", "https://irowiki.org/wiki/Warlock"]
+    note: "沒有來源單獨介紹這個階段；數值套用 iRO Wiki 巫師練等配點。"
+  - jobs: [high_wizard]
+    key: fire
+    style: 火
+    name: INT+DEX+VIT
+    for: "隕石術加魔力增幅範圍打怪"
+    default: true
+    order: [int 30, dex 20, int 53, dex 30, int 70, dex 50, vit 20, int 85, dex 65, vit 40, int 99, dex 80, vit 52, dex 85]
+    skills: [NV_BASIC 9, MG_FIREBOLT 4, MG_FIREBALL 10, MG_SRECOVERY 5, MG_FIREBOLT 10, MG_SIGHT 1, MG_FIREWALL 5, MG_STONECURSE 1, MG_LIGHTNINGBOLT 4, MG_THUNDERSTORM 1, MG_COLDBOLT 5, MG_FROSTDIVER 1, MG_NAPALMBEAT 1, MG_SRECOVERY 10, WZ_EARTHSPIKE 3, WZ_HEAVENDRIVE 5, WZ_SIGHTRASHER 2, WZ_METEOR 10, HW_MAGICPOWER 10, WZ_JUPITEL 5, WZ_STORMGUST 10, WZ_ICEWALL 10, WZ_FROSTNOVA 10, WZ_VERMILION 4]
+    main_skills: [HW_MAGICPOWER, WZ_METEOR, WZ_HEAVENDRIVE, MG_FIREBALL, MG_FIREBOLT, WZ_STORMGUST, WZ_JUPITEL]
+    values: sourced
+    sources: ["https://irowiki.org/wiki/Warlock", "https://irowiki.org/wiki/Wizard", "https://irowiki.org/classic/High_Wizard", "https://irowiki.org/w/images/8/8b/CometSkillBuild.png"]
+    note: "iRO Wiki 咒術士進程 99 級為 INT 100／DEX 86／VIT 50，這裡是 99／85／52。技能點法依來源點名的主力技能與本機技能樹推定。"
+  - jobs: [high_wizard]
+    key: ice_lightning
+    style: 冰雷
+    name: DEX+INT+VIT
+    for: "暴風雪與怒雷強擊大範圍"
+    order: [int 30, dex 20, int 53, dex 30, int 70, dex 60, vit 20, int 80, dex 80, vit 40, int 90, dex 90, vit 52, int 94]
+    skills: [NV_BASIC 9, MG_COLDBOLT 5, MG_LIGHTNINGBOLT 4, MG_FROSTDIVER 5, MG_LIGHTNINGBOLT 10, MG_SRECOVERY 5, MG_THUNDERSTORM 6, MG_COLDBOLT 10, MG_NAPALMBEAT 1, MG_STONECURSE 1, MG_SIGHT 1, MG_SRECOVERY 10, MG_FROSTDIVER 10, WZ_JUPITEL 5, WZ_STORMGUST 10, HW_MAGICPOWER 10, WZ_VERMILION 10, WZ_EARTHSPIKE 3, WZ_HEAVENDRIVE 5, WZ_JUPITEL 10, WZ_QUAGMIRE 1, HW_MAGICCRASHER 1, HW_GRAVITATION 5, WZ_SIGHTRASHER 2, WZ_METEOR 1, WZ_QUAGMIRE 5, WZ_ESTIMATION 1, WZ_ICEWALL 1, HW_GANBANTEIN 1, WZ_EARTHSPIKE 5, WZ_FROSTNOVA 2]
+    main_skills: [HW_MAGICPOWER, WZ_STORMGUST, WZ_VERMILION, WZ_JUPITEL, WZ_HEAVENDRIVE]
+    values: inferred
+    sources: ["https://irowiki.org/classic/High_Wizard", "https://irowiki.org/wiki/Warlock"]
+    note: "Classic（復興前）PvM 為 INT 93-99／DEX 99／VIT 25-40；技能參考同頁 WoE 型的暴風雪 10、雷鳴術 10、魔力增幅 10。"
+  - jobs: [high_wizard]
+    key: soul
+    style: 念力
+    name: INT+DEX+VIT
+    for: "念力連擊快速施法，單體小範圍"
+    order: [int 30, dex 20, int 53, dex 30, int 70, dex 45, vit 20, int 90, dex 60, vit 40, int 99, dex 80, vit 52, dex 85]
+    skills: [NV_BASIC 9, MG_NAPALMBEAT 4, MG_SOULSTRIKE 10, MG_SRECOVERY 5, MG_COLDBOLT 5, MG_FROSTDIVER 1, MG_LIGHTNINGBOLT 4, MG_THUNDERSTORM 1, MG_NAPALMBEAT 7, MG_STONECURSE 1, MG_SIGHT 1, MG_SRECOVERY 10, MG_NAPALMBEAT 10, MG_SAFETYWALL 6, HW_NAPALMVULCAN 5, HW_MAGICPOWER 10, WZ_EARTHSPIKE 3, WZ_HEAVENDRIVE 5, WZ_JUPITEL 5, WZ_STORMGUST 10, HW_SOULDRAIN 10, WZ_SIGHTRASHER 2, WZ_METEOR 1, WZ_VERMILION 1, HW_MAGICCRASHER 1, WZ_QUAGMIRE 1, HW_GRAVITATION 5, WZ_JUPITEL 10, WZ_QUAGMIRE 5, WZ_ESTIMATION 1]
+    main_skills: [HW_MAGICPOWER, HW_NAPALMVULCAN, MG_SOULSTRIKE, WZ_JUPITEL, WZ_HEAVENDRIVE, WZ_STORMGUST]
+    values: sourced
+    sources: ["https://irowiki.org/wiki/Warlock", "https://irowiki.org/w/images/8/8b/CometSkillBuild.png"]
+    note: "數值近 iRO Wiki 咒術士進程 99 級；毀滅慧星技能圖的二轉階段就點了念力連擊 5、吸魂術 10。技能順序為推定。"
+  - jobs: [warlock]
+    key: fire
+    style: 火
+    name: INT+DEX+VIT+AGI+LUK
+    for: "碧血隕石、靈魂爆炸、毀滅慧星範圍打怪"
+    default: true
+    order: [int 30, dex 20, int 53, dex 30, int 70, dex 50, vit 20, int 85, dex 65, vit 40, int 99, dex 80, vit 52, dex 100, int 110, vit 70, dex 120, agi 50, int 120, vit 80, agi 70, int 130, dex 125, vit 90, agi 90, luk 70]
+    skills: [NV_BASIC 9, MG_FIREBOLT 4, MG_FIREBALL 10, MG_SRECOVERY 5, MG_FIREBOLT 10, MG_SIGHT 1, MG_FIREWALL 5, MG_STONECURSE 1, MG_LIGHTNINGBOLT 4, MG_THUNDERSTORM 1, MG_COLDBOLT 5, MG_FROSTDIVER 1, MG_NAPALMBEAT 1, MG_SRECOVERY 10, WZ_EARTHSPIKE 3, WZ_HEAVENDRIVE 5, WZ_SIGHTRASHER 2, WZ_METEOR 10, WZ_JUPITEL 5, WZ_STORMGUST 10, WZ_ICEWALL 5, WZ_FROSTNOVA 8, WZ_VERMILION 1, WL_RADIUS 1, WL_SUMMONFB 1, WL_CRIMSONROCK 5, WL_DRAINLIFE 1, WL_SOULEXPANSION 5, WL_RADIUS 3, WL_HELLINFERNO 5, WL_COMET 5, WL_STASIS 1, WL_RELEASE 2, WL_WHITEIMPRISON 1, WL_RECOGNIZEDSPELL 5, WL_DRAINLIFE 4, WL_SUMMONWB 1, WL_FROSTMISTY 2, WL_JACKFROST 5, WL_SUMMONBL 1, WL_CHAINLIGHTNING 5, WL_SUMMONSTONE 1, WL_SIENNAEXECRATE 2, WL_EARTHSTRAIN 5, WL_TETRAVORTEX 10]
+    main_skills: [WL_CRIMSONROCK, WL_SOULEXPANSION, WL_COMET, WL_HELLINFERNO, WL_RECOGNIZEDSPELL]
+    values: sourced
+    sources: ["https://irowiki.org/wiki/Warlock", "https://irowiki.org/w/images/8/8b/CometSkillBuild.png"]
+    note: "數值綜合 iRO Wiki 2025 毀滅慧星型（INT 130、DEX 125-130、AGI 90-110、LUK 60-72、VIT 60-72）與舊版 VIT 80 以上的通用型，單人自動打怪取 VIT 90。技能接近該頁毀滅慧星技能圖；毀滅慧星冷卻 20 秒，平時靠碧血隕石與靈魂爆炸。未轉生路線，沒有魔力增幅。"
+  - jobs: [warlock]
+    key: ice_lightning
+    style: 冰雷
+    name: INT+DEX+AGI+VIT
+    for: "凍僵術與連鎖電擊範圍打怪"
+    order: [int 30, dex 20, int 53, dex 30, int 70, dex 60, vit 20, int 80, dex 80, vit 40, int 90, dex 90, vit 52, dex 110, int 105, vit 70, dex 120, agi 40, int 120, vit 80, dex 130, agi 70, int 130, vit 90, agi 100, luk 30]
+    skills: [NV_BASIC 9, MG_COLDBOLT 5, MG_LIGHTNINGBOLT 4, MG_FROSTDIVER 5, MG_LIGHTNINGBOLT 10, MG_SRECOVERY 5, MG_THUNDERSTORM 6, MG_COLDBOLT 10, MG_NAPALMBEAT 1, MG_STONECURSE 1, MG_SIGHT 1, MG_SRECOVERY 10, MG_FROSTDIVER 10, WZ_JUPITEL 5, WZ_STORMGUST 10, WZ_EARTHSPIKE 3, WZ_HEAVENDRIVE 5, WZ_VERMILION 10, WZ_JUPITEL 10, WZ_SIGHTRASHER 2, WZ_METEOR 1, WZ_QUAGMIRE 5, WZ_ICEWALL 1, WZ_ESTIMATION 1, WZ_FROSTNOVA 1, WL_SUMMONWB 1, WL_FROSTMISTY 2, WL_JACKFROST 5, WL_SUMMONBL 1, WL_CHAINLIGHTNING 5, WL_RADIUS 3, WL_FROSTMISTY 5, WL_DRAINLIFE 1, WL_SOULEXPANSION 5, WL_SUMMONFB 1, WL_CRIMSONROCK 2, WL_HELLINFERNO 5, WL_SUMMONSTONE 1, WL_SIENNAEXECRATE 2, WL_EARTHSTRAIN 5, WL_TETRAVORTEX 10, WL_STASIS 1, WL_RELEASE 2, WL_WHITEIMPRISON 1, WL_RECOGNIZEDSPELL 5, WL_COMET 5, WL_CRIMSONROCK 5]
+    main_skills: [WL_FROSTMISTY, WL_JACKFROST, WL_CHAINLIGHTNING, WL_SOULEXPANSION, WL_SUMMONWB, WL_SUMMONBL, WL_SUMMONFB, WL_SUMMONSTONE, WL_TETRAVORTEX, WL_RECOGNIZEDSPELL]
+    values: inferred
+    sources: ["https://irowiki.org/wiki/Warlock", "https://irowiki.org/~himeyasha/skill4/wlk.html?10rEeKoXfbdqcBeBebhXcAacdBeFaFqSrbeBdobnIn1"]
+    note: "數值依 iRO Wiki 進程 2 延伸；技能參考該頁含屬性漩渦的技能模擬器。先放寒冰濃霧再放凍僵術，傷害較高；屬性漩渦要先召喚四顆元素球才能放。未轉生路線，沒有魔力增幅。"
+  - jobs: [warlock]
+    key: soul
+    style: 念力
+    name: INT+DEX+VIT+AGI+LUK
+    for: "靈魂爆炸連發，小範圍快攻"
+    order: [int 30, dex 20, int 53, dex 30, int 70, dex 45, vit 20, int 90, dex 60, vit 40, int 99, dex 80, vit 52, int 110, dex 100, vit 70, int 120, dex 110, agi 50, vit 80, int 130, dex 120, agi 70, vit 100, agi 90, luk 80]
+    skills: [NV_BASIC 9, MG_NAPALMBEAT 4, MG_SOULSTRIKE 10, MG_SRECOVERY 5, MG_COLDBOLT 5, MG_FROSTDIVER 1, MG_LIGHTNINGBOLT 4, MG_THUNDERSTORM 1, MG_NAPALMBEAT 7, MG_STONECURSE 1, MG_SIGHT 1, MG_SRECOVERY 10, MG_NAPALMBEAT 10, MG_SAFETYWALL 6, WZ_EARTHSPIKE 3, WZ_HEAVENDRIVE 5, WZ_JUPITEL 10, WZ_STORMGUST 10, WZ_SIGHTRASHER 2, WZ_METEOR 10, WZ_VERMILION 1, WZ_QUAGMIRE 5, WZ_ESTIMATION 1, WZ_ICEWALL 1, WZ_EARTHSPIKE 4, WL_RADIUS 1, WL_DRAINLIFE 1, WL_SOULEXPANSION 5, WL_TELEKINESIS_INTENSE 5, WL_RADIUS 3, WL_SUMMONFB 1, WL_CRIMSONROCK 2, WL_HELLINFERNO 3, WL_COMET 5, WL_DRAINLIFE 4, WL_STASIS 1, WL_RELEASE 2, WL_WHITEIMPRISON 1, WL_RECOGNIZEDSPELL 5, WL_CRIMSONROCK 5, WL_HELLINFERNO 5, WL_SUMMONWB 1, WL_FROSTMISTY 2, WL_JACKFROST 5, WL_SUMMONBL 1, WL_CHAINLIGHTNING 5, WL_SUMMONSTONE 1, WL_SIENNAEXECRATE 2, WL_EARTHSTRAIN 5, WL_TETRAVORTEX 5]
+    main_skills: [WL_SOULEXPANSION, WL_TELEKINESIS_INTENSE, WL_DRAINLIFE, WL_COMET, WL_CRIMSONROCK, WL_RECOGNIZEDSPELL]
+    values: sourced
+    sources: ["https://irowiki.org/wiki/Warlock", "https://irowiki.org/~himeyasha/skill4/wlk.html?10rEeKoXfbdqcBeBebhXcAacdBeBaFqSaSeBdorAIn1", "https://wiki.muhro.eu/Choi%27s_SVS_Arch_Mage_Guide"]
+    note: "數值優先順序 INT、DEX、VIT、AGI。念屬性打無屬性魔物會減傷（1 級 90%、2 級 70%、3 級 50%、4 級 0%），遇到時改用碧血隕石或毀滅慧星。未轉生路線，沒有魔力增幅。"
+  - jobs: [warlock_t]
+    key: fire
+    style: 火
+    name: INT+DEX+VIT+AGI+LUK
+    for: "碧血隕石、靈魂爆炸、毀滅慧星範圍打怪"
+    default: true
+    order: [int 30, dex 20, int 53, dex 30, int 70, dex 50, vit 20, int 85, dex 65, vit 40, int 99, dex 80, vit 52, dex 100, int 110, vit 70, dex 120, agi 50, int 120, vit 80, agi 70, int 130, dex 125, vit 90, agi 90, luk 70]
+    skills: [NV_BASIC 9, MG_FIREBOLT 4, MG_FIREBALL 10, MG_SRECOVERY 5, MG_FIREBOLT 10, MG_SIGHT 1, MG_FIREWALL 5, MG_STONECURSE 1, MG_LIGHTNINGBOLT 4, MG_THUNDERSTORM 1, MG_COLDBOLT 5, MG_FROSTDIVER 1, MG_NAPALMBEAT 1, MG_SRECOVERY 10, WZ_EARTHSPIKE 3, WZ_HEAVENDRIVE 5, WZ_SIGHTRASHER 2, WZ_METEOR 10, HW_MAGICPOWER 10, WZ_JUPITEL 5, WZ_STORMGUST 10, WZ_ICEWALL 10, WZ_FROSTNOVA 10, WZ_VERMILION 4, WL_RADIUS 1, WL_SUMMONFB 1, WL_CRIMSONROCK 5, WL_DRAINLIFE 1, WL_SOULEXPANSION 5, WL_RADIUS 3, WL_HELLINFERNO 5, WL_COMET 5, WL_STASIS 1, WL_RELEASE 2, WL_WHITEIMPRISON 1, WL_RECOGNIZEDSPELL 5, WL_DRAINLIFE 4, WL_SUMMONWB 1, WL_FROSTMISTY 2, WL_JACKFROST 5, WL_SUMMONBL 1, WL_CHAINLIGHTNING 5, WL_SUMMONSTONE 1, WL_SIENNAEXECRATE 2, WL_EARTHSTRAIN 5, WL_TETRAVORTEX 10]
+    main_skills: [HW_MAGICPOWER, WL_CRIMSONROCK, WL_SOULEXPANSION, WL_COMET, WL_HELLINFERNO, WL_RECOGNIZEDSPELL]
+    values: sourced
+    sources: ["https://irowiki.org/wiki/Warlock", "https://irowiki.org/w/images/8/8b/CometSkillBuild.png"]
+    note: "數值綜合 iRO Wiki 2025 毀滅慧星型（INT 130、DEX 125-130、AGI 90-110、LUK 60-72、VIT 60-72）與舊版 VIT 80 以上的通用型，單人自動打怪取 VIT 90。技能接近該頁毀滅慧星技能圖；毀滅慧星冷卻 20 秒，平時靠碧血隕石與靈魂爆炸。"
+  - jobs: [warlock_t]
+    key: ice_lightning
+    style: 冰雷
+    name: INT+DEX+AGI+VIT
+    for: "凍僵術與連鎖電擊範圍打怪"
+    order: [int 30, dex 20, int 53, dex 30, int 70, dex 60, vit 20, int 80, dex 80, vit 40, int 90, dex 90, vit 52, dex 110, int 105, vit 70, dex 120, agi 40, int 120, vit 80, dex 130, agi 70, int 130, vit 90, agi 100, luk 30]
+    skills: [NV_BASIC 9, MG_COLDBOLT 5, MG_LIGHTNINGBOLT 4, MG_FROSTDIVER 5, MG_LIGHTNINGBOLT 10, MG_SRECOVERY 5, MG_THUNDERSTORM 6, MG_COLDBOLT 10, MG_NAPALMBEAT 1, MG_STONECURSE 1, MG_SIGHT 1, MG_SRECOVERY 10, MG_FROSTDIVER 10, WZ_JUPITEL 5, WZ_STORMGUST 10, HW_MAGICPOWER 10, WZ_VERMILION 10, WZ_EARTHSPIKE 3, WZ_HEAVENDRIVE 5, WZ_JUPITEL 10, WZ_QUAGMIRE 1, HW_MAGICCRASHER 1, HW_GRAVITATION 5, WZ_SIGHTRASHER 2, WZ_METEOR 1, WZ_QUAGMIRE 5, WZ_ESTIMATION 1, WZ_ICEWALL 1, HW_GANBANTEIN 1, WZ_EARTHSPIKE 5, WZ_FROSTNOVA 2, WL_SUMMONWB 1, WL_FROSTMISTY 2, WL_JACKFROST 5, WL_SUMMONBL 1, WL_CHAINLIGHTNING 5, WL_RADIUS 3, WL_FROSTMISTY 5, WL_DRAINLIFE 1, WL_SOULEXPANSION 5, WL_SUMMONFB 1, WL_CRIMSONROCK 2, WL_HELLINFERNO 5, WL_SUMMONSTONE 1, WL_SIENNAEXECRATE 2, WL_EARTHSTRAIN 5, WL_TETRAVORTEX 10, WL_STASIS 1, WL_RELEASE 2, WL_WHITEIMPRISON 1, WL_RECOGNIZEDSPELL 5, WL_COMET 5, WL_CRIMSONROCK 5]
+    main_skills: [HW_MAGICPOWER, WL_FROSTMISTY, WL_JACKFROST, WL_CHAINLIGHTNING, WL_SOULEXPANSION, WL_SUMMONWB, WL_SUMMONBL, WL_SUMMONFB, WL_SUMMONSTONE, WL_TETRAVORTEX, WL_RECOGNIZEDSPELL]
+    values: inferred
+    sources: ["https://irowiki.org/wiki/Warlock", "https://irowiki.org/~himeyasha/skill4/wlk.html?10rEeKoXfbdqcBeBebhXcAacdBeFaFqSrbeBdobnIn1"]
+    note: "數值依 iRO Wiki 進程 2 延伸；技能參考該頁含屬性漩渦的技能模擬器。先放寒冰濃霧再放凍僵術，傷害較高；屬性漩渦要先召喚四顆元素球才能放。"
+  - jobs: [warlock_t]
+    key: soul
+    style: 念力
+    name: INT+DEX+VIT+AGI+LUK
+    for: "靈魂爆炸連發，小範圍快攻"
+    order: [int 30, dex 20, int 53, dex 30, int 70, dex 45, vit 20, int 90, dex 60, vit 40, int 99, dex 80, vit 52, int 110, dex 100, vit 70, int 120, dex 110, agi 50, vit 80, int 130, dex 120, agi 70, vit 100, agi 90, luk 80]
+    skills: [NV_BASIC 9, MG_NAPALMBEAT 4, MG_SOULSTRIKE 10, MG_SRECOVERY 5, MG_COLDBOLT 5, MG_FROSTDIVER 1, MG_LIGHTNINGBOLT 4, MG_THUNDERSTORM 1, MG_NAPALMBEAT 7, MG_STONECURSE 1, MG_SIGHT 1, MG_SRECOVERY 10, MG_NAPALMBEAT 10, MG_SAFETYWALL 6, HW_NAPALMVULCAN 5, HW_MAGICPOWER 10, WZ_EARTHSPIKE 3, WZ_HEAVENDRIVE 5, WZ_JUPITEL 5, WZ_STORMGUST 10, HW_SOULDRAIN 10, WZ_SIGHTRASHER 2, WZ_METEOR 1, WZ_VERMILION 1, HW_MAGICCRASHER 1, WZ_QUAGMIRE 1, HW_GRAVITATION 5, WZ_JUPITEL 10, WZ_QUAGMIRE 5, WZ_ESTIMATION 1, WL_RADIUS 1, WL_DRAINLIFE 1, WL_SOULEXPANSION 5, WL_TELEKINESIS_INTENSE 5, WL_RADIUS 3, WL_SUMMONFB 1, WL_CRIMSONROCK 2, WL_HELLINFERNO 3, WL_COMET 5, WL_DRAINLIFE 4, WL_STASIS 1, WL_RELEASE 2, WL_WHITEIMPRISON 1, WL_RECOGNIZEDSPELL 5, WL_CRIMSONROCK 5, WL_HELLINFERNO 5, WL_SUMMONWB 1, WL_FROSTMISTY 2, WL_JACKFROST 5, WL_SUMMONBL 1, WL_CHAINLIGHTNING 5, WL_SUMMONSTONE 1, WL_SIENNAEXECRATE 2, WL_EARTHSTRAIN 5, WL_TETRAVORTEX 5]
+    main_skills: [HW_MAGICPOWER, WL_SOULEXPANSION, WL_TELEKINESIS_INTENSE, WL_DRAINLIFE, WL_COMET, WL_CRIMSONROCK, WL_RECOGNIZEDSPELL]
+    values: sourced
+    sources: ["https://irowiki.org/wiki/Warlock", "https://irowiki.org/~himeyasha/skill4/wlk.html?10rEeKoXfbdqcBeBebhXcAacdBeBaFqSaSeBdorAIn1", "https://wiki.muhro.eu/Choi%27s_SVS_Arch_Mage_Guide"]
+    note: "數值優先順序 INT、DEX、VIT、AGI。念屬性打無屬性魔物會減傷（1 級 90%、2 級 70%、3 級 50%、4 級 0%），遇到時改用碧血隕石或毀滅慧星。"
+  - jobs: [arch_mage]
+    key: fire
+    style: 火
+    name: INT+DEX+VIT+AGI+LUK
+    for: "靈魂連擊清場，豔紅魔矢打單體"
+    default: true
+    order: [int 30, dex 20, int 53, dex 30, int 70, dex 50, vit 20, int 85, dex 65, vit 40, int 99, dex 80, vit 52, dex 100, int 110, vit 70, dex 120, agi 50, int 120, vit 80, agi 70, int 130, dex 125, vit 90, agi 90, luk 70]
+    traits: [spl 60, con 40, spl 110, con 110, wis 72]
+    skills: [NV_BASIC 9, MG_FIREBOLT 4, MG_FIREBALL 10, MG_SRECOVERY 5, MG_FIREBOLT 10, MG_SIGHT 1, MG_FIREWALL 5, MG_STONECURSE 1, MG_LIGHTNINGBOLT 4, MG_THUNDERSTORM 1, MG_COLDBOLT 5, MG_FROSTDIVER 1, MG_NAPALMBEAT 1, MG_SRECOVERY 10, WZ_EARTHSPIKE 3, WZ_HEAVENDRIVE 5, WZ_SIGHTRASHER 2, WZ_METEOR 10, HW_MAGICPOWER 10, WZ_JUPITEL 5, WZ_STORMGUST 10, WZ_ICEWALL 10, WZ_FROSTNOVA 10, WZ_VERMILION 4, WL_RADIUS 1, WL_SUMMONFB 1, WL_CRIMSONROCK 5, WL_DRAINLIFE 1, WL_SOULEXPANSION 5, WL_RADIUS 3, WL_HELLINFERNO 5, WL_COMET 5, WL_STASIS 1, WL_RELEASE 2, WL_WHITEIMPRISON 1, WL_RECOGNIZEDSPELL 5, WL_DRAINLIFE 4, WL_SUMMONWB 1, WL_FROSTMISTY 2, WL_JACKFROST 5, WL_SUMMONBL 1, WL_CHAINLIGHTNING 5, WL_SUMMONSTONE 1, WL_SIENNAEXECRATE 2, WL_EARTHSTRAIN 5, WL_TETRAVORTEX 10, AG_TWOHANDSTAFF 3, AG_SOUL_VC_STRIKE 5, AG_FLORAL_FLARE_ROAD 1, AG_CRIMSON_ARROW 5, AG_FLORAL_FLARE_ROAD 5, AG_ALL_BLOOM 5, AG_CLIMAX 5, AG_TWOHANDSTAFF 10, AG_MYSTERY_ILLUSION 5, AG_DEADLY_PROJECTION 3, AG_ASTRAL_STRIKE 10, AG_DEADLY_PROJECTION 5, AG_ENERGY_CONVERSION 4]
+    main_skills: [HW_MAGICPOWER, AG_SOUL_VC_STRIKE, AG_CRIMSON_ARROW, AG_FLORAL_FLARE_ROAD, AG_ALL_BLOOM, AG_CLIMAX, WL_COMET, WL_RECOGNIZEDSPELL]
+    values: sourced
+    sources: ['https://forum.gamer.com.tw/C.php?bsn=4212&snA=435034', "https://wiki.muhro.eu/Choi%27s_SVS_Arch_Mage_Guide", "https://wiki.muhro.eu/Mega_Fire_Arch_Mage_Luxury_Sub-Guide_by_Sophie/Joan", "https://irowiki.org/wiki/Warlock"]
+    note: "特性總點數 292（275 級表列 285 加轉職 7）。兩份 MuhRO（私服）攻略看法不同：Choi 認為豔紅魔矢不適合一般練功，Sophie 以它為主力，因此先點靈魂連擊。Sophie 的 DEX 較低（0-110）。技能等級多為推定。"
+  - jobs: [arch_mage]
+    key: ice_lightning
+    style: 冰雷
+    name: INT+DEX+AGI+VIT
+    for: "冰刃斬擊與暴風加農砲"
+    order: [int 30, dex 20, int 53, dex 30, int 70, dex 60, vit 20, int 80, dex 80, vit 40, int 90, dex 90, vit 52, dex 110, int 105, vit 70, dex 120, agi 40, int 120, vit 80, dex 130, agi 70, int 130, vit 90, agi 100, luk 30]
+    traits: [spl 60, con 40, spl 110, con 110, wis 72]
+    skills: [NV_BASIC 9, MG_COLDBOLT 5, MG_LIGHTNINGBOLT 4, MG_FROSTDIVER 5, MG_LIGHTNINGBOLT 10, MG_SRECOVERY 5, MG_THUNDERSTORM 6, MG_COLDBOLT 10, MG_NAPALMBEAT 1, MG_STONECURSE 1, MG_SIGHT 1, MG_SRECOVERY 10, MG_FROSTDIVER 10, WZ_JUPITEL 5, WZ_STORMGUST 10, HW_MAGICPOWER 10, WZ_VERMILION 10, WZ_EARTHSPIKE 3, WZ_HEAVENDRIVE 5, WZ_JUPITEL 10, WZ_QUAGMIRE 1, HW_MAGICCRASHER 1, HW_GRAVITATION 5, WZ_SIGHTRASHER 2, WZ_METEOR 1, WZ_QUAGMIRE 5, WZ_ESTIMATION 1, WZ_ICEWALL 1, HW_GANBANTEIN 1, WZ_EARTHSPIKE 5, WZ_FROSTNOVA 2, WL_SUMMONWB 1, WL_FROSTMISTY 2, WL_JACKFROST 5, WL_SUMMONBL 1, WL_CHAINLIGHTNING 5, WL_RADIUS 3, WL_FROSTMISTY 5, WL_DRAINLIFE 1, WL_SOULEXPANSION 5, WL_SUMMONFB 1, WL_CRIMSONROCK 2, WL_HELLINFERNO 5, WL_SUMMONSTONE 1, WL_SIENNAEXECRATE 2, WL_EARTHSTRAIN 5, WL_TETRAVORTEX 10, WL_STASIS 1, WL_RELEASE 2, WL_WHITEIMPRISON 1, WL_RECOGNIZEDSPELL 5, WL_COMET 5, WL_CRIMSONROCK 5, AG_RAIN_OF_CRYSTAL 1, AG_FROZEN_SLASH 5, AG_TORNADO_STORM 1, AG_STORM_CANNON 5, AG_RAIN_OF_CRYSTAL 5, AG_TORNADO_STORM 5, AG_CRYSTAL_IMPACT 5, AG_DESTRUCTIVE_HURRICANE 5, AG_TWOHANDSTAFF 3, AG_CLIMAX 5, AG_TWOHANDSTAFF 10, AG_SOUL_VC_STRIKE 5, AG_ENERGY_CONVERSION 5, AG_MYSTERY_ILLUSION 4]
+    main_skills: [HW_MAGICPOWER, AG_FROZEN_SLASH, AG_STORM_CANNON, AG_RAIN_OF_CRYSTAL, AG_TORNADO_STORM, AG_CRYSTAL_IMPACT, AG_DESTRUCTIVE_HURRICANE, AG_CLIMAX, WL_RECOGNIZEDSPELL]
+    values: inferred
+    sources: ['https://forum.gamer.com.tw/C.php?bsn=4212&snA=435034', "https://wiki.muhro.eu/Choi%27s_Guide_To_Magic", "https://irowiki.org/wiki/Arch_Mage"]
+    note: "特性總點數 292（275 級表列 285 加轉職 7）。特性依 Choi 的魔法職通則；找不到專門的冰雷攻略，技能依本機技能樹與傷害公式推定。冰刃斬擊以自身為中心，需靠近魔物。"
+  - jobs: [arch_mage]
+    key: soul
+    style: 念力
+    name: INT+DEX+VIT+AGI+LUK
+    for: "靈魂連擊連發，範圍練功"
+    order: [int 30, dex 20, int 53, dex 30, int 70, dex 45, vit 20, int 90, dex 60, vit 40, int 99, dex 80, vit 52, int 110, dex 100, vit 70, int 120, dex 110, agi 50, vit 80, int 130, dex 120, agi 70, vit 100, agi 90, luk 80]
+    traits: [spl 60, con 40, spl 110, con 110, wis 72]
+    skills: [NV_BASIC 9, MG_NAPALMBEAT 4, MG_SOULSTRIKE 10, MG_SRECOVERY 5, MG_COLDBOLT 5, MG_FROSTDIVER 1, MG_LIGHTNINGBOLT 4, MG_THUNDERSTORM 1, MG_NAPALMBEAT 7, MG_STONECURSE 1, MG_SIGHT 1, MG_SRECOVERY 10, MG_NAPALMBEAT 10, MG_SAFETYWALL 6, HW_NAPALMVULCAN 5, HW_MAGICPOWER 10, WZ_EARTHSPIKE 3, WZ_HEAVENDRIVE 5, WZ_JUPITEL 5, WZ_STORMGUST 10, HW_SOULDRAIN 10, WZ_SIGHTRASHER 2, WZ_METEOR 1, WZ_VERMILION 1, HW_MAGICCRASHER 1, WZ_QUAGMIRE 1, HW_GRAVITATION 5, WZ_JUPITEL 10, WZ_QUAGMIRE 5, WZ_ESTIMATION 1, WL_RADIUS 1, WL_DRAINLIFE 1, WL_SOULEXPANSION 5, WL_TELEKINESIS_INTENSE 5, WL_RADIUS 3, WL_SUMMONFB 1, WL_CRIMSONROCK 2, WL_HELLINFERNO 3, WL_COMET 5, WL_DRAINLIFE 4, WL_STASIS 1, WL_RELEASE 2, WL_WHITEIMPRISON 1, WL_RECOGNIZEDSPELL 5, WL_CRIMSONROCK 5, WL_HELLINFERNO 5, WL_SUMMONWB 1, WL_FROSTMISTY 2, WL_JACKFROST 5, WL_SUMMONBL 1, WL_CHAINLIGHTNING 5, WL_SUMMONSTONE 1, WL_SIENNAEXECRATE 2, WL_EARTHSTRAIN 5, WL_TETRAVORTEX 5, AG_TWOHANDSTAFF 3, AG_SOUL_VC_STRIKE 5, AG_MYSTERY_ILLUSION 5, AG_TWOHANDSTAFF 10, AG_CLIMAX 5, AG_DEADLY_PROJECTION 5, AG_ASTRAL_STRIKE 10, AG_ENERGY_CONVERSION 5, AG_FLORAL_FLARE_ROAD 5, AG_CRIMSON_ARROW 5, AG_ALL_BLOOM 4]
+    main_skills: [HW_MAGICPOWER, WL_TELEKINESIS_INTENSE, AG_SOUL_VC_STRIKE, AG_MYSTERY_ILLUSION, WL_COMET, WL_DRAINLIFE, AG_ASTRAL_STRIKE, AG_CLIMAX, WL_RECOGNIZEDSPELL]
+    values: sourced
+    sources: ['https://forum.gamer.com.tw/C.php?bsn=4212&snA=435034', "https://wiki.muhro.eu/Choi%27s_SVS_Arch_Mage_Guide"]
+    note: "特性總點數 292（275 級表列 285 加轉職 7）。SPL 110、CON 100-110、WIS 50-82 為來源數值；技能等級為推定。"
+  - jobs: [sage]
+    key: elemental
+    style: 元素
+    name: INT+DEX+VIT
+    for: "崩裂術與三系魔法箭，單人打怪"
+    default: true
+    order: [int 30, dex 20, int 53, dex 30, int 70, dex 50, vit 20, int 85, dex 60, vit 40, int 99, dex 74, vit 60]
+    skills: [NV_BASIC 9, MG_FIREBOLT 4, MG_FIREBALL 10, MG_SRECOVERY 5, MG_FIREBOLT 10, MG_SIGHT 1, MG_FIREWALL 5, MG_STONECURSE 1, MG_LIGHTNINGBOLT 4, MG_THUNDERSTORM 1, MG_COLDBOLT 5, MG_FROSTDIVER 1, MG_NAPALMBEAT 1, MG_SRECOVERY 10, SA_ADVANCEDBOOK 5, SA_SEISMICWEAPON 1, WZ_EARTHSPIKE 1, WZ_HEAVENDRIVE 5, SA_FROSTWEAPON 2, SA_DELUGE 3, SA_MAGICROD 1, SA_SPELLBREAKER 3, SA_DISPELL 2, SA_LIGHTNINGLOADER 2, SA_VIOLENTGALE 4, WZ_EARTHSPIKE 5, SA_FROSTWEAPON 5, SA_LIGHTNINGLOADER 3, SA_FLAMELAUNCHER 2, SA_VOLCANO 1, SA_CASTCANCEL 1, SA_FREECAST 4, SA_AUTOSPELL 4]
+    main_skills: [WZ_HEAVENDRIVE, MG_FIREBALL, MG_FIREBOLT, MG_COLDBOLT, MG_LIGHTNINGBOLT]
+    values: sourced
+    sources: ["https://irowiki.org/wiki/Sage", "https://irowiki.org/~himeyasha/skill4/sag.html?10eKaknadxIOagbsrF3eAJy", "https://irowiki.org/w/images/0/0f/EMSkillTree.png"]
+    note: "iRO Wiki 復興後賢者練等：VIT 60-80、INT 80-99、DEX 50-80、LUK 10-30（LUK 點數不足未點）。技能為了三轉魔法改點屬性附加與元素領域，與該頁模擬器不同。"
+  - jobs: [sage]
+    key: spell_fist
+    style: 魔拳
+    name: AGI+INT+VIT+DEX+STR
+    for: "普攻觸發自動念咒的近戰魔法"
+    order: [int 30, agi 25, int 45, agi 40, dex 20, int 60, agi 60, vit 20, dex 30, int 70, agi 70, vit 40, str 28, int 80, agi 80, dex 40, vit 50]
+    skills: [NV_BASIC 9, MG_FIREBOLT 10, MG_LIGHTNINGBOLT 10, MG_SRECOVERY 5, MG_COLDBOLT 10, MG_FIREBALL 7, MG_STONECURSE 1, MG_SIGHT 1, MG_SRECOVERY 10, SA_ADVANCEDBOOK 2, SA_CASTCANCEL 1, SA_FREECAST 4, SA_AUTOSPELL 10, SA_ADVANCEDBOOK 10, SA_FREECAST 10, SA_SEISMICWEAPON 1, SA_FLAMELAUNCHER 1, SA_FROSTWEAPON 1, SA_LIGHTNINGLOADER 2, SA_VIOLENTGALE 4, WZ_EARTHSPIKE 1, WZ_HEAVENDRIVE 5, SA_FLAMELAUNCHER 2, SA_VOLCANO 1, SA_FROSTWEAPON 2]
+    main_skills: [SA_AUTOSPELL, MG_FIREBOLT, MG_LIGHTNINGBOLT, MG_COLDBOLT]
+    values: sourced
+    sources: ["https://irowiki.org/wiki/Sage", "https://irowiki.org/~himeyasha/skill4/sag.html?10GK1IxeAcBakGAgFaf3Jy"]
+    note: "取無靈媒版範圍（STR 30-50、AGI 80-99、VIT 50-80、INT 80-99、DEX 40-60）的低標，STR 差 2 點。該頁提醒沒有迴避裝時不推薦。"
+  - jobs: [sage]
+    key: mage_support
+    style: 輔助
+    name: INT+DEX+VIT
+    for: "屬性附加、魔法效果解除、地元素領域"
+    order: [int 30, dex 20, int 50, dex 30, vit 30, int 60, dex 50, vit 50, int 70, dex 70, vit 65, int 80, dex 80, vit 75, luk 10]
+    skills: [NV_BASIC 9, MG_FIREBOLT 4, MG_FIREBALL 9, MG_SRECOVERY 5, MG_NAPALMBEAT 7, MG_SOULSTRIKE 5, MG_SAFETYWALL 10, MG_STONECURSE 1, MG_SIGHT 1, MG_COLDBOLT 1, MG_LIGHTNINGBOLT 1, MG_SRECOVERY 10, SA_ADVANCEDBOOK 5, SA_SEISMICWEAPON 1, WZ_EARTHSPIKE 1, WZ_HEAVENDRIVE 5, SA_MAGICROD 1, SA_SPELLBREAKER 3, SA_DISPELL 5, SA_FLAMELAUNCHER 2, SA_VOLCANO 3, SA_FROSTWEAPON 2, SA_DELUGE 3, SA_LIGHTNINGLOADER 2, SA_VIOLENTGALE 4, SA_LANDPROTECTOR 5, SA_FLAMELAUNCHER 5, SA_FROSTWEAPON 5, SA_LIGHTNINGLOADER 3]
+    main_skills: [WZ_HEAVENDRIVE, MG_FIREBALL, SA_DISPELL, SA_LANDPROTECTOR, SA_FLAMELAUNCHER, SA_FROSTWEAPON]
+    values: inferred
+    sources: ["https://irowiki.org/classic/Sage", "https://irowiki.org/wiki/Sage"]
+    note: "復興前 WoE 輔助型為 VIT 50-60、INT 70-90、DEX 125 以上；這裡提高 INT、VIT 以便單人練等。"
+  - jobs: [professor]
+    key: elemental
+    style: 元素
+    name: INT+DEX+VIT
+    for: "雙倍投擲魔法箭與崩裂術"
+    default: true
+    order: [int 30, dex 20, int 53, dex 30, int 70, dex 50, vit 20, int 85, dex 60, vit 40, int 99, dex 74, vit 60, vit 66]
+    skills: [NV_BASIC 9, MG_FIREBOLT 4, MG_FIREBALL 10, MG_SRECOVERY 5, MG_FIREBOLT 10, MG_SIGHT 1, MG_FIREWALL 5, MG_STONECURSE 1, MG_LIGHTNINGBOLT 4, MG_THUNDERSTORM 1, MG_COLDBOLT 5, MG_FROSTDIVER 1, MG_NAPALMBEAT 1, MG_SRECOVERY 10, SA_ADVANCEDBOOK 5, SA_SEISMICWEAPON 1, WZ_EARTHSPIKE 1, WZ_HEAVENDRIVE 5, SA_CASTCANCEL 1, SA_FREECAST 4, SA_AUTOSPELL 4, PF_DOUBLECASTING 5, SA_MAGICROD 1, PF_HPCONVERSION 5, SA_FROSTWEAPON 2, SA_DELUGE 3, SA_SPELLBREAKER 3, SA_DISPELL 2, SA_LIGHTNINGLOADER 2, SA_VIOLENTGALE 4, WZ_EARTHSPIKE 5, SA_FROSTWEAPON 5, SA_SEISMICWEAPON 5, SA_LIGHTNINGLOADER 5, SA_FLAMELAUNCHER 2, SA_VOLCANO 1, SA_FREECAST 5, PF_MEMORIZE 1, SA_ADVANCEDBOOK 7]
+    main_skills: [PF_DOUBLECASTING, WZ_HEAVENDRIVE, MG_FIREBOLT, MG_COLDBOLT, MG_LIGHTNINGBOLT, PF_HPCONVERSION]
+    values: sourced
+    sources: ["https://irowiki.org/wiki/Sage", "https://irowiki.org/wiki/Scholar", "https://irowiki.org/classic/Scholar", "https://irowiki.org/w/images/0/0f/EMSkillTree.png"]
+    note: "數值沿用 iRO Wiki 賢者練等範圍；雙倍投擲加魔法箭的打法來自 Classic（復興前）INT/DEX 型。"
+  - jobs: [professor]
+    key: spell_fist
+    style: 魔拳
+    name: AGI+INT+VIT+DEX+STR
+    for: "自動念咒加雙倍投擲的近戰魔法"
+    order: [int 30, agi 25, int 45, agi 40, dex 20, int 60, agi 60, vit 20, dex 30, int 70, agi 70, vit 40, str 28, int 80, agi 80, dex 40, vit 50, agi 85]
+    skills: [NV_BASIC 9, MG_FIREBOLT 10, MG_LIGHTNINGBOLT 10, MG_SRECOVERY 5, MG_COLDBOLT 10, MG_FIREBALL 7, MG_STONECURSE 1, MG_SIGHT 1, MG_SRECOVERY 10, SA_ADVANCEDBOOK 2, SA_CASTCANCEL 1, SA_FREECAST 4, SA_AUTOSPELL 10, PF_DOUBLECASTING 5, SA_ADVANCEDBOOK 10, SA_FREECAST 10, SA_SEISMICWEAPON 1, SA_FLAMELAUNCHER 1, SA_FROSTWEAPON 1, SA_LIGHTNINGLOADER 2, SA_VIOLENTGALE 4, SA_DRAGONOLOGY 5, SA_MAGICROD 1, PF_HPCONVERSION 5, WZ_EARTHSPIKE 1, WZ_HEAVENDRIVE 5, SA_FLAMELAUNCHER 2, SA_VOLCANO 1, SA_FROSTWEAPON 2, SA_DELUGE 3, PF_MEMORIZE 1]
+    main_skills: [SA_AUTOSPELL, PF_DOUBLECASTING, MG_FIREBOLT, MG_LIGHTNINGBOLT, MG_COLDBOLT]
+    values: sourced
+    sources: ["https://irowiki.org/wiki/Sage", "https://irowiki.org/classic/Scholar", "https://wiki.muhro.eu/The_Complete_Elemental_Master_Guide_by_Goldie"]
+    note: "Goldie 建議走魔力拳要點滿自動念咒 10、雙倍投擲 5、龍知識 5。"
+  - jobs: [professor]
+    key: mage_support
+    style: 輔助
+    name: INT+DEX+VIT
+    for: "補 SP、魔法效果解除、地元素領域"
+    order: [int 30, dex 20, int 50, dex 30, vit 30, int 60, dex 50, vit 50, int 70, dex 70, vit 65, int 80, dex 80, vit 75, luk 10, vit 80]
+    skills: [NV_BASIC 9, MG_FIREBOLT 4, MG_FIREBALL 9, MG_SRECOVERY 5, MG_NAPALMBEAT 7, MG_SOULSTRIKE 5, MG_SAFETYWALL 10, MG_STONECURSE 1, MG_SIGHT 1, MG_COLDBOLT 1, MG_LIGHTNINGBOLT 1, MG_SRECOVERY 10, SA_ADVANCEDBOOK 5, SA_SEISMICWEAPON 1, WZ_EARTHSPIKE 1, WZ_HEAVENDRIVE 5, SA_MAGICROD 1, PF_HPCONVERSION 5, SA_SPELLBREAKER 3, SA_DISPELL 5, SA_FLAMELAUNCHER 2, SA_VOLCANO 3, SA_FROSTWEAPON 2, SA_DELUGE 3, SA_LIGHTNINGLOADER 2, SA_VIOLENTGALE 4, SA_LANDPROTECTOR 5, SA_MAGICROD 3, PF_SOULCHANGE 1, PF_FOGWALL 1, SA_ADVANCEDBOOK 9, SA_DRAGONOLOGY 4, PF_SPIDERWEB 1, SA_CASTCANCEL 5, PF_SOULBURN 4]
+    main_skills: [WZ_HEAVENDRIVE, MG_FIREBALL, PF_HPCONVERSION, PF_SOULCHANGE, SA_DISPELL, SA_LANDPROTECTOR, PF_SPIDERWEB]
+    values: inferred
+    sources: ["https://irowiki.org/classic/Scholar", "https://irowiki.org/wiki/Sorcerer"]
+    note: "Classic（復興前）VIT/DEX 輔助型幾乎不點 INT；這裡保留 INT 80 讓角色能單獨打怪。"
+  - jobs: [sorcerer]
+    key: elemental
+    style: 元素
+    name: INT+DEX+VIT+AGI
+    for: "先把箭術灌進普攻，超自然波與鑽石星塵備用"
+    default: true
+    order: [int 30, dex 20, int 53, dex 30, int 70, dex 50, vit 20, int 85, dex 60, vit 40, int 99, dex 74, vit 60, dex 100, int 110, dex 120, vit 80, int 120, agi 40, int 130, vit 90, dex 130, agi 70, vit 100, agi 90, luk 30]
+    skills: [NV_BASIC 9, MG_FIREBOLT 4, MG_FIREBALL 10, MG_SRECOVERY 5, MG_FIREBOLT 10, MG_SIGHT 1, MG_FIREWALL 5, MG_STONECURSE 1, MG_LIGHTNINGBOLT 4, MG_THUNDERSTORM 1, MG_COLDBOLT 5, MG_FROSTDIVER 1, MG_NAPALMBEAT 1, MG_SRECOVERY 10, SA_ADVANCEDBOOK 5, SA_SEISMICWEAPON 1, WZ_EARTHSPIKE 1, WZ_HEAVENDRIVE 5, SA_FROSTWEAPON 2, SA_DELUGE 3, SA_MAGICROD 1, SA_SPELLBREAKER 3, SA_DISPELL 2, SA_LIGHTNINGLOADER 2, SA_VIOLENTGALE 4, WZ_EARTHSPIKE 5, SA_FROSTWEAPON 5, SA_LIGHTNINGLOADER 3, SA_FLAMELAUNCHER 2, SA_VOLCANO 1, SA_CASTCANCEL 1, SA_FREECAST 4, SA_AUTOSPELL 4, SO_SPELLFIST 10, SO_PSYCHIC_WAVE 5, SO_DIAMONDDUST 5, SO_VARETYR_SPEAR 3, SO_EL_ANALYSIS 1, SO_EL_CONTROL 1, SO_SUMMON_VENTUS 3, SO_VARETYR_SPEAR 10, SO_EARTHGRAVE 5, SO_STRIKING 5, SO_SUMMON_AQUA 3, SO_SUMMON_TERA 3, SO_WARMER 3, SO_SUMMON_AGNI 3, SO_EL_CONTROL 3, SO_EL_SYMPATHY 5, SO_EL_CURE 1, SO_EL_CONTROL 4, SO_WIND_INSIGNIA 3]
+    main_skills: [SO_SPELLFIST, SO_PSYCHIC_WAVE, SO_DIAMONDDUST, SO_VARETYR_SPEAR, SO_EARTHGRAVE, SO_SUMMON_VENTUS]
+    values: sourced
+    sources: ["https://irowiki.org/wiki/Sorcerer", "https://wiki.muhro.eu/Apple_EM_Guide_for_Dummies", "https://irowiki.org/w/images/0/0f/EMSkillTree.png"]
+    note: "INT 130、DEX 125-130 各來源一致；VIT 有兩說：iRO Wiki 60-72、Apple 100，單人打怪取 100。iRO Wiki 提醒此型吃裝備；召喚精靈要消耗道具。"
+  - jobs: [sorcerer]
+    key: spell_fist
+    style: 魔拳
+    name: INT+DEX+AGI+VIT+LUK
+    for: "魔法箭灌進普攻的單體近戰"
+    order: [int 30, agi 25, int 45, agi 40, dex 20, int 60, agi 60, vit 20, dex 30, int 70, agi 70, vit 40, str 28, int 80, agi 80, dex 40, vit 50, agi 100, int 100, vit 70, int 120, dex 80, agi 110, vit 90, dex 100, int 125, dex 120, vit 97, luk 60]
+    skills: [NV_BASIC 9, MG_FIREBOLT 10, MG_LIGHTNINGBOLT 10, MG_SRECOVERY 5, MG_COLDBOLT 10, MG_FIREBALL 7, MG_STONECURSE 1, MG_SIGHT 1, MG_SRECOVERY 10, SA_ADVANCEDBOOK 2, SA_CASTCANCEL 1, SA_FREECAST 4, SA_AUTOSPELL 10, SA_ADVANCEDBOOK 10, SA_FREECAST 10, SA_SEISMICWEAPON 1, SA_FLAMELAUNCHER 1, SA_FROSTWEAPON 1, SA_LIGHTNINGLOADER 2, SA_VIOLENTGALE 4, WZ_EARTHSPIKE 1, WZ_HEAVENDRIVE 5, SA_FLAMELAUNCHER 2, SA_VOLCANO 1, SA_FROSTWEAPON 2, SO_SPELLFIST 10, SO_STRIKING 5, SO_VARETYR_SPEAR 3, SO_EL_ANALYSIS 1, SO_EL_CONTROL 1, SO_SUMMON_VENTUS 3, SO_WIND_INSIGNIA 3, SO_WARMER 3, SO_SUMMON_AGNI 3, SO_FIRE_INSIGNIA 3, SO_EL_CONTROL 3, SO_EL_SYMPATHY 5, SO_VARETYR_SPEAR 10, SO_CLOUD_KILL 5, SO_POISON_BUSTER 5, SO_EL_CURE 1, SO_EL_CONTROL 4, SO_ELEMENTAL_SHIELD 5, SO_FIREWALK 3]
+    main_skills: [SO_SPELLFIST, MG_FIREBOLT, MG_LIGHTNINGBOLT, MG_COLDBOLT, SO_STRIKING, SO_SUMMON_VENTUS, SO_WIND_INSIGNIA]
+    values: sourced
+    sources: ["https://irowiki.org/wiki/Sorcerer", "https://wiki.muhro.eu/The_Complete_Elemental_Master_Guide_by_Goldie"]
+    note: "iRO Wiki 範圍：AGI 100-120、VIT 90-100、INT 120-125、DEX 120-125、STR 或 LUK 1-60。"
+  - jobs: [sorcerer]
+    key: mage_support
+    style: 輔助
+    name: DEX+VIT+INT+AGI+LUK
+    for: "打擊強化、加熱術、極限空虛等輔助"
+    order: [int 30, dex 20, int 50, dex 30, vit 30, int 60, dex 50, vit 50, int 70, dex 70, vit 65, int 80, dex 80, vit 75, luk 10, dex 100, vit 100, dex 120, int 90, agi 50, vit 110, luk 50, str 40, vit 120, agi 90, luk 90, str 70]
+    skills: [NV_BASIC 9, MG_FIREBOLT 4, MG_FIREBALL 9, MG_SRECOVERY 5, MG_NAPALMBEAT 7, MG_SOULSTRIKE 5, MG_SAFETYWALL 10, MG_STONECURSE 1, MG_SIGHT 1, MG_COLDBOLT 1, MG_LIGHTNINGBOLT 1, MG_SRECOVERY 10, SA_ADVANCEDBOOK 5, SA_SEISMICWEAPON 1, WZ_EARTHSPIKE 1, WZ_HEAVENDRIVE 5, SA_MAGICROD 1, SA_SPELLBREAKER 3, SA_DISPELL 5, SA_FLAMELAUNCHER 2, SA_VOLCANO 3, SA_FROSTWEAPON 2, SA_DELUGE 3, SA_LIGHTNINGLOADER 2, SA_VIOLENTGALE 4, SA_LANDPROTECTOR 5, SA_FLAMELAUNCHER 5, SA_FROSTWEAPON 5, SA_LIGHTNINGLOADER 3, SO_PSYCHIC_WAVE 5, SO_STRIKING 5, SO_WARMER 5, SO_ARRULLO 5, SO_VACUUM_EXTREME 5, SO_DIAMONDDUST 5, SO_VARETYR_SPEAR 3, SO_EL_ANALYSIS 1, SO_EL_CONTROL 1, SO_SUMMON_VENTUS 3, SO_SUMMON_AQUA 3, SO_SUMMON_AGNI 3, SO_EL_CONTROL 3, SO_EL_SYMPATHY 5, SO_WATER_INSIGNIA 3, SO_FIRE_INSIGNIA 3, SO_WIND_INSIGNIA 3, SO_ELEMENTAL_SHIELD 5, SO_EL_CURE 1, SO_EL_CONTROL 4, SO_EL_ANALYSIS 2, SO_VARETYR_SPEAR 4]
+    main_skills: [SO_PSYCHIC_WAVE, SO_DIAMONDDUST, SO_STRIKING, SO_WARMER, SO_ARRULLO, SO_VACUUM_EXTREME, SA_DISPELL, SA_LANDPROTECTOR]
+    values: sourced
+    sources: ["https://irowiki.org/wiki/Sorcerer"]
+    note: "iRO Wiki 輔助／召喚型：VIT 95-120、INT 40-90、DEX 100-120、LUK 30-100；技能名單來自該頁，等級為推定。"
+  - jobs: [sorcerer_t]
+    key: elemental
+    style: 元素
+    name: INT+DEX+VIT+AGI
+    for: "先把箭術灌進普攻，超自然波與鑽石星塵備用"
+    default: true
+    order: [int 30, dex 20, int 53, dex 30, int 70, dex 50, vit 20, int 85, dex 60, vit 40, int 99, dex 74, vit 60, dex 100, int 110, dex 120, vit 80, int 120, agi 40, int 130, vit 90, dex 130, agi 70, vit 100, agi 90, luk 30]
+    skills: [NV_BASIC 9, MG_FIREBOLT 4, MG_FIREBALL 10, MG_SRECOVERY 5, MG_FIREBOLT 10, MG_SIGHT 1, MG_FIREWALL 5, MG_STONECURSE 1, MG_LIGHTNINGBOLT 4, MG_THUNDERSTORM 1, MG_COLDBOLT 5, MG_FROSTDIVER 1, MG_NAPALMBEAT 1, MG_SRECOVERY 10, SA_ADVANCEDBOOK 5, SA_SEISMICWEAPON 1, WZ_EARTHSPIKE 1, WZ_HEAVENDRIVE 5, SA_CASTCANCEL 1, SA_FREECAST 4, SA_AUTOSPELL 4, PF_DOUBLECASTING 5, SA_MAGICROD 1, PF_HPCONVERSION 5, SA_FROSTWEAPON 2, SA_DELUGE 3, SA_SPELLBREAKER 3, SA_DISPELL 2, SA_LIGHTNINGLOADER 2, SA_VIOLENTGALE 4, WZ_EARTHSPIKE 5, SA_FROSTWEAPON 5, SA_SEISMICWEAPON 5, SA_LIGHTNINGLOADER 5, SA_FLAMELAUNCHER 2, SA_VOLCANO 1, SA_FREECAST 5, PF_MEMORIZE 1, SA_ADVANCEDBOOK 7, SO_SPELLFIST 10, SO_PSYCHIC_WAVE 5, SO_DIAMONDDUST 5, SO_VARETYR_SPEAR 3, SO_EL_ANALYSIS 1, SO_EL_CONTROL 1, SO_SUMMON_VENTUS 3, SO_VARETYR_SPEAR 10, SO_EARTHGRAVE 5, SO_STRIKING 5, SO_SUMMON_AQUA 3, SO_SUMMON_TERA 3, SO_WARMER 3, SO_SUMMON_AGNI 3, SO_EL_CONTROL 3, SO_EL_SYMPATHY 5, SO_EL_CURE 1, SO_EL_CONTROL 4, SO_WIND_INSIGNIA 3]
+    main_skills: [SO_SPELLFIST, SO_PSYCHIC_WAVE, SO_DIAMONDDUST, SO_VARETYR_SPEAR, SO_EARTHGRAVE, SO_SUMMON_VENTUS]
+    values: sourced
+    sources: ["https://irowiki.org/wiki/Sorcerer", "https://wiki.muhro.eu/Apple_EM_Guide_for_Dummies", "https://irowiki.org/w/images/0/0f/EMSkillTree.png"]
+    note: "INT 130、DEX 125-130 各來源一致；VIT 有兩說：iRO Wiki 60-72、Apple 100，單人打怪取 100。iRO Wiki 提醒此型吃裝備；召喚精靈要消耗道具。"
+  - jobs: [sorcerer_t]
+    key: spell_fist
+    style: 魔拳
+    name: INT+DEX+AGI+VIT+LUK
+    for: "魔法箭灌進普攻的單體近戰"
+    order: [int 30, agi 25, int 45, agi 40, dex 20, int 60, agi 60, vit 20, dex 30, int 70, agi 70, vit 40, str 28, int 80, agi 80, dex 40, vit 50, agi 100, int 100, vit 70, int 120, dex 80, agi 110, vit 90, dex 100, int 125, dex 120, vit 97, luk 60]
+    skills: [NV_BASIC 9, MG_FIREBOLT 10, MG_LIGHTNINGBOLT 10, MG_SRECOVERY 5, MG_COLDBOLT 10, MG_FIREBALL 7, MG_STONECURSE 1, MG_SIGHT 1, MG_SRECOVERY 10, SA_ADVANCEDBOOK 2, SA_CASTCANCEL 1, SA_FREECAST 4, SA_AUTOSPELL 10, PF_DOUBLECASTING 5, SA_ADVANCEDBOOK 10, SA_FREECAST 10, SA_SEISMICWEAPON 1, SA_FLAMELAUNCHER 1, SA_FROSTWEAPON 1, SA_LIGHTNINGLOADER 2, SA_VIOLENTGALE 4, SA_DRAGONOLOGY 5, SA_MAGICROD 1, PF_HPCONVERSION 5, WZ_EARTHSPIKE 1, WZ_HEAVENDRIVE 5, SA_FLAMELAUNCHER 2, SA_VOLCANO 1, SA_FROSTWEAPON 2, SA_DELUGE 3, PF_MEMORIZE 1, SO_SPELLFIST 10, SO_STRIKING 5, SO_VARETYR_SPEAR 3, SO_EL_ANALYSIS 1, SO_EL_CONTROL 1, SO_SUMMON_VENTUS 3, SO_WIND_INSIGNIA 3, SO_WARMER 3, SO_SUMMON_AGNI 3, SO_FIRE_INSIGNIA 3, SO_EL_CONTROL 3, SO_EL_SYMPATHY 5, SO_VARETYR_SPEAR 10, SO_CLOUD_KILL 5, SO_POISON_BUSTER 5, SO_EL_CURE 1, SO_EL_CONTROL 4, SO_ELEMENTAL_SHIELD 5, SO_FIREWALK 3]
+    main_skills: [PF_DOUBLECASTING, SO_SPELLFIST, MG_FIREBOLT, MG_LIGHTNINGBOLT, MG_COLDBOLT, SO_STRIKING, SO_SUMMON_VENTUS, SO_WIND_INSIGNIA]
+    values: sourced
+    sources: ["https://irowiki.org/wiki/Sorcerer", "https://wiki.muhro.eu/The_Complete_Elemental_Master_Guide_by_Goldie"]
+    note: "iRO Wiki 範圍：AGI 100-120、VIT 90-100、INT 120-125、DEX 120-125、STR 或 LUK 1-60。"
+  - jobs: [sorcerer_t]
+    key: mage_support
+    style: 輔助
+    name: DEX+VIT+INT+AGI+LUK
+    for: "打擊強化、加熱術、極限空虛等輔助"
+    order: [int 30, dex 20, int 50, dex 30, vit 30, int 60, dex 50, vit 50, int 70, dex 70, vit 65, int 80, dex 80, vit 75, luk 10, dex 100, vit 100, dex 120, int 90, agi 50, vit 110, luk 50, str 40, vit 120, agi 90, luk 90, str 70]
+    skills: [NV_BASIC 9, MG_FIREBOLT 4, MG_FIREBALL 9, MG_SRECOVERY 5, MG_NAPALMBEAT 7, MG_SOULSTRIKE 5, MG_SAFETYWALL 10, MG_STONECURSE 1, MG_SIGHT 1, MG_COLDBOLT 1, MG_LIGHTNINGBOLT 1, MG_SRECOVERY 10, SA_ADVANCEDBOOK 5, SA_SEISMICWEAPON 1, WZ_EARTHSPIKE 1, WZ_HEAVENDRIVE 5, SA_MAGICROD 1, PF_HPCONVERSION 5, SA_SPELLBREAKER 3, SA_DISPELL 5, SA_FLAMELAUNCHER 2, SA_VOLCANO 3, SA_FROSTWEAPON 2, SA_DELUGE 3, SA_LIGHTNINGLOADER 2, SA_VIOLENTGALE 4, SA_LANDPROTECTOR 5, SA_MAGICROD 3, PF_SOULCHANGE 1, PF_FOGWALL 1, SA_ADVANCEDBOOK 9, SA_DRAGONOLOGY 4, PF_SPIDERWEB 1, SA_CASTCANCEL 5, PF_SOULBURN 4, SO_PSYCHIC_WAVE 5, SO_STRIKING 5, SO_WARMER 5, SO_ARRULLO 5, SO_VACUUM_EXTREME 5, SO_DIAMONDDUST 5, SO_VARETYR_SPEAR 3, SO_EL_ANALYSIS 1, SO_EL_CONTROL 1, SO_SUMMON_VENTUS 3, SO_SUMMON_AQUA 3, SO_SUMMON_AGNI 3, SO_EL_CONTROL 3, SO_EL_SYMPATHY 5, SO_WATER_INSIGNIA 3, SO_FIRE_INSIGNIA 3, SO_WIND_INSIGNIA 3, SO_ELEMENTAL_SHIELD 5, SO_EL_CURE 1, SO_EL_CONTROL 4, SO_EL_ANALYSIS 2, SO_VARETYR_SPEAR 4]
+    main_skills: [SO_PSYCHIC_WAVE, SO_DIAMONDDUST, SO_STRIKING, SO_WARMER, SO_ARRULLO, SO_VACUUM_EXTREME, SA_DISPELL, SA_LANDPROTECTOR]
+    values: sourced
+    sources: ["https://irowiki.org/wiki/Sorcerer"]
+    note: "iRO Wiki 輔助／召喚型：VIT 95-120、INT 40-90、DEX 100-120、LUK 30-100；技能名單來自該頁，等級為推定。"
+  - jobs: [elemental_master]
+    key: elemental
+    style: 元素
+    name: INT+DEX+VIT+AGI
+    for: "鑽石風暴與大地驅動等五系範圍"
+    default: true
+    order: [int 30, dex 20, int 53, dex 30, int 70, dex 50, vit 20, int 85, dex 60, vit 40, int 99, dex 74, vit 60, dex 100, int 110, dex 120, vit 80, int 120, agi 40, int 130, vit 90, dex 130, agi 70, vit 100, agi 90, luk 30]
+    traits: [spl 60, con 40, spl 110, con 110, wis 72]
+    skills: [NV_BASIC 9, MG_FIREBOLT 4, MG_FIREBALL 10, MG_SRECOVERY 5, MG_FIREBOLT 10, MG_SIGHT 1, MG_FIREWALL 5, MG_STONECURSE 1, MG_LIGHTNINGBOLT 4, MG_THUNDERSTORM 1, MG_COLDBOLT 5, MG_FROSTDIVER 1, MG_NAPALMBEAT 1, MG_SRECOVERY 10, SA_ADVANCEDBOOK 5, SA_SEISMICWEAPON 1, WZ_EARTHSPIKE 1, WZ_HEAVENDRIVE 5, SA_CASTCANCEL 1, SA_FREECAST 4, SA_AUTOSPELL 4, PF_DOUBLECASTING 5, SA_MAGICROD 1, PF_HPCONVERSION 5, SA_FROSTWEAPON 2, SA_DELUGE 3, SA_SPELLBREAKER 3, SA_DISPELL 2, SA_LIGHTNINGLOADER 2, SA_VIOLENTGALE 4, WZ_EARTHSPIKE 5, SA_FROSTWEAPON 5, SA_SEISMICWEAPON 5, SA_LIGHTNINGLOADER 5, SA_FLAMELAUNCHER 2, SA_VOLCANO 1, SA_FREECAST 5, PF_MEMORIZE 1, SA_ADVANCEDBOOK 7, SO_SPELLFIST 10, SO_PSYCHIC_WAVE 5, SO_DIAMONDDUST 5, SO_VARETYR_SPEAR 3, SO_EL_ANALYSIS 1, SO_EL_CONTROL 1, SO_SUMMON_VENTUS 3, SO_VARETYR_SPEAR 10, SO_EARTHGRAVE 5, SO_STRIKING 5, SO_SUMMON_AQUA 3, SO_SUMMON_TERA 3, SO_WARMER 3, SO_SUMMON_AGNI 3, SO_EL_CONTROL 3, SO_EL_SYMPATHY 5, SO_EL_CURE 1, SO_EL_CONTROL 4, SO_WIND_INSIGNIA 3, EM_MAGIC_BOOK_M 2, EM_DIAMOND_STORM 5, EM_ELEMENTAL_SPIRIT_M 1, EM_SUMMON_ELEMENTAL_DILUVIO 1, EM_TERRA_DRIVE 5, EM_LIGHTNING_LAND 5, EM_CONFLAGRATION 5, EM_VENOM_SWAMP 5, EM_MAGIC_BOOK_M 5, EM_SPELL_ENCHANTING 5, EM_PSYCHIC_STREAM 5, EM_MAGIC_BOOK_M 10, EM_SUMMON_ELEMENTAL_TERREMOTUS 1, EM_SUMMON_ELEMENTAL_ARDOR 1, EM_SUMMON_ELEMENTAL_PROCELLA 1, EM_SUMMON_ELEMENTAL_SERPENS 1, EM_ELEMENTAL_SPIRIT_M 5, EM_ELEMENTAL_BUSTER 4]
+    main_skills: [EM_DIAMOND_STORM, EM_TERRA_DRIVE, EM_LIGHTNING_LAND, EM_CONFLAGRATION, EM_VENOM_SWAMP, EM_PSYCHIC_STREAM, EM_SPELL_ENCHANTING, EM_SUMMON_ELEMENTAL_DILUVIO, SO_PSYCHIC_WAVE]
+    values: sourced
+    sources: ['https://forum.gamer.com.tw/C.php?bsn=4212&snA=440418', "https://wiki.muhro.eu/Lxna's_Elemental_Master_of_Puppets_Build_Guide", "https://wiki.muhro.eu/The_Complete_Elemental_Master_Guide_by_Goldie", "https://irowiki.org/wiki/Sorcerer"]
+    note: "特性總點數 292（275 級表列 285 加轉職 7）。Lxna：INT 130、DEX 130、VIT 100、AGI 78、STR 59、SPL 110、CON 110、WIS 72（私服）；這裡把 STR 換成 AGI、LUK。"
+  - jobs: [elemental_master]
+    key: spell_fist
+    style: 魔拳
+    name: INT+DEX+AGI+VIT+LUK
+    for: "魔力拳近戰，單體輸出"
+    order: [int 30, agi 25, int 45, agi 40, dex 20, int 60, agi 60, vit 20, dex 30, int 70, agi 70, vit 40, str 28, int 80, agi 80, dex 40, vit 50, agi 100, int 100, vit 70, int 120, dex 80, agi 110, vit 90, dex 100, int 125, dex 120, vit 97, luk 60]
+    traits: [spl 60, con 40, spl 110, con 110, sta 72]
+    skills: [NV_BASIC 9, MG_FIREBOLT 10, MG_LIGHTNINGBOLT 10, MG_SRECOVERY 5, MG_COLDBOLT 10, MG_FIREBALL 7, MG_STONECURSE 1, MG_SIGHT 1, MG_SRECOVERY 10, SA_ADVANCEDBOOK 2, SA_CASTCANCEL 1, SA_FREECAST 4, SA_AUTOSPELL 10, PF_DOUBLECASTING 5, SA_ADVANCEDBOOK 10, SA_FREECAST 10, SA_SEISMICWEAPON 1, SA_FLAMELAUNCHER 1, SA_FROSTWEAPON 1, SA_LIGHTNINGLOADER 2, SA_VIOLENTGALE 4, SA_DRAGONOLOGY 5, SA_MAGICROD 1, PF_HPCONVERSION 5, WZ_EARTHSPIKE 1, WZ_HEAVENDRIVE 5, SA_FLAMELAUNCHER 2, SA_VOLCANO 1, SA_FROSTWEAPON 2, SA_DELUGE 3, PF_MEMORIZE 1, SO_SPELLFIST 10, SO_STRIKING 5, SO_VARETYR_SPEAR 3, SO_EL_ANALYSIS 1, SO_EL_CONTROL 1, SO_SUMMON_VENTUS 3, SO_WIND_INSIGNIA 3, SO_WARMER 3, SO_SUMMON_AGNI 3, SO_FIRE_INSIGNIA 3, SO_EL_CONTROL 3, SO_EL_SYMPATHY 5, SO_VARETYR_SPEAR 10, SO_CLOUD_KILL 5, SO_POISON_BUSTER 5, SO_EL_CURE 1, SO_EL_CONTROL 4, SO_ELEMENTAL_SHIELD 5, SO_FIREWALK 3, EM_MAGIC_BOOK_M 5, EM_SPELL_ENCHANTING 5, EM_LIGHTNING_LAND 5, EM_ELEMENTAL_SPIRIT_M 1, EM_SUMMON_ELEMENTAL_PROCELLA 1, EM_CONFLAGRATION 5, EM_SUMMON_ELEMENTAL_ARDOR 1, EM_MAGIC_BOOK_M 10, EM_DIAMOND_STORM 5, EM_TERRA_DRIVE 5, EM_VENOM_SWAMP 5, EM_PSYCHIC_STREAM 5, EM_ELEMENTAL_SPIRIT_M 10, EM_ELEMENTAL_VEIL 2]
+    main_skills: [SO_SPELLFIST, PF_DOUBLECASTING, MG_FIREBOLT, MG_LIGHTNINGBOLT, MG_COLDBOLT, EM_SPELL_ENCHANTING, EM_SUMMON_ELEMENTAL_PROCELLA, EM_LIGHTNING_LAND]
+    values: sourced
+    sources: ['https://forum.gamer.com.tw/C.php?bsn=4212&snA=440418', "https://irowiki.org/wiki/Sorcerer", "https://wiki.muhro.eu/The_Complete_Elemental_Master_Guide_by_Goldie", "https://wiki.muhro.eu/Elemental_Master"]
+    note: "特性總點數 292（275 級表列 285 加轉職 7）。來源分歧：Goldie 的四轉魔力拳為 AGI 130、INT 130、VIT 110、DEX 0，iRO Wiki 為 DEX 120-125；素質在 200 級已點完且不重置，沿用後者。"
+  - jobs: [elemental_master]
+    key: mage_support
+    style: 輔助
+    name: DEX+VIT+INT+AGI+LUK
+    for: "補 AP、咒力賦予的隊伍輔助"
+    order: [int 30, dex 20, int 50, dex 30, vit 30, int 60, dex 50, vit 50, int 70, dex 70, vit 65, int 80, dex 80, vit 75, luk 10, dex 100, vit 100, dex 120, int 90, agi 50, vit 110, luk 50, str 40, vit 120, agi 90, luk 90, str 70]
+    traits: [wis 50, spl 50, sta 72, wis 110, spl 110]
+    skills: [NV_BASIC 9, MG_FIREBOLT 4, MG_FIREBALL 9, MG_SRECOVERY 5, MG_NAPALMBEAT 7, MG_SOULSTRIKE 5, MG_SAFETYWALL 10, MG_STONECURSE 1, MG_SIGHT 1, MG_COLDBOLT 1, MG_LIGHTNINGBOLT 1, MG_SRECOVERY 10, SA_ADVANCEDBOOK 5, SA_SEISMICWEAPON 1, WZ_EARTHSPIKE 1, WZ_HEAVENDRIVE 5, SA_MAGICROD 1, PF_HPCONVERSION 5, SA_SPELLBREAKER 3, SA_DISPELL 5, SA_FLAMELAUNCHER 2, SA_VOLCANO 3, SA_FROSTWEAPON 2, SA_DELUGE 3, SA_LIGHTNINGLOADER 2, SA_VIOLENTGALE 4, SA_LANDPROTECTOR 5, SA_MAGICROD 3, PF_SOULCHANGE 1, PF_FOGWALL 1, SA_ADVANCEDBOOK 9, SA_DRAGONOLOGY 4, PF_SPIDERWEB 1, SA_CASTCANCEL 5, PF_SOULBURN 4, SO_PSYCHIC_WAVE 5, SO_STRIKING 5, SO_WARMER 5, SO_ARRULLO 5, SO_VACUUM_EXTREME 5, SO_DIAMONDDUST 5, SO_VARETYR_SPEAR 3, SO_EL_ANALYSIS 1, SO_EL_CONTROL 1, SO_SUMMON_VENTUS 3, SO_SUMMON_AQUA 3, SO_SUMMON_AGNI 3, SO_EL_CONTROL 3, SO_EL_SYMPATHY 5, SO_WATER_INSIGNIA 3, SO_FIRE_INSIGNIA 3, SO_WIND_INSIGNIA 3, SO_ELEMENTAL_SHIELD 5, SO_EL_CURE 1, SO_EL_CONTROL 4, SO_EL_ANALYSIS 2, SO_VARETYR_SPEAR 4, EM_MAGIC_BOOK_M 2, EM_DIAMOND_STORM 5, EM_ELEMENTAL_SPIRIT_M 1, EM_SUMMON_ELEMENTAL_DILUVIO 1, EM_MAGIC_BOOK_M 5, EM_SPELL_ENCHANTING 5, EM_ACTIVITY_BURN 5, EM_INCREASING_ACTIVITY 5, EM_CONFLAGRATION 5, EM_SUMMON_ELEMENTAL_ARDOR 1, EM_ELEMENTAL_SPIRIT_M 3, EM_ELEMENTAL_VEIL 5, EM_LIGHTNING_LAND 3, EM_TERRA_DRIVE 3, EM_VENOM_SWAMP 3, EM_PSYCHIC_STREAM 5, EM_MAGIC_BOOK_M 10]
+    main_skills: [EM_DIAMOND_STORM, EM_CONFLAGRATION, EM_SPELL_ENCHANTING, EM_INCREASING_ACTIVITY, EM_ACTIVITY_BURN, SO_STRIKING, SA_LANDPROTECTOR, EM_PSYCHIC_STREAM]
+    values: inferred
+    sources: ['https://forum.gamer.com.tw/C.php?bsn=4212&snA=440418', "https://irowiki.org/wiki/Sorcerer", "https://wiki.muhro.eu/Lxna's_Elemental_Master_of_Puppets_Build_Guide"]
+    note: "特性總點數 292（275 級表列 285 加轉職 7）。找不到四轉輔助型的特性數值，WIS、SPL、STA 為推定。"
+  - jobs: [acolyte, acolyte_high]
+    key: exorcist
+    style: 驅魔
+    name: INT+DEX+VIT
+    for: "神聖之光打怪，治癒術打不死系"
+    default: true
+    order: [int 30, dex 15, int 50, dex 24, vit 20, int 70, dex 45, vit 35, int 90, dex 60, vit 50, int 99, dex 70, vit 60, luk 17]
+    skills: [NV_BASIC 9, AL_HEAL 5, AL_RUWACH 1, AL_TELEPORT 2, AL_DP 5, AL_BLESSING 10, AL_HEAL 10, AL_INCAGI 10, AL_ANGELUS 4, AL_HOLYWATER 1, AL_CURE 1, AL_WARP 4, AL_PNEUMA 1]
+    main_skills: [AL_HOLYLIGHT, AL_HEAL, AL_BLESSING, AL_INCAGI]
+    values: sourced
+    sources: ["https://irowiki.org/wiki/Acolyte", "https://irowiki.org/wiki/Priest", "https://irowiki.org/w/images/d/db/Ado_SkillBuild.png"]
+    note: "神聖之光是任務技能，不能用技能點學，要先完成 NPC 任務。預設配合祭司線；目標是武僧請改選「連技」。INT 50／VIT 20／DEX 24 為 iRO Wiki 40 級建議，技能等級照該站大主教技能圖。"
+  - jobs: [acolyte, acolyte_high]
+    key: support
+    style: 輔助
+    name: INT+VIT+DEX
+    for: "治癒、賜福、加速，跟隊練等"
+    order: [int 30, vit 15, int 50, dex 24, vit 40, int 70, vit 60, int 90, dex 40, vit 75, int 99, vit 85, luk 14]
+    skills: [NV_BASIC 9, AL_HEAL 5, AL_RUWACH 1, AL_TELEPORT 2, AL_DP 5, AL_BLESSING 10, AL_HEAL 10, AL_INCAGI 10, AL_ANGELUS 4, AL_HOLYWATER 1, AL_CURE 1, AL_WARP 4, AL_PNEUMA 1]
+    main_skills: [AL_HEAL, AL_HOLYLIGHT, AL_BLESSING, AL_INCAGI, AL_ANGELUS]
+    values: sourced
+    sources: ["https://irowiki.org/wiki/Acolyte", "https://irowiki.org/wiki/Priest", "https://irowiki.org/w/images/d/db/Ado_SkillBuild.png"]
+    note: "神聖之光是任務技能，不能用技能點學，要先完成 NPC 任務。單人打怪很慢，iRO Wiki 不建議用全輔助單練。"
+  - jobs: [acolyte, acolyte_high]
+    key: battle
+    style: 戰牧
+    name: AGI+STR+VIT+DEX+INT
+    for: "拿鈍器普攻，自補自加速"
+    order: [str 20, agi 20, dex 15, str 30, agi 40, int 16, dex 20, str 50, agi 60, int 30, vit 25, dex 40, str 70, agi 80, int 40, vit 50, luk 16]
+    skills: [NV_BASIC 9, AL_HEAL 3, AL_DP 5, AL_BLESSING 5, AL_INCAGI 5, AL_RUWACH 1, AL_TELEPORT 2, AL_HEAL 10, AL_BLESSING 10, AL_INCAGI 10, AL_HOLYWATER 1, AL_ANGELUS 2, AL_DEMONBANE 8]
+    main_skills: [AL_HEAL, AL_BLESSING, AL_INCAGI]
+    values: sourced
+    sources: ["https://irowiki.org/wiki/Acolyte", "https://irowiki.org/wiki/Priest"]
+    note: "STR 30／AGI 40／INT 16／DEX 20 為 iRO Wiki 40 級建議；以普攻為主，沒有主動攻擊技能。技能等級為推定。"
+  - jobs: [acolyte, acolyte_high]
+    key: combo
+    style: 連技
+    name: STR+AGI+DEX+VIT
+    for: "普攻練等，準備轉武僧"
+    order: [str 20, agi 20, dex 15, str 30, agi 40, dex 20, int 10, str 50, agi 60, dex 30, str 70, agi 80, dex 40, str 90, agi 90, vit 20, int 14]
+    skills: [NV_BASIC 9, AL_HEAL 3, AL_DP 5, AL_BLESSING 5, AL_INCAGI 5, AL_RUWACH 1, AL_TELEPORT 2, AL_HEAL 10, AL_INCAGI 10, AL_DP 10, AL_DEMONBANE 10, AL_HOLYWATER 1]
+    main_skills: [AL_HEAL, AL_BLESSING, AL_INCAGI]
+    values: sourced
+    sources: ["https://irowiki.org/wiki/Acolyte", "https://irowiki.org/wiki/Monk"]
+    note: "武僧的鐵沙掌要求天使之護 10、天使之擊 10，因此天使之賜福只到 5。以普攻為主。"
+  - jobs: [acolyte, acolyte_high]
+    key: asura
+    style: 阿修羅
+    name: STR+INT+DEX
+    for: "高 STR 普攻，準備走阿修羅"
+    order: [str 30, dex 20, int 20, str 50, dex 40, int 40, str 70, int 60, dex 50, str 90, int 80, dex 60, vit 20]
+    skills: [NV_BASIC 9, AL_HEAL 3, AL_DP 5, AL_BLESSING 5, AL_RUWACH 1, AL_TELEPORT 2, AL_HEAL 10, AL_BLESSING 10, AL_INCAGI 6, AL_DP 10, AL_DEMONBANE 10]
+    main_skills: [AL_HEAL, AL_BLESSING, AL_INCAGI]
+    values: inferred
+    sources: ["https://irowiki.org/wiki/Acolyte", "https://irowiki.org/classic/Monk", "https://lokagamers.gitbook.io/rowiki/guide/class-guide/monk"]
+    note: "以普攻為主；數值照阿修羅型的最終值倒推。"
+  - jobs: [priest]
+    key: exorcist
+    style: 驅魔
+    name: INT+DEX+VIT
+    for: "十字驅魔攻擊範圍打怪"
+    default: true
+    order: [int 30, dex 15, int 50, dex 24, vit 20, int 70, dex 45, vit 35, int 90, dex 60, vit 50, int 99, dex 70, vit 60, luk 17]
+    skills: [NV_BASIC 9, AL_HEAL 5, AL_RUWACH 1, AL_TELEPORT 2, AL_DP 5, AL_BLESSING 10, AL_HEAL 10, AL_INCAGI 10, AL_ANGELUS 4, AL_HOLYWATER 1, AL_CURE 1, AL_WARP 4, AL_PNEUMA 1, PR_STRECOVERY 1, MG_SRECOVERY 4, ALL_RESURRECTION 1, PR_LEXDIVINA 5, PR_TURNUNDEAD 3, PR_LEXAETERNA 1, PR_IMPOSITIO 3, PR_ASPERSIO 4, PR_SANCTUARY 3, MG_SAFETYWALL 1, PR_MAGNUS 10, PR_MAGNIFICAT 5, PR_KYRIE 8]
+    main_skills: [PR_MAGNUS, PR_TURNUNDEAD, AL_HOLYLIGHT, AL_HEAL, PR_MAGNIFICAT, PR_KYRIE, PR_LEXAETERNA]
+    values: sourced
+    sources: ["https://irowiki.org/wiki/Priest", "https://irowiki.org/classic/Priest", "https://lokagamers.gitbook.io/rowiki/guide/class-guide/priest", "https://irowiki.org/wiki/Arch_Bishop"]
+    note: "復興版的十字驅魔攻擊會打中所有魔物，不死與惡魔加傷；每次施放消耗一個藍色魔力礦石。iRO Wiki：VIT 60-80、INT 90-99、DEX 60-80、LUK 20-40。該頁說此型脆弱難操作，但它是祭司唯一可靠的範圍技，且不建議單人先走全輔助。"
+  - jobs: [priest]
+    key: support
+    style: 輔助
+    name: INT+VIT+DEX
+    for: "補血、增益、復活的隊伍輔助"
+    order: [int 30, vit 15, int 50, dex 24, vit 40, int 70, vit 60, int 90, dex 40, vit 75, int 99, vit 85, luk 14]
+    skills: [NV_BASIC 9, AL_HEAL 5, AL_RUWACH 1, AL_TELEPORT 2, AL_DP 5, AL_BLESSING 10, AL_HEAL 10, AL_INCAGI 10, AL_ANGELUS 4, AL_HOLYWATER 1, AL_CURE 1, AL_WARP 4, AL_PNEUMA 1, PR_MAGNIFICAT 3, PR_KYRIE 4, PR_STRECOVERY 1, MG_SRECOVERY 4, ALL_RESURRECTION 1, PR_LEXDIVINA 5, PR_LEXAETERNA 1, PR_TURNUNDEAD 1, PR_IMPOSITIO 3, PR_SUFFRAGIUM 3, PR_GLORIA 5, PR_MAGNIFICAT 5, ALL_RESURRECTION 4, PR_KYRIE 10, PR_ASPERSIO 1, PR_SANCTUARY 6]
+    main_skills: [AL_HEAL, PR_KYRIE, PR_MAGNIFICAT, PR_GLORIA, PR_IMPOSITIO, PR_SUFFRAGIUM, PR_SANCTUARY, AL_BLESSING, AL_INCAGI, PR_LEXAETERNA, PR_TURNUNDEAD]
+    values: sourced
+    sources: ["https://irowiki.org/wiki/Priest", "https://irowiki.org/classic/Priest"]
+    note: "iRO Wiki：VIT 80-95、INT 90-99、DEX 8-20、LUK 8-20；DEX 多留到 40 以縮短施法。"
+  - jobs: [priest]
+    key: battle
+    style: 戰牧
+    name: AGI+STR+VIT+DEX+INT
+    for: "鈍器近戰，自補自增益"
+    order: [str 20, agi 20, dex 15, str 30, agi 40, int 16, dex 20, str 50, agi 60, int 30, vit 25, dex 40, str 70, agi 80, int 40, vit 50, luk 16]
+    skills: [NV_BASIC 9, AL_HEAL 3, AL_DP 5, AL_BLESSING 5, AL_INCAGI 5, AL_RUWACH 1, AL_TELEPORT 2, AL_HEAL 10, AL_BLESSING 10, AL_INCAGI 10, AL_HOLYWATER 1, AL_ANGELUS 2, AL_DEMONBANE 8, PR_MACEMASTERY 10, PR_IMPOSITIO 5, PR_MAGNIFICAT 3, PR_KYRIE 4, PR_GLORIA 5, PR_ASPERSIO 5, PR_LEXDIVINA 5, PR_LEXAETERNA 1, PR_STRECOVERY 1, MG_SRECOVERY 4, ALL_RESURRECTION 1, PR_TURNUNDEAD 1, PR_MAGNIFICAT 5, PR_KYRIE 6]
+    main_skills: [PR_IMPOSITIO, PR_ASPERSIO, PR_KYRIE, PR_GLORIA, PR_MAGNIFICAT, AL_BLESSING, AL_INCAGI, AL_HEAL, PR_LEXAETERNA]
+    values: sourced
+    sources: ["https://irowiki.org/wiki/Priest"]
+    note: "iRO Wiki 力量型：STR 60-80、AGI 70-90、VIT 50-80、INT 40-60、DEX 40-60、LUK 20-40，伊甸裝即可單練，但沒有範圍技。以普攻為主。"
+  - jobs: [high_priest]
+    key: exorcist
+    style: 驅魔
+    name: INT+DEX+VIT
+    for: "十字驅魔攻擊範圍打怪"
+    default: true
+    order: [int 30, dex 15, int 50, dex 24, vit 20, int 70, dex 45, vit 35, int 90, dex 60, vit 50, int 99, dex 70, vit 60, luk 17, dex 75]
+    skills: [NV_BASIC 9, AL_HEAL 5, AL_RUWACH 1, AL_TELEPORT 2, AL_DP 5, AL_BLESSING 10, AL_HEAL 10, AL_INCAGI 10, AL_ANGELUS 4, AL_HOLYWATER 1, AL_CURE 1, AL_WARP 4, AL_PNEUMA 1, PR_STRECOVERY 1, MG_SRECOVERY 4, ALL_RESURRECTION 1, PR_LEXDIVINA 5, PR_TURNUNDEAD 3, PR_LEXAETERNA 1, PR_IMPOSITIO 3, PR_ASPERSIO 4, PR_SANCTUARY 3, MG_SAFETYWALL 1, PR_MAGNUS 10, PR_MAGNIFICAT 3, HP_ASSUMPTIO 5, MG_SRECOVERY 5, HP_MEDITATIO 10, PR_KYRIE 4, PR_GLORIA 2, HP_BASILICA 5, PR_IMPOSITIO 5, PR_MAGNIFICAT 4]
+    main_skills: [PR_MAGNUS, PR_TURNUNDEAD, HP_ASSUMPTIO, HP_BASILICA, PR_MAGNIFICAT, AL_HEAL, PR_LEXAETERNA]
+    values: sourced
+    sources: ["https://irowiki.org/wiki/Priest", "https://irowiki.org/wiki/Arch_Bishop", "https://irowiki.org/w/images/d/db/Ado_SkillBuild.png"]
+    note: "復興版的十字驅魔攻擊會打中所有魔物，不死與惡魔加傷；每次施放消耗一個藍色魔力礦石。技能依 iRO Wiki 大主教 ME 型的高階祭司部分；該表總點數超過 69，刪減了暗之障壁與光耀之堂。"
+  - jobs: [high_priest]
+    key: support
+    style: 輔助
+    name: INT+VIT+DEX
+    for: "補血、聖母之祈福、復活的隊伍輔助"
+    order: [int 30, vit 15, int 50, dex 24, vit 40, int 70, vit 60, int 90, dex 40, vit 75, int 99, vit 85, luk 14, dex 48]
+    skills: [NV_BASIC 9, AL_HEAL 5, AL_RUWACH 1, AL_TELEPORT 2, AL_DP 5, AL_BLESSING 10, AL_HEAL 10, AL_INCAGI 10, AL_ANGELUS 4, AL_HOLYWATER 1, AL_CURE 1, AL_WARP 4, AL_PNEUMA 1, PR_MAGNIFICAT 3, PR_KYRIE 4, PR_STRECOVERY 1, MG_SRECOVERY 4, ALL_RESURRECTION 1, PR_LEXDIVINA 5, PR_LEXAETERNA 1, PR_TURNUNDEAD 1, PR_IMPOSITIO 3, HP_ASSUMPTIO 5, MG_SRECOVERY 5, PR_ASPERSIO 3, HP_MEDITATIO 10, PR_SUFFRAGIUM 3, PR_GLORIA 5, PR_MAGNIFICAT 5, ALL_RESURRECTION 4, PR_KYRIE 10, PR_SANCTUARY 7, PR_IMPOSITIO 4]
+    main_skills: [AL_HEAL, HP_ASSUMPTIO, PR_KYRIE, PR_MAGNIFICAT, PR_GLORIA, PR_IMPOSITIO, PR_SUFFRAGIUM, PR_SANCTUARY, AL_BLESSING, AL_INCAGI, PR_LEXAETERNA]
+    values: sourced
+    sources: ["https://irowiki.org/wiki/Priest", "https://irowiki.org/wiki/High_Priest"]
+    note: "數值沿用 iRO Wiki 祭司全輔助型，轉生多的點數給 DEX。"
+  - jobs: [high_priest]
+    key: battle
+    style: 戰牧
+    name: AGI+STR+VIT+DEX+INT
+    for: "鈍器近戰，自補自增益"
+    order: [str 20, agi 20, dex 15, str 30, agi 40, int 16, dex 20, str 50, agi 60, int 30, vit 25, dex 40, str 70, agi 80, int 40, vit 50, luk 16, str 75]
+    skills: [NV_BASIC 9, AL_HEAL 3, AL_DP 5, AL_BLESSING 5, AL_INCAGI 5, AL_RUWACH 1, AL_TELEPORT 2, AL_HEAL 10, AL_BLESSING 10, AL_INCAGI 10, AL_HOLYWATER 1, AL_ANGELUS 2, AL_DEMONBANE 8, PR_MACEMASTERY 10, PR_IMPOSITIO 5, PR_MAGNIFICAT 3, PR_KYRIE 4, PR_GLORIA 5, MG_SRECOVERY 3, HP_ASSUMPTIO 5, PR_ASPERSIO 5, PR_LEXDIVINA 5, PR_LEXAETERNA 1, MG_SRECOVERY 5, HP_MEDITATIO 10, PR_STRECOVERY 1, ALL_RESURRECTION 1, PR_TURNUNDEAD 1, PR_MAGNIFICAT 5, PR_KYRIE 10]
+    main_skills: [PR_IMPOSITIO, PR_ASPERSIO, HP_ASSUMPTIO, PR_KYRIE, PR_GLORIA, PR_MAGNIFICAT, AL_BLESSING, AL_INCAGI, AL_HEAL, PR_LEXAETERNA]
+    values: sourced
+    sources: ["https://irowiki.org/wiki/Priest", "https://irowiki.org/wiki/High_Priest"]
+    note: "數值沿用 iRO Wiki 祭司力量型。以普攻為主。"
+  - jobs: [arch_bishop]
+    key: exorcist
+    style: 驅魔
+    name: INT+DEX+VIT+AGI+LUK
+    for: "謳歌與審判，搭配十字驅魔攻擊"
+    default: true
+    order: [int 30, dex 15, int 50, dex 24, vit 20, int 70, dex 45, vit 35, int 90, dex 60, vit 50, int 99, dex 70, vit 60, luk 17, int 110, dex 100, vit 80, int 120, dex 110, vit 90, agi 50, int 130, dex 120, agi 70, vit 100, luk 50, agi 90, luk 72, dex 122]
+    skills: [NV_BASIC 9, AL_HEAL 5, AL_RUWACH 1, AL_TELEPORT 2, AL_DP 5, AL_BLESSING 10, AL_HEAL 10, AL_INCAGI 10, AL_ANGELUS 4, AL_HOLYWATER 1, AL_CURE 1, AL_WARP 4, AL_PNEUMA 1, PR_STRECOVERY 1, MG_SRECOVERY 4, ALL_RESURRECTION 1, PR_LEXDIVINA 5, PR_TURNUNDEAD 3, PR_LEXAETERNA 1, PR_IMPOSITIO 3, PR_ASPERSIO 4, PR_SANCTUARY 3, MG_SAFETYWALL 1, PR_MAGNUS 10, PR_MAGNIFICAT 5, PR_KYRIE 8, AB_JUDEX 5, AB_CLEMENTIA 3, AB_ANCILLA 1, AB_ADORAMUS 10, AB_CHEAL 3, AB_RENOVATIO 1, AB_HIGHNESSHEAL 5, AB_PRAEFATIO 5, AB_ORATIO 10, AB_CANTO 3, AB_JUDEX 10, AB_OFFERTORIUM 5, AB_LAUDAAGNUS 4, AB_LAUDARAMUS 4, AB_RENOVATIO 4, AB_CLEARANCE 2]
+    main_skills: [AB_ADORAMUS, AB_JUDEX, PR_MAGNUS, AB_ORATIO, AB_CLEMENTIA, AB_CANTO, AB_HIGHNESSHEAL, PR_LEXAETERNA]
+    values: sourced
+    sources: ["https://irowiki.org/wiki/Arch_Bishop", "https://irowiki.org/w/images/d/db/Ado_SkillBuild.png"]
+    note: "iRO Wiki 2025：INT 130、DEX 120-125、VIT 90 以上、AGI 1-90、LUK 60-72，並稱謳歌是目前主流。技能接近該頁技能圖，審判改點 10 以接四轉。謳歌與十字驅魔攻擊都消耗藍色魔力礦石，聖屬性魔物要用安希拉或避開。"
+  - jobs: [arch_bishop]
+    key: support
+    style: 輔助
+    name: INT+DEX+VIT+AGI+LUK
+    for: "聖典、範圍補血的隊伍輔助"
+    order: [int 30, vit 15, int 50, dex 24, vit 40, int 70, vit 60, int 90, dex 40, vit 75, int 99, vit 85, luk 14, dex 80, vit 95, int 110, dex 100, int 120, dex 120, vit 100, agi 50, luk 60, vit 110, agi 90, luk 80, str 44]
+    skills: [NV_BASIC 9, AL_HEAL 5, AL_RUWACH 1, AL_TELEPORT 2, AL_DP 5, AL_BLESSING 10, AL_HEAL 10, AL_INCAGI 10, AL_ANGELUS 4, AL_HOLYWATER 1, AL_CURE 1, AL_WARP 4, AL_PNEUMA 1, PR_MAGNIFICAT 3, PR_KYRIE 4, PR_STRECOVERY 1, MG_SRECOVERY 4, ALL_RESURRECTION 1, PR_LEXDIVINA 5, PR_LEXAETERNA 1, PR_TURNUNDEAD 1, PR_IMPOSITIO 3, PR_SUFFRAGIUM 3, PR_GLORIA 5, PR_MAGNIFICAT 5, ALL_RESURRECTION 4, PR_KYRIE 10, PR_ASPERSIO 1, PR_SANCTUARY 6, AB_JUDEX 5, AB_CLEMENTIA 3, AB_CANTO 3, AB_CHEAL 3, AB_RENOVATIO 1, AB_HIGHNESSHEAL 5, AB_ANCILLA 1, AB_EPICLESIS 1, AB_PRAEFATIO 5, AB_ORATIO 5, AB_DUPLELIGHT 5, AB_EXPIATIO 1, AB_SECRAMENT 5, AB_LAUDAAGNUS 4, AB_LAUDARAMUS 4, AB_CLEARANCE 5, AB_JUDEX 10, AB_RENOVATIO 4, AB_OFFERTORIUM 5]
+    main_skills: [AB_CHEAL, AB_HIGHNESSHEAL, AB_CLEMENTIA, AB_CANTO, AB_PRAEFATIO, AB_SECRAMENT, AB_RENOVATIO, AB_CLEARANCE, AB_LAUDAAGNUS, AB_LAUDARAMUS, AB_JUDEX, PR_MAGNIFICAT]
+    values: sourced
+    sources: ["https://irowiki.org/wiki/Arch_Bishop"]
+    note: "iRO Wiki 全輔助：VIT 95 以上、INT 92-120、DEX 120、LUK 60-100。聖典是核心；技能等級為推定，保留審判供單人時攻擊。"
+  - jobs: [arch_bishop]
+    key: battle
+    style: 戰牧
+    name: STR+AGI+LUK+VIT+DEX+INT
+    for: "二道聖光近戰，自補自增益"
+    order: [str 20, agi 20, dex 15, str 30, agi 40, int 16, dex 20, str 50, agi 60, int 30, vit 25, dex 40, str 70, agi 80, int 40, vit 50, luk 16, str 90, agi 100, vit 70, luk 50, dex 60, str 100, vit 95, int 60, agi 110, luk 80, str 120, int 70, luk 90, dex 90, luk 100, int 80]
+    skills: [NV_BASIC 9, AL_HEAL 3, AL_DP 5, AL_BLESSING 5, AL_INCAGI 5, AL_RUWACH 1, AL_TELEPORT 2, AL_HEAL 10, AL_BLESSING 10, AL_INCAGI 10, AL_HOLYWATER 1, AL_ANGELUS 2, AL_DEMONBANE 8, PR_MACEMASTERY 10, PR_IMPOSITIO 5, PR_MAGNIFICAT 3, PR_KYRIE 4, PR_GLORIA 5, PR_ASPERSIO 5, PR_LEXDIVINA 5, PR_LEXAETERNA 1, PR_STRECOVERY 1, MG_SRECOVERY 4, ALL_RESURRECTION 1, PR_TURNUNDEAD 1, PR_MAGNIFICAT 5, PR_KYRIE 6, AB_DUPLELIGHT 10, AB_CLEMENTIA 3, AB_CANTO 3, AB_CHEAL 3, AB_RENOVATIO 1, AB_HIGHNESSHEAL 5, AB_PRAEFATIO 5, AB_ORATIO 5, AB_EXPIATIO 5, AB_JUDEX 10, AB_ANCILLA 1, AB_EPICLESIS 1, AB_SECRAMENT 5, AB_LAUDAAGNUS 4, AB_LAUDARAMUS 4, AB_RENOVATIO 4, AB_CLEARANCE 1]
+    main_skills: [AB_DUPLELIGHT, AB_EXPIATIO, AB_CLEMENTIA, AB_CANTO, PR_IMPOSITIO, PR_ASPERSIO, AB_JUDEX, AL_HEAL, PR_LEXAETERNA]
+    values: sourced
+    sources: ["https://irowiki.org/wiki/Arch_Bishop"]
+    note: "iRO Wiki：STR 70-100、AGI 90-120、VIT 50-95、DEX 40-60、LUK 60-90 以上；剩餘點數補到 STR 120、DEX 90。同一頁對能否單練前後矛盾（一說不可能，一說 135 級前可行）。"
+  - jobs: [arch_bishop_t]
+    key: exorcist
+    style: 驅魔
+    name: INT+DEX+VIT+AGI+LUK
+    for: "謳歌與審判，搭配十字驅魔攻擊"
+    default: true
+    order: [int 30, dex 15, int 50, dex 24, vit 20, int 70, dex 45, vit 35, int 90, dex 60, vit 50, int 99, dex 70, vit 60, luk 17, int 110, dex 100, vit 80, int 120, dex 110, vit 90, agi 50, int 130, dex 120, agi 70, vit 100, luk 50, agi 90, luk 72, dex 122]
+    skills: [NV_BASIC 9, AL_HEAL 5, AL_RUWACH 1, AL_TELEPORT 2, AL_DP 5, AL_BLESSING 10, AL_HEAL 10, AL_INCAGI 10, AL_ANGELUS 4, AL_HOLYWATER 1, AL_CURE 1, AL_WARP 4, AL_PNEUMA 1, PR_STRECOVERY 1, MG_SRECOVERY 4, ALL_RESURRECTION 1, PR_LEXDIVINA 5, PR_TURNUNDEAD 3, PR_LEXAETERNA 1, PR_IMPOSITIO 3, PR_ASPERSIO 4, PR_SANCTUARY 3, MG_SAFETYWALL 1, PR_MAGNUS 10, PR_MAGNIFICAT 3, HP_ASSUMPTIO 5, MG_SRECOVERY 5, HP_MEDITATIO 10, PR_KYRIE 4, PR_GLORIA 2, HP_BASILICA 5, PR_IMPOSITIO 5, PR_MAGNIFICAT 4, AB_JUDEX 5, AB_CLEMENTIA 3, AB_ANCILLA 1, AB_ADORAMUS 10, AB_CHEAL 3, AB_RENOVATIO 1, AB_HIGHNESSHEAL 5, AB_PRAEFATIO 5, AB_ORATIO 10, AB_CANTO 3, AB_JUDEX 10, AB_OFFERTORIUM 5, AB_LAUDAAGNUS 4, AB_LAUDARAMUS 4, AB_RENOVATIO 4, AB_CLEARANCE 2]
+    main_skills: [AB_ADORAMUS, AB_JUDEX, PR_MAGNUS, AB_ORATIO, HP_ASSUMPTIO, AB_CLEMENTIA, AB_CANTO, AB_HIGHNESSHEAL, PR_LEXAETERNA]
+    values: sourced
+    sources: ["https://irowiki.org/wiki/Arch_Bishop", "https://irowiki.org/w/images/d/db/Ado_SkillBuild.png"]
+    note: "iRO Wiki 2025：INT 130、DEX 120-125、VIT 90 以上、AGI 1-90、LUK 60-72，並稱謳歌是目前主流。技能接近該頁技能圖，審判改點 10 以接四轉。謳歌與十字驅魔攻擊都消耗藍色魔力礦石，聖屬性魔物要用安希拉或避開。"
+  - jobs: [arch_bishop_t]
+    key: support
+    style: 輔助
+    name: INT+DEX+VIT+AGI+LUK
+    for: "聖典、範圍補血的隊伍輔助"
+    order: [int 30, vit 15, int 50, dex 24, vit 40, int 70, vit 60, int 90, dex 40, vit 75, int 99, vit 85, luk 14, dex 80, vit 95, int 110, dex 100, int 120, dex 120, vit 100, agi 50, luk 60, vit 110, agi 90, luk 80, str 44]
+    skills: [NV_BASIC 9, AL_HEAL 5, AL_RUWACH 1, AL_TELEPORT 2, AL_DP 5, AL_BLESSING 10, AL_HEAL 10, AL_INCAGI 10, AL_ANGELUS 4, AL_HOLYWATER 1, AL_CURE 1, AL_WARP 4, AL_PNEUMA 1, PR_MAGNIFICAT 3, PR_KYRIE 4, PR_STRECOVERY 1, MG_SRECOVERY 4, ALL_RESURRECTION 1, PR_LEXDIVINA 5, PR_LEXAETERNA 1, PR_TURNUNDEAD 1, PR_IMPOSITIO 3, HP_ASSUMPTIO 5, MG_SRECOVERY 5, PR_ASPERSIO 3, HP_MEDITATIO 10, PR_SUFFRAGIUM 3, PR_GLORIA 5, PR_MAGNIFICAT 5, ALL_RESURRECTION 4, PR_KYRIE 10, PR_SANCTUARY 7, PR_IMPOSITIO 4, AB_JUDEX 5, AB_CLEMENTIA 3, AB_CANTO 3, AB_CHEAL 3, AB_RENOVATIO 1, AB_HIGHNESSHEAL 5, AB_ANCILLA 1, AB_EPICLESIS 1, AB_PRAEFATIO 5, AB_ORATIO 5, AB_DUPLELIGHT 5, AB_EXPIATIO 1, AB_SECRAMENT 5, AB_LAUDAAGNUS 4, AB_LAUDARAMUS 4, AB_CLEARANCE 5, AB_JUDEX 10, AB_RENOVATIO 4, AB_OFFERTORIUM 5]
+    main_skills: [AB_CHEAL, AB_HIGHNESSHEAL, AB_CLEMENTIA, AB_CANTO, AB_PRAEFATIO, AB_SECRAMENT, AB_RENOVATIO, HP_ASSUMPTIO, AB_CLEARANCE, AB_LAUDAAGNUS, AB_LAUDARAMUS, AB_JUDEX, PR_MAGNIFICAT]
+    values: sourced
+    sources: ["https://irowiki.org/wiki/Arch_Bishop"]
+    note: "iRO Wiki 全輔助：VIT 95 以上、INT 92-120、DEX 120、LUK 60-100。聖典是核心；技能等級為推定，保留審判供單人時攻擊。"
+  - jobs: [arch_bishop_t]
+    key: battle
+    style: 戰牧
+    name: STR+AGI+LUK+VIT+DEX+INT
+    for: "二道聖光近戰，自補自增益"
+    order: [str 20, agi 20, dex 15, str 30, agi 40, int 16, dex 20, str 50, agi 60, int 30, vit 25, dex 40, str 70, agi 80, int 40, vit 50, luk 16, str 90, agi 100, vit 70, luk 50, dex 60, str 100, vit 95, int 60, agi 110, luk 80, str 120, int 70, luk 90, dex 90, luk 100, int 80]
+    skills: [NV_BASIC 9, AL_HEAL 3, AL_DP 5, AL_BLESSING 5, AL_INCAGI 5, AL_RUWACH 1, AL_TELEPORT 2, AL_HEAL 10, AL_BLESSING 10, AL_INCAGI 10, AL_HOLYWATER 1, AL_ANGELUS 2, AL_DEMONBANE 8, PR_MACEMASTERY 10, PR_IMPOSITIO 5, PR_MAGNIFICAT 3, PR_KYRIE 4, PR_GLORIA 5, MG_SRECOVERY 3, HP_ASSUMPTIO 5, PR_ASPERSIO 5, PR_LEXDIVINA 5, PR_LEXAETERNA 1, MG_SRECOVERY 5, HP_MEDITATIO 10, PR_STRECOVERY 1, ALL_RESURRECTION 1, PR_TURNUNDEAD 1, PR_MAGNIFICAT 5, PR_KYRIE 10, AB_DUPLELIGHT 10, AB_CLEMENTIA 3, AB_CANTO 3, AB_CHEAL 3, AB_RENOVATIO 1, AB_HIGHNESSHEAL 5, AB_PRAEFATIO 5, AB_ORATIO 5, AB_EXPIATIO 5, AB_JUDEX 10, AB_ANCILLA 1, AB_EPICLESIS 1, AB_SECRAMENT 5, AB_LAUDAAGNUS 4, AB_LAUDARAMUS 4, AB_RENOVATIO 4, AB_CLEARANCE 1]
+    main_skills: [AB_DUPLELIGHT, AB_EXPIATIO, AB_CLEMENTIA, AB_CANTO, HP_ASSUMPTIO, PR_IMPOSITIO, PR_ASPERSIO, AB_JUDEX, AL_HEAL, PR_LEXAETERNA]
+    values: sourced
+    sources: ["https://irowiki.org/wiki/Arch_Bishop"]
+    note: "iRO Wiki：STR 70-100、AGI 90-120、VIT 50-95、DEX 40-60、LUK 60-90 以上；剩餘點數補到 STR 120、DEX 90。同一頁對能否單練前後矛盾（一說不可能，一說 135 級前可行）。"
+  - jobs: [cardinal]
+    key: exorcist
+    style: 驅魔
+    name: INT+DEX+VIT+AGI+LUK
+    for: "制裁謳歌、神聖花雨範圍聖屬性"
+    default: true
+    order: [int 30, dex 15, int 50, dex 24, vit 20, int 70, dex 45, vit 35, int 90, dex 60, vit 50, int 99, dex 70, vit 60, luk 17, int 110, dex 100, vit 80, int 120, dex 110, vit 90, agi 50, int 130, dex 120, agi 70, vit 100, luk 50, agi 90, luk 72, dex 122]
+    traits: [spl 60, con 40, spl 110, con 110, wis 72]
+    skills: [NV_BASIC 9, AL_HEAL 5, AL_RUWACH 1, AL_TELEPORT 2, AL_DP 5, AL_BLESSING 10, AL_HEAL 10, AL_INCAGI 10, AL_ANGELUS 4, AL_HOLYWATER 1, AL_CURE 1, AL_WARP 4, AL_PNEUMA 1, PR_STRECOVERY 1, MG_SRECOVERY 4, ALL_RESURRECTION 1, PR_LEXDIVINA 5, PR_TURNUNDEAD 3, PR_LEXAETERNA 1, PR_IMPOSITIO 3, PR_ASPERSIO 4, PR_SANCTUARY 3, MG_SAFETYWALL 1, PR_MAGNUS 10, PR_MAGNIFICAT 3, HP_ASSUMPTIO 5, MG_SRECOVERY 5, HP_MEDITATIO 10, PR_KYRIE 4, PR_GLORIA 2, HP_BASILICA 5, PR_IMPOSITIO 5, PR_MAGNIFICAT 4, AB_JUDEX 5, AB_CLEMENTIA 3, AB_ANCILLA 1, AB_ADORAMUS 10, AB_CHEAL 3, AB_RENOVATIO 1, AB_HIGHNESSHEAL 5, AB_PRAEFATIO 5, AB_ORATIO 10, AB_CANTO 3, AB_JUDEX 10, AB_OFFERTORIUM 5, AB_LAUDAAGNUS 4, AB_LAUDARAMUS 4, AB_RENOVATIO 4, AB_CLEARANCE 2, CD_FIDUS_ANIMUS 5, CD_FRAMEN 3, CD_ARBITRIUM 10, CD_FRAMEN 5, CD_DIVINUS_FLOS 5, CD_FIDUS_ANIMUS 10, CD_DILECTIO_HEAL 2, CD_RELIGIO 5, CD_DILECTIO_HEAL 3, CD_MEDIALE_VOTUM 3, CD_REPARATIO 3, CD_ARGUTUS_VITA 5, CD_PNEUMATICUS_PROCELLA 10]
+    main_skills: [CD_ARBITRIUM, CD_DIVINUS_FLOS, CD_FRAMEN, CD_PNEUMATICUS_PROCELLA, AB_ORATIO, CD_RELIGIO, CD_ARGUTUS_VITA, HP_ASSUMPTIO, CD_DILECTIO_HEAL]
+    values: sourced
+    sources: ['https://forum.gamer.com.tw/C.php?bsn=4212&snA=439876', "https://wiki.muhro.eu/Choi's_Magic_and_Support_Cardinal_Guide", "https://irowiki.org/wiki/Arch_Bishop"]
+    note: "特性總點數 292（275 級表列 285 加轉職 7）。SPL 110、CON 100-110、WIS 50-82 為 Choi（私服）數值；技能等級為推定。聖屬性魔物要用驅魔風暴，或安希拉加神聖花雨。 特性的第三順位各家不同：muhro 的 Choi 點 WIS 50-82，巴哈 439876（2026 年 4 月）SPL、CON 之後點 STA 72；這裡留 WIS。"
+  - jobs: [cardinal]
+    key: support
+    style: 輔助
+    name: INT+DEX+VIT+AGI+LUK
+    for: "大範圍補血與全隊增益"
+    order: [int 30, vit 15, int 50, dex 24, vit 40, int 70, vit 60, int 90, dex 40, vit 75, int 99, vit 85, luk 14, dex 80, vit 95, int 110, dex 100, int 120, dex 120, vit 100, agi 50, luk 60, vit 110, agi 90, luk 80, str 44]
+    traits: [wis 72, sta 72, wis 110, sta 110, crt 72]
+    skills: [NV_BASIC 9, AL_HEAL 5, AL_RUWACH 1, AL_TELEPORT 2, AL_DP 5, AL_BLESSING 10, AL_HEAL 10, AL_INCAGI 10, AL_ANGELUS 4, AL_HOLYWATER 1, AL_CURE 1, AL_WARP 4, AL_PNEUMA 1, PR_MAGNIFICAT 3, PR_KYRIE 4, PR_STRECOVERY 1, MG_SRECOVERY 4, ALL_RESURRECTION 1, PR_LEXDIVINA 5, PR_LEXAETERNA 1, PR_TURNUNDEAD 1, PR_IMPOSITIO 3, HP_ASSUMPTIO 5, MG_SRECOVERY 5, PR_ASPERSIO 3, HP_MEDITATIO 10, PR_SUFFRAGIUM 3, PR_GLORIA 5, PR_MAGNIFICAT 5, ALL_RESURRECTION 4, PR_KYRIE 10, PR_SANCTUARY 7, PR_IMPOSITIO 4, AB_JUDEX 5, AB_CLEMENTIA 3, AB_CANTO 3, AB_CHEAL 3, AB_RENOVATIO 1, AB_HIGHNESSHEAL 5, AB_ANCILLA 1, AB_EPICLESIS 1, AB_PRAEFATIO 5, AB_ORATIO 5, AB_DUPLELIGHT 5, AB_EXPIATIO 1, AB_SECRAMENT 5, AB_LAUDAAGNUS 4, AB_LAUDARAMUS 4, AB_CLEARANCE 5, AB_JUDEX 10, AB_RENOVATIO 4, AB_OFFERTORIUM 5, CD_FIDUS_ANIMUS 5, CD_FRAMEN 5, CD_DILECTIO_HEAL 3, CD_MEDIALE_VOTUM 5, CD_RELIGIO 5, CD_BENEDICTUM 5, CD_REPARATIO 5, CD_ARGUTUS_VITA 5, CD_ARGUTUS_TELUM 5, CD_PRESENS_ACIES 5, CD_COMPETENTIA 5, CD_DILECTIO_HEAL 5, CD_FIDUS_ANIMUS 9]
+    main_skills: [CD_MEDIALE_VOTUM, CD_DILECTIO_HEAL, CD_REPARATIO, CD_RELIGIO, CD_BENEDICTUM, CD_ARGUTUS_VITA, CD_ARGUTUS_TELUM, CD_PRESENS_ACIES, CD_COMPETENTIA, AB_CLEMENTIA, AB_CANTO, AB_PRAEFATIO, CD_FRAMEN]
+    values: sourced
+    sources: ['https://forum.gamer.com.tw/C.php?bsn=4212&snA=432654', "https://wiki.muhro.eu/Choi's_Magic_and_Support_Cardinal_Guide"]
+    note: "特性總點數 292（275 級表列 285 加轉職 7）。WIS、STA、CRT 各 72-110；作者不建議沒有隊伍的人以全輔助當第一隻角色。技能等級為推定。"
+  - jobs: [cardinal]
+    key: battle
+    style: 戰牧
+    name: STR+AGI+LUK+VIT+DEX+INT
+    for: "聖光打擊與破壞擊近戰"
+    order: [str 20, agi 20, dex 15, str 30, agi 40, int 16, dex 20, str 50, agi 60, int 30, vit 25, dex 40, str 70, agi 80, int 40, vit 50, luk 16, str 90, agi 100, vit 70, luk 50, dex 60, str 100, vit 95, int 60, agi 110, luk 80, str 120, int 70, luk 90, dex 90, luk 100, int 80]
+    traits: [pow 60, con 40, pow 110, con 110, crt 72]
+    skills: [NV_BASIC 9, AL_HEAL 3, AL_DP 5, AL_BLESSING 5, AL_INCAGI 5, AL_RUWACH 1, AL_TELEPORT 2, AL_HEAL 10, AL_BLESSING 10, AL_INCAGI 10, AL_HOLYWATER 1, AL_ANGELUS 2, AL_DEMONBANE 8, PR_MACEMASTERY 10, PR_IMPOSITIO 5, PR_MAGNIFICAT 3, PR_KYRIE 4, PR_GLORIA 5, MG_SRECOVERY 3, HP_ASSUMPTIO 5, PR_ASPERSIO 5, PR_LEXDIVINA 5, PR_LEXAETERNA 1, MG_SRECOVERY 5, HP_MEDITATIO 10, PR_STRECOVERY 1, ALL_RESURRECTION 1, PR_TURNUNDEAD 1, PR_MAGNIFICAT 5, PR_KYRIE 10, AB_DUPLELIGHT 10, AB_CLEMENTIA 3, AB_CANTO 3, AB_CHEAL 3, AB_RENOVATIO 1, AB_HIGHNESSHEAL 5, AB_PRAEFATIO 5, AB_ORATIO 5, AB_EXPIATIO 5, AB_JUDEX 10, AB_ANCILLA 1, AB_EPICLESIS 1, AB_SECRAMENT 5, AB_LAUDAAGNUS 4, AB_LAUDARAMUS 4, AB_RENOVATIO 4, AB_CLEARANCE 1, CD_MACE_BOOK_M 5, CD_PETITIO 10, CD_MACE_BOOK_M 10, CD_EFFLIGO 10, CD_DILECTIO_HEAL 3, CD_BENEDICTUM 5, CD_MEDIALE_VOTUM 3, CD_REPARATIO 3, CD_ARGUTUS_TELUM 5, CD_PRESENS_ACIES 5, CD_DILECTIO_HEAL 5, CD_MEDIALE_VOTUM 5, CD_REPARATIO 4]
+    main_skills: [CD_PETITIO, CD_EFFLIGO, AB_DUPLELIGHT, CD_BENEDICTUM, CD_ARGUTUS_TELUM, CD_PRESENS_ACIES, HP_ASSUMPTIO, AB_CLEMENTIA, AB_CANTO, CD_DILECTIO_HEAL]
+    values: inferred
+    sources: ['https://forum.gamer.com.tw/C.php?bsn=4212&snA=434344', "https://irowiki.org/wiki/Cardinal", "https://irowiki.org/wiki/Arch_Bishop"]
+    note: "特性總點數 292（275 級表列 285 加轉職 7）。找不到近戰樞機主教的公開數值；特性依本機傷害公式（吃 POW）推定。聖光打擊、破壞擊需要鈍器或書。"
+  - jobs: [monk]
+    key: combo
+    style: 連技
+    name: STR+AGI+DEX+VIT
+    for: "六合拳連技，單人練等"
+    default: true
+    order: [str 20, agi 20, dex 15, str 30, agi 40, dex 20, int 10, str 50, agi 60, dex 30, str 70, agi 80, dex 40, str 90, agi 90, vit 20, int 14]
+    skills: [NV_BASIC 9, AL_HEAL 3, AL_DP 5, AL_BLESSING 5, AL_INCAGI 5, AL_RUWACH 1, AL_TELEPORT 2, AL_HEAL 10, AL_INCAGI 10, AL_DP 10, AL_DEMONBANE 10, AL_HOLYWATER 1, MO_IRONHAND 2, MO_CALLSPIRITS 5, MO_IRONHAND 5, MO_DODGE 5, MO_TRIPLEATTACK 5, MO_CHAINCOMBO 5, MO_COMBOFINISH 5, MO_TRIPLEATTACK 10, MO_ABSORBSPIRITS 1, MO_EXPLOSIONSPIRITS 5, MO_IRONHAND 10, MO_DODGE 8]
+    main_skills: [MO_TRIPLEATTACK, MO_CHAINCOMBO, MO_COMBOFINISH, MO_CALLSPIRITS, MO_EXPLOSIONSPIRITS]
+    values: sourced
+    sources: ["https://irowiki.org/wiki/Monk", "https://irowiki.org/classic/Monk", "https://lokagamers.gitbook.io/rowiki/guide/class-guide/monk"]
+    note: "iRO Wiki 稱此為最常見的單練配點：STR 90、AGI 90、VIT 20 以上、INT 10 以上、DEX 40。連技順序：六合拳、連環全身掌、猛龍誇強。技能等級依技能樹推定。"
+  - jobs: [monk]
+    key: asura
+    style: 阿修羅
+    name: STR+INT+DEX
+    for: "浸透勁與彈指神通，阿修羅收尾"
+    order: [str 30, dex 20, int 20, str 50, dex 40, int 40, str 70, int 60, dex 50, str 90, int 80, dex 60, vit 20]
+    skills: [NV_BASIC 9, AL_HEAL 3, AL_DP 5, AL_BLESSING 5, AL_RUWACH 1, AL_TELEPORT 2, AL_HEAL 10, AL_BLESSING 10, AL_INCAGI 6, AL_DP 10, AL_DEMONBANE 10, MO_IRONHAND 2, MO_CALLSPIRITS 5, MO_INVESTIGATE 5, MO_FINGEROFFENSIVE 5, MO_ABSORBSPIRITS 1, MO_EXPLOSIONSPIRITS 3, MO_EXTREMITYFIST 5, MO_IRONHAND 5, MO_DODGE 5, MO_TRIPLEATTACK 5, MO_BLADESTOP 2, MO_SPIRITSRECOVERY 5, MO_EXPLOSIONSPIRITS 5, MO_CHAINCOMBO 1]
+    main_skills: [MO_CALLSPIRITS, MO_INVESTIGATE, MO_FINGEROFFENSIVE, MO_EXPLOSIONSPIRITS, MO_EXTREMITYFIST]
+    values: sourced
+    sources: ["https://openpscalc.com/guides/monk-asura.html", "https://irowiki.org/classic/Monk", "https://lokagamers.gitbook.io/rowiki/guide/class-guide/monk"]
+    note: "只有復興前資料：STR 90、INT 80、DEX 60（openpscalc）；原配 VIT 1，這裡把剩下的點給 VIT 20。阿修羅會耗光 SP，平時用浸透勁。"
+  - jobs: [champion]
+    key: combo
+    style: 連技
+    name: STR+AGI+DEX+VIT
+    for: "六合拳到氣絕崩擊的完整連技"
+    default: true
+    order: [str 20, agi 20, dex 15, str 30, agi 40, dex 20, int 10, str 50, agi 60, dex 30, str 70, agi 80, dex 40, str 90, agi 90, vit 20, int 14, dex 48]
+    skills: [NV_BASIC 9, AL_HEAL 3, AL_DP 5, AL_BLESSING 5, AL_INCAGI 5, AL_RUWACH 1, AL_TELEPORT 2, AL_HEAL 10, AL_INCAGI 10, AL_DP 10, AL_DEMONBANE 10, AL_HOLYWATER 1, MO_IRONHAND 2, MO_CALLSPIRITS 5, MO_IRONHAND 5, MO_DODGE 5, MO_TRIPLEATTACK 5, MO_CHAINCOMBO 5, MO_COMBOFINISH 5, CH_TIGERFIST 5, CH_CHAINCRUSH 10, MO_TRIPLEATTACK 10, MO_ABSORBSPIRITS 1, MO_EXPLOSIONSPIRITS 5, CH_SOULCOLLECT 1, MO_IRONHAND 7, CH_PALMSTRIKE 5, MO_IRONHAND 10, MO_DODGE 7]
+    main_skills: [MO_TRIPLEATTACK, MO_CHAINCOMBO, MO_COMBOFINISH, CH_TIGERFIST, CH_CHAINCRUSH, CH_PALMSTRIKE, MO_EXPLOSIONSPIRITS, CH_SOULCOLLECT]
+    values: sourced
+    sources: ["https://irowiki.org/wiki/Monk", "https://irowiki.org/wiki/Champion", "https://irowiki.org/classic/Champion"]
+    note: "數值沿用 iRO Wiki 武僧連技型；Classic（復興前）為 STR 100-120、AGI 80-100、VIT 20-50、INT 30-60、DEX 40-75。連技順序：六合拳、連環全身掌、猛龍誇強、伏虎拳、氣絕崩擊。"
+  - jobs: [champion]
+    key: asura
+    style: 阿修羅
+    name: STR+INT+DEX
+    for: "猛虎硬爬山與浸透勁，阿修羅收尾"
+    order: [str 30, dex 20, int 20, str 50, dex 40, int 40, str 70, int 60, dex 50, str 90, int 80, dex 60, vit 20, str 94]
+    skills: [NV_BASIC 9, AL_HEAL 3, AL_DP 5, AL_BLESSING 5, AL_RUWACH 1, AL_TELEPORT 2, AL_HEAL 10, AL_BLESSING 10, AL_INCAGI 6, AL_DP 10, AL_DEMONBANE 10, MO_IRONHAND 2, MO_CALLSPIRITS 5, MO_INVESTIGATE 5, MO_FINGEROFFENSIVE 5, MO_ABSORBSPIRITS 1, MO_EXPLOSIONSPIRITS 5, MO_EXTREMITYFIST 5, CH_SOULCOLLECT 1, MO_IRONHAND 7, CH_PALMSTRIKE 5, MO_DODGE 5, MO_BLADESTOP 2, MO_SPIRITSRECOVERY 5, MO_TRIPLEATTACK 5, MO_CHAINCOMBO 3, MO_COMBOFINISH 3, MO_STEELBODY 3, MO_BODYRELOCATION 1, MO_STEELBODY 5, MO_CHAINCOMBO 4]
+    main_skills: [CH_SOULCOLLECT, CH_PALMSTRIKE, MO_INVESTIGATE, MO_FINGEROFFENSIVE, MO_EXPLOSIONSPIRITS, MO_EXTREMITYFIST]
+    values: inferred
+    sources: ["https://irowiki.org/classic/Champion", "https://openpscalc.com/guides/monk-asura.html"]
+    note: "只有復興前資料：Classic STR/INT MVP 型 STR 120 以上（含加成）、INT 50 以上；練功以猛虎硬爬山和浸透勁為主。"
+  - jobs: [sura]
+    key: combo
+    style: 連技
+    name: STR+VIT+DEX+AGI+INT
+    for: "天羅地網、閃光連擊、虎砲範圍練功"
+    default: true
+    order: [str 20, agi 20, dex 15, str 30, agi 40, dex 20, int 10, str 50, agi 60, dex 30, str 70, agi 80, dex 40, str 90, agi 90, vit 20, int 14, vit 60, str 100, dex 70, int 40, vit 95, str 110, dex 90, int 60, str 120, vit 100, int 80, luk 30, agi 100, dex 100, vit 110, str 125, int 90, luk 40, dex 105]
+    skills: [NV_BASIC 9, AL_HEAL 3, AL_DP 5, AL_BLESSING 5, AL_INCAGI 5, AL_RUWACH 1, AL_TELEPORT 2, AL_HEAL 10, AL_INCAGI 10, AL_DP 10, AL_DEMONBANE 10, AL_HOLYWATER 1, MO_IRONHAND 2, MO_CALLSPIRITS 5, MO_IRONHAND 5, MO_DODGE 5, MO_TRIPLEATTACK 5, MO_CHAINCOMBO 5, MO_COMBOFINISH 5, MO_TRIPLEATTACK 10, MO_ABSORBSPIRITS 1, MO_EXPLOSIONSPIRITS 5, MO_IRONHAND 10, MO_DODGE 8, SR_DRAGONCOMBO 3, SR_SKYNETBLOW 5, SR_FALLENEMPIRE 3, SR_TIGERCANNON 5, SR_FLASHCOMBO 5, SR_POWERVELOCITY 1, SR_RAISINGDRAGON 10, SR_EARTHSHAKER 2, SR_RAMPAGEBLASTER 5, SR_TIGERCANNON 10, SR_ASSIMILATEPOWER 1, SR_GENTLETOUCH_QUIET 1, SR_GENTLETOUCH_CURE 1, SR_GENTLETOUCH_ENERGYGAIN 3, SR_GENTLETOUCH_REVITALIZE 5, SR_DRAGONCOMBO 10, SR_FALLENEMPIRE 10]
+    main_skills: [SR_SKYNETBLOW, SR_FLASHCOMBO, SR_TIGERCANNON, SR_RAMPAGEBLASTER, SR_RAISINGDRAGON, SR_ASSIMILATEPOWER, SR_GENTLETOUCH_REVITALIZE]
+    values: sourced
+    sources: ["https://irowiki.org/wiki/Sura"]
+    note: "iRO Wiki：100-120 級用天羅地網，100 級起可用閃光連擊，130 級後虎砲；虎砲型 STR 90 以上、VIT 100-120、INT 80-100、DEX 90 以上、LUK 20-40。該站建議滿級後再重置成單體型。"
+  - jobs: [sura]
+    key: asura
+    style: 阿修羅
+    name: STR+VIT+INT+DEX+AGI
+    for: "羅剎破凰擊單體爆發，兼清小群"
+    order: [str 30, dex 20, int 20, str 50, dex 40, int 40, str 70, int 60, dex 50, str 90, int 80, dex 60, vit 20, vit 60, str 100, dex 80, vit 95, int 90, str 110, dex 90, agi 40, vit 110, int 100, str 120, agi 60, luk 30, vit 120, agi 80, int 110, dex 96]
+    skills: [NV_BASIC 9, AL_HEAL 3, AL_DP 5, AL_BLESSING 5, AL_RUWACH 1, AL_TELEPORT 2, AL_HEAL 10, AL_BLESSING 10, AL_INCAGI 6, AL_DP 10, AL_DEMONBANE 10, MO_IRONHAND 2, MO_CALLSPIRITS 5, MO_INVESTIGATE 5, MO_FINGEROFFENSIVE 5, MO_ABSORBSPIRITS 1, MO_EXPLOSIONSPIRITS 3, MO_EXTREMITYFIST 5, MO_IRONHAND 5, MO_DODGE 5, MO_TRIPLEATTACK 5, MO_BLADESTOP 2, MO_SPIRITSRECOVERY 5, MO_EXPLOSIONSPIRITS 5, MO_CHAINCOMBO 1, SR_DRAGONCOMBO 3, SR_EARTHSHAKER 2, SR_RAMPAGEBLASTER 5, SR_POWERVELOCITY 1, SR_RAISINGDRAGON 10, SR_FALLENEMPIRE 3, SR_TIGERCANNON 5, SR_GATEOFHELL 10, SR_ASSIMILATEPOWER 1, SR_TIGERCANNON 10, SR_GENTLETOUCH_QUIET 1, SR_GENTLETOUCH_CURE 1, SR_GENTLETOUCH_ENERGYGAIN 3, SR_GENTLETOUCH_REVITALIZE 5, SR_CURSEDCIRCLE 1, SR_WINDMILL 1, SR_LIGHTNINGWALK 1, SR_KNUCKLEARROW 10, SR_GENTLETOUCH_QUIET 2]
+    main_skills: [SR_GATEOFHELL, SR_RAMPAGEBLASTER, SR_KNUCKLEARROW, SR_TIGERCANNON, SR_RAISINGDRAGON, SR_ASSIMILATEPOWER, MO_EXTREMITYFIST]
+    values: sourced
+    sources: ["https://irowiki.org/wiki/Sura"]
+    note: "iRO Wiki 羅剎破凰擊型：STR 100 以上、AGI 60 以上、VIT 94-120、INT 90 以上、DEX 80-100、LUK 20-40；純阿修羅型則為 STR 120、INT 100-120、AGI 1。技能等級為推定。"
+  - jobs: [sura_t]
+    key: combo
+    style: 連技
+    name: STR+VIT+DEX+AGI+INT
+    for: "天羅地網、閃光連擊、虎砲範圍練功"
+    default: true
+    order: [str 20, agi 20, dex 15, str 30, agi 40, dex 20, int 10, str 50, agi 60, dex 30, str 70, agi 80, dex 40, str 90, agi 90, vit 20, int 14, vit 60, str 100, dex 70, int 40, vit 95, str 110, dex 90, int 60, str 120, vit 100, int 80, luk 30, agi 100, dex 100, vit 110, str 125, int 90, luk 40, dex 105]
+    skills: [NV_BASIC 9, AL_HEAL 3, AL_DP 5, AL_BLESSING 5, AL_INCAGI 5, AL_RUWACH 1, AL_TELEPORT 2, AL_HEAL 10, AL_INCAGI 10, AL_DP 10, AL_DEMONBANE 10, AL_HOLYWATER 1, MO_IRONHAND 2, MO_CALLSPIRITS 5, MO_IRONHAND 5, MO_DODGE 5, MO_TRIPLEATTACK 5, MO_CHAINCOMBO 5, MO_COMBOFINISH 5, CH_TIGERFIST 5, CH_CHAINCRUSH 10, MO_TRIPLEATTACK 10, MO_ABSORBSPIRITS 1, MO_EXPLOSIONSPIRITS 5, CH_SOULCOLLECT 1, MO_IRONHAND 7, CH_PALMSTRIKE 5, MO_IRONHAND 10, MO_DODGE 7, SR_DRAGONCOMBO 3, SR_SKYNETBLOW 5, SR_FALLENEMPIRE 3, SR_TIGERCANNON 5, SR_FLASHCOMBO 5, SR_POWERVELOCITY 1, SR_RAISINGDRAGON 10, SR_EARTHSHAKER 2, SR_RAMPAGEBLASTER 5, SR_TIGERCANNON 10, SR_ASSIMILATEPOWER 1, SR_GENTLETOUCH_QUIET 1, SR_GENTLETOUCH_CURE 1, SR_GENTLETOUCH_ENERGYGAIN 3, SR_GENTLETOUCH_REVITALIZE 5, SR_DRAGONCOMBO 10, SR_FALLENEMPIRE 10]
+    main_skills: [SR_SKYNETBLOW, SR_FLASHCOMBO, SR_TIGERCANNON, SR_RAMPAGEBLASTER, SR_RAISINGDRAGON, SR_ASSIMILATEPOWER, SR_GENTLETOUCH_REVITALIZE]
+    values: sourced
+    sources: ["https://irowiki.org/wiki/Sura"]
+    note: "iRO Wiki：100-120 級用天羅地網，100 級起可用閃光連擊，130 級後虎砲；虎砲型 STR 90 以上、VIT 100-120、INT 80-100、DEX 90 以上、LUK 20-40。該站建議滿級後再重置成單體型。"
+  - jobs: [sura_t]
+    key: asura
+    style: 阿修羅
+    name: STR+VIT+INT+DEX+AGI
+    for: "羅剎破凰擊單體爆發，兼清小群"
+    order: [str 30, dex 20, int 20, str 50, dex 40, int 40, str 70, int 60, dex 50, str 90, int 80, dex 60, vit 20, vit 60, str 100, dex 80, vit 95, int 90, str 110, dex 90, agi 40, vit 110, int 100, str 120, agi 60, luk 30, vit 120, agi 80, int 110, dex 96]
+    skills: [NV_BASIC 9, AL_HEAL 3, AL_DP 5, AL_BLESSING 5, AL_RUWACH 1, AL_TELEPORT 2, AL_HEAL 10, AL_BLESSING 10, AL_INCAGI 6, AL_DP 10, AL_DEMONBANE 10, MO_IRONHAND 2, MO_CALLSPIRITS 5, MO_INVESTIGATE 5, MO_FINGEROFFENSIVE 5, MO_ABSORBSPIRITS 1, MO_EXPLOSIONSPIRITS 5, MO_EXTREMITYFIST 5, CH_SOULCOLLECT 1, MO_IRONHAND 7, CH_PALMSTRIKE 5, MO_DODGE 5, MO_BLADESTOP 2, MO_SPIRITSRECOVERY 5, MO_TRIPLEATTACK 5, MO_CHAINCOMBO 3, MO_COMBOFINISH 3, MO_STEELBODY 3, MO_BODYRELOCATION 1, MO_STEELBODY 5, MO_CHAINCOMBO 4, SR_DRAGONCOMBO 3, SR_EARTHSHAKER 2, SR_RAMPAGEBLASTER 5, SR_POWERVELOCITY 1, SR_RAISINGDRAGON 10, SR_FALLENEMPIRE 3, SR_TIGERCANNON 5, SR_GATEOFHELL 10, SR_ASSIMILATEPOWER 1, SR_TIGERCANNON 10, SR_GENTLETOUCH_QUIET 1, SR_GENTLETOUCH_CURE 1, SR_GENTLETOUCH_ENERGYGAIN 3, SR_GENTLETOUCH_REVITALIZE 5, SR_CURSEDCIRCLE 1, SR_WINDMILL 1, SR_LIGHTNINGWALK 1, SR_KNUCKLEARROW 10, SR_GENTLETOUCH_QUIET 2]
+    main_skills: [SR_GATEOFHELL, SR_RAMPAGEBLASTER, SR_KNUCKLEARROW, SR_TIGERCANNON, SR_RAISINGDRAGON, SR_ASSIMILATEPOWER, MO_EXTREMITYFIST]
+    values: sourced
+    sources: ["https://irowiki.org/wiki/Sura"]
+    note: "iRO Wiki 羅剎破凰擊型：STR 100 以上、AGI 60 以上、VIT 94-120、INT 90 以上、DEX 80-100、LUK 20-40；純阿修羅型則為 STR 120、INT 100-120、AGI 1。技能等級為推定。"
+  - jobs: [inquisitor]
+    key: combo
+    style: 連技
+    name: STR+VIT+DEX+AGI+INT
+    for: "爆破衝擊範圍清場，烈焰爆彈打單體"
+    default: true
+    order: [str 20, agi 20, dex 15, str 30, agi 40, dex 20, int 10, str 50, agi 60, dex 30, str 70, agi 80, dex 40, str 90, agi 90, vit 20, int 14, vit 60, str 100, dex 70, int 40, vit 95, str 110, dex 90, int 60, str 120, vit 100, int 80, luk 30, agi 100, dex 100, vit 110, str 125, int 90, luk 40, dex 105]
+    traits: [pow 60, crt 40, pow 110, crt 110, con 72]
+    skills: [NV_BASIC 9, AL_HEAL 3, AL_DP 5, AL_BLESSING 5, AL_INCAGI 5, AL_RUWACH 1, AL_TELEPORT 2, AL_HEAL 10, AL_INCAGI 10, AL_DP 10, AL_DEMONBANE 10, AL_HOLYWATER 1, MO_IRONHAND 2, MO_CALLSPIRITS 5, MO_IRONHAND 5, MO_DODGE 5, MO_TRIPLEATTACK 5, MO_CHAINCOMBO 5, MO_COMBOFINISH 5, CH_TIGERFIST 5, CH_CHAINCRUSH 10, MO_TRIPLEATTACK 10, MO_ABSORBSPIRITS 1, MO_EXPLOSIONSPIRITS 5, CH_SOULCOLLECT 1, MO_IRONHAND 7, CH_PALMSTRIKE 5, MO_IRONHAND 10, MO_DODGE 7, SR_DRAGONCOMBO 3, SR_SKYNETBLOW 5, SR_FALLENEMPIRE 3, SR_TIGERCANNON 5, SR_FLASHCOMBO 5, SR_POWERVELOCITY 1, SR_RAISINGDRAGON 10, SR_EARTHSHAKER 2, SR_RAMPAGEBLASTER 5, SR_TIGERCANNON 10, SR_ASSIMILATEPOWER 1, SR_GENTLETOUCH_QUIET 1, SR_GENTLETOUCH_CURE 1, SR_GENTLETOUCH_ENERGYGAIN 3, SR_GENTLETOUCH_REVITALIZE 5, SR_DRAGONCOMBO 10, SR_FALLENEMPIRE 10, IQ_WILL_OF_FAITH 3, IQ_OLEUM_SANCTUM 1, IQ_EXPOSION_BLASTER 5, IQ_POWERFUL_FAITH 5, IQ_WILL_OF_FAITH 5, IQ_OLEUM_SANCTUM 3, IQ_MASSIVE_F_BLASTER 7, IQ_BLAZING_FLAME_BLAST 5, IQ_MASSIVE_F_BLASTER 10, IQ_OLEUM_SANCTUM 5, IQ_WILL_OF_FAITH 10, IQ_FIRST_BRAND 1, IQ_FIRST_FAITH_POWER 1, IQ_SECOND_FAITH 5, IQ_THIRD_PUNISH 5, IQ_FIRST_BRAND 5, IQ_FIRST_FAITH_POWER 4]
+    main_skills: [IQ_EXPOSION_BLASTER, IQ_BLAZING_FLAME_BLAST, IQ_MASSIVE_F_BLASTER, IQ_OLEUM_SANCTUM, IQ_POWERFUL_FAITH, IQ_SECOND_FAITH, IQ_THIRD_PUNISH, SR_RAISINGDRAGON, CH_SOULCOLLECT]
+    values: sourced
+    sources: ["https://wiki.muhro.eu/Flame_of_Annihilation_-_An_Inquisitor_Guide_by_Cruro", "https://irowiki.org/wiki/Inquisitor"]
+    note: "特性總點數 292（275 級表列 285 加轉職 7）。Cruro（私服）：STR 120、AGI 80-90、VIT 90 以上、INT 60-90、POW 110、CON 72、CRT 110。「第二擊：信念」接「第三擊：懲治」為補充，技能等級為推定。"
+  - jobs: [inquisitor]
+    key: asura
+    style: 阿修羅
+    name: STR+VIT+INT+DEX+AGI
+    for: "「第三擊：火焰彈」，血量越高越痛"
+    order: [str 30, dex 20, int 20, str 50, dex 40, int 40, str 70, int 60, dex 50, str 90, int 80, dex 60, vit 20, vit 60, str 100, dex 80, vit 95, int 90, str 110, dex 90, agi 40, vit 110, int 100, str 120, agi 60, luk 30, vit 120, agi 80, int 110, dex 96]
+    traits: [pow 60, con 40, pow 110, con 110, sta 72]
+    skills: [NV_BASIC 9, AL_HEAL 3, AL_DP 5, AL_BLESSING 5, AL_RUWACH 1, AL_TELEPORT 2, AL_HEAL 10, AL_BLESSING 10, AL_INCAGI 6, AL_DP 10, AL_DEMONBANE 10, MO_IRONHAND 2, MO_CALLSPIRITS 5, MO_INVESTIGATE 5, MO_FINGEROFFENSIVE 5, MO_ABSORBSPIRITS 1, MO_EXPLOSIONSPIRITS 5, MO_EXTREMITYFIST 5, CH_SOULCOLLECT 1, MO_IRONHAND 7, CH_PALMSTRIKE 5, MO_DODGE 5, MO_BLADESTOP 2, MO_SPIRITSRECOVERY 5, MO_TRIPLEATTACK 5, MO_CHAINCOMBO 3, MO_COMBOFINISH 3, MO_STEELBODY 3, MO_BODYRELOCATION 1, MO_STEELBODY 5, MO_CHAINCOMBO 4, SR_DRAGONCOMBO 3, SR_EARTHSHAKER 2, SR_RAMPAGEBLASTER 5, SR_POWERVELOCITY 1, SR_RAISINGDRAGON 10, SR_FALLENEMPIRE 3, SR_TIGERCANNON 5, SR_GATEOFHELL 10, SR_ASSIMILATEPOWER 1, SR_TIGERCANNON 10, SR_GENTLETOUCH_QUIET 1, SR_GENTLETOUCH_CURE 1, SR_GENTLETOUCH_ENERGYGAIN 3, SR_GENTLETOUCH_REVITALIZE 5, SR_CURSEDCIRCLE 1, SR_WINDMILL 1, SR_LIGHTNINGWALK 1, SR_KNUCKLEARROW 10, SR_GENTLETOUCH_QUIET 2, IQ_WILL_OF_FAITH 3, IQ_FIRST_BRAND 1, IQ_FIRST_FAITH_POWER 1, IQ_JUDGE 1, IQ_THIRD_EXOR_FLAME 1, IQ_SECOND_FLAME 5, IQ_THIRD_FLAME_BOMB 5, IQ_POWERFUL_FAITH 5, IQ_FIRST_FAITH_POWER 5, IQ_JUDGE 5, IQ_THIRD_EXOR_FLAME 5, IQ_WILL_OF_FAITH 10, IQ_FIRST_BRAND 5, IQ_SECOND_JUDGEMENT 5, IQ_THIRD_CONSECRATION 5, IQ_FIRM_FAITH 4]
+    main_skills: [IQ_FIRST_FAITH_POWER, IQ_JUDGE, IQ_THIRD_EXOR_FLAME, IQ_SECOND_FLAME, IQ_THIRD_FLAME_BOMB, IQ_POWERFUL_FAITH, SR_GATEOFHELL, SR_RAISINGDRAGON]
+    values: sourced
+    sources: ["https://wiki.muhro.eu/Flame_of_Annihilation_-_An_Inquisitor_Guide_by_Cruro"]
+    note: "特性總點數 292（275 級表列 285 加轉職 7）。Cruro（私服）「第三擊：火焰彈」型：STR 120、AGI 60-90、VIT 120 以上、INT 60-90、DEX 90、LUK 30、POW 110、CON 110，第三項 72 可選 CRT、WIS 或 STA，單人取 STA。INT 較高是沿用三轉羅剎破凰擊。技能等級為推定。"

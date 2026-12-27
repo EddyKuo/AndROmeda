@@ -23,6 +23,7 @@
 #include <array>
 #include <cctype>
 #include <chrono>
+#include <cmath>
 #include <filesystem>
 #include <iostream>
 #include <memory>
@@ -46,7 +47,7 @@ enum class View { game, top, free };
 
 struct Options {
     fs::path city, original, walk, shot;
-    int width = 1920, height = 1200, bench = 0;
+    int width = 1920, height = 1200, bench = 0, check = 0;
     std::optional<Vec3> cell; // x, y and height are in cells
     float yaw = 0, pitch = 50, distance = 400;
     View view = View::game;
@@ -84,6 +85,8 @@ const char* usage = R"(Usage: ro_city_viewer CITY.glb [options]
   --aa 1|2          draw twice as fine and average (2, the default)
   --at S            a picture S seconds later: waves, clouds, rain
   --bench N         draw N frames, print the mean time and leave
+  --check-numbers N draw N moments, count the pixels that are no number (black
+                    squares in the client's bloom) and leave; 1 if there are any
 )";
 
 Options parse(int argc, char** argv) {
@@ -108,6 +111,7 @@ Options parse(int argc, char** argv) {
         else if (arg == "--pitch") o.pitch = std::stof(value());
         else if (arg == "--distance") o.distance = std::stof(value());
         else if (arg == "--bench") o.bench = std::stoi(value());
+        else if (arg == "--check-numbers") o.check = std::stoi(value());
         else if (arg == "--aa") o.fine = std::clamp(std::stoi(value()), 1, 2);
         else if (arg == "--at") o.at = std::stof(value());
         else if (arg == "--time") {
@@ -143,7 +147,7 @@ Options parse(int argc, char** argv) {
         else throw std::runtime_error("Unknown option " + arg);
     }
     if (o.city.empty()) throw std::runtime_error("No city file given");
-    if (!o.shot.empty() || o.bench > 0) { // a picture or a measurement: the same every time
+    if (!o.shot.empty() || o.bench > 0 || o.check > 0) { // a picture or a measurement: the same every time
         if (!timed) o.sky.fixed_hour = ro_city::Sky{}.hour;
         if (!weathered) o.sky.fixed_kind = ro_city::WeatherKind::clear;
     }
@@ -249,7 +253,8 @@ private:
 // saved: a hidden window has no pixels of its own to read back.
 class Canvas {
 public:
-    void size(int width, int height, int fine) {
+    // `floats`: numbers over 1 and those that are none are kept, as in the client's HD-2D picture.
+    void size(int width, int height, int fine, bool floats = false) {
         if (width == width_ && height == height_ && fine == fine_) return;
         width_ = width, height_ = height, fine_ = fine;
         const auto get = [](const char* name) { return SDL_GL_GetProcAddress(name); };
@@ -271,10 +276,11 @@ public:
             Attach(GL_FRAMEBUFFER, place, GL_RENDERBUFFER, buffer_[buffer]);
         };
         const int samples = fine > 1 ? 4 : 8;
-        store(0, samples, GL_RGBA8, 0, GL_COLOR_ATTACHMENT0, fine);
+        const GLenum color = floats ? GL_RGBA16F : GL_RGBA8;
+        store(0, samples, color, 0, GL_COLOR_ATTACHMENT0, fine);
         store(1, samples, GL_DEPTH_COMPONENT24, 0, GL_DEPTH_ATTACHMENT, fine);
-        store(3, 0, GL_RGBA8, 2, GL_COLOR_ATTACHMENT0, fine);
-        store(2, 0, GL_RGBA8, 1, GL_COLOR_ATTACHMENT0, 1);
+        store(3, 0, color, 2, GL_COLOR_ATTACHMENT0, fine);
+        store(2, 0, color, 1, GL_COLOR_ATTACHMENT0, 1);
     }
     void begin() {
         BindFramebuffer(GL_FRAMEBUFFER, target_[0]);
@@ -295,6 +301,18 @@ public:
         BindFramebuffer(GL_DRAW_FRAMEBUFFER, 0);
         Blit(0, 0, width_, height_, 0, 0, width_, height_, GL_COLOR_BUFFER_BIT, GL_NEAREST);
         BindFramebuffer(GL_FRAMEBUFFER, 0);
+    }
+    // Pixels of the resolved picture that are no number or have no end: x, y from the top left.
+    std::vector<std::array<int, 2>> broken() {
+        BindFramebuffer(GL_FRAMEBUFFER, target_[1]);
+        std::vector<float> pixels(std::size_t(width_) * std::size_t(height_) * 4);
+        glReadPixels(0, 0, width_, height_, GL_RGBA, GL_FLOAT, pixels.data());
+        BindFramebuffer(GL_FRAMEBUFFER, 0);
+        std::vector<std::array<int, 2>> found;
+        for (std::size_t i = 0; i < pixels.size(); i += 4)
+            if (!(std::isfinite(pixels[i]) && std::isfinite(pixels[i + 1]) && std::isfinite(pixels[i + 2])))
+                found.push_back({int(i / 4) % width_, height_ - 1 - int(i / 4) / width_});
+        return found;
     }
     bool save(const fs::path& path) {
         BindFramebuffer(GL_FRAMEBUFFER, target_[1]);
@@ -357,7 +375,7 @@ public:
         SDL_GL_SetAttribute(SDL_GL_CONTEXT_PROFILE_MASK, SDL_GL_CONTEXT_PROFILE_CORE);
         SDL_GL_SetAttribute(SDL_GL_CONTEXT_MAJOR_VERSION, 3);
         SDL_GL_SetAttribute(SDL_GL_CONTEXT_MINOR_VERSION, 3);
-        const bool hidden = !o_.shot.empty() || o_.bench > 0;
+        const bool hidden = !o_.shot.empty() || o_.bench > 0 || o_.check > 0;
         window_ = SDL_CreateWindow("ro_city_viewer", o_.width, o_.height,
                                    SDL_WINDOW_OPENGL | SDL_WINDOW_RESIZABLE | (hidden ? SDL_WINDOW_HIDDEN : 0));
         if (!window_) throw std::runtime_error(SDL_GetError());
@@ -425,6 +443,7 @@ public:
             return 0;
         }
         if (o_.bench > 0) return bench();
+        if (o_.check > 0) return check_numbers();
         start_gui();
         auto last = SDL_GetTicksNS();
         double since_check = 0;
@@ -462,6 +481,26 @@ public:
     }
 
 private:
+    int check_numbers() {
+        canvas_.size(o_.width, o_.height, 1, true);
+        o_.fine = 1;
+        std::size_t moments = 0, most = 0;
+        for (int i = 0; i < o_.check; ++i) {
+            const float at = o_.at + float(i) * 0.137f; // not in step with the waves
+            draw(o_.width, o_.height, at);
+            canvas_.resolve();
+            const auto found = canvas_.broken();
+            const auto count = found.size();
+            if (count > 0 && moments < 5) {
+                std::cout << "at " << at << " s: " << count << " pixels are no number:";
+                for (std::size_t k = 0; k < std::min<std::size_t>(count, 12); ++k) std::cout << ' ' << found[k][0] << ',' << found[k][1];
+                std::cout << '\n';
+            }
+            moments += count > 0, most = std::max(most, count);
+        }
+        std::cout << moments << " of " << o_.check << " moments have pixels that are no number, " << most << " at most\n";
+        return moments > 0 ? 1 : 0;
+    }
     int bench() {
         canvas_.size(o_.width, o_.height, o_.fine);
         for (int i = 0; i < 10; ++i) draw(o_.width, o_.height, 0);

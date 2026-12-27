@@ -1,0 +1,98 @@
+# 忍者（官方任務，從初學者直接轉）。格式見 README.md。
+# 看得到的進度是任務編號。賽依伐和金屬要在上塔之前一次備齊兩份，塔上沒有地方買。
+job: Ninja
+name: 忍者
+from: Novice
+ready: true
+quest_ids: [6015, 6016, 6017, 6018]
+script: npc/jobs/1-1e/ninja.txt
+more_scripts: [npc/merchants/refine.txt, npc/cities/einbroch.txt]
+never_sell: [7053, 1010]
+# 兩行之間會多一個空白，所以在句號後面換行
+pre:
+  base_level: 65       # 腳本只查 Job 10。會掉賽依伐的怪最低 45 級，初學者要先練到打得贏
+  skill_points: 0      # 最後轉職時查
+  sex: any
+  other: []
+  bring: []            # 全部由 agent 收集
+  empty_handed: false
+  zeny: 2410           # 金屬 400、上塔 10，加上最多兩根蝴蝶翅膀
+steps:
+- when: {no_quest: true}
+  do: talk
+  npc: {name: 庫烏佳-加伊, map: que_ng, x: 30, y: 65, touch: false}   # 從天津町 149,140 的傳點進去，再走 que_ng 10,183
+  nearest_town: amatsu
+  answers:
+  - {zh: "好啊。", en: "Sure."}
+  next: {quest: 6015}
+  source: ninja.txt:77-200
+- when: {quest: 6017}
+  do: talk
+  npc: {name: 庫烏佳-加伊, map: que_ng, x: 30, y: 65, touch: false}
+  nearest_town: amatsu
+  next: {quest: 6018}
+  source: ninja.txt:260
+- when: {quest: 6018, has: {7053: 5, 1010: 1}}
+  do: talk
+  npc: {name: 庫烏佳-加伊, map: que_ng, x: 30, y: 65, touch: false}
+  nearest_town: amatsu
+  next: {job: Ninja}
+  source: ninja.txt:264-341
+# 人在塔上（和地面不相通）
+- when: {quest: 6015, region: {map: einbroch, x: [169, 187], y: [191, 205]}}
+  do: talk
+  # 對話框寫「可疑的男子」，頭上的名字是「[奇怪的男子]」。
+  npc: {name: 可疑的男子, map: einbroch, x: 184, y: 194, touch: false}
+  nearest_town: einbroch
+  answers:
+  - {zh: "好啊，我幫你。", en: "Sure, I'll help you."}
+  next: {quest: 6016}
+  source: ninja.txt:377-440
+- when: {quest: 6016, has: {7053: 5, 1010: 1}, region: {map: einbroch, x: [169, 187], y: [191, 205]}}
+  do: talk
+  npc: {name: 可疑的男子, map: einbroch, x: 184, y: 194, touch: false}
+  nearest_town: einbroch
+  next: {quest: 6017, map: amatsu, at: [113, 127]}
+  source: ninja.txt:441-535
+# 兩份都有了才上塔，會傳到塔上的 181,196
+- when: {quest_any: [6015, 6016], has: {7053: 10, 1010: 2}}
+  do: talk
+  npc: {name: 肯科, map: einbroch, x: 176, y: 172, touch: false}
+  nearest_town: einbroch
+  answers:
+  - {zh: "只買入場券", en: "Tower Admission Only"}
+  next: {map: einbroch, at: [181, 196]}
+  source: npc/cities/einbroch.txt:37-116
+# 6018 時少了東西，表示半路弄丟，補一份
+- when: {quest: 6018, has: {7053: 5}}
+  do: talk
+  npc: {name: 克里斯多福, map: geffen_in, x: 110, y: 172, touch: false}
+  nearest_town: geffen
+  answers: &metal
+  - {zh: "購買金屬", en: "Purchase Metal"}
+  - {zh: "強化武器金屬-級數一 - 200 Zeny。", en: "Phracon - 200z."}
+  inputs: [{kind: number, value: 1}]
+  source: npc/merchants/refine.txt:24-260
+- when: {quest_any: [6015, 6016], has: {7053: 10}}
+  do: talk
+  npc: {name: 克里斯多福, map: geffen_in, x: 110, y: 172, touch: false}
+  nearest_town: geffen
+  answers: *metal
+  inputs: [{kind: number, value: 2}]
+  source: npc/merchants/refine.txt:24-260
+- when: {quest: 6018}
+  do: gather
+  items:
+  - item: 7053
+    count: 5
+    from: &cyfar
+    # 不會先打人；掉落率 26.68%
+    - {monster: 1391, name: 啤酒企鵝, map: cmd_fild02, amount: 40, chance_pct: 27, level: 45, hp: 982}
+    - {monster: 1391, name: 啤酒企鵝, map: cmd_fild04, amount: 37, chance_pct: 27, level: 45, hp: 982}
+    shop: ~
+- when: {quest_any: [6015, 6016]}
+  do: gather
+  items:
+  - {item: 7053, count: 10, from: *cyfar, shop: ~}
+reward: [{item: 13010, count: 1}]
+hard: 賽依伐（7053）沒有商店賣，會掉的怪最低 45 級，所以比其他一轉多練 20 級左右。

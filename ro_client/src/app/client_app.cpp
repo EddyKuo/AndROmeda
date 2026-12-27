@@ -1,6 +1,7 @@
 // ClientApp: construction, init() (the set-up part of the old run()), frame(), finish().
 // Moved out of main.cpp run() (refactor stages A and D).
 #include "app/client_app.hpp"
+#include "app/client_game_api.hpp"
 #include "app/hd_pack.hpp"
 #include "render/map_city.hpp" // --screenshot-city
 #include "ui/window_chrome.hpp" // glow-styles
@@ -27,6 +28,7 @@ int ClientApp::run() {
 }
 
 void ClientApp::init() {
+    if (!options.appearance.empty()) world.cells.load(table_file(options, "server_cells.tsv"));
     enter(world, files, map_name);
     centre = ro::GridPoint{world.map->altitude.width() / 2, world.map->altitude.height() / 2};
     hero.place(nearest_walkable(world.map->altitude, options.start.value_or(centre)));
@@ -123,6 +125,7 @@ void ClientApp::init() {
         }
     }
     if (options.gpu_timing) gpu_timer.enable();
+    if (!options.frame_log.empty() && !frame_log.open(options.frame_log)) std::cerr << "--frame-log: cannot write " << options.frame_log << '\n';
     // --on-disconnect login (reconnect.hpp): the login screens again.
     if (reconnect && options.disconnect_to_login) {
         reconnect->use_login_screen([&](const std::string& reason) -> std::optional<ro::net::Ticket> {
@@ -142,33 +145,35 @@ void ClientApp::init() {
             auto result = login_on_screen(window, account, lengths, options.trace ? log : ro::net::Log{}, screen);
             ++game_windows.settings.version;
             if (result) login_account = account;
-            if (result && prefs.enabled()) ui_polish::store_login(prefs, {save_id, account.user}); // ui-polish
+            const bool own = !(login_options.plugins && login_options.plugins->plugin_account); // agent
+            if (result && own && prefs.enabled()) ui_polish::store_login(prefs, {save_id, account.user}); // ui-polish
             return result;
         });
     }
     if (!options.appearance.empty()) {
-        game_windows.load_quest_db(
-            std::filesystem::path(reinterpret_cast<const char8_t*>(options.appearance.c_str())).parent_path() /
-            "quest_db.tsv");
+        game_windows.load_quest_db(table_file(options, "quest_db.tsv"));
         if (options.trace) std::cerr << "quest_db.tsv: " << game_windows.quest_db.size() << " quests\n";
         // world_info: world map, navigation and achievement tables (tools/datagen/build_world_info.py).
-        game_windows.world_info.load(
-            std::filesystem::path(reinterpret_cast<const char8_t*>(options.appearance.c_str())).parent_path() /
-            "world_info.tsv");
+        game_windows.world_info.load(table_file(options, "world_info.tsv"));
         if (options.trace) std::cerr << "world_info.tsv: " << game_windows.world_info.db.achievements.size() << " achievements" << std::endl;
         // minimap-markers: every NPC and warp the server loads (tools/datagen/build_map_npcs.py).
-        map_npcs.load(std::filesystem::path(reinterpret_cast<const char8_t*>(options.appearance.c_str())).parent_path() /
-                      "map_npcs.tsv");
+        map_npcs.load(table_file(options, "map_npcs.tsv"));
         if (options.trace) std::cerr << "map_npcs.tsv: " << map_npcs.size() << " rows" << std::endl;
         // partials: item descriptions, map names, airship tables (tools/datagen/build_ui_partials.py).
-        game_windows.partials.load(
-            std::filesystem::path(reinterpret_cast<const char8_t*>(options.appearance.c_str())).parent_path() /
-            "ui_partials.tsv");
+        game_windows.partials.load(table_file(options, "ui_partials.tsv"));
     }
     // gps-regions: the planner reads the area of the hero's cell from the
-    // loaded map (windows/navigation.hpp gat_of); other maps are unknown.
+    // loaded map (windows/navigation.hpp gat_of) and that of the goal from
+    // the game files: prt_in has many rooms, each with its own door.
     game_windows.world_info.navi.gat_of = [this](const std::string& map) -> const ro::GatMap* {
-        return world.map && normalize_map(world.name) == map ? &world.map->altitude : nullptr;
+        return world.map && normalize_map(world.name) == map ? &world.map->altitude : goal_gats.find(files, map, world.cells);
+    };
+    game_windows.world_info.navi.warps_of = [this](const std::string& map) {
+        std::vector<Navigator::Warp> out;
+        if (const auto* known = map_npcs.map(map)) {
+            for (const auto& w : known->warps) out.push_back({int(w.x), int(w.y), w.rx, w.ry});
+        }
+        return out;
     };
     game_windows.set_test_script(options.ui_test);
     storage_window.title = "倉庫";
@@ -219,6 +224,7 @@ void ClientApp::init() {
     };
     init_window_stack(); // ui-finish: one z-order for every window group
     init_control(); // control: --control / --event-log
+    if (online && login_options.plugins) game_api = std::make_shared<GameApi>(*this, *login_options.plugins); // agent
     last = SDL_GetTicksNS();
 }
 
@@ -235,6 +241,7 @@ void ClientApp::load_online_messages() {
 }
 
 void ClientApp::frame() {
+    frame_log.begin();
     note_amount_item(); // review cr-1205 P1: before this frame's packets
     update_session();
     // review client#21: the reconnect's map did not load (the world may have
@@ -242,10 +249,49 @@ void ClientApp::frame() {
     if (session_failed) return;
     update_online();
     begin_frame();
+    frame_log.plugins_begin();
+    if (game_api) game_api->pump(), game_api->before_input(); // agent
+    frame_log.plugins_end();
     run_control(); // control: queued requests as SDL events, before this frame's events
     handle_events();
+    frame_log.plugins_begin();
+    if (game_api) game_api->after_input(); // agent: the player's own acts end a plugin's in this frame
+    frame_log.plugins_end();
     send_window_commands(); // after this frame's clicks, before anything is drawn
     advance();
+    drawn = picture_due();
+    if (drawn) draw_frame();
+    else skipped_ms += anim_ms, title_timer += ms; // for the next picture
+    update_companions();
+    run_test_step();
+    run_skill_sweep(false); // skill-sweep: commands, casts, the screenshot of this frame
+    present();
+}
+
+// frame_pace.hpp: a window that nobody sees is drawn less often than the game goes on.
+bool ClientApp::picture_due() {
+    using frame_pace::View;
+    const auto& g = game_windows.graphics.options;
+    // Runs that count their frames or measure them.
+    bool counted = !options.screenshot.empty() || !options.effect_test.empty() || !options.effect_sweep.empty() ||
+                   !options.skill_sweep.empty() || !options.ui_test.empty() || options.gpu_timing || options.post_bench > 0;
+    const auto view = counted ? View::played : window_view.look(window);
+    rates = frame_pace::rates(view, g.fps_limit, g.background_fps);
+    if (!rates.passes && !counted && (!swap_waits || sync_watch.broken())) {
+        // The swap does not wait for the screen, so present() does.
+        rates.passes = rates.pictures = std::max(int(std::ceil(window_view.refresh())), 60);
+    }
+    if (options.trace && view != seen_as) {
+        std::cerr << "window: " << (view == View::played ? "played" : view == View::beside ? "beside others" : "hidden")
+                  << ", " << rates.passes << " passes and " << rates.pictures << " pictures a second (0: the screen's)\n";
+    }
+    seen_as = view;
+    if (rates.pictures == rates.passes) return true;
+    const bool asked = screenshot_pending || !control_shots.empty(); // somebody waits for this very picture
+    return picture_beat.due(SDL_GetTicksNS(), rates.pictures) || asked;
+}
+
+void ClientApp::draw_frame() {
     render_map();
     collect_billboards();
     collect_carts();
@@ -258,12 +304,13 @@ void ClientApp::frame() {
     render_windows();
     render_hud();
     update_title();
-    update_companions();
     render_fps();
     render_cursor();
-    run_test_step();
-    run_skill_sweep(false); // skill-sweep: commands, casts, the screenshot of this frame
-    present();
+}
+
+bool ClientApp::unit_casting(std::uint32_t unit) const {
+    if (online) return online->casts.contains(unit);
+    return false;
 }
 
 void ClientApp::finish() {
@@ -390,7 +437,7 @@ void ClientApp::run_test_step() {
         if (step->kind == Kind::use && online) {
             for (const auto& [index, item] : online->inventory()) {
                 if (item.item_id == step->item) {
-                    if (Online::can_wear(item) && !item.wear_state) online->equip(index); // entity-fx: wear equipment
+                    if (item.type != ro::protocol::it_card && Online::can_wear(item) && !item.wear_state) online->equip(index); // entity-fx: wear equipment
                     else online->use_item(index);
                     break;
                 }
@@ -405,6 +452,17 @@ void ClientApp::run_test_step() {
 }
 
 void ClientApp::present() {
+    if (drawn) show_picture();
+    // entity-fx: GraphicsOption FPS limit (Renderer.frameLimit), without vsync; and frame_pace.hpp.
+    if (const auto wait = pass_beat.wait(SDL_GetTicksNS(), rates.passes)) {
+        // The precise wait keeps a processor busy at its end: only for a window that is looked at.
+        if (seen_as == frame_pace::View::played) SDL_DelayPrecise(wait);
+        else SDL_DelayNS(wait);
+    }
+    (void)pass_beat.due(SDL_GetTicksNS(), rates.passes);
+}
+
+void ClientApp::show_picture() {
     const bool shot_due =
         options.effect_shot_ms >= 0
             ? effect_test_started >= 0 && double(SDL_GetTicks()) >= effect_test_started + options.effect_shot_ms
@@ -433,16 +491,13 @@ void ClientApp::present() {
     }
     if (screenshot_pending) take_screenshot(); // hotkeys: Alt+P
     control_screenshots(); // control: the frame just drawn
-    SDL_GL_SwapWindow(window);
-    // entity-fx: GraphicsOption FPS limit (Renderer.frameLimit), without vsync.
-    if (const int limit = game_windows.graphics.options.fps_limit; limit > 0) {
-        // review full A9: a member, and no unsigned wrap while SDL_GetTicksNS() < period.
-        auto& next_frame = next_frame_ns;
-        const Uint64 now_ns = SDL_GetTicksNS(), period = 1000000000ull / Uint64(limit);
-        if (next_frame > now_ns && next_frame - now_ns <= period) SDL_DelayPrecise(next_frame - now_ns);
-        const Uint64 after = SDL_GetTicksNS();
-        next_frame = std::max(next_frame, after > period ? after - period : Uint64(0)) + period;
+    if (frame_log.on()) {
+        const auto monsters = online ? std::ranges::count_if(online->actors(), [](const auto& unit) { return unit.second.info.kind == 5; }) : 0;
+        frame_log.end(std::size_t(monsters), game_api ? game_api->host().snapshot_cost() : game_api::SnapshotCost{});
     }
+    log_resources();
+    SDL_GL_SwapWindow(window);
+    if (swap_waits && !rates.passes) sync_watch.swapped(SDL_GetTicksNS(), window_view.refresh());
 }
 
 const ro::TextureImage* ClientApp::icon_of(std::uint32_t item_id) {
@@ -500,7 +555,8 @@ void ClientApp::save_prefs() {
     prefs.set("Inventory.tab", std::to_string(int(inventory.tab())));
     prefs.set("BasicInfoV5.buttons", game_windows.basic_menu.open ? "true" : "false");
     if (!options.given.contains("--distance")) {
-        prefs.set("Camera.distance", std::to_string(int(std::lround(camera.distance))));
+        float distance = camera.distance;
+        prefs.set("Camera.distance", std::to_string(int(std::lround(distance))));
     }
     prefs_version = game_windows.settings.version;
     if (prefs.save()) std::cerr << "preferences: saved\n";

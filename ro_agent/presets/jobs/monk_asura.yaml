@@ -1,0 +1,182 @@
+# yaml-language-server: $schema=../../schemas/job.schema.json
+# ============================================================================
+# 服事 → 武道家 → 武術宗師 → 修羅 → 聖裁者：阿修羅單練
+#
+# 平常用猛虎硬爬山、修羅身彈打，SP 省著用。阿修羅霸凰拳會用光 SP，只對血很多的怪放。
+# 四轉開首章，再以第一擊、第二擊、第三擊接連段。
+# 還沒學會的技能會自動略過。不想用的招，在那幾行前面加 #。
+# ============================================================================
+
+combat:
+  preferred_distance: 1
+  max_distance: 9
+  kite_when_closer_than: 0
+  basic_attack_fallback: true
+
+buffs:
+  - skill: 治癒術
+    use_learned_max: true
+    hp_below: 60%
+
+  - skill: 天使之賜福
+    use_learned_max: true
+    sp_above: 30%
+    when_status_missing: [天使之賜福]
+
+  - skill: 加速術
+    use_learned_max: true
+    sp_above: 30%
+    when_status_missing: [加速術]
+
+  - skill: 狂蓄氣          # 進階二轉，一次蓄滿
+    use_learned_max: true
+    sp_above: 15%
+    spirits_below: 2
+
+  - skill: 蓄氣
+    use_learned_max: true
+    sp_above: 15%
+    only_when_safe: true
+    spirits_below: 5
+
+  - skill: 爆氣           # 用掉 5 顆氣球
+    use_learned_max: true
+    sp_above: 30%
+    spirits_at_least: 5
+    when_status_missing: [爆氣]
+
+  - skill: 潛龍昇天         # 三轉，HP 和 SP 上限提高，補滿氣球
+    use_learned_max: true
+    sp_above: 40%
+    when_status_missing: [潛龍昇天]
+
+  - skill: 點穴-活         # 三轉，HP 上限和回復提高
+    use_learned_max: true
+    sp_above: 50%
+    only_when_safe: true
+    spirits_at_least: 1
+    when_status_missing: [點穴-活]
+
+  - skill: 吸氣攻          # 三轉，把自己和旁邊怪的氣球換成 SP
+    use_learned_max: true
+    sp_below: 30%
+    spirits_at_least: 3
+
+  - skill: "首章:信仰之力"    # 四轉。沒有這個狀態，第二擊和第三擊都放不出來
+    use_learned_max: true
+    sp_above: 20%
+    when_status_missing: ["首章:信仰之力"]
+
+  - skill: 堅毅信念         # 四轉，加攻擊力
+    use_learned_max: true
+    sp_above: 30%
+    when_status_missing: [堅毅信念]
+
+  - skill: "次章:審判者"     # 用 40 點 AP，要先有首章
+    use_learned_max: true
+    ap_above: 60
+    sp_above: 30%
+    when_status_active: ["首章:信仰之力"]
+    when_status_missing: ["次章:審判者"]
+  - skill: "最終章:驅魔火焰"  # 四轉，要先有審判者。用掉 AP
+    use_learned_max: true
+    ap_above: 100
+    sp_above: 30%
+    when_status_active: ["次章:審判者"]
+    when_status_missing: ["最終章:驅魔火焰"]
+
+# 連段。after_skill 是前一招
+combo_skills:
+  # 四轉。技能名稱裡有冒號，所以加上引號
+  - skill: "第三擊:火焰彈"
+    use_learned_max: true
+    after_skill: 第二擊:火焰滅絕
+    sp_above: 8%
+
+  - skill: "第二擊:火焰滅絕"
+    use_learned_max: true
+    after_skill: 第一擊:烙印
+    sp_above: 8%
+# 審判者開著、驅魔火焰還沒開時走這兩招
+  - skill: "第三擊:淨化"
+    use_learned_max: true
+    after_skill: "第二擊:審判"
+    sp_above: 8%
+  - skill: "第二擊:審判"
+    use_learned_max: true
+    after_skill: "第一擊:烙印"
+    sp_above: 8%
+
+  # 二轉
+  - skill: 猛龍誇強
+    use_learned_max: true
+    after_skill: 連環全身掌
+    sp_above: 10%
+    spirits_at_least: 1
+
+  - skill: 連環全身掌
+    use_learned_max: true
+    after_skill: 六合拳
+    sp_above: 10%
+
+attack_skills:
+  # 血很多的怪才值得，放完 SP 會見底。怪被打過才看得到 HP
+  - skill: 阿修羅霸凰拳       # 要爆氣和 5 顆氣球，用光 SP
+    use_learned_max: true
+    sp_above: 80%
+    target_hp_above: 300000
+    spirits_at_least: 5
+    when_status_active: [爆氣]
+
+  # 四轉
+  - skill: 爆破衝擊         # 以自己為中心 4 格，也會得到 AP
+    use_learned_max: true
+    sp_above: 15%
+    min_safe_hits: 2
+
+  - skill: "第一擊:烙印"     # 四轉連段的起手
+    use_learned_max: true
+    sp_above: 10%
+
+  # 三轉
+  - skill: 爆氣散彈         # 以自己為中心 3 格
+    use_learned_max: true
+    sp_above: 35%
+    min_safe_hits: 2
+    spirits_at_least: 3
+    when_status_active: [爆氣]
+
+  - skill: 虎砲           # 會消耗 HP 和 SP，怪多才放
+    use_learned_max: true
+    sp_above: 50%
+    min_hp_after: 50%
+    min_safe_hits: 3
+    spirits_at_least: 2
+    when_status_active: [爆氣]
+
+  - skill: 羅剎破凰擊        # 單體
+    use_learned_max: true
+    sp_above: 50%
+    spirits_at_least: 2
+    target_hp_above: 20000
+
+  - skill: 修羅身彈         # 射程 11 格，不用氣球
+    use_learned_max: true
+    sp_above: 25%
+
+  # 二轉與進階二轉
+  - skill: 猛虎硬爬山        # 要先開爆氣，只花 10 點 SP
+    use_learned_max: true
+    sp_above: 10%
+    when_status_active: [爆氣]
+
+  - skill: 彈指神通         # 遠處先打，怪走過來再近身
+    use_learned_max: true
+    sp_above: 40%
+    dist_range: [3, 9]
+    spirits_at_least: 1
+
+  - skill: 浸透勁          # 對防禦高的怪較有利
+    use_learned_max: true
+    sp_above: 30%
+    spirits_at_least: 1

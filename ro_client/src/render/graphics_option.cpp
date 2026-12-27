@@ -15,6 +15,8 @@ void graphics_option::load(const Preferences& prefs, GraphicsOptions& g) {
     g.screen = std::clamp(prefs.get_int("Graphics.screensize", g.screen), 0, int(screen_sizes.size()) - 1);
     g.fps_limit = prefs.get_int("Graphics.fpslimit", g.fps_limit);
     if (std::ranges::find(fps_limits, g.fps_limit) == fps_limits.end()) g.fps_limit = -1;
+    g.background_fps = prefs.get_int("Graphics.backgroundfps", g.background_fps);
+    if (std::ranges::find(background_limits, g.background_fps) == background_limits.end()) g.background_fps = GraphicsOptions{}.background_fps;
     g.view_area = std::clamp(prefs.get_int("Graphics.viewArea", g.view_area), 4, 20);
     for (const auto& t : toggles) g.*t.value = prefs.get_bool(std::string("Graphics.") + t.key, g.*t.value);
     for (const auto& s : sliders) g.*s.value = snap(float(prefs.get_double(std::string("Graphics.") + s.key, g.*s.value)), s);
@@ -44,6 +46,7 @@ void graphics_option::store(Preferences& prefs, const GraphicsOptions& g) {
     prefs.set("Graphics.quality", std::to_string(g.quality));
     prefs.set("Graphics.screensize", std::to_string(g.screen));
     prefs.set("Graphics.fpslimit", std::to_string(g.fps_limit));
+    prefs.set("Graphics.backgroundfps", std::to_string(g.background_fps));
     prefs.set("Graphics.viewArea", std::to_string(g.view_area));
     for (const auto& t : toggles) prefs.set(std::string("Graphics.") + t.key, g.*t.value ? "true" : "false");
     for (const auto& s : sliders) prefs.set(std::string("Graphics.") + s.key, number(g.*s.value));
@@ -118,6 +121,11 @@ bool graphics_option::apply_command(const std::string& line, GraphicsOptions& g,
                 const int limit = std::stoi(value);
                 if (std::ranges::find(fps_limits, limit) == fps_limits.end()) return false;
                 g.fps_limit = limit, done = true;
+            }
+            if (key == "backgroundfps") {
+                const int limit = std::stoi(value);
+                if (std::ranges::find(background_limits, limit) == background_limits.end()) return false;
+                g.background_fps = limit, done = true;
             }
             if (key == "screensize") g.screen = std::clamp(std::stoi(value), 0, int(screen_sizes.size()) - 1), done = true;
         } catch (...) {

@@ -30,6 +30,7 @@ void Online::register_items_handlers(Dispatcher& table) {
 RO_ONLINE_HANDLER(Online::on_zc_item_entry) {
     using namespace ro::protocol;
     const auto ground = decode_ground_item(packet);
+    if (feed) tap().item_seen(ground.id);
     auto& item = items_[ground.id];
     item.info = ground;
     item.spot.cell = {ground.at.x, ground.at.y};
@@ -41,6 +42,7 @@ RO_ONLINE_HANDLER(Online::on_zc_item_entry) {
 RO_ONLINE_HANDLER(Online::on_zc_item_disappear) {
     using namespace ro::protocol;
     const auto id = decode_item_disappear(packet);
+    if (feed) tap().item_gone(id);
     items_.erase(id);
     requested_.erase(id);
 }
@@ -49,6 +51,7 @@ RO_ONLINE_HANDLER(Online::on_zc_item_pickup_ack) {
     using namespace ro::protocol;
     const auto self = ticket_.login.account_id;
     const auto got = decode_pickup_result(packet);
+    if (feed) tap().pickup_answer(got.result, got.inventory_index, got.item_id, got.amount, last_pickup_);
     if (got.result == 0) {
         auto& slot = inventory_[got.inventory_index];
         if (slot.item_id == got.item_id) {
@@ -92,6 +95,7 @@ RO_ONLINE_HANDLER(Online::on_zc_item_pickup_ack) {
 
 RO_ONLINE_HANDLER(Online::on_zc_inventory_start) {
     using namespace ro::protocol;
+    if (feed && packet.size() > 4) tap().list_begins(packet[4]);
     // Only the character's own bag (type 0) is kept; carts and
     // storage use the same packets with another type.
     inventory_loading_ = packet.size() > 4 && packet[4] == ro::protocol::inventory_bag;
@@ -135,6 +139,7 @@ RO_ONLINE_HANDLER(Online::on_zc_inventory_itemlist_normal) {
 RO_ONLINE_HANDLER(Online::on_zc_inventory_end) {
     using namespace ro::protocol;
     inventory_loading_ = false;
+    if (feed && packet.size() > 2) tap().list_ends(packet[2]);
     if (link_->trace) link_->trace("inventory: " + std::to_string(inventory_.size()) + " slots");
 }
 
@@ -143,6 +148,7 @@ RO_ONLINE_HANDLER(Online::on_zc_item_throw_ack) {
     using namespace ro::protocol;
     const auto removed = decode_item_removed(packet);
     if (const auto it = inventory_.find(removed.index); it != inventory_.end()) {
+        if (feed) tap().container_changed("_bag", removed.index, it->second.item_id, -int(removed.amount));
         if (it->second.amount <= removed.amount) inventory_.erase(it);
         else it->second.amount = std::uint16_t(it->second.amount - removed.amount);
         ++inventory_version_;
@@ -166,6 +172,7 @@ RO_ONLINE_HANDLER(Online::on_zc_use_item_ack) {
         }
     }
     if (used.user != self) return;
+    if (feed) tap().item_used(used.index, used.item_id, used.ok, used.amount);
     if (!used.ok) {
         status_ = "cannot use that item now";
         if (link_->trace) link_->trace(status_);
@@ -185,6 +192,7 @@ RO_ONLINE_HANDLER(Online::on_zc_use_item_ack) {
 RO_ONLINE_HANDLER(Online::on_zc_req_wear_equip_ack) {
     using namespace ro::protocol;
     const auto wear = decode_wear_result(packet);
+    if (feed) tap().wear_answer(wear.index, wear.result);
     if (wear.result == 0) {
         // What was in those slots before comes off (rathena also sends
         // takeoff acks for it).
@@ -203,6 +211,7 @@ RO_ONLINE_HANDLER(Online::on_zc_req_wear_equip_ack) {
 RO_ONLINE_HANDLER(Online::on_zc_req_takeoff_equip_ack) {
     using namespace ro::protocol;
     const auto off = decode_takeoff_result(packet);
+    if (feed) tap().unwear_answer(off.index, off.ok);
     if (off.ok) {
         if (const auto it = inventory_.find(off.index); it != inventory_.end()) it->second.wear_state = 0;
         ++inventory_version_;
@@ -213,6 +222,7 @@ RO_ONLINE_HANDLER(Online::on_zc_req_takeoff_equip_ack) {
 RO_ONLINE_HANDLER(Online::on_zc_equip_arrow) {
     using namespace ro::protocol;
     const auto index = decode_equip_arrow(packet);
+    if (feed) tap().ammo_answer(index);
     for (auto& [i, item] : inventory_) item.wear_state &= ~ro::protocol::equip::ammo;
     if (const auto it = inventory_.find(index); it != inventory_.end()) {
         it->second.wear_state = ro::protocol::equip::ammo;

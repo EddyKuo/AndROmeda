@@ -1,0 +1,44 @@
+# yaml-language-server: $schema=../../schemas/job.schema.json
+# ============================================================================
+# 商人 → 鐵匠 → 神工匠：近戰
+#
+# 預設不用要花 Zeny 的招。要練到四轉，請用 meister.yaml 或 biolo.yaml。
+# 還沒學會的技能會自動略過。不想用的招，在那幾行前面加 #。
+# ============================================================================
+
+combat:
+  preferred_distance: 1
+  max_distance: 2
+  kite_when_closer_than: 0
+  basic_attack_fallback: true
+
+buffs:
+  - skill: 大聲吶喊             # 力量上升
+    sp_above: 20%
+    when_status_missing: [大聲吶喊]
+
+  - skill: 速度激發             # 要拿斧頭或鈍器
+    use_learned_max: true
+    sp_above: 25%
+    when_status_missing: [速度激發]
+
+  - skill: 無視體型攻擊
+    use_learned_max: true
+    sp_above: 25%
+    when_status_missing: [無視體型攻擊]
+
+  - skill: 凶砍                 # 武器可能會損壞
+    use_learned_max: true
+    sp_above: 25%
+    when_status_missing: [凶砍]
+
+attack_skills:
+  - skill: 手推車攻擊           # 要有手推車，會把怪推開
+    sp_above: 25%
+    min_safe_hits: 2
+
+  # 每次都要花 Zeny，想用再拿掉前面的 #。
+  # 先在 設定.yaml 的 spending 設好花費上限
+  # - skill: 金錢攻擊
+  #   level: 5
+  #   sp_above: 25%

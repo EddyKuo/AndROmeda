@@ -162,6 +162,24 @@ public sealed class WarpMenuTests
     }
 
     [Fact]
+    public void TeleportCostsNoSp()
+    {
+        // data/import/db/skill_db.yml: this server's own rule (rathena: 10 / 9 SP). Warp Portal keeps its cost.
+        var env = new SkillEnv();
+        Assert.Equal([0, 0], env.Data.Skills.Get(SkillIds.AL_TELEPORT)!.Require.Sp.Take(2));
+        Assert.Equal(35, env.Data.Skills.Get(SkillIds.AL_WARP)!.Require.Sp[0]);
+        var p = Acolyte(env, out var client);
+        env.Learn(p, SkillIds.AL_TELEPORT, 1);
+        p.Character.Sp = 0;
+        Assert.True(env.Run(() => UnitSkill.RequestId(env.Map, p, SkillIds.AL_TELEPORT, 1, p.Id)));
+        env.Advance(1000);
+        env.Run(() => WarpMenu.Select(env.Map, p, SkillIds.AL_TELEPORT, "Random"));
+        Assert.Single(client.Of<ZcWarplist>());
+        Assert.Equal(0, p.Character.Sp);
+        Assert.Equal(0, p.SkillState.MenuSkillId); // flown, not refused
+    }
+
+    [Fact]
     public void TeleportLevelOneOnlyOffersRandom()
     {
         var env = new SkillEnv();

@@ -21,6 +21,7 @@
 | `LoadEndRecalcTests` | 換地圖完成時不重算能力值，只有進出戰場和 GvG 地圖會改 FLEE | `World/EnterSequence.cs` |
 | `NoSaveMapTests` | 在不能存檔的地圖登出，下次從哪裡出現 | `Units/Player.cs`、`World/MapFlags.cs` |
 | `DynamicNpcTests` | 只有主人看得到的動態 NPC，逾時和登出時移除 | `World/GameWorld.DynamicNpcs.cs` |
+| `NpcTouchHiddenTests` | 隱身的玩家不觸發 `OnTouch_`、也不會被傳點傳走；NPC 啟用時檢查誰已經站在範圍裡 | `World/` |
 | `CodeReview4Tests` | NPC 對單一玩家隱形的紀錄，過期後在讀取時清掉 | `Units/Npc.cs` |
 | `CodeReview5Tests` | 換地圖前開始的狀態會在新地圖照時間結束，玩家收得到圖示變化 | `Status/StatusChange.cs` |
 | `CodeReview5LowTests` | 移除最後一個 NPC 時同時新增的 NPC 不會漏掉；有道具權限的玩家略過開箱檢查；夥伴的狀態跟著主人換地圖；載入中再次傳送 | `Units/`、`Items/ItemUsePort.cs` |
@@ -62,6 +63,7 @@
 | `MannerTests` | 禁言狀態、每分鐘恢復、禁言時不能用的技能和道具 | `Status/Manner.cs` |
 | `AutoBonusTests` | 裝備自動加成的觸發和持續時間，卸下裝備時移除 | `Status/AutoBonus.cs` |
 | `ItemBonusTests`、`ItemBonusReadTests`、`ItemBonusRace2Tests` | 裝備和卡片加成：種族、屬性、體型、魔物族群、吸血、冷卻、掉寶率、持續扣 HP 和 SP | `Status/BonusPort.cs`、`Data/BonusState.cs`、`Battle/ItemDefense.cs` |
+| `InsertCardTests` | 把卡片插進裝備：哪些部位能插，最後一張用完，穿著的、沒鑑定的、製作的裝備不能插 | `Items/InsertCard.cs` |
 | `ChangeBaseTests` | 腳本 `changebase` 只換外觀職業，不換真正的職業；騎乘外觀 | `Units/ViewData.cs` |
 | `EquipLookTests` | 裝備外觀：服飾頭飾、武器、盾、鞋和頭飾特效 | `Units/ViewData.cs`、`Units/HatEffects.cs` |
 | `LiveCompareFixTests` | 狀態圖示的欄位、裝箭和換裝的封包順序、沒帶槍或聖水時的失敗訊息 | `Items/InventoryOps.cs`、`Status/` |

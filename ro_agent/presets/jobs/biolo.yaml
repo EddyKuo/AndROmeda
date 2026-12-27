@@ -1,0 +1,79 @@
+# yaml-language-server: $schema=../../schemas/job.schema.json
+# ============================================================================
+# 商人 → 鍊金術師 → 創造者 → 基因學者 → 生命締造者：手推車
+#
+# 貼身打，三轉以後靠手推車龍捲風。手推車要裝滿才痛，一定要拉著手推車。
+# 加農砲型請用 biolo_cannon.yaml，強酸瓶型請用 biolo_acid.yaml。生命體寫在 config.yaml 的 companions。
+# 還沒學會的技能會自動略過。不想用的招，在那幾行前面加 #。
+# ============================================================================
+
+combat:
+  preferred_distance: 1         # 走到貼身，手推車龍捲風才打得到
+  max_distance: 9
+  kite_when_closer_than: 0
+  basic_attack_fallback: true
+
+buffs:
+  - skill: 大聲吶喊           # 力量上升
+    sp_above: 20%
+    when_status_missing: [大聲吶喊]
+
+  - skill: "手推車加速 #2478" # 基因學者。神工匠有同名的技能，所以寫編號
+    use_learned_max: true
+    sp_above: 30%
+    when_status_missing: ["手推車加速 #461"]
+
+  - skill: 研究報告           # 四轉，要 100 點 AP
+    sp_above: 30%
+    ap_above: 99
+    only_when_safe: true
+    when_status_missing: [研究報告]
+
+  # 神木戰士會讓手推車龍捲風加倍。有瓶子再拿掉前面的 #
+  # - skill: 召喚神木戰士       # 每次用掉兩個高級植物瓶，商店沒有賣
+  #   use_learned_max: true
+  #   sp_above: 30%
+  #   only_when_safe: true
+  #   cooldown_sec: 330
+
+attack_skills:
+  # 四轉
+  - skill: 星塵炸裂           # 四轉，先放神秘粉末才放得出來（agent 自己會看）
+    use_learned_max: true
+    sp_above: 20%
+  - skill: 神秘粉末           # 四轉，範圍，放完一分鐘內可以放星塵炸裂
+    use_learned_max: true
+    sp_above: 25%
+  - skill: 混亂的荊棘         # 範圍技，9 格內
+    use_learned_max: true
+    sp_above: 25%
+
+  - skill: 爆炸炸藥           # 等混亂的荊棘冷卻時用，以自己為中心
+    use_learned_max: true
+    sp_above: 35%
+    min_safe_hits: 2
+
+  # 三轉，要有手推車
+  - skill: 手推車龍捲風       # 以自己為中心，怪在 2 格內才打得到
+    use_learned_max: true
+    sp_above: 20%
+    min_safe_hits: 2
+
+  - skill: 手推車龍捲風       # 單隻也用
+    use_learned_max: true
+    sp_above: 25%
+    dist_range: [0, 2]
+
+  # 一轉
+  - skill: 手推車攻擊         # 要先解商人的任務才學得到。會把怪推開
+    sp_above: 20%
+    min_safe_hits: 2
+
+  - skill: 手推車攻擊         # 單隻也用，SP 多才放
+    sp_above: 40%
+
+  # 下面的招每次都要花 Zeny，想用再拿掉前面的 #。
+  # 先在 設定.yaml 的 spending 設好花費上限
+  # - skill: 金錢攻擊           # 每次最多花 1000 Zeny
+  #   use_learned_max: true
+  #   sp_above: 25%

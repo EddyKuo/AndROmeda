@@ -37,7 +37,7 @@ twRO 的 GRF 裡沒有屬性圖示，所以圖案是程式畫的，放大螢幕�
 python tools/datagen/build_mob_elements.py --rathena upstream/rathena > build/mob_element_db.tsv
 ```
 
-來源是 rAthena 的 `db/re/mob_db.yml`，共 2,675 種魔物，召喚和副本的魔物也在裡面。檔案要放在 `appearance_db.json` 旁邊；`cmake --install` 不會複製它，要自己放進 `dist/`。沒有這個檔案時不畫圖示，其他功能照常。
+來源是 rAthena 的 `db/re/mob_db.yml`，共 2,675 種魔物，召喚和副本的魔物也在裡面。檔案要放在 `appearance_db.json` 旁邊；產生到 `build/` 後，`cmake --install` 會一起裝。沒有這個檔案時不畫圖示，其他功能照常。
 
 跟 twRO 自己的導航表（`Navi_Mob`）比對過：2,532 列相同；三種魔物不同，其中兩種在 twRO 的表裡沒有名字、屬性是 0，剩下的食人蜘蛛 twRO 是暗 3、rAthena 是地 3，以伺服器用的 rAthena 為準。
 

@@ -1,0 +1,98 @@
+# yaml-language-server: $schema=../../schemas/job.schema.json
+# ============================================================================
+# 初學者 → 超級初學者 → 終極初學者（近戰）
+#
+# HP 比其他職業少，所以血量的門檻寫得比較高。用法術打的請改用 hyper_novice_magic.yaml。
+# 二刀連擊要拿短劍才有用。連續盾擊衝撞要裝盾，沒裝盾時伺服器不讓放，會改用別招。
+# 還沒學會的技能會自動略過。不想用的招，在那幾行前面加 #。
+# ============================================================================
+
+combat:
+  preferred_distance: 1
+  max_distance: 7               # 四轉的連續盾擊衝撞打得到 7 格
+  kite_when_closer_than: 0
+  basic_attack_fallback: true
+
+buffs:
+  - skill: 治癒術
+    use_learned_max: true
+    hp_below: 60%
+
+  - skill: 天使之賜福
+    use_learned_max: true
+    sp_above: 30%
+    when_status_missing: [天使之賜福]
+
+  - skill: 加速術
+    use_learned_max: true
+    sp_above: 30%
+    when_status_missing: [加速術]
+
+  - skill: 自動防禦           # 要拿盾牌
+    use_learned_max: true
+    sp_above: 30%
+    when_status_missing: [自動防禦]
+  - skill: 聖母之頌歌         # SP 回得比較快
+    use_learned_max: true
+    sp_above: 40%
+    when_status_missing: [聖母之頌歌]
+  - skill: 心神凝聚             # 三轉後才學得到
+    use_learned_max: true
+    sp_above: 40%
+    when_status_missing: [心神凝聚]
+
+  - skill: 突破極限             # 四轉，要用掉 120 點 AP
+    use_learned_max: true
+    sp_above: 20%
+    ap_above: 119
+    when_status_missing: [突破極限]
+
+status_cure_skills:
+  - skill: 治療術
+    use_learned_max: true
+    when_status_active: [黑暗, 混亂]
+
+attack_skills:
+  # 四轉
+  - skill: 雙重怪物互擊         # 目標周圍 4 格，怪多時最划算
+    use_learned_max: true
+    sp_above: 20%
+    hp_above: 40%
+    min_safe_hits: 3
+
+  - skill: 連續盾擊衝撞         # 要裝盾
+    use_learned_max: true
+    sp_above: 20%
+    min_safe_hits: 2
+
+  - skill: 巨型音速投擲         # 目標血不到一半時，傷害加倍
+    use_learned_max: true
+    sp_above: 15%
+    hp_above: 40%
+    target_hp_below: 50%
+
+  - skill: 螺旋擊刺Max          # 單隻，7 格內
+    use_learned_max: true
+    sp_above: 15%
+
+  - skill: 巨型音速投擲
+    use_learned_max: true
+    sp_above: 15%
+    hp_above: 40%
+
+  # 三轉
+  - skill: 聖十字攻擊           # 聖屬性，打不死系和暗屬性更痛
+    use_learned_max: true
+    sp_above: 15%
+
+  # 一轉
+  - skill: 怒爆
+    use_learned_max: true
+    sp_above: 30%
+    min_hp_after: 60%
+    min_safe_hits: 3
+
+  - skill: 狂擊
+    use_learned_max: true
+    sp_above: 25%
+    min_sp_after: 15%

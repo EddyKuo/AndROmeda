@@ -1,0 +1,388 @@
+# 鐵匠二轉任務。整理自 rathena npc/jobs/2-1/blacksmith.txt（npc/scripts_jobs.conf 第 12 行載入，沒有 npc/re 版本覆蓋）。
+# README 格式以外多用的欄位：
+#   answers[].ask  題目裡的一小段中文（去掉 ^RRGGBB 色碼後比對）。同樣的選項在不同題目答案不同時一定要看它。
+#   answers[].note      說明
+#   npc.head            頭上顯示的名字，和對話框的名字不同
+#   route               免費傳送師下車後怎麼走到 NPC（傳點座標）
+#   retry               失敗或答錯以後的狀態
+#   items[].name、from[].name  中文名稱，只給人看
+# 選項比對前先去掉頭尾空白：腳本有些選項尾端多一個空白（"24 % "、"5 Iron Ore "）。
+# chance_pct 是資料庫的基本值。玩家比怪高 20 級以上（或低很多）時掉率減半，見 rathena db/re/level_penalty.yml。
+job: Blacksmith
+name: 鐵匠
+ready: true
+from: Merchant
+quest_ids: [2000, 2001, 2002, 2003, 2004, 2005, 2006, 2007, 2008, 2009, 2010, 2011, 2012, 2013, 2014, 2015, 2016]
+script: npc/jobs/2-1/blacksmith.txt
+player: 報名後會抽到五組材料中的一組。要送的武器 24,000～51,000z，錢不夠會先去打材料，再打怪存錢。
+pre:
+  skill_points: 0      # 一開始報名就會檢查，最後轉職時再檢查一次
+  sex: any
+  other:
+  - 商人職業等級 40 以上才能報名。Job 50 轉職拿 30 個鋼鐵，40～48 只拿 5 個
+  - 最後轉職那次對話不能騎乘（腳本只查騎乘，不查手推車）。整個腳本都不看負重
+  - 言靈魔杖 1610、長柄短劍 1219、日本刀 1119、亞伯雷弓 1713、圓柄馬刀 1122 如果有精煉過或正在用的，先存倉庫。
+    腳本只數物品編號，連穿在身上的都算，身上只有那一把就會收走那一把
+  bring: []
+  empty_handed: false
+  zeny: 6000           # 報名不收錢，這是去艾音布洛克來回的蝴蝶翅膀和補品。抽到哪一組才存那一組的武器錢（24,000～51,000）
+steps:
+# 1. 報名
+- when: {no_quest: true}
+  do: talk
+  npc: {name: 阿特阿伊健, head: 工會會員, map: ein_in01, x: 18, y: 28, touch: false}
+  nearest_town: einbroch
+  route: einbroch (255,107) 進 ein_in01 (14,17)。NPC 在櫃台後面，走不到旁邊，站 (14,24) 附近點他就可以
+  answers:
+  - {zh: "填寫申請書。", en: "Fill out Application."}
+  next: {quest: 2000}
+  retry: 技能點沒用完或職業等級不到 40 會被拒絕，狀態不變
+  source: blacksmith.txt:146-207
+
+# 2. 蓋修坢士特的 10 題，隨機兩套。一定要 100 分
+- when: {quest_any: [2000, 2001]}
+  unseen: 對話會說可以錯一題，但腳本要滿分才過。2001 是答錯過，這時沒有「是。」的選單，直接開始出題
+  do: talk
+  npc: {name: 蓋修坢士特, head: 工會相關人員, map: ein_in01, x: 201, y: 27, touch: false}
+  nearest_town: einbech
+  route: einbech (177,136) 進 ein_in01 (190,35)。這一間和阿特阿伊健那一間不相通，要從艾音貝赫進去。
+    兩城之間走 ein_fild08 (164,380) → (363,128)、ein_fild09 (34,132) → (71,352)，兩張圖平常都沒有主動攻擊的怪
+  answers:
+  - {zh: "是。", en: "Yes."}
+  - {zh: "艾爾貝塔 - 尖刃鐵錘", en: "Alberta - Swordmace", ask: "1. 下列哪一個地區與特產的配對是錯的"}
+  - {zh: "昏迷", en: "Stun", ask: "技能能造成哪種狀態"}
+  - {zh: "加速術", en: "Increase AGI", ask: "3. 下列哪一個技能是商人無法使用的"}
+  - {zh: "吉芬", en: "Geffen", ask: "4. 哪裡有販賣藍色魔力礦石的商店", note: "和第二套第 4 題的選項一模一樣，要看題目"}
+  - {zh: "城鎮廣場的 8 點鐘方向", en: "8 o'clock direction from the town square", ask: "5. 吉芬的道具商人在哪裡"}
+  - {zh: "聖言之書", en: "Bible", ask: "6. 下列哪一種武器是商人無法使用的"}
+  - {zh: "毛皮大衣", en: "Mink Coat", ask: "7. 下列哪一件的防禦力最高"}
+  - {zh: "到 +5", en: "up to + 5", ask: "8. 3 級武器的安全精煉上限是多少"}
+  - {zh: "草帽", en: "Sakkat", ask: "可以製作出哪一種物品"}
+  - {zh: "信用", en: "Credit", ask: "10. 身為商人，最重要的是", note: "選哪個都算對"}
+  - {zh: "艾爾帕蘭 - 鋼斧", en: "Al De Baran - Hammer", ask: "1. 下列城市中，哪一個與特產的配對是錯的"}
+  - {zh: "3 Zeny", en: "3 Zeny", ask: "2. 一個傑勒比結晶值多少"}
+  - {zh: "必須有手推車。", en: "Must have a Cart.", ask: "3. 商人要使用露天商店技能，需要什麼條件"}
+  - {zh: "艾爾貝塔", en: "Alberta", ask: "4. 要在哪裡才能轉職成商人", note: "和第一套第 4 題的選項一模一樣，要看題目"}
+  - {zh: "城鎮中心的 5 點鐘方向", en: "5 o'clock from the town's center", ask: "5. 夢羅克的武器商人在哪裡"}
+  - {zh: "十字巨劍", en: "Claymore", ask: "6. 下列哪一種武器是商人不能用的"}
+  - {zh: "虎蜥人", en: "Anolian", ask: "掉落鐵礦石"}
+  - {zh: "信用", en: "Credit", ask: "10. 對商人來說最重要的是什麼", note: "選哪個都算對"}
+  next: {quest: 2002}
+  retry: 沒滿分變成 2001，馬上再跟他講話就能重考，沒有懲罰
+  source: blacksmith.txt:324-543
+
+# 3. 再講一次，隨機抽一組材料
+- when: {quest: 2002}
+  do: talk
+  npc: {name: 蓋修坢士特, head: 工會相關人員, map: ein_in01, x: 201, y: 27, touch: false}
+  nearest_town: einbech
+  answers: []
+  next: {quest_any: [2003, 2004, 2005, 2006, 2007]}
+  source: blacksmith.txt:564-613
+
+# 4. 交材料。材料收走，換回一把同編號的武器（這就是要送的貨）。
+# 比對是由上往下、第一個符合就做，所以交貨要排在收集前面。
+- when: {quest: 2003, has: {1610: 1, 930: 1, 999: 1, 717: 2}}
+  do: talk
+  npc: {name: 蓋修坢士特, head: 工會相關人員, map: ein_in01, x: 201, y: 27, touch: false}
+  nearest_town: einbech
+  answers:
+  - {zh: "喔，你要的東西我帶來了。", en: "Oh, I brought what you asked for."}
+  gives: [{item: 1610, count: 1}]
+  next: {quest: 2008}
+  retry: 東西沒帶齊時他只會再唸一次清單，沒有損失
+  source: blacksmith.txt:614-828
+- when: {quest: 2004, has: {1219: 1, 932: 1, 1001: 2, 912: 1}}
+  do: talk
+  npc: {name: 蓋修坢士特, head: 工會相關人員, map: ein_in01, x: 201, y: 27, touch: false}
+  nearest_town: einbech
+  answers:
+  - {zh: "喔，你要的東西我帶來了。", en: "Oh, I brought what you asked for."}
+  gives: [{item: 1219, count: 1}]
+  next: {quest: 2009}
+  retry: 東西沒帶齊時他只會再唸一次清單，沒有損失
+  source: blacksmith.txt:614-828
+- when: {quest: 2005, has: {1119: 1, 935: 2, 990: 2, 1003: 1}}
+  do: talk
+  npc: {name: 蓋修坢士特, head: 工會相關人員, map: ein_in01, x: 201, y: 27, touch: false}
+  nearest_town: einbech
+  answers:
+  - {zh: "喔，你要的東西我帶來了。", en: "Oh, I brought what you asked for."}
+  gives: [{item: 1119, count: 1}]
+  next: {quest: 2010}
+  retry: 東西沒帶齊時他只會再唸一次清單，沒有損失
+  source: blacksmith.txt:614-828
+- when: {quest: 2006, has: {1713: 1, 1002: 1, 2212: 1, 717: 2}}
+  do: talk
+  npc: {name: 蓋修坢士特, head: 工會相關人員, map: ein_in01, x: 201, y: 27, touch: false}
+  nearest_town: einbech
+  answers:
+  - {zh: "喔，你要的東西我帶來了。", en: "Oh, I brought what you asked for."}
+  gives: [{item: 1713, count: 1}]
+  next: {quest: 2011}
+  retry: 東西沒帶齊時他只會再唸一次清單，沒有損失
+  source: blacksmith.txt:614-828
+- when: {quest: 2007, has: {1122: 1, 511: 1, 998: 1, 919: 2}}
+  do: talk
+  npc: {name: 蓋修坢士特, head: 工會相關人員, map: ein_in01, x: 201, y: 27, touch: false}
+  nearest_town: einbech
+  answers:
+  - {zh: "喔，你要的東西我帶來了。", en: "Oh, I brought what you asked for."}
+  gives: [{item: 1122, count: 1}]
+  next: {quest: 2012}
+  retry: 東西沒帶齊時他只會再唸一次清單，沒有損失
+  source: blacksmith.txt:614-828
+
+# 5. 五組材料，抽到哪組做哪組。武器排第一個，錢夠就先買；不夠的時候先打別的材料，打完再存錢。
+# 注意：任務視窗寫的數量是舊的（鋼鐵 2、煤礦 2、鐵礦石 8、鐵 8、綠色藥草 20），伺服器實際只收下面的數量。
+# 武器身上只留一把，而且要是商店買的白板：交貨時照物品編號扣，先扣沒穿、沒精煉、沒插卡的，只有一把就扣那一把。
+# from 的順序是先選好打的圖。15 分鐘沒掉就換下一張圖。
+- when: {quest: 2003}
+  do: gather
+  items:
+     - {item: 1610, name: "言靈魔杖", count: 1,
+       from: [],
+       shop: {map: geffen_in, x: 77, y: 173, price: 45000, note: "或 geffen_in 30,178、yuno 163,187"}}
+     - {item: 717, name: "藍色魔力礦石", count: 2,
+       from: [],
+       shop: {map: geffen_in, x: 77, y: 173, price: 450, note: "魔法商店。艾音貝赫 ein_in01 189,15 的道具商人要伺服器開著 feature.barter 才有賣"}}
+     - {item: 930, name: "腐爛繃帶", count: 1,
+       from: [{monster: 1041, name: "木乃伊", map: moc_pryd03, amount: 70, chance_pct: 45}, {monster: 1041, name: "木乃伊", map: moc_pryd02, amount: 31, chance_pct: 45}],
+       shop: ~,
+       note: "木乃伊是不死 2，火、聖屬性有利；會主動攻擊，移動慢。畢萊特（1032，moc_pryd05）也有 5.5%"}
+     - {item: 999, name: "鋼鐵", count: 1,
+       from: [{monster: 1040, name: "巨石怪", map: cmd_fild06, amount: 165, chance_pct: 0.75}, {monster: 1392, name: "直升機哥布靈", map: prt_fild11, amount: 50, chance_pct: 2.25}],
+       shop: ~,
+       note: "巨石怪不主動、無屬性，防禦高，平均要打 130 隻以上。直升機哥布靈是風 2，地屬性武器有利，掉率高，但 prt_fild11 有會遠攻的哥布靈弓箭手。
+         邪骸礦工（1169，mjo_dun03）只有 0.5%，等級又低，角色 60 級以上掉率再減半"}
+- when: {quest: 2004}
+  do: gather
+  items:
+     - {item: 1219, name: "長柄短劍", count: 1,
+       from: [],
+       shop: {map: aldeba_in, x: 28, y: 54, price: 43000, note: "或 ein_in01 106,27、morocc_in 141,67"}}
+     - {item: 912, name: "剎勒空結晶", count: 1,
+       from: [{monster: 1317, name: "海豹寶寶", map: cmd_fild02, amount: 162, chance_pct: 21.83}],
+       shop: {map: geffen_in, x: 74, y: 144, price: 360, note: "或 lhz_in03 249,24。直接買最快"}}
+     - {item: 932, name: "死人遺骨", count: 1,
+       from: [{monster: 1028, name: "邪骸士兵", map: pay_dun01, amount: 53, chance_pct: 27.5}, {monster: 1016, name: "邪骸弓箭手", map: pay_dun01, amount: 32, chance_pct: 22.5}, {monster: 1152, name: "邪骸獸人", map: orcsdun02, amount: 50, chance_pct: 17.5}],
+       shop: ~,
+       note: "都是不死 1，火、聖屬性有利"}
+     - {item: 1001, name: "星星的粉末", count: 2,
+       from: [{monster: 1165, name: "泥人", map: moc_fild16, amount: 130, chance_pct: 1}],
+       shop: ~,
+       note: "這一組最難的材料，要 2 個，平均打 200 隻。泥人是地 3，火屬性有利。白幽靈（1179，gl_sew01）有 0.75%，但那張圖有 100 級以上的主動怪，不排進來。
+         週三以外伊甸園市集 paramk 80,104 也賣，限量 10,000z（進場方法見檔案最後的 hard）"}
+- when: {quest: 2005}
+  do: gather
+  items:
+     - {item: 1119, name: "日本刀", count: 1,
+       from: [],
+       shop: {map: prt_in, x: 172, y: 130, price: 51000, note: "或 ein_in01 106,27"}}
+     - {item: 935, name: "堅硬外殼", count: 2,
+       from: [{monster: 1042, name: "綠蒼蠅", map: moc_fild13, amount: 140, chance_pct: 45}, {monster: 1011, name: "蒼蠅", map: gef_fild00, amount: 160, chance_pct: 70}],
+       shop: ~}
+     - {item: 990, name: "火靈礦石", count: 2,
+       from: [{monster: 1085, name: "紅菇", map: moc_fild13, amount: 13, chance_pct: 5}, {monster: 1085, name: "紅菇", map: ein_fild08, amount: 13, chance_pct: 5}, {monster: 1085, name: "紅菇", map: ein_fild09, amount: 13, chance_pct: 5}],
+       shop: ~,
+       note: "紅菇是固定不動的植物，每下只扣 1、共 5 滴血，ein_fild 每 120 秒重生、moc_fild13 每 180 秒。moc_fild18 的蠍子（怪物編號 1001）也有 0.35%"}
+     - {item: 1003, name: "煤礦", count: 1,
+       from: [{monster: 1169, name: "邪骸礦工", map: mjo_dun03, amount: 78, chance_pct: 1}, {monster: 1121, name: "基爾瑟", map: mjo_dun02, amount: 41, chance_pct: 0.75}, {monster: 1169, name: "邪骸礦工", map: mjo_dun02, amount: 23, chance_pct: 1}],
+       shop: ~,
+       note: "沒有商店賣。邪骸礦工是不死 1，火、聖有利，主動攻擊。噴射哥布靈（1280，prt_fild11）有 1.6%，但那張圖有 150 多隻主動的哥布靈和弓箭手，不排進來"}
+- when: {quest: 2006}
+  do: gather
+  items:
+     - {item: 1713, name: "亞伯雷弓", count: 1,
+       from: [],
+       shop: {map: payon_in01, x: 15, y: 119, price: 48000}}
+     - {item: 2212, name: "獨眼龍眼罩", count: 1,
+       from: [],
+       shop: {map: prt_in, x: 117, y: 79, price: 1000, note: "或 payon_in01 7,119、lhz_in02 87,208"}}
+     - {item: 717, name: "藍色魔力礦石", count: 2,
+       from: [],
+       shop: {map: geffen_in, x: 77, y: 173, price: 450, note: "魔法商店。艾音貝赫 ein_in01 189,15 的道具商人要伺服器開著 feature.barter 才有賣"}}
+     - {item: 1002, name: "鐵礦石", count: 1,
+       from: [{monster: 1008, name: "蟲蛹", map: gef_fild07, amount: 134, chance_pct: 5}, {monster: 1011, name: "蒼蠅", map: gef_fild00, amount: 160, chance_pct: 2}, {monster: 1174, name: "瓢蟲", map: prt_fild02, amount: 188, chance_pct: 1.5}],
+       shop: ~}
+- when: {quest: 2007}
+  do: gather
+  items:
+     - {item: 1122, name: "圓柄馬刀", count: 1,
+       from: [],
+       shop: {map: prt_in, x: 172, y: 130, price: 24000, note: "或 ein_in01 106,27、lhz_in02 276,99"}}
+     - {item: 919, name: "動物外皮", count: 2,
+       from: [{monster: 1167, name: "小野豬", map: mjolnir_09, amount: 159, chance_pct: 45}, {monster: 1013, name: "狼", map: moc_fild03, amount: 164, chance_pct: 27.5}],
+       shop: {map: moc_ruins, x: 81, y: 113, price: 27, note: "或 moc_ruins 93,53。直接買"}}
+     - {item: 511, name: "綠色藥草", count: 1,
+       from: [{monster: 1007, name: "綠棉蟲", map: pay_fild03, amount: 130, chance_pct: 30}, {monster: 1007, name: "綠棉蟲", map: prt_fild06, amount: 149, chance_pct: 30}],
+       shop: ~}
+     - {item: 998, name: "鐵", count: 1,
+       from: [{monster: 1040, name: "巨石怪", map: cmd_fild06, amount: 165, chance_pct: 1.75}, {monster: 1169, name: "邪骸礦工", map: mjo_dun03, amount: 78, chance_pct: 2}, {monster: 1042, name: "綠蒼蠅", map: moc_fild13, amount: 140, chance_pct: 1}],
+       shop: ~}
+
+# 6. 拿到送貨收據 1073 就回去交。這一步要排在送貨前面判斷
+- when: {quest_any: [2008, 2009, 2010, 2011, 2012], has: {1073: 1}}
+  unseen: 收據掉了又選「是的，在這裡。」的話，伺服器會退回「重新抽材料」，可是任務紀錄還停在 2008～2012，
+    從此任務紀錄和真正要的材料可能對不上。這時要讀他對話裡的清單（「^8E6B23數量 物品名^000000」四行）。所以 1073 和要送的武器都不能賣、存倉或丟掉
+  do: talk
+  npc: {name: 蓋修坢士特, head: 工會相關人員, map: ein_in01, x: 201, y: 27, touch: false}
+  nearest_town: einbech
+  answers:
+  - {zh: "是的，在這裡。", en: "Yes sir, here it is.", note: "背包真的有 1073 才能選"}
+  next: {quest: 2013}
+  source: blacksmith.txt:858-914
+
+# 7. 送貨。五個收件人各一個
+- when: {quest: 2008, has: {1610: 1}}
+  unseen: 任務紀錄不會變，看背包有沒有 1073 判斷送到了沒
+  do: talk
+  npc: {name: 巴伊斯里特, map: geffen, x: 46, y: 164, touch: false}
+  nearest_town: geffen
+  answers:
+  - {zh: "我確定！這是全新的！", en: "I'm sure! It's brand new!"}
+  gives: [{item: 1073, count: 1}]
+  next: {has: {1073: 1}}
+  retry: 選錯只會被請回去，再講一次。武器弄丟了買一把同樣的就能交，腳本只數背包有沒有
+  source: blacksmith.txt:952-990
+- when: {quest: 2009, has: {1219: 1}}
+  unseen: 任務紀錄不會變，看背包有沒有 1073 判斷送到了沒
+  do: talk
+  npc: {name: 修咖巴殷, map: morocc, x: 27, y: 112, touch: false}
+  nearest_town: morocc
+  answers:
+  - {zh: "我保證這是全新的。", en: "I guarantee you it is new."}
+  gives: [{item: 1073, count: 1}]
+  next: {has: {1073: 1}}
+  retry: 選錯只會被請回去，再講一次。武器弄丟了買一把同樣的就能交，腳本只數背包有沒有
+  source: blacksmith.txt:1027-1082
+- when: {quest: 2010, has: {1119: 1}}
+  unseen: 任務紀錄不會變，看背包有沒有 1073 判斷送到了沒
+  do: talk
+  npc: {name: 哥倫卡史特, map: lighthalzen, x: 209, y: 80, touch: false}
+  nearest_town: lighthalzen
+  answers:
+  - {zh: "這是剛打好的，所以是新的。", en: "It was just made, so it's new."}
+  gives: [{item: 1073, count: 1}]
+  next: {has: {1073: 1}}
+  retry: 選錯只會被請回去，再講一次。武器弄丟了買一把同樣的就能交，腳本只數背包有沒有
+  source: blacksmith.txt:1128-1172
+- when: {quest: 2011, has: {1713: 1}}
+  unseen: 任務紀錄不會變，看背包有沒有 1073 判斷送到了沒
+  do: talk
+  npc: {name: 鐵痞子, map: payon, x: 214, y: 79, touch: false}
+  nearest_town: payon
+  answers:
+  - {zh: "我確定是新的。", en: "I'm sure it's new."}
+  gives: [{item: 1073, count: 1}]
+  next: {has: {1073: 1}}
+  retry: 選錯只會被請回去，再講一次。武器弄丟了買一把同樣的就能交，腳本只數背包有沒有
+  source: blacksmith.txt:1206-1246
+- when: {quest: 2012, has: {1122: 1}}
+  unseen: 任務紀錄不會變，看背包有沒有 1073 判斷送到了沒
+  do: talk
+  npc: {name: 逼爾馬爾柯, map: hugel, x: 168, y: 183, touch: false}
+  nearest_town: hugel
+  answers:
+  - {zh: "我確定就是這把。", en: "I'm sure this is the one."}
+  gives: [{item: 1073, count: 1}]
+  next: {has: {1073: 1}}
+  retry: 選錯只會被請回去，再講一次。武器弄丟了買一把同樣的就能交，腳本只數背包有沒有
+  source: blacksmith.txt:1280-1343
+
+# 7b. 要送的武器不見了（賣掉、存倉或死掉噴裝）：買一把同樣的就能送，腳本只數背包有沒有
+- when: {quest: 2008}
+  do: gather
+  items:
+     - {item: 1610, name: "言靈魔杖", count: 1,
+       from: [],
+       shop: {map: geffen_in, x: 77, y: 173, price: 45000, note: "或 geffen_in 30,178、yuno 163,187"}}
+- when: {quest: 2009}
+  do: gather
+  items:
+     - {item: 1219, name: "長柄短劍", count: 1,
+       from: [],
+       shop: {map: aldeba_in, x: 28, y: 54, price: 43000, note: "或 ein_in01 106,27、morocc_in 141,67"}}
+- when: {quest: 2010}
+  do: gather
+  items:
+     - {item: 1119, name: "日本刀", count: 1,
+       from: [],
+       shop: {map: prt_in, x: 172, y: 130, price: 51000, note: "或 ein_in01 106,27"}}
+- when: {quest: 2011}
+  do: gather
+  items:
+     - {item: 1713, name: "亞伯雷弓", count: 1,
+       from: [],
+       shop: {map: payon_in01, x: 15, y: 119, price: 48000}}
+- when: {quest: 2012}
+  do: gather
+  items:
+     - {item: 1122, name: "圓柄馬刀", count: 1,
+       from: [],
+       shop: {map: prt_in, x: 172, y: 130, price: 24000, note: "或 ein_in01 106,27、lhz_in02 276,99"}}
+
+# 8. 回艾音布羅克
+- when: {quest: 2013}
+  do: talk
+  npc: {name: 阿特阿伊健, head: 工會會員, map: ein_in01, x: 18, y: 28, touch: false}
+  nearest_town: einbroch
+  answers:
+  - {zh: "我想快點轉職！不過……算了。", en: "I want to change my job quickly! But...oh well.", note: "另一個選項「吼！我受夠了！」會被罵回去，狀態不變"}
+  next: {quest: 2014}
+  source: blacksmith.txt:219-253
+
+# 9. 米特麻依兒的 5 題，隨機三套，每題 20 分，超過 70 分過關（最多錯 1 題）
+- when: {quest: 2014}
+  do: talk
+  npc: {name: 米特麻依兒, head: 鐵匠工會員, map: ein_in01, x: 24, y: 41, touch: false}
+  nearest_town: einbroch
+  route: 和阿特阿伊健同一棟
+  answers:
+  - {zh: "是", en: "Yes"}
+  - {zh: "負重量上升 3 級", en: "Level 3 Enlarge Weight", ask: "技能需要什麼前置技能"}
+  - {zh: "昏迷", en: "Stun", ask: "可以讓敵人陷入哪種狀態"}
+  - {zh: "1000 Zeny", en: "1000 Zeny", ask: "每次攻擊要花多少"}
+  - {zh: "24 %", en: "24 %", ask: "折扣率是多少", note: "第 4、5 題選項一樣，要看題目"}
+  - {zh: "23 %", en: "23 %", ask: "賣東西給 NPC 最多可以提高多少百分比", note: "第 4、5 題選項一樣，要看題目"}
+  - {zh: "邪骸礦工", en: "Skel Worker", ask: "下列哪一種魔物會掉落鋼鐵"}
+  - {zh: "火靈原石", en: "Flame Heart", ask: "用火靈礦石可以製作出下列哪一種原石"}
+  - {zh: "火靈礦石", en: "Red Blood", ask: "下列哪一種礦石最多", note: "選哪個都算對"}
+  - {zh: "水屬性", en: "Water Property", ask: "受到風屬性武器攻擊時傷害最大"}
+  - {zh: "5 個鐵礦石", en: "5 Iron Ore", ask: "製作 1 個鋼鐵需要幾個鐵礦石"}
+  - {zh: "問對方需要什麼。", en: "Ask them what they need.", ask: "在路上偶然遇到人時"}
+  - {zh: "艾爾貝塔", en: "Alberta", ask: "在哪個村莊可以學到"}
+  - {zh: "5 點鐘", en: "5 o'clock", ask: "3. 鐵匠公會在艾音布羅克中心的哪個方向"}
+  - {zh: "艾音布羅克", en: "Einbroch", ask: "4. 哪個城鎮的鐵匠最多"}
+  - {zh: "DEX", en: "DEX", ask: "下列哪一項素質會影響鐵匠的技能"}
+  gives: [{item: 1005, count: 1}]
+  next: {quest: 2015}
+  retry: 沒過狀態不變，馬上可以重考
+  source: blacksmith.txt:1372-1560
+
+# 10. 轉職
+- when: {quest: 2015, has: {1005: 1}}
+  unseen: 高級鐵砧 1005 弄丟的話沒有補發的分支，只能去打米洛斯（1149，moc_pryd05，0.05%），所以拿到後絕對不能賣或存倉
+  do: talk
+  npc: {name: 阿特阿伊健, head: 工會會員, map: ein_in01, x: 18, y: 28, touch: false}
+  nearest_town: einbroch
+  answers: []
+  gives: [{item: 999, count: 30}]
+  next: {job: Blacksmith}
+  retry: 技能點沒用完或正在騎乘會被拒絕，處理好再講一次
+  source: blacksmith.txt:260-292
+reward:
+- {item: 999, count: 30, if: Job 49 以上}
+- {item: 999, count: 5, if: Job 40～48}
+needs:
+- question_text        # 問答要看題目文字選答案，光看選項會撞在一起
+- keep_items           # 1073、1005 和要送的武器不能被自動賣店、存倉規則收走
+- attack_plants        # 只有抽到 2005 這組、要打紅菇拿火靈礦石時才需要
+hard: 沒有試煉場、陷阱、聊天室，也不用打字，全部可以自動。
+  最花時間的是抽到 2004（星星的粉末 2 個，掉率 1% 以下）和 2005（煤礦 1%）。武器要 24,000～51,000z，開始前先存到 70,000z。
+  稀有材料的備案是伊甸園市集：各城鎮的伊甸園傳送師 → moc_para01 31,14，先找 27,35 萊茵伊貝努勒入會（要打兩次名字），
+  從 47,39 的門選「進去。」→ 106,14 → 106,38 市集人員 → paramk。塔伊旁的 80,104 賣星星的粉末和火靈礦石，各 10,000z、限量、週三休息。
+unsure:
+- "unsure: 掉率用 rathena 資料庫的值，沒有確認 ro_server 執行時有沒有另外的倍率或等級差修正。"
+- "unsure: 站在 (14,24) 點櫃台後的阿特阿伊健是用地圖格算出來的（距離 4 格），沒有實際點過。"
+- "unsure: 伊甸園市集的路線和庫存只讀過腳本，沒有走過。"

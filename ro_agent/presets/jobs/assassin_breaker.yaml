@@ -1,0 +1,62 @@
+# yaml-language-server: $schema=../../schemas/job.schema.json
+# ============================================================================
+# 十字刺客 → 十字斬首者：心靈震波
+#
+# 站在 4 格遠用心靈震波單打，傷害看力量和智力，不限武器。
+# 四轉沒有這個流派，請改用拳刃、雙刀或爆發。
+# 還沒學會的技能會自動略過。不想用的招，在那幾行前面加 #。
+# ============================================================================
+
+combat:
+  preferred_distance: 4
+  max_distance: 4
+  kite_when_closer_than: 2
+  basic_attack_fallback: true
+
+# 缺少狀態時自動補上
+buffs:
+  - skill: 致命塗毒             # 進階二轉，攻擊大增。伺服器的資料只收 SP，若要毒藥瓶會放不出來
+    use_learned_max: true
+    sp_above: 50%
+    min_aggressives: 1
+    when_status_missing: [致命塗毒]
+
+  # 武器變成毒屬性，打毒屬性的怪會沒有傷害，打不死和暗屬性也變弱，所以預設不開
+  # - skill: 塗毒
+  #   use_learned_max: true
+  #   sp_above: 30%
+  #   when_status_missing: [塗毒]
+
+# 解除異常狀態
+status_cure_skills:
+  - skill: 解毒
+    when_status_active: [中毒]
+
+# 攻擊技能。由上往下選第一個符合條件的
+attack_skills:
+  - skill: 致命爪痕             # 三轉，60 秒一次，留給血多的怪
+    use_learned_max: true
+    sp_above: 30%
+    cooldown_sec: 60
+
+  - skill: 黑暗瞬間             # 打自己周圍，被圍才用
+    use_learned_max: true
+    sp_above: 30%
+    min_safe_hits: 3
+
+  - skill: 心靈震波             # 主力，只打得到 4 格
+    use_learned_max: true
+    sp_above: 10%
+
+  - skill: 十字斬               # SP 多的時候用
+    use_learned_max: true
+    sp_above: 60%
+
+  - skill: 音速投擲             # 拿拳刃才放得出來
+    use_learned_max: true
+    sp_above: 50%
+
+  - skill: 施毒                 # 一轉。對不死和毒屬性沒有用，所以列出適合的屬性
+    use_learned_max: true
+    sp_above: 40%
+    target_elements: [無, 水, 地, 火, 風]

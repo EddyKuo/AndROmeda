@@ -1,0 +1,171 @@
+# yaml-language-server: $schema=../../schemas/job.schema.json
+# ============================================================================
+# 魔法師 → 賢者 → 智者 → 妖術師 → 元素支配者：元素、輔助
+#
+# 依怪的屬性挑剋制的招，四轉以地面範圍技蓋住怪群。
+# 精靈召喚要花材料，商店買不到，請自己先召喚好。
+# 還沒學會的技能會自動略過。不想用的招，在那幾行前面加 #。
+# ============================================================================
+
+combat:
+  preferred_distance: 6
+  max_distance: 9
+  kite_when_closer_than: 3
+  basic_attack_fallback: false
+
+buffs:
+  - skill: 能量外套         # 任務技能，受傷時改扣 SP
+    use_learned_max: true
+    sp_above: 50%
+    when_status_missing: [能量外套]
+
+  - skill: HP轉換         # 進階二轉，用 HP 換 SP
+    use_learned_max: true
+    sp_below: 40%
+    hp_above: 80%
+    min_hp_after: 60%
+    only_when_safe: true
+
+  - skill: 咒力賦予         # 四轉，魔法攻擊力提高
+    use_learned_max: true
+    sp_above: 30%
+    when_status_missing: [咒力賦予]
+
+  - skill: 打擊強化         # 三轉
+    use_learned_max: true
+    sp_above: 40%
+    when_status_missing: [打擊強化]
+
+  - skill: 雙倍投擲         # 進階二轉，箭術有機會多放一次
+    use_learned_max: true
+    sp_above: 40%
+    when_status_missing: [雙倍投擲]
+
+attack_skills:
+  # 四轉：依屬性挑一種地面技，只有一隻怪也用
+  - skill: 心靈波流         # 用 AP，打目標周圍 3 格
+    use_learned_max: true
+    sp_above: 25%
+    ap_above: 20
+    min_safe_hits: 2
+
+  - skill: 鑽石風暴         # 水
+    use_learned_max: true
+    sp_above: 20%
+    target_elements: [火]
+
+  - skill: 雷霆陣地         # 風
+    use_learned_max: true
+    sp_above: 20%
+    target_elements: [水]
+
+  - skill: 灼熱岩漿         # 火
+    use_learned_max: true
+    sp_above: 20%
+    target_elements: [地, 不死]
+
+  - skill: 大地驅動         # 地
+    use_learned_max: true
+    sp_above: 20%
+    target_elements: [風]
+
+  - skill: 毒液沼澤         # 毒
+    use_learned_max: true
+    sp_above: 30%
+    target_elements: [無, 聖, 念]
+
+  - skill: 大地驅動         # 其他屬性或屬性不明
+    use_learned_max: true
+    sp_above: 20%
+
+  - skill: 鑽石風暴         # 大地驅動冷卻中，或還沒學會
+    use_learned_max: true
+    sp_above: 20%
+
+  # 三轉的主力：唱箭術唱到一半接這招，之後 3 分鐘的普攻都帶那發箭術的傷害，一下用 20 SP。
+  # 寫在後面的招，SP 不夠放這招時才輪得到，被近身時也常唱不完
+  - skill: 魔力拳
+    use_learned_max: true
+    sp_above: 15%
+
+  # 三轉：這幾招各冷卻 5 秒，輪著放
+  - skill: 聖槍刺擊         # 風和地，打目標周圍 4 格
+    use_learned_max: true
+    sp_above: 25%
+    target_elements: [水, 無, 地, 火, 毒, 暗, 聖, 念]
+
+  - skill: 鑽石星塵         # 水
+    use_learned_max: true
+    sp_above: 25%
+    target_elements: [火, 地, 無, 毒, 暗, 聖, 念, 不死]
+
+  - skill: 大地墳場         # 地
+    use_learned_max: true
+    sp_above: 25%
+    target_elements: [風, 火, 無, 水, 不死]
+
+  - skill: 超自然波         # 詠唱很久，兩隻以上在打你才放
+    use_learned_max: true
+    sp_above: 40%
+    min_aggressives: 2
+
+  # 二轉
+  # 怪走過來就在中間放一道火牆：每燒一下推開兩格，後面的招才唸得完。推不動不死屬性，但燒得很痛
+  - skill: 火焰之壁
+    use_learned_max: true
+    sp_above: 25%
+    target_elements: [無, 水, 地, 風, 毒, 聖, 暗, 念, 不死]
+
+  - skill: 崩裂術          # 地
+    use_learned_max: true
+    sp_above: 20%
+    target_elements: [風, 火, 水, 無, 不死, 毒, 暗, 聖, 念]
+
+  # 一轉
+  - skill: 火球術          # 火，波及目標旁邊 3 格
+    use_learned_max: true
+    sp_above: 12%
+    min_safe_hits: 2
+    target_elements: [地, 不死, 無, 風, 毒, 暗, 聖, 念]
+
+  - skill: 聖靈召喚         # 怪貼上來時詠唱會被打斷，這招只要半秒
+    use_learned_max: true
+    sp_above: 5%
+    dist_range: [0, 3]
+    min_aggressives: 1
+
+  - skill: 冰箭術          # 水
+    use_learned_max: true
+    sp_above: 12%
+    target_elements: [火]
+
+  - skill: 雷擊術          # 風
+    use_learned_max: true
+    sp_above: 12%
+    target_elements: [水]
+
+  - skill: 地震術          # 地
+    use_learned_max: true
+    sp_above: 12%
+    target_elements: [風]
+
+  - skill: 火箭術          # 火
+    use_learned_max: true
+    sp_above: 12%
+    target_elements: [地, 不死]
+
+  - skill: 火球術
+    use_learned_max: true
+    sp_above: 12%
+
+  - skill: 火箭術          # 屬性不明也用
+    use_learned_max: true
+    sp_above: 12%
+
+  - skill: 雷擊術
+    use_learned_max: true
+    sp_above: 12%
+
+  - skill: 冰箭術
+    use_learned_max: true
+    sp_above: 12%

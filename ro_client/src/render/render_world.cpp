@@ -3,6 +3,8 @@
 #include "app/client_app.hpp"
 #include "app/offline_hero.hpp"
 #include "app/hd_pack.hpp"
+#include "world/scene_ticks.hpp"
+#include "render/plugin_overlay_draw.hpp"
 #include "render/sprite_filter.hpp" // smooth58
 #include "world/invisible_units.hpp"
 #include "world/unit_labels.hpp"
@@ -41,7 +43,8 @@ void ClientApp::render_map() {
     glClearColor(sky_color[0], sky_color[1], sky_color[2], sky_color[3]);
     glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
     if (frame_count == 0 && options.map_time_ms) world.renderer->set_time(*options.map_time_ms);
-    else world.renderer->advance(anim_ms); // frame_step.hpp: no jump after a stall
+    else world.renderer->advance(anim_ms + skipped_ms); // frame_step.hpp: no jump after a stall
+    skipped_ms = 0;
     world.renderer->set_fog_enabled(game_windows.settings.fog);
     // hd2d phase 2: the fog where the classic camera (the user's distance at
     // 15 degrees) has it, also with a wider view or the close-up; 0 classic.
@@ -50,12 +53,12 @@ void ClientApp::render_map() {
         world.renderer->set_occluder_look(g.occluder_opacity, g.occluder_radius);
         world.renderer->set_sprite_smooth(!g.pixel_perfect);
         world.renderer->set_city_enabled(g.remade_city);
-        const double now = double(SDL_GetTicks());
+        const double now = scene_clock::now_ms();
         weather.set_enabled(game_windows.settings.weather, now);
         weather.enter_map(world.name, now); // as render_overlays; before the city's own rain
         weather_extra.city_sky.update(
             weather, g.city_sky && g.remade_city && world.renderer->has_city(), world.name,
-            std::chrono::duration<double>(std::chrono::system_clock::now().time_since_epoch()).count(), now);
+            scene_clock::unix_seconds(), now);
         world.renderer->set_city_sky(weather_extra.city_sky.sky());
     }
     const auto fade_setting = game_windows.graphics.options.occluder == 1   ? OccluderFadeSetting::dither // entity-fx
@@ -69,12 +72,12 @@ void ClientApp::render_map() {
             fade_setting == OccluderFadeSetting::off ? OccluderFadeSetting::alpha : fade_setting, close_up_targets);
     } else {
         world.renderer->set_occluder_fade(
-            fade_setting, {float(hero.x), world.map->altitude.height_at(hero.x, hero.z).value_or(0), float(hero.z)});
+            fade_setting, view_focus());
     }
     {
-        // hd2d phase 2: the depth of field focuses on the hero, or between the
+        // hd2d phase 2: the depth of field focuses on the hero , or between the
         // close-up's targets (the hero and the NPC).
-        Vec3 focus{float(hero.x), world.map->altitude.height_at(hero.x, hero.z).value_or(0), float(hero.z)};
+        Vec3 focus = view_focus();
         if (!close_up_targets.empty()) {
             focus = {0, 0, 0};
             for (const auto& t : close_up_targets)
@@ -86,14 +89,17 @@ void ClientApp::render_map() {
     }
     weather_extra.before_draw(*world.renderer, world.name,
                               online && (online->statuses.contains(149) || online->statuses.contains(160)),
-                              double(SDL_GetTicks()), options.trace);
+                              scene_clock::now_ms(), options.trace);
     world.renderer->draw(camera.projection, camera.view);
     // mouse-walk: the cell under the cursor (MapRenderer.js onRender, GridSelector.js).
     grid_selector::draw(*world.renderer, files, world.map->altitude, camera.projection, camera.view,
                         pick(world.map->altitude, camera, mouse_x, mouse_y, width, height), cell_size);
+    // plugins: the cells, ranges and paths a plugin marks (none without a plugin).
+    client::plugins::draw_marks(*world.renderer, world.map->altitude, camera.projection, camera.view,
+                                game_windows.plugin_ui.marks(), cell_size);
     weather_extra.sky.draw(camera.projection, camera.view, *world.renderer,
                            {float(hero.x), world.map->altitude.height_at(hero.x, hero.z).value_or(0), float(hero.z)},
-                           double(SDL_GetTicks()));
+                           scene_clock::now_ms());
 }
 
 void ClientApp::collect_billboards() {
@@ -226,7 +232,7 @@ void ClientApp::collect_carts() {
             std::size_t frame = 0;
             if (const auto count = actions[action].frames.size(); count > 1 && placed.walking) {
                 const double frame_ms = std::max(1.0, double(actions[action].interval) * 24.0);
-                frame = std::size_t(double(SDL_GetTicks()) / frame_ms) % count;
+                frame = std::size_t(scene_clock::now_ms() / frame_ms) % count;
             }
             const auto key = std::tuple{type, action, frame};
             auto image = cart_frames.find(key);
@@ -262,7 +268,7 @@ void ClientApp::render_units() {
     // renderBeforeEntities rows (effect_order.hpp), kept from the last frame.
     effects_before_units.replay(*world.renderer, camera.projection, camera.view);
     // ui-finish: the lock-on arrow starts over when the target changes (lock_on.hpp).
-    (void)lock_on.image(lock_on_target(), double(SDL_GetTicks()));
+    (void)lock_on.image(lock_on_target(), scene_clock::now_ms());
     if (static std::uint32_t traced = 0; options.trace && lock_on_target() != traced) { // verify-companions
         traced = lock_on_target();
         std::cerr << "lock-on: " << (traced ? "target " + std::to_string(traced) : std::string("none")) << '\n';
@@ -292,10 +298,10 @@ void ClientApp::render_units() {
         const std::uint32_t body_unit = board.item ? 0
                                         : online   ? (board.self ? online->self() : board.id)
                                         : board.self ? offline_hero_unit
-                                                     : 0;
+                                                     : board.id;
         if (body_unit) {
-            if (const auto color = func_effects.body_color(body_unit, double(SDL_GetTicks()),
-                                                           online && online->casts.contains(body_unit))) {
+            if (const auto color = func_effects.body_color(body_unit, scene_clock::now_ms(),
+                                                           unit_casting(body_unit))) {
                 for (int c = 0; c < 4; ++c) tint[std::size_t(c)] *= std::clamp((*color)[std::size_t(c)], 0.0f, 1.0f);
             }
         }
@@ -356,9 +362,9 @@ void ClientApp::render_units() {
                     const auto look = online->look_of(unit);
                     const std::uint32_t weapon = look ? weapon_look::sound_type(*db, look->weapon) : 0; // weapon_look.hpp
                     const auto& names = db->sounds(ro::AppearanceDb::SoundTable::weapon, weapon);
-                    name = names.empty() ? "" : names[std::size_t(SDL_GetTicks()) % names.size()];
+                    name = names.empty() ? "" : names[std::size_t(scene_clock::ticks()) % names.size()];
                 }
-                if (!name.empty()) pending_sounds.push_back({name, double(SDL_GetTicks()), float(board.who->x), float(board.who->z)});
+                if (!name.empty()) pending_sounds.push_back({name, scene_clock::now_ms(), float(board.who->x), float(board.who->z)});
             }
         }
         drawn_body.reset();
@@ -444,7 +450,7 @@ void ClientApp::apply_tint(ro::RasterImage& image, const Tint& tint) {
 }
 
 auto ClientApp::draw_doll(const ro::ResolvedAppearance& art, const Character& who, unsigned head_direction, bool player_body, const Tint& tint, bool still, std::uint32_t unit) -> Drawn {
-    const double body_now = double(SDL_GetTicks());
+    const double body_now = scene_clock::now_ms();
     ro::DollPose pose;
     pose.base_action = who.walking() ? 1 : who.sitting && player_body ? 2 : 0;
     // Only player stand/sit frames are head directions; NPC and
@@ -582,7 +588,7 @@ auto ClientApp::draw_unit_model(const unit_model::Prepared& model, const Charact
     // walks or idles on the client's clock.
     using unit_model::Action;
     auto action = Action::idle;
-    float seconds = float(SDL_GetTicks()) / 1000.0f;
+    float seconds = float(scene_clock::ticks()) / 1000.0f;
     if (who.act && !who.act->steps.empty()) {
         const auto other = who.act->steps.front().other_action;
         action = who.act->dead ? Action::dead : other == 2 ? Action::attack : other == 3 ? Action::damage : Action::idle;

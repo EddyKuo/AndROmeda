@@ -1,0 +1,175 @@
+# yaml-language-server: $schema=../../schemas/job.schema.json
+# ============================================================================
+# 魔法師 → 巫師 → 超魔導師 → 咒術士 → 禁咒魔導士：火
+#
+# 站遠遠地放火，怪一多就放範圍技。火打不動的水、火屬性，改用念力和地屬性的招。
+# 三轉學會靈魂爆炸之後以它為主，火留給地屬性和不死的怪。
+# 還沒學會的技能會自動略過。不想用的招，在那幾行前面加 #。
+# ============================================================================
+
+combat:
+  preferred_distance: 7
+  max_distance: 9
+  kite_when_closer_than: 3
+  basic_attack_fallback: false
+
+buffs:
+  - skill: 能量外套         # 任務技能，受傷時改扣 SP
+    use_learned_max: true
+    sp_above: 50%
+    when_status_missing: [能量外套]
+
+  - skill: 魔法省悟         # 三轉，魔法攻擊取最大值
+    use_learned_max: true
+    sp_above: 50%
+    only_when_safe: true
+    when_status_missing: [魔法省悟]
+
+  - skill: 魔力巔峰         # 四轉，AP 滿 125 才開
+    use_learned_max: true
+    sp_above: 30%
+    ap_above: 124
+    when_status_missing: [魔力巔峰]
+
+  - skill: 魔力增幅         # 只加強下一招，安全時才開
+    use_learned_max: true
+    sp_above: 60%
+    only_when_safe: true
+    when_status_missing: [魔力增幅]
+
+attack_skills:
+  - skill: 致命放射           # 四轉，單體傷害最高，還會壓低魔法防禦。不死屬性，2 秒一次
+    use_learned_max: true
+    sp_above: 25%
+    target_elements: [無, 水, 地, 火, 風, 毒, 聖, 念]
+  # 四轉
+  - skill: 豔紅魔矢         # 火
+    use_learned_max: true
+    sp_above: 25%
+    target_elements: [地, 不死]
+
+  - skill: 萬紫千紅         # 火，地面範圍
+    use_learned_max: true
+    sp_above: 40%
+    min_safe_hits: 3
+    target_elements: [地, 不死, 無, 風]
+
+  - skill: 靈魂連擊         # 念，打目標周圍 5 格
+    use_learned_max: true
+    sp_above: 20%
+
+  - skill: 焰火之徑           # 四轉，地上燒出一片火
+    use_learned_max: true
+    sp_above: 35%
+    min_safe_hits: 2
+    target_elements: [地, 不死, 無, 風, 毒, 暗, 聖, 念]
+  - skill: 神秘幻滅           # 四轉，暗屬性範圍
+    use_learned_max: true
+    sp_above: 45%
+    min_safe_hits: 2
+    target_elements: [無, 水, 地, 火, 風, 毒, 聖, 念]
+  - skill: 星際突襲           # 四轉，用 15 點 AP
+    use_learned_max: true
+    sp_above: 35%
+    ap_above: 14
+  - skill: 豔紅魔矢         # 靈魂連擊還沒學時用
+    use_learned_max: true
+    sp_above: 20%
+
+  # 三轉
+  - skill: 毀滅慧星         # 詠唱很久，怪多又沒被貼身時才放
+    use_learned_max: true
+    sp_above: 60%
+    min_safe_hits: 5
+    only_when_safe: true
+
+  - skill: 地獄火焰         # 火
+    use_learned_max: true
+    sp_above: 30%
+    target_elements: [地, 不死]
+
+  - skill: 靈魂爆炸         # 念，不用冷卻，三轉的主力
+    use_learned_max: true
+    sp_above: 20%
+
+  - skill: 碧血隕石         # 火
+    use_learned_max: true
+    sp_above: 30%
+    target_elements: [地, 不死, 無, 風, 毒, 暗, 聖, 念]
+
+  # 二轉
+  - skill: 隕石術          # 落點隨機，怪多才划算
+    use_learned_max: true
+    sp_above: 50%
+    min_safe_hits: 4
+    only_when_safe: true
+    target_elements: [地, 不死, 無, 風]
+
+  - skill: 暴風雪          # 水，打火屬性
+    use_learned_max: true
+    sp_above: 40%
+    target_elements: [火]
+    only_when_safe: true
+
+  # 怪走過來就在中間放一道火牆：每燒一下推開兩格，後面的招才唸得完。推不動不死屬性，但燒得很痛
+  - skill: 火焰之壁
+    use_learned_max: true
+    sp_above: 25%
+    target_elements: [無, 水, 地, 風, 毒, 聖, 暗, 念, 不死]
+
+  - skill: 聖靈召喚         # 怪貼上來時詠唱會被打斷，這招只要半秒
+    use_learned_max: true
+    sp_above: 5%
+    dist_range: [0, 3]
+    min_aggressives: 1
+
+  - skill: 崩裂術          # 地
+    use_learned_max: true
+    sp_above: 30%
+    target_elements: [風, 火]
+
+  - skill: 雷鳴術          # 風，學會後單體最痛
+    use_learned_max: true
+    sp_above: 30%
+    target_elements: [水, 無, 風, 毒, 暗, 聖, 念]
+
+  # 一轉
+  - skill: 火球術          # 火，波及目標旁邊 3 格
+    use_learned_max: true
+    sp_above: 10%
+    target_elements: [地, 不死, 無, 風, 毒, 暗, 聖, 念]
+
+  - skill: 火箭術          # 還沒學火球術時用
+    use_learned_max: true
+    sp_above: 10%
+    only_when_safe: true
+    target_elements: [地, 不死]
+
+  - skill: 崩裂術          # 地，水屬性也吃得到
+    use_learned_max: true
+    sp_above: 20%
+
+  - skill: 冰箭術          # 打火屬性
+    use_learned_max: true
+    sp_above: 15%
+    only_when_safe: true
+    target_elements: [火]
+
+  - skill: 雷擊術          # 打水屬性
+    use_learned_max: true
+    sp_above: 15%
+    only_when_safe: true
+    target_elements: [水]
+
+  # 屬性不明，或前面的招都在冷卻
+  - skill: 火球術
+    use_learned_max: true
+    sp_above: 10%
+
+  - skill: 聖靈召喚
+    use_learned_max: true
+    sp_above: 10%
+
+  - skill: 火箭術
+    use_learned_max: true
+    sp_above: 10%

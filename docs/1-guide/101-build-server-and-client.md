@@ -131,7 +131,7 @@ ctest --test-dir build -C Release --output-on-failure
 cmake --install build --config Release --prefix dist
 ```
 
-確認 `dist/` 至少有 `ro_client.exe`、`ro_connect_test.exe`、`ro_grf_tool.exe`、`ro_lub_dump.exe` 及必要 DLL。若換了 generator、triplet 或工具鏈，選新 build 目錄，並在後續命令中改用該目錄。要沿用原本的 `build/`（例如從 VS 2022 升到 2026），先刪掉 `build/CMakeCache.txt`、`build/CMakeFiles/` 以及 `build/_deps/` 底下的 `*-subbuild`、`*-build`，保留 `*-src` 可以省下重新下載，再重跑 configure。vcpkg 套件和 Qt `msvc2022_64` 跟新版 MSVC 相容，不用重裝。已有同一套設定時，改完程式碼重跑 build、CTest、install 即可。 [安裝規則](../../CMakeLists.txt)
+確認 `dist/` 有 `ro_client.exe` 和 `data/tables/`（[110](110-dist-layout.md)），`build/tools/Release/` 有 `ro_connect_test.exe`、`ro_grf_tool.exe`、`ro_lub_dump.exe`。若換了 generator、triplet 或工具鏈，選新 build 目錄，並在後續命令中改用該目錄。要沿用原本的 `build/`（例如從 VS 2022 升到 2026），先刪掉 `build/CMakeCache.txt`、`build/CMakeFiles/` 以及 `build/_deps/` 底下的 `*-subbuild`、`*-build`，保留 `*-src` 可以省下重新下載，再重跑 configure。vcpkg 套件和 Qt `msvc2022_64` 跟新版 MSVC 相容，不用重裝。已有同一套設定時，改完程式碼重跑 build、CTest、install 即可。 [安裝規則](../../CMakeLists.txt)
 
 其他程式的開關：`-DRO_BUILD_CITY=ON` 建 3D 地圖檢視器和匯出工具，`-DRO_BUILD_MAP_SURVEY=ON` 建地圖普查工具，`-DRO_BUILD_APPEARANCE_AUDIT=ON` 建外觀稽核工具。每支程式的說明在 [251](../2-dev/25-programs/251-programs-overview-and-build.md) §1。
 
@@ -207,7 +207,7 @@ assets/twro/
 檢查 GRF 能被工具打開，再產生外觀表。明確列出的 GRF 按順序掛載，後面優先。此處用一份 `$grfs` 給產生器和 Client，讓查找順序一致。 [GRF 實測](../5-research/51-foundations/518-grf-extraction-tools.md) · [外觀表選項](103-tools-usage.md#5-build_appearancepy產生外觀表)
 
 ```powershell
-& ./dist/ro_grf_tool.exe info assets/twro/data.grf
+& ./build/tools/Release/ro_grf_tool.exe info assets/twro/data.grf
 
 $grfs = @('assets/twro/data0.grf')
 if (Test-Path -LiteralPath 'assets/twro/event.grf') {
@@ -216,8 +216,8 @@ if (Test-Path -LiteralPath 'assets/twro/event.grf') {
 $grfs += 'assets/twro/data.grf'
 
 $appearanceArgs = @(
-    '--grf-tool', 'dist/ro_grf_tool.exe'
-    '--lub-tool', 'dist/ro_lub_dump.exe'
+    '--grf-tool', 'build/tools/Release/ro_grf_tool.exe'
+    '--lub-tool', 'build/tools/Release/ro_lub_dump.exe'
     '--tables', 'assets/twro/data.grf'
     '--job', '0:초보자'
     '--job-reference', 'upstream/roBrowserLegacy/src/DB/Jobs'
@@ -245,6 +245,7 @@ Move-Item -LiteralPath build/appearance_db.json.tmp -Destination build/appearanc
 | 物品冷卻提示 | 產生 `build/item_delay_db.tsv`，放在外觀表旁。 [物品延遲資料](../3-features/32-skills/327-cooldown-fan.md) |
 | 魔物屬性圖示 | 產生 `build/mob_element_db.tsv`，放在外觀表旁。 [屬性圖示](../3-features/33-ui/339-mob-elements.md) |
 | 任務、寵物、附魔、導航等視窗資料 | 依功能產生對應 TSV。 [工具手冊](103-tools-usage.md) |
+| 自動遊玩外掛 ro-agent | 產生 `build/agent_catalog.tsv`，放在外觀表旁；沒有它，外掛查不到物品重量、價格與怪物種族等資料。 [產生方式](../2-dev/25-programs/257-data-generators-design.md) 再打包外掛，裝到 `dist/ro-agent/`，從裡面的 `開始.cmd` 開始玩。 [ro_agent](../../ro_agent/README.md#打包與安裝) |
 
 ## 5. 確認 Client 與 Server 能正常運作
 
@@ -261,7 +262,7 @@ Move-Item -LiteralPath build/appearance_db.json.tmp -Destination build/appearanc
 ### 5.2 用命令列先驗證三段連線
 
 ```powershell
-& ./dist/ro_connect_test.exe --host 127.0.0.1 --port 6900 --user tester --password tester --char Tester --stay 5
+& ./build/tools/Release/ro_connect_test.exe --host 127.0.0.1 --port 6900 --user tester --password tester --char Tester --stay 5
 if ($LASTEXITCODE -ne 0) { throw '尚未完成 login、char、map 三段連線' }
 ```
 
@@ -304,10 +305,11 @@ PostgreSQL、設定檔和啟動方式見 [102](102-ro-server-quickstart.md)。
 
 - [ ] `git submodule status` 顯示 `upstream/` 下的固定版本。
 - [ ] Compose 的資料庫健康，rAthena log 顯示 map server 已上線。
-- [ ] Release 建置成功，CTest 通過，`dist/` 有 Client 和所需工具。
+- [ ] Release 建置成功，CTest 通過，`dist/` 有 Client，`build/tools/Release/` 有所需工具。
 - [ ] GRF 可讀，外觀表是有效 JSON，離線 Prontera 可繪製。
 - [ ] `ro_connect_test` 能登入、選角並進入地圖。
 - [ ] 圖形 Client 能以測試帳號進場、移動及開啟 NPC 對話。
+- [ ] 要用自動遊玩外掛時：`dist/data/tables/agent_catalog.tsv` 和 `dist/ro-agent/program/ro-agent/plugin.json` 都在，從 `dist/ro-agent/開始.cmd` 開的遊戲輸入 `/plugin` 看得到 ro-agent。直接點 `ro_client.exe` 開的不會列出來。
 
 回報失敗時保存所用 commit、磁碟路徑、`PACKETVER`、命令及第一個失敗步驟。Server log、截圖、封包錯誤有助於重現。 [版本與實測紀錄](106-version-matrix.md)
 

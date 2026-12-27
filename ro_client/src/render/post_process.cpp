@@ -197,8 +197,16 @@ void main() {
 }
 )";
 
+// In front of both bloom filters. A pixel of the scene that is no number (a
+// shader's normalize(vec3(0)) or pow of a negative) would otherwise spread at
+// each smaller level and come back as a black square of hundreds of pixels
+// (seen at Prontera's fountain, 2026-12-27). It counts as unlit instead.
+#define RO_BLOOM_NUMBERS R"(
+vec3 number(vec3 c) { return any(isnan(c)) || any(isinf(c)) ? vec3(0.0) : c; }
+)"
+
 // GLSL/Bloom.fs: bright parts, at a quarter of the size.
-const char* bloom_pre_source = R"(
+const char* bloom_pre_source = RO_BLOOM_NUMBERS R"(
 uniform float uBloomThreshold;
 uniform float uBloomSoftKnee;
 float luminance(vec3 c) { return dot(c, vec3(0.2126, 0.7152, 0.0722)); }
@@ -209,10 +217,10 @@ float threshold(float l, float threshold, float knee) {
 }
 void main() {
     vec2 offset = uTexelSize * 0.5;
-    vec3 color = (texture(uTexture, vUv + vec2(-offset.x, -offset.y)).rgb +
-                  texture(uTexture, vUv + vec2(offset.x, -offset.y)).rgb +
-                  texture(uTexture, vUv + vec2(-offset.x, offset.y)).rgb +
-                  texture(uTexture, vUv + vec2(offset.x, offset.y)).rgb) * 0.25;
+    vec3 color = (number(texture(uTexture, vUv + vec2(-offset.x, -offset.y)).rgb) +
+                  number(texture(uTexture, vUv + vec2(offset.x, -offset.y)).rgb) +
+                  number(texture(uTexture, vUv + vec2(-offset.x, offset.y)).rgb) +
+                  number(texture(uTexture, vUv + vec2(offset.x, offset.y)).rgb)) * 0.25;
     float l = luminance(color);
     fragColor = vec4(color * threshold(l, uBloomThreshold, uBloomThreshold * uBloomSoftKnee), 1.0);
 }
@@ -236,12 +244,12 @@ void main() {
 // each box is weighted 1 / (1 + luma) (Karis average, the same talk) so one
 // very bright pixel does not flicker as the camera turns, then the bright
 // part is kept with Bloom.js's soft knee (knee 0.45) over bloom_mip_threshold.
-const char* bloom_down_source = R"(
+const char* bloom_down_source = RO_BLOOM_NUMBERS R"(
 uniform float uKaris;
 uniform float uThreshold;
 uniform float uKnee;
 float luma(vec3 c) { return dot(c, vec3(0.2126, 0.7152, 0.0722)); }
-vec3 tap(float x, float y) { return texture(uTexture, vUv + uTexelSize * vec2(x, y)).rgb; }
+vec3 tap(float x, float y) { return number(texture(uTexture, vUv + uTexelSize * vec2(x, y)).rgb); }
 float weight(vec3 c) { return uKaris > 0.5 ? 1.0 / (1.0 + luma(c)) : 1.0; }
 void main() {
     vec3 a = tap(-2.0, 2.0), b = tap(0.0, 2.0), c = tap(2.0, 2.0);
@@ -431,18 +439,29 @@ PostProcess::~PostProcess() {
     // review full R3: also after an init() that failed part way (the
     // programs it made); release() only runs entry points for objects that
     // exist, so the framebuffer pointers are loaded whenever it calls them.
-    for (auto& t : ping_) release(t);
-    release(bloom_);
-    for (auto& t : mips_) release(t);
-    release(scene_ms_);
+    release_buffers();
     for (const auto p :
          {copy_, vibrance_, cas_, fxaa_, cartoon_, blur_, bloom_pre_, bloom_mix_, bloom_down_, bloom_up_, grade_, dof_}) {
         if (p) glDeleteProgram(p);
     }
-    if (depth_fbo_) delete_framebuffers(1, &depth_fbo_);
-    if (depth_texture_) glDeleteTextures(1, &depth_texture_);
     if (vbo_) glDeleteBuffers(1, &vbo_);
     if (vao_) glDeleteVertexArrays(1, &vao_);
+}
+
+void PostProcess::release_depth() {
+    if (depth_fbo_) delete_framebuffers(1, &depth_fbo_);
+    if (depth_texture_) glDeleteTextures(1, &depth_texture_);
+    depth_fbo_ = depth_texture_ = 0;
+    depth_w_ = depth_h_ = 0;
+    depth_broken_ = false;
+}
+
+void PostProcess::release_buffers() {
+    for (auto& t : ping_) release(t);
+    release(bloom_);
+    for (auto& t : mips_) release(t);
+    release(scene_ms_);
+    release_depth();
 }
 
 bool PostProcess::init() {
@@ -525,7 +544,7 @@ bool PostProcess::resize(Multisampled& m, int w, int h, int samples, GLenum form
     if (!complete) {
         std::cerr << "post process: multisampled framebuffer incomplete (" << w << "x" << h << ", " << samples
                   << " samples); the scene buffer is single-sampled\n";
-        bind_framebuffer(GL_FRAMEBUFFER, 0);
+        bind_framebuffer(GL_FRAMEBUFFER, output_);
         release(m);
         m.w = w, m.h = h, m.samples = samples, m.format = format;
         m.broken = true;
@@ -572,7 +591,7 @@ bool PostProcess::resize(Target& t, int w, int h, bool with_depth, GLenum format
     glBindTexture(GL_TEXTURE_2D, GLuint(texture_before));
     if (!complete) {
         std::cerr << "post process: framebuffer incomplete (" << w << "x" << h << ")\n";
-        bind_framebuffer(GL_FRAMEBUFFER, 0);
+        bind_framebuffer(GL_FRAMEBUFFER, output_);
         release(t);
         t.w = w;
         t.h = h;
@@ -588,10 +607,8 @@ bool PostProcess::resize(Target& t, int w, int h, bool with_depth, GLenum format
 // blit from the scene buffer's depth (same DEPTH24_STENCIL8 format).
 bool PostProcess::resize_depth(int w, int h) {
     if (depth_w_ == w && depth_h_ == h && (depth_fbo_ || depth_broken_)) return depth_fbo_ != 0;
-    if (depth_fbo_) delete_framebuffers(1, &depth_fbo_);
-    if (depth_texture_) glDeleteTextures(1, &depth_texture_);
-    depth_fbo_ = depth_texture_ = 0;
-    depth_w_ = w, depth_h_ = h, depth_broken_ = false;
+    release_depth();
+    depth_w_ = w, depth_h_ = h;
     GLint texture_before = 0;
     glGetIntegerv(GL_TEXTURE_BINDING_2D, &texture_before);
     glGenTextures(1, &depth_texture_);
@@ -625,7 +642,7 @@ void PostProcess::begin(int width, int height, const GraphicsOptions& g) {
     screen_h_ = height;
     const float scale = g.scene_scale();
     active_ = width > 0 && height > 0 && (g.any_post() || scale < 0.999f) && init();
-    if (!active_) return;
+    if (!active_) return release_buffers(); // some 550 MB at 3840 x 2160: not kept for an option that is off
     const int w = std::max(1, int(std::floor(float(width) * scale))), h = std::max(1, int(std::floor(float(height) * scale)));
     bool made = true;
     // hd2d: the scene into a multisampled buffer when the window has
@@ -644,6 +661,10 @@ void PostProcess::begin(int width, int height, const GraphicsOptions& g) {
     dof_on_ = g.dof && resize_depth(w, h);
     // Bloom.js: a quarter of the size (an eighth in performance mode).
     const float bloom_scale = g.performance ? 0.125f : 0.25f;
+    if (!use_ms_ && scene_ms_.fbo) release(scene_ms_);
+    if (!g.dof) release_depth();
+    if (!g.bloom || g.bloom_mips) release(bloom_);
+    if (!g.bloom_mips) for (auto& t : mips_) release(t);
     if (g.bloom && !g.bloom_mips) {
         made = resize(bloom_, std::max(1, int(float(w) * bloom_scale)), std::max(1, int(float(h) * bloom_scale)), false) &&
                made;
@@ -661,7 +682,7 @@ void PostProcess::begin(int width, int height, const GraphicsOptions& g) {
     }
     if (!made) {
         active_ = false;
-        bind_framebuffer(GL_FRAMEBUFFER, 0);
+        bind_framebuffer(GL_FRAMEBUFFER, output_);
         return;
     }
     bind_framebuffer(GL_FRAMEBUFFER, use_ms_ ? scene_ms_.fbo : ping_[0].fbo);
@@ -669,7 +690,7 @@ void PostProcess::begin(int width, int height, const GraphicsOptions& g) {
 }
 
 void PostProcess::pass(GLuint p, GLuint input, const Target* output, int out_w, int out_h) {
-    bind_framebuffer(GL_FRAMEBUFFER, output ? output->fbo : 0);
+    bind_framebuffer(GL_FRAMEBUFFER, output ? output->fbo : output_);
     glViewport(0, 0, out_w, out_h);
     gl::glActiveTexture(GL_TEXTURE0);
     glBindTexture(GL_TEXTURE_2D, input);
@@ -854,7 +875,7 @@ void PostProcess::finish() {
         }
     }
 
-    bind_framebuffer(GL_FRAMEBUFFER, 0);
+    bind_framebuffer(GL_FRAMEBUFFER, output_);
     glViewport(0, 0, screen_w_, screen_h_);
     if (dof_on_) {
         gl::glActiveTexture(GL_TEXTURE2);

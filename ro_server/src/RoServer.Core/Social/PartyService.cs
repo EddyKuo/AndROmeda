@@ -634,6 +634,7 @@ public sealed class PartyService
         if (sd2 is not null) InviteReply(sd2, sd.Character.Name, PartyReply.Accepted);
         PostMap(sd, map =>
         {
+            EnsureTimer(map); // a party made here: nobody on this map may have loaded it with one
             // clif_party_hp (PARTY_AREA_WOS) and clif_party_xy (PARTY_SAMEMAP_WOS) read the position on the map's queue
             lock (_gate)
             {

@@ -5,7 +5,6 @@
 #include "ui/minimap_column.hpp" // gps
 #include "ui/game_windows.hpp" // item tooltip: the iteminfo descriptions
 #include "ui/ui_panel.hpp"     // item tooltip: Panel::wrap
-#include "windows/item_source.hpp"
 #include "windows/item_tooltip.hpp"
 
 #include <algorithm>
@@ -31,6 +30,8 @@ void ClientApp::render_windows() {
             const bool identified = source.identified;
             const auto* own = game_windows.partials.db.item(item_id);
             tip.cards.clear(); // listed below with their effects
+            // ItemDatabase.js getItemName: unidentifiedDisplayName until it is identified.
+            if (!identified && own && !own->unid_name.empty()) tip.name = own->unid_name;
             auto lines = item_tooltip::head_lines(tip);
             for (const auto& socket : item_tooltip::sockets(source.cards, own ? own->slots : 0, item_name,
                                                             [&](std::uint32_t id) {
@@ -77,25 +78,25 @@ void ClientApp::render_windows() {
             if (y + float(box.image.height) > float(height)) y = std::max(0.f, float(height) - float(box.image.height));
             world.renderer->draw_overlay(box, x, y, width, height);
         };
-        const auto draw_item_tip = [&](const InventoryWindow::Entry& entry, bool in_equip_window) {
+        // The item under the mouse in any window (client_items.cpp): one box
+        // for all of them, over every window (ui-finish).
+        const auto draw_pointed_tip = [&](const PointedItem& pointed) {
             using ro::protocol::ItemType;
-            const auto& item = entry.item;
-            // shoptip56: cards, random options and grade as in the shop lists.
-            auto tip = item_tooltip::item_of(item_tooltip::source_of(item), item_name);
-            tip.name = entry.name;
-            tip.amount = item.amount;
-            tip.worn = item.wear_state != 0;
-            tip.usable = item.type == ItemType::it_healing || item.type == ItemType::it_usable ||
-                         item.type == ItemType::it_cash;
-            tip.card = item.type == ItemType::it_card;
-            tip.in_equip_window = in_equip_window;
-            draw_tip(std::move(tip), item_tooltip::source_of(item));
-        };
-        // shoptip56: an item in a shop list (shop_window.hpp, shops_inv,
-        // the cash shop), the same box as the bag's.
-        const auto draw_source_tip = [&](const item_tooltip::Source& source) {
+            using Place = PointedItem::Place;
+            const auto& item = pointed.item;
+            auto tip = item_tooltip::item_of(pointed.source, item_name);
+            if (tip.name.empty()) tip.name = "item " + std::to_string(item.item_id);
+            if (pointed.place != Place::listed) {
+                tip.amount = item.amount;
+                tip.worn = item.wear_state != 0;
+                tip.usable = item.type == ItemType::it_healing || item.type == ItemType::it_usable ||
+                             item.type == ItemType::it_cash;
+                tip.card = item.type == ItemType::it_card;
+                tip.in_equip_window = pointed.place == Place::worn;
+                tip.stored = pointed.place == Place::stored;
+            }
             ui_stack::recorder().tag(ui_stack::over);
-            draw_tip(item_tooltip::item_of(source, item_name), source);
+            draw_tip(std::move(tip), pointed.source);
         };
         game_cursor::probe::begin(mouse_x, mouse_y); // cursor: the windows under the mouse
         // Minimap in the top-right corner, under the other windows (final-polish:
@@ -267,30 +268,16 @@ void ClientApp::render_windows() {
             world.renderer->draw_overlay(storage_window.image(*text), std::round(storage_window.x),
                                          std::round(storage_window.y), width, height);
         }
-        // Inventory window on top, then the tooltip of the slot under the mouse.
+        // Inventory window on top.
         if (inventory.visible && online) {
             tag_layer(MainLayer::inventory);
             world.renderer->draw_overlay(inventory.image(*text), std::round(inventory.x), std::round(inventory.y),
                                          width, height);
-            const auto under = inventory.pick(mouse_x, mouse_y);
-            ui_stack::recorder().tag(ui_stack::over); // ui-finish: only for the slot that is not covered
-            if (under.part == InventoryWindow::Pick::Part::slot && on_top(MainLayer::inventory, mouse_x, mouse_y)) {
-                if (const auto* entry = inventory.entry(under.index)) draw_item_tip(*entry, false);
-            }
         }
         if (equip_window.place.visible && online) {
             tag_layer(MainLayer::equip);
             world.renderer->draw_overlay(equip_window.image(*text), std::round(equip_window.place.x),
                                          std::round(equip_window.place.y), width, height);
-            // item tooltip: the worn item under the mouse (its inventory row).
-            if (on_top(MainLayer::equip, mouse_x, mouse_y)) {
-                if (const auto index = equip_window.item_at(mouse_x, mouse_y)) {
-                    if (const auto* entry = inventory.entry(*index)) {
-                        ui_stack::recorder().tag(ui_stack::over);
-                        draw_item_tip(*entry, true);
-                    }
-                }
-            }
         }
         ui_stack::recorder().tag(ui_stack::over); // ui-finish: the dragged icons over every window
         if (dragged_skill && online && db && std::hypot(mouse_x - drag_from_x, mouse_y - drag_from_y) > 6) {
@@ -318,11 +305,6 @@ void ClientApp::render_windows() {
             }
             world.renderer->draw_overlay(shop.image(*text), std::round(shop.place.x), std::round(shop.place.y),
                                          width, height);
-            // shoptip56: the row under the mouse (NPC buy / sell, vending,
-            // buying store, store search).
-            if (on_top(MainLayer::shop, mouse_x, mouse_y)) {
-                if (const auto source = shop.item_at(mouse_x, mouse_y)) draw_source_tip(*source);
-            }
         }
         if (amount_prompt.visible && online) {
             tag_layer(MainLayer::amount);
@@ -443,7 +425,7 @@ void ClientApp::render_windows() {
             if (deal.open && trade_shown != deal.version) {
                 trade_shown = deal.version;
                 const auto describe = [&](const ro::protocol::InventoryItem& item, std::uint32_t amount) {
-                    TradeWindow::Entry entry{{}, icon_of(item.item_id), amount};
+                    TradeWindow::Entry entry{{}, icon_of(item.item_id), amount, item};
                     if (const auto info = db ? db->item_appearance(item.item_id) : std::nullopt) {
                         entry.name = info->display_name;
                     }
@@ -678,13 +660,13 @@ void ClientApp::render_windows() {
                               [&](const ro::RasterImage& image, float x, float y) {
                                   world.renderer->draw_overlay(image, x, y, width, height);
                               });
-            // shoptip56: the market / barter / point shop and the cash shop
-            // rows under the mouse, when theirs is the top window there.
-            const auto top = top_window_at(mouse_x, mouse_y);
-            std::optional<item_tooltip::Source> source;
-            if (top && *top == "shops_inv") source = game_windows.shops_inv.item_at(mouse_x, mouse_y);
-            else if (top && *top == "shop_enchant") source = game_windows.shop_enchant.item_at(mouse_x, mouse_y);
-            if (source) draw_source_tip(*source);
+            // After every window is up to date, so the box is of what they show now.
+            // Not for the item whose information is in front: the box would lie on that window.
+            if (const auto pointed = pointed_item(mouse_x, mouse_y);
+                pointed && !(game_windows.partials.item_info().shows(pointed->item, pointed->in_bag()) &&
+                             item_info_in_front())) {
+                draw_pointed_tip(*pointed);
+            }
         }
         // ui-finish: every window now, group by group in the stack's order.
         install_window_chrome(width, height); // window-chrome: neon outline, close boxes

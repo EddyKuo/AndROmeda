@@ -154,6 +154,12 @@ int main() {
     const auto pong = extras.take_outbox();
     check(pong.size() == 1 && pong[0].size() == 2 && pong[0][0] == 0x1c && pong[0][1] == 0x0b, "CZ_PING_LIVE answer");
 
+    // ZC_ACTION_FAILURE 013b <type>: 0 asks for ammunition, 3 says that it is worn.
+    const std::uint8_t worn[]{0x3b, 0x01, 3, 0}, unarmed[]{0x3b, 0x01, 0, 0};
+    check(extras.handle(worn, 0) && !extras.take_no_ammunition(), "ammunition worn");
+    check(extras.handle(unarmed, 0) && extras.take_no_ammunition() && !extras.take_no_ammunition(), "no ammunition, told once");
+    extras.take_notices();
+
     // ZC_STARPLACE 0253 <which>: a yes / no menu; yes sends CZ_AGREE_STARPLACE 0254 <which>.
     const std::uint8_t starplace[]{0x53, 0x02, 1};
     check(extras.handle(starplace, 0), "ZC_STARPLACE handled");

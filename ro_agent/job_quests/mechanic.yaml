@@ -1,0 +1,144 @@
+# 機械工匠（三轉）。格式見 README.md。
+# 優配擂斯中心部（jupe_core2）的路線：中間上方的鬼火 → 左下的鬼火 → 右下的鬼火 → 左邊踏板 → 右邊踏板 → 旁邊的門
+# → 正下方的光 → 回中間上方的鬼火，被送回朱諾。每一步任務編號都不同，所以死掉也能從原處接下去。
+job: Mechanic
+name: 機械工匠
+from: [Blacksmith, Whitesmith]
+also: [Mechanic_T]
+quest_ids: [10090, 10091, 10092, 10094, 10095, 10096, 10097, 10098, 10099, 10100, 10101]
+script: npc/re/jobs/3-1/mechanic.txt
+ready: true
+player: 優配擂斯中心部有 100 隻迪靡克（77 級，遠距離攻擊），帶 50 瓶以上的回復藥水。
+pre:
+  base_level: 99
+  job_level: 50
+  skill_points: 0      # 蔡宜辛第一句就查，轉職時再查一次
+  sex: any
+  other:
+  - 轉職時不能騎乘。推著手推車沒關係
+  bring: []
+  empty_handed: false
+  zeny: 0
+state_rules: |
+  每一步都有自己的任務編號。只有學者那裡看不出來：第一次說話只聽他介紹，第二次才問要不要出發。
+  死掉或飛出去以後，再找學者就能回到優配擂斯中心部，進度還在。
+  門（288,142）踩了右邊踏板才會出現，只有 180 秒，而且全地圖共用。門不見了，再踩一次踏板就好。
+steps:
+- name: 蔡宜辛
+  when: {no_quest: true}
+  do: talk
+  npc: &chain {name: 蔡宜辛, map: yuno, x: 129, y: 156, touch: false}
+  nearest_town: yuno
+  answers: &more
+  - {zh: 我想知道更多。, en: I want to know more.}
+  next: {quest: 10090}
+  source: mechanic.txt:20-200
+- name: 聽蔡宜辛說完
+  when: {quest: 10090}
+  do: talk
+  npc: *chain
+  nearest_town: yuno
+  answers: *more
+  next: {quest: 10091}
+  source: mechanic.txt:20-200
+- name: 答應去優配擂斯
+  when: {quest: 10091}
+  do: talk
+  npc: *chain
+  stock_up: true       # 中心部要走六段路，迪靡克一路追來，51 瓶七分鐘就喝完（2026-12-26 實測）
+  nearest_town: yuno
+  answers: *more
+  next: {quest: 10092}
+  source: mechanic.txt:20-200
+- name: 中間上方的鬼火
+  when: {quest: 10092, map: jupe_core2}
+  do: talk
+  fight_back: true
+  npc: &first {name: 鬼火, map: jupe_core2, x: 149, y: 273, touch: false}
+  answers:
+  - {zh: 專心聽。, en: Focus.}
+  next: {quest: 10094}
+  source: mechanic.txt
+- name: 左下的鬼火
+  when: {quest: 10094, map: jupe_core2}
+  do: talk
+  fight_back: true
+  npc: {name: 鬼火, map: jupe_core2, x: 53, y: 75, touch: false}
+  answers: &focus
+  - {zh: 專心聽, en: Focus}
+  next: {quest: 10095}
+  source: mechanic.txt
+- name: 右下的鬼火
+  when: {quest: 10095, map: jupe_core2}
+  do: talk
+  fight_back: true
+  npc: {name: 鬼火, map: jupe_core2, x: 242, y: 62, touch: false}
+  answers: *focus
+  next: {quest: 10096}
+  source: mechanic.txt
+- name: 左邊的踏板
+  when: {quest: 10096, map: jupe_core2}
+  do: warp
+  fight_back: true
+  npc: {name: 踏板, map: jupe_core2, x: 29, y: 150, touch: true}
+  next: {quest: 10097}
+  # 踩到會扣 20% HP
+  source: mechanic.txt
+- name: 右邊的踏板
+  when: {quest: 10097, map: jupe_core2}
+  do: warp
+  fight_back: true
+  npc: &foot {name: 踏板, map: jupe_core2, x: 272, y: 149, touch: true}
+  next: {quest: 10098}
+  source: mechanic.txt
+- name: 踏板旁邊的門
+  when: {quest: 10098, map: jupe_core2}
+  do: warp
+  fight_back: true
+  npc: {name: 門, map: jupe_core2, x: 288, y: 142, touch: true}
+  also: [*foot]        # 門關了就再踩一次踏板
+  in_turn: true
+  next: {quest: 10099}
+  source: mechanic.txt
+- name: 正下方的光
+  when: {quest: 10099, map: jupe_core2}
+  do: warp
+  fight_back: true
+  npc: {name: 光, map: jupe_core2, x: 149, y: 34, touch: true}
+  next: {quest: 10100}
+  source: mechanic.txt
+- name: 回到中間上方的鬼火
+  when: {quest: 10100, map: jupe_core2}
+  do: talk
+  fight_back: true
+  npc: *first
+  answers: []
+  next: {quest: 10101, map: yuno, at: [157, 83]}
+  source: mechanic.txt
+- name: 請學者送我們過去
+  when: {quest_any: [10092, 10094, 10095, 10096, 10097, 10098, 10099, 10100], not_map: jupe_core2}
+  do: talk
+  npc: {name: 學者, map: jupe_cave, x: 37, y: 55, touch: false}
+  stock_up: true
+  nearest_town: yuno_fild07
+  retry: 5
+  how: 要背得動 300（畫面上 30）以上的東西才肯送
+  answers:
+  - {zh: 我準備好了！, en: I am ready!}
+  needs_room: {slots: 1, weight: 30}
+  next: {map: jupe_core2, at: [149, 288]}
+  source: mechanic.txt
+- name: 轉職
+  when: {quest: 10101}
+  do: talk
+  npc: *chain
+  nearest_town: yuno
+  answers: []
+  needs_room: {slots: 2, weight: 30}
+  next: {job: Mechanic}
+  source: mechanic.txt
+reward:
+- {item: 5749, count: 1, if: 男}
+- {item: 5760, count: 1, if: 女}
+- {item: 2795, count: 1}
+hard: 要在有 100 隻遠距離怪的地圖來回走約 1,500 格。

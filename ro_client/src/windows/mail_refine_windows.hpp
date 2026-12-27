@@ -30,6 +30,8 @@ public:
     // bugfix 3: the window width in logical pixels, every frame (render_windows.cpp).
     void set_screen_width(int screen_w) { screen_w_ = screen_w; }
     [[nodiscard]] bool contains(float x, float y) const;
+    // The item of the top window under a point (attachments, the item to refine, materials).
+    [[nodiscard]] std::optional<item_tooltip::Source> item_at(float x, float y) const;
     void draw(const WindowContext& ctx, std::uint32_t now_s,
               const std::function<void(const ro::RasterImage&, float, float)>& put);
     // A double-click on a bag item: attaches it to the mail being written or

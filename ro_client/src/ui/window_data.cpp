@@ -90,6 +90,34 @@ std::string WindowData::name_of(std::uint32_t item_id) const {
     return "item " + std::to_string(item_id);
 }
 
+const char* pick_kind(ItemPick::Kind kind) {
+    switch (kind) {
+    case ItemPick::Kind::egg: return "egg";
+    case ItemPick::Kind::identify: return "identify";
+    case ItemPick::Kind::card: return "card";
+    case ItemPick::Kind::refine: return "refine";
+    case ItemPick::Kind::repair: return "repair";
+    case ItemPick::Kind::none: break;
+    }
+    return "";
+}
+
+bool apply_edit(Bag& bag, const InventoryEdit& edit) {
+    const auto found = bag.find(edit.index);
+    if (found == bag.end()) return false;
+    auto& item = found->second;
+    if (edit.identified) item.identified = *edit.identified;
+    if (edit.refine) item.refine = *edit.refine;
+    if (edit.card_from) {
+        const auto card = bag.find(*edit.card_from);
+        const auto slot = std::find(item.cards.begin(), item.cards.end(), 0u);
+        if (card != bag.end() && slot != item.cards.end()) *slot = card->second.item_id;
+    }
+    if (edit.amount_delta < 0 && item.amount <= -edit.amount_delta) bag.erase(found);
+    else item.amount = std::uint16_t(item.amount + edit.amount_delta);
+    return true;
+}
+
 bool WindowData::handle(std::span<const std::uint8_t> packet) {
     const In in{packet};
     switch (in.u16(0)) {
@@ -389,8 +417,12 @@ bool WindowData::handle(std::span<const std::uint8_t> packet) {
         return true;
     case zc_ack_itemcomposition:
         // 017d equip.W card.W result.B ; Item.js onItemCompositionResult:
-        // success takes one card out of the bag.
+        // success puts the card into the item's first empty slot (as
+        // pc_insert_card, rathena pc.cpp) and takes one out of the bag.
         if (in.u8(6) == 0) {
+            InventoryEdit filled{in.u16(2)};
+            filled.card_from = in.u16(4);
+            edits_.push_back(filled); // before the card is taken out
             edits_.push_back({in.u16(4), -1});
             notice("卡片插入成功", {140, 200, 255, 255});
         } else {
@@ -502,6 +534,12 @@ void WindowData::pick(std::optional<std::size_t> row) {
         break;
     case ItemPick::Kind::none: break;
     }
+    pick_list = {};
+    ++pick_version;
+}
+
+void WindowData::drop_pick() {
+    if (pick_list.kind == ItemPick::Kind::none) return;
     pick_list = {};
     ++pick_version;
 }

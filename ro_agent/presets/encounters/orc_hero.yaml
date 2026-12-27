@@ -1,0 +1,38 @@
+# yaml-language-server: $schema=../../schemas/encounter.schema.json
+# ============================================================================
+# 獸人英雄（吉芬原野 gef_fild03）
+#
+# 用法：全隊每個人都在方案的 config.yaml 寫
+#   includes: [jobs/swordman_melee.yaml, encounters/orc_hero.yaml]   # 前面換成自己的職業
+#   teleport_auto: { enabled: false }     # 牠會叫出 8 隻小怪，不關掉會一直飛走
+#   safety: { on_death: wait }            # 倒下就等補師復活
+#   goal: { max_deaths: 0 }
+# 並在方案的 monsters.yaml 寫
+#   rules: { 獸人英雄: { policy: attack, teleport: none } }
+#
+# 帶隊的坦克再寫 lock_map。右下角這塊空地夠大，走得開雷爆術：
+#   lock_map: { map: gef_fild03, center: [288, 88], radius: [25, 20], waypoints: [[288, 88]], max_hostiles: 12 }
+# 其他人開 party_follow 跟著坦克。補師再寫 lock_map: { attack_mode: none }，不然會走過去敲王。
+#
+# 補師倒下、又在存檔點復活時，其他人會撤到集合點等，最多等 7 分鐘。
+#
+# 牠打一下就有一萬多：雷爆術要穿風屬性鎧甲（多克比卡片）；螺旋擊刺詠唱很短，走不開，
+# 坦克的 HP 要撐得住（喝水門檻建議 85%），建議用拿雙手劍、學了雙劍挌擋的騎士領主，補師用神官。
+# ============================================================================
+
+encounter:
+  boss: 獸人英雄
+  allow_maps: [gef_fild03]
+  rally_point: [232, 62]      # 撤退後集合的座標
+  retreat_on_healer_dead: true
+
+# 王開始用這些技能時的反應
+danger_casts:
+  - skills: [雷爆術]           # 20 級，要詠唱 1.5 秒，走出範圍就打不到
+    response: evade
+
+# 牠叫出來的獸人戰士長，威脅到補師時先清掉
+summon_rules:
+  - monsters: [G_HIGH_ORC]
+    when_threatening_support: true
+    override_priority: highest

@@ -1,0 +1,267 @@
+# 騎士二轉。step 由上往下比對，先符合的先做（同一個任務編號會再用 map 或 has 分開）。
+# 中文是 client 最後顯示的字（dist/twro_text.tsv：先查 menu，同英文後面的列蓋掉前面的；沒有再查 say），
+# 和 jobs2_knight.tsv 不同的地方有標。
+# answers 的 ask 是 README 沒有的欄位：選單前一頁 NPC 說的話裡的片段。題目和選單之間隔一個「下一頁」，要記住上一頁。
+job: Knight
+name: 騎士
+from: Swordman
+quest_ids: [9000, 9001, 9002, 9003, 9004, 9005, 9006, 9007, 9008, 9009, 9010, 9011, 9012]
+ready: true
+script: npc/jobs/2-1/knight.txt   # npc/scripts_jobs.conf 載入；npc/re 沒有另一份
+player: 準備補血藥水，考場的三關要在時限內清完怪。
+pre:
+  skill_points: 0        # 報名（knight.txt:132）和最後轉職（:305）各查一次
+  sex: any
+  other: []              # Job 40 就能報名；Job 50 時安德魯免收材料（:547-567）
+  bring: []              # 不用交東西。建議自備紅色／白色藥水和 602 蝴蝶翅膀 2 個（考場卡住時離開用）
+  empty_handed: false
+  zeny: 0
+steps:
+- when: {no_quest: true}
+  do: talk
+  npc: {name: 普隆德拉 騎士團長, map: prt_in, x: 88, y: 101, touch: false}
+  nearest_town: prontera   # 普隆德拉 (45,346) 的傳點進 prt_in (80,110)，騎士團八個人都在同一間
+  answers:
+  - {zh: 我想轉職成騎士。, en: "I want to change my job to a Knight."}
+  - {zh: 是的，我要申請。, en: "Yes, I would like to apply."}
+  inputs: []
+  gives: []
+  next: {quest: 9000}
+  fail: 技能點沒用完會說「你還有沒用完的技能點數」，任務不會出現；Job 不到 40 也一樣
+  source: knight.txt:97-181
+
+- when: {quest: 9000}
+  do: talk
+  npc: {name: 忠實的 騎士, map: prt_in, x: 75, y: 107, touch: false}
+  nearest_town: prontera
+  answers:
+  - {zh: 我想接受考驗。, en: "I would like to take the test."}
+  inputs: []
+  gives: []
+  next: {quest_any: [9003, 9001, 9002]}   # Job 50 一定直接到 9003；40-49 才會隨機拿到 9001 或 9002
+  source: knight.txt:522-606
+
+# 下面四步只有 Job 40-49 時就報名的人會遇到。拿到 9001/9002 之後才升到 50 也還是要交（:607）。
+# chance_pct 是 mob_db 的原始機率；等級差會再打折（db/re/level_penalty.yml）：差 4-6 級 90%、7-9 級 80%、10-12 級 70%、13-15 級 60%、16 級以上 50%。
+- when: {quest: 9001, has: {1040: 5, 7006: 5, 931: 5, 1057: 5, 903: 5, 1028: 5}}
+  do: talk
+  npc: {name: 忠實的 騎士, map: prt_in, x: 75, y: 107, touch: false}
+  nearest_town: prontera
+  answers: []
+  inputs: []
+  gives: []
+  next: {quest: 9003}
+  source: knight.txt:607-635
+- when: {quest: 9001}
+  do: gather
+  items:
+  - {item: 1040, count: 5, from: [{monster: 1121, map: mjo_dun02, amount: 41, chance_pct: 27.5}, {monster: 1121, map: mjo_dun03, amount: 5, chance_pct: 27.5}], shop: ~}   # 老妖精鬍鬚；基爾瑟 Lv42
+  - {item: 7006, count: 5, from: [{monster: 1111, map: mjo_dun02, amount: 23, chance_pct: 27.5}, {monster: 1111, map: in_sphinx1, amount: 76, chance_pct: 27.5}, {monster: 1111, map: alde_dun01, amount: 47, chance_pct: 27.5}], shop: ~}   # 紅色蝙蝠翅膀；和 1040 同一張 mjo_dun02 最省
+  - {item: 931, count: 5, from: [{monster: 1023, map: gef_fild10, amount: 179, chance_pct: 45}, {monster: 1023, map: gef_fild03, amount: 73, chance_pct: 45}], shop: ~}   # 獸人戰士之證
+  - {item: 1057, count: 5, from: [{monster: 1114, map: mjolnir_12, amount: 162, chance_pct: 45}, {monster: 1114, map: yuno_fild01, amount: 52, chance_pct: 45}], shop: ~}   # 蛾蝶蟲翅膀粉末
+  - {item: 903, count: 5, from: [{monster: 1687, map: cmd_fild01, amount: 202, chance_pct: 5}, {monster: 1119, map: moc_fild17, amount: 13, chance_pct: 7.5}], shop: ~}   # 爬蟲類舌頭；這組最慢，約要 100 隻
+  - {item: 1028, count: 5, from: [{monster: 1166, map: mjolnir_07, amount: 161, chance_pct: 45}, {monster: 1166, map: pay_fild10, amount: 64, chance_pct: 45}], shop: ~}   # 野豬毛
+- when: {quest: 9002, has: {1042: 5, 950: 5, 1032: 5, 966: 5, 7031: 5, 946: 5}}
+  do: talk
+  npc: {name: 忠實的 騎士, map: prt_in, x: 75, y: 107, touch: false}
+  nearest_town: prontera
+  answers: []
+  inputs: []
+  gives: []
+  next: {quest: 9003}
+  source: knight.txt:607-635
+- when: {quest: 9002}
+  do: gather
+  items:
+  - {item: 1042, count: 5, from: [{monster: 1099, map: mjolnir_05, amount: 166, chance_pct: 26.68}, {monster: 1099, map: mjolnir_11, amount: 170, chance_pct: 26.68}, {monster: 1100, map: mjolnir_10, amount: 194, chance_pct: 2.5}], shop: ~}   # 昆蟲後腳；艾吉歐蜈蚣 Lv75 HP3570 會主動打人
+  - {item: 950, count: 5, from: [{monster: 1044, map: iz_dun02, amount: 40, chance_pct: 45}], shop: ~}   # 人魚之心
+  - {item: 1032, count: 5, from: [{monster: 1118, map: cmd_fild01, amount: 67, chance_pct: 45}, {monster: 1118, map: cmd_fild03, amount: 64, chance_pct: 45}, {monster: 1118, map: mjolnir_11, amount: 45, chance_pct: 45}], shop: ~}   # 噬人樹花；和 1042 同在 mjolnir_11
+  - {item: 966, count: 5, from: [{monster: 1074, map: hu_fild06, amount: 87, chance_pct: 5}, {monster: 1074, map: cmd_fild07, amount: 34, chance_pct: 5}], shop: ~}   # 蛤蜊肉；約要 100 隻
+  - {item: 7031, count: 5, from: [{monster: 1138, map: prt_fild09, amount: 212, chance_pct: 45}], shop: ~}   # 破舊平底鍋
+  - {item: 946, count: 5, from: [{monster: 1094, map: prt_fild04, amount: 111, chance_pct: 80}, {monster: 1094, map: prt_fild00, amount: 65, chance_pct: 80}], shop: ~}   # 蝸牛殼
+
+- when: {quest: 9003}
+  unseen: 第一次考和重考的任務編號一樣，只有第一個選單不同（下面兩個都列，選單裡有哪個就選哪個）。
+  do: talk
+  npc: {name: 名譽的 騎士, map: prt_in, x: 71, y: 91, touch: false}
+  nearest_town: prontera
+  answers:             # 全部要對，答錯一題對話馬上結束
+  - {zh: 安德魯要我來接受您的考驗。, en: "Sir Andrew sent me to take your test."}
+  - {zh: 我想再接受一次考驗。, en: "I wish to take the test again."}
+  - {zh: 水紋之劍, en: Flamberge, ask: 「雙手劍攻擊速度增加」技能影響}
+  - {zh: 挑釁 Lv.10, en: "Provoke Lv.10", ask: 不是學習「怪物互擊」的必要條件}
+  - {zh: 投擲長矛攻擊 Lv.3, en: "Spear Boomerang Lv.3", ask: 學習「騎乘攻擊」時}
+  - {zh: 風靈之矛, en: Zephyrus, ask: 能攻擊念屬性的夢魘}
+  - {zh: 平常攻擊速度的80%, en: "80 % of normal attack speed", ask: 攻擊速度會是平常的百分之多少}
+  - {zh: 告訴初學者適合的狩獵地點。, en: "Tell the Novice of a reasonable hunting area.", ask: 遇到向你求助的初學者}
+  - {zh: 站在戰鬥最前線保護所有人。, en: "Protect everyone in the front of the battle.", ask: 在隊伍中你該怎麼做}
+  - {zh: 名譽, en: Honor, ask: 騎士最重要的價值}
+  inputs: []
+  gives: []
+  next: {quest: 9004}
+  fail: 答錯留在 9003，馬上可以再找他重考，沒有次數限制
+  source: knight.txt:802-1014
+
+# ---- 溫莎（文強）：等候室 + 三關打怪 ----
+- when: {quest: 9006, map: job_knt}
+  do: trial
+  trial: |
+    候考區 job_knt x82-97、y98-113，從 (89,101) 進來。NPC「騎士 文強」(89,106) 只說明規則；同一格有等候室聊天室，
+    標題「等候室」（英文 Waiting Room，上限 20 人）。不用跟他說話，直接進聊天室。
+    沒人在考就立刻傳進第一關；有人在考就留在聊天室等，輪到時自動傳送。不要踩 (89,98)，那是出口，會回 prt_in (77,99)。
+    三關每關 3 分鐘，把腳本叫出來的怪全部殺光。打完最後一隻會跳對話框，要按「下一頁」再按「關閉」才會傳到下一關；
+    沒按之前這一關的 3 分鐘還在跑，所以看到對話框要馬上按完，也不要停下來撿東西或休息。
+    第一關：傳到 (43,146)，場地 x22-65、y126-165。8 隻：工蟻 1160 x2、白蟻 1095 x2、兵蟻 1105 x2 在 (43,137) 和 (43,155) 各一組，
+      不會主動打人，要自己走過去；艾斯蜘蛛 1100 x2 在 (35,146) 和 (52,146)，會主動攻擊。總 HP 約 5650。
+    第二關：傳到 (43,52)，場地 x22-65、y32-71。6 隻：傘蜥 1119 x2 在 (53,52)、(34,52)；紅蝙蝠 1111 x4 在 (58,52) 兩隻、(29,52) 兩隻。
+      全部主動。總 HP 約 7900。
+    第三關：傳到 (143,152)，場地 x122-165、y132-171。5 隻哥布靈 1122、1123、1124、1125、1126，
+      在 (136,152)、(150,152)、(143,145)、(143,167)、(139,167)，全部主動，會一起圍上來。總 HP 約 6250。
+    這三關沒有不能打的怪，也沒有陷阱。
+    過關：第三關清完，對話按完後任務變 9007，傳回 prt_in (80,100)。
+    失敗：3 分鐘到，怪全部消失，1 秒後傳回 prt_in (80,100)，任務仍是 9006，再去找武藝的 騎士重來，三關從頭打。
+    逾時傳送的範圍比場地小（第一、二關只到 x24-63，第三關只到 x124-163、y132-171），站在場地最外兩排會被留在裡面，
+    要用蝴蝶翅膀出去；戰鬥時不要貼左右邊。job_knt 不能用瞬間移動和蒼蠅翅膀，可以用蝴蝶翅膀。
+    死亡會回存檔點，而且這張圖會扣經驗值；斷線也回存檔點。兩種都仍是 9006。人不在場時考場要等該關 3 分鐘跑完才重新開放。
+  trial_data:
+    kind: course
+    map: job_knt
+    waits:
+    - {box: [82, 100, 97, 113], stand: [89, 103], room: [等候室, Waiting Room]}
+    rooms:
+    - box: [22, 126, 65, 165]
+      start: [43, 146]
+      limit_s: 180
+      spawns: [[1160, 43, 137], [1095, 43, 137], [1105, 43, 137], [1160, 43, 155], [1095, 43, 155], [1105, 43, 155], [1100, 35, 146], [1100, 52, 146]]
+      legs:
+      - {to: [43, 140], clear: all}
+      - {to: [43, 152], clear: all}
+      - {to: [43, 146], clear: all, hold_s: 180}
+    - box: [22, 32, 65, 71]
+      start: [43, 52]
+      limit_s: 180
+      spawns: [[1119, 53, 52], [1119, 34, 52], [1111, 58, 52], [1111, 58, 52], [1111, 29, 52], [1111, 29, 52]]
+      legs:
+      - {to: [54, 52], clear: all}
+      - {to: [33, 52], clear: all}
+      - {to: [43, 52], clear: all, hold_s: 180}
+    - box: [122, 132, 165, 171]
+      start: [143, 152]
+      limit_s: 180
+      spawns: [[1122, 136, 152], [1123, 150, 152], [1124, 143, 145], [1125, 143, 167], [1126, 139, 167]]
+      legs:
+      - {to: [143, 162], clear: all}
+      - {to: [143, 152], clear: all, hold_s: 180}
+  needs: [chat_room, clear_all_monsters, close_dialog_fast]
+  next: {quest: 9007}
+  source: knight.txt:1153-1445
+- when: {quest_any: [9004, 9005, 9006]}
+  unseen: 第一次來是「名譽的 騎士派我來找你。」，考過或對話中斷過是「我想再試一次！」。
+  do: talk
+  npc: {name: 武藝的 騎士, map: prt_in, x: 79, y: 94, touch: false}
+  nearest_town: prontera
+  answers:             # 這兩句不在 jobs2_knight.tsv，在別的表的 say 列，client 一樣會換成中文
+  - {zh: 名譽的 騎士派我來找你。, en: "Sir Siracuse sent me to you."}
+  - {zh: 我想再試一次！, en: "I want to try again!"}
+  inputs: []
+  gives: []
+  next: {quest: 9006, map: job_knt}   # 對話關閉後傳到 (89,101)
+  source: knight.txt:1099-1138
+
+- when: {quest_any: [9007, 9008]}
+  unseen: 9007 是第一次來，9008 是中途離開或沒考過。第一個選單不同，兩個都列。
+  do: talk
+  npc: {name: 有禮貌的 騎士, map: prt_in, x: 69, y: 107, touch: false}
+  nearest_town: prontera
+  answers:             # 10 題各 10 分，要 90 分以上，最多錯一題
+  - {zh: 文強要我來——, en: "Sir Windsor told me to--"}
+  - {zh: 我想接受轉職考驗。, en: "I would like to take the test to change jobs."}
+  - {zh: 開個聊天室等待。, en: "Open a chat room and wait.", ask: 正在夢羅克找隊伍}   # 只有「大聲喊說自己在找隊伍。」是錯的
+  - {zh: 先觀察周遭狀況，事先計畫。, en: "Check out the area and plan ahead.", ask: 抵達了金字塔4樓}
+  - {zh: 擋住魔物，不讓牠們靠近隊伍。, en: "Keep the monsters from reaching the party.", ask: 沒禮貌的玩家帶著一群魔物}
+  - {zh: 請隊伍裡的祭司幫忙。, en: "Ask your party's Priest to help.", ask: 很有禮貌地向你求救}
+  - {zh: 交給最有資格的人。, en: "Give it to who deserves it the most.", ask: 在戰鬥中撿到了一件稀有物品}
+  - {zh: 開個聊天室等待。, en: "Open a chat room and wait.", ask: 怎麼賣掉你的物品}
+  - {zh: 建議他適合狩獵的地點。, en: "Give suggestions for a place to hunt.", ask: 有人過來向你討物品}
+  - {zh: 告訴對方怎麼走到出口。, en: "Tell the person how to reach the exit.", ask: 遇到一個迷路的人}
+  - {zh: 不好意思，能麻煩您幫我治癒嗎？, en: "Would it be possible to get a heal please?", ask: 請祭司幫你治癒}
+  - {zh: 四處打聽，找出失主。, en: "Ask around to find the owner.", ask: 接著你在路上}
+  inputs: []
+  gives: []
+  next: {quest: 9009}
+  fail: 80 分以下留在 9008，她會說「你的態度還不夠格成為騎士」，馬上可以重考
+  source: knight.txt:1543-1751
+
+# ---- 愛德蒙：忍耐房 ----
+- when: {quest: 9010, map: job_knt}
+  do: trial
+  trial: |
+    傳到 job_knt (143,57)，場地 x122-165、y36-75。站著不動，等出口打開就過關。
+    出口是整張考場的觸碰區（中心 (143,57)，前後左右各 22 格），開的時候人在場內就會自動傳走，不用走位也不用說話。
+    計時是伺服器一直在跑的共用循環，約 301.5 秒一輪，不是從進場算起，所以會等 0 到約 302 秒。
+    房裡有波利 1002 x4、瘋兔 1063 x4、蒼蠅 1011 x4、盜賊菇 1182 x4，名字和野外一樣，都不會主動攻擊。
+    一隻都不能殺：不管殺哪一隻，馬上被傳到 prt_fild05 (353,251)，任務仍是 9010，要走回 prt_in 找虔誠的騎士重來。
+    這段時間要關掉自動攻擊、反擊、範圍技、撿東西，傭兵、寵物等同伴也不能出手；最好坐下不動。
+    每一輪結束時怪會消失再重生，屬正常。
+    等超過 6 分鐘還沒被傳走就用蝴蝶翅膀離開，再找虔誠的騎士重來。
+    unsure: 出口只開 0.5 秒，靠「打開時碰到站著的玩家」觸發；rAthena 是這樣做，ro_server 的實測紀錄用指令跳過這一關，沒有確認過。
+  trial_data:
+    kind: course
+    map: job_knt
+    rooms:
+    - box: [122, 36, 165, 75]
+      start: [143, 57]
+      limit_s: 360
+      spawns: [[1002, 140, 60], [1063, 146, 52], [1011, 138, 50], [1182, 150, 62]]
+      legs:
+      - {to: [143, 57], hold_s: 360}
+  needs: [no_attack_zone, wait_in_place]
+  next: {quest: 9011}   # 傳回 prt_in (80,100)
+  source: knight.txt:1944-2002
+- when: {quest_any: [9009, 9010]}
+  unseen: 9009 是第一次來，9010 且不在 job_knt 是上次殺到怪、斷線或用翅膀離開。
+  do: talk
+  npc: {name: 虔誠的騎士, map: prt_in, x: 70, y: 99, touch: false}
+  nearest_town: prontera
+  answers:
+  - {zh: 艾咪要我來的。, en: "Lady Amy sent me."}
+  - {zh: 對不起，我不是故意的……, en: "I'm sorry, I didn't mean to..."}
+  inputs: []
+  gives: []
+  next: {quest: 9010, map: job_knt}
+  source: knight.txt:1858-1927
+
+- when: {quest: 9011}
+  unseen: 第一次來是「我想接受轉職考驗。」，沒通過再來是「我想了很多。」。
+  do: talk
+  npc: {name: 謙讓的騎士, map: prt_in, x: 87, y: 92, touch: false}
+  nearest_town: prontera
+  answers:             # 扣分制，總分 0、5、10 過關。這條路線是 0 分
+  - {zh: 我想接受轉職考驗。, en: "I would like to take the test to change jobs."}
+  - {zh: 我想了很多。, en: "I've been thinking a lot."}
+  - {zh: 為了變強……, en: "To become stronger...", ask: 你為什麼決定成為騎士}
+  - {zh: 能保護別人。, en: "I can protect others.", ask: 獲得力量有什麼好處}
+  - {zh: 有人在等我。, en: "There are those waiting for me.", ask: 第一件事想做什麼}
+  - {zh: 我的朋友們。, en: "My friends.", ask: 誰在等你呢}
+  inputs: []
+  gives: []
+  next: {quest: 9012}
+  fail: 15 分以上留在 9011，他會說「你的夢想似乎在別處」，馬上可以再談
+  source: knight.txt:2120-2468
+
+- when: {quest: 9012}
+  do: talk
+  npc: {name: 普隆德拉 騎士團長, map: prt_in, x: 88, y: 101, touch: false}
+  nearest_town: prontera
+  answers: []          # 一路下一頁到底，中途就會變成騎士，還要繼續按完才拿得到藥水
+  inputs: []
+  gives: [{item: 656, count: 7}]
+  next: {job: Knight}
+  fail: 技能點沒用完會被擋，任務仍是 9012
+  source: knight.txt:304-451
+reward: [{item: 656, count: 7}]   # 覺醒藥水，和 Job 等級無關
+hard: |
+  1. 進等候室聊天室，並等自己被傳走。
+  2. 三關限時清怪，每關結束的對話框要馬上按完。戰力要求低，Job 50 劍士每秒約 45 點傷害就夠。
+  3. 忍耐房要完全停手等最多 5 分鐘。做法：進 job_knt 的 x122-165、y36-75 就關掉所有戰鬥和撿物，坐下等換圖。
+  其餘是對話。使用者說明 112-swordman.md 的溫莎那段寫第一批是 4 隻獵蠅，那是舊版設定；Renewal 沒有獵蠅，是上面列的 8 隻。

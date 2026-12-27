@@ -55,17 +55,19 @@ void pop_utf8(std::string& s) {
 
 // --- ItemInfo ---------------------------------------------------------------------------------
 
-bool ItemInfoWindow::toggle(const ro::protocol::InventoryItem& item) {
-    if (panel.place.visible && item_.item_id == item.item_id) {
+bool ItemInfoWindow::toggle(const ro::protocol::InventoryItem& item, bool in_bag) {
+    // Own choice: a second one of the same kind is another item (other cards, refine), so it opens instead of closing.
+    if (shows(item, in_bag)) {
         panel.place.visible = false;
         return false;
     }
-    show(item);
+    show(item, in_bag);
     return true;
 }
 
-void ItemInfoWindow::show(const ro::protocol::InventoryItem& item) {
+void ItemInfoWindow::show(const ro::protocol::InventoryItem& item, bool in_bag) {
     item_ = item;
+    in_bag_ = in_bag;
     first_line_ = 0;
     dirty_ = true;
     panel.place.visible = true;
@@ -90,6 +92,13 @@ const ro::TextureImage* ItemInfoWindow::picture(const WindowContext& ctx, const 
 
 void ItemInfoWindow::refresh(const WindowContext& ctx, const PartialsDb& db) {
     if (ctx.social && ctx.social->names_version != names_seen_) names_seen_ = ctx.social->names_version, dirty_ = true;
+    // A bag item that changes while the window is open: a card put in, refined, identified.
+    if (const auto* now = in_bag_ && item_.index ? ctx.item_at(item_.index) : nullptr;
+        now && now->item_id == item_.item_id &&
+        (now->cards != item_.cards || now->refine != item_.refine || now->identified != item_.identified)) {
+        item_ = *now;
+        dirty_ = true;
+    }
     if (!dirty_ && panel.width()) return;
     dirty_ = false;
     using namespace ro::protocol;
@@ -219,6 +228,7 @@ void ItemInfoWindow::refresh(const WindowContext& ctx, const PartialsDb& db) {
             if (card) {
                 if (const auto* icon = ctx.item_icon ? ctx.item_icon(card) : nullptr) blit(out, *icon, x + 1, y + 5);
                 panel.area(x, y + 4, 26, 26, ItemInfoWindow::card, int(card));
+                panel.item(x, y + 4, 26, 26, {.item_id = card});
             } else if (i >= slots) {
                 fill(out, x + 6, y + 16, 14, 2, ro::Rgba{70, 70, 76, 255});
             }
@@ -412,6 +422,7 @@ void ForgeWindow::refresh(const WindowContext& ctx, const PartialsDb& db) {
         if (i < int(materials.size())) {
             const auto id = materials[std::size_t(i)];
             if (const auto* icon = ctx.item_icon ? ctx.item_icon(id) : nullptr) blit(panel.canvas(), *icon, x + 5, y + 5);
+            panel.item(x, y, 34, 34, {.item_id = id});
             panel.area(x, y, 34, 34, remove, i);
         }
     }

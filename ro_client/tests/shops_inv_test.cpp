@@ -55,6 +55,42 @@ int main() {
               rows[0].weight == 70 && rows[1].stock == unlimited,
           "market rows");
 
+    { // a plugin buys: sent as told, and closed by the success, since nobody clicks the result away
+        ShopsInvData plugin;
+        plugin.buy_and_close({{501, 3}});
+        check(plugin.take_outbox().empty(), "no market is open");
+        const auto answer = [](std::uint16_t code) {
+            Bytes b = header(zc_npc_market_purchase_result);
+            put16(b, code);
+            return done(b);
+        };
+        (void)plugin.handle(market);
+        plugin.buy_and_close({{501, 3}, {502, 1000}});
+        auto sent = plugin.take_outbox();
+        check(sent.size() == 1 && sent[0].size() == 4 + 2 * 8, "both lines in one packet");
+        (void)plugin.handle(answer(0xffff));
+        check(plugin.take_market_answer() == -1 && plugin.market(), "refused: the list stays");
+        plugin.buy_and_close({{501, 3}});
+        (void)plugin.take_outbox();
+        (void)plugin.handle(answer(0));
+        sent = plugin.take_outbox();
+        check(plugin.take_market_answer() == 0 && !plugin.take_market_answer() && !plugin.market() &&
+                  plugin.store.kind == Store::Kind::none, "bought and closed");
+        check(sent.size() == 1 && sent[0].size() == 2 && sent[0][0] == 0xd8 && sent[0][1] == 0x09, "CZ_NPC_MARKET_CLOSE");
+    }
+
+    { // ended by the server: nothing is sent, and what was asked of it closes no later one
+        ShopsInvData moved;
+        (void)moved.handle(market);
+        moved.buy_and_close({{501, 1}});
+        (void)moved.take_outbox();
+        const auto version = moved.store_version;
+        moved.drop_store();
+        check(moved.store.kind == Store::Kind::none && !moved.market() && moved.store_version == version + 1 && moved.take_outbox().empty(), "dropped");
+        moved.drop_store();
+        check(moved.store_version == version + 1, "nothing left to drop");
+    }
+
     ShopsInvData data;
     data.zeny = 1000;
     check(data.handle(market) && data.store.kind == Store::Kind::market && data.store.items.size() == 2, "market opens");

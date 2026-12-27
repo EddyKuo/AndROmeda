@@ -177,6 +177,11 @@ bool WorldInfoData::handle(std::span<const std::uint8_t> packet) {
     case zc_banking_check:
         // 09a6 money.Q reason.W
         bank_money = std::int64_t(in.u64(2));
+        bank_known = true, bank_reason = 0, ++bank_answers;
+        if (bank_looks > 0) {
+            --bank_looks;
+            return true;
+        }
         bank_shown = true;
         bank_error.clear();
         ++bank_version;
@@ -185,6 +190,7 @@ bool WorldInfoData::handle(std::span<const std::uint8_t> packet) {
         // 09a8 reason.W money.Q zeny.L (rathena e_BANKING_DEPOSIT_ACK)
         const auto reason = in.u16(2);
         bank_money = std::int64_t(in.u64(4));
+        bank_known = true, bank_reason = int(reason), ++bank_answers;
         zeny = std::int32_t(in.u32(12));
         // Bank.js onBankDepoUpdate: 2 -> msg 2780 / 2456, 3 -> 2783 / 2787.
         if (reason == 0) bank_error.clear();
@@ -197,6 +203,7 @@ bool WorldInfoData::handle(std::span<const std::uint8_t> packet) {
         // 09aa reason.W money.Q zeny.L (e_BANKING_WITHDRAW_ACK)
         const auto reason = in.u16(2);
         bank_money = std::int64_t(in.u64(4));
+        bank_known = true, bank_reason = int(reason), ++bank_answers;
         zeny = std::int32_t(in.u32(12));
         // Bank.js onBankWithdrawUpdate: 1 -> msg 2786 / 2455.
         if (reason == 0) bank_error.clear();
@@ -445,6 +452,10 @@ void WorldInfoData::request_reward(std::uint32_t achievement) {
 }
 
 void WorldInfoData::bank_open() { send(Out(6, cz_req_open_banking).u32(2, self).b); }
+void WorldInfoData::bank_look() {
+    ++bank_looks;
+    send(Out(6, cz_req_banking_check).u32(2, self).b);
+}
 void WorldInfoData::bank_close() {
     send(Out(6, cz_req_close_banking).u32(2, self).b);
     bank_shown = false;

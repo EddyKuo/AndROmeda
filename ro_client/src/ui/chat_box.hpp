@@ -58,6 +58,7 @@ public:
     void type(std::string_view utf8);
     void backspace();
     [[nodiscard]] std::string take_input();
+    [[nodiscard]] const std::string& input() const { return input_; }
     void cancel_input();
 
     const ro::RasterImage& image(const TextRenderer& text);
@@ -67,6 +68,7 @@ private:
         std::string text;
         ro::Rgba color;
         int filter = 0;
+        std::vector<std::string> pieces; // as the box is wide; filled when the line is first shown
     };
     std::deque<Line> lines_;
     unsigned tabs_seen_ = ~0u;

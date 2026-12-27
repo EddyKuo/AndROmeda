@@ -17,7 +17,8 @@ namespace minimap_column {
 
 inline constexpr int button_w = 40, button_h = 18, spacing = 4, gap = 4, top = 8, margin = 8;
 // Slots from the top. minimap-markers: "NPC" switches the NPC and warp marks.
-inline constexpr int cash_slot = 0, roulette_slot = 1, gps_slot = 2, command_slot = 3, npc_slot = 4;
+inline constexpr int cash_slot = 0, roulette_slot = 1, gps_slot = 2, command_slot = 3, npc_slot = 4,
+                     plugin_slot = 5; // only while there is a plugin host
 
 [[nodiscard]] inline int left(int screen_w) { return screen_w - margin - (Minimap::side + 2) - gap - button_w; }
 [[nodiscard]] inline int slot_y(int slot) { return top + slot * (button_h + spacing); }

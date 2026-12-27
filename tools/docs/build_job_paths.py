@@ -2,7 +2,7 @@
 """Writes the per-job tables of docs/2-dev/23-story/238-job-paths.md from the walks they describe.
 
 Source: ro_server/tools/gate/npc_walks/job_paths.json (with the walks it uses), the job names of
-ro_client/src/locale/job_titles.cpp and the NPC names of dist/twro_text.tsv.
+ro_client/src/locale/job_titles.cpp and the NPC names of build/twro_text.tsv.
 The part between the two markers is replaced; everything else in the document is written by hand.
 
 usage: build_job_paths.py [--check]     (--check: exit 1 when the document is out of date)
@@ -39,7 +39,7 @@ def job_names():
 
 def npc_names():
     out = {}
-    with open(os.path.join(ROOT, "dist", "twro_text.tsv"), encoding="utf-8") as f:
+    with open(os.path.join(ROOT, "build", "twro_text.tsv"), encoding="utf-8") as f:
         for line in f:
             p = line.rstrip("\r\n").split("\t")
             if p[0] == "npc" and len(p) > 5:

@@ -1,0 +1,126 @@
+# 伊甸園的每日任務。拉吉（Base 131–140）只要有伊甸園標誌，第一次說話是自我介紹，第二次起就能接。
+# 數字讀自 npc/re/quests/eden/eden_131_140.txt。同一個人的其他任務（摩洛克的化身）地圖去不了，沒有列。
+family: eden
+name: 伊甸園
+script: [npc/re/quests/eden/eden_131_140.txt, npc/re/quests/eden/eden_common.txt]
+way_min: 7
+count: 30
+npc: [moc_para01, 41, 76]
+town: prontera
+answers:
+- {zh: 收集故事的委託, en: Request to collect stories}
+- {zh: 接下委託, en: Take the request}
+# 沒有伊甸園標誌的先加入（送標誌，不用錢，負重要空 200）。
+before:
+- when: {lacks: {22508: 1, 6219: 1}}
+  do: talk
+  npc: {map: moc_para01, x: 27, y: 35}
+  nearest_town: prontera
+  needs_room: {slots: 1, weight: 200}
+  answers:
+  - {zh: 加入伊甸園。, en: Join the Eden Group.}
+  - {zh: 好，我要加入。, en: "Yes, I want to join."}
+  # 登記完她又回到同一個選單，這時候才離開。
+  - {zh: 取消。, en: Cancel., ask: 希望你能以伊甸園成員的身分大展身手。, ask_en: Hopefully you can do great work as an Eden's member.}
+  # 她問名字，寫什麼都可以，會問兩次。
+  inputs:
+  - {value: Eden}
+# 給任務的人都在成員才能進的房間。門在大廳 47,39，是看不見的 NPC，要選「進去。」；接和交都要走，所以寫 door。
+- when: {region: {map: moc_para01, x: [12, 57], y: [10, 39]}}
+  door: true
+  do: talk
+  npc: {map: moc_para01, x: 47, y: 39}
+  nearest_town: prontera
+  answers:
+  - {zh: 進去。, en: Enter.}
+each:
+- map: lhz_dun02
+  level: 131
+  until: 140
+  quest: 13143
+  again: 13144
+  exp: [1100000, 300000]
+  answers:
+  - {zh: 迷失者的故事, en: The story of the lost}
+  - {zh: 闇●劍士（劍士魔物）, en: Egnigem Cenia (Swordman Monster)}
+- map: lhz_dun02
+  level: 131
+  until: 140
+  quest: 13145
+  again: 13146
+  exp: [1100000, 300000]
+  answers:
+  - {zh: 迷失者的故事, en: The story of the lost}
+  - {zh: 闇●商人（商人魔物）, en: Armeyer Dinze (Merchant Monster)}
+- map: lhz_dun02
+  level: 131
+  until: 140
+  quest: 13147
+  again: 13148
+  exp: [1100000, 300000]
+  answers:
+  - {zh: 迷失者的故事, en: The story of the lost}
+  - {zh: 闇●盜賊（盜賊魔物）, en: Wickebine Tres (Thief Monster)}
+- map: lhz_dun02
+  level: 131
+  until: 140
+  quest: 13149
+  again: 13150
+  exp: [1100000, 300000]
+  answers:
+  - {zh: 迷失者的故事, en: The story of the lost}
+  - {zh: 闇●弓箭手（弓箭手魔物）, en: Kavach Icarus (Archer Monster)}
+- map: lhz_dun02
+  level: 131
+  until: 140
+  quest: 13151
+  again: 13152
+  exp: [1100000, 300000]
+  answers:
+  - {zh: 迷失者的故事, en: The story of the lost}
+  - {zh: 闇●服事（服事魔物）, en: Errende Ebecee (Acolyte Monster)}
+- map: lhz_dun02
+  level: 131
+  until: 140
+  quest: 13153
+  again: 13154
+  exp: [1100000, 300000]
+  answers:
+  - {zh: 迷失者的故事, en: The story of the lost}
+  - {zh: 闇●魔法師（魔法師魔物）, en: Laurell Weinder (Mage Monster)}
+- map: dic_dun01
+  level: 131
+  until: 140
+  quest: 13161
+  again: 13162
+  exp: [1100000, 200000]
+  answers:
+  - {zh: 遙遠之地的故事, en: Story from far away distance}
+  - {zh: 獨角甲蟲的故事, en: Uni-Horn Scaraba Story}
+- map: dic_dun01
+  level: 131
+  until: 140
+  quest: 13163
+  again: 13164
+  exp: [1100000, 200000]
+  answers:
+  - {zh: 遙遠之地的故事, en: Story from far away distance}
+  - {zh: 雙角甲蟲的故事, en: Horn Scaraba Story}
+- map: dic_dun02
+  level: 131
+  until: 140
+  quest: 13165
+  again: 13166
+  exp: [1100000, 200000]
+  answers:
+  - {zh: 遙遠之地的故事, en: Story from far away distance}
+  - {zh: 鹿角甲蟲的故事, en: Antler Scaraba Story}
+- map: dic_dun02
+  level: 131
+  until: 140
+  quest: 13167
+  again: 13168
+  exp: [1100000, 200000]
+  answers:
+  - {zh: 遙遠之地的故事, en: Story from far away distance}
+  - {zh: 尖角甲蟲的故事, en: Rake Horn Scaraba Story}

@@ -1,0 +1,44 @@
+# yaml-language-server: $schema=../../schemas/encounter.schema.json
+# ============================================================================
+# 巴風特（迷宮森林 3 樓）
+#
+# 用法：在方案的 config.yaml 寫
+#   includes: [jobs/bow_ranged.yaml, encounters/baphomet.yaml]
+#   lock_map: { map: prt_maze03 }
+# 並在方案的 monsters.yaml 寫
+#   rules: { 巴風特: { policy: attack, teleport: none } }
+#
+# 建議 160 級以上組隊來，不建議一個人打。暗 3，用聖屬性打。
+# 注意（傷害是沒扣防禦的估計值）：
+# - HP 80% 以下每 30 秒放一次大地震，合計約 100,000，不看防禦，由範圍內的人平分。
+#   詠唱 2 秒，跑出 13 格就沒事。全隊的加速術不要斷，沒有加速術幾乎跑不掉。
+# - 地獄審判每 10 秒一次，14 格內約 17,000，跑不掉。補師和法師會在自己腳下放暗之障壁，
+#   每次用掉一個藍色魔力礦石。
+# - 單下傷害超過 50,000 牠會把 HP 補滿，不要用一擊大招。
+# - 金剛不壞要詠唱 2.5 秒，來不及擋；霸邪之陣擋不了大地震。
+#
+# 只想改其中幾項時，另外寫一個 encounters/baphomet_local.yaml 放要改的欄位，
+# 在 includes 接在這個檔案後面。它沒寫 allow_maps 時，跟著這個檔案的地圖。
+# ============================================================================
+
+encounter:
+  boss: 巴風特
+  allow_maps: [prt_maze03]    # 練功地圖是這裡面的才會套用
+  rally_point: [100, 92]      # 撤退後集合的座標
+  retreat_on_healer_dead: true
+
+# 王開始用這些技能時的反應。怪物專用的技能沒有中文名稱，要寫英文符號
+danger_casts:
+  - skills: [NPC_EARTHQUAKE]
+    response: evade_or_defend # 來得及就走開，來不及就用 defend_skills，都不行還是往外走
+    defend_skills: [白色監獄]  # 咒術士才有，把自己關起來就不會受傷
+
+  - skills: [NPC_HELLJUDGEMENT]
+    response: defend
+    defend_skills: [暗之障壁, 霸邪之陣, 白色監獄]   # 由前往後試，沒學會的自動略過
+
+# 小怪威脅到補師時先清掉
+summon_rules:
+  - monsters: [小巴風特]
+    when_threatening_support: true
+    override_priority: highest

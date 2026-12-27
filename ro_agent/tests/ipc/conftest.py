@@ -1,0 +1,6 @@
+"""These tests also use the builders of the engine tests."""
+
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).parents[1] / "unit" / "engine"))

@@ -109,6 +109,19 @@ public sealed class NpcMarketShopTests : IDisposable
         Assert.False(OnMap(_ => NpcClick.CantAct2(p)));
     }
 
+    [Fact] // the dealers of Lasagna sell and buy with callshop "tool_shop_lasagna",2, a shop without a map
+    public void AFloatingShopBuysFromThePlayer()
+    {
+        var p = _w.AddPlayer("Float1");
+        AddShop("float_shop", NpcShopType.Shop, "-", new NpcShopItem(501, 50, -1));
+        Assert.True(_w.Api.Inventory.Give(TestWorld.Npc(p), new ItemAmount(501, 3)).Ok);
+        var zeny = p.Character.Zeny;
+        Assert.True(_w.Api.Unit.CallShop(TestWorld.Npc(p), "float_shop", 2).Ok);
+        var row = Sent(p).OfType<ZcPcSellItemlist>().Last().Items.Single();
+        Assert.Equal(0, OnMap(m => NpcShop.HandleSell(m, p, [(row.Index, 3)])));
+        Assert.Equal(zeny + 3 * (long)row.Overcharge, p.Character.Zeny);
+    }
+
     [Fact] // a trade between players is not a shop window: its flag stays
     public void ClosingTheShopWindowsLeavesATradeAlone()
     {

@@ -1,0 +1,728 @@
+builds:
+  - jobs: [novice]
+    key: general
+    style: 通用
+    name: DEX
+    for: "還沒決定轉職方向，只點用得到的 DEX"
+    default: true
+    order: [dex 15]
+    skills: [NV_BASIC 9]
+    main_skills: []
+    values: inferred
+    sources: ["https://irowiki.org/wiki/Novice"]
+    note: "10 級只有 80 點，DEX 15 用掉 35 點，剩下留給一轉。本檔每條路線的 DEX 最後都超過 15，不會浪費。來源只寫超級初學者的配點。"
+  - jobs: [novice]
+    key: melee
+    style: 近戰
+    name: AGI+STR+DEX
+    for: "目標是超級初學者（近戰）或其他近戰職業"
+    default: false
+    order: [str 10, agi 20, dex 15, str 20, agi 40, dex 20, str 25, agi 50]
+    skills: [NV_BASIC 9]
+    main_skills: []
+    values: sourced
+    sources: ["https://irowiki.org/wiki/Novice"]
+    note: "來源是 40 級的建議：STR 25、AGI 50、DEX 20，合計 307 點，要 41 級才點得完。超級初學者 45 級才能轉。"
+  - jobs: [novice]
+    key: magic
+    style: 魔法
+    name: INT+DEX+VIT
+    for: "目標是超級初學者（魔法）或法師"
+    default: false
+    order: [dex 20, str 20, vit 20, dex 40, vit 30, int 40]
+    skills: [NV_BASIC 9]
+    main_skills: []
+    values: inferred
+    sources: ["https://irowiki.org/wiki/Novice", "https://irowiki.org/wiki/Super_Novice"]
+    note: "初心者沒有攻擊魔法，先點 DEX 提高命中，再點一點 STR，INT 排後面。超級初學者 45 級才能轉，所以排到 40 多級。"
+  - jobs: [supernovice]
+    key: magic
+    style: 魔法
+    name: INT+DEX+VIT
+    for: "單人打怪，用箭術系魔法打單隻、雷爆術清場"
+    default: true
+    order: [dex 20, str 20, vit 20, dex 40, vit 30, int 40, int 60, dex 60, int 80, dex 80, vit 45, int 90, dex 90]
+    skills: [NV_BASIC 9, MG_FIREBOLT 4, MG_SRECOVERY 3, MG_FIREBALL 5, MG_LIGHTNINGBOLT 4, MG_THUNDERSTORM 5, MG_FIREBOLT 10, MG_SRECOVERY 6, MG_THUNDERSTORM 10, MG_COLDBOLT 5, MG_FROSTDIVER 1, AL_HEAL 5, MG_SIGHT 1, MG_FIREWALL 5, MG_SRECOVERY 10, MG_LIGHTNINGBOLT 10, MG_COLDBOLT 10, MG_FIREBALL 10, AL_DP 5, AL_BLESSING 10, AL_HEAL 10, MG_FIREWALL 10, MG_NAPALMBEAT 1]
+    main_skills: [MG_FIREBOLT, MG_COLDBOLT, MG_LIGHTNINGBOLT, MG_THUNDERSTORM]
+    values: sourced
+    sources: ["https://irowiki.org/wiki/Super_Novice", "https://www.ptt.cc/bbs/RO/M.1589251269.A.904.html"]
+    note: "來源數值：99 級 INT 90、DEX 90、VIT 50。轉職前要用短劍練到 Base 45，還沒有魔法可用，所以先點 STR 20，INT 排後面；點數不夠，VIT 停在 45。rAthena 技能樹把這個職業寫成 supernovice。"
+  - jobs: [super_novice_e]
+    key: magic
+    style: 魔法
+    name: INT+DEX+VIT
+    for: "單人打怪，用暴風雪和雷鳴術清場"
+    default: true
+    order: [dex 20, int 20, vit 20, dex 40, int 40, vit 30, int 60, dex 60, int 80, dex 80, vit 50, int 90, dex 90, int 110, dex 110, vit 80, int 120, dex 120, vit 100, luk 50, agi 50, int 130, luk 80, agi 70, str 40]
+    skills: [NV_BASIC 9, MG_FIREBOLT 4, MG_SRECOVERY 3, MG_FIREBALL 5, MG_LIGHTNINGBOLT 4, MG_THUNDERSTORM 5, MG_FIREBOLT 10, MG_SRECOVERY 6, MG_THUNDERSTORM 10, MG_COLDBOLT 5, MG_FROSTDIVER 1, AL_HEAL 5, MG_SIGHT 1, MG_FIREWALL 5, MG_SRECOVERY 10, MG_LIGHTNINGBOLT 10, MG_COLDBOLT 10, MG_FIREBALL 10, AL_DP 5, AL_BLESSING 10, AL_HEAL 10, MG_FIREWALL 10, MG_NAPALMBEAT 1, PR_MAGNIFICAT 3, WZ_JUPITEL 3, WZ_STORMGUST 10, WZ_JUPITEL 10, PR_MAGNIFICAT 5, NV_TRANSCENDENCE 5, WZ_VERMILION 10, WZ_SIGHTRASHER 2, WZ_METEOR 10, MG_STONECURSE 1, WZ_EARTHSPIKE 3, WZ_HEAVENDRIVE 5, WZ_EARTHSPIKE 5, WZ_QUAGMIRE 5, NV_HELPANGEL 1]
+    main_skills: [WZ_STORMGUST, WZ_JUPITEL, WZ_VERMILION, WZ_METEOR]
+    values: inferred
+    sources: ["https://irowiki.org/wiki/Super_Novice", "https://irowiki.org/wiki/Expanded_Super_Novice", "https://www.ptt.cc/bbs/RO/M.1589251269.A.904.html"]
+    note: "技能方向有來源，100 級以後的數值自行推算。PTT 指自動詠唱型在隊伍中最常見，但要靠專用裝備，所以不列。"
+  - jobs: [hyper_novice]
+    key: magic
+    style: 魔法
+    name: INT+DEX+VIT
+    for: "單人打怪，用範圍魔法清場"
+    default: true
+    order: [dex 20, int 20, vit 20, dex 40, int 40, vit 30, int 60, dex 60, int 80, dex 80, vit 50, int 90, dex 90, int 110, dex 110, vit 80, int 120, dex 120, vit 100, luk 50, agi 50, int 130, luk 80, agi 70, str 40]
+    traits: [spl 60, con 40, spl 110, con 110, wis 72]
+    skills: [NV_BASIC 9, MG_FIREBOLT 4, MG_SRECOVERY 3, MG_FIREBALL 5, MG_LIGHTNINGBOLT 4, MG_THUNDERSTORM 5, MG_FIREBOLT 10, MG_SRECOVERY 6, MG_THUNDERSTORM 10, MG_COLDBOLT 5, MG_FROSTDIVER 1, AL_HEAL 5, MG_SIGHT 1, MG_FIREWALL 5, MG_SRECOVERY 10, MG_LIGHTNINGBOLT 10, MG_COLDBOLT 10, MG_FIREBALL 10, AL_DP 5, AL_BLESSING 10, AL_HEAL 10, MG_FIREWALL 10, MG_NAPALMBEAT 1, PR_MAGNIFICAT 3, WZ_JUPITEL 3, WZ_STORMGUST 10, WZ_JUPITEL 10, PR_MAGNIFICAT 5, NV_TRANSCENDENCE 5, WZ_VERMILION 10, WZ_SIGHTRASHER 2, WZ_METEOR 10, MG_STONECURSE 1, WZ_EARTHSPIKE 3, WZ_HEAVENDRIVE 5, WZ_EARTHSPIKE 5, WZ_QUAGMIRE 5, NV_HELPANGEL 1, HN_SELFSTUDY_SOCERY 5, HN_NAPALM_VULCAN_STRIKE 5, HN_HELLS_DRIVE 5, HN_SELFSTUDY_SOCERY 10, HN_NAPALM_VULCAN_STRIKE 10, HN_HELLS_DRIVE 10, HN_JUPITEL_THUNDER_STORM 10, HN_JACK_FROST_NOVA 5, HN_METEOR_STORM_BUSTER 5, HN_GROUND_GRAVITATION 5, HN_RULEBREAK 1, HN_JACK_FROST_NOVA 8]
+    main_skills: [HN_NAPALM_VULCAN_STRIKE, HN_HELLS_DRIVE, HN_JUPITEL_THUNDER_STORM]
+    values: inferred
+    sources: ['https://forum.gamer.com.tw/C.php?bsn=4212&snA=438424', "https://irowiki.org/wiki/Hyper_Novice", "https://wiki.muhro.eu/Hyper_Novice", "https://www.scribd.com/document/954780993/Guide-Hyper-Novice"]
+    note: "找不到寫明數值的配點。魔法技能吃 SPL（MuhRO 與本機公式一致）。Scribd 攻略只看到搜尋摘要，內文打不開。"
+  - jobs: [supernovice]
+    key: melee
+    style: 近戰
+    name: STR+AGI+DEX
+    for: "單人打怪，短劍普攻加二刀連擊"
+    default: false
+    order: [str 10, agi 20, dex 15, str 20, agi 40, dex 20, str 25, agi 50, str 40, dex 30, agi 60, str 60, dex 40, agi 80, str 80, dex 50, agi 90, str 90, int 10]
+    skills: [NV_BASIC 9, TF_DOUBLE 5, SM_BASH 5, TF_DOUBLE 10, TF_MISS 5, SM_MAGNUM 5, AL_HEAL 5, SM_SWORD 5, TF_MISS 10, SM_SWORD 10, SM_BASH 10, AL_INCAGI 5, AL_DP 5, AL_BLESSING 10, SM_RECOVERY 5, SM_MAGNUM 10, AL_INCAGI 10, AL_HEAL 10, SM_RECOVERY 10, AC_OWL 3]
+    main_skills: [TF_DOUBLE, SM_BASH, SM_MAGNUM]
+    values: sourced
+    sources: ["https://irowiki.org/wiki/Super_Novice"]
+    note: "來源數值：99 級 STR 90、AGI 90、INT 10、DEX 50。二刀連擊要拿短劍。"
+  - jobs: [super_novice_e]
+    key: melee
+    style: 近戰
+    name: STR+AGI+VIT+DEX
+    for: "單人打怪，普攻加聖十字攻擊"
+    default: false
+    order: [str 10, agi 20, dex 15, str 20, agi 40, dex 20, str 25, agi 50, str 40, dex 30, agi 60, str 60, dex 40, agi 80, str 80, dex 50, agi 90, str 90, int 10, str 110, vit 50, dex 70, agi 100, vit 80, dex 90, str 120, int 50, vit 100, luk 60, agi 110, luk 100, dex 100, int 60]
+    skills: [NV_BASIC 9, TF_DOUBLE 5, SM_BASH 5, TF_DOUBLE 10, TF_MISS 5, SM_MAGNUM 5, AL_HEAL 5, SM_SWORD 5, TF_MISS 10, SM_SWORD 10, SM_BASH 10, AL_INCAGI 5, AL_DP 5, AL_BLESSING 10, SM_RECOVERY 5, SM_MAGNUM 10, AL_INCAGI 10, AL_HEAL 10, SM_RECOVERY 10, AC_OWL 3, AC_VULTURE 1, AC_CONCENTRATION 10, NV_BREAKTHROUGH 5, BS_HILTBINDING 1, BS_WEAPONRESEARCH 10, CR_TRUST 7, CR_HOLYCROSS 10, PR_MAGNIFICAT 5, NV_HELPANGEL 1, CR_AUTOGUARD 10, CR_TRUST 10, NV_TRANSCENDENCE 5, AL_CURE 1]
+    main_skills: [CR_HOLYCROSS, SM_BASH, SM_MAGNUM]
+    values: inferred
+    sources: ["https://irowiki.org/wiki/Super_Novice", "https://irowiki.org/wiki/Expanded_Super_Novice"]
+    note: "100 級以後的數值自行推算。"
+  - jobs: [hyper_novice]
+    key: melee
+    style: 近戰
+    name: STR+AGI+VIT+DEX
+    for: "單人打怪，近身範圍技清場"
+    default: false
+    order: [str 10, agi 20, dex 15, str 20, agi 40, dex 20, str 25, agi 50, str 40, dex 30, agi 60, str 60, dex 40, agi 80, str 80, dex 50, agi 90, str 90, int 10, str 110, vit 50, dex 70, agi 100, vit 80, dex 90, str 120, int 50, vit 100, luk 60, agi 110, luk 100, dex 100, int 60]
+    traits: [pow 60, con 40, pow 110, con 110, sta 72]
+    skills: [NV_BASIC 9, TF_DOUBLE 5, SM_BASH 5, TF_DOUBLE 10, TF_MISS 5, SM_MAGNUM 5, AL_HEAL 5, SM_SWORD 5, TF_MISS 10, SM_SWORD 10, SM_BASH 10, AL_INCAGI 5, AL_DP 5, AL_BLESSING 10, SM_RECOVERY 5, SM_MAGNUM 10, AL_INCAGI 10, AL_HEAL 10, SM_RECOVERY 10, AC_OWL 3, AC_VULTURE 1, AC_CONCENTRATION 10, NV_BREAKTHROUGH 5, BS_HILTBINDING 1, BS_WEAPONRESEARCH 10, CR_TRUST 7, CR_HOLYCROSS 10, PR_MAGNIFICAT 5, NV_HELPANGEL 1, CR_AUTOGUARD 10, CR_TRUST 10, NV_TRANSCENDENCE 5, AL_CURE 1, HN_SELFSTUDY_TATICS 5, HN_DOUBLEBOWLINGBASH 7, HN_SELFSTUDY_TATICS 10, HN_DOUBLEBOWLINGBASH 10, HN_MEGA_SONIC_BLOW 10, HN_SHIELD_CHAIN_RUSH 10, HN_SPIRAL_PIERCE_MAX 10, HN_BREAKINGLIMIT 1, HN_SELFSTUDY_SOCERY 5, HN_OVERCOMING_CRISIS 3]
+    main_skills: [HN_DOUBLEBOWLINGBASH, HN_MEGA_SONIC_BLOW, HN_SHIELD_CHAIN_RUSH]
+    values: inferred
+    sources: ["https://irowiki.org/wiki/Hyper_Novice", "https://wiki.muhro.eu/Hyper_Novice"]
+    note: "找不到寫明數值的配點。物理技能吃 POW（MuhRO 與本機公式一致）。HN_SHIELD_CHAIN_RUSH 要裝盾。"
+  - jobs: [taekwon]
+    key: lunar
+    style: 月光
+    name: STR+DEX+VIT
+    for: "單人打怪，用迴旋踢踢範圍"
+    default: true
+    order: [str 20, dex 10, vit 10, str 40, vit 30, dex 20, agi 10, str 60, dex 40, vit 40, str 80, dex 60, vit 50, str 90, dex 70, vit 60, int 25]
+    skills: [NV_BASIC 9, TK_STORMKICK 7, TK_READYSTORM 1, TK_POWER 5, TK_HPTIME 5, TK_SPTIME 5, TK_SEVENWIND 7, TK_COUNTER 7, TK_READYCOUNTER 1, TK_RUN 10, TK_HIGHJUMP 1]
+    main_skills: [TK_READYSTORM, TK_STORMKICK, TK_SEVENWIND]
+    values: inferred
+    sources: ["https://irowiki.org/wiki/TaeKwon_Kid", "https://irowiki.org/wiki/Star_Gladiator"]
+    note: "來源的 40 級配點是 STR 40、AGI 20、VIT 30、DEX 20，並說迴旋踢最適合練功。AGI 只點 10：天帝的來源寫 AGI 1～10，太高會降低「奇蹟」的發動率。"
+  - jobs: [star_gladiator]
+    key: lunar
+    style: 月光
+    name: STR+DEX+VIT
+    for: "單人打怪，迴旋踢加月亮的溫暖"
+    default: true
+    order: [str 20, dex 10, vit 10, str 40, vit 30, dex 20, agi 10, str 60, dex 40, vit 40, str 80, dex 60, vit 50, str 90, dex 70, vit 60, int 25]
+    skills: [NV_BASIC 9, TK_STORMKICK 7, TK_READYSTORM 1, TK_POWER 5, TK_HPTIME 5, TK_SPTIME 5, TK_SEVENWIND 7, TK_COUNTER 7, TK_READYCOUNTER 1, TK_RUN 10, TK_HIGHJUMP 1, SG_FEEL 2, SG_MOON_WARM 3, SG_HATE 2, SG_MOON_ANGER 3, SG_MOON_COMFORT 4, SG_MOON_BLESS 5, SG_SUN_WARM 3, SG_SUN_ANGER 3, SG_SUN_COMFORT 4, SG_FEEL 3, SG_HATE 3, SG_FRIEND 3, SG_STAR_ANGER 3, SG_KNOWLEDGE 10, SG_FUSION 1, SG_STAR_WARM 1]
+    main_skills: [SG_MOON_WARM, TK_STORMKICK, SG_MOON_COMFORT]
+    values: inferred
+    sources: ["https://irowiki.org/wiki/Star_Gladiator", "https://irowiki.org/wiki/TaeKwon_Kid"]
+    note: "取自來源的 STR+DEX 型，但該型是組隊用（VIT 20～40），單人把 VIT 拉到 60。月亮的溫暖要先用 SG_FEEL 記地圖。"
+  - jobs: [star_emperor]
+    key: lunar
+    style: 月光
+    name: STR+DEX+VIT+LUK
+    for: "單人打怪，朔月腳接滿月腳清場"
+    default: true
+    order: [str 20, dex 10, vit 10, str 40, vit 30, dex 20, agi 10, str 60, dex 40, vit 40, str 80, dex 60, vit 50, str 90, dex 70, vit 60, int 25, str 110, dex 90, vit 80, int 40, dex 100, str 120, luk 40, vit 100, int 60, dex 110, luk 125]
+    skills: [NV_BASIC 9, TK_STORMKICK 7, TK_READYSTORM 1, TK_POWER 5, TK_HPTIME 5, TK_SPTIME 5, TK_SEVENWIND 7, TK_COUNTER 7, TK_READYCOUNTER 1, TK_RUN 10, TK_HIGHJUMP 1, SG_FEEL 2, SG_MOON_WARM 3, SG_HATE 2, SG_MOON_ANGER 3, SG_MOON_COMFORT 4, SG_MOON_BLESS 5, SG_SUN_WARM 3, SG_SUN_ANGER 3, SG_SUN_COMFORT 4, SG_FEEL 3, SG_HATE 3, SG_FRIEND 3, SG_STAR_ANGER 3, SG_KNOWLEDGE 10, SG_FUSION 1, SG_STAR_WARM 1, SJ_DOCUMENT 1, SJ_LUNARSTANCE 1, SJ_NEWMOONKICK 7, SJ_FULLMOONKICK 10, SJ_LIGHTOFMOON 5, SJ_LUNARSTANCE 3, SJ_SUNSTANCE 1, SJ_PROMINENCEKICK 7, SJ_SOLARBURST 10, SJ_LIGHTOFSUN 5, SJ_SUNSTANCE 3, SJ_STARSTANCE 3, SJ_UNIVERSESTANCE 3, SJ_NOVAEXPLOSING 5, SJ_STAREMPEROR 5, SJ_DOCUMENT 3]
+    main_skills: [SJ_LUNARSTANCE, SJ_NEWMOONKICK, SJ_FULLMOONKICK, SJ_LIGHTOFMOON]
+    values: inferred
+    sources: ["https://irowiki.org/wiki/Star_Emperor", "https://irowiki.org/wiki/Sky_Emperor", "https://www.ptt.cc/bbs/RO/M.1605382393.A.A7B.html"]
+    note: "iRO Wiki 說月系最適合一般練功。該頁沒寫數值，這裡照天帝頁的數值鋪路。PTT 文是單人玩法，只看到搜尋摘要。"
+  - jobs: [sky_emperor]
+    key: lunar
+    style: 月光
+    name: STR+LUK+DEX+VIT
+    for: "單人打怪，天晨一月為主、天晨一陽為輔"
+    default: true
+    order: [str 20, dex 10, vit 10, str 40, vit 30, dex 20, agi 10, str 60, dex 40, vit 40, str 80, dex 60, vit 50, str 90, dex 70, vit 60, int 25, str 110, dex 90, vit 80, int 40, dex 100, str 120, luk 40, vit 100, int 60, dex 110, luk 125]
+    traits: [pow 60, con 40, pow 110, con 110, sta 72]
+    skills: [NV_BASIC 9, TK_STORMKICK 7, TK_READYSTORM 1, TK_POWER 5, TK_HPTIME 5, TK_SPTIME 5, TK_SEVENWIND 7, TK_COUNTER 7, TK_READYCOUNTER 1, TK_RUN 10, TK_HIGHJUMP 1, SG_FEEL 2, SG_MOON_WARM 3, SG_HATE 2, SG_MOON_ANGER 3, SG_MOON_COMFORT 4, SG_MOON_BLESS 5, SG_SUN_WARM 3, SG_SUN_ANGER 3, SG_SUN_COMFORT 4, SG_FEEL 3, SG_HATE 3, SG_FRIEND 3, SG_STAR_ANGER 3, SG_KNOWLEDGE 10, SG_FUSION 1, SG_STAR_WARM 1, SJ_DOCUMENT 1, SJ_LUNARSTANCE 1, SJ_NEWMOONKICK 7, SJ_FULLMOONKICK 10, SJ_LIGHTOFMOON 5, SJ_LUNARSTANCE 3, SJ_SUNSTANCE 1, SJ_PROMINENCEKICK 7, SJ_SOLARBURST 10, SJ_LIGHTOFSUN 5, SJ_SUNSTANCE 3, SJ_STARSTANCE 3, SJ_UNIVERSESTANCE 3, SJ_NOVAEXPLOSING 5, SJ_STAREMPEROR 5, SJ_DOCUMENT 3, SKE_SKY_MASTERY 3, SKE_RISING_MOON 1, SKE_MIDNIGHT_KICK 5, SKE_SKY_MASTERY 5, SKE_DAWN_BREAK 5, SKE_RISING_SUN 1, SKE_NOON_BLAST 5, SKE_SKY_MASTERY 10, SKE_WAR_BOOK_MASTERY 10, SKE_ENCHANTING_SKY 7, SKE_SKY_MOON 5, SKE_ENCHANTING_SKY 10, SKE_RISING_MOON 5, SKE_RISING_SUN 4]
+    main_skills: [SKE_MIDNIGHT_KICK, SKE_DAWN_BREAK, SKE_NOON_BLAST]
+    values: sourced
+    sources: ["https://irowiki.org/wiki/Sky_Emperor", "https://wiki.muhro.eu/Sky_Emperor"]
+    note: "來源數值：STR 120、AGI 1～10、VIT 100、INT 60～70、DEX 100～110、LUK 125。特性點數來源沒寫，依技能吃 POW 推算。"
+  - jobs: [taekwon]
+    key: solar
+    style: 太陽
+    name: STR+AGI+DEX
+    for: "單人打單隻，用還擊踢與轉身踢"
+    default: false
+    order: [str 20, agi 20, dex 20, agi 40, str 40, agi 50, dex 30, str 60, agi 70, dex 40, str 80, agi 80, dex 50, str 90, vit 30, int 10]
+    skills: [NV_BASIC 9, TK_COUNTER 7, TK_READYCOUNTER 1, TK_TURNKICK 7, TK_READYTURN 1, TK_POWER 5, TK_HPTIME 5, TK_SPTIME 5, TK_SEVENWIND 7, TK_RUN 10, TK_HIGHJUMP 1]
+    main_skills: [TK_READYCOUNTER, TK_COUNTER, TK_READYTURN, TK_TURNKICK]
+    values: inferred
+    sources: ["https://irowiki.org/wiki/TaeKwon_Kid", "https://irowiki.org/wiki/Star_Gladiator"]
+    note: "來源的 40 級配點是 STR 20、AGI 52、DEX 20。"
+  - jobs: [star_gladiator]
+    key: solar
+    style: 太陽
+    name: STR+AGI+DEX
+    for: "單人打怪，靠迴避和腿技"
+    default: false
+    order: [str 20, agi 20, dex 20, agi 40, str 40, agi 50, dex 30, str 60, agi 70, dex 40, str 80, agi 80, dex 50, str 90, vit 30, int 10]
+    skills: [NV_BASIC 9, TK_COUNTER 7, TK_READYCOUNTER 1, TK_TURNKICK 7, TK_READYTURN 1, TK_POWER 5, TK_HPTIME 5, TK_SPTIME 5, TK_SEVENWIND 7, TK_RUN 10, TK_HIGHJUMP 1, SG_FEEL 1, SG_SUN_WARM 3, SG_HATE 1, SG_SUN_ANGER 3, SG_SUN_COMFORT 4, SG_SUN_BLESS 5, SG_FEEL 3, SG_HATE 3, SG_STAR_COMFORT 4, SG_STAR_ANGER 3, SG_FRIEND 3, SG_MOON_WARM 3, SG_MOON_ANGER 3, SG_KNOWLEDGE 10, SG_FUSION 1, SG_STAR_WARM 1]
+    main_skills: [TK_COUNTER, TK_TURNKICK, SG_SUN_WARM, SG_STAR_COMFORT]
+    values: inferred
+    sources: ["https://irowiki.org/wiki/Star_Gladiator"]
+    note: "來源 AGI 踢技型：STR 110～130（含加成）、AGI 70～90、DEX 50～70（含加成）、VIT 1～50。"
+  - jobs: [star_emperor]
+    key: solar
+    style: 太陽
+    name: STR+AGI+DEX+LUK
+    for: "單人打怪，紅焰腳接太陽爆炸"
+    default: false
+    order: [str 20, agi 20, dex 20, agi 40, str 40, agi 50, dex 30, str 60, agi 70, dex 40, str 80, agi 80, dex 50, str 90, vit 30, int 10, str 110, dex 70, agi 100, vit 60, luk 40, str 120, dex 90, vit 90, luk 80, int 50, luk 100, agi 110, luk 110, dex 100]
+    skills: [NV_BASIC 9, TK_COUNTER 7, TK_READYCOUNTER 1, TK_TURNKICK 7, TK_READYTURN 1, TK_POWER 5, TK_HPTIME 5, TK_SPTIME 5, TK_SEVENWIND 7, TK_RUN 10, TK_HIGHJUMP 1, SG_FEEL 1, SG_SUN_WARM 3, SG_HATE 1, SG_SUN_ANGER 3, SG_SUN_COMFORT 4, SG_SUN_BLESS 5, SG_FEEL 3, SG_HATE 3, SG_STAR_COMFORT 4, SG_STAR_ANGER 3, SG_FRIEND 3, SG_MOON_WARM 3, SG_MOON_ANGER 3, SG_KNOWLEDGE 10, SG_FUSION 1, SG_STAR_WARM 1, SJ_DOCUMENT 1, SJ_SUNSTANCE 1, SJ_PROMINENCEKICK 7, SJ_SOLARBURST 10, SJ_LIGHTOFSUN 5, SJ_SUNSTANCE 3, SJ_LUNARSTANCE 1, SJ_NEWMOONKICK 7, SJ_FULLMOONKICK 10, SJ_LIGHTOFMOON 5, SJ_LUNARSTANCE 3, SJ_STARSTANCE 3, SJ_UNIVERSESTANCE 3, SJ_NOVAEXPLOSING 5, SJ_STAREMPEROR 5, SJ_DOCUMENT 3]
+    main_skills: [SJ_SUNSTANCE, SJ_PROMINENCEKICK, SJ_SOLARBURST, SJ_LIGHTOFSUN]
+    values: inferred
+    sources: ["https://irowiki.org/wiki/Star_Emperor", "https://www.ptt.cc/bbs/RO/M.1605382393.A.A7B.html"]
+    note: "來源只說太陽系要高 AGI、DEX，沒給數值。"
+  - jobs: [sky_emperor]
+    key: solar
+    style: 太陽
+    name: STR+AGI+LUK+DEX
+    for: "單人打怪，天晨一陽與天陽"
+    default: false
+    order: [str 20, agi 20, dex 20, agi 40, str 40, agi 50, dex 30, str 60, agi 70, dex 40, str 80, agi 80, dex 50, str 90, vit 30, int 10, str 110, dex 70, agi 100, vit 60, luk 40, str 120, dex 90, vit 90, luk 80, int 50, luk 100, agi 110, luk 110, dex 100]
+    traits: [pow 60, con 40, pow 110, crt 72, con 110]
+    skills: [NV_BASIC 9, TK_COUNTER 7, TK_READYCOUNTER 1, TK_TURNKICK 7, TK_READYTURN 1, TK_POWER 5, TK_HPTIME 5, TK_SPTIME 5, TK_SEVENWIND 7, TK_RUN 10, TK_HIGHJUMP 1, SG_FEEL 1, SG_SUN_WARM 3, SG_HATE 1, SG_SUN_ANGER 3, SG_SUN_COMFORT 4, SG_SUN_BLESS 5, SG_FEEL 3, SG_HATE 3, SG_STAR_COMFORT 4, SG_STAR_ANGER 3, SG_FRIEND 3, SG_MOON_WARM 3, SG_MOON_ANGER 3, SG_KNOWLEDGE 10, SG_FUSION 1, SG_STAR_WARM 1, SJ_DOCUMENT 1, SJ_SUNSTANCE 1, SJ_PROMINENCEKICK 7, SJ_SOLARBURST 10, SJ_LIGHTOFSUN 5, SJ_SUNSTANCE 3, SJ_LUNARSTANCE 1, SJ_NEWMOONKICK 7, SJ_FULLMOONKICK 10, SJ_LIGHTOFMOON 5, SJ_LUNARSTANCE 3, SJ_STARSTANCE 3, SJ_UNIVERSESTANCE 3, SJ_NOVAEXPLOSING 5, SJ_STAREMPEROR 5, SJ_DOCUMENT 3, SKE_SKY_MASTERY 3, SKE_RISING_SUN 1, SKE_NOON_BLAST 5, SKE_SKY_MASTERY 5, SKE_SUNSET_BLAST 5, SKE_SKY_MASTERY 10, SKE_WAR_BOOK_MASTERY 10, SKE_ENCHANTING_SKY 7, SKE_SKY_SUN 5, SKE_RISING_SUN 5, SKE_ENCHANTING_SKY 10, SKE_RISING_MOON 5, SKE_MIDNIGHT_KICK 4]
+    main_skills: [SKE_NOON_BLAST, SKE_SUNSET_BLAST, SKE_SKY_SUN]
+    values: inferred
+    sources: ["https://irowiki.org/wiki/Sky_Emperor", "https://wiki.muhro.eu/Sky_Emperor"]
+    note: "天晨一陽和天陽可以爆擊，所以點 LUK 和 CRT。來源的天帝配點只有低 AGI 型，這型的數值自行推算。"
+  - jobs: [taekwon]
+    key: magic
+    style: 魔法
+    name: INT+DEX+VIT
+    for: "準備轉悟靈士，靠迴旋踢練功"
+    default: false
+    order: [str 20, dex 20, str 30, int 20, vit 20, int 60, dex 40, int 80, dex 60, vit 30, int 99, dex 80, vit 38]
+    skills: [NV_BASIC 9, TK_STORMKICK 7, TK_READYSTORM 1, TK_SPTIME 5, TK_HPTIME 5, TK_POWER 5, TK_SEVENWIND 7, TK_COUNTER 7, TK_READYCOUNTER 1, TK_SPTIME 10, TK_HPTIME 10, TK_HIGHJUMP 1]
+    main_skills: [TK_READYSTORM, TK_STORMKICK]
+    values: inferred
+    sources: ["https://irowiki.org/wiki/TaeKwon_Kid", "https://irowiki.org/wiki/Soul_Linker"]
+    note: "跆拳少年少女沒有魔法，iRO Wiki 建議轉職前重置配點。這裡先留少量 STR、DEX 讓腿技打得動，之後不必重置。"
+  - jobs: [taekwon]
+    key: es
+    style: 靈擊
+    name: INT+AGI+DEX
+    for: "準備轉悟靈士（迴避型），靠迴旋踢練功"
+    default: false
+    order: [str 20, dex 20, agi 20, str 30, int 20, agi 40, int 60, dex 40, int 80, agi 60, int 99, dex 50, agi 70]
+    skills: [NV_BASIC 9, TK_STORMKICK 7, TK_READYSTORM 1, TK_SPTIME 5, TK_HPTIME 5, TK_POWER 5, TK_SEVENWIND 7, TK_COUNTER 7, TK_READYCOUNTER 1, TK_SPTIME 10, TK_HPTIME 10, TK_HIGHJUMP 1]
+    main_skills: [TK_READYSTORM, TK_STORMKICK]
+    values: inferred
+    sources: ["https://irowiki.org/wiki/TaeKwon_Kid", "https://irowiki.org/wiki/Soul_Linker"]
+    note: "跆拳少年少女沒有魔法，iRO Wiki 建議轉職前重置配點。這裡先留少量 STR、DEX 讓腿技打得動，之後不必重置。"
+  - jobs: [taekwon]
+    key: support
+    style: 輔助
+    name: INT+VIT+DEX
+    for: "準備轉悟靈士（輔助型），靠迴旋踢練功"
+    default: false
+    order: [dex 20, str 20, vit 20, int 20, vit 40, int 60, dex 40, vit 60, int 80, dex 60, vit 80, int 90]
+    skills: [NV_BASIC 9, TK_STORMKICK 7, TK_READYSTORM 1, TK_SPTIME 5, TK_HPTIME 5, TK_POWER 5, TK_SEVENWIND 7, TK_COUNTER 7, TK_READYCOUNTER 1, TK_SPTIME 10, TK_HPTIME 10, TK_HIGHJUMP 1]
+    main_skills: [TK_READYSTORM, TK_STORMKICK]
+    values: inferred
+    sources: ["https://irowiki.org/wiki/TaeKwon_Kid", "https://irowiki.org/wiki/Soul_Linker"]
+    note: "跆拳少年少女沒有魔法，iRO Wiki 建議轉職前重置配點。這裡先留少量 STR、DEX 讓腿技打得動，之後不必重置。"
+  - jobs: [soul_linker]
+    key: magic
+    style: 魔法
+    name: INT+DEX+VIT
+    for: "單人打怪，先放艾斯敦再接艾斯麻"
+    default: true
+    order: [str 20, dex 20, str 30, int 20, vit 20, int 60, dex 40, int 80, dex 60, vit 30, int 99, dex 80, vit 38]
+    skills: [NV_BASIC 9, TK_STORMKICK 7, TK_READYSTORM 1, TK_SPTIME 5, TK_HPTIME 5, TK_POWER 5, TK_SEVENWIND 7, TK_COUNTER 7, TK_READYCOUNTER 1, TK_SPTIME 10, TK_HPTIME 10, TK_HIGHJUMP 1, SL_SAGE 1, SL_WIZARD 1, SL_STUN 7, SL_STIN 7, SL_SMA 10, SL_KAINA 7, SL_MONK 1, SL_PRIEST 1, SL_CRUSADER 1, SL_KAAHI 7, SL_KAIZEL 6]
+    main_skills: [SL_STUN, SL_SMA, SL_KAAHI, TK_SEVENWIND]
+    values: sourced
+    sources: ["https://irowiki.org/wiki/Soul_Linker"]
+    note: "來源混合型：INT 90～99、VIT 40～70、DEX 60～80；STR 30 是本表為練功加的，VIT 因此到 38。SL_SMA 要先放 7 級 SL_STUN 或 SL_STIN 才能用。"
+  - jobs: [soul_linker]
+    key: es
+    style: 靈擊
+    name: INT+AGI+DEX
+    for: "單人打怪，靠迴避邊躲邊放艾斯麻"
+    default: false
+    order: [str 20, dex 20, agi 20, str 30, int 20, agi 40, int 60, dex 40, int 80, agi 60, int 99, dex 50, agi 70]
+    skills: [NV_BASIC 9, TK_STORMKICK 7, TK_READYSTORM 1, TK_SPTIME 5, TK_HPTIME 5, TK_POWER 5, TK_SEVENWIND 7, TK_COUNTER 7, TK_READYCOUNTER 1, TK_SPTIME 10, TK_HPTIME 10, TK_HIGHJUMP 1, SL_SAGE 1, SL_WIZARD 1, SL_STUN 7, SL_STIN 7, SL_SMA 10, SL_KAINA 7, SL_MONK 1, SL_PRIEST 1, SL_CRUSADER 1, SL_KAAHI 7, SL_KAIZEL 6]
+    main_skills: [SL_STUN, SL_SMA, SL_KAAHI, TK_SEVENWIND]
+    values: sourced
+    sources: ["https://irowiki.org/wiki/Soul_Linker"]
+    note: "來源 AGI 型：INT 90～99、AGI 70～99、DEX 1～40；DEX 多點到 50、STR 30 是本表加的。"
+  - jobs: [soul_linker]
+    key: support
+    style: 輔助
+    name: INT+VIT+DEX
+    for: "組隊輔助，恢復、復活與護身魔法"
+    default: false
+    order: [dex 20, str 20, vit 20, int 20, vit 40, int 60, dex 40, vit 60, int 80, dex 60, vit 80, int 90]
+    skills: [NV_BASIC 9, TK_STORMKICK 7, TK_READYSTORM 1, TK_SPTIME 5, TK_HPTIME 5, TK_POWER 5, TK_SEVENWIND 7, TK_COUNTER 7, TK_READYCOUNTER 1, TK_SPTIME 10, TK_HPTIME 10, TK_HIGHJUMP 1, SL_SAGE 1, SL_WIZARD 1, SL_STUN 7, SL_MONK 1, SL_PRIEST 1, SL_CRUSADER 1, SL_KAAHI 7, SL_KAINA 7, SL_KAIZEL 7, SL_ASSASIN 1, SL_ROGUE 1, SL_KAUPE 3, SL_KAITE 7, SL_KNIGHT 1, SL_BARDDANCER 1, SL_HUNTER 1, SL_ALCHEMIST 1]
+    main_skills: [SL_KAAHI, SL_KAIZEL, SL_KAUPE, SL_KAITE, SL_STUN]
+    values: sourced
+    sources: ["https://irowiki.org/wiki/Soul_Linker"]
+    note: "來源 VIT 輔助型：VIT 80～90、INT 90～100、DEX 60～70（含加成）。各職業靈魂技能只點 1 級，要幫特定職業請自行調整。"
+  - jobs: [soul_reaper]
+    key: magic
+    style: 魔法
+    name: INT+DEX+AGI
+    for: "單人打怪，艾斯帕打單隻，邪靈爆炸清場"
+    default: true
+    order: [str 20, dex 20, str 30, int 20, vit 20, int 60, dex 40, int 80, dex 60, vit 30, int 99, dex 80, vit 38, int 110, dex 100, vit 60, int 120, dex 120, vit 80, agi 50, luk 40, agi 70, int 130, luk 80, agi 100]
+    skills: [NV_BASIC 9, TK_STORMKICK 7, TK_READYSTORM 1, TK_SPTIME 5, TK_HPTIME 5, TK_POWER 5, TK_SEVENWIND 7, TK_COUNTER 7, TK_READYCOUNTER 1, TK_SPTIME 10, TK_HPTIME 10, TK_HIGHJUMP 1, SL_SAGE 1, SL_WIZARD 1, SL_STUN 7, SL_STIN 7, SL_SMA 10, SL_KAINA 7, SL_MONK 1, SL_PRIEST 1, SL_CRUSADER 1, SL_KAAHI 7, SL_KAIZEL 6, SP_SOULCOLLECT 1, SP_SOULREAPER 3, SP_SHA 1, SP_SPA 10, SP_SOULCURSE 3, SP_CURSEEXPLOSION 10, SP_SOULCOLLECT 5, SP_SOULENERGY 5, SP_SOULCURSE 5, SP_SOULREAPER 5, SP_SOULUNITY 5, SP_SOULFAIRY 5, SP_SHA 5, SP_KAUTE 5, SP_SOULREVOLVE 2, SP_SOULGOLEM 5, SP_SOULUNITY 7]
+    main_skills: [SP_SPA, SP_CURSEEXPLOSION, SP_SOULCURSE, SP_SOULREAPER]
+    values: sourced
+    sources: ["https://irowiki.org/wiki/Soul_Reaper"]
+    note: "來源數值：AGI 50～100、VIT 70～80、INT 120～130、DEX 120、LUK 70～80。邪靈爆炸是闇屬性，對闇屬性和不死系怪物沒用。SP_SPA 先學滿是照本機技能資料算的：單隻每秒傷害最高，唱得也短。"
+  - jobs: [soul_reaper]
+    key: es
+    style: 靈擊
+    name: INT+DEX+AGI
+    for: "單人打怪，靈擊系技能，可換屬性"
+    default: false
+    order: [str 20, dex 20, agi 20, str 30, int 20, agi 40, int 60, dex 40, int 80, agi 60, int 99, dex 50, agi 70, int 110, dex 90, vit 50, int 120, dex 120, vit 80, luk 40, agi 90, int 130, luk 80, agi 100]
+    skills: [NV_BASIC 9, TK_STORMKICK 7, TK_READYSTORM 1, TK_SPTIME 5, TK_HPTIME 5, TK_POWER 5, TK_SEVENWIND 7, TK_COUNTER 7, TK_READYCOUNTER 1, TK_SPTIME 10, TK_HPTIME 10, TK_HIGHJUMP 1, SL_SAGE 1, SL_WIZARD 1, SL_STUN 7, SL_STIN 7, SL_SMA 10, SL_KAINA 7, SL_MONK 1, SL_PRIEST 1, SL_CRUSADER 1, SL_KAAHI 7, SL_KAIZEL 6, SP_SOULCOLLECT 1, SP_SOULREAPER 3, SP_SHA 1, SP_SPA 3, SP_SWHOO 10, SP_SPA 10, SP_SOULCOLLECT 5, SP_SOULENERGY 5, SP_SOULREAPER 5, SP_SHA 5, SP_SOULCURSE 5, SP_CURSEEXPLOSION 10, SP_SOULUNITY 5, SP_SOULFAIRY 5, SP_KAUTE 4]
+    main_skills: [SP_SPA, SP_SWHOO, SP_SHA, TK_SEVENWIND]
+    values: sourced
+    sources: ["https://irowiki.org/wiki/Soul_Reaper"]
+    note: "來源數值：AGI 50～100、VIT 70～80、INT 120～130、DEX 120、LUK 70～80。SP_SWHOO 要先放 SP_SPA；來源建議職業等級 39 以後才走這型。"
+  - jobs: [soul_reaper]
+    key: support
+    style: 輔助
+    name: INT+DEX+VIT
+    for: "組隊輔助，四種靈魂與靈魂能量"
+    default: false
+    order: [dex 20, str 20, vit 20, int 20, vit 40, int 60, dex 40, vit 60, int 80, dex 60, vit 80, int 90, int 110, dex 100, vit 100, dex 120, int 120, luk 40, agi 50, vit 120, luk 80, agi 70]
+    skills: [NV_BASIC 9, TK_STORMKICK 7, TK_READYSTORM 1, TK_SPTIME 5, TK_HPTIME 5, TK_POWER 5, TK_SEVENWIND 7, TK_COUNTER 7, TK_READYCOUNTER 1, TK_SPTIME 10, TK_HPTIME 10, TK_HIGHJUMP 1, SL_SAGE 1, SL_WIZARD 1, SL_STUN 7, SL_MONK 1, SL_PRIEST 1, SL_CRUSADER 1, SL_KAAHI 7, SL_KAINA 7, SL_KAIZEL 7, SL_ASSASIN 1, SL_ROGUE 1, SL_KAUPE 3, SL_KAITE 7, SL_KNIGHT 1, SL_BARDDANCER 1, SL_HUNTER 1, SL_ALCHEMIST 1, SP_SOULCOLLECT 1, SP_SOULREAPER 3, SP_SHA 1, SP_SPA 10, SP_SOULCOLLECT 5, SP_SOULENERGY 5, SP_SOULUNITY 7, SP_KAUTE 5, SP_SOULREVOLVE 3, SP_SOULFAIRY 5, SP_SOULFALCON 5, SP_SOULGOLEM 5, SP_SOULSHADOW 5, SP_SOULREAPER 5, SP_SOULCURSE 3, SP_CURSEEXPLOSION 5]
+    main_skills: [SP_SOULUNITY, SP_SOULFAIRY, SP_SOULFALCON, SP_SOULGOLEM, SP_KAUTE]
+    values: inferred
+    sources: ["https://irowiki.org/wiki/Soul_Reaper"]
+    note: "來源沒有輔助型配點，數值與技能順序自行推算。先學滿 SP_SPA，一個人時才打得動怪。"
+  - jobs: [soul_ascetic]
+    key: magic
+    style: 魔法
+    name: INT+DEX+AGI
+    for: "單人打怪，青龍、白虎等四神符"
+    default: true
+    order: [str 20, dex 20, str 30, int 20, vit 20, int 60, dex 40, int 80, dex 60, vit 30, int 99, dex 80, vit 38, int 110, dex 100, vit 60, int 120, dex 120, vit 80, agi 50, luk 40, agi 70, int 130, luk 80, agi 100]
+    traits: [spl 60, con 40, spl 110, con 110, wis 72]
+    skills: [NV_BASIC 9, TK_STORMKICK 7, TK_READYSTORM 1, TK_SPTIME 5, TK_HPTIME 5, TK_POWER 5, TK_SEVENWIND 7, TK_COUNTER 7, TK_READYCOUNTER 1, TK_SPTIME 10, TK_HPTIME 10, TK_HIGHJUMP 1, SL_SAGE 1, SL_WIZARD 1, SL_STUN 7, SL_STIN 7, SL_SMA 10, SL_KAINA 7, SL_MONK 1, SL_PRIEST 1, SL_CRUSADER 1, SL_KAAHI 7, SL_KAIZEL 6, SP_SOULCOLLECT 1, SP_SOULREAPER 3, SP_SHA 1, SP_SPA 10, SP_SOULCURSE 3, SP_CURSEEXPLOSION 10, SP_SOULCOLLECT 5, SP_SOULENERGY 5, SP_SOULCURSE 5, SP_SOULREAPER 5, SP_SOULUNITY 5, SP_SOULFAIRY 5, SP_SHA 5, SP_KAUTE 5, SP_SOULREVOLVE 2, SP_SOULGOLEM 5, SP_SOULUNITY 7, SOA_TALISMAN_MASTERY 3, SOA_SOUL_MASTERY 1, SOA_TALISMAN_OF_SOUL_STEALING 1, SOA_TALISMAN_OF_BLUE_DRAGON 5, SOA_TALISMAN_OF_WHITE_TIGER 5, SOA_TALISMAN_OF_RED_PHOENIX 5, SOA_TALISMAN_OF_BLACK_TORTOISE 5, SOA_TALISMAN_OF_FOUR_BEARING_GOD 5, SOA_TALISMAN_MASTERY 10, SOA_TALISMAN_OF_MAGICIAN 5, SOA_TALISMAN_OF_FIVE_ELEMENTS 5, SOA_SOUL_MASTERY 3, SOA_CIRCLE_OF_DIRECTIONS_AND_ELEMENTALS 5, SOA_SOUL_MASTERY 8]
+    main_skills: [SOA_TALISMAN_OF_BLUE_DRAGON, SOA_TALISMAN_OF_WHITE_TIGER, SOA_TALISMAN_OF_RED_PHOENIX, SOA_TALISMAN_OF_BLACK_TORTOISE]
+    values: sourced
+    sources: ["https://irowiki.org/wiki/Soul_Ascetic", "https://www.ptt.cc/bbs/RO/M.1705929166.A.FAD.html"]
+    note: "來源數值：INT 120～130、DEX 120～130、VIT 70～80、AGI 40～100、LUK 70 以上，SPL 100、CON 97。符咒要帶 Soa_Charm。PTT 的契靈士心得只看到搜尋摘要。"
+  - jobs: [soul_ascetic]
+    key: es
+    style: 靈擊
+    name: INT+DEX+AGI
+    for: "單人打怪，消耗靈魂放死靈淨化"
+    default: false
+    order: [str 20, dex 20, agi 20, str 30, int 20, agi 40, int 60, dex 40, int 80, agi 60, int 99, dex 50, agi 70, int 110, dex 90, vit 50, int 120, dex 120, vit 80, luk 40, agi 90, int 130, luk 80, agi 100]
+    traits: [spl 60, con 40, spl 110, con 110, wis 72]
+    skills: [NV_BASIC 9, TK_STORMKICK 7, TK_READYSTORM 1, TK_SPTIME 5, TK_HPTIME 5, TK_POWER 5, TK_SEVENWIND 7, TK_COUNTER 7, TK_READYCOUNTER 1, TK_SPTIME 10, TK_HPTIME 10, TK_HIGHJUMP 1, SL_SAGE 1, SL_WIZARD 1, SL_STUN 7, SL_STIN 7, SL_SMA 10, SL_KAINA 7, SL_MONK 1, SL_PRIEST 1, SL_CRUSADER 1, SL_KAAHI 7, SL_KAIZEL 6, SP_SOULCOLLECT 1, SP_SOULREAPER 3, SP_SHA 1, SP_SPA 3, SP_SWHOO 10, SP_SPA 10, SP_SOULCOLLECT 5, SP_SOULENERGY 5, SP_SOULREAPER 5, SP_SHA 5, SP_SOULCURSE 5, SP_CURSEEXPLOSION 10, SP_SOULUNITY 5, SP_SOULFAIRY 5, SP_KAUTE 4, SOA_SOUL_MASTERY 3, SOA_SOUL_GATHERING 1, SOA_EXORCISM_OF_MALICIOUS_SOUL 5, SOA_SOUL_GATHERING 5, SOA_SOUL_MASTERY 10, SOA_TALISMAN_MASTERY 1, SOA_TALISMAN_OF_SOUL_STEALING 5, SOA_TALISMAN_MASTERY 10, SOA_TALISMAN_OF_MAGICIAN 5, SOA_TOTEM_OF_TUTELARY 5, SOA_TALISMAN_OF_BLUE_DRAGON 5, SOA_TALISMAN_OF_WHITE_TIGER 5, SOA_TALISMAN_OF_RED_PHOENIX 4]
+    main_skills: [SOA_EXORCISM_OF_MALICIOUS_SOUL, SP_SOULCURSE, SOA_TALISMAN_OF_SOUL_STEALING, SOA_SOUL_GATHERING]
+    values: inferred
+    sources: ["https://irowiki.org/wiki/Soul_Ascetic"]
+    note: "素質與特性取自來源的符咒型；技能順序自行推算，沒有找到這型的攻略。"
+  - jobs: [soul_ascetic]
+    key: support
+    style: 輔助
+    name: INT+DEX+VIT
+    for: "組隊輔助，替隊友上符咒"
+    default: false
+    order: [dex 20, str 20, vit 20, int 20, vit 40, int 60, dex 40, vit 60, int 80, dex 60, vit 80, int 90, int 110, dex 100, vit 100, dex 120, int 120, luk 40, agi 50, vit 120, luk 80, agi 70]
+    traits: [spl 40, wis 60, sta 40, spl 110, wis 100, sta 82]
+    skills: [NV_BASIC 9, TK_STORMKICK 7, TK_READYSTORM 1, TK_SPTIME 5, TK_HPTIME 5, TK_POWER 5, TK_SEVENWIND 7, TK_COUNTER 7, TK_READYCOUNTER 1, TK_SPTIME 10, TK_HPTIME 10, TK_HIGHJUMP 1, SL_SAGE 1, SL_WIZARD 1, SL_STUN 7, SL_MONK 1, SL_PRIEST 1, SL_CRUSADER 1, SL_KAAHI 7, SL_KAINA 7, SL_KAIZEL 7, SL_ASSASIN 1, SL_ROGUE 1, SL_KAUPE 3, SL_KAITE 7, SL_KNIGHT 1, SL_BARDDANCER 1, SL_HUNTER 1, SL_ALCHEMIST 1, SP_SOULCOLLECT 1, SP_SOULREAPER 3, SP_SHA 1, SP_SPA 10, SP_SOULCOLLECT 5, SP_SOULENERGY 5, SP_SOULUNITY 7, SP_KAUTE 5, SP_SOULREVOLVE 3, SP_SOULFAIRY 5, SP_SOULFALCON 5, SP_SOULGOLEM 5, SP_SOULSHADOW 5, SP_SOULREAPER 5, SP_SOULCURSE 3, SP_CURSEEXPLOSION 5, SOA_TALISMAN_MASTERY 1, SOA_SOUL_MASTERY 1, SOA_TALISMAN_OF_SOUL_STEALING 1, SOA_TALISMAN_OF_BLUE_DRAGON 5, SOA_TALISMAN_OF_WHITE_TIGER 5, SOA_TALISMAN_OF_MAGICIAN 5, SOA_TALISMAN_OF_WARRIOR 5, SOA_TALISMAN_OF_PROTECTION 5, SOA_TALISMAN_MASTERY 10, SOA_SOUL_MASTERY 3, SOA_TOTEM_OF_TUTELARY 5, SOA_TALISMAN_OF_FIVE_ELEMENTS 5, SOA_SOUL_OF_HEAVEN_AND_EARTH 10]
+    main_skills: [SOA_TALISMAN_OF_WARRIOR, SOA_TALISMAN_OF_MAGICIAN, SOA_TALISMAN_OF_PROTECTION, SOA_TOTEM_OF_TUTELARY]
+    values: inferred
+    sources: ["https://irowiki.org/wiki/Soul_Ascetic"]
+    note: "來源沒有輔助型配點，數值與技能順序自行推算。先學滿 SP_SPA，一個人時才打得動怪。"
+  - jobs: [ninja]
+    key: throwing
+    style: 投擲
+    name: STR+VIT+DEX
+    for: "單人打怪，丟飛鏢和飛刀，不用詠唱"
+    default: true
+    order: [dex 20, str 40, vit 20, dex 30, str 60, int 20, vit 40, dex 40, str 80, vit 70, str 90, vit 90]
+    skills: [NV_BASIC 9, NJ_TOBIDOUGU 1, NJ_SYURIKEN 5, NJ_KUNAI 5, NJ_TOBIDOUGU 10, NJ_TATAMIGAESHI 1, NJ_SHADOWJUMP 5, NJ_UTSUSEMI 5, NJ_NINPOU 5, NJ_NEN 5, NJ_HUUMA 5, NJ_SYURIKEN 10, NJ_KASUMIKIRI 5, NJ_KIRIKAGE 3, NJ_BUNSINJYUTSU 10]
+    main_skills: [NJ_KUNAI, NJ_SYURIKEN, NJ_UTSUSEMI, NJ_NEN]
+    values: sourced
+    sources: ["https://irowiki.org/wiki/Ninja"]
+    note: "來源數值：99 級 STR 90、VIT 90、INT 20、DEX 40。來源認為忍術練功最快；自動打怪選投擲，因為忍術詠唱久、容易被打斷，還要耗屬性石。"
+  - jobs: [ninja]
+    key: magic
+    style: 忍術
+    name: INT+DEX+VIT
+    for: "單人打怪，火炎陣與爆炎龍打一群"
+    default: false
+    order: [dex 20, int 40, vit 20, dex 40, int 60, dex 60, int 80, vit 30, dex 80, int 90, vit 50, dex 90]
+    skills: [NV_BASIC 9, NJ_NINPOU 1, NJ_KOUENKA 5, NJ_HYOUSENSOU 5, NJ_KAENSIN 7, NJ_NINPOU 10, NJ_BAKUENRYU 5, NJ_KAENSIN 10, NJ_TATAMIGAESHI 1, NJ_SHADOWJUMP 5, NJ_UTSUSEMI 5, NJ_HUUJIN 5, NJ_RAIGEKISAI 5, NJ_KAMAITACHI 5, NJ_HYOUSENSOU 10, NJ_NEN 3]
+    main_skills: [NJ_KAENSIN, NJ_BAKUENRYU, NJ_KOUENKA, NJ_HYOUSENSOU, NJ_UTSUSEMI]
+    values: sourced
+    sources: ["https://irowiki.org/wiki/Ninja", "https://irowiki.org/classic/Ninja"]
+    note: "來源數值：99 級 INT 90、DEX 90、VIT 50，並說這型練功最快。NJ_KAENSIN、NJ_BAKUENRYU、NJ_KAMAITACHI 要屬性石。舊版（復興前）是 INT 95、DEX 99。"
+  - jobs: [ninja]
+    key: melee
+    style: 近戰
+    name: STR+AGI+DEX
+    for: "單人打單隻，霧裡砍劈接隱身攻擊"
+    default: false
+    order: [str 20, agi 20, dex 20, str 40, agi 40, dex 30, str 60, agi 60, dex 40, str 80, agi 80, dex 50, str 90, luk 30, int 15]
+    skills: [NV_BASIC 9, NJ_TATAMIGAESHI 1, NJ_SHADOWJUMP 1, NJ_KASUMIKIRI 5, NJ_KIRIKAGE 5, NJ_KASUMIKIRI 10, NJ_SHADOWJUMP 5, NJ_UTSUSEMI 5, NJ_NINPOU 5, NJ_NEN 5, NJ_BUNSINJYUTSU 10, NJ_TOBIDOUGU 5, NJ_SYURIKEN 5, NJ_KUNAI 5, NJ_TOBIDOUGU 10, NJ_HUUMA 3]
+    main_skills: [NJ_KASUMIKIRI, NJ_KIRIKAGE, NJ_UTSUSEMI]
+    values: sourced
+    sources: ["https://irowiki.org/wiki/Ninja"]
+    note: "來源數值：99 級 STR 90、AGI 80、INT 15、DEX 50、LUK 30。來源說這型最難練，沒有範圍技。"
+  - jobs: [kagerou]
+    key: throwing
+    style: 投擲
+    name: STR+DEX+AGI+VIT
+    for: "單人打怪，炸彈飛刀與八方飛刀清場"
+    default: true
+    order: [dex 20, str 40, vit 20, dex 30, str 60, int 20, vit 40, dex 40, str 80, vit 70, str 90, vit 90, str 110, dex 80, agi 50, dex 100, str 120, agi 80, int 50, dex 110, vit 100, luk 50, agi 100, int 80, luk 80]
+    skills: [NV_BASIC 9, NJ_TOBIDOUGU 1, NJ_SYURIKEN 5, NJ_KUNAI 5, NJ_TOBIDOUGU 10, NJ_TATAMIGAESHI 1, NJ_SHADOWJUMP 5, NJ_UTSUSEMI 5, NJ_NINPOU 5, NJ_NEN 5, NJ_HUUMA 5, NJ_SYURIKEN 10, NJ_KASUMIKIRI 5, NJ_KIRIKAGE 3, NJ_BUNSINJYUTSU 10, KO_BAKURETSU 5, KO_HAPPOKUNAI 5, KO_IZAYOI 5, KO_HUUMARANKA 10, KO_ZANZOU 5, KG_KAGEHUMI 2, KG_KYOMU 3, KG_KAGEMUSYA 5, KG_KAGEHUMI 5, KG_KYOMU 5, KO_KAHU_ENTEN 1, KO_HYOUHU_HUBUKI 1, KO_KAZEHU_SEIRAN 1, KO_DOHU_KOUKAI 1, KO_KAIHOU 1, KO_ZENKAI 1, KO_RIGHT 5, KO_LEFT 5, KO_GENWAKU 5, KO_KYOUGAKU 3]
+    main_skills: [KO_BAKURETSU, KO_HAPPOKUNAI, KO_HUUMARANKA, KO_IZAYOI]
+    values: sourced
+    sources: ["https://irowiki.org/wiki/Oboro", "https://www.ptt.cc/bbs/RO/M.1547420894.A.CE5.html"]
+    note: "來源範圍：STR 90～110、AGI 80～100、VIT 80～100、INT 1～80、DEX 80～100、LUK 1～80；多出的點把 STR、DEX 各加 10。風魔技能要裝風魔飛鏢。NJ_TOBIDOUGU 要點滿，會影響炸彈飛刀。"
+  - jobs: [kagerou]
+    key: magic
+    style: 忍術
+    name: INT+DEX+VIT+AGI
+    for: "單人打怪，十六夜縮短詠唱後放忍術"
+    default: false
+    order: [dex 20, int 40, vit 20, dex 40, int 60, dex 60, int 80, vit 30, dex 80, int 90, vit 50, dex 90, int 110, dex 110, vit 80, int 120, agi 50, luk 40, vit 100, agi 80, dex 120, luk 70, agi 110, str 40]
+    skills: [NV_BASIC 9, NJ_NINPOU 1, NJ_KOUENKA 5, NJ_HYOUSENSOU 5, NJ_KAENSIN 7, NJ_NINPOU 10, NJ_BAKUENRYU 5, NJ_KAENSIN 10, NJ_TATAMIGAESHI 1, NJ_SHADOWJUMP 5, NJ_UTSUSEMI 5, NJ_HUUJIN 5, NJ_RAIGEKISAI 5, NJ_KAMAITACHI 5, NJ_HYOUSENSOU 10, NJ_NEN 3, KO_IZAYOI 5, KO_KAHU_ENTEN 1, KO_HYOUHU_HUBUKI 1, KO_KAZEHU_SEIRAN 1, KO_DOHU_KOUKAI 1, KO_KAIHOU 1, KO_ZENKAI 1, NJ_KOUENKA 10, KO_MEIKYOUSISUI 5, NJ_NEN 5, KO_ZANZOU 5, KG_KAGEHUMI 2, KG_KYOMU 3, KG_KAGEMUSYA 5, KG_KAGEHUMI 5, KG_KYOMU 5, KO_RIGHT 5, KO_LEFT 5, KO_GENWAKU 5, KO_KYOUGAKU 5, KO_JYUSATSU 5, NJ_HUUJIN 6]
+    main_skills: [KO_IZAYOI, NJ_BAKUENRYU, NJ_KAENSIN, NJ_KOUENKA, KO_KAHU_ENTEN]
+    values: sourced
+    sources: ["https://irowiki.org/wiki/Oboro"]
+    note: "來源範圍：INT 100～120、VIT 80～100、DEX 1～110、AGI 1～90、LUK 30～60；多出的點略超過範圍。補了幾點忍者技能，這一階的點數才用得完。"
+  - jobs: [kagerou]
+    key: melee
+    style: 近戰
+    name: STR+AGI+DEX+VIT
+    for: "單人打單隻，幽冥十字斬"
+    default: false
+    order: [str 20, agi 20, dex 20, str 40, agi 40, dex 30, str 60, agi 60, dex 40, str 80, agi 80, dex 50, str 90, luk 30, int 15, str 110, vit 60, agi 100, dex 80, str 120, vit 90, int 50, luk 60, dex 100, vit 100, agi 110, luk 90, int 60]
+    skills: [NV_BASIC 9, NJ_TATAMIGAESHI 1, NJ_SHADOWJUMP 1, NJ_KASUMIKIRI 5, NJ_KIRIKAGE 5, NJ_KASUMIKIRI 10, NJ_SHADOWJUMP 5, NJ_UTSUSEMI 5, NJ_NINPOU 5, NJ_NEN 5, NJ_BUNSINJYUTSU 10, NJ_TOBIDOUGU 5, NJ_SYURIKEN 5, NJ_KUNAI 5, NJ_TOBIDOUGU 10, NJ_HUUMA 3, KO_YAMIKUMO 1, KO_JYUMONJIKIRI 10, KO_RIGHT 5, KO_LEFT 5, KO_IZAYOI 5, KO_ZANZOU 5, KG_KAGEHUMI 2, KG_KYOMU 3, KG_KAGEMUSYA 5, KG_KAGEHUMI 5, KG_KYOMU 5, KO_SETSUDAN 5, KO_KAHU_ENTEN 1, KO_HYOUHU_HUBUKI 1, KO_KAZEHU_SEIRAN 1, KO_DOHU_KOUKAI 1, KO_KAIHOU 1, KO_ZENKAI 1, KO_BAKURETSU 5, KO_HAPPOKUNAI 2, KO_GENWAKU 5]
+    main_skills: [KO_JYUMONJIKIRI, KO_YAMIKUMO, KO_IZAYOI]
+    values: inferred
+    sources: ["https://irowiki.org/wiki/Oboro", "https://divine-pride.net/database/skill/3004"]
+    note: "沒有找到幽冥十字斬的配點攻略，數值自行推算。來源另有一擊必殺型（STR、VIT 100～120），偏對人，不列。"
+  - jobs: [shinkiro]
+    key: throwing
+    style: 投擲
+    name: STR+DEX+AGI+VIT
+    for: "單人打怪，丟飛刀打一片，怪靠近時補詭影系"
+    default: true
+    order: [dex 20, str 40, vit 20, dex 30, str 60, int 20, vit 40, dex 40, str 80, vit 70, str 90, vit 90, str 110, dex 80, agi 50, dex 100, str 120, agi 80, int 50, dex 110, vit 100, luk 50, agi 100, int 80, luk 80]
+    traits: [pow 60, con 40, pow 110, con 110, sta 72]
+    skills: [NV_BASIC 9, NJ_TOBIDOUGU 1, NJ_SYURIKEN 5, NJ_KUNAI 5, NJ_TOBIDOUGU 10, NJ_TATAMIGAESHI 1, NJ_SHADOWJUMP 5, NJ_UTSUSEMI 5, NJ_NINPOU 5, NJ_NEN 5, NJ_HUUMA 5, NJ_SYURIKEN 10, NJ_KASUMIKIRI 5, NJ_KIRIKAGE 3, NJ_BUNSINJYUTSU 10, KO_BAKURETSU 5, KO_HAPPOKUNAI 5, KO_IZAYOI 5, KO_HUUMARANKA 10, KO_ZANZOU 5, KG_KAGEHUMI 2, KG_KYOMU 3, KG_KAGEMUSYA 5, KG_KAGEHUMI 5, KG_KYOMU 5, KO_KAHU_ENTEN 1, KO_HYOUHU_HUBUKI 1, KO_KAZEHU_SEIRAN 1, KO_DOHU_KOUKAI 1, KO_KAIHOU 1, KO_ZENKAI 1, KO_RIGHT 5, KO_LEFT 5, KO_GENWAKU 5, KO_KYOUGAKU 3, SS_SHINKIROU 1, SS_KUNAIWAIKYOKU 10, SS_KUNAIKAITEN 5, SS_KUNAIKUSSETSU 5, SS_HITOUAKUMU 1, SS_KAGEGARI 10, SS_KAGENOMAI 10, SS_KAGEGISSEN 10, SS_KAGEAKUMU 1, SS_KUNAIKUSSETSU 10, SS_AKUMUKESU 1]
+    main_skills: [SS_KUNAIWAIKYOKU, SS_KUNAIKAITEN, SS_HITOUAKUMU, SS_KAGEGARI]
+    values: sourced
+    sources: ["https://wiki.muhro.eu/Ranged_Shinkiro_Guide_by_Hurt_Locker", "https://wiki.muhro.eu/Shinkiro", "https://irowiki.org/wiki/Shinkiro"]
+    note: "來源數值：STR 120、AGI 90、VIT 90、INT 90、DEX 110、LUK 50～60，POW 105、CON 105。這裡 INT 80、LUK 80，和前一階接得上。來源是私服 MuhRO。來源四轉先點飛刀招，這裡一樣；飛刀在普隆德拉武器店（prt_in 162 139）買得到，一把 30 Zeny。"
+  - jobs: [shinkiro]
+    key: magic
+    style: 忍術
+    name: INT+DEX+AGI+VIT
+    for: "單人打怪，暗戰砲與火焰砲輪流放"
+    default: false
+    order: [dex 20, int 40, vit 20, dex 40, int 60, dex 60, int 80, vit 30, dex 80, int 90, vit 50, dex 90, int 110, dex 110, vit 80, int 120, agi 50, luk 40, vit 100, agi 80, dex 120, luk 70, agi 110, str 40]
+    traits: [spl 60, con 40, spl 110, con 110, wis 72]
+    skills: [NV_BASIC 9, NJ_NINPOU 1, NJ_KOUENKA 5, NJ_HYOUSENSOU 5, NJ_KAENSIN 7, NJ_NINPOU 10, NJ_BAKUENRYU 5, NJ_KAENSIN 10, NJ_TATAMIGAESHI 1, NJ_SHADOWJUMP 5, NJ_UTSUSEMI 5, NJ_HUUJIN 5, NJ_RAIGEKISAI 5, NJ_KAMAITACHI 5, NJ_HYOUSENSOU 10, NJ_NEN 3, KO_IZAYOI 5, KO_KAHU_ENTEN 1, KO_HYOUHU_HUBUKI 1, KO_KAZEHU_SEIRAN 1, KO_DOHU_KOUKAI 1, KO_KAIHOU 1, KO_ZENKAI 1, NJ_KOUENKA 10, KO_MEIKYOUSISUI 5, NJ_NEN 5, KO_ZANZOU 5, KG_KAGEHUMI 2, KG_KYOMU 3, KG_KAGEMUSYA 5, KG_KAGEHUMI 5, KG_KYOMU 5, KO_RIGHT 5, KO_LEFT 5, KO_GENWAKU 5, KO_KYOUGAKU 5, KO_JYUSATSU 5, NJ_HUUJIN 6, SS_SHINKIROU 1, SS_ANTENPOU 10, SS_SEKIENHOU 10, SS_KINRYUUHOU 5, SS_RAIDENPOU 5, SS_REIKETSUHOU 5, SS_ANKOKURYUUAKUMU 1, SS_FOUR_CHARM 1, SS_KINRYUUHOU 10, SS_AKUMUKESU 1, SS_RAIDENPOU 10, SS_REIKETSUHOU 10, SS_TOKEDASU 5]
+    main_skills: [SS_ANTENPOU, SS_SEKIENHOU, SS_ANKOKURYUUAKUMU, KO_IZAYOI]
+    values: sourced
+    sources: ["https://wiki.muhro.eu/Dark_Flame_Master_Shiranui_Luxury_Sub-Guide_by_Sophie/Joan", "https://wiki.muhro.eu/Shinkiro", "https://irowiki.org/wiki/Shinkiro"]
+    note: "來源範圍：AGI 80～130、VIT 84～130、INT 100～120、DEX 0～110、LUK 93～100，SPL、CON 90～110。這裡 LUK 只到 70、DEX 到 120。砲擊要消耗符咒道具。來源是私服 MuhRO，作者也說還沒寫完。"
+  - jobs: [shinkiro]
+    key: melee
+    style: 近戰
+    name: STR+AGI+DEX+VIT
+    for: "單人打怪，詭影狩獵接舞動、閃光"
+    default: false
+    order: [str 20, agi 20, dex 20, str 40, agi 40, dex 30, str 60, agi 60, dex 40, str 80, agi 80, dex 50, str 90, luk 30, int 15, str 110, vit 60, agi 100, dex 80, str 120, vit 90, int 50, luk 60, dex 100, vit 100, agi 110, luk 90, int 60]
+    traits: [pow 60, con 40, pow 110, con 110, sta 72]
+    skills: [NV_BASIC 9, NJ_TATAMIGAESHI 1, NJ_SHADOWJUMP 1, NJ_KASUMIKIRI 5, NJ_KIRIKAGE 5, NJ_KASUMIKIRI 10, NJ_SHADOWJUMP 5, NJ_UTSUSEMI 5, NJ_NINPOU 5, NJ_NEN 5, NJ_BUNSINJYUTSU 10, NJ_TOBIDOUGU 5, NJ_SYURIKEN 5, NJ_KUNAI 5, NJ_TOBIDOUGU 10, NJ_HUUMA 3, KO_YAMIKUMO 1, KO_JYUMONJIKIRI 10, KO_RIGHT 5, KO_LEFT 5, KO_IZAYOI 5, KO_ZANZOU 5, KG_KAGEHUMI 2, KG_KYOMU 3, KG_KAGEMUSYA 5, KG_KAGEHUMI 5, KG_KYOMU 5, KO_SETSUDAN 5, KO_KAHU_ENTEN 1, KO_HYOUHU_HUBUKI 1, KO_KAZEHU_SEIRAN 1, KO_DOHU_KOUKAI 1, KO_KAIHOU 1, KO_ZENKAI 1, KO_BAKURETSU 5, KO_HAPPOKUNAI 2, KO_GENWAKU 5, SS_SHINKIROU 1, SS_KAGEGARI 10, SS_KAGENOMAI 10, SS_KAGEGISSEN 10, SS_KAGEAKUMU 1, SS_AKUMUKESU 1, SS_SHIMIRU 5, SS_TOKEDASU 5, SS_FOUR_CHARM 1, SS_KUNAIWAIKYOKU 10, SS_KUNAIKAITEN 5]
+    main_skills: [SS_KAGEGARI, SS_KAGENOMAI, SS_KAGEGISSEN, SS_KAGEAKUMU]
+    values: inferred
+    sources: ["https://wiki.muhro.eu/Shinkiro", "https://irowiki.org/wiki/Shinkiro"]
+    note: "來源只寫詭影系技能吃 POW，沒有配點攻略，數值自行推算。"
+  - jobs: [oboro]
+    key: throwing
+    style: 投擲
+    name: STR+DEX+AGI+VIT
+    for: "單人打怪，炸彈飛刀與八方飛刀清場"
+    default: true
+    order: [dex 20, str 40, vit 20, dex 30, str 60, int 20, vit 40, dex 40, str 80, vit 70, str 90, vit 90, str 110, dex 80, agi 50, dex 100, str 120, agi 80, int 50, dex 110, vit 100, luk 50, agi 100, int 80, luk 80]
+    skills: [NV_BASIC 9, NJ_TOBIDOUGU 1, NJ_SYURIKEN 5, NJ_KUNAI 5, NJ_TOBIDOUGU 10, NJ_TATAMIGAESHI 1, NJ_SHADOWJUMP 5, NJ_UTSUSEMI 5, NJ_NINPOU 5, NJ_NEN 5, NJ_HUUMA 5, NJ_SYURIKEN 10, NJ_KASUMIKIRI 5, NJ_KIRIKAGE 3, NJ_BUNSINJYUTSU 10, KO_BAKURETSU 5, KO_HAPPOKUNAI 5, KO_IZAYOI 5, KO_HUUMARANKA 10, KO_GENWAKU 1, OB_ZANGETSU 5, OB_AKAITSUKI 5, OB_OBOROGENSOU 5, KO_ZANZOU 5, KO_KAHU_ENTEN 1, KO_HYOUHU_HUBUKI 1, KO_KAZEHU_SEIRAN 1, KO_DOHU_KOUKAI 1, KO_KAIHOU 1, KO_ZENKAI 1, KO_RIGHT 5, KO_LEFT 5, KO_GENWAKU 5, KO_KYOUGAKU 3]
+    main_skills: [KO_BAKURETSU, KO_HAPPOKUNAI, KO_HUUMARANKA, KO_IZAYOI]
+    values: sourced
+    sources: ["https://irowiki.org/wiki/Oboro", "https://www.ptt.cc/bbs/RO/M.1547420894.A.CE5.html"]
+    note: "來源範圍：STR 90～110、AGI 80～100、VIT 80～100、INT 1～80、DEX 80～100、LUK 1～80；多出的點把 STR、DEX 各加 10。風魔技能要裝風魔飛鏢。NJ_TOBIDOUGU 要點滿，會影響炸彈飛刀。"
+  - jobs: [oboro]
+    key: magic
+    style: 忍術
+    name: INT+DEX+VIT+AGI
+    for: "單人打怪，十六夜縮短詠唱後放忍術"
+    default: false
+    order: [dex 20, int 40, vit 20, dex 40, int 60, dex 60, int 80, vit 30, dex 80, int 90, vit 50, dex 90, int 110, dex 110, vit 80, int 120, agi 50, luk 40, vit 100, agi 80, dex 120, luk 70, agi 110, str 40]
+    skills: [NV_BASIC 9, NJ_NINPOU 1, NJ_KOUENKA 5, NJ_HYOUSENSOU 5, NJ_KAENSIN 7, NJ_NINPOU 10, NJ_BAKUENRYU 5, NJ_KAENSIN 10, NJ_TATAMIGAESHI 1, NJ_SHADOWJUMP 5, NJ_UTSUSEMI 5, NJ_HUUJIN 5, NJ_RAIGEKISAI 5, NJ_KAMAITACHI 5, NJ_HYOUSENSOU 10, NJ_NEN 3, KO_IZAYOI 5, KO_KAHU_ENTEN 1, KO_HYOUHU_HUBUKI 1, KO_KAZEHU_SEIRAN 1, KO_DOHU_KOUKAI 1, KO_KAIHOU 1, KO_ZENKAI 1, NJ_KOUENKA 10, KO_GENWAKU 1, OB_ZANGETSU 5, KO_MEIKYOUSISUI 5, NJ_NEN 5, OB_AKAITSUKI 5, OB_OBOROGENSOU 5, KO_ZANZOU 5, KO_RIGHT 5, KO_LEFT 5, KO_GENWAKU 5, KO_KYOUGAKU 5, KO_JYUSATSU 5, NJ_HUUJIN 6]
+    main_skills: [KO_IZAYOI, NJ_BAKUENRYU, NJ_KAENSIN, NJ_KOUENKA, KO_KAHU_ENTEN]
+    values: sourced
+    sources: ["https://irowiki.org/wiki/Oboro"]
+    note: "來源範圍：INT 100～120、VIT 80～100、DEX 1～110、AGI 1～90、LUK 30～60；多出的點略超過範圍。補了幾點忍者技能，這一階的點數才用得完。"
+  - jobs: [oboro]
+    key: melee
+    style: 近戰
+    name: STR+AGI+DEX+VIT
+    for: "單人打單隻，幽冥十字斬"
+    default: false
+    order: [str 20, agi 20, dex 20, str 40, agi 40, dex 30, str 60, agi 60, dex 40, str 80, agi 80, dex 50, str 90, luk 30, int 15, str 110, vit 60, agi 100, dex 80, str 120, vit 90, int 50, luk 60, dex 100, vit 100, agi 110, luk 90, int 60]
+    skills: [NV_BASIC 9, NJ_TATAMIGAESHI 1, NJ_SHADOWJUMP 1, NJ_KASUMIKIRI 5, NJ_KIRIKAGE 5, NJ_KASUMIKIRI 10, NJ_SHADOWJUMP 5, NJ_UTSUSEMI 5, NJ_NINPOU 5, NJ_NEN 5, NJ_BUNSINJYUTSU 10, NJ_TOBIDOUGU 5, NJ_SYURIKEN 5, NJ_KUNAI 5, NJ_TOBIDOUGU 10, NJ_HUUMA 3, KO_YAMIKUMO 1, KO_JYUMONJIKIRI 10, KO_RIGHT 5, KO_LEFT 5, KO_IZAYOI 5, KO_GENWAKU 1, OB_ZANGETSU 5, OB_AKAITSUKI 5, OB_OBOROGENSOU 5, KO_ZANZOU 5, KO_SETSUDAN 5, KO_KAHU_ENTEN 1, KO_HYOUHU_HUBUKI 1, KO_KAZEHU_SEIRAN 1, KO_DOHU_KOUKAI 1, KO_KAIHOU 1, KO_ZENKAI 1, KO_BAKURETSU 5, KO_HAPPOKUNAI 2, KO_GENWAKU 5]
+    main_skills: [KO_JYUMONJIKIRI, KO_YAMIKUMO, KO_IZAYOI]
+    values: inferred
+    sources: ["https://irowiki.org/wiki/Oboro", "https://divine-pride.net/database/skill/3004"]
+    note: "沒有找到幽冥十字斬的配點攻略，數值自行推算。來源另有一擊必殺型（STR、VIT 100～120），偏對人，不列。"
+  - jobs: [shiranui]
+    key: throwing
+    style: 投擲
+    name: STR+DEX+AGI+VIT
+    for: "單人打怪，丟飛刀打一片，怪靠近時補詭影系"
+    default: true
+    order: [dex 20, str 40, vit 20, dex 30, str 60, int 20, vit 40, dex 40, str 80, vit 70, str 90, vit 90, str 110, dex 80, agi 50, dex 100, str 120, agi 80, int 50, dex 110, vit 100, luk 50, agi 100, int 80, luk 80]
+    traits: [pow 60, con 40, pow 110, con 110, sta 72]
+    skills: [NV_BASIC 9, NJ_TOBIDOUGU 1, NJ_SYURIKEN 5, NJ_KUNAI 5, NJ_TOBIDOUGU 10, NJ_TATAMIGAESHI 1, NJ_SHADOWJUMP 5, NJ_UTSUSEMI 5, NJ_NINPOU 5, NJ_NEN 5, NJ_HUUMA 5, NJ_SYURIKEN 10, NJ_KASUMIKIRI 5, NJ_KIRIKAGE 3, NJ_BUNSINJYUTSU 10, KO_BAKURETSU 5, KO_HAPPOKUNAI 5, KO_IZAYOI 5, KO_HUUMARANKA 10, KO_GENWAKU 1, OB_ZANGETSU 5, OB_AKAITSUKI 5, OB_OBOROGENSOU 5, KO_ZANZOU 5, KO_KAHU_ENTEN 1, KO_HYOUHU_HUBUKI 1, KO_KAZEHU_SEIRAN 1, KO_DOHU_KOUKAI 1, KO_KAIHOU 1, KO_ZENKAI 1, KO_RIGHT 5, KO_LEFT 5, KO_GENWAKU 5, KO_KYOUGAKU 3, SS_SHINKIROU 1, SS_KUNAIWAIKYOKU 10, SS_KUNAIKAITEN 5, SS_KUNAIKUSSETSU 5, SS_HITOUAKUMU 1, SS_KAGEGARI 10, SS_KAGENOMAI 10, SS_KAGEGISSEN 10, SS_KAGEAKUMU 1, SS_KUNAIKUSSETSU 10, SS_AKUMUKESU 1]
+    main_skills: [SS_KUNAIWAIKYOKU, SS_KUNAIKAITEN, SS_HITOUAKUMU, SS_KAGEGARI]
+    values: sourced
+    sources: ["https://wiki.muhro.eu/Ranged_Shinkiro_Guide_by_Hurt_Locker", "https://wiki.muhro.eu/Shinkiro", "https://irowiki.org/wiki/Shiranui"]
+    note: "來源數值：STR 120、AGI 90、VIT 90、INT 90、DEX 110、LUK 50～60，POW 105、CON 105。這裡 INT 80、LUK 80，和前一階接得上。來源是私服 MuhRO。來源四轉先點飛刀招，這裡一樣；飛刀在普隆德拉武器店（prt_in 162 139）買得到，一把 30 Zeny。"
+  - jobs: [shiranui]
+    key: magic
+    style: 忍術
+    name: INT+DEX+AGI+VIT
+    for: "單人打怪，暗戰砲與火焰砲輪流放"
+    default: false
+    order: [dex 20, int 40, vit 20, dex 40, int 60, dex 60, int 80, vit 30, dex 80, int 90, vit 50, dex 90, int 110, dex 110, vit 80, int 120, agi 50, luk 40, vit 100, agi 80, dex 120, luk 70, agi 110, str 40]
+    traits: [spl 60, con 40, spl 110, con 110, wis 72]
+    skills: [NV_BASIC 9, NJ_NINPOU 1, NJ_KOUENKA 5, NJ_HYOUSENSOU 5, NJ_KAENSIN 7, NJ_NINPOU 10, NJ_BAKUENRYU 5, NJ_KAENSIN 10, NJ_TATAMIGAESHI 1, NJ_SHADOWJUMP 5, NJ_UTSUSEMI 5, NJ_HUUJIN 5, NJ_RAIGEKISAI 5, NJ_KAMAITACHI 5, NJ_HYOUSENSOU 10, NJ_NEN 3, KO_IZAYOI 5, KO_KAHU_ENTEN 1, KO_HYOUHU_HUBUKI 1, KO_KAZEHU_SEIRAN 1, KO_DOHU_KOUKAI 1, KO_KAIHOU 1, KO_ZENKAI 1, NJ_KOUENKA 10, KO_GENWAKU 1, OB_ZANGETSU 5, KO_MEIKYOUSISUI 5, NJ_NEN 5, OB_AKAITSUKI 5, OB_OBOROGENSOU 5, KO_ZANZOU 5, KO_RIGHT 5, KO_LEFT 5, KO_GENWAKU 5, KO_KYOUGAKU 5, KO_JYUSATSU 5, NJ_HUUJIN 6, SS_SHINKIROU 1, SS_ANTENPOU 10, SS_SEKIENHOU 10, SS_KINRYUUHOU 5, SS_RAIDENPOU 5, SS_REIKETSUHOU 5, SS_ANKOKURYUUAKUMU 1, SS_FOUR_CHARM 1, SS_KINRYUUHOU 10, SS_AKUMUKESU 1, SS_RAIDENPOU 10, SS_REIKETSUHOU 10, SS_TOKEDASU 5]
+    main_skills: [SS_ANTENPOU, SS_SEKIENHOU, SS_ANKOKURYUUAKUMU, KO_IZAYOI]
+    values: sourced
+    sources: ["https://wiki.muhro.eu/Dark_Flame_Master_Shiranui_Luxury_Sub-Guide_by_Sophie/Joan", "https://wiki.muhro.eu/Shinkiro", "https://irowiki.org/wiki/Shiranui"]
+    note: "來源範圍：AGI 80～130、VIT 84～130、INT 100～120、DEX 0～110、LUK 93～100，SPL、CON 90～110。這裡 LUK 只到 70、DEX 到 120。砲擊要消耗符咒道具。來源是私服 MuhRO，作者也說還沒寫完。"
+  - jobs: [shiranui]
+    key: melee
+    style: 近戰
+    name: STR+AGI+DEX+VIT
+    for: "單人打怪，詭影狩獵接舞動、閃光"
+    default: false
+    order: [str 20, agi 20, dex 20, str 40, agi 40, dex 30, str 60, agi 60, dex 40, str 80, agi 80, dex 50, str 90, luk 30, int 15, str 110, vit 60, agi 100, dex 80, str 120, vit 90, int 50, luk 60, dex 100, vit 100, agi 110, luk 90, int 60]
+    traits: [pow 60, con 40, pow 110, con 110, sta 72]
+    skills: [NV_BASIC 9, NJ_TATAMIGAESHI 1, NJ_SHADOWJUMP 1, NJ_KASUMIKIRI 5, NJ_KIRIKAGE 5, NJ_KASUMIKIRI 10, NJ_SHADOWJUMP 5, NJ_UTSUSEMI 5, NJ_NINPOU 5, NJ_NEN 5, NJ_BUNSINJYUTSU 10, NJ_TOBIDOUGU 5, NJ_SYURIKEN 5, NJ_KUNAI 5, NJ_TOBIDOUGU 10, NJ_HUUMA 3, KO_YAMIKUMO 1, KO_JYUMONJIKIRI 10, KO_RIGHT 5, KO_LEFT 5, KO_IZAYOI 5, KO_GENWAKU 1, OB_ZANGETSU 5, OB_AKAITSUKI 5, OB_OBOROGENSOU 5, KO_ZANZOU 5, KO_SETSUDAN 5, KO_KAHU_ENTEN 1, KO_HYOUHU_HUBUKI 1, KO_KAZEHU_SEIRAN 1, KO_DOHU_KOUKAI 1, KO_KAIHOU 1, KO_ZENKAI 1, KO_BAKURETSU 5, KO_HAPPOKUNAI 2, KO_GENWAKU 5, SS_SHINKIROU 1, SS_KAGEGARI 10, SS_KAGENOMAI 10, SS_KAGEGISSEN 10, SS_KAGEAKUMU 1, SS_AKUMUKESU 1, SS_SHIMIRU 5, SS_TOKEDASU 5, SS_FOUR_CHARM 1, SS_KUNAIWAIKYOKU 10, SS_KUNAIKAITEN 5]
+    main_skills: [SS_KAGEGARI, SS_KAGENOMAI, SS_KAGEGISSEN, SS_KAGEAKUMU]
+    values: inferred
+    sources: ["https://wiki.muhro.eu/Shinkiro", "https://irowiki.org/wiki/Shiranui"]
+    note: "來源只寫詭影系技能吃 POW，沒有配點攻略，數值自行推算。"
+  - jobs: [gunslinger]
+    key: gatling
+    style: 格林
+    name: DEX+AGI+INT
+    for: "單人打怪，普攻為主；55 級前先用手槍"
+    default: false
+    order: [dex 30, agi 30, dex 50, agi 50, int 20, dex 70, agi 70, dex 90, int 40, agi 90, vit 20]
+    skills: [NV_BASIC 9, GS_SINGLEACTION 1, GS_CHAINACTION 5, GS_SNAKEEYE 3, GS_RAPIDSHOWER 7, GS_CHAINACTION 10, GS_SNAKEEYE 10, GS_DESPERADO 5, GS_GATLINGFEVER 10, GS_GLITTERING 5, GS_INCREASING 1, GS_SINGLEACTION 10, GS_ADJUSTMENT 1, GS_MADNESSCANCEL 1, GS_RAPIDSHOWER 10, GS_DESPERADO 10, GS_TRIPLEACTION 1]
+    main_skills: [GS_GATLINGFEVER, GS_INCREASING, GS_TRIPLEACTION]
+    values: inferred
+    sources: ["https://irowiki.org/wiki/Gunslinger", "https://irowiki.org/classic/Gunslinger"]
+    note: "來源爆擊普攻型是 AGI 90、DEX 90、LUK 60，合計超過 99 級的 1273 點；這裡把 LUK 換成 INT、VIT 維持 SP。來源提醒普攻一次只打一隻，練功較慢。最早能裝的格林機槍要 55 級；五連擊只有拿手槍才放得出來，是 55 級以前用的。"
+  - jobs: [gunslinger]
+    key: pistol
+    style: 手槍
+    name: DEX+AGI+INT
+    for: "單人打怪，五連擊與亡命之徒"
+    default: true
+    order: [dex 30, agi 30, dex 50, agi 50, int 20, dex 70, agi 70, dex 90, int 40, agi 90, vit 20]
+    skills: [NV_BASIC 9, GS_SINGLEACTION 1, GS_CHAINACTION 5, GS_SNAKEEYE 3, GS_RAPIDSHOWER 10, GS_CHAINACTION 10, GS_SNAKEEYE 10, GS_DESPERADO 10, GS_GLITTERING 5, GS_INCREASING 1, GS_TRIPLEACTION 1, GS_SINGLEACTION 10, GS_ADJUSTMENT 1, GS_MADNESSCANCEL 1, GS_BULLSEYE 1, GS_TRACKING 9]
+    main_skills: [GS_CHAINACTION, GS_RAPIDSHOWER, GS_DESPERADO, GS_INCREASING]
+    values: inferred
+    sources: ["https://irowiki.org/wiki/Gunslinger", "https://irowiki.org/classic/Gunslinger"]
+    note: "來源的亡命之徒型是 VIT 90、INT 60、DEX 90（合計超過點數上限）；單人改用復興前的 DEX+AGI 型，比較不耗 SP。格林機關槍最早 55 級才能裝，商店賣的要 106 級，所以這一型是預設；轉職送的來福槍用不了五連擊，先換左輪手槍。"
+  - jobs: [gunslinger]
+    key: shotgun
+    style: 霰彈
+    name: DEX+VIT+INT
+    for: "單人打一群，用火力全開"
+    default: false
+    order: [dex 30, vit 20, int 20, dex 50, vit 40, int 30, dex 70, vit 60, int 40, dex 80, vit 80, dex 90, int 50, vit 90]
+    skills: [NV_BASIC 9, GS_SINGLEACTION 5, GS_SPREADATTACK 10, GS_SNAKEEYE 10, GS_DUST 3, GS_FULLBUSTER 10, GS_GLITTERING 5, GS_INCREASING 1, GS_SINGLEACTION 10, GS_TRACKING 7, GS_DISARM 1, GS_DUST 10, GS_GROUNDDRIFT 1, GS_CHAINACTION 3, GS_ADJUSTMENT 1]
+    main_skills: [GS_SPREADATTACK, GS_FULLBUSTER, GS_INCREASING]
+    values: sourced
+    sources: ["https://irowiki.org/wiki/Gunslinger"]
+    note: "來源數值：99 級 DEX 90、VIT 90、INT 60，合計超過 1273 點，INT 降到 50。"
+  - jobs: [rebellion]
+    key: gatling
+    style: 格林
+    name: DEX+AGI+VIT
+    for: "單人打怪，用圓桌舞蹈清周圍"
+    default: false
+    order: [dex 30, agi 30, dex 50, agi 50, int 20, dex 70, agi 70, dex 90, int 40, agi 90, vit 20, dex 110, agi 100, vit 60, dex 120, luk 40, vit 80, agi 110, luk 60, vit 100, str 50, luk 70, str 120]
+    skills: [NV_BASIC 9, GS_SINGLEACTION 1, GS_CHAINACTION 5, GS_SNAKEEYE 3, GS_RAPIDSHOWER 7, GS_CHAINACTION 10, GS_SNAKEEYE 10, GS_DESPERADO 5, GS_GATLINGFEVER 10, GS_GLITTERING 5, GS_INCREASING 1, GS_SINGLEACTION 10, GS_ADJUSTMENT 1, GS_MADNESSCANCEL 1, GS_RAPIDSHOWER 10, GS_DESPERADO 10, GS_TRIPLEACTION 1, RL_FIRE_RAIN 1, RL_R_TRIP 10, RL_RICHS_COIN 1, RL_FIRE_RAIN 5, RL_HEAT_BARREL 5, RL_P_ALTER 5, RL_E_CHAIN 10, RL_C_MARKER 1, RL_QD_SHOT 1, RL_FIREDANCE 10, RL_FALLEN_ANGEL 1, GS_SPREADATTACK 7, GS_GROUNDDRIFT 1, RL_H_MINE 5, RL_FLICKER 1, RL_B_TRAP 5, GS_BULLSEYE 1]
+    main_skills: [RL_R_TRIP, RL_FIRE_RAIN, GS_GATLINGFEVER, RL_E_CHAIN]
+    values: sourced
+    sources: ["https://irowiki.org/wiki/Rebellion", "https://irowiki.org/wiki/Night_Watch"]
+    note: "來源攻速型：AGI 90～120、DEX 100～120、VIT 50 以上、INT 50 以上、LUK 33 以上；並說 RL_R_TRIP 適合練功。INT 停在 40，STR 最後補到 120，配合夜行者的來源配點。"
+  - jobs: [rebellion]
+    key: pistol
+    style: 手槍
+    name: DEX+AGI+VIT
+    for: "單人打怪，殺戮暗舞加普攻"
+    default: true
+    order: [dex 30, agi 30, dex 50, agi 50, int 20, dex 70, agi 70, dex 90, int 40, agi 90, vit 20, dex 110, agi 100, vit 60, dex 120, luk 40, vit 80, agi 110, luk 60, vit 100, str 50, luk 70, str 120]
+    skills: [NV_BASIC 9, GS_SINGLEACTION 1, GS_CHAINACTION 5, GS_SNAKEEYE 3, GS_RAPIDSHOWER 10, GS_CHAINACTION 10, GS_SNAKEEYE 10, GS_DESPERADO 10, GS_GLITTERING 5, GS_INCREASING 1, GS_TRIPLEACTION 1, GS_SINGLEACTION 10, GS_ADJUSTMENT 1, GS_MADNESSCANCEL 1, GS_BULLSEYE 1, GS_TRACKING 9, RL_FIREDANCE 10, RL_FALLEN_ANGEL 1, RL_RICHS_COIN 1, RL_HEAT_BARREL 5, RL_P_ALTER 5, RL_QD_SHOT 1, RL_E_CHAIN 10, RL_C_MARKER 1, GS_PIERCINGSHOT 1, RL_MASS_SPIRAL 5, RL_AM_BLAST 5, RL_HAMMER_OF_GOD 10, RL_FLICKER 1, RL_B_TRAP 5, GS_GATLINGFEVER 1, RL_FIRE_RAIN 5, GS_TRACKING 10, GS_CRACKER 1]
+    main_skills: [RL_FIREDANCE, GS_DESPERADO, RL_FALLEN_ANGEL, GS_RAPIDSHOWER, RL_E_CHAIN]
+    values: sourced
+    sources: ["https://irowiki.org/wiki/Rebellion", "https://irowiki.org/wiki/Night_Watch"]
+    note: "數值同格林型，來源的攻速型不限武器。RL_MASS_SPIRAL、RL_AM_BLAST、RL_HAMMER_OF_GOD 要換步槍。"
+  - jobs: [rebellion]
+    key: shotgun
+    style: 霰彈
+    name: DEX+INT+VIT+AGI
+    for: "單人打單隻，強制驅逐與根源破壞"
+    default: false
+    order: [dex 30, vit 20, int 20, dex 50, vit 40, int 30, dex 70, vit 60, int 40, dex 80, vit 80, dex 90, int 50, vit 90, dex 110, int 80, agi 50, dex 120, luk 40, vit 100, int 100, agi 80, luk 70, str 60, agi 100, str 100, luk 80]
+    skills: [NV_BASIC 9, GS_SINGLEACTION 5, GS_SPREADATTACK 10, GS_SNAKEEYE 10, GS_DUST 3, GS_FULLBUSTER 10, GS_GLITTERING 5, GS_INCREASING 1, GS_SINGLEACTION 10, GS_TRACKING 7, GS_DISARM 1, GS_DUST 10, GS_GROUNDDRIFT 1, GS_CHAINACTION 3, GS_ADJUSTMENT 1, RL_S_STORM 1, RL_BANISHING_BUSTER 10, RL_SLUGSHOT 5, RL_S_STORM 5, RL_RICHS_COIN 1, RL_HEAT_BARREL 5, RL_P_ALTER 5, RL_H_MINE 5, RL_FLICKER 1, RL_C_MARKER 1, RL_D_TAIL 10, RL_QD_SHOT 1, GS_CHAINACTION 10, RL_E_CHAIN 8, RL_B_TRAP 5]
+    main_skills: [RL_BANISHING_BUSTER, RL_SLUGSHOT, RL_S_STORM, GS_SPREADATTACK]
+    values: sourced
+    sources: ["https://irowiki.org/wiki/Rebellion"]
+    note: "來源全武器型：INT 100～120、DEX 100～120、VIT 50 以上、LUK 33 以上。技能順序自行推算；RL_H_MINE、RL_D_TAIL 要換榴彈槍。"
+  - jobs: [night_watch]
+    key: gatling
+    style: 格林
+    name: DEX+STR+AGI+VIT
+    for: "單人打怪，夜裡的警惕與梅格競直擊"
+    default: false
+    order: [dex 30, agi 30, dex 50, agi 50, int 20, dex 70, agi 70, dex 90, int 40, agi 90, vit 20, dex 110, agi 100, vit 60, dex 120, luk 40, vit 80, agi 110, luk 60, vit 100, str 50, luk 70, str 120]
+    traits: [con 40, pow 60, con 100, pow 110, sta 82]
+    skills: [NV_BASIC 9, GS_SINGLEACTION 1, GS_CHAINACTION 5, GS_SNAKEEYE 3, GS_RAPIDSHOWER 7, GS_CHAINACTION 10, GS_SNAKEEYE 10, GS_DESPERADO 5, GS_GATLINGFEVER 10, GS_GLITTERING 5, GS_INCREASING 1, GS_SINGLEACTION 10, GS_ADJUSTMENT 1, GS_MADNESSCANCEL 1, GS_RAPIDSHOWER 10, GS_DESPERADO 10, GS_TRIPLEACTION 1, RL_FIRE_RAIN 1, RL_R_TRIP 10, RL_RICHS_COIN 1, RL_FIRE_RAIN 5, RL_HEAT_BARREL 5, RL_P_ALTER 5, RL_E_CHAIN 10, RL_C_MARKER 1, RL_QD_SHOT 1, RL_FIREDANCE 10, RL_FALLEN_ANGEL 1, GS_SPREADATTACK 7, GS_GROUNDDRIFT 1, RL_H_MINE 5, RL_FLICKER 1, RL_B_TRAP 5, GS_BULLSEYE 1, NW_P_F_I 3, NW_INTENSIVE_AIM 1, NW_THE_VIGILANTE_AT_NIGHT 5, NW_MAGAZINE_FOR_ONE 5, NW_P_F_I 10, NW_WILD_FIRE 3, NW_MIDNIGHT_FALLEN 5, NW_HIDDEN_CARD 10, NW_GRENADE_MASTERY 3, NW_BASIC_GRENADE 5, NW_HASTY_FIRE_IN_THE_HOLE 5, NW_GRENADE_MASTERY 10]
+    main_skills: [NW_INTENSIVE_AIM, NW_THE_VIGILANTE_AT_NIGHT, NW_MAGAZINE_FOR_ONE, NW_MIDNIGHT_FALLEN]
+    values: sourced
+    sources: ["https://irowiki.org/wiki/Night_Watch"]
+    note: "來源數值：STR 120、AGI 100～110、VIT 100、INT 20～30、DEX 120～130、LUK 70～80，POW 100、CON 97。INT 為練功多點到 40。手榴彈技能要帶手榴彈，可不用。"
+  - jobs: [night_watch]
+    key: pistol
+    style: 手槍
+    name: DEX+STR+AGI+VIT
+    for: "單人打怪，獨一槍彈與狂野射擊"
+    default: true
+    order: [dex 30, agi 30, dex 50, agi 50, int 20, dex 70, agi 70, dex 90, int 40, agi 90, vit 20, dex 110, agi 100, vit 60, dex 120, luk 40, vit 80, agi 110, luk 60, vit 100, str 50, luk 110, str 90]
+    traits: [pow 50, crt 40, pow 100, crt 100, con 35, pow 110, crt 110, con 72]
+    skills: [NV_BASIC 9, GS_SINGLEACTION 1, GS_CHAINACTION 5, GS_SNAKEEYE 3, GS_RAPIDSHOWER 10, GS_CHAINACTION 10, GS_SNAKEEYE 10, GS_DESPERADO 10, GS_GLITTERING 5, GS_INCREASING 1, GS_TRIPLEACTION 1, GS_SINGLEACTION 10, GS_ADJUSTMENT 1, GS_MADNESSCANCEL 1, GS_BULLSEYE 1, GS_TRACKING 9, RL_FIREDANCE 10, RL_FALLEN_ANGEL 1, RL_RICHS_COIN 1, RL_HEAT_BARREL 5, RL_P_ALTER 5, RL_QD_SHOT 1, RL_E_CHAIN 10, RL_C_MARKER 1, GS_PIERCINGSHOT 1, RL_MASS_SPIRAL 5, RL_AM_BLAST 5, RL_HAMMER_OF_GOD 10, RL_FLICKER 1, RL_B_TRAP 5, GS_GATLINGFEVER 1, RL_FIRE_RAIN 5, GS_TRACKING 10, GS_CRACKER 1, NW_P_F_I 3, NW_INTENSIVE_AIM 1, NW_ONLY_ONE_BULLET 5, NW_MAGAZINE_FOR_ONE 5, NW_P_F_I 10, NW_SPIRAL_SHOOTING 3, NW_WILD_SHOT 5, NW_HIDDEN_CARD 10, NW_GRENADE_MASTERY 3, NW_BASIC_GRENADE 5, NW_HASTY_FIRE_IN_THE_HOLE 5, NW_GRENADE_MASTERY 10]
+    main_skills: [NW_INTENSIVE_AIM, NW_ONLY_ONE_BULLET, NW_MAGAZINE_FOR_ONE, NW_WILD_SHOT]
+    values: sourced
+    sources: ["https://irowiki.org/wiki/Night_Watch", "https://forum.gamer.com.tw/C.php?bsn=4212&snA=436306", "https://forum.gamer.com.tw/C.php?bsn=4212&snA=430446"]
+    note: "獨一槍彈和梅格競直擊會爆擊，巴哈兩篇都把 CRT 點滿：一篇 POW 滿、CRT 滿、剩下 CON，一篇 POW 100、CRT 97；iRO wiki 的 POW 100、CON 97 是格林型。LUK 因此點到 110，其餘素質沿用 iRO wiki。技能順序自行推算。"
+  - jobs: [night_watch]
+    key: shotgun
+    style: 霰彈
+    name: DEX+INT+VIT+AGI
+    for: "單人打一群，曠野之火與夜裡的警惕"
+    default: false
+    order: [dex 30, vit 20, int 20, dex 50, vit 40, int 30, dex 70, vit 60, int 40, dex 80, vit 80, dex 90, int 50, vit 90, dex 110, int 80, agi 50, dex 120, luk 40, vit 100, int 100, agi 80, luk 70, str 60, agi 100, str 100, luk 80]
+    traits: [con 40, pow 60, con 100, pow 110, sta 82]
+    skills: [NV_BASIC 9, GS_SINGLEACTION 5, GS_SPREADATTACK 10, GS_SNAKEEYE 10, GS_DUST 3, GS_FULLBUSTER 10, GS_GLITTERING 5, GS_INCREASING 1, GS_SINGLEACTION 10, GS_TRACKING 7, GS_DISARM 1, GS_DUST 10, GS_GROUNDDRIFT 1, GS_CHAINACTION 3, GS_ADJUSTMENT 1, RL_S_STORM 1, RL_BANISHING_BUSTER 10, RL_SLUGSHOT 5, RL_S_STORM 5, RL_RICHS_COIN 1, RL_HEAT_BARREL 5, RL_P_ALTER 5, RL_H_MINE 5, RL_FLICKER 1, RL_C_MARKER 1, RL_D_TAIL 10, RL_QD_SHOT 1, GS_CHAINACTION 10, RL_E_CHAIN 8, RL_B_TRAP 5, NW_P_F_I 3, NW_INTENSIVE_AIM 1, NW_WILD_FIRE 5, NW_THE_VIGILANTE_AT_NIGHT 5, NW_P_F_I 10, NW_MAGAZINE_FOR_ONE 3, NW_MIDNIGHT_FALLEN 5, NW_HIDDEN_CARD 10, NW_GRENADE_MASTERY 3, NW_BASIC_GRENADE 5, NW_HASTY_FIRE_IN_THE_HOLE 5, NW_GRENADE_MASTERY 10]
+    main_skills: [NW_INTENSIVE_AIM, NW_WILD_FIRE, NW_THE_VIGILANTE_AT_NIGHT, NW_MIDNIGHT_FALLEN]
+    values: inferred
+    sources: ["https://irowiki.org/wiki/Night_Watch"]
+    note: "來源數值：STR 120、AGI 100～110、VIT 100、INT 20～30、DEX 120～130、LUK 70～80，POW 100、CON 97。這型從前面階段延續，INT 100、STR 100，和來源不同；若從頭練到四轉，可改用格林型的配點。"
+  - jobs: [summoner]
+    key: physical
+    style: 物理
+    name: STR+DEX+VIT
+    for: "單人打怪，小雞啄擊加瘋兔胡蘿蔔重擊"
+    default: true
+    order: [str 20, dex 20, str 40, dex 40, vit 20, str 60, dex 60, str 80, vit 40, dex 80, str 90, dex 90, vit 50, str 110, vit 70, int 30, dex 100, str 120, luk 60, vit 90, int 50, luk 100, agi 30, str 130, vit 100, agi 70, dex 110]
+    skills: [SU_BASIC_SKILL 1, SU_BITE 1, SU_HIDE 1, SU_SCRATCH 3, SU_STOOP 1, SU_LOPE 3, SU_SPRITEMABLE 1, SU_PICKYPECK 5, SU_ARCLOUSEDASH 3, SU_SCAROFTAROU 3, SU_LUNATICCARROTBEAT 5, SU_POWEROFLIFE 1, SU_SOULATTACK 1, SU_FRESHSHRIMP 5, SU_SCAROFTAROU 5, SU_ARCLOUSEDASH 5, SU_BUNCHOFSHRIMP 3, SU_TUNABELLY 2, SU_HISS 5, SU_POWEROFFLOCK 5, SU_SVG_SPIRIT 5, SU_SPIRITOFLIFE 1]
+    main_skills: [SU_PICKYPECK, SU_LUNATICCARROTBEAT, SU_SCAROFTAROU]
+    values: sourced
+    sources: ["https://irowiki.org/wiki/Summoner", "https://irowiki.org/wiki/Spirit_Handler"]
+    note: "來源數值：99 級 STR 90、DEX 90、VIT 50。100 級以後照魂靈師頁的數值接續。100 級才能學的技能排在最後，從第 44 點開始；基本等級不到 100 就先把點數留著。"
+  - jobs: [summoner]
+    key: magic
+    style: 魔法
+    name: INT+DEX+VIT
+    for: "單人打怪，獼猴桃梗槍加貓薄荷隕石"
+    default: false
+    order: [int 20, dex 20, int 40, dex 40, vit 20, int 60, dex 60, int 80, vit 40, dex 80, int 90, dex 90, vit 50, int 110, vit 70, dex 100, int 120, luk 60, vit 90, agi 30, luk 100, int 130, vit 100, dex 120, agi 50, str 30]
+    skills: [SU_BASIC_SKILL 1, SU_BITE 1, SU_HIDE 1, SU_SCRATCH 3, SU_STOOP 1, SU_LOPE 3, SU_SPRITEMABLE 1, SU_SV_STEMSPEAR 5, SU_SV_ROOTTWIST 3, SU_CN_METEOR 5, SU_CN_POWDERING 3, SU_POWEROFLAND 1, SU_SOULATTACK 1, SU_FRESHSHRIMP 5, SU_CN_POWDERING 5, SU_SV_ROOTTWIST 5, SU_BUNCHOFSHRIMP 3, SU_TUNABELLY 2, SU_CHATTERING 5, SU_MEOWMEOW 5, SU_NYANGGRASS 5, SU_SPIRITOFLAND 1]
+    main_skills: [SU_SV_STEMSPEAR, SU_CN_METEOR]
+    values: sourced
+    sources: ["https://irowiki.org/wiki/Summoner", "https://irowiki.org/wiki/Spirit_Handler"]
+    note: "來源數值：99 級 INT 90、DEX 90、VIT 50。100 級才能學的技能排在最後，從第 44 點開始；基本等級不到 100 就先把點數留著。"
+  - jobs: [summoner]
+    key: support
+    style: 輔助
+    name: INT+VIT+DEX
+    for: "組隊補血與增益"
+    default: false
+    order: [int 20, dex 20, vit 20, int 40, vit 40, dex 30, int 60, vit 60, int 80, dex 50, vit 80, int 90, vit 90, dex 80, int 110, vit 100, dex 100, int 120, luk 60, vit 120, agi 50, luk 80, dex 110, agi 70, dex 120, str 30]
+    skills: [SU_BASIC_SKILL 1, SU_BITE 1, SU_HIDE 1, SU_SCRATCH 3, SU_STOOP 1, SU_LOPE 3, SU_SPRITEMABLE 1, SU_SV_STEMSPEAR 5, SU_FRESHSHRIMP 5, SU_BUNCHOFSHRIMP 3, SU_TUNABELLY 3, SU_TUNAPARTY 5, SU_POWEROFSEA 1, SU_TUNABELLY 5, SU_BUNCHOFSHRIMP 5, SU_SV_ROOTTWIST 3, SU_CN_METEOR 3, SU_GROOMING 5, SU_PURRING 5, SU_SHRIMPARTY 5, SU_SPIRITOFSEA 1]
+    main_skills: [SU_TUNAPARTY, SU_TUNABELLY, SU_FRESHSHRIMP, SU_BUNCHOFSHRIMP]
+    values: sourced
+    sources: ["https://irowiki.org/wiki/Summoner"]
+    note: "來源數值：99 級 VIT 90、INT 90、DEX 50，該段標示未完成；100 級以後自行推算。100 級才能學的技能排在最後，從第 44 點開始；基本等級不到 100 就先把點數留著。"
+  - jobs: [spirit_handler]
+    key: physical
+    style: 物理
+    name: STR+DEX+LUK+VIT
+    for: "單人打怪，虎系近身技"
+    default: true
+    order: [str 20, dex 20, str 40, dex 40, vit 20, str 60, dex 60, str 80, vit 40, dex 80, str 90, dex 90, vit 50, str 110, vit 70, int 30, dex 100, str 120, luk 60, vit 90, int 50, luk 100, agi 30, str 130, vit 100, agi 70, dex 110]
+    traits: [pow 60, con 40, pow 110, con 110, crt 72]
+    skills: [SU_BASIC_SKILL 1, SU_BITE 1, SU_HIDE 1, SU_SCRATCH 3, SU_STOOP 1, SU_LOPE 3, SU_SPRITEMABLE 1, SU_PICKYPECK 5, SU_ARCLOUSEDASH 3, SU_SCAROFTAROU 3, SU_LUNATICCARROTBEAT 5, SU_POWEROFLIFE 1, SU_SOULATTACK 1, SU_FRESHSHRIMP 5, SU_SCAROFTAROU 5, SU_ARCLOUSEDASH 5, SU_BUNCHOFSHRIMP 3, SU_TUNABELLY 2, SU_HISS 5, SU_POWEROFFLOCK 5, SU_SVG_SPIRIT 5, SU_SPIRITOFLIFE 1, SH_MYSTICAL_CREATURE_MASTERY 3, SH_CHUL_HO_SONIC_CLAW 7, SH_HOWLING_OF_CHUL_HO 7, SH_MYSTICAL_CREATURE_MASTERY 7, SH_HOGOGONG_STRIKE 7, SH_COMMUNE_WITH_CHUL_HO 1, SH_MYSTICAL_CREATURE_MASTERY 10, SH_CHUL_HO_BATTERING 7, SH_TEMPORARY_COMMUNION 5, SH_KI_SUL_WATER_SPRAYING 3, SH_MARINE_FESTIVAL_OF_KI_SUL 2, SH_SANDY_FESTIVAL_OF_KI_SUL 2, SH_KI_SUL_RAMPAGE 3, SH_COMMUNE_WITH_KI_SUL 1, SH_BLESSING_OF_MYSTICAL_CREATURES 4]
+    main_skills: [SH_CHUL_HO_SONIC_CLAW, SH_HOWLING_OF_CHUL_HO, SH_HOGOGONG_STRIKE, SU_PICKYPECK]
+    values: sourced
+    sources: ["https://irowiki.org/wiki/Spirit_Handler", "https://irowiki.org/wiki/Summoner", "https://forum.gamer.com.tw/C.php?bsn=4212&snA=436312"]
+    note: "來源數值：STR 130、AGI 30、VIT 90、INT 50、DEX 80～100、LUK 100，POW 100。SH_HOGOGONG_STRIKE 要先放 SH_HOWLING_OF_CHUL_HO。虎系招會爆擊，巴哈的作者點 POW 100、CON 90，剩下的都給 CRT，所以最後是 CRT，不是 STA。"
+  - jobs: [spirit_handler]
+    key: magic
+    style: 魔法
+    name: INT+DEX+LUK+VIT
+    for: "單人打怪，鹿系遠距魔法"
+    default: false
+    order: [int 20, dex 20, int 40, dex 40, vit 20, int 60, dex 60, int 80, vit 40, dex 80, int 90, dex 90, vit 50, int 110, vit 70, dex 100, int 120, luk 60, vit 90, agi 30, luk 100, int 130, vit 100, dex 120, agi 50, str 30]
+    traits: [spl 60, con 40, spl 110, con 110, wis 72]
+    skills: [SU_BASIC_SKILL 1, SU_BITE 1, SU_HIDE 1, SU_SCRATCH 3, SU_STOOP 1, SU_LOPE 3, SU_SPRITEMABLE 1, SU_SV_STEMSPEAR 5, SU_SV_ROOTTWIST 3, SU_CN_METEOR 5, SU_CN_POWDERING 3, SU_POWEROFLAND 1, SU_SOULATTACK 1, SU_FRESHSHRIMP 5, SU_CN_POWDERING 5, SU_SV_ROOTTWIST 5, SU_BUNCHOFSHRIMP 3, SU_TUNABELLY 2, SU_CHATTERING 5, SU_MEOWMEOW 5, SU_NYANGGRASS 5, SU_SPIRITOFLAND 1, SH_MYSTICAL_CREATURE_MASTERY 5, SH_COLORS_OF_HYUN_ROK 3, SH_HYUN_ROKS_BREEZE 3, SH_HYUN_ROK_CANNON 7, SH_MYSTICAL_CREATURE_MASTERY 7, SH_COMMUNE_WITH_HYUN_ROK 1, SH_HYUN_ROKS_BREEZE 7, SH_MYSTICAL_CREATURE_MASTERY 10, SH_COLORS_OF_HYUN_ROK 7, SH_HYUN_ROK_SPIRIT_POWER 7, SH_TEMPORARY_COMMUNION 5, SH_KI_SUL_WATER_SPRAYING 3, SH_MARINE_FESTIVAL_OF_KI_SUL 2, SH_SANDY_FESTIVAL_OF_KI_SUL 2, SH_KI_SUL_RAMPAGE 3, SH_COMMUNE_WITH_KI_SUL 1, SH_BLESSING_OF_MYSTICAL_CREATURES 4]
+    main_skills: [SH_HYUN_ROK_CANNON, SH_HYUN_ROKS_BREEZE, SH_COLORS_OF_HYUN_ROK]
+    values: sourced
+    sources: ["https://irowiki.org/wiki/Spirit_Handler", "https://irowiki.org/wiki/Summoner"]
+    note: "來源數值：INT 130、AGI 30、VIT 90、DEX 50～100、LUK 100，SPL 100。DEX 多點到 120 縮短詠唱。CON、WIS 自行推算。"
+  - jobs: [spirit_handler]
+    key: support
+    style: 輔助
+    name: INT+VIT+DEX
+    for: "組隊輔助，神龜系祭典與祝福"
+    default: false
+    order: [int 20, dex 20, vit 20, int 40, vit 40, dex 30, int 60, vit 60, int 80, dex 50, vit 80, int 90, vit 90, dex 80, int 110, vit 100, dex 100, int 120, luk 60, vit 120, agi 50, luk 80, dex 110, agi 70, dex 120, str 30]
+    traits: [spl 40, wis 60, sta 40, spl 110, wis 100, sta 82]
+    skills: [SU_BASIC_SKILL 1, SU_BITE 1, SU_HIDE 1, SU_SCRATCH 3, SU_STOOP 1, SU_LOPE 3, SU_SPRITEMABLE 1, SU_SV_STEMSPEAR 5, SU_FRESHSHRIMP 5, SU_BUNCHOFSHRIMP 3, SU_TUNABELLY 3, SU_TUNAPARTY 5, SU_POWEROFSEA 1, SU_TUNABELLY 5, SU_BUNCHOFSHRIMP 5, SU_SV_ROOTTWIST 3, SU_CN_METEOR 3, SU_GROOMING 5, SU_PURRING 5, SU_SHRIMPARTY 5, SU_SPIRITOFSEA 1, SH_MYSTICAL_CREATURE_MASTERY 3, SH_KI_SUL_WATER_SPRAYING 7, SH_MARINE_FESTIVAL_OF_KI_SUL 5, SH_SANDY_FESTIVAL_OF_KI_SUL 5, SH_MYSTICAL_CREATURE_MASTERY 7, SH_KI_SUL_RAMPAGE 7, SH_COMMUNE_WITH_KI_SUL 1, SH_MYSTICAL_CREATURE_MASTERY 10, SH_BLESSING_OF_MYSTICAL_CREATURES 5, SH_COLORS_OF_HYUN_ROK 3, SH_HYUN_ROKS_BREEZE 3, SH_HYUN_ROK_CANNON 7, SH_TEMPORARY_COMMUNION 5, SH_COMMUNE_WITH_HYUN_ROK 1]
+    main_skills: [SH_MARINE_FESTIVAL_OF_KI_SUL, SH_SANDY_FESTIVAL_OF_KI_SUL, SH_BLESSING_OF_MYSTICAL_CREATURES, SU_TUNAPARTY]
+    values: inferred
+    sources: ["https://irowiki.org/wiki/Spirit_Handler", "https://irowiki.org/wiki/Summoner"]
+    note: "來源沒有輔助型配點，數值與技能順序自行推算。"

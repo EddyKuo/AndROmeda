@@ -2,7 +2,7 @@
 
 從新工作區開始時，請先依 [101 Server 與 Client 建置指南](101-build-server-and-client.md) 完成環境、建置與首次登入，再查本頁的操作說明。每個執行檔的完整參數、預設值和結束碼在 [108 命令列參考](108-command-line-reference.md)。
 
-這份文件說明本 repo 建出來的每一個工具怎麼用。所有工具安裝後都在 `dist/`（作法見 §1）；`cmake --install` 也會把這份文件複製成 `dist/README-tools.md`；副本裡指向其他文件的連結要到 repo 的 `docs/` 開。
+這份文件說明本 repo 建出來的每一個工具怎麼用。`ro_client` 和 `ro_studio` 安裝後在 `dist/`（作法見 §1），其他是開發工具，建好後在 `build/tools/Release/`。
 
 [建置與安裝](#1-建置與安裝到-dist) · [準備資源](#2-準備資源) · [線上模式](#41-線上模式--online) · [本機測試伺服器](#11-測試伺服器與-ro_connect_test) · [常見問題](#10-常見問題)
 
@@ -32,7 +32,7 @@ ctest --test-dir build -C Release --output-on-failure
 cmake --install build --config Release --prefix dist
 ```
 
-`--prefix dist` 可以省略，預設就是 repo 下的 `dist/`。安裝時會一起複製需要的 DLL，`ro_studio` 另外跑 `windeployqt` 把 Qt 的 DLL 與外掛放進去，所以 `dist/` 裡的程式不需要設定 `PATH` 就能執行。改了程式碼之後要重跑 `cmake --build` 和 `cmake --install`，`dist/` 才會更新。
+`--prefix dist` 可以省略，預設就是 repo 下的 `dist/`。安裝時會一起複製需要的 DLL 和 `build/` 裡的對照表，`ro_studio` 另外跑 `windeployqt` 把 Qt 的 DLL 與外掛放進 `dist/studio/`，所以 `dist/` 裡的程式不需要設定 `PATH` 就能執行。各資料夾放什麼、遊戲檔案放在別處怎麼設定，見 [110](110-dist-layout.md)。改了程式碼之後要重跑 `cmake --build` 和 `cmake --install`，`dist/` 才會更新。
 
 第一次設定 `build/`（打開哪些工具）的方式見 [101](101-build-server-and-client.md)，每支程式對應的 CMake 選項見 [108 §1.2](108-command-line-reference.md#12-哪些程式會建出來)。
 
@@ -49,10 +49,10 @@ GRF 的掛載順序有意義：**後掛的優先**，同一個檔名以後掛的
 
 ### 3.1 啟動
 
-直接雙擊 `dist/ro_studio.exe` 即可。不帶參數時它會自動載入：
+直接雙擊 `dist/studio/ro_studio.exe` 即可。不帶參數時它會自動載入：
 
 1. 先用上次載入過的 GRF 與外觀表。路徑記在 Windows 登錄檔 `HKCU\Software\ro-research\ro_studio`；Linux 上是 `~/.config/ro-research/ro_studio.conf`。
-2. 沒有記錄，或記錄的檔案已經不存在時，從執行檔所在資料夾、往上三層、目前工作目錄依序找 `assets/twro/` 裡的 `.grf`、`.gpf` 與 `appearance_db.json`（或 `build/appearance_db.json`）。
+2. 沒有記錄，或記錄的檔案已經不存在時，從執行檔所在資料夾、往上三層、目前工作目錄依序找 `assets/twro/` 裡的 `.grf`、`.gpf` 與 `data/tables/appearance_db.json`（或 `build/appearance_db.json`）。
 
 載入成功後會直接切到「紙娃娃」分頁，狀態列寫出掛了幾個資源檔、用的是哪一份外觀表。
 
@@ -123,7 +123,7 @@ GRF 的掛載順序有意義：**後掛的優先**，同一個檔名以後掛的
 
 命令列給的 GRF 和外觀表只用這一次，不會蓋掉登錄檔裡記住的路徑。
 
-範例（在 `dist/` 裡執行）：
+範例（在 `dist/studio/` 裡執行）：
 
 ```bat
 rem 騎士領主，髮型 5，穿天使髮圈與武器 1163
@@ -276,7 +276,7 @@ ro_client.exe --online --user tester --password tester --char Tester --distance 
   - 被邀請時收到 `ZC_PARTY_JOIN_REQ`（`0x02c6`，30 bytes：GRID 2、groupName 6），畫面中央跳出「組隊邀請」框，有「加入」「拒絕」兩個按鈕，按下送 `CZ_PARTY_JOIN_REQ_ACK`（`0x02c7`，7 bytes：party_id 2、flag 6，1 是加入）。
   - `/leave`：送 `CZ_REQ_LEAVE_GROUP`（`0x0100`，2 bytes）。有人離開或被踢時收到 `ZC_DELETE_MEMBER_FROM_GROUP`（`0x0105`，31 bytes：AID 2、characterName 6、result 30）；離開的是自己就清掉隊伍。
   - 隊伍聊天：開頭打 `%`（例如 `%大家好`）。送 `CZ_REQUEST_CHAT_PARTY`（`0x0108`，格式跟一般聊天一樣是「名字 : 內容」），收到 `ZC_NOTIFY_CHAT_PARTY`（`0x0109`：AID 4、內容從 8 開始），用粉紅色顯示。`%` 這個前綴是本專案自己定的。
-  - 隊伍視窗（Alt+Z，本專案自己的樣式）：標題是隊名，每個成員一列，隊長前面有 ★，右邊是等級和職業，下面是所在地圖和 HP 條，離線的成員變暗並寫「離線」。成員名單來自 `ZC_GROUP_LIST`（`0x0ae5`，長度不固定：partyName 4，之後每人 54 bytes：AID 0、GID 4、playerName 8、mapName 32、leader 48（0 是隊長）、offline 49、class 50、baseLevel 52）和 `ZC_ADD_MEMBER_TO_GROUP`（`0x0ae4`，89 bytes）。別人的 HP 來自 `ZC_NOTIFY_HP_TO_GROUPM`（`0x080e`，14 bytes：AID 2、hp 6、maxhp 10），自己那列直接用角色狀態的 HP。結構都是對 rathena 標頭用 `-DPACKETVER=20260219` 編譯算出來的。
+  - 隊伍視窗（Alt+Z，本專案自己的樣式）：標題是隊名，每個成員一列，隊長前面有 ★，右邊是等級和職業，下面是所在地圖和 HP 條，離線的成員變暗並寫「離線」。成員名單來自 `ZC_GROUP_LIST`（`0x0ae5`，長度不固定：partyName 4，之後每人 54 bytes：AID 0、GID 4、playerName 8、mapName 32、leader 48（0 是隊長）、offline 49、class 50、baseLevel 52）和 `ZC_ADD_MEMBER_TO_GROUP`（`0x0ae4`，89 bytes）。別人的 HP 來自 `ZC_NOTIFY_HP_TO_GROUPM`（`0x080e`，14 bytes：AID 2、hp 6、maxhp 10），自己那列直接用角色狀態的 HP。隊員轉職或升級時由 `ZC_NOTIFY_MEMBERINFO_TO_GROUPM`（`0x0abd`，10 bytes：AID 2、job 6、level 8）更新職業和等級。結構都是對 rathena 標頭用 `-DPACKETVER=20260219` 編譯算出來的。
   - 2026-12-05 實測：先用 `--skill-up-test 1` 把 Tester 的 Basic Skill 從 4 點到 7（剩 2 點技能點）。`--chat-test "/organize TestParty||%hello party"` 送出 `0x01e8`，收到 `0x0ae4`、`0x07d8`、`0x0ae5`、`0x00fa` 結果 0；隊伍聊天收到自己的 `0x0109`，隊伍視窗有截圖確認。接著兩個 client 同時開：Tester2 用 `--party-test 1` 等著，Tester 打 `/invite Tester2`，Tester2 收到 `0x02c6` 後自動送出 `0x02c7`，兩邊都收到 2 人的 `0x0ae5`，Tester 收到 `0x02c5`（顯示「Tester2：加入了隊伍」）和 `0x080e`；`%hi Tester2` 兩邊都收到 `0x0109`。最後兩人各打一次 `/leave`，都收到 `0x0105`，資料庫的 `party` 表變空、兩個角色的 `party_id` 都是 0。
 - **交易**：在聊天框輸入 `/trade 名字`（本專案自己的指令；目前沒有點玩家叫出選單的功能），從畫面上的玩家裡找同名的那位，送 `CZ_REQ_EXCHANGE_ITEM`（`0x00e4`，6 bytes：AID 2）。rathena 要求提出的一方 Basic Skill 1 級以上，兩人距離 2 格以內（`upstream/rathena/src/map/clif.cpp` 的 `clif_parse_TradeRequest`、`upstream/rathena/src/map/trade.cpp` 的 `trade_traderequest`）。
   - 對方收到 `ZC_REQ_EXCHANGE_ITEM`（`0x01f4`，32 bytes：requesterName 2、targetId 26、targetLv 30），畫面中央跳出「交易請求」框，按「接受」或「拒絕」送 `CZ_ACK_EXCHANGE_ITEM`（`0x00e6`，3 bytes：result 2，3 接受、4 拒絕）。兩邊都收到 `ZC_ACK_EXCHANGE_ITEM`（`0x01f5`，9 bytes：result 2），3 就打開交易視窗，其他值（0 太遠、1 找不到、2 失敗、4 拒絕、5 對方在忙）顯示在聊天框。
@@ -609,7 +609,7 @@ ro_client.exe --online --user tester --password tester --char Tester --distance 
 | 高 DPI 介面縮放 | `--ui-scale auto\|1.25\|150`；遊戲內設定（Alt+O）的「介面縮放」 | 視窗大小、所有介面元件與字型依螢幕顯示縮放一起放大（自動），也可固定 100%／125%／150%／175%／200%；字用放大後的點數重新產生，3D 畫面用實際像素畫。設定存進 `Client.uiScale`（`--ui-scale` 優先且不寫回；`--no-prefs` 不寫檔）。換到不同縮放的螢幕或改 Windows 縮放會即時更新 | `ro_client/src/ui/ui_scale.hpp` |
 | 坐騎身體 | `--mount-check OUT.tsv`（不開視窗，檢查每個職業的坐騎身體都找得到）；回歸腳本 `tools/mcp/scenarios/mount_case.py` | 大嘴鳥、龍、狼、魔導機甲、獅鷲等職業坐騎，坐騎韁繩的通用坐騎（狀態 613），婚紗與節慶服裝，都會換成對應身體；騎通用坐騎時不畫武器。改了 `build_appearance.py` 要重新產生外觀表（§5） | [319-mount-bodies.md](../3-features/31-render/319-mount-bodies.md) |
 | Granny 2 模型 | `--gr2-preview JOB[,JOB...]`、`--gr2-preview-dir N`（離線，在主角南邊放一排單位） | 公會旗、華麗金屬、守護者、寶箱畫成 3D 模型，照方向轉、播待機動畫，守護者走路、攻擊、受擊、死亡換對應的動作庫；檔案缺少或讀不出來時畫色柱。外觀表要重新產生才有 `actor_models`（§5） | [318-gr2.md](../3-features/31-render/318-gr2.md) |
-| 冷卻扇形 | 回歸腳本 `tools/mcp/scenarios/cooldown_case.py`；物品延遲表 `python tools/datagen/build_item_delays.py --rathena upstream/rathena > build/item_delay_db.tsv`（放在 `appearance_db.json` 旁邊，`dist/` 要手動複製） | 技能冷卻、施放後延遲與物品延遲會在快捷列、技能視窗、背包的圖示上蓋一層扇形，從 12 點順時針退開 | [327-cooldown-fan.md](../3-features/32-skills/327-cooldown-fan.md) |
+| 冷卻扇形 | 回歸腳本 `tools/mcp/scenarios/cooldown_case.py`；物品延遲表 `python tools/datagen/build_item_delays.py --rathena upstream/rathena > build/item_delay_db.tsv`（放在 `appearance_db.json` 旁邊） | 技能冷卻、施放後延遲與物品延遲會在快捷列、技能視窗、背包的圖示上蓋一層扇形，從 12 點順時針退開 | [327-cooldown-fan.md](../3-features/32-skills/327-cooldown-fan.md) |
 | 視窗外框與技能樹 | 回歸腳本 `tools/mcp/scenarios/chrome_case.py`、`tree_lines_case.py`（技能前置連線）；全職業技能樹檢查 `python tools/datagen/check_skill_tree.py --appearance build/appearance_db.json --rathena upstream/rathena --out OUT.tsv` | 每個視窗右上角有 X 可以關，外框有旋轉的霓虹光（登入與選角畫面也有）；離開遊戲不再等 10 秒；技能視窗顯示所有轉職前職業的分頁與前置連線，沒排進分頁的技能放在「其他」；裝備視窗是原版的左右兩欄，中間有會動的角色。改了 `build_appearance.py` 要重新產生外觀表（§5） | [331-window-chrome.md](../3-features/33-ui/331-window-chrome.md) |
 | 控制介面與 MCP（測試用） | `--control FILE [--control-mode observe\|input] [--event-log FILE]`；`python tools/mcp/ro_client_mcp.py --control FILE [--mode observe\|input]`；回歸腳本 `tools/mcp/scenarios/adapter_check.py`、`skill_case.py`、`terrain_case.py` | client 只在 127.0.0.1 開 port，第一行要送 FILE 裡的 token。MCP 提供 `state`、`input`、`wait_event`、`screenshot` 四項工具；技能、效果、音效（播放結果分 8 種）都會留事件，`--skill-sweep` 另寫 `OUT/events.jsonl` | [214-mcp-control.md](../2-dev/21-client/214-mcp-control.md) |
 
@@ -619,11 +619,11 @@ ro_client.exe --online --user tester --password tester --char Tester --distance 
 
 外觀表 `appearance_db.json` 告訴 studio、client 和稽核工具：每個職業、髮型、裝備外觀 ID 對應到 GRF 裡哪個 SPR／ACT／PAL，以及每件物品的名稱、`ClassNum`、部位和圖示檔名。它是從本機的 twRO 資源產生的，不進版控。
 
-需要 Python 3，以及 `ro_grf_tool`、`ro_lub_dump`（§6、§7，`dist/` 裡都有）。在 repo 根目錄執行：
+需要 Python 3，以及 `ro_grf_tool`、`ro_lub_dump`（§6、§7，在 `build/tools/Release/`）。在 repo 根目錄執行：
 
 ```sh
-python dist/build_appearance.py \
-  --grf-tool dist/ro_grf_tool.exe --lub-tool dist/ro_lub_dump.exe \
+python tools/datagen/build_appearance.py \
+  --grf-tool build/tools/Release/ro_grf_tool.exe --lub-tool build/tools/Release/ro_lub_dump.exe \
   --tables assets/twro/data.grf --job 0:초보자 \
   --job-reference upstream/roBrowserLegacy/src/DB/Jobs --status-reference upstream/roBrowserLegacy/src/DB/Status \
   --effect-reference upstream/roBrowserLegacy/src/DB \
@@ -894,7 +894,7 @@ ro_appearance_audit APPEARANCE.json REPORT.tsv ARCHIVE_OR_DIRECTORY...
 在 repo 根目錄執行：
 
 ```sh
-dist/ro_appearance_audit.exe build/appearance_db.json build/appearance_audit.tsv assets/twro/data0.grf assets/twro/data.grf
+build/tools/Release/ro_appearance_audit.exe build/appearance_db.json build/appearance_audit.tsv assets/twro/data0.grf assets/twro/data.grf
 ```
 
 `REPORT.tsv` 是 Tab 分隔、UTF-8，可以用 Excel 開。欄位：
@@ -930,7 +930,7 @@ ro_map_survey [ASSET_DIRECTORY]
 
 ```bat
 cd <repo>
-dist\ro_map_survey.exe
+build\ro_core\Release\ro_map_survey.exe
 rem 或在 dist 裡：
 ro_map_survey.exe ..\assets\twro
 ```
@@ -944,7 +944,7 @@ ro_map_survey.exe ..\assets\twro
 - **某件裝備穿了看不到**：先看物品列表的「目前角色可顯示」欄。灰色代表這個職業／性別沒有圖；綠色但看不到，多半是目前動作沒畫它（例如站著時的武器），換成走路或攻擊動作。
 - **頭部轉向沒反應**：只在站立（動作 0）和坐下（動作 2）有作用。
 - **`--doll` 穿錯東西**：`--doll` 填的是外觀 ID；用物品 ID 要改用 `--equip`。
-- **ro_client 說找不到 GRF**：`assets/twro/` 必須在 `dist/` 的上層（或上上層）資料夾裡，或在命令列直接給 GRF 路徑。
+- **ro_client 說找不到 GRF**：`assets/twro/` 要在 `dist/` 裡面，或在它的上層、上上層資料夾；放在別處就寫進 `ro_client.ini`（[110 §2](110-dist-layout.md#2-程式怎麼找檔案)），或在命令列直接給 GRF 路徑。
 
 ## 11. 測試伺服器與 `ro_connect_test`
 
@@ -1010,9 +1010,9 @@ docker compose down -v    # 停止並清空資料庫，下次啟動會重新建�
 範例（伺服器啟動後，在 repo 根目錄）：
 
 ```sh
-dist/ro_connect_test.exe                          # 一次
-dist/ro_connect_test.exe --stay 30 --reconnect 2  # 停 30 秒，再重連兩次
-dist/ro_connect_test.exe --verbose --stay 5       # 看每個封包
+build/tools/Release/ro_connect_test.exe                          # 一次
+build/tools/Release/ro_connect_test.exe --stay 30 --reconnect 2  # 停 30 秒，再重連兩次
+build/tools/Release/ro_connect_test.exe --verbose --stay 5       # 看每個封包
 ```
 
 常見失敗：

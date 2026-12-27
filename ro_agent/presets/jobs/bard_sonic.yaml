@@ -1,0 +1,94 @@
+# yaml-language-server: $schema=../../schemas/job.schema.json
+# ============================================================================
+# 弓箭手 → 吟遊詩人／舞孃 → 搞笑藝人／冷豔舞姬 → 宮廷樂師／浪姬舞者 → 天籟頌者／樂之舞靈：箭雨、音波、輔助單練
+#
+# 二轉拿弓用箭雨，三轉換樂器或鞭子用殘響，四轉用金屬狂怒。點輔助的角色單練也用這一份。
+# 樂器、鞭子和弓能用的招不同，拿錯武器的招不會成功，程式會自己換下一招。
+# 還沒學會的技能會自動略過。不想用的招，在那幾行前面加 #。
+# ============================================================================
+
+combat:
+  preferred_distance: 6         # 想和怪保持 6 格，後退時也退到這麼遠
+  max_distance: 9               # 弓射不到時先走近，走到射得到就停
+  kite_when_closer_than: 3      # 怪走到 3 格內就先後退，0＝不後退
+  auto_ammo:                    # 前面的用完換下一種。這兩種普隆德拉都有賣
+    - 銀箭矢
+    - 箭矢
+  basic_attack_fallback: true   # 沒有技能可用就普攻
+
+# 缺少狀態時自動補上
+buffs:
+  - skill: 心神凝聚
+    use_learned_max: true
+    sp_above: 25%
+    when_status_missing: [心神凝聚]
+
+  - skill: 朝風車突擊           # 三轉，宮廷樂師，要拿樂器
+    use_learned_max: true
+    sp_above: 50%
+    only_when_safe: true
+    when_status_missing: [朝風車突擊]
+
+  - skill: 搖擺舞               # 三轉，浪姬舞者，要拿鞭子
+    use_learned_max: true
+    sp_above: 50%
+    only_when_safe: true
+    when_status_missing: [搖擺舞]
+
+  - skill: 神秘交響曲           # 四轉，要用掉 125 點 AP 和 250 SP
+    use_learned_max: true
+    sp_above: 50%
+    ap_above: 124
+    when_status_missing: [神秘交響曲]
+
+# 攻擊技能。由上往下選第一個符合條件的
+attack_skills:
+  - skill: 混聲烙印             # 四轉，讓怪多受傷害。看不到怪身上的狀態，所以用秒數隔開
+    use_learned_max: true
+    sp_above: 60%
+    cooldown_sec: 20
+
+  - skill: 節奏戰波             # 四轉，周圍有兩隻以上才用
+    use_learned_max: true
+    sp_above: 40%
+    min_safe_hits: 2
+
+  - skill: 金屬狂怒             # 四轉主力，沒有讀條
+    use_learned_max: true
+    sp_above: 20%
+
+  - skill: 大暴雨               # 三轉，看物理攻擊，聚成一群才用
+    use_learned_max: true
+    sp_above: 40%
+    min_safe_hits: 3
+
+  - skill: 殘響                 # 三轉主力，範圍魔法，一次用 5 支箭
+    use_learned_max: true
+    sp_above: 20%
+
+  - skill: 重金屬音樂           # 三轉，單體，讀條久
+    use_learned_max: true
+    sp_above: 50%
+    only_when_safe: true
+
+  - skill: 奧義箭亂舞           # 進階二轉，要拿樂器或鞭子
+    use_learned_max: true
+    sp_above: 40%
+
+  - skill: 箭雨                 # 一、二轉主力，要拿弓
+    use_learned_max: true
+    sp_above: 20%
+    min_safe_hits: 2
+
+  - skill: 樂器攻擊             # 拿著樂器時用
+    use_learned_max: true
+    sp_above: 30%
+
+  - skill: 纏箭投擲             # 拿著鞭子時用
+    use_learned_max: true
+    sp_above: 30%
+
+  - skill: 二連矢               # 只剩一隻時用
+    use_learned_max: true
+    sp_above: 40%
+    min_sp_after: 30%
