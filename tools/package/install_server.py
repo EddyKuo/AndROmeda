@@ -62,7 +62,9 @@ def main() -> int:
     if published.exists():
         shutil.rmtree(published)
     command = ["dotnet", "publish", str(ours / "src/RoServer.Host"), "-c", "Release", "-o", str(published),
-               "-p:DebugType=None", "-p:DebugSymbols=false", "-r", "win-x64", "--self-contained", str(args.self_contained).lower()]
+               "-p:DebugType=None", "-p:DebugSymbols=false", "-r", "win-x64", "--self-contained", str(args.self_contained).lower(),
+               # Or ten build workers stay behind, each with a console host.
+               "-nodeReuse:false", "-p:UseSharedCompilation=false"]
     if code := subprocess.run(command).returncode:
         return code
     server.mkdir(parents=True, exist_ok=True)
