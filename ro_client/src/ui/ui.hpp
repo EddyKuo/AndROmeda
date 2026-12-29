@@ -111,6 +111,11 @@ struct Placement {
     // Starts a drag when (mx, my) is on the title bar; returns whether it did.
     bool start_drag(float mx, float my, int width);
     void drag_to(float mx, float my, int width, int height, int screen_w, int screen_h);
+    // A window that grows with its list, or opens beside something, is moved back onto the screen.
+    void keep_inside(int width, int height, int screen_w, int screen_h);
 };
+
+// `label` as far as it has room in `room` pixels at this size; "…" stands for the end that has none.
+[[nodiscard]] std::string fitted(const TextRenderer& text, const std::string& label, int size, int room);
 
 } // namespace ui

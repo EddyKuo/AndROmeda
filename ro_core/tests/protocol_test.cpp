@@ -493,6 +493,20 @@ void movement() {
     require(display_name("Guard#prt1") == "Guard" && display_name("Tester") == "Tester", "Name before #");
     require(display_name("\xe6\xb8\xac\xe8\xa9\xa6") == "\xe6\xb8\xac\xe8\xa9\xa6", "UTF-8 name kept");
     require(display_name("A\xb4\xfa") == "A??", "Non-UTF-8 bytes replaced");
+
+    // Signs that rathena's scripts keep in EUC-KR.
+    require(readable_text("Mansion Manager \xa5\xe1#172nw01") == "Mansion Manager \xce\xb1#172nw01", "Greek in EUC-KR");
+    require(readable_text("\xa2\xba Storage 1") == "\xe2\x96\xb6 Storage 1", "a sign in EUC-KR");
+    require(readable_text("Se\xf1orita") == "Se\xc3\xb1orita", "Latin-1, which is no EUC-KR");
+    require(readable_text("\xe6\xb8\xac\xe8\xa9\xa6 ok") == "\xe6\xb8\xac\xe8\xa9\xa6 ok", "UTF-8 stays");
+    require(readable_text("\xe6\xb8\xac\xe8\xa9") == "\xe6\xb8\xac\xe8\xa9", "UTF-8 cut to its field stays");
+    const auto menu_text = std::string("\xa2\xba Storage 1::\xa2\xba Cancel");
+    Bytes menu(8 + menu_text.size() + 1);
+    put16(menu, 0, zc_menu_list);
+    put16(menu, 2, std::uint16_t(menu.size()));
+    std::copy(menu_text.begin(), menu_text.end(), menu.begin() + 8);
+    require(decode_npc_dialog(menu).options == std::vector<std::string>{"\xe2\x96\xb6 Storage 1", "\xe2\x96\xb6 Cancel"},
+            "a menu in EUC-KR");
 }
 
 void status() {
@@ -883,12 +897,17 @@ void equipment() {
         put32(vend, 12 + 15, 4001);
         put32(vend, 12 + 19, 4002);
         put16(vend, 12 + 31, 1);
+        put16(vend, 12 + 33, 300);
         put16(vend, 12 + 36, 3);
+        put16(vend, 12 + 38, std::uint16_t(-5));
+        vend[12 + 40] = 9;
         vend[12 + 62] = 7;
         vend[12 + 63] = 4;
         const auto vend_carded = decode_vend_list(vend);
         require(vend_carded.items.size() == 1 && vend_carded.items[0].cards == std::array<std::uint32_t, 4>{4001, 4002, 0, 0} &&
-                    vend_carded.items[0].options == 2 && vend_carded.items[0].refine == 7 && vend_carded.items[0].grade == 4,
+                    vend_carded.items[0].options[0].index == 1 && vend_carded.items[0].options[0].value == 300 &&
+                    vend_carded.items[0].options[1].index == 3 && vend_carded.items[0].options[1].value == -5 &&
+                    vend_carded.items[0].options[1].param == 9 && vend_carded.items[0].options[2].index == 0 && vend_carded.items[0].refine == 7 && vend_carded.items[0].grade == 4,
                 "ZC_PC_PURCHASE_ITEMLIST_FROMMC cards, options, refine, grade");
         require(encode_storage_to_cart(3, 2) == Bytes{0x28, 0x01, 3, 0, 2, 0, 0, 0}, "CZ_MOVE_ITEM_FROM_STORE_TO_CART");
         require(encode_cart_to_storage(4, 1) == Bytes{0x29, 0x01, 4, 0, 1, 0, 0, 0}, "CZ_MOVE_ITEM_FROM_CART_TO_STORE");

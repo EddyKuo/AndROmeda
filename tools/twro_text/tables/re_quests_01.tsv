@@ -294,7 +294,7 @@ say	[Shorty]\n^0000cdNightmare Dungeon^000000\nIt is said that it is a dungeon t
 say	[Shorty]\n^0000cdIllusion Dungeon^000000\nNo one knows what kind of dungeon these dungeons are. I guess it's something like a dream or a fantasy. There is a special stone that only comes from here, and everyone says that they aim for the stone and fight for it. They say that the stone can be exchanged for powerful weapons. 	[宅宅]\n^0000cd幻影地城^000000\n沒人知道這些地城到底是什麼樣的地方。我猜大概是夢境或幻想之類的吧。這裡會出一種只有這裡才有的特殊石頭，大家都說是為了那顆石頭在拚命。聽說那顆石頭可以換成強大的武器。
 say	[Shorty]\nSo, what basic info do you want to know?\nRefer to <URL>[guide]<INFO>http://ro.gnjoy.com/guide/systeminfo/,1024,768</INFO></URL> for the Basic.	[宅宅]\n那麼，你想知道什麼基本資訊？\n基本資訊請參考<URL>[指南]<INFO>http://ro.gnjoy.com/guide/systeminfo/,1024,768</INFO></URL>。
 menu	Party	隊伍
-menu	Guilds and Clans	公會與氏族
+menu	Guilds and Clans	公會與代理公會
 menu	Smelt	精煉
 menu	Enchant	附魔
 menu	Family	家族
@@ -303,13 +303,13 @@ say	[Shorty]\nSometimes you would like to be with your friends, if they fight in
 say	[Shorty]\nIn that case, make a party and do it together.	[宅宅]\n這種時候，就組個隊伍一起行動吧。
 say	[Shorty]\nThe party window can be easily opened and with the ^0000cdAlt+Z keys^000000. When evenly distributing experience for hunting, the difference of ^0000cdlevel between party members^000000 can be equal to or less than 15.	[宅宅]\n按^0000cdAlt+Z鍵^000000就能輕鬆打開隊伍視窗。狩獵經驗值要平均分配的話，^0000cd隊員之間的等級差^000000必須在15以內。
 say	[Shorty]\nIf you click the circle on the left in the chat window at the bottom, you can designate a chat partner, and you can send a message only to party members there, so it's useful.	[宅宅]\n點下方聊天視窗左邊的圓圈，就能指定聊天對象，可以只傳訊息給隊員，很好用喔。
-say	[Shorty]\nSometimes you will want to belong somewhere and feel a bond with someone. In that case, you just need to belong to a ^0000cdguild or clan^000000.	[宅宅]\n有時候你會想要有個歸屬，和別人建立羈絆。這種時候，只要加入^0000cd公會或氏族^000000就行了。
+say	[Shorty]\nSometimes you will want to belong somewhere and feel a bond with someone. In that case, you just need to belong to a ^0000cdguild or clan^000000.	[宅宅]\n有時候你會想要有個歸屬，和別人建立羈絆。這種時候，只要加入^0000cd公會或代理公會^000000就行了。
 say	[Shorty]\nThe biggest characteristic of a guild is a battle over a hideout. It is also called a siege.	[宅宅]\n公會最大的特色，就是爭奪據點的戰爭，也叫做攻城戰。
 say	[Shorty]\nYou can enter a guild that has already been formed by invitation, or you can buy Empelium sold at the office to create a guild.	[宅宅]\n你可以受邀加入已經成立的公會，也可以買辦公室販售的華麗金屬來創立公會。
 say	[Shorty]\nIn addition to the sense of belonging, the guild can enjoy various benefits such as the guild's own skills and dedicated warehouse.	[宅宅]\n除了歸屬感之外，公會還能享受公會專屬技能、專用倉庫等各種好處。
 say	[Shorty]\nFor details\nrefer to <URL>[Guild Guide]<INFO>http://ro.gnjoy.com/guide/systeminfo/systemGuild1.asp,1024,768</INFO></URL>	[宅宅]\n詳細內容\n請參考<URL>[公會指南]<INFO>http://ro.gnjoy.com/guide/systeminfo/systemGuild1.asp,1024,768</INFO></URL>
-say	[Shorty]\nIf joining a guild is burdensome, then a ^0000cdclan^000000 would be good. It may be difficult to feel as close to others like in a guild, but the clan also has various benefits.	[宅宅]\n如果加入公會讓你覺得有負擔，那^0000cd氏族^000000也不錯。雖然可能不像公會那樣跟大家那麼親近，但氏族也有各種好處。
-say	[Shorty]\n^0000cdThe building in the lower left corner of Prontera Central Fountain^000000 is the Clan Headquarters, so take a look.	[宅宅]\n^0000cd普隆德拉中央噴水池左下角的建築^000000就是氏族總部，去看看吧。
+say	[Shorty]\nIf joining a guild is burdensome, then a ^0000cdclan^000000 would be good. It may be difficult to feel as close to others like in a guild, but the clan also has various benefits.	[宅宅]\n如果加入公會讓你覺得有負擔，那^0000cd代理公會^000000也不錯。雖然可能不像公會那樣跟大家那麼親近，但代理公會也有各種好處。
+say	[Shorty]\n^0000cdThe building in the lower left corner of Prontera Central Fountain^000000 is the Clan Headquarters, so take a look.	[宅宅]\n^0000cd普隆德拉中央噴水池左下角的建築^000000就是代理公會總部，去看看吧。
 say	[Shorty]\nDo you want to make the equipment you have stronger? In that case, you can find the ^0000cdsmelter^000000 in each town.	[宅宅]\n想讓手上的裝備變得更強嗎？這種時候，可以去找各城鎮的^0000cd精煉師^000000。
 say	[Shorty]\nSmelting requires special items and zeny. It depends on the type and level of the equipment.	[宅宅]\n精煉需要特殊道具和Zeny，依裝備的種類和等級而定。
 say	[Shorty]\nOne thing to be aware of is that there is a safe refinement level in smelting, and if you proceed with refining above a certain level, the equipment has a chance to be destroyed. You must have good luck.	[宅宅]\n要注意的是，精煉有安全等級，超過一定等級繼續精煉的話，裝備有可能會損毀。運氣一定要好才行。
@@ -529,7 +529,7 @@ say	[Procella]\nI'm glad there is someone who can solve this problem. Please sol
 say	[Ardor]\nFlame that has become a spirit and moves and thinks on its own is dangerous in itself. Don't you think it's too dangerous to just sit there like this? I don't ask you any favors. Follow my instructions.	[阿爾多雷]\n化為精靈、會自己行動思考的火焰，本身就很危險。你不覺得就這樣放著太危險了嗎？我不是在拜託你。照我的指示去做。
 say	[Ardor]\nIt's something you have to do. You'd better do it as quickly as possible.	[阿爾多雷]\n這是你非做不可的事。最好盡快完成。
 say	I cannot communicate with the barrier because I have too many types or weights of items.	道具的種類或重量太多，無法和結界溝通。
-say	[Spirit Complaint Terminal]\nConversation between spirits and humans. Seamless communication. We will listen to the voices of our customers. This is Kiosk 5000, a comprehensive information terminal that processes spirit complaints and compensation at the same time. How can we help you?	[精靈申訴終端機]\n精靈與人類的對話，無障礙的溝通。我們會傾聽顧客的心聲。這裡是同時處理精靈申訴與補償的綜合資訊終端機Kiosk 5000。有什麼可以為您服務的嗎？
+say	[Spirit Complaint Terminal]\nConversation between spirits and humans. Seamless communication. We will listen to the voices of our customers. This is Kiosk 5000, a comprehensive information terminal that processes spirit complaints and compensation at the same time. How can we help you?	[精靈申訴終端機]\n精靈與人類的對話，無障礙的溝通。我們會傾聽顧客的心聲。這裡是同時處理精靈申訴與補償的綜合資訊終端機資訊站5000。有什麼可以為您服務的嗎？
 menu	Exit menu	離開選單
 menu	Spirit complaint processing	處理精靈申訴
 say	[Spirit Complaint Terminal]\nGoodbye.	[精靈申訴終端機]\n再見。
@@ -760,13 +760,13 @@ say	[Bookcase Notes]\n:: No need to be alert.\n:: Unlike you,\n:: they aren't in
 say	[Bookcase Notes]\nThe last time I visited the Alchemist Union, there was an interesting debate on the table.\nI think it was something to do with ^006400Negligence of Homunculus in public places^000000.	[書櫃筆記]\n上次我去鍊金術師公會時，桌上正在進行一場有趣的辯論。\n好像是關於^006400在公共場所疏於看管生命體^000000的問題。
 say	[Bookcase Notes]\nWhile the master dozed off,\none of the ^FF4800Homunculus^000000 off its leash\ncaused some sort of problem.	[書櫃筆記]\n主人打瞌睡的時候，\n有一隻沒拴好的^FF4800生命體^000000\n惹出了一些麻煩。
 say	[Bookcase Notes]\nI will make sure that my Homunculus Jonathan...\nis trained well not to cause trouble around other people.	[書櫃筆記]\n我一定要好好訓練我的生命體喬納森……\n讓牠不會在別人身邊惹麻煩。
-say	[Bookcase Notes]\nThere's a new toy me and ^005DFFJeyna^000000 have grown fond of.\nIt's relatively new,\ncalled... ^0000FF'Helo'^000000, I think?	[書櫃筆記]\n我和^005DFF潔娜^000000最近迷上了一個新玩具。\n是比較新的東西，\n好像叫做……^0000FF「Helo」^000000吧？
+say	[Bookcase Notes]\nThere's a new toy me and ^005DFFJeyna^000000 have grown fond of.\nIt's relatively new,\ncalled... ^0000FF'Helo'^000000, I think?	[書櫃筆記]\n我和^005DFF潔娜^000000最近迷上了一個新玩具。\n是比較新的東西，\n好像叫做……^0000FF「哈囉」^000000吧？
 say	[Bookcase Notes]\nThere was a related song to it, sung by some ^57007FMinstrel^000000.\nThe lyrics were something like ^006400'Ahhh~Ahh~Ahhhhhhhh'^000000.	[書櫃筆記]\n有一首相關的歌，是某位^57007F宮廷樂師^000000唱的。\n歌詞大概是^006400「啊啊啊～啊啊～啊啊啊啊啊啊啊」^000000。
 say	[Bookcase Notes]\nThe entertainment itself is fun,\nbut the music is also excellent,\nand when I listen to it\nit feels like my SP is restored significantly.	[書櫃筆記]\n遊戲本身很好玩，\n音樂也非常棒，\n每次聽的時候，\n都覺得SP恢復了不少。
 say	[Bookcase Notes]\nI must say,\nentertainment is crucial when resting\nto boost morale for research.\n^006400For Homunculus~!^000000	[書櫃筆記]\n不得不說，\n休息時的娛樂很重要，\n能提振研究的士氣。\n^006400為了生命體～！^000000
 say	[Bookcase Notes]\nFrom what I heard from the union member\n^005DFFParmy^000000,\n^005DFFRaspuchin^000000 is still his own weird self.	[書櫃筆記]\n聽公會成員\n^005DFF帕米^000000說，\n^005DFF拉斯普欽^000000還是一樣古怪。
 say	[Bookcase Notes]\nIt may not be such a good idea\nto drive those energetic souls\ncoming to change jobs\nwith such enthusiasm.	[書櫃筆記]\n對那些滿懷熱忱\n前來轉職的\n活力十足的人，\n那樣使喚他們\n可能不太好吧。
-say	[Bookcase Notes]\nA friend of mine who was into painting,\nsuggested making a <Graphic Novel> called\n^0000FFMUTATIONER^000000\nafter he heard about my research\nand my works.	[書櫃筆記]\n我一位喜歡畫畫的朋友，\n聽說了我的研究和成果之後，\n提議做一本叫做\n^0000FFMUTATIONER^000000\n的<漫畫>。
+say	[Bookcase Notes]\nA friend of mine who was into painting,\nsuggested making a <Graphic Novel> called\n^0000FFMUTATIONER^000000\nafter he heard about my research\nand my works.	[書櫃筆記]\n我一位喜歡畫畫的朋友，\n聽說了我的研究和成果之後，\n提議做一本叫做\n^0000FF突變者^000000\n的<漫畫>。
 say	[Bookcase Notes]\nThe story begins...\nWith an alien\n^FF4800Homunculus^000000\nvisiting our world.	[書櫃筆記]\n故事是從……\n一隻外星\n^FF4800生命體^000000\n造訪我們的世界開始的。
 say	[Bookcase Notes]\nThe visiting alien\n^FF4800Homunculus^000000 can survive\nwithout a master\nand it could change into\nvarious creatures that\nroam our world.	[書櫃筆記]\n來訪的外星\n^FF4800生命體^000000不需要主人\n也能生存，\n而且能變身成\n在我們世界裡遊蕩的\n各種生物。
 say	[Bookcase Notes]\nThese alien^FF4800Homunculus^000000\nhave two opposing factions\ndivided by political differences.\nIn our world, we call them\n^006400Aut-homun^000000 and \n^006400Decept-homun^000000	[書櫃筆記]\n這些外星^FF4800生命體^000000\n因政治立場不同，\n分成兩個對立的陣營。\n在我們的世界，我們稱他們為\n^006400博派生命體^000000和\n^006400狂派生命體^000000
@@ -774,7 +774,7 @@ say	[Bookcase Notes]\nThe ^006400Aut-homun^000000 are our friends.\nTheir leader
 say	[Bookcase Notes]\nThe opposing side, the ^006400Decept-homun^000000,\nis led by ^005DFFMegatroll^000000\nand they use all means \nto destroy our world.	[書櫃筆記]\n對立的一方^006400狂派生命體^000000，\n由^005DFF密卡巨魔^000000率領，\n他們不擇手段\n想毀滅我們的世界。
 say	[Bookcase Notes]\nThe hero of this story\nis one from ^8B4513Alberta^000000 called ^005DFFJam Wicky^000000,\nwho meets ^005DFFOptimus Poring^000000\nwhile shopping for a cart,\nas if it was his destiny.	[書櫃筆記]\n這個故事的主角，\n是來自^8B4513艾爾貝塔^000000、名叫^005DFF傑姆威奇^000000的人，\n他在挑選手推車時\n遇見了^005DFF柯博文波利^000000，\n彷彿是命中注定。
 say	[Bookcase Notes]\nAnd so thus\nunfolds an epic battle\nin the ^8B4513Moroc Desert^000000\nwhere the fate of our world\nlies in his hands...	[書櫃筆記]\n就這樣，\n一場史詩般的大戰\n在^8B4513夢羅克沙漠^000000展開，\n我們世界的命運\n就掌握在他手中……
-say	[Bookcase Notes]\nEnough of that~!\nThe rest of the story can be\nchecked in the published copy.\n^0000FFMUTATIONER^000000\nIt's going to be awesome~!	[書櫃筆記]\n就說到這裡吧～！\n剩下的故事\n請看出版的書。\n^0000FFMUTATIONER^000000\n一定會超精彩的～！
+say	[Bookcase Notes]\nEnough of that~!\nThe rest of the story can be\nchecked in the published copy.\n^0000FFMUTATIONER^000000\nIt's going to be awesome~!	[書櫃筆記]\n就說到這裡吧～！\n剩下的故事\n請看出版的書。\n^0000FF突變者^000000\n一定會超精彩的～！
 say	[Bookcase Notes]\nThe Union sent a special gift to its members.\nIt's called a ^0000FFHigh Clip 4^000000.	[書櫃筆記]\n公會送了一份特別的禮物給成員。\n叫做^0000FF高級夾子4^000000。
 say	[Bookcase Notes]\nIt is originally used as a tool to allow easy whispering between members, but it also has other useful functions.	[書櫃筆記]\n它原本是讓成員之間方便密語的工具，不過也有其他好用的功能。
 say	[Bookcase Notes]\nA guild invented this. I recall that their emblem had an image of an apple.	[書櫃筆記]\n這是某個公會發明的。我記得他們的徽章上有個蘋果圖案。

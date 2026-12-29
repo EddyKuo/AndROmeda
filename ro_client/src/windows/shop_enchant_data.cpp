@@ -1,4 +1,5 @@
 #include "windows/shop_enchant_data.hpp"
+#include "locale/fallback_names.hpp"
 
 #include <algorithm>
 #include <cstring>
@@ -140,7 +141,7 @@ bool ShopEnchantData::handle(std::span<const std::uint8_t> packet) {
     const In in{packet};
     const auto name = [&](std::uint32_t id) {
         auto n = item_name ? item_name(id) : std::string{};
-        return n.empty() ? "item " + std::to_string(id) : n;
+        return n.empty() ? fallback_names::item(id) : n;
     };
     switch (in.u16(0)) {
     // --- cash shop (Engine/MapEngine/CashShop.js) -----------------------------

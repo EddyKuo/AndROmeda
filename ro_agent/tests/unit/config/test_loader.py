@@ -455,8 +455,9 @@ def test_an_encounter_is_used_only_on_its_maps(folders: Folders) -> None:
     profile = folders.loader().load(None)
     assert profile.settings.config.encounter and profile.settings.config.encounter.rally_point == [2, 2]
     assert not profile.warnings
-    # Leaving the map takes the encounter away, and what went with it.
-    away = folders.loader().load(None, current_map="prt_fild08")
+    # Another map takes the encounter away, and what went with it.
+    folders.write(boss_files("lock_map: { map: prt_fild08 }\n"))
+    away = folders.loader().load(None)
     assert away.settings.config.encounter is None and len(away.warnings) == 2
     assert "prt_fild08" in away.warnings[0].message
 
@@ -592,8 +593,8 @@ def test_all_problems_of_all_files_are_told(folders: Folders) -> None:
         ("attack_skills:\n  - skill: 1.5\n", 2, 12, "名稱或數字編號"),
         ("attack_skills:\n  - skill: ''\n", 2, 12, "名稱或數字編號"),
         ("character: { name: 123 }\n", 1, 20, "引號"),
-        ("recovry_items: []\n", 1, 1, "您是不是指「recovery_items」"),
-        ("attack_skills:\n  - skill: 箭雨\n    min_safe_hit: 3\n", 3, 5, "您是不是指「min_safe_hits」"),
+        ("recovry_items: []\n", 1, 1, "你是不是指「recovery_items」"),
+        ("attack_skills:\n  - skill: 箭雨\n    min_safe_hit: 3\n", 3, 5, "你是不是指「min_safe_hits」"),
     ],
 )
 def test_the_exact_place_and_a_chinese_message(

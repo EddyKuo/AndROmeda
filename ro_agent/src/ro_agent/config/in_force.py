@@ -1,7 +1,7 @@
 """The rules in force, in the notation of ``auto_use``: what the player reads can be copied into 設定.yaml.
 
 ``python -m ro_agent.config.in_force`` writes presets/auto_use_list.txt, which becomes 範本/自動使用清單.txt: what every
-job file brings (265 §5.25)."""
+job file brings (265 §5.26)."""
 
 from __future__ import annotations
 
@@ -14,8 +14,9 @@ from typing import Any
 
 from ro_agent.config import auto_use
 from ro_agent.config.models import AutoUse, RecoveryItem, SkillRule
-from ro_agent.config.profile import LoadedProfile
+from ro_agent.config.profile import LoadedProfile, NameTable
 from ro_agent.config.reference import flow
+from ro_agent.config.rule_words import sentence
 from ro_agent.config.values import Amount, Ref
 from ro_agent.engine.types import SourceRef
 from ro_agent.rules import effects
@@ -26,7 +27,8 @@ _WORDS = {called: word for word, called in auto_use.CALLED.items()}
 # How the lists say what needs no saying here.
 _SILENT = ("off", "item", "skill", "or_else", "after_skills", "mine", "use_learned_max")
 # These are always written as lists.
-_LISTS = ("forbid_mount", "require_mount")
+_STATES = ("status", "missing", "friend_missing")
+_LISTS = ("forbid_mount", "require_mount", "monsters")
 _FIRST = ("hp_below", "sp_below", "ap_below", *auto_use.CALLED)
 
 
@@ -40,6 +42,8 @@ class Line:
     kind: str
     # What the notation has no word for.
     note: str = ""
+    # The same as a sentence: 「HP 低於 55% → 用白色藥水」.
+    said: str = ""
 
     @property
     def place(self) -> str:
@@ -90,7 +94,7 @@ def _items_and_skills(profile: LoadedProfile) -> Iterator[Line]:
     def item_line() -> Line:
         index, rule = row[0]
         words = _conditions(rule) | {"use": _things(profile, "item", [each.item for _, each in row], rule)}
-        return _line(words, profile.where("config", "recovery_items", index), auto_use.ITEMS)
+        return _line(words, profile.where("config", "recovery_items", index), auto_use.ITEMS, names=profile.names)
 
     for index, item in enumerate(config.recovery_items):
         if row and not item.or_else:
@@ -133,7 +137,7 @@ def _skill(profile: LoadedProfile, rule: SkillRule, key: str, index: int) -> Lin
     other = [name for name in words if name not in AutoUse.model_fields]
     note = f"另外還看 {key} 的 {'、'.join(other)}" if other else ""
     words = {name: value for name, value in words.items() if name not in other}
-    return _line(words, profile.where("config", key, index), auto_use.SKILLS, note)
+    return _line(words, profile.where("config", key, index), auto_use.SKILLS, note, profile.names)
 
 
 def _conditions(rule: RecoveryItem | SkillRule) -> dict[str, Any]:
@@ -168,9 +172,20 @@ def _id(profile: LoadedProfile, domain: str, ref: Ref) -> Ref:
     return ref if found is None else found
 
 
-def _line(words: dict[str, Any], source: SourceRef | None, kind: str, note: str = "") -> Line:
+def _line(
+    words: dict[str, Any], source: SourceRef | None, kind: str, note: str = "", names: NameTable | None = None
+) -> Line:
     told = {name: _plain(value) if name not in _LISTS else value for name, value in words.items()}
-    return Line(flow(told), source, kind, note)
+    said = {name: _called(value, names) if name in _STATES else value for name, value in told.items()}
+    return Line(flow(told), source, kind, note, sentence(said))
+
+
+def _called(value: Any, names: NameTable | None) -> Any:
+    """States by the name that is shown, where the file has one that only the game knows."""
+    if names is None:
+        return value
+    found = [names.label("status", ref) for ref in (value if isinstance(value, list) else [value])]
+    return found if len(found) > 1 else found[0]
 
 
 def _plain(value: Any) -> Any:

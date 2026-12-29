@@ -58,6 +58,17 @@ public static class SkillHelpers
                 if (dhp > 0 || dsp > 0) HomunculusPort.Heal(hd, dhp > 0, dsp > 0);
                 return dhp;
             }
+            case Mercenary mer: // status_heal for BL_MER: mercenary_heal tells the master (status.cpp:1879-1881)
+            {
+                if (mer.IsDead) return 0;
+                if ((flag & 1) == 0 && mer.Sc.Has(LordKnightSc.Berserk)) hp = 0;
+                var dhp = Math.Clamp(hp, 0, Math.Max(0, mer.MaxHp - mer.Hp));
+                var dsp = Math.Clamp(sp, 0, Math.Max(0, mer.MaxSp - mer.Sp));
+                mer.Hp += dhp;
+                mer.Sp += dsp;
+                if (dhp > 0 || dsp > 0) MercenaryPort.Heal(mer, dhp > 0, dsp > 0, map.Now);
+                return dhp;
+            }
             case Elemental ed: // the spirits' HP (Units/ElementalPort.cs)
             {
                 if (ed.IsDead) return 0;

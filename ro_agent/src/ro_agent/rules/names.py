@@ -44,3 +44,12 @@ def has_status(names: NameTable, refs: Sequence[Ref], active: tuple[int, ...] | 
 
 def labels(names: NameTable, domain: str, refs: Sequence[Ref]) -> str:
     return "、".join(names.label(domain, ref) for ref in refs)
+
+
+def visible(name: str) -> str:
+    """The name of an NPC as the game shows it: what stands behind "#" is for the scripts of the server."""
+    return name.partition("#")[0].strip()
+
+
+def map_key(name: str | None) -> str:
+    return (name or "").casefold().removesuffix(".gat")

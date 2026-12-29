@@ -20,7 +20,9 @@
 // (e.g. npc/re/jobs/3-2/minstrel.txt #jmprt1, #prtjm1..4).
 // The yellow npc_marker pillar stays only for jobs whose sprite is unknown.
 
+#include <algorithm>
 #include <cstdint>
+#include <string_view>
 
 namespace invisible_units {
 
@@ -43,6 +45,15 @@ enum class Draw { sprite, model, marker, nothing };
 // Whether a unit of this job shows its name above it (EntityControl.js
 // onMouseOver: not for a warp).
 [[nodiscard]] constexpr bool shows_name(std::uint32_t job) { return job != warp_job; }
+
+// A unit without a body whose name has no Chinese in the text table and no
+// letter beyond ASCII before its '#': the name a script gave to its own helper
+// ("trap_n8", "LF-01"), nothing a player should read. Readable names of such
+// units ("Wanted Notice") all have their row (tools/twro_text, table "name").
+[[nodiscard]] constexpr bool helper_name(std::uint32_t job, std::string_view name) {
+    const auto shown = name.substr(0, name.find('#'));
+    return no_body(job) && std::ranges::all_of(shown, [](char c) { return static_cast<unsigned char>(c) < 0x80; });
+}
 
 // The picking box used when nothing is drawn, as origin and size in sprite
 // pixels (EntityRender.js default picking -25..+25 by 0..45).

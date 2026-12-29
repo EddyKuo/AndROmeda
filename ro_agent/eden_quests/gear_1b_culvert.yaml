@@ -1,0 +1,120 @@
+# 伊甸園訓練一 征服地下水道。接 20–25 級。免費傳送師落在 192,247，走到貓那裡 787 格；怪都不會先動手。
+# 說明在 docs/5-research/56-eden-quests/565-gear-boya.md。一個角色同一階段只能做一個課程，裝備一樣。
+# 等級只在向保亞接的時候看，之後升過頭也能做完。整個課程沒有經驗值。
+# 交完報告任務就從任務視窗消失，所以用鞋子和保亞的話證明做完；鞋子不能交易、丟棄、存倉、放手推車。done 的鞋子有任一雙就算。
+# order：0 不知道，先問保亞；1 麥可那裡沒有東西等著；2 有裝備在麥可那裡，去倉庫領。
+name: 伊甸園訓練一 征服地下水道
+levels: [20, 25]
+script: npc/re/quests/eden/eden_quests.txt
+more_scripts: [npc/re/quests/eden/eden_common.txt]
+quest_ids: [7133, 7134, 7135, 7136, 7137]
+done: {has: {2456: 1, 2457: 1, 2458: 1}}
+finished:
+- {zh: 補給品還喜歡嗎？, en: "Um, did you like the supplies?"}
+- {zh: 嘿，好久不見。, en: "Hey long time no see."}
+- {zh: 訓練課程全都是我老闆設計的。, en: "My boss created all the courses for the training."}
+join: true
+exp: [0, 0]
+reward:
+- {item: 5583, count: 1}
+- {item: 2560, count: 1}
+- {item: 2456, count: 1}
+- {item: 15009, count: 1}
+never_sell: [5583, 2560, 2456, 15009]
+steps:
+- when: {quest: 7137}
+  do: talk
+  npc: {map: moc_para01, x: 25, y: 35}
+  nearest_town: prontera
+  answers: []
+  next: {no_quest: true, order: 2}
+  source: eden_quests.txt:152-171
+- when: {quest: 7134, hunted: true}
+  do: talk
+  npc: {map: prt_sewb1, x: 131, y: 262}  # 膽小的貓
+  nearest_town: prt_sewb1
+  answers: []
+  next: {quest: 7135}
+  source: eden_quests.txt:898-926
+- when: {quest: 7134}  # 盜蟲
+  do: gather
+  items:
+  - kill: 1051
+    quest: 7134
+    count: 10
+    from: [{map: prt_sewb1}, {map: prt_fild05}]
+  next: {hunted: 7134}
+  source: eden_quests.txt:898-926
+- when: {quest: 7135, hunted: true}
+  do: talk
+  npc: {map: prt_sewb1, x: 131, y: 262}  # 膽小的貓
+  nearest_town: prt_sewb1
+  answers: []
+  next: {quest: 7136}
+  source: eden_quests.txt:926-964
+- when: {quest: 7135}  # 白鼠
+  do: gather
+  items:
+  - kill: 1175
+    quest: 7135
+    count: 10
+    from: [{map: prt_sewb1}, {map: mjo_dun01}]
+  next: {hunted: 7135}
+  source: eden_quests.txt:926-964
+- when: {quest: 7136, hunted: true}
+  do: talk
+  npc: {map: prt_sewb1, x: 131, y: 262}  # 膽小的貓
+  nearest_town: prt_sewb1
+  answers: []
+  next: {quest: 7137}
+  source: eden_quests.txt:964-998
+- when: {quest: 7136}  # 吸血蝙蝠
+  do: gather
+  items:
+  - kill: 1005
+    quest: 7136
+    count: 5
+    from: [{map: prt_sewb1}, {map: moc_pryd01}]
+  next: {hunted: 7136}
+  source: eden_quests.txt:964-998
+- when: {quest: 7133}
+  do: talk
+  npc: {map: prt_sewb1, x: 131, y: 262}  # 膽小的貓
+  nearest_town: prt_sewb1
+  answers:
+  - {zh: 美麗的鮪魚, en: Beautiful Tuna}
+  next: {quest: 7134}
+  source: eden_quests.txt:838-898
+# 大廳那扇門是看不見的 NPC，要選「進去。」。門後走廊的 113,32 踩了就到倉庫。
+- when: {order: 2, region: {map: moc_para01, x: [12, 57], y: [10, 39]}}
+  do: talk
+  npc: {map: moc_para01, x: 47, y: 39}
+  nearest_town: prontera
+  answers:
+  - {zh: 進去。, en: Enter.}
+  next: {map: moc_para01, at: [106, 14]}
+  source: eden_common.txt:320
+# 背包滿的話裝備會直接不見，所以先空出四格。
+- when: {order: 2}
+  do: talk
+  npc: {map: moc_para01, x: 112, y: 96}  # 麥可
+  nearest_town: prontera
+  needs_room: {slots: 4}
+  answers:
+  - {zh: 領取補給品, en: To get supplies}
+  - {zh: 我的空間夠。, en: I have enough room.}
+  next: {has: {2456: 1}, order: 1}
+  retry: 2
+  source: eden_quests.txt:1772-1816
+- when: {no_quest: true}  # 接課程，或問出裝備是不是還在麥可那裡
+  do: talk
+  npc: {map: moc_para01, x: 25, y: 35}
+  nearest_town: prontera
+  answers:
+  - {zh: 你負責什麼工作？, en: "What is your responsibility?"}
+  - {zh: 參加訓練。, en: Participate in the training.}
+  told:
+  - {zh: 快去找倉庫管理員領裝備。, en: Get the equipment from the storage manager., order: 2}
+  next: {quest: 7133}
+  retry: 2
+  source: eden_quests.txt:23-125,427-455

@@ -1,4 +1,5 @@
 #include "windows/skill_window.hpp"
+#include "locale/fallback_names.hpp"
 
 #include <algorithm>
 #include <cmath>
@@ -33,7 +34,7 @@ std::string kind_of(std::uint32_t target) {
 std::string SkillWindow::name_of(const Entry& entry) {
     if (entry.info && !entry.info->name.empty()) return entry.info->name;
     if (!entry.skill.name.empty()) return entry.skill.name;
-    return "skill " + std::to_string(entry.skill.id);
+    return fallback_names::skill(entry.skill.id);
 }
 
 std::vector<std::string> SkillWindow::description(const ro::SkillInfo& info) {

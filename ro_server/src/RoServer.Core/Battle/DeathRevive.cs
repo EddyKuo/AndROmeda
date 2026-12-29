@@ -46,6 +46,25 @@ public static class DeathRevive
     /// <summary>A final death: the next spawn starts clean (mob_spawn's memset of md->state, mob.cpp:1171).</summary>
     public static void Forget(Mob md) => MobStates.Remove(md);
 
+    /// <summary>
+    /// The angel of the Super Novice: who dies with 99 % of the experience for the next level stands up at once with full HP and
+    /// SP, invincible for a moment and under Steel Body; once until the next level.
+    /// </summary>
+    // Ported from rathena src/map/pc.cpp:9777-9793 (commit 1c33058), GPL-3.0; without the GvG respawn timer (9789-9790)
+    public static bool GuardianAngel(MapInstance map, Player sd)
+    {
+        if (sd.AngelUsed || map.Data is not { } data || !DieCounter.IsSuperNovice(data.Jobs, sd)) return false;
+        var next = Experience.NextBaseExp(sd, data);
+        if (next == 0 || (int)(sd.Character.BaseExp * 100.0 / next) < 99) return false; // get_percentage_exp
+        sd.AngelUsed = true;
+        sd.Character.Hp = 1;
+        Experience.PercentHealFull(sd);
+        Combat.Resurrection(map, sd);
+        WarpInvincibility.Set(map, sd);
+        StatusChange.ScStart1(map, sd, sd, MonkSc.SteelBody, 100, 5, UnitSkill.Time(map, SkillIds.MO_STEELBODY, 5));
+        return true;
+    }
+
     /// <summary>The checks at status.cpp:1722 / 1740 / 1751, made before the statuses are cleared: null = a normal death.</summary>
     public static Revive? Pending(MapInstance map, Unit target)
     {

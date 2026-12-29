@@ -68,6 +68,8 @@ public abstract class Unit
     public bool AttackContinue { get; internal set; }
     public bool StepAttack { get; internal set; }
     internal bool StepAction;
+    internal bool StepActionTried; // the request was there when the current step began: rathena's steptimer is running (or has just run)
+    internal TimerHandle? StepTimer; // ud->steptimer, only for a walk that was stopped on its way
     internal int StepSkillId, StepSkillLv; // ud->stepskill_id / stepskill_lv: the skill of a remembered request (0: an attack)
     internal bool WalkEasy;
     internal TimerHandle? AttackTimer;
@@ -76,7 +78,14 @@ public abstract class Unit
     public long CanActTick { get; internal set; }
     public long CanMoveTick { get; internal set; }
     public long DmgTick { get; internal set; }
-    public int TargetCount { get; internal set; }
+    /// <summary>unit_data.endure_tick: until then damage does not stop the unit (unit.hpp:46).</summary>
+    public long EndureTick { get; internal set; }
+    /// <summary>
+    /// unit_counttargeted: how many units have this one as their target, asked of the map it is on (0 on none). rathena keeps
+    /// a number that unit_set_target counts up and down (unit.cpp:2782-2800); here it cannot be kept so, as a monster left behind
+    /// on another map's actor cannot reach it (MapInstance.TargetedCount).
+    /// </summary>
+    public int TargetCount => Map?.TargetedCount(Id) ?? 0;
     /// <summary>status_isdead: HP reached 0 (players stay on the map until they respawn).</summary>
     public bool IsDead { get; internal set; }
     /// <summary>unit_data.immune_attack (setunitdata *_DMGIMMUNE): battle_check_target never treats it as an enemy.</summary>

@@ -21,7 +21,7 @@ say	[Vandt]\nWell, I'm sure that I'll\nfigure something out.\nDo you know anyone
 say	[Vandt]\nReally? That's great!\nBut first, I think it's fair to\ntell you that this job may not\nbe as simple as you'd think.\nI expect you to complete the\ndelivery, no matter what.	[班特]\n真的嗎？太好了！\n不過我得先跟你說清楚，\n這份工作可能沒你想得那麼簡單。\n不管發生什麼事，都要把貨送到喔。
 menu	Sure I'll do it	好，我來做
 menu	Wait, let me think about it...	等等，讓我考慮一下……
-say	[Vandt]\nI'm glad to hear that.\nWell then, please take this\nbottle of Culinary Wine to\nMrs. ^ff0000Lecollane^000000 in the Kiel\nHyre Academy. I'll pay you\nonce you finish the job, okay?	[班特]\n很高興你願意幫忙。\n那麼，請把這瓶酒店的酒（Culinary Wine）\n送到啟 海伊洛學院的^ff0000雷可蘭（Lecollane）^000000夫人那裡。\n送到之後我再付你報酬，好嗎？
+say	[Vandt]\nI'm glad to hear that.\nWell then, please take this\nbottle of Culinary Wine to\nMrs. ^ff0000Lecollane^000000 in the Kiel\nHyre Academy. I'll pay you\nonce you finish the job, okay?	[班特]\n很高興你願意幫忙。\n那麼，請把這瓶酒店的酒\n送到啟 海伊洛學院的^ff0000雷可蘭^000000夫人那裡。\n送到之後我再付你報酬，好嗎？
 say	[Vandt]\nSure thing. I really need\nto get this done, so if you\ncan't do it, but know any\ncapable, responsible\npeople that can, then please\ntell them about my situation.	[班特]\n沒關係。這件事真的很急，\n如果你沒辦法，但認識可靠又負責的人，\n請把我的狀況告訴他們。
 say	[Vandt]\nPlease deliver that bottle\nof Wine I gave you to Mrs.\nMrs. ^ff0000Lecollane^000000, who should be\ninside the Kiel Hyre Academy.\nHurry and get it to her before she\ncan complain about the delivery.	[班特]\n請把我給你的那瓶酒\n送到啟 海伊洛學院裡的^ff0000雷可蘭^000000夫人那裡。\n動作快點，免得她抱怨送貨太慢。
 say	[Vandt]\nOh, you're back.\nThanks for making that\ndelivery. Just give me\na moment, and then I can\npay you in zeny, okay?	[班特]\n喔，你回來啦。\n謝謝你幫我送貨。\n稍等我一下，我馬上付你 Zeny，好嗎？
@@ -61,7 +61,7 @@ say	[Hanie]\nOh, the Kiel Hyre Academy\nis a school founded by Kiel\nHyre, an in
 say	[Hanie]\nHowever, the school will\nonly accept orphans that are\ntoo poor to enroll in any other\nschools. Sometimes, it makes\nme wish that I was an orphan too!\nWell, not really, but you know...	[少女]\n不過，這所學校只收\n窮到沒辦法進其他學校的孤兒。\n有時候我還真希望自己也是孤兒呢！\n好啦，不是真的這麼想，你懂的……
 say	[Security Guard]\nI'm sorry, but if you aren't\nassociated with this institution,\nthen you're not authorized to\nenter the ^FF0000Kiel Hyre Academy^000000.\nPlease leave if you don't have\nan appointment with the staff.	[警衛]\n很抱歉，如果你跟本機構沒有關係，\n就不能進入^FF0000啟 海伊洛學院^000000。\n沒有跟職員約好的話，請離開。
 menu	I'm here for a delivery.	我是來送貨的。
-say	[Security Guard]\nYou're here to deliver\nsomething? Okay, just give\nme the recipient's ^FF0000name^000000,\nfollowed by the ^FF0000item^000000 being\ndelivered, and I'll verify it\nbefore letting you inside.	[警衛]\n你是來送東西的？好，\n先告訴我收件人的^FF0000名字^000000，\n再告訴我要送的^FF0000物品^000000，\n我確認後就讓你進去。\n（請用英文輸入）
+say	[Security Guard]\nYou're here to deliver\nsomething? Okay, just give\nme the recipient's ^FF0000name^000000,\nfollowed by the ^FF0000item^000000 being\ndelivered, and I'll verify it\nbefore letting you inside.	[警衛]\n你是來送東西的？好，\n先告訴我收件人的^FF0000名字^000000，\n再告訴我要送的^FF0000物品^000000，\n我確認後就讓你進去。
 say	[Security Guard]\nYou're here to deliver some\nWine to...to who? What was\nthe name? I...I don't think\nwe have anybody in the\nacademy named {*}	[警衛]\n你是來送酒給……給誰？\n那個名字是？我……\n我們學院裡好像沒有叫{*}的人。
 say	[Security Guard]\nSo you're here to make\na delivery to Mrs. Lecollane?\nWhat is it you've brought for\nher? Some ^3355FF{*}^000000?	[警衛]\n所以你是來送東西給雷可蘭夫人的？\n你帶來給她的是什麼？\n^3355FF{*}^000000嗎？
 say	[Security Guard]\nLet me buzz her first,\nand check to make sure\nthat she's been expecting\nyou. Let's see now...	[警衛]\n我先打給她，\n確認她是不是在等你。\n我看看……
@@ -154,7 +154,7 @@ say	[Elly]\nOh, Ms. Allysia is\nGrandfather's secretary~\nShe's so beautiful, an
 say	[Elly]\nWell, {*}...\nI'm not supposed to tell\nanyone outside of the school,\nbut I can trust you! You see...\nWe're haunted by a ghost!	[愛麗]\n嗯，{*}……\n這件事本來不能跟校外的人說，\n可是我相信你！是這樣的……\n我們學校鬧鬼了！
 say	[Elly]\nI know it sounds crazy,\nbut this ghost wanders the\ncampus, and curses its victims,\nmaking them so cold and lifeless.\nIt happened to my roommate,\nMayo. It's like she's a statue...	[愛麗]\n我知道聽起來很扯，\n可是有個鬼在校園裡遊蕩，\n被它詛咒的人會變得冰冷又毫無生氣。\n我的室友美優就是這樣，\n她就像一尊雕像……
 say	[Elly]\nI snuck into the medical\noffice to see her, and she...\nShe couldn't do anything!\nWhat would happen if the\nghost decided to curse me?!	[愛麗]\n我偷偷溜進醫務室去看她，結果她……\n她什麼都沒辦法做！\n要是那個鬼決定詛咒我怎麼辦？！
-say	[Elly]\nYou know what...?\nIf I ever got cursed\nby that ghost, just yell\n''^FF0000Wake up, Elly!^000000''\nThat'll wake me up for sure!	[愛麗]\n你知道嗎……？\n如果我被那個鬼詛咒了，\n你就大喊「^FF0000Wake up, Elly!^000000」\n（快醒來，愛麗！請用英文輸入）\n這樣我一定會醒過來！
+say	[Elly]\nYou know what...?\nIf I ever got cursed\nby that ghost, just yell\n''^FF0000Wake up, Elly!^000000''\nThat'll wake me up for sure!	[愛麗]\n你知道嗎……？\n如果我被那個鬼詛咒了，\n你就大喊「^FF0000快醒來，愛麗！^000000」\n這樣我一定會醒過來！
 say	[Elly]\nArgh, I'm in a fix!\nI have to finish my\nhomework before it's due!\nYeah, I've got to go see\nMrs. Lecollane now.	[愛麗]\n啊，糟糕！\n作業快到期了，我得趕快寫完！\n對了，我現在得去找雷可蘭夫人。
 say	[Elly]\nSay, {*},\nif it's okay, would you\nplease go find what my\ngrandpa left for me in\nthe ^FF0000cottage study^000000? You're\nthe only one I can trust!	[愛麗]\n對了，{*}，\n可以的話，請你去^FF0000別墅書房^000000\n找爺爺留給我的東西好嗎？\n我能相信的只有你了！
 say	[Elly]\nAnyway, I'll see you later\nin the evening! Please come\nby my ^FF0000dorm room^000000. Um, the\ndorms are in the church just\nbehind the academy, okay?	[愛麗]\n總之，晚上見囉！\n請到我的^FF0000宿舍房間^000000來。\n嗯，宿舍在學院後面的教堂裡，好嗎？
@@ -198,8 +198,8 @@ say	[{*}]\n{*}\nIt's time to go back. I can't\nstay here much longer.	[{*}]\n{*}
 say	^3355FFAll the cookies\nin this basket are\nstale! Well, it shouldn't\ncome as a surprise.\nIt's been a long time\nsince they were baked.^000000	^3355FF這個籃子裡的餅乾全都不新鮮了！\n嗯，這也不意外，\n畢竟已經烤好很久了。^000000
 say	^3355FFIt's just a grave.\nIt might be important\nto you later, but now\nit's not really all that\nhelpful to you.^000000	^3355FF這只是一座墳墓。\n之後可能會很重要，\n但現在沒什麼用。^000000
 say	^3355FFThere's a secret door\nnear this grave. It looks\nlike there's some kind of\nslot and a number pad\ninstalled on the door.^000000	^3355FF這座墳墓附近有一扇密門。\n門上好像裝了某種插槽\n和數字鍵盤。^000000
-say	^3355FFWhat should you\ninsert into the slot?^000000	^3355FF要把什麼插進插槽裡呢？\n（請用英文輸入物品名稱）^000000
-say	^3355FFAn electronic confirmation\nchime sounds once you insert\nthe Yellow Keycard, followed by\nan automated voice that asks:^000000	^3355FF你插入黃色鑰匙卡（Yellow Keycard）後，\n響起了確認的電子提示音，\n接著有個自動語音問道：^000000
+say	^3355FFWhat should you\ninsert into the slot?^000000	^3355FF要把什麼插進插槽裡呢？\n（請輸入物品名稱）^000000
+say	^3355FFAn electronic confirmation\nchime sounds once you insert\nthe Yellow Keycard, followed by\nan automated voice that asks:^000000	^3355FF你插入黃色鑰匙卡後，\n響起了確認的電子提示音，\n接著有個自動語音問道：^000000
 say	[Security System]\nPlease enter the password.	[保全系統]\n請輸入密碼。
 say	[Security System]\nPassword confirmed.\nWelcome, Kiel Hyre.	[保全系統]\n密碼確認。\n歡迎回來，啟 海伊洛。
 say	^3355FFYou hear another \npleasant beep, and\na secret path opens.^000000	^3355FF你又聽到一聲悅耳的嗶聲，\n一條秘密通道打開了。^000000
@@ -348,7 +348,7 @@ menu	Try Green Liquid	試試綠色液體
 say	^3355FFIt works!\nThe blue liquid is\nrevealing small text\nwritten on the paper.\nIt looks like some\nkind of long poem...^000000	^3355FF成功了！\n藍色液體讓紙上浮現出細小的文字。\n看起來像是某種長詩……^000000
 say	[Poem]\nThe first snake is made of\nsteel, but I used my rage\nto destroy it. The second\nsnake is made of magic,\nbut my love pierced its heart.	[詩]\n第一條蛇由鋼鐵鑄成，\n而我以憤怒將之摧毀。\n第二條蛇由魔法化成，\n而我的愛刺穿了牠的心。
 say	[Poem]\nThe third snake is flesh\nand blood, but my hope\ndefeated it in the end.\nHowever, the fourth and\nfinal snake is formless, and\nno one knows its appearance.	[詩]\n第三條蛇是血肉之軀，\n而我的希望終究將之擊敗。\n然而，第四條也是最後一條蛇無形無影，\n無人知曉牠的模樣。
-say	[Poem]\nI cast my despair to the air,\nbut nobody knows if it killed\nthe snake. I am merely ^0000FFa little\nlost devil^000000 with four swords and\nfour snakes, searching for that\ngirl in the darkness.	[詩]\n我將絕望拋向空中，\n卻無人知曉它是否殺死了那條蛇。\n我不過是^0000FF小小的迷途惡魔（little lost devil）^000000，\n帶著四把劍與四條蛇，\n在黑暗中尋找那個女孩。
+say	[Poem]\nI cast my despair to the air,\nbut nobody knows if it killed\nthe snake. I am merely ^0000FFa little\nlost devil^000000 with four swords and\nfour snakes, searching for that\ngirl in the darkness.	[詩]\n我將絕望拋向空中，\n卻無人知曉它是否殺死了那條蛇。\n我不過是^0000FF小小的迷途惡魔^000000，\n帶著四把劍與四條蛇，\n在黑暗中尋找那個女孩。
 say	^3355FFThis is a very\nstrange poem. What\ncould it possibly mean?^000000	^3355FF這是一首非常奇怪的詩。\n到底是什麼意思呢？^000000
 say	^3355FFNever mind.\nThis idea sounds\ntoo crazy to work...\nlike puttting a man\non the moon. Can you\nbelieve that hogwash?^000000	^3355FF算了。\n這主意太瘋狂了，不可能成功……\n就像要把人送上月球一樣。\n誰會相信那種鬼話啊？^000000
 say	^3355FFYou tried sprinkling\nthe {*} liquid from the\nmedicine cabinet onto\nthe blank paper with the\nKiel Hyre Foundation seal.\nHowever, nothing happened...^000000	^3355FF你試著把藥櫃裡的液體（{*}）\n灑在蓋有啟 海伊洛基金會印章的白紙上。\n可是什麼事也沒發生……^000000
@@ -356,7 +356,7 @@ say	^3355FFThis is where you poured\nsome blue liquid to read\na poem written in
 menu	No time!	沒時間了！
 say	^3355FFYou're running out of\ntime! For now, it would\nbe best for you to search\nevery inch of this cottage.^000000	^3355FF時間不多了！\n現在最好把這間別墅\n每個角落都搜一遍。^000000
 say	[Poem]\nThe third snake is flesh\nand blood, but my hope\ndefeated it in the end.\nHowever, the fourth and\nfinal snake is formless, and\nno one knows it's appearance.	[詩]\n第三條蛇是血肉之軀，\n而我的希望終究將之擊敗。\n然而，第四條也是最後一條蛇無形無影，\n無人知曉牠的模樣。
-say	[Poem]\nI cast my despair to the air,\nbut nobody knows if it killed\nthe snake. I am merely a ^3355FFlittle^000000\n^3355FFlost devil^000000 with four swords and\nfour snakes, searching for that\ngirl in the darkness.	[詩]\n我將絕望拋向空中，\n卻無人知曉它是否殺死了那條蛇。\n我不過是^3355FF小小的^000000\n^3355FF迷途惡魔（little lost devil）^000000，\n帶著四把劍與四條蛇，\n在黑暗中尋找那個女孩。
+say	[Poem]\nI cast my despair to the air,\nbut nobody knows if it killed\nthe snake. I am merely a ^3355FFlittle^000000\n^3355FFlost devil^000000 with four swords and\nfour snakes, searching for that\ngirl in the darkness.	[詩]\n我將絕望拋向空中，\n卻無人知曉它是否殺死了那條蛇。\n我不過是^3355FF小小的^000000\n^3355FF迷途惡魔^000000，\n帶著四把劍與四條蛇，\n在黑暗中尋找那個女孩。
 say	^3355FFThere are four elaborately\ndesigned swords positioned\nnext to four creepy looking\nsnake sculptures.^000000	^3355FF四把設計精巧的劍，\n擺在四座看起來很詭異的蛇雕像旁邊。^000000
 say	^3355FFThere are four elaborately\ndesigned swords positioned\nnext to four creepy looking\nsnake sculptures. Wait!\nPerhaps they're related to\nthat poem you read earlier...	^3355FF四把設計精巧的劍，\n擺在四座看起來很詭異的蛇雕像旁邊。\n等等！或許跟你剛才讀的那首詩有關……
 say	^3355FFImpossible...\nIt must be some\nkind of coincidence...^000000	^3355FF不可能……\n一定只是巧合……^000000
@@ -380,7 +380,7 @@ say	^3355FFA strange looking,\nwizened old man is\nheld within this test tube.^0
 say	^3355FFA strange looking,\nwizened old man is\nheld within this test tube.\nThere is a small red button\nright underneath the test tube.^000000	^3355FF這根試管裡\n裝著一個模樣怪異、滿臉皺紋的老人。\n試管正下方有一顆紅色小按鈕。^000000
 menu	Press Button	按下按鈕
 menu	Investigate Further	再仔細調查
-say	[???]\nH-hello...? C-can you\nhear me? I don't recognize\nyou... But... Maybe I forgot?\nWait, wait. If you're my friend,\nthen you know what to call me,\nright? Do you know what I am?	[？？？]\n哈、哈囉……？你、你聽得到我嗎？\n我不認得你……可是……也許是我忘了？\n等等，等等。如果你是我的朋友，\n那你應該知道要怎麼叫我，對吧？\n你知道我是什麼嗎？\n（請用英文輸入）
+say	[???]\nH-hello...? C-can you\nhear me? I don't recognize\nyou... But... Maybe I forgot?\nWait, wait. If you're my friend,\nthen you know what to call me,\nright? Do you know what I am?	[？？？]\n哈、哈囉……？你、你聽得到我嗎？\n我不認得你……可是……也許是我忘了？\n等等，等等。如果你是我的朋友，\n那你應該知道要怎麼叫我，對吧？\n你知道我是什麼嗎？
 say	[???]\nHeh... Heh heh...\nHe knows... Hey, you\nhave to remember these\nnumbers, okay? D-don't\nforget, they'll be important...\n^FF00004^000000, ^FF00007^000000, ^FF00007^000000, ^FF00002^000000, ^FF00009^000000, ^FF00006^000000, ^FF00001^000000. That's all...	[？？？]\n嘿……嘿嘿……\n他知道……喂，你一定要記住\n這些數字，好嗎？不、不要忘記，\n它們很重要……\n^FF00004^000000、^FF00007^000000、^FF00007^000000、^FF00002^000000、^FF00009^000000、^FF00006^000000、^FF00001^000000。就這樣……
 say	^3355FF4772961^000000\n^3355FFWhat could^000000\n^3355FFthose numbers^000000\n^3355FFpossibly mean?^000000	^3355FF4772961^000000\n^3355FF這些數字^000000\n^3355FF到底代表^000000\n^3355FF什麼意思呢？^000000
 say	[???]\nNo... No...\nThat's not right.\nI don't think we\nwere friends. No...	[？？？]\n不……不……\n不對。\n我想我們不是朋友。不……
@@ -428,8 +428,8 @@ say	[Allysia]\nFirstly, I need to take your\nkeycards for security reasons.\nSec
 say	[Allysia]\nI understand that this\nis sudden, and I'm not\ngiving you a thorough\nexplanation, but something\nhorrible will happen if I don't\nhurry as quickly as possible.	[愛麗希雅]\n我知道這很突然，\n也沒辦法跟你詳細解釋，\n但如果我不盡快行動，\n就會發生可怕的事。
 say	[Allysia]\nI understand that this\nis sudden, and I'm not\ngiving you a thorough\nexplanation, but something\nhorrible will happen if i don't\nhurry as quickly as possible.	[愛麗希雅]\n我知道這很突然，\n也沒辦法跟你詳細解釋，\n但如果我不盡快行動，\n就會發生可怕的事。
 say	[Notice]\nCute Pets are prohibited\nin this area. (Cute Pets that\nprovide special assistance\nto the visually impaired are\nexempt from this rule.)	[告示]\n此區域禁止攜帶可愛寵物。\n（為視障者提供特殊協助的\n可愛寵物不在此限。）
-say	^3355FFYou encounter\na mechanical device.\nIt looks like it can be\noperated by inserting the\ncorrect keycard into the slot.^000000	^3355FF你遇到一台機械裝置。\n看起來只要把正確的鑰匙卡插進插槽\n就能啟動。\n（請用英文輸入物品名稱）^000000
-say	^3355FFThe door opens once\nyou insert the Red Keycard.^000000	^3355FF你一插入紅色鑰匙卡（Red Keycard），\n門就打開了。^000000
+say	^3355FFYou encounter\na mechanical device.\nIt looks like it can be\noperated by inserting the\ncorrect keycard into the slot.^000000	^3355FF你遇到一台機械裝置。\n看起來只要把正確的鑰匙卡插進插槽\n就能啟動。\n（請輸入物品名稱）^000000
+say	^3355FFThe door opens once\nyou insert the Red Keycard.^000000	^3355FF你一插入紅色鑰匙卡，\n門就打開了。^000000
 say	^3355FFNothing happened.^000000	^3355FF什麼事也沒發生。^000000
 say	^3355FFYou can faintly hear\na voice from the other\nside of this door.^000000	^3355FF門的另一邊\n隱約傳來說話聲。^000000
 say	[????]\n^333333...Kiehl...\n...How dare you...!^000000	[？？？？]\n^333333……齊爾……\n……你竟敢……！^000000
@@ -441,7 +441,7 @@ say	[Kiel Hyre]\n^333333...Yes... It's me.\nI'm Kiel Hyre, trapped\nin here. He 
 say	[Kiel Hyre]\n^333333Hurry, take this\nmodule to Allysia!\nShe'll know what to do\nwith it. If you're really\nhelping us, then she'll have\nsome instructions for you too.^000000 	[啟 海伊洛]\n^333333快，把這個模組拿給愛麗希雅！\n她知道該怎麼處理。\n如果你真的在幫我們，\n她也會給你一些指示。^000000 
 say	^3355FFKiel Hyre slid\na strange metal\nfragment through\nthe gap between the\ndoor and the floor.^000000	^3355FF啟 海伊洛從門和地板之間的縫隙\n塞出了一塊奇怪的金屬碎片。^000000
 say	[Kiel Hyre]\n......	[啟 海伊洛]\n……
-say	^3355FFAs you insert the\nLuxurious Keycard\ninto the keycard slot,\nthe door swings open\nto reveal a long flight\nof descending stairs.^000000	^3355FF你把豪華鑰匙卡（Luxurious Keycard）\n插進鑰匙卡插槽，\n門一下子打開了，\n眼前是一道長長的向下樓梯。^000000
+say	^3355FFAs you insert the\nLuxurious Keycard\ninto the keycard slot,\nthe door swings open\nto reveal a long flight\nof descending stairs.^000000	^3355FF你把豪華鑰匙卡\n插進鑰匙卡插槽，\n門一下子打開了，\n眼前是一道長長的向下樓梯。^000000
 menu	Descend Stairs	走下樓梯
 say	^3355FFIt looks like this door\nhas automatically closed\nafter the preprogrammed\ntime limit has elapsed.^000000	^3355FF看來這扇門在預設的時間到了之後\n就自動關上了。^000000
 say	[Steward]\nThis is a private residence,\nplease leave.	[管家]\n這裡是私人住宅，\n請離開。
@@ -712,15 +712,15 @@ menu	Turn Vase Upside-down	把花瓶倒過來
 say	^3355FFThe vase is empty.^000000	^3355FF花瓶是空的。^000000
 say	^3355FFYou can't destroy\nthis vase, even by\nstriking it with all your\nmight. It must have been\nspecially manufactured by\nthe Rekenber Corporation.^000000	^3355FF就算使盡全力敲，\n也打不破這個花瓶。\n一定是雷根貝勒公司特製的。^000000
 say	^3355FFThe following words\nare written at the\nbottom of the vase.^000000	^3355FF花瓶底部寫著以下的字。^000000
-say	[Vase Message]\n''The rabbit often\nobserves the door\nThe night eats the\npickled orange.''	[花瓶上的訊息]\n「The rabbit often\nobserves the door\nThe night eats the\npickled orange.」\n（兔子常常注視著門，\n夜晚吃掉了醃橘子。）
-say	[Vase Message]\n''The rabbit often\nobserves the door.\nThe night eats the\npickled orange.''	[花瓶上的訊息]\n「The rabbit often\nobserves the door.\nThe night eats the\npickled orange.」\n（兔子常常注視著門。\n夜晚吃掉了醃橘子。）
-say	^3355FFYou found a box with\na button for each letter\nof the alphabet on top of it.^000000	^3355FF你發現一個盒子，\n上面有每個英文字母的按鈕。\n（請用英文輸入）^000000
+say	[Vase Message]\n''The rabbit often\nobserves the door\nThe night eats the\npickled orange.''	[花瓶上的訊息]\n「兔子常常注視著門，\n夜晚吃掉了醃橘子。」
+say	[Vase Message]\n''The rabbit often\nobserves the door.\nThe night eats the\npickled orange.''	[花瓶上的訊息]\n「兔子常常注視著門，\n夜晚吃掉了醃橘子。」
+say	^3355FFYou found a box with\na button for each letter\nof the alphabet on top of it.^000000	^3355FF你發現一個盒子，\n上面有每個英文字母的按鈕。^000000
 say	^3355FFAs soon as you enter the\npassword, the nearby door\nemits a pleasant chiming\nsound, and the box pops\nopen to reveal a small key.^000000	^3355FF你一輸入密碼，\n旁邊的門就發出悅耳的鈴聲，\n盒子彈開，露出一把小鑰匙。^000000
-say	^3355FFThis is where you\nfound the Toy key^000000	^3355FF這是你找到玩具鑰匙（Toy Key）的地方^000000
+say	^3355FFThis is where you\nfound the Toy key^000000	^3355FF這是你找到玩具鑰匙的地方^000000
 say	^3355FFThe box is wide\nopen, and there\nis nothing in it.^000000	^3355FF盒子大大敞開著，\n裡面什麼都沒有。^000000
-say	^3355FFThe door is locked,\nbut there is a narrow\nslot next to the doorknob.^000000	^3355FF門鎖著，\n但門把旁邊有一個細長的插槽。\n（請用英文輸入物品名稱）^000000
-say	^3355FFYou insert the\nBlack Keycard into the\nslot, and successfully\nunlock and open the door.^000000	^3355FF你把黑色鑰匙卡（Black Keycard）插進插槽，\n成功打開了門。^000000
-say	^3355FFThe door is locked,\nbut there is a small\nkeyhole next to the knob.^000000	^3355FF門鎖著，\n但門把旁邊有一個小鑰匙孔。\n（請用英文輸入物品名稱）^000000
+say	^3355FFThe door is locked,\nbut there is a narrow\nslot next to the doorknob.^000000	^3355FF門鎖著，\n但門把旁邊有一個細長的插槽。\n（請輸入物品名稱）^000000
+say	^3355FFYou insert the\nBlack Keycard into the\nslot, and successfully\nunlock and open the door.^000000	^3355FF你把黑色鑰匙卡插進插槽，\n成功打開了門。^000000
+say	^3355FFThe door is locked,\nbut there is a small\nkeyhole next to the knob.^000000	^3355FF門鎖著，\n但門把旁邊有一個小鑰匙孔。\n（請輸入物品名稱）^000000
 say	^3355FFYou insert the key into\nthe keyhole, and the door\nunlocks with a click as\nyou turn the key.^000000	^3355FF你把鑰匙插進鑰匙孔，\n一轉，門就喀嚓一聲開了。^000000
 say	^3355FFAs soon as you\ntouch the test tube,\na bunch of robots\nsuddenly appeared.^000000.	^3355FF你一碰到試管，\n就突然出現了一群機器人。^000000。
 say	^3355FFThis large door..\nis closed shut.\nIf you listen carefully,\nyou can hear the door\nhinges slightly squeak.^000000	^3355FF這扇大門……緊緊關著。\n仔細聽的話，\n可以聽到門的鉸鏈微微發出吱嘎聲。^000000

@@ -50,6 +50,25 @@ def test_every_job_is_known_by_its_english_name_too() -> None:
     assert named == {job_names.canonical(name) for name in job_names.NAMES.values()}
 
 
+@pytest.mark.parametrize(
+    ("job_id", "sex", "name"),
+    [
+        (11, None, "神射手"),
+        (4012, None, "遊俠"),
+        (4062, None, "風鷹狩獵者"),
+        # Never born anew: there is no fourth job for it.
+        (4056, None, None),
+        (4257, None, None),
+        (3, "male", "獵人"),
+        (4252, None, None),
+        (None, None, None),
+    ],
+)
+def test_what_comes_after_a_job(job_id: int | None, sex: str | None, name: str | None) -> None:
+    found = job_tree.next_of(job_id, sex)
+    assert (found.name if found else None) == name
+
+
 def test_what_players_write_for_the_night_watch() -> None:
     assert job_names.canonical("夜行者") == job_names.canonical("Night Watch") == "夜行使"
 

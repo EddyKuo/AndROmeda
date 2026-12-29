@@ -1,4 +1,5 @@
 #include "windows/equip_misc_data.hpp"
+#include "locale/fallback_names.hpp"
 
 #include "ui/chat_tabs.hpp"
 
@@ -69,7 +70,7 @@ void EquipMiscData::add_lengths(ro::protocol::PacketLengths& lengths) {
 
 std::string EquipMiscData::name_of(std::uint32_t item) const {
     auto out = item_name ? item_name(item) : std::string{};
-    return out.empty() ? "item " + std::to_string(item) : out;
+    return out.empty() ? fallback_names::item(item) : out;
 }
 
 bool EquipMiscData::handle(std::span<const std::uint8_t> packet, double now_ms) {
@@ -153,7 +154,7 @@ bool EquipMiscData::handle(std::span<const std::uint8_t> packet, double now_ms) 
             // the two disagree on the wording and this follows roBrowserLegacy
             // (docs/9-archive/94-client-features/config-types.md).
             call_flag = in.u32(6) != 0;
-            notice(*call_flag ? "呼叫功能開啟中 (呼叫功能 ON)" : "呼叫功能關閉中 (呼叫功能 OFF)", info);
+            notice(*call_flag ? "呼叫功能開啟中" : "呼叫功能關閉中", info);
             return true;
         case config_hide_costumes:
             // Equipment.setCostumeConfig(Value): the check box only, no message.

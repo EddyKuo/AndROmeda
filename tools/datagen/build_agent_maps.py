@@ -35,11 +35,12 @@ from pathlib import Path
 from typing import Any
 
 import yaml
+from agent_items import items, numbers, pays
+from agent_stamps import finish, watch
 from build_agent_routes import AGENT, ARROWS, LEAST_GROUND, PRESETS, Tables
 from rank_hunting_spots import body, is_boss, is_plant
 
 SOURCE, OUT = AGENT / "maps" / "maps.yaml", PRESETS / "maps.json"
-IMPORT = Path(__file__).resolve().parents[2] / "ro_server" / "data" / "import" / "db" / "item_db.yml"
 PURPOSES, WHO = ("打寶", "練功", "卡片"), ("近戰", "弓箭", "魔法")
 HOME = "prontera"
 # Maps to walk from Prontera to the warper's map, and how many maps of way home a wing is worth.
@@ -61,22 +62,11 @@ class Loot:
 
     def __init__(self, tables: Tables, rathena: Path) -> None:
         self._names, self._mobs = tables.items, tables.world.mobs
-        self._ids: dict[str, int] = {}
-        self._pays: dict[int, int] = {}
+        rows = items(rathena)
+        self._ids = numbers(rows)
+        self._pays = {number: pays(row) for number, row in rows.items()}
         # Plain things that are only there to be sold or for quests. Food, potions and tools are not.
-        self._plain: set[int] = set()
-        files = [rathena / f"db/re/item_db_{kind}.yml" for kind in ("etc", "equip", "usable")]
-        for file in [*files, IMPORT]:
-            for item in body(file) if file.is_file() else ():
-                self._ids[item["AegisName"]] = item["Id"]
-                known = "Sell" in item or "Buy" in item
-                if known or item["Id"] not in self._pays:
-                    self._pays[item["Id"]] = item.get("Sell", item.get("Buy", 0) // 2)
-                if item.get("Type", "Etc") == "Etc":
-                    self._plain.add(item["Id"])
-                if (item.get("Trade") or {}).get("NoSell"):
-                    self._pays[item["Id"]] = 0
-
+        self._plain = {number for number, row in rows.items() if row.get("Type", "Etc") == "Etc"}
         # What a skill uses up, such as the gemstones of the mages.
         for skill in body(rathena / "db/re/skill_db.yml"):
             costs = (skill.get("Requires") or {}).get("ItemCost") or ()
@@ -273,6 +263,7 @@ def build(rathena: Path, tables: Path) -> tuple[str, list[str]]:
 
 
 def main() -> int:
+    watch()
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--rathena", type=Path, required=True)
     parser.add_argument("--tables", type=Path, required=True, help="the folder with agent_catalog.tsv")
@@ -283,13 +274,8 @@ def main() -> int:
         print("wrong:", line, file=sys.stderr)
     if wrong:
         return 1
-    if args.check:
-        stale = not OUT.is_file() or OUT.read_text("utf-8") != text
-        print(f"stale: {OUT}" if stale else "up to date")
-        return int(stale)
-    OUT.write_text(text, encoding="utf-8", newline="\n")
-    print(f"{len(json.loads(text)['maps'])} maps, {len(text.encode()) // 1024} KiB")
-    return 0
+    done = f"{len(json.loads(text)['maps'])} maps, {len(text.encode()) // 1024} KiB"
+    return finish({OUT: text}, args.rathena, args.check, done)
 
 
 if __name__ == "__main__":

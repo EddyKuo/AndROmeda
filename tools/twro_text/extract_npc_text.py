@@ -37,6 +37,8 @@ import os
 import re
 import sys
 
+import script_text
+
 
 def statements(src: str):
     """Yields (text, ends_with) pieces split at ; { } outside strings and comments."""
@@ -145,8 +147,7 @@ def menu_options(stmt: str) -> list[str]:
 
 
 def extract(path: str):
-    with open(path, encoding="utf-8", errors="replace") as f:
-        src = f.read()
+    src = script_text.read(path)
     rows, block = [], []
 
     def flush():
@@ -192,7 +193,7 @@ def extract(path: str):
 #   showscript "<message>"{, <GID>, <flag>}
 #   waitingroom "<title>", <limit>...
 TALK_ARG = {"npctalk": 0, "unittalk": 1, "mapannounce": 1, "announce": 0, "areaannounce": 5,
-            "dispbottom": 0, "message": 1, "showscript": 0, "waitingroom": 0}
+            "dispbottom": 0, "message": 1, "showscript": 0, "waitingroom": 0, "instance_announce": 1}
 TALK = re.compile(r"(?:^|[\s)}:])(" + "|".join(TALK_ARG) + r")\b\s*(.*)$", re.S)
 PRINTF = re.compile(r"%[-+ 0#]*\d*(?:\.\d+)?[hlLqjzt]*[diouxXeEfgGcspa]")
 
@@ -227,8 +228,7 @@ def talk_template(expr: str) -> str | None:
 
 
 def extract_talk(path: str) -> list[tuple[str, str]]:
-    with open(path, encoding="utf-8", errors="replace") as f:
-        src = f.read()
+    src = script_text.read(path)
     rows = []
     for stmt in statements(src):
         if stmt in ";{}":

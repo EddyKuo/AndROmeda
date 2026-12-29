@@ -66,7 +66,7 @@ steps:
 - when: {quest: 11156}
   do: gather
   items:
-  - {kill: 1106, quest: 11156, count: 100, from: [{map: ra_fild01, amount: 145}, {map: ra_fild04, amount: 23}]}   # 沙漠之狼 Lv103 HP10244，5 秒重生
+  - {kill: 1106, quest: 11156, count: 100, from: [{map: ra_fild01, amount: 145}]}   # 沙漠之狼 Lv103 HP10244，5 秒重生
 
 - when: {quest: 11157}
   do: talk

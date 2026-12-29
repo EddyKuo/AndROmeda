@@ -1,5 +1,6 @@
 #include "windows/info_windows.hpp"
 
+#include "windows/item_tooltip.hpp" // strip_links
 #include "windows/world_info_data.hpp"
 #include "windows/world_info_ui.hpp"
 
@@ -28,7 +29,8 @@ std::string strip_colours(const std::string& text) {
 } // namespace
 
 std::string strip_navi(const std::string& text, std::vector<QuestHelperWindow::Link>* links) {
-    return strip_colours(strip_navi_tags(text, links));
+    // The links are read first; then every tag goes (<TIPBOX>, and the unpaired </ITEM> of twRO's quest 8772).
+    return strip_colours(item_tooltip::strip_links(strip_navi_tags(text, links)));
 }
 
 std::string strip_navi_tags(const std::string& text, std::vector<NaviLink>* links) {
@@ -203,10 +205,10 @@ void ClanWindow::refresh(const WindowContext& ctx) {
     constexpr int w = 300;
     const ClanInfo* clan = ctx.world && ctx.world->clan.known ? &ctx.world->clan : nullptr;
     const int lines = clan ? int(std::max(clan->allies.size(), clan->antagonists.size())) : 0;
-    panel.begin(ctx.text, w, clan ? 150 + std::max(1, lines) * 18 : 70, "氏族", "Ctrl+G");
+    panel.begin(ctx.text, w, clan ? 150 + std::max(1, lines) * 18 : 70, "代理公會", "Ctrl+G");
     int y = title_h + 8;
     if (!clan) {
-        panel.label(ctx.text, pad, y, ctx.world ? "沒有加入氏族" : "離線", dim);
+        panel.label(ctx.text, pad, y, ctx.world ? "沒有加入代理公會" : "離線", dim);
         return;
     }
     const auto row = [&](const std::string& key, const std::string& value) {
@@ -214,9 +216,9 @@ void ClanWindow::refresh(const WindowContext& ctx) {
         panel.label(ctx.text, pad + 70, y, value, white);
         y += 20;
     };
-    row("氏族", clan->name);
+    row("名稱", clan->name);
     row("族長", clan->master);
-    row("領地", clan->map);
+    row("領地", ctx.world->map_title ? ctx.world->map_title(clan->map) : clan->map);
     row("成員", std::to_string(clan->online) + " / " + std::to_string(clan->total));
     y += 6;
     panel.label(ctx.text, pad, y, "同盟", good);
@@ -309,13 +311,13 @@ void SenseWindow::refresh(const WindowContext& ctx) {
     // 2276..2285 (races); this client's own words.
     static const char* elements[]{"無", "水", "地", "火", "風", "毒", "聖", "暗", "念", "不死"};
     static const char* sizes[]{"小型", "中型", "大型"};
-    static const char* races[]{"無形", "不死", "動物", "植物", "昆蟲", "魚貝", "惡魔", "人形", "天使", "龍族"};
+    static const char* races[]{"無形系", "不死系", "動物系", "植物系", "昆蟲系", "魚貝系", "惡魔系", "人類系", "天使系", "龍族"};
     int y = title_h + 8;
     const auto row = [&](int x, const std::string& key, const std::string& value) {
         panel.label(ctx.text, x, y, key, dim);
         panel.label(ctx.text, x + 50, y, value, white);
     };
-    row(pad, "魔物", "#" + std::to_string(m.job));
+    row(pad, "魔物", m.name.empty() ? "#" + std::to_string(m.job) : m.name);
     row(pad + 150, "等級", std::to_string(m.level));
     y += 20;
     row(pad, "HP", std::to_string(m.hp));
@@ -505,7 +507,7 @@ void QuestHelperWindow::refresh(const WindowContext& ctx, const QuestDb& db, std
     if (ctx.data) {
         if (const auto found = ctx.data->quests.find(quest); found != ctx.data->quests.end()) {
             for (const auto& o : found->second.objectives) {
-                add("・" + o.mob_name + " " + std::to_string(o.count) + " / " + std::to_string(o.total), gold);
+                add("・" + (o.mob_name.empty() ? "目標" : o.mob_name) + " " + std::to_string(o.count) + " / " + std::to_string(o.total), gold);
             }
         }
     }

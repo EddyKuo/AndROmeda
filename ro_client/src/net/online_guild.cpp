@@ -2,6 +2,7 @@
 // unchanged out of the switch in Online::handle(); a `break` that left the
 // switch is now `return`. Registered in register_guild_handlers().
 #include "net/online.hpp"
+#include "ui/npc_markup.hpp"
 
 namespace client {
 
@@ -319,7 +320,8 @@ RO_ONLINE_HANDLER(Online::on_zc_guild_chat) {
     if (packet.size() > 4) {
         std::string line(reinterpret_cast<const char*>(packet.data()) + 4, packet.size() - 4);
         if (const auto end = line.find('\0'); end != std::string::npos) line.resize(end);
-        chat_lines.push_back({line, ro::Rgba{180, 255, 180, 255}, chat_filter::guild});
+        chat_lines.push_back({npc_markup::chat_line(line, false, window_data.item_name), ro::Rgba{180, 255, 180, 255},
+                              chat_filter::guild});
         if (link_->trace) link_->trace("guild chat: " + line);
     }
 }

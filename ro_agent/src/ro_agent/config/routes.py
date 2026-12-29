@@ -10,20 +10,21 @@ layer below all that the player writes (route_layer). The planner sees the level
 from __future__ import annotations
 
 import json
-from collections.abc import Mapping
+from collections.abc import Callable, Mapping
 from dataclasses import dataclass, field, replace
 from functools import lru_cache
 from pathlib import Path
 from typing import Any
 
 from ro_agent.config.builds import AUTO, Build
+from ro_agent.config.plan_name import WITH, PlanName
+from ro_agent.rules import map_names
+from ro_agent.rules.needs_table import AMMO
 
 NAME = "routes.json"
 LABEL = f"presets/{NAME}"
 PARTY = ("組隊", "party")
 BOSS = "boss"
-# "弓箭單人練功＋獸人英雄": fighting by the route, at the place of the boss.
-WITH = "＋"
 # "弓箭單人練功・新手區": the first step of the route, on the ground of the novices (the first step of that route).
 EASY, NOVICE = "・新手區", "novice"
 # "弓箭單人練功・賺旅費": the ground near Morocc, from where no way that is free leads home.
@@ -33,12 +34,21 @@ EARNING, EARNER = "・存錢", "earner"
 # "弓箭單人練功・穩穩存錢": where what lives hits so softly that also who is badly geared earns, though less.
 SAFE, SAVER = "・穩穩存錢", "saver"
 MONEY = (EARNING, SAFE)
+# "弓箭單人練功・pay_fild02・穩穩存錢": the others for money, routes with a key like "saver_pay_fild02". Which of all
+# these is the best for the character as it is now, behavior/earning reckons.
+DOT, OTHERS = "・", f"{SAVER}_"
+# Whose own ground for money is this one has spells for the undead only, so the others are nothing for them.
+FOR_THE_UNDEAD = f"{EARNER}_undead"
+# What a single map is for (config.one_map), in the words of the settings.
+FOR_EXP, FOR_MONEY = "練功", "打寶"
 # None of them is a step for a level: behavior/routes goes there when it is needed.
 APART = {STRANDED: CASTAWAY, EARNING: EARNER, SAFE: SAVER}
 # As one fights at this level on the ground of the earner: what lives there is weak, so cheap arrows and potions do.
 EARNER_LEVEL = 50
-# Between the name of the plan and that of the step.
-MARK = "＠"
+# One costs 30 Zeny, what falls from a zombie is worth 41. Seen live: two ninjas 99/70 who saved up for the next job
+# threw kunai at zombies, and one of them had spent the last Zeny on 109 more. A shuriken for 2 to 12 Zeny kills them
+# too.
+DEAR = "Kunai"
 # "隊長・組隊坦克帶路線2": before the step, the part of who trains with the party that the settings name (``party``).
 LEAD, HEAL, FIGHT = "lead", "heal", "fight"
 PARTS = {LEAD: "隊長・", HEAL: "補師・", FIGHT: "隊員・"}
@@ -46,7 +56,7 @@ PARTS = {LEAD: "隊長・", HEAL: "補師・", FIGHT: "隊員・"}
 Named = tuple[tuple[int, str], ...]
 
 
-@dataclass(frozen=True, slots=True)
+@dataclass(frozen=True, slots=True, kw_only=True)
 class Step:
     low: int
     high: int
@@ -69,7 +79,8 @@ class Step:
     on_foot: bool = False
 
 
-@dataclass(frozen=True, slots=True)
+# One is only the same as itself. They are read once, and so what is worked out from them can be kept.
+@dataclass(frozen=True, slots=True, eq=False)
 class Route:
     key: str
     name: str
@@ -109,12 +120,24 @@ class Training:
     leading: Mapping[int, str] = field(default_factory=dict)
     # The player has named the maps: they are left only when it does not work there.
     named: bool = False
+    # One map, for experience or for money (config.one_map). Empty: neither, one map after the other as the route goes.
+    aim: str = ""
+
+    @property
+    def stays(self) -> bool:
+        """The player has said which map and what for: nothing leads away from it."""
+        return self.named and bool(self.aim)
+
+    @property
+    def for_money(self) -> bool:
+        """The step in use is there for the money alone: what gives experience elsewhere has to wait."""
+        return self.aim == FOR_MONEY or (self.current or "").endswith(MONEY)
 
     def of_job(self, job_id: int, *, leads: bool = False) -> tuple[Stage, ...]:
         return self.stages.get((self.leading if leads else self.by_job).get(job_id, ""), ())
 
     def profile_of(self, stage: str) -> str:
-        return f"{self.plan}{MARK}{stage}"
+        return str(PlanName(self.plan, stage))
 
     def to_data(self) -> dict[str, Any]:
         return {
@@ -123,6 +146,7 @@ class Training:
             "jobs": {str(job): key for job, key in sorted(self.by_job.items())},
             **({"leading": {str(job): key for job, key in sorted(self.leading.items())}} if self.leading else {}),
             **({"named": True} if self.named else {}),
+            **({"aim": self.aim} if self.aim else {}),
             "stages": {
                 key: [[s.low, s.high, s.name, s.text, s.map] for s in rows] for key, rows in self.stages.items()
             },
@@ -137,6 +161,7 @@ class Training:
             {key: tuple(Stage(*row) for row in rows) for key, rows in data["stages"].items()},
             {int(job): key for job, key in data.get("leading", {}).items()},
             bool(data.get("named")),
+            data.get("aim", ""),
         )
 
 
@@ -151,20 +176,20 @@ def read(presets: Path) -> tuple[Route, ...]:
 def _route(row: Mapping[str, Any]) -> Route:
     steps = tuple(
         Step(
-            s["levels"][0],
-            s["levels"][1],
-            s["map"],
-            s["map_name"],
-            s["home"],
-            tuple((i, name) for i, name in s["hunt"]),
-            tuple((i, name) for i, name in s["avoid"]),
-            tuple(s["bosses"]),
-            tuple((i, name, weight) for i, name, weight in s["ammo"]),
-            tuple((i, name, price) for i, name, price in s["potions"]),
-            tuple((x, y) for x, y in s["waypoints"]),
-            s["note"],
-            s.get("encounter", ""),
-            tuple(s.get("party", ())),
+            low=s["levels"][0],
+            high=s["levels"][1],
+            map=s["map"],
+            map_name=s["map_name"],
+            home=s["home"],
+            hunt=tuple((i, name) for i, name in s["hunt"]),
+            avoid=tuple((i, name) for i, name in s["avoid"]),
+            bosses=tuple(s["bosses"]),
+            ammo=tuple((i, name, weight) for i, name, weight in s["ammo"]),
+            potions=tuple((i, name, price) for i, name, price in s["potions"]),
+            waypoints=tuple((x, y) for x, y in s["waypoints"]),
+            note=s["note"],
+            encounter=s.get("encounter", ""),
+            party=tuple(s.get("party", ())),
         )
         for s in row["steps"]
     )
@@ -180,15 +205,22 @@ def _is_called(route: Route, text: str) -> bool:
     return text in (route.key.casefold(), route.name.casefold())
 
 
-def pick(routes: tuple[Route, ...], wanted: str, builds: Mapping[int, Build]) -> dict[int, tuple[Route, ...]]:
+def pick(routes: tuple[Route, ...], wanted: str, builds: Mapping[int, Build]) -> Mapping[int, tuple[Route, ...]]:
     """Job id to the routes to follow one after the other, each from its first level on: alone, then with a party or to
     the boss. Of several the one asked for by name goes first, then the one for the job's style, then the one for all
     its styles."""
-    text = wanted.strip().casefold()
+    styles = frozenset((job, build.style) for job, build in builds.items())
+    return _pick(routes, wanted.strip().casefold(), styles)
+
+
+# To check a plan each of its steps is loaded, up to some hundred, and what these give is the same for all of them.
+@lru_cache(maxsize=16)
+def _pick(routes: tuple[Route, ...], text: str, styles: frozenset[tuple[int, str]]) -> Mapping[int, tuple[Route, ...]]:
     found: dict[int, tuple[Route, ...]] = {}
+    style_of = dict(styles)
     for job in {job for route in routes for job in route.jobs}:
         mine = [route for route in routes if job in route.jobs and not route.key.startswith(tuple(APART.values()))]
-        style = builds[job].style if job in builds else None
+        style = style_of.get(job)
 
         def best(mode: str, mine: list[Route] = mine, style: str | None = style) -> Route | None:
             some = [route for route in mine if route.mode == mode]
@@ -232,29 +264,37 @@ def training(
     leading: Mapping[int, tuple[Route, ...]] | None = None,
 ) -> Training:
     stages: dict[str, tuple[Stage, ...]] = {}
-    easy = _first_of(routes, NOVICE)
 
     def keys(chains: Mapping[int, tuple[Route, ...]]) -> dict[int, str]:
         found = {job: "+".join(route.key for route in chain) for job, chain in chains.items()}
-        stages.update({found[job]: _stages(chain, easy, _apart(routes, chain[0])) for job, chain in chains.items()})
+        stages.update({found[job]: _stages(routes, chain) for job, chain in chains.items()})
         return found
 
     return Training(plan, current, keys(by_job), stages, keys(leading or {}))
 
 
-def fitting(stages: tuple[Stage, ...], level: int, too_hard: Mapping[str, int], mark: str = "") -> Stage | None:
+# Of a step, by its name: is it too hard at this level?
+TooHard = Callable[[str, int], bool]
+
+
+def _never(step: str, level: int) -> bool:
+    return False
+
+
+def fitting(stages: tuple[Stage, ...], level: int, too_hard: TooHard = _never, mark: str = "") -> Stage | None:
     """The step for that level, or one before it as long as that has proved too hard."""
     fits = [at for at, stage in enumerate(stages) if stage.low <= level < stage.high]
     if not fits:
         return None
     at = fits[0]
-    while at > 0 and level < too_hard.get(mark + stages[at].name, 0):
+    while at > 0 and too_hard(mark + stages[at].name, level):
         at -= 1
     return stages[at]
 
 
-def _stages(chain: tuple[Route, ...], easy: Step | None, apart: list[tuple[str, Step]]) -> tuple[Stage, ...]:
-    stages = []
+@lru_cache(maxsize=512)
+def _stages(routes: tuple[Route, ...], chain: tuple[Route, ...]) -> tuple[Stage, ...]:
+    easy, stages = _first_of(routes, NOVICE), []
     for at, route in enumerate(chain):
         end = chain[at + 1].steps[0].low if at + 1 < len(chain) else None
         for number, step in enumerate(route.steps):
@@ -278,7 +318,7 @@ def _stages(chain: tuple[Route, ...], easy: Step | None, apart: list[tuple[str, 
         young = (1, first.low) if first.low > 1 else (0, 0)
         below = [Stage(*young, chain[0].name + EASY, _text(easy), easy.map)]
     # At no level either, and behind the last: no step leads there, only behavior/routes when it is needed.
-    beyond = [Stage(0, 0, chain[0].name + end, _text(step), step.map) for end, step in apart]
+    beyond = [Stage(0, 0, chain[0].name + end, _text(step), step.map) for end, step in _apart(routes, chain[0])]
     return (*below, first, *stages[1:], *beyond)
 
 
@@ -294,12 +334,21 @@ def castaway(routes: tuple[Route, ...], way: Route) -> Step | None:
     return next(own, None) or _first_of(routes, CASTAWAY)
 
 
-def _apart(routes: tuple[Route, ...], way: Route) -> list[tuple[str, Step]]:
+@lru_cache(maxsize=512)
+def _apart(routes: tuple[Route, ...], way: Route) -> tuple[tuple[str, Step], ...]:
     first = earner(routes, way)
     found = [(STRANDED, castaway(routes, way)), (EARNING, first)]
     if (safe := _first_of(routes, SAVER)) is not None and (first is None or safe.map != first.map):
         found.append((SAFE, safe))
-    return [(end, step) for end, step in found if step is not None]
+    own = _own_earner(routes, way)
+    if own is None or own.key != FOR_THE_UNDEAD:
+        found += [(f"{DOT}{step.map}{SAFE}", step) for step in _others(routes).values()]
+    return tuple((end, step) for end, step in found if step is not None)
+
+
+def _others(routes: tuple[Route, ...]) -> dict[str, Step]:
+    """By their maps."""
+    return {route.steps[0].map: route.steps[0] for route in routes if route.key.startswith(OTHERS)}
 
 
 def asides(routes: tuple[Route, ...], way: Route) -> list[tuple[str, Step]]:
@@ -309,11 +358,15 @@ def asides(routes: tuple[Route, ...], way: Route) -> list[tuple[str, Step]]:
 
 
 def earner(routes: tuple[Route, ...], way: Route) -> Step | None:
-    """The one for our own job and way to fight, else the one for all. Two jobs may call their ways the same."""
-    found = [route for route in routes if route.key == EARNER or route.key.startswith(f"{EARNER}_")]
-    mine = (r for r in found if set(r.styles) & set(way.styles) and set(r.jobs) & set(way.jobs))
-    own = next((route.steps[0] for route in mine), None)
-    return own or _first_of(routes, EARNER)
+    """The one for our own job and way to fight, else the one for all."""
+    own = _own_earner(routes, way)
+    return own.steps[0] if own is not None else _first_of(routes, EARNER)
+
+
+def _own_earner(routes: tuple[Route, ...], way: Route) -> Route | None:
+    """Two jobs may call their ways the same."""
+    found = (route for route in routes if route.key.startswith(f"{EARNER}_"))
+    return next((r for r in found if set(r.styles) & set(way.styles) and set(r.jobs) & set(way.jobs)), None)
 
 
 def _first_of(routes: tuple[Route, ...], key: str) -> Step | None:
@@ -321,25 +374,41 @@ def _first_of(routes: tuple[Route, ...], key: str) -> Step | None:
 
 
 def _text(step: Step) -> str:
-    return f"{step.map_name}（{step.map}）"
+    return map_names.told(step.map)
+
+
+def told_stage(training: Training | None, name: str) -> str:
+    """For people: 「隊長，斐揚洞穴 1樓（pay_dun00）」 for "隊長・組隊坦克帶路線2"."""
+    part = next((word for word in PARTS.values() if name.startswith(word)), "")
+    stages = () if training is None else [stage for rows in training.stages.values() for stage in rows]
+    bare = name.removeprefix(part)
+    # Without its number, which says nothing to a player, and with the name of a map beside its code.
+    said = named if (named := map_names.spoken(bare)) != bare else bare.rstrip("0123456789")
+    text = next((stage.text for stage in stages if stage.name in (name, bare)), said)
+    return "，".join(word for word in (part.rstrip("・"), text) if word)
 
 
 def step_of(routes: tuple[Route, ...], stage: str) -> tuple[Route, Step] | None:
     """How to fight comes from the route, also where the step is one of a boss."""
     end = next((e for e in APART if stage.endswith(e)), EASY)
     if stage.endswith(end):
-        mine = next((r for r in routes if r.name == stage.removesuffix(end)), None)
+        name, _, place = stage.removesuffix(end).partition(DOT)
+        mine = next((r for r in routes if r.name == name), None)
         if mine is None:
             return None
-        if end == STRANDED:
+        if place:
+            easy = _others(routes).get(place)
+        elif end == STRANDED:
             easy = castaway(routes, mine)
         else:
             easy = earner(routes, mine) if end == EARNING else _first_of(routes, SAVER if end == SAFE else NOVICE)
         if easy is None:
             return None
         own = next((s for s in mine.steps if end in MONEY and s.low <= EARNER_LEVEL < s.high), mine.steps[0])
+        cheap = tuple(kind for kind in own.ammo if AMMO.get(kind[0]) != DEAR) if end in MONEY else own.ammo
         return mine, replace(
             own,
+            ammo=cheap or own.ammo,
             map=easy.map,
             map_name=easy.map_name,
             home=easy.home,

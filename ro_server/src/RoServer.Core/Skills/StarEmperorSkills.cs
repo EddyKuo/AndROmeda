@@ -8,8 +8,8 @@
 //   status.cpp:12708-12760 (stance, light, new moon, falling star, creating star values), 13598-13606 (SC_FLASHKICK
 //   end frees the mark), 15069-15090 (SC_NEWMOON, SC_CREATINGSTAR timers); battle.cpp:1401-1411 (SC_DIMENSION1/2
 //   shields), 6579-6585 (SJ_NOVAEXPLOSING misc damage, Battle/MiscAttack.cs), 7583-7588 (SC_FALLINGSTAR autocast).
-// Left out: the stance stat effects other than those in TaekwonHooks, SC_NEWMOON's reveal after 7 attacks,
-// SC_GRAVITYCONTROL's fall damage at the end, SC_NOVAEXPLOSING's skill block, the stellar mark cleanup on logout.
+// SC_NEWMOON ends after 7 attacks (Combat.BattleWeaponAttack) or with another skill (UnitSkill.ShowOnCast).
+// Left out: SC_GRAVITYCONTROL's fall damage at the end (a skill of the PvP maps), the stellar mark cleanup on logout.
 using RoServer.Core.Battle;
 using RoServer.Core.Status;
 using RoServer.Core.Units;

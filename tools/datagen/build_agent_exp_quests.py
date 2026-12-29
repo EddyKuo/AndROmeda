@@ -12,7 +12,6 @@ again. Added: what lives there, and how much experience every monster of a hunti
 
 from __future__ import annotations
 
-import argparse
 import json
 import re
 import sys
@@ -20,8 +19,9 @@ from pathlib import Path
 from typing import Any
 
 import yaml
-from build_agent_jobs import Job, Sources
+from build_agent_jobs import Job, Sources, generate
 from build_agent_routes import PRESETS
+from quest_files import strange
 from rank_hunting_spots import body, is_boss, is_plant
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -32,6 +32,8 @@ BAND = 25
 ANY = "怪物"
 # So many of a boss without a reward for it (Galion): it is one of the crowd there, and no boss to flee.
 CROWD = 20
+# The same where the quest names that very monster.
+FEW = 10
 # As the settings of the agent name them.
 ELEMENTS = {
     "Neutral": "無", "Water": "水", "Earth": "地", "Fire": "火", "Wind": "風",
@@ -66,17 +68,30 @@ class Quest(Job):
         name, x, y = self.npc_at
         npc = {"npc": {"map": name, "x": x, "y": y}, "nearest_town": d.get("town") or name}
         take = {"do": "talk", **npc, "answers": [*d.get("answers", ()), *e.get("answers", ())], "retry": 8}
+        if room := e.get("needs_room") or d.get("needs_room"):
+            take["needs_room"] = room
+        back = take | self.hand_in(e.get("hand_in") or d.get("hand_in"))
+        bring = {item["item"]: item["count"] for item in e.get("items", ())}
         rows: list[dict[str, Any]] = []
         before = [{key: value for key, value in row.items() if key != "door"} for row in d.get("before", ())]
         doors = [row for row, own in zip(before, d.get("before", ()), strict=True) if own.get("door")]
+        if d.get("door") is False:
+            # Its people stand in the hall, on this side of the members' door.
+            before = [row for row in before if row not in doors]
+            doors = []
         for quest in self.ids:
-            gather = {"kill": quest, "quest": quest, "count": e.get("count", d["count"]), "from": [{"map": self.on}]}
+            kills = self.count
+            wanted = kills if isinstance(kills, dict) else {0: kills} if kills else {}
+            gather = [
+                {"kill": mob, "quest": quest, "count": count, "from": [{"map": self.on}]}
+                for mob, count in wanted.items()
+            ]
             # Whoever hands in may have to go through the same menu as for taking.
-            done = {"quest": quest, "hunted": True}
+            done = {"quest": quest, **({"hunted": True} if wanted else {}), **({"has": bring} if bring else {})}
             rows += [
                 *({**door, "when": {**door["when"], **done}} for door in doors),
-                {**take, "when": done},
-                {"when": {"quest": quest}, "do": "gather", "items": [gather]},
+                {**back, "when": done},
+                {"when": {"quest": quest}, "do": "gather", "items": [*gather, *e.get("items", ())]},
             ]
         rows += [*before, {**take, "when": {}}]
         steps = [self.step(number, row) for number, row in enumerate(rows)]
@@ -86,6 +101,7 @@ class Quest(Job):
         least = e["level"]
         return {
             "job": f"exp:{self.ids[0]}",
+            "family": d["family"],
             "name": f"{d['name']}{self.src.map(self.on)}",
             "ids": [],
             "from": [],
@@ -101,14 +117,43 @@ class Quest(Job):
                 "levels": [least, e.get("until", least + BAND)],
                 "base": e["exp"][0],
                 "job": e["exp"][1],
-                "again": e["again"],
+                "again": e.get("again", 0),
                 "way_min": e.get("way_min", d["way_min"]),
                 "mobs": [[mobs[mob]["Level"], mobs[mob].get("BaseExp", 0), here[mob][0]] for mob in hunt],
                 "elements": [element(mobs[mob]) for mob in hunt],
                 "bodies": [body_of(mobs[mob]) for mob in hunt],
                 **({"flat": True} if self.on in self.flat else {}),
+                **({"brings": brings} if (brings := self.brings()) else {}),
+                **({"shares": self.shares()} if d.get("one_at_a_time") else {}),
             },
         }
+
+    @property
+    def count(self) -> int | dict[int, int]:
+        """How many, or how many of which. 0: the game counts none, only things are asked for."""
+        return self.entry.get("count", self.data.get("count", 0))
+
+    def hand_in(self, other: dict[str, Any] | None) -> dict[str, Any]:
+        """Somebody else takes it back."""
+        if other is None:
+            return {}
+        place, x, y = other["npc"]
+        row = {"npc": {"map": place, "x": x, "y": y}, "nearest_town": other.get("town") or place}
+        row["answers"] = other.get("answers", [])
+        return row | ({"needs_room": other["needs_room"]} if "needs_room" in other else {})
+
+    def brings(self) -> list[list[Any]]:
+        """Item, how many, and in how many of a hundred kills on our map one falls."""
+        rows = []
+        for item in self.entry.get("items", ()):
+            falls = [source["chance_pct"] for source in item.get("from", ()) if source["map"] == self.on]
+            rows.append([item["item"], item["count"], max(falls, default=0)])
+        return rows
+
+    def shares(self) -> list[int]:
+        """Of all these only one can be had at a time."""
+        ids = [entry["quest"] for entry in self.data["each"]]
+        return sorted({one for quest in ids for one in (quest if isinstance(quest, list) else [quest])})
 
     @property
     def flat(self) -> set[str]:
@@ -118,7 +163,10 @@ class Quest(Job):
 
     def check(self) -> None:
         """The part of the script that is about this quest has the same level, experience and time to wait."""
-        e, again = self.entry, self.entry["again"]
+        e, again = self.entry, self.entry.get("again")
+        if self.data["family"] == "eden" and (not again or "hand_in_level" in self.data):
+            self.check_words()
+            return
         parts = [part for part in re.split(r"(?m)^(?=\w+,\d+,\d+,\d+\t)", self.script) if str(self.ids[0]) in part]
         text = "\n".join(parts)
         exp = ",".join(map(str, e["exp"]))
@@ -134,26 +182,51 @@ class Quest(Job):
         if f"checkquest({again},PLAYTIME)" not in text or again not in self.src.timed:
             self.bad(f"{again} is not the time to wait")
 
+    def check_words(self) -> None:
+        """The boards of the Eden Group each reckon in a way of their own, so here only: the numbers stand beside the
+        quest, and what has a time to wait has one."""
+        e, again = self.entry, self.entry.get("again")
+        numbers = {int(number) for number in re.findall(r"\b\d+\b", self.script)}
+        for number in (*self.ids, *(n for n in e["exp"] if n)):
+            if number not in numbers:
+                self.bad(f"the script has no {number}")
+        if again and again not in self.src.timed:
+            self.bad(f"{again} is not the time to wait")
+        for quest in self.ids:
+            counted = {row.get("Mob"): row.get("Count") for row in self.src.quests.get(quest) or ()}
+            asked = self.count
+            if isinstance(asked, dict):
+                names = {row["AegisName"]: mob for mob, row in self.src.tables.world.mobs.items()}
+                if {names.get(name): count for name, count in counted.items()} != asked:
+                    self.bad(f"quest {quest} counts {counted}, not {asked}")
+            elif bool(counted) != bool(asked):
+                self.bad(f"quest {quest} counts {counted}, not {asked}")
+
     def hunted(self) -> list[int]:
         """What counts: the one monster of the quest, those that it names for the map, or all that live there."""
         world = self.src.tables.world
         ids = {row["AegisName"]: mob for mob, row in world.mobs.items()}
-        target = self.src.quests[self.ids[0]][0]
         here = world.spawns.get(self.on, {})
+        if isinstance(self.count, dict):
+            return [mob for mob in self.count if mob in here]
+        if not self.count:
+            falls = [source for item in self.entry["items"] for source in item.get("from", ())]
+            return list(dict.fromkeys(s["monster"] for s in falls if s["map"] == self.on and s["monster"] in here))
+        target = self.src.quests[self.ids[0]][0]
         named = [target["Mob"]] if "Mob" in target else list(target.get("MapMobTargets") or ())
         found = [ids[name] for name in named] if named else list(here)
         fair = [m for m in found if m in here and (named or not is_plant(world.mobs[m]))]
-        return [m for m in fair if not is_boss(world.mobs[m]) or self.common(m)]
+        return [m for m in fair if not is_boss(world.mobs[m]) or self.common(m, FEW if "Mob" in target else CROWD)]
 
-    def common(self, mob: int) -> bool:
+    def common(self, mob: int, least: int) -> bool:
         world = self.src.tables.world
-        return "MvpExp" not in world.mobs[mob] and world.spawns[self.on][mob][0] >= CROWD
+        return "MvpExp" not in world.mobs[mob] and world.spawns[self.on][mob][0] >= least
 
     def kill(self, who: str, item: dict[str, Any]) -> dict[str, Any]:
         quest, count = item["quest"], item["count"]
         targets = self.src.quests.get(quest) or ({},)
         target = targets[0]
-        if len(targets) != 1 or target.get("Count") != count:
+        if not item["kill"] and (len(targets) != 1 or target.get("Count") != count):
             self.bad(f"{who}: quest {quest} does not count {count}")
         if "Mob" not in target and target.get("Location") != self.on:
             self.bad(f"{who}: quest {quest} counts on {target.get('Location')}")
@@ -166,8 +239,8 @@ class Quest(Job):
         ground["hunt"] = [self.src.tables.monster(world.mobs[mob]["AegisName"]) for mob in hunt]
         ground["bosses"] = [boss for boss in ground["bosses"] if boss not in hunt]
         # 0: the game does not say which ones it counts.
-        one = hunt[0] if "Mob" in target else 0
-        label = ground["hunt"][0][1] if one else ANY
+        one = item["kill"] or (hunt[0] if "Mob" in target else 0)
+        label = self.src.tables.monster(world.mobs[one]["AegisName"])[1] if one else ANY
         return {"item": one, "name": label, "count": count, "quest": quest, "from": [ground]}
 
     def when(self, when: dict[str, Any]) -> dict[str, Any]:
@@ -183,23 +256,33 @@ def build(rathena: Path, tables: Path) -> tuple[str, list[str], list[str]]:
     sources, wrong, rows, left_out = Sources(rathena, tables), [], [], []
     for file in sorted(SOURCE.glob("*.yaml")):
         family = yaml.safe_load(file.read_text(encoding="utf-8"))
+        wrong += [f"{file.name}: {text}" for text in strange("exp", family)]
         family["quest_ids"] = []
         if joined := family.get("join"):
             first = yaml.safe_load((SOURCE / joined).read_text(encoding="utf-8"))["before"]
             family["before"] = [*first, *family.get("before", ())]
         for entry in family["each"]:
+            if entry.get("why_not"):
+                continue
             quest = Quest(sources, family, entry)
             if not quest.reachable:
-                left_out.append(entry["map"])
+                left_out.append(f"{file.name}: {entry['map']}, where the free warper does not go")
                 continue
             rows.append(quest.build_quest())
-            wrong += [f"{file.name}, {entry['map']} {entry['quest']}: {text}" for text in quest.wrong]
+            who = f"{file.name}, {entry['map']} {entry['quest']}"
+            wrong += [f"{who}: {text}" for text in quest.wrong]
+            left_out += [f"{who}: {text}" for text in quest.left_out]
     names = [row["name"] for row in rows]
     for row in rows:
         if names.count(row["name"]) > 1:
             # Several quests or several maps of one name.
             hunt = next(step for step in row["steps"] if step["do"] == "gather")["items"][0]
-            row["name"] += f"・{hunt['name'] if hunt['item'] else row['exp']['map']}"
+            row["name"] += f"・{hunt['name']}" if hunt["item"] else f"（{row['exp']['map']}）"
+    names = [row["name"] for row in rows]
+    for row in rows:
+        if names.count(row["name"]) > 1:
+            # Two boards want the same.
+            row["name"] += f"（{row['exp']['levels'][0]} 級起）"
     if len({row["name"] for row in rows}) < len(rows):
         wrong.append("two quests have the same name")
     if wrong:
@@ -216,27 +299,5 @@ def build(rathena: Path, tables: Path) -> tuple[str, list[str], list[str]]:
     return '{"quests":[\n' + lines + "\n],\n" + tail + "}\n", [], left_out
 
 
-def main() -> int:
-    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("--rathena", type=Path, required=True)
-    parser.add_argument("--tables", type=Path, required=True, help="the folder with agent_catalog.tsv")
-    parser.add_argument("--check", action="store_true", help="write nothing; fail when the file is not up to date")
-    args = parser.parse_args()
-    text, wrong, left_out = build(args.rathena, args.tables)
-    for line in wrong:
-        print("wrong:", line, file=sys.stderr)
-    if wrong:
-        return 1
-    if left_out:
-        print("no way there, left out:", ", ".join(left_out))
-    if args.check:
-        same = OUT.is_file() and OUT.read_text(encoding="utf-8") == text
-        print("up to date" if same else f"stale: {OUT}")
-        return 0 if same else 1
-    OUT.write_text(text, encoding="utf-8", newline="\n")
-    print(f"{len(json.loads(text)['quests'])} quests, {len(text.encode()) // 1024} KiB")
-    return 0
-
-
 if __name__ == "__main__":
-    sys.exit(main())
+    sys.exit(generate(__doc__, OUT, build, "quests"))

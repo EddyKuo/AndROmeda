@@ -1,0 +1,96 @@
+# What was measured by hand on the test server and written down in docs/2-dev/28-agent-testing/results, to hold the
+# numbers of build_agent_grounds.py against (docs/1-guide/15-agent-routes/152i-measured.md is made from it).
+# Rows: route, Base level, map, minutes, kills an hour, HP lost a kill, Zeny an hour picked up, Zeny an hour used up.
+# ~ where it was not measured. Only rows of a minute and more with at least one kill in each.
+columns: [route, level, map, minutes, kills_h, lost_kill, zeny_h, cost_h]
+tables:
+- file: farm-plans.md
+  about: 穩定打寶，伺服器 1 倍
+  rows:
+  - [knight_twohand, 45, pay_dun00, 28.3, 1011, 2, 33000, 17000]
+  - [bow, 45, pay_dun00, 11.4, 1037, 0, 17000, 12000]
+  - [mage_fire, 45, pay_dun00, 21.9, 842, 6, 29000, 29000]
+  - [bow, 45, pay_fild02, 22.8, 1340, 0, 46000, 20000]
+  - [knight_twohand, 45, cmd_fild04, 7.0, 352, 547, 57000, 73000]
+  - [bow, 45, cmd_fild04, 4.3, 571, 178, 66000, 78000]
+  - [knight_twohand, 62, cmd_fild04, 9.0, 442, 117, 27000, 34000]
+  - [mage_fire, 62, cmd_fild04, 7.8, 294, 296, 31000, 29000]
+  - [knight_twohand, 85, cmd_fild04, 18.5, 582, 6, 44000, 14000]
+  - [bow, 85, cmd_fild04, 17.6, 759, 9, 64000, 11000]
+  - [mage_fire, 85, cmd_fild04, 14.1, 439, 75, 36000, 27000]
+  - [knight_twohand, 130, cmd_fild04, 29.3, 765, 31, 60000, 9000]
+  - [bow, 112, yuno_fild02, 3.1, 236, 682, 17000, 58000]
+  - [knight_twohand, 122, yuno_fild02, 3.0, 259, 121, 99000, 15000]
+  - [knight_twohand, 155, yuno_fild02, 13.6, 416, 62, 48000, 20000]
+  - [mage_fire, 132, yuno_fild06, 17.5, 552, 103, 74000, 17000]
+- file: grounds2.md
+  about: Base 99 存轉生費
+  rows:
+  - [bow, 98, cmd_fild04, ~, 1188, 13, 90000, ~]
+  - [katar, 98, cmd_fild04, ~, 800, 2, 71500, ~]
+  - [katar, 98, yuno_fild02, ~, ~, 182, 72000, ~]
+  - [knight_spear, 98, cmd_fild04, ~, 768, 0, 72000, ~]
+  - [knight_spear, 98, yuno_fild02, ~, ~, 1174, 61000, ~]
+  - [monk_combo, 98, cmd_fild04, ~, 828, 15, 52000, ~]
+  - [crusader_shield, 98, cmd_fild04, ~, 683, 0, 48000, ~]
+  - [mage_fire, 98, cmd_fild04, ~, 508, 39, 47500, ~]
+  - [mage_fire, 98, xmas_dun02, ~, ~, ~, 46000, ~]
+  - [mage_fire, 98, yuno_fild06, ~, ~, 1285, 37000, ~]
+  - [smith_axe, 98, cmd_fild04, ~, 605, ~, 35000, ~]
+  - [acolyte_battle, 98, cmd_fild04, ~, 475, 1, 30000, ~]
+  - [acolyte_exorcist, 98, cmd_fild04, ~, 220, 186, 14000, ~]
+  - [bow, 98, pay_dun00, ~, ~, ~, 45000, ~]
+  - [katar, 98, pay_dun00, ~, ~, ~, 30000, ~]
+  - [monk_combo, 98, pay_dun00, ~, ~, ~, 44000, ~]
+  - [mage_fire, 98, pay_dun00, ~, ~, ~, 35000, ~]
+  - [smith_axe, 98, pay_dun00, ~, ~, ~, 34000, ~]
+  - [acolyte_battle, 98, pay_dun00, ~, ~, ~, 36000, ~]
+  - [acolyte_exorcist, 98, pay_dun00, ~, ~, ~, 25000, ~]
+- file: mages.md
+  about: 法師系
+  rows:
+  - [mage_fire, 82, cmd_fild04, 22.2, 267, 134, 14000, 16000]
+  - [mage_fire, 82, pay_dun00, 23.5, 730, 1, 30000, 0]
+  - [mage_fire, 98, pay_dun00, 23.8, 927, 0, 31000, 4000]
+  - [mage_ice, 82, cmd_fild04, 25.5, 310, 135, 14000, 16000]
+  - [mage_ice, 82, pay_dun00, 25.4, 668, 0, 12000, 1000]
+  - [mage_soul, 82, pay_dun00, 23.5, 678, 0, 18000, 4000]
+  - [mage_fire, 46, mjolnir_08, 18.2, 234, 55, 8000, 32000]
+  - [mage_fire, 46, pay_dun00, 3.4, 507, 2, 7000, 18000]
+  - [mage_fire, 46, ayo_fild01, 23.2, 535, 25, 12000, 8000]
+- file: fights.md
+  about: 二轉到四轉，各兩三分鐘
+  rows:
+  - [soul_support, 99, cmd_fild04, 1.8, 374, 212, ~, ~]
+  - [soul_magic, 99, cmd_fild04, 1.8, 327, 22, ~, ~]
+  - [crusader_cross, 99, pay_dun03, 2.6, 766, 19, ~, ~]
+  - [sage_elemental, 121, mag_dun01, 1.7, 245, 5886, ~, ~]
+  - [song, 122, thor_v02, 1.6, 153, 12290, ~, ~]
+  - [acolyte_battle, 123, pay_d03_i, 2.0, 242, 2246, ~, ~]
+  - [smith_axe, 127, ve_fild03, 2.2, 791, 469, ~, ~]
+  - [gunslinger_revolver, 128, abbey02, 1.3, 684, 2623, ~, ~]
+  - [soul_magic, 133, pay_d03_i, 2.5, 215, 5453, ~, ~]
+  - [soul_spirit, 134, pay_d03_i, 3.2, 322, 2213, ~, ~]
+  - [crusader_cross, 150, pay_d03_i, 2.6, 436, 719, ~, ~]
+  - [katar, 180, ice_d03_i, 2.7, 309, 7533, ~, ~]
+  - [bow, 180, ice_d03_i, 1.6, 689, 543, ~, ~]
+  - [crusader_cross, 180, pay_d03_i, 2.6, 433, 233, ~, ~]
+  - [knight_twohand, 180, ice_d03_i, 2.7, 272, 7062, ~, ~]
+  - [rogue_dagger, 180, ice_d03_i, 2.7, 272, 4691, ~, ~]
+  - [sage_elemental, 180, pay_d03_i, 2.6, 351, 1232, ~, ~]
+  - [monk_combo, 180, pay_d03_i, 2.7, 765, 184, ~, ~]
+  - [mage_fire, 180, pay_d03_i, 2.7, 663, 913, ~, ~]
+- file: grounds.md
+  about: 100 級以上的圖，經驗 1000 倍的伺服器，各一兩分鐘
+  rows:
+  - [knight_twohand, 160, ice_d03_i, 1.3, 450, ~, ~, ~]
+  - [monk_combo, 130, ice_d03_i, 1.2, 49, ~, ~, ~]
+  - [katar, 205, ice_d03_i, 2.2, 886, ~, ~, ~]
+  - [knight_twohand, 215, pay_d03_i, 3.8, 963, ~, ~, ~]
+  - [bow, 215, tur_d03_i, 1.4, 293, ~, ~, ~]
+  - [knight_twohand, 215, tur_d04_i, 1.9, 1051, ~, ~, ~]
+  - [knight_twohand, 215, ant_d02_i, 1.8, 867, ~, ~, ~]
+  - [knight_twohand, 215, iz_d04_i, 1.2, 1389, ~, ~, ~]
+  - [smith_axe, 230, tur_d04_i, 3.0, 1074, ~, ~, ~]
+  - [bow, 92, mag_dun01, 1.0, 767, ~, ~, ~]
+  - [bow, 98, pay_dun00, 2.4, 1899, ~, ~, ~]

@@ -57,6 +57,8 @@ public:
     void ammo_answer(int index);
     void identify_answer(int index, bool ok);
     void make_answer(std::uint32_t item, bool ok);
+    void refine_answer(int index, int result, int refine);
+    void card_answer(int index, int card_index, bool ok);
     void list_begins(int type); // 0 bag, 1 cart, 2 storage, 3 guild storage
     void list_ends(int type);
     // --- cart and storage: what = "_cart", "_storage"

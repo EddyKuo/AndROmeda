@@ -2,14 +2,14 @@
 
 from __future__ import annotations
 
-from ro_agent.behavior.situation import Halt, Hold, Outcome, Situation
+from ro_agent.behavior.situation import LEFT_HAND, Halt, Hold, Outcome, Situation
+from ro_agent.behavior.town.state import RIGHT_HAND
 from ro_agent.config.models import EquipRule
 from ro_agent.config.values import Ref
 from ro_agent.engine.types import ActionKind, BagItem, Intent, Priority, SourceRef
 from ro_agent.rules.logic import Truth, all_of
 from ro_agent.rules.names import id_of, is_any
 
-RIGHT, LEFT = 2, 32
 # A change shows in the bag within this time, or it did not work.
 SETTLE_MS = 2_000
 # How long a set stays on before the target may ask for another one.
@@ -75,7 +75,7 @@ def _fits(s: Situation, rule: EquipRule) -> bool:
 
 
 def _hands(rule: EquipRule) -> list[tuple[Ref, int]]:
-    pairs = ((rule.right_hand, RIGHT), (rule.left_hand, LEFT))
+    pairs = ((rule.right_hand, RIGHT_HAND), (rule.left_hand, LEFT_HAND))
     return [(ref, slot) for ref, slot in pairs if ref is not None]
 
 
@@ -97,9 +97,7 @@ def _missing(s: Situation, rule: EquipRule) -> bool:
 
 
 def _worn(s: Situation, item_id: int | None, slot: int) -> BagItem | None:
-    return next(
-        (b for b in s.frame.bag if b.item_id == item_id and b.equipped and (b.equip_slots or slot) & slot), None
-    )
+    return next((b for b in s.frame.bag if b.item_id == item_id and b.equipped and (b.worn_in or slot) & slot), None)
 
 
 def _put_on(s: Situation, index: int, rule: EquipRule, why: str, priority: Priority) -> Intent | None:
@@ -107,7 +105,7 @@ def _put_on(s: Situation, index: int, rule: EquipRule, why: str, priority: Prior
     both_hands = False
     for ref, slot in _hands(rule):
         label, item_id = s.label("item", ref), id_of(s.profile.names, "item", ref)
-        if slot == LEFT and both_hands:
+        if slot == LEFT_HAND and both_hands:
             s.skip(label, "右手是雙手武器，左手不能再拿", source)
             continue
         if item_id is None:
@@ -115,14 +113,14 @@ def _put_on(s: Situation, index: int, rule: EquipRule, why: str, priority: Prior
             continue
         on = _worn(s, item_id, slot)
         if on is not None and not on.damaged:
-            both_hands = slot == RIGHT and bool((on.equip_slots or 0) & LEFT)
+            both_hands = slot == RIGHT_HAND and bool((on.worn_in or 0) & LEFT_HAND)
             continue
         spare = _spare(s, item_id, slot, label, source)
         if spare is None:
             continue
         return s.intent(
             ActionKind.EQUIP,
-            {"index": spare.index, "item_id": item_id, "fingerprint": spare.fingerprint},
+            spare.args(),
             priority,
             f"換上{spare.name or label}",
             f"{rule.name}：{why}",
@@ -133,7 +131,7 @@ def _put_on(s: Situation, index: int, rule: EquipRule, why: str, priority: Prior
 
 def _spare(s: Situation, item_id: int, slot: int, label: str, source: SourceRef | None) -> BagItem | None:
     found = [b for b in s.frame.bag if b.item_id == item_id and not b.equipped and b.amount > 0]
-    usable = [b for b in found if not b.damaged and b.identified is not False and (b.wear_slots or slot) & slot]
+    usable = [b for b in found if not b.damaged and b.identified is not False and (b.fits_in or slot) & slot]
     put_on = s.memory.last_used.get(f"equip:{item_id}")
     problem = None
     if not found:

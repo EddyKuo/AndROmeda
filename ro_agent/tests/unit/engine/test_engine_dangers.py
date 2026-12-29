@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from dataclasses import replace
+from typing import Any
 
 from engine_fakes import (
     ARROW,
@@ -22,7 +23,7 @@ from engine_fakes import (
     skipped,
     ticket,
 )
-from fight_fakes import kind
+from fight_fakes import args, kind
 
 from ro_agent.config.profile import LoadedProfile, NameTable, Resolved
 from ro_agent.engine.types import ActionKind, SkillTarget, TicketState
@@ -68,6 +69,25 @@ def test_a_run_that_goes_on_fights_without_potions_until_it_has_to_sit() -> None
     assert out.intent is not None and "撤退" in out.intent.label
     # Whoever wants to be asked is asked, as before.
     assert plan_once(profile(config), own=me(hp=600), bag=bag, units=(near,)).halt == "no_supply"
+
+
+def test_a_healer_heals_beside_a_monster_that_does_not_strike() -> None:
+    """It was "under attack" from the mere sight of one to be cleared first, and waited up to five minutes."""
+    config = {
+        "lock_map": {"map": "prt_fild08"},
+        "teleport_auto": {"enabled": True, "hp_below": "20%"},
+        "buffs": [{"skill": 28, "hp_below": "60%"}],
+    }
+    settings = profile(config, monsters={"rules": {"蜂兵": {"policy": "aggressive_first"}}})
+    heal = skill(28, SkillTarget.FRIEND, sp_cost=13)
+    seen: dict[str, Any] = {"units": (monster("8:1", (102, 100), HORNET),), "own": me(hp=150, sp=300)}
+    out = plan_once(settings, **seen, skills=(heal,), bag=())
+    assert kind(out) is ActionKind.CAST_UNIT and args(out)["skill_id"] == 28
+    # Who cannot heal gets away from it, and does not say that it strikes.
+    out = plan_once(settings, **seen, bag=(item(601, 2),))
+    assert args(out)["item_id"] == 601 and "正被攻擊" not in out.reason
+    out = plan_once(settings, **seen, bag=())
+    assert out.halt == "danger" and "正被攻擊" not in out.reason
 
 
 def test_nobody_is_left_standing_in_a_fight_without_potions() -> None:

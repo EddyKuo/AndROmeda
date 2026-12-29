@@ -183,6 +183,22 @@ public sealed class LookRepairMiscApiTests
         Assert.Equal(ResultCode.NotFound, w.Api.Unit.ShowScript(ctx, 987654321, new TextBytes([]), 2).Code);
     }
 
+    /// <summary>recalculatestat: status_calc_pc of the player whose values have changed.</summary>
+    [Fact]
+    public void RecalculateStatusCountsWhatHasChanged()
+    {
+        using var w = new TestWorld();
+        var p = w.AddPlayer("Recalc");
+        var ctx = TestWorld.Npc(p);
+        Assert.True(w.Api.Unit.RecalculateStatus(ctx).Ok);
+        var str = p.Status.Str;
+        p.Character.Str += 5;
+        Assert.Equal(str, p.Status.Str);
+        Assert.True(w.Api.Unit.RecalculateStatus(ctx).Ok);
+        Assert.Equal(str + 5, p.Status.Str);
+        Assert.Equal(ResultCode.NoSubject, w.Api.Unit.RecalculateStatus(ctx with { Subject = 0 }).Code);
+    }
+
     [Fact]
     public async Task BonusScriptRemovalAndPersistence()
     {

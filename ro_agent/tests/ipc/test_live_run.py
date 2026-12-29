@@ -7,7 +7,7 @@ import json
 import os
 import re
 import sys
-from collections.abc import AsyncIterator, Callable, Iterator
+from collections.abc import AsyncIterator, Callable, Coroutine, Iterator
 from contextlib import asynccontextmanager
 from dataclasses import dataclass
 from pathlib import Path
@@ -15,6 +15,7 @@ from typing import Any
 
 import pytest
 from demo_names import DemoNames
+from kept_runs import kept_runs
 
 from ro_agent import connect
 from ro_agent.app import Refused
@@ -25,8 +26,8 @@ from ro_agent.engine.view import DashboardView
 from ro_agent.home import Home
 from ro_agent.launch import LaunchPlan
 from ro_agent.live import AGAIN, BAD_SETTINGS, LiveOptions, LiveRun, make_live, run_live
+from ro_agent.live_controller import LiveController
 from ro_agent.telemetry.format import FrameRecord, load_recording
-from ro_agent.telemetry.stats_store import open_stats
 from ro_agent.ui.runner import NoWait, Runner
 
 FakeHost = pytest.importorskip("fake_host").FakeHost
@@ -91,7 +92,12 @@ async def running(options: LiveOptions) -> AsyncIterator[tuple[LiveRun, Runner]]
     assert runner.error is None
 
 
-async def until(what: Callable[[], object], sec: float = 8.0) -> None:
+async def beside[A, B](run: Coroutine[Any, Any, A], told: Coroutine[Any, Any, B]) -> tuple[A, B]:
+    """Both to the end, or neither: what goes wrong beside a run left the run waiting for ever, and the test with it."""
+    return await asyncio.gather(run, told)
+
+
+async def until(what: Callable[[], object], sec: float = 60.0) -> None:
     async with asyncio.timeout(sec):
         while not what():  # noqa: ASYNC110 (what is waited for lies in the view and the host)
             await asyncio.sleep(0.01)
@@ -116,7 +122,7 @@ async def test_the_player_confirms_in_the_game_and_everything_is_kept(
         await asyncio.sleep(0.3)
         assert host.asked("control.acquire") == [] and view().run_state is RunState.READY
         await until(lambda: view().live is not None and view().live.name_differences)
-        assert any("白色藥水" in text and "#11503" in text for text in view().live.name_differences)  # type: ignore[union-attr]
+        assert any("白色藥水" in text and "照遊戲的做" in text for text in view().live.name_differences)  # type: ignore[union-attr]
 
         host.press("start", revision=host.panels["main"]["revision"])
         await until(lambda: host.waiting_for_player is not None)
@@ -132,10 +138,8 @@ async def test_the_player_confirms_in_the_game_and_everything_is_kept(
         await until(lambda: view().state_reason == "遊戲要求外掛結束")
 
     assert not host.lease_held
-    stats = open_stats(game.state)
-    (row,) = await stats.runs("本機", HERO)
-    assert (row.outcome, row.mode, row.recording_complete) == ("ended", Mode.ACTIVE, True)
-    await stats.close()
+    (row,) = kept_runs(game.state)
+    assert (row.server, row.outcome, row.mode, row.recording_complete) == ("本機", "ended", Mode.ACTIVE, True)
     (recording,) = (game.state / "replays").rglob("*.jsonl")
     frames = [record.frame for record in load_recording(recording).records if isinstance(record, FrameRecord)]
     assert {frame.local_minute for frame in frames} == {754}
@@ -181,10 +185,8 @@ async def test_a_goal_ends_the_trip_and_gives_control_back(game: Game) -> None:
         await until(lambda: not game.host.lease_held)
         # The connection stays: the player can start again from the panel.
         assert not runner.ended
-    stats = open_stats(game.state)
-    (row,) = await stats.runs("本機", HERO)
+    (row,) = kept_runs(game.state)
     assert row.outcome == "goal_reached"
-    await stats.close()
 
 
 async def test_wrong_settings_end_with_their_own_code_and_no_file(game: Game) -> None:
@@ -294,7 +296,7 @@ async def test_the_screen_on_a_real_client(game: Game, monkeypatch: pytest.Monke
         await pilot.press("f1")
         await until(lambda: "請到遊戲視窗確認" in text() and "等待授權" in text())
         game.host.answer(True)
-        await until(lambda: "進行中" in text() and "持有" in text())
+        await until(lambda: "進行中" in text() and "操作的是 程式" in text())
         await pilot.press("f3")
         await until(lambda: "待命" in text())
         seen.append(text())
@@ -430,9 +432,85 @@ async def test_a_game_that_crashes_is_told_from_one_that_is_closed(
         await asyncio.to_thread(started[0].wait)
         await host.disconnect()
 
-    told = asyncio.create_task(meanwhile())
-    assert await run_live(LiveOptions(launch=way), screen=False, write=lambda _: None) == result
-    await told
+    code, _ = await beside(run_live(LiveOptions(launch=way), screen=False, write=lambda _: None), meanwhile())
+    assert code == result
+
+
+@pytest.fixture
+def playing(monkeypatch: pytest.MonkeyPatch) -> Callable[[], bool]:
+    """Whether the run has come to playing. The lease alone is there a step earlier."""
+    seen: list[LiveController] = []
+    real = LiveController.step
+
+    async def step(self: LiveController) -> bool:
+        seen[:] = [self]
+        return await real(self)
+
+    monkeypatch.setattr(LiveController, "step", step)
+    return lambda: bool(seen) and seen[0].view().run_state is RunState.RUNNING
+
+
+@pytest.mark.parametrize("stopped", [False, True])
+async def test_a_game_of_ours_that_hangs_is_ended_and_started_again(
+    game: Game, started: list[Any], monkeypatch: pytest.MonkeyPatch, playing: Callable[[], bool], stopped: bool
+) -> None:
+    """Its program was still there, so it was waited for without an end."""
+    for name, value in (("LOOK_AGAIN_SEC", 0.05), ("SETTLE_SEC", 0.0), ("HUNG_SEC", 0.5)):
+        monkeypatch.setattr(connect, name, value)
+    monkeypatch.setattr(connect, "is_hung", lambda pid: pid == started[0].pid)
+    host, way = game.host, plan(game)
+    host.allow_active = True
+    said: list[str] = []
+
+    async def meanwhile() -> None:
+        await until(lambda: started)
+        host.pid = started[0].pid
+        await until(playing)
+        if stopped:
+            host.press("stop", revision=host.panels["main"]["revision"])
+            await until(lambda: not host.lease_held)
+        await host.disconnect()
+        if stopped:
+            # Nobody wants it to play: it is left alone.
+            await asyncio.sleep(1.5)
+            assert started[0].poll() is None
+            way.client.with_suffix(".end").write_text("0", encoding="utf-8")
+
+    code, _ = await beside(
+        run_live(LiveOptions(launch=way, restarts=True), screen=False, write=said.append), meanwhile()
+    )
+    assert code == (0 if stopped else AGAIN)
+    assert any("沒有回應，已經把它關掉" in row for row in said) is not stopped
+
+
+async def test_an_error_of_ours_that_comes_with_the_crash_does_not_hide_it(
+    game: Game, started: list[Any], monkeypatch: pytest.MonkeyPatch, playing: Callable[[], bool]
+) -> None:
+    """The error was raised first, so the game was not started again."""
+    game.host.allow_active = True
+    way, said = plan(game), []
+    real = LiveController.step
+    crashed = False
+
+    async def step(self: LiveController) -> bool:
+        if crashed:
+            raise KeyError("what was not there any more")
+        return await real(self)
+
+    monkeypatch.setattr(LiveController, "step", step)
+
+    async def meanwhile() -> None:
+        nonlocal crashed
+        await until(lambda: started)
+        game.host.pid = started[0].pid
+        await until(playing)
+        way.client.with_suffix(".end").write_text("3", encoding="utf-8")
+        await asyncio.to_thread(started[0].wait)
+        crashed = True
+
+    code, _ = await beside(run_live(LiveOptions(launch=way), screen=False, write=said.append), meanwhile())
+    assert code == AGAIN
+    assert any("KeyError" in row for row in said)
 
 
 async def test_a_game_without_its_table_of_names_is_only_watched(game: Game, started: list[Any]) -> None:

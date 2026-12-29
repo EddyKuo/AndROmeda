@@ -181,7 +181,21 @@ def test_the_client_decides_about_sending_unless_the_player_said_so(tmp_path: Pa
 
 
 @pytest.mark.parametrize(
-    "word", ["--password", "--user=me", "--login-script", "--prefs", "--plugin", "--plugin-allow-active", "--instance"]
+    "word",
+    [
+        "--password",
+        "--user=me",
+        "--pincode",
+        "--new-pincode=0012",
+        "--pincode-console",
+        "--pincode-ui-test",
+        "--login-script",
+        "--prefs",
+        "--plugin",
+        "--plugin-allow-active",
+        "--on-disconnect",
+        "--instance",
+    ],
 )
 def test_what_may_not_be_passed_on(word: str) -> None:
     with pytest.raises(ConnectError):
@@ -194,7 +208,7 @@ def test_the_value_of_a_refused_word_is_not_told() -> None:
     assert "hunter2" not in str(error.value)
 
 
-@pytest.mark.parametrize("name", ["", "../a", "a/b", "a\\b", "C:", ".hidden", "a.", "x" * 41])
+@pytest.mark.parametrize("name", ["", "../a", "a/b", "a\\b", "C:", ".hidden", "a.", "x" * 41, "弓" * 22])
 def test_a_window_name_is_a_plain_folder_name(name: str) -> None:
     with pytest.raises(ConnectError):
         check_instance(name)
@@ -236,12 +250,12 @@ async def test_a_file_that_cannot_be_read_for_a_moment(tmp_path: Path, monkeypat
             raise ConnectError("讀不到連線檔")
         return read_file(path)
 
-    monkeypatch.setattr("ro_agent.launch.read_file", read)
+    monkeypatch.setattr("ro_agent.connect.read_file", read)
     try:
         assert (await client.start()).token == "t0"
         failures[0] = 10_000
         (tmp_path / "偏好 1.ini.seen.again").touch()
-        monkeypatch.setattr("ro_agent.launch.UNREADABLE_SEC", 0.3)
+        monkeypatch.setattr("ro_agent.connect.UNREADABLE_SEC", 0.3)
         with pytest.raises(ConnectError):
             await client.next_details(5)
     finally:

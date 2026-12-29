@@ -11,14 +11,17 @@ import contextlib
 from collections.abc import Callable
 from typing import Any, Protocol
 
+from ro_agent.config.denied import not_granted
 from ro_agent.config.job_quests import is_automatic
+from ro_agent.config.needs import permissions_for
 from ro_agent.config.profile import LoadedProfile
-from ro_agent.config.validate import permissions_for
 from ro_agent.engine.ports import REFUSED_BY_PLAYER, Grant, LeaseAnswer
 from ro_agent.engine.reasons import explain
 from ro_agent.engine.types import Epochs, Mode
+from ro_agent.engine.words import CONTROL_LOST
 from ro_agent.ipc.errors import CONTROL_GONE, IpcError
 from ro_agent.ipc.protocol import CommitReply, EpochFields, EventMessage, Hello, LeaseReply
+from ro_agent.rules.error_words import error_text
 from ro_agent.rules.permissions import named
 
 # Between two questions whether the player has answered.
@@ -27,15 +30,6 @@ SETTLING = "前一筆消耗還沒對帳，有結果後才能開始：可以在�
 CONFIRM_POLL_SEC = 0.5
 RELEASE_SEC = 1.0
 MONEY_SEC = 0.3
-
-_LOST_WHY = {
-    "takeover": "玩家接手操作",
-    "expired": "控制權逾時",
-    "released": "已交回控制權",
-    "revoked": "遊戲暫停了外掛或收回權限",
-    "emergency": "玩家按了緊急停止",
-    "session": "登入狀態已改變",
-}
 
 
 class Link(Protocol):
@@ -130,10 +124,18 @@ class Control:
             self.shown_control = after
         return shown
 
+    def fitted(self, profile: LoadedProfile) -> LoadedProfile:
+        """Without the functions that the game does not permit and the plan can do without (262 §3)."""
+        granted = self._link.granted
+        return profile if granted is None or not self._link.ready else not_granted(profile, granted)
+
     def adopt(self, profile: LoadedProfile) -> LeaseAnswer:
         """Other settings in the mode the host is in now. Without a host they are committed at the next ``ask``."""
         digest = profile.digest()
-        if not self._link.ready or not self._link.hello.can("profile.commit") or self._committed == digest:
+        # With others on their way it is not known what the host has, or will have once the player has answered: only
+        # telling it these anew takes the others back.
+        settled = self._committed == digest and self._refresh is None
+        if not self._link.ready or not self._link.hello.can("profile.commit") or settled:
             self._refresh = None
             self.shown_profile = self._link.epochs.profile
             return LeaseAnswer(Grant.HELD)
@@ -148,6 +150,9 @@ class Control:
         done, self._refresh = self._refresh, None
         answer = _result(done)
         if answer.grant is Grant.HELD:
+            if self._committed != digest:
+                # ``ask`` has told the host others meanwhile.
+                return self.adopt(profile)
             self.shown_profile = self._link.epochs.profile
         return answer
 
@@ -175,10 +180,24 @@ class Control:
     async def _to_observe(self) -> None:
         self._asking_player = False
         self._committed = None
+        if self._refresh is not None:
+            # It was begun in active mode, and asks for that again when the host has counted on meanwhile.
+            self._refresh.cancel()
+            self._refresh = None
         if self._link.ready and self._link.hello.can("profile.commit"):
-            params = self._candidate(Mode.OBSERVE, (), "只觀察")
             with contextlib.suppress(IpcError):
-                self._heed(await self._link.call("profile.commit", params, limit_sec=RELEASE_SEC, urgent=True))
+                try:
+                    await self._look_on()
+                except IpcError as error:
+                    if error.code != "StaleEpoch":
+                        raise
+                    # The number was old, or permissions changed and the host threw it away unread.
+                    self._heed(await self._status(None))
+                    await self._look_on()
+
+    async def _look_on(self) -> None:
+        params = self._candidate(Mode.OBSERVE, (), "只觀察")
+        self._heed(await self._link.call("profile.commit", params, limit_sec=RELEASE_SEC, urgent=True))
 
     # --- for the session -----------------------------------------------------------------------
 
@@ -197,7 +216,7 @@ class Control:
         data = event.data or {}
         epoch = data.get("controlEpoch")
         if isinstance(epoch, int) and epoch > self._held:
-            self.lose(_LOST_WHY.get(str(data.get("reason")), "控制權已改變"))
+            self.lose(CONTROL_LOST.get(str(data.get("reason")), "控制權已改變"))
 
     def lose(self, why: str) -> None:
         if self._held is None:
@@ -221,13 +240,17 @@ class Control:
 
     def _drop_work(self) -> None:
         if self._work is not None:
+            if not self._work.done():
+                # It may have told the host other settings, and then the host counts one version more than we know of.
+                # Seen live, on a busy computer: every order was refused from then on (profileEpoch is 4).
+                self._committed = None
             self._work.cancel()
             self._work = None
 
     async def _activate(self, profile: LoadedProfile, digest: str) -> LeaseAnswer:
         missing = self._missing(profile)
         if missing:
-            return LeaseAnswer(Grant.REFUSED, f"缺少權限：{named(missing)}。請看「設定.yaml」的 deny")
+            return LeaseAnswer(Grant.REFUSED, f"缺少權限：{named(missing)}。請看「設定.yaml」的不准清單（deny）")
         if self._link.mode != Mode.ACTIVE or self._committed != digest:
             answer = await self._commit(profile, digest, Mode.ACTIVE)
             if answer.grant is not Grant.HELD:
@@ -244,7 +267,7 @@ class Control:
         except IpcError as error:
             return LeaseAnswer(Grant.REFUSED, f"拿不到控制權：{error.message}")
         if seen.control_epoch is None:
-            return LeaseAnswer(Grant.REFUSED, "拿不到控制權：遊戲的回覆沒有世代")
+            return LeaseAnswer(Grant.REFUSED, "拿不到控制權：遊戲的回覆不完整")
         self._link.saw(seen)
         self.pay_left, self.pay_once = seen.pay_left, seen.pay_once
         self._held, self.lost_why = seen.control_epoch, None
@@ -283,7 +306,7 @@ class Control:
             if (mode is Mode.ACTIVE or not need.only_active) and (granted is None or need.name in granted)
         )
         what = "自動操作" if mode is Mode.ACTIVE else "只觀察"
-        params = self._candidate(mode, needs, f"方案「{profile.name}」，{what}{_no_way_back(profile, mode)}")
+        params = self._candidate(mode, needs, f"方案「{profile.title}」，{what}{_no_way_back(profile, mode)}")
         told, fresh = False, False
         while True:
             try:
@@ -301,6 +324,9 @@ class Control:
                     params = self._candidate(mode, needs, params["summary"])
                     continue
                 if not error.open_outcome or not self._link.ready:
+                    if told:
+                        # The host may have them, or take them later.
+                        self._committed = None
                     return LeaseAnswer(Grant.REFUSED, error.message)
                 # The answer was lost, so ask what became of it.
                 told = True
@@ -373,5 +399,5 @@ def _result(done: asyncio.Task[LeaseAnswer]) -> LeaseAnswer:
     error = done.exception()
     if error is None:
         return done.result()
-    text = error.message if isinstance(error, IpcError) else type(error).__name__
+    text = error.message if isinstance(error, IpcError) else error_text(error)
     return LeaseAnswer(Grant.REFUSED, f"無法取得授權：{text}")

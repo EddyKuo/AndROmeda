@@ -1,0 +1,115 @@
+# 伊甸園看板 Base 11–25。數字讀自 npc/re/quests/eden/11-25.txt 和 db/re/quest_db.yml，說明在 docs/5-research/56-eden-quests/561。
+# 看板（36,38）接，Spike（32,30）收。Spike 沒有選單，也不看等級。只給 Base 經驗。
+# 任務只看打了幾隻，不限地圖；map 是免費傳送師到得了、那種怪最多的一張。
+family: eden
+name: 伊甸園
+script: [npc/re/quests/eden/11-25.txt, npc/re/quests/eden/eden_common.txt]
+join: eden.yaml
+# 看板和 Spike 都在大廳，不進成員房間：eden.yaml 裡寫 door 的那一步不要做，做了就走不回看板。
+door: false
+# 十個任務共用一個名額：有一個還沒交，看板就不給下一個。
+one_at_a_time: true
+way_min: 4
+npc: [moc_para01, 36, 38]
+town: prontera
+hand_in: {npc: [moc_para01, 32, 30], town: prontera, answers: []}
+hand_in_level: any
+answers:
+- {zh: 我要接這個任務。, en: I will do this mission.}
+each:
+- map: prt_fild05  # 蜂兵 199 隻
+  level: 11
+  until: 25
+  quest: 11114
+  again: 11124  # 只有這一個是交完後 24 小時（+1d），其他九個到下一次凌晨四點（4h）
+  count: 10
+  exp: [900, 0]
+  answers:
+  - {zh: 討伐蜂兵, en: Hornet Hunting}
+- map: moc_fild11  # 禿鷹 137 隻
+  level: 11
+  until: 25
+  quest: 11115
+  again: 11125
+  count: 20
+  exp: [1800, 0]
+  answers:
+  - {zh: 討伐禿鷹, en: Condor Hunting}
+- map: prt_fild07  # 蝗蟲 203 隻。10 隻平均只掉 8 個後腿，打完通常要再補幾隻
+  level: 11
+  until: 25
+  quest: 11116
+  again: 11126
+  count: 10
+  exp: [1400, 0]
+  items:
+  - {item: 940, count: 10, from: [{monster: 1052, map: prt_fild07, amount: 203, chance_pct: 80}]}
+  answers:
+  - {zh: 蝗蟲後腿, en: Grasshopper's Leg}
+- map: pay_fild06  # 森靈 140 隻
+  level: 11
+  until: 25
+  quest: 11117
+  again: 11127
+  count: 20
+  exp: [2600, 0]
+  answers:
+  - {zh: 討伐森靈, en: Worm Tail Hunting}
+- map: pay_fild08  # 魔菇 148 隻
+  level: 11
+  until: 25
+  quest: 11118
+  again: 11128
+  count: 30
+  exp: [3900, 0]
+  answers:
+  - {zh: 討伐魔菇, en: Spore Hunting}
+- map: prt_sewb1  # 盜蟲卵 106 個。20 個平均剛好掉 10 個蛹殼，常常要多打
+  level: 11
+  until: 25
+  quest: 11119
+  again: 11129
+  count: 20
+  exp: [2900, 0]
+  items:
+  - {item: 915, count: 10, from: [{monster: 1048, map: prt_sewb1, amount: 106, chance_pct: 50}]}
+  answers:
+  - {zh: 驅除害蟲, en: Pest Control}
+- map: moc_fild01  # 摩卡 202 隻
+  level: 11
+  until: 25
+  quest: 11120
+  again: 11130
+  count: 20
+  exp: [3200, 0]
+  answers:
+  - {zh: 討伐摩卡, en: Muka Hunting}
+- map: moc_pryd01  # 吸血蝙蝠 72 隻
+  level: 11
+  until: 25
+  quest: 11121
+  again: 11131
+  count: 20
+  exp: [3200, 0]
+  answers:
+  - {zh: 討伐吸血蝙蝠, en: Familiar Hunting}
+- map: moc_fild02  # 大嘴鳥 153 隻。名字叫收集羽毛，實際不收東西
+  level: 11
+  until: 25
+  quest: 11122
+  again: 11132
+  count: 30
+  exp: [5400, 0]
+  answers:
+  - {zh: 收集羽毛, en: Collect Feathers}
+- map: mjolnir_06  # 毒魔菇 100 隻，會先動手。看板寫吉芬魔法塔，gef_dun00 只有 25 隻
+  level: 11
+  until: 25
+  quest: 11123
+  again: 11133
+  count: 30
+  exp: [6000, 0]
+  items:
+  - {item: 7033, count: 5, from: [{monster: 1077, map: mjolnir_06, amount: 100, chance_pct: 45}]}
+  answers:
+  - {zh: 收集毒魔菇芽孢, en: Collect Poison Spores}

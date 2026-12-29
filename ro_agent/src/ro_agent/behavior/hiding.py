@@ -27,7 +27,7 @@ def come_out(s: Situation) -> Outcome:
     if me is None or HIDDEN not in (s.me.statuses or ()):
         return None
     level = {k.skill_id: k.level for k in s.frame.skills}
-    leap = next((k for k in s.frame.skills if k.skill_id == LEAP and k.level > 0), None)
+    leap = s.learned(LEAP)
     if leap is None or leap.sp_cost is None or (s.me.sp or 0) < leap.sp_cost:
         return None
     if (strike := level.get(STRIKE, 0)) and any(

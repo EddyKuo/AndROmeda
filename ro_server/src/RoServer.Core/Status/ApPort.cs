@@ -83,6 +83,7 @@ public static class ApPort
     public static int Requirement(Player p, SkillData s, int lv)
     {
         if (p.SkillState.SkillItem == s.Id && !p.SkillState.SkillItemKeepRequirement) return 0;
+        if (Skills.UnitSkill.SwitchesOff(p, s)) return 0; // disabling a skill (skill.cpp:9753-9755)
         lv = Math.Clamp(lv, 1, SkillData.MaxSkillLevel);
         var ap = s.Require.Ap[lv - 1];
         var rate = s.Require.ApRate[lv - 1];

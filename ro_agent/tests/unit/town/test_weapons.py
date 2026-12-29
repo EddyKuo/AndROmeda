@@ -21,13 +21,13 @@ SELLS: dict[str, Any] = {"supplies": {"白色藥水": {"min": 5, "keep": 15, "bu
 def weapon(index: int, item_id: int, **more: Any) -> BagItem:
     slots = 34 if WEAPONS[item_id].both_hands else 2
     return replace(
-        new_item(index, FALCHION, 1, **more), item_id=item_id, fingerprint=f"{item_id}-{index}", wear_slots=slots
+        new_item(index, FALCHION, 1, **more), item_id=item_id, fingerprint=f"{item_id}-{index}", fits_in=slots
     )
 
 
 def world_with(*found: BagItem, job: int = NINJA, level: int = 60, heavy: bool = False) -> Any:
     def change(world: TownWorld) -> None:
-        world.bag = [*(item for item in world.bag if not (item.equipped and (item.wear_slots or 0) & 2)), *found]
+        world.bag = [*(item for item in world.bag if not (item.equipped and (item.fits_in or 0) & 2)), *found]
         world.me = replace(world.me, job_id=job, base_level=level)
         world.pays |= {item.item_id: 500 for item in found}
         if heavy:
@@ -55,19 +55,19 @@ async def test_who_fights_with_the_feet_holds_none() -> None:
 
 
 async def test_a_full_hand_stays_as_it_is() -> None:
-    mine = replace(weapon(60, KNIFE), equipped=True, equip_slots=2)
+    mine = replace(weapon(60, KNIFE), equipped=True, worn_in=2)
     assert await held(mine, weapon(61, ASURA)) == [KNIFE]
 
 
 async def test_the_shield_stays_on() -> None:
-    shield = replace(new_item(63, FALCHION, 1), item_id=SHIELD, equipped=True, equip_slots=32, wear_slots=32)
+    shield = replace(new_item(63, FALCHION, 1), item_id=SHIELD, equipped=True, worn_in=32, fits_in=32)
     assert await held(weapon(60, KNIFE), weapon(61, CLAYMORE), job=KNIGHT) == [CLAYMORE]
     assert await held(weapon(60, KNIFE), weapon(61, CLAYMORE), shield, job=KNIGHT) == [KNIFE]
 
 
 async def test_nothing_is_done_on_a_guess() -> None:
     """Something is worn, and the game does not say where."""
-    worn = replace(new_item(63, FALCHION, 1), equipped=True, equip_slots=None, wear_slots=None)
+    worn = replace(new_item(63, FALCHION, 1), equipped=True, worn_in=None, fits_in=None)
     assert await held(weapon(61, ASURA), worn) == [FALCHION]
 
 

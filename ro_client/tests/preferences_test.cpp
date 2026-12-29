@@ -78,6 +78,7 @@ void test_bindings() {
     require(combo && combo->alt && combo->ctrl && !combo->shift && combo->key == SDLK_I, "parse Alt+Ctrl+I");
     require(KeyCombo::parse(combo->text()) == combo, "text round trip");
     require(KeyCombo::parse("") && KeyCombo::parse("")->key == 0, "empty = not bound");
+    require(KeyCombo{}.label() == "無", "an unbound key is shown in Chinese");
     require(!KeyCombo::parse("NoSuchKey"), "unknown key");
 
     KeyBindings b;

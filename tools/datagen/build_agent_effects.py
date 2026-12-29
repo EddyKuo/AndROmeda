@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
 """Builds ro_agent/src/ro_agent/rules/effect_table.py: which statuses an item gives, and what it heals. ro-agent needs
-it for ``auto_use`` (docs/2-dev/26-agent/265 §5.25): "the effect of this potion is missing", and which of a group of
+it for ``auto_use`` (docs/2-dev/26-agent/265 §5.26): "the effect of this potion is missing", and which of a group of
 food is for HP and which for SP.
 
   python tools/datagen/build_agent_effects.py --rathena upstream/rathena --tables dist/data/tables
   python tools/datagen/build_agent_effects.py --rathena upstream/rathena --tables dist/data/tables --check
 
-Read at build time: item_db_usable.yml, skill_db.yml, status.yml and the numbers of the statuses. Only numbers are taken
-over.
+Read at build time: item_db_usable.yml, skill_db.yml, status.yml and the numbers of the statuses of rAthena, and
+item_db.yml of ro_server's import folder (agent_items.py). Only numbers are taken over.
 """
 
 from __future__ import annotations
@@ -19,6 +19,8 @@ import textwrap
 from pathlib import Path
 from typing import Any
 
+from agent_items import USABLE, items
+from agent_stamps import finish, watch
 from build_agent_bows import ROOT
 from rank_hunting_spots import body
 
@@ -71,14 +73,14 @@ def build(rathena: Path, tables: Path) -> str:
         if "Status" in row and row.get("TargetType") in ("Self", "Support")
     }
     rows, food = [], []
-    for row in body(rathena / "db/re/item_db_usable.yml"):
-        if row["Id"] not in known:
+    for number, row in items(rathena, USABLE).items():
+        if number not in known:
             continue
         if found := effects(row, icons, gives):
-            rows.append(f"{row['Id']}:{','.join(str(numbers[icon]) for icon in found)}")
+            rows.append(f"{number}:{','.join(str(numbers[icon]) for icon in found)}")
         hp, sp = heals(row)
         if hp or sp:
-            food.append(f"{row['Id']}:{hp:g},{sp:g}")
+            food.append(f"{number}:{hp:g},{sp:g}")
     return (
         '"""Made by tools/datagen/build_agent_effects.py from the item database. Not to be changed by hand."""\n\n'
         "from __future__ import annotations\n\n"
@@ -99,19 +101,14 @@ def _fill(rows: list[str]) -> str:
 
 
 def main() -> int:
+    watch()
     parser = argparse.ArgumentParser(description="Builds ro_agent/src/ro_agent/rules/effect_table.py")
     parser.add_argument("--rathena", type=Path, required=True)
     parser.add_argument("--tables", type=Path, required=True, help="the folder with agent_catalog.tsv")
     parser.add_argument("--check", action="store_true", help="only tell whether the file is up to date")
     args = parser.parse_args()
     made = build(args.rathena, args.tables)
-    if args.check:
-        same = OUT.is_file() and OUT.read_text(encoding="utf-8") == made
-        print("up to date" if same else f"stale: {OUT}")
-        return 0 if same else 1
-    OUT.write_text(made, encoding="utf-8", newline="\n")
-    print(f"{OUT.name}: written")
-    return 0
+    return finish({OUT: made}, args.rathena, args.check, f"{OUT.name}: written")
 
 
 if __name__ == "__main__":

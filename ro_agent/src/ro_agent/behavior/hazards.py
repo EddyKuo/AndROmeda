@@ -26,7 +26,7 @@ def step_out(s: Situation) -> Outcome:
         return None
     name = "地面技能" if under.skill_id is None else s.label("skill", under.skill_id)
     # Only the skills of the plan have names here.
-    name = f"地面技能 #{name}" if name.isdigit() else name
+    name = "地面技能" if name.isdigit() else name
     if s.me.casting is not False:
         s.skip(LABEL, "自己正在詠唱，走不開")
         return None
@@ -51,4 +51,4 @@ def step_out(s: Situation) -> Outcome:
     # The ground is not known here: after a cell that could not be reached, the next one gets its turn.
     goal = cells[min(s.memory.patrol.shrink, len(cells) - 1)]
     out = walk(s, goal, Priority.DANGER, f"{LABEL}，走到 {text(goal)}", f"站在敵方的{name}上", None)
-    return None if isinstance(out, Halt) else on_the_way(s, out)
+    return None if isinstance(out, Halt) else on_the_way(out)

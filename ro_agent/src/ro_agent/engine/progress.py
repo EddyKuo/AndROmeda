@@ -5,7 +5,7 @@ from __future__ import annotations
 from collections import deque
 from collections.abc import Mapping
 
-from ro_agent.engine.play import ROUND, Minute, Moved, Play, Stage, Survey
+from ro_agent.engine.play import ROUND, Killed, Minute, Moved, Play, Stage, Survey
 from ro_agent.engine.types import ActionKind, Frame, Ticket, TicketState, UnitKind
 from ro_agent.engine.view import RunStats
 
@@ -92,13 +92,10 @@ class ProgressKeeper:
             killed=self._killed(counters),
         )
 
-    def _killed(self, counters: Mapping[str, int]) -> tuple[tuple[str, int], ...]:
-        found: dict[str, int] = {}
-        for counter, amount in counters.items():
-            if counter.startswith("kills:"):
-                name = self._names.get(int(counter.removeprefix("kills:")), "怪物")
-                found[name] = found.get(name, 0) + amount
-        return tuple(sorted(found.items(), key=lambda entry: (-entry[1], entry[0])))
+    def _killed(self, counters: Mapping[str, int]) -> tuple[Killed, ...]:
+        kinds = {int(k.removeprefix("kills:")): amount for k, amount in counters.items() if k.startswith("kills:")}
+        found = [Killed(class_id, self._names.get(class_id, "怪物"), amount) for class_id, amount in kinds.items()]
+        return tuple(sorted(found, key=lambda kind: (-kind.amount, kind.class_id)))
 
     def _see_stage(self, stage: Stage | None, now: int) -> None:
         if stage is self._stage:

@@ -1,4 +1,4 @@
-"""What is found and heals: who can use it, and whether to eat it or to sell it (265 §5.24)."""
+"""What is found and heals: who can use it, and whether to eat it or to sell it (265 §5.25)."""
 
 from __future__ import annotations
 

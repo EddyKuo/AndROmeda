@@ -2,7 +2,7 @@
 
 // Job names for every job rathena can send (mechanics,
 // docs/4-status/42-coverage/422-mechanics-coverage.md §4.4). job_name()
-// (status_window.cpp) keeps its own wording first, then:
+// (status_window.cpp) asks them in this order:
 //  1. chinese(): the twRO msgstringtable job names (IDs 1629..1687 and 3019,
 //     data/msgstringtable.txt in data.grf); trans / mounted variants of a job
 //     take the same name (inference: the table has one line per job);

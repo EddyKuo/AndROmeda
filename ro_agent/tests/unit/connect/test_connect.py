@@ -6,6 +6,7 @@ import json
 import os
 import subprocess
 import sys
+import time
 from pathlib import Path
 
 import pytest
@@ -15,7 +16,7 @@ from ro_agent.connect import (
     ConnectRefused,
     Details,
     Instance,
-    ReusedFile,
+    TokenFile,
     choose_instance,
     find_instances,
     instances_folder,
@@ -23,6 +24,7 @@ from ro_agent.connect import (
     parse,
     read_file,
     read_stdin,
+    started_at,
 )
 
 GOOD = {"port": 5123, "token": "tok-SECRET", "pluginId": "ro-agent", "later": [1]}
@@ -34,7 +36,7 @@ def raw(**changes: object) -> bytes:
 
 def test_reads_one_line_from_the_client() -> None:
     stream = io.BytesIO(raw(clientVersion="1.2") + b"\n" + b"more")
-    assert read_stdin(stream) == Details(5123, "tok-SECRET", "1.2")
+    assert read_stdin(stream) == Details(5123, "tok-SECRET")
     assert stream.read() == b"more"
     assert "SECRET" not in repr(parse(raw(), "x"))
 
@@ -76,14 +78,52 @@ def test_the_player_said_no() -> None:
 async def test_a_file_is_good_for_one_connection_until_it_is_written_anew(tmp_path: Path) -> None:
     path = tmp_path / "連線 檔.json"
     path.write_bytes(raw())
-    file = ReusedFile(path)
-    assert file.first().token == "tok-SECRET"
+    file = TokenFile(path)
+    first = await file.next(must_exist=True)
+    assert first is not None and first.token == "tok-SECRET"
     assert await file.next(0.01) is None
     waiting = asyncio.create_task(file.next(5))
     await asyncio.sleep(0.01)
     path.write_bytes(raw(token="second"))
     found = await waiting
     assert found is not None and found.token == "second"
+
+
+async def test_a_file_that_is_held_for_a_moment_is_read_all_the_same(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """By a virus scanner, or while the client puts it in place."""
+    path = tmp_path / "a.json"
+    path.write_bytes(raw())
+    failures = [3]
+
+    def read(path: Path) -> Details:
+        if failures[0]:
+            failures[0] -= 1
+            raise ConnectError("讀不到連線檔")
+        return read_file(path)
+
+    monkeypatch.setattr("ro_agent.connect.read_file", read)
+    found = await TokenFile(path).next(must_exist=True)
+    assert found is not None and found.token == "tok-SECRET" and failures == [0]
+
+
+async def test_a_file_that_is_not_there_is_told_soon(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    """``--connect`` with a wrong path. The file of a game that is only starting is waited for."""
+    monkeypatch.setattr("ro_agent.connect.UNREADABLE_SEC", 0.1)
+    with pytest.raises(ConnectError, match="讀不到連線檔"):
+        await asyncio.wait_for(TokenFile(tmp_path / "沒有.json").next(must_exist=True), 5)
+    assert await TokenFile(tmp_path / "沒有.json").next(0.3) is None
+
+
+async def test_no_way_back_in_after_the_player_said_no(tmp_path: Path) -> None:
+    path = tmp_path / "a.json"
+    path.write_bytes(raw())
+    file = TokenFile(path)
+    assert await file.next(must_exist=True)
+    path.write_bytes(b'{"refused":true,"pluginId":"ro-agent"}')
+    with pytest.raises(ConnectRefused):
+        await file.next(5)
 
 
 def write(folder: Path, name: str, **data: object) -> None:
@@ -143,6 +183,17 @@ def test_tells_a_running_program_from_one_that_ended() -> None:
     process.wait()
     # We still hold its handle, so the number cannot belong to another program yet.
     assert not is_alive(process.pid)
+
+
+@pytest.mark.skipif(sys.platform != "win32", reason="only Windows says when a program began")
+def test_a_number_that_went_to_another_program_is_no_client(tmp_path: Path) -> None:
+    """Seen live: the file of a game that had been killed named the process of somebody else, and we waited for it."""
+    write(tmp_path, "1.json", hostPid=os.getpid(), characterName="風鷹艾迪")
+    assert [i.pid for i in find_instances(tmp_path)] == [os.getpid()]
+    began = started_at(os.getpid())
+    assert began is not None and 0 < time.time() - began < 86_400
+    os.utime(tmp_path / "1.json", (began - 60, began - 60))
+    assert find_instances(tmp_path) == []
 
 
 def test_another_data_folder_moves_everything(tmp_path: Path) -> None:

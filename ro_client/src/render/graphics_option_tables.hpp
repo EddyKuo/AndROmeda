@@ -90,7 +90,7 @@ inline float snap(float v, const Slider& s) {
     return std::round((v - s.min) / s.step) * s.step + s.min;
 }
 
-inline const char* occluder_names[]{"關閉", "Dither（快）", "Alpha（平滑）"};
+inline const char* occluder_names[]{"關閉", "網點（快）", "半透明（平滑）"};
 inline const char* occluder_keys[]{"off", "dither", "alpha"};
 
 } // namespace graphics_option::detail

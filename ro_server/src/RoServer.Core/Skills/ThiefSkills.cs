@@ -49,7 +49,9 @@ public static class ThiefSkills
         var flag = StealFlags.GetOrCreateValue(md);
         if (flag.Value == Stolen || (md.Sc.Opt1 != 0 && md.Sc.Opt1 != 7 /* OPT1_BURNING */)) return false; // already stolen from / status
         var tries = data.Battle.Get("skill_steal_max_tries", 0);
-        if ((md.Mode & MobMode.StatusImmune) != 0 || (tries != 0 && flag.Value++ >= tries))
+        // pc.cpp:6832-6836: nothing from a summoned monster, a treasure chest and on a "nomobloot" map
+        if (md.MasterId != 0 || (md.Mode & MobMode.StatusImmune) != 0 || md.Data.Race2.Contains(MobRewards.Rc2Treasure)
+            || map.World?.MapFlags.On(map.Name, World.MapFlags.NoMobLoot) == true || (tries != 0 && flag.Value++ >= tries))
         {
             flag.Value = Stolen; // can't steal from
             return false;

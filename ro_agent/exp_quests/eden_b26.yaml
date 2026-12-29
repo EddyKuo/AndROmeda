@@ -1,0 +1,271 @@
+# 伊甸園看板 Base 26–40 的討伐和收集。數字讀自 npc/re/quests/eden/26-40.txt 和 db/re/quest_db.yml，說明在 docs/5-research/56-eden-quests/561。
+# 看板（38,38）接。討伐交給吉芬的斯波尼亞克，收集交給斐揚的達西亞，兩個人都不看等級，也沒有冷卻，交完馬上能再接。
+# 三個運送任務寫在 ro_agent/eden_quests/delivery_*.yaml。
+family: eden
+name: 伊甸園
+script: [npc/re/quests/eden/26-40.txt, npc/re/quests/eden/eden_common.txt]
+join: eden.yaml
+# 看板在大廳，不進成員房間：eden.yaml 裡寫 door 的那一步不要做，做了就走不回看板。
+door: false
+way_min: 5
+npc: [moc_para01, 38, 38]
+town: prontera
+hand_in_level: any
+answers:
+- {zh: 好，我接受。, en: "Yes, I will accept it."}
+each:
+- map: mjolnir_06  # 毒魔菇 100 隻，會先動手
+  level: 26
+  until: 40
+  quest: 8266
+  count: 10
+  exp: [1000, 0]
+  gives: [{item: 569, count: 100}]
+  answers:
+  - {zh: 討伐任務, en: Hunting Mission}
+  - {zh: 討伐毒魔菇, en: Hunting Poison Spore}
+  hand_in:
+    npc: [geffen, 103, 42]
+    town: geffen
+    needs_room: {slots: 1, weight: 350}
+    answers:
+    - {zh: 我接了討伐任務。, en: I've got a Hunting Mission.}
+    - {zh: 討伐毒魔菇, en: Hunting Poison Spore}
+- map: mjolnir_06  # 狸貓 70 隻，和毒魔菇同一張圖
+  level: 26
+  until: 40
+  quest: 8267
+  count: 10
+  exp: [1000, 0]
+  gives: [{item: 569, count: 100}]
+  answers:
+  - {zh: 討伐任務, en: Hunting Mission}
+  - {zh: 討伐狸貓, en: Hunting Smokie}
+  hand_in:
+    npc: [geffen, 103, 42]
+    town: geffen
+    needs_room: {slots: 1, weight: 350}
+    answers:
+    - {zh: 我接了討伐任務。, en: I've got a Hunting Mission.}
+    - {zh: 討伐狸貓, en: Hunting Smokie}
+- map: prt_fild10  # 長老樹精 157 隻，會先動手
+  level: 30
+  until: 40
+  quest: 8268
+  count: 10
+  exp: [1000, 100]
+  gives: [{item: 569, count: 110}]
+  answers:
+  - {zh: 討伐任務, en: Hunting Mission}
+  - {zh: 討伐長老樹精（30級以上）, en: Hunting Elder Willow(Above Lv.30)}
+  hand_in:
+    npc: [geffen, 103, 42]
+    town: geffen
+    needs_room: {slots: 1, weight: 350}
+    answers:
+    - {zh: 我接了討伐任務。, en: I've got a Hunting Mission.}
+    - {zh: 討伐長老樹精, en: Hunting Elder Willow}
+- map: gef_fild02  # 松鼠 172 隻
+  level: 35
+  until: 40
+  quest: 8269
+  count: 10
+  exp: [1000, 200]
+  gives: [{item: 569, count: 150}]
+  answers:
+  - {zh: 討伐任務, en: Hunting Mission}
+  - {zh: 討伐松鼠（35級以上）, en: Hunting Coco(Above Lv.35)}
+  hand_in:
+    npc: [geffen, 103, 42]
+    town: geffen
+    needs_room: {slots: 1, weight: 350}
+    answers:
+    - {zh: 我接了討伐任務。, en: I've got a Hunting Mission.}
+    - {zh: 討伐松鼠, en: Hunting Coco}
+- map: beach_dun3  # 達拉蛙 50 隻
+  level: 38
+  until: 40
+  quest: 8270
+  count: 10
+  exp: [1500, 300]
+  gives: [{item: 569, count: 200}]
+  answers:
+  - {zh: 討伐任務, en: Hunting Mission}
+  - {zh: 討伐達拉蛙（38級以上）, en: Hunting Thara Frog(Above Lv.38)}
+  hand_in:
+    npc: [geffen, 103, 42]
+    town: geffen
+    needs_room: {slots: 1, weight: 350}
+    answers:
+    - {zh: 我接了討伐任務。, en: I've got a Hunting Mission.}
+    - {zh: 討伐達拉蛙, en: Hunting Thara Frog}
+- map: pay_dun00  # 邪骸戰士 35 隻
+  level: 26
+  until: 40
+  quest: 8274
+  count: 0
+  items:
+  - item: 932  # 死人遺骨
+    count: 10
+    from:
+    - {monster: 1076, map: pay_dun00, amount: 35, chance_pct: 16}  # 邪骸戰士 Lv27
+    - {monster: 1028, map: pay_dun01, amount: 53, chance_pct: 27.5}  # 邪骸士兵 Lv34
+  exp: [1000, 100]
+  gives: [{item: 569, count: 100}]
+  answers:
+  - {zh: 收集任務, en: Gathering Mission}
+  - {zh: 收集骨頭, en: Gather Bones}
+  hand_in:
+    npc: [payon, 179, 66]
+    town: payon
+    needs_room: {slots: 1, weight: 350}
+    answers:
+    - {zh: 我接了收集任務。, en: I have a gathering mission.}
+    - {zh: 收集骨頭, en: Gather Bones}
+- map: pay_fild07  # 大腳熊 174 隻，兩種材料都掉
+  level: 26
+  until: 40
+  quest: 8275
+  count: 0
+  items:
+  - item: 948  # 熊掌
+    count: 10
+    from:
+    - {monster: 1060, map: pay_fild07, amount: 174, chance_pct: 45}  # 大腳熊 Lv29
+  - item: 919  # 動物外皮
+    count: 5
+    from:
+    - {monster: 1060, map: pay_fild07, amount: 174, chance_pct: 25}  # 大腳熊 Lv29
+    - {monster: 1103, map: pay_fild07, amount: 40, chance_pct: 27.5}  # 刺蝟蟲 Lv25
+  exp: [1000, 100]
+  gives: [{item: 569, count: 100}]
+  answers:
+  - {zh: 收集任務, en: Gathering Mission}
+  - {zh: 收集動物外皮, en: Gather Animal Skins}
+  hand_in:
+    npc: [payon, 179, 66]
+    town: payon
+    needs_room: {slots: 1, weight: 350}
+    answers:
+    - {zh: 我接了收集任務。, en: I have a gathering mission.}
+    - {zh: 收集動物外皮, en: Gather Animal Skin}
+- map: cmd_fild08  # 兵蟻、工蟻、白蟻各 62 隻。加勒結晶掉得少，可以買
+  level: 30
+  until: 40
+  quest: 8276
+  count: 0
+  items:
+  - item: 955  # 昆蟲外殼
+    count: 20
+    from:
+    - {monster: 1105, map: cmd_fild08, amount: 62, chance_pct: 45}  # 兵蟻 Lv31
+    - {monster: 1160, map: cmd_fild08, amount: 62, chance_pct: 45}  # 工蟻 Lv32
+    - {monster: 1095, map: cmd_fild08, amount: 62, chance_pct: 45}  # 白蟻 Lv33
+  - item: 910  # 加勒結晶
+    count: 20
+    from:
+    - {monster: 1105, map: cmd_fild08, amount: 62, chance_pct: 15}  # 兵蟻 Lv31
+    - {monster: 1160, map: cmd_fild08, amount: 62, chance_pct: 5.5}  # 工蟻 Lv32
+    - {monster: 1095, map: cmd_fild08, amount: 62, chance_pct: 5}  # 白蟻 Lv33
+    - {monster: 1094, map: prt_fild04, amount: 111, chance_pct: 20}  # 蝸牛 Lv19
+    shop: {map: geffen_in, x: 74, y: 144}  # 一個 30 z
+  exp: [1000, 100]
+  gives: [{item: 569, count: 100}]
+  answers:
+  - {zh: 收集任務, en: Gathering Mission}
+  - {zh: 收集外殼（30級以上）, en: Gather Peelings(Above Lv.30)}
+  hand_in:
+    npc: [payon, 179, 66]
+    town: payon
+    needs_room: {slots: 1, weight: 350}
+    answers:
+    - {zh: 我接了收集任務。, en: I have a gathering mission.}
+    - {zh: 收集外殼, en: Gather Peelings}
+- map: ayo_fild01  # 溜溜猴、松鼠、狸貓各 40 隻
+  level: 32
+  until: 40
+  quest: 8277
+  count: 0
+  items:
+  - item: 942  # 猴子尾巴
+    count: 10
+    from:
+    - {monster: 1057, map: ayo_fild01, amount: 40, chance_pct: 45}  # 溜溜猴 Lv38
+    - {monster: 1057, map: prt_fild03, amount: 127, chance_pct: 45}  # 溜溜猴 Lv38
+  - item: 1026  # 橡實
+    count: 10
+    from:
+    - {monster: 1104, map: ayo_fild01, amount: 40, chance_pct: 45}  # 松鼠 Lv38
+    - {monster: 1104, map: gef_fild02, amount: 172, chance_pct: 45}  # 松鼠 Lv38
+  - item: 945  # 變身葉子
+    count: 10
+    from:
+    - {monster: 1056, map: ayo_fild01, amount: 40, chance_pct: 27.5}  # 狸貓 Lv29
+    - {monster: 1056, map: mjolnir_06, amount: 70, chance_pct: 27.5}  # 狸貓 Lv29
+  exp: [1000, 200]
+  gives: [{item: 569, count: 150}]
+  answers:
+  - {zh: 收集任務, en: Gathering Mission}
+  - {zh: 收集尾巴（32級以上）, en: Gather Tails(Above Lv.32)}
+  hand_in:
+    npc: [payon, 179, 66]
+    town: payon
+    needs_room: {slots: 1, weight: 350}
+    answers:
+    - {zh: 我接了收集任務。, en: I have a gathering mission.}
+    - {zh: 收集尾巴, en: Gather Tails}
+- map: xmas_dun02  # 兩種材料都有。玩具士兵會先動手，還有王（冰暴騎士 Lv92）
+  level: 35
+  until: 40
+  quest: 8278
+  count: 0
+  items:
+  - item: 538  # 薑餅
+    count: 5
+    from:
+    - {monster: 1246, map: xmas_dun02, amount: 28, chance_pct: 20}  # 甜餅人 Lv37
+    - {monster: 1265, map: xmas_dun02, amount: 28, chance_pct: 15}  # 綠餅人 Lv35
+    - {monster: 1246, map: xmas_dun01, amount: 49, chance_pct: 20}  # 甜餅人 Lv37
+    - {monster: 1265, map: xmas_dun01, amount: 49, chance_pct: 15}  # 綠餅人 Lv35
+  - item: 539  # 小蛋糕
+    count: 1
+    from:
+    - {monster: 1249, map: xmas_dun02, amount: 70, chance_pct: 10}  # 邪惡禮盒 Lv39
+  exp: [1000, 200]
+  gives: [{item: 569, count: 150}]
+  answers:
+  - {zh: 收集任務, en: Gathering Mission}
+  - {zh: 收集餅乾（35級以上）, en: Gather Cookies(Above Lv.35)}
+  hand_in:
+    npc: [payon, 179, 66]
+    town: payon
+    needs_room: {slots: 1, weight: 350}
+    answers:
+    - {zh: 我接了收集任務。, en: I have a gathering mission.}
+    - {zh: 收集餅乾, en: Gather Cookies}
+- map: mjo_dun02  # 土撥鼠 71 隻，兩種材料都掉。紅蝙蝠和邪骸礦工會先動手
+  level: 35
+  until: 40
+  quest: 8279
+  count: 0
+  items:
+  - item: 1017  # 鼠鬚
+    count: 5
+    from:
+    - {monster: 1145, map: mjo_dun02, amount: 71, chance_pct: 45}  # 土撥鼠 Lv39
+  - item: 1018  # 鼠指甲
+    count: 3
+    from:
+    - {monster: 1145, map: mjo_dun02, amount: 71, chance_pct: 25}  # 土撥鼠 Lv39
+  exp: [1000, 200]
+  gives: [{item: 569, count: 150}]
+  answers:
+  - {zh: 收集任務, en: Gathering Mission}
+  - {zh: 收集鬍鬚（35級以上）, en: Gather Mustaches(Above Lv.35)}
+  hand_in:
+    npc: [payon, 179, 66]
+    town: payon
+    needs_room: {slots: 1, weight: 350}
+    answers:
+    - {zh: 我接了收集任務。, en: I have a gathering mission.}
+    - {zh: 收集鬍鬚, en: Gather Mustaches}

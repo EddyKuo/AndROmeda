@@ -108,7 +108,8 @@ endforeach()
 install(FILES tools/datagen/build_tables.py tools/datagen/lub_json.py tools/datagen/audit_mechanics.py
               tools/datagen/build_agent_catalog.py tools/datagen/build_appearance.py tools/datagen/build_hat_effects.py
               tools/datagen/build_item_delays.py tools/datagen/build_map_npcs.py tools/datagen/build_mob_elements.py
-              tools/datagen/build_pet_db.py tools/datagen/build_quest_db.py tools/datagen/build_server_cells.py
+              tools/datagen/build_pet_db.py tools/datagen/build_quest_db.py tools/datagen/own_quests.tsv
+              tools/datagen/build_server_cells.py
               tools/datagen/build_shop_enchant_db.py tools/datagen/build_warper_npc.py
               tools/datagen/build_ui_partials.py tools/datagen/build_world_info.py
         DESTINATION tools/datagen)

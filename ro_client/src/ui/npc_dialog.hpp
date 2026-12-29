@@ -12,6 +12,7 @@
 
 #include <array>
 #include <cstdint>
+#include <functional>
 #include <optional>
 #include <string>
 #include <vector>
@@ -32,12 +33,15 @@ public:
     // twRO Chinese for the English the server says (twro_text.hpp); null:
     // shown as sent.
     const TwroText* translate = nullptr;
+    // The name of an item, for "^i[501]" in a line (npc_markup::item_icons).
+    std::function<std::string(std::uint32_t)> item_name;
 
     [[nodiscard]] std::uint32_t npc() const { return npc_; }
     [[nodiscard]] Wait wait() const { return wait_; }
     [[nodiscard]] const std::string& input() const { return input_; }
     // Applies a server packet.
     void apply(const ro::protocol::NpcDialog& packet);
+    std::function<bool(const std::string&)> is_map; // is this the code of a map? (menu_labels.hpp)
     // A close button without a window: a script that warps first and closes
     // then. apply() ignores it, but the server still waits for the answer.
     [[nodiscard]] static bool orphan_close(const ro::protocol::NpcDialog& packet, bool window_shown) {
@@ -95,6 +99,7 @@ private:
     // one block when the page waits for the player.
     void translate_block();
     std::vector<std::string> lines_, options_;
+    std::vector<std::string> drawn_; // options_ as the player reads them (menu_labels.hpp)
     std::size_t block_start_ = 0;
     std::string input_;
     int selected_ = 0;

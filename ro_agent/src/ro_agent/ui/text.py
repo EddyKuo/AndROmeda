@@ -6,7 +6,6 @@ import re
 import unicodedata
 from collections.abc import Iterable
 
-from rich.cells import cell_len
 from rich.text import Text
 
 UNKNOWN = "未知"
@@ -46,23 +45,6 @@ def known(value: object | None) -> str:
     return UNKNOWN if value is None else clean(value)
 
 
-def pack(items: Iterable[Text], width: int, gap: int = 2) -> Text:
-    """Items side by side, going on to a new line rather than cutting one in two."""
-    result = Text(end="")
-    used = 0
-    for item in items:
-        cells = cell_len(item.plain)
-        if used and used + gap + cells > width:
-            result.append("\n")
-            used = 0
-        if used:
-            result.append(" " * gap)
-            used += gap
-        result.append_text(item)
-        used += cells
-    return result
-
-
 def lines(rows: Iterable[Text]) -> Text:
     return Text("\n", end="").join(rows)
 
@@ -71,3 +53,8 @@ def duration(ms: int, tenths: bool = False) -> str:
     seconds, rest = divmod(max(ms, 0), 1000)
     text = f"{seconds // 3600:02}:{seconds // 60 % 60:02}:{seconds % 60:02}"
     return f"{text}.{rest // 100}" if tenths else text
+
+
+def to_the_minute(ms: int) -> str:
+    """00:08, and 100:45 after four days."""
+    return duration(ms).rpartition(":")[0]

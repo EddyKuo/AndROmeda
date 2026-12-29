@@ -11,9 +11,10 @@ from ro_agent.behavior import company
 from ro_agent.behavior.company import in_range
 from ro_agent.behavior.situation import Situation
 from ro_agent.engine.ports import PlanContext
-from ro_agent.engine.types import ActionKind, Mode
+from ro_agent.engine.types import ActionKind, Frame, Mode
 from ro_agent.rules import gates
 from ro_agent.sources.mock_town import FIELD, INDOORS, JELLOPY, SPARE, TOWN, Npc, Page, Script, TownWorld, new_item
+from ro_agent.sources.mock_world import Monster
 
 
 def three() -> Band:
@@ -117,6 +118,22 @@ async def test_a_death_brings_them_home_and_the_next_map_is_easier() -> None:
     assert band.plan_of("劍客") == "隊長・帶隊1"
 
 
+async def test_a_leader_at_the_last_level_tries_the_harder_map_again_after_its_time() -> None:
+    band = Band(劍客=SWORDMAN)
+    band.add("小華", ARCHER, level=55)
+    band["劍客"].world.me = replace(band["劍客"].world.me, base_level=60, base_exp_next=99_999_999)
+    await hunting(band)
+    band["劍客"].world.hurt_to(0)
+    await band.until(lambda: band.company("劍客").beside == {"小華"} and band.maps() == {FIELD}, 9_000)
+    assert band.plan_of("劍客") == "隊長・帶隊1"
+    for town in band.towns.values():
+        town.world.now_ms += 240 * 60_000
+    memory = band["劍客"].controller._planner._memory  # type: ignore[attr-defined]
+    await band.until(lambda: memory.town.trip is not None)
+    assert "可以換到" in memory.town.trip.reason
+    await band.until(lambda: band.plan_of("劍客") == "隊長・帶隊2", 9_000)
+
+
 async def test_the_weakest_decides_on_the_map() -> None:
     band = Band(劍客=SWORDMAN)
     band.add("小華", ARCHER, level=45)
@@ -185,9 +202,11 @@ async def test_the_leader_waits_for_who_is_far_behind_but_not_for_ever() -> None
     assert lead.last.reason and "等隊友" not in lead.last.reason
 
 
-async def test_hours_of_mishaps_and_nobody_is_stuck() -> None:
+@pytest.mark.parametrize("mishap", range(4))
+async def test_hours_of_mishaps_and_nobody_is_stuck(mishap: int) -> None:
+    """The same mishap to each of the three, one after the other."""
     band = await hunting(three())
-    for turn in range(12):
+    for turn in range(mishap, 12, 4):
         name = ("小華", "劍客", "小美")[turn % 3]
         world = band[name].world
         match turn % 4:
@@ -349,6 +368,72 @@ async def test_where_nothing_dies_they_do_not_stay(monkeypatch: pytest.MonkeyPat
     await band.until(lambda: band.maps() == {TOWN})
     await band.until(lambda: band.company("劍客").away and band.maps() == {FIELD}, 9_000)
     assert band.plan_of("劍客") == "隊長・帶隊1"
+
+
+async def in_a_mob(hp: int, **rule: int) -> Band:
+    """The two of them on a ground worth a party, among thirty that bite. The leader has all the experience there is."""
+    band = Band({**PARTY, **rule}, 劍客=SWORDMAN)
+    band.add("小華", ARCHER, level=55)
+    leader = band["劍客"].world
+    leader.me = replace(leader.me, base_level=60)
+    await hunting(band)
+    shown, base, job = leader.frame, 99_999_999, 999_999_999
+
+    def full(index: int) -> Frame:
+        seen = shown(index)
+        own = replace(seen.self, base_exp=base, base_exp_next=base, job_exp=job, job_exp_next=job)
+        return replace(seen, self=own)
+
+    leader.frame = full  # type: ignore[method-assign]
+    mob(band, 30, hp)
+    return band
+
+
+def mob(band: Band, count: int, hp: int) -> None:
+    leader = band["劍客"].world
+    x, y = leader.me.cell or (0, 0)
+    for n in range(count):
+        leader.add(Monster(300 + n, 1002, "波利", (x - 7 + n % 15, y - 5 + n // 3), hp=hp))
+
+
+async def bitten(band: Band) -> None:
+    """A step of all of them in which everything bites, and none of them falls."""
+    for town in band.towns.values():
+        town.world.me = replace(town.world.me, hp=1_000)
+        for monster in town.world.monsters:
+            monster.bite, monster.angry = (1, 1), True
+        assert await town.controller.step()
+
+
+async def test_a_leader_whose_experience_is_full_sees_the_monsters_fall() -> None:
+    """At the last level the server adds no more to 99,999,999: 109 had fallen, and six times nothing was won."""
+    band = await in_a_mob(200, no_kill_sec=20)
+    town = band["劍客"]
+    memory, before = town.controller._planner._memory, town.controller.view().stats.kills  # type: ignore[attr-defined]
+    for _ in range(900):
+        await bitten(band)
+        assert memory.town.trip is None, memory.town.trip.reason
+    assert town.controller.view().stats.kills > before + 5
+
+
+async def test_on_the_next_ground_the_clock_begins_anew() -> None:
+    """It ran on through the trip to town: two seconds on the easier ground, and that was too hard as well."""
+    band = await in_a_mob(10**9, no_kill_sec=20)
+    town, came_ms, homes = band["劍客"], 0, []
+    memory = town.controller._planner._memory  # type: ignore[attr-defined]
+    for _ in range(6_000):
+        await bitten(band)
+        if len(homes) == 2:
+            break
+        trip = memory.town.trip
+        if trip is not None and all(trip is not known for known in homes):
+            homes.append(trip)
+        if homes and not came_ms and town.world.me.map == FIELD:
+            # They are at the leader from the first moment on.
+            came_ms = town.world.now_ms
+            mob(band, 5, 10**9)
+    assert all("打不倒" in trip.reason for trip in homes), homes
+    assert came_ms and town.world.now_ms - came_ms >= 20_000
 
 
 async def test_nobody_goes_far_before_the_party_is_in_sight() -> None:

@@ -173,6 +173,7 @@
 | 測試檔 | 驗證的功能 | 實作 |
 | --- | --- | --- |
 | `MobSkillTests` | 魔物技能表、叫手下、補血、變身、撿道具、說話 | `Units/MobSkills.cs` |
+| `LootSearchTests` | 撿道具的魔物在很多掉落物裡選的那件，和 rAthena 逐件找的結果相同 | `Units/MobSkills.cs` |
 | `MobSummonTests` | 鍊金術師召喚的植物和海洋球 | `Units/MobSummons.cs` |
 | `MobSizeTests` | 小型和大型魔物的能力與掉寶倍率 | `Units/Mob.cs` |
 | `MobLookCloneTests` | 外觀像玩家的魔物，以及玩家的分身 | `Units/MobClones.cs`、`Data/MobAvailDb.cs` |

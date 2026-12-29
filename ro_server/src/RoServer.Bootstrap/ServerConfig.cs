@@ -45,6 +45,15 @@ public sealed class ServerConfig
     public int MaxRateCommand { get => _maxRateCommand; set => _maxRateCommand = Math.Clamp(value, 1, 100_000); }
     private int _maxRateCommand = 1000;
 
+    /// <summary>
+    /// Battle settings (rathena conf/battle/*.conf) of this server alone, over the conf files and data/import/conf:
+    /// {"mob_count_rate": 300, "item_rate_mvp": "200"}. Read at start; a name that rathena does not know is warned about.
+    /// </summary>
+    public Dictionary<string, JsonElement> BattleConf { get; set; } = new(StringComparer.OrdinalIgnoreCase);
+
+    [System.Text.Json.Serialization.JsonIgnore]
+    public IReadOnlyDictionary<string, string> BattleValues => BattleConf.ToDictionary(kv => kv.Key, kv => kv.Value.ToString());
+
     [System.Text.Json.Serialization.JsonIgnore]
     public ServerLimits Limits => new()
     {

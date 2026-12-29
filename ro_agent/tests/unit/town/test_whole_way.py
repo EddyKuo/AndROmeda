@@ -12,7 +12,7 @@ from town_fakes import Town
 
 from ro_agent.behavior.memory import Memory
 from ro_agent.behavior.situation import PlanContext, Situation
-from ro_agent.behavior.town import jobs, outfitting
+from ro_agent.behavior.town import next_job, outfitting
 from ro_agent.config.job_quests import JobQuest, Material, QuestStep, When
 from ro_agent.config.profile import LoadedProfile
 from ro_agent.engine.types import Mode, RunState, SkillState, SkillTarget
@@ -29,9 +29,21 @@ FRAME = Town().world.frame(1)
 def quest_of(job: job_tree.Job) -> JobQuest:
     """One talk in town. As in the scripts: a third job takes the plain second one as well as the reborn one."""
     before = job_tree.before(job.name)
-    step = QuestStep(When(no_quest=True), "talk", npcs=((TOWN, *GUILD_CELL),), town=TOWN, near=(TOWN,))
+    step = QuestStep(when=When(no_quest=True), do="talk", npcs=((TOWN, *GUILD_CELL),), town=TOWN, near=(TOWN,))
     return JobQuest(
-        job.constant, job.name, job.ids, before, 0, 0, (), frozenset(), frozenset(), 0, frozenset(), (step,), job.sex
+        job=job.constant,
+        name=job.name,
+        ids=job.ids,
+        before=before,
+        zeny=0,
+        base_level=0,
+        awaits=(),
+        quests=frozenset(),
+        keep=frozenset(),
+        weapon=0,
+        weaker=frozenset(),
+        steps=(step,),
+        sex=job.sex,
     )
 
 
@@ -53,10 +65,10 @@ def steps(last: str, profile: LoadedProfile, job: int) -> Iterator[tuple[str, in
     sex = known.sex if (known := job_tree.find(last)) else ""
     while True:
         rows = [(base, level) for base in (1, 20, 99, 200) for level in (1, 10, 50, 60, 70, 99)]
-        fits = [row for row in rows if jobs.ripe(seen(profile, job, *row, sex or "male")) is not None]
+        fits = [row for row in rows if next_job.ripe(seen(profile, job, *row, sex or "male")) is not None]
         if not fits:
             return
-        at = jobs.ripe(seen(profile, job, *fits[0], sex or "male"))
+        at = next_job.ripe(seen(profile, job, *fits[0], sex or "male"))
         assert at is not None
         to = job_tree.find(profile.settings.config.job_change[at].to)
         assert to is not None
@@ -98,32 +110,34 @@ def test_who_is_on_another_way_changes_nothing() -> None:
     assert not list(steps("風鷹狩獵者", plan("風鷹狩獵者"), 7))
     # A ranger who was never reborn goes no further, in any version of the game.
     s = seen(plan("風鷹狩獵者"), 4056, 200, 70)
-    assert jobs.following(s) is None and any("轉不過去" in skip.reason for skip in s.skipped)
+    assert next_job.following(s) is None and any("沒有轉生過，不能四轉" in skip.reason for skip in s.skipped)
 
 
 def test_without_the_quest_of_the_rebirth_a_hunter_does_not_go_past_it() -> None:
     """The way to a third job from the plain second one is open, but the points of the rebirth would be lost."""
     profile = plan("風鷹狩獵者", without=("轉生",))
     s = seen(profile, 11, 99, 50)
-    assert jobs.following(s) is None and any("先繼續練功" in skip.reason for skip in s.skipped)
+    assert next_job.following(s) is None and any("先繼續練功" in skip.reason for skip in s.skipped)
     # Done by the player, it goes on.
     assert next(steps("風鷹狩獵者", profile, 4001))[0] == "弓箭手"
 
 
-ROAD = QuestStep(When(), "talk", fight_back=True)
+ROAD = QuestStep(when=When(), do="talk", fight_back=True)
 
 
 def test_money_is_kept_for_the_next_job_but_not_from_what_wins_its_fight() -> None:
     """Seen live: a rogue with 298,000 Zeny bought a coat and went for the shadows without shield, shoes and hat."""
     profile = plan("遊俠")
-    assert outfitting._soon_another(seen(profile, 4012, 99, 70))
+    assert outfitting.soon_another(seen(profile, 4012, 99, 70))
     quest = profile.job_quests["遊俠"]
-    shadow = QuestStep(When(), "gather", items=(Material(2077, "皮影魔", 1, quest=7171, hp=244_400),))
+    shadow = QuestStep(
+        when=When(), do="gather", items=(Material(item=2077, name="皮影魔", count=1, quest=7171, hp=244_400),)
+    )
     fights = replace(profile, job_quests={**profile.job_quests, "遊俠": replace(quest, steps=(*quest.steps, shadow))})
-    assert not outfitting._soon_another(seen(fights, 4012, 99, 70))
+    assert not outfitting.soon_another(seen(fights, 4012, 99, 70))
     # A way through monsters is a fight too: a whitesmith went to the Dimiks with the axe of a novice.
     road = replace(profile, job_quests={**profile.job_quests, "遊俠": replace(quest, steps=(ROAD, *quest.steps))})
-    assert not outfitting._soon_another(seen(road, 4012, 99, 70))
+    assert not outfitting.soon_another(seen(road, 4012, 99, 70))
 
 
 @pytest.mark.parametrize(("base", "level", "goes"), [(99, 69, False), (99, 60, True)])
@@ -136,7 +150,7 @@ def test_the_player_says_when(base: int, level: int, goes: bool) -> None:
         ]
         config = profile.settings.config.model_copy(update={"job_change": entries})
         profile = replace(profile, settings=profile.settings.model_copy(update={"config": config}))
-    assert (jobs.ripe(seen(profile, 4012, base, level)) is not None) is goes
+    assert (next_job.ripe(seen(profile, 4012, base, level)) is not None) is goes
 
 
 async def test_one_run_goes_the_whole_way() -> None:
@@ -192,5 +206,6 @@ def test_who_is_full_and_has_no_job_to_come_is_told_so(last: bool) -> None:
     top = (99_999_999, 999_999_999) if last else (99_999_999, 5_000)
     own = replace(s.me, base_exp_next=top[0], job_exp_next=top[1])
     s = replace(s, context=replace(s.context, frame=replace(s.frame, self=own)))
-    assert jobs.following(s) is None
-    assert any("滿級" in skip.reason for skip in s.skipped) is last
+    assert next_job.following(s) is None
+    told = [skip for skip in s.skipped if "滿級" in skip.reason]
+    assert bool(told) is last and all(skip.loud and "job_change: 智者」（會先去轉生）" in skip.reason for skip in told)

@@ -56,6 +56,32 @@ constexpr std::string_view wildcard = "{*}";
 // rathena NAME_LENGTH (23 + 1, src/common/mmo.hpp): the bytes of a name the server sends.
 constexpr std::size_t sent_name_length = 23;
 
+// Chinese without spaces and punctuation, full-width digits as plain ones;
+// empty when there is no Chinese (or other non-ASCII letter) in it.
+std::string answer_key(std::string_view text) {
+    std::string out;
+    bool chinese = false;
+    for (std::size_t i = 0; i < text.size();) {
+        const auto c = static_cast<unsigned char>(text[i]);
+        const std::size_t length = c < 0x80 ? 1 : c < 0xe0 ? 2 : c < 0xf0 ? 3 : 4;
+        const auto letter = text.substr(i, length);
+        i += length;
+        if (length == 1) {
+            if (std::isalnum(c)) out += char(std::tolower(c));
+            continue;
+        }
+        if (letter.size() == 3 && letter[0] == '\xef' && letter[1] == '\xbc' && letter[2] >= '\x90' && letter[2] <= '\x99') {
+            out += char('0' + (letter[2] - '\x90')); // U+FF10..U+FF19
+            continue;
+        }
+        static constexpr std::string_view skipped = "　、。〈〉《》「」『』！（），．－：；？～・·…—";
+        if (skipped.find(letter) != std::string_view::npos) continue;
+        out += letter;
+        chinese = true;
+    }
+    return chinese ? out : std::string{};
+}
+
 } // namespace
 
 std::vector<std::string> twro_split_lines(std::string_view text) { return split(text, '\n'); }
@@ -90,12 +116,16 @@ void TwroText::add_row(std::string_view line) {
         if (cells[1].size() > sent_name_length) names_.try_emplace(cells[1].substr(0, sent_name_length), cells[2]);
     } else if (kind == "foe" && cells.size() == 3) {
         foes_[cells[1].substr(0, sent_name_length)] = cells[2];
+    } else if (kind == "mate" && cells.size() == 4) {
+        mates_[{std::uint32_t(std::stoul(cells[1])), cells[2].substr(0, sent_name_length)}] = cells[3];
     } else if (kind == "noun" && cells.size() == 3) {
         nouns_.try_emplace(cells[1], cells[2]);
     } else if (kind == "term" && cells.size() == 3) {
         // {empty}: an English filler word ("is", "the", a plural "s") that
         // the Chinese sentence does without.
         terms_[cells[1]] = cells[2] == "{empty}" ? std::string{} : cells[2];
+    } else if (kind == "answer" && cells.size() == 3) {
+        if (auto key = answer_key(cells[2]); !key.empty()) answers_.try_emplace(std::move(key), cells[1]);
     } else if ((kind == "say" || kind == "menu" || kind == "talk" || kind == "sys") && cells.size() == 3) {
         auto english = unescape(cells[1]);
         auto chinese = unescape(cells[2]);
@@ -124,6 +154,21 @@ void TwroText::add_row(std::string_view line) {
     }
 }
 
+std::string TwroText::answer(const std::string& typed) const {
+    if (typed == own_name) return typed;
+    if (const auto it = answers_.find(answer_key(typed)); it != answers_.end()) return it->second;
+    // Several keywords in one line, for a script that looks for each of them.
+    std::string words = typed, english;
+    for (std::size_t at; (at = words.find("　")) != std::string::npos;) words.replace(at, std::string_view("　").size(), " ");
+    for (const auto& word : split(words, ' ')) {
+        if (word.empty()) continue;
+        const auto it = answers_.find(answer_key(word));
+        if (it == answers_.end()) return typed;
+        english += (english.empty() ? "" : " ") + it->second;
+    }
+    return english.empty() ? typed : english;
+}
+
 const std::string* TwroText::monster(std::uint32_t class_id) const {
     const auto it = monsters_.find(class_id);
     return it == monsters_.end() ? nullptr : &it->second;
@@ -132,6 +177,11 @@ const std::string* TwroText::monster(std::uint32_t class_id) const {
 const std::string* TwroText::monster(std::uint32_t class_id, std::string_view name) const {
     const auto it = foes_.find(std::string(visible(name)));
     return it == foes_.end() ? monster(class_id) : &it->second;
+}
+
+const std::string* TwroText::mate(std::uint32_t class_id, std::string_view name) const {
+    const auto it = mates_.find({class_id, std::string(name)});
+    return it == mates_.end() ? nullptr : &it->second;
 }
 
 const std::string* TwroText::npc(const std::string& map, int x, int y, std::string_view name) const {

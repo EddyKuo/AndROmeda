@@ -3,6 +3,7 @@ from __future__ import annotations
 from dataclasses import replace
 from pathlib import Path
 
+from kept_runs import Count, KeptRun, kept_runs
 from replay_fakes import OWN, full_frame, full_intent, make_profile
 
 from ro_agent.engine.ports import Command, CommandKind
@@ -13,6 +14,7 @@ from ro_agent.engine.types import (
     GameEvent,
     Mode,
     RunState,
+    SelfState,
     SourceKind,
     Ticket,
     TicketState,
@@ -21,7 +23,7 @@ from ro_agent.engine.types import (
 )
 from ro_agent.engine.view import RunStats
 from ro_agent.telemetry.recorder import RunInfo, open_recorder
-from ro_agent.telemetry.stats_store import Count, RunRow, open_stats
+from ro_agent.telemetry.stats_store import open_stats
 from ro_agent.telemetry.trips import TripRecorder
 
 FOE = Unit("50:79", UnitKind.MONSTER, (8, 4), class_id=1002)
@@ -30,7 +32,7 @@ FRIEND = Unit("60:80", UnitKind.PLAYER, (5, 5), name="別人")
 
 class Trip:
     def __init__(self, folder: Path, *, record: bool = False) -> None:
-        self.stats = open_stats(folder)
+        self.folder, self.stats = folder, open_stats(folder)
         self.totals = RunStats()
         self.wall = 1000
         self.log = open_recorder(folder, RunInfo("run", make_profile(), SourceKind.LIVE, Mode.ACTIVE), enabled=record)
@@ -46,7 +48,9 @@ class Trip:
         self.index = 0
         self.seq = 0
 
-    def frame(self, *events: tuple[str, str | None, dict[str, object]], after_ms: int = 100, **changes: object) -> None:
+    def frame(
+        self, /, *events: tuple[str, str | None, dict[str, object]], after_ms: int = 100, **changes: object
+    ) -> None:
         self.index += 1
         told = []
         for kind, key, data in events:
@@ -59,9 +63,9 @@ class Trip:
     def state(self, state: RunState) -> None:
         self.trips.state(state, "", 0)
 
-    async def rows(self) -> tuple[RunRow, ...]:
-        found = await self.stats.runs("本機", OWN)
-        return tuple(reversed(found))
+    async def rows(self) -> list[KeptRun]:
+        await self.stats.start()
+        return kept_runs(self.folder)
 
 
 async def test_each_trip_is_a_run_and_a_pause_is_part_of_it(tmp_path: Path) -> None:
@@ -125,6 +129,13 @@ async def test_what_cannot_be_told_whose_it_is_stands_apart(tmp_path: Path) -> N
     opened = Ticket("q", "t", ActionKind.USE_ITEM, TicketState.CONFIRMED, args={"item_id": 12004})
     at.frame(("BagChanged", None, {"itemId": 12004, "delta": -1}), tickets=(opened,), after_ms=5000)
     at.frame(("BagChanged", None, {"itemId": 1750, "delta": 500}), ("BagChanged", None, {"itemId": 910, "delta": 1}))
+    # The same goes for what we make and for what comes out of the cart, whenever the answer comes.
+    at.frame(after_ms=5000)
+    make = replace(full_intent(), kind=ActionKind.MAKE, args={"item": 990})
+    at.trips.submitted("m", make, Ticket("m", "t", make.kind, TicketState.SENT, make.args))
+    at.frame(("BagChanged", None, {"itemId": 1752, "delta": 60}), ("BagChanged", None, {"itemId": 911, "delta": 1}))
+    taken = Ticket("c", "t", ActionKind.CART_TAKE, TicketState.CONFIRMED, args={"item_id": 504, "amount": 9})
+    at.frame(("BagChanged", None, {"itemId": 504, "delta": 9}), tickets=(taken,), after_ms=5000)
     (row,) = await at.rows()
     assert set(row.counts) == {
         Count("damage_dealt", "1002", True, 1, 30),
@@ -135,8 +146,22 @@ async def test_what_cannot_be_told_whose_it_is_stands_apart(tmp_path: Path) -> N
         Count("loot", "909", True, 1, 2),
         Count("loot", "909", False, 1, 1),
         Count("loot", "910", False, 1, 1),
+        Count("loot", "911", False, 1, 1),
     }
     await at.stats.close()
+
+
+async def test_a_plan_called_after_the_character_is_not_kept_by_that_name(tmp_path: Path) -> None:
+    for number, own in enumerate((OWN, None)):
+        folder = tmp_path / str(number)
+        at = Trip(folder)
+        at.trips.profile(make_profile(name=f"{OWN}的練功"), 0)
+        # Not known yet who it is: then the settings say it.
+        at.frame(self=SelfState(name=own))
+        at.state(RunState.RUNNING)
+        (row,) = await at.rows()
+        assert row.profile == "〔角色〕的練功"
+        await at.stats.close()
 
 
 async def test_a_run_that_is_killed_leaves_its_last_numbers(tmp_path: Path) -> None:

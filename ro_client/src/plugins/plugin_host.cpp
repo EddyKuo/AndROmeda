@@ -555,7 +555,9 @@ void HostCore::access_changed(Plugin& p, const std::string& reason) {
     it->second.changed.clear(); // their arguments may show what may no longer be read; action.pending has them
     transport_->withdraw(p.conn, "StaleEpoch", "permissions changed");
     // The old stream answers Gap from now on; its events are filtered again when the next one begins.
-    tell(p, "AccessChanged", "", Json(Json::Object{{"accessEpoch", p.access_epoch}, {"reason", reason}}));
+    Json names = Json(Json::Array{});
+    for (const auto& name : now) names.push(name);
+    tell(p, "AccessChanged", "", Json(Json::Object{{"accessEpoch", p.access_epoch}, {"reason", reason}, {"grantedPermissions", names}}));
 }
 
 void HostCore::set_limits(const game_api::Limits& limits) {

@@ -7,6 +7,7 @@ from collections.abc import Collection, Mapping
 from dataclasses import dataclass, field
 
 from ro_agent.engine.types import Frame
+from ro_agent.rules.bag import FLY_WING
 from ro_agent.rules.food import MEALS
 from ro_agent.rules.potions import KINDS
 from ro_agent.rules.quiver_table import AMMUNITION
@@ -20,7 +21,6 @@ QUICK_HALF_MIN = 4.0
 LEAST_MIN = 2.0
 # A bit more than measured, for a bad moment.
 MARGIN = 1.25
-FLY_WING = 601
 
 
 @dataclass(slots=True)

@@ -516,16 +516,11 @@ TRAP_STATES = ("trap",)
 
 
 def read_twro_items(path):
-    ids = set()
+    """The items that twRO has. Those that only the server has are in the table too, with a name of our own, but
+    without a picture (tools/datagen/build_ui_partials.py)."""
     with open(path, encoding="utf-8") as f:
-        for line in f:
-            if line.startswith("item\t"):
-                parts = line.split("\t", 3)
-                try:
-                    ids.add(int(parts[1]))
-                except ValueError:
-                    pass
-    return ids
+        rows = [line.split("\t", 5) for line in f if line.startswith("item\t")]
+    return {int(cells[1]) for cells in rows if cells[4]}
 
 
 def item_names(rathena):

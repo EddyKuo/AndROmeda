@@ -16,8 +16,8 @@
 // MO_SPIRITSRECOVERY, 15489-15518) and the halved interval when sitting or in the guild's own castle (15533-15540).
 // TK_HPTIME / TK_SPTIME rest (sd->state.rest from skill_sit, Skills/RogueSkills.SkillSit) and the RENEWAL Nibelungen
 // HP / SP regen rate (5496-5502) are in.
-// Left out: bHPLoss / bSPLoss / bHPRegenRate / bRegenPercent (pc_bleeding, pc_regen),
-// SC_GT_REVITALIZE / SC_REGENERATION, and the regen of homunculi. Elementals and mercenaries regenerate through
+// bHPLossRate / bSPLossRate / bHPRegenRate / bRegenPercent* (pc_bleeding, pc_regen), SC_REGENERATION and SC_GT_REVITALIZE
+// (SuraSkills) are in. Elementals and mercenaries regenerate through
 // ElementalPort.NaturalHeal and MercenaryPort.NaturalHeal on the same timer.
 using RoServer.Core.Data;
 using RoServer.Core.Skills;
@@ -77,6 +77,7 @@ public static class NaturalHeal
             if (u is not Player p) continue;
             if (p.OnMap) Heal(map, data, p, tick, diff);
             if (p.Elem is { } ed && ed.Map == map) ElementalPort.NaturalHeal(map, ed, tick); // map_foreachregen: BL_ELEM too
+            if (p.Homun is { } hom && hom.Map == map) HomunculusPort.NaturalHeal(map, hom, tick); // BL_HOM
             if (p.Merc is { } mer && mer.Map == map) MercenaryPort.NaturalHeal(map, mer, tick); // and BL_MER
         }
     }

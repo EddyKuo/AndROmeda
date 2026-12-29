@@ -380,6 +380,7 @@ public sealed class MarketTests
         // 1000 zeny + 2 % fee + 2500 for the attachment
         Assert.Equal(10_000 - 1000 - 20 - 2500, from.Character.Zeny);
         Assert.Equal(3, Count(from, RedPotion));
+        Assert.Single(fc.Of<ZcDeleteItemFromBody>(), d => d.Index == potion.Index + 2 && d.Count == 2); // pc_delitem type 0 (mail.cpp:76)
         Assert.Single(fc.Of<ZcWriteMailResult>(), r => r.Result == 0);
         var stored = Assert.Single(env.Store.All());
         Assert.Equal((to.CharId, 1000, 2), (stored.DestId, stored.Zeny, stored.Items.Single().Amount));

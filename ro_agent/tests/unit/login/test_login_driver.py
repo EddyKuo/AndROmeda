@@ -197,7 +197,7 @@ def test_a_missing_character_is_made_only_when_the_settings_say_so() -> None:
     # A character with a fallback name is somebody else's as long as we may not make any.
     keeps = MAKER.model_copy(update={"create_if_missing": False})
     assert "沒有允許自動創角" in reason(screen(keeps).show("chars", slots=(CharSlot(0, "風鷹01"),), max_slots=9))
-    assert "character.name" in reason(screen(Character()).show("chars", slots=(HERO,), max_slots=9))
+    assert "沒有寫角色名稱（character）" in reason(screen(Character()).show("chars", slots=(HERO,), max_slots=9))
 
 
 def test_making_a_character_goes_through_the_names() -> None:
@@ -224,6 +224,39 @@ def test_the_same_error_counts_when_it_stays() -> None:
     assert at.show("chars", max_slots=3, error="NameTaken") is None
     assert command(at.show("chars", after_ms=3_000, max_slots=3, error="NameTaken"))[1]["name"] == "風鷹02"
     assert "都不能用" in reason(at.show("chars", after_ms=3_000, max_slots=3, error="NameTaken"))
+
+
+@pytest.mark.parametrize("names", [[], ["風鷹01"]])
+def test_a_name_is_taken_only_when_the_server_says_so(names: list[str]) -> None:
+    """The line broke before an answer came: the name counted as taken, and another one was made or none at all."""
+    at = screen(MAKER.model_copy(update={"fallback_names": names}))
+    command(at.show("login"))
+    assert command(at.show("chars", max_slots=3))[1]["name"] == "風鷹艾迪"
+    assert at.show("login", error="Disconnected: no answer") is None
+    command(at.show("login", after_ms=15_000))
+    at.show("busy")
+    assert command(at.show("chars", max_slots=3))[1]["name"] == "風鷹艾迪"
+
+
+def test_a_name_that_is_taken_stays_so_after_a_break() -> None:
+    at = screen(MAKER)
+    command(at.show("login"))
+    command(at.show("chars", max_slots=3))
+    assert command(at.show("chars", max_slots=3, error="NameTaken"))[1]["name"] == "風鷹01"
+    assert at.show("login", error="Disconnected: no answer") is None
+    command(at.show("login", after_ms=15_000))
+    at.show("busy")
+    assert command(at.show("chars", max_slots=3))[1]["name"] == "風鷹01"
+
+
+def test_no_answer_to_a_new_character_uses_up_no_name() -> None:
+    at = screen(MAKER)
+    command(at.show("chars", max_slots=3))
+    assert at.show("busy") is None
+    # Back again, without a word and without the character.
+    assert at.show("chars", after_ms=61_000, max_slots=3) is None
+    assert "沒有變化" in (at.driver.resting(at.now) or "")
+    assert command(at.show("chars", after_ms=15_000, max_slots=3))[1]["name"] == "風鷹艾迪"
 
 
 def test_other_refusals_of_a_character_stop() -> None:

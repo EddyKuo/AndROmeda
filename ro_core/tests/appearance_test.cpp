@@ -74,11 +74,11 @@ void items() {
     const auto skilled = ro::AppearanceDb::from_json(R"({
         "version": 1, "parts": [],
         "skills": [{"id": 28, "aegis": "AL_HEAL", "name": "Heal", "max_level": 2, "sp": [13, 16],
-                    "range": [9, 9], "description": ["Heal", "^777777line^000000"]}]
+                    "range": [9, 9], "description": ["Heal", "^777777line^000000", "^ffffff_^000000"]}]
     })");
     const auto* heal = skilled.skill(28);
     require(heal && heal->aegis == "AL_HEAL" && heal->max_level == 2 && heal->sp.size() == 2 && heal->sp[1] == 16 &&
-                heal->description.size() == 2 && !skilled.skill(29),
+                heal->description.size() == 3 && heal->description[2].empty() && !skilled.skill(29),
             "Incorrect skill lookup");
     require(throws([] { static_cast<void>(ro::AppearanceDb::from_json(R"({
         "version": 1, "parts": [], "skills": [{"id": 1}, {"id": 1}]})")); }),

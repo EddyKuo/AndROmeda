@@ -78,6 +78,14 @@ void manifests(const fs::path& root) {
                 good->optional_permissions == std::vector<std::string>{"act.move"},
             "a good manifest: " + why);
 
+    {
+        // Names that came later stand apart, so that an older client can pass over them; this one does the same with those
+        // it does not know.
+        auto json = good_manifest("ro-test");
+        json.set("newer_permissions", Json(Json::Array{Json("act.refine"), Json("act.of.tomorrow"), Json("act.move")}));
+        const auto newer = parse(json);
+        require(newer && newer->optional_permissions == std::vector<std::string>{"act.move", "act.refine"}, "newer permissions: " + why);
+    }
     const auto refused = [&](const char* key, Json value, const std::string& what) {
         auto json = good_manifest("ro-test");
         json.set(key, std::move(value));
@@ -116,6 +124,7 @@ void manifests(const fs::path& root) {
     refused("permissions", Json(Json::Array{Json("act.char.delete")}), "a permission that does not exist");
     refused("permissions", Json("read.self"), "permissions that are not a list");
     refused("optional_permissions", Json(Json::Array{Json(1)}), "a permission that is not text");
+    refused("newer_permissions", Json(Json::Array{Json(1)}), "a newer permission that is not text");
     refused("args", Json(Json::Array{Json("a\nb")}), "a line break in an argument");
     refused("args", Json(Json::Array{Json(std::string(2000, 'a'))}), "a long argument");
     {

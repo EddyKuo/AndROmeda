@@ -292,6 +292,7 @@ void long_poll() {
 void permissions() {
     Rig r;
     auto& granted = r.store.kept.granted["bot"];
+    r.game.action_names.push_back("refine_do");
     for (const char* p : {"read.bag", "act.storage.deposit", "act.storage.withdraw", "query.path", "act.attack", "act.shop.sell"}) granted.erase(p);
     r.ready();
     CHECK(code(r.snapshot(R"(["bag"])")) == "Forbidden" && code(r.snapshot(R"(["storage"])")) == "Forbidden");
@@ -307,6 +308,10 @@ void permissions() {
     CHECK(code(r.submit("a", "attack", R"({"bogus":1})")) == "Forbidden" && code(r.submit("b", "use_item", potion)) == "Forbidden");
     CHECK(code(r.submit("c", "shop_sell", R"({})")) == "Forbidden" && code(r.submit("d", "storage_take", "{}")) == "Forbidden");
     CHECK(code(r.submit("e", "pet_feed", "{}")) == "Unsupported" && code(r.submit("e", "delete_character", "{}")) == "Unsupported");
+    CHECK(code(r.snapshot(R"(["refine"])")) != "Forbidden");
+    r.host->set_permission("bot", "act.refine", false);
+    r.access = 2;
+    CHECK(code(r.snapshot(R"(["refine"])")) == "Forbidden" && code(r.submit("r", "refine_do", "{}")) == "Forbidden");
     CHECK(r.game.started.empty());
 }
 
@@ -330,6 +335,9 @@ void access_revoked() {
     const auto p = r.poll();
     CHECK(!find_event(p, "BagChanged") && find_event(p, "ExpGained") && (*find_event(p, "AccessChanged"))["data"]["reason"].as_string() == "revoked");
     CHECK((*find_event(p, "ControlChanged"))["data"]["reason"].as_string() == "revoked");
+    // What is left, so that the plugin can do without the rest and does not have to try.
+    const auto left = (*find_event(p, "AccessChanged"))["data"]["grantedPermissions"].dump();
+    CHECK(left.find("\"read.self\"") != std::string::npos && left.find("read.bag") == std::string::npos);
     CHECK(code(r.submit("a", "move_to", R"({"x":1,"y":2})")) == "StaleEpoch");
     r.access = 2;
     CHECK(code(r.submit("a", "move_to", R"({"x":1,"y":2})")) == "LeaseLost");
@@ -716,6 +724,7 @@ void money() {
     CHECK(code(r.submit("b", "shop_buy", purchase(1, 1))) == "PendingReconciliation"); // while the first is open
     CHECK(r.submit("a", "shop_buy", purchase(1, 1, "10000000"))["result"]["duplicate"].as_bool());
     settle("a", {api::Progress::confirmed, "", J(R"({"spent":28000})")});
+    CHECK(r.lookup("a")["result"]["spent"].as_number() == 28000); // what the game said of the end goes to the plugin
     CHECK(r.store.kept.spent.size() == 1 && r.store.kept.spent.begin()->second == 28000);
     CHECK(r.store.kept.spent.begin()->first.find("acc") == std::string::npos);
     CHECK(r.host->plugins()[0].spent == 28000);
@@ -824,11 +833,14 @@ void late_answers() {
                           {"storage_put", R"({"index":2,"itemId":501,"fingerprint":"f","amount":1})"},
                           {"storage_take", R"({"index":2,"itemId":501,"fingerprint":"f","amount":1})"},
                           {"cart_put", R"({"index":2,"itemId":501,"fingerprint":"f","amount":1})"},
+                          {"refine_do", R"({"index":2,"itemId":501,"fingerprint":"f","material":984,"maxTotal":500})"},
+                          {"barter_buy", R"({"shopKey":"s1","revision":1,"rows":[{"row":0,"itemId":984,"amount":1}],"maxTotal":500})"},
+                          {"card_insert", R"({"index":2,"itemId":501,"fingerprint":"f","cardIndex":8,"cardItemId":4003})"},
                           {"allocate_stat", R"({"stat":"str","amount":1})"}};
     for (const auto& c : cases) {
         for (const char* end : {"confirmed", "refused", "evidence", "session"}) {
             Rig r;
-            r.game.action_names.insert(r.game.action_names.end(), {"cart_put", "allocate_stat"});
+            r.game.action_names.insert(r.game.action_names.end(), {"cart_put", "allocate_stat", "refine_do", "barter_buy", "card_insert"});
             r.ready();
             r.game.cancel_works = false;
             const auto alive = [&](double ms) {
@@ -849,7 +861,7 @@ void late_answers() {
                 alive(900);
                 CHECK(r.state("a") == (how == "confirmed" ? "Confirmed" : "Rejected"));
                 CHECK(r.game.started.size() == 1);
-            } else if (how == "evidence" && (std::string(c.kind).starts_with("storage_") || std::string(c.kind) == "cart_put")) {
+            } else if (how == "evidence" && (std::string(c.kind).starts_with("storage_") || std::string(c.kind) == "cart_put" || std::string(c.kind) == "card_insert")) {
                 alive(3000); // 13 s
                 CHECK(r.state("a") == "Unknown");
                 alive(3000); // Things moved cost nothing: the server does not take it, and does not say so.
@@ -873,6 +885,22 @@ void late_answers() {
                 CHECK(r.state("a") == "Rejected" && r.store.kept.spent.empty());
             }
         }
+    }
+    { // Whether the smith tried shows in the material. How it ended does not, and is not made up.
+        Rig r;
+        r.game.action_names.push_back("refine_do");
+        r.game.keyed("bag", {{"2", R"({"index":2,"itemId":1201,"amount":1})"}, {"8", R"({"index":8,"itemId":984,"amount":3})"}});
+        r.ready();
+        r.game.cancel_works = false;
+        r.submit("a", "refine_do", R"({"index":2,"itemId":1201,"fingerprint":"f","material":984,"maxTotal":100})");
+        r.game.answers["t1"] = {api::Progress::unknown, "MapChanged", J(R"({"spent":1})")};
+        r.wait(600);
+        CHECK(r.state("a") == "Unknown");
+        r.game.money -= 100;
+        r.game.keyed("bag", {{"8", R"({"index":8,"itemId":984,"amount":2})"}}); // and the thing is gone: it broke
+        for (int i = 0; i < 20; ++i) r.wait(300), r.beat(); // an answer that is only late would still come
+        CHECK(r.state("a") == "Confirmed" && r.lookup("a")["reason"].as_string() == "Reconciled" && !r.lookup("a").has("result"));
+        CHECK(r.game.started.size() == 1 && r.store.kept.spent.begin()->second == 100);
     }
     // A potion may be drunk again.
     Rig r;

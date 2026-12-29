@@ -24,7 +24,7 @@ def walking(nav: NavState | None, **bag: int) -> Any:
     memory = SimpleNamespace(town=TownMemory(), flew_ms=None, no_flights=lambda: False, no_flights_on=None, map="m")
     items = [SimpleNamespace(item_id=int(key[1:]), amount=amount) for key, amount in bag.items()]
     me = SelfState(map="mjolnir_01", cell=(100, 100), hp=100, max_hp=100)
-    return SimpleNamespace(memory=memory, me=me, now=100_000, frame=SimpleNamespace(nav=nav, bag=items))
+    return SimpleNamespace(memory=memory, me=me, here=me.map, now=100_000, frame=SimpleNamespace(nav=nav, bag=items))
 
 
 @pytest.fixture(autouse=True)
@@ -130,7 +130,7 @@ def test_a_long_way_is_not_walked_for_a_minute_first(cells: int | None, wing: bo
 def test_the_wing_leads_home_wherever_that_is(home: str, wing: bool) -> None:
     s = walking(NavState(True, cells=900, leg_cells=50))
     s.attackers = ()
-    s.me = replace(s.me, map="gef_fild00")
+    s.me, s.here = replace(s.me, map="gef_fild00"), "gef_fild00"
     s.label = lambda kind, name: name
     s.profile = SimpleNamespace(names=SimpleNamespace(label=lambda kind, name: name))
     s.config = SimpleNamespace(

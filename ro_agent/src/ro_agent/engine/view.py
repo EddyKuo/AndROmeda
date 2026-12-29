@@ -40,7 +40,7 @@ class Deed:
 @dataclass(frozen=True, slots=True)
 class LogLine:
     at_ms: int
-    # "狀態", "決策", "票據", "設定", "事件", "錯誤"
+    # "狀態", "決策", "動作", "設定", "事件", "錯誤"
     category: str
     text: str
     deed: Deed | None = None
@@ -67,6 +67,8 @@ class ConfigDiff:
     old: str | None
     new: str | None
     source: SourceRef | None = None
+    # The path for people (config.titles).
+    text: str = ""
 
 
 @dataclass(frozen=True, slots=True)
@@ -98,6 +100,10 @@ class DashboardView:
     state_reason: str
     profile_name: str
     scenario: str | None = None
+    # What it is called for a player.
+    scenario_text: str = ""
+    # The same of the settings (LoadedProfile.title); empty: ``profile_name`` says it.
+    profile_text: str = ""
     connected: bool = False
     # "無", "持有", "等待授權"
     lease: str = "無"
@@ -121,6 +127,8 @@ class DashboardView:
     config_warnings: tuple[str, ...] = ()
     # New settings are read and right, but wait for something; None: nothing waits.
     config_held: str | None = None
+    # What only the player can do something about (Skipped.loud), as long as it holds.
+    to_do: tuple[str, ...] = ()
     # Not running just now, but it will go on by itself.
     coming_back: bool = False
     # What the planner is in the middle of besides fighting, in its own words; None: nothing, or it does not run.
@@ -132,3 +140,13 @@ class DashboardView:
     play: Play | None = None
     # All of the settings in use; the same tuple until they change.
     settings: tuple[SettingRow, ...] = ()
+
+    @property
+    def plan(self) -> str:
+        """The settings in use, for people."""
+        return self.profile_text or self.profile_name
+
+    @property
+    def hands(self) -> str:
+        """Who moves the character."""
+        return {"持有": "程式", "等待授權": "你自己，等你允許"}.get(self.lease, "你自己")

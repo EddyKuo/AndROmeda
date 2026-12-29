@@ -8,7 +8,7 @@ tools/datagen/build_agent_jobs.py). As in the other trials nobody else has a tur
 from __future__ import annotations
 
 from ro_agent.behavior import recovery
-from ro_agent.behavior.job_quest import arena, way
+from ro_agent.behavior.job_quest import arena, dialog, way
 from ro_agent.behavior.job_quest.progress import within
 from ro_agent.behavior.job_quest.state import QuestMemory
 from ro_agent.behavior.situation import Halt, Hold, Outcome, Situation
@@ -46,12 +46,16 @@ def step(s: Situation, q: QuestMemory, name: str, step: QuestStep) -> Outcome:
         best = min(lying, key=lambda item: (square_distance(me, item.cell), item.key))
         args = {"key": best.key, "item_id": best.item_id, "amount": best.amount}
         return s.intent(ActionKind.PICK_UP, args, Priority.LOOT, f"撿{d['name']}", label, None)
+    if h.asked_ms is not None and q.told_ms is not None and q.told_ms >= h.asked_ms:
+        # What we want is not yet done: the talk may be put off for the last steps of the way (planner). It runs from
+        # the moment that somebody has spoken to it.
+        h.started_ms, h.asked_ms = q.told_ms, None
     if h.started_ms is None or s.now - h.started_ms >= d["again_ms"]:
         npc = way.to(s, step, label)
         if not isinstance(npc, Unit):
             return npc
-        h.started_ms = s.now
-        return s.intent(ActionKind.DIALOG_TALK, {"target": npc.key}, Priority.SUPPORT, label, "開動機器", None)
+        h.asked_ms = s.now if h.asked_ms is None else h.asked_ms
+        return dialog.begin(s, q, npc, step, label)
     if square_distance(me, tuple(d["stand"])) > NEAR and not s.me.moving:
         return arena.go(s, (d["stand"][0], d["stand"][1]), label, "站到東西會掉的地方")
     return Hold(f"{label}，等東西掉下來")

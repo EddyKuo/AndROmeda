@@ -92,7 +92,7 @@ def _react(s: Situation, monster: Assessed, index: int, rule: DangerCast) -> Out
         "剩餘時間未知" if left is None else f"剩 {left / 1000:.1f} 秒"
     )
     if rule.response == "retreat":
-        return on_the_way(s, get_away(s, "danger", why, source, fly=s.config.teleport_auto.enabled))
+        return on_the_way(get_away(s, "danger", why, source, fly=s.config.teleport_auto.enabled))
     way = None if landing is None or rule.response == "defend" else _way_out(s, me, *landing)
     in_time = way is not None and left is not None and way[1] + MARGIN_MS <= left
     if not in_time and rule.response != "evade":
@@ -107,7 +107,7 @@ def _react(s: Situation, monster: Assessed, index: int, rule: DangerCast) -> Out
         return None
     note = "" if in_time else "，可能來不及"
     out = walk(s, way[0], Priority.DANGER, f"{label}，走到 {text(way[0])}", f"{why}{note}", source)
-    return None if isinstance(out, Halt) else on_the_way(s, out)
+    return None if isinstance(out, Halt) else on_the_way(out)
 
 
 def _way_out(s: Situation, me: Cell, centre: Cell, reach: int) -> tuple[Cell, int] | None:

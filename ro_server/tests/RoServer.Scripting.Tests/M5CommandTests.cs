@@ -61,6 +61,44 @@ public sealed class M5CommandTests
         Assert.Equal((128001, 1, 4), ((int)update[1]!, (int)update[2]!, (int)update[3]!));
     }
 
+    /// <summary>What the mercenary potions, the Homun tablet, Union Of Tribe and the cooking kits run.</summary>
+    [Fact]
+    public void CompanionAndCookingCommands()
+    {
+        var (t, _, _, _) = Setup();
+        var (merc, mf) = FakeGroup.Create<IMercenaryApi>();
+        var (homun, hf) = FakeGroup.Create<IHomunculusApi>();
+        var (guild, gf) = FakeGroup.Create<IGuildApi>();
+        var (unit, uf) = FakeGroup.Create<IUnitApi>();
+        t.Game.Handlers["get_Mercenary"] = _ => merc;
+        t.Game.Handlers["get_Homunculus"] = _ => homun;
+        t.Game.Handlers["get_Guild"] = _ => guild;
+        t.Game.Handlers["get_Unit"] = _ => unit;
+        mf.Handlers["Heal"] = _ => ApiResult.Success;
+        mf.Handlers["Get"] = _ => ApiResult<MercenaryInfo>.Success(new MercenaryInfo(777, 1, 6017, "Mina", 20, 1, 1, 1, 1, 0, 1, 0, 0, null));
+        hf.Handlers["AddIntimacy"] = _ => ApiResult.Success;
+        gf.Handlers["GiveExp"] = _ => ApiResult.Success;
+        uf.Handlers["StartStatus"] = _ => ApiResult<bool>.Success(true);
+        uf.Handlers["OpenCookingList"] = _ => ApiResult.Success;
+        t.Click("""
+            {
+                mercenary_heal 1000,0;
+                mercenary_sc_start SC_ASPDPOTION1,1800000,0;
+                addhomintimacy 100;
+                guildgetexp 1000000;
+                cooking 11;
+                end;
+            }
+            """);
+        Assert.Empty(t.Errors);
+        Assert.Equal((1000, 0), ((int)mf.Calls[0].Args[1]!, (int)mf.Calls[0].Args[2]!));
+        var sc = uf.Calls.Single(c => c.Method == "StartStatus").Args;
+        Assert.Equal((777, 1_800_000, 10_000), ((int)sc[1]!, (int)sc[3]!, (int)sc[8]!)); // the mercenary's unit, never its master
+        Assert.Equal(100, (int)hf.Calls.Single().Args[1]!);
+        Assert.Equal(1_000_000L, (long)gf.Calls.Single().Args[1]!);
+        Assert.Equal(11, (int)uf.Calls.Single(c => c.Method == "OpenCookingList").Args[1]!);
+    }
+
     [Fact]
     public void ClanCommands()
     {

@@ -240,6 +240,17 @@ public static class SkillTree
     }
 
     /// <summary>
+    /// The job level of a third job; for a fourth job sd->change_level_4th (pc.cpp:10883), which is the highest level of its
+    /// third job here as in <see cref="NormalizeJobSub"/>.
+    /// </summary>
+    internal static int ThirdJobLevel(Player p)
+    {
+        if (p.Map?.Data is not { } data || MapId(data, p.Character.Class) is var cls && (cls < 0 || (cls & JoblFourth) == 0)) return p.Character.JobLevel;
+        var third = JobOf(data, cls & ThirdMask, p);
+        return third > 0 && data.Jobs.Get(third) is { } job ? job.MaxJobLevel : p.Character.JobLevel;
+    }
+
+    /// <summary>
     /// pc_skill with ADDSKILL_TEMP (addLevel false: the higher of the current and the given level) or
     /// ADDSKILL_TEMP_ADDLEVEL (added on top), called by an equipment script while status_calc_pc runs.
     /// </summary>
@@ -366,9 +377,9 @@ public static class SkillTree
             range *= -1;
         }
         if (s.Inf2.Contains("AlterRangeVulture"))
-            range += bl is Player p ? Check(p, SkillIds.AC_VULTURE) : data.Battle.Get("mob_eye_range_bonus", 0);
+            range += bl is Player p ? Check(p, SkillIds.AC_VULTURE) : data.Battle.Get("monster_eye_range_bonus", 0);
         if (s.Inf2.Contains("AlterRangeSnakeEye"))
-            range += bl is Player p2 ? Check(p2, 520) : data.Battle.Get("mob_eye_range_bonus", 0); // GS_SNAKEEYE
+            range += bl is Player p2 ? Check(p2, GunslingerSkills.GS_SNAKEEYE) : data.Battle.Get("monster_eye_range_bonus", 0); // GS_SNAKEEYE
         // skill.cpp:349-360: AlterRangeShadowJump takes NJ_SHADOWJUMP's range at its learned level, AlterRangeRadius adds
         // WL_RADIUS, AlterRangeResearchTrap adds rt_range[RA_RESEARCHTRAP] (players only)
         if (bl is Player sj && s.Inf2.Contains("AlterRangeShadowJump") && data.Skills.Get(NinjaSkills.NJ_SHADOWJUMP) is { } jump)

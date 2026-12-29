@@ -78,17 +78,29 @@ def pick(jobs: tuple[Job, ...], wanted: str, to: Collection[int] = ()) -> tuple[
     if not text:
         return {}, True
 
-    def named(job: Job) -> Style | None:
-        return next((s for s in job.styles if text in (s.key.casefold(), s.name.casefold())), None)
-
     last = [job for job in jobs if not set(to).isdisjoint(job.ids)]
-    ends = [style for job in last or jobs if (style := named(job)) is not None] or [job.styles[0] for job in last]
+    ends = [style for job in last or jobs if (style := _named(job, text)) is not None] or [
+        job.styles[0] for job in last
+    ]
     found: dict[int, Build] = {}
     for job in jobs:
         style = job.styles[0] if job in last else None
-        style = named(job) or style or _begins(job, ends) or job.styles[0]
+        style = _named(job, text) or style or _begins(job, ends) or job.styles[0]
         found.update(dict.fromkeys(job.ids, style.build))
-    return found, is_auto(wanted) or any(named(job) is not None for job in jobs)
+    return found, is_auto(wanted) or any(_named(job, text) is not None for job in jobs)
+
+
+def _named(job: Job, text: str) -> Style | None:
+    return next((s for s in job.styles if text in (s.key.casefold(), s.name.casefold())), None)
+
+
+def without_style(jobs: tuple[Job, ...], wanted: str, to: Collection[int]) -> Job | None:
+    """The job that the character is to end as, if it does not have the style asked for: ``pick`` takes its first."""
+    text = wanted.strip().casefold()
+    last = [job for job in jobs if not set(to).isdisjoint(job.ids)]
+    if not text or is_auto(wanted) or any(_named(job, text) is not None for job in last):
+        return None
+    return next(iter(last), None)
 
 
 def for_party(jobs: tuple[Job, ...], to: Collection[int], helpers: Collection[int]) -> dict[int, Build]:

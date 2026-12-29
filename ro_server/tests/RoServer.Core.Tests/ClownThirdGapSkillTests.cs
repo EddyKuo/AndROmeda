@@ -52,6 +52,23 @@ public sealed class ClownThirdGapSkillTests
     }
 
     [Fact]
+    public void ADancingClownCastsOnlyWhatMayBeCastWhilePerforming() // status.cpp:2145-2163
+    {
+        var env = new SkillEnv();
+        var p = Clown(env, 10, 10, out _);
+        bool Blocked(int id) => env.Run(() => ClownSkills.Blocks(p, env.Data.Skills.Get(id)!));
+        Assert.False(Blocked(ClownSkills.CG_ARROWVULCAN));
+        env.Run(() => StatusChange.Start(env.Map, p, p, ClownSc.Dancing, 10000, ClownSkills.CG_MOONLIT, 0, 0, 0, 60_000, ScStart.NoAvoid));
+        Assert.True(p.Sc.Has(ClownSc.Dancing));
+        Assert.True(Blocked(ClownSkills.CG_ARROWVULCAN));
+        Assert.False(Blocked(SkillIds.BD_ADAPTATION)); // AllowWhenPerforming
+        Assert.True(Blocked(MinstrelSkills.WM_METALICSOUND));
+        p.Skills[MinstrelSkills.WM_LESSON] = 5; // third-job skills while dancing
+        Assert.False(Blocked(MinstrelSkills.WM_METALICSOUND));
+        Assert.True(Blocked(ClownSkills.CG_ARROWVULCAN));
+    }
+
+    [Fact]
     public void VulcanArrowRenewalRatio()
     {
         var env = new SkillEnv();

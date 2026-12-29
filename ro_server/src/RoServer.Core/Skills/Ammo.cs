@@ -9,7 +9,7 @@
 //   The 2016 kRO extra ammo: WM_SEVERE_RAINSTORM, RL_FIREDANCE, RL_R_TRIP and RL_FIRE_RAIN need one more ammo worn than they
 //   use (skill.cpp:9508-9520, 9524; only checked, not taken).
 // Too few arrows for a skill: msg 381 in red (skill.cpp:9534-9539, NeedsMoreAmmo).
-// Left out: SC_FEARBREEZE.
+// The extra arrows of SC_FEARBREEZE: Skills/RangerSkills.cs.
 using RoServer.Core.Data;
 using RoServer.Core.Items;
 using RoServer.Core.Units;

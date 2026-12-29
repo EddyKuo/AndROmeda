@@ -1,0 +1,19 @@
+# 吉芬鐵匠鋪的老鐵匠，50 個鋼鐵和 2,000 Zeny 換一個鋼鐵面具。每個人都能換，次數不限。
+name: 吉芬的鋼鐵面具
+item: 2292
+zeny: 2000
+base_level: 50
+script: npc/quests/quests_geffen.txt
+steps:
+- when: {has: {999: 50}}
+  do: talk
+  npc: {map: geffen_in, x: 144, y: 166}
+  nearest_town: geffen
+  cost: 2000
+  answers:
+  - {zh: 什麼事？, en: "What is it?"}
+  - {zh: 嗯……不錯。好吧。, en: Hm... Not bad. Alright.}
+- when: {}
+  do: gather
+  items:
+  - {item: 999, count: 50}  # 鋼鐵

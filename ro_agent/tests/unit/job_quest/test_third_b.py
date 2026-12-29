@@ -15,12 +15,14 @@ from ro_agent.behavior import combat
 from ro_agent.behavior.job_quest import arena, course, errand, gems, run
 from ro_agent.behavior.job_quest.course import FROZEN
 from ro_agent.behavior.job_quest.state import Arena, Course
+from ro_agent.behavior.memory import Memory
 from ro_agent.behavior.situation import Hold
 from ro_agent.behavior.town import goods
 from ro_agent.config.job_quests import read
 from ro_agent.config.models import JobQuests, TownService
-from ro_agent.engine.types import ActionKind, Epochs, HelperState, Intent, Priority, Unit, UnitKind
+from ro_agent.engine.types import ActionKind, BagItem, Epochs, HelperState, Intent, Priority, Quest, Unit, UnitKind
 from ro_agent.rules.geometry import square_distance
+from ro_agent.sources.mock_town import new_item
 
 
 @pytest.mark.parametrize("file", ["warlock", "sorcerer", "arch_bishop"])
@@ -34,8 +36,9 @@ async def test_the_rings_come_off_before_he_wants_to_see_them(tmp_path: Path) ->
     run = Run(tmp_path, "warlock")
     await run.until(lambda: any(quest.quest_id == 11107 for quest in run.world.quests))
     run.world.bag = [item for item in run.world.bag if item.item_id not in (6151, 6152)]
-    # On before we hunt.
+    # On before we hunt, and before the way there. Seen live: he waited for them among four monsters, and died of it.
     await run.until(lambda: run.world.wears(2796) and run.world.wears(2797))
+    assert run.world.me.map != "spl_fild02"
     run.world.give(6151, 1)
     run.world.give(6152, 1)
     await run.until(lambda: any(quest.quest_id == 11108 for quest in run.world.quests))
@@ -59,6 +62,12 @@ async def test_holy_water_is_made_in_the_water(tmp_path: Path) -> None:
     run.world.bag = [item for item in run.world.bag if item.item_id != 523]
     await run.until(lambda: run.world.has(523) > 0)
     assert run.world.me.map == "umbala" and run.world.me.cell == (137, 197)
+
+
+class _Said(dict[str, Any]):
+    """An intent, as far as these tests look."""
+
+    label = "暗之障壁"
 
 
 @pytest.mark.parametrize(
@@ -90,26 +99,40 @@ def test_behind_the_ice(
     mine: tuple[int, ...] = (),
     many: int = 1,
     met: int = 0,
+    shelter: str = "",
 ) -> None:
     """In the chamber of magic: who strikes over the ice is frozen or held off, then spells."""
     room = next(step for step in read(PRESETS)["咒術士"].steps if step.kind == "course").trial["rooms"][0]
     naga = SimpleNamespace(
-        unit=SimpleNamespace(key="a", hp=9, cell=at, statuses=at_us, class_id=2047, attacking_us=True), distance=3
+        unit=SimpleNamespace(
+            key="a", hp=9, cell=at, statuses=at_us, class_id=2047, attacking_us=True, in_sight_line=True
+        ),
+        distance=3,
     )
-    skills = [SimpleNamespace(skill_id=number, level=10, sp_cost=9) for number in (83, 87, 88, 18)]
+    known = (12, 87, 88, 400, 83) if shelter else (83, 87, 88, 18)
+    takes_ms = {"a quick wall": 171, "a wall of 10": None, "a wall of 7": None}.get(shelter, 612)
+    level = 7 if shelter == "a wall of 7" else 10
+    skills = [SimpleNamespace(skill_id=number, level=level, sp_cost=9, cast_ms=takes_ms) for number in known]
+    stones = 0 if shelter == "no stones" else 30
     cells = [*room["nook"]["cells"][:ice], *room["nook"]["fire"][:burning]]
     cells += [cell for wall in room["nook"]["ring"][:ring] for cell in wall["cells"]]
     s: Any = SimpleNamespace(
         now=99_000,
         me=SimpleNamespace(cell=me, casting=False, moving=False, global_ready_at_ms=None, statuses=mine),
         frame=SimpleNamespace(
-            bag=(), skills=skills, hazards=[SimpleNamespace(cell=(x, y), skill_id=87) for x, y in cells]
+            bag=[SimpleNamespace(item_id=717, amount=stones)],
+            skills=skills,
+            hazards=[SimpleNamespace(cell=(x, y), skill_id=87) for x, y in cells],
         ),
         memory=SimpleNamespace(suspend=lambda *_: None),
         waiting=lambda *_: None,
         intent=lambda _, args, *__: args,
+        learned=lambda number: next((k for k in skills if k.skill_id == number), None),
+        sheltered=shelter == "inside",
     )
     monkeypatch.setattr(course.combat, "attack_rules", lambda _, wishes: {"skill_id": wishes[0].skill})
+    monkeypatch.setattr(course.combat, "try_rule", lambda _, __, rule, *___, **____: _Said(skill_id=rule.skill))
+    monkeypatch.setattr(course, "replace", lambda out, **_: out)
     monkeypatch.setattr(course, "Intent", dict)
     c = Course(nova_ms=nova_ms, ice_ms=ice_ms, rest_ms=rest_ms, to=(21, 17), met={str(n) for n in range(met)})
     out: Any = course._behind_ice(s, c, room, [naga] * many, skills[1], "")  # type: ignore[list-item, arg-type]
@@ -167,7 +190,7 @@ def test_who_carries_too_much_gets_no_reagent(carried: int, stuck: bool) -> None
     """Even one without any weight: the staff said eight times that we had got it, and the bag stayed as it was."""
     s: Any = SimpleNamespace(me=SimpleNamespace(weight=carried, max_weight=24_300), frame=SimpleNamespace(bag=()))
     staff = [step for step in read(PRESETS)["妖術師"].steps if step.room == (1, 0)]
-    assert len(staff) == 6 and all((run._too_full(s, step) is not None) is stuck for step in staff)
+    assert len(staff) == 8 and all((run._too_full(s, step) is not None) is stuck for step in staff)
 
 
 def test_between_two_potions_nobody_goes_in(monkeypatch: pytest.MonkeyPatch) -> None:
@@ -182,6 +205,25 @@ def test_between_two_potions_nobody_goes_in(monkeypatch: pytest.MonkeyPatch) -> 
     s.now += arena.DRINK_MS
     assert arena._rest(s, a, "") is None
     assert a.rested
+
+
+async def test_no_money_is_earned_for_what_lies_in_the_storage(tmp_path: Path) -> None:
+    """Seen live: a professor with 16 yellow stones in there logged in again, and hunted for the 150,000 Zeny that 15 of
+    them cost. For the last reagent the staff in the mine will do, which takes just those."""
+
+    def poor(world: CourseWorld) -> None:
+        world.quests = [Quest(12098, "SEED")]
+        world.enter("prontera", (156, 187), expected=False)
+        world._take(993, world.has(993))
+        world._take(991, world.has(991))
+        world.bag += [new_item(60, 6277, 1), new_item(61, 6278, 1)]
+        world.stored.append(new_item(40, 993, 16))
+        world.me = replace(world.me, zeny=5_000)
+
+    run = Run(tmp_path, "sorcerer", 0, poor)
+    await run.until(lambda: run.world.has(993) >= 15)
+    assert not any("先打怪賺錢" in reason for reason in run.reasons), run.reasons
+    await run.until(lambda: run.world.me.map == "mjo_dun03")
 
 
 @pytest.mark.parametrize(("ice", "waits"), [(3, True), (0, False)])
@@ -208,6 +250,8 @@ def test_nobody_walks_into_his_own_ice(monkeypatch: pytest.MonkeyPatch, ice: int
         on_us=set(),
         waiting=lambda *_: None,
         memory=SimpleNamespace(approach="four seconds on this cell"),
+        learned=lambda _: None,
+        sheltered=False,
         frame=SimpleNamespace(
             bag=(),
             skills=[],
@@ -244,6 +288,30 @@ def test_no_ring_when_it_would_only_cost_time(
     test_behind_the_ice(monkeypatch, 3, 0, (), None, 98_000, first, at=at, many=many, met=met)
 
 
+@pytest.mark.parametrize(
+    ("shelter", "frozen", "ice_ms", "first"),
+    [
+        # Two of them strike every 0.9 seconds: level 7 takes too long for that, level 10 does not.
+        ("a slow wall", (), 98_000, 400),
+        ("a slow wall", (FROZEN,), 98_000, 12),
+        ("a quick wall", (), 98_000, 12),
+        # Not cast yet, so nobody knows how long it takes.
+        ("a wall of 7", (), 98_000, 400),
+        ("a wall of 10", (), 98_000, 12),
+        ("no stones", (FROZEN,), 98_000, 400),
+        # Within it nothing is waited for, also when the ice is about to melt.
+        ("inside", (), 56_000, 400),
+        ("no stones", (), 56_000, 88),
+    ],
+)
+def test_who_has_a_quick_spell_casts_that_and_nothing_else(
+    monkeypatch: pytest.MonkeyPatch, shelter: str, frozen: tuple[int, ...], ice_ms: int, first: int
+) -> None:
+    """Seen live: a high wizard without Fire Wall used ten rubies up in 48 seconds, and each spell was broken off. With
+    a Safety Wall under the feet first, 61 of 76 of those were broken off, and the trial was won once and lost once."""
+    test_behind_the_ice(monkeypatch, 3, 0, frozen, None, ice_ms, first, many=2, shelter=shelter)
+
+
 def test_frozen_she_does_not_even_try(monkeypatch: pytest.MonkeyPatch) -> None:
     """The first wall was refused, and it took two seconds until she tried again: dead in the first wave."""
     test_behind_the_ice(monkeypatch, 0, 0, (), None, None, None, mine=(FROZEN,))
@@ -264,8 +332,8 @@ def test_before_a_trial_the_bag_takes_more_potions(monkeypatch: pytest.MonkeyPat
     """With 499,000 Zeny she bought 7: only what a hunt leaves room for."""
     seen: list[int] = []
     monkeypatch.setattr(goods, "weight_limit", lambda _: 13_000)
-    monkeypatch.setattr(goods, "_written", lambda _: [])
-    monkeypatch.setattr(goods, "_most_pct", lambda _: 100)
+    monkeypatch.setattr(goods, "written", lambda _: [])
+    monkeypatch.setattr(goods, "most_pct", lambda _: 100)
     monkeypatch.setattr(goods, "budget", lambda _: 9)
     monkeypatch.setattr(goods, "_room_for_clothes", lambda _: 0)
     monkeypatch.setattr(goods, "_for_ammo", lambda _: 0)
@@ -276,7 +344,10 @@ def test_before_a_trial_the_bag_takes_more_potions(monkeypatch: pytest.MonkeyPat
     s: Any = SimpleNamespace(
         me=SimpleNamespace(weight=10_000, max_weight=25_000),
         config=SimpleNamespace(town_service=town),
-        memory=SimpleNamespace(town=SimpleNamespace(weights={})),
+        memory=Memory(),
+        frame=SimpleNamespace(now_ms=0),
+        quest=None,
+        known={},
     )
     goods.reckon(s)
     assert seen == [room]
@@ -286,22 +357,19 @@ def _chamber() -> Any:
     return next(step for step in read(PRESETS)["咒術士"].steps if step.kind == "course").trial["rooms"][0]
 
 
-def _foe(key: str, class_id: int, cell: tuple[int, int], hp: int = 100) -> Any:
-    unit = SimpleNamespace(key=key, class_id=class_id, cell=cell, hp=hp, max_hp=100)
+def _foe(key: str, class_id: int, cell: tuple[int, int], hp: int = 100, seen: bool | None = True) -> Any:
+    unit = SimpleNamespace(key=key, class_id=class_id, cell=cell, hp=hp, max_hp=100, in_sight_line=seen)
     return SimpleNamespace(unit=unit, label=key)
 
 
 def _with_rubies(count: int = 5, ice: int = 0, **me: Any) -> Any:
-    bag = [
-        SimpleNamespace(item_id=number, index=number, fingerprint="f", amount=count, name="")
-        for number in (12384, 12385, 12386)
-    ]
+    bag = [BagItem(number, number, count, "f", "", "material") for number in (12384, 12385, 12386)]
     return SimpleNamespace(
         now=50_000,
         me=SimpleNamespace(cell=(21, 17), casting=False, **me),
         frame=SimpleNamespace(bag=bag, hazards=[SimpleNamespace(cell=(24, 21), skill_id=ice)]),
         waiting=lambda *_: None,
-        intent=lambda _, args, *__: args,
+        use=lambda item, *_, **aim: item.args(1) | aim,
     )
 
 
@@ -340,13 +408,48 @@ def test_a_ruby_does_not_break_our_own_ice_wall() -> None:
     assert out["target"] == "2"
 
 
+def test_no_ruby_goes_into_a_pillar() -> None:
+    """Three of them were gone, and nothing was cast. What is not known yet is no reason to wait."""
+    stone = [_foe("0", 2035, (21, 21), seen=False)]
+    assert gems.cast(_with_rubies(), Course(), _chamber(), stone, "") is None
+    assert gems.cast(_with_rubies(), Course(), _chamber(), [_foe("0", 2035, (21, 21), seen=None)], "") is not None
+
+
+@pytest.mark.parametrize(
+    ("preferred", "seen", "at", "walks"),
+    [
+        (7, False, (29, 27), True),
+        (7, True, (29, 27), False),
+        (7, None, (29, 27), False),
+        (7, False, (23, 28), False),
+        # Who strikes with the hand goes up to it all the same, and what hits all around needs no line.
+        (1, False, (29, 27), False),
+    ],
+)
+def test_no_spell_at_a_stone_behind_a_pillar(
+    monkeypatch: pytest.MonkeyPatch, preferred: int, seen: bool | None, at: tuple[int, int], walks: bool
+) -> None:
+    """The server drops it without a word: the last stone of the trial was cast at for nine minutes."""
+    monkeypatch.setattr(combat, "step_back", lambda *_: None)
+    monkeypatch.setattr(combat, "attack_rules", lambda *_: "a spell")
+    monkeypatch.setattr(combat, "round_the_wall", lambda *_: "on foot")
+    s: Any = SimpleNamespace(
+        me=SimpleNamespace(cell=(22, 28)),
+        config=SimpleNamespace(combat=SimpleNamespace(preferred_distance=preferred)),
+        hand_to_hand=False,
+        on_its_cell=False,
+        target=_foe("0", 2035, at, seen=seen),
+    )
+    assert combat.fight(s) == ("on foot" if walks else "a spell")
+
+
 def test_nothing_is_cast_on_the_cells_of_an_ice_wall() -> None:
     """Refused by the server each time: whoever pushes at the wall stands in it."""
     prey = [_foe(str(i), 2047, (22 + 2 * i, 21)) for i in range(3)]
     s = _with_rubies(ice=87)
     s.monsters = [SimpleNamespace(unit=foe.unit, leave_alone=None, label="") for foe in prey]
     s.stand_off, s.config = 9, SimpleNamespace(combat=SimpleNamespace(max_distance=9))
-    skill: Any = SimpleNamespace(skill_id=83, splash_cells=3, range_cells=9)
+    skill: Any = SimpleNamespace(skill_id=83, splash_cells=3, range_cells=9, cast_ms=None)
     assert combat._best_cell(s, skill, prey[1])[0] in ((22, 21), (26, 21))
 
 
@@ -409,6 +512,6 @@ def test_after_the_trial_nobody_goes_home_for_potions(monkeypatch: pytest.Monkey
     monkeypatch.setattr(run, "_ours", lambda _: False)
     quest = read(PRESETS)["咒術士"]
     step = next(step for step in quest.steps if step.passed)
-    q: Any = SimpleNamespace(stocked=False, tidied=True, restocked=None)
+    q: Any = SimpleNamespace(stocked=False, tidied=True, restocked=None, index=None)
     s: Any = SimpleNamespace(safe=True, memory=SimpleNamespace(mend=None, falls=[]), me=SimpleNamespace(map="prontera"))
     assert run._restock(s, q, quest, replace(step, passed=passed), "n") is (None if passed else home)

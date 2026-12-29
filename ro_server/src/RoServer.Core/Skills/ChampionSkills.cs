@@ -12,7 +12,7 @@
 //   CH_TIGERFIST    done (combo after Combo Finish; RENEWAL ratio 500 + 150*lv, SC_GT_ENERGYGAIN +50%; SC_ANKLE by AGI)
 //   CH_CHAINCRUSH   done (combo after Combo Finish or Tiger Fist; RENEWAL ratio 200*lv; opens the Asura window)
 //   CH_SOULCOLLECT  done (5 spheres, more under SC_RAISINGDRAGON)
-// Left out: SC_SPIRIT SL_MONK (combo skills cost 2 SP, skill.cpp:9988-9991) — the Soul Linker spirits are not here.
+// SC_SPIRIT SL_MONK (combo skills cost 2 SP, skill.cpp:9988-9991) is in SoulLinkerSkills.AdjustSp.
 using RoServer.Core.Battle;
 using RoServer.Core.Data;
 using RoServer.Core.Status;
@@ -60,7 +60,8 @@ public static class ChampionSkills
         };
     }
 
-    private static void EnergyGain(Unit src, ref int ratio)
+    /// <summary>SC_GT_ENERGYGAIN: half as much again on the combo skills (ragingthrust.cpp:33-34 and its neighbours).</summary>
+    internal static void EnergyGain(Unit src, ref int ratio)
     {
         if (src.Sc.Has(SuraSc.GtEnergyGain)) ratio += ratio * 50 / 100;
     }

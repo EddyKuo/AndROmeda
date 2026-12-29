@@ -1,0 +1,47 @@
+# ro-agent 自己會插的卡片（items.cards，265 §5.29）。tools/datagen/build_agent_cards.py 由這份檔案產生
+#   ro_agent/src/ro_agent/rules/card_table.py（程式讀的表）
+#
+# 每個部位一段，寫在前面的先插。每一張：
+#   card   「中文名 #id」。編號、名稱和能插的部位要和 rAthena 的 item_db_etc.yml 對得上。
+#   for    誰用得到：melee 近戰、shoot 弓和槍、magic 法術。不寫就是都用得到。
+#   hp     最大 HP 到這麼多才插（按百分比加 HP 的卡，HP 少的時候不如加固定值的）。
+#   why    為什麼好用，給人看的。效果的數字以 rAthena 的 Script 為準。
+#
+# 只列普通怪掉的卡片，插下去不心疼。王的卡片、只對某一種怪有用的卡片，由玩家自己決定。
+# 挑選的理由和來源在 docs/1-guide/12-agent-leveling/12i-refining-and-cards.md。
+
+right_hand:
+  - { card: "邪骸弓箭手卡片 #4094", for: [shoot], why: 遠距離物理傷害 +10%，弓和槍的每一箭都算 }
+  - { card: "白蟻卡片 #4043", for: [melee, shoot], why: 攻擊力 +20，打什麼都有用 }
+  - { card: "邪骸礦工卡片 #4092", for: [melee, shoot], why: 對中型怪 +15%、攻擊力 +5，練功的怪大多是中型 }
+  - { card: "狼卡片 #4029", for: [melee, shoot], why: 攻擊力 +15、爆擊 +1 }
+  - { card: "邪骸戰士卡片 #4025", for: [melee, shoot], why: 攻擊力 +10，還有 2% 機率打暈 }
+
+armor:
+  - { card: "大嘴鳥卡片 #4031", hp: 7000, why: 最大 HP +10%，HP 7000 以上就贏過蟲蛹卡片 }
+  - { card: "蟲蛹卡片 #4003", why: 最大 HP +700，低等時最多 }
+  - { card: "羅達蛙卡片 #4014", why: 最大 HP +400、SP +50 }
+
+left_hand:
+  - { card: "蟻卵卡片 #4013", hp: 8000, why: 最大 HP +5%，HP 8000 以上就贏過盜蟲卵卡片 }
+  - { card: "盜蟲卵卡片 #4012", why: 最大 HP +400 }
+
+garment:
+  - { card: "幽靈劍士卡片 #4133", why: 無屬性傷害少 20%，怪物的普攻幾乎都是無屬性 }
+  - { card: "禿鷹卡片 #4015", why: 迴避 +10 }
+
+shoes:
+  - { card: "木乃伊犬卡片 #4107", for: [magic], why: 最大 HP 和 SP 都 +8% }
+  - { card: "黑狐卡片 #4097", why: 最大 HP +10%、AGI +1 }
+  - { card: "木乃伊犬卡片 #4107", for: [melee, shoot], why: 最大 HP 和 SP 都 +8% }
+  - { card: "鬼女卡片 #4100", for: [magic], why: 最大 SP +15% }
+
+head:
+  - { card: "長老樹精卡片 #4052", for: [magic], why: INT +2 }
+  - { card: "樹精卡片 #4010", why: 最大 SP +80 }
+
+accessory:
+  - { card: "螳螂卡片 #4079", for: [melee], why: STR +3 }
+  - { card: "傑洛米卡片 #4064", for: [shoot, magic], why: DEX +3，打得準也詠唱得快 }
+  - { card: "白鼠卡片 #4028", for: [melee], why: STR +2 }
+  - { card: "森靈卡片 #4034", for: [shoot, magic], why: DEX +2 }

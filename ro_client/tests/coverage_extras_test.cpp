@@ -2,6 +2,7 @@
 // and the packets they send at PACKETVER 20260219 (rathena clif_packetdb.hpp).
 #include "windows/coverage_extras.hpp"
 #include "effects/rank_names.hpp"
+#include "locale/map_titles.hpp"
 
 #include <cstdio>
 #include <cstring>
@@ -76,10 +77,13 @@ int main() {
     for (int i = 0; i < 2; ++i) {
         for (int c = 0; maps[i][c]; ++c) list[6 + i * 16 + c] = std::uint8_t(maps[i][c]);
     }
+    map_titles::add_row("map\tprontera\t首都普隆德拉\t0\t312\t392");
     check(extras.handle(list, 0), "ZC_WARPLIST handled");
     const auto dialogs = extras.take_dialogs();
-    check(dialogs.size() == 3 && dialogs[2].options.size() == 3 && dialogs[2].options[1] == "prontera.gat",
-          "warp list menu with Cancel");
+    check(dialogs.size() == 3 && dialogs[2].options ==
+              std::vector<std::string>{"隨機移動", "首都普隆德拉", "取消"},
+          "the warp list names its maps in Chinese, with Cancel");
+    check(extras.warp_maps() == std::vector<std::string>{"Random", "prontera.gat"}, "a plugin still reads the codes");
     extras.choose(coverage::warp_menu_id, 2);
     const auto chosen = extras.take_outbox();
     check(chosen.size() == 1 && chosen[0].size() == 20 && chosen[0][4] == 'p', "choice 2 sends prontera.gat");

@@ -98,6 +98,10 @@ public partial interface IUnitApi
     ApiResult DeleteItemExact(CallContext ctx, int itemId, int amount, ItemDetails details);
     /// <summary>getinventorylist: the subject's stacks in inventory order.</summary>
     ApiResult<IReadOnlyList<InventoryRow>> InventoryList(CallContext ctx);
+    /// <summary>geteleminfo: the elemental of an online character; NotFound when offline or without one.</summary>
+    ApiResult<ElementalInfo> GetElemental(CallContext ctx, int charId);
+    /// <summary>cooking: clif_cooking_list(sd, trigger, AM_PHARMACY, 1, 1), the dishes the subject can cook with that kit.</summary>
+    ApiResult OpenCookingList(CallContext ctx, int trigger);
     /// <summary>produce: clif_skill_produce_mix_list(sd, -1, trigger), the list of items the subject can make with that trigger.</summary>
     ApiResult OpenProduceList(CallContext ctx, int trigger);
     /// <summary>makerune: clif_skill_produce_mix_list(sd, RK_RUNEMASTERY, 24), the runes the subject can make; bonus is the % success bonus (sd->itemid).</summary>
@@ -113,6 +117,8 @@ public partial interface IUnitApi
     /// time was extended with BSF_FORCE_REPLACE; -1 posted counts as added).
     /// </summary>
     ApiResult<bool> AddBonusScript(CallContext ctx, string script, long durationMs, int flag, int type, int icon);
+    /// <summary>recalculatestat: status_calc_pc(sd, SCO_FORCE), for bonus scripts whose variables have changed.</summary>
+    ApiResult RecalculateStatus(CallContext ctx);
     /// <summary>
     /// showscript: ZC_SHOWSCRIPT over the unit (a player, NPC, monster ...) to target (send_target: 1 same map,
     /// 2 area, 3 area without the unit, 24 the player itself; others as area). SELF on a non-player: InvalidArgument.

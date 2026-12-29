@@ -1,4 +1,4 @@
-"""Food and drink that monsters drop: eaten where it is found, before what was bought (265 §5.24). What heals too little
+"""Food and drink that monsters drop: eaten where it is found, before what was bought (265 §5.25). What heals too little
 or is worth more to a shop is loot. Potions, herbs and leaves are another matter: town.potions."""
 
 from __future__ import annotations
@@ -12,7 +12,7 @@ from ro_agent.behavior.situation import Situation
 from ro_agent.behavior.town.drinker import drinker, level_of, prices
 from ro_agent.behavior.town.state import count
 from ro_agent.config.models import Supply
-from ro_agent.engine.types import ActionKind, BagItem, Intent, Priority
+from ro_agent.engine.types import BagItem, Intent, Priority
 from ro_agent.rules.conditions import percent
 from ro_agent.rules.food import MEALS, SP_ZENY, SP_ZENY_BY_HAND, Eater, price_of_hp
 from ro_agent.rules.food_table import FOODS as FOODS
@@ -88,7 +88,7 @@ def _eater(s: Situation) -> Eater | None:
 
 def _sp_zeny(s: Situation) -> float:
     """What an SP is worth to us."""
-    if not s.by_hand or _heals_itself(s):
+    if s.needs_sp or _heals_itself(s):
         return SP_ZENY
     return SP_ZENY_BY_HAND if any(skill.sp_cost for skill in s.attack_skills()) else 0.0
 
@@ -213,14 +213,12 @@ def _bite(s: Situation, stack: BagItem, why: str, *, critical: bool) -> Intent |
     if too_soon or (stack.ready_at_ms is not None and stack.ready_at_ms > s.now):
         return None
     food = MEALS[stack.item_id]
-    return s.intent(
-        ActionKind.USE_ITEM,
-        {"index": stack.index, "item_id": stack.item_id, "fingerprint": stack.fingerprint, "amount": 1},
-        Priority.CRITICAL if critical else Priority.RECOVERY,
+    return s.use(
+        stack,
         f"{food.name} × 1",
-        f"{why}，剩 {count(s.frame.bag, stack.item_id)} 個",
+        f"{why}，剩 {count(s.frame.bag, stack.item_id):,} 個",
         s.profile.where("items", "potions", "eat_found"),
-        {item_key(stack.item_id): 1},
+        Priority.CRITICAL if critical else Priority.RECOVERY,
     )
 
 

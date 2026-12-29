@@ -52,6 +52,7 @@ public sealed class PartyCommandTests
                 $@nl$ = getpartyleader(8);
                 $@nlid = getpartyleader(8, 2);
                 $@pid = getcharid(1);
+                $@own$ = strcharinfo(1);
                 $@lead = is_party_leader();
                 $@lead2 = is_party_leader(4);
                 end;
@@ -59,6 +60,7 @@ public sealed class PartyCommandTests
             """);
         Assert.Empty(t.Errors);
         Assert.Equal("Crew", t.GlobalStr("$@n$"));
+        Assert.Equal("Crew", t.GlobalStr("$@own$"));
         Assert.Equal("null", t.GlobalStr("$@none$"));
         Assert.Equal("Tester", t.GlobalStr("$@l$"));
         Assert.Equal(NpcTestApi.AccountId, t.Global("$@laid"));

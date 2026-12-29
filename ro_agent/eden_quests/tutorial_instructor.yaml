@@ -1,0 +1,132 @@
+# 新手教學男專家（Tutorial Instructor）的附魔教學。說明在 docs/5-research/56-eden-quests/564 §3。
+# 名字叫伊甸園教學，但是全部在大廳二樓，不查會員標誌，也不進成員房間。初學者不能接，其他職業都可以。
+# 等級下限 15 不是任務查的，是一級傭兵要 Base 15。腳本沒有上限。
+# 要自己花 7,200 z（傭兵 7,000、檢索卡 200），拿到的是經驗，不給物品。
+name: 附魔教學
+levels: [15, 275]
+script: npc/re/quests/eden/eden_tutorial.txt
+more_scripts: [npc/other/mercenary_rent.txt, npc/re/merchants/catalog.txt]
+quest_ids: [9167, 9168, 9169, 9170, 9171, 9172, 9173]
+# 9173 是最後用 setquest 設的二十小時計時，不是 completequest，所以會一直留在任務視窗裡。
+done: {quest: 9173}
+# 交回示範品時的最後一頁。以後再去他只說「你有什麼問題嗎？」，別的 NPC 也會這樣說，所以不拿來當憑據，看 9173 就好。
+finished:
+- {zh: 對我跟你講過的事情有任何疑問，我都會全部告訴你！, en: "If you have any questions about anything that I discussed with you, I will tell you everything!"}
+join: false
+door: false
+zeny: 7200
+exp: [5000, 2500]
+reward: []
+# 二十小時後可以重做，每次一樣花 7,200 z、給 5,000／2,500。不划算，不做。
+steps:
+- when: {no_quest: true}
+  do: talk
+  npc: &instructor {name: 新手教學男專家, map: moc_para01, x: 34, y: 178}
+  nearest_town: prontera
+  answers:
+  - {zh: 好啊，我可以幫忙！, en: "Sure, I can help out!"}
+  next: {quest: 9167}
+  source: eden_tutorial.txt:21-91
+
+# 腳本問 getmercinfo(1)：現在有沒有傭兵跟著，哪一種都可以。任務紀錄看不出來，要看自己的傭兵視窗。
+- when: {quest: 9167, mercenary: true}
+  do: talk
+  npc: *instructor
+  nearest_town: prontera
+  answers:
+  - {zh: 我好像沒聽清楚……, en: "I don't think I heard you clearly..."}
+  next: {quest: 9168}
+  fail: 傭兵不在就只聽到「你還沒雇傭兵喔。」，任務不變，沒有損失
+  source: eden_tutorial.txt:92-152
+# 已經有傭兵時用卷軸，卷軸會白白消失，所以有傭兵的那一步排在前面。
+- when: {quest: 9167, has: {12173: 1}}
+  do: use
+  use: [{item: 12173}]   # 傭兵留三十分鐘，換地圖會跟著走
+  next: {quest: 9167, mercenary: true}
+  source: db/re/item_db_usable.yml:6488-6503
+- when: {quest: 9167}
+  do: talk
+  npc: {name: 傭兵公會相關人員, map: prontera, x: 41, y: 337}
+  nearest_town: prontera
+  cost: 7000
+  needs_room: {slots: 1, weight: 10}
+  answers:
+  - {zh: 雇用傭兵, en: Hire Mercenary}
+  # 這個選項是腳本用 F_GetNumSuffix 拼出來的，腳本和對照表裡都沒有整句，畫面上是英文。
+  - {zh: 1st Grade Spear Mercenary, en: 1st Grade Spear Mercenary, built: true}
+  - {zh: 是, en: "Yes"}
+  gives: [{item: 12173, count: 1}]
+  next: {quest: 9167, has: {12173: 1}}
+  source: npc/other/mercenary_rent.txt:37-104, 213
+
+- when: {quest: 9168}
+  do: talk
+  npc: *instructor
+  nearest_town: prontera
+  needs_room: {slots: 1, weight: 30}
+  answers:
+  - {zh: 確認了！, en: "Yup!"}
+  inputs:
+  - {kind: text, value: 10 Jellopy, ask: 把我要你收集的材料寫下來。, ask_en: Write down what material I asked you to get.}
+  next: {quest: 9169}
+  fail: 打錯字只會被唸一頓，任務不變。大小寫和空格都要一樣
+  source: eden_tutorial.txt:153-243
+
+- when: {quest: 9169, has: {12580: 1}}
+  do: talk
+  npc: *instructor
+  nearest_town: prontera
+  answers: []
+  next: {quest: 9170}   # 檢索卡只看有沒有，不收走
+  source: eden_tutorial.txt:244-286
+- when: {quest: 9169}
+  do: talk
+  npc: {name: 目錄販賣機, map: moc_para01, x: 22, y: 16}   # 在大廳
+  nearest_town: prontera
+  cost: 200
+  needs_room: {slots: 3, weight: 240}   # checkweight(1301,3)：三把斧頭的重量
+  answers:
+  - {zh: 購買露天商店檢索卡(銀), en: Buy a Universal Catalog Silver}
+  inputs:
+  - {kind: number, value: 1, ask: 還是你需要幾張？, ask_en: "Or how many do you need?"}
+  gives: [{item: 12580, count: 1}]
+  next: {quest: 9169, has: {12580: 1}}
+  source: npc/re/merchants/catalog.txt:20-90
+
+# 身上一張都不能剩。用掉一張只會打開商店搜尋，不必真的搜尋。
+- when: {quest: 9170, has: {12580: 1}}
+  do: use
+  use: [{item: 12580}]
+  next: {quest: 9170}
+  source: eden_tutorial.txt:287-321
+- when: {quest: 9170}
+  do: talk
+  npc: *instructor
+  nearest_town: prontera
+  answers: []
+  next: {quest: 9171}
+  source: eden_tutorial.txt:287-325
+
+- when: {quest: 9171, lacks: {909: 10}}
+  do: gather
+  items:
+  - {item: 909, count: 10, from: [{monster: 1002, map: prt_fild08, amount: 87, chance_pct: 70}, {monster: 1113, map: moc_fild07, amount: 214, chance_pct: 70}]}
+- when: {quest: 9171, has: {909: 10}}
+  do: talk
+  npc: *instructor
+  nearest_town: prontera
+  needs_room: {slots: 3, weight: 180}
+  answers: []
+  gives: [{item: 15033, count: 2}, {item: 15034, count: 1}]
+  next: {quest: 9172}
+  source: eden_tutorial.txt:326-407
+
+- when: {quest: 9172}
+  do: talk
+  npc: *instructor
+  nearest_town: prontera
+  answers:
+  - {zh: 看完了，謝謝你。, en: "Yes, thank you."}
+  next: {quest: 9173}
+  fail: 示範品（15033 兩件、15034 一件）不在身上就交不了，腳本沒有補發，任務會卡死。兩樣都不能丟、賣、存倉
+  source: eden_tutorial.txt:408-444

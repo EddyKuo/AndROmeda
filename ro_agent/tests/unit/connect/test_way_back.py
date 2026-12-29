@@ -5,6 +5,9 @@ from __future__ import annotations
 import asyncio
 import json
 import os
+import subprocess
+import sys
+import time
 from pathlib import Path
 
 import pytest
@@ -79,6 +82,116 @@ async def test_says_what_it_waits_for(windows: Path) -> None:
     way.ask()
     assert json.loads((windows / f"{PID}.attach").read_text(encoding="utf-8")) == {"plugin": "ro-agent"}
     waiting.cancel()
+
+
+class Clock:
+    """Stands in for the module time: each look at it takes ``step`` seconds."""
+
+    def __init__(self, step: float) -> None:
+        self.at, self.step = 0.0, step
+
+    def monotonic(self) -> float:
+        self.at += self.step
+        return self.at
+
+
+async def nothing(seconds: float) -> Details | None:
+    await asyncio.sleep(0)
+    return None
+
+
+async def test_a_long_wait_says_how_long(windows: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    """A game that hung for hours looked like one that loads a map."""
+    monkeypatch.setattr(connect, "time", Clock(step=20))
+    # It looks at every window of the computer from a thread, which gets hardly a turn beside the loop below.
+    monkeypatch.setattr(connect, "is_hung", lambda pid: False)
+    window(windows, attached=True)
+    way = WayBack(nothing, pid=PID)
+    waiting = asyncio.create_task(way.next())
+    seen: list[str] = []
+    async with asyncio.timeout(60):
+        while "2 小時" not in way.waiting:
+            await asyncio.sleep(0)
+            if way.waiting not in seen:
+                seen.append(way.waiting)
+    # Each text is a row in the log.
+    told = [text.partition("已經等了 ")[2] for text in seen if "已經等了" in text]
+    assert told == ["5 分鐘）", "10 分鐘）", "20 分鐘）", "30 分鐘）", "1 小時）", "2 小時）"]
+    # This one waits for the player, who knows.
+    window(windows, attached=False, ownPlugins=["ro-agent"], connectFile=None)
+    await soon(lambda: "F1" in way.waiting)
+    assert "小時" not in way.waiting
+    waiting.cancel()
+
+
+@pytest.mark.parametrize("ours", [True, False])
+async def test_a_game_that_hangs_is_ended_only_when_it_is_ours(
+    windows: Path, monkeypatch: pytest.MonkeyPatch, ours: bool
+) -> None:
+    clock = Clock(step=0.5)
+    monkeypatch.setattr(connect, "time", clock)
+    monkeypatch.setattr(connect, "is_hung", lambda pid: pid == PID)
+    window(windows, attached=True)
+    way, ended = WayBack(nothing, pid=PID), []
+    way.may_end, way.end = lambda: ours, lambda: ended.append(clock.at)
+    waiting = asyncio.create_task(way.next())
+    await soon(lambda: "沒有回應" in way.waiting)
+    assert ("重新啟動" in way.waiting, "自己關掉" in way.waiting) == (ours, not ours)
+    if ours:
+        assert await asyncio.wait_for(waiting, 10) is None
+        assert len(ended) == 1 and 600 <= ended[0] < 700
+        return
+    await soon(lambda: clock.at > 1500, 10)
+    assert not ended and not waiting.done()
+    waiting.cancel()
+
+
+async def test_a_game_that_answers_again_is_kept(windows: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    """Now and then a map takes long; and a computer that slept makes one look seem to last for hours."""
+    clock, looks = Clock(step=0.5), 0
+    monkeypatch.setattr(connect, "time", clock)
+
+    def hung(pid: int) -> bool:
+        nonlocal looks
+        looks += 1
+        if looks == 50:
+            clock.at += 7200
+        return looks % 100 != 0
+
+    monkeypatch.setattr(connect, "is_hung", hung)
+    window(windows, attached=True)
+    way, ended = WayBack(nothing, pid=PID), []
+    way.may_end, way.end = lambda: True, lambda: ended.append(True)
+    waiting = asyncio.create_task(way.next())
+    await soon(lambda: looks > 800, 20)
+    assert not ended
+    waiting.cancel()
+
+
+@pytest.mark.skipif(os.name != "nt", reason="Windows tells it")
+def test_windows_tells_which_window_hangs() -> None:
+    code = """
+import ctypes, time
+user = ctypes.WinDLL("user32")
+user.CreateWindowExW.restype = ctypes.c_void_p
+user.CreateWindowExW(0, "STATIC", "x", 0, 0, 0, 9, 9, None, None, None, None)
+print("ready", flush=True)
+time.sleep(60)
+"""
+    # Not the python.exe of the virtual environment: that one only starts the real one.
+    python = getattr(sys, "_base_executable", sys.executable)
+    child = subprocess.Popen([python, "-c", code], stdout=subprocess.PIPE, creationflags=0x08000000)
+    try:
+        assert child.stdout is not None and child.stdout.readline()
+        assert not connect.is_hung(child.pid)
+        end = time.monotonic() + 20
+        while not connect.is_hung(child.pid):
+            assert time.monotonic() < end
+            time.sleep(0.2)
+        assert not connect.is_hung(os.getpid())
+    finally:
+        child.kill()
+        child.communicate()
 
 
 def test_another_plugin_of_the_game_is_not_our_copy(windows: Path) -> None:

@@ -4,6 +4,7 @@ using RoServer.Core.Battle;
 using RoServer.Core.Data;
 using RoServer.Core.Items;
 using RoServer.Core.Skills;
+using RoServer.Core.Status;
 using RoServer.Core.Units;
 using RoServer.Protocol;
 
@@ -95,6 +96,26 @@ public sealed class ItemSkillTests
         Assert.True(p.Character.Hp > 1);
         Assert.Equal(2, p.Inventory.Single(i => i.NameId == FlyWing).Amount); // the delay-consume item is taken
         Assert.Equal(0, p.SkillState.SkillItem); // cleared after the cast
+    }
+
+    /// <summary>"Do not block item-casted skills" (status.cpp:2169-2172): a Fly Wing works while silenced, Teleport does not.</summary>
+    [Theory]
+    [InlineData(Sc.Silence)]
+    [InlineData(BardSc.EnsembleFatigue)]
+    public void WhatKeepsOneFromCastingDoesNotStopTheSkillOfAnItem(int status)
+    {
+        var env = new SkillEnv();
+        var p = Acolyte(env, out var client);
+        env.Learn(p, SkillIds.AL_HEAL, 3);
+        env.Run(() => StatusChange.Start(env.Map, null, p, status, 10000, 1, 0, 0, 0, 60_000, ScStart.NoAvoid));
+        Assert.True(p.Sc.Has(status));
+        Assert.False(env.Run(() => UnitSkill.RequestId(env.Map, p, SkillIds.AL_HEAL, 1, p.Id)));
+
+        env.Run(() => SkillItems.Start(env.Map, p, SkillIds.AL_HEAL, 1, false));
+        Assert.True(env.Run(() => UnitSkill.RequestId(env.Map, p, SkillIds.AL_HEAL, 1, p.Id)));
+        env.Advance(3000);
+        Assert.Single(client.Of<ZcUseSkill>(), u => u.SkillId == SkillIds.AL_HEAL);
+        Assert.Equal(2, p.Inventory.Single(i => i.NameId == FlyWing).Amount);
     }
 
     [Fact]

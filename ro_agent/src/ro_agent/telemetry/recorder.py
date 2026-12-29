@@ -14,7 +14,9 @@ from typing import TYPE_CHECKING, Protocol
 from ro_agent import __version__
 from ro_agent.config.profile import LoadedProfile
 from ro_agent.engine.ports import Command, Recorder
+from ro_agent.engine.recorder import NullRecorder as KeepsNothing
 from ro_agent.engine.types import Decision, Frame, Intent, Mode, RunState, SourceKind, Ticket
+from ro_agent.rules.error_words import error_text, fault_text
 from ro_agent.telemetry.format import (
     CommandRecord,
     DecisionRecord,
@@ -86,20 +88,12 @@ def _room(path: Path) -> int:
     return shutil.disk_usage(path.parent).free
 
 
-class NullRecorder:
-    """Recording is off."""
+class NullRecorder(KeepsNothing):
+    """Recording is off, and says so."""
 
     @property
     def status(self) -> RecordingStatus:
         return RecordingStatus(None, complete=False)
-
-    def profile(self, profile: LoadedProfile, epoch: int) -> None: ...
-    def command(self, command: Command, before_frame: int) -> None: ...
-    def frame(self, frame: Frame) -> None: ...
-    def decision(self, decision: Decision) -> None: ...
-    def submitted(self, operation_id: str, intent: Intent, ticket: Ticket) -> None: ...
-    def state(self, state: RunState, reason: str, now_ms: int) -> None: ...
-    async def close(self) -> None: ...
 
 
 class JsonlRecorder:
@@ -196,7 +190,7 @@ class JsonlRecorder:
             self._finished = drained
         if not drained:
             error = self._writer.error
-            self._note(f"錄製寫入失敗：{error}" if error else "關閉時限內沒有寫完錄製檔")
+            self._note(f"錄製寫入失敗：{error_text(error)}" if error else "關閉時限內沒有寫完錄製檔")
 
     def _put(self, pending: _Pending) -> None:
         if self._refused_untold:
@@ -227,7 +221,7 @@ class JsonlRecorder:
                 line = self._encoder.encode(record)
             except Exception as error:
                 # One value that cannot be written must not take the rest of the run with it.
-                self._lose(1, f"無法編碼（{type(error).__name__}）")
+                self._lose(1, f"有一筆寫不下來：{fault_text(error)}")
                 continue
             frames += isinstance(record, FrameRecord)
             if self._failed_untold:
@@ -292,7 +286,7 @@ class JsonlRecorder:
                 view = view[self._file.write(bytes(view)) or 0 :]
             self._torn = False
         except OSError as error:
-            self._fail_reason = f"磁碟寫入失敗：{error.strerror or type(error).__name__}"
+            self._fail_reason = f"磁碟寫入失敗：{error_text(error)}"
             return False
         self._good_size += len(data)
         self._lines += len(lines)

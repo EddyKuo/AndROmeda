@@ -180,6 +180,23 @@ def world_maps(robrowser):
     return lines
 
 
+# Names in twRO's Navi_Npc and Navi_Link that have lost their characters ("?? ???"): ours, by the row's id, for the people
+# who stand on the server too (the same names as in tools/twro_text/tables/npc_plates.tsv).
+NAVI_NAMES = {
+    "13943": "杜爾", "21671": "拉馮泰", "21710": "入口管理員", "21711": "入口管理員", "21712": "首都警備兵", "21713": "首都警備兵",
+    "21910": "裁縫大師", "22147": "烏塔波亞", "22379": "風車主人的助手", "22527": "調查員", "26969": "堆積的破布",
+    "27284": "鯷魚漁船船長", "27312": "捕鯷魚船員",
+}
+
+
+def readable(kind, row):
+    """The row with a name to read, or None: an NPC of whom only question marks are left is no help in the list."""
+    name = str(row.get(5, ""))
+    if ours := NAVI_NAMES.get(str(text(row.get(2, "")))):
+        return {**row, 5: ours}
+    return None if kind == "npc" and re.search(r"\?{3}|^\?+$|\ufffd", name) else row
+
+
 def navigation(args):
     lines = []
     for kind, key, width in (("map", "Navi_Map", 5), ("link", "Navi_Link", 11), ("npc", "Navi_Npc", 8),
@@ -187,6 +204,9 @@ def navigation(args):
         rows = table(lub(args.lub_tool, "--grf", args.grf, NAVI.format(kind))).get(key, {})
         for _, row in sorted(rows.items(), key=sort_key):
             if not isinstance(row, dict):
+                continue
+            row = {**row, 5: text(row.get(5, ""))}
+            if kind in ("npc", "link") and (row := readable(kind, row)) is None:
                 continue
             lines.append("\t".join([kind] + [esc(text(row.get(i, ""))) for i in range(1, width + 1)]))
     return lines
@@ -379,6 +399,10 @@ def map_gats(grf_tool, grfs, maps):
         return dict(pool.map(load, sorted({m.lower() for m in maps})))
 
 
+# Titles of achievements that twRO left in English.
+ACHIEVEMENT_TITLES = {"Lucky Fever": "幸運狂熱", "Let's Party~": "來組隊吧～"}
+
+
 def achievements(args):
     data = table(lub(args.lub_tool, str(Path(args.system) / "achievement_list.lub"))).get("achievement_tbl", {})
     lines = []
@@ -395,7 +419,7 @@ def achievements(args):
             if isinstance(res, dict):
                 objectives.append(f"{num(res.get('count'))}:{text(res.get('text', ''))}")
         lines.append("\t".join(["ach", str(ach_id), str(num(info.get("major"))), str(num(info.get("minor"))),
-                                str(num(info.get("score"))), esc(text(info.get("title", ""))),
+                                str(num(info.get("score"))), esc(ACHIEVEMENT_TITLES.get(text(info.get("title", "")), text(info.get("title", "")))),
                                 esc(text(content.get("summary", ""))), esc(text(content.get("details", ""))),
                                 str(num(reward.get("item"))), str(num(reward.get("buff"))),
                                 str(num(reward.get("title"))), esc("\x1f".join(objectives))]))

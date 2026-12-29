@@ -1,5 +1,7 @@
 #pragma once
 
+#include "ro/protocol.hpp"
+
 #include <array>
 #include <cstddef>
 #include <cstdint>
@@ -29,10 +31,9 @@ struct Item {
     bool card = false;
     bool in_equip_window = false; // the equipment window: "double-click to take off"
     bool stored = false;   // the storage or the cart: "double-click to take out"
-    // shoptip56: the names of the cards in it, how many random options it
-    // has and its enchant grade (1..4 = D..A); a line each when set.
-    std::vector<std::string> cards;
-    int options = 0;
+    // shoptip56: the names of the cards in it, its random options
+    // (option_lines) and its enchant grade (1..4 = D..A); a line each when set.
+    std::vector<std::string> cards, options;
     int grade = 0;
 };
 
@@ -41,9 +42,10 @@ struct Item {
 // point and cash shops). amount 0 or 1 shows no count.
 struct Source {
     std::uint32_t item_id = 0;
-    int refine = 0, amount = 0, grade = 0, options = 0;
+    int refine = 0, amount = 0, grade = 0;
     bool identified = true;
     std::array<std::uint32_t, 4> cards{};
+    ro::protocol::ItemOptions options{};
     int type = -1;              // rathena item type (ItemType); -1: the packet does not tell
     std::uint32_t location = 0; // where it is worn; 0: not worn or not told
 };
@@ -54,8 +56,16 @@ struct Source {
 // 0x0100); the slots then hold the maker's data, not cards.
 [[nodiscard]] std::vector<std::uint32_t> card_ids(const std::array<std::uint32_t, 4>& cards);
 
+// What each random option does, in twRO's words: text gives the pattern of an
+// option ("HIT + %d", "ATK + %d%%"; PartialsDb::option), empty when it has none.
+using OptionText = std::function<std::string(int)>;
+[[nodiscard]] std::vector<std::string> option_lines(const ro::protocol::ItemOptions& options, const OptionText& text);
+// The heading above them.
+inline constexpr const char* options_title = "隨機屬性：";
+
 // The tooltip's Item for a shop row; name gives an item's (and a card's) name.
-[[nodiscard]] Item item_of(const Source& source, const std::function<std::string(std::uint32_t)>& name);
+[[nodiscard]] Item item_of(const Source& source, const std::function<std::string(std::uint32_t)>& name,
+                           const OptionText& option_text = {});
 
 // The parts of a window that show an item tooltip, in window coordinates.
 // Where two overlap the one added last wins (a material inside its row).

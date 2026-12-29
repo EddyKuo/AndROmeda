@@ -25,11 +25,12 @@ public sealed class RewardEnv
 {
     private static int _nextAid = 2_100_000;
 
-    public RewardEnv(BattleConfig? battle = null)
+    /// <summary>map: the map's name (db/map_drops.yml goes by it).</summary>
+    public RewardEnv(BattleConfig? battle = null, string map = "test")
     {
         Data = TestData.Data(battle);
         Clock = new ManualClock(10_000);
-        Map = new MapInstance(TestData.Grid(Enumerable.Repeat(new string('.', 60), 60).ToArray()), Clock);
+        Map = new MapInstance(new MapCells(map, 60, 60, new byte[60 * 60]), Clock);
     }
 
     public GameData Data { get; }

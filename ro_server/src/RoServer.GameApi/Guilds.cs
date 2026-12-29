@@ -65,6 +65,8 @@ public interface IGuildApi
     /// (GUILD_PERM_INVITE 0x1, GUILD_PERM_EXPEL 0x10, GUILD_PERM_STORAGE 0x100). False outside a guild.
     /// </summary>
     ApiResult<bool> HasPermission(CallContext ctx, int permission);
+    /// <summary>guildgetexp: guild_getexp, exp (&gt; 0) to the subject's guild in the subject's name. NotFound without a guild.</summary>
+    ApiResult GiveExp(CallContext ctx, long exp);
     /// <summary>
     /// guild_npc_request_info: when the server holds the guild, runs the event now (npc_event_doall); otherwise loads
     /// the guild and runs the event once its info has arrived (guild_recv_info, npc_event_do). Event "" only loads it.

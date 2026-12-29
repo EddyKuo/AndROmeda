@@ -21,7 +21,7 @@ void ShortcutWindow::refresh(const TextRenderer& text, const KeyBindings& bindin
     const int columns = int((defs.size() + rows_per_column - 1) / rows_per_column);
     const int w = 2 * pad + columns * (label_w + cell_w) + (columns - 1) * column_gap;
     const int h = title_h + 8 + rows_per_column * row_h + 30 + 36;
-    panel.begin(text, w, h, "快捷鍵設定", "ShortCutOption");
+    panel.begin(text, w, h, "快捷鍵設定", {});
     for (std::size_t i = 0; i < defs.size(); ++i) {
         const int col = int(i) / rows_per_column, row = int(i) % rows_per_column;
         const int x = pad + col * (label_w + cell_w + column_gap), y = title_h + 8 + row * row_h;
@@ -31,7 +31,7 @@ void ShortcutWindow::refresh(const TextRenderer& text, const KeyBindings& bindin
         panel.button(text, x + label_w, y, cell_w, row_h - 4, label, pick, int(i), true, int(i) == capturing_);
     }
     const int note_y = title_h + 8 + rows_per_column * row_h + 4;
-    panel.label(text, pad, note_y, "點選右欄後按下新的組合鍵；Esc 清除（N/A）。黃字是尚未套用的變更。", dim, 12);
+    panel.label(text, pad, note_y, "點選右欄後按下新的組合鍵；按 Esc 清除。黃字是尚未套用的變更。", dim, 12);
     const int by = h - 32, bw = 90;
     panel.button(text, w - pad - 3 * bw - 16, by, bw, 24, "套用", apply);
     panel.button(text, w - pad - 2 * bw - 8, by, bw, 24, "重設", reset);

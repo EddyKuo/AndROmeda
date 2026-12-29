@@ -12,6 +12,7 @@ from ro_agent.behavior.town.state import TownMemory
 from ro_agent.config.profile import LoadedProfile
 from ro_agent.engine.ports import PlanContext
 from ro_agent.engine.types import Cell
+from ro_agent.rules import map_names
 
 # How far to go from where we came in when the settings give no size.
 DEFAULT_RADIUS = [30, 30]
@@ -109,7 +110,7 @@ def in_field(s: Situation) -> bool:
     trip = s.memory.town.trip
     old = trip is not None and trip.code == "route" and trip.home is not None and trip.home.map == s.me.map
     # Next to the warper there is nothing to go to town for, wherever the run began.
-    near = (s.me.map or "").casefold() in warper.NEAR
+    near = s.here in warper.NEAR
     if near and trip is None and s.memory.company.part is not None and follows(s):
         # Behind the leader every map is ours. Seen live: four of us, a step out of town, each spent a wing to get back.
         return False
@@ -170,5 +171,10 @@ def close(s: Situation) -> int | None:
     return following
 
 
+def _map_of(s: Situation, area: int) -> str:
+    ref = s.config.fallback_areas[area].map
+    return map_names.told(None if ref is None else s.label("map", ref))
+
+
 def name_of(s: Situation, area: int) -> str:
-    return "主要練功區" if area < 0 else f"備用練功區 {s.config.fallback_areas[area].map}"
+    return "主要練功區" if area < 0 else f"備用練功區{_map_of(s, area)}"

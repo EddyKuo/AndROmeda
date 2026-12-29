@@ -1,0 +1,26 @@
+# 忍者村的霸秀：手臂護腕（店裡 10,000）和鏡盾（60,000）各一個，加 20,000 Zeny 換改良型手臂護腕（防禦 45，魔法防禦 5）。
+# 50 級起，只幫忍者系做。前兩次去只是聽他說話，第三次才收東西。
+name: 忍者村的改良型手臂護腕
+item: 2119
+zeny: 20000
+jobs: [Ninja]
+base_level: 50
+script: npc/quests/ninja_quests.txt
+steps:
+- when: {has: {2107: 1, 2117: 1}}
+  do: talk
+  npc: {map: que_ng, x: 28, y: 45}
+  nearest_town: einbroch
+  cost: 20000
+  retry: 4
+  answers:
+  - {zh: 好吧。, en: Very well.}
+  - {zh: 好，我要。, en: "Yes, I would."}
+  - {zh: 對，再幫我做一個。, en: "Yes, make me another one."}
+  - {zh: 要～！！快幫我做！, en: "Yeah~!! Hurry and make it for me!"}
+  - {zh: 是, en: "Yes"}
+- when: {}
+  do: gather
+  items:
+  - {item: 2107, count: 1}  # 鏡盾
+  - {item: 2117, count: 1}  # 手臂護腕

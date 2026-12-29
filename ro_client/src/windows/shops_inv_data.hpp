@@ -146,6 +146,14 @@ public:
     [[nodiscard]] const shops_inv::Store* market() const {
         return store.kind == shops_inv::Store::Kind::market && !store.result ? &store : nullptr;
     }
+    // An open barter shop, plain or extended.
+    [[nodiscard]] const shops_inv::Store* barter() const {
+        using Kind = shops_inv::Store::Kind;
+        return store.kind == Kind::barter || store.kind == Kind::barter_ext ? &store : nullptr;
+    }
+    // For a plugin: exchanges these rows (shop_index, how many), whatever is in the window's own list. The answer
+    // closes the shop (purchase_result).
+    void barter_rows(const std::vector<std::pair<std::uint32_t, std::uint32_t>>& rows);
     // For a plugin: sends this list, whatever is in the window's own. Nobody would click the result away, and the
     // server lets one do nothing else while the market is open, so a success closes it.
     void buy_and_close(const std::vector<std::pair<std::uint32_t, std::int32_t>>& items);
@@ -205,6 +213,7 @@ private:
     void say(std::string text, bool error);
     void open_store(shops_inv::Store::Kind kind, std::vector<shops_inv::StoreItem> items);
     [[nodiscard]] const ro::protocol::InventoryItem* find_item(std::uint32_t item_id) const;
+    void send_barter(const std::vector<std::pair<const shops_inv::StoreItem*, std::uint32_t>>& rows);
 
     std::vector<ro::protocol::Bytes> outbox_;
     std::vector<Notice> notices_;

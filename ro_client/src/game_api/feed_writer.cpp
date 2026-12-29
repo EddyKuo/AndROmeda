@@ -132,6 +132,12 @@ void FeedWriter::unwear_answer(int index, bool ok) { push("_unwear_ack", object(
 void FeedWriter::ammo_answer(int index) { push("_ammo_ack", object({{"index", index}})); }
 void FeedWriter::identify_answer(int index, bool ok) { push("_identify_ack", object({{"index", index}, {"ok", ok}})); }
 void FeedWriter::make_answer(std::uint32_t item, bool ok) { push("_make_ack", object({{"itemId", item}, {"ok", ok}})); }
+void FeedWriter::refine_answer(int index, int result, int refine) {
+    push("_refine_ack", object({{"index", index}, {"result", result}, {"refine", refine}}));
+}
+void FeedWriter::card_answer(int index, int card_index, bool ok) {
+    push("_card_ack", object({{"index", index}, {"cardIndex", card_index}, {"ok", ok}}));
+}
 
 void FeedWriter::list_begins(int type) {
     push("_list_begin", object({{"type", type}}));

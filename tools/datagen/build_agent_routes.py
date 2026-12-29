@@ -37,6 +37,7 @@ from pathlib import Path
 from typing import Any
 
 import yaml
+from agent_stamps import finish, watch
 from build_agent_builds import DOUBLES, jobs_of
 from rank_hunting_spots import WALKABLE, World, is_boss
 
@@ -105,12 +106,28 @@ BULLETS_100 = {
     13218: "Wind",
     13219: "Earth",
 }
+BALLS = {
+    18000: "Neutral",
+    18004: "Neutral",
+    18001: "Holy",
+    18008: "Fire",
+    18005: "Water",
+    18006: "Wind",
+    18007: "Earth",
+    18003: "Ghost",
+    18002: "Dark",
+}
+# Balls differ in attack as well (rAthena item_db_etc.yml, read 2026-12-29), and only the part of the weapon and the
+# ball has the element (battle.cpp battle_calc_attack): what a third job has besides, about, of its own and in hand.
+FORCE = {18000: 100, 18004: 250} | dict.fromkeys((18001, 18002, 18003, 18005, 18006, 18007, 18008), 120)
+OF_ITS_OWN, IN_HAND = 330, 350
 # What a step calls by the first name stands for the best of its kind: from which Base level on, and which.
 KINDS = {
     "銀箭矢": {1: ARROWS},
     "飛刀": {1: KUNAI},
     # Below that the plain ones: five times the price is much for a beginner.
     "子彈 #13200": {40: BULLETS, 100: BULLETS_100},
+    "加農砲彈": {99: BALLS},
 }
 
 
@@ -333,6 +350,10 @@ def best_ammo(
     world = tables.world
     here = world.spawns[place]
 
+    def hits(ammo: int, mob: dict[str, Any]) -> float:
+        helps = world.element(kinds[ammo], mob)
+        return OF_ITS_OWN + (IN_HAND + FORCE[ammo]) * helps if ammo in FORCE else max(0.01, helps)
+
     def time(ammo: int) -> float:
         total = 0.0
         for name in hunt:
@@ -340,7 +361,7 @@ def best_ammo(
             total += (
                 here[world.names[name]][0]
                 * mob["Hp"]
-                / max(0.01, world.element(kinds[ammo], mob))
+                / hits(ammo, mob)
             )
         return total
 
@@ -414,7 +435,9 @@ def build_step(
             fit = [kinds for low, kinds in by_level.items() if low <= step["levels"][0]]
             if fit and (best := best_ammo(tables, place, hunt, prices, fit[-1])):
                 item, name = best, tables.names["item", str(best)]
-            goods[kind].append([item, name, weight if kind == "ammo" else prices[item]])
+            row = [item, name, weight if kind == "ammo" else prices[item]]
+            if row not in goods[kind]:
+                goods[kind].append(row)
     return {
         "levels": step["levels"],
         "map": place,
@@ -675,6 +698,7 @@ WIDE_PORTALS = _read()
 
 
 def main() -> int:
+    watch()
     parser = argparse.ArgumentParser(
         description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter
     )
@@ -693,20 +717,9 @@ def main() -> int:
         print("wrong:", line, file=sys.stderr)
     if wrong:
         return 1
-    if args.check:
-        found = {OUT: text, FAR: one_way(args.tables), WIDE: wide_portals(args.rathena)}
-        stale = [
-            file
-            for file, wanted in found.items()
-            if not file.is_file() or file.read_text("utf-8") != wanted
-        ]
-        print(f"stale: {', '.join(map(str, stale))}" if stale else "up to date")
-        return 1 if stale else 0
-    OUT.write_text(text, encoding="utf-8", newline="\n")
-    FAR.write_text(one_way(args.tables), encoding="utf-8", newline="\n")
-    WIDE.write_text(wide_portals(args.rathena), encoding="utf-8", newline="\n")
-    print(f"{len(json.loads(text)['routes'])} routes, {len(text.encode()) // 1024} KiB")
-    return 0
+    made = {OUT: text, FAR: one_way(args.tables), WIDE: wide_portals(args.rathena)}
+    done = f"{len(json.loads(text)['routes'])} routes, {len(text.encode()) // 1024} KiB"
+    return finish(made, args.rathena, args.check, done)
 
 
 if __name__ == "__main__":

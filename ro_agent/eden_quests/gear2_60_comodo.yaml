@@ -1,0 +1,128 @@
+# 伊甸園高階訓練第 1 階段：克魔島，Base 60–69。說明在 docs/5-research/56-eden-quests/566 §3.1
+# 任務交完就從任務視窗消失，看不出上過課沒有，所以第一步（order: 0）先去問晤勒。
+# order：0 不知道；10 已經向晤勒回報，剩下領裝備、強化武器；99 這一輪做完了。
+# levels 只管接的時候。接了以後升幾級都能繼續做、照樣領經驗。
+name: 高階訓練 克魔島
+levels: [60, 69]
+script: npc/re/quests/eden/eden_quests.txt
+more_scripts: [npc/re/quests/eden/eden_common.txt]
+quest_ids: [7214, 7215, 7216, 7217, 7218]
+never_sell: [18514, 2571, 2473, 15031, 1197, 13434, 13066, 1289, 1391, 1434, 1658, 16014, 18106, 1583, 1931, 1986, 13114, 1831, 13310, 26101]  # 裝備一個角色只發一次，賣掉就沒了
+join: true
+exp: [30000, 30000]
+reward: [{item: 18514, count: 1}, {item: 2571, count: 1}, {item: 2473, count: 1}, {item: 15031, count: 1}]  # 再加一把武器
+# 武器照職業給一把，名稱和能力看 566 §5.3。
+weapons: [1197, 13434, 1434, 13066, 1289, 16014, 1391, 1658, 1583, 1831, 18106, 1931, 1986, 13310, 13114, 26101]
+# 裝備在身上就證明課和裝備都拿到了。
+done: {has: {18514: 1}}
+finished:
+- {zh: 我給你的裝備可以強化, en: You can strengthen the equipment that I gave you.}
+- {zh: 我可以給你裝備，但沒辦法幫你強化, en: "I can give you the gear but I can't strengthen it for you."}
+steps:
+- when: {quest: 7217, has: {7196: 5, 7100: 7}}
+  do: talk
+  npc: {name: 羅梅歐, map: um_fild01, x: 34, y: 280}
+  nearest_town: um_fild01  # 落點 35,276 就在他旁邊
+  next: {quest: 7218}
+  source: eden_quests.txt:3026-3040
+- when: {quest: 7217}  # 任務視窗的中文寫彈弓 10、護肩 10，是舊資料；腳本只收護肩 5、葉子 7
+  do: gather
+  items:
+  - item: 7196  # 木製護肩
+    count: 5
+    from:
+    - {monster: 1499, name: 伍坦戰士, map: um_fild02, amount: 68, chance_pct: 20, level: 67}
+    - {monster: 1499, name: 伍坦戰士, map: um_fild01, amount: 16, chance_pct: 20, level: 67}
+    - {monster: 1499, name: 伍坦戰士, map: um_fild03, amount: 20, chance_pct: 20, level: 67}
+    shop: ~
+  - item: 7100  # 尖銳的葉子
+    count: 7
+    from:
+    - {monster: 1493, name: 森林妖姬, map: um_fild01, amount: 97, chance_pct: 15, level: 68}
+    shop: ~
+- when: {quest: 7216, hunted: true}
+  do: talk
+  npc: {name: 羅梅歐, map: um_fild01, x: 34, y: 280}
+  nearest_town: um_fild01  # 落點 35,276 就在他旁邊
+  next: {quest: 7217}
+  source: eden_quests.txt:2988-3013
+- when: {quest: 7216}  # 任務視窗的中文寫 30 隻，伺服器算 10 隻
+  do: gather
+  items:
+  - {kill: 1278, quest: 7216, count: 10, from: [{map: beach_dun2}]}
+- when: {quest: 7215, hunted: true}
+  do: talk
+  npc: {name: 羅梅歐, map: comodo, x: 173, y: 354}
+  nearest_town: beach_dun2  # 從洞穴的落點往南走十二格就是克魔島北門，比從城裡走近
+  next: {quest: 7216}
+  source: eden_quests.txt:2927-2953
+- when: {quest: 7215}
+  do: gather
+  items:
+  - {kill: 1278, quest: 7215, count: 3, from: [{map: beach_dun2}]}
+- when: {quest: 7214}
+  do: talk
+  npc: {name: 羅梅歐, map: comodo, x: 173, y: 354}
+  nearest_town: beach_dun2  # 從洞穴的落點往南走十二格就是克魔島北門，比從城裡走近
+  next: {quest: 7215}
+  source: eden_quests.txt:2898-2925
+- when: {quest: 7218}
+  do: talk
+  npc: {name: 伊甸園教官 晤勒, map: moc_para01, x: 23, y: 35}
+  nearest_town: prontera
+  next: {no_quest: true, order: 10}
+  source: eden_quests.txt:2574-2593
+- when: {no_quest: true, order: 10, lacks: {18514: 1, 2571: 1, 2473: 1, 15031: 1, 1197: 1, 13434: 1, 13066: 1, 1289: 1, 1391: 1, 1434: 1, 1658: 1, 16014: 1, 18106: 1, 1583: 1, 1931: 1, 1986: 1, 13114: 1, 1831: 1, 13310: 1, 26101: 1}, region: {map: moc_para01, x: [12, 57], y: [10, 39]}}
+  jobs: [Knight, Crusader, Wizard, Sage, Priest, Monk, Hunter, Bard, Dancer, Blacksmith, Alchemist, Assassin, Rogue, Super_Novice]
+  jobs_only: [Novice, Novice_High, Ninja, Gunslinger, Star_Gladiator, Soul_Linker, Summoner]
+  do: talk
+  npc: {map: moc_para01, x: 47, y: 39}
+  nearest_town: prontera
+  answers:
+  - {zh: 進去。, en: Enter.}
+  next: {map: moc_para01, at: [106, 14]}
+  source: eden_common.txt:320-342
+# 領裝備。四件防具和十六把武器一件都沒有才去，有任何一件就是領過了。
+# 發的東西：伊甸園圓帽Ⅱ、斗篷Ⅱ、短靴Ⅳ、制服Ⅳ，加上選一把武器（各職業的選單不一樣）。
+# jobs：這些職業和他們之後的職業。jobs_only 是只有這個職業本身，轉成日影忍者、月影忍者、叛亂者、拳皇、獵靈士、魂靈師就領不到了。
+# 一轉的人他會說「出了點問題」，什麼都不給，狀態也不變，二轉以後再來就好。
+- when: {no_quest: true, order: 10, lacks: {18514: 1, 2571: 1, 2473: 1, 15031: 1, 1197: 1, 13434: 1, 13066: 1, 1289: 1, 1391: 1, 1434: 1, 1658: 1, 16014: 1, 18106: 1, 1583: 1, 1931: 1, 1986: 1, 13114: 1, 1831: 1, 13310: 1, 26101: 1}}
+  do: talk
+  jobs: [Knight, Crusader, Wizard, Sage, Priest, Monk, Hunter, Bard, Dancer, Blacksmith, Alchemist, Assassin, Rogue, Super_Novice]
+  jobs_only: [Novice, Novice_High, Ninja, Gunslinger, Star_Gladiator, Soul_Linker, Summoner]
+  npc: {name: 米賀爾, map: moc_para01, x: 111, y: 83}
+  nearest_town: prontera
+  needs_room: {slots: 5}
+  answers:
+  - {zh: 給我新裝備。, en: Give me new equipment.}
+  - {zh: 我有空間。, en: I have free space.}
+  # 武器照 ro_agent/builds 的預設流派選。沒列的職業（流氓、巫師、獵人、超級初學者、槍手、拳聖、召喚師）沒得選，直接給。
+  - {zh: 伊甸園團雙手劍 III, en: Eden Group Slayer III, jobs: [Knight]}
+  - {zh: 伊甸園團長矛 I, en: Eden Group Spear I, jobs: [Crusader]}
+  - {zh: 伊甸園團卡塔勒拳刃 I, en: Eden Group Katar I, jobs: [Assassin]}
+  - {zh: 伊甸園團斧頭 I, en: Eden Group Axe I, jobs: [Blacksmith, Alchemist]}
+  - {zh: 伊甸園團法杖 III, en: Eden Group Staff III, jobs: [Sage, Priest, Soul_Linker]}
+  - {zh: 伊甸園團拳套 I, en: Eden Group Knuckles I, jobs: [Monk]}
+  - {zh: 伊甸園團吉他 I, en: Eden Group Guitar I, jobs: [Bard]}
+  - {zh: 伊甸園團鞭子 I, en: Eden Group Whip I, jobs: [Dancer]}
+  - {zh: 伊甸園團短劍 III, en: Eden Group Dagger III, jobs: [Ninja]}
+  told:  # 已經領過、後來賣掉了，不會再給
+  - {zh: 我給你的裝備可以強化, en: You can strengthen the equipment that I gave you., order: 99}
+  - {zh: 我可以給你裝備，但沒辦法幫你強化, en: "I can give you the gear but I can't strengthen it for you.", order: 99}
+  gives: [{item: 18514, count: 1}, {item: 2571, count: 1}, {item: 2473, count: 1}, {item: 15031, count: 1}]
+  next: {has: {18514: 1}}
+  source: eden_quests.txt:3741-3745,3891-4001
+- when: {no_quest: true, order: 0}
+  do: talk
+  npc: {name: 伊甸園教官 晤勒, map: moc_para01, x: 23, y: 35}
+  nearest_town: prontera
+  answers:  # 第一次來、上過前面的課，問法不同，所以全部寫上
+  - {zh: 你在這裡做什麼？, en: "What are you doing here?"}
+  - {zh: 好，我試試看。, en: "Okay, I'll try."}
+  - {zh: 我想開始訓練。, en: I want to start training.}
+  - {zh: 我是來接受更多訓練的。, en: I came for more training.}
+  - {zh: 我想繼續訓練。, en: I want to continue training.}
+  told:  # 這門課已經交過了才會說
+  - {zh: 第 2 階段的訓練任務從等級 70 開始, en: "2nd stage training missions start at level 70.", order: 10}
+  next: {quest: 7214}
+  source: eden_quests.txt:2478-2538,2594-2647

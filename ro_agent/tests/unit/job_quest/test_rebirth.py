@@ -3,61 +3,16 @@ all of it is there again afterwards. The way there is a maze whose exits lead so
 
 from __future__ import annotations
 
-from dataclasses import dataclass, replace
+from dataclasses import replace
 from pathlib import Path
 
-from course_world import CourseWorld, Run
+from course_world import CourseWorld
+from juno_world import DONATION, Juno, book, run
 from quest_world import PRESETS
 
 from ro_agent.behavior.planner import RulePlanner
-from ro_agent.engine.types import ActionKind, BagItem, Cell, Quest
-from ro_agent.sources.mock_town import ARROW, BOW, CATEGORIES, FIELD, JELLOPY, PLACES, WEIGHTS
-from ro_agent.telemetry.purse import PurseFile
-
-DONATION = 1_285_000
-VALKYRIE = ("valkyrie", 48, 86)
-# npc/warps/cities/yuno.txt: the exit of each room to where it may lead.
-MAZE: dict[Cell, tuple[Cell, ...]] = {
-    (153, 141): ((192, 102), (145, 82)),
-    (165, 102): ((192, 102), (145, 82)),
-    (136, 71): ((181, 112), (16, 185), (176, 48)),
-    (176, 52): ((181, 94), (176, 13), (136, 75)),
-}
-
-
-@dataclass
-class Juno(CourseWorld):
-    """The purse, the maze and the Valkyrie as the server has them."""
-
-    sent_away: int = 0
-    rooms: int = 0
-
-    def go_on(self, at: int) -> None:
-        step = self.quest.steps[at]
-        me, place = self.me, step.npcs[0]
-        if step.cost:
-            assert (me.zeny or 0) >= DONATION
-            self.me = replace(me, zeny=(me.zeny or 0) - DONATION)
-        if place == VALKYRIE:
-            burdens = (self.bag, me.zeny, me.weight, me.mounts, me.falcon, self.has_cart, me.skill_points)
-            if any(burdens):
-                self.sent_away += 1
-                self.enter("yuno_in02", (93, 205), expected=False)
-                return
-        super().go_on(at)
-        if place[0] == "yuno_in05" and place[1:] in MAZE:
-            self.rooms += 1
-            self.enter("yuno_in05", self.random.choice(MAZE[place[1:]]), expected=False)
-
-
-# What she gives: a knife and a shirt.
-GIFTS = {1202: 2, 2302: 16}
-
-
-def run(folder: Path, change: object = None, purse: PurseFile | None = None) -> Run:
-    for item_id, place in GIFTS.items():
-        CATEGORIES[item_id], PLACES[item_id] = "equipment", place
-    return Run(folder, "rebirth", 0, change, world=Juno, purse=purse)  # type: ignore[arg-type]
+from ro_agent.engine.types import ActionKind, BagItem, Quest
+from ro_agent.sources.mock_town import ARROW, BOW, CATEGORIES, FIELD, JELLOPY, WEIGHTS
 
 
 async def test_all_is_left_behind_and_the_money_comes_back(tmp_path: Path) -> None:
@@ -96,26 +51,19 @@ async def test_a_new_start_on_the_way_still_brings_the_money_back(tmp_path: Path
         world.bank = 7_000_000
         world.me = replace(world.me, zeny=DONATION + 60_000)
 
-    purse = PurseFile(tmp_path, lambda: "here:7900")
-    r = run(tmp_path, rich, purse)
+    keep = book(tmp_path)
+
+    def banked() -> int:
+        return (keep.load(r.world.me.name or "") or {}).get("banked", 0)
+
+    r = run(tmp_path, rich, keep)
     await r.until(lambda: any(kind is ActionKind.BANK_DEPOSIT for kind, _ in r.world.done))
-    await r.until(lambda: r.world.me.map != "prontera" and purse.load(r.world.me.name or "") > 0)
+    await r.until(lambda: r.world.me.map != "prontera" and banked() > 0)
     # All that the program had in mind is gone, as after a new start.
-    r.controller._planner = RulePlanner(PurseFile(tmp_path, lambda: "here:7900"))
+    r.controller._planner = RulePlanner(book(tmp_path))
     await r.until(r.changed)
     await r.until(lambda: r.world.bank == 7_000_000)
-    await r.until(lambda: purse.load(r.world.me.name or "") == 0)
-
-
-def test_the_purse_keeps_servers_and_characters_apart(tmp_path: Path) -> None:
-    here, there = (PurseFile(tmp_path, lambda at=at: at) for at in ("a:1", "b:1"))  # type: ignore[misc]
-    here.save("甲", 500)
-    here.save("乙", 7)
-    assert (here.load("甲"), here.load("乙"), there.load("甲")) == (500, 7, 0)
-    here.save("甲", 0)
-    assert (here.load("甲"), here.load("乙")) == (0, 7)
-    (tmp_path / "bank.json").write_text("{half", encoding="utf-8")
-    assert here.load("乙") == 0
+    await r.until(lambda: banked() == 0)
 
 
 async def test_what_no_storage_takes_is_told_by_name(tmp_path: Path) -> None:

@@ -10,7 +10,7 @@ from __future__ import annotations
 
 from typing import Final
 
-from ro_agent.behavior.memory import CASTS
+from ro_agent.behavior.memory import CASTS, Memory
 from ro_agent.behavior.situation import FIST, Hold, Outcome, Situation
 from ro_agent.engine.types import ActionKind, JsonValue, Priority
 from ro_agent.rules.names import id_of
@@ -25,7 +25,7 @@ TOO_LATE_MS = 150
 def into_the_bolt(s: Situation) -> Outcome:
     """While our own bolt is being cast."""
     rule = next((r for r in s.config.attack_skills if id_of(s.profile.names, "skill", r.skill) == FIST), None)
-    skill = next((k for k in s.frame.skills if k.skill_id == FIST and k.level > 0), None)
+    skill = s.learned(FIST)
     bolt, ends = s.me.cast_skill, s.me.cast_ends_at_ms
     if not s.me.casting or bolt not in BOLTS or rule is None or skill is None or not is_due(s):
         return None
@@ -37,16 +37,23 @@ def into_the_bolt(s: Situation) -> Outcome:
         return None
     if any(t.kind in CASTS and t.args.get("skill_id") == FIST for t in s.context.open_tickets):
         return Hold(f"等{label}接進詠唱")
-    s.memory.fist = bolt, s.now
     args: dict[str, JsonValue] = {"skill_id": FIST, "level": skill.level, "target": "self"}
     why = f"接進正在詠唱的{s.label('skill', bolt)}，之後普攻就帶這招的傷害"
     cost = {"sp": skill.sp_cost}
-    return s.intent(ActionKind.CAST_UNIT, args, Priority.COMBAT, f"{label} Lv{skill.level}", why, source, cost)
+    now = s.now
+
+    def holds_it(memory: Memory) -> None:
+        memory.fist = bolt, now
+
+    out = s.intent(ActionKind.CAST_UNIT, args, Priority.COMBAT, f"{label} Lv{skill.level}", why, source, cost)
+    return s.once_sent(out, holds_it)
 
 
 def is_due(s: Situation) -> bool:
-    """Nothing is in our hands, or a bolt of the target's own element. Which bolt it was, only our memory knows."""
+    """Nothing is in our hands, or a bolt of the target's own element. Which bolt it was, only our memory knows; after a
+    new start it does not, and whoever may shrug it off gets a new one. Seen live: a sorcerer struck a fire fox 84 times
+    with a Fire Bolt in the hands, for nothing, until the SP were gone."""
     if not s.fist_is_on:
         return True
-    held = s.memory.fist
-    return held is not None and s.target is not None and BOLTS[held[0]] == s.target.unit.element
+    held, element = s.memory.fist, s.target.unit.element if s.target is not None else None
+    return element in BOLTS.values() if held is None else BOLTS[held[0]] == element

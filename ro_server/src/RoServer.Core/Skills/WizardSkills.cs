@@ -220,7 +220,7 @@ public static class WizardSkills
         public static void Estimation(MapInstance map, Player sd, Mob md)
         {
             var data = map.Data!;
-            var est = data.Battle.Get("estimation_type", 3);
+            var est = data.Battle.Get("sense_type", 3);
             var s = md.Status;
             int Attr(int ele) => Math.Max(data.AttrFix.Get(s.EleLv, ele, s.DefEle), 0); // negatives show as 255-fix
             var packet = new ZcMonsterInfo

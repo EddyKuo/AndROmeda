@@ -170,9 +170,9 @@ steps:
        note: "都是不死 1，火、聖屬性有利"}
      - {item: 1001, name: "星星的粉末", count: 2,
        from: [{monster: 1165, name: "泥人", map: moc_fild16, amount: 130, chance_pct: 1}],
-       shop: ~,
+       shop: {name: 鍊金術師艾爾, map: paramk, x: 80, y: 104, menu: 2, market: true},
        note: "這一組最難的材料，要 2 個，平均打 200 隻。泥人是地 3，火屬性有利。白幽靈（1179，gl_sew01）有 0.75%，但那張圖有 100 級以上的主動怪，不排進來。
-         週三以外伊甸園市集 paramk 80,104 也賣，限量 10,000z（進場方法見檔案最後的 hard）"}
+         伊甸園市集的艾爾一個賣 10,000z，每天限量，週三休息。錢有兩倍以上才買，不然自己打"}
 - when: {quest: 2005}
   do: gather
   items:
@@ -184,7 +184,7 @@ steps:
        shop: ~}
      - {item: 990, name: "火靈礦石", count: 2,
        from: [{monster: 1085, name: "紅菇", map: moc_fild13, amount: 13, chance_pct: 5}, {monster: 1085, name: "紅菇", map: ein_fild08, amount: 13, chance_pct: 5}, {monster: 1085, name: "紅菇", map: ein_fild09, amount: 13, chance_pct: 5}],
-       shop: ~,
+       shop: {name: 鍊金術師艾爾, map: paramk, x: 80, y: 104, menu: 2, market: true},
        note: "紅菇是固定不動的植物，每下只扣 1、共 5 滴血，ein_fild 每 120 秒重生、moc_fild13 每 180 秒。moc_fild18 的蠍子（怪物編號 1001）也有 0.35%"}
      - {item: 1003, name: "煤礦", count: 1,
        from: [{monster: 1169, name: "邪骸礦工", map: mjo_dun03, amount: 78, chance_pct: 1}, {monster: 1121, name: "基爾瑟", map: mjo_dun02, amount: 41, chance_pct: 0.75}, {monster: 1169, name: "邪骸礦工", map: mjo_dun02, amount: 23, chance_pct: 1}],
@@ -380,9 +380,7 @@ needs:
 - attack_plants        # 只有抽到 2005 這組、要打紅菇拿火靈礦石時才需要
 hard: 沒有試煉場、陷阱、聊天室，也不用打字，全部可以自動。
   最花時間的是抽到 2004（星星的粉末 2 個，掉率 1% 以下）和 2005（煤礦 1%）。武器要 24,000～51,000z，開始前先存到 70,000z。
-  稀有材料的備案是伊甸園市集：各城鎮的伊甸園傳送師 → moc_para01 31,14，先找 27,35 萊茵伊貝努勒入會（要打兩次名字），
-  從 47,39 的門選「進去。」→ 106,14 → 106,38 市集人員 → paramk。塔伊旁的 80,104 賣星星的粉末和火靈礦石，各 10,000z、限量、週三休息。
+  星星的粉末和火靈礦石，錢夠的話 agent 會去伊甸園市集買（各 10,000z，限量，週三休息）。
 unsure:
 - "unsure: 掉率用 rathena 資料庫的值，沒有確認 ro_server 執行時有沒有另外的倍率或等級差修正。"
 - "unsure: 站在 (14,24) 點櫃台後的阿特阿伊健是用地圖格算出來的（距離 4 格），沒有實際點過。"
-- "unsure: 伊甸園市集的路線和庫存只讀過腳本，沒有走過。"

@@ -2,7 +2,8 @@
 #include "windows/social_data.hpp"
 
 #include "windows/misc_windows.hpp"
-#include "windows/item_tooltip.hpp" // strip_links
+#include "windows/item_source.hpp"
+#include "windows/item_tooltip.hpp" // strip_links, option_lines
 
 #include <algorithm>
 #include <ctime>
@@ -125,7 +126,7 @@ void ItemInfoWindow::refresh(const WindowContext& ctx, const PartialsDb& db) {
         const std::size_t elem_id = element < 5 ? elements[element] : 450;
         const std::uint32_t maker = std::uint32_t(item_.cards[3]) << 16 | item_.cards[2];
         std::string owner = ctx.social->char_name(maker);
-        if (owner.empty()) owner = "Unknown";
+        if (owner.empty()) owner = "不明";
         name = (very_id ? ctx.social->msg(very_id, "") : std::string{}) + " " + owner + ctx.social->msg(elem_id, "") + " " + name;
     }
     std::string description = info ? (known ? info->description : info->unid_description) : std::string{};
@@ -143,6 +144,13 @@ void ItemInfoWindow::refresh(const WindowContext& ctx, const PartialsDb& db) {
                                                         })) {
             sockets += "^ffd070" + item_tooltip::socket_title(socket) + "^000000\n";
             for (const auto& effect : socket.effects) sockets += effect + "\n";
+            sockets += "\n";
+        }
+        // Its random options after the cards, as in the hover box.
+        const auto options = item_tooltip::option_lines(item_tooltip::source_of(item_).options, [&](int id) { return db.option(id); });
+        if (!options.empty()) {
+            sockets += "^ffd070" + std::string(item_tooltip::options_title) + "^000000\n";
+            for (const auto& option : options) sockets += option + "\n";
             sockets += "\n";
         }
         description = sockets + description;
@@ -277,7 +285,7 @@ void WhisperBox::refresh(const TextRenderer& text) {
     drawn = version;
     constexpr int w = 280, h = 156, line_h = 15, input_h = 20;
     // WhisperBox.js: title "With <name>" (" (Friend)" for friends).
-    auto& out = panel.begin(text, w, h, "與 " + with + " 密語", "");
+    auto& out = panel.begin(text, w, h, "與 " + with + " 的悄悄話", "");
     const int body_top = title_h + 2, body_bottom = h - input_h - 8;
     fill(out, 2, body_top, w - 4, body_bottom - body_top, ro::Rgba{16, 18, 26, 200});
     // Wrapped lines, newest at the bottom.

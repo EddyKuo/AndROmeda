@@ -1,4 +1,4 @@
-"""What the words of ``auto_use`` mean that name more than one thing (265 §5.25), and what gives back what."""
+"""What the words of ``auto_use`` mean that name more than one thing (265 §5.26), and what gives back what."""
 
 from __future__ import annotations
 
@@ -34,6 +34,20 @@ def members(ref: object, *, hp: bool = True, sp: bool = True) -> list[int] | Non
 def statuses_of(item_id: int | None) -> tuple[int, ...]:
     """What an item puts on whoever takes it."""
     return GIVES.get(item_id, ()) if item_id is not None else ()
+
+
+# Neither a status nor a healing: it stands on the ground, and is not cast again while we are in one.
+SAFETY_WALL = 12
+
+
+# Whoever wears one of these goes on casting under blows (rathena db/re, ``bonus bNoCastCancel`` without a condition):
+# Orleans's Gown, the All In One Rings, the Eden Group's rings and a few of events; and the cards of the Phen, the
+# Bloody Butterfly, the Sweet Nightmare and the Coyote.
+UNSHAKEN_GEAR = frozenset(
+    {2365, 2741, 2834, 2841, 2939, 5673, 5968, 15074, 18564, 19282, 28551, 32202}
+    | {450191, 450417, 490122, 490124, 490126, 490128}
+)
+UNSHAKEN_CARDS = frozenset({4077, 4327, 27101, 27179})
 
 
 def refills(skill_id: int | None, *, hp: bool, sp: bool) -> bool:

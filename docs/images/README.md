@@ -94,6 +94,7 @@
 | `agent_log.png` | 紀錄頁 |
 | `agent_items.png` | 物品頁 |
 | `agent_settings.png` | 設定頁 |
+| `agent_panel.png` | 遊戲裡的面板，2026-12-29 在測試伺服器截的：神官正要轉職，出門前先買裝備 |
 
 `jobs/` 是轉職圖文指南的截圖，由程式產生，見 [jobs/README.md](jobs/README.md)。
 

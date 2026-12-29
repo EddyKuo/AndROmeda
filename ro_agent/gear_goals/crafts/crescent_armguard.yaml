@@ -1,0 +1,20 @@
+# 忍者村的防具師傅：狐狸圖騰護腕（店裡 40,000）和 100 個水晶碎片換上弦月圖騰護腕（防禦 45，一個洞，精煉後減攻擊延遲）。
+# 不收錢。100 級的日影／月影忍者才能戴。
+name: 忍者村的上弦月圖騰護腕
+item: 2173
+jobs: [KagerouOboro]
+base_level: 100
+script: npc/re/quests/ninja_quests.txt
+steps:
+- when: {has: {2171: 1, 7321: 100}}
+  do: talk
+  npc: {map: que_ng, x: 21, y: 72}
+  nearest_town: einbroch
+  answers:
+  - {zh: 合成防具。, en: Combine armor.}
+  - {zh: "上弦月圖騰護腕[1]", en: "Crescent Armguard[1]"}
+- when: {}
+  do: gather
+  items:
+  - {item: 2171, count: 1}  # 狐狸圖騰護腕
+  - {item: 7321, count: 100}  # 水晶碎片

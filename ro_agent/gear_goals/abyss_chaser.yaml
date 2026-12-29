@@ -1,0 +1,190 @@
+# 深淵追跡者：盜賊 → 流氓 → 轉生 → 神行太保 → 魅影追蹤者 → 深淵追跡者。格式見 README.md。
+# 一路短劍加盾。算過的每秒傷害和查過的攻略在 docs/2-dev/28-agent-testing/results/career-thief.md。
+career: 深淵追跡者
+styles: [匕首]
+shared:                   # shared/ 裡大家共用的目標
+  - { of: noblesse_attack, styles: [匕首, 弓箭] }
+  - { of: noblesse_magic, styles: [魔法] }
+  - zombie_hat
+  - { of: illusion_ring, styles: [匕首] }
+  - { of: round_buckler, styles: [匕首] }
+goals:
+  # --- 盜賊到二轉：短劍 ---
+  - from: 26
+    slot: right_hand
+    item: 13050         # P.短劍 I
+    get:
+      - { quest: 伊甸園訓練二 征服殭屍洞 }
+      - { quest: 伊甸園訓練二 征服螞蟻地獄 }
+    why: 攻擊 124，初學者短劍的兩倍；同級商店貨長柄短劍 105 要 43,000（iRO Wiki Thief、Rogue，2026-12-29 讀）
+  - from: 40
+    slot: right_hand
+    item: 13051         # P.短劍 Ⅱ
+    get:
+      - { quest: 伊甸園訓練三 征服獸人村 }
+      - { quest: 伊甸園訓練三 征服獸人迷宮 }
+      - { quest: 伊甸園訓練三 征服海底都市 }
+    why: 攻擊 158，比 49,000 Zeny 的大馬士革短劍（118）高得多，不花錢
+  - from: 60
+    slot: right_hand
+    item: 13066         # P.短劍 Ⅲ
+    get:
+      - { quest: 高階訓練 克魔島 }
+      - { quest: 高階訓練 克雷斯特漢姆古城 }
+      - { quest: 高階訓練 艾音布羅克 }
+      - { quest: 高階訓練 拉赫冰穴 }
+      - { quest: 高階訓練 異界 }
+    why: 攻擊 165，後面幾門課還會強化（ATK +3% 起）；單人拿得到的短劍沒有更高的，齒輪短劍（142[1]）要打 134 級的怪 0.05%
+  - from: 150
+    slot: right_hand
+    item: 13027         # 解剖刀[3]
+    styles: [匕首]
+    refine: 4
+    cards: [4092, 4092, 4092]   # 邪骸礦工卡片
+    get:
+      - { drop: 1771, map: ra_san01, most_hours: 40 }
+    card_from:
+      - { drop: 1169, map: mjo_dun03, from: 145, most_hours: 60 }
+    why: "三個洞插滿邪骸礦工卡片（每張對中型怪傷害 +15%、攻擊 +5）以後比沒有洞的 P.短劍Ⅲ 多 27%，插滿以前少 5%。潘貝勒克掉 0.03%，1 倍平均打 32 小時；卡片會自己去妙勒尼廢礦 3 樓打，一張 35 小時上下（ro-agent 的傷害算式和 1 倍時數，見 docs/5-research/506；rAthena item_db_equip.yml、mob_db.yml）"
+  - from: 100
+    slot: right_hand
+    item: 18145         # 巡守隊天弓[2]
+    styles: [弓箭, 魔法]
+    refine: 5
+    cards: [4092, 4092]   # 邪骸礦工卡片
+    get:
+      - { drop: 3736, map: rockrdg1, most_hours: 6 }
+    card_from:
+      - { drop: 1169, map: mjo_dun03, from: 145, most_hours: 60 }
+    why: "攻擊 140，每 20 DEX 弓的傷害再 +5%，兩個洞，比 P.弓 Ⅱ 多四成。草寇 103 級、掉 0.5%，1 倍平均打 2 小時（ro-agent 的傷害算式和 1 倍時數，見 docs/5-research/506；rAthena item_db_equip.yml、mob_db.yml）。145 級起兩個洞各插一張邪骸礦工卡片：每張對中型怪傷害 +15%、攻擊 +5，會自己去妙勒尼廢礦 3 樓打，1 倍平均一張 35 小時上下，之後到 200 級傷害共多兩成"
+  - from: 20
+    slot: left_hand
+    item: 2101          # 鐵盾
+    get:
+      - { buy: true, zeny: 500 }
+    why: 防禦 20 只要 500，拿短劍時左手空著
+  - from: 45
+    slot: left_hand
+    item: 2103          # 圓盾
+    refine: 4
+    get:
+      - { buy: true, zeny: 14000 }
+    why: 防禦 40，商店裡盜賊系能拿的盾就這個最硬；+4 以內不會壞
+  # --- 共用：伊甸園的整套裝備，不花錢、沒有重量，做任務還會給經驗 ---
+  - from: 1
+    slot: armor
+    item: 2305          # 冒險衣
+    get:
+      - { buy: true, zeny: 1000 }
+    why: 防禦 20 只要 1,000，伊甸園制服拿到前先穿（rAthena item_db_equip.yml、shops.txt）
+  - from: 12
+    slot: armor
+    item: 15009         # 伊甸園制服 I
+    get:
+      - { quest: 伊甸園訓練一 征服沙漠 }
+      - { quest: 伊甸園訓練一 征服地下水道 }
+    why: 防禦 35，等於 10,000 Zeny 的大衣，不花錢（docs/5-research/56-eden-quests/566）
+  - from: 26
+    slot: armor
+    item: 15010         # 伊甸園制服 Ⅱ
+    get:
+      - { quest: 伊甸園訓練二 征服殭屍洞 }
+      - { quest: 伊甸園訓練二 征服螞蟻地獄 }
+    why: 防禦 46；商店裡更硬的鋼鐵鎖子甲要 65,000，盜賊也穿不了（同上）
+  - from: 40
+    slot: armor
+    item: 15011         # 伊甸園制服 Ⅲ
+    get:
+      - { quest: 伊甸園訓練三 征服獸人村 }
+      - { quest: 伊甸園訓練三 征服獸人迷宮 }
+      - { quest: 伊甸園訓練三 征服海底都市 }
+    why: 防禦 58，比盜賊之衣（防禦 40，74,000 Zeny）好，不花錢（同上）
+  - from: 60
+    slot: armor
+    item: 15031         # 伊甸園制服 Ⅳ
+    get: &high
+      - { quest: 高階訓練 克魔島 }
+      - { quest: 高階訓練 克雷斯特漢姆古城 }
+      - { quest: 高階訓練 艾音布羅克 }
+      - { quest: 高階訓練 拉赫冰穴 }
+      - { quest: 高階訓練 異界 }
+    why: 防禦 70、HP +500；一路到 200 級，單人拿得到的鎧甲裡沒有更好的（骷髏鎧甲防禦 60，139 級的怪 0.5%）
+  - from: 1
+    slot: shoes
+    item: 2403          # 長靴
+    get:
+      - { buy: true, zeny: 3500 }
+    why: 防禦 10，伊甸園短靴拿到前先穿（shops.txt）
+  - from: 12
+    slot: shoes
+    item: 2456          # 伊甸園短靴 I
+    get:
+      - { quest: 伊甸園訓練一 征服沙漠 }
+      - { quest: 伊甸園訓練一 征服地下水道 }
+    why: 和制服一起給，防禦 14
+  - from: 26
+    slot: shoes
+    item: 2457          # 伊甸園短靴 Ⅱ
+    get:
+      - { quest: 伊甸園訓練二 征服殭屍洞 }
+      - { quest: 伊甸園訓練二 征服螞蟻地獄 }
+    why: 和制服一起給，防禦 16
+  - from: 40
+    slot: shoes
+    item: 2458          # 伊甸園短靴 Ⅲ
+    get:
+      - { quest: 伊甸園訓練三 征服獸人村 }
+      - { quest: 伊甸園訓練三 征服獸人迷宮 }
+      - { quest: 伊甸園訓練三 征服海底都市 }
+    why: 和制服一起給，防禦 18，比戰士長靴（16，18,000 Zeny）好
+  - from: 60
+    slot: shoes
+    item: 2473          # 伊甸園短靴 Ⅳ
+    get: *high
+    why: 防禦 20、AGI 和 VIT 各 +1，HP 恢復 +28%
+  - from: 12
+    slot: garment
+    item: 2560          # 伊甸園斗篷
+    get:
+      - { quest: 伊甸園訓練一 征服沙漠 }
+      - { quest: 伊甸園訓練一 征服地下水道 }
+    why: 防禦 14，無屬性攻擊少 10%；32,000 Zeny 的斗篷才 13
+  - from: 60
+    slot: garment
+    item: 2571          # 伊甸園斗篷 Ⅱ
+    get: *high
+    why: 防禦 18、迴避 +12，無屬性攻擊少 10%
+  - from: 12
+    slot: head_top
+    item: 5583          # 伊甸園圓帽
+    refine: 4
+    get:
+      - { quest: 伊甸園訓練一 征服沙漠 }
+      - { quest: 伊甸園訓練一 征服地下水道 }
+    why: 防禦 5，是伊甸園這一套裡唯一能精煉的；+4 以內不會壞
+  - from: 60
+    slot: head_top
+    item: 18514         # 伊甸園圓帽 Ⅱ[1]
+    refine: 4
+    get: *high
+    why: 防禦 5 又有一洞，打怪時有機會 ATK +10；+4 以內不會壞
+
+  # ---- 100 級起：貴族鎧甲，其他幾件在 shared/ ----
+  - from: 100
+    slot: armor
+    item: 450034         # 貴族致命威脅戰袍[1]
+    styles: [匕首, 弓箭]
+    refine: 4
+    cards: [4031]         # 大嘴鳥卡片：HP 多 10%，練功時撿到才插
+    get:
+      - { barter: 貴族裝備 }
+    why: 防禦 70、攻擊 +50；伊甸園制服Ⅳ 防禦 70，不加攻擊（rAthena db/re/item_db_equip.yml，讀 2026-12-29）
+  - from: 100
+    slot: armor
+    item: 450035         # 貴族自動魅影念咒戰袍[1]
+    styles: [魔法]
+    refine: 4
+    cards: [4031]         # 大嘴鳥卡片：HP 多 10%，練功時撿到才插
+    get:
+      - { barter: 貴族裝備 }
+    why: 防禦 70、魔攻 +50，一套再加魔攻 2%、HP 5%；伊甸園制服Ⅳ 防禦 70，不加攻擊（rAthena db/re/item_db_equip.yml、item_combos.yml，讀 2026-12-29）

@@ -20,18 +20,19 @@ from __future__ import annotations
 from collections.abc import Mapping
 
 from ro_agent.behavior import growth
-from ro_agent.behavior.memory import TOO_OFTEN_DRY, Company
-from ro_agent.behavior.monsters import map_key
-from ro_agent.behavior.sights import cell_of, friends, is_dead, is_elsewhere, unit_of
+from ro_agent.behavior.memory import TOO_OFTEN_DRY, Company, Memory
 from ro_agent.behavior.situation import Halt, Hold, Outcome, Situation
 from ro_agent.behavior.town import areas, departure, travel, warper
 from ro_agent.behavior.town.places import Place, parse_place
+from ro_agent.behavior.until import forget
 from ro_agent.config.models import Party
 from ro_agent.config.routes import FIGHT, HEAL, LEAD, PARTS, fitting, part_of
+from ro_agent.engine.leader import cell_of, friends, is_dead, is_elsewhere, unit_of
 from ro_agent.engine.types import ActionKind, Intent, JsonValue, PartyInfo, PartyMember, Priority, SourceRef
-from ro_agent.rules import gates
+from ro_agent.rules import gates, map_names
 from ro_agent.rules.first_jobs import NOVICES
 from ro_agent.rules.geometry import square_distance
+from ro_agent.rules.names import map_key
 from ro_agent.rules.roles import RAISERS, role_of
 
 # clif_parse_CreateParty2 (rathena map/clif.cpp) asks for this level of the basic skill.
@@ -155,7 +156,7 @@ def _see(s: Situation) -> None:
     mine, info = part_in(s), s.frame.party_info
     if party is None or mine is None:
         if us.part is not None:
-            s.memory.company = Company()
+            forget(us, "party")
         return
     if info is None or s.frame.party is None:
         return
@@ -182,15 +183,8 @@ def _see(s: Situation) -> None:
     if us.strayed_ms is not None and s.now - us.strayed_ms >= STRAYED_MS:
         together = False
     if (mine if together else None) != us.part:
-        s.memory.company = us = Company(
-            mine if together else None,
-            us.seen_ms,
-            us.alone_until_ms,
-            strayed_ms=us.strayed_ms,
-            apart=us.apart,
-            left_at=us.left_at,
-            left_ms=us.left_ms,
-        )
+        forget(us, "part")
+        us.part = mine if together else None
     if us.part is not None:
         _see_others(s, us, others)
 
@@ -243,7 +237,7 @@ def hunts_there(s: Situation, m: PartyMember) -> bool:
         return True
     if map_key(m.map) not in warper.NEAR:
         return any(map_key(m.map) == map_key(stage.map) or not stage.map for stage in stages)
-    ours = fitting(stages, weakest(s) or 0, {}, "")
+    ours = fitting(stages, weakest(s) or 0)
     return ours is None or not ours.map or map_key(ours.map) == map_key(m.map)
 
 
@@ -276,7 +270,7 @@ def who_raises(s: Situation) -> str | None:
 
 def _see_others(s: Situation, us: Company, others: list[PartyMember]) -> None:
     trip = s.memory.town.trip
-    if (trip is not None and trip is not us.trip) or s.memory.down:
+    if trip is not None and trip is not us.trip:
         # Whatever it is for, it ends with a meeting.
         us.trip, us.away, us.waiting_ms = trip, False, None if us.part == LEAD else us.waiting_ms
     for m in others:
@@ -308,10 +302,10 @@ def form(s: Situation) -> Outcome:
     _see(s)
     mine, info = part_in(s), s.frame.party_info
     if mine is None:
-        s.skip(_LABEL, "這個角色不在 party 的名單裡", s.where("party"))
+        s.skip(_LABEL, "這個角色不在組隊名單（party）裡", s.where("party"))
         return None
     if info is None or s.frame.party is None:
-        s.skip(_LABEL, "看不到隊伍的資料：沒有 read.party 的授權，或客戶端太舊", s.where("party"))
+        s.skip(_LABEL, "看不到隊伍的資料：沒有「讀隊伍」的授權，或遊戲客戶端太舊", s.where("party"))
         return None
     if s.waiting(*_KINDS) is not None:
         return None
@@ -342,13 +336,18 @@ def _may_fit(s: Situation) -> bool:
 
 
 def _leave(s: Situation, party: Party) -> Outcome:
-    leader, us = _leader(s), s.memory.company
+    leader = _leader(s)
     level = leader.level if leader is not None else None
     why = f"和隊長差超過 {SHARE_LEVELS} 級，伺服器不讓全隊平分經驗。先自己練，等級接近再回來"
     out = _ask(s, "party:leave", ActionKind.PARTY_LEAVE, {"party": party.name}, "離開隊伍", why)
-    if out is not None:
-        us.left_at, us.left_ms = level, s.now
-    return out
+    if out is None:
+        return None
+    now = s.now
+
+    def leaves(memory: Memory) -> None:
+        memory.company.left_at, memory.company.left_ms = level, now
+
+    return s.once_sent(out, leaves)
 
 
 def _answer(s: Situation, party: Party, asked: str, *, join: bool) -> Outcome:
@@ -430,7 +429,7 @@ def _meeting_place(s: Situation, *, spot: bool = True) -> Place | None:
     name = s.label("map", town.save_map)
     storage = parse_place(town.storage_npc or "")
     beside = storage.cell if storage is not None and map_key(storage.map) == map_key(name) else None
-    middle = (party.place[0], party.place[1]) if party.place else MEETING_PLACES.get(name.casefold(), beside)
+    middle = (party.place[0], party.place[1]) if party.place else MEETING_PLACES.get(map_key(name), beside)
     if middle is None:
         return None
     names = [party.leader, *(n for n in party.members if n != party.leader)]
@@ -476,7 +475,7 @@ def meet(s: Situation) -> Outcome:
         us.missed |= {m.name for m in others if _is_strange(s, m)}
     late = [m.name for m in others if m.name not in here and m.name not in us.missed]
     if late and waited < most:
-        return growth.grow(s) or Hold(f"在 {middle} 等{'、'.join(late)}，已等 {waited} 秒，最多 {most} 秒")
+        return growth.grow(s) or Hold(f"在{middle}等{'、'.join(late)}，已等 {waited} 秒，最多 {most} 秒")
     if not here:
         # Come what may, the others see where we are.
         us.alone_until_ms = s.now + party.alone_min * 60_000
@@ -497,6 +496,8 @@ def _set_out(s: Situation, with_us: list[str]) -> None:
     us.away, us.away_ms, us.waiting_ms, us.level, us.met = True, s.now, None, None, True
     us.expected, us.beside = set(with_us), set()
     us.slow, us.excused = {}, {}
+    # Another fight. The clock ran on through town: two seconds on the next ground, and that was too hard as well.
+    us.struggle = None
 
 
 def meets_in_town(s: Situation) -> bool:
@@ -548,14 +549,15 @@ def _leads_home(s: Situation, us: Company) -> Outcome:
 def _wins_nothing(s: Situation, us: Company) -> bool:
     """We fight without a break and nothing dies. Seen live: five of Base 142 with weapons from the shops against
     monsters of 340,000 HP; thirteen deaths, and not one of theirs."""
-    exp = s.me.base_exp
-    if exp is None or not s.attackers or not areas.on_ground(s):
+    if s.me.base_exp is None or not s.attackers or not areas.on_ground(s):
         if us.struggle is not None and s.now - us.struggle[2] >= LULL_MS:
             us.struggle = None
         return False
-    if us.struggle is None or us.struggle[0] != exp:
-        us.struggle = exp, s.now, s.now
-    us.struggle = exp, us.struggle[1], s.now
+    # At the last level the server adds no more to the experience, and what falls is all there is to see.
+    won = s.me.base_exp, s.me.job_exp, s.memory.last_kill_ms
+    if us.struggle is None or us.struggle[0] != won:
+        us.struggle = won, s.now, s.now
+    us.struggle = won, us.struggle[1], s.now
     return s.now - us.struggle[1] >= _rule(s).no_kill_sec * 1000
 
 
@@ -566,7 +568,7 @@ def _to_better_ground(s: Situation, us: Company) -> Outcome:
         return None
     stages = plan.of_job(s.me.job_id or 0, leads=True)
     names = [stage.name for stage in stages]
-    current, best = part_of(plan.current)[1], fitting(stages, level, s.memory.training.too_hard, PARTS[LEAD])
+    current, best = part_of(plan.current)[1], fitting(stages, level, s.is_too_hard, PARTS[LEAD])
     if best is None or current not in names or names.index(best.name) <= names.index(current):
         return None
     return departure.start(s, "party", f"隊伍裡最低 Base {level}，可以換到{best.text}")
@@ -601,7 +603,7 @@ def _comes_home(s: Situation, us: Company) -> Outcome:
     if isinstance(out, Halt):
         s.skip("集合", out.reason, s.where("party", "place"))
         out = None
-    return out or growth.grow(s) or Hold(f"在 {place.map} 集合，等隊長{leader.name}出發")
+    return out or growth.grow(s) or Hold(f"在{map_names.told(place.map)}集合，等隊長{leader.name}出發", yields=True)
 
 
 def lost(s: Situation) -> Outcome:
@@ -629,9 +631,9 @@ def follow_over(s: Situation, leader: PartyMember) -> Outcome:
     if leader.map is None:
         return None
     if s.memory.company.strayed_ms is not None:
-        return Hold(f"{leader.name}在 {leader.map}，那裡不是練功的地圖，等他回來")
+        return Hold(f"{leader.name}在{map_names.told(leader.map)}，那裡不是練功的地圖，等他回來")
     source: SourceRef | None = s.where("party")
-    why = f"隊長在 {leader.map}"
+    why = f"隊長在{map_names.told(leader.map)}"
     us = s.memory.company
     goal = own_story(s, leader) or _goes_to(s, leader) or leader.map
     town = s.config.town_service.save_map
@@ -640,7 +642,7 @@ def follow_over(s: Situation, leader: PartyMember) -> Outcome:
         goal = s.label("map", town)
     elif us.story is None and map_key(goal) != map_key(leader.map):
         us.story = goal, s.now
-    if map_key(goal) == map_key(s.me.map or ""):
+    if map_key(goal) == s.here:
         return Hold(f"先到了，等{leader.name}進來")
     return travel.to_map(s, goal, f"跟上{leader.name}", why, source)
 
@@ -656,7 +658,7 @@ def wait_for_them(s: Situation) -> Outcome:
     needs = {m.name: why for m in _others(s, party) if (why := _cannot_follow(s, us, m)) is not None}
     us.slow = {name: since for name, since in us.slow.items() if name in needs}
     us.excused = {name: until for name, until in us.excused.items() if until > s.now}
-    gate = gates.GATES.get(map_key(s.me.map))
+    gate = gates.GATES.get(s.here)
     story = gate is not None and bool(gate.first)
     waiting = []
     for name, why in needs.items():

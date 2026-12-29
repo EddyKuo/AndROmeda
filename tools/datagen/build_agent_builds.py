@@ -2,8 +2,8 @@
 """Builds ro_agent/presets/builds.json: for each job the ways to spend its stat and skill points. ro-agent's setting
 ``build: 自動`` follows it (docs/2-dev/26-agent/265).
 
-  python tools/datagen/build_agent_builds.py --rathena upstream/rathena --tables dist/data/tables
-  python tools/datagen/build_agent_builds.py --rathena upstream/rathena --tables dist/data/tables --check
+  python tools/datagen/build_agent_builds.py --rathena upstream/rathena --tables build
+  python tools/datagen/build_agent_builds.py --rathena upstream/rathena --tables build --check
 
 Source: ro_agent/builds/*.yaml, written by hand from players' guides; each entry names its pages. They are checked
 here against the rules ro_server runs with (rAthena, read as data at build time: names, numbers, levels, prerequisites):
@@ -26,6 +26,7 @@ from pathlib import Path
 from typing import Any
 
 import yaml
+from agent_stamps import finish, watch
 
 ROOT = Path(__file__).resolve().parents[2]
 SOURCE = ROOT / "ro_agent" / "builds"
@@ -309,6 +310,7 @@ def doc(rules: Rules) -> str:
 
 
 def main() -> int:
+    watch()
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--rathena", type=Path, required=True)
     parser.add_argument("--tables", type=Path, required=True, help="the folder with skill_list.tsv")
@@ -320,15 +322,9 @@ def main() -> int:
     if wrong:
         return 1
     rules = Rules(args.rathena, args.tables)
-    files = {OUT: text, TEST_RULES: rules_for_the_test(rules), DOC: doc(rules)}
-    if args.check:
-        stale = [file for file, now in files.items() if not file.is_file() or file.read_text(encoding="utf-8") != now]
-        print(f"stale: {', '.join(map(str, stale))}" if stale else "up to date")
-        return 1 if stale else 0
-    for file, now in files.items():
-        file.write_text(now, encoding="utf-8", newline="\n")
-    print(f"{len(json.loads(text)['jobs'])} jobs, {len(text.encode()) // 1024} KiB")
-    return 0
+    files = {OUT: text, TEST_RULES: rules_for_the_test(rules)}
+    done = f"{len(json.loads(text)['jobs'])} jobs, {len(text.encode()) // 1024} KiB"
+    return finish(files, args.rathena, args.check, done, partly={DOC: doc(rules)})
 
 
 if __name__ == "__main__":

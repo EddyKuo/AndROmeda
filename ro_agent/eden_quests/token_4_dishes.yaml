@@ -1,0 +1,34 @@
+# 王宮的每日任務之三：到餐廳打破盤子，撿 15 個高級碗盤給洗碗工，4 個榮譽之證，約兩分鐘。隔天 04:00 以後可以再做。
+name: 宴會的碗盤
+levels: [100, 275]
+script: npc/re/quests/quests_16_1.txt
+quest_ids: [11426]
+after: 王宮宴會
+again: 11427
+exp: [0, 0]
+reward: [{item: 6919, count: 4}]
+steps:
+- when: {quest: 11426, has: {6935: 15}}
+  do: talk
+  npc: {name: 洗碗工, map: prt_cas, x: 302, y: 205}
+  nearest_town: prontera
+  needs_room: {slots: 3, weight: 360}
+  next: {no_quest: true}
+  source: quests_16_1.txt:3420-3435
+- when: {quest: 11426, lacks: {6935: 15}}
+  do: smash  # 餐廳地上的盤子，打破三個約有一個拿得到碗盤
+  smash: 3455
+  at: {map: prt_cas, x: 367, y: 138}
+  nearest_town: prontera
+  source: npc/re/mobs/prt_cas.txt:10
+- when: {quest: 11427, timer: over}
+  do: talk
+  npc: {name: 洗碗工, map: prt_cas, x: 302, y: 205}
+  nearest_town: prontera
+  source: quests_16_1.txt:3442-3447
+- when: {no_quest: true}
+  do: talk
+  npc: {name: 洗碗工, map: prt_cas, x: 302, y: 205}
+  nearest_town: prontera
+  next: {quest: 11426}
+  source: quests_16_1.txt:3384-3397

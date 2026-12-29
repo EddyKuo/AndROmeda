@@ -62,6 +62,22 @@ inline constexpr ro::Rgba navi_link{255, 150, 150, 255};
 // The line without markup (for widths, logs and tests).
 [[nodiscard]] std::string plain(const std::string& line);
 
+// "^i[501]", the picture of an item (rathena mesitemicon): shown here as a link with the item's name.
+// `name_of` gives the name; an empty one leaves the code.
+[[nodiscard]] std::string item_icons(const std::string& line, const std::function<std::string(std::uint32_t)>& name_of);
+
+// The items a chat line links to, by name: "<ITEML>000021jn%07&00'00)00)00)00)00</ITEML>" -> "+7 短劍"
+// (rathena ItemDatabase::create_item_link, itemdb.cpp:1283-1375; roBrowserLegacy src/DB/Items/ItemLink.js writes the
+// same): 5 digits of equip location, 1 "is equipment", the item ID, then "%" refine, "&" look, "'" grade, the cards
+// and the random options, all numbers in base 62. The server sends it for @autolootid, @iteminfo, @mobinfo, ...
+// An item without a name stays as "道具 #id"; a link that cannot be read goes.
+[[nodiscard]] std::string item_links(const std::string& line, const std::function<std::string(std::uint32_t)>& name_of);
+
+// A chat line as it is shown: item_links(), and in what the server or an NPC says (`markup`) also the colour codes
+// and tags taken out, since a chat row has one colour. What players type keeps its own signs.
+[[nodiscard]] std::string chat_line(const std::string& line, bool markup,
+                                    const std::function<std::string(std::uint32_t)>& name_of);
+
 // The width a piece's text advances the pen (NpcWindow: TextRenderer::measure
 // plus 1 for bold; tests use a fixed width per byte).
 using Measure = std::function<int(const std::string& text, const Piece& style)>;

@@ -148,10 +148,11 @@ steps:
   - item: 510   # 藍色藥草
     count: 6
     from:
-    # 沒有一張圖超過 9 株，所以寫 few: true。前三張圖的怪 Lv21-38，藍草 6 分鐘重生，輪流採；mjolnir_05 有 Lv65 的怪，不去
-    - {monster: 1079, name: 藍草, map: mjolnir_02, amount: 6, chance_pct: 27.5, few: true}
-    - {monster: 1079, name: 藍草, map: mjolnir_01, amount: 5, chance_pct: 27.5, few: true}
-    - {monster: 1079, name: 藍草, map: gef_fild02, amount: 4, chance_pct: 27.5, few: true}
+    - {monster: 1079, map: yggdrasil01, amount: 15, chance_pct: 27.5}
+    - {monster: 1083, map: yggdrasil01, amount: 26, chance_pct: 50}
+    - {monster: 1079, map: mjolnir_01, amount: 5, chance_pct: 27.5, few: true}
+    - {monster: 1083, map: mjolnir_01, amount: 2, chance_pct: 50, few: true}
+    - {monster: 1372, map: yuno_fild11, amount: 139, chance_pct: 5}
     shop: ~
     note: "沒有商店賣。植物數量少，三張圖輪流撿，也可以花錢跟玩家買"
   - item: 932   # 死人遺骨
@@ -172,7 +173,6 @@ steps:
     from:
     - {monster: 1036, name: 綠腐屍, map: gef_dun01, amount: 40, chance_pct: 30, chance_at_base55: 27, lv: 61}
     - {monster: 1036, name: 綠腐屍, map: ayo_dun01, amount: 48, chance_pct: 30, chance_at_base55: 27, lv: 61}
-    - {monster: 1036, name: 綠腐屍, map: nameless_n, amount: 40, chance_pct: 30, chance_at_base55: 27, lv: 61}
     shop: ~
     note: "gef_dun01 同時有腐屍，可以一起湊亡者指甲"
   source: rogue.txt:511,655
@@ -219,9 +219,10 @@ steps:
   - item: 508   # 黃色藥草
     count: 10
     from:
-    - {monster: 1391, name: 啤酒企鵝, map: cmd_fild02, amount: 40, chance_pct: 17.5, chance_at_base55: 12.25, lv: 45}
-    - {monster: 1391, name: 啤酒企鵝, map: cmd_fild04, amount: 37, chance_pct: 17.5, chance_at_base55: 12.25, lv: 45}
-    - {monster: 1081, name: 黃草, map: moc_fild13, amount: 15, chance_pct: 27.5, chance_at_base55: 13.75, lv: 1}
+    - {monster: 1081, map: ein_fild06, amount: 10, chance_pct: 27.5, few: true}
+    - {monster: 1372, map: yuno_fild11, amount: 139, chance_pct: 12.5}
+    - {monster: 1081, map: yuno_fild11, amount: 10, chance_pct: 27.5}
+    - {monster: 1081, map: moc_fild13, amount: 15, chance_pct: 27.5}
     shop: ~
   - item: 948   # 熊掌
     count: 10
@@ -266,7 +267,7 @@ steps:
     - {monster: 1011, name: 蒼蠅, map: gef_fild00, amount: 160, chance_pct: 2, chance_at_base55: 1, lv: 5}
     - {monster: 1094, name: 蝸牛, map: prt_fild04, amount: 111, chance_pct: 2, chance_at_base55: 1, lv: 19}
     shop: ~
-    note: "最難湊的一項。伊甸園市場 paramk 有賣，一個 10,000 zeny，週三休息；入口是 moc_para01 106,38 的人"
+    note: "最難湊的一項。伊甸園市集只有星期六晚上十點到十二點才賣，不排"
   - item: 953   # 石心
     count: 5
     from:
@@ -544,13 +545,13 @@ steps:
   path:
   - 傳送師落在 cmd_fild09 18,170，走到 106,191（約 270 格），再往北踩門
   answers:   # 四個空格依序填
-  - {zh: "阿拉缸（Aragham）", en: "Aragham"}
-  - {zh: "從未（never）", en: "never"}
-  - {zh: "囤積過（hoarded）", en: "hoarded"}
-  - {zh: "升級道具。（upgrade items.）", en: "upgrade items."}
+  - {zh: "阿拉缸", en: "Aragham"}
+  - {zh: "從未", en: "never"}
+  - {zh: "囤積過", en: "hoarded"}
+  - {zh: "升級道具。", en: "upgrade items."}
   never:
-  - {zh: "我父親（My father）", en: "My father", note: "那是另一扇門的答案"}
-  - {zh: "升級道具。（upgrade item.）", en: "upgrade item.", note: "少一個 s 就錯"}
+  - {zh: "我父親", en: "My father", note: "那是另一扇門的答案"}
+  - {zh: "升級道具。", en: "upgrade item.", note: "少一個 s 就錯"}
   next: {region: {map: in_rogue, x: [240, 256], y: [18, 46]}, at: [246, 25]}
   source: rogue.txt:1018-1086
 - name: 豪格藍Jr.的門
@@ -562,13 +563,13 @@ steps:
   path:
   - 最近的走法是傳送到 moc_fild18 55,170，往西踩 51,170 到 cmd_fild09 363,164，再走到 341,143（約 30 格）。直接傳到 cmd_fild09 要走約 420 格
   answers:   # 四個空格依序填
-  - {zh: "我父親（My father）", en: "My father"}
-  - {zh: "從未（never）", en: "never"}
-  - {zh: "囤積過（hoarded）", en: "hoarded"}
-  - {zh: "升級道具。（upgrade items.）", en: "upgrade items."}
+  - {zh: "我父親", en: "My father"}
+  - {zh: "從未", en: "never"}
+  - {zh: "囤積過", en: "hoarded"}
+  - {zh: "升級道具。", en: "upgrade items."}
   never:
-  - {zh: "阿拉缸（Aragham）", en: "Aragham", note: "那是另一扇門的答案"}
-  - {zh: "升級道具。（upgrade item.）", en: "upgrade item.", note: "少一個 s 就錯"}
+  - {zh: "阿拉缸", en: "Aragham", note: "那是另一扇門的答案"}
+  - {zh: "升級道具。", en: "upgrade item.", note: "少一個 s 就錯"}
   next: {region: {map: in_rogue, x: [158, 176], y: [28, 40]}, at: [169, 34]}
   source: rogue.txt:1088-1156
 - name: 安童尼奧Jr.的門
@@ -581,12 +582,12 @@ steps:
   - 傳送師落在 cmd_fild04 25,275，走到 302,177（約 320 格），再踩門
   answers:   # 四個空格依序填
   - {zh: "安東尼奧", en: "Antonio"}
-  - {zh: "不喜歡（doesn't enjoy）", en: "doesn't enjoy"}
-  - {zh: "破壞（destroying）", en: "destroying"}
-  - {zh: "升級道具。（upgrade items.）", en: "upgrade items."}
+  - {zh: "不喜歡", en: "doesn't enjoy"}
+  - {zh: "破壞", en: "destroying"}
+  - {zh: "升級道具。", en: "upgrade items."}
   never:
-  - {zh: "安安東尼奧（Anntonio）", en: "Anntonio", note: "多一個 n 是陷阱"}
-  - {zh: "不愛（doesn't like）", en: "doesn't like"}
+  - {zh: "安安東尼奧", en: "Anntonio", note: "多一個 n 是陷阱"}
+  - {zh: "不愛", en: "doesn't like"}
   next: {region: {map: in_rogue, x: [158, 182], y: [100, 114]}, at: [164, 106]}
   source: rogue.txt:1158-1226
 - name: 海勒曼梭屋裡的門

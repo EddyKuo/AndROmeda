@@ -57,6 +57,7 @@
 | 108 | [命令列參考](1-guide/108-command-line-reference.md) |
 | 109 | [伺服器與測試工具命令列參考](1-guide/109-server-command-line-reference.md) |
 | 110 | [發佈資料夾 `dist/`](1-guide/110-dist-layout.md) |
+| 160 | [開伺服器給朋友玩：放哪裡](1-guide/160-hosting-for-friends.md) |
 
 **11 job-change**
 
@@ -111,6 +112,7 @@
 | 編號 | 文件 |
 | --- | --- |
 | 151 | [單人路線，Base 60 到 275](1-guide/15-agent-routes/151-solo-routes.md) |
+| 152 | [每張圖一小時賺多少、有多危險](1-guide/15-agent-routes/152-map-yields.md) |
 
 ### 2 開發
 
@@ -198,6 +200,7 @@
 | 284 | [RO Agent 實測結果](2-dev/28-agent-testing/284-agent-live-results.md) |
 | 285 | [RO Agent 1.0.0 完成總結](2-dev/28-agent-testing/285-agent-1-0-summary.md) |
 | 286 | [RO Agent 1.0.0 改動清單：client、server、agent](2-dev/28-agent-testing/286-agent-1-0-changes.md) |
+| 287 | [全職業腳本：從初心者到四轉](2-dev/28-agent-testing/287-full-career-scripts.md) |
 
 ### 3 功能說明
 
@@ -247,6 +250,8 @@
 | 341 | [怪物、NPC 名稱與 NPC 對話改成 twRO 中文（2026-12-07）](3-features/34-text/341-twro-text.md) |
 | 342 | [twRO 中文：對話視窗以外的文字](3-features/34-text/342-twro-text-all.md) |
 | 343 | [NPC 對話裡的 `<b>`、`<i>`、`<font>` 與連結標籤](3-features/34-text/343-npc-markup.md) |
+| 344 | [client 自己的文字：全中文，和防止英文回來的檢查](3-features/34-text/344-client-text.md) |
+| 345 | [twRO 沒有中文的物品、怪物、技能與狀態](3-features/34-text/345-own-names.md) |
 
 **35 movement**
 
@@ -284,6 +289,8 @@
 | 502 | [社群資源與參考網址](5-research/502-references.md) |
 | 503 | [從雙人遠征到可錄製的多人冒險](5-research/503-playable-expeditions.md) |
 | 504 | [各職業的配點與技能](5-research/504-builds-by-job.md) |
+| 505 | [RO 仙境傳說 3（Ragnarok 3）的遊戲機制](5-research/505-ragnarok-3-mechanics.md) |
+| 506 | [100 到 200 級穿什麼](5-research/506-gear-100-200.md) |
 
 **51 foundations**
 
@@ -324,6 +331,7 @@
 | 536 | [四轉怎麼轉：各國官方條件、直接轉職和 ro_server 的做法](5-research/53-server/536-fourth-job-change.md) |
 | 537 | [幻影圖和 150 級以上練功圖的入口、怪和等級懲罰](5-research/53-server/537-illusion-maps-and-gates.md) |
 | 538 | [咒術士任務的伺服器規則](5-research/53-server/538-warlock-trial-rathena.md) |
+| 539 | [無限之塔試煉：三選一強化的玩法和做法](5-research/53-server/539-tower-trial.md) |
 
 **55 upstream**
 
@@ -338,5 +346,18 @@
 | 557 | [hercules](5-research/55-upstream/557-hercules/README.md) |
 | 558 | [openkore](5-research/55-upstream/558-openkore/README.md) |
 | 559 | [ragnarokresearchlab](5-research/55-upstream/559-ragnarokresearchlab/README.md) |
+
+**56 eden-quests**
+
+| 編號 | 文件 |
+| --- | --- |
+| 561 | [伊甸園看板：Base 11–25 和 26–40](5-research/56-eden-quests/561-boards-11-40.md) |
+| 562 | [伊甸園看板：Base 41–55、56–70、71–85](5-research/56-eden-quests/562-boards-41-85.md) |
+| 563 | [伊甸園看板：Base 86–90 和 91–99](5-research/56-eden-quests/563-boards-86-99.md) |
+| 564 | [伊甸園：入會、教學任務和其他設施](5-research/56-eden-quests/564-joining-tutorial-services.md) |
+| 565 | [伊甸園裝備：保亞的訓練課程](5-research/56-eden-quests/565-gear-boya.md) |
+| 566 | [伊甸園高階訓練：晤勒的五門課、米賀爾的裝備和皮凱伊的武器強化](5-research/56-eden-quests/566-gear-ur.md) |
+| 567 | [伊甸園每日任務：Base 100–140](5-research/56-eden-quests/567-daily-100-140.md) |
+| 568 | [伊甸園任務：各國官方伺服器和玩家建議](5-research/56-eden-quests/568-web-sources.md) |
 
 <!-- index:end -->

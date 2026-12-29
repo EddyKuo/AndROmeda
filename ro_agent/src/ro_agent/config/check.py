@@ -10,8 +10,8 @@ from pydantic import BaseModel, ValidationError
 
 from ro_agent.config.models import AutoUse
 from ro_agent.config.profile import LoadedProfile, Problem
+from ro_agent.config.tree import Map, Node, Scalar, step, to_data
 from ro_agent.config.walk import Path, child_hint, model_of
-from ro_agent.config.yaml_reader import Map, Node, Scalar, step, to_data
 from ro_agent.engine.types import SourceRef
 
 
@@ -29,7 +29,7 @@ def check(model: type[BaseModel], root: Map, prefix: Path = ()) -> list[Problem]
 
 
 # Of config.models.RouteName.
-_TAGS = ("name", "maps", "row")
+_TAGS = ("name", "maps", "row", "one")
 
 
 def _locate(root: Node, loc: tuple[int | str, ...]) -> tuple[Path, Node, SourceRef]:
@@ -63,7 +63,7 @@ def _problem(
         message = f"少了必要的「{rest[-1] if rest else ''}」"
         path = (*path, *rest[-1:])
     elif isinstance(node, Scalar) and node.value is None:
-        message = "這裡不能寫 null；不需要就刪掉這一行"
+        message = "這裡不能是空的（null）；不需要就刪掉這一行"
     elif len(items) > 1:
         message = _union_message(items)
     else:
@@ -88,7 +88,7 @@ def _unknown_field(model: type[BaseModel], path: Path) -> str:
     close = get_close_matches(name, known, n=1, cutoff=0.6)
     if owner is AutoUse and not close:
         return f"不認得的欄位「{name}」，可以寫的有：{'、'.join(known)}"
-    return f"不認得的欄位「{name}」" + (f"，您是不是指「{close[0]}」？" if close else "，請檢查拼字與縮排")
+    return f"不認得的欄位「{name}」" + (f"，你是不是指「{close[0]}」？" if close else "，請檢查拼字與縮排")
 
 
 def _union_message(items: list[tuple[Mapping[str, Any], int]]) -> str:
@@ -112,7 +112,7 @@ def _message(kind: str, ctx: Mapping[str, Any]) -> str:
         return f"至少要有 {ctx.get('min_length')} 項"
     if kind == "too_long":
         return f"最多只能有 {ctx.get('max_length')} 項"
-    return _FIXED.get(kind, f"這個值不合規定（{kind}）")
+    return _FIXED.get(kind, "這個值不合規定，寫法看「範本」的「怎麼寫設定.md」")
 
 
 _FIXED = {

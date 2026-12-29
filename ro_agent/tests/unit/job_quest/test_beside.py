@@ -26,6 +26,7 @@ def test_who_is_sent_away_for_a_while_may_fly_off(
     monkeypatch: pytest.MonkeyPatch, cell: tuple[int, int], told_ms: int | None, behind_us: int, stays: bool
 ) -> None:
     monkeypatch.setattr(beset.recovery, "is_critical", lambda s: False)
+    monkeypatch.setattr(beset.combat, "is_spent", lambda s: False)
     q = QuestMemory(told_ms=told_ms, tries=1)
     s: Any = SimpleNamespace(now=100_000, me=SimpleNamespace(cell=cell), on_us=range(behind_us))
     step: Any = SimpleNamespace(npcs=[("ve_fild02", 330, 384)], fight_back=False, wait_ms=30_000)
@@ -46,6 +47,7 @@ def test_behind_a_wall_is_far_even_when_it_is_near(
         me=SimpleNamespace(cell=(90, 180), casting=False),
         frame=SimpleNamespace(nav=nav),
         memory=SimpleNamespace(flew_ms=flew_ms),
+        on_us=(),
     )
     step: Any = SimpleNamespace(npcs=[("tur_dun03", 38, 209)])
     beset.fly_nearer(s, QuestMemory(), step, "")

@@ -14,7 +14,7 @@ namespace {
 // The windows whose images draw a scroll bar (the others scroll with the
 // wheel or with ▲▼ buttons and draw none; see 334-scrollbar.md §1).
 constexpr std::array scroll_layers{MainLayer::inventory, MainLayer::storage, MainLayer::cart, MainLayer::shop,
-                                   MainLayer::skill, MainLayer::npc};
+                                   MainLayer::skill, MainLayer::npc, MainLayer::guild, MainLayer::friends};
 } // namespace
 
 std::optional<ui::ScrollBar> ClientApp::layer_scroll_bar(MainLayer layer) const {
@@ -40,6 +40,12 @@ std::optional<ui::ScrollBar> ClientApp::layer_scroll_bar(MainLayer layer) const 
     case MainLayer::npc: // npc-menu-scroll
         if (npc_window.place.visible) bar = npc_window.scroll_bar(), ox = npc_window.place.x, oy = npc_window.place.y;
         break;
+    case MainLayer::guild:
+        if (online && guild_window.place.visible) bar = guild_window.scroll_bar(online->guild), ox = guild_window.place.x, oy = guild_window.place.y;
+        break;
+    case MainLayer::friends:
+        if (online && friend_window.place.visible) bar = friend_window.scroll_bar(online->friends), ox = friend_window.place.x, oy = friend_window.place.y;
+        break;
     default: break;
     }
     if (!bar || !bar->active()) return std::nullopt;
@@ -64,6 +70,8 @@ void scroll_layer_to(ClientApp& app, MainLayer layer, int first) {
     case MainLayer::shop: app.shop.scroll_to(first); break;
     case MainLayer::skill: app.skill_window.scroll_to(first); break;
     case MainLayer::npc: app.npc_window.scroll_to(first); break;
+    case MainLayer::guild: app.guild_window.scroll_to(first); break;
+    case MainLayer::friends: app.friend_window.scroll_to(first); break;
     default: break;
     }
 }

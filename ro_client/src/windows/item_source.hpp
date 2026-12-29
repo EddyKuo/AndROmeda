@@ -18,9 +18,7 @@ namespace item_tooltip {
     source.grade = item.grade;
     source.type = item.type;
     source.location = item.location;
-    for (std::size_t i = 0; i < item.option_count && i < item.options.size(); ++i) {
-        source.options += item.options[i].index != 0;
-    }
+    for (std::size_t i = 0; i < item.option_count && i < item.options.size(); ++i) source.options[i] = item.options[i];
     return source;
 }
 
@@ -36,11 +34,15 @@ namespace item_tooltip {
     item.grade = std::uint8_t(source.grade);
     item.identified = source.identified;
     item.cards = source.cards;
+    item.options = source.options;
+    for (std::size_t i = 0; i < item.options.size(); ++i) {
+        if (item.options[i].index) item.option_count = std::uint8_t(i + 1);
+    }
     item.location = source.location;
     if (source.type >= 0) {
         item.type = std::uint8_t(source.type);
     } else {
-        const bool gear = slots > 0 || source.refine > 0 || !card_ids(source.cards).empty();
+        const bool gear = slots > 0 || source.refine > 0 || !card_ids(source.cards).empty() || item.option_count > 0;
         item.type = gear ? ro::protocol::it_armor : ro::protocol::it_etc;
     }
     item.equipment = item.type == ro::protocol::it_weapon || item.type == ro::protocol::it_armor ||

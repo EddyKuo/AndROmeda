@@ -1,0 +1,54 @@
+# What ro_server and rathena write in their code, not in map_msg.conf (found by tools/twro_text/server_text_scan.py); docs/3-features/34-text/344-client-text.md §6.
+sys	Please remove the item from the equipment swap window first.	請先從裝備切換視窗移除這個道具。
+sys	Cannot send mails too fast!!.	寄信太快了，請稍等一下！！
+sys	You cannot use this name	不能使用這個名字
+sys	Growth: hp:{*} sp:{*} str({*}) agi({*}) vit({*}) int({*}) dex({*}) luk({*})	成長：HP {*}　SP {*}　STR（{*}）　AGI（{*}）　VIT（{*}）　INT（{*}）　DEX（{*}）　LUK（{*}）
+sys	Growth: hp:{*} sp:{*} str({*}) agi({*}) vit({*}) int({*}) dex({*}) luk({*}) 	成長：HP {*}　SP {*}　STR（{*}）　AGI（{*}）　VIT（{*}）　INT（{*}）　DEX（{*}）　LUK（{*}）
+sys	Server : {*} has quit the game...	伺服器：{*} 離開了遊戲……
+sys	Server : {*} is leaving the battlefield...	伺服器：{*} 正要離開戰場……
+sys	Server: {*} has quit the game...	伺服器：{*} 離開了遊戲……
+sys	Server: {*} is leaving the battlefield...	伺服器：{*} 正要離開戰場……
+sys	Welcome to rAthena! Enjoy! Please report any bugs you find.	歡迎來到 rAthena！祝你玩得開心！發現錯誤請告訴我們。
+sys	Drop rate: x{*}. Change it with @droprate <1-{*}>.	掉落倍率：x{*}。用 @droprate <1-{*}> 變更。
+sys	Experience rate: x{*}. Change it with @exprate <1-{*}>.	經驗值倍率：x{*}。用 @exprate <1-{*}> 變更。
+sys	Drop rate: x{*} until the server restarts.	掉落倍率：x{*}，到伺服器重新啟動為止。
+sys	Experience rate: x{*} until the server restarts.	經驗值倍率：x{*}，到伺服器重新啟動為止。
+sys	Usage: @droprate <1-{*}> (1 is the normal rate)	用法：@droprate <1-{*}>（1 是一般倍率）
+sys	Usage: @exprate <1-{*}> (1 is the normal rate)	用法：@exprate <1-{*}>（1 是一般倍率）
+sys	Usage: @soulball <number: 0-{*}>	用法：@soulball <數量：0-{*}>
+sys	Release date is: {*}	釋放日期：{*}
+sys	[ @mapflag ] {*} flag cannot be enabled as it requires unique values.	[ @mapflag ] 旗標 {*} 需要專用的數值，不能用這個指令開啟。
+sys	[ @mapflag ] {*} flag has been set to On value = {*}	[ @mapflag ] 旗標 {*} 已開啟，數值 = {*}
+sys	[ @mapflag ] {*} flag has been set to Off value = {*}	[ @mapflag ] 旗標 {*} 已關閉，數值 = {*}
+sys	 Restricted (zone {*})	 受限地圖（區域 {*}）
+sys	Plugins are off on this server (Plugins.Enabled, plugins folder).	這個伺服器沒有開啟外掛（Plugins.Enabled、plugins 資料夾）。
+sys	No plugin is loaded from {*}.	沒有從 {*} 載入任何外掛。
+sys	Plugins loaded from {*}:	從 {*} 載入的外掛：
+sys	Usage: @{*} <plugin folder>	用法：@{*} <外掛資料夾>
+sys	'{*}' is not a folder of {*}.	「{*}」不是 {*} 裡的資料夾。
+sys	Plugin '{*}' unloaded.	外掛「{*}」已卸載。
+sys	Plugin '{*}' is not loaded.	外掛「{*}」沒有載入。
+sys	Plugin '{*}' is already loaded (use @reloadplugin).	外掛「{*}」已經載入（請用 @reloadplugin）。
+sys	Plugin '{*}' is not loaded (use @loadplugin).	外掛「{*}」沒有載入（請用 @loadplugin）。
+sys	Plugin '{*}' could not be reloaded; the running version stays:	外掛「{*}」無法重新載入，繼續使用執行中的版本：
+sys	Plugin '{*}' could not be loaded:	外掛「{*}」無法載入：
+sys	Plugin '{*}' has no DLL any more and was unloaded.	外掛「{*}」的 DLL 已經不在，已卸載。
+sys	Plugin '{*}' has no DLL.	外掛「{*}」沒有 DLL。
+sys	Plugin '{*}' reloaded.	外掛「{*}」已重新載入。
+sys	Plugin '{*}' loaded.	外掛「{*}」已載入。
+sys	@{*}: the plugin is being reloaded.	@{*}：外掛正在重新載入。
+term	Potion/Food	藥水／食物
+term	Usable	消耗品
+term	Etc.	其他
+term	Pet Egg	寵物蛋
+term	Pet Accessory	寵物飾品
+term	Arrow/Ammunition	箭矢／彈藥
+term	Delay-Consume Usable	延遲消耗品
+term	Shadow Equipment	影子裝備
+term	Cash Usable	商城消耗品
+term	Unknown Type	未知類型
+sys	PvP Flags: {*}	PvP 旗標：{*}
+sys	GvG Flags: {*}	GvG 旗標：{*}
+sys	Teleport Flags: {*}	傳送旗標：{*}
+sys	Weather Flags: {*}	天氣旗標：{*}
+sys	Other Flags: {*}	其他旗標：{*}

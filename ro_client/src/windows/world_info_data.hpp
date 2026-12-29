@@ -6,6 +6,7 @@
 #include <array>
 #include <cstdint>
 #include <deque>
+#include <functional>
 #include <map>
 #include <optional>
 #include <span>
@@ -87,6 +88,7 @@ struct MonsterInfo {
     std::uint32_t hp = 0;
     std::int16_t def = 0, mdef = 0;
     std::array<std::uint8_t, 9> elements{}; // water earth fire wind poison holy shadow ghost undead
+    std::string name; // the packet has none: twro_text.tsv by `job` (net/online_localize.cpp)
 };
 
 // A navigation request from an NPC script (ZC_NAVIGATION_ACTIVE).
@@ -151,7 +153,8 @@ public:
     std::string bank_error;
     unsigned bank_version = 0;
     bool bank_known = false;   // bank_money has been told since the login
-    unsigned bank_answers = 0; // answers to a look, a deposit or a withdrawal
+    unsigned bank_looked = 0;  // answers to a look
+    unsigned bank_answers = 0; // answers to a deposit or a withdrawal
     int bank_reason = 0;       // of the last one (rathena e_BANKING_DEPOSIT_ACK, e_BANKING_WITHDRAW_ACK); 0: done
     int bank_looks = 0;        // asked by bank_look() and not answered yet
 
@@ -180,6 +183,8 @@ public:
 
     // --- Sense ---
     std::optional<MonsterInfo> sense;
+    // twRO's title of a map code (WorldInfoDb::map_name); empty before the tables are read.
+    std::function<std::string(const std::string&)> map_title;
     unsigned sense_version = 0;
 
     // --- Gold PC ---

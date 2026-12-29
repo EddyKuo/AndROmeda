@@ -1,0 +1,28 @@
+# 貴族裝備：普隆德拉王宮的兌換員（十字軍辦公室旁）一件收 10 個榮譽之證，不收錢。Base 100，三轉以上或擴充職業。
+# 他先說一頁話，再依職業打開不同的商店（npc/re/merchants/barters/quests_16_1.yml）。榮譽之證從 eden_quests/token_*.yaml 來。
+name: 貴族裝備
+base_level: 100
+npc: {name: 貴族裝備兌換員, map: prt_cas, x: 165, y: 260}
+nearest_town: prontera
+script: npc/re/quests/quests_16_1.txt
+shops:
+  Rune_Knight: shop_ext161_JOB_RUNE_KNIGHT
+  Royal_Guard: shop_ext161_JOB_ROYAL_GUARD
+  Warlock: shop_ext161_JOB_WARLOCK
+  Sorcerer: shop_ext161_JOB_SORCERER
+  Ranger: shop_ext161_JOB_RANGER
+  Minstrel: shop_ext161_JOB_MINSTREL
+  Wanderer: shop_ext161_JOB_MINSTREL
+  Arch_Bishop: shop_ext161_JOB_ARCH_BISHOP
+  Sura: shop_ext161_JOB_SURA
+  Mechanic: shop_ext161_JOB_MECHANIC
+  Genetic: shop_ext161_JOB_GENETIC
+  Guillotine_Cross: shop_ext161_JOB_GUILLOTINE_CROSS
+  Shadow_Chaser: shop_ext161_JOB_SHADOW_CHASER
+  Super_Novice_E: shop_ext161_JOB_SUPER_NOVICE_E
+  Kagerou: shop_ext161_JOB_KAGEROU
+  Oboro: shop_ext161_JOB_KAGEROU
+  Rebellion: shop_ext161_JOB_REBELLION
+  Summoner: shop_ext161_JOB_SUMMONER
+  Star_Emperor: shop_ext161_JOB_STAR_EMPEROR
+  Soul_Reaper: shop_ext161_JOB_SOUL_REAPER

@@ -38,7 +38,7 @@ void SettingsWindow::refresh(const TextRenderer& text, const ClientSettings& s) 
         panel.button(text, 172, y, 108, 20, value, action, 0, true, on);
         y += row;
     };
-    heading("音效（SoundOption）");
+    heading("音效");
     volume_row("背景音樂", s.bgm, s.bgm_volume, bgm_toggle, bgm_down, bgm_up);
     volume_row("效果音", s.sound, s.sound_volume, sound_toggle, sound_down, sound_up);
     heading("畫面");
@@ -70,7 +70,7 @@ void SettingsWindow::refresh(const TextRenderer& text, const ClientSettings& s) 
         switch_row("HD 材質", s.hd_textures ? "開" : "關", s.hd_textures, hd_textures);
     }
     // hd-render: supersampling (supersample.hpp), off / 1.5x / 2x / 3x per axis.
-    switch_row("超取樣（SSAA）", supersample::label(s.render_scale), s.render_scale > supersample::off, render_scale);
+    switch_row("超取樣", supersample::label(s.render_scale), s.render_scale > supersample::off, render_scale);
     // target-snap (world/target_snap.hpp): the same switches as /snap and
     // /itemsnap, saved as Controls.snap / Controls.itemsnap.
     heading("操作");
@@ -84,10 +84,10 @@ void SettingsWindow::refresh(const TextRenderer& text, const ClientSettings& s) 
     heading("傭兵");
     switch_row("自動戰鬥（/mercai）", homun_ai_names[std::clamp(s.merc_ai, 0, 2)], s.merc_ai > 0, merc_ai);
     // ui-polish: PartyHelper.js setting rows of WhisperBox.preferences.
-    heading("密語視窗（WhisperBox）");
-    switch_row("陌生人密語開視窗", s.open1to1_stranger ? "開" : "關", s.open1to1_stranger, whisper_stranger);
-    switch_row("好友密語開視窗", s.open1to1_friend ? "開" : "關", s.open1to1_friend, whisper_friend);
-    switch_row("新密語提示音", s.alarm1to1 ? "開" : "關", s.alarm1to1, whisper_alarm);
+    heading("悄悄話視窗");
+    switch_row("陌生人傳來時開視窗", s.open1to1_stranger ? "開" : "關", s.open1to1_stranger, whisper_stranger);
+    switch_row("好友傳來時開視窗", s.open1to1_friend ? "開" : "關", s.open1to1_friend, whisper_friend);
+    switch_row("新悄悄話提示音", s.alarm1to1 ? "開" : "關", s.alarm1to1, whisper_alarm);
     // char-manage: the shortcut settings (shortcut_window.hpp; roBrowserLegacy
     // opens ShortCutOption from the Escape menu).
     panel.button(text, pad + 8, y, w - 2 * pad - 16, 20, "快捷鍵設定…", shortcuts);
@@ -176,7 +176,7 @@ constexpr const char* help_lines[]{
     "F1~F9 快捷列　Insert 坐下／站起　Enter 聊天",
     "",
     "【聊天】",
-    "/w 名字 內容：密語　%內容：隊伍頻道　$內容：公會頻道",
+    "/w 名字 內容：悄悄話　%內容：隊伍頻道　$內容：公會頻道",
     "/ho /! /? 等：表情（見 Alt+L）",
     "",
     "【隊伍・好友・交易】",

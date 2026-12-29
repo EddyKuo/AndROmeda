@@ -8,7 +8,7 @@ is for behavior/job_quest/offers.py.
 from __future__ import annotations
 
 import json
-from collections.abc import Mapping
+from collections.abc import Callable, Mapping
 from dataclasses import dataclass, field
 from functools import lru_cache
 from pathlib import Path
@@ -42,9 +42,8 @@ class ExpQuests:
                 return rate / 100
         return best / 100
 
-    def only(self, maps: frozenset[str]) -> ExpQuests:
-        """Those whose monsters are there."""
-        found = {name: q for name, q in self.known.items() if q.reward is not None and q.reward.map in maps}
+    def only(self, wanted: Callable[[JobQuest], bool]) -> ExpQuests:
+        found = {name: quest for name, quest in self.known.items() if wanted(quest)}
         return ExpQuests(found, self.mobs, self.elements, self.bodies, self.penalty) if found else ExpQuests()
 
     def to_data(self) -> dict[str, Any]:

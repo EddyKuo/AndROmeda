@@ -9,7 +9,7 @@ from __future__ import annotations
 import pickle
 import re
 from collections import OrderedDict
-from collections.abc import Hashable, Iterator
+from collections.abc import Iterator
 from copy import deepcopy
 from dataclasses import dataclass
 from pathlib import Path
@@ -28,8 +28,10 @@ from ruamel.yaml.events import (
 )
 
 from ro_agent.config.profile import Problem
+from ro_agent.config.tree import Entry, Map, Node, Scalar, Seq
 from ro_agent.config.walk import as_number
 from ro_agent.engine.types import SourceRef
+from ro_agent.rules.error_words import error_text
 
 MAX_BYTES = 256 * 1024
 MAX_DEPTH = 16
@@ -40,45 +42,13 @@ KEPT_FILES = 128
 
 
 @dataclass(slots=True)
-class Scalar:
-    value: str | int | float | bool | None
-    at: SourceRef
-    size: int = 1
-
-
-@dataclass(slots=True)
-class Seq:
-    items: list[Node]
-    at: SourceRef
-    size: int = 1
-
-
-@dataclass(slots=True)
-class Entry:
-    # Where the key is.
-    at: SourceRef
-    value: Node
-    # What the key means. Two spellings of one monster have the same one; the resolver fills it in.
-    ident: Hashable
-
-
-@dataclass(slots=True)
-class Map:
-    entries: dict[str | int, Entry]
-    at: SourceRef
-    size: int = 1
-
-
-Node = Scalar | Seq | Map
-
-
-@dataclass(slots=True)
 class _Open:
     node: Seq | Map
     anchor: str | None
     # A mapping's key that waits for its value; ``bad`` keys take their value and are dropped.
     key: str | int | None = None
     key_at: SourceRef | None = None
+    written: str = ""
     bad: bool = False
 
 
@@ -110,7 +80,7 @@ def read_file(path: Path, label: str, problems: list[Problem]) -> Map | None:
         with path.open("rb") as file:
             raw = file.read(MAX_BYTES + 1)
     except OSError as error:
-        problems.append(Problem(f"檔案讀不到：{error.strerror or type(error).__name__}", top))
+        problems.append(Problem(f"檔案讀不到：{error_text(error)}", top))
         return None
     return read_bytes(raw, label, problems)
 
@@ -137,7 +107,7 @@ def read_bytes(raw: bytes, label: str, problems: list[Problem]) -> Map | None:
 def _read(raw: bytes, label: str, problems: list[Problem]) -> Map | None:
     top = SourceRef(label, 1, 1)
     if len(raw) > MAX_BYTES:
-        problems.append(Problem(f"檔案太大，上限是 {MAX_BYTES // 1024} KiB", top))
+        problems.append(Problem(f"檔案太大，上限是 {MAX_BYTES // 1024} KB", top))
         return None
     if raw.startswith((b"\xef\xbb\xbf", b"\xff\xfe", b"\xfe\xff")):
         problems.append(Problem("檔案開頭有 BOM 標記，請在編輯器另存成「UTF-8（無 BOM）」", top))
@@ -150,7 +120,7 @@ def _read(raw: bytes, label: str, problems: list[Problem]) -> Map | None:
         return None
     if bad := _BAD_CHAR.search(text):
         where = _place(label, text[: bad.start()])
-        problems.append(Problem(f"有不該出現的控制字元（U+{ord(bad.group()):04X}），請刪掉", where))
+        problems.append(Problem(f"有看不見的控制字元（字元編號 {ord(bad.group())}），請刪掉", where))
         return None
     builder = _Builder(label, problems)
     found = len(problems)
@@ -164,7 +134,7 @@ def _read(raw: bytes, label: str, problems: list[Problem]) -> Map | None:
         problems.append(Problem(_syntax_message(str(error.problem or error.context or "")), where))
         return None
     except YAMLError:
-        problems.append(Problem("YAML 寫法有錯，請檢查縮排、冒號與引號", top))
+        problems.append(Problem("寫法有錯，請檢查縮排、冒號與引號", top))
         return None
     if len(problems) > found:
         return None
@@ -184,7 +154,7 @@ def _place(label: str, before: str) -> SourceRef:
 
 def _syntax_message(problem: str) -> str:
     hint = next((text for part, text in _SYNTAX if part in problem), "請檢查這一行附近的縮排、冒號與引號")
-    return f"YAML 寫法有錯：{hint}"
+    return f"寫法有錯：{hint}"
 
 
 class _Stop(Exception):
@@ -208,7 +178,7 @@ class _Builder:
                 if self.documents > 1:
                     self.stop(event, "一個檔案只能有一份設定，請刪掉多出來的「---」")
                 if event.version not in (None, (1, 2)):
-                    self.stop(event, "只支援 YAML 1.2，請刪掉「%YAML」那一行")
+                    self.stop(event, "請刪掉「%」開頭的那一行")
             elif isinstance(event, MappingStartEvent | SequenceStartEvent):
                 self.tag(event)
                 if len(self.stack) >= MAX_DEPTH:
@@ -246,7 +216,7 @@ class _Builder:
 
     def tag(self, event: Any) -> None:
         if event.tag is not None:
-            self.note(self.at(event), f"不支援 YAML 標籤「{event.tag}」，請直接寫值")
+            self.note(self.at(event), "不支援「!」開頭的標籤，請直接寫值")
 
     def scalar(self, event: Any) -> None:
         at = self.at(event)
@@ -257,6 +227,8 @@ class _Builder:
         parent = self.stack[-1] if self.stack else None
         if parent and isinstance(parent.node, Map) and parent.key_at is None:
             self.key(parent, value, at, plain)
+            is_other = isinstance(parent.key, int) and str(parent.key) != event.value
+            parent.written = event.value if is_other else ""
             return
         if value is _BLANK:
             if parent is None:
@@ -328,7 +300,7 @@ class _Builder:
         else:
             if not parent.bad:
                 assert parent.key is not None
-                parent.node.entries[parent.key] = Entry(parent.key_at, node, parent.key)
+                parent.node.entries[parent.key] = Entry(parent.key_at, node, parent.key, parent.written)
             parent.key = parent.key_at = None
             parent.bad = False
         parent.node.size += node.size
@@ -337,36 +309,3 @@ class _Builder:
     def check_size(self, event: Any, size: int) -> None:
         if size > MAX_NODES:
             self.stop(event, f"內容展開後太大，最多 {MAX_NODES} 個值")
-
-
-def to_data(node: Node) -> Any:
-    if isinstance(node, Scalar):
-        return node.value
-    if isinstance(node, Seq):
-        return [to_data(item) for item in node.items]
-    return {key: to_data(entry.value) for key, entry in node.entries.items()}
-
-
-def step(node: Node, part: str | int) -> tuple[Node, SourceRef] | None:
-    """The child at ``part``, and where its key (or the item itself) is."""
-    if isinstance(node, Map) and part in node.entries:
-        entry = node.entries[part]
-        return entry.value, entry.at
-    if isinstance(node, Seq) and isinstance(part, int) and 0 <= part < len(node.items):
-        return node.items[part], node.items[part].at
-    return None
-
-
-def places(node: Node, path: str = "") -> Iterator[tuple[str, SourceRef]]:
-    """Dotted path to place, for everything below ``node``."""
-    children: list[tuple[str | int, SourceRef, Node]] = (
-        [(key, entry.at, entry.value) for key, entry in node.entries.items()]
-        if isinstance(node, Map)
-        else [(index, item.at, item) for index, item in enumerate(node.items)]
-        if isinstance(node, Seq)
-        else []
-    )
-    for part, at, child in children:
-        here = f"{path}.{part}" if path else str(part)
-        yield here, at
-        yield from places(child, here)

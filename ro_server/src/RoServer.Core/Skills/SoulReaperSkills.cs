@@ -215,7 +215,7 @@ public static class SoulReaperSkills
 
         public override void CastEndDamageId(MapInstance map, Unit src, Unit target, int lv, long tick, int flag)
         {
-            if ((flag & 1) == 0 && src is Player sd && target is not Mob && map.Data!.Battle.Get("allow_es_magic_pc", 0) == 0)
+            if ((flag & 1) == 0 && src is Player sd && target is not Mob && map.Data!.Battle.Get("allow_es_magic_player", 0) == 0)
             {
                 StatusChange.Start(map, src, target, Sc.Stun, 10000, lv, 0, 0, 0, 500, ScStart.NoTickDef | ScStart.NoRateDef);
                 UnitSkill.Fail(sd, SkillId, (SkillFail)10);
@@ -228,7 +228,7 @@ public static class SoulReaperSkills
         }
 
         protected override long SplashDamage(MapInstance map, Unit src, Unit target, int lv, long tick, int flag) =>
-            map.Data!.Battle.Get("allow_es_magic_pc", 0) == 0 && target is not Mob ? 0 : base.SplashDamage(map, src, target, lv, tick, flag);
+            map.Data!.Battle.Get("allow_es_magic_player", 0) == 0 && target is not Mob ? 0 : base.SplashDamage(map, src, target, lv, tick, flag);
     }
 
     /// <summary>SP_SOULUNITY (soulunity.cpp): unite the party's souls; they heal every 3 s near the caster.</summary>

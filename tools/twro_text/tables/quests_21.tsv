@@ -195,11 +195,11 @@ say	[Security System]\n*Gzzzzz*\nYou have entered the\npassword incorrectly\n3 t
 say	^3355FFUh oh!\nYou better get\nout of here before\nyou get caught!^000000	^3355FF糟了！\n最好在被抓到之前快離開這裡！^000000
 say	^3355FFThis machine can be\nused to locate specific\ndocuments within the\nSecret Archive. However,\nyou must enter the correct\nkeywords to in order to find\nspecific file locations.	^3355FF這台機器可以用來搜尋\n祕密檔案庫裡的特定文件。\n不過，你必須輸入正確的關鍵字\n才能找到特定檔案的位置。
 menu	Search Engine.	搜尋引擎。
-say	^663300- Search Engine Initiated -\n- Please enter a keyword -\n \n*Search Engine\nis case sensitve.\nPlease do not use\ncapital letters.^000000	^663300－搜尋引擎已啟動－\n－請輸入關鍵字－\n \n＊請用英文輸入。\n搜尋引擎會區分大小寫，\n請不要使用大寫字母。^000000
-say	^663300[Search Result]\nDocuments regarding\nKafra Corporation and\nCool Event Corp are\nlocated in Arena 3-2.^000000	^663300[搜尋結果]\n與卡普拉公司（kafra）及\n准它企劃公司（cool event）相關的文件\n位於區域 3-2。^000000
-say	^663300[Search Result]\nDocuments regarding\nShinokas are located\nin Arena 1-5.^000000	^663300[搜尋結果]\n與西諾卡斯（shinokas）相關的文件\n位於區域 1-5。^000000
+say	^663300- Search Engine Initiated -\n- Please enter a keyword -\n \n*Search Engine\nis case sensitve.\nPlease do not use\ncapital letters.^000000	^663300－搜尋引擎已啟動－\n－請輸入關鍵字－\n \n＊關鍵字可以打中文。\n打英文時會區分大小寫，\n請不要使用大寫字母。^000000
+say	^663300[Search Result]\nDocuments regarding\nKafra Corporation and\nCool Event Corp are\nlocated in Arena 3-2.^000000	^663300[搜尋結果]\n與卡普拉公司及\n准它企劃公司相關的文件\n位於區域 3-2。^000000
+say	^663300[Search Result]\nDocuments regarding\nShinokas are located\nin Arena 1-5.^000000	^663300[搜尋結果]\n與西諾卡斯相關的文件\n位於區域 1-5。^000000
 say	^663300[Search Result]\nDocuments regarding\nS.T.E.I.N are considered\nhighly classified and\ncannot be accessed\nthrough this system.^000000	^663300[搜尋結果]\n與 S.T.E.I.N 相關的文件\n屬於高度機密，\n無法透過本系統存取。^000000
-say	^663300[Search Result]\nDocuments regarding\nYmir's Heart are ranked\nas highly classified and\ncannot be accessed\nthrough this system.^000000	^663300[搜尋結果]\n與伊美樂心臟（ymir）相關的文件\n屬於高度機密，\n無法透過本系統存取。^000000
+say	^663300[Search Result]\nDocuments regarding\nYmir's Heart are ranked\nas highly classified and\ncannot be accessed\nthrough this system.^000000	^663300[搜尋結果]\n與伊美樂心臟相關的文件\n屬於高度機密，\n無法透過本系統存取。^000000
 say	^663300[Search Result]\n2nd Class documents on\nPresident Karl Weierstrass\nare located in Area 1-7. For\nmore highly classified files\non Weierstrass, please use\na higher security archive.^000000	^663300[搜尋結果]\n卡爾．魏爾斯特拉斯總統的二級文件\n位於區域 1-7。\n更高機密的魏爾斯特拉斯檔案，\n請使用更高安全等級的檔案庫。^000000
 say	^663300[Search Result]\nDocuments regarding\nEinbroch are stored\nin Area 6-1.^000000	^663300[搜尋結果]\n與艾音布羅克相關的文件\n存放於區域 6-1。^000000
 say	^663300[Search Result]\nDocuments regarding\nLighthalzen are stored\nin Area 3-3.^000000	^663300[搜尋結果]\n與里希塔樂鎮相關的文件\n存放於區域 3-3。^000000
@@ -415,7 +415,7 @@ say	[{*}]\n......\n.........\nDamn it!	[{*}]\n……\n………\n可惡！
 say	[Lyozien Switch]\nInput password.\nEnter 0 to cancel.	[羅吉彥 開關]\n請輸入密碼。\n輸入 0 取消。
 say	[Lyozien Switch]\nIncorrect.	[羅吉彥 開關]\n錯誤。
 say	[Lyozien Switch]\nCanceled.	[羅吉彥 開關]\n已取消。
-say	[Lyozien Switch]\nDo you want to\nturn the Lyozien\nNPC ON or OFF?	[羅吉彥 開關]\n要把羅吉彥 NPC\n設為 ON 還是 OFF？
+say	[Lyozien Switch]\nDo you want to\nturn the Lyozien\nNPC ON or OFF?	[羅吉彥 開關]\n要把羅吉彥 NPC\n設為 開啟還是關閉？
 menu	On	On
 menu	OFF	{keep}
 say	[Lyozien Switch]\nLyozien NPC is\nnow {*}.\n \n/mm airplane_01.gat 96 48	[羅吉彥 開關]\n羅吉彥 NPC 現在是 {*}。\n \n/mm airplane_01.gat 96 48

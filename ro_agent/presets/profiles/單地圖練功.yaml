@@ -1,0 +1,28 @@
+# yaml-language-server: $schema=../../schemas/plan.schema.json
+# ============================================================================
+# 單地圖練功：一直待在同一張地圖練等，東西太重或藥水不夠就回城，賣完補好再來
+#
+# 所有職業都能用，打法、藥水、箭和補給的城會照職業自動選好。
+# route 寫「單地圖練功」就自己挑現在經驗最多、又打得過的一張，等級過了才換下一張。
+# 想自己指定，就寫 route: { map: pay_fild02, aim: 練功 }，幾級都不換。一小時內倒下三次會停下來告訴你。
+# 不接任務，也不轉職。要轉職就加一行 job_change: 盧恩龍爵，中途的每一次都會自己去轉。
+# 要改的只有標著「←」的那幾行。花錢的上限在「設定.yaml」最上面的 spending。
+#
+# 想自己排好幾張，就把 route 寫成清單，由低到高，等級到了會換下一張。可以照抄的例子：
+#   近戰  route: [pay_fild02, mjo_dun02, mjolnir_03, yuno_fild07, yuno_fild02]
+#   弓箭  route: [pay_fild02, pay_dun00, mjolnir_08, yuno_fild07, ve_fild03, ra_san04, prt_prison]
+#   魔法  route: [pay_dun00, pay_fild07, mjolnir_08, yuno_fild06, mag_dun01, prt_prison]
+# ============================================================================
+
+mode: active                    # active＝正式操作，observe＝只看建議
+
+character:
+  name: ""                      # ← 你的角色名稱
+  create_if_missing: false      # true＝帳號裡沒有這個角色就幫你建立
+
+route: 單地圖練功               # ← 讓它挑，或寫 { map: 地圖代號, aim: 練功 }。有哪些看「練功路線.txt」最下面
+# build: 自動                   # 拿掉最前面的 # 就會自動配素質和技能，點了不能復原。已經自己配好就不用
+
+goal:                           # 任何一項達到就停，0＝不限制
+  max_minutes: 0
+  base_level: 0                 # 例：28，練到 28 級就停

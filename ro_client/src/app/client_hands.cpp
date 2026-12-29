@@ -84,6 +84,7 @@ HeroNow ClientHands::hero() const {
                  app_.aiming.has_value();
     out.x = int(hero.cell.x), out.y = int(hero.cell.y);
     out.self = o.self();
+    out.char_id = o.ticket().character.char_id;
     out.target = o.target();
     out.attack_range = o.attack_range();
     out.attack_motion_ms = int(o.sheet().get(sp_aspd));
@@ -252,12 +253,20 @@ ShopNow ClientHands::shop() const {
     const auto& window = app_.shop;
     ShopNow out;
     if (!window.place.visible || app_.vend_role != 0 || window.mode() == Mode::none) {
-        const auto* market = app_.online->shops_inv.market();
-        if (!market) return out;
+        const auto *market = app_.online->shops_inv.market(), *barter = app_.online->shops_inv.barter();
+        if (!market && !barter) return out;
         out.open = true;
         out.key = reader_.shop_key();
         out.revision = reader_.shop_revision();
-        out.mode = "buy";
+        out.mode = barter ? "barter" : "buy";
+        if (barter) {
+            for (const auto& item : barter->items) {
+                ShopNow::Barter row{item.shop_index, item.item_id, item.price, item.stock, {}};
+                for (const auto& cost : item.currencies) row.cost.push_back({cost.item_id, cost.amount, int(cost.refine)});
+                out.barter.push_back(std::move(row));
+            }
+            return out;
+        }
         for (const auto& item : market->items) out.buy.push_back({item.item_id, item.price});
         return out;
     }
@@ -269,6 +278,20 @@ ShopNow ClientHands::shop() const {
         if (window.mode() == Mode::buy) out.buy.push_back({row.item_id, row.price});
         else if (window.mode() == Mode::sell) out.sell[row.index] = row.price;
     }
+    return out;
+}
+
+RefineNow ClientHands::refine() const {
+    const auto& data = app_.online->mail_refine;
+    const auto& state = data.refine_state;
+    RefineNow out;
+    out.open = state.open;
+    out.cannot_refine = state.cannot_refine;
+    out.lists = data.refine_lists;
+    if (!state.open || !state.index || !bag().contains(*state.index)) return out; // also when it broke
+    out.index = state.index;
+    out.blessing = state.blessing;
+    for (const auto& one : state.materials) out.materials.push_back({one.item_id, one.zeny});
     return out;
 }
 
@@ -318,9 +341,7 @@ std::optional<WarpMenuNow> ClientHands::warp_menu() const {
     if (!window.place.visible || window.npc() != coverage::warp_menu_id || window.wait() != NpcWindow::Wait::menu) {
         return std::nullopt;
     }
-    WarpMenuNow out{window.options()};
-    if (!out.maps.empty()) out.maps.pop_back(); // the client's own "cancel"
-    return out;
+    return WarpMenuNow{app_.online->extras.warp_maps()}; // the codes, not the titles the menu shows
 }
 
 std::optional<ItemPickNow> ClientHands::item_pick() const {
@@ -353,6 +374,11 @@ CompanionNow ClientHands::companion(const std::string& which) const {
 std::optional<int> ClientHands::item_weight(std::uint32_t item_id) const {
     const auto* facts = reader_.catalog().item(item_id);
     return facts ? std::optional(facts->weight) : std::nullopt;
+}
+
+std::optional<int> ClientHands::item_slots(std::uint32_t item_id) const {
+    const auto* facts = reader_.catalog().item(item_id);
+    return facts ? std::optional(facts->slots) : std::nullopt;
 }
 
 std::string ClientHands::item_name(std::uint32_t item_id) const {
@@ -518,10 +544,21 @@ void ClientHands::shop_sell(const std::vector<ro::protocol::SellOrder>& orders) 
 
 void ClientHands::shop_close() {
     using Mode = ShopWindow::Mode;
-    if (!app_.shop.place.visible && app_.online->shops_inv.market()) return app_.online->shops_inv.close_store();
+    auto& stores = app_.online->shops_inv;
+    if (!app_.shop.place.visible && (stores.market() || stores.barter())) return stores.close_store();
     if (app_.shop.mode() == Mode::buy || app_.shop.mode() == Mode::sell) app_.online->shops_inv.npc_trade_quit();
     app_.shop.close();
 }
+
+void ClientHands::barter_buy(const std::vector<std::pair<std::uint32_t, std::uint32_t>>& rows) {
+    app_.online->shops_inv.barter_rows(rows);
+}
+void ClientHands::refine_put(std::uint16_t index) { app_.online->mail_refine.refine_select(index); }
+void ClientHands::refine_do(std::uint16_t index, std::uint32_t material, int blessings) {
+    app_.online->mail_refine.refine(index, material, std::uint8_t(blessings));
+}
+void ClientHands::refine_close() { app_.online->mail_refine.refine_close(); }
+void ClientHands::insert_card(std::uint16_t card, std::uint16_t gear) { app_.online->window_data.insert_card(card, gear); }
 
 void ClientHands::move_item(Move way, std::uint16_t index, std::uint32_t amount) {
     auto& o = *app_.online;
@@ -539,7 +576,7 @@ void ClientHands::storage_close() { app_.online->storage_close(); }
 
 BankNow ClientHands::bank() const {
     const auto& w = app_.online->world_info;
-    return {w.bank_known, w.bank_money, w.bank_answers, w.bank_reason};
+    return {w.bank_known, w.bank_money, w.bank_answers, w.bank_reason, w.bank_looked};
 }
 void ClientHands::bank_look() { app_.online->world_info.bank_look(); }
 void ClientHands::bank_deposit(std::int32_t zeny) { app_.online->world_info.bank_deposit(zeny); }

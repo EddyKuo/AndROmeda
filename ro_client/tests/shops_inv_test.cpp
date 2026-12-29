@@ -169,6 +169,19 @@ int main() {
     out = data.take_outbox();
     check(out.size() == 1 && out[0][0] == 0x12 && out[0][1] == 0x0b, "CZ_NPC_BARTER_MARKET_CLOSE after the result");
     check(!data.purchase_result(0), "ZC_PC_PURCHASE_RESULT without a barter is the NPC shop's");
+    { // a plugin's order: by the server's number of the row, whatever the window's own list holds
+        data.barter_rows({{2, 3}});
+        check(data.take_outbox().empty() && !data.barter(), "no barter shop is open");
+        (void)data.handle(barter);
+        check(data.barter() && !data.market() && data.add(0, 1), "open, one in the window's list");
+        data.barter_rows({{0, 3}});
+        check(data.take_outbox().empty(), "no such row");
+        data.barter_rows({{2, 3}});
+        const auto sent = data.take_outbox();
+        check(sent.size() == 1 && sent[0].size() == 4 + 14 && sent[0][0] == 0x0f && sent[0][8] == 3 && sent[0][12] == 7 && sent[0][14] == 2,
+              "only what the plugin asked for");
+        check(data.purchase_result(0) && !data.barter() && data.take_outbox().size() == 1, "the answer closes it");
+    }
 
     // ZC_NPC_EXPANDED_BARTER_MARKET_ITEMINFO (PACKETVER_MAIN_NUM >= 20250402): 36 + 12 * currencies.
     Bytes ext = header(zc_npc_expanded_barter_market_iteminfo);

@@ -1,4 +1,5 @@
 #include "windows/item_tooltip.hpp"
+#include "locale/fallback_names.hpp"
 
 #include <cctype>
 
@@ -70,6 +71,8 @@ std::string strip_links(const std::string& line) {
         }
         bool known = name == "INFO";
         for (const char* tag : tags) known = known || name == tag;
+        // Only <font ...> has more than its name: "<item name or ID>" is text.
+        if (name != "FONT" && end != close) known = false;
         if (known) {
             i = close + 1;
             continue;
@@ -117,9 +120,8 @@ std::vector<std::string> head_lines(const Item& item) {
         for (std::size_t i = 0; i < item.cards.size(); ++i) line += (i ? "、" : "") + item.cards[i];
         lines.push_back(std::move(line));
     }
-    // The option names need a table this client does not have (EnchantList /
-    // addrandomoption names): the count only.
-    if (item.options > 0) lines.push_back("隨機屬性 " + std::to_string(item.options) + " 項");
+    if (!item.options.empty()) lines.emplace_back(options_title);
+    for (const auto& option : item.options) lines.push_back("  " + option);
     if (item.in_equip_window) {
         lines.emplace_back("雙擊脫下");
     } else if (item.stored) {
@@ -152,7 +154,7 @@ std::vector<Socket> sockets(const std::array<std::uint32_t, 4>& cards, int card_
         Socket socket;
         socket.enchant = int(slot) >= card_slots;
         if (name) socket.name = name(id);
-        if (socket.name.empty()) socket.name = "item " + std::to_string(id);
+        if (socket.name.empty()) socket.name = fallback_names::item(id);
         if (description) {
             for (auto& line : description_lines(description(id), 0)) {
                 if (blank(line) || line == socket.name || line == socket.name + "。" || line + "。" == socket.name) continue;
@@ -170,18 +172,42 @@ std::vector<Socket> sockets(const std::array<std::uint32_t, 4>& cards, int card_
 
 std::string socket_title(const Socket& socket) { return (socket.enchant ? "附魔：" : "卡片：") + socket.name; }
 
-Item item_of(const Source& source, const std::function<std::string(std::uint32_t)>& name) {
+std::vector<std::string> option_lines(const ro::protocol::ItemOptions& options, const OptionText& text) {
+    std::vector<std::string> out;
+    for (const auto& option : options) {
+        if (!option.index) continue;
+        const auto value = std::to_string(option.value);
+        const auto pattern = text ? text(option.index) : std::string{};
+        if (pattern.empty()) {
+            // An option of the server that twRO's table does not have.
+            out.push_back("第 " + std::to_string(option.index) + " 號屬性 " + value);
+            continue;
+        }
+        std::string line;
+        for (std::size_t i = 0; i < pattern.size(); ++i) {
+            const char next = pattern[i] == '%' && i + 1 < pattern.size() ? pattern[i + 1] : '\0';
+            if (next == 'd') line += value, ++i;
+            else if (next == '%') line += '%', ++i;
+            else line += pattern[i];
+        }
+        while (!line.empty() && line.back() == ' ') line.pop_back();
+        out.push_back(std::move(line));
+    }
+    return out;
+}
+
+Item item_of(const Source& source, const std::function<std::string(std::uint32_t)>& name, const OptionText& option_text) {
     Item item;
     item.name = name ? name(source.item_id) : std::string{};
-    if (item.name.empty()) item.name = "item " + std::to_string(source.item_id);
+    if (item.name.empty()) item.name = fallback_names::item(source.item_id);
     item.refine = source.refine;
     item.amount = source.amount;
     item.identified = source.identified;
-    item.options = source.options;
+    item.options = option_lines(source.options, option_text);
     item.grade = source.grade;
     for (const auto card : card_ids(source.cards)) {
         auto card_name = name ? name(card) : std::string{};
-        item.cards.push_back(card_name.empty() ? "item " + std::to_string(card) : std::move(card_name));
+        item.cards.push_back(card_name.empty() ? fallback_names::item(card) : std::move(card_name));
     }
     return item;
 }

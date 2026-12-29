@@ -489,7 +489,7 @@ void SocialData::upload_emblem(const std::string& path) {
     // EmblemPicker accepts .bmp / .gif; the web server rejects other magic
     // bytes and files over 50000 bytes (MAX_EMBLEM_SIZE).
     if (!gif && !bmp) return say("「" + path + "」不是 BMP 或 GIF", error);
-    if (bytes.size() > 50000) return say("徽章檔案超過 50000 bytes", error);
+    if (bytes.size() > 50000) return say("徽章檔案超過 50000 個位元組", error);
     auto [type, body] = emblem_form(guild->id, world_name, web_token, self_aid, bytes);
     upload_guild_ = guild->id;
     upload_ = std::async(std::launch::async, [host = web_host, port = web_port, type = std::move(type),

@@ -1,0 +1,26 @@
+# 魔法職業的貴族斗篷、戰靴、魔戒，配上各職業檔案裡的貴族長袍就是一套。榮譽之證怎麼來看 eden_quests/token_*.yaml。
+# 四件精煉 +4 和伊甸園四階比，105 級一小時多殺 17%、打一隻少掉 32% 的血，125 級多殺 13%、少掉 23%，150～190 級多殺 5～8%、少掉 11～13%
+# （docs/5-research/506-gear-100-200.md，用練功點的帳算的，推論）。斗篷最後換：伊甸園斗篷Ⅱ 多 12 點迴避、無屬性傷害少 10%。
+goals:
+  - from: 100
+    slot: garment
+    item: 480014          # 貴族魔法斗篷[1]
+    refine: 4
+    cards: [4133]         # 幽靈劍士卡片：無屬性傷害少 20%，練功時撿到才插
+    get:
+      - { barter: 貴族裝備 }
+    why: 防禦 20、變動詠唱少 5%、有洞能精煉，湊齊一套各職業的招牌技能再多 10%。伊甸園斗篷Ⅱ 防禦 18、迴避 +12、無屬性傷害少 10%，兩件差不多，所以排在最後換（rAthena db/re/item_db_equip.yml、item_combos.yml，讀 2026-12-29）
+  - from: 100
+    slot: shoes
+    item: 470017          # 貴族魔法戰靴[1]
+    refine: 4
+    cards: [4107]         # 木乃伊犬卡片：HP 和 SP 各多 8%，練功時撿到才插
+    get:
+      - { barter: 貴族裝備 }
+    why: 防禦 20、魔攻和迴避各 +10；伊甸園短靴Ⅳ 防禦一樣，沒有洞也沒有魔攻（rAthena db/re/item_db_equip.yml、item_combos.yml，讀 2026-12-29）
+  - from: 100
+    slot: accessory_right
+    item: 490015          # 貴族魔法魔戒[1]，只能戴右邊
+    get:
+      - { barter: 貴族裝備 }
+    why: 對所有屬性的魔法傷害 +5%、攻速 +3%、變動詠唱少 5%；100 級以前沒有便宜的飾品，這一格本來空著（rAthena db/re/item_db_equip.yml、item_combos.yml，讀 2026-12-29）

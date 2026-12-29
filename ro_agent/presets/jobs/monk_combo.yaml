@@ -2,7 +2,7 @@
 # ============================================================================
 # 服事 → 武道家 → 武術宗師 → 修羅 → 聖裁者：連技單練
 #
-# 普攻觸發六合拳，再一路接連段。確認前一招成功後才接下一招，時間過了就從頭來。
+# 遠處先放彈指神通，走到身邊用普攻觸發六合拳，再一路接連段。確認前一招成功後才接下一招，時間過了就從頭來。
 # 沒有補 SP 的藥水可買，所以三轉以普攻和連段為主，範圍技等怪多才放。
 # 四轉以爆破衝擊掃一片，怪少時用第一擊接連段。
 # 還沒學會的技能會自動略過。不想用的招，在那幾行前面加 #。
@@ -10,14 +10,15 @@
 
 combat:
   preferred_distance: 1
-  max_distance: 4
+  max_distance: 9
   kite_when_closer_than: 0
   basic_attack_fallback: true
 
 buffs:
-  - skill: 治癒術
+  - skill: 治癒術          # 一次 40 SP 補 700 HP 左右；同樣的 SP 夠放四次連環全身掌，怪早一點倒更省血。所以 SP 多才補
     use_learned_max: true
     hp_below: 60%
+    sp_above: 50%
 
   - skill: 天使之賜福
     use_learned_max: true
@@ -29,8 +30,8 @@ buffs:
     sp_above: 30%
     when_status_missing: [加速術]
 
-  - skill: 狂蓄氣          # 進階二轉，一次蓄滿
-    sp_above: 15%
+  - skill: 狂蓄氣          # 進階二轉，一次蓄滿。只花 20 SP，換成吸氣攻回的 SP 多好幾倍，所以 SP 見底也要放
+    sp_above: 1%
     spirits_below: 2
 
   - skill: 蓄氣
@@ -170,6 +171,19 @@ attack_skills:
     use_learned_max: true
     sp_above: 30%
     min_safe_hits: 3
+
+  # 二轉。5 級 1,600%，一次只用一顆氣球，被打也不會中斷。怪還在路上就先打一發
+  - skill: 彈指神通
+    use_learned_max: true
+    sp_above: 30%
+    dist_range: [2, 9]
+    spirits_at_least: 1
+
+  - skill: 彈指神通         # 血多的怪走到身邊以後繼續放，兩三發就倒；血少的交給連段，SP 比較省
+    use_learned_max: true
+    sp_above: 30%
+    target_hp_above: 3000
+    spirits_at_least: 1
 
   - skill: 猛虎硬爬山         # 進階二轉。會把怪打退，爆氣時才放得出來
     use_learned_max: true

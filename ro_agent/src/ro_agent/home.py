@@ -26,20 +26,31 @@ from pathlib import Path
 from typing import Any
 
 from ro_agent import connect
-from ro_agent.config import book, book_edit, builds, manual, maps, reference, routes
-from ro_agent.config.credentials import load_credentials
+from ro_agent.config import book, book_edit, builds, careers, exp_quests, job_quests, manual, maps, reference, routes
+from ro_agent.config.credentials import Credentials, load_credentials, without_secrets
 from ro_agent.config.loader import PLANS
-from ro_agent.config.private_file import is_private, write_private
-from ro_agent.config.yaml_reader import to_data
+from ro_agent.config.private_file import is_private
+from ro_agent.config.tree import to_data
+from ro_agent.rules import map_names
+from ro_agent.store import lines_of
+from ro_agent.whole_file import sweep, write_whole
 
 PROGRAM = "program"
 SETTINGS = book.NAME
 TEMPLATES = "範本"
+# In it: one file for each of the twenty fourth jobs.
+CAREERS = "職業"
 STYLES = "職業流派.txt"
 ROUTES = "練功路線.txt"
+EDEN = "伊甸園任務.txt"
+# From here on a quest has no upper level worth telling.
+TOP_LEVEL = 250
 # What is stored and what is sold, group by group. Made by tools/datagen/build_agent_keep.py.
 LOOT = "存賣清單.txt"
 LOOT_LIST = "keep_list.txt"
+# The cards that go into our gear by themselves. Made by tools/datagen/build_agent_cards.py.
+CARDS = "卡片清單.txt"
+CARD_LIST = "card_list.txt"
 # The rules that each job file brings, as lines of auto_use. Made by python -m ro_agent.config.in_force.
 RULES = "自動使用清單.txt"
 RULES_LIST = "auto_use_list.txt"
@@ -47,6 +58,8 @@ ACCOUNTS = "帳號"
 RECORDS = "紀錄"
 STARTER = "開始.cmd"
 README = "說明.txt"
+# Notepad and cmd.exe both want CRLF in what they are given; we read either.
+NEWLINE = "\r\n"
 
 
 @dataclass(frozen=True, slots=True)
@@ -115,8 +128,12 @@ class SettingsFile:
         self._tree = book.read_whole(self._home.settings)
 
     @property
-    def path(self) -> Path:
-        return self._home.settings
+    def home(self) -> Home:
+        return self._home
+
+    @property
+    def config_dir(self) -> None:
+        return None
 
     def get(self, name: str, plan: str | None = None) -> Any:
         """The plan's own value, or else the one for all."""
@@ -131,38 +148,62 @@ class SettingsFile:
     def put(self, name: str, value: Any, plan: str | None = None) -> None:
         self._change(lambda text: book_edit.put(text, self._way(name, plan), value))
 
-    def put_account(self, values: Mapping[str, str | None], plan: str | None = None) -> None:
+    def goes_by_itself(self, plan: str) -> bool:
+        return not self.get("ask_in_game", plan)
+
+    def credentials(self, plan: str | None) -> Credentials:
+        return load_credentials(None, plan, accounts=self._home.accounts, book_file=self._home.settings)
+
+    def account_place(self, plan: str | None) -> Path | None:
+        if self.has_account(plan):
+            return self._home.settings
+        return self._home.accounts if self.credentials(plan).user else None
+
+    def put_account(self, values: Mapping[str, str], plan: str | None = None) -> Path:
         """From then on only this user of the computer can read the file."""
 
         def change(text: str) -> str:
             for name, value in values.items():
-                text = book_edit.put(text, (*self._way(book.ACCOUNT, plan), name), value or "")
+                text = book_edit.put(text, (*self._way(book.ACCOUNT, plan), name), value)
             return text
 
         self._change(change, private=True)
+        return self._home.settings
 
     def has_account(self, plan: str | None = None) -> bool:
         """Whether one is written in the file itself."""
         return load_credentials(None, plan, {}, book_file=self._home.settings).user is not None
 
-    def make_private(self) -> bool:
-        """True: others on this computer could read the file until now."""
-        try:
-            if is_private(self._home.settings):
-                return False
-            self._change(lambda text: text, private=True)
-        except OSError:
-            return False
-        return True
+    def look_after_account(self, plan: str) -> str:
+        file = self._home.settings
+        with contextlib.suppress(OSError):
+            if self.has_account(plan) and not is_private(file):
+                self._change(lambda text: text, private=True)
+                return f"{file.name} 裡有帳號密碼，已改成只有你的 Windows 帳號讀得到。"
+        return ""
 
-    def add_plan(self, name: str, body: str) -> None:
-        self._change(lambda text: book_edit.add_plan(text, name, body))
+    def add_plan(self, name: str, text: str, presets: Path) -> str:
+        # The one file names its own schema.
+        body = whole(text, presets).partition("\n")[2]
+        self._change(lambda now: book_edit.add_plan(now, name, body))
+        return f"，寫在 {self._home.settings} 的 plans 下面。"
 
     def rows_of(self, plan: str) -> list[tuple[int, str]]:
         """The lines of the plan's chapter with their numbers."""
         text = self._text()
         lines = text.splitlines()
         return [(number, lines[number - 1]) for number in book_edit.plan_lines(text, plan)]
+
+    def head_of(self, plan: str) -> list[str]:
+        with contextlib.suppress(OSError, UnicodeDecodeError):
+            # The first line is the name.
+            if rows := [row.strip() for _, row in self.rows_of(plan)[1:]]:
+                return rows
+            return lines_of(self._home.plans / f"{plan}.yaml")
+        return []
+
+    def to_open(self) -> tuple[str, Path]:
+        return "設定", self._home.settings
 
     @staticmethod
     def _way(name: str, plan: str | None) -> tuple[str, ...]:
@@ -171,19 +212,16 @@ class SettingsFile:
     def _text(self) -> str:
         if not self._home.settings.exists():
             return default_settings()
-        return self._home.settings.read_text(encoding="utf-8-sig")
+        try:
+            return self._home.settings.read_text(encoding="utf-8-sig")
+        except UnicodeDecodeError:
+            # An editor has saved it in another code since. This tells the line.
+            self._read()
+            raise
 
-    def _change(self, change: Callable[[str], str], *, private: bool = False) -> None:
+    def _change(self, change: Callable[[str], str], *, private: bool | None = None) -> None:
         # As it is now: the player may have it open in an editor beside us.
-        text, file = change(self._text()), self._home.settings
-        with contextlib.suppress(OSError):
-            private = private or is_private(file)
-        if private:
-            write_private(file, text, newline="\r\n")
-        else:
-            new = file.with_name(f".{SETTINGS}.{os.getpid()}")
-            _write(new, text)
-            new.replace(file)
+        write_whole(self._home.settings, change(self._text()), private=private, newline=NEWLINE)
         self._read()
 
     def client(self, plan: str | None = None) -> Path | None:
@@ -241,6 +279,7 @@ account:
 
 ask_in_game: false              # true＝開始前遊戲會先跳出來問你。false＝進地圖就自己開始
 deny: []                        # 不准它做的事，例如 [建立角色, 分配素質點數]。沒寫的都准
+kill_steal: false               # true＝搶怪：別人正在打的、已經受傷的怪都打。false＝不搶，這兩種都不打
 
 spending:                       # 花錢的上限只寫在這裡。買東西、修理和倉庫手續費都算
   max_per_purchase: 0           # 一次最多花多少 Zeny。0＝不限制
@@ -281,7 +320,7 @@ build: 自動                     # 照職業自動點素質和技能，轉職�
 
 # ---------- 7. 練功方案 ----------
 # 用「{STARTER}」的選單建立第一個方案，它會寫在下面的 plans，一個方案一段。
-# 「{TEMPLATES}」資料夾有各職業可以照抄的內容。
+# 選單的「照職業建立」有二十種四轉職業寫好的腳本，內容在「{TEMPLATES}\\{CAREERS}」，也可以自己照抄。
 #
 # 不想自己選地圖，方案寫成這樣就好：
 #
@@ -293,8 +332,10 @@ build: 自動                     # 照職業自動點素質和技能，轉職�
 #
 # 只想待在一張地圖，或自己排幾張地圖慢慢往上換：
 #
+#   練等:
+#     route: 單地圖練功         # 自己挑一張經驗多又打得過的，等級過了才換。想賺錢就寫 單地圖打寶
 #   青蛇:
-#     route: pay_fild02         # 一直在這張地圖打怪、回城賣東西補貨、再去打，幾級都不換
+#     route: {{ map: pay_fild02, aim: 打寶 }}    # 就是這一張，幾級都不換。aim 寫 練功 或 打寶
 #   自己排:
 #     route: [pay_fild02, mjolnir_08, yuno_fild07]    # 由低到高，等級到了就換下一張
 """
@@ -313,7 +354,9 @@ _ROUTES_HEAD = """各職業的練功路線
   route: 自動        單人練功
   route: 組隊        組隊練功，由隊長選地圖。其他人在方案裡加寫 party_follow 跟著隊長
   route: 路線名稱    指定路線，或指定要打的王。等級還不夠打王時先照單人路線練
-  route: 地圖代號    一直待在那張地圖練功、打寶，幾級都不換，例如 route: pay_fild02
+  route: 單地圖練功  只待在一張地圖練等，自己挑經驗多又打得過的，等級過了才換
+  route: 單地圖打寶  只待在一張地圖賺錢，自己挑好賣的。不轉職、不接任務
+  route: { map: 地圖代號, aim: 打寶 }  指定一張，幾級都不換。aim 寫 練功 或 打寶
   route: [地圖, 地圖]  由低到高寫幾張，等級到了就換下一張。有哪些看最下面的「單張地圖」
 
 會一起選好打法、要打的怪、藥水、彈藥和補給的城。方案裡自己寫的優先。
@@ -323,7 +366,9 @@ _ROUTES_HEAD = """各職業的練功路線
 _MAPS_HEAD = """
 ════ 單張地圖 ════
 
-route 寫下面的地圖代號或名字，就一直待在那裡。寫好幾張（由低到高），等級到了就換下一張：
+route 寫下面的地圖代號或名字，就一直待在那裡：
+  route: { map: pay_dun00, aim: 打寶 }    打寶＝挑值錢的打，撿到的能賣就賣。練功＝挑經驗多的打
+寫好幾張（由低到高），等級到了就換下一張：
   route: [pay_fild02, mjolnir_08, yuno_fild07]
   route: [斐揚青蛇, { map: 朱諾魔羌, levels: [70, 95] }]    自己決定幾級開始
 
@@ -332,14 +377,35 @@ route 寫下面的地圖代號或名字，就一直待在那裡。寫好幾張�
 卡片、精煉材料和寶石會存倉庫，腳本有寫要賣的除外。沒穿的裝備會賣掉。
 等級、收入和經驗都是用伺服器的資料算的，沒有實際打過。"""
 
+_EDEN_HEAD = """伊甸園的任務
+
+在「設定.yaml」的方案裡寫一行，就會自己加入伊甸園、接任務、做完、回去交：
+  eden_quests: true                          課程和教學都做，看板的任務划算才接
+  eden_quests: { enabled: true, boards: all }  看板的任務等級符合就做，不管划不划算
+  eden_quests: { enabled: true, never: [運送蜂蜜, 高階訓練 異界] }  這幾個不做
+
+never 寫的就是下面【】裡的名稱，要一字不差。其他選項看「全部選項.yaml」的 eden_quests。
+等級是可以開始做的 Base 等級。經驗是伺服器資料上的數字，沒有乘伺服器的倍率。"""
+
+_EDEN_KINDS = {
+    "gear": ("訓練課程，領裝備", "一階只做一次。做到一半升級了也會做完。gear: false 就不做"),
+    "lesson": ("教學", "只做一次。lessons: false 就不做"),
+    "story": ("開啟搜索任務的劇情", "只做一次。boards: off 就不做"),
+    "daily": ("每日的運送、兌換和搜索", "用 boards 決定做不做"),
+    "craft": ("防具附魔", "要寫 enchant: true 才做。附到什麼是隨機的，沒有經驗"),
+    "token": ("王宮宴會，換貴族裝備", "裝備清單要換貴族裝備時才做，和上面的開關無關。不要做就寫進 never"),
+}
+
 _README = f"""ro-agent 自動遊玩
 
 {STARTER}　　按兩下就開始玩。
 {SETTINGS}　　全部的設定：遊戲、帳號、花費上限、買賣和練功方案。用記事本改，存檔後自動生效。
-{TEMPLATES}　　　　各職業可以照抄的方案，和下面三份說明。更新時會換成新的。
+{TEMPLATES}　　　　可以照抄的方案，和下面的說明。更新時會換成新的。
+　　{CAREERS}　　二十種四轉職業各一份完整的腳本：一路練到四轉、單地圖練功、單地圖打寶。
 　　{manual.NAME}　　從頭教怎麼寫「{SETTINGS}」，有例子和範本。第一次改設定先看這份。
 　　{reference.NAME}　　每個選項是什麼、沒寫時的值，拿來查的。
 　　{RULES}　　每種打法內建會喝什麼、放什麼技能，可以抄到 auto_use 再改。
+　　{EDEN}　　eden_quests 會做的伊甸園任務，等級和獎勵。
 {RECORDS}　　　　統計和錄製檔，由程式寫入。
 {PROGRAM}　　　程式本身，不用打開。
 
@@ -392,7 +458,7 @@ def show(folder: Path) -> None:
     if sys.platform != "win32":
         return
     if folder.is_file():
-        subprocess.Popen(["notepad.exe", str(folder)])
+        subprocess.Popen(["notepad.exe", str(folder)], env=without_secrets(os.environ))
     else:
         os.startfile(folder)
 
@@ -408,6 +474,8 @@ def templates(presets: Path) -> dict[str, str]:
         title = rows[2].lstrip("# ")
         name = re.sub(r'[/\\:*?"<>|]', "-", title.replace(" → ", "-"))
         found[f"{name}.yaml"] = _JOB_HEAD.format(title=title) + "\n".join(rows[1:]) + "\n"
+    for career in careers.read(presets):
+        found[f"{CAREERS}/{career.name}.yaml"] = career.file.read_text(encoding="utf-8")
     return found
 
 
@@ -444,18 +512,42 @@ def route_list(
             rows += [f"\n【{route.name}】", f"  職業：{who}{styles}"]
             for step in route.steps:
                 prey = "、".join(name for _, name in step.hunt)
-                rows.append(f"  {step.low}–{step.high - 1} 級　{step.map_name}（{step.map}）　打：{prey}")
+                rows.append(f"  {step.low}–{step.high - 1} 級　{map_names.told(step.map)}　打：{prey}")
                 rows += [f"    隊伍 {n}　{who}" for n, who in enumerate(step.party, 1)]
                 rows += [f"    {step.note}"] if step.note else []
     rows += [_MAPS_HEAD] if scripts else []
     for ground in scripts:
         rows += [
-            f"\n【{ground.title}】　route: {ground.map}",
-            f"  {ground.low}–{ground.high} 級　{ground.name}　{ground.purpose}　適合：{'、'.join(ground.who)}",
+            f"\n【{ground.title}】　寫法：route: {ground.map}",
+            f"  {ground.low}–{ground.high} 級　{map_names.told(ground.map)}　{ground.purpose}",
+            f"  適合：{'、'.join(ground.who)}",
             f"  打：{'、'.join(name for _, name in ground.hunt)}　攻擊用的屬性：{ground.element}",
             f"  賣：{'、'.join(name for _, name in ground.sell)}",
             f"  {ground.note}",
         ]
+    return "\n".join(rows) + "\n"
+
+
+def eden_list(chains: Mapping[str, job_quests.JobQuest], hunts: Mapping[str, job_quests.JobQuest]) -> str:
+    """Every quest of the Eden Group that is done, with the names that ``never`` takes."""
+
+    def levels(low: int, high: int) -> str:
+        return f"{low} 級起" if high >= TOP_LEVEL else f"{low}–{high} 級"
+
+    rows = [_EDEN_HEAD]
+    for kind, (title, note) in _EDEN_KINDS.items():
+        rows += [f"\n════ {title} ════", f"{note}。"]
+        for name, quest in chains.items():
+            if (chain := quest.chain) is not None and chain.kind == kind:
+                pay = f"　Base 經驗 {chain.base:,}" if chain.base else ""
+                fee = f"　要花 {quest.zeny:,} Zeny" if quest.zeny else ""
+                rows.append(f"【{name}】　{levels(*chain.levels)}{pay}{fee}")
+    rows += ["\n════ 看板的討伐和收集 ════", "可以重做的隔一段時間再接。用 boards 決定做不做。"]
+    of_eden = [quest for quest in hunts.values() if quest.family == job_quests.EDEN and quest.reward is not None]
+    for quest in sorted(of_eden, key=lambda one: one.reward.levels if one.reward else (0, 0)):
+        if (reward := quest.reward) is not None:
+            job = f"　Job 經驗 {reward.job:,}" if reward.job else ""
+            rows.append(f"【{quest.name}】　{levels(*reward.levels)}　Base 經驗 {reward.base:,}{job}")
     return "\n".join(rows) + "\n"
 
 
@@ -477,7 +569,8 @@ def prepare(home: Home, presets: Path, *, renew: bool) -> None:
     """Makes what is missing around the program. ``renew``: bring the templates and the starter up to date too. The
     settings, plans, accounts and records that are there stay as they are."""
     home.templates.mkdir(parents=True, exist_ok=True)
-    files = {f"{TEMPLATES}/{name}": beside(text) for name, text in templates(presets).items()}
+    sweep(home.settings)
+    files = {f"{TEMPLATES}/{name}": beside(text, name.count("/")) for name, text in templates(presets).items()}
     if (presets / "control").is_dir():
         files[f"{TEMPLATES}/{reference.NAME}"] = beside(reference.render(presets))
     if (told := presets / manual.NAME).is_file():
@@ -486,8 +579,12 @@ def prepare(home: Home, presets: Path, *, renew: bool) -> None:
         files[f"{TEMPLATES}/{STYLES}"] = styles(jobs)
     if known := routes.read(presets):
         files[f"{TEMPLATES}/{ROUTES}"] = route_list(known, jobs, maps.read(presets).scripts)
+    if chains := job_quests.read_chains(presets):
+        files[f"{TEMPLATES}/{EDEN}"] = eden_list(chains, exp_quests.read(presets).known)
     if (loot := presets / LOOT_LIST).is_file():
         files[f"{TEMPLATES}/{LOOT}"] = loot.read_text(encoding="utf-8")
+    if (cards := presets / CARD_LIST).is_file():
+        files[f"{TEMPLATES}/{CARDS}"] = cards.read_text(encoding="utf-8")
     if (rules := presets / RULES_LIST).is_file():
         files[f"{TEMPLATES}/{RULES}"] = rules.read_text(encoding="utf-8")
     files[README] = _README
@@ -495,20 +592,17 @@ def prepare(home: Home, presets: Path, *, renew: bool) -> None:
         files[STARTER] = _START
     for name, text in files.items():
         if renew or not (home.folder / name).exists():
-            _write(home.folder / name, text)
+            (home.folder / name).parent.mkdir(exist_ok=True)
+            (home.folder / name).write_text(text, encoding="utf-8", newline=NEWLINE)
     if not home.settings.exists():
-        _write(home.settings, default_settings())
+        write_whole(home.settings, default_settings(), newline=NEWLINE)
 
 
 def default_settings() -> str:
     return _SETTINGS if sys.platform == "win32" else _SETTINGS.replace("..\\", "../").replace(".exe", "")
 
 
-def beside(text: str) -> str:
-    """The editor's way from 範本/ to the hints for the fields."""
-    return re.sub(r"\$schema=\S*/schemas/", lambda _: f"$schema=../{PROGRAM}/ro-agent/schemas/", text, count=1)
-
-
-def _write(path: Path, text: str) -> None:
-    # Notepad and cmd.exe both want CRLF in what they are given; we read either.
-    path.write_text(text, encoding="utf-8", newline="\r\n")
+def beside(text: str, deeper: int = 0) -> str:
+    """The editor's way from 範本/ to the hints for the fields. ``deeper``: from a folder in it."""
+    up = "../" * (deeper + 1)
+    return re.sub(r"\$schema=\S*/schemas/", lambda _: f"$schema={up}{PROGRAM}/ro-agent/schemas/", text, count=1)

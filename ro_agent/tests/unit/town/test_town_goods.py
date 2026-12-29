@@ -9,12 +9,13 @@ from typing import Any
 import pytest
 from town_fakes import Town
 
+from ro_agent.behavior import groups
 from ro_agent.behavior.job_quest import progress
 from ro_agent.behavior.memory import Memory
 from ro_agent.behavior.situation import Situation
-from ro_agent.behavior.town import goods
+from ro_agent.behavior.town import buying, errands, goods, why_go
 from ro_agent.engine.ports import PlanContext
-from ro_agent.engine.types import ActionKind, BagItem, Mode, RunState, SelfState, SourceRef
+from ro_agent.engine.types import ActionKind, BagItem, Mode, RunState, SelfState, ShopRow, SourceRef
 from ro_agent.sources.mock_town import (
     ARROW,
     BOW,
@@ -45,7 +46,13 @@ class _Asked:
             SelfState(job_id=11, base_level=60),
             SimpleNamespace(bag=[new_item(2, BOW, 1, equipped=True)]),
         )
-        self.memory = None
+        self.memory, self.known = None, dict[Any, Any]()
+
+    def learned(self, skill_id: int) -> None:
+        return None
+
+    def fires(self, item_id: int) -> bool:
+        return True
 
 
 def why(item: BagItem, **more: Any) -> str | None:
@@ -227,7 +234,8 @@ async def test_too_heavy_for_all_of_it_there_is_some_of_everything() -> None:
 @pytest.mark.parametrize("searches", [True, False])
 async def test_wings_for_the_search_leave_money_for_the_rest(searches: bool, monkeypatch: pytest.MonkeyPatch) -> None:
     # The town of the tests sells no wings; the potion stands for them.
-    monkeypatch.setattr(goods, "FLY_WING", WHITE_POTION)
+    for module in (goods, buying):
+        monkeypatch.setattr(module, "FLY_WING", WHITE_POTION)
 
     def poor(world: TownWorld) -> None:
         world._take(WHITE_POTION, world.has(WHITE_POTION))
@@ -295,6 +303,37 @@ async def test_what_is_stored_otherwise_is_sold_when_the_money_runs_low(
     assert town.world.has(JELLOPY) == 0 and bool(town.world.has_stored(JELLOPY)) is not sold
 
 
+@pytest.mark.parametrize("word", ["sell", "store", "keep"])
+@pytest.mark.parametrize("saving", [False, True])
+async def test_the_jewels_that_the_player_wants_to_keep_are_not_sold_for_the_money(
+    monkeypatch: pytest.MonkeyPatch, saving: bool, word: str
+) -> None:
+    """``"@寶石": store`` was no help when the money ran low: only a line for the very jewel was."""
+    for name in ("PRECIOUS", "JEWELS"):
+        monkeypatch.setattr(goods, name, {JELLOPY})
+    monkeypatch.setattr(groups, "GROUPS", {"寶石": {JELLOPY: 0}})
+    monkeypatch.setattr(progress, "saves_up", lambda s: saving)
+    monkeypatch.setattr(progress, "saving", lambda s: saving)
+
+    def purse(world: TownWorld) -> None:
+        world.bag[:] = [replace(b, category="material") if b.item_id == JELLOPY else b for b in world.bag]
+        world.stored[:] = [replace(b, category="material") if b.item_id == JELLOPY else b for b in world.stored]
+        world.me = replace(world.me, zeny=2_500)
+
+    items = {
+        "supplies": SUPPLIES,
+        "sell_others_below_zeny": 30_000,
+        "default_excess": "store",
+        "sell_whitelist": [],
+        "groups": {"寶石": word},
+    }
+    town = await Town(purse, profile=demo_profile(items)).begin()
+    await town.until(lambda: town.world.me.map != FIELD)
+    await town.until(lambda: town.world.me.map == FIELD)
+    assert bool(town.did(ActionKind.SHOP_SELL)) is (word == "sell")
+    assert bool(town.world.has(JELLOPY) + town.world.has_stored(JELLOPY)) is (word != "sell")
+
+
 @pytest.mark.parametrize("saving", [False, True])
 async def test_who_saves_for_a_job_sells_the_wings_beyond_what_is_carried(
     monkeypatch: pytest.MonkeyPatch, saving: bool
@@ -357,7 +396,7 @@ async def test_who_carries_the_rest_of_the_price_goes_to_sell_it_at_once(
     await town.until(lambda: town.world.me.map == FIELD)
     monkeypatch.setattr(progress, "saving", lambda s: True)
     monkeypatch.setattr(progress, "missing", lambda s: 1 if enough else 1_000_000)
-    monkeypatch.setattr(goods, "SPARE_ZENY", 0)
+    monkeypatch.setattr(why_go, "SPARE_ZENY", 0)
     town.world.bag.append(replace(new_item(100, JELLOPY, 9), category="material"))
     before = len(town.did(ActionKind.SHOP_SELL))
     for _ in range(300):
@@ -387,8 +426,58 @@ async def test_one_thing_that_the_game_protects_does_not_spoil_the_whole_sale() 
     assert len(town.sent(ActionKind.SHOP_SELL)) <= 14
 
 
+async def test_after_the_one_thing_that_the_server_refuses_the_rest_goes_in_one_sale() -> None:
+    """The game names no reason that we know. Each of the thirty bows after it was sold by itself."""
+
+    def found(world: TownWorld) -> None:
+        world.bag.append(replace(new_item(99, BOW, 1), fingerprint="odd"))
+        world.bag += [replace(new_item(100 + i, SPARE_BOW, 1), fingerprint=f"bow-{i}") for i in range(30)]
+        world.pays[SPARE_BOW] = world.pays[BOW] = 500
+        world.me = replace(world.me, weight=6_100)
+
+    items = {"supplies": SUPPLIES, "equipment": "sell", "sell_whitelist": ["傑勒比結晶"]}
+    town = Town(found, profile=demo_profile(items))
+    refused = town.world._why_refused
+    town.world._why_refused = lambda intent: (  # type: ignore[method-assign]
+        "ServerRefused"
+        if intent.kind is ActionKind.SHOP_SELL and any(row["item_id"] == BOW for row in intent.args["items"])
+        else refused(intent)
+    )
+    await town.begin()
+    await town.until(lambda: town.world.me.map != FIELD)
+    await town.until(lambda: town.world.me.map == FIELD)
+    assert town.world.has(SPARE_BOW) == town.world.has(JELLOPY) == 0
+    # Some halves until it is found, and it alone is left.
+    assert len(town.did(ActionKind.SHOP_SELL)) <= 3 and len(town.sent(ActionKind.SHOP_SELL)) <= 9
+
+
+@pytest.mark.parametrize("why_not", ["full", "refused"])
+async def test_what_the_storage_does_not_take_of_a_kind_can_still_be_sold(why_not: str) -> None:
+    """One bow of +5 found no place in the storage, and the six plain ones of the same kind were not sold either: too
+    heavy, home again every few minutes, and nothing came of it."""
+
+    def found(world: TownWorld) -> None:
+        world.stored = [new_item(9, BOW, 1)]
+        if why_not == "full":
+            world.storage_max = 1
+        else:
+            world.not_stored = {SPARE_BOW}
+        world.bag.append(replace(new_item(100, SPARE_BOW, 1), refine=5))
+        world.bag += [new_item(101 + i, SPARE_BOW, 1) for i in range(6)]
+        world.pays[SPARE_BOW] = 500
+        world.me = replace(world.me, weight=6_300)
+
+    items = {"supplies": SUPPLIES, "equipment": "sell", "sell_whitelist": ["傑勒比結晶"]}
+    town = await Town(found, profile=demo_profile(items, safety={"keep_going": True})).begin()
+    await town.until(lambda: town.world.me.map != FIELD)
+    await town.until(lambda: town.world.me.map == FIELD)
+    assert [item.refine for item in town.world.bag if item.item_id == SPARE_BOW] == [5]
+    # It was asked once, and what was sold was sold once.
+    assert len(town.sent(ActionKind.STORAGE_PUT)) <= 2 and len(town.did(ActionKind.SHOP_SELL)) == 1
+
+
 def test_the_gear_of_a_pet_is_not_for_sale() -> None:
-    hat = replace(new_item(2, SPARE_BOW, 1), wear_slots=0)
+    hat = replace(new_item(2, SPARE_BOW, 1), fits_in=0)
     assert "寵物" in (why(hat, equipment="sell") or "")
 
 
@@ -436,7 +525,56 @@ def test_nobody_goes_to_the_shop_for_a_wing_that_they_would_not_buy(zeny: int, g
 
     plan = demo_profile({"supplies": {"蝴蝶翅膀": {"min": 1, "buy_to": 3}}})
     frame = Town(begin, profile=plan).world.frame(1)
-    assert goods.takes_any(Situation(PlanContext(frame, plan, (), Mode.ACTIVE), Memory(), (), None, True)) is goes
+    assert buying.takes_any(Situation(PlanContext(frame, plan, (), Mode.ACTIVE), Memory(), (), None, True)) is goes
+
+
+@pytest.mark.parametrize(("there", "goes"), [(0, True), (1, False)])
+def test_the_wing_home_fits_into_a_bag_that_is_too_heavy_to_set_out(there: int, goes: bool) -> None:
+    """Seen live: 121,000 Zeny, 59 percent, no wing, and home from Payon on foot, four minutes each time."""
+
+    def begin(world: TownWorld) -> None:
+        world.enter(TOWN, (155, 60), expected=True)
+        world.bag = [new_item(70, WING, there)] if there else []
+        world.me = replace(world.me, zeny=121_000, weight=590, max_weight=1_000)
+
+    plan = demo_profile({"supplies": {"蝴蝶翅膀": {"min": 1, "buy_to": 5}}})
+    frame = Town(begin, profile=plan).world.frame(1)
+    s = Situation(PlanContext(frame, plan, (), Mode.ACTIVE), Memory(), (), None, True)
+    s.memory.town.weights[WING] = 50
+    assert buying.takes_any(s) is goes
+
+
+@pytest.mark.parametrize(("there", "bought"), [(0, 1), (1, 0)])
+def test_the_wing_home_is_bought_though_the_bag_has_no_room_for_a_share_of_all(there: int, bought: int) -> None:
+    """Seen live: 272,000 Zeny, "蝴蝶翅膀受負重上限限制，只買 0 個", and no way back from the camp of the expedition."""
+
+    def begin(world: TownWorld) -> None:
+        world.enter(TOWN, (155, 60), expected=True)
+        world.bag = [new_item(70, WING, there)] if there else []
+        world.me = replace(world.me, zeny=272_000, weight=1_700, max_weight=3_000)
+
+    plan = demo_profile({"supplies": {"蝴蝶翅膀": {"min": 0, "buy_to": 5}, "傑勒比結晶": {"min": 0, "buy_to": 900}}})
+    frame = Town(begin, profile=plan).world.frame(1)
+    s = Situation(PlanContext(frame, plan, (), Mode.ACTIVE), Memory(), (), None, True)
+    s.memory.town.weights.update({WING: 5, JELLOPY: 5})
+    out, _ = buying.purchases(s, (ShopRow(WING, 1_000),))
+    assert sum(p.amount for p in out if p.item_id == WING) == bought
+
+
+@pytest.mark.parametrize(("zeny", "wings", "goes"), [(343, 0, False), (343, 1, True), (1_500, 0, True)])
+def test_what_is_only_good_to_have_waits_for_the_wing(zeny: int, wings: int, goes: bool) -> None:
+    """Seen live: at Job 10 a swordman gave 320 of his 343 Zeny for eight green potions, and walked home for it."""
+
+    def begin(world: TownWorld) -> None:
+        world.enter(TOWN, (155, 60), expected=True)
+        world.bag = [new_item(70, WING, 1)] if wings else []
+        world.me = replace(world.me, zeny=zeny)
+
+    supplies = {"蝴蝶翅膀": {"min": 0, "buy_to": 1}, "傑勒比結晶": {"min": 0, "buy_to": 10}}
+    plan = demo_profile({"supplies": supplies}, town_service={"goods": {}, "min_zeny_reserve": 0})
+    frame = Town(begin, profile=plan).world.frame(1)
+    s = Situation(PlanContext(frame, plan, (), Mode.ACTIVE), Memory(), (), None, True)
+    assert (JELLOPY in [item_id for item_id, *_ in goods.to_buy(s)]) is goes
 
 
 @pytest.mark.parametrize(
@@ -456,7 +594,18 @@ def test_arrows_of_the_presets_are_only_for_who_shoots(file: str, shoots: bool, 
     asked.profile = replace(asked.profile, sources={"items.supplies.箭矢": SourceRef(file, 1)})
     asked.label = lambda _, ref: str(ref)  # type: ignore[attr-defined]
     asked.memory, asked.no_bow = Memory(), False  # type: ignore[attr-defined]
-    assert bool(list(goods._written(asked))) is wanted  # type: ignore[arg-type]
+    assert bool(list(goods.written(asked))) is wanted  # type: ignore[arg-type]
+
+
+@pytest.mark.parametrize(("job", "bow", "wanted"), [(4001, False, False), (4001, True, True), (11, False, True)])
+def test_a_novice_without_a_bow_buys_no_arrows(job: int, bow: bool, wanted: bool) -> None:
+    """Seen live: a high novice on the way to the swordmen paid 1,500 of 6,639 Zeny, for no route was chosen yet."""
+    asked = _Asked({"supplies": {"箭矢": {"min": 200, "keep": 1500, "buy_to": 1500}}})
+    asked.me, asked.memory, asked.no_bow = SelfState(job_id=job, base_level=10), Memory(), False  # type: ignore[attr-defined]
+    asked.frame.bag = asked.frame.bag if bow else []
+    asked.profile = replace(asked.profile, sources={"items.supplies.箭矢": SourceRef("presets/control/items.yaml", 1)})
+    asked.label = lambda _, ref: str(ref)  # type: ignore[attr-defined]
+    assert bool(list(goods.written(asked))) is wanted  # type: ignore[arg-type]
 
 
 @pytest.mark.parametrize("item_id", [998, 999, 1002, 1003])
@@ -504,9 +653,9 @@ async def test_other_settings_are_no_reason_to_go_back_to_a_shop_we_could_not_pa
     memory = town.controller._planner._memory  # type: ignore[attr-defined]
     await town.until(lambda: memory.town.trip is not None and shop in memory.town.trip.passed)
     assert memory.town.trip.passed[shop] == {602, ARROW}
-    memory.town.reset("profile")
+    memory.town.reset("settings", errands.LASTING)
     frame, profile = town.world.frame(1), town.controller._profile
     s = Situation(PlanContext(frame, profile, (), Mode.ACTIVE), memory, (), None, True)
-    assert not goods.sold_at(s, shop) and goods.sold_at(s, dealer)
+    assert not buying.sold_at(s, shop) and buying.sold_at(s, dealer)
     memory.town.trip = None
-    assert goods.sold_at(s, shop), "on the next trip there may be the money for it"
+    assert buying.sold_at(s, shop), "on the next trip there may be the money for it"

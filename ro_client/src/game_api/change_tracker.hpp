@@ -63,15 +63,25 @@ public:
         std::uint16_t index = 0;
         std::int64_t price = 0;
         int amount = 0; // selling: how many we have; buying: the stock, where it is told
-        // Both only of a market.
+        // Only of a market or a barter shop.
         std::uint32_t weight = 0;
         bool stocked = false;
+        // Only of a barter shop.
+        struct Cost {
+            std::uint32_t item_id = 0;
+            std::int64_t amount = 0;
+            int refine = 0;
+            bool operator==(const Cost&) const = default;
+        };
+        std::uint32_t number = 0; // the server's for this row
+        int refine = 0;
+        std::vector<Cost> cost;
         bool operator==(const Row&) const = default;
     };
     struct View {
         bool open = false;
         std::uint32_t npc = 0;
-        std::string mode; // choose, buy, sell
+        std::string mode; // choose, buy, sell, barter
         std::vector<Row> rows;
         bool operator==(const View&) const = default;
     };

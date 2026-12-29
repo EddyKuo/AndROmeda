@@ -1,0 +1,139 @@
+# 旋律傑克（Melody-Jack）的每日任務，Base 121–130，十二個全部列在這裡。
+# 數字讀自 npc/re/quests/eden/eden_121_130.txt 和 db/re/quest_db.yml，說明在 docs/5-research/56-eden-quests/567。
+# 第一次要先答應幫小可（Aigu）的忙，他才肯說話。任務視窗看不出說到哪裡，只能聽他說什麼，所以寫在 before。
+# 沒和小可說過話時他說「別煩我」。說過之後，和他第一次對話是開場白，再說一次就能接任務。
+family: eden
+name: 伊甸園
+script: [npc/re/quests/eden/eden_121_130.txt, npc/re/quests/eden/eden_common.txt]
+join: eden.yaml
+way_min: 5
+count: 30
+npc: [moc_para01, 44, 81]
+town: prontera
+# 131 級以上去找他：打完的一次全部給經驗，沒打完的刪掉。
+hand_in_level: any
+answers:
+- {zh: 好。, en: Say yes.}
+- {zh: 讓我看看委託！, en: "Show me the requests!"}
+- {zh: 接下委託。, en: Take the request.}
+before:
+- when: {heard: {zh: 別煩我，我現在很忙, en: do not bother me. I am busy now}}
+  do: talk
+  npc: {map: moc_para01, x: 17, y: 77}
+  nearest_town: prontera
+  answers:
+  - {zh: 好啊，我來幫忙。, en: "Sure, I'll help."}
+  - {zh: 聊點別的。, en: Talk about something else.}
+each:
+- map: tha_t10  # 代行刑者 20 隻，頭目階級，不能瞬移
+  level: 121
+  until: 130
+  quest: 13119
+  again: 13120
+  exp: [900000, 200000]
+  answers:
+  - {zh: 達納托斯塔相關, en: Thanatos Tower related}
+  - {zh: "代行刑者", en: "Baroness of Retribution"}
+- map: tha_t09  # 慰勞者 20 隻，頭目階級，不能瞬移
+  level: 121
+  until: 130
+  quest: 13121
+  again: 13122
+  exp: [900000, 200000]
+  answers:
+  - {zh: 達納托斯塔相關, en: Thanatos Tower related}
+  - {zh: "慰勞者", en: "Lady Solace"}
+- map: tha_t11  # 安息者 20 隻，頭目階級，不能瞬移
+  level: 121
+  until: 130
+  quest: 13123
+  again: 13124
+  exp: [900000, 200000]
+  answers:
+  - {zh: 達納托斯塔相關, en: Thanatos Tower related}
+  - {zh: "安息者", en: "Mistress of Shelter"}
+- map: tha_t12  # 監視者 13 隻，頭目階級，不能瞬移。產生器的 CROWD（20 隻）會把牠當王跳過，要放寬
+  level: 121
+  until: 130
+  quest: 13125
+  again: 13126
+  exp: [900000, 200000]
+  answers:
+  - {zh: 達納托斯塔相關, en: Thanatos Tower related}
+  - {zh: "監視者", en: "Dame of Sentinel"}
+- map: ra_san01  # 潘貝勒克 82、伊西拉 36 隻
+  level: 121
+  until: 130
+  quest: 13127
+  again: 13128
+  count: {1771: 20, 1772: 20}
+  exp: [900000, 200000]
+  answers:
+  - {zh: 拉赫神殿相關, en: Rachel Shrine related}
+  - {zh: "潘貝勒克與伊西拉", en: "Vanberk and Isilla"}
+- map: ra_san03  # 異型 86 隻
+  level: 121
+  until: 130
+  quest: 13129
+  again: 13130
+  exp: [900000, 200000]
+  answers:
+  - {zh: 拉赫神殿相關, en: Rachel Shrine related}
+  - {zh: "異型", en: "Hodremlin"}
+- map: ra_san04  # 阿卡布 20、埃奇歐 62 隻。ra_san05 是 84、31 隻，但是有王
+  level: 121
+  until: 130
+  quest: 13131
+  again: 13132
+  count: {1769: 20, 1770: 20}
+  exp: [900000, 200000]
+  answers:
+  - {zh: 拉赫神殿相關, en: Rachel Shrine related}
+  - {zh: "阿卡布與埃奇歐", en: "Agav and Echio"}
+- map: abbey02  # 襤褸腐屍 70 隻。abbey02 有王（墮落大神官 悉潘），只在 236,78 附近
+  level: 121
+  until: 130
+  quest: 13133
+  again: 13134
+  exp: [900000, 200000]
+  answers:
+  - {zh: 無名島相關, en: Nameless Island related}
+  - {zh: "獵殺襤褸腐屍", en: "Ragged Zombie Hunting"}
+- map: abbey02  # 屠殺腐屍 210 隻，和上一個一起接
+  level: 121
+  until: 130
+  quest: 13135
+  again: 13136
+  exp: [900000, 200000]
+  answers:
+  - {zh: 無名島相關, en: Nameless Island related}
+  - {zh: "獵殺屠殺腐屍", en: "Zombie Slaughter Hunting"}
+- map: abbey01  # 惡耗女妖 96 隻
+  level: 121
+  until: 130
+  quest: 13137
+  again: 13138
+  exp: [900000, 200000]
+  answers:
+  - {zh: 無名島相關, en: Nameless Island related}
+  - {zh: "獵殺惡耗女妖", en: "Banshee Hunting"}
+- map: abyss_01  # 紅貝勒斯 30、綠貝勒斯 55 隻，各算各的
+  level: 121
+  until: 130
+  quest: 13139
+  again: 13140
+  count: {1714: 30, 1717: 30}
+  exp: [900000, 200000]
+  answers:
+  - {zh: 深淵湖水相關, en: Abyss Lake related}
+  - {zh: "紅、綠貝勒斯已清除。", en: "Ferus and Bewler are cleared."}
+- map: abyss_02  # 金色的俄希托斯（1713）10、灰俄希托斯（1716）60 隻。abyss_03 是 60、10 隻，但是有王
+  level: 121
+  until: 130
+  quest: 13141
+  again: 13142
+  count: {1713: 30, 1716: 30}
+  exp: [900000, 200000]
+  answers:
+  - {zh: 深淵湖水相關, en: Abyss Lake related}
+  - {zh: "金色與藍色俄希托斯已清除。", en: "Gold and Blue Acidus are cleared."}

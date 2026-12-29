@@ -32,6 +32,7 @@ DOOR, FRIEND = (150, 100), (170, 100)
         ("tur_d04_i", "tur_d03_i", None),
         ("TUR_D04_I", "tur_d04_i", None),
         (None, "ice_d03_i", "ice_d03_i"),
+        ("prontera", "gef_d01_i", "gef_d01_i"),
     ],
 )
 def test_the_next_gate(here: str | None, goal: str, gate: str | None) -> None:
@@ -50,14 +51,16 @@ async def town_with(world_of: list[Npc]) -> Town:
     return await Town(build, profile=demo_profile(lock_map={"map": SPARE, "waypoints": [[210, 205]]})).begin()
 
 
-async def test_who_lets_one_in_only_at_the_third_talk(monkeypatch: pytest.MonkeyPatch) -> None:
+# Mirko at the third, Father Grimm in Geffen Dungeon at the fifth.
+@pytest.mark.parametrize("at", [3, 5])
+async def test_who_lets_one_in_only_after_some_talks(monkeypatch: pytest.MonkeyPatch, at: int) -> None:
     monkeypatch.setitem(gates.GATES, SPARE, gates.Gate(TOWN, DOOR, (200, 200), 1))
     talks: list[int] = []
 
     def guard(world: TownWorld) -> Script:
         talks.append(1)
         yield Page("next", "...")
-        if len(talks) < 3:
+        if len(talks) < at:
             yield Page("close", "Call me back when you're ready")
             return
         if (yield Page("menu", "Are you ready?", ("Okay", "Later"))) == 0:
@@ -66,7 +69,7 @@ async def test_who_lets_one_in_only_at_the_third_talk(monkeypatch: pytest.Monkey
     town = await town_with([Npc(91, "Mirko", TOWN, DOOR, guard)])
     await town.until(lambda: town.world.me.map == SPARE)
     await town.until(lambda: bool(town.sent(ActionKind.ATTACK)))
-    assert town.state is RunState.RUNNING and len(talks) == 3, town.why
+    assert town.state is RunState.RUNNING and len(talks) == at, town.why
 
 
 @pytest.mark.parametrize("mute", [False, True])

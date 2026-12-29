@@ -2,12 +2,14 @@
 // unchanged out of the switch in Online::handle(); a `break` that left the
 // switch is now `return`. Registered in register_units_handlers().
 #include "net/online.hpp"
+#include "net/online_localize.hpp"
 #include "world/camera_rig.hpp" // hd2d: hit_trauma
 #include "world/hit_timing.hpp" // float57: number and death timing
 #include "world/mount_body.hpp"
 #include "skills/skill_reach.hpp"
 #include "skills/status_icons.hpp"
 #include "ro/packets_gen.hpp"
+#include "world/invisible_units.hpp"
 
 namespace client {
 
@@ -263,21 +265,30 @@ RO_ONLINE_HANDLER(Online::on_zc_msg_state_change) {
 }
 
 void Online::localize_name(const World& world, Actor& actor) const {
-    actor.server_name = actor.info.name;
-    if (!twro_text) return;
     using ro::protocol::UnitKind;
     const auto kind = UnitKind(actor.info.kind);
+    // "Mansion Manager α": a script in EUC-KR; the table has the name as it reads.
+    if (kind == UnitKind::npc || kind == UnitKind::npc2) actor.info.name = ro::protocol::readable_text(actor.info.name);
+    actor.server_name = actor.info.name;
+    if (!twro_text) return;
     const std::string* chinese = nullptr;
     if (kind == UnitKind::monster) chinese = twro_text->monster(actor.info.look.job, actor.info.name);
     else if (kind == UnitKind::npc || kind == UnitKind::npc2) {
         chinese = twro_text->npc(world.name, int(actor.info.at.x), int(actor.info.at.y), actor.info.name);
     }
+    else if (kind != UnitKind::player) {
+        chinese = twro_text->mate(actor.info.look.job, actor.info.name);
+        // Mercenaries with the shape of a monster; nobody can name a mercenary.
+        if (!chinese && kind == UnitKind::mercenary) chinese = twro_text->monster(actor.info.look.job);
+    }
+    const bool npc = kind == UnitKind::npc || kind == UnitKind::npc2;
+    actor.helper = !chinese && npc && invisible_units::helper_name(actor.info.look.job, actor.info.name);
     if (chinese) {
         actor.info.name = *chinese;
     } else if (kind == UnitKind::monster) {
         twro_text->note_missing("mob", std::to_string(actor.info.look.job) + " " + actor.info.name, world.name);
-    } else if ((kind == UnitKind::npc || kind == UnitKind::npc2) && actor.info.look.job != 45) {
-        // 45: a warp portal (rathena JT_WARPNPC), whose name nobody sees.
+    } else if (npc && !actor.helper) {
+        // The name of a script's helper is not written.
         twro_text->note_missing("name", actor.info.name, world.name);
     }
 }
@@ -289,6 +300,7 @@ void Online::set_twro_text(const TwroText& table, const World& world) {
         if (actor.server_name != actor.info.name) continue;
         localize_name(world, actor);
     }
+    localize_server_words(*this);
 }
 
 RO_ONLINE_HANDLER(Online::on_zc_ack_reqnameall2) {
@@ -319,6 +331,7 @@ RO_ONLINE_HANDLER(Online::on_zc_notify_vanish) {
             window_data.drop_pick();
             equip_misc.drop_make();
             shops_inv.close_store();
+            if (mail_refine.refine_state.open) mail_refine.refine_close(); // the same with state.refineui_open
             status_ = "dead - press R to respawn";
         }
         return;
@@ -455,8 +468,8 @@ RO_ONLINE_HANDLER(Online::on_zc_notify_act) {
     if (hit.source == self && hit.target == target_) chase_tries_ = 0;
     const bool to_hero = hit.target == self;
     std::string text;
-    if (hit.type == dmg_lucky_dodge) text = "Lucky";
-    else if (hit.damage <= 0) text = "Miss";
+    if (hit.type == dmg_lucky_dodge) text = "幸運閃避";
+    else if (hit.damage <= 0) text = "MISS";
     else text = std::to_string(std::int64_t(hit.damage) + std::max(hit.left_damage, 0));
     const bool critical = hit.type == dmg_critical || hit.type == dmg_multi_hit_critical;
     const ro::Rgba color = to_hero ? ro::Rgba{255, 80, 80, 255}
@@ -540,7 +553,7 @@ RO_ONLINE_HANDLER(Online::on_zc_notify_effect) {
     }
     if (effect.effect == 0 || effect.effect == 1) {
         const bool base = effect.effect == 0;
-        popups.push_back({effect.id, base ? "Base Level Up!" : "Job Level Up!",
+        popups.push_back({effect.id, base ? "Base 等級提升！" : "Job 等級提升！",
                           base ? ro::Rgba{255, 230, 90, 255} : ro::Rgba{140, 220, 255, 255}, 0});
         if (effect.id == self) {
             status_ = base ? "base level up" : "job level up";

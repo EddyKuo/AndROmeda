@@ -17,7 +17,7 @@ public static class BonusDims
     public const int EleAll = 10, EleMax = 11;       // e_element
     public const int RcAll = 12, RcMax = 13;         // e_race
     public const int Rc2Max = 43;                    // e_race2
-    public const int ClassAll = 5, ClassMax = 6;     // e_aegis_monsterclass (CLASS_BATTLEFIELD = 4)
+    public const int ClassAll = 6, ClassMax = 7;     // e_aegis_monsterclass (CLASS_BATTLEFIELD = 4, CLASS_EVENT = 5)
     public const int SzAll = 3, SzMax = 4;           // e_size
     public const int ParamMax = 12;                  // PARAM_STR .. PARAM_CRT
     // battle.hpp e_battle_flag

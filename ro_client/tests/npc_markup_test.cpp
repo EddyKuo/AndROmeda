@@ -220,6 +220,39 @@ void link_mapping() {
     const auto parts = npc_markup::link_boxes(wrapped, 0, 0, 0, 19, measure);
     check(wrapped.size() == 2 && parts.size() == 2 && parts[0].link == parts[1].link && parts[1].y == 19,
           "wrapped label: two boxes, one link");
+    // "。" does not begin a row, also when it is a piece of its own after a coloured word; "「" does not end one.
+    const auto text_of = [](const std::vector<Piece>& row) {
+        std::string all;
+        for (const auto& piece : row) all += piece.text;
+        return all;
+    };
+    const auto stop = npc_markup::wrap({"一二三四。五"}, start, 120, measure);
+    check(stop.size() == 2 && text_of(stop[0]) == "一二三" && text_of(stop[1]) == "四。五", "a full stop takes the last character along");
+    const auto hung = npc_markup::wrap({"一二^FF0000三四^000000。五"}, start, 120, measure);
+    check(hung.size() == 2 && text_of(hung[0]) == "一二三四。" && text_of(hung[1]) == "五", "a full stop after a coloured word hangs");
+    const auto quote = npc_markup::wrap({"一二三「四」五"}, start, 120, measure);
+    check(quote.size() == 2 && text_of(quote[0]) == "一二三" && text_of(quote[1]) == "「四」五", "a bracket stays with its word");
+    // mesitemicon: "^i[501]" is shown as the item's name, a link to its description.
+    const auto name_of = [](std::uint32_t id) { return id == 501 ? std::string("紅色藥水") : std::string{}; };
+    check(npc_markup::plain(npc_markup::item_icons("要 ^i[501] 和 ^i[9] ^i[x]", name_of)) == "要 紅色藥水 和 ^i[9] ^i[x]", "item icons");
+    const auto icon = npc_markup::parse(npc_markup::item_icons("^i[501]", name_of), start);
+    check(icon.size() == 1 && icon[0].link.kind == Kind::item && icon[0].link.info == "501", "an item icon is a link");
+    // The item links of the server's chat lines (ro_server ItemLink.cs, rathena create_item_link).
+    const auto linked = [](std::uint32_t id) {
+        return id == 909 ? std::string("傑勒比結晶") : id == 1201 ? std::string("短劍") : std::string{};
+    };
+    check(npc_markup::item_links("道具：「<ITEML>000000eF'00)00)00)00)00</ITEML>」（編號：909）", linked) ==
+              "道具：「傑勒比結晶」（編號：909）",
+          "an item link by name");
+    check(npc_markup::item_links("<ITEML>000021jn%07&00'00)00)00)00)00+01,00-05</ITEML> [0]", linked) == "+7 短劍 [0]",
+          "a refined weapon with options");
+    check(npc_markup::item_links("a <ITEML>00000088</ITEML> b <ITEML>000000eF</ITEML>", linked) ==
+              "a 道具 #504 b 傑勒比結晶",
+          "an unknown item by number, two links in a line");
+    check(npc_markup::item_links("x<ITEML>00</ITEML>y<ITEML>000000", linked) == "xy<ITEML>000000", "links that cannot be read");
+    check(npc_markup::chat_line("^FF0000夏洛絲^000000：<b>好</b> <Alt + S>", true, linked) == "夏洛絲：好 <Alt + S>",
+          "an NPC's chat line without codes");
+    check(npc_markup::chat_line("^FF0000 <b>x</b>", false, linked) == "^FF0000 <b>x</b>", "a player's own signs stay");
     // ^RRGGBB inside a label (twRO lasa_fild guides): coloured, not shown.
     const auto shepherd =
         npc_markup::parse("<NAVI>^4D4DFF[牧羊人]^000000<INFO>lasa_fild01,353,370,000,1,</INFO></NAVI>", start);

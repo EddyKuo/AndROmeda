@@ -40,6 +40,11 @@ class BackgroundWriter[T]:
     def closing(self) -> bool:
         return self._closing
 
+    @property
+    def abandoned(self) -> bool:
+        """The limit for closing is over: nobody waits for ``handle`` any longer, so it need not go on trying."""
+        return self._abandoned
+
     def put(self, item: T) -> bool:
         """False: it was not taken, because the queue is full or closed."""
         with self._wake:

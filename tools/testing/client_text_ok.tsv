@@ -1,0 +1,139 @@
+# What client_text_scan.py lets through. kind<TAB>where<TAB>what<TAB>reason; an exception nobody needs any more is an error.
+#   word  the word                    -                  allowed anywhere
+#   file  a file or folder/* of src   *                  its English texts are for programs and logs (one with Chinese in it, or in a
+#                                                        call that draws or says something, is reported all the same)
+#   all   as file                   *                  all of its texts, whatever they are
+#   text  a file of src, or *         the whole text     this one text
+word	HP	-	twRO writes HP, SP and AP (msgstringtable 3068, 3069, 3628)
+word	SP	-	as HP
+word	AP	-	as HP
+word	MVP	-	twRO: 成為MVP囉 (msgstringtable 145)
+word	NPC	-	twRO's texts say NPC all over
+word	Zeny	-	twRO's name of the money (msgstringtable 2464)
+word	Lv	-	twRO: Base Lv. %d (msgstringtable 1995)
+word	LV	-	twRO: Base LV %d 以下 (msgstringtable 2151)
+word	Base	-	twRO: Base Lv. %d (msgstringtable 1995)
+word	Job	-	twRO: Job Lv. %d (msgstringtable 1996)
+word	Boss	-	twRO: Boss級魔物 (msgstringtable 1223)
+word	MISS	-	twRO: 開啟顯示 MISS 標示 (msgstringtable 317)
+word	Alt	-	written on the key
+word	Ctrl	-	written on the key
+word	Shift	-	written on the key
+word	Esc	-	written on the key
+word	Enter	-	written on the key
+word	Tab	-	written on the key
+word	Insert	-	written on the key
+word	STR	-	twRO shows the stats by their letters (msgstringtable 1231)
+word	AGI	-	as STR
+word	VIT	-	as STR
+word	INT	-	as STR
+word	DEX	-	as STR
+word	LUK	-	as STR
+word	POW	-	twRO: POW素質 (msgstringtable 3614)
+word	STA	-	as POW
+word	WIS	-	as POW
+word	SPL	-	as POW
+word	CON	-	as POW
+word	CRT	-	as POW
+word	ATK	-	twRO's item texts and status window
+word	MATK	-	as ATK
+word	DEF	-	as ATK
+word	MDEF	-	as ATK
+word	HIT	-	as ATK
+word	FLEE	-	as ATK
+word	CRI	-	as ATK
+word	CRIT	-	as ATK
+word	ASPD	-	as ATK
+word	PIN	-	twRO says PIN 碼
+word	PK	-	twRO: 無法與其它人物PK (msgstringtable 165)
+word	PvP	-	twRO: msgstringtable 3559
+word	GM	-	twRO: 請洽遊戲GM (msgstringtable 280)
+word	GPS	-	the usual word in Taiwan
+word	FPS	-	the usual word in Taiwan for frames a second
+word	HD	-	HD 材質, HD-2D: the usual word in Taiwan
+word	BMP	-	a kind of file
+word	GIF	-	a kind of file
+word	GRF	-	a kind of file
+word	RODEX	-	twRO's name of the mail window (msgstringtable 2727)
+word	RES	-	twRO's trait window writes it so (msgstringtable, POW素質 and after)
+word	MRES	-	as RES
+all	locale/message_texts.inc	*	the translation list itself; client_text_test.cpp reads it and looks at each row's Chinese
+file	locale/network_text.cpp	*	the English side of the translation list
+file	locale/server_words.cpp	*	the same, for the words the server sends
+file	game_api/*	*	names and refusals of the plugin protocol (JSON), read by plugins
+file	plugins/*	*	the plugin protocol, manifests, process and pipe errors; what the plugin window shows is Chinese
+file	control/*	*	the control socket for tests (214-mcp-control.md)
+all	sweep/*	*	the skill sweep, a test on the console
+file	effects/*	*	names in the effect tables, and trace lines
+file	weather/weather.cpp	*	parameters of an effect, and trace lines
+file	app/client_options.cpp	*	the help of the command line, for developers
+file	app/client_control.cpp	*	answers of the control socket
+file	app/key_bindings.cpp	*	the ids kept in the settings file; the label beside each is Chinese
+file	login/login_steps.cpp	*	what the control socket and plugins read about the log-in
+file	windows/gps_services.cpp	*	menu lines of rathena's scripts, compared with what the NPC sends
+file	windows/gps.cpp	*	menu lines of rathena's scripts, compared with what the NPC sends
+file	windows/social_data.cpp	*	fields of the HTTP request for the emblem
+file	render/text.cpp	*	where the fonts are
+file	skills/homun_ai.cpp	*	why the homunculus acts, for the trace
+file	net/*	*	Online::status_ and trace lines, for the console and the control socket; the chat has its own lines
+text	app/client_modules.cpp	module_order: no module 	a mistake in the program, thrown at the start
+text	app/client_run.cpp	OpenGL entry point missing: 	thrown to the console
+text	app/grid_selector_draw.cpp	mouse-walk:data/texture/grid.tga	a key of the texture cache
+text	app/main.cpp	找不到遊戲資源：請把 twRO 的 GRF 檔放進 assets/twro/（和 dist/ 同一層），或在命令列指定檔案位置。	names of folders and files
+text	app/preferences.cpp	# ro_client preferences (docs/9-archive/94-client-features/char-manage.md)\n	first line of the settings file
+text	audio/bgm.cpp	no audio stream: 	on the console
+text	audio/bgm.cpp	cannot bind stream: 	on the console
+text	login/login_screen.cpp	the login screens take {"kind": "login", "step": ...} actions (--login-script verbs)	answer of the control socket
+text	login/login_screen.cpp	char: 	only with --pincode-ui-test
+text	login/login_screen.cpp	 (--pincode-ui-test)	only with --pincode-ui-test
+text	login/login_screen.cpp	CH_SECOND_PASSWD_ACK 0x08b8	only with --pincode-ui-test, on the console
+text	login/login_screen.cpp	CH_MAKE_SECOND_PASSWD 0x08ba	only with --pincode-ui-test, on the console
+text	login/login_screen.cpp	登入中：--pincode-ui-test	only with --pincode-ui-test
+text	login/plugin_consent_box.cpp	allow	the id of the button; its text is Chinese
+text	login/plugin_consent_box.cpp	refuse	the id of the button; its text is Chinese
+text	plugins/plugin_instances.cpp	沒有可以寫連線檔的位置（--no-prefs）	an option of the command line
+text	plugins/plugin_manifest.cpp	permissions 必須是字串清單	the name of the field in the file that is wrong
+text	plugins/plugin_process.cpp	（Windows 錯誤 	Windows
+text	plugins/private_file.cpp	（Windows 錯誤 	Windows
+text	render/gpu_timer.cpp	gpu-timing: frames %d, frame %.2f ms (%.1f fps), scene gpu %.3f ms, post gpu %.3f ms, post cpu %.3f ms\n	only with --post-bench, on the console
+text	render/map_water.cpp	water%d%02d.jpg	a file in the archive
+text	render/supersample.cpp	 box2_linear	trace line
+text	render/supersample.cpp	 area	trace line
+text	ui/chat_box.cpp	ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/	base64
+text	ui/game_windows.cpp	Quest	the id of the window (settings file, control socket)
+text	ui/game_windows.cpp	Option	the id of the window (settings file, control socket)
+text	ui/game_windows.cpp	Emoticons	the id of the window (settings file, control socket)
+text	ui/game_windows.cpp	Plugins	the id of the window (settings file, control socket)
+text	ui/game_windows.cpp	whisper 	an internal command
+text	ui/hotkeys.cpp	 (GMT 	the time in the file name of a screenshot, as roBrowserLegacy writes it
+text	ui/hotkeys.cpp	ScreenShot (	the file name of a screenshot
+text	ui/ui_polish_ui.cpp	Equipment	the id of the window; the button's text is Chinese
+text	ui/ui_polish_ui.cpp	Inventory	the id of the window; the button's text is Chinese
+text	ui/ui_polish_ui.cpp	Party	the id of the window; the button's text is Chinese
+text	ui/ui_polish_ui.cpp	Guild	the id of the window; the button's text is Chinese
+text	weather/city_sky.cpp	Rain	the name of an effect
+text	weather/city_sky.cpp	Snow	the name of an effect
+text	weather/city_sky.cpp	用法：/sky on 開｜off 關｜auto 一天 30 分鐘｜fast 一天 1 分鐘｜real 照電腦時間｜18:30 固定時刻｜clear 晴｜cloudy 多雲｜rain 雨｜snow 雪｜fog 霧	words to type, each with its Chinese
+text	weather/rain_puddles.cpp	#version 330 core\n	a shader
+text	weather/sky.cpp	5@tower	a map
+file	weather/weather_command.cpp	*	the names of the effects
+text	weather/weather_command.cpp	用法：/weather snow 雪｜rain 雨｜leaves 落葉｜sakura 櫻花｜fireworks 煙火｜cloud 雲｜cloud2 另一種雲｜dust 光塵｜sunbeam 陽光｜off 停止	words to type, each with its Chinese
+text	windows/info_windows.cpp	金幣 PC 房	twRO's name of it (msgstringtable)
+text	windows/item_tooltip.cpp	NAVI	a mark in the item texts
+text	windows/item_tooltip.cpp	URL	a mark in the item texts
+text	windows/item_tooltip.cpp	ITEM	a mark in the item texts
+text	windows/item_tooltip.cpp	ITEMLINK	a mark in the item texts
+text	windows/item_tooltip.cpp	TIPBOX	a mark in the item texts
+text	windows/item_tooltip.cpp	FONT	a mark in the item texts
+file	windows/plugin_ui_window.cpp	*	the states of the plugin protocol; states() beside them has the Chinese
+text	windows/plugin_ui_window.cpp	Paused	compared with the state
+text	windows/plugin_ui_window.cpp	Active	compared with the state
+text	windows/plugin_ui_window.cpp	：請開啟外掛程式（ro-agent：開 start-agent.cmd，會自己接上）	names of the program and its file
+text	windows/plugin_ui_window.cpp	沒有外掛。外掛放在遊戲程式旁的 plugins 資料夾，重新開啟遊戲後才會出現。	the name of the folder
+text	windows/plugin_ui_window.cpp	用法：/plugin list 列出｜start 名稱 啟動｜pause 名稱 暫停｜restart 名稱 重新啟動｜stop 名稱 停止｜attach 名稱 等它接上｜panel 面板	words to type, each with its Chinese
+text	windows/social_windows.cpp	Title	the id of the window (settings file, control socket)
+text	world/emotions.hpp	Eka	a word to type: a command of the original client
+text	world/emotions.hpp	Wkwmd	a word to type: a command of the original client
+text	world/world.cpp	C:/Program Files (x86)/Gravity/RagnarokOnline/BGM	a folder
+all	locale/map_titles.cpp	*	the starts of map codes, the table that turns them into Chinese; client_text_test checks each title
+text	windows/quest_window.cpp	# Note_	what twRO wrote in its quest table, looked for to put 筆記 in its place

@@ -97,6 +97,14 @@ attack_skills:
     sp_above: 25%
     forbid_mount: [騎狼]
 
+  - skill: 瞄準標靶             # 三轉。血很厚的怪用它，同樣的 SP 傷害接近銳利射擊的兩倍；血少的怪會浪費
+    use_learned_max: true
+    sp_above: 30%
+    target_hp_above: 40000      # 打過一下才看得到 HP，所以第一箭還是銳利射擊
+    only_when_safe: true
+    when_status_active: [微風恐懼]
+    forbid_mount: [騎狼]
+
   - skill: 銳利射擊             # 進階二轉，要讀條
     use_learned_max: true
     sp_above: 30%
@@ -119,7 +127,7 @@ attack_skills:
   - skill: 二連矢               # 一轉起的單體主力
     use_learned_max: true
     sp_above: 20%
-    min_sp_after: 20%           # 用完後 SP 至少要剩 20%，留給瞬移和 Buff
+    min_sp_after: 20%           # 用完後 SP 至少要剩 20%，留給瞬移和輔助技能
     forbid_mount: [騎狼]
 
 # 自動換裝。背包沒有這件裝備就不會換

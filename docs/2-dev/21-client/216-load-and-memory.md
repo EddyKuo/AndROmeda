@@ -30,6 +30,7 @@
 | 內容 | 位置 | 什麼時候放掉 |
 | --- | --- | --- |
 | 視窗、名字、角色、發光的材質 | `render/image_textures.hpp` | 合計 96 MiB，最久沒畫的先放；`MapRenderer` 結束時全部清掉 |
+| 怪、NPC、掉落物合成好的圖 | `render/doll_pictures.hpp` | 32 MiB，最久沒畫的先放；自己的角色不用（只有一個，沒有人共用） |
 | 名字和傷害數字的圖 | `ClientApp::name_images` | 24 MiB，最久沒用的先放 |
 | 角色圖檔、效果圖檔、音效 | `world/map_cache.hpp` | 沒人在用，而且最近 3 張地圖都沒用到 |
 | 單位的身體音效、殘影、光暈、死亡紀錄、手推車 | `ClientApp::forget_units()`、`net/online_session.cpp` | 換地圖時；單位消失後 10 秒內 |
@@ -42,7 +43,7 @@
 幾個容易做錯的地方：
 
 - `image_textures().bind()` 用像素內容算出來的值（`render/image_key.hpp`）辨認圖，不看位址。圖改了一個像素就會重送，呼叫的人不用通知它。
-- 淡出請用 `draw_overlay_now` 的 `alpha` 參數，不要每格產生一張透明度不同的圖，不然每格都是新材質。
+- 淡出請用 `draw_overlay_now` 的 `alpha` 或 `draw_billboard` 的 `opacity` 參數，不要每格產生一張透明度不同的圖，不然每格都是新材質。倒下的怪以前就是這樣，60 隻每格要 120 ms 以上（[283 §6.5](../28-agent-testing/283-agent-lessons-town-and-host.md)）。
 - 要量文字寬度時用 `TextRenderer::measure`，不要畫出來再看尺寸。聊天框折行改用量的以後，測試裡同一批文字從 147.1 ms 降到 1.98 ms。
 - 會重複播放的 SPR 效果如果沒有人負責結束，20 秒後會自己停（`effects/effect_order.hpp` 的 `unended_repeat_ms`）。
 
@@ -111,4 +112,4 @@
 
 ## 7. 測試
 
-`ro_frame_pace_test`、`ro_background_reader_test`、`ro_recent_cache_test`、`ro_map_cache_test`、`ro_chat_wrap_test`、`ro_supersample_test`、`ro_render_gaps_test`、`ro_ui_finish_test`、`ro_resource_usage_test`。
+`ro_frame_pace_test`、`ro_background_reader_test`、`ro_recent_cache_test`、`ro_doll_pictures_test`、`ro_map_cache_test`、`ro_chat_wrap_test`、`ro_supersample_test`、`ro_render_gaps_test`、`ro_ui_finish_test`、`ro_resource_usage_test`。

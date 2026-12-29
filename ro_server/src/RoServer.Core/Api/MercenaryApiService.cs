@@ -45,6 +45,19 @@ internal sealed partial class MercenaryApiService : ApiServiceBase, IMercenaryAp
         });
     }
 
+    // Ported from rathena src/map/script.cpp:20774-20786 (BUILDIN_FUNC(mercenary_heal)) (commit 1c33058), GPL-3.0
+    ApiResult IMercenaryApi.Heal(CallContext ctx, int hp, int sp)
+    {
+        if (Denied(ctx, "Mercenary.Heal")) return ResultCode.NotPermitted;
+        if (Subject(ctx) is not { } p) return ResultCode.NoSubject;
+        return OnMapSync(p, () =>
+        {
+            if (p.Merc is not { Map: { } map } md) return ResultCode.NotFound;
+            Skills.SkillHelpers.Heal(map, md, hp, sp);
+            return ApiResult.Success;
+        });
+    }
+
     ApiResult IMercenaryApi.Dismiss(CallContext ctx, int reply)
     {
         if (Denied(ctx, "Mercenary.Dismiss")) return ResultCode.NotPermitted;

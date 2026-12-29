@@ -576,6 +576,38 @@ async def test_a_break_on_the_way_or_in_a_talk(kind: ActionKind, when: str) -> N
     assert town.state is RunState.RUNNING and town.world.has(WHITE_POTION) == 20
 
 
+TALKS = [ActionKind.DIALOG_TALK, ActionKind.DIALOG_NEXT, ActionKind.DIALOG_CHOOSE, ActionKind.DIALOG_CLOSE]
+
+
+@pytest.mark.parametrize("keep_going", [False, True])
+@pytest.mark.parametrize("when", ["before", "after"])
+@pytest.mark.parametrize("kind", TALKS)
+async def test_an_answer_that_nobody_heard_of_does_not_end_the_run(
+    kind: ActionKind, when: str, keep_going: bool
+) -> None:
+    """The page shows whether it went on. When it did not, the client has not given the answer at all."""
+    town = Town(profile=demo_profile(safety={"keep_going": keep_going}))
+    town.world.loses = [(kind, when)]
+    await town.begin()
+    await town.until(back_in_the_field(town))
+    assert town.state is RunState.RUNNING, town.why
+    assert not town.world.loses and town.world.has(WHITE_POTION) == 20
+    # Given twice only where it had not been given.
+    whole = await Town().begin()
+    await whole.until(back_in_the_field(whole))
+    assert len(town.sent(kind)) == len(whole.sent(kind)) + (when == "before")
+    assert town.world.me.zeny == whole.world.me.zeny
+
+
+async def test_a_page_that_never_goes_on_ends_with_the_player() -> None:
+    town = Town()
+    town.world.loses = [(ActionKind.DIALOG_CHOOSE, "before")] * 9
+    await town.begin()
+    await town.until(lambda: False)
+    assert (town.state, town.last.halt) == (RunState.PAUSED, "unknown_result")
+    assert len(town.sent(ActionKind.DIALOG_CHOOSE)) == 3
+
+
 async def test_a_sale_that_never_reached_the_shop_is_made_again() -> None:
     """It says nothing about the thing: the shop has not refused it."""
     town = await paused_by_a_break(ActionKind.SHOP_SELL, "before")
@@ -624,7 +656,7 @@ async def test_broken_armour_is_repaired_too(zeny: int) -> None:
     def dressed(world: TownWorld) -> None:
         world._take(JELLOPY, 279)
         world.me = replace(world.me, zeny=zeny)
-        shirt = BagItem(50, 2301, 1, "2301-0", "棉襯衫", "equipment", equipped=True, wear_slots=16, damaged=False)
+        shirt = BagItem(50, 2301, 1, "2301-0", "棉襯衫", "equipment", equipped=True, fits_in=16, damaged=False)
         world.bag.append(shirt)
 
     town = await Town(dressed).begin()
@@ -637,7 +669,7 @@ async def test_broken_armour_is_repaired_too(zeny: int) -> None:
     if zeny < 6_000:
         await town.until(lambda: False)
         assert (town.state, town.last.halt) == (RunState.PAUSED, "armour_broken")
-        assert "防具還是壞的" in town.last.reason and "修理要 5000 Zeny" in town.last.reason
+        assert "防具還是壞的" in town.last.reason and "修理要 5,000 Zeny" in town.last.reason
         return
     await town.until(lambda: bool(town.did(ActionKind.EQUIP)))
     await town.until(back_in_the_field(town))
@@ -662,7 +694,7 @@ async def test_a_shirt_broken_before_a_restart_is_worn_again() -> None:
     """Seen live: it was repaired, put into the storage, and the character hunted on without it."""
 
     def undressed(world: TownWorld) -> None:
-        shirt = BagItem(50, 2301, 1, "2301-0", "棉襯衫", "equipment", wear_slots=16, damaged=True)
+        shirt = BagItem(50, 2301, 1, "2301-0", "棉襯衫", "equipment", fits_in=16, damaged=True)
         world.bag.append(shirt)
 
     town = await Town(undressed).begin()
@@ -685,7 +717,7 @@ async def test_a_repair_that_costs_too_much() -> None:
     town.world.break_weapon()
     await town.until(lambda: False)
     assert (town.state, town.last.halt) == (RunState.PAUSED, "weapon_broken")
-    assert "修理要 5000 Zeny" in town.last.reason and not town.sent(ActionKind.REPAIR)
+    assert "修理要 5,000 Zeny" in town.last.reason and not town.sent(ActionKind.REPAIR)
 
 
 @pytest.mark.parametrize("when", ["before", "after"])
@@ -724,8 +756,8 @@ async def test_the_spare_broke_too(spare_index: int) -> None:
 
     def both_broken(world: TownWorld) -> None:
         world.break_weapon()
-        world.bag = [replace(i, wear_slots=2) if i.item_id == BOW else i for i in world.bag if i.index != spare_index]
-        world.bag.append(replace(new_item(spare_index, SPARE_BOW, 1, damaged=True), wear_slots=2))
+        world.bag = [replace(i, fits_in=2) if i.item_id == BOW else i for i in world.bag if i.index != spare_index]
+        world.bag.append(replace(new_item(spare_index, SPARE_BOW, 1, damaged=True), fits_in=2))
 
     rule = {"name": "備用弓", "when_weapon_broken": True, "right_hand": "組合弓"}
     town = await Town(both_broken, profile=demo_profile(equip_rules=[rule])).begin()
@@ -745,7 +777,7 @@ async def test_two_broken_things_over_the_limit_for_one_payment() -> None:
     town.world.break_weapon()
     await town.until(lambda: False)
     assert (town.state, town.last.halt) == (RunState.PAUSED, "weapon_broken")
-    assert "修理 2 件要 10000 Zeny" in town.last.reason and "每次最多花費" in town.last.reason
+    assert "修理 2 件要 10,000 Zeny" in town.last.reason and "每次最多花費" in town.last.reason
     assert not town.did(ActionKind.REPAIR) and sum(i.damaged is True for i in town.world.bag) == 2
 
 

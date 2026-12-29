@@ -13,8 +13,8 @@
 //     6846-6847 and 7066-7067 (SC_INCREASING AGI / DEX), 7303-7306 (GATLINGFEVER / MADNESSCANCEL BATK), 7559-7562
 //     (ADJUSTMENT / INCREASING HIT), 7645-7646 (ADJUSTMENT FLEE), 7808-7809 and 7896-7897 (SC_FLING DEF / soft DEF), 8100-8101
 //     (GATLINGFEVER speed), 8280-8281 (MADNESSCANCEL fixed ASPD), the GATLINGFEVER ASPD rate in status_calc_aspd.
-// Left out: GS_SINGLEACTION / GS_SNAKEEYE passive bonuses, SC_MAGICALBULLET's MATK part of the hit (battle.cpp:4562-4570),
-// Full Buster's self blind is applied by ApplyAdditionalEffects (there is no applyCounterAdditionalEffects hook), Ground
+// The GS_SINGLEACTION / GS_SNAKEEYE passives are in Status/StatusCalcPort.cs.
+// Different here: Full Buster's self blind is applied by ApplyAdditionalEffects (there is no applyCounterAdditionalEffects hook), Ground
 // Drift's bullet element (the unit uses the weapon element). The Desperado / Fire Dance canequip_tick is set in
 // UnitSkill.SelfLock (skill.cpp:5113-5116).
 using RoServer.Core.Battle;
@@ -270,8 +270,19 @@ public static class GunslingerSkills
         }
     }
 
-    /// <summary>status_calc_batk: SC_GATLINGFEVER and SC_MADNESSCANCEL (status.cpp:7303-7306).</summary>
-    public static int Batk(StatusChanges sc) => (sc.Get(GunslingerSc.GatlingFever)?.Val3 ?? 0) + (sc.Has(GunslingerSc.MadnessCancel) ? 100 : 0);
+    /// <summary>battle_attack_sc_bonus: in Renewal SC_GATLINGFEVER and SC_MADNESSCANCEL add equip ATK, not base ATK
+    /// (battle.cpp:4558-4559, 4571-4572; status.cpp:7302-7307 is pre-Renewal).</summary>
+    public static int EquipAtk(StatusChanges sc) => (sc.Get(GunslingerSc.GatlingFever)?.Val3 ?? 0) + (sc.Has(GunslingerSc.MadnessCancel) ? 100 : 0);
+
+    /// <summary>battle_attack_sc_bonus: SC_MAGICALBULLET adds what the caster's MATK leaves after the target's MDEF.</summary>
+    // Ported from rathena src/map/battle.cpp:4560-4570 (commit 1c33058), GPL-3.0
+    public static int MagicalBulletAtk(StatusChanges sc, StatusData s, StatusData t, Battle.IBattleRandom rnd)
+    {
+        if (!sc.Has(GunslingerSc.MagicalBullet)) return 0;
+        var tmdef = t.Mdef + t.Mdef2;
+        var matk = s.MatkMin > tmdef && s.MatkMax > s.MatkMin ? s.MatkMin + rnd.Next(s.MatkMax - s.MatkMin) : s.MatkMin;
+        return Math.Max(matk - tmdef, 0);
+    }
 
     /// <summary>status_calc_speed: SC_GATLINGFEVER (status.cpp:8100-8101).</summary>
     public static int Slow(StatusChanges sc) => sc.Has(GunslingerSc.GatlingFever) ? 100 : 0;

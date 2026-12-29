@@ -91,8 +91,10 @@ public static class EconomyCommit
                 else store.Commit(players, captured);
             }
         }
-        catch (Exception) when (store is not null)
+        catch (Exception ex) when (store is not null)
         {
+            // the players are only told "failed": without this line a database that refuses every write looks like nothing
+            Console.Error.WriteLine($"economy: {string.Join(", ", players.Select(p => p.Character.Name))}: the change was taken back, the write failed: {ex.Message}");
             ok = false;
         }
         catch

@@ -2,12 +2,11 @@
 
 from __future__ import annotations
 
-from collections.abc import Sequence
 from dataclasses import dataclass, field
 
-from ro_agent.behavior.monsters import map_key
 from ro_agent.config.profile import LoadedProfile
 from ro_agent.engine import events
+from ro_agent.engine.leader import cell_of, friends, is_dead, is_elsewhere, leader_of
 from ro_agent.engine.ports import PlanContext
 from ro_agent.engine.types import Cell, Frame, PartyMember, Unit, UnitKind
 from ro_agent.rules.names import is_one
@@ -15,8 +14,6 @@ from ro_agent.rules.roles import role_of
 
 # A blow or a cast says who fights whom for this long.
 EVIDENCE_MS = 5_000
-# Why a follower stops without its leader.
-LEADER_LOST = "leader_lost"
 
 
 @dataclass(slots=True)
@@ -121,40 +118,6 @@ def bosses(frame: Frame, profile: LoadedProfile) -> list[Unit]:
     return sorted(found, key=lambda unit: unit.key)
 
 
-def friends(frame: Frame) -> Sequence[PartyMember]:
-    return [m for m in frame.party or () if not m.is_self and m.online is not False]
-
-
-def leader_of(frame: Frame, profile: LoadedProfile) -> PartyMember | None:
-    wanted = profile.settings.config.party_follow.leader_name
-    return next((m for m in friends(frame) if m.name == wanted), None)
-
-
-@dataclass(frozen=True, slots=True)
-class Leaderless:
-    """How it was when we gave up on the leader: ``where`` is the map they were on then, if that was told."""
-
-    where: str | None
-
-    @classmethod
-    def since(cls, frame: Frame, profile: LoadedProfile) -> Leaderless:
-        leader = leader_of(frame, profile)
-        return cls(None if leader is None else leader.map)
-
-    def back(self, frame: Frame, profile: LoadedProfile) -> bool:
-        """On our map with a cell, or on another one than the one we could not get to."""
-        leader = leader_of(frame, profile)
-        if leader is None or not leader.map or not frame.self.map or frame.ready is False:
-            return False
-        if is_elsewhere(leader, frame):
-            return self.where is None or map_key(leader.map) != map_key(self.where)
-        return cell_of(leader, frame) is not None
-
-
-def is_elsewhere(member: PartyMember, frame: Frame) -> bool:
-    return bool(member.map and frame.self.map) and map_key(member.map) != map_key(frame.self.map)
-
-
 def on_the_way_back(frame: Frame) -> list[PartyMember]:
     """The healers of the party who are alive on another map."""
     return [
@@ -162,24 +125,3 @@ def on_the_way_back(frame: Frame) -> list[PartyMember]:
         for m in friends(frame)
         if role_of(m.job_id) == "healer" and is_elsewhere(m, frame) and is_dead(m, frame) is not True
     ]
-
-
-def unit_of(member: PartyMember, frame: Frame) -> Unit | None:
-    return next((u for u in frame.units if member.unit_key is not None and u.key == member.unit_key), None)
-
-
-def cell_of(member: PartyMember, frame: Frame) -> Cell | None:
-    """Where a friend stands on our map, from sight or from the party's minimap."""
-    if is_elsewhere(member, frame):
-        return None
-    unit = unit_of(member, frame)
-    return unit.cell if unit is not None else member.cell
-
-
-def is_dead(member: PartyMember, frame: Frame) -> bool | None:
-    if member.alive is not None:
-        return not member.alive
-    unit = unit_of(member, frame)
-    if unit is not None and not unit.alive:
-        return True
-    return None if member.hp is None else member.hp == 0

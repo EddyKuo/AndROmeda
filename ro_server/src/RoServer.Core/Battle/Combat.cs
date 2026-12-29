@@ -300,15 +300,11 @@ public static class Combat
     // ---- unit_data helpers ----
 
     // Ported from rathena src/map/unit.cpp:2782-2800 (commit 1c33058), GPL-3.0
-    /// <summary>unit_set_target: keeps target_count of the old and new targets.</summary>
+    /// <summary>unit_set_target; target_count is not kept but asked for (Unit.TargetCount).</summary>
     public static void SetTarget(MapInstance map, Unit unit, int targetId)
     {
-        if (unit.Target != targetId)
-        {
-            if (unit.Target != 0 && map.Find(unit.Target) is { TargetCount: > 0 } old) old.TargetCount--;
-            if (targetId != 0 && map.Find(targetId) is { TargetCount: < 255 } next) next.TargetCount++;
-        }
         unit.Target = targetId;
+        map.TargetChanged(unit);
     }
 
     // Ported from rathena src/map/unit.cpp:2826-2842 (commit 1c33058), GPL-3.0
@@ -523,8 +519,7 @@ public static class Combat
         var range = StatusOf(src).Rhw.Range;
         if (continuous != 0) src.ChaseRange = range;
         if (src.AttackTimer is not null) return stop; // just change the target
-        src.StepAction = false;
-        src.StepSkillId = src.StepSkillLv = 0; // unit_stop_stepaction
+        if (src.StepAction || src.StepTimer is not null) Skills.UnitSkill.StopStepAction(src); // unit.cpp:2955-2957
         // Remember the attack request from the client while walking to the next cell
         if (src is Player && src.IsWalking && !BattleCheckRange(src, target, range - 1))
         {
@@ -566,6 +561,7 @@ public static class Combat
         if (src.IsDead || target.IsDead || !IsEnemy(src, target) || !CanTarget(src, target)
             || !PathSearchLong(map.Cells, src.X, src.Y, target.X, target.Y)) // OFFICIAL_WALKPATH
             return false;
+        if (Skills.BardSkills.Charmed(src, target)) return false; // SC_WINKCHARM (unit.cpp:3394-3395)
         if (src.Sc.CantAttack > 0 || Skills.SageSkills.CastBlocksMove(src)) return false; // unit_can_attack; casting blocks it unless SA_FREECAST (unit.cpp:3230)
         var bc = Conf(map);
         if (bc.Get("skill_delay_attack_enable", 0) == 0 && src.CanActTick > tick)
@@ -652,6 +648,7 @@ public static class Combat
         // battle.cpp:7207-7209: attacking ends Cloaking unless it was started to keep it (val4&2)
         if (src.Sc.Get(Sc.Cloaking) is { } cloak && (cloak.Val4 & 2) == 0) StatusChange.End(map, src, Sc.Cloaking);
         else if (src.Sc.Get(Skills.GuillotineCrossSc.CloakingExceed) is { } cle && (cle.Val4 & 2) == 0) StatusChange.End(map, src, Skills.GuillotineCrossSc.CloakingExceed); // battle.cpp:7210-7211
+        else if (src.Sc.Get(Skills.StarEmperorSc.NewMoon) is { } moon && --moon.Val2 <= 0) StatusChange.End(map, src, Skills.StarEmperorSc.NewMoon); // 7212-7213
         // Auto Counter: an attack from the front within the weapon range is blocked and answered (battle.cpp:7215-7228)
         if (target.Sc.Get(Sc.AutoCounter) is { } counter && !target.IsDead)
         {
@@ -810,6 +807,7 @@ public static class Combat
         if ((Conf(map).Get("infinite_endure", 0) & BlTypeBits(bl)) != 0) return true;
         // bNoWalkDelay, unless the map does not allow SC_ENDURE (status.cpp:9317-9323)
         if (bl is Player ep && StatusCalcPort.BonusOf(ep).NoWalkDelay && Status.StatusDisabled.EndureAllowed(ep)) return true;
+        if (bl.EndureTick > tick) return true; // status.cpp:9325-9326
         if (bl.Sc.Has(Sc.Endure)) return true; // status.cpp:9331 SC_ENDURE
         // status.cpp:9334-9336: a runner is not stopped by damage, and no Endure is shown
         if (!visible && (bl.Sc.Has(Skills.TaekwonSc.Run) || bl.Sc.Has(Skills.RangerSc.WugDash))) return true;
@@ -937,7 +935,7 @@ public static class Combat
         return rate > 0 && map.Random.Next(10000) < rate; // rnd_chance(rate, 10000)
     }
 
-    private const int Rc2Gvg = 6; // e_race2 RC2_GVG (map.hpp:350)
+    private const int Rc2Gvg = 7; // e_race2 RC2_GVG (map.hpp:350)
 
     private static int At(int[] a, int i) => i >= 0 && i < a.Length ? a[i] : 0;
 
@@ -982,7 +980,7 @@ public static class Combat
         switch (target)
         {
             case Player p:
-                if (hp > 0) ScriptUnits.AbortProgress(p); // pc_damage: clif_progressbar_abort
+                if (hp > 0 && src is not null) ScriptUnits.AbortProgress(p); // pc_damage: clif_progressbar_abort, not for poison and the like (pc.cpp:9689-9698)
                 p.Character.Hp -= hp;
                 if (hp != 0) EnterSequence.Par(p, Sp.Hp, p.Character.Hp); // pc_damage: clif_updatestatus(SP_HP)
                 if (hp != 0 && src is not null) Sitting.Hit(map, p); // pc_damage (pc.cpp:9692-9695)
@@ -1017,6 +1015,7 @@ public static class Combat
                 SetWalkDelay(map, target, tick, walkdelay, 0);
             return hp;
         }
+        if (target is Player angelSd && DeathRevive.GuardianAngel(map, angelSd)) return hp; // pc_dead returned 0: death cancelled
         var revive = DeathRevive.Pending(map, target); // SC_KAIZEL / SC_ULTIMATE_S, read before the statuses are cleared
         // mob_dead's dead skill (mob.cpp:2961-2965) runs before status_change_clear (status.cpp:1694, 1729); not when
         // killed by a script or command

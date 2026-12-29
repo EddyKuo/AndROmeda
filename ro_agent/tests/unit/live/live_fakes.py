@@ -104,6 +104,7 @@ class Live:
         *,
         login: Callable[[], LoginDriver] | None = None,
         auto_start: bool = False,
+        character: str | None = None,
         profile: LoadedProfile | None = None,
         record: bool = False,
     ) -> None:
@@ -143,6 +144,7 @@ class Live:
             auto_start,
             recording=lambda: self.recorder.status,
             pace=self.paces.append,
+            character=character,
         )
         self.live = LiveController(self.inner, self.parts)
 

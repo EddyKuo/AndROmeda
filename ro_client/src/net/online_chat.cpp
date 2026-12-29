@@ -2,6 +2,8 @@
 // unchanged out of the switch in Online::handle(); a `break` that left the
 // switch is now `return`. Registered in register_chat_handlers().
 #include "net/online.hpp"
+#include "locale/fallback_names.hpp"
+#include "ui/npc_markup.hpp"
 #include "ui/text_colour.hpp"
 
 namespace client {
@@ -183,6 +185,9 @@ RO_ONLINE_HANDLER(Online::on_zc_notify_chat) {
         if (chinese == line.text && !from_player) twro_text->note_missing("chat", line.text, world.name);
         line.text = chinese;
     }
+    // Item links by name; colour codes and tags of the server's and the NPCs' own lines are not shown.
+    line.text = npc_markup::chat_line(line.text, line.id != self && !(kind == zc_notify_chat && line.id < 100000000),
+                                      window_data.item_name);
     chat_lines.push_back({line.text, color, filter});
     if (line.id && kind != zc_broadcast2) speech[line.id] = {line.text, 0};
     if (link_->trace) link_->trace("chat: " + line.text);
@@ -192,7 +197,9 @@ RO_ONLINE_HANDLER(Online::on_zc_whisper) {
     using namespace ro::protocol;
     const auto heard = decode_whisper(packet);
     if (!partials.takes_whisper_from(heard.from)) { // partials / ui-polish: else in the whisper box
-        chat_lines.push_back({"(From " + heard.from + ") : " + heard.text, ro::Rgba{255, 220, 120, 255},
+        chat_lines.push_back({"（來自 " + heard.from + "）：" +
+                                  npc_markup::chat_line(heard.text, false, window_data.item_name),
+                              ro::Rgba{255, 220, 120, 255},
                               chat_filter::whisper});
     }
     if (link_->trace) link_->trace("whisper from " + heard.from + ": " + heard.text);
@@ -202,9 +209,9 @@ RO_ONLINE_HANDLER(Online::on_zc_ack_whisper) {
     using namespace ro::protocol;
     // rathena clif_wis_end: 1 not online, 2 ignored, 3 everyone ignored.
     const auto result = decode_whisper_result(packet);
-    static const char* const why[] = {"", "對方不在線上", "對方拒絕你的密語", "對方拒絕所有密語"};
+    static const char* const why[] = {"", "對方不在線上", "對方拒絕你的悄悄話", "對方拒絕所有悄悄話"};
     if (result) {
-        chat_lines.push_back({std::string("密語沒有送出：") + (result < 4 ? why[result] : "原因不明"),
+        chat_lines.push_back({std::string("悄悄話沒有送出：") + (result < 4 ? why[result] : "原因不明"),
                               ro::Rgba{255, 120, 120, 255}});
     }
     if (link_->trace) link_->trace("whisper result " + std::to_string(result));
@@ -214,7 +221,7 @@ RO_ONLINE_HANDLER(Online::on_zc_ack_whisper) {
 RO_ONLINE_HANDLER(Online::on_zc_msg) {
     using namespace ro::protocol;
     const auto msg = decode_table_message(packet);
-    const auto text = msg.id < messages.size() ? messages[msg.id] : "msg " + std::to_string(msg.id);
+    const auto text = msg.id < messages.size() ? messages[msg.id] : fallback_names::message(msg.id);
     const ro::Rgba color = msg.color ? text_colour::readable_on_dark({std::uint8_t(msg.color >> 16),
                                                                      std::uint8_t(msg.color >> 8),
                                                                      std::uint8_t(msg.color), 255})

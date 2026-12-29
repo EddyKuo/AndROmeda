@@ -6,9 +6,10 @@ from __future__ import annotations
 from collections.abc import Iterator
 
 from ro_agent.behavior.job_quest import progress
+from ro_agent.behavior.memory import Memory
 from ro_agent.behavior.situation import Outcome, Situation
 from ro_agent.behavior.town.state import count
-from ro_agent.engine.types import ActionKind, Priority
+from ro_agent.engine.types import ActionKind, Intent
 from ro_agent.rules.boost_table import FASTER, SPEED, SYRUP, SYRUP_LEVEL, Boost
 from ro_agent.rules.conditions import keeps_up
 from ro_agent.rules.names import id_of
@@ -45,11 +46,13 @@ def to_carry(s: Situation, zeny: int) -> Iterator[tuple[int, str, int]]:
         return
     share = 0 if progress.saving(s) else zeny * s.profile.settings.items.boosts.zeny_pct // 100
     settings = s.profile.settings.items.boosts
-    if s.by_hand or _by_line(s) & SPEED.keys():
+    if not s.needs_sp or _by_line(s) & SPEED.keys():
         # With magic alone nothing is faster for it.
         best = True
         for item_id, _ in kinds(s):
-            there = count(s.frame.bag, item_id)
+            # One lasts half an hour. Seen live: 39 came out of the storage to be sold, as too many, and were carried
+            # about from there on, an eighth of what the Ranger can carry, as if all were wanted in the bag.
+            there = min(count(s.frame.bag, item_id), settings.carry)
             price = _price(s, item_id)
             more = 0 if price is None or not best else min(max(0, settings.carry - there), share // price)
             if there or more:
@@ -71,9 +74,11 @@ def _price(s: Situation, item_id: int) -> int | None:
 
 def drink(s: Situation) -> Outcome:
     """Before the blows, not on the way: the effect is for the fight."""
-    if not _on(s) or not s.by_hand or s.me.statuses is None or (s.target is None and not s.attackers):
+    if not _on(s) or s.needs_sp or s.me.statuses is None or (s.target is None and not s.attackers):
         return None
     if s.waiting(ActionKind.USE_ITEM) is not None or s.locked(ActionKind.USE_ITEM) is not None:
+        return None
+    if s.cannot_use is not None:
         return None
     memory = s.memory
     by_line = _by_line(s)
@@ -90,18 +95,21 @@ def drink(s: Situation) -> Outcome:
             continue
         if memory.why_suspended(key) is not None or s.now - memory.last_used.get(key, -AGAIN_MS) < AGAIN_MS:
             continue
-        if memory.boosts_unseen.get(item_id, 0) >= TRIES:
+        if memory.boosts_unseen.get(item_id, (0, 0))[0] >= TRIES:
             memory.boosts_unseen.pop(item_id)
             memory.suspend(key, s.now + GIVEN_UP_MS, "喝了沒有看到加速效果，先不再喝")
             continue
-        memory.boosts_unseen[item_id] = memory.boosts_unseen.get(item_id, 0) + 1
-        return s.intent(
-            ActionKind.USE_ITEM,
-            {"index": stack.index, "item_id": item_id, "fingerprint": stack.fingerprint, "amount": 1},
-            Priority.SUPPORT,
-            f"{NAMES[item_id]} × 1",
-            f"沒有加速效果，剩 {count(s.frame.bag, item_id)} 瓶",
-            s.profile.where("items", "boosts"),
-            {key: 1},
-        )
+        why = f"沒有加速效果，剩 {count(s.frame.bag, item_id)} 瓶"
+        out = s.use(stack, f"{NAMES[item_id]} × 1", why, s.profile.where("items", "boosts"))
+        return count_from_here(s, out, item_id)
     return None
+
+
+def count_from_here(s: Situation, out: Intent, item_id: int) -> Intent:
+    """Whether this one shows is looked for (Memory.boosts_unseen)."""
+    since = s.now
+
+    def is_looked_for(memory: Memory) -> None:
+        memory.boosts_unseen.setdefault(item_id, (0, since))
+
+    return s.once_sent(out, is_looked_for)

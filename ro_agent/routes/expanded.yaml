@@ -35,12 +35,25 @@ routes:
     values: calculated
     sources: []
     note: "樹精很多，打起來幾乎不掉血，怪都不會先動手。這段給想轉槍手、忍者或超級初學者的人：照公式算，克瑞米要到 25 級以後才划算。樹精會掉枯木汁和瑪哪樹枝，正好是轉超級初學者和槍手要交的。"
-  - levels: [30, 50]
+  - levels: [30, 40]
+    map: pay_fild02
+    hunt: [SNAKE, WORM_TAIL, SPORE]
+    avoid: [C3_SNAKE]
+    home: prontera
+    dps: 200
+    range: 1
+    targets: 1
+    element: Neutral
+    potions: [紅色藥水]
+    values: calculated
+    sources: []
+    note: "青蛇佔大多數，和森靈、魔菇一樣不會先打人。1 倍率的帳：經驗和克瑞米那張差不多，錢多一倍，死得少一半以上（推論）。"
+  - levels: [40, 50]
     map: gef_fild05
     hunt: [CREAMY, STAINER, THIEF_BUG]
     avoid: []
     home: prontera
-    dps: 150
+    dps: 225
     range: 1
     targets: 1
     element: Neutral
@@ -48,19 +61,32 @@ routes:
     values: calculated
     sources: []
     note: "克瑞米很多，都不會先打人，克瑞米粉和蝴蝶翅膀賣得到錢。螞蟻地獄的螞蟻，一隻就能把初心者打死，所以不去。45 級、職業等級 10 就能轉超級初學者。"
-  - levels: [50, 99]
-    map: cmd_fild04
-    hunt: [SEE_OTTER, GALAPAGO, SHELLFISH, CRAB, ASTER]
-    avoid: [C3_SEE_OTTER]
+  - levels: [50, 60]
+    map: mjolnir_01
+    hunt: [CARAMEL, CREAMY, STAINER, BIGFOOT]
+    avoid: [C1_CARAMEL]
     home: prontera
-    dps: 100
+    dps: 250
     range: 1
     targets: 1
     element: Neutral
-    potions: [赤色藥水]
+    potions: [紅色藥水]
     values: calculated
     sources: []
-    note: 只有設定成不轉職的初心者會待到這個等級。實測 Base 60 拿長柄短劍，69 秒 4 隻，每隻掉 139 HP；要塞都市山特樂曼那張每隻掉 550，自己才 480。Base 76 在這裡 103 秒 7 隻，每隻掉 53。
+    note: "刺蝟蟲佔七成，都不會先打人。想轉忍者的人 50 級就去收賽依伐，錢不夠才會在這裡多待。"
+  - levels: [60, 99]
+    map: pay_dun00
+    hunt: [ZOMBIE, SKELETON, FARMILIAR, POPORING]
+    avoid: []
+    home: prontera
+    dps: 250
+    range: 1
+    targets: 1
+    element: Neutral
+    potions: [紅色藥水]
+    values: calculated
+    sources: []
+    note: "只有設定成不轉職的初心者會待到這個等級。以前這裡寫克魔海邊，海獺會先動手，一下 60 到 90，實測 52 和 63 級各死一次；1 倍率算下來一小時死 6 到 9 次（推論）。腐屍打得慢，撿到的東西也夠付藥水錢。"
 - key: castaway
   name: 夢羅克賺旅費
   jobs: [novice]
@@ -194,97 +220,97 @@ routes:
   mode: solo
   script: jobs/hyper_novice.yaml
   steps:
-  - levels: [45, 50]
-    map: gef_fild02
-    hunt: [COCO, ELDER_WILOW, HORN, POPORING]
+  - levels: [45, 52]
+    map: anthell01
+    hunt: [PIERE, DENIRO, ANT_EGG, ANDRE, VITATA, FARMILIAR, GIEARTH, C5_DENIRO]
     avoid: []
     home: prontera
-    dps: 770
+    dps: 550
     range: 2
     targets: 1
     element: Neutral
-    potions: [赤色藥水]
+    potions: [赤色藥水, 紅色藥水]
     values: calculated
     sources: []
-    note: "松鼠很多，不用一直找怪。會先動手的：長老樹精。"
-  - levels: [50, 80]
-    map: orcsdun01
-    hunt: [ORC_SKELETON, ORC_ZOMBIE, STEEL_CHONCHON, DRAINLIAR, FARMILIAR]
-    avoid: []
+    note: 工蟻、兵蟻、白蟻不會先打人，白蟻幼蟲不會動，會先動手的只有黑蟻和基爾瑟。Job 經驗是斐揚洞穴 1 樓的四倍。沒有王。
+  - levels: [52, 68]
+    map: iz_dun01
+    hunt: [VADON, KUKRE, CORNUTUS, MARINA, PLANKTON, HYDRA]
+    avoid: [C2_VADON]
     home: prontera
-    dps: 980
+    dps: 1000
     range: 2
     targets: 1
     element: Neutral
-    potions: [赤色藥水]
-    values: both
-    sources: [https://irowiki.org/wiki/Leveling_Spots]
-    note: "獸人腐屍很密，走得慢。會先動手的：獸人腐屍、邪骸獸人、紅蝙蝠。"
-  - levels: [80, 99]
-    map: mjolnir_03
-    hunt: [SIDE_WINDER, MANTIS, DRILLER]
-    avoid: []
-    home: prontera
-    dps: 1200
-    range: 2
-    targets: 1
-    element: Neutral
-    potions: [赤色藥水, 黃色藥水]
+    potions: [紅色糖漿, 赤色藥水]
     values: calculated
     sources: []
-    note: "黑蛇很多，是這段等級最密的圖之一。會先動手的：黑蛇、爆鑽傘蜥、螳螂。攻略寫的等級跟這裡不同，這裡照估計排。"
-  - levels: [99, 110]
-    map: ve_fild03
-    hunt: [MAGMARING, MUSCIPULAR, DROSERA, C1_MAGMARING]
-    avoid: []
+    note: 全是水屬性。只有海葵會先動手，牠不會走路但打得到 7 格。沒有王。加強版的血是十倍，別碰。
+  - levels: [68, 99]
+    map: cmd_fild06
+    hunt: [GOLEM, METALLER]
+    avoid: [C4_GOLEM]
+    home: prontera
+    dps: 1400
+    range: 2
+    targets: 1
+    element: Neutral
+    potions: [紅色糖漿, 赤色藥水]
+    values: calculated
+    sources: []
+    note: 巨石怪佔大多數，走得慢、不會先打人，一下兩三百；重金屬蝗蟲會幫同伴。沒有王。
+  - levels: [99, 128]
+    map: ein_fild06
+    hunt: [MOLE]
+    avoid: [C2_MOLE]
     home: prontera
     dps: 3500
     range: 2
     targets: 1
     element: Holy
-    potions: [赤色藥水, 黃色藥水]
+    potions: [紅色糖漿, 赤色藥水]
     values: calculated
-    sources: ['https://irowiki.org/wiki/Leveling_Spots', 'https://www.irowiki.org/wiki/Leveling_Spots/Old']
-    note: 岩漿波利不主動攻擊，兩種食蟲植物不會走路，捕蟲草打得到 7 格。沒有王。估計更前面的圖怪太痛，這個等級撐不住。
-  - levels: [110, 145]
-    map: thor_v02
-    hunt: [KNOCKER, KAHO, IMP, MAGMARING, C3_KNOCKER]
-    avoid: [SALAMANDER, BOW_GUARDIAN, SWORD_GUARDIAN]
+    sources: []
+    note: 摩爾不主動攻擊，但反擊時打得到 9 格。沒有王。金屬波利會卸武器，所以不列入獵物。
+  - levels: [128, 140]
+    map: ve_fild03
+    hunt: [DROSERA, MUSCIPULAR, MAGMARING]
+    avoid: [C1_MAGMARING]
     home: prontera
-    dps: 3800
+    dps: 3900
     range: 2
     targets: 1
     element: Holy
-    potions: [赤色藥水, 黃色藥水]
+    potions: [黃色糖漿, 紅色糖漿]
     values: calculated
     sources: []
-    note: 礦坑小精靈占大多數，是地屬性，會先動手。炙燄魔和卡浩是火屬性，會放火。三隻小王各一隻，看到就走開。
-  - levels: [145, 200]
-    map: pay_d03_i
-    hunt: [ILL_BON_GUN, ILL_MUNAK, ILL_SOHEE, ILL_ARCHER_SKELETON, ILL_NINE_TAIL, ILL_FURY_HERO]
+    note: 岩漿波利不主動攻擊，兩種食蟲植物不會走路，捕蟲草打得到 7 格。沒有王。
+  - levels: [140, 155]
+    map: moc_prydn1
+    hunt: [N_MINOROUS, N_VERIT, N_MUMMY, C4_MINOROUS]
     avoid: []
     home: prontera
     dps: 4200
     range: 2
     targets: 1
     element: Holy
-    potions: [黃色藥水, 白色藥水]
+    potions: [黃色糖漿, 紅色糖漿]
     values: calculated
-    sources: ['https://irowiki.org/wiki/Illusion_Dungeons', 'https://forum.gamer.com.tw/C.php?bsn=4212&snA=434047']
-    note: 幻影圖沒有等級懲罰。不死屬性最多，用聖屬性最快；鬼女是水屬性。都會先動手，但攻擊不到一千，打得慢的職業在這裡最安全。沒有王。
-  - levels: [200, 276]
-    map: ice_d03_i
-    hunt: [ILL_GAZETI, ILL_SNOWIER, ILL_ICE_TITAN, ILL_ICEICLE]
+    sources: []
+    note: 夢魘金字塔地下 1 樓。米洛斯是火屬性、會先動手，木乃伊犬和木乃伊是不死屬性，血兩萬多，單下不到一千。沒有王。
+  - levels: [155, 276]
+    map: pay_d03_i
+    hunt: [ILL_BON_GUN, ILL_MUNAK, ILL_SOHEE, ILL_ARCHER_SKELETON, ILL_NINE_TAIL, ILL_FURY_HERO]
     avoid: []
     home: prontera
-    dps: 61300
+    dps: 4800
     range: 2
     targets: 1
     element: Neutral
-    potions: [黃色藥水, 白色藥水]
+    potions: [黃色糖漿, 紅色糖漿]
     values: calculated
-    sources: ['https://irowiki.org/wiki/Illusion_Dungeons', 'https://www.ptt.cc/bbs/RO/M.1612140302.A.198.html']
-    note: 幻影圖沒有等級懲罰，120 級到兩百多級都拿滿額經驗，可以待很久。傳送師到拉赫冰穴 2 樓，往南走到 (150, 11) 的洞口進去。全是水屬性，用風屬性最快。會先動手，單下一千多；堅硬冰柱不會走，但打得到遠處。沒有王。
+    sources: []
+    note: 幻影圖沒有等級懲罰。不死屬性最多，用聖屬性最快；鬼女是水屬性。都會先動手，但攻擊不到一千，打得慢的職業在這裡最安全。沒有王。藥水喝得多，錢不夠時會先去別處賺。2026-12-29 實測，擴充型超級初學者 156 級過來，練到 175 級沒有死。
 - key: super_novice_magic
   name: 超級初心者魔法單人練功
   jobs: [supernovice, super_novice_e, hyper_novice]
@@ -292,74 +318,100 @@ routes:
   mode: solo
   script: jobs/hyper_novice_magic.yaml
   steps:
-  - levels: [45, 65]
-    map: iz_dun00
-    hunt: [MARINA, VADON, KUKRE, PLANKTON, HYDRA]
+  - levels: [45, 52]
+    map: anthell01
+    hunt: [PIERE, DENIRO, ANT_EGG, ANDRE, VITATA, FARMILIAR, GIEARTH, C5_DENIRO]
     avoid: []
     home: prontera
-    dps: 360
-    range: 9
-    targets: 1
-    element: Wind
-    magic: true
-    potions: [赤色藥水]
-    values: both
-    sources: [https://irowiki.org/wiki/Leveling_Spots]
-    note: "水屬性怪很密，風屬性打起來最快。會先動手的：海葵。"
-  - levels: [65, 85]
-    map: cmd_fild09
-    hunt: [METALLER, ANDRE, PIERE, DENIRO]
-    avoid: []
-    home: prontera
-    dps: 420
-    range: 9
-    targets: 1
-    element: Water
-    magic: true
-    potions: [赤色藥水]
-    values: calculated
-    sources: []
-    note: "火屬性的重金屬蝗蟲佔大多數，水屬性打起來最快。怪都不會先動手。"
-  - levels: [85, 95]
-    map: mjolnir_03
-    hunt: [MANTIS, SIDE_WINDER, DRILLER]
-    avoid: []
-    home: prontera
-    dps: 440
+    dps: 270
     range: 9
     targets: 1
     element: Fire
     magic: true
-    potions: [赤色藥水, 黃色藥水]
+    potions: [赤色藥水, 紅色藥水]
     values: calculated
     sources: []
-    note: "黑蛇很多，是這段等級最密的圖之一。會先動手的：黑蛇、爆鑽傘蜥、螳螂。攻略寫的等級跟這裡不同，這裡照估計排。"
-  - levels: [95, 120]
-    map: ice_dun01
-    hunt: [SIROMA, MUSCIPULAR, GAZETI, C1_SIROMA]
-    avoid: []
+    note: 工蟻、兵蟻、白蟻不會先打人，白蟻幼蟲不會動，會先動手的只有黑蟻和基爾瑟。Job 經驗是斐揚洞穴 1 樓的四倍。沒有王。
+  - levels: [52, 68]
+    map: iz_dun01
+    hunt: [VADON, KUKRE, CORNUTUS, MARINA, PLANKTON, HYDRA]
+    avoid: [C2_VADON]
     home: prontera
-    dps: 1300
+    dps: 510
     range: 9
     targets: 1
     element: Wind
-    potions: [赤色藥水, 黃色藥水]
+    magic: true
+    potions: [紅色糖漿, 赤色藥水]
     values: calculated
-    sources: ['https://www.irowiki.org/wiki/Leveling_Spots/Old']
-    note: 小雪獸占大多數，是水屬性，用風屬性最快，不會先動手，掉的東西也好賣。蓋俄斯提會先動手，只有兩隻。沒有王。
-  - levels: [120, 276]
-    map: pay_d03_i
-    hunt: [ILL_BON_GUN, ILL_SOHEE, ILL_MUNAK, ILL_ARCHER_SKELETON, ILL_NINE_TAIL, ILL_FURY_HERO]
-    avoid: []
+    sources: []
+    note: 全是水屬性。只有海葵會先動手，牠不會走路但打得到 7 格。沒有王。加強版的血是十倍，別碰。
+  - levels: [68, 99]
+    map: cmd_fild06
+    hunt: [GOLEM, METALLER]
+    avoid: [C4_GOLEM]
     home: prontera
-    dps: 1400
+    dps: 680
+    range: 9
+    targets: 1
+    element: Fire
+    magic: true
+    potions: [紅色糖漿, 赤色藥水]
+    values: calculated
+    sources: []
+    note: 巨石怪佔大多數，走得慢、不會先打人，一下兩三百；重金屬蝗蟲會幫同伴。沒有王。
+  - levels: [99, 128]
+    map: ein_fild06
+    hunt: [MOLE]
+    avoid: [C2_MOLE]
+    home: prontera
+    dps: 1800
+    range: 9
+    targets: 1
+    element: Wind
+    potions: [紅色糖漿, 赤色藥水]
+    values: calculated
+    sources: []
+    note: 摩爾不主動攻擊，但反擊時打得到 9 格。沒有王。金屬波利會卸武器，所以不列入獵物。
+  - levels: [128, 140]
+    map: ve_fild03
+    hunt: [DROSERA, MUSCIPULAR, MAGMARING]
+    avoid: [C1_MAGMARING]
+    home: prontera
+    dps: 1900
     range: 9
     targets: 1
     element: Water
-    potions: [赤色藥水, 黃色藥水]
+    potions: [黃色糖漿, 紅色糖漿]
     values: calculated
-    sources: ['https://irowiki.org/wiki/Illusion_Dungeons', 'https://forum.gamer.com.tw/C.php?bsn=4212&snA=434047']
-    note: 幻影圖沒有等級懲罰。不死屬性最多，用聖屬性最快；鬼女是水屬性。都會先動手，但攻擊不到一千，打得慢的職業在這裡最安全。沒有王。
+    sources: []
+    note: 岩漿波利不主動攻擊，兩種食蟲植物不會走路，捕蟲草打得到 7 格。沒有王。
+  - levels: [140, 186]
+    map: moc_prydn1
+    hunt: [N_MINOROUS, N_VERIT, N_MUMMY, C4_MINOROUS]
+    avoid: []
+    home: prontera
+    dps: 2100
+    range: 9
+    targets: 1
+    element: Water
+    potions: [黃色糖漿, 紅色糖漿]
+    values: calculated
+    sources: []
+    note: 夢魘金字塔地下 1 樓。米洛斯是火屬性、會先動手，木乃伊犬和木乃伊是不死屬性，血兩萬多，單下不到一千。沒有王。
+  - levels: [186, 276]
+    map: pay_d03_i
+    hunt: [ILL_BON_GUN, ILL_MUNAK, ILL_SOHEE, ILL_ARCHER_SKELETON, ILL_NINE_TAIL, ILL_FURY_HERO]
+    avoid: []
+    home: prontera
+    dps: 2400
+    range: 9
+    targets: 1
+    element: Water
+    potions: [黃色糖漿, 紅色糖漿]
+    values: calculated
+    sources: []
+    note: 幻影圖沒有等級懲罰。不死屬性最多，用聖屬性最快；鬼女是水屬性。都會先動手，但攻擊不到一千，打得慢的職業在這裡最安全。沒有王。藥水喝得多，錢不夠時會先去別處賺。
 - key: taekwon_sun
   name: 跆拳太陽單人練功
   jobs: [taekwon, star_gladiator, star_emperor, sky_emperor]
@@ -367,110 +419,123 @@ routes:
   mode: solo
   script: jobs/taekwon_sky_emperor.yaml
   steps:
-  - levels: [1, 25]
+  - levels: [1, 26]
     map: pay_fild03
-    hunt: [WILOW, FABRE, PORING]
+    hunt: [FABRE, PUPA, WILOW, PORING]
     avoid: []
     home: prontera
-    dps: 110
+    dps: 33
     range: 1
     targets: 1
     element: Neutral
     potions: [紅色藥水]
     values: calculated
     sources: []
-    note: "怪都很弱，也很密，適合剛開始練。怪都不會先動手。"
-  - levels: [25, 40]
-    map: gef_fild09
-    hunt: [COCO, RODA_FROG, C1_COCO]
+    note: 怪又弱又不主動攻擊，沒有王，剛開始練也安全。
+  - levels: [26, 40]
+    map: pay_dun00
+    hunt: [SKELETON, POPORING, FARMILIAR, ZOMBIE]
     avoid: []
     home: prontera
-    dps: 210
+    dps: 390
     range: 1
     targets: 1
     element: Neutral
-    potions: [赤色藥水]
+    potions: [紅色藥水]
     values: calculated
     sources: []
-    note: 松鼠很多，都不會先打人，但會撿地上的東西。
-  - levels: [40, 50]
-    map: gef_fild02
-    hunt: [COCO, ELDER_WILOW, HORN, POPORING]
+    note: 一層沒有王，賣錢多。腐屍會主動攻擊但走得很慢，站著一隻一隻打。
+  - levels: [40, 53]
+    map: anthell01
+    hunt: [PIERE, DENIRO, ANT_EGG, ANDRE, VITATA, FARMILIAR, GIEARTH, C5_DENIRO]
     avoid: []
     home: prontera
-    dps: 340
+    dps: 510
     range: 1
     targets: 1
     element: Neutral
-    potions: [赤色藥水]
+    potions: [赤色藥水, 紅色藥水]
     values: calculated
     sources: []
-    note: "松鼠很多，不用一直找怪。會先動手的：長老樹精。"
-  - levels: [50, 75]
-    map: orcsdun01
-    hunt: [STEEL_CHONCHON, ORC_SKELETON, ORC_ZOMBIE, DRAINLIAR, FARMILIAR]
-    avoid: []
+    note: 工蟻、兵蟻、白蟻不會先打人，白蟻幼蟲不會動，會先動手的只有黑蟻和基爾瑟。Job 經驗是斐揚洞穴 1 樓的四倍。沒有王。
+  - levels: [53, 62]
+    map: iz_dun01
+    hunt: [VADON, KUKRE, CORNUTUS, MARINA, PLANKTON, HYDRA]
+    avoid: [C2_VADON]
     home: prontera
-    dps: 460
+    dps: 630
     range: 1
     targets: 1
     element: Neutral
-    potions: [赤色藥水]
-    values: both
-    sources: [https://irowiki.org/wiki/Leveling_Spots]
-    note: "獸人腐屍很密，走得慢。職業等級 50 大約在 60 級出頭練滿，練滿再轉職。會先動手的：獸人腐屍、邪骸獸人、紅蝙蝠。"
-  - levels: [75, 95]
-    map: mjolnir_03
-    hunt: [MANTIS, SIDE_WINDER, DRILLER]
-    avoid: [C3_SIDE_WINDER]
+    potions: [紅色糖漿, 赤色藥水]
+    values: calculated
+    sources: []
+    note: 全是水屬性。只有海葵會先動手，牠不會走路但打得到 7 格。沒有王。加強版的血是十倍，別碰。
+  - levels: [62, 72]
+    map: prt_fild09
+    hunt: [MAGNOLIA, METALLER, C5_MAGNOLIA]
+    avoid: []
     home: prontera
-    dps: 590
+    dps: 750
     range: 1
     targets: 1
     element: Neutral
-    potions: [赤色藥水, 黃色藥水]
-    values: both
-    sources: [https://irowiki.org/wiki/Leveling_Spots]
-    note: "黑蛇很多，是這段等級最密的圖之一。會先動手的：黑蛇、爆鑽傘蜥、螳螂。加強版的怪很耐打，別碰。"
-  - levels: [95, 110]
-    map: ve_fild03
-    hunt: [MAGMARING, MUSCIPULAR, DROSERA, C1_MAGMARING]
-    avoid: []
+    potions: [紅色糖漿, 赤色藥水]
+    values: calculated
+    sources: []
+    note: 魔鍋蛋佔大多數，不會先打人；重金屬蝗蟲會幫同伴。沒有王。
+  - levels: [72, 98]
+    map: mjolnir_05
+    hunt: [ARGIOPE, MANTIS, DRILLER]
+    avoid: [C1_ARGIOPE]
     home: prontera
-    dps: 6900
+    dps: 1300
+    range: 1
+    targets: 1
+    element: Neutral
+    potions: [紅色糖漿, 赤色藥水]
+    values: calculated
+    sources: []
+    note: 艾吉歐蜈蚣很多，會先打人。沒有王。加強版的血有一萬八，別碰。
+  - levels: [98, 122]
+    map: ein_fild06
+    hunt: [MOLE]
+    avoid: [C2_MOLE]
+    home: prontera
+    dps: 4400
     range: 1
     targets: 2
     element: Neutral
-    potions: [赤色藥水, 黃色藥水]
-    values: calculated
-    sources: ['https://irowiki.org/wiki/Leveling_Spots', 'https://www.irowiki.org/wiki/Leveling_Spots/Old']
-    note: 岩漿波利不主動攻擊，兩種食蟲植物不會走路，捕蟲草打得到 7 格。沒有王。估計更前面的圖怪太痛，這個等級撐不住。
-  - levels: [110, 135]
-    map: thor_v02
-    hunt: [KNOCKER, IMP, KAHO, MAGMARING, C3_KNOCKER]
-    avoid: [SALAMANDER, BOW_GUARDIAN, SWORD_GUARDIAN]
-    home: prontera
-    dps: 12100
-    range: 1
-    targets: 2
-    element: Neutral
-    potions: [赤色藥水, 黃色藥水]
+    potions: [紅色糖漿, 赤色藥水]
     values: calculated
     sources: []
-    note: 礦坑小精靈占大多數，是地屬性，會先動手。炙燄魔和卡浩是火屬性，會放火。三隻小王各一隻，看到就走開。
-  - levels: [135, 276]
-    map: ice_d03_i
-    hunt: [ILL_GAZETI, ILL_SNOWIER, ILL_ICE_TITAN, ILL_ICEICLE]
+    note: 摩爾不主動攻擊，但反擊時打得到 9 格。沒有王。金屬波利會卸武器，所以不列入獵物。
+  - levels: [122, 148]
+    map: moc_prydn1
+    hunt: [N_MINOROUS, N_VERIT, N_MUMMY, C4_MINOROUS]
     avoid: []
     home: prontera
-    dps: 32000
+    dps: 9200
     range: 1
     targets: 2
     element: Neutral
-    potions: [黃色藥水, 白色藥水]
+    potions: [黃色糖漿, 紅色糖漿]
     values: calculated
-    sources: ['https://irowiki.org/wiki/Illusion_Dungeons', 'https://www.ptt.cc/bbs/RO/M.1612140302.A.198.html']
-    note: 幻影圖沒有等級懲罰，120 級到兩百多級都拿滿額經驗，可以待很久。傳送師到拉赫冰穴 2 樓，往南走到 (150, 11) 的洞口進去。全是水屬性，用風屬性最快。會先動手，單下一千多；堅硬冰柱不會走，但打得到遠處。沒有王。
+    sources: []
+    note: 夢魘金字塔地下 1 樓。米洛斯是火屬性、會先動手，木乃伊犬和木乃伊是不死屬性，血兩萬多，單下不到一千。沒有王。
+  - levels: [148, 276]
+    map: pay_d03_i
+    hunt: [ILL_BON_GUN, ILL_MUNAK, ILL_SOHEE, ILL_ARCHER_SKELETON, ILL_NINE_TAIL, ILL_FURY_HERO]
+    avoid: []
+    home: prontera
+    dps: 15000
+    range: 1
+    targets: 2
+    element: Neutral
+    potions: [黃色糖漿, 紅色糖漿]
+    values: calculated
+    sources: []
+    note: 幻影圖沒有等級懲罰。不死屬性最多，用聖屬性最快；鬼女是水屬性。都會先動手，但攻擊不到一千，打得慢的職業在這裡最安全。沒有王。藥水喝得多，錢不夠時會先去別處賺。
 - key: taekwon_moon
   name: 跆拳月光單人練功
   jobs: [taekwon, star_gladiator, star_emperor, sky_emperor]
@@ -478,110 +543,123 @@ routes:
   mode: solo
   script: jobs/taekwon_moon.yaml
   steps:
-  - levels: [1, 25]
+  - levels: [1, 26]
     map: pay_fild03
-    hunt: [WILOW, FABRE, PORING]
+    hunt: [FABRE, PUPA, WILOW, PORING]
     avoid: []
     home: prontera
-    dps: 110
+    dps: 33
     range: 1
     targets: 1
     element: Neutral
     potions: [紅色藥水]
     values: calculated
     sources: []
-    note: "怪都很弱，也很密，適合剛開始練。怪都不會先動手。"
-  - levels: [25, 40]
-    map: gef_fild09
-    hunt: [COCO, RODA_FROG, C1_COCO]
+    note: 怪又弱又不主動攻擊，沒有王，剛開始練也安全。
+  - levels: [26, 40]
+    map: pay_dun00
+    hunt: [SKELETON, POPORING, FARMILIAR, ZOMBIE]
     avoid: []
     home: prontera
-    dps: 210
+    dps: 390
     range: 1
     targets: 1
     element: Neutral
-    potions: [赤色藥水]
+    potions: [紅色藥水]
     values: calculated
     sources: []
-    note: 松鼠很多，都不會先打人，但會撿地上的東西。
-  - levels: [40, 50]
-    map: gef_fild02
-    hunt: [COCO, ELDER_WILOW, HORN, POPORING]
+    note: 一層沒有王，賣錢多。腐屍會主動攻擊但走得很慢，站著一隻一隻打。
+  - levels: [40, 53]
+    map: anthell01
+    hunt: [PIERE, DENIRO, ANT_EGG, ANDRE, VITATA, FARMILIAR, GIEARTH, C5_DENIRO]
     avoid: []
     home: prontera
-    dps: 340
+    dps: 510
     range: 1
     targets: 1
     element: Neutral
-    potions: [赤色藥水]
+    potions: [赤色藥水, 紅色藥水]
     values: calculated
     sources: []
-    note: "松鼠很多，不用一直找怪。會先動手的：長老樹精。"
-  - levels: [50, 75]
-    map: orcsdun01
-    hunt: [STEEL_CHONCHON, ORC_SKELETON, ORC_ZOMBIE, DRAINLIAR, FARMILIAR]
-    avoid: []
+    note: 工蟻、兵蟻、白蟻不會先打人，白蟻幼蟲不會動，會先動手的只有黑蟻和基爾瑟。Job 經驗是斐揚洞穴 1 樓的四倍。沒有王。
+  - levels: [53, 62]
+    map: iz_dun01
+    hunt: [VADON, KUKRE, CORNUTUS, MARINA, PLANKTON, HYDRA]
+    avoid: [C2_VADON]
     home: prontera
-    dps: 460
+    dps: 630
     range: 1
     targets: 1
     element: Neutral
-    potions: [赤色藥水]
-    values: both
-    sources: [https://irowiki.org/wiki/Leveling_Spots]
-    note: "獸人腐屍很密，走得慢。職業等級 50 大約在 60 級出頭練滿，練滿再轉職。會先動手的：獸人腐屍、邪骸獸人、紅蝙蝠。"
-  - levels: [75, 95]
-    map: mjolnir_03
-    hunt: [MANTIS, SIDE_WINDER, DRILLER]
-    avoid: [C3_SIDE_WINDER]
+    potions: [紅色糖漿, 赤色藥水]
+    values: calculated
+    sources: []
+    note: 全是水屬性。只有海葵會先動手，牠不會走路但打得到 7 格。沒有王。加強版的血是十倍，別碰。
+  - levels: [62, 72]
+    map: prt_fild09
+    hunt: [MAGNOLIA, METALLER, C5_MAGNOLIA]
+    avoid: []
     home: prontera
-    dps: 590
+    dps: 750
     range: 1
     targets: 1
     element: Neutral
-    potions: [赤色藥水, 黃色藥水]
-    values: both
-    sources: [https://irowiki.org/wiki/Leveling_Spots]
-    note: "黑蛇很多，是這段等級最密的圖之一。會先動手的：黑蛇、爆鑽傘蜥、螳螂。加強版的怪很耐打，別碰。"
-  - levels: [95, 110]
-    map: ve_fild03
-    hunt: [MAGMARING, MUSCIPULAR, DROSERA, C1_MAGMARING]
-    avoid: []
+    potions: [紅色糖漿, 赤色藥水]
+    values: calculated
+    sources: []
+    note: 魔鍋蛋佔大多數，不會先打人；重金屬蝗蟲會幫同伴。沒有王。
+  - levels: [72, 98]
+    map: mjolnir_05
+    hunt: [ARGIOPE, MANTIS, DRILLER]
+    avoid: [C1_ARGIOPE]
+    home: prontera
+    dps: 1300
+    range: 1
+    targets: 1
+    element: Neutral
+    potions: [紅色糖漿, 赤色藥水]
+    values: calculated
+    sources: []
+    note: 艾吉歐蜈蚣很多，會先打人。沒有王。加強版的血有一萬八，別碰。
+  - levels: [98, 128]
+    map: ein_fild06
+    hunt: [MOLE]
+    avoid: [C2_MOLE]
     home: prontera
     dps: 4800
     range: 1
     targets: 2
     element: Neutral
-    potions: [赤色藥水, 黃色藥水]
-    values: calculated
-    sources: ['https://irowiki.org/wiki/Leveling_Spots', 'https://www.irowiki.org/wiki/Leveling_Spots/Old']
-    note: 岩漿波利不主動攻擊，兩種食蟲植物不會走路，捕蟲草打得到 7 格。沒有王。估計更前面的圖怪太痛，這個等級撐不住。
-  - levels: [110, 150]
-    map: thor_v02
-    hunt: [KNOCKER, KAHO, IMP, MAGMARING, C3_KNOCKER]
-    avoid: [SALAMANDER, BOW_GUARDIAN, SWORD_GUARDIAN]
-    home: prontera
-    dps: 8900
-    range: 1
-    targets: 2
-    element: Neutral
-    potions: [赤色藥水, 黃色藥水]
+    potions: [紅色糖漿, 赤色藥水]
     values: calculated
     sources: []
-    note: 礦坑小精靈占大多數，是地屬性，會先動手。炙燄魔和卡浩是火屬性，會放火。三隻小王各一隻，看到就走開。
-  - levels: [150, 276]
-    map: ice_d03_i
-    hunt: [ILL_GAZETI, ILL_SNOWIER, ILL_ICE_TITAN, ILL_ICEICLE]
+    note: 摩爾不主動攻擊，但反擊時打得到 9 格。沒有王。金屬波利會卸武器，所以不列入獵物。
+  - levels: [128, 148]
+    map: moc_prydn1
+    hunt: [N_MINOROUS, N_VERIT, N_MUMMY, C4_MINOROUS]
     avoid: []
     home: prontera
-    dps: 32000
+    dps: 10000
     range: 1
     targets: 2
     element: Neutral
-    potions: [赤色藥水, 黃色藥水]
+    potions: [黃色糖漿, 紅色糖漿]
     values: calculated
-    sources: ['https://irowiki.org/wiki/Illusion_Dungeons', 'https://www.ptt.cc/bbs/RO/M.1612140302.A.198.html']
-    note: 幻影圖沒有等級懲罰，120 級到兩百多級都拿滿額經驗，可以待很久。傳送師到拉赫冰穴 2 樓，往南走到 (150, 11) 的洞口進去。全是水屬性，用風屬性最快。會先動手，單下一千多；堅硬冰柱不會走，但打得到遠處。沒有王。
+    sources: []
+    note: 夢魘金字塔地下 1 樓。米洛斯是火屬性、會先動手，木乃伊犬和木乃伊是不死屬性，血兩萬多，單下不到一千。沒有王。
+  - levels: [148, 276]
+    map: pay_d03_i
+    hunt: [ILL_BON_GUN, ILL_MUNAK, ILL_SOHEE, ILL_ARCHER_SKELETON, ILL_NINE_TAIL, ILL_FURY_HERO]
+    avoid: []
+    home: prontera
+    dps: 17000
+    range: 1
+    targets: 2
+    element: Neutral
+    potions: [黃色糖漿, 紅色糖漿]
+    values: calculated
+    sources: []
+    note: 幻影圖沒有等級懲罰。不死屬性最多，用聖屬性最快；鬼女是水屬性。都會先動手，但攻擊不到一千，打得慢的職業在這裡最安全。沒有王。藥水喝得多，錢不夠時會先去別處賺。
 - key: soul_magic
   name: 靈媒魔法單人練功
   jobs: [taekwon, soul_linker, soul_reaper, soul_ascetic]
@@ -589,85 +667,111 @@ routes:
   mode: solo
   script: jobs/soul_ascetic.yaml
   steps:
-  - levels: [1, 25]
+  - levels: [1, 28]
     map: pay_fild03
-    hunt: [WILOW, FABRE, PORING]
+    hunt: [FABRE, PUPA, WILOW, PORING]
     avoid: []
     home: prontera
-    dps: 100
+    dps: 21
     range: 1
     targets: 1
     element: Neutral
     potions: [紅色藥水]
     values: calculated
     sources: []
-    note: "怪都很弱，也很密，適合剛開始練。怪都不會先動手。"
-  - levels: [25, 45]
-    map: pay_dun00
-    hunt: [SKELETON, FARMILIAR, POPORING, ZOMBIE]
+    note: 怪又弱又不主動攻擊，沒有王，剛開始練也安全。
+  - levels: [28, 40]
+    map: gef_fild05
+    hunt: [CREAMY, STAINER, SMOKIE, THIEF_BUG, C1_CREAMY]
+    avoid: []
+    home: prontera
+    dps: 240
+    range: 1
+    targets: 1
+    element: Neutral
+    potions: [紅色藥水]
+    values: calculated
+    sources: []
+    note: 克瑞米最多，不會先打人，賣錢也不錯。沒有王。
+  - levels: [40, 54]
+    map: pay_fild09
+    hunt: [HORN, COCO, ELDER_WILOW]
+    avoid: [C2_HORN]
+    home: prontera
+    dps: 310
+    range: 1
+    targets: 1
+    element: Neutral
+    potions: [赤色藥水, 紅色藥水]
+    values: calculated
+    sources: []
+    note: 鍬形蟲佔大多數，和松鼠一樣是地屬性，不會先打人；會先動手的只有長老樹精。沒有王。加強版的血是十倍，別碰。
+  - levels: [54, 64]
+    map: gef_fild09
+    hunt: [COCO, C1_COCO]
     avoid: []
     home: prontera
     dps: 170
     range: 1
     targets: 1
     element: Neutral
-    potions: [赤色藥水]
-    values: both
-    sources: [https://irowiki.org/wiki/Leveling_Spots]
-    note: "腐屍走得慢，遠程和近戰都能穩穩打。會先動手的：腐屍。"
-  - levels: [45, 75]
-    map: orcsdun01
-    hunt: [STEEL_CHONCHON, ORC_ZOMBIE, ORC_SKELETON, DRAINLIAR, FARMILIAR]
-    avoid: []
+    potions: [紅色糖漿, 赤色藥水]
+    values: calculated
+    sources: []
+    note: 幾乎都是松鼠，地屬性、不會先打人。沒有王。
+  - levels: [64, 92]
+    map: iz_dun01
+    hunt: [VADON, KUKRE, CORNUTUS, MARINA, PLANKTON, HYDRA]
+    avoid: [C2_VADON]
     home: prontera
-    dps: 250
-    range: 1
-    targets: 1
-    element: Neutral
-    potions: [赤色藥水]
-    values: both
-    sources: [https://irowiki.org/wiki/Leveling_Spots]
-    note: "獸人腐屍很密，走得慢。職業等級 50 大約在 60 級出頭練滿，練滿再轉職。會先動手的：獸人腐屍、邪骸獸人、紅蝙蝠。"
-  - levels: [75, 95]
-    map: mjolnir_03
-    hunt: [MANTIS, SIDE_WINDER, DRILLER]
-    avoid: [C3_SIDE_WINDER]
-    home: prontera
-    dps: 530
+    dps: 410
     range: 9
     targets: 1
     element: Neutral
     magic: true
-    potions: [赤色藥水, 黃色藥水]
-    values: both
-    sources: [https://irowiki.org/wiki/Leveling_Spots]
-    note: "黑蛇很多，是這段等級最密的圖之一。艾斯麻要先放過艾斯敦或艾斯提才放得出來，腳本會照順序放。會先動手的：黑蛇、爆鑽傘蜥、螳螂。加強版的怪很耐打，別碰。"
-  - levels: [95, 125]
-    map: ve_fild03
-    hunt: [MAGMARING, MUSCIPULAR, DROSERA, C1_MAGMARING]
-    avoid: []
+    potions: [紅色糖漿, 赤色藥水]
+    values: calculated
+    sources: []
+    note: 全是水屬性。只有海葵會先動手，牠不會走路但打得到 7 格。沒有王。加強版的血是十倍，別碰。
+  - levels: [92, 124]
+    map: cmd_fild06
+    hunt: [GOLEM, METALLER]
+    avoid: [C4_GOLEM]
     home: prontera
-    dps: 2900
+    dps: 1800
     range: 9
     targets: 1
     element: Dark
-    potions: [赤色藥水, 黃色藥水]
+    potions: [紅色糖漿, 赤色藥水]
     values: calculated
-    sources: ['https://irowiki.org/wiki/Leveling_Spots', 'https://www.irowiki.org/wiki/Leveling_Spots/Old']
-    note: 岩漿波利不主動攻擊，兩種食蟲植物不會走路，捕蟲草打得到 7 格。沒有王。估計更前面的圖怪太痛，這個等級撐不住。
-  - levels: [125, 276]
-    map: pay_d03_i
-    hunt: [ILL_SOHEE, ILL_NINE_TAIL, ILL_BON_GUN, ILL_MUNAK, ILL_ARCHER_SKELETON, ILL_FURY_HERO]
-    avoid: []
+    sources: []
+    note: 巨石怪佔大多數，走得慢、不會先打人，一下兩三百；重金屬蝗蟲會幫同伴。沒有王。
+  - levels: [124, 150]
+    map: mosk_dun01
+    hunt: [WOOD_GOBLIN, LES, MANTIS, POPORING]
+    avoid: [C5_WOOD_GOBLIN]
     home: prontera
-    dps: 8700
+    dps: 3300
     range: 9
     targets: 2
     element: Dark
-    potions: [黃色藥水, 白色藥水]
+    potions: [黃色糖漿, 紅色糖漿]
     values: calculated
-    sources: ['https://irowiki.org/wiki/Illusion_Dungeons', 'https://forum.gamer.com.tw/C.php?bsn=4212&snA=434047']
-    note: 幻影圖沒有等級懲罰。不死屬性最多，艾斯帕一兩下倒一隻。怪出手慢，法術不容易被打斷；拉赫冰穴 3 樓的蓋俄斯提隔十格連續丟東西，凱阿希一直扣 SP，不到兩分鐘就用光。沒有王。
+    sources: []
+    note: 樹林哥布靈和雷斯是地屬性，不會主動打人，只有螳螂會。沒有王。
+  - levels: [150, 276]
+    map: pay_d03_i
+    hunt: [ILL_BON_GUN, ILL_MUNAK, ILL_SOHEE, ILL_ARCHER_SKELETON, ILL_NINE_TAIL, ILL_FURY_HERO]
+    avoid: []
+    home: prontera
+    dps: 4500
+    range: 9
+    targets: 1
+    element: Holy
+    potions: [黃色糖漿, 紅色糖漿]
+    values: calculated
+    sources: []
+    note: 幻影圖沒有等級懲罰。不死屬性最多，用聖屬性最快；鬼女是水屬性。都會先動手，但攻擊不到一千，打得慢的職業在這裡最安全。沒有王。藥水喝得多，錢不夠時會先去別處賺。
 - key: soul_spirit
   name: 靈媒靈擊單人練功
   jobs: [taekwon, soul_linker, soul_reaper, soul_ascetic]
@@ -675,85 +779,111 @@ routes:
   mode: solo
   script: jobs/soul_spirit.yaml
   steps:
-  - levels: [1, 25]
+  - levels: [1, 28]
     map: pay_fild03
-    hunt: [WILOW, FABRE, PORING]
+    hunt: [FABRE, PUPA, WILOW, PORING]
     avoid: []
     home: prontera
-    dps: 100
+    dps: 21
     range: 1
     targets: 1
     element: Neutral
     potions: [紅色藥水]
     values: calculated
     sources: []
-    note: "怪都很弱，也很密，適合剛開始練。怪都不會先動手。"
-  - levels: [25, 45]
-    map: pay_dun00
-    hunt: [SKELETON, FARMILIAR, POPORING, ZOMBIE]
+    note: 怪又弱又不主動攻擊，沒有王，剛開始練也安全。
+  - levels: [28, 40]
+    map: gef_fild05
+    hunt: [CREAMY, STAINER, SMOKIE, THIEF_BUG, C1_CREAMY]
+    avoid: []
+    home: prontera
+    dps: 240
+    range: 1
+    targets: 1
+    element: Neutral
+    potions: [紅色藥水]
+    values: calculated
+    sources: []
+    note: 克瑞米最多，不會先打人，賣錢也不錯。沒有王。
+  - levels: [40, 54]
+    map: pay_fild09
+    hunt: [HORN, COCO, ELDER_WILOW]
+    avoid: [C2_HORN]
+    home: prontera
+    dps: 310
+    range: 1
+    targets: 1
+    element: Neutral
+    potions: [赤色藥水, 紅色藥水]
+    values: calculated
+    sources: []
+    note: 鍬形蟲佔大多數，和松鼠一樣是地屬性，不會先打人；會先動手的只有長老樹精。沒有王。加強版的血是十倍，別碰。
+  - levels: [54, 64]
+    map: gef_fild09
+    hunt: [COCO, C1_COCO]
     avoid: []
     home: prontera
     dps: 170
     range: 1
     targets: 1
     element: Neutral
-    potions: [赤色藥水]
-    values: both
-    sources: [https://irowiki.org/wiki/Leveling_Spots]
-    note: "腐屍走得慢，遠程和近戰都能穩穩打。會先動手的：腐屍。"
-  - levels: [45, 75]
-    map: orcsdun01
-    hunt: [STEEL_CHONCHON, ORC_ZOMBIE, ORC_SKELETON, DRAINLIAR, FARMILIAR]
-    avoid: []
+    potions: [紅色糖漿, 赤色藥水]
+    values: calculated
+    sources: []
+    note: 幾乎都是松鼠，地屬性、不會先打人。沒有王。
+  - levels: [64, 92]
+    map: iz_dun01
+    hunt: [VADON, KUKRE, CORNUTUS, MARINA, PLANKTON, HYDRA]
+    avoid: [C2_VADON]
     home: prontera
-    dps: 250
-    range: 1
-    targets: 1
-    element: Neutral
-    potions: [赤色藥水]
-    values: both
-    sources: [https://irowiki.org/wiki/Leveling_Spots]
-    note: "獸人腐屍很密，走得慢。職業等級 50 大約在 60 級出頭練滿，練滿再轉職。會先動手的：獸人腐屍、邪骸獸人、紅蝙蝠。"
-  - levels: [75, 95]
-    map: mjolnir_03
-    hunt: [MANTIS, SIDE_WINDER, DRILLER]
-    avoid: [C3_SIDE_WINDER]
-    home: prontera
-    dps: 530
+    dps: 410
     range: 6
     targets: 1
     element: Neutral
     magic: true
-    potions: [赤色藥水, 黃色藥水]
-    values: both
-    sources: [https://irowiki.org/wiki/Leveling_Spots]
-    note: "黑蛇很多，是這段等級最密的圖之一。會先動手的：黑蛇、爆鑽傘蜥、螳螂。加強版的怪很耐打，別碰。"
-  - levels: [95, 125]
-    map: ve_fild03
-    hunt: [MAGMARING, MUSCIPULAR, DROSERA, C1_MAGMARING]
-    avoid: []
+    potions: [紅色糖漿, 赤色藥水]
+    values: calculated
+    sources: []
+    note: 全是水屬性。只有海葵會先動手，牠不會走路但打得到 7 格。沒有王。加強版的血是十倍，別碰。
+  - levels: [92, 124]
+    map: cmd_fild06
+    hunt: [GOLEM, METALLER]
+    avoid: [C4_GOLEM]
     home: prontera
-    dps: 3800
+    dps: 1800
     range: 6
     targets: 1
     element: Neutral
-    potions: [赤色藥水, 黃色藥水]
+    potions: [紅色糖漿, 赤色藥水]
     values: calculated
-    sources: ['https://irowiki.org/wiki/Leveling_Spots', 'https://www.irowiki.org/wiki/Leveling_Spots/Old']
-    note: 岩漿波利不主動攻擊，兩種食蟲植物不會走路，捕蟲草打得到 7 格。沒有王。估計更前面的圖怪太痛，這個等級撐不住。
-  - levels: [125, 276]
+    sources: []
+    note: 巨石怪佔大多數，走得慢、不會先打人，一下兩三百；重金屬蝗蟲會幫同伴。沒有王。
+  - levels: [124, 150]
+    map: mosk_dun01
+    hunt: [WOOD_GOBLIN, LES, MANTIS, POPORING]
+    avoid: [C5_WOOD_GOBLIN]
+    home: prontera
+    dps: 3300
+    range: 6
+    targets: 1
+    element: Neutral
+    potions: [黃色糖漿, 紅色糖漿]
+    values: calculated
+    sources: []
+    note: 樹林哥布靈和雷斯是地屬性，不會主動打人，只有螳螂會。沒有王。
+  - levels: [150, 276]
     map: pay_d03_i
-    hunt: [ILL_SOHEE, ILL_NINE_TAIL, ILL_BON_GUN, ILL_MUNAK, ILL_ARCHER_SKELETON, ILL_FURY_HERO]
+    hunt: [ILL_BON_GUN, ILL_MUNAK, ILL_SOHEE, ILL_ARCHER_SKELETON, ILL_NINE_TAIL, ILL_FURY_HERO]
     avoid: []
     home: prontera
-    dps: 8700
-    range: 6
+    dps: 4500
+    range: 9
     targets: 1
-    element: Neutral
-    potions: [黃色藥水, 白色藥水]
+    element: Holy
+    potions: [黃色糖漿, 紅色糖漿]
     values: calculated
-    sources: ['https://irowiki.org/wiki/Illusion_Dungeons', 'https://forum.gamer.com.tw/C.php?bsn=4212&snA=434047']
-    note: 幻影圖沒有等級懲罰。怪出手慢，法術不容易被打斷。原本 110 級去拉赫聖域 1 樓，實測 132 級三分鐘一隻都沒打倒，每秒挨 1,621。沒有王。
+    sources: []
+    note: 幻影圖沒有等級懲罰。不死屬性最多，用聖屬性最快；鬼女是水屬性。都會先動手，但攻擊不到一千，打得慢的職業在這裡最安全。沒有王。藥水喝得多，錢不夠時會先去別處賺。
 - key: soul_support
   name: 靈媒輔助單人練功
   jobs: [taekwon, soul_linker, soul_reaper, soul_ascetic]
@@ -761,85 +891,111 @@ routes:
   mode: solo
   script: jobs/soul_support.yaml
   steps:
-  - levels: [1, 25]
+  - levels: [1, 28]
     map: pay_fild03
-    hunt: [WILOW, FABRE, PORING]
+    hunt: [FABRE, PUPA, WILOW, PORING]
     avoid: []
     home: prontera
-    dps: 100
+    dps: 21
     range: 1
     targets: 1
     element: Neutral
     potions: [紅色藥水]
     values: calculated
     sources: []
-    note: "怪都很弱，也很密，適合剛開始練。怪都不會先動手。"
-  - levels: [25, 45]
-    map: pay_dun00
-    hunt: [SKELETON, FARMILIAR, POPORING, ZOMBIE]
+    note: 怪又弱又不主動攻擊，沒有王，剛開始練也安全。
+  - levels: [28, 40]
+    map: gef_fild05
+    hunt: [CREAMY, STAINER, SMOKIE, THIEF_BUG, C1_CREAMY]
+    avoid: []
+    home: prontera
+    dps: 240
+    range: 1
+    targets: 1
+    element: Neutral
+    potions: [紅色藥水]
+    values: calculated
+    sources: []
+    note: 克瑞米最多，不會先打人，賣錢也不錯。沒有王。
+  - levels: [40, 54]
+    map: pay_fild09
+    hunt: [HORN, COCO, ELDER_WILOW]
+    avoid: [C2_HORN]
+    home: prontera
+    dps: 310
+    range: 1
+    targets: 1
+    element: Neutral
+    potions: [赤色藥水, 紅色藥水]
+    values: calculated
+    sources: []
+    note: 鍬形蟲佔大多數，和松鼠一樣是地屬性，不會先打人；會先動手的只有長老樹精。沒有王。加強版的血是十倍，別碰。
+  - levels: [54, 64]
+    map: gef_fild09
+    hunt: [COCO, C1_COCO]
     avoid: []
     home: prontera
     dps: 170
     range: 1
     targets: 1
     element: Neutral
-    potions: [赤色藥水]
-    values: both
-    sources: [https://irowiki.org/wiki/Leveling_Spots]
-    note: "腐屍走得慢，遠程和近戰都能穩穩打。會先動手的：腐屍。"
-  - levels: [45, 75]
-    map: orcsdun01
-    hunt: [STEEL_CHONCHON, ORC_ZOMBIE, ORC_SKELETON, DRAINLIAR, FARMILIAR]
-    avoid: []
+    potions: [紅色糖漿, 赤色藥水]
+    values: calculated
+    sources: []
+    note: 幾乎都是松鼠，地屬性、不會先打人。沒有王。
+  - levels: [64, 92]
+    map: iz_dun01
+    hunt: [VADON, KUKRE, CORNUTUS, MARINA, PLANKTON, HYDRA]
+    avoid: [C2_VADON]
     home: prontera
-    dps: 250
-    range: 1
-    targets: 1
-    element: Neutral
-    potions: [赤色藥水]
-    values: both
-    sources: [https://irowiki.org/wiki/Leveling_Spots]
-    note: "獸人腐屍很密，走得慢。職業等級 50 大約在 60 級出頭練滿，練滿再轉職。會先動手的：獸人腐屍、邪骸獸人、紅蝙蝠。"
-  - levels: [75, 99]
-    map: mjolnir_03
-    hunt: [MANTIS, SIDE_WINDER, DRILLER]
-    avoid: [C3_SIDE_WINDER]
-    home: prontera
-    dps: 350
+    dps: 410
     range: 9
     targets: 1
     element: Neutral
     magic: true
-    potions: [赤色藥水, 黃色藥水]
+    potions: [紅色糖漿, 赤色藥水]
     values: calculated
     sources: []
-    note: "黑蛇很多，是這段等級最密的圖之一。會先動手的：黑蛇、爆鑽傘蜥、螳螂。加強版的怪很耐打，別碰。攻略寫的等級跟這裡不同，這裡照估計排。"
-  - levels: [99, 130]
-    map: ve_fild03
-    hunt: [MAGMARING, MUSCIPULAR, DROSERA, C1_MAGMARING]
-    avoid: []
+    note: 全是水屬性。只有海葵會先動手，牠不會走路但打得到 7 格。沒有王。加強版的血是十倍，別碰。
+  - levels: [92, 124]
+    map: cmd_fild06
+    hunt: [GOLEM, METALLER]
+    avoid: [C4_GOLEM]
     home: prontera
-    dps: 2400
+    dps: 1800
     range: 9
     targets: 1
     element: Dark
-    potions: [赤色藥水, 黃色藥水]
+    potions: [紅色糖漿, 赤色藥水]
     values: calculated
-    sources: ['https://irowiki.org/wiki/Leveling_Spots', 'https://www.irowiki.org/wiki/Leveling_Spots/Old']
-    note: 岩漿波利不主動攻擊，兩種食蟲植物不會走路，捕蟲草打得到 7 格。沒有王。估計更前面的圖怪太痛，這個等級撐不住。
-  - levels: [130, 276]
-    map: pay_d03_i
-    hunt: [ILL_SOHEE, ILL_NINE_TAIL]
-    avoid: []
+    sources: []
+    note: 巨石怪佔大多數，走得慢、不會先打人，一下兩三百；重金屬蝗蟲會幫同伴。沒有王。
+  - levels: [124, 150]
+    map: mosk_dun01
+    hunt: [WOOD_GOBLIN, LES, MANTIS, POPORING]
+    avoid: [C5_WOOD_GOBLIN]
     home: prontera
-    dps: 6200
+    dps: 3300
     range: 9
     targets: 2
     element: Dark
-    potions: [黃色藥水, 白色藥水]
+    potions: [黃色糖漿, 紅色糖漿]
     values: calculated
-    sources: ['https://irowiki.org/wiki/Illusion_Dungeons', 'https://forum.gamer.com.tw/C.php?bsn=4212&snA=434047']
-    note: 幻影圖沒有等級懲罰。不死屬性最多，用聖屬性最快；鬼女是水屬性。都會先動手，但攻擊不到一千，打得慢的職業在這裡最安全。沒有王。
+    sources: []
+    note: 樹林哥布靈和雷斯是地屬性，不會主動打人，只有螳螂會。沒有王。
+  - levels: [150, 276]
+    map: pay_d03_i
+    hunt: [ILL_BON_GUN, ILL_MUNAK, ILL_SOHEE, ILL_ARCHER_SKELETON, ILL_NINE_TAIL, ILL_FURY_HERO]
+    avoid: []
+    home: prontera
+    dps: 4500
+    range: 9
+    targets: 1
+    element: Holy
+    potions: [黃色糖漿, 紅色糖漿]
+    values: calculated
+    sources: []
+    note: 幻影圖沒有等級懲罰。不死屬性最多，用聖屬性最快；鬼女是水屬性。都會先動手，但攻擊不到一千，打得慢的職業在這裡最安全。沒有王。藥水喝得多，錢不夠時會先去別處賺。
 - key: ninja_throw
   name: 忍者投擲單人練功
   jobs: [ninja, kagerou, oboro]
@@ -847,12 +1003,12 @@ routes:
   mode: solo
   script: jobs/ninja_shinkiro_shiranui.yaml
   steps:
-  - levels: [1, 12]
+  - levels: [1, 20]
     map: pay_fild03
     hunt: [WILOW, FABRE, PORING]
     avoid: []
     home: prontera
-    dps: 140
+    dps: 340
     range: 9
     targets: 1
     element: Neutral
@@ -860,105 +1016,161 @@ routes:
     potions: [紅色藥水]
     values: calculated
     sources: []
-    note: "怪都很弱，也很密，適合剛開始練。怪都不會先動手。"
-  - levels: [12, 20]
+    note: 怪都很弱，也很密，適合剛開始練。怪都不會先動手。
+  - levels: [20, 30]
+    map: pay_fild02
+    hunt: [SNAKE, WORM_TAIL, SPORE]
+    avoid: [C3_SNAKE]
+    home: prontera
+    dps: 570
+    range: 9
+    targets: 1
+    element: Neutral
+    ammo: [飛刀, 飛鏢]
+    potions: [紅色藥水]
+    values: calculated
+    sources: []
+    note: 青蛇佔大多數，和森靈、魔菇一樣不會先打人，遠程三四下就倒。沒有王。
+  - levels: [30, 40]
     map: pay_dun00
     hunt: [POPORING, SKELETON, FARMILIAR, ZOMBIE]
     avoid: []
     home: prontera
-    dps: 290
+    dps: 720
     range: 9
     targets: 1
     element: Neutral
-    ammo: [飛鏢]
+    ammo: [飛刀, 飛鏢]
     potions: [紅色藥水]
     values: both
-    sources: [https://irowiki.org/wiki/Leveling_Spots]
-    note: "腐屍走得慢，遠程和近戰都能穩穩打。會先動手的：腐屍。"
-  - levels: [20, 40]
-    map: pay_dun00
-    hunt: [POPORING, SKELETON, FARMILIAR, ZOMBIE]
-    avoid: []
-    home: prontera
-    dps: 510
-    range: 9
-    targets: 1
-    element: Neutral
-    ammo: [飛刀, 雨雲飛鏢]
-    potions: [紅色藥水]
-    values: both
-    sources: [https://irowiki.org/wiki/Leveling_Spots]
-    note: "腐屍走得慢，遠程和近戰都能穩穩打。20 級起換雨雲飛鏢。會先動手的：腐屍。"
+    sources: ['https://irowiki.org/wiki/Leveling_Spots']
+    note: 腐屍走得慢，遠程和近戰都能穩穩打。會先動手的：腐屍。
   - levels: [40, 60]
-    map: orcsdun01
-    hunt: [ORC_SKELETON, STEEL_CHONCHON, ORC_ZOMBIE, DRAINLIAR, FARMILIAR]
-    avoid: []
-    home: prontera
-    dps: 750
-    range: 9
-    targets: 1
-    element: Neutral
-    ammo: [飛刀, 閃光飛鏢]
-    potions: [赤色藥水]
-    values: both
-    sources: [https://irowiki.org/wiki/Leveling_Spots]
-    note: "獸人腐屍很密，走得慢。職業等級 50 大約在 60 級前練滿，練滿再轉職。會先動手的：獸人腐屍、邪骸獸人、紅蝙蝠。"
-  - levels: [60, 75]
-    map: mjolnir_12
-    hunt: [HUNTER_FLY, DUSTINESS, MANTIS]
-    avoid: []
+    map: prt_fild03
+    hunt: [YOYO, POPORING, HORN]
+    avoid: [C1_YOYO]
     home: prontera
     dps: 1000
     range: 9
     targets: 1
     element: Neutral
-    ammo: [飛刀, 銳葉飛鏢]
-    potions: [赤色藥水]
+    ammo: [飛刀, 飛鏢]
+    potions: [赤色藥水, 紅色藥水]
     values: calculated
     sources: []
-    note: "獵蠅一大群，經驗比同級的圖高。會先動手的：赤蒼蠅、螳螂。"
-  - levels: [75, 95]
-    map: ein_fild06
-    hunt: [MOLE, METALING]
-    avoid: [C2_MOLE]
-    home: prontera
-    dps: 1300
-    range: 9
-    targets: 1
-    element: Neutral
-    ammo: [飛刀, 銳葉飛鏢]
-    potions: [赤色藥水, 黃色藥水]
-    values: calculated
-    sources: []
-    note: "摩爾很多，打起來不痛，不用一直補血。80 級起買刺針飛鏢。怪都不會先動手。加強版的怪很耐打，別碰。"
-  - levels: [95, 115]
-    map: ve_fild03
-    hunt: [MAGMARING, MUSCIPULAR, DROSERA, C1_MAGMARING]
-    avoid: []
-    home: prontera
-    dps: 2000
-    range: 9
-    targets: 1
-    element: Neutral
-    ammo: [飛刀, 刺針飛鏢]
-    potions: [赤色藥水, 黃色藥水]
-    values: calculated
-    sources: ['https://irowiki.org/wiki/Leveling_Spots', 'https://www.irowiki.org/wiki/Leveling_Spots/Old']
-    note: 岩漿波利不主動攻擊，兩種食蟲植物不會走路，捕蟲草打得到 7 格。沒有王。估計更前面的圖怪太痛，這個等級撐不住。
-  - levels: [115, 276]
-    map: pay_d03_i
-    hunt: [ILL_BON_GUN, ILL_MUNAK, ILL_SOHEE, ILL_ARCHER_SKELETON, ILL_NINE_TAIL, ILL_FURY_HERO]
-    avoid: []
+    note: 溜溜猴最多，和波波利、鍬形蟲一樣不會先打人。巧克猴只有一隻，會先動手。掉的東西好賣。沒有王。
+  - levels: [60, 70]
+    map: prt_fild09
+    hunt: [MAGNOLIA, METALLER]
+    avoid: [C5_MAGNOLIA]
     home: prontera
     dps: 1400
     range: 9
     targets: 1
     element: Neutral
-    ammo: [飛刀, 刺針飛鏢]
-    potions: [黃色藥水, 白色藥水]
+    ammo: [飛刀, 飛鏢]
+    potions: [赤色藥水, 黃色藥水]
+    values: calculated
+    sources: []
+    note: 怪很多，都不會先打人。
+  - levels: [70, 80]
+    map: pay_dun03
+    hunt: [SOHEE, NINE_TAIL, BON_GUN, MUNAK, WHISPER_BOSS, GREATEST_GENERAL]
+    avoid: [C1_SOHEE]
+    home: prontera
+    dps: 1700
+    range: 9
+    targets: 1
+    element: Neutral
+    ammo: [飛刀, 飛鏢]
+    potions: [赤色藥水, 黃色藥水]
+    values: calculated
+    sources: []
+    note: 幾乎都是鬼女，打牠才還手，但血少時會自爆，遠程站開來打。
+  - levels: [80, 90]
+    map: ayo_dun01
+    hunt: [LEAF_CAT, GHOUL, KRABEN]
+    avoid: [C3_LEAF_CAT]
+    home: prontera
+    dps: 2100
+    range: 9
+    targets: 1
+    element: Neutral
+    ammo: [飛刀, 飛鏢]
+    potions: [赤色藥水, 黃色藥水]
+    values: calculated
+    sources: []
+    note: 群葉貓最多，不會先打人。綠腐屍會先打人，還會讓人中毒，帶綠色藥水。
+  - levels: [90, 100]
+    map: mosk_dun01
+    hunt: [WOOD_GOBLIN, LES, MANTIS, POPORING]
+    avoid: [C5_WOOD_GOBLIN]
+    home: prontera
+    dps: 2700
+    range: 9
+    targets: 1
+    element: Neutral
+    ammo: [飛刀, 飛鏢]
+    potions: [赤色藥水, 黃色藥水]
+    values: calculated
+    sources: []
+    note: 樹林哥布靈和雷斯是地屬性，不會主動打人，只有螳螂會。沒有王。
+  - levels: [100, 121]
+    map: ra_fild12
+    hunt: [ROWEEN, ANOPHELES]
+    avoid: [C2_ROWEEN]
+    home: prontera
+    dps: 4300
+    range: 9
+    targets: 1
+    element: Neutral
+    ammo: [飛刀, 飛鏢]
+    potions: [白色糖漿, 黃色糖漿, 黃色藥水]
+    values: both
+    sources: ['https://irowiki.org/wiki/Leveling_Spots']
+    note: 土狼不會主動攻擊，滿地都是。瘧蚊會主動咬人，先打。沒有王。
+  - levels: [121, 131]
+    map: ve_fild03
+    hunt: [MAGMARING, MUSCIPULAR, DROSERA]
+    avoid: [C1_MAGMARING]
+    home: prontera
+    dps: 5000
+    range: 9
+    targets: 1
+    element: Neutral
+    ammo: [飛刀, 飛鏢]
+    potions: [白色糖漿, 黃色糖漿, 黃色藥水]
+    values: both
+    sources: ['https://irowiki.org/wiki/Leveling_Spots']
+    note: 岩漿波利不主動攻擊，兩種食蟲植物不會走路，捕蟲草打得到 7 格。沒有王。110 級以前打得慢，一小時要喝掉十萬 Zeny 的藥水。
+  - levels: [131, 150]
+    map: moc_prydn1
+    hunt: [N_MINOROUS, N_VERIT, N_MUMMY]
+    avoid: [C4_MINOROUS]
+    home: prontera
+    dps: 5300
+    range: 9
+    targets: 1
+    element: Neutral
+    ammo: [飛刀, 飛鏢]
+    potions: [白色糖漿, 黃色糖漿, 黃色藥水]
+    values: calculated
+    sources: []
+    note: 夢魘金字塔地下 1 樓。米洛斯是火屬性，木乃伊犬和木乃伊是不死屬性，都會先動手，血兩萬多，單下不到一千。沒有王。
+  - levels: [150, 276]
+    map: pay_d03_i
+    hunt: [ILL_BON_GUN, ILL_MUNAK, ILL_SOHEE, ILL_ARCHER_SKELETON, ILL_NINE_TAIL, ILL_FURY_HERO]
+    avoid: []
+    home: prontera
+    dps: 5900
+    range: 9
+    targets: 1
+    element: Neutral
+    ammo: [飛刀, 飛鏢]
+    potions: [白色糖漿, 黃色糖漿, 黃色藥水]
     values: calculated
     sources: ['https://irowiki.org/wiki/Illusion_Dungeons', 'https://forum.gamer.com.tw/C.php?bsn=4212&snA=434047']
-    note: 幻影圖沒有等級懲罰。不死屬性最多，用聖屬性最快；鬼女是水屬性。都會先動手，但攻擊不到一千，打得慢的職業在這裡最安全。實測月影忍者從 112 級打到 138 級，30 分鐘死一次。沒有王。
+    note: 幻影圖沒有等級懲罰。不死屬性最多，用聖屬性最快；鬼女是水屬性。都會先動手，但攻擊不到一千，打得慢的職業在這裡最安全。實測日影忍者、月影忍者和叛亂者都在這裡從 125 級練到 170 級以上。沒有王。
 - key: ninja_throw_4th
   name: 四轉忍者投擲單人練功
   jobs: [shinkiro, shiranui]
@@ -966,20 +1178,34 @@ routes:
   mode: solo
   script: jobs/ninja_shinkiro_shiranui.yaml
   steps:
-  - levels: [200, 276]
-    map: ice_d03_i
-    hunt: [ILL_GAZETI, ILL_SNOWIER, ILL_ICE_TITAN, ILL_ICEICLE]
+  - levels: [200, 203]
+    map: pay_d03_i
+    hunt: [ILL_BON_GUN, ILL_MUNAK, ILL_SOHEE, ILL_ARCHER_SKELETON, ILL_NINE_TAIL, ILL_FURY_HERO]
     avoid: []
     home: prontera
-    dps: 60100
+    dps: 23000
     range: 9
     targets: 2
     element: Neutral
-    ammo: [飛刀, 刺針飛鏢]
-    potions: [黃色藥水, 白色藥水]
+    ammo: [飛刀, 飛鏢]
+    potions: [白色糖漿, 黃色糖漿, 黃色藥水]
     values: calculated
-    sources: ['https://irowiki.org/wiki/Illusion_Dungeons', 'https://www.ptt.cc/bbs/RO/M.1612140302.A.198.html']
-    note: 幻影圖沒有等級懲罰，120 級到兩百多級都拿滿額經驗，可以待很久。傳送師到拉赫冰穴 2 樓，往南走到 (150, 11) 的洞口進去。全是水屬性，用風屬性最快。會先動手，單下一千多；堅硬冰柱不會走，但打得到遠處。沒有王。
+    sources: ['https://irowiki.org/wiki/Illusion_Dungeons', 'https://forum.gamer.com.tw/C.php?bsn=4212&snA=434047']
+    note: 幻影圖沒有等級懲罰。不死屬性最多，用聖屬性最快；鬼女是水屬性。都會先動手，但攻擊不到一千，打得慢的職業在這裡最安全。實測日影忍者、月影忍者和叛亂者都在這裡從 125 級練到 170 級以上。沒有王。
+  - levels: [203, 276]
+    map: tur_d03_i
+    hunt: [ILL_PERMETER, ILL_SOLIDER]
+    avoid: []
+    home: prontera
+    dps: 180000
+    range: 9
+    targets: 2
+    element: Neutral
+    ammo: [飛刀, 飛鏢]
+    potions: [白色糖漿, 黃色糖漿, 黃色藥水]
+    values: calculated
+    sources: ['https://www.ptt.cc/bbs/RO/M.1607929950.A.894.html', 'https://chrono-realm.com/wiki/index.php/New_Player_Guide']
+    note: 幻影圖沒有等級懲罰。艾爾貝塔 (211, 28) 的騎士帶路。只有岩石龜和果樹龜，血五十多萬，會先動手，單下三千，偶爾一下破萬，HP 留六成以上。實測流浪忍者 206 級一招飛刀–扭曲打 21 萬，兩到四招一隻；夜行使 210 級一秒打四萬多，也撐得住。沒有王。
 - key: ninja_magic
   name: 忍者忍術單人練功
   jobs: [ninja, kagerou, oboro, shinkiro, shiranui]
@@ -996,65 +1222,101 @@ routes:
     range: 9
     targets: 1
     element: Fire
-    magic: true
     potions: [紅色藥水]
     values: calculated
     sources: []
-    note: "怪都很弱，也很密，適合剛開始練。怪都不會先動手。"
-  - levels: [30, 60]
-    map: gef_fild02
-    hunt: [COCO, HORN, POPORING]
-    avoid: [ELDER_WILOW]
+    note: 怪都很弱，也很密，適合剛開始練。怪都不會先動手。
+  - levels: [30, 40]
+    map: pay_fild09
+    hunt: [HORN, COCO, ELDER_WILOW]
+    avoid: [C2_HORN]
+    home: prontera
+    dps: 210
+    range: 9
+    targets: 1
+    element: Water
+    potions: [紅色藥水]
+    values: calculated
+    sources: []
+    note: 鍬形蟲佔七成，是地屬性，不會先打人。長老樹精會先動手。沒有王。
+  - levels: [40, 60]
+    map: gef_fild09
+    hunt: [COCO, RODA_FROG]
+    avoid: [C1_COCO]
     home: prontera
     dps: 210
     range: 9
     targets: 1
     element: Fire
-    magic: true
-    potions: [赤色藥水]
+    potions: [赤色藥水, 紅色藥水]
     values: calculated
     sources: []
-    note: "松鼠很多，不用一直找怪。職業等級 50 大約在 60 級前練滿，練滿再轉職。長老樹精吃不到這個屬性，別打。怪都不會先動手。"
-  - levels: [60, 90]
-    map: mjolnir_03
-    hunt: [MANTIS, SIDE_WINDER, DRILLER]
-    avoid: []
+    note: 松鼠最多，是地屬性，不會先打人，但會撿地上的東西，要撿的先撿。沒有王。
+  - levels: [60, 80]
+    map: hu_fild06
+    hunt: [SHELLFISH, CRAB, ASTER]
+    avoid: [C1_SHELLFISH]
     home: prontera
     dps: 430
-    range: 9
-    targets: 2
-    element: Fire
-    magic: true
-    potions: [赤色藥水]
-    values: both
-    sources: [https://irowiki.org/wiki/Leveling_Spots]
-    note: "黑蛇很多，是這段等級最密的圖之一。會先動手的：黑蛇、爆鑽傘蜥、螳螂。"
-  - levels: [90, 125]
-    map: harboro2
-    hunt: [RR_CRAMP, RR_ARCLOUSE]
-    avoid: []
-    home: prontera
-    dps: 900
     range: 9
     targets: 2
     element: Wind
     potions: [赤色藥水, 黃色藥水]
     values: calculated
+    sources: []
+    note: 貝殼魔靈和卡拉蟹是水屬性，海星是地屬性，都不會先打人，用風屬性忍術最快。沒有王。
+  - levels: [80, 90]
+    map: mjolnir_07
+    hunt: [SAVAGE, FLORA, KIND_OF_BEETLE]
+    avoid: [C3_SAVAGE]
+    home: prontera
+    dps: 430
+    range: 9
+    targets: 2
+    element: Fire
+    potions: [赤色藥水, 黃色藥水]
+    values: calculated
+    sources: []
+    note: 野豬佔七成，是地屬性，不會先打人；食人花不會走路，3 格內會咬人。沒有王。
+  - levels: [90, 106]
+    map: mjolnir_11
+    hunt: [ARGIOPE, ARGOS, FLORA]
+    avoid: [C5_ARGIOPE]
+    home: prontera
+    dps: 900
+    range: 9
+    targets: 2
+    element: Fire
+    potions: [赤色藥水, 黃色藥水]
+    values: calculated
+    sources: []
+    note: 艾吉歐蜈蚣很多，會讓人中毒，帶綠色藥水。艾斯蜘蛛會用蜘蛛網黏人。
+  - levels: [106, 130]
+    map: harboro2
+    hunt: [RR_ARCLOUSE, RR_CRAMP, ANOPHELES]
+    avoid: []
+    home: prontera
+    dps: 900
+    range: 9
+    targets: 2
+    element: Fire
+    potions: [白色糖漿, 黃色糖漿, 黃色藥水]
+    values: calculated
     sources: ['https://www.inven.co.kr/board/ro/1957/1687']
-    note: 估計經驗在前幾名。捲甲蟲和溝鼠等級高，血只有一千上下，會主動攻擊又走得快，一隻一隻清。沒有王。
-  - levels: [125, 276]
+    note: 捲甲蟲和溝鼠等級高，血只有一千上下，會主動攻擊又走得快，一隻一隻清。沒有王。
+  - levels: [130, 276]
     map: pay_d03_i
-    hunt: [ILL_BON_GUN, ILL_SOHEE, ILL_MUNAK, ILL_ARCHER_SKELETON, ILL_NINE_TAIL, ILL_FURY_HERO]
+    hunt: [ILL_BON_GUN, ILL_MUNAK, ILL_SOHEE, ILL_ARCHER_SKELETON, ILL_NINE_TAIL, ILL_FURY_HERO]
     avoid: []
     home: prontera
     dps: 1100
     range: 9
     targets: 2
     element: Wind
-    potions: [赤色藥水, 黃色藥水]
+    potions: [白色糖漿, 黃色糖漿, 黃色藥水]
     values: calculated
     sources: ['https://irowiki.org/wiki/Illusion_Dungeons', 'https://forum.gamer.com.tw/C.php?bsn=4212&snA=434047']
-    note: 幻影圖沒有等級懲罰。不死屬性最多，用聖屬性最快；鬼女是水屬性。都會先動手，但攻擊不到一千，打得慢的職業在這裡最安全。沒有王。
+    note: 幻影圖沒有等級懲罰。不死屬性最多，用聖屬性最快；鬼女是水屬性。都會先動手，但攻擊不到一千，打得慢的職業在這裡最安全。實測日影忍者、月影忍者和叛亂者都在這裡從 125 級練到 170 級以上。沒有王。
 - key: ninja_melee
   name: 忍者近戰單人練功
   jobs: [ninja, kagerou, oboro, shinkiro, shiranui]
@@ -1074,11 +1336,11 @@ routes:
     potions: [紅色藥水]
     values: calculated
     sources: []
-    note: "怪都很弱，也很密，適合剛開始練。怪都不會先動手。"
-  - levels: [12, 25]
-    map: gef_fild05
-    hunt: [CREAMY, STAINER, SMOKIE, THIEF_BUG, C1_CREAMY]
-    avoid: []
+    note: 怪都很弱，也很密，適合剛開始練。怪都不會先動手。
+  - levels: [12, 30]
+    map: pay_fild02
+    hunt: [SNAKE, WORM_TAIL, SPORE]
+    avoid: [C3_SNAKE]
     home: prontera
     dps: 480
     range: 1
@@ -1087,34 +1349,60 @@ routes:
     potions: [紅色藥水]
     values: calculated
     sources: []
-    note: 克瑞米很多，都不會先打人，克瑞米粉和蝴蝶翅膀賣得到錢。
-  - levels: [25, 40]
-    map: gef_fild02
-    hunt: [COCO, ELDER_WILOW, HORN, POPORING]
-    avoid: []
+    note: 青蛇佔大多數，和森靈、魔菇一樣不會先打人，遠程三四下就倒。沒有王。
+  - levels: [30, 40]
+    map: pay_fild09
+    hunt: [HORN, COCO, ELDER_WILOW]
+    avoid: [C2_HORN]
     home: prontera
-    dps: 830
+    dps: 1300
     range: 1
     targets: 1
     element: Neutral
-    potions: [赤色藥水]
+    potions: [紅色藥水]
     values: calculated
     sources: []
-    note: "松鼠很多，不用一直找怪。會先動手的：長老樹精。"
-  - levels: [40, 70]
-    map: orcsdun01
-    hunt: [ORC_SKELETON, ORC_ZOMBIE, STEEL_CHONCHON, DRAINLIAR, FARMILIAR]
+    note: 鍬形蟲佔七成，是地屬性，不會先打人。長老樹精會先動手。沒有王。
+  - levels: [40, 60]
+    map: iz_dun01
+    hunt: [CORNUTUS, VADON, KUKRE, MARINA, PLANKTON, HYDRA]
     avoid: []
     home: prontera
     dps: 1300
     range: 1
     targets: 1
     element: Neutral
-    potions: [赤色藥水]
+    potions: [赤色藥水, 紅色藥水]
     values: both
-    sources: [https://irowiki.org/wiki/Leveling_Spots]
-    note: "獸人腐屍很密，走得慢。職業等級 50 大約在 60 級前練滿，練滿再轉職。會先動手的：獸人腐屍、邪骸獸人、紅蝙蝠。"
-  - levels: [70, 105]
+    sources: ['https://irowiki.org/wiki/Leveling_Spots']
+    note: 水屬性的螃蟹和庫克雷很密。會先動手的：海葵。
+  - levels: [60, 80]
+    map: ayo_dun01
+    hunt: [LEAF_CAT, GHOUL, KRABEN]
+    avoid: [C3_LEAF_CAT]
+    home: prontera
+    dps: 1900
+    range: 1
+    targets: 1
+    element: Neutral
+    potions: [赤色藥水, 黃色藥水]
+    values: calculated
+    sources: []
+    note: 群葉貓最多，不會先打人。綠腐屍會先打人，還會讓人中毒，帶綠色藥水。
+  - levels: [80, 96]
+    map: mjolnir_05
+    hunt: [ARGIOPE, MANTIS, DRILLER]
+    avoid: [C1_ARGIOPE]
+    home: prontera
+    dps: 1900
+    range: 1
+    targets: 1
+    element: Neutral
+    potions: [赤色藥水, 黃色藥水]
+    values: calculated
+    sources: []
+    note: 艾吉歐蜈蚣很多，會先打人、會讓人中毒，帶綠色藥水。沒有王。
+  - levels: [96, 111]
     map: ein_fild06
     hunt: [MOLE, METALING]
     avoid: [C2_MOLE]
@@ -1126,59 +1414,72 @@ routes:
     potions: [赤色藥水, 黃色藥水]
     values: calculated
     sources: []
-    note: "摩爾很多，打起來不痛，不用一直補血。怪都不會先動手。加強版的怪很耐打，別碰。"
-  - levels: [105, 145]
-    map: thor_v02
-    hunt: [KNOCKER, KAHO, IMP, MAGMARING, C3_KNOCKER]
-    avoid: [SALAMANDER, BOW_GUARDIAN, SWORD_GUARDIAN]
+    note: 摩爾很多，打起來不痛，不用一直補血。順便存錢，99 級的手槍約 120 萬。怪都不會先動手。加強版的怪很耐打，別碰。
+  - levels: [111, 119]
+    map: c_tower3
+    hunt: [ALARM, RIDEWORD, MIMIC]
+    avoid: [C5_ALARM, C_TOWER_MANAGER]
     home: prontera
     dps: 9700
     range: 1
     targets: 1
     element: Neutral
-    potions: [赤色藥水, 黃色藥水]
+    potions: [白色糖漿, 黃色糖漿, 黃色藥水]
     values: calculated
     sources: []
-    note: 礦坑小精靈占大多數，是地屬性，會先動手。炙燄魔和卡浩是火屬性，會放火。三隻小王各一隻，看到就走開。
-  - levels: [145, 160]
-    map: prt_prison
-    hunt: [TAFFY, WATCHER, FROZENWOLF]
-    avoid: []
+    note: 鐘怪佔大多數，會先動手，一下三四百。鐘塔守護者血多，不值得打。沒有王。
+  - levels: [119, 130]
+    map: ve_fild03
+    hunt: [MAGMARING, MUSCIPULAR, DROSERA]
+    avoid: [C1_MAGMARING]
     home: prontera
-    dps: 11900
+    dps: 9700
     range: 1
     targets: 1
     element: Neutral
-    potions: [赤色藥水, 黃色藥水]
-    values: calculated
+    potions: [白色糖漿, 黃色糖漿, 黃色藥水]
+    values: both
     sources: ['https://irowiki.org/wiki/Leveling_Spots']
-    note: 沒有王，怪不密。塔皮不主動攻擊，先打牠。冰狼會冰凍，觀察者打得到 6 格，血要留六成以上。
-  - levels: [160, 225]
-    map: ice_d03_i
-    hunt: [ILL_GAZETI, ILL_SNOWIER, ILL_ICE_TITAN, ILL_ICEICLE]
-    avoid: []
+    note: 岩漿波利不主動攻擊，兩種食蟲植物不會走路，捕蟲草打得到 7 格。沒有王。110 級以前打得慢，一小時要喝掉十萬 Zeny 的藥水。
+  - levels: [130, 148]
+    map: moc_prydn1
+    hunt: [N_MINOROUS, N_VERIT, N_MUMMY]
+    avoid: [C4_MINOROUS]
     home: prontera
-    dps: 14800
+    dps: 9700
     range: 1
     targets: 1
     element: Neutral
-    potions: [黃色藥水, 白色藥水]
+    potions: [白色糖漿, 黃色糖漿, 黃色藥水]
     values: calculated
-    sources: ['https://irowiki.org/wiki/Illusion_Dungeons', 'https://www.ptt.cc/bbs/RO/M.1612140302.A.198.html']
-    note: 幻影圖沒有等級懲罰，120 級到兩百多級都拿滿額經驗，可以待很久。傳送師到拉赫冰穴 2 樓，往南走到 (150, 11) 的洞口進去。全是水屬性，用風屬性最快。會先動手，單下一千多；堅硬冰柱不會走，但打得到遠處。沒有王。
-  - levels: [225, 276]
+    sources: []
+    note: 夢魘金字塔地下 1 樓。米洛斯是火屬性，木乃伊犬和木乃伊是不死屬性，都會先動手，血兩萬多，單下不到一千。沒有王。
+  - levels: [148, 200]
+    map: pay_d03_i
+    hunt: [ILL_BON_GUN, ILL_MUNAK, ILL_SOHEE, ILL_ARCHER_SKELETON, ILL_NINE_TAIL, ILL_FURY_HERO]
+    avoid: []
+    home: prontera
+    dps: 15000
+    range: 1
+    targets: 1
+    element: Neutral
+    potions: [白色糖漿, 黃色糖漿, 黃色藥水]
+    values: calculated
+    sources: ['https://irowiki.org/wiki/Illusion_Dungeons', 'https://forum.gamer.com.tw/C.php?bsn=4212&snA=434047']
+    note: 幻影圖沒有等級懲罰。不死屬性最多，用聖屬性最快；鬼女是水屬性。都會先動手，但攻擊不到一千，打得慢的職業在這裡最安全。實測日影忍者、月影忍者和叛亂者都在這裡從 125 級練到 170 級以上。沒有王。
+  - levels: [200, 276]
     map: tur_d03_i
     hunt: [ILL_PERMETER, ILL_SOLIDER]
     avoid: []
     home: prontera
-    dps: 110000
+    dps: 15000
     range: 1
-    targets: 2
+    targets: 1
     element: Neutral
-    potions: [黃色藥水, 白色藥水]
+    potions: [白色糖漿, 黃色糖漿, 黃色藥水]
     values: calculated
     sources: ['https://www.ptt.cc/bbs/RO/M.1607929950.A.894.html', 'https://chrono-realm.com/wiki/index.php/New_Player_Guide']
-    note: 幻影圖沒有等級懲罰。艾爾貝塔 (211, 28) 的騎士帶路。只有岩石龜和果樹龜，血五十多萬，會先動手，單下三千，偶爾一下破萬，HP 留六成以上。沒有王。
+    note: 幻影圖沒有等級懲罰。艾爾貝塔 (211, 28) 的騎士帶路。只有岩石龜和果樹龜，血五十多萬，會先動手，單下三千，偶爾一下破萬，HP 留六成以上。實測流浪忍者 206 級一招飛刀–扭曲打 21 萬，兩到四招一隻；夜行使 210 級一秒打四萬多，也撐得住。沒有王。
 - key: gunslinger_revolver
   name: 槍手手槍單人練功
   jobs: [gunslinger, rebellion, night_watch]
@@ -1191,7 +1492,7 @@ routes:
     hunt: [WILOW, FABRE, PORING]
     avoid: []
     home: prontera
-    dps: 110
+    dps: 180
     range: 9
     targets: 1
     element: Neutral
@@ -1199,83 +1500,55 @@ routes:
     potions: [紅色藥水]
     values: calculated
     sources: []
-    note: "怪都很弱，也很密，適合剛開始練。怪都不會先動手。"
+    note: 怪都很弱，也很密，適合剛開始練。怪都不會先動手。
   - levels: [12, 30]
-    map: pay_dun00
-    hunt: [POPORING, SKELETON, FARMILIAR, ZOMBIE]
-    avoid: []
+    map: prt_fild00
+    hunt: [RODA_FROG, AMBERNITE, SAVAGE_BABE]
+    avoid: [C3_RODA_FROG]
     home: prontera
-    dps: 440
+    dps: 400
     range: 9
     targets: 1
     element: Neutral
     ammo: ["子彈 #13200", "紅色子彈 #13222"]
     potions: [紅色藥水]
-    values: both
-    sources: [https://irowiki.org/wiki/Leveling_Spots]
-    note: "腐屍走得慢，遠程和近戰都能穩穩打。會先動手的：腐屍。"
-  - levels: [30, 40]
-    map: iz_dun01
-    hunt: [CORNUTUS, VADON, KUKRE, MARINA, PLANKTON, HYDRA]
-    avoid: []
-    home: prontera
-    dps: 910
-    range: 9
-    targets: 1
-    element: Neutral
-    ammo: ["子彈 #13200", "紅色子彈 #13222"]
-    potions: [赤色藥水]
-    values: both
-    sources: [https://irowiki.org/wiki/Leveling_Spots]
-    note: "水屬性的螃蟹和庫克雷很密。35 級先換好一點的左輪手槍，約 2 萬。會先動手的：海葵。"
-  - levels: [40, 50]
-    map: orcsdun01
-    hunt: [ORC_SKELETON, ORC_ZOMBIE, STEEL_CHONCHON, DRAINLIAR, FARMILIAR]
-    avoid: []
-    home: prontera
-    dps: 1200
-    range: 9
-    targets: 1
-    element: Neutral
-    ammo: ["子彈 #13200", "紅色子彈 #13222"]
-    potions: [赤色藥水]
-    values: both
-    sources: [https://irowiki.org/wiki/Leveling_Spots]
-    note: "獸人腐屍很密，走得慢。會先動手的：獸人腐屍、邪骸獸人、紅蝙蝠。"
-  - levels: [50, 60]
-    map: mjolnir_12
-    hunt: [HUNTER_FLY, MANTIS, DUSTINESS]
-    avoid: []
-    home: prontera
-    dps: 1600
-    range: 9
-    targets: 1
-    element: Neutral
-    ammo: ["子彈 #13200", "紅色子彈 #13222"]
-    potions: [赤色藥水]
     values: calculated
     sources: []
-    note: "獵蠅一大群，經驗比同級的圖高。職業等級 50 大約在 60 級前練滿，練滿再轉職。會先動手的：赤蒼蠅、螳螂。"
-  - levels: [60, 70]
-    map: yuno_fild08
-    hunt: [GOAT, GRAND_PECO, GEOGRAPHER]
-    avoid: []
+    note: 羅達蛙和蝸牛佔大多數，血一兩百，怪都不會先動手。比斐揚洞穴 1 樓少受很多傷。沒有王。
+  - levels: [30, 50]
+    map: anthell01
+    hunt: [PIERE, DENIRO, ANT_EGG, ANDRE, VITATA, FARMILIAR, GIEARTH]
+    avoid: [C5_DENIRO]
     home: prontera
-    dps: 1800
+    dps: 770
     range: 9
     targets: 1
     element: Neutral
     ammo: ["子彈 #13200", "紅色子彈 #13222"]
-    potions: [赤色藥水]
+    potions: [紅色藥水]
     values: calculated
     sources: []
-    note: "七彩大嘴鳥佔大多數，不會先動手。會先動手的：邪惡向日葵。"
-  - levels: [70, 99]
-    map: ein_fild06
-    hunt: [MOLE, METALING]
-    avoid: [C2_MOLE]
+    note: 螞蟻不會先打人，白蟻幼蟲站著不動。這裡沒有傳送點直接回城，出不去就用蝴蝶翅膀。沒有王。
+  - levels: [50, 70]
+    map: prt_fild09
+    hunt: [MAGNOLIA, METALLER]
+    avoid: [C5_MAGNOLIA]
     home: prontera
-    dps: 2000
+    dps: 1500
+    range: 9
+    targets: 1
+    element: Neutral
+    ammo: ["子彈 #13200", "紅色子彈 #13222"]
+    potions: [赤色藥水, 紅色藥水]
+    values: calculated
+    sources: []
+    note: 怪很多，都不會先打人。
+  - levels: [70, 80]
+    map: mjolnir_05
+    hunt: [ARGIOPE, MANTIS, DRILLER]
+    avoid: [C1_ARGIOPE]
+    home: prontera
+    dps: 2100
     range: 9
     targets: 1
     element: Neutral
@@ -1283,77 +1556,91 @@ routes:
     potions: [赤色藥水, 黃色藥水]
     values: calculated
     sources: []
-    note: "摩爾很多，打起來不痛，不用一直補血。順便存錢，99 級的手槍約 120 萬。怪都不會先動手。加強版的怪很耐打，別碰。"
-  - levels: [99, 110]
-    map: mag_dun02
-    hunt: [NIGHTMARE_TERROR, DELETER_, DELETER, BLAZZER, DIABOLIC, GIG, C4_NIGHTMARE_TERROR]
-    avoid: []
+    note: 艾吉歐蜈蚣很多，會先打人、會讓人中毒，帶綠色藥水。沒有王。
+  - levels: [80, 100]
+    map: mosk_dun01
+    hunt: [WOOD_GOBLIN, LES, MANTIS, POPORING]
+    avoid: [C5_WOOD_GOBLIN]
     home: prontera
-    dps: 9800
+    dps: 2900
     range: 9
     targets: 1
     element: Neutral
-    ammo: ['子彈 #13200', '紅色子彈 #13222']
+    ammo: ["子彈 #13200", "紅色子彈 #13222"]
     potions: [赤色藥水, 黃色藥水]
     values: calculated
-    sources: ['https://irowiki.org/wiki/Leveling_Spots', 'https://www.ptt.cc/bbs/RO/M.1607929950.A.894.html']
-    note: 怪很密，迴旋刀刃一次打一群，SP 用得少，賣錢也多。等級差很多，每隻經驗打了折，這裡贏在殺得快。沒有王。
-  - levels: [110, 125]
-    map: abbey02
-    hunt: [ZOMBIE_SLAUGHTER, RAGGED_ZOMBIE, FLAME_SKULL, C1_ZOMBIE_SLAUGHTER]
-    avoid: [NECROMANCER, FALLINGBISHOP]
+    sources: []
+    note: 樹林哥布靈和雷斯是地屬性，不會主動打人，只有螳螂會。沒有王。
+  - levels: [100, 110]
+    map: tur_dun02
+    hunt: [SOLIDER, PERMETER, FREEZER, PEST]
+    avoid: [C2_SOLIDER]
     home: prontera
-    dps: 10900
+    dps: 4100
     range: 9
     targets: 1
     element: Neutral
-    ammo: ['子彈 #13200', '紅色子彈 #13222']
-    potions: [赤色藥水, 黃色藥水]
+    ammo: ["子彈 #13200", "紅色子彈 #13222"]
+    potions: [白色糖漿, 黃色糖漿, 黃色藥水]
     values: calculated
-    sources: ['https://forum.gamer.com.tw/C.php?bsn=4212&snA=439715', 'https://www.inven.co.kr/board/ro/1957/2242']
-    note: 幾乎全是不死屬性，用聖屬性最快。怪很密，都會先動手，不要往人堆裡衝。行妖術者和悉潘看到就飛走。
-  - levels: [125, 175]
+    sources: []
+    note: 岩石龜、果樹龜最多，血六七千，打牠才還手；水靈龜和單眼蟲會先動手。烏龜島要從艾爾貝塔搭船，交給免費傳送師。沒有王。
+  - levels: [110, 130]
+    map: ve_fild03
+    hunt: [MAGMARING, MUSCIPULAR, DROSERA]
+    avoid: [C1_MAGMARING]
+    home: prontera
+    dps: 5300
+    range: 9
+    targets: 1
+    element: Neutral
+    ammo: ["子彈 #13200", "紅色子彈 #13222"]
+    potions: [白色糖漿, 黃色糖漿, 黃色藥水]
+    values: both
+    sources: ['https://irowiki.org/wiki/Leveling_Spots']
+    note: 岩漿波利不主動攻擊，兩種食蟲植物不會走路，捕蟲草打得到 7 格。沒有王。110 級以前打得慢，一小時要喝掉十萬 Zeny 的藥水。
+  - levels: [130, 147]
+    map: moc_prydn1
+    hunt: [N_MINOROUS, N_VERIT, N_MUMMY]
+    avoid: [C4_MINOROUS]
+    home: prontera
+    dps: 6100
+    range: 9
+    targets: 1
+    element: Neutral
+    ammo: ["子彈 #13200", "紅色子彈 #13222"]
+    potions: [白色糖漿, 黃色糖漿, 黃色藥水]
+    values: calculated
+    sources: []
+    note: 夢魘金字塔地下 1 樓。米洛斯是火屬性，木乃伊犬和木乃伊是不死屬性，都會先動手，血兩萬多，單下不到一千。沒有王。
+  - levels: [147, 202]
     map: pay_d03_i
     hunt: [ILL_BON_GUN, ILL_MUNAK, ILL_SOHEE, ILL_ARCHER_SKELETON, ILL_NINE_TAIL, ILL_FURY_HERO]
     avoid: []
     home: prontera
-    dps: 10900
+    dps: 6600
     range: 9
     targets: 1
     element: Neutral
-    ammo: ['子彈 #13200', '紅色子彈 #13222']
-    potions: [黃色藥水, 白色藥水]
+    ammo: ["子彈 #13200", "紅色子彈 #13222"]
+    potions: [白色糖漿, 黃色糖漿, 黃色藥水]
     values: calculated
     sources: ['https://irowiki.org/wiki/Illusion_Dungeons', 'https://forum.gamer.com.tw/C.php?bsn=4212&snA=434047']
-    note: 幻影圖沒有等級懲罰，怪單下不到一千。實測叛亂者從 112 級打到 138 級都站得住，掉的東西也賣得掉；拉赫冰穴 3 樓單下一千多到八千，142 級、HP 一萬八去了兩次都死。沒有王。
-  - levels: [175, 220]
-    map: ice_d03_i
-    hunt: [ILL_GAZETI, ILL_SNOWIER, ILL_ICE_TITAN, ILL_ICEICLE]
-    avoid: []
-    home: prontera
-    dps: 17800
-    range: 9
-    targets: 1
-    element: Neutral
-    ammo: ['子彈 #13200', '紅色子彈 #13222']
-    potions: [赤色藥水, 黃色藥水]
-    values: calculated
-    sources: ['https://irowiki.org/wiki/Illusion_Dungeons', 'https://www.ptt.cc/bbs/RO/M.1612140302.A.198.html']
-    note: 幻影圖沒有等級懲罰，120 級到兩百多級都拿滿額經驗，可以待很久。傳送師到拉赫冰穴 2 樓，往南走到 (150, 11) 的洞口進去。全是水屬性，用風屬性最快。會先動手，單下一千多；堅硬冰柱不會走，但打得到遠處。沒有王。
-  - levels: [220, 276]
+    note: 幻影圖沒有等級懲罰。不死屬性最多，用聖屬性最快；鬼女是水屬性。都會先動手，但攻擊不到一千，打得慢的職業在這裡最安全。實測日影忍者、月影忍者和叛亂者都在這裡從 125 級練到 170 級以上。沒有王。
+  - levels: [202, 276]
     map: tur_d03_i
     hunt: [ILL_PERMETER, ILL_SOLIDER]
     avoid: []
     home: prontera
-    dps: 56000
+    dps: 53000
     range: 9
     targets: 1
     element: Neutral
-    ammo: ['子彈 #13200', '紅色子彈 #13222']
-    potions: [黃色藥水, 白色藥水]
+    ammo: ["子彈 #13200", "紅色子彈 #13222"]
+    potions: [白色糖漿, 黃色糖漿, 黃色藥水]
     values: calculated
     sources: ['https://www.ptt.cc/bbs/RO/M.1607929950.A.894.html', 'https://chrono-realm.com/wiki/index.php/New_Player_Guide']
-    note: 幻影圖沒有等級懲罰。艾爾貝塔 (211, 28) 的騎士帶路。只有岩石龜和果樹龜，血五十多萬，會先動手，單下三千，偶爾一下破萬，HP 留六成以上。沒有王。
+    note: 幻影圖沒有等級懲罰。艾爾貝塔 (211, 28) 的騎士帶路。只有岩石龜和果樹龜，血五十多萬，會先動手，單下三千，偶爾一下破萬，HP 留六成以上。實測流浪忍者 206 級一招飛刀–扭曲打 21 萬，兩到四招一隻；夜行使 210 級一秒打四萬多，也撐得住。沒有王。
 - key: gunslinger_gatling
   name: 槍手格林機關槍單人練功
   jobs: [gunslinger, rebellion, night_watch]
@@ -1366,7 +1653,7 @@ routes:
     hunt: [WILOW, FABRE, PORING]
     avoid: []
     home: prontera
-    dps: 110
+    dps: 180
     range: 6
     targets: 1
     element: Neutral
@@ -1374,83 +1661,55 @@ routes:
     potions: [紅色藥水]
     values: calculated
     sources: []
-    note: "怪都很弱，也很密，適合剛開始練。怪都不會先動手。"
+    note: 怪都很弱，也很密，適合剛開始練。怪都不會先動手。
   - levels: [12, 30]
-    map: pay_dun00
-    hunt: [POPORING, SKELETON, FARMILIAR, ZOMBIE]
-    avoid: []
+    map: prt_fild00
+    hunt: [RODA_FROG, AMBERNITE, SAVAGE_BABE]
+    avoid: [C3_RODA_FROG]
     home: prontera
-    dps: 440
+    dps: 400
     range: 6
     targets: 1
     element: Neutral
     ammo: ["子彈 #13200", "紅色子彈 #13222"]
     potions: [紅色藥水]
-    values: both
-    sources: [https://irowiki.org/wiki/Leveling_Spots]
-    note: "腐屍走得慢，遠程和近戰都能穩穩打。會先動手的：腐屍。"
-  - levels: [30, 40]
-    map: iz_dun01
-    hunt: [CORNUTUS, VADON, KUKRE, MARINA, PLANKTON, HYDRA]
-    avoid: []
-    home: prontera
-    dps: 910
-    range: 6
-    targets: 1
-    element: Neutral
-    ammo: ["子彈 #13200", "紅色子彈 #13222"]
-    potions: [赤色藥水]
-    values: both
-    sources: [https://irowiki.org/wiki/Leveling_Spots]
-    note: "水屬性的螃蟹和庫克雷很密。35 級先換好一點的左輪手槍，約 2 萬。會先動手的：海葵。"
-  - levels: [40, 50]
-    map: orcsdun01
-    hunt: [ORC_SKELETON, ORC_ZOMBIE, STEEL_CHONCHON, DRAINLIAR, FARMILIAR]
-    avoid: []
-    home: prontera
-    dps: 1200
-    range: 6
-    targets: 1
-    element: Neutral
-    ammo: ["子彈 #13200", "紅色子彈 #13222"]
-    potions: [赤色藥水]
-    values: both
-    sources: [https://irowiki.org/wiki/Leveling_Spots]
-    note: "獸人腐屍很密，走得慢。會先動手的：獸人腐屍、邪骸獸人、紅蝙蝠。"
-  - levels: [50, 60]
-    map: mjolnir_12
-    hunt: [HUNTER_FLY, MANTIS, DUSTINESS]
-    avoid: []
-    home: prontera
-    dps: 1600
-    range: 6
-    targets: 1
-    element: Neutral
-    ammo: ["子彈 #13200", "紅色子彈 #13222"]
-    potions: [赤色藥水]
     values: calculated
     sources: []
-    note: "獵蠅一大群，經驗比同級的圖高。職業等級 50 大約在 60 級前練滿，練滿再轉職。會先動手的：赤蒼蠅、螳螂。"
-  - levels: [60, 70]
-    map: yuno_fild08
-    hunt: [GOAT, GRAND_PECO, GEOGRAPHER]
-    avoid: []
+    note: 羅達蛙和蝸牛佔大多數，血一兩百，怪都不會先動手。比斐揚洞穴 1 樓少受很多傷。沒有王。
+  - levels: [30, 50]
+    map: anthell01
+    hunt: [PIERE, DENIRO, ANT_EGG, ANDRE, VITATA, FARMILIAR, GIEARTH]
+    avoid: [C5_DENIRO]
     home: prontera
-    dps: 1800
+    dps: 770
     range: 6
     targets: 1
     element: Neutral
     ammo: ["子彈 #13200", "紅色子彈 #13222"]
-    potions: [赤色藥水]
+    potions: [紅色藥水]
     values: calculated
     sources: []
-    note: "七彩大嘴鳥佔大多數，不會先動手。會先動手的：邪惡向日葵。"
-  - levels: [70, 99]
-    map: ein_fild06
-    hunt: [MOLE, METALING]
-    avoid: [C2_MOLE]
+    note: 螞蟻不會先打人，白蟻幼蟲站著不動。這裡沒有傳送點直接回城，出不去就用蝴蝶翅膀。沒有王。
+  - levels: [50, 70]
+    map: prt_fild09
+    hunt: [MAGNOLIA, METALLER]
+    avoid: [C5_MAGNOLIA]
     home: prontera
-    dps: 2000
+    dps: 1500
+    range: 6
+    targets: 1
+    element: Neutral
+    ammo: ["子彈 #13200", "紅色子彈 #13222"]
+    potions: [赤色藥水, 紅色藥水]
+    values: calculated
+    sources: []
+    note: 怪很多，都不會先打人。
+  - levels: [70, 80]
+    map: mjolnir_05
+    hunt: [ARGIOPE, MANTIS, DRILLER]
+    avoid: [C1_ARGIOPE]
+    home: prontera
+    dps: 2100
     range: 6
     targets: 1
     element: Neutral
@@ -1458,63 +1717,91 @@ routes:
     potions: [赤色藥水, 黃色藥水]
     values: calculated
     sources: []
-    note: "摩爾很多，打起來不痛，不用一直補血。順便存錢，99 級的手槍約 120 萬。怪都不會先動手。加強版的怪很耐打，別碰。"
-  - levels: [99, 120]
-    map: juperos_01
-    hunt: [VENATU_2, VENATU_3, VENATU_1, VENATU_4, DIMIK_1, DIMIK_4, DIMIK_3, DIMIK_2, C4_VENATU_1]
-    avoid: []
+    note: 艾吉歐蜈蚣很多，會先打人、會讓人中毒，帶綠色藥水。沒有王。
+  - levels: [80, 100]
+    map: mosk_dun01
+    hunt: [WOOD_GOBLIN, LES, MANTIS, POPORING]
+    avoid: [C5_WOOD_GOBLIN]
     home: prontera
-    dps: 17900
+    dps: 2900
     range: 6
     targets: 2
     element: Neutral
-    ammo: ['子彈 #13200', '紅色子彈 #13222']
+    ammo: ["子彈 #13200", "紅色子彈 #13222"]
     potions: [赤色藥水, 黃色藥水]
     values: calculated
-    sources: ['https://forum.gamer.com.tw/C.php?bsn=4212&snA=439715', 'https://irowiki.org/wiki/Leveling_Spots']
-    note: ？
-  - levels: [120, 175]
+    sources: []
+    note: 樹林哥布靈和雷斯是地屬性，不會主動打人，只有螳螂會。沒有王。
+  - levels: [100, 110]
+    map: tur_dun02
+    hunt: [SOLIDER, PERMETER, FREEZER, PEST]
+    avoid: [C2_SOLIDER]
+    home: prontera
+    dps: 4100
+    range: 6
+    targets: 2
+    element: Neutral
+    ammo: ["子彈 #13200", "紅色子彈 #13222"]
+    potions: [白色糖漿, 黃色糖漿, 黃色藥水]
+    values: calculated
+    sources: []
+    note: 岩石龜、果樹龜最多，血六七千，打牠才還手；水靈龜和單眼蟲會先動手。烏龜島要從艾爾貝塔搭船，交給免費傳送師。沒有王。
+  - levels: [110, 130]
+    map: ve_fild03
+    hunt: [MAGMARING, MUSCIPULAR, DROSERA]
+    avoid: [C1_MAGMARING]
+    home: prontera
+    dps: 5300
+    range: 6
+    targets: 2
+    element: Neutral
+    ammo: ["子彈 #13200", "紅色子彈 #13222"]
+    potions: [白色糖漿, 黃色糖漿, 黃色藥水]
+    values: both
+    sources: ['https://irowiki.org/wiki/Leveling_Spots']
+    note: 岩漿波利不主動攻擊，兩種食蟲植物不會走路，捕蟲草打得到 7 格。沒有王。110 級以前打得慢，一小時要喝掉十萬 Zeny 的藥水。
+  - levels: [130, 147]
+    map: moc_prydn1
+    hunt: [N_MINOROUS, N_VERIT, N_MUMMY]
+    avoid: [C4_MINOROUS]
+    home: prontera
+    dps: 6100
+    range: 6
+    targets: 2
+    element: Neutral
+    ammo: ["子彈 #13200", "紅色子彈 #13222"]
+    potions: [白色糖漿, 黃色糖漿, 黃色藥水]
+    values: calculated
+    sources: []
+    note: 夢魘金字塔地下 1 樓。米洛斯是火屬性，木乃伊犬和木乃伊是不死屬性，都會先動手，血兩萬多，單下不到一千。沒有王。
+  - levels: [147, 202]
     map: pay_d03_i
     hunt: [ILL_BON_GUN, ILL_MUNAK, ILL_SOHEE, ILL_ARCHER_SKELETON, ILL_NINE_TAIL, ILL_FURY_HERO]
     avoid: []
     home: prontera
-    dps: 17900
+    dps: 6600
     range: 6
     targets: 2
     element: Neutral
-    ammo: ['子彈 #13200', '紅色子彈 #13222']
-    potions: [黃色藥水, 白色藥水]
+    ammo: ["子彈 #13200", "紅色子彈 #13222"]
+    potions: [白色糖漿, 黃色糖漿, 黃色藥水]
     values: calculated
     sources: ['https://irowiki.org/wiki/Illusion_Dungeons', 'https://forum.gamer.com.tw/C.php?bsn=4212&snA=434047']
-    note: 幻影圖沒有等級懲罰，怪單下不到一千。實測叛亂者從 112 級打到 138 級都站得住，掉的東西也賣得掉；拉赫冰穴 3 樓單下一千多到八千，142 級、HP 一萬八去了兩次都死。沒有王。
-  - levels: [175, 200]
-    map: ice_d03_i
-    hunt: [ILL_GAZETI, ILL_SNOWIER, ILL_ICE_TITAN, ILL_ICEICLE]
-    avoid: []
-    home: prontera
-    dps: 30100
-    range: 6
-    targets: 2
-    element: Neutral
-    ammo: ['子彈 #13200', '紅色子彈 #13222']
-    potions: [赤色藥水, 黃色藥水]
-    values: calculated
-    sources: ['https://irowiki.org/wiki/Illusion_Dungeons', 'https://www.ptt.cc/bbs/RO/M.1612140302.A.198.html']
-    note: 幻影圖沒有等級懲罰，120 級到兩百多級都拿滿額經驗，可以待很久。傳送師到拉赫冰穴 2 樓，往南走到 (150, 11) 的洞口進去。全是水屬性，用風屬性最快。會先動手，單下一千多；堅硬冰柱不會走，但打得到遠處。沒有王。
-  - levels: [200, 276]
+    note: 幻影圖沒有等級懲罰。不死屬性最多，用聖屬性最快；鬼女是水屬性。都會先動手，但攻擊不到一千，打得慢的職業在這裡最安全。實測日影忍者、月影忍者和叛亂者都在這裡從 125 級練到 170 級以上。沒有王。
+  - levels: [202, 276]
     map: tur_d03_i
     hunt: [ILL_PERMETER, ILL_SOLIDER]
     avoid: []
     home: prontera
-    dps: 62000
+    dps: 53000
     range: 6
     targets: 2
     element: Neutral
-    ammo: ['子彈 #13200', '紅色子彈 #13222']
-    potions: [黃色藥水, 白色藥水]
+    ammo: ["子彈 #13200", "紅色子彈 #13222"]
+    potions: [白色糖漿, 黃色糖漿, 黃色藥水]
     values: calculated
     sources: ['https://www.ptt.cc/bbs/RO/M.1607929950.A.894.html', 'https://chrono-realm.com/wiki/index.php/New_Player_Guide']
-    note: 幻影圖沒有等級懲罰。艾爾貝塔 (211, 28) 的騎士帶路。只有岩石龜和果樹龜，血五十多萬，會先動手，單下三千，偶爾一下破萬，HP 留六成以上。沒有王。
+    note: 幻影圖沒有等級懲罰。艾爾貝塔 (211, 28) 的騎士帶路。只有岩石龜和果樹龜，血五十多萬，會先動手，單下三千，偶爾一下破萬，HP 留六成以上。實測流浪忍者 206 級一招飛刀–扭曲打 21 萬，兩到四招一隻；夜行使 210 級一秒打四萬多，也撐得住。沒有王。
 - key: gunslinger_shotgun
   name: 槍手霰彈槍單人練功
   jobs: [gunslinger, rebellion, night_watch]
@@ -1522,12 +1809,12 @@ routes:
   mode: solo
   script: jobs/gunslinger_shotgun.yaml
   steps:
-  - levels: [1, 14]
+  - levels: [1, 12]
     map: pay_fild03
     hunt: [WILOW, FABRE, PORING]
     avoid: []
     home: prontera
-    dps: 190
+    dps: 180
     range: 8
     targets: 1
     element: Neutral
@@ -1535,83 +1822,55 @@ routes:
     potions: [紅色藥水]
     values: calculated
     sources: []
-    note: "怪都很弱，也很密，適合剛開始練。先用左輪手槍。怪都不會先動手。"
-  - levels: [14, 35]
+    note: 怪都很弱，也很密，適合剛開始練。怪都不會先動手。
+  - levels: [12, 30]
+    map: gef_fild04
+    hunt: [MANDRAGORA, FABRE, CHONCHON, LUNATIC]
+    avoid: [C2_MANDRAGORA]
+    home: prontera
+    dps: 400
+    range: 8
+    targets: 2
+    element: Neutral
+    ammo: ["子彈 #13200", "紅色子彈 #13222"]
+    potions: [紅色藥水]
+    values: calculated
+    sources: []
+    note: 曼陀羅魔花不會走路，但 4 格內會打人，站遠一點打。沒有王。
+  - levels: [30, 40]
     map: pay_dun00
     hunt: [POPORING, SKELETON, FARMILIAR, ZOMBIE]
     avoid: []
     home: prontera
-    dps: 990
+    dps: 660
     range: 8
     targets: 2
     element: Neutral
     ammo: ["子彈 #13200", "紅色子彈 #13222"]
     potions: [紅色藥水]
     values: both
-    sources: [https://irowiki.org/wiki/Leveling_Spots]
-    note: "腐屍走得慢，遠程和近戰都能穩穩打。14 級買第一把霰彈槍，約 1 萬 2。會先動手的：腐屍。"
-  - levels: [35, 40]
+    sources: ['https://irowiki.org/wiki/Leveling_Spots']
+    note: 腐屍走得慢，遠程和近戰都能穩穩打。會先動手的：腐屍。
+  - levels: [40, 60]
     map: iz_dun01
     hunt: [CORNUTUS, VADON, KUKRE, MARINA, PLANKTON, HYDRA]
     avoid: []
     home: prontera
-    dps: 1700
+    dps: 1100
     range: 8
     targets: 2
     element: Neutral
     ammo: ["子彈 #13200", "紅色子彈 #13222"]
-    potions: [赤色藥水]
+    potions: [赤色藥水, 紅色藥水]
     values: both
-    sources: [https://irowiki.org/wiki/Leveling_Spots]
-    note: "水屬性的螃蟹和庫克雷很密。35 級換霰彈槍，約 3 萬 2。會先動手的：海葵。"
-  - levels: [40, 50]
-    map: orcsdun01
-    hunt: [ORC_SKELETON, ORC_ZOMBIE, STEEL_CHONCHON, DRAINLIAR, FARMILIAR]
-    avoid: []
+    sources: ['https://irowiki.org/wiki/Leveling_Spots']
+    note: 水屬性的螃蟹和庫克雷很密。會先動手的：海葵。
+  - levels: [60, 90]
+    map: pay_dun03
+    hunt: [SOHEE, NINE_TAIL, BON_GUN, MUNAK, WHISPER_BOSS, GREATEST_GENERAL]
+    avoid: [C1_SOHEE]
     home: prontera
-    dps: 1700
-    range: 8
-    targets: 2
-    element: Neutral
-    ammo: ["子彈 #13200", "紅色子彈 #13222"]
-    potions: [赤色藥水]
-    values: both
-    sources: [https://irowiki.org/wiki/Leveling_Spots]
-    note: "獸人腐屍很密，走得慢。會先動手的：獸人腐屍、邪骸獸人、紅蝙蝠。"
-  - levels: [50, 60]
-    map: mjolnir_12
-    hunt: [MANTIS, HUNTER_FLY, DUSTINESS]
-    avoid: []
-    home: prontera
-    dps: 2200
-    range: 8
-    targets: 2
-    element: Neutral
-    ammo: ["子彈 #13200", "紅色子彈 #13222"]
-    potions: [赤色藥水]
-    values: calculated
-    sources: []
-    note: "獵蠅一大群，經驗比同級的圖高。職業等級 50 大約在 60 級前練滿，練滿再轉職。會先動手的：赤蒼蠅、螳螂。"
-  - levels: [60, 75]
-    map: yuno_fild08
-    hunt: [GOAT, GRAND_PECO, GEOGRAPHER]
-    avoid: []
-    home: prontera
-    dps: 2500
-    range: 8
-    targets: 2
-    element: Neutral
-    ammo: ["子彈 #13200", "紅色子彈 #13222"]
-    potions: [赤色藥水]
-    values: calculated
-    sources: []
-    note: "七彩大嘴鳥佔大多數，不會先動手。會先動手的：邪惡向日葵。"
-  - levels: [75, 99]
-    map: dew_dun02
-    hunt: [BANASPATY, BUTOIJO]
-    avoid: []
-    home: prontera
-    dps: 2700
+    dps: 2100
     range: 8
     targets: 2
     element: Neutral
@@ -1619,77 +1878,77 @@ routes:
     potions: [赤色藥水, 黃色藥水]
     values: calculated
     sources: []
-    note: "全是火屬性，攻擊不高，藥水用得少。會先動手的：巴拿斯帕堤、布托異竺。"
-  - levels: [99, 120]
-    map: mag_dun02
-    hunt: [NIGHTMARE_TERROR, DELETER_, DELETER, BLAZZER, DIABOLIC, GIG, C4_NIGHTMARE_TERROR]
-    avoid: []
+    note: 幾乎都是鬼女，打牠才還手，但血少時會自爆，遠程站開來打。
+  - levels: [90, 100]
+    map: mosk_dun01
+    hunt: [WOOD_GOBLIN, LES, MANTIS, POPORING]
+    avoid: [C5_WOOD_GOBLIN]
     home: prontera
-    dps: 17500
+    dps: 3300
     range: 8
     targets: 2
     element: Neutral
-    ammo: ['子彈 #13200', '紅色子彈 #13222']
+    ammo: ["子彈 #13200", "紅色子彈 #13222"]
     potions: [赤色藥水, 黃色藥水]
     values: calculated
-    sources: ['https://irowiki.org/wiki/Leveling_Spots', 'https://www.ptt.cc/bbs/RO/M.1607929950.A.894.html']
-    note: 怪很密，迴旋刀刃一次打一群，SP 用得少，賣錢也多。等級差很多，每隻經驗打了折，這裡贏在殺得快。沒有王。
-  - levels: [120, 175]
+    sources: []
+    note: 樹林哥布靈和雷斯是地屬性，不會主動打人，只有螳螂會。沒有王。
+  - levels: [100, 121]
+    map: ra_fild12
+    hunt: [ROWEEN, ANOPHELES]
+    avoid: [C2_ROWEEN]
+    home: prontera
+    dps: 4500
+    range: 8
+    targets: 2
+    element: Neutral
+    ammo: ["子彈 #13200", "紅色子彈 #13222"]
+    potions: [白色糖漿, 黃色糖漿, 黃色藥水]
+    values: both
+    sources: ['https://irowiki.org/wiki/Leveling_Spots']
+    note: 土狼不會主動攻擊，滿地都是。瘧蚊會主動咬人，先打。沒有王。
+  - levels: [121, 131]
+    map: ve_fild03
+    hunt: [MAGMARING, MUSCIPULAR, DROSERA]
+    avoid: [C1_MAGMARING]
+    home: prontera
+    dps: 5700
+    range: 8
+    targets: 2
+    element: Neutral
+    ammo: ["子彈 #13200", "紅色子彈 #13222"]
+    potions: [白色糖漿, 黃色糖漿, 黃色藥水]
+    values: both
+    sources: ['https://irowiki.org/wiki/Leveling_Spots']
+    note: 岩漿波利不主動攻擊，兩種食蟲植物不會走路，捕蟲草打得到 7 格。沒有王。110 級以前打得慢，一小時要喝掉十萬 Zeny 的藥水。
+  - levels: [131, 146]
+    map: moc_prydn1
+    hunt: [N_MINOROUS, N_VERIT, N_MUMMY]
+    avoid: [C4_MINOROUS]
+    home: prontera
+    dps: 6100
+    range: 8
+    targets: 2
+    element: Neutral
+    ammo: ["子彈 #13200", "紅色子彈 #13222"]
+    potions: [白色糖漿, 黃色糖漿, 黃色藥水]
+    values: calculated
+    sources: []
+    note: 夢魘金字塔地下 1 樓。米洛斯是火屬性，木乃伊犬和木乃伊是不死屬性，都會先動手，血兩萬多，單下不到一千。沒有王。
+  - levels: [146, 276]
     map: pay_d03_i
     hunt: [ILL_BON_GUN, ILL_MUNAK, ILL_SOHEE, ILL_ARCHER_SKELETON, ILL_NINE_TAIL, ILL_FURY_HERO]
     avoid: []
     home: prontera
-    dps: 17500
+    dps: 6600
     range: 8
     targets: 2
     element: Neutral
-    ammo: ['子彈 #13200', '紅色子彈 #13222']
-    potions: [黃色藥水, 白色藥水]
+    ammo: ["子彈 #13200", "紅色子彈 #13222"]
+    potions: [白色糖漿, 黃色糖漿, 黃色藥水]
     values: calculated
     sources: ['https://irowiki.org/wiki/Illusion_Dungeons', 'https://forum.gamer.com.tw/C.php?bsn=4212&snA=434047']
-    note: 幻影圖沒有等級懲罰，怪單下不到一千。實測叛亂者從 112 級打到 138 級都站得住，掉的東西也賣得掉；拉赫冰穴 3 樓單下一千多到八千，142 級、HP 一萬八去了兩次都死。沒有王。
-  - levels: [175, 200]
-    map: ice_d03_i
-    hunt: [ILL_GAZETI, ILL_SNOWIER, ILL_ICE_TITAN, ILL_ICEICLE]
-    avoid: []
-    home: prontera
-    dps: 26100
-    range: 8
-    targets: 2
-    element: Neutral
-    ammo: ['子彈 #13200', '紅色子彈 #13222']
-    potions: [赤色藥水, 黃色藥水]
-    values: calculated
-    sources: ['https://irowiki.org/wiki/Illusion_Dungeons', 'https://www.ptt.cc/bbs/RO/M.1612140302.A.198.html']
-    note: 幻影圖沒有等級懲罰，120 級到兩百多級都拿滿額經驗，可以待很久。傳送師到拉赫冰穴 2 樓，往南走到 (150, 11) 的洞口進去。全是水屬性，用風屬性最快。會先動手，單下一千多；堅硬冰柱不會走，但打得到遠處。沒有王。
-  - levels: [200, 245]
-    map: tur_d03_i
-    hunt: [ILL_PERMETER, ILL_SOLIDER]
-    avoid: []
-    home: prontera
-    dps: 74000
-    range: 8
-    targets: 2
-    element: Neutral
-    ammo: ['子彈 #13200', '紅色子彈 #13222']
-    potions: [黃色藥水, 白色藥水]
-    values: calculated
-    sources: ['https://www.ptt.cc/bbs/RO/M.1607929950.A.894.html', 'https://chrono-realm.com/wiki/index.php/New_Player_Guide']
-    note: 幻影圖沒有等級懲罰。艾爾貝塔 (211, 28) 的騎士帶路。只有岩石龜和果樹龜，血五十多萬，會先動手，單下三千，偶爾一下破萬，HP 留六成以上。沒有王。
-  - levels: [245, 276]
-    map: com_d02_i
-    hunt: [ILL_WOOTAN_SHOOTER, ILL_STONE_SHOOTER, ILL_MEGALITH, ILL_WOOTAN_FIGHTER, ILL_STALACTIC_GOLEM, ILL_TRI_JOINT]
-    avoid: [ILL_TAO_GUNKA, ILL_WOOTAN_DEFENDER]
-    home: prontera
-    dps: 74000
-    range: 8
-    targets: 2
-    element: Neutral
-    ammo: ['子彈 #13200', '紅色子彈 #13222']
-    potions: [黃色藥水, 白色藥水]
-    values: calculated
-    sources: ['https://irowiki.org/wiki/Leveling_Spots', 'https://www.inven.co.kr/board/ro/1957/2242']
-    note: 幻影圖沒有等級懲罰，也不用任務。海灘地洞 2 樓 (248, 254) 的藍色圖騰摸一下就進去。每點血給的經驗在 160 級以上的圖裡最多。隨時有 150 隻，三種一組，打滿一定數量會出王，看到就飛走。會先動手，單下三千，HP 留六成以上。
+    note: 幻影圖沒有等級懲罰。不死屬性最多，用聖屬性最快；鬼女是水屬性。都會先動手，但攻擊不到一千，打得慢的職業在這裡最安全。實測日影忍者、月影忍者和叛亂者都在這裡從 125 級練到 170 級以上。沒有王。
 - key: summoner_physical
   name: 召喚師物理單人練功
   jobs: [summoner, spirit_handler]
@@ -1697,149 +1956,136 @@ routes:
   mode: solo
   script: jobs/spirit_handler.yaml
   steps:
-  - levels: [1, 12]
+  - levels: [1, 20]
     map: pay_fild03
-    hunt: [WILOW, FABRE, PORING]
+    hunt: [FABRE, PUPA, WILOW, PORING]
     avoid: []
     home: prontera
-    dps: 98
+    dps: 41
     range: 9
     targets: 1
     element: Neutral
     potions: [紅色藥水]
     values: calculated
     sources: []
-    note: "怪都很弱，也很密，適合剛開始練。怪都不會先動手。"
-  - levels: [12, 30]
-    map: pay_dun00
-    hunt: [POPORING, SKELETON, FARMILIAR, ZOMBIE]
+    note: 怪又弱又不主動攻擊，沒有王，剛開始練也安全。
+  - levels: [20, 40]
+    map: pay_fild02
+    hunt: [SNAKE, WORM_TAIL, SPORE, C3_SNAKE]
     avoid: []
     home: prontera
-    dps: 450
+    dps: 260
     range: 9
     targets: 1
     element: Neutral
     potions: [紅色藥水]
-    values: both
-    sources: [https://irowiki.org/wiki/Leveling_Spots]
-    note: "腐屍走得慢，遠程和近戰都能穩穩打。會先動手的：腐屍。"
-  - levels: [30, 40]
-    map: iz_dun01
-    hunt: [CORNUTUS, VADON, KUKRE, MARINA, PLANKTON, HYDRA]
-    avoid: []
-    home: prontera
-    dps: 860
-    range: 9
-    targets: 1
-    element: Neutral
-    potions: [赤色藥水]
-    values: both
-    sources: [https://irowiki.org/wiki/Leveling_Spots]
-    note: "水屬性的螃蟹和庫克雷很密。會先動手的：海葵。"
+    values: calculated
+    sources: []
+    note: 青蛇佔大多數，和魔菇一樣不會先打人，森靈打得很輕。這個等級裡很會賺錢的圖，先存一點買藥水和裝備。沒有王。
   - levels: [40, 50]
-    map: orcsdun01
-    hunt: [ORC_SKELETON, ORC_ZOMBIE, STEEL_CHONCHON, DRAINLIAR, FARMILIAR]
+    map: anthell01
+    hunt: [PIERE, DENIRO, ANT_EGG, ANDRE, VITATA, FARMILIAR, GIEARTH, C5_DENIRO]
     avoid: []
     home: prontera
-    dps: 1200
+    dps: 440
     range: 9
     targets: 1
     element: Neutral
-    potions: [赤色藥水]
-    values: both
-    sources: [https://irowiki.org/wiki/Leveling_Spots]
-    note: "獸人腐屍很密，走得慢。會先動手的：獸人腐屍、邪骸獸人、紅蝙蝠。"
-  - levels: [50, 60]
-    map: mjolnir_12
-    hunt: [HUNTER_FLY, MANTIS, DUSTINESS]
+    potions: [赤色藥水, 紅色藥水]
+    values: calculated
+    sources: []
+    note: 工蟻、兵蟻、白蟻不會先打人，白蟻幼蟲不會動，會先動手的只有黑蟻和基爾瑟。Job 經驗是斐揚洞穴 1 樓的四倍。沒有王。
+  - levels: [50, 62]
+    map: gef_fild09
+    hunt: [COCO, C1_COCO]
     avoid: []
     home: prontera
-    dps: 1600
+    dps: 600
     range: 9
     targets: 1
     element: Neutral
-    potions: [赤色藥水]
+    potions: [赤色藥水, 紅色藥水]
     values: calculated
     sources: []
-    note: "獵蠅一大群，經驗比同級的圖高。會先動手的：赤蒼蠅、螳螂。"
-  - levels: [60, 75]
-    map: yuno_fild08
-    hunt: [GOAT, GRAND_PECO, GEOGRAPHER]
+    note: 幾乎都是松鼠，地屬性、不會先打人。沒有王。
+  - levels: [62, 80]
+    map: moc_fild03
+    hunt: [WOLF, ARGOS, C1_WOLF]
     avoid: []
     home: prontera
-    dps: 2000
+    dps: 850
     range: 9
     targets: 1
     element: Neutral
-    potions: [赤色藥水]
+    potions: [紅色糖漿, 赤色藥水]
     values: calculated
     sources: []
-    note: "七彩大嘴鳥佔大多數，不會先動手。會先動手的：邪惡向日葵。"
-  - levels: [75, 110]
-    map: dew_dun02
-    hunt: [BANASPATY, BUTOIJO]
+    note: 狼佔大多數，不會先打人，但會幫同伴。艾斯蜘蛛會先動手。沒有王。
+  - levels: [80, 98]
+    map: ayo_dun01
+    hunt: [LEAF_CAT, GHOUL, KRABEN, C3_LEAF_CAT]
     avoid: []
     home: prontera
-    dps: 2300
+    dps: 1100
     range: 9
     targets: 1
     element: Neutral
-    potions: [赤色藥水, 黃色藥水]
+    potions: [紅色糖漿, 赤色藥水]
     values: calculated
     sources: []
-    note: "全是火屬性，攻擊不高，藥水用得少。會先動手的：巴拿斯帕堤、布托異竺。"
-  - levels: [110, 145]
-    map: thor_v02
-    hunt: [KNOCKER, KAHO, IMP, MAGMARING, C3_KNOCKER]
-    avoid: [SALAMANDER, BOW_GUARDIAN, SWORD_GUARDIAN]
+    note: 群葉貓最多，不會先打人。綠腐屍走得慢。這個等級裡經驗和錢合起來最划算的一張，沒有王。
+  - levels: [98, 116]
+    map: mosk_dun01
+    hunt: [WOOD_GOBLIN, LES, MANTIS, POPORING]
+    avoid: [C5_WOOD_GOBLIN]
     home: prontera
-    dps: 3500
+    dps: 3000
     range: 9
     targets: 1
     element: Neutral
-    potions: [赤色藥水, 黃色藥水]
+    potions: [紅色糖漿, 赤色藥水]
     values: calculated
     sources: []
-    note: 礦坑小精靈占大多數，是地屬性，會先動手。炙燄魔和卡浩是火屬性，會放火。三隻小王各一隻，看到就走開。
-  - levels: [145, 165]
+    note: 樹林哥布靈和雷斯是地屬性，不會主動打人，只有螳螂會。沒有王。
+  - levels: [116, 130]
+    map: ra_fild08
+    hunt: [ANACONDAQ, C4_ANACONDAQ]
+    avoid: []
+    home: prontera
+    dps: 4600
+    range: 9
+    targets: 1
+    element: Neutral
+    potions: [紅色糖漿, 赤色藥水]
+    values: calculated
+    sources: []
+    note: 毒蛇佔大多數，不會先打人，一下六百。希爾隊長會先動手，不值得打。沒有王。
+  - levels: [130, 158]
+    map: ein_fild06
+    hunt: [MOLE]
+    avoid: [C2_MOLE]
+    home: prontera
+    dps: 8300
+    range: 9
+    targets: 1
+    element: Neutral
+    potions: [黃色糖漿, 紅色糖漿]
+    values: calculated
+    sources: []
+    note: 摩爾不主動攻擊，但反擊時打得到 9 格。沒有王。金屬波利會卸武器，所以不列入獵物。
+  - levels: [158, 276]
     map: pay_d03_i
     hunt: [ILL_BON_GUN, ILL_MUNAK, ILL_SOHEE, ILL_ARCHER_SKELETON, ILL_NINE_TAIL, ILL_FURY_HERO]
     avoid: []
     home: prontera
-    dps: 4200
+    dps: 15000
     range: 9
     targets: 1
     element: Neutral
-    potions: [黃色藥水, 白色藥水]
+    potions: [黃色糖漿, 紅色糖漿]
     values: calculated
-    sources: ['https://irowiki.org/wiki/Illusion_Dungeons', 'https://forum.gamer.com.tw/C.php?bsn=4212&snA=434047']
-    note: 幻影圖沒有等級懲罰。不死屬性最多，用聖屬性最快；鬼女是水屬性。都會先動手，但攻擊不到一千，打得慢的職業在這裡最安全。沒有王。
-  - levels: [165, 215]
-    map: ice_d03_i
-    hunt: [ILL_GAZETI, ILL_SNOWIER, ILL_ICE_TITAN, ILL_ICEICLE]
-    avoid: []
-    home: prontera
-    dps: 4200
-    range: 9
-    targets: 1
-    element: Neutral
-    potions: [黃色藥水, 白色藥水]
-    values: calculated
-    sources: ['https://irowiki.org/wiki/Illusion_Dungeons', 'https://www.ptt.cc/bbs/RO/M.1612140302.A.198.html']
-    note: 幻影圖沒有等級懲罰，120 級到兩百多級都拿滿額經驗，可以待很久。傳送師到拉赫冰穴 2 樓，往南走到 (150, 11) 的洞口進去。全是水屬性，用風屬性最快。會先動手，單下一千多；堅硬冰柱不會走，但打得到遠處。沒有王。
-  - levels: [215, 276]
-    map: com_d02_i
-    hunt: [ILL_WOOTAN_SHOOTER, ILL_STONE_SHOOTER, ILL_MEGALITH, ILL_WOOTAN_FIGHTER, ILL_STALACTIC_GOLEM, ILL_TRI_JOINT]
-    avoid: [ILL_TAO_GUNKA, ILL_WOOTAN_DEFENDER]
-    home: prontera
-    dps: 89000
-    range: 9
-    targets: 2
-    element: Neutral
-    potions: [黃色藥水, 白色藥水]
-    values: calculated
-    sources: ['https://irowiki.org/wiki/Leveling_Spots', 'https://www.inven.co.kr/board/ro/1957/2242']
-    note: 幻影圖沒有等級懲罰，也不用任務。海灘地洞 2 樓 (248, 254) 的藍色圖騰摸一下就進去。每點血給的經驗在 160 級以上的圖裡最多。隨時有 150 隻，三種一組，打滿一定數量會出王，看到就飛走。會先動手，單下三千，HP 留六成以上。
+    sources: []
+    note: 幻影圖沒有等級懲罰。不死屬性最多，用聖屬性最快；鬼女是水屬性。都會先動手，但攻擊不到一千，打得慢的職業在這裡最安全。沒有王。藥水喝得多，錢不夠時會先去別處賺。
 - key: summoner_magic
   name: 召喚師魔法單人練功
   jobs: [summoner, spirit_handler]
@@ -1847,88 +2093,142 @@ routes:
   mode: solo
   script: jobs/spirit_handler_magic.yaml
   steps:
-  - levels: [1, 16]
+  - levels: [1, 20]
     map: pay_fild03
-    hunt: [WILOW, FABRE, PORING]
+    hunt: [FABRE, PUPA, WILOW, PORING]
     avoid: []
     home: prontera
-    dps: 100
-    range: 9
+    dps: 41
+    range: 3
     targets: 1
     element: Fire
     magic: true
     potions: [紅色藥水]
     values: calculated
     sources: []
-    note: "怪都很弱，也很密，適合剛開始練。怪都不會先動手。"
-  - levels: [16, 40]
-    map: pay_dun00
-    hunt: [POPORING, SKELETON, FARMILIAR, ZOMBIE]
+    note: 怪又弱又不主動攻擊，沒有王，剛開始練也安全。
+  - levels: [20, 40]
+    map: pay_fild02
+    hunt: [SNAKE, WORM_TAIL, SPORE, C3_SNAKE]
     avoid: []
     home: prontera
-    dps: 320
-    range: 9
+    dps: 260
+    range: 3
     targets: 1
     element: Fire
     magic: true
     potions: [紅色藥水]
-    values: both
-    sources: [https://irowiki.org/wiki/Leveling_Spots]
-    note: "腐屍走得慢，遠程和近戰都能穩穩打。會先動手的：腐屍。"
-  - levels: [40, 55]
-    map: cmd_fild09
-    hunt: [METALLER, ANDRE, PIERE, DENIRO]
-    avoid: []
-    home: prontera
-    dps: 450
-    range: 9
-    targets: 1
-    element: Water
-    magic: true
-    potions: [赤色藥水]
     values: calculated
     sources: []
-    note: "火屬性的重金屬蝗蟲佔大多數，水屬性打起來最快。怪都不會先動手。"
-  - levels: [55, 90]
-    map: mjolnir_03
-    hunt: [MANTIS, SIDE_WINDER, DRILLER]
+    note: 青蛇佔大多數，和魔菇一樣不會先打人，森靈打得很輕。這個等級裡很會賺錢的圖，先存一點買藥水和裝備。沒有王。
+  - levels: [40, 50]
+    map: anthell01
+    hunt: [PIERE, DENIRO, ANT_EGG, ANDRE, VITATA, FARMILIAR, GIEARTH, C5_DENIRO]
     avoid: []
     home: prontera
-    dps: 610
-    range: 9
+    dps: 440
+    range: 3
     targets: 1
     element: Fire
     magic: true
-    potions: [赤色藥水]
-    values: both
-    sources: [https://irowiki.org/wiki/Leveling_Spots]
-    note: "黑蛇很多，是這段等級最密的圖之一。會先動手的：黑蛇、爆鑽傘蜥、螳螂。"
-  - levels: [90, 130]
-    map: gl_sew04
-    hunt: [ANOLIAN, DRAINLIAR, C4_ANOLIAN]
+    potions: [赤色藥水, 紅色藥水]
+    values: calculated
+    sources: []
+    note: 工蟻、兵蟻、白蟻不會先打人，白蟻幼蟲不會動，會先動手的只有黑蟻和基爾瑟。Job 經驗是斐揚洞穴 1 樓的四倍。沒有王。
+  - levels: [50, 62]
+    map: gef_fild09
+    hunt: [COCO, C1_COCO]
     avoid: []
     home: prontera
-    dps: 1200
-    range: 9
+    dps: 600
+    range: 3
+    targets: 1
+    element: Fire
+    magic: true
+    potions: [赤色藥水, 紅色藥水]
+    values: calculated
+    sources: []
+    note: 幾乎都是松鼠，地屬性、不會先打人。沒有王。
+  - levels: [62, 80]
+    map: moc_fild03
+    hunt: [WOLF, ARGOS, C1_WOLF]
+    avoid: []
+    home: prontera
+    dps: 850
+    range: 3
+    targets: 1
+    element: Fire
+    magic: true
+    potions: [紅色糖漿, 赤色藥水]
+    values: calculated
+    sources: []
+    note: 狼佔大多數，不會先打人，但會幫同伴。艾斯蜘蛛會先動手。沒有王。
+  - levels: [80, 98]
+    map: ayo_dun01
+    hunt: [LEAF_CAT, GHOUL, KRABEN, C3_LEAF_CAT]
+    avoid: []
+    home: prontera
+    dps: 1100
+    range: 3
+    targets: 1
+    element: Fire
+    magic: true
+    potions: [紅色糖漿, 赤色藥水]
+    values: calculated
+    sources: []
+    note: 群葉貓最多，不會先打人。綠腐屍走得慢。這個等級裡經驗和錢合起來最划算的一張，沒有王。
+  - levels: [98, 116]
+    map: mosk_dun01
+    hunt: [WOOD_GOBLIN, LES, MANTIS, POPORING]
+    avoid: [C5_WOOD_GOBLIN]
+    home: prontera
+    dps: 3000
+    range: 3
     targets: 1
     element: Wind
-    potions: [赤色藥水, 黃色藥水]
+    potions: [紅色糖漿, 赤色藥水]
     values: calculated
-    sources: ['https://www.inven.co.kr/board/ro/1957/2188', 'https://www.meurag.com/guias/up']
-    note: 虎蜥人占大多數，是水屬性，用風屬性最快。都會先動手，蝙蝠弓箭手會射人。沒有王。
-  - levels: [130, 276]
-    map: pay_d03_i
-    hunt: [ILL_BON_GUN, ILL_SOHEE, ILL_MUNAK, ILL_ARCHER_SKELETON, ILL_NINE_TAIL, ILL_FURY_HERO]
+    sources: []
+    note: 樹林哥布靈和雷斯是地屬性，不會主動打人，只有螳螂會。沒有王。
+  - levels: [116, 130]
+    map: ra_fild08
+    hunt: [ANACONDAQ, C4_ANACONDAQ]
     avoid: []
     home: prontera
-    dps: 1500
-    range: 9
+    dps: 4600
+    range: 3
+    targets: 1
+    element: Wind
+    potions: [紅色糖漿, 赤色藥水]
+    values: calculated
+    sources: []
+    note: 毒蛇佔大多數，不會先打人，一下六百。希爾隊長會先動手，不值得打。沒有王。
+  - levels: [130, 145]
+    map: ein_fild06
+    hunt: [MOLE]
+    avoid: [C2_MOLE]
+    home: prontera
+    dps: 8300
+    range: 3
     targets: 1
     element: Water
-    potions: [赤色藥水, 黃色藥水]
+    potions: [黃色糖漿, 紅色糖漿]
     values: calculated
-    sources: ['https://irowiki.org/wiki/Illusion_Dungeons', 'https://forum.gamer.com.tw/C.php?bsn=4212&snA=434047']
-    note: 幻影圖沒有等級懲罰。不死屬性最多，用聖屬性最快；鬼女是水屬性。都會先動手，但攻擊不到一千，打得慢的職業在這裡最安全。沒有王。
+    sources: []
+    note: 摩爾不主動攻擊，但反擊時打得到 9 格。沒有王。金屬波利會卸武器，所以不列入獵物。
+  - levels: [145, 276]
+    map: pay_d03_i
+    hunt: [ILL_BON_GUN, ILL_MUNAK, ILL_SOHEE, ILL_ARCHER_SKELETON, ILL_NINE_TAIL, ILL_FURY_HERO]
+    avoid: []
+    home: prontera
+    dps: 12000
+    range: 3
+    targets: 1
+    element: Water
+    potions: [黃色糖漿, 紅色糖漿]
+    values: calculated
+    sources: []
+    note: 幻影圖沒有等級懲罰。不死屬性最多，用聖屬性最快；鬼女是水屬性。都會先動手，但攻擊不到一千，打得慢的職業在這裡最安全。沒有王。藥水喝得多，錢不夠時會先去別處賺。
 - key: summoner_support
   name: 召喚師輔助單人練功
   jobs: [summoner, spirit_handler]
@@ -1936,85 +2236,139 @@ routes:
   mode: solo
   script: jobs/spirit_handler_support.yaml
   steps:
-  - levels: [1, 16]
+  - levels: [1, 20]
     map: pay_fild03
-    hunt: [WILOW, FABRE, PORING]
+    hunt: [FABRE, PUPA, WILOW, PORING]
     avoid: []
     home: prontera
-    dps: 100
-    range: 9
+    dps: 41
+    range: 3
     targets: 1
     element: Fire
     magic: true
     potions: [紅色藥水]
     values: calculated
     sources: []
-    note: "怪都很弱，也很密，適合剛開始練。怪都不會先動手。"
-  - levels: [16, 40]
-    map: pay_dun00
-    hunt: [POPORING, SKELETON, FARMILIAR, ZOMBIE]
+    note: 怪又弱又不主動攻擊，沒有王，剛開始練也安全。
+  - levels: [20, 40]
+    map: pay_fild02
+    hunt: [SNAKE, WORM_TAIL, SPORE, C3_SNAKE]
     avoid: []
     home: prontera
-    dps: 320
-    range: 9
+    dps: 260
+    range: 3
     targets: 1
     element: Fire
     magic: true
     potions: [紅色藥水]
-    values: both
-    sources: [https://irowiki.org/wiki/Leveling_Spots]
-    note: "腐屍走得慢，遠程和近戰都能穩穩打。會先動手的：腐屍。"
-  - levels: [40, 55]
-    map: cmd_fild09
-    hunt: [METALLER, ANDRE, PIERE, DENIRO]
-    avoid: []
-    home: prontera
-    dps: 450
-    range: 9
-    targets: 1
-    element: Water
-    magic: true
-    potions: [赤色藥水]
     values: calculated
     sources: []
-    note: "火屬性的重金屬蝗蟲佔大多數，水屬性打起來最快。怪都不會先動手。"
-  - levels: [55, 90]
-    map: mjolnir_03
-    hunt: [MANTIS, SIDE_WINDER, DRILLER]
+    note: 青蛇佔大多數，和魔菇一樣不會先打人，森靈打得很輕。這個等級裡很會賺錢的圖，先存一點買藥水和裝備。沒有王。
+  - levels: [40, 50]
+    map: anthell01
+    hunt: [PIERE, DENIRO, ANT_EGG, ANDRE, VITATA, FARMILIAR, GIEARTH, C5_DENIRO]
     avoid: []
     home: prontera
-    dps: 610
-    range: 9
+    dps: 440
+    range: 3
     targets: 1
     element: Fire
     magic: true
-    potions: [赤色藥水]
-    values: both
-    sources: [https://irowiki.org/wiki/Leveling_Spots]
-    note: "黑蛇很多，是這段等級最密的圖之一。會先動手的：黑蛇、爆鑽傘蜥、螳螂。"
-  - levels: [90, 130]
-    map: gl_sew04
-    hunt: [ANOLIAN, DRAINLIAR, C4_ANOLIAN]
+    potions: [赤色藥水, 紅色藥水]
+    values: calculated
+    sources: []
+    note: 工蟻、兵蟻、白蟻不會先打人，白蟻幼蟲不會動，會先動手的只有黑蟻和基爾瑟。Job 經驗是斐揚洞穴 1 樓的四倍。沒有王。
+  - levels: [50, 62]
+    map: gef_fild09
+    hunt: [COCO, C1_COCO]
     avoid: []
     home: prontera
-    dps: 1200
-    range: 9
+    dps: 600
+    range: 3
+    targets: 1
+    element: Fire
+    magic: true
+    potions: [赤色藥水, 紅色藥水]
+    values: calculated
+    sources: []
+    note: 幾乎都是松鼠，地屬性、不會先打人。沒有王。
+  - levels: [62, 80]
+    map: moc_fild03
+    hunt: [WOLF, ARGOS, C1_WOLF]
+    avoid: []
+    home: prontera
+    dps: 850
+    range: 3
+    targets: 1
+    element: Fire
+    magic: true
+    potions: [紅色糖漿, 赤色藥水]
+    values: calculated
+    sources: []
+    note: 狼佔大多數，不會先打人，但會幫同伴。艾斯蜘蛛會先動手。沒有王。
+  - levels: [80, 98]
+    map: ayo_dun01
+    hunt: [LEAF_CAT, GHOUL, KRABEN, C3_LEAF_CAT]
+    avoid: []
+    home: prontera
+    dps: 1100
+    range: 3
+    targets: 1
+    element: Fire
+    magic: true
+    potions: [紅色糖漿, 赤色藥水]
+    values: calculated
+    sources: []
+    note: 群葉貓最多，不會先打人。綠腐屍走得慢。這個等級裡經驗和錢合起來最划算的一張，沒有王。
+  - levels: [98, 116]
+    map: mosk_dun01
+    hunt: [WOOD_GOBLIN, LES, MANTIS, POPORING]
+    avoid: [C5_WOOD_GOBLIN]
+    home: prontera
+    dps: 3000
+    range: 3
     targets: 1
     element: Wind
-    potions: [赤色藥水, 黃色藥水]
+    potions: [紅色糖漿, 赤色藥水]
     values: calculated
-    sources: ['https://www.inven.co.kr/board/ro/1957/2188', 'https://www.meurag.com/guias/up']
-    note: 虎蜥人占大多數，是水屬性，用風屬性最快。都會先動手，蝙蝠弓箭手會射人。沒有王。
-  - levels: [130, 276]
-    map: pay_d03_i
-    hunt: [ILL_BON_GUN, ILL_SOHEE, ILL_MUNAK, ILL_ARCHER_SKELETON, ILL_NINE_TAIL, ILL_FURY_HERO]
+    sources: []
+    note: 樹林哥布靈和雷斯是地屬性，不會主動打人，只有螳螂會。沒有王。
+  - levels: [116, 130]
+    map: ra_fild08
+    hunt: [ANACONDAQ, C4_ANACONDAQ]
     avoid: []
     home: prontera
-    dps: 1500
-    range: 9
+    dps: 4600
+    range: 3
+    targets: 1
+    element: Wind
+    potions: [紅色糖漿, 赤色藥水]
+    values: calculated
+    sources: []
+    note: 毒蛇佔大多數，不會先打人，一下六百。希爾隊長會先動手，不值得打。沒有王。
+  - levels: [130, 158]
+    map: ein_fild06
+    hunt: [MOLE]
+    avoid: [C2_MOLE]
+    home: prontera
+    dps: 8300
+    range: 3
     targets: 1
     element: Water
-    potions: [赤色藥水, 黃色藥水]
+    potions: [黃色糖漿, 紅色糖漿]
     values: calculated
-    sources: ['https://irowiki.org/wiki/Illusion_Dungeons', 'https://forum.gamer.com.tw/C.php?bsn=4212&snA=434047']
-    note: 幻影圖沒有等級懲罰。不死屬性最多，用聖屬性最快；鬼女是水屬性。都會先動手，但攻擊不到一千，打得慢的職業在這裡最安全。沒有王。
+    sources: []
+    note: 摩爾不主動攻擊，但反擊時打得到 9 格。沒有王。金屬波利會卸武器，所以不列入獵物。
+  - levels: [158, 276]
+    map: pay_d03_i
+    hunt: [ILL_BON_GUN, ILL_MUNAK, ILL_SOHEE, ILL_ARCHER_SKELETON, ILL_NINE_TAIL, ILL_FURY_HERO]
+    avoid: []
+    home: prontera
+    dps: 15000
+    range: 3
+    targets: 1
+    element: Water
+    potions: [黃色糖漿, 紅色糖漿]
+    values: calculated
+    sources: []
+    note: 幻影圖沒有等級懲罰。不死屬性最多，用聖屬性最快；鬼女是水屬性。都會先動手，但攻擊不到一千，打得慢的職業在這裡最安全。沒有王。藥水喝得多，錢不夠時會先去別處賺。

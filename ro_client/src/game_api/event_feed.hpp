@@ -33,11 +33,14 @@
 //   _wear_ack        {index, ok, result}; _unwear_ack {index, ok}; _ammo_ack {index}
 //   _identify_ack    {index, ok}
 //   _make_ack        {itemId, ok}: ZC_ACK_REQMAKINGITEM; nothing comes for arrows
+//   _refine_ack      {index, result, refine}: ZC_ACK_ITEMREFINING, 0 success, 1 broken, 2 downgraded, 3 nothing lost
+//   _card_ack        {index, cardIndex, ok}: ZC_ACK_ITEMCOMPOSITION
 //   _list_begin      {type}, _list_end {type}: 0 bag, 1 cart, 2 storage, 3 guild storage
 //   _storage_open    {type}; _storage_closed {}
 //   _bag, _cart, _storage {index, itemId, delta}: one slot changed (_bag: taken away)
 //   _cart_refused    {result}: 0 too heavy, 1 too many kinds
-//   _buy_result, _sell_result {code}: 0 done; buying 1 zeny, 2 weight, 3 too many kinds, 4 out of stock
+//   _buy_result, _sell_result {code}: 0 done; buying 1 zeny, 2 weight, 3 too many kinds, 4 out of stock; also for a
+//                    barter (11 failed, 13 out of stock, 14 goods missing) and for a refine that cannot be paid (1)
 //   _pet_fed, _homun_fed {ok, itemId}
 //   _room_refused    {result}: ZC_REFUSE_ENTER_ROOM, about the chat room asked for last
 //   _party_made      {result}: ZC_ACK_MAKE_GROUP, 0 made, 1 the name is taken, 2 in a party already, 3 not here

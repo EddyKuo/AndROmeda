@@ -9,7 +9,7 @@ from typing import Any
 
 import pytest
 
-from ro_agent.config import builds, routes
+from ro_agent.config import builds, plan_name, routes
 from ro_agent.config.catalog import JsonCatalog
 from ro_agent.config.loader import FileProfileLoader
 from ro_agent.config.profile import ConfigError, LoadedProfile
@@ -60,7 +60,7 @@ def load(presets: Path, plan: str, stage: str = "", top: str = "") -> LoadedProf
     file = presets.parent / "設定.yaml"
     file.write_text(f"{top}plans:\n  全自動: {{ {plan} }}\n", encoding="utf-8")
     loader = FileProfileLoader(presets, None, JsonCatalog.demo(), None, file)
-    return loader.load("全自動" + (routes.MARK + stage if stage else ""))
+    return loader.load("全自動" + (plan_name.MARK + stage if stage else ""))
 
 
 def test_a_step_brings_its_map_monsters_and_supplies(presets: Path) -> None:
@@ -136,6 +136,33 @@ def test_what_cannot_be_is_told(presets: Path, plan: str, stage: str, said: str)
         load(presets, plan, stage)
 
 
+def test_a_change_between_two_loads_is_seen(presets: Path) -> None:
+    """What every step of a plan needs is kept from one load to the next."""
+    file = presets.parent / "設定.yaml"
+    loader = FileProfileLoader(presets, None, JsonCatalog.demo(), None, file)
+
+    def of_the_hunter(plan: str) -> str:
+        file.write_text(f"plans:\n  全自動: {{ {plan} }}\n", encoding="utf-8")
+        training = loader.load("全自動").training
+        assert training is not None
+        return training.by_job[11]
+
+    ways = [of_the_hunter(f"route: 自動, build: {build}") for build in ("獵鷹", "箭雨", "獵鷹")]
+    assert ways == ["falcon", "bow", "falcon"]
+    assert of_the_hunter("route: 弓箭單人, build: 獵鷹") == "bow"
+
+
+def test_new_prices_of_a_town_are_seen(presets: Path) -> None:
+    file = presets / "towns.json"
+    rows = json.loads(file.read_text(encoding="utf-8"))
+    old, place = Towns.read(presets), next(iter(rows["payon"]["shops"]))
+    assert Towns.read(presets) is old
+    item = next(iter(rows["payon"]["shops"][place]))
+    rows["payon"]["shops"][place][item] += 1
+    file.write_text(json.dumps(rows, ensure_ascii=False), encoding="utf-8")
+    assert Towns.read(presets).known["payon"].shops[place][int(item)] == old.known["payon"].shops[place][int(item)] + 1
+
+
 def test_no_route_without_the_setting(presets: Path) -> None:
     profile = load(presets, "mode: active")
     assert profile.training is None and "training" not in profile.to_snapshot()
@@ -160,16 +187,32 @@ def test_every_job_has_a_way_to_the_last_level() -> None:
             assert step.home in towns.known
 
 
+def test_the_ball_for_the_cannon_is_the_one_that_hurts_there() -> None:
+    cannon = next(route for route in SHIPPED if route.key == "alchemist_cannon")
+    shot = {step.map: step.ammo[0][0] for step in cannon.steps if step.ammo and step.low >= 99}
+    # Moles are of earth, in the frozen cave all is of water. Among undead, ghosts and beasts the heavy one does best.
+    assert (shot["ein_fild06"], shot["ice_d03_i"], shot["pay_d03_i"]) == (18008, 18006, 18004)
+
+
 def test_who_is_too_low_for_the_squirrels_goes_elsewhere() -> None:
     """The squirrels (level 38) are most of gef_fild09. Before level 23 the server gives next to nothing for them."""
     early = [route.key for route in SHIPPED for step in route.steps if step.map == "gef_fild09" and step.low < 23]
     assert not early
 
 
-def test_the_cart_revolution_is_told_of_when_it_can_be_had() -> None:
-    """Its quest wants job level 35, which comes at about base level 41."""
-    told = [(route.key, step.high) for route in SHIPPED for step in route.steps if "手推車攻擊的任務" in step.note]
-    assert told and all(high > 41 for _, high in told)
+@pytest.mark.parametrize("key", ["katar", "burst", "dual", "breaker", "rogue_dagger", "rogue_bow", "rogue_magic"])
+def test_a_thief_stays_where_its_hp_is_enough(key: str) -> None:
+    """1,500 HP at Lv 64, and it cannot dodge what hits with 320: on yuno_fild08 four blows killed one (2026-12-29).
+    Later ve_fild03, thor_v02 and ice_d03_i cost it 0.5 to 2 lives an hour and more potions than the loot pays for."""
+    route = next(route for route in SHIPPED if route.key == key)
+    first: dict[str, int] = {}
+    for step in route.steps:
+        first.setdefault(step.map, step.low)
+    assert first.get("yuno_fild08", 99) >= 88 and first.get("ve_fild03", 199) >= 120
+    assert not {"thor_v02", "ice_d03_i", "cmd_fild04"} & first.keys()
+    # Job 50 has to be reached before the second job: the ants give four times the job experience of pay_dun00.
+    ants = next(step for step in route.steps if step.map == "anthell01")
+    assert ants.low <= 38 and ants.high >= 50
 
 
 @pytest.mark.parametrize("route", SHIPPED, ids=lambda route: route.key)
@@ -177,9 +220,9 @@ def test_every_step_loads(tmp_path: Path, route: routes.Route) -> None:
     file = tmp_path / "設定.yaml"
     file.write_text(f"plans:\n  甲: {{ route: {route.name} }}\n", encoding="utf-8")
     loader = FileProfileLoader(PRESETS, None, JsonCatalog.demo(), None, file)
-    way = f"弓箭單人練功{routes.WITH}" if route.mode == routes.BOSS else ""
+    way = f"弓箭單人練功{plan_name.WITH}" if route.mode == routes.BOSS else ""
     for at, step in enumerate(route.steps):
-        profile = loader.load(f"甲{routes.MARK}{way}{route.stage(at)}")
+        profile = loader.load(f"甲{plan_name.MARK}{way}{route.stage(at)}")
         fight = profile.settings.config.encounter
         assert bool(step.encounter) == (route.mode == routes.BOSS) == (fight is not None)
         assert profile.settings.config.lock_map.map == step.map
@@ -190,3 +233,17 @@ def test_the_route_brings_what_the_new_job_needs(presets: Path) -> None:
     own = "route: 自動, job_change: [{ to: 弓箭手 }]"
     told = [str(w) for w in load(presets, own, "弓箭單人2").warnings]
     assert any("轉了不能復原" in text for text in told) and not any("then" in text for text in told)
+
+
+def test_a_step_that_is_gone_is_told_from_a_mistake_in_the_settings(presets: Path) -> None:
+    """A reload goes by it: the plan alone is taken only when the step is no more."""
+    route = "弓箭單人"
+    for plan, stage, gone in (
+        (f"route: {route}", "沒有這一段", True),
+        ("lock_map: { map: pay_fild01, waypoints: [[30, 40]] }", f"{route}1", True),
+        (f"route: {route}", f"{route}1＋轉職騎士1：沒有這個1", True),
+        (f"route: {route}, items: {{ each: {{ 箭矢: {{ min: 150, keep: 100 }} }} }}", f"{route}1", False),
+    ):
+        with pytest.raises(ConfigError) as refused:
+            load(presets, plan, stage)
+        assert refused.value.step_is_gone is gone, refused.value

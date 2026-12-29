@@ -68,18 +68,36 @@ attack_skills:
     when_status_active: ["神力撞擊 #1107"]  # 擋下攻擊的狀態，表裡用的是這個名字
 
   # 三轉
-  - skill: 致命爪痕           # 三轉，60 秒一次
+  - skill: 致命爪痕             # 三轉，60 秒一次，要 70 SP。只給血多的怪，之後打它傷害變高
     use_learned_max: true
     sp_above: 30%
     cooldown_sec: 60
-  - skill: 迴旋刀刃             # 以自己為中心
+    target_hp_above: 100000
+
+  - skill: 迴旋刀刃             # 以自己為中心，一次才 5 SP。3 級以前黑暗瞬間打得比較多
+    use_learned_max: true
+    learned_at_least: 3
+    sp_above: 15%
+    min_safe_hits: 2
+
+  - skill: 黑暗瞬間             # 進階二轉，打自己周圍。學到迴旋刀刃以前，一群怪靠它
     use_learned_max: true
     sp_above: 25%
     min_safe_hits: 2
 
-  - skill: 十字斬
+  - skill: 十字斬               # 打得最快，但一次 40 SP，所以 SP 多才用
     use_learned_max: true
+    sp_above: 70%
+
+  - skill: 迴旋刀刃             # 只有一隻也划算：同樣的 SP，傷害是十字斬的 1.7 倍
+    use_learned_max: true
+    learned_at_least: 3
     sp_above: 25%
+    min_safe_hits: 1
+
+  - skill: 偷竊                 # 多一份掉落物可以賣。一隻只偷得到一次，最多試 3 次
+    use_learned_max: true
+    sp_above: 10%   # 只要 10 SP，門檻比音速投擲那些低才輪得到
 
   # 二轉
   - skill: 音速投擲

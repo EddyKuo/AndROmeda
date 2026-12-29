@@ -12,15 +12,17 @@ from pathlib import Path
 import pytest
 
 from ro_agent import app, starter
-from ro_agent.app import FAILED, OK, Refused
+from ro_agent.app import FAILED, INTERRUPTED, OK, USAGE, Refused, RunFailed
+from ro_agent.config import builds
 from ro_agent.config.credentials import FILE_NAME, Credentials, load_credentials, save_credentials
 from ro_agent.config.loader import FileProfileLoader
-from ro_agent.config.private_file import is_private, write_private
+from ro_agent.config.private_file import is_private
 from ro_agent.config.profile import ConfigError
-from ro_agent.launch import CLIENT
-from ro_agent.live import AGAIN, LiveOptions
-from ro_agent.starter import Claim, Starter, StartOptions, parse_server, split_words, window_name
+from ro_agent.launch import CLIENT, check_instance, parse_server
+from ro_agent.live import AGAIN, BAD_SETTINGS, LiveOptions
+from ro_agent.starter import Claim, Starter, StartOptions, split_words, window_name
 from ro_agent.starter_help import RISKY, TROUBLES, advice_for, everything
+from ro_agent.whole_file import write_whole
 
 # The code page belongs to the console: tests side by side would change it under each other.
 OWN_CONSOLE = getattr(subprocess, "CREATE_NO_WINDOW", 0)
@@ -226,10 +228,52 @@ def test_another_map_that_is_known_brings_its_town_and_its_way_round(place: Plac
 
 
 def test_one_map_is_chosen_from_a_list(place: Place) -> None:
-    talk = Answers("小艾", "", "2", "", "3")
-    place.start(talk, plan="單張地圖")
-    assert "2. 16–36 級　斐揚腐屍（pay_dun00）" in talk.text
-    assert "\nroute: pay_dun00 " in _own_text(place, "單張地圖")
+    talk = Answers("小艾", "", "1", "", "3")
+    place.start(talk, plan="單地圖練功")
+    assert "1. 讓它自己挑，等級過了才換" in talk.text and _load(place, "單地圖練功").route == "單地圖練功"
+    ready(place)
+    talk = Answers("我的", "小艾", "", "2")
+    place.starter(talk)._create("單地圖打寶")
+    # What is hunted for its loot stands before the rest.
+    assert "2. 12–28 級　斐揚青蛇（pay_fild02）　打寶" in talk.text and "3. 32–48 級　玩具工廠甜餅人" in talk.text
+    route = _load(place, "我的").route
+    assert (route.map, route.aim) == ("pay_fild02", "打寶")
+
+
+@pytest.mark.parametrize(
+    ("old", "now"), [("單張地圖", "單地圖練功"), ("打寶", "單地圖打寶"), ("穩定打寶-魔法", "單地圖打寶")]
+)
+def test_a_name_from_before_leads_to_the_plan_of_today(place: Place, old: str, now: str) -> None:
+    place.start(Answers("小艾", "", "1", "", "3"), plan=old)
+    assert place.runs[0].profile == now and _load(place, now).route == now
+
+
+def test_a_career_is_chosen_by_where_one_begins(place: Place) -> None:
+    ready(place)
+    # 照職業建立, 服事, 聖裁者, 全程; its own name, the character, not made, the second style.
+    talk = Answers("2", "4", "2", "1", "", "小艾", "", "2")
+    name = place.starter(talk)._choose_plan()
+    assert name == "聖裁者" and "4. 服事" in talk.text and "樞機主教、聖裁者" in talk.text and not talk.answers
+    config = _load(place, name)
+    assert (config.character.name, config.route) == ("小艾", "自動")
+    assert config.job_change[-1].to == "聖裁者"
+    styles = next(job.styles for job in builds.read(PROJECT / "presets") if job.name == "聖裁者")
+    assert config.build == styles[1].name != styles[0].name
+    assert "檔名 聖裁者.yaml" in _own_text(place, name)
+
+
+def test_who_has_only_one_end_is_not_asked_for_it(place: Place) -> None:
+    ready(place)
+    talk = Answers("2", "9", "3", "我的", "小艾", "", "1", "3")
+    name = place.starter(talk)._choose_plan()
+    config = _load(place, name)
+    assert name == "我的" and not talk.answers and not config.job_change and config.route.aim == "打寶"
+
+
+def test_a_career_can_be_named_from_the_start(place: Place) -> None:
+    place.start(Answers("小艾", "", "1", "1", "", "3"), plan="風鷹狩獵者-單地圖練功")
+    config = _load(place, "風鷹狩獵者-單地圖練功")
+    assert config.route == "單地圖練功" and config.job_change[-1].to == "風鷹狩獵者"
 
 
 def test_the_map_of_the_template_keeps_its_way_round(place: Place) -> None:
@@ -347,6 +391,56 @@ def test_a_game_that_crashes_is_started_again_for_as_long_as_it_takes(
     assert len(place.runs) == 8 and len({id(live) for live in place.runs}) == 1
 
 
+@pytest.mark.parametrize("error", [RunFailed(KeyError("x")), Refused("不能連接遊戲：和遊戲的連線中斷")])
+def test_after_an_error_of_our_own_the_game_that_is_still_open_is_joined(
+    place: Place, monkeypatch: pytest.MonkeyPatch, error: Exception
+) -> None:
+    """The game had crashed once and played again. Then ro-agent broke, and opened a second game beside it."""
+    ready(place)
+    monkeypatch.setattr(starter.time, "sleep", lambda _: None)
+
+    def run(live: LiveOptions) -> int:
+        place.runs.append(live)
+        if len(place.runs) == 1:
+            return AGAIN
+        if len(place.runs) == 2:
+            place.window(instanceTag="新手練功", characterName="小艾", connectFile="C:/x.json")
+            raise error
+        return OK
+
+    talk = Answers()
+    assert starter.start(StartOptions("新手練功"), run, place.program, terminal=False, talk=talk) == OK
+    first, second, third = place.runs
+    assert first.launch is not None and second.launch is not None
+    assert third.launch is None and (third.attach, third.pid, third.profile) == (True, os.getpid(), "新手練功")
+    # The play had begun by itself, so it goes on by itself.
+    assert third.auto_start
+    said = [text for text in talk.shown if "秒後" in text]
+    assert "遊戲當掉了" in said[0] and "當掉" not in said[1] and "還開著" in said[1]
+
+
+def test_a_game_that_goes_away_while_it_is_joined_again_is_started_anew(
+    place: Place, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    ready(place)
+    monkeypatch.setattr(starter.time, "sleep", lambda _: None)
+
+    def run(live: LiveOptions) -> int:
+        place.runs.append(live)
+        if len(place.runs) == 1:
+            return AGAIN
+        if len(place.runs) == 2:
+            place.window(instanceTag="新手練功", characterName="小艾", connectFile="C:/x.json")
+            raise RunFailed(KeyError("x"))
+        if len(place.runs) == 3:
+            (place.root / "runtime/instances" / f"{os.getpid()}.json").unlink()
+            raise Refused("那個遊戲視窗已經關掉了，請重新開始", FAILED)
+        return OK
+
+    assert starter.start(StartOptions("新手練功"), run, place.program, terminal=False, talk=Answers()) == OK
+    assert [live.launch is not None for live in place.runs] == [True, True, False, True]
+
+
 def test_the_first_start_that_fails_is_told_at_once(place: Place) -> None:
     ready(place)
 
@@ -393,6 +487,60 @@ def test_a_second_start_is_refused_while_the_first_runs(place: Place) -> None:
     starter.start(StartOptions("新手練功"), run, place.program, terminal=True, talk=Answers())
     assert ["方案「新手練功」" in refused[0], "角色「小艾」" in refused[1]] == [True, True]
     assert place.start(Answers(), plan="新手練功") == 0
+
+
+def _without_a_name(place: Place, plan: str) -> None:
+    """A plan that leaves the character's name to the start, as the templates offer it."""
+    folder = place.config / "profiles"
+    text = (folder / "新手練功.yaml").read_text(encoding="utf-8")
+    for old, new in (('"小艾"', '""'), ("create_if_missing: true", "create_if_missing: false")):
+        assert text.count(old) == 1
+        text = text.replace(old, new)
+    (folder / f"{plan}.yaml").write_text(text, encoding="utf-8")
+
+
+def test_a_character_that_is_named_at_the_start_is_claimed_too(place: Place) -> None:
+    """Two games with one character throw each other out."""
+    ready(place)
+    _without_a_name(place, "第二個")
+    other = Claim(place.root / "runtime" / "locks", "character:127.0.0.1:6900:小艾")
+    assert other.take()
+    with pytest.raises(Refused, match="角色「小艾」"):
+        place.start(Answers("小艾"), plan="第二個")
+    assert not place.runs
+    other.drop()
+
+    def run(live: LiveOptions) -> int:
+        assert live.character == "小艾" and not other.take()
+        return 0
+
+    assert starter.start(StartOptions("第二個"), run, place.program, terminal=True, talk=Answers("小艾", "3")) == 0
+    assert other.take()
+    other.drop()
+
+
+def test_a_character_that_is_named_at_the_start_is_looked_for(place: Place) -> None:
+    """It plays already, in the window of another plan that nobody is at."""
+    ready(place)
+    _without_a_name(place, "第二個")
+    place.window(instanceTag="新手練功", characterName="小艾")
+    assert place.start(Answers("小艾"), plan="第二個") == 0
+    assert place.runs[0].attach and place.runs[0].launch is None
+
+
+@pytest.mark.parametrize("who", [None, "小艾"])
+def test_a_window_is_joined_without_asking_for_the_name(place: Place, who: str | None) -> None:
+    ready(place)
+    _without_a_name(place, "第二個")
+    place.window(instanceTag="第二個", characterName=who)
+    assert place.start(Answers(), plan="第二個") == 0
+    assert place.runs[0].attach
+    if who:
+        other = Claim(place.root / "runtime" / "locks", f"character:127.0.0.1:6900:{who}")
+        assert other.take()
+        with pytest.raises(Refused, match="角色「小艾」"):
+            place.start(Answers(), plan="第二個")
+        other.drop()
 
 
 def test_a_killed_run_leaves_no_claim_behind(tmp_path: Path) -> None:
@@ -442,6 +590,31 @@ def test_a_window_that_lets_nobody_in_yet_is_joined_all_the_same(place: Place, a
     assert place.start(Answers(), plan="新手練功") == 0
     run = place.runs[0]
     assert run.attach and run.pid == os.getpid() and run.launch is None
+
+
+def test_a_window_with_somebody_else_in_it_is_left_alone(place: Place) -> None:
+    """The points that a plan spends and the things that it sells do not come back."""
+    ready(place)
+    place.window(instanceTag="新手練功", characterName="老王", attached=False)
+    with pytest.raises(Refused, match="裡面是「老王」，方案要玩的是「小艾」"):
+        place.start(Answers(), plan="新手練功")
+    assert not place.runs
+
+
+@pytest.mark.parametrize("name", ["小艾", "老王"])
+def test_who_only_looks_on_at_an_open_window_does_not_play(place: Place, name: str) -> None:
+    """A window that was open already was taken up as if to play. Another character in it does no harm."""
+    ready(place)
+    place.window(instanceTag="新手練功", characterName=name, attached=False)
+    assert place.start(Answers(), plan="新手練功", observe=True) == 0
+    assert place.runs[0].attach and place.runs[0].observe
+
+
+def test_a_window_without_a_character_yet_is_used_again(place: Place) -> None:
+    ready(place)
+    place.window(instanceTag="新手練功", characterName=None)
+    assert place.start(Answers(), plan="新手練功") == 0
+    assert place.runs[0].attach and not place.runs[0].observe
 
 
 def test_the_same_name_on_another_server_is_somebody_else(place: Place) -> None:
@@ -520,13 +693,34 @@ def test_the_menu_shows_the_plans_and_comes_back_after_a_problem(place: Place) -
     talk = Answers("x", "9", "4", "1", "", "4", "0", "7", "0")
     assert place.start(talk) == 0
     assert "設定有誤" in talk.text and "→ " in talk.text and "請輸入 0 到 7" in talk.text
-    assert "回到登入畫面時" in talk.text
+    assert "遊戲會自己重新連線" in talk.text
+
+
+def test_a_check_that_takes_long_says_so_and_how_far_it_is(place: Place, monkeypatch: pytest.MonkeyPatch) -> None:
+    ready(place)
+    talk = Answers("4", "1", "", "0")
+    real, seen = starter.validate_profile, []
+
+    def slow(*args: object, **asked: object) -> object:
+        seen.append(talk.text)
+        progress = asked["progress"]
+        assert callable(progress)
+        for done in range(258):
+            progress(done, 258)
+        return real(*args, **asked)  # type: ignore[arg-type]
+
+    monkeypatch.setattr(starter, "validate_profile", slow)
+    place.start(talk)
+    assert "檢查中" not in seen[0].partition("要檢查哪個方案")[0]
+    assert "檢查中" in seen[0].partition("要檢查哪個方案")[2]
+    steps = [row for row in talk.shown if "／258" in row]
+    assert "26／258" in steps[0] and len(steps) == 9, "some words now and then, not a line for each step"
 
 
 def test_a_second_plan_from_the_same_template(place: Place) -> None:
     ready(place)
     # Play, "new" 新手練功 (after the one we have), a name that is taken, one that cannot be, a good one.
-    rows = ("1", "5", "新手練功", "a/b", "小號 1", "小艾二", "", "", "0", "0")
+    rows = ("1", "9", "新手練功", "a/b", "小號 1", "小艾二", "", "", "0", "0")
     talk = Answers(*rows)
     assert place.start(talk) == 0
     assert _load(place, "小號 1").character.name == "小艾二"
@@ -583,10 +777,57 @@ def test_words_and_names() -> None:
         with pytest.raises(ValueError):
             parse_server(wrong)
     assert split_words(r'--mute "C:\a b\c" D:\x') == ["--mute", r"C:\a b\c", r"D:\x"]
-    from ro_agent.launch import check_instance
 
-    for plan in ("新手練功", "弓手（1）", ".x", "a" * 60, "（）", "小號 1"):
-        assert check_instance(window_name(plan))
+
+@pytest.mark.parametrize("plan", ["新手練功", "小號 1", "a.b", "弓手_2-甲", "a" * 40, "弓" * 21])
+def test_a_window_is_called_like_its_plan(plan: str) -> None:
+    assert window_name(plan) == plan == check_instance(plan)
+
+
+@pytest.mark.parametrize(
+    ("one", "other"),
+    [
+        ("練功+撿寶", "練功&撿寶"),
+        ("練功+撿寶", "練功-撿寶"),
+        ("弓手（1）", "弓手[1]"),
+        ("a" * 60, "a" * 60 + "b"),
+        ("弓" * 30, "弓" * 30 + "手"),
+        ("（）", "（（"),
+        (".x", "x"),
+    ],
+)
+def test_two_plans_never_share_a_window(one: str, other: str) -> None:
+    """Nor its settings, which lie in a folder of that name."""
+    assert window_name(one) != window_name(other)
+    for plan in (one, other):
+        assert check_instance(window_name(plan)) == window_name(plan) == window_name(plan)
+
+
+def test_the_settings_of_a_window_go_along_with_its_new_name(place: Place, monkeypatch: pytest.MonkeyPatch) -> None:
+    """Two plans had one folder between them. Each goes on with what the player has set there."""
+    ready(place)
+    monkeypatch.setenv("RO_AGENT_USER", "tester")
+    monkeypatch.setenv("RO_AGENT_PASSWORD", "hunter2")
+    windows, plans = place.root / "instances", place.config / "profiles"
+    (windows / "練功-撿寶").mkdir()
+    kept = {"client.ini": "Hotkey.1=F5\n", "client.plugins.json": '{"ro-agent": "allowed"}\n'}
+    for name, text in kept.items():
+        (windows / "練功-撿寶" / name).write_text(text, encoding="utf-8")
+    for plan in ("練功+撿寶", "練功&撿寶", "練功-撿寶"):
+        (plans / f"{plan}.yaml").write_bytes((plans / "新手練功.yaml").read_bytes())
+        place.start(Answers(), plan=plan)
+        launched = place.runs[-1].launch
+        assert launched is not None and launched.prefs is not None and launched.instance == window_name(plan)
+        assert launched.prefs.parent == windows / window_name(plan)
+        for name, text in kept.items():
+            assert launched.prefs.with_name(name).read_text(encoding="utf-8") == text
+    assert len({run.launch.prefs for run in place.runs if run.launch}) == 3
+    # From then on it is the window's own.
+    own = windows / window_name("練功+撿寶") / "client.ini"
+    own.write_text("Hotkey.1=F6\n", encoding="utf-8")
+    place.start(Answers(), plan="練功+撿寶")
+    assert own.read_text(encoding="utf-8") == "Hotkey.1=F6\n"
+    assert (windows / "練功-撿寶" / "client.ini").read_text(encoding="utf-8") == "Hotkey.1=F5\n"
 
 
 def test_the_help_covers_the_messages_it_is_looked_up_for() -> None:
@@ -610,8 +851,8 @@ def test_the_risky_permissions_are_those_of_the_client() -> None:
 
 def test_a_private_file_is_private_in_an_open_folder(tmp_path: Path) -> None:
     path = tmp_path / "資料 夾" / "a.yaml"
-    write_private(path, "一\n")
-    write_private(path, "二\n")
+    write_whole(path, "一\n", private=True)
+    write_whole(path, "二\n", private=True)
     assert path.read_text(encoding="utf-8") == "二\n" and is_private(path)
     assert [p.name for p in path.parent.iterdir()] == ["a.yaml"]
 
@@ -656,7 +897,11 @@ def test_the_starter_alone_in_a_folder_says_so(tmp_path: Path) -> None:
 @pytest.mark.skipif(sys.platform != "win32", reason="cmd.exe")
 @pytest.mark.parametrize(
     ("code", "told"),
-    [(0, ""), (2, ""), (3, ""), (130, ""), (1, "被強制關閉了"), (15, "被強制關閉了"), (-1073741515, "重新解壓縮")],
+    [
+        *((code, "") for code in (OK, USAGE, FAILED, INTERRUPTED, BAD_SETTINGS)),
+        *((code, "被強制關閉了") for code in (1, 15)),
+        (-1073741515, "重新解壓縮"),
+    ],
 )
 def test_a_program_that_could_not_tell_leaves_the_window_open(tmp_path: Path, code: int, told: str) -> None:
     text = (PROJECT / "packaging/start-agent.cmd").read_text(encoding="utf-8")
@@ -668,7 +913,7 @@ def test_a_program_that_could_not_tell_leaves_the_window_open(tmp_path: Path, co
     done = subprocess.run(
         command, stdin=subprocess.DEVNULL, capture_output=True, check=False, creationflags=OWN_CONSOLE
     )
-    # Only the four codes the program chooses itself end without a pause.
+    # Only the codes the program chooses itself end without a pause.
     shown = done.stdout.decode("utf-8")
     assert (f"ro_agent.exe: {code}" in shown) == bool(told) and told in shown
     assert ("被強制關閉了" in shown) == (code in (1, 15))
@@ -682,4 +927,7 @@ def test_the_starter_is_shipped() -> None:
     assert all(row.isascii() for row in text.splitlines() if not row.startswith("::"))
     # It never decides for the player: the option may only be named in the notes.
     assert all(row.startswith("rem") for row in text.splitlines() if "allow" in row)
+    # Found by its name alone it can be the one of Git, which ends at once: the window closed before it could be read.
+    waits = [row for row in text.splitlines() if "timeout" in row and not row.startswith("rem")]
+    assert waits and all(row.startswith('"%SystemRoot%\\System32\\timeout.exe" /t 60') for row in waits)
     assert app.shipped("presets") == PROJECT / "presets"

@@ -6,18 +6,21 @@ import contextlib
 import io
 import sys
 from collections.abc import Sequence
-from dataclasses import replace
 from pathlib import Path
 from typing import TYPE_CHECKING, Annotated
 
 import typer
+from rich.cells import cell_len
 
+from ro_agent import PLUGIN_ID
 from ro_agent import app as program
 from ro_agent.config.profile import ConfigError
+from ro_agent.rules.error_words import error_text
 from ro_agent.ui.text import clean
 
 if TYPE_CHECKING:
     from ro_agent.connect import Instance
+    from ro_agent.home import Home
     from ro_agent.launch import LaunchPlan
     from ro_agent.live import LiveOptions
     from ro_agent.starter import StartOptions
@@ -30,6 +33,8 @@ LIVE = ("--launch", "--attach", "--connect", "--host-stdin")
 DEFAULT_INSTANCE = "agent"
 
 cli = typer.Typer(add_completion=False, pretty_exceptions_enable=False)
+# The help and the complaints of typer are English and cannot be changed, so both are ours: _help and _misused.
+HELP_COLUMN = 24
 
 
 def say(text: str) -> None:
@@ -46,47 +51,86 @@ def has_terminal() -> bool:
     return all(stream is not None and stream.isatty() for stream in (sys.stdin, sys.stdout))
 
 
-@cli.command(epilog=EPILOG)
+def _help(context: typer.Context, asked: bool) -> None:
+    if not asked:
+        return
+    command = context.command
+    rows = [f"用法：{context.command_path} [選項] [方案 | PID | -- 遊戲參數…]", "", command.help or "", "", "選項："]
+    for param in command.params:
+        if param.param_type_name == "option":
+            value = "" if getattr(param, "is_flag", False) else f" {param.metavar}"
+            name = f"  {param.opts[0]}{value}"
+        else:
+            name = "  方案、PID…"
+        gap = " " * max(2, HELP_COLUMN - cell_len(name))
+        rows.append(f"{name}{gap}{getattr(param, 'help', '')}")
+    for row in (*rows, "", EPILOG):
+        say(row)
+    raise typer.Exit
+
+
+def _misused(error: Exception) -> str | None:
+    """What typer has against the words behind ``ro-agent``; None: it is not that. Told by what the error holds, since
+    its classes are private."""
+    if not hasattr(error, "format_message"):
+        return None
+    option, param = getattr(error, "option_name", None), getattr(error, "param", None)
+    if option is None and param is not None:
+        said = f"{param.opts[0]} 後面的值不對"
+    elif option is None:
+        said = "看不懂這個指令"
+    elif hasattr(error, "possibilities"):
+        near = "、".join(sorted(error.possibilities or ()))
+        said = f"沒有 {option} 這個選項{f'，要的是 {near} 嗎？' if near else ''}"
+    else:
+        said = f"{option} 後面少了或多了東西"
+    return f"{said}{'' if said.endswith('？') else '。'}全部的用法看 ro-agent --help"
+
+
+@cli.command(epilog=EPILOG, context_settings={"help_option_names": []})
 def run(
     context: typer.Context,
     mock: Annotated[bool, typer.Option("--mock", help="模擬：假的遊戲世界，不連線。")] = False,
-    replay: Annotated[Path | None, typer.Option("--replay", metavar="FILE", help="重播錄製檔並比較決策。")] = None,
+    replay: Annotated[Path | None, typer.Option("--replay", metavar="檔案", help="重播錄製檔並比較決策。")] = None,
     validate: Annotated[bool, typer.Option("--validate", help="只檢查設定檔，不執行。")] = False,
-    scenario: Annotated[str | None, typer.Option("--scenario", metavar="NAME", help="模擬的情境。")] = None,
-    profile: Annotated[str | None, typer.Option("--profile", metavar="NAME", help="要用的方案。")] = None,
-    config_dir: Annotated[Path | None, typer.Option("--config-dir", metavar="DIR", help="自己的設定資料夾。")] = None,
-    observe: Annotated[bool, typer.Option("--observe", help="只觀察：優先於設定檔和按鍵，不派送操作。")] = False,
+    scenario: Annotated[str | None, typer.Option("--scenario", metavar="名稱", help="模擬的情境。")] = None,
+    profile: Annotated[str | None, typer.Option("--profile", metavar="名稱", help="要用的方案。")] = None,
+    config_dir: Annotated[
+        Path | None, typer.Option("--config-dir", metavar="資料夾", help="自己的設定資料夾。")
+    ] = None,
+    observe: Annotated[bool, typer.Option("--observe", help="只看不操作，比設定檔和按鍵優先。")] = False,
     execute: Annotated[bool, typer.Option("--execute", help="模擬一開始就執行操作，和按 F7 相同。")] = False,
     headless: Annotated[bool, typer.Option("--headless", help="不開畫面，把過程印成文字。")] = False,
     max_frames: Annotated[
         int | None,
-        typer.Option("--max-frames", metavar="N", min=1, help=f"無畫面模擬最多跑幾步，預設 {HEADLESS_STEPS}。"),
+        typer.Option("--max-frames", metavar="數字", min=1, help=f"無畫面模擬最多跑幾步，預設 {HEADLESS_STEPS}。"),
     ] = None,
-    record: Annotated[Path | None, typer.Option("--record", metavar="FILE", help="把模擬過程錄成重播檔。")] = None,
+    record: Annotated[Path | None, typer.Option("--record", metavar="檔案", help="把模擬過程錄成重播檔。")] = None,
     no_prefs: Annotated[bool, typer.Option("--no-prefs", help="只讀隨附範本，不寫任何檔案。")] = False,
     start: Annotated[
         bool, typer.Option("--start", help="啟動選單。後面加方案名稱就直接開始。「開始.cmd」就是用這個。")
     ] = False,
     launch: Annotated[bool, typer.Option("--launch", help="開啟遊戲、登入並開始。")] = False,
     attach: Annotated[bool, typer.Option("--attach", help="連接已經開著的遊戲，後面可以加 PID。")] = False,
-    connect: Annotated[Path | None, typer.Option("--connect", metavar="FILE", help="用連線檔連接遊戲。")] = None,
+    connect: Annotated[Path | None, typer.Option("--connect", metavar="檔案", help="用連線檔連接遊戲。")] = None,
     host_stdin: Annotated[bool, typer.Option("--host-stdin", help="由遊戲啟動外掛時使用。")] = False,
-    character: Annotated[str | None, typer.Option("--character", metavar="NAME", help="要連接或登入的角色。")] = None,
+    character: Annotated[str | None, typer.Option("--character", metavar="名稱", help="要連接或登入的角色。")] = None,
     instance: Annotated[
         str | None,
-        typer.Option("--instance", metavar="TAG", help=f"遊戲視窗的名稱。--launch 預設 {DEFAULT_INSTANCE}。"),
+        typer.Option("--instance", metavar="名稱", help=f"遊戲視窗的名稱。--launch 預設 {DEFAULT_INSTANCE}。"),
     ] = None,
     client: Annotated[
-        Path | None, typer.Option("--client", metavar="PATH", help="--launch 要開的 ro_client，預設用安裝位置。")
+        Path | None,
+        typer.Option("--client", metavar="檔案", help="--launch 要開的遊戲程式，預設用安裝位置。"),
     ] = None,
     plugin_dir: Annotated[
-        Path | None, typer.Option("--plugin-dir", metavar="DIR", help="--launch 用的外掛資料夾，預設用安裝位置。")
+        Path | None, typer.Option("--plugin-dir", metavar="資料夾", help="--launch 用的外掛資料夾，預設用安裝位置。")
     ] = None,
     allow_active: Annotated[
         bool, typer.Option("--allow-active", help="這次由 --launch 開的遊戲不再詢問是否允許自動操作。")
     ] = False,
     record_live: Annotated[
-        bool, typer.Option("--record-live", help="連接遊戲時錄製，存在外掛的 state 資料夾。")
+        bool, typer.Option("--record-live", help="連接遊戲時錄製，存在 RO Agent 自己的資料夾。")
     ] = False,
     rest: Annotated[
         list[str] | None,
@@ -95,6 +139,7 @@ def run(
             help="--start 的方案、--attach 的 PID，或 --launch 交給遊戲的參數。",
         ),
     ] = None,
+    show_help: Annotated[bool, typer.Option("--help", is_eager=True, callback=_help, help="列出這份說明。")] = False,
 ) -> None:
     """RO Client 的自動遊玩外掛。沒有連接遊戲也可以模擬、重播和檢查設定。"""
     asked = {
@@ -111,7 +156,7 @@ def run(
     if len(modes) != 1:
         problem = f"{'、'.join(modes)} 不能同時使用" if modes else "沒有指定模式"
         raise program.Refused(
-            f"{problem}，請從 --start、--mock、--replay FILE、--validate、--launch、--attach、--connect FILE 選一個。"
+            f"{problem}，請從 --start、--mock、--replay 檔案、--validate、--launch、--attach、--connect 檔案 選一個。"
         )
     mode = modes[0]
 
@@ -179,22 +224,23 @@ def run(
         raise typer.Exit(_start(asked_for, headless=headless))
 
     if mode in LIVE:
-        from ro_agent.connect import settings_root
-        from ro_agent.launch import policy_file
         from ro_agent.live import AGAIN, LiveOptions, run_live
-        from ro_agent.policy import write as write_policy
 
         plan = None
         if launch:
             if client is None and lies_in:
                 client = SettingsFile(lies_in).client(profile)
-            plan = _plan(client, plugin_dir, instance or DEFAULT_INSTANCE, no_prefs, allow_active, rest or [])
-            if lies_in and not no_prefs:
-                plan = replace(plan, work=lies_in.work)
-            if home:
-                policy_path = policy_file(settings_root(), plan.instance)
-                write_policy(policy_path, home.settings, profile)
-                plan = replace(plan, policy=policy_path)
+            plan = _plan(
+                client,
+                plugin_dir,
+                instance or DEFAULT_INSTANCE,
+                rest or [],
+                profile=profile,
+                home=home,
+                own_prefs=not no_prefs,
+                allow_active=allow_active,
+                work=lies_in.work if lies_in and not no_prefs else None,
+            )
         live = LiveOptions(
             host_stdin=host_stdin,
             connect=connect,
@@ -218,7 +264,6 @@ def run(
 
     if validate and config_dir is None and home is None and not no_prefs:
         from ro_agent.connect import own_config_folder
-        from ro_agent.launch import PLUGIN_ID
 
         # The profiles a connected game would use: a player checks one by the name they gave it.
         own = own_config_folder(PLUGIN_ID)
@@ -238,7 +283,7 @@ def run(
         read_only=no_prefs,
     )
     if validate:
-        raise typer.Exit(_print(program.validate(options)))
+        raise typer.Exit(_print(program.validate(options, complain if has_terminal() else None)))
     if not headless and not has_terminal():
         raise program.Refused("這裡沒有終端機，不能開畫面。請加上 --headless。")
     if replay is not None:
@@ -263,10 +308,12 @@ def _start(options: StartOptions, *, headless: bool) -> int:
     def run(live: LiveOptions) -> int:
         return program.execute(run_live(live, screen=there and not headless, write=say))
 
+    failed = False
     try:
         code = starter.start(options, run, program.program_folder(), terminal=there)
     except (program.Refused, program.RunFailed, ConfigError, ConnectError, OSError) as error:
-        text = f"設定有誤：\n{error}" if isinstance(error, ConfigError) else str(error)
+        failed = True
+        text = f"設定有誤：\n{error}" if isinstance(error, ConfigError) else error_text(error)
         code = (
             error.code
             if isinstance(error, program.Refused)
@@ -282,7 +329,8 @@ def _start(options: StartOptions, *, headless: bool) -> int:
     if code == program.DIFFERENT:
         # start-agent.cmd takes 1 for a program that was killed: that is the code Task Manager leaves.
         code = program.USAGE
-    if there and options.plan is not None:
+    # Left from the menu, the player has read it all. An error may have come before there was a menu.
+    if there and (failed or options.plan is not None):
         with contextlib.suppress(EOFError, KeyboardInterrupt):
             input("\n按 Enter 關閉")
     return code
@@ -300,23 +348,49 @@ def _plan(
     client: Path | None,
     plugin_dir: Path | None,
     instance: str,
-    no_prefs: bool,
+    typed: Sequence[str],
+    *,
+    profile: str | None,
+    home: Home | None,
+    own_prefs: bool,
     allow_active: bool,
-    extra: Sequence[str],
+    work: Path | None,
 ) -> LaunchPlan:
-    from ro_agent.connect import ConnectError, settings_root
-    from ro_agent.launch import PLUGIN_ID, LaunchPlan, check_extra, check_instance, find_client, prepare_prefs
+    from ro_agent.connect import ConnectError
+    from ro_agent.home import SettingsFile
+    from ro_agent.launch import find_client, make_plan, plugin_folder
 
     installed = program.program_folder()
     try:
-        folder = (plugin_dir or installed.parent).resolve()
-        if not (folder / PLUGIN_ID / "plugin.json").is_file():
-            raise ConnectError(f"{folder} 裡沒有 {PLUGIN_ID}/plugin.json，請用 --plugin-dir 指定外掛資料夾")
-        words, name, path = check_extra(extra), check_instance(instance), find_client(client, installed)
-        prefs = None if no_prefs else prepare_prefs(settings_root(), name)
+        plugins, game = plugin_folder(plugin_dir, installed), find_client(client, installed)
+        book = SettingsFile(home) if home else None
+        return make_plan(
+            game,
+            plugins,
+            instance,
+            plan=profile,
+            home=home,
+            server=book.get("server", profile) if book else "",
+            game_args=book.get("game_args", profile) if book else (),
+            again=_logs_in_again(home, game, profile),
+            typed=typed,
+            allow_active=allow_active,
+            own_prefs=own_prefs,
+            work=work,
+        )
     except ConnectError as error:
         raise program.Refused(str(error)) from None
-    return LaunchPlan(path, folder, name, prefs, allow_active, extra=words)
+
+
+def _logs_in_again(home: Home | None, game: Path, profile: str | None) -> bool:
+    if home is None:
+        return True
+    loader = program.make_loader(program.Options(plans_dir=home.plans, book_file=home.settings, client=game))
+    try:
+        return loader.load(profile).settings.config.safety.login_again
+    except ConfigError:
+        # Told with all that is wrong once the game is there and knows its names.
+        return True
 
 
 def _ask(found: Sequence[Instance]) -> Instance | None:
@@ -348,7 +422,7 @@ def main(args: list[str] | None = None) -> None:
             # What the client reads goes into its log, which is UTF-8.
             stream.reconfigure(encoding="utf-8" if "--host-stdin" in given else None, errors="replace")
     try:
-        cli(given or ["--help"], prog_name="ro-agent")
+        code = cli(given or ["--help"], prog_name="ro-agent", standalone_mode=False)
     except program.Refused as refused:
         complain(str(refused))
         sys.exit(refused.code)
@@ -358,7 +432,13 @@ def main(args: list[str] | None = None) -> None:
     except program.RunFailed as failed:
         complain(str(failed))
         sys.exit(program.FAILED)
-    except Exception as error:
-        # Not left to Python: its exit code would be 1, which means "settings refused" here.
-        complain(f"執行失敗：{type(error).__name__}：{error}")
+    except typer.Abort:
         sys.exit(program.FAILED)
+    except Exception as error:
+        if (misused := _misused(error)) is not None:
+            complain(misused)
+            sys.exit(program.USAGE)
+        # Not left to Python: its exit code would be 1, which means "settings refused" here.
+        complain(f"執行失敗：{error_text(error)}")
+        sys.exit(program.FAILED)
+    sys.exit(code or program.OK)

@@ -107,6 +107,33 @@ public sealed class ItemScriptTests
         Assert.Null(m.Skill);
     }
 
+    [Theory]
+    [InlineData(8, 2)] // EQP_ACC_R (mmo.hpp:345)
+    [InlineData(128, 1)] // EQP_ACC_L
+    public void AnItemKnowsWhereItIsWorn(int pos, int luk)
+    {
+        // getitempos (script.cpp:26918), as RingofJupiter, Twin_Dragon_Ring_TH and Dragon_Zilant_Card ask
+        var f = new Fixture();
+        var r = f.Runner.Run(new ItemScriptContext(CharId, 32258, ItemScriptRunKind.Bonus,
+            ".@p = getitempos();\nif (.@p == EQP_ACC_L) bonus bLuk,1;\nif (.@p == EQP_ACC_R) bonus bLuk,2;", EquipItemId: 32258, EquipPos: pos));
+        Assert.Equal(RunStatus.Ended, r.Status);
+        Assert.Equal((SpLuk, luk), (f.Modifiers.Single().Type, f.Modifiers.Single().Values.Single()));
+        Assert.Empty(f.Log);
+    }
+
+    [Theory]
+    [InlineData(2114, 7)] // ELEMENTALID_AGNI_S .. of the scripts of Elemental_Spirits and the Dimension books
+    [InlineData(0, 0)] // without an elemental
+    public void AnItemKnowsTheElementalsClass(int cls, int luk)
+    {
+        var f = new Fixture(); // geteleminfo (script.cpp:24432)
+        f.Unit.Handlers["GetElemental"] = a => cls != 0 && (int)a[1]! == CharId
+            ? ApiResult<ElementalInfo>.Success(new ElementalInfo(3, 110_000_001, cls)) : (ApiResult<ElementalInfo>)ResultCode.NotFound;
+        f.Run(".@class_ = geteleminfo(ELEMINFO_CLASS);\nif (.@class_ == 2114) bonus bLuk,7;");
+        Assert.Equal(luk, f.Modifiers.Sum(m => m.Values.Single()));
+        Assert.Empty(f.Log);
+    }
+
     [Fact]
     public void UnknownSkillNameBonusIsSkipped()
     {

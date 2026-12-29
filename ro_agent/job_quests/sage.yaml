@@ -391,7 +391,7 @@ steps:
 - when: {quest: 2060}
   do: gather
   items:
-  - {item: 7049, count: 30, from: [{monster: 1074, map: hu_fild06, amount: 87, chance_pct: 2.5}, {monster: 1073, map: hu_fild06, amount: 35, chance_pct: 3.5}, {monster: 1495, map: um_fild01, amount: 40, chance_pct: 5}, {monster: 1498, map: um_fild01, amount: 16, chance_pct: 5}, {monster: 1073, map: cmd_fild07, amount: 34, chance_pct: 3.5}, {monster: 1074, map: cmd_fild07, amount: 34, chance_pct: 2.5}], shop: ~}
+  - {item: 7049, count: 30, from: [{monster: 1495, map: um_fild04, amount: 19, chance_pct: 5}, {monster: 1498, map: um_fild04, amount: 6, chance_pct: 5}, {monster: 1495, map: um_fild02, amount: 25, chance_pct: 5}, {monster: 1498, map: um_fild02, amount: 17, chance_pct: 5}, {monster: 1073, map: hu_fild06, amount: 35, chance_pct: 3.5}, {monster: 1074, map: hu_fild06, amount: 87, chance_pct: 2.5}], shop: ~}
   # 石頭沒有更好的打法：平均要一千隻左右，幾個小時。玩家可以自己去找氣功師，一次拿到 690 顆（每個角色只給一次）：
   #   gonryun (180,118)，對話框裡自稱 [宋茂斗]，選「有何不可？」。免費傳送師到得了。
   #   一轉職業要舉 690 顆（每顆重 3，共 2070）。法師負重上限是 2200 + STR×30，身上原有的重量要在 130 + STR×30 以下，
@@ -425,25 +425,7 @@ steps:
   gives: []
   next: {quest: 2051}
   source: sage.txt:2295-2358
-- when: {quest: 2062}
-  do: gather
-  items:
-  - item: 523              # 聖水；沒有一般商店，會掉的只有 Lv 138 的王
-    count: 1
-    from: []
-    shop: ~
-    by_hand: 商店沒有賣。請服事系的角色用天使之淚做一瓶，或跟其他玩家買，放進背包後按繼續
-  ways:
-  - 請服事放 天使之淚 做一瓶，或跟其他玩家買。最省事
-  - |
-    自己拿得到的路（要加入伊甸園、花 10000 zeny）：
-    1. prontera (124,76) 伊甸園傳送師，選「前往伊甸園。」到 moc_para01 (31,14)。
-    2. 沒加入過就找 (27,35) 秘書萊茵 伊貝努勒，選「加入伊甸園。」→「好，我要加入。」，會跳兩次文字輸入，填什麼都可以，拿到 22508。
-    3. 和 (47,39) 的門說話選「進去。」到 (106,14)；再找 (106,38) 的 NPC 選「前往伊甸園市集！」到 paramk (97,17)。
-    4. paramk (71,15) 海姆獵人，選「看看物品。」，市集商店買 7642 沾血硬幣 1 枚，10000 zeny。每天全伺服器只有 1 枚，星期三休息。
-    5. 免費傳送師到 xmas，找 (240,291) 黃金手比利，選「聖水（1 枚硬幣）」→「購買」換聖水。負重要剩 1000 以上。
-    出處：npc/re/quests/eden/eden_common.txt:28-130、216-240、320-342；npc/re/merchants/eden_market.txt:42、534-560；npc/re/merchants/HorrorToyFactory_merchants.txt:12-66
-    unsure: 沒有實測；步驟 3 兩個 NPC 和 paramk 的 client 顯示沒有確認
+- {part: holy_water, when: {quest: 2062}}
 
 # ---- 論文（三條線共用 2051） ----
 - when: {quest: 2051, has: {916: 1, 919: 1, 1019: 1, 1024: 1, 713: 1}}
@@ -514,6 +496,6 @@ hard: |
   1. 實技考的第 3 回合要在 60 秒內找到並殺掉 1179，旁邊四隻同名的 1185 不算。用怪物編號選目標；牠隱匿時用火狩（10）照。
      沒學火狩的法師只能等牠自己靠過來。
   2. 研究題目隨機三選一，不能重抽。歷史最快（買一片 12000 的樹葉），生物要連收兩輪共 30 個材料，
-     物理要 30 個石頭（打幾個小時）和 1 個聖水（agent 拿不到，會停下來請玩家準備）。
+     物理要 30 個石頭和 1 個聖水（來源見 parts/holy_water.yaml）。
   3. 任務紀錄分不出 2054 的兩組材料、也分不出 2051 是哪一科：前者記教授說過的話，後者記剛才跟誰說話，忘了都會重問。
   1550 書只給一次，拿到後不會賣也不會存倉。生物線的材料、607/608/610 不會被收走，可以轉職後再賣。

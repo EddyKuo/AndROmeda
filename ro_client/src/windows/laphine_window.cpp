@@ -102,7 +102,7 @@ void LaphineSysWindow::refresh(const WindowContext& ctx) {
     auto& out = panel.begin(ctx.text, w, h, "拉菲因合成", ctx.name(st.synthesis_box));
     int y = title_h + 6;
     if (!box) {
-        panel.label(ctx.text, pad, y, "客戶端資料沒有這個合成箱（shop_enchant_db.tsv）", shop_ui::red);
+        panel.label(ctx.text, pad, y, "客戶端資料沒有這個合成箱", shop_ui::red);
         return;
     }
     for (const auto& line : Panel::wrap(ctx.text, "需要：" + box->text, w - 2 * pad, 12)) {
@@ -232,7 +232,7 @@ void LaphineUpgWindow::refresh(const WindowContext& ctx) {
     auto& out = panel.begin(ctx.text, w, h, "拉菲因升級", ctx.name(st.upgrade_box));
     int y = title_h + 6;
     if (!box) {
-        panel.label(ctx.text, pad, y, "客戶端資料沒有這個升級箱（shop_enchant_db.tsv）", shop_ui::red);
+        panel.label(ctx.text, pad, y, "客戶端資料沒有這個升級箱", shop_ui::red);
         return;
     }
     for (const auto& line : Panel::wrap(ctx.text, "對象：" + box->text, w - 2 * pad, 12)) {

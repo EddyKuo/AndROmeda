@@ -3,9 +3,7 @@
 // pc_delitem 6123-6160, pc_equipitem (equip positions, look changes),
 // pc_unequipitem; packets from clif.cpp clif_additem 2837, clif_delitem 2916,
 // clif_equipitemack 4311, clif_unequipitemack 4337.
-// Not ported yet: item job/class restrictions (pc_isequip checks level, gender,
-// broken and ammo only), rental items, auto-equip, combos and card equip scripts,
-// equip switch, bind-on-equip notification, shadow gear position picking.
+// Left out: itemdb_isNoEquip (db/re/item_noequip.txt: what may not be worn or used on a kind of map, docs 426 §7.3).
 using RoServer.Core.Data;
 using RoServer.Core.Status;
 using RoServer.Core.Units;
@@ -130,6 +128,18 @@ public static class InventoryOps
 
     public static int Count(Player p, int nameId) => p.Inventory.Where(i => i.NameId == nameId).Sum(i => i.Amount);
 
+    /// <summary>
+    /// The stacks of an item in the order a script takes them (buildin_delitem_search, script.cpp:8415-8565): first what is
+    /// not worn, not refined and has no cards (nor a maker's name), then the rest; each by its slot. So the weapon in the
+    /// hand is not handed in while a plain one is in the bag.
+    /// </summary>
+    public static List<InventoryItem> TakeOrder(Player p, GameData data, int nameId)
+    {
+        var egg = data.Items.Get(nameId)?.Type == ItemType.PetEgg; // an egg's cards are the pet in it: not looked at
+        bool Plain(InventoryItem i) => i.Equip == 0 && i.Refine == 0 && (egg || i.Cards.All(c => c == 0));
+        return p.Inventory.Where(i => i.NameId == nameId).OrderBy(i => Plain(i) ? 0 : 1).ThenBy(i => i.Index).ToList();
+    }
+
     // db/re/skill_db.yml ids
     private const int AsLeft = 133, AsVenomKnife = 1004;
     // clif.hpp:597 and the PACKETVER 20260219 branch at clif.hpp:634
@@ -193,7 +203,7 @@ public static class InventoryOps
 
     // Ported from rathena src/map/pc.cpp:1771-1792 and itemdb.cpp:3201-3229 (itemdb_jobid2mapid) (commit 1c33058), GPL-3.0
     /// <summary>pc_job_can_use_item: the item's class_base bit for the player's first job, in the 2-1 / 2-2 / base row.</summary>
-    private static bool JobCanUse(Player p, GameData data, ItemData d)
+    internal static bool JobCanUse(Player p, GameData data, ItemData d)
     {
         if (d.Jobs is null) return true;
         var classBase = new ulong[3];
@@ -216,7 +226,7 @@ public static class InventoryOps
 
     // Ported from rathena src/map/pc.cpp:1804-1842 (RENEWAL branch) (commit 1c33058), GPL-3.0
     /// <summary>pc_isItemClass: item->class_upper against normal / trans / baby / third / fourth.</summary>
-    private static bool IsItemClass(Player p, GameData data, ItemData d)
+    internal static bool IsItemClass(Player p, GameData data, ItemData d)
     {
         var c = data.Jobs.Get(p.Character.Class)?.MapId ?? 0;
         var u = d.ClassUpper;
@@ -384,6 +394,13 @@ public static class InventoryOps
             worn.Equip = 0;
         }
         Skills.AssassinCrossSkills.Unequipped(p, data, pos); // SC_EDP ends with the weapon (pc.cpp:12436-12440)
+        // status_db.removeByStatusFlag: SCF_REMOVEONUNEQUIP, ..WEAPON (endows, Aura Blade, Enchant Poison ...), ..ARMOR (pc.cpp:12457-12489)
+        if (p.Map is { } smap && !p.Sc.Empty)
+        {
+            EndByFlag(smap, p, data, "RemoveOnUnequip");
+            if ((pos & (uint)EquipPos.Arms) != 0 && data.Items.Get(it.NameId) is { Type: ItemType.Weapon }) EndByFlag(smap, p, data, "RemoveOnUnequipWeapon");
+            if ((pos & (uint)EquipPos.Armor) != 0) EndByFlag(smap, p, data, "RemoveOnUnequipArmor");
+        }
         // On ammo change: SC_P_ALTER ends; the bullet check is always true in rathena (pc.cpp:12491-12493)
         if (p.Map is { } amap && data.Items.Get(it.NameId) is { Type: ItemType.Ammo })
             Status.StatusChange.End(amap, p, Skills.RebellionSc.PAlter);
@@ -395,6 +412,13 @@ public static class InventoryOps
         }
         if (script) EquipScripts.Run(p, data, it, equip: false); // OnUnEquip script last (pc.cpp:12357-12382)
         return true;
+    }
+
+    /// <summary>StatusDatabase::removeByStatusFlag: every status with the flag ends.</summary>
+    private static void EndByFlag(World.MapInstance map, Player p, GameData data, string flag)
+    {
+        foreach (var e in p.Sc.All.ToList())
+            if (data.StatusChanges.Get(e.Type)?.Flags.Contains(flag) == true) Status.StatusChange.End(map, p, e.Type);
     }
 
     /// <summary>clif_arrowequip (clif.cpp:4203-4216): EFST_CLIENT_ONLY_EQUIP_ARROW, then ZC_EQUIP_ARROW with the ammo's index;

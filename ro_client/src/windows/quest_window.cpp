@@ -1,5 +1,8 @@
 #include "windows/quest_window.hpp"
 
+#include "locale/message_texts.hpp"
+#include "windows/item_tooltip.hpp" // strip_links
+
 #include <algorithm>
 #include <cctype>
 #include <ctime>
@@ -64,6 +67,14 @@ int tab_of(const QuestEntry& quest, std::uint32_t now) {
 
 } // namespace
 
+// What twRO left in English in its quests ("The Sign", "# Note_01").
+static std::string quest_text(const std::string& text) {
+    constexpr std::string_view note = "# Note_", chinese = "# 筆記_";
+    auto out = message_texts::in_chinese(text);
+    for (auto at = out.find(note); at != std::string::npos; at = out.find(note, at)) out.replace(at, note.size(), chinese);
+    return out;
+}
+
 std::size_t QuestDb::load(const std::filesystem::path& file) {
     std::ifstream in(file, std::ios::binary);
     if (!in) return 0;
@@ -75,9 +86,9 @@ std::size_t QuestDb::load(const std::filesystem::path& file) {
         while (std::getline(split, field, '\t')) fields.push_back(field);
         if (fields.size() < 2) continue;
         Info info;
-        info.title = strip_colours(fields[1]);
-        if (fields.size() > 2) info.summary = strip_colours(fields[2]);
-        if (fields.size() > 3) info.description = strip_colours(unescape(fields[3]));
+        info.title = quest_text(strip_colours(fields[1]));
+        if (fields.size() > 2) info.summary = quest_text(strip_colours(fields[2]));
+        if (fields.size() > 3) info.description = quest_text(strip_colours(unescape(fields[3])));
         if (fields.size() > 4) info.base_exp = fields[4];
         if (fields.size() > 5) info.job_exp = fields[5];
         if (fields.size() > 6) info.npc = fields[6];
@@ -163,8 +174,9 @@ void QuestWindow::refresh(const WindowContext& ctx, const QuestDb& db, std::uint
     if (quest) {
         const auto* info = db.find(quest->id);
         line(info && !info->title.empty() ? info->title : "任務 " + std::to_string(quest->id), gold);
+        // <NAVI>[name]<INFO>map,x,y</INFO></NAVI> and the like: the name alone (the quest helper has the link).
         if (info && !info->summary.empty()) {
-            for (const auto& l : Panel::wrap(ctx.text, info->summary, window_w - 2 * pad)) line(l, white);
+            for (const auto& l : Panel::wrap(ctx.text, item_tooltip::strip_links(info->summary), window_w - 2 * pad)) line(l, white);
         }
         for (const auto& o : quest->objectives) {
             std::string target = o.mob_name.empty() ? "目標" : o.mob_name;
@@ -181,9 +193,9 @@ void QuestWindow::refresh(const WindowContext& ctx, const QuestDb& db, std::uint
                  dim);
         }
         if (info && !info->description.empty()) {
-            for (const auto& l : Panel::wrap(ctx.text, info->description, window_w - 2 * pad)) line(l, dim);
+            for (const auto& l : Panel::wrap(ctx.text, item_tooltip::strip_links(info->description), window_w - 2 * pad)) line(l, dim);
         }
-        if (!info) line("（quest_db.tsv 裡沒有這個任務的說明）", dim);
+        if (!info) line("（沒有這個任務的說明）", dim);
     }
 }
 

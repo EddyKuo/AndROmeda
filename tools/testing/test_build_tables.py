@@ -16,9 +16,10 @@ class BuildTables(unittest.TestCase):
         self.addCleanup(temporary.cleanup)
         self.dist = Path(temporary.name).resolve() / "a folder/dist"
         self.tables = self.dist / "data/tables"
-        for folder in ("tools/datagen", "tools/testing", "data/tables"):
+        for folder in ("tools/datagen", "tools/testing", "tools/twro_text", "data/tables"):
             (self.dist / folder).mkdir(parents=True)
         (self.dist / "ro_client.exe").write_text("")
+        (self.dist / "tools/twro_text/own_names.py").write_text("")
         for name in ("mob_db.yml", "skill_db.yml", "item_db_equip.yml"):
             file = self.dist.parent / "upstream/rathena/db/re" / name
             file.parent.mkdir(parents=True, exist_ok=True)

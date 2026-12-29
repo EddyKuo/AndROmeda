@@ -405,6 +405,8 @@ public sealed class GameData
     public JobNoEnterMap NoEnterMap { get; init; } = JobNoEnterMap.Empty;
     /// <summary>db/mob_summon.yml: the random monster groups (mob_get_random_id).</summary>
     public MobSummonDb MobSummon { get; init; } = MobSummonDb.Empty;
+    /// <summary>db/map_drops.yml: what monsters drop on a map beside their own drops (Data/MapDropDb.cs).</summary>
+    public MapDropDb MapDrops { get; init; } = MapDropDb.Empty;
     /// <summary>db/re/mob_skill_db.txt and db/mob_chat_db.yml (Data/MobSkillDb.cs): monster skills and chat lines.</summary>
     public MobSkillDb MobSkills { get; init; } = MobSkillDb.Empty;
     /// <summary>db/abra_db.yml: the Hocus-Pocus skills (Data/AbraDb.cs).</summary>
@@ -465,21 +467,23 @@ public sealed class GameData
     /// <summary>Where the data was read from (@reloadbarterdb reads npc/barters.yml again); null for data made in tests.</summary>
     public RathenaPaths? Paths { get; init; }
 
-    public static GameData Load(RathenaPaths paths)
+    /// <param name="ownBattleConf">Battle settings of this server alone (ServerConfig.BattleConf).</param>
+    public static GameData Load(RathenaPaths paths, IReadOnlyDictionary<string, string>? ownBattleConf = null)
     {
         var items = ItemDb.Load(paths);
         var jobs = JobDb.Load(paths);
         var refine = RefineDb.Load(paths);
-        var battle = BattleConfig.Load(paths);
+        var battle = BattleConfig.Load(paths, ownBattleConf);
         var weaponTypes = RathenaConstants.WeaponTypes(paths);
         var sizeFix = SizeFixDb.Load(paths, weaponTypes);
         var maps = MapCache.Load(paths);
-        var mobs = MobDb.Load(paths, items, battle);
-        var spawns = NpcFiles.Spawns(paths, NpcFiles.List(paths), mobs, maps, battle);
         var randomOptions = RandomOptionDb.Load(paths);
+        var mobs = MobDb.Load(paths, items, battle, randomOptions);
+        var spawns = NpcFiles.Spawns(paths, NpcFiles.List(paths), mobs, maps, battle);
         var itemGroups = ItemGroupDb.Load(paths, items, randomOptions);
         var itemUi = ItemUiDb.Load(paths, items, randomOptions, itemGroups);
         var skills = SkillDb.Load(paths, items);
+        var statusChanges = StatusDb.Load(paths, skills);
         var pets = PetDb.Load(paths, mobs, items);
         MobAvailDb.Load(paths, mobs, items, pets, jobs, battle, Console.Error.WriteLine); // mob_load 7214: after mob_db and pet_db
         return new GameData
@@ -490,7 +494,7 @@ public sealed class GameData
             Jobs = jobs,
             Refine = refine,
             Battle = battle,
-            Status = new Status.StatusCalcPort(jobs, items, refine, battle) { WeaponTypes = weaponTypes, SizeFix = sizeFix, RandomOptions = itemUi.RandomOptions, EnchantGrades = itemUi.EnchantGrades },
+            Status = new Status.StatusCalcPort(jobs, items, refine, battle) { WeaponTypes = weaponTypes, SizeFix = sizeFix, RandomOptions = itemUi.RandomOptions, EnchantGrades = itemUi.EnchantGrades, Statuses = statusChanges },
             AttrFix = AttrFixDb.Load(paths),
             SizeFix = sizeFix,
             Char = CharConf.Load(paths, maps.ContainsKey, id => items.Get(id) is not null, m => Console.Error.WriteLine($"char settings: {m}")),
@@ -507,6 +511,7 @@ public sealed class GameData
             Castles = CastleDb.Load(paths, maps.ContainsKey, mapSize: m => maps.TryGetValue(m, out var c) ? (c.Width, c.Height) : null), // guild.cpp:393-424
             NoEnterMap = JobNoEnterMap.Load(paths, jobs, RathenaConstants.Jobs(paths)),
             MobSummon = MobSummonDb.Load(paths, mobs),
+            MapDrops = MapDropDb.Load(paths, items, mobs, randomOptions, maps.ContainsKey, Console.Error.WriteLine), // map_drop_db.load (mob.cpp:7216)
             MobSkills = MobSkillDb.Load(paths, mobs, skills, battle),
             Abra = AbraDb.Load(paths, skills),
             MagicMushroom = MagicMushroomDb.Load(paths, skills),
@@ -523,7 +528,7 @@ public sealed class GameData
             CashShop = RoServer.Core.Economy.CashShopDb.Load(paths, items, m => Console.Error.WriteLine($"cash shop: {m}")),
             Skills = skills,
             SkillTree = SkillTreeDb.Load(paths, skills, jobs),
-            StatusChanges = StatusDb.Load(paths, skills),
+            StatusChanges = statusChanges,
             Produce = ProduceDb.Load(paths, items),
             SkillDamage = SkillDamageDb.Load(paths, skills, Console.Error.WriteLine),
             Reputation = ReputationDb.Load(paths),

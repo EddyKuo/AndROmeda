@@ -7,9 +7,9 @@ from pathlib import Path
 import pytest
 from quest_world import HUNTER, PRESETS, ROOM_STEP, START_CELL, step_of
 
-from ro_agent.behavior.job_quest.arena import MARGIN, _floor
-from ro_agent.behavior.job_quest.floor import Floor, between, reaches
-from ro_agent.config import job_quests, routes
+from ro_agent.behavior.job_quest.arena import MARGIN
+from ro_agent.behavior.job_quest.floor import Floor, line_of_fire, reaches
+from ro_agent.config import job_quests, plan_name
 from ro_agent.config.catalog import JsonCatalog
 from ro_agent.config.loader import FileProfileLoader
 from ro_agent.config.profile import ConfigError, LoadedProfile
@@ -38,6 +38,9 @@ def test_every_material_can_be_found_somewhere_and_its_settings_load(loader: Fil
             shopping = loader.load(job_quests.gather_name("小弓＠弓箭單人練功1", quest, step, item, None))
             town = shopping.settings.config.town_service
             assert (town.more_shops if item.shop.menu else [town.shop_npc]) == [item.shop.place], item
+            # Else it is asked for all that is not sold elsewhere. Seen live: a swordman stood at the gate of the Eden
+            # market, where only who has a pass is let in, for magnifiers.
+            assert town.goods[" ".join(item.shop.place.split())][item.item] == item.shop.price, item
             # Under the name that the presets have for it, if they have one.
             rows = shopping.settings.items.supplies.items()
             supplies = {id_of(shopping.names, "item", ref): row for ref, row in rows}
@@ -56,6 +59,8 @@ def test_every_material_can_be_found_somewhere_and_its_settings_load(loader: Fil
             assert all((rules.get(mob) or rules[name]).policy == "attack" for mob, name in place.hunt)
             banned = {str(ref) for ref in profile.settings.monsters.ignore_list}
             assert not banned & {text for mob, name in place.hunt for text in (str(mob), name)}
+            if place.fly:
+                assert config.teleport_search.enabled and profile.settings.monsters.default_policy == "retaliate"
             if item.quest:
                 # Only one of them may be there: from place to place, and no blow for what is met on the way.
                 assert config.teleport_search.enabled and profile.settings.monsters.default_policy == "retaliate"
@@ -65,6 +70,24 @@ def test_every_material_can_be_found_somewhere_and_its_settings_load(loader: Fil
             assert (supply.min, supply.keep, supply.buy_to) == (0, item.count, 0)
 
 
+def test_nobody_is_sent_where_he_cannot_hunt() -> None:
+    """Prisons and pyramids full of monsters for a third job, and maps of which the warper opens only a corner: found
+    with tools/datagen/compare_agent_materials.py."""
+    closed = {"gl_prison", "gl_prison1", "nameless_n", "alde_dun01", "lou_dun02", "gon_dun03", "moc_pryd06"}
+    quests = job_quests.read(PRESETS).values()
+    sent = {place.map for quest in quests for step in quest.steps for item in step.items for place in item.places}
+    assert len(sent) > 50 and not sent & closed
+
+
+def test_what_the_eden_market_sells_has_the_way_into_it() -> None:
+    """Three talks: to join, at the door, and with whoever takes us on. Nothing else says that no warp leads in."""
+    quests = job_quests.read(PRESETS).values()
+    shops = [item.shop for quest in quests for step in quest.steps for item in step.items if item.shop is not None]
+    ways = {tuple(step.npcs[0] for step in shop.way_in) for shop in shops if shop.map == "paramk"}
+    assert ways == {(("moc_para01", 27, 35), ("moc_para01", 47, 39), ("moc_para01", 106, 38))}
+    assert not any(shop.way_in for shop in shops if shop.map != "paramk")
+
+
 def test_the_name_of_the_settings_goes_there_and_back(loader: FileProfileLoader) -> None:
     quest, step, item = PLACES[0]
     for base in ("小弓", "小弓＠弓箭單人1"):
@@ -72,7 +95,7 @@ def test_the_name_of_the_settings_goes_there_and_back(loader: FileProfileLoader)
         assert job_quests.is_gathering(name) and job_quests.without_gathering(name) == base
         assert job_quests.gather_name(name, quest, step, item, 1) == job_quests.gather_name(base, quest, step, item, 1)
     with pytest.raises(ConfigError):
-        loader.load(f"小弓{routes.MARK}{job_quests.GATHER}獵人4002：沒有的東西1")
+        loader.load(f"小弓{plan_name.MARK}{plan_name.GATHER}獵人4002：沒有的東西1")
 
 
 def test_the_kinds_of_one_map_are_hunted_together() -> None:
@@ -81,6 +104,15 @@ def test_the_kinds_of_one_map_are_hunted_together() -> None:
     kinds = [item.item for item in step.items]
     hunted = [[mob for mob, _ in _all_there(step, item, item.places[0])] for item in step.items]
     assert hunted == [kinds[n:] for n in range(4)], "what is done already is left alone"
+
+
+def test_both_stones_of_the_warlock_are_looked_for_by_wing() -> None:
+    """Twenty each among 162 others. Seen live: ten minutes on foot brought four nagas, a golem, 26 others."""
+    step = next(step for step in job_quests.read(PRESETS)["咒術士"].steps if step.do == "gather")
+    naga, golem = step.items
+    assert all(place.fly for item in step.items for place in item.places)
+    assert [mob for mob, _ in _all_there(step, naga, naga.places[0])] == [2047, 2049]
+    assert [mob for mob, _ in _all_there(step, golem, golem.places[0])] == [2049]
 
 
 def test_the_quest_is_in_a_snapshot(loader: FileProfileLoader) -> None:
@@ -95,11 +127,11 @@ def test_every_state_of_the_quest_log_has_a_step() -> None:
 
 
 def cells(floor: Floor, start: Cell, way: list[Cell]) -> list[Cell]:
-    return [cell for a, b in zip([start, *way], way, strict=False) for cell in (*between(a, b), b)]
+    return [cell for a, b in zip([start, *way], way, strict=False) for cell in (a, *line_of_fire(a, b), b)]
 
 
 def test_no_way_in_the_arena_touches_a_trap() -> None:
-    floor, reach = _floor(ARENA), 9 - MARGIN
+    floor, reach = Floor.of(ARENA["floor"]), 9 - MARGIN
     assert floor.safe(START_CELL) and any("x" in row for row in floor.rows)
     stands: list[Cell] = [START_CELL]
     for x, y in ARENA["seen_at"]:

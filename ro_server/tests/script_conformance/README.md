@@ -5,7 +5,7 @@
 ## 內容
 
 - `scripts_conformance.conf` — 列出所有測試 NPC。rAthena 透過 `ro_server/docker/conformance/map_conf.txt` 的 `import:` 讀它。
-- 16 個測試檔：
+- 17 個測試檔：
 
 | 檔案 | 檢查的指令 |
 | --- | --- |
@@ -24,6 +24,7 @@
 | `sleep.txt` | `sleep`、`sleep2` |
 | `warp.txt` | `warp` |
 | `rand.txt` | `rand` |
+| `recalculatestat.txt` | `recalculatestat`，以及讀變數的 `bonus_script` |
 
 每個檔開頭有四行 `//!` 標頭：
 

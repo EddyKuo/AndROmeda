@@ -1,14 +1,16 @@
 #!/usr/bin/env python3
 """Builds ro_agent/src/ro_agent/rules/needs_table.py: what the server asks for before it casts a skill, besides SP and
-the kind of weapon (rules/gear_table.py has that): a shield, a cart, a mount or a falcon, a state of ours, spirit spheres,
-the ammunition that is worn, and what is used up (docs/2-dev/26-agent/265 §4.6).
+the kind of weapon (rules/gear_table.py has that): a shield, a cart, a mount or a falcon, a state of ours, spheres of
+the spirit, the ammunition that is worn, and what is used up (docs/2-dev/26-agent/265 §4.6). And which of the skills for
+the ground or around oneself hurt at once, and whose cast no blow breaks off.
 
   python tools/datagen/build_agent_needs.py --rathena upstream/rathena
   python tools/datagen/build_agent_needs.py --rathena upstream/rathena --check
 
-Read at build time: skill_db.yml (Requires, Flags), status.yml, item_db_etc.yml and the numbers of the states in
-src/map/status.hpp of rAthena. ro_server reads the same skill_db. Only numbers are taken over. What the code of a single
-skill asks for besides stands in rules/needs.py. It writes tests/unit/config/skill_kinds.json too.
+Read at build time: skill_db.yml (Requires, Flags), status.yml, item_db_*.yml and the numbers of the states in
+src/map/status.hpp of rAthena, and item_db.yml of ro_server's import folder (agent_items.py). ro_server reads the same
+skill_db. Only numbers are taken over. What the code of a single skill asks for besides stands in rules/needs.py. It
+writes tests/unit/config/skill_kinds.json too.
 """
 
 from __future__ import annotations
@@ -19,6 +21,8 @@ import sys
 from pathlib import Path
 from typing import Any
 
+from agent_items import items, numbers
+from agent_stamps import finish, watch
 from build_agent_bows import ROOT
 from rank_hunting_spots import body
 
@@ -37,6 +41,24 @@ UNSEEN = {"Move_Enable", "Water", "Recover_Weight_Rate", "Elementalspirit", "Ele
 THINGS = {"Shield", "Cart", "Falcon", "Wug", "Riding", "Ridingdragon", "Mado"}
 # Skills of players; those of monsters, guilds, homunculi and mercenaries have other numbers.
 PLAYERS = range(1, 8000)
+# Is over so soon that all of it is one wave.
+ONE_WAVE_MS = 500
+# By the database these hurt at once as well. Their code does otherwise (src/map/skill.cpp, src/map/skills/).
+NOT_AT_ONCE = {
+    61,  # Auto Counter, 139 Poison React, 1006 Sight Blaster, 2242 Warg Dash, 5286 Dancing Knife: a stance first
+    139,
+    1006,
+    2242,
+    5286,
+    2034,  # Phantom Menace, 2246 Sensitive Keen: only who is hidden
+    2246,
+    2559,  # Quick Draw Shot, 5437 Hogogong Strike, 5205 Servant Weapon: Demolition: only who was marked before
+    5437,
+    5205,
+    3008,  # Rapid Throw: a matter of luck
+    5215,  # Destructive Hurricane, 5225 Crystal Impact: with Climax some levels do something else
+    5225,
+}
 
 
 def states(rathena: Path) -> dict[str, int]:
@@ -52,15 +74,11 @@ def states(rathena: Path) -> dict[str, int]:
     return {row["Status"].casefold(): found[row["Icon"]] for row in rows if found.get(row.get("Icon", ""), 0) > 0}
 
 
-def items(rathena: Path) -> tuple[dict[str, int], dict[int, str]]:
+def things(rathena: Path) -> tuple[dict[str, int], dict[int, str]]:
     """(database name to number; the kind of each ammunition)."""
-    names, ammo = {}, {}
-    for name in ("etc", "usable", "equip"):
-        for row in body(rathena / f"db/re/item_db_{name}.yml"):
-            names[row["AegisName"].casefold()] = row["Id"]
-            if row.get("Type") == "Ammo":
-                ammo[row["Id"]] = row.get("SubType", "")
-    return names, dict(sorted(ammo.items()))
+    rows = items(rathena)
+    ammo = {number: row.get("SubType", "") for number, row in rows.items() if row.get("Type") == "Ammo"}
+    return {name.casefold(): number for name, number in numbers(rows).items()}, ammo
 
 
 def by_level(value: Any, most: int) -> tuple[int, ...]:
@@ -88,9 +106,33 @@ def used_up(rows: list[dict[str, Any]], names: dict[str, int], most: int) -> tup
     return (found[0],) if len(set(found)) == 1 else tuple(found)
 
 
+def at_once(row: dict[str, Any]) -> bool:
+    """Whether a skill for the ground or around oneself hurts whoever stands there the moment it is cast. Traps, walls,
+    buffs and storms of many waves do not: that nothing is seen of those at first says nothing."""
+    aimed, flags, unit = row.get("TargetType"), row.get("Flags") or {}, row.get("Unit")
+    if aimed not in {"Ground", "Self"} or not hits(row) or "Type" not in row or flags.get("IsNpc"):
+        return False
+    if row["Id"] in NOT_AT_ONCE:
+        return False
+    if unit is not None:
+        lasts = longest(row.get("Duration1"), "Time")
+        return unit["Id"] == "Dummyskill" and lasts <= min(ONE_WAVE_MS, longest(unit.get("Interval"), "Time"))
+    # The next blow of a combo needs no target: it goes to the one before. Whom else would it hit?
+    return aimed == "Ground" or bool(row.get("SplashArea")) or bool(flags.get("NoTargetSelf"))
+
+
+def longest(value: Any, key: str) -> int:
+    return max((int(each[key]) for each in value), default=0) if isinstance(value, list) else int(value or 0)
+
+
+def hits(row: dict[str, Any]) -> bool:
+    aimed = row.get("TargetType", "Passive") in {"Attack", "Ground", "Self"}
+    return aimed and "Hit" in row and not (row.get("DamageFlags") or {}).get("NoDamage")
+
+
 def build(rathena: Path) -> str:
-    status, (names, ammo) = states(rathena), items(rathena)
-    rows, on_mado, on_warg = [], [], []
+    status, (names, ammo) = states(rathena), things(rathena)
+    rows, on_mado, on_warg, soon, steady = [], [], [], [], []
     for row in sorted(body(rathena / "db/re/skill_db.yml"), key=lambda r: r["Id"]):
         skill, asks, most = row["Id"], row.get("Requires") or {}, row.get("MaxLevel", 1)
         if skill not in PLAYERS:
@@ -98,6 +140,11 @@ def build(rathena: Path) -> str:
         flags = row.get("Flags") or {}
         on_mado += [skill] if flags.get("AllowOnMado") else []
         on_warg += [skill] if flags.get("AllowOnWarg") else []
+        soon += [skill] if at_once(row) else []
+        # Without the word a blow breaks it off (skill.cpp, SkillDatabase::parseBodyNode).
+        steady += (
+            [skill] if row.get("CastCancel") is False and (row.get("CastTime") or row.get("FixedCastTime")) else []
+        )
         state, told = asks.get("State", ""), []
         if state in STANCES:
             told.append(tuple(sorted(status[name.casefold()] for name in STANCES[state])))
@@ -145,7 +192,11 @@ def build(rathena: Path) -> str:
         f"AMMO: Mapping[int, str] = {{\n{kinds}}}\n\n"
         "# On a madogear, or on the back of a warg, no other skill works.\n"
         f"ON_MADO = frozenset(\n    {{\n{numbers(on_mado)}    }}\n)\n"
-        f"ON_WARG = frozenset(\n    {{\n{numbers(on_warg)}    }}\n)\n"
+        f"ON_WARG = frozenset(\n    {{\n{numbers(on_warg)}    }}\n)\n\n"
+        "# Cast on the ground or around oneself, and whoever stands there is hurt at once.\n"
+        f"AT_ONCE = frozenset(\n    {{\n{numbers(soon)}    }}\n)\n\n"
+        "# The cast goes on whatever strikes us.\n"
+        f"STEADY = frozenset(\n    {{\n{numbers(steady)}    }}\n)\n"
     )
 
 
@@ -155,28 +206,20 @@ def kinds(rathena: Path) -> str:
     for row in body(rathena / "db/re/skill_db.yml"):
         if row["Id"] not in PLAYERS:
             continue
-        flags = row.get("DamageFlags") or {}
-        aimed = row.get("TargetType", "Passive")
-        hits = aimed in {"Attack", "Ground", "Self"} and "Hit" in row and not flags.get("NoDamage")
-        kind = "passive" if aimed == "Passive" else "attack" if hits else "other"
+        kind = "passive" if row.get("TargetType", "Passive") == "Passive" else "attack" if hits(row) else "other"
         rows.append(f'  "{row["Name"]}": [{row["Id"]}, "{kind}"]')
     return "{\n" + ",\n".join(rows) + "\n}\n"
 
 
 def main() -> int:
+    watch()
     parser = argparse.ArgumentParser(description="Builds rules/needs_table.py of ro_agent")
     parser.add_argument("--rathena", type=Path, required=True)
     parser.add_argument("--check", action="store_true", help="only tell whether the file is up to date")
     args = parser.parse_args()
     made = {TABLE: build(args.rathena), KINDS: kinds(args.rathena)}
-    if args.check:
-        stale = [str(out) for out, text in made.items() if not out.is_file() or out.read_text(encoding="utf-8") != text]
-        print(f"stale: {', '.join(stale)}" if stale else "up to date")
-        return int(bool(stale))
-    for out, text in made.items():
-        out.write_text(text, encoding="utf-8", newline="\n")
-        print(f"{out}: {len(text) // 1024} KiB")
-    return 0
+    done = ", ".join(f"{out.name}: {len(text) // 1024} KiB" for out, text in made.items())
+    return finish(made, args.rathena, args.check, done)
 
 
 if __name__ == "__main__":

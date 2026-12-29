@@ -1,0 +1,214 @@
+# 禁咒魔導士：魔法師、巫師、超魔導師、咒術士、禁咒魔導士。格式見 README.md。
+#
+# 順序的想法：60 級以前全拿伊甸園任務送的，不花錢，錢留著付轉生的 1,285,000。
+# 60 到 119 級沒有更好的魔杖：商店最貴的才魔攻 120。120 級起打精靈魔杖，165 級起打緋紅色魔杖。
+# 215 級起去炎魔洞穴三樓拿三件熔岩獸皮，三種怪都在那張圖。每隻 118 萬 HP，200 級剛轉四轉、技能還沒點時打不動（樞機主教實測）。
+# 沒有寫的：幻影裝備（要先把有洞的底材精煉到 +9，再交幻影石）、100 級四色法袍和法球（0.05% 以下）、王掉的裝備。
+career: 禁咒魔導士
+shared:                   # shared/ 裡大家共用的目標
+  - noblesse_magic
+  - zombie_hat
+goals:
+  # ---- 武器 ----
+  - from: 12
+    until: 25
+    slot: right_hand
+    item: 1607          # 智慧魔杖[2]
+    get:
+      - { buy: true, zeny: 9500 }
+    why: 魔攻 70、INT +2，學院發的手杖只有一半。9,500 Zeny，吉芬魔杖店（rAthena item_db_equip.yml、npc/merchants/shops.txt）
+  - from: 26
+    until: 39
+    slot: right_hand
+    item: 1650          # P.魔杖Ⅰ
+    get:
+      - { quest: 伊甸園訓練二 征服殭屍洞 }
+      - { quest: 伊甸園訓練二 征服螞蟻地獄 }
+    why: 魔攻 125，比商店最貴的生存的魔杖（85,000，魔攻 120）還高，不用錢（rAthena npc/re/quests/quests_eden.txt）
+  - from: 40
+    until: 59
+    slot: right_hand
+    item: 1651          # P.魔杖 Ⅱ
+    get:
+      - { quest: 伊甸園訓練三 征服獸人村 }
+    why: 魔攻 150，不用錢（同上）
+  - from: 60
+    slot: right_hand
+    item: 1658          # P.魔杖Ⅲ
+    get:
+      - { quest: 高階訓練 克魔島 }
+      - { quest: 高階訓練 克雷斯特漢姆古城, from: 70 }
+      - { quest: 高階訓練 艾音布羅克, from: 80 }
+      - { quest: 高階訓練 拉赫冰穴, from: 90 }
+    why: 魔攻 170、INT +4，不用錢。商店沒有更好的；怪掉的要 150 級才有明顯更高的（同上，--find arch_mage right_hand 0 250）。iRO 的咒術士頁也用伊甸園裝當起點（https://irowiki.org/wiki/Warlock，2026-12-29 讀）
+  - from: 120
+    slot: right_hand
+    item: 1649          # 精靈魔杖
+    refine: 5
+    get:
+      - { drop: [2759, 1148], map: beach_dun, most_hours: 40 }
+    why: "魔攻 180，精煉幾級固定詠唱就少幾 %，+5 比 P.魔杖Ⅲ 多 7%，單手可以拿盾。米杜沙滿圖 60 隻、掉 0.03%，1 倍平均打 16～40 小時，等級愈高愈快（ro-agent 的傷害算式和 1 倍時數，見 docs/5-research/506；rAthena item_db_equip.yml、mob_db.yml）"
+  - from: 165
+    slot: right_hand
+    item: 2025          # 緋紅色魔杖[2]
+    refine: 5
+    get:
+      - { drop: 2721, map: tha_t05, most_hours: 40, few: true }
+    why: "雙手杖，魔攻 150、INT +5，70 級以後每 10 級多 5，精煉 +N 再多 N 的平方：+5 比 P.魔杖Ⅲ 多 19%，比精靈魔杖多 11%。菁英鴞裊首領掉 2.5%，圖上只有 2 隻，1 倍平均打 16～23 小時（ro-agent 的傷害算式和 1 倍時數，見 docs/5-research/506；rAthena item_db_equip.yml、mob_db.yml）"
+    note: 拿了就不能拿盾
+  - from: 200
+    slot: right_hand
+    item: 640005        # 普萊特斯通手杖[2]
+    get:
+      - { drop: 20690, map: ba_pw01, most_hours: 6 }
+    why: 魔攻 320，比 P.魔杖Ⅲ 多 150，雙手杖。只有 0.03%，圖上 50 隻、5 秒重生；6 小時大約一半機會（推論），沒有也照樣練（rAthena mob_db.yml、npc/re/mobs/dungeons/ba_pw.txt）
+  # ---- 盾 ----
+  - from: 10
+    slot: left_hand
+    item: 2101          # 鐵盾
+    get:
+      - { buy: true, zeny: 500 }
+    why: 防禦 20，500 Zeny。法師能拿的盾，商店只有這一面（rAthena npc/merchants/shops.txt、item_db_equip.yml）
+  # ---- 防具 ----
+  - from: 12
+    until: 25
+    slot: armor
+    item: 15009         # 伊甸園制服I
+    get:
+      - { quest: 伊甸園訓練一 征服沙漠 }
+      - { quest: 伊甸園訓練一 征服地下水道 }
+    why: 防禦 35、HP +100，不用錢（rAthena npc/re/quests/quests_eden.txt）
+  - from: 26
+    until: 39
+    slot: armor
+    item: 15010         # 伊甸園制服Ⅱ
+    get:
+      - { quest: 伊甸園訓練二 征服殭屍洞 }
+      - { quest: 伊甸園訓練二 征服螞蟻地獄 }
+    why: 防禦 46、HP +200，不用錢（同上）
+  - from: 40
+    until: 59
+    slot: armor
+    item: 15011         # 伊甸園制服 Ⅲ
+    get:
+      - { quest: 伊甸園訓練三 征服獸人村 }
+    why: 防禦 58、HP +300，不用錢（同上）
+  - from: 60
+    until: 199
+    slot: armor
+    item: 15031         # 伊甸園 制服Ⅳ
+    get:
+      - { quest: 高階訓練 克魔島 }
+      - { quest: 高階訓練 克雷斯特漢姆古城, from: 70 }
+      - { quest: 高階訓練 艾音布羅克, from: 80 }
+      - { quest: 高階訓練 拉赫冰穴, from: 90 }
+    why: 防禦 70、HP +500、SP +50、INT 和 DEX +1。那迦和捕蟲堇妖掉的 100 級四色法袍防禦才 40，也只有 0.05%（同上，rAthena mob_db.yml）
+  - from: 12
+    until: 25
+    slot: shoes
+    item: 2456          # 伊甸園短靴I
+    get:
+      - { quest: 伊甸園訓練一 征服沙漠 }
+      - { quest: 伊甸園訓練一 征服地下水道 }
+    why: 防禦 14，比商店的長靴（10）好，不用錢（同上）
+  - from: 26
+    until: 39
+    slot: shoes
+    item: 2457          # 伊甸園短靴 Ⅱ
+    get:
+      - { quest: 伊甸園訓練二 征服殭屍洞 }
+      - { quest: 伊甸園訓練二 征服螞蟻地獄 }
+    why: 防禦 16，HP 和 SP 回復變快，不用錢（同上）
+  - from: 40
+    until: 59
+    slot: shoes
+    item: 2458          # 伊甸園短靴 Ⅲ
+    get:
+      - { quest: 伊甸園訓練三 征服獸人村 }
+    why: 防禦 18，不用錢（同上）
+  - from: 60
+    until: 199
+    slot: shoes
+    item: 2473          # 伊甸園短靴Ⅳ
+    get:
+      - { quest: 高階訓練 克魔島 }
+      - { quest: 高階訓練 克雷斯特漢姆古城, from: 70 }
+      - { quest: 高階訓練 艾音布羅克, from: 80 }
+      - { quest: 高階訓練 拉赫冰穴, from: 90 }
+    why: 防禦 20，SP 回復 +12%，不用錢（同上）
+  - from: 12
+    until: 59
+    slot: garment
+    item: 2560          # 伊甸園斗篷
+    get:
+      - { quest: 伊甸園訓練一 征服沙漠 }
+      - { quest: 伊甸園訓練一 征服地下水道 }
+    why: 防禦 14，無屬性傷害 -10%，商店沒有這種斗篷，不用錢（同上）
+  - from: 60
+    until: 199
+    slot: garment
+    item: 2571          # 伊甸園斗篷Ⅱ
+    get:
+      - { quest: 高階訓練 克魔島 }
+      - { quest: 高階訓練 克雷斯特漢姆古城, from: 70 }
+      - { quest: 高階訓練 艾音布羅克, from: 80 }
+      - { quest: 高階訓練 拉赫冰穴, from: 90 }
+    why: 防禦 18，迴避 +12，無屬性傷害 -10%，不用錢（同上）
+  - from: 12
+    until: 69
+    slot: head_top
+    item: 5583          # 伊甸園圓帽
+    get:
+      - { quest: 伊甸園訓練一 征服沙漠 }
+      - { quest: 伊甸園訓練一 征服地下水道 }
+    why: 防禦 5，不用錢（同上）
+  - from: 70
+    slot: head_top
+    item: 18514         # 伊甸園圓帽Ⅱ[1]
+    refine: 4
+    get:
+      - { quest: 高階訓練 克雷斯特漢姆古城 }
+      - { quest: 高階訓練 艾音布羅克, from: 80 }
+      - { quest: 高階訓練 拉赫冰穴, from: 90 }
+    why: 可以精煉又有洞，放魔法時有機會魔攻 +10，不用錢（同上）
+  - from: 200
+    slot: armor
+    item: 15380         # 熔岩獸皮外袍[1]
+    refine: 7
+    get:
+      - { drop: 20374, map: mag_dun03, most_hours: 6, from: 215 }
+    why: 魔攻 +100，精煉 +7 再 +50。0.5%，圖上 32 隻（rAthena item_db_equip.yml、mob_db.yml、npc/re/mobs/dungeons/mag_dun.txt）
+  - from: 200
+    slot: garment
+    item: 20937         # 熔岩獸皮頭巾[1]
+    refine: 7
+    get:
+      - { drop: 20377, map: mag_dun03, most_hours: 6, from: 215 }
+    why: 變動詠唱 -10%，+7 再 -10%，少被打斷。0.5%，和外袍同一張圖，20 隻（同上）
+  - from: 200
+    slot: shoes
+    item: 22201         # 熔岩獸皮便鞋[1]
+    refine: 7
+    get:
+      - { drop: 20376, map: mag_dun03, most_hours: 6, from: 215 }
+    why: +7 魔攻 +25，火屬性魔法 +3%。0.5%，和外袍同一張圖，20 隻（同上）
+
+  # ---- 100 級起：貴族鎧甲，其他幾件在 shared/ ----
+  - from: 100
+    slot: armor
+    item: 450040         # 貴族碧血隕石長袍[1]
+    styles: [火]
+    refine: 4
+    cards: [4031]         # 大嘴鳥卡片：HP 多 10%，練功時撿到才插
+    get:
+      - { barter: 貴族裝備 }
+    why: 防禦 70、魔攻 +50，一套再加魔攻 2%、變動詠唱少 5%；伊甸園制服Ⅳ 防禦 70，不加攻擊（rAthena db/re/item_db_equip.yml、item_combos.yml，讀 2026-12-29）
+  - from: 100
+    slot: armor
+    item: 450041         # 貴族凍僵術長袍[1]
+    styles: [冰雷, 念力]
+    refine: 4
+    cards: [4031]         # 大嘴鳥卡片：HP 多 10%，練功時撿到才插
+    get:
+      - { barter: 貴族裝備 }
+    why: 防禦 70、魔攻 +50，一套再加魔攻 2%、凍僵術 10%；伊甸園制服Ⅳ 防禦 70，不加攻擊（rAthena db/re/item_db_equip.yml、item_combos.yml，讀 2026-12-29）

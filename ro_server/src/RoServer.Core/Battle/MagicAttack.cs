@@ -56,9 +56,7 @@ public static class MagicAttack
             (div, blewcount, flag, amotion, dmotion) = (dd.Div, dd.Blewcount, dd.Flag, dd.Amotion, dd.Dmotion);
         }
         long damage = 1;
-        // is_infinite_defense (battle.cpp:5869): the BL_SKILL Reverberation / Netherworld units stay at 1; MD_IGNOREMAGIC is
-        // checked in skill_castend_damage_id
-        var infdef = Skills.ThirdJobGapSkills.InfiniteDefenseUnit(target.Unit) || Skills.NpcStatusSkills.Invincible(target.Unit); // + SC_INVINCIBLE (battle.cpp:2910-2912)
+        var infdef = WeaponAttack.IsInfiniteDefense(target, flag); // battle.cpp:5869: plants (MD_IGNOREMAGIC) and the like stay at 1 a hit
         if (!infdef)
         {
             var skillratio = 100 + MagicCardFix.SkillRatioBonus(src); // + sd->bonus.skill_ratio (battle.cpp:5873-5874)
@@ -102,6 +100,7 @@ public static class MagicAttack
                     damage += s.MatkMax > s.MatkMin ? s.MatkMin + rnd.Next(s.MatkMax - s.MatkMin) : s.MatkMin;
                     if (sk is not null && sk.Nk.Contains("SplashSplit") && mflag > 0) damage /= mflag;
                     impl?.CalculateSkillRatio(src, target, lv, ref skillratio, mflag);
+                    if (src.Unit is { } iu) skillratio += SorcererSkills.InsigniaMagic(iu.Sc, ele);
                     hasSkillratio = true;
                     if (skillId == SkillIds.WZ_FIREPILLAR) damage += 100 + 50 * lv; // battle.cpp:5999-6000 MATK_ADD
                     break;
@@ -110,6 +109,9 @@ public static class MagicAttack
             // the attacker's magic_add* and magic_atk_ele, the target's elemental debuffs and sub* bonuses (Battle/MagicCardFix.cs)
             damage = MagicCardFix.Calc(src, target, data, ele, damage, flag, sk?.Nk.Contains("IgnoreAtkCard") ?? false,
                 sk?.Nk.Contains("IgnoreDefCard") ?? false, sk?.Nk.Contains("IgnoreElement") ?? false);
+            // Additional damage from a two-handed staff, after the cards and before S.MATK (battle.cpp:6008-6012)
+            if (src.Player is { } staffSd && staffSd.Status.Weapon == Primitives.WeaponType.W2hStaff && SkillTree.Check(staffSd, 5228) is var ths and > 0) // AG_TWOHANDSTAFF
+                damage += damage * ths / 100;
             if (hasSkillratio)
             {
                 if (src.Type == BlType.Pc && s.Smatk > 0) damage += damage * s.Smatk / 100;
@@ -223,18 +225,18 @@ public static class MagicAttack
     {
         var element = sk?.GetElement(lv) ?? 0;
         if (element == -1) element = src.Status.Rhw.Ele;      // ELE_WEAPON
-        else if (element == -2) element = src.Status.Rhw.Ele; // ELE_ENDOWED (no endow statuses yet)
+        else if (element == -2) element = src.Unit is { } endowed ? StatusChangeCalc.AttackElement(endowed.Sc, 0) : 0; // ELE_ENDOWED: status_get_attack_sc_element, not the weapon's
         else if (element == -3) element = rnd.Next(AttrFixDb.EleAll);
         return element;
     }
 
-    /// <summary>status_base_matk_min / _max (Renewal; 5 * Spl not ported).</summary>
+    /// <summary>status_base_matk_min / _max (Renewal).</summary>
     private static (int Min, int Max) BaseMatk(BattleUnit u)
     {
         var s = u.Status;
         if (u.Type == BlType.Pc)
         {
-            var v = s.Int + s.Int / 2 + s.Dex / 5 + s.Luk / 3 + u.Level / 4;
+            var v = s.Int + s.Int / 2 + s.Dex / 5 + s.Luk / 3 + u.Level / 4 + 5 * s.Spl; // status.cpp:2571, 2590
             return (v, v);
         }
         // status.cpp:2567-2568 / 2586-2587 from the current stats (status_get_homint etc.: the stat + the level stat
@@ -268,7 +270,10 @@ public static class MagicAttack
             hp = (src.Level + s.Int) / 5 * 30 * lv / 10;
         }
         var hpBonus = 0;
-        // NV_BREAKTHROUGH, NV_TRANSCENDENCE, SC_INCHEALRATE: not ported
+        if (src.Player is { } healer) // skill.cpp:626-638: 2 % and 3 % a level
+            hpBonus += 2 * SkillTree.Check(healer, 5075) + 3 * SkillTree.Check(healer, 5077); // NV_BREAKTHROUGH, NV_TRANSCENDENCE
+        if (skillId is not (MonsterUnitSkills.NPC_EVILLAND or SkillIds.BA_APPLEIDUN))
+            hpBonus += target?.Unit?.Sc.Get(StatusChange.ScIncHealRate)?.Val1 ?? 0; // SC_INCHEALRATE (skill.cpp:671-675)
         if ((!heal || target?.Type == BlType.Mer) && skillId != MonsterUnitSkills.NPC_EVILLAND) hp /= 2; // skill.cpp:607-608
         if (src.Type == BlType.Pc || target?.Player is not null)
             hpBonus += SkillItemBonus.HealRate(data, src.Player, target?.Player, skillId); // bHealPower, bHealPower2, bSkillHeal(2) (skill.cpp:641-655)

@@ -1,0 +1,274 @@
+# 樞機主教：服事、祭司、神官、大主教、樞機主教。格式見 README.md。
+#
+# 順序的想法：60 級以前全拿伊甸園任務送的，不花錢。商店最貴的錘（昏迷之錘 60,000）攻擊 140，
+# 還輸給 26 級免費的 P.鐵錘Ⅰ（142），所以轉生前不買武器，錢留著付轉生的 1,285,000。
+# 掉落率 0.05% 以下的（迪塔樂長靴、霹靂鐵錘、恩比聖光棒）平均要打兩千隻以上，不列。
+career: 樞機主教
+styles: [戰牧, 驅魔, 輔助]
+shared:                   # shared/ 裡大家共用的目標
+  - { of: noblesse_attack, styles: [戰牧] }
+  - { of: noblesse_magic, styles: [驅魔, 輔助] }
+  - zombie_hat
+  - { of: illusion_ring, styles: [戰牧] }
+  - round_buckler
+goals:
+  # ---- 武器：戰牧 ----
+  - from: 4
+    until: 25
+    slot: right_hand
+    styles: [戰牧]
+    item: 1504          # 鐵錘[3]
+    get:
+      - { buy: true, zeny: 1600 }
+    why: 攻擊 37，學院短刀的兩倍多，一趟的收入就買得起（rAthena item_db_equip.yml、npc/merchants/shops.txt）
+  - from: 26
+    until: 39
+    slot: right_hand
+    styles: [戰牧]
+    item: 16004         # P.鐵錘Ⅰ
+    get:
+      - { quest: 伊甸園訓練二 征服殭屍洞 }
+      - { quest: 伊甸園訓練二 征服螞蟻地獄 }
+    why: 攻擊 142，比商店賣 60,000 的昏迷之錘還高，不用錢（rAthena npc/re/quests/quests_eden.txt）。iRO 的祭司頁也說戰牧用伊甸園裝就能順順地練（https://irowiki.org/wiki/Priest，2026-12-29 讀）
+  - from: 40
+    until: 59
+    slot: right_hand
+    styles: [戰牧]
+    item: 16005         # P.鐵錘 Ⅱ
+    get:
+      - { quest: 伊甸園訓練三 征服獸人村 }
+    why: 攻擊 163，不用錢（rAthena npc/re/quests/quests_eden.txt）
+  - from: 60
+    slot: right_hand
+    styles: [戰牧]
+    item: 16014         # P.鐵鎚Ⅲ
+    get:
+      - { quest: 高階訓練 克魔島 }
+    why: 攻擊 172，不用錢，也是這個伺服器一個人拿得到、不用精煉的錘裡最高的（同上）
+  - from: 150
+    slot: right_hand
+    item: 16063         # 幻影秘銀長錘[2]
+    styles: [戰牧]
+    refine: 4
+    cards: [4092, 4092]   # 邪骸礦工卡片
+    get:
+      - { drop: 3761, map: pay_d03_i, most_hours: 80 }
+    card_from:
+      - { drop: 1169, map: mjo_dun03, from: 145, most_hours: 60 }
+    why: "攻擊 185，兩個洞，+4 比 P.鐵鎚Ⅲ 多 9%～10%。憤恨的妖道只在月夜貓的惡夢掉 0.025%，1 倍平均打 62 小時，本來就在這裡練級（ro-agent 的傷害算式和 1 倍時數，見 docs/5-research/506；rAthena item_db_equip.yml、mob_db.yml）。145 級起兩個洞各插一張邪骸礦工卡片：每張對中型怪傷害 +15%、攻擊 +5，會自己去妙勒尼廢礦 3 樓打，1 倍平均一張 35 小時上下，之後到 200 級傷害共多兩成"
+    note: 1 倍時超過預設的 40 小時，不會專程去打，練級時掉了就會用
+  # ---- 武器：驅魔、輔助 ----
+  - from: 12
+    until: 25
+    slot: right_hand
+    styles: [驅魔, 輔助]
+    item: 1604          # 橡木魔杖[2]
+    get:
+      - { buy: true, zeny: 2500 }
+    why: 魔攻 45，2,500 Zeny（rAthena npc/merchants/shops.txt）
+  - from: 26
+    until: 39
+    slot: right_hand
+    styles: [驅魔, 輔助]
+    item: 1650          # P.魔杖Ⅰ
+    get:
+      - { quest: 伊甸園訓練二 征服殭屍洞 }
+      - { quest: 伊甸園訓練二 征服螞蟻地獄 }
+    why: 魔攻 125，比商店賣 85,000 的生存的魔杖（120）高，不用錢（rAthena npc/re/quests/quests_eden.txt）
+  - from: 40
+    until: 59
+    slot: right_hand
+    styles: [驅魔, 輔助]
+    item: 1651          # P.魔杖 Ⅱ
+    get:
+      - { quest: 伊甸園訓練三 征服獸人村 }
+    why: 魔攻 150，不用錢（同上）
+  - from: 60
+    slot: right_hand
+    styles: [驅魔, 輔助]
+    item: 1658          # P.魔杖Ⅲ
+    get:
+      - { quest: 高階訓練 克魔島 }
+    why: 魔攻 170，不用錢（同上）
+  - from: 150
+    slot: right_hand
+    item: 1649          # 精靈魔杖
+    styles: [驅魔]
+    refine: 5
+    get:
+      - { drop: [2759, 1148], map: beach_dun, most_hours: 80 }
+    why: "+5 比 P.魔杖Ⅲ 多 7%。米杜沙掉 0.03%，1 倍平均要打 63 小時，可是驅魔型 150 到 200 級要好幾萬小時，划得來（ro-agent 的傷害算式和 1 倍時數，見 docs/5-research/506；rAthena item_db_equip.yml、mob_db.yml）"
+  # ---- 盾 ----
+  - from: 10
+    until: 49
+    slot: left_hand
+    item: 2101          # 鐵盾
+    get:
+      - { buy: true, zeny: 500 }
+    why: 防禦 20，500 Zeny（rAthena npc/merchants/shops.txt）
+  - from: 50
+    slot: left_hand
+    item: 2103          # 圓盾
+    refine: 4
+    get:
+      - { buy: true, zeny: 14000 }
+    why: 防禦 40，商店最好的盾。更好的圓形鋁盾、鈽鐳金盾只掉 0.05% 以下（rAthena mob_db.yml）
+  # ---- 防具：伊甸園三套 ----
+  - from: 12
+    until: 25
+    slot: armor
+    item: 15009         # P.制服Ⅰ
+    get:
+      - { quest: 伊甸園訓練一 征服沙漠 }
+      - { quest: 伊甸園訓練一 征服地下水道 }
+    why: 防禦 35、HP +100，不用錢（rAthena npc/re/quests/quests_eden.txt）
+  - from: 26
+    until: 39
+    slot: armor
+    item: 15010         # P.制服Ⅱ
+    get:
+      - { quest: 伊甸園訓練二 征服殭屍洞 }
+      - { quest: 伊甸園訓練二 征服螞蟻地獄 }
+    why: 防禦 46、HP +200，不用錢（同上）
+  - from: 40
+    until: 59
+    slot: armor
+    item: 15011         # P.制服Ⅲ
+    get:
+      - { quest: 伊甸園訓練三 征服獸人村 }
+    why: 防禦 58、HP +300，不用錢（同上）
+  - from: 60
+    until: 174
+    slot: armor
+    item: 15031         # P.制服Ⅳ
+    get:
+      - { quest: 高階訓練 克魔島 }
+      - { quest: 高階訓練 克雷斯特漢姆古城, from: 70 }
+      - { quest: 高階訓練 艾音布羅克, from: 80 }
+    why: 防禦 70、HP +500，比商店賣 54,000 的聖職之衣（50）好（同上）
+  - from: 12
+    until: 25
+    slot: shoes
+    item: 2456          # P.長靴Ⅰ
+    get:
+      - { quest: 伊甸園訓練一 征服沙漠 }
+      - { quest: 伊甸園訓練一 征服地下水道 }
+    why: 防禦 14，比商店的長靴（10）好，不用錢（同上）
+  - from: 26
+    until: 39
+    slot: shoes
+    item: 2457          # P.長靴Ⅱ
+    get:
+      - { quest: 伊甸園訓練二 征服殭屍洞 }
+      - { quest: 伊甸園訓練二 征服螞蟻地獄 }
+    why: 防禦 16，HP 和 SP 回復變快，不用錢（同上）
+  - from: 40
+    until: 59
+    slot: shoes
+    item: 2458          # P.長靴Ⅲ
+    get:
+      - { quest: 伊甸園訓練三 征服獸人村 }
+    why: 防禦 18，不用錢（同上）
+  - from: 60
+    until: 174
+    slot: shoes
+    item: 2473          # P.長靴Ⅳ
+    get:
+      - { quest: 高階訓練 克魔島 }
+      - { quest: 高階訓練 克雷斯特漢姆古城, from: 70 }
+      - { quest: 高階訓練 艾音布羅克, from: 80 }
+    why: 防禦 20，HP 回復 +28%、SP 回復 +12%，不用錢（同上）
+  - from: 12
+    until: 59
+    slot: garment
+    item: 2560          # P.斗篷Ⅰ
+    get:
+      - { quest: 伊甸園訓練一 征服沙漠 }
+      - { quest: 伊甸園訓練一 征服地下水道 }
+    why: 防禦 14，無屬性傷害 -10%，商店沒有這種斗篷，不用錢（同上）
+  - from: 60
+    until: 174
+    slot: garment
+    item: 2571          # P.斗篷Ⅱ
+    get:
+      - { quest: 高階訓練 克魔島 }
+      - { quest: 高階訓練 克雷斯特漢姆古城, from: 70 }
+      - { quest: 高階訓練 艾音布羅克, from: 80 }
+    why: 防禦 18，迴避 +12，無屬性傷害 -10%，不用錢（同上）
+  - from: 12
+    until: 69
+    slot: head_top
+    item: 5583          # P.帽Ⅰ
+    get:
+      - { quest: 伊甸園訓練一 征服沙漠 }
+      - { quest: 伊甸園訓練一 征服地下水道 }
+    why: 防禦 5，不用錢（同上）
+  - from: 70
+    slot: head_top
+    item: 18514         # P.帽Ⅱ[1]
+    refine: 4
+    get:
+      - { quest: 高階訓練 克雷斯特漢姆古城 }
+      - { quest: 高階訓練 艾音布羅克, from: 80 }
+    why: 可以精煉又有洞，近身攻擊時有機會攻擊 +10，不用錢（同上）
+  # ---- 飾品：轉生的錢付完才買 ----
+  - from: 100
+    slot: accessory_left
+    item: 2608          # 幸運珠鏈
+    get:
+      - { buy: true, zeny: 15000 }
+    why: MDEF +5、LUK +2，商店買得到的飾品裡唯一加魔防的；右邊留給貴族魔戒（rAthena item_db_equip.yml）
+  # ---- 175 級起：炎魔洞穴三樓的熔岩獸皮 ----
+  # 要到 215 級才去打：剛轉四轉、還沒有新技能的樞機主教，一隻（118 萬 HP）打 5 分鐘才掉一半（2026-12-29 實機）。
+  - from: 175
+    slot: armor
+    styles: [戰牧]
+    item: 15379         # 熔岩獸皮外套[1]
+    refine: 7
+    get:
+      - { drop: 20372, map: mag_dun03, most_hours: 6, from: 215 }
+    why: 攻擊 +100，+7 再 +50。0.5%（rAthena item_db_equip.yml、mob_db.yml）
+  - from: 175
+    slot: shoes
+    styles: [戰牧]
+    item: 22200         # 熔岩獸皮短靴[1]
+    refine: 7
+    get:
+      - { drop: 20372, map: mag_dun03, most_hours: 6, from: 215 }
+    why: 暴擊 +5，+7 對全部體型 +5%，和外套同一種怪掉（同上）
+  - from: 175
+    slot: garment
+    styles: [戰牧]
+    item: 20936         # 熔岩獸皮披肩[1]
+    refine: 7
+    get:
+      - { drop: 20378, map: mag_dun03, most_hours: 6, from: 215 }
+    why: 暴擊 +5，+7 再 +5（同上）
+  - from: 175
+    slot: armor
+    styles: [驅魔, 輔助]
+    item: 15380         # 熔岩獸皮外袍[1]
+    refine: 7
+    get:
+      - { drop: 20374, map: mag_dun03, most_hours: 6, from: 215 }
+    why: 魔攻 +100，+7 再 +50。0.5%（同上）
+
+  # ---- 100 級起：貴族鎧甲，其他幾件在 shared/ ----
+  - from: 100
+    slot: armor
+    item: 450027         # 貴族二道聖光長袍[1]
+    styles: [戰牧]
+    refine: 4
+    cards: [4031]         # 大嘴鳥卡片：HP 多 10%，練功時撿到才插
+    get:
+      - { barter: 貴族裝備 }
+    why: 防禦 70、攻擊 +50；伊甸園制服Ⅳ 防禦 70，不加攻擊（rAthena db/re/item_db_equip.yml，讀 2026-12-29）
+  - from: 100
+    slot: armor
+    item: 450026         # 貴族謳歌長袍[1]
+    styles: [驅魔, 輔助]
+    refine: 4
+    cards: [4031]         # 大嘴鳥卡片：HP 多 10%，練功時撿到才插
+    get:
+      - { barter: 貴族裝備 }
+    why: 防禦 70、魔攻 +50，一套再加魔攻 2%、謳歌 10%；伊甸園制服Ⅳ 防禦 70，不加攻擊（rAthena db/re/item_db_equip.yml、item_combos.yml，讀 2026-12-29）

@@ -23,6 +23,7 @@
 | `online_session.cpp` | 進入地圖伺服器、換地圖、對時、被拒絕或踢下線 |
 | `online_units.cpp` | 單位出現、移動、停下、消失，普通攻擊、外觀、表情、復活，名字與血量，召喚物血條、影痕、全圖 BOSS 標記 |
 | `online_character.cpp` | 主角的數值、能力值、狀態增減、HP／SP 回復、快捷列內容 |
+| `online_localize.hpp`、`online_localize.cpp` | 把任務目標、副本、代理公會、系統信件裡的英文換成中文，在相關封包處理完後呼叫 |
 | `online_items.cpp` | 地上物品、撿取與丟棄、背包清單、使用道具、穿脫裝備、裝箭 |
 | `online_storage.cpp` | 手推車和倉庫的存取 |
 | `online_vending.cpp` | 露天商店、收購商店、攤販搜尋 |

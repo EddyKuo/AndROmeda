@@ -22,7 +22,8 @@ public enum ItemScriptRunKind { Bonus, Use, OnEquip, OnUnequip }
 /// getequipid (EQI_* slot -> item id, -1 when empty); <see cref="ReadParam"/> answers pc_readparam;
 /// <see cref="SkillLevel"/> answers pc_checkskill (skill id or name).
 /// <see cref="OptionIndex"/> is current_equip_opt_index (-1 outside a random option script) and OptionId/Value/Param
-/// that option of the item (getrandomoptinfo, rathena script.cpp:24833).
+/// that option of the item (getrandomoptinfo, rathena script.cpp:24833). <see cref="EquipPos"/> is where that item is
+/// worn (EQP_*, getitempos).
 /// </summary>
 public sealed record ItemScriptContext(
     int CharId,
@@ -38,7 +39,8 @@ public sealed record ItemScriptContext(
     int OptionIndex = -1,
     int OptionId = 0,
     int OptionValue = 0,
-    int OptionParam = 0)
+    int OptionParam = 0,
+    int EquipPos = 0)
 {
     /// <summary>current_equip_item_index != -1.</summary>
     public bool HasEquip => EquipItemId != 0;

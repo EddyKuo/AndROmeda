@@ -155,6 +155,9 @@ public sealed class NpcCommandTests
     public void StrcharinfoNameAndMap()
     {
         var t = new NpcTestApi();
+        var (social, f) = FakeGroup.Create<ISocialApi>();
+        t.Game.Handlers["get_Social"] = _ => social;
+        f.Handlers["Of"] = _ => ApiResult<int>.Success(0); // in no party
         t.Click("""{ $@sci_0$ = strcharinfo(0); $@sci_1$ = strcharinfo(1); $@sci_3$ = strcharinfo(3); end; }""");
         Assert.Equal("Tester", t.GlobalStr("$@sci_0$"));
         Assert.Equal("", t.GlobalStr("$@sci_1$"));

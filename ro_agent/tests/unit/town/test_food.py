@@ -1,4 +1,4 @@
-"""What is picked up and heals is eaten where it is found, unless a shop pays more than it is worth (265 §5.22)."""
+"""What is picked up and heals is eaten where it is found, unless a shop pays more than it is worth (265 §5.23)."""
 
 from __future__ import annotations
 
@@ -13,7 +13,7 @@ from ro_agent.behavior import loot, recovery
 from ro_agent.behavior.cart import _is_loot
 from ro_agent.behavior.memory import Memory
 from ro_agent.behavior.situation import Situation
-from ro_agent.behavior.town import food, goods, potions
+from ro_agent.behavior.town import food, goods, potions, storing
 from ro_agent.behavior.town.balance import Balance
 from ro_agent.behavior.town.pace import Pace
 from ro_agent.behavior.town.state import Trip
@@ -78,6 +78,14 @@ def test_a_line_of_the_player_goes_before_what_was_found() -> None:
     assert used(look(hurt, *bag, settings=eats(recovery_items=[line]))) == APPLE
     assert used(look(hurt, *bag, settings=eats(recovery_items=[{**line, "mine": True}]))) == RED
     assert used(look(own(800), *bag, settings=eats(recovery_items=[{**line, "mine": True}]))) == APPLE
+
+
+def test_a_drink_before_a_long_talk_says_how_far_it_is_to_go() -> None:
+    """Seen live before the king of the Royal Guards: 80% < 50%."""
+    s = look(own(800), stack(SYRUP, 5), settings=profile({}, recovery_items=DRINKS))
+    out = recovery.fill_up(s, 90, 0)
+    assert isinstance(out, Intent) and out.args["item_id"] == SYRUP and "80% < 90%" in out.reason
+    assert recovery.fill_up(s, 80, 0) is None
 
 
 # --- when ------------------------------------------------------------------------------------------
@@ -212,7 +220,7 @@ def test_the_word_of_the_player_goes_first() -> None:
 def test_what_is_never_eaten_is_not_sold_for_that() -> None:
     plan = eats({"potions": {**EATS, "never_eat": [HONEY]}})
     s = look(own(700), snack(HONEY), settings=plan)
-    assert not goods.to_sell(s) and [m.item.item_id for m in goods.to_store(s)] == [HONEY]
+    assert not goods.to_sell(s) and [m.item.item_id for m in storing.to_store(s)] == [HONEY]
 
 
 def test_what_the_pet_eats_is_neither_eaten_nor_sold() -> None:

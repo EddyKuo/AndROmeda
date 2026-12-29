@@ -8,20 +8,35 @@ from ro_agent.engine import events
 from ro_agent.engine.ticket_book import TicketChange
 from ro_agent.engine.types import ActionKind, Frame, Ticket, TicketState
 from ro_agent.engine.view import RunStats
+from ro_agent.rules.arrow_table import ARROWS
 from ro_agent.rules.quiver_table import QUIVERS
 
 #: Their price comes off our Zeny, also when the answer comes after a pause.
-PAYS = frozenset({ActionKind.SHOP_BUY, ActionKind.REPAIR, ActionKind.NAVIGATE})
+PAYS = frozenset(
+    {ActionKind.SHOP_BUY, ActionKind.REPAIR, ActionKind.NAVIGATE, ActionKind.REFINE_DO, ActionKind.BARTER_BUY}
+)
 #: They bring things into the bag that were ours already, or were paid for.
-BRINGS = frozenset({ActionKind.SHOP_BUY, ActionKind.STORAGE_TAKE, ActionKind.CART_TAKE})
+BRINGS = frozenset({ActionKind.SHOP_BUY, ActionKind.BARTER_BUY, ActionKind.STORAGE_TAKE, ActionKind.CART_TAKE})
+_AMMO = frozenset(quiver.ammo for quiver in QUIVERS.values()) | ARROWS.keys()
 
 # Below either of these, experience per hour says more about luck than about the hunting ground.
 MIN_RATE_MS = 60_000
 MIN_RATE_KILLS = 3
 
 
-def opens_quiver(ticket: Ticket) -> bool:
-    return ticket.kind is ActionKind.USE_ITEM and ticket.args.get("item_id") in QUIVERS
+def brings(ticket: Ticket, item_id: object) -> bool:
+    """Whether this item comes into the bag by it, and so was neither picked up nor given."""
+    args = ticket.args
+    if ticket.kind is ActionKind.MAKE:
+        # For arrows ``item`` is what they are made of, for all else it is what becomes of it.
+        return item_id in _AMMO or item_id == args.get("item")
+    if ticket.kind is ActionKind.USE_ITEM:
+        return args.get("item_id") in QUIVERS and item_id in _AMMO
+    if ticket.kind not in BRINGS:
+        return False
+    rows = args.get("rows" if ticket.kind is ActionKind.BARTER_BUY else "items")
+    named = {row.get("item_id") for row in (rows if isinstance(rows, list | tuple) else (args,))}
+    return item_id in named or None in named
 
 
 class _Exp:
@@ -57,6 +72,10 @@ class _Exp:
 
 class StatsKeeper:
     def __init__(self) -> None:
+        # Deposits that have ended, by operation id, and what left the purse beside one that has not: into the bank or
+        # not is known by its end.
+        self._banked: set[str] = set()
+        self._held: dict[str, int] = {}
         self.start(None)
 
     def start(self, now_ms: int | None) -> None:
@@ -67,6 +86,8 @@ class StatsKeeper:
         self._deaths = 0
         self._spent = 0
         self._zeny: int | None = None
+        # What the run before saw go into the bank is no part of this one, however it ends.
+        self._held = dict.fromkeys(self._held, 0)
         self._playing = False
         self._used: dict[int, int] = {}
         self._collected: dict[int, int] = {}
@@ -113,12 +134,25 @@ class StatsKeeper:
     def see_money(self, frame: Frame, open_tickets: Iterable[Ticket]) -> None:
         """Every frame. While paused only what our own open or just answered order took counts."""
         now, before = frame.self.zeny, self._zeny
-        if now is None:
-            return
-        self._zeny = now
-        ours = any(ticket.kind in PAYS for ticket in (*open_tickets, *frame.tickets))
-        if before is not None and now < before and (self._playing or ours):
-            self._spent += before - now
+        self._zeny = before if now is None else now
+        lost = 0 if now is None or before is None else max(0, before - now)
+        tickets = (*open_tickets, *frame.tickets)
+        ours = self._playing or any(ticket.kind in PAYS for ticket in tickets)
+        for ticket in tickets:
+            # Into our own bank: that is not spent. With a limit on what may be spent nothing was bought any more.
+            zeny, name = ticket.args.get("zeny"), ticket.operation_id
+            if ticket.kind is not ActionKind.BANK_DEPOSIT or not isinstance(zeny, int) or name in self._banked:
+                continue
+            if name not in self._held and zeny <= lost:
+                self._held[name] = zeny if ours else 0
+                lost -= zeny
+            if not ticket.open:
+                self._banked.add(name)
+                held = self._held.pop(name, 0)
+                # It never got there: something else took that much.
+                self._spent += 0 if ticket.state is TicketState.CONFIRMED else held
+        if ours:
+            self._spent += lost
 
     def _see_bag(self, frame: Frame, open_tickets: Iterable[Ticket]) -> None:
         """What came into the bag, picked up by us or by the server. Not what was bought, taken out or given."""
@@ -129,11 +163,11 @@ class StatsKeeper:
         for item in frame.bag:
             now[item.item_id] = now.get(item.item_id, 0) + item.amount
         before, self._bag = self._bag, now
-        moved = any(ticket.kind in BRINGS or opens_quiver(ticket) for ticket in (*open_tickets, *frame.tickets))
-        if before is None or frame.blocking_window is not None or moved:
+        if before is None or frame.blocking_window is not None:
             return
+        tickets = (*open_tickets, *frame.tickets)
         for item_id, amount in now.items():
-            if amount > before.get(item_id, 0):
+            if amount > before.get(item_id, 0) and not any(brings(ticket, item_id) for ticket in tickets):
                 self._collected[item_id] = self._collected.get(item_id, 0) + amount - before.get(item_id, 0)
 
     def _see_kills(self, frame: Frame) -> None:

@@ -60,15 +60,14 @@ def steps(twro: Path, upstream: Path, server_data: Path, work: Path):
     items = [rathena / f"db/re/item_db_{kind}.yml" for kind in ("equip", "etc", "usable")]
     hercules = upstream / "Hercules/db/re/item_db.conf"
     datagen, text, db = TOOLS / "datagen", TOOLS / "twro_text", browser / "src/DB"
+    own = text / "own_names.py"  # what twRO has no Chinese for
 
     def many(option, values):
         return [part for value in values for part in (option, value)]
 
     return {
-        "quest_db.tsv": ((), (lub, system / "OngoingQuestInfoList_True.lub"),
+        "quest_db.tsv": ((), (lub, system / "OngoingQuestInfoList_True.lub", datagen / "own_quests.tsv"),
                          [datagen / "build_quest_db.py", "--lub-tool", lub, system / "OngoingQuestInfoList_True.lub"], False),
-        "ui_partials.tsv": ((), (lub, grf, data, system / "iteminfo_new.lub"),
-                            [datagen / "build_ui_partials.py", "--lub-tool", lub, "--system", system, "--grf-tool", grf, "--grf", data], False),
         "hat_effect_db.tsv": ((), (lub, data), [datagen / "build_hat_effects.py", "--lub-tool", lub, "--grf", data], False),
         "pet_db.tsv": ((), (lub, data, system / "PetEvolutionCln.lub"),
                        [datagen / "build_pet_db.py", "--lub-tool", lub, "--grf", data, "--evolution", system / "PetEvolutionCln.lub"], False),
@@ -86,7 +85,7 @@ def steps(twro: Path, upstream: Path, server_data: Path, work: Path):
                               *many("--gat-grf", (data0, event, data))], False),
         "map_npcs.tsv": ((), (rathena / "npc/re/scripts_main.conf", server_data / "npc"),
                          [datagen / "build_map_npcs.py", "--rathena", rathena, "--import", server_data, "--out", work / "map_npcs.tsv"], True),
-        "appearance_db.json": ((), (lub, grf, data, data0, system / "iteminfo_new.lub", db / "Jobs", items[0], hercules, effects),
+        "appearance_db.json": ((), (lub, grf, data, data0, system / "iteminfo_new.lub", db / "Jobs", items[0], hercules, effects, own),
                                [datagen / "build_appearance.py", "--grf-tool", grf, "--lub-tool", lub, "--tables", data, "--job", "0:초보자",
                                 "--job-reference", db / "Jobs", "--status-reference", db / "Status", "--effect-reference", db,
                                 "--skill-effect-extra", effects, "--status-effect-extra", effects, "--item-info", system / "iteminfo_new.lub",
@@ -94,10 +93,13 @@ def steps(twro: Path, upstream: Path, server_data: Path, work: Path):
         "twro_text.tsv": (("appearance_db.json",), (lub, data, data0, rathena / "npc", text / "tables"),
                           [text / "build_twro_text.py", "--lub-tool", lub, "--grf", data, "--grf", data0, "--rathena", rathena,
                            "--appearance", work / "appearance_db.json", "--out", work / "twro_text.tsv"], True),
+        "ui_partials.tsv": (("appearance_db.json", "twro_text.tsv"), (lub, grf, data, system / "iteminfo_new.lub", *items, own),
+                            [datagen / "build_ui_partials.py", "--lub-tool", lub, "--system", system, "--grf-tool", grf, "--grf", data,
+                             "--rathena", rathena, "--tables", work], False),
         "skill_list.tsv": (("appearance_db.json",), (rathena / "db/re/skill_db.yml",),
                            [TOOLS / "testing/skill_sweep_list.py", "--appearance", work / "appearance_db.json", "--rathena", rathena,
                             "--tsv", work / "skill_list.tsv"], True),
-        "agent_catalog.tsv": (("skill_list.tsv", "twro_text.tsv", "ui_partials.tsv", "world_info.tsv"), (rathena / "db/re/mob_db.yml",),
+        "agent_catalog.tsv": (("appearance_db.json", "skill_list.tsv", "twro_text.tsv", "ui_partials.tsv", "world_info.tsv"), (rathena / "db/re/mob_db.yml", own),
                               [datagen / "build_agent_catalog.py", "--rathena", rathena, "--tables", work], False),
     }
 

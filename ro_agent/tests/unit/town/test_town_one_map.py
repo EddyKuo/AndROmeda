@@ -9,8 +9,8 @@ from town_fakes import Town
 
 from ro_agent.config.catalog import JsonCatalog
 from ro_agent.config.loader import FileProfileLoader
+from ro_agent.config.plan_name import MARK, WITH
 from ro_agent.config.profile import LoadedProfile, NameTable
-from ro_agent.config.routes import MARK, WITH
 from ro_agent.engine.types import ActionKind, RunState
 from ro_agent.sources.mock_town import FIELD, JELLOPY, TOWN, demo_profile, new_item
 

@@ -2,7 +2,10 @@
 
 from __future__ import annotations
 
-from dataclasses import replace
+from collections.abc import Callable
+from dataclasses import dataclass, replace
+from enum import Enum
+from typing import Final, Literal
 
 from ro_agent.behavior import growth, mend, recovery, routes
 from ro_agent.behavior.job_quest import (
@@ -10,45 +13,50 @@ from ro_agent.behavior.job_quest import (
     bare,
     beset,
     cast,
+    chains,
+    choice,
     course,
     dance,
     dialog,
     errand,
+    exchange,
+    forging,
     gather,
     harvest,
     leave,
     lessons,
     offers,
+    pieces,
     progress,
+    race,
     ranger,
     readiness,
     seek,
+    smash,
+    using,
     way,
     wear,
 )
-from ro_agent.behavior.job_quest.state import Course, Harvest, QuestMemory, Seek
-from ro_agent.behavior.loot import BAG_SLOTS
+from ro_agent.behavior.job_quest.state import QuestMemory
 from ro_agent.behavior.memory import Memory
 from ro_agent.behavior.situation import Halt, Hold, Outcome, Situation
-from ro_agent.behavior.town import areas, departure, goals, goods, jobs, potions, talk, travel
+from ro_agent.behavior.town import areas, departure, goals, goods, jobs, potions, talk, travel, way_out
 from ro_agent.behavior.town.places import Place
 from ro_agent.behavior.town.state import HOSTED
+from ro_agent.behavior.until import forget
 from ro_agent.config import job_quests
 from ro_agent.config.job_quests import JobQuest, QuestStep, When
 from ro_agent.engine.ports import PlanContext
-from ro_agent.engine.types import ActionKind, Priority, Unit
+from ro_agent.engine.types import ActionKind, Intent, Priority, Unit
 from ro_agent.rules import gates
+from ro_agent.rules.bag import BAG_SLOTS
 from ro_agent.rules.geometry import square_distance
 
 # What a talk has changed shows in the quest log, the bag or the job within this time.
 SETTLE_MS = 2_500
-# A new map this soon after we had the lead is where the quest has taken us.
-OURS_MS = 6_000
 # On a warp that does nothing, and how far to step off it. So near to it one simply walks: the client's navigation is
 # for the way from door to door, and does not know what a warp back into the same room means.
 WARP_MS, OFF_CELLS, WALK_CELLS = 4_000, 4, 20
-# An item to be used up was refused so often.
-MAX_REFUSALS = 3
 # So near to somebody who stands among monsters we get well before the talk.
 BESIDE_CELLS = 8
 # HP enough for a short talk among monsters.
@@ -69,17 +77,41 @@ TRIALS = {
 }
 # Sent back so often to a step that seemed to be done, and the player is asked.
 MAX_SENT_BACK = 4
-# So many talks with whoever is to carry us out.
-MAX_ASKED_OUT = 3
 # It did not work out so often in a row: left alone for so long, each time longer. Until then two minutes were waited.
 TRIES, PUT_OFF_MS, MOST_PUT_OFF_MS = 4, 1_800_000, 7_200_000
-# So near to them one is in their hall. The next room of prt_in is 24 cells from the minstrels.
-HALL = 15
+# So many deaths on the way to one talk put the quest off in the same way.
+MOST_FALLS = 3
+
+
+class _Go(Enum):
+    ON = "on"
+
+
+# What a check says that has nothing against the step: the next one is asked. None is the others' turn.
+GO_ON: Final = _Go.ON
+type Checked = Outcome | Literal[_Go.ON]
+
+
+@dataclass(frozen=True, slots=True)
+class Due:
+    """What the quest wants done now. What we remember of it is in ``s.memory.quest``, which may be another one after
+    any of the checks."""
+
+    quest: JobQuest
+    step: QuestStep
+
+    @property
+    def name(self) -> str:
+        return self.quest.goal
 
 
 def step(s: Situation) -> Outcome:
     """None: there is no quest to do now, or it is the others' turn: to hunt for what it asks for, or in town."""
     out = _step(s)
+    if isinstance(out, Halt) and not dialog.is_open(s) and (way := way_out.instead(s, out)) is not None:
+        # Out of here first, and then on with it. Seen live: in the hall of the Eden Group without a wing, whose door
+        # the client does not know, a parcel was taken and given up in the same second.
+        return way
     if isinstance(out, Halt) and not dialog.is_open(s) and (name := _leave_it(s)):
         # The training goes on without it.
         s.memory.quest = QuestMemory()
@@ -89,15 +121,19 @@ def step(s: Situation) -> Outcome:
 
 def _leave_it(s: Situation) -> str:
     """What we can do without: the quest for a skill, or for experience. Empty: we are at none."""
-    if lesson := lessons.give_up(s):
-        return lesson
-    return f"經驗任務「{name}」" if (name := offers.give_up(s)) else ""
+    if name := lessons.give_up(s) or pieces.give_up(s) or chains.give_up(s):
+        choice.drop(s)
+        return name
+    if name := offers.give_up(s):
+        choice.drop(s)
+        return f"經驗任務「{name}」"
+    return ""
 
 
 def put_off(s: Situation, halt: Halt) -> Outcome:
     """The same for the quest of a job, once waiting has not helped a few times: the hunt goes on, and it is tried again
     later. None: not yet. Seen live: 267 seconds in town for skill points that only the player can spend."""
-    quest, tried = progress.current(s), s.memory.setback
+    quest, tried = s.quest, s.memory.setback
     if quest is None or not s.config.safety.keep_going or dialog.is_open(s):
         return None
     if tried is None or tried.count < TRIES or tried.until_ms is not None:
@@ -106,118 +142,272 @@ def put_off(s: Situation, halt: Halt) -> Outcome:
         # Its own stops have been seen to (``step``); this one came from outside.
         s.memory.quest, s.memory.setback = QuestMemory(map=s.me.map), None
         return Hold(f"{_leave_it(s)}先不做：{halt.reason}")
-    times = s.memory.put_off.get(quest.job, (0, 0))[0]
-    s.memory.put_off[quest.job] = times + 1, s.now + min(PUT_OFF_MS * 2**times, MOST_PUT_OFF_MS)
+    return _later(s, quest, halt.reason)
+
+
+def _later(s: Situation, quest: JobQuest, why: str) -> Hold:
+    rests = s.memory.quest_rests
+    wait_ms = min(PUT_OFF_MS * 2 ** (rests.once_more(quest.job) - 1), MOST_PUT_OFF_MS)
+    rests.put_off(quest.job, until_ms=s.now + wait_ms, why=why)
     s.memory.quest, s.memory.setback = QuestMemory(map=s.me.map), None
-    return Hold(f"{quest.goal}先不做，回去練功，晚一點再試：{halt.reason}")
+    choice.drop(s)
+    return Hold(f"{quest.goal}先不做，回去練功，晚一點再試：{why}")
 
 
 def _step(s: Situation) -> Outcome:
-    q, town = s.memory.quest, s.memory.town
-    if town.way_out is not None:
+    if s.memory.town.way_out is not None:
         # None of its people can be reached from here. The money for the way is earned first.
         return None
-    if q.map != s.me.map:
-        # Its people are not here. But somebody may have sent us here with his last word.
-        if q.talk is not None and not dialog.is_open(s) and not dialog.ended(s, q):
-            # Before we saw its window close.
-            dialog.carried_off(q)
-        q.map, q.talk = s.me.map, None
-    quest = progress.current(s)
-    if q.talk is not None and _ours(s):
-        # Also when the job has changed already: the last page is still open.
-        q.led_ms = s.now
-        return dialog.go_on(s, q, q.talk.about, q.talk.label)
+    _arrive(s)
+    quest = s.quest
+    if (answer := _talks_on(s, quest)) is not GO_ON:
+        return answer
     if (out := leave.money_back(s)) is not None:
         return out
     if quest is None:
+        q = s.memory.quest
         return _over(s, q) or _look_in_the_storage(s, q)
     if progress.unread(s):
         return Hold(f"{quest.goal}：讀不到任務或背包")
-    if town.trip is not None or town.job is not None or not _has_a_ground(s):
+    if s.memory.town.trip is not None or s.memory.town.job is not None or not _has_a_ground(s):
         return None
-    if q.job not in ("", quest.job):
+    due = _find(s, quest)
+    if not isinstance(due, Due):
+        return due
+    for check in CHECKS:
+        if (answer := check(s, due)) is not GO_ON:
+            return answer
+    return _lead(s, s.memory.quest, due.step, due.name)
+
+
+def _arrive(s: Situation) -> None:
+    q = s.memory.quest
+    if q.map == s.me.map:
+        return
+    # Its people are not here. But somebody may have sent us here with his last word.
+    if q.talk is not None and not dialog.is_open(s) and not dialog.ended(s, q):
+        # Before we saw its window close.
+        dialog.carried_off(q)
+    q.map, q.talk = s.me.map, None
+
+
+def _talks_on(s: Situation, quest: JobQuest | None) -> Checked:
+    """Also when the job has changed already: the last page is still open."""
+    q = s.memory.quest
+    if q.talk is None or not _ours(s):
+        return GO_ON
+    q.led_ms = s.now
+    out = dialog.go_on(s, q, q.talk.about, q.talk.label)
+    if quest is not None:
+        progress.keep_receipt(s, quest)
+    return out
+
+
+def _find(s: Situation, quest: JobQuest) -> Due | Outcome:
+    """The step that is due, and what the last talk was worth."""
+    if s.memory.quest.job not in ("", quest.job):
         # Another one than before.
-        s.memory.quest = q = QuestMemory(map=s.me.map)
+        s.memory.quest = QuestMemory(map=s.me.map)
+    q, name = s.memory.quest, quest.goal
     about = None if q.talk is None else q.talk.about
-    # Before the bag is looked at: what has just been handed over is not missing.
+    # Before the bag is looked at: what has just been handed over is not missing. It forgets the talk.
     ended = about if dialog.ended(s, q) else None
     if ended is None and dialog.is_closing(s, q):
         # The log has changed already, and what the talk was worth is not known before its window has gone.
-        return Hold(f"{quest.goal}：等待對話關閉")
+        return Hold(f"{name}：等待對話關閉")
     progress.read_log(s, quest)
+    progress.keep_receipt(s, quest)
     found = progress.next_step(s, quest)
-    name = quest.goal
-    if found is None and q.wrong:
-        # All over again, should the player want to go on.
-        q.wrong, q.came_from = set(), frozenset()
-        return Halt("quest_stuck", f"{name}：可能的 NPC 都問過了，沒有人認得我們，最後一位說「{q.said}」")
     if found is None:
-        return Halt("quest_stuck", f"{name}：不知道任務進行到哪裡，請看任務視窗")
+        return _lost(s, quest)
     index, step = found
     if (q.job, q.index) != (quest.job, index):
         _advance(s, q, quest, index)
     if ended is not None:
         _count(s, q, step, ended)
-    if step.light and not _ours(s) and (out := bare.provide(s, q, step, name)) is not None:
-        q.label = name
-        return out
+    return Due(quest, step)
+
+
+def _lost(s: Situation, quest: JobQuest) -> Outcome:
+    """None of its steps fits."""
+    q, name = s.memory.quest, quest.goal
+    if pieces.is_over(s) or chains.is_over(s):
+        s.memory.quest = QuestMemory(map=s.me.map)
+        choice.drop(s)
+        return Hold(f"{name}：做完了")
+    if q.wrong:
+        # All over again, should the player want to go on.
+        q.wrong, q.came_from = set(), frozenset()
+        return Halt("quest_stuck", f"{name}：可能的 NPC 都問過了，沒有人認得我們，最後一位說「{q.said}」")
+    return Halt("quest_stuck", f"{name}：不知道任務進行到哪裡，請看任務視窗")
+
+
+def _comes_of_it(s: Situation, due: Due) -> Checked:
+    """A mercenary comes a moment after his scroll is gone from the bag. Until then it looks as if none had been hired,
+    and whoever sells them does not ask: he would be paid 7,000 Zeny again."""
+    q, step = s.memory.quest, due.step
+    if q.used_ms is None or step.do == "use" or areas.in_a_fight(s):
+        return GO_ON
+    if s.now - q.used_ms < errand.COMES_MS:
+        return Hold(f"{due.name}：等用掉的東西生效")
+    q.used_ms = None
+    if step.cost:
+        return Halt("quest_stuck", f"{due.name}：東西用掉了卻沒有效果，不再付 {step.cost:,} Zeny 買一次")
+    return GO_ON
+
+
+def _provides(s: Situation, due: Due) -> Checked:
+    """A few potions for the way of whoever goes there with nothing."""
+    q = s.memory.quest
+    if not due.step.light or _ours(s) or (out := bare.provide(s, q, due.step, due.name)) is None:
+        return GO_ON
+    q.label = due.name
+    return out
+
+
+def _gears_up(s: Situation, due: Due) -> Checked:
+    q, step = s.memory.quest, due.step
     readiness.look(s, step)
-    if step.gear_up and not _ours(s):
-        if readiness.saves(s, q, name):
-            return None
-        if (out := readiness.shop(s, q, name)) is not None:
-            return out
-    if (first := _restock(s, q, quest, step, name) or _before(s, q, quest, step, name)) is not None:
-        return first
-    if step.bare and (out := bare.strip(s, q, step, name)) is not None:
-        q.label = name
+    if not step.gear_up or _ours(s):
+        return GO_ON
+    if readiness.saves(s, q, due.name):
+        return None
+    return GO_ON if (out := readiness.shop(s, q, due.name)) is None else out
+
+
+def _gets_ready(s: Situation, due: Due) -> Checked:
+    q, quest, step, name = s.memory.quest, due.quest, due.step, due.name
+    out = _restock(s, q, quest, step, name) or _before(s, q, quest, step, name)
+    return GO_ON if out is None else out
+
+
+def _falls_too_often(s: Situation, due: Due) -> Checked:
+    """Seen live: a lord knight who had just been reborn spent 60,000 Zeny on three ways through the castle of Glastheim
+    and died on each. The quests that are no job's have rules of their own for it."""
+    q, died = s.memory.quest, s.context.counters.get("deaths", 0)
+    if q.fell is None or q.fell[0] != q.index:
+        q.fell = q.index, died
+    if due.step.do != "talk" or due.quest.aside or not s.config.safety.keep_going or died - q.fell[1] < MOST_FALLS:
+        return GO_ON
+    return _later(s, due.quest, f"路上倒下 {MOST_FALLS} 次，先升級、存錢和換裝備")
+
+
+def _strips(s: Situation, due: Due) -> Checked:
+    q = s.memory.quest
+    if not due.step.bare or (out := bare.strip(s, q, due.step, due.name)) is None:
+        return GO_ON
+    q.label = due.name
+    return out
+
+
+def _goes_to_its_ground(s: Situation, due: Due) -> Checked:
+    """Of a quest for experience: with the settings for its monsters, and by way of the town."""
+    q, quest = s.memory.quest, due.quest
+    if quest.reward is None or _ours(s) or not _on_its_ground(quest, due.step):
+        return GO_ON
+    hunt = _hunt(quest, due.step)
+    if (settings := gather.settings(s, q, quest, hunt, hunt.items[0])) != s.profile.name:
+        fighting = s.attackers and areas.on_ground(s)
+        return None if fighting else gather.ask_for(s, q, settings, f"{due.name}：換上去那裡打怪的設定")
+    q.wanted = None
+    if not areas.on_ground(s):
+        # The points first: seen live, a ranger went among the monsters with none of his skills learned.
+        return growth.grow(s) or _set_out(s, q, hunt, due.name)
+    q.fetched = hunt.key
+    return GO_ON
+
+
+def _gathers(s: Situation, due: Due) -> Checked:
+    q, quest, step = s.memory.quest, due.quest, due.step
+    if step.do != "gather":
+        return GO_ON
+    out = gather.step(s, q, quest, step)
+    # What we can do without has limits of its own.
+    if quest.aside or areas.in_a_fight(s) or not (why := gather.in_vain(s, q, step)):
         return out
-    if quest.reward is not None and not _ours(s) and _on_its_ground(quest, step):
-        hunt = _hunt(quest, step)
-        if (settings := gather.settings(s, q, quest, hunt, hunt.items[0])) != s.profile.name:
-            fighting = s.attackers and areas.on_ground(s)
-            return None if fighting else gather.ask_for(s, q, settings, f"{name}：換上去那裡打怪的設定")
-        q.wanted = None
-        if not areas.on_ground(s):
-            # The points first: seen live, a ranger went among the monsters with none of his skills learned.
-            return growth.grow(s) or _set_out(s, q, hunt, name)
-        q.fetched = hunt.key
-    if step.do == "gather":
-        return gather.step(s, q, quest, step)
-    if step.do == "wait":
-        return _wait(s, q, step, name)
-    if not _ours(s):
+    q.vain_ms = 0
+    return _later(s, quest, why) if s.config.safety.keep_going else Halt("quest_stuck", f"{due.name}：{why}")
+
+
+def _waits(s: Situation, due: Due) -> Checked:
+    return _wait(s, s.memory.quest, due.step, due.name) if due.step.do == "wait" else GO_ON
+
+
+def _arms_us(s: Situation, due: Due) -> Checked:
+    if _ours(s):
         # With his window open we stand before him already.
-        busy, out = gather.arm(s, q, quest, step)
-        if busy:
-            return out
-    gathers = quest.reward is None and job_quests.is_gathering(s.profile.name)
-    if gathers and q.foe is None and not _ours(s) and not areas.in_a_fight(s):
-        # Or the next trip buys once more what has just been handed over, and in that shop instead of ours.
-        return gather.ask_for(s, q, job_quests.without_gathering(s.profile.name), f"{name}：材料齊了，換回平常的設定")
-    if step.do == "talk" and not step.bare and not _ours(s) and way.saving(s, _whom(s, q, step)):
-        q.label = f"{name}：錢不夠買蝴蝶翅膀，先打怪賺錢"
-        return None
+        return GO_ON
+    busy, out = gather.arm(s, s.memory.quest, due.quest, due.step)
+    return out if busy else GO_ON
+
+
+def _has_it_all(s: Situation, due: Due) -> Checked:
+    """Before the last trip to town. Seen live: a swordman had bought his rosary, and the trip with the settings for it
+    went to the church once more, 90 seconds."""
+    if due.step.do in ("gather", "wait"):
+        return GO_ON
+    q, gathers = s.memory.quest, due.quest.reward is None and job_quests.is_gathering(s.profile.name)
+    if not gathers or q.foe is not None or _ours(s) or areas.in_a_fight(s):
+        return GO_ON
+    # Or the next trip buys once more what has just been handed over, and in that shop instead of ours.
+    usual = job_quests.without_gathering(s.profile.name)
+    return gather.ask_for(s, q, usual, f"{due.name}：材料齊了，換回平常的設定")
+
+
+def _saves_for_a_wing(s: Situation, due: Due) -> Checked:
+    q, step = s.memory.quest, due.step
+    if step.do != "talk" or step.bare or _ours(s) or not way.saving(s, _whom(s, q, step)):
+        return GO_ON
+    q.label = f"{due.name}：錢不夠買蝴蝶翅膀，先打怪賺錢"
+    return None
+
+
+def _ends_the_fight(s: Situation, due: Due) -> Checked:
+    step = due.step
     among_them = step.do == "talk" and step.fight_back and bool(step.npcs) and s.me.map == step.npcs[0][0]
-    if areas.in_a_fight(s) and not (among_them or _ours(s) or _quick_word(s, quest, step)):
-        # Finish this fight first. Not where the way itself is fought (beset): with the settings for the foe on, the
-        # others would look for it before the quest is ours. Seen live: 150,000 damage that did not count.
-        return None
+    if step.do == "smash" or not areas.in_a_fight(s) or among_them or _ours(s) or _quick_word(s, due.quest, step):
+        return GO_ON
+    # Finish this fight first. Not where the way itself is fought (beset): with the settings for the foe on, the others
+    # would look for it before the quest is ours. Seen live: 150,000 damage that did not count.
+    return None
+
+
+def _is_beset(s: Situation, due: Due) -> Checked:
+    """From here on we have the lead."""
+    q, step = s.memory.quest, due.step
     q.led_ms = s.now
-    if step.npcs and s.me.map == step.npcs[0][0] and not dialog.is_open(s):
-        # ``well_pct``: he takes his time, and each blow ends that. So first whoever is on us.
-        if (not step.well_pct and beset.beside(s, q, step)) or not step.fight_back:
-            return _lead(s, q, step, name)
-        if (
-            out := beset.fly_nearer(s, q, step, name) or beset.fight_back(s, name, near=beset.near(s, step))
-        ) is not None:
-            if q.talk is not None and not q.talk.opened:
-                # A blow ends what takes its time, and the fight does so for sure: he is asked anew.
-                q.talk = None
-            q.label = name
-            return out
-    return _lead(s, q, step, name)
+    if not step.npcs or s.me.map != step.npcs[0][0] or dialog.is_open(s):
+        return GO_ON
+    # ``well_pct``: he takes his time, and each blow ends that. So first whoever is on us.
+    if (not step.well_pct and beset.beside(s, q, step)) or not step.fight_back:
+        return GO_ON
+    out = beset.fly_nearer(s, q, step, due.name) or beset.fight_back(s, due.name, near=beset.near(s, step))
+    if out is None:
+        return GO_ON
+    if q.talk is not None and not q.talk.opened:
+        # A blow ends what takes its time, and the fight does so for sure: he is asked anew.
+        q.talk = None
+    q.label = due.name
+    return out
+
+
+# One after the other, until one of them has an answer. Each stands where it does for a reason that is told there.
+CHECKS: tuple[Callable[[Situation, Due], Checked], ...] = (
+    _comes_of_it,
+    _provides,
+    _falls_too_often,
+    _gears_up,
+    _has_it_all,
+    _gets_ready,
+    _strips,
+    _goes_to_its_ground,
+    _gathers,
+    _waits,
+    _arms_us,
+    _saves_for_a_wing,
+    _ends_the_fight,
+    _is_beset,
+)
 
 
 def _on_its_ground(quest: JobQuest, step: QuestStep) -> bool:
@@ -247,10 +437,10 @@ def _set_out(s: Situation, q: QuestMemory, hunt: QuestStep, name: str) -> Outcom
         return None
     q.fetched = hunt.key
     gate = gates.on_the_way(s.me.map, hunt.items[0].places[0].map)
-    if gate is not None and gate.map == (s.me.map or "").casefold():
+    if gate is not None and gate.map == s.here:
         # We stand before the way in: whoever gives the quest is on this side of it.
         return None
-    return departure.start(s, "route", f"整補後去{hunt.items[0].places[0].map_name}做{name}")
+    return departure.start(s, "route", f"整補後去{hunt.items[0].places[0].text}做{name}")
 
 
 def bare_step(s: Situation) -> Outcome:
@@ -300,11 +490,9 @@ def _advance(s: Situation, q: QuestMemory, quest: JobQuest, index: int) -> None:
     elif last is not None and last.do == "talk" and last.when.has:
         # Something has been handed in. Whoever knew nothing of it may be asked again.
         q.wrong.clear()
-    q.job, q.job_name, q.index, q.tries, q.told_ms = quest.job, quest.name, index, 0, None
-    q.emptied, q.foe, q.sought, q.earning, q.wings_back = False, None, frozenset(), 0, 0
-    q.foe_left = None
+    forget(q, "step")
+    q.job, q.job_name, q.index = quest.job, quest.name, index
     s.memory.town.failures, s.memory.town.tried, s.memory.town.arrived = {}, set(), None
-    q.course, q.harvest, q.seek, q.on_foot, q.flights = Course(), Harvest(), Seek(), None, 0
     if q.asked is not None:
         # Whoever has just helped us is the first to be asked about the rest.
         q.asked = q.asked[0], 0
@@ -358,25 +546,34 @@ def _restock(s: Situation, q: QuestMemory, quest: JobQuest, step: QuestStep, nam
         # With an empty bag only after a death, when not even the few for the way are left: what is too much goes into
         # the storage again before the way.
         return None
+    fall = s.memory.falls[-1] if s.memory.falls else None
+    wingless = step.stock_up and goods.out_of_wings_for_the_way(s)
     if (
         step.stock_up
-        and not q.stocked
+        # Once, and again after a death. Seen live: a mastersmith went back into Juperos ten times without a wing.
+        and (not q.stocked or fall != q.stocked_fall)
         and s.me.map != step.npcs[0][0]
-        and potions.wants_more(s)
-        and potions.worth_a_trip(s, goods.budget(s))
+        and (wingless or (potions.wants_more(s) and potions.worth_a_trip(s, goods.budget(s))))
         and departure.can_request(s, "no_supply", departure.POTIONS)
     ):
+        q.stocked_fall = fall
         q.stocked = True
         return departure.start(s, "no_supply", f"{name}，下一關很耗藥水，先補滿")
+    if step.fight_back and step.npcs and s.me.map == step.npcs[0][0] and beset.near(s, step):
+        # Seen live: a lord knight flew home for more twenty cells before the man who would have taken him in, with
+        # potions for 122,000 HP in the bag, and came back to 120 cells of raydrics. Where nothing strikes, as beside
+        # the lady who lets one into the trial, the way back is only long: nobody goes in with an empty bag.
+        return None
     trial = any(other.do == "trial" for other in quest.steps)
     fights = trial or s.memory.mend is not None or any(other.fight_back for other in quest.steps)
     if not fights or not (q.tidied or not _begins(step)):
         return None
+    # As many as the trial takes are bought at the step that says so, not on the way to one before it.
+    trial = trial and not any(other.stock_up for other in quest.steps[(q.index or 0) + 1 :])
     why = potions.short(s, goods.budget(s), trial=trial)
     # The same as after the last trip: another one will not help either, unless we have died since. Seen live: a
     # whitesmith drank its 51 syrups, died, read "enough for 0 HP" as before that trip, and went back to the Dimiks with
     # 2 HP, twice. Without the death as the reason, whoever drinks the potions on the way would go home for ever.
-    fall = s.memory.falls[-1] if s.memory.falls else None
     if why is None or (why == q.restocked and fall == q.restocked_fall):
         return None
     if not departure.can_request(s, "no_supply", departure.POTIONS):
@@ -438,6 +635,8 @@ def _lead(s: Situation, q: QuestMemory, step: QuestStep, name: str) -> Outcome:
     if _ours(s) or (step.do == "trial" and dialog.is_open(s)):
         # Nobody else speaks to us in the arena.
         return dialog.go_on(s, q, step, name)
+    if step.trades and (out := exchange.step(s, q, step, name)) is not None:
+        return out
     if talk.in_the_way(s) and not talk.with_ours(s):
         # The route's own window, or somebody who calls out as we come by. In a moment we know which. Not the warper's
         # menu: seen live, three seconds before it each time, for the way to him had just ended.
@@ -448,13 +647,22 @@ def _lead(s: Situation, q: QuestMemory, step: QuestStep, name: str) -> Outcome:
         return Halt("quest_failed", f"{name}：試煉連續 {s.config.job_quests.max_fails} 次沒有過")
     if step.do == "trial":
         q.stocked = False
+        if s.me.map == step.trial["map"]:
+            # Whoever fails is carried out, often in the middle of a walk: that was no portal we stepped into.
+            s.memory.town.exits.pop(step.trial["map"], None)
         return TRIALS[step.kind](s, q, name, step)
     if step.do == "warp":
         return leave.first(s, step, name) or _come_near(s, step, name) or _step_in(s, q, step, name)
     if step.do == "use":
-        return _use_up(s, step, name)
+        return _use_up(s, q, step, name)
     if step.do == "cast":
         return cast.step(s, q, step, name)
+    if step.do == "make":
+        return forging.step(s, q, step, name)
+    if step.do == "smash":
+        return smash.step(s, q, step, name)
+    if step.do == "race":
+        return race.step(s, q, step, name)
     if step.do != "talk":
         return Halt("quest_by_hand", f"{name}：{step.text or '這一步還不會自己做，請自己做完再繼續'}")
     if step.well_pct and q.talk is None and (out := _well(s, step)) is not None:
@@ -471,8 +679,8 @@ def _lead(s: Situation, q: QuestMemory, step: QuestStep, name: str) -> Outcome:
         hint = f"。{step.text}" if step.text else ""
         return Halt("quest_stuck", f"{name}：和 NPC 說了 {tries} 次都沒有進展，NPC 說「{q.said}」{hint}")
     if step.cost and s.frame.pay_left is not None and s.frame.pay_left < min(step.cost, s.me.zeny or 0):
-        left = f"設定.yaml 的花費上限只剩 {s.frame.pay_left} Zeny 可以花"
-        return Halt("quest_by_hand", f"{name}：要付 {step.cost} Zeny，{left}；請調高上限，再繼續")
+        left = f"設定.yaml 的花費上限只剩 {s.frame.pay_left:,} Zeny 可以花"
+        return Halt("quest_by_hand", f"{name}：要付 {step.cost:,} Zeny，{left}；請調高上限，再繼續")
     if (out := leave.first(s, step, name) or wear.first(s, q, step, name) or wear.off(s, step, name)) is not None:
         return out
     if step.touch and s.me.map == step.npcs[0][0]:
@@ -496,19 +704,15 @@ def _well(s: Situation, step: QuestStep) -> Outcome:
     return recovery.fill_up(s, step.well_pct, 0) if beside else None
 
 
-def _use_up(s: Situation, step: QuestStep, name: str) -> Outcome:
+def _use_up(s: Situation, q: QuestMemory, step: QuestStep, name: str) -> Outcome:
     """Somebody wants none of it left in the bag."""
-    if s.waiting(ActionKind.USE_ITEM):
-        return Hold(f"{name}：等待使用物品的結果")
-    if s.memory.town.failed(ActionKind.USE_ITEM) >= MAX_REFUSALS:
-        why = s.memory.town.failures.pop(ActionKind.USE_ITEM)[1]
-        return Halt("quest_stuck", f"{name}：身上的東西用不掉（{why}）")
     item = next((item for item in s.frame.bag if item.item_id in step.use and item.amount > 0), None)
-    if item is None or (item.ready_at_ms is not None and item.ready_at_ms > s.now):
-        return Hold(f"{name}：等待背包更新")
-    args = {"index": item.index, "item_id": item.item_id, "fingerprint": item.fingerprint, "amount": 1}
-    label = f"使用{item.name or '任務給的東西'}，還有 {item.amount} 個"
-    return s.intent(ActionKind.USE_ITEM, args, Priority.SUPPORT, label, name, None, {f"item:{item.item_id}": 1})
+    early = item is not None and item.ready_at_ms is not None and item.ready_at_ms > s.now
+    label = "" if item is None else f"使用{item.name or '任務給的東西'}，還有 {item.amount:,} 個"
+    out = using.one(s, None if early else item, name, label, name)
+    if isinstance(out, Intent) or s.waiting(ActionKind.USE_ITEM):
+        q.used_ms = s.now
+    return out
 
 
 def _come_near(s: Situation, step: QuestStep, name: str) -> Outcome:
@@ -544,6 +748,8 @@ def _step_in(s: Situation, q: QuestMemory, step: QuestStep, name: str) -> Outcom
         c.there_ms, c.doors = None, c.doors + 1
         return arena.go(s, step.back or (x, y - OFF_CELLS), name, f"{what}沒有反應，退開再走一次")
     c.there_ms = None
+    if (out := way.on_the_road(s)) is not None:
+        return out
     if s.waiting(ActionKind.MOVE_TO, ActionKind.NAVIGATE) or s.me.moving:
         return Hold(f"{name}：走向{what}")
     if apart is not None and apart <= WALK_CELLS:
@@ -570,11 +776,13 @@ def _over(s: Situation, q: QuestMemory) -> Outcome:
     if s.me.job_id is not None and job_quests.is_gathering(s.profile.name) and s.memory.town.trip is None:
         return gather.ask_for(s, q, job_quests.without_gathering(s.profile.name), "任務告一段落，換回平常的設定")
     if q.job and s.memory.town.trip is None and s.profile.is_aside(q.job_name):
-        s.memory.quest, lesson = QuestMemory(), s.profile.skill_quests.get(q.job_name)
-        if lesson is not None:
+        s.memory.quest = QuestMemory()
+        known = (s.profile.skill_quests, s.profile.gear_goals.pieces, s.profile.eden_quests)
+        other = next((quests[q.job_name] for quests in known if q.job_name in quests), None)
+        if other is not None:
             if not s.config.town_service.enabled or areas.on_ground(s):
                 return None
-            return departure.start(s, "route", f"{lesson.goal}告一段落，回去練功")
+            return departure.start(s, "route", f"{other.goal}告一段落，回去練功")
         if s.config.town_service.enabled and not areas.on_ground(s):
             return departure.start(s, "route", f"經驗任務「{q.job_name}」告一段落，回去練功")
         return None
@@ -598,13 +806,7 @@ def _over(s: Situation, q: QuestMemory) -> Outcome:
 def _leave(s: Situation, q: QuestMemory) -> Outcome:
     """No way leads out of the hall where we have changed. Whoever carries us out makes the town the save point, so it
     is home if that can be had; else a wing, and without one the first of the towns."""
-    here = (s.me.map or "").casefold()
-    quests = (quest for quest in s.profile.job_quests.values() if s.me.job_id in quest.ids)
-    leave = next((quest.leave for quest in quests if quest.leave is not None and quest.leave.npc[0] == here), None)
-    # Other rooms of the same map have doors: the shop of Prontera shares one with the hall of the minstrels.
-    if leave is not None and (s.me.cell is None or square_distance(s.me.cell, leave.npc[1:]) > HALL):
-        leave = None
-    if leave is None or q.not_left >= MAX_ASKED_OUT:
+    if (leave := progress.way_out_of_the_hall(s)) is None:
         return None
     q.led_ms = s.now
     about = None if q.talk is None else q.talk.about
@@ -622,7 +824,7 @@ def _leave(s: Situation, q: QuestMemory) -> Outcome:
     q.leaving, label = True, "轉職完成，請人送我們出去"
     name, x, y = leave.npc
     npc = travel.to_npc(s, Place(name, (x, y)), label, None)
-    step = QuestStep(When(), "talk", (leave.npc,), answers=(answer,))
+    step = QuestStep(when=When(), do="talk", npcs=(leave.npc,), answers=(answer,))
     return dialog.begin(s, q, npc, step, label) if isinstance(npc, Unit) else npc
 
 
@@ -642,7 +844,7 @@ def _wear(s: Situation, q: QuestMemory) -> Outcome:
         # Asked for once. The game may have a reason to refuse.
         return Hold("換上轉職送的武器：等待更新") if s.now - q.worn_ms < SETTLE_MS else None
     q.worn_ms = s.now
-    args = {"index": given.index, "item_id": given.item_id, "fingerprint": given.fingerprint}
+    args = given.args()
     label = f"換上{given.name or '轉職送的武器'}"
     return s.intent(ActionKind.EQUIP, args, Priority.SUPPORT, label, f"比{held.name or '手上的'}好", None)
 
@@ -652,7 +854,7 @@ def _wear(s: Situation, q: QuestMemory) -> Outcome:
 
 def leads(s: Situation) -> bool:
     """A trip need not go back to the hunting ground: the quest goes on from here."""
-    quest = progress.current(s)
+    quest = s.quest
     if quest is None or progress.unread(s) or not _has_a_ground(s):
         return False
     found = progress.next_step(s, quest)
@@ -669,6 +871,10 @@ def leads(s: Situation) -> bool:
         # Seen live: a gypsy risen with 72 Zeny was back from her errands in town 200 times, each time "for the quest",
         # which waited for the money: one round at the storage after the other, and none of them on the way to a hunt.
         return False
+    if q.earning > (s.me.zeny or 0):
+        # The same for the potions against a foe. Seen live: a stalker risen beside the shadow paid the storage 40 Zeny
+        # a second, 700 times.
+        return False
     if step.do != "gather":
         return q.saving_ms is None
     item = gather.wanted(s, q, step)
@@ -680,17 +886,16 @@ def leads(s: Situation) -> bool:
 def answers(s: Situation) -> bool:
     """The window that is open is for the quest to answer."""
     q = s.memory.quest
-    lately = q.led_ms is not None and s.now - q.led_ms <= OURS_MS
-    return s.memory.town.talk is None and s.memory.town.trip is None and (q.talk is not None or lately or _leads_now(s))
+    asked = q.talk is not None or q.has_led(s.now) or _leads_now(s)
+    return s.memory.town.talk is None and s.memory.town.trip is None and asked
 
 
 def _leads_now(s: Situation) -> bool:
-    quest = progress.current(s)
+    quest = s.quest
     found = None if quest is None or progress.unread(s) else progress.next_step(s, quest)
     return found is not None and found[1].do not in ("gather", "wait") and s.memory.quest.saving_ms is None
 
 
 def expects(code: str, context: PlanContext, memory: Memory) -> bool:
     """For planner.EXPECTATIONS: the people of the quest send us from map to map."""
-    led_ms = memory.quest.led_ms
-    return code == "map_changed" and led_ms is not None and context.frame.now_ms - led_ms <= OURS_MS
+    return code == "map_changed" and memory.quest.has_led(context.frame.now_ms)

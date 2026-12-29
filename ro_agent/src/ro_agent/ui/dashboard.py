@@ -7,6 +7,7 @@ from collections.abc import Callable, Iterable, Sequence
 from functools import partial
 from typing import ClassVar
 
+from rich.console import RenderableType
 from textual.app import App, ComposeResult
 from textual.binding import Binding, BindingType
 from textual.command import CommandPalette, Hit, Hits, Provider
@@ -19,6 +20,7 @@ from textual.widgets.option_list import Option
 from ro_agent.engine.ports import Command, CommandKind
 from ro_agent.engine.types import Mode, RunState, SourceKind
 from ro_agent.engine.view import DashboardView
+from ro_agent.rules.error_words import error_text
 from ro_agent.ui import cells, parts
 from ro_agent.ui.digest import LogBook
 from ro_agent.ui.look import Look, dress
@@ -30,6 +32,8 @@ from ro_agent.ui.text import line
 from ro_agent.ui.widgets import Block, Keys
 
 REDRAW_SEC = 1 / 6
+# Pieces of pictures that the terminal has not taken yet. With more than this, new pictures are left out.
+UNSENT = 30
 
 Choices = Sequence[tuple[str, str]]
 
@@ -254,6 +258,7 @@ class AgentConsole(App[None]):
         self._scenarios = scenarios
         self._redraw_sec = redraw_sec
         self._drawn: object = None
+        self._left_out = False
         self._leaving = False
         # The step that will have dealt with the last F7, and the mode it asked for.
         self._mode_asked = (0, Mode.OBSERVE)
@@ -301,7 +306,26 @@ class AgentConsole(App[None]):
                 markup=False,
             )
 
+    def _unsent(self) -> int:
+        """Marking text in an old console window stops all output until it is let go. Textual's queue would then hold
+        whoever writes, which is the loop that the engine runs in as well. So it takes everything, and is watched."""
+        queue = getattr(getattr(self._driver, "_writer_thread", None), "_queue", None)
+        if queue is None:
+            return 0
+        queue.maxsize = 0
+        return int(queue.qsize())
+
+    def _display(self, screen: Screen[object], renderable: RenderableType | None) -> None:
+        if self._unsent() > UNSENT:
+            self._left_out = True
+        else:
+            super()._display(screen, renderable)
+
     def redraw(self) -> None:
+        if self._left_out and not self._unsent():
+            # A picture holds only what has changed since the one before.
+            self._left_out = False
+            self.refresh()
         # What lies above the page, like the list of commands, does not stop it.
         page = next((screen for screen in reversed(self.screen_stack) if isinstance(screen, Page)), self.screen)
         # While it closes, the timer still comes and the pages are half gone.
@@ -349,7 +373,7 @@ class AgentConsole(App[None]):
         try:
             names = await asyncio.to_thread(self._profiles)
         except Exception as error:
-            self.tell(f"讀不到方案清單：{error}")
+            self.tell(f"讀不到方案清單：{error_text(error)}")
             return
         if not names:
             self.tell("沒有可以選的方案")
@@ -368,7 +392,7 @@ class AgentConsole(App[None]):
         if view.source is SourceKind.REPLAY:
             self.tell("重播不能切換執行模式")
         elif self.read_only:
-            self.tell("啟動時指定了 --observe，不能切換成執行")
+            self.tell("這次啟動時指定了只觀察（--observe），不能切換成執行")
         else:
             number, asked = self._mode_asked
             # The view does not show a mode that was asked for a moment ago.

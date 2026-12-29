@@ -121,6 +121,10 @@ const std::vector<std::string> prontera_menu{"Izlude -> 600 z", "Geffen -> 1200 
 void to_destination(Rig& r) {
     r.view.map = "prontera";
     r.view.cell = {5, 5};
+    // A plugin's trip knows the map's code only; "GPS：出發，目的地 izlu_fild" was in the chat.
+    require(r.navi.start(r.db, "prontera", {5, 5}, "izlu_fild", 8, 8, false, "izlu_fild") &&
+                r.navi.display() == r.db.map_name("izlu_fild") && r.navi.display() != "izlu_fild",
+            "the destination has the map's title");
     require(r.navi.start(r.db, "prontera", {5, 5}, "izlu_fild", 8, 8, false, "依斯魯得島郊外"), "navigation target");
     require(r.gps.start(r.navi, r.db, "prontera", {5, 5}, r.now), "gps starts");
     require(r.navi.steps().size() == 3 && r.navi.steps()[0].type == 204 && r.navi.steps()[0].x == 20,

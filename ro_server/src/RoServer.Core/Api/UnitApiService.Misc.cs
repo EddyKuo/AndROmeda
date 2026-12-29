@@ -229,6 +229,16 @@ internal sealed partial class UnitApiService
         return ApiResult<IReadOnlyList<InventoryRow>>.Success(p.Map is { } m ? ReadOn(m, Rows) : Rows());
     }
 
+    ApiResult<ElementalInfo> IUnitApi.GetElemental(CallContext ctx, int charId)
+    {
+        if (Denied(ctx, "Unit.GetElemental")) return ResultCode.NotPermitted;
+        if (_world.OnlineByChar(charId) is not { } p) return ResultCode.NotFound;
+        return OnMapSync(p, () => p.Elem is { } ed ? ApiResult<ElementalInfo>.Success(new(ed.EleId, ed.Id, ed.Db.Id)) : ResultCode.NotFound);
+    }
+
+    ApiResult IUnitApi.OpenCookingList(CallContext ctx, int trigger) =>
+        OnSubject(ctx, "Unit.OpenCookingList", (p, _) => { Skills.ProduceMix.CookingList(p, _world.Data, trigger, Skills.SkillIds.AM_PHARMACY, 1, 1); return ApiResult.Success; });
+
     ApiResult IUnitApi.OpenProduceList(CallContext ctx, int trigger) =>
         OnSubject(ctx, "Unit.OpenProduceList", (p, _) => { Skills.ProduceMix.SendList(p, _world.Data, -1, trigger); return ApiResult.Success; });
 
@@ -311,6 +321,13 @@ internal sealed partial class UnitApiService
             ? Core.Status.ScriptStats.NeedTraitPoints(p, _world.Data, type, amount)
             : type is >= Sp.Str and <= Sp.Luk ? Core.Status.StatPoints.NeedPoints(p, _world.Data, type, amount) : 0);
     }
+
+    ApiResult IUnitApi.RecalculateStatus(CallContext ctx) =>
+        OnSubject(ctx, "Unit.RecalculateStatus", (p, _) =>
+        {
+            Core.Status.StatusNotify.Recalc(p, _world.Data);
+            return ApiResult.Success;
+        });
 
     ApiResult<int> IUnitApi.ClearBonusScripts(CallContext ctx, bool withPermanent) =>
         OnSubject(ctx, "Unit.ClearBonusScripts", (p, map) => ApiResult<int>.Success(Core.Status.BonusScripts.Clear(map, p, _world.Data,

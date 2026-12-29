@@ -6,7 +6,9 @@ from dataclasses import dataclass
 
 from ro_agent.config.profile import NameTable
 from ro_agent.engine.types import Cell, Frame, Unit, UnitKind
+from ro_agent.rules import map_names
 from ro_agent.rules.geometry import square_distance
+from ro_agent.rules.names import map_key
 
 # How far from the written place its NPC may stand: scripts of other versions are a cell or two off.
 NPC_SLACK = 2
@@ -19,7 +21,7 @@ class Place:
 
     def __str__(self) -> str:
         # 0, 0 stands for anywhere on the map.
-        return self.map if self.cell == (0, 0) else f"{self.map} ({self.cell[0]}, {self.cell[1]})"
+        return map_names.told(self.map, None if self.cell == (0, 0) else self.cell)
 
 
 def parse_place(text: str) -> Place | None:
@@ -37,10 +39,10 @@ def menu_entry(text: str) -> int | None:
 
 
 def same_map(names: NameTable, seen: str | None, ref: str | None) -> bool:
-    """``ref`` is a name from the settings, ``seen`` the key the client gives."""
+    """``ref`` is a name from the settings, maybe the one that players know; ``seen`` is what the client gives."""
     if seen is None or ref is None:
         return False
-    return seen.casefold() in (ref.casefold(), names.label("map", ref).casefold())
+    return map_key(seen) in (map_key(ref), map_key(names.label("map", ref)))
 
 
 # WARPNPC and HIDDEN_WARP_NPC (rAthena src/map/npc.hpp): what stands there has no picture to click.

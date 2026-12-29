@@ -1,5 +1,7 @@
 #include "locale/job_titles.hpp"
 
+#include <utility>
+
 namespace job_titles {
 namespace {
 
@@ -133,9 +135,39 @@ std::map<std::uint16_t, std::string>& titles() {
 
 } // namespace
 
+namespace {
+
+// The grown-up job of a child's (mmo.hpp e_job); the job itself when it is no child's.
+std::uint16_t grown_up(std::uint16_t job) {
+    if (job >= 4023 && job <= 4044) return std::uint16_t(job - 4023); // JOB_BABY .. JOB_BABY_CRUSADER2
+    if (job == 4045) return 23;                                      // JOB_SUPER_BABY
+    if (job >= 4096 && job <= 4101) return std::uint16_t(job - 4096 + 4054);
+    if (job >= 4102 && job <= 4108) return std::uint16_t(job - 4102 + 4066);
+    constexpr std::pair<std::uint16_t, std::uint16_t> others[]{
+        {4109, 4080}, {4110, 4082}, {4111, 4084}, {4112, 4086}, {4191, 4190}, {4220, 4218}, {4222, 25},
+        {4223, 4211}, {4224, 4212}, {4225, 4046}, {4226, 4047}, {4227, 4049}, {4228, 24},   {4229, 4215},
+        {4238, 4048}, {4241, 4239}, {4242, 4240}, {4244, 4243}};
+    for (const auto& [child, adult] : others) {
+        if (job == child) return adult;
+    }
+    return job;
+}
+
+} // namespace
+
 const char* chinese(std::uint16_t job) {
-    const auto found = chinese_names.find(job);
-    return found == chinese_names.end() ? nullptr : found->second;
+    if (const auto found = chinese_names.find(job); found != chinese_names.end()) return found->second;
+    const auto adult = grown_up(job);
+    if (adult == job) return nullptr;
+    // twRO calls a child's character 小孩 (msgstringtable 899, 2965); it has no names for their jobs.
+    static std::map<std::uint16_t, std::string> children;
+    auto& name = children[job];
+    if (name.empty()) {
+        const auto found = chinese_names.find(adult);
+        if (found == chinese_names.end()) return nullptr;
+        name = std::string(found->second) + "（小孩）";
+    }
+    return name.c_str();
 }
 
 void set_titles(std::map<std::uint16_t, std::string> table) { titles() = std::move(table); }

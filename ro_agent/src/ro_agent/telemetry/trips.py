@@ -1,7 +1,7 @@
 """Hands on to the recording what the controller tells, and keeps the statistics of each trip (267 §6).
 
-A trip begins with a start and ends with a stop, a goal or an error; a pause is part of it. One recording holds all
-trips of a connection.
+A trip begins with a start and ends with a stop or a goal; a pause is part of it, and so is an error after which the run
+goes on by itself. One recording holds all trips of a connection.
 """
 
 from __future__ import annotations
@@ -13,7 +13,7 @@ from ro_agent.config.profile import LoadedProfile
 from ro_agent.engine import events
 from ro_agent.engine.events import SELF
 from ro_agent.engine.ports import Command, CommandKind, Recorder
-from ro_agent.engine.stats import opens_quiver
+from ro_agent.engine.stats import brings
 from ro_agent.engine.types import (
     ActionKind,
     Decision,
@@ -28,9 +28,9 @@ from ro_agent.engine.types import (
     UnitKind,
 )
 from ro_agent.engine.view import RunStats
-from ro_agent.rules.quiver_table import AMMUNITION
 from ro_agent.telemetry.recorder import RecordingStatus
-from ro_agent.telemetry.stats_store import RunStart, Stats, event_key
+from ro_agent.telemetry.redact import Redactor
+from ro_agent.telemetry.stats_store import RunStart, Stats
 
 # 267 §4: once a second would be enough for a screen; this is for a run that is killed.
 UPDATE_MS = 10_000
@@ -61,10 +61,12 @@ class TripRecorder:
         self._open: str | None = None
         self._updated_ms = 0
         self._stopped_by_command = self._at_goal = False
+        # When an error of ours held the trip up, by the wall clock; None: it runs, or never broke.
+        self._broke_at_ms: int | None = None
         self._hit: set[str] = set()
         self._picked_ms: int | None = None
-        # When a quiver was last opened: its arrows are no loot.
-        self._quiver_ms: int | None = None
+        # What we did of late that may bring things into the bag, and when: they are no loot.
+        self._did: list[tuple[int, Ticket]] = []
 
     # --- Recorder ------------------------------------------------------------------------------
 
@@ -85,8 +87,8 @@ class TripRecorder:
         for ticket in frame.tickets:
             if ticket.kind is ActionKind.PICK_UP:
                 self._picked_ms = frame.now_ms
-            if opens_quiver(ticket):
-                self._quiver_ms = frame.now_ms
+        self._did = [(at, ticket) for at, ticket in self._did if frame.now_ms - at <= PICKED_MS]
+        self._did += [(frame.now_ms, ticket) for ticket in frame.tickets]
         for event in frame.events:
             self._count(self._open, frame, before, event)
         if frame.now_ms - self._updated_ms >= UPDATE_MS:
@@ -99,18 +101,27 @@ class TripRecorder:
 
     def submitted(self, operation_id: str, intent: Intent, ticket: Ticket) -> None:
         self._inner.submitted(operation_id, intent, ticket)
+        if self.frame_now is not None:
+            self._did.append((self.frame_now.now_ms, ticket))
 
     def state(self, state: RunState, reason: str, now_ms: int) -> None:
         self._inner.state(state, reason, now_ms)
         if state is RunState.RUNNING:
+            self._broke_at_ms = None
             self._begin(now_ms)
         elif state is RunState.FAULTED:
-            self._finish("fault")
+            # Not the end yet: it may go on by itself, and the numbers with it. As one that ended here they would be
+            # in the file twice.
+            if self._open is not None:
+                self._broke_at_ms = self._wall_ms()
+                self._stats.update(self._open, self._summary()[1])
         elif state in (RunState.STOPPING, RunState.READY, RunState.DISABLED):
             # "ended": neither the player nor a goal; the connection or the program ended.
             self._finish("goal_reached" if self._at_goal else "stopped" if self._stopped_by_command else "ended")
 
     async def close(self) -> None:
+        # The controller stops first. Should that have failed, the trip ends here.
+        self._finish("ended")
         await self._inner.close()
 
     # --- trips ---------------------------------------------------------------------------------
@@ -123,14 +134,17 @@ class TripRecorder:
         self._trips.append(self._open)
         self._stopped_by_command = self._at_goal = False
         self._hit.clear()
-        self._picked_ms = self._quiver_ms = None
+        self._picked_ms = None
+        self._did.clear()
         self._updated_ms = now_ms
+        name, who = None if self.frame_now is None else self.frame_now.self.name, profile.settings.config.character
         self._stats.begin_run(
             RunStart(
                 run_id=self._open,
                 server=self._server() or "unknown",
-                character=None if self.frame_now is None else self.frame_now.self.name,
-                profile=profile.name,
+                character=name,
+                # The player's own words: a name can be in them.
+                profile=Redactor((name or "", who.name, *who.fallback_names)).own_only(profile.name),
                 profile_digest=profile.digest(),
                 catalog_version=profile.names.catalog_version,
                 source=SourceKind.LIVE,
@@ -140,9 +154,13 @@ class TripRecorder:
         )
 
     def _finish(self, outcome: str) -> None:
-        if self._open is not None:
-            self._stats.finish_run(self._open, self._wall_ms(), outcome, self._summary()[1])
-            self._open = None
+        if self._open is None:
+            return
+        ended_at_ms = self._wall_ms()
+        if self._broke_at_ms is not None:
+            outcome, ended_at_ms = "fault", self._broke_at_ms
+        self._stats.finish_run(self._open, ended_at_ms, outcome, self._summary()[1])
+        self._open = self._broke_at_ms = None
 
     def recorded(self, recording: RecordingStatus) -> None:
         """Call it once the recording is closed."""
@@ -154,7 +172,7 @@ class TripRecorder:
     def _count(self, trip: str, frame: Frame, before: Frame | None, event: GameEvent) -> None:
         def count(kind: str, subject: object, amount: int = 1, *, sure: bool = True) -> None:
             text = "" if subject is None else str(subject)
-            self._stats.count(trip, event_key(frame.epochs, event), kind, text, amount, attributed=sure)
+            self._stats.count(trip, kind, text, amount, attributed=sure)
 
         data = event.data
         if event.type == events.DAMAGE:
@@ -182,8 +200,7 @@ class TripRecorder:
         elif event.type == "BagChanged" and frame.blocking_window is None:
             # With a window open it was bought, traded or taken out of the storage.
             delta = data.get("delta")
-            opened = self._quiver_ms is not None and frame.now_ms - self._quiver_ms <= PICKED_MS
-            if opened and data.get("itemId") in AMMUNITION:
+            if any(brings(ticket, data.get("itemId")) for _, ticket in self._did):
                 return
             if isinstance(delta, int) and delta > 0:
                 picked = self._picked_ms is not None and frame.now_ms - self._picked_ms <= PICKED_MS

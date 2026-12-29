@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import re
 from collections.abc import Iterable
 
 from rich.cells import cell_len
@@ -15,7 +16,7 @@ from textual.widgets import Button, Footer, RichLog, Static
 from textual.widgets._footer import FooterKey
 
 from ro_agent.ui.digest import KEPT, Told, fold
-from ro_agent.ui.text import duration, line
+from ro_agent.ui.text import duration, line, lines
 
 
 class Block(Static):
@@ -90,6 +91,8 @@ class Journal(RichLog):
         self._entries: list[Told] = []
         # The width it is drawn for; 0: not yet.
         self._drawn_at = 0
+        # What there is of it for the text, as long as it is in sight; a page that is not has a width of 0.
+        self._columns = 0
         # How many rows the last entry takes.
         self._last_rows = 0
 
@@ -131,6 +134,7 @@ class Journal(RichLog):
     def add(self, entries: Iterable[Told], *, folded: bool) -> None:
         """``folded``: the same as the line before is counted there."""
         found = False
+        self._columns = self.scrollable_content_region.width or self._columns
         for told in entries:
             one = fold(self._entries[-1], told) if folded and self._entries else None
             if one is not None:
@@ -145,7 +149,8 @@ class Journal(RichLog):
             if self._drawn_at:
                 before = len(self.lines) + self._start_line
                 # Without a width it takes that of the console it was started in.
-                self.write(_text(told), width=self.scrollable_content_region.width)
+                width = self._columns or self._drawn_at
+                self.write(_text(told, width), width=width)
                 self._last_rows = len(self.lines) + self._start_line - before
         del self._entries[:-KEPT]
         if found and self._drawn_at:
@@ -157,9 +162,32 @@ class Journal(RichLog):
 _RICH = {"錯誤": "bold red", "事件": "yellow", "連線": "yellow", "狀態": "green", "登入": "blue", "設定": "blue"}
 
 
-def _text(told: Told) -> Text:
+# What stays in one piece: a word or a number, and a mark with what it opens or closes.
+_PIECES = re.compile(r"[（「]*(?:[!-~]+|.)[，。、：；！？）」]*", re.DOTALL)
+
+
+def _text(told: Told, width: int) -> Text:
     at, often = duration(told.at_ms, tenths=True), f"（{told.times} 次）" if told.times > 1 else ""
-    return line((at, "dim"), "  ", (told.category, _RICH.get(told.category, "")), f"  {told.text}", (often, "dim"))
+    front = cell_len(f"{at}  {told.category}  ")
+    first, *more = _broken(told.text, width - front, cell_len(often)) if width > 2 * front else [told.text]
+    found = [line((at, "dim"), "  ", (told.category, _RICH.get(told.category, "")), f"  {first}")]
+    found += [line(" " * front, row) for row in more]
+    found[-1].append(often, "dim")
+    return lines(found)
+
+
+def _broken(text: str, room: int, behind: int) -> list[str]:
+    """Its rows. Rich breaks at blanks, and Chinese has none: 「32」 had a row for itself."""
+    rows, used = [""], 0
+    for piece in _PIECES.findall(text):
+        if used and used + cell_len(piece) > room:
+            rows, used = [*rows, ""], 0
+            piece = piece.lstrip()
+        rows[-1] += piece
+        used += cell_len(piece)
+    if used + behind > room:
+        rows.append("")
+    return rows
 
 
 class Keys(Footer):

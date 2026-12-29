@@ -51,7 +51,7 @@ public static class SkillStatusHooks
             StalkerSkills.StartValues(map, bl, type, val1, ref val2, ref val3, ref val4, ref tick, ref tickTime); // SC_CHASEWALK, SC_REJECTSWORD
         if (map.Data is { } data && type == data.StatusChanges.IdOf("SC_ELEMENTALCHANGE")) // status.cpp:10937-10948
             SageSkills.ElementalChangeValues(map, ref val1, ref val2, ref val3);
-        NpcStatusSkills.StartValues(map, bl, type, val1, ref val2, ref val3, ref val4, ref tick, ref tickTime); // monster statuses (Skills/NpcStatusSkills.cs)
+        NpcStatusSkills.StartValues(map, bl, type, ref val1, ref val2, ref val3, ref val4, ref tick, ref tickTime); // monster statuses (Skills/NpcStatusSkills.cs)
         if (bl is Player fsd && IsSitdownForce(map, type)) Sitting.ForceDown(map, fsd); // status.cpp:12098-12105
     }
 

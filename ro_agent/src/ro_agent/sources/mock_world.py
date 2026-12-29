@@ -10,7 +10,7 @@ Two things go on here, and they are kept apart on purpose:
 from __future__ import annotations
 
 import random
-from collections.abc import Callable
+from collections.abc import Callable, Mapping
 from dataclasses import dataclass, field, replace
 
 from ro_agent.engine import events
@@ -66,6 +66,68 @@ STANDING = frozenset(
         ActionKind.NAVIGATE,
     }
 )
+
+# What the client does by itself: nothing of it is asked of the server, so no answer can be missing.
+BY_THE_CLIENT = frozenset({ActionKind.NAVIGATE, ActionKind.CANCEL_NAVIGATION, ActionKind.STOP_ATTACK})
+# What the client says of an order that the server has dropped, and after how long (ro_client action_runner.cpp).
+DROPPED: dict[ActionKind, tuple[int, str]] = {
+    ActionKind.MOVE_TO: (3_600, "NoPath: the server does not walk there"),
+    ActionKind.CAST_UNIT: (2_000, "Timeout: the server did not cast it"),
+    ActionKind.CAST_GROUND: (2_000, "Timeout: the server did not cast it"),
+    ActionKind.TELEPORT: (5_000, "ServerRefused: no menu came"),
+}
+# These use something up, and the client compares the bag before with the bag after (plugin_host_actions.cpp reconcile).
+COUNTED = frozenset(
+    {
+        ActionKind.USE_ITEM,
+        ActionKind.SHOP_BUY,
+        ActionKind.SHOP_SELL,
+        ActionKind.BARTER_BUY,
+        ActionKind.REFINE_DO,
+        ActionKind.CARD_INSERT,
+        ActionKind.REPAIR,
+        ActionKind.STORAGE_PUT,
+        ActionKind.STORAGE_TAKE,
+        ActionKind.CART_PUT,
+        ActionKind.CART_TAKE,
+        ActionKind.CART_TO_STORAGE,
+        ActionKind.STORAGE_TO_CART,
+        ActionKind.BANK_DEPOSIT,
+        ActionKind.BANK_WITHDRAW,
+        ActionKind.ALLOCATE_STAT,
+        ActionKind.ALLOCATE_SKILL,
+        ActionKind.PET_FEED,
+        ActionKind.HOMUNCULUS_FEED,
+    }
+)
+# How long the client waits for an answer (settle_ms in plugin_actions.cpp), then for a late one, then to compare.
+SETTLE_MS, TIMED_OUT_MS, LATE_ANSWER_MS = 5_000, 1_000, 5_000
+SETTLES: dict[ActionKind, int] = {
+    ActionKind.ATTACK: 15_000,
+    ActionKind.PICK_UP: 15_000,
+    ActionKind.DIALOG_TALK: 15_000,
+    ActionKind.REPAIR: 20_000,
+    ActionKind.RESPAWN: 20_000,
+    **dict.fromkeys(
+        (
+            ActionKind.DIALOG_NEXT,
+            ActionKind.DIALOG_CLOSE,
+            ActionKind.DIALOG_CHOOSE,
+            ActionKind.DIALOG_NUMBER,
+            ActionKind.DIALOG_TEXT,
+            ActionKind.SHOP_OPEN,
+            ActionKind.SHOP_BUY,
+            ActionKind.SHOP_SELL,
+            ActionKind.BARTER_BUY,
+            ActionKind.REFINE_DO,
+            ActionKind.BANK_DEPOSIT,
+            ActionKind.BANK_WITHDRAW,
+        ),
+        10_000,
+    ),
+}
+# Where accessories are worn (EQP_* of rAthena).
+RIGHT_SIDE, EITHER_SIDE = 8, 8 | 128
 
 
 class Extra:
@@ -123,6 +185,8 @@ class _Order:
     intent: Intent
     # Polls until the answer comes; None: it waits for something in the world.
     polls: int | None = None
+    # An order without an answer: what the client makes of it, and when.
+    fate: list[tuple[int, TicketState, str]] = field(default_factory=list)
 
 
 @dataclass
@@ -147,12 +211,26 @@ class MockWorld:
     save_point: tuple[str, Cell] = ("prontera", (156, 191))
     # Skill id to its own cooldown and to the delay after it, in ms.
     delays: dict[int, tuple[int, int]] = field(default_factory=dict)
+    # So long a thing lies on the ground (rathena flooritem_lifetime).
+    lies_ms: int = 60_000
+
+    # What a real server does now and then, and the client always. Off unless a test asks for it.
+    # One of so many orders has no answer; 0: all have one.
+    unheard: int = 0
+    # Polls until an answer, from and to.
+    answer_polls: tuple[int, int] = (ANSWER_POLLS, ANSWER_POLLS)
+    # A cast takes as long as the skill says, and nothing else is taken meanwhile, nor on the way to a thing on the
+    # ground.
+    one_at_a_time: bool = False
 
     def __post_init__(self) -> None:
         self.random = random.Random(self.seed)
+        # Apart, so that whoever turns this on meets the same monsters.
+        self._luck = random.Random(~self.seed)
         self.started_ms = self.now_ms
         self.epochs = Epochs(generation=self.generation, session=1, map=1, control=1)
         self.ground: list[GroundItem] = []
+        self._lain_since: dict[str, int] = {}
         self._orders: dict[str, _Order] = {}
         self._events: list[GameEvent] = []
         self._changed: dict[str, Ticket] = {}
@@ -163,6 +241,7 @@ class MockWorld:
         self._attacking: str | None = None
         self._next_shot_ms = 0
         self._next_rest_ms = 0
+        self._cast_ends_ms = 0
         self._event_seq = 0
         self._spawn_seq = 0
         self._ticket_seq = 0
@@ -192,78 +271,128 @@ class MockWorld:
         refusal = self._why_refused(intent)
         if refusal is not None:
             order.ticket = replace(ticket, state=TicketState.REJECTED, reason=refusal)
+        elif self._is_so(intent):
+            order.ticket = replace(ticket, state=TicketState.NO_OP)
+        elif self.unheard and intent.kind not in BY_THE_CLIENT and not self._luck.randrange(self.unheard):
+            self._lose(order)
         else:
             self._begin(order)
         # The caller has this state now; only later ones are news.
         self._changed.pop(operation_id, None)
         return order.ticket
 
+    def _is_so(self, intent: Intent) -> bool:
+        """There is nothing to do."""
+        args = intent.args
+        if intent.kind is ActionKind.MOVE_TO:
+            return (args["x"], args["y"]) == self.me.cell
+        return intent.kind is ActionKind.DISMOUNT and not self.me.mounts and not args.get("all")
+
+    def _lose(self, order: _Order) -> None:
+        """The server drops the order without a word. What uses something up it has done, and its answer is lost: of
+        those the bag tells later."""
+        kind = order.intent.kind
+        if kind in COUNTED:
+            self._answer(order)
+            order.ticket = replace(order.ticket, state=TicketState.SENT)
+        elif kind in STANDING:
+            self._stand_still(but=order)
+        if kind in DROPPED:
+            after, why = DROPPED[kind]
+            order.fate = [(self.now_ms + after, TicketState.REJECTED, why)]
+            return
+        end = (TicketState.CONFIRMED, "Reconciled") if kind in COUNTED else (TicketState.REJECTED, "NoEvidence")
+        self._leave_open(order, end)
+
+    def _leave_open(self, order: _Order, end: tuple[TicketState, str] = (TicketState.REJECTED, "NoEvidence")) -> None:
+        """Nobody answers it. The client waits, says that it does not know, and compares at last."""
+        late = self.now_ms + SETTLES.get(order.intent.kind, SETTLE_MS)
+        lost = late + TIMED_OUT_MS
+        order.fate = [
+            (late, TicketState.TIMED_OUT, "Timeout"),
+            (lost, TicketState.UNKNOWN, "Timeout"),
+            (lost + LATE_ANSWER_MS, *end),
+        ]
+
+    def _settle_lost(self) -> None:
+        for order in self._orders.values():
+            while order.fate and order.ticket.open and self.now_ms >= order.fate[0][0]:
+                _, state, why = order.fate.pop(0)
+                self._set(order, state, why)
+
+    def _polls(self) -> int:
+        return self._luck.randint(*self.answer_polls)
+
     def cancel_unsent(self) -> None:
         for order in self._orders.values():
             if order.ticket.state is TicketState.APPROACHING:
-                self._set(order, TicketState.CANCELLED, "停止時還沒送出")
+                self._set(order, TicketState.CANCELLED, "LeaseLost")
 
     def release(self) -> None:
         """Our hands off: no more walking or shooting, and older intents are no longer good."""
-        self._stand_still("已釋放控制")
+        self._stand_still("LeaseLost")
         self.epochs = replace(self.epochs, control=self.epochs.control + 1)
 
-    def _stand_still(self, why: str, but: _Order | None = None) -> None:
+    def _stand_still(
+        self, why: str = "Superseded", but: _Order | None = None, state: TicketState = TicketState.CANCELLED
+    ) -> None:
         self._path, self._attacking = [], None
         for order in self._orders.values():
             if order is not but and order.ticket.kind in (ActionKind.MOVE_TO, ActionKind.ATTACK) and order.ticket.open:
-                self._set(order, TicketState.CANCELLED, why)
+                self._set(order, state, why)
 
     def _why_refused(self, intent: Intent) -> str | None:
+        """In the words of the client (ro_client game_api/action_plans.cpp): the planner goes by them."""
         mine, args = self.epochs, intent.args
         if replace(intent.epochs, profile=mine.profile) != mine:
             return "StaleEpoch"
         if intent.kind is ActionKind.RESPAWN:
-            return "角色還活著" if self.me.alive else None
+            return "NotReady: not dead" if self.me.alive else None
         if self.me.alive is not True:
-            return "Dead: 角色已倒下"
+            return "Dead"
         if self.me.sitting and intent.kind in STANDING:
             return "Sitting"
+        if self.me.casting and intent.kind in STANDING:
+            return "Casting"
+        if self.one_at_a_time and intent.kind in STANDING - {ActionKind.NAVIGATE}:
+            if any(order.ticket.state is TicketState.APPROACHING for order in self._open(ActionKind.PICK_UP)):
+                return "Busy: approaching"
         for extra in self.extras:
             if (refusal := extra.refuse(self, intent)) is not None:
                 return refusal
         match intent.kind:
             case ActionKind.USE_ITEM | ActionKind.EQUIP_AMMO | ActionKind.EQUIP:
-                stack = self._stack(args.get("index"))
-                if stack is None or stack.fingerprint != args.get("fingerprint"):
-                    return "背包已變動"
+                return _why_not_item(self.bag, args)
             case ActionKind.ATTACK:
                 if self._monster(args.get("target")) is None:
-                    return "目標不存在"
-                if not self.me.ammo_item_id:
-                    return "沒有裝備箭矢"
+                    return "TargetLost"
             case ActionKind.CAST_UNIT | ActionKind.CAST_GROUND:
                 skill = self._skill(args.get("skill_id"))
                 if skill is None or skill.level <= 0:
-                    return "NotLearned: 未學"
+                    return "NotLearned"
+                if (left := max(skill.ready_at_ms or 0, self.me.global_ready_at_ms or 0) - self.now_ms) > 0:
+                    return f"Cooldown: {left} ms"
                 if (self.me.sp or 0) < (skill.sp_cost or 0):
-                    return "SP 不足"
-                if max(skill.ready_at_ms or 0, self.me.global_ready_at_ms or 0) > self.now_ms:
-                    return "Cooldown: 冷卻中"
+                    return "NotEnoughSp"
                 target = args.get("target")
                 known = self._monster(target) is not None or any(extra.knows(target) for extra in self.extras)
                 if target not in (None, "self") and not known:
-                    return "目標不存在"
+                    return "TargetLost"
             case ActionKind.TELEPORT:
                 hop = self._skill(TELEPORT)
                 if hop is None or hop.level <= 0:
-                    return "NotLearned: 未學"
+                    return "NotLearned"
                 if (self.me.sp or 0) < (hop.sp_cost or 0):
                     return "NotEnoughSp"
-            case ActionKind.DISMOUNT:
-                if not self.me.mounts and not args.get("all"):
-                    return "沒有騎乘"
             case ActionKind.PICK_UP:
-                if all(item.key != args.get("key") for item in self.ground):
-                    return "物品已消失"
+                thing = next((item for item in self.ground if item.key == args.get("key")), None)
+                if thing is None:
+                    return "TargetLost"
+                if self._too_heavy(thing):
+                    return "Overweight"
             case ActionKind.MOVE_TO:
                 if (args.get("x"), args.get("y")) in self.blocked:
-                    return "無法走到"
+                    return "NoPath"
             case ActionKind.NAVIGATE:
                 here, goal = self.me.cell, (args.get("x", 0), args.get("y", 0))
                 if self.blocked and args.get("map") == self.me.map and here and self.blocked & set(line(here, goal)):
@@ -275,37 +404,39 @@ class MockWorld:
         match order.intent.kind:
             case ActionKind.MOVE_TO:
                 goal = (args["x"], args["y"])
-                if goal == self.me.cell:
-                    order.ticket = replace(order.ticket, state=TicketState.NO_OP)
-                    return
-                self._stand_still("改走別處", order)
+                self._stand_still(but=order)
                 order.ticket = replace(order.ticket, state=TicketState.SENT)
                 self._walk_to(goal)
             case ActionKind.ATTACK:
-                self._stand_still("改打別的目標", order)
+                self._stand_still(but=order)
                 self._attacking = args["target"]
                 order.ticket = replace(order.ticket, state=TicketState.APPROACHING)
             case ActionKind.STOP_ATTACK:
                 state = TicketState.NO_OP if self._attacking is None else TicketState.DISPATCHED
-                self._stand_still("停止攻擊", order)
+                self._stand_still(but=order)
                 order.ticket = replace(order.ticket, state=state)
             case ActionKind.PICK_UP:
-                self._stand_still("改去撿物", order)
+                self._stand_still(but=order)
                 order.ticket = replace(order.ticket, state=TicketState.APPROACHING)
             case ActionKind.NAVIGATE:
-                self._stand_still("開始導航", order)
+                self._stand_still(but=order)
             case ActionKind.CANCEL_NAVIGATION:
                 for journey in self._open(ActionKind.NAVIGATE):
-                    self._set(journey, TicketState.CANCELLED, "取消導航")
+                    self._set(journey, TicketState.CANCELLED, "Superseded")
                 order.ticket = replace(order.ticket, state=TicketState.DISPATCHED)
             case ActionKind.PARTY_INVITE:
                 # Whoever was asked has to answer (mock_party.Seat).
                 order.ticket = replace(order.ticket, state=TicketState.SENT)
             case ActionKind.CAST_UNIT | ActionKind.CAST_GROUND | ActionKind.TELEPORT:
-                self._stand_still("改為施法", order)
-                order.polls = ANSWER_POLLS
+                self._stand_still(but=order)
+                skill = self._skill(args.get("skill_id"))
+                if self.one_at_a_time and skill is not None and skill.cast_ms:
+                    self.me = replace(self.me, casting=True)
+                    self._cast_ends_ms = self.now_ms + skill.cast_ms
+                else:
+                    order.polls = self._polls()
             case _:
-                order.polls = ANSWER_POLLS
+                order.polls = self._polls()
 
     # --- the way back --------------------------------------------------------------------------
 
@@ -383,8 +514,11 @@ class MockWorld:
             act(self)
         for extra in self.extras:
             extra.advance(self)
+        self._settle_lost()
+        self._clear_away()
         if self.me.alive is not True:
             return
+        self._finish_cast()
         self._walk()
         self._shoot()
         self._fetch()
@@ -393,6 +527,20 @@ class MockWorld:
             self._monster_turn(monster)
         self._rest()
         self._respawn()
+
+    def _clear_away(self) -> None:
+        for item in self.ground:
+            self._lain_since.setdefault(item.key, self.now_ms)
+        self.ground = [item for item in self.ground if self.now_ms - self._lain_since[item.key] < self.lies_ms]
+        self._lain_since = {item.key: self._lain_since[item.key] for item in self.ground}
+
+    def _finish_cast(self) -> None:
+        if not self.me.casting or not self._cast_ends_ms or self.now_ms < self._cast_ends_ms:
+            return
+        self.me, self._cast_ends_ms = replace(self.me, casting=False), 0
+        for order in (*self._open(ActionKind.CAST_UNIT), *self._open(ActionKind.CAST_GROUND)):
+            if order.polls is None and not order.fate:
+                order.polls = self._polls()
 
     def _walk_to(self, goal: Cell) -> None:
         assert self.me.cell is not None
@@ -418,7 +566,7 @@ class MockWorld:
             return
         monster = self._monster(self._attacking)
         if monster is None:
-            self._stand_still("目標消失")
+            self._stand_still("TargetLost", state=TicketState.REJECTED)
             return
         assert self.me.cell is not None
         if skill_distance(self.me.cell, monster.cell) > 9:
@@ -431,7 +579,10 @@ class MockWorld:
         self._next_shot_ms = self.now_ms + SHOT_MS
         ammo = self.me.ammo_item_id
         if not ammo:
-            self._stand_still("箭矢用完")
+            # Only the player is told of that: the client goes on with the attack and waits for the first blow.
+            for order in self._open(ActionKind.ATTACK):
+                if not order.fate:
+                    self._leave_open(order)
             return
         for order in self._open(ActionKind.ATTACK):
             self._set(order, TicketState.CONFIRMED)
@@ -446,10 +597,10 @@ class MockWorld:
                 continue
             item = next((i for i in self.ground if i.key == order.intent.args["key"]), None)
             if item is None:
-                self._set(order, TicketState.REJECTED, "物品已消失")
+                self._set(order, TicketState.REJECTED, "TargetLost")
             elif self.me.cell is not None and square_distance(self.me.cell, item.cell) <= 1:
                 self._path = []
-                order.polls = ANSWER_POLLS
+                order.polls = self._polls()
                 self._set(order, TicketState.SENT)
             elif not self._path:
                 self._walk_to(item.cell)
@@ -509,7 +660,7 @@ class MockWorld:
         source = {} if by is None else {"source": by.key}
         self.tell(events.DAMAGE, None, target=events.SELF, amount=amount, miss=False, **source)
         if hp == 0:
-            self._stand_still("角色已倒下")
+            self._stand_still("Dead", state=TicketState.REJECTED)
             self.me = replace(self.me, alive=False)
             self.tell(events.DEATH)
 
@@ -521,14 +672,14 @@ class MockWorld:
     def take_over(self, what: str, step: Cell) -> None:
         """The player moves by hand: our unsent work is dropped and the control epoch goes up."""
         self.cancel_unsent()
-        self._stand_still("玩家接管")
+        self._stand_still("LeaseLost")
         if self.me.cell is not None:
             self.me = replace(self.me, cell=(self.me.cell[0] + step[0], self.me.cell[1] + step[1]), sitting=False)
         self.epochs = replace(self.epochs, control=self.epochs.control + 1)
         self.tell(events.TAKEOVER, None, what=what)
 
     def change_map(self, name: str, cell: Cell, *, expected: bool = False) -> None:
-        self._stand_still("已換圖")
+        self._stand_still("MapChanged", state=TicketState.REJECTED)
         if name != self.me.map:
             self.monsters, self.ground, self._graves = [], [], []
         self._land(name, cell, expected)
@@ -536,7 +687,7 @@ class MockWorld:
     def fly(self) -> None:
         """Somewhere else on the same map, as far from here as a few tries give."""
         assert self.me.cell is not None and self.me.map is not None
-        self._stand_still("已瞬移")
+        self._stand_still("MapChanged", state=TicketState.REJECTED)
         (x1, y1), (x2, y2) = self.field_area
         places = [(self.random.randint(x1, x2), self.random.randint(y1, y2)) for _ in range(8)]
         here = self.me.cell
@@ -580,15 +731,20 @@ class MockWorld:
                 return
 
     def _wear(self, index: int) -> None:
-        """What was in its place comes off. Without a place it goes into the right hand."""
+        """What was in its place comes off. Without a place it goes into the right hand. An accessory for either side
+        goes to the right if nothing is there, else to the left, whatever that has (rathena pc_equipitem)."""
         new = self._stack(index)
-        slots = (new.wear_slots if new else 0) or 0
+        slots = (new.fits_in if new else 0) or 0
+        if slots == EITHER_SIDE:
+            on = sum(stack.worn_in or 0 for stack in self.bag if stack.equipped and (stack.worn_in or 0) & EITHER_SIDE)
+            slots = RIGHT_SIDE if not on & RIGHT_SIDE else EITHER_SIDE - RIGHT_SIDE
         for at, stack in enumerate(self.bag):
-            apart = slots and stack.wear_slots and not slots & stack.wear_slots
+            places = (stack.worn_in if stack.equipped else 0) or stack.fits_in
+            apart = slots and places and not slots & places
             if stack.index == index:
-                self.bag[at] = replace(stack, equipped=True, equip_slots=stack.wear_slots)
+                self.bag[at] = replace(stack, equipped=True, worn_in=slots or stack.fits_in)
             elif stack.equipped and stack.category == "equipment" and not apart:
-                self.bag[at] = replace(stack, equipped=False, equip_slots=0)
+                self.bag[at] = replace(stack, equipped=False, worn_in=0)
         self.me = replace(self.me, weapon_broken=False)
 
     def sees(self, cell: Cell) -> bool:
@@ -620,6 +776,10 @@ class MockWorld:
                 options=0,
             )
         )
+
+    def _too_heavy(self, thing: GroundItem) -> bool:
+        after = (self.me.weight or 0) + (thing.unit_weight or 0) * thing.amount
+        return bool(self.me.max_weight) and after > (self.me.max_weight or 0)
 
     def _weigh(self, change: int) -> None:
         self.me = replace(self.me, weight=(self.me.weight or 0) + change)
@@ -690,3 +850,13 @@ class MockWorld:
             frame = extra.fill(self, frame)
         self._events, self._corpses, self._changed = [], [], {}
         return frame
+
+
+def _why_not_item(where: list[BagItem], args: Mapping[str, JsonValue]) -> str | None:
+    """item_refusal of the client: the very thing that was meant, and as much of it."""
+    item = next((item for item in where if item.index == args.get("index")), None)
+    if item is None or (item.item_id, item.fingerprint) != (args.get("item_id"), args.get("fingerprint")):
+        return "StaleFingerprint"
+    if (args.get("amount") or 1) > item.amount:
+        return f"StaleFingerprint: only {item.amount} left"
+    return None

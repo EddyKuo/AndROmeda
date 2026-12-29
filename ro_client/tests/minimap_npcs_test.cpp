@@ -5,6 +5,7 @@
 // name, and the Towninfo.lub town icons (world_info.tsv "town" rows).
 #include "ui/minimap_npcs.hpp"
 
+#include "locale/map_titles.hpp"
 #include "locale/twro_text.hpp"
 #include "windows/world_info_db.hpp"
 
@@ -102,8 +103,8 @@ void spots() {
     const auto* warp = find(156, 22);
     require(warp && warp->kind == Kind::warp && warp->name == "→ 普隆德拉 野外", "a warp is named after where it leads");
     const auto* door = find(40, 40);
-    require(door && door->name == "→ prt_church",
-            "a warp without a destination takes the Navi_Link portal within 2 cells (twRO fallback)");
+    require(door && door->name == "→ " + std::string(map_titles::unknown()),
+            "a warp without a destination (a map no table names) takes the Navi_Link portal within 2 cells (twRO fallback)");
     const auto* other = find(90, 90);
     require(other && other->name == "傳送點", "a warp with neither is just a warp");
     require(minimap_npcs::list_spots(npcs, db, nullptr, "prontera")[0].name == "Kafra Employee",

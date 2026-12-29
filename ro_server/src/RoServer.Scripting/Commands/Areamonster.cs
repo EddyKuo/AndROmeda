@@ -45,7 +45,7 @@ public sealed class Areamonster : IScriptCommand
                 return false;
             }
         }
-        if (amount <= 0 || cls < 0) return true;
+        if (amount <= 0) return true;
         return Monster.SpawnAndRecord(st, h, mapn, new MonsterSpawn(mapn, Math.Max(x0, 0), Math.Max(y0, 0), mob, amount,
             Monster.ShownName(str), 0, ev, size, ai, Math.Max(x1, 0), Math.Max(y1, 0)));
     }

@@ -79,6 +79,19 @@ public sealed class ScriptUnitsTests
     }
 
     [Fact]
+    public void ABlowEndsTheBarAndPoisonDoesNot() // pc_damage returns without a src before it (pc.cpp:9689-9698)
+    {
+        var env = new MobEnv();
+        var p = env.AddPlayer(10, 10, out var client);
+        var md = env.AddMob("PORING", 11, 10);
+        _ = ScriptUnits.StartProgress(p, 77, 0, 5, env.Map.Now);
+        env.Run(() => Combat.StatusDamage(env.Map, null, p, 1, 0));
+        Assert.Empty(client.Of<ZcProgressCancel>());
+        env.Run(() => Combat.StatusDamage(env.Map, md, p, 1, 0));
+        Assert.Single(client.Of<ZcProgressCancel>());
+    }
+
+    [Fact]
     public void NpcProgressBlocksThePlayerUntilTheEnd()
     {
         var env = new MobEnv();

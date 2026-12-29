@@ -4,10 +4,12 @@ from __future__ import annotations
 
 from collections.abc import Callable
 
+from ro_agent.behavior import shafts
 from ro_agent.behavior.situation import Hold, Outcome, Situation
 from ro_agent.behavior.town.state import count
 from ro_agent.config.models import Supply
 from ro_agent.engine.types import ActionKind, BagItem, Intent, Priority, StorageState
+from ro_agent.rules.bag import BAG_SLOTS, OVERWEIGHT_PCT
 from ro_agent.rules.names import id_of
 from ro_agent.rules.quiver_table import AMMUNITION, QUIVERS
 
@@ -15,14 +17,12 @@ from ro_agent.rules.quiver_table import AMMUNITION, QUIVERS
 LOW = 100
 # In a row. After that it holds nothing for us until the next trip.
 MAX_REFUSALS = 3
-# From here on nobody can shoot. A bag has this many places.
-OVERWEIGHT_PCT, BAG_SLOTS = 90, 100
 
 
 def kinds(s: Situation) -> list[int]:
     """The ammunition that the settings use, what is shot first in front."""
     names = s.profile.names
-    refs = [*s.config.combat.auto_ammo, *(r for r, x in s.profile.settings.items.supplies.items() if _asked(x))]
+    refs = [*shafts.refs(s), *(r for r, x in s.profile.settings.items.supplies.items() if _asked(x))]
     found = [item_id for ref in refs if (item_id := id_of(names, "item", ref)) in AMMUNITION and item_id is not None]
     if s.me.ammo_item_id in AMMUNITION and s.me.ammo_item_id is not None:
         found.append(s.me.ammo_item_id)
@@ -74,8 +74,7 @@ def to_take(
     fits: Callable[[Situation, int, int], int | None],
 ) -> Intent | None:
     """Out of the storage, rather than loose arrows: they weigh half."""
-    trip = s.memory.town.trip
-    refused = trip.refused if trip is not None else {}
+    refused = s.memory.town.refused(ActionKind.STORAGE_TAKE)
     for item in sorted(store.items, key=lambda i: i.index):
         quiver = QUIVERS.get(item.item_id)
         if quiver is None or quiver.ammo != ammo or item.amount <= 0 or item.item_id in refused:
@@ -84,9 +83,9 @@ def to_take(
         many = fits(s, item.item_id, min(many, item.amount)) or 0
         if many <= 0:
             continue
-        args = {"index": item.index, "item_id": item.item_id, "fingerprint": item.fingerprint, "amount": many}
-        label = f"領倉：{item.name or '箭筒'} × {many}"
-        why = f"還差 {missing} 個{s.label('item', ammo)}，一筒 {quiver.amount} 個"
+        args = item.args(many)
+        label = f"領倉：{item.name or '箭筒'} × {many:,}"
+        why = f"還差 {missing:,} 個{s.label('item', ammo)}，一筒 {quiver.amount:,} 個"
         source = s.profile.where("items", "supplies")
         return s.intent(ActionKind.STORAGE_TAKE, args, Priority.SUPPORT, label, why, source)
     return None
@@ -117,15 +116,14 @@ def open_one(s: Situation) -> Outcome:
     if after * 100 >= OVERWEIGHT_PCT * (s.me.max_weight or 0) or (not left and len(s.frame.bag) >= BAG_SLOTS):
         s.skip(label, "背包放不下裡面的彈藥", source)
         return None
-    args = {"index": box.index, "item_id": box.item_id, "fingerprint": box.fingerprint, "amount": 1}
-    why = f"{s.label('item', ammo)}剩 {left} 個，箭筒裡有 {quiver.amount} 個"
-    return s.intent(ActionKind.USE_ITEM, args, Priority.SUPPORT, label, why, source, {f"item:{box.item_id}": 1})
+    why = f"{s.label('item', ammo)}剩 {left:,} 個，箭筒裡有 {quiver.amount:,} 個"
+    return s.use(box, label, why, source)
 
 
 def _shooting(s: Situation) -> int | None:
     """What is on, as long as there is any of it; after that the first kind that we have."""
     names = s.profile.names
-    refs = s.config.combat.auto_ammo
+    refs = shafts.refs(s)
     listed = [item_id for ref in refs if (item_id := id_of(names, "item", ref)) is not None]
     on = [s.me.ammo_item_id] if s.me.ammo_item_id in listed else []
     return next((a for a in (*on, *listed) if a is not None and (count(s.frame.bag, a) or held(s, a))), None)

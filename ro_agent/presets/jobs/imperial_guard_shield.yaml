@@ -13,9 +13,9 @@ combat:
   basic_attack_fallback: true
 
 buffs:
-  - skill: 霸體               # 被圍時才開，避免一直被打斷
+  - skill: 霸體               # 被圍時、SP 用不完才開。它只讓走路不停頓，不加攻擊；SP 低的時候留給攻擊技能
     use_learned_max: true
-    sp_above: 20%
+    sp_above: 60%
     min_aggressives: 2
     when_status_missing: [霸體]
 

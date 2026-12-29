@@ -10,12 +10,13 @@ from __future__ import annotations
 from collections.abc import Container, Mapping
 from dataclasses import dataclass, field
 
+from ro_agent.behavior import shafts
 from ro_agent.behavior.groups import players_word
 from ro_agent.behavior.job_quest import progress
 from ro_agent.behavior.situation import Situation
 from ro_agent.behavior.town import quivers
-from ro_agent.behavior.town.bench import CRAFTING
 from ro_agent.behavior.town.state import count
+from ro_agent.config.job_quests import CRAFTING
 from ro_agent.engine.types import BagItem, SkillState
 from ro_agent.rules.arrow_table import ARROWS, BEST, BETTER, CRAFTS
 from ro_agent.rules.names import id_of
@@ -56,7 +57,7 @@ NOTHING = Plan()
 
 
 def skill(s: Situation) -> SkillState | None:
-    return next((k for k in s.frame.skills if k.skill_id == CRAFTING and k.level > 0), None)
+    return s.learned(CRAFTING)
 
 
 def is_on(s: Situation) -> bool:
@@ -65,7 +66,7 @@ def is_on(s: Situation) -> bool:
 
 def shot(s: Situation) -> list[int]:
     """The arrows that the settings use, what is shot first in front."""
-    ids = (id_of(s.profile.names, "item", ref) for ref in s.config.combat.auto_ammo)
+    ids = (id_of(s.profile.names, "item", ref) for ref in shafts.refs(s))
     return [item_id for item_id in ids if item_id in ARROWS and item_id is not None]
 
 
@@ -119,14 +120,14 @@ def _loot(s: Situation) -> dict[int, int]:
     for item in s.frame.bag:
         if item.item_id in CRAFTS and item.item_id not in REFINING | wanted and _is_plain(item):
             found[item.item_id] = found.get(item.item_id, 0) + item.amount
-    return {item: n for item, n in found.items() if not _has_a_rule(s, item)}
+    return {item: n for item, n in found.items() if not has_a_rule(s, item)}
 
 
 def _is_plain(item: BagItem) -> bool:
     return item.amount > 0 and item.identified is not False and not (item.equipped or item.favorite or item.bound)
 
 
-def _has_a_rule(s: Situation, item_id: int) -> bool:
+def has_a_rule(s: Situation, item_id: int) -> bool:
     """The player has written what becomes of it. The lists that come with a map or a plan do not count. A whole group
     that is to be stored is stored for this."""
     if (players_word(s, item_id) or "store") != "store":

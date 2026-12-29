@@ -1,0 +1,188 @@
+# 風鷹狩獵者：弓箭手 → 獵人 → 轉生 → 神射手 → 遊俠 → 風鷹狩獵者。格式見 README.md。
+# 查過的攻略、算式和實測在 docs/2-dev/28-agent-testing/results/career-archer.md。
+career: 風鷹狩獵者
+shared:                   # shared/ 裡大家共用的目標
+  - noblesse_attack
+  - zombie_hat
+goals:
+  # --- 武器：弓箭手時拿伊甸園的弓，轉成獵人就換獵人之弓 ---
+  - from: 4
+    slot: right_hand
+    item: 1704          # 坎普茲弓[3]
+    get:
+      - { buy: true, zeny: 3000 }
+    why: 弓箭手一轉職就能拿，攻擊 29，斐揚 2,500 Zeny（rAthena item_db_equip.yml、npc/merchants/shops.txt）
+  - from: 26
+    slot: right_hand
+    item: 1747          # P.弓 I
+    get:
+      - { quest: 伊甸園訓練二 征服殭屍洞 }
+      - { quest: 伊甸園訓練二 征服螞蟻地獄 }
+    why: 攻擊 82，不花錢；商店的十字弓 65 要 17,000 Zeny（同上）
+  - from: 40
+    slot: right_hand
+    item: 1748          # P.弓 Ⅱ
+    get:
+      - { quest: 伊甸園訓練三 征服獸人村 }
+      - { quest: 伊甸園訓練三 征服獸人迷宮 }
+      - { quest: 伊甸園訓練三 征服海底都市 }
+    why: 攻擊 120，不花錢；商店裡弓箭手能拿的最高是角弓 100，要 42,000 Zeny（同上）
+  - from: 60
+    slot: right_hand
+    item: 1718          # 獵人之弓
+    refine: 5
+    get:
+      - { buy: true, zeny: 70000 }
+    why: 攻擊 125、64,000 Zeny，只有獵人系能拿。配終極獵殺箭矢（茉拉的箭筒製作師，5 Zeny）遠距離傷害 +50%，伊甸園的弓 Ⅲ（140）比不上，要到 100 級的小精靈弓才更好；+5 以內不會壞（rAthena item_combos.yml、refine.yml）
+    note: 終極獵殺箭矢由 ro-agent 自己去茉拉買，見 265 §5.33
+  - from: 100
+    slot: right_hand
+    item: 1746          # 小精靈弓[1]
+    styles: [弓箭, 箭雨, 獵鷹]
+    refine: 5
+    cards: [4092]   # 邪骸礦工卡片
+    get:
+      - { drop: [2827, 1253], map: gl_sew02, most_hours: 40 }
+    card_from:
+      - { drop: 1169, map: mjo_dun03, from: 145, most_hours: 60 }
+    why: "配守護精靈箭矢（茉拉，5 Zeny）也是遠距離傷害 +50%，攻擊 160 比獵人之弓的 125 高，每秒傷害多 11%～14%，還有一個洞。蝙蝠弓箭手滿圖 89 隻、掉 0.03%，1 倍平均打 17～38 小時。陷阱幾乎不看武器，150 級以後才換（ro-agent 的傷害算式和 1 倍時數，見 docs/5-research/506；rAthena item_db_equip.yml、mob_db.yml）。145 級起洞裡插一張邪骸礦工卡片：對中型怪傷害 +15%、攻擊 +5，會自己去妙勒尼廢礦 3 樓打，1 倍平均 35 小時上下，之後到 200 級傷害多一成"
+    note: 守護精靈箭矢由 ro-agent 自己去茉拉買，見 265 §5.33
+  - from: 150
+    slot: right_hand
+    item: 1746          # 小精靈弓[1]
+    styles: [陷阱]
+    refine: 5
+    cards: [4092]   # 邪骸礦工卡片
+    get:
+      - { drop: [2827, 1253], map: gl_sew02, most_hours: 40 }
+    card_from:
+      - { drop: 1169, map: mjo_dun03, from: 145, most_hours: 60 }
+    why: "陷阱的傷害大半不看武器，所以 150 級起才換：+5 多 3%，插一張邪骸礦工卡片（對中型怪傷害 +15%）共多 7%。1 倍平均打 13 小時，卡片 34 小時（ro-agent 的傷害算式和 1 倍時數，見 docs/5-research/506；rAthena item_db_equip.yml、mob_db.yml）"
+  # --- 共用：伊甸園的整套裝備，不花錢、沒有重量，做任務還會給經驗 ---
+  - from: 1
+    slot: armor
+    item: 2305          # 冒險衣
+    get:
+      - { buy: true, zeny: 1000 }
+    why: 防禦 20 只要 1,000，伊甸園制服拿到前先穿（rAthena item_db_equip.yml、shops.txt）
+  - from: 12
+    slot: armor
+    item: 15009         # 伊甸園制服 I
+    get:
+      - { quest: 伊甸園訓練一 征服沙漠 }
+      - { quest: 伊甸園訓練一 征服地下水道 }
+    why: 防禦 35，等於 10,000 Zeny 的大衣，不花錢（docs/5-research/56-eden-quests/566）
+  - from: 26
+    slot: armor
+    item: 15010         # 伊甸園制服 Ⅱ
+    get:
+      - { quest: 伊甸園訓練二 征服殭屍洞 }
+      - { quest: 伊甸園訓練二 征服螞蟻地獄 }
+    why: 防禦 46；商店裡弓箭手系最硬的長大衣是 42，要 22,000 Zeny（同上）
+  - from: 40
+    slot: armor
+    item: 15011         # 伊甸園制服 Ⅲ
+    get:
+      - { quest: 伊甸園訓練三 征服獸人村 }
+      - { quest: 伊甸園訓練三 征服獸人迷宮 }
+      - { quest: 伊甸園訓練三 征服海底都市 }
+    why: 防禦 58，商店裡沒有比得上的，不花錢（同上）
+  - from: 60
+    slot: armor
+    item: 15031         # 伊甸園制服 Ⅳ
+    get: &high
+      - { quest: 高階訓練 克魔島 }
+      - { quest: 高階訓練 克雷斯特漢姆古城 }
+      - { quest: 高階訓練 艾音布羅克 }
+      - { quest: 高階訓練 拉赫冰穴 }
+      - { quest: 高階訓練 異界 }
+    why: 防禦 70、HP +500；一路用到畢業，單人拿得到的鎧甲裡只有熔岩獸皮鎧甲（85）更硬，掉它的怪對我們太危險
+  - from: 1
+    slot: shoes
+    item: 2403          # 長靴
+    get:
+      - { buy: true, zeny: 3500 }
+    why: 防禦 10，伊甸園短靴拿到前先穿（shops.txt）
+  - from: 12
+    slot: shoes
+    item: 2456          # 伊甸園短靴 I
+    get:
+      - { quest: 伊甸園訓練一 征服沙漠 }
+      - { quest: 伊甸園訓練一 征服地下水道 }
+    why: 和制服一起給，防禦 14
+  - from: 26
+    slot: shoes
+    item: 2457          # 伊甸園短靴 Ⅱ
+    get:
+      - { quest: 伊甸園訓練二 征服殭屍洞 }
+      - { quest: 伊甸園訓練二 征服螞蟻地獄 }
+    why: 和制服一起給，防禦 16
+  - from: 40
+    slot: shoes
+    item: 2458          # 伊甸園短靴 Ⅲ
+    get:
+      - { quest: 伊甸園訓練三 征服獸人村 }
+      - { quest: 伊甸園訓練三 征服獸人迷宮 }
+      - { quest: 伊甸園訓練三 征服海底都市 }
+    why: 和制服一起給，防禦 18，比戰士長靴（16，18,000 Zeny）好
+  - from: 60
+    slot: shoes
+    item: 2473          # 伊甸園短靴 Ⅳ
+    get: *high
+    why: 防禦 20、AGI 和 VIT 各 +1，HP 恢復 +28%
+  - from: 12
+    slot: garment
+    item: 2560          # 伊甸園斗篷
+    get:
+      - { quest: 伊甸園訓練一 征服沙漠 }
+      - { quest: 伊甸園訓練一 征服地下水道 }
+    why: 防禦 14，無屬性攻擊少 10%；32,000 Zeny 的斗篷才 13
+  - from: 60
+    slot: garment
+    item: 2571          # 伊甸園斗篷 Ⅱ
+    get: *high
+    why: 防禦 18、迴避 +12，無屬性攻擊少 10%
+  - from: 12
+    slot: head_top
+    item: 5583          # 伊甸園圓帽
+    refine: 4
+    get:
+      - { quest: 伊甸園訓練一 征服沙漠 }
+      - { quest: 伊甸園訓練一 征服地下水道 }
+    why: 防禦 5，是伊甸園這一套裡唯一能精煉的；+4 以內不會壞
+  - from: 60
+    slot: head_top
+    item: 18514         # 伊甸園圓帽 Ⅱ[1]
+    refine: 4
+    get: *high
+    why: 防禦 5 又有一洞，打怪時有機會 ATK +10；+4 以內不會壞
+  - from: 205
+    slot: garment
+    item: 20935         # 熔岩獸皮斗篷[1]
+    refine: 4
+    get:
+      - { drop: 20373, map: mag_dun03, most_hours: 3 }
+    why: 防禦 50，伊甸園斗篷 Ⅱ 才 18；諾可羅德 3 樓的怪掉 0.5%。這張圖對單人偏危險，等到四轉、傷害夠了才去（rAthena mob_db.yml）
+  - from: 205
+    slot: shoes
+    item: 22200         # 熔岩獸皮短靴[1]
+    refine: 4
+    get:
+      - { drop: 20372, map: mag_dun03, most_hours: 3 }
+    why: 防禦 40，伊甸園短靴 Ⅳ 是 20；和斗篷同一張圖，0.5%（同上）
+
+  # ---- 100 級起：貴族鎧甲，其他幾件在 shared/ ----
+  - from: 100
+    slot: armor
+    item: 450023         # 貴族瞄準標靶戰袍[1]
+    refine: 4
+    cards: [4031]         # 大嘴鳥卡片：HP 多 10%，練功時撿到才插
+    get:
+      - { barter: 貴族裝備 }
+    why: 防禦 70、攻擊 +50；伊甸園制服Ⅳ 防禦 70，不加攻擊（rAthena db/re/item_db_equip.yml，讀 2026-12-29）
+  - from: 130
+    slot: accessory_left
+    item: 2890            # 天使羽翼胸針
+    get:
+      - { drop: 1713, map: abyss_03, most_hours: 4 }
+    why: DEX +2、遠距離傷害 +3%，用到畢業。俄希托斯 130 級、HP 40,950、掉 0.05%，1 倍倍率平均三個半小時（rAthena item_db_equip.yml、mob_db.yml，讀 2026-12-29）

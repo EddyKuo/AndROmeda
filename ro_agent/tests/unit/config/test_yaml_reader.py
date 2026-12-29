@@ -3,7 +3,8 @@ from __future__ import annotations
 import pytest
 
 from ro_agent.config.profile import Problem
-from ro_agent.config.yaml_reader import MAX_BYTES, places, read_bytes, to_data
+from ro_agent.config.tree import places, to_data
+from ro_agent.config.yaml_reader import MAX_BYTES, read_bytes
 
 
 def read(text: str | bytes) -> tuple[object, list[Problem]]:
@@ -54,15 +55,15 @@ def test_windows_line_ends_keep_the_line_numbers() -> None:
         ("a: &x [1, *x]\n", 1, 11, "包住它自己"),
         ("a: &x {b: 1}\nc:\n  <<: *x\n", 3, 3, "合併"),
         ("a: 1\n---\nb: 1\n", 2, 1, "一份設定"),
-        ("%YAML 1.1\n---\na: 1\n", 2, 1, "1.2"),
+        ("%YAML 1.1\n---\na: 1\n", 2, 1, "請刪掉「%」開頭的那一行"),
         ("- a\n- b\n", 1, 1, "最外層"),
-        ("a: [1, 2\nb: 3\n", 2, 2, "YAML 寫法有錯"),
+        ("a: [1, 2\nb: 3\n", 2, 2, "寫法有錯"),
         ("a: 1\n\tb: 2\n", 2, 1, "Tab"),
         ("a: b: c\n", 1, 5, "冒號"),
         ("true: 1\n", 1, 1, "欄位名稱"),
         ("? [a]\n: 1\n", 1, 3, "欄位名稱"),
         ("a: 99999999999999999999\n", 1, 4, "太大"),
-        ("a: 甲\x07\n", 1, 5, "U+0007"),
+        ("a: 甲\x07\n", 1, 5, "字元編號 7"),
         ("a: [[[[[[[[[[[[[[[[[1]]]]]]]]]]]]]]]]]\n", 1, 19, "太深"),
     ],
 )

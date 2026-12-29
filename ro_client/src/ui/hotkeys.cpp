@@ -156,7 +156,7 @@ void MacroWindow::refresh(const TextRenderer& text) {
     panel.begin(text, macro_w, h, "巨集", "Alt+M");
     int y = title_h + 8;
     for (const int n : macro_rows) {
-        panel.label(text, pad, y + 3, "Macro " + std::to_string(n), white, 12);
+        panel.label(text, pad, y + 3, "巨集 " + std::to_string(n), white, 12);
         panel.field(text, pad + label_w, y, macro_w - 2 * pad - label_w, macros[std::size_t(n)], focus_ == n, field, n);
         y += macro_row_h;
     }

@@ -2,6 +2,7 @@
 // unchanged out of the switch in Online::handle(); a `break` that left the
 // switch is now `return`. Registered in register_skills_handlers().
 #include "skills/cast_cancel.hpp"
+#include "locale/fallback_names.hpp"
 #include "net/online.hpp"
 #include "skills/skill_flow.hpp"
 
@@ -57,7 +58,7 @@ RO_ONLINE_HANDLER(Online::on_zc_ack_touseskill) {
     } else if (failure.cause == 83) {
         status_ = "附近有 NPC，不能在這裡做";
     } else {
-        status_ = skill_name(failure.skill) + " failed (cause " + std::to_string(failure.cause) + ")";
+        status_ = skill_name(failure.skill) + "施放失敗（原因 " + std::to_string(failure.cause) + "）";
     }
     // skill-flow: Skill.js onSkillResult shows the client's own text
     // (msgstringtable row by skill, NUM and cause; 1536 with the item and
@@ -68,7 +69,7 @@ RO_ONLINE_HANDLER(Online::on_zc_ack_touseskill) {
         auto text = messages[std::size_t(row)];
         if (row == 1536 && failure.item > 0 && failure.btype > 0) {
             const auto name = item_names.find(failure.item);
-            const auto item = name != item_names.end() ? name->second : "Item " + std::to_string(failure.item);
+            const auto item = name != item_names.end() ? name->second : fallback_names::item(failure.item);
             if (const auto at = text.find("%s"); at != std::string::npos) text.replace(at, 2, item);
             if (const auto at = text.find("%d"); at != std::string::npos) text.replace(at, 2, std::to_string(failure.btype));
         }
@@ -155,7 +156,7 @@ RO_ONLINE_HANDLER(Online::on_zc_add_skill) {
     skill.name = name;
     ++skills_version_;
     if (link_->trace) {
-        link_->trace("skill " + std::to_string(update.id) + " level " + std::to_string(update.level) +
+        link_->trace(fallback_names::skill(update.id) + " level " + std::to_string(update.level) +
                      (update.upgradable ? " (+)" : ""));
     }
 }
@@ -282,7 +283,7 @@ RO_ONLINE_HANDLER(Online::on_zc_notify_skill) {
         if (chain && chain->front().idle) source->stand_still();
         else if (chain) source->play(*chain);
         if (link_->trace) {
-            link_->trace("skill " + std::to_string(hit.skill) + " action " +
+            link_->trace(fallback_names::skill(hit.skill) + " action " +
                          (!chain ? std::string("kept")
                           : chain->front().idle ? std::string("idle")
                                                 : std::to_string(chain->front().player_action) + " steps " +

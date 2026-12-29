@@ -203,6 +203,10 @@ AppearanceDb AppearanceDb::from_json(std::string_view source) try {
             skill.sp = entry.value("sp", std::vector<int>{});
             skill.range = entry.value("range", std::vector<int>{});
             skill.description = entry.value("description", std::vector<std::string>{});
+            // skilldescript.lub's empty line: a white "_" on the white page of the original window.
+            for (auto& line : skill.description) {
+                if (line == "^ffffff_^000000") line.clear();
+            }
             const auto pairs = [&](const nlohmann::json& rows) {
                 std::vector<std::pair<std::uint32_t, int>> out;
                 for (const auto& row : rows) {

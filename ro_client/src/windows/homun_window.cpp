@@ -62,7 +62,7 @@ void HomunWindow::refresh(const WindowContext& ctx) {
     };
     bar_row("HP", hom->hp, hom->max_hp, hp_fill);
     bar_row("SP", hom->sp, hom->max_sp, sp_fill);
-    bar_row("EXP", hom->exp, hom->exp_next, exp_fill);
+    bar_row("經驗值", hom->exp, hom->exp_next, exp_fill);
     panel.label(ctx.text, pad, y, "飽食度", dim);
     panel.label(ctx.text, pad + 60, y, std::to_string(hom->hunger) + " / 100　" + pet_hunger_text(ctx.data, hom->hunger),
                 white);

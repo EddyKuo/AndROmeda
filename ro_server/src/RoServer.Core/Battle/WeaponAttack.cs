@@ -8,8 +8,8 @@
 //    SC_* branches in every helper, battle_attack_sc_bonus (battle_absorb_damage: Battle/ItemDefense.cs),
 //    battle_do_reflect, battle_status_block_damage, SC_REJECTSWORD/POISONREACT/
 //    CRESCENTELBOW in final_atk_modifiers;
-//  - item/card bonuses not ported yet (docs/4-status/42-coverage/425-server-item-bonus-coverage.md lists them all): arrow_ele,
-//    ignore_res, return damage (battle_calc_return_damage),
+//  - item/card bonuses not ported yet (docs/4-status/42-coverage/425-server-item-bonus-coverage.md lists them all):
+//    return damage (battle_calc_return_damage),
 //    battle_calc_cardfix_debuff (SC); race2 (t_race2/s_race2) is MagicCardFix.Race2;
 //    item bonuses that are ported (M2-2, from StatusData.Bonus): battle_calc_cardfix BF_WEAPON
 //    769-1124 (attacker 940-1068, target 1070-1124), its Renewal call sites 5492-5518 and
@@ -19,11 +19,8 @@
 //  - skills (M6 ports skill_id != 0 for Novice and first jobs: the ratio and hit rate of the skill's
 //    SkillImpl, NK flags, skill elements and divs, AL_DEMONBANE / SM_SWORD / SM_TWOHAND / TF_POISON
 //    masteries, AC_VULTURE hit; Skills/SkillAttack.cs): still missing are
-//    pc_checkskill_flag in battle_calc_multi_attack, the other masteries in
-//    battle_addmastery, BS_WEAPONRESEARCH / GN_TRAINING_SWORD hit bonuses,
-//    (AS_RIGHT / AS_LEFT / KO_RIGHT / KO_LEFT and TF_DOUBLE katar offhand are ported),
-//    TK_POWER, ASC_KATAR, AL_DP / RA_RANGERMAIN / NC_RESEARCHFE soft DEF, SU_SOULATTACK,
-//    spirit spheres and charms, Madogear overheat;
+//    SC_ENCHANTARMS (no script or skill of our rathena starts it), SC_CHANGE's MATK in the base damage,
+//    SC_GVG_GIANT, Madogear overheat;
 //  - map rules: GvG / Battleground damage (battle_calc_gvg_damage/bg_damage), pk_mode,
 //    ksprotection, Maelstrom cells, the Emperium branch of battle_calc_attack_plant;
 //  - status_get_def's cast-time DEF reduction (ud->skilltimer), riding size changes.
@@ -42,7 +39,7 @@ public static class WeaponAttack
     // map.hpp
     private const long MapIdThief = 0x06, MapIdKagerouOboro = 0x109; // JOBL_2_1 | 9
     // mmo.hpp e_mode
-    private const uint MdIgnoreMelee = 0x10000, MdIgnoreRanged = 0x40000;
+    private const uint MdIgnoreMelee = 0x10000, MdIgnoreMagic = 0x20000, MdIgnoreRanged = 0x40000, MdIgnoreMisc = 0x100000;
 
     /// <summary>struct Damage while it is being built (battle.hpp:85-107), Renewal parts included.</summary>
     private sealed class Wd
@@ -111,13 +108,14 @@ public static class WeaponAttack
             wd.Type = DamageType.MultiHit;
         }
 
-        // TF_DOUBLE with a dagger and the bDoubleRate bonus (battle.cpp:4314-4330); SC_KAGEMUSYA is in NinjaGunHooks.MultiAttack,
-        // pc_checkskill_flag (a copied TF_DOUBLE) is not ported
+        // TF_DOUBLE with a dagger, a granted TF_DOUBLE (pc_checkskill_flag above SKILL_FLAG_PERMANENT: a card, a copied skill) with
+        // any weapon, and the bDoubleRate bonus (battle.cpp:4314-4330); SC_KAGEMUSYA is in NinjaGunHooks.MultiAttack
         if (skillId == 0 && c.Sd && wd.Div == 1 && src.Unit?.Sc.Has(Skills.KagerouOboroSc.Kagemusya) != true)
         {
             var dlv = c.CheckSkill(Skills.SkillIds.TF_DOUBLE);
             var doubleRate = c.S.Bonus.DoubleRate;
-            if ((dlv > 0 && c.S.WeaponType1 == 1 /* W_DAGGER */) || (doubleRate > 0 && c.S.WeaponType1 != 0 /* W_FIST: fails bare-handed */))
+            var granted = c.Pc is { } dp && dp.SkillState.Temporary.ContainsKey(Skills.SkillIds.TF_DOUBLE);
+            if ((dlv > 0 && c.S.WeaponType1 == 1 /* W_DAGGER */) || ((doubleRate > 0 || granted) && c.S.WeaponType1 != 0 /* W_FIST: fails bare-handed */))
             {
                 // success chance is not added, the higher one is used
                 if (rnd.Next(100) < Math.Max(7 * dlv, doubleRate))
@@ -134,9 +132,9 @@ public static class WeaponAttack
             wd.Type = DamageType.MultiHit;
         }
 
-        // crits always hit (5435-5445); PACKETVER >= 20161207, no multi-hit
-        if (IsCriticalFirstCall(c))
-            wd.Type = DamageType.Critical;
+        // crits always hit (5435-5445); PACKETVER >= 20161207: a critical double attack has its own type
+        if (IsCriticalFirstCall(c, wd))
+            wd.Type = wd.Type == DamageType.MultiHit ? DamageType.MultiHitCritical : DamageType.Critical;
 
         var infdef = false;
         if (!IsHitting(c, wd))
@@ -177,6 +175,7 @@ public static class WeaponAttack
                     wd.MasteryAtk2 += CardFix(c, wd.MasteryAtk2, 1, wd.Flag, true, rightElement, leftElement);
                 }
             }
+            EquipAtkStatuses(c, wd);
             // battle_attack_sc_bonus (5521): the Assassin and Crusader links (battle.cpp:4576-4584)
             if (c.Src.Unit?.Sc.Get(Skills.TaekwonSc.Spirit) is { } slink)
             {
@@ -232,6 +231,20 @@ public static class WeaponAttack
             }
             // battle_attack_sc_bonus (5521): SU_POWEROFLIFE on long-range hits (battle.cpp:4680-4686)
             if (c.Sd) SkillAtkAddRate(c, wd, Skills.SummonerSkills.LifeAtkRate(c.Pc, wd.Flag, BfLong, BfMagic));
+            // battle_attack_sc_bonus (5521): SG_SUN_ANGER / SG_MOON_ANGER / SG_STAR_ANGER (battle.cpp:4675-4710)
+            if (c.Pc is { } angry && c.Target.Unit is { } hated)
+                SkillAtkAddRate(c, wd, Skills.TaekwonSkills.AngerRate(angry, hated, c.S.Str, c.S.Dex, c.S.Luk));
+            // battle_attack_sc_bonus (5521): SC_PYREXIA of the Guillotine Cross on a normal attack (battle.cpp:4671-4674)
+            if (Skills.GuillotineCrossSkills.PyrexiaRate(c.Src.Unit, c.SkillId) is var pyRate and not 0)
+            {
+                wd.StatusAtk += wd.StatusAtk * pyRate / 100; wd.WeaponAtk += wd.WeaponAtk * pyRate / 100;
+                wd.EquipAtk += wd.EquipAtk * pyRate / 100; wd.MasteryAtk += wd.MasteryAtk * pyRate / 100;
+                if (IsLeftHanded(c))
+                {
+                    wd.StatusAtk2 += wd.StatusAtk2 * pyRate / 100; wd.WeaponAtk2 += wd.WeaponAtk2 * pyRate / 100;
+                    wd.EquipAtk2 += wd.EquipAtk2 * pyRate / 100; wd.MasteryAtk2 += wd.MasteryAtk2 * pyRate / 100;
+                }
+            }
             // battle_attack_sc_bonus (5521): SC_HIDDEN_CARD on ranged hits (battle.cpp:4677-4678, RE_ALLATK_ADDRATE)
             if (Skills.ExpandedJobHooks.AtkScBonusRate(c.Src.Unit, wd.Flag) is var hcRate and not 0)
             {
@@ -271,15 +284,17 @@ public static class WeaponAttack
                 wd.Damage += wd.MasteryAtk;
                 if (IsLeftHanded(c)) wd.Damage2 += wd.MasteryAtk2;
                 var b = c.S.Bonus;
-                // CritAtkRate modifier (skill_id 0: / 100)
+                // CritAtkRate modifier: half of it for a skill (5541-5553)
                 if (wd.Type is DamageType.Critical or DamageType.MultiHitCritical)
                 {
-                    wd.Damage += (long)MathF.Floor((float)(wd.Damage * b.CritAtkRate / 100));
-                    if (IsLeftHanded(c)) wd.Damage2 += (long)MathF.Floor((float)(wd.Damage2 * b.CritAtkRate / 100));
+                    var per = c.SkillId > 0 ? 200 : 100;
+                    wd.Damage += (long)MathF.Floor((float)(wd.Damage * b.CritAtkRate / per));
+                    if (IsLeftHanded(c)) wd.Damage2 += (long)MathF.Floor((float)(wd.Damage2 * b.CritAtkRate / per));
                 }
-                else AtkAddRate(c, wd, b.NonCritAtkRate); // no skill_db entry for skill 0
+                else if (c.Skill?.Inf2.Contains("IgnoreNonCritAtkBonus") != true) AtkAddRate(c, wd, b.NonCritAtkRate); // 5554-5556
                 if ((wd.Flag & BfShort) != 0) AtkAddRate(c, wd, b.ShortAttackAtkRate);
-                if ((wd.Flag & BfLong) != 0) AtkAddRate(c, wd, b.LongAttackAtkRate);
+                // the long range bonus is not for the Warg's bites (5560)
+                if ((wd.Flag & BfLong) != 0 && c.SkillId is not (Skills.RangerSkills.RA_WUGBITE or Skills.RangerSkills.RA_WUGSTRIKE)) AtkAddRate(c, wd, b.LongAttackAtkRate);
             }
 
             // Skill ratio (5563)
@@ -395,14 +410,21 @@ public static class WeaponAttack
         return wd;
     }
 
-    /// <summary>is_skill_using_arrow for skill_id 0.</summary>
+    /// <summary>
+    /// is_skill_using_arrow. sd->state.arrow_atk of a normal attack is the bow or gun (battle.cpp:7163), of a skill whether it takes
+    /// ammunition (skill.cpp:8246, 8345), whatever is in the hand: a shuriken adds its ATK, Bowling Bash with a bow does not.
+    /// </summary>
     // Ported from rathena src/map/battle.cpp:2925-2958 (commit 1c33058), GPL-3.0
     private static bool IsSkillUsingArrow(Ctx c)
     {
         if (c.Sd)
-            // sd->state.arrow_atk as battle_weapon_attack sets it (battle.cpp:7163)
-            return c.S.Weapon == WBow || (c.S.Weapon >= WRevolver && c.S.Weapon <= WGrenade);
-        return c.S.Rhw.Range > 3;
+        {
+            if (c.Skill is not { } sk) return c.S.Weapon == WBow || (c.S.Weapon >= WRevolver && c.S.Weapon <= WGrenade);
+            if (sk.Require.Ammo.Count > 0 || c.Pc?.SkillState.ArrowAtk == true) return true;
+        }
+        else if (c.Skill?.Require.Ammo.Count > 0 || c.S.Rhw.Range > 3) return true;
+        return c.SkillId is 121 /* HT_FREEZINGTRAP */ or 1009 /* HT_PHANTASMIC */ or Skills.GunslingerSkills.GS_GROUNDDRIFT
+            or 5487 /* SS_KUNAIKUSSETSU */ or 5486 /* SS_KUNAIKAITEN */;
     }
 
     // Ported from rathena src/map/battle.cpp:2968-2977 (commit 1c33058), GPL-3.0
@@ -419,7 +441,7 @@ public static class WeaponAttack
         return c.S.Lhw.Atk != 0;
     }
 
-    /// <summary>battle_get_weapon_element: the weapon's element (arrow, charm and endow overrides not ported).</summary>
+    /// <summary>battle_get_weapon_element: the weapon's element, or the ammunition's where the attack uses it.</summary>
     // Ported from rathena src/map/battle.cpp:3460-3500 (commit 1c33058), GPL-3.0
     private static int WeaponElement(Ctx c, bool left)
     {
@@ -432,10 +454,13 @@ public static class WeaponAttack
         if (c.Skill is { } sk)
         {
             var element = sk.GetElement(c.SkillLv);
-            // ELE_WEAPON -1, ELE_ENDOWED -2 (no endow status yet, so the weapon's), ELE_RANDOM -3
+            // ELE_WEAPON -1, ELE_ENDOWED -2 (status_get_attack_sc_element: only the endowing status), ELE_RANDOM -3
             if (element == -3) return c.Rnd.Next(AttrFixDb.EleAll);
+            if (element == -2) return c.Src.Unit is { } eu ? Math.Max(0, StatusChangeCalc.AttackElement(eu.Sc, EleNeutral)) : EleNeutral;
             if (element >= 0) return element;
         }
+        // the ammunition's element, for a weapon that is no bow or gun (theirs is in rhw.ele, pc.cpp SP_ATKELE) (battle.cpp:3480-3481)
+        if (!left && c.Sd && c.S.Bonus.ArrowEle != 0 && IsSkillUsingArrow(c)) return c.S.Bonus.ArrowEle;
         return left ? c.S.Lhw.Ele : c.S.Rhw.Ele;
     }
 
@@ -459,12 +484,17 @@ public static class WeaponAttack
 
     /// <summary>is_attack_critical with first_call = true.</summary>
     // Ported from rathena src/map/battle.cpp:3017-3155 (commit 1c33058), GPL-3.0
-    private static bool IsCriticalFirstCall(Ctx c)
+    private static bool IsCriticalFirstCall(Ctx c, Wd wd)
     {
         if (Skills.ThirdJobHooks2.AlwaysCritical(c.SkillId)) return true; // LG_PINPOINTATTACK (battle.cpp:3022)
         if (Skills.NpcAttackSkills.AlwaysCritical(c.SkillId)) return true; // NPC_CRITICALSLASH (battle.cpp:3022)
         if (c.Skill is { } sk && !sk.Nk.Contains("Critical")) return false;
         if (c.S.Cri == 0) return false;
+        if (wd.Type == DamageType.MultiHit) // Chain Action and Double Attack only when their own flags allow a critical (3035-3041)
+        {
+            if (c.CheckSkill(Skills.GunslingerSkills.GS_CHAINACTION) > 0 && c.Data.Skills.Get(Skills.GunslingerSkills.GS_CHAINACTION)?.Nk.Contains("Critical") != true) return false;
+            if (c.CheckSkill(Skills.SkillIds.TF_DOUBLE) > 0 && c.Data.Skills.Get(Skills.SkillIds.TF_DOUBLE)?.Nk.Contains("Critical") != true) return false;
+        }
         var cri = (short)c.S.Cri;
         if (c.Sd) // bCriticalAddRace, and the ammo's bCritical / bCriticalLong on normal ranged attacks (battle.cpp:3048-3054)
         {
@@ -485,6 +515,7 @@ public static class WeaponAttack
         if (Skills.ShadowCrossSkills.Critical(c.SkillId, c.Src.Player, cri) is not { } skillCri) return false; // battle.cpp:3091-3104
         cri = (short)skillCri;
         cri = (short)(cri + Skills.SniperSkills.CriticalBonus(c.SkillId)); // SN_SHARPSHOOTING (battle.cpp:3080-3085)
+        if (c.SkillId == Skills.NinjaSkills.NJ_KIRIKAGE) cri = (short)(cri + 250 + 50 * c.SkillLv); // battle.cpp:3088-3090
         var autoCounter = false;
         switch (c.SkillId)
         {
@@ -517,6 +548,7 @@ public static class WeaponAttack
         if (IsCritical(wd)) return true;
         if (c.Sd && c.S.Bonus.PerfectHit > 0 && c.Rnd.Next(100) < c.S.Bonus.PerfectHit) return true; // battle.cpp:3242-3243
         if (c.Src.Unit?.Sc.Has(Skills.TaekwonSc.Fusion) == true) return true; // SC_FUSION (battle.cpp:3244-3245)
+        if (c.SkillId is 141 /* AS_SPLASHER */ or 2481 /* GN_SPORE_EXPLOSION */ && c.MiscFlag == 0) return true; // battle.cpp:3246-3247
         if (c.SkillId == Skills.SkillIds.CR_SHIELDBOOMERANG && c.Src.Unit is { } sbu
             && Skills.SoulLinkerSkills.HasSpirit(sbu, Skills.SoulLinkerSkills.SL_CRUSADER)) return true; // battle.cpp:3248-3249
         if (c.Target.Unit?.Sc.Opt1 is { } opt1 && opt1 != 0 && opt1 != 6 && opt1 != 7) return true; // OPT1_STONEWAIT 6, OPT1_BURNING 7
@@ -545,13 +577,19 @@ public static class WeaponAttack
         hitrate = (short)(hitrate + c.S.Hit - flee);
         hitrate = (short)(hitrate - Skills.ProfessorSkills.FogHitPenalty(c.Target.Unit, wd.Flag, c.SkillId)); // SC_FOGWALL (battle.cpp:3280-3282)
         if (c.Sd && IsSkillUsingArrow(c)) hitrate = (short)(hitrate + c.S.Bonus.ArrowHit); // the ammo's bHit (battle.cpp:3284-3285)
-        // TF_DOUBLE, BS_WEAPONRESEARCH, GN_TRAINING_SWORD: not ported
         if (c.Sd) hitrate = (short)(hitrate + c.CheckSkill(Skills.SkillIds.AC_VULTURE)); // Renewal: hidden Vulture's Eye hit
         if (c.Impl is { } impl)
         {
             int h = hitrate;
             impl.ModifyHitRate(c.Src, c.Target, c.SkillLv, ref h);
             hitrate = (short)h;
+        }
+        else if (c.SkillId == 0 && c.Sd && wd.Type == DamageType.MultiHit && wd.Div == 2) // +1 hit a level on a double attack (3297-3298)
+            hitrate = (short)(hitrate + c.CheckSkill(Skills.SkillIds.TF_DOUBLE));
+        if (c.Sd) // battle.cpp:3300-3310
+        {
+            if (c.CheckSkill(Skills.SkillIds.BS_WEAPONRESEARCH) is var wr and > 0) hitrate = (short)(hitrate + hitrate * (2 * wr) / 100);
+            if (c.S.Weapon is WDagger or W1hSword) hitrate = (short)(hitrate + 3 * c.CheckSkill(GnTrainingSword));
         }
 
         hitrate = (short)CapValue(hitrate, c.Cfg("min_hitrate", 5), c.Cfg("max_hitrate", 100));
@@ -568,7 +606,9 @@ public static class WeaponAttack
         if (Skills.ThirdJobGapSkills.InfiniteDefenseUnit(target.Unit)) return true; // BL_SKILL Reverberation / Netherworld
         if (Skills.NpcStatusSkills.Invincible(target.Unit)) return true; // SC_INVINCIBLE (battle.cpp:2910-2912)
         if ((target.Mode & MdIgnoreMelee) != 0 && (flag & (BfWeapon | BfShort)) == (BfWeapon | BfShort)) return true;
+        if ((target.Mode & MdIgnoreMagic) != 0 && (flag & BfMagic) != 0) return true;
         if ((target.Mode & MdIgnoreRanged) != 0 && (flag & (BfWeapon | BfLong)) == (BfWeapon | BfLong)) return true;
+        if ((target.Mode & MdIgnoreMisc) != 0 && (flag & BfMisc) != 0) return true;
         return false;
     }
 
@@ -670,9 +710,10 @@ public static class WeaponAttack
         wd.StatusAtk += c.S.Batk;
         wd.StatusAtk2 += c.S.Batk;
 
-        // status atk is considered neutral on normal attacks (SC_SEVENWIND not ported)
-        wd.StatusAtk = AttrFix(c.Data, c.Rnd, wd.StatusAtk, EleNeutral, defEle, eleLv, 0, c.Src.Unit?.Sc, c.Target.Unit?.Sc);
-        wd.StatusAtk2 = AttrFix(c.Data, c.Rnd, wd.StatusAtk2, EleNeutral, defEle, eleLv, 0, c.Src.Unit?.Sc, c.Target.Unit?.Sc);
+        // status atk is considered neutral on normal attacks, but Mild Wind gives it the weapon's element too (3901-3909)
+        var mild = c.Src.Unit?.Sc.Has(Skills.TaekwonSc.SevenWind) == true;
+        wd.StatusAtk = AttrFix(c.Data, c.Rnd, wd.StatusAtk, mild ? c.S.Rhw.Ele : EleNeutral, defEle, eleLv, 0, c.Src.Unit?.Sc, c.Target.Unit?.Sc);
+        wd.StatusAtk2 = AttrFix(c.Data, c.Rnd, wd.StatusAtk2, mild ? c.S.Lhw.Ele : EleNeutral, defEle, eleLv, 0, c.Src.Unit?.Sc, c.Target.Unit?.Sc);
 
         // Right-hand status attack is doubled after elemental adjustments
         wd.StatusAtk *= 2;
@@ -748,6 +789,11 @@ public static class WeaponAttack
         var spheres = Skills.MonkSkills.SphereDamage(c.Src.Unit, c.SkillId, wd.Div);
         wd.MasteryAtk += spheres;
         if (IsLeftHanded(c)) wd.MasteryAtk2 += spheres;
+        if (SkillMastery(c) is var own and not 0)
+        {
+            wd.MasteryAtk += own;
+            if (IsLeftHanded(c)) wd.MasteryAtk2 += own;
+        }
         // Status changes considered as masteries (battle.cpp:3852-3856, RENEWAL): SC_NIBELUNGEN's val2
         if (c.Src.Unit?.Sc is { } msc && Skills.BardSkills.MasteryAtk(msc) is var nbl and > 0)
         {
@@ -770,15 +816,28 @@ public static class WeaponAttack
         }
     }
 
+    private const int NvBreakthrough = 5075, GnTrainingSword = 2474; // skill.hpp
+
+    /// <summary>The masteries of single skills: Throwing Mastery, Tooth of Warg, the ATK of a cannonball.</summary>
+    // Ported from rathena src/map/battle.cpp:3821-3850 (commit 1c33058), GPL-3.0
+    private static long SkillMastery(Ctx c) => !c.Sd ? 0 : c.SkillId switch
+    {
+        Skills.NinjaSkills.NJ_SYURIKEN => 3 * c.CheckSkill(Skills.NinjaSkills.NJ_TOBIDOUGU),
+        Skills.RangerSkills.RA_WUGDASH or Skills.RangerSkills.RA_WUGSTRIKE or Skills.RangerSkills.RA_WUGBITE => 30 * c.CheckSkill(Skills.RangerSkills.RA_TOOTHOFWUG),
+        // the cannonball is not influenced by P.ATK, so it is a mastery attack
+        2477 /* GN_CARTCANNON */ or Skills.MechanicSkills.NC_ARMSCANNON => AttrFix(c.Data, c.Rnd, c.S.ArrowAtk, c.S.Bonus.ArrowEle, c.Target.DefElement, c.Target.ElementLevel,
+            0, c.Src.Unit?.Sc, c.Target.Unit?.Sc),
+        _ => 0,
+    };
+
     /// <summary>battle_skill_stacks_masteries_vvs for BCHK_ALL (battle.cpp:3395-3418, RENEWAL).</summary>
     private static bool StacksMasteries(int skillId) => skillId is not (480 /* PA_SHIELDCHAIN */ or Skills.SkillIds.CR_SHIELDBOOMERANG
         or Skills.SkillIds.AM_ACIDTERROR or Skills.SkillIds.MO_INVESTIGATE or Skills.SkillIds.MO_EXTREMITYFIST or 368 /* PA_SACRIFICE */
         or 2008 /* RK_DRAGONBREATH */ or 5004 /* RK_DRAGONBREATH_WATER */ or 2267 /* NC_SELFDESTRUCTION */ or 2310 /* LG_SHIELDPRESS */
         or 2323 /* LG_EARTHDRIVE */ or 731 /* NPC_DRAGONBREATH */);
 
-    /// <summary>battle_addmastery for the first and second-job masteries (Renewal: starts from 0).</summary>
-    // Ported from rathena src/map/battle.cpp:2277-2390 (commit 1c33058), GPL-3.0 (RA_ / NC_ / GN_ / TK_ / NV_BREAKTHROUGH,
-    // spirit charms and riding are not ported)
+    /// <summary>battle_addmastery (Renewal: starts from 0).</summary>
+    // Ported from rathena src/map/battle.cpp:2277-2400 (commit 1c33058), GPL-3.0
     private static long AddMastery(Ctx c, int type)
     {
         long damage = 0;
@@ -786,6 +845,8 @@ public static class WeaponAttack
         if ((skill = c.CheckSkill(Skills.SkillIds.AL_DEMONBANE)) > 0 && c.Target.Type == BlType.Mob
             && (StatusChange.IsUndead(c.Target.Race, c.Target.DefElement, c.Conf) || c.Target.Race == 6)) // RC_DEMON
             damage += (long)(skill * ((c.Pc?.Character.BaseLevel ?? 0) / 20.0 + 3.0));
+        // RA_RANGERMAIN: RC_BRUTE 2, RC_PLANT 3, RC_FISH 5, RC_PLAYER_DORAM 11 (battle.cpp:2295-2296)
+        if (c.Target.Race is 2 or 3 or 5 or 11) damage += c.CheckSkill(Skills.RangerSkills.RA_RANGERMAIN) * 5;
         // HT_BEASTBANE: RC_INSECT 4, RC_BRUTE 2, RC_PLAYER_DORAM 11; the Hunter link adds the base STR (battle.cpp:2302-2306)
         if ((skill = c.CheckSkill(Skills.SkillIds.HT_BEASTBANE)) > 0 && c.Target.Race is 4 or 2 or 11)
         {
@@ -794,6 +855,8 @@ public static class WeaponAttack
         }
         // RENEWAL: Weapon Research bonus applies to all weapons
         if ((skill = c.CheckSkill(Skills.SkillIds.BS_WEAPONRESEARCH)) > 0) damage += skill * 2;
+        if ((skill = c.CheckSkill(NvBreakthrough)) > 0) damage += 15 * skill + (skill > 4 ? 25 : 0); // BREAKTHROUGH
+        if (c.Pc is { } csd) damage += damage * Skills.SpiritCharms.MasteryRate(csd, c.Target.DefElement) / 100; // battle.cpp:2317-2324
         var weapon = type == 0 ? c.S.WeaponType1 : c.S.WeaponType2;
         damage += Skills.ThirdJobHooks2.Mastery(c.CheckSkill, c.Target.DefElement, weapon); // NC_RESEARCHFE, NC_MADOLICENCE, NC_TRAININGAXE (battle.cpp:2297-2300, 2363-2371)
         switch (weapon)
@@ -803,6 +866,7 @@ public static class WeaponAttack
                 goto case 1;
             case 1: // W_DAGGER
                 if ((skill = c.CheckSkill(Skills.SkillIds.SM_SWORD)) > 0) damage += skill * 4;
+                if ((skill = c.CheckSkill(GnTrainingSword)) > 0) damage += skill * 10;
                 break;
             case 3: // W_2HSWORD
                 if ((skill = c.CheckSkill(Skills.SkillIds.SM_TWOHAND)) > 0) damage += skill * 4;
@@ -824,7 +888,9 @@ public static class WeaponAttack
             case 9: // W_2HMACE
                 if ((skill = c.CheckSkill(Skills.SkillIds.PR_MACEMASTERY)) > 0) damage += skill * 3;
                 break;
-            case 0: // W_FIST (TK_RUN: Taekwon, not ported)
+            case 0: // W_FIST: 10 ATK a level of Running with bare hands (battle.cpp:2373-2375)
+                if ((skill = c.CheckSkill(Skills.TaekwonSkills.TK_RUN)) > 0) damage += skill * 10;
+                goto case 12;
             case 12: // W_KNUCKLE
                 if ((skill = c.CheckSkill(Skills.SkillIds.MO_IRONHAND)) > 0) damage += skill * 3;
                 break;
@@ -948,7 +1014,7 @@ public static class WeaponAttack
         long damage = !crit
             ? (atkmax > atkmin ? c.Rnd.Next((int)(atkmax - atkmin)) : 0) + atkmin
             : atkmax;
-        // elemental insignia bonuses not ported
+        if (c.Src.Unit is Units.Elemental ele && Units.ElementalPort.OnItsInsignia(ele)) damage += damage * 20 / 100; // battle.cpp:2582-2619
         damage += c.S.Batk; // add baseatk
         if (crit) damage = damage * 14 / 10; // RENEWAL
         return damage;
@@ -985,6 +1051,7 @@ public static class WeaponAttack
     private static long ConstantAddition(Ctx c) => c.SkillId switch
     {
         Skills.SkillIds.MO_EXTREMITYFIST => 250 + 150 * c.SkillLv,
+        121 /* HT_FREEZINGTRAP */ when c.Sd => 40 * c.CheckSkill(Skills.RangerSkills.RA_RESEARCHTRAP), // RENEWAL, battle.cpp:4517-4522
         Skills.PaladinSkills.PA_SHIELDCHAIN => Skills.PaladinSkills.ShieldChainAdd(c.Pc, c.SkillLv, c.Rnd), // battle.cpp:4496-4508
         _ => 0,
     };
@@ -995,7 +1062,7 @@ public static class WeaponAttack
     {
         if (wd.Damage + wd.Damage2 == 0 || c.T.Res <= 0) return;
         var res = (short)c.T.Res;
-        var ignoreRes = (short)Skills.CardinalSkills.IgnoreRes(c.Src, c.Target.Race); // ignore_res_by_race bonuses, SC_A_TELUM (SC_POTENT_VENOM not ported)
+        var ignoreRes = (short)Skills.CardinalSkills.IgnoreRes(c.Src, c.Target.Race); // ignore_res_by_race bonuses, SC_A_TELUM, SC_POTENT_VENOM
         ignoreRes = (short)Math.Min(ignoreRes, c.Cfg("max_res_mres_ignored", 50));
         res = (short)(res - ignoreRes * res / 100.0);
         var factor = (double)(float)(res / (res + 400.0)) * 80.0 / 100.0;
@@ -1043,6 +1110,8 @@ public static class WeaponAttack
                 def1 = (short)(def1 - def1 * i / 100);
                 def2 = (short)(def2 - def2 * i / 100);
             }
+            // Kagerou / Oboro earth charms of the attacker: +10 % equip DEF each (4743-4747)
+            if (EarthCharms(c) is var ec and > 0) def1 = (short)(def1 * (100 + 10 * ec) / 100);
         }
         // SC_EXPIATIO on the attacker: 5 % less DEF a level (battle.cpp:4750-4756)
         if (Skills.ArchBishopSkills.ExpiatioIgnore(c.Src.Unit) is var ei and > 0)
@@ -1064,7 +1133,6 @@ public static class WeaponAttack
         // SC_OVERED_BOOST on a player target: DEF to val4 % (50 %) (battle.cpp:4776-4777)
         if (c.Target.Type == BlType.Pc && c.Target.Unit?.Sc.Get(Skills.HomunSSkills.ScOveredBoost) is { } tob)
             def1 = (short)(def1 * tob.Val4 / 100);
-        // earth charm and the other target status changes not ported
 
         var vitType = c.Cfg("vit_penalty_type", 1);
         if (vitType != 0 && (c.Cfg("vit_penalty_target", (int)BlType.Pc) & (int)c.Target.Type) != 0)
@@ -1090,11 +1158,19 @@ public static class WeaponAttack
         }
         if (c.SkillId == Skills.SkillIds.AM_ACIDTERROR) def2 = 0; // RENEWAL: ignore only status defense (battle.cpp:4800-4803)
 
-        // Renewal soft DEF is def2 for players and monsters alike (AL_DP etc. are skills)
+        // Renewal soft DEF is def2 for players and monsters alike; a player has more of it against some monsters (4807-4828)
         var vitDef = def2;
-        // NC_RESEARCHFE against fire / earth monsters (battle.cpp:4822-4824); AL_DP and RA_RANGERMAIN are not ported here
-        if (c.Target.Unit is Units.Player rfe && c.Src.Type == BlType.Mob && c.Src.DefElement is 3 or 2)
-            vitDef = (short)(vitDef + Skills.SkillTree.Check(rfe, Skills.MechanicSkills.NC_RESEARCHFE) * 10);
+        if (c.Target.Unit is Units.Player tsd && c.Src.Type == BlType.Mob)
+        {
+            // Divine Protection: undead element or race, demons
+            if (StatusChange.IsUndead(c.Src.Race, c.Src.DefElement, c.Conf) || c.Src.Race == 6 /* RC_DEMON */)
+                if (Skills.SkillTree.Check(tsd, Skills.SkillIds.AL_DP) is var dp and > 0)
+                    vitDef = (short)(vitDef + (int)((float)(tsd.Character.BaseLevel / 25.0 + 3.0) * dp + 0.5));
+            // Main Ranger: brutes, plants, fish, Dorams
+            if (c.Src.Race is 2 or 3 or 5 or 11) vitDef = (short)(vitDef + Skills.SkillTree.Check(tsd, Skills.RangerSkills.RA_RANGERMAIN) * 5);
+            // Research of Fire and Earth
+            if (c.Src.DefElement is 3 or 2) vitDef = (short)(vitDef + Skills.SkillTree.Check(tsd, Skills.MechanicSkills.NC_RESEARCHFE) * 10);
+        }
 
         var wdt = c.Cfg("weapon_defense_type", 0);
         if (wdt != 0)
@@ -1195,6 +1271,7 @@ public static class WeaponAttack
         ratio += Skills.ThirdJobHooks2.AttrRatio(tsc, atkElem, false); // SC_*_INSIGNIA on the target (battle.cpp:605-675)
         ratio += Skills.GuillotineCrossSkills.AttrRatio(tsc, atkElem); // SC_VENOMIMPRESS on the target (battle.cpp:635-641)
         ratio += Skills.ProfessorSkills.SpiderWebFire(tsc, target, atkElem); // SC_SPIDERWEB (battle.cpp:590-600)
+        ratio += Skills.NpcStatusSkills.AttrRatio(tsc, target, atkElem); // SC_WIDEWEB, SC_BURNT, SC_SOULCURSE (battle.cpp:612-625, 687-700)
         ratio += Skills.NinjaGunHooks.AttrRatio(tsc, atkElem); // SC_ANTI_M_BLAST on the target (battle.cpp:678-684)
         if (data.Battle.Get("attribute_recover", 1) == 0 && (flag & 1) == 0 && ratio < 0)
             ratio = 0;
@@ -1246,6 +1323,8 @@ public static class WeaponAttack
             }
             return;
         }
+        // Raging Trifecta Blow and Occult Impaction's spheres do not split the damage on a plant (battle.cpp:5000-5007)
+        if (c.SkillId is 263 /* MO_TRIPLEATTACK */ or Skills.SkillIds.MO_FINGEROFFENSIVE && wd.Div < 0) wd.Div *= -1;
         ApplyDivFix(c, wd);
         if (wd.Damage > 1 && wd.Damage2 > 0)
         {
@@ -1391,6 +1470,37 @@ public static class WeaponAttack
         wd.WeaponAtk += wd.WeaponAtk * rate / 100; wd.WeaponAtk2 += wd.WeaponAtk2 * rate / 100;
         wd.EquipAtk += wd.EquipAtk * rate / 100; wd.EquipAtk2 += wd.EquipAtk2 * rate / 100;
         wd.MasteryAtk += wd.MasteryAtk * rate / 100; wd.MasteryAtk2 += wd.MasteryAtk2 * rate / 100;
+    }
+
+    /// <summary>sd->spiritcharm of the attacker when they are earth charms (CHARM_TYPE_LAND).</summary>
+    private static int EarthCharms(Ctx c) => c.Pc is { } p && Skills.SpiritCharms.Type(p) == Skills.SpiritCharms.TypeLand ? Skills.SpiritCharms.Count(p) : 0;
+
+    /// <summary>
+    /// The first lines of battle_attack_sc_bonus: earth charms on the weapon ATK, and the statuses that add to the equip ATK in
+    /// Renewal (not to the status ATK, which counts twice): Drum on the Battlefield, Madness Canceller, Gatling Fever; Magical
+    /// Bullet's MATK on the weapon ATK, Arclouse Dash. SC_DANCEWITHWUG counts for nothing here (battle_calc_chorusbonus is 0).
+    /// </summary>
+    // Ported from rathena src/map/battle.cpp:4543-4574, 4655-4660 (commit 1c33058), GPL-3.0
+    private static void EquipAtkStatuses(Ctx c, Wd wd)
+    {
+        if (EarthCharms(c) is var charms and > 0)
+        {
+            wd.WeaponAtk += wd.WeaponAtk * 15 * charms / 100;
+            if (IsLeftHanded(c)) wd.WeaponAtk2 += wd.WeaponAtk2 * 15 * charms / 100;
+        }
+        if (c.Src.Unit?.Sc is not { Empty: false } sc) return;
+        var equip = Skills.BardSkills.EquipAtk(sc) + Skills.GunslingerSkills.EquipAtk(sc);
+        if (equip != 0)
+        {
+            wd.EquipAtk += equip;
+            if (IsLeftHanded(c)) wd.EquipAtk2 += equip;
+        }
+        if (Skills.GunslingerSkills.MagicalBulletAtk(sc, c.S, c.T, c.Rnd) is var mb and > 0)
+        {
+            wd.WeaponAtk += mb;
+            if (IsLeftHanded(c)) wd.WeaponAtk2 += mb;
+        }
+        if ((wd.Flag & (BfLong | BfMagic)) == BfLong && sc.Get(Skills.SummonerSc.ArclouseDash) is { Val4: > 0 } ad) SkillAtkAddRate(c, wd, ad.Val4);
     }
 
     /// <summary>ATK_ADDRATE(damage, damage2, rate).</summary>
@@ -1582,7 +1692,7 @@ public static class WeaponAttack
                 if (it.Id == sId) { cardfix = cardfix * (100 - it.Val) / 100; break; }
             if ((flag & BfShort) != 0) cardfix = cardfix * (100 - tsd.NearAttackDefRate) / 100;
             else cardfix = cardfix * (100 - tsd.LongAttackDefRate) / 100; // BF_LONG
-            // SC_DEF_RATE not ported
+            if (c.Target.Unit?.Sc.Get(275) is { } defRate) cardfix = cardfix * (100 - defRate.Val1) / 100; // SC_DEF_RATE (battle.cpp:1151-1152)
             damage = ApplyCardFix(damage, cardfix);
         }
         // Custom on BF_WEAPON to follow the magic debuffs (battle.cpp:1155-1160): SC_MAGIC_POISON and the rest

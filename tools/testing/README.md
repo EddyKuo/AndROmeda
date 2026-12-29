@@ -20,6 +20,7 @@ client 的技能實測、特效掃描、重構前後比對，以及規則檢查�
 
 | 腳本 | 用途 | 輸出 |
 | --- | --- | --- |
+| `agent_stays.py` | 讀 ro-agent 的錄影檔，把每一次待在同一張地圖的時間整理成一列：殺了什麼、掉多少 HP、死幾次、當時的等級、素質和裝備。`tools/datagen/fit_agent_grounds.py` 用它校正收入和危險的估算 | 每段一列的 JSONL（`--out`） |
 | `agent_stalls.py` | 讀 ro-agent 的紀錄（`state/replays/*.jsonl`），列出角色站著 5 秒以上什麼都沒做的段落，依原因加總。電腦整台停住的時間不算，合理的等待另外列 | 每個原因一列的表，`--out` 另存每段一列的 JSONL |
 | `agent_trips.py` | 讀 ro-agent 的紀錄，算多久回城一次、為什麼回城、出城和回城時背包裝了什麼，以及每小時打幾隻、賺多少、花多少 | 每個角色一列，加上全部的中位數；`--each` 每趟一列，`--out` 存成 JSON Lines |
 
@@ -30,6 +31,7 @@ client 的技能實測、特效掃描、重構前後比對，以及規則檢查�
 | `refactor_baseline.py` | `record` 保存固定情境的截圖和紀錄，`compare` 比較兩次結果，確認整理程式沒有改變行為 | － |
 | `check_packet_lengths.py` | `table`：長度表格式，和 `packets.yaml` 一致。`robrowser`：和 roBrowserLegacy 的差異都已登記 | `ro_packet_lengths`、`ro_packet_lengths_vs_robrowser` |
 | `check_render_no_send.py` | `ro_client/src/render/` 的繪製程式不能送封包 | `ro_render_no_send` |
+| `client_text_scan.py` | `ro_client/src` 裡玩家看得到的字串沒有英文。放行清單和理由在 `client_text_ok.tsv`，說明見 [344](../../docs/3-features/34-text/344-client-text.md) | `ro_client_text` |
 
 ### 自我測試
 
@@ -37,10 +39,14 @@ client 的技能實測、特效掃描、重構前後比對，以及規則檢查�
 | --- | --- | --- |
 | `test_datagen_parsers.py` | `tools/datagen` 的解析函式：非 ASCII 的 Lua 鍵、排序、JavaScript 註解與字串 | `ro_datagen_parsers_selftest` |
 | `test_build_map_npcs.py` | `build_map_npcs.py`：腳本載入順序、傳點、複製與隱藏的 NPC、首領 | `ro_build_map_npcs_selftest` |
+| `test_own_names.py` | twRO 沒有中文時才用我們取的名稱，以及目錄裡的同名技能、狀態 | `ro_own_names_selftest` |
+| `test_item_texts.py` | `item_script.py`、`item_texts.py`：從伺服器腳本產生的物品說明 | `ro_item_texts_selftest` |
 | `test_build_hd_pack.py` | `build_hd_pack.py`：鏤空暗邊、快取鍵、縮成兩倍 | `ro_build_hd_pack_selftest` |
 | `test_refactor_baseline.py` | `refactor_baseline.py compare` 抓得到缺少、當掉、逾時的情境 | `ro_refactor_baseline_selftest` |
 | `test_agent_stalls.py` | `agent_stalls.py`：什麼算站著不動，沒有資料的時間和有用的休息不算 | `ro_agent_stalls_selftest` |
 | `test_agent_trips.py` | `agent_trips.py`：怎樣算回城一趟，收入和花費怎麼加總 | `ro_agent_trips_selftest` |
+| `test_agent_stays.py` | `agent_stays.py`：在一張圖打怪從哪裡算到哪裡，掉多少 HP；`fit_agent_grounds.py --take` 留下什麼 | `ro_agent_stays_selftest` |
+| `test_client_text_scan.py` | `client_text_scan.py`：什麼算玩家看得到，放行清單怎麼用 | `ro_client_text_selftest` |
 | `test_build_tables.py` | `build_tables.py`：在假的 `dist/` 裡重做資料表 | `ro_build_tables_selftest` |
 | `test_test_backend.py` | 情境腳本用的資料備份與還原 `test_backend.py` | 沒有登記 |
 

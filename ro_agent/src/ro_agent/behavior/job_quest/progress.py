@@ -2,11 +2,13 @@
 
 from __future__ import annotations
 
-from ro_agent.behavior.job_quest import lessons, offers
+from ro_agent.behavior import wishes
+from ro_agent.behavior.once import once_a_look
 from ro_agent.behavior.situation import Situation
-from ro_agent.behavior.town import jobs
+from ro_agent.behavior.town import next_job
 from ro_agent.behavior.town.state import count
-from ro_agent.config.job_quests import JobQuest, Material, QuestStep, When
+from ro_agent.config.job_quests import JobQuest, Leave, Material, QuestStep, When
+from ro_agent.rules.geometry import square_distance
 
 # What the Kafra takes for opening the storage a few times, before a quest is begun that costs all that we have.
 FEES = 1_000
@@ -16,26 +18,28 @@ TIDY_FEES = 100
 # Left for the ways after a fight for which all is spent on potions (Material.foe). Seen live: a stalker with 27 Zeny
 # hunted for the money for a wing home two minutes before the end of the quest.
 FOE_LEAVES = 6_000
+# So many visits to a shop that bring nothing.
+SOLD_OUT = 2
+# So many talks with whoever is to carry us out.
+MAX_ASKED_OUT = 3
+# So near to them one is in their hall. The next room of prt_in is 24 cells from the minstrels.
+HALL = 15
 
 
-def current(s: Situation) -> JobQuest | None:
-    """The quest to be done now: for the next job, else for a skill, else one that is done for its experience."""
-    return _for_a_job(s) or lessons.current(s) or offers.current(s)
-
-
-def _for_a_job(s: Situation) -> JobQuest | None:
-    at = jobs.ripe(s)
-    quest = None if at is None else jobs.quest_for(s, s.config.job_change[at])
-    if quest is not None and s.now < s.memory.put_off.get(quest.job, (0, 0))[1]:
-        s.skip(quest.goal, "上次卡住了，先練功，晚一點再試", s.where("job_change", at or 0))
+def for_a_job(s: Situation) -> JobQuest | None:
+    """The one for the next job, when it can be begun, or goes on."""
+    at = next_job.ripe(s)
+    quest = None if at is None else next_job.quest_for(s, s.config.job_change[at])
+    if quest is not None and (why := s.memory.quest_rests.why_not(quest.job, s.now)):
+        s.skip(quest.goal, f"先練功，晚一點再試。上次卡住了：{why}", s.where("job_change", at or 0))
         return None
     if quest is None or s.frame.quests is None or under_way(s, quest):
         return quest
     # Hunting goes on until there is enough.
     if (wanted := _price(s, quest)) > (s.me.zeny or 0):
-        text = f"任務要買東西，先存到 {wanted} Zeny，現在有 {s.me.zeny or 0}"
+        text = f"任務要買東西，先存到 {wanted:,} Zeny，現在有 {s.me.zeny or 0:,}"
     elif short := awaited(s):
-        text = f"要先有{'、'.join(f'{item.name} {item.count} 個' for item in short)}，請放在背包或倉庫"
+        text = f"要先有{'、'.join(f'{item.name} {item.count:,} 個' for item in short)}，請放在背包或倉庫"
     else:
         return quest
     s.skip(quest.goal, text, s.where("job_change", at or 0))
@@ -91,8 +95,8 @@ def saves_up(s: Situation) -> bool:
     """The next job costs more than we have, also when its level is still far away: 1,285,000 for the rebirth."""
     if saving(s):
         return True
-    at = jobs.following(s)
-    quest = None if at is None else jobs.quest_for(s, s.config.job_change[at])
+    at = next_job.following(s)
+    quest = None if at is None else next_job.quest_for(s, s.config.job_change[at])
     return quest is not None and not under_way(s, quest) and _price(s, quest) > (s.me.zeny or 0)
 
 
@@ -101,20 +105,37 @@ def missing(s: Situation) -> int:
     if wanted := s.memory.quest.earning:
         # Without it the loot went into the storage as soon as there were 30,000 Zeny, and 75,000 were wanted.
         return max(0, wanted - (s.me.zeny or 0))
-    at = jobs.following(s)
-    quest = None if at is None else jobs.quest_for(s, s.config.job_change[at])
+    at = next_job.following(s)
+    quest = None if at is None else next_job.quest_for(s, s.config.job_change[at])
     return 0 if quest is None or under_way(s, quest) else max(0, _price(s, quest) - (s.me.zeny or 0))
+
+
+def to_earn(s: Situation) -> int:
+    """How much more there has to be before it goes on: for the next job, or for the gear and potions of a trial."""
+    return missing(s) or max(0, s.memory.town.trial_zeny - (s.me.zeny or 0))
 
 
 def put_by(s: Situation) -> int:
     """What the quest of the next job asks us to have saved, as far as we should have come with it by now."""
-    at = jobs.following(s)
+    at = next_job.following(s)
     entry = s.config.job_change[at] if at is not None else None
-    quest = jobs.quest_for(s, entry) if entry is not None else None
+    quest = next_job.quest_for(s, entry) if entry is not None else None
     if entry is None or quest is None or not quest.zeny:
         return 0
-    level, wanted = s.me.job_level, jobs.level_of(s, entry)
-    return quest.zeny if level is None or level >= wanted else quest.zeny * level // wanted
+    level, wanted = s.me.job_level, next_job.level_of(s, entry)
+    part = 1.0 if level is None or level >= wanted else level / wanted
+    base, there = s.me.base_level or 0, next_job.base_level_of(s, entry)
+    if 0 < base < there:
+        # Job 50 comes long before Base 99, and most of the money after it: it grows about as the time does. Seen live:
+        # a blacksmith of 62/50 with 400,000 Zeny kept all of it for the 1,288,000 of the rebirth, and bought nothing.
+        part = min(part, (base / there) ** 3)
+    return int(quest.zeny * part)
+
+
+def fare_home(s: Situation) -> int:
+    """What the quest under way has kept for the Kafra of the town that it saves us in: to be spent on her."""
+    quest = ripe(s)
+    return min(quest.fare_home, s.me.zeny or 0) if quest is not None and under_way(s, quest) else 0
 
 
 def set_aside(s: Situation) -> int:
@@ -138,19 +159,22 @@ def set_aside(s: Situation) -> int:
 
 
 def _is_ahead(s: Situation, quest: JobQuest, step: QuestStep) -> bool:
-    """It comes next, or only with a later quest than those in the log."""
+    """It comes next, or only with a later quest than those in the log, or it waits for what is hunted now."""
     if not step.cost or unread(s):
         return False
     own = [entry.quest_id for entry in s.frame.quests or () if entry.quest_id in quest.quests]
     if own and step.when.quests and max(own) < min(step.when.quests):
+        return True
+    # Seen live: 7 Zeny left of 8,462 while a novice hunted for the ninja, and the metal costs 400 after that.
+    if {*own} & {*step.when.quests} and any(count(s.frame.bag, item) < amount for item, amount in step.when.has):
         return True
     found = next_step(s, quest)
     return found is not None and found[1] is step
 
 
 def ripe(s: Situation) -> JobQuest | None:
-    at = jobs.ripe(s)
-    return None if at is None else jobs.quest_for(s, s.config.job_change[at])
+    at = next_job.ripe(s)
+    return None if at is None else next_job.quest_for(s, s.config.job_change[at])
 
 
 def awaited(s: Situation) -> list[Material]:
@@ -172,6 +196,14 @@ def to_fetch(s: Situation) -> tuple[Material, ...]:
     return tuple(item for item in found[1].items if not item.places and item.shop is None) if found else ()
 
 
+def lacked(s: Situation) -> dict[int, int]:
+    """What the present step is there for the want of. A crusader-to-be with three bottles of Holy Water in the storage
+    was to buy the coin for a fourth: the step asks for the coin, and only that was looked for."""
+    quest = None if unread(s) else ripe(s)
+    found = next_step(s, quest) if quest is not None and under_way(s, quest) else None
+    return dict(found[1].when.lacks) if found is not None else {}
+
+
 def unread(s: Situation) -> bool:
     """An empty quest log would look like the very beginning."""
     return s.frame.quests is None or bool({"quests", "bag"} & set(s.frame.unread)) or s.me.map is None
@@ -184,7 +216,23 @@ def begun(s: Situation, quest: JobQuest) -> bool:
 def under_way(s: Situation, quest: JobQuest) -> bool:
     """Also before anything stands in the quest log: the start has been paid for, or is in the talk that is open."""
     q = s.memory.quest
-    return begun(s, quest) or (q.job == quest.job and (q.order > 0 or q.talk is not None))
+    at_it = q.job == quest.job and (q.order > 0 or q.talk is not None)
+    return at_it or quest.job in s.memory.paid or begun(s, quest)
+
+
+def keep_receipt(s: Situation, quest: JobQuest) -> None:
+    """Of what has been paid for and shows nowhere: 1,285,000 Zeny for the rebirth, and until the book has been read
+    only the words of him who took them tell of it. Without it a new start would save up for the same thing again."""
+    q = s.memory.quest
+    if begun(s, quest):
+        s.memory.paid.pop(quest.job, None)
+        return
+    if q.job != quest.job:
+        return
+    # As soon as he says so: his window may be the last thing that this run sees.
+    order = max(q.order, q.talk.told if q.talk is not None else 0)
+    if any(step.cost and 0 < step.then <= order for step in quest.steps):
+        s.memory.paid[quest.job] = order
 
 
 def next_step(s: Situation, quest: JobQuest) -> tuple[int, QuestStep] | None:
@@ -192,8 +240,14 @@ def next_step(s: Situation, quest: JobQuest) -> tuple[int, QuestStep] | None:
     return next(((at, step) for at, step in enumerate(quest.steps) if _holds(s, quest, step.when)), None)
 
 
+def leads_into_the_wild(s: Situation, quest: JobQuest) -> bool:
+    """What it needs now a few monsters have that live among many stronger ones (``fly`` of a place)."""
+    found = None if unread(s) else next_step(s, quest)
+    return found is not None and any(place.fly for item in found[1].items for place in item.places)
+
+
 def due(s: Situation) -> QuestStep | None:
-    quest = current(s)
+    quest = s.quest
     found = None if quest is None or unread(s) else next_step(s, quest)
     return None if found is None else found[1]
 
@@ -213,20 +267,29 @@ def _holds(s: Situation, quest: JobQuest, when: When) -> bool:
         return False
     if when.guess and not may_be(s, when.guess):
         return False
+    if when.orders and (s.memory.quest.order or s.memory.paid.get(quest.job, 0)) not in when.orders:
+        return False
+    return holds(s, when)
+
+
+def holds(s: Situation, when: When) -> bool:
+    """All of it that does not ask how far one quest has come."""
+    if (s.me.base_level or 0) < when.base_level or (when.mercenary and s.frame.mercenary is None):
+        return False
     if when.quests and not any(entry.quest_id in when.quests for entry in s.frame.quests or ()):
         return False
     if when.timer and (time_left(s, when.quests) > 0) != (when.timer == "running"):
         return False
     if when.hunted and not all(entry.complete for entry in s.frame.quests or () if entry.quest_id in when.quests):
         return False
+    if when.sold_out and not sells_none(s, when.sold_out):
+        return False
     if when.heard and not any(part in s.memory.quest.heard for part in when.heard):
         return False
-    here = (s.me.map or "").casefold()
+    here = s.here
     if (when.map and here != when.map) or (when.not_map and here == when.not_map):
         return False
     if when.areas and not (s.me.cell and any(within(area, s.me.cell) for area in when.areas)):
-        return False
-    if when.orders and s.memory.quest.order not in when.orders:
         return False
     on = s.me.statuses or ()
     if (when.status and when.status not in on) or (when.not_status and when.not_status in on):
@@ -268,6 +331,24 @@ def within(area: tuple[int, int, int, int], cell: tuple[int, int]) -> bool:
     return area[0] <= cell[0] <= area[2] and area[1] <= cell[1] <= area[3]
 
 
+def sells_none(s: Situation, item_id: int) -> bool:
+    return s.memory.quest.unsold.get(item_id, 0) >= SOLD_OUT
+
+
+def note_the_visit(s: Situation) -> None:
+    """Whether the shop had it, once the trip there is over. Seen live: a professor bought one stone of earth, came back
+    with 80,000 Zeny for fifteen, and turned away at the counter to hunt for another kind: each visit had been counted
+    as one in vain, and that when it began."""
+    q = s.memory.quest
+    if q.visit is None or s.memory.town.trip is not None:
+        return
+    (item_id, had), q.visit = q.visit, None
+    if count(s.frame.bag, item_id) > had:
+        q.unsold.pop(item_id, None)
+    else:
+        q.unsold[item_id] = q.unsold.get(item_id, 0) + 1
+
+
 def have(s: Situation, item: Material) -> int:
     """So many are in the bag, or have been killed."""
     if not item.quest:
@@ -278,21 +359,40 @@ def have(s: Situation, item: Material) -> int:
 
 def materials(s: Situation) -> frozenset[int]:
     """What is being gathered now."""
-    quest = current(s)
+    quest = s.quest
     found = None if quest is None or unread(s) else next_step(s, quest)
     return frozenset(item.item for item in found[1].items if not item.quest) if found is not None else frozenset()
 
 
 def needed_later(s: Situation) -> frozenset[int]:
-    """What the quests of the jobs still to come may ask for. Which set it will be is known only once one has begun."""
-    quests = [jobs.quest_for(s, entry) for entry in jobs.to_come(s)]
-    items = (item for quest in quests if quest is not None for step in quest.steps for item in step.items)
-    return frozenset(item.item for item in items if not item.quest)
+    """What the quests of the jobs still to come may ask for, and what the gear list has us make things of. Which set it
+    will be is known only once one has begun."""
+    return frozenset(many_later(s)) | wishes.reserve(s).keys()
 
 
-def keeps(s: Situation) -> frozenset[int]:
+# It reads only the frame and the settings.
+@once_a_look()
+def many_later(s: Situation) -> dict[int, int]:
+    """No set of a quest to come will ask for more than so many. The rest is money: a thief who goes on to the rogues
+    would keep every shell and every tooth for fifty levels."""
+    many: dict[int, int] = {}
+    for quest in (next_job.quest_for(s, entry) for entry in next_job.to_come(s)):
+        # The same thing in several steps may be several sets, or one after the other. Better too many than too few.
+        for item in (item for step in (quest.steps if quest is not None else ()) for item in step.items):
+            if not item.quest:
+                many[item.item] = many.get(item.item, 0) + item.count
+    return many
+
+
+def asks_for(s: Situation) -> frozenset[int]:
+    """What ``keeps`` names, but not what the quest itself has given us: that is kept to be worn. Seen live: a hunter
+    went through the later courses of the Eden Group with the new bow and uniform in the bag."""
+    return keeps(s, given=False)
+
+
+def keeps(s: Situation, *, given: bool = True) -> frozenset[int]:
     """What is not to be sold or put away now."""
-    quest = current(s)
+    quest = s.quest
     if quest is None:
         return frozenset(item.item for item in to_fetch(s))
     found = None if unread(s) else next_step(s, quest)
@@ -302,4 +402,18 @@ def keeps(s: Situation) -> frozenset[int]:
         items += [item for step in quest.steps if step.items and _holds(s, quest, step.when) for item in step.items]
     # The step is there because of these: put away, they would be fetched and put away for ever.
     had = {item for item, _ in (*found[1].when.has, *found[1].when.has_any)} if found is not None else set()
-    return quest.keep | {item.item for item in items if not item.quest} | had
+    held = quest.keep if given or quest.chain is None else quest.keep - frozenset(quest.chain.gifts)
+    # Some of what it lacks may be there already.
+    lacks = {item for item, _ in found[1].when.lacks} if found is not None else set()
+    return held | {item.item for item in items if not item.quest} | had | lacks
+
+
+def way_out_of_the_hall(s: Situation) -> Leave | None:
+    """Of the hall where we have changed, when no way leads out of it but by asking somebody."""
+    here, cell = s.here, s.me.cell
+    quests = (quest for quest in s.profile.job_quests.values() if s.me.job_id in quest.ids)
+    leave = next((quest.leave for quest in quests if quest.leave is not None and quest.leave.npc[0] == here), None)
+    # Other rooms of the same map have doors: the shop of Prontera shares one with the hall of the minstrels.
+    if leave is None or cell is None or square_distance(cell, leave.npc[1:]) > HALL:
+        return None
+    return None if s.memory.quest.not_left >= MAX_ASKED_OUT else leave

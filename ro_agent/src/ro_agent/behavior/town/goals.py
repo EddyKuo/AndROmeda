@@ -5,8 +5,9 @@ from __future__ import annotations
 from collections.abc import Iterator
 
 from ro_agent.behavior.situation import Halt, Hold, Situation
-from ro_agent.behavior.town import jobs, state, stock
+from ro_agent.behavior.town import next_job, state, stock
 from ro_agent.config.models import QuestGoal
+from ro_agent.config.plan_name import plan_of
 from ro_agent.engine.types import Quest
 from ro_agent.rules import first_jobs
 from ro_agent.rules.names import counted
@@ -14,7 +15,7 @@ from ro_agent.rules.names import counted
 # The experience and the quest count for a kill come before the news of the death: that kill still belongs to this run.
 LAST_KILL_MS = 500
 TO_THE_GUILD = (
-    "。下一步是轉職：在方案的 job_change 寫上職業就會自己去轉。"
+    "。下一步是轉職：在方案的轉職（job_change）寫上職業，就會自己去轉。"
     "想自己去，輸入 /navi 走到公會，地點寫在「新手練功」方案的開頭"
 )
 
@@ -25,7 +26,7 @@ def reached(s: Situation) -> tuple[str, bool] | None:
     s.memory.town.towards = stock.progress(s)
     minutes = max(0, s.context.active_ms - s.memory.town.rested_ms) // 60_000
     # Meant for the last of the jobs the player has planned: each one begins at level 1 again.
-    job_level = 0 if jobs.following(s) is not None else me.job_level or 0
+    job_level = 0 if next_job.following(s) is not None else me.job_level or 0
     spent, deaths = count.get("zeny_spent", 0), count.get("deaths", 0)
     simple: list[tuple[bool, str, bool]] = [
         (0 < goal.max_deaths <= deaths, f"已死亡 {deaths} 次", False),
@@ -33,7 +34,7 @@ def reached(s: Situation) -> tuple[str, bool] | None:
         (0 < goal.job_level <= job_level, f"Job 等級到 {job_level}{_next_job(s)}", True),
         (0 < goal.max_minutes <= minutes, f"已練 {minutes} 分鐘", True),
         # A run that goes on without pausing only stops buying (goods.budget).
-        (0 < goal.max_zeny_spent <= spent and not s.config.safety.retry_times, f"已花 {spent} Zeny", False),
+        (0 < goal.max_zeny_spent <= spent and not s.config.safety.retry_times, f"已花 {spent:,} Zeny", False),
     ]
     for done, text, tidy in simple:
         if done:
@@ -51,7 +52,7 @@ def reached(s: Situation) -> tuple[str, bool] | None:
 def go_on(s: Situation, text: str) -> Hold | Halt | None:
     """With the plan that is to follow this one. None: there is none, the run ends here."""
     town, then = s.memory.town, s.config.goal.then
-    if not then or then == s.profile.name:
+    if not then or then == plan_of(s.profile.name):
         return None
     if town.next_plan_ms is None:
         town.next_plan_ms = s.now

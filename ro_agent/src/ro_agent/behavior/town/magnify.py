@@ -36,7 +36,7 @@ def on(s: Situation) -> bool:
 
 
 def skill(s: Situation) -> SkillState | None:
-    return next((k for k in s.frame.skills if k.skill_id == IDENTIFY_SKILL and k.level > 0), None)
+    return s.learned(IDENTIFY_SKILL)
 
 
 def glasses(s: Situation) -> list[BagItem]:

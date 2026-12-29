@@ -83,6 +83,10 @@ public static class ThirdJobExtras
         ArchMageSkills.PcBonus(sc, b); // SC_CLIMAX_DES_HU, SC_CLIMAX_CRYIMP (status.cpp:4890-4895)
         ImperialGuardSkills.PcBonus(sc, b); // SC_HOLY_S (status.cpp:4898-4902)
         MeisterSkills.PcBonus(sc, b); // SC_RUSH_QUAKE2 (status.cpp:4882-4885)
+        // The Sage's endows raise the magic of their element by the level (RENEWAL, status.cpp:4828-4835)
+        foreach (var (type, ele) in new[] { (SageSc.FireWeapon, 3), (SageSc.WindWeapon, 4), (SageSc.WaterWeapon, 1), (SageSc.EarthWeapon, 2) })
+            if (sc.Get(type) is { } endow) b.MagicAtkEle[ele] += endow.Val1;
+        if (sc.Get(BardSc.Fortune) is { } fortune) b.CritAtkRate += 2 * fortune.Val1; // RENEWAL (status.cpp:4863-4866)
         if (sc.Get(ArchBishopSc.LaudaRamus) is { } ramus) b.CritAtkRate += 5 * ramus.Val1; // status.cpp:4861-4862
         if (sc.Get(GuillotineCrossSkills.ScPyrexia) is { Val3: 0 } pyrexia) b.CritAtkRate += pyrexia.Val2;
         if (sc.Get(RuneKnightSc.LuxAnima) is { } lux)
@@ -298,8 +302,14 @@ public static class ThirdJobExtras
         || ShadowCrossSkills.ShortRange(skillId); // SHC_SAVAGE_IMPACT, SHC_FATAL_SHADOW_CROW (battle.cpp:2701-2702)
 
     /// <summary>skill_attack's post-damage switch for the fourth jobs (Charging Pierce counts).</summary>
-    public static void AfterSkillAttack(MapInstance map, Unit src, Unit bl, int skillId, long damage) =>
+    public static void AfterSkillAttack(MapInstance map, Unit src, Unit bl, int skillId, long damage)
+    {
         DragonKnightSkills.AfterAttack(map, src, bl, skillId, damage);
+        // Fire and undead units hit by a Fire Wall cannot be stopped for 2 seconds (skill.cpp:2966-2972)
+        if (skillId == SkillIds.MG_FIREWALL && Battle.Combat.StatusOf(bl) is var st
+            && (st.DefEle == Primitives.ElementType.EleFire || Status.StatusChange.IsUndead(st.Race, st.DefEle, map.Data!.Battle)))
+            bl.EndureTick = map.Now + 2000;
+    }
 
     /// <summary>battle_calc_weapon_final_atk_modifiers' costs on every weapon attack (SC_VIGOR).</summary>
     public static void WeaponCalcCost(MapInstance map, Unit src, Unit? target = null)

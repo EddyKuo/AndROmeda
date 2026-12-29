@@ -60,6 +60,7 @@ Json ClientApp::resource_usage() {
     out.set("caches", Json(Json::Object{{"item_icons", pictures(icons)},
                                         {"skill_icons", pictures(skill_icons)},
                                         {"names", Json(Json::Object{{"count", double(name_images.size())}, {"bytes", double(name_images.weight())}})},
+                                        {"doll_pictures", Json(Json::Object{{"count", double(doll_pictures.size())}, {"bytes", double(doll_pictures.bytes())}})},
                                         {"image_textures", Json(Json::Object{{"count", double(image_textures().size())}, {"bytes", double(image_textures().bytes())}})},
                                         {"emotions", pictures(emotion_frames)},
                                         {"status_icons", pictures(status_pictures)},

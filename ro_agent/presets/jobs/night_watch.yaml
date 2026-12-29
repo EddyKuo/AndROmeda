@@ -41,11 +41,6 @@ buffs:
     sp_above: 30%
     spirits_at_least: 1
     when_status_missing: [無限連鎖]
-  - skill: 專注瞄準           # 四轉，要站著不動。放一次開、再放一次關，所以看狀態
-    use_learned_max: true
-    sp_above: 30%
-    when_status_missing: [專注瞄準]
-
   - skill: 命中率遞增           # 要用掉 4 枚硬幣
     use_learned_max: true
     sp_above: 30%
@@ -82,11 +77,13 @@ attack_skills:
     use_learned_max: true
     sp_above: 20%
     min_safe_hits: 2
-  - skill: 墮落天使           # 擴充職業三轉。跳進怪堆掃一圈，要一顆硬幣
-    use_learned_max: true
-    sp_above: 35%
-    min_safe_hits: 2
-    spirits_at_least: 1
+  # 墮落天使不放：它只是跳過去，兩秒內放的亡命之徒加倍，本身不傷怪。兩招合起來要 1.5 秒，同樣的時間殺戮暗舞打得比較多。
+  # 實測 45 分鐘跳了 64 次，怪都沒少血，還各用掉一枚硬幣。想自己配亡命之徒就把下面幾行前面的 # 拿掉。
+  # - skill: 墮落天使           # 擴充職業三轉。要一顆硬幣
+  #   use_learned_max: true
+  #   sp_above: 35%
+  #   min_safe_hits: 2
+  #   spirits_at_least: 1
   - skill: 殺戮暗舞             # 三轉，以自己為中心 3 格
     use_learned_max: true
     sp_above: 20%

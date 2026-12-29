@@ -1,0 +1,22 @@
+# ro_server's own memorial dungeons; the format is explained in rAthena's db/re/instance_db.yml.
+
+Header:
+  Type: INSTANCE_DB
+  Version: 2
+
+Body:
+  # The trial of the Endless Tower (npc/tower_trial_tw.txt): the maps and floors of rAthena's "Endless Tower" (Id 1),
+  # as a dungeon of its own, so that the original stays as it is.
+  - Id: 9001
+    Name: 無限之塔試煉
+    TimeLimit: 14400
+    Enter:
+      Map: 1@tower
+      X: 50
+      Y: 355
+    AdditionalMaps:
+      2@tower: true
+      3@tower: true
+      4@tower: true
+      5@tower: true
+      6@tower: true

@@ -18,7 +18,9 @@ public sealed partial class GmCommands
         .. from kind in new[] { "common", "heal", "use", "equip", "card" }
            from mob in new[] { "", "_boss", "_mvp" }
            select $"item_rate_{kind}{mob}",
-        "item_rate_mvp",
+        "item_rate_mvp", "item_rate_treasure",
+        // ro_server's own: rathena has no rate for db/map_drops.yml, nor for the drops that a worn item adds
+        RoServer.Core.Data.BattleConfig.MapDropRate, RoServer.Core.Data.BattleConfig.BonusDropRate,
     ];
 
     /// <summary>@exprate / @droprate {&lt;1-MaxRate&gt;}; without a number it shows the rate.</summary>

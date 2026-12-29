@@ -9,15 +9,17 @@ from pathlib import Path
 import pytest
 from town_fakes import Town
 
-from ro_agent.behavior import groups, loot
+from ro_agent.behavior import groups
+from ro_agent.behavior.job_quest import progress
 from ro_agent.behavior.memory import Memory
 from ro_agent.behavior.situation import Situation
-from ro_agent.behavior.town import goods
+from ro_agent.behavior.town import storing
 from ro_agent.config.catalog import JsonCatalog
 from ro_agent.config.loader import FileProfileLoader
 from ro_agent.config.profile import ConfigError, LoadedProfile
 from ro_agent.engine.ports import PlanContext
 from ro_agent.engine.types import ActionKind, Mode, SkillState, SkillTarget
+from ro_agent.rules.bag import BAG_SLOTS
 from ro_agent.rules.keep_table import GROUPS, SELL, STORE
 from ro_agent.rules.worth_table import PAYS
 from ro_agent.sources.mock_town import FIELD, JELLOPY, SPARE_BOW, TownWorld, demo_profile, new_item
@@ -47,7 +49,13 @@ def test_what_is_wrong_is_told(tmp_path: Path, each: str, said: str) -> None:
 
 
 async def trip(
-    monkeypatch: pytest.MonkeyPatch, words: Mapping[str, str], *, stored: int = 0, most: int = 0, **items: object
+    monkeypatch: pytest.MonkeyPatch,
+    words: Mapping[str, str],
+    *,
+    stored: int = 0,
+    most: int = 0,
+    full: bool = False,
+    **items: object,
 ) -> Town:
     """Home once, with ten jellopies in the bag, of which nothing else is said."""
     monkeypatch.setattr(groups, "GROUPS", {"果凍": {JELLOPY: most}})
@@ -59,6 +67,8 @@ async def trip(
         world.bag.append(new_item(100, SPARE_BOW, 2))
         if stored:
             world.stored = [replace(new_item(3, JELLOPY, stored), category="material")]
+        if full:
+            world.storage_max = 0
         # At 76 % of what can be carried, and with room again once the bow is away.
         world.me = replace(world.me, weight=6_100, max_weight=8_000)
 
@@ -104,6 +114,29 @@ async def test_of_some_things_a_number_is_enough(
     assert sold == stored + 10 - left
 
 
+@pytest.mark.parametrize(("stored", "word", "left"), [(120, "sell", 30), (0, "sell", 10), (25, "sell", 30)])
+async def test_what_a_quest_will_ask_for_stays_and_the_rest_is_sold(
+    monkeypatch: pytest.MonkeyPatch, stored: int, word: str, left: int
+) -> None:
+    """Seen live: 201 of a thing were more than the 30 for the quest and came out to be sold; then the storage had none,
+    all 201 went back, and so on each trip."""
+    monkeypatch.setattr(progress, "many_later", lambda s: {JELLOPY: 30})
+    town = await trip(monkeypatch, {"果凍": word}, stored=stored, most=0, clear_storage=True)
+    assert (town.world.has(JELLOPY), town.world.has_stored(JELLOPY)) == (0, left)
+    took, put = (
+        [row for row in town.did(kind) if row["item_id"] == JELLOPY]
+        for kind in (ActionKind.STORAGE_TAKE, ActionKind.STORAGE_PUT)
+    )
+    assert len(took) == (stored > 30) and len(put) <= 1
+
+
+async def test_what_the_storage_has_no_room_for_does_not_keep_the_rest_from_being_sold(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    town = await trip(monkeypatch, {"果凍": "store"}, most=6, full=True)
+    assert (town.world.has(JELLOPY), town.world.has_stored(JELLOPY)) == (6, 0)
+
+
 @pytest.mark.parametrize(("clears", "lot", "left"), [(True, 24, 0), (True, 2, 2), (False, 24, 24)])
 async def test_what_is_to_be_sold_comes_out_of_the_storage(
     monkeypatch: pytest.MonkeyPatch, clears: bool, lot: int, left: int
@@ -115,7 +148,7 @@ async def test_what_is_to_be_sold_comes_out_of_the_storage(
 def test_the_row_of_the_item_goes_before_its_group(tmp_path: Path) -> None:
     items = load(tmp_path, '"@others": sell').settings.items
     assert items.sell_others and items.groups.get(NAME) != "sell"
-    assert goods.LOT_ZENY == 1_000 and loot.BAG_SLOTS == 100
+    assert storing.LOT_ZENY == 1_000 and BAG_SLOTS == 100
 
 
 def test_the_defaults_name_every_group(tmp_path: Path) -> None:

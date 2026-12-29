@@ -23,12 +23,12 @@ say	{*} (^FF0000{*}^000000/100)\n--------------------------------\nKungKung (^FF
 say	[KungKung & {*}]\nKong!	[猜猜 & {*}]\n咚！
 say	[KungKung & {*}]\nKong! Nyang!	[猜猜 & {*}]\n咚！喵！
 say	[KungKung & {*}]\nKong! Nyang! Kong!	[猜猜 & {*}]\n咚！喵！咚！
-say	How would you like to attack?\n \n�� Tip !!\nChoose back: ^FF0000You win if the cat shows the back of its paw.^000000\nChoose palm: ^FF0000You win if the cat shows the palm of its paw.^000000	要怎麼攻擊？\n \n※ 提示！！\n選「手背」：^FF0000貓咪亮出爪背就是你贏。^000000\n選「手掌」：^FF0000貓咪亮出肉球就是你贏。^000000
+say	How would you like to attack?\n \n　 Tip !!\nChoose back: ^FF0000You win if the cat shows the back of its paw.^000000\nChoose palm: ^FF0000You win if the cat shows the palm of its paw.^000000	要怎麼攻擊？\n \n※ 提示！！\n選「手背」：^FF0000貓咪亮出爪背就是你贏。^000000\n選「手掌」：^FF0000貓咪亮出肉球就是你贏。^000000
 menu	Back	手背
 menu	Palm	手掌
 say	Attack was successful.\nYou have slapped the back of KungKung's paw.	攻擊成功。\n你拍中了猜猜的爪背。
 say	Attack has failed.\nKungKung starts attack now.	攻擊失敗。\n換猜猜攻擊。
-say	How would you like to defend?\n \n�� Tip !!\nChoose back: ^FF0000You win if the cat shows the back of its paw.^000000\nChoose palm: ^FF0000You win if the cat shows the palm of its paw.^000000	要怎麼防守？\n \n※ 提示！！\n選「手背」：^FF0000貓咪亮出爪背就是你贏。^000000\n選「手掌」：^FF0000貓咪亮出肉球就是你贏。^000000
+say	How would you like to defend?\n \n　 Tip !!\nChoose back: ^FF0000You win if the cat shows the back of its paw.^000000\nChoose palm: ^FF0000You win if the cat shows the palm of its paw.^000000	要怎麼防守？\n \n※ 提示！！\n選「手背」：^FF0000貓咪亮出爪背就是你贏。^000000\n選「手掌」：^FF0000貓咪亮出肉球就是你贏。^000000
 say	Defending has failed.\nKungKung attacks the back of your hand with its sharp claw.	防守失敗。\n猜猜用尖爪抓了你的手背。
 say	Defending was successful.\nYou can start attack now.	防守成功。\n現在換你攻擊。
 say	[KungKung]\nI lost. It was good game indeed.\nA win would have been better, but I am too busy to look back at the past.	[猜猜]\n我輸了。真是一場好比賽。\n能贏當然更好，但我太忙了，沒空回顧過去。
@@ -90,11 +90,11 @@ say	[Leader]\nYou start with 5 Flag Points, and each time you wave the flag 1 po
 say	[Leader]\nThere's a special rule for this Flag Game. For more thrill, we reduce 1 point if you do not wave your flag for 10 games.	[經紀人]\n這個旗子遊戲有個特別規則。\n為了更刺激，如果你連續10局都不揮旗，就會扣1點。
 say	[Leader]\nYou will get bigger presents as you win with less Flag Points used.	[經紀人]\n用越少旗子點數獲勝，獎品就越豐富。
 say	[Leader]\nCome back anytime if you need more help with the game rules. Our Manager Cat is also available for some help with the game rules.	[經紀人]\n如果還需要了解比賽規則，隨時再來。\n我們的貓咪經理也可以幫你解說比賽規則。
-menu	Debong#gamer	澎澎#gamer
-menu	Seichi#gamer	聰明#gamer
-menu	Libs#gamer	皮皮#gamer
-menu	Row#gamer	愛現#gamer
-menu	YongYong#gamer	暖暖#gamer
+menu	Debong#gamer	澎澎
+menu	Seichi#gamer	聰明
+menu	Libs#gamer	皮皮
+menu	Row#gamer	愛現
+menu	YongYong#gamer	暖暖
 menu	Debong	澎澎
 menu	Seichi	聰明
 menu	Annoying Libs	煩人的皮皮

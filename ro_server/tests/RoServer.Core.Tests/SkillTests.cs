@@ -361,6 +361,25 @@ public sealed class SkillTimingTests
     }
 
     [Fact]
+    public void SwitchingASkillOffCostsNothing() // skill_disable_check (skill.cpp:8320-8322, 9753-9755, 14623)
+    {
+        var env = new SkillEnv();
+        var p = env.AddPlayer(10, 10, out _, job: 6 /* Thief */, baseLv: 50);
+        env.Learn(p, SkillIds.TF_HIDING, 10);
+        var hiding = env.Data.Skills.Get(SkillIds.TF_HIDING)!;
+        int Cost() => env.Run(() => UnitSkill.Requirement(p, hiding, 10)).Sp;
+        Assert.Equal(10, Cost());
+        env.Run(() => p.Character.Sp = 5);
+        Assert.False(env.Run(() => UnitSkill.CheckCastBegin(env.Map, p, hiding, 10)));
+        env.Run(() => StatusChange.ScStart1(env.Map, p, p, Sc.Hiding, 100, 10, 60_000));
+        Assert.True(p.Sc.Has(Sc.Hiding));
+        Assert.Equal(0, Cost());
+        Assert.True(env.Run(() => UnitSkill.CheckCastBegin(env.Map, p, hiding, 10)));
+        var firebolt = env.Data.Skills.Get(SkillIds.MG_FIREBOLT)!; // another skill costs what it did
+        Assert.True(env.Run(() => UnitSkill.Requirement(p, firebolt, 10)).Sp > 0);
+    }
+
+    [Fact]
     public void EveryJobsFullSkillListEncodes()
     {
         // clif_skillinfoblock: safestrncpy(name, skill_get_name(id), NAME_LENGTH) keeps 23 bytes. skill_db has names

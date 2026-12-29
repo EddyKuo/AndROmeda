@@ -1,0 +1,147 @@
+# 伊甸園看板 Base 86–90。數字讀自 npc/re/quests/eden/86-90.txt 和 db/re/quest_db.yml，說明在 docs/5-research/56-eden-quests/563。
+# 看板在大廳二樓（48,175），接和交都在這裡。只給 Base 經驗。十四個可以同時接。
+# 任務只看打了幾隻，不限地圖；map 是免費傳送師到得了、那種怪最多的一張（單眼蟲例外，見那一筆）。
+# 等級離開 86–90 之後，沒打完的任務一去點看板就被刪掉；打完的照給經驗，一次對話收一個，沒有冷卻。
+family: eden
+name: 伊甸園
+script: [npc/re/quests/eden/86-90.txt, npc/re/quests/eden/eden_common.txt]
+join: eden.yaml
+# 看板從大廳 48,16 的傳點上二樓，不進成員房間：eden.yaml 裡寫 door 的那一步不要做，做了就走不回看板。
+door: false
+way_min: 4
+count: 30
+npc: [moc_para01, 48, 175]
+town: prontera
+# 超過等級也收，但是只收打完的；還沒打完就不要去點看板。
+hand_in_level: any
+answers:
+- {zh: 我去討伐。, en: I'll hunt them.}
+each:
+- map: tur_dun01  # 刺尾蜻蜓 25 隻
+  level: 86
+  until: 90
+  quest: 4167
+  again: 4198
+  exp: [76000, 0]
+  answers:
+  - {zh: 烏龜島, en: Turtle Island}
+  - {zh: 刺尾蜻蜓, en: Dragon Tail}
+- map: tur_dun01  # 彈簧兔 25 隻
+  level: 86
+  until: 90
+  quest: 4168
+  again: 4199
+  exp: [82000, 0]
+  answers:
+  - {zh: 烏龜島, en: Turtle Island}
+  - {zh: 彈簧兔, en: Spring Rabbit}
+- map: tur_dun01  # 單眼蟲 15 隻。beach_dun 有 20 隻，但這張可以和刺尾蜻蜓、彈簧兔一起打
+  level: 86
+  until: 90
+  quest: 4169
+  again: 4200
+  exp: [82000, 0]
+  answers:
+  - {zh: 烏龜島, en: Turtle Island}
+  - {zh: 單眼蟲, en: Pest}
+- map: alde_dun04  # 巫婆 57 隻
+  level: 86
+  until: 90
+  quest: 4170
+  again: 4201
+  exp: [72000, 0]
+  answers:
+  - {zh: 鐘塔地下, en: Clock Tower Dungeon}
+  - {zh: 巫婆, en: Bathory}
+- map: c_tower3  # 鐘怪 109 隻
+  level: 86
+  until: 90
+  quest: 4171
+  again: 4202
+  exp: [76000, 0]
+  answers:
+  - {zh: 鐘塔地下, en: Clock Tower Dungeon}
+  - {zh: 鐘怪, en: Alarm}
+- map: mosk_dun03  # 芭芭亞卡 68 隻
+  level: 86
+  until: 90
+  quest: 4172
+  again: 4203
+  exp: [72000, 0]
+  answers:
+  - {zh: 擴充城鎮, en: Expansion Towns}
+  - {zh: 芭芭亞卡, en: Baba Yaga}
+- map: lou_dun02  # 妖君 56 隻
+  level: 86
+  until: 90
+  quest: 4173
+  again: 4204
+  exp: [117000, 0]
+  exp_late: [78000, 0]  # 等級離開範圍才交只有這麼多，腳本兩處的數字不同
+  answers:
+  - {zh: 擴充城鎮, en: Expansion Towns}
+  - {zh: 妖君, en: Yao Jun}
+- map: ama_dun01  # 武士火槍兵 63 隻
+  level: 86
+  until: 90
+  quest: 4174
+  again: 4205
+  exp: [82000, 0]
+  answers:
+  - {zh: 擴充城鎮, en: Expansion Towns}
+  - {zh: 武士火槍兵, en: Firelock Soldier}
+- map: gon_dun01  # 拉鏈熊 33 隻
+  level: 86
+  until: 90
+  quest: 4175
+  again: 4206
+  exp: [120000, 0]
+  exp_late: [80000, 0]  # 等級離開範圍才交只有這麼多，腳本兩處的數字不同
+  answers:
+  - {zh: 擴充城鎮, en: Expansion Towns}
+  - {zh: 拉鏈熊, en: Zipper Bear}
+- map: gef_fild06  # 畢帝特地龍 158 隻
+  level: 86
+  until: 90
+  quest: 4176
+  again: 4207
+  exp: [72000, 0]
+  answers:
+  - {zh: 其他地區, en: Other Regions}
+  - {zh: 畢帝特地龍, en: Ground Petite}
+- map: lhz_fild01  # 草精 170 隻
+  level: 86
+  until: 90
+  quest: 4177
+  again: 4208
+  exp: [72000, 0]
+  answers:
+  - {zh: 其他地區, en: Other Regions}
+  - {zh: 草精, en: Rafflesia}
+- map: ein_fild04  # 毒液魔 124 隻
+  level: 86
+  until: 90
+  quest: 4178
+  again: 4209
+  exp: [72000, 0]
+  answers:
+  - {zh: 其他地區, en: Other Regions}
+  - {zh: 毒液魔, en: Venomous}
+- map: ein_dun01  # 礦工魔 70 隻
+  level: 86
+  until: 90
+  quest: 4179
+  again: 4210
+  exp: [86000, 0]
+  answers:
+  - {zh: 其他地區, en: Other Regions}
+  - {zh: 礦工魔, en: Pitman}
+- map: hu_fild05  # 黃諾博斯 130 隻
+  level: 86
+  until: 90
+  quest: 4180
+  again: 4211
+  exp: [80000, 0]
+  answers:
+  - {zh: 其他地區, en: Other Regions}
+  - {zh: 黃諾博斯, en: Yellow Novus}

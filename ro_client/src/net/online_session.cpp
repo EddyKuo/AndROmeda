@@ -71,6 +71,15 @@ RO_ONLINE_HANDLER(Online::on_zc_npcack_mapmove) {
     window_data.drop_pick();
     equip_misc.drop_make();
     shops_inv.drop_store(); // a plugin would take it for a shop that can still be bought from
+    mail_refine.refine_drop(); // rathena pc_setpos: sd->state.refineui_open = false
+    const bool storage_was_open = storage_open_;
+    if (storage_was_open) {
+        // rathena unit_remove_map_pc: storage_flag = 0 without ZC_CLOSE_STORE. What is asked of it afterwards is dropped
+        // without a word. (A trade is cancelled with a packet: trade_tradecancel.)
+        storage_open_ = false;
+        ++storage_version_;
+        if (feed) tap().storage_closed();
+    }
     if (!cutin.image.empty()) {
         cutin.image.clear();
         ++cutin_version;
@@ -118,6 +127,9 @@ RO_ONLINE_HANDLER(Online::on_zc_npcack_mapmove) {
     // The client has loaded the map: rathena now spawns the hero and
     // sends everything in sight (clif_parse_LoadEndAck).
     send(encode_actor_init());
+    // rathena leaves the storage open behind a warp while the menu of Teleport is up (unit_remove_map_pc, menuskill_id);
+    // clif_parse_CloseKafra does nothing when it is closed already.
+    if (storage_was_open) send(encode_storage_close());
     social.map_loaded(); // social: CZ_BLOCKING_PLAY_CANCEL
     initialized_ = true;
     next_time_sync_ = ro::net::Clock::now();

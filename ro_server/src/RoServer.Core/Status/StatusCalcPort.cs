@@ -11,10 +11,9 @@
 //   4287-4310, MaxHP/SP bonuses 3533-3546, rates 4405-4475 and 4574-4596, RENEWAL MATK 6283-6365,
 //   RE ASPD rate 6405-6413, bAddMaxWeight 3677.
 // Not ported yet (each listed so a test can name what is missing):
-//   status-change scripts; OnEquip scripts on login (SCO_FIRST);
+//   OnEquip scripts on login (SCO_FIRST);
 // Random option scripts (status.cpp:4147-4185) run after the cards: RunOptionScripts, item_randomopt_db.yml.
 //   itemdb_isNoEquip map restrictions; IG_THROWABLE ammo; the "calculating" re-entry abort;
-//   skill passives other than AC_OWL, AC_VULTURE (range), TF_MISS and MC_INCCARRY;
 //   status changes other than those of StatusChangeCalc (M6-1);
 //   forged weapons; Super Novice bonuses;
 //   riding. 4th-job trait stats are below; max AP is Status/ApPort.cs.
@@ -87,6 +86,9 @@ public sealed class StatusCalcPort(JobDb jobs, ItemDb items, RefineDb refine, Ba
     /// <summary>enchantgrade.yml: the refine bonus of graded weapons (status.cpp:3932-3937, 3960-3962, 3979-3981). Set by GameData.Load.</summary>
     public EnchantGradeDb? EnchantGrades { get; set; }
 
+    /// <summary>status.yml: the scripts of the running statuses (foods, potions, event buffs); null runs none.</summary>
+    public StatusDb? Statuses { get; set; }
+
     /// <summary>item_randomopt_db.yml: the scripts of the random options on worn items; null runs none.</summary>
     public RandomOptionDb? RandomOptions { get; set; }
 
@@ -152,6 +154,22 @@ public sealed class StatusCalcPort(JobDb jobs, ItemDb items, RefineDb refine, Ba
             }
         }
     }
+
+    // Ported from rathena src/map/status.cpp:4187-4201 (commit 1c33058), GPL-3.0
+    /// <summary>
+    /// The item script of SC_ITEMSCRIPT (val1 = the item), then the Script of every running status in status.yml: STR to LUK
+    /// foods, HIT / FLEE foods, ATK and MATK potions, the speed potions, the element armours, the life potions ... 168 in all.
+    /// </summary>
+    private void RunStatusScripts(Player p, StatusData s)
+    {
+        if (Scripts is null || p.Sc.Empty) return;
+        if (p.Sc.Get(ScItemScript) is { } sce && items.Get(sce.Val1) is { } item) RunScript(p, s, item, null, LrFlag.None);
+        if (Statuses is null) return;
+        foreach (var e in p.Sc.All.ToList())
+            if (Statuses.Get(e.Type)?.Script is { } script) RunScript(p, s, script, null, LrFlag.None);
+    }
+
+    internal const int ScItemScript = 289; // SC_ITEMSCRIPT (status.hpp)
 
     private void RunScript(Player p, StatusData s, ItemData d, InventoryItem? equip, LrFlag lr, int cardId = 0, uint comboPos = 0)
     {
@@ -306,6 +324,7 @@ public sealed class StatusCalcPort(JobDb jobs, ItemDb items, RefineDb refine, Ba
         }
 
         RunOptionScripts(p, s, eqIndex); // random options (status.cpp:4147-4185)
+        RunStatusScripts(p, s); // foods, potions and the other scripted statuses (status.cpp:4187-4201)
 
         // pc_bonus_script (status.cpp:4203): the bonus_script entries of the player (Status/BonusScripts.cs)
         foreach (var bonus in BonusScripts.Items(p)) RunScript(p, s, bonus, null, LrFlag.None);
@@ -371,17 +390,25 @@ public sealed class StatusCalcPort(JobDb jobs, ItemDb items, RefineDb refine, Ba
         // status.cpp:3527, 3578: transcendent classes and the primary 4th jobs (pc_is_primary_fourth) get +25%
         var upper = job is not null && ((job.MapId & JobDb.JoblUpper) != 0 || jobs.IsPrimaryFourth(job.MapId));
         s.MaxHp = MaxHp(c, job, s.Vit, b, upper, tkRanker, Skills.SkillTree.Check(p, Skills.SkillIds.CR_TRUST) * 200
-            + Skills.ThirdJobHooks2.MaxHpFix(p.Sc) // status.cpp:3150-3151; Earth Insignia, SC_SOLID_SKIN_OPTION (3170-3175)
-            + Skills.SummonerSkills.MaxHpFix(p)); // SU_SPRITEMABLE, SU_POWEROFSEA (status.cpp:3152-3158)
-        s.MaxHp += (int)(s.MaxHp * StatusChangeCalc.MaxHpRate(p.Sc) / 100.0); // status bonus rate (Deluge)
+            + StatusChangeCalc.MaxHpFix(p.Sc) + Skills.ThirdJobHooks2.MaxHpFix(p.Sc) // status.cpp:3150-3151; Earth Insignia, SC_SOLID_SKIN_OPTION (3170-3175)
+            + Skills.SummonerSkills.MaxHpFix(p) // SU_SPRITEMABLE, SU_POWEROFSEA (status.cpp:3152-3158)
+            + NoviceMaxFix(p, 350, 250) // NV_BREAKTHROUGH, NV_TRANSCENDENCE (status.cpp:3159-3162)
+            + (ClanStatus(p.Sc) ? 30 : 0), // SC_*CLAN (status.cpp:3178-3185)
+            StatusChangeCalc.MaxHpRate(p.Sc));
         if (conf.Get("hp_rate", 100) != 100) s.MaxHp = (int)(conf.Get("hp_rate", 100) * (s.MaxHp / 100.0));
         var hpCap = c.BaseLevel < 100 ? conf.Get("max_hp_lv99", 330000) : c.BaseLevel < 151 ? conf.Get("max_hp_lv150", 660000) : conf.Get("max_hp", 1100000);
         s.MaxHp = Math.Clamp(s.MaxHp, 1, hpCap);
         s.MaxSp = MaxSp(c, job, s.Int, b, upper, tkRanker, Skills.SoulLinkerSkills.MaxSpFix(p) + Skills.SummonerSkills.MaxSpFix(p)
             + (Skills.SkillTree.Check(p, Skills.RangerSkills.RA_RESEARCHTRAP) is var rt and > 0 ? 200 + 20 * rt : 0)
-            + 30 * Skills.SkillTree.Check(p, Skills.MinstrelSkills.WM_LESSON)) // SL_KAINA, RA_RESEARCHTRAP, WM_LESSON, SU_SPRITEMABLE, SU_POWEROFSEA (status.cpp:3310-3322)
-            + Skills.ThirdJobHooks2.MaxSpFix(p.Sc); // Earth Insignia lv 3 (status.cpp:3334-3335)
-        s.MaxSp += (int)(s.MaxSp * (Skills.BardSkills.MaxSpRate(p.Sc) + Skills.ThirdJobExtras.MaxSpRate(p.Sc) + Skills.ThirdJobHooks2.MaxSpRate(p.Sc) + Skills.HighPriestSkills.MaxSpRate(p) + Skills.PaladinSkills.MaxSpRate(p.Sc)) / 100.0); // + SC_MELODYOFSINK // SC_SERVICE4U, SC_RAISINGDRAGON (status.cpp:3371-3373)
+            + NoviceMaxFix(p, 30, 50) // NV_BREAKTHROUGH, NV_TRANSCENDENCE (status.cpp:3323-3326)
+            + (ClanStatus(p.Sc) ? 10 : 0) // SC_*CLAN (status.cpp:3336-3343)
+            + 30 * Skills.SkillTree.Check(p, Skills.MinstrelSkills.WM_LESSON) // SL_KAINA, RA_RESEARCHTRAP, WM_LESSON, SU_SPRITEMABLE, SU_POWEROFSEA (status.cpp:3310-3322)
+            + (p.Sc.Get(StatusChangeCalc.ScIncMsp)?.Val1 ?? 0) // SC_INCMSP (status.cpp:3332-3333)
+            + Skills.ThirdJobHooks2.MaxSpFix(p.Sc), // Earth Insignia lv 3 (status.cpp:3334-3335)
+            Skills.BardSkills.MaxSpRate(p.Sc) + Skills.BardSkills.LessonSpRate(p) // SC_SERVICE4U, SC_NIBELUNGEN, the lessons (3355-3362, 3373)
+            + Skills.ThirdJobExtras.MaxSpRate(p.Sc) // SC_RAISINGDRAGON, SC_LUXANIMA (3371-3378)
+            + Skills.ThirdJobHooks2.MaxSpRate(p.Sc) // SC_MELODYOFSINK (3381-3382)
+            + Skills.HighPriestSkills.MaxSpRate(p) + Skills.PaladinSkills.MaxSpRate(p.Sc)); // HP_MEDITATIO, HW_SOULDRAIN, SC_INCMSPRATE
         if (conf.Get("sp_rate", 100) != 100) s.MaxSp = (int)(conf.Get("sp_rate", 100) * (s.MaxSp / 100.0));
         s.MaxSp = Math.Clamp(s.MaxSp, 1, conf.Get("max_sp", 1000000));
         s.MaxAp = ApPort.MaxAp(c, job, b, conf); // ----- AP MAX CALCULATION ----- (status.cpp:4373-4379)
@@ -432,6 +459,7 @@ public sealed class StatusCalcPort(JobDb jobs, ItemDb items, RefineDb refine, Ba
         b.MatkRate += Skills.ClownSkills.MatkRate(p.Sc); // SC_INCMATKRATE (status.cpp:4939-4940)
         Skills.SummonerSkills.PcBonus(p, b); // SU_POWEROFLAND, SC_SHRIMP, SC_CATNIPPOWDER (status.cpp:4933-4938, 4943-4944)
         Rate(ref b.MatkRate);
+        WeaponPassives(p, s, b);
         // Skill passives (status.cpp:4485-4518): AC_VULTURE bow range (Renewal: no HIT), TF_MISS flee
         if (Skills.SkillTree.Check(p, Skills.SkillIds.AC_VULTURE) is var vulture and > 0 && s.Weapon == WBow) s.Rhw.Range += vulture;
         // Anti-element (status.cpp:4678-4681)
@@ -495,6 +523,11 @@ public sealed class StatusCalcPort(JobDb jobs, ItemDb items, RefineDb refine, Ba
             Skills.HighWizardSkills.MagicPowerMatk(p.Sc, ref matkMin, ref matkMax); // SC_MAGICPOWER (status.cpp:6330-6334)
             matkMin += b.Ematk + b.EmatkHidden;
             matkMax += b.Ematk + b.EmatkHidden;
+            if (Skills.SkillTree.Check(p, NvTranscendence) is var trans and > 0) // status.cpp:7432-7435
+            {
+                matkMin += 15 * trans + (trans > 4 ? 25 : 0);
+                matkMax += 15 * trans + (trans > 4 ? 25 : 0);
+            }
             matkMin = StatusChangeCalc.PseudoBuffMatk(p.Sc, matkMin); // status.cpp:6351-6352
             matkMax = StatusChangeCalc.PseudoBuffMatk(p.Sc, matkMax);
             if (b.MatkRate != 100) { matkMin = matkMin * b.MatkRate / 100; matkMax = matkMax * b.MatkRate / 100; }
@@ -510,11 +543,16 @@ public sealed class StatusCalcPort(JobDb jobs, ItemDb items, RefineDb refine, Ba
         var aspdVal = riding ? -(50 - 10 * Skills.SkillTree.Check(p, Skills.SkillIds.KN_CAVALIERMASTERY)) : 0;
         if (!riding && ridingDragon) aspdVal = -(25 - 5 * Skills.SkillTree.Check(p, Skills.RuneKnightSkills.RK_DRAGONTRAINING)); // status.cpp:2396-2397
         aspdVal += Skills.TaekwonSkills.DevilAspd(jobs, p); // SG_DEVIL (status.cpp:2390-2391)
+        if (s.Weapon == WBook && Skills.SkillTree.Check(p, Skills.SkillIds.SA_ADVANCEDBOOK) is var study and > 0) aspdVal += (study - 1) / 2 + 1; // 2388-2389
+        if (HasGun(s) && Skills.SkillTree.Check(p, Skills.GunslingerSkills.GS_SINGLEACTION) is var single and > 0) aspdVal += (single + 1) / 2; // 2392-2393
         var aspd = job is null ? 0 : BaseAspd(s, job, StatusChangeCalc.AspdFixed(p.Sc) + aspdVal);
         var amotion = aspd; // aspd_rate 1000 without skills or status changes
         // status.cpp:6398-6400 (RENEWAL_ASPD): casting with SA_FREECAST slows the attack
         if (Skills.SageSkills.FreeCastLevel(p) is var freeCast and > 0) amotion = amotion * 5 * (freeCast + 10) / 100;
-        amotion += Math.Max(195 - amotion, 2) * (b.AspdRate2 + StatusChangeCalc.AspdBonus(p.Sc)) / 100; // RE ASPD % modifier (bAspdRate, SC_INCREASEAGI)
+        // status.cpp:8352-8360: these two passives sit in status_calc_aspd, which returns 0 while the player has no status at all
+        var aspdPassive = p.Sc.Empty ? 0
+            : Skills.SkillTree.Check(p, Skills.SkillIds.BA_MUSICALLESSON) + Skills.SkillTree.Check(p, Skills.SkillIds.RG_PLAGIARISM);
+        amotion += Math.Max(195 - amotion, 2) * (b.AspdRate2 + StatusChangeCalc.AspdBonus(p.Sc) + aspdPassive) / 100; // RE ASPD % modifier (bAspdRate, SC_INCREASEAGI)
         amotion = 2000 - amotion * 10;
         amotion += b.AspdAdd; // bAspd
         amotion -= Skills.ThirdJobExtras.FixAspd(p.Sc); // status_calc_fix_aspd (status.cpp:8385-8386)
@@ -534,7 +572,9 @@ public sealed class StatusCalcPort(JobDb jobs, ItemDb items, RefineDb refine, Ba
             : p.Sc.Has(Sc.AllRiding) ? conf.Get("rental_mount_speed_boost", 25) : 0;
         var madoSpeed = Skills.MechanicSkills.MadoSpeed(p, s.Speed); // status.cpp:8028-8039: other statuses do not change it
         s.Speed = StatusChangeCalc.Speed(p.Sc, s.Speed, mountHaste, Skills.SkillTree.Check(p, Skills.SkillIds.RG_TUNNELDRIVE),
-            castRate: Skills.SageSkills.CastSpeedRate(p), itemSpeed: b.SpeedRate + b.SpeedAddRate); // status_calc_speed
+            castRate: Skills.SageSkills.CastSpeedRate(p), itemSpeed: b.SpeedRate + b.SpeedAddRate, // status_calc_speed
+            passiveHaste: jobs.IsJob(mapId, JobDb.SecondMask, "ASSASSIN") ? Skills.SkillTree.Check(p, Skills.SkillIds.TF_MISS) : 0, // status.cpp:8155-8156
+            danceSlow: Skills.BardSkills.DanceSlow(p));
         if (madoSpeed > 0) s.Speed = madoSpeed;
 
         // ---- weight (status.cpp:3663, 3677 bAddMaxWeight) ----
@@ -543,9 +583,47 @@ public sealed class StatusCalcPort(JobDb jobs, ItemDb items, RefineDb refine, Ba
         if (riding && Skills.SkillTree.Check(p, Skills.SkillIds.KN_RIDING) > 0) s.MaxWeight += 10000; // status.cpp:3680-3681
         else if (ridingDragon) s.MaxWeight += 5000 + 2000 * Skills.SkillTree.Check(p, Skills.RuneKnightSkills.RK_DRAGONTRAINING); // status.cpp:3682-3683
         s.MaxWeight += Skills.TaekwonSkills.KnowledgeWeight(p.Sc, s.MaxWeight); // SC_KNOWLEDGE (status.cpp:3684-3685)
+        s.MaxWeight += 2000 * Skills.SkillTree.Check(p, 681); // ALL_INCCARRY (status.cpp:3686-3687)
         Skills.ThirdJobHooks2.CalcPlayer(p, s, weight: true); // Mado Gear + 15000 (status.cpp:3688-3689)
         s.Weight = p.Inventory.Sum(i => (items.Get(i.NameId)?.Weight ?? 0) * i.Amount);
         return s;
+    }
+
+    private const int NvBreakthrough = 5075, NvTranscendence = 5077; // skill.hpp
+
+    /// <summary>The flat Max HP / SP of NV_BREAKTHROUGH and NV_TRANSCENDENCE: perLevel a level and more at level 5.</summary>
+    // Ported from rathena src/map/status.cpp:3159-3162, 3323-3326 (commit 1c33058), GPL-3.0
+    private static int NoviceMaxFix(Player p, int perLevel, int atFive)
+    {
+        int Of(int lv) => lv > 0 ? perLevel * lv + (lv > 4 ? atFive : 0) : 0;
+        return Of(Skills.SkillTree.Check(p, NvBreakthrough)) + Of(Skills.SkillTree.Check(p, NvTranscendence));
+    }
+
+    /// <summary>One of the four clans' statuses with Max HP and SP (SC_SWORDCLAN .. SC_CROSSBOWCLAN).</summary>
+    private static bool ClanStatus(StatusChanges sc) => !sc.Empty && (sc.Has(659) || sc.Has(660) || sc.Has(661) || sc.Has(662));
+
+    private static bool HasGun(StatusData s) => s.Weapon is >= WRevolver and <= WGrenade;
+
+    // Ported from rathena src/map/status.cpp:4491-4498, 4529-4533, 4694-4707 (commit 1c33058), GPL-3.0
+    /// <summary>HIT, range and critical passives of the guns, dances and maces, and AB_EUCHARISTICA.</summary>
+    private static void WeaponPassives(Player p, StatusData s, BonusState b)
+    {
+        if (HasGun(s))
+        {
+            s.Hit += 2 * Skills.SkillTree.Check(p, Skills.GunslingerSkills.GS_SINGLEACTION);
+            if (Skills.SkillTree.Check(p, Skills.GunslingerSkills.GS_SNAKEEYE) is var eye and > 0) { s.Hit += eye; s.Rhw.Range += eye; }
+        }
+        s.Cri += 10 * Skills.SkillTree.Check(p, Skills.SkillIds.DC_DANCINGLESSON);
+        if (s.Weapon is WMace or W2hMace) s.Cri += 10 * Skills.SkillTree.Check(p, Skills.SkillIds.PR_MACEMASTERY);
+        if (Skills.SkillTree.Check(p, 2049) is var euch and > 0) // AB_EUCHARISTICA: RC_DEMON 6, ELE_DARK 7
+        {
+            b.RightWeapon.AddRace[6] += euch; // left_cardfix_to_right: yes (player.conf), so only the right hand
+            b.RightWeapon.AddEle[7] += euch;
+            b.MagicAddRace[6] += euch;
+            b.MagicAddEle[7] += euch;
+            b.SubRace[6] += euch;
+            b.SubEle[7] += euch;
+        }
     }
 
     private static int Cap(int v) => Math.Clamp(v, 0, ushort.MaxValue);
@@ -588,7 +666,7 @@ public sealed class StatusCalcPort(JobDb jobs, ItemDb items, RefineDb refine, Ba
             ? s.Dex * s.Dex / 7.0f + s.Agi * s.Agi * 0.5f
             : s.Dex * s.Dex / 5.0f + s.Agi * s.Agi * 0.5f;
         temp = (float)(Math.Sqrt(temp) * 0.25f) + 196;
-        // status_calc_aspd(sd, &sd->sc, true) + val (riding and SG_DEVIL are in fixedBonus; SA_ADVANCEDBOOK / GS_SINGLEACTION not ported)
+        // status_calc_aspd(sd, &sd->sc, true) + val (riding, SG_DEVIL, SA_ADVANCEDBOOK and GS_SINGLEACTION are in fixedBonus)
         return (int)(temp + (float)fixedBonus * s.Agi / 200) - Math.Min(aspd, 200);
     }
 
@@ -606,7 +684,7 @@ public sealed class StatusCalcPort(JobDb jobs, ItemDb items, RefineDb refine, Ba
         s.Int + s.Int / 2 + s.Dex / 5 + s.Luk / 3 + level / 4 + 5 * s.Spl; // status.cpp:2571, 2590 (BL_PC)
 
     // Ported from rathena src/map/status.cpp:3511-3548 (commit 1c33058), GPL-3.0
-    private static int MaxHp(CharacterRow c, JobInfo? job, int vit, BonusState b, bool upper, bool tkRanker, int skillFix = 0)
+    private static int MaxHp(CharacterRow c, JobInfo? job, int vit, BonusState b, bool upper, bool tkRanker, int skillFix, int rate)
     {
         if (job is null) return 1;
         var level = Math.Max(c.BaseLevel, (short)1) - 1;
@@ -617,11 +695,12 @@ public sealed class StatusCalcPort(JobDb jobs, ItemDb items, RefineDb refine, Ba
         dmax += b.ParamEquip[2]; // VIT from equipment gives +1 HP each
         dmax += b.Hp + skillFix; // status_get_hpbonus STATUS_BONUS_FIX (CR_TRUST; other skills not ported)
         dmax += dmax * (b.HpRate - 100) / 100; // status_get_hpbonus_equip; item and SC rates not ported
+        dmax += (long)(dmax * Math.Max(rate, -100) / 100); // status_get_hpbonus STATUS_BONUS_RATE, "Aegis accuracy" (3540-3541)
         return Math.Max(1, (int)Math.Max(dmax, 1.0));
     }
 
     // Ported from rathena src/map/status.cpp:3557-3594 (commit 1c33058), GPL-3.0
-    private static int MaxSp(CharacterRow c, JobInfo? job, int @int, BonusState b, bool upper, bool tkRanker, int skillFix = 0)
+    private static int MaxSp(CharacterRow c, JobInfo? job, int @int, BonusState b, bool upper, bool tkRanker, int skillFix, int rate)
     {
         if (job is null) return 1;
         var level = Math.Max(c.BaseLevel, (short)1) - 1;
@@ -632,6 +711,7 @@ public sealed class StatusCalcPort(JobDb jobs, ItemDb items, RefineDb refine, Ba
         dmax += b.ParamEquip[3]; // INT from equipment gives +1 SP each
         dmax += b.Sp + skillFix; // status_get_spbonus STATUS_BONUS_FIX
         dmax += dmax * (b.SpRate - 100) / 100;
+        dmax += (long)(dmax * Math.Max(rate, -100) / 100); // status_get_spbonus STATUS_BONUS_RATE
         return Math.Max(1, (int)Math.Max(dmax, 1.0));
     }
 

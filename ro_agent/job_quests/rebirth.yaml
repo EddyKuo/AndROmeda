@@ -97,7 +97,7 @@ steps:
   answers:
   - {zh: 捐款。, en: Donate.}
   told:                  # 已經捐過的人只會聽到第二句，不會再付一次
-  - {zh: 你的捐款會用在有意義的地方, en: Thank you, your donation will be used for a good cause., order: 2}
+  - {zh: 你的捐款會用在有意義的地方, en: "Thank you, your donation will be used for a good cause.", order: 2}
   - {zh: 再次感謝你慷慨捐款, en: "Once again, thank you for your generous donation.", order: 2}
   next: {order: 2}
   source: valkyrie.txt:215-260

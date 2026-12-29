@@ -6,14 +6,16 @@ from dataclasses import replace
 
 from ro_agent.behavior import company
 from ro_agent.behavior.memory import WAITING, Memory, near
-from ro_agent.behavior.monsters import Assessed, map_key, rally_cell
+from ro_agent.behavior.monsters import Assessed, rally_cell
 from ro_agent.behavior.movement import crosses_avoid_zone, has_just_moved, is_barred, stand_up, text, walk
-from ro_agent.behavior.sights import LEADER_LOST, cell_of, is_elsewhere, leader_of
 from ro_agent.behavior.situation import Halt, Hold, Outcome, Situation
 from ro_agent.behavior.stand import stand
+from ro_agent.engine.leader import LEADER_LOST, cell_of, is_elsewhere, leader_of
 from ro_agent.engine.ports import PlanContext
 from ro_agent.engine.types import ActionKind, Cell, PartyMember, Priority, Ticket
+from ro_agent.rules import map_names
 from ro_agent.rules.geometry import square_distance, towards
+from ro_agent.rules.names import map_key
 
 MAX_REFUSALS = 3
 # Farther than this, or with a wall between us, the way is not a straight line: the host finds it.
@@ -49,7 +51,7 @@ def to_the_leaders_map(s: Situation) -> Outcome:
         return None if _stands(s) else company.follow_over(s, leader)
     if going is not None:
         if leader is not None and away and map_key(going.args.get("map")) == map_key(leader.map):
-            return Hold(f"前往隊長所在的 {leader.map}")
+            return Hold(f"前往隊長所在的{map_names.told(leader.map)}")
         if leader is not None and not away and _still_there(s, leader, going):
             return Hold(f"走向{leader.name}")
         if s.waiting(ActionKind.CANCEL_NAVIGATION) is not None:
@@ -66,13 +68,15 @@ def to_the_leaders_map(s: Situation) -> Outcome:
     if s.locked(ActionKind.NAVIGATE) is not None:
         return Hold("上一次導航的結果不明，先不重送")
     if s.memory.refused_times("navigate") >= MAX_REFUSALS:
-        return Halt(LEADER_LOST, f"隊長在 {leader.map}，連續 {MAX_REFUSALS} 次走不過去")
+        return Halt(LEADER_LOST, f"隊長在{map_names.told(leader.map)}，連續 {MAX_REFUSALS} 次走不過去")
     if (refused := s.memory.why_suspended("navigate")) is not None:
-        return Hold(f"隊長在 {leader.map}，稍後再試：{refused}")
+        return Hold(f"隊長在{map_names.told(leader.map)}，稍後再試：{refused}")
     if s.me.sitting:
         return stand_up(s, "隊長換了地圖", Priority.MOVE)
     # On another map the server tells the map alone: 0, 0 is anywhere on it.
-    return _travel(s, leader, leader.cell or (0, 0), f"隊長在 {leader.map}，自己在 {s.me.map}")
+    return _travel(
+        s, leader, leader.cell or (0, 0), f"隊長在{map_names.told(leader.map)}，自己在{map_names.told(s.me.map)}"
+    )
 
 
 def _travel(s: Situation, leader: PartyMember, cell: Cell, why: str) -> Outcome:
@@ -81,7 +85,7 @@ def _travel(s: Situation, leader: PartyMember, cell: Cell, why: str) -> Outcome:
         ActionKind.NAVIGATE,
         {"map": where, "x": cell[0], "y": cell[1], "max_zeny": 0},
         Priority.MOVE,
-        f"跟隨{leader.name}到 {where}",
+        f"跟隨{leader.name}到{map_names.told(where)}",
         why,
         s.where("party_follow", "enabled"),
     )
@@ -90,7 +94,7 @@ def _travel(s: Situation, leader: PartyMember, cell: Cell, why: str) -> Outcome:
 def _still_there(s: Situation, leader: PartyMember, going: Ticket) -> bool:
     """A journey on this map still ends near the leader, and is still needed."""
     cell, me = cell_of(leader, s.frame), s.me.cell
-    if cell is None or me is None or map_key(going.args.get("map")) != map_key(s.me.map):
+    if cell is None or me is None or map_key(going.args.get("map")) != s.here:
         return False
     goal = (going.args.get("x", 0), going.args.get("y", 0))
     # A long way off, the leader may walk about for a while before another way is worth the stop.

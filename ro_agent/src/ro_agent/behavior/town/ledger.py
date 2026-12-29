@@ -23,7 +23,12 @@ _NAMES = {
     ActionKind.REPAIR: "修理",
     ActionKind.STORAGE_PUT: "存倉",
     ActionKind.STORAGE_TAKE: "領倉",
+    ActionKind.REFINE_DO: "精煉",
+    ActionKind.BARTER_BUY: "兌換",
+    ActionKind.CARD_INSERT: "插卡",
 }
+# The argument that says what is used up.
+_USED = {ActionKind.REFINE_DO: "material", ActionKind.CARD_INSERT: "card_item_id"}
 
 
 def settle(s: Situation) -> Outcome:
@@ -75,14 +80,17 @@ def _shows(check: Check, now: Snapshot) -> bool:
     ticket, before = check.ticket, check.before
     if ticket.kind is ActionKind.REPAIR:
         return not now.damaged
-    changes = _amounts(ticket)
-    if ticket.kind in (ActionKind.SHOP_BUY, ActionKind.STORAGE_TAKE):
+    changes = amounts_of(ticket)
+    if (used := ticket.args.get(_USED.get(ticket.kind, ""))) is not None:
+        # However it has ended, that is gone.
+        return isinstance(used, int) and now.bag.get(used, 0) < before.bag.get(used, 0)
+    if ticket.kind in (ActionKind.SHOP_BUY, ActionKind.STORAGE_TAKE, ActionKind.BARTER_BUY):
         return all(now.bag.get(i, 0) >= before.bag.get(i, 0) + amount for i, amount in changes.items())
     return all(now.bag.get(i, 0) <= before.bag.get(i, 0) - amount for i, amount in changes.items())
 
 
-def _amounts(ticket: Ticket) -> dict[int, int]:
-    rows = ticket.args.get("items")
+def amounts_of(ticket: Ticket) -> dict[int, int]:
+    rows = ticket.args.get("items") or ticket.args.get("rows")
     found: dict[int, int] = {}
     for row in rows if isinstance(rows, list | tuple) else (ticket.args,):
         item_id, amount = row.get("item_id"), row.get("amount")

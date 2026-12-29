@@ -62,7 +62,9 @@ std::size_t PartialsDb::load(const std::filesystem::path& file) {
         }
         const auto get = [&](std::size_t i) -> std::string { return i < f.size() ? f[i] : std::string{}; };
         if (f[0] == "item") {
-            Item item{int(to_u32(get(2))), get(3), get(4), get(5), get(6), get(7), get(8)};
+            // "(null)": what twRO's table has for an item without a name.
+            const auto name = [&](std::size_t i) { return get(i) == "(null)" ? std::string{} : std::string(get(i)); };
+            Item item{int(to_u32(get(2))), name(3), get(4), get(5), name(6), get(7), get(8)};
             items_[to_u32(get(1))] = std::move(item);
         } else if (f[0] == "map") {
             maps_[map_stem_lower(get(1))] = {get(2) == "1", get(3), get(4), get(5), get(6)};
@@ -74,6 +76,8 @@ std::size_t PartialsDb::load(const std::filesystem::path& file) {
             }
         } else if (f[0] == "process") {
             process_[to_u32(get(1))] = get(2);
+        } else if (f[0] == "option") {
+            options_[to_u32(get(1))] = get(2);
         } else {
             continue;
         }
@@ -91,6 +95,11 @@ const PartialsDb::Item* PartialsDb::item(std::uint32_t id) const {
 const PartialsDb::MapSign* PartialsDb::map(const std::string& name) const {
     const auto found = maps_.find(map_stem_lower(name));
     return found == maps_.end() ? nullptr : &found->second;
+}
+
+std::string PartialsDb::option(int index) const {
+    const auto found = options_.find(std::uint32_t(index));
+    return found == options_.end() ? std::string{} : found->second;
 }
 
 const std::string* PartialsDb::process(std::uint32_t item) const {

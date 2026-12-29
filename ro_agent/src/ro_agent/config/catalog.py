@@ -21,7 +21,6 @@ from typing import Any
 from ro_agent.config.profile import Resolved
 from ro_agent.config.values import Ref
 
-DOMAINS = ("item", "monster", "skill", "status", "map")
 _IN_THE_TABLE = {"item": "item", "mob": "monster", "skill": "skill", "status": "status", "map": "map"}
 _SLOTS = re.compile(r"^(.*?)\s*\[(\d)\]$")
 

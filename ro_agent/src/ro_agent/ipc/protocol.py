@@ -82,6 +82,7 @@ class TicketSummary(In):
     created_ms: Ms | None = None
     updated_ms: Ms | None = None
     expires_ms: Ms | None = None
+    result: dict[str, JsonValue] | None = None
 
 
 class Hello(EpochFields):
@@ -203,24 +204,6 @@ class LosQuery(Out):
     from_: XY = Field(alias="from")
     to: XY
     range: Count | None = None
-
-
-class RouteQuery(Out):
-    map: Name
-    x: Count
-    y: Count
-    max_zeny: Count = 0
-
-
-class QuoteItem(Out):
-    item_id: Count
-    amount: Annotated[int, Field(ge=1)]
-
-
-class QuoteQuery(Out):
-    shop_key: str
-    revision: Count
-    items: list[QuoteItem]
 
 
 class ControlEpoch(Out):
@@ -369,7 +352,7 @@ class RegisterAction(Out):
     default_key: str | None = None
 
 
-#: Every command there is. Anything else is refused here: there is no way to delete a character, to chat or to trade.
+#: Every command that we use. Anything else is refused here: there is no way to delete a character, to chat or to trade.
 COMMANDS: Final[dict[str, type[Out]]] = {
     "api.snapshot": Snapshot,
     "api.poll_tick": PollTick,
@@ -378,8 +361,6 @@ COMMANDS: Final[dict[str, type[Out]]] = {
     "query.catalog": CatalogQuery,
     "query.path": PathQuery,
     "query.los": LosQuery,
-    "query.route": RouteQuery,
-    "query.shop_quote": QuoteQuery,
     "action.check": ActionCheck,
     "action.submit": ActionSubmit,
     "action.lookup": ActionLookup,
@@ -559,6 +540,32 @@ class ShopSell(Out):
     items: Annotated[list[BagAmount], Field(min_length=1)]
 
 
+class BarterLine(Out):
+    row: Count
+    item_id: Count
+    amount: Annotated[int, Field(ge=1)]
+
+
+class BarterBuy(Out):
+    shop_key: Name
+    revision: Count
+    rows: Annotated[list[BarterLine], Field(min_length=1)]
+    max_total: Count
+
+
+class RefineDo(BagKey):
+    material: Annotated[int, Field(ge=1)]
+    blessing: bool = False
+    max_total: Count
+
+
+class CardInsert(BagKey):
+    """The bag key is that of the gear."""
+
+    card_index: Count
+    card_item_id: Annotated[int, Field(ge=1)]
+
+
 class Repair(Target):
     max_total: Count
 
@@ -593,6 +600,10 @@ ACTION_ARGS: Final[dict[ActionKind, type[Out]]] = {
     ActionKind.PICK_CANCEL: Nothing,
     ActionKind.MAKE: Make,
     ActionKind.MAKE_CANCEL: Nothing,
+    ActionKind.REFINE_PUT: BagKey,
+    ActionKind.REFINE_DO: RefineDo,
+    ActionKind.REFINE_CLOSE: Nothing,
+    ActionKind.CARD_INSERT: CardInsert,
     ActionKind.TELEPORT: Teleport,
     ActionKind.RESPAWN: Nothing,
     ActionKind.NAVIGATE: Navigate,
@@ -614,6 +625,7 @@ ACTION_ARGS: Final[dict[ActionKind, type[Out]]] = {
     ActionKind.SHOP_BUY: ShopBuy,
     ActionKind.SHOP_SELL: ShopSell,
     ActionKind.SHOP_CLOSE: Nothing,
+    ActionKind.BARTER_BUY: BarterBuy,
     ActionKind.REPAIR: Repair,
     ActionKind.STORAGE_PUT: BagAmount,
     ActionKind.STORAGE_TAKE: BagAmount,

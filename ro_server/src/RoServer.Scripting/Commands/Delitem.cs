@@ -1,6 +1,6 @@
 // Ported from rathena src/map/script.cpp:8569-8641 (BUILDIN_FUNC(delitem)) (commit 1c33058), GPL-3.0.
 // buildin_delitem_search goes through Game API Inventory.Take, which takes the whole amount or nothing.
-// Left out: cart, storage and guild storage variants; Take does not prefer ordinary (cardless, unrefined) stacks.
+// Left out: cart, storage and guild storage variants.
 using RoServer.GameApi;
 using RoServer.Scripting.Rathena;
 using RoServer.Scripting.Runtime;

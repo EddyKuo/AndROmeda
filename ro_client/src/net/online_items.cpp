@@ -2,6 +2,7 @@
 // unchanged out of the switch in Online::handle(); a `break` that left the
 // switch is now `return`. Registered in register_items_handlers().
 #include "net/online.hpp"
+#include "locale/fallback_names.hpp"
 
 #include "effects/item_use_effects.hpp"
 
@@ -62,7 +63,7 @@ RO_ONLINE_HANDLER(Online::on_zc_item_pickup_ack) {
         ++inventory_version_;
         const auto name = (got.item.refine ? "+" + std::to_string(got.item.refine) + " " : std::string{}) +
                           (item_names.contains(got.item_id) ? item_names[got.item_id]
-                                                            : "item " + std::to_string(got.item_id));
+                                                            : fallback_names::item(got.item_id));
         status_ = "picked up " + name + " x" + std::to_string(got.amount);
         if (link_->trace && (got.item.cards[0] || got.item.option_count || got.item.grade)) {
             std::string opts; // live-verify2: index=value/param of each random option
@@ -185,7 +186,7 @@ RO_ONLINE_HANDLER(Online::on_zc_use_item_ack) {
     }
     cooldowns.item_used(used.item_id, double(SDL_GetTicks())); // cooldowns.hpp
     status_ = "used " + (item_names.contains(used.item_id) ? item_names[used.item_id]
-                                                           : "item " + std::to_string(used.item_id));
+                                                           : fallback_names::item(used.item_id));
     if (link_->trace) link_->trace(status_ + ", " + std::to_string(used.amount) + " left");
 }
 

@@ -1,0 +1,63 @@
+# 打開旋律傑克（Melody-Jack）的每日任務：先答應幫小可（Aigu）的忙，再聽他的開場白。說明在 docs/5-research/56-eden-quests/567 §4。
+# 腳本只記一個 NPC 變數（para_120lv01：0 沒說過，1 答應了小可，2 和旋律傑克說好了），沒有任務編號，任務視窗從頭到尾是空的。
+# 所以每一步都聽 NPC 說什麼來判斷（told）。沒有等級限制，只是 121 級以前也接不到任務。
+# exp_quests/eden_121.yaml 的 before 也會做同樣的事，兩邊有一邊做了就好。
+name: 旋律傑克的交易
+levels: [121, 130]
+script: npc/re/quests/eden/eden_121_130.txt
+more_scripts: [npc/re/quests/eden/eden_common.txt]
+quest_ids: []
+join: true
+# 兩個人都在會員房間，要先走大廳的門。
+door: true
+exp: [0, 0]
+reward: []
+# 這兩句都只有談妥之後才會出現。第一句在開場白的最後一頁，說完變數就改了；第二句是之後和他閒聊的第一句。
+finished:
+- {zh: 我們的交易要對小可保密, en: Our deal will be kept as a secret to Aigu}
+- {zh: 你對我有興趣, en: Are you interested in me}
+steps:
+# 不知道說到哪裡：先問旋律傑克。
+- when: {order: 0}
+  do: talk
+  npc: {map: moc_para01, x: 44, y: 81}
+  nearest_town: prontera
+  answers:
+  - {zh: 好。, en: Say yes.}
+  - {zh: 閒聊。, en: Make small-talk.}
+  - {zh: 關於交易, en: About a deal}
+  told:
+  - {zh: 別煩我，我現在很忙, en: do not bother me. I am busy now, order: 1}
+  - {zh: 我們的交易要對小可保密, en: Our deal will be kept as a secret to Aigu, order: 3}
+  - {zh: 你對我有興趣, en: Are you interested in me, order: 3}
+  retry: 3
+  source: eden_121_130.txt:18-79
+- when: {order: 1}
+  do: talk
+  npc: {map: moc_para01, x: 17, y: 77}
+  nearest_town: prontera
+  answers:
+  - {zh: 好啊，我來幫忙。, en: "Sure, I'll help."}
+  - {zh: 聊點別的。, en: Talk about something else.}
+  told:
+  - {zh: 所以我決定自己來提委託, en: I just decided to make a request by myself, order: 2}
+  - {zh: 回到米德加茲真好, en: It is nice to come back to Midgard, order: 2}
+  next: {order: 2}
+  retry: 3
+  source: eden_121_130.txt:571-597
+# 走近他八格內會自己跳出一句「嘿，你好！……等等？」，只要關掉。
+- when: {order: 2}
+  do: talk
+  npc: {map: moc_para01, x: 44, y: 81}
+  nearest_town: prontera
+  answers:
+  - {zh: 好。, en: Say yes.}
+  - {zh: 閒聊。, en: Make small-talk.}
+  - {zh: 關於交易, en: About a deal}
+  told:
+  - {zh: 別煩我，我現在很忙, en: do not bother me. I am busy now, order: 1}
+  - {zh: 我們的交易要對小可保密, en: Our deal will be kept as a secret to Aigu, order: 3}
+  - {zh: 你對我有興趣, en: Are you interested in me, order: 3}
+  next: {order: 3}
+  retry: 3
+  source: eden_121_130.txt:25-52

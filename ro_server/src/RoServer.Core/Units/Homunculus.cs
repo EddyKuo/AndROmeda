@@ -55,6 +55,8 @@ public sealed class Homunculus : Companion
     public void SetVitals(int hp, int sp) => (_hp, _sp) = (hp, sp);
     /// <summary>exp_next: exp to the next level from exp_homun.yml (0 past the table).</summary>
     public long ExpNext { get; internal set; }
+    /// <summary>regen.tick (natural heal); 0 until the first heal tick sees the homunculus.</summary>
+    internal long RegenHpTick, RegenSpTick;
     internal TimerHandle? HungryTimer;
     /// <summary>hd->scd: skill id to the tick its cooldown ends (skill_blockhomun_start; Units/HomunSkillTree.cs).</summary>
     public Dictionary<int, long> SkillCooldowns { get; } = new();

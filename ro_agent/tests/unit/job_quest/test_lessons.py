@@ -1,4 +1,5 @@
-"""The quest for Arrow Crafting: when it is begun, how it is done, and when it is left alone."""
+"""The quests for Arrow Crafting and Crazy Uproar: when they are begun, how they are done, and when they are left
+alone."""
 
 from __future__ import annotations
 
@@ -13,10 +14,11 @@ from ro_agent.behavior.job_quest import lessons
 from ro_agent.behavior.memory import Memory
 from ro_agent.behavior.planner import RulePlanner
 from ro_agent.behavior.situation import Situation
-from ro_agent.behavior.town import goods
+from ro_agent.behavior.town import storing
 from ro_agent.config.catalog import JsonCatalog
-from ro_agent.config.job_quests import gather_name, is_gathering, read_for_skills
+from ro_agent.config.job_quests import JobQuest, Material, gather_name, is_gathering, read_for_skills
 from ro_agent.config.loader import FileProfileLoader
+from ro_agent.config.routes import read as read_routes
 from ro_agent.engine.controller import Controller
 from ro_agent.engine.ports import Command, CommandKind, PlanContext
 from ro_agent.engine.types import Cell, Frame, Mode, RunState, SkillState, SkillTarget
@@ -42,13 +44,23 @@ from ro_agent.sources.mock_town import (
 from ro_agent.sources.mock_town import standard as town_with_fields
 from ro_agent.sources.mock_world import Monster
 
-LESSON = read_for_skills(PRESETS)["製作箭矢"]
-MATERIALS = {item.item: item for step in LESSON.steps for item in step.items}
+LESSON, UPROAR = (read_for_skills(PRESETS)[name] for name in ("製作箭矢", "大聲吶喊"))
+
+
+def asked_for(quest: JobQuest) -> dict[int, Material]:
+    return {item.item: item for step in quest.steps for item in step.items}
+
+
+MATERIALS = asked_for(LESSON)
+MERCHANT, BLACKSMITH = 5, 10
+JUICE, SPORES, PEARL, AXE = 532, 921, 722, 1360
+NECKO, JEWELER = ("alberta", (83, 96)), ("morocc", (166, 54))
 RED_POTION, TRUNK, ROBERTO = 501, 1019, ("moc_ruins", (118, 99))
 # Of the training route at this level.
-GROUND = "cmd_fild04"
-NAMES |= {number: item.name for number, item in MATERIALS.items() if number not in NAMES}
-WEIGHTS |= {number: 10 for number in MATERIALS if number not in WEIGHTS}
+GROUND = next(step.map for way in read_routes(PRESETS) if way.key == "bow" for step in way.steps if step.high > 55)
+NAMES |= {number: item.name for q in (LESSON, UPROAR) for number, item in asked_for(q).items() if number not in NAMES}
+WEIGHTS |= {number: 10 for number in (*MATERIALS, *asked_for(UPROAR)) if number not in WEIGHTS}
+NAMES[AXE], WEIGHTS[AXE] = "雙手斧", 2_500
 PLAN = """plans:
   小弓:
     mode: active
@@ -67,11 +79,16 @@ class LessonWorld(TownWorld):
     learned: int = 0
     # Nothing falls to us.
     barren: bool = False
+    lesson: JobQuest = LESSON
+
+    @property
+    def wanted(self) -> dict[int, Material]:
+        return asked_for(self.lesson)
 
     def enter(self, name: str, cell: Cell, *, expected: bool) -> None:
         super().enter(name, cell, expected=expected)
         self.been.add(name)
-        here = {mob for item in MATERIALS.values() for p in item.places if p.map == name for mob, _ in p.hunt}
+        here = {mob for item in self.wanted.values() for p in item.places if p.map == name for mob, _ in p.hunt}
         for at, mob in enumerate(sorted(here)):
             for n in range(3):
                 self.add(Monster(700 + 10 * at + n, mob, f"怪{mob}", (cell[0] + 3 + n, cell[1] + 4 + at)))
@@ -84,7 +101,7 @@ class LessonWorld(TownWorld):
 
     def _hit(self, monster: Monster, damage: int) -> None:
         super()._hit(monster, damage)
-        for item in MATERIALS.values():
+        for item in self.wanted.values():
             here = any(p.map == self.me.map and monster.class_id in dict(p.hunt) for p in item.places)
             if monster.hp <= 0 and here and not self.barren:
                 self._item_seq += 1
@@ -134,15 +151,20 @@ def loader(folder: Path, route: str = "自動", more: str = "") -> FileProfileLo
 
 class Run:
     def __init__(
-        self, folder: Path, change: Callable[[LessonWorld], None] = lambda world: None, route: str = "自動"
+        self,
+        folder: Path,
+        change: Callable[[LessonWorld], None] = lambda world: None,
+        route: str = "自動",
+        more: str = "",
+        kind: type[LessonWorld] = LessonWorld,
     ) -> None:
         def made(world: TownWorld) -> None:
             assert isinstance(world, LessonWorld)
             build(world)
             change(world)
 
-        load = loader(folder, route)
-        self.source = MockSource(Scenario("lesson", "", made, load.load("小弓"), LessonWorld), seed=5)
+        load = loader(folder, route, more)
+        self.source = MockSource(Scenario("lesson", "", made, load.load("小弓"), kind), seed=5)
         self.controller = Controller(
             source=self.source,
             sink=MockSink(self.source),
@@ -175,6 +197,36 @@ class Run:
         raise AssertionError((self.world.me.map, self.world.me.cell, self.world.bag, self.reasons[-20:]))
 
 
+def necko(world: TownWorld) -> Script:
+    assert isinstance(world, LessonWorld)
+    if any(world.has(item.item) < item.count for item in world.wanted.values()):
+        yield Page("close", "等你準備好再來！")
+        return
+    if (yield Page("menu", "要學「大聲吶喊」嗎？", ("要！！！！", "不要。", "那是什麼？"))) == 0:
+        for item in world.wanted.values():
+            world._take(item.item, item.count)
+        world.skills.append(SkillState(UPROAR.skill, 1, SkillTarget.SELF, UPROAR.name, 8, 0, 0))
+        world.learned += 1
+        yield Page("close", "你學會「大聲吶喊」了！！")
+
+
+def a_smith(world: LessonWorld) -> None:
+    world.lesson = UPROAR
+    world.me = replace(world.me, job_id=BLACKSMITH, job_name="鐵匠", base_level=70, job_level=20, zeny=60_000)
+    world.npcs += [Npc(602, "內寇", *NECKO, necko), Npc(603, "寶石商人", *JEWELER, shop=True)]
+    world.prices[PEARL] = 6_000
+    world.links[TOWN] |= {"alberta": (100, 100), "morocc": (150, 100)}
+    world.bag.append(new_item(70, AXE, 1, equipped=True))
+
+
+async def test_a_smith_buys_the_pearls_and_learns_to_shout(tmp_path: Path) -> None:
+    """At x1 a Blacksmith goes from 70 to 99 in some eighty hours, and shouts for a seventh more damage all the time."""
+    run = Run(tmp_path, a_smith)
+    await run.until(lambda: run.world.learned == 1)
+    assert {"um_fild02", "pay_fild08"} <= run.world.been
+    assert (run.world.me.zeny or 0) < 60_000 - 7 * 5_000
+
+
 async def test_from_the_first_material_to_the_hunt_afterwards(tmp_path: Path) -> None:
     run = Run(tmp_path)
     await run.until(lambda: run.world.learned == 1)
@@ -188,7 +240,8 @@ async def test_with_all_of_it_in_the_storage_only_the_way(tmp_path: Path, route:
     def stored(world: LessonWorld) -> None:
         world.stored += [new_item(50 + at, item.item, item.count) for at, item in enumerate(MATERIALS.values())]
 
-    run = Run(tmp_path, stored, route)
+    # The shop with the better bow is not in this world.
+    run = Run(tmp_path, stored, route, more="    items: { gear: { goals: false } }")
     await run.until(lambda: run.world.learned == 1)
     assert not run.world.been & {"pay_fild01", "pay_fild08", "pay_fild06", "pay_fild10"}
 
@@ -211,6 +264,11 @@ def seen(folder: Path, change: Callable[[LessonWorld], None], route: str = "自�
     change(world)
     profile = loader(folder, route, more).load("小弓")
     return Situation(PlanContext(world.frame(1), profile, (), Mode.ACTIVE), Memory(), (), None, True)
+
+
+def on_the_way(s: Situation) -> Situation:
+    """Without a route the step of it need not be loaded first."""
+    return replace(s, context=replace(s.context, profile=replace(s.profile, training=None)))
 
 
 def nothing(world: LessonWorld) -> None:
@@ -245,13 +303,13 @@ def test_who_can_be_taught(tmp_path: Path, change: Callable[[LessonWorld], None]
 
 def test_not_when_it_is_off(tmp_path: Path) -> None:
     s = seen(tmp_path, nothing, more="    items: { craft_arrows: { enabled: false } }")
-    assert not s.profile.skill_quests and lessons.current(s) is None and not lessons.reserve(s)
+    assert LESSON.name not in s.profile.skill_quests and lessons.find(s) is None and not lessons.reserve(s)
 
 
 def test_a_map_that_the_player_names_is_not_left_for_the_materials(tmp_path: Path) -> None:
     s = seen(tmp_path, nothing, "prt_fild08")
     s.memory.town.stored = {907: 20, 921: 7, 906: 41, TRUNK: 12}
-    assert lessons.reserve(s) and lessons.current(s) is None
+    assert lessons.reserve(s) and lessons.find(s) is None
     assert not lessons._has_all(s)
     s.memory.town.stored[TRUNK] = 13
     assert lessons._has_all(s)
@@ -273,7 +331,7 @@ def test_what_he_asks_for_is_kept_from_the_first_job_on(tmp_path: Path) -> None:
     s = seen(tmp_path, loot)
     assert lessons.reserve(s) == {907: 20, 921: 7, 906: 41, TRUNK: 13}
     # And no more than that.
-    assert [move.amount for move in goods._spare(s) if move.item.item_id == TRUNK] == [7]
+    assert [one.spare for one in storing.verdicts(s) if one.item.item_id == TRUNK] == [7]
 
 
 def test_the_settings_for_each_place_load_and_go_into_a_recording(tmp_path: Path) -> None:
@@ -288,3 +346,60 @@ def test_the_settings_for_each_place_load_and_go_into_a_recording(tmp_path: Path
     profile = load.load("小弓")
     assert type(profile).from_snapshot(profile.to_snapshot()).skill_quests == profile.skill_quests
     assert LESSON.skill == CRAFTING and TRUNK in CRAFTS
+
+
+def test_the_deaths_of_the_run_before_are_not_taken_from_those_of_this_one(tmp_path: Path) -> None:
+    s = on_the_way(seen(tmp_path, nothing))
+    assert lessons.find(replace(s, context=replace(s.context, counters={"deaths": 2}))) is not None
+    s.memory.forget("stop")
+    assert lessons.find(s) is not None
+    assert lessons.find(replace(s, context=replace(s.context, counters={"deaths": 3}))) is None
+
+
+def smith(**changes: object) -> Callable[[LessonWorld], None]:
+    def change(world: LessonWorld) -> None:
+        a_smith(world)
+        me(**changes)(world)
+
+    return change
+
+
+@pytest.mark.parametrize(
+    ("change", "wanted"),
+    [
+        (smith(), True),
+        (smith(job_id=MERCHANT, job_level=30), True),
+        # As far as it goes, and here to stay.
+        (smith(base_level=99, job_level=50, base_exp_next=99_999_999, job_exp_next=999_999_999), True),
+        # Too young for the monkeys of Umbala.
+        (smith(job_id=MERCHANT, job_level=30, base_level=45), False),
+        # The pearls come last, and are not to be waited for with the rest of it in the bag.
+        (smith(zeny=30_000), False),
+        (smith(job_id=ARCHER), False),
+    ],
+)
+def test_when_a_merchant_goes_to_learn_to_shout(
+    tmp_path: Path, change: Callable[[LessonWorld], None], wanted: bool
+) -> None:
+    quest = lessons.find(on_the_way(seen(tmp_path, change, more="    items: { craft_arrows: { enabled: false } }")))
+    assert (quest.name if quest is not None else "") == ("大聲吶喊" if wanted else "")
+
+
+def test_with_the_pearls_in_the_bag_no_more_money_is_needed(tmp_path: Path) -> None:
+    def change(world: LessonWorld) -> None:
+        smith(zeny=30_000)(world)
+        world.bag.append(new_item(71, PEARL, 7))
+
+    assert lessons.find(on_the_way(seen(tmp_path, change))) is not None
+
+
+def test_whoever_is_soon_born_anew_waits_for_the_skill_and_keeps_nothing_for_it(tmp_path: Path) -> None:
+    more = "    job_change: [{ to: 商人 }, { to: 鐵匠 }, { to: 轉生 }]"
+    for level, wanted in ((88, {JUICE: 1, SPORES: 50}), (93, {})):
+        s = on_the_way(seen(tmp_path, smith(base_level=level), more=more))
+        assert lessons.reserve(s) == wanted and (lessons.find(s) is not None) is bool(wanted)
+
+
+def test_the_skills_can_be_left_to_the_player(tmp_path: Path) -> None:
+    s = seen(tmp_path, smith(), more="    job_quests: { learn_skills: false }")
+    assert lessons.find(s) is None and "大聲吶喊" not in s.profile.skill_quests

@@ -34,6 +34,12 @@ int main() {
     require(strip_links("按 <Alt + S> 開啟") == "按 <Alt + S> 開啟", "other angle brackets are text");
     require(strip_links("<b>粗</b><font color=FF0000>紅</font>") == "粗紅", "b and font");
     require(strip_links("a < b") == "a < b", "a lone <");
+    require(strip_links("<item name or ID>") == "<item name or ID>", "a tag has nothing but its name");
+    // twRO's own quest text 8772: one <ITEM> is missing.
+    require(strip_links("<ITEM>[老舊魔法圖]<INFO>7099</INFO></ITEM> 30個、[貓眼石]<INFO>7263</INFO></ITEM> 1個") ==
+                "[老舊魔法圖] 30個、[貓眼石] 1個",
+            "an unpaired closing tag");
+    require(strip_links("報告即可。\n<TIPBOX>[說明]<INFO>8086</INFO></TIPBOX>") == "報告即可。\n[說明]", "TIPBOX");
     const auto navi = description_lines("說明\n<NAVI>^4D4DFF[前往]^000000<INFO>prontera,1,2</INFO></NAVI>", 0);
     require(navi.size() == 2 && navi[1] == "[前往]", "tooltip line without tags or colours");
 
@@ -73,16 +79,25 @@ int main() {
     carded.item_id = 1201;
     carded.refine = 7;
     carded.grade = 4;
-    carded.options = 2;
+    carded.options = {{{17, 30, 0}, {}, {127, 5, 0}, {76, 0, 0}, {9999, -3, 0}}};
     carded.amount = 1;
     carded.cards = {4001, 4002, 0, 0};
     const auto names = [](std::uint32_t id) {
         return id == 1201 ? std::string("短劍") : id == 4001 ? std::string("波利卡片") : std::string("卡片 ") + std::to_string(id);
     };
-    const auto shown = head_lines(item_of(carded, names));
-    require(shown.size() == 3 && shown[0] == "+7 [A] 短劍", "name with refine and grade");
-    require(shown.size() == 3 && shown[1] == "卡片：波利卡片、卡片 4002", "card names");
-    require(shown.size() == 3 && shown[2] == "隨機屬性 2 項", "random options");
+    // twRO's own words (addrandomoptionnametable.lub).
+    const auto option_text = [](int id) {
+        return id == 17 ? std::string("ATK + %d") : id == 127 ? std::string("無視無型魔物的物理防禦力%d%% ")
+               : id == 76 ? std::string("在鎧甲賦予無屬性") : std::string{};
+    };
+    const auto shown = head_lines(item_of(carded, names, option_text));
+    require(shown.size() == 7 && shown[0] == "+7 [A] 短劍", "name with refine and grade");
+    require(shown.size() == 7 && shown[1] == "卡片：波利卡片、卡片 4002", "card names");
+    require(shown.size() == 7 && shown[2] == options_title && shown[3] == "  ATK + 30", "random option with its value");
+    require(shown.size() == 7 && shown[4] == "  無視無型魔物的物理防禦力5%", "a percent sign, no space at the end");
+    require(shown.size() == 7 && shown[5] == "  在鎧甲賦予無屬性", "an option without a value");
+    require(shown.size() == 7 && shown[6] == "  第 9999 號屬性 -3", "an option that twRO's table does not have");
+    require(option_lines({}, option_text).empty(), "no options, no lines");
 
     // Enchants lie past the item's own card slots; each comes with its effect.
     const auto effect = [](std::uint32_t id) {

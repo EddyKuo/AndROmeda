@@ -235,6 +235,7 @@ xychart-beta
 | 同一 tick 到期的計時器取出順序 | 內部實作。rAthena 整台伺服器共用一個二元堆積；我們每張地圖一個 actor、各自一個堆積（order46 已改用同樣的堆積演算法），要完全一樣得放棄每張地圖一個 actor 的設計 |
 | 登入時生命體、傭兵、元素的封包和 `LoadEndDirection` 排在 `ChangeMapConfig` 之後 | 只是先後順序，client 不受影響（推論）；除非實測發現畫面有問題才改（handoff〈2026-12-18 order46〉） |
 | 每張地圖一個 actor、跨 actor 用訊息溝通 | 內部實作，見 §3「行程與並發模型」 |
+| 有幾個單位以某人為目標（`unit_counttargeted`，第三個起每個扣 10% 迴避、5% 防禦），每次現算：問這張地圖上有誰的目標是牠（`World/MapInstance.cs` 的 `TargetedCount`） | rAthena 存一個數字，換目標時加減（`unit.cpp:2782-2800`），舊目標用 `map_id2bl` 全伺服器找；ro_server 的地圖只找得到自己身上的單位，存數字會越加越多。遊戲規則一樣，只差換地圖那一刻：rAthena 要等留在原地的魔物下一次出手才扣掉，ro_server 到新地圖就是 0 |
 | 造型視窗沒開時拒絕購買（rAthena 不查 `stylist_open`） | 擋掉沒開視窗就直接送購買封包的作法，比 rAthena 嚴。屬於檢查封包來源，不改遊戲規則（`Core/Items/Stylist.cs` 檔頭） |
 | 效能寫法：`bl_list` 共用緩衝區、撿物搜尋只走範圍、魔物 AI 在空地圖休眠 | 內部實作，搜尋結果和順序不變 |
 | Shadow Form 的距離檢查只在同一張地圖找另一方，找不到就當成不在（rAthena 的 `map_id2bl` 是全伺服器找，另一方在別張地圖時會拿兩張地圖的座標直接比） | 跨地圖拿座標比是 rAthena 的怪行為；ro_server 每張地圖一個 actor，也不能直接讀別張地圖的單位。玩家實際碰到的是換圖，換圖時傷害轉移本來就會失效（`skill_check_shadowform` 看到不同地圖就結束，`skill.cpp:11547-11581`） |
@@ -264,6 +265,9 @@ xychart-beta
 | 腳本正在執行時被要求關閉，500 ms 後只關當時那個腳本。rAthena 的計時器只記角色 id，到期時角色正在跑哪個腳本就關哪個（`pc.cpp:9710-9718`、9737-9740） | rAthena 的作法會誤關這 500 ms 內才開始的新腳本（`NpcRuntime.Close`，962 R8-4c） |
 | 倉庫清單（START 到 END）整份當成一個回答送出，可以超過連線的 1 MiB 待送上限；同一條連線同時只能有一份，第二份超過上限就斷線。其他封包的上限不變 | 帳號倉庫開到 32767 格，20,000 件裝備的清單約 1.4 MB，rAthena 預設 600 格不會遇到。封包內容和順序不變（`PacketConnection.SendBulk`，962 R8-1a） |
 | 存檔時只寫有變動的倉庫列；rAthena 也只寫有變動的列，但每列一句 SQL，ro_server 一次批次寫完 | 內部實作，存進資料庫的內容一樣（`PlayerStore.SaveItemsAsync`，962 R8-1b） |
+| `db/import/item_db.yml` 改了一個物品、但沒寫 `Buy` 也沒寫 `Sell` 時，ro_server 保留原本的買價和賣價。rAthena 只看最後一筆有沒有寫價錢（`itemdb.cpp` 的 `hasPriceValue`，238、1184-1188），原本只寫 `Buy` 的物品賣價會變成 0 | rAthena 的怪行為（只讀了程式，沒有在 rAthena 上試）。其餘照 rAthena：只寫一個價錢時由它推出另一個，靠折扣和高價販賣會賺錢的，賣價改成 1（`ItemDb.Prices`）。現在的資料沒有這種物品 |
+| 地圖掉落（`db/re/map_drops.yml`，例如幻影地圖的幻影石 25271）會跟著 `@droprate` 變多：ro_server 自己的設定 `map_drop_rate`，預設 100。rAthena 沒有這個倍率，`item_rate_*` 都不影響地圖掉落（`mob.cpp` 的 `mob_dead`） | 預設值就是 rAthena 的行為；只有 GM 打 `@droprate` 才會改。全服倍率是我們自己的指令，管理員調高掉寶時會預期所有掉落都變多 |
+| 身上裝備另外加的掉落（`bAddMonsterDropItem`、`bAddMonsterIdDropItem`、`bAddClassDropItem` 和物品群組的版本，例如咒術士轉職戒指掉的 6151、6152）也會跟著 `@droprate` 變多，最高 100%：ro_server 自己的設定 `bonus_drop_rate`，預設 100 | 理由同上一列，2026-12-29 加。rAthena 直接用腳本寫的機率（`mob.cpp:3273-3312`），`item_rate_*` 不影響它，ro_server 也一樣；沒打指令或打 `@droprate 1` 時和 rAthena 相同 |
 
 §3 原有的刻意差異維持不變。其中會影響遊戲規則的是「`@autotrade` 關機行為」（正常關機保留離線掛店）：使用者 2026-12-18 決定維持現狀，視為設計變更。
 
@@ -272,12 +276,49 @@ xychart-beta
 | 項目 | 為什麼先不做 |
 | --- | --- |
 | 造型顯示開關（`CZ_CONFIG` 的 `CONFIG_DISABLE_SHOWCOSTUMES`，`pc_set_costume_view` 的 `disable_showcostumes`，`pc.cpp:15498-15500`） | 2026-12-19 look59 做造型外觀時查到：ro_server 進圖時送「開著」（`EnterSequence.cs`），但收到切換不處理、也沒有存這個欄位。使用者沒有用到，等要做 `CZ_CONFIG` 其他項目時一起做 |
-| 穿脫裝備腳本的地圖限制（`itemdb_isNoEquip`，`pc.cpp:12256`、`status.cpp:3918`） | 地圖的禁用裝備限制還沒移植，`Items/EquipScripts.cs` 目前每張圖都執行；跟 `StatusCalcPort` 的效果腳本同一個缺口 |
+| 地圖禁止穿戴或使用的道具（`db/re/item_noequip.txt`，`itemdb_isNoEquip`，`pc.cpp:12256`、`status.cpp:3918`） | 還沒移植，`Items/EquipScripts.cs` 和 `StatusCalcPort` 的效果腳本每張圖都執行。2026-12-29 看過檔案：多半是攻城戰和 WoE:TE 的裝備、藥水，其餘是 `turbo_*`、`force_*`、`sec_pri` 等地圖禁用蒼蠅翅膀，練功路線都碰不到 |
+| 料理和煉製的失敗效果：`MT_M_MACHINE` 失敗時的處理、料理熟練度 `cook_mastery`、`AM_TWILIGHT1`～`3` | 2026-12-29 server 對照 `skill_produce_mix` 時查到。鍛造、製藥的機率已經一樣，這三項沒有職業路線用到 |
+| 沒有讀的資料檔：`item_packages.yml`、`job_outfits.yml`、`reputation_group.yml`、`attendance.yml` | 同日。套裝商品、職業造型、聲望分組、簽到，練功路線用不到 |
+| 技能旗標 `IgnoreGtb`、`IgnoreWugBite`、`DisableNearNpc`、`IncreaseDanceWithWugDamage`，以及狀態旗標 `StopCasting` | 同日。`DisableNearNpc` 實際只擋 `SC_MANHOLE` 和 `SC_DIMENSIONDOOR` 放在傳送點上（第三個帶旗標的陷阱沒有寫 NPC 種類，rAthena 自己也不擋）；其餘只影響金色蟲卡片、狼咬和共舞的傷害 |
+| 公會主動技能 `GD_BATTLEORDER`、`GD_REGENERATION`、`GD_RESTORE`；攻城專用狀態 `SC_GVG_*`；超級初學者的天使在攻城地圖救起來以後，過一會送回存檔點（pc.cpp:9789-9790，`DeathRevive.cs:54`）。一般倒下在攻城地圖會回存檔點（`Pvp.cs:528`） | 同日。沒有人在練公會戰 |
+| `SC_THORNSTRAP` 被火屬性打到時解除、`SC_ENCHANTARMS` 蓋過箭的屬性、`SC_EARTHSCROLL` 的 `val2`、`SC_KILLING_AURA`（rAthena 自己也不會啟動它） | 同日，比對狀態時留下來的，都只影響一個技能 |
+| 使用物品的等待時間：登出後不保留，客戶端也收不到剩餘秒數（`ZC_MSG_VALUE` 0x07e2） | 同日。等待時間有算，但重新登入就歸零 |
+| Giant Fly Wing 的組隊檢查、`MF_NOPETCAPTURE`、超級初心者配偶的治癒加倍、`CZ_CHOPOKGI`（0x01ed）、物品群組的 `adj_rate` | 同日，讀程式時查到的，目前沒有人用到 |
+| 腳本寫入 `StatusPoint`、`TraitPoint`、`Hp`、`CharMoves`、`CharRename`（`pc_setparam`；`PlayerParams.Write` 只收 `Zeny` 和輪盤點數） | 同日，比對 835 個 NPC 檔和道具腳本時查到：寫不進去時腳本停在那一行，所以 12 種降低能力值的藥水（`F_CashReduceStat`、`F_CashReduceTraitStat`）喝掉了但沒有效果，改名和換欄位的道具也一樣；`WaterGarden.txt` 還有一行 `Hp = 1`。職業路線不用這些 |
+| 帶著 `AL_TELEPORT` 選單換地圖時倉庫不會關 | 同日。rAthena 在 `pc_setpos` 會關，影響只到下一次開倉庫 |
+| 三轉技能的零散差異：`MO_ABSORBSPIRITS` 不算符咒、`RK_WINDCUTTER` 沒打到人時不送施放者自己的傷害封包、`RA_SENSITIVEKEEN` 不會結束 Shadow Form、`WL_WHITEIMPRISON` 沒查 `status_isimmune`、`SC_GRAVITYCONTROL` 結束時沒有落地傷害（`status.cpp:13904`）、`SC_MAGNETICFIELD` 不會被地屬性傷害打掉（`battle.cpp:676`） | 同日，逐一讀技能時記下的；重力控制只能在 PvP 地圖用 |
 
 ### 7.4 已完成（從 §7.1、§7.3 移出）
 
 | 項目 | commit |
 | --- | --- |
+| **技能的武器屬性**（2026-12-29 server）：`skill_db.yml` 的 `Element: Weapon`（306 個技能）、`Endowed`、`Random` 在 rAthena 是 12、13、14（排在 `ELE_MAX` 後面，`map.hpp:390-407`），ro_server 的程式認的是 -1、-2、-3。讀進來的 12 被當成「沒有這種屬性」，每一下都隨機抽一個，所以狂擊、二連矢這類技能用屬性武器、附魔、屬性箭都沒有效果。從最早的版本（`0e33e63`）就有，現在載入時換成 -1～-3 | `Data/SkillDb.cs` 的 `Element` |
+| **對全部種類的加成**（同日）：rAthena 加了 `CLASS_EVENT` 之後，`CLASS_ALL` 是 6、`CLASS_MAX` 是 7（`mob.hpp:184-193`），ro_server 還是 5 和 6。物品腳本寫的 `Class_All` 因此被當成無效參數丟掉，449 個加成沒有作用，其中 348 個是 `bAddClass,Class_All`（物理傷害 +n %）。測試現在直接拿標頭檔的數字來比 | `Data/BonusState.cs` 的 `BonusDims` |
+| **關掉技能不收費**（同日）：有 `Toggleable` 旗標的 29 個技能（隱匿、偽裝、自動防禦、光之盾、聖音等），再按一次關掉時不需要也不扣 SP、AP（`skill_disable_check`，`skill.cpp:8320-8322`、`9753-9755`、`14623-14640`）。ro_server 原本照收，SP 不夠時還關不掉 | `Skills/UnitSkill.cs` 的 `SwitchesOff` |
+| **Lux Anima 解除狀態、跳舞時能用的技能**（同日）：`RK_LUXANIMA` 會結束帶 `RemoveOnLuxAnima` 的 14 個狀態，原本只清掉 `bonus_script`；跳 Moonlit 或 Hermode 時只能用帶 `AllowWhenPerforming` 的技能，或 `WM_LESSON` 5 級以上的三轉歌舞（`status.cpp:2145-2163`），原本什麼都能用 | `RuneKnightSkills.LuxAnima`、`ClownSkills.Blocks` |
+| **設定檔名稱對不上**（同日）：有 11 個戰鬥設定是用 rAthena 的 C++ 變數名稱去查，不是 `conf/battle/*.conf` 裡的名稱，所以改設定檔沒有作用：`item_drop_add_min`／`max`、`potion_produce_rate`、`weapon_produce_rate`、`monster_eye_range_bonus`、`allow_es_magic_player`、`sense_type`、`pc_`／`mob_status_def_rate`、`pc_`／`mob_max_status_def`。預設值只有 `sense_type` 不同：設定檔是 1（只顯示裝備防禦），ro_server 用了 3 | 各檔案的 `Battle.Get(…)` |
+| **狀態自己的腳本**（同日）：`status.yml` 有 168 個狀態帶 `Script`（料理、ATK／MATK 藥水、加速藥水、鎧甲屬性等），以前從來沒跑過，喝了只有圖示。同一次補上 `SC_ITEMSCRIPT`、經驗與掉寶加成狀態、攻擊與減傷類被動 | `Status/StatusCalcPort.cs`、`Battle/WeaponAttack.cs` |
+| **使用物品的規則**（同日，`pc_isUseitem`／`pc_useitem`，`pc.cpp:6300-6660`）：職業限制（覺醒、菠色克藥水）、物品自己的等待時間（天地樹果實 5 秒、伊甸園徽章 22508 要 20 分鐘）、開著倉庫或暈眩時不能用、禁止傳送的地圖不收翅膀 | `Items/ItemUsePort.cs` |
+| **地圖掉落** `db/re/map_drops.yml`（同日）：18 張地圖，全圖和指定魔物兩種 | `Data/MapDropDb.cs`、`Items/MobRewards.cs` |
+| **狀態旗標**（同日）：脫掉武器或鎧甲就結束的狀態、較弱的藥水可以蓋過較強的、隱藏中不能撿東西、升級祝福（跆拳系 10 分鐘，超級初心者 2 分鐘）、超級初心者的守護天使（經驗 99 % 時死亡會站起來，一級一次） | `Status/StatusChange.cs`、`Items/InventoryOps.cs`、`Status/Experience.cs`、`Battle/DeathRevive.cs` |
+| **狀態的數值**（2026-12-29 server 第二批）：把 `status.cpp` 的計算函式抽出來跑，拿同一個角色、同樣的狀態值，兩邊各算兩萬多筆來比，補上這些：`SC_BATTLEORDERS`、`SC_UNIVERSESTANCE`、`SC_STOMACHACHE` 的六項能力值；`SC_BLIND` 的命中和迴避 −25 %；`SC_FREEZING` 的 DEF；`SC_BURNING`、`SC_SKA` 的 MDEF；`SC_WATKFOOD`、`SC_SUNSTANCE` 的 ATK；偽裝中的暴擊加倍；`SC_FREEZING`、`SC__LAZINESS`、`SC_HOVERING`、`SC_PARALYSE`、`SC_RUSHWINDMILL`、`SC_EMERGENCY_MOVE`、跳舞等的移動速度；`SC_INCASPDRATE`、`SC_STAR_COMFORT`、`SC_STARSTANCE` 的攻速；`SC_INCMHP`、`SC_INCMSP`、`SC_ANGELUS`、`SC_MARIONETTE`、`SC_LUNARSTANCE` 的最大 HP、SP；`BA_MUSICALLESSON`、`DC_DANCINGLESSON` 每級 1 % 的最大 SP；賢者四種屬性附魔加的同屬性魔法傷害；`SC_FORTUNE` 的暴擊傷害 | `Status/StatusChangeCalc.cs`、`Status/StatusCalcPort.cs`、`Skills/ThirdJobExtras.cs` |
+| **狀態開始時的值和每次觸發**（同日）：`SC_DPOISON`（`ASC_EDP` 打中時附加）的定時器沒有啟動，以前只有圖示，現在一中就扣 10～15 % HP，之後每秒再扣；`SC_CRITICALWOUND` 不會減少治癒量；`SC_ARMORCHANGE` 沒乘等級；`SC_REGENERATION`、`SC_BURNT`、`SC_STOMACHACHE`、`SC_TEARGAS_SOB` 沒有觸發；`SC_SOULCURSE`、`SC_BURNT`、`SC_WIDEWEB` 沒有加重暗、火屬性傷害；石化、冰凍、暈眩、睡眠以前會同時存在，現在新的會蓋掉舊的（`status.cpp:10667-10675`） | `Status/StatusChange.cs`、`Skills/NpcStatusSkills.cs` |
+| **技能倍率**（同日）：同樣拿 rAthena 的 `calculateSkillRatio` 來比 2,300 多種情況。`MO_COMBOFINISH`（`SC_GT_ENERGYGAIN` 時 1.5 倍）、`GC_COUNTERSLASH`（職業等級只算三轉的）、`RK_HUNDREDSPEAR`、`SC_FATALMENACE`、`SO_CLOUD_KILL`、`SO_PSYCHIC_WAVE` 的狀態加成補上；`AG_DESTRUCTIVE_HURRICANE_CLIMAX` 不再多乘一次等級；元素站在自己屬性的紋章上 +20 %、三級紋章的魔法 +25 %、`SC_PYREXIA` 的普攻 +15 %、影狼和朧集滿十顆符咒時對被剋屬性 +30 % | 各職業的 `Skills/*.cs`、`Battle/WeaponAttack.cs`、`Battle/MagicAttack.cs` |
+| **技能和魔物的零散規則**（同日）：用技能時解除偽裝、`SC_CLOAKINGEXCEED`、`SC_NEWMOON`（`unit.cpp:2542-2559`），以前刺客偽裝後可以一直放技能而不現身；`SC_NEWMOON` 普攻七下後解除；阿修羅霸凰拳落空一樣耗光 SP 和氣彈（`skill.cpp:5189-5222`）；`SC_VIOLENTGALE` 時火牆多站一半時間；`SC_MAGNETICFIELD` 裡放不了 `SC_MANHOLE`、`SC_DIMENSIONDOOR`；跆拳的奇蹟和 `SC_DORAM_SVSP` 的反擊；失明的魔物只看得到隔壁一格（`mob.cpp:1894-1897`）；中了 `SC_WINKCHARM` 不會打施放者 | `Skills/UnitSkill.cs` 的 `ShowOnCast`、`Skills/MonkSkills.cs`、`Skills/SkillUnits.cs`、`Skills/SkillAttack.cs`、`Units/MobAi.cs` |
+| **地圖旗標管的經驗值、掉落和死亡懲罰**（同日）：`nopenalty` 的 326 張地圖（城鎮、轉職考場、攻城城堡等）死掉不扣經驗值，寵物也不掉親密度（`pc.cpp:9841`、`10002`、`10052`），以前在轉職考場死掉照樣扣；`noexp`、`nobaseexp`、`nojobexp`、`bexp`、`jexp`、`nomobloot`、`nomvploot` 和 PvP 地圖的 `pvp_exp`（`mob.cpp:3079-3178`、`3251`、`3445`、`3468`）；偷竊對召喚出來的魔物、寶箱和 `nomobloot` 地圖一律失敗（`pc.cpp:6832-6836`） | `Status/Experience.cs`、`Items/MobRewards.cs`、`Units/PetPort.cs`、`Skills/ThiefSkills.cs` |
+| **道具腳本少的八個指令**（同日）：`getitempos`（十件飾品和 Dragon_Zilant_Card 靠它分左右手，少了指令，整段腳本就停在那裡，加成也沒了）、`geteleminfo`（Elemental_Spirits、兩本 Dimension 法書）、`getitembound`、`mercenary_heal`、`mercenary_sc_start`（傭兵藥水）、`addhomintimacy`、`guildgetexp`、`cooking`（料理組）。拿 `script.cpp` 的 671 個指令跟 `scripts_main.conf` 載入的 835 個 NPC 檔、`db/re` 的道具腳本比對，現在用得到的都有。傭兵也能被治癒技能和藥水補血了，以前 `status_heal` 遇到傭兵什麼都不做 | `RoServer.Scripting/Commands/`、`Skills/NoviceSkills.cs` 的 `SkillHelpers.Heal` |
+| **NPC 收道具的順序**（同日）：`delitem` 先收沒穿、沒精煉、沒插卡的那一件，不夠才輪到其他的（`script.cpp:8415-8565`）。以前從最前面的格子開始收，交任務可能把手上的武器交出去；`countitem` 也不再把租用道具算進去（`script.cpp:7147-7155`） | `Items/InventoryOps.cs` 的 `TakeOrder`、`Api/InventoryApiService.cs` |
+| **枯樹枝和各種召喚盒**（同日）：`monster`、`areamonster` 的負數編號從 `mob_summon.yml` 抽一隻（`mob.cpp:691`），召出來的魔物一分鐘內會主動攻擊（`mob.cpp:720-723`）。以前 Dead Branch、Bloody Branch、Poring Box、Red Pouch 用掉就沒了，什麼都不會出現 | `Api/MonsterApiService.cs`、`Commands/Monster.cs` |
+| **對植物用魔法和陷阱**（同日）：每一擊固定 1 點傷害（`is_infinite_defense`，`battle.cpp:2890-2915`、`5869`、`6656`）。以前單體魔法直接回「不能用這個技能」，範圍魔法、陷阱和獵鷹則照常打出全額傷害；rAthena 沒有這個拒絕，是 ro_server 早期自己加的 | `Battle/WeaponAttack.cs` 的 `IsInfiniteDefense`、`Battle/MagicAttack.cs`、`Battle/MiscAttack.cs`、`Skills/UnitSkill.cs` |
+| **信件寄出的物品**（同日，zhclient 看到的）：寄出後要送刪除物品的封包（`mail.cpp:71-76`，PACKETVER 20150513 起），以前沒送，寄件人的背包畫面會留著那件物品到下次登入 | `Items/Mail.cs` |
+| **進度條只會被攻擊打斷**（同日）：中毒、出血這類沒有攻擊者的扣血不會中斷 NPC 的進度條（`pc.cpp:9689-9698`），以前會 | `Battle/Combat.cs` 的 `StatusDamage` |
+| **走路途中要求的技能和普攻**（同日，thief 看到的）：走到有人站的格子時會再走到旁邊的空格，要求要留到下一步（`unit.cpp:770-776`），以前直接丟掉，也沒有回應。被打停下來時同樣要留著（1724-1729、723-736）。被擊退就忘掉（1318-1319） | `World/MapInstance.cs` 的 `Step`、`StopWalking`，`Skills/Knockback.cs` |
+| **撿東西的魔物東西被撿走**（同日）：魔物再走 0.5～1.5 格才停，並送一次縮短後的走路封包，起點精確到十六分之一格（`unit_stop_walking_soon`，`unit.cpp:1636-1687`、`mob.cpp:1642-1644`）。以前當場停下又不通知，畫面上牠會走到道具那格，玩家對著畫面上的位置出手就沒有反應 | `World/MapInstance.cs` 的 `StopWalkingSoon`，`Units/MobAi.cs` 的 `UnlockTarget` |
+| **被圍攻的人數算錯**（同日，thief 量到的）：魔物追的人換地圖、用蒼蠅翅膀、死亡復活，或魔物被捕捉、隨副本消失後，人數不會減回來，要重新登入才歸零。實測 `thiac` 背著一群魔物走過 `man_fild01` 之後，352 下普攻中了約 330 下，照規則大約只該中 41 下（命中 91～96%，應該是 8～23%），換算起來至少多算了三個人；重新登入後是 0～10%。離開地圖時，自己的目標和記住的要求也一起清掉（`unit.cpp:3601-3607`） | `World/MapInstance.cs` 的 `TargetedCount`、`Remove`，`Battle/Combat.cs` 的 `SetTarget` |
+| **`percentheal` 看狀態**（同日）：放完阿修羅霸凰拳不回 SP，無法回復狀態下完全不補，咬傷時不回 HP（`script.cpp:6062-6093`）；天地樹果實和治療 NPC 都走這條 | `Items/ItemUsePort.cs` `ScriptPercentHeal` |
+| **`strcharinfo(1)` 會回隊伍名稱**（同日）：以前一律是空字串（`script.cpp:9200-9206`） | `Commands/Strcharinfo.cs` |
+| **生命體自然回復**（同日）：HP 每 2 秒、SP 每 4 秒，走路時不回，`HAMI_SKIN` 和 `HLIF_BRAIN` 有加成（`status.cpp:5276-5355`、`15552-15607`）。以前生命體的 HP、SP 不會自己回來 | `Units/HomunculusPort.cs` 的 `NaturalHeal` |
+| **處理太久的封包會記錄**（同日，ro_server 自己的）：一個封包超過 10 秒沒處理完，主控台寫出封包名稱、秒數和角色 | `RoServer.Modules.Network/SlowHandler.cs` |
 | Bootstrap 拆小：網路層移到 `RoServer.Modules.Network`，`Bootstrap` 從 4,932 行降到 1,408 行，封包處理與送出順序不變（從 §7.3 移出） | `d9cd809`（handoff〈2026-12-18 boot52〉） |
 | `clif.cpp` 剩下的 8 處 `pc_cant_act`／`pc_cant_act2`：交易請求、手推車放取、技能 4 處、全部卸下（連同 `CZ_REQ_TAKEOFF_EQUIP_ALL` 封包） | `28858e5`、`a49147f`（handoff〈2026-12-18 rules47a〉） |
 | client 右鍵禁言 `CZ_REQ_GIVE_MANNER_POINT` | `28858e5`、`a49147f` |

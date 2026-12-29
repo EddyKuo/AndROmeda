@@ -85,6 +85,7 @@ public sealed class StatusChanges
     public int CantCast { get; internal set; }
     public int CantAttack { get; internal set; }
     public int CantPickup { get; internal set; }
+    public int CantDrop { get; internal set; }
     /// <summary>
     /// sc->lastEffect: a RemoveOnDamaged status with an opt1 that a hit just ended, still counted by the Fail lists for
     /// the rest of that attack (status.cpp:1574-1578); <see cref="LastEffectUntil"/> stands for status_clear_lastEffect_timer.
@@ -213,17 +214,17 @@ public static class StatusChange
         scDef += Skills.PaladinSkills.ScResistScDef(bl.Sc, type); // SC_SCRESIST, else SC_SIEGFRIED (status.cpp:9900-9904, RENEWAL)
         if (bl is Player)
         {
-            var r = bc.Get("pc_sc_def_rate", 100);
+            var r = bc.Get("pc_status_def_rate", 100);
             if (r != 100) { scDef = scDef * r / 100; scDef2 = scDef2 * r / 100; tickDef = tickDef * r / 100; tickDef2 = tickDef2 * r / 100; }
-            scDef = Math.Clamp(scDef, 0, bc.Get("pc_max_sc_def", 100) * 100);
-            scDef2 = Math.Clamp(scDef2, 0, bc.Get("pc_max_sc_def", 100) * 100);
+            scDef = Math.Clamp(scDef, 0, bc.Get("pc_max_status_def", 100) * 100);
+            scDef2 = Math.Clamp(scDef2, 0, bc.Get("pc_max_status_def", 100) * 100);
         }
         else
         {
-            var r = bc.Get("mob_sc_def_rate", 100);
+            var r = bc.Get("mob_status_def_rate", 100);
             if (r != 100) { scDef = scDef * r / 100; scDef2 = scDef2 * r / 100; tickDef = tickDef * r / 100; tickDef2 = tickDef2 * r / 100; }
-            scDef = Math.Clamp(scDef, 0, bc.Get("mob_max_sc_def", 100) * 100);
-            scDef2 = Math.Clamp(scDef2, 0, bc.Get("mob_max_sc_def", 100) * 100);
+            scDef = Math.Clamp(scDef, 0, bc.Get("mob_max_status_def", 100) * 100);
+            scDef2 = Math.Clamp(scDef2, 0, bc.Get("mob_max_status_def", 100) * 100);
         }
         if (tickDef == -1) tickDef = scDef;
         if ((flag & ScStart.NoRateDef) == 0)
@@ -292,6 +293,12 @@ public static class StatusChange
                 if (bl is Player ap && data.Skills.Get(type == Sc.Adrenaline ? Skills.SkillIds.BS_ADRENALINE : Skills.SkillIds.BS_ADRENALINE2) is { } ask
                     && !Skills.UnitSkill.WeaponOk(ap, ask.Require.Weapon)) return false;
                 break;
+            case >= 203 and <= 208: // SC_STRFOOD .. SC_LUKFOOD: not over a stronger food of the Cash Shop (status.cpp:10464-10487)
+                if (sc.Get(CashFood(type)) is { } cash && cash.Val1 > val1) return false;
+                break;
+            case >= 303 and <= 308: // SC_FOOD_STR_CASH .. SC_FOOD_LUK_CASH: not over a stronger normal food (10488-10511)
+                if (sc.Get(CashFood(type)) is { } food && food.Val1 > val1) return false;
+                break;
             case Sc.Cloaking: // status.cpp:10345-10352: no cloaking with no wall and a low skill level
                 if (bl is Player cp && Skills.SkillTree.Check(cp, Skills.SkillIds.AS_CLOAKING) < 3 && !Skills.AssassinSkills.CheckCloaking(map, bl, null))
                     return false;
@@ -322,6 +329,8 @@ public static class StatusChange
         // status.cpp:10759-10764: a self cast is not replaced by the weaker party share
         if (type is Sc.Adrenaline or Sc.Adrenaline2 or Sc.WeaponPerfection or Sc.OverThrust && sc.Get(type) is { } own && own.Val2 > val2)
             return false;
+        if (sc.Opt1 != 0 && scdb.Opt1 != 0) // Check for OPT1 stacking (status.cpp:10667-10675): a new one ends stone, freeze, stun or sleep
+            foreach (var t in sc.All.Where(x => data.StatusChanges.Get(x.Type) is { Opt1: not 0 }).Select(x => x.Type).ToList()) End(map, bl, t);
         foreach (var t in scdb.EndOnStart)
             if (sc.Has(t)) End(map, bl, t);
 
@@ -333,7 +342,11 @@ public static class StatusChange
             if (Skills.MercenarySkills.IsKillBonus(type) && old.Val1 > val1) val1 = old.Val1; // keeps the level, renews the time (status.cpp:10751-10757)
             // a stronger one runs; the guild auras break out of status.cpp:10788-10794 before that default (10800-10804)
             if (type == Sc.Jailed) (val2, val3, val4) = (old.Val2, old.Val3, old.Val4); // When a player is already jailed, do not edit the jail data (status.cpp:10779-10784)
-            else if (old.Val1 > val1 && type is not (Sc.Hiding or Sc.TrickDead) && !Skills.GuildActiveSkills.IsAuraSc(type)) return true;
+            else if (type == Skills.PaladinSc.Gospel && old.Val4 == Skills.SkillFlag.BctSelf) return false; // Must not override a casting gospel char. (10765-10768)
+            else if (type == Sc.Endure && old.Val4 != 0 && val4 == 0) return true; // Don't let you override infinite endure. (10772-10774)
+            else if (old.Val1 > val1 && type is not (Sc.Hiding or Sc.TrickDead) && !Skills.GuildActiveSkills.IsAuraSc(type)
+                && type is not (Skills.SorcererSc.PropertyWalk or Skills.MechanicSc.ShapeShift) // 10785-10787
+                && !scdb.Flags.Contains("OverlapIgnoreLevel")) return true; // a weaker potion, Devotion, combo ... renews (10800-10802)
             if (type is Sc.Hiding or Sc.TrickDead or Sc.Sight or Sc.Ruwach) { End(map, bl, type); return true; } // toggles
             End(map, bl, type, silent: true, refresh: true);
         }
@@ -370,7 +383,8 @@ public static class StatusChange
                 or 630 or 658 or 672 or 769:
                 tick = Infinite;
                 break;
-            case Sc.Stone or Sc.Poison or Sc.Bleeding or Sc.Burning:
+            case Sc.Stone or Sc.Poison or Sc.DPoison or Sc.Bleeding or Sc.Burning:
+                if (type == Sc.DPoison) LoseToDeadlyPoison(map, bl);
                 tickTime = Interval(type);
                 val4 = (int)Math.Min(tick - tickTime, int.MaxValue);
                 break;
@@ -393,6 +407,12 @@ public static class StatusChange
                 val2 = bl is Player || (!IsUndead(status.Race, status.DefEle, data.Battle) && status.Race != RcDemon) ? val1 : 0;
                 break;
             case Sc.TrickDead: tick = Infinite; break;
+            case >= StatusChangeCalc.AspdPotion0 and <= StatusChangeCalc.AspdPotion0 + 3: // status.cpp:11131-11136
+                val2 = 50 * (2 + type - StatusChangeCalc.AspdPotion0);
+                break;
+            case ScIncHealRate: // status.cpp:11794-11797
+                if (val1 < 1) val1 = 1;
+                break;
             case Sc.NoChat: Manner.Started(map, bl, ref val1, ref tick, ref tickTime); break; // status.cpp:11138-11147
             case Sc.BossMapInfo: // status.cpp:11234-11250: no boss_monster on the map fails the status
                 if (!BossMapInfo.Started(map, bl, ref val1, ref val4, tick, ref tickTime)) return false;
@@ -442,6 +462,8 @@ public static class StatusChange
                     if (type == Sc.Cloaking) val1 = 10; // no walk penalties
                     tick = 10000; // the duration is fixed to 10 seconds
                 }
+                // Cloaking: 1 a wall is near, 2 normal attacks do not end it, 4 skills do not end it (status.cpp:11277-11283)
+                if (type == Sc.Cloaking) val4 |= data.Battle.Get(bl is Player ? "player_cloak_check_type" : "monster_cloak_check_type", bl is Player ? 1 : 4) & 7;
                 break;
             case Sc.PoisonReact: // status.cpp:10906-10910
                 val2 = val1 / 2; // number of Envenom autocasts
@@ -499,7 +521,8 @@ public static class StatusChange
         if (scdb.States.Contains("NoMove")) sc.CantMove++;
         if (scdb.States.Contains("NoCast") || NoCastCond(e)) sc.CantCast++;
         if (scdb.States.Contains("NoAttack")) sc.CantAttack++;
-        if (scdb.States.Contains("NoPickup")) sc.CantPickup++;
+        if (scdb.States.Contains("NoPickItem")) sc.CantPickup++;
+        if (scdb.States.Contains("NoDropItem")) sc.CantDrop++;
         var optChanged = false;
         if (scdb.Opt1 != 0) { sc.Opt1 = scdb.Opt1; optChanged = true; }
         if (scdb.Opt2 != 0) { sc.Opt2 |= scdb.Opt2; optChanged = true; }
@@ -532,6 +555,7 @@ public static class StatusChange
         if (!WeightStatus.IsWeightStatus(type)) Recalc(map, bl, CalcsRegen(scdb));
         Skills.SkillStatusHooks.AfterStart(map, bl, e); // status.cpp:13247-13253 (SC_BERSERK)
         if (type == Sc.BossMapInfo) BossMapInfo.Announce(map, bl, e); // status.cpp:13263-13286
+        if (type == StatusCalcPort.ScItemScript && bl is Player) Icon(map, bl, val2, true, tick, 0, 0, 0); // Shows Buff Icons (status.cpp:13331-13334)
         Skills.MercenarySkills.KillBonusStarted(map, bl, type); // status.cpp:13288-13293
 
         if (tickTime > 0) Arm(map, bl, e, now + tickTime, TimerInterval);
@@ -539,6 +563,28 @@ public static class StatusChange
         if (bl is Mob bmd) map.BossMarksRefresh(bmd); // ro_server's map-wide boss marks: hidden or shown again at once
         return true;
     }
+
+    /// <summary>Deadly Poison takes 10 % (a player) or 15 % of the HP at once as long as it doesn't bring life below 25 %.</summary>
+    // Ported from rathena src/map/status.cpp:11151-11159 (commit 1c33058), GPL-3.0
+    private static void LoseToDeadlyPoison(MapInstance map, Unit bl)
+    {
+        var (hp, max) = (Combat.Hp(bl), Combat.MaxHp(bl));
+        if (hp <= max / 4) return;
+        var diff = (long)max * (bl is Player ? 10 : 15) / 100;
+        if (hp - diff < max / 4) diff = hp - max / 4;
+        Combat.StatusDamage(map, null, bl, diff, 0); // status_zap
+    }
+
+    internal const int ScIncHealRate = 267; // SC_INCHEALRATE (status.hpp)
+
+    /// <summary>SC_STRFOOD (203) .. SC_LUKFOOD to SC_FOOD_STR_CASH (303) .. and back; in the cash ones DEX comes before INT.</summary>
+    private static int CashFood(int type) => type switch
+    {
+        206 => 307, 207 => 306, // SC_INTFOOD, SC_DEXFOOD
+        307 => 206, 306 => 207,
+        < 300 => type + 100,
+        _ => type - 100,
+    };
 
     /// <summary>The kinds of status timers: status_change_timer's interval step, the end of the duration, the end after Refresh.</summary>
     internal const int TimerNone = 0, TimerInterval = 1, TimerEnd = 2, TimerRefreshEnd = 3;
@@ -672,6 +718,7 @@ public static class StatusChange
         sc.Remove(type);
         if (!refresh && type == Sc.NoChat) Manner.Ended(map, bl, timed); // status.cpp:13658-13664
         if (!refresh && type == Sc.Jailed) Jail.Ended(map, bl, e); // status.cpp:13769-13772
+        if (!refresh && type == StatusCalcPort.ScItemScript && bl is Player) Icon(map, bl, e.Val2, false, 0, 0, 0, 0); // Removes Buff Icons (13935-13938)
         if (!refresh) Skills.SkillStatusHooks.Ended(map, bl, e); // the per-status end cases of status_change_end (status.cpp:13470-13760)
         var scdb = map.Data?.StatusChanges.Get(type);
         // status_display_remove (status.cpp:13511-13512); a status started again keeps its place (status_display_add)
@@ -681,7 +728,8 @@ public static class StatusChange
             if (scdb.States.Contains("NoMove")) sc.CantMove = Math.Max(0, sc.CantMove - 1);
             if (scdb.States.Contains("NoCast") || NoCastCond(e)) sc.CantCast = Math.Max(0, sc.CantCast - 1);
             if (scdb.States.Contains("NoAttack")) sc.CantAttack = Math.Max(0, sc.CantAttack - 1);
-            if (scdb.States.Contains("NoPickup")) sc.CantPickup = Math.Max(0, sc.CantPickup - 1);
+            if (scdb.States.Contains("NoPickItem")) sc.CantPickup = Math.Max(0, sc.CantPickup - 1);
+            if (scdb.States.Contains("NoDropItem")) sc.CantDrop = Math.Max(0, sc.CantDrop - 1);
             var optChanged = false;
             if (scdb.Opt1 != 0 && sc.Opt1 == scdb.Opt1) { sc.Opt1 = 0; optChanged = true; }
             if (scdb.Opt2 != 0) { sc.Opt2 &= ~scdb.Opt2; optChanged = true; }

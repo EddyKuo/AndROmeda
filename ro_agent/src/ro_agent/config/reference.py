@@ -19,9 +19,10 @@ from ro_agent.config.book import Book
 from ro_agent.config.loader import PLAYER_FILE, SECTIONS
 from ro_agent.config.merge import merge
 from ro_agent.config.models import EncounterFile, JobFile
+from ro_agent.config.tree import Entry, Map, to_data
 from ro_agent.config.values import Amount
 from ro_agent.config.walk import child_hint, model_of
-from ro_agent.config.yaml_reader import Entry, Map, read_file, to_data
+from ro_agent.config.yaml_reader import read_file
 from ro_agent.engine.types import SourceRef
 from ro_agent.rules.potions import KINDS
 
@@ -43,13 +44,17 @@ CHAPTERS: tuple[tuple[str, tuple[str, ...]], ...] = (
             "job_change",
             "route",
             "exp_quests",
+            "eden_quests",
             "job_quests",
             "build",
             "growth_plan",
             "quest_goals",
         ),
     ),
-    ("在哪裡打、打什麼", ("lock_map", "fallback_areas", "teleport_search", "monsters", "loot", "leave_map")),
+    (
+        "在哪裡打、打什麼",
+        ("kill_steal", "lock_map", "fallback_areas", "teleport_search", "monsters", "loot", "leave_map"),
+    ),
     ("保命", ("auto_use", "auto_use_defaults", "recovery_items", "sit_auto", "teleport_auto", "safety")),
     ("回城、買賣和物品", ("home", "town_service", "when_poor", "items")),
     ("職業打法", tuple(JobFile.model_fields)),
@@ -139,7 +144,11 @@ class _Writer:
         pad = " " * deep
         yield from _comment(info.description or "", pad)
         mark = f"{pad}# " if hidden else pad
-        if (inner := model_of(info.annotation)) is not None and not hidden and not _may_be_none(info.annotation):
+        inner, whole = model_of(info.annotation), None
+        if isinstance(info.default, str):
+            # A word will do too, and is what holds.
+            inner, whole = None, inner
+        if inner is not None and not hidden and not _may_be_none(info.annotation):
             yield f"{pad}{name}:"
             for part in self._in_order(inner, path):
                 yield from self.field(inner, part, (*path, part), deep + 2, hidden=hidden)
@@ -157,6 +166,9 @@ class _Writer:
         rule = model_of(child_hint(info.annotation, 0)) if inner is None else inner if value is None else None
         if rule is not None and name != "plans":
             yield from self._explain(rule, ".".join(path), f"{pad}#")
+        if whole is not None:
+            yield f"{pad}# 只寫一條、不用清單，就是一直待在那裡。大括號裡可以寫："
+            yield from (f"{pad}#   {part}：{each.description}" for part, each in whole.model_fields.items())
 
     def _in_order(self, model: type[BaseModel], path: tuple[str, ...]) -> list[str]:
         """What hardly anybody changes comes last, and the old words not at all."""

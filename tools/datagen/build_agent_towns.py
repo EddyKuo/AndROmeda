@@ -31,11 +31,11 @@ import sys
 from pathlib import Path
 
 import build_map_npcs as npcs
+from agent_items import IMPORT, asks, items
+from agent_stamps import finish, watch
 
 ROOT = Path(__file__).resolve().parents[2]
 OUT = ROOT / "ro_agent" / "presets" / "towns.json"
-IMPORT = ROOT / "ro_server" / "data" / "import"
-ITEM_FILES = ("item_db_usable.yml", "item_db_equip.yml", "item_db_etc.yml")
 
 STORAGE = re.compile(r'"F_Kafra"|\bopenstorage\b')
 # Kafras of guild castles and of special places call the same function; only those in towns are looked at.
@@ -46,30 +46,9 @@ Cell = tuple[str, int, int]
 UPDATE = "Dealer_Update.txt"
 
 
-def prices(rathena: Path, extra: Path) -> dict[int, int]:
-    """Item id to what a shop asks for it. A line reader: the files are large and their style is always the same."""
-    found: dict[int, int] = {}
-    files = [rathena / "db" / "re" / name for name in ITEM_FILES] + [extra / "db" / "item_db.yml"]
-    for path in files:
-        if not path.is_file():
-            continue
-        item, buy, sell = None, None, None
-
-        def keep() -> None:
-            if item is not None and (buy is not None or sell is not None):
-                found[item] = buy if buy is not None else 2 * sell
-
-        for line in path.read_text(encoding="utf-8", errors="replace").splitlines():
-            if m := re.match(r"\s+- Id:\s*(\d+)", line):
-                keep()
-                item, buy, sell = int(m[1]), None, None
-            elif m := re.match(r"    (Buy|Sell):\s*(\d+)", line):
-                if m[1] == "Buy":
-                    buy = int(m[2])
-                else:
-                    sell = int(m[2])
-        keep()
-    return found
+def prices(rathena: Path) -> dict[int, int]:
+    """Item id to what a shop asks for it."""
+    return {number: asks(row) for number, row in items(rathena).items() if "Buy" in row or "Sell" in row}
 
 
 def goods(w4: str, cost: dict[int, int]) -> Shop:
@@ -86,9 +65,11 @@ def goods(w4: str, cost: dict[int, int]) -> Shop:
     return found
 
 
-def taken_away(files: list[str]) -> tuple[set[str], dict[str, set[int]]]:
-    """(NPCs that are unloaded when the server starts, items that a shop no longer sells), by unique name."""
+def taken_away(files: list[str]) -> tuple[set[str], dict[str, set[int]], dict[str, tuple[int, int]]]:
+    """(NPCs that are unloaded when the server starts, items that a shop no longer sells, where one is moved to on its
+    map), by unique name."""
     gone: set[str] = set()
+    moved: dict[str, tuple[int, int]] = {}
     unsold: dict[str, set[int]] = {}
     for path in files:
         if Path(path).name != UPDATE:
@@ -99,9 +80,11 @@ def taken_away(files: list[str]) -> tuple[set[str], dict[str, set[int]]]:
         if found is None:
             raise SystemExit(f"{path}: not written as before; look at it again")
         gone |= set(re.findall(r'unloadnpc\s*"([^"]+)"', found[1]))
-        for name, items in re.findall(r'npcshopdelitem\s*"([^"]+)"\s*,([\d\s,]+);', found[1]):
-            unsold.setdefault(name, set()).update(int(item) for item in items.split(","))
-    return gone, unsold
+        for name, unwanted in re.findall(r'npcshopdelitem\s*"([^"]+)"\s*,([\d\s,]+);', found[1]):
+            unsold.setdefault(name, set()).update(int(item) for item in unwanted.split(","))
+        for name, x, y in re.findall(r'movenpc\s*"([^"]+)"\s*,\s*(\d+)\s*,\s*(\d+)', found[1]):
+            moved[name] = int(x), int(y)
+    return gone, unsold, moved
 
 
 def menu_of(body: str) -> dict[int, str]:
@@ -120,7 +103,7 @@ def menu_of(body: str) -> dict[int, str]:
 def collect(files: list[str], cost: dict[int, int]) -> tuple[dict, dict, dict, list[tuple[str, str]]]:
     """(cell to goods, storage cells, repair cells, warps between maps). The key of a shop may have a fourth part: the
     entry of the menu."""
-    gone, unsold = taken_away(files)
+    gone, unsold, moved = taken_away(files)
     # Where each script with a menu of shops stands.
     menus: dict[Cell, dict[int, str]] = {}
     menu_kinds: dict[str, dict[int, str]] = {}
@@ -136,6 +119,8 @@ def collect(files: list[str], cost: dict[int, int]) -> tuple[dict, dict, dict, l
             kind = w2.strip()
             _, unique = npcs.split_name(w3)
             place = npcs.placement(w1)
+            if place and unique in moved:
+                place = place[0], *moved[unique]
             if kind.lower() in ("warp", "warp2"):
                 to = w4.split(",")
                 if place and len(to) > 2:
@@ -202,7 +187,7 @@ def text(place: tuple) -> str:
 
 def build(rathena: Path, tables: Path) -> dict:
     files = npcs.npc_files(str(rathena), str(IMPORT))
-    shops, storages, repairs, warps = collect(files, prices(rathena, IMPORT))
+    shops, storages, repairs, warps = collect(files, prices(rathena))
     names, towns = town_names(tables), {}
     for town in towns_of(files):
         inside = {to for start, to in warps if start == town and "_in" in to}
@@ -238,20 +223,14 @@ def render(towns: dict) -> str:
 
 
 def main() -> int:
+    watch()
     parser = argparse.ArgumentParser(description="Builds ro_agent/presets/towns.json")
     parser.add_argument("--rathena", type=Path, required=True)
     parser.add_argument("--tables", type=Path, required=True, help="the folder with world_info.tsv")
-    parser.add_argument("--out", type=Path, default=OUT)
     parser.add_argument("--check", action="store_true", help="only tell whether the file is up to date")
     args = parser.parse_args()
     made = render(build(args.rathena, args.tables))
-    if args.check:
-        same = args.out.is_file() and args.out.read_text(encoding="utf-8") == made
-        print("up to date" if same else f"stale: {args.out}")
-        return 0 if same else 1
-    args.out.write_text(made, encoding="utf-8", newline="\n")
-    print(f"{args.out}: {len(json.loads(made))} towns")
-    return 0
+    return finish({OUT: made}, args.rathena, args.check, f"{OUT.name}: {len(json.loads(made))} towns")
 
 
 if __name__ == "__main__":

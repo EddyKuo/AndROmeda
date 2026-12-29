@@ -30,6 +30,7 @@ public sealed class ItemScriptBridge(ItemScriptRunner runner, GameData data) : I
             ReadParam: type => CoreParams.Read(p, data.Jobs, type),
             SkillLevel: skill => int.TryParse(skill, out var id) ? p.Skills.GetValueOrDefault(id) : 0,
             OptionIndex: call.Option is null ? -1 : call.OptionIndex,
-            OptionId: call.Option?.Id ?? 0, OptionValue: call.Option?.Value ?? 0, OptionParam: call.Option?.Param ?? 0));
+            OptionId: call.Option?.Id ?? 0, OptionValue: call.Option?.Value ?? 0, OptionParam: call.Option?.Param ?? 0,
+            EquipPos: (int)(call.Equip?.Equip ?? 0)));
     }
 }

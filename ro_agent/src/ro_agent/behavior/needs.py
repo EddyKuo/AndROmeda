@@ -6,7 +6,8 @@ from __future__ import annotations
 
 from collections.abc import Iterator
 
-from ro_agent.behavior.situation import Situation
+from ro_agent.behavior import shafts
+from ro_agent.behavior.situation import LEFT_HAND, Situation
 from ro_agent.behavior.town.state import RIGHT_HAND
 from ro_agent.engine.types import ActionKind, BagItem, Intent, Priority
 from ro_agent.rules import needs
@@ -16,11 +17,12 @@ from ro_agent.rules.names import id_of, is_any
 from ro_agent.rules.needs_table import AMMO, ON_MADO, ON_WARG
 from ro_agent.rules.resources import amount_of, item_key
 
-LEFT_HAND = 32
 MADO, WARG, RIDING = "魔導機甲", "騎狼", "騎乘"
 FUEL = 6146
 # The Mistress takes the gemstones off all skills, and so does this song.
 MISTRESS, INTO_ABYSS = 4132, 83
+# The spirits of fire, water, wind and earth, and the word that sets one to work.
+SPIRITS, SPIRIT_CONTROL = (2457, 2458, 2459, 2460), 2456
 
 
 def checks(s: Situation, skill_id: int, level: int) -> Iterator[Check]:
@@ -34,13 +36,14 @@ def checks(s: Situation, skill_id: int, level: int) -> Iterator[Check]:
     yield from _mount(s, skill_id)
     yield from _statuses(s, skill_id)
     yield from _spheres(s, skill_id, level)
+    yield from _spirit(s, skill_id)
     if "bag" not in s.frame.unread:
         yield from _items(s, skill_id, level)
         yield from _ammo(s, skill_id)
 
 
 def _hands(s: Situation, hand: int) -> list[BagItem]:
-    return [b for b in s.frame.bag if b.equipped and (b.equip_slots or 0) & hand]
+    return [b for b in s.frame.bag if b.equipped and (b.worn_in or 0) & hand]
 
 
 def _weapon(s: Situation, skill_id: int) -> Iterator[Check]:
@@ -52,7 +55,7 @@ def _weapon(s: Situation, skill_id: int) -> Iterator[Check]:
     if any(item.item_id not in GEAR for item in held):
         return
     kinds = {GEAR[item.item_id].kind for item in held} - {""} or {"Fist"}
-    if not right and not any(b.equipped and b.equip_slots for b in s.frame.bag):
+    if not right and not any(b.equipped and b.worn_in for b in s.frame.bag):
         # Nobody tells what is worn, or where.
         return
     names = "、".join(needs.KINDS.get(kind, kind) for kind in wanted if kind != "Fist")
@@ -62,7 +65,7 @@ def _weapon(s: Situation, skill_id: int) -> Iterator[Check]:
 
 def has_shield(s: Situation) -> bool | None:
     """None: something in that hand is not known."""
-    left = [item for item in _hands(s, LEFT_HAND) if not (item.equip_slots or 0) & RIGHT_HAND]
+    left = [item for item in _hands(s, LEFT_HAND) if not (item.worn_in or 0) & RIGHT_HAND]
     if any(item.item_id not in GEAR for item in left):
         return None
     return any(not GEAR[item.item_id].kind for item in left)
@@ -118,7 +121,16 @@ def _spheres(s: Situation, skill_id: int, level: int) -> Iterator[Check]:
     if not {*needs.FREED_BY.get(skill_id, ())}.isdisjoint(s.me.statuses or ()):
         return
     least = 1 if need < 0 or skill_id in needs.ANY_SPHERES else need
-    yield Check("skill", have >= least, f"氣球、硬幣或靈魂能量要 {least} 個，現在 {have} 個")
+    yield Check("skill", have >= least, f"氣球、硬幣或靈魂能量要 {least} 個，現在 {have:,} 個")
+
+
+def _spirit(s: Situation, skill_id: int) -> Iterator[Check]:
+    """Nothing shows us whether a spirit is there. One word after each summoning is enough: it obeys until it leaves."""
+    if skill_id != SPIRIT_CONTROL:
+        return
+    used = s.memory.last_used
+    summoned = max(used.get(f"skill:{one}", -1) for one in SPIRITS)
+    yield Check("skill", summoned > used.get(f"skill:{SPIRIT_CONTROL}", -1), "沒有剛召喚來的精靈可以吩咐")
 
 
 def _items(s: Situation, skill_id: int, level: int) -> Iterator[Check]:
@@ -130,7 +142,7 @@ def _items(s: Situation, skill_id: int, level: int) -> Iterator[Check]:
         have = amount_of(s.frame, item_key(item_id)) or 0
         if skill_id in needs.HUNTER_TRAPS:
             have = max(have, count * (amount_of(s.frame, item_key(needs.ALLOY_TRAP)) or 0))
-        yield Check("skill", have >= count, f"要用掉{s.label('item', item_id)} {count} 個，背包剩 {have} 個")
+        yield Check("skill", have >= count, f"要用掉{s.label('item', item_id)} {count:,} 個，背包剩 {have:,} 個")
     if need.worn:
         there = [b for b in s.frame.bag if b.item_id in need.worn and (b.equipped or skill_id not in needs.WORN)]
         names = "或".join(s.label("item", item_id) for item_id in need.worn)
@@ -158,7 +170,7 @@ def _fits(s: Situation, skill_id: int, item_id: int) -> bool | None:
 
 def _quiver(s: Situation, skill_id: int) -> BagItem | None:
     """What could be put on for this skill, in the order of the settings; what they do not name is left alone."""
-    for ref in s.config.combat.auto_ammo:
+    for ref in shafts.refs(s):
         item_id = id_of(s.profile.names, "item", ref)
         if item_id is None or not _fits(s, skill_id, item_id) or s.memory.why_suspended(f"ammo:{item_id}") is not None:
             continue
@@ -174,6 +186,6 @@ def load(s: Situation, skill_id: int, label: str) -> Intent | None:
         return None
     if (stack := _quiver(s, skill_id)) is None:
         return None
-    args = {"index": stack.index, "item_id": stack.item_id, "fingerprint": stack.fingerprint}
+    args = stack.args()
     name, source = s.label("item", stack.item_id), s.where("combat", "auto_ammo")
     return s.intent(ActionKind.EQUIP_AMMO, args, Priority.SUPPORT, f"換上{name}", f"要用{label}", source)

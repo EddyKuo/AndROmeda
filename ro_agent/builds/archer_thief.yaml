@@ -428,7 +428,7 @@ builds:
   key: battle
   style: 戰鬥
   name: DEX+INT+VIT+AGI
-  for: 樂器攻擊單打，自己補歌舞
+  for: 單人拿弓用二連矢，手上是樂器時改用樂器攻擊
   default: true
   order: [dex 30, agi 20, dex 50, agi 35, dex 60, int 20, vit 15, int 40, dex 70, vit 30, agi 50, int 60, dex 80,
     vit 50, dex 90, int 71]
@@ -476,7 +476,7 @@ builds:
   key: battle
   style: 戰鬥
   name: DEX+INT+VIT+AGI
-  for: 奧義箭亂舞與樂器攻擊單打，自己補歌舞
+  for: 單人拿弓用二連矢，手上是樂器時改用奧義箭亂舞和樂器攻擊
   default: true
   order: [dex 30, agi 20, dex 50, agi 35, dex 60, int 20, vit 15, int 40, dex 70, vit 30, agi 50, int 60, dex 80,
     vit 50, dex 90, int 77]
@@ -721,7 +721,7 @@ builds:
   key: battle
   style: 戰鬥
   name: INT+DEX+VIT+AGI
-  for: 纏箭投擲單打，自己補歌舞
+  for: 單人拿弓用二連矢，手上是鞭子時改用纏箭投擲
   default: true
   order: [dex 30, agi 20, dex 50, agi 35, dex 60, int 20, vit 15, int 40, dex 70, vit 30, agi 50, int 60, dex 80,
     vit 50, dex 90, int 71]
@@ -769,7 +769,7 @@ builds:
   key: battle
   style: 戰鬥
   name: INT+DEX+VIT+AGI
-  for: 奧義箭亂舞與纏箭投擲單打，自己補歌舞
+  for: 單人拿弓用二連矢，手上是鞭子時改用奧義箭亂舞和纏箭投擲
   default: true
   order: [dex 30, agi 20, dex 50, agi 35, dex 60, int 20, vit 15, int 40, dex 70, vit 30, agi 50, int 60, dex 80,
     vit 50, dex 90, int 77]
@@ -1016,10 +1016,9 @@ builds:
   name: AGI+STR+DEX
   for: 短劍普攻加二刀連擊，靠迴避打怪
   default: true
-  order: [agi 30, str 20, dex 15, agi 45, str 40, dex 25, agi 60, str 60, dex 40, agi 70, str 70, luk 15, vit 25,
-    agi 80, str 80, dex 45, luk 20, vit 51]
-  skills: [NV_BASIC 9, TF_DOUBLE 5, TF_MISS 5, TF_DOUBLE 10, TF_MISS 10, TF_POISON 5, TF_STEAL 5, TF_HIDING 2, TF_POISON
-      10, TF_DETOXIFY 1, TF_STEAL 10, TF_HIDING 8]
+  order: [agi 30, str 20, dex 15, vit 15, agi 45, str 40, dex 25, vit 25, agi 60, str 60, vit 30, dex 40, agi 70,
+    str 70, vit 40, luk 15, agi 80, str 80, dex 45, luk 20, vit 51]
+  skills: [NV_BASIC 9, TF_DOUBLE 10, TF_STEAL 10, TF_POISON 5, TF_MISS 10, TF_HIDING 2, TF_POISON 10, TF_DETOXIFY 1, TF_HIDING 8]
   main_skills: [TF_POISON]
   values: sourced
   sources: ['https://irowiki.org/wiki/Thief']
@@ -1044,10 +1043,9 @@ builds:
   name: STR+AGI+DEX+LUK
   for: 拳刃普攻帶暴擊，音速投擲收尾
   default: true
-  order: [agi 30, str 20, dex 15, agi 45, str 40, dex 20, agi 60, str 60, luk 15, dex 30, agi 70, str 70, luk 30,
-    agi 80, str 80, dex 40, luk 40, vit 41]
-  skills: [NV_BASIC 9, TF_DOUBLE 5, TF_MISS 5, TF_DOUBLE 10, TF_MISS 10, TF_POISON 5, TF_STEAL 5, TF_HIDING 2, TF_POISON
-      10, TF_DETOXIFY 1, TF_STEAL 10, TF_HIDING 8, AS_KATAR 10, AS_SONICBLOW 5, AS_ENCHANTPOISON 5, AS_SONICBLOW
+  order: [agi 30, str 20, dex 15, vit 15, agi 45, str 40, dex 20, vit 25, agi 60, str 60, vit 30, dex 30, luk 15,
+    agi 70, str 70, luk 30, vit 40, agi 80, str 80, dex 40, luk 40, vit 41]
+  skills: [NV_BASIC 9, TF_DOUBLE 10, TF_STEAL 10, TF_POISON 5, TF_MISS 10, TF_HIDING 2, TF_POISON 10, TF_DETOXIFY 1, TF_HIDING 8, AS_KATAR 10, AS_SONICBLOW 5, AS_ENCHANTPOISON 5, AS_SONICBLOW
       10, AS_CLOAKING 3, AS_ENCHANTPOISON 10, AS_RIGHT 2, AS_LEFT 5, AS_GRIMTOOTH 5, AS_RIGHT 5, AS_CLOAKING 4]
   main_skills: [AS_SONICBLOW, AS_ENCHANTPOISON]
   values: inferred
@@ -1060,10 +1058,9 @@ builds:
   name: STR+AGI+DEX+LUK
   for: 兩手短劍普攻
   default: false
-  order: [agi 30, str 20, dex 15, agi 45, str 40, dex 25, agi 60, str 60, dex 40, agi 70, str 75, dex 50, agi 80,
-    luk 20, str 85, vit 37]
-  skills: [NV_BASIC 9, TF_DOUBLE 5, TF_MISS 5, TF_DOUBLE 10, TF_MISS 10, TF_POISON 5, TF_STEAL 5, TF_HIDING 2, TF_POISON
-      10, TF_DETOXIFY 1, TF_STEAL 10, TF_HIDING 8, AS_RIGHT 5, AS_LEFT 5, AS_ENCHANTPOISON 10, AS_KATAR 4, AS_SONICBLOW
+  order: [agi 30, str 20, dex 15, vit 15, agi 45, str 40, dex 25, vit 25, agi 60, str 60, vit 30, dex 40, agi 70,
+    str 75, dex 50, agi 80, luk 20, str 85, vit 37]
+  skills: [NV_BASIC 9, TF_DOUBLE 10, TF_STEAL 10, TF_POISON 5, TF_MISS 10, TF_HIDING 2, TF_POISON 10, TF_DETOXIFY 1, TF_HIDING 8, AS_RIGHT 5, AS_LEFT 5, AS_ENCHANTPOISON 10, AS_KATAR 4, AS_SONICBLOW
       10, AS_CLOAKING 3, AS_KATAR 10, AS_CLOAKING 9]
   main_skills: [AS_ENCHANTPOISON]
   values: inferred
@@ -1078,8 +1075,7 @@ builds:
   default: false
   order: [agi 30, str 20, dex 15, agi 45, str 50, dex 25, str 70, agi 55, dex 40, vit 20, str 80, dex 50, agi 70,
     str 90, vit 52]
-  skills: [NV_BASIC 9, TF_DOUBLE 5, TF_MISS 5, TF_DOUBLE 10, TF_MISS 10, TF_POISON 5, TF_STEAL 5, TF_HIDING 2, TF_POISON
-      10, TF_DETOXIFY 1, TF_STEAL 10, TF_HIDING 8, AS_KATAR 4, AS_SONICBLOW 10, AS_KATAR 10, AS_CLOAKING 2, AS_GRIMTOOTH
+  skills: [NV_BASIC 9, TF_DOUBLE 10, TF_STEAL 10, TF_POISON 5, TF_MISS 10, TF_HIDING 2, TF_POISON 10, TF_DETOXIFY 1, TF_HIDING 8, AS_KATAR 4, AS_SONICBLOW 10, AS_KATAR 10, AS_CLOAKING 2, AS_GRIMTOOTH
       5, AS_ENCHANTPOISON 5, AS_CLOAKING 3, AS_RIGHT 2, AS_LEFT 5, AS_ENCHANTPOISON 10, AS_RIGHT 5, AS_CLOAKING
       4]
   main_skills: [AS_SONICBLOW, AS_GRIMTOOTH]
@@ -1092,10 +1088,9 @@ builds:
   name: STR+AGI+DEX+LUK
   for: 拳刃普攻帶暴擊，音速投擲收尾
   default: true
-  order: [agi 30, str 20, dex 15, agi 45, str 40, dex 20, agi 60, str 60, luk 15, dex 30, agi 70, str 70, luk 30,
-    agi 80, str 80, dex 40, luk 40, vit 49]
-  skills: [NV_BASIC 9, TF_DOUBLE 5, TF_MISS 5, TF_DOUBLE 10, TF_MISS 10, TF_POISON 5, TF_STEAL 5, TF_HIDING 2, TF_POISON
-      10, TF_DETOXIFY 1, TF_STEAL 10, TF_HIDING 8, AS_KATAR 7, ASC_KATAR 5, AS_KATAR 10, AS_SONICBLOW 10, AS_ENCHANTPOISON
+  order: [agi 30, str 20, dex 15, vit 15, agi 45, str 40, dex 20, vit 25, agi 60, str 60, vit 30, dex 30, luk 15,
+    agi 70, str 70, luk 30, vit 40, agi 80, str 80, dex 40, luk 40, vit 49]
+  skills: [NV_BASIC 9, TF_DOUBLE 10, TF_STEAL 10, TF_POISON 5, TF_MISS 10, TF_HIDING 2, TF_POISON 10, TF_DETOXIFY 1, TF_HIDING 8, AS_KATAR 7, ASC_KATAR 5, AS_KATAR 10, AS_SONICBLOW 10, AS_ENCHANTPOISON
       5, ASC_CDP 1, ASC_EDP 5, AS_RIGHT 3, AS_CLOAKING 3, AS_ENCHANTPOISON 6, ASC_BREAKER 1, ASC_METEORASSAULT 10,
     AS_LEFT 5, AS_RIGHT 5, AS_GRIMTOOTH 5, AS_ENCHANTPOISON 9]
   main_skills: [AS_SONICBLOW, AS_ENCHANTPOISON, ASC_EDP]
@@ -1109,10 +1104,9 @@ builds:
   name: STR+AGI+DEX+LUK
   for: 兩手短劍普攻
   default: false
-  order: [agi 30, str 20, dex 15, agi 45, str 40, dex 25, agi 60, str 60, dex 40, agi 70, str 75, dex 50, agi 80,
-    luk 20, str 85, vit 46]
-  skills: [NV_BASIC 9, TF_DOUBLE 5, TF_MISS 5, TF_DOUBLE 10, TF_MISS 10, TF_POISON 5, TF_STEAL 5, TF_HIDING 2, TF_POISON
-      10, TF_DETOXIFY 1, TF_STEAL 10, TF_HIDING 8, AS_RIGHT 5, AS_LEFT 5, AS_ENCHANTPOISON 5, ASC_CDP 1, ASC_EDP
+  order: [agi 30, str 20, dex 15, vit 15, agi 45, str 40, dex 25, vit 25, agi 60, str 60, vit 30, dex 40, agi 70,
+    str 75, dex 50, agi 80, luk 20, str 85, vit 46]
+  skills: [NV_BASIC 9, TF_DOUBLE 10, TF_STEAL 10, TF_POISON 5, TF_MISS 10, TF_HIDING 2, TF_POISON 10, TF_DETOXIFY 1, TF_HIDING 8, AS_RIGHT 5, AS_LEFT 5, AS_ENCHANTPOISON 5, ASC_CDP 1, ASC_EDP
       5, AS_ENCHANTPOISON 10, AS_KATAR 5, AS_SONICBLOW 5, AS_CLOAKING 3, ASC_BREAKER 1, ASC_METEORASSAULT 10, AS_SONICBLOW
       10, AS_KATAR 10, AS_GRIMTOOTH 5, ASC_KATAR 4]
   main_skills: [AS_ENCHANTPOISON, ASC_EDP]
@@ -1128,8 +1122,7 @@ builds:
   default: false
   order: [agi 30, str 20, dex 15, agi 45, str 50, dex 25, str 70, agi 55, dex 40, vit 20, str 80, dex 50, agi 70,
     str 90, vit 59]
-  skills: [NV_BASIC 9, TF_DOUBLE 5, TF_MISS 5, TF_DOUBLE 10, TF_MISS 10, TF_POISON 5, TF_STEAL 5, TF_HIDING 2, TF_POISON
-      10, TF_DETOXIFY 1, TF_STEAL 10, TF_HIDING 8, AS_KATAR 4, AS_SONICBLOW 10, AS_KATAR 7, ASC_KATAR 5, AS_ENCHANTPOISON
+  skills: [NV_BASIC 9, TF_DOUBLE 10, TF_STEAL 10, TF_POISON 5, TF_MISS 10, TF_HIDING 2, TF_POISON 10, TF_DETOXIFY 1, TF_HIDING 8, AS_KATAR 4, AS_SONICBLOW 10, AS_KATAR 7, ASC_KATAR 5, AS_ENCHANTPOISON
       5, ASC_CDP 1, ASC_EDP 5, AS_KATAR 10, AS_RIGHT 3, AS_CLOAKING 3, AS_ENCHANTPOISON 6, ASC_BREAKER 1, ASC_METEORASSAULT
       10, AS_LEFT 5, AS_GRIMTOOTH 5, AS_RIGHT 5, AS_CLOAKING 6]
   main_skills: [AS_SONICBLOW, ASC_METEORASSAULT, ASC_EDP]
@@ -1144,8 +1137,7 @@ builds:
   default: false
   order: [agi 30, str 20, dex 15, agi 45, str 40, int 30, dex 25, int 50, str 60, dex 30, int 70, str 80, vit 25,
     int 85, vit 45]
-  skills: [NV_BASIC 9, TF_DOUBLE 5, TF_MISS 5, TF_DOUBLE 10, TF_MISS 10, TF_POISON 5, TF_STEAL 5, TF_HIDING 2, TF_POISON
-      10, TF_DETOXIFY 1, TF_STEAL 10, TF_HIDING 8, AS_ENCHANTPOISON 6, AS_CLOAKING 3, ASC_BREAKER 10, ASC_CDP 1,
+  skills: [NV_BASIC 9, TF_DOUBLE 10, TF_STEAL 10, TF_POISON 5, TF_MISS 10, TF_HIDING 2, TF_POISON 10, TF_DETOXIFY 1, TF_HIDING 8, AS_ENCHANTPOISON 6, AS_CLOAKING 3, ASC_BREAKER 10, ASC_CDP 1,
     ASC_EDP 5, AS_KATAR 5, AS_SONICBLOW 5, AS_RIGHT 3, ASC_METEORASSAULT 10, AS_KATAR 10, AS_SONICBLOW 10, AS_LEFT
       5, AS_RIGHT 5, ASC_KATAR 4]
   main_skills: [ASC_BREAKER, ASC_EDP, ASC_METEORASSAULT]
@@ -1158,11 +1150,10 @@ builds:
   name: LUK+STR+AGI+DEX+VIT
   for: 迴旋刀刃加迴旋十字斬清成群的怪
   default: true
-  order: [agi 30, str 20, dex 15, agi 45, str 40, dex 20, agi 60, str 60, luk 15, dex 30, agi 70, str 70, luk 30,
-    agi 80, str 80, dex 40, luk 40, vit 41, str 90, agi 100, vit 50, luk 60, str 100, vit 70, dex 50, luk 80, str
-      110, vit 80, dex 60, luk 100, str 120, agi 110, vit 90, luk 120, dex 95]
-  skills: [NV_BASIC 9, TF_DOUBLE 5, TF_MISS 5, TF_DOUBLE 10, TF_MISS 10, TF_POISON 5, TF_STEAL 5, TF_HIDING 2, TF_POISON
-      10, TF_DETOXIFY 1, TF_STEAL 10, TF_HIDING 8, AS_KATAR 10, AS_SONICBLOW 5, AS_ENCHANTPOISON 5, AS_SONICBLOW
+  order: [agi 30, str 20, dex 15, vit 15, agi 45, str 40, dex 20, vit 25, agi 60, str 60, vit 30, dex 30, luk 15,
+    agi 70, str 70, luk 30, vit 40, agi 80, str 80, dex 40, luk 40, vit 41, str 90, agi 100, vit 50, luk 60, str
+    100, vit 70, dex 50, luk 80, str 110, vit 80, dex 60, luk 100, str 120, agi 110, vit 90, luk 120, dex 95]
+  skills: [NV_BASIC 9, TF_DOUBLE 10, TF_STEAL 10, TF_POISON 5, TF_MISS 10, TF_HIDING 2, TF_POISON 10, TF_DETOXIFY 1, TF_HIDING 8, AS_KATAR 10, AS_SONICBLOW 5, AS_ENCHANTPOISON 5, AS_SONICBLOW
       10, AS_CLOAKING 3, AS_ENCHANTPOISON 10, AS_RIGHT 2, AS_LEFT 5, AS_GRIMTOOTH 5, AS_RIGHT 5, AS_CLOAKING 4,
     GC_ROLLINGCUTTER 5, GC_CROSSRIPPERSLASHER 5, GC_CROSSIMPACT 5, GC_RESEARCHNEWPOISON 10, GC_DARKILLUSION 5, GC_DARKCROW
       5, GC_CLOAKINGEXCEED 5, GC_PHANTOMMENACE 1, GC_HALLUCINATIONWALK 5, GC_WEAPONBLOCKING 3, GC_CREATENEWPOISON
@@ -1178,11 +1169,10 @@ builds:
   name: LUK+AGI+STR+DEX+VIT
   for: 兩手短劍高速暴擊普攻
   default: false
-  order: [agi 30, str 20, dex 15, agi 45, str 40, dex 25, agi 60, str 60, dex 40, agi 70, str 75, dex 50, agi 80,
-    luk 20, str 85, vit 37, agi 100, luk 50, vit 50, agi 110, luk 70, vit 70, dex 60, str 95, luk 90, agi 120, str
-      100, vit 80, luk 110, dex 80, luk 120, str 120]
-  skills: [NV_BASIC 9, TF_DOUBLE 5, TF_MISS 5, TF_DOUBLE 10, TF_MISS 10, TF_POISON 5, TF_STEAL 5, TF_HIDING 2, TF_POISON
-      10, TF_DETOXIFY 1, TF_STEAL 10, TF_HIDING 8, AS_RIGHT 5, AS_LEFT 5, AS_ENCHANTPOISON 10, AS_KATAR 4, AS_SONICBLOW
+  order: [agi 30, str 20, dex 15, vit 15, agi 45, str 40, dex 25, vit 25, agi 60, str 60, vit 30, dex 40, agi 70,
+    str 75, dex 50, agi 80, luk 20, str 85, vit 37, agi 100, luk 50, vit 50, agi 110, luk 70, vit 70, dex 60, str
+    95, luk 90, agi 120, str 100, vit 80, luk 110, dex 80, luk 120, str 120]
+  skills: [NV_BASIC 9, TF_DOUBLE 10, TF_STEAL 10, TF_POISON 5, TF_MISS 10, TF_HIDING 2, TF_POISON 10, TF_DETOXIFY 1, TF_HIDING 8, AS_RIGHT 5, AS_LEFT 5, AS_ENCHANTPOISON 10, AS_KATAR 4, AS_SONICBLOW
       10, AS_CLOAKING 3, AS_KATAR 10, AS_CLOAKING 9, GC_CROSSIMPACT 5, GC_RESEARCHNEWPOISON 10, GC_VENOMIMPRESS
       5, GC_DARKILLUSION 5, GC_DARKCROW 5, GC_CLOAKINGEXCEED 5, GC_PHANTOMMENACE 1, GC_HALLUCINATIONWALK 5, GC_WEAPONBLOCKING
       5, GC_COUNTERSLASH 10, GC_CREATENEWPOISON 1, GC_POISONINGWEAPON 5, ALL_FULL_THROTTLE 5, GC_ROLLINGCUTTER 2]
@@ -1199,8 +1189,7 @@ builds:
   order: [agi 30, str 20, dex 15, agi 45, str 50, dex 25, str 70, agi 55, dex 40, vit 20, str 80, dex 50, agi 70,
     str 90, vit 52, str 100, vit 60, agi 80, luk 40, str 110, vit 70, dex 60, luk 70, str 120, agi 90, vit 90, luk
       100, str 125, luk 125, dex 92]
-  skills: [NV_BASIC 9, TF_DOUBLE 5, TF_MISS 5, TF_DOUBLE 10, TF_MISS 10, TF_POISON 5, TF_STEAL 5, TF_HIDING 2, TF_POISON
-      10, TF_DETOXIFY 1, TF_STEAL 10, TF_HIDING 8, AS_KATAR 4, AS_SONICBLOW 10, AS_KATAR 10, AS_CLOAKING 2, AS_GRIMTOOTH
+  skills: [NV_BASIC 9, TF_DOUBLE 10, TF_STEAL 10, TF_POISON 5, TF_MISS 10, TF_HIDING 2, TF_POISON 10, TF_DETOXIFY 1, TF_HIDING 8, AS_KATAR 4, AS_SONICBLOW 10, AS_KATAR 10, AS_CLOAKING 2, AS_GRIMTOOTH
       5, AS_ENCHANTPOISON 5, AS_CLOAKING 3, AS_RIGHT 2, AS_LEFT 5, AS_ENCHANTPOISON 10, AS_RIGHT 5, AS_CLOAKING
       4, GC_CROSSIMPACT 5, GC_DARKILLUSION 5, GC_DARKCROW 5, GC_RESEARCHNEWPOISON 10, GC_VENOMIMPRESS 5, GC_ROLLINGCUTTER
       5, GC_CROSSRIPPERSLASHER 5, GC_CLOAKINGEXCEED 5, GC_PHANTOMMENACE 1, GC_HALLUCINATIONWALK 5, GC_WEAPONBLOCKING
@@ -1215,11 +1204,10 @@ builds:
   name: LUK+STR+AGI+DEX+VIT
   for: 迴旋刀刃加迴旋十字斬清成群的怪
   default: true
-  order: [agi 30, str 20, dex 15, agi 45, str 40, dex 20, agi 60, str 60, luk 15, dex 30, agi 70, str 70, luk 30,
-    agi 80, str 80, dex 40, luk 40, vit 41, str 90, agi 100, vit 50, luk 60, str 100, vit 70, dex 50, luk 80, str
-      110, vit 80, dex 60, luk 100, str 120, agi 110, vit 90, luk 120, dex 95]
-  skills: [NV_BASIC 9, TF_DOUBLE 5, TF_MISS 5, TF_DOUBLE 10, TF_MISS 10, TF_POISON 5, TF_STEAL 5, TF_HIDING 2, TF_POISON
-      10, TF_DETOXIFY 1, TF_STEAL 10, TF_HIDING 8, AS_KATAR 7, ASC_KATAR 5, AS_KATAR 10, AS_SONICBLOW 10, AS_ENCHANTPOISON
+  order: [agi 30, str 20, dex 15, vit 15, agi 45, str 40, dex 20, vit 25, agi 60, str 60, vit 30, dex 30, luk 15,
+    agi 70, str 70, luk 30, vit 40, agi 80, str 80, dex 40, luk 40, vit 41, str 90, agi 100, vit 50, luk 60, str
+    100, vit 70, dex 50, luk 80, str 110, vit 80, dex 60, luk 100, str 120, agi 110, vit 90, luk 120, dex 95]
+  skills: [NV_BASIC 9, TF_DOUBLE 10, TF_STEAL 10, TF_POISON 5, TF_MISS 10, TF_HIDING 2, TF_POISON 10, TF_DETOXIFY 1, TF_HIDING 8, AS_KATAR 7, ASC_KATAR 5, AS_KATAR 10, AS_SONICBLOW 10, AS_ENCHANTPOISON
       5, ASC_CDP 1, ASC_EDP 5, AS_RIGHT 3, AS_CLOAKING 3, AS_ENCHANTPOISON 6, ASC_BREAKER 1, ASC_METEORASSAULT 10,
     AS_LEFT 5, AS_RIGHT 5, AS_GRIMTOOTH 5, AS_ENCHANTPOISON 9, GC_ROLLINGCUTTER 5, GC_CROSSRIPPERSLASHER 5, GC_CROSSIMPACT
       5, GC_RESEARCHNEWPOISON 10, GC_DARKILLUSION 5, GC_DARKCROW 5, GC_CLOAKINGEXCEED 5, GC_PHANTOMMENACE 1, GC_HALLUCINATIONWALK
@@ -1235,11 +1223,10 @@ builds:
   name: LUK+AGI+STR+DEX+VIT
   for: 兩手短劍高速暴擊普攻
   default: false
-  order: [agi 30, str 20, dex 15, agi 45, str 40, dex 25, agi 60, str 60, dex 40, agi 70, str 75, dex 50, agi 80,
-    luk 20, str 85, vit 37, agi 100, luk 50, vit 50, agi 110, luk 70, vit 70, dex 60, str 95, luk 90, agi 120, str
-      100, vit 80, luk 110, dex 80, luk 120, str 120]
-  skills: [NV_BASIC 9, TF_DOUBLE 5, TF_MISS 5, TF_DOUBLE 10, TF_MISS 10, TF_POISON 5, TF_STEAL 5, TF_HIDING 2, TF_POISON
-      10, TF_DETOXIFY 1, TF_STEAL 10, TF_HIDING 8, AS_RIGHT 5, AS_LEFT 5, AS_ENCHANTPOISON 5, ASC_CDP 1, ASC_EDP
+  order: [agi 30, str 20, dex 15, vit 15, agi 45, str 40, dex 25, vit 25, agi 60, str 60, vit 30, dex 40, agi 70,
+    str 75, dex 50, agi 80, luk 20, str 85, vit 37, agi 100, luk 50, vit 50, agi 110, luk 70, vit 70, dex 60, str
+    95, luk 90, agi 120, str 100, vit 80, luk 110, dex 80, luk 120, str 120]
+  skills: [NV_BASIC 9, TF_DOUBLE 10, TF_STEAL 10, TF_POISON 5, TF_MISS 10, TF_HIDING 2, TF_POISON 10, TF_DETOXIFY 1, TF_HIDING 8, AS_RIGHT 5, AS_LEFT 5, AS_ENCHANTPOISON 5, ASC_CDP 1, ASC_EDP
       5, AS_ENCHANTPOISON 10, AS_KATAR 5, AS_SONICBLOW 5, AS_CLOAKING 3, ASC_BREAKER 1, ASC_METEORASSAULT 10, AS_SONICBLOW
       10, AS_KATAR 10, AS_GRIMTOOTH 5, ASC_KATAR 4, GC_CROSSIMPACT 5, GC_RESEARCHNEWPOISON 10, GC_VENOMIMPRESS 5,
     GC_DARKILLUSION 5, GC_DARKCROW 5, GC_CLOAKINGEXCEED 5, GC_PHANTOMMENACE 1, GC_HALLUCINATIONWALK 5, GC_WEAPONBLOCKING
@@ -1257,8 +1244,7 @@ builds:
   order: [agi 30, str 20, dex 15, agi 45, str 50, dex 25, str 70, agi 55, dex 40, vit 20, str 80, dex 50, agi 70,
     str 90, vit 52, str 100, vit 60, agi 80, luk 40, str 110, vit 70, dex 60, luk 70, str 120, agi 90, vit 90, luk
       100, str 125, luk 125, dex 92]
-  skills: [NV_BASIC 9, TF_DOUBLE 5, TF_MISS 5, TF_DOUBLE 10, TF_MISS 10, TF_POISON 5, TF_STEAL 5, TF_HIDING 2, TF_POISON
-      10, TF_DETOXIFY 1, TF_STEAL 10, TF_HIDING 8, AS_KATAR 4, AS_SONICBLOW 10, AS_KATAR 7, ASC_KATAR 5, AS_ENCHANTPOISON
+  skills: [NV_BASIC 9, TF_DOUBLE 10, TF_STEAL 10, TF_POISON 5, TF_MISS 10, TF_HIDING 2, TF_POISON 10, TF_DETOXIFY 1, TF_HIDING 8, AS_KATAR 4, AS_SONICBLOW 10, AS_KATAR 7, ASC_KATAR 5, AS_ENCHANTPOISON
       5, ASC_CDP 1, ASC_EDP 5, AS_KATAR 10, AS_RIGHT 3, AS_CLOAKING 3, AS_ENCHANTPOISON 6, ASC_BREAKER 1, ASC_METEORASSAULT
       10, AS_LEFT 5, AS_GRIMTOOTH 5, AS_RIGHT 5, AS_CLOAKING 6, GC_CROSSIMPACT 5, GC_DARKILLUSION 5, GC_DARKCROW
       5, GC_RESEARCHNEWPOISON 10, GC_VENOMIMPRESS 5, GC_ROLLINGCUTTER 5, GC_CROSSRIPPERSLASHER 5, GC_CLOAKINGEXCEED
@@ -1277,8 +1263,7 @@ builds:
   order: [agi 30, str 20, dex 15, agi 45, str 40, int 30, dex 25, int 50, str 60, dex 30, int 70, str 80, vit 25,
     int 85, vit 35, str 100, int 100, vit 60, dex 60, str 110, int 110, vit 80, dex 80, agi 60, str 120, int 120,
     vit 90, dex 100, agi 80, luk 69]
-  skills: [NV_BASIC 9, TF_DOUBLE 5, TF_MISS 5, TF_DOUBLE 10, TF_MISS 10, TF_POISON 5, TF_STEAL 5, TF_HIDING 2, TF_POISON
-      10, TF_DETOXIFY 1, TF_STEAL 10, TF_HIDING 8, AS_ENCHANTPOISON 6, AS_CLOAKING 3, ASC_BREAKER 10, ASC_CDP 1,
+  skills: [NV_BASIC 9, TF_DOUBLE 10, TF_STEAL 10, TF_POISON 5, TF_MISS 10, TF_HIDING 2, TF_POISON 10, TF_DETOXIFY 1, TF_HIDING 8, AS_ENCHANTPOISON 6, AS_CLOAKING 3, ASC_BREAKER 10, ASC_CDP 1,
     ASC_EDP 5, AS_KATAR 5, AS_SONICBLOW 5, AS_RIGHT 3, ASC_METEORASSAULT 10, AS_KATAR 10, AS_SONICBLOW 10, AS_LEFT
       5, AS_RIGHT 5, ASC_KATAR 4, GC_CROSSIMPACT 5, GC_DARKILLUSION 5, GC_DARKCROW 5, GC_RESEARCHNEWPOISON 10, GC_VENOMIMPRESS
       5, GC_ROLLINGCUTTER 5, GC_CROSSRIPPERSLASHER 5, GC_CLOAKINGEXCEED 5, GC_PHANTOMMENACE 1, GC_HALLUCINATIONWALK
@@ -1293,12 +1278,11 @@ builds:
   name: LUK+STR+AGI+DEX+VIT
   for: 野蠻衝擊清成群的怪
   default: true
-  order: [agi 30, str 20, dex 15, agi 45, str 40, dex 20, agi 60, str 60, luk 15, dex 30, agi 70, str 70, luk 30,
-    agi 80, str 80, dex 40, luk 40, vit 41, str 90, agi 100, vit 50, luk 60, str 100, vit 70, dex 50, luk 80, str
-      110, vit 80, dex 60, luk 100, str 120, agi 110, vit 90, luk 120, dex 95]
+  order: [agi 30, str 20, dex 15, vit 15, agi 45, str 40, dex 20, vit 25, agi 60, str 60, vit 30, dex 30, luk 15,
+    agi 70, str 70, luk 30, vit 40, agi 80, str 80, dex 40, luk 40, vit 41, str 90, agi 100, vit 50, luk 60, str
+    100, vit 70, dex 50, luk 80, str 110, vit 80, dex 60, luk 100, str 120, agi 110, vit 90, luk 120, dex 95]
   traits: [pow 50, crt 40, pow 100, crt 100, con 35, pow 110, crt 110, con 72]
-  skills: [NV_BASIC 9, TF_DOUBLE 5, TF_MISS 5, TF_DOUBLE 10, TF_MISS 10, TF_POISON 5, TF_STEAL 5, TF_HIDING 2, TF_POISON
-      10, TF_DETOXIFY 1, TF_STEAL 10, TF_HIDING 8, AS_KATAR 7, ASC_KATAR 5, AS_KATAR 10, AS_SONICBLOW 10, AS_ENCHANTPOISON
+  skills: [NV_BASIC 9, TF_DOUBLE 10, TF_STEAL 10, TF_POISON 5, TF_MISS 10, TF_HIDING 2, TF_POISON 10, TF_DETOXIFY 1, TF_HIDING 8, AS_KATAR 7, ASC_KATAR 5, AS_KATAR 10, AS_SONICBLOW 10, AS_ENCHANTPOISON
       5, ASC_CDP 1, ASC_EDP 5, AS_RIGHT 3, AS_CLOAKING 3, AS_ENCHANTPOISON 6, ASC_BREAKER 1, ASC_METEORASSAULT 10,
     AS_LEFT 5, AS_RIGHT 5, AS_GRIMTOOTH 5, AS_ENCHANTPOISON 9, GC_ROLLINGCUTTER 5, GC_CROSSRIPPERSLASHER 5, GC_CROSSIMPACT
       5, GC_RESEARCHNEWPOISON 10, GC_DARKILLUSION 5, GC_DARKCROW 5, GC_CLOAKINGEXCEED 5, GC_PHANTOMMENACE 1, GC_HALLUCINATIONWALK
@@ -1319,12 +1303,11 @@ builds:
   name: LUK+AGI+STR+DEX+VIT
   for: 永恆斬擊與暗影刺擊
   default: false
-  order: [agi 30, str 20, dex 15, agi 45, str 40, dex 25, agi 60, str 60, dex 40, agi 70, str 75, dex 50, agi 80,
-    luk 20, str 85, vit 37, agi 100, luk 50, vit 50, agi 110, luk 70, vit 70, dex 60, str 95, luk 90, agi 120, str
-      100, vit 80, luk 110, dex 80, luk 120, str 120]
+  order: [agi 30, str 20, dex 15, vit 15, agi 45, str 40, dex 25, vit 25, agi 60, str 60, vit 30, dex 40, agi 70,
+    str 75, dex 50, agi 80, luk 20, str 85, vit 37, agi 100, luk 50, vit 50, agi 110, luk 70, vit 70, dex 60, str
+    95, luk 90, agi 120, str 100, vit 80, luk 110, dex 80, luk 120, str 120]
   traits: [pow 50, crt 40, pow 100, crt 100, con 35, pow 110, crt 110, con 72]
-  skills: [NV_BASIC 9, TF_DOUBLE 5, TF_MISS 5, TF_DOUBLE 10, TF_MISS 10, TF_POISON 5, TF_STEAL 5, TF_HIDING 2, TF_POISON
-      10, TF_DETOXIFY 1, TF_STEAL 10, TF_HIDING 8, AS_RIGHT 5, AS_LEFT 5, AS_ENCHANTPOISON 5, ASC_CDP 1, ASC_EDP
+  skills: [NV_BASIC 9, TF_DOUBLE 10, TF_STEAL 10, TF_POISON 5, TF_MISS 10, TF_HIDING 2, TF_POISON 10, TF_DETOXIFY 1, TF_HIDING 8, AS_RIGHT 5, AS_LEFT 5, AS_ENCHANTPOISON 5, ASC_CDP 1, ASC_EDP
       5, AS_ENCHANTPOISON 10, AS_KATAR 5, AS_SONICBLOW 5, AS_CLOAKING 3, ASC_BREAKER 1, ASC_METEORASSAULT 10, AS_SONICBLOW
       10, AS_KATAR 10, AS_GRIMTOOTH 5, ASC_KATAR 4, GC_CROSSIMPACT 5, GC_RESEARCHNEWPOISON 10, GC_VENOMIMPRESS 5,
     GC_DARKILLUSION 5, GC_DARKCROW 5, GC_CLOAKINGEXCEED 5, GC_PHANTOMMENACE 1, GC_HALLUCINATIONWALK 5, GC_WEAPONBLOCKING
@@ -1347,8 +1330,7 @@ builds:
     str 90, vit 52, str 100, vit 60, agi 80, luk 40, str 110, vit 70, dex 60, luk 70, str 120, agi 90, vit 90, luk
       100, str 125, luk 125, dex 92]
   traits: [pow 50, crt 40, pow 100, crt 100, con 35, pow 110, crt 110, con 72]
-  skills: [NV_BASIC 9, TF_DOUBLE 5, TF_MISS 5, TF_DOUBLE 10, TF_MISS 10, TF_POISON 5, TF_STEAL 5, TF_HIDING 2, TF_POISON
-      10, TF_DETOXIFY 1, TF_STEAL 10, TF_HIDING 8, AS_KATAR 4, AS_SONICBLOW 10, AS_KATAR 7, ASC_KATAR 5, AS_ENCHANTPOISON
+  skills: [NV_BASIC 9, TF_DOUBLE 10, TF_STEAL 10, TF_POISON 5, TF_MISS 10, TF_HIDING 2, TF_POISON 10, TF_DETOXIFY 1, TF_HIDING 8, AS_KATAR 4, AS_SONICBLOW 10, AS_KATAR 7, ASC_KATAR 5, AS_ENCHANTPOISON
       5, ASC_CDP 1, ASC_EDP 5, AS_KATAR 10, AS_RIGHT 3, AS_CLOAKING 3, AS_ENCHANTPOISON 6, ASC_BREAKER 1, ASC_METEORASSAULT
       10, AS_LEFT 5, AS_GRIMTOOTH 5, AS_RIGHT 5, AS_CLOAKING 6, GC_CROSSIMPACT 5, GC_DARKILLUSION 5, GC_DARKCROW
       5, GC_RESEARCHNEWPOISON 10, GC_VENOMIMPRESS 5, GC_ROLLINGCUTTER 5, GC_CROSSRIPPERSLASHER 5, GC_CLOAKINGEXCEED
@@ -1367,10 +1349,9 @@ builds:
   name: STR+AGI+DEX+VIT
   for: 短劍普攻加二刀連擊，邊打邊偷
   default: true
-  order: [agi 30, str 20, dex 15, agi 45, str 40, dex 25, agi 60, str 60, dex 40, agi 70, str 70, luk 15, vit 25,
-    agi 80, str 80, dex 45, luk 20, vit 51]
-  skills: [NV_BASIC 9, TF_DOUBLE 5, TF_MISS 5, TF_DOUBLE 10, TF_MISS 10, TF_POISON 5, TF_STEAL 5, TF_HIDING 2,
-      TF_POISON 10, TF_DETOXIFY 1, TF_STEAL 10, TF_HIDING 8, RG_SNATCHER 4, RG_STEALCOIN 4, RG_BACKSTAP 10,
+  order: [agi 30, str 20, dex 15, vit 15, agi 45, str 40, dex 25, vit 25, agi 60, str 60, vit 30, dex 40, agi 70,
+    str 70, vit 40, luk 15, agi 80, str 80, dex 45, luk 20, vit 51]
+  skills: [NV_BASIC 9, TF_DOUBLE 10, TF_STEAL 10, TF_POISON 5, TF_MISS 10, TF_HIDING 2, TF_POISON 10, TF_DETOXIFY 1, TF_HIDING 8, RG_SNATCHER 4, RG_STEALCOIN 4, RG_BACKSTAP 10,
       RG_TUNNELDRIVE 2, RG_RAID 5, SM_SWORD 8, RG_INTIMIDATE 5, RG_PLAGIARISM 10, RG_TUNNELDRIVE 3]
   main_skills: [RG_BACKSTAP, RG_RAID]
   values: sourced
@@ -1412,10 +1393,9 @@ builds:
   name: STR+AGI+DEX+VIT
   for: 短劍普攻加二刀連擊，邊打邊偷
   default: true
-  order: [agi 30, str 20, dex 15, agi 45, str 40, dex 25, agi 60, str 60, dex 40, agi 70, str 70, luk 15, vit 25,
-    agi 80, str 80, dex 45, luk 20, vit 58]
-  skills: [NV_BASIC 9, TF_DOUBLE 5, TF_MISS 5, TF_DOUBLE 10, TF_MISS 10, TF_POISON 5, TF_STEAL 5, TF_HIDING 2,
-      TF_POISON 10, TF_DETOXIFY 1, TF_STEAL 10, TF_HIDING 8, RG_SNATCHER 4, RG_STEALCOIN 4, RG_BACKSTAP 10,
+  order: [agi 30, str 20, dex 15, vit 15, agi 45, str 40, dex 25, vit 25, agi 60, str 60, vit 30, dex 40, agi 70,
+    str 70, vit 40, luk 15, agi 80, str 80, dex 45, luk 20, vit 58]
+  skills: [NV_BASIC 9, TF_DOUBLE 10, TF_STEAL 10, TF_POISON 5, TF_MISS 10, TF_HIDING 2, TF_POISON 10, TF_DETOXIFY 1, TF_HIDING 8, RG_SNATCHER 4, RG_STEALCOIN 4, RG_BACKSTAP 10,
       RG_TUNNELDRIVE 2, RG_RAID 5, SM_SWORD 8, RG_INTIMIDATE 5, RG_PLAGIARISM 10, RG_TUNNELDRIVE 3, ST_PRESERVE 1,
       ST_REJECTSWORD 5, SM_SWORD 10, RG_SNATCHER 10, ST_CHASEWALK 5, RG_STEALCOIN 5]
   main_skills: [RG_BACKSTAP, RG_RAID]
@@ -1460,11 +1440,10 @@ builds:
   name: STR+AGI+DEX+VIT+INT
   for: 致命威脅範圍攻擊近身打怪
   default: true
-  order: [agi 30, str 20, dex 15, agi 45, str 40, dex 25, agi 60, str 60, dex 40, agi 70, str 70, luk 15, vit 25,
-    agi 80, str 80, dex 45, luk 20, vit 51, agi 100, str 90, vit 60, dex 70, agi 110, str 100, int 30, dex 80, vit
-      70, agi 120, str 110, int 50, dex 90, luk 50, str 120, int 70, vit 80, dex 100, luk 89]
-  skills: [NV_BASIC 9, TF_DOUBLE 5, TF_MISS 5, TF_DOUBLE 10, TF_MISS 10, TF_POISON 5, TF_STEAL 5, TF_HIDING 2,
-      TF_POISON 10, TF_DETOXIFY 1, TF_STEAL 10, TF_HIDING 8, RG_SNATCHER 4, RG_STEALCOIN 4, RG_BACKSTAP 10,
+  order: [agi 30, str 20, dex 15, vit 15, agi 45, str 40, dex 25, vit 25, agi 60, str 60, vit 30, dex 40, agi 70,
+    str 70, vit 40, luk 15, agi 80, str 80, dex 45, luk 20, vit 51, agi 100, str 90, vit 60, dex 70, agi 110, str
+    100, int 30, dex 80, vit 70, agi 120, str 110, int 50, dex 90, luk 50, str 120, int 70, vit 80, dex 100, luk 89]
+  skills: [NV_BASIC 9, TF_DOUBLE 10, TF_STEAL 10, TF_POISON 5, TF_MISS 10, TF_HIDING 2, TF_POISON 10, TF_DETOXIFY 1, TF_HIDING 8, RG_SNATCHER 4, RG_STEALCOIN 4, RG_BACKSTAP 10,
       RG_TUNNELDRIVE 2, RG_RAID 5, SM_SWORD 8, RG_INTIMIDATE 5, RG_PLAGIARISM 10, RG_TUNNELDRIVE 3, SC_FATALMENACE 10,
       SC_REPRODUCE 10, SC_AUTOSHADOWSPELL 10, ALL_FULL_THROTTLE 5, SC_SHADOWFORM 5, SC_DEADLYINFECT 5, SC_BODYPAINT 5,
       SC_ENERVATION 3, SC_GROOMY 3, SC_IGNORANCE 3, SC_WEAKNESS 3, SC_LAZINESS 3, SC_UNLUCKY 3, SC_INVISIBILITY 1]
@@ -1515,11 +1494,10 @@ builds:
   name: STR+AGI+DEX+VIT+INT
   for: 致命威脅範圍攻擊近身打怪
   default: true
-  order: [agi 30, str 20, dex 15, agi 45, str 40, dex 25, agi 60, str 60, dex 40, agi 70, str 70, luk 15, vit 25,
-    agi 80, str 80, dex 45, luk 20, vit 51, agi 100, str 90, vit 60, dex 70, agi 110, str 100, int 30, dex 80, vit
-      70, agi 120, str 110, int 50, dex 90, luk 50, str 120, int 70, vit 80, dex 100, luk 89]
-  skills: [NV_BASIC 9, TF_DOUBLE 5, TF_MISS 5, TF_DOUBLE 10, TF_MISS 10, TF_POISON 5, TF_STEAL 5, TF_HIDING 2,
-      TF_POISON 10, TF_DETOXIFY 1, TF_STEAL 10, TF_HIDING 8, RG_SNATCHER 4, RG_STEALCOIN 4, RG_BACKSTAP 10,
+  order: [agi 30, str 20, dex 15, vit 15, agi 45, str 40, dex 25, vit 25, agi 60, str 60, vit 30, dex 40, agi 70,
+    str 70, vit 40, luk 15, agi 80, str 80, dex 45, luk 20, vit 51, agi 100, str 90, vit 60, dex 70, agi 110, str
+    100, int 30, dex 80, vit 70, agi 120, str 110, int 50, dex 90, luk 50, str 120, int 70, vit 80, dex 100, luk 89]
+  skills: [NV_BASIC 9, TF_DOUBLE 10, TF_STEAL 10, TF_POISON 5, TF_MISS 10, TF_HIDING 2, TF_POISON 10, TF_DETOXIFY 1, TF_HIDING 8, RG_SNATCHER 4, RG_STEALCOIN 4, RG_BACKSTAP 10,
       RG_TUNNELDRIVE 2, RG_RAID 5, SM_SWORD 8, RG_INTIMIDATE 5, RG_PLAGIARISM 10, RG_TUNNELDRIVE 3, ST_PRESERVE 1,
       ST_REJECTSWORD 5, SM_SWORD 10, RG_SNATCHER 10, ST_CHASEWALK 5, RG_STEALCOIN 5, SC_FATALMENACE 10, SC_REPRODUCE
       10, SC_AUTOSHADOWSPELL 10, ALL_FULL_THROTTLE 5, SC_SHADOWFORM 5, SC_DEADLYINFECT 5, SC_BODYPAINT 5,
@@ -1573,12 +1551,11 @@ builds:
   name: STR+AGI+DEX+VIT+INT
   for: 靈巧刺擊與深淵匕首近身打怪
   default: true
-  order: [agi 30, str 20, dex 15, agi 45, str 40, dex 25, agi 60, str 60, dex 40, agi 70, str 70, luk 15, vit 25,
-    agi 80, str 80, dex 45, luk 20, vit 51, agi 100, str 90, vit 60, dex 70, agi 110, str 100, int 30, dex 80, vit
-      70, agi 120, str 110, int 50, dex 90, luk 50, str 120, int 70, vit 80, dex 100, luk 89]
+  order: [agi 30, str 20, dex 15, vit 15, agi 45, str 40, dex 25, vit 25, agi 60, str 60, vit 30, dex 40, agi 70,
+    str 70, vit 40, luk 15, agi 80, str 80, dex 45, luk 20, vit 51, agi 100, str 90, vit 60, dex 70, agi 110, str
+    100, int 30, dex 80, vit 70, agi 120, str 110, int 50, dex 90, luk 50, str 120, int 70, vit 80, dex 100, luk 89]
   traits: [pow 60, con 40, pow 110, con 110, crt 72]
-  skills: [NV_BASIC 9, TF_DOUBLE 5, TF_MISS 5, TF_DOUBLE 10, TF_MISS 10, TF_POISON 5, TF_STEAL 5, TF_HIDING 2,
-      TF_POISON 10, TF_DETOXIFY 1, TF_STEAL 10, TF_HIDING 8, RG_SNATCHER 4, RG_STEALCOIN 4, RG_BACKSTAP 10,
+  skills: [NV_BASIC 9, TF_DOUBLE 10, TF_STEAL 10, TF_POISON 5, TF_MISS 10, TF_HIDING 2, TF_POISON 10, TF_DETOXIFY 1, TF_HIDING 8, RG_SNATCHER 4, RG_STEALCOIN 4, RG_BACKSTAP 10,
       RG_TUNNELDRIVE 2, RG_RAID 5, SM_SWORD 8, RG_INTIMIDATE 5, RG_PLAGIARISM 10, RG_TUNNELDRIVE 3, ST_PRESERVE 1,
       ST_REJECTSWORD 5, SM_SWORD 10, RG_SNATCHER 10, ST_CHASEWALK 5, RG_STEALCOIN 5, SC_FATALMENACE 10, SC_REPRODUCE
       10, SC_AUTOSHADOWSPELL 10, ALL_FULL_THROTTLE 5, SC_SHADOWFORM 5, SC_DEADLYINFECT 5, SC_BODYPAINT 5,

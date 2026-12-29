@@ -5,17 +5,15 @@ from __future__ import annotations
 
 from ro_agent.behavior.memory import CASTS
 from ro_agent.behavior.situation import Halt, Hold, Outcome, Situation
-from ro_agent.behavior.town import arrows, goods, identify
-from ro_agent.behavior.town.bench import CRAFTING
+from ro_agent.behavior.town import arrows, goods, identify, worktable
 from ro_agent.behavior.town.state import Trip, count
+from ro_agent.config.job_quests import CRAFTING
 from ro_agent.engine.types import ActionKind, Priority, SourceRef
 from ro_agent.rules.arrow_table import ARROWS, CRAFTS
 
 ERRAND = "arrows"
 KIND = "arrow"
 LABEL = "製作箭矢"
-# The list follows the skill within this time, or there is none.
-LIST_MS = 4_000
 # With fewer loose arrows than this some are made between two fights.
 LOW = 100
 
@@ -63,32 +61,15 @@ def _stand(s: Situation) -> Outcome:
 
 def _cast(s: Situation) -> Outcome:
     """The skill has been used: its list is on the way."""
-    bench = s.memory.town.bench
-    if s.waiting(ActionKind.MAKE, ActionKind.MAKE_CANCEL):
-        return Hold(f"{LABEL}：等待結果")
-    asked = s.waiting(*CASTS)
-    if asked is not None and asked.args.get("skill_id") == CRAFTING:
-        return Hold(f"{LABEL}：等清單出現")
-    if bench.asked_ms is None:
-        return None
-    if s.now - bench.asked_ms < LIST_MS:
-        return Hold(f"{LABEL}：等清單出現")
-    bench.asked_ms = None
-    bench.miss("用了製箭，清單沒有出現", s.now)
-    return Hold(f"{LABEL}：清單沒有出現")
+    return worktable.wait(s, CRAFTING, LABEL)
 
 
 def _ask(s: Situation) -> Outcome:
     known = arrows.skill(s)
     assert known is not None
-    if s.memory.why_suspended(f"skill:{known.skill_id}") is not None or s.locked(*CASTS):
-        return Hold(f"{LABEL}：技能剛被拒絕，等一下再試")
     now = goods.arrow_plan(s).now
-    things = "、".join(f"{goods.called(s, item_id)} × {n}" for item_id, n in list(now.items())[:3])
-    args = {"skill_id": known.skill_id, "level": 1, "target": "self"}
-    cost = {"sp": known.sp_cost or 0}
-    label = known.name or "製作箭矢"
-    return s.intent(ActionKind.CAST_UNIT, args, Priority.SUPPORT, label, f"{things}可以做成箭", _source(s), cost)
+    things = "、".join(f"{goods.called(s, item_id)} × {n:,}" for item_id, n in list(now.items())[:3])
+    return worktable.use(s, known, LABEL, f"{things}可以做成箭", _source(s))
 
 
 def _source(s: Situation) -> SourceRef | None:
@@ -107,10 +88,9 @@ def answer(s: Situation) -> Outcome:
     if item_id is None:
         if s.memory.town.failed(ActionKind.MAKE_CANCEL) >= identify.MAX_REFUSALS:
             return None
-        why = "沒有要做的東西，開著就不能放技能"
-        return s.intent(ActionKind.MAKE_CANCEL, {}, Priority.SUPPORT, "關閉製作的清單", why, None)
-    gives = "、".join(f"{s.label('item', arrow)} × {n}" for arrow, n in CRAFTS[item_id] if arrow in ARROWS)
+        return worktable.close(s)
+    gives = "、".join(f"{s.label('item', arrow)} × {n:,}" for arrow, n in CRAFTS[item_id] if arrow in ARROWS)
     label = f"用{goods.called(s, item_id)}做{gives}"
-    why = f"還有 {now[item_id]} 個要做"
+    why = f"還有 {now[item_id]:,} 個要做"
     cost = {f"item:{item_id}": 1}
     return s.intent(ActionKind.MAKE, {"item": item_id}, Priority.SUPPORT, label, why, _source(s), cost)

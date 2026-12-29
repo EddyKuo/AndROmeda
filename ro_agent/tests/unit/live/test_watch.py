@@ -2,11 +2,14 @@
 
 from __future__ import annotations
 
+import asyncio
 import os
+import threading
 from pathlib import Path
 
 import pytest
 
+from ro_agent import watch
 from ro_agent.watch import SettingsWatch
 
 
@@ -63,3 +66,26 @@ async def test_it_can_be_turned_off(desk: Desk) -> None:
     # Not to be read: as it was.
     assert await saved("plans: [\n") == 2
     assert await saved("mode: active\n") == 3
+
+
+async def test_an_error_does_not_end_the_watching(desk: Desk, monkeypatch: pytest.MonkeyPatch) -> None:
+    """After it no save took effect any more, and nobody said so."""
+    monkeypatch.setattr(watch, "EVERY_SEC", 0)
+    fails, said = [True] * 3, []
+
+    def plan() -> str:
+        assert threading.current_thread() is threading.main_thread(), "what it looks at changes there meanwhile"
+        if fails:
+            fails.pop()
+            raise RuntimeError("deque mutated during iteration")
+        return "弓手"
+
+    looking = SettingsWatch(desk.file, plan, desk._tell, said.append)
+    looking.start()
+    async with asyncio.timeout(5):
+        desk.save("goal: { max_deaths: 3 }\n")
+        # The save is not forgotten either: it is looked at again.
+        while desk.told == 0:  # noqa: ASYNC110 (nothing else tells)
+            await asyncio.sleep(0)
+    await looking.close()
+    assert not fails and len(said) == 1 and "RuntimeError" in said[0]

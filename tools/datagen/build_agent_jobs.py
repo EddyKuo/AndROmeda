@@ -14,7 +14,8 @@ here against what the server has (rAthena, read as data at build time), and comp
 * npc files and mob_db.yml: a material's monsters live on that map and drop it.
 * map_cache.dat and ro_server's warper_tw.txt: points to walk round there, and the floor of an arena with its traps.
 
-A quest that breaks a rule is an error, and nothing is written.
+A quest that breaks a rule is an error, and nothing is written. So is a field that nobody reads (quest_files.py). Where a
+material cannot be hunted, for want of a way or of monsters, is said and left out.
 """
 
 from __future__ import annotations
@@ -25,7 +26,7 @@ import re
 import sys
 import zlib
 from collections import deque
-from collections.abc import Sequence
+from collections.abc import Callable, Sequence
 from functools import cached_property
 from pathlib import Path
 from typing import Any
@@ -33,7 +34,11 @@ from typing import Any
 import build_agent_towns as towns
 import build_map_npcs as map_npcs
 import yaml
-from build_agent_routes import PRESETS, Tables
+from agent_items import IMPORT, asks, items
+from agent_stamps import finish, watch
+from build_agent_routes import APART, PRESETS, Tables
+from prey_spots import MANY, where_most_are
+from quest_files import strange
 from rank_hunting_spots import WALKABLE, body, is_boss
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -55,6 +60,20 @@ BESIDE, MOST_BEHIND = 2, 8
 # A place that is fit for hunting has at least this many of the monster where the warper's guests can walk to (a source
 # that says ``few: true``: any number, if they can walk nearly everywhere); how many places to keep for one thing.
 FEWEST, OPEN, MOST_PLACES = 10, 90, 3
+# The market of the Eden Group (npc/re/merchants/eden_market.txt): dear, a limited stock a day, closed on Wednesdays. Only
+# who bears the mark of the group is let through the door, and this one takes us from there.
+MARKET: dict[str, Any] = {
+    "script": "npc/re/merchants/eden_market.txt",
+    "eden": "npc/re/quests/eden/eden_common.txt",
+    "town": "prontera",
+    "step": {
+        "when": {},
+        "do": "talk",
+        "npc": {"map": "moc_para01", "x": 106, "y": 38},
+        "nearest_town": "prontera",
+        "answers": [{"zh": "前往伊甸園市集！", "en": "Move to Eden Market Group!"}],
+    },
+}
 # What an answer is that cannot be written down: the only entry of its menu, with the character's name.
 OWN_NAME = re.compile(r"^[<{].*[>}]$")
 # Cells of an arena: may be stood on, sets off a trap, stops arrows too, stops only the feet.
@@ -100,16 +119,16 @@ class Sources:
         # From which level on it is worn, and where.
         self.armor: dict[int, tuple[int, int]] = {}
         self.prices: dict[int, int] = {}
-        for file in ("item_db_etc", "item_db_equip", "item_db_usable"):
-            for row in body(rathena / f"db/re/{file}.yml"):
-                self.item_ids[row["AegisName"]] = row["Id"]
-                self.prices[row["Id"]] = row.get("Buy") or 2 * row.get("Sell", 0)
-                if row.get("Type") == "Weapon":
-                    plain = not row.get("Script") and not row.get("EquipScript")
-                    self.weapons[row["Id"]] = row.get("SubType", ""), row.get("Attack", 0), plain
-                elif row.get("Type") == "Armor":
-                    places = sum(PLACES.get(name, 0) for name, on in row["Locations"].items() if on)
-                    self.armor[row["Id"]] = row.get("EquipLevelMin", 0), places
+        self.items = items(rathena)
+        for number, row in self.items.items():
+            self.item_ids[row["AegisName"]] = number
+            self.prices[number] = asks(row)
+            if row.get("Type") == "Weapon":
+                plain = not row.get("Script") and not row.get("EquipScript")
+                self.weapons[number] = row.get("SubType", ""), row.get("Attack", 0), plain
+            elif row.get("Type") == "Armor":
+                places = sum(PLACES.get(name, 0) for name, on in row["Locations"].items() if on)
+                self.armor[number] = row.get("EquipLevelMin", 0), places
         texts: dict[str, dict[str, str]] = {"menu": {}, "say": {}}
         for line in (tables / "twro_text.tsv").read_text(encoding="utf-8").splitlines():
             cells = line.split("\t")
@@ -127,6 +146,9 @@ class Sources:
         wares: dict[str, dict[int, int]] = {}
         places: list[tuple[tuple[str, int, int], str]] = []
         for file in (self.rathena / "npc").rglob("*.txt"):
+            if "pre-re" in file.parts:
+                # The same dealer stands in both, with other goods.
+                continue
             for line in file.read_text(encoding="utf-8", errors="replace").splitlines():
                 cells = line.split("\t")
                 if len(cells) < 4 or line.startswith("//"):
@@ -144,7 +166,8 @@ class Sources:
                     places.append(((at[0], int(at[1]), int(at[2])), name))
         return {place: wares[name] for place, name in places if name in wares}
 
-    def reachable(self, place: str, start: tuple[int, int]) -> set[tuple[int, int]]:
+    def walkable_from(self, place: str, start: tuple[int, int]) -> set[tuple[int, int]]:
+        """All cells that can be walked to from ``start`` itself, slanting steps too."""
         width, height, packed = self.tables.ground.packed[place]
         cells, seen, new = zlib.decompress(packed), {start}, [start]
         while new:
@@ -208,8 +231,40 @@ class Sources:
     @cached_property
     def menus(self) -> dict[tuple, dict[int, int]]:
         """The same for a dealer with a menu, by place and entry: as presets/towns.json has it."""
-        files = map_npcs.npc_files(str(self.rathena), str(towns.IMPORT))
+        files = map_npcs.npc_files(str(self.rathena), str(IMPORT))
         return {at: sold for at, sold in towns.collect(files, self.prices)[0].items() if len(at) == 4}
+
+    @cached_property
+    def market(self) -> dict[tuple[str, int, int, int], dict[int, int]]:
+        """The dealers of the Eden market: place and entry of the menu, to what is sold there every day but on their day
+        off. Those that open only at the weekend are none of ours."""
+        script = (self.rathena / MARKET["script"]).read_text(encoding="utf-8", errors="replace")
+        wares = {
+            name: {int(item): int(price) for item, price in re.findall(r"[,:]?(\d+):(\d+):\d+", sold)}
+            for name, sold in re.findall(r"^-\tmarketshop\t(\w+)\tFAKE_NPC,(.*)$", script, flags=re.MULTILINE)
+        }
+        found = {}
+        for talk in re.split(r"^(?=paramk,)", script, flags=re.MULTILINE):
+            place, x, y = [*talk.split("\t")[0].split(","), "", "", ""][:3]
+            if "if ($event_paramk > 0)" not in talk:
+                continue
+            for entry, name in enumerate(re.findall(r'callshop "(\w+)"', talk), start=1):
+                if name in wares:
+                    found[place, int(x), int(y), entry] = wares[name]
+        return found
+
+    @cached_property
+    def market_way(self) -> list[dict[str, Any]]:
+        """The steps into it: who has no mark of the Eden Group is given one, then the door, then whoever takes us on."""
+        before = yaml.safe_load((ROOT / "ro_agent/exp_quests/eden.yaml").read_text(encoding="utf-8"))["before"]
+        rows = [*({key: value for key, value in row.items() if key != "door"} for row in before), MARKET["step"]]
+        job = Job(self, {"script": [MARKET["script"], MARKET["eden"]]})
+        # Of the joining any word will do, so nobody has to ask for it.
+        job.inputs = lambda _who, step: [[row["value"], "", ""] for row in step.get("inputs") or ()]  # type: ignore[method-assign]
+        steps = [job.step(number, row) for number, row in enumerate(rows)]
+        if job.wrong:
+            raise SystemExit(f"the way into the market: {job.wrong}")
+        return steps
 
     def number(self, item: str) -> int:
         return int(item) if item.isdecimal() else self.item_ids.get(item, 0)
@@ -233,7 +288,7 @@ class Sources:
                     self.doors.setdefault(name, {}).setdefault(room, []).append((int(x), int(y)))
         return found
 
-    def reached(self, place: str, cell: tuple[int, int]) -> set[tuple[int, int]]:
+    def room_around(self, place: str, cell: tuple[int, int]) -> set[tuple[int, int]]:
         """All cells of the room that ``cell`` is in, or is nearest to: somebody may stand behind a counter."""
         width, height, packed = self.tables.ground.packed[place]
         cells = zlib.decompress(packed)
@@ -260,7 +315,7 @@ class Sources:
         doors = self.doors.get(place, {})
         if len(doors) < 2:
             return set(doors)
-        floor = self.reached(place, cell)
+        floor = self.room_around(place, cell)
         beside = [(a, b) for a in (-2, -1, 0, 1, 2) for b in (-2, -1, 0, 1, 2)]
         return {room for room, at in doors.items() if any((x + a, y + b) in floor for x, y in at for a, b in beside)}
 
@@ -290,7 +345,7 @@ class Sources:
         home = set().union(*(towns[room] for room in ours))
         if not home or not any(towns[room] - home for room in doors if room not in ours):
             return []
-        found = [self.reached(place, cell), *(self.reached(place, doors[room][0]) for room in ours)]
+        found = [self.room_around(place, cell), *(self.room_around(place, doors[room][0]) for room in ours)]
         boxes = [
             [min(x for x, _ in f), min(y for _, y in f), max(x for x, _ in f), max(y for _, y in f)] for f in found
         ]
@@ -314,8 +369,8 @@ class Sources:
 
     def gives(self, ring: int, mob: int, item: int) -> bool:
         name = next((name for name, number in self.item_ids.items() if number == item), "?")
-        row: dict[str, Any] = next((r for r in body(self.rathena / "db/re/item_db_equip.yml") if r["Id"] == ring), {})
-        return bool(re.search(rf"bAddMonsterIdDropItem,\s*({item}|{name}),\s*{mob},", str(row.get("Script"))))
+        script = str(self.items.get(ring, {}).get("Script"))
+        return bool(re.search(rf"bAddMonsterIdDropItem,\s*({item}|{name}),\s*{mob},", script))
 
     def weaker(self, weapon: int) -> list[int]:
         """Weapons of the same kind that hit less hard, and have nothing else to be said for them."""
@@ -335,6 +390,8 @@ class Job:
 
     def __init__(self, sources: Sources, data: dict[str, Any]) -> None:
         self.src, self.data, self.wrong = sources, data, []  # type: Sources, dict[str, Any], list[str]
+        # Places that the file names for a material, and why nobody is sent there.
+        self.left_out: list[str] = []
         # Renewal moves people about in a file of its own, with duplicate() of those in the old one.
         files = [*data["script"]] if isinstance(data["script"], list) else [data["script"]]
         files += data.get("more_scripts", ())
@@ -464,7 +521,7 @@ class Job:
         for name in ("pages", "gear_up"):
             if step.get(name):
                 out[name] = step[name]
-        for flag in ("in_turn", "fight_back", "on_foot", "strips", "stock_up", "passed"):
+        for flag in ("in_turn", "fight_back", "on_foot", "strips", "stock_up", "passed", "hurry"):
             if step.get(flag):
                 out[flag] = True
         for name in ("wear", "take_off"):
@@ -489,7 +546,7 @@ class Job:
         if step.get("cost"):
             out["cost"] = int(step["cost"])
         if stand := step.get("stand"):
-            if not self.src.reached(step["npc"]["map"], (stand[0], stand[1])):
+            if not self.src.room_around(step["npc"]["map"], (stand[0], stand[1])):
                 self.bad(f"{who}: nobody can stand at {stand}")
             out["stand"] = stand
         if arms := step.get("arms"):
@@ -518,6 +575,8 @@ class Job:
         out["answers"] = self.answers(who, step)
         if step["do"] == "gather":
             out |= self.gather(who, step)
+        if step["do"] == "smash":
+            out |= self.smash(who, step)
         if inputs := self.inputs(who, step):
             out["inputs"] = inputs
         if step["do"] == "warp" and "npcs" in out and not step.get("by_hand"):
@@ -538,11 +597,11 @@ class Job:
 
     def bare(self, who: str, told: dict[str, Any]) -> dict[str, Any]:
         """``{hands: true, weight: 390, kafra: {map: job3_rune01, x: 92, y: 62}, keep: [11624]}``"""
-        if unknown := set(told) - {"hands", "weight", "kafra", "keep"}:
-            self.bad(f"{who}: bare: {sorted(unknown)} means nothing")
         out: dict[str, Any] = {"hands": bool(told.get("hands")), "weight": 10 * told.get("weight", 0)}
         if keep := told.get("keep"):
             out["keep"] = keep
+        if "bottles" in told:
+            out["bottles"] = told["bottles"]
         if at := told.get("kafra"):
             self.stands(who, at | {"elsewhere": True})
             out["kafra"] = [at["map"], at["x"], at["y"]]
@@ -575,7 +634,7 @@ class Job:
                 out[name] = {str(item): count for item, count in when[name].items()}
         if "order" in when:
             out["orders"] = when["order"] if isinstance(when["order"], list) else [when["order"]]
-        for name in ("map", "not_map", "zeny", "guess", "status", "not_status"):
+        for name in ("map", "not_map", "zeny", "guess", "status", "not_status", "sold_out"):
             if name in when:
                 out[name] = when[name]
         areas = [*([when["area"]] if "area" in when else []), *when.get("areas", ())]
@@ -624,6 +683,9 @@ class Job:
                 hops[name] = min(warps, hops.get(name, warps))
             if far := sorted(name for name, warps in hops.items() if warps > 1 and "_fild" in name):
                 found["far"] = far
+        if npc.get("far"):
+            # Even from the other end of his own map it is safer by way of ``town``, for whoever has a wing.
+            found["far"] = [place]
         return found | ({"rooms_near": boxes} if boxes else {})
 
     def signs(self, who: str, place: str, signs: list[list[int]]) -> list[list[int]]:
@@ -661,7 +723,8 @@ class Job:
             if OWN_NAME.match(en) or OWN_NAME.match(zh):
                 continue
             ask, ask_en = str(answer.get("ask") or ""), str(answer.get("ask_en") or "")
-            if en not in self.spoken:
+            # A number may have been put before it.
+            if en not in self.spoken and en.lstrip("0123456789") not in self.spoken:
                 self.bad(f"{who}: the script does not say {en!r}")
             shown = self.src.menu.get(en)
             if shown is not None and COLOR.sub("", shown).strip() != zh:
@@ -683,9 +746,16 @@ class Job:
 
     def inputs(self, who: str, step: dict[str, Any]) -> list[list[Any]]:
         """Numbers and words to type: ``{kind: number, value: 114, ask: 12 + 23, ask_en: 12 + 23}``.
-        ``free``: whatever is typed will do."""
-        rows = []
+        ``free``: whatever is typed will do. ``own_name``: what we are called. ``shown``: the number after ``ask``."""
+        rows: list[list[Any]] = []
         for entry in step.get("inputs") or []:
+            if entry.get("own_name"):
+                rows.append(["<name>", "", ""])
+                continue
+            if entry.get("shown"):
+                entry = entry | {"value": 0}
+                if not entry.get("ask") or not entry.get("ask_en"):
+                    self.bad(f"{who}: after which words the number is shown, in both languages")
             if "value" not in entry:
                 self.bad(f"{who}: nothing to type in {entry}")
                 continue
@@ -695,7 +765,7 @@ class Job:
                 self.bad(f"{who}: the script does not ask {ask_en!r}")
             if isinstance(entry["value"], str) and not entry.get("free") and f'"{entry["value"]}"' not in self.script:
                 self.bad(f"{who}: the script does not wait for {entry['value']!r}")
-            rows.append([entry["value"], ask, ask_en])
+            rows.append([entry["value"], ask, ask_en, *([True] if entry.get("shown") else [])])
         return rows
 
     def told(self, who: str, step: dict[str, Any]) -> list[list[Any]]:
@@ -726,18 +796,36 @@ class Job:
                 continue
             number = item["item"]
             row: dict[str, Any] = {"item": number, "name": self.src.item(number), "count": item["count"]}
+            sources = item.get("from") or []
             row["from"] = [
                 place
-                for source in item.get("from") or []
-                if (place := self.place(who, number, source, step.get("wear") or ()))
+                for source in sources
+                if (place := self.place(who, number, source, sources, step.get("wear") or ()))
             ]
             row["from"] = together(row["from"])[:MOST_PLACES]
             if shop := item.get("shop"):
                 row["shop"] = self.shop(who, number, shop)
+            if item.get("save_up"):
+                row["save_up"] = True
+                if "shop" not in row or not row["from"]:
+                    self.bad(f"{who}: {row['name']} has to have a shop and monsters to choose from")
             if not row["from"] and "shop" not in row:
+                if item.get("from") and not item.get("by_hand"):
+                    self.bad(f"{who}: {row['name']} can be had in none of the places of the file")
                 row["text"] = item.get("by_hand") or f"{row['name']}打不到也買不到，要自己準備 {row['count']} 個"
             items.append(row)
         return {"key": key, "items": items} | ({"zeny": step["zeny"]} if step.get("zeny") else {})
+
+    def smash(self, who: str, step: dict[str, Any]) -> dict[str, Any]:
+        """Something to break for what is in it: ``{do: smash, smash: 3455, when: {.., lacks: {6935: 15}}, at: {map: ..,
+        x: .., y: ..}}``. ``at``: from where all of them are in sight."""
+        mob, at, world = step["smash"], step["at"], self.src.tables.world
+        if mob not in world.spawns.get(at["map"], {}):
+            self.bad(f"{who}: {mob} is not on {at['map']}")
+        if not step["when"].get("lacks"):
+            self.bad(f"{who}: nothing says when there are enough")
+        label = self.src.tables.monster(world.mobs[mob]["AegisName"])[1]
+        return self.npc(who, at | {"elsewhere": True}, step.get("nearest_town")) | {"smash": mob, "text": label}
 
     def kill(self, who: str, item: dict[str, Any]) -> dict[str, Any]:
         """So many of a monster, counted by a quest: ``{kill: 2076, quest: 7164, count: 1, from: [{map: tur_dun03}]}``.
@@ -755,6 +843,9 @@ class Job:
                 self.bad(f"{who}: the free warper does not go to {name}")
                 continue
             places.append(self.ground(name, mob, here))
+            if count >= MANY:
+                spots = world.spots.get(name, {}).get(mob, [])
+                places[-1]["waypoints"] = where_most_are(places[-1]["waypoints"], spots, APART)
             # Seen live: two and a half minutes and fifty potions went into one of these, with whom we looked for beside us.
             others = self.src.champions.get(name, set()) - {mob}
             places[-1]["bosses"] = sorted({*places[-1]["bosses"], *others})
@@ -773,6 +864,12 @@ class Job:
 
     def shop(self, who: str, item: int, shop: dict[str, Any]) -> dict[str, Any]:
         at = shop["map"], shop["x"], shop["y"]
+        if shop.get("market"):
+            price = self.src.market.get((*at, shop["menu"]), {}).get(item, 0)
+            if not price:
+                self.bad(f"{who}: {item} is not sold every day at {at}, entry {shop['menu']}")
+            row = {"at": list(at), "price": price, "town": MARKET["town"], "near": [at[0]], "menu": shop["menu"]}
+            return row | {"way_in": self.src.market_way}
         wares = self.src.menus.get((*at, shop["menu"]), {}) if "menu" in shop else self.src.shops.get(at, {})
         if item not in wares:
             self.bad(f"{who}: {item} is not sold at {at}")
@@ -784,8 +881,14 @@ class Job:
         return row | ({"menu": shop["menu"]} if "menu" in shop else {})
 
     def place(
-        self, who: str, item: int, source: dict[str, Any], step_wears: Sequence[int] = ()
+        self,
+        who: str,
+        item: int,
+        source: dict[str, Any],
+        sources: Sequence[dict[str, Any]],
+        step_wears: Sequence[int] = (),
     ) -> dict[str, Any] | None:
+        """``sources``: all of this item, for the monsters of one map are hunted together, and count together."""
         mob, place, world = source["monster"], source["map"], self.src.tables.world
         here = world.spawns.get(place, {})
         if mob not in here:
@@ -801,16 +904,21 @@ class Job:
             return None
         ground = self.src.tables.ground
         if place not in ground.landing:
+            self.left_out.append(f"{who}: {self.src.item(item)} on {place}, where the free warper does not go")
             return None
         # Some maps are many rooms, and the warper sets one down in one of them.
         open_to_us = ground.part(place)[1]
+        together_here = {other["monster"] for other in sources if other["map"] == place}
+        many = sum(here[other][0] for other in together_here if other in here)
         if source.get("few"):
             if open_to_us < OPEN:
                 self.bad(f"{who}: few, and only {open_to_us}% of {place} can be walked to")
                 return None
-        elif here[mob][0] * open_to_us < FEWEST * 100:
+        elif many * open_to_us < FEWEST * 100:
+            few = f"{many} of {mob} and its like, and {open_to_us}% of the map can be walked to"
+            self.left_out.append(f"{who}: {self.src.item(item)} on {place}, with only {few}")
             return None
-        return self.ground(place, mob, here)
+        return self.ground(place, mob, here) | ({"fly": True} if source.get("fly") else {})
 
     def floor(self, place: str, box: list[int], traps: list[list[int]]) -> dict[str, Any]:
         """The cells of ``box`` as rows of FLOOR, TRAP, WALL and PIT, the lowest y first. ``traps``: x1, y1, x2, y2."""
@@ -911,7 +1019,9 @@ def course(job: Job, step: dict[str, Any]) -> dict[str, Any]:
           round: true           after the last leg comes the first again, until one is carried on or thrown out
           prefer:               skills to try before those of the settings, the first that can be cast
             - {skill: 17, hits: 3, level: 5, against: [1063]}   what has not been learned is passed over; ``hits``: only
-                                on so many at once; ``level``: at most; ``against``: only on these (left out: on all)
+                                on so many at once; ``level``: at most; ``against``: only on these (left out: on all);
+                                ``alone``: who has learned it casts nothing else of this list, and in the nook nothing
+                                else at all
           nook: {to: [x, y], ice: [x, y], cells: [[x, y]], from: [2047]}  as long as one of these lives we stand on
                                 ``to`` and cast Ice Wall on ``ice``, which shuts ``cells``, all the ways in, and Fire
                                 Wall on each of ``fire``, against those that strike over the ice. ``ring``: more ice
@@ -978,17 +1088,15 @@ def course(job: Job, step: dict[str, Any]) -> dict[str, Any]:
         for name in ("round", "prefer", "far", "hides", "nook", "shields", "mana", "buffs"):
             if name in room:
                 built[name] = room[name]
-        for x, y in [cell for ring in (room.get("nook") or {}).get("ring") or () for cell in (ring["at"], *ring["cells"])]:
+        for x, y in [
+            cell for ring in (room.get("nook") or {}).get("ring") or () for cell in (ring["at"], *ring["cells"])
+        ]:
             if cells[y * width + x] not in WALKABLE:
                 job.bad(f"room {number}: {[x, y]} is no floor for ice")
         for wish in room.get("prefer") or ():
-            if unknown := set(wish) - {"skill", "hits", "level", "against"}:
-                job.bad(f"room {number}: {sorted(unknown)} means nothing in {wish}")
             if wish.get("skill") not in job.src.skills:
                 job.bad(f"room {number}: no skill {wish.get('skill')}")
         for gem in room.get("gems") or ():
-            if unknown := set(gem) - {"item", "against", "spread", "hits", "every_s", "keep", "ground", "at"}:
-                job.bad(f"room {number}: {sorted(unknown)} means nothing in {gem}")
             if gem["item"] not in job.src.prices:
                 job.bad(f"room {number}: no item {gem['item']}")
             if (spot := gem.get("at")) and cells[spot[1] * width + spot[0]] not in WALKABLE:
@@ -1000,7 +1108,11 @@ def course(job: Job, step: dict[str, Any]) -> dict[str, Any]:
         here = {mob for mob, *_ in (*(room.get("spawns") or ()), *(m for w in room.get("waves") or () for m in w))}
         meant = {mob for wish in room.get("prefer") or () for mob in wish.get("against") or ()}
         meant |= {mob for gem in room.get("gems") or () for mob in gem["against"]}
-        meant |= {*(room.get("shields") or {}).get("against", ()), *(room.get("hides") or ()), *(room.get("far") or {}).get("from", ())}
+        meant |= {
+            *(room.get("shields") or {}).get("against", ()),
+            *(room.get("hides") or ()),
+            *(room.get("far") or {}).get("from", ()),
+        }
         for mob in sorted((meant | here) - (job.src.tables.world.mobs.keys() & here)):
             job.bad(f"room {number}: no monster {mob} comes up there")
         if "far" in room:
@@ -1187,15 +1299,13 @@ def errand(job: Job, step: dict[str, Any]) -> dict[str, Any]:
     ground, acts, at = job.src.tables.ground, [], tuple(d["start"])
     width, _, packed = ground.packed[d["map"]]
     cells = zlib.decompress(packed)
-    floor = job.src.reachable(d["map"], at)
+    floor = job.src.walkable_from(d["map"], at)
     kinds = ("use", "dismiss", "kill", "gives", "speaks", "treads")
     guards, sees = d.get("guards", []), d.get("sees", [])
     if any(act.get("cloaked") for act in d["acts"]) and not sees:
         job.bad("cloaked, but nothing says who ``sees`` the hidden")
     for number, act in enumerate(d["acts"], start=1):
         who = f"act {number}"
-        if unknown := set(act) - {*kinds, "to", "near", "then", "text", "begun", "last", "calls", "carries", "prefer", "cloaked"}:
-            job.bad(f"{who}: {sorted(unknown)} means nothing")
         if not act.get("text") or sum(kind in act for kind in kinds) + ("to" in act) < 1:
             job.bad(f"{who}: nothing to do, or no text")
         if act.get("last", False) is not (number == len(d["acts"])):
@@ -1210,7 +1320,7 @@ def errand(job: Job, step: dict[str, Any]) -> dict[str, Any]:
             # Beyond is another floor.
             if tuple(act["to"]) not in floor:
                 job.bad(f"{who}: {act['to']} cannot be walked to from {at}")
-            floor = job.src.reachable(d["map"], tuple(act["carries"]))
+            floor = job.src.walkable_from(d["map"], tuple(act["carries"]))
         for x, y in (act[name] for name in ("to", "then") if name in act and "carries" not in act):
             if cells[y * width + x] not in WALKABLE or (x, y) not in floor:
                 job.bad(f"{who}: {x} {y} cannot be walked to from {at}")
@@ -1244,9 +1354,21 @@ def by_turns(answers: list[dict[str, Any]]) -> list[dict[str, Any]]:
     return rows
 
 
+def _of_part(folder: Path, data: dict[str, Any], step: dict[str, Any]) -> list[dict[str, Any]]:
+    """``{part: holy_water, when: {quest: 2062}}``: the steps of ``parts/holy_water.yaml``, each only under that
+    condition too."""
+    if "part" not in step:
+        return [step]
+    part = yaml.safe_load((folder / "parts" / f"{step['part']}.yaml").read_text(encoding="utf-8"))
+    data["more_scripts"] = [*data.get("more_scripts", ()), *part["script"]]
+    return [each | {"when": step["when"] | each["when"]} for each in part["steps"]]
+
+
 def read_file(file: Path) -> dict[str, Any]:
     """``like: kagerou``: all that this file does not say is as in that one (the same quest for the other sex)."""
     data: dict[str, Any] = yaml.safe_load(file.read_text(encoding="utf-8"))
+    if "steps" in data:
+        data["steps"] = [each for step in data["steps"] for each in _of_part(file.parent, data, step)]
     if "like" not in data:
         return data
     base = read_file(file.with_name(f"{data['like']}.yaml"))
@@ -1256,8 +1378,9 @@ def read_file(file: Path) -> dict[str, Any]:
     return base | data | {"pre": base.get("pre", {}) | data.get("pre", {})}
 
 
-def build(rathena: Path, tables: Path, only: set[str]) -> tuple[str, list[str]]:
-    sources, wrong, rows, others = Sources(rathena, tables), [], [], []
+def build(rathena: Path, tables: Path, only: set[str]) -> tuple[str, list[str], list[str]]:
+    """The text of the file, what is wrong, and the places that were left out."""
+    sources, wrong, rows, others, left_out = Sources(rathena, tables), [], [], [], []
     for file in sorted(SOURCE.glob("*.yaml")):
         if only and file.stem not in only:
             continue
@@ -1267,39 +1390,45 @@ def build(rathena: Path, tables: Path, only: set[str]) -> tuple[str, list[str]]:
             rows.append(job.build())
         else:
             others.append(job.by_hand())
-        wrong += [f"{file.name}: {text}" for text in job.wrong]
+        wrong += [f"{file.name}: {text}" for text in (*strange("job", job.data), *job.wrong)]
+        left_out += [f"{file.name}: {text}" for text in job.left_out]
     if wrong:
-        return "", wrong
+        return "", wrong, left_out
     lines, more = (
         ",\n".join(json.dumps(row, ensure_ascii=False, separators=(",", ":")) for row in table)
         for table in (rows, others)
     )
-    return '{"jobs":[\n' + lines + '\n],"by_hand":[\n' + more + "\n]}\n", []
+    return '{"jobs":[\n' + lines + '\n],"by_hand":[\n' + more + "\n]}\n", [], left_out
 
 
-def main() -> int:
-    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+def generate(
+    about: str | None, out: Path, build: Callable[..., tuple[str, list[str], list[str]]], kind: str, alone: bool = False
+) -> int:
+    """``main`` of the four generators of quests. ``alone``: a few files may be looked at by themselves."""
+    watch()
+    parser = argparse.ArgumentParser(description=about, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--rathena", type=Path, required=True)
     parser.add_argument("--tables", type=Path, required=True, help="the folder with agent_catalog.tsv")
-    parser.add_argument("--only", nargs="*", default=[], help="names of files, to look at one alone; writes nothing")
+    if alone:
+        parser.add_argument(
+            "--only", nargs="*", default=[], help="names of files, to look at one alone; writes nothing"
+        )
     parser.add_argument("--check", action="store_true", help="write nothing; fail when the file is not up to date")
     args = parser.parse_args()
-    text, wrong = build(args.rathena, args.tables, set(args.only))
+    only = set(args.only) if alone else set()
+    text, wrong, left_out = build(args.rathena, args.tables, *([only] if alone else []))
+    for line in left_out:
+        print("left out:", line, file=sys.stderr)
     for line in wrong:
         print("wrong:", line, file=sys.stderr)
     if wrong:
         return 1
-    if args.only:
+    if only:
         print(text)
         return 0
-    if args.check:
-        same = OUT.is_file() and OUT.read_text(encoding="utf-8") == text
-        print("up to date" if same else f"stale: {OUT}")
-        return 0 if same else 1
-    OUT.write_text(text, encoding="utf-8", newline="\n")
-    print(f"{len(json.loads(text)['jobs'])} jobs, {len(text.encode()) // 1024} KiB")
-    return 0
+    done = f"{len(json.loads(text)[kind])} {kind}, {len(text.encode()) // 1024} KiB"
+    return finish({out: text}, args.rathena, args.check, done)
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    sys.exit(generate(__doc__, OUT, build, "jobs", alone=True))

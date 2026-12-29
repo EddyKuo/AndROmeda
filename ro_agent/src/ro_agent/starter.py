@@ -15,25 +15,18 @@ import re
 import sys
 import time
 from collections.abc import Callable, Iterator, Sequence
-from dataclasses import dataclass, field
+from dataclasses import dataclass, replace
 from pathlib import Path
 from typing import IO, Any, Protocol, runtime_checkable
 
-from ro_agent import connect, launch, policy
-from ro_agent.app import FAILED, OK, Options, Refused, RunFailed, make_loader, shipped
-from ro_agent.config import maps
-from ro_agent.config.credentials import (
-    ENVIRONMENT,
-    FILE_NAME,
-    Credentials,
-    load_credentials,
-    save_credentials,
-)
-from ro_agent.config.private_file import is_private
+from ro_agent import PLUGIN_ID, connect, launch
+from ro_agent.app import CHECKING, FAILED, OK, Options, Refused, RunFailed, in_tenths, make_loader, shipped
+from ro_agent.config import builds, careers, gone, ladder, maps
+from ro_agent.config.credentials import ENVIRONMENT
 from ro_agent.config.profile import ConfigError, LoadedProfile
-from ro_agent.config.validate import ValidationReport, validate_profile
+from ro_agent.config.validate import validate_profile
 from ro_agent.connect import ConnectError, Instance
-from ro_agent.home import Home, SettingsFile, prepare, show, whole
+from ro_agent.home import Home, SettingsFile, prepare, show
 from ro_agent.live import AGAIN, BAD_SETTINGS, LiveOptions
 from ro_agent.rules import job_tree
 from ro_agent.starter_help import (
@@ -48,24 +41,21 @@ from ro_agent.starter_help import (
     advice_for,
     everything,
 )
+from ro_agent.store import Choices, Store
 from ro_agent.ui.text import clean
 
 # After the game has crashed: the wait before it is started anew, the last one for all that follow. A run that has gone
 # on for this long counts as a sound one, and the waits begin from the first again.
 AGAIN_SEC, SOUND_SEC = (15, 30, 60, 120, 300), 600
-DEFAULT_SERVER = "127.0.0.1:6900"
+DEFAULT_SERVER = f"127.0.0.1:{launch.DEFAULT_PORT}"
 # Marks the lines of a shipped profile that a player has to look at.
 MARK = "# ←"
+CAREERS = "照職業建立"
 
 
 # To become as a novice, and what one is made as.
 _FIRST = [job for job in job_tree.JOBS if job.tier == job_tree.FIRST and job.job_level]
 _BORN = [job for job in job_tree.JOBS if job.tier == job_tree.FIRST and not job.job_level]
-
-
-def _all_the_way(job: job_tree.Job) -> tuple[str, ...]:
-    way = job_tree.way(job.name)
-    return way if way[0] != job.name and job_tree.before(way[0]) & job_tree.YOUNG else (job.after[0], *way)
 
 
 class Cancelled(Exception):
@@ -94,6 +84,11 @@ class Chooser(Talk, Protocol):
 
     def wait(self, words: str) -> None:
         """Until the player has read what was said."""
+        ...
+
+    def working(self, words: str) -> None:
+        """Shown at once, in place of the last such words, until the next question. Raises Cancelled when the player
+        does not want to wait any longer."""
         ...
 
 
@@ -144,36 +139,6 @@ class StartOptions:
 Run = Callable[[LiveOptions], int]
 
 
-@dataclass(slots=True)
-class Choices:
-    """What the menu remembers in the plugin's state folder. No account, and never a permission."""
-
-    path: Path
-    data: dict[str, Any] = field(default_factory=dict)
-
-    @classmethod
-    def read(cls, path: Path) -> Choices:
-        try:
-            data = json.loads(path.read_text(encoding="utf-8"))
-        except (OSError, ValueError):
-            data = {}
-        return cls(path, data if isinstance(data, dict) else {})
-
-    def get(self, name: str, plan: str | None = None) -> Any:
-        """The plan's own choice, or else the one for all."""
-        plans = self.data.get("plans")
-        own = plans.get(plan) if isinstance(plans, dict) and plan is not None else None
-        return own[name] if isinstance(own, dict) and name in own else self.data.get(name)
-
-    def put(self, name: str, value: Any, plan: str | None = None) -> None:
-        place = self.data if plan is None else self.data.setdefault("plans", {}).setdefault(plan, {})
-        place[name] = value
-        self.path.parent.mkdir(parents=True, exist_ok=True)
-        new = self.path.with_suffix(f".{os.getpid()}.tmp")
-        new.write_text(json.dumps(self.data, ensure_ascii=False, indent=1) + "\n", encoding="utf-8", newline="\n")
-        new.replace(self.path)
-
-
 class Claim:
     """One run for one plan or character. The system lets go of it when the process ends, however it ends."""
 
@@ -211,18 +176,6 @@ def _lock(file: IO[bytes]) -> None:
         fcntl.flock(file.fileno(), fcntl.LOCK_EX | fcntl.LOCK_NB)
 
 
-def parse_server(text: str) -> tuple[str, int]:
-    """``host`` or ``host:port``. Raises ValueError with what to tell the player."""
-    host, colon, number = text.strip().rpartition(":")
-    if not colon:
-        host, number = number, DEFAULT_SERVER.rpartition(":")[2]
-    if not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9.-]*", host):
-        raise ValueError("位址只能有英文、數字、點和減號，例如 127.0.0.1:6900")
-    if not number.isdecimal() or not 0 < int(number) < 65536:
-        raise ValueError("冒號後面的連接埠要是 1 到 65535 的數字，例如 127.0.0.1:6900")
-    return host, int(number)
-
-
 def split_words(text: str) -> list[str]:
     """Like a command line, but a backslash is only a backslash."""
     return [quoted or plain for quoted, plain in re.findall(r'"([^"]*)"|(\S+)', text)]
@@ -242,19 +195,46 @@ def _elsewhere(text: str, old: str, new: str) -> str:
     return "".join(out)
 
 
+def _filled(text: str, values: dict[str, Any]) -> str:
+    """A shipped plan with the player's values in it."""
+    for key, value in values.items():
+        new = json.dumps(value, ensure_ascii=False)
+        text, count = re.subn(
+            rf"^(\s+{key}: )(\"\"|false)( *)(?=#|$)",
+            lambda found, new=new: f"{found[1]}{new}  ",  # type: ignore[misc]
+            text,
+            count=1,
+            flags=re.MULTILINE,
+        )
+        assert count == 1, f"the shipped profile has no line for {key}"
+    return text
+
+
 def _told(name: str, about: str) -> str:
     return f"{name}\n{about}" if about else name
 
 
 def window_name(plan: str) -> str:
-    """The plan's name as ``--instance`` takes it."""
+    """The plan's name as ``--instance`` takes it. One that has to be changed for that gets a mark of its own, or two
+    plans could come to have one window and its settings between them."""
+    try:
+        return launch.check_instance(plan)
+    except ConnectError:
+        mark = f"-{hashlib.sha256(plan.encode()).hexdigest()[:6]}"
+    # A letter that is cut in the middle is left out.
+    short = _name_before(plan).encode()[: launch.NAME_BYTES - len(mark)].decode(errors="ignore")
+    return short[: launch.NAME_LETTERS - len(mark)].rstrip(" .") + mark
+
+
+def _name_before(plan: str) -> str:
+    """What ``window_name`` was until 2026-12, without a mark: the player's settings may lie under it."""
     name = re.sub(r"[^\w .-]", "-", plan)[:40].strip(" .")
     return name if re.match(r"[\w-]", name) else f"-{name}"[:40].strip(" .")
 
 
 _SAME_PLAN = (
     "這個方案只會普攻，新職業的技能點也不會用。"
-    "要用新職業的技能，先建立另一個方案，再到這個方案的 job_change 加上 then。"
+    "要用新職業的技能，先建立另一個方案，再到這個方案的轉職（job_change）加上接著的方案（then）。"
 )
 
 
@@ -262,33 +242,26 @@ class Starter:
     def __init__(self, options: StartOptions, talk: Talk, run: Run, program: Path) -> None:
         self._options, self._talk, self._run, self._program = options, talk, run, program
         self._root = connect.settings_root()
-        own = self._root / "plugins" / launch.PLUGIN_ID
+        own = self._root / "plugins" / PLUGIN_ID
         self._presets = shipped("presets")
-        self._home = home = options.home
-        # One or the other: the settings folder, or our own with everything in it.
-        config = options.config_dir or own / "config"
-        self._config = None if home else config
-        self._plans = home.plans if home else config / "profiles"
-        self._choices: Choices | SettingsFile
-        # 設定.yaml, where there is a home.
-        self._book: SettingsFile | None = None
-        if home:
-            prepare(home, self._presets, renew=False)
-            self._choices = self._book = SettingsFile(home)
+        self._kept: Store
+        if options.home:
+            prepare(options.home, self._presets, renew=False)
+            self._kept = SettingsFile(options.home)
         else:
-            self._choices = Choices.read(own / "state" / "start.json")
+            self._kept = Choices(own / "state" / "start.json", options.config_dir or own / "config")
 
     # --- the menu ------------------------------------------------------------------------------
 
     @property
     def first_plan(self) -> str:
         """What 設定.yaml wants to be started without a question."""
-        return self._book.start if self._book else ""
+        return self._kept.start
 
     def menu(self, first: str = "") -> int:
         """``first``: begin with this plan, and show the menu when it has ended."""
         if first:
-            self._talk.say(f"設定.yaml 的 start 寫的是「{first}」，直接開始。")
+            self._talk.say(f"「設定.yaml」寫了直接開始「{first}」（start），不顯示選單。")
             with contextlib.suppress(Cancelled):
                 self._tell_problems(lambda: self._play_now(first))
         entries: tuple[tuple[str, Callable[[], object]], ...] = (
@@ -357,6 +330,12 @@ class Starter:
         else:
             self._talk.ask(f"\n{words}")
 
+    def _working(self, words: str) -> None:
+        if isinstance(self._talk, Chooser):
+            self._talk.working(words)
+        else:
+            self._talk.say(words)
+
     def _choose(self, prompt: str, rows: Sequence[str], back: str = "返回") -> int:
         if isinstance(self._talk, Chooser):
             if (at := self._talk.choose(prompt, rows, back)) is None:
@@ -381,10 +360,8 @@ class Starter:
     # --- plans ---------------------------------------------------------------------------------
 
     def _loader(self) -> Any:
-        if self._home:
-            home, client = self._home, self._known_client()
-            return make_loader(Options(plans_dir=home.plans, book_file=home.settings, client=client))
-        return make_loader(Options(config_dir=self._config, client=self._known_client()))
+        home, asked = self._kept.home, Options(config_dir=self._kept.config_dir, client=self._known_client())
+        return make_loader(replace(asked, plans_dir=home.plans, book_file=home.settings) if home else asked)
 
     def _own_names(self) -> tuple[str, ...]:
         names: tuple[str, ...] = self._loader().own_names()
@@ -397,11 +374,38 @@ class Starter:
     def _choose_plan(self) -> str:
         own, ready = self._own_names(), self._shipped_names()
         self._talk.say("\n要用哪個方案？")
-        self._talk.say("前面是你自己的方案，選了就用；「從範本建立」會先問幾個問題，幫你做一個新的。\n")
+        self._talk.say(f"前面是你自己的方案，選了就用；「{CAREERS}」和「從範本建立」會先問幾個問題，幫你做一個新的。\n")
         rows = [_told(name, self._about_own(name)) for name in own]
+        rows.append(_told(CAREERS, "二十種四轉職業都有寫好的腳本：一路練到四轉、單地圖練功、單地圖打寶"))
         rows += [_told(f"從範本建立「{name}」", self._about(name)) for name in ready]
         at = self._choose("方案", rows)
-        return own[at] if at < len(own) else self._create(ready[at - len(own)])
+        if at < len(own):
+            return own[at]
+        return self._create(self._choose_career() if at == len(own) else ready[at - len(own) - 1])
+
+    def _choose_career(self) -> str:
+        """The name of one of its plans. First where one begins, or the list would be of twenty."""
+        known = careers.read(self._presets)
+        begins = list(dict.fromkeys(career.way[0] for career in known))
+        self._talk.say("\n從哪個職業開始？已經轉職的角色，選最早的那一個。")
+        ends = [[career for career in known if career.way[0] == first] for first in begins]
+        rows = [_told(first, "、".join(one.name for one in own)) for first, own in zip(begins, ends, strict=True)]
+        those = ends[self._choose("職業", rows)]
+        if len(those) > 1:
+            self._talk.say("\n要練到哪個四轉？")
+        at = 0 if len(those) == 1 else self._choose("四轉", [" → ".join(career.way) for career in those])
+        career = those[at]
+        self._talk.say(f"\n{career.name}要怎麼玩？")
+        ways = [_told(kind or "全程", careers.ABOUT[kind]) for kind in careers.KINDS]
+        return career.plans[self._choose("玩法", ways)]
+
+    def _shipped_text(self, name: str) -> str:
+        """The plan as in a file of its own."""
+        if (career := careers.find(self._presets, name)) is None:
+            return (self._presets / "profiles" / f"{name}.yaml").read_text(encoding="utf-8")
+        kind = careers.KINDS[career.plans.index(name)]
+        told = f"每個等級的地圖、流派、裝備寫在「範本」裡的「職業」，檔名 {career.name}.yaml"
+        return f"# {name}：{careers.ABOUT[kind]}\n# {told}\n\n{careers.body(career, name)}"
 
     def _about(self, name: str) -> str:
         """The line at the top of a shipped profile: ``# <name>：<what it does>``."""
@@ -411,20 +415,20 @@ class Starter:
 
     def _about_own(self, name: str) -> str:
         """The first words that the player's plan begins with, if it has any."""
-        file = self._plans / f"{name}.yaml"
-        with contextlib.suppress(OSError, UnicodeDecodeError):
-            rows = [row.strip() for _, row in self._book.rows_of(name)[1:]] if self._book else []
-            for row in rows or file.read_text(encoding="utf-8-sig").splitlines():
-                words = row.lstrip("# ").strip()
-                if not row.startswith("#"):
-                    break
-                if words.strip("=-") and not words.startswith("yaml-language-server"):
-                    return re.sub(r"^[^：]{1,20}：", "", words)
+        for row in self._kept.head_of(name):
+            words = row.lstrip("# ").strip()
+            if not row.startswith("#"):
+                break
+            if words.strip("=-") and not words.startswith("yaml-language-server"):
+                return re.sub(r"^[^：]{1,20}：", "", words)
         return ""
 
     def _own_plan(self, name: str) -> str:
         """``name`` as it is, or a plan of the player's made from the shipped one of that name."""
-        if name in self._own_names() or name not in self._shipped_names():
+        name = gone.PLANS.get(name, name) if name not in self._own_names() else name
+        if name in self._own_names():
+            return name
+        if name not in self._shipped_names() and careers.find(self._presets, name) is None:
             return name
         self._talk.say(f"第一次用「{name}」，先建立你自己的一份。")
         return self._create(name, ask_name=False)
@@ -443,29 +447,15 @@ class Starter:
         if not character:
             raise Cancelled
         makes = self._yes(f"帳號裡沒有「{character}」的話，要幫你建立這個角色嗎？")
-        text = (self._presets / "profiles" / f"{template}.yaml").read_text(encoding="utf-8")
+        text = self._shipped_text(template)
         values = {"name": character, "create_if_missing": makes}
         if re.search(r"^\s+leader_name:", text, re.MULTILINE):
             values["leader_name"] = self._talk.ask("隊長的角色名稱：")
             if not values["leader_name"]:
                 raise Cancelled
-        text = self._ask_marked(text)
-        if self._book:
-            self._book.add_plan(name, self._chapter(text, values))
-            self._talk.say(f"\n已建立方案「{name}」，寫在 {self._book.path} 的 plans 下面。")
-            self._show_marked(self._book.rows_of(name))
-            return name
-        file = self._plans / f"{name}.yaml"
-        self._plans.mkdir(parents=True, exist_ok=True)
-        # Made aside, so that a plan is there whole or not at all. The dot keeps it out of the list.
-        made = file.with_name(f".new-{os.getpid()}.yaml")
-        try:
-            made.write_text(self._personal(text, values), encoding="utf-8", newline="\n")
-            made.replace(file)
-        finally:
-            made.unlink(missing_ok=True)
-        self._talk.say(f"\n已建立方案「{name}」：{file}")
-        self._show_marked(list(enumerate(file.read_text(encoding="utf-8").splitlines(), 1)))
+        where = self._kept.add_plan(name, _filled(self._ask_marked(text), values), self._presets)
+        self._talk.say(f"\n已建立方案「{name}」{where}")
+        self._show_marked(self._kept.rows_of(name))
         return name
 
     def _ask_marked(self, text: str) -> str:
@@ -488,8 +478,10 @@ class Starter:
                 text = text.replace(line[0], new, 1)
         if (line := re.search(rf'^job_change: ""(?=.*{MARK})', text, re.MULTILINE)) is not None:
             text = text.replace(line[0], f"job_change: {self._ask_last_job() or json.dumps('')}", 1)
+        if (style := re.search(rf"^build: (\S+)(?=.*{MARK})", text, re.MULTILINE)) is not None:
+            text = text.replace(style[0], f"build: {self._ask_style(style[1], text)}", 1)
         if (route := re.search(rf"^route: (\w+)(?=.*{MARK})", text, re.MULTILINE)) is not None:
-            text = text.replace(route[0], f"route: {self._ask_ground()}", 1)
+            text = text.replace(route[0], f"route: {self._ask_ground(ladder.aim_of(route[1]))}", 1)
         if (area := re.search(rf"^  map: (\S+)(?=.*{MARK})", text, re.MULTILINE)) is not None:
             while True:
                 answer = self._talk.ask(f"要在哪張地圖練功？（地圖代號，遊戲裡打 /where 看得到，Enter＝{area[1]}）")
@@ -504,7 +496,7 @@ class Starter:
                 elif "teleport_search:" not in text:
                     self._talk.say(
                         "範本的路線是舊地圖的，已經拿掉，會在走進地圖的地方附近打怪。"
-                        "想打別的位置，在方案的 lock_map 寫 center、radius 和 waypoints。"
+                        "想打別的位置，在方案的練功地圖（lock_map）寫中心座標（center）、範圍格數（radius）和巡邏點（waypoints）。"
                     )
         return text
 
@@ -516,18 +508,33 @@ class Starter:
         if at is None:
             return ""
         first = begins[at]
-        ends = [job for job in job_tree.JOBS if job.tier == job_tree.FOURTH and first.name in _all_the_way(job)]
+        ends = [career for career in careers.read(self._presets) if first.name in career.way]
         self._talk.say("\n要練到哪裡？")
-        rows = [" → ".join(_all_the_way(job)) for job in ends]
+        rows = [" → ".join(career.way) for career in ends]
         rows += [f"只轉{first.name}，之後一直練下去"] if first in _FIRST else []
         chosen = self._choose("路線", rows)
         return ends[chosen].name if chosen < len(ends) else first.name
 
-    def _ask_ground(self) -> str:
-        scripts = maps.read(self._presets).scripts
-        self._talk.say("\n要待在哪張地圖？等級是建議，寫了就會一直待在那裡。別的地圖之後可以自己改代號。")
+    def _ask_style(self, usual: str, text: str) -> str:
+        """``usual``: the first one of the career, which the shipped plan has."""
+        known = builds.read(self._presets)
+        ends = [career for career in careers.read(self._presets) if text.startswith(f"# {career.name}")]
+        job = job_tree.find(ends[0].name) if ends else None
+        styles = next((row.styles for row in known if job is not None and job.every & set(row.ids)), ())
+        if len(styles) < 2:
+            return usual
+        self._talk.say("\n要哪個流派？素質、技能、打法和地圖都會照它配，點了不能復原。")
+        return styles[self._choose("流派", [_told(style.name, style.use) for style in styles])].name
+
+    def _ask_ground(self, aim: str) -> str:
+        """``aim``: what for, with a word for "choose it for me"; empty: a map has to be named."""
+        scripts = sorted(maps.read(self._presets).scripts, key=lambda ground: ground.purpose != aim and bool(aim))
+        self._talk.say("\n要待在哪張地圖？自己指定的話，幾級都會待在那裡，等級是建議。別的地圖之後可以自己改代號。")
         rows = [f"{g.low}–{g.high} 級　{g.title}（{g.map}）　{g.purpose}　適合：{'、'.join(g.who)}" for g in scripts]
-        return scripts[self._choose("地圖", rows)].map
+        if not aim:
+            return scripts[self._choose("地圖", rows)].map
+        at = self._choose("地圖", ["讓它自己挑，等級過了才換", *rows])
+        return f"單地圖{aim}" if at == 0 else f"{{ map: {scripts[at - 1].map}, aim: {aim} }}"
 
     def _then(self) -> dict[str, str]:
         own = self._own_names()
@@ -546,25 +553,6 @@ class Starter:
         read = [(path, path.read_text(encoding="utf-8")) for path in (self._presets / "jobs").glob("*.yaml")]
         return sorted(read, key=lambda job: job[1].splitlines()[2])
 
-    def _personal(self, text: str, values: dict[str, Any]) -> str:
-        for key, value in values.items():
-            new = json.dumps(value, ensure_ascii=False)
-            text, count = re.subn(
-                rf"^(\s+{key}: )(\"\"|false)( *)(?=#|$)",
-                lambda found, new=new: f"{found[1]}{new}  ",  # type: ignore[misc]
-                text,
-                count=1,
-                flags=re.MULTILINE,
-            )
-            assert count == 1, f"the shipped profile has no line for {key}"
-        # The editor finds the schema from the player's folder too.
-        schemas = (self._presets.parent / "schemas").as_uri()
-        return re.sub(r"\$schema=\S*/schemas/", lambda _: f"$schema={schemas}/", text, count=1)
-
-    def _chapter(self, text: str, values: dict[str, Any]) -> str:
-        # The one file names its own schema.
-        return whole(self._personal(text, values), self._presets).partition("\n")[2]
-
     def _show_marked(self, rows: Sequence[tuple[int, str]]) -> None:
         self._talk.say("用記事本就能改，這幾行請看一下：")
         for number, row in rows:
@@ -576,12 +564,10 @@ class Starter:
             return self._talk.choose(prompt, ("要", "不要"), "不要") == 0
         return self._talk.ask(f"{prompt}（y＝要，Enter＝不要）").lower() in ("y", "yes", "要", "是")
 
-    def _report(self, name: str, *, stages: bool = False) -> ValidationReport:
-        return validate_profile(self._loader(), name, stages=stages)
-
-    def _loaded(self, name: str, *, stages: bool = False) -> LoadedProfile:
+    def _loaded(self, name: str, *, stages: bool = False, observe: bool = False) -> LoadedProfile:
         """Before the game is opened: a mistake in a file is found here already."""
-        report = self._report(name, stages=stages)
+        progress = in_tenths(self._working) if stages else None
+        report = validate_profile(self._loader(), name, stages=stages, observe=observe, progress=progress)
         if report.profile is None:
             raise ConfigError(report.problems)
         return report.profile
@@ -593,6 +579,7 @@ class Starter:
             return
         self._talk.say("\n要檢查哪個方案？")
         name = own[self._choose("方案", own)]
+        self._working(CHECKING)
         profile = self._loaded(name, stages=True)
         self._talk.say(f"\n「{name}」的設定正確。")
         for problem in profile.warnings:
@@ -601,18 +588,14 @@ class Starter:
                 self._talk.say(f"  提醒：{problem}")
         character = profile.settings.config.character.name
         self._talk.say(f"  角色：{character or '還沒寫，開始時會問'}")
-        self._talk.say(f"  伺服器：{self._choices.get('server', name) or '還沒設定，開始時會問'}")
+        self._talk.say(f"  伺服器：{self._kept.get('server', name) or '還沒設定，開始時會問'}")
         self._talk.say(f"  帳號：{self._account_place(name) or '還沒設定，開始時會問'}")
         self._wait("按 Enter 回選單")
 
     def _open_settings(self) -> None:
-        if self._book:
-            self._talk.say(f"設定都在：{self._book.path}")
-            show(self._book.path)
-            return
-        self._plans.mkdir(parents=True, exist_ok=True)
-        self._talk.say(f"方案都在：{self._plans}")
-        show(self._plans)
+        what, place = self._kept.to_open()
+        self._talk.say(f"{what}都在：{place}")
+        show(place)
 
     # --- server, account, game -----------------------------------------------------------------
 
@@ -629,10 +612,10 @@ class Starter:
     def _change_one(self, plan: str | None) -> None:
         self._talk.say()
         rows = (
-            f"伺服器\n現在：{self._choices.get('server', plan) or '還沒設定'}\n{SETTING[0]}",
+            f"伺服器\n現在：{self._kept.get('server', plan) or '還沒設定'}\n{SETTING[0]}",
             f"帳號密碼\n現在：{self._account_place(plan) or '還沒設定'}\n{SETTING[1]}",
-            f"遊戲程式的位置\n現在：{self._choices.get('client', plan) or '自動尋找'}\n{SETTING[2]}",
-            f"交給遊戲的其他參數\n現在：{' '.join(self._choices.get('game_args', plan) or ()) or '沒有'}\n{SETTING[3]}",
+            f"遊戲程式的位置\n現在：{self._kept.get('client', plan) or '自動尋找'}\n{SETTING[2]}",
+            f"交給遊戲的其他參數\n現在：{' '.join(self._kept.get('game_args', plan) or ()) or '沒有'}\n{SETTING[3]}",
         )
         match self._choose("要改哪一項？", rows):
             case 0:
@@ -644,20 +627,20 @@ class Starter:
             case _:
                 words = split_words(self._talk.ask("參數（例如 --mute，直接按 Enter 清空）："))
                 launch.check_extra(words)
-                self._choices.put("game_args", words, plan)
+                self._kept.put("game_args", words, plan)
         self._talk.say("已儲存。")
 
     def _ask_server(self, plan: str | None) -> str:
         # Enter keeps what is there.
-        usual = self._choices.get("server", plan) or DEFAULT_SERVER
+        usual = self._kept.get("server", plan) or DEFAULT_SERVER
         while True:
             answer = self._talk.ask(f"伺服器位址（Enter＝{usual}）：") or usual
             try:
-                host, port = parse_server(answer)
+                host, port = launch.parse_server(answer)
             except ValueError as error:
                 self._talk.say(str(error))
                 continue
-            self._choices.put("server", f"{host}:{port}", plan)
+            self._kept.put("server", f"{host}:{port}", plan)
             return f"{host}:{port}"
 
     def _ask_client(self, plan: str | None) -> Path:
@@ -670,55 +653,33 @@ class Starter:
             except ConnectError as error:
                 self._talk.say(str(error))
                 continue
-            kept = self._book.way_to(path) if self._book else str(path)
-            self._choices.put("client", kept, plan)
+            self._kept.put("client", self._kept.way_to(path), plan)
             return path
 
     def _known_client(self) -> Path | None:
         """Where the game is as far as it is written down, without a question."""
-        kept = self._choices.get("client")
-        written = self._book.client() if self._book else Path(kept) if kept else None
         try:
-            return launch.find_client(self._options.client or written, self._program)
+            return launch.find_client(self._options.client or self._kept.client(), self._program)
         except ConnectError:
             return None
 
     def _client(self, plan: str) -> Path:
-        chosen = self._options.client
-        if chosen is None and self._book:
-            chosen = self._book.client(plan)
-        elif chosen is None and (kept := self._choices.get("client", plan)):
-            chosen = Path(kept)
         try:
-            return launch.find_client(chosen, self._program)
+            return launch.find_client(self._options.client or self._kept.client(plan), self._program)
         except ConnectError as error:
             self._talk.say(str(error))
         return self._ask_client(None)
-
-    def _secrets(self, plan: str | None) -> Path:
-        return self._plans.parent / FILE_NAME if plan is None else self._plans / plan / FILE_NAME
 
     def _account_place(self, plan: str | None) -> str | None:
         """Where the account comes from, never what it is."""
         if os.environ.get(ENVIRONMENT["user"]):
             return f"環境變數 {ENVIRONMENT['user']}"
-        if self._book:
-            if self._book.has_account(plan):
-                return str(self._book.path)
-            return str(self._home.accounts) if self._home and self._given(plan).user else None
-        for path in (self._secrets(plan), self._secrets(None)):
-            if path.is_file():
-                return str(path)
-        return None
-
-    def _given(self, plan: str | None) -> Credentials:
-        if self._home:
-            return load_credentials(None, plan, accounts=self._home.accounts, book_file=self._home.settings)
-        return load_credentials(self._config, plan)
+        place = self._kept.account_place(plan)
+        return None if place is None else str(place)
 
     def _account(self, plan: str) -> None:
         """Makes sure that there is an account, or that the player wants to log in by hand."""
-        given = self._given(plan)
+        given = self._kept.credentials(plan)
         if given.user is None or given.password is None:
             self._talk.say("\n這個方案還沒有帳號。")
             at = self._choose("帳號", ACCOUNT)
@@ -727,23 +688,8 @@ class Starter:
             shared = at == 1 or plan not in self._own_names()
             self._type_account(None if shared else plan)
             return
-        self._warn_about(plan)
-
-    def _warn_about(self, plan: str) -> None:
-        if os.environ.get(ENVIRONMENT["user"]):
-            return
-        if self._book:
-            if self._book.has_account(plan) and self._book.make_private():
-                self._talk.say(f"{self._book.path.name} 裡有帳號密碼，已改成只有你的 Windows 帳號讀得到。")
-            return
-        for path in (self._secrets(plan), self._secrets(None)):
-            if path.is_file():
-                with contextlib.suppress(OSError):
-                    if not is_private(path):
-                        self._talk.say(
-                            f"提醒：這台電腦的其他使用者也讀得到 {path}。重新輸入一次帳號就會改成只有你能讀。"
-                        )
-                return
+        if not os.environ.get(ENVIRONMENT["user"]) and (told := self._kept.look_after_account(plan)):
+            self._talk.say(told)
 
     def _type_account(self, plan: str | None) -> None:
         user = self._talk.ask("帳號：")
@@ -752,12 +698,7 @@ class Starter:
             raise Cancelled
         pin = self._talk.secret("PIN 碼（不會顯示，伺服器沒有要求就按 Enter）：")
         server = self._talk.ask("登入後有好幾個伺服器時要選哪個？（名稱，只有一個就按 Enter）：")
-        if self._book:
-            path = self._book.path
-            self._book.put_account({"user": user, "password": password, "pin": pin, "server": server}, plan)
-        else:
-            path = self._secrets(plan)
-            save_credentials(path, Credentials(user, password, pin or None, server or None))
+        path = self._kept.put_account({"user": user, "password": password, "pin": pin, "server": server}, plan)
         self._talk.say(f"已存到 {path}，只有你的 Windows 帳號讀得到。")
 
     # --- starting ------------------------------------------------------------------------------
@@ -769,26 +710,39 @@ class Starter:
     def _play(self, *, observe: bool = False) -> None:
         plan = self._choose_plan()
         allow = False
-        if not self._book and not observe and self._window_of(plan, self._loaded(plan)) is None:
+        # With 設定.yaml the game is told what the player allows (policy.py), and there is nothing to choose.
+        if not self._kept.home and not observe and self._window_of(plan, self._character(self._loaded(plan))) is None:
             self._talk.say("\n開始自動操作之前，遊戲會先問你准不准。")
             allow = self._choose("要怎麼確認？", CONFIRM) == 1
         code = self.play(plan, observe=observe, allow=allow)
         self._wait(f"{'結束了' if code == OK else '出了問題，結束了'}。遊戲視窗還開著的話不會關掉。按 Enter 回選單")
 
+    def _character(self, profile: LoadedProfile) -> str:
+        return self._options.character or profile.settings.config.character.name
+
     def play(self, plan: str, *, observe: bool, allow: bool) -> int:
-        profile = self._loaded(plan)
-        character = self._options.character or profile.settings.config.character.name
-        if not self._choices.get("server", plan):
+        profile = self._loaded(plan, observe=observe)
+        character = self._character(profile)
+        if not self._kept.get("server", plan):
             self._talk.say("\n要連到哪個伺服器？")
             self._ask_server(None)
-        with self._claims(plan, "" if observe else character):
-            if (window := self._window_of(plan, profile)) is not None:
-                return self._back_to(window, plan)
-            if not observe:
+        with self._claims() as claim:
+            claim(f"plan:{plan}", f"方案「{plan}」")
+            window = self._window_of(plan, character)
+            if window is None and not character and not observe:
+                character = self._talk.ask("這個方案沒有寫角色名稱，要用哪個角色？")
                 if not character:
-                    character = self._talk.ask("這個方案沒有寫角色名稱，要用哪個角色？")
-                    if not character:
-                        raise Cancelled
+                    raise Cancelled
+                # It may play already, in the window of another plan.
+                window = self._window_of(plan, character)
+            playing = character or (window.character if window else None)
+            if playing and not observe:
+                claim(f"character:{self._kept.get('server', plan)}:{playing}", f"角色「{playing}」")
+            if window is not None:
+                if not observe:
+                    self._ours_is_in(window, plan, profile, character)
+                return self._back_to(window, plan, observe=observe)
+            if not observe:
                 self._account(plan)
             again = profile.settings.config.safety.login_again
             launched = self._plan_of(plan, allow, again)
@@ -797,53 +751,64 @@ class Starter:
                 launch=launched,
                 character=character or None,
                 profile=plan,
-                config_dir=self._config if self._config and self._config.is_dir() else None,
-                home=self._home,
+                config_dir=folder if (folder := self._kept.config_dir) and folder.is_dir() else None,
+                home=self._kept.home,
                 observe=observe,
                 record=self._options.record,
+                restarts=again,
             )
-            return self._through_crashes(live, again)
+            return self._through_crashes(live, plan, profile, again)
 
-    def _through_crashes(self, live: LiveOptions, again: bool) -> int:
+    def _through_crashes(self, live: LiveOptions, plan: str, profile: LoadedProfile, again: bool) -> int:
         """A run of hours does not end with the game's program: it is started again, for as long as it takes."""
-        crashes = 0
+        crashes, now, character = 0, live, live.character or ""
         while True:
-            begun = time.monotonic()
+            begun, why = time.monotonic(), "遊戲當掉了"
             try:
-                code = self._run(live)
+                code = self._run(now)
             except (Refused, RunFailed) as error:
                 if not crashes or (isinstance(error, Refused) and error.code == BAD_SETTINGS):
                     raise
                 self._talk.say(str(error))
-                code = AGAIN
+                code, why = AGAIN, "這次沒有成功"
             if code != AGAIN:
                 return code
             if not again:
-                self._talk.say("設定的 login_again 是 false，不會再啟動遊戲。")
+                self._talk.say("設定寫了不自動重新登入（login_again），不會再啟動遊戲。")
                 return FAILED
             crashes = 1 if time.monotonic() - begun >= SOUND_SEC else crashes + 1
             pause = AGAIN_SEC[min(crashes, len(AGAIN_SEC)) - 1]
-            self._talk.say(f"遊戲當掉了，{pause} 秒後重新啟動（連續第 {crashes} 次）。不想繼續就按 Ctrl+C。")
+            what = "重新啟動遊戲"
+            if self._window_of(plan, character) is not None:
+                what = "接回還開著的遊戲視窗"
+            self._talk.say(f"{why}，{pause} 秒後{what}（連續第 {crashes} 次）。不想繼續就按 Ctrl+C。")
             time.sleep(pause)
+            # What broke may have been ourselves. A second game beside the first would throw its character out.
+            now = live
+            if (window := self._window_of(plan, character)) is not None:
+                if not live.observe:
+                    self._ours_is_in(window, plan, profile, character)
+                now = replace(self._attached(window, plan, observe=live.observe), auto_start=not live.observe)
 
     def _plan_of(self, plan: str, allow: bool, again: bool = True) -> launch.LaunchPlan:
-        plugins = (self._options.plugin_dir or self._program.parent).resolve()
-        if not (plugins / launch.PLUGIN_ID / "plugin.json").is_file():
-            raise Refused(f"{plugins} 裡沒有 {launch.PLUGIN_ID}/plugin.json，請重新安裝整個 ro-agent 資料夾")
-        client = self._client(plan)
-        host, port = parse_server(self._choices.get("server", plan))
-        extra = launch.check_extra(["--host", host, "--port", str(port), *(self._choices.get("game_args", plan) or ())])
-        if not again:
-            # The game itself logs in again after a lost connection.
-            extra = (*extra, "--no-reconnect")
-        name = launch.check_instance(window_name(plan))
-        work = self._home.work if self._home else None
-        told = None
-        if self._home:
-            told = launch.policy_file(self._root, name)
-            policy.write(told, self._home.settings, plan)
-        prefs = launch.prepare_prefs(self._root, name)
-        return launch.LaunchPlan(client, plugins, name, prefs, allow, extra, work, told)
+        try:
+            plugins = launch.plugin_folder(self._options.plugin_dir, self._program)
+        except ConnectError as error:
+            raise Refused(str(error)) from None
+        home = self._kept.home
+        launch.take_settings_along(self._root, _name_before(plan), name := window_name(plan))
+        return launch.make_plan(
+            self._client(plan),
+            plugins,
+            name,
+            plan=plan,
+            home=home,
+            server=self._kept.get("server", plan),
+            game_args=self._kept.get("game_args", plan) or (),
+            again=again,
+            allow_active=allow,
+            work=home.work if home else None,
+        )
 
     def _tell_first_question(self, launched: launch.LaunchPlan, profile: LoadedProfile) -> None:
         """The client keeps the answer next to the window's preferences."""
@@ -862,52 +827,59 @@ class Starter:
             self._talk.say(SPENDING_LIMIT)
 
     @contextlib.contextmanager
-    def _claims(self, plan: str, character: str) -> Iterator[None]:
-        folder = self._root / "runtime" / "locks"
-        wanted = [(f"plan:{plan}", f"方案「{plan}」")]
-        if character:
-            wanted.append((f"character:{self._choices.get('server', plan)}:{character}", f"角色「{character}」"))
+    def _claims(self) -> Iterator[Callable[[str, str], None]]:
+        """Gives the way to claim something, for as long as this lasts: what it is, and how the player calls it."""
         taken: list[Claim] = []
+
+        def claim(what: str, label: str) -> None:
+            wanted = Claim(self._root / "runtime" / "locks", what)
+            if not wanted.take():
+                raise Refused(f"{label}已經有一個 ro-agent 在跑了，不會再開第二個")
+            taken.append(wanted)
+
         try:
-            for what, label in wanted:
-                claim = Claim(folder, what)
-                if not claim.take():
-                    raise Refused(f"{label}已經有一個 ro-agent 在跑了，不會再開第二個")
-                taken.append(claim)
-            yield
+            yield claim
         finally:
-            for claim in taken:
-                claim.drop()
+            for one in taken:
+                one.drop()
 
     # --- windows that are open already ---------------------------------------------------------
 
-    def _window_of(self, plan: str, profile: LoadedProfile) -> Instance | None:
+    def _window_of(self, plan: str, character: str) -> Instance | None:
         """A game that an earlier start left open, or in which this character plays."""
-        character = self._options.character or profile.settings.config.character.name
-        server = self._choices.get("server", plan)
-        for found in connect.find_instances(connect.instances_folder()):
-            if found.tag == window_name(plan) or (character and (found.character, found.server) == (character, server)):
-                return found
-        return None
+        server = self._kept.get("server", plan)
+        found = connect.find_instances(connect.instances_folder())
+        playing = [one for one in found if character and (one.character, one.server) == (character, server)]
+        left_open = [one for one in found if one.tag == window_name(plan)]
+        return next(iter((*playing, *left_open)), None)
 
-    def _back_to(self, window: Instance, plan: str) -> int:
+    def _ours_is_in(self, window: Instance, plan: str, profile: LoadedProfile, wanted: str) -> None:
+        """The points that a plan spends for somebody else's character, and what it sells, are gone for good."""
+        others = profile.settings.config.character.fallback_names
+        if wanted and window.character and window.character not in (wanted, *others):
+            raise Refused(
+                f"方案「{plan}」的遊戲視窗還開著，可是裡面是「{window.character}」，方案要玩的是「{wanted}」，所以沒有開始。"
+                f"請在遊戲裡換成「{wanted}」，或關掉那個視窗，再開始一次"
+            )
+
+    def _back_to(self, window: Instance, plan: str, *, observe: bool) -> int:
         self._talk.say(f"\n遊戲視窗還開著：{window.label}")
-        self._talk.say("會接回這個視窗，不另外開新的。" + ("" if self._goes_by_itself(plan) else "接上後按 F1 開始。"))
+        self._talk.say(
+            "會接回這個視窗，不另外開新的。" + ("" if self._kept.goes_by_itself(plan) else "接上後按 F1 開始。")
+        )
         # One that lets nobody in yet is waited for: connect.wait_until_free().
-        return self._run(self._attached(window, plan))
+        return self._run(self._attached(window, plan, observe=observe))
 
-    def _goes_by_itself(self, plan: str) -> bool:
-        return self._book is not None and not self._book.get("ask_in_game", plan)
-
-    def _attached(self, window: Instance, plan: str) -> LiveOptions:
+    def _attached(self, window: Instance, plan: str, *, observe: bool = False) -> LiveOptions:
         return LiveOptions(
             attach=True,
             pid=window.pid,
             profile=plan,
-            config_dir=self._config,
-            home=self._home,
+            config_dir=self._kept.config_dir,
+            home=self._kept.home,
+            observe=observe,
             record=self._options.record,
-            auto_start=self._goes_by_itself(plan),
+            auto_start=self._kept.goes_by_itself(plan),
         )
 
     def _attach_any(self) -> None:

@@ -37,6 +37,7 @@ public sealed partial class WallClockRules
         ["RoServer.Modules.Network/AuthRegistry.cs"] = (1, Default + ": ServerNetwork passes World.WallClock"),
         ["RoServer.Modules.Network/MapServer.cs"] = (1, Metrics + ": the steps of a slow CZ_ENTER2 (G6)"),
         ["RoServer.Modules.Network/PacketConnection.cs"] = (1, Default + ": PacketListener passes World.WallClock"),
+        ["RoServer.Modules.Network/SlowHandler.cs"] = (2, Metrics + ": the seconds in the log line about a handler that does not come back"),
         ["RoServer.Protocol/PacketTrace.cs"] = (3, "the MCP packet trace: a log timestamp (1) and " + ToolWait + " (2)"),
         ["RoServer.Scripting/ContentHost/PluginHost.cs"] = (1, "the time limit of stopping a content module's handlers, not game time"),
         ["RoServer.Scripting/Runtime/NpcRuntime.cs"] = (1, Default + ": NpcSetup passes World.WallClock"),

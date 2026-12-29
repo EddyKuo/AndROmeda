@@ -33,6 +33,7 @@ struct Ticket {
     double created_ms = 0, updated_ms = 0, expires_ms = 0, sent_ms = 0, next_poll_ms = 0, next_compare_ms = 0;
     std::int64_t price = 0; // set aside from the player's limits until it is settled
     std::int64_t reported = -1; // what the game says it has cost so far; -1: nothing said
+    control::Json result;       // what the game said of the end (266 §15); null: nothing
     std::uint64_t session_serial = 0; // the game session it was sent in
     Belongings before;
     [[nodiscard]] bool open() const { return !final_state(state); }

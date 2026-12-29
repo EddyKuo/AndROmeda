@@ -1,7 +1,8 @@
 """A caster with a monster beside it: which casts a blow would break off, and where a Fire Wall goes.
 
 The server breaks a cast off at every blow that does damage (rathena status_damage, unit_skillcastcancel), and no spell
-of the mages is safe from it. So a cast has the time between two blows, and no more.
+of the mages is safe from it. So a cast has the time between two blows, and no more. Many skills of the others go on all
+the same (``STEADY``).
 """
 
 from __future__ import annotations
@@ -14,10 +15,15 @@ from ro_agent.behavior.situation import Situation
 from ro_agent.engine import events
 from ro_agent.engine.types import Cell, SkillState, Unit
 from ro_agent.rules.conditions import Check
+from ro_agent.rules.effects import SAFETY_WALL, UNSHAKEN_CARDS, UNSHAKEN_GEAR
 from ro_agent.rules.geometry import line, square_distance, towards
+from ro_agent.rules.needs_table import STEADY
 
 # EFST_BODYSTATE_STONECURSE, _FREEZING and _SLEEP: they strike no more until they are hit.
 _STILL = frozenset({875, 876, 878})
+# EFST_TUNAPARTY: a shield that takes the damage. The blow still breaks a cast off (rathena battle_damage calls
+# status_fix_damage for a damage of nothing too), but no damage is seen of it.
+SHIELD = 919
 # As long as one blow is all that was seen: most monsters strike once in one to one and a half seconds.
 USUAL_GAP_MS = 1_200
 # From the blow that broke a cast off until the next one is under way (memory.INTERRUPTED_MS and the way there).
@@ -28,11 +34,22 @@ BESIDE = 3
 SHOWS_MS = 1_500
 # A step back is over after STEP_MS; whoever is close again within CAUGHT_MS of its beginning is as quick as we are.
 STEP_MS, CAUGHT_MS = 600, 2_500
+# So long it is taken to be so. Then once more: we or it may have been slowed down, or a corner have stopped us.
+KEEPS_UP_MS = 600_000
+# A blow that lands so soon after the first step was already struck; one until HEELS_MS means that it came along with
+# us. So many more steps with such a blow than without one, and a shooter stays where it is.
+SET_OFF_MS, HEELS_MS, ON_OUR_HEELS = 300, 1_500, 2
 
 
 def gap_ms(s: Situation) -> int | None:
     """The time between two blows on us now. None: nothing strikes us."""
-    if not s.memory.hits or not s.attackers or all(set(m.unit.statuses or ()) & _STILL for m in s.attackers):
+    behind_shield = SHIELD in (s.me.statuses or ())
+    if (
+        s.sheltered
+        or not (s.memory.hits or behind_shield)
+        or not s.attackers
+        or all(set(m.unit.statuses or ()) & _STILL for m in s.attackers)
+    ):
         return None
     times = sorted({at for at, _ in s.memory.hits})
     if len(times) < 2:
@@ -52,11 +69,32 @@ def awake_one(s: Situation, target: Assessed) -> Assessed:
 
 
 def breaks_off(s: Situation, skill: SkillState | None, gap: int | None) -> Check | None:
-    """The cast would take longer than the blows leave time for. How long it takes is known from the last one."""
-    if gap is None or skill is None or skill.cast_ms is None or skill.cast_ms + LATE_MS <= gap or not skill.cast_ms:
+    """The cast would take longer than the blows leave time for. How long it takes is known from the last one.
+
+    Seen live: with three about him a lord knight gave his SP for Bash, 27 % of damage for each. Bowling Bash with 45 %
+    and more waited, as if a blow broke it off, which none does."""
+    if gap is None or skill is None or skill.skill_id in STEADY:
+        return None
+    if not skill.cast_ms or skill.cast_ms + LATE_MS <= gap or _unshaken(s):
         return None
     text = f"怪在打你，每 {gap / 1000:.1f} 秒一下，詠唱 {skill.cast_ms / 1000:.1f} 秒會被打斷"
     return Check("skill", False, text)
+
+
+def _unshaken(s: Situation) -> bool:
+    """What we wear lets no blow break a cast off."""
+    return any(
+        b.equipped and (b.item_id in UNSHAKEN_GEAR or not UNSHAKEN_CARDS.isdisjoint(b.cards or ())) for b in s.frame.bag
+    )
+
+
+def wants_shelter(s: Situation) -> Check:
+    """Safety Wall leaves no status on us, only itself on the ground. The server refuses a second one on that cell, and
+    it is gone after one blow more than its level."""
+    last = s.memory.last_used.get(f"skill:{SAFETY_WALL}")
+    if last is not None and s.now - last < SHOWS_MS and not s.sheltered:
+        return Check("skill", False, "剛放過暗之障壁，還沒看到")
+    return Check("skill", not s.sheltered, "已經站在暗之障壁裡")
 
 
 def wall_between(s: Situation, cell: Cell) -> bool:
@@ -67,17 +105,45 @@ def wall_between(s: Situation, cell: Cell) -> bool:
 
 
 def stays(s: Situation, close: Sequence[Assessed]) -> str | None:
-    """Why a caster does not step back from these. A shot is not broken off by a blow, a cast is: whoever steps back
-    from what is quicker has it beside him again before the next spell is through."""
+    """Why we do not step back from these. A shot is not broken off by a blow, a cast is: a caster who steps back from
+    what is quicker has it beside him again before the next spell is through."""
     if any(wall_between(s, m.unit.cell) for m in close):
         return "火牆擋在中間，不用退"
     if s.config.combat.basic_attack_fallback:
-        return None
+        _count_the_heels(s, close)
+        return _too_quick(s, close)
     for one in close:
         before = s.memory.stepped_from.get(one.unit.key)
-        if before is not None and one.unit.class_id is not None and STEP_MS <= s.now - before <= CAUGHT_MS:
-            s.memory.keeps_up.add(one.unit.class_id)
-    quick = next((m for m in close if m.unit.class_id in s.memory.keeps_up), None)
+        if before is None or one.unit.class_id is None or before[1] == s.me.cell:
+            # A step that was refused was none: we stand where we stood, and so does the monster.
+            continue
+        if STEP_MS <= s.now - before[0] <= CAUGHT_MS:
+            s.memory.keeps_up[one.unit.class_id] = s.now + KEEPS_UP_MS
+    return _too_quick(s, close)
+
+
+def _count_the_heels(s: Situation, close: Sequence[Assessed]) -> None:
+    """A shooter loses a second with each step, and that is worth it as long as nothing strikes meanwhile. Seen live:
+    zombies struck 0.03 times a second on the way; a yellow novus, which goes a cell in 100 ms, 1.1 times and more, and
+    of the ten minutes that a gypsy has for fifty of them 150 seconds went into steps back."""
+    memory = s.memory
+    for one in close:
+        before, kind = memory.stepped_from.get(one.unit.key), one.unit.class_id
+        if before is None or kind is None or before[1] == s.me.cell:
+            continue
+        along = SET_OFF_MS <= memory.struck_by.get(one.unit.key, 0) - before[0] <= HEELS_MS
+        if not along and s.now - before[0] < HEELS_MS:
+            # Beside us again, but it has not struck yet.
+            continue
+        del memory.stepped_from[one.unit.key]
+        count = max(0, memory.on_our_heels.get(kind, 0) + (1 if along else -1))
+        memory.on_our_heels[kind] = 0 if count >= ON_OUR_HEELS else count
+        if count >= ON_OUR_HEELS:
+            memory.keeps_up[kind] = s.now + KEEPS_UP_MS
+
+
+def _too_quick(s: Situation, close: Sequence[Assessed]) -> str | None:
+    quick = next((m for m in close if s.now < s.memory.keeps_up.get(m.unit.class_id or 0, 0)), None)
     return None if quick is None else f"{quick.label}跟得上，退開也沒有用"
 
 

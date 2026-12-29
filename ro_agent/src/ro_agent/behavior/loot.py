@@ -10,16 +10,13 @@ from ro_agent.behavior.movement import crosses_avoid_zone, walk
 from ro_agent.behavior.situation import Halt, Hold, Outcome, Situation
 from ro_agent.behavior.town import food, stock
 from ro_agent.engine.types import ActionKind, Cell, GroundItem, Priority, SourceRef
+from ro_agent.rules.bag import BAG_SLOTS, MAX_WEIGHT_PCT, MAX_WEIGHT_WHEN_RESTING_PCT
 from ro_agent.rules.geometry import square_distance
 from ro_agent.rules.names import is_any
 from ro_agent.rules.potions import KINDS
 from ro_agent.rules.quiver_table import AMMUNITION
 from ro_agent.rules.worth_table import PAYS, RARE
 
-BAG_SLOTS = 100
-# One percent below where the character can no longer fight, and where resting no longer helps (263 §11).
-MAX_WEIGHT_PCT = 89
-MAX_WEIGHT_WHEN_RESTING_PCT = 69
 # What a monster leaves lies this near to where it fell; it may have walked on since it was last seen.
 KILL_CELLS = 4
 # The news of a death comes up to this long after the unit is gone (0.2 s seen on ro_server).
@@ -77,10 +74,30 @@ def pick_up(s: Situation) -> Outcome:
         ActionKind.PICK_UP,
         {"key": best.key, "item_id": best.item_id, "amount": best.amount},
         Priority.LOOT,
-        f"撿{name} × {best.amount}",
+        f"撿{name} × {best.amount:,}",
         why,
         source,
     )
+
+
+def what_we_came_for(s: Situation) -> Outcome:
+    """Before we fly on from those who are not sought. Seen live: a warlock-to-be beat four nagas that each left the
+    crystal, one of 70 in 10,000, and flew off with it on the ground because a plant was striking at him."""
+    if not s.memory.quest.sought or s.config.loot.mode == "none" or s.me.sitting:
+        return None
+    needed = progress.materials(s)
+    ours = [item for item in s.frame.ground_items if item.item_id in needed and _wanted(s, item)]
+    if ours:
+        best = min(ours, key=lambda item: (_distance(s, item), item.key))
+        args = {"key": best.key, "item_id": best.item_id, "amount": best.amount}
+        name = best.name or f"物品 {best.item_id}"
+        why = f"轉職要的，距離 {_distance(s, best)} 格"
+        return s.intent(ActionKind.PICK_UP, args, Priority.LOOT, f"撿{name} × {best.amount:,}", why, None)
+    if any(m.unit.class_id in s.memory.quest.sought for m in s.attackers):
+        return None
+    fell = [at for at in (s.memory.gone_ms, s.memory.last_kill_ms) if at is not None and s.now - at < WHOSE_MS]
+    # Nobody dies of it, and there is time for a potion.
+    return Hold("看打倒的有沒有掉轉職要的東西", yields=True) if fell else None
 
 
 def left(s: Situation) -> bool:
@@ -228,17 +245,17 @@ def _too_cheap(s: Situation, item: GroundItem, price: int, each: int) -> str | N
     pickup = s.profile.settings.items.pickup
     full, brings = fullness(s), price * item.amount
     if brings < min(pickup.leave_below_zeny, (s.me.zeny or 0) // PURSE_PART):
-        return f"只賣 {brings} Zeny，不值得停下來"
+        return f"只賣 {brings:,} Zeny，不值得停下來"
     if price * 10 < least_worth(full, *pickup.zeny_per_weight) * each:
         if not _always_taken(s, item.item_id):
             _leave(s, item)
-        return f"一個只賣 {price} Zeny、重 {each / 10:g}，背包的空位用掉 {round(full * 100)}%，留給值錢的"
+        return f"一個只賣 {price:,} Zeny、重 {each / 10:g}，背包的空位用掉 {round(full * 100)}%，留給值錢的"
     new = all(b.item_id != item.item_id for b in s.frame.bag) or item.category == "equipment"
     last = pickup.last_slot_zeny
     if new and brings < last * max(0.0, (len(s.frame.bag) - ROOMY_SLOTS) / (BAG_SLOTS - ROOMY_SLOTS)) ** 2:
         if not _always_taken(s, item.item_id):
             _leave(s, item)
-        return f"只賣 {brings} Zeny，背包剩 {BAG_SLOTS - len(s.frame.bag)} 格，留給值錢的"
+        return f"只賣 {brings:,} Zeny，背包剩 {BAG_SLOTS - len(s.frame.bag)} 格，留給值錢的"
     return None
 
 

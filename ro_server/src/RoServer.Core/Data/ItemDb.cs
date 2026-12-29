@@ -83,6 +83,15 @@ public sealed class ItemData
     public bool Container { get; init; }
     /// <summary>Flags.NoConsume: using the item never takes it (DELAYCONSUME_NOCONSUME, itemdb.cpp:712-726).</summary>
     public bool NoConsume { get; init; }
+    /// <summary>Delay.Duration / Delay.Status: item->delay, the time before the item may be used again, kept by the status
+    /// when one is named (itemdb.cpp:762-801; pc_itemcd_check).</summary>
+    public int DelayMs { get; init; }
+    public string? DelayStatus { get; init; }
+    /// <summary>NoUse.Sitting / NoUse.Override: item->item_usage, not while sitting below that group level (itemdb.cpp:880-907).</summary>
+    public bool NoUseSitting { get; init; }
+    public int NoUseOverride { get; init; } = 100;
+    /// <summary>Flags.DeadBranch: item->flag.dead_branch, refused on MF_NOBRANCH maps (itemdb.cpp:645-656).</summary>
+    public bool DeadBranch { get; init; }
     /// <summary>flag.delay_consume > 0 (DELAYCONSUME_TEMP or DELAYCONSUME_NOCONSUME): using the item does not take it at once.</summary>
     public bool IsDelayConsume => Type == ItemType.DelayConsume || NoConsume;
     /// <summary>Flags.DropAnnounce: item->flag.broadcast, the special item announcement (itemdb.cpp:700-710, Items/SpecialItemBroadcast.cs).</summary>
@@ -127,6 +136,7 @@ public sealed class ItemDb
     private readonly Dictionary<string, ItemData> _byAegis = new(StringComparer.OrdinalIgnoreCase);
 
     public int Count => _byId.Count;
+    public IEnumerable<ItemData> All => _byId.Values;
     /// <summary>item_combos.yml (itemdb_combo), read after the items.</summary>
     public ItemComboDb Combos { get; private set; } = ItemComboDb.Empty;
     public ItemData? Get(int id) => _byId.GetValueOrDefault(id);
@@ -181,6 +191,22 @@ public sealed class ItemDb
         }
     }
 
+    // Follows rathena src/map/itemdb.cpp:202-238 and 1184-1193 (ItemDatabase::parseBodyNode, loadingFinished) (commit
+    // 1c33058)
+    /// <summary>
+    /// A price that is not given comes from the one that is: buying costs twice what selling brings. The last entry that
+    /// names a price decides, so an import with only Buy moves Sell along. What would make money by buying at a discount and
+    /// selling overcharged sells for 1 zeny. An import that names neither keeps both (rAthena forgets there a Sell that was
+    /// derived from Buy; that is not followed).
+    /// </summary>
+    private static (int Buy, int Sell) Prices(YamlMappingNode n, ItemData? old)
+    {
+        var (buy, sell) = (Int(n, "Buy", old?.Buy ?? 0), Int(n, "Sell", old?.Sell ?? 0));
+        if (Has(n, "Sell") && !Has(n, "Buy")) buy = (int)Math.Min(int.MaxValue, sell * 2L);
+        else if (Has(n, "Buy") && !Has(n, "Sell")) sell = buy / 2;
+        return (buy, buy / 124.0 < sell / 75.0 ? 1 : sell);
+    }
+
     private void Add(YamlMappingNode n)
     {
         var id = Int(n, "Id");
@@ -195,6 +221,7 @@ public sealed class ItemDb
             foreach (var (name, on) in Flags(n, "Locations"))
                 if (on && LocationNames.TryGetValue(name, out var pos)) locations |= pos;
         }
+        var (buy, sell) = Prices(n, old);
         var item = new ItemData
         {
             Id = id,
@@ -202,8 +229,8 @@ public sealed class ItemDb
             Name = Str(n, "Name") ?? old?.Name ?? "",
             Type = type,
             SubType = Str(n, "SubType") ?? old?.SubType,
-            Buy = Int(n, "Buy", old?.Buy ?? 0),
-            Sell = Int(n, "Sell", old?.Sell ?? Int(n, "Buy", old?.Buy ?? 0) / 2),
+            Buy = buy,
+            Sell = sell,
             Weight = Int(n, "Weight", old?.Weight ?? 0),
             Attack = Int(n, "Attack", old?.Attack ?? 0),
             MagicAttack = Int(n, "MagicAttack", old?.MagicAttack ?? 0),
@@ -231,6 +258,11 @@ public sealed class ItemDb
             BuyingStore = Map(n, "Flags") is { } flags ? Bool(flags, "BuyingStore", old?.BuyingStore ?? false) : old?.BuyingStore ?? false,
             Container = Map(n, "Flags") is { } fl3 ? Bool(fl3, "Container", old?.Container ?? false) : old?.Container ?? false,
             NoConsume = Map(n, "Flags") is { } fl2 ? Bool(fl2, "NoConsume", old?.NoConsume ?? false) : old?.NoConsume ?? false,
+            DeadBranch = Map(n, "Flags") is { } fl6 ? Bool(fl6, "DeadBranch", old?.DeadBranch ?? false) : old?.DeadBranch ?? false,
+            DelayMs = Map(n, "Delay") is { } dl1 ? Int(dl1, "Duration", old?.DelayMs ?? 0) : old?.DelayMs ?? 0,
+            DelayStatus = Map(n, "Delay") is { } dl2 ? Str(dl2, "Status") ?? old?.DelayStatus : old?.DelayStatus,
+            NoUseSitting = Map(n, "NoUse") is { } nu1 ? Bool(nu1, "Sitting", old?.NoUseSitting ?? false) : old?.NoUseSitting ?? false,
+            NoUseOverride = Map(n, "NoUse") is { } nu2 ? Int(nu2, "Override", old?.NoUseOverride ?? 100) : old?.NoUseOverride ?? 100,
             DropAnnounce = Map(n, "Flags") is { } fl4 ? Bool(fl4, "DropAnnounce", old?.DropAnnounce ?? false) : old?.DropAnnounce ?? false,
             UniqueId = Map(n, "Flags") is { } fl5 ? Bool(fl5, "UniqueId", old?.UniqueId ?? false) : old?.UniqueId ?? false,
             Trade = Has(n, "Trade") ? TradeFlags(n) : old?.Trade ?? ItemTrade.None,

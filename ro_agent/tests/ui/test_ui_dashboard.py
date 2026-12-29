@@ -11,7 +11,7 @@ from textual.filter import Monochrome
 from textual.pilot import Pilot
 from textual.visual import VisualType
 from textual.widget import Widget
-from textual.widgets import Button, Input, Static
+from textual.widgets import Button, ContentSwitcher, Input, Static
 from ui_demo import demo_view, party
 from ui_fakes import RULE, FakeController, full_view
 
@@ -184,7 +184,7 @@ async def test_f4_shows_the_difference() -> None:
     change = ConfigDiff("config.recovery_items.0.hp_below", "45%", "60%", RULE)
     async with console(full_view(config_diff=(change,))) as c:
         await c.press("f4")
-        for words in ("hp_below", "control/config.yaml:23", "45%", "60%"):
+        for words in ("hp_below", "設定.yaml 第 23 行", "45%", "60%"):
             assert words in c.text
 
 
@@ -220,7 +220,7 @@ async def test_f5_survives_a_folder_that_cannot_be_read() -> None:
 async def test_f6_shows_what_was_passed_over_and_closes_again() -> None:
     async with console() as c:
         await c.press("f6")
-        for words in ("略過的規則", "撿物：先保命", "世代 1", "快照修訂 30", "票據歷程"):
+        for words in ("這一刻不做的事", "撿物：先保命", "最近的動作", "程式狀況"):
             assert words in c.text
         # The state stays in sight.
         assert "模擬｜觀察中" in c.text and "白色藥水" in c.rows()[2]
@@ -258,7 +258,7 @@ async def test_f8_picks_a_scenario() -> None:
         await c.press("down", "enter")
         assert c.fake.asked() == [("select_scenario", "no-ammo")]
         assert isinstance(c.app.screen, Dashboard)
-        assert "情境 no-ammo" in c.text
+        assert "情境 缺箭" in c.text
 
 
 @pytest.mark.parametrize("key", ["q", "ctrl+q", "ctrl+c"])
@@ -339,7 +339,7 @@ async def test_wide_shows_all_of_it_at_once(size: tuple[int, int]) -> None:
             "二連矢 Lv10 → 長老樹精",
             "距離 7 格，射得到",
             "3,120 / 4,860",
-            "到 50% 回城",
+            "到 69% 回城",
             "Base 78",
             "1 時 56 分升級",
             "1,256,800",
@@ -396,7 +396,7 @@ async def test_resizing_changes_the_layout() -> None:
 
 async def test_unknown_values_are_not_drawn_as_zero() -> None:
     async with console(DashboardView(SourceKind.MOCK, Mode.OBSERVE, RunState.READY, "", "p")) as c:
-        assert "未知  未知 / 未知" in c.text and "地圖 未知" in c.text
+        assert "未知  未知 / 未知" in c.text and "未知的地圖" in c.text
         assert "資料 未知" in c.text and "未連線" in c.text
         # A bar of nothing would say that there is none.
         assert not any("▆" in row for row in c.rows())
@@ -527,6 +527,36 @@ async def test_the_log_goes_on_scrolling() -> None:
         assert "第170行" in c.text
 
 
+async def test_what_came_while_another_page_was_open_is_there_too() -> None:
+    """Seen live: those lines were blank rows, drawn for the width of a page that is not in sight, which is 0."""
+    async with console(size=(100, 30)) as c:
+        await c.press("2")
+        c.fake.now = upto(3)
+        await c.settle()
+        await c.press("1")
+        c.fake.now = upto(9)
+        await c.settle()
+        # The timer draws right after the key, before the page has its place.
+        c.app.screen.query_one("#pages", ContentSwitcher).current = "log"
+        c.app.redraw()
+        await c.settle()
+        c.fake.now = upto(12)
+        await c.settle()
+        assert [number for number in range(13) if f"第{number}行" not in c.text] == []
+
+
+async def test_a_long_line_goes_on_below_its_own_words() -> None:
+    """It broke at blanks only: 「32」 stood on a row alone, and the rest began at the edge."""
+    said = "32 個怪物名稱和程式附的表不一樣，照遊戲的做：" + "「羅達蛙」" * 12
+    async with console(full_view(log=(LogLine(5_000, "設定", said),)), size=(100, 30)) as c:
+        await c.press("2")
+        first, *more = [row.rstrip() for row in c.rows() if "羅達蛙" in row]
+        assert "設定  32 個怪物名稱" in first and len(more) == 2
+        # Under its first word, and no mark alone at an edge.
+        assert {len(row) - len(row.lstrip()) for row in more} == {first.index("32") + 2}
+        assert not any(row.lstrip()[0] in "」，：" or row[-1] == "「" for row in more)
+
+
 async def test_the_log_is_sifted_and_searched() -> None:
     async with console(demo_view(), size=(120, 40)) as c:
         await c.press("2")
@@ -537,10 +567,10 @@ async def test_the_log_is_sifted_and_searched() -> None:
         assert "二連矢 Lv10 → 長老樹精：完成（距離 7 格，射得到；SP 還有 61%）（3 次）" in c.text
         assert "r-04" not in c.text and "已確認" not in c.text
         await c.choose("#log-filter", "全部")
-        assert "r-0439" in c.text and "已確認" in c.text
+        assert "已送出" in c.text and "已確認" in c.text
         c.app.screen.query_one("#log-search", Input).value = "原木 已確認"
         await c.settle()
-        assert "r-0418 撿起 原木" in c.text and "二連矢 Lv10" not in "".join(c.rows()[4:])
+        assert "撿起 原木：已確認" in c.text and "二連矢 Lv10" not in "".join(c.rows()[4:])
         assert "4 行" in c.rows()[-2]
 
 
@@ -562,11 +592,11 @@ async def test_the_bag_tells_what_happens_to_each_thing() -> None:
 async def test_the_settings_tell_where_they_are_written() -> None:
     async with console(demo_view(), size=(100, 30)) as c:
         await c.press("4")
-        assert "return_weight_pct：50　設定.yaml:44" in c.text and "attack_mode" not in c.text
+        assert "回城的負重（return_weight_pct）：69　設定.yaml 第 44 行" in c.text and "attack_mode" not in c.text
         await c.press("down", "down", "down")
-        assert "lock_map.map" in c.text and "只在這張地圖打怪。" in c.text
+        assert "練功地圖（lock_map） › 地圖（map）" in c.text and "只在這張地圖打怪。" in c.text
         await c.choose("#plan-filter", "連預設值")
-        assert "attack_mode：active　預設" in c.text
+        assert "接戰方式（attack_mode）：active（主動找怪）　預設" in c.text
 
 
 # --- failures ----------------------------------------------------------------------------------
@@ -580,7 +610,7 @@ async def test_a_failing_controller_is_shown_and_shut_down() -> None:
 
     fake.on_step = fail
     async with console(fake=fake) as c:
-        assert "RuntimeError：引擎[b]壞了" in c.text and "已停止派送" in c.text
+        assert "引擎[b]壞了。已停止操作" in c.text
         assert fake.calls == ["step", "stop", "shutdown"]
 
 

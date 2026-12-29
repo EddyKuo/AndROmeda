@@ -447,17 +447,19 @@ public static class ElementalPort
             sp = false;
         if (Has("TENSIONRELAX")) rateHp += 200;
         if (sc.Has(Sc.Magnificat)) rateSp += 100;
-        var insignia = ed.Db.Id switch
-        {
-            ElementalDb.AgniS or ElementalDb.AgniM or ElementalDb.AgniL or ElementalDb.Ardor => "FIRE_INSIGNIA",
-            ElementalDb.AquaS or ElementalDb.AquaM or ElementalDb.AquaL or ElementalDb.Diluvio => "WATER_INSIGNIA",
-            ElementalDb.VentusS or ElementalDb.VentusM or ElementalDb.VentusL or ElementalDb.Procella => "WIND_INSIGNIA",
-            ElementalDb.TeraS or ElementalDb.TeraM or ElementalDb.TeraL or ElementalDb.Terremotus or ElementalDb.Serpens => "EARTH_INSIGNIA",
-            _ => null,
-        };
-        if (insignia is not null && db.IdOf(insignia) is >= 0 and var ins && sc.Get(ins) is { Val1: 1 }) rateHp += 100;
+        if (OnItsInsignia(ed)) rateHp += 100;
         return (hp, sp, rateHp, rateSp);
     }
+
+    /// <summary>The elemental stands on a level 1 insignia of its own kind (status.cpp:5454-5494; battle.cpp:2582-2619: ATK + 20 %).</summary>
+    public static bool OnItsInsignia(Elemental ed) => ed.Db.Id switch
+    {
+        ElementalDb.AgniS or ElementalDb.AgniM or ElementalDb.AgniL or ElementalDb.Ardor => Skills.SorcererSc.FireInsignia,
+        ElementalDb.AquaS or ElementalDb.AquaM or ElementalDb.AquaL or ElementalDb.Diluvio => Skills.SorcererSc.WaterInsignia,
+        ElementalDb.VentusS or ElementalDb.VentusM or ElementalDb.VentusL or ElementalDb.Procella => Skills.SorcererSc.WindInsignia,
+        ElementalDb.TeraS or ElementalDb.TeraM or ElementalDb.TeraL or ElementalDb.Terremotus or ElementalDb.Serpens => Skills.SorcererSc.EarthInsignia,
+        _ => -1,
+    } is >= 0 and var insignia && ed.Sc.Get(insignia) is { Val1: 1 };
 
     /// <summary>status_natural_heal for an elemental (status.cpp:15444-15600): no regen while walking (only mercenaries
     /// keep the HP regen then), none while dead or hidden; the intervals are natural_healhp_interval /

@@ -86,6 +86,9 @@ public static class GuillotineCrossSkills
         ScOblivionCurse = 374, ScLeechesEnd = 375;
     private const int ScBlindSc = 8;
 
+    /// <summary>battle_attack_sc_bonus: Pyrexia on the poisoner's own weapon (val3 0) raises normal attacks (battle.cpp:4671-4674).</summary>
+    public static int PyrexiaRate(Unit? src, int skillId) => skillId == 0 && src?.Sc.Get(ScPyrexia) is { Val3: 0 } p ? p.Val2 : 0;
+
     /// <summary>skill_poisoningweapon's item to status table (itemdb.hpp poison_item_list).</summary>
     public static int PoisonStatus(int nameId) => nameId switch
     {
@@ -410,7 +413,7 @@ public static class GuillotineCrossSkills
             ratio += -100 + 300 + 150 * lv;
             RangerSkills.LvlDmod(src, ref ratio, 120);
             ratio += src.Status.Agi * 2;
-            ratio += (src.Unit is Player sd ? sd.Character.JobLevel : 0) * 4; // a fourth job counts its third-job level: not kept
+            ratio += (src.Unit is Player sd ? SkillTree.ThirdJobLevel(sd) : 0) * 4; // a fourth job counts change_level_4th (counterslash.cpp:24)
         }
 
         public override void CastEndNoDamageId(MapInstance map, Unit src, Unit target, int lv, long tick, int flag)

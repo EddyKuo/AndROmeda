@@ -9,13 +9,18 @@ from __future__ import annotations
 
 from ro_agent.behavior.job_quest import progress
 from ro_agent.behavior.situation import Halt, Hold, Outcome, Situation
+from ro_agent.behavior.town.bank import BANKING, MAX_FAILS
+from ro_agent.behavior.town.ledger import LOST_MS
 from ro_agent.config.job_quests import QuestStep
+from ro_agent.engine.reasons import has_no_answer
 from ro_agent.engine.types import ActionKind, Priority
 
 MAX_REFUSALS = 3
 # What has been taken off shows within this time. An older client does not say that there is no falcon any more.
 SHOWS_MS, UNBURDENED_MS = 2_500, 300_000
-_BANKING = (ActionKind.BANK_LOOK, ActionKind.BANK_DEPOSIT, ActionKind.BANK_WITHDRAW)
+# The bank has answered, and within this time the frame shows the balance as well.
+TOLD_MS = 2_500
+_MOVES = (ActionKind.BANK_DEPOSIT, ActionKind.BANK_WITHDRAW)
 
 
 def due(s: Situation) -> bool:
@@ -55,34 +60,104 @@ def _unburden(s: Situation, name: str) -> Outcome:
 
 
 def _to_the_bank(s: Situation, name: str) -> Outcome:
-    label, zeny, town = f"{name}：身上不能有 Zeny，先存進銀行", s.me.zeny, s.memory.town
+    label, zeny, bank = f"{name}：身上不能有 Zeny，先存進銀行", s.me.zeny, s.memory.town.bank
     if zeny is None:
         return Hold(f"{label}，讀不到身上的 Zeny")
-    if s.waiting(*_BANKING) is not None or s.locked(ActionKind.BANK_DEPOSIT) is not None:
+    if s.waiting(*BANKING) is not None:
         return Hold(f"{label}，等待結果")
     if zeny == 0:
+        # Also when nobody has answered: ``money_back`` finds out how much of it is there.
         return None
-    if town.failed(ActionKind.BANK_DEPOSIT) >= MAX_REFUSALS:
-        why = town.failures.pop(ActionKind.BANK_DEPOSIT)[1]
-        return Halt("quest_by_hand", f"{label}，但存不進去（{why}）；請按 Ctrl+B 自己存，再繼續")
-    return s.intent(ActionKind.BANK_DEPOSIT, {"zeny": zeny}, Priority.SUPPORT, f"把 {zeny} Zeny 存進銀行", name, None)
+    if bank.fails >= MAX_FAILS:
+        bank.rest(s.now)
+    if s.now < bank.again_ms:
+        # Said for as long as it rests: a stop of one frame, and the next question, was seen by nobody (live).
+        if bank.moving is not None:
+            why = f"不知道上一次的 {abs(bank.moving.zeny):,} Zeny 有沒有存進去，也查不到存款（{bank.why}）"
+            return Halt("unknown_result", f"{label}，但{why}；請按 Ctrl+B 看看，再繼續")
+        why = "查不到存款" if s.me.bank is None else "存不進去"
+        return Halt("quest_by_hand", f"{label}，但{why}（{bank.why}）；請按 Ctrl+B 看看，或自己存，再繼續")
+    if (out := _find_out(s, label)) is not None:
+        return out
+    if s.locked(*_MOVES) is not None:
+        why = f"上一次存款沒有回覆，{zeny:,} Zeny 還在身上"
+        return Halt("unknown_result", f"{label}，但{why}；為了不重複存，請按 Ctrl+B 看過餘額，在遊戲的面板按「繼續」")
+    if s.me.bank is None:
+        # A bank that is closed answers nothing at all (rathena clif_parse_BankDeposit, feature.banking). Then a deposit
+        # would be an order without an answer, and nothing could be bought or sold any more.
+        return _look(s, label)
+    return s.intent(ActionKind.BANK_DEPOSIT, {"zeny": zeny}, Priority.SUPPORT, f"把 {zeny:,} Zeny 存進銀行", name, None)
 
 
 def money_back(s: Situation) -> Outcome:
     """What went into the bank for the quest comes back as soon as nobody asks for an empty purse any more. The bank is
-    the account's: whatever else lies there is not touched."""
-    town = s.memory.town
-    if town.banked <= 0 or s.memory.quest.talk is not None or not s.safe or due(s):
+    the account's: whatever else lies there is not touched.
+
+    Where it does not work out it is tried again later, and the hunt goes on: it is forgotten only once it is not there.
+    """
+    bank = s.memory.town.bank
+    if (bank.ours <= 0 and bank.moving is None) or s.memory.quest.talk is not None or not s.safe or due(s):
         return None
     label = "領回轉職前存進銀行的錢"
-    if s.waiting(*_BANKING) is not None or s.locked(ActionKind.BANK_WITHDRAW) is not None:
+    if s.now < bank.again_ms:
+        left = f"{-(-(bank.again_ms - s.now) // 60_000)} 分鐘後再試，也可以按 Ctrl+B 自己領"
+        s.skip(label, f"{_whats_there(s)}（{bank.why}），{left}")
+        return None
+    if s.waiting(*BANKING) is not None:
         return Hold(f"{label}，等待結果")
-    kind = ActionKind.BANK_LOOK if s.me.bank is None else ActionKind.BANK_WITHDRAW
-    amount = min(town.banked, s.me.bank or 0)
-    if town.failed(kind) >= MAX_REFUSALS or (s.me.bank is not None and amount <= 0):
-        why = town.failures.pop(kind, (0, "銀行裡沒有錢"))[1]
-        banked, town.banked = town.banked, 0
-        return Halt("quest_by_hand", f"{label}：{banked} Zeny 領不出來（{why}），請按 Ctrl+B 自己領，再繼續")
-    if kind is ActionKind.BANK_LOOK:
-        return s.intent(kind, {}, Priority.SUPPORT, "查銀行存款", label, None)
-    return s.intent(kind, {"zeny": amount}, Priority.SUPPORT, f"從銀行領 {amount} Zeny", label, None)
+    if (out := _find_out(s, label)) is not None:
+        return out
+    if bank.ours <= 0:
+        return None
+    if s.trade_in_doubt:
+        # Of an order that has not gone through as well. The client takes no other one before that is settled.
+        s.skip(label, f"{_whats_there(s)}，上一筆買賣或存提款的結果不明，對帳前不領")
+        return None
+    if bank.fails >= MAX_FAILS:
+        bank.rest(s.now)
+        return None
+    amount = min(bank.ours, s.me.bank or 0)
+    if s.me.bank is None or (amount <= 0 and bank.told_ms < 0):
+        return _look(s, label)
+    if amount <= 0:
+        gone, bank.ours = bank.ours, 0
+        return Hold(f"{label}：銀行裡已經沒有錢，之前存的 {gone:,} Zeny 不用領了")
+    label_now = f"從銀行領 {amount:,} Zeny"
+    return s.intent(ActionKind.BANK_WITHDRAW, {"zeny": amount}, Priority.SUPPORT, label_now, label, None)
+
+
+def _whats_there(s: Situation) -> str:
+    bank = s.memory.town.bank
+    if bank.ours:
+        return f"{bank.ours:,} Zeny 還在銀行"
+    return f"{abs(bank.moving.zeny) if bank.moving else 0:,} Zeny 不知道有沒有存進銀行"
+
+
+def _find_out(s: Situation, label: str) -> Outcome:
+    """What has become of an order that was never answered, or was given just before the program ended. None: known."""
+    bank, now = s.memory.town.bank, s.now
+    if (moving := bank.moving) is None:
+        return None
+    lost = s.locked(*_MOVES)
+    if lost is not None and now - lost.created_ms < LOST_MS:
+        return Hold(f"{label}，等待結果")
+    if bank.asked_ms >= bank.moving_ms and s.me.bank is not None:
+        if (done := moving.shows_in(s.me.bank)) or now - bank.told_ms >= TOLD_MS:
+            bank.settle(done)
+            if lost is None or not has_no_answer(lost.reason):
+                return None
+            # The game knows nothing of it any more, and our own lock is the only one left: it would end all trade.
+            bank.proofs[lost.operation_id] = done
+            return Hold(f"{label}：對過存款餘額，上一筆{'成功了' if done else '沒有成功'}")
+        return Hold(f"{label}，等待餘額更新")
+    if bank.fails < MAX_FAILS:
+        return _look(s, label)
+    # The purse is no proof. On a line that has gone dead it shows for ever what was in it before (seen live).
+    bank.rest(now)
+    return Hold(f"{label}：查不到存款（{bank.why}），晚一點再試")
+
+
+def _look(s: Situation, label: str) -> Outcome:
+    if s.now - s.memory.town.bank.told_ms < TOLD_MS and s.memory.town.bank.told_ms >= 0:
+        return Hold(f"{label}，等待餘額更新")
+    return s.intent(ActionKind.BANK_LOOK, {}, Priority.SUPPORT, "查銀行存款", label, None)

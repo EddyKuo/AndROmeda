@@ -1,0 +1,12 @@
+# 精煉三級、四級武器用的神之金屬去哪裡打。只有清單上寫了 wear_at 的武器，拿到了卻缺礦石時才去，打到夠精煉為止。
+# 精煉師旁邊的礦石商人不賣神之金屬，只拿 5 個原石換 1 個，不收錢（rathena npc/re/merchants/barters/refine.yml）。
+# 伊甸園市集的鐵匠多斯一個賣 200,000 Zeny、一天 10 個，只有星期六晚上十點到星期天開（npc/re/merchants/eden_market.txt）。
+# 打比買划算：200 級一小時大約打得到 1.7 個，等於一小時要賺 34 萬 Zeny 才打平，所以不寫他。
+# 下面的個數是 1 倍倍率一小時平均打到幾個，用練功點的帳算的（推論），18 條路線取中間那條。
+ore: 984
+rough: 756
+get:
+- {drop: 20255, map: ein_d02_i, from: 190, most_hours: 20}         # 200 級 1.2，215 級 4.9
+- {drop: 2917, map: c_tower3_, from: 190, most_hours: 20}          # 200 級 1.7，215 級 3.2
+- {drop: 1209, map: alde_dun03, most_hours: 20}                    # 100 級 0.3，130 級以上 0.6～0.8
+- {rough: true, drop: 1386, map: yuno_fild09, most_hours: 20}      # 原石換算後 100 級 0.3，130～200 級 0.4，誰都打得動

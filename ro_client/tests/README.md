@@ -136,6 +136,7 @@
 | `preferences_test.cpp` | 偏好設定的讀寫、自訂快捷鍵 |
 | `session_test.cpp` | 登入時的 PIN 傳遞、命令列參數檢查、卡頓後的時間步長 |
 | `twro_text_test.cpp` | 伺服器英文名稱與對話換成 twRO 中文 |
+| `client_text_test.cpp` | client 自己的中文：msgstringtable 補翻的列、斷線原因、職業名、伺服器給視窗的字 |
 | `packet_dispatcher_test.cpp` | 封包分派表的查詢與重複登記 |
 | `control_test.cpp` | 控制介面的 JSON、事件等待、token、模式與上限 |
 | `mouse_plan_test.cpp` | 控制介面的滑鼠步驟：按鍵、相對移動、雙擊、按住 Shift |

@@ -1,0 +1,194 @@
+# 伊甸園高階訓練第 4 階段的高級玩家版：異界，Base 100 起。和 90–99 級那一門只能上一門。說明在 docs/5-research/56-eden-quests/566 §3.5
+# 任務交完就從任務視窗消失，看不出上過課沒有，所以第一步（order: 0）先去問晤勒。
+# order：0 不知道；10 已經向晤勒回報，剩下領裝備、強化武器；99 這一輪做完了。
+# 任務視窗只有 7234 時，order：1 找米魯、2 找麥恩、3 回去找瑪格蕾。
+# levels 只管接的時候。接了以後升幾級都能繼續做、照樣領經驗。
+name: 高階訓練 異界
+levels: [100, 275]
+script: npc/re/quests/eden/eden_quests.txt
+more_scripts: [npc/re/quests/eden/eden_common.txt]
+quest_ids: [7233, 7234, 7235, 7236, 7237]
+never_sell: [18514, 2571, 2473, 15031, 1197, 13434, 13066, 1289, 1391, 1434, 1658, 16014, 18106, 1583, 1931, 1986, 13114, 1831, 13310, 26101]  # 裝備一個角色只發一次，賣掉就沒了
+join: true
+exp: [100000, 100000]
+reward: [{item: 18514, count: 1}, {item: 2571, count: 1}, {item: 2473, count: 1}, {item: 15031, count: 1}]  # 沒領過才有，再加一把武器
+# 武器照職業給一把，名稱和能力看 566 §5.3。
+weapons: [1197, 13434, 1434, 13066, 1289, 16014, 1391, 1658, 1583, 1831, 18106, 1931, 1986, 13310, 13114, 26101]
+finished:
+- {zh: 強化過的武器用起來怎麼樣, en: "How do you like your enhanced weapon?"}
+steps:
+- when: {quest: 7236, hunted: true}
+  do: talk
+  npc: {name: 麥恩, map: spl_fild02, x: 377, y: 149}
+  nearest_town: spl_fild02  # 從落點 51,240 走 322 格，全是主動怪
+  next: {quest: 7234, order: 3}
+  source: eden_quests.txt:3708-3721
+- when: {quest: 7236}
+  do: gather
+  items:
+  - {kill: 1995, quest: 7236, count: 5, from: [{map: spl_fild02}]}
+- when: {quest: 7235, hunted: true}
+  do: talk
+  npc: {name: 米魯, map: man_fild01, x: 43, y: 234}
+  nearest_town: man_fild01  # 從落點 103,58 走 383 格，全是主動怪。營區西門的守衛要解過次元戰爭任務才放行
+  next: {quest: 7234, order: 2}
+  source: eden_quests.txt:3621-3637
+- when: {quest: 7235}
+  do: gather
+  items:
+  - {kill: 1988, quest: 7235, count: 1, from: [{map: man_fild01}]}
+# 下面四步的任務視窗都只有 7234，看不出輪到誰。不知道的時候先問營區裡的瑪格蕾，她那裡安全。
+- when: {quest: 7234, order: 3}
+  do: talk
+  npc: {name: 瑪格蕾, map: mid_camp, x: 212, y: 229}
+  nearest_town: mid_camp
+  next: {quest: 7237}
+  source: eden_quests.txt:3534-3552
+- when: {quest: 7234, order: 2}
+  do: talk
+  npc: {name: 麥恩, map: spl_fild02, x: 377, y: 149}
+  nearest_town: spl_fild02  # 從落點 51,240 走 322 格，全是主動怪
+  answers:
+  - {zh: 瑪格蕾派我來的。, en: Margaret sent me.}
+  told:  # 說了這兩句就是找錯人
+  - {zh: 路過的人真好命, en: Way to go passing by., order: 1}
+  - {zh: 瑪格蕾在營區想要什麼都有, en: Margaret gets everything she wants back at the camp., order: 3}
+  next: {quest: 7236, with: [7234]}
+  source: eden_quests.txt:3657-3707
+- when: {quest: 7234, order: 1}
+  do: talk
+  npc: {name: 米魯, map: man_fild01, x: 43, y: 234}
+  nearest_town: man_fild01  # 從落點 103,58 走 383 格，全是主動怪。營區西門的守衛要解過次元戰爭任務才放行
+  answers:
+  - {zh: 瑪格蕾派我來的, en: Margaret sent me}
+  - {zh: 發生什麼事了？, en: "What happened?"}
+  told:
+  - {zh: 我就留在這裡，確保其他人去獵殺豬籠草, en: "I'll just be here making sure other people hunt the Nepenthes.", order: 2}
+  - {zh: 你跟那隻豬籠草打得很辛苦嗎, en: Did you have trouble with that Nepenthes, order: 3}
+  next: {quest: 7235, with: [7234]}
+  source: eden_quests.txt:3565-3620,3646-3652
+- when: {quest: 7234, order: 0}
+  do: talk
+  npc: {name: 瑪格蕾, map: mid_camp, x: 212, y: 229}
+  nearest_town: mid_camp
+  told:  # 兩兄弟都辦完時她不會說這句，直接換成 7237
+  - {zh: 你能找到那對兄弟嗎, en: "Can you find those two brothers?", order: 1}
+  next: {order: 1}
+  source: eden_quests.txt:3530-3552
+- when: {quest: 7233}
+  do: talk
+  npc: {name: 瑪格蕾, map: mid_camp, x: 212, y: 229}
+  nearest_town: mid_camp
+  answers:
+  - {zh: 是。, en: Yes.}
+  - {zh: 狀況？, en: "A situation?"}
+  next: {quest: 7234, order: 1}
+  source: eden_quests.txt:3496-3529
+- when: {quest: 7237}
+  do: talk
+  npc: {name: 伊甸園教官 晤勒, map: moc_para01, x: 23, y: 35}
+  nearest_town: prontera
+  next: {no_quest: true, order: 10}
+  source: eden_quests.txt:2750-2770
+- when: {no_quest: true, order: 10, lacks: {18514: 1, 2571: 1, 2473: 1, 15031: 1, 1197: 1, 13434: 1, 13066: 1, 1289: 1, 1391: 1, 1434: 1, 1658: 1, 16014: 1, 18106: 1, 1583: 1, 1931: 1, 1986: 1, 13114: 1, 1831: 1, 13310: 1, 26101: 1}, region: {map: moc_para01, x: [12, 57], y: [10, 39]}}
+  jobs: [Knight, Crusader, Wizard, Sage, Priest, Monk, Hunter, Bard, Dancer, Blacksmith, Alchemist, Assassin, Rogue, Super_Novice]
+  jobs_only: [Novice, Novice_High, Ninja, Gunslinger, Star_Gladiator, Soul_Linker, Summoner]
+  do: talk
+  npc: {map: moc_para01, x: 47, y: 39}
+  nearest_town: prontera
+  answers:
+  - {zh: 進去。, en: Enter.}
+  next: {map: moc_para01, at: [106, 14]}
+  source: eden_common.txt:320-342
+- when: {no_quest: true, order: 10, has_any: {1197: 1, 13434: 1, 13066: 1, 1289: 1, 1391: 1, 1434: 1, 1658: 1, 16014: 1, 18106: 1, 1583: 1, 1931: 1, 1986: 1, 13114: 1, 1831: 1, 13310: 1, 26101: 1}, region: {map: moc_para01, x: [12, 57], y: [10, 39]}}
+  do: talk
+  npc: {map: moc_para01, x: 47, y: 39}
+  nearest_town: prontera
+  answers:
+  - {zh: 進去。, en: Enter.}
+  next: {map: moc_para01, at: [106, 14]}
+  source: eden_common.txt:320-342
+# 領裝備。四件防具和十六把武器一件都沒有才去，有任何一件就是領過了。
+# 發的東西：伊甸園圓帽Ⅱ、斗篷Ⅱ、短靴Ⅳ、制服Ⅳ，加上選一把武器（各職業的選單不一樣）。
+# jobs：這些職業和他們之後的職業。jobs_only 是只有這個職業本身，轉成日影忍者、月影忍者、叛亂者、拳皇、獵靈士、魂靈師就領不到了。
+# 一轉的人他會說「出了點問題」，什麼都不給，狀態也不變，二轉以後再來就好。
+- when: {no_quest: true, order: 10, lacks: {18514: 1, 2571: 1, 2473: 1, 15031: 1, 1197: 1, 13434: 1, 13066: 1, 1289: 1, 1391: 1, 1434: 1, 1658: 1, 16014: 1, 18106: 1, 1583: 1, 1931: 1, 1986: 1, 13114: 1, 1831: 1, 13310: 1, 26101: 1}}
+  do: talk
+  jobs: [Knight, Crusader, Wizard, Sage, Priest, Monk, Hunter, Bard, Dancer, Blacksmith, Alchemist, Assassin, Rogue, Super_Novice]
+  jobs_only: [Novice, Novice_High, Ninja, Gunslinger, Star_Gladiator, Soul_Linker, Summoner]
+  npc: {name: 米賀爾, map: moc_para01, x: 111, y: 83}
+  nearest_town: prontera
+  needs_room: {slots: 5}
+  answers:
+  - {zh: 給我新裝備。, en: Give me new equipment.}
+  - {zh: 我有空間。, en: I have free space.}
+  # 武器照 ro_agent/builds 的預設流派選。沒列的職業（流氓、巫師、獵人、超級初學者、槍手、拳聖、召喚師）沒得選，直接給。
+  - {zh: 伊甸園團雙手劍 III, en: Eden Group Slayer III, jobs: [Knight]}
+  - {zh: 伊甸園團長矛 I, en: Eden Group Spear I, jobs: [Crusader]}
+  - {zh: 伊甸園團卡塔勒拳刃 I, en: Eden Group Katar I, jobs: [Assassin]}
+  - {zh: 伊甸園團斧頭 I, en: Eden Group Axe I, jobs: [Blacksmith, Alchemist]}
+  - {zh: 伊甸園團法杖 III, en: Eden Group Staff III, jobs: [Sage, Priest, Soul_Linker]}
+  - {zh: 伊甸園團拳套 I, en: Eden Group Knuckles I, jobs: [Monk]}
+  - {zh: 伊甸園團吉他 I, en: Eden Group Guitar I, jobs: [Bard]}
+  - {zh: 伊甸園團鞭子 I, en: Eden Group Whip I, jobs: [Dancer]}
+  - {zh: 伊甸園團短劍 III, en: Eden Group Dagger III, jobs: [Ninja]}
+  told:  # 已經領過、後來賣掉了，不會再給
+  - {zh: 我給你的裝備可以強化, en: You can strengthen the equipment that I gave you., order: 99}
+  - {zh: 我可以給你裝備，但沒辦法幫你強化, en: "I can give you the gear but I can't strengthen it for you.", order: 99}
+  gives: [{item: 18514, count: 1}, {item: 2571, count: 1}, {item: 2473, count: 1}, {item: 15031, count: 1}]
+  next: {has: {18514: 1}}
+  source: eden_quests.txt:3741-3745,3891-4001
+# 強化武器，一次對話升一階。能升就一直找他說，直到他說出下面 told 的其中一句。
+# 武器會被收走，換一把新的放進背包，原本裝在手上的要重新裝上。武器沒有洞也不能精煉，所以不會損失什麼。
+- when: {no_quest: true, order: 10, has_any: {1197: 1, 13434: 1, 13066: 1, 1289: 1, 1391: 1, 1434: 1, 1658: 1, 16014: 1, 18106: 1, 1583: 1, 1931: 1, 1986: 1, 13114: 1, 1831: 1, 13310: 1, 26101: 1}}
+  do: talk
+  npc: {name: 皮凱伊, map: moc_para01, x: 112, y: 79}
+  nearest_town: prontera
+  retry: 5
+  answers:
+  - {zh: 強化武器。, en: Enhancing weapons.}
+  # 第一階和第三階要選武器，選單永遠是這十六把，has 是身上有哪一把就選哪一把。
+  - {zh: 伊甸園團雙手劍 III, en: Eden Group Slayer III, has: 1197}
+  - {zh: 伊甸園團騎兵之劍 III, en: Eden Group Saber III, has: 13434}
+  - {zh: 伊甸園團短劍 III, en: Eden Group Dagger III, has: 13066}
+  - {zh: 伊甸園團卡塔勒拳刃 I, en: Eden Group Katar I, has: 1289}
+  - {zh: 伊甸園團斧頭 I, en: Eden Group Axe I, has: 1391}
+  - {zh: 伊甸園團長矛 I, en: Eden Group Spear I, has: 1434}
+  - {zh: 伊甸園團法杖 III, en: Eden Group Staff III, has: 1658}
+  - {zh: 伊甸園團鐵錘 III, en: Eden Group Mace III, has: 16014}
+  - {zh: 伊甸園團弓 III, en: Eden Group Bow III, has: 18106}
+  - {zh: 伊甸園團字典 I, en: Eden Group Dictionary I, has: 1583}
+  - {zh: 伊甸園團吉他 I, en: Eden Group Guitar I, has: 1931}
+  - {zh: 伊甸園團鞭子 I, en: Eden Group Whip I, has: 1986}
+  - {zh: 伊甸園團左輪手槍 III, en: Eden Group Revolver III, has: 13114}
+  - {zh: 伊甸園團拳套 I, en: Eden Group Knuckles I, has: 1831}
+  - {zh: 伊甸園團風魔飛鏢 I, en: Eden Group Huuma Shuriken I, has: 13310}
+  - {zh: 伊甸園團狐尾草 III, en: Eden Group Foxtail III, has: 26101}
+  # 第一階：這兩項的中文表沒有，畫面上就是英文。
+  - {zh: MATK +3%, en: MATK +3%, jobs: [Wizard, Sage, Priest, Soul_Linker]}
+  - {zh: ATK +3%, en: ATK +3%}
+  # 第二階：選定以後不能改。動物形在 70–130 級的地圖上最多（566 §5.4）。
+  - {zh: 動物形, en: Brute Type}
+  told:  # 依序是：等第三門課、等最後一門課、三階都做完、武器不在身上
+  - {zh: 得先完成晤勒教官全部 3 個階段的任務, en: "All 3 steps of Instructor Ur's missions have to be completed first.", order: 99}
+  - {zh: 只剩一個階段了, en: "There's only one more stage.", order: 99}
+  - {zh: 強化過的武器用起來怎麼樣, en: "How do you like your enhanced weapon?", order: 99}
+  - {zh: 你身上好像沒有那把武器, en: "You don't seem to have that weapon in your possession.", order: 99}
+  - {zh: 你好像沒有可以強化的武器, en: "it doesn't seem like you have a weapon that can be enhanced.", order: 99}
+  - {zh: 你到底有沒有武器, en: "Do you have the weapons or not?", order: 99}
+  next: {order: 10}  # 升成了就再問一次，直到聽到上面的話
+  source: eden_quests.txt:4101-4363
+- when: {no_quest: true, order: 0}
+  do: talk
+  npc: {name: 伊甸園教官 晤勒, map: moc_para01, x: 23, y: 35}
+  nearest_town: prontera
+  answers:  # 第一次來、上過前面的課，問法不同，所以全部寫上
+  - {zh: 你在這裡做什麼？, en: "What are you doing here?"}
+  - {zh: 好，我試試看。, en: "Okay, I'll try."}
+  - {zh: 我想開始訓練。, en: I want to start training.}
+  - {zh: 我是來接受更多訓練的。, en: I came for more training.}
+  - {zh: 我想繼續訓練。, en: I want to continue training.}
+  told:  # 這門課已經交過了才會說
+  - {zh: 米賀爾有時候需要幫忙, en: "sometimes Michael needs help", order: 10}
+  next: {quest: 7233}
+  source: eden_quests.txt:2478-2573,2714-2733,2771-2778,2845-2876

@@ -10,6 +10,7 @@ import pytest
 from town_fakes import Tape
 
 from ro_agent.behavior.planner import RulePlanner
+from ro_agent.engine import controller
 from ro_agent.engine.controller import Controller
 from ro_agent.engine.ports import Command, CommandKind
 from ro_agent.engine.types import ActionKind, Mode, RunState
@@ -142,10 +143,13 @@ async def test_without_a_spare_the_weapon_is_repaired_in_town() -> None:
 
 
 @pytest.mark.parametrize("name", [scenario.name for scenario in TRIPS])
-async def test_each_replays_the_same(tmp_path: Path, name: str) -> None:
+async def test_each_replays_the_same(tmp_path: Path, monkeypatch: pytest.MonkeyPatch, name: str) -> None:
     source = MockSource(name)
     info = RunInfo(name, source.profile, source.kind, Mode.ACTIVE, 3)
-    recorder = JsonlRecorder(tmp_path / f"{name}.jsonl", info)
+    # Whether it is the same is asked, not how fast: nine hundred steps without a pause are more than a busy computer
+    # writes down in the few seconds that are usual. Two limits stand one inside the other, and the shorter one counts.
+    monkeypatch.setattr(controller, "RECORDER_CLOSE_SEC", 60.0)
+    recorder = JsonlRecorder(tmp_path / f"{name}.jsonl", info, close_limit_s=60)
     game = await Played(name, recorder, local_minute=lambda: 600).begin()
     for _ in range(900):
         await game.controller.step()

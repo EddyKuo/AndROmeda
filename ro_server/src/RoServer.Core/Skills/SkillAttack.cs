@@ -4,8 +4,7 @@
 //   src/map/battle.cpp battle_calc_attack 7040-7075, battle_delay_damage 414-490 (with additional effects),
 //     battle_check_target (enemy / not enemy only).
 // Magic reflection (Kaite, Maya, Magic Mirror) is in Battle/MagicReflect.cs (skill.cpp:2780-2860).
-// Left out: the SG_MIRACLE start and the SC_DORAM_SVSP SU_SV_STEMSPEAR counter of skill_counter_additional_effect
-// (skill.cpp:1742-1748, 1791-1792), pet skills and the per-skill packet variants other than the first-job ones.
+// Left out: pet skills and the per-skill packet variants other than the first-job ones.
 using RoServer.Core.Battle;
 using RoServer.Core.Data;
 using RoServer.Core.Status;
@@ -521,7 +520,9 @@ public static class SkillAttack
         if (skillId > 0 && lv == 0) return; // don't forget auto attacks! - celest
         var atkedType = attackType; // bAddEffWhenHit (skill.cpp:1704-1735) runs before the impl hook
         if (skillId > 0) SkillImpls.Get(skillId)?.ApplyCounterAdditionalEffects(map, src, bl, lv, tick, ref attackType); // skill.cpp:1738-1740
+        TaekwonSkills.TryMiracle(map, src); // skill.cpp:1742-1748
         HighWizardSkills.SoulDrain(map, src, bl, skillId, attackType); // skill.cpp:1749-1757
+        SummonerSkills.SpearCounter(map, src, bl, skillId, attackType, tick); // SC_DORAM_SVSP (skill.cpp:1788-1793)
         ItemAutoEffects.Counter(map, src, bl, skillId, attackType, tick, atkedType);
     }
 }

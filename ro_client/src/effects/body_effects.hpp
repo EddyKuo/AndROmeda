@@ -87,6 +87,8 @@ public:
     // returns true; false when the body is drawn the usual way.
     bool draw_added(std::uint32_t unit, const Sprite& sprite, const Mat4& projection, const Mat4& view,
                     double now_ms);
+    // Whether draw_added will draw this unit now.
+    [[nodiscard]] bool adds(std::uint32_t unit, double now_ms) { return unit && marks(unit, now_ms).add; }
 
     // Units for the aura and the spheres, every frame.
     struct Unit {

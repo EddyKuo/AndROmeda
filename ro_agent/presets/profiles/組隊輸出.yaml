@@ -17,7 +17,7 @@ character:
   name: ""                      # ← 你的角色名稱
   create_if_missing: false      # true＝帳號裡沒有這個角色就幫你建立
 
-# 打法照職業和流派自動選。要自己指定就改成 includes: [jobs/檔名.yaml]，檔案在 presets/jobs/
+# 打法照職業和流派自動選。要自己指定就改成 includes: [jobs/檔名.yaml]，檔案在 program/ro-agent/presets/jobs/
 route: 自動
 
 # 自動點素質和技能，點了不能復原。要用就拿掉前面的 #

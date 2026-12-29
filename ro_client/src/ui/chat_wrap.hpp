@@ -1,6 +1,7 @@
 #pragma once
 
 #include "render/text.hpp"
+#include "ui/line_break.hpp"
 
 #include <algorithm>
 #include <string>
@@ -26,6 +27,11 @@
             fits = end;
         }
         if (fits == start) fits = end; // one glyph wider than the box
+        else if (fits < line.size()) {
+            const auto rest = std::string_view(line).substr(fits);
+            fits = start + line_break::cut(std::string_view(line).substr(start, fits - start),
+                                           rest.substr(0, sequence_length(static_cast<unsigned char>(rest[0]))));
+        }
         pieces.push_back(line.substr(start, fits - start));
         start = fits;
     }

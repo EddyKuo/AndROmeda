@@ -5,12 +5,18 @@ from __future__ import annotations
 from dataclasses import replace
 from typing import Any
 
-from engine_fakes import monster, ticket
+from engine_fakes import frame, monster, ticket
 
+from ro_agent.behavior.memory import Memory
+from ro_agent.behavior.monsters import assess, is_safe
+from ro_agent.behavior.situation import Situation
+from ro_agent.config.profile import LoadedProfile
+from ro_agent.engine.ports import PlanContext
 from ro_agent.engine.types import (
     ActionKind,
     Decision,
     Hazard,
+    Mode,
     PartyMember,
     SkillState,
     SkillTarget,
@@ -78,3 +84,13 @@ def caster(key: str = "50:1", cell: tuple[int, int] = (102, 100), skill_id: int 
 
 def rejected(wanted: ActionKind, name: str, created_ms: int = 0, reason: str = "ServerRefused", **more: Any) -> Ticket:
     return replace(ticket(wanted, TicketState.REJECTED, name, created_ms, **more), reason=reason)
+
+
+def situation(settings: LoadedProfile, *, open_tickets: tuple[Ticket, ...] = (), **more: Any) -> Situation:
+    """What one step gets to see, for a step that is asked by itself."""
+    seen = frame(**more)
+    monsters = assess(seen, settings, {})
+    on_us = frozenset(m.unit.key for m in monsters if m.unit.attacking_us)
+    close = settings.settings.config.lock_map.close_cells
+    context = PlanContext(seen, settings, open_tickets, Mode.ACTIVE, 0, {})
+    return Situation(context, Memory(), monsters, None, is_safe(monsters, on_us, close), on_us)

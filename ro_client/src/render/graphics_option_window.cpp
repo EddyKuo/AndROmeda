@@ -95,21 +95,21 @@ void GraphicsOptionWindow::refresh(const TextRenderer& text) {
     toggle_row("3D 重製城市", g.remade_city, remade_city);
     toggle_row("  日夜與天氣（/sky）", g.city_sky, city_sky);
     toggle_row("  3D 城市反鋸齒（2x）", g.city_smooth, city_smooth);
-    toggle_row("Bloom 光暈", g.bloom, bloom);
+    toggle_row("光暈", g.bloom, bloom);
     slider_row(bloom_intensity, g.bloom);
-    toggle_row("Blur 周邊模糊", g.blur, blur);
+    toggle_row("周邊模糊", g.blur, blur);
     slider_row(blur_intensity, g.blur);
     slider_row(blur_area, g.blur);
-    toggle_row("CAS 銳利化", g.cas, cas);
+    toggle_row("銳利化", g.cas, cas);
     slider_row(cas_contrast, g.cas);
     slider_row(cas_sharpening, g.cas);
-    toggle_row("FXAA 反鋸齒", g.fxaa, fxaa);
+    toggle_row("反鋸齒", g.fxaa, fxaa);
     slider_row(fxaa_subpix, g.fxaa);
     slider_row(fxaa_edge, g.fxaa);
     toggle_row("卡通描邊", g.cartoon, cartoon);
     slider_row(cartoon_power, g.cartoon);
     slider_row(cartoon_edge, g.cartoon);
-    toggle_row("Vibrance 鮮豔度", g.vibrance, vibrance);
+    toggle_row("鮮豔度", g.vibrance, vibrance);
     slider_row(vibrance_amount, g.vibrance);
     toggle_row("效能模式", g.performance, performance);
     choice_row("  可視範圍（格）", std::to_string(g.view_area), view_area, g.performance && g.view_area > 4,

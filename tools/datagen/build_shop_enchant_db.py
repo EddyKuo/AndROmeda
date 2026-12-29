@@ -109,6 +109,10 @@ def load_aegis(files):
     return ids
 
 
+# What twRO left in English of the things a box takes: the four gloves 24427-24430 for 100237.
+SOURCES = {"Magic Piercing Weapon Shadow": "影子魔法系列手套"}
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--lub-tool", type=os.path.abspath, required=True)
@@ -142,7 +146,7 @@ def main():
         info = tbl(info)
         box = num(info.get("ItemID"))
         put("lapsys", box, num(info.get("NeedCount")), num(info.get("NeedRefineMin")), num(info.get("NeedRefineMax")),
-            text(info.get("NeedSource_String")))
+            SOURCES.get(text(info.get("NeedSource_String")), text(info.get("NeedSource_String"))))
         for src in seq(info.get("SourceItems")):
             s = tbl(src)
             put("lapsys_src", box, num(s.get(3.0, s.get(3))) or item(s.get(1.0, s.get(1))), num(s.get(2.0, s.get(2))))

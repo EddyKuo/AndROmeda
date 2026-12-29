@@ -7,7 +7,7 @@ from textual.content import Content
 
 from ro_agent.engine.types import PartyMember
 from ro_agent.engine.view import DashboardView
-from ro_agent.rules import job_names
+from ro_agent.rules import job_names, map_names
 from ro_agent.ui.draw import BAD, GOOD, MAIN, SOFT, WARN, bar, head, number, pad, percent, right, row, rows
 from ro_agent.ui.text import UNKNOWN, clean
 
@@ -56,7 +56,7 @@ def _where(view: DashboardView, member: PartyMember) -> str:
         return f"{far} 格"
     if member.online is False or member.map is None:
         return ""
-    return "同地圖" if member.map == view.self.map else member.map
+    return "同地圖" if member.map == view.self.map else map_names.name(member.map) or member.map
 
 
 def member_row(view: DashboardView, member: PartyMember, width: int) -> Content:

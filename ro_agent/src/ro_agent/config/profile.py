@@ -8,11 +8,13 @@ from collections.abc import Mapping, Sequence
 from dataclasses import dataclass, field
 from typing import Any, Protocol
 
-from ro_agent.config import builds, exp_quests, job_quests, routes
-from ro_agent.config.models import Settings
+from ro_agent.config import builds, exp_quests, gear_goals, job_quests, routes
+from ro_agent.config.models import Character, Settings
+from ro_agent.config.plan_name import PlanName
 from ro_agent.config.values import Ref
 from ro_agent.config.walk import with_number_keys
 from ro_agent.engine.types import SourceRef
+from ro_agent.rules import job_tree, status_names
 
 
 @dataclass(frozen=True, slots=True)
@@ -28,12 +30,21 @@ class Problem:
         return f"{self.source.file} 第 {self.source.line} 行第 {self.source.column} 欄：{self.message}"
 
 
+#: The path of a problem with what stands behind the plan in the name that was asked for (config.plan_name).
+STEP_IS_GONE = "step"
+
+
 class ConfigError(Exception):
     """The files were refused. Whatever was loaded before stays in use."""
 
     def __init__(self, problems: Sequence[Problem]) -> None:
         self.problems = tuple(problems)
         super().__init__("\n".join(str(p) for p in self.problems))
+
+    @property
+    def step_is_gone(self) -> bool:
+        """The plan has no such step or errand any more. Anything else is wrong with the settings themselves."""
+        return any(problem.path == STEP_IS_GONE for problem in self.problems)
 
 
 @dataclass(frozen=True, slots=True)
@@ -80,7 +91,8 @@ class NameTable:
 
     def label(self, domain: str, ref: Ref) -> str:
         entry = self.entries.get((domain, ref))
-        return entry.name if entry and entry.name else str(ref)
+        shown = entry.name if entry and entry.name else str(ref)
+        return status_names.NAMES.get(shown, shown) if domain == "status" else shown
 
     def matches(self, domain: str, ref: Ref, wanted_id: int | None) -> bool | None:
         """Does ``ref`` mean ``wanted_id``? None: cannot tell. Knows ranges such as "6001..6046"."""
@@ -112,12 +124,18 @@ class LoadedProfile:
     # A dict key that has a dot in it is kept as is: build paths with path_of.
     sources: Mapping[str, SourceRef] = field(default_factory=dict)
     warnings: tuple[Problem, ...] = ()
+    # The permissions that the player denies, and where each is written. The settings do without them where they can.
+    denied: Mapping[str, SourceRef | None] = field(default_factory=dict)
     # Job id to how it spends its points, when the settings name a ``build``.
     builds: Mapping[int, builds.Build] = field(default_factory=dict)
     # Where to train at which level, when the settings name a ``route``.
     training: routes.Training | None = None
     # Those that teach a skill, by its name.
     skill_quests: Mapping[str, job_quests.JobQuest] = field(default_factory=dict)
+    # Those of the Eden Group that are more than a hunt, by name, in the order in which they are done.
+    eden_quests: Mapping[str, job_quests.JobQuest] = field(default_factory=dict)
+    # Which gear the career wants, when ``items.gear`` goes by the list.
+    gear_goals: gear_goals.GearGoals = field(default_factory=gear_goals.GearGoals)
     # The official quests that ``job_change`` leaves to us, by the name of the job.
     job_quests: Mapping[str, job_quests.JobQuest] = field(default_factory=dict)
     # Those done for experience, when the settings leave them on and there is a ground to come back to.
@@ -127,9 +145,29 @@ class LoadedProfile:
     def path_of(*parts: str | int) -> str:
         return ".".join(str(p) for p in parts)
 
+    @property
+    def title(self) -> str:
+        return self.title_of(self.name)
+
+    def title_of(self, name: str) -> str:
+        """The name of settings, this one or another step of the same plan (config.plan_name), as a player reads it:
+        「練功｜斐揚洞穴 1樓（pay_dun00）｜轉職成獵人：瑪哪樹枝」."""
+        told = PlanName.parse(name)
+        errands = (
+            self.job_quests,
+            self.skill_quests,
+            self.eden_quests,
+            self.exp_quests.known,
+            self.gear_goals.pieces,
+        )
+        names = [known for quests in errands for known in quests]
+        stage = routes.told_stage(self.training, told.stage)
+        return "｜".join(part for part in (told.plan, stage, job_quests.told_errand(told, names)) if part)
+
     def is_aside(self, quest: str) -> bool:
         """Not for a job."""
-        return quest in self.exp_quests.known or quest in self.skill_quests
+        others = (self.exp_quests.known, self.skill_quests, self.eden_quests, self.gear_goals.pieces)
+        return any(quest in known for known in others)
 
     def where(self, *parts: str | int) -> SourceRef | None:
         """The place of a setting, else of the nearest thing around it; None for a built-in default."""
@@ -137,6 +175,14 @@ class LoadedProfile:
             if found := self.sources.get(self.path_of(*parts[:end])):
                 return found
         return None
+
+    @property
+    def character(self) -> Character:
+        """Who plays, and what is made when there is nobody yet: then the jobs it is to have tell its sex."""
+        who = self.settings.config.character
+        if who.sex != "auto":
+            return who
+        return who.model_copy(update={"sex": job_tree.sex_for(change.to for change in self.settings.config.job_change)})
 
     def to_snapshot(self) -> dict[str, Any]:
         """Enough to decide the same again without the files. The character's name is left out (267 §6)."""
@@ -160,6 +206,8 @@ class LoadedProfile:
             **({"jobQuests": [quest.data for quest in self.job_quests.values()]} if self.job_quests else {}),
             **({"expQuests": self.exp_quests.to_data()} if self.exp_quests.known else {}),
             **({"skillQuests": [quest.data for quest in self.skill_quests.values()]} if self.skill_quests else {}),
+            **({"edenQuests": [quest.data for quest in self.eden_quests.values()]} if self.eden_quests else {}),
+            **({"gearGoals": self.gear_goals.to_data()} if self.gear_goals.careers else {}),
         }
 
     @classmethod
@@ -182,6 +230,10 @@ class LoadedProfile:
             if "expQuests" in data
             else exp_quests.ExpQuests(),
             skill_quests={quest.name: quest for quest in map(job_quests.from_data, data.get("skillQuests", ()))},
+            eden_quests={quest.name: quest for quest in map(job_quests.from_data, data.get("edenQuests", ()))},
+            gear_goals=gear_goals.GearGoals.from_data(data["gearGoals"])
+            if "gearGoals" in data
+            else gear_goals.GearGoals(),
         )
 
     def digest(self) -> str:

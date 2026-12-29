@@ -38,7 +38,7 @@ class Fate(StrEnum):
 
 @dataclass(frozen=True, slots=True)
 class Stock:
-    """One kind of supplies: how many there are, below which we go home, and how many we set out with."""
+    """One kind of supplies: how many there are, how many there should be at least, and with how many we set out."""
 
     item_id: int
     name: str
@@ -62,6 +62,21 @@ class Planned:
 
 
 @dataclass(frozen=True, slots=True)
+class Aim:
+    """Something that the character is on the way to, for people: the next job, the next map, a better weapon."""
+
+    # One or two words: 「轉職」.
+    name: str
+    # What it is: 「轉職成騎士」.
+    text: str
+    # How far it is. ``top`` 0: there is no number to it.
+    now: int = 0
+    top: int = 0
+    # What the numbers count: 「Job」, 「Zeny」.
+    unit: str = ""
+
+
+@dataclass(frozen=True, slots=True)
 class Survey:
     """What the planner knows of the round, as of one frame."""
 
@@ -74,6 +89,10 @@ class Survey:
     bag: tuple[Planned, ...] | None = None
     # At this share of the weight limit it goes home; None: it does not.
     home_weight_pct: int | None = None
+    # Whether it goes home when a stock falls below its least. False: only the player can bring more.
+    home_for_stock: bool = True
+    # What comes next, the nearest first.
+    aims: tuple[Aim, ...] = ()
 
 
 @dataclass(frozen=True, slots=True)
@@ -96,6 +115,14 @@ class Moved:
 
 
 @dataclass(frozen=True, slots=True)
+class Killed:
+    class_id: int
+    # Only to be shown: it may be known later than the kill.
+    name: str
+    amount: int
+
+
+@dataclass(frozen=True, slots=True)
 class Play:
     survey: Survey = Survey()
     # How long the stage goes on.
@@ -107,8 +134,8 @@ class Play:
     moved: tuple[Moved, ...] = ()
     # What the purse holds more or less than when the run began; None: not known.
     zeny_change: int | None = None
-    # Our kills by the name of the monster, the most first.
-    killed: tuple[tuple[str, int], ...] = ()
+    # Our kills by the kind of monster, the most first.
+    killed: tuple[Killed, ...] = ()
 
 
 @dataclass(frozen=True, slots=True)

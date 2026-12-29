@@ -1,5 +1,6 @@
 #include "ui/minimap.hpp"
 
+#include "locale/map_titles.hpp"
 #include "ui/minimap_marks.hpp"
 
 #include <algorithm>
@@ -40,7 +41,7 @@ void Minimap::set_map(ro::TextureImage picture, std::uint32_t width, std::uint32
     map_w_ = std::max<std::uint32_t>(1, width);
     map_h_ = std::max<std::uint32_t>(1, height);
     name_ = std::move(name);
-    if (name_.ends_with(".gat") || name_.ends_with(".rsw")) name_.resize(name_.size() - 4);
+    name_cell_ = 0;
     background_ = picture.pixels.empty() ? ro::TextureImage{} : scale_square(picture, side);
     source_ = std::move(picture); // dpi-scale: for the sharper copy
 }
@@ -127,8 +128,14 @@ const ro::RasterImage& Minimap::image(const TextRenderer& text, const std::vecto
         if (dot.over_hero) draw_dot(dot);
     }
     frame(out, 0, 0, w, side + 2, border);
-    text_left(out, text.render(name_ + "  " + std::to_string(hero_x) + ", " + std::to_string(hero_y), 11, dim), 4,
-              h - 4);
+    const auto cell = std::to_string(hero_x) + ", " + std::to_string(hero_y);
+    if (name_cell_ != cell.size()) { // the room beside the numbers changed
+        name_cell_ = cell.size();
+        const int room = w - 8 - 8 - text.measure(cell, 11);
+        shown_name_ = map_titles::end_of(name_, [&](const std::string& s) { return text.measure(s, 11) <= room; });
+    }
+    text_left(out, text.render(shown_name_, 11, dim), 4, h - 4);
+    text_right(out, text.render(cell, 11, dim), w - 4, h - 4);
     frame(out, 0, 0, w, h, border);
     return image_;
 }

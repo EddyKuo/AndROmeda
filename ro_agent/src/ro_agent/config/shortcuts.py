@@ -4,6 +4,7 @@
 * ``items.each`` has one row for each thing. A row becomes a supply, a word in ``sell_whitelist`` or in
   ``pickup.skip_items``; ``"@others"`` is all that is not named, ``"@equipment"`` the gear that is not
   worn. A row goes before those lists, whoever wrote them.
+* ``kill_steal: true`` is ``lock_map: {respect_other_parties: false}``.
 * ``off: true`` takes a rule out of its list.
 
 Everything made here keeps the place of the line it comes from, so that a mistake is told there.
@@ -11,7 +12,7 @@ Everything made here keeps the place of the line it comes from, so that a mistak
 
 from __future__ import annotations
 
-from collections.abc import Collection, Hashable, Mapping, Sequence
+from collections.abc import Collection, Container, Hashable, Mapping, Sequence
 from dataclasses import dataclass, field
 from types import MappingProxyType
 
@@ -20,8 +21,8 @@ from ro_agent.config.models import ItemsFile
 from ro_agent.config.profile import Problem, Resolved
 from ro_agent.config.resolver import GEAR, OTHERS, ident
 from ro_agent.config.towns import Town
+from ro_agent.config.tree import Entry, Map, Node, Scalar, Seq, chapter, items_of, plain, step, without
 from ro_agent.config.values import Ref
-from ro_agent.config.yaml_reader import Entry, Map, Node, Scalar, Seq, step
 from ro_agent.engine.types import SourceRef
 from ro_agent.rules import needs
 from ro_agent.rules.boost_table import SPEED, SYRUP
@@ -38,19 +39,19 @@ _NUMBERS = ("min", "keep", "buy_to", "max_price")
 
 def own_potions_first(merged: Map, names: Names) -> Map:
     """HP potions that the player has written amounts for are bought as written: no choosing then. Those of the
-    presets are left out, so that there is something to choose."""
-    items = _map(merged, "items")
+    presets are left out, so that there is something to choose; what the player says of the others stays."""
+    items = chapter(merged, "items")
     if not _chooses_potions(items):
         return merged
-    supplies = _map(items, "supplies")
+    supplies = chapter(items, "supplies")
     # Not what is only found: such a row says how many herbs a job quest asks for.
     ours = {key: entry for key, entry in supplies.entries.items() if _id(key, names) in KINDS.keys() - FOUND}
     if any(not e.at.file.startswith("presets/") and _number(e.value, "buy_to") for e in ours.values()):
         off = {"enabled": Entry(items.at, Scalar(False, items.at), "enabled")}
-        name, value = "potions", Map(_map(items, "potions").entries | off, items.at)
+        name, value = "potions", Map(chapter(items, "potions").entries | off, items.at)
     else:
         name = "supplies"
-        value = Map({key: entry for key, entry in supplies.entries.items() if key not in ours}, supplies.at)
+        value = without(supplies, *(key for key, entry in ours.items() if _is_ours(entry.at)))
     entries = (
         items.entries | {name: Entry(items.entries[name].at, value, name)} if name in items.entries else items.entries
     )
@@ -62,7 +63,7 @@ def _chooses_potions(items: Map) -> bool:
 
 
 def _is_on(items: Map, part: str) -> bool:
-    on = step(_map(items, part), "enabled")
+    on = step(chapter(items, part), "enabled")
     return on is not None and isinstance(on[0], Scalar) and on[0].value is True
 
 
@@ -83,10 +84,25 @@ def _is_off(node: Node) -> bool:
 def write_out_switch(config: Map) -> None:
     """``exp_quests: true`` as ``exp_quests: {enabled: true}``, so that the numbers of the file below stay.
     Any other word too: then the player is told that it has to be true or false."""
-    entry = config.entries.get("exp_quests")
-    if entry is not None and isinstance(entry.value, Scalar):
-        at = entry.value.at
-        entry.value = Map({"enabled": Entry(at, entry.value, "enabled")}, at)
+    for name in ("exp_quests", "eden_quests"):
+        entry = config.entries.get(name)
+        if entry is not None and isinstance(entry.value, Scalar):
+            at = entry.value.at
+            entry.value = Map({"enabled": Entry(at, entry.value, "enabled")}, at)
+
+
+def write_out_kill_steal(config: Map) -> None:
+    """Into the ``lock_map`` of the same file, so that among several files the last one counts, whichever of the two it
+    has. For a file that has been checked."""
+    entry = config.entries.get("kill_steal")
+    if entry is None or not isinstance(entry.value, Scalar) or not isinstance(entry.value.value, bool):
+        return
+    del config.entries["kill_steal"]
+    name, area = "respect_other_parties", chapter(config, "lock_map")
+    rows = area.entries | {name: Entry(entry.at, Scalar(not entry.value.value, entry.value.at), name)}
+    old = config.entries.get("lock_map")
+    at = entry.at if old is None else old.at
+    config.entries["lock_map"] = Entry(at, Map(rows, at if old is None else area.at), "lock_map")
 
 
 def write_out_words(items: Map) -> None:
@@ -160,8 +176,8 @@ def _table(data: Mapping[str, Mapping[int, int]], at: SourceRef) -> Map:
 
 def bought(merged: Map, names: Names) -> list[int]:
     """The things to be bought, as far as it is known what they are. ``merged`` has no ``each`` any more."""
-    supplies = _map(_map(merged, "items"), "supplies")
-    items = _map(merged, "items")
+    supplies = chapter(chapter(merged, "items"), "supplies")
+    items = chapter(merged, "items")
     found = _drunk(merged, names) if _chooses_potions(items) else []
     for key, entry in supplies.entries.items():
         id_ = _id(key, names)
@@ -173,7 +189,7 @@ def bought(merged: Map, names: Names) -> list[int]:
 def _drunk(merged: Map, names: Names) -> list[int]:
     """The potions to choose from: none that no rule of ``recovery_items`` would ever drink. What has no price here is
     not bought."""
-    rules = _items(_map(merged, "config"), "recovery_items")
+    rules = items_of(chapter(merged, "config"), "recovery_items")
     refs = [_text(found) for rule in rules if (found := step(rule, "item")) is not None]
     drunk = {_id(ref, names) for ref in refs}
     return [id_ for id_ in KINDS if id_ in drunk]
@@ -182,23 +198,23 @@ def _drunk(merged: Map, names: Names) -> list[int]:
 def bought_besides(merged: Map, names: Names) -> list[int]:
     """Only good to have: magnifiers, potions for the fight and what skills use up (``items.identify``, ``boosts``,
     ``skill_items``)."""
-    items = _map(merged, "items")
+    items = chapter(merged, "items")
     glasses, boosts = _is_on(items, "identify"), _is_on(items, "boosts")
     used = _used_by_skills(merged, names) if _is_on(items, "skill_items") else []
     return [*([GLASS] if glasses else []), *([*SPEED, SYRUP] if boosts else []), *used]
 
 
 def _used_by_skills(merged: Map, names: Names) -> list[int]:
-    config, found = _map(merged, "config"), set[int]()
+    config, found = chapter(merged, "config"), set[int]()
     for key in ("attack_skills", "combo_skills", "buffs", "party_skills", "status_cure_skills"):
-        for rule in _items(config, key):
+        for rule in items_of(config, key):
             skill_id = ident("skill", _text(step(rule, "skill")), names)[1]
             found |= needs.used_by(skill_id) if isinstance(skill_id, int) else set()
     return sorted(found)
 
 
 def buys_gear(merged: Map) -> bool:
-    row = _map(_map(merged, "items"), "gear")
+    row = chapter(chapter(merged, "items"), "gear")
     on = step(row, "enabled")
     share = step(row, "zeny_pct")
     none = share is not None and isinstance(share[0], Scalar) and share[0].value == 0
@@ -212,7 +228,7 @@ def not_sold_there(merged: Map, names: Names, town: Town) -> list[Problem]:
     warnings: list[Problem] = []
     if len(known) < len(places) or not known:
         return warnings
-    for key, entry in _map(_map(merged, "items"), "supplies").entries.items():
+    for key, entry in chapter(chapter(merged, "items"), "supplies").entries.items():
         id_ = _id(key, names)
         sold = any(id_ in goods for goods in known)
         if entry.at.file.startswith("presets/") or id_ is None or sold or not _number(entry.value, "buy_to"):
@@ -225,8 +241,8 @@ def not_sold_there(merged: Map, names: Names, town: Town) -> list[Problem]:
 
 
 def shops_of(merged: Map) -> list[str]:
-    service = _map(_map(merged, "config"), "town_service")
-    more = [str(node.value) for node in _items(service, "more_shops") if isinstance(node, Scalar)]
+    service = chapter(chapter(merged, "config"), "town_service")
+    more = [str(node.value) for node in items_of(service, "more_shops") if isinstance(node, Scalar)]
     return [place for place in (_text(step(service, "shop_npc")), *more) if place]
 
 
@@ -288,7 +304,7 @@ class _Table:
         return [node for node in nodes if self._mark(node) != mark]
 
     def _mark(self, node: Node) -> Hashable:
-        value = node.value if isinstance(node, Scalar) else None
+        value = plain(node)
         return ident("item", value, self.names) if isinstance(value, int | str) else None
 
 
@@ -299,34 +315,30 @@ def _is_ours(at: SourceRef) -> bool:
 def within_reach(merged: Map) -> Map:
     """One ``preferred_distance`` of the player for all jobs: with a sword it is as far as the sword reaches. So it is
     with the distance to step back at, which our files have for another one."""
-    combat = _map(_map(merged, "config"), "combat")
+    combat = chapter(chapter(merged, "config"), "combat")
     for name, limit in (("preferred_distance", "max_distance"), ("kite_when_closer_than", "preferred_distance")):
         far, most = combat.entries.get(name), combat.entries.get(limit)
         if far is None or most is None or _is_ours(far.at) == _is_ours(most.at):
             continue
-        if (_whole(_plain(far)) or 0) > (reach := _whole(_plain(most)) or 0) > 0:
+        if (_whole(plain(far.value)) or 0) > (reach := _whole(plain(most.value)) or 0) > 0:
             combat.entries[name] = Entry(far.at, Scalar(reach, far.at), name)
     return merged
 
 
-def _plain(entry: Entry) -> object:
-    return entry.value.value if isinstance(entry.value, Scalar) else None
-
-
 def write_out_items(merged: Map, names: Names, prices: Mapping[int, int], problems: list[Problem]) -> Map:
     """``merged`` with the rows of ``items.each`` put into the lists that the program goes by."""
-    items = _map(merged, "items")
-    each = _map(items, "each")
+    items = chapter(merged, "items")
+    each = chapter(items, "each")
     if not each.entries:
         return merged
-    pickup = _map(items, "pickup")
+    pickup = chapter(items, "pickup")
     table = _Table(
         names,
         prices,
-        dict(_map(items, "supplies").entries),
-        _items(items, "sell_whitelist"),
-        _items(pickup, "skip_items"),
-        _items(pickup, "priority_items"),
+        dict(chapter(items, "supplies").entries),
+        items_of(items, "sell_whitelist"),
+        items_of(pickup, "skip_items"),
+        items_of(pickup, "priority_items"),
         _number(items, "max_price_pct") or ItemsFile().max_price_pct,
     )
     entries = {key: entry for key, entry in items.entries.items() if key != "each"}
@@ -335,19 +347,23 @@ def write_out_items(merged: Map, names: Names, prices: Mapping[int, int], proble
         old = where.get(name)
         where[name] = Entry(at if old is None else old.at, node, name)
 
-    groups = dict(_map(items, "groups").entries)
+    groups = dict(chapter(items, "groups").entries)
     named = {
         str(key): entry for key, entry in each.entries.items() if str(key).startswith("@") and str(key)[1:] in GROUPS
     }
     for key, entry in named.items():
         do = _text(step(entry.value, "do"))
-        if do and len(_map(each, key).entries) == 1:
+        if do and len(chapter(each, key).entries) == 1:
             groups[key[1:]] = Entry(entry.at, Scalar(do, entry.at), key[1:])
             continue
         text = f'"{key}" 是一整類，只能寫 sell、store、keep 或 skip，不能寫數量'
         problems.append(Problem(text, entry.at, f"items.each.{key}"))
     # What the script of a map sells of such a group is kept: that list was made by the prices alone.
     kept = {id_ for name, e in groups.items() if _text((e.value, e.at)) != "sell" for id_ in GROUPS[str(name)]}
+    keeps_all = OTHERS in each.entries and _text(step(each.entries[OTHERS].value, "do")) == "keep"
+    # Nor does our own list go before what the player says of the group, or of everything.
+    ours = [node for node in table.sell if _is_ours(node.at) and (keeps_all or _names_one_of(node, kept, names))]
+    table.sell = [node for node in table.sell if node not in ours]
     for item, entry in each.entries.items():
         if item in named:
             continue
@@ -355,7 +371,7 @@ def write_out_items(merged: Map, names: Names, prices: Mapping[int, int], proble
             continue
         if item in (OTHERS, GEAR):
             do = _text(step(entry.value, "do"))
-            if do not in ("sell", "store", "keep") or len(_map(each, item).entries) > 1:
+            if do not in ("sell", "store", "keep") or len(chapter(each, item).entries) > 1:
                 text = f'"{item}" 只能寫 sell、store 或 keep，不能寫數量'
                 problems.append(Problem(text, entry.at, f"items.each.{item}"))
                 continue
@@ -380,17 +396,22 @@ def write_out_items(merged: Map, names: Names, prices: Mapping[int, int], proble
     return Map(top, merged.at)
 
 
+def _names_one_of(node: Node, ids: Container[int], names: Names) -> bool:
+    ref = plain(node)
+    return isinstance(ref, int | str) and _id(ref, names) in ids
+
+
 def written_twice(layers: Sequence[Layer], names: Names) -> list[Problem]:
     """Lines of the player's own lists that a row of ``each`` makes void."""
     own = [layer.root for layer in layers if layer.section == "items" and layer.rank >= Rank.PLAYER]
-    rows = {ident("item", key, names): e.at for root in own for key, e in _map(root, "each").entries.items()}
+    rows = {ident("item", key, names): e.at for root in own for key, e in chapter(root, "each").entries.items()}
     warnings = []
     for root in own:
         lines: list[tuple[object, SourceRef, str]] = [
-            (key, entry.at, "supplies") for key, entry in _map(root, "supplies").entries.items()
+            (key, entry.at, "supplies") for key, entry in chapter(root, "supplies").entries.items()
         ]
-        for where, name in ((root, "sell_whitelist"), (_map(root, "pickup"), "skip_items")):
-            lines += [(node.value, node.at, name) for node in _items(where, name) if isinstance(node, Scalar)]
+        for where, name in ((root, "sell_whitelist"), (chapter(root, "pickup"), "skip_items")):
+            lines += [(node.value, node.at, name) for node in items_of(where, name) if isinstance(node, Scalar)]
         for ref, at, name in lines:
             row = rows.get(ident("item", ref, names)) if isinstance(ref, int | str) else None
             if row is not None:
@@ -402,18 +423,8 @@ def written_twice(layers: Sequence[Layer], names: Names) -> list[Problem]:
 # --- the tree --------------------------------------------------------------------------------------
 
 
-def _map(node: Map, name: str | int) -> Map:
-    entry = node.entries.get(name)
-    return entry.value if entry is not None and isinstance(entry.value, Map) else Map({}, node.at)
-
-
-def _items(node: Map, name: str) -> list[Node]:
-    entry = node.entries.get(name)
-    return list(entry.value.items) if entry is not None and isinstance(entry.value, Seq) else []
-
-
 def _text(found: tuple[Node, SourceRef] | None) -> str:
-    return str(found[0].value) if found is not None and isinstance(found[0], Scalar) and found[0].value else ""
+    return str(plain(found[0]) or "") if found is not None else ""
 
 
 def _whole(value: object) -> int:
@@ -422,7 +433,7 @@ def _whole(value: object) -> int:
 
 def _number(node: Node, name: str) -> int:
     found = step(node, name)
-    return _whole(found[0].value) if found is not None and isinstance(found[0], Scalar) else 0
+    return _whole(plain(found[0])) if found is not None else 0
 
 
 def _id(ref: Ref, names: Names) -> int | None:

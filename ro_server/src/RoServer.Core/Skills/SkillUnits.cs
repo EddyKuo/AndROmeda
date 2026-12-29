@@ -255,6 +255,7 @@ public static class SkillUnits
                 val3 = 300 * lv + 65 * (st.Int + Combat.Side(src).Level) + st.MaxSp; // RENEWAL: the wall's HP
                 break;
             case SkillIds.MG_FIREWALL:
+                if (src.Sc.Has(SageSc.ViolentGale)) limit = limit * 3 / 2; // skill.cpp:5791-5792
                 val2 = 4 + lv;
                 break;
             case HomunSSkills.MH_STEINWAND: // skill.cpp:5781-5784

@@ -11,17 +11,19 @@ import pytest
 
 from ro_agent import home
 from ro_agent.behavior.town.goods import PRECIOUS
-from ro_agent.config import builds, maps, routes
+from ro_agent.config import builds, maps, plan_name, routes
 from ro_agent.config.catalog import JsonCatalog
 from ro_agent.config.loader import FileProfileLoader
 from ro_agent.config.profile import ConfigError, LoadedProfile
 from ro_agent.config.towns import Towns
+from ro_agent.rules.gear_table import GEAR
 from ro_agent.rules.keep_table import GROUPS, STORE
 from ro_agent.rules.one_way_table import ONE_WAY
 from ro_agent.rules.potions import KINDS
 
 PRESETS = Path(__file__).parents[3] / "presets"
 SHIPPED = maps.read(PRESETS)
+PLAIN_ARROW = 1750
 HUNTER, KNIGHT = 11, 7
 BOW = "弓箭單人練功"
 KEPT = {item for group in STORE for item in GROUPS[group]}
@@ -31,7 +33,7 @@ def load(root: Path, plan: str, stage: str = "") -> LoadedProfile:
     file = root / "設定.yaml"
     file.write_text(f"plans:\n  甲:\n    {plan}\n", encoding="utf-8")
     loader = FileProfileLoader(PRESETS, None, JsonCatalog.demo(), None, file)
-    return loader.load("甲" + (routes.MARK + stage if stage else ""))
+    return loader.load("甲" + (plan_name.MARK + stage if stage else ""))
 
 
 def wrong(root: Path, plan: str) -> str:
@@ -103,7 +105,7 @@ def test_little_ground_in_reach_is_told(tmp_path: Path) -> None:
 
 
 def test_a_script_brings_monsters_loot_town_and_arrows(tmp_path: Path) -> None:
-    profile = load(tmp_path, "route: xmas_dun01", f"{BOW}{routes.WITH}xmas_dun01")
+    profile = load(tmp_path, "route: xmas_dun01", f"{BOW}{plan_name.WITH}xmas_dun01")
     settings, ground = profile.settings, SHIPPED.known["xmas_dun01"]
     config, rules = settings.config, settings.monsters.rules
     assert config.lock_map.map == "xmas_dun01" and len(config.lock_map.waypoints) == len(ground.waypoints)
@@ -115,13 +117,16 @@ def test_a_script_brings_monsters_loot_town_and_arrows(tmp_path: Path) -> None:
     # Gingerbread is food, so it would only have been stored.
     assert {item for item, _ in ground.sell} <= sold(profile) and {538, 539} <= sold(profile)
     # The best arrow of the town, and plain ones.
-    assert config.combat.auto_ammo[0] == ground.arrows[0] and 1 <= len(config.combat.auto_ammo) <= 2
+    ammo = [item for item in config.combat.auto_ammo if item in SHIPPED.arrows or item == PLAIN_ARROW]
+    assert ammo[0] == ground.arrows[0] and 1 <= len(ammo) <= 2
+    # Before them those that only go with one bow, and are left out without it (behavior/combat.py).
+    assert config.combat.auto_ammo[-len(ammo) :] == ammo
     bought = {profile.names.id("item", ref) for ref, supply in settings.items.supplies.items() if supply.buy_to}
     assert set(config.combat.auto_ammo) <= bought and settings.items.potions.enabled
 
 
 def test_a_map_without_a_script_works_too(tmp_path: Path) -> None:
-    profile = load(tmp_path, "route: gef_dun01", f"{BOW}{routes.WITH}gef_dun01")
+    profile = load(tmp_path, "route: gef_dun01", f"{BOW}{plan_name.WITH}gef_dun01")
     settings, ground = profile.settings, SHIPPED.known["gef_dun01"]
     assert not ground.title and settings.monsters.default_policy == "attack"
     assert settings.config.lock_map.waypoints and settings.config.town_service.enabled
@@ -134,7 +139,7 @@ def test_a_map_without_a_script_works_too(tmp_path: Path) -> None:
 
 def test_the_player_has_the_last_word_on_the_loot(tmp_path: Path) -> None:
     plan = "route: yuno_fild06\n    items: { each: { 997: store, 756: sell } }"
-    names = sold(load(tmp_path, plan, f"{BOW}{routes.WITH}yuno_fild06"))
+    names = sold(load(tmp_path, plan, f"{BOW}{plan_name.WITH}yuno_fild06"))
     assert 756 in names and 997 not in names and 7124 in names
 
 
@@ -149,7 +154,7 @@ def test_the_rest_in_the_storage_and_the_loot_of_the_map_in_the_shop(tmp_path: P
 @pytest.mark.parametrize("own", ['each: { "@others": keep }', "sell_whitelist: [毛]"])
 @pytest.mark.parametrize("where", ["route: yuno_fild06", "lock_map: { map: yuno_fild06 }"])
 def test_who_says_what_to_sell_sells_only_that(tmp_path: Path, own: str, where: str) -> None:
-    stage = f"{BOW}{routes.WITH}yuno_fild06" if where.startswith("route") else ""
+    stage = f"{BOW}{plan_name.WITH}yuno_fild06" if where.startswith("route") else ""
     profile = load(tmp_path, f"{where}\n    items: {{ {own} }}", stage)
     assert not {997, 7124} & sold(profile) and not profile.settings.items.sell_others
 
@@ -186,7 +191,7 @@ def test_own_places_stay(tmp_path: Path) -> None:
 
 def test_a_boss_of_the_route_leaves_an_archer_his_arrows(tmp_path: Path) -> None:
     """The same step is for all jobs and names no ammunition, so the bow was left empty."""
-    profile = load(tmp_path, "route: 獸人英雄", f"{BOW}{routes.WITH}獸人英雄")
+    profile = load(tmp_path, "route: 獸人英雄", f"{BOW}{plan_name.WITH}獸人英雄")
     assert profile.settings.config.combat.auto_ammo
 
 
@@ -194,7 +199,7 @@ def test_a_boss_of_the_route_leaves_an_archer_his_arrows(tmp_path: Path) -> None
 def test_what_the_player_does_not_want_is_not_carried_either(tmp_path: Path, word: str) -> None:
     """A step of a route buys 60 wings; with only the word of the player changed they were bought again and again."""
     plan = f'route: pay_fild02\n    items: {{ each: {{ "蒼蠅翅膀 #601": {word} }} }}'
-    profile = load(tmp_path, plan, f"{BOW}{routes.WITH}pay_fild02")
+    profile = load(tmp_path, plan, f"{BOW}{plan_name.WITH}pay_fild02")
     assert 601 not in {profile.names.id("item", ref) for ref in profile.settings.items.supplies}
 
 
@@ -215,7 +220,7 @@ def test_every_script_loads(tmp_path: Path, ground: maps.Ground) -> None:
     for way in (BOW, "騎士單人練功"):
         known = {route.name for route in routes.read(PRESETS)}
         name = way if way in known else BOW
-        profile = load(tmp_path, f"route: {ground.map}", f"{name}{routes.WITH}{ground.map}")
+        profile = load(tmp_path, f"route: {ground.map}", f"{name}{plan_name.WITH}{ground.map}")
         assert {item for item, _ in ground.sell} - KEPT <= sold(profile) and not KEPT & sold(profile)
         assert not [w for w in profile.warnings if not str(w.message).startswith("待查")]
 
@@ -225,7 +230,7 @@ def test_a_script_sells_nothing_of_a_group_that_is_kept(tmp_path: Path, word: st
     crafts, needless = 972, 906
     assert crafts in GROUPS["製作材料"] and all(needless not in members for members in GROUPS.values())
     plan = f'route: pay_fild02\n    items: {{ each: {{ "@製作材料": {word} }} }}'
-    found = sold(load(tmp_path, plan, f"{BOW}{routes.WITH}pay_fild02"))
+    found = sold(load(tmp_path, plan, f"{BOW}{plan_name.WITH}pay_fild02"))
     assert (crafts in found) is is_sold and needless in found
 
 
@@ -243,10 +248,31 @@ def test_the_table_holds_together() -> None:
         assert set(ground.who) <= {"近戰", "弓箭", "魔法"} and ground.purpose in ("打寶", "練功", "卡片")
 
 
-FARMING = ("穩定打寶-近戰", "穩定打寶-弓箭", "穩定打寶-魔法", "存錢", "收集材料")
+def test_a_gun_for_little_money_is_known_wherever_we_live() -> None:
+    """Seen live: with 300,000 Zeny and no gun a gunslinger bought none. The one at home costs 1,200,000."""
+    towns = Towns.read(PRESETS)
+    weapons = {item: (gear.kind, max(gear.power, gear.magic)) for item, gear in GEAR.items() if gear.kind}
+    for town in towns.known.values():
+        afar = towns.sold_in(towns.armouries_but(town, weapons))
+        shops = [*town.shops.values(), *(sold for places in afar.values() for sold in places.values())]
+        cheap = {
+            weapons[item][0] for sold in shops for item, price in sold.items() if item in weapons and price <= 20_000
+        }
+        assert {"Revolver", "Rifle", "Shotgun"} <= cheap, town.map
 
 
-@pytest.mark.parametrize("name", ["單張地圖", "打寶", *FARMING])
+def test_a_merchant_whom_the_server_moves_is_looked_for_where_he_stands_then() -> None:
+    """Seen live: rathena npc/re/merchants/Dealer_Update.txt moves the one with the cheap guns when the server starts.
+    At his old place a gunslinger spoke to the merchant of arrows beside it, twice, and went hunting without a gun."""
+    shops = Towns.read(PRESETS).known["izlude"].shops
+    assert "izlude_in 72 102" not in shops
+    assert shops["izlude_in 72 110"][13102] == 20_000
+
+
+FARMING = ("單地圖打寶", "存錢", "收集材料")
+
+
+@pytest.mark.parametrize("name", ["單地圖練功", *FARMING])
 def test_the_examples_in_the_templates_load(tmp_path: Path, name: str) -> None:
     text = (PRESETS / "profiles" / f"{name}.yaml").read_text(encoding="utf-8")
     body = text.partition("\nmode:")[2]
@@ -281,7 +307,7 @@ def test_a_plan_for_hours_of_farming_goes_nowhere_else(tmp_path: Path, name: str
 
 def test_the_list_for_the_player_has_every_script() -> None:
     text = home.route_list(routes.read(PRESETS), builds.read(PRESETS), SHIPPED.scripts)
-    assert all(f"【{ground.title}】　route: {ground.map}" in text for ground in SHIPPED.scripts)
+    assert all(f"【{ground.title}】　寫法：route: {ground.map}\n" in text for ground in SHIPPED.scripts)
 
 
 def test_without_the_table_all_is_as_before(tmp_path: Path) -> None:

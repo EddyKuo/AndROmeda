@@ -44,11 +44,24 @@ public sealed class MapFlags
     /// <summary>MF_NOMEMO, MF_NOBRANCH, MF_NORETURN, MF_MONSTER_NOTELEPORT (map.hpp:617, 620, 650, 666).</summary>
     public const int NoMemo = 0, NoBranch = 3, NoReturn = 33, MonsterNoTeleport = 49;
 
+    /// <summary>MF_RESET (the Neuralizer works here only), MF_NOITEMCONSUMPTION (map.hpp:669, 672; pc_isUseitem).</summary>
+    public const int Reset = 52, NoItemConsumption = 55;
+
     /// <summary>
     /// MF_NORENEWALEXPPENALTY, MF_NORENEWALDROPPENALTY (map.hpp:689-690): the level difference changes neither EXP nor
     /// drops here (pc_level_penalty_mod). The illusion dungeons have both (npc/re/mapflag/norenewalpenalty.txt).
     /// </summary>
     public const int NoRenewalExpPenalty = 72, NoRenewalDropPenalty = 73;
+
+    /// <summary>
+    /// What a kill and a death give and take on a map (map.hpp:618-655): "nopenalty" sets the two penalty flags (the towns
+    /// and the maps of the job changes, npc/mapflag/nopenalty.txt), "noexp" and "noloot" the two of their kind.
+    /// </summary>
+    public const int NoZenyPenalty = 5, NoBaseExp = 29, NoJobExp = 30, NoMobLoot = 31, NoMvpLoot = 32, JobExpRate = 39,
+        BaseExpRate = 40, NoExpPenalty = 44;
+
+    /// <summary>MF_BEXP / MF_JEXP in %: 100 on a map without the flag (map_flags_init, map.cpp:3773-3779).</summary>
+    public int ExpRate(string map, int flag) => Values.GetValueOrDefault((GameWorld.MapName(map).ToLowerInvariant(), flag), 100);
 
     /// <summary>(map, flag) to value; written by the Game API (WorldApiService, InstanceApiService).</summary>
     public ConcurrentDictionary<(string Map, int Flag), int> Values { get; } = new();

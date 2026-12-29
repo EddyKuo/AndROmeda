@@ -20,6 +20,7 @@
 #include "render/gpu_timer.hpp" // hd2d
 #include "app/frame_log.hpp"
 #include "app/window_view.hpp"
+#include "render/doll_pictures.hpp"
 #include "render/recent_cache.hpp"
 #include "world/map_cache.hpp"
 #include "render/supersample.hpp" // hd-render
@@ -96,6 +97,7 @@ public:
     // review full A2: data/msgstringtable.csv into online->messages and the
     // modules that read it; the first login and every reconnect.
     void load_online_messages();
+    void give_twro_text(); // twRO's Chinese for the server's words, before its first packet is read
     void update_online(); // Packets, outboxes and every window that follows the session state (when online).
     void begin_frame(); // Window size, camera and --walk-test steps.
     void handle_events(); // SDL events: keys, mouse, windows, text input.
@@ -588,6 +590,7 @@ public:
     double npc_quiet_since = 0; // when the window last had a text or a button
     std::uint32_t npc_raised_prompts = 0; // render_windows.cpp: the dialog was raised for this prompt
     TwroText twro_text; // twro_text.tsv: twRO Chinese names and dialogue
+    std::optional<bool> twro_loaded; // read once, for every session of this run
     bool npc_test_started = false;
     std::size_t npc_test_choice = 0;
     std::size_t npc_test_input = 0;
@@ -717,7 +720,7 @@ public:
     std::vector<Hit> hits;
     target_snap::IdleFrames idle_frames; // target-snap: standing frame per unit
     // The standing frame of a doll for its click box (render_world.cpp).
-    Drawn idle_frame(const ro::ResolvedAppearance& art, const Character& who, bool player_body, std::uint32_t unit);
+    Drawn idle_frame(const ro::ResolvedAppearance& art, const Character& who, bool player_body, std::uint32_t unit, const DollPictures::Doll* shared = nullptr);
     // target-snap: what a click at (x, y) takes now (the aim, /snap, /itemsnap).
     // aim: aim_kind() for the current skill / companion aim.
     [[nodiscard]] std::optional<target_snap::Choice> snap_choice(float x, float y, bool shift, target_snap::Aim aim);
@@ -743,7 +746,8 @@ public:
     std::optional<ro::ResolvedAppearance::Sounded> drawn_body;
     // EntitySound.js: the last (action, frame, sound) played per unit.
     std::map<std::uint32_t, std::tuple<std::size_t, std::size_t, std::string, unsigned>> body_sounds;
-    Drawn draw_doll(const ro::ResolvedAppearance& art, const Character& who, unsigned head_direction, bool player_body, const Tint& tint = Tint{1, 1, 1, 1}, bool still = false, std::uint32_t unit = 0);
+    Drawn draw_doll(const ro::ResolvedAppearance& art, const Character& who, unsigned head_direction, bool player_body, const Tint& tint = Tint{1, 1, 1, 1}, bool still = false, std::uint32_t unit = 0, const DollPictures::Doll* shared = nullptr);
+    DollPictures doll_pictures; // of the units that share a doll
     Drawn draw_marker(const ro::RasterImage& image, const Character& who);
     Drawn draw_unit_model(const unit_model::Prepared& model, const Character& who, const Tint& tint);
     // Name images, rendered once per text and colour.
@@ -795,6 +799,7 @@ public:
         bool npc = false;
         const unit_model::Prepared* model = nullptr; // 318-gr2.md: drawn instead of art / image
         std::uint32_t element_of = 0; // monster ID for the element icon (mob_elements.hpp), 0: none
+        const DollPictures::Doll* shared = nullptr; // art's owner, when other units have the same: its pictures are kept
     };
     mob_elements::Table mob_element_table; // mob_element_db.tsv
     const ro::RasterImage& element_icon(mob_elements::Element element); // cached per scale

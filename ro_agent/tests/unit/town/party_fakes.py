@@ -10,9 +10,10 @@ from test_town_jobs import Shelf
 from town_fakes import Town
 
 from ro_agent.behavior.memory import Company
+from ro_agent.config.plan_name import MARK
 from ro_agent.config.profile import LoadedProfile
 from ro_agent.config.route_layer import HEALER_FILE
-from ro_agent.config.routes import FIGHT, HEAL, LEAD, MARK, PARTS, Stage, Training
+from ro_agent.config.routes import FIGHT, HEAL, LEAD, PARTS, Stage, Training
 from ro_agent.engine.types import ActionKind, RunState
 from ro_agent.sources.mock_party import PartyServer
 from ro_agent.sources.mock_town import ARROW, FIELD, SPARE, WHITE_POTION, WING, TownWorld, demo_profile, new_item

@@ -1,4 +1,5 @@
 #include "windows/mail_refine_data.hpp"
+#include "locale/fallback_names.hpp"
 
 #include <algorithm>
 #include <cstring>
@@ -92,6 +93,16 @@ std::string clean(std::string s) {
     return s;
 }
 
+// Five ItemOptions {index.W value.W param.B}.
+ro::protocol::ItemOptions read_options(const In& in, std::size_t at) {
+    ro::protocol::ItemOptions options;
+    for (auto& o : options) {
+        o = {std::int16_t(in.u16(at)), std::int16_t(in.u16(at + 2)), in.u8(at + 4)};
+        at += 5;
+    }
+    return options;
+}
+
 // PACKET_ZC_ACK_READ_RODEX_SUB at PACKETVER 20260219 (60 bytes): count.W
 // ITID.L identified.B damaged.B cards 4*L location.L type.B view.W
 // bindOnEquip.W options 5*5B refine.B grade.B.
@@ -103,6 +114,7 @@ MailItem read_item(const In& in, std::size_t at) {
     item.damaged = in.u8(at + 7) != 0;
     for (int c = 0; c < 4; ++c) item.cards[std::size_t(c)] = in.u32(at + 8 + 4 * std::size_t(c));
     item.type = in.u8(at + 28);
+    item.options = read_options(in, at + 33);
     item.refine = in.u8(at + 58);
     item.grade = in.u8(at + 59);
     return item;
@@ -131,7 +143,7 @@ bool MailRefineData::handle(std::span<const std::uint8_t> packet) {
     const In in{packet};
     const auto item_text = [&](std::uint32_t id) {
         auto name = item_name ? item_name(id) : std::string{};
-        return name.empty() ? "item " + std::to_string(id) : name;
+        return name.empty() ? fallback_names::item(id) : name;
     };
     switch (in.u16(0)) {
     // --- RODEX (roBrowserLegacy Engine/MapEngine/Rodex.js) -----------------
@@ -270,6 +282,7 @@ bool MailRefineData::handle(std::span<const std::uint8_t> packet) {
         item.identified = in.u8(12) != 0;
         item.damaged = in.u8(13) != 0;
         for (int c = 0; c < 4; ++c) item.cards[std::size_t(c)] = in.u32(14 + 4 * std::size_t(c));
+        item.options = read_options(in, 30);
         item.refine = in.u8(62);
         item.grade = in.u8(63);
         draft.weight = in.u16(55);
@@ -338,6 +351,7 @@ bool MailRefineData::handle(std::span<const std::uint8_t> packet) {
             refine_state.blessing = in.u8(6);
         }
         ++refine_state.materials_seen;
+        ++refine_lists;
         ++refine_version;
         return true;
     }
@@ -461,6 +475,12 @@ void MailRefineData::refine(std::uint16_t index, std::uint32_t material, std::ui
 void MailRefineData::refine_close() {
     // onRefineClose.
     outbox_.push_back(Out(2, cz_close_refining_ui).b);
+    refine_state = {};
+    ++refine_version;
+}
+
+void MailRefineData::refine_drop() {
+    if (!refine_state.open) return;
     refine_state = {};
     ++refine_version;
 }

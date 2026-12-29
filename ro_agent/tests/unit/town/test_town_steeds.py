@@ -10,6 +10,7 @@ from typing import Any
 import pytest
 from town_fakes import Town
 
+from ro_agent.behavior.rests import Rests
 from ro_agent.behavior.town import steeds
 from ro_agent.config.models import ConfigFile
 from ro_agent.engine.types import ActionKind, RunState, SkillState, SkillTarget
@@ -85,6 +86,38 @@ async def test_a_hunter_gets_a_falcon_in_the_house_of_another_town() -> None:
     assert town.state is RunState.RUNNING, town.why
 
 
+def _hunter(zeny: int, skills: dict[int, int], mounts: tuple[str, ...] = ()) -> Any:
+    """Said for the player, too: seen by the owner, a hunter without a falcon and not a word about it."""
+    said: list[str] = []
+    town = SimpleNamespace(job=None, unrented=Rests())
+    return SimpleNamespace(
+        me=SimpleNamespace(job_id=HUNTER, mounts=mounts, falcon=False, warg=False, zeny=zeny),
+        now=0,
+        memory=SimpleNamespace(quest=SimpleNamespace(job="", job_name=""), town=town),
+        frame=SimpleNamespace(
+            skills=[SkillState(i, level, SkillTarget.PASSIVE, str(i), 0, 0, 0) for i, level in skills.items()], bag=()
+        ),
+        config=ConfigFile(),
+        skip=lambda label, reason, _source=None: said.append(f"{label}：{reason}"),
+        said=said,
+    )
+
+
+def test_falconry_alone_is_enough_for_a_falcon(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setattr(steeds.goods, "budget", lambda s: s.me.zeny)
+    assert steeds.wanted(_hunter(5_000, {FALCONRY: 1})) is steeds.FALCON
+    # It flies beside whatever one rides.
+    assert steeds.wanted(_hunter(5_000, {FALCONRY: 1}, ("商城坐騎",))) is steeds.FALCON
+    assert steeds.wanted(_hunter(5_000, {FALCONRY: 1}, ("騎狼",))) is None
+
+
+def test_the_player_is_told_why_there_is_no_falcon_yet(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setattr(steeds.goods, "budget", lambda s: s.me.zeny)
+    poor, ignorant = _hunter(4_999, {FALCONRY: 1}), _hunter(60_000, {BLITZ_BEAT: 5})
+    assert steeds.wanted(poor) is None and "4,999" in poor.said[0] and "5,000" in poor.said[0]
+    assert steeds.wanted(ignorant) is None and "馴鷹術" in ignorant.said[0]
+
+
 async def test_the_way_back_from_there_is_bought_before_setting_out() -> None:
     """Seen live: a hunter without a wing walked home from Hugel for minutes."""
     bird = Npc(602, "獵鷹管理員", "hu_in01", (381, 304), breeder("租獵鷹", _bird))
@@ -110,10 +143,10 @@ async def test_the_way_back_from_there_is_bought_before_setting_out() -> None:
     [
         (KNIGHT, {RIDING: 1, CAVALIER: 4}),
         (KNIGHT, {CAVALIER: 5}),
-        (HUNTER, {FALCONRY: 1}),
+        (HUNTER, {BLITZ_BEAT: 5}),
         (HUNTER, {RIDING: 1, CAVALIER: 5}),
     ],
-    ids=["strikes slower on it", "cannot ride", "no skill for the bird", "not his beast"],
+    ids=["strikes slower on it", "cannot ride", "cannot keep a bird", "not his beast"],
 )
 async def test_nobody_goes_for_one_that_is_of_no_use(job: int, skills: dict[int, int]) -> None:
     town = await Town(_rider(job, skills, _peco())).begin()
@@ -150,7 +183,7 @@ def test_a_hunting_quest_is_no_reason_to_go_on_foot() -> None:
     s: Any = SimpleNamespace(
         me=SimpleNamespace(job_id=4060, mounts=(), falcon=False),
         now=0,
-        memory=SimpleNamespace(quest=quest, town=SimpleNamespace(job=None, unrented={})),
+        memory=SimpleNamespace(quest=quest, town=SimpleNamespace(job=None, unrented=Rests())),
         profile=SimpleNamespace(is_aside=lambda name: name == "hunt"),
         frame=SimpleNamespace(skills=skills),
         config=ConfigFile(),

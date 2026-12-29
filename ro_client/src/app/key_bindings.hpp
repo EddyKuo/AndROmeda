@@ -18,10 +18,10 @@ class Preferences;
 // the initial one of its shortcut, and drops an initial combination whose
 // shortcut was moved elsewhere.
 struct KeyCombo {
-    SDL_Keycode key = 0; // 0: not bound (ShortCutOption.js: Escape clears a binding, shown "N/A")
+    SDL_Keycode key = 0; // 0: not bound (ShortCutOption.js: Escape clears a binding, shown 無)
     bool alt = false, ctrl = false, shift = false;
     bool operator==(const KeyCombo&) const = default;
-    // "Alt + E", "Ctrl + Tab", "F1", "N/A".
+    // "Alt + E", "Ctrl + Tab", "F1", 無.
     [[nodiscard]] std::string label() const;
     // The preferences form: "Alt+E", "" for not bound; parse() reads it back.
     [[nodiscard]] std::string text() const;

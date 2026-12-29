@@ -2,17 +2,20 @@
 // pc_additem goes through Game API Inventory.Give: a stackable item in one call, other items one by one
 // until one fails (rathena script.cpp:7721-7744).
 // The item_db Stack.Inventory limit is checked inside pc_additem (InventoryOps.Add).
-// Left out: getitembound, pet eggs (pet_create_egg).
+// Left out: pet eggs (pet_create_egg).
 using RoServer.GameApi;
 using RoServer.Scripting.Rathena;
 using RoServer.Scripting.Runtime;
 
 namespace RoServer.Scripting.Commands;
 
-/// <summary>getitem &lt;item id&gt;|"&lt;item name&gt;",&lt;amount&gt;{,&lt;account ID&gt;};</summary>
+/// <summary>
+/// getitem &lt;item id&gt;|"&lt;item name&gt;",&lt;amount&gt;{,&lt;account ID&gt;}; and
+/// getitembound with &lt;bound type&gt; before the account id.
+/// </summary>
 public sealed class Getitem : IScriptCommand
 {
-    public IReadOnlyList<string> Names { get; } = ["getitem"];
+    public IReadOnlyList<string> Names { get; } = ["getitem", "getitembound"];
 
     public bool Run(ScriptState st)
     {
@@ -44,7 +47,19 @@ public sealed class Getitem : IScriptCommand
         var amount = st.GetNum(3);
         if (amount <= 0) return true; // return if amount <=0, skip the useles iteration
 
-        var cid = NpcCommand.AccountArg(st, h, 4);
+        var aidPos = 4;
+        var bound = 0;
+        if (st.FuncName == "getitembound")
+        {
+            aidPos = 5;
+            bound = st.GetNum(4);
+            if (bound is < 0 or > 4) // BOUND_NONE .. BOUND_MAX
+            {
+                h.Log($"script_getitembound: Not a correct bound type! Type={bound}");
+                return false;
+            }
+        }
+        var cid = NpcCommand.AccountArg(st, h, aidPos);
         if (cid == 0) return true; // no target
         // Check if it's stackable.
         var stackable = h.Api.Inventory.ItemInfo(ctx, nameid) is not { Ok: true, Value: { Stackable: false } };
@@ -52,7 +67,9 @@ public sealed class Getitem : IScriptCommand
         var give = new CallContext(Caller.Npc(st.Oid), cid);
         for (var i = 0; i < amount; i += getCount)
         {
-            var r = h.Api.Inventory.Give(give, new ItemAmount(nameid, getCount));
+            var r = bound == 0
+                ? h.Api.Inventory.Give(give, new ItemAmount(nameid, getCount))
+                : h.Api.Unit.GiveItem(give, new ItemGrant(nameid, getCount, Bound: bound));
             if (!r.Ok)
             {
                 h.Log($"buildin_getitem: Failed to add the item to player ({r.Code}).");

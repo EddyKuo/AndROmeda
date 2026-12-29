@@ -12,36 +12,47 @@ means the same here and in ro_agent's own offline catalog
 
 The facts come from the server's own tables (rathena db/re, db/import
 overrides), the Chinese names from the project's tables in --tables:
-skill_list.tsv, twro_text.tsv (mob rows), ui_partials.tsv (item rows) and
-world_info.tsv (map rows). A missing table only leaves its names out.
+appearance_db.json (skills, status icons), skill_list.tsv, twro_text.tsv (mob rows), ui_partials.tsv (item rows) and
+world_info.tsv (map rows). What twRO has no Chinese for is called by our own names (tools/twro_text/own_names.py).
+A status is called what twRO writes over its icon first, then what the skill that gives it is called.
+A name in a control file must mean one skill and one status, so a monster's "暴風雪" is written "暴風雪(魔物)" here, a
+mercenary's "二連矢(傭兵)", and the second status of one name "撒水祈福(2)"; the client shows them as twRO does. When a table nothing is made: a catalog without
+its names looks like a whole one, and what the settings name in Chinese is then
+not found. --allow-missing makes it all the same.
 
 Output lines (tab separated, "?" unknown, lists by level with commas):
   version  <12 hex digits of the content>
   item     id aegis name category weight slots price
   mob      id aegis name level race size element element_level boss
   skill    id aegis name target max_level range hp_cost ap_cost splash
-  status   efst symbol name            (several rows: several names)
+  status   efst symbol name            (several rows: several names; the first is the one to show)
   map      key name
   petfood  monster item
   homfood  homunculus class item
   unit     ground unit type skill      (only where one skill has the type)
 
-usage: build_agent_catalog.py --rathena upstream/rathena --tables dist/data/tables > build/agent_catalog.tsv
+usage: build_agent_catalog.py --rathena upstream/rathena --tables build > build/agent_catalog.tsv
+(not dist/data/tables: skill_list.tsv is not installed there)
 """
 
 import argparse
 import hashlib
+import json
 import pathlib
 import re
 import sys
+import unicodedata
 
-ITEM_FILES = ["db/re/item_db_usable.yml", "db/re/item_db_equip.yml", "db/re/item_db_etc.yml", "db/import/item_db.yml"]
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1] / "twro_text"))
+import own_names  # noqa: E402
+
 MOB_FILES = ["db/re/mob_db.yml", "db/import/mob_db.yml"]
 SKILL_FILES = ["db/re/skill_db.yml", "db/import/skill_db.yml"]
 ELEMENTS = ["Neutral", "Water", "Earth", "Fire", "Wind", "Poison", "Holy", "Dark", "Ghost", "Undead"]
 RACES = ["Formless", "Undead", "Brute", "Plant", "Insect", "Fish", "Demon", "Demihuman", "Angel", "Dragon",
          "Player_Human", "Player_Doram"]
 SIZES = ["Small", "Medium", "Large"]
+TABLES = ["appearance_db.json", "skill_list.tsv", "twro_text.tsv", "ui_partials.tsv", "world_info.tsv"]
 CATEGORIES = {
     "healing": "healing", "usable": "usable", "delayconsume": "usable", "cash": "usable", "etc": "material",
     "armor": "equipment", "weapon": "equipment", "shadowgear": "equipment", "petarmor": "equipment",
@@ -160,21 +171,98 @@ def clean(text):
     return re.sub(r"\s+", " ", text).strip()
 
 
-def build(rathena, tables):
+def plain(title):
+    """A name of the client's skill and status tables without the English behind it: "霸體(Endure)"."""
+    title = re.sub(r"\s*\([^()]*[A-Za-z][^()]*\)\s*$", "", clean(title))
+    title = re.sub(r"\($", "", title)
+    return (title if "(" in title else title.removesuffix(")")).strip()
+
+
+def shown_names(tables):
+    """Skill and status names as the client shows them, by number."""
+    path = tables / "appearance_db.json"
+    if not path.exists():
+        return {}, {}
+    data = json.loads(path.read_text(encoding="utf-8"))
+    return tuple({row["id"]: own_names.better(plain(row["name"]), None) for row in data.get(kind, [])}
+                 for kind in ("skills", "statuses"))
+
+
+def folded(name):
+    """Two names that ro-agent takes for one (ro_agent/src/ro_agent/config/catalog.py, fold)."""
+    return re.sub(r"\s+", "", unicodedata.normalize("NFKC", name)).casefold()
+
+
+def apart(name, mark, taken):
+    """The name, with a mark and if need be a number behind it when it is taken already; it is taken afterwards."""
+    tries = [name, f"{name}({mark})" if mark else f"{name}(2)"]
+    while folded(tries[-1]) in taken:
+        tries.append(f"{name}({mark}{len(tries)})" if mark else f"{name}({len(tries) + 1})")
+    found = next(text for text in tries if folded(text) not in taken)
+    taken.add(folded(found))
+    return found
+
+
+def skill_marks(aegis):
+    """Whose skill it is that has the name of a player's: a monster's, a mercenary's, or a part of the skill itself."""
+    owner = aegis.split("_")[0]
+    return "魔物" if owner == "NPC" else "傭兵" if owner in ("MER", "MA", "MS", "ML") else "連動"
+
+
+def name_skills(skills, listed, titles):
+    """Skill number -> name. ``listed``: those players learn (skill_list.tsv), which keep their names as they are."""
+    names = {number: own_names.better(name, titles.get(number)) for number, name in listed.items()}
+    taken = {folded(name) for name in names.values() if name}
+    left = [(skill_marks(aegis), number) for number, aegis in skills.items() if not names.get(number) and titles.get(number)]
+    for mark, number in sorted(left, key=lambda one: (one[0] != "連動", one[1])):
+        names[number] = apart(titles[number], mark, taken)
+    return names
+
+
+def status_rows(numbers, titles, by_skill, ours):
+    """(number, symbol, name) of every status: first twRO's title of its icon, then the skills that give it and the
+    usual words for the states, then ours when nothing else is Chinese."""
     rows = []
-    skill_names = {int(c[2]): clean(c[4]) for c in table(tables / "skill_list.tsv") if c[2].isdigit()}
+    owners = {}
+    for symbol, names in by_skill.items():
+        for name in names:
+            owners.setdefault(folded(name), set()).add(symbol)
+    taken = set()
+    for symbol, number in numbers.items():
+        if number < 0:  # EFST_BLANK: no status
+            continue
+        names, title = by_skill.get(symbol, []), titles.get(number, "")
+        if not own_names.CHINESE.search(title) and not names:
+            title = ours.get(number, title)
+        if title and symbol not in owners.get(folded(title), ()):
+            names = [apart(title, "", taken | owners.keys()), *names]
+            taken.add(folded(names[0]))
+        elif title:
+            names = [title, *names]
+        names = list(dict.fromkeys(names)) or [""]
+        rows += [(number, symbol, name) for name in names]
+    return sorted(rows, key=lambda row: row[0])
+
+
+def build(rathena, tables):
+    from agent_items import asks, items, own  # here: whoever only wants to know how far a skill reaches has no YAML
+
+    rows = []
+    skill_titles, status_titles = shown_names(tables)
+    listed = {int(c[2]): clean(c[4]) for c in table(tables / "skill_list.tsv") if c[2].isdigit()}
     mob_names = {int(c[1]): clean(c[2]) for c in table(tables / "twro_text.tsv", "mob")}
     item_names = {int(c[1]): clean(c[3]) for c in table(tables / "ui_partials.tsv", "item")}
     map_names = {c[1]: clean(c[2]) for c in table(tables / "world_info.tsv", "map")}
 
-    items = merged(rathena, ITEM_FILES)
     item_ids = {}
-    for key, r in sorted(items.items(), key=lambda pair: int(pair[0])):
+    ours = {r["Id"] for r in own()}
+    for number, r in items(rathena).items():
+        if number in ours and number not in item_names:
+            continue  # an item that only our server has; the client cannot show it either
         category = CATEGORIES[r.get("Type", "Etc").lower()]
-        price = int(r["Buy"]) if "Buy" in r else int(r.get("Sell", 0)) * 2
-        item_ids[r["AegisName"].lower()] = int(key)
-        rows.append(("item", key, r["AegisName"], item_names.get(int(key), ""), category, r.get("Weight", 0),
-                     r.get("Slots", 0), price))
+        item_ids[r["AegisName"].lower()] = number
+        rows.append(("item", number, r["AegisName"], item_names.get(number, ""), category, r.get("Weight", 0),
+                     r.get("Slots", 0), asks(r)))
 
     mobs = merged(rathena, MOB_FILES)
     mob_ids = {}
@@ -188,6 +276,7 @@ def build(rathena, tables):
 
     unit_types = enum_values(rathena / "src/map/skill.hpp", "enum e_skill_unit_id :", "UNT_")
     skills = merged(rathena, SKILL_FILES)
+    skill_names = name_skills({int(key): r["Name"] for key, r in skills.items()}, listed, skill_titles)
     units, statuses = {}, {}
     icons = {r["Status"].lower(): r["Icon"] for r in records(rathena / "db/re/status.yml", "Status") if "Icon" in r}
     for key, r in sorted(skills.items(), key=lambda pair: int(pair[0])):
@@ -206,16 +295,15 @@ def build(rathena, tables):
             elif inside and (match := re.match(r"^      (?:Alternate)?Id: *(\w+)", line)):
                 units.setdefault(unit_types[f"UNT_{match[1].upper()}"], set()).add(int(key))
         icon = icons.get(r.get("Status", "").lower())
-        if icon and name:
-            statuses.setdefault((icon, name))
+        if icon and name and not r["Name"].startswith("NPC_"):  # "抓傷" is no word for bleeding
+            statuses.setdefault(icon, []).append((int(key) not in listed, name))
 
     numbers = enum_values(rathena / "src/map/status.hpp", "enum efst_type", "EFST_")
     for name, icon in STATES.items():
-        statuses.setdefault((icon, name))
-    named = {icon for icon, _ in statuses}
-    found = [(numbers[icon], icon, name) for icon, name in statuses if icon in numbers]
-    found += [(number, icon, "") for icon, number in numbers.items() if icon not in named and number >= 0]
-    rows += [("status", *row) for row in sorted(found, key=lambda row: row[0])]
+        statuses.setdefault(icon, []).append((True, name))
+    # What players learn comes first: it is the name to show where twRO has no title.
+    by_skill = {icon: [name for _, name in sorted(names, key=lambda one: one[0])] for icon, names in statuses.items()}
+    rows += [("status", *row) for row in status_rows(numbers, status_titles, by_skill, own_names.own("statusname"))]
 
     keys = []
     for line in (rathena / "db/map_index.txt").read_text(encoding="utf-8").splitlines():
@@ -241,7 +329,11 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--rathena", required=True, type=pathlib.Path)
     parser.add_argument("--tables", required=True, type=pathlib.Path)
+    parser.add_argument("--allow-missing", action="store_true", help="leave the names of a missing table out")
     args = parser.parse_args()
+    missing = [name for name in TABLES if not (args.tables / name).exists()]
+    if missing and not args.allow_missing:
+        raise SystemExit(f"{args.tables}: no {', '.join(missing)}; nothing is made. Is --tables the build folder?")
     body = "".join("\t".join(map(str, row)) + "\n" for row in build(args.rathena, args.tables))
     digest = hashlib.sha256(body.encode()).hexdigest()[:12]
     out = f"# tools/datagen/build_agent_catalog.py\nversion\t{digest}\n{body}"

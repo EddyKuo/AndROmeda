@@ -16,7 +16,7 @@
 //
 // Coverage (Monk, job 15):
 //   MO_IRONHAND          done (WeaponAttack.AddMastery)
-//   MO_SPIRITSRECOVERY   left out (sitting HP/SP regen: the regen loop has no skill regen yet)
+//   MO_SPIRITSRECOVERY   done (Status/NaturalHeal.cs)
 //   MO_CALLSPIRITS       done (SC_RAISINGDRAGON is a third-job status)
 //   MO_ABSORBSPIRITS     done (players: spheres x7 SP; monsters 20%: 2 SP per level; mob_target not ported)
 //   MO_TRIPLEATTACK      done (Renewal 30% on a normal attack, then the combo window)
@@ -26,7 +26,7 @@
 //   MO_FINGEROFFENSIVE   done (finger_offensive_type 0: one hit of all spheres used)
 //   MO_STEELBODY         done (SC_STEELBODY: Renewal damage / 10, speed 200, ASPD -25)
 //   MO_BLADESTOP         done (SC_BLADESTOP_WAIT, both units locked, ZC_BLADESTOP, the skills each level allows)
-//   MO_EXPLOSIONSPIRITS  done (SC_EXPLOSIONSPIRITS: CRI +7.5+2.5*lv; the doubled SP regen tick is not ported)
+//   MO_EXPLOSIONSPIRITS  done (SC_EXPLOSIONSPIRITS: CRI +7.5+2.5*lv; the SP regen tick is in Status/NaturalHeal.cs)
 //   MO_EXTREMITYFIST     done (SP to 0, 3-cell dash, +100% with more than 5 spheres; SC_EXTREMITYFIST blocks SP regen
 //                        only where the regen loop checks it: not ported)
 //   MO_CHAINCOMBO        done (combo after Triple Attack or under Blade Stop, knuckle doubles)
@@ -472,6 +472,36 @@ public static class MonkSkills
         }
     }
 
+    /// <summary>
+    /// Asura Strike whose cast ended on nothing (the target died, left or hid): the spheres and all SP are gone and the monk
+    /// moves all the same, except when a Blinding Mist on the monk was the reason.
+    /// </summary>
+    // Ported from rathena src/map/skill.cpp:5189-5222 (commit 1c33058), GPL-3.0
+    public static void AsuraFailed(MapInstance map, Player sd, SkillData s, int lv, Unit? target, long tick)
+    {
+        if (sd.IsDead || sd.Sc.Has(ProfessorSc.FogWall)) return;
+        UnitSkill.Consume(map, sd, s, lv, 1);
+        sd.Character.Sp = 0;
+        EnterSequence.Par(sd, Sp.Sp_, 0);
+        StatusChange.ScStart1(map, sd, sd, MonkSc.ExtremityFist, 100, lv, UnitSkill.Time(map, s.Id, lv));
+        StatusChange.End(map, sd, MonkSc.ExplosionSpirits);
+        StatusChange.End(map, sd, MonkSc.BladeStop);
+        if (target is null || target.Map != map) return;
+        AsuraDash(map, sd, SkillUnits.CalcDir(sd.X, sd.Y, target.X, target.Y)); //Move character to target anyway.
+        UnitSkill.Damage(map, sd, target, tick, sd.Status.Amotion, 0, 0, 1, s.Id, lv, DamageType.Splash);
+    }
+
+    /// <summary>Move 3 cells (From Caster) in the direction of the target.</summary>
+    private static void AsuraDash(MapInstance map, Unit src, int dir)
+    {
+        const int i = 3;
+        var x = dir is > 0 and < 4 ? -i : dir > 4 ? i : 0;
+        var y = dir is > 2 and < 6 ? -i : dir == 7 || dir < 2 ? i : 0;
+        if (!Knockback.MovePos(map, src, src.X + x, src.Y + y, true, true)) return;
+        Knockback.Blown(map, src);
+        if (src is Player bp) SpiritBalls.Send(map, bp);
+    }
+
     public sealed class AsuraStrike() : WeaponSkillImpl(SkillIds.MO_EXTREMITYFIST)
     {
         public override void BeforeCast(MapInstance map, Unit src, Unit target, int lv, ref int casttime)
@@ -481,7 +511,6 @@ public static class MonkSkills
 
         public override void CastEndDamageId(MapInstance map, Unit src, Unit target, int lv, long tick, int flag)
         {
-            const int i = 3; // move 3 cells (from caster)
             var dir = SkillUnits.CalcDir(src.X, src.Y, target.X, target.Y);
             if (src is Player sd && sd.SkillState.SpiritBallOld > 5) flag |= 1; // RENEWAL: +100% damage
             base.CastEndDamageId(map, src, target, lv, tick, flag);
@@ -493,13 +522,7 @@ public static class MonkSkills
             StatusChange.ScStart1(map, src, src, MonkSc.ExtremityFist, 100, lv, UnitSkill.Time(map, SkillId, lv));
             StatusChange.End(map, src, MonkSc.ExplosionSpirits);
             StatusChange.End(map, src, MonkSc.BladeStop);
-            var x = dir is > 0 and < 4 ? -i : dir > 4 ? i : 0;
-            var y = dir is > 2 and < 6 ? -i : dir == 7 || dir < 2 ? i : 0;
-            if (Knockback.MovePos(map, src, src.X + x, src.Y + y, true, true))
-            {
-                Knockback.Blown(map, src);
-                if (src is Player bp) SpiritBalls.Send(map, bp);
-            }
+            AsuraDash(map, src, dir);
         }
 
         public override void CalculateSkillRatio(BattleUnit src, BattleUnit target, int lv, ref int ratio, int mflag)
@@ -602,7 +625,7 @@ public static class MonkSkills
 
     public sealed class RagingThrust() : WeaponSkillImpl(SkillIds.MO_COMBOFINISH)
     {
-        // SC_GT_ENERGYGAIN is not ported. Soul linked (SL_MONK) it becomes a splash (ragingthrust.cpp:13-23).
+        // Soul linked (SL_MONK) it becomes a splash (ragingthrust.cpp:13-23).
         public override void CastEndDamageId(MapInstance map, Unit src, Unit target, int lv, long tick, int flag)
         {
             if ((flag & 1) == 0 && SoulLinkerSkills.HasSpirit(src, SoulLinkerSkills.SL_MONK))
@@ -611,8 +634,11 @@ public static class MonkSkills
             else base.CastEndDamageId(map, src, target, lv, tick, flag);
         }
 
-        public override void CalculateSkillRatio(BattleUnit src, BattleUnit target, int lv, ref int ratio, int mflag) =>
+        public override void CalculateSkillRatio(BattleUnit src, BattleUnit target, int lv, ref int ratio, int mflag)
+        {
             ratio += 450 + 50 * lv + src.Status.Str;
+            if (src.Unit is { } u) ChampionSkills.EnergyGain(u, ref ratio); // SC_GT_ENERGYGAIN
+        }
     }
 
     public sealed class RagingTrifectaBlow() : WeaponSkillImpl(SkillIds.MO_TRIPLEATTACK)

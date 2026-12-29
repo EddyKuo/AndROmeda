@@ -29,6 +29,8 @@ struct FakeHands final : Hands {
     std::map<std::uint32_t, RoomNow> rooms;
     PartyNow party_;
     ShopNow shop_;
+    RefineNow refine_;
+    std::map<std::uint32_t, int> slots;
     OrderNow order_;
     NavNow nav;
     bool route = true;
@@ -113,6 +115,10 @@ struct FakeHands final : Hands {
     }
     PartyNow party() const override { return party_; }
     ShopNow shop() const override { return shop_; }
+    RefineNow refine() const override { return refine_; }
+    std::optional<int> item_slots(std::uint32_t id) const override {
+        return slots.contains(id) ? std::optional(slots.at(id)) : std::nullopt;
+    }
     OrderNow order() const override { return order_; }
     NavNow navigation() const override { return nav; }
     bool route_exists(const std::string&, int, int, std::int64_t) const override { return route; }
@@ -238,6 +244,20 @@ struct FakeHands final : Hands {
         for (const auto& o : orders) note("sell " + std::to_string(o.index) + "x" + std::to_string(o.amount));
     }
     void shop_close() override { note("shop close"); }
+    void barter_buy(const std::vector<std::pair<std::uint32_t, std::uint32_t>>& rows) override {
+        for (const auto& [row, amount] : rows) note("barter row " + std::to_string(row) + "x" + std::to_string(amount));
+    }
+    void refine_put(std::uint16_t i) override { note("refine put " + std::to_string(i)); }
+    void refine_do(std::uint16_t i, std::uint32_t material, int blessings) override {
+        note("refine " + std::to_string(i) + " with " + std::to_string(material) + (blessings ? " and blessings " + std::to_string(blessings) : ""));
+    }
+    void refine_close() override {
+        refine_ = {};
+        note("refine close");
+    }
+    void insert_card(std::uint16_t card, std::uint16_t gear) override {
+        note("card " + std::to_string(card) + " into " + std::to_string(gear));
+    }
     void move_item(Move way, std::uint16_t i, std::uint32_t n) override {
         note("move " + std::to_string(int(way)) + " " + std::to_string(i) + "x" + std::to_string(n));
     }

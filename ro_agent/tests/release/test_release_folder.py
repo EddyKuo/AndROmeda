@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import itertools
 import json
 import re
 import shutil
@@ -11,10 +12,10 @@ import pytest
 import release
 from release import PLUGIN_ID, ReleaseError, differences, install, roll_back
 
+from ro_agent import PLUGIN_ID as INSIDE
 from ro_agent.behavior.login import ALL
-from ro_agent.config import reference, validate
+from ro_agent.config import needs, reference
 from ro_agent.home import README, STARTER, Home, prepare
-from ro_agent.launch import PLUGIN_ID as LAUNCHED
 
 PRESETS = Path(__file__).parents[2] / "presets"
 # What install makes itself, beside the program.
@@ -156,6 +157,78 @@ def test_a_program_that_runs_is_not_half_replaced(tmp_path: Path, used: Home, mo
     assert snapshot(used.folder) == before
 
 
+def refuses(monkeypatch: pytest.MonkeyPatch, *turns: int) -> None:
+    """Windows says no to these renames, counted from 1, as when a virus scanner looks at the folder."""
+    real, count = Path.replace, itertools.count(1)
+
+    def replace(self: Path, target: Path) -> Path:
+        if next(count) in turns:
+            raise PermissionError(13, "存取被拒")
+        return real(self, target)
+
+    monkeypatch.setattr(Path, "replace", replace)
+
+
+def versions(home: Home) -> list[str]:
+    """Those that are there, wherever they lie."""
+    return sorted(path.read_text(encoding="utf-8")[-5:] for path in home.plugins.rglob("ro_agent.exe"))
+
+
+@pytest.mark.parametrize("turn", [1, 2, 3])
+def test_a_rollback_that_is_refused_changes_nothing(
+    tmp_path: Path, home: Home, monkeypatch: pytest.MonkeyPatch, turn: int
+) -> None:
+    for number in ("1", "2"):
+        install(make_release(tmp_path / number, f"{number}.0.0"), home.folder)
+    before = snapshot(home.folder)
+    with monkeypatch.context() as patch:
+        refuses(patch, turn)
+        with pytest.raises(ReleaseError, match="先關閉遊戲"):
+            roll_back(home.folder)
+    assert snapshot(home.folder) == before
+    roll_back(home.folder)
+    assert (home.plugins / PLUGIN_ID / "ro_agent.exe").read_text(encoding="utf-8") == "program 1.0.0"
+
+
+def test_the_only_version_is_never_deleted(tmp_path: Path, home: Home, monkeypatch: pytest.MonkeyPatch) -> None:
+    for number in ("1", "2"):
+        install(make_release(tmp_path / number, f"{number}.0.0"), home.folder)
+    there = home.plugins / PLUGIN_ID
+    # What is left when an install was ended in the middle.
+    shutil.rmtree(there)
+    with monkeypatch.context() as patch:
+        refuses(patch, 1)
+        with pytest.raises(ReleaseError, match="先關閉遊戲"):
+            roll_back(home.folder)
+    assert versions(home) == ["1.0.0"]
+    roll_back(home.folder)
+    assert (there / "ro_agent.exe").read_text(encoding="utf-8") == "program 1.0.0"
+
+
+@pytest.mark.parametrize("turns", [(2, 3), (3, 4), (3, 5)])
+def test_what_cannot_be_put_back_is_named_and_kept(
+    tmp_path: Path, home: Home, monkeypatch: pytest.MonkeyPatch, turns: tuple[int, ...]
+) -> None:
+    for number in ("1", "2"):
+        install(make_release(tmp_path / number, f"{number}.0.0"), home.folder)
+    refuses(monkeypatch, *turns)
+    with pytest.raises(ReleaseError, match="沒有刪掉任何東西") as caught:
+        roll_back(home.folder)
+    assert versions(home) == ["1.0.0", "2.0.0"]
+    assert str(home.plugins / ".previous") in str(caught.value)
+
+
+def test_a_first_install_that_is_refused_is_told_in_words(
+    tmp_path: Path, home: Home, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    new = make_release(tmp_path / "1", "1.0.0")
+    with monkeypatch.context() as patch:
+        refuses(patch, 1)
+        with pytest.raises(ReleaseError, match="先關閉遊戲"):
+            install(new, home.folder)
+    assert install(new, home.folder) == []
+
+
 def test_a_first_install_that_failed_can_be_done_again(
     tmp_path: Path, home: Home, monkeypatch: pytest.MonkeyPatch
 ) -> None:
@@ -247,13 +320,14 @@ def test_the_zip_is_a_whole_folder_to_start_from(tmp_path: Path) -> None:
 
 def test_the_manifest_asks_for_all_that_the_settings_can_need() -> None:
     manifest = json.loads((Path(release.__file__).parent / "plugin.json").read_text(encoding="utf-8"))
-    assert manifest["id"] == PLUGIN_ID == LAUNCHED
+    assert manifest["id"] == PLUGIN_ID == INSIDE
     assert manifest["args"] == ["--host-stdin"]
     assert manifest["default_enabled"] is False and manifest["default_mode"] == "observe"
     must, may = manifest["permissions"], manifest["optional_permissions"]
-    asked = {*must, *may}
-    assert len(asked) == len(must) + len(may)
-    source = Path(validate.__file__).read_text(encoding="utf-8")
+    newer = manifest["newer_permissions"]
+    asked = {*must, *may, *newer}
+    assert len(asked) == len(must) + len(may) + len(newer)
+    source = Path(needs.__file__).read_text(encoding="utf-8")
     needed = set(re.findall(r'"((?:act|read|query|control)\.[a-z_.]+)"', source))
     assert needed and needed <= asked and asked >= ALL
     # Whatever sends something is for the player to allow one by one.

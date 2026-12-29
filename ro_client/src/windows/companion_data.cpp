@@ -184,10 +184,10 @@ bool CompanionData::handle(std::span<const std::uint8_t> packet) {
         const bool on = in.u32(6) != 0;
         if (type == config_pet_autofeed) {
             pet_autofeed = on;
-            notice(on ? "開放自動餵食 On" : "開放自動餵食 Off"); // msgstringtable 2579 / 2580
+            notice(on ? "開啟自動餵食" : "關閉自動餵食"); // msgstringtable 2579 / 2580
         } else if (type == config_homun_autofeed) {
             homun_autofeed = on;
-            notice(on ? "生命體主動吃飼料 On" : "生命體主動吃飼料 Off"); // msgstringtable 3282 / 3283
+            notice(on ? "生命體自動吃飼料：開" : "生命體自動吃飼料：關"); // msgstringtable 3282 / 3283
         } else {
             return false; // equipment window, call, costumes: not handled here
         }

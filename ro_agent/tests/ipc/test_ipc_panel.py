@@ -34,13 +34,15 @@ class Desk:
         self.view = DashboardView(SourceKind.LIVE, Mode.OBSERVE, RunState.READY, "等待開始", "弓手練功")
         self.view = replace(self.view, self=SelfState(hp=10, max_hp=100))
         self.posted: list[tuple[CommandKind, str | None]] = []
-        self.names = ("弓手練功", "打寶")
+        self.names: tuple[str, ...] = ("弓手練功", "打寶")
+        self.told: list[str] = []
         self.panel = ClientPanel(
             link.session,
             self.post,
             lambda: self.view,
             profiles=lambda: self.names,
             locked=locked,
+            tell=self.told.append,
             period_sec=0.02,
         )
 
@@ -155,8 +157,8 @@ async def test_a_word_it_does_not_know_is_answered(host: FakeHost, desk: Desk, m
     monkeypatch.setattr("ro_agent.ipc.panel.NOTICE_SEC", 0.2)
     await soon(lambda: host.panels.get("main", {}).get("revision"))
     host.event("LocalCommand", name="agent", args=["dance"])
-    await soon(lambda: "/agent start" in str(host.panels["main"]["rows"]))
-    await soon(lambda: "/agent start" not in str(host.panels["main"]["rows"]))
+    await soon(lambda: "start（開始）" in str(host.panels["main"]["rows"]))
+    await soon(lambda: "start（開始）" not in str(host.panels["main"]["rows"]))
     assert not desk.posted
 
 
@@ -190,6 +192,64 @@ async def test_reload_lists_the_profiles_anew(host: FakeHost, desk: Desk) -> Non
     host.event("LocalCommand", name="agent", args=["reload"])
     await soon(lambda: "新方案" in str(host.panels["main"]["controls"]))
     assert desk.posted == [(CommandKind.RELOAD, None)]
+
+
+def options(host: FakeHost) -> list[str]:
+    controls = host.panels.get("main", {}).get("controls", ())
+    return next((control["options"] for control in controls if control["id"] == "profile"), [])
+
+
+async def test_a_name_that_the_game_does_not_take_costs_not_the_whole_panel(host: FakeHost, link: LiveLink) -> None:
+    desk = Desk(link)
+    long, unseen = "長" * 33, "看不\u200b見"
+    desk.names = ("弓手練功", long, unseen)
+    await desk.panel.start()
+    await soon(lambda: host.panels.get("main", {}).get("revision"))
+    assert options(host)[0] == "弓手練功" and long not in options(host) and unseen not in options(host)
+    assert len(desk.told) == 1 and long in desk.told[0]
+    # Once is enough, also when the panel is made anew.
+    host.event("LocalCommand", name="agent", args=["reload"])
+    await soon(lambda: len(host.asked("ui.register_panel")) == 2)
+    assert len(desk.told) == 1
+    await desk.panel.close()
+
+
+async def test_with_more_plans_than_fit_the_one_in_use_is_there(host: FakeHost, link: LiveLink) -> None:
+    desk = Desk(link)
+    desk.names = tuple(f"方案{number}" for number in range(70))
+    desk.view = replace(desk.view, profile_name="方案69")
+    await desk.panel.start()
+    await soon(lambda: host.panels.get("main", {}).get("revision"))
+    shown = options(host)
+    assert len(shown) == 64 and shown[:62] == list(desk.names[:62]) and shown[62] == "方案69"
+    assert "7 個" in shown[63]
+    assert host.panels["main"]["values"]["profile"] == "方案69"
+
+    # The last row is no plan.
+    host.press("profile", shown[63], revision=host.panels["main"]["revision"])
+    await soon(lambda: "F5" in str(host.panels["main"]["rows"]))
+    assert desk.posted == []
+    host.press("profile", "方案3", revision=host.panels["main"]["revision"])
+    await soon(lambda: desk.posted)
+    assert desk.posted == [(CommandKind.SELECT_PROFILE, "方案3")]
+
+    # Chosen in the console: it takes the place of the other.
+    desk.view = replace(desk.view, profile_name="方案66")
+    await soon(lambda: "方案66" in options(host))
+    await soon(lambda: host.panels["main"].get("values", {}).get("profile") == "方案66")
+    asked = len(host.asked("ui.register_panel"))
+    await asyncio.sleep(0.1)
+    assert len(host.asked("ui.register_panel")) == asked == 2
+    await desk.panel.close()
+
+
+async def test_a_panel_that_the_game_refuses_is_told(host: FakeHost, link: LiveLink) -> None:
+    host.fail("ui.register_panel", "InvalidParams", "title must be text")
+    desk = Desk(link)
+    await desk.panel.start()
+    await soon(lambda: desk.told)
+    assert desk.told[0] == "遊戲裡的面板或快捷指令不能用：參數不正確"
+    await desk.panel.close()
 
 
 async def test_commands_and_the_key(host: FakeHost, desk: Desk) -> None:

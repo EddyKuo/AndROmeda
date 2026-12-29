@@ -27,7 +27,7 @@ def checks(s: Situation, skill_id: int) -> Iterator[Check]:
     settings = s.config.mount_and_mech
     if settings.min_fuel and skill_id in FUEL_SKILLS:
         left = amount_of(s.frame, item_key(FUEL))
-        text = "燃料數量未知" if left is None else f"魔導機甲燃料剩 {left} 個，少於 {settings.min_fuel}"
+        text = "燃料數量未知" if left is None else f"魔導機甲燃料剩 {left:,} 個，少於 {settings.min_fuel:,}"
         yield Check("skill", None if left is None else left >= settings.min_fuel, text)
     if settings.pause_heat_skills_when_overheated and skill_id in HEAT_SKILLS:
         on = s.me.statuses

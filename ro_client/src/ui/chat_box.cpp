@@ -1,5 +1,7 @@
 #include "ui/chat_box.hpp"
 
+#include "locale/message_texts.hpp"
+
 #include "ui/chat_wrap.hpp"
 
 #include <algorithm>
@@ -163,7 +165,7 @@ const ro::RasterImage& ChatBox::image(const TextRenderer& text) {
     if (typing) {
         text_left(out, text.render("> " + input_ + "|", 13, white), pad, box_h - 5);
     } else {
-        text_left(out, text.render("Enter 開始輸入（/w 名字 訊息 = 密語）", 12, dim), pad, box_h - 6);
+        text_left(out, text.render("Enter 開始輸入（/w 名字 訊息：悄悄話）", 12, dim), pad, box_h - 6);
     }
     frame(out, 0, 0, box_w, box_h, ro::Rgba{80, 88, 108, 200});
     return image_;
@@ -197,7 +199,8 @@ std::vector<std::string> read_message_table(std::string_view csv) {
         if (end == std::string_view::npos) end = csv.size();
         const auto line = csv.substr(start, end - start);
         const auto comma = line.find(',');
-        rows.push_back(comma == std::string_view::npos ? std::string{} : base64(line.substr(comma + 1)));
+        rows.push_back(comma == std::string_view::npos ? std::string{}
+                                                        : message_texts::in_chinese(base64(line.substr(comma + 1))));
         start = end + 1;
     }
     return rows;

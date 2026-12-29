@@ -97,7 +97,7 @@ def write_licences(folder: Path) -> None:
     rows = [
         "RO 自動遊玩助手（ro-agent）",
         f"版本 {version()}，GPL-3.0-or-later，全文見 licenses/ro-agent.txt。",
-        "原始碼和 ro_client 在同一個 repo 的 ro_agent/。",
+        "原始碼和 ro_client 放在一起，在 ro_agent/ 資料夾。",
         "",
         "這個資料夾還包含下列軟體，授權全文在 licenses/：",
         "",

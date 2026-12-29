@@ -115,6 +115,16 @@ public static class SummonerSkills
         }
     }
 
+    /// <summary>SC_DORAM_SVSP (Spirit of Land): magic and ranged hits on the Summoner are answered with a Silvervine Stem Spear.</summary>
+    // Ported from rathena src/map/skill.cpp:1788-1793 (commit 1c33058), GPL-3.0
+    public static void SpearCounter(MapInstance map, Unit src, Unit bl, int skillId, int attackType, long tick)
+    {
+        const int bfLong = 0x40;
+        if (bl is not Player sd || sd.IsDead || !sd.Sc.Has(SummonerSc.DoramSvsp) || (attackType & ((int)BattleFlagType.Magic | bfLong)) == 0) return;
+        if (skillId != 0 && map.Data?.Skills.Get(skillId)?.Nk.Contains("NoDamage") == true) return;
+        UnitSkill.CastEndDamageId(map, sd, src, SU_SV_STEMSPEAR, Math.Max(1, SkillTree.Check(sd, SU_SV_STEMSPEAR)), tick, 0);
+    }
+
     /// <summary>SU_SV_STEMSPEAR (silvervinestemspear.cpp).</summary>
     public sealed class StemSpear() : SkillImpl(SU_SV_STEMSPEAR)
     {

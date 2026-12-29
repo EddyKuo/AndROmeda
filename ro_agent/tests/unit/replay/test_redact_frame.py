@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import copy
 import types
 import typing
 from collections.abc import Iterator
@@ -9,10 +10,16 @@ from dataclasses import fields, is_dataclass, replace
 from enum import Enum
 from typing import Any
 
+import pytest
+from pydantic import BaseModel
 from replay_fakes import OWN, make_profile
 
+from ro_agent.config.models import ConfigFile
+from ro_agent.config.profile import LoadedProfile
+from ro_agent.engine.ports import Command, CommandKind
 from ro_agent.engine.types import (
     CharSlot,
+    Decision,
     DialogState,
     Frame,
     HelperState,
@@ -86,7 +93,8 @@ def test_every_text_of_a_frame() -> None:
     frame = filled(Frame, text)
     # The keys of event data and arguments are ours, not the game's.
     events = tuple(replace(e, data={"note": text, "leader": OWN}) for e in frame.events)
-    tickets = tuple(replace(t, args={"label": text, "leader": OWN}) for t in frame.tickets)
+    told = {"label": text, "leader": OWN}
+    tickets = tuple(replace(t, args=told, result=told) for t in frame.tickets)
     # Skill names are the game's own, and what is called like a skill is left alone.
     skills = tuple(replace(skill, name="二連矢") for skill in frame.skills)
     frame = replace(frame, events=events, tickets=tickets, skills=skills)
@@ -96,6 +104,109 @@ def test_every_text_of_a_frame() -> None:
     redactor.profile(make_profile())
     left = {path for path, value in texts(redactor.frame(frame)) if OWN in value}
     assert left == NOT_A_PERSONS
+
+
+def left_in(value: Any) -> set[str]:
+    return {path for path, text in texts(value) if OWN in text}
+
+
+def test_every_text_of_a_decision_and_a_command() -> None:
+    text = f"{OWN}的練功"
+    redactor = Redactor((OWN,))
+    decision = filled(Decision, text)
+    intent = replace(decision.intent, args={"label": text, "leader": OWN})
+    seen = redactor.decision(replace(decision, intent=intent))
+    # A code, a unit, the number of an operation, and what is used up.
+    assert left_in(seen) == {"halt", "target_key", "settled", "intent.cost"}
+    # The plan by the name that the command for it and the settings have, or a replay would not know it again.
+    command = redactor.command(Command(CommandKind.SELECT_PROFILE, f"{text}＠第二段"))
+    settings = redactor.profile(replace(make_profile(), name=text))
+    assert command.arg == f"{SELF}的練功＠第二段" and seen.profile == settings["name"] == f"{SELF}的練功"
+
+
+# Of the settings: maps, NPCs, jobs, items, monsters, skills and the like, by the names the game gives them.
+NAMES_OF_THE_GAME = {
+    "encounter.boss", "encounter.allow_maps", "danger_casts.skills", "danger_casts.defend_skills",
+    "summon_rules.monsters", "combat.auto_ammo", "combat.sit_for_skills", "home",
+    "break_schedule.start", "break_schedule.end",
+    "lock_map.map", "fallback_areas.map", "recovery_items.item", "route.map", "eden_quests.never",
+    "growth_plan.skill_targets.skill", "build", "equip_rules.for_skills", "equip_rules.right_hand",
+    "equip_rules.left_hand", "goal.kill_counts", "goal.collect_items", "goal.stock",
+    "quest_goals.quest", "quest_goals.npc", "quest_goals.options",
+    "job_change.to", "job_change.from_job", "job_change.npc", "job_change.options",
+    *(f"town_service.{key}" for key in (
+        "save_map", "storage_npc", "shop_npc", "more_shops", "goods", "gear_shops", "far_armouries", "repair_npc",
+    )),
+    *(f"auto_use.{key}" for key in (
+        "use", "cast", "never_use", "never_cast", "status", "missing", "friend_missing", "friend_roles", "monsters",
+    )),
+    *(f"{rules}.{key}" for rules in ("buffs", "status_cure_skills", "party_skills", "combo_skills", "attack_skills")
+      for key in (
+        "skill", "when_status_active", "when_status_missing", "monsters", "not_monsters", "target_status_missing",
+        "target_roles",
+    )),
+    "recovery_items.when_status_active", "recovery_items.when_status_missing", "combo_skills.after_skill",
+}  # fmt: skip
+
+
+def words(kind: Any, text: str) -> Any:
+    """Settings as they come out of a file, with ``text`` wherever a text of any kind may be."""
+    origin, args = typing.get_origin(kind), typing.get_args(kind)
+    if origin is typing.Annotated:
+        return words(args[0], text)
+    if origin in (typing.Union, types.UnionType):
+        found = [words(a, text) for a in args if a is not type(None)]
+        return next((one for one in found if one is not None and one != []), None)
+    if origin in (list, tuple):
+        inner = [words(a, text) for a in args if a is not Ellipsis]
+        return [one for one in inner if one is not None]
+    if origin is dict:
+        inner = words(args[1], text)
+        return {text if words(args[0], text) else 1: 1 if inner is None else inner}
+    if isinstance(kind, type) and issubclass(kind, BaseModel):
+        found = {name: words(f.annotation, text) for name, f in kind.model_fields.items()}
+        return {name: one for name, one in found.items() if one not in (None, [], {})}
+    return text if kind is str else None
+
+
+@pytest.mark.parametrize("route", ["one of the player's", "maps"])
+def test_every_text_of_the_settings(monkeypatch: pytest.MonkeyPatch, route: str) -> None:
+    text = f"{OWN}的練功"
+    config = words(ConfigFile, text)
+    config["route"] = [{"map": text}] if route == "maps" else text
+    stage = [1, 99, "弓箭單人練功1", "一段", "prt_fild08"]
+    snapshot = {
+        "name": f"{text}＠弓箭單人練功1",
+        "settings": {"config": config},
+        "sources": {},
+        "training": {"plan": text, "current": None, "jobs": {}, "stages": {"11": [stage]}},
+    }
+    profile = make_profile()
+    monkeypatch.setattr(LoadedProfile, "to_snapshot", lambda self: copy.deepcopy(snapshot))
+    seen = Redactor().profile(profile)
+    config = seen["settings"]["config"]
+    left = {path.removeprefix("settings.config.") for path in left_in_data(seen)}
+    # The character itself does not get into a snapshot at all.
+    assert left - {"character.name", "character.fallback_names"} == NAMES_OF_THE_GAME - (
+        set() if route == "maps" else {"route.map"}
+    )
+    # One plan has one name everywhere.
+    names = {seen["training"]["plan"], config["goal"]["then"], config["job_change"][0]["then"]}
+    assert names == {f"{SELF}的練功"} and seen["name"].startswith(f"{SELF}的練功")
+
+
+def left_in_data(value: Any, path: str = "") -> set[str]:
+    if isinstance(value, dict):
+        keys = {path for key in value if isinstance(key, str) and OWN in key}
+        return keys.union(
+            *(
+                left_in_data(one, f"{path}.{key}".lstrip(".") if OWN not in str(key) else path)
+                for key, one in value.items()
+            )
+        )
+    if isinstance(value, list):
+        return set().union(*(left_in_data(one, path) for one in value))
+    return {path} if isinstance(value, str) and OWN in value else set()
 
 
 def test_names_nobody_told_us_of_before() -> None:

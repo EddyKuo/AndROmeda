@@ -177,7 +177,7 @@ bool WorldInfoData::handle(std::span<const std::uint8_t> packet) {
     case zc_banking_check:
         // 09a6 money.Q reason.W
         bank_money = std::int64_t(in.u64(2));
-        bank_known = true, bank_reason = 0, ++bank_answers;
+        bank_known = true, ++bank_looked;
         if (bank_looks > 0) {
             --bank_looks;
             return true;
@@ -273,7 +273,7 @@ bool WorldInfoData::handle(std::span<const std::uint8_t> packet) {
         // 098e len.W name.24B message (Clan.js onNotifyClanChat).
         const auto name = in.str(4, 24);
         const auto text = in.str(28, in.u16(2) > 28 ? in.u16(2) - 28 : 0);
-        say("[氏族] " + (name.empty() ? text : name + ": " + text), {120, 230, 170, 255});
+        say("[代理公會] " + (name.empty() ? text : name + ": " + text), {120, 230, 170, 255});
         return true;
     }
 

@@ -153,7 +153,7 @@ public static class SoulLinkerSkills
     /// <summary>!battle_config.allow_es_magic_pc and a non-monster target: the Es skill fails and stuns the caster.</summary>
     public static bool EsBlocked(MapInstance map, Unit src, Unit target, int skillId, int lv)
     {
-        if (src is not Player sd || target is Mob || map.Data!.Battle.Get("allow_es_magic_pc", 0) != 0) return false;
+        if (src is not Player sd || target is Mob || map.Data!.Battle.Get("allow_es_magic_player", 0) != 0) return false;
         SelfStun(map, src, lv, ScStart.NoTickDef | ScStart.NoRateDef);
         UnitSkill.Fail(sd, skillId);
         return true;

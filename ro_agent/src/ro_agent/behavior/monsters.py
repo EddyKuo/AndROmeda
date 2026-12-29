@@ -2,18 +2,20 @@
 
 from __future__ import annotations
 
-from collections.abc import Sequence, Set
+from collections.abc import Container, Sequence, Set
 from dataclasses import dataclass
 
+from ro_agent.behavior.town.places import same_map
 from ro_agent.config.models import MonsterRule, Policy
 from ro_agent.config.profile import LoadedProfile
 from ro_agent.config.values import Ref
 from ro_agent.engine.types import NO_WAY, Cell, Frame, SourceRef, Unit, UnitKind
+from ro_agent.rules import pits
 from ro_agent.rules.conditions import Check, percent, shown
 from ro_agent.rules.geometry import in_polygon, square_distance
 from ro_agent.rules.logic import Truth
 from ro_agent.rules.looters import LOOTERS
-from ro_agent.rules.names import counted, is_one
+from ro_agent.rules.names import counted, is_one, map_key
 
 # Threat weight that counts as the most there is (the sample teleport limit in 265 §5.1).
 FULL_THREAT = 4.0
@@ -47,15 +49,21 @@ class Assessed:
         return self.forbidden is None and self.passed_over is None
 
 
-def assess(frame: Frame, profile: LoadedProfile, given_up: dict[str, str]) -> list[Assessed]:
+def assess(
+    frame: Frame, profile: LoadedProfile, given_up: dict[str, str], struck: Container[str] = ()
+) -> list[Assessed]:
+    """``struck``: those that our blows have reached."""
     found = [
-        _assess_one(unit, frame, profile, given_up.get(unit.key))
+        _assess_one(unit, frame, profile, given_up.get(unit.key), unit.key in struck)
         for unit in frame.units
         if unit.kind is UnitKind.MONSTER and unit.alive
     ]
     if not any(a.wanted for a in found):
         # Given up, but it stands here and beats us and there is nobody else to fight: better a poor chance than none.
-        found = [_assess_one(a.unit, frame, profile, None) if _beats_us(a, given_up) else a for a in found]
+        found = [
+            _assess_one(a.unit, frame, profile, None, a.unit.key in struck) if _beats_us(a, given_up) else a
+            for a in found
+        ]
     return sorted(found, key=lambda a: key_order(a.unit.key))
 
 
@@ -70,14 +78,14 @@ def key_order(key: str) -> tuple[tuple[int, ...], str]:
     return (tuple(int(p) for p in parts) if all(p.isdigit() for p in parts) else (), key)
 
 
-def _assess_one(unit: Unit, frame: Frame, profile: LoadedProfile, given_up: str | None) -> Assessed:
+def _assess_one(unit: Unit, frame: Frame, profile: LoadedProfile, given_up: str | None, struck: bool) -> Assessed:
     monsters = profile.settings.monsters
-    label = unit.name or (f"魔物 {unit.class_id}" if unit.class_id is not None else "不明魔物")
+    label = unit.name or (f"不認得的魔物（#{unit.class_id}）" if unit.class_id is not None else "不明魔物")
     ref, rule, rule_known = _rule_of(unit, profile)
     policy: Policy = rule.policy if rule and rule.policy else monsters.default_policy
     weight = rule.threat_weight if rule and rule.threat_weight is not None else monsters.default_threat_weight
     rule_source = profile.where("monsters", "rules", ref) if ref is not None else None
-    forbidden, source = _forbidden(unit, policy, rule_known, rule_source, profile)
+    forbidden, source = _forbidden(unit, policy, rule_known, rule_source, profile, struck)
     me = frame.self.cell
     distance = (
         None if me is None else (unit.path_cells if unit.path_cells is not None else square_distance(me, unit.cell))
@@ -108,7 +116,7 @@ def _rule_of(unit: Unit, profile: LoadedProfile) -> tuple[Ref | None, MonsterRul
 
 
 def _forbidden(
-    unit: Unit, policy: Policy, rule_known: bool, rule_source: SourceRef | None, profile: LoadedProfile
+    unit: Unit, policy: Policy, rule_known: bool, rule_source: SourceRef | None, profile: LoadedProfile, struck: bool
 ) -> tuple[str | None, SourceRef | None]:
     names, monsters, area = profile.names, profile.settings.monsters, profile.settings.config.lock_map
     unsure: tuple[str, SourceRef | None] | None = None
@@ -124,13 +132,15 @@ def _forbidden(
     if not rule_known:
         return "種類不明，無法核對怪物規則", profile.where("monsters", "rules")
     if policy == "ignore":
-        return "設定為不打（ignore）", rule_source or profile.where("monsters", "default_policy")
+        return "設定為不打", rule_source or profile.where("monsters", "default_policy")
     respect = profile.where("config", "lock_map", "respect_other_parties")
     if unit.engaged_by_others and area.respect_other_parties:
         return "別人正在打", respect
-    if not unit.attacking_us:
+    if not unit.attacking_us and not struck:
+        # The game forgets who struck us after ten seconds. Frozen or walled off, one with a tenth of its HP left was
+        # let go.
         if policy == "retaliate":
-            return "只反擊（retaliate），牠還沒攻擊", rule_source or profile.where("monsters", "default_policy")
+            return "設定為只反擊，牠還沒攻擊", rule_source or profile.where("monsters", "default_policy")
         if area.attack_mode != "active":
             why = "攻擊模式為不打怪" if area.attack_mode == "none" else "攻擊模式為只反擊"
             return why, profile.where("config", "lock_map", "attack_mode")
@@ -194,16 +204,10 @@ def _not_ready(rule: MonsterRule, frame: Frame) -> list[tuple[Truth, str]]:
     return checks
 
 
-def map_key(name: str | None) -> str:
-    return (name or "").casefold().removesuffix(".gat")
-
-
 def on_lock_map(here: str | None, profile: LoadedProfile) -> bool:
     """The cells of the settings are cells of the hunting map. Not known to be on another one counts as on it."""
     wanted = profile.settings.config.lock_map.map
-    if wanted is None or here is None:
-        return True
-    return map_key(here) in (map_key(wanted), map_key(profile.names.label("map", wanted)))
+    return wanted is None or here is None or same_map(profile.names, here, wanted)
 
 
 def on_fight_map(here: str | None, profile: LoadedProfile) -> bool:
@@ -211,8 +215,9 @@ def on_fight_map(here: str | None, profile: LoadedProfile) -> bool:
     encounter = profile.settings.config.encounter
     if encounter is None:
         return False
-    maps = {map_key(name) for ref in encounter.allow_maps for name in (ref, profile.names.label("map", ref))}
-    return map_key(here) in maps if maps else on_lock_map(here, profile)
+    if not encounter.allow_maps:
+        return on_lock_map(here, profile)
+    return any(same_map(profile.names, here, ref) for ref in encounter.allow_maps)
 
 
 def rally_cell(here: str | None, profile: LoadedProfile) -> Cell | None:
@@ -240,8 +245,9 @@ def outside_area(cell: Cell, profile: LoadedProfile, here: str | None) -> Check 
 
 
 def in_avoid_zone(cell: Cell, profile: LoadedProfile, here: str | None) -> bool:
+    """What the settings bar, and the gates with a hole in the floor that nobody comes out of."""
     zones = profile.settings.config.lock_map.avoid_zones
-    return (
+    return pits.in_a_gate(map_key(here), cell) or (
         bool(zones)
         and on_lock_map(here, profile)
         and any(square_distance(cell, (zone.center[0], zone.center[1])) <= zone.radius for zone in zones)

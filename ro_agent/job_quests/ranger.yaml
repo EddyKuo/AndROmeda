@@ -8,6 +8,7 @@ also: [Ranger_T]
 quest_ids: [8254, 8255, 8256, 8257, 8258, 8259, 8260, 8261, 8262]
 ready: true
 script: npc/re/jobs/3-1/ranger.txt
+more_scripts: [npc/quests/quests_alberta.txt, npc/re/cities/alberta.txt]
 leave: rangers        # 轉完站在沒有路出去的房間，再找他一次就會送我們出來
 pre:
   base_level: 99
@@ -15,7 +16,7 @@ pre:
   skill_points: 0
   sex: any
   empty_handed: true
-  zeny: 0
+  zeny: 20000
   note: >-
     生存教官要負重 0 才肯考：裝備全脫、東西全存倉。之後只能帶教官給的弓（1703）、箭矢（1750）和新手蒼蠅翅膀（12323），
     負重超過 50 術課考官就不讓考。考試一次一個人，前面有人就在等候室排隊。
@@ -30,6 +31,26 @@ steps:
   - {zh: "我現在就想成為遊俠。", en: "I want to be a Ranger already."}
   next: {quest: 8254, map: alberta}
   source: ranger.txt:27-126
+# 空手的兩次對話搭船去。免費傳送師放人在 (154, 237)，離教官 200 格，沒有裝備走過去要 30 秒，實測 99 級神射手連死三次；
+# 船停在 (157, 39)，離他三格。船夫只載烏龜老伯介紹來的人（變數 TURTLE，看不到），所以每次先去說一聲，說幾次都可以。
+# 教官第一次說完話就把人送到艾爾貝塔，卡普拉在旁邊五格。錢不夠就還是走免費傳送師那條路。
+- when: {quest_any: [8254, 8255], not_map: tur_dun01, zeny: 10500}
+  do: talk
+  bare: {bottles: 0, kafra: {map: alberta, x: 113, y: 60}}
+  cost: 10000
+  stops:
+  - npc: {name: 烏龜老伯, map: alberta_in, x: 23, y: 104, touch: false}
+    nearest_town: alberta
+    answers:
+    - {zh: "要怎麼去那裡？", en: "How can I get there?"}
+    source: quests_alberta.txt:995-1106
+  - npc: {name: 船夫, head: 戈登布魯, map: alberta, x: 244, y: 118, touch: false}
+    nearest_town: alberta
+    answers:
+    - {zh: "要怎麼去那裡？", en: "How can I get there?"}
+    - {zh: "烏龜島 -> 10000 Zeny", en: "Turtle island -> 10000 zeny"}
+    source: quests_alberta.txt:1108-1233
+  next: {map: tur_dun01, at: [157, 39]}
 - when: {quest: 8254}
   do: talk
   bare: true

@@ -1,4 +1,5 @@
 #include "windows/status_window.hpp"
+#include "locale/fallback_names.hpp"
 
 #include "locale/job_titles.hpp"
 #include "windows/trait_panel.hpp"
@@ -42,23 +43,10 @@ void CharacterSheet::apply(const StatusSummary& s) {
 }
 
 std::string job_name(std::uint16_t job) {
-    // IDs from rathena/src/common/mmo.hpp enum e_job.
-    static const std::map<std::uint16_t, const char*> names{
-        {0, "初心者"},     {1, "劍士"},       {2, "魔法師"},     {3, "弓箭手"},     {4, "服事"},
-        {5, "商人"},       {6, "盜賊"},       {7, "騎士"},       {8, "祭司"},       {9, "巫師"},
-        {10, "鐵匠"},      {11, "獵人"},      {12, "刺客"},      {13, "騎士"},      {14, "十字軍"},
-        {15, "武僧"},      {16, "賢者"},      {17, "流氓"},      {18, "鍊金術師"},  {19, "詩人"},
-        {20, "舞孃"},      {21, "十字軍"},    {23, "超級初學者"}, {24, "槍手"},      {25, "忍者"},
-        {4001, "進階初心者"}, {4002, "進階劍士"}, {4003, "進階魔法師"}, {4004, "進階弓箭手"},
-        {4005, "進階服事"}, {4006, "進階商人"}, {4007, "進階盜賊"},
-        {4218, "召喚師"}, // JOB_SUMMONER (Doram); twRO msgstringtable 3019
-    };
-    const auto found = names.find(job);
-    if (found != names.end()) return found->second;
-    // mechanics: every other job (job_titles.hpp).
+    // twRO's own names first, msgstringtable 1629..1687 (job_titles.hpp).
     if (const char* chinese = job_titles::chinese(job)) return chinese;
     if (const auto* title = job_titles::title(job)) return *title;
-    return "Job " + std::to_string(job);
+    return fallback_names::job(job);
 }
 
 namespace {
@@ -73,7 +61,7 @@ std::string percent(std::int64_t value, std::int64_t next) {
     if (next <= 0) return "-";
     // rathena sends 999999999 as the next-level amount at a job's top level
     // (Novice job level 10 in the local test); treated as "MAX" (inference).
-    if (next >= 999999999) return "MAX";
+    if (next >= 999999999) return "滿級";
     char buffer[32];
     std::snprintf(buffer, sizeof buffer, "%.1f%%", 100.0 * double(value) / double(next));
     return buffer;
@@ -115,7 +103,7 @@ const ro::RasterImage& BasicInfo::image(const TextRenderer& text, const Characte
         line("Lv." + std::to_string(sheet.get(sp_base_level)) + " / " + job_name(std::uint16_t(sheet.job)) + " / Lv." +
                  std::to_string(sheet.get(sp_job_level)),
              white);
-        line("HP. " + std::to_string(sheet.get(sp_hp)) + " / " + std::to_string(sheet.get(sp_max_hp)) + "  | Exp. " +
+        line("HP. " + std::to_string(sheet.get(sp_hp)) + " / " + std::to_string(sheet.get(sp_max_hp)) + "  | 經驗 " +
                  percent(sheet.get(sp_base_exp), sheet.get(sp_next_base_exp)),
              white);
         line("SP. " + std::to_string(sheet.get(sp_sp)) + " / " + std::to_string(sheet.get(sp_max_sp)), white);

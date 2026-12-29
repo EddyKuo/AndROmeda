@@ -3,23 +3,26 @@
 
 from __future__ import annotations
 
-from ro_agent.behavior.memory import CASTS, WAITING, WINGS, Memory, is_flight
-from ro_agent.behavior.monsters import map_key, on_lock_map
+from ro_agent.behavior.memory import CASTS, WINGS, Memory, is_flight
+from ro_agent.behavior.monsters import on_lock_map
 from ro_agent.behavior.movement import MAX_FAILURES, leave, stand_up
 from ro_agent.behavior.situation import Hold, Outcome, Situation
 from ro_agent.engine.ports import PlanContext
 from ro_agent.engine.types import ActionKind, Intent, Priority, SourceRef
+from ro_agent.rules.bag import FLY_WING, FREE_FLY_WING, WING_ZENY
+from ro_agent.rules.names import map_key
 from ro_agent.rules.resources import item_key
 
 TELEPORT = 26
 LABEL = "瞬間移動"
-# Given by the academy: it costs nothing and can neither be sold nor stored.
-FREE_WING = WINGS[0]
 NO_FLIGHTS_HERE = "這張地圖不能瞬移"
 # The answer and the new place may come in either order, this far apart.
 LANDING_MS = 3_000
 # From the wings that are to be kept, one is taken so often when there is no way to walk.
 FROM_THE_KEPT_MS = 60_000
+# Or when nothing was found for so long: then all of it lies behind walls. Seen live: a minstrel in one hall of the
+# pyramid that he had emptied, up and down for twenty minutes with ten wings in the bag.
+EMPTY_MS = 180_000
 # Who is around where we came down shows within this time.
 LOOK_MS = 1_000
 # So long the foe of a quest is struck with others around it, or until there are so many, or until two and a half
@@ -27,9 +30,9 @@ LOOK_MS = 1_000
 # which took 20 to 30 wings and up to a minute. Whoever is about to fall flies anyway (recovery.flee).
 # With so little HP left it is ended where it stands.
 CROWD_OF_TWO, CROWDED_MS, TOO_MANY, TOO_MUCH, NEARLY_DEAD = 2, 120_000, 8, 2.5, 0.1
-# What a fly wing costs. It is used for the search when walking on would cost more, and at the latest after
+# A fly wing is used for the search when walking on would cost more than it does, and at the latest after
 # ``teleport_search.longest_walk_sec``; as long as nobody knows what a minute brings after this part of it.
-WING_PRICE, NOT_KNOWN = 250, 0.4
+NOT_KNOWN = 0.4
 KNOWN_AFTER_MIN = 5.0
 
 
@@ -41,7 +44,7 @@ def get_away(s: Situation, code: str, why: str, source: SourceRef | None, *, fly
 
 def fly_off(s: Situation, why: str, source: SourceRef | None) -> Outcome:
     """None: there is no way to fly now. What was refused or is not settled is never sent again in its place."""
-    if any(is_flight(t) and t.state in WAITING for t in s.context.open_tickets):
+    if s.flying:
         return Hold(f"等待瞬間移動的結果：{why}")
     if s.memory.no_flights():
         s.skip(LABEL, NO_FLIGHTS_HERE, source)
@@ -58,7 +61,7 @@ def fly_off(s: Situation, why: str, source: SourceRef | None) -> Outcome:
 def wing_on(s: Situation, why: str, keep: int) -> Outcome:
     """By a fly wing in the hope of landing nearer to where we want to be; ``keep`` of them are for getting away. Then
     by the skill. Seen live: a high priest with 1,800 SP walked through the temple of Odin, for she had seven wings."""
-    if any(is_flight(t) and t.state in WAITING for t in s.context.open_tickets):
+    if s.flying:
         return Hold(f"等待瞬間移動的結果：{why}")
     if s.memory.no_flights():
         return None
@@ -78,7 +81,7 @@ def search(s: Situation) -> Outcome:
     if s.memory.no_flights():
         s.skip(label, NO_FLIGHTS_HERE, source)
         return None
-    if any(is_flight(t) and t.state in WAITING for t in s.context.open_tickets):
+    if s.flying:
         return Hold("等待瞬間移動的結果：找怪")
     looked = s.now - max(since, s.memory.flew_ms or 0)
     stuck = s.memory.patrol.failures >= MAX_FAILURES
@@ -89,7 +92,7 @@ def search(s: Situation) -> Outcome:
         return None
     why = "附近沒有路可走" if stuck else f"{looked // 1000} 秒沒有可打的目標"
     out = None
-    free = any(k.skill_id == TELEPORT and k.level > 0 and k.sp_cost == 0 for k in s.frame.skills)
+    free = (skill := s.learned(TELEPORT)) is not None and skill.sp_cost == 0
     if not free and rule.keep_sp is not None and rule.keep_sp.below(s.me.sp, s.me.max_sp) is not False:
         s.skip(label, f"SP 低於 {rule.keep_sp} 或未知，先不用技能", s.where("teleport_search", "keep_sp"))
     else:
@@ -98,21 +101,23 @@ def search(s: Situation) -> Outcome:
         # They are kept for getting away, and walled in is what we have to get away from. Only now and then, or a map on
         # which no waypoint can be walked to would cost us all of them.
         flew = s.memory.flew_ms
-        spare = stuck and (flew is None or s.now - flew >= FROM_THE_KEPT_MS)
-        which = WINGS if rule.use_wings else (FREE_WING,)
+        walled_in = stuck or s.now - since >= EMPTY_MS
+        spare = walled_in and (flew is None or s.now - flew >= FROM_THE_KEPT_MS)
+        which = WINGS if rule.use_wings else (FREE_FLY_WING,)
         if stuck or looked >= patience * 1000:
             out = _by_wing(s, why, source, Priority.MOVE, 0 if spare else s.wings_kept, which)
         else:
             s.skip(label, f"一支翅膀比多走幾步貴，走 {patience:.0f} 秒找不到再飛", source)
-    # Waiting helps against too little SP or a delay, not against a result that is not known.
-    waits = _knows(s) and s.memory.why_suspended("fly:skill") is None
+    # Waiting helps against a delay and, while it comes back, too little SP; not against a result that is not known.
+    dry = skill is not None and (s.me.sp or 0) < (skill.sp_cost or 0) and s.no_regen
+    waits = skill is not None and not dry and s.memory.why_suspended("fly:skill") is None
     if out is None and stuck and waits and s.locked(ActionKind.TELEPORT, *CASTS) is None:
         return Hold(f"{why}，等 SP 與冷卻夠了再瞬移")
     return stand_up(s, f"{why}，先起身才能瞬移", Priority.MOVE) if out is not None and s.me.sitting else out
 
 
 def _flies_for_nothing(s: Situation) -> bool:
-    return any(item.item_id == FREE_WING and item.amount > 0 for item in s.frame.bag)
+    return any(item.item_id == FREE_FLY_WING and item.amount > 0 for item in s.frame.bag)
 
 
 def _a_wing_pays_after(s: Situation) -> float:
@@ -128,7 +133,19 @@ def _a_wing_pays_after(s: Situation) -> float:
     balance = s.memory.town.balance
     if balance.minutes < KNOWN_AFTER_MIN:
         return NOT_KNOWN * longest
-    return min(longest, WING_PRICE * 60 * balance.minutes / max(1.0, balance.brought))
+    return min(longest, WING_ZENY[FLY_WING] * 60 * balance.minutes / max(1.0, balance.brought))
+
+
+def flies_on(s: Situation) -> bool:
+    """We look for one or a few of a kind by wing, and none of them is in sight. Without a wing for it we walk and fight
+    as ever: a healer with 15 % of the HP and all the SP struck on and did not heal."""
+    quest = s.memory.quest
+    sought = quest.sought if quest.foe is None else {quest.foe}
+    if not sought or not s.can_fly_off or not on_lock_map(s.me.map, s.profile):
+        return False
+    if s.cannot_use is not None or s.locked(ActionKind.USE_ITEM) is not None:
+        return False
+    return not any(unit.class_id in sought for unit in s.frame.units)
 
 
 def on_to_the_foe(s: Situation) -> Outcome:
@@ -143,7 +160,7 @@ def on_to_the_foe(s: Situation) -> Outcome:
     landed = s.memory.flew_ms
     if any(unit.class_id in sought for unit in s.frame.units) or (landed is not None and s.now - landed < LOOK_MS):
         return None
-    if any(is_flight(t) and t.state in WAITING for t in s.context.open_tickets):
+    if s.flying:
         return Hold("等待瞬間移動的結果：找怪")
     if s.memory.no_flights():
         return None
@@ -169,22 +186,21 @@ def from_the_crowd_around_the_foe(s: Situation) -> Outcome:
     hurt = [m.unit for m in s.monsters if m.unit.class_id == quest.foe and m.unit.hp is not None and m.unit.max_hp]
     if any((unit.hp or 0) < (unit.max_hp or 0) * NEARLY_DEAD for unit in hurt):
         return None
-    if any(is_flight(t) and t.state in WAITING for t in s.context.open_tickets):
-        return Hold("等待瞬間移動的結果：找怪")
+    if s.flying:
+        return Hold("等待瞬間移動的結果：找怪", yields=True)
     why = f"旁邊還有 {len(others)} 隻，先飛走，等等再回來打牠"
     return _by_wing(s, why, s.where("teleport_search", "enabled"), Priority.DANGER, s.wings_kept)
 
 
-def _knows(s: Situation) -> bool:
-    return any(k.skill_id == TELEPORT and k.level > 0 for k in s.frame.skills)
-
-
 def _by_skill(s: Situation, why: str, source: SourceRef | None, priority: Priority = Priority.DANGER) -> Intent | None:
-    skill = next((k for k in s.frame.skills if k.skill_id == TELEPORT and k.level > 0), None)
+    skill = s.learned(TELEPORT)
     sp, after = s.memory.reservations.available(s.frame, "sp"), s.me.global_ready_at_ms
     problem = None
     if skill is None:
         problem = "沒有學瞬間移動"
+    elif (state := s.cannot_cast) is not None:
+        # Nobody answers such a spell, and the game goes on asking for five seconds.
+        problem = f"{state}，現在不能施法"
     elif s.locked(ActionKind.TELEPORT, *CASTS) is not None:
         problem = "上一次施放的結果不明，對帳前不再用技能"
     elif s.waiting(*CASTS) is not None:
@@ -194,7 +210,7 @@ def _by_skill(s: Situation, why: str, source: SourceRef | None, priority: Priori
     elif skill.sp_cost is None or sp is None:
         problem = "SP 或消耗未知"
     elif sp < skill.sp_cost:
-        problem = f"SP 剩 {sp}，要 {skill.sp_cost}"
+        problem = f"SP 剩 {sp:,}，要 {skill.sp_cost:,}"
     elif skill.ready_at_ms is None or skill.ready_at_ms > s.now or (after is not None and after > s.now):
         problem = "冷卻中"
     if problem is not None or skill is None:
@@ -220,6 +236,9 @@ def _by_wing(
     which: tuple[int, ...] = WINGS,
 ) -> Intent | None:
     label = s.label("item", WINGS[-1]) if s.label("item", WINGS[-1]) != str(WINGS[-1]) else "蒼蠅翅膀"
+    if (state := s.cannot_use) is not None:
+        s.skip(label, f"{state}，現在不能用道具", source)
+        return None
     if s.locked(ActionKind.USE_ITEM) is not None:
         s.skip(label, "上一次使用道具的結果不明，對帳前不再用道具", source)
         return None
@@ -228,7 +247,7 @@ def _by_wing(
         return None
     left = 0
     if keep and (have := sum(b.amount for b in s.frame.bag if b.item_id in which)) <= keep:
-        s.skip(label, f"剩 {have} 個，要保留 {keep} 個", source)
+        s.skip(label, f"剩 {have:,} 個，要保留 {keep:,} 個", source)
         return None
     for item_id in which:
         stacks = [b for b in s.frame.bag if b.item_id == item_id and b.amount > 0]
@@ -241,15 +260,8 @@ def _by_wing(
             s.skip(label, refused or "冷卻中", source)
             continue
         stack = min(ready, key=lambda b: b.index)
-        return s.intent(
-            ActionKind.USE_ITEM,
-            {"index": stack.index, "item_id": item_id, "fingerprint": stack.fingerprint, "amount": 1},
-            priority,
-            f"{stack.name or label} × 1",
-            f"{why}，剩 {sum(b.amount for b in stacks)} 個",
-            source,
-            {item_key(item_id): 1},
-        )
+        reason = f"{why}，剩 {sum(b.amount for b in stacks):,} 個"
+        return s.use(stack, f"{stack.name or label} × 1", reason, source, priority)
     if left == 0:
         s.skip(label, "背包沒有", source)
     return None

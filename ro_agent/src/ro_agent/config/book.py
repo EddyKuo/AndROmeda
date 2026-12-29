@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import re
 from collections.abc import Mapping
+from dataclasses import replace
 from pathlib import Path
 
 from pydantic import Field
@@ -15,9 +16,12 @@ from pydantic import Field
 from ro_agent.config.check import check
 from ro_agent.config.merge import merge
 from ro_agent.config.models import Count, Model, PlanFile
+from ro_agent.config.plan_name import MARK, plan_of
 from ro_agent.config.profile import ConfigError, Problem
-from ro_agent.config.yaml_reader import Entry, Map, read_bytes, to_data
+from ro_agent.config.tree import Entry, Map, Seq, to_data
+from ro_agent.config.yaml_reader import read_bytes
 from ro_agent.engine.types import SourceRef
+from ro_agent.rules.error_words import error_text
 
 NAME = "設定.yaml"
 PLANS = "plans"
@@ -49,7 +53,8 @@ class HomeKeys(Model):
     )
     deny: list[str] = Field(
         default=[],
-        description="不准 ro-agent 做的事，例如 [建立角色, 分配素質點數]。沒寫的都准。",
+        description="不准 ro-agent 做的事，例如 [建立角色, 分配素質點數]。沒寫的都准。"
+        "最外層和方案裡都有寫時，兩邊寫的都不准。",
     )
     spending: Spending = Field(default=Spending(), description="花錢的上限。買東西、修理和倉庫手續費都算。")
 
@@ -82,7 +87,7 @@ def read_book(path: Path, problems: list[Problem]) -> Map | None:
     try:
         raw = path.read_bytes()
     except OSError as error:
-        problems.append(Problem(f"檔案讀不到：{error.strerror or type(error).__name__}", SourceRef(NAME, 1, 1)))
+        problems.append(Problem(f"檔案讀不到：{error_text(error)}", SourceRef(NAME, 1, 1)))
         return None
     return parse_book(raw, problems)
 
@@ -131,10 +136,22 @@ def read_whole(path: Path) -> Map:
 
 def plan_trees(tree: Map) -> dict[str, Entry]:
     """The plans by name, in the order they are written."""
+    return {entry.written or str(key): entry for key, entry in _plans(tree).items()}
+
+
+def plan_key(tree: Map, name: str) -> str | int | None:
+    """What the plan stands under in the tree. 007 is found by 7 too: before, that was its only name."""
+    return next((key for key, one in _plans(tree).items() if name in (one.written or str(key), str(key))), None)
+
+
+def plan_tree(tree: Map, name: str) -> Entry | None:
+    key = plan_key(tree, name)
+    return None if key is None else _plans(tree)[key]
+
+
+def _plans(tree: Map) -> dict[str | int, Entry]:
     plans = tree.entries.get(PLANS)
-    if plans is None or not isinstance(plans.value, Map):
-        return {}
-    return {str(name): entry for name, entry in plans.value.entries.items()}
+    return plans.value.entries if plans is not None and isinstance(plans.value, Map) else {}
 
 
 def is_plan(tree: Map) -> bool:
@@ -149,8 +166,9 @@ def shape_problems(tree: Map) -> list[Problem]:
     if plans is not None and not isinstance(plans.value, Map):
         problems.append(Problem("要寫成「方案名稱:」，下一行往右縮排寫內容", plans.at, PLANS))
     for name, entry in plan_trees(tree).items():
-        if name != name.strip(" .") or re.search(r'[/\\:*?"<>|]', name) or not name:
-            problems.append(Problem('方案名稱不能有 / \\ : * ? " < > |，前後也不能是空白或點', entry.at, PLANS))
+        if name != name.strip(" .") or re.search(rf'[/\\:*?"<>|{MARK}]', name) or not name:
+            text = f'方案名稱不能有 / \\ : * ? " < > | {MARK}，前後也不能是空白或點'
+            problems.append(Problem(text, entry.at, PLANS))
         if not isinstance(entry.value, Map):
             problems.append(Problem("要寫成「欄位: 值」，並往右縮排", entry.at, f"{PLANS}.{name}"))
         else:
@@ -175,12 +193,24 @@ def part_of(tree: Map, *, of_home: bool) -> Map:
     return Map(wanted, tree.at)
 
 
+def _denied_too(whole: Map, own: Map) -> Map:
+    """What is denied for all plans stays so, whatever else a plan denies."""
+    ours, theirs = whole.entries.get("deny"), own.entries.get("deny")
+    if ours is None or theirs is None or not isinstance(ours.value, Seq) or not isinstance(theirs.value, Seq):
+        return own
+    both = Seq([*ours.value.items, *theirs.value.items], theirs.value.at)
+    return Map({**own.entries, "deny": replace(theirs, value=both)}, own.at)
+
+
 def home_keys(tree: Map, plan: str | None) -> tuple[HomeKeys, Mapping[str, SourceRef]]:
-    """For this plan, and where each was written. ``tree`` has no shape_problems."""
+    """For this plan, or the plan of this step, and where each was written. ``tree`` has no shape_problems."""
     kept = part_of(tree, of_home=True)
-    own = plan_trees(tree).get(plan) if plan is not None else None
+    own = plan_tree(tree, plan_of(plan)) if plan is not None else None
     if own is not None and isinstance(own.value, Map):
-        merged = merge(kept, part_of(own.value, of_home=True))
+        merged = merge(kept, _denied_too(kept, part_of(own.value, of_home=True)))
         assert isinstance(merged, Map)
         kept = merged
-    return HomeKeys.model_validate(to_data(kept)), {str(name): entry.at for name, entry in kept.entries.items()}
+    places = {str(name): entry.at for name, entry in kept.entries.items()}
+    if (denied := kept.entries.get("deny")) is not None and isinstance(denied.value, Seq):
+        places |= {f"deny.{index}": word.at for index, word in enumerate(denied.value.items)}
+    return HomeKeys.model_validate(to_data(kept)), places

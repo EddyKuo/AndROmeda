@@ -9,10 +9,11 @@ from ro_agent.behavior.town import areas, departure, fly_on, goods, state, trave
 from ro_agent.behavior.town.places import Place, npc_at
 from ro_agent.config.job_quests import QuestStep
 from ro_agent.engine.types import ActionKind, Intent, Unit
+from ro_agent.rules.bag import BUTTERFLY_WING
 from ro_agent.rules.geometry import square_distance
 
-# In a shop, as long as none has told us what it asks.
-WING_ZENY = 1_000
+# From so near nobody flies home to come back by the warper.
+BESIDE = 50
 # Longer than any map takes to load. After that something else has been done in between.
 ON_FOOT_MS = 60_000
 # More than so many wings are not bought at once for a quest; and the second number from so much money on.
@@ -21,8 +22,8 @@ MOST_WINGS, MOST_WINGS_OF_THE_RICH, RICH_ZENY = 3, 5, 10_000
 
 def to(s: Situation, step: QuestStep, label: str) -> Unit | Intent | Hold | Halt:
     assert step.npcs
-    here = (s.me.map or "").casefold()
-    if (out := _on_the_road(s)) is not None:
+    here = s.here
+    if (out := on_the_road(s)) is not None:
         return out
     person = step.npcs[s.memory.quest.tries % len(step.npcs)] if step.in_turn else _who(s, step, here)
     name, x, y = person
@@ -54,7 +55,7 @@ def to(s: Situation, step: QuestStep, label: str) -> Unit | Intent | Hold | Halt
 def to_cell(s: Situation, step: QuestStep, label: str, why: str) -> Outcome:
     """None: we stand on it. Nobody is there."""
     name, x, y = step.npcs[0]
-    return _on_the_road(s) or _go(s, step, (s.me.map or "").casefold(), Place(name, (x, y)), 0, label, why)
+    return on_the_road(s) or _go(s, step, s.here, Place(name, (x, y)), 0, label, why)
 
 
 def _go(s: Situation, step: QuestStep, here: str, place: Place, cells: int, label: str, why: str) -> Outcome:
@@ -78,14 +79,14 @@ def _seen(s: Situation, step: QuestStep, place: Place, label: str) -> Unit | Int
     town.missing_ms = s.now if town.missing_ms is None else town.missing_ms
     if s.now - town.missing_ms < travel.APPEAR_MS:
         return Hold(f"{label}：等 NPC 出現")
-    return Halt("npc_missing", f"{label}：{place} 沒有 NPC 出現")
+    return Halt("npc_missing", f"{label}：{place}沒有 NPC 出現")
 
 
 def _walks(s: Situation, step: QuestStep, here: str, place: Place) -> bool:
     """Whoever has set out on foot from near by does not turn back for the warper half way: each turn may cost a fare,
     and it would never end."""
     q = s.memory.quest
-    if here in step.far and _can_fly_home(s):
+    if here in step.far and not _is_beside(s, here, place) and _can_fly_home(s):
         # Seen live: with three wings in the bag from the hunting ground on foot to Lighthalzen, and dead on the way.
         q.on_foot = None
         return False
@@ -104,6 +105,13 @@ def _walks(s: Situation, step: QuestStep, here: str, place: Place) -> bool:
         return False
     q.on_foot = place, s.now
     return True
+
+
+def _is_beside(s: Situation, here: str, place: Place) -> bool:
+    """On his map and not far from him, as the crow flies: the way is walked."""
+    if here != place.map or place.cell is None:
+        return False
+    return s.me.cell is not None and square_distance(s.me.cell, place.cell) <= BESIDE
 
 
 def _turns_back(s: Situation, step: QuestStep, here: str, place: Place) -> bool:
@@ -147,7 +155,7 @@ def _who(s: Situation, step: QuestStep, here: str) -> tuple[str, int, int]:
 def home(s: Situation, why: str) -> Outcome:
     """From a guild far away to the save point, wherever that is by now. None: we are there, or have to walk."""
     town = s.memory.town
-    if (s.me.map or "").casefold() in warper.NEAR or areas.on_ground(s):
+    if s.here in warper.NEAR or areas.on_ground(s):
         return None
     if s.waiting(ActionKind.USE_ITEM) or (town.hop_ms is not None and s.now - town.hop_ms < state.HOP_MS):
         return Hold(f"{why}：等待回存檔點")
@@ -160,7 +168,7 @@ def fetch_wings(s: Situation, why: str) -> Outcome:
     q, shop = s.memory.quest, s.config.town_service.shop_npc
     q.outfitted, q.wings = q.index, wings_ahead(s)
     out, trip = departure.start(s, "job", why), s.memory.town.trip
-    if trip is not None and shop is not None and (s.me.map or "").casefold() == shop.split()[0].casefold():
+    if trip is not None and shop is not None and s.here == shop.split()[0].casefold():
         trip.done.add("storage")
     return out
 
@@ -189,24 +197,24 @@ def saving(s: Situation, step: QuestStep) -> bool:
     if state.wings_home(s.frame.bag) or q.saved_enough == q.index or zeny is None:
         q.saving_ms = None
         return False
-    has_it = zeny - s.config.town_service.min_zeny_reserve >= s.memory.town.prices.get(state.BUTTERFLY_WING, WING_ZENY)
+    has_it = zeny - s.config.town_service.min_zeny_reserve >= goods.wing_price(s)
     if q.saving_ms is not None:
         # So long at most for the money: then the way is gone without a wing.
         if not has_it and s.now - q.saving_ms < s.config.job_quests.wait_for_wing_min * 60_000:
             return True
         q.saving_ms, q.saved_enough, q.outfitted = None, q.index, None if has_it else q.index
         return False
-    here = (s.me.map or "").casefold()
+    here = s.here
     if has_it or q.outfitted != q.index or here not in warper.NEAR or here in step.near or not step.town:
         return False
-    if not any(item_id == state.BUTTERFLY_WING for item_id, *_ in goods.to_buy(s)):
+    if not any(item_id == BUTTERFLY_WING for item_id, *_ in goods.to_buy(s)):
         # The settings buy none.
         return False
     q.saving_ms = s.now
     return True
 
 
-def _on_the_road(s: Situation) -> Outcome:
+def on_the_road(s: Situation) -> Outcome:
     if any(w is not None and w.open for w in (s.frame.dialog, s.frame.shop, s.frame.storage)):
         return None
     if s.waiting(ActionKind.USE_ITEM, *state.TALKING):

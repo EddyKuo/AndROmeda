@@ -89,9 +89,9 @@
 | `gps_services.*` | GPS 會搭的其他服務：船、樂園團傳送員、朱諾飛空艇，以及各自要選的選單 |
 | `quest_window.*` | 任務日誌（Alt+U）：進行中、未啟用、限時三類，狩獵數量和時限；`QuestDb` 讀 `quest_db.tsv` |
 | `achievement_window.*`、`achievement_date.hpp` | 成就視窗（Alt+K）：等級、分類、目標、領獎；後者把完成時間換成本地日期 |
-| `info_windows.*` | 銀行（Ctrl+B）、簽到、氏族（Ctrl+G）、聲望、魔物情報、Gold PC 計時、巨集偵測的驗證碼視窗、任務說明 |
+| `info_windows.*` | 銀行（Ctrl+B）、簽到、代理公會（Ctrl+G）、聲望、魔物情報、Gold PC 計時、巨集偵測的驗證碼視窗、任務說明 |
 | `world_info_db.*` | 讀 `world_info.tsv`：地圖、傳點連線、魔物、成就、聲望等靜態表 |
-| `world_info_data.*` | 成就、銀行、簽到、氏族、聲望、PvP 排名、魔物情報、Gold PC、驗證碼、NPC 要求導航的封包和狀態 |
+| `world_info_data.*` | 成就、銀行、簽到、代理公會、聲望、PvP 排名、魔物情報、Gold PC、驗證碼、NPC 要求導航的封包和狀態 |
 | `world_info_ui.*` | 這組視窗共用的小工具：疊半透明底色、縮放貼圖、解圖檔、解壓縮驗證碼圖、千分位數字 |
 | `world_info_windows.*` | 持有上述視窗，處理快捷鍵與指令 |
 

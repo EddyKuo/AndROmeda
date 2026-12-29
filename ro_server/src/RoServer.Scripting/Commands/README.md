@@ -1,6 +1,6 @@
 # RoServer.Scripting/Commands
 
-rAthena 腳本指令的轉接層，306 個檔案。每個類別實作 `IScriptCommand`：從腳本堆疊讀參數，呼叫 Game API，把結果推回堆疊。多數檔案一個指令；用法相近的放在一起，例如 `ScStart.cs` 處理 `sc_start`、`sc_start2`、`sc_start4`，`Setr.cs` 處理 `set`、`setr`。
+rAthena 腳本指令的轉接層，307 個檔案。每個類別實作 `IScriptCommand`：從腳本堆疊讀參數，呼叫 Game API，把結果推回堆疊。多數檔案一個指令；用法相近的放在一起，例如 `ScStart.cs` 處理 `sc_start`、`sc_start2`、`sc_start4`，`Setr.cs` 處理 `set`、`setr`。
 
 ## 內容
 

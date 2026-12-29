@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import asyncio
 import contextlib
+import re
 from collections.abc import Callable, Sequence
 from typing import Any, Final
 
@@ -17,11 +18,15 @@ from ro_agent.engine.view import DashboardView
 from ro_agent.ipc.errors import NOT_FOR_US, IpcError
 from ro_agent.ipc.protocol import EventMessage
 from ro_agent.ipc.session import LinkState, LiveSession
+from ro_agent.rules.error_words import error_text, fault_text
 
 PANEL_ID: Final = "main"
 TITLE: Final = "RO Agent"
 COMMAND: Final = "agent"
-HELP: Final = "/agent start｜pause｜stop｜reload｜observe｜active｜profile <方案>"
+HELP: Final = (
+    "/agent 後面加：start（開始）、pause（暫停）、stop（停止）、reload（重載設定）、"
+    "observe（只觀察）、active（執行）、profile（換方案，後面寫名稱）"
+)
 TOGGLE: Final = "toggle"
 SETTINGS: Final = "settings"
 ORIGIN: Final = "client_panel"
@@ -30,6 +35,11 @@ PERIOD_SEC = 0.25
 NOTICE_SEC = 8.0
 MAX_ROWS = 40
 MAX_TEXT = 200
+# What the client takes (ro_client/src/plugins/plugin_ui.cpp): an option goes back to us as it is, so one that would
+# have to be cut or cleaned makes it refuse the whole panel.
+MAX_OPTIONS = 64
+OPTION_BYTES = 96
+_UNSEEN = re.compile(r"[\x00-\x1f\x7f-\x9f\u200b-\u200f\u2028-\u202e\u2060-\u2069\ufeff]")
 
 Row = dict[str, Any]
 Rows = Callable[[DashboardView], Sequence[Row]]
@@ -47,8 +57,8 @@ def plain_rows(view: DashboardView) -> list[Row]:
     """A bare panel, until somebody hands in a better one."""
     rows: list[Row] = [
         {"type": "text", "text": view.state_reason, "tone": "good" if view.run_state is RunState.RUNNING else "normal"},
-        {"type": "pair", "label": "方案", "value": view.profile_name},
-        {"type": "pair", "label": "控制權", "value": view.lease},
+        {"type": "pair", "label": "方案", "value": view.plan},
+        {"type": "pair", "label": "操作的是", "value": view.hands},
     ]
     if view.decision is not None:
         rows.append({"type": "text", "text": view.decision.reason, "tone": "dim"})
@@ -66,6 +76,22 @@ def marks_of(view: DashboardView) -> list[Row]:
     return marks
 
 
+def fits_in_a_list(name: str) -> bool:
+    return 0 < len(name.encode()) <= OPTION_BYTES and not _UNSEEN.search(name)
+
+
+def choices_of(names: Sequence[str], current: str) -> tuple[tuple[str, ...], int]:
+    """The plans that the list in the game shows, and how many it leaves out. ``names``: the player's own come first."""
+    good = [name for name in dict.fromkeys(names) if fits_in_a_list(name)]
+    left_out = len(set(names)) - len(good)
+    # The last row of a list that does not hold them all tells so.
+    room = MAX_OPTIONS if len(good) <= MAX_OPTIONS and not left_out else MAX_OPTIONS - 1
+    shown = good[:room]
+    if current in good and current not in shown:
+        shown[-1] = current
+    return tuple(shown), left_out + len(good) - len(shown)
+
+
 def _mark(cell: Cell, label: str, tone: str) -> Row:
     return {"shape": "cell", "x": cell[0], "y": cell[1], "label": label[:MAX_TEXT], "tone": tone}
 
@@ -81,6 +107,7 @@ class ClientPanel:
         locked: str | None = None,
         open_settings: Callable[[], object] | None = None,
         rows: Rows = plain_rows,
+        tell: Callable[[str], object] = lambda _: None,
         period_sec: float = PERIOD_SEC,
     ) -> None:
         self._session, self._post, self._view = session, post, view
@@ -89,6 +116,9 @@ class ClientPanel:
         self._locked = locked
         # Opens the player's settings for changing; None: this run reads none.
         self._open_settings = open_settings
+        # Into the log.
+        self._tell = tell
+        self._told: set[str] = set()
         self._notice: tuple[str, float] | None = None
         # The generation all is registered under; a new one starts with nothing.
         self._generation: int | None = None
@@ -100,6 +130,9 @@ class ClientPanel:
         self._meaning: object = None
         self._meant_since = 0
         self._names: tuple[str, ...] = ()
+        # The row that tells of the plans that are not in the list, and the plan in use when it was made.
+        self._more: str | None = None
+        self._listed_for = ""
         self._task: asyncio.Task[None] | None = None
         self._stop_listening: Callable[[], None] | None = None
 
@@ -120,25 +153,45 @@ class ClientPanel:
             if self._session.state is LinkState.READY:
                 # Lost link, slow game: the next round tries again.
                 with contextlib.suppress(IpcError):
-                    if self._generation != self._session.epochs.generation:
-                        await self._register()
-                    await self._show(self._view())
+                    view = self._view()
+                    if self._generation != self._session.epochs.generation or self._lacks(view.profile_name):
+                        await self._register(view.profile_name)
+                    await self._show(view)
             await asyncio.sleep(self._period)
 
     def _may(self, permission: str, method: str) -> bool:
         granted = self._session.granted
         return self._session.hello.can(method) and (granted is None or permission in granted)
 
-    async def _register(self) -> None:
+    def _lacks(self, plan: str) -> bool:
+        """Another plan was chosen, in the console for one, and the list in the game had no room for it."""
+        return self._more is not None and plan != self._listed_for and plan not in self._names and fits_in_a_list(plan)
+
+    def _list_plans(self, current: str) -> None:
+        every = tuple(self._profiles())
+        self._names, left_out = choices_of(every, current)
+        self._more = f"另有 {left_out} 個方案，請在主控台按 F5 選" if left_out else None
+        self._listed_for = current
+        if bad := [_UNSEEN.sub("?", name) for name in every if not fits_in_a_list(name)]:
+            names = "」「".join(bad)
+            self._once(f"遊戲裡的面板選不到方案「{names}」：名稱最多 {OPTION_BYTES // 3} 個中文字，不能有看不見的字")
+
+    def _once(self, text: str) -> None:
+        if text not in self._told:
+            self._told.add(text)
+            self._tell(text)
+
+    async def _register(self, current: str) -> None:
         generation = self._session.epochs.generation
-        self._names = tuple(self._profiles())[:64]
+        self._list_plans(current)
         controls: list[Row] = [{"id": id_, "type": "button", "label": label} for id_, label in _BUTTONS]
         if self._open_settings is not None:
             controls.append({"id": SETTINGS, "type": "button", "label": "打開設定檔"})
         if self._locked is None:
             controls.append({"id": "active", "type": "toggle", "label": "自動操作"})
         if self._names:
-            controls.append({"id": "profile", "type": "select", "label": "方案", "options": list(self._names)})
+            options = [*self._names, *filter(None, [self._more])]
+            controls.append({"id": "profile", "type": "select", "label": "方案", "options": options})
         self._shown, self._marks, self._meaning = None, None, None
         self._has_panel = await self._try(
             "ui.panel", "ui.register_panel", {"panelId": PANEL_ID, "title": TITLE, "controls": controls}
@@ -156,6 +209,7 @@ class ClientPanel:
         except IpcError as error:
             if error.open_outcome:
                 raise
+            self._once(f"遊戲裡的面板或快捷指令不能用：{error.message}")
             return False
         return True
 
@@ -165,7 +219,7 @@ class ClientPanel:
                 rows = [_short(row) for row in self._rows(view)][: MAX_ROWS - 2]
             except Exception as error:
                 # The panel goes on, or its buttons would show the state of long ago.
-                rows = [{"type": "text", "text": f"面板內容出錯（{type(error).__name__}）", "tone": "bad"}]
+                rows = [{"type": "text", "text": f"面板內容出錯：{fault_text(error)}", "tone": "bad"}]
             # High up: the rows below come and go, and a button must not move away from under the mouse.
             switch = () if self._locked is not None else ("active",)
             settings = () if self._open_settings is None else (SETTINGS,)
@@ -242,7 +296,7 @@ class ClientPanel:
             try:
                 self._open_settings()
             except OSError as error:
-                self._say(f"打不開設定檔：{error.strerror or type(error).__name__}")
+                self._say(f"打不開設定檔：{error_text(error)}")
             return None
         if not isinstance(revision, int) or not self._meant_since <= revision <= self._revision:
             # Pressed on a screen that showed something else.
@@ -255,6 +309,8 @@ class ClientPanel:
             return _command(CommandKind.SET_MODE, Mode.ACTIVE.value if on else Mode.OBSERVE.value)
         if control == "profile" and value in self._names:
             return _command(CommandKind.SELECT_PROFILE, str(value))
+        if control == "profile" and value is not None and value == self._more:
+            self._say("其他方案請在主控台按 F5 選")
         return None
 
     def _typed(self, args: list[str]) -> Command | None:

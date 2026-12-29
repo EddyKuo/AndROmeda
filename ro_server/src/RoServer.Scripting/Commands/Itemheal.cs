@@ -1,6 +1,6 @@
 // Ported from rathena src/map/script.cpp:6038-6056 (BUILDIN_FUNC(itemheal)) (commit 1c33058), GPL-3.0.
 // pc_itemheal is in Core (Items/ItemUse.cs) behind Status.ItemHeal; sd->itemid comes from the item script host.
-// Left out: potion_flag 1 (the potion-pitcher skills store the values instead of healing; M6).
+// potion_flag 1 (the potion-pitcher skills store the values instead of healing) is there too.
 using RoServer.GameApi;
 using RoServer.Scripting.Rathena;
 

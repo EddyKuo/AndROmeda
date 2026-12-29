@@ -617,7 +617,7 @@ struct NotifyEffect {
 // npc2 (0xC): an NPC drawn with a monster sprite (rathena clif_bl_type,
 // PACKETVER >= 20170726); roBrowserLegacy Entity.TYPE_NPC2 talks like an NPC
 // (src/Controls/EntityControl.js).
-enum class UnitKind : std::uint8_t { player = 0x0, npc = 0x6, monster = 0x5, item = 0x2, skill = 0x3, npc2 = 0xC };
+enum class UnitKind : std::uint8_t { player = 0x0, npc = 0x6, monster = 0x5, item = 0x2, skill = 0x3, pet = 0x7, homunculus = 0x8, mercenary = 0x9, elemental = 0xA, npc2 = 0xC };
 
 // ZC_NOTIFY_STANDENTRY / NEWENTRY / MOVEENTRY (0x09ff, 0x09fe, 0x09fd).
 struct UnitEntry {
@@ -1008,6 +1008,14 @@ struct CartCount {
 };
 [[nodiscard]] CartCount decode_cart_count(std::span<const std::uint8_t> packet);
 
+// One random option of an item (rathena ItemOptions; index 0: an empty place).
+// The names are twRO's addrandomoptionnametable.lub, by index.
+struct ItemOption {
+    std::int16_t index = 0, value = 0;
+    std::uint8_t param = 0;
+};
+using ItemOptions = std::array<ItemOption, 5>; // MAX_ITEM_OPTIONS
+
 // --- vending ---------------------------------------------------------------
 
 // What a vendor sells: index is the cart index (seller) or the shop's index
@@ -1017,10 +1025,11 @@ struct VendItem {
     std::uint32_t price = 0, item_id = 0;
     std::uint8_t type = 0, refine = 0;
     bool identified = true;
-    // shoptip56: the cards, how many random options are set (index != 0)
-    // and the enchant grade, for the item tooltip (ZC_PC_PURCHASE_ITEMLIST_FROMMC only).
+    // shoptip56: the cards, the random options and the enchant grade, for
+    // the item tooltip (ZC_PC_PURCHASE_ITEMLIST_FROMMC only).
     std::array<std::uint32_t, 4> cards{};
-    std::uint8_t options = 0, grade = 0;
+    ItemOptions options{};
+    std::uint8_t grade = 0;
 };
 // CZ_REQ_OPENSTORE2 (0x01b2, variable): title 4 (80 bytes), result 84 (1
 // open), then 8-byte entries from 85: index, amount (u16), price (u32).
@@ -1590,11 +1599,8 @@ struct InventoryItem {
     // (enchantgrade), HireExpireDate, bindOnEquipType, the view
     // (wItemSpriteNumber / look), and the Flag bits.
     std::array<std::uint32_t, 4> cards{};
-    struct Option {
-        std::int16_t index = 0, value = 0;
-        std::uint8_t param = 0;
-    };
-    std::array<Option, 5> options{}; // MAX_ITEM_OPTIONS
+    using Option = ItemOption;
+    ItemOptions options{};
     std::uint8_t option_count = 0, grade = 0;
     std::int32_t expire_time = 0;
     std::uint16_t bind_on_equip = 0, look = 0;
@@ -1732,6 +1738,14 @@ struct PickupResult {
     [[nodiscard]] InventoryItem as_item() const;
 };
 [[nodiscard]] PickupResult decode_pickup_result(std::span<const std::uint8_t> packet);
+
+// What a script says, as UTF-8. rathena sends the bytes of the script: UTF-8 (or
+// ASCII), but some scripts from Korea keep signs and words in EUC-KR ("Mansion
+// Manager α", "▶ Storage 1", the talk of the Sapha). A text that is not UTF-8 is
+// read as CP949, else as Latin-1 ("Señorita"), as tools/twro_text/script_text.py
+// reads the scripts for the tables. A text that only ends in the middle of a
+// letter (cut to its field) stays as it is.
+[[nodiscard]] std::string readable_text(std::string raw);
 
 // A unit or character name for display: the part before '#' (rathena hides
 // the rest, e.g. "Guard#prt1"). Names that are not valid UTF-8 (a client

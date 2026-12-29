@@ -215,7 +215,8 @@ public static class ShadowChaserSkills
 
         public override void CalculateSkillRatio(BattleUnit src, BattleUnit target, int lv, ref int ratio, int mflag)
         {
-            ratio += 120 * lv + src.Status.Agi; // SC_ABYSS_DAGGER (4th job) is not ported
+            ratio += 120 * lv + src.Status.Agi;
+            if (src.Unit?.Sc.Has(AbyssChaserSc.AbyssDagger) == true) ratio += 30 * lv; // fatalmenace.cpp:46-48
             RangerSkills.LvlDmod(src, ref ratio, 100);
         }
 
@@ -341,6 +342,14 @@ public static class ShadowChaserSkills
     // ---- Auto Shadow Spell ----
 
     /// <summary>autoshadowspell.cpp: SC_STOP keeps the level, then the list of copied skills that allow it.</summary>
+    /// <summary>skill_check_condition_castbegin (skill.cpp:8874-8880): no Manhole or Dimension Door inside a Magnetic Field.</summary>
+    public static bool CheckCastBegin(Player p, SkillData s)
+    {
+        if (s.Id is not (SC_MANHOLE or SC_DIMENSIONDOOR) || !p.Sc.Has(MechanicSc.MagneticField)) return true;
+        UnitSkill.Fail(p, s.Id);
+        return false;
+    }
+
     public sealed class AutoShadowSpellSkill() : SkillImpl(SC_AUTOSHADOWSPELL)
     {
         public override void CastEndNoDamageId(MapInstance map, Unit src, Unit target, int lv, long tick, int flag)

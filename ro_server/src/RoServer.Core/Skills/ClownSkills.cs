@@ -516,11 +516,19 @@ public static class ClownSkills
     public static bool Blocks(Unit src, SkillData s)
     {
         if (src.Sc.Empty) return false;
+        // Skills that can be used in dancing state (status.cpp:2145-2163), item-casted ones too; RENEWAL dances (SC_DANCING) are
+        // Moonlit and Hermode only
+        if (src.Sc.Has(ClownSc.Dancing) && !s.Inf2.Contains("AllowWhenPerforming") && !LessonLetsCast(src, s.Id)) return true;
         if (src is Player p && p.SkillState.SkillItem == s.Id) return false; // item-casted skills are not blocked
         if (src.Sc.Has(ClownSc.Marionette) && s.Id != CG_MARIONETTE) return true;
         if (src.Sc.Has(ClownSc.Marionette2) && s.Id == CG_MARIONETTE) return true;
         return src.Sc.Has(ClownSc.Hermode) && (s.Inf & InfSupportSkill) != 0;
     }
+
+    /// <summary>Lvl 5 Lesson or higher allow you use 3rd job skills while dancing (status.cpp:2152-2156).</summary>
+    private static bool LessonLetsCast(Unit src, int skillId) =>
+        src is Player p && skillId is (>= MinstrelSkills.WA_SWING_DANCE and <= MinstrelSkills.WM_UNLIMITED_HUMMING_VOICE) or MinstrelSkills.WM_FRIGG_SONG
+        && SkillTree.Check(p, MinstrelSkills.WM_LESSON) >= 5;
 
     /// <summary>RENEWAL SC_DANCING of Moonlit (val4 set): the dancer cannot move (status.cpp:5636-5651).</summary>
     public static bool BlocksMove(Unit u) =>

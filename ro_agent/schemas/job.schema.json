@@ -49,6 +49,22 @@
           "description": "true＝沒有技能可用時改用普攻。",
           "type": "boolean"
         },
+        "sit_for_skills": {
+          "default": [],
+          "description": "學會這裡的任何一招以後，SP 低就坐下回，不靠普攻頂著；被打時還是會普攻。給靠法術打怪的職業。",
+          "items": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "minLength": 1,
+                "type": "string"
+              }
+            ]
+          },
+          "type": "array"
+        },
         "kite_pause_sec": {
           "default": 1,
           "description": "〔微調〕後退一步後，幾秒內先攻擊，不再退。",
@@ -254,7 +270,7 @@
         },
         "when_status_missing": {
           "default": [],
-          "description": "身上沒有這些狀態才用，常用來補 Buff。",
+          "description": "身上沒有這些狀態才用，常用來補輔助狀態。",
           "items": {
             "anyOf": [
               {
@@ -334,7 +350,7 @@
         },
         "monsters": {
           "default": [],
-          "description": "只對這些怪用。",
+          "description": "只對這些怪用。寫在 buffs 裡，是這些怪正在打你才用。",
           "items": {
             "anyOf": [
               {
@@ -541,7 +557,7 @@
               "type": "string"
             }
           ],
-          "description": "技能名稱、Aegis 符號或編號，例如 二連矢、AC_DOUBLE、46。還沒學會就自動略過。"
+          "description": "技能名稱、英文代號或編號，例如 二連矢、AC_DOUBLE、46。還沒學會就自動略過。"
         },
         "level": {
           "anyOf": [
@@ -560,6 +576,32 @@
           "default": false,
           "description": "true＝用目前學到的最高等級。",
           "type": "boolean"
+        },
+        "learned_at_least": {
+          "anyOf": [
+            {
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "學到第幾級以後才用。剛學會的招常常比練滿的舊招弱，例如致命威脅 1 級時還不如背刺。"
+        },
+        "base_level_at_least": {
+          "anyOf": [
+            {
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "角色 Base 等級到這裡以後才用。給傷害跟著 Base 等級長的招用，等級低時舊招比較省 SP。"
         },
         "after_skill": {
           "anyOf": [
@@ -741,7 +783,7 @@
             }
           ],
           "default": null,
-          "description": "機甲 HP 低於這個值就用修復。背包要有修復工具組，以及對應等級的補血丹 A、B 或 C。"
+          "description": "機甲 HP 低於這個值就用修復。背包要有修復工具組，以及和修復技能等級相配的補血丹。"
         }
       },
       "type": "object"
@@ -934,7 +976,7 @@
         },
         "when_status_missing": {
           "default": [],
-          "description": "身上沒有這些狀態才用，常用來補 Buff。",
+          "description": "身上沒有這些狀態才用，常用來補輔助狀態。",
           "items": {
             "anyOf": [
               {
@@ -1014,7 +1056,7 @@
         },
         "monsters": {
           "default": [],
-          "description": "只對這些怪用。",
+          "description": "只對這些怪用。寫在 buffs 裡，是這些怪正在打你才用。",
           "items": {
             "anyOf": [
               {
@@ -1221,7 +1263,7 @@
               "type": "string"
             }
           ],
-          "description": "技能名稱、Aegis 符號或編號，例如 二連矢、AC_DOUBLE、46。還沒學會就自動略過。"
+          "description": "技能名稱、英文代號或編號，例如 二連矢、AC_DOUBLE、46。還沒學會就自動略過。"
         },
         "level": {
           "anyOf": [
@@ -1240,6 +1282,32 @@
           "default": false,
           "description": "true＝用目前學到的最高等級。",
           "type": "boolean"
+        },
+        "learned_at_least": {
+          "anyOf": [
+            {
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "學到第幾級以後才用。剛學會的招常常比練滿的舊招弱，例如致命威脅 1 級時還不如背刺。"
+        },
+        "base_level_at_least": {
+          "anyOf": [
+            {
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "角色 Base 等級到這裡以後才用。給傷害跟著 Base 等級長的招用，等級低時舊招比較省 SP。"
         }
       },
       "required": [
@@ -1267,6 +1335,7 @@
         "auto_ammo": [],
         "ammo_optional": false,
         "basic_attack_fallback": true,
+        "sit_for_skills": [],
         "kite_pause_sec": 1.0,
         "cornered_sec": 10.0
       },
@@ -1274,7 +1343,7 @@
     },
     "buffs": {
       "default": [],
-      "description": "自動補的 Buff、姿態與蓄氣，由上往下檢查。",
+      "description": "自動補的輔助狀態、姿態與蓄氣，由上往下檢查。",
       "items": {
         "$ref": "#/$defs/SkillRule"
       },

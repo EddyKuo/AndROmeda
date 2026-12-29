@@ -1,9 +1,12 @@
 // Draw phase 9: minimap and the game windows.
 // Moved out of main.cpp run() (refactor stages A and D).
 #include "app/client_app.hpp"
+#include "locale/fallback_names.hpp"
+#include "locale/map_titles.hpp"
 #include "ui/window_stack.hpp" // ui-finish
 #include "ui/minimap_column.hpp" // gps
 #include "ui/game_windows.hpp" // item tooltip: the iteminfo descriptions
+#include "ui/tooltip_rows.hpp"
 #include "ui/ui_panel.hpp"     // item tooltip: Panel::wrap
 #include "windows/item_tooltip.hpp"
 
@@ -25,6 +28,13 @@ void ClientApp::render_windows() {
         };
         // The box itself: head lines, then the iteminfo description of item_id.
         // Its cards and enchants come between them, each with what it does.
+        // Kept inside the window: flipped left / up when it would run off.
+        const auto draw_beside_mouse = [&](const ro::RasterImage& box) {
+            float x = mouse_x + 14, y = mouse_y + 14;
+            if (x + float(box.image.width) > float(width)) x = std::max(0.f, mouse_x - 14 - float(box.image.width));
+            if (y + float(box.image.height) > float(height)) y = std::max(0.f, float(height) - float(box.image.height));
+            world.renderer->draw_overlay(box, x, y, width, height);
+        };
         const auto draw_tip = [&](item_tooltip::Item tip, const item_tooltip::Source& source) {
             const auto item_id = source.item_id;
             const bool identified = source.identified;
@@ -54,29 +64,14 @@ void ClientApp::render_windows() {
                 const std::size_t fits = std::size_t(std::max(height / 18, 0));
                 const std::size_t max_rows = std::clamp(fits > lines.size() + 2 ? fits - lines.size() - 2 : 0,
                                                         std::size_t(3), std::size_t(16));
-                std::vector<std::string> rows;
-                for (const auto& line : item_tooltip::description_lines(description, 0)) {
-                    if (line.empty()) {
-                        rows.emplace_back(" ");
-                        continue;
-                    }
-                    for (auto& piece : ui::Panel::wrap(*text, line, wrap_w, 13)) rows.push_back(std::move(piece));
-                }
-                if (rows.size() > max_rows) {
-                    rows.resize(max_rows - 1);
-                    rows.emplace_back(item_tooltip::more_note);
-                }
+                const auto rows = ui::tooltip_rows(*text, item_tooltip::description_lines(description, 0), wrap_w,
+                                                   max_rows, item_tooltip::more_note);
                 if (!rows.empty()) {
                     lines.emplace_back(" ");
                     lines.insert(lines.end(), rows.begin(), rows.end());
                 }
             }
-            const auto box = ui::tooltip(*text, lines);
-            // Kept inside the window: flipped left / up when it would run off.
-            float x = mouse_x + 14, y = mouse_y + 14;
-            if (x + float(box.image.width) > float(width)) x = std::max(0.f, mouse_x - 14 - float(box.image.width));
-            if (y + float(box.image.height) > float(height)) y = std::max(0.f, float(height) - float(box.image.height));
-            world.renderer->draw_overlay(box, x, y, width, height);
+            draw_beside_mouse(ui::tooltip(*text, lines));
         };
         // The item under the mouse in any window (client_items.cpp): one box
         // for all of them, over every window (ui-finish).
@@ -84,8 +79,8 @@ void ClientApp::render_windows() {
             using ro::protocol::ItemType;
             using Place = PointedItem::Place;
             const auto& item = pointed.item;
-            auto tip = item_tooltip::item_of(pointed.source, item_name);
-            if (tip.name.empty()) tip.name = "item " + std::to_string(item.item_id);
+            auto tip = item_tooltip::item_of(pointed.source, item_name, [&](int id) { return game_windows.partials.db.option(id); });
+            if (tip.name.empty()) tip.name = fallback_names::item(item.item_id);
             if (pointed.place != Place::listed) {
                 tip.amount = item.amount;
                 tip.worn = item.wear_state != 0;
@@ -119,7 +114,7 @@ void ClientApp::render_windows() {
                     }
                 }
                 const auto& gat = world.map->altitude;
-                minimap.set_map(std::move(picture), gat.width(), gat.height(), map_name);
+                minimap.set_map(std::move(picture), gat.width(), gat.height(), map_titles::of(map_name));
                 if (!minimap.has_picture()) {
                     std::vector<bool> walkable(std::size_t(gat.width()) * gat.height());
                     for (std::uint32_t y = 0; y < gat.height(); ++y) {
@@ -235,12 +230,13 @@ void ClientApp::render_windows() {
                             auto more = SkillWindow::description(*entry->info);
                             if (more.size() > 1) {
                                 more.erase(more.begin()); // the first line repeats the name
-                                if (more.size() > 10) more.resize(10);
-                                lines.insert(lines.end(), more.begin(), more.end());
+                                // As the item's box: 300 px wide, 16 rows (own choice), all of it by right click.
+                                const auto most = std::clamp(height / 18 - 3, 3, 16);
+                                const auto rows = ui::tooltip_rows(*text, more, 300, std::size_t(most), item_tooltip::more_note);
+                                lines.insert(lines.end(), rows.begin(), rows.end());
                             }
                         }
-                        world.renderer->draw_overlay(ui::tooltip(*text, lines), mouse_x + 14, mouse_y + 14,
-                                                     width, height);
+                        draw_beside_mouse(ui::tooltip(*text, lines));
                     }
                 }
             }
@@ -308,6 +304,7 @@ void ClientApp::render_windows() {
         }
         if (amount_prompt.visible && online) {
             tag_layer(MainLayer::amount);
+            amount_prompt.keep_inside(width, height);
             world.renderer->draw_overlay(amount_prompt.image(*text), amount_prompt.x, amount_prompt.y, width,
                                          height);
         }
@@ -429,7 +426,7 @@ void ClientApp::render_windows() {
                     if (const auto info = db ? db->item_appearance(item.item_id) : std::nullopt) {
                         entry.name = info->display_name;
                     }
-                    if (entry.name.empty()) entry.name = "item " + std::to_string(item.item_id);
+                    if (entry.name.empty()) entry.name = fallback_names::item(item.item_id);
                     if (item.refine) entry.name = "+" + std::to_string(item.refine) + " " + entry.name;
                     return entry;
                 };
@@ -502,6 +499,7 @@ void ClientApp::render_windows() {
                 }
             }
             tag_layer(MainLayer::party);
+            party_window.place.keep_inside(party_window.width(), party_window.height(online->party), width, height);
             world.renderer->draw_overlay(party_window.image(*text, online->party),
                                          std::round(party_window.place.x), std::round(party_window.place.y),
                                          width, height);
@@ -519,6 +517,7 @@ void ClientApp::render_windows() {
         }
         if (online && text && guild_window.place.visible) {
             tag_layer(MainLayer::guild);
+            guild_window.place.keep_inside(guild_window.width(), guild_window.height(online->guild), width, height);
             world.renderer->draw_overlay(guild_window.image(*text, online->guild), std::round(guild_window.place.x),
                                          std::round(guild_window.place.y), width, height);
             // The guild's emblem at the right of the header row.
@@ -561,6 +560,7 @@ void ClientApp::render_windows() {
         // Friends window and a pending friend request.
         if (online && text && friend_window.place.visible) {
             tag_layer(MainLayer::friends);
+            friend_window.place.keep_inside(friend_window.width(), friend_window.height(online->friends), width, height);
             world.renderer->draw_overlay(friend_window.image(*text, online->friends),
                                          std::round(friend_window.place.x), std::round(friend_window.place.y),
                                          width, height);

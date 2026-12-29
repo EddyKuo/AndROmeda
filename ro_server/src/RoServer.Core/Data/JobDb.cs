@@ -173,7 +173,7 @@ public sealed class JobDb
 
     // map.hpp:99-102 masks and e_mapid values (checked by JobDbTests against the header).
     public const long FirstMask = 0xff, SecondMask = 0xfff, JoblUpper = 0x100000;
-    public const long MapIdGunslinger = 0x08, MapIdNinja = 0x09, MapIdSummoner = 0x0a, MapIdSuperNovice = 0x100;
+    public const long MapIdTaekwon = 0x07, MapIdGunslinger = 0x08, MapIdNinja = 0x09, MapIdSummoner = 0x0a, MapIdSuperNovice = 0x100;
 
     private static bool IsSummoner(JobInfo j) => (j.MapId & FirstMask) == MapIdSummoner;
     private static bool IsSuperNovice(JobInfo j) => (j.MapId & SecondMask) == MapIdSuperNovice;

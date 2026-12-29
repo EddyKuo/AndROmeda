@@ -304,6 +304,7 @@ public sealed record WeightCheck(bool Fits, int Weight, int MaxWeight, int FreeS
 /// <summary>Items of the subject (rAthena countitem, getitem, delitem, checkweight).</summary>
 public interface IInventoryApi
 {
+    /// <summary>countitem: how many the subject has, without rented ones.</summary>
     ApiResult<int> Count(CallContext ctx, int itemId);
     /// <summary>Item id from a number or an AegisName (rAthena item_db); NotFound otherwise.</summary>
     ApiResult<int> FindItem(CallContext ctx, string idOrName);
@@ -317,7 +318,7 @@ public interface IInventoryApi
     ApiResult<WeightCheck> CheckWeight(CallContext ctx, IReadOnlyList<ItemAmount> items);
     /// <summary>Overweight, InventoryFull or NotFound (unknown item) leave the inventory unchanged.</summary>
     ApiResult Give(CallContext ctx, ItemAmount item);
-    /// <summary>NotEnoughItems leaves the inventory unchanged; otherwise takes from the first stacks.</summary>
+    /// <summary>NotEnoughItems leaves the inventory unchanged; otherwise takes what is not worn, refined or carded first (delitem).</summary>
     ApiResult Take(CallContext ctx, ItemAmount item);
 }
 

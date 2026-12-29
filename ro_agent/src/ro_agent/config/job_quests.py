@@ -10,31 +10,44 @@ training route: ``全自動＠弓箭單人練功7＋轉職獵人4002：瑪哪樹
 from __future__ import annotations
 
 import json
-from collections.abc import Container, Mapping
-from dataclasses import dataclass, field
+from collections.abc import Container, Iterable, Mapping, Sequence
+from dataclasses import dataclass, field, replace
 from functools import lru_cache
 from pathlib import Path
 from typing import Any
 
 from ro_agent.config.models import JobChange
-from ro_agent.config.routes import MARK, WITH
-from ro_agent.rules import job_tree
+from ro_agent.config.plan_name import GATHER, TASK, PlanName
+from ro_agent.rules import job_tree, map_names
 from ro_agent.rules.first_jobs import first_job
 from ro_agent.rules.job_tree import REBIRTH
+from ro_agent.rules.refining import PLAIN, ROUGH
 
 NAME = "job_quests.json"
 LABEL = f"presets/{NAME}"
 # Those that teach a skill, made by tools/datagen/build_agent_skill_quests.py from ro_agent/skill_quests/*.yaml.
 SKILLS_NAME = "skill_quests.json"
-# Behind the step of the route, in the name of a profile for hunting materials.
-GATHER = f"{WITH}轉職"
-# The same for a quest that is done for its experience (presets/exp_quests.json) or for a skill (skill_quests.json).
-TASK = f"{WITH}任務"
+# AC_MAKINGARROW, the one of them that ``items.craft_arrows`` turns on.
+CRAFTING = 147
+# Those of the Eden Group with a story of their own, made by tools/datagen/build_agent_eden_quests.py from
+# ro_agent/eden_quests/*.yaml. Its hunts are in exp_quests.json.
+CHAINS_NAME = "eden_quests.json"
+EDEN = "eden"
+# ``QuestStep.then`` of a talk after which nothing is left to do.
+FINISHED = 99
 # Instead of the number of a hunting place.
 IN_SHOP = "（買）"
+# Potions for the way to somebody who has us put away all the others (``Bare``).
+BOTTLES = 10
 
 
-@dataclass(frozen=True, slots=True)
+# What build_agent_exp_quests.py calls the material of a quest that only wants monsters beaten.
+ANY = "怪物"
+
+
+# What is made of a row of a file is made by name: one field more in the middle, and by their places a step of another
+# quest would have to be done without any Zeny.
+@dataclass(frozen=True, slots=True, kw_only=True)
 class When:
     """All that is written must hold."""
 
@@ -65,6 +78,11 @@ class When:
     timer: str = ""
     # Those of ``quests`` that are in the log count kills, and all of these have been made.
     hunted: bool = False
+    base_level: int = 0
+    # A hired soldier is with us.
+    mercenary: bool = False
+    # Its shop was left without it so often that we do not go again. 0: whatever it was.
+    sold_out: int = 0
 
 
 @dataclass(frozen=True, slots=True)
@@ -80,15 +98,24 @@ class Answer:
     skill: int = 0
     # Taken so often in one talk, and from then on no longer. 0: always.
     times: int = 0
+    # Only for these jobs. Empty: for all.
+    jobs: tuple[int, ...] = ()
+    # Only when one of this item is in the bag that has nothing in its slots. 0: always.
+    plain: int = 0
+    # Only when this item is in the bag. 0: always.
+    has: int = 0
 
 
 @dataclass(frozen=True, slots=True)
 class Input:
     """What to type when the NPC asks for a number or a word."""
 
+    # ``<name>``: what we are called.
     value: int | str
     ask: str = ""
     ask_en: str = ""
+    # Not ``value`` but the first number that is shown after ``ask``.
+    shown: bool = False
 
 
 @dataclass(frozen=True, slots=True)
@@ -100,16 +127,22 @@ class Told:
     order: int
 
 
-@dataclass(frozen=True, slots=True)
+@dataclass(frozen=True, slots=True, kw_only=True)
 class HuntingPlace:
     map: str
     map_name: str
     hunt: tuple[tuple[int, str], ...]
     bosses: tuple[int, ...]
     waypoints: tuple[tuple[int, int], ...]
+    # They are few among many others: only they are looked for, by flying on, and the others are struck back at.
+    fly: bool = False
+
+    @property
+    def text(self) -> str:
+        return map_names.told(self.map)
 
 
-@dataclass(frozen=True, slots=True)
+@dataclass(frozen=True, slots=True, kw_only=True)
 class Shop:
     map: str
     x: int
@@ -120,6 +153,8 @@ class Shop:
     near: tuple[str, ...]
     # Which entry of the dealer's menu opens it, from 1 on; 0: there is no menu.
     menu: int = 0
+    # Of the market of the Eden Group: whom to speak to until we are in it, first match first.
+    way_in: tuple[QuestStep, ...] = ()
 
     @property
     def place(self) -> str:
@@ -131,7 +166,7 @@ class Shop:
 FOE_HP, FEW_FOES = 100_000, 3
 
 
-@dataclass(frozen=True, slots=True)
+@dataclass(frozen=True, slots=True, kw_only=True)
 class Material:
     # An item; or with ``quest`` a monster, of which so many are to be killed as that quest counts them.
     item: int
@@ -141,6 +176,8 @@ class Material:
     shop: Shop | None = None
     # What the player has to do, when it is neither found nor sold.
     text: str = ""
+    # It is so rare that the money for the shop is earned sooner. Only when the shop has none is it hunted for.
+    save_up: bool = False
     quest: int = 0
     # Of a monster: what one of them has.
     hp: int = 0
@@ -163,12 +200,14 @@ class Bare:
     kafra: tuple[str, int, int] | None = None
     # These go last, like the potions: what comes after him needs them.
     keep: tuple[int, ...] = ()
+    # Potions for the way there, at most. 0 where nothing hits us: each takes a second to empty in front of him.
+    bottles: int = BOTTLES
 
 
-@dataclass(frozen=True, slots=True)
+@dataclass(frozen=True, slots=True, kw_only=True)
 class QuestStep:
     when: When
-    # talk, gather, warp, trial, use, wait, cast
+    # talk, gather, warp, trial, use, wait, cast, make, smash
     do: str
     # Any of them will do, or ``in_turn``: another one after each talk that changed nothing.
     npcs: tuple[tuple[str, int, int], ...] = ()
@@ -232,6 +271,13 @@ class QuestStep:
     take_off: tuple[int, ...] = ()
     # Of a cast: the skill of our own to use on the cell of ``npcs``.
     skill: int = 0
+    # Forged by ourselves, or had for other things at a shop: the item; and the hammer that is used for it.
+    makes: int = 0
+    tool: int = 0
+    # Of a talk that opens such a shop (behavior/job_quest/exchange.py): what it takes for the item, beside ``zeny``.
+    trades: tuple[tuple[int, int], ...] = ()
+    # The class of what is broken (behavior/job_quest/smash.py); ``text`` is its name.
+    smash: int = 0
     # Of those behind a counter, where the client's navigation finds no way to: the nearest cell to stand on.
     stands: Mapping[tuple[str, int, int], tuple[int, int]] = field(default_factory=dict)
     # Of a talk: he is out of sight until somebody treads here; and for how long he may stay away.
@@ -247,6 +293,8 @@ class QuestStep:
     stock_up: bool = False
     # The trial is behind us, what is left is talk: no trip for potions any more.
     passed: bool = False
+    # Of a hunt: the quest gives it only a few minutes.
+    hurry: bool = False
     # And one that is lost with poor gear: so much one piece of it may cost (behavior/job_quest/readiness.py).
     gear_up: int = 0
     # Of a talk: so many pages at most, where the usual number is not enough. 0: the usual one.
@@ -265,7 +313,7 @@ class Leave:
     towns: tuple[tuple[str, Answer], ...]
 
 
-@dataclass(frozen=True, slots=True)
+@dataclass(frozen=True, slots=True, kw_only=True)
 class Reward:
     """What makes a quest worth doing again and again (behavior/job_quest/offers.py)."""
 
@@ -275,7 +323,7 @@ class Reward:
     levels: tuple[int, int]
     base: int
     job: int
-    # The quest that is in the log until it can be had again.
+    # The quest that is in the log until it can be had again. 0: at once.
     again: int
     # What going there and back takes, more or less.
     way_min: int
@@ -287,9 +335,50 @@ class Reward:
     bodies: tuple[tuple[int, int], ...] = ()
     # The difference of level cuts nothing there.
     flat: bool = False
+    # Brought to whoever takes it back: item, how many, and in how many of a hundred kills one falls.
+    brings: tuple[tuple[int, int, float], ...] = ()
+    # Of these quests only one can be had at a time.
+    shares: frozenset[int] = frozenset()
 
 
-@dataclass(frozen=True, slots=True)
+@dataclass(frozen=True, slots=True, kw_only=True)
+class Chain:
+    """One of the Eden Group that is more than a hunt (behavior/job_quest/chains.py). A client is not told of quests
+    that are over (rathena quest.cpp quest_update_status): what somebody says shows it, and it is written down."""
+
+    # gear: courses that give equipment; lesson: the tutorials; story: opens other quests; daily: again and again;
+    # craft: again and again, for something else than experience; token: once or again and again, for what a piece of
+    # the gear list is paid with.
+    kind: str
+    # From and up to which Base level it can be begun.
+    levels: tuple[int, int]
+    base: int = 0
+    # Until this is out of the log it cannot be had again. 0: at once.
+    again: int = 0
+    # Words of somebody that show that it is over; and items that nobody has who has not finished it: one of them.
+    finished: tuple[str, ...] = ()
+    proof: tuple[int, ...] = ()
+    # A quest that stays in the log for good once it is over.
+    logged: tuple[int, ...] = ()
+    # It is over for now when none of these in the bag has empty slots.
+    carded: tuple[int, ...] = ()
+    # Item and how many: without them there is nothing to begin with.
+    needs: tuple[tuple[int, int], ...] = ()
+    # Of those with the same word here only one can be done.
+    group: str = ""
+    # The gear that it gives, for all jobs together.
+    gifts: tuple[int, ...] = ()
+    # Nobody has it for us before this one is over.
+    after: str = ""
+    # Of a ``token``: the item, and how many each time.
+    brings: tuple[int, int] = (0, 0)
+
+    @property
+    def repeats(self) -> bool:
+        return self.kind in ("daily", "craft") or (self.kind == "token" and self.again > 0)
+
+
+@dataclass(frozen=True, slots=True, kw_only=True)
 class JobQuest:
     job: str
     name: str
@@ -323,8 +412,15 @@ class JobQuest:
     # Said before the start: what takes long, and why not to come here without the rebirth.
     slow: str = ""
     not_reborn: str = ""
-    # Not for a job, but for this skill.
+    # Not for a job, but for this skill. Whoever is to be born anew learns it for nothing then, so from this Base on it
+    # is no longer worth the way. 0: as the rule for all has it.
     skill: int = 0
+    until: int = 0
+    # Nor that: for this piece of gear (config/gear_goals.py).
+    piece: int = 0
+    # Who gives it, as the file of its family says; and what makes it one of ``eden_quests``.
+    family: str = ""
+    chain: Chain | None = None
     # As read, for a snapshot.
     data: Mapping[str, Any] = field(default_factory=dict, repr=False, compare=False)
 
@@ -335,12 +431,18 @@ class JobQuest:
             return f"經驗任務「{self.name}」"
         if self.skill:
             return f"學會技能「{self.name}」"
+        if self.piece in PLAIN | ROUGH:
+            return f"收集精煉用的「{self.name}」"
+        if self.piece:
+            return f"取得裝備「{self.name}」"
+        if self.chain is not None:
+            return f"{'' if self.chain.kind == 'token' else '伊甸園'}任務「{self.name}」"
         return self.name if self.name == REBIRTH else f"轉職成{self.name}"
 
     @property
     def aside(self) -> bool:
         """We can do without it: where it does not work out, the training goes on."""
-        return self.reward is not None or self.skill > 0
+        return self.reward is not None or self.skill > 0 or self.piece > 0 or self.chain is not None
 
     def gathering(self, key: str) -> QuestStep | None:
         return next((step for step in self.steps if step.do == "gather" and step.key == key), None)
@@ -392,50 +494,82 @@ def read_for_skills(presets: Path) -> Mapping[str, JobQuest]:
     return {quest.name: quest for quest in map(from_data, rows)}
 
 
+@lru_cache(maxsize=4)
+def read_chains(presets: Path) -> Mapping[str, JobQuest]:
+    """By name, in the order in which they are to be done."""
+    file = presets / CHAINS_NAME
+    rows = json.loads(file.read_text(encoding="utf-8"))["quests"] if file.is_file() else ()
+    return {quest.name: quest for quest in map(from_data, rows)}
+
+
 def from_data(row: Mapping[str, Any]) -> JobQuest:
     weapon = row["weapon"] or {"item": 0, "weaker": ()}
     return JobQuest(
-        row["job"],
+        job=row["job"],
         # As everywhere else in the settings, however the file calls it.
-        known.name
-        if not row.keys() & {"exp", "skill"} and (known := job_tree.find(row["job"])) is not None
+        name=known.name
+        if not row.keys() & {"exp", "skill", "piece", "chain"} and (known := job_tree.find(row["job"])) is not None
         else row["name"],
-        frozenset(row["ids"]),
-        frozenset(row["from"]),
-        row["zeny"],
-        row.get("base_level", 0),
-        tuple(_material({"from": (), **item}) for item in row.get("awaits", ())),
-        frozenset(row["quests"]),
-        frozenset(row["keep"]),
-        weapon["item"],
-        frozenset(weapon["weaker"]),
-        tuple(_step(step) for step in row["steps"]),
-        row.get("sex", ""),
-        row.get("job_level", 0),
-        {int(job): level for job, level in row.get("last_levels", {}).items()},
-        _leave(row["leave"]) if "leave" in row else None,
-        {item: (level, places) for item, level, places in row.get("gifts", ())},
-        row.get("fare_home", 0),
-        _reward(row["exp"]) if "exp" in row else None,
-        row.get("slow", ""),
-        row.get("not_reborn", ""),
-        row.get("skill", 0),
-        row,
+        ids=frozenset(row["ids"]),
+        before=frozenset(row["from"]),
+        zeny=row["zeny"],
+        base_level=row.get("base_level", 0),
+        awaits=tuple(_material({"from": (), **item}) for item in row.get("awaits", ())),
+        quests=frozenset(row["quests"]),
+        keep=frozenset(row["keep"]),
+        weapon=weapon["item"],
+        weaker=frozenset(weapon["weaker"]),
+        steps=tuple(_step(step) for step in row["steps"]),
+        sex=row.get("sex", ""),
+        job_level=row.get("job_level", 0),
+        last_levels={int(job): level for job, level in row.get("last_levels", {}).items()},
+        leave=_leave(row["leave"]) if "leave" in row else None,
+        gifts={item: (level, places) for item, level, places in row.get("gifts", ())},
+        fare_home=row.get("fare_home", 0),
+        reward=_reward(row["exp"]) if "exp" in row else None,
+        slow=row.get("slow", ""),
+        not_reborn=row.get("not_reborn", ""),
+        skill=row.get("skill", 0),
+        until=row.get("until", 0),
+        piece=row.get("piece", 0),
+        family=row.get("family", ""),
+        chain=_chain(row["chain"]) if "chain" in row else None,
+        data=row,
+    )
+
+
+def _chain(row: Mapping[str, Any]) -> Chain:
+    return Chain(
+        kind=row["kind"],
+        levels=(row["levels"][0], row["levels"][1]),
+        base=row.get("base", 0),
+        again=row.get("again", 0),
+        finished=tuple(row.get("finished", ())),
+        proof=tuple(row.get("proof", ())),
+        logged=tuple(row.get("logged", ())),
+        carded=tuple(row.get("carded", ())),
+        needs=tuple((item, count) for item, count in row.get("needs", ())),
+        group=row.get("group", ""),
+        gifts=tuple(row.get("gifts", ())),
+        after=row.get("after", ""),
+        brings=(row["brings"][0], row["brings"][1]) if "brings" in row else (0, 0),
     )
 
 
 def _reward(row: Mapping[str, Any]) -> Reward:
     return Reward(
-        row["map"],
-        (row["levels"][0], row["levels"][1]),
-        row["base"],
-        row["job"],
-        row["again"],
-        row["way_min"],
-        tuple((level, exp, amount) for level, exp, amount in row["mobs"]),
-        tuple(row["elements"]),
-        tuple((hp, attack) for hp, attack in row["bodies"]),
-        row.get("flat", False),
+        map=row["map"],
+        levels=(row["levels"][0], row["levels"][1]),
+        base=row["base"],
+        job=row["job"],
+        again=row["again"],
+        way_min=row["way_min"],
+        mobs=tuple((level, exp, amount) for level, exp, amount in row["mobs"]),
+        elements=tuple(row["elements"]),
+        bodies=tuple((hp, attack) for hp, attack in row["bodies"]),
+        flat=row.get("flat", False),
+        brings=tuple((item, count, chance) for item, count, chance in row.get("brings", ())),
+        shares=frozenset(row.get("shares", ())),
     )
 
 
@@ -449,34 +583,35 @@ def _bare(told: Any) -> Bare:
         return Bare()
     place = told.get("kafra")
     keep = tuple(told.get("keep", ()))
-    return Bare(told.get("hands", False), told.get("weight", 0), tuple(place) if place else None, keep)
+    beside = tuple(place) if place else None
+    return Bare(told.get("hands", False), told.get("weight", 0), beside, keep, told.get("bottles", BOTTLES))
 
 
 def _step(row: Mapping[str, Any]) -> QuestStep:
     return QuestStep(
-        _when(row["when"]),
-        row["do"],
-        tuple((npc[0], npc[1], npc[2]) for npc in row.get("npcs", ())),
-        row.get("in_turn", False),
-        row.get("town", ""),
-        tuple(row.get("near", ())),
-        tuple(row.get("far", ())),
-        row.get("touch", False),
-        tuple(Answer(*answer) for answer in row.get("answers", ())),
-        row.get("tries", 5),
-        row.get("wait_ms", 0),
-        tuple(row.get("wear", ())),
-        row.get("on_foot", False),
-        _bare(row["bare"]) if row.get("bare") else None,
-        row.get("light", False),
-        tuple(row.get("arms", ())),
-        row.get("key", ""),
-        tuple(_material(item) for item in row.get("items", ())),
-        row.get("zeny", 0),
-        row.get("then", 0),
-        tuple(Told(*told) for told in row.get("told", ())),
-        row.get("kind", ""),
-        {
+        when=_when(row["when"]),
+        do=row["do"],
+        npcs=tuple((npc[0], npc[1], npc[2]) for npc in row.get("npcs", ())),
+        in_turn=row.get("in_turn", False),
+        town=row.get("town", ""),
+        near=tuple(row.get("near", ())),
+        far=tuple(row.get("far", ())),
+        touch=row.get("touch", False),
+        answers=tuple(_answer(answer) for answer in row.get("answers", ())),
+        tries=row.get("tries", 5),
+        wait_ms=row.get("wait_ms", 0),
+        wear=tuple(row.get("wear", ())),
+        on_foot=row.get("on_foot", False),
+        bare=_bare(row["bare"]) if row.get("bare") else None,
+        light=row.get("light", False),
+        arms=tuple(row.get("arms", ())),
+        key=row.get("key", ""),
+        items=tuple(_material(item) for item in row.get("items", ())),
+        zeny=row.get("zeny", 0),
+        then=row.get("then", 0),
+        told=tuple(Told(*told) for told in row.get("told", ())),
+        kind=row.get("kind", ""),
+        trial={
             key: row[key]
             for key in (
                 "map",
@@ -496,32 +631,44 @@ def _step(row: Mapping[str, Any]) -> QuestStep:
             )
             if key in row
         },
-        tuple(Input(*entry) for entry in row.get("inputs", ())),
-        row.get("reach", 1),
-        tuple(row.get("use", ())),
-        row.get("text", ""),
-        tuple(_step({"when": {}, "do": row["do"], **stop}) for stop in row.get("stops", ())),
-        tuple(row.get("room", (0, 0))),
-        tuple(row["back"]) if "back" in row else None,
-        row.get("unburdened", False),
-        row.get("penniless", False),
-        row.get("cost", 0),
-        None if "stand" not in row else (row["stand"][0], row["stand"][1]),
-        tuple((box[0], box[1], box[2], box[3]) for box in row.get("rooms_near", ())),
-        tuple(row.get("take_off", ())),
-        row.get("skill", 0),
-        {(place, x, y): (a, b) for place, x, y, a, b in row.get("stands", ())},
-        tuple(row["comes_out"]) if "comes_out" in row else None,
-        row.get("away_ms", 0),
-        row.get("well_pct", 0),
-        row.get("strips", False),
-        row.get("fight_back", False),
-        row.get("stock_up", False),
+        inputs=tuple(Input(*entry) for entry in row.get("inputs", ())),
+        reach=row.get("reach", 1),
+        use=tuple(row.get("use", ())),
+        text=row.get("text", ""),
+        stops=tuple(_step({"when": {}, "do": row["do"], **stop}) for stop in row.get("stops", ())),
+        room=tuple(row.get("room", (0, 0))),
+        back=tuple(row["back"]) if "back" in row else None,
+        unburdened=row.get("unburdened", False),
+        penniless=row.get("penniless", False),
+        cost=row.get("cost", 0),
+        stand=None if "stand" not in row else (row["stand"][0], row["stand"][1]),
+        rooms=tuple((box[0], box[1], box[2], box[3]) for box in row.get("rooms_near", ())),
+        take_off=tuple(row.get("take_off", ())),
+        skill=row.get("skill", 0),
+        makes=row.get("makes", 0),
+        tool=row.get("tool", 0),
+        trades=tuple((item, count) for item, count in row.get("trades", ())),
+        smash=row.get("smash", 0),
+        stands={(place, x, y): (a, b) for place, x, y, a, b in row.get("stands", ())},
+        comes_out=tuple(row["comes_out"]) if "comes_out" in row else None,
+        away_ms=row.get("away_ms", 0),
+        well_pct=row.get("well_pct", 0),
+        strips=row.get("strips", False),
+        fight_back=row.get("fight_back", False),
+        stock_up=row.get("stock_up", False),
         passed=row.get("passed", False),
+        hurry=row.get("hurry", False),
         gear_up=row.get("gear_up", 0),
         pages=row.get("pages", 0),
         signs=tuple((s[0], s[1], s[2], s[3], s[4], s[5], s[6], s[7]) for s in row.get("signs", ())),
     )
+
+
+def _answer(row: Sequence[Any]) -> Answer:
+    if len(row) <= 7:
+        return Answer(*row)
+    zh, en, ask, ask_en, nth, skill, times, jobs, plain, has = row
+    return Answer(zh, en, ask, ask_en, nth, skill, times, tuple(jobs), plain, has)
 
 
 def _when(row: Mapping[str, Any]) -> When:
@@ -529,52 +676,66 @@ def _when(row: Mapping[str, Any]) -> When:
         return tuple((int(item), count) for item, count in row.get(name, {}).items())
 
     return When(
-        row.get("no_quest", False),
-        tuple(row.get("quests", ())),
-        amounts("has"),
-        amounts("has_any"),
-        amounts("lacks"),
-        row.get("zeny", 0),
-        row.get("map", ""),
-        row.get("not_map", ""),
-        tuple((a[0], a[1], a[2], a[3]) for a in row.get("areas", ())),
-        tuple(row.get("orders", ())),
-        tuple(row.get("heard", ())),
-        row.get("guess", 0),
+        no_quest=row.get("no_quest", False),
+        quests=tuple(row.get("quests", ())),
+        has=amounts("has"),
+        has_any=amounts("has_any"),
+        lacks=amounts("lacks"),
+        zeny=row.get("zeny", 0),
+        map=row.get("map", ""),
+        not_map=row.get("not_map", ""),
+        areas=tuple((a[0], a[1], a[2], a[3]) for a in row.get("areas", ())),
+        orders=tuple(row.get("orders", ())),
+        heard=tuple(row.get("heard", ())),
+        guess=row.get("guess", 0),
         timer=row.get("timer", ""),
         status=row.get("status", 0),
         not_status=row.get("not_status", 0),
         refined=amounts("refined"),
         hunted=row.get("hunted", False),
+        base_level=row.get("base_level", 0),
+        mercenary=row.get("mercenary", False),
+        sold_out=row.get("sold_out", 0),
     )
 
 
 def _material(row: Mapping[str, Any]) -> Material:
     shop = row.get("shop")
     return Material(
-        row["item"],
-        row["name"],
-        row["count"],
-        tuple(
+        item=row["item"],
+        name=row["name"],
+        count=row["count"],
+        places=tuple(
             HuntingPlace(
-                place["map"],
-                place["map_name"],
-                tuple((mob, name) for mob, name in place["hunt"]),
-                tuple(place["bosses"]),
-                tuple((x, y) for x, y in place["waypoints"]),
+                map=place["map"],
+                map_name=place["map_name"],
+                hunt=tuple((mob, name) for mob, name in place["hunt"]),
+                bosses=tuple(place["bosses"]),
+                waypoints=tuple((x, y) for x, y in place["waypoints"]),
+                fly=bool(place.get("fly")),
             )
             for place in row["from"]
         ),
-        _shop(shop) if shop else None,
-        row.get("text", ""),
-        row.get("quest", 0),
-        row.get("hp", 0),
+        shop=_shop(shop) if shop else None,
+        text=row.get("text", ""),
+        save_up=row.get("save_up", False),
+        quest=row.get("quest", 0),
+        hp=row.get("hp", 0),
     )
 
 
 def _shop(row: Mapping[str, Any]) -> Shop:
     place, x, y = row["at"]
-    return Shop(place, x, y, row["price"], row["town"], tuple(row["near"]), row.get("menu", 0))
+    return Shop(
+        map=place,
+        x=x,
+        y=y,
+        price=row["price"],
+        town=row["town"],
+        near=tuple(row["near"]),
+        menu=row.get("menu", 0),
+        way_in=tuple(_step(step) for step in row.get("way_in", ())),
+    )
 
 
 # --- the profile for hunting a material ----------------------------------------------------------
@@ -583,30 +744,32 @@ def _shop(row: Mapping[str, Any]) -> Shop:
 def gather_name(profile: str, quest: JobQuest, step: QuestStep, item: Material, place: int | None) -> str:
     """What to load instead of ``profile`` to hunt ``item`` at that one of its places. None: to buy it, or
     only to look for it in the storage when no shop has it either."""
-    base, where = without_gathering(profile), IN_SHOP if place is None else str(place + 1)
-    mark = TASK if quest.aside else GATHER
-    return f"{base}{'' if MARK in base else MARK}{mark}{quest.name}{step.key}：{item.name}{where}"
+    where = IN_SHOP if place is None else str(place + 1)
+    errand = f"{TASK if quest.aside else GATHER}{quest.name}{step.key}：{item.name}{where}"
+    return str(replace(PlanName.parse(profile), errand=errand))
+
+
+def told_errand(name: PlanName, known: Iterable[str]) -> str:
+    """For people: 「轉職成獵人：瑪哪樹枝」 for "＋轉職獵人4002：瑪哪樹枝1"."""
+    head, _, item = name.sought.partition("：")
+    quest = max((each for each in known if head.startswith(each)), key=len, default=head.rstrip("0123456789"))
+    if name.errand.startswith(GATHER):
+        quest = f"轉職成{quest}"
+    item = item.removesuffix(IN_SHOP).rstrip("0123456789")
+    # A piece of gear is called after itself and the place where it falls.
+    return quest if item in ("", ANY) or quest.startswith(f"{item}（") else f"{quest}：{item}"
 
 
 def without_gathering(profile: str) -> str:
-    return split(profile)[0].removesuffix(MARK)
+    return str(replace(PlanName.parse(profile), errand=""))
 
 
 def is_gathering(profile: str) -> bool:
-    return bool(split(profile)[1])
-
-
-def split(profile: str) -> tuple[str, str]:
-    """What stands before GATHER or TASK, and what behind it."""
-    for mark in (GATHER, TASK):
-        base, found, text = profile.partition(mark)
-        if found:
-            return base, text
-    return profile, ""
+    return bool(PlanName.parse(profile).errand)
 
 
 def find(known: Mapping[str, JobQuest], text: str) -> tuple[QuestStep, Material, HuntingPlace | None] | None:
-    """``text``: what stands behind GATHER or TASK. No place: the shop."""
+    """``text``: PlanName.sought. No place: the shop."""
     head, _, tail = text.partition("：")
     # 騎士領主 begins like 騎士.
     names = sorted((name for name in known if head.startswith(name)), key=len)

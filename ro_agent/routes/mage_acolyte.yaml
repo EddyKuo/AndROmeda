@@ -8,12 +8,12 @@ routes:
   mode: solo
   script: jobs/mage_fire.yaml
   steps:
-  - levels: [10, 18]
+  - levels: [10, 33]
     map: pay_fild02
     hunt: [SNAKE, WORM_TAIL, SPORE]
     avoid: [C3_SNAKE]
     home: prontera
-    dps: 130
+    dps: 260
     range: 9
     targets: 1
     element: Fire
@@ -21,27 +21,13 @@ routes:
     potions: [紅色藥水]
     values: calculated
     sources: []
-    note: 青蛇、森靈、魔菇都不會主動打人，魔法師兩三招就倒。魔杖先用手杖，之後換橡木魔杖，24 級起有錢再換言靈魔杖（吉芬、朱諾有賣）
-  - levels: [18, 26]
-    map: mjolnir_01
-    hunt: [CARAMEL, BIGFOOT, CREAMY, STAINER]
-    avoid: [C1_CARAMEL]
-    home: prontera
-    dps: 210
-    range: 9
-    targets: 1
-    element: Fire
-    magic: true
-    potions: [紅色藥水]
-    values: calculated
-    sources: []
-    note: 刺蝟蟲和大腳熊怕火，全圖都不會主動攻擊
-  - levels: [26, 50]
+    note: 青蛇、森靈、魔菇都不會主動打人，兩三招就倒。1 倍倍率算起來 20 級以後每小時賺三四萬，比妙勒尼山脈北區多一半，倒下的次數只有四分之一，所以待到 33 級
+  - levels: [33, 58]
     map: ayo_fild01
     hunt: [YOYO, COCO, SMOKIE]
     avoid: [C4_SMOKIE]
     home: prontera
-    dps: 380
+    dps: 540
     range: 9
     targets: 1
     element: Fire
@@ -49,13 +35,13 @@ routes:
     potions: [紅色藥水, 黃色藥水]
     values: calculated
     sources: []
-    note: 溜溜猴、松鼠、狸貓都是怕火的地屬性，也不會主動打人。這段待得久，換到更高的圖 HP 撐不住
-  - levels: [50, 65]
-    map: mjolnir_08
-    hunt: [KIND_OF_BEETLE, SAVAGE, FLORA]
-    avoid: [C4_KIND_OF_BEETLE]
+    note: 溜溜猴、松鼠、狸貓都是怕火的地屬性，也不會主動打人。50 級時經驗比妙勒尼山脈南區多，倒下的次數只有七分之一
+  - levels: [58, 66]
+    map: moc_fild03
+    hunt: [WOLF, ARGOS, STEEL_CHONCHON]
+    avoid: [C1_WOLF]
     home: prontera
-    dps: 450
+    dps: 710
     range: 9
     targets: 1
     element: Fire
@@ -63,100 +49,105 @@ routes:
     potions: [黃色藥水]
     values: calculated
     sources: []
-    note: 一張圖有 169 隻巨象甲蟲，全部怕火，打牠才還手。噬人花會先打人但不會走路，先站遠。魔法從 9 格外放，怪走到面前就先退。
-  - levels: [65, 84]
-    map: yuno_fild12
-    hunt: [GEOGRAPHER, MANTIS]
-    avoid: [C1_GEOGRAPHER]
+    note: 狼最多，是怕火的地屬性，打牠才會還手，附近的狼會一起來。蜘蛛和綠蒼蠅會主動打人
+  - levels: [66, 84]
+    map: cmd_fild09
+    hunt: [METALLER]
+    avoid: []
     home: prontera
-    dps: 800
+    dps: 2200
     range: 9
     targets: 1
-    element: Fire
+    element: Earth
     magic: true
     potions: [黃色藥水]
     values: calculated
     sources: []
-    note: 邪惡向日葵不會走路，站在 7 格外就打不到你。螳螂會追人，先打
-  - levels: [84, 100]
+    note: 重金屬蝗蟲最多，是火屬性，用地屬性或水屬性打，火打不動。血少又打不痛人，經驗和妙勒尼山脈南區一樣，倒下的次數少一半，也不賠錢
+  - levels: [84, 110]
     map: mosk_dun01
     hunt: [WOOD_GOBLIN, LES, MANTIS, POPORING]
     avoid: [C5_WOOD_GOBLIN]
     home: prontera
-    dps: 1500
+    dps: 4100
     range: 9
     targets: 1
     element: Fire
     magic: true
-    potions: [黃色藥水, 白色藥水]
+    potions: [黃色糖漿, 紅色糖漿]
     values: calculated
     sources: []
-    note: 樹林哥布靈和雷斯是地屬性，不會主動打人，只有螳螂會
-  - levels: [100, 115]
-    map: spl_fild01
-    hunt: [PINGUICULA_D, NAGA, C2_PINGUICULA_D]
-    avoid: []
+    note: 樹林哥布靈和雷斯是地屬性，不會主動打人，只有螳螂會。100 級前後一小時的經驗是精靈森林的三十倍
+  - levels: [110, 120]
+    map: mal_dun01
+    hunt: [RED_ERUMA, SIORAVA, ASTER, CRAB]
+    avoid: [WILD_RIDER]
     home: prontera
-    dps: 1600
+    dps: 8200
     range: 9
-    targets: 1
-    element: Fire
-    potions: [黃色藥水, 白色藥水]
-    values: calculated
-    sources: ['https://irowiki.org/wiki/Leveling_Spots']
-    note: 捕蟲堇妖和那迦會先動手，獨角飛馬不會。那迦打得最痛，HP 低於六成先退。沒有王。
-  - levels: [115, 150]
-    map: man_fild02
-    hunt: [BRADIUM_GOLEM, CENTIPEDE, TATACHO, C5_BRADIUM_GOLEM]
-    avoid: []
-    home: prontera
-    dps: 3400
-    range: 9
-    targets: 1
-    element: Fire
-    potions: [黃色藥水, 白色藥水]
+    targets: 2
+    element: Ghost
+    magic: true
+    potions: [黃色糖漿, 紅色糖漿]
     values: calculated
     sources: []
-    note: 地屬性和毒屬性為主。鈽鐳巨人很耐打，血不夠就先休息。會先動手的：鈽鐳巨人、變異蜈蚣。加強版的怪很耐打，別碰。
-  - levels: [150, 185]
+    note: 紅海星和胖胖波利是水屬性，用念屬性打，火打不痛。打牠才會還手，只有海星會先動手。圖上有王，看到就飛走
+  - levels: [120, 128]
+    map: ra_fild08
+    hunt: [ANACONDAQ, ROWEEN, HILL_WIND_1]
+    avoid: []
+    home: prontera
+    dps: 9100
+    range: 9
+    targets: 2
+    element: Fire
+    magic: true
+    potions: [黃色糖漿, 紅色糖漿]
+    values: calculated
+    sources: []
+    note: 毒蛇最多，會先動手，土狼會成群圍上來。過了 128 級，等級差太多，經驗剩一成
+  - levels: [128, 150]
+    map: moc_prydn1
+    hunt: [N_MINOROUS, N_VERIT, N_MUMMY]
+    avoid: [C4_MINOROUS]
+    home: prontera
+    dps: 10900
+    range: 9
+    targets: 2
+    element: Ghost
+    magic: true
+    potions: [黃色糖漿, 紅色糖漿]
+    values: calculated
+    sources: []
+    note: 夢魘金字塔地下 1 樓。米洛斯是火屬性、會先動手，木乃伊犬和木乃伊是不死屬性，血兩萬多，單下不到一千。1 倍倍率一小時會倒下一兩次，但經驗是別張圖的兩倍。沒有王
+  - levels: [150, 222]
     map: pay_d03_i
-    hunt: [ILL_BON_GUN, ILL_MUNAK, ILL_SOHEE, ILL_ARCHER_SKELETON, ILL_FURY_HERO]
+    hunt: [ILL_BON_GUN, ILL_MUNAK, ILL_SOHEE, ILL_ARCHER_SKELETON, ILL_NINE_TAIL, ILL_FURY_HERO]
     avoid: []
     home: prontera
-    dps: 5000
+    dps: 13600
     range: 9
-    targets: 1
+    targets: 2
     element: Fire
-    potions: [白色藥水]
+    magic: true
+    potions: [黃色糖漿, 紅色糖漿]
     values: calculated
     sources: ['https://irowiki.org/wiki/Illusion_Dungeons', 'https://forum.gamer.com.tw/C.php?bsn=4212&snA=434047']
-    note: 幻影圖沒有等級懲罰。不死屬性最多，用聖屬性最快；鬼女是水屬性。都會先動手，但攻擊不到一千，打得慢的職業在這裡最安全。沒有王。
-  - levels: [185, 225]
-    map: ice_d03_i
-    hunt: [ILL_GAZETI, ILL_SNOWIER, ILL_ICE_TITAN, ILL_ICEICLE]
+    note: 幻影圖沒有等級懲罰，180 級來經驗也不會變少。不死屬性最多，用火或念；九尾狐是火屬性，鬼女是水屬性。都會先動手，單下不到一千。沒有王
+  - levels: [222, 276]
+    map: tur_d03_i
+    hunt: [ILL_PERMETER, ILL_SOLIDER]
     avoid: []
     home: prontera
-    dps: 18400
+    dps: 167000
     range: 9
-    targets: 1
+    targets: 2
     element: Fire
-    potions: [白色藥水]
+    magic: true
+    potions: [黃色糖漿, 紅色糖漿]
     values: calculated
-    sources: ['https://irowiki.org/wiki/Illusion_Dungeons', 'https://www.ptt.cc/bbs/RO/M.1612140302.A.198.html']
-    note: 幻影圖沒有等級懲罰，120 級到兩百多級都拿滿額經驗，可以待很久。傳送師到拉赫冰穴 2 樓，往南走到 (150, 11) 的洞口進去。全是水屬性，用風屬性最快。會先動手，單下一千多；堅硬冰柱不會走，但打得到遠處。沒有王。
-  - levels: [225, 276]
-    map: iz_d04_i
-    hunt: [ILL_MERMAN, ILL_SROPHO, ILL_DEVIACE, ILL_OBEAUNE, ILL_MARSE]
-    avoid: [ILL_KRAKEN]
-    home: prontera
-    dps: 40000
-    range: 9
-    targets: 1
-    element: Fire
-    potions: [白色藥水]
-    values: calculated
-    sources: ['https://forum.gamer.com.tw/C.php?bsn=4212&snA=439715', 'https://www.inven.co.kr/board/ro/1957/2242']
-    note: 幻影圖沒有等級懲罰。225 隻全是水屬性，很密，用風屬性最快，用火也行：實測 Base 230 的大法師 73 秒打倒 17 隻，海灘地洞那張 78 秒一隻都沒打倒還掉了 13 萬 HP。會先動手，單下兩三千，HP 留六成以上。第一次進去前，程式會自己去依斯魯得和普隆德拉圖書館把話講完。打滿一定數量會出王，看到就飛走。
+    sources: []
+    note: 幻影圖沒有等級懲罰。艾爾貝塔 (211, 28) 的騎士帶路。只有岩石龜和果樹龜，血五十多萬，會先動手，單下三千，HP 留六成以上。這裡的經驗是深淵海底洞穴的一倍半，藥水錢只要一半。沒有王
 - key: mage_ice
   name: 冰雷法師單人練功
   jobs: [mage, mage_high, wizard, high_wizard, warlock, warlock_t, arch_mage]
@@ -206,7 +197,7 @@ routes:
     values: both
     sources: [https://irowiki.org/wiki/Leveling_Spots]
     note: 工蟻、兵蟻都不會主動攻擊，血五百上下。白蟻幼蟲不會動，順手打掉
-  - levels: [50, 65]
+  - levels: [50, 66]
     map: mjolnir_08
     hunt: [KIND_OF_BEETLE, SAVAGE, FLORA]
     avoid: [C4_KIND_OF_BEETLE]
@@ -220,12 +211,12 @@ routes:
     values: calculated
     sources: []
     note: 一張圖有 169 隻巨象甲蟲，打牠才還手。噬人花會先打人但不會走路，先站遠。魔法從 9 格外放，怪走到面前就先退。
-  - levels: [65, 84]
-    map: yuno_fild12
-    hunt: [GEOGRAPHER, MANTIS]
-    avoid: [C1_GEOGRAPHER]
+  - levels: [66, 84]
+    map: cmd_fild09
+    hunt: [METALLER]
+    avoid: []
     home: prontera
-    dps: 850
+    dps: 1300
     range: 9
     targets: 1
     element: Water
@@ -233,74 +224,78 @@ routes:
     potions: [黃色藥水]
     values: calculated
     sources: []
-    note: 邪惡向日葵不會走路，站在 7 格外就打不到你。螳螂會追人，先打。雷打地屬性比較弱，靠暴風雪
-  - levels: [84, 100]
+    note: 重金屬蝗蟲最多，是火屬性，用地屬性或水屬性打，火打不動。血少又打不痛人，經驗和妙勒尼山脈南區一樣，倒下的次數少一半，也不賠錢
+  - levels: [84, 110]
     map: mosk_dun01
     hunt: [WOOD_GOBLIN, LES, MANTIS, POPORING]
     avoid: [C5_WOOD_GOBLIN]
     home: prontera
-    dps: 1500
+    dps: 2500
     range: 9
     targets: 1
     element: Water
     magic: true
-    potions: [黃色藥水, 白色藥水]
+    potions: [黃色糖漿, 紅色糖漿]
     values: calculated
     sources: []
-    note: 樹林哥布靈和雷斯是地屬性，不會主動打人，只有螳螂會。冰雷流用暴風雪清
-  - levels: [100, 110]
-    map: mag_dun01
-    hunt: [EXPLOSION, LAVA_GOLEM, KAHO, BLAZZER, GRIZZLY, C4_EXPLOSION]
-    avoid: []
+    note: 樹林哥布靈和雷斯是地屬性，不會主動打人，只有螳螂會。100 級前後一小時的經驗是精靈森林的三十倍
+  - levels: [110, 120]
+    map: mal_dun01
+    hunt: [RED_ERUMA, SIORAVA, ASTER, CRAB]
+    avoid: [WILD_RIDER]
     home: prontera
-    dps: 1600
+    dps: 5000
     range: 9
-    targets: 1
-    element: Water
-    potions: [黃色藥水, 白色藥水]
-    values: calculated
-    sources: []
-    note: 全是火屬性怪，不要用火屬性攻擊。怪很密，血低於一半先離開。沒有王。
-  - levels: [110, 145]
-    map: thor_v02
-    hunt: [KNOCKER, C3_KNOCKER]
-    avoid: [SALAMANDER, BOW_GUARDIAN, SWORD_GUARDIAN]
-    home: prontera
-    dps: 5400
-    range: 9
-    targets: 1
-    element: Water
-    potions: [黃色藥水, 白色藥水]
-    values: calculated
-    sources: []
-    note: 礦坑小精靈占大多數，是地屬性，會先動手。炙燄魔和卡浩是火屬性，會放火。三隻小王各一隻，看到就走開。實測 Base 129 的咒術士在這裡和帝恩地區經驗一樣，掉的血只有一半。
-  - levels: [145, 165]
-    map: pay_d03_i
-    hunt: [ILL_BON_GUN, ILL_SOHEE, ILL_MUNAK, ILL_ARCHER_SKELETON, ILL_NINE_TAIL, ILL_FURY_HERO]
-    avoid: []
-    home: prontera
-    dps: 4300
-    range: 9
-    targets: 1
+    targets: 2
     element: Wind
-    potions: [黃色藥水, 白色藥水]
+    magic: true
+    potions: [黃色糖漿, 紅色糖漿]
+    values: calculated
+    sources: []
+    note: 紅海星和胖胖波利是水屬性，用雷打最快。打牠才會還手，只有海星會先動手。圖上有王，看到就飛走
+  - levels: [120, 128]
+    map: ra_fild08
+    hunt: [ANACONDAQ, ROWEEN, HILL_WIND_1]
+    avoid: []
+    home: prontera
+    dps: 5500
+    range: 9
+    targets: 2
+    element: Water
+    magic: true
+    potions: [黃色糖漿, 紅色糖漿]
+    values: calculated
+    sources: []
+    note: 毒蛇最多，會先動手，土狼會成群圍上來。過了 128 級，等級差太多，經驗剩一成
+  - levels: [128, 150]
+    map: moc_prydn1
+    hunt: [N_MINOROUS, N_VERIT, N_MUMMY]
+    avoid: [C4_MINOROUS]
+    home: prontera
+    dps: 6500
+    range: 9
+    targets: 2
+    element: Water
+    magic: true
+    potions: [黃色糖漿, 紅色糖漿]
+    values: calculated
+    sources: []
+    note: 夢魘金字塔地下 1 樓。米洛斯是火屬性、會先動手，木乃伊犬和木乃伊是不死屬性，血兩萬多，單下不到一千。1 倍倍率一小時會倒下一兩次，但經驗是別張圖的兩倍。沒有王
+  - levels: [150, 222]
+    map: pay_d03_i
+    hunt: [ILL_BON_GUN, ILL_MUNAK, ILL_SOHEE, ILL_ARCHER_SKELETON, ILL_NINE_TAIL, ILL_FURY_HERO]
+    avoid: []
+    home: prontera
+    dps: 8200
+    range: 9
+    targets: 2
+    element: Wind
+    magic: true
+    potions: [黃色糖漿, 紅色糖漿]
     values: calculated
     sources: ['https://irowiki.org/wiki/Illusion_Dungeons', 'https://forum.gamer.com.tw/C.php?bsn=4212&snA=434047']
-    note: 幻影圖沒有等級懲罰。不死屬性最多，用聖屬性最快；鬼女是水屬性。都會先動手，但攻擊不到一千，打得慢的職業在這裡最安全。沒有王。
-  - levels: [165, 230]
-    map: ice_d03_i
-    hunt: [ILL_GAZETI, ILL_SNOWIER, ILL_ICE_TITAN, ILL_ICEICLE]
-    avoid: []
-    home: prontera
-    dps: 6700
-    range: 9
-    targets: 1
-    element: Wind
-    potions: [白色藥水]
-    values: calculated
-    sources: ['https://irowiki.org/wiki/Illusion_Dungeons', 'https://www.ptt.cc/bbs/RO/M.1612140302.A.198.html']
-    note: 幻影圖沒有等級懲罰，120 級到兩百多級都拿滿額經驗，可以待很久。傳送師到拉赫冰穴 2 樓，往南走到 (150, 11) 的洞口進去。全是水屬性，用風屬性最快。會先動手，單下一千多；堅硬冰柱不會走，但打得到遠處。沒有王。
-  - levels: [230, 276]
+    note: 幻影圖沒有等級懲罰，180 級來經驗也不會變少。不死屬性最多，冰雷都打得動；九尾狐是火屬性，鬼女是水屬性，用雷最快。都會先動手，單下不到一千。沒有王
+  - levels: [222, 276]
     map: iz_d04_i
     hunt: [ILL_MERMAN, ILL_SROPHO, ILL_DEVIACE, ILL_OBEAUNE, ILL_MARSE]
     avoid: [ILL_KRAKEN]
@@ -348,12 +343,12 @@ routes:
     values: both
     sources: [https://irowiki.org/wiki/Leveling_Spots]
     note: 腐屍會主動靠過來，邪骸戰士不會。邊退邊打，賣的錢也多。24 級起有錢再換言靈魔杖（吉芬、朱諾有賣）
-  - levels: [28, 46]
+  - levels: [28, 58]
     map: ayo_fild01
     hunt: [YOYO, COCO, SMOKIE]
     avoid: [C4_SMOKIE]
     home: prontera
-    dps: 300
+    dps: 540
     range: 9
     targets: 1
     element: Ghost
@@ -361,13 +356,13 @@ routes:
     potions: [紅色藥水, 黃色藥水]
     values: calculated
     sources: []
-    note: 聖靈召喚兩下一隻，怪不會主動打人
-  - levels: [46, 65]
-    map: cmd_fild04
-    hunt: [SEE_OTTER, GALAPAGO, SHELLFISH, CRAB, ASTER]
-    avoid: [C3_SEE_OTTER]
+    note: 溜溜猴、松鼠、狸貓都是怕火的地屬性，也不會主動打人。50 級時經驗比妙勒尼山脈南區多，倒下的次數只有七分之一
+  - levels: [58, 66]
+    map: moc_fild03
+    hunt: [WOLF, ARGOS, STEEL_CHONCHON]
+    avoid: [C1_WOLF]
     home: prontera
-    dps: 360
+    dps: 710
     range: 9
     targets: 1
     element: Ghost
@@ -375,13 +370,13 @@ routes:
     potions: [黃色藥水]
     values: calculated
     sources: []
-    note: 海獺一隻在掉寶 1 倍時平均賣 86 Zeny，是這個等級最值錢的怪之一。經驗慢一點，但轉生要的 1,285,000 Zeny 從這裡就開始存，整段算起來比較快。都是水屬性，海獺會先動手，沒有王。
-  - levels: [65, 84]
-    map: yuno_fild12
-    hunt: [GEOGRAPHER, MANTIS]
-    avoid: [C1_GEOGRAPHER]
+    note: 狼最多，是怕火的地屬性，打牠才會還手，附近的狼會一起來。蜘蛛和綠蒼蠅會主動打人
+  - levels: [66, 84]
+    map: cmd_fild09
+    hunt: [METALLER]
+    avoid: []
     home: prontera
-    dps: 800
+    dps: 2200
     range: 9
     targets: 1
     element: Ghost
@@ -389,86 +384,91 @@ routes:
     potions: [黃色藥水]
     values: calculated
     sources: []
-    note: 邪惡向日葵不會走路，站在 7 格外就打不到你。螳螂會追人，先打
-  - levels: [84, 100]
+    note: 重金屬蝗蟲最多，是火屬性，用地屬性或水屬性打，火打不動。血少又打不痛人，經驗和妙勒尼山脈南區一樣，倒下的次數少一半，也不賠錢
+  - levels: [84, 110]
     map: mosk_dun01
     hunt: [WOOD_GOBLIN, LES, MANTIS, POPORING]
     avoid: [C5_WOOD_GOBLIN]
     home: prontera
-    dps: 1400
+    dps: 4100
     range: 9
     targets: 1
     element: Ghost
     magic: true
-    potions: [黃色藥水, 白色藥水]
+    potions: [黃色糖漿, 紅色糖漿]
     values: calculated
     sources: []
-    note: 樹林哥布靈和雷斯是地屬性，不會主動打人，只有螳螂會
-  - levels: [100, 115]
-    map: ve_fild03
-    hunt: [MAGMARING, MUSCIPULAR, DROSERA, C1_MAGMARING]
+    note: 樹林哥布靈和雷斯是地屬性，不會主動打人，只有螳螂會。100 級前後一小時的經驗是精靈森林的三十倍
+  - levels: [110, 120]
+    map: mal_dun01
+    hunt: [RED_ERUMA, SIORAVA, ASTER, CRAB]
+    avoid: [WILD_RIDER]
+    home: prontera
+    dps: 8200
+    range: 9
+    targets: 2
+    element: Ghost
+    magic: true
+    potions: [黃色糖漿, 紅色糖漿]
+    values: calculated
+    sources: []
+    note: 紅海星和胖胖波利是水屬性，用念屬性打，火打不痛。打牠才會還手，只有海星會先動手。圖上有王，看到就飛走
+  - levels: [120, 128]
+    map: ra_fild08
+    hunt: [ANACONDAQ, ROWEEN, HILL_WIND_1]
     avoid: []
     home: prontera
-    dps: 1600
+    dps: 9100
     range: 9
-    targets: 1
+    targets: 2
     element: Ghost
-    potions: [黃色藥水, 白色藥水]
+    magic: true
+    potions: [黃色糖漿, 紅色糖漿]
     values: calculated
-    sources: ['https://irowiki.org/wiki/Leveling_Spots', 'https://www.irowiki.org/wiki/Leveling_Spots/Old']
-    note: 岩漿波利不主動攻擊，兩種食蟲植物不會走路，捕蟲草打得到 7 格。沒有王。估計更前面的圖怪太痛，這個等級撐不住。
-  - levels: [115, 145]
-    map: man_fild03
-    hunt: [HILLSRION, CENTIPEDE, TATACHO]
-    avoid: [HARDROCK_MOMMOTH]
+    sources: []
+    note: 毒蛇最多，會先動手，土狼會成群圍上來。過了 128 級，等級差太多，經驗剩一成
+  - levels: [128, 150]
+    map: moc_prydn1
+    hunt: [N_MINOROUS, N_VERIT, N_MUMMY]
+    avoid: [C4_MINOROUS]
     home: prontera
-    dps: 3400
+    dps: 10900
     range: 9
-    targets: 1
+    targets: 2
     element: Ghost
-    potions: [黃色藥水, 白色藥水]
+    magic: true
+    potions: [黃色糖漿, 紅色糖漿]
     values: calculated
-    sources: ['https://irowiki.org/wiki/Leveling_Spots']
-    note: 地屬性最多，用火屬性最快。變異蜈蚣會先動手。硬石猛瑪看到就飛走。
-  - levels: [145, 180]
+    sources: []
+    note: 夢魘金字塔地下 1 樓。米洛斯是火屬性、會先動手，木乃伊犬和木乃伊是不死屬性，血兩萬多，單下不到一千。1 倍倍率一小時會倒下一兩次，但經驗是別張圖的兩倍。沒有王
+  - levels: [150, 222]
     map: pay_d03_i
     hunt: [ILL_BON_GUN, ILL_MUNAK, ILL_SOHEE, ILL_ARCHER_SKELETON, ILL_NINE_TAIL, ILL_FURY_HERO]
     avoid: []
     home: prontera
-    dps: 4500
+    dps: 13600
     range: 9
-    targets: 1
+    targets: 2
     element: Ghost
-    potions: [白色藥水]
+    magic: true
+    potions: [黃色糖漿, 紅色糖漿]
     values: calculated
     sources: ['https://irowiki.org/wiki/Illusion_Dungeons', 'https://forum.gamer.com.tw/C.php?bsn=4212&snA=434047']
-    note: 幻影圖沒有等級懲罰。不死屬性最多，用聖屬性最快；鬼女是水屬性。都會先動手，但攻擊不到一千，打得慢的職業在這裡最安全。沒有王。
-  - levels: [180, 225]
-    map: ice_d03_i
-    hunt: [ILL_GAZETI, ILL_SNOWIER, ILL_ICE_TITAN, ILL_ICEICLE]
+    note: 幻影圖沒有等級懲罰，180 級來經驗也不會變少。不死屬性最多，用火或念；九尾狐是火屬性，鬼女是水屬性。都會先動手，單下不到一千。沒有王
+  - levels: [222, 276]
+    map: tur_d03_i
+    hunt: [ILL_PERMETER, ILL_SOLIDER]
     avoid: []
     home: prontera
-    dps: 15700
+    dps: 167000
     range: 9
-    targets: 1
+    targets: 2
     element: Ghost
-    potions: [白色藥水]
+    magic: true
+    potions: [黃色糖漿, 紅色糖漿]
     values: calculated
-    sources: ['https://irowiki.org/wiki/Illusion_Dungeons', 'https://www.ptt.cc/bbs/RO/M.1612140302.A.198.html']
-    note: 幻影圖沒有等級懲罰，120 級到兩百多級都拿滿額經驗，可以待很久。傳送師到拉赫冰穴 2 樓，往南走到 (150, 11) 的洞口進去。全是水屬性，用風屬性最快。會先動手，單下一千多；堅硬冰柱不會走，但打得到遠處。沒有王。
-  - levels: [225, 276]
-    map: iz_d04_i
-    hunt: [ILL_MERMAN, ILL_SROPHO, ILL_DEVIACE, ILL_OBEAUNE, ILL_MARSE]
-    avoid: [ILL_KRAKEN]
-    home: prontera
-    dps: 40000
-    range: 9
-    targets: 1
-    element: Ghost
-    potions: [白色藥水]
-    values: calculated
-    sources: ['https://forum.gamer.com.tw/C.php?bsn=4212&snA=439715', 'https://www.inven.co.kr/board/ro/1957/2242']
-    note: 幻影圖沒有等級懲罰。225 隻全是水屬性，很密，用風屬性最快。會先動手，單下兩三千，HP 留六成以上。第一次進去前，程式會自己去依斯魯得和普隆德拉圖書館把話講完。打滿一定數量會出王，看到就飛走。
+    sources: []
+    note: 幻影圖沒有等級懲罰。艾爾貝塔 (211, 28) 的騎士帶路。只有岩石龜和果樹龜，血五十多萬，會先動手，單下三千，HP 留六成以上。這裡的經驗是深淵海底洞穴的一倍半，藥水錢只要一半。沒有王
 - key: sage_elemental
   name: 元素賢者單人練功
   jobs: [mage, mage_high, sage, professor, sorcerer, sorcerer_t, elemental_master]
@@ -476,12 +476,12 @@ routes:
   mode: solo
   script: jobs/sage_elemental.yaml
   steps:
-  - levels: [10, 18]
+  - levels: [10, 33]
     map: pay_fild02
     hunt: [SNAKE, WORM_TAIL, SPORE]
     avoid: [C3_SNAKE]
     home: prontera
-    dps: 130
+    dps: 260
     range: 9
     targets: 1
     element: Fire
@@ -489,27 +489,13 @@ routes:
     potions: [紅色藥水]
     values: calculated
     sources: []
-    note: 青蛇、森靈、魔菇都不會主動打人，魔法師兩三招就倒。魔杖先用手杖，之後換橡木魔杖，24 級起有錢再換言靈魔杖（吉芬、朱諾有賣）
-  - levels: [18, 26]
-    map: mjolnir_01
-    hunt: [CARAMEL, BIGFOOT, CREAMY, STAINER]
-    avoid: [C1_CARAMEL]
-    home: prontera
-    dps: 210
-    range: 9
-    targets: 1
-    element: Fire
-    magic: true
-    potions: [紅色藥水]
-    values: calculated
-    sources: []
-    note: 刺蝟蟲和大腳熊怕火，全圖都不會主動攻擊
-  - levels: [26, 50]
+    note: 青蛇、森靈、魔菇都不會主動打人，兩三招就倒。1 倍倍率算起來 20 級以後每小時賺三四萬，比妙勒尼山脈北區多一半，倒下的次數只有四分之一，所以待到 33 級
+  - levels: [33, 58]
     map: ayo_fild01
     hunt: [YOYO, COCO, SMOKIE]
     avoid: [C4_SMOKIE]
     home: prontera
-    dps: 380
+    dps: 540
     range: 9
     targets: 1
     element: Fire
@@ -517,13 +503,13 @@ routes:
     potions: [紅色藥水, 黃色藥水]
     values: calculated
     sources: []
-    note: 溜溜猴、松鼠、狸貓都是怕火的地屬性，也不會主動打人。這段待得久，換到更高的圖 HP 撐不住
-  - levels: [50, 65]
-    map: mjolnir_08
-    hunt: [KIND_OF_BEETLE, SAVAGE, FLORA]
-    avoid: [C4_KIND_OF_BEETLE]
+    note: 溜溜猴、松鼠、狸貓都是怕火的地屬性，也不會主動打人。50 級時經驗比妙勒尼山脈南區多，倒下的次數只有七分之一
+  - levels: [58, 66]
+    map: moc_fild03
+    hunt: [WOLF, ARGOS, STEEL_CHONCHON]
+    avoid: [C1_WOLF]
     home: prontera
-    dps: 450
+    dps: 840
     range: 9
     targets: 1
     element: Fire
@@ -531,74 +517,91 @@ routes:
     potions: [黃色藥水]
     values: calculated
     sources: []
-    note: 一張圖有 169 隻巨象甲蟲，全部怕火，打牠才還手。噬人花會先打人但不會走路，先站遠。魔法從 9 格外放，怪走到面前就先退。
-  - levels: [65, 84]
-    map: yuno_fild12
-    hunt: [GEOGRAPHER, MANTIS]
-    avoid: [C1_GEOGRAPHER]
+    note: 狼最多，是怕火的地屬性，打牠才會還手，附近的狼會一起來。蜘蛛和綠蒼蠅會主動打人
+  - levels: [66, 84]
+    map: cmd_fild09
+    hunt: [METALLER]
+    avoid: []
     home: prontera
-    dps: 800
+    dps: 930
     range: 9
     targets: 1
-    element: Fire
+    element: Earth
     magic: true
     potions: [黃色藥水]
     values: calculated
     sources: []
-    note: 邪惡向日葵不會走路，站在 7 格外就打不到你。螳螂會追人，先打
-  - levels: [84, 100]
+    note: 重金屬蝗蟲最多，是火屬性，用地屬性或水屬性打，火打不動。血少又打不痛人，經驗和妙勒尼山脈南區一樣，倒下的次數少一半，也不賠錢
+  - levels: [84, 110]
     map: mosk_dun01
     hunt: [WOOD_GOBLIN, LES, MANTIS, POPORING]
     avoid: [C5_WOOD_GOBLIN]
     home: prontera
-    dps: 1200
+    dps: 1100
     range: 9
     targets: 1
     element: Fire
     magic: true
-    potions: [黃色藥水, 白色藥水]
+    potions: [黃色糖漿, 紅色糖漿]
     values: calculated
     sources: []
-    note: 樹林哥布靈和雷斯是地屬性，不會主動打人，只有螳螂會
-  - levels: [100, 130]
-    map: mag_dun01
-    hunt: [EXPLOSION, LAVA_GOLEM, KAHO, BLAZZER, GRIZZLY, C4_EXPLOSION]
+    note: 樹林哥布靈和雷斯是地屬性，不會主動打人，只有螳螂會。100 級前後一小時的經驗是精靈森林的三十倍
+  - levels: [110, 128]
+    map: ra_fild08
+    hunt: [ANACONDAQ, ROWEEN, HILL_WIND_1]
     avoid: []
     home: prontera
-    dps: 800
+    dps: 5500
     range: 9
-    targets: 1
-    element: Water
-    potions: [黃色藥水, 白色藥水]
-    values: calculated
-    sources: []
-    note: 全是火屬性怪，不要用火屬性攻擊。怪很密，血低於一半先離開。沒有王。實測 120 級的妖術師 162 秒打死 27 隻，用魔力拳就不怕詠唱被打斷。
-  - levels: [130, 250]
-    map: pay_d03_i
-    hunt: [ILL_BON_GUN, ILL_MUNAK, ILL_ARCHER_SKELETON, ILL_NINE_TAIL, ILL_FURY_HERO, ILL_SOHEE]
-    avoid: []
-    home: prontera
-    dps: 5900
-    range: 9
-    targets: 1
+    targets: 2
     element: Fire
-    potions: [白色藥水]
+    magic: true
+    potions: [黃色糖漿, 紅色糖漿]
+    values: calculated
+    sources: []
+    note: 毒蛇最多，會先動手，土狼會成群圍上來。過了 128 級，等級差太多，經驗剩一成
+  - levels: [128, 150]
+    map: moc_prydn1
+    hunt: [N_MINOROUS, N_VERIT, N_MUMMY]
+    avoid: [C4_MINOROUS]
+    home: prontera
+    dps: 7100
+    range: 9
+    targets: 2
+    element: Water
+    magic: true
+    potions: [黃色糖漿, 紅色糖漿]
+    values: calculated
+    sources: []
+    note: 夢魘金字塔地下 1 樓。米洛斯是火屬性、會先動手，木乃伊犬和木乃伊是不死屬性，血兩萬多，單下不到一千。1 倍倍率一小時會倒下一兩次，但經驗是別張圖的兩倍。沒有王
+  - levels: [150, 230]
+    map: pay_d03_i
+    hunt: [ILL_BON_GUN, ILL_MUNAK, ILL_SOHEE, ILL_ARCHER_SKELETON, ILL_NINE_TAIL, ILL_FURY_HERO]
+    avoid: []
+    home: prontera
+    dps: 9600
+    range: 9
+    targets: 2
+    element: Water
+    magic: true
+    potions: [黃色糖漿, 紅色糖漿]
     values: calculated
     sources: ['https://irowiki.org/wiki/Illusion_Dungeons', 'https://forum.gamer.com.tw/C.php?bsn=4212&snA=434047']
-    note: 幻影圖沒有等級懲罰。不死屬性最多，用火屬性最快。150 級的妖術師用魔力拳 163 秒打死 21 隻，只放三轉法術的話 162 秒 7 隻；拉赫冰穴 3 樓的蓋俄斯提隔十格連續丟東西，商店裝備的元素支配者在那裡幾乎每一招都唱不完。沒有王。
-  - levels: [250, 276]
-    map: iz_d04_i
-    hunt: [ILL_MERMAN, ILL_SROPHO, ILL_DEVIACE, ILL_OBEAUNE, ILL_MARSE]
-    avoid: [ILL_KRAKEN]
+    note: 幻影圖沒有等級懲罰，180 級來經驗也不會變少。不死屬性最多，用火或念；九尾狐是火屬性，鬼女是水屬性。都會先動手，單下不到一千。沒有王
+  - levels: [230, 276]
+    map: tur_d03_i
+    hunt: [ILL_PERMETER, ILL_SOLIDER]
+    avoid: []
     home: prontera
-    dps: 36000
+    dps: 153000
     range: 9
-    targets: 1
+    targets: 2
     element: Wind
-    potions: [白色藥水]
+    magic: true
+    potions: [黃色糖漿, 紅色糖漿]
     values: calculated
-    sources: ['https://forum.gamer.com.tw/C.php?bsn=4212&snA=439715', 'https://www.inven.co.kr/board/ro/1957/2242']
-    note: 幻影圖沒有等級懲罰。225 隻全是水屬性，很密，用風屬性最快。會先動手，單下兩三千，HP 留六成以上。第一次進去前，程式會自己去依斯魯得和普隆德拉圖書館把話講完。打滿一定數量會出王，看到就飛走。
+    sources: []
+    note: 幻影圖沒有等級懲罰。艾爾貝塔 (211, 28) 的騎士帶路。只有岩石龜和果樹龜，血五十多萬，會先動手，單下三千，HP 留六成以上。這裡的經驗是深淵海底洞穴的一倍半，藥水錢只要一半。沒有王
 - key: sage_fist
   name: 魔拳賢者單人練功
   jobs: [mage, mage_high, sage, professor, sorcerer, sorcerer_t, elemental_master]
@@ -606,12 +609,12 @@ routes:
   mode: solo
   script: jobs/sage_fist.yaml
   steps:
-  - levels: [10, 18]
+  - levels: [10, 33]
     map: pay_fild02
     hunt: [SNAKE, WORM_TAIL, SPORE]
     avoid: [C3_SNAKE]
     home: prontera
-    dps: 130
+    dps: 260
     range: 9
     targets: 1
     element: Fire
@@ -619,27 +622,13 @@ routes:
     potions: [紅色藥水]
     values: calculated
     sources: []
-    note: 青蛇、森靈、魔菇都不會主動打人，魔法師兩三招就倒。魔杖先用手杖，之後換橡木魔杖，24 級起有錢再換言靈魔杖（吉芬、朱諾有賣）
-  - levels: [18, 26]
-    map: mjolnir_01
-    hunt: [CARAMEL, BIGFOOT, CREAMY, STAINER]
-    avoid: [C1_CARAMEL]
-    home: prontera
-    dps: 200
-    range: 9
-    targets: 1
-    element: Fire
-    magic: true
-    potions: [紅色藥水]
-    values: calculated
-    sources: []
-    note: 刺蝟蟲和大腳熊怕火，全圖都不會主動攻擊
-  - levels: [26, 50]
+    note: 青蛇、森靈、魔菇都不會主動打人，兩三招就倒。1 倍倍率算起來 20 級以後每小時賺三四萬，比妙勒尼山脈北區多一半，倒下的次數只有四分之一，所以待到 33 級
+  - levels: [33, 58]
     map: ayo_fild01
     hunt: [YOYO, COCO, SMOKIE]
     avoid: [C4_SMOKIE]
     home: prontera
-    dps: 370
+    dps: 540
     range: 9
     targets: 1
     element: Fire
@@ -647,13 +636,13 @@ routes:
     potions: [紅色藥水, 黃色藥水]
     values: calculated
     sources: []
-    note: 溜溜猴、松鼠、狸貓都是怕火的地屬性，也不會主動打人。這段待得久，換到更高的圖 HP 撐不住
-  - levels: [50, 65]
-    map: mjolnir_08
-    hunt: [KIND_OF_BEETLE, SAVAGE, FLORA]
-    avoid: [C4_KIND_OF_BEETLE]
+    note: 溜溜猴、松鼠、狸貓都是怕火的地屬性，也不會主動打人。50 級時經驗比妙勒尼山脈南區多，倒下的次數只有七分之一
+  - levels: [58, 66]
+    map: moc_fild03
+    hunt: [WOLF, ARGOS, STEEL_CHONCHON]
+    avoid: [C1_WOLF]
     home: prontera
-    dps: 440
+    dps: 840
     range: 9
     targets: 1
     element: Fire
@@ -661,74 +650,91 @@ routes:
     potions: [黃色藥水]
     values: calculated
     sources: []
-    note: 一張圖有 169 隻巨象甲蟲，全部怕火，打牠才還手。噬人花會先打人但不會走路，先站遠。魔法從 9 格外放，怪走到面前就先退。
-  - levels: [65, 84]
-    map: yuno_fild12
-    hunt: [GEOGRAPHER, MANTIS]
-    avoid: [C1_GEOGRAPHER]
+    note: 狼最多，是怕火的地屬性，打牠才會還手，附近的狼會一起來。蜘蛛和綠蒼蠅會主動打人
+  - levels: [66, 84]
+    map: cmd_fild09
+    hunt: [METALLER]
+    avoid: []
     home: prontera
-    dps: 700
+    dps: 930
     range: 9
     targets: 1
-    element: Fire
+    element: Earth
     magic: true
     potions: [黃色藥水]
     values: calculated
     sources: []
-    note: 邪惡向日葵不會走路，站在 7 格外就打不到你。螳螂會追人，先打。智者學會雙倍投擲後快很多
-  - levels: [84, 100]
+    note: 重金屬蝗蟲最多，是火屬性，用地屬性或水屬性打，火打不動。血少又打不痛人，經驗和妙勒尼山脈南區一樣，倒下的次數少一半，也不賠錢
+  - levels: [84, 110]
     map: mosk_dun01
     hunt: [WOOD_GOBLIN, LES, MANTIS, POPORING]
     avoid: [C5_WOOD_GOBLIN]
     home: prontera
-    dps: 1000
+    dps: 1100
     range: 9
     targets: 1
     element: Fire
     magic: true
-    potions: [黃色藥水, 白色藥水]
+    potions: [黃色糖漿, 紅色糖漿]
     values: calculated
     sources: []
-    note: 樹林哥布靈和雷斯是地屬性，不會主動打人，只有螳螂會
-  - levels: [100, 120]
-    map: mag_dun01
-    hunt: [EXPLOSION, LAVA_GOLEM, KAHO, BLAZZER, GRIZZLY, C4_EXPLOSION]
+    note: 樹林哥布靈和雷斯是地屬性，不會主動打人，只有螳螂會。100 級前後一小時的經驗是精靈森林的三十倍
+  - levels: [110, 128]
+    map: ra_fild08
+    hunt: [ANACONDAQ, ROWEEN, HILL_WIND_1]
     avoid: []
     home: prontera
-    dps: 800
+    dps: 5500
     range: 9
-    targets: 1
-    element: Water
-    potions: [黃色藥水, 白色藥水]
-    values: calculated
-    sources: []
-    note: 全是火屬性怪，不要用火屬性攻擊。怪很密，血低於一半先離開。沒有王。不去海底洞穴 5 樓：實測 Base 104 在那裡 59 秒 0 隻，掉了 7 萬 HP。實測 120 級的妖術師用魔力拳，160 秒打死 32 隻。
-  - levels: [120, 215]
-    map: pay_d03_i
-    hunt: [ILL_BON_GUN, ILL_MUNAK, ILL_ARCHER_SKELETON, ILL_NINE_TAIL, ILL_FURY_HERO, ILL_SOHEE]
-    avoid: []
-    home: prontera
-    dps: 5900
-    range: 9
-    targets: 1
+    targets: 2
     element: Fire
-    potions: [白色藥水]
+    magic: true
+    potions: [黃色糖漿, 紅色糖漿]
+    values: calculated
+    sources: []
+    note: 毒蛇最多，會先動手，土狼會成群圍上來。過了 128 級，等級差太多，經驗剩一成
+  - levels: [128, 150]
+    map: moc_prydn1
+    hunt: [N_MINOROUS, N_VERIT, N_MUMMY]
+    avoid: [C4_MINOROUS]
+    home: prontera
+    dps: 7100
+    range: 9
+    targets: 2
+    element: Water
+    magic: true
+    potions: [黃色糖漿, 紅色糖漿]
+    values: calculated
+    sources: []
+    note: 夢魘金字塔地下 1 樓。米洛斯是火屬性、會先動手，木乃伊犬和木乃伊是不死屬性，血兩萬多，單下不到一千。1 倍倍率一小時會倒下一兩次，但經驗是別張圖的兩倍。沒有王
+  - levels: [150, 230]
+    map: pay_d03_i
+    hunt: [ILL_BON_GUN, ILL_MUNAK, ILL_SOHEE, ILL_ARCHER_SKELETON, ILL_NINE_TAIL, ILL_FURY_HERO]
+    avoid: []
+    home: prontera
+    dps: 9600
+    range: 9
+    targets: 2
+    element: Water
+    magic: true
+    potions: [黃色糖漿, 紅色糖漿]
     values: calculated
     sources: ['https://irowiki.org/wiki/Illusion_Dungeons', 'https://forum.gamer.com.tw/C.php?bsn=4212&snA=434047']
-    note: 幻影圖沒有等級懲罰。不死屬性最多，用火屬性最快。沒有王。實測妖術師用魔力拳：120 級 105 秒 14 隻，150 級 95 秒 15 隻，每秒掉血 78 和 333；拉赫冰穴 3 樓 150 級 161 秒 11 隻，每秒掉 1,091。
-  - levels: [215, 276]
-    map: iz_d04_i
-    hunt: [ILL_SROPHO, ILL_DEVIACE, ILL_MERMAN, ILL_OBEAUNE, ILL_MARSE]
-    avoid: [ILL_KRAKEN]
+    note: 幻影圖沒有等級懲罰，180 級來經驗也不會變少。不死屬性最多，用火或念；九尾狐是火屬性，鬼女是水屬性。都會先動手，單下不到一千。沒有王
+  - levels: [230, 276]
+    map: tur_d03_i
+    hunt: [ILL_PERMETER, ILL_SOLIDER]
+    avoid: []
     home: prontera
-    dps: 48700
+    dps: 153000
     range: 9
-    targets: 1
+    targets: 2
     element: Wind
-    potions: [白色藥水]
+    magic: true
+    potions: [黃色糖漿, 紅色糖漿]
     values: calculated
-    sources: ['https://forum.gamer.com.tw/C.php?bsn=4212&snA=439715', 'https://www.inven.co.kr/board/ro/1957/2242']
-    note: 幻影圖沒有等級懲罰。225 隻全是水屬性，很密，用風屬性最快。會先動手，單下兩三千，HP 留六成以上。第一次進去前，程式會自己去依斯魯得和普隆德拉圖書館把話講完。打滿一定數量會出王，看到就飛走。
+    sources: []
+    note: 幻影圖沒有等級懲罰。艾爾貝塔 (211, 28) 的騎士帶路。只有岩石龜和果樹龜，血五十多萬，會先動手，單下三千，HP 留六成以上。這裡的經驗是深淵海底洞穴的一倍半，藥水錢只要一半。沒有王
 - key: acolyte_exorcist
   name: 驅魔祭司單人練功
   jobs: [acolyte, acolyte_high, priest, high_priest, arch_bishop, arch_bishop_t, cardinal]

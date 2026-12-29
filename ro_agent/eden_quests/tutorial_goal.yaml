@@ -1,0 +1,127 @@
+# 新手教學女專家（Tutorial Goal）的五位達人考試。說明在 docs/5-research/56-eden-quests/564 §4。
+# 六個人都在大廳二樓，走幾步就到。不查會員標誌，不用打怪、不用錢。初學者不能接，其他職業都可以。
+# 腳本不查等級。下限 11 是初學者最早能轉職、離開 Job 1 的大概等級，寫 1 也不會錯。
+# 考題有三組，隨機出一組，三題都要對。答錯在同一段對話裡馬上能重考，次數不限，沒有損失。
+name: 五位達人的考試
+levels: [11, 275]
+script: npc/re/quests/eden/eden_tutorial.txt
+quest_ids: [4161, 4162, 4163, 4164, 4165, 4166]
+# 每過一關就 completequest，完成的任務不會送到客戶端。進行中那一個看得到，所以中間不會弄混；
+# 只有「還沒開始」和「全部做完」在任務視窗裡一樣是空的，要去問女專家。第一句是領獎那次的最後一頁，第二句是以後每次去都會說的。
+finished:
+- {zh: 我想這在你冒險時會派上用場。, en: "I think it'll be useful to you during your adventures."}
+- {zh: 希望你往後的冒險充滿好運。, en: "I hope that your future adventures are filled with good luck."}
+join: false
+door: false
+exp: [10000, 5000]   # 五位達人各 2,000／1,000，女專家那裡只給物品
+reward:
+- {item: 510, count: 5}
+- {item: 511, count: 5}
+- {item: 504, count: 5}
+- {item: 608, count: 1}
+steps:
+- when: {quest: 4166}
+  do: talk
+  npc: &goal {name: 新手教學女專家, map: moc_para01, x: 32, y: 179}
+  nearest_town: prontera
+  needs_room: &room {slots: 4, weight: 210}   # checkweight(608,7) 查 210；實際要放四種東西
+  answers: []
+  gives: [{item: 510, count: 5}, {item: 511, count: 5}, {item: 504, count: 5}, {item: 608, count: 1}]
+  next: {no_quest: true}
+  source: eden_tutorial.txt:611-627
+# 做過的角色來問，沒有選單，只會聽到 finished 的第二句。
+- when: {no_quest: true}
+  do: talk
+  npc: *goal
+  nearest_town: prontera
+  needs_room: *room   # 背包太滿時什麼都不說，只叫你去清
+  answers:
+  - {zh: 你說什麼？我很聰明的！, en: "What'd you say? I'm smart!"}
+  - {zh: 挑……挑戰！！, en: "Ch... Challenge!!"}
+  next: {quest: 4161}
+  source: eden_tutorial.txt:574-663
+# ↓ 五位達人。答案按題目選：同一段對話的視窗會留著前面幾頁，看最後出現的那一題。
+- when: {quest: 4161}
+  do: talk
+  npc: {name: 攻城達人, map: moc_para01, x: 24, y: 175}
+  nearest_town: prontera
+  answers:
+  - {zh: "聽聽攻城戰的說明。", en: "Listen about Siege."}
+  - {zh: "來挑戰吧！", en: "Challenge me!"}
+  - {zh: "城堡、公會、公會", en: "Castle, Guild, Guild", ask: "攻城戰是為了佔領[]而進行的", ask_en: "A Siege is done in order to take over a []"}
+  - {zh: "攻城戰 1 週四 8-10 點", en: "WoE 1 Thurs 8-10", ask: "下列哪個攻城戰時間是錯的", ask_en: "What is the wrong Siege time?"}
+  - {zh: "商業發展", en: "Commerce Development", ask: "必須提升[]才能得到更好的好處", ask_en: "you must raise [] in order to get better benefits"}
+  - {zh: "華麗金屬爭奪戰 SE", en: "War of Emperium SE", ask: "另一種是[]。", ask_en: "and then there is []."}
+  - {zh: "華麗金屬", en: "Emperium", ask: "必須保護[]", ask_en: "you must protect the []"}
+  - {zh: "可以進入公會地下城", en: "Access to Guild Dungeon", ask: "贏得攻城戰的公會可以得到什麼好處", ask_en: "What benefits does the guild get for winning the Siege?"}
+  - {zh: "每天午夜開寶箱", en: "Treasure Box daily at midnight", ask: "贏得攻城戰的公會可以得到什麼好處", ask_en: "What benefits does the guild get for winning the Siege?"}
+  - {zh: "2 小時", en: "2 Hours", ask: "一場攻城戰持續幾個小時", ask_en: "How many hours does a siege last?"}
+  next: {quest: 4162}
+  source: eden_tutorial.txt:668-782
+- when: {quest: 4162}
+  do: talk
+  npc: {name: 組隊達人, map: moc_para01, x: 21, y: 172}
+  nearest_town: prontera
+  answers:
+  - {zh: "聽聽組隊招募的說明。", en: "Listen about Party Recruiting."}
+  - {zh: "開始測驗吧！", en: "On to the quiz!"}
+  - {zh: "隊伍、隊員", en: "Party, Party Members", ask: "以及在找[]的人", ask_en: "and those looking for a []"}
+  - {zh: "組隊招募列表", en: "Party Recruiting List", ask: "搜尋隊伍的視窗叫做[]", ask_en: "look and search for a party is called a []"}
+  - {zh: "技能", en: "SKILL", ask: "下列哪一個不是可以選擇的項目", ask_en: "Which of the choices are not listed as a choice to pick"}
+  - {zh: "搜尋正在招募的隊伍", en: "Search for Parties that are Recruiting", ask: "第 2 種是[]", ask_en: "and the 2nd one is []"}
+  - {zh: "組隊招募", en: "booking", ask: "要開始組隊招募，必須點選左上角", ask_en: "In order to start Party Recruiting, you have to click the [] button"}
+  - {zh: "說明", en: "Help", ask: "必須按下組隊招募列表視窗上的[]按鈕", ask_en: "you have to press the [] button on the Party Recruting List window"}
+  - {zh: "/組隊招募", en: "/Party Recruitment", ask: "就要輸入[]這個指令", ask_en: "You type in this command []"}
+  - {zh: "地圖", en: "MAP", ask: "可以設定 3 個條件", ask_en: "you can set 3 parameters"}
+  next: {quest: 4163}
+  source: eden_tutorial.txt:841-960
+- when: {quest: 4163}
+  do: talk
+  npc: {name: 戰場達人, map: moc_para01, x: 12, y: 179}
+  nearest_town: prontera
+  answers:
+  - {zh: "了解戰場。", en: "Learn about Battlegrounds."}
+  - {zh: "開始測驗吧！", en: "On to the quiz!"}
+  - {zh: "吉約姆、克洛伊", en: "Guillaume, Croix", ask: "必須選擇[]陣營或[]陣營", ask_en: "either the side of [] Camp or [] Camp"}
+  - {zh: "瀑拉畢烏斯", en: "Flavius", ask: "要攻擊對方隊伍的水晶", ask_en: "you have to attack the crystals of the opposing team"}
+  - {zh: "KVM 徽章", en: "KVM Badge", ask: "KVM 戰鬥可以得到[]", ask_en: "From a KVM battle, you get []"}
+  - {zh: "提耶拉", en: "Tierra", ask: "你還要攻擊敵人的補給站", ask_en: "You also need to attack the enemies supply depot"}
+  - {zh: "馬樂傭兵募兵官", en: "Maroll Mercenary Recruiter", ask: "下列哪一個不是你需要找的募兵官", ask_en: "which one is not the recruiter you need to find"}
+  - {zh: "特攻徽章", en: "Valor Badge", ask: "參加提耶拉戰場可以得到[]", ask_en: "from participating in the Battlegrounds of Tierra"}
+  - {zh: "馬樂戰場募兵官", en: "Maroll Battleground Recruiter", ask: "每個主要城市都能找到[]", ask_en: "In every major city, you can find []"}
+  - {zh: "KVM", en: "KVM", ask: "目標是減少對方陣營的人數", ask_en: "you go in 5vs5 with the intention"}
+  - {zh: "勇猛徽章", en: "Bravery Badge", ask: "瀑拉畢烏斯的獎品叫做[]", ask_en: "The prize from Flavius is called []"}
+  next: {quest: 4164}
+  source: eden_tutorial.txt:1023-1134
+- when: {quest: 4164}
+  do: talk
+  npc: {name: 記憶迷宮達人, map: moc_para01, x: 28, y: 167}
+  nearest_town: prontera
+  answers:
+  - {zh: "聽聽記憶迷宮的說明。", en: "Listen about Memorial Dungeon."}
+  - {zh: "開始測驗吧！", en: "On to the quiz!"}
+  - {zh: "隊員", en: "Party Members", ask: "只有你和你的[]才能進入", ask_en: "to you and your []"}
+  - {zh: "艾爾貝塔、船長楊森", en: "Alberta, Captain Jansen", ask: "他會告訴你魔物終結塔的情報", ask_en: "he will give you information about Endless Tower"}
+  - {zh: "隊長", en: "Party Leader", ask: "必須由[]申請", ask_en: "must apply"}
+  - {zh: "探索", en: "Exploration", ask: "結束[]之後，一段時間內", ask_en: "you cannot re-enter the same dungeon"}
+  - {zh: "精神錯亂的科學家", en: "Insane Scientist", ask: "去獸人們住的獸人地圖", ask_en: "If you go to the Orc Map"}
+  - {zh: "偵探派屈克", en: "Detective Patrick", ask: "聖卡畢利那修道院，就能見到[]", ask_en: "the Capitolina Monastery, you can meet []"}
+  - {zh: "隊員", en: "Party Members", ask: "只有你和你的[]才能進入", ask_en: "for you and your []"}
+  next: {quest: 4165}
+  source: eden_tutorial.txt:1203-1318
+- when: {quest: 4165}
+  do: talk
+  npc: {name: 地圖達人, map: moc_para01, x: 14, y: 168}
+  nearest_town: prontera
+  answers:
+  - {zh: "聽聽地圖的說明。", en: "Listen about Maps."}
+  - {zh: "開始測驗吧！", en: "On to the quiz!"}
+  - {zh: "地圖", en: "MAP", ask: "點選左上角的[]按鈕，就能查看地圖", ask_en: "You can view the map by clicking on the [] button"}
+  - {zh: "名稱、等級", en: "Name, Level", ask: "每個區域都會提供魔物的[]和[]資訊", ask_en: "each area offers the [] and [] information"}
+  - {zh: "CTRL + %", en: "CTRL + %", ask: "只要按下[]或 ESC 快捷鍵", ask_en: "simple press the shortcut key of [] or ESC"}
+  - {zh: "名稱、區域詳情", en: "Name, Area Details", ask: "就能看到該地區的[]和[]", ask_en: "you can see the [] and [] of the region"}
+  - {zh: "波利", en: "Poring", ask: "地圖的右下角有一張[]的圖", ask_en: "you will see a drawing of []"}
+  - {zh: "等級", en: "Level", ask: "也能查到該區域魔物的[]", ask_en: "You can also find the [] of the monsters in that area"}
+  - {zh: "X", en: "X", ask: "只要按下[]就能回到一般畫面", ask_en: "press the [] to go back to your normal screen"}
+  next: {quest: 4166}
+  source: eden_tutorial.txt:1381-1498

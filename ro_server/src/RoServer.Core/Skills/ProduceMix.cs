@@ -10,8 +10,7 @@
 // Genetic menus: clif_cooking_list 6413-6454 (ZC_MAKINGITEM_LIST), clif_parse_Cooking 13235-13260 (CZ_REQ_MAKINGITEM),
 // skill_produce_mix's GN_* branches 13059-13170, 13298-13301, 13359-13388, 13401-13406, 13455-13494 (GeneticSkills.cs).
 // Fame points (pc_addfame, Social/Fame.cs): skill.cpp:13291-13292 (forging), 13294-13332 (condensed potions in a row).
-// Left out: ASC_CDP, produce logging, HVAN_INSTRUCT of a
-// homunculus, clif_solved_charname before ZC_ACK_REQMAKINGITEM, the cook_mastery parameter (0 here). An item that does
+// Left out: produce logging, clif_solved_charname before ZC_ACK_REQMAKINGITEM, the cook_mastery parameter (0 here). An item that does
 // not fit drops on the floor with skill_drop_items_full (GeneticSkills.AddProduced).
 using RoServer.Core.Data;
 using RoServer.Core.Items;
@@ -209,6 +208,8 @@ public static class ProduceMix
                 case SkillIds.AM_PHARMACY or SkillIds.AM_TWILIGHT1 or SkillIds.AM_TWILIGHT2 or SkillIds.AM_TWILIGHT3:
                     makePer = SkillTree.Check(sd, SkillIds.AM_LEARNINGPOTION) * 50 + SkillTree.Check(sd, SkillIds.AM_PHARMACY) * 300
                         + sd.Character.JobLevel * 20 + status.Int / 2 * 10 + status.Dex * 10 + status.Luk * 10;
+                    // his homun is a vanil with instruction change: +1% per level (skill.cpp:12968-12972)
+                    if (sd.Homun is { IsActive: true } hd) makePer += HomunSkillTree.Check(hd, HomunSkillTree.HVAN_INSTRUCT) * 100;
                     switch (nameId)
                     {
                         case RedPotion or YellowPotion or WhitePotion: makePer += (1 + rnd.Next(100)) * 10 + 2000; break;
@@ -217,7 +218,7 @@ public static class ProduceMix
                         case YellowSlimPotion: makePer -= (1 + rnd.Next(50)) * 10; break;
                         case WhiteSlimPotion or CoatingBottle: makePer -= (1 + rnd.Next(100)) * 10; break;
                     }
-                    var pp = data.Battle.Get("pp_rate", 100);
+                    var pp = data.Battle.Get("potion_produce_rate", 100);
                     if (pp != 100) makePer = makePer * pp / 100;
                     if (baby) makePer = makePer * 70 / 100; // baby classes receive a 30% penalty for these skills
                     break;
@@ -276,7 +277,7 @@ public static class ProduceMix
             else if (Search(sd, GoldenAnvil) is not null) makePer += 500;
             else if (Search(sd, OrideconAnvil) is not null) makePer += 250;
             else if (Search(sd, Anvil) is not null) makePer += 0;
-            var wp = data.Battle.Get("wp_rate", 100);
+            var wp = data.Battle.Get("weapon_produce_rate", 100);
             if (wp != 100) makePer = makePer * wp / 100;
             if (baby) makePer = makePer * 70 / 100;
         }

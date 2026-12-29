@@ -12,10 +12,11 @@ from dataclasses import dataclass, fields
 from pathlib import Path
 
 from ro_agent.config import book
-from ro_agent.config.private_file import write_private
 from ro_agent.config.profile import ConfigError, Problem
-from ro_agent.config.yaml_reader import Map, Scalar, read_file
+from ro_agent.config.tree import Map, Scalar
+from ro_agent.config.yaml_reader import read_file
 from ro_agent.engine.types import SourceRef
+from ro_agent.whole_file import write_whole
 
 FILE_NAME = "secrets.local.yaml"
 # In the folder that held the accounts before 設定.yaml did: the one for every plan without its own.
@@ -49,13 +50,13 @@ def load_credentials(
     accounts: Path | None = None,
     book_file: Path | None = None,
 ) -> Credentials:
-    """The profile's own, or else the shared one; the environment comes before both. ``book_file``: 設定.yaml, which
-    comes before a file of its own. Raises ConfigError."""
+    """The profile's own, or else the shared one; the environment comes before both, and takes no password or PIN from
+    the file of somebody else. ``book_file``: 設定.yaml, which comes before a file of its own. Raises ConfigError."""
     environment = os.environ if environment is None else environment
     given = {name: value for name, variable in ENVIRONMENT.items() if (value := environment.get(variable))}
     names = [profile] if profile else []
     if book_file is not None and (written := _written_in(book.read_whole(book_file), profile, accounts)):
-        return Credentials(**(written | given))
+        return _together(written, given)
     if accounts is not None:
         places = [(accounts / f"{name}.yaml", f"{accounts.name}/{name}.yaml") for name in (*names, SHARED)]
     elif config_dir is not None:
@@ -65,14 +66,19 @@ def load_credentials(
         places = []
     for path, label in places:
         if path.is_file():
-            given = _read(path, label) | given
-            break
+            return _together(_read(path, label), given)
     return Credentials(**given)
+
+
+def _together(written: Mapping[str, str], given: Mapping[str, str]) -> Credentials:
+    if "user" in given and given["user"] != written.get("user", given["user"]):
+        written = {name: value for name, value in written.items() if name == "server"}
+    return Credentials(**{**written, **given})
 
 
 def _written_in(tree: Map, profile: str | None, accounts: Path | None) -> dict[str, str]:
     """The account in 設定.yaml. A plan's own file from before is nearer than what holds for all plans."""
-    own = book.plan_trees(tree).get(profile or "")
+    own = book.plan_tree(tree, profile or "")
     if own is not None and isinstance(own.value, Map) and (values := _account_of(own.value)):
         return values
     if profile and accounts is not None and (accounts / f"{profile}.yaml").is_file():
@@ -93,7 +99,7 @@ def _account_of(chapter: Map) -> dict[str, str]:
 def save_credentials(path: Path, credentials: Credentials) -> None:
     """Writes the whole file anew, for this user of the computer alone."""
     rows = [
-        "# 帳號、密碼和 PIN，沒有加密。請不要分享這個檔案，也不要放進 Git。每個值都要加引號。",
+        "# 帳號、密碼和 PIN，沒有加密。請不要分享這個檔案，也不要傳到網路上。每個值都要加引號。",
         "#   user 帳號　password 密碼　pin 選角色時的 PIN 碼，伺服器沒有要求就不用寫",
         "#   server 登入後有好幾個伺服器時要選的那一個的名稱，只有一個就不用寫",
     ]
@@ -102,7 +108,7 @@ def save_credentials(path: Path, credentials: Credentials) -> None:
         if value is not None:
             # JSON's way to quote a text is one of YAML's.
             rows.append(f"{name}: {json.dumps(value, ensure_ascii=False)}")
-    write_private(path, "\n".join(rows) + "\n")
+    write_whole(path, "\n".join(rows) + "\n", private=True)
 
 
 def without_secrets(environment: Mapping[str, str]) -> dict[str, str]:

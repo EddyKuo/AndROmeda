@@ -111,9 +111,10 @@ steps:
   - item: 509  # 白色藥草
     count: 3
     from:
-    - {monster: 1037, name: 黑蛇, map: mjolnir_03, amount: 140, chance_pct: 5, level: 70, hp: 2698, element: Poison1}
-    - {monster: 1082, name: 白草, map: gon_dun03, amount: 13, chance_pct: 27.5, level: 1, hp: 7, element: Earth1}
-    - {monster: 1032, name: 畢萊特, map: moc_pryd05, amount: 65, chance_pct: 3, level: 52, hp: 1642, element: Undead1}
+    - {monster: 1082, map: gef_dun03, amount: 18, chance_pct: 27.5}
+    - {monster: 1037, map: mjolnir_03, amount: 140, chance_pct: 5}
+    - {monster: 1082, map: mosk_fild02, amount: 5, chance_pct: 27.5}
+    - {monster: 1037, map: mosk_fild02, amount: 56, chance_pct: 5}
     shop: ~
   next: {has: {928: 5, 1019: 5, 509: 3}}
   source: hunter.txt:481-517, db/re/mob_db.yml, npc/re/mobs
@@ -266,9 +267,12 @@ steps:
   - item: 508  # 黃色藥草
     count: 9
     from:
-    - {monster: 1391, name: 啤酒企鵝, map: cmd_fild02, amount: 40, chance_pct: 17.5, level: 45, hp: 982, element: Earth1}
-    - {monster: 1391, name: 啤酒企鵝, map: cmd_fild04, amount: 37, chance_pct: 17.5, level: 45, hp: 982, element: Earth1}
-    - {monster: 1081, name: 黃草, map: yuno_fild01, amount: 23, chance_pct: 27.5, level: 1, hp: 6, element: Earth1}
+    - {monster: 1372, map: yuno_fild07, amount: 90, chance_pct: 12.5}
+    - {monster: 1081, map: yuno_fild07, amount: 10, chance_pct: 27.5}
+    - {monster: 1376, map: yuno_fild07, amount: 50, chance_pct: 7.5}
+    - {monster: 1372, map: yuno_fild11, amount: 139, chance_pct: 12.5}
+    - {monster: 1081, map: yuno_fild11, amount: 10, chance_pct: 27.5}
+    - {monster: 1081, map: ein_fild06, amount: 10, chance_pct: 27.5, few: true}
     shop: ~
   next: {has: {935: 9, 955: 9, 508: 9}}
   source: hunter.txt:481-517, db/re/mob_db.yml, npc/re/mobs
@@ -299,7 +303,6 @@ steps:
     count: 1
     from:
     - {monster: 1031, name: 波波利, map: pay_fild04, amount: 141, chance_pct: 60, level: 30, hp: 489, element: Poison1}
-    - {monster: 1031, name: 波波利, map: prt_maze03, amount: 52, chance_pct: 60, level: 30, hp: 489, element: Poison1}
     - {monster: 1127, name: 蚯蚓, map: moc_fild17, amount: 170, chance_pct: 15, level: 63, hp: 2347, element: Earth2}
     shop: ~
   - item: 948  # 熊掌

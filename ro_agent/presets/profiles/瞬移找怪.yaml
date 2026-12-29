@@ -14,7 +14,7 @@ character:
   name: ""                      # ← 你的角色名稱
   create_if_missing: false      # true＝帳號裡沒有這個角色就幫你建立
 
-includes: [jobs/bow_ranged.yaml]   # ← 你的職業。選單會問，要換時檔案在 presets/jobs/
+includes: [jobs/bow_ranged.yaml]   # ← 你的職業。選單會問，要換時檔案在 program/ro-agent/presets/jobs/
 
 # ---------- 練到什麼時候 ----------
 goal:                           # 任何一項達到就停，0＝不限制

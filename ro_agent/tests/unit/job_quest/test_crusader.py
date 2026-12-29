@@ -10,7 +10,7 @@ from pathlib import Path
 from course_world import CourseWorld, Run
 
 from ro_agent.engine.types import ActionKind, Cell, Intent, Quest
-from ro_agent.sources.mock_town import FIELD, Page, Script, TownWorld, new_item
+from ro_agent.sources.mock_town import Page, Script, TownWorld, new_item
 
 ROSARY, WATER = 2608, 523
 EXAMINER, PATRON, LEADER = ("prt_church", (95, 127)), ("prt_cas", (261, 101)), ("prt_cas", (251, 75))
@@ -51,35 +51,17 @@ async def test_the_rosary_is_bought_and_put_on_before_anybody_asks_for_it(tmp_pa
     assert run.world.wears(ROSARY) and orders.count(ActionKind.EQUIP) == 1
 
 
-async def test_without_holy_water_the_hunt_goes_on(tmp_path: Path) -> None:
-    run = Run(tmp_path, "crusader", 0, without_water)
-    await run.until(lambda: run.world.now_ms > 120_000)
-    assert not run.world.quests and run.world.me.map == FIELD
-    view = run.controller.view()
-    assert view.decision is not None
-    assert any("聖水 1 個" in skipped.reason for skipped in view.decision.skipped)
-
-
 async def test_holy_water_out_of_the_storage_will_do(tmp_path: Path) -> None:
+    """Before a coin is bought for 10,000 Zeny, or a bet is made."""
+
     def stored(world: CourseWorld) -> None:
+        at_quest(3013)(world)
         without_water(world)
         world.stored.append(new_item(40, WATER, 3))
 
     run = Run(tmp_path, "crusader", 0, stored)
-    await run.until(lambda: bool(run.world.quests))
-    assert run.world.has(WATER) == 1
-
-
-async def test_the_player_is_told_when_the_water_is_gone_before_the_last_trial(tmp_path: Path) -> None:
-    def change(world: CourseWorld) -> None:
-        at_quest(3014)(world)
-        without_water(world)
-
-    run = Run(tmp_path, "crusader", 0, change)
-    await run.until(lambda: "天使之淚" in run.reasons[-1])
-    # Put there while the agent waits.
-    run.world.stored.append(new_item(40, WATER, 1))
-    await run.until(run.changed)
+    await run.until(lambda: run.world.has(WATER) > 0)
+    assert run.world.has_stored(WATER) == 2
 
 
 async def test_after_a_failed_exam_all_three_are_asked_in_turn(tmp_path: Path) -> None:
@@ -137,7 +119,6 @@ async def test_an_exit_that_stays_shut_is_waited_out_and_tried_again(tmp_path: P
     assert run.world.ended == ["time", "passed"]
 
 
-def test_the_player_hears_at_the_start_what_to_bring(tmp_path: Path) -> None:
+def test_the_player_is_asked_to_bring_nothing(tmp_path: Path) -> None:
     run = Run(tmp_path, "crusader")
-    told = [w.message for w in run.source.profile.warnings if "十字軍要先有" in w.message]
-    assert len(told) == 1 and "聖水 1 個" in told[0]
+    assert not [w.message for w in run.source.profile.warnings if "十字軍要先有" in w.message]

@@ -16,11 +16,9 @@
 //    only). Homunculus and mercenary damage counts for their master (Battle/Combat.cs), hom_idle_no_share since perm48,
 //    and the homunculus gets homunculus_exp_gain % of its master's base exp share (mob.cpp:3201-3204, Renewal)
 //  - exp bonuses from the Star Gladiator feel/hate skills (SC_RICHMANKIM is in)
-//  - map flags: pvp/nobaseexp/nojobexp/nomobloot/nomvploot, bexp/jexp rates
-//  - the item group drop's adj_rate (item_group_rate and its min / max), SC_ITEMBOOST, VIP rates (drops_by_luk and drops_by_luk2 are ported)
+//  - the item group drop's adj_rate (item_group_rate and its min / max), VIP rates (drops_by_luk and drops_by_luk2 are ported)
 //  - rare drop broadcasts and item logs (the special item broadcast is Items/SpecialItemBroadcast.cs)
-//  - Blacksmith Ore Discovery, map_drops.yml, mob_item_ratio.yml overrides,
-//    treasure-chest rates (RC2_TREASURE), random option groups
+//  - mob_item_ratio.yml overrides (the file is empty in db/ and db/re)
 //  - the MVP chat message (the looted items of MD_LOOTER drop here, Units/MobSkills.cs)
 //  - Kaizel/rebirth checks, mission/Taekwon ranking, NPC kill events, achievements
 using RoServer.Core.Battle;
@@ -58,12 +56,20 @@ public static class MobRewards
         return (int)Math.Clamp(rate, rateMin, rateMax);
     }
 
+    internal const int Rc2Treasure = 9; // map.hpp e_race2
+    private const int ScItemBoost = 258, ScPeriodReceiveItem2nd = 948; // status.hpp sc_type
+
     /// <summary>mob_drop_ratio_adjust for one normal drop; 0 means rathena removes the entry.</summary>
     public static int AdjustedDropRate(MobData mob, MobDrop drop, ItemData item, BattleConfig bc)
     {
         if (drop.ItemId == 0 || drop.Rate == 0) return 0;
         var rate = drop.Rate;
         if (bc.Get("drop_rateincrease", 0) != 0 && rate < 5000) rate++;
+        if (mob.Race2.Contains(Rc2Treasure)) // Treasure box drop rates (6847-6853)
+        {
+            var treasure = bc.Get("item_rate_treasure", 100);
+            return treasure == 0 ? 0 : DropAdjust(rate, treasure, bc.Get("item_drop_treasure_min", 1), bc.Get("item_drop_treasure_max", 10000), bc);
+        }
         var mvp = mob.IsMvp;
         var boss = !mvp && mob.Class == MobClass.Boss;
         string kind;
@@ -115,6 +121,7 @@ public static class MobRewards
             bonus += b.DropAddClass[BonusDims.ClassAll];
             if (mob.Race >= 0 && mob.Race < BonusDims.RcMax) bonus += b.DropAddRace[mob.Race];
             bonus += b.DropAddRace[BonusDims.RcAll];
+            bonus += (src.Sc.Get(ScItemBoost)?.Val1 ?? 0) + (src.Sc.Get(ScPeriodReceiveItem2nd)?.Val1 ?? 0); // Bubble Gum and the like (2849-2852)
             var cap = bc.Get("drop_rate_cap", 9000) * factor;
             dropRate = (int)(0.5 + dropRate * bonus / 100.0);
             if (dropRate > cap && baseRate < cap) dropRate = cap;
@@ -143,8 +150,10 @@ public static class MobRewards
                 continue;
             int dropRate;
             if (it.Rate < 0) // negative: multiplied with mob_level / 10
-                dropRate = Math.Clamp(-it.Rate * level / 10 + 1, Math.Max(bc.Get("item_drop_adddrop_min", 1), 1), Math.Min(bc.Get("item_drop_adddrop_max", 10000), 10000));
+                dropRate = Math.Clamp(-it.Rate * level / 10 + 1, Math.Max(bc.Get("item_drop_add_min", 1), 1), Math.Min(bc.Get("item_drop_add_max", 10000), 10000));
             else dropRate = it.Rate;
+            // ro_server's own (100 = rathena, which takes the rate as it is and no item_rate_*): @droprate, at most 100 %
+            if (bc.Get(BattleConfig.BonusDropRate, 100) is var own and not 100) dropRate = (int)Math.Clamp((long)dropRate * own / 100, 0, 10000);
             if (rnd.Next(10000) >= dropRate) continue;
             int nameId, mobdropRate; // mobdrop->rate, the rate autoloot compares (mob.cpp:3296-3305)
             if (it.NameId > 0) (nameId, mobdropRate) = (it.NameId, dropRate);
@@ -182,6 +191,41 @@ public static class MobRewards
         if (data.ItemGroups.Id("ORE") is not { } ore || data.ItemGroups.Get(ore) is not { } g || !g.SubGroups.TryGetValue(1, out var sub)) return;
         if (ItemGroupDb.RandomEntry(sub, map.Random, GroupAlgorithm.Drop) is not { } entry || data.Items.Get(entry.NameId) is not { } item) return;
         drop(new InventoryItem { NameId = item.Id, Amount = 1, Identify = IsIdentified(item) }, mob, entry.Rate); // mob_setdropitem
+    }
+
+    /// <summary>mob_setdropitem: one new item with the entry's random options (mob_setdropitem_option 2484-2490).</summary>
+    private static InventoryItem DropItem(MapInstance map, ItemData it, MobDrop entry)
+    {
+        var item = new InventoryItem { NameId = it.Id, Amount = 1, Identify = IsIdentified(it) };
+        entry.Options?.Apply(item, map.Random);
+        return item;
+    }
+
+    /// <summary>
+    /// The drops of db/map_drops.yml (Data/MapDropDb.cs): those of every monster of the map, then those of this one. The rates
+    /// are of 100000; with enable_bonus_map_drops the first by damage (first_sd, not the killer) and the level penalty change
+    /// them as they do the monster's own drops. item_rate_* do not count here, map_drop_rate is ro_server's own (100 = rathena).
+    /// </summary>
+    // Ported from rathena src/map/mob.cpp:3372-3422 (commit 1c33058), GPL-3.0
+    private static void MapDropRolls(MapInstance map, GameData data, Player? firstSd, MobData mob, int dropModifier, int size,
+        Action<InventoryItem, MobData?, int> drop, IBattleRandom rnd)
+    {
+        if (data.MapDrops.Find(map.InstanceSource ?? map.Name) is not { } drops) return; // an instance map: those of its original map
+        var bc = data.Battle;
+        var bonus = bc.Get("enable_bonus_map_drops", 1) != 0;
+        void Roll(IEnumerable<MobDrop> entries)
+        {
+            foreach (var entry in entries)
+            {
+                if (data.Items.Get(entry.ItemId) is not { } it) continue;
+                var rate = (int)Math.Clamp((long)entry.Rate * bc.Get(BattleConfig.MapDropRate, 100) / 100, 1, MapDropDb.MaxRate);
+                if (bonus) rate = GetDropRate(firstSd, mob, rate, dropModifier, bc, factor: 10, size: size);
+                if (rnd.Next(MapDropDb.MaxRate) >= rate) continue; // rnd_chance(final_rate, 100000)
+                drop(DropItem(map, it, entry), mob, Math.Max(1, rate / 10)); // autoloot compares with n/10000
+            }
+        }
+        Roll(drops.Globals.Values);
+        if (drops.Specific.TryGetValue(mob.Id, out var own)) Roll(own.Values);
     }
 
     private sealed class LootEntry(Player p, long damage)
@@ -286,7 +330,13 @@ public static class MobRewards
         if (bc.Get("mobs_level_up", 0) != 0 && level > mob.Level) bonus += (level - mob.Level) * bc.Get("mobs_level_up_exp_rate", 1);
         if (sd is not null) bonus += Skills.BardSkills.ExpBonus(sd.Sc); // SC_RICHMANKIM (mob.cpp:3090-3091, RENEWAL)
         if (sd is not null) bonus += Skills.TaekwonSkills.BlessExpBonus(map, sd, mob.Id); // SG_*_BLESS (mob.cpp:3093-3100)
-        for (var i = 0; i < damageLog.Count; i++)
+        // The map's flags (mob.cpp:3079-3081, 3155-3178): "noexp", "pvp" with pvp_exp off, and the rates of "bexp" / "jexp"
+        var flags = map.World?.MapFlags;
+        bool Flag(int f) => flags?.On(map.Name, f) == true;
+        var (noBase, noJob) = (Flag(MapFlags.NoBaseExp), Flag(MapFlags.NoJobExp));
+        var noExp = (noBase && noJob) || (Flag(MapFlags.Pvp) && bc.Get("pvp_exp", 1) == 0);
+        var (baseRate, jobRate) = (flags?.ExpRate(map.Name, MapFlags.BaseExpRate) ?? 100, flags?.ExpRate(map.Name, MapFlags.JobExpRate) ?? 100);
+        for (var i = 0; i < damageLog.Count && !noExp; i++)
         {
             if (eligible[i] is not { } tsd) continue;
             double per = bc.Get("exp_calc_type", 0) == 1 || totalDamage == 0
@@ -316,17 +366,17 @@ public static class MobRewards
             }
 
             long baseExp = 0, jobExp = 0;
-            if (mob.BaseExp != 0)
+            if (mob.BaseExp != 0 && !noBase)
             {
                 var exp = per == 1 ? mob.BaseExp : mob.BaseExp * per; // apply_rate2(base_exp, per, 1)
                 exp = ApplyRateD(exp, bonus);
-                baseExp = (long)Math.Clamp(exp, 1, Experience.MaxExp);
+                baseExp = (long)Math.Clamp(ApplyRateD(exp, baseRate), 1, Experience.MaxExp);
             }
-            if (mob.JobExp != 0)
+            if (mob.JobExp != 0 && !noJob)
             {
                 var exp = per == 1 ? mob.JobExp : mob.JobExp * per;
                 exp = ApplyRateD(exp, bonus);
-                jobExp = (long)Math.Clamp(exp, 1, Experience.MaxExp);
+                jobExp = (long)Math.Clamp(ApplyRateD(exp, jobRate), 1, Experience.MaxExp);
             }
             // mob.cpp:3177-3178: a homunculus-only kill gives an idle master (hom_idle_no_share, pc_isidle_hom) nothing
             if ((baseExp > 0 || jobExp > 0) && logFlags?[i] == MobDamageLogEntry.FlagHomun && homKillOnly
@@ -384,8 +434,9 @@ public static class MobRewards
         var drops = new List<(InventoryItem Item, MobData? Mob)>();
         void Drop(InventoryItem item, MobData? from, int dropRate) => ItemDrop(drops, item, from, dropRate);
         var dropModifier = data.LevelPenalty.Mod(first ?? second ?? third, PenaltyType.Drop, mob, level); // RENEWAL_DROP
-        if (sd is not null && !rebirth) AddDropBonuses(map, data, sd, mob, level, Drop, rnd); // bAddMonsterDropItem..., get_zeny_num
-        foreach (var entry in rebirth ? [] : mob.Drops) // !md->state.rebirth (mob.cpp:3251)
+        var noDrops = rebirth || Flag(MapFlags.NoMobLoot); // mob.cpp:3251
+        if (sd is not null && !noDrops) AddDropBonuses(map, data, sd, mob, level, Drop, rnd); // bAddMonsterDropItem..., get_zeny_num
+        foreach (var entry in noDrops ? [] : mob.Drops)
         {
             if (entry.ItemId == 0 || data.Items.Get(entry.ItemId) is not { } it) continue;
             var rate = AdjustedDropRate(mob, entry, it, bc);
@@ -398,9 +449,10 @@ public static class MobRewards
                 continue;
             }
             // By popular demand, use base drop rate for autoloot code (mob.cpp:3352-3354)
-            Drop(new InventoryItem { NameId = it.Id, Amount = 1, Identify = IsIdentified(it) }, mob, bc.Get("autoloot_adjust", 0) != 0 ? dropRate : rate); // mob_setdropitem
+            Drop(DropItem(map, it, entry), mob, bc.Get("autoloot_adjust", 0) != 0 ? dropRate : rate);
         }
-        if (!rebirth) OreDiscovery(map, data, first, mob, Drop);
+        if (!noDrops) OreDiscovery(map, data, first, mob, Drop);
+        if (!noDrops) MapDropRolls(map, data, first, mob, dropModifier, size, Drop, rnd);
         // the items a looter picked up (mob.cpp:3233-3249) drop in the same timer, after the drops (mob_delay_item_drop 2556-2574)
         if (drops.Count > 0 || loot.Count > 0)
         {
@@ -417,7 +469,7 @@ public static class MobRewards
         if (mvp is not null)
         {
             map.SendArea(mvp.X, mvp.Y, new ZcMvp { Aid = (uint)mvp.Id }); // clif_mvp_effect
-            if (mob.MvpExp > 0)
+            if (mob.MvpExp > 0 && !noBase) // mob.cpp:3445
             {
                 var mexp = mob.MvpExp;
                 var penalty = data.LevelPenalty.Mod(mvp, PenaltyType.MvpExp, mob, level);
@@ -441,7 +493,7 @@ public static class MobRewards
                 Experience.Gain(mvp, data, mexp, 0, Experience.GainFlag.None, level, mob);
             }
 
-            var list = mob.MvpDrops.ToList();
+            var list = Flag(MapFlags.NoMvpLoot) ? [] : mob.MvpDrops.ToList(); // mob.cpp:3468
             var mode = bc.Get("item_drop_mvp_mode", 0);
             if (mode == 1) // rnd_vector_order
                 for (var i = list.Count - 1; i > 0; i--)
@@ -461,7 +513,7 @@ public static class MobRewards
                     if (temp <= 0 && bc.Get("drop_rate0item", 0) == 0) temp = 1;
                     if (rnd.Next(10000) >= temp) continue;
                 }
-                var item = new InventoryItem { NameId = it.Id, Amount = 1, Identify = IsIdentified(it) };
+                var item = DropItem(map, it, entry); // mob.cpp:3518
                 mvp.Send(new ZcMvpGettingItem { ItemId = (uint)it.Id });
                 var flag = InventoryOps.Add(mvp, data, item, 1);
                 if (flag != AddItemResult.Success)

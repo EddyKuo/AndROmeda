@@ -4,11 +4,9 @@ from __future__ import annotations
 
 from collections.abc import Callable, Mapping, Sequence
 from dataclasses import replace
-from typing import Protocol
 
 from ro_agent.behavior import (
     boosts,
-    bows,
     cart,
     casts,
     combat,
@@ -25,6 +23,7 @@ from ro_agent.behavior import (
     mounts,
     movement,
     one_blow,
+    orphans,
     outfit,
     party,
     raising,
@@ -39,32 +38,40 @@ from ro_agent.behavior import (
     voyage,
     weapons,
 )
+from ro_agent.behavior.job_quest import choice, exchange, forging
 from ro_agent.behavior.job_quest import run as job_quest
-from ro_agent.behavior.job_quest.state import QuestMemory
+from ro_agent.behavior.keeping import Book, Keeping
 from ro_agent.behavior.memory import CASTS, WAITING, Memory, quiet_ms
-from ro_agent.behavior.monsters import Assessed, assess, is_safe, key_order, map_key, score
+from ro_agent.behavior.monsters import Assessed, assess, is_safe, key_order, score
 from ro_agent.behavior.situation import Halt, Hold, Outcome, Situation
 from ro_agent.behavior.town import (
     areas,
+    brewing,
     departure,
+    errands,
     fletching,
     goals,
     identify,
     jobs,
     outfitting,
     quivers,
+    refine,
     rest,
     talk,
     trip,
     way_out,
+    why_go,
+    windows,
     wing_shops,
 )
 from ro_agent.behavior.town.ledger import LOST_MS
+from ro_agent.behavior.until import Mark
 from ro_agent.engine import events
 from ro_agent.engine.play import Survey
 from ro_agent.engine.ports import PlanContext
-from ro_agent.engine.ticket_book import lock_group
+from ro_agent.engine.ticket_book import lock_group, pays_again
 from ro_agent.engine.types import ActionKind, Decision, Intent, Skipped, Ticket, TicketState, UnitKind
+from ro_agent.rules.bag import OVERWEIGHT_PCT
 from ro_agent.rules.conditions import percent
 from ro_agent.rules.geometry import square_distance
 from ro_agent.rules.wide_portals_table import WIDE_PORTALS
@@ -73,44 +80,32 @@ from ro_agent.rules.wide_portals_table import WIDE_PORTALS
 SWITCH_FRAMES = 2
 # Older data than this is not acted on.
 MAX_AGE_MS = 2_000
-# At this share of the weight limit the character can neither attack nor cast (263 §11).
-OVERWEIGHT_PCT = 90
 # A journey that is broken off goes on for the twelve cells the client has asked for. Whoever has not taken a step for
 # so long stands.
 LAST_STEPS_MS, STANDS_MS = 3_000, 500
 _NO_TRIP = "；設定裡沒有能解決的回城整補，或剛整補過仍不夠"
 
-
-class Purse(Protocol):
-    """Where it is written down how much of a character's money lies in the bank for a quest."""
-
-    def load(self, character: str) -> int: ...
-
-    def save(self, character: str, zeny: int) -> None: ...
+# Why it was ended, and what that is to the memory (behavior.until). Anything else is a pause.
+_ENDED: dict[str, Mark] = {"stop": "stop", "death": "falls", "profile": "settings"}
 
 
 class RulePlanner:
     """A ``Planner``. Keeps a memory, but one that only the contexts feed: the same contexts give the same decisions."""
 
-    def __init__(self, purse: Purse | None = None) -> None:
+    def __init__(self, book: Book | None = None) -> None:
         self._memory = Memory()
-        self._purse = purse
-        # Whose money in the bank we know of, and how much of it stands in the purse.
-        self._banked: tuple[str, int] | None = None
+        self._keeping = Keeping(book)
 
     def reset(self, reason: str) -> None:
         """Forget the target, the round and the rest going on. "scenario" forgets what was used as well."""
         if reason == "scenario":
-            self._memory, self._banked = Memory(), None
+            left, self._memory = self._memory.town, Memory()
+            self._memory.town.take_over(left)
+            self._keeping.forget()
         else:
-            self._memory.forget_plans()
-            self._memory.town.reset(reason)
-            self._memory.training.wanted = None
-            if reason == "stop":
-                self._memory.quest, self._memory.put_off = QuestMemory(), {}
-            self._memory.quest.reset()
-            if reason == "death":
-                self._memory.falls = []
+            event = _ENDED.get(reason, "pause")
+            self._memory.forget(event)
+            self._memory.town.reset(event, errands.LASTING)
 
     @property
     def errand(self) -> str | None:
@@ -126,28 +121,20 @@ class RulePlanner:
     def expects(self, code: str, context: PlanContext) -> bool:
         return any(expected(code, context, self._memory) for expected in EXPECTATIONS)
 
-    def _keep_purse(self, name: str | None) -> None:
-        """What lies in the bank for a quest outlives a new start (behavior.job_quest.leave)."""
-        if self._purse is None or name is None:
-            return
-        town = self._memory.town
-        if self._banked is None or self._banked[0] != name:
-            # Paid in before the name was known: ours. With another character's name: not ours.
-            town.banked = self._purse.load(name) + (town.banked if self._banked is None else 0)
-        if self._banked != (name, town.banked):
-            self._purse.save(name, town.banked)
-            self._banked = name, town.banked
-
     def plan(self, context: PlanContext) -> Decision:
         frame, memory = context.frame, self._memory
         if not frame.complete:
             # Half a view would teach the memory wrong things too, but what was used was used.
             memory.see_uses((*context.open_tickets, *frame.tickets), frame.now_ms)
             return _nothing(context, "資料不完整，等待重新同步")
+        self._keeping.recall(memory, frame)
+        context = windows.of_this_map(context, memory.town)
+        frame = context.frame
         memory.observe(context)
-        self._keep_purse(frame.self.name)
+        context = orphans.apart(context, memory.town)
+        frame = context.frame
         context = setbacks.steady_limit(areas.in_use(context, memory.town), memory.town)
-        monsters = assess(frame, context.profile, memory.given_up())
+        monsters = assess(frame, context.profile, memory.given_up(), memory.struck_ms)
         on_us = memory.sights.on_us(frame)
         s = Situation(
             context,
@@ -156,12 +143,13 @@ class RulePlanner:
             None,
             is_safe(monsters, on_us, context.profile.settings.config.lock_map.close_cells),
             on_us,
+            quest=memory.chosen,
         )
         s.hazards = hazards.cells_to_avoid(frame)
         s.portals = (
             *(unit.cell for unit in frame.units if unit.kind is UnitKind.WARP),
             *sorted(memory.town.exits.get(frame.self.map or "", ())),
-            *WIDE_PORTALS.get(map_key(frame.self.map), ()),
+            *WIDE_PORTALS.get(s.here, ()),
         )
         s.monsters = monsters = follow.near_the_leader(s)
         s.target = target = self._choose_target(monsters, context, targets.tiers(s))
@@ -169,18 +157,30 @@ class RulePlanner:
         explained = False
         out: Outcome = None
         for step in STEPS:
+            if s.waits is not None and step not in URGENT:
+                continue
             explained = explained or step is combat.fight
             out = _not_beside_a_lost_one(s, step(s), on_trip=step in (trip.step, way_out.step, job_quest.step))
+            if isinstance(out, Halt) and s.waits is not None and s.retreat is None:
+                # What would end the run is asked again after the wait.
+                out = None
             if isinstance(out, Halt):
-                other = job_quest.put_off(s, out) if step is job_quest.step else routes.elsewhere(s, out)
+                ours = step in (job_quest.step, job_quest.bare_step)
+                other = job_quest.put_off(s, out) if ours else routes.elsewhere(s, out)
                 out = other or way_out.instead(s, out) or setbacks.bear(s, out)
-                if isinstance(out, Hold) and s.attackers:
-                    # To wait is well when nothing is at us.
+                if isinstance(out, Hold) and s.attackers and s.me.alive is not False:
+                    # To wait is well when nothing is at us, and all that the dead can do.
                     s.skip("等待重試", out.reason)
                     out = None
+            if isinstance(out, Hold) and out.yields:
+                # The reason of the most urgent one is the one to show.
+                if step in URGENT:
+                    s.retreat = out
+                s.waits, out = out, None
             if out is not None:
                 break
-        out = _journey_first(s, out)
+        out = s.waits if out is None else out
+        out = self._keeping.close(s, _journey_first(s, out))
         if not explained and not isinstance(out, Halt) and target is not None:
             # Something more urgent goes first; still show which attacks are out of the question and why.
             combat.attack_rules(s)
@@ -233,17 +233,21 @@ def _not_beside_a_lost_one(s: Situation, out: Outcome, on_trip: bool) -> Outcome
     if not isinstance(out, Intent) or (group := lock_group(out)) is None:
         return out
     lost = [t for t in s.context.open_tickets if t.state not in WAITING and lock_group(t) == group]
-    if not lost:
+    paid = [t for t in s.memory.town.doubted if pays_again(out, t)]
+    if not lost and not paid:
         return out
     why = "上一次同類操作的結果不明，對帳前不再做"
     s.skip(out.label, why, out.source)
+    if not lost and out.kind is ActionKind.NAVIGATE:
+        # Nobody will ever tell. On foot it is no second payment, and we do not stand here for good.
+        return replace(out, args={**out.args, "max_zeny": 0})
     if not on_trip:
         return None
     if s.config.safety.keep_going and out.kind is ActionKind.NAVIGATE:
         # On foot, and for nothing: that is no second payment.
         return replace(out, args={**out.args, "max_zeny": 0})
     # A trip cannot leave out a part of itself. The answer may still come; after that it is for the player.
-    if s.now - max(t.created_ms for t in lost) < LOST_MS:
+    if s.now - max(t.created_ms for t in (*lost, *paid)) < LOST_MS:
         return Hold(f"{out.label}：等前一筆的結果")
     return Halt("unknown_result", f"{out.label}：{why}，請先核對背包與 Zeny")
 
@@ -265,21 +269,24 @@ def _decision(s: Situation, out: Outcome) -> Decision:
         s.target.unit.key if s.target else None,
         out.code if isinstance(out, Halt) else None,
         out.profile if isinstance(out, Hold) else None,
+        s.memory.town.bank.proven(),
     )
 
 
 # --- the steps that are not about one kind of action ---------------------------------------------
 
 
-def _can_act(s: Situation) -> Outcome:
+def _is_there(s: Situation) -> Outcome:
     if not s.frame.connected:
         return Halt("disconnected", "連線中斷")
     if any(event.type == events.TAKEOVER for event in s.frame.events):
         return Halt("manual_takeover", "玩家手動操作，交回控制權")
     if s.frame.ready is False:
         return Hold("地圖載入中")
-    if s.me.alive is False:
-        return respawn.dead(s)
+    return respawn.dead(s) if s.me.alive is False else None
+
+
+def _can_act(s: Situation) -> Outcome:
     if not job_quest.answers(s) and (dialog := talk.stranger(s)) is not None:
         return dialog
     if s.now < s.memory.player_until_ms:
@@ -318,7 +325,7 @@ def _load(s: Situation) -> Outcome:
 def _supplies(s: Situation) -> Outcome:
     if s.memory.town.trip is not None or not s.config.town_service.enabled or setbacks.goes_on(s):
         return None
-    missing = trip.short_of(s)
+    missing = why_go.short_of(s)
     return None if missing is None else Halt("no_supply", f"{missing}{_NO_TRIP}")
 
 
@@ -358,19 +365,27 @@ _NOT_ON_A_JOURNEY = frozenset(
 
 def _journey_first(s: Situation, out: Outcome) -> Outcome:
     """A journey owns our movement: what is more urgent than it has to end it first."""
-    if not isinstance(out, Intent) or out.kind not in _NOT_ON_A_JOURNEY:
+    if not isinstance(out, Intent) or out.kind not in (*_NOT_ON_A_JOURNEY, ActionKind.SHOP_OPEN):
         return out
     if s.waiting(ActionKind.NAVIGATE) is None:
-        town = s.memory.town
-        broken_off = town.broke_off_ms is not None and s.now - town.broke_off_ms < LAST_STEPS_MS
-        if out.kind is ActionKind.DIALOG_TALK and broken_off and s.now - town.moved_ms < STANDS_MS:
-            # Seen live: the last steps led through a portal with the talk open. For the server it stayed open, and it
-            # let us walk no more for 36 seconds and longer.
+        if out.kind in (ActionKind.DIALOG_TALK, ActionKind.SHOP_OPEN) and _last_steps(s):
             return Hold(f"{out.label}：先走完最後幾步")
+        return out
+    if out.kind is ActionKind.SHOP_OPEN:
         return out
     if s.waiting(ActionKind.CANCEL_NAVIGATION) is not None:
         return Hold(f"{out.label}：等待取消導航")
     return s.intent(ActionKind.CANCEL_NAVIGATION, {}, out.priority, "取消導航", f"先停下來{out.label}", out.source)
+
+
+def _last_steps(s: Situation) -> bool:
+    """Seen live: they led through a portal with the talk open. For the server it stayed open, and it let us walk no
+    more for 36 seconds and longer. Or the storage did, and was asked for a quarter of an hour (town.windows)."""
+    town = s.memory.town
+    broken_off = town.broke_off_ms is not None and s.now - town.broke_off_ms < LAST_STEPS_MS
+    # The game knows that it walks before the first cell has changed.
+    walks = s.me.moving is True and (broken_off or s.now - town.moved_ms < LAST_STEPS_MS)
+    return walks or (broken_off and s.now - town.moved_ms < STANDS_MS)
 
 
 def _busy(s: Situation) -> Outcome:
@@ -416,20 +431,43 @@ EXPECTATIONS: tuple[Callable[[str, PlanContext, Memory], bool], ...] = (
     job_quest.expects,
 )
 
+# These have their turn while an earlier step waits for something that is not urgent (Hold.yields).
+URGENT: frozenset[Callable[[Situation], Outcome]] = frozenset(
+    {
+        recovery.flee,
+        casts.react,
+        hazards.step_out,
+        encounter.healer_down,
+        recovery.fly_before_drinking,
+        escape.from_the_crowd_around_the_foe,
+        recovery.use_recovery_item,
+        recovery.low_hp,
+    }
+)
+
 STEPS: tuple[Callable[[Situation], Outcome], ...] = (
+    _is_there,
+    # Before anybody asks for it.
+    choice.choose,
     _can_act,
-    # Beside whatever is going on: it moves nobody.
+    # Before any quest has its say: what we die of there is not our own ground.
+    routes.see_deaths,
+    # Beside whatever is going on: these move nobody.
+    orphans.settle,
     company.form,
     # With such a list open no skill works, not even the one to get away.
     identify.leftover,
+    forging.answer,
+    brewing.answer,
     fletching.answer,
+    refine.leftover,
+    exchange.leftover,
     # The window was opened on somebody else's way, and they would close it.
     wing_shops.at_the_counter,
     # No other errand can be run before.
     way_out.step,
     job_quest.bare_step,
     # Before a trip: what is not worn may be put away there.
-    bows.hold_one,
     weapons.hold_one,
     outfit.put_on,
     job_quest.step,
@@ -466,6 +504,7 @@ STEPS: tuple[Callable[[Situation], Outcome], ...] = (
     regroup.wait_to_be_met,
     follow.keep_up,
     hiding.come_out,
+    loot.what_we_came_for,
     escape.on_to_the_foe,
     # Before the rest: what lies there is gone in a minute.
     loot.pick_up,
@@ -493,6 +532,7 @@ STEPS: tuple[Callable[[Situation], Outcome], ...] = (
     areas.move_on,
     # What has just come into sight may be a target in a moment: neither fly nor walk away from it.
     movement.wait_for_one,
+    movement.up_to_the_sought,
     escape.search,
     movement.patrol,
 )

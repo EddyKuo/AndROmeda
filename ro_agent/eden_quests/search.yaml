@@ -1,0 +1,71 @@
+# 小可（Aigu）的四個每日搜索，Base 121–130：接了以後去點一下「冒險家的痕跡」，再回來交。不用打怪。
+# 數字讀自 npc/re/quests/eden/eden_121_130.txt，說明在 docs/5-research/56-eden-quests/567。
+# 用到的新寫法：
+#   visit: [地圖, x, y]  要去點的 NPC，點了只有一句話，沒有選項
+#   visited: 編號        點完以後任務視窗換成的任務，這時候才能交。經驗、冷卻在腳本裡和這個編號寫在一起，不是和 quest
+#   land: 地圖           請免費傳送師送到哪張圖，再從那裡走傳點過去。沒寫就是 visit 那張圖
+# 任務編號一路是 13107 → 13111 → 13115（冷卻），另外三個照順序加一。三種在任務視窗都看得到。
+family: eden
+name: 伊甸園搜索
+script: [npc/re/quests/eden/eden_121_130.txt, npc/re/quests/eden/eden_common.txt]
+join: eden.yaml
+way_min: 6
+count: 0
+npc: [moc_para01, 17, 77]
+town: prontera
+# 131 級以上去找她：點過痕跡的（13111–13114）照給經驗，還沒點的刪掉。
+hand_in_level: any
+answers:
+# 第一次說話是自我介紹，答應幫忙之後再說一次才有清單。這也順便打開旋律傑克的任務。
+- {zh: 好啊，我來幫忙。, en: "Sure, I'll help."}
+- {zh: 你的委託是什麼？, en: "What is your request?"}
+- {zh: 開始搜索。, en: Begin to search.}
+- {zh: 開始搜索。, en: Begin the search.}
+each:
+# 樓梯間 thana_step 免費傳送師不去。落在 tha_t07（30,166），走到 114,166 的傳點就到樓梯間 69,287，再走 97 格。
+# tha_t07 要繞 329 格，不能瞬移，頭目階級的怪會先動手；樓梯間沒有怪。不必去找 tha_t06 的可疑的魔物，他只會送到 tha_t07 的樓下。
+- map: thana_step
+  land: tha_t07
+  visit: [thana_step, 167, 292]
+  level: 121
+  until: 130
+  quest: 13107
+  visited: 13111
+  again: 13115
+  exp: [1250000, 300000]
+  answers:
+  - {zh: 搜索達納托斯塔, en: Thanatos Tower search}
+# 從落點 14,149 走 282 格，可以瞬移。有王（幽暗夢魘）。
+- map: ra_san05
+  visit: [ra_san05, 265, 69]
+  level: 121
+  until: 130
+  quest: 13108
+  visited: 13112
+  again: 13116
+  exp: [1000000, 300000]
+  answers:
+  - {zh: 搜索拉赫聖域, en: Rachel Sanctuary search}
+# 直接落在 abbey02 要走 420 格。改落在 abbey03（119,8），往南三格的傳點出去就是 abbey02 149,287，離痕跡 6 格。
+- map: abbey02
+  land: abbey03
+  visit: [abbey02, 155, 290]
+  level: 121
+  until: 130
+  quest: 13109
+  visited: 13113
+  again: 13117
+  exp: [900000, 300000]
+  answers:
+  - {zh: 搜索無名島, en: Nameless Island search}
+# 從落點 115,30 走 109 格，可以瞬移。有王（迪塔勒泰晤勒斯）。
+- map: abyss_03
+  visit: [abyss_03, 102, 140]
+  level: 121
+  until: 130
+  quest: 13110
+  visited: 13114
+  again: 13118
+  exp: [900000, 200000]
+  answers:
+  - {zh: 搜索深淵湖水, en: Abyss Lake search}

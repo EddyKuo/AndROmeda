@@ -7,7 +7,7 @@ from collections.abc import Iterator
 from dataclasses import dataclass, field, replace
 from pathlib import Path
 
-from ro_agent.behavior.job_quest.arena import _floor
+from ro_agent.behavior.job_quest.floor import Floor
 from ro_agent.behavior.job_quest.progress import within
 from ro_agent.behavior.town.warper_table import REGIONS
 from ro_agent.config.job_quests import JobQuest, QuestStep, read
@@ -92,7 +92,7 @@ class HunterWorld(TownWorld):
 
     def __post_init__(self) -> None:
         super().__post_init__()
-        self.floor = _floor(ROOM_STEP.trial["arena"])
+        self.floor = Floor.of(ROOM_STEP.trial["arena"]["floor"])
         self.told_of: set[str] = set()
         self.fallen = 0
         self.began_ms = 0
@@ -181,7 +181,7 @@ class HunterWorld(TownWorld):
             self.touching = now
             return
         self.touching = now
-        self._stand_still("有人搭話")
+        self._stand_still("NoPath: the server does not walk there", state=TicketState.REJECTED)
         if now == "exit":
             self.ended.append("passed")
             self.go_to(4012)
@@ -194,7 +194,7 @@ class HunterWorld(TownWorld):
 
     def die(self) -> None:
         self.in_room = False
-        self._stand_still("角色死亡")
+        self._stand_still("Dead", state=TicketState.REJECTED)
         self.me = replace(self.me, alive=False, hp=0)
         self.tell(events.DEATH)
 

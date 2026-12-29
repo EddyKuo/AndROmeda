@@ -43,7 +43,7 @@ const ActionSpec* find_action(const std::string& kind);
 // Checks args against 266 §15 and fills in defaults. Empty: good; else what is wrong with which key.
 std::string check_args(const ActionSpec& spec, Json& args);
 bool permitted(const ActionSpec& spec, const Json& args, const Permissions& granted);
-// navigate and repair cost money only sometimes; a purchase always.
+// navigate and repair cost money only sometimes, a barter shop often none; a purchase always.
 bool spends(const ActionSpec& spec, const Json& args);
 std::int64_t money_cap(const Json& args); // maxTotal or maxZeny
 

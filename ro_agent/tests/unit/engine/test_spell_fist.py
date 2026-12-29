@@ -78,11 +78,12 @@ def test_with_the_fist_on_it_strikes_and_does_not_step_back() -> None:
 
 def test_the_bolt_we_ended_ourselves_is_not_left_alone() -> None:
     plans = _plans()
-    _see(plans, 300, casting=True, cast_skill=FIRE, cast_ends_at_ms=1_500)
+    fist = _see(plans, 300, casting=True, cast_skill=FIRE, cast_ends_at_ms=1_500)
     ended = ticket(ActionKind.CAST_UNIT, TicketState.REJECTED, skill_id=FIRE, level=10, target="10:1", updated_ms=400)
     ended = type(ended)(**{**_fields(ended), "reason": "Interrupted"})
-    plans.planner.see((ended,), 500)
-    out = _see(plans, 2_000)
+    sent = ticket(ActionKind.CAST_UNIT, TicketState.CONFIRMED, "f-1", 300, **args(fist))
+    plans.planner.see((ended, sent), 500)
+    out = _see(plans, 600)
     assert args(out).get("skill_id") == FIRE, out.reason
 
 
@@ -92,11 +93,25 @@ def _fields(what: Any) -> dict[str, Any]:
 
 def test_a_target_of_the_same_element_gets_another_bolt() -> None:
     plans = _plans()
-    _see(plans, 300, casting=True, cast_skill=FIRE, cast_ends_at_ms=1_500)
+    fist = _see(plans, 300, casting=True, cast_skill=FIRE, cast_ends_at_ms=1_500)
+    sent = ticket(ActionKind.CAST_UNIT, TicketState.CONFIRMED, "f-1", 300, **args(fist))
+    plans.planner.see((sent,), 400)
     on: dict[str, Any] = {"statuses": (FIST_ON,), "cell": (101, 100), "attack_range": 1}
     assert kind(_see(plans, 3_000, **on)) is ActionKind.ATTACK
     out = _see(plans, 6_000, element="火", **on)
     assert args(out).get("skill_id") == COLD, out.reason
+
+
+def test_after_a_new_start_nobody_knows_what_is_in_the_hands() -> None:
+    """Seen live: 84 blows at a fire fox with a Fire Bolt in the hands, all for nothing."""
+    on: dict[str, Any] = {"statuses": (FIST_ON,), "cell": (101, 100), "attack_range": 1}
+    out = _see(_plans(), element="火", **on)
+    assert args(out).get("skill_id") == COLD, out.reason
+    plans = _plans()
+    fist = _see(plans, 300, element="火", casting=True, cast_skill=COLD, cast_ends_at_ms=1_500, **on)
+    assert args(fist).get("skill_id") == FIST, fist.reason
+    # No bolt is of this element: what is in the hands will do.
+    assert kind(_see(_plans(), element="無", **on)) is ActionKind.ATTACK
 
 
 def test_without_the_sp_for_it_the_other_skills_get_their_turn() -> None:

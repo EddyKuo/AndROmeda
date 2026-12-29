@@ -18,23 +18,54 @@ import time
 from collections.abc import Iterable, Sequence
 from dataclasses import dataclass
 from pathlib import Path
-from typing import IO
+from typing import IO, TYPE_CHECKING
 
+from ro_agent import PLUGIN_ID, policy
 from ro_agent.config.credentials import without_secrets
-from ro_agent.connect import ConnectError, ConnectRefused, Details, find_instances, instances_folder, read_file
+from ro_agent.connect import (
+    ConnectError,
+    Details,
+    TokenFile,
+    find_instances,
+    instances_folder,
+    settings_root,
+)
+from ro_agent.rules.error_words import error_text
 
-PLUGIN_ID = "ro-agent"
+if TYPE_CHECKING:
+    from ro_agent.home import Home
+
+DEFAULT_PORT = "6900"
 CLIENT = "ro_client.exe" if sys.platform == "win32" else "ro_client"
-LOOK_SEC = 0.1
 FOLDER = "ro-agent-"
 OLD_SEC = 24 * 3600
 # A game that is being closed tells us first and ends a moment later.
 ENDING_SEC = 1.5
-# A file that is there but cannot be read for longer than this will not get better.
-UNREADABLE_SEC = 2.0
+# A window's name: ours is a folder too, and more bytes than this the game does not take (client_options.cpp).
+NAME_LETTERS, NAME_BYTES = 40, 64
 # What we set ourselves, and what would put an account on a command line that every program can read.
-_OURS = ("--prefs", "--no-prefs", "--instance", "--no-plugins", "--skill-sweep", "--effect-sweep", "--ui-test")
-_ACCOUNT = ("--user", "--password", "--login-script", "--resume-script", "--on-disconnect-script")
+_OURS = (
+    "--prefs",
+    "--no-prefs",
+    "--instance",
+    "--no-plugins",
+    "--skill-sweep",
+    "--effect-sweep",
+    "--ui-test",
+    "--pincode-ui-test",
+    "--pincode-console",
+    # Which screen follows a lost connection: only the game logging in again by itself leads back to us.
+    "--on-disconnect",
+)
+_ACCOUNT = (
+    "--user",
+    "--password",
+    "--pincode",
+    "--new-pincode",
+    "--login-script",
+    "--resume-script",
+    "--on-disconnect-script",
+)
 
 
 @dataclass(frozen=True, slots=True)
@@ -66,6 +97,67 @@ class LaunchPlan:
         return [*command, *self.extra]
 
 
+def make_plan(
+    client: Path,
+    plugins: Path,
+    instance: str,
+    *,
+    plan: str | None = None,
+    home: Home | None = None,
+    server: str = "",
+    game_args: Sequence[str] = (),
+    again: bool = True,
+    typed: Sequence[str] = (),
+    allow_active: bool = False,
+    own_prefs: bool = True,
+    work: Path | None = None,
+) -> LaunchPlan:
+    """The one place where the game's command line is made up, for the start menu and for ``--launch``.
+
+    ``typed``: what the player wrote behind ``--``. Raises ConnectError with what to tell them.
+    """
+    words = list(game_args)
+    if server:
+        try:
+            host, port = parse_server(server)
+        except ValueError as error:
+            raise ConnectError(f"伺服器位址「{server}」不能用：{error}") from None
+        words = ["--host", host, "--port", str(port), *words]
+    if not again:
+        # The game itself logs in again after a lost connection.
+        words.append("--no-reconnect")
+    # The game takes the last one of two that are the same.
+    extra, name, root = check_extra([*words, *typed]), check_instance(instance), settings_root()
+    told = None
+    if home is not None:
+        told = policy_file(root, name)
+        policy.write(told, home.settings, plan)
+    prefs = prepare_prefs(root, name) if own_prefs else None
+    return LaunchPlan(client, plugins, name, prefs, allow_active, extra, work, told)
+
+
+def parse_server(text: str) -> tuple[str, int]:
+    """``host`` or ``host:port``. Raises ValueError with what to tell the player."""
+    host, colon, number = text.strip().rpartition(":")
+    if not colon:
+        host, number = number, DEFAULT_PORT
+    if not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9.-]*", host):
+        raise ValueError("位址只能有英文、數字、點和減號，例如 127.0.0.1:6900")
+    if not number.isdecimal() or not 0 < int(number) < 65536:
+        raise ValueError("冒號後面的連接埠要是 1 到 65535 的數字，例如 127.0.0.1:6900")
+    return host, int(number)
+
+
+def plugin_folder(asked: Path | None, program: Path) -> Path:
+    """The folder that holds ro-agent/plugin.json: the one asked for, or that which our own folder lies in."""
+    folder = (asked or program.parent).resolve()
+    if not (folder / PLUGIN_ID / "plugin.json").is_file():
+        raise ConnectError(
+            f"{folder} 裡沒有 {PLUGIN_ID}/plugin.json，請重新安裝整個 ro-agent 資料夾，或用 --plugin-dir 指定外掛資料夾"
+        )
+    return folder
+
+
 def find_client(asked: Path | None, program: Path) -> Path:
     """``program``: our own folder. Installed, that is ``<client>/plugins/ro-agent``."""
     if asked is not None:
@@ -83,16 +175,35 @@ def check_extra(extra: Sequence[str]) -> tuple[str, ...]:
     for word in extra:
         name = word.partition("=")[0]
         if name in _ACCOUNT:
-            raise ConnectError(f"{name} 不能寫在命令列，別的程式看得到。請寫在「設定.yaml」的 account 或環境變數")
+            raise ConnectError(
+                f"{name} 不能寫在命令列，別的程式看得到。請寫在「設定.yaml」的帳號那一段（account）或環境變數"
+            )
         if name in _OURS or name.startswith("--plugin"):
             raise ConnectError(f"{name} 由 ro-agent 自己決定，不能另外指定")
     return tuple(extra)
 
 
 def check_instance(name: str) -> str:
-    if not re.fullmatch(r"[\w-][\w .-]{0,39}", name) or name != name.strip(" ."):
-        raise ConnectError(f"視窗名稱「{name}」不能用，請用文字、數字、減號或底線，最多 40 個字")
+    if not re.fullmatch(r"[\w-][\w .-]*", name) or name != name.strip(" ."):
+        raise ConnectError(f"視窗名稱「{name}」不能用，請用文字、數字、減號或底線")
+    if len(name) > NAME_LETTERS or len(name.encode()) > NAME_BYTES:
+        raise ConnectError(f"視窗名稱「{name}」太長，中文最多 {NAME_BYTES // 3} 個字，英文和數字最多 {NAME_LETTERS} 個")
     return name
+
+
+def take_settings_along(settings_root: Path, before: str, instance: str) -> None:
+    """The window of a plan was called ``before`` once: its settings are the new one's too. They are copied, for they
+    may be those of another plan as well. An OSError is not passed over: the player would begin without them."""
+    old, new = (settings_root / "instances" / name for name in (before, instance))
+    if before == instance or new.exists() or not old.is_dir():
+        return
+    # Whole or not at all. No window can have a name with a dot in front.
+    half = new.with_name(f".{instance}.{os.getpid()}.tmp")
+    try:
+        shutil.copytree(old, half)
+        half.rename(new)
+    finally:
+        shutil.rmtree(half, ignore_errors=True)
 
 
 def prepare_prefs(settings_root: Path, instance: str) -> Path:
@@ -120,7 +231,7 @@ class LaunchedClient:
         self._ipc_file = self._folder / "connect.json"
         self._log = self._folder / "client.log"
         self._process: subprocess.Popen[bytes] | None = None
-        self._used: Details | None = None
+        self._tokens = TokenFile(self._ipc_file, lambda: self.running)
 
     @property
     def pid(self) -> int | None:
@@ -161,34 +272,11 @@ class LaunchedClient:
                     creationflags=getattr(subprocess, "DETACHED_PROCESS", 0),
                 )
             except OSError as error:
-                raise ConnectError(f"無法啟動遊戲：{error.strerror or type(error).__name__}") from None
+                raise ConnectError(f"無法啟動遊戲：{error_text(error)}") from None
 
     async def next_details(self, wait_sec: float | None = None) -> Details | None:
-        """The way in that was not used yet; the client writes a new one after each connection. None: there is none."""
-        now = asyncio.get_running_loop().time
-        end = None if wait_sec is None else now() + wait_sec
-        unreadable_since: float | None = None
-        while self.running:
-            if self._ipc_file.exists():
-                try:
-                    # Half written is not possible: the client renames it into place.
-                    details = read_file(self._ipc_file)
-                except ConnectRefused:
-                    raise
-                except ConnectError:
-                    # Windows lets nobody open it at the moment it is put there.
-                    unreadable_since = now() if unreadable_since is None else unreadable_since
-                    if now() - unreadable_since >= UNREADABLE_SEC:
-                        raise
-                else:
-                    unreadable_since = None
-                    if details != self._used:
-                        self._used = details
-                        return details
-            if end is not None and now() >= end:
-                break
-            await asyncio.sleep(LOOK_SEC)
-        return None
+        """See ``TokenFile.next``."""
+        return await self._tokens.next(wait_sec)
 
     def _last_words(self) -> str:
         code = None if self._process is None else self._process.poll()
@@ -197,6 +285,11 @@ class LaunchedClient:
             lines = self._log.read_bytes()[-4096:].decode("utf-8", errors="replace").splitlines()
             return head + "".join(f"\n  {line}" for line in lines[-5:])
         return head
+
+    def end(self) -> None:
+        """For a game that hangs. It has ended with a code that is not 0, as after a crash."""
+        if self._process is not None and self._process.poll() is None:
+            self._process.terminate()
 
     async def close(self, *, end_client: bool = False) -> None:
         """The game stays open unless asked: the player's character is in it."""

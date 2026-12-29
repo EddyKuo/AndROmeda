@@ -13,6 +13,8 @@
 | 技能視窗清單頁 | `ro_client/src/windows/skill_window.cpp` | 4 px，含軌道底色 |
 | 技能視窗技能樹頁 | 同上 | 4 px，含軌道底色；這頁放得下時不畫 |
 | NPC 對話的選單（超過 10 項時，見 §7） | `ro_client/src/ui/npc_dialog.cpp` | 選項右邊 3 px，含軌道底色 |
+| 公會（成員加技能超過 16 列時，2026-12-29 起） | `ro_client/src/windows/guild_window.cpp` | 清單右邊 2 px |
+| 好友（超過 16 人時，2026-12-29 起） | `ro_client/src/windows/friend_window.cpp` | 清單右邊 2 px |
 
 倉庫和手推車原本連滾輪都沒有接，這次一起補上。
 

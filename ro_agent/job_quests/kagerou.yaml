@@ -52,7 +52,7 @@ steps:
   - {ask: "使用忍氣 5 級時，STR/INT 會提升多少？", ask_en: "How much does STR/INT go up when Ninja Aura level 5 is used?", zh: "5", en: "5"}
   - {ask: "你正在狩獵獸人戰士。你會使用哪一種飛刀？", ask_en: "You are hunting the Orc Warrior. Which Kunai would you use?", zh: "Heat Wave Kunai", en: "Heat Wave Kunai"}
   - {ask: "忍者公會位在哪個村莊？", ask_en: "Which village is the Ninja Guild located in?", zh: "天津", en: "Amatsu"}
-  - {ask: "忍者要如何轉職？", ask_en: "How do Ninjas get promoted?", zh: "None", en: "None"}
+  - {ask: "忍者要如何轉職？", ask_en: "How do Ninjas get promoted?", zh: "都不是", en: "None"}
   - {ask: "我們第一次見面時，我旁邊有什麼？", ask_en: "What was next to me when you first met me?", zh: "火盆", en: "A brazier"}
   - {ask: "要學會一閃技能，小刀投擲修練必須達到幾級？", ask_en: "What is the level of Dagger Throwing Practice you have to reach to learn the Killing Strike skill?", zh: "7", en: "7"}
   - {ask: "投擲飛刀會對魔物造成幾次攻擊？", ask_en: "How many hits does a Throw Kunai give to a monster?", zh: "3", en: "3"}
@@ -142,7 +142,7 @@ steps:
   - {zh: "熔化強化武器金屬-級數二。", en: "Melt Emveretarcon."}
   - {zh: "短劍模具", en: "Dagger Mold"}
   - {by_turns: [{zh: "研磨武器", en: "Grind the weapon"}, {zh: "淬火武器", en: "Temper the weapon"}], times: 13}
-  - {zh: "Final Touches", en: "Final Touches"}
+  - {zh: "最後修飾", en: "Final Touches"}
   pages: 400
   gives: [{item: 13074, count: 1}]
   next: {quest: 5143}

@@ -1,14 +1,15 @@
-"""Kinds of loot that the settings have one word for: ``"@食物": sell`` in items.each (265 §5.22)."""
+"""Kinds of loot that the settings have one word for: ``"@食物": sell`` in items.each (265 §5.23)."""
 
 from __future__ import annotations
 
+from ro_agent.behavior.job_quest import progress
 from ro_agent.behavior.situation import Situation
+from ro_agent.config.job_quests import CRAFTING
 from ro_agent.rules import job_tree
 from ro_agent.rules.keep_table import GROUPS
 
 FOR_ARROWS = "製箭材料"
 ARCHER = 3
-CRAFTING = 147
 # A word in one of these files is not the player's own.
 OURS = "presets/"
 
@@ -40,17 +41,13 @@ def arrows_of_it(s: Situation, item_id: int) -> bool:
     """We make arrows of such loot. How much of it is kept says the plan (behavior/town/arrows), not the group."""
     if group_of(item_id) != FOR_ARROWS or _is_the_players(s, FOR_ARROWS):
         return False
-    return s.profile.settings.items.craft_arrows.enabled and _can_make_arrows(s)
+    return s.profile.settings.items.craft_arrows.enabled and s.learned(CRAFTING) is not None
 
 
 def _will_make_arrows(s: Situation) -> bool:
     """Whoever is of the archers can, or learns it."""
     archers = any(ARCHER in job.every for job in job_tree.line_of(s.me.job_id))
-    return s.profile.settings.items.craft_arrows.enabled and archers and not _can_make_arrows(s)
-
-
-def _can_make_arrows(s: Situation) -> bool:
-    return any(skill.skill_id == CRAFTING and skill.level > 0 for skill in s.frame.skills)
+    return s.profile.settings.items.craft_arrows.enabled and archers and s.learned(CRAFTING) is None
 
 
 def _is_the_players(s: Situation, name: str) -> bool:
@@ -59,17 +56,23 @@ def _is_the_players(s: Situation, name: str) -> bool:
 
 
 def enough(s: Situation, item_id: int, *, of_the_account: bool = False) -> int | None:
-    """How many of a thing that is stored are worth keeping. None: all of it, or it is not to be stored.
+    """How many of a thing are worth keeping: the number of its group, and what the quests of the jobs to come may ask
+    for. None: all of it, or none.
     ``of_the_account``: in the storage lies also what another character put there to make arrows of."""
     word, name = word_for(s, item_id) or ("", "")
     if of_the_account and name == FOR_ARROWS:
         word = s.profile.settings.items.groups[name]
-    return GROUPS[name][item_id] or None if word == "store" else None
+    asked = progress.many_later(s).get(item_id, 0)
+    if word == "store":
+        number = GROUPS[name][item_id]
+        return max(number, asked) if number else None
+    return asked or None if word in ("", "sell") else None
 
 
-def beyond(s: Situation, item_id: int) -> int | None:
-    """How many in the bag are more than enough, with those in the storage as it was when it was last open."""
-    if (most := enough(s, item_id)) is None:
+def beyond(s: Situation, item_id: int, most: int | None = None) -> int | None:
+    """How many in the bag are more than enough (or ``most``), with those in the storage as it was when it was last
+    open."""
+    if most is None and (most := enough(s, item_id)) is None:
         return None
     here = sum(item.amount for item in s.frame.bag if item.item_id == item_id and not item.equipped)
     return min(here, max(0, here + s.memory.town.stored.get(item_id, 0) - most))

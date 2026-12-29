@@ -3,7 +3,8 @@
 # 魔法師 → 賢者 → 智者 → 妖術師 → 元素支配者：元素、輔助
 #
 # 依怪的屬性挑剋制的招，四轉以地面範圍技蓋住怪群。
-# 精靈召喚要花材料，商店買不到，請自己先召喚好。
+# 風精靈讓每一招的固定詠唱少一秒，召喚一次用掉風靈原石 1 個（待 20 分鐘）或風靈礦石 3 個（10 分鐘）。
+# 身上有才召喚，商店買不到，打怪撿到的會自動留下來。
 # 還沒學會的技能會自動略過。不想用的招，在那幾行前面加 #。
 # ============================================================================
 
@@ -14,10 +15,14 @@ combat:
   basic_attack_fallback: false
 
 buffs:
-  - skill: 能量外套         # 任務技能，受傷時改扣 SP
+  # 站進去近身就打不到。一次要一個藍色魔力礦石，所以只在撐不住時用
+  - skill: 暗之障壁
     use_learned_max: true
-    sp_above: 50%
-    when_status_missing: [能量外套]
+    min_aggressives: 2
+    hp_below: 50%
+
+  # 能量外套不放：每挨一下扣最大 SP 的 1%～3%，傷害只少 6%～30%。這一系的 SP 要留給魔力拳，
+  # 一點 SP 的藍色糖漿比一點 HP 的白色糖漿貴二十倍以上。真的要用就寫：- { skill: 能量外套, sp_above: 80% }
 
   - skill: HP轉換         # 進階二轉，用 HP 換 SP
     use_learned_max: true
@@ -35,6 +40,24 @@ buffs:
     use_learned_max: true
     sp_above: 40%
     when_status_missing: [打擊強化]
+
+  - skill: 召喚風精靈梵圖斯  # 三轉，用掉風靈原石
+    use_learned_max: true
+    sp_above: 60%
+    only_when_safe: true
+    cooldown_sec: 1200
+
+  - skill: 召喚風精靈梵圖斯  # 沒有風靈原石，就用三個風靈礦石召喚小的
+    level: 1
+    sp_above: 60%
+    only_when_safe: true
+    cooldown_sec: 600
+
+  - skill: 精靈控制          # 1 級叫精靈待在身邊幫忙，詠唱才會變快。每召喚一次吩咐一次
+    level: 1
+    sp_above: 20%
+    only_when_safe: true
+    cooldown_sec: 5
 
   - skill: 雙倍投擲         # 進階二轉，箭術有機會多放一次
     use_learned_max: true

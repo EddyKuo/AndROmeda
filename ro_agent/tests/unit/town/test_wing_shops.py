@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+from collections.abc import Callable
 from dataclasses import replace
 from pathlib import Path
 
@@ -15,8 +16,9 @@ from ro_agent.behavior.situation import Situation
 from ro_agent.behavior.town import wing_shops
 from ro_agent.config.profile import LoadedProfile
 from ro_agent.engine.ports import PlanContext
-from ro_agent.engine.types import ActionKind, Mode
+from ro_agent.engine.types import ActionKind, Intent, Mode, Priority, ShopState, Ticket, TicketState
 from ro_agent.sources.mock_town import INDOORS, TOWN, WING, Npc, TownWorld, demo_profile
+from ro_agent.sources.mock_world import _Order
 
 FAR, JELLOPY = "payon", 909
 PRESETS = Path(__file__).parents[3] / "presets"
@@ -38,7 +40,54 @@ def _profile(buy_to: int) -> LoadedProfile:
     [(2_300, 1, 0, 1), (1_500, 1, 0, 0), (1_100, 1, 600, 1), (50_000, 0, 0, 0)],
 )
 async def test_the_wing_is_bought_before_the_long_way_home(zeny: int, buy_to: int, loot: int, bought: int) -> None:
-    def far_off(world: TownWorld) -> None:
+    town = await Town(far_off(zeny, loot), profile=_profile(buy_to)).begin()
+    await town.until(lambda: town.world.me.map == TOWN)
+    rows = [row for sent in town.sent(ActionKind.SHOP_BUY) for row in sent.args["items"]]
+    assert sum(row["amount"] for row in rows if row["item_id"] == WING) == bought
+    assert bool(town.sent(ActionKind.USE_ITEM)) == bool(bought)
+
+
+async def test_beside_a_payment_without_an_answer_no_wing_is_bought() -> None:
+    """Seen live after a deposit: the purchase was held back, the shop closed and opened again, five times a second."""
+
+    def owing(world: TownWorld) -> None:
+        far_off(5_000, 0)(world)
+        intent = Intent(ActionKind.BANK_DEPOSIT, {"zeny": 500}, Priority.SUPPORT, "存錢", "", world.epochs)
+        ticket = Ticket("lost", "lost", ActionKind.BANK_DEPOSIT, TicketState.UNKNOWN, dict(intent.args))
+        world._orders["lost"] = _Order(ticket, intent)
+        world._changed["lost"] = ticket
+
+    town = await Town(owing, profile=_profile(1)).begin()
+    await town.until(lambda: town.world.me.map == TOWN)
+    assert not town.sent(ActionKind.SHOP_BUY) and not town.sent(ActionKind.SHOP_OPEN)
+
+
+def test_the_next_shop_is_not_taken_for_the_dealer_in_wings() -> None:
+    """Seen live: by wing and warper from Payon to Prontera in nineteen seconds, and each shop was closed again."""
+
+    def at_the_shop(world: TownWorld) -> None:
+        far_off(5_000, 0)(world)
+        world.give(WING, 1)
+
+    plan, memory = _profile(1), Memory()
+    frame = Town(at_the_shop, profile=plan).world.frame(1)
+    shop = ShopState(open=True, shop_key="1", mode="choose")
+
+    def seen(where: str, ms: int) -> Situation:
+        now = replace(frame, now_ms=frame.now_ms + ms, self=replace(frame.self, map=where), shop=shop)
+        context = PlanContext(now, plan, (), Mode.ACTIVE)
+        memory.town.observe(context)
+        return Situation(context, memory, (), None, True)
+
+    s = seen(FAR, 0)
+    memory.town.wing_deal_ms = s.now
+    bought = wing_shops.at_the_counter(seen(FAR, 1_000))
+    assert isinstance(bought, Intent) and bought.kind is ActionKind.SHOP_CLOSE, "we have what we came for"
+    assert wing_shops.at_the_counter(seen(INDOORS, 19_000)) is None, "this one is for the potions"
+
+
+def far_off(zeny: int, loot: int) -> Callable[[TownWorld], None]:
+    def change(world: TownWorld) -> None:
         place = wing_shops.SHOPS[FAR]
         world.npcs.append(Npc(900, "道具商人", place.map, place.cell, shop=True))
         world.links[FAR] = {TOWN: (20, 20)}
@@ -52,11 +101,7 @@ async def test_the_wing_is_bought_before_the_long_way_home(zeny: int, buy_to: in
             world.give(JELLOPY, loot)
             world.pays[JELLOPY] = 3
 
-    town = await Town(far_off, profile=_profile(buy_to)).begin()
-    await town.until(lambda: town.world.me.map == TOWN)
-    rows = [row for sent in town.sent(ActionKind.SHOP_BUY) for row in sent.args["items"]]
-    assert sum(row["amount"] for row in rows if row["item_id"] == WING) == bought
-    assert bool(town.sent(ActionKind.USE_ITEM)) == bool(bought)
+    return change
 
 
 def test_the_dealers_are_where_the_server_has_them() -> None:

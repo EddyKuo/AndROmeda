@@ -81,10 +81,10 @@ steps:
 - when: {quest: 12097}
   do: gather
   items:
-  - {item: 992, count: 3, from: [{monster: 1369, map: yuno_fild08}, {monster: 1369, map: yuno_fild09}], shop: ~}
-  - {item: 991, count: 3, from: [{monster: 1084, map: lou_dun01, few: true}, {monster: 1084, map: iz_dun02}], shop: ~}
-  - {item: 990, count: 3, from: [{monster: 1085, map: ein_fild08}, {monster: 1085, map: ein_fild09}, {monster: 1085, map: moc_fild13}], shop: ~}
-  - {item: 993, count: 3, from: [{monster: 1020, map: gef_fild04}, {monster: 1128, map: pay_fild09}, {monster: 1127, map: moc_fild17}], shop: ~}
+  - {item: 992, count: 3, from: [{monster: 1369, map: yuno_fild08}, {monster: 1369, map: yuno_fild09}], shop: &earl {name: 鍊金術師艾爾, map: paramk, x: 80, y: 104, menu: 2, market: true}}
+  - {item: 991, count: 3, from: [{monster: 1084, map: lou_dun01, few: true}, {monster: 1084, map: iz_dun02}], save_up: true, shop: *earl}
+  - {item: 990, count: 3, from: [{monster: 1085, map: ein_fild08}, {monster: 1085, map: ein_fild09}, {monster: 1085, map: moc_fild13}], save_up: true, shop: *earl}
+  - {item: 993, count: 3, from: [{monster: 1020, map: gef_fild04}, {monster: 1128, map: pay_fild09}, {monster: 1127, map: moc_fild17}], save_up: true, shop: *earl}
   source: db/re/mob_db.yml
 
 - when: {quest: 12098, has: {6276: 1, 6277: 1, 6278: 1}}
@@ -97,8 +97,9 @@ steps:
   source: sorcerer.txt:297-311
 
 # 每一種礦石存到一批才出發；人已經在那張地圖，就用到剩不到 3 個為止。
-# 身上夠 30 個 993 就走 mjo_dun03（怪的等級 30～50）。gon_dun02 一落地就有三、四隻會遠距離打人的怪，法術一直被打斷，
-# 99/70 的智者實測 4 次全倒在離探測杖 31 格的地方。993 自己打很慢，所以不排成預設要收集的東西。
+# 紅色先走 mjo_dun03（怪的等級 30～50），用 993。gon_dun02 一落地就有三、四隻會遠距離打人的怪，法術一直被打斷，
+# 99/70 的智者實測 4 次全倒在離探測杖 31 格的地方。993 自己打要十個小時，所以存錢到伊甸園市集買，一次 15 個（五次機會，
+# 每次 9/70 是紅色）。市集沒有貨或公休，才改打 992 去 gon_dun02。991 也一樣先買，買不到再打。
 - when: {quest: 12098, lacks: {6277: 1}, map: mjo_dun03, has: {993: 3}}
   do: talk
   retry: 100
@@ -111,7 +112,7 @@ steps:
   needs_room: {slots: 1, weight: 0}
   next: {has: {6277: 1}}
   source: sorcerer.txt:376-427
-- when: {quest: 12098, lacks: {6277: 1}, has: {993: 30}}
+- when: {quest: 12098, lacks: {6277: 1}, has: {993: 15}}
   do: talk
   retry: 100
   fight_back: true
@@ -135,7 +136,7 @@ steps:
   needs_room: {slots: 1, weight: 0}
   next: {has: {6277: 1}}
   source: sorcerer.txt:376-427
-- when: {quest: 12098, lacks: {6277: 1}, has: {992: 30}}
+- when: {quest: 12098, lacks: {6277: 1}, has: {992: 30}, sold_out: 993}
   do: talk
   retry: 100
   fight_back: true       # 旁邊有會主動打人的怪
@@ -147,11 +148,16 @@ steps:
   needs_room: {slots: 1, weight: 0}
   next: {has: {6277: 1}}
   source: sorcerer.txt:376-427
+- when: {quest: 12098, lacks: {6277: 1}, sold_out: 993}
+  do: gather
+  items:
+  - {item: 992, count: 30, from: [{monster: 1369, map: yuno_fild08}, {monster: 1369, map: yuno_fild09}], shop: *earl}
+  source: db/re/mob_db.yml
 - when: {quest: 12098, lacks: {6277: 1}}
   do: gather
   items:
-  - {item: 992, count: 30, from: [{monster: 1369, map: yuno_fild08}, {monster: 1369, map: yuno_fild09}], shop: ~}
-  source: db/re/mob_db.yml
+  - {item: 993, count: 15, from: [], shop: *earl}
+  source: npc/re/merchants/eden_market.txt
 - when: {quest: 12098, map: ice_dun01, has: {991: 3}}
   do: talk
   retry: 100
@@ -164,7 +170,38 @@ steps:
   needs_room: {slots: 1, weight: 0}
   next: {has: {6276: 1, 6278: 1}}
   source: sorcerer.txt:376-427
-- when: {quest: 12098, has: {991: 30}}
+# 只差透明：兩支探測杖的機會一樣是 6/70，換回 mjo_dun03。那裡的怪弱得多，拿紅色時剩下的 993 也用得上
+# （實測拿到紅色時倉庫還有 12 個，等於四次機會，卻又去存 15 萬買 991）。
+- when: {quest: 12098, lacks: {6276: 1}, map: mjo_dun03, has: {6277: 1, 6278: 1, 993: 3}}
+  do: talk
+  retry: 100
+  fight_back: true
+  well_pct: 70
+  npc: {name: 精靈探測杖, map: mjo_dun03, x: 200, y: 141, touch: false}
+  nearest_town: mjo_dun03
+  answers: []
+  gives: [{item: 6276, count: 1}]
+  needs_room: {slots: 1, weight: 0}
+  next: {has: {6276: 1}}
+  source: sorcerer.txt:376-427
+- when: {quest: 12098, lacks: {6276: 1}, has: {6277: 1, 6278: 1, 993: 15}}
+  do: talk
+  retry: 100
+  fight_back: true
+  well_pct: 70
+  npc: {name: 精靈探測杖, map: mjo_dun03, x: 200, y: 141, touch: false}
+  nearest_town: mjo_dun03
+  answers: []
+  gives: [{item: 6276, count: 1}]
+  needs_room: {slots: 1, weight: 0}
+  next: {has: {6276: 1}}
+  source: sorcerer.txt:376-427
+- when: {quest: 12098, lacks: {6276: 1}, has: {6277: 1, 6278: 1}}
+  do: gather
+  items:
+  - {item: 993, count: 15, from: [], shop: *earl}
+  source: npc/re/merchants/eden_market.txt
+- when: {quest: 12098, has: {991: 15}}
   do: talk
   retry: 100
   fight_back: true       # 旁邊有會主動打人的怪
@@ -179,7 +216,7 @@ steps:
 - when: {quest: 12098}
   do: gather
   items:
-  - {item: 991, count: 30, from: [{monster: 1084, map: lou_dun01, few: true}, {monster: 1084, map: iz_dun02}], shop: ~}
+  - {item: 991, count: 15, from: [{monster: 1084, map: lou_dun01, few: true}, {monster: 1084, map: iz_dun02}], save_up: true, shop: *earl}
   source: db/re/mob_db.yml
 never_sell: [6276, 6277, 6278]
 reward: [{item: 5756, count: 1}, {item: 2795, count: 1}]

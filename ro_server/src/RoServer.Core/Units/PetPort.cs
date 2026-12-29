@@ -15,8 +15,8 @@
 //  - src/map/status.cpp status_calc_pet_ 3068-3125 (pet_lv_rate 0) and status_set_viewdata BL_PET 9475-9491;
 //    src/map/unit.cpp unit_calc_pos 3106-3177 (keeps rathena's "y = tx"), unit_remove_map BL_PET 3748-3759 and
 //    unit_free BL_PET 4042-4068; src/map/pc.cpp pc_setpos 7134-7140 and pc_dead 9839-9847; src/map/mob.cpp:3338-3341.
-// Left out: MF_NOPETCAPTURE (msg 669) and pet_no_gvg (msg 666; no map flags or guild wars yet), the hide check of
-// pet_catch_process_end (no status changes yet), pet_lv_rate other than 0, pet attacks, looting, support and
+// Left out: MF_NOPETCAPTURE (msg 669) and pet_no_gvg (msg 666), the hide check of
+// pet_catch_process_end, pet_lv_rate other than 0, pet attacks, looting, support and
 // recovery skills, feeding and pick logs, the special effect EF_HO_UP of an
 // evolution, CHARSAVE_PET character saves, the masterteleport timer (unit_walktoxy teleporting a pet that is far away).
 using System.Runtime.CompilerServices;
@@ -650,8 +650,11 @@ public static class PetPort
     {
         var st = PetOwnerState.Of(p);
         if (st.PetId == 0 || st.Pet is not { } pd) return;
-        SetIntimate(pd, pd.Record.Intimate + pd.Db.IntimacyOwnerDie, data);
-        SendPetData(map, p, pd, ChangeStatePet.Intimacy, data);
+        if (map.World?.MapFlags.On(map.Name, MapFlags.NoExpPenalty) != true)
+        {
+            SetIntimate(pd, pd.Record.Intimate + pd.Db.IntimacyOwnerDie, data);
+            SendPetData(map, p, pd, ChangeStatePet.Intimacy, data);
+        }
         if (pd.TargetId != 0) UnlockTarget(map, pd);
     }
 

@@ -183,6 +183,8 @@ std::string decode_legacy_path(std::string_view cp949_path) {
     return normalized(decoder.utf8(cp949_path));
 }
 
+std::optional<std::string> cp949_to_utf8(std::string_view cp949) { return PathDecoder().try_utf8(cp949); }
+
 GrfArchive::GrfArchive(std::filesystem::path file) {
     auto mapped = std::make_shared<grf_detail::MappedFile>(file);
     const auto size = mapped->size();

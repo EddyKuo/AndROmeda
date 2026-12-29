@@ -9,10 +9,10 @@ from typing import Any
 import pytest
 from town_fakes import Town
 
-from ro_agent.behavior import loot
+from ro_agent.behavior import combat, loot, recovery
 from ro_agent.behavior.memory import Memory
 from ro_agent.behavior.situation import Situation
-from ro_agent.behavior.town import departure, goods, potions, pushcart, trip
+from ro_agent.behavior.town import buying, departure, goods, potions, pushcart, storing, why_go
 from ro_agent.behavior.town.pace import Pace
 from ro_agent.behavior.town.state import Trip
 from ro_agent.config.models import Supply
@@ -30,6 +30,7 @@ from ro_agent.engine.types import (
     ShopRow,
     SkillState,
     SkillTarget,
+    SourceRef,
 )
 from ro_agent.rules.potions import KINDS, Drinker, choose
 from ro_agent.rules.worth_table import PAYS, RARE
@@ -197,6 +198,18 @@ def test_the_dear_one_waits_while_a_cheap_one_heals_faster_than_we_are_hurt(
     assert potions.cheaper_will_do(s, SYRUP) == expected
 
 
+@pytest.mark.parametrize(("hp", "shipped", "waits"), [(72, True, False), (65, True, True), (72, False, True)])
+def test_nobody_waits_for_what_will_not_be_drunk(hp: int, shipped: bool, waits: bool) -> None:
+    """The cheap one was for less HP than that, and the other one waited for it: for a minute on every trip."""
+    rules = [{"item": 501, "hp_below": "70%"}, {"item": CATNIP, "hp_below": "80%"}]
+    place = SourceRef("presets/control/config.yaml" if shipped else "設定.yaml", 1, 1)
+    settings = replace(profile(recovery_items=rules), sources={"config.recovery_items": place})
+    bag = (stack(501, 22, 70), stack(CATNIP, 178, 1))
+    s = situation(settings, own=me(hp=hp * 60), bag=bag)
+    assert recovery.wants_hp_item(s) is waits
+    assert (recovery.use_recovery_item(s) is not None) is waits, "and somebody drinks"
+
+
 def test_the_weak_and_the_poor_take_the_cheap_and_light_one() -> None:
     own = me(max_hp=300, hp=300, base_level=20, zeny=2_000, max_weight=21_000)
     assert set(potions.pick(situation(own=own), room=5_000, zeny=2_000)) <= {501, CATNIP}
@@ -235,8 +248,31 @@ def test_more_potions_before_a_trial_than_on_the_way() -> None:
 def test_no_way_home_for_a_wing_alone() -> None:
     settings = profile({"supplies": {"蝴蝶翅膀": {"min": 1, "buy_to": 2}}})
     s = situation(settings, bag=(stack(SYRUP, 90, 140),))
-    assert goods.can_wait(s, str(WING))
-    assert trip._why_go(s, True) is None
+    assert why_go.can_wait(s, str(WING))
+    assert why_go.look(s, True) is None
+
+
+def test_a_reason_that_is_put_off_does_not_hide_the_next(monkeypatch: pytest.MonkeyPatch) -> None:
+    asked: list[str] = []
+
+    def reason(code: str, **more: Any) -> Any:
+        def find(s: Any, here: Any) -> Any:
+            asked.append(code)
+            yield why_go.Reason(code, code, begun=lambda s: asked.append(f"{code} begun"), **more)
+
+        return find
+
+    monkeypatch.setattr(why_go, "REASONS", (reason("bag_full"), reason("no_supply", about="7"), reason("overweight")))
+    s = situation(profile({}))
+    s.memory.town.unmended.put_off("bag_full", until_ms=s.now + 1)
+    assert why_go.look(s, True) is None and s.memory.town.trip is not None
+    assert s.memory.town.trip.code == "no_supply" and asked == ["bag_full", "no_supply", "no_supply begun"]
+    asked.clear()
+    s = situation(profile({}))
+    for code in ("bag_full", "no_supply:7", "overweight"):
+        s.memory.town.unmended.put_off(code, until_ms=s.now + 1)
+    monkeypatch.setattr(why_go, "REASONS", (*why_go.REASONS, reason("bag_full", always=True)))
+    assert why_go.look(s, True) is None and asked[-2:] == ["bag_full", "bag_full begun"]
 
 
 def test_a_trip_for_fly_wings_only_after_a_while_and_with_the_money_for_many() -> None:
@@ -244,14 +280,14 @@ def test_a_trip_for_fly_wings_only_after_a_while_and_with_the_money_for_many() -
         town_service={"goods": {SHOP: {FLY_WING: 250}}}, teleport_search={"enabled": True, "use_wings": True}
     )
     memory = measured(15, 60, i601=4.0)
-    assert goods.out_of_wings(situation(settings, memory=memory))
-    assert not goods.out_of_wings(situation(settings, memory=memory, bag=(stack(FLY_WING, 30, 50),)))
-    assert not goods.out_of_wings(situation(settings, me(zeny=20_000), memory)), "a handful is not worth the way"
+    assert why_go.out_of_wings(situation(settings, memory=memory))
+    assert not why_go.out_of_wings(situation(settings, memory=memory, bag=(stack(FLY_WING, 30, 50),)))
+    assert not why_go.out_of_wings(situation(settings, me(zeny=20_000), memory)), "a handful is not worth the way"
     s = situation(settings, memory=memory)
-    memory.town.area_since_ms = s.now - trip.LONG_ENOUGH_MS + 1
-    assert not trip._long_enough(s)
-    memory.town.area_since_ms = s.now - trip.LONG_ENOUGH_MS
-    assert trip._long_enough(s)
+    memory.town.area_since_ms = s.now - why_go.LONG_ENOUGH_MS + 1
+    assert not why_go.long_enough(s)
+    memory.town.area_since_ms = s.now - why_go.LONG_ENOUGH_MS
+    assert why_go.long_enough(s)
 
 
 # --- what is left lying --------------------------------------------------------------------------
@@ -286,7 +322,7 @@ def test_home_before_the_last_thing_is_refused(weight: int, back: int, sits: boo
     began and also where nothing was picked up any more."""
     settings = profile(town_service={"return_weight_pct": back}, sit_auto={**SITS, "enabled": sits})
     s = situation(settings, me(weight=weight))
-    assert (trip._too_heavy(s) is not None) is goes
+    assert (why_go.too_heavy(s) is not None) is goes
     # Whatever the settings are, there is no weight at which we neither go home nor pick up.
     small = on_ground(JELLOPY, 10)
     assert goes or loot._too_heavy(s, small) is None
@@ -300,9 +336,9 @@ def test_what_a_full_bag_leaves_lying_is_worth_a_trip_after_a_while() -> None:
     for s, key in ((roomy, "a"), (full, "b"), (full, "b"), (full, "c")):
         loot._not_worth_it(s, replace(many, key=key))
     assert memory.town.passed_up == 2 * 400 * price, "each once, and none while there is room"
-    assert trip._too_heavy(full) is None
+    assert why_go.too_heavy(full) is None
     loot._not_worth_it(full, replace(many, key="d"))
-    found = trip._too_heavy(full)
+    found = why_go.too_heavy(full)
     assert found is not None and "3,600 Zeny" in found[0]
     departure.start(full, "overweight", found[0])
     assert memory.town.passed_up == 0
@@ -313,9 +349,9 @@ def test_where_much_is_found_little_left_lying_is_no_reason_yet() -> None:
     memory.town.passed_up = 3_600
     memory.town.balance.minutes, memory.town.balance.brought = 20.0, 20 * 1_000.0
     settings = profile(town_service={"return_weight_pct": 69}, sit_auto=SITS)
-    assert trip._too_heavy(situation(settings, me(weight=19_500), memory)) is None
+    assert why_go.too_heavy(situation(settings, me(weight=19_500), memory)) is None
     memory.town.passed_up = 5_000
-    assert trip._too_heavy(situation(settings, me(weight=19_500), memory)) is not None
+    assert why_go.too_heavy(situation(settings, me(weight=19_500), memory)) is not None
 
 
 def test_one_of_the_gear_that_no_shop_wants_is_enough() -> None:
@@ -444,7 +480,7 @@ def test_some_fly_wings_stay_for_the_search(monkeypatch: pytest.MonkeyPatch, sea
     search = {"enabled": searches, "use_wings": searches}
     settings = profile(town_service={"goods": {SHOP: {FLY_WING: 250}}}, teleport_search=search)
     there = situation(settings, memory=measured(15, 60), bag=(stack(FLY_WING, 112),))
-    assert [move.amount for move in goods._spare(there) if move.item.item_id == FLY_WING] == [sold]
+    assert [one.spare for one in storing.verdicts(there) if one.item.item_id == FLY_WING] == [sold]
 
 
 @pytest.mark.parametrize(("towns", "wings"), [(0, 1), (3, 3)])
@@ -452,7 +488,7 @@ def test_a_wing_for_each_far_town_of_the_quest(towns: int, wings: int) -> None:
     """Seen live: with 6,042 Zeny one at a time, and for each of them out of the city on foot again."""
     s = situation(profile({"supplies": {"蝴蝶翅膀": {"min": 1, "buy_to": 1}}}), own=me(zeny=6_042))
     s.memory.quest.wings, s.memory.town.weights[WING] = towns, 50
-    bought, _ = goods.purchases(s, (ShopRow(WING, 1_000),))
+    bought, _ = buying.purchases(s, (ShopRow(WING, 1_000),))
     assert [row.amount for row in bought] == [wings]
 
 
@@ -472,6 +508,19 @@ def test_arrows_get_their_share_of_the_money_once(arrows: int, again: bool) -> N
     assert any(item_id == ARROW for item_id, *_ in goods.to_buy(s)) is again
 
 
+@pytest.mark.parametrize(("learnt", "shoots"), [(0, False), (3, True)])
+def test_cannonballs_wait_for_the_skill_that_fires_them(learnt: int, shoots: bool) -> None:
+    """Seen live: a merchant 99/20 bought 186 of them for the last 7,380 Zeny, since the plan names them from the Base
+    level of a third job on, and the server refused to put them on, again and again."""
+    ball, kinds = 18000, {"auto_ammo": [18000], "ammo_optional": True}
+    settings = profile({"supplies": {ball: {"min": 30, "buy_to": 150}}}, combat=kinds)
+    known = (SkillState(2477, learnt, SkillTarget.ENEMY, "手推車加農砲", 0, 0, 0),)
+    empty = situation(settings, me(ammo_item_id=0), skills=known)
+    assert any(item_id == ball for item_id, *_ in goods.to_buy(empty)) is shoots
+    full = situation(settings, me(ammo_item_id=0), skills=known, bag=(stack(ball, 150),))
+    assert (combat.ammo(full) is not None) is shoots
+
+
 def test_a_foe_is_not_looked_for_on_foot() -> None:
     """Seen live: with 25 wings kept and 35,056 Zeny a rogue walked through a dungeon for 57 potions."""
     search = {"enabled": True, "use_wings": True, "keep_wings": 25}
@@ -479,6 +528,8 @@ def test_a_foe_is_not_looked_for_on_foot() -> None:
     memory = Memory()
     memory.quest.foe = 2077
     few, many = (stack(FLY_WING, 25, 50),), (stack(FLY_WING, 30, 50),)
-    assert goods.out_of_wings(situation(settings, me(zeny=40_000), memory, bag=few))
-    assert not goods.out_of_wings(situation(settings, me(zeny=40_000), memory, bag=many))
-    assert not goods.out_of_wings(situation(settings, me(zeny=1_000), memory, bag=few)), "the last ones are flown first"
+    assert why_go.out_of_wings(situation(settings, me(zeny=40_000), memory, bag=few))
+    assert not why_go.out_of_wings(situation(settings, me(zeny=40_000), memory, bag=many))
+    assert not why_go.out_of_wings(situation(settings, me(zeny=1_000), memory, bag=few)), (
+        "the last ones are flown first"
+    )

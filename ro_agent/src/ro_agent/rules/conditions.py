@@ -97,7 +97,7 @@ def shown(current: int | None, maximum: int | None, limit: Amount) -> str:
     if current is None:
         return "未知"
     if not limit.percent:
-        return str(current)
+        return f"{current:,}"
     return percent(current, maximum) if maximum else "未知（上限不明）"
 
 
@@ -325,8 +325,18 @@ def check_cooldown(cooldown_sec: float, facts: Facts) -> Iterator[Check]:
     return _timing(cooldown_sec, facts)
 
 
-def check_skill(rule: SkillRule, facts: Facts) -> Iterator[Check]:
-    """What every skill needs before its own conditions count: learned, right level, off cooldown."""
+def _check_ready(facts: Facts, skill: SkillState) -> Iterator[Check]:
+    now, ready = facts.frame.now_ms, skill.ready_at_ms
+    text = "冷卻狀態未知" if ready is None else f"冷卻中，還要 {max(ready - now, 0) / 1000:.1f} 秒"
+    yield Check("skill", None if ready is None else ready <= now, text)
+    after = facts.frame.self.global_ready_at_ms
+    if after is not None and after > now:
+        yield Check("skill", False, f"技能後延遲，還要 {(after - now) / 1000:.1f} 秒")
+
+
+def check_skill(rule: SkillRule, facts: Facts, *, timed: bool = True) -> Iterator[Check]:
+    """What every skill needs before its own conditions count: learned, right level, off cooldown. Without ``timed`` the
+    last is left out: what is said then is whether it could be cast once it is ready."""
     skill = facts.skill
     if skill is None or skill.level <= 0:
         # One that could be learned now is listed with level 0.
@@ -334,13 +344,14 @@ def check_skill(rule: SkillRule, facts: Facts) -> Iterator[Check]:
         return
     if rule.level is not None and not rule.use_learned_max and rule.level > skill.level:
         yield Check("level", False, f"設定 {rule.level} 級，只學到 {skill.level} 級")
-    now = facts.frame.now_ms
-    ready = skill.ready_at_ms
-    text = "冷卻狀態未知" if ready is None else f"冷卻中，還要 {max(ready - now, 0) / 1000:.1f} 秒"
-    yield Check("skill", None if ready is None else ready <= now, text)
-    after = facts.frame.self.global_ready_at_ms
-    if after is not None and after > now:
-        yield Check("skill", False, f"技能後延遲，還要 {(after - now) / 1000:.1f} 秒")
+    if rule.learned_at_least is not None and rule.learned_at_least > skill.level:
+        yield Check("learned_at_least", False, f"學到 {rule.learned_at_least} 級才用，現在 {skill.level} 級")
+    if rule.base_level_at_least is not None:
+        level = facts.frame.self.base_level if facts.frame.self is not None else None
+        if level is None or level < rule.base_level_at_least:
+            yield Check("base_level_at_least", False, f"Base {rule.base_level_at_least} 級以後才用")
+    if timed:
+        yield from _check_ready(facts, skill)
     for resource, cost in facts.cost.items():
         if cost is None:
             yield Check("skill", None, f"{RESOURCE_LABELS.get(resource, resource)} 消耗未知")

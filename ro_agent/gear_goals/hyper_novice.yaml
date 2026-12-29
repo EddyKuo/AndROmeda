@@ -1,0 +1,166 @@
+# 格式見 README.md。超級初學者能用的裝備比別的職業少。
+career: 終極初學者
+styles: [魔法, 近戰]
+shared:                   # shared/ 裡大家共用的目標
+  - { of: noblesse_attack, styles: [近戰] }
+  - { of: noblesse_magic, styles: [魔法] }
+  - zombie_hat
+goals:
+  - from: 26
+    until: 39
+    slot: armor
+    item: 15010         # 伊甸園制服Ⅱ
+    get:
+      - { quest: 伊甸園訓練二 征服殭屍洞 }
+    why: "任務送的，不花錢。防禦 46、HP+200（rAthena db/re/item_db_equip.yml，讀 2026-12-29）"
+  - from: 26
+    until: 39
+    slot: shoes
+    item: 2457          # 伊甸園短靴 Ⅱ
+    get:
+      - { quest: 伊甸園訓練二 征服殭屍洞 }
+    why: "任務送的，不花錢。防禦 16，和一件一起拿（rAthena db/re/item_db_equip.yml，讀 2026-12-29）"
+  - from: 26
+    until: 39
+    slot: right_hand
+    item: 13050         # P.短劍Ⅰ
+    get:
+      - { quest: 伊甸園訓練二 征服殭屍洞 }
+    why: "攻擊 124、魔攻 60，兩種流派都比商店的魔杖（魔攻 45）好（rAthena db/re/item_db_equip.yml，讀 2026-12-29）"
+  - from: 40
+    until: 59
+    slot: armor
+    item: 15011         # 伊甸園制服 Ⅲ
+    get:
+      - { quest: 伊甸園訓練三 征服獸人村 }
+    why: "任務送的，不花錢。防禦 58、HP+300（rAthena db/re/item_db_equip.yml，讀 2026-12-29）"
+  - from: 40
+    until: 59
+    slot: shoes
+    item: 2458          # 伊甸園短靴 Ⅲ
+    get:
+      - { quest: 伊甸園訓練三 征服獸人村 }
+    why: "任務送的，不花錢。防禦 18（rAthena db/re/item_db_equip.yml，讀 2026-12-29）"
+  - from: 40
+    until: 59
+    slot: right_hand
+    item: 13051         # P.短劍 Ⅱ
+    get:
+      - { quest: 伊甸園訓練三 征服獸人村 }
+    why: "攻擊 158、魔攻 70（rAthena db/re/item_db_equip.yml，讀 2026-12-29）"
+  - from: 40
+    until: 59           # 之後讓撿到的更好的盾（例如 銀盾 #2146，防禦 60）換上去
+    slot: left_hand
+    item: 2113          # 初學者鋼盾[1]
+    refine: 4
+    get:
+      - { buy: true, zeny: 5000 }
+    why: "防禦 20、一個洞，只有初心者系能拿：無屬性以外的傷害 -20%，5,000 Zeny（rAthena db/re/item_db_equip.yml，讀 2026-12-29）"
+  - from: 60
+    until: 174
+    slot: armor
+    item: 15031         # 伊甸園 制服Ⅳ
+    get:
+      - { quest: 高階訓練 克魔島 }
+    why: "任務送的，不花錢。防禦 70、MDEF+5、HP+500、SP+50，商店最好的大衣才 37（rAthena db/re/item_db_equip.yml，讀 2026-12-29）"
+  - from: 60
+    until: 174
+    slot: shoes
+    item: 2473          # 伊甸園短靴Ⅳ
+    get:
+      - { quest: 高階訓練 克魔島 }
+    why: "任務送的，不花錢。防禦 20（rAthena db/re/item_db_equip.yml，讀 2026-12-29）"
+  - from: 60
+    until: 174
+    slot: garment
+    item: 2571          # 伊甸園斗篷Ⅱ
+    get:
+      - { quest: 高階訓練 克魔島 }
+    why: "任務送的，不花錢。防禦 18、迴避 +12，商店最好的 13（rAthena db/re/item_db_equip.yml，讀 2026-12-29）"
+  - from: 60
+    slot: head_top
+    item: 18514         # 伊甸園圓帽Ⅱ[1]
+    get:
+      - { quest: 高階訓練 克魔島 }
+    why: "任務送的，不花錢。有洞（rAthena db/re/item_db_equip.yml，讀 2026-12-29）"
+  - from: 60
+    styles: [魔法]
+    slot: right_hand
+    item: 13066         # P.短劍Ⅲ
+    get:
+      - { quest: 高階訓練 克魔島 }
+    why: "攻擊 165、魔攻 80（rAthena db/re/item_db_equip.yml，讀 2026-12-29）"
+  - from: 60
+    styles: [近戰]
+    slot: right_hand
+    item: 13066         # P.短劍Ⅲ
+    get:
+      - { quest: 高階訓練 克魔島 }
+    why: "攻擊 165、魔攻 80（rAthena db/re/item_db_equip.yml，讀 2026-12-29）"
+  - from: 100
+    slot: right_hand
+    item: 1680          # 緋紅色權仗[2]
+    refine: 7
+    styles: [魔法]
+    get:
+      - { drop: 1102, map: alde_dun04, most_hours: 8 }
+    why: "魔攻 70、INT+4，70 級以後每 10 級加 5，精煉幾級就加幾級的平方：100 級 +5 是 70 + 15 + 25，再加精煉的 25，等於 135，P.短劍Ⅲ 只有 80。巫婆掉 0.5%（rAthena db/re/item_db_equip.yml、mob_db.yml，讀 2026-12-29）"
+  - from: 140
+    slot: right_hand
+    item: 28705         # 緋紅色大駒短劍[2]
+    refine: 7
+    wear_at: 7
+    styles: [近戰]
+    get:
+      - { drop: 1154, map: in_sphinx5, most_hours: 3 }
+    why: "背刺和二刀連擊都要短劍。攻擊 55，70 級以後每 10 級加 5，精煉幾級就加幾級的平方：140 級 +7 是 55 + 35 + 49，再加精煉的 35，等於 174，超過不能精煉的 P.短劍Ⅲ（165）。要玩家准許衝過安全值（beyond_safe）才拿。掉落 0.5%（rAthena db/re/item_db_equip.yml、mob_db.yml，讀 2026-12-29）"
+  - from: 150
+    slot: right_hand
+    item: 28705         # 緋紅色大駒短劍[2]
+    refine: 7
+    wear_at: 5
+    styles: [近戰]
+    cards: [4092, 4092]   # 邪骸礦工卡片
+    get:
+      - { drop: 1154, map: in_sphinx5, most_hours: 3 }
+    card_from:
+      - { drop: 1169, map: mjo_dun03, from: 145, most_hours: 60 }
+    why: "只精煉到安全值 +5 的話，攻擊要到 190 級才追上沒有洞的 P.短劍Ⅲ（55 + 60 + 25，再加精煉的 25，等於 165）。先拿它是為了兩個洞：150 級 +5 插兩張卡片，傷害比 P.短劍Ⅲ 多 8%，185 級多 12%；卡片插上以前少一成（rAthena db/re/item_db_equip.yml、mob_db.yml，讀 2026-12-29）。145 級起兩個洞各插一張邪骸礦工卡片：每張對中型怪傷害 +15%、攻擊 +5，會自己去妙勒尼廢礦 3 樓打，1 倍平均一張 35 小時上下，對它自己是多兩成"
+  - from: 175
+    slot: armor
+    item: 15379         # 熔岩獸皮外套[1]
+    get:
+      - { drop: 20372, map: mag_dun03, most_hours: 4 }
+    why: "防禦 70（rAthena db/re/item_db_equip.yml，讀 2026-12-29）"
+  - from: 175
+    slot: garment
+    item: 20937         # 熔岩獸皮頭巾[1]
+    get:
+      - { drop: 20377, map: mag_dun03, most_hours: 4 }
+    why: "變動詠唱 -10%（rAthena db/re/item_db_equip.yml，讀 2026-12-29）"
+  - from: 175
+    slot: shoes
+    item: 22201         # 熔岩獸皮便鞋[1]
+    get:
+      - { drop: 20376, map: mag_dun03, most_hours: 4 }
+    why: "防禦 25（rAthena db/re/item_db_equip.yml，讀 2026-12-29）"
+
+  # ---- 100 級起：貴族鎧甲，其他幾件在 shared/ ----
+  - from: 100
+    slot: armor
+    item: 450121         # 貴族超級初學者戰袍
+    styles: [近戰]
+    refine: 4
+    cards: [4031]         # 大嘴鳥卡片：HP 多 10%，練功時撿到才插
+    get:
+      - { barter: 貴族裝備 }
+    why: 防禦 70、攻擊 +50；伊甸園制服Ⅳ 防禦 70，不加攻擊（rAthena db/re/item_db_equip.yml，讀 2026-12-29）
+  - from: 100
+    slot: armor
+    item: 450122         # 貴族超級初學者長袍
+    styles: [魔法]
+    refine: 4
+    cards: [4031]         # 大嘴鳥卡片：HP 多 10%，練功時撿到才插
+    get:
+      - { barter: 貴族裝備 }
+    why: 防禦 70、魔攻 +50，一套再加 HP 5%、魔攻 2%；伊甸園制服Ⅳ 防禦 70，不加攻擊（rAthena db/re/item_db_equip.yml、item_combos.yml，讀 2026-12-29）

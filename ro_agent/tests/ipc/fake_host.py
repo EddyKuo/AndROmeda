@@ -14,6 +14,7 @@ import asyncio
 import contextlib
 import copy
 import json
+import re
 import secrets
 import time
 from collections import defaultdict
@@ -45,6 +46,7 @@ NEEDS = {
     "nav": "read.world",
     "dialog": "act.dialog",
     "shop": "act.shop.",
+    "refine": "act.refine",
     "storage": "act.storage.",
 }
 BAG = {"index", "itemId", "fingerprint"}
@@ -67,6 +69,10 @@ ACTIONS: dict[str, tuple[str, set[str]]] = {
     "pick_cancel": ("act.item", set()),
     "make": ("act.item", {"item"}),
     "make_cancel": ("act.item", set()),
+    "refine_put": ("act.refine", BAG),
+    "refine_do": ("act.refine", BAG | {"material", "blessing", "maxTotal"}),
+    "refine_close": ("act.refine", set()),
+    "card_insert": ("act.refine", BAG | {"cardIndex", "cardItemId"}),
     "teleport": ("act.skill", {"choice"}),
     "respawn": ("act.move", set()),
     "navigate": ("act.navigate", {"map", "x", "y", "maxZeny"}),
@@ -88,6 +94,7 @@ ACTIONS: dict[str, tuple[str, set[str]]] = {
     "shop_buy": ("act.shop.buy", {"shopKey", "revision", "items", "maxTotal"}),
     "shop_sell": ("act.shop.sell", {"shopKey", "revision", "items"}),
     "shop_close": ("act.shop.", set()),
+    "barter_buy": ("act.shop.buy", {"shopKey", "revision", "rows", "maxTotal"}),
     "repair": ("act.shop.repair", {"target", "maxTotal"}),
     "storage_put": ("act.storage.deposit", BAG | {"amount"}),
     "cart_to_storage": ("act.storage.deposit", BAG | {"amount"}),
@@ -110,7 +117,7 @@ ACTIONS: dict[str, tuple[str, set[str]]] = {
 #: What uses something up. While one is open no new settings come into force (266 §7.4).
 CONSUMING = {"use_item", "shop_buy", "shop_sell", "repair", "allocate_stat", "allocate_skill", "pet_feed"}
 CONSUMING |= {"homunculus_feed", "storage_put", "storage_take", "cart_put", "cart_take", "cart_to_storage"}
-CONSUMING |= {"storage_to_cart"}
+CONSUMING |= {"storage_to_cart", "refine_do", "card_insert", "barter_buy"}
 METHODS = {
     "api.snapshot",
     "api.poll_tick",
@@ -119,8 +126,6 @@ METHODS = {
     "query.catalog",
     "query.path",
     "query.los",
-    "query.route",
-    "query.shop_quote",
     "action.check",
     "action.submit",
     "action.lookup",
@@ -320,8 +325,15 @@ def standard_world() -> dict[str, Data]:
         "nav": {"active": False},
         "dialog": {"open": False},
         "shop": {"open": False},
+        "refine": {"open": False, "revision": 0, "index": None, "itemId": None, "materials": [], "blessing": 0},
         "storage": {},
     }
+
+
+def _one_short_line(text: str) -> bool:
+    """clean_text (plugin_ui.cpp) would leave it as it is."""
+    unseen = r"[\x00-\x1f\x7f-\x9f\u200b-\u200f\u2028-\u202e\u2060-\u2069\ufeff]"
+    return len(text.encode()) <= 96 and not re.search(unseen, text)
 
 
 class FakeHost:
@@ -551,12 +563,22 @@ class FakeHost:
     def revoke(self, *names: str) -> None:
         self.granted -= set(names)
         self.access_epoch += 1
-        self.event("AccessChanged", accessEpoch=self.access_epoch, reason="revoked")
+        self.event(
+            "AccessChanged",
+            accessEpoch=self.access_epoch,
+            reason="revoked",
+            grantedPermissions=sorted(self.granted),
+        )
 
     def grant(self, *names: str) -> None:
         self.granted |= set(names)
         self.access_epoch += 1
-        self.event("AccessChanged", accessEpoch=self.access_epoch)
+        self.event(
+            "AccessChanged",
+            accessEpoch=self.access_epoch,
+            reason="granted",
+            grantedPermissions=sorted(self.granted),
+        )
 
     def answer(self, yes: bool) -> None:
         """The player presses a button in the question about active mode."""
@@ -1124,12 +1146,6 @@ class FakeHost:
         cells = self._straight(*self._on_map(params))
         return {"clear": not self.walls & set(cells), "inRange": len(cells) - 1 <= params["range"]}
 
-    def _query_route(self, connection: Connection, params: Data) -> Data:
-        return {"reachable": True, "legs": 2, "zeny": params["maxZeny"], "steps": 120}
-
-    def _query_shop_quote(self, connection: Connection, params: Data) -> Data:
-        return {"total": sum(line["amount"] * 100 for line in params["items"]), "lines": params["items"]}
-
     # --- login ---------------------------------------------------------------------------------
 
     def _at_login(self) -> Data:
@@ -1147,6 +1163,15 @@ class FakeHost:
     def _ui_register_panel(self, connection: Connection, params: Data) -> Data:
         if "ui.panel" not in self.granted:
             raise Refused("Forbidden", "ui.panel")
+        # As check_panel (ro_client/src/plugins/plugin_ui.cpp): one thing that does not fit, and there is no panel.
+        if len(params["controls"]) > 32:
+            raise Refused("InvalidParams", "more than 32 controls")
+        for control in params["controls"]:
+            if control["type"] == "select":
+                if not 1 <= len(control.get("options") or ()) <= 64:
+                    raise Refused("InvalidParams", "a select needs 1 to 64 options")
+                if not all(_one_short_line(option) for option in control["options"]):
+                    raise Refused("InvalidParams", "an option must be one short line of text")
         self.panels[params["panelId"]] = {**params, "revision": 0, "rows": []}
         self.registered.append(("panel", params))
         return {}

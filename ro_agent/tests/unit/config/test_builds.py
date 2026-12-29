@@ -66,3 +66,24 @@ def test_a_recording_keeps_the_builds(tmp_path: Path) -> None:
 def test_the_list_for_the_player_names_every_style() -> None:
     text = styles(JOBS)
     assert all(f"  {style.name}：" in text for job in JOBS for style in job.styles)
+
+
+def test_an_acolyte_who_is_left_to_us_swings_the_mace(tmp_path: Path) -> None:
+    """Alone the mace is three to five times as fast as the holy magic, Turn Undead does the rest, and what would hit us
+    meanwhile hits the Safety Wall (124 §3)."""
+    safety_wall, turn_undead = 12, 77
+    for job_id in (4, 8, 4009, 4057, 4063, 4256):
+        assert BY_ID[job_id].styles[0].name == "戰牧"
+        if job_id == 4:
+            continue
+        rows = [row[:2] for row in BY_ID[job_id].styles[0].build.skills]
+        assert (safety_wall, 10) in rows and (turn_undead, 7 if job_id == 8 else 10) in rows
+
+
+def test_a_sura_learns_the_cheap_blow_first() -> None:
+    """Dragon Combo at level 10: 1,000 % for 12 SP and no delay. At level 3 a Sura 130 needed 47 s for one ghost."""
+    dragon_combo = 2326
+    for job_id in (4070, 4077, 4262):
+        [combo] = [style for style in BY_ID[job_id].styles if style.name == "連技"]
+        third = [row[:2] for row in combo.build.skills if row[0] > 2000]
+        assert third[0] == (dragon_combo, 10)

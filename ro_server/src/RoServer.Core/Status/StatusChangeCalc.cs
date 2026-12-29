@@ -41,6 +41,11 @@ public static class StatusChangeCalc
         if (Skills.WarlockSkills.MarshRate(sc) is var marsh and > 0) { s.Agi -= s.Agi * marsh / 100; s.Dex -= s.Dex * marsh / 100; } // SC_MARSHOFABYSS (6862-6863, 7088-7089)
         if (sc.Get(Sc.Quagmire) is { } quag) { s.Agi -= quag.Val2; s.Dex -= quag.Val2; } // status.cpp:6850-6851, 7058-7059
         if (sc.Has(Sc.Gloria)) s.Luk += 30; // status.cpp:7129-7130
+        if (sc.Has(ScBattleOrders)) { s.Str += 5; s.Int += 5; s.Dex += 5; } // status.cpp:6765-6766, 6970-6971, 7050-7051
+        if (sc.Get(ScStomachache) is { } ache) // a cooked dish gone wrong (status.cpp:6795-7140)
+        {
+            s.Str -= ache.Val1; s.Agi -= ache.Val1; s.Vit -= ache.Val1; s.Int -= ache.Val1; s.Dex -= ache.Val1; s.Luk -= ache.Val1;
+        }
         s.Str += Skills.ClassicGapSkills.Str(sc); // SC_LOUD (status.cpp:6769-6770)
         Skills.ThirdJobHooks2.Stats(sc, s); // SC_INSPIRATION (status.cpp:6793-7138)
         Skills.ThirdJobExtras.Stats(sc, s); // Rune Knight / Guillotine Cross / Sura / Shadow Chaser
@@ -56,6 +61,16 @@ public static class StatusChangeCalc
         Skills.GuildActiveSkills.Stats(sc, s); // SC_LEADERSHIP / GLORYWOUNDS / SOULCOLD / HAWKEYES (status.cpp:6767-7055)
         Skills.NpcStatusSkills.Stats(sc, s); // SC_ALL_STAT_DOWN (status.cpp:6813-7162)
         Skills.WeddingRingSkills.Stats(sc, s); // SC_CHEERUP (status.cpp:6805-7153)
+        if (sc.Has(659)) { s.Str++; s.Vit++; } // SC_SWORDCLAN (status.cpp:6799-6800, 6929-6930)
+        if (sc.Has(660)) { s.Int++; s.Dex++; } // SC_ARCWANDCLAN (7002-7003, 7080-7081)
+        if (sc.Has(661)) { s.Int++; s.Luk++; } // SC_GOLDENMACECLAN (7004-7005, 7147-7148)
+        if (sc.Has(662)) { s.Agi++; s.Dex++; } // SC_CROSSBOWCLAN (6870-6871, 7082-7083)
+        if (sc.Has(663)) { s.Str++; s.Agi++; s.Vit++; s.Int++; s.Dex++; s.Luk++; } // SC_JUMPINGCLAN (6801-7150)
+        if (sc.Get(Skills.StarEmperorSc.UniverseStance) is { } universe) // status.cpp:6811-7160
+        {
+            s.Str += universe.Val2; s.Agi += universe.Val2; s.Vit += universe.Val2;
+            s.Int += universe.Val2; s.Dex += universe.Val2; s.Luk += universe.Val2;
+        }
         if (sc.Has(Sc.Curse)) s.Luk = 0;
         // strips on monsters (val2 is 0 for players; status.cpp:6933-6934, 7016-7017)
         if (sc.Get(Skills.StripSc.StripArmor) is { } sa) s.Vit -= s.Vit * sa.Val2 / 100;
@@ -65,7 +80,10 @@ public static class StatusChangeCalc
         s.Agi = Math.Clamp(s.Agi, 0, ushort.MaxValue);
         s.Int = Math.Clamp(s.Int, 0, ushort.MaxValue);
         s.Dex = Math.Clamp(s.Dex, 0, ushort.MaxValue);
+        s.Luk = Math.Clamp(s.Luk, 0, ushort.MaxValue);
     }
+
+    private const int ScBattleOrders = 152, ScStomachache = 427, ScIncAspdRate = 247, ScWatkFood = 212; // status.hpp sc_type
 
     /// <summary>The non-stat part: hit, DEF, soft DEF, MDEF, element (status_calc_hit/def/def2/mdef/element).</summary>
     private const int ScEternalChaos = 167, ScSka = 225, ScDefSet = 556, ScMdefSet = 557; // status.hpp sc_type
@@ -95,9 +113,6 @@ public static class StatusChangeCalc
     public static void Derived(StatusChanges sc, StatusData s, bool isPc, int vit)
     {
         if (sc.Empty) return;
-        if (sc.Get(Sc.Blessing) is { } bless) s.Hit += bless.Val1 * 2;
-        if (sc.Get(Sc.TwoHandQuicken) is { } thq) s.Hit += thq.Val1 * 2; // status.cpp:7586-7587
-        if (sc.Get(Sc.Adrenaline) is { } adr) s.Hit += adr.Val1 * 3 + 5; // status.cpp:7588-7589
         s.Hit += Skills.BardSkills.Hit(sc); // SC_HUMMING (status.cpp:7553-7554)
         s.Flee += Skills.BardSkills.Flee(sc); // SC_WHISTLE (status.cpp:7633-7634)
         s.Flee2 += Skills.BardSkills.Flee2(sc); // SC_WHISTLE (status.cpp:7729-7730)
@@ -107,6 +122,10 @@ public static class StatusChangeCalc
         Skills.SniperSkills.HitFlee(sc, s); // SC_TRUESIGHT hit, SC_WINDWALK flee (status.cpp:7551-7552, 7635-7636)
         Skills.NpcStatusSkills.HitFlee(sc, s); // SC_POWERUP, SC_NPC_HALLUCINATIONWALK, SC_AGIUP, SC_WIDEWEB (status.cpp:7567, 7657, 7675-7677)
         Skills.ProfessorSkills.Derived(sc, s); // SC_MINDBREAKER mdef2, SC_SPIDERWEB flee (status.cpp:7677-7678, 7997-7998)
+        if (sc.Has(Sc.Blind)) { s.Hit -= s.Hit * 25 / 100; s.Flee -= s.Flee * 25 / 100; } // status.cpp:7569-7570, 7681-7682
+        if (sc.Get(Sc.Blessing) is { } bless) s.Hit += bless.Val1 * 2; // status.cpp:7584-7585
+        if (sc.Get(Sc.TwoHandQuicken) is { } thq) s.Hit += thq.Val1 * 2; // status.cpp:7586-7587
+        if (sc.Get(Sc.Adrenaline) is { } adr) s.Hit += adr.Val1 * 3 + 5; // status.cpp:7588-7589
         s.Hit = Math.Clamp(s.Hit, 1, short.MaxValue);
         int def0 = s.Def, mdef0 = s.Mdef; // what status_calc_def / status_calc_mdef start from (SC_NYANGGRASS)
 
@@ -117,6 +136,7 @@ public static class StatusChangeCalc
         if (sc.Get(Sc.SignumCrucis) is { } sig) def -= def * sig.Val2 / 100;
         if (sc.Get(Skills.StripSc.StripShield) is { } ss && !isPc) def -= def * ss.Val2 / 100; // status.cpp:7806-7807
         if (sc.Get(Sc.Provoke) is { } prov && !isPc) def -= def * prov.Val3 / 100;
+        if (sc.Has(Skills.RangerSc.Freezing)) def -= def * (isPc ? 30 : 10) / 100; // status.cpp:7810-7811
         def += Skills.BardSkills.Def(sc); // SC_DRUMBATTLE (status.cpp:7774-7775)
         def += Skills.HighPriestSkills.Def(sc); // SC_ASSUMPTIO (status.cpp:7776-7779, RENEWAL)
         if (Skills.BardSkills.NoDef(sc)) def = 0; // SC_ETERNALCHAOS (status.cpp:7756-7757, RENEWAL)
@@ -135,6 +155,11 @@ public static class StatusChangeCalc
         if (sc.Get(Sc.Endure) is { } end && end.Val3 == 0) mdef += end.Val4 == 0 ? end.Val1 : 1;
         if (sc.Has(Sc.Stone)) mdef += 25 * mdef / 100;
         if (sc.Has(Sc.Freeze)) mdef += 25 * mdef / 100;
+        if (sc.Has(Skills.RangerSc.Burning)) // status.cpp:7954-7955, 7999-8000
+        {
+            mdef -= 25 * mdef / 100;
+            s.Mdef2 -= s.Mdef2 * 25 / 100;
+        }
         s.Mdef = Math.Clamp(mdef, short.MinValue, short.MaxValue);
 
         Skills.ThirdJobHooks2.Derived(sc, s, isPc); // Mechanic / Royal Guard DEF, MDEF, HIT, FLEE (Skills/MechanicSkills.cs, RoyalGuardSkills.cs)
@@ -151,6 +176,7 @@ public static class StatusChangeCalc
         Skills.HomunSSkills.Derived(sc, s); // the MH_* statuses; SC_OVERED_BOOST's FLEE last (Skills/HomunSSkills.cs)
         Skills.TaekwonHooks.NyangGrassDefs(sc, s, isPc, def0, mdef0); // SC_NYANGGRASS returns early (status.cpp:7765-7770, 7935-7940)
         DefSet(sc, s); // SC_DEFSET / SC_MDEFSET (bSetDefRace / bSetMDefRace)
+        if (sc.Has(ScSka) && !sc.Has(ScBerserk)) s.Mdef2 = 90; // status.cpp:7992-7993
         Skills.NpcStatusSkills.Def(sc, s); // SC_KEEPING: DEF 90 (status.cpp:7759-7760)
         if (sc.Has(Sc.Freeze) || Skills.ElementalMasterSpirits.WaterArmor(sc)) { s.DefEle = EleWater; s.EleLv = 1; } // SC_CRYSTAL_ARMOR_OPTION (8774)
         else if (sc.Has(Sc.Stone) || Skills.ElementalMasterSpirits.EarthArmor(sc)) { s.DefEle = EleEarth; s.EleLv = 1; } // SC_STRONG_PROTECTION_OPTION (8776)
@@ -165,7 +191,7 @@ public static class StatusChangeCalc
     {
         if (sc.Empty) return watk;
         if (sc.Get(Sc.Impositio) is { } imp) watk += imp.Val2;
-        watk += Skills.BardSkills.Watk(sc); // SC_DRUMBATTLE (status.cpp:7345-7346)
+        watk += sc.Get(ScWatkFood)?.Val1 ?? 0; // status.cpp:7350-7351
         watk += Skills.ThirdJobHooks2.Watk(sc); // SC_SHIELDSPELL_ATK, SC_INSPIRATION (status.cpp:7373-7376)
         watk += Skills.ThirdJobExtras.Watk(sc); // SC_FIGHTINGSPIRIT (status.cpp:7371-7372)
         watk += Skills.TaekwonHooks.Watk(sc, watk); // SC_CATNIPPOWDER, SC_CHATTERING (status.cpp:7408-7411)
@@ -174,6 +200,7 @@ public static class StatusChangeCalc
         watk += Skills.HomunSSkills.PlayerWatk(sc); // SC_PYROCLASTIC on a player (status.cpp:7400-7401)
         watk += watk * Skills.ThirdJobHooks2.WatkRate(sc) / 100; // insignia lv 2, SC_TIDAL_WEAPON (status.cpp:7387-7399)
         watk -= watk * Skills.ThirdJobExtras.AtkRate(sc) / 100; // SC__ENERVATION (status.cpp:7379-7380)
+        if (sc.Get(Skills.StarEmperorSc.SunStance) is { } sun) watk += watk * sun.Val2 / 100; // status.cpp:7412-7413
         return Math.Clamp(watk, 0, ushort.MaxValue);
     }
 
@@ -188,6 +215,7 @@ public static class StatusChangeCalc
         matk += Skills.NinjaGunHooks.Matk(sc); // SC_ZANGETSU, SC_IZAYOI (status.cpp:7464, 7472)
         matk += Skills.TaekwonHooks.Matk(sc); // SC_SOULFAIRY (status.cpp:7458-7459)
         matk += Skills.OtherSkills.Matk(sc); // SC_ODINS_POWER (status.cpp:7470-7471)
+        matk += sc.Get(Skills.SummonerSc.DoramMatk)?.Val1 ?? 0; // status.cpp:7450-7451
         return Math.Clamp(matk, 0, ushort.MaxValue);
     }
 
@@ -212,14 +240,22 @@ public static class StatusChangeCalc
         batk += Skills.ClassicGapSkills.Batk(sc); // SC_LOUD (RENEWAL, status.cpp:7318-7320)
         if (Skills.BardSkills.BatkRate(sc) is var rate and > 0) batk += batk * rate / 100; // RINGNBL_ATKRATE (status.cpp:7321-7322)
         batk -= batk * Skills.ThirdJobExtras.AtkRate(sc) / 100; // SC__ENERVATION (status.cpp:7314-7315)
+        if (sc.Get(Skills.StarEmperorSc.SunStance) is { } sun) batk += batk * sun.Val2 / 100; // status.cpp:7324-7325
         batk += Skills.ExpandedJobHooks.Batk(sc); // SC_INTENSIVE_AIM (status.cpp:7326-7327)
-        batk += Skills.NinjaGunHooks.Batk(sc); // SC_GATLINGFEVER, SC_MADNESSCANCEL, SC_ZANGETSU (status.cpp:7303-7317)
+        batk += Skills.NinjaGunHooks.Batk(sc); // SC_ZANGETSU (status.cpp:7316-7317)
         batk = Skills.HomunSkills.Batk(sc, batk); // SC_ASH (status.cpp:7308-7309)
         return batk;
     }
 
-    /// <summary>status_get_hpbonus STATUS_BONUS_RATE for these statuses: Deluge (status.cpp:3204-3205).</summary>
-    public static int MaxHpRate(StatusChanges sc) => (sc.Get(Skills.SageSc.Deluge)?.Val2 ?? 0) + Skills.BardSkills.MaxHpRate(sc) // + SC_APPLEIDUN (3202)
+    /// <summary>status_get_hpbonus STATUS_BONUS_FIX by status: SC_INCMHP, SC_MARIONETTE and the RENEWAL SC_ANGELUS (status.cpp:3166-3192).</summary>
+    public static int MaxHpFix(StatusChanges sc) => sc.Empty ? 0 : (sc.Get(ScIncMhp)?.Val1 ?? 0)
+        - (sc.Has(Skills.ClownSc.Marionette) ? 1000 : 0) + 50 * (sc.Get(Sc.Angelus)?.Val1 ?? 0); // RENEWAL
+
+    internal const int ScIncMhp = 526, ScIncMsp = 527; // SC_INCMHP, SC_INCMSP
+
+    /// <summary>status_get_hpbonus STATUS_BONUS_RATE by status: Deluge (3204-3205) and those of the other jobs.</summary>
+    public static int MaxHpRate(StatusChanges sc) => (sc.Get(Skills.StarEmperorSc.LunarStance)?.Val2 ?? 0) // status.cpp:3240-3241
+        + (sc.Get(Skills.SageSc.Deluge)?.Val2 ?? 0) + Skills.BardSkills.MaxHpRate(sc) // + SC_APPLEIDUN (3202)
         + Skills.ArchBishopSkills.MaxHpRate(sc) // SC_EPICLESIS, SC_LAUDAAGNUS (3210-3211, 3234-3235)
         + Skills.ThirdJobHooks2.MaxHpRate(sc) // SC_FORCEOFVANGUARD, SC_INSPIRATION (3216-3219)
         + Skills.ThirdJobExtras.MaxHpRate(sc) // SC_RAISINGDRAGON, SC_GT_REVITALIZE (3220-3223)
@@ -233,10 +269,13 @@ public static class StatusChangeCalc
     /// <param name="castRate">The rate while casting (SageSkills.CastSpeedRate: Free Cast or LG_EXEEDBREAK), 0 = not casting;
     /// replaces freeCast when given.</param>
     /// <param name="itemSpeed">sd->bonus.speed_rate + speed_add_rate: above 0 slows, below 0 hastes (status.cpp:8137-8138, 8199-8200).</param>
-    public static int Speed(StatusChanges sc, int speed, int mountHaste = 0, int tunnelDrive = 0, int freeCast = 0, int castRate = 0, int itemSpeed = 0)
+    /// <param name="passiveHaste">TF_MISS of an Assassin (status.cpp:8155-8156): 1 % a level.</param>
+    /// <param name="danceSlow">A player in SC_DANCING: 500 less 40 a level of the lesson (status.cpp:8076-8078).</param>
+    public static int Speed(StatusChanges sc, int speed, int mountHaste = 0, int tunnelDrive = 0, int freeCast = 0, int castRate = 0, int itemSpeed = 0,
+        int passiveHaste = 0, int danceSlow = 0)
     {
         if (castRate == 0 && freeCast > 0) castRate = 175 - 5 * freeCast;
-        if (sc.Empty && mountHaste == 0 && castRate == 0 && itemSpeed == 0) return Math.Clamp(speed, MinWalkSpeed, MaxWalkSpeed);
+        if (sc.Empty && mountHaste == 0 && castRate == 0 && itemSpeed == 0 && passiveHaste == 0) return Math.Clamp(speed, MinWalkSpeed, MaxWalkSpeed);
         var rate = 100 - mountHaste;
         if (castRate > 0) rate = castRate;
         else
@@ -250,19 +289,27 @@ public static class StatusChangeCalc
                 slow = Math.Max(slow, Skills.BardSkills.Slow(sc)); // SC_ENSEMBLEFATIGUE / SC_DONTFORGETME (status.cpp:8070, 8084)
                 slow = Math.Max(slow, Skills.RangerSkills.CamouflageSlow(sc)); // SC_CAMOUFLAGE (status.cpp:8110-8111)
                 slow = Math.Max(slow, Skills.WarlockSkills.MarshSlow(sc)); // SC_MARSHOFABYSS (status.cpp:8108-8109)
-                slow = Math.Max(slow, Skills.ThirdJobHooks2.Slow(sc)); // SC_STEALTHFIELD, SC_HOVERING (status.cpp:8112-8113, 8171-8172)
+                slow = Math.Max(slow, Skills.ThirdJobHooks2.Slow(sc)); // SC_STEALTHFIELD (status.cpp:8112-8113)
                 slow = Math.Max(slow, Skills.ThirdJobExtras.Slow(sc)); // SC_HALLUCINATIONWALK_POSTDELAY (status.cpp:8082-8083)
                 slow = Math.Max(slow, Skills.TaekwonHooks.Slow(sc)); // SC_SWOO, SC_CATNIPPOWDER (status.cpp:8104, 8126-8127)
                 slow = Math.Max(slow, Skills.NinjaGunHooks.Slow(sc)); // SC_GATLINGFEVER, SC_SUITON, SC_B_TRAP (status.cpp:8100-8125)
                 slow = Math.Max(slow, Skills.LordKnightSkills.Slow(sc)); // SC_JOINTBEAT, an enemy's SC_GOSPEL (status.cpp:8092-8097)
                 slow = Math.Max(slow, Skills.ThirdJobGapSkills.Slow(sc)); // SC_REBOUND (status.cpp:8122-8123)
                 if (sc.Has(Sc.Curse)) slow = Math.Max(slow, 300);
+                slow = Math.Max(slow, danceSlow); // SC_DANCING (status.cpp:8076-8078)
+                if (sc.Has(Skills.RangerSc.Freezing)) slow = Math.Max(slow, 30); // status.cpp:8106-8107
+                if (sc.Has(Skills.ShadowChaserSc.Laziness)) slow = Math.Max(slow, 25); // status.cpp:8114-8115
+                if (sc.Get(Skills.SoulReaperSc.SpSha) is { } sha) slow = Math.Max(slow, sha.Val2); // SC_SP_SHA (status.cpp:8128-8129)
+                if (sc.Has(Skills.StarEmperorSc.CreatingStar)) slow = Math.Max(slow, 90); // status.cpp:8130-8131
+                if (sc.Has(63)) slow = Math.Max(slow, 100); // SC_WEDDING (status.cpp:8090-8091)
+                if (sc.Get(64) is { } slowPotion) slow = Math.Max(slow, slowPotion.Val1); // SC_SLOWDOWN (status.cpp:8098-8099)
                 slow = Math.Max(slow, Skills.StalkerSkills.Slow(sc)); // SC_CHASEWALK (status.cpp:8088-8089)
                 if (sc.Get(Sc.Cloaking) is { } ck && (ck.Val4 & 1) == 0) slow = Math.Max(slow, ck.Val1 < 3 ? 300 : 30 - 3 * ck.Val1); // status.cpp:8094-8095
                 if (itemSpeed > 0) slow = Math.Max(slow, itemSpeed); // permanent item-based slowdown (status.cpp:8137-8138)
             }
             rate += slow;
-            var haste = 0;
+            if (Skills.WarlockSkills.MarshSlow(sc) > 0 && rate > 150) rate = 150; // SC_MARSHOFABYSS (status.cpp:8143-8144)
+            var haste = passiveHaste;
             if (sc.Has(Sc.IncreaseAgi)) haste = Math.Max(haste, 25);
             haste = Math.Max(haste, Skills.SniperSkills.Haste(sc)); // SC_WINDWALK (status.cpp:8151-8152)
             haste = Math.Max(haste, Skills.ThirdJobHooks2.Haste(sc)); // SC_GN_CARTBOOST, SC_SWINGDANCE, SC_WIND_STEP_OPTION (status.cpp:8173-8178)
@@ -276,6 +323,10 @@ public static class StatusChangeCalc
             haste = Math.Max(haste, Skills.LordKnightSkills.Haste(sc)); // SC_BERSERK (status.cpp:8159-8160)
             haste = Math.Max(haste, Skills.NpcStatusSkills.Haste(sc)); // SC_AGIUP, SC_INVINCIBLE (status.cpp:8147-8148, 8165-8166)
             haste = Math.Max(haste, Skills.HomunBasicSkills.Haste(sc)); // SC_AVOID (status.cpp:8163-8164)
+            if (sc.Has(Skills.MechanicSc.Hovering)) haste = Math.Max(haste, 10); // status.cpp:8171-8172
+            if (sc.Get(Skills.GuillotineCrossSkills.ScParalyse) is { Val3: 0 }) haste = Math.Max(haste, 50); // status.cpp:8169-8170
+            if (sc.Has(Skills.MinstrelSc.RushWindmill)) haste = Math.Max(haste, 25); // status.cpp:8185-8186
+            if (sc.Get(Skills.NpcSc.EmergencyMove) is { } away) haste = Math.Max(haste, away.Val2); // status.cpp:8187-8188
             if (sc.Has(Skills.TaekwonSc.Run)) haste = Math.Max(haste, 55); // SC_RUN (status.cpp:8161-8162)
             if (itemSpeed < 0) haste = Math.Max(haste, -itemSpeed); // permanent item-based speedup (status.cpp:8199-8200)
             rate -= haste;
@@ -285,6 +336,7 @@ public static class StatusChangeCalc
         if (sc.Has(Skills.MonkSc.SteelBody)) speed = 200; // status.cpp:8215-8216
         if (sc.Has(Sc.Defender)) speed = Math.Max(speed, 200); // status.cpp:8217-8218
         speed = Skills.NpcStatusSkills.SpeedFloor(sc, speed); // SC_ARMOR (status.cpp:8219-8220)
+        if (sc.Get(277) is { Val1: > 0 } walk) speed = speed * 100 / walk.Val1; // SC_WALKSPEED, setwalkspeed-like items (status.cpp:8221-8222)
         return Math.Clamp(speed, MinWalkSpeed, MaxWalkSpeed);
     }
 
@@ -292,11 +344,12 @@ public static class StatusChangeCalc
     public static int Critical(StatusChanges sc, int critical)
     {
         if (sc.Empty) return critical;
-        if (sc.Get(Sc.TwoHandQuicken) is { } thq) critical += (2 + thq.Val1) * 10; // status.cpp:7520-7521
-        if (sc.Get(Sc.SpearQuicken) is { } sq) critical += 3 * sq.Val1 * 10; // status.cpp:7518-7519
         if (sc.Get(Skills.MonkSc.ExplosionSpirits) is { } es) critical += es.Val2; // status.cpp:7509-7510
         critical += Skills.BardSkills.Critical(sc); // SC_FORTUNE (status.cpp:7511-7512)
         critical += Skills.SniperSkills.Critical(sc); // SC_TRUESIGHT (status.cpp:7513-7514)
+        if (sc.Has(Sc.Cloaking)) critical += critical; // status.cpp:7515-7516
+        if (sc.Get(Sc.SpearQuicken) is { } sq) critical += 3 * sq.Val1 * 10; // status.cpp:7518-7519
+        if (sc.Get(Sc.TwoHandQuicken) is { } thq) critical += (2 + thq.Val1) * 10; // status.cpp:7520-7521
         critical += Skills.ThirdJobExtras.Critical(sc); // SC__INVISIBILITY, SC__UNLUCKY (status.cpp:7523-7526)
         critical += Skills.ThirdJobHooks2.Critical(sc); // SC_BEYONDOFWARCRY (status.cpp:7529-7530)
         critical += Skills.ExpandedJobHooks.Critical(sc); // SC_INTENSIVE_AIM (status.cpp:7531-7532)
@@ -319,8 +372,15 @@ public static class StatusChangeCalc
             else if (bonus < 5 && sc.Has(Skills.HomunBasicSkills.ScFleet)) bonus = 5; // status.cpp:8253-8254
         }
         bonus = Skills.NinjaGunHooks.AspdFixed(sc, bonus); // SC_MADNESSCANCEL (status.cpp:8280-8281)
-        return Skills.LordKnightSkills.AspdFixed(sc, Skills.BardSkills.AspdFixed(sc, bonus)); // SC_ASSNCROS (status.cpp:8257-8259), SC_BERSERK (8282-8283)
+        bonus = Skills.LordKnightSkills.AspdFixed(sc, Skills.BardSkills.AspdFixed(sc, bonus)); // SC_ASSNCROS (status.cpp:8257-8259), SC_BERSERK (8282-8283)
+        // SC_ASPDPOTION3 .. SC_ASPDPOTION0, the strongest running one: Concentration, Awakening, Berserk Potion ... (8285-8290)
+        for (var potion = AspdPotion0 + 3; potion >= AspdPotion0; potion--)
+            if (sc.Get(potion) is { } drunk) return bonus + drunk.Val1;
+        return bonus;
     }
+
+    /// <summary>SC_ASPDPOTION0; 1 to 3 follow it (status.hpp).</summary>
+    internal const int AspdPotion0 = 55;
 
     /// <summary>status_calc_aspd(bl, sc, false): the percent ASPD bonus of these statuses (Renewal).</summary>
     public static int AspdBonus(StatusChanges sc) =>
@@ -331,7 +391,11 @@ public static class StatusChangeCalc
         + Skills.ThirdJobHooks2.AspdBonus(sc) // Wind Insignia lv 2, SC_SWINGDANCE (status.cpp:8343-8344)
         + Skills.LordKnightSkills.AspdBonus(sc) // an enemy's SC_GOSPEL, SC_JOINTBEAT (status.cpp:8301-8312)
         + Skills.NinjaGunHooks.AspdBonus(sc) // SC_GATLINGFEVER
-        + Skills.HomunSSkills.AspdBonus(sc); // SC_GOLDENE_FERSE (status.cpp:8335-8336)
+        + Skills.HomunSSkills.AspdBonus(sc) // SC_GOLDENE_FERSE (status.cpp:8335-8336)
+        - (sc.Has(Skills.RangerSc.Freezing) ? 30 : 0) // status.cpp:8313-8314
+        + (sc.Get(ScIncAspdRate)?.Val1 ?? 0) // status.cpp:8337-8338
+        + 3 * (sc.Get(Skills.TaekwonSc.StarComfort)?.Val1 ?? 0) // status.cpp:8341-8342
+        + (sc.Get(Skills.StarEmperorSc.StarStance)?.Val2 ?? 0); // status.cpp:8349-8350
 
     /// <summary>battle_get_atkpercent for the statuses here (Curse, Provoke, Concentration of AC_CONCENTRATION is SC_CONCENTRATE: no ATK).</summary>
     // Ported from rathena src/map/battle.cpp:4355-4398 (commit 1c33058), GPL-3.0

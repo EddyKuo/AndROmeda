@@ -239,7 +239,8 @@ async def test_a_new_character_is_saved_in_town_before_its_first_wing_leads_else
 )
 def test_the_kafra_on_the_way_is_taken(here: str, there: tuple[int, int], kafra: tuple[int, int]) -> None:
     me = SimpleNamespace(map=here, cell=there)
-    s: Any = SimpleNamespace(me=me, profile=SimpleNamespace(names=NameTable()), frame=SimpleNamespace(bag=()))
+    names = SimpleNamespace(names=NameTable())
+    s: Any = SimpleNamespace(me=me, here=here, profile=names, frame=SimpleNamespace(bag=()))
     assert errands.kafra(s, Place("prontera", (152, 326))).cell == kafra
     assert errands.kafra(s, Place("prontera", (100, 100))).cell == (100, 100), "one of the player's own"
 

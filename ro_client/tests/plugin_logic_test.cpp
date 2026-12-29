@@ -60,7 +60,20 @@ static void arguments() {
     CHECK(!args("shop_open", R"({"shopKey":"k","mode":"steal"})").empty());
     CHECK(!args("dialog_text", "{\"step\":1,\"text\":\"a\\u0007b\"}").empty());
     CHECK(!find_action("drop_item") && !find_action("char.delete") && !find_action("chat"));
-    CHECK(action_specs().size() == 55);
+    CHECK(action_specs().size() == 60);
+    const std::string gear = R"("index":7,"itemId":1201,"fingerprint":"f")";
+    auto attempt = J("{" + gear + R"(,"material":984,"maxTotal":2000})");
+    CHECK(check_args(*find_action("refine_do"), attempt).empty() && attempt["blessing"].is_bool() && !attempt["blessing"].as_bool());
+    CHECK(!args("refine_do", "{" + gear + R"(,"material":984})").empty()); // never without a limit
+    CHECK(args("card_insert", "{" + gear + R"(,"cardIndex":8,"cardItemId":4003})").empty() && !args("card_insert", "{" + gear + "}").empty());
+    const auto rows = [](const std::string& list) { return args("barter_buy", R"({"shopKey":"k","revision":1,"rows":[)" + list + R"(],"maxTotal":0})"); };
+    const std::string one = R"({"row":0,"itemId":984,"amount":2})";
+    CHECK(rows(one).empty() && rows(one + R"(,{"row":1,"itemId":985,"amount":2})").empty());
+    CHECK(!rows("").empty() && !rows(one + "," + one).empty() && !rows(one + R"(,{"row":1,"itemId":984,"amount":2})").empty());
+    CHECK(spends(*find_action("refine_do"), attempt) && spends(*find_action("barter_buy"), Json()) && !spends(*find_action("refine_put"), Json()));
+    CHECK(!permitted(*find_action("refine_do"), attempt, {"act.refine"}) && permitted(*find_action("refine_do"), attempt, {"act.refine", "read.bag"}));
+    CHECK(!permitted(*find_action("card_insert"), Json(), {"act.item", "act.equip", "read.bag"}) && permitted(*find_action("card_insert"), Json(), {"act.refine", "read.bag"}));
+    CHECK(!permitted(*find_action("refine_do"), attempt, {"act.item", "act.shop.buy", "read.bag"}) && permitted(*find_action("refine_close"), Json(), {"act.refine"}));
     const Permissions buy{"act.shop.buy"}, sell{"act.shop.sell"};
     CHECK(permitted(*find_action("shop_open"), J(R"({"mode":"buy"})"), buy) && !permitted(*find_action("shop_open"), J(R"({"mode":"sell"})"), buy));
     CHECK(!permitted(*find_action("shop_sell"), Json(), sell)); // also shows the bag: read.bag is missing
@@ -82,6 +95,18 @@ static void evidence() {
     CHECK(compare(*find_action("use_item"), item, before, {true, 1000, {{501, 4}}, {}}) == Evidence::mixed);
     CHECK(compare(*find_action("cart_take"), item, {true, 0, {}, {{501, 1}}}, {true, 0, {{501, 1}}, {}}) == Evidence::happened);
     CHECK(compare(*find_action("move_to"), Json(), before, before) == Evidence::none);
+    // The material tells whether the smith tried; how it ended shows in the bag, and is not told by the ticket.
+    const auto& refine = *find_action("refine_do");
+    const auto attempt = J(R"({"index":7,"itemId":1201,"material":984,"maxTotal":2000})");
+    const Belongings ready{true, 5000, {{1201, 1}, {984, 3}}, {}};
+    CHECK(compare(refine, attempt, ready, {true, 3000, {{1201, 1}, {984, 2}}, {}}) == Evidence::happened);
+    CHECK(compare(refine, attempt, ready, {true, 3000, {{984, 2}}, {}}) == Evidence::happened);
+    CHECK(compare(refine, attempt, ready, ready) == Evidence::nothing_changed);
+    const auto card = J(R"({"index":7,"itemId":2302,"cardIndex":8,"cardItemId":4003})");
+    CHECK(compare(*find_action("card_insert"), card, {true, 0, {{4003, 1}, {2302, 1}}, {}}, {true, 0, {{2302, 1}}, {}}) == Evidence::happened);
+    const auto swap = J(R"({"rows":[{"row":0,"itemId":984,"amount":2}],"maxTotal":0})");
+    CHECK(compare(*find_action("barter_buy"), swap, {true, 0, {{756, 10}}, {}}, {true, 0, {{984, 2}}, {}}) == Evidence::happened);
+    CHECK(compare(*find_action("barter_buy"), swap, {true, 0, {{756, 10}}, {}}, {true, 0, {{756, 10}}, {}}) == Evidence::nothing_changed);
 }
 
 static void tickets() {

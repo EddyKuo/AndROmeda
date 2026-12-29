@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from collections.abc import Callable
 from dataclasses import replace
 from typing import Any
 
@@ -10,6 +11,8 @@ from engine_fakes import command, frame, me, profile
 from test_engine_lease import HELD, PAUSE, START, STOP, GrantingSink, OneLoader, Table, event, ran_out, table
 
 from ro_agent.behavior.planner import RulePlanner
+from ro_agent.engine import controller
+from ro_agent.engine.comeback import Comeback
 from ro_agent.engine.ports import Command, CommandKind, Grant, LeaseAnswer
 from ro_agent.engine.types import ActionKind, DialogState, Epochs, Frame, ItemPick, MakeList, RunState
 
@@ -93,6 +96,15 @@ async def test_our_own_giving_back_of_the_control_does_not_end_the_wait() -> Non
     run = await running(slowly({5: {"connected": False}, 6: given_back, 20: back}))
     assert await at(run, 19) is RunState.PAUSED
     assert await at(run, 25) is RunState.RUNNING
+
+
+async def test_control_that_ran_out_is_told_when_the_line_is_cut() -> None:
+    """It could not be asked for again at that moment, and then nothing was waited for any more."""
+    gone = Epochs(session=1, map=1, control=2)
+    told = {"connected": False, "events": (event("ControlChanged", reason="expired"),)}
+    run = await running(slowly({5: {"epochs": gone}, 6: told, 20: {"connected": True}}))
+    assert await at(run, 19) is RunState.PAUSED
+    assert await at(run, 27) is RunState.RUNNING
 
 
 async def test_another_map_and_other_rights() -> None:
@@ -285,3 +297,166 @@ async def test_other_settings_do_not_end_the_wait_for_control() -> None:
     assert run.state is RunState.PAUSED
     run.controller.post(command(CommandKind.RELOAD))
     assert await at(run, 60) is RunState.RUNNING
+
+
+@pytest.mark.parametrize("keeps_going", [True, False])
+async def test_a_player_who_walks_is_not_disturbed_after_the_control_ran_out_often(keeps_going: bool) -> None:
+    """The five seconds before control is asked for again were counted whatever the player did meanwhile."""
+    often = {5 + 2 * i: {**EXPIRED, "epochs": Epochs(session=1, map=1, control=2 + i)} for i in range(6)}
+    walks = {second: {"events": (event("PlayerActed", what="move"),)} for second in range(16, 30)}
+    settings = profile(ON) if keeps_going else profile()
+    run = await running(slowly({**often, **walks}, 100), profile=settings)
+    assert await at(run, 33) is RunState.PAUSED
+    assert ("自動繼續" in run.controller.view().state_reason) is keeps_going is run.controller.view().coming_back
+    assert await at(run, 36) is (RunState.RUNNING if keeps_going else RunState.PAUSED)
+    assert await at(run, 90) is run.state
+    assert ("請按開始" in run.log) is not keeps_going
+
+
+async def test_an_emergency_stop_ends_the_five_seconds_before_it_asks_again() -> None:
+    often = {5 + 2 * i: {**EXPIRED, "epochs": Epochs(session=1, map=1, control=2 + i)} for i in range(6)}
+    stop = {17: {"events": (event("ControlChanged", reason="emergency"),)}}
+    run = await running(slowly({**often, **stop}, 100))
+    assert await at(run, 90) is RunState.PAUSED and "5 秒後再繼續" in run.log
+    assert not run.controller.view().coming_back
+
+
+def goes_on_after(changes: Callable[[int], dict[str, Any]], wait_sec: int = 300) -> int | None:
+    """In which second a wait is over that began with the first; one frame each second."""
+    back = Comeback("no_target", None, wait_sec * 1000, 30_000, None)
+    return next((s for s in range(2000) if back.see(frame(s, s * 1000, **changes(s)), True)), None)
+
+
+def test_a_busy_computer_does_not_begin_the_wait_anew() -> None:
+    """A frame without a whole state every now and then, and the wait of five minutes never ended."""
+    assert goes_on_after(lambda s: {}) == 300
+    assert goes_on_after(lambda s: {"complete": s % 60 != 50}) == 300
+    assert goes_on_after(lambda s: {"own": me(alive=None if s % 60 == 50 else True)}) == 300
+    # Not in such a frame: nobody knows how it looks now.
+    assert goes_on_after(lambda s: {"complete": not 295 <= s < 310}) == 310
+
+
+def test_a_map_that_comes_up_settles_before_it_goes_on() -> None:
+    assert goes_on_after(lambda s: {"ready": s % 60 != 50}) == 300
+    assert goes_on_after(lambda s: {"ready": not 295 <= s < 310}) == 312
+    assert goes_on_after(lambda s: {"ready": s >= 10}, 3) == 13
+
+
+@pytest.mark.parametrize("gone", [{"connected": False}, {"scene": "login"}, {"own": me(alive=False, hp=0)}])
+def test_what_is_really_over_begins_the_wait_anew(gone: dict[str, Any]) -> None:
+    back = Comeback("no_target", None, 300_000, 30_000, None)
+    went = (s for s in range(2000) if back.see(frame(s, s * 1000, **(gone if s == 100 else {})), False))
+    assert next(went) == 401
+
+
+BACK = {"connected": True, "epochs": Epochs(session=2, map=2, control=1)}
+
+
+def once_broken(run: Table) -> None:
+    plan, fails = run.planner.plan, [True]
+
+    def broken(context: Any) -> Any:
+        if fails:
+            fails.clear()
+            raise ValueError("x")
+        return plan(context)
+
+    run.planner.plan = broken  # type: ignore[method-assign]
+
+
+async def test_start_does_not_take_the_coming_back_away() -> None:
+    """Who pressed start while we were about to go on was left standing for good; who did nothing was better off."""
+    # An error of ours: start is what would have come by itself a few seconds later.
+    run = await running(slowly({}, 100))
+    once_broken(run)
+    await at(run, 6)
+    assert run.state is RunState.FAULTED
+    run.controller.post(command(START))
+    assert await at(run, 8) is RunState.RUNNING
+    # The line is cut: start cannot be done now, and is done when it is back.
+    run = await running(slowly({5: {"connected": False}, 20: BACK}))
+    await at(run, 10)
+    run.controller.post(command(START))
+    assert await at(run, 12) is RunState.PAUSED and "尚未連線" in run.controller.view().state_reason
+    assert await at(run, 30) is RunState.RUNNING
+
+
+@pytest.mark.parametrize("mode", ["active", "observe"])
+async def test_another_mode_is_no_word_about_going_on(mode: str) -> None:
+    run = await running(slowly({5: TOUCH}))
+    await at(run, 7)
+    run.controller.post(command(CommandKind.SET_MODE, mode))
+    assert await at(run, 20) is RunState.RUNNING
+
+
+@pytest.mark.parametrize("fault", [True, False])
+@pytest.mark.parametrize("pressed", [PAUSE, STOP, START, None])
+async def test_nothing_is_promised_that_will_not_come(fault: bool, pressed: CommandKind | None) -> None:
+    run = await running(slowly({} if fault else {5: TOUCH}))
+    if fault:
+        once_broken(run)
+    await at(run, 7)
+    if pressed is not None:
+        run.controller.post(command(pressed))
+    for second in range(8, 40):
+        await at(run, second)
+        view = run.controller.view()
+        assert view.coming_back or "自動繼續" not in view.state_reason
+    assert (run.state is RunState.RUNNING) is (pressed in (START, None))
+
+
+async def test_a_no_in_the_game_takes_the_promise_away() -> None:
+    sink = GrantingSink(HELD)
+    run = await running(slowly({5: TOUCH}), sink)
+    await at(run, 7)
+    sink.answer = LeaseAnswer(Grant.REFUSED, "玩家沒有同意")
+    assert await at(run, 40) is RunState.PAUSED
+    assert "自動繼續" not in run.controller.view().state_reason
+
+
+async def test_a_frame_that_could_not_be_had_is_survived(monkeypatch: pytest.MonkeyPatch) -> None:
+    """The step then said that the source had ended: nobody asked it again until a key was pressed."""
+    monkeypatch.setattr(controller, "SOURCE_AGAIN_SEC", 0, raising=False)
+    for keeps_going in (True, False):
+        run = await running(slowly({}, 100), profile=profile(ON) if keeps_going else profile())
+        await at(run, 5)
+        source, fails = run.controller._source, [True] * 3
+        next_frame = source.next_frame
+
+        async def broken(next_frame: Any = next_frame, fails: list[bool] = fails) -> Any:
+            if fails:
+                fails.pop()
+                raise ValueError("x")
+            return await next_frame()
+
+        source.next_frame = broken  # type: ignore[method-assign]
+        assert await run.controller.step() is keeps_going
+        assert run.state is RunState.FAULTED
+        assert await at(run, 30) is (RunState.RUNNING if keeps_going else RunState.FAULTED)
+        assert run.log.count("內部的錯誤（ValueError") == 1
+
+
+async def test_the_same_error_in_every_frame_is_told_once() -> None:
+    run = await running(slowly({5: TOUCH}, 100))
+
+    def broken(*_: Any) -> None:
+        raise ValueError("x")
+
+    run.planner.see = broken  # type: ignore[method-assign]
+    await run.steps(20)
+    assert run.state is RunState.FAULTED
+    assert run.log.count("內部的錯誤（ValueError") == 1
+
+
+async def test_an_error_before_the_frame_does_not_spin() -> None:
+    """The step came back at once without a frame, thousands of times a second."""
+    sink = GrantingSink(HELD)
+    run = await running(slowly({5: TOUCH}, 100), sink)
+
+    def broken(*_: Any) -> LeaseAnswer:
+        raise ValueError("x")
+
+    sink.ask = broken  # type: ignore[method-assign]
+    before = run.controller.view().frame_index or 0
+    await run.steps(30)
+    assert run.state is RunState.FAULTED and run.controller.view().frame_index == before + 30

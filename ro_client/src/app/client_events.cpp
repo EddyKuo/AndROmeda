@@ -315,6 +315,14 @@ void ClientApp::handle_events() {
                 (*top == MainLayer::storage ? storage_window : cart_window).scroll(event.wheel.y > 0 ? 1 : -1);
                 break;
             }
+            if (online && top == MainLayer::guild) {
+                guild_window.scroll(event.wheel.y > 0 ? 1 : -1, online->guild);
+                break;
+            }
+            if (online && top == MainLayer::friends) {
+                friend_window.scroll(event.wheel.y > 0 ? 1 : -1, online->friends);
+                break;
+            }
             if (over_window) break;
             if (SDL_GetModState() & SDL_KMOD_SHIFT) { // Shift + wheel tilts (camera_tilt.hpp)
                 camera.pitch = camera_tilt::wheel(camera.pitch, event.wheel.y, (SDL_GetModState() & SDL_KMOD_CTRL) != 0);

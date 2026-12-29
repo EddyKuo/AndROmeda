@@ -6,18 +6,16 @@ from collections.abc import Sequence
 
 from ro_agent.behavior import growth
 from ro_agent.behavior.situation import Halt, Hold, Outcome, Situation
-from ro_agent.behavior.town import goods, state, talk, travel
+from ro_agent.behavior.town import goods, next_job, state, talk, travel
 from ro_agent.behavior.town.places import Place, parse_place, same_map
 from ro_agent.behavior.town.state import TALKING, JobChanging, Trip
-from ro_agent.config.job_quests import SEXES, JobQuest, is_automatic
 from ro_agent.config.models import JobChange
+from ro_agent.config.plan_name import plan_of
 from ro_agent.engine.types import ActionKind, BagItem, Priority, Unit
-from ro_agent.rules import job_tree, levels
+from ro_agent.rules import job_tree
 from ro_agent.rules.first_jobs import (
     BASIC_LEVEL,
     BASIC_SKILL,
-    NOVICES,
-    SECOND_JOB_LEVEL,
     first_job,
 )
 
@@ -27,76 +25,12 @@ GIFT_MS = 2_000
 WING_MS = 600_000
 
 
-def quest_for(s: Situation, entry: JobChange) -> JobQuest | None:
-    """The official quest, when that is the way to this job (behavior.job_quest)."""
-    return None if entry.npc else s.profile.job_quests.get(job_tree.official(entry.to))
-
-
-def is_job(s: Situation, name: str) -> bool:
-    """Reborn and baby characters count as the job they look like."""
-    known = job_tree.find(name)
-    if known is not None:
-        return s.me.job_id in known.every
-    return s.me.job_name is not None and s.me.job_name.strip() == name.strip()
-
-
-def _leads_to(s: Situation, index: int) -> bool:
-    """Whether one goes from the job we have to this entry of job_change."""
-    entries = s.config.job_change
-    entry, quest = entries[index], quest_for(s, entries[index])
-    if entry.from_job:
-        return is_job(s, entry.from_job)
-    if s.me.job_id is None:
-        return False
-    if job_tree.find(entry.to) is None:
-        # A job that only this server has: from the one before it.
-        return is_job(s, entries[index - 1].to) if index else s.me.job_id in NOVICES
-    before = job_tree.before(entry.to, [earlier.to for earlier in entries[:index]])
-    return s.me.job_id in before and (quest is None or not quest.before or s.me.job_id in quest.before)
-
-
-def following(s: Situation) -> int | None:
-    """Which entry of job_change comes next for the job we have. None: none, or the job is not known."""
-    for index, entry in enumerate(s.config.job_change):
-        if not _leads_to(s, index):
-            continue
-        quest = quest_for(s, entry)
-        if not is_automatic(entry, s.profile.job_quests):
-            _by_hand(s, index, entry)
-        elif quest is not None and quest.sex and s.me.sex not in (None, quest.sex):
-            # Told from the first job on, long before the level is there. The training goes on.
-            why = f"公會只收{SEXES[quest.sex]}角色，這個角色不能轉，繼續練功"
-            s.skip(f"轉職成{entry.to}", why, s.where("job_change", index))
-        else:
-            return index
-    entries = s.config.job_change
-    if entries and s.me.job_id is not None and not to_come(s) and not is_job(s, entries[-1].to):
-        s.skip(f"轉職成{entries[-1].to}", f"從{s.me.job_name or '現在的職業'}轉不過去，繼續練功", s.where("job_change"))
-    elif levels.is_last(s.me.base_exp_next) and levels.is_last(s.me.job_exp_next):
-        # Seen live: a sage of 99/50 hunted on in a run of twelve hours, and nothing told that it was for nothing.
-        why = "Base 和 Job 都滿級了，不會再升，接下來只賺錢。要繼續轉職，在方案加一行 job_change: 職業名稱"
-        s.skip("下一個職業", why, s.where("job_change"))
-    return None
-
-
-def to_come(s: Situation) -> Sequence[JobChange]:
-    """What the plan makes of us yet, the next one first; also what comes after one that has no quest so far."""
-    at = next((index for index in range(len(s.config.job_change)) if _leads_to(s, index)), None)
-    return () if at is None else s.config.job_change[at:]
-
-
-def _by_hand(s: Situation, index: int, entry: JobChange) -> None:
-    """The player has been told at the start whom to see (config.rules). Until then the training goes on."""
-    if (s.me.job_level or 0) >= level_of(s, entry):
-        s.skip(f"轉職成{entry.to}", "這個職業的任務要自己做，先繼續練功", s.where("job_change", index))
-
-
 def due(s: Situation) -> int | None:
     """The one to change to now by a talk or two on a trip."""
-    at = ripe(s)
-    if at is None or quest_for(s, s.config.job_change[at]) is not None:
+    at = next_job.ripe(s)
+    if at is None or next_job.quest_for(s, s.config.job_change[at]) is not None:
         return None
-    if s.memory.town.job is None and s.now < s.memory.town.unmended.get("job", (0, 0))[1]:
+    if s.memory.town.job is None and s.memory.town.unmended.why_not("job", s.now):
         s.skip(f"轉職成{s.config.job_change[at].to}", "上次沒有成功，晚一點再試", s.where("job_change", at))
         return None
     if goods.guild_is_far(s) and (goods.no_wing_home(s) or s.now < (s.memory.town.wing_again_ms or 0)):
@@ -106,58 +40,13 @@ def due(s: Situation) -> int | None:
     return at
 
 
-def ripe(s: Situation) -> int | None:
-    """The one we have the level for."""
-    at = following(s)
-    if at is None or s.me.job_level is None:
-        return None
-    entry = s.config.job_change[at]
-    level = level_of(s, entry)
-    if s.me.job_level < level:
-        why = f"Job {s.me.job_level}，要到 {level}"
-        s.skip(f"轉職成{entry.to}", why, s.where("job_change", at))
-        return None
-    if (s.me.base_level or 0) < (base := base_level_of(s, entry)):
-        s.skip(f"轉職成{entry.to}", f"Base {s.me.base_level}，要到 {base}", s.where("job_change", at))
-        return None
-    return at
-
-
-def level_of(s: Situation, entry: JobChange) -> int:
-    """What the player says, else what is best for the job; a quest may ask for more."""
-    if entry.at_job_level:
-        return entry.at_job_level
-    quest, known = quest_for(s, entry), job_tree.find(entry.to)
-    if quest and (last := quest.last_levels.get(s.me.job_id or 0)):
-        # Not reborn, there are no more than 50 to be had.
-        return last
-    return max(quest.job_level if quest else 0, known.job_level if known else SECOND_JOB_LEVEL)
-
-
-def base_level_of(s: Situation, entry: JobChange) -> int:
-    if entry.at_base_level:
-        return entry.at_base_level
-    if entry.npc:
-        return 0
-    quest, known = quest_for(s, entry), job_tree.find(entry.to)
-    return max(quest.base_level if quest else 0, known.base_level if known else 0)
-
-
 def _is_first(name: str) -> bool:
     known = job_tree.find(name)
     return known is not None and known.tier == job_tree.FIRST
 
 
-def other_profile(s: Situation) -> int | None:
-    """The entry that has made us what we are, when it names settings that are not in use yet: also after a stop in
-    between, or when the player begins with a character that has changed already."""
-    entries = list(enumerate(s.config.job_change))
-    at = next((index for index, entry in reversed(entries) if is_job(s, entry.to)), None)
-    return at if at is not None and s.config.job_change[at].then not in ("", s.profile.name) else None
-
-
 def wanted(s: Situation) -> bool:
-    return s.memory.town.job is not None or due(s) is not None or other_profile(s) is not None
+    return s.memory.town.job is not None or due(s) is not None or next_job.other_profile(s) is not None
 
 
 def not_ready(s: Situation, to: str) -> Halt | None:
@@ -187,7 +76,7 @@ def change(s: Situation, trip: Trip) -> Outcome:
     if town.job is None:
         if (at := due(s)) is not None:
             town.job = JobChanging(at)
-        elif (at := other_profile(s)) is not None:
+        elif (at := next_job.other_profile(s)) is not None:
             # What came with the job is the player's business by now.
             town.job = JobChanging(at, gift_done=True)
         else:
@@ -195,7 +84,7 @@ def change(s: Situation, trip: Trip) -> Outcome:
     job = town.job
     entry = s.config.job_change[job.index]
     source, label = s.where("job_change", job.index), f"轉職成{entry.to}"
-    changed = is_job(s, entry.to)
+    changed = next_job.is_job(s, entry.to)
     talking = (s.frame.dialog is not None and s.frame.dialog.open) or s.waiting(*TALKING) is not None
     if changed and not talking:
         town.talk = None
@@ -208,7 +97,7 @@ def change(s: Situation, trip: Trip) -> Outcome:
         now = s.me.job_name or "原來的職業"
         return Halt("job_unchanged", f"{label}：和 NPC 說完了，職業還是{now}，請看畫面上 NPC 說了什麼")
     place, menus = stops[job.stop]
-    if (closing := travel.close_windows(s)) is not None:
+    if (closing := talk.close_windows(s)) is not None:
         return closing
     # A guild is indoors: the warper goes to the town it is in.
     known = first_job(entry.to)
@@ -245,9 +134,12 @@ def _afterwards(s: Situation, trip: Trip, job: JobChanging, entry: JobChange) ->
     town = s.memory.town
     if job.changed_ms is None:
         job.changed_ms = s.now
+        # Seen live: 500 arrows that came with the bow were put away by the settings of the novice, and the archer went
+        # out with the 36 that its last Zeny paid for.
+        trip.asked, trip.new_job = False, True
     if (out := _gift(s, trip, job, entry)) is not None:
         return out
-    if not entry.then or entry.then == s.profile.name:
+    if not entry.then or entry.then == plan_of(s.profile.name):
         town.job = None
         return None
     if job.switch_ms is None:
@@ -274,7 +166,7 @@ def _gift(s: Situation, trip: Trip, job: JobChanging, entry: JobChange) -> Outco
         box = _in_bag(s, item_id)
         if box is not None and item_id not in job.opened:
             job.opened.add(item_id)
-            args = {"index": box.index, "item_id": item_id, "fingerprint": box.fingerprint, "amount": 1}
+            args = box.args(1)
             name = box.name or "箭筒"
             return s.intent(ActionKind.USE_ITEM, args, Priority.SUPPORT, f"打開{name}", "轉職送的", source)
     gift = _in_bag(s, known.gift) if known.gift else None
@@ -285,7 +177,7 @@ def _gift(s: Situation, trip: Trip, job: JobChanging, entry: JobChange) -> Outco
         job.gift_done = True
         return None
     job.gift_done = True
-    args = {"index": gift.index, "item_id": gift.item_id, "fingerprint": gift.fingerprint}
+    args = gift.args()
     return s.intent(ActionKind.EQUIP, args, Priority.SUPPORT, f"換上{gift.name or '新武器'}", "轉職送的", source)
 
 

@@ -16,10 +16,12 @@ from itertools import pairwise
 from pathlib import Path
 from typing import Any
 
+from ro_agent.config.plan_name import WITH
 from ro_agent.config.profile import Problem
-from ro_agent.config.routes import WITH, Named, Route, Stage, Step, Training, ammo_at
-from ro_agent.config.yaml_reader import Map, Node, Scalar, Seq, step, to_data
+from ro_agent.config.routes import Named, Route, Stage, Step, Training, ammo_at
+from ro_agent.config.tree import Map, Node, Scalar, Seq, step, to_data
 from ro_agent.engine.types import SourceRef
+from ro_agent.rules import map_names
 
 NAME = "maps.json"
 LABEL = f"presets/{NAME}"
@@ -34,7 +36,7 @@ WHY_NOT = {
 }
 
 
-@dataclass(frozen=True, slots=True)
+@dataclass(frozen=True, slots=True, kw_only=True)
 class Ground:
     map: str
     name: str
@@ -64,7 +66,7 @@ class Ground:
 
     @property
     def text(self) -> str:
-        return f"{self.name}（{self.map}）"
+        return map_names.told(self.map)
 
 
 @dataclass(frozen=True, slots=True)
@@ -113,25 +115,25 @@ def _ground(row: Mapping[str, Any]) -> Ground:
 
     low, high = row["levels"]
     return Ground(
-        row["map"],
-        row["name"],
-        low,
-        high,
-        row["home"],
-        tuple(row["bosses"]),
-        tuple(row["arrows"]),
-        named("keep"),
-        tuple(row["loot"]),
-        row["ground"],
-        tuple((x, y) for x, y in row["waypoints"]),
-        row.get("title", ""),
-        row.get("purpose", ""),
-        tuple(row.get("who", ())),
-        row.get("element", ""),
-        named("hunt"),
-        named("avoid"),
-        named("sell"),
-        row.get("note", ""),
+        map=row["map"],
+        name=row["name"],
+        low=low,
+        high=high,
+        home=row["home"],
+        bosses=tuple(row["bosses"]),
+        arrows=tuple(row["arrows"]),
+        keep=named("keep"),
+        loot=tuple(row["loot"]),
+        share=row["ground"],
+        waypoints=tuple((x, y) for x, y in row["waypoints"]),
+        title=row.get("title", ""),
+        purpose=row.get("purpose", ""),
+        who=tuple(row.get("who", ())),
+        element=row.get("element", ""),
+        hunt=named("hunt"),
+        avoid=named("avoid"),
+        sell=named("sell"),
+        note=row.get("note", ""),
     )
 
 
@@ -226,7 +228,8 @@ def training(
     """The same maps for every job, each fought the way of the job's own route (``ways``)."""
     by_job = {job: chain[0] for job, chain in ways.items()}
     keys = {job: way.key for job, way in by_job.items()}
-    stages = {way.key: _stages(way, choices, asides(way)) for way in by_job.values()}
+    # Most jobs share theirs with others.
+    stages = {way.key: _stages(way, choices, asides(way)) for way in dict.fromkeys(by_job.values())}
     return Training(plan, current, keys, stages, keys if leads else {}, named=True)
 
 
@@ -238,7 +241,7 @@ def _stages(way: Route, choices: Sequence[Choice], asides: list[tuple[str, Step]
         for choice, low, high in zip(choices, lows, lows[1:], strict=False)
     ]
     # For who can neither walk home nor pay for a wing, and who gets poorer on the maps above (behavior/routes).
-    found += [Stage(0, 0, way.name + end, f"{step.map_name}（{step.map}）", step.map) for end, step in asides]
+    found += [Stage(0, 0, way.name + end, map_names.told(step.map), step.map) for end, step in asides]
     return tuple(found)
 
 
@@ -249,11 +252,13 @@ def step_of(
     way_name, _, place = stage.partition(WITH)
     way = next((route for route in known if route.name == way_name), None)
     ground = next((choice.ground for choice in choices if choice.ground.map == place), None)
-    return None if way is None or ground is None else (way, _step(grounds, ground, way, sold))
+    return None if way is None or ground is None else (way, step_on(grounds, ground, way, sold))
 
 
-def _step(grounds: Grounds, ground: Ground, way: Route, sold: Collection[int] | None) -> Step:
-    ammo = ammo_at(way, ground.low)
+def step_on(grounds: Grounds, ground: Ground, way: Route, sold: Collection[int] | None) -> Step:
+    """That map as a step of the job's own route."""
+    # By its last level: at its first one a route may still save its money and shoot plain arrows.
+    ammo = ammo_at(way, ground.high)
     if any(item in grounds.arrows for item, _, _ in ammo):
         # The arrow that is best here, then the last one of the route: plain ones, for what the first does not hurt.
         best = next((item for item in ground.arrows if sold is None or item in sold), ground.arrows[0])
@@ -261,16 +266,16 @@ def _step(grounds: Grounds, ground: Ground, way: Route, sold: Collection[int] | 
     elif sold is not None:
         ammo = tuple(row for row in ammo if row[0] in sold) or ammo
     return Step(
-        ground.low,
-        ground.high,
-        ground.map,
-        ground.name,
-        ground.home,
-        ground.hunt,
-        ground.avoid,
-        ground.bosses,
-        ammo,
-        (),
-        ground.waypoints,
-        ground.note,
+        low=ground.low,
+        high=ground.high,
+        map=ground.map,
+        map_name=ground.name,
+        home=ground.home,
+        hunt=ground.hunt,
+        avoid=ground.avoid,
+        bosses=ground.bosses,
+        ammo=ammo,
+        potions=(),
+        waypoints=ground.waypoints,
+        note=ground.note,
     )

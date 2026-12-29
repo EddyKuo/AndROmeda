@@ -19,13 +19,13 @@ prontera,160,38,4	script	四轉轉職官#tw_fourth	4_F_VALKYRIE2,{
 		Job_Sky_Emperor, Job_Soul_Ascetic, Job_Shinkiro, Job_Shiranui, Job_Night_Watch, Job_Hyper_Novice, Job_Spirit_Handler,
 		Job_Star_Emperor, Job_Soul_Reaper;
 	setarray .@name$,
-		"盧恩龍爵（Dragon Knight）", "帝國聖衛軍（Imperial Guard）", "禁咒魔導士（Arch Mage）",
-		"元素支配者（Elemental Master）", "風鷹狩獵者（Windhawk）",
-		"天籟頌者（Troubadour）", "樂之舞靈（Trouvere）", "樞機主教（Cardinal）", "聖裁者（Inquisitor）", "機甲神匠（Meister）",
-		"生命締造者（Biolo）", "十字影武（Shadow Cross）", "深淵追跡者（Abyss Chaser）",
-		"天帝（Sky Emperor）", "契靈士（Soul Ascetic）", "流浪忍者（Shinkiro）", "疾風忍者（Shiranui）",
-		"夜行使（Night Watch）", "終極初學者（Hyper Novice）", "魂靈師（Spirit Handler）",
-		"拳皇（Star Emperor）", "獵靈士（Soul Reaper）";
+		"盧恩龍爵", "帝國聖衛軍", "禁咒魔導士",
+		"元素支配者", "風鷹狩獵者",
+		"天籟頌者", "樂之舞靈", "樞機主教", "聖裁者", "機甲神匠",
+		"生命締造者", "十字影武", "深淵追跡者",
+		"天帝", "契靈士", "流浪忍者", "疾風忍者",
+		"夜行使", "終極初學者", "魂靈師",
+		"拳皇", "獵靈士";
 	.@thirds = 20; // rows from here on are third jobs
 
 	.@row = inarray(.@from, Class);

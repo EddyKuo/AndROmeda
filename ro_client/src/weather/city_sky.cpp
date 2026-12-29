@@ -14,6 +14,8 @@ using ro_city::WeatherKind;
 namespace {
 
 constexpr std::array<const char*, 5> chinese{"晴", "多雲", "雨", "雪", "霧"};
+constexpr const char* usage = "用法：/sky on 開｜off 關｜auto 一天 30 分鐘｜fast 一天 1 分鐘｜real 照電腦時間｜18:30 固定時刻｜"
+                              "clear 晴｜cloudy 多雲｜rain 雨｜snow 雪｜fog 霧";
 constexpr double fast = 30; // a whole day in a minute
 
 bool falls(WeatherKind kind) { return kind == WeatherKind::rain || kind == WeatherKind::snow; }
@@ -53,7 +55,7 @@ bool CitySky::command(const std::string& line, bool& shown, std::string& reply) 
     in >> verb >> what >> more;
     if (verb != "/sky") return false;
     if (what.empty()) {
-        reply = describe(shown) + "。用法：/sky on|off|auto|fast|real|18:30|clear|cloudy|rain|snow|fog";
+        reply = describe(shown) + "。" + usage;
         return true;
     }
     if (!more.empty()) return false;
@@ -65,7 +67,7 @@ bool CitySky::command(const std::string& line, bool& shown, std::string& reply) 
     else if (const auto kind = ro_city::weather_named(what)) asked_ = kind, declined_.reset(), shown = true;
     else if (const auto hour = ro_city::read_hour(what)) mode_ = Clock::fixed, hour_ = *hour, shown = true;
     else {
-        reply = "/sky 不認得「" + what + "」。用法：/sky on|off|auto|fast|real|18:30|clear|cloudy|rain|snow|fog";
+        reply = "/sky 不認得「" + what + "」。" + usage;
         return true;
     }
     clock_.settle(); // asked for: no waiting for the clouds

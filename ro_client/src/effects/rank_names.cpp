@@ -85,12 +85,12 @@ void RankNames::print(double) {
     // Main.js onRankDisplay: header with msgstringtable 2386..2389 and 2383,
     // then "[rank] name : points <2385>" for the ten places.
     const auto& b = *board_;
-    const char* fallback[] = {"BlackSmith", "Alchemist", "Taekwon", "Killer"};
-    const std::string title = b.type < 4 ? msg(2386 + b.type, fallback[b.type]) : "Unknown";
+    const char* fallback[] = {"鐵匠", "鍊金術師", "跆拳少年少女", "屠殺者"};
+    const std::string title = b.type < 4 ? msg(2386 + b.type, fallback[b.type]) : "不明";
     notices_.push_back({"=========== " + title + " " + msg(2383, "排行") + " ===========", announce});
     for (std::size_t i = 0; i < 10; ++i) {
         const auto* name = b.ids[i] ? names.find(b.ids[i]) : nullptr;
-        notices_.push_back({"[" + std::to_string(i + 1) + "] " + (name ? *name : std::string("None")) + " : " +
+        notices_.push_back({"[" + std::to_string(i + 1) + "] " + (name ? *name : std::string("無")) + " : " +
                                 std::to_string(b.points[i]) + " " + msg(2385, "點數"),
                             announce});
     }

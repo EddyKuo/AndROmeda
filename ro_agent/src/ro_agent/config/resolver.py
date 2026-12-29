@@ -10,7 +10,7 @@ from ro_agent.config.profile import Catalog, NameTable, Problem, Resolved
 from ro_agent.config.values import Ref
 from ro_agent.config.walk import NameUse, as_number
 from ro_agent.engine.types import SourceRef
-from ro_agent.rules import effects
+from ro_agent.rules import effects, map_names
 from ro_agent.rules.keep_table import GROUPS
 
 # 266 §8: the host's default limit.
@@ -191,7 +191,7 @@ def problem_of(placed: PlacedName, entry: Resolved) -> Problem | None:
 
 
 def _did_you_mean(entry: Resolved) -> str:
-    return f"，您是不是指 {'、'.join(entry.candidates)}？" if entry.candidates else ""
+    return f"，你是不是指 {'、'.join(entry.candidates)}？" if entry.candidates else ""
 
 
 def pending_warnings(names: Iterable[PlacedName], table: NameTable) -> list[Problem]:
@@ -203,6 +203,9 @@ def pending_warnings(names: Iterable[PlacedName], table: NameTable) -> list[Prob
         entry = table.entries.get((use.domain, use.ref))
         if isinstance(use.ref, int) and placed.source.file.endswith(".json"):
             # Numbers in what our own tools made are right (presets/routes.json and maps.json).
+            continue
+        if use.domain == "map" and map_names.name(str(use.ref)) is not None:
+            # We have a table of all maps ourselves.
             continue
         if entry is None or entry.status != "unsupported" or use.ref in waiting.get(use.domain, {}):
             continue

@@ -8,6 +8,8 @@
 | 502 | [社群資源](502-references.md) | 論壇、工具、資料網站 |
 | 503 | [從雙人遠征到可錄製的多人冒險](503-playable-expeditions.md) | Server、Client、Agent 八個發展方向與首關驗收 |
 | 504 | [各職業的配點與技能](504-builds-by-job.md) | 94 個職業從初學者到四轉的素質、特性、技能與出處 |
+| 505 | [RO 仙境傳說 3 的機制](505-ragnarok-3-mechanics.md) | 還沒上市的續作：賽季、職業、自動戰鬥、裝備、經濟、公會戰，和經典 RO 的差別 |
+| 506 | [100 到 200 級穿什麼](506-gear-100-200.md) | 真人玩家的換裝順序、這個伺服器拿得到什麼、每一件值不值得、貴族裝備怎麼換 |
 
 任務攻略的網站和版本年表在 [236](../2-dev/23-story/236-quest-sources.md)、[237](../2-dev/23-story/237-quest-history.md)。
 
@@ -53,6 +55,7 @@
 | 533 | [資料、設定與腳本](53-server/533-data-config-scripting.md) | 兩個模擬器的做法 |
 | 534 | [缺口與研究方向](53-server/534-gaps-and-research-directions.md) | 不一致的地方 |
 | 535 | [M1B 封包表](53-server/535-m1b-packets-20260219.md) | 登入到進地圖，PACKETVER 20260219 |
+| 539 | [無限之塔試煉](53-server/539-tower-trial.md) | 三選一強化的玩法、數值和做法 |
 
 ## 55 參考專案筆記
 
@@ -69,5 +72,20 @@
 | 557 | [Hercules](55-upstream/557-hercules/README.md) | 伺服器 |
 | 558 | [OpenKore](55-upstream/558-openkore/README.md) | 自動化 client |
 | 559 | [Ragnarok Research Lab](55-upstream/559-ragnarokresearchlab/README.md) | 檔案格式與官方行為 |
+
+## 56 伊甸園的全部任務
+
+總覽見 [56 README](56-eden-quests/README.md)。
+
+| 編號 | 文件 | 內容 |
+| --- | --- | --- |
+| 561 | [看板 11–40 級](56-eden-quests/561-boards-11-40.md) | 討伐、收集、運送，24 個 |
+| 562 | [看板 41–85 級](56-eden-quests/562-boards-41-85.md) | 45 個，和四個選不到的 |
+| 563 | [看板 86–99 級](56-eden-quests/563-boards-86-99.md) | 30 個 |
+| 564 | [入會、教學和設施](56-eden-quests/564-joining-tutorial-services.md) | 房間怎麼連、考題答案 |
+| 565 | [裝備課程](56-eden-quests/565-gear-boya.md) | 12 級起，三個階段七門課 |
+| 566 | [高階訓練](56-eden-quests/566-gear-ur.md) | 60 級起五門課、防具附魔、武器強化 |
+| 567 | [每日任務 100–140 級](56-eden-quests/567-daily-100-140.md) | 61 個，和好運彩券 |
+| 568 | [官方差別和玩家建議](56-eden-quests/568-web-sources.md) | 台、韓、日、iRO 的網頁整理 |
 
 [上游原始碼位置](../../upstream/README.md) · [回文件總索引](../README.md)

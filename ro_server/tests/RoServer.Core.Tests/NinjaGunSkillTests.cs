@@ -191,7 +191,8 @@ public sealed class NinjaGunSkillTests
         env.Run(() => StatusChange.ScStart1(env.Map, p, p, GunslingerSc.GatlingFever, 100, 10, 60000));
         var gf = p.Sc.Get(GunslingerSc.GatlingFever)!;
         Assert.Equal((200, 120, 50), (gf.Val2, gf.Val3, gf.Val4)); // ASPD 20 lv, ATK 20 + 10 lv, FLEE 5 lv
-        Assert.Equal(120, NinjaGunHooks.Batk(p.Sc));
+        Assert.Equal(0, NinjaGunHooks.Batk(p.Sc)); // equip ATK in Renewal (battle.cpp:4571-4572)
+        Assert.Equal(120, GunslingerSkills.EquipAtk(p.Sc));
         Assert.Equal(100, NinjaGunHooks.Slow(p.Sc));
         Assert.Equal(10, NinjaGunHooks.AspdBonus(p.Sc));
         env.Run(() => StatusChange.ScStart1(env.Map, p, p, GunslingerSc.Increasing, 100, 1, 60000));

@@ -3,6 +3,7 @@
 #include "app/client_app.hpp"
 #include "app/hd_pack.hpp"
 #include "app/plugin_session.hpp"
+#include "locale/map_titles.hpp"
 #include "render/map_city.hpp"
 #include "world/mount_check.hpp"
 #include "net/online_dispatch.hpp"
@@ -167,6 +168,10 @@ int run(const Options& options, std::optional<ro::protocol::LoginAccepted>& char
     };
     login_options.files = &files;
     login_options.appearance = load_db;
+    // What the maps are called, for the character list and every window after it.
+    if (!options.appearance.empty()) {
+        for (const char* table : {"ui_partials.tsv", "world_info.tsv"}) map_titles::load(table_file(options, table));
+    }
     login_options.mute = options.mute;
     login_options.plugins = plugins; // agent
     if (!options.no_bgm) {

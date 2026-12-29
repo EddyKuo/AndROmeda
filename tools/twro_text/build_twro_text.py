@@ -24,10 +24,13 @@ Sources:
   map, cell and visible name (before '#'), which is what the client gets.
 * Item names (--appearance): twRO's names in appearance_db.json, joined to
   rathena's item_db by ID; the monster names above by mob_db's English name.
+  Where several things have one English name, a name of twRO's goes before one
+  of ours (own_names.py).
 * Dialogue: hand-made translations in tools/twro_text/tables/*.tsv (say / menu
   rows, same format as above), copied as they are.
 
-Monsters and NPCs twRO does not have stay English (2026-12-07 decision).
+Monsters twRO does not have are called by our own names (tables/mob_names.tsv
+and own_mobs.tsv; the owner asked for all of them on 2026-12-29).
 
 usage: build_twro_text.py --lub-tool ro_lub_dump.exe --grf data.grf --grf data0.grf
        --rathena rathena --out build/twro_text.tsv [--report missing.tsv]
@@ -42,6 +45,10 @@ import os
 import re
 import subprocess
 import sys
+
+import own_names
+import script_text
+import twro_text_gaps
 
 NAVI = "data/luafiles514/lua files/navigation/"
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -83,7 +90,7 @@ def mob_ids(rathena: str) -> dict[str, int]:
 
 # <map>,<x>,<y>[,<dir>]<TAB>script|shop|...|duplicate(X)<TAB><name>[::<unique>]<TAB>
 NPC_LINE = re.compile(
-    r"^([A-Za-z0-9_@\-]+),(\d+),(\d+)(?:,\d+)?\t(script|shop|cashshop|itemshop|pointshop|marketshop|"
+    r"^([A-Za-z0-9_@\-]+),(\d+),(\d+)(?:,\d+)?\t(script(?:\([A-Z]+\))?|shop|cashshop|itemshop|pointshop|marketshop|"
     r"duplicate\([^)]*\))\t([^\t]+)\t", re.M)
 
 
@@ -101,11 +108,23 @@ def english_names(rathena: str, files: str) -> list[tuple[int, str]]:
     return sorted(found.items())
 
 
-def rathena_npcs(rathena: str):
+def pet_names(rathena: str) -> list[tuple[int, str]]:
+    """(monster id, name a new pet of it gets) of every pet; rathena pet.cpp takes the monster's JapaneseName."""
+    with open(os.path.join(rathena, "db/re/pet_db.yml"), encoding="utf-8") as f:
+        pets = set(re.findall(r"^  - Mob: (\S+)", f.read(), re.M))
+    names = []
+    with open(os.path.join(rathena, "db/re/mob_db.yml"), encoding="utf-8") as f:
+        for row in re.split(r"^  - Id: ", f.read(), flags=re.M)[1:]:
+            cells = dict(re.findall(r"^    (AegisName|Name|JapaneseName): (.*?)(?:\s+#.*)?$", row, re.M))
+            if cells.get("AegisName") in pets:
+                names.append((int(row.split("\n", 1)[0]), cells.get("JapaneseName", cells["Name"]).strip("\"'")))
+    return names
+
+
+def rathena_npcs(rathena: str, scripts: list[str] | None = None):
     seen = set()
-    for path in glob.glob(os.path.join(rathena, "npc", "**", "*.txt"), recursive=True):
-        with open(path, encoding="utf-8", errors="replace") as f:
-            body = f.read()
+    for path in scripts if scripts is not None else glob.glob(os.path.join(rathena, "npc", "**", "*.txt"), recursive=True):
+        body = script_text.read(path)
         for m, x, y, _kind, name in NPC_LINE.findall(body):
             visible = name.split("::")[0].split("#")[0].strip()
             if not visible:
@@ -114,6 +133,49 @@ def rathena_npcs(rathena: str):
             if key not in seen:
                 seen.add(key)
                 yield key
+
+
+def own_rows(standing: list[tuple[int, int, str]], rows: list[tuple[int, int, str]], limit: int) -> dict[tuple[int, int, str], int | None]:
+    """For each NPC of one map that has a twRO row within `limit` cells: the index of its row, or None when the nearest
+    row belongs to another NPC, who stands nearer to it and has no nearer one of its own.
+
+    A mailbox 3 cells from the Kafra read "Kafra". "Kafra Shop 2" is no other NPC than "Kafra Shop"."""
+    def base(name: str) -> str:
+        return re.sub(r"[\s\d#]+$", "", name)
+
+    near = {}
+    for x, y, name in standing:
+        far = min((abs(a - x) + abs(b - y) for a, b, _ in rows), default=limit + 1)
+        if far <= limit:
+            near[x, y, name] = far, [i for i, (a, b, _) in enumerate(rows) if abs(a - x) + abs(b - y) == far]
+    claims: dict[tuple[int, int], list[tuple[int, str]]] = {}
+    for (_, _, name), (far, own) in near.items():
+        for i in own:
+            claims.setdefault(rows[i][:2], []).append((far, base(name)))
+    return {npc: next((i for i in own if not any(d < far and who != base(npc[2]) for d, who in claims[rows[i][:2]])), None)
+            for npc, (far, own) in near.items()}
+
+
+def plates(folder: str) -> dict[tuple[str, int, int, str], str]:
+    """The `npc` rows of npc_plates.tsv: NPCs for whom twRO's row at that place is certainly somebody else's."""
+    found = {}
+    with open(os.path.join(folder, "npc_plates.tsv"), encoding="utf-8") as f:
+        for line in f:
+            cells = line.rstrip("\r\n").split("\t")
+            if cells[0] == "npc" and len(cells) == 6:
+                found[cells[1], int(cells[2]), int(cells[3]), cells[4]] = cells[5]
+    return found
+
+
+def most_words_first(rows: list[str]) -> list[str]:
+    """The client takes the first pattern that fits a sentence. "I am {*}." fits "I am so sorry, {*}." too, and would leave
+    the rest in English: a row with more letters of its own goes first, whichever file it comes from."""
+    places = [i for i, row in enumerate(rows) if row.startswith(("say\t", "menu\t", "talk\t", "sys\t")) and "{*}" in row.split("\t")[1]]
+    ordered = sorted((rows[i] for i in places), key=lambda row: -len(row.split("\t")[1].replace("{*}", "").replace("\\n", " ")))
+    out = list(rows)
+    for place, row in zip(places, ordered):
+        out[place] = row
+    return out
 
 
 def main():
@@ -149,11 +211,19 @@ def main():
         if zh:
             by_map.setdefault(text(row[1]), []).append((int(float(row[7])), int(float(row[8])), zh))
     npcs = 0
+    ours = plates(args.dialogue)
+    rows_of: dict[str, dict[tuple[int, int, str], int | None]] = {}
+    loaded: dict[str, list[tuple[int, int, str]]] = {}
+    for m, x, y, name in rathena_npcs(args.rathena, twro_text_gaps.loaded_scripts(args.rathena, None)):
+        loaded.setdefault(m, []).append((x, y, name))
     for m, x, y, name in sorted(rathena_npcs(args.rathena)):
-        near = [(abs(a - x) + abs(b - y), zh) for a, b, zh in by_map.get(m, [])]
-        best = min(near, default=None)
-        if best and best[0] <= args.npc_distance:
-            out.append(f"npc\t{m}\t{x}\t{y}\t{name}\t{best[1]}")
+        here = by_map.setdefault(m, [])
+        own = rows_of.setdefault(m, own_rows(loaded.get(m, []), here, args.npc_distance))
+        if (x, y, name) not in own:  # of a script that the server does not load
+            own.update(own_rows([(x, y, name)], here, args.npc_distance))
+        row = own.get((x, y, name))
+        if zh := ours.get((m, x, y, name)) or (here[row][2] if row is not None else ""):
+            out.append(f"npc\t{m}\t{x}\t{y}\t{name}\t{zh}")
             npcs += 1
         else:
             missing.append(f"npc\t{m}\t{x}\t{y}\t{name}")
@@ -168,11 +238,14 @@ def main():
                 line = line.rstrip("\r\n")
                 # Rows still to translate (empty Chinese) are left out.
                 # twro-text-all adds talk / sys / name rows (three cells) and
-                # foe <English> <Chinese> (a name a script gives one monster) and
+                # foe <English> <Chinese> (a name a script gives one monster),
+                # answer <English> <Chinese> (what a text box waits for) and
                 # mobname <id> <English> <Chinese> for monsters twRO's
                 # navi_mob_tw.lub lacks (its own name stays first). {keep}
                 # marks a row left in English on purpose (tools/twro_text/twro_text_check.py).
-                if line.startswith(("say\t", "menu\t", "term\t", "talk\t", "sys\t", "name\t", "foe\t")) and \
+                if line.startswith("mate\t"):
+                    out.append(line)  # a homunculus, an elemental, a mercenary: mates.tsv
+                if line.startswith(("say\t", "menu\t", "term\t", "talk\t", "sys\t", "name\t", "foe\t", "answer\t")) and \
                         line.count("\t") == 2 and line.split("\t")[2] not in ("", "{keep}"):
                     out.append(line)
                     dialogue += 1
@@ -192,22 +265,35 @@ def main():
                         extra_mobs += 1
 
     nouns: dict[str, str] = {}
+    of_ours: list[tuple[str, str]] = []
     if args.appearance:
         with open(args.appearance, encoding="utf-8") as f:
             items = {i["id"]: i["name"] for i in json.load(f)["items"]}
-        for names, files in ((items, "item_db_*.yml"), (mobs_zh, "mob_db.yml")):
+        for kind, names, files in (("itemname", items, "item_db_*.yml"), ("mobname", mobs_zh, "mob_db.yml")):
+            own = own_names.own(kind)
             for row_id, english in english_names(args.rathena, files):
                 # "藍色藥水[活動專用]": a copy for an event, named as the plain item in English.
-                zh = re.sub(r"\s*\[[^\]]*專用\]$", "", names.get(row_id, "").strip())
-                if re.search("[\u4e00-\u9fff]", zh) and re.search("[A-Za-z]", english):
+                name = names.get(row_id, "").strip()
+                zh = re.sub(r"\s*\[[^\]]*專用\]$", "", name)
+                if not re.search("[\u4e00-\u9fff]", zh) or not re.search("[A-Za-z]", english):
+                    continue
+                if name == own.get(row_id):
+                    # "(2)" and "(日版)" only tell things of one name apart in a list.
+                    of_ours.append((english, re.sub(r"\((?:\d+|[^()]*版)\)$", "", zh)))
+                else:
                     nouns.setdefault(english, zh)
     for english, count in speakers.items():
         nouns.setdefault(english, max(count, key=count.get))
+    for english, zh in of_ours:
+        nouns.setdefault(english, zh)
     out.extend(f"noun\t{english}\t{zh}" for english, zh in nouns.items())
+
+    out.extend(f"mate\t{mob_id}\t{english}\t{mobs_zh[mob_id]}"
+               for mob_id, english in pet_names(args.rathena) if mob_id in mobs_zh)
 
     os.makedirs(os.path.dirname(os.path.abspath(args.out)), exist_ok=True)
     with open(args.out, "w", encoding="utf-8", newline="\n") as f:
-        f.write("\n".join(out) + "\n")
+        f.write("\n".join(most_words_first(out)) + "\n")
     if args.report:
         with open(args.report, "w", encoding="utf-8", newline="\n") as f:
             f.write("\n".join(missing) + "\n")

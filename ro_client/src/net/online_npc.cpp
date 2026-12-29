@@ -72,7 +72,10 @@ RO_ONLINE_HANDLER(Online::on_zc_pc_sell_itemlist) {
 
 RO_ONLINE_HANDLER(Online::on_zc_pc_purchase_result) {
     using namespace ro::protocol;
-    if (shops_inv.purchase_result(decode_shop_result(packet))) return; // shops_inv: a barter's result
+    if (shops_inv.purchase_result(decode_shop_result(packet))) { // shops_inv: a barter's result
+        if (feed) tap().buy_answer(decode_shop_result(packet));
+        return;
+    }
     buy_result = decode_shop_result(packet);
     if (feed) tap().buy_answer(*buy_result);
     if (link_->trace) link_->trace("buy result " + std::to_string(*buy_result));

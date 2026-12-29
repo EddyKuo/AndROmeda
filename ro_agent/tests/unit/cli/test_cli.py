@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import os
+import re
 import signal
 import subprocess
 import sys
@@ -56,6 +57,32 @@ def test_no_argument_prints_help_and_does_nothing(
     assert made == []
 
 
+@pytest.mark.parametrize(
+    ("args", "told"),
+    [
+        (("--config",), "沒有 --config 這個選項，要的是 --config-dir 嗎？"),
+        (("--nix",), "沒有 --nix 這個選項。"),
+        (("--replay",), "--replay 後面少了或多了東西。"),
+        (("--mock", "--max-frames", "many"), "--max-frames 後面的值不對。"),
+    ],
+)
+def test_a_wrong_line_is_told_in_chinese(args: tuple[str, ...], told: str, capsys: pytest.CaptureFixture[str]) -> None:
+    assert call(*args) == app.USAGE
+    said = capsys.readouterr().err.strip()
+    assert said == f"{told}全部的用法看 ro-agent --help"
+
+
+def test_the_help_has_a_row_for_each_option_and_no_english(capsys: pytest.CaptureFixture[str]) -> None:
+    assert call("--help") == 0
+    rows = capsys.readouterr().out.splitlines()
+    options = [row for row in rows if row.startswith("  --")]
+    assert len(options) == len({row.split()[0] for row in options}) >= 20
+    # Behind the option and what it wants there are only Chinese words, other options and names of files.
+    for row in rows:
+        words = re.findall(r"(?<![\w-])[A-Za-z][A-Za-z-]+(?![\w.])", row)
+        assert set(words) <= {"RO", "Client", "Agent", "PID", "ro-agent", "agent", "cmd"}, row
+
+
 def test_an_offline_mode_opens_no_socket_and_starts_no_process() -> None:
     """In a process of its own: nothing that could is even loaded."""
     code = """
@@ -76,7 +103,7 @@ def live(monkeypatch: pytest.MonkeyPatch) -> list[tuple[LiveOptions, bool, bool]
     """Live runs do nothing; what they were asked for is kept: options, with a screen, somebody to ask."""
     asked: list[tuple[LiveOptions, bool, bool]] = []
 
-    async def run(options: LiveOptions, *, screen: bool, write: object, ask: object) -> int:
+    async def run(options: LiveOptions, *, screen: bool, write: object, ask: object = None) -> int:
         asked.append((options, screen, ask is not None))
         return 0
 
@@ -135,6 +162,75 @@ def test_launch(installed: Path, tmp_path: Path, live: list[tuple[LiveOptions, b
     other = LaunchPlan(installed / CLIENT, installed / "plugins", "弓手", None, True, ("--host", "127.0.0.1"))
     assert live[1][0].launch == other
     assert live[1][0].read_only
+
+
+SETTINGS = """client: ../ro_client.exe
+server: "10.0.0.5:7900"
+game_args: ["--mute"]
+account: { user: "u", password: "p" }
+plans:
+  弓手:
+    character: { name: "小艾" }
+    lock_map: { map: prt_fild08 }
+    safety: { login_again: false }
+"""
+
+
+@pytest.fixture
+def folder_of_a_player(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Path:
+    """ro-agent with its settings beside it, as it is installed."""
+    folder = tmp_path / "ro-agent"
+    program = folder / "program" / "ro-agent"
+    program.mkdir(parents=True)
+    (program / "plugin.json").touch()
+    (tmp_path / CLIENT).touch()
+    (folder / "設定.yaml").write_text(SETTINGS, encoding="utf-8")
+    monkeypatch.setattr(app, "program_folder", lambda: program)
+    for module in ("ro_agent.app", "ro_agent.starter"):
+        monkeypatch.setattr(f"{module}.shipped", lambda name: Path(__file__).parents[3] / name)
+    monkeypatch.setenv("RO_CLIENT_DATA_DIR", str(tmp_path / "data"))
+    return folder
+
+
+def words(live: LiveOptions) -> list[str]:
+    """How the game is started, but for the window's name and its preferences."""
+    assert live.launch is not None
+    command = live.launch.command(Path("connect.json"))
+    for name in ("--instance", "--prefs", "--plugin-policy"):
+        at = command.index(name)
+        del command[at : at + 2]
+    return command
+
+
+def test_launch_and_start_begin_the_game_alike(
+    folder_of_a_player: Path, live: list[tuple[LiveOptions, bool, bool]]
+) -> None:
+    """--launch did not look at the server, the game_args and the login_again of 設定.yaml."""
+    assert call("--start", "弓手", "--headless") == 0
+    assert call("--launch", "--profile", "弓手", "--headless") == 0
+    started, launched = (words(one[0]) for one in live)
+    assert started == launched
+    assert started[-6:] == ["--host", "10.0.0.5", "--port", "7900", "--mute", "--no-reconnect"]
+
+
+def test_what_is_typed_for_the_game_comes_last(
+    folder_of_a_player: Path, live: list[tuple[LiveOptions, bool, bool]]
+) -> None:
+    assert call("--launch", "--profile", "弓手", "--headless", "--", "--port", "7910") == 0
+    assert words(live[0][0])[-3:] == ["--no-reconnect", "--port", "7910"]
+    # Who names another folder of settings does not mean these.
+    (folder_of_a_player / "other").mkdir()
+    assert call("--launch", "--headless", "--config-dir", str(folder_of_a_player / "other")) == 0
+    assert live[1][0].launch is not None and live[1][0].launch.extra == ()
+
+
+def test_a_server_that_cannot_be_read_is_told(
+    folder_of_a_player: Path, live: list[tuple[LiveOptions, bool, bool]], capsys: pytest.CaptureFixture[str]
+) -> None:
+    file = folder_of_a_player / "設定.yaml"
+    file.write_text(SETTINGS.replace("10.0.0.5:7900", "my server"), encoding="utf-8")
+    assert call("--launch", "--profile", "弓手", "--headless") == 2
+    assert "my server" in capsys.readouterr().err and live == []
 
 
 def test_only_the_command_line_may_ask_for_no_question(
@@ -231,7 +327,7 @@ def test_a_failing_run_and_a_failing_start(monkeypatch: pytest.MonkeyPatch, caps
     monkeypatch.setattr(app, "make_mock", lambda _: app.Run(fake, ManualClock(), tuple))
     assert call("--mock", "--headless") == 3
     err = capsys.readouterr().err
-    assert "RuntimeError：壞了" in err and "\x1b" not in err
+    assert "執行中斷，已停止操作：壞了" in err and "\x1b" not in err
     assert fake.calls[-2:] == ["stop", "shutdown"]
 
     def broken(_: app.Options) -> app.Run:
@@ -240,6 +336,44 @@ def test_a_failing_run_and_a_failing_start(monkeypatch: pytest.MonkeyPatch, caps
     monkeypatch.setattr(app, "make_mock", broken)
     assert call("--mock", "--headless") == 3
     assert "格式版本不對" in capsys.readouterr().err
+
+
+@pytest.mark.parametrize("there", [True, False])
+@pytest.mark.parametrize(
+    ("error", "code"),
+    [
+        (ConfigError([Problem("讀不懂", SourceRef("設定.yaml", 3, 1))]), 2),
+        (app.Refused("這個方案不能用"), 2),
+        (OSError("磁碟滿了"), 3),
+    ],
+)
+def test_the_window_of_a_double_click_stays_after_an_error(
+    error: Exception,
+    code: int,
+    there: bool,
+    installed: Path,
+    monkeypatch: pytest.MonkeyPatch,
+    capsys: pytest.CaptureFixture[str],
+) -> None:
+    """The start menu may not even come: a mistake in 設定.yaml. Closed at once, the window would have told nothing."""
+
+    def fail(*_: object, **__: object) -> int:
+        raise error
+
+    waited: list[str] = []
+    monkeypatch.setattr("ro_agent.starter.start", fail)
+    monkeypatch.setattr(cli, "has_terminal", lambda: there)
+    monkeypatch.setattr("builtins.input", lambda prompt="": waited.append(prompt) or "")
+    assert call("--start") == code
+    assert str(error) in capsys.readouterr().err
+    assert waited == (["\n按 Enter 關閉"] if there else [])
+
+
+def test_leaving_the_menu_closes_the_window(installed: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setattr("ro_agent.starter.start", lambda *_, **__: 0)
+    monkeypatch.setattr(cli, "has_terminal", lambda: True)
+    monkeypatch.setattr("builtins.input", lambda prompt="": pytest.fail("nobody asked to stay"))
+    assert call("--start") == 0
 
 
 @pytest.mark.parametrize(("ok", "code"), [(True, 0), (False, 1)])
@@ -285,6 +419,17 @@ def test_validate(monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture
     monkeypatch.setattr(app, "make_loader", lambda _: Loader(bad))
     assert call("--validate") == 1
     assert "control/config.yaml 第 23 行第 5 欄：不可小於 0" in capsys.readouterr().out
+
+
+def test_validate_tells_how_far_it_is(monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]) -> None:
+    """Beside the result, which a program may read, and only where somebody waits for it."""
+    assert call("--validate", "--no-prefs", "--profile", "新手練功") == 0
+    quiet = capsys.readouterr()
+    assert not quiet.err
+    monkeypatch.setattr(cli, "has_terminal", lambda: True)
+    assert call("--validate", "--no-prefs", "--profile", "新手練功") == 0
+    told = capsys.readouterr()
+    assert told.out == quiet.out and "檢查中" in told.err
 
 
 def test_validate_finds_the_profiles_the_game_uses(

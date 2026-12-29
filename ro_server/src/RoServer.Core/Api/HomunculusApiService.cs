@@ -150,6 +150,22 @@ internal sealed partial class HomunculusApiService : ApiServiceBase, IHomunculus
         });
     }
 
+    // Ported from rathena src/map/script.cpp:16028-16050 (BUILDIN_FUNC(addhomintimacy)) (commit 1c33058), GPL-3.0
+    ApiResult IHomunculusApi.AddIntimacy(CallContext ctx, int delta)
+    {
+        if (Denied(ctx, "Homunculus.AddIntimacy")) return ResultCode.NotPermitted;
+        if (Subject(ctx) is not { } p) return ResultCode.NoSubject;
+        return OnMapSync(p, () =>
+        {
+            if (p.Homun is not { } hd) return ResultCode.NotFound;
+            if (delta == 0) return ApiResult.Success;
+            if (delta > 0) HomunculusPort.IncreaseIntimacy(hd, delta, _world.Data.Battle);
+            else HomunculusPort.DecreaseIntimacy(hd, -delta);
+            HomunculusPort.SendData(hd, HomunculusPort.StateIntimate);
+            return ApiResult.Success;
+        });
+    }
+
     ApiResult IHomunculusApi.SetHunger(CallContext ctx, int value)
     {
         if (Denied(ctx, "Homunculus.SetHunger")) return ResultCode.NotPermitted;

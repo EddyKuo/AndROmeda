@@ -12,7 +12,7 @@
 //   battle.cpp: SC_ORATIO 628-633 (holy damage on the target), SC_EXPIATIO 4750-4756 (DEF) and 6077-6078 (MDEF),
 //   SC_DUPLELIGHT 7388-7396 (after a melee normal attack); skill.cpp:9807-9808 (Offertorium SP cost),
 //   10343-10344 (Sacrament fixed cast time).
-// Coverage: every AB_ skill (AB_EUCHARISTICA is removed on kRO and has no class).
+// Coverage: every AB_ skill (AB_EUCHARISTICA is a passive: Status/StatusCalcPort.WeaponPassives).
 // Adoramus' modifyElement (neutral under SC_ANCILLA, adoramus.cpp:32-37) is CardinalSkills.Element.
 // Lauda Ramus' crit_atk_rate (status.cpp:4861-4862) is in ThirdJobExtras.PcBonus, Ancilla's SP regen (5317-5319) in
 // NaturalHeal.Values.

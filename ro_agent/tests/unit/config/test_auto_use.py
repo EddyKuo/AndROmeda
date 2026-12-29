@@ -11,7 +11,7 @@ from settings_folders import PRESETS
 from ro_agent.config import auto_use, book
 from ro_agent.config.catalog import JsonCatalog
 from ro_agent.config.loader import FileProfileLoader
-from ro_agent.config.models import AutoUse, ConfigFile
+from ro_agent.config.models import ACTIONS, AutoUse, ConfigFile
 from ro_agent.config.profile import ConfigError, LoadedProfile
 
 HEAD = "character: { name: 小艾 }\nincludes: [jobs/acolyte_support.yaml]\n"
@@ -158,7 +158,7 @@ def test_what_the_program_brings_can_be_switched_off_one_by_one(desk: Desk) -> N
 
 
 def test_food_that_is_found_is_left_alone_too(desk: Desk) -> None:
-    """It is eaten without a rule (265 §5.24), so the word for it goes where that is asked."""
+    """It is eaten without a rule (265 §5.25), so the word for it goes where that is asked."""
     potions = desk.load("{ never_use: 512 }").settings.items.potions
     assert potions.never_eat == [512] and potions.eat_found
     assert not desk.load("", "auto_use_defaults: false\n").settings.items.potions.eat_found
@@ -207,8 +207,9 @@ def test_a_line_that_is_off_does_nothing(desk: Desk) -> None:
         ("{ cast: 加速術 }", "cooldown_sec（隔幾秒放一次）"),
         ("{ hp_below: 40%, cast: 加速術 }", "「加速術」不會補 HP 或 SP"),
         ("{ hp_below: 40%, use: 肉, level: 3 }", "level 不能和 use 一起寫"),
+        ("{ hp_below: 40%, use: 肉, monsters: [波利] }", "monsters 不能和 use 一起寫"),
         ("{ hp_below: 40%, wenn: 3, use: 肉 }", "可以寫的有：off、hp_below"),
-        ("{ hp_belw: 40%, use: 肉 }", "您是不是指「hp_below」"),
+        ("{ hp_belw: 40%, use: 肉 }", "你是不是指「hp_below」"),
         ("{ hp_below: 40%, do: 跑 }", "只能寫 瞬移、坐下"),
         ("{ missing: 中毒, do: 坐下 }", "只能配 hp_below、sp_below、until"),
         ("{ never_use: 肉, hp_below: 3% }", "不能再寫條件：hp_below"),
@@ -228,4 +229,4 @@ def test_a_wrong_word_for_the_defaults(desk: Desk) -> None:
 
 
 def test_every_word_is_in_the_module() -> None:
-    assert set(auto_use.CALLED) | set(auto_use.ACTIONS) <= set(AutoUse.model_fields)
+    assert set(auto_use.CALLED) | set(ACTIONS) <= set(AutoUse.model_fields)

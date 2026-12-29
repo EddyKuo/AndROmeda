@@ -3,10 +3,11 @@
 from __future__ import annotations
 
 from collections import deque
-from collections.abc import Iterable
+from collections.abc import Iterable, Mapping
 from dataclasses import dataclass, replace
 
-from ro_agent.engine.types import ActionKind, Intent, Ticket, TicketState
+from ro_agent.engine.reasons import has_no_answer
+from ro_agent.engine.types import ActionKind, Intent, JsonValue, Ticket, TicketState
 
 #: These use something up. Each group has one lock, held until its ticket is final (266 §7.4).
 _LOCK_GROUPS: dict[ActionKind, str] = {
@@ -14,6 +15,9 @@ _LOCK_GROUPS: dict[ActionKind, str] = {
     ActionKind.SHOP_BUY: "trade",
     ActionKind.SHOP_SELL: "trade",
     ActionKind.REPAIR: "trade",
+    ActionKind.REFINE_DO: "trade",
+    ActionKind.BARTER_BUY: "trade",
+    ActionKind.CARD_INSERT: "goods",
     ActionKind.BANK_DEPOSIT: "trade",
     ActionKind.BANK_WITHDRAW: "trade",
     ActionKind.STORAGE_PUT: "goods",
@@ -30,6 +34,18 @@ _LOCK_GROUPS: dict[ActionKind, str] = {
     ActionKind.ALLOCATE_STAT: "stat",
     ActionKind.ALLOCATE_SKILL: "skill_point",
 }
+#: What is paid once more when it is asked for once more. The others go by what is there: what has been sold or put away
+#: is not in the bag to be sold twice, and what is mended is not broken.
+PAID = frozenset(
+    {
+        ActionKind.SHOP_BUY,
+        ActionKind.BARTER_BUY,
+        ActionKind.REFINE_DO,
+        ActionKind.NAVIGATE,
+        ActionKind.BANK_DEPOSIT,
+        ActionKind.BANK_WITHDRAW,
+    }
+)
 _ORDER = {
     TicketState.PROPOSED: 0,
     TicketState.QUEUED: 1,
@@ -56,6 +72,20 @@ def lock_group(wanted: Intent | Ticket) -> str | None:
         most = wanted.args.get("max_zeny", 0)
         return "trade" if isinstance(most, int) and most > 0 else None
     return _LOCK_GROUPS.get(wanted.kind)
+
+
+def pays_again(wanted: Intent, lost: Ticket) -> bool:
+    """Whether this may be paid for already by the other: for one of the same things, or to the same place."""
+    if wanted.kind is not lost.kind or wanted.kind not in PAID or lock_group(wanted) is None:
+        return False
+    mine, theirs = _about(wanted.args), _about(lost.args)
+    return not mine or not theirs or bool(mine & theirs)
+
+
+def _about(args: Mapping[str, JsonValue]) -> set[JsonValue]:
+    rows = args.get("items") or args.get("rows")
+    named = [row for row in (rows if isinstance(rows, list | tuple) else (args,)) if isinstance(row, Mapping)]
+    return {what for row in named if isinstance(what := row.get("item_id", row.get("map")), int | str)}
 
 
 # Spell Fist (SO_SPELLFIST) is for the time while a bolt is being cast, and ends that cast.
@@ -106,11 +136,14 @@ class TicketBook:
         return sum(1 for t in self._open.values() if lock_group(t) is not None and t.state is TicketState.UNKNOWN)
 
     def blocked(self, intent: Intent) -> Ticket | None:
-        """The open ticket that keeps this intent from being sent."""
+        """The open ticket that keeps this intent from being sent. One that nobody will ever answer for keeps back only
+        what may be paid for by it already: there is nobody left who would mind the rest."""
         group = lock_group(intent)
         for ticket in self._open.values():
             if group is not None:
-                if lock_group(ticket) == group and not _goes_into(intent, ticket):
+                held = lock_group(ticket) == group and not _goes_into(intent, ticket)
+                free = group in ("trade", "goods") and has_no_answer(ticket.reason) and not pays_again(intent, ticket)
+                if held and not free:
                     return ticket
             elif (
                 ticket.kind is intent.kind
@@ -174,6 +207,17 @@ class TicketBook:
                 del self._open[ticket.operation_id]
                 self._finish(ticket)
         return changes
+
+    def close(self, operation_id: str, done: bool) -> list[TicketChange]:
+        """Its answer can never come, and what became of it has been seen in the game: its lock is let go."""
+        ticket = self._open.get(operation_id)
+        if ticket is None or ticket.state not in _LOST:
+            return []
+        state, reason = (TicketState.CONFIRMED, "Reconciled") if done else (TicketState.REJECTED, "NoEffect")
+        over = replace(ticket, state=state, reason=reason, updated_ms=self._now_ms)
+        del self._open[operation_id]
+        self._finish(over)
+        return [TicketChange(ticket.state, over)]
 
     def _finish(self, ticket: Ticket) -> None:
         self._recent.append(ticket)

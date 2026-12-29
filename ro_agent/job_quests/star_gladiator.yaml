@@ -63,8 +63,8 @@ steps:
   - item: 997
     count: 29
     from: &sleeper
-    - {monster: 1386, name: 沙妖, map: yuno_fild02, amount: 185, chance_pct: 12.5, level: 81, hp: 4505}
-    - {monster: 1386, name: 沙妖, map: yuno_fild06, amount: 117, chance_pct: 12.5, level: 81, hp: 4505}
+    # yuno_fild02、06 沙妖多，但是會主動圍上來：跆拳 99 在 02 死了好幾次（2026-12-29 實測）。09 只有 42 隻，安全。
+    - {monster: 1386, name: 沙妖, map: yuno_fild09, amount: 42, chance_pct: 12.5, level: 81, hp: 4505}
 - when: {quest: 7008, lacks: {996: 1}, has: {997: 13}}
   do: talk
   npc: *trader
@@ -109,11 +109,13 @@ steps:
   - {item: 997, count: 1, from: *sleeper}
   - item: 1001   # 星星粉末
     count: 1
+    shop: {name: 鍊金術師艾爾, map: paramk, x: 80, y: 104, menu: 2, market: true}
     from:
     - {monster: 1165, name: 泥人, map: moc_fild16, amount: 130, chance_pct: 1, level: 61, hp: 2324}
     - {monster: 1165, name: 泥人, map: moc_fild17, amount: 39, chance_pct: 1, level: 61, hp: 2324}
   - item: 1000   # 星星碎片
     count: 1
+    shop: {name: 鍊金術師艾爾, map: paramk, x: 80, y: 104, menu: 2, market: true}
     from:
     - {monster: 1404, name: 米雅畢, map: ama_dun01, amount: 91, chance_pct: 6.25, level: 85, hp: 5083}
     - {monster: 1278, name: 鐘乳巨石怪, map: beach_dun2, amount: 65, chance_pct: 1.25, level: 68, hp: 2817}

@@ -64,11 +64,30 @@ def test_potions_when_sitting_is_switched_off() -> None:
     assert leaves(risen.at(2_000, 610))
 
 
+@pytest.mark.parametrize("reason", ["Dead", "StaleEpoch: mapEpoch is 157", "StaleRevision"])
+def test_a_potion_that_came_to_nothing_as_we_died_is_drunk_after_it(reason: str) -> None:
+    """Seen live: the potion of the last moment was refused, for its drinker was dead. It was left alone for two
+    seconds, "nothing to drink" ended the healing, and with forty potions a wanderer went back with 2 HP, to die."""
+    risen = Risen(RED_BELOW, bag=(item(RED, 40),))
+    asked = ticket(ActionKind.USE_ITEM, TicketState.REJECTED, "u-1", 0, item_id=RED, index=RED, amount=1)
+    decision = risen.at(200, tickets=(*risen.first["tickets"], replace(asked, reason=reason)))
+    assert kind(decision) is ActionKind.USE_ITEM and args(decision)["item_id"] == RED
+
+
+def test_a_potion_voided_just_now_is_waited_for() -> None:
+    risen = Risen(RED_BELOW, bag=(item(RED, 40),))
+    voided = ticket(ActionKind.USE_ITEM, TicketState.REJECTED, "u-1", 150, item_id=RED, index=RED, amount=1)
+    first = risen.at(200, tickets=(*risen.first["tickets"], replace(voided, reason="StaleEpoch: mapEpoch is 157")))
+    assert first.intent is None and first.halt is None
+    assert args(risen.at(400))["item_id"] == RED
+
+
 def test_our_own_healing_goes_first() -> None:
     risen = Risen({**SIT, **RED_BELOW, **HEALS}, bag=(item(RED, 10),), skills=(SPELL,))
-    assert kind(risen.at(200)) is ActionKind.CAST_UNIT
+    heals = risen.at(200)
+    done = ticket(kind(heals), TicketState.CONFIRMED, "h-1", 200, **args(heals))
     # The next one is not ready yet: no potion and no sitting down for that moment.
-    soon = risen.at(700, 200, {"global_ready_at_ms": 1_200})
+    soon = risen.at(700, 200, {"global_ready_at_ms": 1_200}, tickets=(done,))
     assert soon.intent is None and soon.halt is None
     assert kind(risen.at(1_300, 200)) is ActionKind.CAST_UNIT
 

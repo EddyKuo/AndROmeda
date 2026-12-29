@@ -136,16 +136,26 @@ public sealed class M5Tests(ServerFixture f)
             await Task.Delay(150); // item_use_interval
             return done();
         }
+        // Delay: 3 seconds, kept as SC_ALL_RIDING_REUSE_LIMIT (pc_itemcd_check, pc.cpp:14773-14783)
+        var reuse = f.Server.World.Data.StatusChanges.IdOf("SC_ALL_RIDING_REUSE_LIMIT");
+        async Task ReinsReady()
+        {
+            for (var i = 0; i < 100 && live.Sc.Has(reuse); i++) await Task.Delay(50);
+            Assert.False(live.Sc.Has(reuse));
+        }
         await Gm($"@item {reins}");
         Assert.Equal(Core.Status.Sc.AllRiding, f.Server.World.Data.StatusChanges.IdOf("SC_ALL_RIDING"));
         var onFoot = live.Status.Speed;
         Assert.True(await Use(reins, Mounted));
         Assert.Equal(onFoot * 75 / 100, live.Status.Speed); // rental_mount_speed_boost 25
         Assert.Equal(1, f.Server.Api.Player.GetDetail(ctx, cid).Value!.Items.Single(i => i.ItemId == reins).Amount);
+        Assert.True(live.Sc.Has(reuse));
+        await ReinsReady();
         Assert.True(await Use(reins, () => !Mounted()));
         Assert.Equal(onFoot, live.Status.Speed);
         Index(reins); // still there
 
+        await ReinsReady();
         live.SkillState.Sitting = true; // pc_useitem: not while sitting
         Assert.False(await Use(reins, Mounted));
         live.SkillState.Sitting = false;

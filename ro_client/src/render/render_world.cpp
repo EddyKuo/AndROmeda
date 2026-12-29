@@ -1,6 +1,7 @@
 // Draw phases 1-5: map, billboards, carts, units, water (docs/9-archive/94-client-features/refactor.md).
 // Moved out of main.cpp run() (refactor stages A and D).
 #include "app/client_app.hpp"
+#include "locale/fallback_names.hpp"
 #include "app/offline_hero.hpp"
 #include "app/hd_pack.hpp"
 #include "world/scene_ticks.hpp"
@@ -117,7 +118,7 @@ void ClientApp::collect_billboards() {
     // --gr2-preview (318-gr2.md): offline units with a job's Granny model, the marker when it has none.
     if (!online && db) {
         for (auto& [unit, job] : gr2_preview_units) {
-            billboards.push_back({depth_of(unit), &unit, nullptr, &monster_marker, 0, false, "job " + std::to_string(job),
+            billboards.push_back({depth_of(unit), &unit, nullptr, &monster_marker, 0, false, fallback_names::job(std::uint32_t(job)),
                                   monster_color, 0, 0, false, 0, false, false, false,
                                   unit_models.get(*db, files, job).get()});
         }
@@ -149,7 +150,7 @@ void ClientApp::collect_billboards() {
             if (nothing) model = nullptr;
             // A dead monster fades without its name and HP bar (unit_labels.hpp);
             // a warp shows no name (EntityControl.js onMouseOver).
-            const bool labels = unit_labels::shown(kind == UnitKind::player, actor.remove_in_ms >= 0) &&
+            const bool labels = unit_labels::shown(kind == UnitKind::player, actor.remove_in_ms >= 0) && !actor.helper &&
                                 (actor.player_body || invisible_units::shows_name(job));
             billboards.push_back({depth_of(actor.motion), &actor.motion, nothing ? nullptr : actor.doll.get(),
                                   actor.doll || nothing ? nullptr : image, actor.info.head_direction, actor.player_body,
@@ -157,7 +158,7 @@ void ClientApp::collect_billboards() {
                                   labels ? actor.info.hp : 0, labels ? actor.info.max_hp : 0, false, id,
                                   kind == UnitKind::monster, false,
                                   kind == UnitKind::npc || kind == UnitKind::npc2, // live-verify2: npc2 talks too
-                                  model, labels && kind == UnitKind::monster ? std::uint32_t(job) : 0u});
+                                  model, labels && kind == UnitKind::monster ? std::uint32_t(job) : 0u, &actor.doll});
         }
         // Items: name and amount above them; no sprite draws a marker.
         const ro::Rgba item_color{255, 235, 160, 255};
@@ -166,7 +167,7 @@ void ClientApp::collect_billboards() {
                 item.name + (item.info.amount > 1 ? " x" + std::to_string(item.info.amount) : std::string{});
             billboards.push_back({depth_of(item.spot), &item.spot, item.doll.get(),
                                   item.doll ? nullptr : &npc_marker, 0, false, label, item_color, 0, 0, false, id,
-                                  false, true});
+                                  false, true, false, nullptr, 0, &item.doll});
         }
     }
     std::ranges::sort(billboards, {}, &Billboard::depth); // eye space looks down -Z: far first
@@ -332,7 +333,7 @@ void ClientApp::render_units() {
             game_windows.settings.shadows && !board.item);
         const auto drawn = board.model ? draw_unit_model(*board.model, *board.who, tint) // 318-gr2.md
                            : board.art ? draw_doll(*board.art, *board.who, board.head_direction, board.player_body,
-                                                   tint, still, body_unit)
+                                                   tint, still, body_unit, board.shared)
                            : board.image ? draw_marker(*board.image, *board.who)
                                          : Drawn{invisible_units::default_pick.origin_x, invisible_units::default_pick.origin_y,
                                                  invisible_units::default_pick.width,
@@ -391,7 +392,7 @@ void ClientApp::render_units() {
         const auto& who = *board.who;
         // target-snap: a sprite's box comes from its standing frame, so it
         // does not jump with the walk / attack frames (target_snap.hpp).
-        const Drawn box = board.art && !board.model ? idle_frame(*board.art, who, board.player_body, board.id) : drawn;
+        const Drawn box = board.art && !board.model ? idle_frame(*board.art, who, board.player_body, board.id, board.shared) : drawn;
         const float feet_y = world.map->altitude.height_at(who.x, who.z).value_or(0);
         const auto eye = transform(camera.view, {float(who.x), feet_y, float(who.z), 1});
         const auto top_left = to_screen({eye[0] - float(box.origin_x) * sprite_scale,
@@ -418,6 +419,7 @@ void ClientApp::render_units() {
     }
     idle_frames.sweep(); // target-snap: forget units no longer drawn
     held_heights.sweep(); // float57
+    doll_pictures.trim();
     draw_cart();
 }
 
@@ -449,7 +451,7 @@ void ClientApp::apply_tint(ro::RasterImage& image, const Tint& tint) {
     }
 }
 
-auto ClientApp::draw_doll(const ro::ResolvedAppearance& art, const Character& who, unsigned head_direction, bool player_body, const Tint& tint, bool still, std::uint32_t unit) -> Drawn {
+auto ClientApp::draw_doll(const ro::ResolvedAppearance& art, const Character& who, unsigned head_direction, bool player_body, const Tint& tint, bool still, std::uint32_t unit, const DollPictures::Doll* shared) -> Drawn {
     const double body_now = scene_clock::now_ms();
     ro::DollPose pose;
     pose.base_action = who.walking() ? 1 : who.sitting && player_body ? 2 : 0;
@@ -512,12 +514,19 @@ auto ClientApp::draw_doll(const ro::ResolvedAppearance& art, const Character& wh
     // smooth58: with sprite smoothing the scaled / turned ACT layers (often
     // headgear, weapons, mounts) are sampled bilinearly as they are composed,
     // not only the finished frame on the GPU (sprite_filter.hpp).
-    auto image = ro::rasterize(
-        commands,
-        [&](std::uint32_t asset) -> const ro::Sprite* {
-            return asset < art.assets.size() ? &art.assets[asset].sprite : nullptr;
-        },
-        sprite_filter::smooth() ? ro::RasterSampling::smooth : ro::RasterSampling::nearest);
+    const auto sampling = sprite_filter::smooth() ? ro::RasterSampling::smooth : ro::RasterSampling::nearest;
+    ro::RasterImage own; // this unit's alone, or its painted copy of the shared one
+    const auto* picture = &own;
+    if (shared && *shared) {
+        picture = &doll_pictures.get(*shared, commands, sampling);
+    } else {
+        own = ro::rasterize(
+            commands,
+            [&](std::uint32_t asset) -> const ro::Sprite* {
+                return asset < art.assets.size() ? &art.assets[asset].sprite : nullptr;
+            },
+            sampling);
+    }
     const float feet_y = world.map->altitude.height_at(who.x, who.z).value_or(0);
     // Halo, after-images, glow copy and split images, and the body's
     // size and added light (body_effects.cpp).
@@ -544,7 +553,7 @@ auto ClientApp::draw_doll(const ro::ResolvedAppearance& art, const Character& wh
         // Blur type 5 snapshots on attacks: the attack actions this
         // client plays (players 5, others 2; Character::Act).
         const bool attacking = shown && !who.dead() && pose.base_action == (player_body ? 5u : 2u);
-        BodyEffects::Sprite body{image, feet, body_scale, tint, who.walking()};
+        BodyEffects::Sprite body{*picture, feet, body_scale, tint, who.walking()};
         body.attacking = attacking;
         body.statuses = body_statuses;
         body.direction = who.direction; // status-fx: Kagemusya's copies stand behind it
@@ -556,16 +565,28 @@ auto ClientApp::draw_doll(const ro::ResolvedAppearance& art, const Character& wh
     // effects drawn in code give the unit (the hero offline too).
     const std::uint32_t procedural_unit = unit ? unit : !online && &who == &hero ? procedural_hero : 0u;
     std::optional<ro::RasterImage> plain;
+    bool painted = false;
     if (procedural_unit) {
         const auto glow = procedural_fx.glow(procedural_unit, body_now);
-        if (glow.flags || glow.squash || glow.shaking) plain = image; // fx-rest: the shake
+        if (glow.flags || glow.squash || glow.shaking) plain = *picture; // fx-rest: the shake
+        painted = glow.tint || glow.alpha;
     }
-    apply_tint(image, tint);
-    procedural_body_tint(procedural_unit, image, body_now);
+    // A body that fades away has another opacity in every picture. The renderer
+    // gets it with the draw: in the pixels it made a new image, and so a new
+    // texture, of each dead monster every time (60 of them: 120 ms a picture).
+    const bool opacity_drawn = tint[3] < 1 && !plain && !func_effects.body().adds(unit, body_now);
+    const Tint paint = opacity_drawn ? Tint{tint[0], tint[1], tint[2], 1} : tint;
+    if (painted || paint != Tint{1, 1, 1, 1}) {
+        if (picture != &own) own = *picture, picture = &own;
+        apply_tint(own, paint);
+        procedural_body_tint(procedural_unit, own, body_now);
+    }
+    const auto& image = *picture;
     if (tint[3] > 0 &&
         !func_effects.body().draw_added(unit, {image, feet, body_scale}, camera.projection, camera.view, body_now) &&
         !(plain && draw_procedural_body(procedural_unit, player_body, image, feet, body_scale, body_now))) {
-        world.renderer->draw_billboard(camera.projection, camera.view, feet, image, body_scale);
+        world.renderer->draw_billboard(camera.projection, camera.view, feet, image, body_scale,
+                                       opacity_drawn ? tint[3] : 1.f);
     }
     if (tint[3] > 0 && plain) draw_procedural_copies(procedural_unit, player_body, *plain, feet, body_scale, body_now);
     return Drawn{image.origin_x, image.origin_y, image.image.width, image.image.height};

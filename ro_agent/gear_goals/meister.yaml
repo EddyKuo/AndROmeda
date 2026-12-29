@@ -1,0 +1,179 @@
+# 鐵匠到機甲神匠。格式見 README.md。怎麼選的、每件差多少，見 docs/2-dev/28-agent-testing/results/career-smith.md
+career: 機甲神匠
+shared:                   # shared/ 裡大家共用的目標
+  - noblesse_attack
+  - zombie_hat
+  - illusion_ring
+goals:
+  # 武器。鐵匠拿鈍器和斧頭都能放速度激發，鈍器揮得比較快
+  - from: 26
+    until: 59
+    slot: right_hand
+    item: 16004         # P.鐵錘Ⅰ
+    get:
+      - { quest: 伊甸園訓練二 征服殭屍洞 }
+    why: 免費，單手攻擊 142。商人拿它比 55,000 的雙手斧（185）每秒只少一成，還能拿盾
+  - from: 40
+    slot: right_hand
+    item: 16005         # P.鐵錘 Ⅱ
+    get:
+      - { quest: 伊甸園訓練三 征服獸人村 }
+    why: 免費，單手攻擊 163，每秒傷害跟雙手斧一樣
+  - from: 60
+    slot: right_hand
+    item: 16014         # P.鐵鎚Ⅲ
+    get:
+      - { quest: 高階訓練 克魔島 }
+    why: 免費，單手攻擊 172，鐵匠 70 級每秒傷害比雙手斧多 9%
+  - from: 26
+    until: 94
+    slot: left_hand
+    item: 2103          # 圓盾
+    get:
+      - { buy: true, zeny: 15000 }
+    why: 14,000 就有防禦 40，拿單手鐵錘才裝得上
+  - from: 100
+    slot: right_hand
+    item: 28106         # 緋紅色雙手斧[2]
+    refine: 7
+    cards: [4092, 4092]   # 邪骸礦工卡片
+    get:
+      - { drop: 2353, map: moc_prydn1, most_hours: 10 }
+      - { drop: [2767, 1310], map: gl_dun02, most_hours: 10 }
+      - { drop: 1135, map: ra_fild05, most_hours: 10 }
+    card_from:
+      - { drop: 1169, map: mjo_dun03, from: 145, most_hours: 60 }
+    why: 攻擊 200，70 級以後每 10 級 +5，精煉再加「精煉值的平方」，有兩個洞，不會壞。+5 在 100 級比雙手斧多 12%，150 級多 14%。掉 0.5%，1 倍平均打 1～7 小時，金字塔地下夢魘的米洛斯-夢魘也掉，在那裡練就會有。三轉的斧頭技能要拿斧頭，只有礦工十字鎬（攻擊 300）再多 10%，但那把掉 0.01%，1 倍要打 50～95 小時（docs/5-research/506）。145 級起兩個洞各插一張邪骸礦工卡片：每張對中型怪傷害 +15%、攻擊 +5，會自己去妙勒尼廢礦 3 樓打，1 倍平均一張 35 小時上下，之後到 200 級傷害共多兩成
+  - from: 170
+    slot: right_hand
+    item: 1326          # 幻影血腥戰斧[2]
+    styles: [斧頭, 手推車]
+    refine: 4
+    cards: [4092, 4092]   # 邪骸礦工卡片
+    get:
+      - { drop: 3802, map: tur_d03_i, most_hours: 80 }
+    card_from:
+      - { drop: 1169, map: mjo_dun03, from: 145, most_hours: 60 }
+    why: "斧頭龍捲風和飛斧投擲各 +100%，+4 就比緋紅色雙手斧多 59%（斧頭）、42%（手推車），單手還能拿盾。1 倍平均要 200～390 小時，不祥岩石龜掉 0.025%，死寂良龜村一張圖 40 隻：打得快的人才會專程去，其他人在那裡練級時掉了就換上（ro-agent 的傷害算式和 1 倍時數，見 docs/5-research/506；rAthena item_db_equip.yml、mob_db.yml）"
+  - from: 99
+    slot: right_hand
+    item: 1360          # 雙手斧[1]
+    refine: 5
+    get:
+      - { buy: true, zeny: 60000 }
+    why: 三轉的斧頭技能一定要拿斧頭，55,000 Zeny 在克魔島就買得到。+5 以內不會壞，比沒精煉多 7%；等打到緋紅色雙手斧再換
+
+  # 防具。伊甸園的都是任務送的
+  - from: 12
+    slot: armor
+    item: 15009         # 伊甸園制服I
+    get:
+      - { quest: 伊甸園訓練一 征服沙漠 }
+    why: 免費，防禦 35，HP +100。商店同級的要 10,000 到 48,000（rAthena item_db_equip.yml、npc/merchants/shops.txt）
+  - from: 12
+    slot: shoes
+    item: 2456          # 伊甸園短靴I
+    get:
+      - { quest: 伊甸園訓練一 征服沙漠 }
+    why: 同一個任務給的，防禦 14
+  - from: 12
+    slot: garment
+    item: 2560          # 伊甸園斗篷
+    get:
+      - { quest: 伊甸園訓練一 征服沙漠 }
+    why: 同一個任務給的，防禦 14，無屬性傷害 -10%，一直到 60 級都不用換
+  - from: 12
+    slot: head_top
+    item: 5583          # 伊甸園圓帽
+    get:
+      - { quest: 伊甸園訓練一 征服沙漠 }
+    why: 同一個任務給的，防禦 5
+  - from: 26
+    slot: armor
+    item: 15010         # 伊甸園制服Ⅱ
+    get:
+      - { quest: 伊甸園訓練二 征服殭屍洞 }
+    why: 免費，防禦 46，HP +200。二轉前後最缺錢，不用花 65,000 買鋼鐵鎖子甲
+  - from: 26
+    slot: shoes
+    item: 2457          # 伊甸園短靴 Ⅱ
+    get:
+      - { quest: 伊甸園訓練二 征服殭屍洞 }
+    why: 同一個任務給的，防禦 16，跟 18,000 的戰士長靴一樣
+  - from: 40
+    slot: armor
+    item: 15011         # 伊甸園制服 Ⅲ
+    get:
+      - { quest: 伊甸園訓練三 征服獸人村 }
+    why: 免費，防禦 58，HP +300，MDEF +5，比店裡最好的鋼鐵鎖子甲還好
+  - from: 40
+    slot: shoes
+    item: 2458          # 伊甸園短靴 Ⅲ
+    get:
+      - { quest: 伊甸園訓練三 征服獸人村 }
+    why: 同一個任務給的，防禦 18
+  - from: 60
+    slot: armor
+    item: 15031         # 伊甸園 制服Ⅳ
+    get:
+      - { quest: 高階訓練 克魔島 }
+    why: 免費，防禦 70，HP +500，STR、DEX 各 +1。一直穿到 175 級，中間打得到的都沒有比較好，除了 MVP 和小王
+  - from: 60
+    slot: shoes
+    item: 2473          # 伊甸園短靴Ⅳ
+    get:
+      - { quest: 高階訓練 克魔島 }
+    why: 同一個任務給的，防禦 20，AGI、VIT 各 +1，HP 回復 +28%
+  - from: 60
+    slot: garment
+    item: 2571          # 伊甸園斗篷Ⅱ
+    get:
+      - { quest: 高階訓練 克魔島 }
+    why: 同一個任務給的，防禦 18，閃避 +12，無屬性傷害 -10%
+  - from: 60
+    slot: head_top
+    item: 18514         # 伊甸園圓帽Ⅱ[1]
+    get:
+      - { quest: 高階訓練 克魔島 }
+    why: 同一個任務給的，有洞，普攻時會多 10 點攻擊
+  - from: 185
+    slot: armor
+    item: 15379         # 熔岩獸皮外套[1]
+    refine: 7
+    get:
+      - { drop: 20372, map: mag_dun03, most_hours: 6 }
+    why: 攻擊 +100，精煉 +7 再 +50。175 級就能穿，晚一點才去是因為那裡的怪 171 到 179 級（rAthena item_db_equip.yml、mob_db.yml）
+  - from: 185
+    slot: shoes
+    item: 22199         # 熔岩獸皮長靴[1]
+    refine: 7
+    get:
+      - { drop: 20378, map: mag_dun03, most_hours: 6 }
+    why: 防禦 50，攻擊 +2%，精煉 +7 再加攻擊 25
+  - from: 185
+    slot: garment
+    item: 20935         # 熔岩獸皮斗篷[1]
+    refine: 7
+    get:
+      - { drop: 20373, map: mag_dun03, most_hours: 6 }
+    why: 防禦 50，命中 +10。跟衣服、鞋子在同一張圖打
+
+  # ---- 100 級起：貴族鎧甲，其他幾件在 shared/ ----
+  - from: 100
+    slot: armor
+    item: 450028         # 貴族戰斧颶風鎧甲[1]
+    styles: [斧頭, 手推車]
+    refine: 4
+    cards: [4031]         # 大嘴鳥卡片：HP 多 10%，練功時撿到才插
+    get:
+      - { barter: 貴族裝備 }
+    why: 防禦 70、攻擊 +50；伊甸園制服Ⅳ 防禦 70，不加攻擊（rAthena db/re/item_db_equip.yml，讀 2026-12-29）
+  - from: 100
+    slot: armor
+    item: 450029         # 貴族火神砲鎧甲[1]
+    styles: [機甲]
+    refine: 4
+    cards: [4031]         # 大嘴鳥卡片：HP 多 10%，練功時撿到才插
+    get:
+      - { barter: 貴族裝備 }
+    why: 防禦 70、攻擊 +50；伊甸園制服Ⅳ 防禦 70，不加攻擊（rAthena db/re/item_db_equip.yml，讀 2026-12-29）

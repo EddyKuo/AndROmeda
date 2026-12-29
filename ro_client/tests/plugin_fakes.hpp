@@ -196,7 +196,7 @@ inline const std::vector<std::string>& everything() {
     static const std::vector<std::string> list{
         "read.self", "read.world", "read.bag", "read.skills", "read.party", "query.catalog", "query.path", "ui.panel", "ui.map_overlay", "command.local", "input.binding",
         "store.own", "control.acquire", "act.session.login", "act.char.select", "act.char.create", "act.move", "act.attack", "act.skill", "act.item", "act.pickup", "act.equip",
-        "act.companion", "act.party", "act.navigate", "act.dialog", "act.shop.buy", "act.shop.sell", "act.shop.repair", "act.storage.deposit", "act.storage.withdraw", "act.allocate.stat",
+        "act.companion", "act.party", "act.navigate", "act.dialog", "act.shop.buy", "act.shop.sell", "act.shop.repair", "act.refine", "act.storage.deposit", "act.storage.withdraw", "act.allocate.stat",
         "act.allocate.skill"};
     return list;
 }

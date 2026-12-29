@@ -1,0 +1,22 @@
+# 天津忍者村的工匠卡依巴拉：30 個鋼鐵、10 顆天藍寶石加 48,000 Zeny 打一把利劍（水屬性，ATK 95，一個洞）。只幫忍者系做。
+# 天藍寶石有店賣，10 顆 60,000；錢不夠才去打。
+name: 忍者村的利劍
+item: 13012
+zeny: 48000
+jobs: [Ninja]
+base_level: 40
+script: npc/quests/ninja_quests.txt
+steps:
+- when: {has: {999: 30, 720: 10}}
+  do: talk
+  npc: {map: que_ng, x: 72, y: 34}
+  nearest_town: einbroch
+  cost: 48000
+  answers:
+  - {zh: 利劍, en: Murasame}
+  - {zh: 好！我要一把！, en: Yes! I want one!}
+- when: {}
+  do: gather
+  items:
+  - {item: 999, count: 30}  # 鋼鐵
+  - {item: 720, count: 10}  # 天藍寶石

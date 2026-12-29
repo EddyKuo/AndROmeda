@@ -38,6 +38,23 @@ public sealed class RuneKnightSkillTests
         env.Run(() => SkillImpls.Get(skillId)!.CastEndNoDamageId(env.Map, p, target, lv, env.Clock.NowMs, 0));
 
     [Fact]
+    public void LuxAnimaEndsTheStatusesWithItsFlag() // luxanima.cpp:15, status_change_clear_buffs(target, SCCB_LUXANIMA)
+    {
+        var env = new SkillEnv();
+        var p = RuneKnight(env, 10, 10);
+        var (poison, bless) = (env.Data.StatusChanges.IdOf("SC_TOXIN"), Sc.Blessing);
+        env.Run(() =>
+        {
+            StatusChange.Start(env.Map, p, p, poison, 10000, 1, 0, 0, 0, 60_000, ScStart.NoAvoid);
+            StatusChange.ScStart1(env.Map, p, p, bless, 100, 10, 60_000);
+        });
+        Assert.True(p.Sc.Has(poison));
+        Cast(env, p, p, RuneKnightSkills.RK_LUXANIMA);
+        Assert.False(p.Sc.Has(poison)); // RemoveOnLuxAnima
+        Assert.True(p.Sc.Has(bless));
+    }
+
+    [Fact]
     public void RuneSkillsNeedRuneMasteryAndGiantGrowthAddsStr()
     {
         var env = new SkillEnv();

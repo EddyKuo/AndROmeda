@@ -8,19 +8,17 @@ from itertools import pairwise
 from typing import Any
 
 import pytest
+from long_runs import SELLS, SHOP, endless, light, play
 from test_town_jobs import novice, refuses
 from test_town_trip import QUEST, finished_quest, renamed_kafra
 from town_fakes import Town
 
 from ro_agent.behavior.town.state import Trip
-from ro_agent.config.models import Supply
-from ro_agent.config.profile import LoadedProfile
-from ro_agent.engine.types import ActionKind, Intent, RunState
+from ro_agent.engine.types import ActionKind, Intent
 from ro_agent.sources.mock_town import (
     ARROW,
     BOW,
     FIELD,
-    GLASS,
     INDOORS,
     JELLOPY,
     RED_POTION,
@@ -38,46 +36,6 @@ from ro_agent.sources.mock_town import (
     new_item,
     warper,
 )
-
-SHOP = f"{INDOORS} 126 76"
-ARROWS = {"箭矢": {"min": 150, "keep": 1500, "buy_to": 1500}}
-SELLS = ["傑勒比結晶"]
-
-
-def endless(items: dict[str, Any] | None = None, **config: Any) -> LoadedProfile:
-    town = {
-        "goods": {SHOP: {RED_POTION: 10, WHITE_POTION: 1200, ARROW: 1}},
-        "min_zeny_reserve": 0,
-        **config.pop("town_service", {}),
-    }
-    wanted = items or {"supplies": ARROWS, "potions": {"enabled": True}, "sell_whitelist": SELLS}
-    drinks = [{"item": "白色藥水", "hp_below": "55%"}, {"item": "紅色藥水", "hp_below": "70%"}]
-    sits = {"enabled": True, "hp_enter": "45%", "hp_exit": "85%", "only_when_needed": True}
-    safety = {"keep_going": True, "on_death": "respawn"}
-    return demo_profile(
-        wanted, town_service=town, recovery_items=drinks, sit_auto=sits, safety=safety, mode="active", **config
-    )
-
-
-def light(world: TownWorld) -> None:
-    world._take(JELLOPY, 279)
-    world.me = replace(world.me, weight=2_000)
-
-
-async def play(town: Town, minutes: float, tick: Callable[[int], None] | None = None) -> int:
-    """So long, whatever happens. How many monsters fell in the last half of it."""
-    start, kills = None, []
-    while start is None or town.tape.frames[-1].now_ms - start < minutes * 60_000:
-        # The mock stands still while the run is paused; a game does not.
-        town.source.set_running(True)
-        await town.controller.step()
-        if not town.tape.frames:
-            continue
-        start = town.tape.frames[-1].now_ms if start is None else start
-        kills.append(town.controller.view().stats.kills)
-        if tick is not None:
-            tick(town.tape.frames[-1].now_ms - start)
-    return kills[-1] - kills[len(kills) // 2]
 
 
 def trips(town: Town) -> int:
@@ -145,7 +103,7 @@ async def test_saved_where_no_kafra_changes_it_there_still_is_a_way_home(on_foot
 async def test_broken_armour_without_the_money_does_not_end_the_hunt() -> None:
     def torn(world: TownWorld) -> None:
         light(world)
-        world.bag.append(new_item(50, SPARE_BOW, 1, damaged=True, wear_slots=16, equip_slots=0))
+        world.bag.append(new_item(50, SPARE_BOW, 1, damaged=True, fits_in=16, worn_in=0))
         world.me = replace(world.me, zeny=3_000)
 
     town = await Town(torn, profile=endless()).begin()
@@ -172,8 +130,6 @@ def heavy(arrows: bool) -> Callable[[TownWorld], None]:
     return change
 
 
-# Without this the storage stays closed too.
-STORAGE_FEE = 60
 HALF_FULL = {"return_weight_pct": 50, "resume_weight_pct": 45}
 
 
@@ -190,6 +146,52 @@ async def test_weight_that_stays_does_not_bring_us_home_over_and_over() -> None:
     town = await Town(heavy(arrows=True), profile=endless(town_service=HALF_FULL)).begin()
     assert await play(town, 10) > 100, town.why
     assert trips(town) <= 3
+
+
+def _torn(world: TownWorld) -> None:
+    """Broken armour, and too little money to have it repaired."""
+    light(world)
+    world.bag.append(new_item(50, SPARE_BOW, 1, damaged=True, fits_in=16, worn_in=0))
+    world.me = replace(world.me, zeny=3_000)
+
+
+async def _back_without_a_potion(change: Callable[[TownWorld], None], put_off: str, least: int) -> Town:
+    """In the field after a trip that did not mend ``put_off``, and nothing is left to drink."""
+    supplies = {"箭矢": {"min": 150, "keep": 900, "buy_to": 900}, "白色藥水": {"min": least, "keep": 2, "buy_to": 2}}
+    items = {"supplies": supplies, "sell_whitelist": SELLS}
+    town = await Town(change, profile=endless(items, town_service=HALF_FULL | {"save_map": TOWN})).begin()
+    world, memory = town.world, town.controller._planner._memory.town  # type: ignore[attr-defined]
+    await town.until(lambda: memory.trip is None and memory.last_trip is not None and world.me.map == FIELD)
+    assert put_off in memory.unmended.of
+    world._take(WHITE_POTION, world.has(WHITE_POTION))
+    return town
+
+
+async def test_weight_that_stays_does_not_hide_that_the_potions_are_gone() -> None:
+    """With new loot in the bag nobody asked for them behind it: it fought without one for 281 seconds."""
+    town = await _back_without_a_potion(heavy(arrows=True), "overweight", 1)
+    world, since, seen = town.world, town.world.now_ms, len(town.tape.frames)
+    world.give(JELLOPY, 200)
+    await town.until(lambda: world.me.map == FIELD and world.has(WHITE_POTION) > 0)
+    assert world.now_ms - since < 40_000
+    # And it bought no more than there is room for.
+    bought = [f.self.weight or 0 for f in town.tape.frames[seen:] if any(i.item_id == WHITE_POTION for i in f.bag)]
+    assert max(bought) * 100 <= HALF_FULL["return_weight_pct"] * (world.me.max_weight or 0)
+
+
+@pytest.mark.parametrize(("change", "put_off"), [(heavy(arrows=True), "overweight"), (_torn, "armour_broken")])
+async def test_what_a_trip_did_not_mend_does_not_hide_that_it_has_died(
+    change: Callable[[TownWorld], None], put_off: str
+) -> None:
+    """It went straight back to where it had died, with 99,966 Zeny and nothing to drink."""
+    town = await _back_without_a_potion(change, put_off, 0)
+    world = town.world
+    if put_off == "overweight":
+        world.give(JELLOPY, 200)
+    world.me = replace(world.me, hp=0, alive=False)
+    await town.until(lambda: world.me.alive is True and world.me.map == TOWN)
+    await town.until(lambda: world.me.map == FIELD)
+    assert world.has(WHITE_POTION) > 0
 
 
 def refusing(town: Town, kind: ActionKind, times: int) -> None:
@@ -235,7 +237,8 @@ async def test_a_talk_that_is_begun_is_ended() -> None:
     # Nothing is to be put in or taken out any more, in the middle of the talk.
     town.world.give(WHITE_POTION, 5)
     assert await play(town, 3) > 20, town.why
-    assert not any("WindowOpen" in d.reason or "視窗開著" in d.reason for d in town.tape.decisions)
+    in_the_way = ("Busy: a dialog is open", "NoPath: the server does not walk there")
+    assert not [why for order in town.world._orders.values() if (why := order.ticket.reason) in in_the_way]
 
 
 def thirsty(world: TownWorld) -> None:
@@ -288,177 +291,6 @@ async def test_when_no_potion_is_to_be_had_it_sits_down_instead_of_going_again()
     town = await Town(sold_out, profile=endless(wants_wings(), town_service=HALF_FULL | {"save_map": TOWN})).begin()
     assert await play(town, 8) > 20, town.why
     assert trips(town) <= 2 and town.sent(ActionKind.SET_SITTING)
-
-
-async def test_the_money_for_the_weapon_is_not_spent_on_the_storage() -> None:
-    """Nobody was there to repair it, and each try cost the fee until there was too little for the repair."""
-
-    def armed(world: TownWorld) -> None:
-        light(world)
-        world._take(WHITE_POTION, world.has(WHITE_POTION))
-        world.me = replace(world.me, zeny=5_010)
-        world.bag.append(new_item(60, SPARE_BOW, 1, refine=5))
-
-    town = await Town(armed, profile=endless()).begin()
-    for _ in range(3):
-        await town.controller.step()
-    smith = [npc for npc in town.world.npcs if npc.cell == (63, 54)]
-    assert smith
-    town.world.npcs = [npc for npc in town.world.npcs if npc not in smith]
-    town.world.break_weapon()
-    await play(town, 4)
-    assert town.world.me.weapon_broken and (town.world.me.zeny or 0) >= 5_000
-    town.world.npcs += smith
-    assert await play(town, 8) > 20, town.why
-
-
-async def test_an_empty_storage_is_not_paid_for_again_and_again() -> None:
-    def armed(world: TownWorld) -> None:
-        light(world)
-        world._take(WHITE_POTION, world.has(WHITE_POTION))
-        world.me = replace(world.me, zeny=2_000)
-
-    town = await Town(armed, profile=endless()).begin()
-    for _ in range(3):
-        await town.controller.step()
-    town.world.break_weapon()
-    await play(town, 15)
-    assert town.state is RunState.RUNNING and "給角色一些 Zeny" in town.last.reason
-    assert (town.world.me.zeny or 0) > 1_900
-
-
-async def test_the_weapon_comes_before_magnifiers() -> None:
-    def armed(world: TownWorld) -> None:
-        world._take(ARROW, 700)
-        world.me = replace(world.me, zeny=2_000, weight=3_000)
-        world.prices[GLASS] = 40
-        world.bag += [new_item(60 + n, SPARE_BOW, 1, identified=False) for n in range(3)]
-
-    goods = {SHOP: {RED_POTION: 10, WHITE_POTION: 1200, ARROW: 1, GLASS: 40}}
-    items = {"supplies": ARROWS, "potions": {"enabled": True}, "sell_whitelist": SELLS, "identify": {"enabled": True}}
-    town = await Town(armed, profile=endless(items, town_service={"goods": goods})).begin()
-    for _ in range(3):
-        await town.controller.step()
-    town.world.break_weapon()
-    await play(town, 2)
-    kinds = [kind for kind, _ in town.world.done]
-    assert kinds.index(ActionKind.REPAIR) < kinds.index(ActionKind.SHOP_BUY)
-    # Nor does anybody walk to the shop for something that the money is not meant for.
-    before = town.world.done[: kinds.index(ActionKind.REPAIR)]
-    assert not [args for kind, args in before if kind is ActionKind.SHOP_OPEN and args["mode"] == "buy"]
-    # No Zeny is left for the fee, so nobody asks for the storage after that.
-    last = len(kinds) - 1 - kinds[::-1].index(ActionKind.SHOP_BUY)
-    assert ActionKind.DIALOG_CHOOSE not in kinds[last:]
-
-
-@pytest.mark.parametrize("slots", [None, 34])
-async def test_a_weapon_that_was_broken_from_the_start_is_put_on_again(slots: int | None) -> None:
-    """Nobody had seen it worn, so once repaired it was taken for spare gear and stored."""
-
-    def armed(world: TownWorld) -> None:
-        light(world)
-        world.me = replace(world.me, zeny=5_010)
-        world.bag = [replace(i, wear_slots=slots) if i.item_id == BOW else i for i in world.bag]
-
-    town = await Town(armed, profile=endless()).begin()
-    town.world.break_weapon()
-    assert await play(town, 4) > 20, town.why
-    assert any(item.item_id == BOW and item.equipped for item in town.world.bag)
-
-
-async def test_too_heavy_and_without_the_fee_it_sells_potions_for_it() -> None:
-    def loaded(world: TownWorld) -> None:
-        light(world)
-        world._take(WHITE_POTION, world.has(WHITE_POTION))
-        world.give(RED_POTION, 100)
-        # Not for sale, but the storage takes them.
-        for index in range(60, 76):
-            world.bag.append(new_item(index, SPARE_BOW, 1, refine=5))
-        weight = sum(item.amount * (item.unit_weight or 0) for item in world.bag)
-        world.me = replace(world.me, zeny=0, weight=weight, max_weight=weight * 100 // 92)
-
-    town = await Town(loaded, profile=endless()).begin()
-    assert await play(town, 4) > 20, town.why
-    assert town.world.has(RED_POTION) == 50 and town.world.has(SPARE_BOW) + town.world.has_stored(SPARE_BOW) == 16
-
-
-async def test_what_the_sale_brings_is_kept_for_the_weapon() -> None:
-    """Too little for the repair, so it went into potions and arrows, and the bow stayed broken for good."""
-
-    def loaded(world: TownWorld) -> None:
-        world._take(ARROW, 700)
-        world._take(WHITE_POTION, world.has(WHITE_POTION))
-        world.me = replace(world.me, zeny=3_500)
-
-    town = await Town(loaded, profile=endless()).begin()
-    for _ in range(3):
-        await town.controller.step()
-    town.world.break_weapon()
-    await play(town, 2)
-    assert town.did(ActionKind.SHOP_SELL) and not town.did(ActionKind.SHOP_BUY)
-    # With what somebody gives it, it goes on.
-    town.world.me = replace(town.world.me, zeny=(town.world.me.zeny or 0) + 2_000)
-    assert await play(town, 8) > 20, town.why
-    assert town.did(ActionKind.REPAIR)
-
-
-def penniless(world: TownWorld) -> None:
-    light(world)
-    world._take(ARROW, 900)
-    world._take(WHITE_POTION, world.has(WHITE_POTION))
-    world.me = replace(world.me, zeny=0, ammo_item_id=0)
-
-
-async def test_without_an_arrow_or_a_zeny_arrows_come_from_the_storage() -> None:
-    def stored(world: TownWorld) -> None:
-        penniless(world)
-        world.me = replace(world.me, zeny=STORAGE_FEE)
-        world.stored.append(new_item(9, ARROW, 400))
-
-    town = await Town(stored, profile=endless()).begin()
-    assert await play(town, 3) > 20, town.why
-    assert town.did(ActionKind.STORAGE_TAKE) and not town.did(ActionKind.SHOP_SELL)
-
-
-async def test_without_an_arrow_or_a_zeny_what_is_stored_and_for_sale_is_sold() -> None:
-    def stored(world: TownWorld) -> None:
-        penniless(world)
-        world.me = replace(world.me, zeny=STORAGE_FEE)
-        world.stored += [new_item(9, JELLOPY, 300), new_item(10, SPARE_BOW, 1, refine=7)]
-
-    town = await Town(stored, profile=endless()).begin()
-    assert await play(town, 4) > 20, town.why
-    assert town.did(ActionKind.SHOP_SELL) and town.did(ActionKind.SHOP_BUY)
-    assert town.world.has_stored(SPARE_BOW) == 1, "the settings do not let that go"
-
-
-async def test_without_an_arrow_or_a_zeny_half_of_the_potions_go() -> None:
-    def drinks(world: TownWorld) -> None:
-        penniless(world)
-        world.give(RED_POTION, 200)
-
-    town = await Town(drinks, profile=endless()).begin()
-    assert await play(town, 4) > 20, town.why
-    sold = [item["amount"] for args in town.did(ActionKind.SHOP_SELL) for item in args["items"]]
-    assert sold and sold[0] == 100
-
-
-async def test_without_anything_it_says_what_would_help_and_goes_on_with_it() -> None:
-    town = await Town(penniless, profile=endless()).begin()
-    assert await play(town, 4) == 0
-    assert town.state is RunState.RUNNING and town.world.me.map != FIELD
-    assert "給角色一些彈藥或 Zeny" in town.last.reason
-    town.world.give(ARROW, 500)
-    assert await play(town, 7) > 20, town.why
-
-
-async def test_arrows_that_nobody_wrote_down_are_not_a_question_of_money() -> None:
-    items = {"supplies": {"蝴蝶翅膀": {"min": 0, "keep": 5, "buy_to": 5}}, "sell_whitelist": SELLS}
-    settings = endless(items)
-    settings.settings.items.supplies["蝴蝶翅膀"] = Supply(keep=5)
-    town = await Town(penniless, profile=settings).begin()
-    await play(town, 2)
-    assert "Zeny 不夠" not in town.last.reason and "彈藥用完" in town.last.reason
 
 
 NOVICE = {"job_change": [{"to": "劍士"}]}

@@ -316,7 +316,7 @@ void panel_only(const TextRenderer& text) {
         return reply;
     };
     const auto wait = [&] { screen.frame(), screen.frame(), screen.frame(); };
-    require(text.measure("Agent", 12) <= minimap_column::button_w - 4, "the button's label fits");
+    require(text.measure("助手", 12) <= minimap_column::button_w - 4, "the button's label fits");
     require(screen.images == 2 && seen(stand_in) && !seen("plugins"), "nothing connected yet: a small panel says so");
     require(!screen.ui.find(stand_in)->centre_of(PluginUi::start), "and there is nothing to press while it waits");
     row.state = "Faulted", row.last_error = "外掛程式沒有回應，連線已關閉。";

@@ -18,6 +18,7 @@ from typing import Any, Final
 
 from pydantic import TypeAdapter, ValidationError
 
+from ro_agent import PLUGIN_ID
 from ro_agent.engine import events as kinds
 from ro_agent.engine.types import Epochs, Ticket
 from ro_agent.ipc.client import CALL_SEC, ConnectInfo, IpcClient
@@ -28,8 +29,8 @@ from ro_agent.ipc.host_clock import HostClock
 from ro_agent.ipc.ledger import Ledger
 from ro_agent.ipc.mirror import Mirror, News, Pages
 from ro_agent.ipc.protocol import EpochFields, EventMessage, Hello, SyncReply, TicketSummary, newer
+from ro_agent.rules.error_words import fault_text
 
-PLUGIN_ID: Final = "ro-agent"
 WAIT_MS = 50
 # Between two polls, so that a game where something always moves is not asked without end.
 POLL_GAP_SEC = 0.02
@@ -40,6 +41,7 @@ IDLE_SEC = 3.0
 # A client that loads a map answers late. Only after this long is it taken for dead.
 DEAD_SEC = 20.0
 TROUBLE_SPAN_SEC = 3600.0
+TROUBLE_WAIT_SEC = 2.0
 RESYNC_WAIT_SEC = (0.0, 0.05, 0.2, 0.5, 1.0)
 RECONNECT_WAIT_SEC = (0.2, 0.5, 1.0, 2.0, 5.0)
 STOPPED: Final = "遊戲要求外掛結束"
@@ -126,6 +128,7 @@ class LiveSession:
         self.ended_reason: str | None = None
         # The last error of our own in here, for the log.
         self.trouble: str | None = None
+        self._troubles: list[float] = []
         self.grace_ms: int | None = None
         # Counts new states, so that a taker can tell whether it has this one.
         self.version = 0
@@ -259,6 +262,7 @@ class LiveSession:
         hello = await client.hello(self._plugin_id, info.token)
         before, self._client, self._hello = self._hello, client, hello
         self.clock.restart()
+        self.ledger.kept_ms = hello.limits.dedup_window_ms
         self.control.new_connection()
         self.epochs = newer(Epochs(), hello)
         self.control.shown_profile = self.epochs.profile
@@ -272,32 +276,37 @@ class LiveSession:
 
     async def _run(self) -> None:
         """Until the end: follow, and when that breaks, begin again."""
-        troubles: list[float] = []
         try:
             while not self.ended.is_set():
                 try:
                     await self._follow()
+                    continue
                 except IpcError as error:
-                    if self.ended.is_set() or not await self._again(error):
-                        self._finish(self.ended_reason or error.message)
-                        return
+                    why = error.message
+                    # What we cannot read comes again with the next connection, most likely.
+                    wait_sec = self._in_trouble(why) if error.code == PROTOCOL else 0.0
                 except Exception as error:
                     # Ours. A new connection begins with a new copy of everything, so what broke may be gone with it.
-                    self.trouble = f"同步時出錯（{type(error).__name__}：{error}）"[:300]
-                    since = self._loop.time()
-                    troubles = [at for at in (*troubles, since) if since - at < TROUBLE_SPAN_SEC]
-                    if self.ended.is_set() or not await self._again(IpcError(PROTOCOL, self.trouble)):
-                        self._finish(self.ended_reason or self.trouble)
-                        return
-                    # Not in a circle: each one within the hour waits longer than the one before.
-                    await asyncio.sleep(min(60, 2 * len(troubles) ** 2))
+                    why = _own_error(error)
+                    wait_sec = self._in_trouble(why)
+                if self.ended.is_set() or not await self._again(wait_sec):
+                    self._finish(self.ended_reason or why)
+                    return
         except asyncio.CancelledError:
             raise
         except Exception as error:
-            self._finish(f"同步時出錯（{type(error).__name__}）")
+            self._finish(f"和遊戲同步時出錯：{fault_text(error)}")
 
-    async def _again(self, why: IpcError) -> bool:
-        """After the link broke. False: there is no way back."""
+    def _in_trouble(self, why: str) -> float:
+        """Tells what broke, and how long to wait before the new connection. Behind it nobody would read what happens,
+        and the state would look like a new one. Not in a circle: each trouble within the hour waits longer."""
+        self.trouble = why
+        now = self._loop.time()
+        self._troubles = [at for at in (*self._troubles, now) if now - at < TROUBLE_SPAN_SEC]
+        return min(60, TROUBLE_WAIT_SEC * len(self._troubles) ** 2)
+
+    async def _again(self, wait_sec: float) -> bool:
+        """After the link broke, and at the earliest in ``wait_sec``. False: there is no way back."""
         self.whole = False
         self.away = self._reconnect is not None
         self.state = LinkState.RECONNECTING
@@ -307,6 +316,7 @@ class LiveSession:
             await self._client.close()
         if self._reconnect is None:
             return False
+        await asyncio.sleep(wait_sec)
         # Without an end: only the game itself, by being closed, takes the way back away.
         for number in count():
             await asyncio.sleep(RECONNECT_WAIT_SEC[min(number, len(RECONNECT_WAIT_SEC) - 1)])
@@ -324,13 +334,15 @@ class LiveSession:
                 if error.code == "VersionMismatch":
                     self.ended_reason = error.message
                     return False
+                if error.code == PROTOCOL:
+                    self.trouble = error.message
                 if self._client is not None:
                     await self._client.close()
             except OSError:
                 # The file with the new token is not there yet.
                 continue
             except Exception as error:
-                self.trouble = f"同步時出錯（{type(error).__name__}：{error}）"[:300]
+                self.trouble = _own_error(error)
                 if self._client is not None:
                     await self._client.close()
         raise AssertionError("count() has no end")
@@ -408,7 +420,7 @@ class LiveSession:
             listed = _SUMMARIES.validate_python(result.get("operations") or [])
         except ValidationError:
             raise IpcError(PROTOCOL) from None
-        self.inbox.put([self.ledger.take(summary, self.epochs) for summary in listed])
+        self.inbox.put([self.ledger.take(summary, self.epochs, self.character) for summary in listed])
         for operation_id in self.ledger.to_ask(summary.operation_id for summary in listed):
             await self.look_up(operation_id)
 
@@ -416,6 +428,12 @@ class LiveSession:
         """The host lists operations by character and has none to list before the character is on a map."""
         scene, name = (self.mirror.value(section, field) for section, field in (("session", "scene"), ("self", "name")))
         return self.epochs.session, scene, name
+
+    @property
+    def character(self) -> str | None:
+        """Who is on a map now."""
+        _, scene, name = self._who()
+        return name if scene == "map" else None
 
     async def look_up(self, operation_id: str) -> None:
         """Asks what became of an operation. Never sends it again."""
@@ -429,12 +447,12 @@ class LiveSession:
             return
         except IpcError as error:
             if error.code in ("NotFound", "InvalidParams"):
-                self.inbox.put([self.ledger.deny(operation_id, self.epochs)])
+                self.inbox.put([self.ledger.deny(operation_id, self.epochs, self.character)])
             elif error.code == LINK_LOST:
                 raise
             return
         before = entry.ticket.state if entry is not None else None
-        ticket = self.ledger.take(summary, self.epochs)
+        ticket = self.ledger.take(summary, self.epochs, self.character)
         if ticket is not None and ticket.open and ticket.state is before:
             ticket = self.ledger.confirm_open(operation_id)
         self.inbox.put([ticket])
@@ -515,7 +533,7 @@ class LiveSession:
         for event in news.events:
             self._note(event)
         self.inbox.events.extend(news.events)
-        told = [self.ledger.take(summary, self.epochs) for summary in news.tickets]
+        told = [self.ledger.take(summary, self.epochs, self.character) for summary in news.tickets]
         self.inbox.put(told)
         if any(ticket is not None and not ticket.open for ticket in told):
             # What was waited for is over: the next thing can be asked for at once.
@@ -555,3 +573,7 @@ def _reply(result: dict[str, Any]) -> SyncReply:
         first = error.errors(include_url=False, include_input=False)[0]
         where = ".".join(str(part) for part in first["loc"])
         raise IpcError(PROTOCOL, f"遊戲送來的「{where}」不符合協定") from None
+
+
+def _own_error(error: Exception) -> str:
+    return f"和遊戲同步時出錯：{fault_text(error)}"

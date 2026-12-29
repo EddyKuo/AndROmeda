@@ -266,7 +266,7 @@ class BadPlanner(FakePlanner):
     [
         (lambda d: replace(d, frame_index=d.frame_index + 1), "不是依目前的影格"),
         (lambda d: replace(d, now_ms=0), "決策時間"),
-        (lambda d: replace(d, intent=replace(d.intent, epochs=Epochs(session=1, map=0))), "舊的世代"),
+        (lambda d: replace(d, intent=replace(d.intent, epochs=Epochs(session=1, map=0))), "舊的狀況"),
     ],
 )
 async def test_rules_that_always_hold_are_checked_on_incomplete_recordings_too(

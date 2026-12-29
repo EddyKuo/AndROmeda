@@ -11,7 +11,7 @@ from town_fakes import Town
 
 from ro_agent.behavior.memory import Memory
 from ro_agent.behavior.situation import Situation
-from ro_agent.behavior.town import goods
+from ro_agent.behavior.town import goods, storing
 from ro_agent.behavior.town.arrows import NOTHING, Plan
 from ro_agent.behavior.town.fletching import LOW
 from ro_agent.config.profile import LoadedProfile
@@ -97,7 +97,7 @@ def test_as_many_as_are_shot() -> None:
     assert plan.later == {BURNT_TREE: 7}
     sold = {move.item.item_id: move.amount for move in goods.to_sell(situation(loot(fire=200, tree=30)))}
     assert sold == {BURNT_TREE: 19}
-    stored = {move.item.item_id: move.amount for move in goods.to_store(situation(loot(fire=200, tree=30)))}
+    stored = {move.item.item_id: move.amount for move in storing.to_store(situation(loot(fire=200, tree=30)))}
     assert stored == {BURNT_TREE: 7}
 
 

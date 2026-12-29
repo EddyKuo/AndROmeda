@@ -16,6 +16,7 @@ from textual.widgets.tree import TreeNode
 
 from ro_agent.engine.play import Planned, SettingRow
 from ro_agent.engine.view import DashboardView
+from ro_agent.engine.words import SHIPPED
 from ro_agent.ui import hero, members, panels, parts
 from ro_agent.ui.digest import FILTERS, RAW, LogBook, Told, passes
 from ro_agent.ui.draw import SOFT, WARN, head, row, rows
@@ -24,10 +25,6 @@ from ro_agent.ui.widgets import Block, Chips, Journal
 
 if TYPE_CHECKING:
     from ro_agent.ui.dashboard import AgentConsole
-
-
-#: Where the settings lie that come with the program.
-SHIPPED = "presets/"
 
 
 class Sheet(Vertical):
@@ -200,9 +197,10 @@ class Goods(Sheet):
         if width := stocks.content_size.width:
             stocks.put(parts.every_stock(view, width))
         moved = () if view.play is None else view.play.moved
-        told = parts.moved(moved, self.MOVED, view.item_names)
         found = self.query_one("#goods-moved", Block)
-        found.put(rows([head("這次開始以來", found.content_size.width), told]))
+        if width := found.content_size.width:
+            told = parts.moved(moved, self.MOVED, view.item_names, width)
+            found.put(rows([head("這次開始以來", width), told]))
 
     def _fill(self, things: Sequence[Planned]) -> None:
         table: DataTable[Text] = self.query_one(DataTable)

@@ -5,6 +5,7 @@ from __future__ import annotations
 import heapq
 from collections.abc import Callable, Iterator, Mapping, Sequence
 from dataclasses import dataclass, field
+from functools import lru_cache
 from typing import Any
 
 from ro_agent.engine.types import Cell
@@ -24,9 +25,10 @@ class Floor:
     # Worked out when first asked for: cell to (direction, cell there, what the step costs).
     _steps: dict[Cell, tuple[tuple[int, Cell, int], ...]] = field(default_factory=dict, compare=False, repr=False)
 
-    @classmethod
-    def of(cls, data: Mapping[str, Any]) -> Floor:
-        return cls((data["at"][0], data["at"][1]), tuple(data["rows"]))
+    @staticmethod
+    def of(data: Mapping[str, Any]) -> Floor:
+        """The ``floor`` of a room. It is asked for in every look, and what a step costs on it is worked out once."""
+        return _built((data["at"][0], data["at"][1]), tuple(data["rows"]))
 
     def kind(self, cell: Cell) -> str:
         x, y = cell[0] - self.at[0], cell[1] - self.at[1]
@@ -94,21 +96,15 @@ class Floor:
         return corners
 
 
-def between(a: Cell, b: Cell) -> Iterator[Cell]:
-    """The cells on the line from ``a`` to ``b``, both included: those the server looks at. It begins at the one further
-    west and rounds down, so the line runs along the wall where another way to draw it does not. Seen live: 100 seconds
-    of shots that never came about, from a cell that we thought had a clear view."""
-    if b[0] < a[0]:
-        a, b = b, a
-    count = max(abs(b[0] - a[0]), abs(b[1] - a[1]), 1)
-    for at in range(count + 1):
-        yield a[0] + (b[0] - a[0]) * at // count, a[1] + (b[1] - a[1]) * at // count
+@lru_cache(maxsize=8)
+def _built(at: Cell, rows: tuple[str, ...]) -> Floor:
+    return Floor(at, rows)
 
 
 def line_of_fire(a: Cell, b: Cell) -> Iterator[Cell]:
     """The cells that must be open for a shot, without the ends. The server counts from the western end and rounds down,
-    so the line may touch a corner that lies beside the straight one. Seen live: 82 seconds of shooting that never left
-    the bow (behaviour of rAthena's path_search_long)."""
+    so the line may touch a corner that lies beside the straight one. Seen live, twice: 82 and 100 seconds of shooting
+    that never left the bow, from cells that seemed to have a clear view (behaviour of rAthena's path_search_long)."""
     if a[0] > b[0]:
         a, b = b, a
     dx, dy = b[0] - a[0], b[1] - a[1]

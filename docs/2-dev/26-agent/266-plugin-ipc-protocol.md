@@ -54,12 +54,12 @@ protocolVersion 是傳輸主版，clientApi.major／minor 是服務版本，cata
 | session、版本、游標、login_state | 已握手，只回不含憑證的必要資料（`scene: "login"` 時含 `stage`、伺服器清單與現有角色槽摘要） |
 | session.login／select_server／submit_pin、char.select／create | 僅於 `scene: "login"` 有效，依序要求 `act.session.login`、`act.char.select`、`act.char.create`（**協定永久不提供任何刪除角色命令**） |
 | self、status／units、ground_items／bag、equip／skills／party | 各組依序要求 read.self、read.world、read.bag、read.skills、read.party |
-| dialog、商店及倉庫明細 | 對應 act.dialog、act.shop.*（buy／sell／repair）、act.storage.*（deposit／withdraw），另按資料內容查 read.bag 或 read.self |
+| dialog、商店及倉庫明細 | 對應 act.dialog、act.shop.*（buy／sell／repair）、act.refine、act.storage.*（deposit／withdraw），另按資料內容查 read.bag 或 read.self |
 | query.resolve_name、query.catalog／query.path、query.los | 分別要求 query.catalog／query.path。地圖查詢另查 read.world |
 | action.check、action.submit | 檢查相應細分 act.*（含 act.allocate.stat／skill）與所需讀權。check 不保留資源、不派送。submit 另需 active 及當前控制租約 |
 | action.lookup、action.pending、action.cancel | 限自己的操作並按當前讀權遮蔽。cancel 不能撤回已送出的交易 |
 
-配點、買入、出售、修裝、付款、存倉與領倉均依連線已授予的細分 `act.*` 權限把關，不得靠 YAML 或外掛自報擴權。宿主不解析玩家 YAML，但在宿主授權頁維護**通用支出安全上限**（單筆支出上限、本次授權累計支出上限、最低剩餘金額；購買、修裝與付費導航共用，於同一臨界區檢查、查重與預留，重載 YAML 或重啟外掛不重置額度）以及**硬性貴重品護欄**（穿戴中、精煉 `> 0`、已插卡、含隨機詞條、綁定與鎖定物品一律拒賣）。在已授權限與支出上限內調整 YAML 數量或雜物清單免彈窗；放寬宿主上限才需重新確認。缺必要證據拒絕派送。用 `--plugin-policy` 開的遊戲，權限和上限來自那個檔案，由宿主讀取，不經過 IPC（[262 §3.1](262-client-plugin-platform.md)）。外掛無權限時先回 Forbidden，不透過錯誤內容透露物品、角色或價格。
+配點、買入、出售、修裝、精煉、付款、存倉與領倉均依連線已授予的細分 `act.*` 權限把關，不得靠 YAML 或外掛自報擴權。宿主不解析玩家 YAML，但在宿主授權頁維護**通用支出安全上限**（單筆支出上限、本次授權累計支出上限、最低剩餘金額；購買、修裝、精煉與付費導航共用，於同一臨界區檢查、查重與預留，重載 YAML 或重啟外掛不重置額度）以及**硬性貴重品護欄**（穿戴中、精煉 `> 0`、已插卡、含隨機詞條、綁定與鎖定物品一律拒賣）。在已授權限與支出上限內調整 YAML 數量或雜物清單免彈窗；放寬宿主上限才需重新確認。缺必要證據拒絕派送。用 `--plugin-policy` 開的遊戲，權限和上限來自那個檔案，由宿主讀取，不經過 IPC（[262 §3.1](262-client-plugin-platform.md)）。外掛無權限時先回 Forbidden，不透過錯誤內容透露物品、角色或價格。
 
 ## 4. 一致性邊界
 
@@ -164,23 +164,24 @@ ui.register_panel 登記 panelId 與控制項 ID，ui.update_panel 帶 panelId�
 
 | 分區 | 權限 | 逐筆 | 欄位 |
 | --- | --- | --- | --- |
-| `session` | 無 | 否 | `scene`（`login`／`map`）、`connected`、`ready`、`map`、`blockingWindow`（`npc_dialog`／`shop`／`storage`／`trade`／`item_pick`／`make_list`／`other`／null）、`itemPick`（選物品的清單，`{kind,indexes}`；`kind` 是 `identify`／`egg`／`card`／`refine`／`repair`，`indexes` 是可選的背包格；沒開是 null）、`makeList`（製作的清單，`{kind,items}`；`kind` 是 `arrow`／`produce`／`cooking`，`items` 是可選的物品編號；沒開是 null，沒有 `read.bag` 就沒有這個欄位）、`controller`（`none`／`self`／`other`）、`mode`、`gmFrozen`。有 `read.world` 時另有 `room`（自己坐在哪個聊天室：`title`、`users`、`limit`，沒有是 null）和 `rooms:[{id,title,users,limit,locked,npc}]`（畫面上 NPC 開的等候室；開房間的 NPC 可能看不見，所以不放在 `units`） |
+| `session` | 無 | 否 | `scene`（`login`／`map`）、`connected`、`ready`、`map`、`blockingWindow`（`npc_dialog`／`shop`／`storage`／`trade`／`item_pick`／`make_list`／`refine`／`other`／null）、`itemPick`（選物品的清單，`{kind,indexes}`；`kind` 是 `identify`／`egg`／`card`／`refine`／`repair`，`indexes` 是可選的背包格；沒開是 null）、`makeList`（製作的清單，`{kind,items}`；`kind` 是 `arrow`／`produce`／`cooking`，`items` 是可選的物品編號；沒開是 null，沒有 `read.bag` 就沒有這個欄位）、`controller`（`none`／`self`／`other`）、`mode`、`gmFrozen`。有 `read.world` 時另有 `room`（自己坐在哪個聊天室：`title`、`users`、`limit`，沒有是 null）和 `rooms:[{id,title,users,limit,locked,npc}]`（畫面上 NPC 開的等候室；開房間的 NPC 可能看不見，所以不放在 `units`） |
 | `login` | 無 | 否 | `stage`（`login`／`servers`／`pin_pad`／`chars`／`create`／`busy`／`entering`）、`servers:[{index,name,users}]`、`slots:[{slot,name,jobId,baseLevel,jobLevel,map}]`、`maxSlots`、`error`、`pinAction`（`enter`／`create`／null） |
 | `self` | `read.self` | 否 | `key`、`name`、`sex`（`male`／`female`）、`jobId`、`jobName`、`baseLevel`、`jobLevel`、`baseExp`、`baseExpNext`、`jobExp`、`jobExpNext`、`hp`、`maxHp`、`sp`、`maxSp`、`ap`、`maxAp`、`weight`、`maxWeight`、`zeny`、`bank`（銀行存款；問過伺服器以前是 `null`）、`map`、`x`、`y`、`moving`、`alive`、`sitting`、`casting`、`castSkill`、`castEndsAtMs`、`attackTarget`（單位鍵）、`spirits`、`mounts:[]`、`falcon`（有沒有帶獵鷹）、`warg`（戰狼有沒有跟在旁邊；騎著牠時看 `mounts`）、`weaponBroken`、`ammoItemId`（0＝沒裝）、`attackRange`、`statusPoints`、`skillPoints`、`traitPoints`（四轉前是 `null`）、`stats:{str:{base,bonus,cost}…}`（四轉後多 `pow`、`sta`、`wis`、`spl`、`con`、`crt`）、`globalReadyAtMs` |
 | `status` | `read.self` | 是（EFST 編號） | `id`、`name`、`endsAtMs`、`totalMs` |
 | `units` | `read.world` | 是（`unitId:firstSeenSeq`） | `kind`（`monster`／`player`／`npc`／`warp`／`companion`／`other`）、`own`、`classId`、`name`、`x`、`y`、`toX`、`toY`、`hp`、`maxHp`、`alive`、`sitting`（只有玩家有）、`casting`、`castSkill`、`castEndsAtMs`、`castTarget`、`castX`、`castY`、`element`、`race`、`size`、`level`、`boss`、`partyMember`、`statuses:[]`、`attackingUs`、`engagedByOthers` |
 | `ground_items` | `read.world` | 是 | `itemId`、`name`、`x`、`y`、`amount`、`category`、`unitWeight`、`ours` |
 | `hazards` | `read.world` | 是 | 地面技能格：`skillId`、`unitType`、`x`、`y`、`owner`、`hostile` |
-| `bag` | `read.bag` | 是（欄位索引） | `index`、`itemId`、`name`、`amount`、`category`、`unitWeight`、`equipped`、`equipSlots`（可以穿在哪些位置，位元值）、`wearSlots`（目前穿在哪些位置，0 是沒穿）、`fingerprint`、`identified`、`damaged`、`refine`、`grade`、`cards:[]`、`options`（個數）、`bound`、`favorite`、`expiresAt`、`slots`、`readyAtMs` |
+| `bag` | `read.bag` | 是（欄位索引） | `index`、`itemId`、`name`、`amount`、`category`、`unitWeight`、`equipped`、`equipSlots`（可以穿在哪些位置，位元值）、`wearSlots`（目前穿在哪些位置，0 是沒穿）、`fingerprint`、`identified`、`damaged`、`refine`、`grade`、`cards:[]`、`options`（個數）、`bound`、`favorite`、`expiresAt`、`slots`（總共有幾個卡片洞，`cards` 是已經插上的；查不到是 null）、`readyAtMs` |
 | `cart` | `read.bag` | 是（欄位索引） | 同 `bag`；`session.hasCart` 表示有沒有手推車 |
 | `skills` | `read.skills` | 是（技能編號） | `skillId`、`aegis`、`name`、`level`、`maxLevel`、`target`（`passive`／`self`／`enemy`／`friend`／`ground`）、`spCost`、`hpCost`、`apCost`、`rangeCells`、`splashCells`、`castMs`、`readyAtMs`、`upgradable` |
 | `party` | `read.party` | 是（帳號不外露，鍵為角色編號） | `name`、`jobId`、`level`、`map`、`x`、`y`、`hp`、`maxHp`、`online`、`leader`、`alive`、`unitKey`、`self` |
 | `party_info` | `read.party` | 否 | `name`（沒有隊伍是 null）、`exp`（`even` 平均分配／`each` 各自取得，還不知道是 null）、`items`（撿到的東西，`even` 輪流分／`each` 誰撿到是誰的；舊版沒有這一欄）、`invitation:{party,from}`（還沒答覆的邀請，沒有就是 null）。伺服器的邀請封包只有隊伍名稱，`from` 目前一律是 null |
 | `companions` | `read.self` | 否 | `pet:{name,hunger,intimacy,foodItemId}`、`homunculus:{key,name,hunger,hp,maxHp,sp,maxSp,alive,vaporized,mode,foodItemId}`、`mercenary:{key,name,hp,maxHp,mode}`，沒有就是 null |
-| `quests` | `read.self` | 是（任務編號） | `title`、`complete`、`endsAt`、`objectives:[{monsterId,itemId,name,count,need}]` |
+| `quests` | `read.self` | 是（任務編號） | `title`、`complete`、`endsAt`、`objectives:[{monsterId,itemId,name,count,need}]`。目標不是特定怪物時（某張地圖、某個種族的任何怪），`monsterId` 是 null，`name` 是翻好的條件，伺服器沒寫就是 null（[344 §5](../../3-features/34-text/344-client-text.md#5-伺服器給視窗的字)） |
 | `nav` | `read.world` | 否 | `active`、`phase`、`status`、`map`、`x`、`y`、`legs`、`leg`、`cells`、`legCells`、`message` |
 | `dialog` | `act.dialog` | 否 | `open`、`npc`（單位鍵）、`npcName`、`step`（每次內容改變加一）、`kind`（`next`／`close`／`menu`／`number`／`text`／`waiting`）、`text`、`options:[]`、`serverText`、`serverOptions:[]`（伺服器原文，還沒換成畫面上的中文；`serverOptions` 只有選單才有，順序和 `options` 相同） |
-| `shop` | `act.shop.*` 任一 | 否 | `open`、`shopKey`、`revision`、`mode`（`choose`／`buy`／`sell`）、`rows:[{itemId,name,price,stock,unitWeight}]`（買，`stock` 是 null 代表沒有上限或 server 沒說）、`sellRows:[{index,itemId,price}]`（賣）。`marketshop` 開的店（有庫存的視窗）也在這裡，`mode` 直接是 `buy`，買完就關 |
+| `shop` | `act.shop.*` 任一 | 否 | `open`、`shopKey`、`revision`、`mode`（`choose`／`buy`／`sell`／`barter`）、`rows:[{itemId,name,price,stock,unitWeight}]`（買，`stock` 是 null 代表沒有上限或 server 沒說）、`sellRows:[{index,itemId,price}]`（賣）。`marketshop` 開的店（有庫存的視窗）也在這裡，`mode` 直接是 `buy`，買完就關。以物易物商店的 `mode` 是 `barter`，每一列多出 `row`（列的編號，買的時候要用，不一定從 0 連續）、`refine`（買到的東西是幾精）、`cost:[{itemId,name,amount,refine}]`（換一個要交出的東西；`refine` 大於 0 時至少要那個精煉值，0 是沒有規定或要 +0，伺服器的封包分不出來），`price` 是另外要付的 Zeny。2026-12-29 以前的 client 開了這種店只會說 `blockingWindow` 是 `other` |
+| `refine` | `act.refine` | 否 | 精煉視窗。`open`、`revision`（每收到一次材料清單加一）、`index`（放在視窗裡的背包格，還沒放或已經爆掉是 null）、`itemId`、`cannotRefine`（伺服器說這件不能再精煉）、`materials:[{itemId,name,chance,zeny}]`（可用的材料，`chance` 是百分比，`zeny` 是精煉一次的手續費）、`blessing`（保護一次要幾個鐵匠的祝福 6635，0 代表這個精煉值不能用）。失敗會損壞還是降級，伺服器不會說，只能查 rAthena 的 `db/re/refine.yml`（`BreakingRate`、`DowngradeAmount`）。2026-12-29 加，舊版 client 沒有這一區 |
 | `storage` | `act.storage.*` 任一 | 是（欄位索引） | 同 `bag`；`session.storage` 是 `{open,kind,name,used,max}`，`kind` 為 `personal`／`guild`／`other`，依 server 開倉庫時給的名稱判斷（`Storage`、`Guild Storage`、其他）。只有 `personal` 能存取，其他回 `ProtectedItem` |
 
 - `target`、`key` 等單位鍵一律用 `units` 的鍵，自己寫成 `"self"`。`category` 用 [265](265-agent-control-files.md) 的物品種類：`card`、`equipment`、`healing`、`ammo`、`material`、`usable`、`other`。
@@ -222,7 +223,7 @@ ui.register_panel 登記 panelId 與控制項 ID，ui.update_panel 帶 panelId�
 | `DialogOpened`、`DialogClosed` | `act.dialog` | `npc` |
 | `Disconnected`、`Reconnected` | 無 | `reason` |
 | `ManualTakeover` | 無 | `what`：`move`／`attack`／`skill`／`item`／`dialog`／`other`。`held` 是 `false` 時，外掛那時本來就沒有控制權（登入畫面、已經讓給玩家），每秒最多送一次。這種事件不是搶走控制權，不能拿來停止登入或自動開始；只用來知道玩家還在操作，`safety.keep_going` 的倒數要重新算 |
-| `ControlChanged`、`ModeChanged`、`AccessChanged` | 無 | 新世代與 `reason`（`takeover`／`expired`／`released`／`revoked`／`emergency`／`session`） |
+| `ControlChanged`、`ModeChanged`、`AccessChanged` | 無 | 新世代與 `reason`（`takeover`／`expired`／`released`／`revoked`／`emergency`／`session`）。`AccessChanged` 另外帶 `grantedPermissions`，是變動後的完整權限清單；2026-12-28 以前的 client 沒有這一欄，外掛要當成不知道 |
 | `Resumed` | 無 | 玩家在外掛視窗或面板上方那一列按了「繼續」，或因超過花費上限而暫停後，新的上限已經夠用（先前的「暫停」已收回控制權），外掛可以重新要控制權 |
 | `UiControlTriggered` | `ui.panel` | `panelId`、`controlId`、`revision`、`value` |
 | `LocalCommand`、`HotkeyTriggered` | `command.local`／`input.binding` | `name`、`args:[]`／`actionId` |
@@ -248,6 +249,10 @@ ui.register_panel 登記 panelId 與控制項 ID，ui.update_panel 帶 panelId�
 | `pick_cancel` | `act.item` | 無。不選，把清單關掉；哪一種清單都可以 | F；沒有清單回 NoOp |
 | `make` | `act.item` | `item`：物品編號，要在 `makeList.items` 裡。回答開著的製作清單，要先用技能或道具把清單打開 | A：`kind` 是 `arrow` 時看背包少了那個材料，其他種類看製作結果。`{itemId,made}` |
 | `make_cancel` | `act.item` | 無。不做，把製作清單關掉 | F；沒有清單回 NoOp |
+| `refine_put` | `act.refine` | 背包鍵。把一件沒穿著的裝備放進開著的精煉視窗，可以直接換下一件 | D：收到這件的材料清單。已經放著同一件回 `NoOp` |
+| `refine_do` | `act.refine` | 背包鍵、`material`（物品編號，要在 `refine.materials` 裡）、`blessing`（可省略，預設 `false`；`true` 會用掉 `refine.blessing` 那麼多個鐵匠的祝福）、`maxTotal`（手續費最多多少）。只精煉一次 | A：`{result,refine,spent}`。`result` 是 `success`／`downgraded`（降級）／`broken`（損壞，裝備消失）／`failed`（失敗但沒有損失精煉值），`refine` 是現在的精煉值，損壞時是 null。四種都是 `Confirmed`，不管哪一種，錢和材料都用掉了 |
+| `refine_close` | `act.refine` | 無 | F；視窗沒開回 NoOp |
+| `card_insert` | `act.refine` | 背包鍵（要插卡的裝備）、`cardIndex`、`cardItemId`（卡片）。不用先打開清單，也不用找 NPC。插上去就拿不下來，所以和精煉用同一項權限 | A：插卡結果 |
 | `teleport` | `act.skill` | `choice`（`random`／`save`），用已學的瞬間移動並回答選單 | A：同圖位置重置或換圖 |
 | `respawn` | `act.move` | 無，只在死亡時 | D：復活 |
 | `navigate` | `act.navigate` | `map`、`x`、`y`、`maxZeny`（預設 0＝只走免費路線；大於 0 時，付費路線至少少走 2 張地圖，或沒有免費路線，才會付，見 `Gps::fare`）。`x`、`y` 都是 0 表示到那張圖就好，不能是負數 | D：抵達；期間獨占移動與對話 |
@@ -258,14 +263,15 @@ ui.register_panel 登記 panelId 與控制項 ID，ui.update_panel 帶 panelId�
 | `room_leave` | `act.dialog` | 無 | D：送出離開。不在聊天室裡回 `NoOp` |
 | `shop_open` | `act.shop.buy`／`act.shop.sell` | `shopKey`、`mode`（`buy`／`sell`） | D |
 | `shop_buy` | `act.shop.buy` | `shopKey`、`revision`、`items:[{itemId,amount,unitPrice}]`、`maxTotal` | A＋金錢與背包差額 |
-| `shop_sell` | `act.shop.sell` | `shopKey`、`revision`、`items:[{index,itemId,fingerprint,amount}]` | A＋差額；貴重品一律 `ProtectedItem` |
+| `shop_sell` | `act.shop.sell` | `shopKey`、`revision`、`items:[{index,itemId,fingerprint,amount}]` | A＋差額；貴重品一律 `ProtectedItem`。有製作者名字的也算，只有自己這個角色做的藥水可以賣 |
 | `shop_close` | 任一 `act.shop.*` | 無 | F |
+| `barter_buy` | `act.shop.buy`，還要 `read.bag` | `shopKey`、`revision`、`rows:[{row,itemId,amount}]`、`maxTotal`（Zeny 最多多少，全部用東西換就填 0）。同一列、同一種物品在一次購買裡只能出現一次。只會交出沒穿戴的東西 | A＋金錢與背包差額：`{spent}`。伺服器回答以後店就關了，要再買得重新打開 |
 | `repair` | `act.shop.repair` | `target`（NPC 單位鍵）、`maxTotal` | D：損壞標記消失 |
 | `storage_put`、`cart_to_storage` | `act.storage.deposit` | 背包鍵、`amount` | D：兩側數量 |
 | `storage_take`、`storage_to_cart` | `act.storage.withdraw` | 倉庫鍵、`amount` | D |
 | `storage_close` | 任一 `act.storage.*` | 無 | D |
 | `bank_look` | 任一 `act.storage.*` | 無。問伺服器銀行裡有多少，結果在 `self.bank`。不用開銀行視窗，也不用找 NPC | D |
-| `bank_deposit`、`bank_withdraw` | `act.storage.deposit`／`act.storage.withdraw` | `zeny`。銀行是整個帳號共用的。領錢前要先用 `bank_look` 問過，沒問過回 `NotReady`；錢不夠回 `NotEnoughZeny`。不算花費，不扣花費上限 | D：伺服器回覆，身上的 Zeny 要跟著變 |
+| `bank_deposit`、`bank_withdraw` | `act.storage.deposit`／`act.storage.withdraw` | `zeny`。銀行是整個帳號共用的。領錢前要先用 `bank_look` 問過，沒問過回 `NotReady`；錢不夠回 `NotEnoughZeny`。不算花費，不扣花費上限 | D：伺服器對存款、提款的回覆。2026-12-28 以前的 client 會把 `bank_look` 的回答也算進來（[283 §4.77](../28-agent-testing/283-agent-lessons-town-and-host.md)） |
 | `cart_put`、`cart_take` | `act.item` | 背包鍵、`amount` | D |
 | `allocate_stat`、`allocate_skill` | `act.allocate.stat`／`skill` | `stat`、`amount`／`skillId` | A |
 | `pet_feed`、`homunculus_feed`、`homunculus_rest`、`mercenary_dismiss`、`companion_attack` | `act.companion` | 無；`mercenary_dismiss` 直接解除傭兵契約，不再詢問；`companion_attack` 帶 `which`（`homunculus`／`mercenary`）、`target` | A／D |
@@ -279,14 +285,22 @@ ui.register_panel 登記 panelId 與控制項 ID，ui.update_panel 帶 panelId�
 
 **製作。** 製箭（技能 147）、製藥、打鐵和料理都會送來一份物品清單，用 `make` 選一樣，不做就 `make_cancel`。流程是對自己 `cast_unit` → 清單出現，那筆施放就算完成 → `make`。伺服器一次施放只收一次回答，答完清單就關，要再做得重新施放（`upstream/rathena/src/map/clif.cpp` 的 `clif_parse_SelectArrow`）。製箭清單裡列的是材料，不是箭：伺服器只列背包裡沒穿戴、鑑定過的材料，選了就用掉一個，給的箭看配方。伺服器不回製箭的成敗，所以改看背包；製藥和打鐵有結果封包（0x018f），`made` 是 `false` 代表做失敗，材料照樣沒了。清單開著時不能放其他技能。換地圖或倒下時，伺服器和客戶端都會收掉清單，還沒答完的 `make` 遇到換地圖以 `MapChanged` 結案。`make` 的拒絕：清單沒開是 `NotReady`，東西不在清單裡是 `StaleStep`。打鐵時可以多放的屬性石和星星碎片沒有開放，外掛做出來的一律不加。
 
-`action.submit` 另可帶 `reason`（給人看的短文字，顯示在宿主面板，不影響語意與查重）。票據摘要為 `{operationId,ticketId,kind,args,state,reason,createdMs,updatedMs,expiresMs}`。`state` 為 `Queued`、`Approaching`、`Sent`、`Confirmed`、`Dispatched`、`NoOp`、`Rejected`、`Cancelled`、`TimedOut`、`Unknown`。已送出後逾時：先標 `TimedOut`，經下一次對帳仍不明轉 `Unknown`；對帳得到證據時改為 `Confirmed` 或 `Rejected`。
+**精煉。** 走到精煉 NPC 旁邊 `dialog_talk`，把對話按完，精煉視窗就會打開（`refine.open`）。之後 `refine_put` 放裝備 → 看 `refine.materials` 挑材料 → `refine_do` → 要再精煉就用新的 `fingerprint` 再送一次 `refine_do`，不用重新放。視窗開著時伺服器不受理走路、攻擊、換裝和用技能（rAthena `pc_cant_act2`），所以要精煉的裝備得先脫下來再去找 NPC，做完一定要 `refine_close`。換地圖時視窗會自己關掉。`refine_do` 會花錢也可能弄壞裝備，照付款的規矩：結果不明的那一筆不會重送，會先比對材料有沒有少，對帳前也不接受下一筆交易；手續費算進玩家的花費上限。伺服器不收的請求不會有任何回覆，所以送出前 client 會先檢查，拒絕的代碼：視窗沒開、裝備穿著或沒鑑定是 `NotReady`；裝備是壞的是 `Damaged`；視窗裡放的是別件、材料不在清單裡是 `StaleStep`；材料或祝福不夠是 `MissingItem`；這件不能再精煉、這個精煉值不能用祝福是 `InvalidTarget`；錢不夠是 `NotEnoughZeny`，超過 `maxTotal` 或玩家的上限是 `BudgetExceeded`。
+
+**插卡。** 裝備要先脫下來，也要鑑定過。`InvalidTarget` 代表沒有空的洞，或卡片不能插在這個部位；卡片不見了是 `StaleFingerprint`，裝備或卡片標成最愛是 `ProtectedItem`。卡片能插在哪裡看它的 `equipSlots`，但剛撿到的卡片要等下次進遊戲才有這個值，之前是 0，client 也就沒辦法先擋。這時伺服器不會回答，票據會在對帳後以 `NoEffect` 結案，卡片還在。
+
+**以物易物。** 和打開一般商店一樣用 `dialog_talk`，有些 NPC 要先選選單。`shop.mode` 是 `barter` 時用 `barter_buy`，不想買就 `shop_close`。`barter_buy` 的拒絕：不是這種店或列對不上是 `StaleStep`，要交出的東西不夠是 `MissingItem`，其他和 `shop_buy` 相同。代價是裝備時，伺服器自己挑一件，不看有沒有插卡；背包裡同一種裝備只要有一件插了卡、精煉過、有附加能力或標成最愛，client 就回 `ProtectedItem`，先把那件存倉再換。材料這類可以疊的東西也看最愛：那一種有一格標成最愛，就不拿它去換。身上任務的說明提到的物品也不換，判斷方式和賣東西時相同（`action_plans.cpp` 的 `cost_refusal`）。
+
+**只能用對話做的。** 八個城鎮的精煉 NPC 都會開視窗，HD 材料也在視窗裡選。馬蘭多的 Clink、Holink 和影子裝備的改造只有對話，沒有對應的動作，要用就照一般對話用 `dialog_choose` 一步一步選。NPC 在哪裡、伺服器的規則見 [53b](../../5-research/53-server/53b-refine-card-barter-server.md)。
+
+`action.submit` 另可帶 `reason`（給人看的短文字，顯示在宿主面板，不影響語意與查重）。票據摘要為 `{operationId,ticketId,kind,args,state,reason,createdMs,updatedMs,expiresMs,result}`。`result` 是遊戲對結果的說明，也就是上表結案欄裡大括號的內容，例如 `{"result":"broken","refine":null,"spent":2000}`；沒有就省略。對帳後才結案的票據、2026-12-29 以前的 client 都沒有這一欄。`state` 為 `Queued`、`Approaching`、`Sent`、`Confirmed`、`Dispatched`、`NoOp`、`Rejected`、`Cancelled`、`TimedOut`、`Unknown`。已送出後逾時：先標 `TimedOut`，經下一次對帳仍不明轉 `Unknown`；對帳得到證據時改為 `Confirmed` 或 `Rejected`。
 
 `reason` 是英文代碼，後面可接 `: 細節`，例如 `Busy: a dialog is open`。程式只比對冒號前的代碼，細節給人看，用字可能會改。接收端遇到不認得的代碼照原文顯示。`action.check` 的 `reason` 用同一套代碼，已經達到目的時回 `NoOp`。
 
 | 代碼 | 什麼時候 |
 | --- | --- |
 | `NotReady` | 還沒進遊戲，或這件事的前提不成立：倉庫沒開、沒有手推車、沒有寵物或生命體、角色沒死卻要復活、生命體 HP 低於 80% 不能安息 |
-| `ManualInput` | 玩家正在操作。只有 `stop_attack`、`cancel_navigation`、`shop_close`、`storage_close`、`pick_cancel`、`make_cancel` 不受影響 |
+| `ManualInput` | 玩家正在操作。只有 `stop_attack`、`cancel_navigation`、`shop_close`、`storage_close`、`pick_cancel`、`make_cancel`、`refine_close` 不受影響 |
 | `Dead`、`Sitting`、`Casting` | 角色倒下、坐著、正在詠唱 |
 | `Busy` | 被另一件事占住：導航、修理、瞬移、走近目標、對話開著、交易中、玩家自己的 GPS 在跑，或同一件事已經要求過；人坐在聊天室裡時，走路、攻擊、施法都會回這個 |
 | `Stuck` | `move_to` 連續 12 秒沒有前進一格，或導航走不動 |
@@ -335,7 +349,7 @@ ui.register_panel 登記 panelId 與控制項 ID，ui.update_panel 帶 panelId�
 | `session.login` | `{user?,password?}`，省略時用玩家已提供給 Client 的帳號 → `{}`；結果看 `login` 分區 |
 | `session.select_server`／`submit_pin`／`char.select` | `{index}`／`{pin}`／`{slot}` → `{}` |
 | `char.create` | `{slot,name,race,sex,hairStyle,hairColor}` → `{}` |
-| `ui.register_panel` | `{panelId,title,controls:[{id,type,label,options?}]}`，`type` 為 `button`／`select`／`toggle` |
+| `ui.register_panel` | `{panelId,title,controls:[{id,type,label,options?}]}`，`type` 為 `button`／`select`／`toggle`。控制項最多 32 個。`select` 的選項 1～64 個，每個最多 96 位元組（約 32 個中文字），不能有控制字元、零寬字元或文字方向標記。有一項不合就整個拒絕（`InvalidParams`），不會有面板（`plugin_ui.cpp` 的 `check_panel`） |
 | `ui.update_panel` | `{panelId,revision,rows:[{type,…}],values?}`，`values` 是 `{controlId: 目前的值}`，`toggle` 用布林，`select` 用其中一個選項；`type`：`text{text,tone}`、`pair{label,value,tone}`、`bar{label,value,max,tone}`、`table{columns,rows}`、`controls{ids}`；`tone`：`normal`／`good`／`warn`／`bad`／`dim` |
 | `ui.publish_overlay` | `{mapEpoch,marks:[{shape,x,y,radius?,label?,tone}]}`，`shape`：`cell`／`circle`／`path`（`cells`） |
 | `cmd.register`／`input.register_action` | `{name,help}`／`{actionId,label,defaultKey?}` |

@@ -12,9 +12,9 @@ from ro_agent.config import book
 from ro_agent.config.catalog import JsonCatalog
 from ro_agent.config.loader import FileProfileLoader
 from ro_agent.config.models import ItemsFile, Supply
+from ro_agent.config.needs import permissions_for
 from ro_agent.config.profile import ConfigError, LoadedProfile
 from ro_agent.config.towns import Towns
-from ro_agent.config.validate import permissions_for
 from ro_agent.rules.gear_styles import FIRST
 from ro_agent.rules.gear_table import GEAR, LINES
 
@@ -95,7 +95,7 @@ def test_a_town_leaves_what_the_player_wrote(desk: Desk) -> None:
 
 def test_an_unknown_town_is_told_with_the_known_ones(desk: Desk) -> None:
     wrong = desk.wrong("mode: active\nhome: payonn\n")
-    assert f"{book.NAME} 第 2 行" in wrong and "payonn" in wrong and "payon（山岳之都 斐揚）" in wrong
+    assert f"{book.NAME} 第 2 行" in wrong and "payonn" in wrong and "斐揚（payon）" in wrong
 
 
 def test_what_nobody_sells_there_is_told(desk: Desk) -> None:
@@ -114,6 +114,13 @@ def test_what_the_first_shop_has_not_is_bought_in_another(desk: Desk) -> None:
     # The third one is for the syrup of who fights with magic; the potions of speed are in the first two.
     assert len(sold) == 3 and 11624 in sold[2] and {645, 656, 657} <= sold[0] | sold[1]
     assert not [w for w in profile.warnings if "沒有賣" in str(w)]
+
+
+@pytest.mark.parametrize("word", ["store", "keep", "{ keep: 30 }"])
+def test_what_the_player_says_of_a_potion_stays_while_the_others_are_chosen(desk: Desk, word: str) -> None:
+    items = desk.load(f"home: prontera\nitems: {{ each: {{ 白色藥水: {word} }} }}\n").settings.items
+    assert items.potions.enabled and "白色藥水" in items.supplies and not items.supplies["白色藥水"].buy_to
+    assert "白色藥水" not in desk.load("home: prontera\n").settings.items.supplies, "a row of ours leaves the choice"
 
 
 def test_magnifiers_add_a_shop_and_choose_none(desk: Desk) -> None:
@@ -199,6 +206,28 @@ def test_one_table_becomes_the_lists(desk: Desk) -> None:
     assert at is not None and at.line == 4
 
 
+OUR_LIST = {"傑勒比結晶", "毛", "三葉幸運草", "樹根", "昆蟲外殼"}
+
+
+@pytest.mark.parametrize(
+    ("each", "gone"),
+    [
+        ('"@頭飾材料": store', {"傑勒比結晶", "毛"}),
+        ('"@頭飾材料": keep', {"傑勒比結晶", "毛"}),
+        ('"@頭飾材料": sell', set()),
+        ('"@others": keep', OUR_LIST),
+        # What this word leaves to us is told in 265 §5.23.
+        ('"@others": store', set()),
+    ],
+)
+def test_our_own_list_does_not_go_before_the_word_for_a_group(desk: Desk, each: str, gone: set[str]) -> None:
+    """All of it was sold, though the player had said that it is to be stored."""
+    assert OUR_LIST & set(desk.items(f"items: {{ each: {{ {each} }} }}\n").sell_whitelist) == OUR_LIST - gone
+    # The player's own word for one thing goes before both.
+    own = desk.items(f"items: {{ each: {{ {each}, 毛: sell }} }}\n").sell_whitelist
+    assert OUR_LIST & set(own) == (OUR_LIST - gone) | {"毛"}
+
+
 def test_how_much_dearer_a_thing_may_be(desk: Desk) -> None:
     plans = "plans:\n  甲: { items: { max_price_pct: 500 } }\n"
     text = EACH.replace("items:\n", "items:\n  max_price_pct: 300\n") + plans
@@ -266,6 +295,46 @@ def test_gear_in_one_row(desk: Desk, word: str) -> None:
 def test_a_mistake_in_the_table_is_told_at_its_line(desk: Desk, row: str, words: str) -> None:
     wrong = desk.wrong(f"items:\n  each:\n    樹根: sell\n    {row}\n")
     assert f"{book.NAME} 第 4 行" in wrong and words in wrong, wrong
+
+
+# --- kill_steal --------------------------------------------------------------------------------------
+
+
+@pytest.mark.parametrize(
+    ("top", "plan", "steals", "line"),
+    [
+        ("", "", False, None),
+        ("kill_steal: true\n", "", True, 1),
+        ("kill_steal: false\n", "", False, 1),
+        ("", "    kill_steal: true\n", True, 3),
+        ("kill_steal: true\n", "    kill_steal: false\n", False, 4),
+        ("kill_steal: true\n", "    lock_map: { max_hostiles: 5 }\n", True, 1),
+        ("lock_map: { respect_other_parties: false }\n", "", True, 1),
+        ("lock_map: { respect_other_parties: false }\n", "    kill_steal: false\n", False, 4),
+        ("kill_steal: true\nlock_map: { respect_other_parties: true }\n", "", True, 1),
+    ],
+)
+def test_one_word_says_whether_the_monsters_of_others_are_fought(
+    desk: Desk, top: str, plan: str, steals: bool, line: int | None
+) -> None:
+    profile = desk.load(f"{top}plans:\n  甲:\n{plan}    character: {{ name: 小艾 }}\n", "甲")
+
+    assert profile.settings.config.lock_map.respect_other_parties is not steals
+    at = profile.where("config", "lock_map", "respect_other_parties")
+    assert at is not None and (at.file, at.line) == (book.NAME, line) if line else at is None or at.file != book.NAME
+
+
+def test_it_holds_for_a_plan_in_a_file_of_its_own_and_with_a_route(desk: Desk) -> None:
+    desk.plans.mkdir()
+    (desk.plans / "舊.yaml").write_text("route: pay_fild02\ncharacter: { name: 小艾 }\n", encoding="utf-8")
+
+    assert not desk.load("kill_steal: true\n", "舊").settings.config.lock_map.respect_other_parties
+
+
+def test_it_is_either_yes_or_no(desk: Desk) -> None:
+    wrong = desk.wrong("mode: active\nkill_steal: 搶\n")
+
+    assert f"{book.NAME} 第 2 行" in wrong and "只能寫 true 或 false" in wrong, wrong
 
 
 # --- off ---------------------------------------------------------------------------------------------

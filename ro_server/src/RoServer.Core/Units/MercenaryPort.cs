@@ -209,7 +209,7 @@ public static class MercenaryPort
 
     /// <summary>status_calc_regen_rate (status.cpp:5377-5465): the no-regen statuses, Tension Relax, Magnificat and
     /// SC_REGENERATION.</summary>
-    private static (bool Hp, bool Sp, int RateHp, int RateSp) RegenRates(Mercenary md, StatusDb db)
+    internal static (bool Hp, bool Sp, int RateHp, int RateSp) RegenRates(Unit md, StatusDb db)
     {
         bool hp = true, sp = true;
         int rateHp = 100, rateSp = 100;

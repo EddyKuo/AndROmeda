@@ -1110,9 +1110,15 @@ void MapRenderer::set_depth_pull(float units) {
 }
 
 void MapRenderer::draw_billboard(const Mat4& projection, const Mat4& view, Vec3 feet, const ro::RasterImage& image,
-                                 float scale) {
-    if (unit_casts_) city_->cast_shadow(feet, image, scale);
-    billboard(projection, view, feet, image, scale, true);
+                                 float scale, float opacity) {
+    if (unit_casts_ && opacity < 1) { // the shadow fades with the body
+        auto faded = image;
+        for (auto& pixel : faded.image.pixels) pixel[3] = std::uint8_t(float(pixel[3]) * opacity);
+        city_->cast_shadow(feet, faded, scale);
+    } else if (unit_casts_) {
+        city_->cast_shadow(feet, image, scale);
+    }
+    billboard(projection, view, feet, image, scale, true, opacity);
 }
 
 void MapRenderer::draw_shadow(const Mat4& projection, const Mat4& view, Vec3 feet, const ro::RasterImage& image,

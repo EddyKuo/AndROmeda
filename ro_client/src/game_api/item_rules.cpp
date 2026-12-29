@@ -47,7 +47,21 @@ std::string use_refusal(const Item& item, const std::string& name) {
     return {};
 }
 
-std::string sell_refusal(const Item& item, const std::string& name, bool quest_item) {
+namespace {
+// rathena itemdb.hpp CARD0_FORGE, CARD0_CREATE, CARD0_PET: the maker's name or a pet's stands where the cards would.
+constexpr std::uint32_t card0_forge = 0x00ff, card0_create = 0x00fe, card0_pet = 0x0100;
+bool special(const Item& item) {
+    const auto first = item.cards[0];
+    return first == card0_forge || first == card0_create || first == card0_pet;
+}
+// The id of the maker's character stands in the last two (skill_produce_mix).
+bool our_own_potion(const Item& item, std::uint32_t char_id) {
+    return char_id && item.type == ro::protocol::it_healing && item.cards[0] == card0_create &&
+           (item.cards[2] & 0xffff) == (char_id & 0xffff) && (item.cards[3] & 0xffff) == char_id >> 16;
+}
+} // namespace
+
+std::string sell_refusal(const Item& item, const std::string& name, bool quest_item, std::uint32_t char_id) {
     using namespace ro::protocol;
     if (item.wear_state) return "ProtectedItem: worn";
     if (item.favorite) return "ProtectedItem: a favourite";
@@ -55,7 +69,8 @@ std::string sell_refusal(const Item& item, const std::string& name, bool quest_i
     if (item.expire_time) return "ProtectedItem: rented";
     if (item.refine) return "ProtectedItem: refined";
     if (item.grade) return "ProtectedItem: graded";
-    if (std::ranges::any_of(item.cards, [](std::uint32_t card) { return card != 0; })) return "ProtectedItem: cards or a maker's name";
+    const bool carded = std::ranges::any_of(item.cards, [](std::uint32_t card) { return card != 0; });
+    if (carded && !our_own_potion(item, char_id)) return "ProtectedItem: cards or a maker's name";
     if (item.option_count || std::ranges::any_of(item.options, [](const Item::Option& o) { return o.index != 0; })) {
         return "ProtectedItem: random options";
     }
@@ -66,6 +81,28 @@ std::string sell_refusal(const Item& item, const std::string& name, bool quest_i
     if (name.empty()) return "ProtectedItem: nothing is known about it";
     if (opens_cards(item.item_id, name)) return "ProtectedItem: opens cards";
     return {};
+}
+
+bool is_gear(const Item& item) {
+    using namespace ro::protocol;
+    return (item.type == it_weapon || item.type == it_armor) && item.location != 0 && item.cards[0] != card0_pet;
+}
+
+int free_slots(const Item& gear, int slots) {
+    if (special(gear)) return 0;
+    const auto end = gear.cards.begin() + std::clamp(slots, 0, int(gear.cards.size()));
+    return int(std::count(gear.cards.begin(), end, 0u));
+}
+
+bool card_fits(const Item& gear, const Item& card) {
+    using namespace ro::protocol;
+    if (!card.location || !gear.location) return true;
+    if (!(gear.location & card.location)) return false;
+    const bool weapon = gear.type == it_weapon;
+    if (weapon && card.location == equip::hand_l) return false; // a shield's card, on a weapon for the left hand
+    constexpr auto both = equip::acc_l | equip::acc_r;
+    const auto side = card.location & both; // some go only into one of the two accessories
+    return weapon || !side || side == both || (gear.location & both) == side;
 }
 
 bool quest_text_names(const std::string& text, std::uint32_t item_id, const std::string& name) {

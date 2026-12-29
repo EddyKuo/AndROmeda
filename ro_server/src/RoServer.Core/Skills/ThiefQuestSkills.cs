@@ -1,8 +1,7 @@
 // The thief quest skills (npc/quests/skills/thief_skills.txt, Alcouskou). Ported from rathena
 // src/map/skills/thief/sandattack.cpp, backslide.cpp, findstone.cpp and stonefling.cpp (commit 1c33058), GPL-3.0.
 // TF_THROWSTONE's damage is MiscAttack (battle.cpp:6343).
-// Left out: Back Slide's ud->endure_tick (200 ms without flinching; endure_tick is not kept) and the pre-renewal
-// clif_slide branch.
+// Left out: the pre-renewal clif_slide branch.
 using RoServer.Core.Battle;
 using RoServer.Core.Data;
 using RoServer.Core.Items;
@@ -38,6 +37,7 @@ public static class ThiefQuestSkills
     {
         public override void CastEndNoDamageId(MapInstance map, Unit src, Unit bl, int lv, long tick, int flag)
         {
+            if (!Combat.IsEndure(map, bl, tick, visible: true)) bl.EndureTick = tick + 200; // backslide.cpp:17-18
             // RENEWAL: blown backwards from the way it faces, then clif_blown so no casting animation shows
             var count = map.Data!.Skills.Get(SkillId)?.GetBlewCount(lv) ?? 0;
             var moved = Knockback.Blown(map, src, bl, count, (int)bl.Dir, BlownFlag.IgnoreNoKnockback | BlownFlag.DontSendPacket);

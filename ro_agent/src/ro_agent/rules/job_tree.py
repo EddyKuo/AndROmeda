@@ -183,7 +183,7 @@ JOBS: Final[tuple[Job, ...]] = (
     ),
     _job("忍者", "Ninja", FIRST, (25, 4222), job_level=10),
     _job("槍手", "Gunslinger", FIRST, (24, 4228), job_level=10, also=("神槍手",)),
-    _job("超級初學者", "Super_Novice", FIRST, (23, 4045), job_level=10, also=("SuperNovice",)),
+    _job("超級初學者", "Super_Novice", FIRST, (23, 4045), job_level=10, base_level=45, also=("SuperNovice",)),
     # Made as a new character.
     _job("召喚師", "Summoner", FIRST, (4218, 4220)),
     _job("拳聖", "Star_Gladiator", SECOND, (4047, 4048, 4226, 4238), "跆拳", job_level=50),
@@ -253,6 +253,17 @@ def line_of(job_id: int | None) -> list[Job]:
     return line
 
 
+def next_of(job_id: int | None, sex: str | None = None) -> Job | None:
+    """What this job goes on to on the usual way: a second one to its reborn form. None: it is the last, or a third job
+    that has never been born anew. Of several the first one."""
+    job = of(job_id)
+    if job is None:
+        return None
+    fits = [other for other in JOBS if job.name in other.after and sex in (None, other.sex or sex)]
+    found = min(fits, key=lambda other: other.tier, default=None)
+    return None if found is None or not_reborn(found.name, job_id) else found
+
+
 def official(word: str) -> str:
     """The name we use for it. One that is not known stays as it is."""
     job = find(word)
@@ -281,18 +292,41 @@ def filled(names: Iterable[tuple[str, bool]]) -> list[tuple[str, int]]:
         if job is not None and not told and not (done and done[-1] in job.after and job.tier != TOP_SECOND):
             steps = way(job.name)[:-1]
             known = max((at + 1 for at, step in enumerate(steps) if step in done), default=0)
-            found += [(step, index) for step in steps[known:]]
+            missing = steps[known:]
+            if TOP_SECOND in (job.tier, *map(_tier, missing)) and REBIRTH in done and steps[0] not in done:
+                # The rebirth is written and what goes before it is not. The high novice becomes the first job again.
+                missing = (steps[0], *missing)
+            found += [(step, index) for step in missing]
         found.append((official(name), index))
     return found
 
 
+def sex_for(names: Iterable[str]) -> str:
+    """What a character has to be that is to become all of this: the first job that takes only one sex says it."""
+    return next((job.sex for name in names if (job := find(name)) is not None and job.sex), "male")
+
+
+def _tier(name: str) -> int:
+    job = find(name)
+    return 0 if job is None else job.tier
+
+
 def dead_end(name: str, earlier: Iterable[str]) -> str:
-    """The third job through which this fourth one is not to be reached, because the plan leaves out the rebirth."""
-    job, done = find(name), list(earlier)
+    """The third job through which this fourth one is not to be reached, because the plan leaves out the rebirth.
+    ``earlier``: also the jobs that the entries before it say they begin from."""
+    job, done = find(name), [official(step) for step in earlier]
     third = find(job.after[0]) if job is not None and job.tier == FOURTH else None
     if third is None or not third.high or third.name not in done or REBIRTH in done:
         return ""
-    return third.name if any(step in done for step in third.after) else ""
+    reborn, plain = third.after[:2]
+    return third.name if plain in done and reborn not in done else ""
+
+
+def not_reborn(name: str, job_id: int | None) -> bool:
+    """Whether this is the third job before that fourth one, in the form that has never been born anew."""
+    job = find(name)
+    third = find(job.after[0]) if job is not None and job.tier == FOURTH else None
+    return third is not None and bool(third.high) and job_id in third.ids - third.high
 
 
 def unreborn(name: str, earlier: Iterable[str], from_job: str = "") -> bool:
@@ -332,5 +366,10 @@ def _before(name: str, earlier: tuple[str, ...]) -> frozenset[int]:
     some = [other for step in ([last] if last else job.after) if (other := find(step)) is not None]
     return frozenset().union(*((other.high or other.ids) if job.tier == FOURTH else other.ids for other in some))
 
+
+#: What the guilds ask for at least when the file of the quest does not say (rathena npc/jobs/2-1, 2-2: JobLevel < 40).
+LEAST_JOB: Final = {FIRST: 10, SECOND: 40}
+#: The most that a job before the third can reach (rathena db/re/job_exp.yml).
+MOST_BASE: Final = 99
 
 _TOPS: Final = tuple(job for job in JOBS if job.tier == TOP_SECOND)

@@ -4,13 +4,12 @@ from __future__ import annotations
 
 from dataclasses import replace
 from types import SimpleNamespace
-from typing import Any
+from typing import Any, cast
 
-import pytest
 from engine_fakes import Plans, frame, me, monster, plan_once, profile, ticket
 from fight_fakes import args, kind
+from test_until import planner_with
 
-from ro_agent.behavior.job_quest import progress
 from ro_agent.behavior.job_quest import run as job_quest_run
 from ro_agent.behavior.memory import Memory, Setback
 from ro_agent.behavior.planner import _not_beside_a_lost_one
@@ -126,6 +125,29 @@ def test_dying_again_and_again_it_gets_up_at_once_each_time() -> None:
         plans.see(now_ms=now + 30_000)
 
 
+def test_the_dead_drink_nothing_while_the_way_up_is_in_doubt() -> None:
+    """Something still at us ends a wait, so that we strike back. Whoever lies there does neither, and each potion that
+    is refused waits longer for its next try: late, just when we are up again."""
+    settings = profile({**ENDLESS, "recovery_items": [{"item": "白色藥水", "hp_below": "50%"}]})
+    plans, lost = Plans(settings), ticket(ActionKind.RESPAWN, TicketState.UNKNOWN, created_ms=0)
+    plans.see(now_ms=0)
+    for now in range(100, 60_000, 500):
+        at_us = monster(cell=(101, 100), attacking_us=True)
+        out = plans.see(now_ms=now, own=me(alive=False, hp=0), units=(at_us,), open_tickets=(lost,))
+        assert out.intent is None and out.halt is None, out
+    assert "結果不明" in out.reason
+
+
+def test_who_waits_for_a_window_to_close_drinks_when_it_is_struck() -> None:
+    settings = profile({**ENDLESS, "recovery_items": [{"item": "白色藥水", "hp_below": "50%"}]})
+    dialog = DialogState(open=True, step=4, kind="menu", options=("好", "不要"))
+    closing = ticket(ActionKind.DIALOG_CLOSE, created_ms=0, step=4)
+    seen: dict[str, Any] = {"own": me(hp=200), "dialog": dialog, "open_tickets": (closing,)}
+    assert "等對話關閉" in Plans(settings).see(now_ms=100, **seen).reason
+    at_us = monster(cell=(101, 100), attacking_us=True)
+    assert kind(Plans(settings).see(now_ms=100, units=(at_us,), **seen)) is ActionKind.USE_ITEM
+
+
 def test_with_no_friend_to_raise_it_the_way_leads_over_the_save_point() -> None:
     settings = {"safety": {**ENDLESS["safety"], "on_death": "wait"}, "goal": {"max_deaths": 0}}
     plans, dead = Plans(profile(settings)), {"own": me(alive=False, hp=0)}
@@ -160,12 +182,14 @@ def test_an_answer_that_nobody_knows_is_never_given_twice() -> None:
     assert isinstance(_left_out(s, trip, "storage", Halt("unknown_dialog", "不認得的選單")), Hold)
 
 
-def test_a_quest_for_exp_that_waiting_does_not_help_is_left(monkeypatch: pytest.MonkeyPatch) -> None:
+def test_a_quest_for_exp_that_waiting_does_not_help_is_left() -> None:
     """It held the hunt like the quest of a job, for a reason from outside of it such as no way to its ground."""
     context = PlanContext(frame(now_ms=100_000), profile(ENDLESS), (), Mode.ACTIVE, 0, {})
     s = Situation(context, Memory(), [], None, True)
-    monkeypatch.setattr(progress, "current", lambda _: SimpleNamespace(reward=object(), aside=True, job="", goal=""))
-    s.memory.offers.found, s.memory.offers.seen_ms = "討伐吉芬原野", s.now
+    hunt = SimpleNamespace(
+        name="討伐吉芬原野", reward=object(), skill=0, piece=0, chain=None, aside=True, job="", goal=""
+    )
+    s.quest = cast(Any, hunt)
     s.memory.quest.sent_back = 3
     s.memory.setback = Setback(s.now, count=job_quest_run.TRIES - 1)
     assert job_quest_run.put_off(s, Halt("no_route", "找不到路")) is None
@@ -173,4 +197,27 @@ def test_a_quest_for_exp_that_waiting_does_not_help_is_left(monkeypatch: pytest.
     out = job_quest_run.put_off(s, Halt("no_route", "找不到路"))
     assert isinstance(out, Hold) and "討伐吉芬原野" in out.reason
     assert s.memory.setback is None and s.memory.quest.sent_back == 0
-    assert s.memory.offers.closed["討伐吉芬原野"] > s.now, "and it is not taken again at once"
+    assert s.memory.offers.rests.why_not("討伐吉芬原野", s.now), "and it is not taken again at once"
+
+
+def test_whoever_presses_start_sees_it_tried_at_once() -> None:
+    """Up to five minutes were left of the wait of the run before, and the player had just put it right."""
+    plans = Plans(profile({**TRIES, **BOW}))
+    plans.see(now_ms=0, **EMPTY)
+    plans.see(now_ms=5_000, **EMPTY)
+    assert "第 2 次" in plans.see(now_ms=5_100, **EMPTY).reason
+    plans.planner.reset("pause")
+    assert "第 2 次" in plans.see(now_ms=5_200, **EMPTY).reason
+    plans.planner.reset("stop")
+    assert "第 1 次" in plans.see(now_ms=5_300, **EMPTY).reason
+
+
+def test_and_the_way_and_the_settings_that_were_not_to_be_had() -> None:
+    memory = Memory()
+    memory.suspend("way:prontera 150,150", 1_800_000, "走不到")
+    memory.training.refused_until_ms = 1_800_000
+    for reason in ("pause", "profile"):
+        planner_with(memory).reset(reason)
+        assert memory.why_suspended("way:prontera 150,150") and memory.training.refused_until_ms
+    planner_with(memory).reset("stop")
+    assert not memory.why_suspended("way:prontera 150,150") and not memory.training.refused_until_ms

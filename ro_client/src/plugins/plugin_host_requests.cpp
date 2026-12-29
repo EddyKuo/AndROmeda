@@ -56,6 +56,7 @@ const std::vector<std::string>* section_permissions(const std::string& name) {
         {"nav", {"read.world"}},
         {"dialog", {"act.dialog"}},
         {"shop", {"act.shop.buy", "act.shop.sell", "act.shop.repair"}},
+        {"refine", {"act.refine"}},
         {"storage", storage_permissions()}};
     const auto it = table.find(name);
     return it == table.end() ? nullptr : &it->second;

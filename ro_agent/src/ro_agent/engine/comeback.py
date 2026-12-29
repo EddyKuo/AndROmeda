@@ -32,7 +32,17 @@ BY_HAND: Final = "manual_takeover"
 LATER_MS: Final = 30_000
 #: For good, until the player says otherwise.
 STAYS: Final = frozenset(
-    {"manual", "emergency", "goal_reached", "leader_lost", "control_expired", "elsewhere", "kicked", "storage_full"}
+    {
+        "manual",
+        "emergency",
+        "goal_reached",
+        "leader_lost",
+        "control_expired",
+        "elsewhere",
+        "kicked",
+        "storage_full",
+        "cannot_stay",
+    }
 )
 #: A window that the player has left open counts as their hand for this many times as long.
 WINDOW_TIMES: Final = 4
@@ -63,11 +73,23 @@ class Comeback:
             return None
         if touched(frame) and (taken is None or taken.code in (BY_HAND, "session_changed")):
             self.code, self.wait_ms, self.until_ms = BY_HAND, max(self.wait_ms, self.hand_ms), None
-        usable = frame.connected and frame.complete and frame.ready is not False and frame.scene != "login"
-        if usable and self.character and frame.self.name and frame.self.name != self.character:
-            return None
-        if not usable or frame.self.alive is None or (frame.self.alive is False and not may_be_dead):
+        if not frame.connected or frame.scene == "login":
             self.until_ms = None
+            return False
+        if not frame.complete:
+            # A busy computer: this is the last whole state once more, and says nothing about the wait.
+            return False
+        if frame.ready is False:
+            # A map that comes up. What is left of the wait is long enough, but it has to settle.
+            if self.until_ms is not None:
+                self.until_ms = max(self.until_ms, frame.now_ms + min(SOON_MS, self.wait_ms))
+            return False
+        if self.character and frame.self.name and frame.self.name != self.character:
+            return None
+        if frame.self.alive is False and not may_be_dead:
+            self.until_ms = None
+            return False
+        if frame.self.alive is None:
             return False
         if self.until_ms is None:
             self.until_ms = frame.now_ms + self.wait_ms * (WINDOW_TIMES if _window(frame) else 1)

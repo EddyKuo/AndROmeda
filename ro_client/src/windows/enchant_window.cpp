@@ -1,5 +1,6 @@
 #include "windows/enchant_window.hpp"
 
+#include "windows/item_tooltip.hpp" // strip_links
 #include "windows/shop_ui_common.hpp"
 
 #include <algorithm>
@@ -18,9 +19,10 @@ bool is_gear(const ro::protocol::InventoryItem& item) {
     return item.type == it_weapon || item.type == it_armor || item.type == it_shadowgear;
 }
 
-// "^RRGGBB" colour codes of client strings are dropped (this client draws
-// each line in one colour).
-std::string plain(const std::string& s) {
+// "^RRGGBB" colour codes and tags ("<B>改造資訊說明</B>") of client strings
+// are dropped (this client draws each line in one colour).
+std::string plain(const std::string& text) {
+    const auto s = item_tooltip::strip_links(text);
     std::string out;
     for (std::size_t i = 0; i < s.size(); ++i) {
         if (s[i] == '^' && i + 6 < s.size() + 0 &&
@@ -156,7 +158,7 @@ void EnchantWindow::refresh(const WindowContext& ctx) {
     auto& out = panel.begin(ctx.text, w, h, "附魔", "#" + std::to_string(ui_state.enchant_group));
     int y = title_h + 6;
     if (!g) {
-        panel.label(ctx.text, pad, y, "客戶端資料沒有這個附魔編號（shop_enchant_db.tsv）", shop_ui::red);
+        panel.label(ctx.text, pad, y, "客戶端資料沒有這個附魔編號", shop_ui::red);
         return;
     }
     // Left: the bag items this group takes.
@@ -400,7 +402,7 @@ void EnchantGradeWindow::refresh(const WindowContext& ctx) {
     constexpr int w = 360;
     const int rows = st.grade ? int(st.grade->materials.size()) : 0;
     const int h = title_h + 8 + 44 + 22 + rows * 34 + 34 + 70;
-    auto& out = panel.begin(ctx.text, w, h, "裝備等級強化", "@enchantgradeui");
+    auto& out = panel.begin(ctx.text, w, h, "裝備等級強化", "Esc");
     int y = title_h + 6;
     icon_box(panel, ctx, it ? it->item_id : 0, pad, y, gold);
     if (it) bag_item(panel, ctx, *index_, pad, y, 28, 28);
@@ -574,7 +576,7 @@ void ItemReformWindow::refresh(const WindowContext& ctx) {
     auto& out = panel.begin(ctx.text, w, h, "物品改造", ctx.name(st.reform_item));
     int y = title_h + 6;
     if (reforms.empty()) {
-        panel.label(ctx.text, pad, y, "客戶端資料沒有這個改造道具（shop_enchant_db.tsv）", shop_ui::red);
+        panel.label(ctx.text, pad, y, "客戶端資料沒有這個改造道具", shop_ui::red);
         return;
     }
     panel.label(ctx.text, pad, y, "可改造的物品", white, 12);

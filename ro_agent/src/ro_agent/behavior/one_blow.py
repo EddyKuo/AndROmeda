@@ -4,9 +4,9 @@ every further member who has hit it, and nothing for healing."""
 from __future__ import annotations
 
 from ro_agent.behavior.monsters import Assessed
-from ro_agent.behavior.sights import friends, is_dead
 from ro_agent.behavior.situation import Hold, Outcome, Situation
 from ro_agent.config.routes import HEAL
+from ro_agent.engine.leader import friends, is_dead
 from ro_agent.engine.types import ActionKind, Priority
 from ro_agent.rules.geometry import square_distance
 

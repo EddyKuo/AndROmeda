@@ -2,18 +2,32 @@
 
 from __future__ import annotations
 
+import re
 from dataclasses import replace
+from pathlib import Path
 from typing import Any
 
 import pytest
 from engine_fakes import RED, WHITE, Plans, frame, item, me, monster, profile, skill, skipped, ticket
 
-from ro_agent.behavior import escape
-from ro_agent.behavior.job_quest import beset
+from ro_agent.behavior import escape, outfit
+from ro_agent.behavior.job_quest import beset, progress
 from ro_agent.behavior.memory import Memory
 from ro_agent.behavior.monsters import assess
 from ro_agent.behavior.situation import Situation
-from ro_agent.behavior.town import areas, barrow, goods, ledger, rest, state, talk, warper
+from ro_agent.behavior.town import (
+    areas,
+    barrow,
+    buying,
+    goods,
+    ledger,
+    rest,
+    state,
+    storing,
+    talk,
+    warper,
+    why_go,
+)
 from ro_agent.behavior.town.places import Place, menu_entry, npc_at, parse_place
 from ro_agent.behavior.town.warper_table import REGIONS
 from ro_agent.config.profile import LoadedProfile
@@ -58,6 +72,42 @@ def situation(settings: LoadedProfile, counters: dict[str, int] | None = None, *
     memory = Memory()
     memory.observe(context)
     return Situation(context, memory, [], None, True)
+
+
+@pytest.mark.parametrize(
+    ("answers", "asked", "on"),
+    [
+        ([None], 1, True),
+        # The map had just changed, or the server was slow.
+        (["Timeout", None], 2, True),
+        (["StaleEpoch: map", "Timeout", None], 3, True),
+        # Three times are enough: from then on it is like any other thing.
+        (["ServerRefused"] * 9, outfit.MOST_REFUSALS, False),
+        # The game says yes, and it is not on.
+        (["yes"] * 9, outfit.MOST_REFUSALS, False),
+    ],
+)
+def test_what_was_taken_off_for_a_quest_is_put_on_again(answers: list[str | None], asked: int, on: bool) -> None:
+    """One refusal was taken for "the new job cannot wear it": armour with a card in it stayed in the bag for good."""
+    plans = Plans(profile({}, items={"gear": {"enabled": True}}))
+    shirt = item(2301, 1, 50, cards=(4058, 0, 0, 0), fits_in=16, category="equipment", damaged=False)
+    town = plans.planner._memory.town
+    town.undressed.append(outfit.mark(shirt))
+    sent: list[int] = []
+    for now in range(0, 400_000, 100):
+        more: dict[str, Any] = {}
+        if sent and now - sent[-1] in (100, 200):
+            answer = answers[len(sent) - 1]
+            state = TicketState.CONFIRMED if answer in (None, "yes") else TicketState.REJECTED
+            about = {"index": 50, "item_id": 2301, "fingerprint": shirt.fingerprint}
+            told = ticket(ActionKind.EQUIP, state, f"t-{len(sent)}", sent[-1], sent[-1] + 50, **about)
+            more["tickets"] = (replace(told, reason=answer if state is TicketState.REJECTED else None),)
+            if answer is None:
+                shirt = replace(shirt, equipped=True, worn_in=16)
+        out = plans.see(now_ms=now, bag=(shirt,), **more)
+        if out.intent and out.intent.kind is ActionKind.EQUIP and (not sent or now - sent[-1] > 1_000):
+            sent.append(now)
+    assert (len(sent), shirt.equipped, town.undressed) == (asked, on, [])
 
 
 @pytest.mark.parametrize(
@@ -110,7 +160,7 @@ def test_on_the_way_it_flies_from_what_its_blows_do_nothing_to(hp: int, after_ms
     s.memory.beset_by = foe.key, 100_000 - after_ms
     out = beset.fight_back(s, "路上")
     assert isinstance(out, Intent) and ("打不動" in out.reason) is flies
-    assert bool(s.memory.too_hard) is flies
+    assert bool(s.memory.too_hard.of) is flies
     if flies:
         # The next of its kind at once, unless a flight costs more than its blows.
         s.memory.beset_by = "", 0
@@ -130,7 +180,7 @@ def test_a_kind_that_we_have_hurt_before_is_fought_again() -> None:
         s.memory.beset_by = foe.key, 100_000 - after_ms
         out = beset.fight_back(s, "路上")
         assert isinstance(out, Intent) and ("打不動" in out.reason) is flies
-    assert not s.memory.too_hard
+    assert not s.memory.too_hard.of
 
 
 def settings(items: dict[str, Any] | None = None, **config: Any) -> LoadedProfile:
@@ -205,7 +255,7 @@ def test_supplies_on_the_list_are_sold_only_beyond_what_is_carried() -> None:
     items = {"sell_whitelist": ["紅色藥水"], "supplies": {"紅色藥水": {"min": 2, "keep": 10, "buy_to": 15}}}
     s = situation(settings(items), bag=(item(RED, 12, 3, category="healing"), item(RED, 8, 4, category="healing")))
     assert [(m.item.index, m.amount) for m in goods.to_sell(s)] == [(3, 5)]
-    assert goods.to_store(s) == []
+    assert storing.to_store(s) == []
 
 
 def test_what_is_stored() -> None:
@@ -225,41 +275,41 @@ def test_what_is_stored() -> None:
     )
     s = situation(settings(items, town_service={"save_map": "prontera"}, **config), bag=bag)
     # Potions of a rule and the wings for the way home stay, whatever is not listed goes.
-    assert [(m.item.index, m.amount) for m in goods.to_store(s)] == [(3, 4), (5, 50), (6, 1)]
+    assert [(m.item.index, m.amount) for m in storing.to_store(s)] == [(3, 4), (5, 50), (6, 1)]
     keeps = situation(settings({**items, "default_excess": "keep"}, **config), bag=bag)
-    assert [m.item.index for m in goods.to_store(keeps)] == [3]
+    assert [m.item.index for m in storing.to_store(keeps)] == [3]
 
 
 # --- what to buy ---------------------------------------------------------------------------------
 
 
-def buying(have: int = 2, zeny: int = 10_000, counters: dict[str, int] | None = None, **config: Any) -> Situation:
+def buyer(have: int = 2, zeny: int = 10_000, counters: dict[str, int] | None = None, **config: Any) -> Situation:
     items = {"supplies": {"紅色藥水": {"min": 1, "keep": 5, "buy_to": 12, **config.pop("supply", {})}}}
     bag = (item(RED, have, unit_weight=70),)
     return situation(settings(items, **config), counters, bag=bag, own=me(zeny=zeny))
 
 
 def bought(s: Situation, *rows: ShopRow) -> tuple[list[tuple[int, int]], str]:
-    wanted, notes = goods.purchases(s, rows or (ShopRow(RED, 50),))
+    wanted, notes = buying.purchases(s, rows or (ShopRow(RED, 50),))
     return [(p.amount, p.price) for p in wanted], "；".join(notes)
 
 
 def test_buying_up_to_the_number() -> None:
-    assert bought(buying()) == ([(10, 50)], "")
-    assert bought(buying(have=12)) == ([], "")
-    assert bought(buying(zeny=1_000, town_service={"min_zeny_reserve": 800}))[0] == [(4, 50)]
-    assert bought(buying(goal={"max_zeny_spent": 300}, counters={"zeny_spent": 100}))[0] == [(4, 50)]
-    assert "只買得起 0 個" in bought(buying(zeny=0))[1]
-    assert bought(buying(), ShopRow(RED, 50, stock=3))[0] == [(3, 50)]
+    assert bought(buyer()) == ([(10, 50)], "")
+    assert bought(buyer(have=12)) == ([], "")
+    assert bought(buyer(zeny=1_000, town_service={"min_zeny_reserve": 800}))[0] == [(4, 50)]
+    assert bought(buyer(goal={"max_zeny_spent": 300}, counters={"zeny_spent": 100}))[0] == [(4, 50)]
+    assert "只買得起 0 個" in bought(buyer(zeny=0))[1]
+    assert bought(buyer(), ShopRow(RED, 50, stock=3))[0] == [(3, 50)]
 
 
 def test_what_is_not_bought() -> None:
-    assert "沒有賣" in bought(buying(), ShopRow(WHITE, 50))[1]
-    assert "超過設定的 40" in bought(buying(supply={"max_price": 40}))[1]
-    s = buying()
+    assert "沒有賣" in bought(buyer(), ShopRow(WHITE, 50))[1]
+    assert "超過設定的 40" in bought(buyer(supply={"max_price": 40}))[1]
+    s = buyer()
     s.memory.town.prices[RED] = 45
     assert "從 45 漲到 50" in bought(s)[1]
-    s = buying()
+    s = buyer()
     s.memory.town.weights.clear()
     assert bought(s) == ([], "紅色藥水的重量未知，不買")
     assert goods.budget(situation(settings(), own=me(zeny=None))) == 0
@@ -271,6 +321,17 @@ def test_the_first_one_of_a_thing_can_be_bought() -> None:
     items = {"supplies": {"紅色藥水": {"min": 1, "keep": 5, "buy_to": 12}}}
     s = situation(settings(items), bag=(), own=me(zeny=10_000), shop=ShopState(True, "s1", 1, "buy", (row,)))
     assert bought(s, row) == ([(12, 50)], "")
+
+
+@pytest.mark.parametrize(("arrows", "zeny", "potions"), [(0, 150, []), (0, 1_250, [10]), (0, 700, [5]), (1, 150, [1])])
+def test_the_first_shots_are_paid_for_before_the_potions(arrows: int, zeny: int, potions: list[int]) -> None:
+    """Seen live: a new archer sold four green potions for its first arrows, and at the same counter bought seven. The
+    shop with the arrows comes second."""
+    items = {"supplies": {"紅色藥水": {"keep": 12, "buy_to": 12}, "箭矢": {"min": 200, "keep": 1500, "buy_to": 1500}}}
+    town = {"goods": {"prt_in 126 76": {RED: 100}, "prt_in 162 135": {1750: 1}}}
+    bag = (item(RED, 2, unit_weight=70), *((item(1750, arrows, 5),) if arrows else ()))
+    s = situation(settings(items, combat={"auto_ammo": ["箭矢"]}, town_service=town), bag=bag, own=me(zeny=zeny))
+    assert [amount for amount, _ in bought(s, ShopRow(RED, 100))[0]] == potions
 
 
 @pytest.mark.parametrize(
@@ -299,19 +360,82 @@ def test_the_potions_leave_money_for_the_ammunition(loaded: int, zeny: int, kept
     assert goods._for_ammo(situation(settings(items, **config), bag=bag, own=me(zeny=zeny))) == kept
 
 
+KUNAI, SHURIKEN = 1220001, 13250
+
+
+def thrower(zeny: int, kunai: int = 0, loot: int = 0) -> Situation:
+    """600 shuriken in the bag, which another skill throws than the kunai."""
+    kind = {"min": 150, "keep": 1_000, "buy_to": 1_000}
+    shop = {"prontera 1 1": {KUNAI: 30, SHURIKEN: 2}}
+    plan = settings(
+        {"supplies": {KUNAI: kind, SHURIKEN: kind}, "each": {JELLY: "sell"}},
+        combat={"auto_ammo": [KUNAI, SHURIKEN]},
+        town_service={"goods": shop},
+    )
+    bag = [item(SHURIKEN, 600, 1, unit_weight=1), item(JELLY, loot, 2, unit_weight=1)]
+    bag += [item(KUNAI, kunai, 3, unit_weight=1)] if kunai else []
+    return situation(plan, bag=tuple(i for i in bag if i.amount), own=me(zeny=zeny, weight=0, job_id=25))
+
+
+def test_shuriken_are_no_kunai_when_there_is_something_to_buy() -> None:
+    """Seen live: with 508 shuriken in the bag a kagerou had 9,699 Zeny and bought not one kunai."""
+    s = thrower(9_700)
+    s.memory.town.weights[KUNAI] = 1
+    assert bought(s, ShopRow(KUNAI, 30, unit_weight=1))[0] == [(161, 30)]
+    assert goods._for_ammo(s) == 4_850
+    assert goods._for_ammo(thrower(9_700, kunai=150)) == 0
+
+
+@pytest.mark.parametrize(
+    ("zeny", "kunai", "waits"), [(8_900, 0, True), (9_100, 0, False), (9_100, 149, False), (9_100, 150, True)]
+)
+def test_one_goes_home_for_kunai_when_there_is_money_for_them(zeny: int, kunai: int, waits: bool) -> None:
+    """Seen live: eight minutes with shuriken, at a ninth of the damage, and loot for 500 kunai in the bag."""
+    assert why_go.can_wait(thrower(zeny, kunai), str(KUNAI)) is waits
+    # Who cannot pay for them earns that first, on a ground where shuriken do.
+    assert goods.is_out_of_the_best(thrower(zeny, kunai)) is (waits and not kunai)
+
+
 @pytest.mark.parametrize(("loot", "job_id", "goes"), [(2_000, 24, False), (2_500, 24, True), (2_500, 0, False)])
 def test_the_loot_that_pays_for_a_butterfly_wing_is_sold_at_once(
     monkeypatch: pytest.MonkeyPatch, loot: int, job_id: int, goes: bool
 ) -> None:
     """Seen live: a rebellion of Base 110 with 27 Zeny stayed on the ground for Base 50, for that is near the town."""
     monkeypatch.setattr(goods, "no_wing_home", lambda s: True)
-    monkeypatch.setattr(goods, "_loot", lambda s: loot)
-    why = goods.completes_the_price(situation(settings(), own=me(zeny=27, job_id=job_id)))
+    monkeypatch.setattr(goods, "loot_zeny", lambda s: loot)
+    why = why_go.completes_the_price(situation(settings(), own=me(zeny=27, job_id=job_id)))
     assert (why == "賣掉身上的東西就買得起蝴蝶翅膀") is goes
 
 
+@pytest.mark.parametrize(("cart", "goes"), [(True, True), (False, False), (None, False)])
+def test_the_loot_in_the_cart_pays_for_the_next_job_too(
+    monkeypatch: pytest.MonkeyPatch, cart: bool | None, goes: bool
+) -> None:
+    """Seen live: a merchant with opals for 120,000 Zeny in the cart went on for half an hour among the zombies, for
+    the 130,000 that the quest of the alchemists asks for. ``None``: the player leaves the cart alone."""
+    monkeypatch.setattr(progress, "saving", lambda s: True)
+    monkeypatch.setattr(progress, "missing", lambda s: 100_000)
+    opals = tuple(item(727, 20, index, category="material", identified=True) for index in (1, 2))
+    kept = settings({"cart": {"enabled": cart is not None}, "sell_others_below_zeny": 30_000, "sell_whitelist": []})
+    s = situation(kept, has_cart=bool(cart), cart=opals if cart else (), own=me(zeny=1_892, job_id=5))
+    assert goods.loot_zeny(s) == (120_000 if goes else 0)
+    assert (why_go.completes_the_price(s) is not None) is goes
+
+
+@pytest.mark.parametrize(("loot", "goes"), [(80_000, False), (95_000, True)])
+def test_the_loot_that_pays_for_the_gear_of_a_trial_is_sold_at_once(
+    monkeypatch: pytest.MonkeyPatch, loot: int, goes: bool
+) -> None:
+    """Seen live: a lord knight who saved for the way to the rune knights hunted on with twice the money in the bag."""
+    monkeypatch.setattr(progress, "saving", lambda s: True)
+    monkeypatch.setattr(goods, "loot_zeny", lambda s: loot)
+    s = situation(settings(), own=me(zeny=10_000, job_id=4008))
+    s.memory.town.trial_zeny = 100_000
+    assert (why_go.completes_the_price(s) is not None) is goes
+
+
 def test_the_weight_when_setting_out() -> None:
-    s = buying()
+    s = buyer()
     s.context.frame.self  # noqa: B018
     heavy = situation(
         settings({"supplies": {"紅色藥水": {"buy_to": 90}}}), bag=(item(RED, 2, unit_weight=70),),
@@ -345,6 +469,19 @@ def test_places() -> None:
     two = Unit("5:1", UnitKind.NPC, (9, 9), class_id=139), Unit("6:1", UnitKind.NPC, (9, 9), class_id=47)
     found = npc_at(frame(units=two), Place("izlude", (9, 9)))
     assert found is not None and found.key == "6:1", "the other one only feels who walks over it"
+
+
+def test_the_table_of_the_warper_is_what_the_npc_says() -> None:
+    """Both are written by tools/datagen/build_warper_npc.py. One map more, and a menu leads elsewhere."""
+    npc = Path(__file__).parents[4] / "ro_server/data/import/npc/warper_tw.txt"
+    if not npc.exists():
+        pytest.skip("without the server beside it")
+    text = npc.read_text(encoding="utf-8")
+    pages = re.findall(r"setarray \.@m\$, (.+);", text)
+    theirs = [name for page in pages for name in re.findall(r'"([^"]+)"', page)]
+    assert theirs == [name for regions in REGIONS.values() for _, names in regions for name in names.split()]
+    entries = {entry for menu in re.findall(r'select\("([^"]+)"\)', text) for entry in menu.split(":")}
+    assert {name for kind in ("野外", "迷宮") for name, _ in REGIONS[kind]} <= entries
 
 
 def test_every_map_of_the_warper_is_listed_once() -> None:
@@ -384,8 +521,8 @@ def test_a_menu_entry_has_to_read_the_same() -> None:
     ("more", "why"),
     [
         ({"bag": (item(RED), jelly()), "own": me(weight=6_500)}, "負重 65%"),
-        ({"bag": (item(RED, 1),)}, "紅色藥水剩 1 個，低於 5"),
-        ({"bag": (item(RED), *(item(5_000 + i, 1) for i in range(96)))}, "背包只剩 3 格"),
+        ({"bag": (item(RED, 1),), "own": me(zeny=1_000)}, "紅色藥水剩 1 個，低於 5"),
+        ({"bag": (item(RED), *(item(5_000 + i, 1) for i in range(96))), "own": me(zeny=1_000)}, "背包只剩 3 格"),
         ({"bag": (item(RED),), "own": me(weapon_broken=True, zeny=5_000)}, "武器損壞"),
     ],
 )
@@ -413,7 +550,7 @@ def test_no_second_trip_right_after_the_first() -> None:
     plans.planner._memory.town.last_trip = (0, "no_supply")
     assert plans.see(now_ms=30_000, bag=(item(RED, 1),)).halt == "no_supply"
     plans.planner._memory.town.last_trip = (0, "no_supply")
-    assert plans.see(now_ms=70_000, bag=(item(RED, 1),)).halt is None
+    assert plans.see(now_ms=70_000, bag=(item(RED, 1),), own=me(zeny=1_000)).halt is None
 
 
 def test_loaded_with_loot_again_within_a_minute() -> None:
@@ -428,7 +565,7 @@ def test_after_a_death_things_are_put_in_order_first() -> None:
     items = {"supplies": {"紅色藥水": {"min": 1, "keep": 10}}}
     plans = Plans(settings(items))
     plans.planner._memory.refit_since_ms = 0
-    out = plans.see(own=me(map="prontera", cell=(156, 191)), bag=(item(RED, 3),))
+    out = plans.see(own=me(map="prontera", cell=(156, 191), zeny=1_000), bag=(item(RED, 3),))
     # Enough to go on, but short of what is to be carried: to the storage, not to the field.
     assert out.intent is not None and out.intent.args == {"map": "prontera", "x": 151, "y": 29, "max_zeny": 0}
     without = Plans(profile({"lock_map": FIELD}))

@@ -1,0 +1,24 @@
+# 忍者村的泰：50 個鋼鐵、100 個火種、100 個燃燒的心臟、50 個熱火石加 78,000 Zeny 打一把風魔熱火飛鏢（火屬性，ATK 185）。
+# 火種只有 101 級以上的怪會掉，所以從 96 級起才去收材料。
+name: 忍者村的風魔熱火飛鏢
+item: 13303
+zeny: 78000
+jobs: [Ninja]
+base_level: 96
+script: npc/quests/ninja_quests.txt
+steps:
+- when: {has: {999: 50, 7098: 100, 7097: 100, 7521: 50}}
+  do: talk
+  npc: {map: que_ng, x: 22, y: 62}
+  nearest_town: einbroch
+  cost: 78000
+  answers:
+  - {zh: 風魔熱火飛鏢, en: Fuuma Shuriken Rekka}
+  - {zh: 好！幫我做！, en: Yes! Make it for me!}
+- when: {}
+  do: gather
+  items:
+  - {item: 999, count: 50}  # 鋼鐵
+  - {item: 7098, count: 100}  # 火種
+  - {item: 7097, count: 100}  # 燃燒的心臟
+  - {item: 7521, count: 50}  # 熱火石，一顆 50 Zeny

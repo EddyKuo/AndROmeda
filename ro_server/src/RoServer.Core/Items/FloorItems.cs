@@ -14,10 +14,7 @@
 // pc_candrop (pc.cpp:11356-11369) checks item_db Trade NoDrop and the group permissions (Data/PlayerGroupDb.cs).
 // Left out: item_flooritem_check (the item_noequip map flag list), the drop pillar effect (item_db DropEffect and random
 // option pillars are not loaded, so ShowDropEffect is always 0), pet egg data
-// deletion on expiry, the
-// special-item broadcast, BS_GREED range, sc.cant.pickup / sc.cant.drop,
-// the nodrop map flag,
-// unit_stop_attack on pickup, and the CLR_DEAD vanish sent when a dead player tries to pick up.
+// deletion on expiry, unit_stop_attack on pickup, and the CLR_DEAD vanish sent when a dead player tries to pick up.
 using System.Collections.Concurrent;
 using RoServer.Core.Battle;
 using RoServer.Core.Data;
@@ -235,6 +232,7 @@ public static class FloorItems
     {
         if (fitem.Map is not { } map || p.Map != map) return false;
         if (Math.Max(Math.Abs(fitem.X - p.X), Math.Abs(fitem.Y - p.Y)) > 2) return false; // check_distance_bl(fitem, sd, 2)
+        if (p.Sc.CantPickup > 0) return false; // sc.cant.pickup: hidden, cloaked, playing dead, blade stop (pc.cpp:6200)
         if (Status.Manner.Blocks(p, Status.Manner.NoItem)) return false; // sc.cant.pickup: SC_NOCHAT with MANNER_NOITEM (pc.cpp:6200, status.cpp:5747-5762)
 
         // Wait for the loot priority of the top attackers before you (or before your party, with shared pickup).
@@ -270,7 +268,7 @@ public static class FloorItems
         return false;
     }
 
-    /// <summary>pc_candrop (pc.cpp:11356-11369), without sc.cant.drop (no status changes here).</summary>
+    /// <summary>pc_candrop (pc.cpp:11356-11369); sc.cant.drop is asked in TryDrop.</summary>
     public static bool CanDrop(Player p, InventoryItem it, GameData data)
     {
         if (it.Cards[0] == 0x0100 && it.Attribute == 1) return false; // itemdb_ishatched_egg (CARD0_PET)
@@ -284,6 +282,7 @@ public static class FloorItems
     {
         if (p.Character.Hp <= 0 || p.Map is not { } map || !p.OnMap) return false;
         if (NpcClick.CantAct2(p) || map.World?.NpcScripts?.IsBusy(p.CharId) == true) return false; // pc_cant_act2(sd) || sd->npc_id (clif.cpp:12051)
+        if (p.Sc.CantDrop > 0) return false; // sc.cant.drop: auto counter, blade stop (clif.cpp:12054)
         if (Status.Manner.Blocks(p, Status.Manner.NoItem)) return false; // sc.cant.drop: SC_NOCHAT with MANNER_NOITEM (clif.cpp:12054, status.cpp:5765-5780)
         if (index < 0 || index >= InventoryOps.MaxInventory || amount <= 0) return false;
         var it = p.Inventory.FirstOrDefault(i => i.Index == index);

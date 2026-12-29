@@ -1,0 +1,255 @@
+# What ro-agent calls the maps. twRO's own table (Navi_Map) has the names; here are those that it leaves out, by hand.
+# <map or pattern>	<name>. "*" stands for the rest of the code, and "{n}" in the name for the last number in it.
+# The first line that fits counts. Names of instances are those of tools/twro_text/tables, the others say what it is.
+# "!" before a map: this name instead of the one of twRO, which gives a town its title too (盧恩 米德加茲王國 首都普隆德拉).
+!prontera	普隆德拉
+!yuno	朱諾
+!alberta	艾爾貝塔
+!aldebaran	艾爾帕蘭
+!amatsu	天津町
+!comodo	克魔島
+!eclage	埃克拉珠
+!einbech	艾音貝赫
+!einbroch	艾音布羅克
+!geffen	吉芬
+!gonryun	崑崙
+!hugel	毀葛
+!izlude	依斯魯得島
+!jawaii	爪哇
+!lasagna	羅札納
+!lighthalzen	里希塔樂鎮
+!louyang	龍之城
+!manuk	魔怒克
+!mora	穆拉村
+!morocc	夢羅克
+!moc_ruins	夢羅克
+!niflheim	尼芙菲姆
+!payon	斐揚
+!rachel	拉赫
+!splendide	史波浪壯麗
+!umbala	汶巴拉
+!veins	菲音斯
+!xmas	薑餅城
+!alde_gld	露依納
+!dicastes01	艾爾迪卡斯特
+!ra_temple	瑟斯隆尼勒大神殿
+!pay_arche	弓箭手村
+1@tower	魔物終結塔
+2@tower	魔物終結塔
+3@tower	魔物終結塔
+4@tower	魔物終結塔
+5@tower	魔物終結塔
+6@tower	魔物終結塔
+1@cata	封印的地下墓地 1 樓
+2@cata	封印的地下墓地 2 樓
+1@orcs	獸人的記憶 1 樓
+2@orcs	獸人的記憶 2 樓
+1@nyd	尼德霍格巢穴 1 樓
+2@nyd	尼德霍格巢穴 2 樓
+1@mist	霧林迷宮
+1@pump	地下水道
+2@pump	地下水道
+1@cash	章魚洞穴
+1@ma_h	噩夢醫院 2 樓
+1@ma_c	寶箱巨鱷洞穴
+1@ma_b	食月暴龍湖
+1@lhz	保羅協夫研究所
+1@gl_k	過去的克雷斯特漢姆古城
+2@gl_k	過去的克雷斯特漢姆古城
+1@gl_k2	過去的克雷斯特漢姆古城 初階
+2@gl_k2	過去的克雷斯特漢姆古城 初階
+1@gl_he	過去的克雷斯特漢姆古城 挑戰
+1@gl_he2	過去的克雷斯特漢姆古城 挑戰
+1@gl_prq	克雷斯特漢姆古城的陷落
+1@ecl	埃克拉珠內部
+1@gef	吉芬魔法大賽
+1@gef_in	吉芬魔法大賽會場
+1@ge_st	吉芬魔法大賽會場
+1@ge_sn	吉芬夜間競技場
+1@xm_d	恐怖玩具工廠
+1@xm_d2	恐怖玩具工廠
+1@face	驚駭森靈巢穴
+1@spa	幽靈皇宮
+1@spa2	悔恨之墓
+1@tnm1	魔神之塔
+1@tnm2	魔神之塔
+1@tnm3	魔神之塔
+1@air1	飛空艇襲擊
+1@air2	飛空艇襲擊
+1@glast	芬里爾與莎拉
+1@def0*	波次防衛戰
+1@jtb	吉特巴的惡夢
+1@dth*	拜歐斯島
+1@rev	摩爾斯洞穴
+1@eom	魔神殿
+1@lab	中央實驗室
+1@uns	最後的房間
+1@mcd	查理斯頓的危機
+1@mir	意識之房
+2@mir	祝福儀式場
+1@sthb	天空要塞
+1@sthc	天空要塞
+1@sthd	天空要塞
+1@swat	邪心獵人軍事基地
+1@slw	韋爾納研究所中央室
+1@infi	無限空間
+1@rgsr	雷根貝勒研究所
+1@os_b	封印的歐斯
+1@cor	柯爾紀念館
+1@pop1	白晝中的半月
+1@md_pay	週末地下城
+1@md_gef	週五地下城
+1@begi	波利村
+1@bamq	暮光庭院
+1@lost	遺失時間的農場
+1@ghg	水上庭園
+1@herbs	隱密的花園
+1@ch_u	沉沒之塔
+*@ch_t	星座之塔
+1@mjo1	飛空艇墜落地
+1@mjo2	飛空艇墜落地
+*@thts	達納托斯塔台
+1@oz	歐茲迷宮
+1@tcamp	托爾火山軍事基地
+1@adv	大神官的別墅
+1@advs	虛偽的別墅
+1@jorlab	巴格特研究所
+1@jorchs	迷途之蛇的巢穴
+1@whl	飛空艇破壞作戰
+1@exsh	深邃森林
+*@vr*	幻想叢書
+vr_*	幻想叢書
+ch1_vr*	幻想叢書
+*@*	副本地圖
+aldeg_cas*	艾爾帕蘭公會城堡 {n}
+gefg_cas*	吉芬公會城堡 {n}
+payg_cas*	斐揚公會城堡 {n}
+prtg_cas*	普隆德拉公會城堡 {n}
+schg_cas*	秀發茲發德公會城堡 {n}
+arug_cas*	阿盧納貝茲公會城堡 {n}
+te_prtcas*	普隆德拉公會攻城戰城堡 {n}
+te_aldecas*	艾爾帕蘭公會攻城戰城堡 {n}
+te_prt_gld	普隆德拉公會攻城戰原野
+te_alde_gld	艾爾帕蘭公會攻城戰原野
+n_castle	新手公會城堡
+nguild_*	新手公會城堡
+gld_dun01*	公會地下城 斐揚
+gld_dun02*	公會地下城 艾爾帕蘭
+gld_dun03*	公會地下城 普隆德拉
+gld_dun04*	公會地下城 吉芬
+gld2_pay	深層公會地下城 斐揚
+gld2_ald	深層公會地下城 艾爾帕蘭
+gld2_prt	深層公會地下城 普隆德拉
+gld2_gef	深層公會地下城 吉芬
+schg_dun01	公會地下城 秀發茲發德
+arug_dun01	公會地下城 阿盧納貝茲
+teg_dun*	公會攻城戰地下城 {n}
+guild_*	公會戰場
+g_room*	管理員房間
+sec_*	管理員房間
+z_agit	公會基地
+pvp_room	對戰場入口
+pvp_*	對戰場
+arena_room	競技場入口
+force_*	計時競技場
+ordeal_*	團體戰鬥模式
+turbo_*	競速場地
+bat_*	戰場
+job_sword1	劍士轉職試煉場
+job_thief1	盜賊轉職試煉場
+job_knt	騎士轉職試煉場
+job_hunte	獵人轉職試煉場
+job_prist	祭司轉職試煉場
+job_wiz	巫師轉職試煉場
+job_cru	十字軍轉職試煉場
+job_monk	武道家轉職試煉場
+job_sage	賢者轉職試煉場
+job_soul	悟靈士轉職試煉場
+job_star	拳聖轉職試煉場
+job_gun	叛亂者轉職試煉場
+job_ko	日影忍者與月影忍者轉職試煉場
+in_hunter	獵人公會內部
+job3_arch*	大主教轉職試煉場
+job3_guil*	十字斬首者轉職試煉場
+job3_rang*	遊俠轉職試煉場
+job3_rune*	盧恩騎士轉職試煉場
+job3_war*	咒術士轉職試煉場
+job3_sha*	魅影追蹤者轉職試煉場
+sword_*	劍士試煉場
+new_zone*	初學者修練場
+new_event	活動場地
+new_*	初學者修練場
+prt_are_in	普隆德拉競技場內部
+prt_are01	普隆德拉競技場
+prt_castle	普隆德拉城內
+prt_fild08*	普隆德拉原野
+izlude_*	依斯魯得島
+iz_in_*	依斯魯得島內部
+iz_ac01_*	克里圖拉學院1樓
+iz_ac02_*	克里圖拉學院2樓
+iz_int*	介紹地圖
+iz_ng01	不明區域
+int_land*	孤島
+yuno_in05	朱諾 英靈殿入口
+valkyrie	英靈殿
+himinn	英靈殿
+um_dun01	汶巴拉密穴 1 樓
+um_dun02	汶巴拉密穴 2 樓
+que_god02	任務地圖
+que_sign*	任務地圖
+que_*	任務地圖
+quiz_*	問答會場
+alde_tt02	任務地圖
+alde_tt03	任務地圖
+lhz_que01	里希塔樂鎮任務地圖
+lhz_cube	里希塔樂鎮試驗場
+tha_scene01	達納托斯塔台回憶
+auction_*	拍賣場
+p_track*	波利賽跑場
+poring_w*	波利戰爭場地
+kh_kiehl01	啟 海伊洛的房間
+kh_kiehl02	啟 海伊洛的房間
+mosk_ship	莫斯科的船
+mosk_que	莫斯科任務地圖
+bossnia_*	戰場
+schg_que01	任務地圖
+evt_*	活動場地
+ma_zif*	馬來任務地圖
+ecl_in04	埃克拉珠內部
+silk_lair	任務地圖
+pprontera	普隆德拉
+niflxmas	尼芙菲姆
+sch_lab	任務地圖
+nakhyang	任務地圖
+x_lhz	里希塔樂鎮
+x_prt	普隆德拉
+x_ra	拉赫
+vis_h*	回憶之館
+20??rwc_*	世界大賽會場
+2025arena*	競技場
+25ros*	活動場地
+gon_test	崑崙試驗場
+e_hugel	毀葛
+rag_fes*	慶典會場
+memohall	紀念館
+airplane2	飛空艇
+luna_sf*	月亮活動場地
+hem_dun*	任務地圖
+hem_fild	任務地圖
+mu_fild01	未知的原野
+uknw_ruin*	未知的廢墟
+ygg_*	天地樹
+ch1zero*	第一章任務地圖
+ch1*	第一章任務地圖
+tra_fild*	普隆德拉郊外訓練場
+siege_test	公會戰場
+hunter_*	獵人試煉場
+knight_*	騎士試煉場
+priest_*	祭司試煉場
+wizard_*	巫師試煉場
+job_hunter	獵人轉職試煉場
+job_knight	騎士轉職試煉場
+job_priest	祭司轉職試煉場
+job_wizard	巫師轉職試煉場
+force_map*	計時競技場
+poring_c*	波利競賽場地

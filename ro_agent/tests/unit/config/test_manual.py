@@ -1,4 +1,4 @@
-"""The manual for 設定.yaml (docs 12f): what it tells players to write is loaded here as they would write it."""
+"""The manual for 設定.yaml (docs 12f) and the guide for AI assistants (12h): what they tell to write is loaded here."""
 
 from __future__ import annotations
 
@@ -23,9 +23,9 @@ KINDS = {"", "wrong", "hint", "soon"}
 FENCE = re.compile(r"^```(\w+)(?: (\w+))?\n(.*?)^```$", re.DOTALL | re.MULTILINE)
 
 
-def blocks() -> list[tuple[int, str, str, str]]:
+def blocks(doc: Path) -> list[tuple[int, str, str, str]]:
     """Line, kind, the block, and the text of the one after it."""
-    text = manual.DOC.read_text(encoding="utf-8")
+    text = doc.read_text(encoding="utf-8")
     found = list(FENCE.finditer(text))
     after = [match[3] for match in found[1:]] + [""]
     return [
@@ -35,11 +35,12 @@ def blocks() -> list[tuple[int, str, str, str]]:
     ]
 
 
-BLOCKS = blocks()
+AI_GUIDE = manual.DOC.with_name("12h-ai-guide.md")
+BLOCKS = [(f"{doc.name[:3]}-line-{line}", *rest) for doc in (manual.DOC, AI_GUIDE) for line, *rest in blocks(doc)]
 
 
 def of_kind(kind: str) -> list[object]:
-    return [pytest.param(body, told, id=f"line-{line}") for line, found, body, told in BLOCKS if found == kind]
+    return [pytest.param(body, told, id=where) for where, found, body, told in BLOCKS if found == kind]
 
 
 def loaded(folder: Path, text: str) -> list[ValidationReport]:
@@ -86,6 +87,16 @@ def test_the_mistakes_are_told_as_quoted(tmp_path: Path, text: str, told: str) -
 def test_the_hints_are_given_as_quoted(tmp_path: Path, text: str, told: str) -> None:
     (report,) = loaded(tmp_path, text)
     assert report.ok and told in warnings(report)
+
+
+def test_the_reasons_of_the_bag_are_told_as_quoted() -> None:
+    """A player looks there for the words of the page. "N" stands for a number."""
+    table = manual.DOC.read_text(encoding="utf-8").partition("### 物品頁怎麼看")[2].partition("### ")[0]
+    reasons = [row.split("|")[1].strip() for row in table.splitlines() if row.startswith("| ")][1:]
+    code = (Path(home.__file__).parent / "behavior").rglob("*.py")
+    said = re.sub(r"\{[^{}]*\}", "N", "".join(path.read_text(encoding="utf-8") for path in code))
+    assert len(reasons) > 12
+    assert not [reason for reason in reasons if reason not in said and reason != "---"]
 
 
 def test_the_table_of_chapters_is_whole() -> None:

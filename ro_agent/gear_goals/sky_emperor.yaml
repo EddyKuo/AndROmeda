@@ -1,0 +1,148 @@
+# 格式見 README.md。跆拳和拳聖空手打，所以 100 級以前沒有武器。
+career: 天帝
+styles: [太陽, 月光]
+shared:                   # shared/ 裡大家共用的目標
+  - noblesse_attack
+  - zombie_hat
+  - illusion_ring
+goals:
+  - from: 20
+    until: 59
+    slot: left_hand
+    item: 2101          # 鐵盾
+    get:
+      - { buy: true, zeny: 500 }
+    why: "空手也能拿盾，防禦 20 才 500 Zeny（rAthena db/re/item_db_equip.yml，讀 2026-12-29）"
+  - from: 26
+    until: 39
+    slot: armor
+    item: 15010         # 伊甸園制服Ⅱ
+    get:
+      - { quest: 伊甸園訓練二 征服殭屍洞 }
+    why: "任務送的，不花錢。防禦 46、HP+200（rAthena db/re/item_db_equip.yml，讀 2026-12-29）"
+  - from: 26
+    until: 39
+    slot: shoes
+    item: 2457          # 伊甸園短靴 Ⅱ
+    get:
+      - { quest: 伊甸園訓練二 征服殭屍洞 }
+    why: "任務送的，不花錢。防禦 16，和一件一起拿（rAthena db/re/item_db_equip.yml，讀 2026-12-29）"
+  - from: 40
+    until: 59
+    slot: armor
+    item: 15011         # 伊甸園制服 Ⅲ
+    get:
+      - { quest: 伊甸園訓練三 征服獸人村 }
+    why: "任務送的，不花錢。防禦 58、HP+300（rAthena db/re/item_db_equip.yml，讀 2026-12-29）"
+  - from: 40
+    until: 59
+    slot: shoes
+    item: 2458          # 伊甸園短靴 Ⅲ
+    get:
+      - { quest: 伊甸園訓練三 征服獸人村 }
+    why: "任務送的，不花錢。防禦 18（rAthena db/re/item_db_equip.yml，讀 2026-12-29）"
+  - from: 60
+    until: 174
+    slot: armor
+    item: 15031         # 伊甸園 制服Ⅳ
+    get:
+      - { quest: 高階訓練 克魔島 }
+    why: "任務送的，不花錢。防禦 70、MDEF+5、HP+500、SP+50，商店最好的大衣才 37（rAthena db/re/item_db_equip.yml，讀 2026-12-29）"
+  - from: 60
+    until: 174
+    slot: shoes
+    item: 2473          # 伊甸園短靴Ⅳ
+    get:
+      - { quest: 高階訓練 克魔島 }
+    why: "任務送的，不花錢。防禦 20（rAthena db/re/item_db_equip.yml，讀 2026-12-29）"
+  - from: 60
+    until: 174
+    slot: garment
+    item: 2571          # 伊甸園斗篷Ⅱ
+    get:
+      - { quest: 高階訓練 克魔島 }
+    why: "任務送的，不花錢。防禦 18、迴避 +12，商店最好的 13（rAthena db/re/item_db_equip.yml，讀 2026-12-29）"
+  - from: 60
+    slot: head_top
+    item: 18514         # 伊甸園圓帽Ⅱ[1]
+    get:
+      - { quest: 高階訓練 克魔島 }
+    why: "任務送的，不花錢。有洞（rAthena db/re/item_db_equip.yml，讀 2026-12-29）"
+  - from: 60
+    slot: left_hand
+    item: 2107          # 鏡盾
+    refine: 4
+    get:
+      - { buy: true, zeny: 60000 }
+    why: "商店買得到的盾裡防禦最高（45），跆拳到天帝都能拿（rAthena db/re/item_db_equip.yml，讀 2026-12-29）"
+  - from: 60
+    slot: right_hand
+    item: 1583          # P.字典Ⅰ
+    get:
+      - { quest: 高階訓練 克魔島 }
+    why: "攻擊 135。三轉後靠技能打，書比空手好（韓服攻略 inven.co.kr/board/ro/1957/1678，讀 2026-12-29：先空手，三轉後拿書）。任務只發給拳聖，轉成拳皇就領不到，所以 60 級起就去拿；拳聖自己空手有奔跑的 +100，拿書攻擊高、出手慢，兩邊差不多（推論；npc/re/quests/eden/eden_quests.txt、db/re/job_aspd.yml、src/map/battle.cpp，讀 2026-12-29）"
+  - from: 120
+    until: 174
+    slot: right_hand
+    item: 28604         # 緋紅色聖言之書[2]
+    refine: 7
+    wear_at: 7
+    get:
+      - { drop: 1117, map: gl_church, most_hours: 3 }
+    why: "攻擊 45，70 級以後每 10 級加 5，精煉幾級就加幾級的平方：120 級 +7 是 45 + 25 + 49，再加精煉的 35，等於 154，超過 P.字典Ⅰ 的 135。要玩家准許衝過安全值（beyond_safe）才拿。闇神官掉 0.5%（rAthena db/re/item_db_equip.yml、mob_db.yml，讀 2026-12-29）"
+  - from: 150
+    slot: right_hand
+    item: 28604         # 緋紅色聖言之書[2]
+    refine: 7
+    wear_at: 5
+    cards: [4092, 4092]   # 邪骸礦工卡片
+    get:
+      - { drop: 1117, map: gl_church, most_hours: 3 }
+    card_from:
+      - { drop: 1169, map: mjo_dun03, from: 145, most_hours: 60 }
+    why: "只精煉到安全值 +5 的話，150 級起才比 P.字典Ⅰ 好：45 + 40 + 25，再加精煉的 25，等於 135，另外多兩個洞。照太陽和月光的傷害算式，沒插卡片時比 P.字典Ⅰ 少 4%～7%，插了兩張卡片多 14%～17%（rAthena db/re/item_db_equip.yml、mob_db.yml，讀 2026-12-29）。145 級起兩個洞各插一張邪骸礦工卡片：每張對中型怪傷害 +15%、攻擊 +5，會自己去妙勒尼廢礦 3 樓打，1 倍平均一張 35 小時上下，之後到 200 級傷害共多兩成"
+  - from: 175
+    slot: right_hand
+    item: 28619         # 囚犯日記本[2]
+    refine: 4
+    get:
+      - { drop: 20371, map: gl_cas01_, most_hours: 40 }
+    why: "攻擊 210、HP 和 SP +5%，每精煉兩級攻擊再加 20（rAthena db/re/item_db_equip.yml，讀 2026-12-29）"
+  - from: 175
+    slot: armor
+    item: 15379         # 熔岩獸皮外套[1]
+    get:
+      - { drop: 20372, map: mag_dun03, most_hours: 4 }
+    why: "防禦 70、攻擊 +100，+7 再加 50（rAthena db/re/item_db_equip.yml，讀 2026-12-29）"
+  - from: 175
+    slot: garment
+    item: 20936         # 熔岩獸皮披肩[1]
+    get:
+      - { drop: 20378, map: mag_dun03, most_hours: 4 }
+    why: "防禦 35、爆擊 +5（rAthena db/re/item_db_equip.yml，讀 2026-12-29）"
+  - from: 175
+    slot: shoes
+    item: 22200         # 熔岩獸皮短靴[1]
+    get:
+      - { drop: 20372, map: mag_dun03, most_hours: 4 }
+    why: "防禦 40、爆擊 +5，+7 時全體型傷害 +5%（rAthena db/re/item_db_equip.yml，讀 2026-12-29）"
+
+  # ---- 100 級起：貴族鎧甲，其他幾件在 shared/ ----
+  - from: 100
+    slot: armor
+    item: 450044         # 貴族太陽爆炸戰袍[1]
+    styles: [太陽]
+    refine: 4
+    cards: [4031]         # 大嘴鳥卡片：HP 多 10%，練功時撿到才插
+    get:
+      - { barter: 貴族裝備 }
+    why: 防禦 70、攻擊 +50；伊甸園制服Ⅳ 防禦 70，不加攻擊（rAthena db/re/item_db_equip.yml，讀 2026-12-29）
+  - from: 100
+    slot: armor
+    item: 450045         # 貴族滿月腳戰袍[1]
+    styles: [月光]
+    refine: 4
+    cards: [4031]         # 大嘴鳥卡片：HP 多 10%，練功時撿到才插
+    get:
+      - { barter: 貴族裝備 }
+    why: 防禦 70、攻擊 +50；伊甸園制服Ⅳ 防禦 70，不加攻擊（rAthena db/re/item_db_equip.yml，讀 2026-12-29）

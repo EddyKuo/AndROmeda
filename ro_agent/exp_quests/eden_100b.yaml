@@ -1,0 +1,83 @@
+# 伊甸園物流總監（Gelkah）的每日任務裡，eden_100.yaml 沒列的三個，加上羅赫特（Rohtert）的兩個。
+# 數字讀自 npc/re/quests/eden/eden_100_111.txt 和 db/re/quest_db.yml，說明在 docs/5-research/56-eden-quests/567。
+# 接、交和第一次的布里刊都和 eden_100.yaml 一樣。join 只會讀到那個檔自己的 before，所以這裡要重寫一次。
+family: eden
+name: 伊甸園
+script: [npc/re/quests/eden/eden_100_111.txt, npc/re/quests/eden/eden_common.txt]
+join: eden.yaml
+way_min: 4
+count: 30
+npc: [moc_para01, 37, 95]
+town: prontera
+# 111 級以上去找她：打完的照給經驗（沒有彩券），一次對話只結一個；沒打完的會被刪掉。
+hand_in_level: any
+answers:
+- {zh: "我喜歡接委託！", en: "I like requests!"}
+- {zh: "我才不優柔寡斷！", en: "I am not indecisive!"}
+- {zh: "好，我來幫忙。", en: "Ok, I'll help."}
+- {zh: "討伐任務", en: "Hunting Quests"}
+- {zh: "接受委託。", en: "Accept the request."}
+before:
+- when: {quest: 13002, has: {7054: 50}}
+  do: talk
+  npc: {map: moc_para01, x: 37, y: 95}
+  nearest_town: prontera
+- when: {quest: 13002}
+  do: gather
+  items:
+  - {item: 7054, count: 50, from: [{monster: 1278, map: beach_dun2}]}
+# 交完布里刊，13002 就從任務視窗消失。她說清單還在寫，要先和羅赫特打招呼。
+- when: {heard: {zh: 我正在擬委託清單, en: I am making a request list}}
+  do: talk
+  npc: {map: moc_para01, x: 41, y: 95}
+  nearest_town: prontera
+each:
+- map: gl_cas01  # 卡拉特小丑 50 隻
+  level: 100
+  until: 110
+  quest: 13003
+  again: 13004
+  exp: [550000, 148000]
+  gives: [{item: 6549, count: 1}]
+  answers:
+  - {zh: "克雷斯特漢姆古城相關委託", en: "Glastheim related request"}
+  - {zh: "討伐卡拉特小丑", en: "Carat Hunting"}
+- map: spl_fild03  # 魯修拉黃蜂 74 隻。同一張圖有兩隻三角狂獅獸（Lv126，HP 140 萬）
+  level: 100
+  until: 110
+  quest: 13015
+  again: 13016
+  exp: [550000, 186500]
+  gives: [{item: 6549, count: 1}]
+  answers:
+  - {zh: "灰燼真空相關委託", en: "Ash Vacuum related request"}
+  # 這個選單裡也有「討伐任務」（那是捕蟲堇妖），所以要寫 ask，才會蓋過上面共用的那一句。
+  - {zh: "心理創傷", en: "Trauma", ask: 米德加爾特遠征隊那邊送來了很多委託, ask_en: There are many requests coming through from the Midgard Expedition.}
+- map: in_sphinx4  # 胡狼頭神 23 隻，HP 38,826
+  level: 100
+  until: 110
+  quest: 13044
+  again: 13045
+  exp: [550000, 186500]
+  count: 20
+  gives: [{item: 6549, count: 1}]
+  answers:
+  - {zh: "其他委託", en: "Other requests"}
+  - {zh: "討伐胡狼頭神－人面獅身像", en: "Anubis Hunting - Sphinx"}
+- map: spl_fild03  # 三角狂獅獸 2 隻，倒下後一小時才再出現
+  npc: [moc_para01, 41, 95]
+  level: 100
+  until: 110
+  # 第一次是 13046，之後每天是 13048。冷卻也有兩個：13047、13049。
+  quest: [13046, 13048]
+  again: 13049
+  count: 1
+  exp: [352000, 253000]
+  hand_in_level: same
+  why_not: 要先在 Base 110 以前替伊甸園物流總監交滿九十個以上的任務，光這些經驗就夠升到 111 級，所以正常練功開不了。
+  answers:
+  - {zh: 可以，沒問題！, en: "No I don't mind!"}
+  - {zh: 哪傢伙？, en: "One what?"}
+  - {zh: 你確定那是你自己一個人打的？, en: "You sure you did this yourself?"}
+  - {zh: 看來我別無選擇了。, en: I guess I have no choice.}
+  - {zh: 當然要好好教訓牠。, en: Lets give a good lesson for sure.}

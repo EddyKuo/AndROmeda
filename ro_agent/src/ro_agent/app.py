@@ -22,6 +22,8 @@ from ro_agent.engine.clock import Clock
 from ro_agent.engine.ports import Command, CommandKind, ControllerPort, ProfileLoader
 from ro_agent.engine.types import Mode, RunState
 from ro_agent.engine.view import LogLine
+from ro_agent.rules.error_words import error_text
+from ro_agent.rules.permissions import named as permission_names
 from ro_agent.ui import panels
 from ro_agent.ui.runner import NoWait, Pacer, RealTime, RecordedTime, Runner
 
@@ -232,7 +234,7 @@ def _open_replay(options: Options, *, paused: bool) -> ReplayRun:
     except (FormatError, ReplayError) as error:
         raise Refused(str(error), FAILED) from error
     except OSError as error:
-        raise Refused(f"讀不到錄製檔：{options.replay}（{error.strerror or error}）", FAILED) from error
+        raise Refused(f"讀不到錄製檔：{options.replay}（{error_text(error)}）", FAILED) from error
 
 
 def _told(report: ReplayReport) -> tuple[str, ...]:
@@ -267,12 +269,33 @@ async def replay_report(options: Options) -> Report:
     return Report(report.ok, _told(report))
 
 
-def validate(options: Options) -> Report:
-    """Offline: names and abilities that need the game's tables are listed as still to be checked."""
+# To be said before a check, which reads the plan once for each step of its training route.
+CHECKING = "檢查中…"
+
+
+def in_tenths(tell: Write) -> Callable[[int, int], None]:
+    """How far a check is, in words, each time that another tenth of it is done."""
+    told = 0
+
+    def progress(done: int, of: int) -> None:
+        nonlocal told
+        if (tenth := 10 * done // of) > told:
+            told = tenth
+            tell(f"{CHECKING}練功路線看過 {done}／{of} 段")
+
+    return progress
+
+
+def validate(options: Options, tell: Write | None = None) -> Report:
+    """Offline: names and abilities that need the game's tables are listed as still to be checked. ``tell``: hears
+    meanwhile how far it is."""
     from ro_agent.config import in_force
     from ro_agent.config.validate import validate_profile
 
-    found = validate_profile(make_loader(options), options.profile, stages=True)
+    if tell is not None:
+        tell(CHECKING)
+    progress = None if tell is None else in_tenths(tell)
+    found = validate_profile(make_loader(options), options.profile, stages=True, progress=progress)
     if not found.ok:
         return Report(False, ("設定有誤：", *(f"  {problem}" for problem in found.problems)))
     rows = [f"設定正確：方案 {found.profile_name}"]
@@ -283,10 +306,13 @@ def validate(options: Options) -> Report:
     if found.pending:
         rows.append(f"待查的名稱（連上遊戲後才能確認）：{'、'.join(str(name) for name in found.pending)}")
     if found.profile is not None:
-        rows.append("自動使用，由上往下（可以抄到 auto_use 再改）：")
+        rows.append("自動使用，由上往下（可以抄到「設定.yaml」的自動使用（auto_use）再改）：")
         rows += [f"  {row}" for row in in_force.report(found.profile)]
     if found.permissions:
-        rows += ["自動操作需要的權限：", *(f"  {need.name}　{need.reason}" for need in found.permissions)]
+        rows += [
+            "自動操作需要的權限：",
+            *(f"  {permission_names((need.name,))}　{need.reason}" for need in found.permissions),
+        ]
     return Report(True, tuple(rows))
 
 
@@ -314,7 +340,7 @@ def _end(run: Run, write: Write) -> int:
 
 class RunFailed(Exception):
     def __init__(self, error: BaseException) -> None:
-        super().__init__(f"執行中斷，已停止派送：{type(error).__name__}：{error}")
+        super().__init__(f"執行中斷，已停止操作：{error_text(error)}")
 
 
 async def run_headless(run: Run, max_steps: int, write: Write) -> int:

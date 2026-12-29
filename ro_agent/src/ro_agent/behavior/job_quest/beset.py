@@ -26,6 +26,10 @@ BESIDE_CELLS = 10
 # Who runs past them all is there in a few seconds from here, and a flight sets us down further off nearly always. Seen
 # live: eight flights in five minutes, two of them from thirty cells away.
 RUN_CELLS = 40
+# Without SP there is no fighting our way there: from this far off, on foot, a wing goes before the next fight. Seen
+# live: a stalker, its SP spent on the shadow, struck eight snowmen by hand on the way back to the flame, half a minute
+# each. That took 30 of the best potions, as dear as 150 wings, and it had to go home from there.
+SPENT_CELLS = 60
 # With more than this behind us it is not a matter of a few blows any more.
 TRAIL = 6
 
@@ -37,7 +41,7 @@ def beside(s: Situation, q: QuestMemory, step: QuestStep) -> bool:
         # along killed an assassin within two seconds.
         return False
     me = s.me.cell
-    cells = BESIDE_CELLS if step.fight_back or len(s.on_us) > TRAIL else RUN_CELLS
+    cells = BESIDE_CELLS if (step.fight_back and not combat.is_spent(s)) or len(s.on_us) > TRAIL else RUN_CELLS
     if me is None or recovery.is_critical(s) or min(square_distance(me, (x, y)) for _, x, y in step.npcs) > cells:
         return False
     q.beside_ms = s.now
@@ -46,14 +50,15 @@ def beside(s: Situation, q: QuestMemory, step: QuestStep) -> bool:
 
 def fly_nearer(s: Situation, q: QuestMemory, step: QuestStep, label: str) -> Outcome:
     """None: near enough, or no wing to spare, so on foot."""
-    me = s.me.cell
-    if me is None or s.me.casting or q.flights >= MOST_FLIGHTS:
+    me, spent = s.me.cell, bool(s.on_us) and combat.is_spent(s)
+    if me is None or s.me.casting or (q.flights >= MOST_FLIGHTS and not spent):
         return None
+    far, far_on_foot = (RUN_CELLS, SPENT_CELLS) if spent else (FAR_CELLS, FAR_ON_FOOT)
     apart = min(square_distance(me, (x, y)) for _, x, y in step.npcs)
-    if apart <= FAR_CELLS:
+    if apart <= far:
         on_foot = fly_on.leg_cells(s.frame.nav)
         landed = s.memory.flew_ms
-        if on_foot is None or on_foot <= FAR_ON_FOOT or (landed is not None and s.now - landed < fly_on.MEASURED_MS):
+        if on_foot is None or on_foot <= far_on_foot or (landed is not None and s.now - landed < fly_on.MEASURED_MS):
             return None
         apart = on_foot
     out = escape.wing_on(s, f"{label}：還差 {apart} 格，滿地都是怪，用飛的碰運氣", KEEP_WINGS)
@@ -100,13 +105,12 @@ def _too_hard(s: Situation, foe: Assessed) -> bool:
     # Of a kind that we have hurt before this one was only missed. Seen live: a rogue out of SP missed one turtle, and
     # flew from all the others after that, once 33 cells from where it had to go.
     if whole and kind is not None and kind not in hurt:
-        s.memory.too_hard[kind] = s.me.base_level or 0
+        s.memory.too_hard.put_off(kind, level=(s.me.base_level or 0) + STRONGER)
     return whole or _is_hard(s, foe)
 
 
 def _is_hard(s: Situation, foe: Assessed) -> bool:
-    level = s.memory.too_hard.get(foe.unit.class_id or 0)
-    return level is not None and (s.me.base_level or 0) < level + STRONGER
+    return bool(s.memory.too_hard.why_not(foe.unit.class_id or 0, s.now, s.me.base_level or 0))
 
 
 def near(s: Situation, step: QuestStep) -> bool:

@@ -19,15 +19,15 @@
 //   BD_LULLABY, BD_ETERNALCHAOS, BD_ROKISWEIL, BD_DRUMBATTLEFIELD, BD_RINGNIBELUNGEN, BD_SIEGFRIED, BD_RICHMANKIM,
 //   BD_INTOABYSS   done as ensembles (partner of the other sex in the same party next to the caster, average level,
 //                  SC_ENSEMBLEFATIGUE on both); SC_NIBELUNGEN's random effect (RINGNBL_*: HIT, FLEE, max HP / SP,
-//                  ASPD, all stats, ATK / MATK rate, the mastery ATK; HP / SP regen and SP cost not ported),
+//                  ASPD, all stats, ATK / MATK rate, the mastery ATK, regen, SP cost),
 //                  SC_SIEGFRIED's element and status resistances, SC_RICHMANKIM's EXP (Items/MobRewards.cs)
 //   BD_ADAPTATION   done (SC_ADAPTATION: songs cost 20% less SP)
 //   BD_ENCORE       done (recasts the last dance for half the SP)
 //   BA_MUSICALSTRIKE, DC_THROWARROW   done (Renewal ratios)
 //   BA_PANGVOICE, DC_WINKCHARM   done (Renewal: confusion + bleeding / confusion + hallucination on players; charm on mobs)
 //   BA_FROSTJOKER, DC_SCREAM     done (freeze / stun on everyone around 3 s later; party members a quarter of the chance)
-//   BA_MUSICALLESSON, DC_DANCINGLESSON   passives: the Renewal mastery ATK and the song bonuses are not ported
-// Left out: CG_* (Clown/Gypsy), basilica cells, SC_LONGING / SC_DANCING (pre-renewal only).
+//   BA_MUSICALLESSON, DC_DANCINGLESSON   passives (WeaponAttack.AddMastery, the SP rate and SC_DANCING's speed below)
+// The CG_* skills are in ClownSkills.cs. Left out: SC_LONGING (pre-renewal only).
 using RoServer.Core.Battle;
 using RoServer.Core.Data;
 using RoServer.Core.Status;
@@ -261,12 +261,16 @@ public static class BardSkills
     /// <summary>SC_RICHMANKIM on the killer: + val2 % exp (mob.cpp:3090-3091, RENEWAL).</summary>
     public static int ExpBonus(StatusChanges sc) => sc.Get(BardSc.RichmanKim)?.Val2 ?? 0;
     public static int Critical(StatusChanges sc) => sc.Get(BardSc.Fortune)?.Val2 ?? 0;                 // status.cpp:7511
-    public static int Watk(StatusChanges sc) => sc.Get(BardSc.DrumBattle)?.Val2 ?? 0;                  // status.cpp:7345
+    /// <summary>SC_DRUMBATTLE adds equip ATK in Renewal (battle.cpp:4556-4557; status.cpp:7344-7347 is pre-Renewal).</summary>
+    public static int EquipAtk(StatusChanges sc) => sc.Get(BardSc.DrumBattle)?.Val2 ?? 0;
     public static int Def(StatusChanges sc) => sc.Get(BardSc.DrumBattle)?.Val3 ?? 0;                   // status.cpp:7774
     public static int MaxHpRate(StatusChanges sc) => (sc.Get(BardSc.AppleIdun)?.Val2 ?? 0)             // status.cpp:3202
         + (Nibelungen(sc) == RingNblHpRate ? 30 : 0);                                                   // status.cpp:3237-3238
     public static int MaxSpRate(StatusChanges sc) => (sc.Get(BardSc.Service4U)?.Val2 ?? 0)             // status.cpp:3373
         + (Nibelungen(sc) == RingNblSpRate ? 30 : 0);                                                   // status.cpp:3360-3361
+    /// <summary>The lesson of the player's sex raises MaxSP by 1 % a level (RENEWAL, status.cpp:3358-3359).</summary>
+    public static int LessonSpRate(Player p) =>
+        SkillTree.Check(p, p.Character.Sex == "M" ? SkillIds.BA_MUSICALLESSON : SkillIds.DC_DANCINGLESSON);
     public static int DspRate(StatusChanges sc) => sc.Get(BardSc.Service4U)?.Val3 ?? 0;                // status.cpp:4662
     public static int CastRate(StatusChanges sc) => sc.Get(BardSc.PoemBragi)?.Val2 ?? 0;               // skill.cpp:10332
     public static int DelayRate(StatusChanges sc) => sc.Get(BardSc.PoemBragi)?.Val3 ?? 0;              // skill.cpp:10462
@@ -275,6 +279,15 @@ public static class BardSkills
     /// <summary>status_calc_speed slow-downs (status.cpp:8070, 8084).</summary>
     public static int Slow(StatusChanges sc) =>
         Math.Max(sc.Get(BardSc.EnsembleFatigue)?.Val2 ?? 0, sc.Get(BardSc.DontForgetMe)?.Val3 ?? 0);
+
+    /// <summary>SC_DANCING of a player without SC_ENSEMBLEFATIGUE: 500 less 40 (50 with SL_BARDDANCER) a level of the lesson.</summary>
+    // Ported from rathena src/map/status.cpp:8068-8078 (commit 1c33058), GPL-3.0
+    public static int DanceSlow(Player p)
+    {
+        if (!p.Sc.Has(ClownSc.Dancing) || p.Sc.Has(BardSc.EnsembleFatigue)) return 0;
+        var lesson = SkillTree.Check(p, p.Character.Sex == "M" ? SkillIds.BA_MUSICALLESSON : SkillIds.DC_DANCINGLESSON);
+        return 500 - (SoulLinkerSkills.HasSpirit(p, SoulLinkerSkills.SL_BARDDANCER) ? 50 : 40) * lesson;
+    }
 
     /// <summary>status_calc_aspd fixed (status.cpp:8257-8259): Impressive Riff raises the fixed bonus up to its value.</summary>
     public static int AspdFixed(StatusChanges sc, int bonus) =>
@@ -381,6 +394,9 @@ public static class BardSkills
             UnitSkill.NoDamage(map, src, target, SkillId, lv);
         }
     }
+
+    /// <summary>unit_can_attack (unit.cpp:3394-3395): a monster under SC_WINKCHARM does not attack the dancer (val2).</summary>
+    public static bool Charmed(Unit src, Unit target) => src is not Player && src.Sc.Get(BardSc.WinkCharm) is { } e && e.Val2 == target.Id;
 
     public sealed class WinkCharm() : SkillImpl(SkillIds.DC_WINKCHARM)
     {

@@ -12,9 +12,8 @@
 // unit_addshadowscar: one timer per scar, at most MAX_SHADOW_SCAR 100), clif.cpp:1568-1580 (clif_enchantingshadow_spirit)
 // and battle.cpp:1814-1815 (+3 % damage taken per scar). A scar's timer runs on the map where it was made; if the unit has
 // left that map when it runs out, the scar is dropped without touching the unit (map actors never reach into other maps).
-// The unit_skilluse rule that Shadow Stab and Savage Impact keep cloaking
-// (unit.cpp:2544-2549) has no counterpart because ro_server does not end cloaking on a skill use; the skills end it
-// themselves as their files do.
+// The unit_skilluse rule that Shadow Stab and Savage Impact keep cloaking (unit.cpp:2544-2549) is UnitSkill.ShowOnCast; the
+// skills end it themselves as their files do.
 using RoServer.Core.Battle;
 using RoServer.Core.Data;
 using RoServer.Core.Status;

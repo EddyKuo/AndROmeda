@@ -17,8 +17,19 @@ public sealed partial class MapServer
     private async Task OnPacketInOrder(PacketConnection conn, Session s, byte[] bytes)
     {
         await s.Gate.WaitAsync();
-        try { await OnPacket(conn, s, bytes); }
+        try
+        {
+            await SlowHandler.WatchAsync(OnPacket(conn, s, bytes), () => Describe(conn, s, bytes), SlowHandler.Limit,
+                Console.Error.WriteLine);
+        }
         finally { s.Gate.Release(); }
+    }
+
+    /// <summary>The packet, the connection and the player for the log (SlowHandler.cs).</summary>
+    private static string Describe(PacketConnection conn, Session s, byte[] bytes)
+    {
+        var id = BinaryPrimitives.ReadUInt16LittleEndian(bytes);
+        return $"0x{id:x4} {(Infos.TryGetValue(id, out var info) ? info.Name : "?")} of conn {conn.Id} ({s.Player?.Character.Name ?? "no character yet"})";
     }
 
     private static readonly Dictionary<ushort, PacketInfo> Infos = PacketTable.All.ToDictionary(p => p.Id);

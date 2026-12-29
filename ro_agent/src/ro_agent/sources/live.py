@@ -12,6 +12,7 @@ import time
 from dataclasses import dataclass, replace
 from typing import TYPE_CHECKING, Any
 
+from ro_agent import PLUGIN_ID
 from ro_agent.engine import events as kinds
 from ro_agent.engine.clock import Clock
 from ro_agent.engine.ports import Sink, Source
@@ -20,7 +21,7 @@ from ro_agent.ipc.client import CALL_SEC, ConnectInfo
 from ro_agent.ipc.convert import Converter, Reading, build_frame, game_event
 from ro_agent.ipc.protocol import EventMessage
 from ro_agent.ipc.queries import LiveCatalog, LiveQueries
-from ro_agent.ipc.session import PLUGIN_ID, LinkState, LiveSession, Reconnect
+from ro_agent.ipc.session import LinkState, LiveSession, Reconnect
 from ro_agent.sources.live_sink import LiveSink
 
 FRAME_SEC = 0.1

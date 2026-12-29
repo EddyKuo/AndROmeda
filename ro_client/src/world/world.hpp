@@ -224,6 +224,8 @@ struct Actor {
     // The name as the server sent it (English from rathena) when info.name
     // shows twRO's Chinese name instead (twro_text.hpp).
     std::string server_name;
+    // A script's own helper: its name is not written (invisible_units.hpp helper_name).
+    bool helper = false;
     Character motion;
     // Players (and NPCs with a player body) get a full doll; NPCs, monsters,
     // homunculi and mercenaries a body-only doll from the actor table.

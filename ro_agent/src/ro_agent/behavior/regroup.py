@@ -7,14 +7,14 @@ monsters that five of them had come to hunt. Dead again after twenty seconds.
 from __future__ import annotations
 
 from ro_agent.behavior import company
-from ro_agent.behavior.monsters import map_key
-from ro_agent.behavior.sights import cell_of, friends, is_dead, is_elsewhere, leader_of
 from ro_agent.behavior.situation import Halt, Hold, Outcome, Situation
 from ro_agent.behavior.town import areas, travel
 from ro_agent.behavior.town.places import Place
 from ro_agent.config.routes import LEAD
+from ro_agent.engine.leader import cell_of, friends, is_dead, is_elsewhere, leader_of
 from ro_agent.engine.types import PartyMember
 from ro_agent.rules.geometry import square_distance
+from ro_agent.rules.names import map_key
 
 # Nearer than that they come by themselves.
 FAR_CELLS = 30
@@ -63,7 +63,7 @@ def wait_to_be_met(s: Situation) -> Outcome:
 def to_be_met(s: Situation, leader: PartyMember) -> bool:
     """We have just come, and the leader is a long way off."""
     us, cell = s.memory.company, cell_of(leader, s.frame)
-    same = not is_elsewhere(leader, s.frame) and map_key(leader.map) == map_key(s.me.map)
+    same = not is_elsewhere(leader, s.frame) and map_key(leader.map) == s.here
     if us.part in (None, LEAD) or not same or not company.hunts_there(s, leader):
         # On the road the leader does not turn round. Seen live: three of us stood outside Prontera and waited.
         us.landed_ms, us.joined = None, False

@@ -6,10 +6,10 @@ from collections.abc import Mapping
 
 from ro_agent.behavior import encounter
 from ro_agent.behavior.monsters import Assessed
-from ro_agent.behavior.sights import friends, leader_of, unit_of
 from ro_agent.behavior.situation import Situation
 from ro_agent.config.routes import FIGHT, LEAD
 from ro_agent.engine import events
+from ro_agent.engine.leader import friends, leader_of, unit_of
 from ro_agent.rules.geometry import square_distance
 from ro_agent.rules.names import is_any
 from ro_agent.rules.roles import role_of

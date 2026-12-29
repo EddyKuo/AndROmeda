@@ -1,6 +1,6 @@
 # 281 RO Agent 踩雷與測試紀錄
 
-給所有參與的人和 AI agent。改外掛宿主（`ro_client/src/plugins/`、`ro_client/src/game_api/`）、`ro_agent/`，或做實測之前先看 §2，找到自己要做的事，再讀指到的那幾節。最後整理：2026-12-26。
+給所有參與的人和 AI agent。改外掛宿主（`ro_client/src/plugins/`、`ro_client/src/game_api/`）、`ro_agent/`，或做實測之前先看 §2，找到自己要做的事，再讀指到的那幾節。最後整理：2026-12-29。
 
 | 文件 | 內容 |
 | --- | --- |
@@ -31,26 +31,37 @@
 | 直接寫資料庫做測試角色 | §5.7 |
 | 測轉職任務、試煉 | §5.8、[282 §10](282-agent-lessons-combat.md#10-寫和測轉職任務) |
 | 寫或改 `job_quests/` 的任務檔 | [282 §10](282-agent-lessons-combat.md#10-寫和測轉職任務)、[格式說明](../../../ro_agent/job_quests/README.md) |
-| 在新的 worktree 跑測試 | §3.5、§6.1 |
-| 重新啟動測試 server | §3.8（倍率會回到 1，§5.6） |
+| 在新的 worktree 跑測試 | §3.5、§6.1、§6.11 |
+| 重新啟動測試 server，或改倍率、怪物數量 | §3.8（倍率會回到 1，§5.6） |
 | 比較兩個版本的打怪速度，或抽測方案、地圖 | §5.3、§5.9 |
 | 量影格時間和效能 | §6.6 |
+| 從錄影統計死亡、收入、傷害，或拿帳本和實測比 | §4.8 |
 | 看 ctest 或 pytest 的結果 | §6.9、§6.10 |
 | 檢查有沒有把 PIN、密碼寫出去 | §6.7 |
 | 測試偶爾失敗一次 | §6.8 |
+| 替修好的錯誤寫測試 | §6.13 |
+| 整理程式，不改行為；搬函式、拆檔案 | §7 |
+| 改 `tools/datagen/`、任務 yaml、路線、配點、裝備清單或傳送師的表 | §6.12 |
+| 加一句玩家看得到的文字，或改翻譯 | §6.15、§6.16、[283 §6.13](283-agent-lessons-town-and-host.md) |
+| 測試完還有 `conhost.exe` | §6.5、§6.17 |
 | 用腳本點畫面、按「允許」 | §4.1～§4.3 |
 | 看 log，找 agent 為什麼不動、不買、死掉 | §4.4～§4.7 |
 | 用 GM 指令佈置場景 | §5 |
-| 合併分支，或和別的 agent 同時工作 | §6.3～§6.5、§6.11、§6.12 |
+| 合併分支，或和別的 agent 同時工作 | §6.3～§6.5、§6.11、§6.12、§6.14 |
 | 改走路、巡邏、GPS、導航 | [282 §1](282-agent-lessons-combat.md) |
 | 改瞬移，或長路改用蒼蠅翅膀 | [282 §2](282-agent-lessons-combat.md) |
+| 改逃跑、喝水、補血的先後，或加一個會等待的步驟 | [282 §2.4、§3.11、§3.17、§4.3、§8.5](282-agent-lessons-combat.md) |
 | 改掛機循環、換地圖、停止條件、重試 | [283 §4.12、§4.24、§4.34～§4.36](283-agent-lessons-town-and-host.md)、[連續掛機](results/stay.md)、[263 §16.1](../26-agent/263-client-agent.md) |
 | 角色座標和伺服器不同 | [282 §1.10](282-agent-lessons-combat.md) |
 | 改攻擊、選怪，或角色站在怪旁邊不動 | [282 §3](282-agent-lessons-combat.md) |
+| 在記憶裡寫下「做過什麼」 | [282 §3.21、§3.22](282-agent-lessons-combat.md) |
+| 改範圍技、放棄打不到的怪，或「學到的事」要記多久 | [282 §3.18～§3.23](282-agent-lessons-combat.md) |
+| 還有翅膀和藥水卻死了，或加一個新的拒絕代碼 | [282 §2.6](282-agent-lessons-combat.md)、[283 §3.6](283-agent-lessons-town-and-host.md) |
+| 改路線、太難的地圖、死亡怎麼算 | [282 §9.16、§9.17](282-agent-lessons-combat.md) |
 | 排攻擊技能的順序 | [282 §4.8](282-agent-lessons-combat.md) |
 | 替職業選練功地圖 | [282 §9.2、§9.12](282-agent-lessons-combat.md) |
 | 改經驗任務的挑選 | [282 §9.14](282-agent-lessons-combat.md) |
-| 技能放不出來、逾時、被打斷、一直重放 | [282 §4](282-agent-lessons-combat.md) |
+| 技能放不出來、逾時、被打斷、一直重放 | [282 §4](282-agent-lessons-combat.md)；完全沒有回答看 §4.17 |
 | 狀態判斷不對，或查不到技能範圍 | [282 §5](282-agent-lessons-combat.md) |
 | 改坐騎、機甲、手推車 | [282 §6](282-agent-lessons-combat.md) |
 | 改隊伍、生命體、傭兵 | [282 §7](282-agent-lessons-combat.md) |
@@ -60,22 +71,32 @@
 | 寫或改方案、職業打法 | [282 §9](282-agent-lessons-combat.md) |
 | 改權限、同意框、緊急停止、花費上限 | [283 §1](283-agent-lessons-town-and-host.md) |
 | 改死亡、復活 | [283 §2.6](283-agent-lessons-town-and-host.md) |
-| 改控制權，或 agent 自己停下來 | [283 §2](283-agent-lessons-town-and-host.md) |
-| 改操作票據、等待、鎖 | [283 §3](283-agent-lessons-town-and-host.md) |
-| 改存轉生費、轉職學費 | [283 §4.45](283-agent-lessons-town-and-host.md) |
-| 改武器防具的挑選和購買 | [283 §4.43、§4.47](283-agent-lessons-town-and-host.md) |
+| 改控制權、自動恢復，或 agent 自己停下來 | [283 §2](283-agent-lessons-town-and-host.md) |
+| 改回城理由、被拒絕的紀錄、手推車 | [283 §4.5、§4.84～§4.89、§4.94、§4.95](283-agent-lessons-town-and-host.md) |
+| 改配點，或遊戲重開後的操作 | [283 §4.90](283-agent-lessons-town-and-host.md) |
+| 改操作票據、等待、鎖，或處理一種新的「沒成功」 | [283 §3](283-agent-lessons-town-and-host.md)，先看 §3.6 |
+| 改存轉生費、轉職學費，或去哪張圖賺錢 | [283 §4.45、§4.63](283-agent-lessons-town-and-host.md) |
+| 改銀行、會搬錢的步驟，或寫在磁碟上的角色資料 | [283 §4.77～§4.83](283-agent-lessons-town-and-host.md)，改完重跑 §4.81 後面那張表 |
+| 改武器防具的挑選和購買 | [283 §4.43、§4.47、§4.74、§4.76](283-agent-lessons-town-and-host.md) |
+| 改一趟補給先買什麼 | [283 §4.18、§4.102](283-agent-lessons-town-and-host.md) |
+| 加一種「先拿材料再去找人」的差事 | [283 §4.97、§4.103、§4.104](283-agent-lessons-town-and-host.md) |
+| 商店或倉庫沒有回應、整家跳過 | [283 §4.100、§4.101](283-agent-lessons-town-and-host.md) |
 | 改要帶多少藥水、什麼時候回城 | [283 §4.48、§4.49、§4.61 到 §4.66](283-agent-lessons-town-and-host.md) |
-| 改撿到的東西吃、賣還是存 | [283 §4.52、§4.58～§4.60](283-agent-lessons-town-and-host.md) |
+| 改撿到的東西吃、賣還是存 | [283 §4.52、§4.58～§4.60、§4.73、§4.75](283-agent-lessons-town-and-host.md) |
 | 改做箭，或接其他的製作清單 | [283 §4.53～§4.56](283-agent-lessons-town-and-host.md)、[做箭實測](results/arrows.md) |
+| 改做藥水，或加新的進城差事 | [283 §4.97～§4.99](283-agent-lessons-town-and-host.md)、[做藥水實測](results/brewing.md) |
 | 改 `@分類` 的預設值 | [283 §4.57](283-agent-lessons-town-and-host.md) |
 | 改買賣、修理、存倉、整補 | [283 §4](283-agent-lessons-town-and-host.md)，改完重跑三種斷線 |
 | 開了商店卻沒買，或看不出決策的原因 | [283 §4.18](283-agent-lessons-town-and-host.md)、[283 §4.20](283-agent-lessons-town-and-host.md) |
+| 加任務資料，或改伊甸園任務 | [283 §4.67～§4.72](283-agent-lessons-town-and-host.md)、[282 §9.14、§9.15](282-agent-lessons-combat.md)、[伊甸園實測](results/eden.md) |
 | 遇到 NPC 對話 | [283 §5](283-agent-lessons-town-and-host.md) |
-| 改外掛視窗、面板或 Console | [283 §6](283-agent-lessons-town-and-host.md) |
+| 改外掛視窗、面板或 Console | [283 §6、§4.93、§4.96](283-agent-lessons-town-and-host.md) |
 | 加封包、IPC 欄位或拒絕代碼 | [283 §7](283-agent-lessons-town-and-host.md) |
 | 打包、安裝、改啟動腳本 | [283 §8](283-agent-lessons-town-and-host.md) |
-| 改喝水、補狀態、坐下的規則，或 `auto_use` | [265 §5.25](../26-agent/265-agent-control-files.md)、[自動使用](results/auto-use.md)、§5.10 |
-| 改設定欄位、合併規則、範本 | [283 §9](283-agent-lessons-town-and-host.md) |
+| 改喝水、補狀態、坐下的規則，或 `auto_use` | [265 §5.26](../26-agent/265-agent-control-files.md)、[自動使用](results/auto-use.md)、§5.10 |
+| 改設定欄位、合併規則、範本 | [283 §9](283-agent-lessons-town-and-host.md)，改載入時看 §9.14 |
+| 改 `deny`、`spending`，或加只屬於方案的設定 | [283 §9.10、§9.11](283-agent-lessons-town-and-host.md) |
+| 改轉職等級的檢查，或重載設定 | [283 §9.12、§9.13](283-agent-lessons-town-and-host.md) |
 | 決定玩家的檔案放哪裡、分成幾個檔案 | [283 §9.7](283-agent-lessons-town-and-host.md) |
 
 ## 3. 開測試環境
@@ -108,6 +129,7 @@
   - 一個帳號一次只跑一支腳本。後一支開頭會先關掉那個帳號的 client，前一支就顯示「連線中斷」，看起來像 server 斷線。`live/jobs/busy.py` 會替帳號上鎖，可以直接複製去用。
   - Git Bash 沒有 `pkill`，以為停掉的背景腳本可能還在跑。用 PowerShell 的 `Get-CimInstance Win32_Process` 查自己腳本的 PID 和啟動時間，只停自己開的。腳本用 `timeout` 包起來。用 Claude Code 的 `TaskStop` 停掉的迴圈也可能留著：有一支 `go.sh` 半小時後又用舊程式開了一隻角色。
   - 收工時除了 `live.py who`，也要看 `Get-Process ro_client,ro_agent`，因為 `live.py` 只認得自己開的。有一個測試 client 測完沒關，又跑了十二個小時。
+  - `out.log` 每次啟動都重寫，要留的先複製出來。行首的時間是啟動後過了多久，不是幾點幾分；當成時鐘看，會以為紀錄慢了半小時。
 - 狀態：測試方法
 
 ### 3.4 測試期間不要同時編譯
@@ -157,11 +179,14 @@
 | --- | --- |
 | `dotnet publish -o` 到別的資料夾，啟動時找不到 `protocol\packet_lengths_20260219.txt` | server 從執行檔位置往上找 `../protocol/`。測試時用 `dotnet build ro_server/src/RoServer.Host -c Release`，從 `build/ro_server/bin/RoServer.Host/Release/net10.0/ro_server.exe` 執行。要發佈就照 [102 §11.2](../../1-guide/102-ro-server-quickstart.md) 把檔案帶齊 |
 | 換了新版 server，修正卻沒有效果 | 停舊 server 之前，先用 `grep -a` 查新 DLL 裡有沒有這次修正的方法名稱，確定合併真的有進去 |
+| 測試 server 是自己開的，數字卻和之前對不起來；開了 `@mapflag noexp`，角色還是一直升級 | 開之前先比兩個時間：`git log -1 --format=%cd -- ro_server/src` 和 `RoServer.Core.dll` 的日期。DLL 比較舊就先重編。2026-12-29 用了前一天的 DLL，一輪 14 隻的結果全部作廢 |
 | server 重開後，GM 腳本全部失敗，或一直等不到玩家 | MCP 的位址變了。把 `<work>/agent-live/mcp.json` 重新複製到自己的資料夾，不要印出內容 |
 | 想看 `ro_server.exe` 有哪些參數，打了 `--help`，結果直接用預設設定開服（7900，正式資料庫） | 它不認得 `--help`，不認得的參數會被忽略。參數查 [109](../../1-guide/109-server-command-line-reference.md)，執行時一定帶 `--config <測試設定>`。2026-12-25 發生過一次，開了約兩分鐘，沒有人連線，資料沒有變 |
 | 測試資料庫是空的，沒有帳號可以登入 | `ro_server.exe --config <測試設定> --add-account 帳號 密碼 M`，加完就結束，不會開服 |
 | 好幾個 client 同時跳 `map: receive failed` | 先對時間。51 份紀錄全部落在四個 server 重開的時刻，不是 client 或 server 的錯。agent 會自己連回去（88 秒後接著跑過一次） |
 | 用 MCP 的 `quest_progress` 改任務進度，回 NotPermitted | control 身分沒有這個權限。任務進度存在 server，分幾段接著打就好 |
+| `@exprate 5000` 被拒絕 | 上限是 1,000。測試 server 的 `ro_server.json` 加 `MaxRateCommand`，最高 100,000（[109 §3.5](../../1-guide/109-server-command-line-reference.md#35-新角色與上限)） |
+| 用 `@setbattleflag` 改怪物數量沒有用 | 怪物在啟動時就排好了。寫在測試 server 自己的 `ro_server.json`：`"BattleConf": {"mob_count_rate": 300}`，再重開。不要寫進 `data/import/conf/battle_conf.txt`，正式的 server 也讀那一份 |
 
 ### 3.9 `ro_client.exe` 和資料表要一起換
 
@@ -172,6 +197,9 @@
   - 改了 `tools/twro_text/tables/`，要重新產生 `twro_text.tsv` 放進測試用的 `data/tables`（§3.6）。
   - 要新 client 的功能先看欄位有沒有值：舊 client 的 `self.falcon`、`self.warg`、`party_info.items` 是 null。
 - 很多 client 同時在跑時，新開一個 CMake 建置目錄 45 分鐘還沒做完。大家共用一份建置，C++ 改完連同 ctest 交出去，由一個人增量編譯。
+- 只從建置資料夾複製 `ro_client.exe` 開不了遊戲，旁邊還要有 `ro_client.ini` 和 `data`。
+- 已經建好的測試角色，`設定.yaml` 裡寫著遊戲的路徑。後來才用環境變數指定新的 client，它還是開舊的那一份。
+- 編譯的時候不要存 C++ 檔。編譯器讀到一半被改，`.obj` 的時間會比原始碼新，內容卻是舊的，下一次建置就跳過它。登入後馬上 0xC0000005，或畫面上的字和原始碼不同，先 `touch` 那幾個檔再建一次。
 - 狀態：測試方法
 
 ### 3.10 實測跑程式的快照，不要直接跑工作樹
@@ -234,7 +262,7 @@
 | 角色在哪裡站著不動 | [`agent_stalls.py`](../../../tools/testing/README.md) 讀錄影，照原因加總 |
 | 方案的條件和伺服器的條件差在哪 | `python live/jobs/tools/cond.py 方案名`，列出 rathena 的條件 |
 | 已經花了多少 | `/plugin` 的「花費上限」頁，有「已花費／還能花」 |
-| 是不是真的開始了 | 要看到「執行中」，而且真的打到普通怪。只看到「執行中：開始」或面板的「進行中」還不算 |
+| 是不是真的開始了 | 要看到「進行中」，而且真的打到普通怪。只看到「進行中：開始」或面板的「進行中」還不算 |
 
 ### 4.6 看起來像缺陷，其實是電腦忙
 
@@ -249,6 +277,21 @@
 
 - 正確做法：把那次的錄影拿來重播，外面包一層，印出 `to_spend`、`_next_round`、`_offers`。一分鐘左右就看得出錢是扣在補給、任務還是保留的底線。
 - 狀態：測試方法
+
+### 4.8 讀錄影做統計時，容易算錯的事
+
+| 想算什麼 | 哪裡會錯 | 正確做法 |
+| --- | --- | --- |
+| 倒下幾次 | 倒下的角色 HP 是 1，或根本沒有值。數「HP 是 0 的影格」會算成沒死過，2026-12-29 有兩隻角色的「零死亡」就是這樣來的 | 數送出幾次復活 |
+| 被誰打死 | `Death` 的 `by` 是 client 記得的最後一個打過他的（`snapshot_reader.cpp` 的 `last_hit_`），可能是很久以前的怪 | 看倒下前 5 秒的傷害事件 |
+| 為什麼身上還有翅膀卻死了 | 決策的理由只寫「剛被拒絕」 | 在死前 30 秒找 601 的 `StaleRevision`（[282 §2.6](282-agent-lessons-combat.md)） |
+| 一個階段賺了多少 | 轉生前錢會全部存進銀行，轉生後再領出來。照錢包的增減算，會多出幾百萬的「收入」 | 進出銀行的錢不算收入，也不算支出 |
+| 一招打多少 | 只看怪物 HP 的變化，一下就倒的那幾次看不到，平均會低很多（艾斯帕實際 26,000 到 38,000，算出來是 5） | 把打倒的那一下也算進去 |
+| 改了 5% 有沒有比較好 | 同一套裝備、同一張圖、三次各 11 分鐘，每小時擊殺數就差到 712 到 798 | 短測看不出 5% 的差別，這麼小的差別用算的，不要用跑的 |
+| 掉多少 HP、喝多少藥水 | 沒有 `b55a0e073` 的 server，登入越久數字越高，因為「幾隻怪在打你」會多算（[283 §7.5](283-agent-lessons-town-and-host.md)） | 先看 server 有沒有這個修正，沒有就重新登入再量 |
+
+- 把錄影切成一段一段停留，用 [`agent_stays.py`](../../../tools/testing/README.md)。它和帳本的比較見 [盜賊系 §5.1](results/career-thief.md)、[每張地圖的收入](results/map-yields.md)。
+- 狀態：測試方法，都是 2026-12-29 實際算錯過的
 
 ## 5. 佈置場景
 
@@ -285,7 +328,8 @@
 | 加血 | 直接 `@heal +N`。先 `@heal` 再 `@heal -N` 會回滿一下，坐著的角色就站起來了 |
 | 扣血 | `@heal -N` 算一次傷害，會觸發 `single_hit_damage`。測 `hp_below` 時把它寫成 `null` |
 | 沒有 SP | 坐下回得很快，用 `live/party/drain.py 角色 秒數` 持續扣到 0 |
-| 沒有翅膀 | 601 和 12323（新手專用蒼蠅翅膀）都要刪。`@delitem` 數量大於持有數時會刪光 |
+| 沉默 | 角色離線時寫進資料庫的 `sc_data`：`type` 6、`tick` 是剩下的毫秒、`val1` 1。登入後就有，不用找怪來放 |
+| 沒有翅膀 | 601 和 12323（新手專用蒼蠅翅膀）都要刪。`@delitem` 數量大於持有數時會刪光。測「飛不走」時邊測邊看背包，路上撿到一個就會拿去飛 |
 | 沒有彈藥 | `@itemreset` 不清裝備中的彈藥，也不脫裝備。另外刪，例如 `@delitem 13200 1000`，再確認紀錄出現「彈藥用完」 |
 | 詛咒 | 道具 12112，一定中，LUK 要低。12237 和 679 在測試 server 上只給出血，沒有中毒。用完道具要再下 `/agent start`，因為滑鼠操作會讓 agent 暫停 |
 | 武器損壞 | 兩隻角色在同一張野外圖，施法者（創造者，職業 4019）用 `@pvpon`、`@allskill`、`@item 7135 100`、`@item 7136 100`，再 `@useskill 490 10 對方名字`，每次約 10%。目標 AGI 先降低，結束一定要 `@pvpoff`。靠怪物（3628 的技能 343）打 700 多下都沒壞。另一個做法是先 `@useskill 343 10 自己`，再用任何物理技能打人（`live/town/brkw.py`）。備用武器換上後也會壞，只要壞一把就馬上停手 |
@@ -383,7 +427,10 @@
   - 先用 `pytest --durations=40` 和 `cProfile` 看時間花在哪裡。單元測試要 188 秒，一半以上在重複解析同一批設定檔；讀過的檔案留在記憶體後（`config/yaml_reader.py`），降到 87 秒，測試一項都沒少。
   - ctest 用 `-j 10`，158 項只要 32 秒。
   - 已完成的分支先合成一個，只建置、打包、實測一次。各分支分開建置，同一份 client 會編譯好幾遍。
-- 掉寶 100 倍時，一次只打倒 60 隻以內，等地上的東西消失（約一分鐘）再做下一輪，並挑沒有別人的地圖。東西太多時遊戲和那張地圖都會卡住（[283 §6.5](283-agent-lessons-town-and-host.md)）。先用 `map_loop` 看 server 有沒有卡住。
+- 掉寶 100 倍時，一次只打倒 60 隻以內，等地上的東西消失（約一分鐘）再做下一輪，並挑沒有別人的地圖。卡住的原因 2026-12-27 已修（[283 §6.5](283-agent-lessons-town-and-host.md)），但地上幾千件時畫面還是會變慢，也很難看清楚。先用 `map_loop` 看 server 有沒有卡住。
+- 要一路練到 200 級時，倍率要更高：110 到 200 要 162 億經驗，1,000 倍也要 17 小時。打倒一隻最多升一級，所以倍率再高也不會跳級。當時用的倍率和時段記在 [287 §7](287-full-career-scripts.md)，每個結果都要寫清楚是在哪個倍率下跑的。
+- 怪物數量不要調高來加快。300% 時機械工匠在 `jupe_core2` 8 分鐘死 10 次，修羅任務的狼 10 分鐘一隻都沒打到；同樣的路在 100% 都走得過。轉職任務和「這張圖危不危險」只能在 100% 下看。
+- 伺服器修好一個戰鬥的錯以後，之前量的傷害和收入都要重量。例子見 [287 §7](287-full-career-scripts.md)。
 - 狀態：測試方法
 
 ### 5.7 直接寫資料庫做的角色
@@ -405,6 +452,8 @@
 | 角色一直站在普隆德拉 | 負重超過上限，走不動。獨頭彈一發重 120，給 200 發就超過九倍。給彈藥前先算重量 |
 | 換地圖的方案一直寫「等待換成」 | 額外的 YAML 放錯段落，設定被拒絕。先用 `test_presets.py` 載入一次再上線 |
 | 沒有起始裝備，也不在 `iz_int` | 要測新手流程，讓 ro-agent 自己創角（§5.2「第一次使用的玩家」） |
+| 重設同一隻角色以後，素質全變成 1、技能不見 | 只改了等級或職業，沒有一起給素質和技能。每次重設都要給完整的一組 |
+| 二轉的技能一個都沒送過來，只看到一轉的 | 一轉的技能點沒有用滿 49 點，伺服器就只送一轉的技能樹（[裝備清單 §3](results/gear-goals.md)） |
 
 用 GM 給的藥水過關不算數。白色纖細藥水（547）商店沒有賣，拿它過的試煉看不出補給夠不夠。最後要有一次只靠自己買的補給跑完。
 
@@ -466,8 +515,12 @@
 - commit 用 `&&` 接在格式、ruff、mypy、pytest 後面。用 `;` 的話測試失敗也照樣 commit（`20248c74` 就是這樣）。重新產生設定的 JSON schema 要放在測試之前，否則 `test_schema.py` 會失敗。
 - 新增封包 handler 時，`ro_client/tests/packet_handlers_expected.txt` 也要加一行，否則 `ro_packet_dispatch`、`ro_packet_lengths_builtin` 會失敗。
 - 暫存腳本放自己的子資料夾。共用的 `ci.sh` 曾被同名檔案蓋掉，協調者以為 commit 了，其實沒有。commit 後看 `git log -1` 和 `git status`。
+- 不要從別的測試資料夾 import 小工具，那個測試檔就不能單獨跑。不同資料夾的測試檔也不要同名：各自跑都過，一起跑就中斷（`test_names_of_tests.py` 會擋）。
 - 新資料夾、新檔案要寫進該資料夾的 README。合併後跑 `python tools/docs/check_readmes.py` 和 `python tools/docs/build_index.py --check`，都要 0 problems。
 - 動到 `ro_server` 的封包或路由，要跑完整的 Protocol、Core、Architecture、Integration 四個測試專案。路由表的每一列和總數寫死在 `ro_server/tests/RoServer.Integration.Tests/MapPacketRouterTests.cs`。worktree 沒有 `ro_server/rathena` 時，從有 submodule 的 checkout 複製 `db`、`npc`、`conf`、`src`、`sql-files`，跑完刪掉。`Packets.g.cs` 只用 `python tools/datagen/gen_packets.py` 產生。
+- 長時間的工作用工具的 `run_in_background`，不要用 `&`、`( … &)` 或 `nohup` 丟到背景：指令結束後沒有人管得到它，忘了停也看不出來。
+- 停掉測試的 `bash`，pytest 的 Python 子行程可能還在跑。停完列出 `/proc/*/cwd`，工作目錄在自己暫存資料夾裡的，用它的 `winpid` 停掉，再列一次。
+- 測試結束後跑一次 `live.py sweep`，它會關掉沒人用的 `conhost.exe` 和空的 Windows Terminal 視窗，裡面還有程式在跑的不會動。2026-12-28 使用者的螢幕上多了 402 個最小化的空視窗，佔 578 MB，從 18:22 到 20:15 陸續出現，當時有八個 agent 同時跑測試。原因沒有找到：出現的那兩個時間，都有 agent 剛用 `( … &)` 開測試，但照同樣的方式重做兩次都沒有再出現。
 - 狀態：測試方法
 
 ### 6.6 影格時間忽快忽慢，先看顯示卡用量
@@ -491,6 +544,10 @@
 - 現象：重跑一次就過了，失敗那次寫出的檔案也不見了，查不到原因。
 - 原因：pytest 的暫存資料夾只保留最近幾次。
 - 正確做法：失敗後先把那次的 basetemp 複製到別處，再重跑。自己指定 `--basetemp` 時，每次換一個資料夾，因為 pytest 開始時會先清空它。
+- 原因可能在程式，不在測試。`test_an_error_of_ours_that_comes_with_the_crash_does_not_hide_it` 看起來像等得太短，讓它多等一下就過了。真正的錯是：按下開始、遊戲還沒答應時，遊戲剛好當掉，就沒有人把它開回來（`babf9cb3`）。先寫出「在哪兩步之間發生就會失敗」，確定那個空檔程式是對的，再改測試的等待。
+- 測試裡用 `asyncio.sleep(0)` 一直轉，會占住 GIL，別條執行緒幾乎輪不到。`test_a_long_wait_says_how_long` 平常 3 秒，視窗多的時候每次都超過 10 秒。等待的迴圈用 `asyncio.sleep(0.01)`，和測試無關的系統呼叫換成假的。
+- `tests/ipc` 一次紅好幾個，先看是不是 `TimeoutError`。CPU 98% 時，假的遊戲超過 10 秒才開起來，`test_ipc_run` 49 個錯 8 個；幾分鐘後同一份程式單獨跑，全部通過。紀錄檔不動也不一定是卡死，可能只是分不到 CPU（10 秒只用到 0.2 秒）。
+- 放寬了等待時間還是失敗，先看外面是不是還有一層更短的。`test_each_replays_the_same` 把錄影的關檔上限調到 60 秒也沒用，因為 `engine/controller.py` 的 `RECORDER_CLOSE_SEC` 只給 4 秒。用一個故意慢的假檔案就能重現，不用等電腦忙。
 - 狀態：測試方法
 
 ### 6.9 編譯失敗後，ctest 照樣會通過
@@ -505,6 +562,10 @@
 - 現象：在指令裡再加一個 `-q`，輸出就沒有「passed」，用 grep 找會以為沒通過。
 - 原因：pytest 的設定已經有 `-q`，加兩次會連總結都省略。
 - 正確做法：看結束碼。新測試第一次失敗時也要看訊息，確認失敗的原因就是要測的那件事。
+- 背景執行時，指令最後接了 `echo "exit $?" >> 紀錄檔`，工作通知的結束碼就是 `echo` 的，永遠是 0。要看紀錄檔最後一行，再找 `FAILED`。
+- 指令最後寫 `; true` 會把 pytest 的結束碼蓋掉。有一次檔名打錯，`exit 4`，一個測試都沒跑，看起來卻像通過。
+- 等到紀錄檔最後一行是 `exit 0` 才 commit。有一次測試還在跑就先 commit，結果 15 個失敗，而別人已經合併。
+- 不要用「這個改動碰不到那一份測試」當理由跳過。`b68d7d34` 改瞄準時略過了 `job_quest`，結果裡面有一個測試直接呼叫 `_best_cell`，而它的假技能沒有 `cast_ms`，下一次整套跑才發現。
 - 狀態：測試方法
 
 ### 6.11 用 `land.sh` 合進主幹
@@ -520,6 +581,10 @@
   - 主幹只由 `land.sh` 移動，不要自己 `update-ref`。懷疑東西掉了，用 `git merge-base --is-ancestor commit 主幹` 查。
   - 不要用 `git stash`，它是所有 worktree 共用的。
   - `presets/routes.json`、`builds.json`、`job_quests.json`、`gear_table.py` 都是產生的。衝突時先解原始檔，再重跑產生器。
+  - 測試讀的是當下的檔案。合併的檢查在跑時，不要改同一個 worktree，寫到一半的檔案會讓整輪 25 分鐘白跑。先 commit，再到另一個 worktree 合併和測試。
+  - 用 `git commit-tree` 自己做合併時，第二個 parent 從 `MERGE_HEAD` 拿。寫分支名稱的話，測試期間分支又往前走了，別人剛合進去的東西就會無聲消失。
+  - Git 說「檔案會被覆蓋」，`git diff` 卻是空的：產生器寫 LF，Git 取出來是 CRLF，大小不同就算改過。`git add` 那個檔就好，內容不會變。
+  - `git add` 之前先搜尋 `<<<<<<<`。
 - 狀態：`land.sh` 已改，合併後會檢查主幹還在裡面（2026-12-26）
 
 ### 6.12 合併後，先重新產生 `job_quests.json` 再測
@@ -527,4 +592,113 @@
 - 現象：盧恩騎士的測試卡在同一步 10 分鐘。
 - 原因：Git 把 `presets/job_quests.json` 當文字合併，沒有報衝突，內容卻和 `job_quests/*.yaml` 對不上。產生器新加的欄位也會這樣不見：`hp` 少了，要打的怪就變成沒有。
 - 正確做法：合併主幹後先跑 `python tools/datagen/build_agent_jobs.py`，再跑測試。產生的檔不要手改。
+- 不確定哪些表過期時，跑 `python tools/datagen/check_agent_data.py --quick`，不到一秒。過期的用 `--fix` 重做，要幾分鐘。`test_generated_data.py` 會檢查同一件事。它看不到 `build/` 裡的表變了：改過翻譯後，四支任務產生器要各跑一次 `--check`（[342 §10](../../3-features/34-text/342-twro-text-all.md#10-每一句都拿去查一次表2026-12-29)）。
+- `--fix` 的最後一行要是 `up to date`。它曾經停在第一支就結束，後面四張表一直是過期的：它在程式碼裡找 `"--tables"` 猜要給什麼選項，四支產生器共用一個 `main` 之後就猜錯了。現在直接問那支程式的 `--help`（`9020f7b2`）。
+- 路線、配點、裝備清單和職業腳本互相有關，改一個就可能要重做好幾份（`presets/careers/`、`routes.json`、`builds.json`、`gear_goals.json`）。這些檔衝突時隨便選一邊，再跑 `--fix`。`agent_stamps.json` 記的是每份從哪些來源做出來，要一起 commit；只留舊的那一份，合併後會有十幾張表顯示過期。
+- 測試說裝備清單或小頭目的名單不對，先看是不是 `gear_goals.json` 比來源舊。三個分支各帶一份時發生過，重做就好，程式沒有錯。
+- `grounds.json`（每張圖的收入）和 `one_map.json`（單地圖練功）是估算，舊一點不算錯，`--fix` 不會動它們，檢查也不會失敗。但路線改很多以後會開始亂指：一份舊的 `one_map.json` 把人派去一小時會倒下 80 次的地圖。發佈前，或大批合併後，跑一次 `--fix --all`。
+- `--tables` 用預設的 `build`。指到 `dist/data/tables` 會停在 `build_agent_builds.py`，因為那裡沒有 `skill_list.tsv`。
 - 狀態：開發規則
+
+### 6.13 新測試要在舊程式上失敗過
+
+- 現象：替船票那一項寫的測試，在舊程式上也通過，等於沒有測到。
+- 原因：測試裡兩種東西的順序剛好讓舊程式先賣了對的那一種。
+- 正確做法：把 main 的 `src`、`presets`、`schemas` 用 `git archive` 解到另一個資料夾，配上新的 `tests`，`PYTHONPATH` 指到那裡的 `src` 跑一次。每個新測試至少要有一種情況失敗，再拿去測新程式。用不存在的模組寫的測試會整個載入失敗，那不算數，要另外確認。
+- 狀態：測試方法
+
+### 6.14 十幾個 agent 同時改同一份程式
+
+2026-12-29 有十幾個 agent 一起做職業腳本，下面每一項都有人白花過時間。
+
+| 看到的 | 原因 | 正確做法 |
+| --- | --- | --- |
+| 魔物賽跑換聖水的步驟，兩個人各寫了一份；翅膀被鎖住 30 秒的修正也有兩份 | 都是動手寫完才說 | 開始寫之前，先在共用的筆記寫「我要做這個」。每個檔案只有一個負責人，別人要改就告訴他 |
+| 13 個分支同時跑合併檢查，CPU 97%，每一輪都有逾時的假失敗 | 每個人各跑一整套 | 開發時只跑改到的檔案。編譯和測試排成一列，一次一個。要上主幹時先把所有分支合成一個，整套只跑一次，失敗的由改到那裡的人修 |
+| 改了排隊的上限，等著的工作沒有反應 | 正在等的程式只在開始時讀一次設定 | 停掉等待中的重新排，或讓它每次都重讀 |
+| 電腦慢了一成，查出來是監看的腳本 | 每幾秒叫一次 PowerShell 或 WMI，一次就開好幾百個行程 | 看檔案或資料庫，一分鐘一次。不要用 PowerShell 或 WMI 輪詢 |
+| 工作早就做完，監看的迴圈還在背景跑 | 只等「成功」那一種結果 | 迴圈要有結束條件：成功、失敗、行程不見、時間到。結束時連自己的 shell 一起關 |
+| 想試好幾個分支合起來的樣子，又不想多開 worktree | — | `git merge-tree --write-tree A B` 會得到合併後的 tree，用 `git archive` 解到資料夾就能跑（§3.10 有 `ro_agent/` 的寫法）。有衝突時它會列出檔名 |
+| 別人的行程看起來死了，想幫忙停掉 | 分不到 CPU 的 pytest 和真的卡死的，看起來一樣 | 只停自己開的。別人的問本人或協調者 |
+
+- 筆記裡寫錯的，寫一條更正並註明改掉哪一條。這一輪有好幾條後來被推翻，只讀到前一條的人就會照錯的做。
+- 狀態：測試方法
+
+### 6.15 新增玩家看得到的文字，同一個 commit 就要補中文
+
+- 現象：分支自己的測試都過，合併後 `ro_server_text` 或 `ro_client_text` 失敗。
+- 原因：這兩個 ctest 掃整份原始碼，只跑自己的測試不會碰到。
+- 正確做法：
+  - `ro_server` 的句子加在 `tools/twro_text/tables/sys_ro_server.tsv`。client 的寫中文，真的要留英文才在 `tools/testing/client_text_ok.tsv` 加一列並寫理由（[344 §1](../../3-features/34-text/344-client-text.md)）。ro-agent 的見 [283 §6.13](283-agent-lessons-town-and-host.md)。
+  - 兩個分支都改了翻譯表時，`twro_text.tsv` 要從合併後的來源再產生一次。拿任何一邊建好的來用，都會少掉另一邊的幾百列。
+- 狀態：開發規則
+
+### 6.16 「還有 0 句沒翻」要先問工具看不看得到
+
+- 現象：查漏工具一直回報 0，使用者卻還看得到英文。2026-12-20 和 2026-12-29 各發生一次，第二次漏了 474 句。
+- 原因：工具只檢查它認得的寫法。文字從函式回傳、先放進陣列、被另一列籠統的句型先配到，它都看不到，也不會說自己沒看。
+- 正確做法：
+  - 不要只問「這句英文有沒有列」，要拿每一句去跑玩家用的那段程式，看出來的是什麼。翻譯用 `twro_text_sweep.py`。
+  - 剩下的要一行一行看過，再說「都不該翻」。
+  - 工具裡的「略過清單」也要查。同一天補完之後進遊戲看，公布欄頭上還是「Wanted Notice」：111、139 號 NPC 被當成看不見而略過，有 219 個名稱沒翻。所以工具回報 0 之後，一定要進遊戲看一次。
+  - 改了選項的中文之後，查同一個選單有沒有兩個選項變成一樣的字，以及一個中文答案有沒有對到兩個英文。兩種都發生過，`twro_text_sweep.py` 和 `twro_text_check.py` 會擋。
+  - 標籤要和英文一樣，畫面上也不能看到標籤。對話框會處理，不代表任務視窗、聊天、提示框也會，每個地方各看一次。
+  - 外來資料的編號相同，不代表是同一個東西。莫斯科的任務編號在 twRO 是別的任務，畫面上是通順的中文，但說的是另一件事。要拿腳本的標題和表裡的標題比。
+- 狀態：已做，見 [342 §10](../../3-features/34-text/342-twro-text-all.md#10-每一句都拿去查一次表2026-12-29)
+
+### 6.17 結束不了的 `conhost.exe`
+
+- 現象：測試都關了，還有四個 `conhost.exe` 留著，父程序已經不在。`Get-Process` 和 `Stop-Process` 說找不到它們。
+- 原因：那四個停在暫停狀態，一直沒有真的開始執行。
+- 正確做法：從程序清單拿編號，用 `TerminateProcess` 結束。結束前確認父程序不在、而且是自己開的測試留下來的。Docker、MSBuild、使用者自己開的主控台也有 `conhost.exe`，不能看到就關。
+- 減少來源：建置前設 `MSBUILDDISABLENODEREUSE=1`，`dotnet` 加 `-nodeReuse:false`，編譯程式才不會留在背景等下一次。
+- 狀態：已做，測試後跑 `live.py sweep`
+
+## 7. 整理程式，不改行為
+
+2026-12-28 做 964（未公開） 時學到的。
+
+### 7.1 用工具比對新舊兩版的決定
+
+| 工具（在 `ro_agent/tests/manual/`） | 比什麼 | 什麼時候跑 |
+| --- | --- | --- |
+| `same_decisions.py --against <改之前的 commit>` | 28 個模擬世界裡的每一個決定和畫面，約 40 秒 | 每一步重構之後 |
+| 同一支加 `--all` | 更多任務世界 | 動到 `job_quest/` |
+| `same_bags.py --against <改之前的 commit>` | 約 5,000 個亂數背包、10 萬樣東西，每一樣賣掉、存倉或留著，還有理由，要 1 到 7 分鐘。兩個版本從同一份名單抽物品，改了價格表也比得出來（`b1207718`） | 動到賣東西、存倉的規則 |
+
+結束碼 0 是相同，1 是有差別，2 是沒辦法證明。
+
+### 7.2 工具說「完全相同」還不夠
+
+- `job_quest/run.py` 拆小時寫了一行會當掉的程式，28 個世界仍然說相同。每個世界只走幾百步，走不到對話結束的地方。動到任務時，再跑 `test_whole_way.py`、`test_way.py`、`test_dialog.py`。
+- 整理 `Controller` 時另外用亂數產生 900 個情境（斷線、換地圖、收回控制權、按鍵、改設定），新舊兩版逐步比對。之後故意改壞新版 20 處，還是有 5 處沒發現。整理完故意改壞幾個地方，沒有叫的那幾處，要說得出是哪個測試在管，或為什麼改了也沒差。
+- `--all` 說 `job-sorcerer` 不同，差別只有物品名稱（「水靈礦石」變成「物品991」），是假的。同一個行程裡先跑到的世界會決定後面的名稱。單獨再跑那一個世界確認。差別不只是名稱的，照樣要查。
+
+### 7.3 搬走函式之後，測試還在改舊的地方
+
+- `purchases` 搬到 `buying.py` 之後，`monkeypatch.setattr(goods, "FLY_WING", …)` 不會報錯，只是沒有作用。搬函式時搜尋 `monkeypatch.setattr(<舊模組>`，每個常數都確認現在是誰在讀。
+- `jobs.ripe` 搬到 `next_job.ripe` 也一樣，`monkeypatch.setattr(offers, "jobs", …)` 換掉的是沒人在用的東西。搬動會影響到的測試檔在 commit 前跑，不要等最後一次總跑。
+- 把 `(s.me.map or "").casefold()` 換成 `s.here`，mypy、ruff 和 28 個世界都過，15 個測試卻壞掉，因為它們用 `SimpleNamespace` 做假的 `s`，沒有 `here`。`Situation` 加了新屬性時，把 `git grep -l "SimpleNamespace("` 列出的測試全部跑一次。
+
+### 7.4 從匯入環拆出來的新檔案，很容易也進了環
+
+- 現象：`counter.py`、`money.py` 從 `goods.py` 和 `errands.py` 拆出來，兩個都變成環的一部分，`test_layers.py` 失敗。
+- 正確做法：新檔案只往一個方向引用。需要對方算的數字，由呼叫的人算好傳進去，例如 `goods.budget` 先算好替任務留的錢，再交給 `money.left`。環裡的模組會問到的函式留在原位。
+- `test_layers.py` 的 `RING` 只能變短。少了一條路時，測試會要求把那一條刪掉。
+
+### 7.5 動到步驟的順序，要另外跑慢的任務測試
+
+- 現象：改完「等待」以後（§7.1 的工具說 28 個世界都相同），`test_ranger.py` 有一個測試壞了幾個小時沒人發現。沒有一個世界是「剛復活、武器還沒拿好、任務做到一半」。
+- 正確做法：動到 `planner.plan`、`STEPS`、`URGENT` 時，至少加跑 `tests/unit/job_quest/test_ranger.py` 和 `test_hunter_quest.py`。
+- 模擬世界一改嚴格，也要跑整個 `tests/unit/job_quest`。拒絕的文字換成真的 client 的 `MapChanged` 之後，才發現試煉失敗會學到假的傳點（[282 §10.4](282-agent-lessons-combat.md)）。
+
+### 7.6 找出哪個 commit 弄壞測試
+
+- 失敗的任務測試會跑滿 30,000 步，一次好幾分鐘，正常時 153 步就結束。先寫一支小程式，把步數上限改成正常值的兩三倍，一個 commit 幾秒就有答案。
+- 用 `git worktree add --detach` 開一個只拿來檢查的目錄，自己的分支可以繼續改。在同一個目錄邊測邊改，那次的結果不能用。
+
+### 7.7 合併兩邊都改過的模擬世界
+
+- `mock_town.py` 一邊改成一張表，另一邊把每一種拒絕換了文字，衝突有兩百多行，只看差異很難確定一種都沒漏。
+- 正確做法：用同一個亂數種子對兩個版本下同樣的操作，對的錯的都有，比對每次的答案和之後的整個狀態。那次跑了 3,000 個世界、75,000 次操作，完全一樣。
+- `test_refusals.py` 靠函式名稱（`refuse`、`_why_…`）找拒絕的理由。改了名字，它不會失敗，只會少看一些。

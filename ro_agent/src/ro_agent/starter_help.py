@@ -9,6 +9,7 @@ RISKY = {
     "act.shop.buy": "向 NPC 買東西",
     "act.shop.sell": "賣東西給 NPC",
     "act.shop.repair": "修理裝備",
+    "act.refine": "精煉、插卡",
     "act.storage.deposit": "存入倉庫",
     "act.storage.withdraw": "從倉庫取出",
     "act.allocate.stat": "分配素質點數",
@@ -16,7 +17,7 @@ RISKY = {
 }
 
 # What costs Zeny. The client allows none until the player says how much.
-SPENDING = ("act.shop.buy", "act.shop.repair")
+SPENDING = ("act.shop.buy", "act.shop.repair", "act.refine")
 SPENDING_LIMIT = (
     "這個方案會花 Zeny，直接開的遊戲花費上限預設是 0，什麼都買不了。進地圖後輸入 /plugin，"
     "在「花費上限」填好三個數字再按儲存。"
@@ -37,7 +38,7 @@ MENU = (
 
 SETTING = (
     "寫成「位址:連接埠」，例如 127.0.0.1:7900。127.0.0.1 是這台電腦",
-    "會依序問帳號、密碼、PIN 碼和伺服器名稱。存在「設定.yaml」的 account，沒有加密",
+    "會依序問帳號、密碼、PIN 碼和伺服器名稱。存在「設定.yaml」的帳號那一段（account），沒有加密",
     "ro_client.exe 的完整路徑。遊戲搬過位置，或 ro-agent 沒有放在遊戲旁邊時才要改",
     "開遊戲時加上的參數，例如 --mute 是靜音。不需要就不用設",
 )
@@ -57,13 +58,13 @@ CONFIRM = (
 TROUBLES: tuple[tuple[str, tuple[str, ...], str], ...] = (
     (
         "找不到遊戲",
-        ("找不到遊戲程式", "找不到 ro_client"),
-        "在「設定.yaml」的 client 寫上 ro_client.exe 的位置，或到選單的「伺服器、帳號密碼和遊戲位置」指定。",
+        ("找不到遊戲程式", "請用 --client 指定"),
+        "在「設定.yaml」的遊戲位置（client）寫上 ro_client.exe 在哪裡，或到選單的「伺服器、帳號密碼和遊戲位置」指定。",
     ),
     (
         "遊戲一開就關掉",
         ("已經結束（代碼",),
-        "先直接點 ro_client.exe 看能不能開。上面有遊戲自己寫的原因，常見的是找不到 assets/twro 的 GRF 檔。",
+        "先直接點 ro_client.exe 看能不能開。上面有遊戲自己寫的原因，常見的是找不到遊戲的資料檔（assets/twro）。",
     ),
     (
         "遊戲少了資料表",
@@ -83,17 +84,17 @@ TROUBLES: tuple[tuple[str, tuple[str, ...], str], ...] = (
     (
         "停在登入畫面，說沒有這個角色",
         ("沒有角色「",),
-        "檢查方案裡的角色名稱。想讓它建立角色，把 create_if_missing 改成 true。",
+        "檢查方案裡的角色名稱。想讓它建立角色，把自動建立角色（create_if_missing）改成 true。",
     ),
     (
         "不肯買東西，說超過花費上限",
         (),
-        "改「設定.yaml」的 spending：0 是不限制。存檔後自動生效。",
+        "改「設定.yaml」的花費上限（spending）：0 是不限制。存檔後自動生效。",
     ),
     (
         "說沒有權限",
         ("權限",),
-        "「設定.yaml」的 deny 寫了不准做的事，把需要的那一項刪掉，存檔後自動生效。",
+        "「設定.yaml」的不准清單（deny）寫了不准做的事，把需要的那一項刪掉，存檔後自動生效。",
     ),
     (
         "你在遊戲裡按了拒絕",
@@ -103,12 +104,13 @@ TROUBLES: tuple[tuple[str, tuple[str, ...], str], ...] = (
     (
         "一直顯示「等待授權」",
         (),
-        "遊戲視窗裡有一個確認框，按允許才會動。不想被問，把「設定.yaml」的 ask_in_game 寫成 false。",
+        "遊戲視窗裡有一個確認框，按允許才會動。不想被問，把「設定.yaml」的先問我（ask_in_game）寫成 false。",
     ),
     (
         "突然停下來",
         (),
-        "你動了鍵盤或滑鼠、花費或時間到上限，都會停。畫面上會寫原因，處理好按 F1 繼續。",
+        "你動了鍵盤或滑鼠就會先停，30 秒沒再動會自己接著玩，急的話按 F1。到了你設定的目標也會停。"
+        "其他情況畫面上會寫原因，處理好按 F1。",
     ),
     (
         "角色死掉",
@@ -128,12 +130,14 @@ TROUBLES: tuple[tuple[str, tuple[str, ...], str], ...] = (
     (
         "和伺服器斷線",
         (),
-        "遊戲會自己重新連線，連上後按 F1 繼續。回到登入畫面時，請在遊戲視窗登入，進地圖後再按 F1。",
+        "不用處理，遊戲會自己重新連線，連上後接著玩。「設定.yaml」的意外處理（safety）寫了「keep_going: false」的話，"
+        "連上後要按 F1；寫了「login_again: false」就不會重新連線，請關掉遊戲視窗，再開始一次。",
     ),
     (
         "ro-agent 視窗被關掉，遊戲還開著",
         (),
-        "角色會停在原地。再開始同一個方案，它會接回原本的遊戲視窗，不會開第二個。",
+        "角色會停在原地。再開始同一個方案，它會接回原本的遊戲視窗，自己接著玩，不會開第二個。"
+        "「設定.yaml」的先問我（ask_in_game）寫成 true 的話，接回後要按 F1。",
     ),
     (
         "找不到開著的遊戲",

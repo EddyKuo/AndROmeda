@@ -72,6 +72,8 @@ class World:
             for item in body(rathena / f"db/re/{file}.yml"):
                 self.sells[item["AegisName"]] = item.get("Sell", item.get("Buy", 0) // 2)
         self.maps = self._maps()
+        #: Map to monsters: where they are put, (x, y, cells to each side, how many). 0, 0 is anywhere on the map.
+        self.spots: dict[str, dict[int, list[tuple[int, int, int, int, int]]]] = {}
         self.spawns = self._spawns()
         #: Where the difference of level cuts nothing (pc.cpp pc_level_penalty_mod): the illusion maps.
         flags = (rathena / "npc/re/mapflag/norenewalpenalty.txt").read_text(encoding="utf-8")
@@ -116,6 +118,9 @@ class World:
                 delay = int(what[2]) / 1000 if len(what) > 2 and what[2].strip().isdigit() else 0.0
                 had = found.setdefault(parts[0].split(",")[0], {}).get(mob, (0, 0.0))
                 found[parts[0].split(",")[0]][mob] = (had[0] + count, max(had[1], delay))
+                name, *at = parts[0].split(",")
+                x, y, rx, ry = ([int(n) if n.strip().isdigit() else 0 for n in at] + [0] * 4)[:4]
+                self.spots.setdefault(name, {}).setdefault(mob, []).append((x, y, rx, ry, count))
         for place, mobs in SCRIPTED.items():
             found.setdefault(place, {}).update(mobs)
         return found

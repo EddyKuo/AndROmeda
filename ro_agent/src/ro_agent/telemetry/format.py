@@ -24,7 +24,9 @@ from ro_agent.engine.types import Decision, Frame, Intent, Mode, RunState, Sourc
 from ro_agent.telemetry.changes import ChangesRecord, apply, changes
 
 # 2: "changes" lines. Files of version 1 have none and are read the same way.
-FORMAT_VERSION = 2
+# 3: other names for the places of a BagItem. They are put into older files while those are read.
+FORMAT_VERSION = 3
+_RENAMED = {"equip_slots": "worn_in", "wear_slots": "fits_in"}
 
 
 class FormatError(Exception):
@@ -169,16 +171,22 @@ class FrameEncoder:
         self._last = None
 
 
-def _decode(line: bytes, number: int) -> Header | Record | ChangesRecord:
+def _renamed(entry: dict[str, Any]) -> dict[str, Any]:
+    return {_RENAMED.get(name, name): value for name, value in entry.items()}
+
+
+def _decode(line: bytes, number: int, version: int = FORMAT_VERSION) -> Header | Record | ChangesRecord:
     try:
         raw = json.loads(line)
     except ValueError as error:
-        raise FormatError(number, "內容損壞，不是完整的 JSON") from error
+        raise FormatError(number, "內容損壞，讀不出來") from error
     name = raw.get("type") if isinstance(raw, dict) else None
     if not isinstance(name, str) or name not in _TYPES:
         raise FormatError(number, f"不認得的紀錄種類：{name!r}")
     if name == "header":
         _check_version(raw.get("format"), number)
+    if version < 3 and name in ("frame", "changes"):
+        line = json.dumps(json.loads(line, object_hook=_renamed)).encode()
     try:
         value: Header | Record | ChangesRecord = _ADAPTERS[name].validate_json(line, strict=True)
     except ValidationError as error:
@@ -219,7 +227,7 @@ class RecordingReader:
                 raise
             raise FormatError(number, "檔頭不完整") from error
         if not isinstance(first, Header):
-            raise FormatError(number, "缺少檔頭，第一行必須是 header")
+            raise FormatError(number, "缺少檔頭，不是 RO Agent 錄下的檔案")
         self.header = first
 
     def __iter__(self) -> Iterator[tuple[int, Record]]:
@@ -227,7 +235,7 @@ class RecordingReader:
         ended = False
         for number, line, whole in self._lines:
             try:
-                record = _decode(line, number)
+                record = _decode(line, number, self.header.format)
             except FormatError:
                 if whole:
                     raise

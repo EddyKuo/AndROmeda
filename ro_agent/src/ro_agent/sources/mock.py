@@ -70,6 +70,10 @@ class MockSource:
         return self._scenario.name
 
     @property
+    def scenario_text(self) -> str:
+        return self._scenario.description.partition("：")[0]
+
+    @property
     def scenarios(self) -> tuple[str, ...]:
         return tuple(BY_NAME)
 

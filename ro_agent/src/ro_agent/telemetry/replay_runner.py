@@ -117,7 +117,7 @@ class CapturingRecorder:
         if not frame.complete or not frame.connected:
             self.violations.append(f"第 {index} 格的資料不完整或已斷線，仍然想要動作：{intent.label}")
         if (intent.epochs.session, intent.epochs.map) != (frame.epochs.session, frame.epochs.map):
-            self.violations.append(f"第 {index} 格的意圖用了舊的世代：{intent.label}")
+            self.violations.append(f"第 {index} 格的動作用的是舊的狀況：{intent.label}")
 
     def submitted(self, operation_id: str, intent: Intent, ticket: Ticket) -> None:
         self.submissions += 1

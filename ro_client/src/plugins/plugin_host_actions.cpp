@@ -60,6 +60,8 @@ std::string HostCore::spent_key(const std::string& plugin, const std::string& ch
 void HostCore::settle(Ticket& t, State state, const std::string& reason, const Json& evidence) {
     const bool told = evidence["spent"].is_number();
     if (told) t.reported = std::max<std::int64_t>(0, std::int64_t(evidence["spent"].as_number()));
+    // Reconciling only shows that it was done, not how it ended.
+    if (!final_state(t.state)) t.result = reason == "Reconciled" ? Json() : evidence;
     if (!ledger_.settle(t, state, reason, now_)) return;
     const auto reserved = t.price;
     if (!final_state(state)) { // Unknown, but part of it is known to be paid
@@ -89,7 +91,7 @@ void HostCore::stop_overspender(const Ticket& paid) {
     const auto& l = settings_.limits;
     const auto total = used_up(plugin, paid.character);
     if (total <= l.max_total && game_->zeny() >= l.min_zeny_left) return;
-    p->last_error = total > l.max_total ? "花費已超過你設定的累計上限，外掛已暫停。" : "身上的 zeny 已低於你設定的最少留存，外掛已暫停。";
+    p->last_error = total > l.max_total ? "花費已超過你設定的累計上限，外掛已暫停。" : "身上的 Zeny 已低於你設定的最少留存，外掛已暫停。";
     if (!setup_.settings_source.empty()) p->last_error += "要改上限，請改「" + setup_.settings_source + "」，存檔後按「重載設定」。";
     log("plugin " + plugin + ": paused, over the spending limits");
     pause(plugin);

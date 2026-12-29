@@ -294,6 +294,19 @@ void SnapshotReader::observe_windows() {
             deal.rows.push_back({item.item_id, 0, item.price, endless ? 0 : int(item.stock), item.weight, !endless});
         }
     }
+    if (const auto* barter = ctx_.online && !deal.open ? ctx_.online->shops_inv.barter() : nullptr) {
+        deal.open = true;
+        deal.npc = last_npc_;
+        deal.mode = "barter";
+        for (const auto& item : barter->items) {
+            const bool endless = item.stock == shops_inv::unlimited;
+            ShopTracker::Row row{item.item_id, 0, item.price, endless ? 0 : int(item.stock), item.weight, !endless};
+            row.number = item.shop_index;
+            row.refine = int(item.refine);
+            for (const auto& cost : item.currencies) row.cost.push_back({cost.item_id, cost.amount, int(cost.refine)});
+            deal.rows.push_back(std::move(row));
+        }
+    }
     shop_.observe(std::move(deal));
 }
 
@@ -377,7 +390,7 @@ std::optional<std::int64_t> SnapshotReader::shop_price(std::uint32_t item_id) co
 
 std::vector<std::string> SnapshotReader::sections() {
     return {"session", "login", "self",      "status", "units", "ground_items", "hazards", "bag",
-            "cart",    "skills", "party", "party_info", "companions", "quests", "nav", "dialog", "shop", "storage"};
+            "cart",    "skills", "party", "party_info", "companions", "quests", "nav", "dialog", "shop", "refine", "storage"};
 }
 
 std::vector<std::string> SnapshotReader::queries() {
@@ -406,6 +419,7 @@ std::optional<Section> SnapshotReader::section(const std::string& name) {
     if (name == "companions") return impl.companions();
     if (name == "quests") return impl.quests();
     if (name == "nav") return impl.nav();
+    if (name == "refine") return impl.refine();
     if (name == "dialog" || name == "shop") {
         observe_windows();
         return name == "dialog" ? impl.dialog() : impl.shop();

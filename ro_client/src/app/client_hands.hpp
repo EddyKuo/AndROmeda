@@ -46,6 +46,7 @@ public:
     [[nodiscard]] std::optional<game_api::RoomNow> npc_room(std::uint32_t id) const override;
     [[nodiscard]] game_api::PartyNow party() const override;
     [[nodiscard]] game_api::ShopNow shop() const override;
+    [[nodiscard]] game_api::RefineNow refine() const override;
     [[nodiscard]] game_api::OrderNow order() const override;
     [[nodiscard]] game_api::NavNow navigation() const override;
     [[nodiscard]] bool route_exists(const std::string& map, int x, int y, std::int64_t max_zeny) const override;
@@ -54,6 +55,7 @@ public:
     [[nodiscard]] std::optional<game_api::MakeNow> make_list() const override;
     [[nodiscard]] game_api::CompanionNow companion(const std::string& which) const override;
     [[nodiscard]] std::optional<int> item_weight(std::uint32_t item_id) const override;
+    [[nodiscard]] std::optional<int> item_slots(std::uint32_t item_id) const override;
     [[nodiscard]] std::string item_name(std::uint32_t item_id) const override;
     [[nodiscard]] bool quest_item(std::uint32_t item_id) const override;
     [[nodiscard]] std::optional<StatNow> stat(std::uint16_t id) const override;
@@ -97,6 +99,11 @@ public:
     void shop_buy(const std::vector<ro::protocol::BuyOrder>& orders) override;
     void shop_sell(const std::vector<ro::protocol::SellOrder>& orders) override;
     void shop_close() override;
+    void barter_buy(const std::vector<std::pair<std::uint32_t, std::uint32_t>>& rows) override;
+    void refine_put(std::uint16_t index) override;
+    void refine_do(std::uint16_t index, std::uint32_t material, int blessings) override;
+    void refine_close() override;
+    void insert_card(std::uint16_t card, std::uint16_t gear) override;
     void move_item(Move way, std::uint16_t index, std::uint32_t amount) override;
     void storage_close() override;
     void bank_look() override;

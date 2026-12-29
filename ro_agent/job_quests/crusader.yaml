@@ -16,10 +16,8 @@ pre:
     （沒報名的不會出現任務，已有 3006-3008 的會一直停在那裡），之後每一步都看不到任務編號，agent 會停在「沒有進展」。
     有的話先放倉庫一個。這兩樣的掉落率只有 0.01-0.05%，不會自己打到
   bring: []              # 幸運珠鏈 2608 由 agent 自己買
-  awaits:                # 商店沒有賣，野外也打不到，要玩家先給。沒有就不報名，照常練功
-  - {item: 523, count: 1}    # 聖水。每次進最後考場收 1 個；時間到不用再付，死亡或斷線要再付，所以建議準備 2-3 個
   empty_handed: false
-  zeny: 17000            # 幸運珠鏈 15,000，另外留一點倉庫費和補品
+  zeny: 17000            # 幸運珠鏈 15,000，另外留一點倉庫費和補品。聖水的硬幣 10,000 到那一步才要，不夠會先打怪賺
 never_sell: [2608, 523]
 steps:
 # 人在考場 job_cru 的兩步排最前面，不然會被後面同一個任務編號的步驟搶走。
@@ -140,8 +138,8 @@ steps:
   items:
   - {item: 957, count: 10, from: [{monster: 1015, map: pay_dun00, amount: 40, chance_pct: 90}, {monster: 1015, map: gef_dun01, amount: 25, chance_pct: 90}], shop: ~}   # 亡者指甲
   - {item: 959, count: 10, from: [{monster: 1064, map: beach_dun3, amount: 30, chance_pct: 27.5}], shop: ~}   # 腐爛鱗片；只有邪骸食人魚一種來源
-  - {item: 1099, count: 10, from: [{monster: 1271, map: cmd_fild03, amount: 194, chance_pct: 3}, {monster: 1197, map: gl_prison, amount: 38, chance_pct: 17.5}], shop: ~}   # 老舊犯人服；鱷魚人約 330 隻，腐屍戰俘約 115 隻但 Lv89 HP6902 攻擊 353
-  - {item: 901, count: 10, from: [{monster: 1026, map: pay_dun02, amount: 40, chance_pct: 45}, {monster: 1026, map: lou_dun02, amount: 35, chance_pct: 45}], shop: ~}   # 辮子
+  - {item: 1099, count: 10, from: [{monster: 1271, map: cmd_fild03, amount: 194, chance_pct: 3}], shop: ~}   # 老舊犯人服；鱷魚人約 330 隻，腐屍戰俘約 115 隻但 Lv89 HP6902 攻擊 353
+  - {item: 901, count: 10, from: [{monster: 1026, map: pay_dun02, amount: 40, chance_pct: 45}], shop: ~}   # 辮子
 - when: {quest: 3007, has: {932: 10, 1043: 10, 1098: 10, 1094: 10}}
   do: talk
   npc: *leader
@@ -156,7 +154,7 @@ steps:
   items:
   - {item: 932, count: 10, from: [{monster: 1028, map: pay_dun02, amount: 45, chance_pct: 27.5}, {monster: 1028, map: pay_dun01, amount: 53, chance_pct: 27.5}, {monster: 1152, map: orcsdun02, amount: 50, chance_pct: 17.5}], shop: ~}   # 死人遺骨；和 1094 同在 pay_dun02
   - {item: 1043, count: 10, from: [{monster: 1153, map: orcsdun01, amount: 80, chance_pct: 27.5}], shop: ~}   # 獸人指甲
-  - {item: 1098, count: 10, from: [{monster: 1248, map: xmas_dun02, amount: 49, chance_pct: 4.5}, {monster: 1196, map: gl_prison1, amount: 30, chance_pct: 17.5}], shop: ~}   # 手銬；玩具士兵約 370 隻（遠程），邪骸戰俘約 115 隻但 Lv91 HP8378 攻擊 370
+  - {item: 1098, count: 10, from: [{monster: 1248, map: xmas_dun02, amount: 49, chance_pct: 4.5}], shop: ~}   # 手銬；玩具士兵約 370 隻（遠程），邪骸戰俘約 115 隻但 Lv91 HP8378 攻擊 370
   - {item: 1094, count: 10, from: [{monster: 1188, map: pay_dun02, amount: 30, chance_pct: 27.5}], shop: ~}   # 短辮子
 - when: {quest: 3008, has: {958: 10, 930: 10, 1041: 10, 1062: 10}}
   do: talk
@@ -173,7 +171,7 @@ steps:
   - {item: 958, count: 10, from: [{monster: 1036, map: gef_dun01, amount: 40, chance_pct: 30}, {monster: 1036, map: ayo_dun01, amount: 48, chance_pct: 30}], shop: ~}   # 亡者牙齒；和 1062 同在 gef_dun01
   - {item: 930, count: 10, from: [{monster: 1041, map: moc_pryd03, amount: 70, chance_pct: 45}, {monster: 1041, map: moc_pryd02, amount: 31, chance_pct: 45}], shop: ~}   # 腐爛繃帶
   - {item: 1041, count: 10, from: [{monster: 1169, map: mjo_dun03, amount: 78, chance_pct: 27.5}, {monster: 1169, map: mjo_dun02, amount: 23, chance_pct: 27.5}], shop: ~}   # 手提燈
-  - {item: 1062, count: 10, from: [{monster: 1130, map: gef_dun01, amount: 40, chance_pct: 45}], shop: {name: 道具商人, map: nif_in, x: 145, y: 23, price: 374, way: "傳送到 niflheim，走 (219,199) 進 nif_in (136,14)"}}   # 南瓜頭；直接買最快，不在 Dealer_Update.txt 的移除名單
+  - {item: 1062, count: 10, from: [{monster: 1130, map: gef_dun01, amount: 40, chance_pct: 45}], shop: ~}   # 南瓜頭；nif_in 145,23 也賣 374z，但尼芙菲姆街上全是怪，99 級劍士 4 分鐘倒下 20 次，所以打怪
 
 # ---- 忍耐考驗進場 ----
 - when: {quest_any: [3009, 3010]}
@@ -250,21 +248,8 @@ steps:
   fail: 分數不夠變成 3012，會說「真可惜」，馬上可以重考，會再隨機抽一組
   source: npc/jobs/2-2/crusader.txt:488-787
 
-# ---- 聖水：只有玩家給得了 ----
-- when: {quest_any: [3013, 3014], lacks: {523: 1}}
-  do: gather
-  items:
-  - item: 523
-    count: 1
-    from: []             # Renewal 沒有任何野外怪會掉
-    shop: ~              # 沒有 Zeny 商店賣
-    by_hand: 商店沒有賣，野外也打不到，請向玩家買或請服事系的角色做（天使之淚），放進背包或倉庫再繼續
-    how: |
-      可靠的來源只有服事技能「天使之淚」（AL_HOLYWATER，要空瓶並站在水上），或向其他玩家購買。
-      其他管道：毀葛 (71,83) 的偉吟用 3 個神奇的獎牌換 6 個（要選的那組是蜂膠或聖水，monster_race.txt:2674）。獎牌要賭怪物賽跑，
-      進場 500z、一輪約 5 分鐘，猜中六分之一給 4 個，還要看怪的狀態和打自己的名字，agent 不會做；
-      xmas (240,291) 的黃金手比利用 1 個沾血硬幣換 1 個（HorrorToyFactory_merchants.txt:34）；舊藍箱、舊紫箱極低機率。
-  source: db/re/mob_db.yml、npc/merchants/shops.txt、npc/re/merchants
+# ---- 聖水：伊甸園市集的硬幣換，買不到就去毀葛押魔物賽跑 ----
+- {part: holy_water, when: {quest_any: [3013, 3014]}}
 # ---- 最後考驗進場、轉職 ----
 - when: {quest_any: [3013, 3014], has: {523: 1}}
   unseen: 選哪個選項都會先從 3013 變 3014。
@@ -282,7 +267,8 @@ steps:
 reward: [{item: 504, count: 12, if: Job 50}, {item: 504, count: 6, if: Job 40-49}]   # 白色藥水
 hard: |
   1. 收材料。三組隨機，第三組（3008）最輕鬆；第一組的老舊犯人服要打三百多隻鱷魚人，第二組的手銬要打三百多隻玩具士兵。
-  2. 聖水買不到也打不到，要玩家先給。這是整條任務唯一不能自動的地方。
+  2. 聖水（每次進最後考場收 1 個；時間到不用再付，死亡或斷線要再付）沒有一般商店賣，也打不到。先試伊甸園市集的沾血硬幣，
+     買不到就去押魔物賽跑，見 parts/holy_water.yaml。
   3. 忍耐走廊只走路、不出手；重考時多出來的對話框由試煉的對話處理關掉。
   4. 最後考場要一段一段往北走才會出怪，走過去、打完、再往前。
   5. 知識題用題目（ask）比對答案，三組共 30 題。使用者說明 112-swordman.md 的第一組題目答案是錄影時故意答錯的，不能照抄。

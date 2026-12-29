@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from collections.abc import Callable
 from dataclasses import replace
 from typing import Any
 
@@ -22,9 +23,10 @@ from engine_fakes import (
 
 from ro_agent.behavior.planner import RulePlanner
 from ro_agent.config.profile import ConfigError, LoadedProfile, Problem
-from ro_agent.engine.controller import ASK_AGAIN_LIMIT, Controller
+from ro_agent.engine.controller import Controller
 from ro_agent.engine.ports import CommandKind, Grant, LeaseAnswer, LeasedSink
 from ro_agent.engine.reasons import code_of, explain
+from ro_agent.engine.resume import ASK_AGAIN_LIMIT
 from ro_agent.engine.state_store import StateStore
 from ro_agent.engine.ticket_book import ANSWER_MS, TicketBook
 from ro_agent.engine.types import (
@@ -54,10 +56,14 @@ class GrantingSink(FakeSink):
         super().__init__()
         self.lease = "無"
         self.answer, self.adoption = asked, adopted
+        self.fit: Callable[[LoadedProfile], LoadedProfile] = lambda profile: profile
 
     def ask(self, profile: LoadedProfile) -> LeaseAnswer:
         self.calls.append(f"ask {profile.name}")
         return self.answer
+
+    def fitted(self, profile: LoadedProfile) -> LoadedProfile:
+        return self.fit(profile)
 
     def adopt(self, profile: LoadedProfile) -> LeaseAnswer:
         self.calls.append(f"adopt {profile.name}")
@@ -137,6 +143,31 @@ async def test_nothing_starts_before_it_is_granted() -> None:
     assert run.state is RunState.RUNNING and len(sink.given) == 1
     # Told when it took effect, or a replay would start too early.
     assert run.commands == [(START, None, 4)]
+
+
+async def test_a_run_starts_with_what_is_permitted() -> None:
+    sink = GrantingSink(HELD)
+    less = replace(profile(), name="少一項")
+    sink.fit = lambda _: less
+    run = await table(sink)
+    run.controller.post(command(START))
+    await run.steps(2)
+    assert run.state is RunState.RUNNING and "ask 少一項" in sink.calls and "ask 測試" not in sink.calls
+    # A replay gets the settings at the same place, and the mode that they would take down.
+    assert [entry[0] for entry in run.commands] == [CommandKind.SELECT_PROFILE, CommandKind.SET_MODE, START]
+    assert run.log.count("已套用「少一項」") == 1
+
+
+async def test_new_settings_come_in_with_what_is_permitted() -> None:
+    sink = GrantingSink(HELD)
+    new, less = replace(profile(), name="新的"), replace(profile(), name="少一項")
+    run = await table(sink, loader=OneLoader(new), wait_for_load=True)
+    sink.fit = lambda asked: less if asked is new else asked
+    run.controller.post(command(RELOAD))
+    await run.steps(2)
+
+    assert "adopt 少一項" in sink.calls and "adopt 新的" not in sink.calls
+    assert run.controller.view().profile_name == "少一項"
 
 
 async def test_a_refusal_is_told_and_asked_once() -> None:
@@ -245,6 +276,67 @@ async def test_the_game_turns_new_settings_down() -> None:
     assert run.commands == [(RELOAD, None, 1)]
     await run.steps(3)
     assert run.sink.calls.count("adopt 新的") == 1
+
+
+WRONG = ConfigError([Problem("寫錯了", None)])
+
+
+class TellingLoader(OneLoader):
+    """Notes what it is told of the settings it has read."""
+
+    def __init__(self, result: LoadedProfile | Exception) -> None:
+        super().__init__(result)
+        self.told: list[str] = []
+
+    def used(self) -> None:
+        self.told.append("used")
+
+    def put_back(self) -> None:
+        self.told.append("put back")
+
+
+async def test_settings_shown_to_the_game_are_taken_back_when_a_later_request_fails() -> None:
+    """The game may have taken them already, and would refuse every order that is given under the old ones."""
+    sink, loader = GrantingSink(HELD, WAITING), TellingLoader(profile(name="乙"))
+    run = await table(sink, loader=loader, wait_for_load=True)
+    run.controller.post(command(RELOAD))
+    await run.steps(2)
+    assert sink.calls == ["adopt 乙"] * 2
+    loader.result = WRONG
+    run.controller.post(command(RELOAD))
+    sink.calls.clear()
+    await run.steps(2)
+    sink.adoption = HELD
+    await run.steps(3)
+    assert run.controller.view().profile_name == "測試" and loader.told == ["put back"]
+    # Until the game agrees, and then no more. The first is from before the command was read.
+    assert sink.calls == ["adopt 乙", *["adopt 測試"] * 3]
+    assert run.commands == [(RELOAD, None, 3)] and "已套用" not in run.log
+
+
+async def test_later_settings_take_the_place_of_those_shown_to_the_game() -> None:
+    sink, loader = GrantingSink(HELD, WAITING), TellingLoader(profile(name="乙"))
+    run = await table(sink, loader=loader, wait_for_load=True)
+    run.controller.post(command(RELOAD))
+    await run.steps(2)
+    loader.result = profile(name="丙")
+    run.controller.post(command(RELOAD))
+    await run.steps()
+    sink.adoption = HELD
+    sink.calls.clear()
+    await run.steps(3)
+    assert run.controller.view().profile_name == "丙"
+    assert sink.calls == ["adopt 丙"] and loader.told == ["used"]
+
+
+async def test_the_game_hears_again_what_holds_after_it_turned_settings_down() -> None:
+    sink, loader = GrantingSink(HELD, LeaseAnswer(Grant.REFUSED, "超過支出上限")), TellingLoader(profile(name="乙"))
+    run = await table(sink, loader=loader, wait_for_load=True)
+    run.controller.post(command(RELOAD))
+    await run.steps(4)
+    assert loader.told == ["put back"]
+    assert sink.calls == ["adopt 乙", "adopt 測試"]
+    assert "遊戲沒有接受原本的設定：超過支出上限" in run.log
 
 
 async def test_settings_with_a_mistake_never_reach_the_game() -> None:
@@ -496,11 +588,11 @@ def test_a_bag_nobody_showed_us_is_not_an_empty_one() -> None:
 
 def test_codes_in_words() -> None:
     assert explain("NoPath") == "走不到"
-    assert explain("NoPath: a wall") == "走不到：a wall"
+    assert explain("NoPath: a wall") == "走不到"
     limit = explain("BudgetExceeded: over the player's limit for one payment")
     assert limit == "超過「設定.yaml」的花費上限（spending）：每次最多花費"
     assert explain("LeaseLost: the player has paused this plugin") == (
-        "遊戲暫停了 ro-agent，原因寫在 RO Agent 面板，處理好按「繼續」"
+        "遊戲暫停了 RO Agent，原因寫在 RO Agent 面板，處理好按「繼續」"
     )
     assert (explain("自己的說明"), explain(None), explain("")) == ("自己的說明", None, "")
     assert (code_of("NoPath: a wall"), code_of("a wall"), code_of(None)) == ("NoPath", None, None)
@@ -519,7 +611,7 @@ async def test_a_refused_ticket_is_told_in_words() -> None:
 def test_why_the_server_did_not_cast_a_skill() -> None:
     assert explain("ServerRefused: cause 6") == "伺服器拒絕：手上的武器不能用這個技能"
     assert explain("ServerRefused: cause 71 item 715") == "伺服器拒絕：缺少需要的道具（物品 #715）"
-    assert explain("ServerRefused: cause 240") == "伺服器拒絕：代碼 240"
+    assert explain("ServerRefused: cause 240") == "伺服器拒絕：伺服器的代碼 240"
 
 
 # --- a leader who comes back ----------------------------------------------------------------------

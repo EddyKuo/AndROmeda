@@ -5,11 +5,24 @@ from __future__ import annotations
 from collections.abc import Iterator, Sequence
 from dataclasses import dataclass, replace
 
-from ro_agent.behavior import close_up, gear, mech, needs, setbacks, spell_fist
-from ro_agent.behavior.memory import CASTS, COMBO_WINDOW_MS, FIRE_WALL
+from ro_agent.behavior import (
+    close_up,
+    gear,
+    hatred,
+    mech,
+    mild_wind,
+    needs,
+    setbacks,
+    shafts,
+    spell_fist,
+    steal,
+    thrift,
+)
+from ro_agent.behavior.escape import flies_on, fly_off
+from ro_agent.behavior.memory import CASTS, COMBO_WINDOW_MS, FIRE_WALL, Memory, vain_key
 from ro_agent.behavior.monsters import Assessed, describe
 from ro_agent.behavior.movement import close_in, leave, no_way, off_its_cell, round_the_wall, step_back
-from ro_agent.behavior.situation import FIST, Hold, Outcome, Situation
+from ro_agent.behavior.situation import FIST, HELPLESS, SILENCED, Halt, Hold, Outcome, Situation
 from ro_agent.behavior.town import quivers
 from ro_agent.config.models import ComboRule, SkillRule
 from ro_agent.config.values import Ref
@@ -24,10 +37,11 @@ from ro_agent.rules.conditions import (
     judge,
     shown,
 )
-from ro_agent.rules.effects import refills
+from ro_agent.rules.effects import SAFETY_WALL, refills
 from ro_agent.rules.geometry import beyond, skill_distance, square_distance, towards
 from ro_agent.rules.names import id_of, is_any
 from ro_agent.rules.needs_table import AMMO
+from ro_agent.rules.one_a_blow import ONE_A_BLOW
 from ro_agent.rules.resources import amount_of, item_key
 
 # Summon Spirit Sphere: one more each time, up to its level.
@@ -35,6 +49,10 @@ SPHERES_BY_LEVEL = 261
 # A skill without a delay of its own still has one of 0.1 s on the server, which drops what comes sooner and says
 # nothing about it (rathena min_skill_delay_limit, clif_skill_fail with display_skill_fail 2).
 BETWEEN_SKILLS_MS = 300
+# For a skill that is ready so soon we stand and wait, rather than walk up for one blow or load for a weaker skill.
+SOON_MS = 1_000
+# Between two casts of a skill whose level goes by the target: until its state is seen.
+CHOICE_SEC = 3
 # A friend walks on while we do: go this much nearer than the skill reaches.
 NEARER_CELLS = 2
 # The longest delay after a skill that a combo is still held open for.
@@ -44,18 +62,17 @@ AMMO_TRIES = 3
 # A few that a monster dropped are not put on in place of what is on.
 WORTH_A_CHANGE = 30
 
-# States in which the server drops every skill but the few that end them, without a word (rathena
-# pc_cant_act2, clif_parse_skill_toid): EFST_BODYSTATE_*.
-_HELPLESS = {875: "石化", 876: "冰凍", 877: "昏迷", 878: "睡眠", 880: "正在石化", 882: "被囚禁"}
-
-
-# EFST_HEALTHSTATE_SILENCE: the server casts nothing and does not say why (rathena skill_isNotOk, sc.cant.cast).
-SILENCED = 885
 # Backstab steps behind the target, and the server refuses it to whoever stands on the same cell
 # (rathena src/map/skills/thief/backstab.cpp:55).
 _NOT_FROM_THE_SAME_CELL = frozenset({212})
 ICE_WALL = 87
+# Milliseconds for a cell (rathena db/re/mob_db.yml, WalkSpeed): most monsters are between these two.
+QUICK_PACE_MS, SLOW_PACE_MS = 150, 400
 IDLE_CASTS = 2
+# A skill that reaches no farther is cast from beside the monster.
+AT_HAND = 3
+# With SP for fewer blows than these there is no fight left in us.
+FEW_BLOWS = 4
 _SAME_CELL = "和怪站在同一格，伺服器不讓放"
 _NO_ROOM = "怪的背後沒有空位，伺服器不讓放"
 # The one skill for friends that hurts something.
@@ -84,14 +101,19 @@ class Ally:
 
 @dataclass(frozen=True, slots=True)
 class Tried:
-    """A skill that is not cast now. ``reach``: it would be, from this near."""
+    """A skill that is not cast now. ``reach``: it would be, from this near. ``soon``: from here, within SOON_MS."""
 
     label: str
     verdict: Verdict
     reach: int | None = None
+    soon: bool = False
 
 
 def buffs(s: Situation) -> Outcome:
+    if flies_on(s):
+        # Not where we stay for a moment only. Seen live: a wizard cast Energy Coat and Mystical Amplification in each
+        # of the places where he came down, two seconds, and lost 1,900 of 6,400 HP there.
+        return None
     return _own_skills(s, "buffs", s.config.buffs, Priority.BUFF)
 
 
@@ -100,16 +122,57 @@ def cures(s: Situation) -> Outcome:
 
 
 def _own_skills(s: Situation, key: str, rules: list[SkillRule], priority: Priority) -> Outcome:
-    for index, rule in enumerate(rules):
+    for index, wish in enumerate(rules):
+        chosen = _by_the_target(s, wish)
+        if chosen is None:
+            continue
+        rule, star = chosen
         # Without either of these nothing tells when it is due again, and it would be cast without end.
+        shelter = id_of(s.profile.names, "skill", rule.skill) == SAFETY_WALL
         due = bool(rule.when_status_missing or rule.when_status_active or rule.cooldown_sec) or _refills(s, rule)
-        extra = [] if due else [_spheres_due(s, rule)]
+        extra = [close_up.wants_shelter(s)] if shelter else [] if due else [_spheres_due(s, rule)]
         if rule.when_status_missing and _broken_off(s, rule):
             extra.append(Check("skill", False, "被打就會中斷，等沒有怪在打再放"))
-        out = try_rule(s, ("config", key, index), rule, priority, extra=extra)
+        if rule.monsters:
+            # There is no target here to hold them against: it is about who beats us.
+            extra.append(_beaten_by(s, rule))
+            rule = rule.model_copy(update={"monsters": []})
+        out = try_rule(s, ("config", key, index), rule, priority, target=s.target if star else None, extra=extra)
         if out is not None:
-            return out
+            return out if star is None else s.once_sent(out, hatred.asked(s, star))
     return None
+
+
+def _beaten_by(s: Situation, rule: SkillRule) -> Check:
+    asked = [is_any(s.profile.names, "monster", rule.monsters, m.unit.class_id) for m in s.attackers]
+    return Check("monsters", True in asked, "指定的怪物沒有在打我們")
+
+
+def _by_the_target(s: Situation, rule: SkillRule) -> tuple[SkillRule, int | None] | None:
+    """Three skills whose level is no strength but says what: unless the settings name one, it goes by the target. The
+    number is the star of behavior.hatred. None: not now."""
+    skill = id_of(s.profile.names, "skill", rule.skill)
+    if rule.level is not None or skill not in {mild_wind.WIND, hatred.HATE, hatred.DOCUMENT}:
+        return rule, None
+    known = _learned(s, rule)
+    if known is None:
+        return rule, None  # And it will be said that it is not learned.
+    level: int | None
+    star: int | None = None
+    if skill != mild_wind.WIND:
+        hatred.see(s)
+    if skill == mild_wind.WIND:
+        level = mild_wind.level_for(s, known.level)
+    elif skill == hatred.HATE:
+        level = star = hatred.star_for(s, known.level)
+    else:
+        hate = s.learned(hatred.HATE)
+        due = known.level >= hatred.WIPES_HATRED and hate is not None and hatred.is_out_of_date(s, hate.level)
+        level, star = (hatred.WIPES_HATRED, 0) if due else (None, None)
+    if level is None:
+        return None
+    changes = {"level": level, "use_learned_max": False, "cooldown_sec": rule.cooldown_sec or CHOICE_SEC}
+    return rule.model_copy(update=changes), star
 
 
 def _broken_off(s: Situation, rule: SkillRule) -> bool:
@@ -122,7 +185,7 @@ def _broken_off(s: Situation, rule: SkillRule) -> bool:
 def _spheres_due(s: Situation, rule: SkillRule) -> Check:
     """``spirits_below`` says when by itself, except that Summon Spirit Sphere stops at as many as its level."""
     if rule.spirits_below is None:
-        return Check("skill", False, "沒有寫狀態條件或 cooldown_sec，無法判斷何時該放")
+        return Check("skill", False, "沒有寫狀態條件，也沒有寫間隔秒數（cooldown_sec），不知道什麼時候該放")
     skill_id = id_of(s.profile.names, "skill", rule.skill)
     level = next((k.level for k in s.frame.skills if k.skill_id == skill_id), 0) if skill_id == SPHERES_BY_LEVEL else 0
     full = bool(level) and (s.me.spirits or 0) >= level
@@ -142,7 +205,11 @@ def fight(s: Situation, first: Sequence[SkillRule] = (), skills: bool = True) ->
     back = step_back(s, s.target)
     if back is not None:
         return back
+    if _is_behind_a_wall(s, s.target):
+        return round_the_wall(s, s.target)
     nearer: list[int] = []
+    # Seen live: a soul reaper cast Espa and Curse Explosion, 95 SP each, at a White Plant of 7 HP.
+    skills = skills and s.target.unit.class_id not in ONE_A_BLOW
     skill = attack_rules(s, first, nearer) if skills else None
     # Before a weaker skill that would do from here. Seen live: a shadow stood on our cell for five minutes, and not one
     # Backstab was cast; and with a wall behind the shadow the step was never taken, for Envenom was always ready.
@@ -154,7 +221,22 @@ def fight(s: Situation, first: Sequence[SkillRule] = (), skills: bool = True) ->
         # Seen live: nine cells off along a slant is out of reach of a skill that reaches nine. A summoner with 6,475 SP
         # beat a monster of 545,000 HP with the staff from there for a minute.
         return close_in(s, s.target, max(nearer))
+    if s.next_skill and not s.hand_to_hand:
+        # Seen live: a ninja threw every second shuriken from one cell away. The blow of the knife in between had walked
+        # her up to the monster, and after it she stepped back again. And a shot in between of a gun that reaches costs
+        # more than it does: a Night Watch had 0.9 seconds between two Fire Dances with it and 0.6 without, 3.6 and 2.3
+        # between two of Magazine for One, which hits fifty times as hard.
+        return Hold(f"等{s.next_skill}可以再用")
     return _basic_attack(s, s.target)
+
+
+def _is_behind_a_wall(s: Situation, target: Assessed) -> bool:
+    """Neither does the server say so of a spell. Seen live: the last stone of the warlocks' trial was behind a pillar
+    seven cells off, and a wizard cast at it for nine minutes. In the hunting ground such a one is no target at all."""
+    me = s.me.cell
+    ranged = s.config.combat.preferred_distance > 1 and not s.hand_to_hand
+    hidden = target.unit.in_sight_line is False
+    return ranged and hidden and me is not None and square_distance(me, target.unit.cell) > 1
 
 
 def attack_rules(s: Situation, first: Sequence[SkillRule] = (), nearer: list[int] | None = None) -> Intent | None:
@@ -179,6 +261,7 @@ def attack_rules(s: Situation, first: Sequence[SkillRule] = (), nearer: list[int
     gap = close_up.gap_ms(s)
     target = s.target if gap is None else close_up.awake_one(s, s.target)
     slow: list[tuple[int, SkillRule]] = []
+    short = Short(s, target)
     for index, attack in enumerate(s.config.attack_skills):
         used: SkillRule = attack
         if id_of(s.profile.names, "skill", attack.skill) == FIST:
@@ -187,22 +270,77 @@ def attack_rules(s: Situation, first: Sequence[SkillRule] = (), nearer: list[int
             if _knows(s, attack) and (bolt := _bolt_for_the_fist(s, index, nearer)) is not None:
                 return bolt
             continue
-        if spends and _knows(s, attack):
-            # Of the first one only: the next would take the SP for it while it cools down.
-            used, spends = attack.model_copy(update={"sp_above": None, "min_sp_after": None}), False
+        if spends and _knows(s, attack) and id_of(s.profile.names, "skill", attack.skill) not in steal.THEFTS:
+            # Of the first one only: the next would take the SP for it while it cools down. One for a crowd or for a
+            # moment is mostly not cast at all. Seen live: a stalker with 200 of 640 SP struck three snowmen by hand,
+            # and drank 33 of the best potions in a minute.
+            used = attack.model_copy(update={"sp_above": None, "min_sp_after": None})
+            spends = not _does_the_work(s, attack)
         broken = close_up.breaks_off(s, _learned(s, attack), gap)
         if broken is not None:
             slow.append((index, used))
         path, extra = ("config", "attack_skills", index), [] if broken is None else [broken]
         out = try_rule(s, path, used, Priority.COMBAT, target=target, extra=extra, nearer=nearer)
-        if out is not None:
+        if out is not None and (out := short.of_sp(index, used, out)) is not None:
             return out
+        short.passed(index, used, extra)
     # Nothing quicker is left: a blow may miss, and to stand there and take them is worse.
+    short = Short(s, target)
     for index, used in slow:
         out = try_rule(s, ("config", "attack_skills", index), used, Priority.COMBAT, target=target, nearer=nearer)
-        if out is not None:
+        if out is not None and (out := short.of_sp(index, used, out)) is not None:
             return out
+        short.passed(index, used, [])
     return None
+
+
+class Short:
+    """The attacks that only the SP keep from us, while we go down the list (behavior.thrift)."""
+
+    def __init__(self, s: Situation, target: Assessed | None) -> None:
+        self.s, self.target = s, target
+        self.waiting: list[tuple[int, SkillRule, Sequence[Check]]] = []
+
+    def passed(self, index: int, rule: SkillRule, extra: Sequence[Check]) -> None:
+        skill = _learned(self.s, rule)
+        if skill is None or skill.skill_id in steal.THEFTS or not self._is_ours_to_change(index):
+            return
+        if thrift.is_held_back(self.s, rule, skill):
+            self.waiting.append((index, rule, extra))
+
+    def of_sp(self, index: int, rule: SkillRule, out: Intent) -> Intent | None:
+        """``out`` would be cast now. The first above it that does more with the same SP goes instead; None: it is worth
+        waiting for."""
+        s, weak = self.s, _learned(self.s, rule)
+        if weak is None or weak.skill_id in steal.THEFTS or not self._is_ours_to_change(index):
+            return out
+        for at, wish, extra in self.waiting:
+            strong = _learned(s, wish)
+            if strong is None or not thrift.does_more(s, strong, weak, self._hp_left()):
+                continue
+            path = ("config", "attack_skills", at)
+            free = wish.model_copy(update={"sp_above": None, "min_sp_after": None})
+            tried = attempt(s, path, free, Priority.COMBAT, target=self.target, extra=extra)
+            if isinstance(tried, Intent):
+                return replace(tried, reason=f"SP 不多，先放同樣 SP 傷害較高的；{tried.reason}")
+            if not tried.soon and thrift.comes_soon(s, strong.sp_cost or 0):
+                tried = attempt(s, path, free, Priority.COMBAT, target=self.target, extra=extra, paid=True)
+            if isinstance(tried, Intent) or tried.soon:
+                if isinstance(tried, Tried) and not s.next_skill:
+                    s.next_skill = tried.label
+                name = s.label("skill", wish.skill)
+                s.skip(s.label("skill", rule.skill), f"SP 留給{name}，同樣的 SP 傷害較高", s.profile.where(*path))
+                return None
+        return out
+
+    def _is_ours_to_change(self, index: int) -> bool:
+        return thrift.is_built_in(self.s, "config", "attack_skills", index)
+
+    def _hp_left(self) -> int | None:
+        if self.target is None:
+            return None
+        unit = self.target.unit
+        return unit.hp or unit.max_hp or self.s.memory.most_hp.get(unit.class_id or 0)
 
 
 def _bolt_for_the_fist(s: Situation, fist: int, nearer: list[int] | None) -> Intent | None:
@@ -230,9 +368,25 @@ def _bolt_for_the_fist(s: Situation, fist: int, nearer: list[int] | None) -> Int
     return None
 
 
+def _does_the_work(s: Situation, rule: SkillRule) -> bool:
+    """No theft, and nothing for a crowd or for a certain moment only."""
+    theft = id_of(s.profile.names, "skill", rule.skill) in steal.THEFTS
+    return not theft and (rule.min_safe_hits or 1) <= 1 and not rule.when_status_active
+
+
+def is_spent(s: Situation) -> bool:
+    """The SP is as good as gone for the skill that does the work, so each monster takes half a minute."""
+    works = (_learned(s, rule) for rule in s.config.attack_skills if _does_the_work(s, rule))
+    main = next((skill for skill in works if skill is not None), None)
+    return main is not None and s.me.sp is not None and s.me.sp < FEW_BLOWS * (main.sp_cost or 0)
+
+
 def _learned(s: Situation, rule: SkillRule) -> SkillState | None:
-    skill_id = id_of(s.profile.names, "skill", rule.skill)
-    return next((skill for skill in s.frame.skills if skill.skill_id == skill_id and skill.level > 0), None)
+    """None also for one that the rule leaves alone until it is learned further, or the character is older."""
+    if rule.base_level_at_least is not None and (s.me.base_level or 0) < rule.base_level_at_least:
+        return None
+    skill = s.learned(id_of(s.profile.names, "skill", rule.skill))
+    return None if skill is None or skill.level < (rule.learned_at_least or 1) else skill
 
 
 def _knows(s: Situation, rule: SkillRule) -> bool:
@@ -265,6 +419,8 @@ def try_rule(
     if isinstance(out, Tried):
         if nearer is not None and out.reach is not None:
             nearer.append(out.reach)
+        if target is not None and out.soon and not s.next_skill:
+            s.next_skill = out.label
         s.skip_rule(out.label, out.verdict)
         return None
     return out
@@ -279,7 +435,9 @@ def attempt(
     target: Assessed | None = None,
     ally: Ally | None = None,
     extra: Sequence[Check] = (),
+    paid: bool = False,
 ) -> Intent | Tried:
+    """``paid``: as if there were SP enough."""
     skill_id = id_of(s.profile.names, "skill", rule.skill)
     skill = next((k for k in s.frame.skills if k.skill_id == skill_id), None) if skill_id is not None else None
     label = s.label("skill", rule.skill)
@@ -290,7 +448,7 @@ def attempt(
     level = 1 if skill is None else skill.level if rule.level is None or rule.use_learned_max else rule.level
     aim = None if skill is None else _aim_ally(s, skill, ally) if ally is not None else _aim(s, skill, target)
     # The cost seen is that of the learned level; a lower level never costs more, so this errs on the safe side.
-    cost = {} if skill is None else {"sp": skill.sp_cost, "hp": skill.hp_cost, "ap": skill.ap_cost}
+    cost = {} if skill is None else {"sp": 0 if paid else skill.sp_cost, "hp": skill.hp_cost, "ap": skill.ap_cost}
     facts = s.facts(
         target=ally.unit if ally else target.unit if target else None,
         skill=None if skill is None else replace(skill, name=label),
@@ -300,23 +458,36 @@ def attempt(
         role=ally.role if ally else None,
     )
 
-    def checks() -> Iterator[Check]:
-        yield from check_skill(rule, facts)
+    def checks(timed: bool = True) -> Iterator[Check]:
+        if skill is not None and skill.level > 0 and s.is_beyond(skill):
+            yield Check("skill", False, f"要 {skill.sp_cost:,} SP，上限只有 {s.me.max_sp:,}，要再升級才放得出來")
+        yield from check_skill(rule, facts, timed=timed)
         yield from extra
         if s.locked(ActionKind.TELEPORT, *CASTS) is not None:
             yield Check("skill", False, "上一次施法的結果不明，對帳前不再施法")
-        if (state := next((x for x in s.me.statuses or () if x in _HELPLESS), None)) is not None and state not in {
+        if (state := next((x for x in s.me.statuses or () if x in HELPLESS), None)) is not None and state not in {
             id_of(s.profile.names, "status", ref) for ref in rule.when_status_active
         }:
-            yield Check("skill", False, f"{_HELPLESS[state]}，現在不能施法")
-        if not isinstance(rule, ComboRule) and s.now - _last_cast_ms(s) < BETWEEN_SKILLS_MS:
+            yield Check("skill", False, f"{HELPLESS[state]}，現在不能施法")
+        if timed and not isinstance(rule, ComboRule) and s.now - _last_cast_ms(s) < BETWEEN_SKILLS_MS:
             yield Check("skill", False, "剛放完上一招")
-        if (refused := s.memory.why_suspended(f"skill:{skill_id}")) is not None:
-            yield Check("skill", False, refused)
+        if timed or f"skill:{skill_id}" not in s.memory.suspended:
+            if (refused := s.memory.why_suspended(f"skill:{skill_id}")) is not None:
+                yield Check("skill", False, refused)
+        if target is not None and skill_id is not None and target.unit.class_id is not None:
+            # Seen live: a warlock cast 靈魂爆炸 at an elder for three minutes. It takes nothing from ghost.
+            if (vain := s.memory.why_suspended(vain_key(skill_id, target.unit.class_id))) is not None:
+                yield Check("skill", False, vain)
         if SILENCED in (s.me.statuses or ()):
             yield Check("skill", False, "沉默中，不能施法")
         yield from mech.checks(s, skill_id)
         yield from needs.checks(s, skill_id, level)
+        yield from steal.checks(s, skill_id, target)
+        if target is not None and skill is not None and (skill.range_cells or AT_HAND + 1) <= AT_HAND:
+            # It keeps a request for a skill from close by until our next step, and that never comes when we were
+            # stopped. A plain blow sets it right. Seen live: a stalker cast five times in ten seconds at the snowman
+            # beside it, while three of them took 6,000 of its 9,600 HP.
+            yield Check("skill", not s.memory.is_deaf(target.unit.key, s.now), "上一招沒有回應，先普攻一下")
         yield from check_conditions(rule, facts)
 
     verdict = judge(checks(), s.profile, *path)
@@ -324,8 +495,11 @@ def attempt(
         verdict = judge(iter([aim.problem]), s.profile, *path)
         s.on_its_cell = s.on_its_cell or aim.problem.text in {_SAME_CELL, _NO_ROOM}
         return Tried(label, verdict, aim.reach)
-    if not verdict.fires or skill is None or aim is None:
+    if skill is None or aim is None:
         return Tried(label, verdict)
+    if not verdict.fires:
+        soon = aim.problem is None and _is_ready_soon(s, skill) and judge(checks(timed=False), s.profile, *path).fires
+        return Tried(label, verdict, soon=soon)
     if target and skill_id in _NOT_FROM_THE_SAME_CELL and s.memory.idle_casts[0] == target.unit.key:
         if s.memory.idle_casts[1] >= IDLE_CASTS and s.memory.why_suspended("aside") is None:
             # Seen live: a minute and a half of Backstabs that never came, two cells away as the client had it.
@@ -335,11 +509,13 @@ def attempt(
     if dressed is not None:
         return dressed
     if (loaded := needs.load(s, skill_id, label)) is not None:
+        if target is not None and s.next_skill:
+            # Seen live: from kunai to shuriken and back, twice within five seconds, and nothing was thrown meanwhile.
+            text = f"{s.next_skill}馬上可以再用，先不換彈藥"
+            return Tried(label, Verdict(False, text, s.profile.where(*path)))
         return loaded
-    if target and skill_id in _NOT_FROM_THE_SAME_CELL and s.me.cell is not None:
-        s.memory.behind = beyond(s.me.cell, target.unit.cell)
     spent = {name: amount for name, amount in cost.items() if amount}
-    return s.intent(
+    out = s.intent(
         aim.kind,
         {"skill_id": skill_id, "level": level, **aim.args},
         priority,
@@ -348,6 +524,23 @@ def attempt(
         s.profile.where(*path),
         spent,
     )
+    if target and skill_id in _NOT_FROM_THE_SAME_CELL and s.me.cell is not None:
+        behind = beyond(s.me.cell, target.unit.cell)
+
+        def takes_us_there(memory: Memory) -> None:
+            memory.behind = behind
+
+        return s.once_sent(out, takes_us_there)
+    return out
+
+
+def _is_ready_soon(s: Situation, skill: SkillState) -> bool:
+    """Only the time keeps it from us, and not for long."""
+    if skill.ready_at_ms is None:
+        return False
+    held, _ = s.memory.suspended.get(f"skill:{skill.skill_id}", (0, ""))
+    at = max(skill.ready_at_ms, s.me.global_ready_at_ms or 0, _last_cast_ms(s) + BETWEEN_SKILLS_MS, held)
+    return s.now < at <= s.now + SOON_MS
 
 
 def _last_cast_ms(s: Situation) -> int:
@@ -371,7 +564,7 @@ def _spending(s: Situation, spent: dict[str, int]) -> Iterator[str]:
     for name, amount in spent.items():
         have = s.memory.reservations.available(s.frame, name)
         if have is not None:
-            yield f"{RESOURCE_LABELS[name]} {have} → {have - amount}"
+            yield f"{RESOURCE_LABELS[name]} {have:,} → {have - amount:,}"
 
 
 def _state_text(s: Situation, rule: SkillRule) -> Iterator[str]:
@@ -486,12 +679,24 @@ def _nearer(skill: SkillState, me: Cell, cell: Cell) -> int | None:
     return max(1, skill.range_cells - NEARER_CELLS)
 
 
-def _hits(s: Situation, centre: Cell, reach: int) -> Hits:
-    """Who an area skill would hit. One that must be left alone spoils the place, however many others there are."""
-    inside = [m for m in s.monsters if square_distance(centre, m.unit.cell) <= reach]
-    spoiled = next((m for m in inside if m.leave_alone is not None), None)
+def _hits(s: Situation, centre: Cell, reach: int, skill: SkillState | None = None) -> Hits:
+    """Who an area skill would hit. One that must be left alone spoils the place, however many others there are; with a
+    ``skill`` that takes its time, both where it is now and where it will be."""
+    inside = [m for m in s.monsters if square_distance(centre, _then(m.unit, skill)) <= reach]
+    around = [m for m in s.monsters if square_distance(centre, m.unit.cell) <= reach]
+    spoiled = next((m for m in (*inside, *around) if m.leave_alone is not None), None)
     note = None if spoiled is None else f"{spoiled.label}（{spoiled.leave_alone}）"
     return Hits(sum(1 for m in inside if m.leave_alone is None), note)
+
+
+def _then(unit: Unit, skill: SkillState | None) -> Cell:
+    """Where it will be when the cast is through: on the way to where it is walking. How fast it walks nobody says, so
+    halfway between what a slow and a quick one would do."""
+    if skill is None or not skill.cast_ms or unit.heading is None:
+        return unit.cell
+    far = square_distance(unit.cell, unit.heading)
+    slow, quick = (min(far, skill.cast_ms // pace) for pace in (SLOW_PACE_MS, QUICK_PACE_MS))
+    return towards(unit.cell, unit.heading, (slow + quick + 1) // 2)
 
 
 def walled(s: Situation) -> set[Cell]:
@@ -500,11 +705,13 @@ def walled(s: Situation) -> set[Cell]:
 
 
 def _best_cell(s: Situation, skill: SkillState, target: Assessed) -> tuple[Cell, Hits]:
-    """The cell that hits most and still the target. Only cells a monster stands on: those are sure to be ground."""
-    aim_at = target.unit.cell
-    cells = {m.unit.cell for m in s.monsters if square_distance(m.unit.cell, aim_at) <= skill.splash_cells} | {aim_at}
+    """The cell that hits most and still the target. Only cells a monster stands on, or comes by: those are sure to be
+    ground."""
+    aim_at = _then(target.unit, skill)
+    found = (_then(m.unit, skill) for m in s.monsters)
+    cells = {cell for cell in found if square_distance(cell, aim_at) <= skill.splash_cells} | {aim_at}
     cells = cells - walled(s) or {aim_at}
-    places = [(cell, _hits(s, cell, skill.splash_cells)) for cell in cells]
+    places = [(cell, _hits(s, cell, skill.splash_cells, skill)) for cell in cells]
 
     def worth(place: tuple[Cell, Hits]) -> tuple[bool, bool, int, int, Cell]:
         cell, hits = place
@@ -555,9 +762,11 @@ def stop_wrong_attack(s: Situation) -> Outcome:
 
 def ammo(s: Situation) -> Outcome:
     """Arrows and bullets: on goes the first kind of the list that is in the bag (265 §5.2)."""
-    refs = s.config.combat.auto_ammo
-    source = s.where("combat", "auto_ammo")
-    if not refs or s.config.lock_map.attack_mode == "none":
+    listed, source = shafts.refs(s), s.where("combat", "auto_ammo")
+    if not listed or s.config.lock_map.attack_mode == "none":
+        return None
+    if not (refs := [ref for ref in listed if s.fires(id_of(s.profile.names, "item", ref) or 0)]):
+        s.skip("換上彈藥", "還沒學會要用它的技能", source)
         return None
     if s.no_bow:
         s.skip("換上箭矢", "還沒有弓，先用手上的武器打", source)
@@ -591,10 +800,10 @@ def ammo(s: Situation) -> Outcome:
         why = f"排在{s.label('item', on)}前面" if shoots else "目前沒有彈藥"
         return s.intent(
             ActionKind.EQUIP_AMMO,
-            {"index": stack.index, "item_id": item_id, "fingerprint": stack.fingerprint},
+            stack.args(),
             Priority.SUPPORT,
             f"換上{label}",
-            f"{why}，{label}剩 {total} 個",
+            f"{why}，{label}剩 {total:,} 個",
             source,
         )
     if shoots:
@@ -605,14 +814,23 @@ def ammo(s: Situation) -> Outcome:
     if left and setbacks.goes_on(s) and not useless_ammo(s):
         return Hold(f"{'、'.join(left)}剛才換不上，馬上再試")
     if left:
-        return leave(s, "no_supply", f"沒有可用的彈藥：背包有{'、'.join(left)}，但裝不上，請確認拿的武器和職業")
-    return leave(s, "no_supply", f"彈藥用完：{'、'.join(s.label('item', ref) for ref in refs)}都沒有了")
+        return _unarmed(s, f"沒有可用的彈藥：背包有{'、'.join(left)}，但裝不上，請確認拿的武器和職業")
+    return _unarmed(s, f"彈藥用完：{'、'.join(s.label('item', ref) for ref in refs)}都沒有了")
+
+
+def _unarmed(s: Situation, why: str) -> Outcome:
+    """The server lets nobody shoot with nothing on the string, so there is no hitting back until they are gone. Where
+    there is no way home and none to a retreat point, only a flight helps."""
+    out = leave(s, "no_supply", why, armed=False)
+    if isinstance(out, Halt) and s.attackers and s.config.teleport_auto.enabled:
+        return fly_off(s, why, s.where("teleport_auto", "enabled")) or out
+    return out
 
 
 def useless_ammo(s: Situation) -> bool:
     """There is some, and the game has refused every kind of it again and again. Once may be the moment: right after
     another item it refuses that too."""
-    ids = [id_of(s.profile.names, "item", ref) for ref in s.config.combat.auto_ammo if _in_bag(s, ref)]
+    ids = [id_of(s.profile.names, "item", ref) for ref in shafts.refs(s) if _in_bag(s, ref)]
     return bool(ids) and all(s.memory.refused_times(f"ammo:{item_id}") >= AMMO_TRIES for item_id in ids)
 
 
@@ -621,7 +839,7 @@ def out_of_ammo(s: Situation) -> bool:
     combat = s.config.combat
     if not combat.auto_ammo or combat.ammo_optional or s.no_bow or s.config.lock_map.attack_mode == "none":
         return False
-    return not any(_in_bag(s, ref) for ref in combat.auto_ammo)
+    return not any(_in_bag(s, ref) for ref in shafts.refs(s))
 
 
 def _in_bag(s: Situation, ref: Ref) -> bool:

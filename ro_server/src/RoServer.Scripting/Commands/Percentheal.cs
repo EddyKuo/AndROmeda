@@ -1,6 +1,5 @@
 // Ported from rathena src/map/script.cpp:6062-6093 (BUILDIN_FUNC(percentheal)) (commit 1c33058), GPL-3.0.
-// pc_percentheal is in Core (Items/ItemUse.cs) behind Status.PercentHeal.
-// Left out: potion_flag 1, and the SC_EXTREMITYFIST / SC_NORECOVER_STATE / SC_BITESCAR checks (M6).
+// It is in Core (Items/ItemUsePort.cs, ScriptPercentHeal) behind Status.PercentHeal, with potion_flag 1 and the statuses.
 using RoServer.Scripting.Rathena;
 
 namespace RoServer.Scripting.Commands;

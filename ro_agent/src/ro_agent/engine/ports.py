@@ -109,6 +109,11 @@ class LeasedSink(Protocol):
         """Active mode with these settings, and the control lease. ``release`` takes the wish back."""
         ...
 
+    def fitted(self, profile: LoadedProfile) -> LoadedProfile:
+        """The settings as far as they are permitted: without the functions that the plan can do without. The same
+        object when there is nothing to leave out."""
+        ...
+
     def adopt(self, profile: LoadedProfile) -> LeaseAnswer:
         """New settings while the mode stays: they may be used once this says HELD."""
         ...

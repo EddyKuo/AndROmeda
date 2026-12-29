@@ -54,7 +54,7 @@ void item_icon(Panel& panel, const WindowContext& ctx, std::uint32_t item_id, in
 // An attachment's hover box and information.
 item_tooltip::Source source_of(const MailItem& item) {
     return {.item_id = item.item_id, .refine = item.refine, .amount = item.count, .grade = item.grade,
-            .identified = item.identified, .cards = item.cards, .type = item.type};
+            .identified = item.identified, .cards = item.cards, .options = item.options, .type = item.type};
 }
 
 std::string item_label(const WindowContext& ctx, const MailItem& item) {
@@ -429,7 +429,7 @@ void MailWriteWindow::refresh(const WindowContext& ctx) {
             // WriteRodex.initData: the receiver the server echoed, the
             // default title (msg 3575 MSI_TRANSLATE_TITLE), empty text.
             receiver_.value = d.receiver;
-            title_.value = MailRefineData::msg(3575, "TITLE");
+            title_.value = MailRefineData::msg(3575, "標題");
             body_.value.clear();
             zeny_.value.clear();
             pending_.reset();

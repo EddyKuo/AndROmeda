@@ -26,8 +26,8 @@
 // attacker's weapon on any hit (battle.cpp:1907-1912, from StatusDamage.Reduce);
 // Phantom Thrust on party members (skill_castend_id_check 4793-4800: PartyOnly adds BCT_PARTY, so it pulls them too).
 // Dragon Breath's long_attack_atk_rate cardfix (battle.cpp:5720-5746) is #ifndef RENEWAL, so it does not apply here.
-// Left out: Dragon Breath's Fog Wall / trap / Ice Wall rules,
-// SC_DRAGONIC_AURA and SC_CHARGINGPIERCE (fourth job), the Dragon Breath hit on hidden targets only shows
+// SC_DRAGONIC_AURA and SC_CHARGINGPIERCE are in DragonKnightSkills.cs.
+// Left out: Dragon Breath's Fog Wall / trap / Ice Wall rules, the Dragon Breath hit on hidden targets only shows
 // (clif_skill_nodamage), Wind Cutter's self damage packet.
 using System.Runtime.CompilerServices;
 using RoServer.Core.Battle;
@@ -122,6 +122,8 @@ public static class RuneKnightSkills
         {
             ratio += -100 + 600 + 200 * lv;
             if (src.Unit is Player sd) ratio += 50 * SkillTree.Check(sd, LkSpiralPierce);
+            if (src.Unit?.Sc.Get(DragonKnightSc.DragonicAura) is { } aura) ratio += aura.Val1 * 160; // hundredspear.cpp:25-27
+            if (src.Unit?.Sc.Get(DragonKnightSc.ChargingPierceCount) is { Val1: >= 10 }) ratio *= 2; // hundredspear.cpp:28-29
             RangerSkills.LvlDmod(src, ref ratio, 100);
         }
     }
@@ -310,7 +312,7 @@ public static class RuneKnightSkills
     {
         public override void CastEndNoDamageId(MapInstance map, Unit src, Unit target, int lv, long tick, int flag)
         {
-            if (target is Player tp) BonusScripts.ClearBuffs(map, tp, map.Data, BonusScripts.SccbLuxanima); // for bonus_script
+            ClownSkills.ClearBuffs(map, target, BonusScripts.SccbLuxanima); // status_change_clear_buffs: the RemoveOnLuxAnima statuses and the bonus_scripts (luxanima.cpp:15)
             StatusChange.ScStart1(map, src, target, ScOf(map, SkillId), 100, lv, UnitSkill.Time(map, SkillId, lv));
             UnitSkill.NoDamage(map, src, target, SkillId, lv);
         }

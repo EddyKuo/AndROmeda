@@ -40,7 +40,7 @@ flowchart TD
 | 你想要的 | 寫法 | 外圈做什麼 |
 | --- | --- | --- |
 | 全自動練到底 | `route: 自動` | 照職業、流派和等級選地圖 |
-| 單張地圖一直打 | `route: pay_fild02` | 不換地圖，內圈一直重複 |
+| 只待在一張地圖 | `route: 單地圖練功`、`route: 單地圖打寶`，或 `route: { map: pay_fild02, aim: 打寶 }` | 不換地圖，內圈一直重複。前兩種自己挑地圖，等級過了才換（[12j](12j-careers-and-one-map.md)） |
 | 幾張地圖慢慢往上 | `route: [pay_dun00, pay_fild07, …]` | 只在清單裡依等級往後換 |
 
 寫法和完整範例在[129 怎麼寫腳本](129-writing-scripts.md)。
@@ -129,7 +129,7 @@ flowchart TD
 | 配點、技能 | `build: 自動` | 指定流派，或自己寫順序 | |
 | 一轉 | | `job_change` 寫六個基本職業、跆拳、槍手、超級初學者或忍者 | |
 | 撿、賣、存、鑑定、補給 | 範本已開好 | 每種物品各自指定 | 賣給其他玩家 |
-| 裝備 | 換上撿到的、在補給的城買、修理 | 依條件換武器 `equip_rules`；在別的城買 `home` | 飾品、插卡、精煉、伊甸園任務 |
+| 裝備 | 換上撿到的、在補給的城買、修理、精煉到安全值、插便宜的卡片 | 依條件換武器 `equip_rules`；在別的城買 `home`；衝過安全值 `items.refine` | 飾品、伊甸園任務 |
 | 加速藥水、藍色糖漿 | 自動買、自動喝 | 改數量，或寫 `boosts: { enabled: false }` | |
 | 二轉 | | `job_change` 加上二轉職業，十三個都可以 | 少數任務要先備好材料 |
 | 轉生到四轉 | | `job_change` 只寫最後的職業，例如 `風鷹狩獵者` | 還沒有任務檔的步驟，開始前會列出來 |
@@ -138,7 +138,7 @@ flowchart TD
 
 ## 資料來源
 
-- 循環順序：`ro_agent/src/ro_agent/behavior/planner.py` 的 `STEPS`、`behavior/town/trip.py`、`behavior/town/errands.py` 的 `queue`、`behavior/routes.py`
+- 循環順序：`ro_agent/src/ro_agent/behavior/planner.py` 的 `STEPS`、`behavior/town/why_go.py` 的 `REASONS`、`behavior/town/trip.py`、`behavior/town/errands.py` 的 `queue`、`behavior/routes.py`
 - 實測：[284 實測結果](../../2-dev/28-agent-testing/284-agent-live-results.md)，以及 2026-12-25 的測試錄影
 
 [回索引](README.md)

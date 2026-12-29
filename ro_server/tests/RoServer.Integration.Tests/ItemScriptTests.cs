@@ -239,6 +239,53 @@ public sealed class ItemScriptTests(ServerFixture f)
     }
 
     [Fact]
+    public void ABonusAgainstEveryClassCounts()
+    {
+        // Amdarais Card (4601) "bonus2 bAddClass,Class_All,15; ...": CLASS_ALL is 6 (mob.hpp); as 5 every such bonus was thrown away
+        var s = Novice(Worn(1201, EquipPos.HandR, 4601)).Status;
+        Assert.Equal(15, s.Bonus.RightWeapon.AddClass[6]);
+        Assert.Empty(s.Bonus.Unknown);
+    }
+
+    [Theory]
+    [InlineData(0, 1, 1)]
+    [InlineData(12, 130, 200)]
+    [InlineData(20, 130, 260)]
+    public void NoWornItemGivesABonusThatIsThrownAway(byte refine, short stat, short level)
+    {
+        // BonusState.Unknown is what pc_bonus warns about in rathena: a bonus name or an argument that the server does not know
+        var data = f.Server.World.Data;
+        var lost = new Dictionary<string, List<int>>();
+        foreach (var d in data.Items.All.Where(i => i.Type is ItemType.Weapon or ItemType.Armor or ItemType.Card or ItemType.ShadowGear && !string.IsNullOrWhiteSpace(i.Script)))
+        {
+            var row = new CharacterRow { CharId = 990001, Class = 0, BaseLevel = level, JobLevel = 50, Str = stat, Agi = stat, Vit = stat, Int = stat, Dex = stat, Luk = stat };
+            var p = new Player(new NullClient(), 1, 0, row);
+            if (d.Type == ItemType.Card)
+            {
+                var weapon = d.Locations == 0 || (d.Locations & EquipPos.HandR) != 0;
+                p.Inventory.Add(new InventoryItem { Index = 0, NameId = weapon ? 1201 : 2302, Amount = 1, Refine = refine, Equip = (uint)(weapon ? EquipPos.HandR : EquipPos.Armor), Cards = [d.Id, 0, 0, 0] });
+            }
+            else p.Inventory.Add(new InventoryItem { Index = 0, NameId = d.Id, Amount = 1, Refine = refine, Equip = (uint)d.Locations, Cards = new int[4] });
+            var s = data.Status.Calc(p);
+            foreach (var u in s.Bonus.Unknown)
+                (lost.TryGetValue(u, out var l) ? l : lost[u] = []).Add(d.Id);
+        }
+        Assert.True(lost.Count == 0, string.Join("\n", lost.OrderByDescending(e => e.Value.Count).Take(60).Select(e => $"{e.Key}: {e.Value.Count} items, e.g. {string.Join(", ", e.Value.Take(4))}")));
+    }
+
+    [Fact]
+    public void AnAccessoryKnowsTheHandItIsWornOn()
+    {
+        // Two_Dragon_Ring (28552): getitempos() == EQP_ACC_L gives MaxHP +15 %, EQP_ACC_R MaxSP +15 % (script.cpp:26918)
+        const int ring = 28552;
+        var (bare, left, right) = (Novice().Status, Novice(Worn(ring, EquipPos.AccL)).Status, Novice(Worn(ring, EquipPos.AccR)).Status);
+        Assert.True(left.MaxHp > bare.MaxHp);
+        Assert.Equal(bare.MaxSp, left.MaxSp);
+        Assert.Equal(bare.MaxHp, right.MaxHp);
+        Assert.True(right.MaxSp > bare.MaxSp);
+    }
+
+    [Fact]
     public void RefineInEquipScript()
     {
         // Kalasak (2169) "bonus2 bSubClass,Class_Boss,getrefine()/3;" at +7: 7/3 = 2

@@ -12,8 +12,12 @@ constexpr int window_w = 220, row_h = 22, footer_h = 22;
 int FriendWindow::width() const { return window_w; }
 
 int FriendWindow::height(const FriendsState& state) const {
-    const int rows = std::max<int>(1, int(state.friends.size()));
-    return title_h + 6 + rows * row_h + footer_h;
+    return title_h + 6 + std::clamp(int(state.friends.size()), 1, most_rows) * row_h + footer_h;
+}
+
+ui::ScrollBar FriendWindow::scroll_bar(const FriendsState& state) const {
+    const int total = int(state.friends.size()), shown = std::min(total, most_rows);
+    return ui::ScrollBar::make(window_w - 4, title_h + 6, 2, shown * row_h, total, shown, std::clamp(scroll_, 0, total - shown), 12);
 }
 
 bool FriendWindow::contains(float mx, float my, const FriendsState& state) const {
@@ -38,13 +42,16 @@ const ro::RasterImage& FriendWindow::image(const TextRenderer& text, const Frien
         if (a->online != b->online) return a->online;
         return a->name < b->name;
     });
-    for (const auto* entry : rows) {
+    const auto list = scroll_bar(state);
+    for (int row = list.first; row < list.first + list.shown; ++row) {
+        const auto* entry = rows[std::size_t(row)];
         fill(out, pad - 2, y + 1, window_w - 2 * pad + 4, row_h - 3, slot_bg);
         fill(out, pad + 2, y + 8, 6, 6, entry->online ? ro::Rgba{90, 210, 100, 255} : ro::Rgba{110, 110, 110, 255});
         text_left(out, text.render(entry->name, 13, entry->online ? white : dim), pad + 14, y + 15);
         text_right(out, text.render(entry->online ? "線上" : "離線", 11, dim), window_w - pad - 2, y + 15);
         y += row_h;
     }
+    if (list.active()) fill(out, list.x, list.y + list.thumb_top(), list.w, list.thumb_h(), dim);
     text_left(out, text.render("/friend 名字　/unfriend 名字", 11, dim), pad, h - 6);
     return image_;
 }

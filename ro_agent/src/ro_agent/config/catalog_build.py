@@ -46,8 +46,9 @@ STATES = {
     "出血": "EFST_HEALTHSTATE_BLOODING",
     "過熱": "EFST_OVERHEAT",
 }
-# Not in a preset, but an example in 265 §4.1 of one name with two items, and a map.
-EXTRA: tuple[tuple[str, Ref], ...] = (("item", "棉襯衫"), ("map", "prt_maze01"))
+# Not in a preset, but an example in 265 §4.1 of one name with two items, a map, and what the lesson of the mock world
+# is about: wood, and the arrows that it makes.
+EXTRA: tuple[tuple[str, Ref], ...] = (("item", "棉襯衫"), ("map", "prt_maze01"), ("item", 1019), ("item", 1755))
 
 
 def _tsv(path: Path, kind: str | None = None) -> Iterator[list[str]]:

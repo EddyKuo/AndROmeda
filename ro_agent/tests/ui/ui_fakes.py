@@ -25,7 +25,7 @@ from ro_agent.engine.types import (
 )
 from ro_agent.engine.view import DashboardView, LogLine, RunStats
 
-RULE = SourceRef("control/config.yaml", 23, 5)
+RULE = SourceRef("設定.yaml", 23, 5)
 
 POTION = Intent(
     ActionKind.USE_ITEM,
@@ -121,7 +121,7 @@ class FakeController:
             case CommandKind.SET_MODE:
                 self.now = replace(self.now, mode=Mode(command.arg or ""))
             case CommandKind.SELECT_SCENARIO:
-                self.now = replace(self.now, scenario=command.arg)
+                self.now = replace(self.now, scenario=command.arg, scenario_text="缺箭")
             case CommandKind.SELECT_PROFILE:
                 self.now = replace(self.now, profile_name=command.arg or "")
             case _:

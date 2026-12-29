@@ -11,7 +11,7 @@ from engine_fakes import BLUE, RED, WHITE, Plans, damage, item, me, monster, pro
 from fight_fakes import HEAL, args, kind, reasons, spell
 
 from ro_agent.config.profile import LoadedProfile, NameTable, Resolved
-from ro_agent.engine.types import ActionKind, Decision, SkillTarget, TicketState
+from ro_agent.engine.types import ActionKind, Decision, SkillTarget, Ticket, TicketState
 
 FAST = (37, 38, 39, 40)
 FOOD, CONVERTER = 12041, 12114
@@ -105,11 +105,58 @@ def test_only_for_the_fight() -> None:
 def test_what_shows_no_effect_is_not_taken_again_and_again() -> None:
     plans, bag = Plans(items(keeps_up())), (item(FOOD, 9),)
     taken: list[int] = []
+    done: tuple[Ticket, ...] = ()
     for now in range(0, 120_000, 1_000):
-        done = [ticket(ActionKind.USE_ITEM, TicketState.CONFIRMED, str(at), at, item_id=FOOD) for at in taken[-1:]]
-        if drunk(plans.see(own=me(), bag=bag, now_ms=now, tickets=tuple(done))) == FOOD:
+        out = plans.see(own=me(), bag=bag, now_ms=now, tickets=done)
+        if drunk(out) == FOOD:
             taken.append(now)
+            done = (ticket(ActionKind.USE_ITEM, TicketState.CONFIRMED, str(now), now, **args(out)),)
     assert taken == [0, 10_000]
+
+
+SPEED_LINE = items(keeps_up(645, "加速藥水"))
+USUAL_SPEED = profile({}, items={"boosts": {"enabled": True, "speed": [645]}})
+
+
+def asked_for(settings: LoadedProfile, seconds: int, reason: str | None) -> tuple[list[int], str]:
+    """When a potion of speed was asked for, and what is said of it at the end. ``reason``: it is refused each time;
+    None: it is drunk, and nothing is seen of it."""
+    plans, told, times = Plans(settings), (), []
+    out = None
+    for now in range(0, seconds * 1_000, 100):
+        out = plans.see(own=me(job_id=7, base_level=90), bag=(item(645, 5),), units=NEAR, now_ms=now, tickets=told)
+        told = ()
+        if drunk(out) == 645:
+            times.append(now)
+            state = TicketState.CONFIRMED if reason is None else TicketState.REJECTED
+            told = (replace(ticket(ActionKind.USE_ITEM, state, f"u{now}", now, **args(out)), reason=reason),)
+    return times, str(plans.planner._memory.why_suspended("item:645"))
+
+
+@pytest.mark.parametrize("settings", [USUAL_SPEED, SPEED_LINE])
+@pytest.mark.parametrize("reason", ["ServerRefused", "StaleEpoch: 20", "ManualInput"])
+def test_a_potion_that_was_refused_was_not_drunk(settings: LoadedProfile, reason: str) -> None:
+    """Refused twice, with all five still in the bag, it was "drunk without effect" and left alone for half an hour."""
+    times, why = asked_for(settings, 60, reason)
+    assert len(times) > 3 and "沒有看到" not in why
+
+
+@pytest.mark.parametrize("settings", [USUAL_SPEED, SPEED_LINE])
+def test_a_potion_of_speed_that_shows_nothing_is_given_up_after_two(settings: LoadedProfile) -> None:
+    times, why = asked_for(settings, 60, None)
+    assert times == [0, 10_000] and "沒有看到" in why
+
+
+@pytest.mark.parametrize("settings", [USUAL_SPEED, SPEED_LINE])
+def test_what_the_server_goes_on_refusing_is_asked_for_less_and_less(settings: LoadedProfile) -> None:
+    times, _ = asked_for(settings, 600, "ServerRefused")
+    assert 6 <= len(times) <= 16
+
+
+def test_only_looking_on_drinks_nothing() -> None:
+    plans = Plans(USUAL_SPEED)
+    seen: dict[str, Any] = {"own": me(job_id=7, base_level=90), "bag": (item(645, 5),), "units": NEAR}
+    assert all(drunk(plans.see(now_ms=now, **seen)) == 645 for now in range(0, 2_000, 100))
 
 
 def test_the_players_own_line_for_speed_goes_before_the_usual() -> None:

@@ -1,5 +1,6 @@
-"""Which menu entries of 免費傳送師 lead to which map: read out of ro_server/data/import/npc/warper_tw.txt.
+"""Which menu entries of 免費傳送師 lead to which map.
 
+Written by tools/datagen/build_warper_npc.py together with the NPC itself (warper_tw.txt): do not edit it by hand.
 A map that is not here is not offered by the warper. What the menus really show is compared again when talking.
 """
 

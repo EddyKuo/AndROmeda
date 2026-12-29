@@ -75,7 +75,7 @@ async def test_changes_and_events_arrive(host: FakeHost, link: LiveLink) -> None
     # As the client sends it: equipSlots is where it can be worn, wearSlots where it is.
     host.put("bag", "8", item(8, 2301, category="equipment", equipSlots=16, wearSlots=0, damaged=True))
     shirt = (await until(link, lambda frame: len(frame.bag) == 4))[-1].bag[-1]
-    assert (shirt.wear_slots, shirt.equip_slots, shirt.damaged) == (16, 0, True)
+    assert (shirt.fits_in, shirt.worn_in, shirt.damaged) == (16, 0, True)
 
 
 async def test_a_wrong_token_is_told(host: FakeHost) -> None:

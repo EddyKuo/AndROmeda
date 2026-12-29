@@ -1,4 +1,4 @@
-"""``items.potions.eat_found`` and ``never_eat``, from what the player writes to what is eaten (265 §5.22)."""
+"""``items.potions.eat_found`` and ``never_eat``, from what the player writes to what is eaten (265 §5.23)."""
 
 from __future__ import annotations
 

@@ -10,7 +10,7 @@ from ro_agent.engine.types import ActionKind, DialogState, Ticket, TicketState
 
 def test_an_answer_counts_though_the_next_page_was_quicker() -> None:
     """Live, the leader of the ninja was asked about the same trial for ever: page 5 had come before the ticket of 4."""
-    talk = QuestTalk(None, 0, 0, QuestStep(When(), "talk"), "")
+    talk = QuestTalk(None, 0, 0, QuestStep(when=When(), do="talk"), "")
     chosen = Ticket("one", "", ActionKind.DIALOG_CHOOSE, TicketState.CONFIRMED, {"step": 4, "text": "Knowledge"}, 10)
     for _ in range(3):
         dialog._count(talk, (chosen,), shown=5, now=20)

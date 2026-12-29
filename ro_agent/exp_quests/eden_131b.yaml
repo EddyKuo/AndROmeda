@@ -1,0 +1,45 @@
+# 拉吉（Ragi）的每日任務裡，eden.yaml 沒列的三個：夢羅克門徒。
+# 數字讀自 npc/re/quests/eden/eden_131_140.txt 和 db/re/quest_db.yml，說明在 docs/5-research/56-eden-quests/567。
+# 免費傳送師到得了 moc_fild21（次元裂縫，落在 200,200）和 moc_fild22。moc_fild22 有王（負傷夢羅克），所以寫 21。
+# 怪都是頭目階級，攻擊 1235 到 1901，HP 6 到 8 萬，30 秒重生。
+family: eden
+name: 伊甸園
+script: [npc/re/quests/eden/eden_131_140.txt, npc/re/quests/eden/eden_common.txt]
+join: eden.yaml
+way_min: 7
+count: 30
+npc: [moc_para01, 41, 76]
+town: prontera
+# 141 級以上去找他：打完的一次全部給經驗，沒打完的刪掉。
+hand_in_level: any
+answers:
+- {zh: 收集故事的委託, en: Request to collect stories}
+- {zh: 接下委託, en: Take the request}
+each:
+- map: moc_fild21  # 夢羅克門徒之邪靈 79 隻
+  level: 131
+  until: 140
+  quest: 13155
+  again: 13156
+  exp: [1100000, 200000]
+  answers:
+  - {zh: 惡魔的故事, en: Story of devil}
+  - {zh: 天使般的夢羅克門徒, en: Angel Incarnation}
+- map: moc_fild21  # 夢羅克門徒之泥怪 79 隻
+  level: 131
+  until: 140
+  quest: 13157
+  again: 13158
+  exp: [1100000, 200000]
+  answers:
+  - {zh: 惡魔的故事, en: Story of devil}
+  - {zh: 黑色夢魘般的夢羅克門徒, en: Black Nightmare Incarnation}
+- map: moc_fild21  # 夢羅克門徒之喜樂 58 隻，念屬性，HP 77,389
+  level: 131
+  until: 140
+  quest: 13159
+  again: 13160
+  exp: [1100000, 200000]
+  answers:
+  - {zh: 惡魔的故事, en: Story of devil}
+  - {zh: 幽靈般的夢羅克門徒, en: Ghost Incarnation}

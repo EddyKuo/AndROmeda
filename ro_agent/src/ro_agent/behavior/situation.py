@@ -2,16 +2,20 @@
 
 from __future__ import annotations
 
-from collections.abc import Sequence
-from dataclasses import dataclass, field
+from collections.abc import Callable, Sequence
+from dataclasses import dataclass, field, replace
 
-from ro_agent.behavior.memory import WAITING, WINGS, Memory
+from ro_agent.behavior.memory import WAITING, WINGS, Asked, Memory, is_flight
 from ro_agent.behavior.monsters import Assessed
-from ro_agent.config.models import ConfigFile
+from ro_agent.behavior.town.state import RIGHT_HAND
+from ro_agent.config.job_quests import JobQuest
+from ro_agent.config.models import ConfigFile, SkillRule
 from ro_agent.config.profile import LoadedProfile
 from ro_agent.engine.ports import PlanContext
+from ro_agent.engine.ticket_book import lock_group
 from ro_agent.engine.types import (
     ActionKind,
+    BagItem,
     Cell,
     Frame,
     Intent,
@@ -24,11 +28,15 @@ from ro_agent.engine.types import (
     Ticket,
     Unit,
 )
-from ro_agent.rules import job_tree
+from ro_agent.rules import job_tree, levels, needs
+from ro_agent.rules.bag import NO_REGEN_PCT
 from ro_agent.rules.bow_table import ARCHERS, BOWS
 from ro_agent.rules.conditions import Facts, Hits, Verdict
+from ro_agent.rules.effects import SAFETY_WALL
 from ro_agent.rules.first_jobs import BASIC_SKILL, NOVICES
-from ro_agent.rules.names import has_status, id_of
+from ro_agent.rules.names import has_status, id_of, map_key
+from ro_agent.rules.needs_table import AMMO
+from ro_agent.rules.resources import item_key
 
 # The plainest bow of the shops.
 BOW_ZENY = 1_000
@@ -41,9 +49,23 @@ SKILLED, UNSKILLED_BASE = 20, 40
 UNSKILLED_SECOND, NO_BLOW = 65, frozenset({52, 42, 110})
 # What reaches so far is shot or thrown: no spear does.
 SHOOTS_CELLS = 4
+CANNONBALL = "Cannonball"
 # Spell Fist (SO_SPELLFIST) and the state it leaves (EFST_SPELLFIST): behavior.spell_fist.
 FIST, FIST_ON = 2445, 432
-# With less there is no trip to town for wings (town.goods.out_of_wings), so all but so many may be used up.
+# States in which the server drops every skill but the few that end them, without a word (rathena
+# pc_cant_act2, clif_parse_skill_toid): EFST_BODYSTATE_*.
+HELPLESS = {875: "石化", 876: "冰凍", 877: "昏迷", 878: "睡眠", 880: "正在石化", 882: "被囚禁"}
+# In this one of them potions and wings still work (rathena pc_useitem, OPT1_STONEWAIT).
+TURNING_TO_STONE = 880
+# EFST_HEALTHSTATE_SILENCE: the server casts nothing and does not say why (rathena status_check_skilluse,
+# sc.cant.cast). What an item casts goes through all the same, and with it a fly wing.
+SILENCED = 885
+# MG_SAFETYWALL.
+LEFT_HAND = 32
+# EFST_NOEQUIPWEAPON, SHIELD, ARMOR and HELM (rathena status.hpp): a monster has taken it off, and for a while the
+# server lets nothing be put on there.
+STRIPPED = {50: RIGHT_HAND, 51: LEFT_HAND, 52: 16, 53: 256}
+# With less there is no trip to town for wings (town.why_go.out_of_wings), so all but so many may be used up.
 MONEY_FOR_WINGS, FEW_WINGS = 35_000, 5
 
 
@@ -54,6 +76,10 @@ class Hold:
     reason: str
     # From here on by the settings of this profile.
     profile: str | None = None
+    # What we wait for is not urgent, and nothing keeps us from a potion meanwhile: what is urgent has its turn first
+    # (planner.URGENT), all other steps have none. Without it nobody drinks and nobody flees as long as this lasts, so
+    # that is for waits in which neither can be done, or that have seen to it themselves.
+    yields: bool = False
 
 
 @dataclass(frozen=True, slots=True)
@@ -68,6 +94,11 @@ class Halt:
 Outcome = Intent | Hold | Halt | None
 
 
+def places_of(item: BagItem) -> int:
+    """Where it is worn, or can be; 0: not known."""
+    return item.worn_in or item.fits_in or 0
+
+
 @dataclass(slots=True)
 class Situation:
     context: PlanContext
@@ -78,7 +109,10 @@ class Situation:
     # Keys of the monsters that are at us, not only at our party.
     on_us: frozenset[str] = frozenset()
     skipped: list[Skipped] = field(default_factory=list)
-    # Set while walking away from danger: nothing but recovery items comes in between.
+    # An earlier step waits for something that is not urgent (Hold.yields). The steps in between have had no turn, and
+    # one of them may know better than to go to town.
+    waits: Hold | None = None
+    # The wait while we get away from danger (planner): nothing but recovery items comes in between.
     retreat: Hold | None = None
     # Recovery items for HP that are wanted but used up.
     used_up: list[str] = field(default_factory=list)
@@ -91,12 +125,20 @@ class Situation:
     hp_item_soon: bool = False
     # A skill was ready but for standing on the cell of its target.
     on_its_cell: bool = False
+    # The first attack skill of the settings that only waits to be ready again, and is within reach from here.
+    next_skill: str = ""
     # A trial has us stand so far off, whatever distance the settings like for hunting.
     stand_off: int = 0
     # On a way full of monsters nothing is kept of the SP: each fight that takes long brings the next one.
     all_sp: bool = False
+    # The quest that is done now (job_quest/choice.py).
+    quest: JobQuest | None = None
     # Answers of this moment that take long to find: asked for each thing that lies there, more than once.
     always_taken: dict[int, bool] = field(default_factory=dict)
+    # What was reckoned in this look, with what of the memory it went by (once.py). A copy with another frame has none.
+    known: dict[Callable[..., object], tuple[tuple[object, ...], object]] = field(
+        default_factory=dict, init=False, repr=False, compare=False
+    )
 
     @property
     def frame(self) -> Frame:
@@ -109,6 +151,12 @@ class Situation:
     @property
     def me(self) -> SelfState:
         return self.context.frame.self
+
+    @property
+    def here(self) -> str:
+        """The map we are on, for comparing with names in tables; "" when it is not known. With a name out of the
+        settings: town.places.same_map."""
+        return map_key(self.context.frame.self.map)
 
     @property
     def profile(self) -> LoadedProfile:
@@ -146,14 +194,61 @@ class Situation:
         return min(kept, FEW_WINGS) if poor and self.memory.quest.foe is not None else kept
 
     @property
+    def no_regen(self) -> bool:
+        """HP and SP do not come back by themselves."""
+        return bool(self.me.max_weight) and (self.me.weight or 0) * 100 >= NO_REGEN_PCT * (self.me.max_weight or 0)
+
+    @property
+    def cannot_cast(self) -> str | None:
+        """Why no skill works now."""
+        states = self.me.statuses or ()
+        helpless = next((HELPLESS[x] for x in states if x in HELPLESS), None)
+        return helpless or ("沉默" if SILENCED in states else None)
+
+    @property
+    def cannot_use(self) -> str | None:
+        """Why neither a potion nor a wing works now. The server refuses them, and what was refused has to wait: a wing
+        half a minute, long after we are free again."""
+        states = self.me.statuses or ()
+        return next((HELPLESS[x] for x in states if x in HELPLESS and x != TURNING_TO_STONE), None)
+
+    def is_stripped(self, slots: int) -> bool:
+        """Nothing can be put on in one of these places for now."""
+        return any(STRIPPED.get(status, 0) & slots for status in self.me.statuses or ())
+
+    @property
     def attackers(self) -> list[Assessed]:
         return [m for m in self.monsters if m.unit.key in self.on_us]
+
+    @property
+    def sheltered(self) -> bool:
+        """A Safety Wall under our feet. It takes the blows from near, also those with a spear, so none of them breaks a
+        cast off (rathena battle_status_block_damage)."""
+        me = self.me.cell
+        return any(h.skill_id == SAFETY_WALL and h.cell == me for h in self.frame.hazards or ())
+
+    @property
+    def heals(self) -> list[tuple[int, SkillRule]]:
+        """The rules among the buffs that heal us, with their place. A Safety Wall for a low HP gives none back."""
+        names = self.profile.names
+        rules = enumerate(self.config.buffs)
+        return [(at, r) for at, r in rules if r.hp_below is not None and id_of(names, "skill", r.skill) != SAFETY_WALL]
+
+    @property
+    def may_heal(self) -> bool:
+        """The HP is low enough for one of them."""
+        me = self.me
+        return any(r.hp_below is not None and r.hp_below.below(me.hp, me.max_hp) for _, r in self.heals)
 
     def knows_basics(self, level: int) -> bool:
         """What a novice may do goes by the level of the basic skill; the other jobs may do all of it."""
         if self.me.job_id not in NOVICES or "skills" in self.frame.unread:
             return True
         return any(k.skill_id == BASIC_SKILL and k.level >= level for k in self.frame.skills)
+
+    def learned(self, skill_id: int | None) -> SkillState | None:
+        """None for one that stands in the frame at level 0 as well: that could only be learned."""
+        return next((k for k in self.frame.skills if k.skill_id == skill_id and k.level > 0), None)
 
     def attack_skills(self) -> list[SkillState]:
         """Those of the plan that are learned."""
@@ -162,11 +257,16 @@ class Situation:
 
     @property
     def unskilled(self) -> bool:
-        """The plan would not hit by hand, and there is no skill yet to do it with: a mage at Job 1. It hits then, or it
-        never gets the first point."""
+        """The plan would not hit by hand, and there is no skill yet to do it with: a mage at Job 1, or one whose only
+        spell takes more SP than it can ever have. It hits then, or it never gets the next level."""
         if self.config.combat.basic_attack_fallback or not self.config.attack_skills:
             return False
-        return "skills" not in self.frame.unread and not self.attack_skills()
+        return "skills" not in self.frame.unread and all(self.is_beyond(skill) for skill in self.attack_skills())
+
+    def is_beyond(self, skill: SkillState) -> bool:
+        """All the SP there is does not pay for it, so no rest helps. Of a lower level we know no other price."""
+        most = self.me.max_sp
+        return bool(most) and skill.sp_cost is not None and skill.sp_cost > (most or 0)
 
     @property
     def no_spell_yet(self) -> bool:
@@ -175,7 +275,20 @@ class Situation:
         if combat.preferred_distance <= 1 or not self.config.attack_skills or "skills" in self.frame.unread:
             return False
         # A new archer's bow reaches 5 of the 9 cells that the plan would like. Live: at Base 56 sent to porings.
-        return (self.me.attack_range or 1) < min(combat.preferred_distance, SHOOTS_CELLS) and not self.attack_skills()
+        if (self.me.attack_range or 1) >= min(combat.preferred_distance, SHOOTS_CELLS) or self.attack_skills():
+            return False
+        return not self._kicks
+
+    @property
+    def _kicks(self) -> bool:
+        """A first job whose plain hits open a blow of the plan. Seen live: a taekwon kid whose plan has the magic of
+        the soul linker stayed on the ground of the novices from Base 22 to 83, though it kicked all the time. The
+        second job has no use of the kicks any more."""
+        job, names = job_tree.of(self.me.job_id), self.profile.names
+        if job is None or job.tier != job_tree.FIRST:
+            return False
+        blows = ((id_of(names, "skill", ref) for ref in (r.after_skill, r.skill)) for r in self.config.combo_skills)
+        return any(all(self.learned(skill) is not None for skill in blow) for blow in blows)
 
     @property
     def strength(self) -> int:
@@ -194,6 +307,13 @@ class Situation:
         if grown is None or job is None or job.tier != job_tree.FIRST or not job.job_level or grown >= SKILLED:
             return base
         return min(base, UNSKILLED_BASE + grown)
+
+    def is_too_hard(self, step: str, level: int) -> bool:
+        """This step of the route has proved too hard (behavior.routes) and is not tried again yet: some levels are to
+        come first. At the last one no other will come, so there each of them is tried again after its time: one death
+        took a ground away for good, and the next one the ground before it, down to that of the novices."""
+        rest = self.memory.training.rests.about(step)
+        return level < rest.level and (not levels.is_last(self.me.base_exp_next) or self.now < rest.until_ms)
 
     @property
     def for_ammo(self) -> int:
@@ -214,8 +334,17 @@ class Situation:
         combat, names = self.config.combat, self.profile.names
         if not combat.auto_ammo or not combat.ammo_optional or "bag" in self.frame.unread:
             return False
-        thrown = {id_of(names, "item", ref) for ref in combat.auto_ammo}
-        return not any(b.item_id in thrown and b.amount > 0 for b in self.frame.bag)
+        found = (id_of(names, "item", ref) for ref in combat.auto_ammo)
+        thrown = {item_id for item_id in found if item_id is not None and self.fires(item_id)}
+        return bool(thrown) and not any(b.item_id in thrown and b.amount > 0 for b in self.frame.bag)
+
+    def fires(self, item_id: int) -> bool:
+        """Cannonballs go with a skill only, and the plan names them by the Base level. Seen live: a merchant 99/20 paid
+        its last 7,380 Zeny for them, and tried to put them on every four seconds."""
+        optional = self.config.combat.ammo_optional
+        if not optional or AMMO.get(item_id) != CANNONBALL or "skills" in self.frame.unread:
+            return True
+        return any(k.level > 0 and CANNONBALL in needs.of(k.skill_id).ammo for k in self.frame.skills)
 
     @property
     def nothing_to_drink(self) -> bool:
@@ -272,6 +401,14 @@ class Situation:
     def by_hand(self) -> bool:
         return self.config.combat.basic_attack_fallback or self.unskilled or self.fights_with_fist or self.no_bow
 
+    @property
+    def needs_sp(self) -> bool:
+        """Without SP it does next to nothing: a mage, and who has learned one of ``combat.sit_for_skills``, who still
+        hits what is at it. Reckoned for a summoner of Base 100: a meteor does 460 damage for each SP, the staff 160 a
+        second, and sitting down brings 3 SP a second more."""
+        names, spells = self.profile.names, self.config.combat.sit_for_skills
+        return not self.by_hand or any(self.learned(id_of(names, "skill", ref)) is not None for ref in spells)
+
     def label(self, domain: str, ref: int | str) -> str:
         names = self.profile.names
         if isinstance(ref, int) and (domain, ref) not in names.entries:
@@ -295,8 +432,18 @@ class Situation:
         """A ticket of these kinds whose result is not known: it may have been spent (266 §7.4)."""
         return next((t for t in self.context.open_tickets if t.kind in kinds and t.state not in WAITING), None)
 
-    def skip(self, label: str, reason: str, source: SourceRef | None = None) -> None:
-        entry = Skipped(label, reason, source)
+    @property
+    def flying(self) -> bool:
+        """A flight has been sent and its result is not known yet: no second one, and nothing in its place."""
+        return any(is_flight(ticket) and ticket.state in WAITING for ticket in self.context.open_tickets)
+
+    @property
+    def trade_in_doubt(self) -> bool:
+        """What became of the last payment is not known. The client takes no other one before that is settled."""
+        return any(t.state not in WAITING and lock_group(t) == "trade" for t in self.context.open_tickets)
+
+    def skip(self, label: str, reason: str, source: SourceRef | None = None, *, loud: bool = False) -> None:
+        entry = Skipped(label, reason, source, loud)
         if entry not in self.skipped:
             self.skipped.append(entry)
 
@@ -323,7 +470,7 @@ class Situation:
             hits=hits,
             aggressives=len(self.attackers),
             fighting=self.target is not None or bool(self.attackers),
-            safe=self.safe,
+            safe=self.safe or self.sheltered,
             last_used_ms=last_used_ms,
             role=role,
         )
@@ -339,3 +486,27 @@ class Situation:
         cost: dict[str, int] | None = None,
     ) -> Intent:
         return Intent(kind, args, priority, label, reason, self.frame.epochs, source=source, cost=cost or {})
+
+    def use(
+        self,
+        stack: BagItem,
+        label: str,
+        reason: str,
+        source: SourceRef | None,
+        priority: Priority = Priority.SUPPORT,
+        **aim: JsonValue,
+    ) -> Intent:
+        """One of it. As long as the answer is out it does not count among those that are left. ``aim``: at whom or
+        where, for what asks for it (``use_item``, 266 §6)."""
+        args = stack.args(1) | aim
+        return self.intent(ActionKind.USE_ITEM, args, priority, label, reason, source, {item_key(stack.item_id): 1})
+
+    def once_sent(self, out: Intent, note: Callable[[Memory], None]) -> Intent:
+        """``note`` is written when the ticket of this one is seen, and never if it does not go out."""
+        asked = self.memory.asked
+        if asked is not None and asked.args is out.args:
+            self.memory.asked = replace(asked, notes=(*asked.notes, note))
+            return out
+        before = frozenset(t.operation_id for t in (*self.context.open_tickets, *self.frame.tickets))
+        self.memory.asked = Asked(out.kind, out.args, before, (note,))
+        return out

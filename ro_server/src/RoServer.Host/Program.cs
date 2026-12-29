@@ -116,7 +116,7 @@ var started = System.Diagnostics.Stopwatch.StartNew();
 const int MinPoolThreads = 64;
 ThreadPool.GetMinThreads(out var minWorkers, out var minIo);
 ThreadPool.SetMinThreads(Math.Max(minWorkers, MinPoolThreads), minIo);
-var data = GameData.Load(new RathenaPaths(config.Resolve(config.RathenaPath), config.Resolve("data/import")));
+var data = GameData.Load(new RathenaPaths(config.Resolve(config.RathenaPath), config.Resolve("data/import")), config.BattleValues);
 Console.WriteLine($"data: {data.Items.Count} items, {data.Maps.Count} maps in {started.ElapsedMilliseconds} ms");
 // L1 modules around the server (code review §5 Wave 3): the ones conf/ro_server.json (and --mcp) turn on, found by
 // ModuleLoader; created before the server, so the MCP's log_tail has the console lines from the NPC load on. A build

@@ -27,6 +27,7 @@
 // MD_LOOTER (rathena keeps the list once allocated); the looted items of a monster killed without rewards (status_kill)
 // drop without loot priority; an NPC_MAXPAIN_ATK answer does not answer again (rathena would recurse between two holders).
 // Left out: copy_master_mode, the pet egg data of a dropped looted egg, log_pick_mob.
+using System.Buffers;
 using System.Text;
 using RoServer.Core.Battle;
 using RoServer.Core.Data;
@@ -780,19 +781,49 @@ public static class MobSkills
         // map_foreachinshootrange(BL_ITEM) (map.cpp:719-791 with wall_check): the square of range cells around the monster,
         // block by block. The items are in the non-monster blocks, so their order is the one map.Units had cut to the square
         // (perf3: the whole-map copy here was most of the hard AI tick with 200 players on prt_fild08).
+        // rathena looks for a path to every item and lets each better one replace the last, so it ends with the reachable item
+        // of the lowest id (monster_loot_search_type 1) or the nearest one, the first of equals (0). Whether it can be
+        // reached depends on the cell alone, so only the best item of each cell counts, and the best cells are tried first:
+        // one path as a rule. With a path to every item, 200 Porings among 6,000 items took up to 4.2 s for one round of the AI.
+        var side = 2 * range + 1;
+        int[]? slots = null; // cell of the square -> its place in best, from 1
+        FloorItem?[]? best = null; // the cells' best items, in the order the cells were met
+        var count = 0;
         foreach (var bl in map.ForRange(md.X, md.Y, range, mobs: false))
         {
-            if (bl is not FloorItem || !Combat.CheckDistance(md, bl, range) || !Combat.PathSearchLong(map.Cells, md.X, md.Y, bl.X, bl.Y)) continue;
-            var dist = Combat.Distance(md, bl);
-            if (map.CanReachBl(md, bl, lootRange, false, out _, out _) // mob_can_reach
-                && (tbl is null
-                    || (searchType != 0 && md.TargetId > bl.Id)
-                    || (searchType == 0 && !Combat.CheckDistance(md, tbl, dist)))) // new target closer than previous one
+            if (bl is not FloorItem f) continue;
+            if (slots is null)
             {
-                tbl = bl;
-                md.TargetId = bl.Id;
+                slots = ArrayPool<int>.Shared.Rent(side * side);
+                Array.Clear(slots, 0, side * side);
+                best = ArrayPool<FloorItem?>.Shared.Rent(side * side);
             }
+            ref var slot = ref slots[(f.Y - md.Y + range) * side + f.X - md.X + range];
+            if (slot == 0)
+            {
+                best![count++] = f;
+                slot = count;
+            }
+            else if (searchType != 0 && f.Id < best![slot - 1]!.Id) best[slot - 1] = f;
         }
+        if (best is null) return tbl;
+        for (var left = count; left > 0; left--)
+        {
+            var pick = -1;
+            for (var i = 0; i < count; i++)
+                if (best[i] is { } f && (pick < 0 || (searchType != 0 ? f.Id < best[pick]!.Id : Combat.Distance(md, f) < Combat.Distance(md, best[pick]!))))
+                    pick = i;
+            var item = best[pick]!;
+            best[pick] = null;
+            if (!Combat.PathSearchLong(map.Cells, md.X, md.Y, item.X, item.Y)
+                || !map.CanReachBl(md, item, lootRange, false, out _, out _)) continue; // mob_can_reach
+            tbl = item;
+            md.TargetId = item.Id;
+            break;
+        }
+        ArrayPool<int>.Shared.Return(slots!);
+        Array.Clear(best, 0, count);
+        ArrayPool<FloorItem?>.Shared.Return(best);
         return tbl;
     }
 

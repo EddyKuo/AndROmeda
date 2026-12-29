@@ -42,19 +42,19 @@ LEFT_OUT_FOR: dict[str, str] = {
         BO_ACIDIFIED_ZONE_GROUND BO_ACIDIFIED_ZONE_WATER BO_ACIDIFIED_ZONE_WIND BO_WOODENWARRIOR CR_ACIDDEMONSTRATION
         CR_SLIMPITCHER EM_SUMMON_ELEMENTAL_DILUVIO EM_SUMMON_ELEMENTAL_PROCELLA GN_CRAZYWEED GN_DEMONIC_FIRE
         GN_FIRE_EXPANSION GN_HELLS_PLANT GN_SPORE_EXPLOSION GN_THORNS_TRAP GN_WALLOFTHORN GS_GROUNDDRIFT
-        KO_HUUMARANKA NC_COLDSLOWER NC_FLAMELAUNCHER NC_PILEBUNKER NC_SELFDESTRUCTION NJ_HUUMA PF_SPIDERWEB
-        PR_ASPERSIO RL_D_TAIL RL_H_MINE SA_FLAMELAUNCHER SA_FROSTWEAPON SO_SUMMON_VENTUS SO_WIND_INSIGNIA
+        NC_COLDSLOWER NC_FLAMELAUNCHER NC_PILEBUNKER NC_SELFDESTRUCTION NJ_HUUMA PF_SPIDERWEB
+        RL_D_TAIL RL_H_MINE SA_FLAMELAUNCHER SA_FROSTWEAPON SO_SUMMON_VENTUS SO_WIND_INSIGNIA
         WM_FRIGG_SONG""",
     "makes things and does not fight": "AM_PHARMACY GN_CHANGEMATERIAL GN_MIX_COOKING GN_S_PHARMACY",
     "only out of hiding, or hides us": "AS_GRIMTOOTH KO_YAMIKUMO RA_CAMOUFLAGE RG_RAID",
     "pushes the monsters away, holds them, or carries us off": """CR_SHIELDCHARGE GC_DARKILLUSION KN_SPEARSTAB
         NJ_TATAMIGAESHI PF_SOULBURN RG_INTIMIDATE SO_ARRULLO SO_VACUUM_EXTREME WZ_FROSTNOVA""",
-    "a wall or a field, and we do not stand still": "HT_ANKLESNARE MG_SAFETYWALL SA_LANDPROTECTOR SO_FIREWALK",
+    "a wall or a field, and we do not stand still": "HT_ANKLESNARE SA_LANDPROTECTOR SO_FIREWALK",
     # rathena src/map/skills/*/*.cpp, calculateSkillRatio.
     "hits less than what the same build learns besides": """GC_COUNTERSLASH GC_PHANTOMMENACE GC_VENOMPRESSURE
         GS_BULLSEYE GS_DISARM GS_PIERCINGSHOT GS_TRACKING HW_GRAVITATION HW_MAGICCRASHER
         KN_AUTOCOUNTER KN_SPEARBOOMERANG LG_MOONSLASHER LG_PINPOINTATTACK LG_RAGEBURST LK_HEADCRUSH RA_WUGBITE
-        RK_PHANTOMTHRUST SKE_NOON_BLAST SP_SOULCURSE SR_EARTHSHAKER SR_GENTLETOUCH_QUIET SR_WINDMILL TK_SEVENWIND
+        RK_PHANTOMTHRUST SKE_NOON_BLAST SP_SOULCURSE SR_EARTHSHAKER SR_GENTLETOUCH_QUIET SR_WINDMILL
         WL_EARTHSTRAIN WZ_SIGHTRASHER""",
     "for the rifle, which no build of ours holds": """NW_SPIRAL_SHOOTING RL_AM_BLAST RL_HAMMER_OF_GOD
         RL_MASS_SPIRAL""",
@@ -62,7 +62,7 @@ LEFT_OUT_FOR: dict[str, str] = {
         DK_SERVANT_W_PHANTOM EM_ELEMENTAL_BUSTER KO_KAIHOU KO_ZENKAI RL_QD_SHOT WL_RELEASE WL_SUMMONBL WL_SUMMONFB
         WL_SUMMONSTONE WL_SUMMONWB WL_TETRAVORTEX""",
     "cannot be cast by an agent (rules/needs.py), or only while something else is": """SA_AUTOSPELL
-        SC_AUTOSHADOWSPELL SC_REPRODUCE SG_MOON_COMFORT SG_MOON_WARM SG_STAR_COMFORT SG_SUN_WARM SJ_NOVAEXPLOSING
+        SC_AUTOSHADOWSPELL SC_REPRODUCE SJ_NOVAEXPLOSING
         SJ_STAREMPEROR""",
     "poisons the weapon, and the undead shrug that off": "AS_ENCHANTPOISON",
     "a weapon we do not hold with this build, or a skill that only leads to another": """RA_DETONATOR RA_WUGMASTERY
@@ -169,14 +169,80 @@ def sold() -> frozenset[int]:
     return frozenset(item for home in homes for goods in known[home].shops.values() for item in goods)
 
 
+# What the monsters leave for these is kept, and without it the rule is passed over (behavior.needs).
+AS_LONG_AS_THERE_IS_SOME = {KINDS["SO_SUMMON_VENTUS"][0]}
+
+
 def test_what_a_skill_uses_up_is_sold() -> None:
     wrong = set()
     for fighter in fighters():
-        for skill in fighter.used() & fighter.learned:
+        for skill in fighter.used() & fighter.learned - AS_LONG_AS_THERE_IS_SOME:
             takes = needs.used_by(skill)
             if takes and not takes & sold() and not needs.of(skill).state:
                 wrong.add(f"{fighter.route.script}: {fighter.profile.names.label('skill', skill)}: {sorted(takes)}")
     assert not wrong, "\n".join(sorted(wrong))
+
+
+#: What the skills of a script do to one monster with each SP at their highest level, in per cent of a plain blow
+#: (rathena src/map/skills/swordman/*.cpp and HitCount, SpCost of db/re/skill_db.yml; third jobs without Level/100).
+WORTH = {
+    "dragon_knight": {"RK_SONICWAVE": 127, "RK_WINDCUTTER": 71, "KN_BOWLINGBASH": 45, "SM_BASH": 27},
+    "imperial_guard": {"LG_OVERBRAND": 112, "LG_BANISHINGPOINT": 45, "CR_HOLYCROSS": 40, "SM_BASH": 27},
+}
+
+
+#: Who heals the others before all else; and those that were measured both ways, with no difference
+#: (docs/2-dev/28-agent-testing/results/careers-final.md §4.4).
+HEALERS = {"acolyte_support", "cardinal_party", "acolyte_exorcist", "hyper_novice", "hyper_novice_magic"}
+
+
+def share_of(share: object) -> float:
+    return float(str(share).rstrip("%"))
+
+
+def test_the_skill_that_does_most_with_the_sp_goes_first() -> None:
+    """SP come back so slowly that whatever may be cast at the lowest share of them takes them all: Bowling Bash waited
+    for 50 % of the SP, and Bash, half the damage for each SP, for 25 %."""
+    for script, worth in WORTH.items():
+        profile = profile_of(f"{script}.yaml")
+        alone: dict[int, tuple[int, object]] = {}
+        for place, rule in enumerate(profile.settings.config.attack_skills):
+            skill = profile.names.id("skill", rule.skill)
+            if skill is not None and (rule.min_safe_hits or 1) <= 1:
+                alone.setdefault(skill, (place, rule.sp_above))
+        order = [alone[KINDS[name][0]] for name in sorted(worth, key=lambda name: -worth[name])]
+        places = [place for place, _ in order]
+        assert places == sorted(places), script
+        assert len({str(share) for _, share in order}) == 1, script
+
+
+def test_what_adds_nothing_to_the_blows_waits_for_spare_sp() -> None:
+    """Seen live: among the Jakks under Geffen a swordman gave 28 % of his SP for Endure, 10 of them every 15 seconds,
+    which is all that comes back in that time. It only keeps one walking."""
+    for script in ("dragon_knight", "dragon_knight_breath", "dragon_knight_spear", "imperial_guard"):
+        profile = profile_of(f"{script}.yaml")
+        config, endure = profile.settings.config, KINDS["SM_ENDURE"][0]
+        waits = next(rule for rule in config.buffs if profile.names.id("skill", rule.skill) == endure)
+        attacks = [str(rule.sp_above) for rule in config.attack_skills if rule.sp_above is not None]
+        assert float(str(waits.sp_above).rstrip("%")) > min(float(share.rstrip("%")) for share in attacks), script
+
+
+def test_a_heal_leaves_the_attacks_their_sp() -> None:
+    """Seen live: a monk of level 205 felled nothing in a quarter of an hour. Heal had no floor and took every SP that
+    came back, 40 at a time for some 700 HP, so that the first attack never saw the 10 % it waits for."""
+    heal, looked = KINDS["AL_HEAL"][0], set()
+    for path in sorted((PRESETS / "jobs").glob("*.yaml")):
+        if path.stem in HEALERS:
+            continue
+        profile = profile_of(path.name)
+        config = profile.settings.config
+        floors = [share_of(rule.sp_above) for rule in config.attack_skills if rule.sp_above is not None]
+        for rule in config.buffs:
+            if profile.names.id("skill", rule.skill) != heal or rule.hp_below is None or rule.only_when_safe:
+                continue
+            looked.add(path.stem)
+            assert rule.sp_above is not None and share_of(rule.sp_above) > min(floors), path.stem
+    assert {"monk_asura", "monk_combo", "acolyte_battle"} <= looked
 
 
 def test_the_weapon_of_the_build_serves_its_main_skills() -> None:

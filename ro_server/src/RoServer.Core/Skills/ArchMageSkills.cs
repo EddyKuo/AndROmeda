@@ -54,7 +54,7 @@ public static class ArchMageSkills
         add(new SelfSplash(AG_CRYSTAL_IMPACT, (s, t, lv) => 400 + 1400 * lv + 10 * s.Status.Spl));
         add(new CrystalImpactAttack());
         add(new SelfSplash(AG_DESTRUCTIVE_HURRICANE, (s, t, lv) => 600 + 3250 * lv + 10 * s.Status.Spl));
-        add(new Magic(AG_DESTRUCTIVE_HURRICANE_CLIMAX, (s, t, lv) => 12500));
+        add(new Magic(AG_DESTRUCTIVE_HURRICANE_CLIMAX, (s, t, lv) => 12500, noLvlDmod: true)); // destructivehurricane.cpp:75-77
         add(new FrozenSlash());
         add(new Splash(AG_ROCK_DOWN, (s, t, lv) => 1550 * lv + 5 * s.Status.Spl + (ClimaxLv(s) > 0 ? 300 * lv : 0), nodamageFirst: true));
         add(new Splash(AG_SOUL_VC_STRIKE, (s, t, lv) => 50 + 330 * lv + 3 * s.Status.Spl));

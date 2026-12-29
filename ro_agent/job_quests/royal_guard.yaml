@@ -60,8 +60,9 @@ steps:
 - when: {quest: 12091}
   do: gather
   items:
-  # 惡靈波利在 ve_fild03 有 141 隻，沒有王，免費傳送師直達。
-  - {item: 7097, count: 100, from: [{monster: 1836, map: ve_fild03, amount: 141, chance_pct: 15}, {monster: 1383, map: mag_dun01, amount: 30, chance_pct: 11}], shop: ~}
+  # 先打岩漿波利：不主動，ve_fild03 有 141 隻，沒有王，免費傳送師直達。mag_dun01 四種怪都掉，算起來快一倍，但是全會
+  # 圍上來：實測（2026-12-29）每秒挨 1,200（怪物數量開 3 倍），24 顆花了 82,000 Zeny 的藥水，還會走進往 mag_dun02 的傳點。
+  - {item: 7097, count: 100, from: [{monster: 1836, map: ve_fild03, amount: 141, chance_pct: 15}, {monster: 1366, map: mag_dun01, amount: 20, chance_pct: 18.43}, {monster: 1072, map: mag_dun01, amount: 20, chance_pct: 15}, {monster: 1367, map: mag_dun01, amount: 20, chance_pct: 12}, {monster: 1383, map: mag_dun01, amount: 30, chance_pct: 11}], shop: ~}   # 燃燒的心臟
   source: royal_guard.txt:204-217；mob_db.yml 1836、1383
 - when: {quest: 12092}
   do: talk
@@ -125,9 +126,13 @@ steps:
   next: {quest: 12094}
   source: royal_guard.txt:336-341
 - when: {quest: 12094}
+  unseen: 說完要站著等 7 秒。挨打、喝藥水、走動都會讓進度條停掉，要從頭再說一次。
   do: talk
   npc: {name: 施密茲王的記憶, map: glast_01, x: 240, y: 366, touch: false}
   nearest_town: glast_01
+  fight_back: true
+  well_pct: 90
+  wait_s: 12
   needs_room: *room
   on_foot: true
   answers:

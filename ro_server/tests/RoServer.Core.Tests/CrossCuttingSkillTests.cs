@@ -318,6 +318,29 @@ public sealed class CrossCuttingSkillTests
         Assert.Equal(0, MagicAttack.MagicAtkEleFix(b, 1, 1000)); // max(0, 100 + fix)
     }
 
+    [Fact] // is_infinite_defense (battle.cpp:2890-2915, 5869, 6656); the green plant has all four MD_IGNORE modes
+    public void APlantTakesOneAHitFromMagicAndTrapsToo()
+    {
+        var env = new SkillEnv();
+        var p = env.AddPlayer(10, 10, out _, job: 9, intStat: 99, dex: 99);
+        var plant = env.AddMob("GREEN_PLANT", 12, 10);
+        var rnd = new FuncBattleRandom(_ => 0);
+        Assert.Equal(5, MagicAttack.Calc(Combat.Side(p), Combat.Side(plant), env.Data, rnd, SkillIds.MG_FIREBOLT, 5, 0).Damage1); // DAMAGE_DIV_FIX
+        Assert.Equal(1, MagicAttack.Calc(Combat.Side(p), Combat.Side(plant), env.Data, rnd, SkillIds.WZ_STORMGUST, 10, 0).Damage1);
+        Assert.Equal(1, MiscAttack.Calc(Combat.Side(p), Combat.Side(plant), env.Data, rnd, SkillIds.HT_LANDMINE, 5, 0).Damage1);
+    }
+
+    [Fact]
+    public void ASpellIsNotRefusedOnAPlant()
+    {
+        var env = new SkillEnv();
+        var p = env.AddPlayer(10, 10, out var client, job: 9, intStat: 99, dex: 99);
+        var plant = env.AddMob("GREEN_PLANT", 12, 10);
+        env.Run(() => UnitSkill.CastEndDamageId(env.Map, p, plant, SkillIds.MG_FIREBOLT, 1, env.Clock.NowMs, 0));
+        Assert.Contains(client.Of<ZcNotifySkill>(), n => n.SkillId == SkillIds.MG_FIREBOLT && n.Damage == 1);
+        Assert.Empty(client.Of<ZcAckTouseskill>());
+    }
+
     [Fact]
     public void HeavenAndEarthAddsToAFireBolt()
     {

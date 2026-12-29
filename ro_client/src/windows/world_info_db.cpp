@@ -1,5 +1,9 @@
 #include "windows/world_info_db.hpp"
 
+#include "locale/map_titles.hpp"
+
+#include "locale/message_texts.hpp"
+
 #include <fstream>
 #include <sstream>
 
@@ -65,7 +69,7 @@ std::size_t WorldInfoDb::load(const std::filesystem::path& file) {
         };
         const auto& kind = f[0];
         if (kind == "world") {
-            world_maps.push_back({get(1), get(2), to_double(get(3)), to_double(get(4)), {}});
+            world_maps.push_back({get(1), message_texts::in_chinese(get(2)), to_double(get(3)), to_double(get(4)), {}});
         } else if (kind == "sect" && !world_maps.empty()) {
             Section s{get(2),          get(3),          to_int(get(4)),     to_int(get(5)), to_int(get(6)),
                       to_int(get(7)), to_double(get(8)), to_double(get(9)), to_int(get(10)), to_int(get(11))};
@@ -101,7 +105,7 @@ std::size_t WorldInfoDb::load(const std::filesystem::path& file) {
         } else if (kind == "ach") {
             Achievement a;
             a.id = to_u32(get(1)), a.major = to_int(get(2)), a.minor = to_int(get(3)), a.score = to_int(get(4));
-            a.title = get(5), a.summary = get(6), a.details = get(7);
+            a.title = message_texts::in_chinese(get(5)), a.summary = get(6), a.details = get(7);
             a.reward_item = to_u32(get(8)), a.reward_buff = to_u32(get(9)), a.reward_title = to_u32(get(10));
             std::stringstream objectives(get(11));
             std::string part;
@@ -136,5 +140,5 @@ std::size_t WorldInfoDb::load(const std::filesystem::path& file) {
 std::string WorldInfoDb::map_name(const std::string& map) const {
     const auto found = maps.find(map);
     if (found != maps.end() && !found->second.display.empty()) return found->second.display;
-    return map;
+    return map_titles::of(map);
 }

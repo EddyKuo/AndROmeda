@@ -16,7 +16,7 @@ SWORD, BIG_SWORD, SHIELD = 1101, 1151, 2101
 
 
 def on(item_id: int, slots: int) -> Any:
-    return replace(item(item_id, 1), equipped=True, equip_slots=slots, category="equipment")
+    return replace(item(item_id, 1), equipped=True, worn_in=slots, category="equipment")
 
 
 def buff(skill_id: int, **more: Any) -> dict[str, Any]:
@@ -77,3 +77,19 @@ def test_the_third_refusal_in_a_row_is_the_last_for_long() -> None:
     assert "連續 3 次" in reasons(plans.see(skills=own, now_ms=now)) and asked == 3
     # On another map it may be otherwise.
     assert kind(plans.see(skills=own, now_ms=now + 1_000, own=me(map="pay_fild01"))) is ActionKind.CAST_UNIT
+
+
+def test_a_spirit_is_told_once_what_to_do() -> None:
+    summon, control, wind = 2459, 2456, 992
+    rules = [{"skill": summon, "level": 1, "cooldown_sec": 600}, {"skill": control, "level": 1, "cooldown_sec": 5}]
+    own = (skill(summon, SkillTarget.SELF, level=3), skill(control, SkillTarget.SELF))
+    plans = Plans(profile({"buffs": rules}))
+    assert "沒有剛召喚來的精靈" in reasons(plans.see(skills=own, bag=()))
+
+    asked, done = [], ()
+    for now in range(0, 60_000, 10_000):
+        out = plans.see(skills=own, bag=(item(wind, 3),), now_ms=now, tickets=done)
+        if kind(out) is ActionKind.CAST_UNIT:
+            asked.append(args(out)["skill_id"])
+            done = (ticket(ActionKind.CAST_UNIT, TicketState.CONFIRMED, f"c-{now}", now, **args(out)),)
+    assert asked == [summon, control]

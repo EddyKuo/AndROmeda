@@ -11,6 +11,7 @@ them, or choose it with ( a ? "x" : "y" ), and say it later:
 This tool writes those pieces as `say` (or `menu`) rows with an empty Chinese
 cell. ro_client looks a {*} and a lone line up in the say, menu and term rows
 (TwroText::fill, TwroText::line in ro_client/src/locale/twro_text.cpp).
+What a script waits for in a text box comes as an `answer` row.
 A piece that any table already has, and the name of an item or a monster
 (build_twro_text.py writes those), is left out.
 
@@ -28,6 +29,7 @@ from concurrent.futures import ProcessPoolExecutor
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import extract_npc_text as ex  # noqa: E402
+import script_text  # noqa: E402
 import twro_text_gaps as gaps  # noqa: E402
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -40,7 +42,7 @@ soundeffect soundeffectall cutin playbgm playBGM playBGMall strnpcinfo setd getd
 specialeffect2 getnpctimer setnpctimer attachnpctimer addtimer deltimer addtimercount viewpoint checkre setmapflag
 removemapflag getmapflag navigateto getareausers getmapusers savepoint warpparty warpguild movenpc duplicate logmes
 debugmes query_sql query_logsql setcell npcspeed npcwalkto getnpcid unitwarp sscanf bg_create getcastlename compare
-instance_create instance_enter instance_npcname instance_mapname instance_info instance_warpall instance_announce
+instance_create instance_enter instance_npcname instance_mapname instance_info instance_warpall
 disablewaitingroomevent enablewaitingroomevent waitingroom2bg getwaitingroomstate kickwaitingroomall delwaitingroom
 strcharinfo mapid2name getguildinfo agitcheck getitempos openshop callshop npcshopitem bindatcmd atcommand charcommand
 preg_match strpos replacestr explode countstr areamobuseskill mobattached unitskilluseid skill itemskill guildskill
@@ -142,8 +144,7 @@ def statement_pieces(stmt: str, shown: set[str]):
         if rest.startswith("("):
             end = top_index(rest[1:], ")")
             head, rest = rest[1:][:end], rest[end + 2:]
-            for call in re.finditer(r"\b(select|prompt)\s*\(", head):
-                yield from pieces_of_call(head[call.start():])
+            yield from calls_in(head)
         s = rest.strip()
         if not s:
             return
@@ -156,8 +157,9 @@ def statement_pieces(stmt: str, shown: set[str]):
         if var and var.group(0) in shown:
             yield from ((t, k or "menu" in var.group(0).lower()) for t, k in pieces(m.group(4)))
         return
-    for call in re.finditer(r"\b(select|prompt)\s*\(", s):
-        yield from pieces_of_call(s[call.start():])
+    if re.search(r"\b(?:select|prompt)\s*\(", s) or re.match(r"set\s|[.@$#']*\w+(?:\[.*?\])?\s*[-+*/|&]?=(?!=)", s):
+        # .@pick = select(...), .@page = callfunc("F_Board", 1005, "Familiar", "A bat ...")
+        yield from calls_in(s)
         return
     m = re.match(r"(\w+)\s*(.*)$", s, re.S)
     if not m:
@@ -173,10 +175,18 @@ def statement_pieces(stmt: str, shown: set[str]):
         yield from call_args(cmd, strip_parens(args))
 
 
-def pieces_of_call(text: str):
-    at = text.index("(")
-    end = top_index(text[at + 1:], ")")
-    yield from pieces(text[at + 1:][:end] if end >= 0 else text[at + 1:], True)
+def calls_in(text: str):
+    """What the first menu, or else the first function called in `text`, is given."""
+    call = re.search(r"\b(select|prompt)\s*\(", text) or re.search(r"\b(callfunc|callsub)\s*\(", text)
+    if not call:
+        return
+    rest = text[call.end():]
+    end = top_index(rest, ")")
+    args = rest[:end] if end >= 0 else rest
+    if call.group(1) in ("select", "prompt"):
+        yield from pieces(args, True)
+    else:
+        yield from call_args(call.group(1), args)
 
 
 def is_name(text: str) -> bool:
@@ -190,8 +200,7 @@ def is_name(text: str) -> bool:
 
 
 def scan(path: str):
-    with open(path, encoding="utf-8", errors="replace") as f:
-        statements = [s for s in ex.statements(f.read()) if s not in ";{}"]
+    statements = [s for s in ex.statements(script_text.read(path)) if s not in ";{}"]
     shown = {v for s in statements if SAY.search(s) for v in VAR.findall(ex.STRING.sub("", s))}
     # .@a$ = .@b$ + "..." : what feeds a shown variable is shown.
     for _ in range(3):
@@ -211,12 +220,47 @@ def scan(path: str):
     return out
 
 
+def typed_answers(path: str) -> list[str]:
+    """What a script compares the text of an `input` with: the player types it.
+
+    The page shows the clue in Chinese, so the client needs an `answer` row to
+    send the English (TwroText::answer); {keep} marks a code or a word that is
+    English on the page too.
+    """
+    source = script_text.read(path)
+    if "input" not in source:
+        return []
+    statements = [s for s in ex.statements(source) if s not in ";{}"]
+    typed = {m.group(1) for s in statements for m in re.finditer(r"\binput\b\s*\(?\s*([.@$#']*\w+\$)", s)}
+    if not typed:
+        return []
+    box = "(?:" + "|".join(re.escape(v) for v in sorted(typed)) + ")"
+    text = ex.STRING.pattern
+    answer = re.compile(rf"(?<![\w.@$#']){box}\s*[=!]=\s*{text}|{text}\s*[=!]=\s*{box}|compare\s*\(\s*{box}\s*,\s*{text}")
+    found = [next(g for g in m.groups() if g is not None) for s in statements for m in answer.finditer(s)]
+    # The answer may wait in a variable or an array: every text that goes into it, or into the one place that is asked for.
+    var = r"([.@$#']*\w+\$)(?:\[(\d+)?[^\]]*\])?"
+    asked = re.compile(rf"(?<![\w.@$#']){box}\s*[=!]=\s*{var}|{var}\s*[=!]=\s*{box}|compare\s*\(\s*{box}\s*,\s*{var}|compare\s*\(\s*{var}\s*,\s*{box}")
+    for name, place in dict.fromkeys((g[i], g[i + 1]) for s in statements for m in asked.finditer(s)
+                                     for g in [m.groups()] for i in range(0, 8, 2) if g[i] and g[i] not in typed):
+        given = re.compile(rf"(?:\bset\s+|^\s*){re.escape(name)}(?:\[[^\]]*\])?\s*(?:,|=)\s*({text})\s*$|\bsetarray\s+{re.escape(name)}\[(\d+)\]\s*,(.*)", re.S)
+        for m in (m for s in statements for m in [given.search(s)] if m):
+            texts = [m[2]] if m[1] else [t.group(1) for t in ex.STRING.finditer(m.groups()[-1])]
+            found += [texts[int(place) - int(m.groups()[-2])]] if place and not m[1] and 0 <= int(place) - int(m.groups()[-2]) < len(texts) else texts
+    return [a for a in dict.fromkeys(ex.unquote(f) for f in found) if ex.has_word(a)]
+
+
+def known_answers() -> set[str]:
+    rows = (line.split("\t") for path in glob.glob(os.path.join(HERE, "tables", "*.tsv")) for line in open(path, encoding="utf-8"))
+    return {cells[1] for cells in rows if cells[0] == "answer"}
+
+
 def known_text(rathena: str) -> set[str]:
     known: set[str] = set()
     for path in glob.glob(os.path.join(HERE, "tables", "*.tsv")):
         for line in open(path, encoding="utf-8"):
             cells = line.rstrip("\r\n").split("\t")
-            if len(cells) >= 3 and cells[-1] and not line.startswith("#"):
+            if len(cells) >= 3 and cells[-1] and cells[0] != "answer" and not line.startswith("#"):
                 known.add(cells[-2])
     for path in glob.glob(os.path.join(rathena, "db/re/item_db_*.yml")) + [os.path.join(rathena, "db/re/mob_db.yml")]:
         for line in open(path, encoding="utf-8"):
@@ -248,6 +292,9 @@ def main():
             for kind, text in found:
                 if text not in known and ex.has_word(text):
                     rows.setdefault((kind, text), (path, ""))
+        known = known_answers()
+        for path, found in zip(scripts, pool.map(typed_answers, scripts, chunksize=8)):
+            rows.update({("answer", a): (path, "typed by the player") for a in found if a not in known})
     with open(args.out, "w", encoding="utf-8", newline="\n") as f:
         f.writelines(f"{k}\t{t}\t\n" for k, t in rows)
     if args.context:

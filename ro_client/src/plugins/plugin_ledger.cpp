@@ -112,6 +112,7 @@ control::Json Ledger::summary(const Ticket& t, bool with_args) {
     out.set("operationId", t.operation_id).set("ticketId", t.action.ticket_id).set("kind", t.action.kind).set("state", name(t.state));
     if (with_args) out.set("args", t.action.args);
     out.set("reason", t.reason.empty() ? control::Json() : control::Json(t.reason));
+    if (with_args && t.result.is_object() && !t.result.as_object().empty()) out.set("result", t.result);
     out.set("createdMs", std::floor(t.created_ms)).set("updatedMs", std::floor(t.updated_ms)).set("expiresMs", std::floor(t.expires_ms));
     return out;
 }

@@ -16,10 +16,10 @@
 #include <map>
 #include <optional>
 #include <string>
+#include <utility>
 #include <vector>
 
 namespace client::game_api {
-
 
 using Items = std::map<std::uint16_t, Item>;
 
@@ -29,6 +29,7 @@ struct HeroNow {
     bool manual = false; // the player is steering right now (holding the walk button, typing a line)
     int x = 0, y = 0;
     std::uint32_t self = 0;
+    std::uint32_t char_id = 0; // on the things that the character has made
     std::uint32_t target = 0; // the standing attack's target, 0: none
     int attack_range = 1;
     int attack_motion_ms = 0; // the server's amotion (SP_ASPD); 0: not known
@@ -94,11 +95,38 @@ struct ShopNow {
         std::uint32_t item_id = 0;
         std::int64_t price = 0; // what is charged (after Discount)
     };
+    // A barter shop's row; row is the server's number for it. unlimited stock: -1.
+    struct Barter {
+        struct Cost {
+            std::uint32_t item_id = 0;
+            std::int64_t amount = 0; // for one
+            int refine = 0;          // 0: the server named none
+        };
+        std::uint32_t row = 0, item_id = 0;
+        std::int64_t price = 0, stock = -1; // price: the Zeny on top
+        std::vector<Cost> cost;
+    };
     bool open = false;
-    std::string key, mode; // mode: choose, buy, sell
+    std::string key, mode; // mode: choose, buy, sell, barter
     std::uint64_t revision = 0;
     std::vector<Buy> buy;
     std::map<std::uint16_t, std::int64_t> sell; // bag index -> what the shop pays for one
+    std::vector<Barter> barter;
+};
+
+// The refining window that a smith opens (rathena refineui). Until it is closed the server lets the character do
+// nothing else (pc_cant_act2).
+struct RefineNow {
+    struct Material {
+        std::uint32_t item_id = 0;
+        std::int64_t fee = 0;
+    };
+    bool open = false;
+    bool cannot_refine = false;         // the last list was empty
+    std::optional<std::uint16_t> index; // the bag slot in it
+    std::vector<Material> materials;
+    int blessing = 0;   // how many Blacksmith Blessings make one try safe; 0: none may be used
+    unsigned lists = 0; // goes up with every list of materials
 };
 
 struct StorageNow {
@@ -115,8 +143,9 @@ struct CartNow {
 struct BankNow {
     bool known = false; // the balance has been told since the login
     std::int64_t zeny = 0;
-    unsigned answers = 0; // goes up with every answer of the bank
+    unsigned answers = 0; // goes up with every answer to a deposit or a withdrawal
     int reason = 0;       // of the last one; 0: done (rathena e_BANKING_DEPOSIT_ACK, e_BANKING_WITHDRAW_ACK)
+    unsigned looks = 0;   // goes up with every answer to a look: it says nothing of a deposit that is still open
 };
 
 struct CompanionNow {
@@ -185,6 +214,7 @@ public:
     [[nodiscard]] virtual std::optional<RoomNow> npc_room(std::uint32_t id) const = 0;
     [[nodiscard]] virtual PartyNow party() const = 0;
     [[nodiscard]] virtual ShopNow shop() const = 0;
+    [[nodiscard]] virtual RefineNow refine() const = 0;
     [[nodiscard]] virtual OrderNow order() const = 0;
     [[nodiscard]] virtual NavNow navigation() const = 0;
     // Whether navigate() would find a route now.
@@ -195,6 +225,8 @@ public:
     [[nodiscard]] virtual CompanionNow companion(const std::string& which) const = 0; // pet, homunculus, mercenary
     // In tenths, as HeroNow::weight; nothing: not known.
     [[nodiscard]] virtual std::optional<int> item_weight(std::uint32_t item_id) const = 0;
+    // How many cards it can hold; nothing: not known.
+    [[nodiscard]] virtual std::optional<int> item_slots(std::uint32_t item_id) const = 0;
     // The item's name when the client's tables have it; empty: nothing is known about it.
     [[nodiscard]] virtual std::string item_name(std::uint32_t item_id) const = 0;
     [[nodiscard]] virtual bool quest_item(std::uint32_t item_id) const = 0;
@@ -249,6 +281,11 @@ public:
     virtual void shop_buy(const std::vector<ro::protocol::BuyOrder>& orders) = 0;
     virtual void shop_sell(const std::vector<ro::protocol::SellOrder>& orders) = 0;
     virtual void shop_close() = 0;
+    virtual void barter_buy(const std::vector<std::pair<std::uint32_t, std::uint32_t>>& rows) = 0; // row, amount
+    virtual void refine_put(std::uint16_t index) = 0;
+    virtual void refine_do(std::uint16_t index, std::uint32_t material, int blessings) = 0;
+    virtual void refine_close() = 0;
+    virtual void insert_card(std::uint16_t card, std::uint16_t gear) = 0;
     enum class Move { bag_to_storage, storage_to_bag, cart_to_storage, storage_to_cart, bag_to_cart, cart_to_bag };
     virtual void move_item(Move way, std::uint16_t index, std::uint32_t amount) = 0;
     virtual void storage_close() = 0;

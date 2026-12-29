@@ -176,6 +176,14 @@ internal sealed partial class GuildApiService : ApiServiceBase, IGuildApi
                 .Select(i => new InventoryEntry(i.Index, i.NameId, i.Amount, (int)i.Equip, i.Refine)).ToList());
     }
 
+    ApiResult IGuildApi.GiveExp(CallContext ctx, long exp)
+    {
+        if (Denied(ctx, "Guild.GiveExp")) return ResultCode.NotPermitted;
+        if (exp <= 0) return ResultCode.InvalidArgument;
+        if (Subject(ctx) is not { } p) return ResultCode.NoSubject;
+        return _world.Guilds.GetExp(p, exp) > 0 ? ApiResult.Success : ResultCode.NotFound;
+    }
+
     ApiResult IGuildApi.RequestInfo(CallContext ctx, int guildId, string ev)
     {
         if (Denied(ctx, "Guild.RequestInfo")) return ResultCode.NotPermitted;

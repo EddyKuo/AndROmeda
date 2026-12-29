@@ -83,7 +83,7 @@ internal sealed partial class StatusApiService : ApiServiceBase, IStatusApi
     {
         if (Denied(ctx, "Status.PercentHeal")) return ResultCode.NotPermitted;
         if (Subject(ctx) is not { } p) return ResultCode.NoSubject;
-        return OnMapSync(p, () => p.Map is { } map ? ApiResult<int>.Success(ItemUse.PercentHeal(map, p, hpRate, spRate)) : ResultCode.Unavailable);
+        return OnMapSync(p, () => p.Map is { } map ? ApiResult<int>.Success(ItemUse.ScriptPercentHeal(map, p, hpRate, spRate)) : ResultCode.Unavailable);
     }
 
     ApiResult IStatusApi.AreaPercentHeal(CallContext ctx, string mapName, int x0, int y0, int x1, int y1, int hpRate, int spRate)

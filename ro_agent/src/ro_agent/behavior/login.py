@@ -89,6 +89,9 @@ class LoginDriver:
         self._again = again
         self._names = [name for name in (character.name, *character.fallback_names) if name]
         self._made: set[tuple[str, str]] = set()
+        # Names that the server has said no to. One that was only asked for may still be free.
+        self._taken: set[str] = set()
+        self._asked_name = ""
         # The call that waits for the screen to change: what it is, the screen it was made on, and when.
         self._waiting: tuple[str, LoginState, int] | None = None
         self._old_error: str | None = None
@@ -122,7 +125,7 @@ class LoginDriver:
             if now_ms < self._rest[0]:
                 return None
             # All from the beginning, but for the names that are taken: those stay taken.
-            self._made = {made for made in self._made if made[0] == "char.create"}
+            self._made.clear()
             self._rest = self._waiting = None
             self._old_error = login.error
         try:
@@ -170,20 +173,23 @@ class LoginDriver:
 
     def _answer(self, command: str, error: str) -> None:
         if command == "char.create" and _code(error) == "NameTaken":
+            self._taken.add(self._asked_name)
             return
         if _passes(error):
             raise self._later(_say(error))
         raise _Stop(f"登入停止：{_say(error)}。不會自動重試")
 
     def _later(self, why: str) -> Exception:
-        return _Later(why) if self._again() else _Stop(f"登入停止：{why}。設定的 login_again 是 false，不會再試")
+        return (
+            _Later(why) if self._again() else _Stop(f"登入停止：{why}。設定寫了不自動重新登入（login_again），不會再試")
+        )
 
     def _call(self, command: str, permission: str, params: dict[str, JsonValue], label: str, once: str) -> LoginCall:
         if permission not in self._granted():
             # The game's plugin window only opens in the map: the player has to get there by hand first.
             raise _Stop(
                 f"登入停止：遊戲沒有允許「{named([permission])}」，這次請自己來；"
-                "把它從「設定.yaml」的 deny 刪掉，下次就會自動做"
+                "把它從「設定.yaml」的不准清單（deny）刪掉，下次就會自動做"
             )
         if (command, once) in self._made:
             raise self._later(f"「{label}」之後又回到同一個畫面")
@@ -216,7 +222,7 @@ class LoginDriver:
 
     def _choose_character(self, login: LoginState) -> LoginCall:
         if not self._names:
-            raise _Stop("登入停止：設定檔沒有寫 character.name，不知道要用哪個角色")
+            raise _Stop("登入停止：設定裡沒有寫角色名稱（character），不知道要用哪個角色")
         creates = self._character.create_if_missing
         by_name = {slot.name: slot for slot in login.slots}
         # A fallback name can only be ours when we were allowed to make it, now or in an earlier run.
@@ -226,7 +232,7 @@ class LoginDriver:
                 return self._call("char.select", SELECT, {"slot": slot}, f"選擇角色「{name}」", "")
         if not creates:
             raise _Stop(f"登入停止：這個帳號沒有角色「{self._names[0]}」，設定也沒有允許自動創角")
-        left = [name for name in self._names if ("char.create", name) not in self._made]
+        left = [name for name in self._names if name not in self._taken]
         if not left:
             raise _Stop(f"登入停止：{'、'.join(self._names)} 都不能用，請換角色名稱")
         return self._create(left[0], _free_slot(login.slots, login.max_slots, self._character.preferred_slot))
@@ -241,6 +247,7 @@ class LoginDriver:
             "hairStyle": wanted.hair_style,
             "hairColor": wanted.hair_color,
         }
+        self._asked_name = name
         return self._call("char.create", CREATE, params, f"建立角色「{name}」", name)
 
 

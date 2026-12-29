@@ -112,7 +112,7 @@ void WorldMapWindow::refresh(const WindowContext& ctx, const WorldInfoDb& db, co
         if (episode >= w.ep_from && episode < w.ep_to) worlds.push_back(int(i));
     }
     if (worlds.empty()) {
-        panel.label(ctx.text, pad, view_y, "沒有 world_info.tsv（tools/datagen/build_world_info.py）", warn);
+        panel.label(ctx.text, pad, view_y, "沒有世界地圖的資料", warn);
         return;
     }
     if (std::ranges::find(worlds, world_) == worlds.end()) world_ = worlds.front();
@@ -196,7 +196,7 @@ void WorldMapWindow::refresh(const WindowContext& ctx, const WorldInfoDb& db, co
     // asked (2026-12-11), and 魔物 colours and labels the tiles.
     if (hovered) {
         const std::string map = normalize_map(hovered->map);
-        std::vector<std::string> lines{db.map_name(map), hovered->map};
+        std::vector<std::string> lines{db.map_name(map)};
         if (map == here) lines.push_back("（目前所在）");
         const auto& m = summary(map);
         if (m.has_levels()) {
@@ -282,7 +282,7 @@ void NavigationWindow::run_search(const WorldInfoDb& db) {
     for (const auto& [map, info] : db.maps) {
         if (results_.size() >= limit) break;
         if (lower(map).find(q) != std::string::npos || lower(info.display).find(q) != std::string::npos) {
-            results_.push_back({0, map, info.display.empty() ? map : info.display, map, 0, 0});
+            results_.push_back({0, map, db.map_name(map), "", 0, 0});
         }
     }
     for (const auto& n : db.npcs) {

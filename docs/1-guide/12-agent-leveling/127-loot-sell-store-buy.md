@@ -103,13 +103,13 @@ flowchart TD
 | `skip` | 不撿 |
 | `{ min, keep, buy_to, max_price }` | 當成補給：少於 `min` 回城、買到 `buy_to`、超過 `keep` 存倉 |
 
-**一整類**：`"@食物": sell`、`"@精煉材料": store`。19 個分類的名稱和內容看 `範本/存賣清單.txt`，為什麼這樣分見 [12d](12d-what-to-keep.md)，規則見 [265 §5.22](../../2-dev/26-agent/265-agent-control-files.md#522-itemseach-的分類哪些存哪些賣)。單一物品自己寫一行時，優先於它的分類。
+**一整類**：`"@食物": sell`、`"@精煉材料": store`。19 個分類的名稱和內容看 `範本/存賣清單.txt`，為什麼這樣分見 [12d](12d-what-to-keep.md)，規則見 [265 §5.23](../../2-dev/26-agent/265-agent-control-files.md#523-itemseach-的分類哪些存哪些賣)。單一物品自己寫一行時，優先於它的分類。
 
 倉庫裡屬於要賣的東西，整疊值 1,000 Zeny 以上的，回城時會領出來賣（`items.clear_storage`）。裝備和卡片不動。
 
 兩個特別的名字：`"@equipment"` 是所有沒穿的裝備，`"@others"` 是沒列到的其他東西。這兩個只能寫 `sell`、`store`、`keep`。
 
-寫 `"@others"` 或整份 `sell_whitelist` 時，地圖自己的可賣清單就不會再加進來。逐項寫 `each` 沒有這個影響。
+寫 `"@others": keep` 或自己寫整份 `sell_whitelist` 時，地圖和隨附的可賣清單就不會再加進來。寫 `"@others": store` 時，那兩份清單上的東西照樣賣，例如樹根和昆蟲外殼；哪一樣想留，就自己寫一行 `樹根: store`。
 
 ### 2.3 缺錢時會多賣一些
 
@@ -117,7 +117,7 @@ flowchart TD
 - 沒有蝴蝶翅膀也買不起時，**自動**多賣普通材料、藥草和食物。
 - 沒箭、修不起武器或付不出倉庫費而不能打時，先從倉庫拿最多 10 件可賣的出來賣，還不夠再賣掉藥水和翅膀的一半。
 
-前兩種情況都不賣 `PRECIOUS` 裡的東西：寶石、屬性石、神之金屬、鋁、強化武器金屬。
+前兩種情況都不賣屬性石、神之金屬、鋁、強化武器金屬。寶石在 `sell_others_below_zeny` 大於 0，或正在存轉職費用時，跟普通材料一起賣。寶石想留，就在自己的方案寫 `"@寶石": store`（或 `keep`），也可以只寫一種，例如 `藍寶石: store`；寫了以後，錢再少也不賣。
 
 ## 3. 鑑定
 
@@ -144,7 +144,7 @@ flowchart TD
 
 | 原因 | 預設門檻 | 設定 |
 | --- | --- | --- |
-| 負重 | 66% 以上；到 90% 會立刻走 | `town_service.return_weight_pct` |
+| 負重 | 69% 以上；到 90% 會立刻走 | `town_service.return_weight_pct` |
 | 箭不夠 | 少於 150，又沒有別種能用的箭。沒寫 `route` 時是 200 | `each` 的 `min` |
 | 藥水不夠 | 剩下的補不到最大 HP 的 1.5 倍，或不到出發時的四分之一。只練一張圖時，買回來要撐得到 6 分鐘才去 | `items.potions` |
 | 背包快滿 | 剩 3 格 | `loot.min_free_slots` |
@@ -226,9 +226,9 @@ flowchart TD
 | 赤色藥水 #502 | 125 | 50 | 2.5 | 12.5 | 會 |
 | 黃色藥水 #503 | 205 | 180 | 1.1 | 15.8 | 會 |
 | 白色藥水 #504 | 365 | 1200 | 0.3 | 24.3 | 會，很少選到 |
-| 高級紅色藥水 #11621 | 325 | 800 | 0.4 | 46 | Base 60 起 |
-| 高級黃色藥水 #11622 | 900 | 1200 | 0.8 | 90 | Base 60 起 |
-| 高級白色藥水 #11623 | 1800 | 1500 | 1.2 | 129 | Base 60 起 |
+| 紅色糖漿 #11621 | 325 | 800 | 0.4 | 46 | Base 60 起 |
+| 黃色糖漿 #11622 | 900 | 1200 | 0.8 | 90 | Base 60 起 |
+| 白色糖漿 #11623 | 1800 | 1500 | 1.2 | 129 | Base 60 起 |
 | 肉 #517 | 85 | 50 | 1.7 | 5.7 | 不會 |
 | 牛奶 #519 | 32 | 25 | 1.3 | 10.7 | 不會 |
 | 蘋果 #512、紅蘿蔔 #515 | 19 | 15 | 1.3 | 9.5 | 不會 |
@@ -240,7 +240,7 @@ flowchart TD
 
 藥草和藍色藥水在 24 座城鎮的 NPC 商店都買不到（`presets/towns.json`），只能打怪撿或跟玩家買。
 
-轉職前後就買紅色藥水。Base 60 起，高級白色藥水每 Zeny 回的 HP 和黃色藥水差不多，重量只有八分之一，錢夠的時候最值得帶。
+轉職前後就買紅色藥水。Base 60 起，白色糖漿每 Zeny 回的 HP 和黃色藥水差不多，重量只有八分之一，錢夠的時候最值得帶。
 
 ### 5.2 agent 會買多少
 
@@ -452,7 +452,7 @@ plans:
 ## 資料來源
 
 - 撿東西：`ro_agent/src/ro_agent/behavior/loot.py`、`behavior/planner.py`
-- 賣、存、買：`behavior/town/goods.py`（`PRECIOUS`、`_spare`、`why_not_sold`、`_not_plain`、`stranded`、`purchases`）、`behavior/town/magnify.py`、`behavior/town/potions.py`、`rules/potions.py`、`behavior/town/food.py`、`rules/food.py`、`behavior/boosts.py`、`behavior/outfit.py`、`behavior/town/outfitting.py`、`behavior/town/quivers.py`
+- 賣、存、買：`behavior/town/goods.py`（`PRECIOUS`、`to_be_sold`、`why_not_sold`、`stranded`）、`behavior/town/storing.py`、`behavior/town/buying.py`、`behavior/town/magnify.py`、`behavior/town/potions.py`、`rules/potions.py`、`behavior/town/food.py`、`rules/food.py`、`behavior/boosts.py`、`behavior/outfit.py`、`behavior/town/outfitting.py`、`behavior/town/quivers.py`
 - 回城：`behavior/town/trip.py`、`errands.py`、`departure.py`、`travel.py`、`warper.py`
 - 預設值：`ro_agent/presets/control/items.yaml`、`presets/player.yaml`、`presets/routes.json`、`presets/maps.json`、`presets/towns.json`，用 agent 自己的載入程式讀出來
 - 怪物、掉落、物品、倉庫費和車資：`upstream/rathena` 的 `db/re/`、`npc/kafras/`

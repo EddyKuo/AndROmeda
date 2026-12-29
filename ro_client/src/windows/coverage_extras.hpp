@@ -103,6 +103,8 @@ public:
     void tick(double now_ms);
 
     // The menus shown in the NPC dialog window.
+    // The maps of the open warp list as the server named them; the menu shows their titles.
+    [[nodiscard]] const std::vector<std::string>& warp_maps() const { return warp_maps_; }
     [[nodiscard]] static bool owns_dialog(std::uint32_t id) { return id >= coverage::warp_menu_id && id <= coverage::starplace_menu_id; }
     // 1-based choice; 0xff cancels.
     void choose(std::uint32_t id, std::uint8_t choice);

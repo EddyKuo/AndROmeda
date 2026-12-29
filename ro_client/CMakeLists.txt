@@ -41,15 +41,20 @@ add_executable(ro_client src/app/main.cpp src/app/client_options.cpp src/app/cli
                src/render/map_renderer.cpp src/render/map_renderer.hpp src/render/map_model_animation.cpp src/render/map_effect_model.cpp src/render/map_unit_model.cpp src/world/unit_model.cpp src/world/unit_model.hpp src/world/unit_models.hpp src/render/map_water.cpp src/render/map_water.hpp
                src/render/map_fog.cpp src/render/map_fog.hpp src/render/entity_shadow.cpp src/render/entity_shadow.hpp
                src/render/map_occluder_fade.cpp src/render/map_occluder_fade.hpp src/render/text.cpp src/render/text.hpp
-               src/windows/inventory_window.cpp src/windows/inventory_window.hpp src/ui/ui.cpp src/ui/ui.hpp src/windows/status_window.cpp src/windows/status_window.hpp src/windows/skill_window.cpp src/windows/skill_window.hpp src/ui/chat_box.cpp src/ui/chat_box.hpp src/ui/hotkeys.cpp src/ui/hotkeys.hpp src/app/client_hotkeys.cpp src/ui/npc_dialog.cpp src/ui/npc_dialog.hpp src/ui/npc_markup.cpp src/ui/npc_markup.hpp src/locale/twro_text.cpp src/locale/twro_text.hpp src/effects/prim_effects.cpp src/effects/prim_effects.hpp src/windows/equip_window.cpp src/windows/equip_window.hpp src/ui/notice_window.cpp src/ui/notice_window.hpp src/ui/hotkey_bar.cpp src/ui/hotkey_bar.hpp src/ui/window_chrome.cpp src/ui/window_chrome.hpp src/app/client_chrome.cpp src/skills/cooldowns.cpp src/skills/cooldowns.hpp src/windows/shop_window.cpp src/windows/shop_window.hpp src/windows/party_window.cpp src/windows/party_window.hpp src/windows/trade_window.cpp src/windows/trade_window.hpp src/ui/minimap.cpp src/ui/minimap.hpp src/windows/friend_window.cpp src/windows/friend_window.hpp src/windows/guild_window.cpp src/windows/guild_window.hpp src/app/reconnect.cpp src/app/reconnect.hpp src/app/session_hud.cpp src/app/session_hud.hpp src/effects/func_effects.cpp src/effects/func_effects.hpp src/effects/track_effects.cpp src/effects/track_effects.hpp src/windows/family_data.cpp src/windows/family_data.hpp
+               src/windows/inventory_window.cpp src/windows/inventory_window.hpp src/ui/ui.cpp src/ui/ui.hpp src/windows/status_window.cpp src/windows/status_window.hpp src/windows/skill_window.cpp src/windows/skill_window.hpp src/ui/chat_box.cpp src/ui/chat_box.hpp src/ui/hotkeys.cpp src/ui/hotkeys.hpp src/app/client_hotkeys.cpp src/ui/npc_dialog.cpp src/ui/npc_dialog.hpp src/ui/npc_markup.cpp src/ui/npc_markup.hpp src/locale/twro_text.cpp src/locale/twro_text.hpp src/effects/prim_effects.cpp src/effects/prim_effects.hpp src/windows/equip_window.cpp src/windows/equip_window.hpp src/windows/amount_prompt.cpp src/windows/amount_prompt.hpp src/ui/notice_window.cpp src/ui/notice_window.hpp src/ui/hotkey_bar.cpp src/ui/hotkey_bar.hpp src/ui/window_chrome.cpp src/ui/window_chrome.hpp src/app/client_chrome.cpp src/skills/cooldowns.cpp src/skills/cooldowns.hpp src/windows/shop_window.cpp src/windows/shop_window.hpp src/windows/party_window.cpp src/windows/party_window.hpp src/windows/trade_window.cpp src/windows/trade_window.hpp src/ui/minimap.cpp src/ui/minimap.hpp src/windows/friend_window.cpp src/windows/friend_window.hpp src/windows/guild_window.cpp src/windows/guild_window.hpp src/app/reconnect.cpp src/app/reconnect.hpp src/app/session_hud.cpp src/app/session_hud.hpp src/effects/func_effects.cpp src/effects/func_effects.hpp src/effects/track_effects.cpp src/effects/track_effects.hpp src/windows/family_data.cpp src/windows/family_data.hpp
                src/windows/memorial_data.cpp src/windows/memorial_data.hpp src/windows/memorial_window.cpp src/windows/memorial_window.hpp
                src/windows/bg_queue_data.cpp src/windows/bg_queue_data.hpp src/windows/bg_queue_window.cpp src/windows/bg_queue_window.hpp
                src/ui/npc_media.cpp src/ui/npc_media.hpp src/login/pincode_pad.cpp src/login/pincode_pad.hpp src/login/login_screen.cpp src/login/login_screen.hpp src/login/login_ui.cpp src/login/login_ui.hpp src/login/login_messages.cpp src/login/login_messages.hpp src/login/char_manage_ui.cpp src/login/char_manage_ui.hpp src/app/preferences.cpp src/app/preferences.hpp src/app/key_bindings.cpp src/app/key_bindings.hpp src/ui/shortcut_window.cpp src/ui/shortcut_window.hpp src/effects/body_effects.cpp src/effects/body_effects.hpp src/effects/level99_bubble.cpp src/effects/level99_bubble.hpp src/effects/rsm_effects.cpp src/effects/rsm_effects.hpp src/effects/map_effects.cpp src/effects/map_effects.hpp src/weather/weather.cpp src/weather/weather.hpp src/weather/ambient.cpp src/weather/ambient.hpp src/weather/ambient_draw.cpp src/effects/screen_effects.cpp src/effects/screen_effects.hpp src/world/quad_horn.cpp src/world/quad_horn.hpp src/world/second_body.cpp src/world/second_body.hpp
                src/ui/window_data.cpp src/ui/window_data.hpp src/ui/window_context.hpp src/ui/ui_panel.cpp src/ui/ui_panel.hpp src/ui/game_windows.cpp src/ui/game_windows.hpp src/windows/quest_window.cpp src/windows/quest_window.hpp src/windows/pet_window.cpp src/windows/pet_window.hpp src/windows/homun_window.cpp src/windows/homun_window.hpp src/windows/item_pick_window.cpp src/windows/item_pick_window.hpp src/windows/settings_window.cpp src/windows/settings_window.hpp
                src/windows/mail_refine_data.cpp src/windows/mail_refine_data.hpp src/windows/mail_window.cpp src/windows/mail_window.hpp src/windows/refine_window.cpp src/windows/refine_window.hpp src/windows/mail_refine_windows.cpp src/windows/mail_refine_windows.hpp
-               src/windows/shop_enchant_db.cpp src/windows/shop_enchant_db.hpp src/windows/shop_enchant_data.cpp src/windows/shop_enchant_data.hpp src/windows/shop_ui_common.hpp src/windows/cash_shop_window.cpp src/windows/cash_shop_window.hpp src/windows/enchant_window.cpp src/windows/enchant_window.hpp src/windows/laphine_window.cpp src/windows/laphine_window.hpp src/windows/cart_windows.cpp src/windows/cart_windows.hpp src/windows/shop_enchant_windows.cpp src/windows/shop_enchant_windows.hpp)
+               src/windows/shop_enchant_db.cpp src/windows/shop_enchant_db.hpp src/windows/shop_enchant_data.cpp src/windows/shop_enchant_data.hpp src/windows/shop_ui_common.hpp src/windows/cash_shop_window.cpp src/windows/cash_shop_window.hpp src/windows/enchant_window.cpp src/windows/enchant_window.hpp src/windows/laphine_window.cpp src/windows/laphine_window.hpp src/windows/cart_windows.cpp src/windows/cart_windows.hpp src/windows/shop_enchant_windows.cpp src/windows/shop_enchant_windows.hpp
+                   src/locale/message_texts.cpp)
 # Trait stats panel and job names (mechanics).
 target_sources(ro_client PRIVATE src/windows/trait_panel.cpp src/windows/trait_panel.hpp src/locale/job_titles.cpp src/locale/job_titles.hpp)
+# What twRO's tables and ro_core leave in English (docs/3-features/34-text/344-client-text.md).
+target_sources(ro_client PRIVATE src/locale/fallback_names.hpp src/locale/message_texts.cpp src/locale/message_texts.hpp
+               src/locale/message_texts.inc src/locale/map_titles.cpp src/locale/map_titles.hpp src/locale/network_text.cpp src/locale/network_text.hpp
+               src/locale/server_words.cpp src/locale/server_words.hpp src/net/online_localize.cpp src/net/online_localize.hpp)
 # Sky, night, the rain's lightning, puddles and sounds, /weather (weather-extra).
 target_sources(ro_client PRIVATE src/weather/sky.cpp src/weather/sky.hpp src/weather/night.cpp src/weather/night.hpp src/weather/rain_lightning.cpp
                src/weather/rain_lightning.hpp src/weather/rain_puddles.cpp src/weather/rain_puddles.hpp src/weather/weather_sound.cpp src/weather/weather_sound.hpp
@@ -206,7 +211,7 @@ target_link_libraries(ro_client PRIVATE ro_core SDL3::SDL3 OpenGL::GL)
 target_link_libraries(ro_client PRIVATE ZLIB::ZLIB)
 # Remade 3D cities (../ro_city).
 target_sources(ro_client PRIVATE src/render/map_city.cpp src/render/map_city.hpp src/render/background_reader.hpp
-               src/render/recent_cache.hpp src/render/image_key.hpp src/render/image_textures.hpp src/world/map_cache.hpp src/ui/chat_wrap.hpp
+               src/render/recent_cache.hpp src/render/doll_pictures.hpp src/render/image_key.hpp src/render/image_textures.hpp src/world/map_cache.hpp src/ui/chat_wrap.hpp
                src/app/frame_pace.hpp src/app/window_view.cpp src/app/window_view.hpp
                src/weather/city_sky.cpp src/weather/city_sky.hpp)
 target_link_libraries(ro_client PRIVATE ro_city)
@@ -256,6 +261,19 @@ if(BUILD_TESTING)
         target_compile_options(ro_twro_text_test PRIVATE /utf-8)
     endif()
     add_test(NAME ro_twro_text_test COMMAND ro_twro_text_test)
+    # What twRO's message table and ro_core leave in English, and the fallback names.
+    add_executable(ro_client_text_test tests/client_text_test.cpp src/locale/message_texts.cpp src/locale/network_text.cpp
+                   src/locale/server_words.cpp src/locale/map_titles.cpp src/locale/twro_text.cpp src/locale/job_titles.cpp)
+    target_include_directories(ro_client_text_test PRIVATE src)
+    target_link_libraries(ro_client_text_test PRIVATE ro_core)
+    target_compile_features(ro_client_text_test PRIVATE cxx_std_20)
+    if(WIN32)
+        target_link_libraries(ro_client_text_test PRIVATE ws2_32)
+    endif()
+    if(MSVC)
+        target_compile_options(ro_client_text_test PRIVATE /utf-8)
+    endif()
+    add_test(NAME ro_client_text_test COMMAND ro_client_text_test)
     # Recorded NPC dialogue through the table: what stays English (run by hand).
     add_executable(ro_twro_text_replay tests/twro_text_replay.cpp src/locale/twro_text.cpp)
     target_compile_features(ro_twro_text_replay PRIVATE cxx_std_20)
@@ -440,6 +458,16 @@ if(BUILD_TESTING)
     endif()
     add_test(NAME ro_recent_cache_test COMMAND ro_recent_cache_test)
 
+    # The composed pictures that units with the same doll share (render/doll_pictures.hpp).
+    add_executable(ro_doll_pictures_test tests/doll_pictures_test.cpp)
+    target_compile_features(ro_doll_pictures_test PRIVATE cxx_std_20)
+    target_include_directories(ro_doll_pictures_test PRIVATE src)
+    target_link_libraries(ro_doll_pictures_test PRIVATE ro_core)
+    if(MSVC)
+        target_compile_options(ro_doll_pictures_test PRIVATE /utf-8)
+    endif()
+    add_test(NAME ro_doll_pictures_test COMMAND ro_doll_pictures_test)
+
     # How often a window that is played, beside others or hidden goes on and is drawn (app/frame_pace.hpp).
     add_executable(ro_frame_pace_test tests/frame_pace_test.cpp)
     target_compile_features(ro_frame_pace_test PRIVATE cxx_std_20)
@@ -578,7 +606,7 @@ if(BUILD_TESTING)
     target_compile_features(ro_skill_motion_test PRIVATE cxx_std_20)
     add_test(NAME ro_skill_motion_test COMMAND ro_skill_motion_test)
     # Chat commands and packets added by the coverage inventory (coverage).
-    add_executable(ro_coverage_extras_test tests/coverage_extras_test.cpp src/windows/coverage_extras.cpp src/effects/rank_names.cpp)
+    add_executable(ro_coverage_extras_test tests/coverage_extras_test.cpp src/windows/coverage_extras.cpp src/locale/map_titles.cpp src/effects/rank_names.cpp)
     target_link_libraries(ro_coverage_extras_test PRIVATE ro_core)
     if(MSVC)
         target_compile_options(ro_coverage_extras_test PRIVATE /utf-8)
@@ -602,8 +630,9 @@ if(BUILD_TESTING)
     add_test(NAME ro_social_test COMMAND ro_social_test)
     # Review fixes in gameplay data modules and windows (docs/9-archive/92-reviews/922-ro-client-fix-list-2026-12-06.md: client#29 #30 #38 #39, U1 U3).
     add_executable(ro_gameplay_fix_test tests/gameplay_fix_test.cpp src/skills/homun_ai.cpp src/windows/companion_data.cpp
-                   src/windows/world_info_data.cpp src/windows/world_info_db.cpp src/windows/world_info_ui.cpp src/ui/ui.cpp src/ui/ui_scale.cpp
-                   src/render/text.cpp src/app/preferences.cpp src/app/key_bindings.cpp)
+                   src/windows/world_info_data.cpp src/windows/world_info_db.cpp src/locale/map_titles.cpp src/windows/world_info_ui.cpp src/ui/ui.cpp src/ui/ui_scale.cpp
+                   src/render/text.cpp src/app/preferences.cpp src/app/key_bindings.cpp
+                   src/locale/message_texts.cpp)
     target_include_directories(ro_gameplay_fix_test SYSTEM PRIVATE ${stb_SOURCE_DIR})
     target_link_libraries(ro_gameplay_fix_test PRIVATE ro_core SDL3::SDL3 ZLIB::ZLIB)
     if(MSVC)
@@ -740,7 +769,8 @@ if(BUILD_TESTING)
 
     # gps: the GPS step machine and its Kafra and service NPC menu matching (351-gps.md).
     add_executable(ro_gps_test tests/gps_test.cpp src/windows/gps.cpp src/windows/gps_services.cpp src/windows/navigation.cpp
-                   src/windows/world_info_db.cpp src/world/map_alias.cpp src/world/server_cells.cpp)
+                   src/windows/world_info_db.cpp src/locale/map_titles.cpp src/world/map_alias.cpp src/world/server_cells.cpp
+                   src/locale/message_texts.cpp)
     target_include_directories(ro_gps_test PRIVATE src)
     target_link_libraries(ro_gps_test PRIVATE ro_core)
     if(MSVC)
@@ -749,7 +779,8 @@ if(BUILD_TESTING)
     target_compile_features(ro_gps_test PRIVATE cxx_std_20)
     add_test(NAME ro_gps_test COMMAND ro_gps_test)
     # world-map-monsters: the world map's monster summary and suggested level (map_monsters.hpp).
-    add_executable(ro_map_monsters_test tests/map_monsters_test.cpp src/windows/map_monsters.cpp src/windows/world_info_db.cpp)
+    add_executable(ro_map_monsters_test tests/map_monsters_test.cpp src/windows/map_monsters.cpp src/windows/world_info_db.cpp src/locale/map_titles.cpp
+                   src/locale/message_texts.cpp)
     target_include_directories(ro_map_monsters_test PRIVATE src)
     target_link_libraries(ro_map_monsters_test PRIVATE ro_core)
     if(MSVC)
@@ -758,7 +789,8 @@ if(BUILD_TESTING)
     target_compile_features(ro_map_monsters_test PRIVATE cxx_std_20)
     add_test(NAME ro_map_monsters_test COMMAND ro_map_monsters_test)
     # minimap-markers: what the minimap marks and which mark is under the mouse (minimap_marks.hpp).
-    add_executable(ro_minimap_marks_test tests/minimap_marks_test.cpp src/ui/minimap_marks.cpp src/windows/world_info_db.cpp)
+    add_executable(ro_minimap_marks_test tests/minimap_marks_test.cpp src/ui/minimap_marks.cpp src/windows/world_info_db.cpp src/locale/map_titles.cpp
+                   src/locale/message_texts.cpp)
     target_include_directories(ro_minimap_marks_test PRIVATE src)
     target_link_libraries(ro_minimap_marks_test PRIVATE ro_core)
     if(MSVC)
@@ -776,8 +808,9 @@ if(BUILD_TESTING)
     target_compile_features(ro_boss_radar_test PRIVATE cxx_std_20)
     add_test(NAME ro_boss_radar_test COMMAND ro_boss_radar_test)
     # minimap-markers: the NPC / warp list from the NPC scripts, town icons, Convex Mirror name (minimap_npcs.hpp).
-    add_executable(ro_minimap_npcs_test tests/minimap_npcs_test.cpp src/ui/minimap_npcs.cpp src/windows/world_info_db.cpp
-                   src/locale/twro_text.cpp)
+    add_executable(ro_minimap_npcs_test tests/minimap_npcs_test.cpp src/ui/minimap_npcs.cpp src/windows/world_info_db.cpp src/locale/map_titles.cpp
+                   src/locale/twro_text.cpp
+                   src/locale/message_texts.cpp)
     target_include_directories(ro_minimap_npcs_test PRIVATE src)
     target_link_libraries(ro_minimap_npcs_test PRIVATE ro_core)
     if(MSVC)
@@ -795,6 +828,7 @@ if(BUILD_TESTING)
     add_test(NAME ro_command_table_test COMMAND ro_command_table_test)
     add_executable(ro_item_tooltip_test tests/item_tooltip_test.cpp src/windows/item_tooltip.cpp)
     target_include_directories(ro_item_tooltip_test PRIVATE src)
+    target_link_libraries(ro_item_tooltip_test PRIVATE ro_core)
     if(MSVC)
         target_compile_options(ro_item_tooltip_test PRIVATE /utf-8)
     endif()
@@ -826,7 +860,8 @@ if(BUILD_TESTING)
                    src/windows/shops_inv_windows.cpp src/windows/shops_inv_data.cpp src/windows/cash_shop_window.cpp
                    src/windows/shop_enchant_data.cpp src/windows/shop_enchant_db.cpp src/windows/item_tooltip.cpp
                    src/ui/ui_panel.cpp src/ui/ui_scale.cpp src/ui/ui.cpp src/ui/scroll_bar.cpp src/ui/minimap_column.cpp
-                   src/render/text.cpp)
+                   src/render/text.cpp
+                   src/locale/message_texts.cpp)
     target_include_directories(ro_shop_hover_test PRIVATE src)
     target_include_directories(ro_shop_hover_test SYSTEM PRIVATE ${stb_SOURCE_DIR})
     target_link_libraries(ro_shop_hover_test PRIVATE ro_core SDL3::SDL3)
@@ -847,6 +882,20 @@ if(BUILD_TESTING)
     endif()
     target_compile_features(ro_npc_menu_scroll_test PRIVATE cxx_std_20)
     add_test(NAME ro_npc_menu_scroll_test COMMAND ro_npc_menu_scroll_test)
+    # Guild, friends and amount box: on the screen, scrolling, up to the most they say.
+    add_executable(ro_list_windows_test tests/list_windows_test.cpp src/windows/guild_window.cpp src/windows/friend_window.cpp
+                   src/windows/amount_prompt.cpp src/windows/status_window.cpp src/windows/trait_panel.cpp
+                   src/locale/server_words.cpp src/locale/job_titles.cpp
+                   src/locale/twro_text.cpp src/ui/ui.cpp src/ui/ui_scale.cpp
+                   src/ui/scroll_bar.cpp src/ui/minimap_column.cpp src/render/text.cpp)
+    target_include_directories(ro_list_windows_test PRIVATE src)
+    target_include_directories(ro_list_windows_test SYSTEM PRIVATE ${stb_SOURCE_DIR})
+    target_link_libraries(ro_list_windows_test PRIVATE ro_core SDL3::SDL3)
+    if(MSVC)
+        target_compile_options(ro_list_windows_test PRIVATE /utf-8)
+    endif()
+    target_compile_features(ro_list_windows_test PRIVATE cxx_std_20)
+    add_test(NAME ro_list_windows_test COMMAND ro_list_windows_test)
     # Cursor action table, hot spot, frame timing and the setType calls (cursor).
     add_executable(ro_game_cursor_test tests/game_cursor_test.cpp src/ui/game_cursor.cpp)
     target_link_libraries(ro_game_cursor_test PRIVATE ro_core SDL3::SDL3)
@@ -963,7 +1012,7 @@ if(BUILD_TESTING)
     target_compile_features(ro_player_input_test PRIVATE cxx_std_20)
     add_test(NAME ro_player_input_test COMMAND ro_player_input_test)
     # agent: logging in again after a lost connection, against a made-up login server on this machine.
-    add_executable(ro_reconnect_test tests/reconnect_test.cpp src/app/reconnect.cpp)
+    add_executable(ro_reconnect_test tests/reconnect_test.cpp src/app/reconnect.cpp src/locale/network_text.cpp)
     target_include_directories(ro_reconnect_test PRIVATE src)
     target_link_libraries(ro_reconnect_test PRIVATE ro_core)
     if(WIN32)

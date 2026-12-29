@@ -69,6 +69,7 @@ def test_nobody_flies_home_from_beside_the_warper(cell: tuple[int, int], hops: b
     town.save_asked = True
     s: Any = SimpleNamespace(
         me=SelfState(map="prt_fild08", cell=cell, job_id=2),
+        here="prt_fild08",
         memory=SimpleNamespace(town=town),
         config=SimpleNamespace(town_service=SimpleNamespace(save_map="prontera")),
         profile=SimpleNamespace(names=SimpleNamespace(label=lambda kind, name: name)),
@@ -90,3 +91,14 @@ def test_the_storage_of_the_capital_costs_forty(storage: str, fee: int) -> None:
     """Seen live: a mage with 28 Zeny walked 33 seconds to the storage to be told that it costs 40."""
     s: Any = SimpleNamespace(config=SimpleNamespace(town_service=SimpleNamespace(storage_npc=storage)))
     assert goods.least_fee(s) == fee
+
+
+@pytest.mark.parametrize(("bag", "pays"), [((2352, 1243), False), ((2352, 909), True), ((), False)])
+def test_the_outgrown_gear_of_the_academy_is_no_way_to_the_shop(
+    bag: tuple[int, ...], pays: bool, monkeypatch: Any
+) -> None:
+    """Seen live: 210 seconds from the guild in Izlude to the shop of Prontera, and 0 Zeny for it."""
+    moves = [SimpleNamespace(item=SimpleNamespace(item_id=item_id)) for item_id in bag]
+    monkeypatch.setattr(goods, "to_sell", lambda s: moves)
+    s: Any = SimpleNamespace()
+    assert goods.sale_pays(s) is pays

@@ -16,8 +16,15 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import IO, Any
 
+from ro_agent import PLUGIN_ID
+from ro_agent.rules.error_words import error_text
+from ro_agent.whole_file import write_whole
+
 MAX_BYTES = 64 * 1024
-PLUGIN_ID = "ro-agent"
+# How often a file is looked at that a new way in is to come in.
+LOOK_SEC = 0.1
+# A file that is there but cannot be read for longer than this will not get better.
+UNREADABLE_SEC = 2.0
 # How often a window that lets nobody in is looked at again.
 LOOK_AGAIN_SEC = 1.0
 # A window whose file cannot be found for this long is closed. A single look may just meet the client writing it.
@@ -25,6 +32,12 @@ GONE_SEC = 2.0
 # The game writes about itself up to twice a second and gives a plugin 1.5 s to say goodbye: what the file says of the
 # connection that just ended is not yet news.
 SETTLE_SEC = 4.0
+# How long a game that does not answer may take before the player is told how long it has been; then each hour.
+TELL_SEC = (300, 600, 1200, 1800)
+# A game whose window has not answered for this long will not come back. Loading a large map takes seconds.
+HUNG_SEC = 600.0
+# Between two looks no more than this counts: the computer may have slept.
+LONGEST_LOOK_SEC = 10.0
 
 
 class ConnectError(Exception):
@@ -39,7 +52,6 @@ class ConnectRefused(ConnectError):
 class Details:
     port: int
     token: str = field(repr=False)
-    client_version: str | None = None
 
 
 def parse(raw: bytes, where: str) -> Details:
@@ -47,12 +59,12 @@ def parse(raw: bytes, where: str) -> Details:
     data = _object(raw, problem)
     if data.get("refused") is True:
         raise ConnectRefused("你在遊戲裡拒絕了這個外掛，ro-agent 不會連線")
-    port, token, version = data.get("port"), data.get("token"), data.get("clientVersion")
+    port, token = data.get("port"), data.get("token")
     if not isinstance(port, int) or isinstance(port, bool) or not 0 < port < 65536:
-        raise ConnectError(f"{problem}：沒有可用的 port")
+        raise ConnectError(f"{problem}：沒有連接埠")
     if not isinstance(token, str) or not token:
-        raise ConnectError(f"{problem}：沒有 token")
-    return Details(port, token, version if isinstance(version, str) else None)
+        raise ConnectError(f"{problem}：沒有通行碼")
+    return Details(port, token)
 
 
 def _object(raw: bytes, problem: str) -> dict[str, Any]:
@@ -62,9 +74,9 @@ def _object(raw: bytes, problem: str) -> dict[str, Any]:
         data = json.loads(raw)
     except ValueError:
         # Without "from": the decoder's error holds the text.
-        raise ConnectError(f"{problem}：不是 JSON") from None
+        raise ConnectError(f"{problem}：內容不完整或格式不對") from None
     if not isinstance(data, dict):
-        raise ConnectError(f"{problem}：不是 JSON 物件")
+        raise ConnectError(f"{problem}：內容的格式不對")
     return data
 
 
@@ -82,7 +94,7 @@ def read_file(path: Path) -> Details:
         with path.open("rb") as file:
             raw = file.read(MAX_BYTES + 1)
     except OSError as error:
-        raise ConnectError(f"讀不到連線檔：{path}（{error.strerror or type(error).__name__}）") from None
+        raise ConnectError(f"讀不到連線檔：{path}（{error_text(error)}）") from None
     return parse(raw, f"連線檔 {path.name} ")
 
 
@@ -146,7 +158,6 @@ def instances_folder(environment: Mapping[str, str] | None = None) -> Path:
 
 def find_instances(folder: Path, alive: Callable[[int], bool] | None = None) -> list[Instance]:
     """Files of clients that ended without tidying up are passed over, and so is what cannot be read."""
-    alive = is_alive if alive is None else alive
     try:
         paths = sorted(p for p in folder.iterdir() if p.suffix == ".json")
     except OSError:
@@ -158,9 +169,20 @@ def find_instances(folder: Path, alive: Callable[[int], bool] | None = None) -> 
                 instance = _instance(_object(file.read(MAX_BYTES + 1), path.name))
         except (OSError, ConnectError):
             continue
-        if instance is not None and alive(instance.pid):
+        if instance is not None and (_wrote(instance.pid, path) if alive is None else alive(instance.pid)):
             found.append(instance)
     return found
+
+
+def _wrote(pid: int, path: Path) -> bool:
+    """It runs, and did so when the file was written. Windows gives a number out again: after a crash the game of
+    then was another program, and we waited for a window that is not there."""
+    if not is_alive(pid) or (since := started_at(pid)) is None:
+        return is_alive(pid)
+    try:
+        return since <= path.stat().st_mtime + CLOCK_SEC
+    except OSError:
+        return False
 
 
 def _instance(data: Mapping[str, Any]) -> Instance | None:
@@ -186,11 +208,15 @@ def _instance(data: Mapping[str, Any]) -> Instance | None:
     )
 
 
+# So much may lie between the clock of the files and that of the processes.
+CLOCK_SEC = 2.0
+
 # The command is the client's (plugin_ui_window.cpp).
 OFFER = "在遊戲裡輸入 /plugin attach ro-agent"
 
 BROKEN = "和遊戲的連線斷了，正在等遊戲重新開放連線，接上後會自己繼續"
 TAKEN = "遊戲還沒放開上一條連線（可能在載入，或另一個 ro-agent 連著），正在等，放開後會自己接上"
+HUNG = "遊戲視窗沒有回應，正在等它恢復"
 OWN_COPY = "遊戲自己開的 ro-agent 正在操作。在這裡按 F1 就由這個視窗接手"
 CLOSED = "ro-agent 在遊戲裡停止了，正在等。在遊戲按「開始」，或在這裡按 F1，就會接回來"
 
@@ -225,6 +251,31 @@ def _list(found: Sequence[Instance]) -> str:
     return "".join(f"\n  {i.label}" for i in found)
 
 
+def started_at(pid: int) -> float | None:
+    """When the program with this number began, as ``time.time`` counts. None: Windows does not say."""
+    if sys.platform != "win32":
+        return None
+    import ctypes
+    from ctypes import wintypes
+
+    query = 0x1000
+    kernel = ctypes.WinDLL("kernel32")
+    kernel.OpenProcess.restype = wintypes.HANDLE
+    times = [wintypes.FILETIME() for _ in range(4)]
+    kernel.GetProcessTimes.argtypes = (wintypes.HANDLE, *(ctypes.POINTER(wintypes.FILETIME),) * 4)
+    kernel.CloseHandle.argtypes = (wintypes.HANDLE,)
+    if not (handle := kernel.OpenProcess(query, False, pid)):
+        return None
+    try:
+        if not kernel.GetProcessTimes(handle, *(ctypes.byref(each) for each in times)):
+            return None
+    finally:
+        kernel.CloseHandle(handle)
+    # Tenths of a microsecond since 1601.
+    ticks: int = (times[0].dwHighDateTime << 32) | times[0].dwLowDateTime
+    return ticks / 10_000_000 - 11_644_473_600
+
+
 def is_alive(pid: int) -> bool:
     if sys.platform != "win32":
         try:
@@ -253,29 +304,74 @@ def is_alive(pid: int) -> bool:
         kernel.CloseHandle(handle)
 
 
-class ReusedFile:
-    """An attach file that the client writes anew after each connection (262 §4)."""
+def is_hung(pid: int) -> bool:
+    """What Windows calls "not responding": a window of this program has not taken a message for 5 seconds."""
+    if sys.platform != "win32":
+        return False
+    import ctypes
+    from ctypes import wintypes
 
-    def __init__(self, path: Path) -> None:
-        self._path = path
+    user = ctypes.WinDLL("user32")
+    user.GetWindowThreadProcessId.argtypes = (wintypes.HWND, ctypes.POINTER(wintypes.DWORD))
+    user.IsHungAppWindow.argtypes = (wintypes.HWND,)
+    found = False
+
+    def look(window: int, _: int) -> bool:
+        nonlocal found
+        owner = wintypes.DWORD()
+        user.GetWindowThreadProcessId(window, ctypes.byref(owner))
+        found = found or (owner.value == pid and bool(user.IsHungAppWindow(window)))
+        return not found
+
+    user.EnumWindows(ctypes.WINFUNCTYPE(wintypes.BOOL, wintypes.HWND, wintypes.LPARAM)(look), 0)
+    return found
+
+
+def how_long(seconds: float) -> str:
+    """In steps, because each new text is a row in the log. Nothing while it is not long yet."""
+    if seconds >= 3600:
+        return f"（已經等了 {int(seconds // 3600)} 小時）"
+    passed = [step for step in TELL_SEC if step <= seconds]
+    return f"（已經等了 {passed[-1] // 60} 分鐘）" if passed else ""
+
+
+class TokenFile:
+    """A file that the client writes anew after each connection (262 §4), and each way in that it held, once."""
+
+    def __init__(self, path: Path, running: Callable[[], bool] = lambda: True) -> None:
+        """``running``: whether the client that writes it is still there. An attach file does not tell who that is."""
+        self._path, self._running = path, running
         self._used: Details | None = None
 
-    def first(self) -> Details:
-        self._used = read_file(self._path)
-        return self._used
+    async def next(self, wait_sec: float | None = None, *, must_exist: bool = False) -> Details | None:
+        """The way in that was not used yet. None: the client has ended, or none came within ``wait_sec``.
+        ``must_exist``: the file was there already, so that without it there is nothing to wait for.
 
-    async def next(self, wait_sec: float = 5.0) -> Details | None:
-        """None: no new token came, so there is no way back in."""
-        end = asyncio.get_running_loop().time() + wait_sec
-        while True:
-            with contextlib.suppress(ConnectError):
-                details = read_file(self._path)
-                if details != self._used:
-                    self._used = details
-                    return details
-            if asyncio.get_running_loop().time() >= end:
-                return None
-            await asyncio.sleep(0.1)
+        Raises ConnectRefused when the player said no, ConnectError when the file stays as it cannot be read."""
+        now = asyncio.get_running_loop().time
+        end = None if wait_sec is None else now() + wait_sec
+        unreadable_since: float | None = None
+        while self._running():
+            if must_exist or self._path.exists():
+                try:
+                    # Half written is not possible: the client renames it into place.
+                    details = read_file(self._path)
+                except ConnectRefused:
+                    raise
+                except ConnectError:
+                    # Windows lets nobody open it at the moment it is put there.
+                    unreadable_since = now() if unreadable_since is None else unreadable_since
+                    if now() - unreadable_since >= UNREADABLE_SEC:
+                        raise
+                else:
+                    unreadable_since = None
+                    if details != self._used:
+                        self._used = details
+                        return details
+            if end is not None and now() >= end:
+                break
+            await asyncio.sleep(LOOK_SEC)
+        return None
 
 
 def why_not_in(window: Instance | None) -> str:
@@ -289,11 +385,8 @@ def why_not_in(window: Instance | None) -> str:
 
 def ask_for_place(pid: int) -> None:
     """Asks the game to let us in. It does so when it was started from outside, or its own copy runs; else not."""
-    path = instances_folder() / f"{pid}.attach"
-    half = path.with_name(f"{path.name}.{os.getpid()}.tmp")
     with contextlib.suppress(OSError):
-        half.write_text(json.dumps({"plugin": PLUGIN_ID}), encoding="utf-8")
-        half.replace(path)
+        write_whole(instances_folder() / f"{pid}.attach", json.dumps({"plugin": PLUGIN_ID}))
 
 
 def window_of(pid: int) -> Instance | None:
@@ -336,6 +429,9 @@ class WayBack:
         # Known from the greeting at the latest. Without it there is nobody to wait for.
         self.pid = pid
         self.waiting = BROKEN
+        # Ending a game that hangs, so that it is started again. Only for one that is ours and was to go on playing.
+        self.may_end: Callable[[], bool] = lambda: False
+        self.end: Callable[[], object] = lambda: None
 
     @property
     def running(self) -> bool:
@@ -346,8 +442,8 @@ class WayBack:
     async def next(self) -> Details | None:
         """None: the game is closed. Raises ConnectRefused when the player said no."""
         self.waiting = BROKEN
-        now = asyncio.get_running_loop().time
-        since = now()
+        since = last = time.monotonic()
+        hung_sec = 0.0
         while True:
             try:
                 details = await self._look(LOOK_AGAIN_SEC)
@@ -361,8 +457,21 @@ class WayBack:
                 return details
             if not self.running:
                 return None
-            if self.pid is not None and now() - since >= SETTLE_SEC:
-                self.waiting = why_not_in(await asyncio.to_thread(window_of, self.pid))
+            if self.pid is None or time.monotonic() - since < SETTLE_SEC:
+                continue
+            why = why_not_in(await asyncio.to_thread(window_of, self.pid))
+            hung = why in (BROKEN, TAKEN) and await asyncio.to_thread(is_hung, self.pid)
+            now, before = time.monotonic(), last
+            last = now
+            hung_sec = hung_sec + min(now - before, LONGEST_LOOK_SEC) if hung else 0.0
+            if hung_sec >= HUNG_SEC and self.may_end():
+                self.end()
+                return None
+            if hung:
+                why = HUNG
+                why += "，一直沒有回應就關掉它重新啟動" if self.may_end() else "。一直這樣的話，請自己關掉遊戲再開始"
+            # The other two wait for the player, who knows.
+            self.waiting = why + how_long(now - since) if hung or why in (BROKEN, TAKEN) else why
 
     def ask(self) -> None:
         """The player wants this window to be the one in charge."""

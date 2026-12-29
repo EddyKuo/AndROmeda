@@ -1,4 +1,5 @@
 #include "ro/protocol.hpp"
+#include "ro/grf.hpp" // cp949_to_utf8
 #include "ro/packets_gen.hpp"
 
 #include <zlib.h>
@@ -618,7 +619,8 @@ HpInfo decode_hp_info(std::span<const std::uint8_t> p) {
 
 namespace {
 
-bool valid_utf8(std::string_view text) {
+// A last letter that is cut short counts as valid with `cut` set.
+bool valid_utf8(std::string_view text, bool cut = false) {
     for (std::size_t i = 0; i < text.size();) {
         const auto c = static_cast<unsigned char>(text[i]);
         std::size_t extra = 0;
@@ -628,7 +630,8 @@ bool valid_utf8(std::string_view text) {
         else if ((c & 0xf8) == 0xf0) extra = 3;
         else return false;
         for (std::size_t k = 1; k <= extra; ++k) {
-            if (i + k >= text.size() || (static_cast<unsigned char>(text[i + k]) & 0xc0) != 0x80) return false;
+            if (i + k >= text.size()) return cut;
+            if ((static_cast<unsigned char>(text[i + k]) & 0xc0) != 0x80) return false;
         }
         i += extra + 1;
     }
@@ -636,6 +639,18 @@ bool valid_utf8(std::string_view text) {
 }
 
 } // namespace
+
+std::string readable_text(std::string raw) {
+    if (valid_utf8(raw, true)) return raw;
+    if (auto korean = cp949_to_utf8(raw)) return std::move(*korean);
+    std::string latin;
+    for (const char c : raw) {
+        const auto b = static_cast<unsigned char>(c);
+        if (b < 0x80) latin += c;
+        else latin += {char(0xc0 | b >> 6), char(0x80 | (b & 0x3f))};
+    }
+    return latin;
+}
 
 std::string display_name(std::string_view raw) {
     std::string name(raw.substr(0, raw.find('#')));
@@ -842,12 +857,12 @@ ChatLine decode_chat(std::span<const std::uint8_t> p) {
     switch (packet_id(p)) {
     case zc_notify_chat: {
         auto in = gen::decode_as<gen::ZcNotifyChat>(p);
-        return {in.gid, std::move(in.message), 0};
+        return {in.gid, readable_text(std::move(in.message)), 0};
     }
-    case zc_notify_playerchat: return {0, gen::decode_as<gen::ZcNotifyPlayerchat>(p).message, 0};
-    case zc_broadcast: return {0, tail_text(p, 4), 0};
-    case zc_broadcast2: require_size(p, 16, "ZC_BROADCAST2"); return {0, tail_text(p, 16), u32(p, 4) & 0xffffff};
-    case zc_npc_chat: require_size(p, 12, "ZC_NPC_CHAT"); return {u32(p, 4), tail_text(p, 12), bgr_to_rgb(u32(p, 8))};
+    case zc_notify_playerchat: return {0, readable_text(gen::decode_as<gen::ZcNotifyPlayerchat>(p).message), 0};
+    case zc_broadcast: return {0, readable_text(tail_text(p, 4)), 0};
+    case zc_broadcast2: require_size(p, 16, "ZC_BROADCAST2"); return {0, readable_text(tail_text(p, 16)), u32(p, 4) & 0xffffff};
+    case zc_npc_chat: require_size(p, 12, "ZC_NPC_CHAT"); return {u32(p, 4), readable_text(tail_text(p, 12)), bgr_to_rgb(u32(p, 8))};
     default: throw ProtocolError(std::format("0x{:04x} is not a chat packet", packet_id(p)));
     }
 }
@@ -1240,7 +1255,9 @@ VendList decode_vend_list(std::span<const std::uint8_t> p) {
         VendItem item{u16(p, at + 6), u16(p, at + 4), u32(p, at), u32(p, at + 9), p[at + 8], p[at + 62],
                       p[at + 13] != 0};
         for (std::size_t c = 0; c < 4; ++c) item.cards[c] = u32(p, at + 15 + 4 * c);
-        for (std::size_t o = 0; o < 5; ++o) item.options += u16(p, at + 31 + 5 * o) != 0;
+        for (std::size_t o = 0; o < item.options.size(); ++o) {
+            item.options[o] = {std::int16_t(u16(p, at + 31 + 5 * o)), std::int16_t(u16(p, at + 33 + 5 * o)), p[at + 35 + 5 * o]};
+        }
         item.grade = p[at + 63];
         list.items.push_back(item);
     }
@@ -1625,7 +1642,7 @@ NpcDialog decode_npc_dialog(std::span<const std::uint8_t> p) {
     using Kind = NpcDialog::Kind;
     require_size(p, 6, "NPC dialog");
     switch (packet_id(p)) {
-    case zc_say_dialog: require_size(p, 8, "ZC_SAY_DIALOG"); return {Kind::say, u32(p, 4), tail_text(p, 8), {}};
+    case zc_say_dialog: require_size(p, 8, "ZC_SAY_DIALOG"); return {Kind::say, u32(p, 4), readable_text(tail_text(p, 8)), {}};
     case zc_wait_dialog: return {Kind::next, u32(p, 2), {}, {}};
     case zc_close_dialog: return {Kind::close, u32(p, 2), {}, {}};
     case zc_open_editdlg: return {Kind::number, u32(p, 2), {}, {}};
@@ -1641,7 +1658,7 @@ NpcDialog decode_npc_dialog(std::span<const std::uint8_t> p) {
             auto option = all.substr(start, colon == std::string::npos ? std::string::npos : colon - start);
             // Scripts leave out a choice by an empty text ("a::c"). Neither shown nor counted: the answer is the number
             // among those that are there (rathena src/map/script.cpp menu_countoptions).
-            if (!option.empty()) menu.options.push_back(std::move(option));
+            if (!option.empty()) menu.options.push_back(readable_text(std::move(option)));
             if (colon == std::string::npos) break;
             start = colon + 1;
         }

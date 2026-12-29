@@ -27,7 +27,7 @@ items:
 
 順序是先看物品自己的那一行，再看分組，最後看 `@others`（雜物）或 `@equipment`（裝備）。預設值寫在 `ro_agent/presets/player.yaml`。
 
-「最多留」是倉庫加背包留幾個就夠，超過的部分會賣掉。`keep`（留在身上）和 `skip`（不撿）也可以寫，完整規則見 [265 §5.22](../../2-dev/26-agent/265-agent-control-files.md#522-itemseach-的分類哪些存哪些賣)。
+「最多留」是倉庫加背包留幾個就夠，超過的部分會賣掉。`keep`（留在身上）和 `skip`（不撿）也可以寫，完整規則見 [265 §5.23](../../2-dev/26-agent/265-agent-control-files.md#523-itemseach-的分類哪些存哪些賣)。
 
 ## 2. 怎麼判斷有沒有用
 

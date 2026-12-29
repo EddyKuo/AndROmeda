@@ -1,5 +1,7 @@
 # 342 twRO 中文：對話視窗以外的文字
 
+> 2026-12-29 補上沒有圖的 NPC、`ro_server` 程式裡的訊息和 GM 指令說明，見 [344 §5、§6](344-client-text.md)。
+
 > 2026-12-08。前三輪見 [341-twro-text.md](341-twro-text.md)，那三輪只處理 NPC 對話視窗（`mes`）、選單，以及跟 twRO 座標對得上的 NPC 與怪物名。這一輪補上伺服器送出的其他英文。
 
 ## 1. 為什麼還有英文
@@ -181,7 +183,7 @@ cp build/twro_text.tsv dist/      # cmake --install 不會複製這份表
 - **官方和慣用不同，兩種都還在用**：Ebel（艾貝爾／官方艾貝樂）、Vincent（文森特／官方賓珊特）、Minstrel（舊的搞笑藝人／三轉的宮廷樂師）。
 - **泛稱刻意保留多種寫法**，因為 twRO 自己的 NPC 表就不一致：Guard 警衛／警備兵／守衛、Tourist 旅行家／觀光客／旅客。
 - **可能是不同人物、沒有合併**：Allen 艾倫／亞倫、Margaret 瑪格麗特／瑪格蕾、Louis 路易斯／路易。
-- **`Bingo` 保留英文**：`hugel_bingo.txt:472` 比對玩家輸入的 `"Bingo"`，玩家必須打英文。
+- **`Bingo` 是「賓果」，`BINGO` 是「賓果連線」**：`hugel_bingo.txt:472` 比對玩家打的 `"Bingo"`，另一個活動比對 `"BINGO"`。client 會把中文換回英文，兩個中文要分得開（[341](341-twro-text.md)「玩家要打字回答的地方」）。
 
 ## 7. 跟伺服器的關係，以及其他做法
 
@@ -202,6 +204,8 @@ cp build/twro_text.tsv dist/      # cmake --install 不會複製這份表
 這個專案選 client 端做，是為了不改 rathena、保持跟上游同步，而且 twRO 的官方名稱表（`navi_*_tw.lub`、`mapnametable.txt`）本來就在 client 的 GRF 裡。
 
 ## 8. 覆蓋率與查漏紀錄
+
+> 這一節的 0 只代表「寫在 `mes` 後面的字都有對應的列」，不代表畫面上沒有英文。後來又找到兩批漏的，見 §9 和 §10。
 
 **靜態統計**（2026-12-08，`twro_text_gaps.py --mapnames build/twro_gaps/mapnametable.txt`）：伺服器載入的 837 個腳本裡，以下全部是 0。
 
@@ -282,3 +286,32 @@ python tools/twro_text/twro_text_parts.py --rathena upstream/rathena --custom se
 ```
 
 `parts.tsv` 只列表裡沒有的片段。翻好後加進 `tables/zz_parts.tsv`，再照 §5 重建。
+
+## 10. 每一句都拿去查一次表（2026-12-29）
+
+使用者要求「有沒有翻譯到的英文也都翻譯完成」。前面的工具都在問「這句英文有沒有列」，問不出下面這些：
+
+| 看不出來的原因 | 例子 | 修法 |
+| --- | --- | --- |
+| 函式的回傳值存進數字變數，抽取工具沒有往裡面看；也沒看 `instance_announce` | 佈告欄、副本裡的廣播，共 474 句 | `twro_text_parts.py` 兩種都看，翻在 `adven_boards.tsv`、`pieces.tsv` |
+| 有列，但是被另一列更籠統的句型先配到 | 「`{*}` is …」吃掉專門的那一句，填進去的還是英文 | `build_twro_text.py` 的 `most_words_first`：字多的句型排前面，client 用第一個配得上的 |
+| 答案先放在變數或陣列，之後才比對 | 24 個盧恩石名稱、拉赫的誓詞、五個咒語、德瓦他的許願 | 補進 `answers.tsv` |
+| 中文裡夾著沒翻的字 | 選項寫「中文（English）」、同一種怪有兩個名字 | 逐列改掉 |
+
+現在用 `twro_text_sweep.py` 檢查。它把伺服器載入的每一頁、每個選項都交給 client 自己的查表程式，再看出來的結果：
+
+```sh
+python tools/twro_text/twro_text_sweep.py --rathena upstream/rathena --table build/twro_text.tsv \
+  --replay build/ro_client/Release/ro_twro_text_replay.exe
+```
+
+大約一分鐘。2026-12-29 的結果：835 個腳本、90,096 頁、13,702 個選項、8,397 個選單。
+
+- 還是英文的有 484 行對話和 18 個選項，全部看過，都不該翻：魔怒克、史波浪壯麗、汶巴拉的虛構語言，打呼聲 `Zzz`，`500 Zeny`、`MATK+2%`、座標，密碼和咒文，GM 才看得到的變數（`dts_warper.txt`）。
+- 同一個選單裡有兩個選項顯示成一樣的字：0 個。有的話結束碼是 1，因為玩家分不出來該選哪個。
+
+改完翻譯後要做的事：
+
+1. `python tools/twro_text/twro_text_check.py tools/twro_text/tables`（ctest `ro_text_tables` 也會跑）。除了 `{*}` 和色碼，也比對標籤：`<NAVI>`、`<INFO>`、`<URL>`、`<B>`、`<FONT …>` 要和英文一樣，`<INFO>` 裡的地圖、座標、編號不能動。`<item name>` 這種要玩家自己填的字不算標籤，要翻。
+2. 重建 `twro_text.tsv`，跑一次 `twro_text_sweep.py`。
+3. 跑四支任務產生器的 `--check`：`build_agent_jobs.py`、`build_agent_eden_quests.py`、`build_agent_exp_quests.py`、`build_agent_skill_quests.py`。ro-agent 靠選項的文字認選項，而 `check_agent_data.py` 看不到 `build/` 裡的表變了。

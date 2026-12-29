@@ -12,11 +12,14 @@ from town_fakes import Town
 from ro_agent.behavior.memory import Memory
 from ro_agent.behavior.planner import RulePlanner
 from ro_agent.behavior.situation import PlanContext, Situation
-from ro_agent.behavior.town import goods, travel
+from ro_agent.behavior.town import goods, next_job, travel, why_go
+from ro_agent.config import job_quests
 from ro_agent.config.profile import LoadedProfile
 from ro_agent.engine.controller import Controller
 from ro_agent.engine.ports import Command, CommandKind
-from ro_agent.engine.types import ActionKind, Intent, Mode, RunState, SkillState, SkillTarget, SourceKind
+from ro_agent.engine.reasons import GAME_GONE
+from ro_agent.engine.types import ActionKind, Intent, Mode, RunState, SkillState, SkillTarget, SourceKind, TicketState
+from ro_agent.rules import job_tree
 from ro_agent.sources.mock_town import (
     ARROW,
     FALCHION,
@@ -37,6 +40,7 @@ from ro_agent.telemetry.format import load_recording
 from ro_agent.telemetry.recorder import JsonlRecorder, RunInfo
 from ro_agent.telemetry.replay_runner import ReplayParts, ReplayRun, Verdict
 
+PRESETS = Path(__file__).resolve().parents[3] / "presets"
 OFF = {"enabled": False}
 GUILD, PYRAMID, DOJO = "izlude_in", "moc_prydb1", "payon_in01"
 TAEKWON = 4046
@@ -145,9 +149,12 @@ class Shelf:
     def __init__(self, **profiles: LoadedProfile) -> None:
         self.profiles = {name: replace(profile, name=name) for name, profile in profiles.items()}
         self.asked: list[str | None] = []
+        self.wrong: dict[str, Exception] = {}
 
     def load(self, name: str | None) -> LoadedProfile:
         self.asked.append(name)
+        if name in self.wrong:
+            raise self.wrong[name]
         if name not in self.profiles:
             raise OSError("沒有這個檔案")
         return self.profiles[name]
@@ -167,6 +174,31 @@ async def test_a_novice_becomes_a_swordman_and_hunts_on() -> None:
     town.world.me = replace(town.world.me, job_level=10)
     await town.until(lambda: False)
     assert "Job 等級到 10" in town.why
+
+
+async def test_who_has_the_rebirth_first_in_the_plan_goes_on_from_it() -> None:
+    def reborn(world: TownWorld) -> None:
+        novice()(world)
+        world.me = replace(world.me, job_id=4001)
+
+    way = [{"to": name} for name, _ in job_tree.filled([("轉生", False), ("騎士領主", False)])]
+    town = await Town(reborn, profile=plan(*way)).begin()
+    # Of the names of the game only this one is known to the made-up guild.
+    await town.until(lambda: town.world.me.job_id in (1, 4002))
+
+
+@pytest.mark.parametrize("entry", [{"to": "盧恩龍爵"}, {"to": "盧恩龍爵", "from_job": "盧恩騎士"}])
+def test_a_third_job_without_the_rebirth_is_told_why_it_ends_there(entry: dict[str, Any]) -> None:
+    """Said was only that nothing led on from a rune knight, from which the usual way leads on; and with from_job they
+    went to the guild that takes nobody of them."""
+
+    settings = replace(plan(entry), job_quests=job_quests.read(PRESETS))
+    frame = Town(novice()).world.frame(1)
+    for job, ends in ((4054, True), (4060, False)):
+        me = replace(frame.self, job_id=job, job_name="盧恩騎士", base_level=200, job_level=70)
+        s = Situation(PlanContext(replace(frame, self=me), settings, (), Mode.ACTIVE), Memory(), (), None, True)
+        assert (next_job.ripe(s) is None) is ends
+        assert any("沒有轉生過，不能四轉" in skip.reason for skip in s.skipped) is ends
 
 
 async def test_who_is_ready_at_the_end_of_the_registration_goes_to_the_guild_at_once() -> None:
@@ -322,6 +354,44 @@ async def test_points_that_are_left_are_spent_first_however_long_it_takes(where:
     town = await Town(change, profile=plan({"to": "劍士"}, growth_plan=growth)).begin()
     await town.until(lambda: town.world.me.job_id == 1)
     assert town.state is RunState.RUNNING, town.why
+
+
+@pytest.mark.parametrize("arrived", [False, True])
+async def test_points_go_on_after_the_game_was_started_anew(arrived: bool) -> None:
+    """One order was on its way when the game went down: it was never known what became of it, and 48 points lay there
+    until the end of the night."""
+
+    def change(world: TownWorld) -> None:
+        novice()(world)
+        world.me = replace(world.me, stats={"dex": (1, 0, 2)}, status_points=9)
+        world.extras.append(Upkeep())
+        world.breaks_at = (ActionKind.ALLOCATE_STAT, "before")
+
+    growth = {"enabled": True, "stat_targets": [{"stat": "dex", "until": 9}], "skill_targets": []}
+    town = await Town(change, profile=plan(growth_plan=growth)).begin()
+    world, asked = town.world, ActionKind.ALLOCATE_STAT
+    await town.until(lambda: not world.connected)
+    if arrived:
+        world.me = replace(world.me, stats={"dex": (5, 0, 2)}, status_points=1)
+    for _ in range(50):
+        await town.controller.step()
+    # As the new game counts them, the first login has the numbers that it had in the old one.
+    world.connected = world._news = True
+    world.reconcile(asked, TicketState.UNKNOWN, GAME_GONE)
+    await town.controller.step()
+    town.go_on()
+    for _ in range(100):
+        await town.controller.step()
+    assert town.state is RunState.RUNNING and len(town.sent(asked)) == 1, "not before it is known what was lost"
+    for _ in range(300):
+        await town.controller.step()
+    assert not town.controller._book.consumption_unknown
+    assert len(town.sent(asked)) == (1 if arrived else 5)
+    # A level later there are points again.
+    world.me = replace(world.me, status_points=(world.me.status_points or 0) + 2)
+    for _ in range(50):
+        await town.controller.step()
+    assert len(town.sent(asked)) == (2 if arrived else 6)
 
 
 async def test_the_point_of_a_level_on_the_way_is_spent_beside_the_guild_master() -> None:
@@ -584,6 +654,36 @@ def test_no_wing_is_spent_in_the_town_of_the_warper() -> None:
 
 
 @pytest.mark.parametrize(
+    ("here", "goal", "wings", "zeny", "goes"),
+    [
+        ("prontera", "pay_d03_i", 0, 140_000, True),
+        ("prontera", "pay_d03_i", 1, 140_000, False),
+        ("prontera", "pay_d03_i", 0, 300, False),
+        ("prontera", "prt_fild08", 0, 140_000, False),
+        ("mjolnir_12", "pay_d03_i", 0, 140_000, False),
+    ],
+)
+def test_nobody_leaves_the_town_for_a_far_ground_without_the_wing_home(
+    here: str, goal: str, wings: int, zeny: int, goes: bool
+) -> None:
+    """Seen live: from the Eden Group straight to the haunted cave of Payon, and four minutes home on foot."""
+
+    def change(world: TownWorld) -> None:
+        world.bag = [item for item in world.bag if item.item_id != 602]
+        if wings:
+            world.give(602, wings)
+        world.me = replace(world.me, map=here, cell=(100, 100), zeny=zeny, weight=100)
+
+    items = {"supplies": {"蝴蝶翅膀": {"min": 0, "keep": 5, "buy_to": 5}}}
+    more = {"server_features": {"tw_warper": True}, "lock_map": {"map": goal, "waypoints": [[103, 63]]}}
+    settings = demo_profile(items, town_service={"save_map": TOWN, "min_zeny_reserve": 0}, **more)
+    memory, frame = Memory(), Town(change, profile=settings).world.frame(1)
+    s = Situation(PlanContext(frame, settings, (), Mode.ACTIVE), memory, (), None, True)
+    assert why_go.look(s, on_ground=False) is None
+    assert (memory.town.trip is not None and memory.town.trip.code == why_go.NO_WING) is goes
+
+
+@pytest.mark.parametrize(
     ("here", "goal", "to"),
     [("gef_fild07", "pay_dun00", "prt_fild08"), ("mjolnir_12", "mjolnir_05", "mjolnir_05")],
 )
@@ -620,6 +720,6 @@ def test_the_wait_for_the_wing_is_longer_when_most_of_it_is_there(zeny: int, min
     )
     memory, frame = Memory(), Town(change, profile=settings).world.frame(1)
     s = Situation(PlanContext(frame, settings, (), Mode.ACTIVE), memory, (), None, True)
-    goods.brings_money(s)
+    why_go.brings_money(s)
     memory.town.ripe_ms = s.now - minutes * 60_000
     assert goods.guild_is_far(s) is waits

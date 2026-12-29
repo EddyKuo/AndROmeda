@@ -1,6 +1,7 @@
 // Draw phases 7, 8, 10-12: weather and screen effects, names over heads, HUD, FPS, cursor.
 // Moved out of main.cpp run() (refactor stages A and D).
 #include "app/client_app.hpp"
+#include "locale/server_words.hpp"
 #include "world/scene_ticks.hpp"
 #include "render/plugin_overlay_draw.hpp"
 #include "skills/status_icons.hpp"
@@ -196,7 +197,7 @@ void ClientApp::render_labels() {
                 if (const auto info = online->name_info.find(board.id); info != online->name_info.end()) {
                     if (!info->second.guild.empty()) {
                         guild_line = info->second.guild +
-                                     (info->second.position.empty() ? "" : " [" + info->second.position + "]");
+                                     (info->second.position.empty() ? "" : " [" + server_words::guild_position(info->second.position) + "]");
                     }
                 } else if (board.self && online->guild.id) {
                     guild_line = online->guild.name;
@@ -483,7 +484,7 @@ void ClientApp::render_hud() {
             char line[160];
             std::snprintf(line, sizeof line, "%s  (%u, %u)", world.name.c_str(), hero.cell.x, hero.cell.y);
             lines.push_back({line, true});
-            std::snprintf(line, sizeof line, "%.0f FPS  ·  %zu draw calls", fps_shown,
+            std::snprintf(line, sizeof line, "%.0f FPS  ·  繪製 %zu 次", fps_shown,
                           world.renderer->stats().draw_calls);
             lines.push_back({line});
             world.renderer->draw_overlay(session_hud.image(*hud_text, lines), 8, 8, width, height);

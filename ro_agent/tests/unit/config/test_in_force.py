@@ -72,7 +72,7 @@ def test_the_check_and_the_console_show_them(tmp_path: Path) -> None:
     first = setting_rows(profile)[0]
     assert first.path[0] == "自動使用" and all(row.path for row in setting_rows(profile))
     shown = [row for row in setting_rows(profile) if row.path[0] == "自動使用"]
-    assert any("use: 紅色藥水" in row.value and row.source is not None for row in shown)
+    assert any("用紅色藥水" in row.value and "use: 紅色藥水" in row.about and row.source is not None for row in shown)
 
 
 def test_the_list_for_the_players_folder_is_up_to_date() -> None:

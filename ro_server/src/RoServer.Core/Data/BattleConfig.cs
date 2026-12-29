@@ -37,11 +37,28 @@ public sealed class BattleConfig
         ("hom_delay_reset_vaporize", 0), ("hom_delay_reset_warp", 0), ("alchemist_summon_setting", 12),
     ];
 
-    public static BattleConfig Load(RathenaPaths paths)
+    /// <summary>
+    /// ro_server's own setting, not in rathena: the drops of db/map_drops.yml in percent (Items/MobRewards.cs). rathena has no
+    /// rate for them (item_rate_* leaves them alone); 100 is rathena's behaviour, @droprate raises it with the others.
+    /// </summary>
+    public const string MapDropRate = "map_drop_rate";
+
+    /// <summary>
+    /// ro_server's own setting, not in rathena: the drops that worn items add (bAddMonsterDropItem, bAddMonsterIdDropItem,
+    /// bAddClassDropItem and the item group forms) in percent. rathena takes the rate of the script as it is (mob.cpp:3273-3312);
+    /// 100 is that, @droprate raises it with the others.
+    /// </summary>
+    public const string BonusDropRate = "bonus_drop_rate";
+
+    /// <param name="own">Values of this one server (BattleConf in conf/ro_server.json); they win over the conf files.</param>
+    public static BattleConfig Load(RathenaPaths paths, IReadOnlyDictionary<string, string>? own = null)
     {
         var c = new BattleConfig();
+        c._values[MapDropRate] = c._values[BonusDropRate] = 100;
         foreach (var (key, value) in UnlistedDefaults) c._values[key] = value;
         c.Read(paths, "conf/battle_athena.conf", 0);
+        foreach (var (key, value) in own ?? new Dictionary<string, string>())
+            if (!c.Set(key, value)) Console.Error.WriteLine($"BattleConf: unknown setting '{key}'"); // as battle_set_value's warning
         // battle_adjust_conf (battle.cpp:8966): ASPD limits are stored as amotion.
         foreach (var key in new[] { "max_aspd", "max_third_aspd", "max_extended_aspd", "max_summoner_aspd" })
             if (c._values.TryGetValue(key, out var aspd)) c._values[key] = (2000 - aspd * 10) * 2;

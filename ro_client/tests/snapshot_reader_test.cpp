@@ -13,11 +13,14 @@
 #endif
 
 #include "game_api/snapshot_reader.hpp"
+#include "locale/twro_text.hpp"
 #include "net/online.hpp"
+#include "net/online_localize.hpp"
 #include "ro/packets_gen.hpp"
 #include "ui/npc_dialog.hpp"
 #include "windows/shop_window.hpp"
 
+#include <algorithm>
 #include <chrono>
 #include <cstring>
 #include <filesystem>
@@ -652,6 +655,31 @@ int main() {
         step();
         check(reader.shop_key().empty(), "a market that closed");
         (void)game.online.shops_inv.take_outbox();
+        const auto barter = [](client::Online& online) { // row 2: 5 of 756 for one 984
+            auto open = packet(shops_inv::zc_npc_barter_market_iteminfo, 4 + 31);
+            put(open, 2, 4 + 31, 2), put(open, 4, 984, 4), put(open, 9, 0xffffffffu, 4), put(open, 13, 756, 4);
+            put(open, 17, 5, 4), put(open, 21, 200, 4), put(open, 25, 2, 4);
+            check(online.shops_inv.handle(open), "a barter shop opens");
+        };
+        barter(game.online);
+        step();
+        section = *reader.section("shop");
+        const auto row = section.value["rows"].as_array().empty() ? Json() : section.value["rows"].as_array()[0];
+        check(section.value["mode"].as_string() == "barter" && row["row"].as_number() == 2 && row["itemId"].as_number() == 984 &&
+                  row["stock"].is_null() && row["price"].as_number() == 0 && row["cost"].as_array().size() == 1 &&
+                  row["cost"].as_array()[0]["itemId"].as_number() == 756 && row["cost"].as_array()[0]["amount"].as_number() == 5,
+              "a barter shop, and what it takes");
+        check(reader.section("session")->value["blockingWindow"].as_string() == "shop", "in the way as any shop");
+        auto paid = packet(0x00ca, 3); // ZC_PC_PURCHASE_RESULT
+        paid[2] = 14;
+        game.receive(paid);
+        std::uint64_t cursor = 0;
+        const auto all = reader.feed().read(cursor);
+        const auto* told = find(all, "_buy_result");
+        check(told && told->data["code"].as_number() == 14, "the plugin's ticket hears of it too");
+        step();
+        check(reader.shop_key().empty(), "the answer closed it");
+        (void)game.online.shops_inv.take_outbox();
         {
             Game other(server);
             const auto opened = [&] {
@@ -668,6 +696,52 @@ int main() {
             const auto sent = other.online.shops_inv.take_outbox();
             check(other.online.dead() && !other.online.shops_inv.market() && sent.size() == 1 && sent[0] == Bytes{0xd8, 0x09},
                   "so does the character's death, and the server is told");
+        }
+        reader.set_context(context);
+    }
+    { // a smith's window
+        auto& online = game.online;
+        check(!reader.section("refine")->value["open"].as_bool(true), "no smith");
+        const auto open = packet(mail_refine::zc_open_refining_ui, 2);
+        check(online.mail_refine.handle(open), "it opens");
+        (void)step();
+        check(reader.section("session")->value["blockingWindow"].as_string() == "refine", "in the way of a walk");
+        auto value = reader.section("refine")->value;
+        check(value["open"].as_bool() && value["index"].is_null() && value["materials"].as_array().empty(), "nothing in it");
+        const auto gear = online.inventory().begin();
+        check(gear != online.inventory().end(), "something in the bag");
+        auto list = packet(mail_refine::zc_refining_material_list, 7 + 9);
+        put(list, 2, 7 + 9, 2), put(list, 4, gear->first, 2), list[6] = 2;
+        put(list, 7, 984, 4), list[11] = 60, put(list, 12, 2000, 4);
+        check(online.mail_refine.handle(list), "its materials");
+        const auto before = value["revision"].as_number();
+        value = reader.section("refine")->value;
+        const auto material = value["materials"].as_array().empty() ? Json() : value["materials"].as_array()[0];
+        check(value["index"].as_number() == gear->first && value["itemId"].as_number() == gear->second.item_id && value["blessing"].as_number() == 2 &&
+                  !value["cannotRefine"].as_bool(true) && value["revision"].as_number() == before + 1 && material["itemId"].as_number() == 984 &&
+                  material["chance"].as_number() == 60 && material["zeny"].as_number() == 2000,
+              "what the smith asks for");
+        auto none = packet(mail_refine::zc_refining_material_list, 7);
+        put(none, 2, 7, 2), put(none, 4, gear->first, 2);
+        check(online.mail_refine.handle(none), "an empty list");
+        value = reader.section("refine")->value;
+        check(value["cannotRefine"].as_bool() && value["index"].is_null(), "it cannot be refined any further");
+        check(online.mail_refine.handle(list), "again");
+        put(list, 4, 4000, 2);
+        check(online.mail_refine.handle(list) && reader.section("refine")->value["index"].is_null(), "a thing that broke is not in it any more");
+        online.mail_refine.refine_drop();
+        (void)online.mail_refine.take_outbox();
+        (void)step();
+        check(reader.section("session")->value["blockingWindow"].is_null(), "gone");
+        {
+            Game other(server);
+            other.enter(50, 50);
+            check(other.online.mail_refine.handle(open) && other.online.mail_refine.refine_state.open, "open there");
+            other.enter(60, 60);
+            check(!other.online.mail_refine.refine_state.open && other.online.mail_refine.take_outbox().empty(), "a map move ends it, nothing is sent");
+            check(other.online.mail_refine.handle(open), "open again");
+            other.receive(vanish(self, 1));
+            check(!other.online.mail_refine.refine_state.open && other.online.mail_refine.take_outbox().size() == 1, "death too, and the server is told");
         }
         reader.set_context(context);
     }
@@ -782,6 +856,35 @@ int main() {
         const auto me = reader.section("self");
         check(me->value["alive"].as_bool() && me->value["hp"].as_number() == 2, "the HP the server gave, not all of it");
     }
+    { // the targets of a quest: only a real one is a monster to a plugin
+        constexpr std::uint32_t quest = 3447;
+        const std::vector<std::string> names{"Poring", "pay_d03_i", "Demihuman, Medium", ""};
+        const std::size_t size = 8 + 15 + 44 * names.size();
+        auto list = packet(0x09f8, size); // ZC_ALL_QUEST_LIST3 (rathena clif_quest_send_list)
+        put(list, 2, std::uint32_t(size), 2), put(list, 4, 1, 4), put(list, 8, quest, 4), list[12] = 1;
+        put(list, 21, std::uint32_t(names.size()), 2);
+        for (std::size_t i = 0; i < names.size(); ++i) {
+            const auto at = 23 + 44 * i;
+            put(list, at, quest * 1000 + std::uint32_t(i), 4), put(list, at + 8, 1002, 4), put(list, at + 18, 100, 2);
+            text(list, at + 20, names[i]);
+        }
+        check(game.online.window_data.handle(list), "ZC_ALL_QUEST_LIST3");
+        TwroText table;
+        table.add_row("mob\t1002\t波利");
+        game.online.world_info.map_title = [](const std::string& map) { return map == "pay_d03_i" ? std::string("月夜貓的惡夢") : std::string("未知的地區"); };
+        game.online.twro_text = &table;
+        for (const char* when : {"at first", "again, as after every packet of the windows"}) {
+            client::localize_server_words(game.online);
+            (void)step();
+            const auto quests = reader.section("quests");
+            const auto& goals = quests->records.at(std::to_string(quest))["objectives"].as_array();
+            check(goals.size() == 4 && goals[0]["name"].as_string() == "波利" && goals[0]["monsterId"].as_number() == 1002, std::string("the Poring ") + when);
+            check(goals[1]["name"].as_string() == "月夜貓的惡夢" && goals[1]["monsterId"].is_null(), std::string("anything on a map ") + when);
+            check(goals[2]["name"].as_string() == "人類系、中型" && goals[2]["monsterId"].is_null(), std::string("a race and a size ") + when);
+            check(goals[3]["name"].is_null() && goals[3]["monsterId"].is_null(), std::string("nothing said ") + when);
+        }
+        game.online.twro_text = nullptr, game.online.world_info.map_title = nullptr;
+    }
     { // the link drops, another session begins
         game.online.drop_link("test");
         auto events = step();
@@ -796,6 +899,28 @@ int main() {
         next.enter(10, 10);
         (void)step();
         check(reader.section("units")->records.empty() && next.online.feed == &reader.feed(), "a clean start");
+        { // a warp with the storage open: the server closes it without a word, and drops what is asked of it then
+            const Bytes opens{0x08, 0x0b, 6, 0, 2, 0}; // ZC_INVENTORY_START, the storage
+            next.receive(opens);
+            (void)step();
+            check(next.online.storage_open() && reader.section("session")->value["blockingWindow"].as_string() == "storage", "the storage is open");
+            const auto version = next.online.storage_version();
+            std::vector<std::uint16_t> sent;
+            next.online.sent_ids = &sent;
+            std::uint64_t cursor = 0;
+            (void)reader.feed().read(cursor);
+            next.enter(20, 20);
+            next.online.sent_ids = nullptr;
+            const auto heard = reader.feed().read(cursor); // evidence for the client's own tickets
+            (void)step();
+            const auto loaded = std::ranges::find(sent, protocol::cz_notify_actorinit), closes = std::ranges::find(sent, protocol::cz_close_store);
+            check(closes != sent.end() && loaded < closes, "a server that kept it open is told, after the map is there");
+            check(!next.online.storage_open() && next.online.storage_version() != version, "closed with the map");
+            check(find(heard, "_storage_closed"), "a ticket that waits for it hears of it");
+            check(reader.section("session")->value["blockingWindow"].is_null() &&
+                      !reader.section("session")->value["storage"]["open"].as_bool(true),
+                  "and the plugins see it");
+        }
         reader.detach();
         check(!next.online.feed, "the tap is out before the session ends");
     }

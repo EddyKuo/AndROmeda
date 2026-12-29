@@ -7,8 +7,8 @@ went back to the save point after five seconds of the twenty-five.
 from __future__ import annotations
 
 from ro_agent.behavior.movement import crosses_avoid_zone, walk
-from ro_agent.behavior.sights import cell_of, friends, is_dead, is_elsewhere
 from ro_agent.behavior.situation import Halt, Hold, Outcome, Situation
+from ro_agent.engine.leader import cell_of, friends, is_dead, is_elsewhere
 from ro_agent.engine.types import Priority
 from ro_agent.rules.geometry import square_distance, towards
 from ro_agent.rules.roles import RAISERS

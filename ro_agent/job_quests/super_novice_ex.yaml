@@ -27,8 +27,12 @@ steps:
   source: supernovice_ex.txt 的 Esseray_Ex
 - when: {quest: 5092}
   do: talk
+  # 他站在主動怪中間。實測（2026-12-29，怪物數量開 3 倍）：HP 2,980 的超級初學者用走的死 4 次，走到了又在對話中死掉。
   npc: &nodor {name: 釣魚的初學者, map: beach_dun2, x: 119, y: 92, touch: false}
   nearest_town: comodo
+  fight_back: true
+  well_pct: 90
+  stock_up: true
   answers:
   - {zh: "嗯……不好意思……", en: "Hmm... 'scuse me..."}
   - {zh: "我替亞瑟雷送東西來……", en: "I have a delivery from Esseray..."}
@@ -39,6 +43,9 @@ steps:
   do: talk
   npc: *nodor
   nearest_town: comodo
+  fight_back: true
+  well_pct: 90
+  stock_up: true
   answers:
   - {zh: "你在說什麼啊？！", en: "What are you talking about?!"}
   - {zh: "有何不可？嘿嘿嘿～", en: "Why not? kehehe~"}
@@ -51,6 +58,9 @@ steps:
   do: talk
   npc: *nodor
   nearest_town: comodo
+  fight_back: true
+  well_pct: 90
+  stock_up: true
   answers:
   - {zh: "波利", en: "Poring"}
   next: {quest: 5098}
@@ -62,6 +72,9 @@ steps:
   do: talk
   npc: *nodor
   nearest_town: comodo
+  fight_back: true
+  well_pct: 90
+  stock_up: true
   answers:
   - {zh: "瘋兔", en: "Lunatic"}
   next: {quest: 5098}
@@ -73,6 +86,9 @@ steps:
   do: talk
   npc: *nodor
   nearest_town: comodo
+  fight_back: true
+  well_pct: 90
+  stock_up: true
   answers:
   - {zh: "綠棉蟲", en: "Fabre"}
   next: {quest: 5098}
@@ -84,6 +100,9 @@ steps:
   do: talk
   npc: *nodor
   nearest_town: comodo
+  fight_back: true
+  well_pct: 90
+  stock_up: true
   answers:
   - {zh: "小雞", en: "Picky"}
   next: {quest: 5098}
@@ -95,6 +114,9 @@ steps:
   do: talk
   npc: *nodor
   nearest_town: comodo
+  fight_back: true
+  well_pct: 90
+  stock_up: true
   answers:
   - {zh: "好，我看", en: "Yes, I will"}
   retry: 100           # 每次只有一成機會肯說下去
@@ -133,6 +155,9 @@ steps:
   do: talk
   npc: *nodor
   nearest_town: comodo
+  fight_back: true
+  well_pct: 90
+  stock_up: true
   answers:
   - {zh: "他看起來好餓……", en: "He seemed so hungry..."}
   - {zh: "呃……", en: "Eh....."}

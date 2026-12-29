@@ -353,7 +353,7 @@ public static class Cart
 
     /// <summary>
     /// clif_parse_MoveToKafraFromCart + storage_storageaddfromcart: cartClientIndex is the cart index + 2. The storage
-    /// must be open (storage_flag 1; guild and premium storages are not ported). Written with the player at once.
+    /// must be open (storage_flag 1; the guild storage does not take from the cart, premium storages are not ported). Written with the player at once.
     /// </summary>
     // Ported from rathena src/map/clif.cpp:13672-13696 and src/map/storage.cpp:394-422 (commit 1c33058), GPL-3.0
     public static void ToStorage(GameWorld world, Player p, int cartClientIndex, int amount)

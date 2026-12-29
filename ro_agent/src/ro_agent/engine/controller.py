@@ -8,23 +8,18 @@ from __future__ import annotations
 
 import asyncio
 import re
-from collections import deque
-from collections.abc import Awaitable, Callable, Sequence
+from collections.abc import Awaitable, Callable
 from dataclasses import replace
-from functools import partial
 from typing import Protocol, runtime_checkable
 
-from ro_agent.behavior.respawn import gets_up
-from ro_agent.behavior.sights import LEADER_LOST, Leaderless
-from ro_agent.config.profile import ConfigError, LoadedProfile
-from ro_agent.config.routes import MARK
+from ro_agent.config.models import Safety
+from ro_agent.config.profile import LoadedProfile
 from ro_agent.engine import events
 from ro_agent.engine.clock import Clock
-from ro_agent.engine.comeback import BY_HAND, Comeback, ended_by_player
 from ro_agent.engine.command_bus import CommandBus, closes_gate
+from ro_agent.engine.leader import LEADER_LOST
 from ro_agent.engine.play import SettingRow, Survey
 from ro_agent.engine.ports import (
-    REFUSED_BY_PLAYER,
     Command,
     CommandKind,
     Errands,
@@ -39,18 +34,14 @@ from ro_agent.engine.ports import (
     Source,
     Surveys,
 )
+from ro_agent.engine.profile_swap import DiffFunction, ProfileSwap
 from ro_agent.engine.progress import ProgressKeeper
-from ro_agent.engine.reasons import explain
+from ro_agent.engine.reasons import explain, with_names
 from ro_agent.engine.recorder import NullRecorder
-from ro_agent.engine.state_store import (
-    CONTROL_EXPIRED,
-    CONTROL_UNTOLD,
-    StateStore,
-    touched,
-    who_ended_it,
-    who_took_control,
-)
+from ro_agent.engine.resume import NOT_BY_ITSELF, Resume
+from ro_agent.engine.state_store import CONTROL_EXPIRED, CONTROL_UNTOLD, StateStore
 from ro_agent.engine.stats import StatsKeeper
+from ro_agent.engine.status import Status
 from ro_agent.engine.ticket_book import TicketBook, TicketChange
 from ro_agent.engine.types import (
     ActionKind,
@@ -63,41 +54,23 @@ from ro_agent.engine.types import (
     Ticket,
     TicketState,
 )
-from ro_agent.engine.view import ConfigDiff, DashboardView, Deed, LogLine
+from ro_agent.engine.view import DashboardView, Deed
+from ro_agent.engine.words import ACTIONS, SHIPPED, TICKETS, place
+from ro_agent.rules.error_words import error_text, fault_text
 from ro_agent.rules.resources import amount_of, item_key
-
-DiffFunction = Callable[[LoadedProfile, LoadedProfile], Sequence[ConfigDiff]]
 
 # What a line of the settings can ask for.
 _BY_RULE = (ActionKind.USE_ITEM, ActionKind.CAST_UNIT, ActionKind.CAST_GROUND, ActionKind.SET_SITTING)
-LOG_LINES = 200
 # How long each part may take to close before the shutdown goes on without it.
 CLOSE_SEC = 2.0
 # More than the recorder gives itself, so that it can still tell what is missing.
 RECORDER_CLOSE_SEC = 4.0
-# Control that ran out is asked for again at once this often within the window; then only after a wait.
-ASK_AGAIN_LIMIT, ASK_AGAIN_WINDOW_MS, ASK_AGAIN_WAIT_MS = 5, 600_000, 5_000
-# The reason for lost control comes this soon after it, or not at all.
-UNTOLD_MS = 3_000
-# With safety.keep_going: after an error of our own it goes on this long after, so many times within the span. With
-# more of them it waits longer each time, but never for good.
-MEND_MS, MEND_LIMIT, MEND_SPAN_MS, MEND_LATER_MS = 10_000, 3, 3_600_000, 300_000
+# When the next frame could not be had, it is asked for again after this.
+SOURCE_AGAIN_SEC = 1.0
 # A wait of this length is written to the log even when only the wait before it was.
 LONG_WAIT_MS = 3_000
-
-_TICKET_TEXT = {
-    TicketState.PROPOSED: "已提出",
-    TicketState.QUEUED: "已排入",
-    TicketState.APPROACHING: "接近中",
-    TicketState.SENT: "已送出",
-    TicketState.CONFIRMED: "已確認",
-    TicketState.DISPATCHED: "已派送",
-    TicketState.NO_OP: "已是目標狀態",
-    TicketState.REJECTED: "被拒絕",
-    TicketState.CANCELLED: "已取消",
-    TicketState.TIMED_OUT: "逾時，等待對帳",
-    TicketState.UNKNOWN: "結果不明，等待對帳",
-}
+# What only the player can mend is shown for so long after a decision that told it.
+STILL_SO_MS = 60_000
 
 
 @runtime_checkable
@@ -106,6 +79,11 @@ class ScenarioSource(Protocol):
 
     @property
     def scenario(self) -> str: ...
+
+    @property
+    def scenario_text(self) -> str:
+        """What it is called for a player."""
+        ...
 
     @property
     def scenarios(self) -> tuple[str, ...]: ...
@@ -149,19 +127,19 @@ class Controller:
         rows: Callable[[LoadedProfile], tuple[SettingRow, ...]] | None = None,
     ) -> None:
         self._source, self._sink, self._planner = source, sink, planner
-        self._loader = loader
         self._recorder: Recorder = recorder if recorder is not None else NullRecorder()
-        self._diff = diff
         self._clock = clock if clock is not None else source.clock
+        self._status = Status(self._recorder, self._clock.now_ms, source.clock.now_ms)
+        self._say, self._set_state = self._status.say, self._status.become
         self._local_minute = local_minute
         self._run_id, self._operations = run_id, 0
         self._force_observe = force_observe
-        self._wait_for_load = source.kind is not SourceKind.LIVE if wait_for_load is None else wait_for_load
+        waits = source.kind is not SourceKind.LIVE if wait_for_load is None else wait_for_load
+        self._swap = ProfileSwap(self._status, self._recorder, sink, loader, diff, waits)
 
         self._profile, self._profile_epoch = profile, 0
         wanted = Mode(profile.settings.config.mode) if mode is None else mode
         self._mode = Mode.OBSERVE if force_observe else wanted
-        self._state, self._reason = RunState.DISABLED, "尚未啟動"
         self._not_started: str | None = None
 
         self._bus, self._store, self._book, self._stats = CommandBus(), StateStore(), TicketBook(), StatsKeeper()
@@ -170,6 +148,11 @@ class Controller:
         self._rows = () if rows is None else rows(profile)
         self._decision: Decision | None = None
         self._said: tuple[str | None, str | None] | None = None
+        # What was not sent last, and what it waits for.
+        self._held_back: tuple[str, str] | None = None
+        # What the player alone can change, told once.
+        # What only the player can mend, and when it was last so.
+        self._loud: dict[str, int] = {}
         # The wait going on: its text without numbers, since when, and whether the log has it.
         self._wait: tuple[str | None, int, bool] = (None, 0, True)
         # Given back by the sink since the last frame: news the next frame has to carry.
@@ -177,34 +160,16 @@ class Controller:
         # Who the live frames are about, and what other characters left without a result: theirs, not this one's.
         self._character: str | None = None
         self._away: dict[str, dict[str, Ticket]] = {}
-        self._loading: tuple[Command, asyncio.Task[LoadedProfile]] | None = None
-        self._ready: LoadedProfile | None = None
-        # A command that needs the control of the game and waits for it. It counts, and is recorded, once granted.
-        self._asking: Command | None = None
-        # When the control ran out with nobody taking it, and we asked for it again by ourselves.
-        self._asked_again: list[int] = []
-        # Control went at this time and nobody has said why.
-        self._untold_at: int | None = None
-        # When to ask for it again after it ran out too often.
-        self._ask_at: int | None = None
-        # Paused because the party leader is gone; the player has not touched anything since.
-        self._leaderless: Leaderless | None = None
-        # Paused by itself, and to go on by itself (safety.keep_going).
-        self._comeback: Comeback | None = None
-        # Errors of our own after which it went on by itself.
-        self._mended: list[int] = []
-        # The command that brought ``_ready``, not recorded yet: only the game says on which frame it takes effect.
-        self._untold: Command | None = None
+        self._resume = Resume(self._status, source.kind is SourceKind.REPLAY)
         # The error that keeps the console without its numbers, once told.
         self._no_survey: str | None = None
-        # What was said of settings that have to wait.
-        self._held_told: str | None = None
-        self._config_diff: tuple[ConfigDiff, ...] = ()
-        self._config_errors: tuple[str, ...] = ()
         self._warnings = _warnings(profile)
         self._item_names: dict[int, str] = {}
-        self._log: deque[LogLine] = deque(maxlen=LOG_LINES)
         self._closed = False
+
+    @property
+    def _state(self) -> RunState:
+        return self._status.state
 
     # --- the port ------------------------------------------------------------------------------
 
@@ -235,13 +200,16 @@ class Controller:
             await self._collect_load()
             self._swap_if_free()
         except Exception as error:
+            # The frame is taken all the same, or this would go round and round without waiting for anything.
             await self._fault(error)
-            return True
         try:
             frame = await self._source.next_frame()
         except Exception as error:
             await self._fault(error)
-            return False
+            if not self._resume.mends:
+                return False
+            await asyncio.sleep(SOURCE_AGAIN_SEC)
+            return True
         if frame is None:
             if self._state in (RunState.RUNNING, RunState.PAUSED):
                 await self._stop("來源已結束")
@@ -257,16 +225,16 @@ class Controller:
         target = None
         if frame is not None and decision is not None and decision.target_key is not None:
             target = next((unit for unit in frame.units if unit.key == decision.target_key), None)
-        held = None
-        if self._ready is not None:
-            held = self._why_held()
+        held = self._swap.held(self._book)
         view = DashboardView(
             source=self._source.kind,
             mode=self._mode,
             run_state=self._state,
-            state_reason=self._reason,
+            state_reason=self._status.reason,
             profile_name=self._profile.name,
+            profile_text=self._profile.title,
             scenario=self._source.scenario if isinstance(self._source, ScenarioSource) else None,
+            scenario_text=self._source.scenario_text if isinstance(self._source, ScenarioSource) else "",
             connected=frame is not None and frame.connected,
             lease=self._sink.lease if isinstance(self._sink, LeasedSink) else "無",
             data_age_ms=None if frame is None else max(0, self._clock.now_ms() - frame.observed_ms),
@@ -276,12 +244,13 @@ class Controller:
             open_tickets=self._book.open,
             recent_tickets=self._book.recent,
             frame_index=None if frame is None else frame.index,
-            log=tuple(self._log),
-            config_diff=self._config_diff,
-            config_errors=self._config_errors,
+            log=self._status.log,
+            config_diff=self._swap.diff,
+            config_errors=self._swap.errors,
             config_warnings=self._warnings if held is None else (held, *self._warnings),
             config_held=held,
-            coming_back=self._comeback is not None or self._ask_at is not None or self._leaderless is not None,
+            to_do=self._to_do(decision),
+            coming_back=self._resume.waits,
             errand=planner.errand if self._state is RunState.RUNNING and isinstance(planner, Errands) else None,
             item_names=dict(self._item_names),
             play=self._progress.play,
@@ -291,24 +260,29 @@ class Controller:
             return view
         return replace(view, self=frame.self, epochs=frame.epochs, ammo_count=_ammo(frame))
 
+    def _to_do(self, decision: Decision | None) -> tuple[str, ...]:
+        """Not each decision comes to a rule: what one of the last minute has told still holds."""
+        if decision is None or self._state is not RunState.RUNNING:
+            return ()
+        return tuple(reason for reason, at in self._loud.items() if decision.now_ms - at <= STILL_SO_MS)
+
     async def shutdown(self) -> None:
         if self._closed:
             return
         self._closed = True
-        if self._loading is not None:
-            self._loading[1].cancel()
-            self._loading = None
+        self._swap.close()
         try:
             while (command := self._bus.take()) is not None:
                 if closes_gate(command):
                     self._recorder.command(command, self._store.next_index)
             await self._stop("程式關閉")
         except Exception as error:
-            self._say("錯誤", f"停止時出錯（{type(error).__name__}）")
+            self._say("錯誤", f"停止時出錯：{fault_text(error)}")
         await self._release()
         await self._quietly("關閉來源", self._source.close())
         await self._quietly("關閉紀錄", self._recorder.close(), RECORDER_CLOSE_SEC)
-        self._state, self._reason = RunState.DISABLED, "已關閉"
+        self._status.state = RunState.DISABLED
+        self._status.because("已關閉")
 
     # --- commands ------------------------------------------------------------------------------
 
@@ -316,31 +290,19 @@ class Controller:
         while (command := self._bus.take()) is not None:
             # As if each came in a step of its own: a replay gets those of several steps all at once.
             self._swap_if_free()
-            # Whatever the player wants now counts more than why control was lost.
-            if self._leaderless is not None and closes_gate(command):
-                self._say("狀態", "不再等隊長回來")
-            settings = command.kind in (CommandKind.RELOAD, CommandKind.SELECT_PROFILE)
-            if not settings:
-                # Other settings are no word about going on: with them alone it would stand there for good.
-                self._untold_at = self._ask_at = self._leaderless = None
-            if self._comeback is not None and not settings:
-                self._comeback = None
-                if closes_gate(command) and self._state in (RunState.PAUSED, RunState.READY):
-                    self._reason = "使用者暫停"
-                    self._say("狀態", "不會自動繼續，請按開始")
-            if settings:
-                # Recorded when the load is done: that is the frame it takes effect on.
+            self._resume.heard(command)
+            if command.kind in (CommandKind.RELOAD, CommandKind.SELECT_PROFILE):
                 await self._begin_load(command)
                 continue
-            if closes_gate(command) and self._asking is not None:
-                self._asking = None
+            if closes_gate(command) and self._resume.asking is not None:
+                self._resume.asking = None
                 await self._release()
                 self._say("狀態", "不再等待授權")
             if self._needs_lease(command):
-                if self._asking is not None:
+                if self._resume.asking is not None:
                     # Pressed again: the player may have closed the game's question, so it is put anew.
                     await self._release()
-                self._asking = command
+                self._resume.asking = command
                 self._say("狀態", "等待授權")
                 await self._follow_lease()
                 continue
@@ -379,25 +341,21 @@ class Controller:
         )
 
     async def _follow_lease(self) -> None:
-        command, sink = self._asking, self._sink
+        command, sink = self._resume.asking, self._sink
         if command is None or not isinstance(sink, LeasedSink):
             return
+        if (fitted := sink.fitted(self._profile)) is not self._profile:
+            self._use_at_once(fitted)
         answer = sink.ask(self._profile)
         if answer.grant is Grant.WAITING:
             if self._state is not RunState.RUNNING:
-                self._reason = answer.reason
+                self._status.because(answer.reason)
             return
-        self._asking = None
+        self._resume.asking = None
         if answer.grant is Grant.REFUSED:
-            if self._comeback is not None:
-                if answer.reason == REFUSED_BY_PLAYER:
-                    self._comeback = None
-                else:
-                    self._comeback.refused()
-            elif answer.reason != REFUSED_BY_PLAYER:
-                self._try_later(command)
+            self._resume.refused(command, answer.reason, self._store.frame, self._safety)
             if self._state is not RunState.RUNNING:
-                self._reason = f"不能開始：{answer.reason}"
+                self._status.because(f"不能開始：{answer.reason}")
             kept = "，維持觀察" if command.kind is CommandKind.SET_MODE else "，沒有開始"
             self._say("狀態", f"沒有取得控制權：{answer.reason}{kept}")
             return
@@ -411,110 +369,36 @@ class Controller:
         else:
             self._go_active()
 
-    def _try_later(self, command: Command) -> None:
-        """Our own wish to begin or go on was refused, by a game that was busy or gone for a moment. It is put again,
-        less and less often. What a person has asked for is answered once."""
-        frame, safety = self._store.frame, self._profile.settings.config.safety
-        ours = command.kind is CommandKind.START and command.origin == "system"
-        if ours and safety.keep_going and frame is not None and self._state in (RunState.PAUSED, RunState.READY):
-            hand = safety.resume_after_sec * 1000
-            self._comeback = Comeback(CONTROL_EXPIRED, None, ASK_AGAIN_WAIT_MS, hand, frame.self.name)
-
-    async def _see_the_player_end_it(self, frame: Frame) -> None:
-        """Pressed while we were about to go on by ourselves: that is over."""
-        asking = self._asking is not None and self._asking.origin == "system"
-        paused = self._state in (RunState.PAUSED, RunState.READY)
-        if paused and (asking or self._ask_at is not None) and ended_by_player(frame):
-            self._asking = self._ask_at = self._comeback = None
+    async def _look_for_a_way_on(self, frame: Frame) -> None:
+        """Nothing runs. Each of these may change what the next one sees."""
+        resume = self._resume
+        if resume.ended(frame):
             await self._release()
-            self._say("狀態", "不會自動繼續，請按開始")
+            self._say("狀態", NOT_BY_ITSELF)
+        if resume.ran_out(frame, self._safety):
+            self._ask_again(frame.now_ms)
+        if resume.leader_is_back(frame, self._profile, self._store.why_not_start() is None):
+            self._go_on()
+        resume.leave_it_to_the_player(frame, self._safety)
+        if resume.has_passed(frame, self._rises):
+            self._go_on()
+            resume.tried()
+        if resume.is_due(frame.now_ms):
+            resume.asking = Command(CommandKind.START, origin="system")
 
-    def _ask_again(self, now_ms: int) -> None:
-        """The player's yes still counts, nobody touched the game: go on, after a while if it happens again and again.
-
-        A replay gets the command that this ends in, as one that anybody gave.
-        """
-        if not isinstance(self._sink, LeasedSink):
-            return
-        self._asked_again = [at for at in self._asked_again if now_ms - at < ASK_AGAIN_WINDOW_MS]
-        again = Command(CommandKind.START, origin="system")
-        if not self._needs_lease(again):
-            return
-        often = len(self._asked_again) >= ASK_AGAIN_LIMIT
-        self._asked_again.append(now_ms)
-        if often:
-            # Never for good: a character that is left standing in a field dies there.
-            self._ask_at = now_ms + ASK_AGAIN_WAIT_MS
-            wait = ASK_AGAIN_WAIT_MS // 1000
-            self._say("狀態", f"控制權一直逾時，{wait} 秒後再繼續：電腦可能太忙，關掉一些程式會比較順")
-            return
-        self._asking = again
-        self._say("狀態", "電腦剛才太忙，重新取得控制權後自動繼續")
-
-    def _look_for_leader(self, frame: Frame) -> None:
-        """The leader is back: go on as if the player had pressed start, unless the player did anything meanwhile."""
-        if self._leaderless is None or self._source.kind is SourceKind.REPLAY:
-            # A replay has the start that came of it among its commands.
-            return
-        if self._state is not RunState.PAUSED or touched(frame):
-            self._leaderless = None
-            if self._state is RunState.PAUSED:
-                self._mean_to_come_back(BY_HAND)
-            if self._state is RunState.PAUSED and self._comeback is None:
-                self._say("狀態", "你動過角色了，隊長回來也不會自動繼續，請按開始")
-        elif self._leaderless.back(frame, self._profile) and self._store.why_not_start() is None:
-            self._leaderless = None
-            self._say("狀態", "隊長回來了，自動繼續")
-            again = Command(CommandKind.START, origin="system")
-            if self._needs_lease(again):
-                self._asking = again
-            else:
-                self._recorder.command(again, self._store.next_index)
-                self._start_run()
-
-    def _come_back(self, frame: Frame) -> None:
-        """What made us pause has passed: go on as if the player had pressed start."""
-        back = self._comeback
-        if back is None or self._asking is not None or self._state in (RunState.DISABLED, RunState.RUNNING):
-            return
-        go = back.see(frame, self._rises)
-        if go is None:
-            self._comeback = None
-            if (ended := who_ended_it(frame)) is not None:
-                self._set_state(RunState.PAUSED, ended.reason)
-            self._say("狀態", "不會自動繼續，請按開始")
-            return
-        if not go:
-            told, seconds = self._reason.partition("｜")[0], back.seconds(frame.now_ms)
-            # In steps, or the picture in the game would change with every second.
-            self._reason = told if seconds is None else f"{told}｜{-(-seconds // 5) * 5} 秒內沒有狀況就自動繼續"
-            return
-        self._say("狀態", "自動繼續")
-        if self._state is RunState.FAULTED:
-            self._set_state(RunState.PAUSED, "內部錯誤後重新開始")
+    def _go_on(self) -> None:
+        """As if the player had pressed start."""
         again = Command(CommandKind.START, origin="system")
         if self._needs_lease(again):
-            self._asking = again
+            self._resume.asking = again
             return
         self._recorder.command(again, self._store.next_index)
         self._start_run()
-        if self._comeback is not None:
-            self._comeback.refused()
 
-    def _hear_why(self, frame: Frame) -> None:
-        """What took our control may be told only after we have stopped."""
-        if self._untold_at is None:
-            return
-        if self._state is not RunState.PAUSED or frame.now_ms - self._untold_at > UNTOLD_MS:
-            self._untold_at = None
-        elif (taken := who_took_control(frame)) is not None:
-            self._untold_at = None
-            self._set_state(RunState.PAUSED, taken.reason)
-            if self._comeback is not None:
-                safety = self._profile.settings.config.safety
-                self._comeback = Comeback.after(taken.code, frame, safety.resume_after_sec)
-            if taken.code == CONTROL_EXPIRED:
-                self._ask_again(frame.now_ms)
+    def _ask_again(self, now_ms: int) -> None:
+        again = Command(CommandKind.START, origin="system")
+        if self._needs_lease(again):
+            self._resume.ask_again(again, now_ms)
 
     def _go_active(self) -> None:
         self._mode = Mode.ACTIVE
@@ -526,10 +410,13 @@ class Controller:
         return "先按停止重置錯誤" if self._state is RunState.FAULTED else self._store.why_not_start(self._rises)
 
     @property
+    def _safety(self) -> Safety:
+        return self._profile.settings.config.safety
+
+    @property
     def _rises(self) -> bool:
         """A character that lies on the ground can be started: the run brings it back to the save point."""
-        safety = self._profile.settings.config.safety
-        return safety.keep_going and gets_up(safety)
+        return self._safety.keep_going and self._safety.gets_up
 
     def _start_run(self, shown: bool = False) -> None:
         if self._state is RunState.RUNNING:
@@ -537,13 +424,14 @@ class Controller:
         why_not = self._why_not_start()
         if why_not is not None:
             if shown and self._state is not RunState.FAULTED:
-                self._reason = f"不能開始：{why_not}"
+                self._status.because(f"不能開始：{why_not}")
             # Asked again every few seconds while a start is wanted: say it once.
             if self._not_started != why_not:
                 self._not_started = why_not
                 self._say("狀態", f"不能開始：{why_not}")
             return
-        self._not_started = self._comeback = None
+        self._not_started = None
+        self._resume.forget()
         now = None if self._store.frame is None else self._store.frame.now_ms
         resumed = self._state is RunState.PAUSED
         if resumed:
@@ -556,7 +444,7 @@ class Controller:
         self._set_state(RunState.RUNNING, "繼續" if resumed else "開始")
 
     async def _pause(self, code: str, reason: str) -> None:
-        self._untold_at = self._ask_at = self._leaderless = self._comeback = None
+        self._resume.forget()
         self._halt_play(code)
         self._set_state(RunState.PAUSED, reason)
         await self._release()
@@ -595,7 +483,7 @@ class Controller:
             self._go_active()
             return
         self._mode = mode
-        self._say("狀態", "切換為觀察，停止派送")
+        self._say("狀態", "切換為觀察，只看不操作")
         await self._release()
         if isinstance(self._sink, LeasedSink):
             await self._quietly("通知遊戲改為觀察", self._sink.observe())
@@ -617,19 +505,10 @@ class Controller:
         uses_demo = self._profile is source.profile
         await self._new_world()
         source.select_scenario(name)
-        self._say("狀態", f"切換情境：{name}")
+        self._say("狀態", f"切換情境：{source.scenario_text}")
         if uses_demo and self._profile is not source.profile:
-            # Told as a command too, so that a replay asks for these settings at the same place.
-            told = Command(CommandKind.SELECT_PROFILE, source.profile.name, origin="system")
-            self._recorder.command(told, self._store.next_index)
-            self._ready = None
-            self._config_diff = self._config_errors = ()
-            self.swap_profile(source.profile)
-            if self._mode is Mode.ACTIVE:
-                # The mode stays, but in a replay these settings come in as a file would and take it down.
-                self._recorder.command(
-                    Command(CommandKind.SET_MODE, Mode.ACTIVE.value, origin="system"), self._store.next_index
-                )
+            self._swap.forget_ready()
+            self._use_at_once(source.profile)
 
     async def _follow_character(self, frame: Frame) -> None:
         """Another character has another bag, purse and open trades: nothing of the run goes on (263 §14)."""
@@ -657,10 +536,9 @@ class Controller:
             theirs = next((left for left in self._away.values() if ticket.operation_id in left), None)
             if theirs is None:
                 ours.append(ticket)
-            elif ticket.open:
+            elif theirs[ticket.operation_id].open:
+                # Its end as well, and that is the last word: whoever gave the order hears of it when they are back.
                 theirs[ticket.operation_id] = ticket
-            else:
-                del theirs[ticket.operation_id]
         return tuple(ours)
 
     async def _new_world(self, why: str = "切換情境") -> None:
@@ -674,47 +552,13 @@ class Controller:
     # --- settings ------------------------------------------------------------------------------
 
     async def _begin_load(self, command: Command) -> None:
-        if self._loader is None:
-            self._recorder.command(command, self._store.next_index)
-            self._refuse_config(("目前使用示範設定，沒有可重載的檔案",))
-            return
-        if self._loading is not None:
-            # The newest wish counts; what the older one brings is thrown away.
-            self._loading[1].add_done_callback(_ignore_result)
-        again = command.kind is CommandKind.RELOAD
-        load = partial(_load_again, self._loader) if again else self._loader.load
-        name = self._profile.name if again else command.arg
-        self._loading = command, asyncio.create_task(asyncio.to_thread(load, name))
-        if self._wait_for_load:
-            await asyncio.wait((self._loading[1],))
-            await self._collect_load()
-
-    def _is_coming(self, name: str) -> bool:
-        """The planner may say in every frame what it wants. To begin anew each time would never end."""
-        if self._loading is not None:
-            return self._loading[0].kind is CommandKind.SELECT_PROFILE and self._loading[0].arg == name
-        return self._ready is not None and self._ready.name == name
+        came = await self._swap.begin(command, self._profile.name, self._store.next_index)
+        if came is not None:
+            await self._follow_mode(*came)
 
     async def _collect_load(self) -> None:
-        if self._loading is None or not self._loading[1].done():
-            return
-        command, task = self._loading
-        self._loading = None
-        leased = isinstance(self._sink, LeasedSink)
-        if not leased or task.exception() is not None:
-            self._recorder.command(command, self._store.next_index)
-        try:
-            loaded = task.result()
-        except ConfigError as error:
-            self._refuse_config(tuple(str(problem) for problem in error.problems) or ("設定檔有錯",))
-            return
-        except Exception as error:
-            self._refuse_config((f"讀取設定失敗（{type(error).__name__}）：{error}",))
-            return
-        self._config_errors = self._config_diff = ()
-        self._ready = loaded
-        self._untold = command if leased else None
-        await self._follow_mode(command, loaded)
+        if (came := self._swap.collect(self._store.next_index)) is not None:
+            await self._follow_mode(*came)
 
     async def _follow_mode(self, command: Command, loaded: LoadedProfile) -> None:
         """Less power takes effect at once, even while the rest waits; more power is never taken from a file."""
@@ -727,64 +571,35 @@ class Controller:
         elif now is Mode.ACTIVE and self._mode is Mode.OBSERVE:
             self._say("設定", "設定檔寫的是自動操作；仍維持觀察，要另外切換")
 
-    def _refuse_config(self, errors: tuple[str, ...]) -> None:
-        self._config_errors, self._config_diff = errors, ()
-        for error in errors:
-            self._say("錯誤", error)
-        self._say("設定", "沿用原本的設定")
-
     def _swap_if_free(self) -> None:
-        if self._ready is None:
-            return
-        waiting, unknown = self._book.consumption_open, self._book.consumption_unknown
-        # What nobody knows the end of goes to the game: there the player looks and says that it is settled (266 §7).
-        if waiting > unknown or (unknown and not isinstance(self._sink, LeasedSink)):
-            return self._tell_held()
-        if isinstance(self._sink, LeasedSink):
-            answer = self._sink.adopt(self._ready)
-            if answer.grant is Grant.WAITING:
-                return self._tell_held() if unknown else None
-            if self._untold is not None:
-                self._recorder.command(self._untold, self._store.next_index)
-                self._untold = None
-            if answer.grant is Grant.REFUSED:
-                self._ready = None
-                self._refuse_config((f"遊戲沒有接受新設定：{answer.reason}",))
-                return
-        old, new, self._ready = self._profile, self._ready, None
-        try:
-            self._config_diff = tuple(self._diff(old, new)) if self._diff is not None else ()
-        except Exception as error:
-            self._config_diff = ()
-            self._say("錯誤", f"比較設定時出錯（{type(error).__name__}）")
-        self.swap_profile(new)
+        if (new := self._swap.when_free(self._book, self._profile, self._store.next_index)) is not None:
+            self.swap_profile(new)
 
-    def _why_held(self) -> str:
-        waiting, unknown = self._book.consumption_open, self._book.consumption_unknown
-        if waiting > unknown or (waiting and not isinstance(self._sink, LeasedSink)):
-            return f"新設定已驗證，等 {waiting} 筆消耗結案後換版"
-        if unknown:
-            return f"新設定已驗證，有 {unknown} 筆操作結果不明：請看過背包和 Zeny，在遊戲的面板按「繼續」後換版"
-        return "新設定已驗證，等遊戲確認"
-
-    def _tell_held(self) -> None:
-        """Once for each wait: the old settings go on, and the player should not wonder why."""
-        if (why := self._why_held()) != self._held_told:
-            self._held_told = why
-            self._say("設定", why)
+    def _use_at_once(self, profile: LoadedProfile) -> None:
+        """Settings that no file was read for. Told as a command too, so that a replay asks for them at the same
+        place."""
+        told = Command(CommandKind.SELECT_PROFILE, profile.name, origin="system")
+        self._recorder.command(told, self._store.next_index)
+        self.swap_profile(profile)
+        if self._mode is Mode.ACTIVE:
+            # The mode stays, but in a replay these settings come in as a file would and take it down.
+            told = Command(CommandKind.SET_MODE, Mode.ACTIVE.value, origin="system")
+            self._recorder.command(told, self._store.next_index)
 
     def swap_profile(self, profile: LoadedProfile) -> None:
         """Use other settings from the next frame on. Only between two steps."""
         self._profile = profile
-        self._held_told = None
+        self._swap.used()
         self._profile_epoch += 1
         self._rows = () if self._list_settings is None else self._list_settings(profile)
-        self._warnings = _warnings(profile)
+        known, self._warnings = self._warnings, _warnings(profile)
         self._recorder.profile(profile, self._profile_epoch)
         self._planner.reset("profile")
-        self._say("設定", f"已套用「{profile.name}」，第 {self._profile_epoch} 版")
+        self._say("設定", f"已套用「{profile.title}」，第 {self._profile_epoch} 版")
         for warning in self._warnings:
-            self._say("設定", warning)
+            # On the way through the maps the plan changes by itself, and each has the same notes.
+            if warning not in known:
+                self._say("設定", warning)
 
     # --- a frame -------------------------------------------------------------------------------
 
@@ -808,13 +623,7 @@ class Controller:
                 self._item_names[item.item_id] = item.name
         if self._state is not RunState.RUNNING:
             self._planner.see(frame.tickets, frame.now_ms)
-            await self._see_the_player_end_it(frame)
-            self._hear_why(frame)
-            self._look_for_leader(frame)
-            self._come_back(frame)
-            if self._ask_at is not None and frame.now_ms >= self._ask_at:
-                self._ask_at = None
-                self._asking = Command(CommandKind.START, origin="system")
+            await self._look_for_a_way_on(frame)
             return
         self._stats.see(frame, self._book.open)
         context = PlanContext(
@@ -831,28 +640,30 @@ class Controller:
             decision = self._planner.plan(context)
         self._decision = decision
         self._recorder.decision(decision)
+        for operation_id, done in decision.settled:
+            closed = self._book.close(operation_id, done)
+            self._note(closed)
+            # The planner hears of it like of any other end.
+            self._fresh += [change.ticket for change in closed]
         self._tell_decision(decision)
         if decision.halt == "goal_reached":
             await self._stop(decision.reason)
         elif decision.halt is not None:
             waits = "；隊長回來就自動繼續" if decision.halt == LEADER_LOST else ""
             await self._pause(decision.halt, decision.reason + waits)
-            self._mean_to_come_back(decision.halt)
+            untold = stopped is not None and stopped.reason == CONTROL_UNTOLD
+            self._resume.stopped(decision.halt, frame, self._profile, untold)
             if decision.halt == CONTROL_EXPIRED:
                 self._ask_again(frame.now_ms)
-            elif decision.halt == LEADER_LOST:
-                self._leaderless = Leaderless.since(frame, self._profile)
-            elif stopped is not None and stopped.reason == CONTROL_UNTOLD:
-                self._untold_at = frame.now_ms
         elif decision.intent is not None:
             await self._submit(decision.intent)
         elif (
             decision.profile is not None
             and self._source.kind is not SourceKind.REPLAY
-            and not self._is_coming(decision.profile)
+            and not self._swap.is_coming(decision.profile)
         ):
             # Recorded as a command, which is how a replay gets it.
-            self._say("設定", f"改用方案「{decision.profile}」")
+            self._say("設定", f"改用方案「{self._profile.title_of(decision.profile)}」")
             await self._begin_load(Command(CommandKind.SELECT_PROFILE, decision.profile, origin="system"))
 
     def _survey(self, frame: Frame) -> None:
@@ -865,16 +676,11 @@ class Controller:
         try:
             survey = planner.survey(context, running)
         except Exception as error:
-            survey, why = Survey(), type(error).__name__
+            survey, why = Survey(), fault_text(error)
             if why != self._no_survey:
                 self._no_survey = why
                 self._say("錯誤", f"畫面上的循環和補給算不出來（{why}），不影響執行")
         self._progress.see(frame, running, self._stats.summary(), counters, survey)
-
-    def _mean_to_come_back(self, code: str) -> None:
-        safety, frame = self._profile.settings.config.safety, self._store.frame
-        if safety.keep_going and frame is not None and self._source.kind is not SourceKind.REPLAY:
-            self._comeback = Comeback.after(code, frame, safety.resume_after_sec)
 
     def _complete(self, frame: Frame) -> Frame:
         """Add what only we know, so that a recorded frame holds all that the decision was made from."""
@@ -906,8 +712,12 @@ class Controller:
             return
         blocking = self._book.blocked(intent)
         if blocking is not None:
+            if (told := (intent.label, blocking.operation_id)) == self._held_back:
+                # Wanted anew in each frame: told once, or nothing else would be left of the log.
+                return
+            self._held_back = told
             deed = Deed(intent.label, intent.kind, why="等上一個動作有結果")
-            self._say("票據", f"{intent.label}：等 {blocking.operation_id} 結案，先不送", deed)
+            self._say("動作", f"{intent.label}：先等上一個動作（{ACTIONS[blocking.kind]}）有結果", deed)
             return
         self._operations += 1
         operation_id = f"{self._run_id}-{self._operations:04d}"
@@ -916,13 +726,13 @@ class Controller:
         except BaseException as error:
             # It may have gone out. The lock stays, whoever goes on: nothing is paid twice (266 §7.4).
             now = 0 if self._store.frame is None else self._store.frame.now_ms
-            why = f"送出時出錯（{type(error).__name__}）"
+            why = f"送出時出錯：{fault_text(error)}"
             lost = Ticket(operation_id, "", intent.kind, TicketState.UNKNOWN, dict(intent.args), now, now, reason=why)
             self._take_in(operation_id, intent, lost)
             if not isinstance(error, Exception):
                 raise
-            await self._pause("unknown_result", f"{intent.label}{why}，結果不明")
-            self._mean_to_come_back("unknown_result")
+            await self._pause("unknown_result", f"{intent.label}{why}。不知道有沒有成功")
+            self._resume.stopped("unknown_result", self._store.frame, self._profile)
             return
         self._take_in(operation_id, intent, ticket)
 
@@ -938,16 +748,21 @@ class Controller:
             self._stats.ticket(change)
             ticket = change.ticket
             self._progress.ticket(ticket)
-            because = (explain(ticket.reason) or "") if ticket.reason else ""
+            because = with_names(explain(ticket.reason) or "", self._item_name) if ticket.reason else ""
             why = f"（{because}）" if ticket.reason else ""
-            what = label or _KIND_TEXT[ticket.kind]
+            what = label or ACTIONS[ticket.kind]
             deed = Deed(what, ticket.kind, ticket.operation_id, ticket.state, because)
-            self._say("票據", f"{ticket.operation_id} {what}：{_TICKET_TEXT[ticket.state]}{why}", deed)
+            self._say("動作", f"{what}：{TICKETS[ticket.state]}{why}", deed)
+
+    def _item_name(self, item_id: int) -> str:
+        return self._profile.names.label("item", item_id)
 
     def _tell_events(self, frame: Frame) -> None:
         for event in frame.events:
             if (taken := events.hit_on_us(event)) > 0:
-                self._say("事件", f"受到 {taken} 傷害，HP {'未知' if frame.self.hp is None else frame.self.hp}")
+                self._say(
+                    "事件", f"受到 {taken:,} 傷害，HP {'未知' if frame.self.hp is None else f'{frame.self.hp:,}'}"
+                )
             elif event.type == events.TAKEOVER:
                 self._say("事件", "玩家手動操作")
             elif events.our_death(event):
@@ -957,6 +772,11 @@ class Controller:
 
     def _tell_decision(self, decision: Decision) -> None:
         """Once per change: numbers that move every frame would push everything else out of the log."""
+        for rule in decision.skipped:
+            if rule.loud and rule.reason not in self._loud:
+                self._say("設定", f"{rule.label}：{rule.reason}")
+            if rule.loud:
+                self._loud[rule.reason] = decision.now_ms
         said = (decision.intent.label if decision.intent else None, decision.halt)
         wait = None if decision.intent else re.sub(r"\d+", "", decision.reason)
         if wait != self._wait[0]:
@@ -976,37 +796,23 @@ class Controller:
         else:
             self._say("決策", decision.reason)
 
-    def _say(self, category: str, text: str, deed: Deed | None = None) -> None:
-        self._log.append(LogLine(self._clock.now_ms(), category, text, deed))
-
-    def _set_state(self, state: RunState, reason: str) -> None:
-        self._state, self._reason = state, reason
-        self._say("狀態", f"{_STATE_TEXT[state]}：{reason}")
-        self._recorder.state(state, reason, self._source.clock.now_ms())
-
     async def _fault(self, error: Exception) -> None:
         """Something of ours broke. Nothing more is sent until a person resets it with STOP."""
-        self._state, self._reason = RunState.FAULTED, f"內部錯誤（{type(error).__name__}）：{error}"
-        self._say("錯誤", self._reason)
+        text = fault_text(error)
+        if self._state is RunState.FAULTED and self._status.reason.startswith(text):
+            # In every frame again: told once, and the wait does not begin anew each time.
+            return
+        self._status.state = RunState.FAULTED
+        self._status.because(text)
+        self._say("錯誤", text)
         try:
             self._halt_play("fault")
-            self._recorder.state(self._state, self._reason, self._source.clock.now_ms())
+            self._status.record()
         except Exception as second:
             # The recorder or planner may be what broke.
-            self._say("錯誤", f"收尾時又出錯（{type(second).__name__}）")
+            self._say("錯誤", f"收尾時又出錯：{fault_text(second)}")
         await self._release()
-        self._comeback = self._after_fault()
-
-    def _after_fault(self) -> Comeback | None:
-        safety, frame, now = self._profile.settings.config.safety, self._store.frame, self._source.clock.now_ms()
-        self._mended = [at for at in self._mended if now - at < MEND_SPAN_MS]
-        if not safety.keep_going or self._source.kind is SourceKind.REPLAY:
-            return None
-        often = len(self._mended) >= MEND_LIMIT
-        if not often:
-            self._mended.append(now)
-        name = None if frame is None else frame.self.name
-        return Comeback("fault", None, MEND_LATER_MS if often else MEND_MS, safety.resume_after_sec * 1000, name)
+        self._resume.broke(self._source.clock.now_ms(), self._store.frame, self._safety)
 
     async def _quietly(self, what: str, work: Awaitable[None], limit: float = CLOSE_SEC) -> None:
         """Closing goes on whatever one part does, but the failure is shown."""
@@ -1014,80 +820,12 @@ class Controller:
             async with asyncio.timeout(limit):
                 await work
         except Exception as error:
-            self._say("錯誤", f"{what}失敗（{type(error).__name__}）")
-
-
-_STATE_TEXT = {
-    RunState.DISABLED: "未啟用",
-    RunState.READY: "就緒",
-    RunState.RUNNING: "執行中",
-    RunState.PAUSED: "已暫停",
-    RunState.RECOVERING: "脫困中",
-    RunState.STOPPING: "停止中",
-    RunState.FAULTED: "錯誤",
-}
-_KIND_TEXT = {
-    ActionKind.MOVE_TO: "移動",
-    ActionKind.ATTACK: "普攻",
-    ActionKind.STOP_ATTACK: "停止攻擊",
-    ActionKind.CAST_UNIT: "施法",
-    ActionKind.CAST_GROUND: "地面施法",
-    ActionKind.USE_ITEM: "使用道具",
-    ActionKind.PICK_UP: "撿物",
-    ActionKind.SET_SITTING: "坐下或起身",
-    ActionKind.EQUIP_AMMO: "換彈藥",
-    ActionKind.EQUIP: "穿上裝備",
-    ActionKind.UNEQUIP: "脫下裝備",
-    ActionKind.DISMOUNT: "下坐騎",
-    ActionKind.IDENTIFY: "鑑定",
-    ActionKind.PICK_CANCEL: "關閉選物品的清單",
-    ActionKind.MAKE: "製作",
-    ActionKind.MAKE_CANCEL: "關閉製作的清單",
-    ActionKind.TELEPORT: "瞬間移動",
-    ActionKind.RESPAWN: "回存檔點復活",
-    ActionKind.NAVIGATE: "導航",
-    ActionKind.CANCEL_NAVIGATION: "取消導航",
-    ActionKind.DIALOG_TALK: "和 NPC 說話",
-    ActionKind.DIALOG_NEXT: "對話下一頁",
-    ActionKind.DIALOG_CLOSE: "關閉對話",
-    ActionKind.DIALOG_CHOOSE: "選擇對話選項",
-    ActionKind.DIALOG_NUMBER: "輸入數字",
-    ActionKind.DIALOG_TEXT: "輸入文字",
-    ActionKind.ROOM_ENTER: "進入等候室",
-    ActionKind.ROOM_LEAVE: "離開聊天室",
-    ActionKind.PARTY_CREATE: "建立隊伍",
-    ActionKind.PARTY_SHARE: "設定分配方式",
-    ActionKind.PARTY_INVITE: "邀請加入隊伍",
-    ActionKind.PARTY_ANSWER: "答覆組隊邀請",
-    ActionKind.PARTY_LEAVE: "離開隊伍",
-    ActionKind.SHOP_OPEN: "開啟商店",
-    ActionKind.SHOP_BUY: "購買",
-    ActionKind.SHOP_SELL: "販售",
-    ActionKind.SHOP_CLOSE: "關閉商店",
-    ActionKind.REPAIR: "修理裝備",
-    ActionKind.STORAGE_PUT: "存倉",
-    ActionKind.STORAGE_TAKE: "領倉",
-    ActionKind.STORAGE_CLOSE: "關閉倉庫",
-    ActionKind.BANK_LOOK: "查銀行存款",
-    ActionKind.BANK_DEPOSIT: "存進銀行",
-    ActionKind.BANK_WITHDRAW: "從銀行領錢",
-    ActionKind.CART_PUT: "放進手推車",
-    ActionKind.CART_TAKE: "從手推車拿",
-    ActionKind.CART_TO_STORAGE: "手推車存倉",
-    ActionKind.STORAGE_TO_CART: "倉庫放手推車",
-    ActionKind.ALLOCATE_STAT: "配素質點",
-    ActionKind.ALLOCATE_SKILL: "配技能點",
-    ActionKind.PET_FEED: "餵寵物",
-    ActionKind.HOMUNCULUS_FEED: "餵生命體",
-    ActionKind.HOMUNCULUS_REST: "收回生命體",
-    ActionKind.MERCENARY_DISMISS: "解除傭兵契約",
-    ActionKind.COMPANION_ATTACK: "指揮夥伴攻擊",
-}
+            self._say("錯誤", f"{what}失敗：{error_text(error)}")
 
 
 def _warnings(profile: LoadedProfile) -> tuple[str, ...]:
     return tuple(
-        problem.message if problem.source is None else f"{problem.source} {problem.message}"
+        problem.message if problem.source is None else f"{place(problem.source)}：{problem.message}"
         for problem in profile.warnings
     )
 
@@ -1099,26 +837,9 @@ def _ammo(frame: Frame) -> int | None:
     return 0 if on == 0 else amount_of(frame, item_key(on))
 
 
-def _load_again(loader: ProfileLoader, name: str) -> LoadedProfile:
-    """The player may have chosen another map or route: then there is no such step any more, and the plan alone is
-    loaded. The planner takes the step from there, as at the start."""
-    try:
-        return loader.load(name)
-    except ConfigError:
-        plan, mark, _ = name.rpartition(MARK)
-        if not mark:
-            raise
-        return loader.load(plan)
-
-
-def _ignore_result(task: asyncio.Task[LoadedProfile]) -> None:
-    if not task.cancelled():
-        task.exception()
-
-
 def _line_of(intent: Intent) -> str:
     """The line of the player's own file behind an item, a skill or sitting down: that is where to change it."""
     source = intent.source
-    if source is None or intent.kind not in _BY_RULE or source.file.startswith("presets/"):
+    if source is None or intent.kind not in _BY_RULE or source.file.startswith(SHIPPED):
         return ""
-    return f"（{source.file} 第 {source.line} 行）"
+    return f"（{place(source)}）"

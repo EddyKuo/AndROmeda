@@ -34,7 +34,9 @@ def beside(memory: QuestMemory, wings: int, *, now: int = 0, elsewhere: bool = F
 
 
 def walks(memory: QuestMemory, here: str, now: int, place: Place = SHOP) -> bool:
-    step = QuestStep(When(), "talk", ((place.map, *place.cell),), town=place.map, near=(place.map, "lhz_fild01"))
+    step = QuestStep(
+        when=When(), do="talk", npcs=((place.map, *place.cell),), town=place.map, near=(place.map, "lhz_fild01")
+    )
     s = beside(memory, 0, now=now)
     return way._walks(s, step, here, place)
 
@@ -74,7 +76,9 @@ def test_from_a_field_far_off_the_wing_home_is_safer_than_the_way_on_foot(
     wings: int, elsewhere: bool, on_foot: bool
 ) -> None:
     near = ("lighthalzen", "lhz_fild01", "ein_fild03")
-    step = QuestStep(When(), "talk", ((SHOP.map, *SHOP.cell),), town=SHOP.map, near=near, far=("ein_fild03",))
+    step = QuestStep(
+        when=When(), do="talk", npcs=((SHOP.map, *SHOP.cell),), town=SHOP.map, near=near, far=("ein_fild03",)
+    )
     s = beside(QuestMemory(), wings, elsewhere=elsewhere)
     assert way._walks(s, step, "ein_fild03", SHOP) is on_foot
     assert way._walks(s, step, "lhz_fild01", SHOP)
@@ -86,7 +90,7 @@ def test_from_a_field_far_off_the_wing_home_is_safer_than_the_way_on_foot(
 def test_from_one_half_of_the_workshop_to_the_other_by_wing(cells: int | None, wings: int, turns: bool) -> None:
     """Seen live: 850 cells by way of Einbech, two fields and Einbroch, with a wing in the bag."""
     there, near = Place("ein_in01", (18, 28)), ("ein_in01", "einbech", "ein_fild09", "einbroch")
-    step = QuestStep(When(), "talk", ((there.map, *there.cell),), town="einbroch", near=near)
+    step = QuestStep(when=When(), do="talk", npcs=((there.map, *there.cell),), town="einbroch", near=near)
     args: dict[str, Any] = {"map": there.map, "x": there.cell[0], "y": there.cell[1]}
     going = Ticket("o", "t", ActionKind.NAVIGATE, TicketState.SENT, args, 0, 0)
     s = beside(QuestMemory(index=3), wings, going=going, nav=NavState(True, cells=cells))

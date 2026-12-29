@@ -33,6 +33,7 @@ struct SnapshotReader::Impl {
     [[nodiscard]] std::optional<Navigator::Walk> cells_on_foot(const Navigator& navi) const;
     [[nodiscard]] Section dialog() const;
     [[nodiscard]] Section shop() const;
+    [[nodiscard]] Section refine() const;
 
     [[nodiscard]] Json resolve_name(const Json& params, std::string& error) const;
     [[nodiscard]] Json catalog(const Json& params, std::string& error) const;

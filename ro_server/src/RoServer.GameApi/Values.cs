@@ -40,7 +40,7 @@ public sealed record PlayerDetail(
 public sealed record MonsterInfo(int UnitId, int MobId, string Name, string Map, int X, int Y, int Hp, int MaxHp, int Level, bool OneTime);
 
 /// <summary>
-/// mob_once_spawn request. Monster is a mob id, an AegisName or a name. X or Y below 0 means next to
+/// mob_once_spawn request. Monster is a mob id, an AegisName or a name, or -1 - MOBG_* for a random one of that group. X or Y below 0 means next to
 /// the subject; 0 or outside the map means a random cell. Range above 0 scatters each monster within
 /// Range cells of (X, Y) (what @monster does). Name null keeps the database name.
 /// Event is the "NPC::OnLabel" run when the monster dies (Monster.Died); Size and Ai are mob_once_spawn's (SZ_*, AI_*).

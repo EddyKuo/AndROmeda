@@ -744,9 +744,10 @@ build/ro_client/Release/ro_twro_text_replay.exe build/twro_text.tsv $work/left.t
 
 | 參數 | 作用 |
 | --- | --- |
+| `--all` | 放在最前面。每一行都寫出來，不只還有英文的 |
 | `TABLE` | `twro_text.tsv` |
 | `OUT` | 輸出檔，每行「種類、Tab、英文、Tab、畫面上顯示的文字」 |
-| `RECORDED...` | 錄下來的檔案，可給多個。每行「對話、Tab、選單」，由 ro_server 的 NPC 掃描程式寫出（環境變數 `RO_CRAWL_TEXT`） |
+| `RECORDED...` | 錄下來的檔案，可給多個。每行「對話、Tab、選單」，由 ro_server 的 NPC 掃描程式寫出（環境變數 `RO_CRAWL_TEXT`）。要檢查全部腳本，用 `tools/twro_text/twro_text_sweep.py`，它會自己產生這個檔案 |
 
 結束碼：0 跑完；2 參數不足或對照表讀不到。
 

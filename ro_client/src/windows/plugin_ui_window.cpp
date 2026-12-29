@@ -246,7 +246,7 @@ bool PluginUi::command(const std::string& line, std::string& reply) {
             if (verb == "restart") host_->start(id);
         }
     } else {
-        reply = "/plugin [list｜start 名稱｜pause 名稱｜restart 名稱｜stop [名稱]｜attach 名稱｜panel]";
+        reply = "用法：/plugin list 列出｜start 名稱 啟動｜pause 名稱 暫停｜restart 名稱 重新啟動｜stop 名稱 停止｜attach 名稱 等它接上｜panel 面板";
     }
     changed();
     return true;
@@ -532,7 +532,7 @@ void PluginUi::draw_under(const WindowContext& ctx, double now_ms, const Put& pu
     button_.place.x = float(std::max(0, mc::left(screen_w_)));
     button_.place.y = float(mc::slot_y(mc::plugin_slot));
     button_.place.visible = true;
-    const std::string label = panel_only() ? "Agent" : "外掛";
+    const std::string label = panel_only() ? "助手" : "外掛";
     if (!button_.width() || lit != button_lit_ || label != button_text_) {
         button_lit_ = lit, button_text_ = label;
         auto& image = button_.begin(ctx.text, mc::button_w, mc::button_h, {}, {});

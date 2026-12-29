@@ -6,11 +6,13 @@ from dataclasses import replace
 from typing import Any
 
 import pytest
-from engine_fakes import BAPHOMET, Plans, damage, item, me, monster, profile, skill, ticket
-from fight_fakes import TELEPORT, WING, args, kind, reasons, rejected, spell
+from engine_fakes import BAPHOMET, WHITE, Plans, damage, item, me, monster, profile, skill, ticket
+from fight_fakes import TELEPORT, WING, args, kind, reasons, rejected, situation, spell
 
+from ro_agent.behavior import movement, recovery
 from ro_agent.behavior.movement import MAX_FAILURES
 from ro_agent.behavior.planner import RulePlanner
+from ro_agent.behavior.situation import Hold
 from ro_agent.behavior.town.places import Place
 from ro_agent.engine.ports import PlanContext
 from ro_agent.engine.types import (
@@ -19,13 +21,16 @@ from ro_agent.engine.types import (
     Epochs,
     Frame,
     GameEvent,
+    Intent,
     Mode,
+    NavState,
     Priority,
     SkillTarget,
     TicketState,
     Unit,
     UnitKind,
 )
+from ro_agent.rules.geometry import square_distance
 
 HOP = spell(TELEPORT, SkillTarget.SELF, sp_cost=10, level=2)
 RUN: dict[str, Any] = {"lock_map": {"map": "prt_fild08", "retreat_point": [120, 100]}}
@@ -102,6 +107,34 @@ def test_from_a_mob_on_the_way_we_fly_later(ground: str, hp: int, blow: int, fli
     assert (out.intent is not None and args(out).get("item_id") == WING) is flies
 
 
+@pytest.mark.parametrize(
+    ("cells", "hp", "blow", "flies"),
+    [
+        (61, 700, 60, False),
+        (190, 700, 55, False),
+        # It takes half a minute, and by then more than half would be gone.
+        (190, 700, 70, True),
+        (210, 700, 55, True),
+        (None, 700, 60, True),
+        (61, 490, 60, True),
+        (61, 700, 350, True),
+    ],
+)
+def test_from_a_mob_close_to_the_goal_we_do_not_fly(cells: int | None, hp: int, blow: int, flies: bool) -> None:
+    """Seen live: 61 cells from the examiner of the Eden Group a hunter flew to 434 cells from him, and so on until the
+    potions were gone."""
+    settings = profile({**flying(), "lock_map": {**RUN["lock_map"], "map": "ein_fild07"}})
+    way = NavState(active=True, phase="walk", leg_cells=cells)
+    seen: dict[str, Any] = {"units": CROWD, "own": me(hp=hp, max_hp=1000), "bag": (item(WING),), "nav": way}
+    out = Plans(settings).see(**seen, events=(damage("10:1", "self", blow),))
+    assert (out.intent is not None and args(out).get("item_id") == WING) is flies
+    if (cells, blow) == (190, 70):
+        # With something to drink on the way we get there.
+        more = {**seen, "bag": (item(WING), item(WHITE, 30, category="healing"))}
+        out = Plans(settings).see(**more, events=(damage("10:1", "self", blow),))
+        assert out.intent is None or args(out).get("item_id") != WING
+
+
 def test_a_refused_flight_is_not_tried_again_by_the_same_means() -> None:
     plans = Plans(profile(flying()))
     seen: dict[str, Any] = {"units": CROWD, "skills": (HOP,), "bag": (item(WING, 1),)}
@@ -128,6 +161,17 @@ def test_a_wing_refused_while_the_map_changed_is_soon_used_again() -> None:
     assert args(plans.see(**seen, now_ms=4_000))["item_id"] == WING
 
 
+@pytest.mark.parametrize("reason", ["StaleEpoch: 20", "StaleRevision", "RateLimited", "NotSent"])
+def test_the_rest_after_a_voided_wing_is_counted_from_its_end(reason: str) -> None:
+    """Seen live: the ticket stayed listed, every frame began the rest anew, and we stood beside a boss. And a wing
+    asked for as a potion left the bag was left alone for half a minute: a wanderer with 991 HP died of it."""
+    plans = Plans(profile(flying()))
+    seen: dict[str, Any] = {"units": CROWD, "bag": (item(WING, 5),)}
+    late = rejected(ActionKind.USE_ITEM, "a", reason=reason, item_id=WING, index=WING, fingerprint="601-0", amount=1)
+    assert kind(plans.see(**seen, now_ms=100, tickets=(late,))) is ActionKind.MOVE_TO
+    assert args(plans.see(**seen, now_ms=1_000, tickets=(late,)))["item_id"] == WING
+
+
 def test_a_wing_on_the_heels_of_a_potion_is_used_again_at_once() -> None:
     """The server takes no item within a tenth of a second after another one."""
     plans = Plans(profile(flying()))
@@ -136,6 +180,34 @@ def test_a_wing_on_the_heels_of_a_potion_is_used_again_at_once() -> None:
     late = rejected(ActionKind.USE_ITEM, "b", 50, item_id=WING, index=WING, fingerprint="601-0", amount=1)
     assert kind(plans.see(**seen, now_ms=100, tickets=(potion, late))) is ActionKind.MOVE_TO
     assert args(plans.see(**seen, now_ms=400, tickets=(potion, late)))["item_id"] == WING
+
+
+@pytest.mark.parametrize(
+    ("cast", "until", "casting"),
+    [(TicketState.SENT, 0, False), (TicketState.CONFIRMED, 60, False), (TicketState.CONFIRMED, 0, True)],
+)
+def test_a_wing_asked_for_as_a_spell_began_is_used_when_it_is_over(
+    cast: TicketState, until: int, casting: bool
+) -> None:
+    """The server takes no wing from somebody who is casting. Seen live: an arch mage among six had none for half a
+    minute after that, and died with 35 of them in the bag."""
+    plans = Plans(profile(flying()))
+    seen: dict[str, Any] = {"units": CROWD, "bag": (item(WING, 5),)}
+    spell = ticket(ActionKind.CAST_UNIT, cast, "a", 0, until)
+    late = rejected(ActionKind.USE_ITEM, "b", 50, item_id=WING, index=WING, fingerprint="601-0", amount=1)
+    again = plans.see(**seen, own=me(casting=casting), now_ms=100, tickets=(spell, late))
+    assert again.intent is None or args(again).get("item_id") != WING
+    over = ticket(ActionKind.CAST_UNIT, TicketState.CONFIRMED, "a", 0)
+    assert args(plans.see(**seen, now_ms=1_000, tickets=(over, late)))["item_id"] == WING
+
+
+def test_a_wing_refused_for_another_reason_stays_in_the_bag_for_a_while() -> None:
+    plans = Plans(profile(flying()))
+    seen: dict[str, Any] = {"units": CROWD, "bag": (item(WING, 5),)}
+    spell = ticket(ActionKind.CAST_UNIT, TicketState.CONFIRMED, "a", 0)
+    late = rejected(ActionKind.USE_ITEM, "b", 2_000, item_id=WING, index=WING, fingerprint="601-0", amount=1)
+    plans.see(**seen, now_ms=2_050, tickets=(spell, late))
+    assert kind(plans.see(**seen, now_ms=9_000, tickets=(spell, late))) is ActionKind.MOVE_TO
 
 
 def test_a_map_that_lets_nobody_teleport() -> None:
@@ -156,13 +228,54 @@ def test_a_map_that_lets_nobody_teleport() -> None:
 
 
 def test_waiting_for_the_answer_leaves_room_for_a_potion() -> None:
-    settings = profile({**flying(), "recovery_items": [{"item": "白色藥水", "hp_below": "50%"}]})
+    settings = profile({**flying(hp_below="20%"), "recovery_items": [{"item": "白色藥水", "hp_below": "50%"}]})
     going = ticket(ActionKind.TELEPORT, choice="random")
     seen: dict[str, Any] = {"units": CROWD, "skills": (HOP,), "bag": (item(504), item(WING))}
     waiting = Plans(settings).see(**seen, open_tickets=(going,))
     assert waiting.intent is None and "等待瞬間移動" in waiting.reason
-    drinking = Plans(settings).see(**seen, own=me(hp=400), open_tickets=(going,))
-    assert args(drinking)["item_id"] == 504
+    # And with so little left that it flies before it drinks: died with 18 wings and 50 potions in the bag.
+    for hp in (400, 150):
+        drinking = Plans(settings).see(**seen, own=me(hp=hp), open_tickets=(going,))
+        assert args(drinking)["item_id"] == 504
+
+
+@pytest.mark.parametrize("blow", [10, 200])
+def test_on_a_journey_too_there_is_room_for_a_potion(blow: int) -> None:
+    config = {**flying(hp_below="20%"), "recovery_items": [{"item": "白色藥水", "hp_below": "50%"}]}
+    settings = profile({**config, "lock_map": {"map": "gef_fild07"}})
+    going = ticket(ActionKind.TELEPORT, choice="random")
+    s = situation(settings, own=me(hp=150), units=CROWD, skills=(HOP,), bag=(item(504),), open_tickets=(going,))
+    s.memory.hits = [(0, blow)]
+    out = recovery.on_the_road(s)
+    assert isinstance(out, Intent) and out.args["item_id"] == 504
+    # Nothing to drink: then it waits, and does not walk on.
+    s = situation(settings, own=me(hp=150), units=CROWD, skills=(HOP,), bag=(), open_tickets=(going,))
+    s.memory.hits = [(0, blow)]
+    assert isinstance(recovery.on_the_road(s), Hold)
+
+
+@pytest.mark.parametrize(("state", "why"), [(885, "沉默"), (880, "正在石化")])
+def test_who_cannot_cast_flies_by_wing(state: int, why: str) -> None:
+    """The server does not answer a spell of the silenced, and the game asks for five seconds."""
+    settings = profile({**RUN, **LOW_AUTO})
+    seen: dict[str, Any] = {"units": CROWD[:1], "skills": (HOP,), "own": me(hp=150, statuses=(state,))}
+    out = Plans(settings).see(**seen, bag=(item(WING, 3), item(501, 5)))
+    assert args(out)["item_id"] == WING and why in reasons(out)
+    # No wing: a potion, and not a spell that will not come.
+    assert args(Plans(settings).see(**seen, bag=(item(501, 5),)))["item_id"] == 501
+
+
+@pytest.mark.parametrize("state", [875, 876, 877, 878, 882])
+def test_a_frozen_one_keeps_potions_and_wings_for_when_it_thaws(state: int) -> None:
+    """The server refuses both then (rathena pc_useitem), and a refused wing was left alone for half a minute."""
+    plans = Plans(profile({**RUN, **LOW_AUTO}))
+    seen: dict[str, Any] = {"units": CROWD[:1], "skills": (HOP,), "bag": (item(WING, 3), item(501, 5))}
+    for now in range(0, 3_000, 500):
+        out = plans.see(**seen, now_ms=now, own=me(hp=150, statuses=(state,)))
+        assert kind(out) not in (ActionKind.USE_ITEM, ActionKind.TELEPORT), out
+    assert kind(plans.see(**seen, now_ms=3_000, own=me(hp=150))) is ActionKind.TELEPORT
+    drinker = {**seen, "skills": (), "bag": (item(501, 5),)}
+    assert "冰凍" in reasons(Plans(profile({**RUN, **LOW_AUTO})).see(**drinker, own=me(hp=150, statuses=(876,))))
 
 
 def test_an_unknown_result_is_never_sent_again() -> None:
@@ -211,6 +324,20 @@ def test_a_blow_is_measured_against_the_hp_of_who_takes_it() -> None:
     blow = (damage("10:1", "self", 2_000),)
     out = Plans(settings).see(units=CROWD[:1], skills=(HOP,), own=me(hp=50_000, max_hp=58_000), events=blow)
     assert kind(out) is ActionKind.ATTACK
+
+
+def test_a_novice_with_potions_bears_a_blow_until_the_next_could_kill() -> None:
+    """Each monster of its level takes a third of its HP with a blow, and dying costs it nothing."""
+    settings = profile({"teleport_auto": {"enabled": True, "single_hit_damage": "30%", "on_deadly_blow": True}, **RUN})
+    apples = (item(512, category="healing"),)
+
+    def does(job: int, hp: int, bag: tuple[Any, ...]) -> ActionKind | None:
+        blow = (damage("10:1", "self", 101),)
+        own = me(job_id=job, hp=hp, max_hp=308)
+        return kind(Plans(settings).see(units=CROWD[:1], skills=(HOP,), own=own, bag=bag, events=blow))
+
+    assert does(0, 200, apples) is ActionKind.ATTACK
+    assert {does(0, 101, apples), does(0, 200, ()), does(6, 200, apples)} == {ActionKind.TELEPORT}
 
 
 def test_too_many_at_once_flies_only_when_allowed() -> None:
@@ -380,8 +507,11 @@ def test_a_friend_who_raises_us_changes_nothing() -> None:
 def test_the_delay_after_a_skill_and_level_zero() -> None:
     settings = profile({"attack_skills": [{"skill": "二連矢"}]})
     seen: dict[str, Any] = {"units": (monster(),)}
-    late = Plans(settings).see(own=me(global_ready_at_ms=700), skills=(skill(),), **seen)
-    assert kind(late) is ActionKind.ATTACK and "技能後延遲，還要 0.7 秒" in reasons(late)
+    late = Plans(settings).see(own=me(global_ready_at_ms=1_700), skills=(skill(),), **seen)
+    assert kind(late) is ActionKind.ATTACK and "技能後延遲，還要 1.7 秒" in reasons(late)
+    # Within a second nobody shoots in between: that would only put the skill off.
+    soon = Plans(settings).see(own=me(global_ready_at_ms=700), skills=(skill(),), **seen)
+    assert soon.intent is None and "技能後延遲，還要 0.7 秒" in reasons(soon)
     assert kind(Plans(settings).see(own=me(global_ready_at_ms=0), skills=(skill(),), **seen)) is ActionKind.CAST_UNIT
     assert "未學" in reasons(Plans(settings).see(skills=(skill(level=0, upgradable=True),), **seen))
 
@@ -450,7 +580,7 @@ def test_where_a_walk_ended_on_another_map_is_not_gone_again() -> None:
 
 def test_the_client_leads_the_retreat_round_a_wall() -> None:
     on_hit = {"monsters": {"rules": {"巴風特": {"policy": "ignore", "teleport": "on_sight"}}}}
-    boss, plans = monster("9:1", (105, 100), BAPHOMET), Plans(profile(RUN, **on_hit))
+    boss, plans = monster("9:1", (95, 100), BAPHOMET), Plans(profile(RUN, **on_hit))
     first = plans.see(units=(boss,), now_ms=0)
     assert kind(first) is ActionKind.MOVE_TO
     no = rejected(ActionKind.MOVE_TO, "m1", 0, "Unreachable", **args(first))
@@ -475,7 +605,7 @@ def test_a_crowd_on_the_way_to_the_hunting_ground_is_flown_from() -> None:
     # Without a way to fly, or with one monster only, on we walk.
     for more in ({"units": CROWD}, {"units": CROWD[:1], "skills": (HOP,)}):
         out = Plans(settings).see(**away, **more)
-        assert out.intent is None and out.halt is None and "前往 prt_fild08" in out.reason
+        assert out.intent is None and out.halt is None and "前往普隆德拉原野（prt_fild08" in out.reason
 
 
 def test_who_flies_about_looks_for_monsters_from_the_first_cell_of_the_map() -> None:
@@ -549,6 +679,22 @@ def test_a_wide_portal_is_known_before_it_takes_us() -> None:
     out = Plans(settings).see(own=me(map="gef_fild02", cell=(372, 300)), units=(behind,))
     assert out.intent is not None and "(340, 297)" in out.intent.label, reasons(out)
     assert "傳點" in reasons(out)
+
+
+def test_the_cells_beside_the_portals_are_counted_once_for_a_map() -> None:
+    """With 2,000 things on the ground each cell of each way was held against each of 102 cells: 160 ms a frame."""
+    s = situation(profile({"lock_map": {"map": "prt_fild08"}}))
+    s.portals = ((110, 101), (111, 101), (3, 120))
+    cells = [(x, y) for x in range(100, 118) for y in range(94, 110)] + [(0, 117), (6, 123), (7, 120)]
+    for cell in cells:
+        slow = any(square_distance(cell, portal) <= movement.PORTAL_CELLS for portal in s.portals)
+        assert movement._on_portal(s, cell) is slow, cell
+    known = s.memory.beside_portals
+    s.portals = tuple(list(s.portals))
+    movement._on_portal(s, (100, 100))
+    assert s.memory.beside_portals[1] is known[1]
+    s.portals = ((90, 90),)
+    assert movement._on_portal(s, (92, 92)) and not movement._on_portal(s, (110, 101))
 
 
 def test_a_portal_is_not_walked_over_by_accident() -> None:
@@ -641,10 +787,11 @@ def test_a_monster_that_every_step_leaves_as_far_away_is_given_up() -> None:
     area = {"map": "prt_fild08", "waypoints": [[140, 100]]}
     plans = Plans(profile({"combat": {"preferred_distance": 1, "max_distance": 1}, "lock_map": area}))
     near = monster(cell=(100, 102), attacking_us=True)
+    step = {"x": 100, "y": 101, "max_steps": 28}
     for i in range(5):
-        done = ticket(ActionKind.MOVE_TO, TicketState.CONFIRMED, operation_id=f"m{i}", created_ms=i * 900)
+        done = ticket(ActionKind.MOVE_TO, TicketState.CONFIRMED, f"m{i}", i * 900, **step)
         out = plans.see(now_ms=i * 900 + 100, units=(near,), tickets=(done,))
-        assert args(out) == {"x": 100, "y": 101, "max_steps": 28}
+        assert args(out) == step
     out = plans.see(now_ms=4_600, units=(near,))
     assert "先放棄" in str(reasons(out)) and args(out) == {"x": 140, "y": 100, "max_steps": 60}
     # The way on puts both back to the same cell, and then it is a target again.
@@ -742,6 +889,20 @@ def test_walled_in_the_wings_that_are_kept_are_used_now_and_then() -> None:
     assert kind(plans.see(now_ms=61_000, **seen)) is ActionKind.USE_ITEM
 
 
+def test_out_of_an_emptied_hall_the_wings_that_are_kept_lead_too() -> None:
+    """Seen live: twenty minutes up and down in one hall of the pyramid, and ten wings in the bag."""
+    plans, seen = Plans(profile(hunting(use_wings=True, keep_wings=10))), {"bag": (item(WING, 10),)}
+    flown = []
+    for now in range(0, 260_000, 5_000):
+        out = plans.see(now_ms=now, **seen)
+        if kind(out) is ActionKind.USE_ITEM:
+            flown.append(now)
+            plans.see(
+                now_ms=now + 100, tickets=(ticket(ActionKind.USE_ITEM, TicketState.CONFIRMED, **args(out)),), **seen
+            )
+    assert flown == [180_000, 245_000], "one, and the next after another minute"
+
+
 def test_with_one_waypoint_left_it_looks_around() -> None:
     """It stood on the only one that could be walked to, until the others were tried again half an hour later."""
     area = {"map": "prt_fild08", "waypoints": [[100, 100], [250, 250]]}
@@ -762,7 +923,7 @@ def test_a_monster_that_cannot_be_reached_is_left_and_the_run_goes_on() -> None:
     assert args(out) == {"x": 104, "y": 100, "max_steps": 28}
     tried = []
     for i in range(1, 6):
-        no = rejected(ActionKind.MOVE_TO, f"m{i}", i * 100 - 100, "Unreachable")
+        no = rejected(ActionKind.MOVE_TO, f"m{i}", i * 100 - 100, "Unreachable", **args(out))
         out = plans.see(now_ms=i * 100, units=(behind,), tickets=(no,))
         assert out.halt is None
         if out.intent is not None:

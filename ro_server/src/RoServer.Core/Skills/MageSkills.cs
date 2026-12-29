@@ -1,6 +1,6 @@
 // Mage skills. Ported from rathena src/map/skills/mage/sight.cpp, napalmbeat.cpp, safetywall.cpp, soulstrike.cpp,
 // coldbolt.cpp, frostdiver.cpp, stonecurse.cpp, fireball.cpp, firewall.cpp, firebolt.cpp, lightningbolt.cpp and
-// thunderstorm.cpp (commit 1c33058), GPL-3.0. MG_SRECOVERY is natural SP regen (not ported yet).
+// thunderstorm.cpp (commit 1c33058), GPL-3.0. MG_SRECOVERY is natural SP regen (Status/NaturalHeal.cs).
 // The bolts' calculateSkillRatio / modifyDamageData (coldbolt.cpp, firebolt.cpp, lightningbolt.cpp 12-40): x5 under the
 // fourth-job technic options, the SC_SPELLFIST ratio and one weapon-like hit when Spell Fist casts them (BF_SHORT);
 // Stone Curse adds SC_PETROLOGY_OPTION val3 to its rate (stonecurse.cpp:28-31).
@@ -161,6 +161,14 @@ public static class MageSkills
 
         public override void CalculateSkillRatio(BattleUnit src, BattleUnit target, int lv, ref int ratio, int mflag) =>
             ratio -= 50;
+
+        // Ported from rathena src/map/skills/mage/firewall.cpp:25-31 (commit 1c33058), GPL-3.0
+        /// <summary>A target of fire element or an undead is not knocked back: it stands in the wall.</summary>
+        public override void ModifyDamageData(DamageData d, BattleUnit src, BattleUnit target, int lv)
+        {
+            if (target.DefElement == 3 /* ELE_FIRE */ || Status.StatusChange.IsUndead(target.Race, target.DefElement, target.Unit?.Map?.Data?.Battle ?? new BattleConfig()))
+                d.Blewcount = 0;
+        }
     }
 
     public sealed class ThunderStorm() : SkillImpl(SkillIds.MG_THUNDERSTORM)

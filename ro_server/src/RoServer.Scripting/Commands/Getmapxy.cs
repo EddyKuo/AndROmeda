@@ -1,5 +1,5 @@
 // Ported from rathena src/map/script.cpp:16451-16596 (BUILDIN_FUNC(getmapxy)) (commit 1c33058), GPL-3.0.
-// Left out: BL_PET, BL_HOM, BL_MER, BL_ELEM (no such units yet: -1).
+// Left out: BL_PET, BL_HOM, BL_MER, BL_ELEM (not read here: -1; no NPC file asks for them).
 using RoServer.GameApi;
 using RoServer.Scripting.Rathena;
 using RoServer.Scripting.Runtime;

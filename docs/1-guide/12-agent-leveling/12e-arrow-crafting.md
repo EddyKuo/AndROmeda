@@ -12,7 +12,7 @@
 - 專程為了做箭換地圖不划算。照原本的地圖練，撿到就留。
 - 學技能大約要 40 分鐘，這段時間少賺的錢，要靠省箭錢好幾個小時才補得回來。
 
-ro-agent 會自己判斷，設定是 `items.craft_arrows`，預設開，見 [265 §5.26](../../2-dev/26-agent/265-agent-control-files.md#526-itemscraft_arrows用材料做箭)。
+ro-agent 會自己判斷，設定是 `items.craft_arrows`，預設開，見 [265 §5.27](../../2-dev/26-agent/265-agent-control-files.md#527-itemscraft_arrows用材料做箭)。
 
 ## 1. 怎麼算划不划算
 

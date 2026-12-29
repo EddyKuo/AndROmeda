@@ -30,14 +30,15 @@ class Upkeep(Extra):
         args, me = intent.args, world.me
         match intent.kind:
             case ActionKind.PET_FEED if self.pet is None:
-                return "ServerRefused"
+                return "NotReady: no pet"
             case ActionKind.HOMUNCULUS_FEED if self.homunculus is None:
-                return "ServerRefused"
+                return "NotReady: no homunculus"
             case ActionKind.HOMUNCULUS_REST:
-                homun = self.homunculus
+                if (homun := self.homunculus) is None:
+                    return "NotReady: no homunculus"
                 # As the server has it: only from 80% HP on.
-                if homun is None or (homun.hp or 0) * 100 < (homun.max_hp or 1) * 80:
-                    return "ServerRefused"
+                if (homun.hp or 0) * 100 < (homun.max_hp or 1) * 80:
+                    return "NotReady: its HP is below 80%"
             case ActionKind.CART_TAKE:
                 if not _has(self.cart, args):
                     return "StaleFingerprint"
@@ -46,10 +47,10 @@ class Upkeep(Extra):
                     return "StaleFingerprint"
             case ActionKind.ALLOCATE_STAT:
                 if (me.stats or {})[args["stat"]][2] > (me.status_points or 0):
-                    return "ServerRefused"
+                    return "NotEnoughPoints"
             case ActionKind.ALLOCATE_SKILL:
                 if not me.skill_points:
-                    return "ServerRefused"
+                    return "NotEnoughPoints"
         return None
 
     def answer(self, world: MockWorld, intent: Intent) -> None:

@@ -64,13 +64,6 @@ class LosReply(In):
     in_range: bool | None = None
 
 
-class RouteReply(In):
-    reachable: bool
-    legs: int | list[Any] | None = None
-    zeny: int | None = None
-    steps: int | list[Any] | None = None
-
-
 class Candidate(In):
     id: int | str
     name: str | None = None
@@ -158,16 +151,6 @@ class LiveQueries:
     async def line_of_sight(self, start: Cell, goal: Cell) -> LosReply:
         params = {"from": list(start), "to": list(goal), "range": max(1, square_distance(start, goal))}
         return await self._of_map(("los", start, goal), "query.los", params, LosReply)
-
-    async def route(self, map_name: str, goal: Cell, max_zeny: int = 0) -> RouteReply:
-        """Only looks: nobody starts walking."""
-        params = {"map": map_name, "x": goal[0], "y": goal[1], "maxZeny": max_zeny}
-        return _reply(RouteReply, await self._link.call("query.route", params))
-
-    async def shop_quote(self, shop_key: str, revision: int, items: Mapping[int, int]) -> dict[str, Any]:
-        """``items``: item id to amount. A price, no reservation."""
-        lines = [{"itemId": item_id, "amount": amount} for item_id, amount in items.items()]
-        return await self._link.call("query.shop_quote", {"shopKey": shop_key, "revision": revision, "items": lines})
 
     def _on_this_map(self) -> int:
         epochs = self._link.epochs

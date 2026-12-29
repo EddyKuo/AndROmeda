@@ -36,6 +36,7 @@ std::string permission_label(std::string_view name) {
         {"act.shop.buy", "向 NPC 買東西"},
         {"act.shop.sell", "賣東西給 NPC"},
         {"act.shop.repair", "修理裝備"},
+        {"act.refine", "精煉、插卡"},
         {"act.storage.deposit", "存入倉庫"},
         {"act.storage.withdraw", "從倉庫取出"},
         {"act.allocate.stat", "分配素質點數"},
@@ -49,7 +50,7 @@ std::string permission_label(std::string_view name) {
 
 bool high_risk(std::string_view name) {
     return name.starts_with("act.shop.") || name.starts_with("act.storage.") || name.starts_with("act.allocate.") ||
-           name == "act.char.create" || name == "act.dialog";
+           name == "act.char.create" || name == "act.dialog" || name == "act.refine";
 }
 
 } // namespace client::plugins

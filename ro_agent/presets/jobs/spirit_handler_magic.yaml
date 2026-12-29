@@ -2,19 +2,29 @@
 # ============================================================================
 # 召喚師 → 魂靈師（魔法，植物系）
 #
-# 一轉看怪的屬性，用不同等級的獼猴桃梗槍。四轉主打玄鹿砲。
+# 一轉主打貓薄荷隕石：七顆隕石落在目標周圍 3 格，只有一隻怪也放。怪會走過來，所以站近一點放，
+# 牠走到身邊還在範圍裡。隕石冷卻時用小雞啄擊，SP 多再依怪的屬性用不同等級的獼猴桃梗槍。
+# 四轉主打玄鹿砲。
 # 四轉招的屬性跟著玄鹿五色角走：1 級水、2 級風、3 級地、4 級火、5 級暗、6 級聖。預設放聖，換地圖時自己改。
 # 貓薄荷灑粉要貓薄荷果實，商店沒賣，所以不列。
 # 還沒學會的技能會自動略過。不想用的招，在那幾行前面加 #。
 # ============================================================================
 
 combat:
-  preferred_distance: 7
+  preferred_distance: 3         # 隕石的範圍是 3 格，站遠了怪會走出去
   max_distance: 9
-  kite_when_closer_than: 3
+  kite_when_closer_than: 0
   basic_attack_fallback: true
+  sit_for_skills: [貓薄荷隕石]    # 學會以後靠法術打怪，SP 低就坐下回，不用普攻頂著
 
 buffs:
+  # 照最大 HP 擋下 10% 到 50% 的傷害，比喝藥水便宜。只擋傷害，被打中時詠唱還是會中斷
+  - skill: 鮪魚派對
+    use_learned_max: true
+    sp_above: 15%
+    min_aggressives: 1
+    when_status_missing: [鮪魚派對]
+
   - skill: 活蝦                 # 慢慢回復 HP
     use_learned_max: true
     sp_above: 30%
@@ -74,33 +84,32 @@ attack_skills:
   # 一轉
   - skill: 貓薄荷隕石           # 冷卻 5 秒
     use_learned_max: true
-    sp_above: 25%
-    min_safe_hits: 2
+    sp_above: 10%
+    min_safe_hits: 1
 
-  # 獼猴桃梗槍的屬性看等級：1 級地、2 級火、3 級水、4 級風、5 級念
+  # SP 多才用。獼猴桃梗槍的屬性看等級：1 級地、2 級火、3 級水、4 級風、5 級念
   - skill: 獼猴桃梗槍
     level: 1
-    sp_above: 10%
-    target_elements: [火]
+    sp_above: 60%
+    target_elements: [火, 水]
 
   - skill: 獼猴桃梗槍
     level: 2
-    sp_above: 10%
+    sp_above: 60%
     target_elements: [地, 不死]
 
   - skill: 獼猴桃梗槍
-    level: 4
-    sp_above: 10%
-    target_elements: [水]
-
-  - skill: 獼猴桃梗槍
     level: 3
-    sp_above: 10%
+    sp_above: 60%
     target_elements: [無, 風, 毒, 聖, 暗]
 
   - skill: 獼猴桃梗槍           # 其他（念屬性或看不出屬性）
     use_learned_max: true
-    sp_above: 10%
+    sp_above: 60%
+
+  - skill: 小雞啄擊             # 隕石冷卻時用，18 SP。留三成 SP 給下一次隕石
+    use_learned_max: true
+    sp_above: 30%
 
   - skill: 抓傷                 # 還沒學獼猴桃梗槍時用
     use_learned_max: true

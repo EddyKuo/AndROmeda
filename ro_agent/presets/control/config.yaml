@@ -6,14 +6,14 @@
 #   control/config.yaml            所有角色共用
 #   profiles/<方案>/config.yaml    只有這個方案用
 # 只要寫想改的欄位，其他沿用這裡的值。清單（前面有「-」或寫成 [ ] 的）會整串換掉。
-# 存檔後在遊戲內重載 YAML 才會生效；寫錯時會指出哪個檔案的第幾行，並繼續用舊設定。
+# 存檔後在遊戲內重載設定才會生效；寫錯時會指出哪個檔案的第幾行，並繼續用舊設定。
 # ============================================================================
 
 # observe＝只預覽下一步會做什麼，不操作（新設定先用這個看看）
 # active ＝正式操作，還要在遊戲內確認一次
 mode: observe
 
-# 職業打法檔。換職業改這一行就好，可以用的檔案在 presets/jobs/
+# 職業打法檔。換職業改這一行就好，可以用的檔案在 program/ro-agent/presets/jobs/
 # 還沒學會的技能會自動略過，所以從一轉到四轉可以用同一份
 includes:
   - jobs/bow_ranged.yaml
@@ -25,7 +25,7 @@ character:
   create_if_missing: false    # true＝找不到角色時自動建立
   preferred_slot: 0
   race: human                 # human＝人類初學者，doram＝喵族召喚師
-  sex: male
+  sex: auto                   # auto＝看要轉的職業，沒有限制就是男。也可以寫 male（男）、female（女）
   hair_style: 4               # 人類 1 到 23，喵族 1 到 6
   hair_color: 2               # 0 到 8
 
@@ -42,6 +42,9 @@ goal:
 # 每天的休息時段，例：[{ start: "23:30", end: "07:00" }]
 break_schedule: []
 
+# 要不要搶別人正在打的怪，和已經受傷、不知道是誰打的怪
+kill_steal: false
+
 # 練功地圖與巡邏路線
 lock_map:
   map: prt_fild08             # 普隆德拉南門外
@@ -56,7 +59,6 @@ lock_map:
   retreat_point: [170, 350]   # 撤退時要去的座標
   attack_mode: active         # none＝不打怪，retaliate＝只反擊，active＝主動找怪
   check_line_of_sight: true
-  respect_other_parties: true # 不搶別人正在打的怪
   allow_target_switch: true   # 有高威脅的怪貼身時可以換目標
   max_chase_cells: 14
   give_up_after_misses: 8     # 連續幾次沒打中就放棄

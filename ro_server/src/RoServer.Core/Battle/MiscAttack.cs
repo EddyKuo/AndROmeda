@@ -201,7 +201,7 @@ public static class MiscAttack
         if (!nk.Contains("IgnoreElement"))
             damage = WeaponAttack.AttrFix(data, rnd, damage, ele, target.DefElement, target.ElementLevel, 0, src.Unit?.Sc, target.Unit?.Sc, target.Unit);
         if (damage < 0) damage = 0;
-        else if (damage != 0 && (ThirdJobGapSkills.InfiniteDefenseUnit(target.Unit) || NpcStatusSkills.Invincible(target.Unit))) damage = 1; // Plant damage, SC_INVINCIBLE (battle.cpp:6654-6658, 2910-2912)
+        else if (damage != 0 && WeaponAttack.IsInfiniteDefense(target, flag)) damage = 1; // Plant damage (battle.cpp:6654-6658)
 
         // battle_apply_div_fix
         if (damage != 0)

@@ -58,4 +58,41 @@ public sealed class DataTests
             dir.Delete(recursive: true);
         }
     }
+
+    /// <summary>itemdb.cpp ItemDatabase::loadingFinished: a price that is not given is based off the other one.</summary>
+    [Fact]
+    public void APriceThatIsNotGivenComesFromTheOther()
+    {
+        var dir = Directory.CreateTempSubdirectory("ro-import-");
+        try
+        {
+            Directory.CreateDirectory(Path.Combine(dir.FullName, "db"));
+            string Entry(int id, string fields) => $"  - Id: {id}\n    AegisName: Test_{id}\n    Name: Test\n{fields}";
+            // White Potion (504): Buy 1200 and Red Potion (501): Buy 10 in re/item_db_usable.yml, without a Sell.
+            File.WriteAllText(Path.Combine(dir.FullName, "db", "item_db.yml"),
+                "Header:\n  Type: ITEM_DB\n  Version: 3\nBody:\n" +
+                "  - Id: 504\n    Buy: 100\n" +
+                "  - Id: 501\n    Weight: 10\n" +
+                "  - Id: 502\n    Sell: 40\n" +
+                Entry(990001, "    Sell: 10\n") +
+                Entry(990002, "    Buy: 10\n    Sell: 9\n") +
+                Entry(990003, "    Buy: 124\n    Sell: 75\n") +
+                Entry(990004, ""));
+            var items = ItemDb.Load(new RathenaPaths(TestData.Paths.Root, dir.FullName));
+            var usual = TestData.Items.Get(501)!;
+            (int Buy, int Sell) Price(int id) => (items.Get(id)!.Buy, items.Get(id)!.Sell);
+            Assert.Equal((100, 50), Price(504)); // it stayed at 600: bought for 100 and sold for 600
+            Assert.True(usual.Sell > 0);
+            Assert.Equal((usual.Buy, usual.Sell), Price(501));
+            Assert.Equal((80, 40), Price(502));
+            Assert.Equal((20, 10), Price(990001));
+            Assert.Equal((10, 1), Price(990002));
+            Assert.Equal((124, 75), Price(990003));
+            Assert.Equal((0, 0), Price(990004));
+        }
+        finally
+        {
+            dir.Delete(recursive: true);
+        }
+    }
 }

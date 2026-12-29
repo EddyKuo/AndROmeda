@@ -159,7 +159,7 @@ ro_server 在普隆德拉南門外放了一位「免費傳送師」。從南門�
 - **沒有列進去的**：副本地圖（名稱有 `@`）、攻城和公會地城、twRO 沒有中文名稱的地圖（`tra_fild01`～`03`、`kh_kiehl01`、`teg_dun01`、`teg_dun02`），以及 ro_server 沒有載入的地圖。
 - **任務地圖**：有些地圖在 rAthena 要先解任務才進得去，這裡可以直接到。
 
-地點清單由 `tools/datagen/build_warper_npc.py` 產生，不要手改 `ro_server/data/import/npc/warper_tw.txt`。twRO 地圖名稱或 rAthena 資料更新後重跑：
+地點清單由 `tools/datagen/build_warper_npc.py` 產生，不要手改 `ro_server/data/import/npc/warper_tw.txt`。ro-agent 的對照表也會一起更新。twRO 地圖名稱或 rAthena 資料更新後重跑：
 
 ```powershell
 python tools/datagen/build_warper_npc.py --world-info build/world_info.tsv --report
@@ -250,3 +250,18 @@ cd dist/server
 - 背包空一格，轉四轉會拿到沙漏項鍊。
 
 轉職之後 Job 從 1 開始，學過的技能都在，並多出 7 點特性素質點，在能力值視窗分配。沒轉生過的三轉不能四轉，ro_server 目前也沒有官方那種補轉生的服務。官方規則和出處見 [536](../5-research/53-server/536-fourth-job-change.md)。
+
+## 13. 無限之塔試煉
+
+普隆德拉南門外的 `prt_fild08` 156,372，免費傳送師旁邊有一位「試煉使者」；無限之塔入口 `e_tower` 79,108 也有一位。Base 50 以上就能參加，可以單人，也可以由隊長開啟、隊員再來找他進場。
+
+樓層和魔物跟無限之塔一樣，打完一層才會開門，總共 4 小時。不同的是第 1 層，以及每打完 3 或 5 的倍數那一層，下一層的入口旁會有一座女神像，給你三個隨機強化，選一個：
+
+- 強化分普通、稀有、傳說。剛打完 5 的倍數那一層時，比較容易出稀有和傳說。
+- 同一個強化再拿到會升級，最高 3 級。
+- 同一流派的等級加起來到 4 和 8，會多一個共鳴效果。
+- 不喜歡可以重抽，每一趟 3 次。也可以先不選，但上了下一層就不能回頭。
+
+強化只在塔裡有效。死掉、斷線或出來了，再找試煉使者就能回去，強化都還在。塔裡超過 5 分鐘沒有人，這一趟就結束。每個角色每天可以開始 3 次。
+
+次數、等級和重抽次數寫在 `ro_server/data/import/npc/tower_trial_tw.txt` 最上面，改完要重開伺服器。22 種強化的效果見 [539](../5-research/53-server/539-tower-trial.md#4-強化)。

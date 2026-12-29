@@ -16,6 +16,7 @@ from ro_agent.engine.controller import Controller
 from ro_agent.engine.ports import Command, CommandKind, Grant, LeaseAnswer, PlanContext
 from ro_agent.engine.types import ActionKind, Decision, Epochs, Intent, Mode, Priority, RunState, Ticket, TicketState
 from ro_agent.sources.live import LiveLink, connect_live
+from ro_agent.sources.mock_town import demo_profile
 
 POTION = {"item_id": 504, "index": 2, "fingerprint": "504-2", "amount": 1}
 
@@ -218,6 +219,28 @@ async def test_missing_rights_are_named(host: FakeHost, run: Run) -> None:
     assert not host.lease_held
 
 
+async def test_a_function_that_is_not_permitted_is_off_and_the_rest_runs(host: FakeHost, run: Run) -> None:
+    """The game leaves what costs something unticked the first time: that kept every plan from starting."""
+    town = {"enabled": True, "auto_sell_whitelist": True, "auto_repair": True}
+    run.loads["測試"] = replace(demo_profile(town_service=town, loot={"mode": "after_kill"}), name="測試")
+    run.press(CommandKind.RELOAD)
+    await run.until(lambda: "第 1 版" in str(run.controller.view().log))
+    host.revoke("act.shop.sell", "act.pickup")
+    await run.until(lambda: (frame := run.controller.view()).epochs.access == 2 and frame.connected)
+    await run.running()
+    config = run.controller._profile.settings.config
+    assert not config.town_service.auto_sell_whitelist and config.loot.mode == "none"
+    assert config.town_service.auto_repair, "that one is permitted"
+    told = str(run.controller.view().log)
+    assert "遊戲沒有准許「賣東西給 NPC」，所以不賣東西" in told and "遊戲沒有准許「撿物品」，所以不撿東西" in told
+    # Permitted and loaded again.
+    host.grant("act.shop.sell", "act.pickup")
+    await run.until(lambda: run.controller.view().epochs.access == 3)
+    run.press(CommandKind.RELOAD)
+    await run.until(lambda: run.controller._profile.settings.config.town_service.auto_sell_whitelist)
+    assert run.controller._profile.settings.config.loot.mode == "after_kill"
+
+
 async def test_the_player_moves(host: FakeHost, run: Run) -> None:
     await run.running()
     run.wants.steady = drink
@@ -311,6 +334,39 @@ async def test_new_settings_are_told_to_the_host_first(host: FakeHost, run: Run)
     assert run.state is RunState.RUNNING
 
 
+@pytest.mark.parametrize("waits", ["for the answer", "for the player"])
+async def test_settings_given_up_after_the_host_had_them(host: FakeHost, run: Run, waits: str) -> None:
+    """Another request came that failed. The run goes on with the old settings, and the host counts with it."""
+    await run.running()
+    if waits == "for the player":
+        host.on_submit = lambda operation: "Unknown"
+        run.wants.next = [drink]
+        await run.until(lambda: run.controller.view().open_tickets)
+        await run.until(lambda: run.controller.view().open_tickets[0].state is TicketState.UNKNOWN)
+    else:
+        host.upset("profile.commit", "slow", sec=0.4)
+    run.loads["乙"] = profile({"mode": "active", "loot": {"mode": "none"}}, name="乙")
+    told = len(host.asked("profile.commit"))
+    run.press(CommandKind.SELECT_PROFILE, "乙")
+    await run.until(lambda: len(host.asked("profile.commit")) > told)
+    run.press(CommandKind.SELECT_PROFILE, "丙")
+    await run.until(lambda: run.controller.view().config_errors)
+    for operation_id in host.operations:
+        host.settle(operation_id, "Rejected", "NoEffect")
+    await run.until(lambda: not run.controller.view().open_tickets)
+    host.on_submit = lambda operation: "Confirmed"
+    await run.until(lambda: run.controller.view().epochs.profile == host.profile_epoch > 2)
+    for _ in range(8):
+        await run.controller.step()
+    assert "方案「測試」" in host.asked("profile.commit")[-1]["summary"]
+    run.wants.next = [drink]
+    await run.until(lambda: run.final() and run.final()[-1][1] is TicketState.CONFIRMED)
+    last = list(host.operations.values())[-1]
+    assert last.params["profileEpoch"] == host.profile_epoch and run.state is RunState.RUNNING
+    assert run.controller.view().profile_name == "測試" and CommandKind.SELECT_PROFILE in run.recorded()
+    assert [entry[1] for entry in run.records.seen if entry[0] == "profile"] == ["測試"]
+
+
 # --- operations --------------------------------------------------------------------------------
 
 
@@ -323,6 +379,20 @@ async def test_an_intent_becomes_an_operation(host: FakeHost, run: Run) -> None:
     assert operation.params["controlEpoch"] == host.control_epoch
     assert operation.params["reason"] == "白色藥水 × 1：HP 40% ≤ 50%"
     assert run.final() == [(ActionKind.USE_ITEM, TicketState.CONFIRMED)]
+
+
+async def test_an_order_that_nobody_looked_at_in_time_is_given_longer(host: FakeHost, run: Run) -> None:
+    host.on_submit = lambda operation: "Queued"
+    await run.running()
+    run.wants.next = [drink]
+    await run.until(lambda: host.operations)
+    [first] = host.operations
+    await run.until(lambda: run.controller.view().open_tickets)
+    host.settle(first, "Cancelled", "Timeout")
+    await run.until(lambda: run.final())
+    run.wants.next = [drink]
+    await run.until(lambda: len(host.operations) == 2)
+    assert [operation.params["ttlMs"] for operation in host.operations.values()] == [500, 1000]
 
 
 async def test_the_end_of_an_operation_comes_with_a_poll(host: FakeHost, run: Run) -> None:
@@ -351,6 +421,28 @@ async def test_the_end_heard_while_the_answer_is_waited_for(
     assert run.state is RunState.RUNNING
 
 
+async def test_an_answer_older_than_the_end_opens_nothing_again(host: FakeHost, run: Run) -> None:
+    host.on_submit = lambda operation: "Sent"
+    await run.running()
+    ledger = run.link.session.ledger
+    host.upset("action.submit", "slow", sec=0.5)
+
+    async def end_it() -> None:
+        # As soon as a poll has told that it was sent.
+        while not any(entry.known for entry in ledger.entries.values()):  # noqa: ASYNC110
+            await asyncio.sleep(0.01)
+        host.settle(next(iter(host.operations)), "Confirmed")
+
+    ending = asyncio.create_task(end_it())
+    run.wants.next = [drink]
+    await run.until(run.final)
+    await ending
+    for _ in range(4):
+        await run.controller.step()
+    assert run.final() == [(ActionKind.USE_ITEM, TicketState.CONFIRMED)]
+    assert not ledger.entries and not host.asked("action.lookup") and len(host.asked("action.submit")) == 1
+
+
 @pytest.mark.parametrize("trouble", ["cut_after", "cut_before", "silent"])
 async def test_an_answer_that_never_came(
     host: FakeHost, run: Run, trouble: str, monkeypatch: pytest.MonkeyPatch
@@ -367,7 +459,8 @@ async def test_an_answer_that_never_came(
     assert kind is ActionKind.USE_ITEM
     assert state is (TicketState.CANCELLED if trouble == "cut_before" else TicketState.CONFIRMED)
     assert len(host.asked("action.submit")) == 1
-    assert host.asked("action.lookup")
+    # Over a link that holds, a poll has told the end while the answer was waited for.
+    assert trouble == "silent" or host.asked("action.lookup")
 
 
 async def test_an_open_operation_survives_the_connection(host: FakeHost, run: Run) -> None:

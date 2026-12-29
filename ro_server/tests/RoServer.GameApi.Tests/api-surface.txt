@@ -1,4 +1,4 @@
-version 0.58
+version 0.60
 class RoServer.GameApi.AchievementProgress
   Boolean Completed
   Boolean Equals(AchievementProgress)
@@ -313,6 +313,16 @@ class RoServer.GameApi.DuelReply
   String ToString()
   Void Deconstruct(Boolean&, IReadOnlyList`1&)
   ctor(Boolean, IReadOnlyList`1)
+class RoServer.GameApi.ElementalInfo
+  Boolean Equals(ElementalInfo)
+  Boolean Equals(Object)
+  Int32 Class
+  Int32 ElementalId
+  Int32 GetHashCode()
+  Int32 UnitId
+  String ToString()
+  Void Deconstruct(Int32&, Int32&, Int32&)
+  ctor(Int32, Int32, Int32)
 class RoServer.GameApi.EnchantResult
   Boolean Equals(EnchantResult)
   Boolean Equals(Object)
@@ -614,6 +624,7 @@ interface RoServer.GameApi.IGameEvents
 interface RoServer.GameApi.IGuildApi
   ApiResult Break(CallContext, String)
   ApiResult Create(CallContext, String, Boolean)
+  ApiResult GiveExp(CallContext, Int64)
   ApiResult RequestInfo(CallContext, Int32, String)
   ApiResult`1 Alliance(CallContext, Int32, Int32)
   ApiResult`1 ChangeGm(CallContext, String)
@@ -629,6 +640,7 @@ interface RoServer.GameApi.IGuildApi
   ApiResult`1 StorageItems(CallContext, Int32)
   ApiResult`1 StorageLog(CallContext)
 interface RoServer.GameApi.IHomunculusApi
+  ApiResult AddIntimacy(CallContext, Int32)
   ApiResult Evolve(CallContext, Boolean)
   ApiResult GainExp(CallContext, Int64)
   ApiResult Resurrect(CallContext, Int32)
@@ -697,6 +709,7 @@ interface RoServer.GameApi.IMarketApi
   ApiResult`1 SetupBuyingStore(CallContext, Int32)
 interface RoServer.GameApi.IMercenaryApi
   ApiResult Dismiss(CallContext, Int32)
+  ApiResult Heal(CallContext, Int32, Int32)
   ApiResult`1 Create(CallContext, Int32, Int32)
   ApiResult`1 Get(CallContext, Int32)
 interface RoServer.GameApi.IMonsterApi
@@ -882,6 +895,7 @@ interface RoServer.GameApi.IUnitApi
   ApiResult Nude(CallContext)
   ApiResult OpenAuction(CallContext)
   ApiResult OpenBank(CallContext)
+  ApiResult OpenCookingList(CallContext, Int32)
   ApiResult OpenProduceList(CallContext, Int32)
   ApiResult OpenRuneList(CallContext, Int32)
   ApiResult OpenStylist(CallContext)
@@ -889,6 +903,7 @@ interface RoServer.GameApi.IUnitApi
   ApiResult PlayBgmAll(CallContext, String, String, Int32, Int32, Int32, Int32)
   ApiResult Push(CallContext, Int32, Int32)
   ApiResult ReadBook(CallContext, Int32, Int32)
+  ApiResult RecalculateStatus(CallContext)
   ApiResult RemoveEffect(CallContext, Int32, Int32, NpcTalkTarget)
   ApiResult RemoveWall(CallContext, String)
   ApiResult Repair(CallContext, Int32)
@@ -947,6 +962,7 @@ interface RoServer.GameApi.IUnitApi
   ApiResult`1 GetAutoloot(CallContext)
   ApiResult`1 GetCell(CallContext, String, Int32, Int32, Int32)
   ApiResult`1 GetData(CallContext, Int32)
+  ApiResult`1 GetElemental(CallContext, Int32)
   ApiResult`1 GetLook(CallContext, Int32)
   ApiResult`1 GetPcBlock(CallContext)
   ApiResult`1 GroupLevel(CallContext)

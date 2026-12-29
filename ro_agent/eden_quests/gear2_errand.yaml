@@ -1,0 +1,131 @@
+# 米賀爾的跑腿：交鐵類材料，換一次防具附魔。說明在 docs/5-research/56-eden-quests/566 §4
+# 沒有經驗，附魔是隨機的，每次要打一百多隻怪，所以預設不該自己去做（建議由設定打開）。
+# 要先領過高階訓練的裝備（gear2_60 到 gear2_100 任何一門）。看不見的變數 para_2nd02 要 2 以上，有領裝備就是。
+name: 米賀爾的跑腿（防具附魔）
+levels: [80, 275]  # 60–79 級接到的是鐵礦石 20 個加鐵 10 個，要打四百多隻，所以等到 80 級
+repeat: true
+again: 7241  # 到凌晨四點
+script: npc/re/quests/eden/eden_quests.txt
+more_scripts: [npc/re/quests/eden/eden_common.txt]
+quest_ids: [7238, 7239, 7240]  # 7241 只是冷卻，寫在 again
+join: true
+exp: [0, 0]
+reward: []  # 指定那件防具的第三、第四格各得一個隨機附魔
+# 三件都附過魔就停。carded 是「這件物品的卡片欄不是空的」。
+done: {carded: [15031, 2571, 2473]}
+steps:
+- when: {quest: 7240, region: {map: moc_para01, x: [12, 57], y: [10, 39]}}
+  do: talk
+  npc: {map: moc_para01, x: 47, y: 39}
+  nearest_town: prontera
+  answers:
+  - {zh: 進去。, en: Enter.}
+  next: {map: moc_para01, at: [106, 14]}
+  source: eden_common.txt:320-342
+- when: {quest: 7239, has: {7319: 20}, region: {map: moc_para01, x: [12, 57], y: [10, 39]}}
+  do: talk
+  npc: {map: moc_para01, x: 47, y: 39}
+  nearest_town: prontera
+  answers:
+  - {zh: 進去。, en: Enter.}
+  next: {map: moc_para01, at: [106, 14]}
+  source: eden_common.txt:320-342
+- when: {quest: 7238, has: {1002: 20, 998: 10}, region: {map: moc_para01, x: [12, 57], y: [10, 39]}}
+  do: talk
+  npc: {map: moc_para01, x: 47, y: 39}
+  nearest_town: prontera
+  answers:
+  - {zh: 進去。, en: Enter.}
+  next: {map: moc_para01, at: [106, 14]}
+  source: eden_common.txt:320-342
+- when: {quest: 7241, timer: over, region: {map: moc_para01, x: [12, 57], y: [10, 39]}}
+  do: talk
+  npc: {map: moc_para01, x: 47, y: 39}
+  nearest_town: prontera
+  answers:
+  - {zh: 進去。, en: Enter.}
+  next: {map: moc_para01, at: [106, 14]}
+  source: eden_common.txt:320-342
+- when: {no_quest: true, region: {map: moc_para01, x: [12, 57], y: [10, 39]}}
+  do: talk
+  npc: {map: moc_para01, x: 47, y: 39}
+  nearest_town: prontera
+  answers:
+  - {zh: 進去。, en: Enter.}
+  next: {map: moc_para01, at: [106, 14]}
+  source: eden_common.txt:320-342
+- when: {quest: 7240}
+  do: talk
+  npc: {name: 米賀爾, map: moc_para01, x: 111, y: 83}
+  nearest_town: prontera
+  needs_room: {slots: 5}
+  answers:
+  - {zh: 強化裝備, en: Strengthen Equipment}
+  # plain：這件在身上而且還沒附過魔才選。再附一次會把原來兩個附魔都換掉。
+  - {zh: 伊甸園鎧甲Ⅳ, en: Eden Group Armor IV, plain: 15031}
+  - {zh: 伊甸園斗篷Ⅱ, en: Eden Group Manteau II, plain: 2571}
+  - {zh: 伊甸園短靴Ⅳ, en: Eden Group Boots IV, plain: 2473}
+  - {zh: 是，強化它。, en: "Yes, enhance it."}
+  next: {quest: 7241}
+  source: eden_quests.txt:3770-3781,4015-4099
+- when: {quest: 7239, has: {7319: 20}}
+  do: talk
+  npc: {name: 米賀爾, map: moc_para01, x: 111, y: 83}
+  nearest_town: prontera
+  needs_room: {slots: 5}
+  answers:
+  - {zh: 私人委託, en: Personal Request}
+  next: {quest: 7240}
+  source: eden_quests.txt:3832-3862
+- when: {quest: 7238, has: {1002: 20, 998: 10}}
+  do: talk
+  npc: {name: 米賀爾, map: moc_para01, x: 111, y: 83}
+  nearest_town: prontera
+  needs_room: {slots: 5}
+  answers:
+  - {zh: 私人委託, en: Personal Request}
+  next: {quest: 7240}
+  source: eden_quests.txt:3832-3862
+- when: {quest: 7239}
+  do: gather
+  items:
+  - item: 7319  # 老舊的鐵板
+    count: 20
+    from:
+    - {monster: 1617, name: 廢鐵暖爐, map: ein_dun02, amount: 30, chance_pct: 19, level: 92}
+    - {monster: 1682, name: 消防魔, map: lhz_dun01, amount: 101, chance_pct: 25, level: 121}
+    shop: ~
+- when: {quest: 7238}
+  do: gather
+  items:
+  - item: 1002  # 鐵礦石
+    count: 20
+    from:
+    - {monster: 1613, name: 金屬波利, map: ein_fild08, amount: 139, chance_pct: 5, level: 81}
+    shop: ~
+  - item: 998  # 鐵
+    count: 10
+    from:
+    - {monster: 1613, name: 金屬波利, map: ein_fild08, amount: 139, chance_pct: 2.5, level: 81}
+    - {monster: 1403, name: 武士火槍兵, map: ama_dun01, amount: 63, chance_pct: 27.5, level: 88}
+    shop: ~
+# 冷卻過了，7241 還留在任務視窗上，要先跟他說一次才會消掉，再說一次才接得到。
+- when: {quest: 7241, timer: over}
+  do: talk
+  npc: {name: 米賀爾, map: moc_para01, x: 111, y: 83}
+  nearest_town: prontera
+  needs_room: {slots: 5}
+  answers:
+  - {zh: 私人委託, en: Personal Request}
+  next: {no_quest: true}
+  source: eden_quests.txt:3873-3889
+- when: {no_quest: true}
+  do: talk
+  npc: {name: 米賀爾, map: moc_para01, x: 111, y: 83}
+  nearest_town: prontera
+  needs_room: {slots: 5}
+  answers:
+  - {zh: 私人委託, en: Personal Request}
+  - {zh: 沒問題。, en: Sure thing.}
+  next: {quest_any: [7238, 7239]}
+  source: eden_quests.txt:3788-3831

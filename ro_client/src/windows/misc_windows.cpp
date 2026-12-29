@@ -1,6 +1,8 @@
 #include "windows/misc_windows.hpp"
+#include "locale/fallback_names.hpp"
 
 #include "windows/item_source.hpp"
+#include "ui/line_break.hpp"
 #include "ui/text_colour.hpp"
 #include "windows/item_tooltip.hpp"
 
@@ -138,35 +140,26 @@ int draw_coloured(Panel& panel, const TextRenderer& text, int x, int y, int widt
                   ro::Rgba base, bool draw, float size, int line_h) {
     // review client#38: measured without drawing (TextRenderer::measure gives
     // the same widths as rendering each prefix did).
-    const auto measure = [&](const std::string& s) { return text.measure(s, size); };
-    int lines = 1;
-    std::string plain; // the current line so far
-    for (const auto& piece : desc_pieces(line, base)) {
-        std::string seg;
-        int seg_x = measure(plain);
-        const auto flush = [&] {
-            if (draw && !seg.empty()) {
-                const auto img = text.render(seg, size, piece.color);
-                text_left(panel.canvas(), img, x + seg_x, y + (lines - 1) * line_h + int(img.image.height));
-            }
-            seg.clear();
-        };
-        for (std::size_t i = 0; i < piece.text.size();) {
-            const auto n = std::min(utf8_length(static_cast<unsigned char>(piece.text[i])), piece.text.size() - i);
-            const std::string ch = piece.text.substr(i, n);
-            if (!plain.empty() && measure(plain + ch) > width) {
-                flush();
-                ++lines;
-                plain.clear();
-                seg_x = 0;
-            }
-            plain += ch;
-            seg += ch;
-            i += n;
+    const auto measure = [&](std::string_view s) { return text.measure(s, size); };
+    const auto pieces = desc_pieces(line, base);
+    std::string plain; // the line without its colours: where it is broken does not depend on them
+    for (const auto& piece : pieces) plain += piece.text;
+    const auto starts = line_break::rows(plain, [&](std::string_view part) { return measure(part) <= width; });
+    if (!draw) return int(starts.size());
+    std::size_t begin = 0; // of the piece, in plain
+    for (const auto& piece : pieces) {
+        const std::size_t end = begin + piece.text.size();
+        for (std::size_t row = 0; row < starts.size(); ++row) {
+            const std::size_t row_end = row + 1 < starts.size() ? starts[row + 1] : plain.size();
+            const std::size_t from = std::max(begin, starts[row]), to = std::min(end, row_end);
+            if (from >= to) continue;
+            const auto img = text.render(plain.substr(from, to - from), size, piece.color);
+            const int left = measure(std::string_view(plain).substr(starts[row], from - starts[row]));
+            text_left(panel.canvas(), img, x + left, y + int(row) * line_h + int(img.image.height));
         }
-        flush();
+        begin = end;
     }
-    return lines;
+    return int(starts.size());
 }
 
 // --- Escape ------------------------------------------------------------------
@@ -390,28 +383,41 @@ void ItemCompareWindow::refresh(const WindowContext& ctx) {
     }
     // review client#32: dirty_ (show) or a change of this item or of what is
     // worn there redraws; otherwise the last drawing stays.
-    const auto item_key = [](const ro::protocol::InventoryItem& it) {
+    const auto options_key = [](const ro::protocol::InventoryItem& it) {
+        std::string out;
+        for (const auto& o : it.options) out += "," + std::to_string(o.index) + "=" + std::to_string(o.value);
+        return out;
+    };
+    const auto item_key = [&](const ro::protocol::InventoryItem& it) {
         return std::to_string(it.index) + ":" + std::to_string(it.item_id) + ":" + std::to_string(it.refine) + ":" +
                std::to_string(int(it.identified)) + ":" + std::to_string(it.location) + ":" + std::to_string(it.type) + ":" +
                std::to_string(it.cards[0]) + "," + std::to_string(it.cards[1]) + "," + std::to_string(it.cards[2]) + "," +
-               std::to_string(it.cards[3]);
+               std::to_string(it.cards[3]) + options_key(it);
     };
     std::string key = item_key(item);
     for (const auto* other : worn) key += "/" + item_key(*other);
     if (!dirty_ && key == drawn_ && panel.width()) return;
     dirty_ = false;
     drawn_ = key;
-    constexpr int col_w = 230, card_h = 92;
+    constexpr int col_w = 230, card_h = 92, option_h = 16;
+    // Its random options come under the cards, a line each.
+    const auto options_of = [&](const ro::protocol::InventoryItem& it) {
+        return item_tooltip::option_lines(item_tooltip::source_of(it).options, ctx.option_text);
+    };
+    const auto height_of = [&](const ro::protocol::InventoryItem& it) { return card_h + option_h * int(options_of(it).size()); };
+    int worn_h = worn.empty() ? card_h + 4 : 0;
+    for (const auto* other : worn) worn_h += height_of(*other) + 4;
     const int w = width;
-    const int h = title_h + 8 + std::max<int>(1, int(worn.size())) * (card_h + 4) + 34;
+    const int h = title_h + 8 + std::max(height_of(item) + 4, worn_h) + 34;
     panel.begin(ctx.text, w, h, "物品比較", "");
     auto& out = panel.canvas();
     const auto card = [&](int x, int y, const ro::protocol::InventoryItem& it, const std::string& heading) {
-        fill(out, x, y, col_w, card_h, ro::Rgba{40, 44, 58, 255});
-        frame(out, x, y, col_w, card_h, slot_edge);
+        const int box_h = height_of(it);
+        fill(out, x, y, col_w, box_h, ro::Rgba{40, 44, 58, 255});
+        frame(out, x, y, col_w, box_h, slot_edge);
         panel.label(ctx.text, x + 6, y + 4, heading, gold, 12);
         put_icon(panel, ctx, it.item_id, x + 6, y + 22);
-        panel.item(x, y, col_w, card_h, item_tooltip::source_of(it));
+        panel.item(x, y, col_w, box_h, item_tooltip::source_of(it));
         std::string name = refine_prefix(it.refine) + ctx.name(it.item_id);
         if (!it.identified) name += "（未鑑定）";
         panel.label(ctx.text, x + 38, y + 22, name, white, 12);
@@ -422,6 +428,11 @@ void ItemCompareWindow::refresh(const WindowContext& ctx) {
         std::string cards;
         for (const auto id : item_tooltip::card_ids(it.cards)) cards += (cards.empty() ? "卡片：" : "、") + ctx.name(id);
         if (!cards.empty()) panel.label(ctx.text, x + 38, y + 74, ui::Panel::wrap(ctx.text, cards, col_w - 44, 11).front(), gold, 11);
+        int row = y + card_h - 2;
+        for (const auto& option : options_of(it)) {
+            panel.label(ctx.text, x + 38, row, ui::Panel::wrap(ctx.text, option, col_w - 44, 11).front(), white, 11);
+            row += option_h;
+        }
     };
     card(pad, title_h + 8, item, "這件");
     int y = title_h + 8;
@@ -431,7 +442,7 @@ void ItemCompareWindow::refresh(const WindowContext& ctx) {
     }
     for (const auto* other : worn) {
         card(pad + col_w + 8, y, *other, "目前裝備");
-        y += card_h + 4;
+        y += height_of(*other) + 4;
     }
     // ItemInfo.js canPreviewItem: headgear or garment with a sprite.
     constexpr std::uint32_t previewable = eqp_head_low | eqp_head_mid | eqp_head_top | eqp_costume_head_low |
@@ -530,7 +541,7 @@ void SkillDescriptionWindow::refresh(const WindowContext& ctx, int screen_w, int
             if (id.empty() || id == kept) lines.push_back(std::move(text));
         }
     } else {
-        lines.push_back("skill " + std::to_string(skill_));
+        lines.push_back(fallback_names::skill(skill_));
     }
     constexpr int w = 340, text_w = w - 2 * pad, line_h = 17;
     int count = 0;

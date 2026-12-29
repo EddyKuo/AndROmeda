@@ -1,4 +1,5 @@
 #include "windows/shops_inv_data.hpp"
+#include "locale/fallback_names.hpp"
 
 #include <algorithm>
 
@@ -242,7 +243,7 @@ void ShopsInvData::add_lengths(ro::protocol::PacketLengths& lengths) {
 
 std::string ShopsInvData::name(std::uint32_t item_id) const {
     auto out = item_name ? item_name(item_id) : std::string{};
-    return out.empty() ? "item " + std::to_string(item_id) : out;
+    return out.empty() ? fallback_names::item(item_id) : out;
 }
 
 void ShopsInvData::say(std::string text, bool error) {
@@ -372,7 +373,7 @@ bool ShopsInvData::handle(std::span<const std::uint8_t> p) {
         const auto index = u16(p, 2);
         const bool in_favorite = p.size() > 4 && p[4] == 0;
         tab_moves_.push_back({index, in_favorite});
-        traces_.push_back("item " + std::to_string(index) + (in_favorite ? " to favourites" : " to its tab"));
+        traces_.push_back(fallback_names::item(index) + (in_favorite ? " to favourites" : " to its tab"));
         return true;
     }
     case zc_itemlistwin_open: // Item.js onListWinItem
@@ -468,27 +469,14 @@ void ShopsInvData::submit() {
         if (!items.empty()) outbox_.push_back(encode_market_purchase(items));
         break;
     }
-    case Store::Kind::barter: { // onBarterBuyList onSubmit
-        std::vector<BarterLine> items;
+    case Store::Kind::barter:
+    case Store::Kind::barter_ext: {
+        std::vector<std::pair<const StoreItem*, std::uint32_t>> rows;
         for (const auto& item : store.items) {
-            if (!item.count) continue;
-            BarterLine line{item.item_id, std::uint32_t(item.count), 0xffff, item.shop_index};
-            if (!item.currencies.empty()) {
-                if (const auto* have = find_item(item.currencies.front().item_id)) line.inventory_index = have->index;
-            }
-            items.push_back(line);
+            if (item.count) rows.push_back({&item, std::uint32_t(item.count)});
         }
-        lines = items.size();
-        if (!items.empty()) outbox_.push_back(encode_barter_purchase(items));
-        break;
-    }
-    case Store::Kind::barter_ext: { // onExpandedBarterBuyList onSubmit
-        std::vector<BarterLine> items;
-        for (const auto& item : store.items) {
-            if (item.count) items.push_back({item.item_id, std::uint32_t(item.count), 0xffff, item.shop_index});
-        }
-        lines = items.size();
-        if (!items.empty()) outbox_.push_back(encode_barter_ext_purchase(items));
+        lines = rows.size();
+        send_barter(rows);
         break;
     }
     case Store::Kind::cash: { // onBuyCashList onSubmit (kafrapts = 0)
@@ -512,6 +500,33 @@ void ShopsInvData::submit() {
     if (store.kind == Store::Kind::market) return;
     for (auto& item : store.items) item.count = 0;
     ++store_version;
+}
+
+void ShopsInvData::send_barter(const std::vector<std::pair<const StoreItem*, std::uint32_t>>& rows) {
+    if (rows.empty()) return;
+    std::vector<BarterLine> lines;
+    for (const auto& [item, amount] : rows) {
+        BarterLine line{item->item_id, amount, 0xffff, item->shop_index};
+        // onBarterBuyList onSubmit; rathena looks for the currency itself (npc_barter_purchase).
+        if (store.kind == Store::Kind::barter && !item->currencies.empty()) {
+            if (const auto* have = find_item(item->currencies.front().item_id)) line.inventory_index = have->index;
+        }
+        lines.push_back(line);
+    }
+    // onBarterBuyList / onExpandedBarterBuyList onSubmit
+    outbox_.push_back(store.kind == Store::Kind::barter ? encode_barter_purchase(lines) : encode_barter_ext_purchase(lines));
+}
+
+void ShopsInvData::barter_rows(const std::vector<std::pair<std::uint32_t, std::uint32_t>>& rows) {
+    if (!barter()) return;
+    std::vector<std::pair<const StoreItem*, std::uint32_t>> wanted;
+    for (const auto& [row, amount] : rows) {
+        const auto found = std::ranges::find(store.items, row, &StoreItem::shop_index);
+        if (found == store.items.end()) return;
+        wanted.push_back({&*found, amount});
+    }
+    send_barter(wanted);
+    traces_.push_back("store purchase: " + std::to_string(wanted.size()) + " lines");
 }
 
 void ShopsInvData::buy_and_close(const std::vector<std::pair<std::uint32_t, std::int32_t>>& items) {

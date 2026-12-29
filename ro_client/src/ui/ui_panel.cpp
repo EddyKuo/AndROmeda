@@ -1,5 +1,7 @@
 #include "ui/ui_panel.hpp"
 
+#include "ui/line_break.hpp"
+
 #include <algorithm>
 
 namespace ui {
@@ -85,6 +87,11 @@ std::vector<std::string> Panel::wrap(const TextRenderer& text, const std::string
     std::string line;
     int width = 0;
     std::size_t i = 0;
+    // One glyph rendered alone, less its two outline pixels.
+    const auto glyph_width = [&](const std::string& glyph) {
+        return std::max(1, int(text.render(glyph == " " ? "i" : glyph, size, white).image.width) - 2);
+    };
+    const auto length = [](unsigned char c) -> std::size_t { return c < 0x80 ? 1 : c < 0xe0 ? 2 : c < 0xf0 ? 3 : 4; };
     while (i < value.size()) {
         const unsigned char c = static_cast<unsigned char>(value[i]);
         if (c == '\n') {
@@ -93,14 +100,19 @@ std::vector<std::string> Panel::wrap(const TextRenderer& text, const std::string
             ++i;
             continue;
         }
-        const std::size_t n = c < 0x80 ? 1 : c < 0xe0 ? 2 : c < 0xf0 ? 3 : 4;
-        const std::string glyph = value.substr(i, n);
-        i += n;
-        // One glyph rendered alone, less its two outline pixels.
-        const int gw = std::max(1, int(text.render(glyph == " " ? "i" : glyph, size, white).image.width) - 2);
+        const std::string glyph = value.substr(i, length(c));
+        i += glyph.size();
+        const int gw = glyph_width(glyph);
         if (width + gw > w && !line.empty()) {
-            lines.push_back(std::exchange(line, {}));
+            std::string rest = glyph == " " ? std::string{} : line.substr(line_break::cut(line, glyph));
+            line.resize(line.size() - (glyph == " " ? 0 : rest.size()));
+            lines.push_back(std::exchange(line, std::move(rest)));
             width = 0;
+            for (std::size_t at = 0; at < line.size();) {
+                const auto moved = line.substr(at, length(static_cast<unsigned char>(line[at])));
+                width += glyph_width(moved);
+                at += moved.size();
+            }
             if (glyph == " ") continue;
         }
         line += glyph;

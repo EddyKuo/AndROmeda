@@ -13,13 +13,15 @@ import math
 from ro_agent.behavior import company
 from ro_agent.behavior.job_quest.state import Offers, Pace
 from ro_agent.behavior.situation import SKILLED, Situation
-from ro_agent.behavior.town import areas, goods, jobs, potions
-from ro_agent.config.job_quests import JobQuest, Reward, is_gathering
-from ro_agent.config.routes import APART, EASY
+from ro_agent.behavior.town import areas, goods, jobs, next_job, potions
+from ro_agent.config.job_quests import EDEN, JobQuest, Reward, is_gathering
+from ro_agent.config.routes import APART, EASY, MONEY
 from ro_agent.engine.types import Quest
 from ro_agent.rules.names import id_of
 
 MINUTE = 60_000
+# Without a time to wait of its own a quest is done once in so long, when the player wants all of them.
+REST_MS = 20 * 60 * MINUTE
 # After so long on a ground we know what it gives.
 MEASURE_MS = 5 * MINUTE
 # No hunt kills faster than this, however weak they are: one walks from one to the next.
@@ -55,26 +57,23 @@ PAUSE_MS = 5_000
 REWARD_MS = 2_000
 
 
-def current(s: Situation) -> JobQuest | None:
-    """The one to be done now."""
+def find(s: Situation) -> JobQuest | None:
+    """The one to be done now. Asked once in each look (choice.py)."""
     known, o = s.profile.exp_quests.known, s.memory.offers
     if not known or s.frame.quests is None or {"quests", "bag"} & set(s.frame.unread) or s.me.map is None:
         return None
-    if o.seen_ms != s.now:
-        _watch(s, o)
-        o.seen_ms = s.now
-        o.found = _find(s, o)
-    return known.get(o.found)
+    _watch(s, o)
+    o.seen_ms = s.now
+    return known.get(_find(s, o))
 
 
 def give_up(s: Situation) -> str:
     """The one we are at does not work out. Empty: we are at none."""
-    o = s.memory.offers
-    if not o.found or o.seen_ms != s.now:
+    if s.quest is None or s.quest.reward is None:
         return ""
-    name = o.found
-    o.closed[name] = _later(s)
-    o.name = o.found = ""
+    o, name = s.memory.offers, s.quest.name
+    o.rests.put_off(name, until_ms=_later(s))
+    o.name = ""
     return name
 
 
@@ -94,35 +93,62 @@ def _find(s: Situation, o: Offers) -> str:
     if (quest := known.get(o.name)) is not None and _goes_on(s, o, quest):
         return o.name
     if quest is not None and _entry(s, quest.quests) is None and o.task.ms >= s.config.exp_quests.max_min * MINUTE:
-        o.closed[o.name] = _later(s)
+        o.rests.put_off(o.name, until_ms=_later(s))
     o.name, o.taken, o.task = "", False, Pace()
-    if (s.memory.town.trip is None and not s.safe) or goods.worth(s) < s.config.exp_quests.from_zeny:
-        # These pay no money.
+    if s.memory.town.trip is None and not s.safe:
         return ""
-    if sum((s.me.base_level or 0) < until for until in o.too_hard.values()) >= WARNED:
+    money = goods.worth(s)
+    if len(o.rests.levels(above=s.me.base_level or 0)) >= WARNED:
         s.skip("討伐任務", f"已經有 {WARNED} 個太難，先升級或換好一點的裝備")
         return ""
-    offers = [(worth, quest) for quest in known.values() if (worth := _worth(s, o, quest)) > 0]
+    # These pay no money.
+    offers = [
+        (worth, quest)
+        for quest in known.values()
+        if money >= _from_zeny(s, quest) and (worth := _worth(s, o, quest)) > 0
+    ]
     if offers:
         o.name = max(offers, key=lambda offer: offer[0])[1].name
     return o.name
 
 
+def _anyway(s: Situation, quest: JobQuest) -> bool:
+    """The player wants all of the Eden Group's done, also those that give less than our own ground."""
+    rule = s.config.eden_quests
+    return quest.family == EDEN and rule.enabled and rule.boards == "all"
+
+
+def _from_zeny(s: Situation, quest: JobQuest) -> int:
+    return s.config.eden_quests.from_zeny if _anyway(s, quest) else s.config.exp_quests.from_zeny
+
+
 def is_free(s: Situation) -> bool:
+    """For something that gives experience and no money."""
+    plan = s.profile.training
+    saves = plan is not None and plan.for_money
+    return can_leave(s) and not saves and not is_full_grown(s) and not is_saving(s)
+
+
+def is_full_grown(s: Situation) -> bool:
+    """The highest level: experience is worth nothing any more."""
+    return s.me.base_exp_next in FULL and s.me.job_exp_next in FULL
+
+
+def is_saving(s: Situation) -> bool:
+    """The levels for the next job are there, only its price is missing, and these quests pay none. Seen live: a
+    merchant 70/50 with 1,800 Zeny took one on ein_fild06, where a blow is a third of his HP: two deaths."""
+    return next_job.ripe(s) is not None
+
+
+def can_leave(s: Situation) -> bool:
     """Alone, and with nothing else to see to."""
     plan, town = s.profile.training, s.memory.town
     if s.me.base_level is None or s.me.job_id is None or s.memory.company.part is not None or areas.follows(s):
         return False
     if company.may_form(s):
         return False
-    if plan is not None and (plan.current is None or plan.current.endswith((EASY, *APART))):
-        return False
-    if s.me.base_exp_next in FULL and s.me.job_exp_next in FULL:
-        # The highest level: experience is worth nothing any more.
-        return False
-    if jobs.ripe(s) is not None:
-        # The levels for the next job are there, only its price is missing, and these quests pay none. Seen live: a
-        # merchant 70/50 with 1,800 Zeny took one on ein_fild06, where a blow is a third of his HP: two deaths.
+    # From the ground where only the money for the next job is earned a course is still brought to its end.
+    if plan is not None and (plan.current is None or plan.current.endswith((EASY, *(APART.keys() - set(MONEY))))):
         return False
     return not town.stranded and town.job is None and jobs.due(s) is None and not goods.no_wing_home(s)
 
@@ -145,19 +171,35 @@ def _entry(s: Situation, quests: frozenset[int]) -> Quest | None:
 
 
 def _count(quest: JobQuest) -> int:
-    return next(item.count for step in quest.steps if step.do == "gather" for item in step.items if item.quest)
+    """0: only things are asked for."""
+    hunts = (step for step in quest.steps if step.do == "gather")
+    return max((sum(item.count for item in step.items if item.quest) for step in hunts), default=0)
 
 
 def _left(s: Situation, quest: JobQuest) -> int:
     """So many are still to be killed."""
     entry = _entry(s, quest.quests)
     if entry is None:
-        return _count(quest)
-    return 0 if entry.complete else sum(max(0, goal.need - goal.count) for goal in entry.objectives)
+        kills = _count(quest)
+    else:
+        kills = 0 if entry.complete else sum(max(0, goal.need - goal.count) for goal in entry.objectives)
+    brings = quest.reward.brings if quest.reward is not None else ()
+    missing = [
+        math.ceil(max(0, count - goods.have(s, item)) * 100 / chance) for item, count, chance in brings if chance > 0
+    ]
+    return max(kills, *missing, 0)
+
+
+def _is_done(s: Situation, quest: JobQuest) -> bool:
+    """Only to be handed in. The log says nothing of a quest that only wants something brought."""
+    entry = _entry(s, quest.quests)
+    return entry is not None and (entry.complete or not entry.objectives) and _left(s, quest) == 0
 
 
 def _resting(s: Situation, reward: Reward) -> bool:
     """It cannot be had again yet."""
+    if not reward.again:
+        return False
     entry = _entry(s, frozenset({reward.again}))
     return entry is not None and (entry.ends_at_ms is None or entry.ends_at_ms > s.now)
 
@@ -166,16 +208,22 @@ def _worth(s: Situation, o: Offers, quest: JobQuest) -> float:
     """How much more it gives than our own ground, as a factor. 0: not enough, or it cannot be had now."""
     reward, level, begun = quest.reward, s.me.base_level or 0, _entry(s, quest.quests) is not None
     assert reward is not None
-    if s.now < o.closed.get(quest.name, 0) or level < max(o.too_hard.get(quest.name, 0), reward.levels[0]):
+    anyway = _anyway(s, quest)
+    if level < reward.levels[0] or o.rests.why_not(quest.name, s.now, level):
+        return 0
+    if anyway and s.memory.chains.rested.why_not(quest.name, s.now):
         return 0
     if begun and _is_outgrown(s, quest):
+        return 0
+    if not begun and any(entry.quest_id in reward.shares for entry in s.frame.quests or ()):
+        # Its giver has nothing for us before the other one is handed in.
         return 0
     above = _average(reward, 0) - level
     if not begun and (_resting(s, reward) or level > reward.levels[1] or above > _most_above(s)):
         return 0
     if not _strikes_there(s, o, reward) or _deadly(s, o, reward):
         return 0
-    here = areas.on_ground(s) and (s.me.map or "").casefold() == reward.map
+    here = areas.on_ground(s) and s.here == reward.map
     way = HERE_MIN if here else reward.way_min
     left, each = _left(s, quest), _each(s, reward)
     if o.own.ms >= MEASURE_MS and o.own.rate:
@@ -186,15 +234,14 @@ def _worth(s: Situation, o: Offers, quest: JobQuest) -> float:
         return reward.base / (way + left)
     minutes = way + left * max(KILL_MIN, each / rate * _tougher(s, o, reward, each))
     factor = (reward.base * o.bonus + left * each) / minutes / rate
-    return factor if factor * 100 >= 100 + s.config.exp_quests.better_by_pct else 0
+    return factor if anyway or factor * 100 >= 100 + s.config.exp_quests.better_by_pct else 0
 
 
 def _is_outgrown(s: Situation, quest: JobQuest) -> bool:
     """One that was begun is done to the end, but not by who is so far above its levels by now; only the reward is still
     fetched. Seen live: a soul ascetic of Base 200 went back to the coyotes of a quest for Base 90 to 115, taken as a
     soul reaper."""
-    entry, reward = _entry(s, quest.quests), quest.reward
-    done = entry is not None and entry.complete
+    reward, done = quest.reward, _is_done(s, quest)
     most = s.config.exp_quests.outgrown_levels
     return reward is not None and not done and (s.me.base_level or 0) > reward.levels[1] + most
 
@@ -272,7 +319,7 @@ def ran_dry(s: Situation) -> None:
     """All potions went at one of these soon after we came."""
     o = s.memory.offers
     if o.name and is_gathering(s.profile.name) and o.name in s.profile.exp_quests.known:
-        o.too_hard[o.name] = (s.me.base_level or 0) + STRONGER
+        o.rests.put_off(o.name, level=(s.me.base_level or 0) + STRONGER)
 
 
 def _is_ruinous(s: Situation, o: Offers) -> bool:
@@ -286,22 +333,27 @@ def _is_ruinous(s: Situation, o: Offers) -> bool:
 def _goes_on(s: Situation, o: Offers, quest: JobQuest) -> bool:
     reward, entry, rule = quest.reward, _entry(s, quest.quests), s.config.exp_quests
     assert reward is not None
-    if s.now < o.closed.get(quest.name, 0) or (s.me.base_level or 0) < o.too_hard.get(quest.name, 0):
+    if o.rests.why_not(quest.name, s.now, s.me.base_level or 0):
         return False
     if _is_outgrown(s, quest):
         return False
     if entry is None:
+        if o.taken and not reward.again:
+            # Handed in. Those without a time to wait are done once a day, when all are wanted.
+            s.memory.chains.rested.put_off(quest.name, until_ms=s.now + REST_MS)
+            return False
         # Its giver may first want something brought to him: not for ever.
         o.taken = False
         return not _resting(s, reward) and o.task.ms < rule.max_min * MINUTE
     if not o.taken:
         o.taken, o.task = True, Pace()
     done = sum(goal.count for goal in entry.objectives)
-    if not entry.complete and _is_ruinous(s, o):
+    complete = _is_done(s, quest)
+    if not complete and _is_ruinous(s, o):
         s.skip(quest.goal, f"每分鐘要喝掉 {o.task.costs:,.0f} Zeny 的藥水，那裡的怪太痛，先不做")
-        o.too_hard[quest.name] = (s.me.base_level or 0) + STRONGER
+        o.rests.put_off(quest.name, level=(s.me.base_level or 0) + STRONGER)
         return False
-    if entry.complete or o.task.ms < NONE_MS or (done and o.task.ms < LOOK_MS and not o.task.drunk):
+    if complete or o.task.ms < NONE_MS or (done and o.task.ms < LOOK_MS and not o.task.drunk):
         return True
     left = _left(s, quest)
     minutes = left * o.task.ms / MINUTE / done if done else rule.max_min + 1
@@ -309,17 +361,17 @@ def _goes_on(s: Situation, o: Offers, quest: JobQuest) -> bool:
     # had 9,000 Zeny left of 231,000, and died there.
     if o.task.costs * minutes * 100 > rule.potion_zeny_pct * (goods.worth(s) + o.potions):
         s.skip(quest.goal, f"每分鐘要喝掉 {o.task.costs:,.0f} Zeny 的藥水，錢不夠打完，先不做")
-        o.closed[quest.name] = _later(s)
+        o.rests.put_off(quest.name, until_ms=_later(s))
         return False
     if o.task.ms < LOOK_MS and done:
         return True
-    if o.own.ms >= MEASURE_MS and o.own.rate:
+    if o.own.ms >= MEASURE_MS and o.own.rate and not _anyway(s, quest):
         pays = (reward.base * o.bonus + left * _each(s, reward)) / max(1, minutes) >= o.own.rate
     else:
         pays = minutes <= rule.max_min
     if not pays:
         s.skip(quest.goal, "比自己練功還慢，先不做")
-        o.closed[quest.name] = _later(s)
+        o.rests.put_off(quest.name, until_ms=_later(s))
     return pays
 
 
@@ -348,9 +400,9 @@ def _watch(s: Situation, o: Offers) -> None:
     _reward(s, o, exp)
     deaths = s.context.counters.get("deaths", 0)
     hard = hunting and s.memory.worst_hit() >= HARD_BLOW * (s.me.max_hp or math.inf)
-    if tasked and o.name and (deaths > o.deaths or hard) and (s.me.base_level or 0) >= o.too_hard.get(o.name, 0):
-        o.died[o.name] = o.died.get(o.name, 0) + 1
-        o.too_hard[o.name] = (s.me.base_level or 0) + STRONGER * o.died[o.name]
+    level = s.me.base_level or 0
+    if tasked and o.name and (deaths > o.deaths or hard) and level >= o.rests.about(o.name).level:
+        o.rests.put_off(o.name, level=level + STRONGER * o.rests.once_more(o.name))
     o.deaths = deaths
 
 

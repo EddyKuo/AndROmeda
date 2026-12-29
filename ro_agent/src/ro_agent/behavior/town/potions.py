@@ -8,11 +8,11 @@ from collections.abc import Mapping
 from ro_agent.behavior.job_quest import progress
 from ro_agent.behavior.memory import HIT_MEMORY_MS
 from ro_agent.behavior.situation import Situation
-from ro_agent.behavior.town import food, pace
+from ro_agent.behavior.town import brews, food, pace
 from ro_agent.behavior.town.drinker import drinker as drinker
 from ro_agent.behavior.town.drinker import prices as prices
 from ro_agent.behavior.town.state import count
-from ro_agent.config.rules import NO_REGEN_PCT
+from ro_agent.rules.bag import FLY_WING, NO_REGEN_PCT, WING_ZENY
 from ro_agent.rules.boost_table import SYRUP
 from ro_agent.rules.potions import ENOUGH, FOUND, KINDS, Drinker, choose, is_feeble
 from ro_agent.rules.worth_table import PAYS
@@ -34,7 +34,7 @@ AGAIN, AGAIN_SYRUPS = 0.3, 3
 # emptied, and it stands there whole again. Seen live: a stalker left one with 10 % and went to earn 52,000 Zeny.
 SPARE, ITS_DAMAGE_STAYS_MS = 1.5, 240_000
 # It is found by flying, with about 17 wings each time.
-FLY_WING, FOE_LEAST_WINGS, WING_ZENY = 601, 60, 250
+FOE_LEAST_WINGS = 60
 FOE_LEAST_SYRUPS, SYRUP_ZENY = 6, 7_000
 # Not worth the way when all we can pay for heals less than this share of the whole HP.
 WORTH_IT = 0.5
@@ -50,6 +50,12 @@ LONG_FIGHT = 40.0
 # So many times the whole HP go into the 310 seconds of the Rune Knights' first trial. Measured: a knight with armour
 # of 55 and a sword of 160 drank 22 times his HP in 248 seconds, and died when nothing was left.
 WON = 27.0
+# So many times the whole HP for a hunt by wing among stronger monsters (``fly`` of a place), and with less than the
+# second we do not set out. There only such potions count as heal this share of the whole HP at once: seen live, 40 of
+# 100 to 250 HP were drunk within 15 seconds by a wizard with 6,400, and he died with a hand full of them.
+WILD, WILD_LEAST, QUICK = 12.0, 6.0, 0.1
+# Whoever cannot pay so many of those buys what the purse gives.
+A_FEW = 5
 # What a hunt brings, by its category.
 LOOT = ("material", "equipment", "card")
 # Of what the bag has room for potions get no less than this part while loot is what fills it: loot can be left lying.
@@ -63,17 +69,31 @@ CHEAP_ABOVE, CHEAPER, CHEAP_MARGIN, CHEAP_EACH_MS = 0.35, 1.5, 1.5, 800
 
 
 def is_ours(s: Situation, item_id: int) -> bool:
-    return s.profile.settings.items.potions.enabled and item_id in KINDS and not saved(s, item_id)
+    known = s.profile.settings.items.potions.enabled and item_id in KINDS
+    return known and not saved(s, item_id) and item_id not in brews.for_the_shop(s)
 
 
 def saved(s: Situation, item_id: int) -> bool:
-    """A quest will ask for these herbs, and no shop has them."""
-    return item_id in FOUND and (item_id in progress.keeps(s) or item_id in progress.needed_later(s))
+    """A quest will ask for these herbs, or an alchemist makes potions of them, and no shop has them. In town also the
+    potions that are for sale: making them takes SP, and the rule for that would drink the blue ones."""
+    if item_id in brews.kept(s) or (s.memory.town.trip is not None and item_id in brews.for_the_shop(s)):
+        return True
+    if item_id not in FOUND:
+        return False
+    if item_id in progress.keeps(s):
+        return True
+    # More than the quest will ask for: the rest is drunk like all others.
+    asked, there = (
+        progress.many_later(s).get(item_id),
+        s.memory.town.stored.get(item_id, 0) + count(s.frame.bag, item_id),
+    )
+    return item_id in progress.needed_later(s) and (asked is None or there <= asked)
 
 
 def bag(s: Situation) -> dict[int, int]:
     """What no shop has does not count once it no longer keeps up with what hits us: 300 novice potions hold a lot."""
-    have = {item_id: n for item_id in KINDS if (n := count(s.frame.bag, item_id)) and not saved(s, item_id)}
+    left_out = brews.for_the_shop(s)
+    have = {i: n for i in KINDS if i not in left_out and (n := count(s.frame.bag, i)) and not saved(s, i)}
     if (who := drinker(s)) is None:
         return have
     return {i: n for i, n in have.items() if i not in FOUND or not is_feeble(who, i)}
@@ -120,6 +140,8 @@ def enough(s: Situation, who: Drinker) -> float:
         # Before a fight that the quest calls a long one (``stock_up``) the pace of the hunt says nothing. Seen live: an
         # assassin set out with 50 syrups; two dogs of the mansion took half of them, the priest the rest in 50 s.
         return LONG_FIGHT * who.max_hp
+    if s.memory.quest.in_the_wild:
+        return WILD * who.max_hp
     if (each := pace_of(s)) is None:
         return ENOUGH * who.max_hp
     wanted = each * s.config.town_service.hunt_min * pace.MARGIN + LAST * who.max_hp
@@ -128,7 +150,8 @@ def enough(s: Situation, who: Drinker) -> float:
 
 def _food(s: Situation, wanted: float) -> float:
     """HP in what was found, as far as it stands for potions. Not in a long fight: there it is too weak."""
-    return 0.0 if s.memory.quest.foe is not None or _long_fight(s) else food.holds(s, wanted)
+    quest = s.memory.quest
+    return 0.0 if quest.foe is not None or quest.in_the_wild or _long_fight(s) else food.holds(s, wanted)
 
 
 def _long_fight(s: Situation) -> bool:
@@ -143,6 +166,8 @@ def _share(s: Situation, have: Mapping[int, int]) -> int:
         # 142,000 Zeny and half a bag of room went into a trial of 310 seconds with 55 syrups, and died after 248.
         return s.me.max_weight or 0
     most = (s.me.max_weight or 0) * s.profile.settings.items.potions.weight_pct // 100
+    if s.memory.quest.in_the_wild:
+        return most
     seen = s.memory.town.pace
     gain = seen.loot()
     if gain is None or s.me.weight is None:
@@ -169,13 +194,19 @@ def pick(s: Situation, *, room: int, zeny: int) -> dict[int, int]:
     auto = s.profile.settings.items.potions
     if who is None or not s.me.max_weight:
         return have
+    asked, wild = prices(s), s.memory.quest.in_the_wild
+    if wild:
+        quick = _quick(who, asked)
+        if any(KINDS[i].level <= who.level and price * A_FEW <= zeny for i, price in quick.items()):
+            # The weak ones wait in the storage: they are heavy, and would pass for something.
+            asked, have = quick, _quick(who, have)
     share = _share(s, have)
     # More than their share leaves no room for arrows and loot: the rest goes into the storage, the weak ones first.
     for i in sorted(have, key=lambda i: who.gets(i) / KINDS[i].weight, reverse=True):
         have[i] = min(have[i], share // KINDS[i].weight)
         share -= have[i] * KINDS[i].weight
     room = min(room, share)
-    foe = s.memory.quest.foe is not None
+    foe = s.memory.quest.foe is not None or wild
     if not foe:
         # Also long before its level is there: at normal rates the dear ones ate what the rebirth was to be paid with.
         # And the gear for a trial goes before the potions for it. Seen live: a lord knight sold loot for 58,000 Zeny,
@@ -190,7 +221,7 @@ def pick(s: Situation, *, room: int, zeny: int) -> dict[int, int]:
     wanted -= who.holds(in_cart(s)) + _food(s, wanted)
     # A fight that counts is not like the hunt.
     each = None if foe or _long_fight(s) else pace_of(s)
-    more = choose(who, prices(s), have, room=max(0, room), zeny=spend, wealth=zeny, enough=wanted, pace=each)
+    more = choose(who, asked, have, room=max(0, room), zeny=spend, wealth=zeny, enough=wanted, pace=each)
     return {i: n for i in KINDS if (n := have.get(i, 0) + more.get(i, 0))}
 
 
@@ -205,15 +236,32 @@ def wants_more(s: Situation) -> bool:
 
 def price_for_a_trial(s: Situation) -> int:
     """What the potions still cost that a trial of five minutes takes, by the strongest that are sold."""
+    return _price_of(s, WON, 0.9 * WON)
+
+
+def price_for_the_wild(s: Situation) -> int:
+    """The same for a hunt by wing among stronger monsters. 0: we have enough to set out."""
+    return _price_of(s, WILD, WILD_LEAST)
+
+
+def _price_of(s: Situation, times: float, will_do: float) -> int:
     who = drinker(s)
     if who is None:
         return 0
     sold = {i: price for i, price in prices(s).items() if KINDS[i].level <= who.level}
-    missing = WON * who.max_hp - who.holds(bag(s)) - who.holds(in_cart(s))
-    if not sold or missing <= WON * who.max_hp / 10:
+    ours = (bag(s), in_cart(s))
+    held = sum(who.holds(_quick(who, have) if s.memory.quest.wild else have) for have in ours)
+    missing = times * who.max_hp - held
+    if not sold or held >= will_do * who.max_hp:
         return 0
     best = max(sold, key=lambda i: who.gets(i) / KINDS[i].weight)
     return math.ceil(missing / who.gets(best)) * sold[best]
+
+
+def _quick(who: Drinker, kinds: Mapping[int, int]) -> dict[int, int]:
+    """Those of ``kinds`` that count when several strong ones hit at once. Seen live: 404 leaves of 38 HP each passed
+    for half of what the hunt takes, and a high wizard set out with nine syrups."""
+    return {i: n for i, n in kinds.items() if who.gets(i) >= QUICK * who.max_hp}
 
 
 def last_a_while(s: Situation, have: Mapping[int, int]) -> bool:
@@ -253,16 +301,22 @@ def missing_for_the_foe(s: Situation) -> int:
     if again and seen is not None and s.now - seen[1] < ITS_DAMAGE_STAYS_MS and seen[0] * SPARE * READY < share:
         share = seen[0] * SPARE * READY
         blue = round(AGAIN_SYRUPS * share / AGAIN)
-    lacking = share * s.config.job_quests.boss_potions * who.max_hp - who.holds(bag(s)) - who.holds(in_cart(s))
+    # Between two trips what lies in the storage is as good as ours, for the next one fetches it. Seen live: 31 syrups
+    # of a stalker that went there while the money was earned were to be paid for once more.
+    lying = s.memory.town.stored if s.memory.town.trip is None else {}
+    ours = who.holds(bag(s)) + who.holds(in_cart(s))
+    ours += who.holds({i: n for i, n in lying.items() if i in KINDS and not is_feeble(who, i) and not saved(s, i)})
+    lacking = share * s.config.job_quests.boss_potions * who.max_hp - ours
     drunk = [price / who.gets(i) for i, price in known.items() if KINDS[i].level <= who.level]
     # Those of the strong kinds, for the others do not keep up; the cheap HP of a red potion tell nothing.
     each = min(
         (known[i] / who.gets(i) for i in (11623, 11622) if i in known and KINDS[i].level <= who.level), default=0
     )
-    syrups = max(0, blue - count(s.frame.bag, SYRUP)) * SYRUP_ZENY
-    wings = 0
-    if s.config.teleport_search.use_wings:
-        wings = max(0, FOE_LEAST_WINGS - count(s.frame.bag, FLY_WING)) * WING_ZENY
+    syrups = max(0, blue - count(s.frame.bag, SYRUP) - lying.get(SYRUP, 0)) * SYRUP_ZENY
+    # Also while the settings of before are in use, that do not fly. Seen live: a stalker had enough with those, and
+    # 13,750 Zeny too little with the ones for the foe. It stood in the shop and changed settings 280 times.
+    wings = max(0, min(FOE_LEAST_WINGS, s.config.job_quests.boss_wings) - count(s.frame.bag, FLY_WING))
+    wings *= WING_ZENY[FLY_WING]
     return syrups + wings + max(0, round(lacking * (each or min(drunk, default=0.0)) * 100 / FOE_ZENY_PCT))
 
 
@@ -292,4 +346,4 @@ def short(s: Situation, zeny: int, *, trial: bool = False) -> str | None:
     left = who.holds(bag(s)) + who.holds(in_cart(s)) + (0.0 if trial else _food(s, enough))
     if left >= enough or not worth_a_trip(s, zeny):
         return None
-    return f"補血藥水只夠補 {int(left)} HP"
+    return f"補血藥水只夠補 {int(left):,} HP"

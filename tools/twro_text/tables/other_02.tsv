@@ -816,9 +816,9 @@ say	[ {*}st Number - {*} ]	[ 第{*}個數字 - {*} ]
 say	[ {*}nd Number - {*} ]	[ 第{*}個數字 - {*} ]
 say	[ {*}rd Number - {*} ]	[ 第{*}個數字 - {*} ]
 say	[ {*}th Number - {*} ]\n[{*}] [{*}] [{*}] [{*}] [{*}]\n[{*}] [{*}] [{*}] [{*}] [{*}]\n[{*}] [{*}] [{*}] [{*}] [{*}]\n[{*}] [{*}] [{*}] [{*}] [{*}]\n[{*}] [{*}] [{*}] [{*}] [{*}]\n[Currently Finished Lines - {*} ]	[ 第{*}個數字 - {*} ]\n[{*}] [{*}] [{*}] [{*}] [{*}]\n[{*}] [{*}] [{*}] [{*}] [{*}]\n[{*}] [{*}] [{*}] [{*}] [{*}]\n[{*}] [{*}] [{*}] [{*}] [{*}]\n[{*}] [{*}] [{*}] [{*}] [{*}]\n[目前完成的連線 - {*} ]
-say	We just have made 5 lines!\nSay ^ff0000Bingo^000000!\nW-we just matched\n5 numbers in a row!\nQuickly, say ''^FF0000Bingo^000000!''\nRemember, you'll only\nhave one chance to say it!	我們剛剛連成5條線了！\n快喊^ff0000Bingo^000000！\n我、我們剛剛連成一排5個數字了！\n快點喊「^FF0000Bingo^000000！」（請用英文輸入Bingo）\n記住，你只有一次機會！
-say	Oh no! I'm sorry, but\nsomeone already yelled\n''bingo'' before you did.\nI'm sorry, but you missed\nyour chance! Better luck,\nnext time, alright?	糟糕！很抱歉，已經有人比你先喊「Bingo」了。\n很抱歉，你錯過機會了！\n下次祝你好運，好嗎？
-say	I'm sorry, but you\nsaid it wrong. Next time,\nmake sure that you yell\nout the word, ''^FF0000Bingo^000000,'' okay?	很抱歉，你喊錯了。\n下次記得要喊出「^FF0000Bingo^000000」這個字喔，好嗎？
+say	We just have made 5 lines!\nSay ^ff0000Bingo^000000!\nW-we just matched\n5 numbers in a row!\nQuickly, say ''^FF0000Bingo^000000!''\nRemember, you'll only\nhave one chance to say it!	我們剛剛連成5條線了！\n快喊^ff0000賓果^000000！\n我、我們剛剛連成一排5個數字了！\n快點喊「^FF0000賓果^000000！」\n記住，你只有一次機會！
+say	Oh no! I'm sorry, but\nsomeone already yelled\n''bingo'' before you did.\nI'm sorry, but you missed\nyour chance! Better luck,\nnext time, alright?	糟糕！很抱歉，已經有人比你先喊「賓果」了。\n很抱歉，你錯過機會了！\n下次祝你好運，好嗎？
+say	I'm sorry, but you\nsaid it wrong. Next time,\nmake sure that you yell\nout the word, ''^FF0000Bingo^000000,'' okay?	很抱歉，你喊錯了。\n下次記得要喊出「^FF0000賓果^000000」這個字喔，好嗎？
 say	^ff0000[__]^000000 [   ] [   ] [   ] [   ]	^ff0000[__]^000000 [   ] [   ] [   ] [   ]
 say	[   ] [   ] [   ] [   ] [   ]	[   ] [   ] [   ] [   ] [   ]
 say	[Helper]\nIf you'd like to play\na game of bingo, then\nplease proceed this way.	[小幫手]\n如果想玩賓果遊戲，請往這邊走。
@@ -829,8 +829,8 @@ menu	Marvelous Medals	神奇的獎牌
 say	[Arcade Owner]\nThe rules for playing bingo\nare simple. First, take a board\nwith 25 boxes organized so that\nthere are five rows and five\ncolumns. Then, number the\nboxes in any order you like.	[遊樂場老闆]\n賓果的規則很簡單。\n首先，拿一張有25個格子、排成五行五列的賓果板。\n然後依你喜歡的順序，在格子裡填上數字。
 say	[Arcade Owner]\nOf course, you must use\nthe numbers 1 through 25.\nWhen everyone's bingo board\nis ready, the game will begin.\nOur game coordinator will call out a number from 1 to 25 at random.	[遊樂場老闆]\n當然，必須使用1到25的數字。\n大家的賓果板都準備好之後，遊戲就會開始。\n我們的主持人會隨機喊出1到25之間的數字。
 say	[Arcade Owner]\nEach time the coordinator\ncalls out a number, make sure\nthat you mark the corresponding\nnumbered square on your bingo\nboard. Now, these are the\nconditions for winning...	[遊樂場老闆]\n主持人每喊出一個數字，\n就要在賓果板上標記對應數字的格子。\n接下來是獲勝的條件……
-say	[Arcade Owner]\nIf you can make a line of\n5 squares in a row, horizontally, vertically, or diagonally, using\nthe numbers called out by the\ncoordinator, you quickly yell\nthe word, ''Bingo.''	[遊樂場老闆]\n如果你能用主持人喊出的數字，\n連成橫、直或斜的一排5格，\n就要趕快喊出「Bingo」。
-say	[Arcade Owner]\nIf you are the first to yell\nthe word, ''Bingo,'' you'll\nwin! But if someone beats you\nto it, then it can't be helped.\nAnyway, it costs 1,000 zeny\nto play each bingo game~	[遊樂場老闆]\n如果你是第一個喊出「Bingo」的人，你就贏了！\n但如果被別人搶先，那也沒辦法。\n對了，每玩一場賓果要1,000 Zeny～
+say	[Arcade Owner]\nIf you can make a line of\n5 squares in a row, horizontally, vertically, or diagonally, using\nthe numbers called out by the\ncoordinator, you quickly yell\nthe word, ''Bingo.''	[遊樂場老闆]\n如果你能用主持人喊出的數字，\n連成橫、直或斜的一排5格，\n就要趕快喊出「賓果」。
+say	[Arcade Owner]\nIf you are the first to yell\nthe word, ''Bingo,'' you'll\nwin! But if someone beats you\nto it, then it can't be helped.\nAnyway, it costs 1,000 zeny\nto play each bingo game~	[遊樂場老闆]\n如果你是第一個喊出「賓果」的人，你就贏了！\n但如果被別人搶先，那也沒辦法。\n對了，每玩一場賓果要1,000 Zeny～
 say	[Arcade Owner]\nAh, if you want to join a\nbingo game, enter the right\ndoor. There must be at least\n5 people to play a game, so\nyou may need to wait until\nthat requirement is fulfilled.	[遊樂場老闆]\n啊，如果想參加賓果遊戲，請進右邊的門。\n至少要5個人才能開始一場遊戲，\n所以你可能得等到人數湊齊。
 say	[Arcade Owner]\nIf you just want to\nwatch the bingo game,\nthen you may enter the\nleft door as a spectator\nin the Bingo Room.	[遊樂場老闆]\n如果只想觀看賓果遊戲，\n可以從左邊的門進入賓果室觀戰。
 say	[Arcade Owner]\nWhen you win a bingo\ngame, you will be rewarded\nwith ''Marvelous Medals,''\nwhich can only be used within\nthis arcade. You also can't trade medals with other players.	[遊樂場老闆]\n贏得賓果遊戲時，你會得到「神奇的獎牌」，\n它只能在這座遊樂場裡使用。\n獎牌也不能和其他玩家交易。

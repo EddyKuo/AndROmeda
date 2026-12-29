@@ -26,12 +26,12 @@ combat:
 #   - { sp_below: 30%, until: 80%, do: 坐下 }                   # SP 低於 30% 就坐，到 80% 才起來
 #   - { sp_below: 10%, use: 藍色藥水, keep_at_least: 3 }        # 留 3 瓶
 #   - { hp_below: 60%, use: [紅色藥水, 黃色藥水] }
-#   - { missing: 能量外套, cast: 能量外套, sp_above: 50% }
+#   - { missing: 能量外套, cast: 能量外套, sp_above: 80% }
 
 buffs:
   - skill: 能量外套
     use_learned_max: true
-    sp_above: 50%
+    sp_above: 80%
     when_status_missing: [能量外套]
 
 attack_skills:

@@ -40,7 +40,7 @@ void ChangeCartWindow::refresh(const WindowContext& ctx) {
     drawn_ = sig;
     constexpr int w = 300, cell = 88;
     const int h = title_h + 8 + 3 * (cell / 2 + 6) + 40;
-    auto& out = panel.begin(ctx.text, w, h, "更換手推車", "MC_CHANGECART");
+    auto& out = panel.begin(ctx.text, w, h, "更換手推車", {});
     (void)out;
     int y = title_h + 6;
     for (int t = 1; t <= 9; ++t) {
@@ -86,7 +86,7 @@ void CartDecorationWindow::refresh(const WindowContext& ctx) {
         }
     };
     const int w = 2 * pad + int(offer->types.size()) * 104, h = title_h + 8 + 50 + 30;
-    panel.begin(ctx.text, std::max(w, 240), h, "手推車裝飾", "MC_CARTDECORATE");
+    panel.begin(ctx.text, std::max(w, 240), h, "手推車裝飾", {});
     for (std::size_t i = 0; i < offer->types.size(); ++i) {
         panel.button(ctx.text, pad + int(i) * 104, title_h + 8, 100, 44, name(offer->types[i]), pick, offer->types[i]);
     }
@@ -186,7 +186,7 @@ void GuildCompanionWindow::refresh(const WindowContext& ctx) {
         // "companion" pane: msg 2078 Guild System.
         panel.begin(ctx.text, w, h, ShopEnchantData::msg(2078, "公會系統"), {});
         panel.label(ctx.text, pad, title_h + 14, "加入公會，或建立自己的公會！", white);
-        panel.label(ctx.text, pad, title_h + 34, "建立公會需要華麗金屬（Emperium）", dim, 12);
+        panel.label(ctx.text, pad, title_h + 34, "建立公會需要華麗金屬", dim, 12);
         panel.button(ctx.text, pad, h - 36, 110, 26, "建立公會", to_namebox);
         panel.button(ctx.text, w - pad - 70, h - 36, 70, 26, "確定", cancel);
         return;

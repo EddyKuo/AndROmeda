@@ -10,8 +10,7 @@
 //   passives AS_KATAR (WeaponAttack.cs), AS_RIGHT / AS_LEFT (WeaponAttack.LeftRightHands).
 // The Assassin link (SC_SPIRIT SL_ASSASIN): Sonic Blow's stun chance here, its damage in Battle/WeaponAttack.cs, its delay in
 // UnitSkill.DelayFix. Cloaking Exceed and Shadow Form are Guillotine Cross / Shadow Chaser skills (their own files);
-// skill_check_cloaking has no variant for them. Left out: TF_MISS walk speed for Assassins (status_calc_speed has no
-// player there).
+// skill_check_cloaking has no variant for them.
 using RoServer.Core.Battle;
 using RoServer.Core.Data;
 using RoServer.Core.Status;

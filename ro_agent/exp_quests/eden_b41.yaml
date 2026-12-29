@@ -1,0 +1,117 @@
+# 伊甸園看板 Base 41–55。數字讀自 npc/re/quests/eden/41-55.txt 和 db/re/quest_db.yml，說明在 docs/5-research/56-eden-quests/562。
+# 接和交都是同一塊看板。沒有冷卻，交完馬上能再接。交的時候沒有選單，也不看等級。只給 Base 經驗。
+# 腳本有 16 個任務，選單只有 12 項：劍魚、邪骸獸人、茲諾克、木乃伊（12084–12087）選不到，所以沒有列。
+family: eden
+name: 伊甸園
+script: [npc/re/quests/eden/41-55.txt, npc/re/quests/eden/eden_common.txt]
+join: eden.yaml
+# 看板在大廳，不進成員房間：eden.yaml 裡寫 door 的那一步不要做，做了會走進另一個房間，要從 107,12 的傳點才回得來。
+door: false
+# 任務共用一個名額：接了任何一個，任務紀錄就多一筆 12088「執行委託中」，交完才能接下一個。
+one_at_a_time: true
+# 看板一開口就檢查負重，接和交都一樣：負重要空 100，背包還要空一格。
+needs_room: {slots: 1, weight: 100}
+way_min: 4
+npc: [moc_para01, 40, 38]
+town: prontera
+hand_in_level: any
+answers:
+- {zh: 查看任務。, en: Check the Missions.}
+- {zh: 接受任務。, en: Accept the mission.}
+each:
+- map: beach_dun3  # 達拉蛙 50 隻
+  level: 41
+  until: 55
+  quest: 12072
+  count: 20
+  exp: [9600, 0]
+  answers:
+  - {zh: 討伐達拉蛙, en: Thara Frog Hunting}
+- map: xmas_dun02  # 玩具士兵 49 隻，會先動手
+  level: 41
+  until: 55
+  quest: 12073
+  count: 15
+  exp: [7200, 0]
+  answers:
+  - {zh: 討伐玩具士兵, en: Cruiser Hunting}
+- map: iz_dun01  # 庫克雷 50 隻
+  level: 41
+  until: 55
+  quest: 12074
+  count: 30
+  exp: [15750, 0]
+  answers:
+  - {zh: 討伐庫克雷, en: Kukre Hunting}
+- map: gef_fild10  # 獸人嬰兒 27 隻，會先動手。圖上有獸人酋長（MVP）
+  level: 41
+  until: 55
+  quest: 12075
+  count: 15
+  exp: [7875, 0]
+  answers:
+  - {zh: 討伐獸人嬰兒, en: Orc Baby Hunting}
+- map: gef_fild10  # 獸人戰士 179 隻，會先動手。圖上有獸人酋長（MVP）
+  level: 41
+  until: 55
+  quest: 12076
+  count: 20
+  exp: [11100, 0]
+  answers:
+  - {zh: 討伐獸人戰士, en: Orc Warrior Hunting}
+- map: iz_dun01  # 螃蟹 60 隻
+  level: 41
+  until: 55
+  quest: 12077
+  count: 15
+  exp: [8550, 0]
+  answers:
+  - {zh: 討伐螃蟹, en: Vadon Hunting}
+- map: beach_dun3  # 邪骸食人魚 30 隻
+  level: 41
+  until: 55
+  quest: 12078
+  count: 30
+  exp: [17100, 0]
+  answers:
+  - {zh: 討伐邪骸食人魚, en: Megalodon Hunting}
+- map: iz_dun02  # 烏賊 40 隻
+  level: 41
+  until: 55
+  quest: 12079
+  count: 15
+  exp: [9000, 0]
+  answers:
+  - {zh: 討伐烏賊, en: Marse Hunting}
+- map: iz_dun02  # 卡那多斯 60 隻
+  level: 41
+  until: 55
+  quest: 12080
+  count: 20
+  exp: [12300, 0]
+  answers:
+  - {zh: 討伐卡那多斯, en: Cornutus Hunting}
+- map: mjo_dun03  # 麥斯特 39 隻，會先動手
+  level: 41
+  until: 55
+  quest: 12081
+  count: 15
+  exp: [9900, 0]
+  answers:
+  - {zh: 討伐麥斯特, en: Myst Hunting}
+- map: hu_fild06  # 貝殼魔靈 87 隻，整張圖都不會先動手
+  level: 41
+  until: 55
+  quest: 12082
+  count: 30
+  exp: [20250, 0]
+  answers:
+  - {zh: 討伐貝殼魔靈, en: Shellfish Hunting}
+- map: iz_dun03  # 氣泡蟲 20 隻
+  level: 41
+  until: 55
+  quest: 12083
+  count: 15
+  exp: [10350, 0]
+  answers:
+  - {zh: 討伐氣泡蟲, en: Marine Sphere Hunting}

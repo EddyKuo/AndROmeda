@@ -14,10 +14,12 @@ from typing import Any, Final
 
 from pydantic import ValidationError
 
+from ro_agent.engine import host_words
 from ro_agent.engine.reasons import CODES, explain
 from ro_agent.ipc.errors import CONNECT_FAILED, LINK_LOST, PROTOCOL, TIMEOUT, IpcError
 from ro_agent.ipc.framing import REQUEST_BYTES, RESPONSE_BYTES, BadLine, decode, encode
 from ro_agent.ipc.protocol import CLIENT_API_MAJOR, PROTOCOL_VERSION, Hello, Limits, params_for
+from ro_agent.rules.error_words import error_text
 
 HOST: Final = "127.0.0.1"
 CONNECT_SEC = 5.0
@@ -63,7 +65,7 @@ class IpcClient:
                 # Room for the longest reply and its LF.
                 reader, writer = await asyncio.open_connection(HOST, port, limit=RESPONSE_BYTES + 1)
         except (OSError, TimeoutError, OverflowError) as error:
-            raise IpcError(CONNECT_FAILED, f"連不上遊戲（{type(error).__name__}）", sent=False) from None
+            raise IpcError(CONNECT_FAILED, f"連不上遊戲（{error_text(error)}）", sent=False) from None
         return cls(reader, writer)
 
     async def hello(self, plugin_id: str, token: str) -> Hello:
@@ -82,7 +84,9 @@ class IpcClient:
             except ValidationError as error:
                 raise IpcError(PROTOCOL, f"握手回覆的「{_where(error)}」不正確") from None
             if hello.protocol_version != PROTOCOL_VERSION or hello.client_api.major != CLIENT_API_MAJOR:
-                found = f"協定 {hello.protocol_version}、API {hello.client_api.major}.{hello.client_api.minor}"
+                found = (
+                    f"第 {hello.protocol_version} 版協定、第 {hello.client_api.major}.{hello.client_api.minor} 版介面"
+                )
                 raise IpcError("VersionMismatch", f"遊戲用的是{found}，這個 RO Agent 不支援")
             if hello.plugin_id != plugin_id:
                 raise IpcError("AuthFailed", "遊戲把這條連線認成別的外掛")
@@ -233,7 +237,7 @@ def _refusal(error: object) -> IpcError:
     return IpcError(
         code,
         # Our words for a code we know, and what the host adds to it. Else what the host says.
-        explain(f"{code}: {detail}") if code in CODES else detail or None,
+        explain(f"{code}: {detail}") if code in CODES else host_words.told(detail) or None,
         detail=detail,
         retry_after_ms=wait if type(wait) is int and wait >= 0 else None,
     )

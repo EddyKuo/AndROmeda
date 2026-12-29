@@ -14,7 +14,10 @@ from textual.content import Content
 from ro_agent.engine.play import Fate, Minute, Moved, Planned, SettingRow, Stock
 from ro_agent.engine.types import Mode, RunState, SourceKind
 from ro_agent.engine.view import DashboardView
-from ro_agent.rules import levels
+from ro_agent.engine.words import place
+from ro_agent.rules import levels, map_names
+from ro_agent.rules.bag import OVERWEIGHT_PCT
+from ro_agent.rules.error_words import error_text
 from ro_agent.rules.permissions import named
 from ro_agent.ui import labels
 from ro_agent.ui.digest import Told
@@ -42,18 +45,20 @@ from ro_agent.ui.draw import (
     span,
     spread,
     trend,
+    warning,
+    wrap,
 )
 from ro_agent.ui.hero import MARKS, STATES, doing
 from ro_agent.ui.members import health
 from ro_agent.ui.news import Happening, Kind
-from ro_agent.ui.text import clean, duration, known, line, lines
+from ro_agent.ui.text import clean, duration, known, line, lines, to_the_minute
 
 #: Older than this the data is worth a word.
 STALE_MS = 2_000
-#: One goes home at this share of the weight at the latest; nothing can be hit any more.
-OVERWEIGHT_PCT = 90
 #: The rate of the last minutes, next to that of the whole run.
 LATELY = 10
+#: No sooner is there a rate of what was earned: one sale would make a fortune of it.
+HOUR_FROM_MS = 300_000
 FATES = {Fate.SELL: "賣掉", Fate.STORE: "存倉", Fate.KEEP: "留著", Fate.WORN: "穿著"}
 
 
@@ -70,7 +75,7 @@ def header(view: DashboardView, width: int) -> Content:
         Content.assemble((state, f"bold {INK} on {colour}")),
         row((labels.SOURCES[view.source], f"bold {WARN}" if simulated else "bold"), "｜", (labels.mode(view), "bold")),
         row((labels.connection(view), SOFT if view.connected else f"bold {WARN}")),
-        row(("方案 ", SOFT), view.profile_name),
+        row(("方案 ", SOFT), map_names.in_short(view.plan)),
     ]
     if view.data_age_ms is None:
         items.append(row(("資料 未知", SOFT)))
@@ -78,9 +83,9 @@ def header(view: DashboardView, width: int) -> Content:
         # In whole seconds: a number that moves with every frame draws the line anew each time.
         items.append(row((f"資料是 {view.data_age_ms // 1000} 秒前的", f"bold {WARN}")))
     if view.source is SourceKind.LIVE and view.mode is Mode.ACTIVE:
-        items.append(row(("控制權 ", SOFT), view.lease))
-    if view.scenario:
-        items.append(row(("情境 ", SOFT), view.scenario))
+        items.append(row(("操作的是 ", SOFT), view.hands))
+    if view.scenario_text:
+        items.append(row(("情境 ", SOFT), view.scenario_text))
     time = row((duration(view.stats.active_ms), "bold"))
     first, *more = pack(items, width - time.cell_length - 2).split("\n")
     return rows([spread(first, time, width), *more])
@@ -89,14 +94,14 @@ def header(view: DashboardView, width: int) -> Content:
 def status(view: DashboardView, width: int, error: BaseException | None, ended: bool, *, brief: bool) -> Content:
     """What keeps it from going on, and what the player has to do. ``brief``: the page itself tells what goes on."""
     if error is not None:
-        return row(("錯誤　", f"bold {BAD}"), f"{type(error).__name__}：{error}。已停止派送，按 Q 離開。")
+        return warning("錯誤　", f"bold {BAD}", f"{error_text(error)}。已停止操作，按 Q 離開。", width)
     style = f"bold {STATES.get(view.run_state, WARN)}"
     reason = view.state_reason or labels.STATES[view.run_state]
     found = []
     # A replay says itself whether it was played to its end or stopped.
     if ended and view.source is not SourceKind.REPLAY:
         gone = "遊戲關掉了，或外掛在遊戲裡被停止" if view.source is SourceKind.LIVE else "資料來源已結束"
-        found.append(row(("結束　", f"bold {WARN}"), f"{gone}。按 Q 離開，再開始一次。{reason}"))
+        found.append(warning("結束　", f"bold {WARN}", f"{gone}。按 Q 離開，再開始一次。{reason}", width))
     elif view.run_state is not RunState.RUNNING:
         if not brief:
             found.append(row(("狀態　", SOFT), (reason, style)))
@@ -105,16 +110,17 @@ def status(view: DashboardView, width: int, error: BaseException | None, ended: 
         found.append(row(("現在　", SOFT), what, (f"　{why}", SOFT)).truncate(width, ellipsis=True))
     if view.config_errors:
         more = f"（共 {len(view.config_errors)} 項，修好後按 F4）"
-        found.append(row(("設定有誤，沿用舊版　", f"bold {BAD}"), view.config_errors[0], more))
-    return rows([*found, *_live_status(view)])
+        found.append(warning("設定有誤，沿用舊版　", f"bold {BAD}", view.config_errors[0] + more, width))
+    found += [warning("要你處理　", f"bold {WARN}", said, width) for said in view.to_do]
+    return rows([*found, *_live_status(view, width)])
 
 
 def alarms(view: DashboardView, error: BaseException | None, ended: bool) -> bool:
     """Whether one of these lines wants something of the player."""
-    return error is not None or ended or bool(view.config_errors) or bool(_live_status(view))
+    return error is not None or ended or bool(view.config_errors or view.to_do) or bool(_live_status(view, 80))
 
 
-def _live_status(view: DashboardView) -> list[Content]:
+def _live_status(view: DashboardView, width: int) -> list[Content]:
     live, strong = view.live, f"bold {WARN}"
     if live is None:
         return []
@@ -122,12 +128,12 @@ def _live_status(view: DashboardView) -> list[Content]:
     if live.login is not None:
         found.append(row(("登入　", SOFT), (live.login, f"bold {BAD}" if live.login_stopped else strong)))
     if view.lease == labels.LEASE_ASKED:
-        found.append(row(("請到遊戲視窗確認自動操作，確認前不會派送", strong)))
+        found.append(row(("請到遊戲視窗確認自動操作，確認前不會操作", strong)))
     if live.missing_permissions:
         names = named(live.missing_permissions)
-        found.append(row(("缺少權限　", strong), names, "（看「設定.yaml」的 deny）"))
+        found.append(warning("缺少權限　", strong, f"{names}，看「設定.yaml」的不准清單（deny）", width))
     if live.keeping:
-        found.append(row((live.keeping, strong)))
+        found += [row((line, strong)) for line in wrap(live.keeping, width)]
     return found
 
 
@@ -148,21 +154,28 @@ def meter(name: str, now: int | None, top: int | None, told: str, about: str, wi
 
 def character(view: DashboardView, width: int) -> Content:
     me = view.self
-    where = f"{known(me.map)} ({me.cell[0]}, {me.cell[1]})" if me.cell else f"地圖 {known(me.map)}"
+    where = map_names.told(me.map, me.cell)
     name = "名字未知" if me.name is None else me.name
     title = clean(f"{known(me.job_name)}　{name}")
     if cell_len(title) + cell_len(where) > width - 5:
-        where = known(me.map)
+        where = map_names.told(me.map)
+    if cell_len(title) + cell_len(where) > width - 5:
+        where = map_names.in_short(where)
     found = [head(title, width, where), *vitals(view, width)]
     for word, level, exp, takes, rate in (
         ("Base", me.base_level, me.base_exp, me.base_exp_next, view.stats.base_exp_per_hour),
         ("Job", me.job_level, me.job_exp, me.job_exp_next, view.stats.job_exp_per_hour),
     ):
         about = f"{span((takes - exp) * 3_600_000 // rate)}升級" if exp is not None and takes and rate else ""
-        about = "已滿級" if levels.is_last(takes) else about
-        found.append(
-            meter(word if level is None else f"{word} {level}", exp, takes, percent(exp, takes), about, width, EXP)
-        )
+        name = word if level is None else f"{word} {level}"
+        if levels.is_last(takes):
+            found.append(meter(name, 1, 1, "", "已滿級", width, EXP))
+        else:
+            found.append(meter(name, exp, takes, percent(exp, takes), about, width, EXP))
+    if me.max_ap:
+        # Only the fourth jobs have them. The last, where there may be no room.
+        told = f"{number(me.ap)} / {number(me.max_ap)}"
+        found.append(meter("AP", me.ap, me.max_ap, percent(me.ap, me.max_ap), told, width, MAIN))
     return rows(found)
 
 
@@ -189,6 +202,12 @@ def lately(minutes: tuple[Minute, ...], what: str) -> int | None:
     return sum(getattr(minute, what) for minute in whole) * 60 // len(whole) if len(whole) >= 3 else None
 
 
+def zeny_an_hour(view: DashboardView) -> int | None:
+    """What the purse wins or loses. None: nobody knows, or it is too early to say."""
+    change, active = None if view.play is None else view.play.zeny_change, view.stats.active_ms
+    return None if change is None or active < HOUR_FROM_MS else change * 3_600_000 // active
+
+
 def income(view: DashboardView, width: int, height: int) -> Content:
     """The rates and the purse, each with its curve over the minutes. The rows left over make the curves taller."""
     stats, play = view.stats, view.play
@@ -208,11 +227,13 @@ def income(view: DashboardView, width: int, height: int) -> Content:
         ]
         found += [fit(room, *told), *chart([getattr(minute, what) for minute in minutes], room, deep, EXP)]
     change = None if play is None else play.zeny_change
+    hourly = zeny_an_hour(view)
     found.append(
         fit(
             room,
             row(("Zeny　", SOFT), (number(view.self.zeny), "bold")),
             row("" if change is None else ("　這次 ", SOFT), "" if change is None else f"{change:+,}"),
+            row("" if hourly is None else (f"　每小時 {hourly:+,}", SOFT)),
             row((f"　花掉 {stats.zeny_spent:,}", SOFT)),
         )
     )
@@ -225,13 +246,14 @@ def income(view: DashboardView, width: int, height: int) -> Content:
 # --- what it carries -------------------------------------------------------------------------------
 
 
-def stock(entry: Stock, width: int) -> Content:
+def stock(entry: Stock, width: int, goes_home: bool) -> Content:
     low = entry.have < entry.least
     top = max(entry.wanted, entry.least, 1)
     colour = BAD if low or not entry.have else WARN if entry.have * 2 < entry.wanted else GOOD
     told = f"{entry.have:,} / {entry.wanted:,}" if entry.wanted else f"{entry.have:,}"
     # A word for it, not only the colour.
-    note = "不夠，要補" if low else f"低於 {entry.least:,} 回城" if entry.least else ""
+    limit = f"低於 {entry.least:,} 回城" if entry.least and goes_home else ""
+    note = limit if not low else "不夠，要補" if goes_home else "不夠，自己補"
     name, numbers, tail = 11, max(14, cell_len(told) + 1), 18
     if width - 2 - name - numbers - tail < 8:
         note, tail = "要補" if low else "", 5
@@ -256,14 +278,21 @@ def stocks(view: DashboardView, width: int, height: int) -> Content:
     shown = ordered if len(ordered) <= most else ordered[: most - 1]
     more = [row((f" 另 {len(ordered) - len(shown)} 種，看「物品」", SOFT))] if len(shown) < len(ordered) else []
     if not more and len(shown) < most and (used := _used(view)):
-        more = [row((f" 用掉 {used}", SOFT))]
-    about = (f"{short} 種要補", f"bold {BAD}") if short else "都夠"
-    return rows([head("補給", width, about), *(stock(entry, width) for entry in shown), *more])
+        more = [row((f" 用掉 {'、'.join(used)}", SOFT))]
+    about = (f"{short} 種要補", f"bold {BAD}") if short else "還不用補"
+    goes_home = view.play is not None and view.play.survey.home_for_stock
+    return rows([head("補給", width, about), *(stock(entry, width, goes_home) for entry in shown), *more])
 
 
-def _used(view: DashboardView) -> str:
+def _used(view: DashboardView) -> list[str]:
     used = sorted(view.stats.items_used.items())
-    return "、".join(f"{view.item_names.get(item) or f'道具 {item} 號'} × {amount}" for item, amount in used)
+    return [f"{view.item_names.get(item) or f'道具 {item} 號'} × {amount:,}" for item, amount in used]
+
+
+def _in_rows(word: str, things: Iterable[str], width: int) -> list[Content]:
+    """Behind their word, and below each other where there are too many for one row."""
+    packed = pack((row(thing) for thing in things), width - 7).split("\n")
+    return [row((f" {pad(word if at == 0 else '', 6)}", SOFT), each) for at, each in enumerate(packed)]
 
 
 def every_stock(view: DashboardView, width: int) -> Content:
@@ -271,10 +300,15 @@ def every_stock(view: DashboardView, width: int) -> Content:
     found = () if view.play is None else view.play.survey.stocks
     if not found:
         return stocks(view, width, 2)
-    told = [head("補給", width), pack((_brief(entry) for entry in found), width - 2)]
-    if used := _used(view):
-        told.append(row(("用掉　", SOFT), used))
-    return rows([told[0], *(each.pad_left(1) for block in told[1:] for each in block.split("\n"))])
+    told = pack((_brief(entry) for entry in found), width - 2).split("\n")
+    used = _used(view)
+    return rows(
+        [
+            head("補給", width),
+            *(each.pad_left(1) for each in told),
+            *(_in_rows("用掉", used, width) if used else ()),
+        ]
+    )
 
 
 def _brief(entry: Stock) -> Content:
@@ -297,11 +331,14 @@ NEWS = {
 }
 
 
+HAUL = (("picked", "撿到"), ("sold", "賣掉"), ("stored", "存倉"))
+
+
 def haul(view: DashboardView, happened: Sequence[Happening], width: int, height: int) -> Content:
     """Kills and loot as they come, the newest last."""
     moved = () if view.play is None else view.play.moved
-    picked = sum(each.amount for each in moved if each.how == "picked")
-    title = head("戰果", width, f"撿到 {picked:,} 件" if picked else "")
+    sums = [(word, sum(each.amount for each in moved if each.how == how)) for how, word in HAUL]
+    title = head("戰果", width, "　".join(f"{word} {amount:,} 件" for word, amount in sums if amount))
     if not happened:
         return rows([title, row((" 打倒怪、撿到東西會列在這裡", SOFT))])
     return rows([title, *(_happening(each) for each in [*happened][-max(1, height - 1) :])])
@@ -311,7 +348,7 @@ def _happening(told: Happening) -> Content:
     mark, colour = NEWS[told.kind]
     loud = told.kind not in (Kind.KILL, Kind.LOOT)
     return row(
-        (f" {duration(told.at_ms)[:5]}  ", SOFT),
+        (f" {to_the_minute(told.at_ms)}  ", SOFT),
         (f"{mark} {told.kind.value}  ", f"bold {colour}" if loud else colour),
         (told.text, "bold" if loud else ""),
         (f" × {told.amount:,}" if told.amount > 1 else "", "bold"),
@@ -328,7 +365,7 @@ CATEGORIES = {
     "登入": SP,
     "設定": SP,
     "決策": "",
-    "票據": SOFT,
+    "動作": SOFT,
 }
 
 
@@ -350,6 +387,7 @@ def entry(told: Told, width: int) -> Content:
 
 # --- the bag ---------------------------------------------------------------------------------------
 
+
 _FATES = {Fate.SELL: "yellow", Fate.STORE: "cyan", Fate.KEEP: "", Fate.WORN: "dim"}
 
 
@@ -368,12 +406,12 @@ def bag_row(thing: Planned) -> tuple[Text, ...]:
     return line(thing.name), amount, line((FATES[thing.fate], _FATES[thing.fate])), line(thing.why)
 
 
-def moved(found: tuple[Moved, ...], ways: Iterable[tuple[str, str]], names: Mapping[int, str]) -> Content:
-    told = []
+def moved(found: tuple[Moved, ...], ways: Iterable[tuple[str, str]], names: Mapping[int, str], width: int) -> Content:
+    told: list[Content] = []
     for how, word in ways:
         things = [f"{names.get(m.item_id) or f'道具 {m.item_id} 號'} × {m.amount:,}" for m in found if m.how == how]
         if things:
-            told.append(row((f" {word}　", SOFT), "、".join(things)))
+            told += _in_rows(word, things, width)
     return rows(told) if told else row((" 還沒有東西進出", SOFT))
 
 
@@ -383,9 +421,9 @@ def moved(found: tuple[Moved, ...], ways: Iterable[tuple[str, str]], names: Mapp
 def plan_head(view: DashboardView) -> Content:
     return row(
         ("方案　", SOFT),
-        (view.profile_name, "bold"),
+        (view.plan, "bold"),
         (f"　第 {view.epochs.profile} 版" if view.epochs.profile else "", SOFT),
-        ("　設定寫在檔案裡，改好存檔後按 F4", SOFT),
+        ("　改好檔案後存檔，一兩秒後生效；沒有生效就按 F4", SOFT),
     )
 
 
@@ -401,10 +439,10 @@ def plan_news(view: DashboardView) -> Text:
 
 
 def setting(told: SettingRow) -> Text:
-    where = f"　{told.source.file}:{told.source.line}" if told.source else "　預設"
+    where = f"　{place(told.source)}" if told.source else "　預設"
     return line(f"{told.path[-1]}：", (told.value, "bold"), (where, "dim"))
 
 
 def about_setting(told: SettingRow) -> Content:
-    where = f"{told.source.file} 第 {told.source.line} 行" if told.source else "沒有寫，用預設值"
-    return row((".".join(told.path), "bold"), (f"　{where}", SOFT), f"　{told.about}" if told.about else "")
+    where = place(told.source) if told.source else "沒有寫，用預設值"
+    return row((" › ".join(told.path), "bold"), (f"　{where}", SOFT), f"　{told.about}" if told.about else "")

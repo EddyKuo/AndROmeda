@@ -10,8 +10,7 @@
 //    18189-18205 clif_quest_show_event
 //  - src/map/mob.cpp:3575-3578 (mob_dead calls quest_update_objective for the killer)
 //
-// Left out: party sharing of kill counts (quest_update_objective_sub needs parties, M4), instance maps
-// for Location, pc_show_questinfo (quest icons over NPCs from questinfo), quest reload
+// pc_show_questinfo is in QuestInfo.cs. Left out: quest reload
 // (quest_reload_check_sub), logging, and save_settings CHARSAVE_QUEST: a quest change is written by the
 // next save (PRD §3.2 #8 keeps immediate writes for the economy only).
 using System.Text;

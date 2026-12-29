@@ -1,0 +1,41 @@
+# 大聲吶喊（商人系的任務技能，155）。產生 presets/skill_quests.json 用，格式見 README.md。
+# 內寇（Necko）不看任務視窗，只看背包：三樣帶齊再找他，選「要！！！！」就教。
+# 值不值得：力量 +4、狀態攻擊 +30（新版算兩次，等於 +60 攻擊），Lv 70～99 的鐵匠每秒傷害多一成半；
+# 花的是七顆珍珠 42,000 Zeny（低價買進 10 級約 32,000），x1 大約存一個多小時。轉生後的進階商人會白送，所以太晚就不去了。
+skill: 155
+name: 大聲吶喊
+jobs: [Merchant, Blacksmith, Alchemist]
+first_job_level: 15
+# 腳本沒有等級限制。香蕉汁要到汶巴拉森林打巧克猴，那張圖是 60 級的。
+base_level: 60
+# 到這個等級還沒學，又打算轉生的，就等轉生後白送的。
+until_base_level: 92
+# 身上有這麼多才開始：珍珠的錢，加上去的路上要用的。
+zeny: 45000
+script: npc/quests/skills/merchant_skills.txt
+steps:
+- when: {has: {722: 7, 532: 1, 921: 50}}
+  do: talk
+  npc: {name: 內寇, map: alberta, x: 83, y: 96, touch: false}
+  nearest_town: alberta
+  answers:
+  - {zh: "要！！！！", en: "Yes!!!!"}
+  source: merchant_skills.txt（Necko）
+- when: {}
+  do: gather
+  items:
+  - item: 532  # 香蕉汁。斐揚的果汁師傅要先做完另一個看不到進度的任務才肯打，所以用打的
+    count: 1
+    from:
+    - {monster: 1214, name: 巧克猴, map: um_fild02, amount: 8, chance_pct: 5, level: 48, few: true}
+    shop: ~
+  - item: 921  # 香菇芽孢
+    count: 50
+    from:
+    - {monster: 1014, name: 魔菇, map: pay_fild08, amount: 148, chance_pct: 80, level: 18}
+    - {monster: 1014, name: 魔菇, map: pay_fild06, amount: 30, chance_pct: 80, level: 18}
+    shop: ~
+  - item: 722  # 珍珠。最後才買，前兩樣沒收齊時錢還在
+    count: 7
+    from: []
+    shop: {map: morocc, x: 166, y: 54, price: 6000}

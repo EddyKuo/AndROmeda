@@ -9,8 +9,9 @@
 
 // ui_partials.tsv (tools/datagen/build_ui_partials.py): item descriptions and slot
 // counts (System/iteminfo_new.lub), map sign names (System/mapInfo.lub), the
-// Private Airship tables (System/PrivateAirplane_True.lub) and the forging
-// material notes (data/metalprocessitemlist.txt).
+// Private Airship tables (System/PrivateAirplane_True.lub), the forging
+// material notes (data/metalprocessitemlist.txt) and the texts of the random
+// options (datainfo/addrandomoptionnametable.lub).
 class PartialsDb {
 public:
     struct Item {
@@ -32,6 +33,8 @@ public:
     // By map name with or without ".gat" / ".rsw".
     [[nodiscard]] const MapSign* map(const std::string& name) const;
     [[nodiscard]] const std::string* process(std::uint32_t item) const;
+    // The text of a random option with %d for its value ("ATK + %d%%"); empty when unknown.
+    [[nodiscard]] std::string option(int index) const;
 
     // PrivateAirship.js / DB/Map/PrivateAirship.js: empty tables let every map pass.
     std::set<std::string> airship_start, airship_end;
@@ -41,7 +44,7 @@ private:
     bool loaded_ = false;
     std::map<std::uint32_t, Item> items_;
     std::map<std::string, MapSign> maps_;
-    std::map<std::uint32_t, std::string> process_;
+    std::map<std::uint32_t, std::string> process_, options_;
 };
 
 // A map name as the tables hold it: lower case, no extension

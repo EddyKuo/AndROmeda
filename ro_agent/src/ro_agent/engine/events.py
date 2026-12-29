@@ -59,6 +59,14 @@ def damage_done(event: GameEvent) -> tuple[str, int] | None:
     )
 
 
+def damage_of_skill(event: GameEvent) -> tuple[int, int] | None:
+    """A skill of ours that did something, and how much."""
+    if event.type != DAMAGE or event.data.get("source") != SELF or event.data.get("target") == SELF:
+        return None
+    skill_id, amount = event.data.get("skill_id"), event.data.get("amount")
+    return (skill_id, amount) if isinstance(skill_id, int) and isinstance(amount, int) and amount > 0 else None
+
+
 def blow(event: GameEvent) -> tuple[str, str] | None:
     """Who struck at whom, whether or not it landed."""
     if event.type != DAMAGE:

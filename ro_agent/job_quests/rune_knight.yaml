@@ -130,6 +130,9 @@ steps:
   source: rune_knight.txt:204-229
 - when: {quest: 3201, not_map: job3_rune01}
   do: talk
+  stock_up: true
+  gear_up: 65000           # 2026-12-29 實測：剛轉生的騎士領主穿長大衣、帶 5 個蒼蠅翅膀走這段，三趟倒下兩次，花掉 6 萬
+  fight_back: true         # 免費傳送師放在騎士團 2 樓的另一頭，整層有 100 隻幽靈劍士和 50 隻卡利斯格，要用飛的
   npc: {name: 敢死隊隊員, map: gl_knt02, x: 150, y: 55, touch: false}
   nearest_town: gl_knt02
   answers: []
@@ -216,7 +219,7 @@ steps:
     answers:
     - {zh: 盧恩的使用原理, en: The principle use of Runes}
     - {zh: 盧恩的種類, en: The types of Runes, ask: 它的力量確實有可能被濫用}
-    - {zh: 停止閱讀, en: Stop Reading, ask: Nosiege、Ingz、Fehu、Urj}
+    - {zh: 停止閱讀, en: Stop Reading, ask: 那特席茲、英格茲、菲胡、烏魯茲}
   - npc: {name: 盧恩的製作與使用, map: job3_rune01, x: 50, y: 36, touch: false}
     answers:
     - {zh: 盧恩石的製作, en: The Making of Rune Stones}

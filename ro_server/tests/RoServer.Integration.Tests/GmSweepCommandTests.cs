@@ -117,6 +117,7 @@ public sealed class GmSweepCommandTests(ServerFixture f)
             Assert.Equal(card.Rate, CardRate()); // the drops are their own command
             Assert.Equal("Drop rate: x100 until the server restarts.", (await Gm(cid, "@droprate 100")).Message);
             Assert.Equal(card.Rate * 100, CardRate());
+            Assert.Equal((10000, 10000), (data.Battle["map_drop_rate"], data.Battle["bonus_drop_rate"])); // ro_server's own two
             Assert.StartsWith("Drop rate: x100.", (await Gm(cid, "@droprate")).Message);
             foreach (var bad in new[] { "0", "-5", "1001", "abc" })
                 Assert.StartsWith("Usage: @exprate", (await Gm(cid, $"@exprate {bad}")).Message);
@@ -129,6 +130,7 @@ public sealed class GmSweepCommandTests(ServerFixture f)
             await Gm(cid, "@droprate 1");
         }
         Assert.Equal((exp, job, card.Rate), (poring.BaseExp, poring.JobExp, CardRate()));
+        Assert.Equal((100, 100), (data.Battle["map_drop_rate"], data.Battle["bonus_drop_rate"]));
     }
 
     [Fact]

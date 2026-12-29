@@ -34,11 +34,11 @@ int main(int argc, char** argv) {
     check(!parse_weather_command("hello"), "plain chat is not /weather");
     {
         const auto c = parse_weather_command("/weather");
-        check(c && c->action == Action::usage && c->reply.starts_with("Usage: /weather"), "no mode prints the usage");
+        check(c && c->action == Action::usage && c->reply.starts_with("用法：/weather"), "no mode prints the usage");
     }
     {
         const auto c = parse_weather_command("  /weather   RAIN  ");
-        check(c && c->action == Action::start && c->kind == "Rain" && c->effect == 161 && c->reply == "Rain started.",
+        check(c && c->action == Action::start && c->kind == "Rain" && c->effect == 161 && c->reply == "開始下雨了。",
               "rain (any case, extra spaces)");
     }
     {
@@ -66,15 +66,15 @@ int main(int argc, char** argv) {
             check(b && b->action == Action::start && b->kind == "Sunbeams" && b->effect == 0, "sunbeam(s) is ambient Sunbeams");
         }
         const auto u = parse_weather_command("/weather");
-        check(u && u->reply.find("dust|sunbeam") != std::string::npos, "the usage lists dust and sunbeam");
+        check(u && u->reply.find("dust 光塵｜sunbeam 陽光") != std::string::npos, "the usage lists dust and sunbeam");
     }
     for (const char* off : {"/weather off", "/weather stop", "/weather clear"}) {
         const auto c = parse_weather_command(off);
-        check(c && c->action == Action::stop && c->reply == "Weather stopping.", "off / stop / clear");
+        check(c && c->action == Action::stop && c->reply == "天氣特效停止。", "off / stop / clear");
     }
     {
         const auto c = parse_weather_command("/weather hail");
-        check(c && c->action == Action::unknown && c->reply.starts_with("Unknown weather."), "unknown mode");
+        check(c && c->action == Action::unknown && c->reply.starts_with("沒有這種天氣。"), "unknown mode");
     }
 
     std::mt19937 random(12345);

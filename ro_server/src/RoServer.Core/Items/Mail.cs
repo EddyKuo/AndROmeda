@@ -537,7 +537,7 @@ public static class Mail
         var attached = st.Items.ToList();
         var ok = Market.Run(world, [sd], writes, () =>
         {
-            // Removes the attachment from sender: mail_removeitem flag 1 (RODEX refreshes the client inventory from the ACK)
+            // Removes the attachment from sender: mail_removeitem flag 1. pc_delitem type 0 since PACKETVER 20150513: the client is told (mail.cpp:71-76)
             foreach (var (idx, _, amount) in attached)
             {
                 var price = AttachmentPrice(data);
@@ -546,7 +546,7 @@ public static class Mail
                     if (sd.Character.Zeny < price) throw new InvalidOperationException("mail: attachment price");
                     Status.Experience.PayZeny(sd, price);
                 }
-                if (!InventoryOps.Delete(sd, data, idx, amount, notify: false)) throw new InvalidOperationException("mail: attachment gone");
+                if (!InventoryOps.Delete(sd, data, idx, amount)) throw new InvalidOperationException("mail: attachment gone");
             }
             // mail_removezeny flag true
             if (msg.Zeny > 0) Status.Experience.PayZeny(sd, (int)(msg.Zeny + fee));

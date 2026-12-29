@@ -134,6 +134,20 @@ def test_no_character_of_the_wrong_sex_is_made_for_it(tmp_path: Path) -> None:
     settings(tmp_path, character.format(sex="female"))
 
 
+@pytest.mark.parametrize("sex", ["", ", sex: auto"])
+def test_the_character_is_made_to_fit_the_job(tmp_path: Path, sex: str) -> None:
+    """Live 2026-12-29: a player who wrote nothing but the last job was told to correct a setting, and nothing began."""
+    made = settings(tmp_path, f", character: {{ name: 小舞, create_if_missing: true{sex} }}")
+    assert made.character.sex == "female"
+    assert not [problem for problem in made.warnings if "女性" in problem.message]
+    with pytest.raises(ConfigError, match="兩種不能寫在同一個方案"):
+        character = f"character: {{ name: 小舞, create_if_missing: true{sex} }}"
+        jobs = "job_change: [{ to: 吟遊詩人 }, { to: 舞孃 }]"
+        book = tmp_path / "設定.yaml"
+        book.write_text(f"plans:\n  小舞: {{ route: 自動, {character}, {jobs} }}\n", encoding="utf-8")
+        FileProfileLoader(PRESETS, None, JsonCatalog.demo(), None, book).load("小舞")
+
+
 async def test_a_man_is_told_and_trains_on(tmp_path: Path) -> None:
     def man(world: CourseWorld) -> None:
         world.me = replace(world.me, sex="male")

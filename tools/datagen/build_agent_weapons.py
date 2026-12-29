@@ -17,10 +17,10 @@ import sys
 from pathlib import Path
 from typing import Any
 
-import yaml
-from build_agent_bows import IMPORT, ROOT
+from agent_items import EQUIP, items
+from agent_stamps import finish, watch
+from build_agent_bows import ROOT
 from build_agent_routes import Tables
-from rank_hunting_spots import body
 
 OUT = ROOT / "ro_agent" / "src" / "ro_agent" / "rules" / "weapon_table.py"
 # What the item database calls a job, and that job with those after it. Archers and hunters hold bows. Taekwon and star
@@ -66,10 +66,7 @@ def holders(row: dict[str, Any]) -> int:
 
 def build(rathena: Path, tables: Path) -> tuple[dict[int, tuple[int, int, bool, int]], dict[int, int], list[str]]:
     wrong: list[str] = []
-    known: dict[int, dict[str, Any]] = {row["Id"]: row for row in body(rathena / "db/re/item_db_equip.yml")}
-    if IMPORT.is_file():
-        for row in (yaml.safe_load(IMPORT.read_text(encoding="utf-8")) or {}).get("Body") or ():
-            known[row["Id"]] = known.get(row["Id"], {}) | row
+    known = items(rathena, EQUIP)
     weapons = {
         # The magic counts as well: a rod is worth more to a mage than a knife.
         item: (
@@ -106,10 +103,10 @@ def render(weapons: dict[int, tuple[int, int, bool, int]], jobs: dict[int, int])
 
 
 def main() -> int:
+    watch()
     parser = argparse.ArgumentParser(description="Builds ro_agent/src/ro_agent/rules/weapon_table.py")
     parser.add_argument("--rathena", type=Path, required=True)
     parser.add_argument("--tables", type=Path, required=True, help="the folder with agent_catalog.tsv")
-    parser.add_argument("--out", type=Path, default=OUT)
     parser.add_argument("--check", action="store_true", help="only tell whether the file is up to date")
     args = parser.parse_args()
     weapons, jobs, wrong = build(args.rathena, args.tables)
@@ -117,14 +114,8 @@ def main() -> int:
         print("wrong:", line, file=sys.stderr)
     if wrong:
         return 1
-    made = render(weapons, jobs)
-    if args.check:
-        same = args.out.is_file() and args.out.read_text(encoding="utf-8") == made
-        print("up to date" if same else f"stale: {args.out}")
-        return 0 if same else 1
-    args.out.write_text(made, encoding="utf-8", newline="\n")
-    print(f"{args.out}: {len(weapons)} weapons, {len(jobs)} jobs")
-    return 0
+    done = f"{OUT.name}: {len(weapons)} weapons, {len(jobs)} jobs"
+    return finish({OUT: render(weapons, jobs)}, args.rathena, args.check, done)
 
 
 if __name__ == "__main__":

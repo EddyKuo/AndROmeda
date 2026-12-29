@@ -30,6 +30,7 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import extract_npc_text as ex  # noqa: E402
+import script_text  # noqa: E402
 from collections import Counter, defaultdict
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -68,9 +69,14 @@ def loaded_scripts(rathena: str, custom: str | None) -> list[str]:
 
 
 HEADER = re.compile(
-    r"^([A-Za-z0-9_@\-]+),(\d+),(\d+)(?:,\d+)?\t(script|shop|cashshop|itemshop|pointshop|marketshop|duplicate\([^)]*\)|warp|warp2|monster|boss_monster|mapflag)\t([^\t]+)\t?(.*)$"
+    r"^([A-Za-z0-9_@\-]+),(\d+),(\d+)(?:,\d+)?\t(script(?:\([A-Z]+\))?|shop|cashshop|itemshop|pointshop|marketshop|duplicate\([^)]*\)|warp|warp2|monster|boss_monster|mapflag)\t([^\t]+)\t?(.*)$"
 )
-HIDDEN_SPRITES = {"-1", "111", "139", "844", "HIDDEN_NPC", "HIDDEN_WARP_NPC", "FAKE_NPC", "CLEAR_NPC", "WARPNPC", "45"}
+# No unit for the client (-1), or a warp, whose name it does not write. CLEAR_NPC (844), HIDDEN_NPC (111) and
+# HIDDEN_WARP_NPC (139) are not here: they have no picture, but their names stand in the air (invisible_units.hpp shows_name).
+HIDDEN_SPRITES = {"-1", "FAKE_NPC", "WARPNPC", "45"}
+# Without a row the client writes no name for these (invisible_units.hpp helper_name): helper_names.tsv lists them, to look
+# through for one a player should read.
+NO_BODY = {"111", "139", "2337", "HIDDEN_NPC", "HIDDEN_WARP_NPC"}
 
 
 def visible_name(name: str) -> str:
@@ -128,11 +134,11 @@ def main():
                 twro_maps.add(m.group(1).lower())
 
     scripts = loaded_scripts(args.rathena, args.custom)
-    names, mobs, talks = [], Counter(), []
+    names, helpers, mobs, talks = [], [], Counter(), []
     mob_where = defaultdict(set)
     for path in scripts:
         rel = os.path.relpath(path, os.path.dirname(args.rathena)).replace("\\", "/")
-        text = open(path, encoding="utf-8", errors="replace").read()
+        text = script_text.read(path)
         for raw in text.splitlines():
             m = HEADER.match(raw.strip("\r"))
             if not m:
@@ -154,17 +160,18 @@ def main():
                 continue
             # ro_client looks a name up by map and cell, then by name alone.
             if (mp, int(x), int(y), shown) not in npc_rows and shown not in name_rows:
-                names.append((mp, x, y, shown, sprite, rel))
+                (helpers if sprite in NO_BODY else names).append((mp, x, y, shown, sprite, rel))
         # npctalk / announce / ... text, as extract_npc_text.extract_talk
         # writes it, not yet in a talk / sys / say row.
         for _, s in ex.extract_talk(path):
             if s not in chat_rows and s not in says:
                 talks.append(("talk", s, rel))
 
-    with open(os.path.join(args.out, "npc_names.tsv"), "w", encoding="utf-8") as f:
-        f.write("map\tx\ty\tname\tsprite\tscript\n")
-        for r in names:
-            f.write("\t".join(map(str, r)) + "\n")
+    for file, rows in (("npc_names.tsv", names), ("helper_names.tsv", helpers)):
+        with open(os.path.join(args.out, file), "w", encoding="utf-8") as f:
+            f.write("map\tx\ty\tname\tsprite\tscript\n")
+            for r in rows:
+                f.write("\t".join(map(str, r)) + "\n")
     with open(os.path.join(args.out, "mob_names.tsv"), "w", encoding="utf-8") as f:
         f.write("mob_id\tspawn_lines\tmaps\n")
         for mid, n in sorted(mobs.items()):
@@ -196,6 +203,7 @@ def main():
         print(f"  NPCs without a Chinese name on twRO maps: {len(twro_names)} ({len({r[3] for r in twro_names})} names)")
     print(f"scripts loaded: {len(scripts)}")
     print(f"visible NPCs without a Chinese name: {len(names)} ({len({r[3] for r in names})} distinct names)")
+    print(f"names of scripts' own helpers, not written: {len(helpers)} ({len({r[3] for r in helpers})} distinct names)")
     print(f"spawned monsters without a Chinese name: {sum(1 for m in mobs if m not in mob_rows)} of {len(mobs)}")
     print(f"npctalk/announce/... strings: {len(uniq)}")
     print(f"empty rows in tools/twro_text/tables: {len(empty)}")

@@ -304,6 +304,9 @@ public partial interface IUnitApi
 /// <summary>What SetMount changes: OPTION_FALCON, OPTION_RIDING, OPTION_MADOGEAR or OPTION_DRAGON*.</summary>
 public enum Mount { Falcon, Riding, Madogear, Dragon }
 
+/// <summary>A Sorcerer's elemental: the row in the elemental table (0 until the first save), the unit id and the class.</summary>
+public sealed record ElementalInfo(int ElementalId, int UnitId, int Class);
+
 /// <summary>What getitem2 / rentitem give: Bound is BOUND_* (0 none .. 4 character).</summary>
 public sealed record ItemGrant(int ItemId, int Amount, ItemDetails? Details = null, int Bound = 0, int? RentSeconds = null);
 

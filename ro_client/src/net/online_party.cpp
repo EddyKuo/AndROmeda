@@ -3,6 +3,7 @@
 // switch is now `return`. Registered in register_party_handlers().
 #include "net/online.hpp"
 #include "ro/packets_gen.hpp"
+#include "ui/npc_markup.hpp"
 
 namespace client {
 
@@ -114,7 +115,8 @@ RO_ONLINE_HANDLER(Online::on_zc_party_join_req_ack) {
 RO_ONLINE_HANDLER(Online::on_zc_notify_chat_party) {
     using namespace ro::protocol;
     auto line = decode_party_chat(packet);
-    chat_lines.push_back({std::move(line.text), ro::Rgba{255, 200, 220, 255}, chat_filter::party});
+    chat_lines.push_back({npc_markup::chat_line(line.text, false, window_data.item_name), ro::Rgba{255, 200, 220, 255},
+                          chat_filter::party});
 }
 
 RO_ONLINE_HANDLER(Online::on_zc_notify_position_to_groupm) {

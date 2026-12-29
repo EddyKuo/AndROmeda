@@ -14,9 +14,9 @@ say	[Voice from nowhere]\nWould you like to participate in this quest for 1 ^000
 say	[Voice from nowhere]\nGood luck, adventurer.	[不知從哪傳來的聲音]\n祝你好運，冒險家。
 say	[Voice from nowhere]\nVery well.	[不知從哪傳來的聲音]\n好吧。
 say	[Training Ground Warehouse Soldier]\nWould you like to use the Storage? 1000 Zeny is required to use the training ground Storage. Please select the Storage you wish to use.	[訓練場倉庫士兵]\n要使用倉庫嗎？使用訓練場倉庫需要1000 Zeny。\n請選擇要使用的倉庫。
-menu	�� Storage 1	倉庫 1
-menu	�� Guild Storage	公會倉庫
-menu	�� Cancel	取消
+menu	▶ Storage 1	倉庫 1
+menu	▶ Guild Storage	公會倉庫
+menu	▶ Cancel	取消
 say	[Training Ground Warehouse Soldier]\nThe guild storage is only available for guild members.	[訓練場倉庫士兵]\n公會倉庫只有公會成員才能使用。
 say	[Training Ground Warehouse Soldier]\nIt seems that it is not yet possible for your guild to use the guild warehouse or you do not have access permissions for the warehouse.\nPlease come back after checking the guild skill and the permission to access the warehouse.	[訓練場倉庫士兵]\n你的公會似乎還不能使用公會倉庫，或是你沒有倉庫的使用權限。\n請確認公會技能和倉庫使用權限後再來。
 say	[Training Ground Warehouse Soldier]\nI am afraid you do not have enough money to settle the fee.\nThe fee is 1000 Zeny.	[訓練場倉庫士兵]\n很抱歉，你的錢不夠付手續費。\n手續費是1000 Zeny。
@@ -78,8 +78,8 @@ say	[Ant Hell]\nIn order for Adventurers to travel all over the world for a rela
 say	[Ant Hell]\nAnt Hell dungeon is infested with gigantic insects, when one is attacked others may join the fight.	[螞蟻地獄]\n螞蟻地獄裡滿是巨大的昆蟲，攻擊其中一隻，其他的可能也會加入戰鬥。
 menu	Ant Hell B1	螞蟻地獄 1樓
 menu	Ant Hell B2	螞蟻地獄 2樓
-say	[Ant Hell B1]\n------------ Monster ------------\nFamiliar(24)\nAnt Egg(28)\nDeniro(31)\nPiere(32)\nAndre(33)\nVitata(35)\nGiearth(42)\nMaya Purple(81)\n--------------------------------	[螞蟻地獄 1樓]\n-------------- 魔物 --------------\n吸血蝙蝠(24)\n白蟻幼蟲(28)\n兵蟻(31)\n工蟻(32)\n白蟻(33)\n黑蟻(35)\n基爾瑟(42)\n紫色蟻后(81)\n--------------------------------
-say	<Maya Purple? What the hell difference with Maya! Hand who knows--I wonder Grape killing explorer.>	<紫色蟻后？跟蟻后到底差在哪！誰知道啊──真想宰了牠。探險家葡萄>
+say	[Ant Hell B1]\n------------ Monster ------------\nFamiliar(24)\nAnt Egg(28)\nDeniro(31)\nPiere(32)\nAndre(33)\nVitata(35)\nGiearth(42)\nMaya Purple(81)\n--------------------------------	[螞蟻地獄 1樓]\n-------------- 魔物 --------------\n吸血蝙蝠(24)\n白蟻幼蟲(28)\n兵蟻(31)\n工蟻(32)\n白蟻(33)\n黑蟻(35)\n基爾瑟(42)\n狂暴蟻后(81)\n--------------------------------
+say	<Maya Purple? What the hell difference with Maya! Hand who knows--I wonder Grape killing explorer.>	<狂暴蟻后？跟蟻后到底差在哪！誰知道啊──真想宰了牠。探險家葡萄>
 say	[Ant Hell B2]\n------------ Monster ------------\nFamiliar(24)\nAnt Egg(28)\nDeniro(31)\nPiere(32)\nAndre(33)\nVitata(35)\nGiearth(42)\n--------------------------------	[螞蟻地獄 2樓]\n-------------- 魔物 --------------\n吸血蝙蝠(24)\n白蟻幼蟲(28)\n兵蟻(31)\n工蟻(32)\n白蟻(33)\n黑蟻(35)\n基爾瑟(42)\n--------------------------------
 say	<The Queen of ants! Boss Monster Maya! I view it's disgusting - huh? Maya did not get two? Okay I got it. Drop the rock! - Maya love grape explorer>	<螞蟻女王！頭目魔物蟻后！看起來真噁心──咦？蟻后沒有兩隻？好啦我知道了。丟石頭！──愛著蟻后的探險家葡萄>
 say	[Geffen Dungeon]\nCaution! Geffen Dungeon consists of 3 levels that are too dangerous for new adventurers. Please provide information tips to the adventurer group to revise the information.\nRecommended for players around level 60~70.	[吉芬地下密穴]\n注意！吉芬地下密穴共有3層，對新手冒險家來說太危險了。\n若要修正情報，請向冒險家協會提供情報。\n建議等級約60～70的玩家前往。
@@ -218,7 +218,7 @@ say	[Izlude Undersea Tunnel B3]\n------------ Monster ------------\nHydra(34)\nM
 say	[Izlude Undersea Tunnel B4]\n------------ Monster ------------\nHydra(34)\nMarine Sphere(51)\nPhen(52)\nMarc(56)\nSwordfish(57)\nMerman(60)\n--------------------------------	[海底洞穴 4樓]\n-------------- 魔物 --------------\n海葵(34)\n氣泡蟲(51)\n劍魚(52)\n馬克(56)\n異變魚(57)\n人魚士兵(60)\n--------------------------------
 say	[Izlude Undersea Tunnel B5]\n------------ Monster ------------\nHydra(34)\nMarine Sphere(51)\nSwordfish(57)\nDeviace(60)\nMerman(60)\nStrouf(61)\n--------------------------------	[海底洞穴 5樓]\n-------------- 魔物 --------------\n海葵(34)\n氣泡蟲(51)\n異變魚(57)\n狄奧斯(60)\n人魚士兵(60)\n海神(61)\n--------------------------------
 say	<Where is this? You don't know? Are you scared? This is definitely underwater, but I can breathe. Did I just grow gills out of nowhere? - Silly Explorer Grape>	<這是哪裡？你不知道？會怕嗎？這裡明明是水底，我卻能呼吸。難道我突然長出鰓了？──傻乎乎的探險家葡萄>
-say	[Izlude Undersea Tunnel B6]\n------------ Monster ------------\nLamp Rey(110)\nSquidgitte(113)\nOcto Pot(115)\nKing Kray(117)\n--------------------------------	[海底洞穴 6樓]\n-------------- 魔物 --------------\n賽杜拉(110)\n深海電鰻(113)\n醬缸章魚(115)\n大腳龍蝦(117)\n--------------------------------
+say	[Izlude Undersea Tunnel B6]\n------------ Monster ------------\nLamp Rey(110)\nSquidgitte(113)\nOcto Pot(115)\nKing Kray(117)\n--------------------------------	[海底洞穴 6樓]\n-------------- 魔物 --------------\n深海電鰻(110)\n賽杜拉(113)\n醬缸章魚(115)\n大腳龍蝦(117)\n--------------------------------
 say	<Kraken is a squid? But why does it have octopus legs?! A.. Amazing..? - Visiting Explorer Grape>	<魔鬼大烏賊是烏賊？那為什麼會有章魚腳？！好……好神奇……？──來參觀的探險家葡萄>
 say	[Toy Factory]\nIn order for Adventurers to travel all over the world for a relaxing adventure, Information gathered from various adventurers are made public. Please provide information tips to the adventurer group to revise the information.\n-- Adventurer Group --	[玩具工廠]\n為了讓冒險家們能輕鬆地環遊世界冒險，我們公開了從各地冒險家蒐集來的情報。\n若要修正情報，請向冒險家協會提供情報。\n-- 冒險家協會 --
 say	[Toy Factory]\nToy Factory is comprised of 2 floors. Strong monsters sometimes appear within the dungeon. This dungeon is appropriate for leisure adventure experience, however some caution should be exercised.	[玩具工廠]\n玩具工廠共有2層，地城裡有時會出現強大的魔物。\n這座地城適合輕鬆體驗冒險，不過還是要小心一點。
@@ -316,8 +316,8 @@ menu	Odin Temple West	奧丁神殿西區
 menu	Odin Temple South	奧丁神殿南區
 menu	Odin Temple North	奧丁神殿北區
 say	[Odin Temple West]\n------------ Monster ------------\nBreeze(92)\nPlasma (Blue)(115)\nPlasma (Green)(116)\nPlasma (Purple)(117)\nPlasma (Red)(118)\nPlasma (Yellow)(119)\nSkogul(126)\nFrus(128)\n--------------------------------	[奧丁神殿西區]\n-------------- 魔物 --------------\n微風(92)\n藍色等離子體(115)\n綠色等離子體(116)\n紫色等離子體(117)\n紅色等離子體(118)\n黃色等離子體(119)\n皮影魔(126)\n彩色皮影魔(128)\n--------------------------------
-say	[Odin Temple South]\n------------ Monster ------------\nPlasma (Yellow)(119)\nSkogul(126)\nFrus(128)\nSkeggiold (Black)(131)\nSkeggiold (Blue)(131)\nValkyrie(141)\n--------------------------------	[奧丁神殿南區]\n-------------- 魔物 --------------\n黃色等離子體(119)\n皮影魔(126)\n彩色皮影魔(128)\n黑方體惡魔(131)\n褐方體惡魔(131)\n巴基力 蘭特克力斯(141)\n--------------------------------
-say	[Odin Temple North]\n------------ Monster ------------\nPlasma (Yellow)(119)\nSkogul(126)\nFrus(128)\nSkeggiold (Black)(131)\nSkeggiold (Blue)(131)\nValkyrie(141)\n--------------------------------	[奧丁神殿北區]\n-------------- 魔物 --------------\n黃色等離子體(119)\n皮影魔(126)\n彩色皮影魔(128)\n黑方體惡魔(131)\n褐方體惡魔(131)\n巴基力 蘭特克力斯(141)\n--------------------------------
+say	[Odin Temple South]\n------------ Monster ------------\nPlasma (Yellow)(119)\nSkogul(126)\nFrus(128)\nSkeggiold (Black)(131)\nSkeggiold (Blue)(131)\nValkyrie(141)\n--------------------------------	[奧丁神殿南區]\n-------------- 魔物 --------------\n黃色等離子體(119)\n皮影魔(126)\n彩色皮影魔(128)\n褐方體惡魔(131)\n黑方體惡魔(131)\n巴基力 蘭特克力斯(141)\n--------------------------------
+say	[Odin Temple North]\n------------ Monster ------------\nPlasma (Yellow)(119)\nSkogul(126)\nFrus(128)\nSkeggiold (Black)(131)\nSkeggiold (Blue)(131)\nValkyrie(141)\n--------------------------------	[奧丁神殿北區]\n-------------- 魔物 --------------\n黃色等離子體(119)\n皮影魔(126)\n彩色皮影魔(128)\n褐方體惡魔(131)\n黑方體惡魔(131)\n巴基力 蘭特克力斯(141)\n--------------------------------
 say	<Valkyrie Randgris, how I wish to be wrapped around your soft wings - Dreamy explorer Grape>	<女武神蘭特克力斯，真想被妳柔軟的翅膀包覆──作夢中的探險家葡萄>
 say	[Starlight Reef]\nIn order for Adventurers to travel all over the world for a relaxing adventure, Information gathered from various adventurers are made public. Please provide information tips to the adventurer group to revise the information.\n-- Adventurer Group --	[星光珊瑚礁]\n為了讓冒險家們能輕鬆地環遊世界冒險，我們公開了從各地冒險家蒐集來的情報。\n若要修正情報，請向冒險家協會提供情報。\n-- 冒險家協會 --
 say	[Starlight Reef]\nStarlight Reef introduces rather weak monsters. Be careful around Red Eruma monsters as it will assist other monsters in its vicinity. Prepare before venturing into this dungeon.	[星光珊瑚礁]\n星光珊瑚礁的魔物都比較弱，但要小心紅海星，牠會支援附近的其他魔物。\n前往這座地城前請做好準備。
@@ -376,7 +376,7 @@ say	[Robot Factory]\nRobot Factory is comprised of 2 floors, and monsters that a
 menu	Robot Factory 1F	機械娃娃工廠 1樓
 menu	Robot Factory 2F	機械娃娃工廠 2樓
 say	[Robot Factory 1F]\n------------ Monster ------------\nAlice(100)\nConstant(108)\nAliot(112)\nAliza(112)\nAlicel(115)\n--------------------------------	[機械娃娃工廠 1樓]\n-------------- 魔物 --------------\n愛麗絲女僕(100)\n恆量魔(108)\n愛麗俄(112)\n愛麗莎(112)\n愛麗瑟(115)\n--------------------------------
-say	[Robot Factory 2F]\n------------ Monster ------------\nKiel(90)\nConstant(108)\nAliot(112)\nAliza(112)\nAlicel(115)\n--------------------------------	[機械娃娃工廠 2樓]\n-------------- 魔物 --------------\n齊爾(90)\n恆量魔(108)\n愛麗俄(112)\n愛麗莎(112)\n愛麗瑟(115)\n--------------------------------
+say	[Robot Factory 2F]\n------------ Monster ------------\nKiel(90)\nConstant(108)\nAliot(112)\nAliza(112)\nAlicel(115)\n--------------------------------	[機械娃娃工廠 2樓]\n-------------- 魔物 --------------\n基爾(90)\n恆量魔(108)\n愛麗俄(112)\n愛麗莎(112)\n愛麗瑟(115)\n--------------------------------
 say	<I don't know why but there are 2 types of Kiel. Kiel and Kiel-D-01... Kiel-D-01 is the newer version of the two.. Should I request Kiel to make me a robot too? - Greedy Explorer Grape>	<不知道為什麼齊爾有2種，齊爾和齊爾-D-01……齊爾-D-01是比較新的版本……要不要也請齊爾幫我做個機器人呢？──貪心的探險家葡萄>
 say	[Thanatos Tower Guide]	[死亡之塔導覽]
 say	Thanatos Tower is comprised of 12 floors, but only 3 floors are open to the public. If you wish to progress, you must have signed a contract with '^0000FFRenkenber^000000'.	死亡之塔共有12層，但只開放3層給一般人。\n想繼續前進的話，必須先和「^0000FF雷根貝勒^000000」簽訂契約。

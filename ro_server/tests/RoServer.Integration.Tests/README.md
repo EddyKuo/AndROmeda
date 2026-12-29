@@ -97,6 +97,7 @@
 | `NpcScriptWireTests` | 踩進範圍觸發的 NPC、只對一個玩家顯示的 NPC、文字輸入 | `RoServer.Scripting/Runtime/NpcRuntime.cs` |
 | `DialogWireTests` | Game API 的對話變成封包，client 的回答讓腳本繼續 | `RoServer.Core/Api/DialogPackets.cs`、`RoServer.Core/Api/DialogSessions.cs` |
 | `WarperNpcTests` | 普隆德拉南門外的免費傳送員，每個目的地都能站 | `../data/import/npc/warper_tw.txt` |
+| `TowerTrialTests` | 無限之塔試煉：進場、神像三選一、每種強化都有效果、離開失效、斷線重連、隊伍 | `../data/import/npc/tower_trial_tw.txt` |
 | `StringFidelityTests` | NPC 名稱、對話和魔物名稱送到 client 的位元組，跟腳本檔一樣 | `RoServer.Scripting/Rathena/NpcFileParser.cs` |
 | `ReloadNpcFileTests` | `@reloadnpcfile`、`@loadnpc`、`@unloadnpcfile` | `RoServer.Npcs/NpcSetup.cs`、`RoServer.Modules.Gm/GmCommands.cs` |
 | `KillMonsterEventTests` | `@killmonster` 對每隻魔物各觸發一次死亡事件 | `RoServer.Modules.Gm/GmCommands.cs` |

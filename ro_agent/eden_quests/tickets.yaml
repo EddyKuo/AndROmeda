@@ -1,0 +1,52 @@
+# 好運彩券（6549）找伊甸園物流總監（Gelkah）聽故事換經驗，Base 100–110。說明在 docs/5-research/56-eden-quests/567 §2.3。
+# 彩券來源：第一次交布里刊 1 張，之後在 110 級以前每交一個她的任務 1 張。不能交易、存倉、放手推車、丟棄。
+# 20 張平均 Base 500,000、Job 290,000，每張換到的 Base 最多，和交一個任務差不多，而且不用打怪。沒有冷卻，可以一直換。
+# 111 級起選單就不見了，彩券沒有別的用途，所以 110 級時把剩下的 10 張也換掉。
+# 只有這 1、10、20、30 張幾種。羅赫特（Rohtert）本人不收彩券，兌換都在 Gelkah 的選單。
+name: 好運彩券換經驗
+repeat: true
+needs: {6549: 20}
+levels: [100, 110]
+script: npc/re/quests/eden/eden_100_111.txt
+more_scripts: [npc/re/quests/eden/eden_common.txt]
+quest_ids: []
+join: true
+# 她在成員才能進的房間（門在大廳 47,39），加上 eden.yaml 的那一步。
+door: true
+# 三個故事隨機一個，這是平均。Job 不到 6 級時 Job 經驗固定 206,000。
+exp: [500000, 290000]
+reward: []
+never_sell: [6549]
+steps:
+# 選單要先交過布里刊、和羅赫特打過招呼才會有；有彩券卻看到「我正在擬委託清單」時，先去找他。
+- when: {heard: {zh: 我正在擬委託清單, en: I am making a request list}}
+  do: talk
+  npc: {map: moc_para01, x: 41, y: 95}
+  nearest_town: prontera
+  source: eden_100_111.txt:1037-1047
+# 腳本裡的張數有顏色碼（Give ^FF000020^000000 kindness pass），這裡照產生器的規定不寫顏色碼。
+- when: {has: {6549: 20}}
+  do: talk
+  npc: {map: moc_para01, x: 37, y: 95}
+  nearest_town: prontera
+  needs_room: {slots: 1, weight: 40}
+  answers:
+  - {zh: 出示好運彩券, en: Show kindness pass}
+  - {zh: 用彩券換獎品。, en: Exchange pass for prizes.}
+  - {zh: 聽故事拿經驗值, en: Listen to a story and get EXP}
+  - {zh: 交出20張好運彩券, en: Give 20 kindness pass}
+  next: {lacks: {6549: 20}}
+  source: eden_100_111.txt:737-936
+# base_level 是提議的新條件：現在的 when 看不到等級。平均 Base 200,000、Job 148,000。
+- when: {has: {6549: 10}, base_level: 110}
+  do: talk
+  npc: {map: moc_para01, x: 37, y: 95}
+  nearest_town: prontera
+  needs_room: {slots: 1, weight: 40}
+  answers:
+  - {zh: 出示好運彩券, en: Show kindness pass}
+  - {zh: 用彩券換獎品。, en: Exchange pass for prizes.}
+  - {zh: 聽故事拿經驗值, en: Listen to a story and get EXP}
+  - {zh: 交出10張好運彩券, en: Give 10 kindness pass}
+  next: {lacks: {6549: 10}}
+  source: eden_100_111.txt:830-866

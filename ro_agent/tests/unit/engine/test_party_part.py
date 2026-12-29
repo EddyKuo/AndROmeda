@@ -135,9 +135,9 @@ def test_the_leader_sees_that_nothing_dies(monkeypatch: pytest.MonkeyPatch) -> N
     monkeypatch.setattr(company.areas, "on_ground", lambda s: True)
     us, rule = Company(), Party(name="小隊", leader="自己", members=["小華"])
 
-    def nothing(now: int, exp: int = 1_000, *, bitten: bool = True) -> bool:
-        rules = SimpleNamespace(party=rule)
-        s: Any = SimpleNamespace(now=now, me=SimpleNamespace(base_exp=exp), attackers=bitten, config=rules)
+    def nothing(now: int, exp: int = 1_000, *, bitten: bool = True, job: int = 500, killed: int | None = None) -> bool:
+        s: Any = SimpleNamespace(now=now, attackers=bitten, config=SimpleNamespace(party=rule))
+        s.me, s.memory = SimpleNamespace(base_exp=exp, job_exp=job), SimpleNamespace(last_kill_ms=killed)
         return company._wins_nothing(s, us)
 
     assert not any(nothing(now) for now in range(0, 75_000, 1_000)) and nothing(75_000)
@@ -147,6 +147,12 @@ def test_the_leader_sees_that_nothing_dies(monkeypatch: pytest.MonkeyPatch) -> N
     assert not nothing(76_000, exp=1_050) and not nothing(150_000, exp=1_050)
     # A quiet minute, and another fight.
     assert not nothing(170_000, exp=1_050, bitten=False) and not nothing(200_000, exp=1_050)
+    # At the last level nothing is added to the experience any more, and what falls still shows.
+    us.struggle = None
+    assert not any(nothing(500_000 + at, killed=at // 5_000) for at in range(0, 200_000, 1_000))
+    assert not any(nothing(700_000 + at, job=at // 5_000) for at in range(0, 200_000, 1_000))
+    assert not nothing(910_000) and not any(nothing(910_000 + at) for at in range(0, 75_000, 1_000))
+    assert nothing(985_000)
 
 
 def test_on_the_road_nobody_waits_to_be_met(monkeypatch: pytest.MonkeyPatch) -> None:

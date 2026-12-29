@@ -52,7 +52,8 @@ if sys.platform == "win32":
         finally:
             _kernel.CloseHandle(token)
 
-    def _create_for_me(path: Path) -> None:
+    def create_private(path: Path) -> None:
+        """A new, empty file. Raises OSError."""
         descriptor = ctypes.c_void_p()
         # P: nothing is taken over from the folder, whose files others may be allowed to read.
         rule = f"D:P(A;;FA;;;{_my_sid()})"
@@ -91,22 +92,10 @@ if sys.platform == "win32":
 
 else:
 
-    def _create_for_me(path: Path) -> None:
+    def create_private(path: Path) -> None:
+        """A new, empty file. Raises OSError."""
         os.close(os.open(path, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600))
 
     def is_private(path: Path) -> bool:
         """Nobody but this user may read it. Raises OSError."""
         return path.stat().st_mode & 0o077 == 0
-
-
-def write_private(path: Path, text: str, *, newline: str = "\n") -> None:
-    """Replaces the file as a whole. What is written is never readable for others, not even for a moment."""
-    path.parent.mkdir(parents=True, exist_ok=True)
-    new = path.with_name(f"{path.name}.{os.getpid()}.tmp")
-    new.unlink(missing_ok=True)
-    try:
-        _create_for_me(new)
-        new.write_text(text, encoding="utf-8", newline=newline)
-        new.replace(path)
-    finally:
-        new.unlink(missing_ok=True)

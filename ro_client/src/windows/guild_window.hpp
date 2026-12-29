@@ -1,6 +1,7 @@
 #pragma once
 
 #include "render/text.hpp"
+#include "ui/scroll_bar.hpp"
 #include "ui/ui.hpp"
 
 #include "ro/texture.hpp"
@@ -75,9 +76,11 @@ struct GuildSkillUse {
 }
 
 // Guild window (Alt+G): name, level and experience, the notice, then one row
-// per member, online first. The look is this project's own.
+// per member, online first, and the guild's skills. Members and skills are one
+// list: more than `most_rows` scroll. The look is this project's own.
 class GuildWindow {
 public:
+    static constexpr int most_rows = 16;
     ui::Placement place{false, 500, 330};
     [[nodiscard]] int width() const;
     [[nodiscard]] int height(const GuildState& guild) const;
@@ -89,8 +92,15 @@ public:
     // The guild skill whose row (not its "+") is under the mouse: a
     // double-click uses it, a drag puts it on the hotkey bar.
     [[nodiscard]] std::optional<std::uint16_t> skill_row_at(float mx, float my, const GuildState& guild) const;
+    // scrollbar-drag (ui/scroll_bar.hpp): the bar in window pixels, and the wheel.
+    [[nodiscard]] ui::ScrollBar scroll_bar(const GuildState& guild) const;
+    void scroll_to(int first) { scroll_ = first, drawn_ = ~0u; }
+    void scroll(int lines, const GuildState& guild) { scroll_to(scroll_bar(guild).first - lines); }
 
 private:
+    // The place of the skill in the list whose row is at window y `my`.
+    [[nodiscard]] std::optional<std::size_t> skill_at(float my, const GuildState& guild) const;
+    int scroll_ = 0;
     ro::RasterImage image_;
     unsigned drawn_ = ~0u;
 };

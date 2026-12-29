@@ -1,5 +1,4 @@
 // Ported from rathena src/map/script.cpp:9188-9236 (BUILDIN_FUNC(strcharinfo)) (commit 1c33058), GPL-3.0.
-// Parties are not readable through the Game API yet: type 1 returns "".
 using System.Text;
 using RoServer.GameApi;
 using RoServer.Scripting.Rathena;
@@ -24,7 +23,15 @@ public sealed class Strcharinfo : IScriptCommand
         switch (st.GetNum(2))
         {
             case 0: st.PushStr(Encoding.Latin1.GetBytes(p.Name)); break;
-            case 1: st.PushConstStr([]); break; // party name
+            case 1: // party name (party_search)
+            {
+                var ctx = new CallContext(Caller.Npc(st.Oid), rid);
+                if (h.Api.Social.Of(ctx, rid) is { Ok: true, Value: > 0 } party && h.Api.Social.Get(ctx, party.Value) is { Ok: true, Value: { } pt })
+                    st.PushStr(Encoding.Latin1.GetBytes(pt.Name));
+                else
+                    st.PushConstStr([]);
+                break;
+            }
             case 2: // guild name (sd->guild)
             {
                 var ctx = new CallContext(Caller.Npc(st.Oid), rid);

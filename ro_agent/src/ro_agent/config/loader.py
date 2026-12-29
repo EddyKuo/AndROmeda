@@ -10,8 +10,9 @@ from __future__ import annotations
 
 import os
 import re
-from collections.abc import Mapping
+from collections.abc import Iterable, Mapping, Sequence
 from dataclasses import dataclass, field, replace
+from functools import partial
 from pathlib import Path
 
 from pydantic import BaseModel
@@ -20,21 +21,25 @@ from ro_agent.config import (
     auto_use,
     book,
     builds,
+    careers,
+    denied,
     exp_quests,
+    gear_goals,
     gone,
     job_path,
     job_quests,
+    ladder,
     maps,
-    route_layer,
+    one_map,
     routes,
     shortcuts,
 )
 from ro_agent.config.check import check
 from ro_agent.config.merge import Layer, Rank, goes_with_leader, merge_layers
-from ro_agent.config.models import ConfigFile, EncounterFile, JobFile, JobQuests, Settings
+from ro_agent.config.models import ConfigFile, EncounterFile, JobChange, JobFile, Settings
+from ro_agent.config.plan_name import PlanName, plan_of
 from ro_agent.config.profile import Catalog, ConfigError, LoadedProfile, NameTable, Problem, Resolved
 from ro_agent.config.resolver import (
-    OTHERS,
     CatalogChanged,
     PlacedName,
     add_givers,
@@ -46,15 +51,21 @@ from ro_agent.config.resolver import (
 )
 from ro_agent.config.rules import cross_check
 from ro_agent.config.shortcuts import without_off
+from ro_agent.config.spoken import Spoken
+from ro_agent.config.step_layers import Added, StepLayers
 from ro_agent.config.towns import Town, Towns
+from ro_agent.config.tree import Entry, Map, Node, Scalar, Seq, find, places, plain, step, to_data, without
 from ro_agent.config.values import Ref
 from ro_agent.config.walk import names_in
-from ro_agent.config.yaml_reader import Entry, Map, Node, Scalar, Seq, places, read_file, step, to_data
+from ro_agent.config.yaml_reader import read_file
 from ro_agent.engine.types import SourceRef
-from ro_agent.rules import job_names, roles
+from ro_agent.rules import job_names, job_tree, roles
+from ro_agent.rules.arrow_table import ARROWS, FAR
 from ro_agent.rules.gear_table import GEAR
 
 DEFAULT_NAME = "預設"
+# Arrows are chosen by the damage they do with the bow, so the settings do not name them all. Seen live: 「買1774」.
+SHOT: tuple[tuple[str, Ref], ...] = tuple(("item", id_) for id_ in (*ARROWS, *FAR))
 RESUME_BELOW = 6
 # The folder that held the plans before 設定.yaml did. Plans that are still there go on working.
 PLANS = "方案"
@@ -94,6 +105,7 @@ class FileProfileLoader:
         self.plans_dir = plans_dir
         self.book_file = book_file
         self.catalog = catalog
+        self.spoken = Spoken(catalog)
 
     def names(self) -> tuple[str, ...]:
         """The player's profiles, the player's shared settings without any profile, the shipped profiles, the jobs."""
@@ -104,6 +116,11 @@ class FileProfileLoader:
         shared = (DEFAULT_NAME,) if self.config_dir and self.config_dir.is_dir() and DEFAULT_NAME not in own else ()
         shipped = set(self.shipped_names()) - set(own)
         return (*own, *shared, *sorted(shipped), *sorted(jobs - set(own) - shipped))
+
+    def plans(self) -> tuple[str, ...]:
+        """What a player chooses from: the same without the files of the jobs, which are parts of plans."""
+        own, shipped = self.own_names(), self.shipped_names()
+        return (*own, *(name for name in self.names() if name not in own and name in (*shipped, DEFAULT_NAME)))
 
     def own_names(self) -> tuple[str, ...]:
         """Those of 設定.yaml in the order they are written, then those with files of their own."""
@@ -130,6 +147,10 @@ class FileProfileLoader:
     def shipped_names(self) -> tuple[str, ...]:
         return _plans_in(self.preset_dir / "profiles")
 
+    def careers(self) -> tuple[str, ...]:
+        """The fourth jobs that come with a script (config.careers)."""
+        return tuple(career.name for career in careers.read(self.preset_dir))
+
     def own_places(self) -> tuple[Place, ...]:
         """Where the player's plans are, the first one first."""
         places = [Place(self.plans_dir, self.plans_dir, f"{PLANS}/")] if self.plans_dir else []
@@ -137,36 +158,69 @@ class FileProfileLoader:
             places.append(Place(self.config_dir / "profiles", self.config_dir, "profiles/"))
         return tuple(places)
 
-    def load(self, name: str | None, current_map: str | None = None) -> LoadedProfile:
-        """``current_map``: choose encounter files for this map instead of ``lock_map.map``."""
-        profile = _Load(self, name, current_map).run()
-        return self._with_later_ones(profile, (profile.name,))
+    def load(self, name: str | None) -> LoadedProfile:
+        profile = _Load(self, name).run()
+        return self._with_later_ones(profile, (plan_of(profile.name),), {})
 
-    def _with_later_ones(self, profile: LoadedProfile, before: tuple[str, ...]) -> LoadedProfile:
-        """What job_change goes on with is read now: a mistake there must not come up hours later, in the middle."""
+    def _with_later_ones(
+        self, profile: LoadedProfile, before: tuple[str, ...], done: dict[str, _InOrder]
+    ) -> LoadedProfile:
+        """What job_change goes on with is read now: a mistake there must not come up hours later, in the middle.
+        ``before``: the plans that led here. ``done``: those that are in order, with all that comes after them."""
         config, warnings = profile.settings.config, list(profile.warnings)
         following: list[tuple[str, tuple[str | int, ...], str]] = [
             (change.then, ("config", "job_change", index, "then"), "轉職後要用的方案")
             for index, change in enumerate(config.job_change)
         ]
         following.append((config.goal.then, ("config", "goal", "then"), "達到目標後要用的方案"))
-        for then, path, what in following:
-            if not then or then == profile.name:
+        jobs = {change.to for change in config.job_change}
+        for index, (then, path, what) in enumerate(following):
+            if not then or then == plan_of(profile.name):
                 continue
             at, name = profile.where(*path), LoadedProfile.path_of(*path)
             if then in before:
                 raise ConfigError([Problem(f"方案「{then}」和這一個互相接著用，會換來換去", at, name)])
-            try:
-                later = _Load(self, then, None).run()
-                self._with_later_ones(later, (*before, then))
-            except ConfigError as error:
-                raise ConfigError([Problem(f"{what}「{then}」不能用：{error.problems[0]}", at, name)]) from error
-            theirs = later.settings.config
+            if then not in done:
+                try:
+                    later = _Load(self, then).run()
+                    self._with_later_ones(later, (*before, then), done)
+                except ConfigError as error:
+                    raise ConfigError([Problem(f"{what}「{then}」不能用：{error.problems[0]}", at, name)]) from error
+            theirs = done[then].config
+            jobs |= done[then].jobs
+            if left := _never_here(config.job_change, index, done[then].jobs):
+                these = "、".join(left) if len(left) < 4 else f"{left[0]}等 {len(left)} 個職業"
+                text = f"轉職成{config.job_change[index].to}後就換成方案「{then}」，後面的{these}不會在這裡轉"
+                warnings.append(Problem(f"{text}。要繼續轉職，請寫在「{then}」的 job_change", at, name))
             if config.mode == "active" and theirs.mode != "active":
                 warnings.append(Problem(f"方案「{then}」的 mode 不是 active，換過去後只會觀察", at, name))
             if theirs.character.name and config.character.name and theirs.character.name != config.character.name:
                 warnings.append(Problem(f"方案「{then}」寫的是另一個角色「{theirs.character.name}」", at, name))
+        done[plan_of(profile.name)] = _InOrder(config, frozenset(jobs))
         return replace(profile, warnings=tuple(warnings))
+
+
+@dataclass(frozen=True, slots=True)
+class _InOrder:
+    """A plan that another one goes on with."""
+
+    config: ConfigFile
+    # What it and all that comes after it change to.
+    jobs: frozenset[str]
+
+
+def _never_here(changes: Sequence[JobChange], index: int, jobs: frozenset[str]) -> list[str]:
+    """The jobs that one only comes to by way of this change, which goes on with another plan, and that are not in
+    ``jobs``, those of the other plan. There may be jobs for other characters behind it too."""
+    if index >= len(changes):
+        return []
+    line = {changes[index].to}
+    for before, change in zip(changes[index:], changes[index + 1 :], strict=False):
+        begins = job_tree.official(change.from_job) if change.from_job else before.to
+        by_way = job_tree.way(change.to) if not change.from_job and job_tree.find(change.to) else (begins,)
+        if not line.isdisjoint(by_way):
+            line.add(change.to)
+    return [change.to for change in changes[index + 1 :] if change.to in line - jobs]
 
 
 @dataclass(frozen=True, slots=True)
@@ -222,23 +276,12 @@ class _File:
 
 
 class _Load:
-    def __init__(self, loader: FileProfileLoader, name: str | None, current_map: str | None) -> None:
+    def __init__(self, loader: FileProfileLoader, name: str | None) -> None:
         self.loader = loader
         # A step of the training route has a name of its own behind that of the plan.
-        plan, mark, stage = (name or "").rpartition(routes.MARK)
+        parts = PlanName.parse(name or "")
         self.whole_name = name
-        self.name = plan if mark else name
-        stage, self.gathering = job_quests.split(stage)
-        self.stage = stage or None if self.gathering else stage if mark else None
-        # Everything about the step but how it is called is told without the part in the party before it.
-        self.part, step_name = routes.part_of(self.stage or "")
-        self.step_name = step_name if self.stage else None
-        self.route: str | None = None
-        # The maps that ``route`` names instead of a route.
-        self.choices: tuple[maps.Choice, ...] = ()
-        # The last file that has ``party``.
-        self.party: Entry | None = None
-        self.current_map = current_map
+        self.name = parts.plan or name
         self.problems: list[Problem] = []
         self.warnings: list[Problem] = []
         self.files: list[_File] = []
@@ -248,15 +291,17 @@ class _Load:
         # Real path of each included file to where it was first asked for.
         self.included: dict[str, SourceRef] = {}
         self.towns = Towns.read(loader.preset_dir)
+        # The permissions, and where 設定.yaml denies each.
+        self.denied: dict[str, SourceRef | None] = {}
         # (root folder, how its files are called), searched in this order for an include.
         self.roots: list[tuple[Path, str]] = []
+        self.step = StepLayers(loader.preset_dir, parts, self.home_of, self.problems, self.warnings)
 
     def run(self) -> LoadedProfile:
         self.read_control_files()
         if not self.files:
             self.fail_if_problems()
-        self.read_route()
-        self.read_gathering()
+        self.read_step()
         self.read_includes()
         table, version = self.resolve_names()
         self.fail_if_problems()
@@ -265,24 +310,23 @@ class _Load:
         self.fail_if_problems()
         settings = Settings.model_validate(to_data(merged))
         used = names_of(Settings, merged)
+        shot = [key for key in SHOT if key in table and table[key].status == "resolved"]
+        kept = [*shot, *((n.use.domain, n.use.ref) for n in used)]
         names = NameTable(
-            {
-                (n.use.domain, n.use.ref): table[(n.use.domain, n.use.ref)]
-                for n in used
-                if (n.use.domain, n.use.ref) in table
-            },
-            version,
+            {**self.loader.spoken.names(version), **{key: table[key] for key in kept if key in table}}, version
         )
         profile = LoadedProfile(self.whole_name or DEFAULT_NAME, settings, names, dict(places(merged)))
         profile = _below_the_players(profile)
         profile = replace(profile, builds=self.builds_of(profile))
         profile = replace(profile, training=self.training_of(profile), job_quests=self.quests_of(profile))
         profile = replace(profile, exp_quests=self.exp_quests_of(profile), skill_quests=self.lessons_of(profile))
+        profile = replace(profile, gear_goals=self.gear_goals_of(profile))
+        profile = replace(profile, eden_quests=self.chains_of(profile))
         problems, warnings = cross_check(profile, job_quests.read_by_hand(self.loader.preset_dir))
         self.problems += problems
         self.fail_if_problems()
         warnings = [*self.warnings, *warnings, *pending_warnings(used, names)]
-        return replace(profile, warnings=tuple(warnings))
+        return denied.without(replace(profile, warnings=tuple(warnings)), self.denied)
 
     def fail_if_problems(self) -> None:
         if self.problems:
@@ -299,14 +343,14 @@ class _Load:
         if own:
             self.read_folder(own / "control", "control", own, Rank.PLAYER)
         written = self.read_book()
-        if written and (path := preset / PLAYER_FILE).is_file():
-            label = f"presets/{PLAYER_FILE}"
-            if opened := self.open(path, label, preset, SourceRef(label, 1)):
-                self.keep_plan(opened[0], label, opened[1], Rank.PRESET)
+        if written:
+            self.read_player_file(preset)
         if not written and (found := self.find_profile()):
             path, place = found
             label = place.label + path.name
-            if path.is_dir():
+            if (career := careers.find(preset, str(self.name))) is not None and path == career.file:
+                self.read_career(path, label, place.root)
+            elif path.is_dir():
                 self.read_folder(path, label, place.root, Rank.PROFILE)
                 self.roots.append((path, label + "/"))
             else:
@@ -327,12 +371,15 @@ class _Load:
         if wrong := book.shape_problems(tree):
             self.problems += wrong
             return True
-        plans = book.plan_trees(tree)
+        try:
+            self.denied = denied.read(*book.home_keys(tree, self.name))
+        except ConfigError as error:
+            self.problems += error.problems
         if shared := book.part_of(tree, of_home=False).entries:
             self.keep_plan(file, book.NAME, Map(shared, tree.at), Rank.PLAYER)
-        own = plans.get(self.name or "")
+        own = book.plan_tree(tree, self.name or "")
         if own is None:
-            return self.name in (None, DEFAULT_NAME) and not plans
+            return self.name in (None, DEFAULT_NAME) and not book.plan_trees(tree)
         if not self.loader.defines(str(self.name), own.value):
             return False
         assert isinstance(own.value, Map)
@@ -349,7 +396,7 @@ class _Load:
         if name is None:
             return None
         if name in ("", ".", "..") or any(c in name for c in '/\\:*?"<>|') or name != name.strip(" ."):
-            self.problems.append(Problem(f"方案名稱「{name}」不能用，請只寫檔名，不用寫 .yaml"))
+            self.problems.append(Problem(f"方案名稱「{name}」不能用，請只寫檔名，不用寫「.yaml」"))
             return None
         preset = self.loader.preset_dir
         shipped = Place(preset / "profiles", preset, "presets/profiles/")
@@ -361,135 +408,52 @@ class _Load:
             return own[0]
         if path := shipped.find(name):
             return path, shipped
+        if name in gone.PLANS and (path := shipped.find(gone.PLANS[name])):
+            self.warnings.append(gone.plan_word(name, SourceRef(shipped.label + path.name, 1)))
+            return path, shipped
+        if career := careers.find(preset, name):
+            return career.file, Place(career.file.parent, preset, f"presets/{careers.FOLDER}/")
         if name == DEFAULT_NAME:
             return None
         if name in self.loader.names():
             self.job = f"jobs/{name}.yaml"
         else:
-            known = "、".join(self.loader.names()) or "（沒有）"
+            known = "、".join((*self.loader.plans(), *self.loader.careers())) or "（沒有）"
             self.problems.append(Problem(f"找不到方案「{name}」，可以用的有：{known}"))
         return None
 
-    def read_route(self) -> None:
-        """The step of the training route, as a layer below what the player writes."""
-        known, grounds = routes.read(self.loader.preset_dir), maps.read(self.loader.preset_dir)
-        written: Node | None = None
-        for file in self.files:
-            entry = file.root.entries.get("route") if file.section == "config" else None
-            if entry is not None:
-                written, at = entry.value, entry.at
-                self.route = str(written.value or "").strip() if isinstance(written, Scalar) else "maps"
-            if file.section == "config" and (found_party := file.root.entries.get("party")) is not None:
-                self.party = found_party
-        if self.party is not None and not self.route:
-            self.route, at = builds.AUTO[0], self.party.at
-        if not self.route:
-            if self.stage is not None:
-                self.problems.append(Problem(f"方案「{self.name}」沒有寫 route，不能用「{self.stage}」"))
-            self.read_ground(grounds)
-            return
-        if self.problems:
-            # Its shape may be wrong too.
-            return
-        if written is not None and not (isinstance(written, Scalar) and routes.is_known(known, self.route)):
-            if not isinstance(written, Scalar) or grounds.is_map(self.route):
-                self.choices = maps.choose(grounds, written, self.problems)
-                self.warnings += maps.warnings(self.choices)
-                if not self.choices:
-                    return
-        for file in self.files:
-            if file.rank >= Rank.PLAYER and file.section == "config" and _entry(file.root, ("lock_map", "map")):
-                text = "route 會自己選練功地圖，不能再寫 lock_map 的 map。兩個留一個就好"
-                self.problems.append(Problem(text, at, "config.route"))
-            if self.party and file.rank >= Rank.PLAYER and _is_on(file, "party_follow", "enabled"):
-                text = "party 會自己跟著隊長，不能再打開 party_follow。兩個留一個就好"
-                self.problems.append(Problem(text, self.party.at, "config.party"))
-        found = None
-        if self.step_name is not None:
-            found = maps.step_of(grounds, self.choices, known, self.step_name, self.sold_at_home())
-            found = found or routes.step_of(known, self.step_name)
-        if self.stage is not None and (found is None or (self.part and self.party is None)):
-            self.problems.append(Problem(f"沒有「{self.stage}」這一段練功路線", at, "config.route"))
-            return
-        path = self.loader.preset_dir / routes.NAME
-        told = [f for f in self.files if f.section == "config" and _entry(f.root, ("party_follow", "enabled"))]
-        follows = self.part in (routes.HEAL, routes.FIGHT) or bool(told and _is_on(told[-1], "party_follow", "enabled"))
-        ground = grounds.known.get(found[1].map) if found and not self.says_what_to_sell() else None
-        layers = [route_layer.layers(*(found or (None, None)), follows=follows, ground=ground)]
-        if self.part is not None and self.party is not None:
-            leader = step(self.party.value, "leader")
-            name = leader[0].value if leader and isinstance(leader[0], Scalar) else ""
-            layers.append(route_layer.party_layers(self.part, str(name), found[0].key if found else ""))
-        for layer in layers:
-            for section, tree in layer.items():
-                model = ConfigFile if section == "config" else SECTIONS[section]
-                self.keep(path, route_layer.LABEL, tree, Rank.ROUTE, section, model)
-        # The last file with ``includes`` decides, and that should be the player's.
-        self.files.sort(key=lambda file: file.rank)
+    def read_step(self) -> None:
+        self.step.layers = self.layers()
+        if (found := self.step.of_route()) is not None:
+            self.add(found)
+            # The last file with ``includes`` decides, and that should be the player's.
+            self.files.sort(key=lambda file: file.rank)
+        self.step.layers = self.layers()
+        self.add(self.step.of_quest())
 
-    def read_ground(self, grounds: maps.Grounds) -> None:
-        """A plan without a route gets what is known of its map: what to sell, the bosses, points to walk round."""
-        own = [file.root for file in self.files if file.section == "config" and file.rank >= Rank.PLAYER]
-        named = [entry.value for root in own if (entry := _entry(root, ("lock_map", "map")))]
-        usual = [entry.value for file in self.files if (entry := _entry(file.root, ("lock_map", "map")))]
-        if not named or not isinstance(named[-1], Scalar) or not isinstance(usual[0], Scalar):
-            return
-        some = grounds.find(str(named[-1].value or ""))
-        if len(some) != 1:
-            return
-        # The one of the presets has its area there.
-        places = some[0].map == usual[0].value or any(
-            _entry(root, ("lock_map", place)) for root in own for place in ("center", "polygon", "waypoints")
-        )
-        path = self.loader.preset_dir / maps.NAME
-        bosses = not any(file.rank == Rank.ENCOUNTER for file in self.files)
-        found = route_layer.ground_layers(some[0], places=not places, bosses=bosses, loot=not self.says_what_to_sell())
-        for section, tree in found.items():
-            model = ConfigFile if section == "config" else SECTIONS[section]
-            self.keep(path, maps.LABEL, tree, Rank.ROUTE, section, model)
-        self.files.sort(key=lambda file: file.rank)
+    def add(self, found: Iterable[Added]) -> None:
+        for one in found:
+            layer = one.layer
+            self.keep(one.path, one.label, layer.root, layer.rank, layer.section, SECTIONS[layer.section])
 
-    def says_what_to_sell(self) -> bool:
-        """Of all things: then nothing is sold because of the map. With the rest to be stored what the map drops is sold
-        all the same, for it is named and the rest is not. Every template has that word, and seen live a wizard sold
-        nothing at all for twenty minutes."""
-        own = [file.root for file in self.files if file.section == "items" and file.rank >= Rank.PLAYER]
-        words = [step(entry.value, "do") for root in own if (entry := _entry(root, ("each", OTHERS)))]
-        keeps = any(word and isinstance(word[0], Scalar) and word[0].value == "keep" for word in words)
-        return keeps or any("sell_whitelist" in root.entries for root in own)
+    def layers(self) -> list[Layer]:
+        return [Layer(file.rank, file.section, file.root) for file in self.files]
 
-    def sold_at_home(self) -> set[int] | None:
-        """What the town sells that the player has chosen, if any."""
-        own = [file.root for file in self.files if file.rank >= Rank.PLAYER and "home" in file.root.entries]
-        town = self.home_of(own[-1]) if own else None
-        return {item for goods in town.shops.values() for item in goods} if town else None
-
-    def read_gathering(self) -> None:
-        """Where to hunt for what a job quest asks for: that goes over all that the player writes."""
-        if not self.gathering:
+    def read_career(self, path: Path, label: str, root: Path) -> None:
+        """One of the plans of a career. It is meant for 設定.yaml, so it begins with what every plan there has."""
+        if (opened := self.open(path, label, root, SourceRef(label, 1))) is None:
             return
-        presets = self.loader.preset_dir
-        aside = {**exp_quests.read(presets).known, **job_quests.read_for_skills(presets)}
-        found = job_quests.find({**job_quests.read(presets), **aside}, self.gathering)
-        if found is None:
-            self.problems.append(Problem(f"沒有「{self.gathering}」這項轉職材料"))
-            return
-        path = self.loader.preset_dir / job_quests.NAME
-        place = found[2]
-        ground = maps.read(self.loader.preset_dir).known.get(place.map) if place is not None else None
-        for section, tree in route_layer.quest_layers(*found, ground, self.boss_wings()).items():
-            self.keep(path, job_quests.LABEL, tree, Rank.QUEST, section, SECTIONS[section])
+        self.read_player_file(root)
+        own = book.plan_tree(opened[1], str(self.name))
+        if own is not None and isinstance(own.value, Map):
+            self.keep_plan(opened[0], label, own.value, Rank.PROFILE)
 
-    def boss_wings(self) -> int:
-        """job_quests.boss_wings, needed before the files are put together: the last word on it."""
-        said = [
-            (file.rank, at, node[0].value)
-            for at, file in enumerate(self.files)
-            if file.section == "config" and (node := step(file.root, "job_quests")) and isinstance(node[0], Map)
-            if (node := step(node[0], "boss_wings")) and isinstance(node[0], Scalar)
-        ]
-        wings = max(said)[2] if said else None
-        return wings if isinstance(wings, int) and not isinstance(wings, bool) else JobQuests().boss_wings
+    def read_player_file(self, preset: Path) -> None:
+        label = f"presets/{PLAYER_FILE}"
+        if (preset / PLAYER_FILE).is_file() and (
+            opened := self.open(preset / PLAYER_FILE, label, preset, SourceRef(label, 1))
+        ):
+            self.keep_plan(opened[0], label, opened[1], Rank.PRESET)
 
     def read_folder(self, folder: Path, label: str, root: Path, rank: Rank) -> None:
         for path in _children(folder):
@@ -514,7 +478,7 @@ class _Load:
 
     def keep_plan(self, real: Path, label: str, tree: Map, rank: Rank) -> None:
         parts = {name: entry for name, entry in tree.entries.items() if name in SECTIONS and name != "config"}
-        rest = Map({name: entry for name, entry in tree.entries.items() if name not in parts}, tree.at)
+        rest = without(tree, *parts)
         self.keep(real, label, rest, rank, "config", ConfigFile)
         for name, entry in parts.items():
             part = entry.value
@@ -560,6 +524,7 @@ class _Load:
         if section == "items":
             shortcuts.write_out_words(tree)
         if section == "config":
+            shortcuts.write_out_kill_steal(tree)
             auto_use.tidy(tree)
         file = _File(label, rank, section, model, tree, real)
         file.names = names_of(model, tree, section)
@@ -586,7 +551,7 @@ class _Load:
             or parts[0] not in CATEGORIES
             or not rel.endswith(".yaml")
         ):
-            text = f"不能引入「{rel}」：只能寫 jobs/ 或 encounters/ 開頭的相對路徑，副檔名是 .yaml，不能有「..」"
+            text = f"不能引入「{rel}」：只能寫 jobs/ 或 encounters/ 開頭的相對路徑，檔名結尾是「.yaml」，不能有「..」"
             self.problems.append(Problem(text, asked))
             return
         if category and parts[0] != category:
@@ -637,7 +602,7 @@ class _Load:
         eaten: list[tuple[str, Ref]] = [("item", id_) for file in self.files for id_ in auto_use.meant(file.root)]
         try:
             written = [(p.use.domain, p.use.ref) for p in plain]
-            table, version = look_up(self.loader.catalog, [*written, *homes, *eaten])
+            table, version = look_up(self.loader.catalog, [*written, *homes, *eaten, *SHOT])
             every = [(p.use.domain, p.use.ref) for file in self.files for p in file.names]
             add_givers(self.loader.catalog, table, every, version)
             auto_use.settle(table, eaten, (p.use for p in plain))
@@ -675,7 +640,7 @@ class _Load:
             if not placed.use.is_key:
                 continue
             path = placed.use.path
-            entry = _entry(file.root, path)
+            entry = find(file.root, path)
             if entry is None:
                 continue
             entry.ident = ident(placed.use.domain, placed.use.ref, table)
@@ -693,8 +658,12 @@ class _Load:
         changes = profile.settings.config.job_change
         last = job_names.ids(changes[-1].to) if changes else ()
         found, known = builds.pick(jobs, wanted := profile.settings.config.build, last)
-        if self.party is not None and builds.is_auto(wanted):
+        if self.step.party is not None and builds.is_auto(wanted):
             found |= builds.for_party(jobs, last, roles.HELPERS)
+        if known and (other := builds.without_style(jobs, wanted, last)) is not None:
+            first, may = other.styles[0].name, "、".join(style.name for style in other.styles)
+            text = f"{other.name}沒有「{wanted}」這個流派，會照「{first}」點，點了不能重來。可以寫：{may}"
+            self.warnings.append(Problem(text, profile.where("config", "build"), "config.build"))
         if not known:
             text = f"沒有「{wanted}」這個流派，可以寫 自動，或：{'、'.join(builds.style_names(jobs))}"
             self.problems.append(Problem(text, profile.where("config", "build"), "config.build"))
@@ -706,49 +675,111 @@ class _Load:
         return {name: known[name] for name in wanted if name in known}
 
     def exp_quests_of(self, profile: LoadedProfile) -> exp_quests.ExpQuests:
-        """On a route that finds its own maps all of them; where the player has named the maps only what is there."""
+        """On a route that finds its own maps all of them; where the player has named the maps only what is there, and
+        what ``eden_quests`` wants done in any case."""
         config = profile.settings.config
-        if not config.exp_quests.enabled:
+        eden = config.eden_quests
+        if not config.exp_quests.enabled and not (eden.enabled and eden.boards != "off"):
             return exp_quests.ExpQuests()
-        known = exp_quests.read(self.loader.preset_dir)
-        if self.route and not self.choices:
+
+        def is_wanted(quest: job_quests.JobQuest) -> bool:
+            if quest.family != job_quests.EDEN or not eden.enabled:
+                return config.exp_quests.enabled
+            return eden.boards != "off" and quest.name not in eden.never
+
+        known = exp_quests.read(self.loader.preset_dir).only(is_wanted)
+        if self.step.route and not self.step.choices and not self.step.aim:
             return known
-        maps_ = [choice.ground.map for choice in self.choices]
+        maps_ = [choice.ground.map for choice in self.step.choices]
         if not maps_ and config.lock_map.map is not None:
             maps_ = [profile.names.label("map", config.lock_map.map)]
-        return known.only(frozenset(name.casefold() for name in maps_))
+        named, anyway = {name.casefold() for name in maps_}, eden.enabled and eden.boards == "all"
+
+        def is_near(quest: job_quests.JobQuest) -> bool:
+            return (anyway and quest.family == job_quests.EDEN) or (
+                quest.reward is not None and quest.reward.map in named
+            )
+
+        return known.only(is_near)
+
+    def chains_of(self, profile: LoadedProfile) -> dict[str, job_quests.JobQuest]:
+        """The other quests of the Eden Group. Whoever asks for them wants us to go there, whatever map we train on.
+        Without ``eden_quests`` only the courses that give a piece of the gear list, and none for whoever stays on the
+        one map that the player has chosen."""
+        eden = profile.settings.config.eden_quests
+        if not eden.enabled:
+            if self.step.aim or (not self.step.route and profile.settings.config.lock_map.map is not None):
+                return {}
+            listed = profile.gear_goals.courses - {*eden.never}
+            found = job_quests.read_chains(self.loader.preset_dir) if listed else {}
+            return {name: quest for name, quest in found.items() if name in listed}
+        kinds = {"gear": eden.gear, "lesson": eden.lessons, "daily": eden.boards != "off"}
+        kinds |= {"story": kinds["daily"], "craft": eden.enchant, "token": bool(profile.gear_goals.courses)}
+        known = job_quests.read_chains(self.loader.preset_dir)
+        names = {*known, *exp_quests.read(self.loader.preset_dir).known}
+        for name in eden.never:
+            if name not in names:
+                text = f"伊甸園沒有「{name}」這個任務，名稱看「範本」的「伊甸園任務.txt」"
+                self.problems.append(Problem(text, profile.where("config", "eden_quests"), "config.eden_quests.never"))
+        return {
+            name: quest
+            for name, quest in known.items()
+            if quest.chain is not None and kinds[quest.chain.kind] and name not in eden.never
+        }
+
+    def gear_goals_of(self, profile: LoadedProfile) -> gear_goals.GearGoals:
+        """The lists of the careers that the plan may lead to. Which job we have is known only in the game."""
+        care, entries = profile.settings.items.gear, profile.settings.config.job_change
+        if not (care.enabled and care.goals):
+            return gear_goals.GearGoals()
+        known = gear_goals.read(self.loader.preset_dir)
+        last = job_tree.find(entries[-1].to) if entries else None
+        ours = {name for name, career in known.careers.items() if last is None or last.ids & career.ids}
+        return known.only(ours) if ours else gear_goals.GearGoals()
 
     def lessons_of(self, profile: LoadedProfile) -> dict[str, job_quests.JobQuest]:
         """The quests for skills. On maps that the player has named they wait until all the materials are there."""
-        if not profile.settings.items.craft_arrows.enabled or not self.route:
+        if not self.step.route:
             return {}
-        return dict(job_quests.read_for_skills(self.loader.preset_dir))
+        settings = profile.settings
+        arrows, others = settings.items.craft_arrows.enabled, settings.config.job_quests.learn_skills
+        known = job_quests.read_for_skills(self.loader.preset_dir)
+        return {
+            name: quest for name, quest in known.items() if (arrows if quest.skill == job_quests.CRAFTING else others)
+        }
 
     def training_of(self, profile: LoadedProfile) -> routes.Training | None:
-        if not self.route:
+        if not self.step.route:
             return None
         known = routes.read(self.loader.preset_dir)
-        if not self.choices and not routes.is_known(known, self.route):
+        if not self.step.choices and not self.step.aim and not routes.is_known(known, self.step.route):
             names = "、".join(dict.fromkeys(route.name for route in known))
             text = (
-                f"沒有「{self.route}」這條練功路線，也沒有這張地圖。可以寫 自動、組隊、"
-                f"地圖的代號或名稱，例如 pay_fild02，或：{names}"
+                f"沒有「{self.step.route}」這條練功路線，也沒有這張地圖。可以寫 自動、組隊、"
+                f"{'、'.join(ladder.WORDS)}、地圖的代號或名稱，例如 pay_fild02，或：{names}"
             )
             self.problems.append(Problem(text, profile.where("config", "route"), "config.route"))
             return None
         styles = profile.builds or builds.pick(builds.read(self.loader.preset_dir), builds.AUTO[0])[0]
-        if self.choices:
+        if self.step.choices:
             ways = routes.pick(known, builds.AUTO[0], styles)
-            plan, leads = self.name or DEFAULT_NAME, self.party is not None
-            return maps.training(
-                plan, self.stage, self.choices, ways, lambda way: routes.asides(known, way), leads=leads
+            plan, leads = self.name or DEFAULT_NAME, self.step.party is not None
+            found = maps.training(
+                plan, self.step.stage, self.step.choices, ways, lambda way: routes.asides(known, way), leads=leads
             )
-        alone, leading = self.route, None
-        if self.party is not None:
+            return replace(found, aim=self.step.aim)
+        if self.step.aim:
+            ways, grounds = routes.pick(known, builds.AUTO[0], styles), maps.read(self.loader.preset_dir)
+            plan, leads = self.name or DEFAULT_NAME, self.step.party is not None
+            asides = partial(routes.asides, known)
+            ladders = ladder.read(self.loader.preset_dir)
+            return one_map.training(plan, self.step.stage, self.step.aim, ways, grounds, ladders, asides, leads=leads)
+        alone, leading = self.step.route, None
+        if self.step.party is not None:
             leading = routes.pick(known, routes.PARTY[0], styles)
-            alone = builds.AUTO[0] if self.route.casefold() in routes.PARTY else self.route
+            alone = builds.AUTO[0] if self.step.route.casefold() in routes.PARTY else self.step.route
         by_job = routes.pick(known, alone, styles)
-        return routes.training(self.name or DEFAULT_NAME, self.stage, by_job, known, leading)
+        return routes.training(self.name or DEFAULT_NAME, self.step.stage, by_job, known, leading)
 
     def home_of(self, config: Map) -> Town | None:
         """The town that ``home`` names. One that is not known is a mistake."""
@@ -768,7 +799,7 @@ class _Load:
         draft = without_off(merge_layers(layers, table))
         assert isinstance(draft, Map)
         draft = auto_use.write_out(draft, table, [], [])
-        entry = _entry(draft, ("config", "home"))
+        entry = find(draft, ("config", "home"))
         town = self.home_of(config) if entry and isinstance(config := draft.entries["config"].value, Map) else None
         if town is not None and entry is not None:
             written = shortcuts.own_potions_first(shortcuts.write_out_items(draft, table, {}, []), table)
@@ -805,25 +836,23 @@ class _Load:
     def matching_encounters(self, base: Map, table: Mapping[tuple[str, Ref], Resolved]) -> list[_File]:
         """The encounter files for the map in use.
 
-        Offline only the map is known, so only the map is compared: ``encounter.allow_maps`` must have the current
-        map, or ``lock_map.map`` when none is given. An empty or absent list of a first file means every map; a later
-        file without a list goes with the file before it, so that ``baphomet_local.yaml`` needs only what it changes.
+        Only the map is compared: ``encounter.allow_maps`` must have ``lock_map.map``. An empty or absent list of a
+        first file means every map; a later file without a list goes with the file before it, so that
+        ``baphomet_local.yaml`` needs only what it changes.
         If no map is set, a file that names maps does not apply, but for a party follower: the leader chooses the map,
         and the planner compares it again. Whether the boss itself is there is for the planner
         to see: it must check ``encounter.boss`` against the units in sight before it uses the rules.
         """
-        here: Ref | None = self.current_map
-        if here is None and (config := step(base, "config")) and (lock := step(config[0], "lock_map")):
-            chosen = step(lock[0], "map")
-            here = chosen[0].value if chosen and isinstance(chosen[0], Scalar) else None  # type: ignore[assignment]
+        chosen = find(base, ("config", "lock_map", "map"))
+        here: Ref | None = plain(chosen.value) if chosen else None  # type: ignore[assignment]
         wanted = ident("map", here, table) if here is not None else None
-        anywhere = here is None and goes_with_leader([Layer(f.rank, f.section, f.root) for f in self.files])
+        anywhere = here is None and goes_with_leader(self.layers())
         matching = []
         applies = True
         for file in self.files:
             if file.rank is not Rank.ENCOUNTER:
                 continue
-            entry = _entry(file.root, ("encounter", "allow_maps"))
+            entry = find(file.root, ("encounter", "allow_maps"))
             maps = [ref for ref, _ in _texts(entry.value)] if entry else []
             if maps:
                 applies = anywhere or wanted in [ident("map", ref, table) for ref in maps]
@@ -862,21 +891,6 @@ def names_of(model: type[BaseModel], root: Map, *section: str) -> list[PlacedNam
             at = key_at if use.is_key else node.at
         found.append(PlacedName(use, at, LoadedProfile.path_of(*section, *use.path)))
     return found
-
-
-def _entry(root: Map, path: tuple[str | int, ...]) -> Entry | None:
-    node: Node = root
-    for part in path[:-1]:
-        child = step(node, part)
-        if child is None:
-            return None
-        node = child[0]
-    return node.entries.get(path[-1]) if isinstance(node, Map) else None
-
-
-def _is_on(file: _File, *path: str) -> bool:
-    entry = _entry(file.root, path)
-    return entry is not None and isinstance(entry.value, Scalar) and entry.value.value is True
 
 
 def _texts(node: Node) -> list[tuple[str, SourceRef]]:

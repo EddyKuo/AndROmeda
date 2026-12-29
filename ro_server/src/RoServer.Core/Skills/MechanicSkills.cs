@@ -590,7 +590,7 @@ public static class MechanicSkills
     }
 
     /// <summary>status_calc_speed's slow values of the Mechanic statuses.</summary>
-    public static int Slow(StatusChanges sc) => sc.Has(MechanicSc.StealthField) ? 20 : sc.Has(MechanicSc.Hovering) ? 10 : 0;
+    public static int Slow(StatusChanges sc) => sc.Has(MechanicSc.StealthField) ? 20 : 0;
 
     /// <summary>SC_MAGNETICFIELD's move lock (status.cpp:5616-5619): everyone but the caster.</summary>
     public static bool BlocksMove(Unit u) => u.Sc.Get(MechanicSc.MagneticField) is { } m && m.Val2 != u.Id;

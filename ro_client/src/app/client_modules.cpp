@@ -8,8 +8,10 @@
 #include "app/client_module.hpp"
 
 #include "net/online.hpp"
+#include "net/online_localize.hpp"
 
 #include "ui/game_windows.hpp"
+#include "ui/npc_markup.hpp"
 
 #include <SDL3/SDL_timer.h>
 
@@ -44,6 +46,16 @@ struct ModuleAccess {
         const auto item = std::uint32_t(packet[4]) | std::uint32_t(packet[5]) << 8 | std::uint32_t(packet[6]) << 16 |
                           std::uint32_t(packet[7]) << 24;
         online.tap().make_answer(item, (packet[2] & 1) == 0);
+    }
+    // 0188 result.W index.W refine.W and 017d equip.W card.W result.B, after the bag shows them (a plugin's ticket).
+    static void smith_answer(Online& online, const ro::protocol::Bytes& packet) {
+        if (!online.feed || packet.size() < 7) return;
+        const auto u16 = [&](std::size_t at) { return packet[at] | packet[at + 1] << 8; };
+        if (u16(0) == window_data::zc_ack_itemrefining && packet.size() >= 8) {
+            online.tap().refine_answer(u16(4), u16(2), u16(6));
+        } else if (u16(0) == window_data::zc_ack_itemcomposition) {
+            online.tap().card_answer(u16(2), u16(4), packet[6] == 0);
+        }
     }
     static void apply_fx(Online& online, World& world, Character& hero, const Online::MapChange& map_change) {
         online.apply_fx(world, hero, map_change);
@@ -134,6 +146,8 @@ public:
         if (!online.window_data.handle(packet)) return false;
         ModuleAccess::apply_window_edits(online);
         ModuleAccess::identify_answer(online, packet);
+        ModuleAccess::smith_answer(online, packet);
+        localize_server_words(online);
         return true;
     }
     void drain_outbox(Online& online) const override {
@@ -194,7 +208,9 @@ public:
     }
     // handle_unclaimed: ZC_ACK_ITEMREFINING falls through to window_data.
     bool handle(Online& online, const Bytes& packet, World&, Character&, const MapChange&) const override {
-        return online.mail_refine.handle(packet);
+        const bool taken = online.mail_refine.handle(packet);
+        if (taken) localize_server_words(online);
+        return taken;
     }
     void drain_outbox(Online& online) const override {
         send_outbox(online, online.mail_refine);
@@ -435,7 +451,9 @@ public:
         RO_CLAIM(world_info, zc_ack_player_aid_in_range);
     }
     bool handle(Online& online, const Bytes& packet, World&, Character&, const MapChange&) const override {
-        return online.world_info.handle(packet);
+        const bool taken = online.world_info.handle(packet);
+        if (taken) localize_server_words(online);
+        return taken;
     }
     void drain_outbox(Online& online) const override {
         send_outbox(online, online.world_info);
@@ -512,7 +530,8 @@ public:
         // The banner in Chinese too, from the text without its "blue" /
         // "ssss" prefix (online_chat.cpp does the same for the chat line).
         if (online.partials.announce_version != seen && online.partials.announce && online.twro_text) {
-            online.partials.announce->text = online.twro_text->chat(online.partials.announce->text);
+            online.partials.announce->text = npc_markup::chat_line(online.twro_text->chat(online.partials.announce->text), true,
+                                                                   online.window_data.item_name);
         }
     }
     // handle_unclaimed: ZC_PRIVATE_AIRSHIP_RESPONSE.
@@ -825,7 +844,9 @@ public:
         RO_CLAIM(memorial, zc_notify);
     }
     bool handle(Online& online, const Bytes& packet, World&, Character&, const MapChange&) const override {
-        return online.memorial.handle(packet);
+        const bool taken = online.memorial.handle(packet);
+        if (taken) localize_server_words(online);
+        return taken;
     }
     void drain_outbox(Online& online) const override {
         send_outbox(online, online.memorial);

@@ -38,6 +38,7 @@ from collections import Counter, defaultdict
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import extract_npc_text as ex  # noqa: E402
+import script_text  # noqa: E402
 import twro_text_gaps as gaps  # noqa: E402
 
 DIALOGUE = os.path.join(HERE, "tables")
@@ -151,7 +152,7 @@ def name_file(rathena: str, table: str, scripts: list[str], gaps_dir: str):
     missing = defaultdict(lambda: {"n": 0, "maps": Counter(), "sprites": Counter(), "scripts": Counter()})
     for path in scripts:
         rel = os.path.relpath(path, os.getcwd()).replace("\\", "/")
-        for raw in open(path, encoding="utf-8", errors="replace"):
+        for raw in script_text.read(path).split("\n"):
             m = gaps.HEADER.match(raw.strip("\r\n"))
             if not m:
                 continue
@@ -209,7 +210,7 @@ def mob_file(rathena: str, table: str, appearance: str, scripts: list[str], gaps
     # events use: monster "<map>",<x>,<y>,"<name>",<mob id>,<amount>...
     command = re.compile(r'\b(?:monster|areamonster)\s*\(?\s*([^;]*?)"((?:[^"\\]|\\.)*)"\s*,\s*(\d{4,5})\s*,')
     for path in scripts:
-        src = open(path, encoding="utf-8", errors="replace").read()
+        src = script_text.read(path)
         for raw in src.splitlines():
             m = gaps.HEADER.match(raw)
             if m and m.group(4) in ("monster", "boss_monster"):

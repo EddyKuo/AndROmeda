@@ -3,6 +3,7 @@
 // longer grows past the screen. Picking, keyboard selection, the wheel, the
 // scroll bar and option_centre() all follow the rows shown.
 #include "ui/npc_dialog.hpp"
+#include "ui/menu_labels.hpp"
 
 #include <cstdio>
 #include <string>
@@ -106,9 +107,26 @@ void test_next_menu_starts_at_top() {
     w.apply(menu);
     check(w.scroll_first() == 0 && w.selected() == 1, "a new menu starts at the top");
 }
+// The teleporter's "名稱（代號）" (menu_labels.hpp): the player reads no code, the options keep it.
+void test_map_codes_are_not_drawn() {
+    const menu_labels::IsMap is_map = [](const std::string& code) { return code == "dic_fild01" || code == "dic_fild02" || code == "glast_01"; };
+    const std::vector<std::string> options{"卡米達山麓（dic_fild01）", "克雷斯特漢姆古城（glast_01）", "卡米達山麓（dic_fild02）",
+                                           "上次傳送（普隆德拉）", "離開", ""};
+    const auto drawn = menu_labels::as_drawn(options, is_map);
+    check(drawn == std::vector<std::string>{"卡米達山麓 1", "克雷斯特漢姆古城", "卡米達山麓 2", "上次傳送（普隆德拉）", "離開", ""},
+          "names without codes, numbered when they are the same");
+    check(menu_labels::as_drawn(options, {}) == options, "no map table: as sent");
+    check(menu_labels::as_drawn({"離開", "離開"}, is_map) == std::vector<std::string>{"離開", "離開"}, "others get no number");
+    NpcWindow w;
+    w.is_map = is_map;
+    w.apply({Kind::say, 7, "要去哪裡呢？", {}});
+    w.apply({Kind::menu, 7, "", options});
+    check(w.options() == options, "who reads the menu from outside still gets the codes");
+}
 } // namespace
 
 int main() {
+    test_map_codes_are_not_drawn();
     test_short_menu_does_not_scroll();
     test_long_menu_is_capped_and_scrolls();
     test_empty_options_skipped();

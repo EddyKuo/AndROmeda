@@ -261,7 +261,7 @@ sequenceDiagram
 1. **不可變值物件（P1）**：API 不交出可變動的 Core 領域物件（如 `Player`、`MapInstance`），僅回傳不可變 `record` 快照（如 `PlayerInfo`、`MonsterInfo`）。
 2. **可序列化邊界（P2）**：所有請求參數、回傳值與 `CallContext` 皆為純值（plain value），並以 `IApiTransport`（`ro_server/src/RoServer.GameApi/Transport.cs`）驗證；除預設的 `InMemoryTransport` 外，另提供 `JsonRoundTripTransport` 證明每次呼叫都能完整經過 JSON 往返序列化（推論：為未來將腳本拆分為獨立服務預留邊界）。
 3. **統一入口與權限集中（P8）**：腳本、C# Content、GM 指令與 MCP 工具全部走同一組 `IGameApi` 介面與 `Permissions` 查表，避免各通道繞過規則或出現不一致的副作用。
-4. **語意化版本控管（P7）**：`ApiVersion`（`ro_server/src/RoServer.GameApi/ApiCore.cs`）目前是 **`0.58`**（`Major = 0, Minor = 58`）；新增操作或欄位遞增 `Minor`，語意變更或移除遞增 `Major`。0.45 新增 `MapFlagIds`、`PermissionIds` 常數（`Constants.cs`）與 `IGameApi.Social`、`IGameApi.Economy` 兩組合併介面，舊的 `Party`、`Friend`、`CashShop`、`Bank` 屬性保留一版、標成 `[Obsolete]`，1.0 移除（見 §2 之後的〈0.45 介面合併〉）。0.46 加入 L2 外掛契約 `Plugins.cs`（見下表）。0.47 加入 `Admin.Mute`／`Admin.Unmute`／`Admin.MuteArea`（`@mute`、`@unmute`、`@mutearea`）、`Unit.SpecialPopup`（`specialpopup`）和 `Player.IdleSeconds`（`checkidle`）。0.48：`Player.SetBaseLevel`／`SetJobLevel`、`Guild.ChangeLevel` 多一個選填的 `notice`，讓 `@blvl`、`@jlvl`、`@guildlvup` 的回覆照 rAthena 在指令中途送出；`Player.IdleSeconds` 多一個帶 `IdleClock` 的版本，給 `checkidlehom`／`checkidlemer` 用。0.49加入 GM 指令用的精煉／造型視窗、自動撿取設定、偽裝、`Inventory.ItemLink` 和 `World.ReloadBarterDbAsync`，見〈0.49 新增的操作〉。0.50：`Skill.ToggleClassMount`、`ToggleCashMount` 多一個選填的 `notice`，見〈0.50 變更的操作〉。0.51加入 `Unit.SetDisguise`、`Admin.CommandList`，`Admin.Hide` 多兩個選填的訊息，腳本呼叫時 `notice` 送給在線的對象，見〈0.51 新增與變更的操作〉。0.52加入 `Admin.MacroChecker`、`Admin.StartMacroDetector`，見〈0.52 新增的操作〉。0.53加入 `Admin.Trade`（`@trade`），見〈0.53 新增的操作〉。0.54加入 `Unit.ChangeBase`（腳本 `changebase`）和 `Admin.Refresh`／`Admin.RefreshAll`（`@refresh`、`@refreshall`），見〈0.54 新增的操作〉。0.55加入 `CallerKind.Plugin`、外掛的權限宣告和 `IPluginContext.Store`，見〈0.55 新增的型別與操作〉。0.56加入 `Admin.Jail`、`Admin.JailTime`（`@jail`、`@unjail`／`@discharge`、`@jailfor`、`@jailtime`），見〈0.56 新增的操作〉。0.57加入 `Unit.HatEffect`、`Unit.HasHatEffect`（腳本 `hateffect`、`has_hateffect`），見〈0.57 新增的操作〉。
+4. **語意化版本控管（P7）**：`ApiVersion`（`ro_server/src/RoServer.GameApi/ApiCore.cs`）目前是 **`0.60`**（`Major = 0, Minor = 60`）；新增操作或欄位遞增 `Minor`，語意變更或移除遞增 `Major`。0.45 新增 `MapFlagIds`、`PermissionIds` 常數（`Constants.cs`）與 `IGameApi.Social`、`IGameApi.Economy` 兩組合併介面，舊的 `Party`、`Friend`、`CashShop`、`Bank` 屬性保留一版、標成 `[Obsolete]`，1.0 移除（見 §2 之後的〈0.45 介面合併〉）。0.46 加入 L2 外掛契約 `Plugins.cs`（見下表）。0.47 加入 `Admin.Mute`／`Admin.Unmute`／`Admin.MuteArea`（`@mute`、`@unmute`、`@mutearea`）、`Unit.SpecialPopup`（`specialpopup`）和 `Player.IdleSeconds`（`checkidle`）。0.48：`Player.SetBaseLevel`／`SetJobLevel`、`Guild.ChangeLevel` 多一個選填的 `notice`，讓 `@blvl`、`@jlvl`、`@guildlvup` 的回覆照 rAthena 在指令中途送出；`Player.IdleSeconds` 多一個帶 `IdleClock` 的版本，給 `checkidlehom`／`checkidlemer` 用。0.49加入 GM 指令用的精煉／造型視窗、自動撿取設定、偽裝、`Inventory.ItemLink` 和 `World.ReloadBarterDbAsync`，見〈0.49 新增的操作〉。0.50：`Skill.ToggleClassMount`、`ToggleCashMount` 多一個選填的 `notice`，見〈0.50 變更的操作〉。0.51加入 `Unit.SetDisguise`、`Admin.CommandList`，`Admin.Hide` 多兩個選填的訊息，腳本呼叫時 `notice` 送給在線的對象，見〈0.51 新增與變更的操作〉。0.52加入 `Admin.MacroChecker`、`Admin.StartMacroDetector`，見〈0.52 新增的操作〉。0.53加入 `Admin.Trade`（`@trade`），見〈0.53 新增的操作〉。0.54加入 `Unit.ChangeBase`（腳本 `changebase`）和 `Admin.Refresh`／`Admin.RefreshAll`（`@refresh`、`@refreshall`），見〈0.54 新增的操作〉。0.55加入 `CallerKind.Plugin`、外掛的權限宣告和 `IPluginContext.Store`，見〈0.55 新增的型別與操作〉。0.56加入 `Admin.Jail`、`Admin.JailTime`（`@jail`、`@unjail`／`@discharge`、`@jailfor`、`@jailtime`），見〈0.56 新增的操作〉。0.57加入 `Unit.HatEffect`、`Unit.HasHatEffect`（腳本 `hateffect`、`has_hateffect`），見〈0.57 新增的操作〉。0.59加入 `Unit.RecalculateStatus`（腳本 `recalculatestat`）。0.60加入道具腳本 `mercenary_heal`、`addhomintimacy`、`guildgetexp`、`geteleminfo`、`cooking` 用的五個操作，見〈0.60 新增的操作〉。
 
 ### 2. 檔案分群（共 32 個 `.cs` 檔）
 
@@ -458,6 +458,16 @@ sequenceDiagram
 | 介面 | 方法 | 用途 | 權限 |
 | --- | --- | --- | --- |
 | `ISkillApi` | `ApiResult<bool> SetMounting(CallContext ctx)` | 坐騎用韁繩：騎上或下來（`BUILDIN_FUNC(setmounting)`，`script.cpp`）。已經騎著職業坐騎，或在隱匿類狀態時回 `false` | `Skill.*`（腳本／GM／MCP Control） |
+
+### 0.60 新增的操作
+
+| 介面 | 方法 | 用途 | 權限 |
+| --- | --- | --- | --- |
+| `IMercenaryApi` | `ApiResult Heal(CallContext ctx, int hp, int sp)` | 補 `ctx.Subject` 的傭兵（`BUILDIN_FUNC(mercenary_heal)`，`script.cpp:20774`）。沒有傭兵回 `NotFound` | `Mercenary.*` |
+| `IHomunculusApi` | `ApiResult AddIntimacy(CallContext ctx, int delta)` | 增減生命體親密度，單位是 0～100000（`BUILDIN_FUNC(addhomintimacy)`，`script.cpp:16028`） | `Homunculus.*` |
+| `IGuildApi` | `ApiResult GiveExp(CallContext ctx, long exp)` | 以 `ctx.Subject` 的名義給公會經驗值（`BUILDIN_FUNC(guildgetexp)`，`script.cpp:11188`）。沒有公會回 `NotFound` | `Guild.GiveExp`（`ScriptGmOrControl`） |
+| `IUnitApi` | `ApiResult<ElementalInfo> GetElemental(CallContext ctx, int charId)` | 線上角色的精靈：資料列編號、單位編號、種類（`BUILDIN_FUNC(geteleminfo)`，`script.cpp:24432`） | `Unit.GetElemental`（所有人可讀） |
+| `IUnitApi` | `ApiResult OpenCookingList(CallContext ctx, int trigger)` | 打開料理清單（`BUILDIN_FUNC(cooking)`，`script.cpp:11099`） | `Unit.*` |
 
 ---
 

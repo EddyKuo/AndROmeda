@@ -16,6 +16,10 @@ the twRO table is Big5 (CP950, --codec): decoding each string as UTF-8 first
 turned the few Big5 strings that also happen to be valid UTF-8 into wrong
 characters. Colour codes like ^ff0000 are left for the client to strip.
 
+Then own_quests.tsv (beside this file: id, title, summary, description) goes
+over it: Chinese of our own for the quests twRO's table lacks, for those whose
+number is another quest there, and for its texts with lost characters.
+
 usage: build_quest_db.py --lub-tool ro_lub_dump.exe LUB [LUB ...] > quest_db.tsv
 """
 
@@ -27,6 +31,7 @@ import sys
 
 
 CODEC = "cp950"
+OWN = os.path.join(os.path.dirname(os.path.abspath(__file__)), "own_quests.tsv")
 
 
 def text(value, codec=CODEC):
@@ -45,6 +50,20 @@ def clean(value):
     return value.replace("\t", " ").replace("\r", "").replace("\n", "\\n")
 
 
+def own_texts(path):
+    """{quest id: [title, summary, description]} of own_quests.tsv, as the output has them."""
+    texts = {}
+    with open(path, encoding="utf-8") as rows:
+        for number, line in enumerate(rows, 1):
+            if line.startswith("#") or not line.strip():
+                continue
+            cells = line.rstrip("\n").split("\t")
+            if len(cells) != 4 or not cells[0].isdigit() or not cells[1] or int(cells[0]) in texts:
+                raise SystemExit(f"{path}:{number}: want one row 'id, title, summary, description' for a quest")
+            texts[int(cells[0])] = cells[1:]
+    return texts
+
+
 def numeric_key(pair):
     """Lua array order: lua_next walks the table in hash order, not 1, 2, 3."""
     key = pair[0] if isinstance(pair, list) and pair else None
@@ -55,6 +74,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--lub-tool", type=os.path.abspath, required=True)
     parser.add_argument("--codec", default=CODEC, help="code page of the lub text (default cp950, twRO)")
+    parser.add_argument("--own", default=OWN, help="texts of our own that go over the table (default own_quests.tsv here)")
     parser.add_argument("lubs", nargs="+")
     args = parser.parse_args()
 
@@ -88,6 +108,9 @@ def main():
                 text_of(values.get("NpcPosX", "")),
                 text_of(values.get("NpcPosY", "")),
             ]
+
+    for quest_id, texts in own_texts(args.own).items():
+        quests[quest_id] = texts + quests.get(quest_id, [""] * 8)[3:]
 
     out = sys.stdout.buffer
     for quest_id in sorted(quests):

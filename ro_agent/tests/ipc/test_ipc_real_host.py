@@ -17,11 +17,23 @@ from engine_fakes import RED, ListRecorder, command, profile
 
 from ro_agent.behavior.planner import RulePlanner
 from ro_agent.config.profile import LoadedProfile
-from ro_agent.connect import ReusedFile, WayBack
+from ro_agent.connect import TokenFile, WayBack
 from ro_agent.engine.controller import Controller
 from ro_agent.engine.ports import CommandKind, Grant
 from ro_agent.engine.reasons import code_of
-from ro_agent.engine.types import ActionKind, Frame, Intent, MakeList, Mode, Priority, RunState, Ticket, TicketState
+from ro_agent.engine.types import (
+    ActionKind,
+    Frame,
+    Intent,
+    MakeList,
+    Mode,
+    Priority,
+    RefineMaterial,
+    RunState,
+    ShopCost,
+    Ticket,
+    TicketState,
+)
 from ro_agent.ipc.client import ConnectInfo
 from ro_agent.ipc.errors import IpcError
 from ro_agent.ipc.panel import ClientPanel
@@ -29,6 +41,8 @@ from ro_agent.sources.live import LiveLink, connect_live
 
 PROGRAM = os.environ.get("RO_PLUGIN_TEST_HOST", "")
 pytestmark = pytest.mark.skipif(not PROGRAM, reason="RO_PLUGIN_TEST_HOST is not set")
+
+KNIFE, HYDRA, STONE, ORIDECON, PHRACON = 1201, 4035, 756, 984, 1010
 
 SETTINGS: dict[str, Any] = {
     "recovery_items": [{"item": "紅色藥水", "hp_below": "50%"}],
@@ -198,14 +212,15 @@ async def test_a_whole_run(host: RealHost) -> None:
 async def test_stopped_and_started_in_the_game_the_same_run_plays_on(host: RealHost) -> None:
     await host.start("--allow-active")
     await host.info()
-    file = ReusedFile(host.file)
+    file = TokenFile(host.file)
     way = WayBack(file.next, lambda: host.running)
 
     async def again() -> ConnectInfo | None:
         details = await way.next()
         return None if details is None else ConnectInfo(details.port, details.token)
 
-    first = file.first()
+    first = await file.next()
+    assert first is not None
     link = await connect_live(ConnectInfo(first.port, first.token), reconnect=again)
     run = Run(link)
     await run.start()
@@ -337,6 +352,131 @@ async def test_arrows_out_of_the_list(host: RealHost) -> None:
     async with asyncio.timeout(5):
         while frame is None or frame.make_list is not None:
             frame = await link.source.next_frame()
+    await link.close()
+
+
+async def _seen(link: LiveLink, wanted: Callable[[Frame], object]) -> Frame:
+    async with asyncio.timeout(5):
+        while (frame := await link.source.next_frame()) is None or not wanted(frame):
+            pass
+    return frame
+
+
+def _in_bag(frame: Frame, item_id: int) -> int:
+    return sum(item.amount for item in frame.bag if item.item_id == item_id)
+
+
+def _this(frame: Frame, item_id: int) -> dict[str, Any]:
+    item = next(item for item in frame.bag if item.item_id == item_id)
+    return {"index": item.index, "item_id": item.item_id, "fingerprint": item.fingerprint}
+
+
+async def test_a_smith_and_a_card(host: RealHost) -> None:
+    await host.start("--allow-active")
+    link = await _in_control(host)
+    frame = await _seen(link, lambda frame: frame.refine is not None)
+    assert frame.refine is not None and not frame.refine.open
+    host.tell("smith")
+    frame = await _seen(link, lambda frame: frame.blocking_window == "refine" and _in_bag(frame, KNIFE))
+    assert frame.refine is not None and frame.refine.open and frame.refine.index is None
+
+    put = await _done(link, await _submit(link, "put", ActionKind.REFINE_PUT, _this(frame, KNIFE)))
+    assert put.state is TicketState.CONFIRMED
+    frame = await _seen(link, lambda frame: frame.refine and frame.refine.materials)
+    assert frame.refine is not None and frame.refine.item_id == KNIFE
+    assert frame.refine.materials == (RefineMaterial(ORIDECON, 2000, 60, "Oridecon"),)
+
+    money = frame.self.zeny
+    assert money is not None
+    dear = _this(frame, KNIFE) | {"material": ORIDECON, "max_total": 1999}
+    refused = await _done(link, await _submit(link, "dear", ActionKind.REFINE_DO, dear))
+    assert (refused.state, code_of(refused.reason)) == (TicketState.REJECTED, "BudgetExceeded")
+    order = _this(frame, KNIFE) | {"material": ORIDECON, "max_total": 2000}
+    tried = await _done(link, await _submit(link, "try", ActionKind.REFINE_DO, order))
+    assert tried.state is TicketState.CONFIRMED
+    assert tried.result == {"result": "success", "refine": 5, "spent": 2000}
+    frame = await _seen(link, lambda frame: any(item.refine == 5 for item in frame.bag))
+    assert frame.self.zeny == money - 2000 and _in_bag(frame, ORIDECON) == 2
+
+    # The thing as it was: an order for that one is not carried out on what it has become.
+    late = await _done(link, await _submit(link, "late", ActionKind.REFINE_DO, order))
+    assert (late.state, code_of(late.reason)) == (TicketState.REJECTED, "StaleFingerprint")
+    assert len(host.started("refine_do")) == 1
+
+    card = next(item for item in frame.bag if item.item_id == HYDRA)
+    insert = _this(frame, KNIFE) | {"card_index": card.index, "card_item_id": HYDRA}
+    assert (
+        await _done(link, await _submit(link, "card", ActionKind.CARD_INSERT, insert))
+    ).state is TicketState.CONFIRMED
+    frame = await _seen(link, lambda frame: not _in_bag(frame, HYDRA))
+    assert [item.cards for item in frame.bag if item.item_id == KNIFE] == [(HYDRA,)]
+
+    host.tell("break")
+    await asyncio.sleep(0.1)
+    order = _this(frame, KNIFE) | {"material": ORIDECON, "max_total": 2000}
+    broken = await _done(link, await _submit(link, "break", ActionKind.REFINE_DO, order))
+    assert broken.state is TicketState.CONFIRMED
+    assert broken.result == {"result": "broken", "refine": None, "spent": 2000}
+    frame = await _seen(link, lambda frame: not _in_bag(frame, KNIFE))
+    assert frame.refine is not None and frame.refine.open and frame.refine.index is None
+    closed = await _done(link, await _submit(link, "closed", ActionKind.REFINE_CLOSE, {}))
+    assert closed.state is TicketState.DISPATCHED
+    await _seen(link, lambda frame: frame.refine is not None and not frame.refine.open)
+    await link.close()
+
+
+async def test_a_try_whose_answer_is_lost_is_not_made_again(host: RealHost) -> None:
+    await host.start("--allow-active")
+    link = await _in_control(host)
+    host.tell("smith")
+    frame = await _seen(link, lambda frame: _in_bag(frame, KNIFE))
+    await _done(link, await _submit(link, "put", ActionKind.REFINE_PUT, _this(frame, KNIFE)))
+    host.tell("unheard")
+    order = _this(frame, KNIFE) | {"material": ORIDECON, "max_total": 2000}
+    money = frame.self.zeny
+    lost = await _submit(link, "lost", ActionKind.REFINE_DO, order)
+    frame = await _seen(link, lambda frame: any(item.refine == 5 for item in frame.bag))
+    again = await _submit(link, "again", ActionKind.REFINE_DO, order | _this(frame, KNIFE))
+    assert (again.state, code_of(again.reason)) == (TicketState.REJECTED, "PendingReconciliation")
+    async with asyncio.timeout(20):
+        while lost.state not in (TicketState.CONFIRMED, TicketState.REJECTED):
+            seen = await link.source.next_frame()
+            assert seen is not None
+            lost = next((each for each in seen.tickets if each.operation_id == "lost"), lost)
+    # Money and Oridecon tell that the smith tried. How it ended is not known from that: the bag shows it.
+    assert (lost.state, code_of(lost.reason), lost.result) == (TicketState.CONFIRMED, "Reconciled", {})
+    assert len(host.started("refine_do")) == 1
+    assert money is not None and seen.self.zeny == money - 2000 and _in_bag(seen, ORIDECON) == 2
+    await link.close()
+
+
+async def test_a_barter_shop(host: RealHost) -> None:
+    await host.start("--allow-active")
+    link = await _in_control(host)
+    host.tell("trader")
+    frame = await _seen(link, lambda frame: frame.shop.open and _in_bag(frame, STONE))
+    shop = frame.shop
+    assert shop.mode == "barter" and frame.blocking_window == "shop"
+    assert (shop.rows[0].row, shop.rows[0].item_id, shop.rows[0].cost) == (
+        0,
+        ORIDECON,
+        (ShopCost(STONE, 5, "Rough Oridecon", 0),),
+    )
+    money = frame.self.zeny
+    assert money is not None
+
+    def order(*rows: tuple[int, int, int], most: int = 0) -> dict[str, Any]:
+        wanted = [{"row": row, "item_id": item, "amount": amount} for row, item, amount in rows]
+        return {"shop_key": shop.shop_key, "revision": shop.revision, "rows": wanted, "max_total": most}
+
+    many = await _done(link, await _submit(link, "many", ActionKind.BARTER_BUY, order((0, ORIDECON, 3))))
+    assert (many.state, code_of(many.reason)) == (TicketState.REJECTED, "MissingItem")
+    both = order((0, ORIDECON, 2), (3, PHRACON, 1), most=200)
+    bought = await _done(link, await _submit(link, "both", ActionKind.BARTER_BUY, both))
+    assert bought.state is TicketState.CONFIRMED and bought.result == {"spent": 200}
+    frame = await _seen(link, lambda frame: not frame.shop.open)
+    assert [_in_bag(frame, each) for each in (STONE, ORIDECON, PHRACON)] == [2, 2, 1]
+    assert frame.self.zeny == money - 200
     await link.close()
 
 

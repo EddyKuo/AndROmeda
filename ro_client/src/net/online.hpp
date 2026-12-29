@@ -2,6 +2,7 @@
 #pragma once
 
 #include "render/gl.hpp"
+#include "locale/fallback_names.hpp"
 #include "locale/twro_text.hpp"
 #include "effects/option_effects.hpp" // Sight / Ruwach effects
 #include "render/entity_shadow.hpp"
@@ -14,6 +15,7 @@
 #include "login/login_screen.hpp"
 #include "ui/chat_box.hpp"
 #include "world/emotions.hpp"
+#include "windows/amount_prompt.hpp"
 #include "windows/equip_window.hpp"
 #include "ui/hotkey_bar.hpp"
 #include "skills/homun_ai.hpp"
@@ -775,7 +777,7 @@ public:
         } catch (const std::exception&) {
             return fail("「" + path + "」不是 BMP");
         }
-        if (bytes.size() > 1800) return fail("BMP 太大（伺服器只收解壓後 1800 bytes 以內）");
+        if (bytes.size() > 1800) return fail("BMP 太大（伺服器只收解壓後 1800 個位元組以內）");
         send(ro::protocol::encode_guild_emblem_upload(ro::protocol::deflate_bytes(bytes)));
     }
     void guild_answer(bool accept) {
@@ -882,7 +884,7 @@ public:
     void party_create(const std::string& name) {
         if (!link_ || !initialized_) return;
         if (name.empty() || name.size() > 23) {
-            chat_lines.push_back({"隊名要 1 到 23 bytes", ro::Rgba{255, 120, 120, 255}});
+            chat_lines.push_back({"隊名要 1 到 23 個位元組（中文字一個算 2 或 3 個）", ro::Rgba{255, 120, 120, 255}});
             return;
         }
         send(ro::protocol::encode_party_create(name));
@@ -1174,7 +1176,7 @@ public:
         if (link_) send(ro::protocol::encode_input_number(npc, value));
     }
     void dialog_text(std::uint32_t npc, const std::string& value) {
-        if (link_) send(ro::protocol::encode_input_text(npc, value));
+        if (link_) send(ro::protocol::encode_input_text(npc, twro_text ? twro_text->answer(value) : value));
     }
 
     void say(const std::string& text) {
@@ -1187,10 +1189,10 @@ public:
             send(ro::protocol::encode_whisper(to, text));
             partials.sent_whisper(to, text); // partials: shown in the whisper box on ZC_ACK_WHISPER
             if (!partials.takes_whisper_from(to)) { // ui-polish: open1to1Stranger / Friend
-                chat_lines.push_back({"(To " + to + ") : " + text, ro::Rgba{255, 220, 120, 255}, chat_filter::whisper});
+                chat_lines.push_back({"（傳給 " + to + "）：" + text, ro::Rgba{255, 220, 120, 255}, chat_filter::whisper});
             }
         } catch (const ro::protocol::ProtocolError&) {
-            chat_lines.push_back({"name too long: " + to, ro::Rgba{255, 120, 120, 255}});
+            chat_lines.push_back({"名字太長：" + to, ro::Rgba{255, 120, 120, 255}});
         }
     }
 
@@ -1206,7 +1208,7 @@ public:
     [[nodiscard]] std::string skill_name(std::uint16_t id) const {
         if (const auto* info = db ? db->skill(id) : nullptr; info && !info->name.empty()) return info->name;
         if (const auto it = skills_.find(id); it != skills_.end() && !it->second.name.empty()) return it->second.name;
-        return "skill " + std::to_string(id);
+        return fallback_names::skill(id);
     }
     // A "+" in the skill window: CZ_UPGRADE_SKLVL.
     void upgrade_skill(std::uint16_t id) {

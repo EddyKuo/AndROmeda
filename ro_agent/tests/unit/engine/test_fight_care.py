@@ -15,13 +15,14 @@ from ro_agent.behavior.memory import Memory
 from ro_agent.behavior.planner import PlanContext
 from ro_agent.behavior.situation import Intent, Situation
 from ro_agent.config.builds import Build
+from ro_agent.engine.reasons import GAME_GONE
 from ro_agent.engine.types import ActionKind, HelperState, Mode, PetState, SkillTarget, TicketState
 
 BOW, SPARE, FIRE_BOW, SHIELD, REINS, RIDER = 1701, 1711, 1702, 2101, 12622, 2241
 
 
 def weapon(item_id: int, index: int = 0, on: bool = False, slots: int = 34, **more: Any) -> Any:
-    values = {"equipped": on, "equip_slots": slots if on else 0, "wear_slots": slots, "identified": True, **more}
+    values = {"equipped": on, "worn_in": slots if on else 0, "fits_in": slots, "identified": True, **more}
     return item(item_id, 1, index, damaged=values.pop("damaged", False), **values)
 
 
@@ -597,6 +598,41 @@ def test_points_are_never_spent_on_a_guess() -> None:
     out = Plans(profile(PLAN)).see(own=grown(), open_tickets=(lost,), now_ms=60_000)
     assert kind(out) is None and "結果不明" in reasons(out)
     assert kind(Plans(profile({"growth_plan": {**PLAN["growth_plan"], "enabled": False}})).see(own=grown())) is None
+
+
+@pytest.mark.parametrize(("dex", "points", "done"), [(10, 8, False), (12, 2, True), (11, 5, True)])
+def test_a_point_that_went_down_with_the_game_is_seen_in_the_character(dex: int, points: int, done: bool) -> None:
+    """Nobody can answer for it any more, and all points of the night waited for it."""
+    plans = Plans(profile(PLAN))
+    asked = plans.see(own=grown(points=8), now_ms=0)
+    assert args(asked) == {"stat": "dex", "amount": 2}
+    lost = ticket(ActionKind.ALLOCATE_STAT, TicketState.UNKNOWN, "a-1", 0, stat="dex", amount=2)
+    # On a line that has gone dead the old values stand for ever: they are no proof.
+    for now in (15_000, 600_000):
+        out = plans.see(own=grown(points=8), now_ms=now, open_tickets=(lost,))
+        assert (out.intent, out.settled) == (None, ())
+    gone = replace(lost, reason=GAME_GONE, updated_ms=700_000)
+    seen: dict[str, Any] = {"own": grown(dex, points=points), "open_tickets": (gone,)}
+    # The same numbers as in the game before: its first login is counted like that of any other.
+    for now in (700_100, 705_000):
+        out = plans.see(**seen, now_ms=now)
+        assert (out.intent, out.settled) == (None, ()), "the new state may still be on its way"
+    assert plans.see(**seen, now_ms=730_000).settled == (("a-1", done),)
+    after = plans.see(own=seen["own"], now_ms=730_100)
+    if points >= 3:
+        assert args(after) == {"stat": "dex", "amount": points // 3}
+
+
+def test_a_skill_point_that_went_down_with_the_game_is_seen_in_the_skills() -> None:
+    plans, own = Plans(profile(PLAN)), grown(30, 20, skills=1)
+    assert args(plans.see(own=own, skills=(skill(STRAFE, level=3, upgradable=True),), now_ms=0)) == {"skill_id": STRAFE}
+    gone = ticket(ActionKind.ALLOCATE_SKILL, TicketState.UNKNOWN, "a-1", 0, skill_id=STRAFE)
+    gone = replace(gone, reason=GAME_GONE)
+    for now in (10_000, 40_000):
+        out = plans.see(own=own, skills=(), now_ms=now, open_tickets=(gone,))
+        assert (out.intent, out.settled) == (None, ()), "the skills are not there yet"
+    learned = (skill(STRAFE, level=4, upgradable=True),)
+    assert plans.see(own=own, skills=learned, now_ms=41_000, open_tickets=(gone,)).settled == (("a-1", True),)
 
 
 def test_traits_have_points_and_an_order_of_their_own() -> None:

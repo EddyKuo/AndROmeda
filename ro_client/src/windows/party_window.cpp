@@ -1,5 +1,6 @@
 #include "windows/party_window.hpp"
 
+#include "locale/map_titles.hpp"
 #include "windows/status_window.hpp"
 
 #include <algorithm>
@@ -61,9 +62,13 @@ const ro::RasterImage& PartyWindow::image(const TextRenderer& text, const PartyS
         text_left(out, text.render(name, 13, info.leader ? gold : colour), pad + 2, y + 17);
         text_right(out, text.render("Lv " + std::to_string(info.level) + " " + job_name(info.job), 11, dim),
                    window_w - pad - 2, y + 16);
-        std::string map = info.map;
-        if (map.ends_with(".gat")) map.resize(map.size() - 4);
-        text_left(out, text.render(info.online ? map : "離線", 11, dim), pad + 2, y + 33);
+        // Up to the HP bar, or to the 死亡 beside it.
+        const int room = (member->dead ? 78 : 106) - pad;
+        const auto place = info.online ? map_titles::end_of(map_titles::of(info.map), [&](const std::string& s) {
+                                             return text.measure(s, 11) <= room;
+                                         })
+                                       : std::string("離線");
+        text_left(out, text.render(place, 11, dim), pad + 2, y + 33);
         if (member->dead) text_right(out, text.render("死亡", 11, ro::Rgba{255, 120, 120, 255}), 104, y + 33); // social
         if (info.online && member->max_hp > 0) {
             bar(out, 110, y + 24, window_w - 110 - pad - 2, 8, double(member->hp) / double(member->max_hp),

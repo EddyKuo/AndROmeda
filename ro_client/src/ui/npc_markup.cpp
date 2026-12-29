@@ -1,10 +1,12 @@
 // npc-markup: see npc_markup.hpp.
 #include "ui/npc_markup.hpp"
 
+#include "ui/line_break.hpp"
 #include "ui/text_colour.hpp"
 
 #include <algorithm>
 #include <cctype>
+#include <charconv>
 #include <cmath>
 #include <string_view>
 
@@ -192,6 +194,76 @@ std::vector<Piece> parse(const std::string& line, ro::Rgba start) {
     return pieces;
 }
 
+std::string item_icons(const std::string& line, const std::function<std::string(std::uint32_t)>& name_of) {
+    std::string out;
+    std::size_t done = 0;
+    for (auto at = line.find("^i["); at != std::string::npos; at = line.find("^i[", at + 1)) {
+        const auto end = line.find(']', at);
+        if (end == std::string::npos) break;
+        std::uint32_t id = 0;
+        const auto* last = line.data() + end;
+        const auto read = std::from_chars(line.data() + at + 3, last, id);
+        if (read.ec != std::errc{} || read.ptr != last) continue;
+        const auto name = name_of ? name_of(id) : std::string{};
+        if (name.empty()) continue;
+        out += line.substr(done, at - done) + "<ITEM>" + name + "<INFO>" + std::to_string(id) + "</INFO></ITEM>";
+        done = end + 1;
+    }
+    return out + line.substr(done);
+}
+
+namespace {
+
+// util::base62_encode (rathena src/common/utilities.cpp:146-163): 0-9, a-z, A-Z.
+std::optional<std::uint32_t> base62(std::string_view digits) {
+    std::uint64_t value = 0;
+    for (const char c : digits) {
+        const int d = c >= '0' && c <= '9'   ? c - '0'
+                      : c >= 'a' && c <= 'z' ? c - 'a' + 10
+                      : c >= 'A' && c <= 'Z' ? c - 'A' + 36
+                                             : -1;
+        if (d < 0) return std::nullopt;
+        value = value * 62 + std::uint64_t(d);
+        if (value > 0xffffffffull) return std::nullopt;
+    }
+    return digits.empty() ? std::nullopt : std::optional(std::uint32_t(value));
+}
+
+} // namespace
+
+std::string item_links(const std::string& line, const std::function<std::string(std::uint32_t)>& name_of) {
+    constexpr std::string_view open = "<ITEML>", close = "</ITEML>";
+    constexpr std::size_t head = 6; // equip location and "is equipment"
+    std::string out;
+    std::size_t done = 0;
+    for (auto at = line.find(open); at != std::string::npos; at = line.find(open, done)) {
+        const auto end = line.find(close, at);
+        if (end == std::string::npos) break;
+        out += line.substr(done, at - done);
+        done = end + close.size();
+        const std::string_view data = std::string_view(line).substr(at + open.size(), end - at - open.size());
+        if (data.size() <= head) continue;
+        const auto digits = [&](std::size_t from) {
+            std::size_t to = from;
+            while (to < data.size() && std::isalnum(static_cast<unsigned char>(data[to]))) ++to;
+            return data.substr(from, to - from);
+        };
+        const auto id = base62(digits(head));
+        if (!id || !*id) continue;
+        if (const auto refine = data.find('%'); refine != std::string_view::npos) {
+            if (const auto level = base62(digits(refine + 1)); level && *level) out += "+" + std::to_string(*level) + " ";
+        }
+        const auto name = name_of ? name_of(*id) : std::string{};
+        out += name.empty() ? "道具 #" + std::to_string(*id) : name;
+    }
+    return out + line.substr(done);
+}
+
+std::string chat_line(const std::string& line, bool markup, const std::function<std::string(std::uint32_t)>& name_of) {
+    const auto named = item_links(line, name_of);
+    return markup ? plain(named) : named;
+}
+
 std::vector<std::vector<Piece>> wrap(const std::vector<std::string>& lines, ro::Rgba start, int max_w,
                                      const Measure& measure) {
     std::vector<std::vector<Piece>> rows;
@@ -202,7 +274,11 @@ std::vector<std::vector<Piece>> wrap(const std::vector<std::string>& lines, ro::
             // Tokens: a run of ASCII letters with its trailing spaces, or one
             // non-ASCII character.
             std::vector<std::string> tokens;
-            for (std::size_t at = 0; at < piece.text.size();) {
+            const auto glyph_at = [&](std::size_t at) {
+                const auto c = static_cast<unsigned char>(piece.text[at]);
+                return std::string_view(piece.text).substr(at, c < 0xc0 ? 1 : c < 0xe0 ? 2 : c < 0xf0 ? 3 : 4);
+            };
+            const auto token_end = [&](std::size_t at) {
                 const auto c = static_cast<unsigned char>(piece.text[at]);
                 std::size_t end = at;
                 if (c < 0x80) {
@@ -215,6 +291,13 @@ std::vector<std::vector<Piece>> wrap(const std::vector<std::string>& lines, ro::
                 } else {
                     end = std::min(piece.text.size(), at + (c < 0xe0 ? 2 : c < 0xf0 ? 3 : 4));
                 }
+                return end;
+            };
+            for (std::size_t at = 0; at < piece.text.size();) {
+                std::size_t end = token_end(at);
+                // "「" takes the next one along, "。" stays with the one before it (line_break.hpp).
+                if (line_break::never_last(piece.text.substr(at, end - at)) && end < piece.text.size()) end = token_end(end);
+                while (end < piece.text.size() && line_break::never_first(glyph_at(end))) end += glyph_at(end).size();
                 tokens.push_back(piece.text.substr(at, end - at));
                 at = end;
             }
@@ -226,7 +309,9 @@ std::vector<std::vector<Piece>> wrap(const std::vector<std::string>& lines, ro::
             std::string run;
             for (const auto& token : tokens) {
                 const int w = measure(run + token, piece);
-                if (row_w + w > max_w && (!run.empty() || !row.empty())) {
+                // "。" after a coloured word is a piece of its own: it hangs into the margin.
+                const bool hangs = run.empty() && line_break::never_first(token);
+                if (row_w + w > max_w && !hangs && (!run.empty() || !row.empty())) {
                     if (!run.empty()) row.push_back(part(run));
                     rows.push_back(std::move(row));
                     row.clear();

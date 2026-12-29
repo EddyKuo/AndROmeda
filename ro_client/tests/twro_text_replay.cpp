@@ -1,12 +1,13 @@
 // What the NPC window would show for recorded dialogue, to count what stays
 // English (docs/3-features/34-text/342-twro-text-all.md).
 //
-//   ro_twro_text_replay TABLE OUT RECORDED...
+//   ro_twro_text_replay [--all] TABLE OUT RECORDED...
 //
 // RECORDED: lines of <said lines joined by \n> TAB <menu a:b:c>, written by
 // the NPC crawler of ro_server (RO_CRAWL_TEXT, ro_server/tools/RoServer.Diff/
-// Crawl.Talk.cs). OUT: kind TAB English TAB shown, for every line and option
-// that still has an English word. Not a ctest: it needs a recording.
+// Crawl.Talk.cs) or by tools/twro_text/twro_text_sweep.py. OUT: kind TAB English TAB shown, for every line and option
+// that still has an English word, with --all for every one. Not a ctest: it
+// needs a recording.
 #include "locale/twro_text.hpp"
 
 #include <cctype>
@@ -15,6 +16,7 @@
 #include <fstream>
 #include <set>
 #include <string>
+#include <string_view>
 
 namespace {
 // Three letters in a row outside <tags> and ^RRGGBB, as TwroText::note_missing counts a word.
@@ -63,8 +65,10 @@ std::vector<std::string> lines_of(std::string_view cell) {
 } // namespace
 
 int main(int argc, char** argv) {
+    const bool all = argc > 1 && std::string_view(argv[1]) == "--all";
+    if (all) --argc, ++argv;
     if (argc < 4) {
-        std::fprintf(stderr, "usage: ro_twro_text_replay TABLE OUT RECORDED...\n");
+        std::fprintf(stderr, "usage: ro_twro_text_replay [--all] TABLE OUT RECORDED...\n");
         return 2;
     }
     TwroText table;
@@ -87,8 +91,9 @@ int main(int argc, char** argv) {
             if (!said.empty()) {
                 for (const auto& line : table.dialogue(lines_of(said))) {
                     ++shown;
-                    if (english(line)) {
-                        ++left;
+                    const bool still = english(line);
+                    left += still;
+                    if (still || all) {
                         out << "say\t" << said << '\t' << line << '\n';
                     }
                 }
@@ -102,8 +107,9 @@ int main(int argc, char** argv) {
                 if (!option.empty()) {
                     ++options;
                     const auto chinese = table.menu_option(option);
-                    if (english(chinese)) {
-                        ++options_left;
+                    const bool still = english(chinese);
+                    options_left += still;
+                    if (still || all) {
                         out << "menu\t" << option << '\t' << chinese << '\n';
                     }
                 }

@@ -35,6 +35,7 @@ from engine_fakes import (
     ticket,
 )
 
+from ro_agent.behavior.job_quest import progress
 from ro_agent.behavior.situation import Situation
 from ro_agent.config.routes import EARNING, Training
 from ro_agent.engine.types import (
@@ -51,14 +52,17 @@ from ro_agent.engine.types import (
     Unit,
     UnitKind,
 )
+from ro_agent.rules.bag import FLY_WING
 from ro_agent.rules.boost_table import SYRUP
 
+WHITE_PLANT = 1082
 POTIONS = [
     {"item": "白色藥水", "hp_below": "40%"},
     {"item": "紅色藥水", "hp_below": "65%"},
     {"item": "藍色藥水", "sp_below": "20%", "cooldown_sec": 1.0},
 ]
 STRAFE_RULE = {"skill": "二連矢", "use_learned_max": True, "sp_above": "20%", "min_sp_after": "20%"}
+CRYSTAL = 6152
 BAG = (item(WHITE, 5), item(RED, 5), item(BLUE, 5), item(ARROW, 100))
 
 
@@ -158,10 +162,10 @@ def test_no_potions_left_ends_the_run_with_a_reason() -> None:
 # --- danger: no teleport, so walk away or hand over ------------------------------------------------
 
 
-def test_a_monster_to_fly_from_leads_to_the_retreat_point_and_then_a_pause() -> None:
+def test_a_monster_to_fly_from_leads_to_the_retreat_point_and_out_of_its_sight() -> None:
     config = {"lock_map": {"retreat_point": [120, 100]}}
     boss = {"monsters": {"rules": {"巴風特": {"policy": "ignore", "teleport": "on_sight"}}}}
-    seen = {"units": (monster("9:1", (110, 100), BAPHOMET),)}
+    seen = {"units": (monster("9:1", (95, 100), BAPHOMET),)}
     plans = Plans(profile(config, **boss))
     first = plans.see(**seen)
     assert kind(first) is ActionKind.MOVE_TO and first.intent is not None
@@ -169,9 +173,12 @@ def test_a_monster_to_fly_from_leads_to_the_retreat_point_and_then_a_pause() -> 
     assert "沒有學" in skipped(first, "瞬間移動") and "背包沒有" in skipped(first, "蒼蠅翅膀")
     walking = ticket(ActionKind.MOVE_TO, x=114, y=100)
     assert plans.see(**seen, open_tickets=(walking,)).intent is None
-    assert plans.see(**seen, own=me(cell=(119, 100))).halt == "danger"
-    # Without a retreat point there is nowhere to go.
-    assert plan_once(profile(**boss), **seen).halt == "danger"
+    # There it does not stay in the sight of the monster, nor without such a point: it walks on.
+    there = {"units": (monster("9:1", (110, 100), BAPHOMET),), "own": me(cell=(119, 100))}
+    for on in (plans.see(**there), plan_once(profile(**boss), **seen)):
+        assert kind(on) is ActionKind.MOVE_TO and on.intent is not None and "走出" in on.intent.label
+    # Once that is out of sight there is nothing to fly from.
+    assert plans.see(own=me(cell=(126, 100))).halt is None
 
 
 @pytest.mark.parametrize(
@@ -293,6 +300,13 @@ def test_the_skill_that_would_eat_the_reserve_gives_way_to_the_basic_attack() ->
     assert "SP 212 → 200" in enough.reason
 
 
+def test_no_skill_is_wasted_on_an_herb() -> None:
+    settings = profile({"attack_skills": [STRAFE_RULE]})
+    herb = monster(class_id=WHITE_PLANT)
+    out = plan_once(settings, own=me(sp=400), units=(herb,), skills=(skill(),))
+    assert kind(out) is ActionKind.ATTACK, out.reason
+
+
 def test_for_a_foe_of_a_quest_all_of_the_sp_is_spent() -> None:
     plans = Plans(profile({"attack_skills": [{"skill": "箭雨"}, STRAFE_RULE]}))
     plans.planner._memory.quest.foe = PORING
@@ -300,6 +314,53 @@ def test_for_a_foe_of_a_quest_all_of_the_sp_is_spent() -> None:
     assert args(plans.see(**seen))["skill_id"] == STRAFE
     plans.planner._memory.quest.foe = HORNET
     assert kind(plans.see(**seen)) is ActionKind.ATTACK
+
+
+def test_the_sp_for_a_foe_goes_into_the_first_blow_that_fits() -> None:
+    """Not into the theft before it, nor into the blow for a crowd: with those in front Back Stab kept its 30 %."""
+    backstab, menace, stealing = 212, 2284, 50
+    rules = [
+        {"skill": menace, "sp_above": "60%", "min_safe_hits": 2},
+        {"skill": stealing, "sp_above": "10%"},
+        {"skill": backstab, "sp_above": "30%"},
+        {"skill": STRAFE, "sp_above": "30%"},
+    ]
+    plans = Plans(profile({"attack_skills": rules, "lock_map": {"max_hostiles": 9}}))
+    plans.planner._memory.quest.foe = BAPHOMET
+    skills = tuple(replace(skill(n), sp_cost=16) for n in (menace, stealing, backstab, STRAFE))
+    foe = monster("1:1", (101, 100), class_id=BAPHOMET, attacking_us=True)
+    out = plans.see(units=(foe,), skills=skills, own=me(sp=100, max_sp=640))
+    assert args(out)["skill_id"] == backstab, out.reason
+    # While that cools down the next one does not take the SP for it.
+    cooling = (*skills[:2], replace(skills[2], ready_at_ms=99_000), skills[3])
+    out = plans.see(units=(foe,), skills=cooling, own=me(sp=100, max_sp=640), now_ms=2_000)
+    assert kind(out) is ActionKind.ATTACK, out.reason
+
+
+def test_after_a_cast_that_nobody_answered_comes_a_plain_blow() -> None:
+    """A request from close by is kept by the server until our next step. When we had been stopped none ever came: five
+    casts in ten seconds at the snowman beside a stalker, and 6,000 of its HP gone."""
+    backstab, envenom = (replace(skill(n, SkillTarget.ENEMY, range_cells=2), sp_cost=16) for n in (212, 52))
+    plans = Plans(profile({"attack_skills": [{"skill": 212}, {"skill": 52}]}))
+    foe = monster("1:1", (101, 100), attacking_us=True)
+    seen: dict[str, Any] = {"units": (foe,), "skills": (backstab, envenom)}
+    first = plans.see(**seen, now_ms=1_000)
+    assert args(first)["skill_id"] == 212
+    lost = ticket(ActionKind.CAST_UNIT, TicketState.REJECTED, "c1", 1_000, **args(first))
+    lost = replace(lost, updated_ms=3_100, reason="Timeout: the server did not cast it")
+    assert kind(plans.see(**seen, tickets=(lost,), now_ms=3_100)) is ActionKind.ATTACK
+    # A blow has landed: it hears us again.
+    hit = damage("self", "1:1", 90, at_ms=3_600)
+    assert kind(plans.see(**seen, tickets=(lost,), events=(hit,), now_ms=3_700)) is ActionKind.CAST_UNIT
+
+
+def test_syrups_are_not_drunk_while_the_money_for_the_foe_is_earned() -> None:
+    plans = Plans(profile({"recovery_items": [{"item": SYRUP, "sp_below": "20%", "cooldown_sec": 1}]}))
+    seen: dict[str, Any] = {"own": me(sp=50, max_sp=640), "bag": (item(SYRUP, 11),)}
+    assert args(plans.see(**seen))["item_id"] == SYRUP
+    plans = Plans(profile({"recovery_items": [{"item": SYRUP, "sp_below": "20%", "cooldown_sec": 1}]}))
+    plans.planner._memory.quest.saves_for = BAPHOMET
+    assert kind(plans.see(**seen)) is not ActionKind.USE_ITEM
 
 
 def test_syrups_are_kept_for_the_foe_and_drunk_early_there() -> None:
@@ -311,6 +372,21 @@ def test_syrups_are_kept_for_the_foe_and_drunk_early_there() -> None:
     here = monster("1:1", (101, 100), class_id=BAPHOMET, attacking_us=True)
     out = plans.see(units=(here,), **(seen | {"own": me(sp=most // 2)}))
     assert kind(out) is ActionKind.USE_ITEM and args(out)["item_id"] == SYRUP
+
+
+@pytest.mark.parametrize(
+    ("left", "rule", "drinks"), [(70, {}, True), (80, {}, False), (70, {"boss_drink_below": 0}, False)]
+)
+def test_around_the_boss_of_a_quest_hp_are_kept_above_what_a_blow_takes(
+    left: int, rule: dict[str, int], drinks: bool
+) -> None:
+    """A Sonic Blow took 60 % of the HP from somebody who waited for 50 % before drinking."""
+    wants = {"recovery_items": [{"item": WHITE, "hp_below": "50%", "cooldown_sec": 1}], "job_quests": rule}
+    plans, own = Plans(profile(wants)), me(hp=20 * left, max_hp=2_000)
+    bag = (item(WHITE, 5),)
+    assert kind(plans.see(own=own, bag=bag)) is not ActionKind.USE_ITEM
+    plans.planner._memory.quest.foe = BAPHOMET
+    assert (kind(plans.see(own=own, bag=bag)) is ActionKind.USE_ITEM) == drinks
 
 
 def test_on_the_way_to_a_foe_nobody_else_is_fought() -> None:
@@ -348,6 +424,71 @@ def test_nor_beside_the_last_few_of_a_kind() -> None:
     assert kind(plans.see(units=(enough,), bag=(item(601, 5),))) is ActionKind.ATTACK
 
 
+def test_what_the_sought_ones_leave_is_taken_before_we_fly_on(monkeypatch: pytest.MonkeyPatch) -> None:
+    """Seen live: four nagas left the crystal, one of 70 in 10,000, and each time a plant struck and it was left."""
+    monkeypatch.setattr(progress, "materials", lambda s: frozenset({CRYSTAL}))
+    plans = Plans(profile({"teleport_search": {"enabled": True, "use_wings": True, "keep_wings": 5}}))
+    plans.planner._memory.quest.sought = frozenset({HORNET})
+    striking, bag = monster("2:1", (99, 100), class_id=PORING, attacking_us=True), (item(601, 20),)
+    lies = drop("9:1", (102, 100), CRYSTAL)
+    out = plans.see(units=(striking,), bag=bag, ground_items=(lies,))
+    assert kind(out) is ActionKind.PICK_UP and args(out)["key"] == "9:1", out.reason
+    # What belongs to somebody else, and what the quest does not ask for, does not keep us.
+    for other in (replace(lies, ours=False), replace(lies, item_id=RED)):
+        assert kind(plans.see(units=(striking,), bag=bag, ground_items=(other,))) is ActionKind.USE_ITEM
+
+
+def test_and_a_moment_is_waited_for_it(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setattr(progress, "materials", lambda s: frozenset({CRYSTAL}))
+    plans = Plans(profile({"teleport_search": {"enabled": True, "use_wings": True, "keep_wings": 5}}))
+    plans.planner._memory.quest.sought = frozenset({HORNET})
+    striking, bag = monster("2:1", (99, 100), class_id=PORING, attacking_us=True), (item(601, 20),)
+    sought = monster("1:1", (102, 100), class_id=HORNET)
+    assert kind(plans.see(units=(striking, sought), bag=bag, now_ms=1_000)) is ActionKind.ATTACK
+    plans.planner._memory.attacking = "1:1"
+    plans.see(units=(striking, sought), bag=bag, now_ms=1_200)
+    out = plans.see(units=(striking,), bag=bag, now_ms=1_400)
+    assert out.intent is None and "掉轉職要的東西" in out.reason, out.reason
+    assert kind(plans.see(units=(striking,), bag=bag, now_ms=2_200)) is ActionKind.USE_ITEM
+
+
+def test_nobody_flies_on_from_a_sought_one_far_off() -> None:
+    """Seen live: 14 cells away the line to a naga is not known yet, so it was no target, and the wizard flew on."""
+    flies = {"enabled": True, "use_wings": True, "keep_wings": 5, "after_sec": 1}
+    plans = Plans(profile({"teleport_search": flies, "combat": {"preferred_distance": 7}}))
+    plans.planner._memory.quest.sought = frozenset({HORNET})
+    far = monster("1:1", (114, 100), class_id=HORNET, in_sight_line=None)
+    seen = [plans.see(units=(far,), bag=(item(601, 20),), now_ms=now) for now in range(1_000, 4_000, 200)]
+    kinds = {kind(out) for out in seen}
+    assert ActionKind.USE_ITEM not in kinds and ActionKind.MOVE_TO in kinds, [out.reason for out in seen]
+    # But it is not waited for without end.
+    later = [plans.see(units=(far,), bag=(item(601, 20),), now_ms=now) for now in range(4_000, 14_000, 200)]
+    assert ActionKind.USE_ITEM in {kind(out) for out in later}
+
+
+def test_no_long_buffs_where_none_of_the_sought_is() -> None:
+    """Seen live: at each place a wizard cast two buffs, two seconds long, and lost 1,900 of 6,400 HP there."""
+    flies = {"enabled": True, "use_wings": True, "keep_wings": 5}
+    rule = {"skill": "心神凝聚", "use_learned_max": True, "when_status_missing": ["心神凝聚"]}
+    plans = Plans(profile({"teleport_search": flies, "buffs": [rule]}))
+    seen: dict[str, Any] = {"skills": (skill(FOCUS, SkillTarget.SELF),), "bag": (item(601, 20),)}
+    plans.planner._memory.quest.sought = frozenset({HORNET})
+    assert kind(plans.see(**seen)) is not ActionKind.CAST_UNIT
+    here = plans.see(units=(monster("1:1", (110, 100), class_id=HORNET),), **seen)
+    assert args(here)["skill_id"] == FOCUS, here.reason
+
+
+@pytest.mark.parametrize("wings", [0, 5])
+def test_without_a_wing_to_fly_on_a_healer_heals(wings: int) -> None:
+    """The walk goes on, and with it the blows: 300 strikes in a row at 15 % HP with all the SP."""
+    flies = {"enabled": True, "use_wings": True, "keep_wings": 5}
+    rule = {"skill": "心神凝聚", "use_learned_max": True, "when_status_missing": ["心神凝聚"]}
+    plans = Plans(profile({"teleport_search": flies, "buffs": [rule]}))
+    plans.planner._memory.quest.sought = frozenset({HORNET})
+    out = plans.see(skills=(skill(FOCUS, SkillTarget.SELF),), bag=(item(601, wings),) if wings else ())
+    assert args(out)["skill_id"] == FOCUS, out.reason
+
+
 def test_the_crowd_around_a_foe_goes_first() -> None:
     plans = Plans(profile({"lock_map": {"max_hostiles": 5}}))
     plans.planner._memory.quest.foe = BAPHOMET
@@ -382,6 +523,24 @@ def test_from_a_crowd_around_the_foe_we_fly_and_look_for_it_alone() -> None:
     # Nearly dead it is ended where it stands.
     end = replace(foe, hp=9_000)
     assert "先飛走" not in plans.see(units=(end, *others), bag=bag, now_ms=250_000).reason
+
+
+@pytest.mark.parametrize(("own", "goes"), [({}, False), ({"hp": 200}, True)])
+def test_beside_the_foe_six_others_are_no_reason_to_go(own: dict[str, int], goes: bool) -> None:
+    """Flown from with 91 % of the HP and 63 of the best potions, and not found again with the wings that were left."""
+    flies = {"enabled": True, "use_wings": True, "keep_wings": 5}
+    rules = {"lock_map": {"max_hostiles": 6}, "teleport_search": flies, "recovery_items": POTIONS}
+    plans = Plans(profile(rules | {"teleport_auto": {"enabled": True, "min_threat_weight": 6}}))
+    plans.planner._memory.quest.foe = BAPHOMET
+    foe = monster("1:1", (101, 100), class_id=BAPHOMET, attacking_us=True, hp=50_000, max_hp=200_000)
+    others = tuple(monster(f"{n}:1", (99, 95 + n), class_id=PORING, attacking_us=True) for n in range(2, 9))
+    bag, worst = (item(601, 20), item(WHITE, 60)), (damage("2:1", "self", 100),)
+    out = plans.see(own=me(**own), units=(foe, *others), bag=bag, events=worst)
+    assert (kind(out) is ActionKind.USE_ITEM and args(out)["item_id"] == 601) is goes, out.reason
+    # The same mob alone is flown from.
+    plans.planner._memory.quest.foe = HORNET
+    out = plans.see(own=me(**own), units=others, bag=bag, events=worst, now_ms=30_000)
+    assert args(out)["item_id"] == 601, out.reason
 
 
 def test_skills_not_learned_are_passed_over_in_order() -> None:
@@ -455,7 +614,7 @@ def test_buffs_only_when_missing() -> None:
     assert "無法確認" in skipped(plan_once(settings, skills=(focus,), own=me(statuses=None)), "心神凝聚")
     # Nothing says when it would be due again: cast without end is worse than not at all.
     endless = plan_once(profile({"buffs": [{"skill": "心神凝聚"}]}), skills=(focus,))
-    assert "無法判斷何時該放" in skipped(endless, "心神凝聚")
+    assert "不知道什麼時候該放" in skipped(endless, "心神凝聚")
 
 
 def test_a_step_nearer_when_only_the_slant_keeps_the_skill_from_the_target() -> None:
@@ -480,7 +639,7 @@ def test_a_skill_that_heals_is_due_when_hp_is_low() -> None:
     # Low HP says nothing about a skill that does not give it back.
     other = profile({"buffs": [{"skill": "心神凝聚", "hp_below": "60%"}]})
     endless = plan_once(other, skills=(skill(FOCUS, SkillTarget.SELF),), own=me(hp=500))
-    assert "無法判斷何時該放" in skipped(endless, "心神凝聚")
+    assert "不知道什麼時候該放" in skipped(endless, "心神凝聚")
 
 
 def test_no_backstab_from_the_cell_of_the_monster() -> None:
@@ -505,8 +664,9 @@ def test_with_a_wall_behind_the_monster_it_is_stabbed_from_another_side() -> Non
     plans = Plans(profile({"attack_skills": [{"skill": 212, "use_learned_max": True}, {"skill": "施毒"}]}))
     known = (skill(212, SkillTarget.ENEMY, range_cells=1), skill(52, SkillTarget.ENEMY, range_cells=2))
     seen: dict[str, Any] = {"units": (monster(cell=(101, 100)),), "skills": known}
-    assert args(plans.see(**seen, now_ms=1_000))["skill_id"] == 212
-    no = ticket(ActionKind.CAST_UNIT, TicketState.REJECTED, "c-1", 1_000, target="10:1", skill_id=212)
+    stab = args(plans.see(**seen, now_ms=1_000))
+    assert stab["skill_id"] == 212
+    no = ticket(ActionKind.CAST_UNIT, TicketState.REJECTED, "c-1", 1_000, **stab)
     no = replace(no, reason="ServerRefused: cause 0")
     out = plans.see(**seen, now_ms=1_500, tickets=(no,))
     assert kind(out) is ActionKind.MOVE_TO and "背後沒有空位" in out.reason
@@ -606,9 +766,32 @@ def test_hitting_back() -> None:
     assert plan_once(peace, units=(monster(attacking_us=True),)).target_key is None
 
 
-def test_others_may_be_joined_when_allowed() -> None:
+@pytest.mark.parametrize(
+    "settings",
+    [
+        {"config": {"lock_map": {"attack_mode": "retaliate"}}},
+        {"monsters": {"rules": {"波利": {"policy": "retaliate"}}}},
+    ],
+    ids=["the whole plan", "a rule for the kind"],
+)
+def test_a_fight_that_it_began_is_ended_though_it_cannot_strike(settings: dict[str, Any]) -> None:
+    """Frozen or behind a wall of fire it does not strike for ten seconds, and then the game says it is not at us."""
+    plans = Plans(profile(settings.get("config"), **{key: value for key, value in settings.items() if key != "config"}))
+    at_us = monster(attacking_us=True, hp=100, max_hp=100)
+    blow = ticket(ActionKind.ATTACK, TicketState.CONFIRMED, "blow", target="10:1")
+    assert kind(plans.see(now_ms=0, units=(at_us,))) is ActionKind.ATTACK
+    plans.see(now_ms=100, units=(at_us,), tickets=(blow,), events=(damage("self", "10:1", 90, 100),))
+    still = monster(attacking_us=False, engaged_by_others=False, hp=10, max_hp=100)
+    out = plans.see(now_ms=10_100, units=(still, monster("20:1", (98, 100))))
+    assert out.target_key == "10:1" and kind(out) is ActionKind.ATTACK, out
+
+
+@pytest.mark.parametrize("others", [True, None], ids=["being fought", "wounded, by whom nobody saw"])
+def test_others_may_be_joined_when_allowed(others: bool | None) -> None:
+    hurt = monster(engaged_by_others=others, hp=2, max_hp=48)
     free = profile({"lock_map": {"respect_other_parties": False}})
-    assert plan_once(free, units=(monster(engaged_by_others=True),)).target_key == "10:1"
+    assert plan_once(free, units=(hurt,)).target_key == "10:1"
+    assert plan_once(profile(), units=(hurt,)).target_key is None
 
 
 def test_an_unresolved_name_on_the_forbidden_list_protects_everything() -> None:
@@ -778,6 +961,26 @@ def test_ammunition_runs_out() -> None:
     assert args(plan_once(settings, own=empty, bag=(item(ARROW), item(SILVER))))["item_id"] == SILVER
 
 
+@pytest.mark.parametrize("point", [None, [120, 100]])
+def test_an_empty_bow_does_not_hit_back(point: list[int] | None) -> None:
+    """The server lets nobody shoot with no arrow on: it stood there and drew an empty bow until it was dead."""
+    beaten: dict[str, Any] = {
+        "own": me(ammo_item_id=0),
+        "bag": (item(FLY_WING, 3),),
+        "units": (monster(cell=(101, 100), attacking_us=True),),
+    }
+    away = {"lock_map": {"retreat_point": point}} if point else {}
+    left = plan_once(profile(BOW | away), **beaten)
+    if point:
+        assert kind(left) is ActionKind.MOVE_TO
+        # Once there it is the player's.
+        beaten["own"] = me(cell=(120, 100), ammo_item_id=0)
+        left = plan_once(profile(BOW | away), **beaten)
+    assert left.halt == "no_supply" and "彈藥用完" in left.reason
+    flown = plan_once(profile(BOW | away | {"teleport_auto": {"enabled": True}}), **beaten)
+    assert kind(flown) is ActionKind.USE_ITEM and args(flown)["item_id"] == FLY_WING
+
+
 def test_the_first_kind_of_ammunition_we_have_is_used() -> None:
     """The order of the list is what the player likes best. Before, it was only looked at with nothing on."""
     settings, on = profile(BOW), {"units": (monster(),)}
@@ -827,7 +1030,7 @@ def test_a_skill_that_needs_another_weapon_waits_for_that_weapon() -> None:
     archer = me(ammo_item_id=1750)
     seen: dict[str, Any] = {"own": archer, "units": (monster(cell=(105, 100)),), "skills": (skill(),)}
     sword, spear = item(990001, 1, index=3), item(990002, 1, index=4)  # not in our tables
-    in_hand = {"equipped": True, "equip_slots": 34}
+    in_hand = {"equipped": True, "worn_in": 34}
     refused = ticket(ActionKind.CAST_UNIT, TicketState.REJECTED, "c-1", 1_000, target="10:1", skill_id=46)
     refused = replace(refused, reason="ServerRefused: cause 6")
     arrows = item(1750, 100)
@@ -1211,6 +1414,24 @@ def test_no_stepping_back_from_what_has_had_enough(known: bool) -> None:
     assert kind(alive.see(units=(replace(close, max_hp=66),), events=blows)) is ActionKind.MOVE_TO
 
 
+def test_no_stepping_back_from_a_herb() -> None:
+    """Seen live: a blow, ten cells away from it, a blow. It does nothing to anybody."""
+    plans = Plans(profile({"combat": {"preferred_distance": 6, "kite_when_closer_than": 3}}))
+    out = plans.see(units=(monster(cell=(101, 100), class_id=WHITE_PLANT),))
+    assert kind(out) is ActionKind.ATTACK, out.reason
+
+
+def test_what_was_healed_has_not_had_enough() -> None:
+    """The blows add up to more than all of its HP, and it stands there and bites."""
+    plans = Plans(profile({"combat": {"preferred_distance": 6, "kite_when_closer_than": 3}}))
+    close = monster(cell=(101, 100), attacking_us=True, hp=200, max_hp=1_000)
+    plans.see(now_ms=0, units=(close,), events=(damage("self", "10:1", 800),))
+    healed = replace(close, hp=900)
+    plans.see(now_ms=5_000, units=(healed,))
+    hurt = plans.see(now_ms=10_000, units=(healed,), events=(damage("self", "10:1", 300, 10_000, 2),))
+    assert kind(hurt) is ActionKind.MOVE_TO, hurt
+
+
 def test_what_comes_into_sight_is_walked_up_to_until_it_is_known_to_be_free() -> None:
     plans = Plans(profile({"combat": {"preferred_distance": 6}, "lock_map": {"waypoints": [[60, 100]]}}))
     unsure = monster(cell=(112, 100), engaged_by_others=None)
@@ -1336,7 +1557,7 @@ def test_nothing_found_for_too_long() -> None:
     )
     plans.see()
     assert "巡邏" in plans.see(now_ms=4_900).reason or plans.see(now_ms=4_900).intent is not None
-    assert "備用練功區 pay_fild01" in plans.see(now_ms=5_000).reason
+    assert "備用練功區斐揚森林（pay_fild01）" in plans.see(now_ms=5_000).reason
 
 
 def test_the_last_kill_is_still_counted() -> None:
@@ -1496,6 +1717,18 @@ def test_nobody_who_can_hit_without_skills_sits_down_for_sp() -> None:
     assert acts(buffs=healer) is ActionKind.SET_SITTING, "who heals with it"
 
 
+def test_who_has_learned_its_spell_sits_down_for_sp_and_still_hits_what_is_at_it() -> None:
+    """A summoner has 700 SP and one meteor takes 80; between them the staff does next to nothing."""
+    sit = {**SIT["sit_auto"], "sp_enter": "20%", "sp_exit": "60%", "only_when_needed": True}
+    plan = {"sit_auto": sit, "combat": {"sit_for_skills": ["二連矢"]}, "attack_skills": [STRAFE_RULE]}
+    tired = me(sp=2, max_sp=270, attack_range=1)
+    assert kind(Plans(profile(plan)).see(own=tired, skills=())) is not ActionKind.SET_SITTING, "not learned yet"
+    assert kind(Plans(profile(plan)).see(own=tired, skills=(skill(sp_cost=12),))) is ActionKind.SET_SITTING
+    at_it = monster(cell=(101, 100), attacking_us=True)
+    beset = Plans(profile(plan)).see(own=tired, skills=(skill(sp_cost=12),), units=(at_it,))
+    assert kind(beset) is ActionKind.ATTACK, beset
+
+
 MAGE: dict[str, Any] = {
     "combat": {"basic_attack_fallback": False, "preferred_distance": 7, "max_distance": 9, "kite_when_closer_than": 3},
     "attack_skills": [STRAFE_RULE],
@@ -1517,6 +1750,16 @@ def test_a_mage_with_a_bolt_that_costs_too_much_sits_down() -> None:
     )
     able = Plans(profile({**MAGE, "sit_auto": sit})).see(own=me(sp=31, max_sp=89), skills=dear)
     assert kind(able) is not ActionKind.SET_SITTING
+
+
+def test_a_mage_whose_only_spell_is_more_than_all_of_its_sp_hits_by_hand() -> None:
+    """It sat at SP 100% for good: no rest makes more of it. With some more levels it can be paid."""
+    sit = {**SIT["sit_auto"], "sp_enter": "20%", "sp_exit": "60%", "only_when_needed": True}
+    plans, dear = Plans(profile({**MAGE, "sit_auto": sit})), (skill(sp_cost=78),)
+    out = plans.see(own=me(sp=70, max_sp=70, attack_range=1), units=(monster(),), skills=dear)
+    assert kind(out) is ActionKind.ATTACK, out
+    assert "上限" in skipped(out, "二連矢")
+    assert kind(plans.see(own=me(sp=70, max_sp=70, attack_range=1), skills=dear)) is not ActionKind.SET_SITTING
 
 
 @pytest.mark.parametrize(("bottles", "sits"), [(5, False), (0, True)])

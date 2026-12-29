@@ -1,0 +1,21 @@
+//! command: recalculatestat, bonus_script
+//! forms: a bonus_script that reads a character variable, before and after recalculatestat
+//! npc: c_recalc
+//! choices: 
+// V3 conformance test (docs/2-dev/22-server/227-csharp-server-prd.md §9.4); clicked from prontera 160,191.
+// Written for ro_server (not from rathena). Ends with close so the dialog is closed with its own button.
+prontera,166,196,4	script	c_recalc	86,{
+	.@hp = MaxHp;
+	@c_bonus = 100;
+	bonus_script "{ bonus bMaxHP,@c_bonus; }", 60;
+	mes "added " + (MaxHp - .@hp);
+	@c_bonus = 300;
+	mes "changed " + (MaxHp - .@hp);
+	recalculatestat;
+	mes "again " + (MaxHp - .@hp);
+	@c_bonus = 0;
+	recalculatestat;
+	mes "off " + (MaxHp - .@hp);
+	bonus_script_clear;
+	close;
+}

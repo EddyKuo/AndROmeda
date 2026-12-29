@@ -44,6 +44,9 @@ class LiveSink:
     def ask(self, profile: LoadedProfile) -> LeaseAnswer:
         return self._session.control.ask(profile)
 
+    def fitted(self, profile: LoadedProfile) -> LoadedProfile:
+        return self._session.control.fitted(profile)
+
     def adopt(self, profile: LoadedProfile) -> LeaseAnswer:
         return self._session.control.adopt(profile)
 
@@ -61,7 +64,17 @@ class LiveSink:
 
     async def _submit(self, operation_id: str, intent: Intent) -> Ticket:
         session, ledger = self._session, self._session.ledger
-        ledger.begin(operation_id, intent.kind, intent.args, intent.epochs)
+        ledger.begin(operation_id, intent.kind, intent.args, intent.epochs, session.character)
+        try:
+            return await self._send(operation_id, intent)
+        except BaseException:
+            # The controller writes it down as unknown; the host is asked later, which it never is about an order whose
+            # answer is still waited for.
+            ledger.lose(operation_id, "Timeout: 送出時被中斷")
+            raise
+
+    async def _send(self, operation_id: str, intent: Intent) -> Ticket:
+        session, ledger = self._session, self._session.ledger
         try:
             params = self._params(operation_id, intent)
         except IpcError as error:
@@ -70,15 +83,11 @@ class LiveSink:
             with session.engine_waiting():
                 result = await session.call("action.submit", params, limit_sec=SUBMIT_SEC, urgent=True)
             summary = TicketSummary.model_validate({"kind": intent.kind.value, **result, "operationId": operation_id})
-        except asyncio.CancelledError:
-            # The controller writes it down as unknown; the host is asked later.
-            ledger.lose(operation_id, "Timeout: 送出時被中斷")
-            raise
         except ValidationError:
             return await self._find_out(operation_id, "ProtocolError")
         except IpcError as error:
             return await self._failed(operation_id, error)
-        ticket = ledger.take(summary, session.epochs)
+        ticket = ledger.take(summary, session.epochs, answer=True)
         return ticket if ticket is not None else await self._find_out(operation_id, "ProtocolError")
 
     def _params(self, operation_id: str, intent: Intent) -> dict[str, Any]:
@@ -104,7 +113,7 @@ class LiveSink:
             "control_epoch": seen.control,
             "profile_epoch": seen.profile,
             "access_epoch": seen.access,
-            "ttl_ms": max(1, min(60_000, intent.ttl_ms)),
+            "ttl_ms": max(1, min(60_000, max(intent.ttl_ms, session.ledger.patience_ms))),
             "kind": intent.kind.value,
             "args": action_args(intent.kind, intent.args),
             "reason": f"{intent.label}：{intent.reason}"[:REASON_CHARS],
@@ -124,14 +133,14 @@ class LiveSink:
     async def _find_out(self, operation_id: str, why: str) -> Ticket:
         """The answer did not come, or says that the host has this id already: ask, never send again."""
         session, ledger = self._session, self._session.ledger
-        if session.ready:
+        if session.ready and operation_id not in ledger.ended:
             try:
                 with session.engine_waiting():
                     result = await session.call(
                         "action.lookup", {"operation_id": operation_id}, limit_sec=SUBMIT_SEC, urgent=True
                     )
                 summary = TicketSummary.model_validate({**result, "operationId": operation_id})
-                if (ticket := ledger.take(summary, session.epochs)) is not None:
+                if (ticket := ledger.take(summary, session.epochs, answer=True)) is not None:
                     return ticket
             except ValidationError:
                 pass

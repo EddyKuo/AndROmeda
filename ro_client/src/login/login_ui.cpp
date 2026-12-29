@@ -1,6 +1,7 @@
 #include "login/login_ui.hpp"
 
 #include "ro/paperdoll.hpp"
+#include "ui/line_break.hpp"
 #include "world/doll_look.hpp"
 #include "world/weapon_look.hpp"
 
@@ -96,8 +97,9 @@ std::vector<std::string> wrap(const TextRenderer& text, const std::string& s, fl
         }
         const auto candidate = line + piece;
         if (!line.empty() && int(text.render(candidate, size, ui::white).image.width) > width) {
-            lines.push_back(line);
-            line = piece == " " ? std::string{} : piece;
+            const auto rest = piece == " " ? std::string{} : line.substr(line_break::cut(line, piece));
+            lines.push_back(line.substr(0, line.size() - rest.size()));
+            line = piece == " " ? std::string{} : rest + piece;
         } else {
             line = candidate;
         }

@@ -98,8 +98,8 @@ public sealed class NpcStatusSkillTests
     }
 
     /// <summary>
-    /// NPC_STONESKIN: SC_ARMORCHANGE val2 = 20, val3 = -20 (status.cpp:11766-11772): weapon damage -20%, magic +20%
-    /// (battle.cpp:1854-1860). NPC_ANTIMAGIC the other way round.
+    /// NPC_STONESKIN: SC_ARMORCHANGE val2 = 20, val3 = -20 a level, 6-10 as 1-5 (status.cpp:11766-11779): at level 3 weapon
+    /// damage -60%, magic +60% (battle.cpp:1854-1860). NPC_ANTIMAGIC the other way round.
     /// </summary>
     [Fact]
     public void StoneSkinAndAntiMagicChangeTheDamage()
@@ -107,10 +107,10 @@ public sealed class NpcStatusSkillTests
         var env = new SkillEnv();
         var mob = env.AddMob("PORING", 20, 20);
         env.Run(() => UnitSkill.CastEndNoDamageId(env.Map, mob, mob, NpcStatusSkills.NPC_STONESKIN, 3, env.Map.Now, 0));
-        Assert.Equal(80, StatusDamage.Reduce(mob, 0x01, 100, 0));
-        Assert.Equal(120, StatusDamage.Reduce(mob, 0x02, 100, 0));
+        Assert.Equal(40, StatusDamage.Reduce(mob, 0x01, 100, 0));
+        Assert.Equal(160, StatusDamage.Reduce(mob, 0x02, 100, 0));
         env.Run(() => StatusChange.End(env.Map, mob, NpcSc.ArmorChange));
-        env.Run(() => UnitSkill.CastEndNoDamageId(env.Map, mob, mob, NpcStatusSkills.NPC_ANTIMAGIC, 3, env.Map.Now, 0));
+        env.Run(() => UnitSkill.CastEndNoDamageId(env.Map, mob, mob, NpcStatusSkills.NPC_ANTIMAGIC, 6, env.Map.Now, 0)); // as level 1
         Assert.Equal(120, StatusDamage.Reduce(mob, 0x01, 100, 0));
         Assert.Equal(80, StatusDamage.Reduce(mob, 0x02, 100, 0));
     }

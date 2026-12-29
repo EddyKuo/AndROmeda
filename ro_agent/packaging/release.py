@@ -17,6 +17,7 @@ import hashlib
 import json
 import shutil
 import sys
+from collections.abc import Sequence
 from pathlib import Path
 
 from ro_agent.home import SETTINGS, Home, prepare
@@ -92,9 +93,13 @@ def install(release: Path, folder: Path) -> list[str]:
                 shutil.copy2(target / name, new / name)
                 told.append(f"保留你放的檔案：{name}")
         if target.exists():
-            _swap_in(new, target, before)
+            aside = _aside(before)
+            older = [(before, aside)] if before.exists() else []
+            # Fails as a whole while the program runs: Windows does not move a folder with an open file.
+            _move([*older, (target, before), (new, target)], target)
+            shutil.rmtree(aside, ignore_errors=True)
         else:
-            new.replace(target)
+            _move([(new, target)], target)
     finally:
         shutil.rmtree(new.parent, ignore_errors=True)
         # Goes only when it is empty: what a failed first install leaves must not look like somebody else's folder.
@@ -115,46 +120,48 @@ def _renew(home: Home) -> None:
         raise ReleaseError(f"程式已經換好，但寫不進 {error.filename}（{error.strerror}），範本可能還是舊的") from None
 
 
-def _swap_in(new: Path, target: Path, before: Path) -> None:
+def _aside(before: Path) -> Path:
+    """Where a version lies while two others change places. What an earlier run has left there goes."""
     aside = before.with_name(f"{before.name}.old")
     shutil.rmtree(aside, ignore_errors=True)
     before.parent.mkdir(parents=True, exist_ok=True)
+    return aside
+
+
+def _move(steps: Sequence[tuple[Path, Path]], target: Path) -> None:
+    """All of these renames or none of them. Nothing is deleted when one fails: it may be the only version there is."""
+    done: list[tuple[Path, Path]] = []
     try:
-        if before.exists():
-            before.replace(aside)
-        # Fails as a whole while the program runs, before anything has moved.
-        target.replace(before)
-        new.replace(target)
+        for old, new in steps:
+            old.replace(new)
+            done.append((old, new))
     except OSError as error:
-        if not target.exists() and before.exists():
-            before.replace(target)
-        if aside.exists() and not before.exists():
-            aside.replace(before)
+        stuck = []
+        for old, new in reversed(done):
+            try:
+                new.replace(old)
+            except OSError:
+                stuck.append(f"{new} 要改回 {old}")
+        if stuck:
+            raise ReleaseError(
+                f"換不掉 {target}（{error.strerror}），也搬不回原位。沒有刪掉任何東西，"
+                f"請關閉遊戲和 ro-agent，自己依序改回資料夾名稱：{'；'.join(stuck)}"
+            ) from None
         raise ReleaseError(f"換不掉 {target}（{error.strerror}）。請先關閉遊戲和 ro-agent 再試一次") from None
-    shutil.rmtree(aside, ignore_errors=True)
 
 
 def roll_back(folder: Path) -> None:
     """Changes places with the version before, so doing it twice changes nothing."""
     home = Home(folder.resolve())
-    plugins = home.plugins
-    target, before, new = plugins / PLUGIN_ID, plugins / ".previous" / PLUGIN_ID, plugins / ".new" / PLUGIN_ID
+    target, before = home.plugins / PLUGIN_ID, home.plugins / ".previous" / PLUGIN_ID
     if not before.exists():
         raise ReleaseError("沒有前一版可以退回")
     read_list(before)
-    shutil.rmtree(new.parent, ignore_errors=True)
-    new.parent.mkdir(parents=True)
-    before.replace(new)
-    try:
-        if target.exists():
-            _swap_in(new, target, before)
-        else:
-            new.replace(target)
-    except ReleaseError:
-        new.replace(before)
-        raise
-    finally:
-        shutil.rmtree(new.parent, ignore_errors=True)
+    if target.exists():
+        aside = _aside(before)
+        _move([(target, aside), (before, target), (aside, before)], target)
+    else:
+        _move([(before, target)], target)
     _renew(home)
 
 
@@ -185,7 +192,7 @@ def main() -> int:
                 print(row)
         else:
             roll_back(asked.home)
-    except ReleaseError as error:
+    except (ReleaseError, OSError) as error:
         print(error, file=sys.stderr)
         return 1
     print("完成")

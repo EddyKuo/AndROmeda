@@ -1,0 +1,171 @@
+# 伊甸園看板 Base 91–99。數字讀自 npc/re/quests/eden/91-99.txt 和 db/re/quest_db.yml，說明在 docs/5-research/56-eden-quests/563。
+# 看板在大廳二樓（48,177），接和交都在這裡。十六個可以同時接。
+# 任務只看打了幾隻，不限地圖；map 是免費傳送師到得了、那種怪最多的一張。
+# 等級離開 91–99 之後，沒打完的任務一去點看板就被刪掉；打完的只給 Base 經驗，一次對話收一個，沒有冷卻。
+family: eden
+name: 伊甸園
+script: [npc/re/quests/eden/91-99.txt, npc/re/quests/eden/eden_common.txt]
+join: eden.yaml
+# 看板從大廳 48,16 的傳點上二樓，不進成員房間：eden.yaml 裡寫 door 的那一步不要做，做了就走不回看板。
+door: false
+way_min: 4
+count: 30
+npc: [moc_para01, 48, 177]
+town: prontera
+# 超過等級也收，但是只收打完的；還沒打完就不要去點看板。
+hand_in_level: any
+# Job 經驗看交任務時的 Job 等級，和打哪一種無關：[從, 到, Job 經驗]。50 以下和 70 以上是 0。
+# exp 的第二個數字因此寫 0。等級離開 91–99 才交的話，Job 經驗一律是 0。
+job_exp_by_level:
+- [51, 55, 67000]
+- [56, 60, 94000]
+- [61, 65, 141000]
+- [66, 68, 212000]
+- [69, 69, 311000]
+answers:
+- {zh: 我去討伐。, en: I'll hunt them.}
+each:
+- map: tur_dun02  # 岩石龜 41 隻
+  level: 91
+  until: 99
+  quest: 4181
+  again: 4212
+  exp: [90000, 0]
+  answers:
+  - {zh: 烏龜島, en: Turtle Island}
+  - {zh: 岩石龜, en: Solider}
+- map: tur_dun03  # 水靈龜 40 隻
+  level: 91
+  until: 99
+  quest: 4182
+  again: 4213
+  exp: [94000, 0]
+  answers:
+  - {zh: 烏龜島, en: Turtle Island}
+  - {zh: 水靈龜, en: Freezer}
+- map: tur_dun04  # 火焰龜 33 隻
+  level: 91
+  until: 99
+  quest: 4183
+  again: 4214
+  exp: [114000, 0]
+  answers:
+  - {zh: 烏龜島, en: Turtle Island}
+  - {zh: 火焰龜, en: Heater}
+- map: gl_prison1  # 邪惡使者 40 隻
+  level: 91
+  until: 99
+  quest: 4184
+  again: 4215
+  exp: [96000, 0]
+  answers:
+  - {zh: 克雷斯特漢姆古城, en: Glast Heim}
+  - {zh: 邪惡使者, en: Injustice}
+- map: gl_prison  # 瑞比歐 19 隻
+  level: 91
+  until: 99
+  quest: 4185
+  again: 4216
+  exp: [96000, 0]
+  answers:
+  - {zh: 克雷斯特漢姆古城, en: Glast Heim}
+  - {zh: 瑞比歐, en: Rybio}
+- map: gl_chyard  # 暗黑祭司 95 隻
+  level: 91
+  until: 99
+  quest: 4186
+  again: 4217
+  exp: [146000, 0]
+  answers:
+  - {zh: 克雷斯特漢姆古城, en: Glast Heim}
+  - {zh: 暗黑祭司, en: Dark Priest}
+- map: ve_fild07  # 石頭波利 128 隻
+  level: 91
+  until: 99
+  quest: 4187
+  again: 4218
+  exp: [96000, 0]
+  answers:
+  - {zh: 拉赫／菲音斯, en: Rachel / Veins}
+  - {zh: 石頭波利, en: Stapo}
+- map: ra_fild12  # 土狼 216 隻
+  level: 91
+  until: 99
+  quest: 4188
+  again: 4219
+  exp: [102000, 0]
+  answers:
+  - {zh: 拉赫／菲音斯, en: Rachel / Veins}
+  - {zh: 土狼, en: Roween}
+- map: ice_dun01  # 小雪獸 76 隻
+  level: 91
+  until: 99
+  quest: 4189
+  again: 4220
+  exp: [110000, 0]
+  answers:
+  - {zh: 拉赫／菲音斯, en: Rachel / Veins}
+  - {zh: 小雪獸, en: Siroma}
+- map: ama_dun03  # 火忍西怒畢 65 隻
+  level: 91
+  until: 99
+  quest: 4190
+  again: 4221
+  exp: [102000, 0]
+  answers:
+  - {zh: 擴充城鎮, en: Expansion Cities}
+  - {zh: 火忍西怒畢, en: Shinobi}
+- map: gon_dun03  # 妖仙女 67 隻
+  level: 91
+  until: 99
+  quest: 4191
+  again: 4222
+  exp: [108000, 0]
+  answers:
+  - {zh: 擴充城鎮, en: Expansion Cities}
+  - {zh: 妖仙女, en: Evil Nymph}
+- map: gef_dun02  # 小惡魔 45 隻
+  level: 91
+  until: 99
+  quest: 4192
+  again: 4223
+  exp: [110000, 0]
+  answers:
+  - {zh: 其他地區, en: Other regions}
+  - {zh: 小惡魔, en: Deviruchi}
+- map: ein_dun02  # 礦石魔 50 隻
+  level: 91
+  until: 99
+  quest: 4193
+  again: 4224
+  exp: [138000, 0]
+  answers:
+  - {zh: 其他地區, en: Other regions}
+  - {zh: 礦石魔, en: Mineral}
+- map: mag_dun01  # 卡浩 20 隻
+  level: 91
+  until: 99
+  quest: 4194
+  again: 4225
+  exp: [118000, 0]
+  answers:
+  - {zh: 其他地區, en: Other regions}
+  - {zh: 卡浩, en: Kaho}
+- map: beach_dun  # 奈利蟲 20 隻
+  level: 91
+  until: 99
+  quest: 4195
+  again: 4226
+  exp: [96000, 0]
+  answers:
+  - {zh: 其他地區, en: Other regions}
+  - {zh: 奈利蟲, en: Neraid}
+- map: nif_fild01  # 假面鬼 56 隻
+  level: 91
+  until: 99
+  quest: 4196
+  again: 4227
+  exp: [134000, 0]
+  answers:
+  - {zh: 其他地區, en: Other regions}
+  - {zh: 假面鬼, en: Disguise}

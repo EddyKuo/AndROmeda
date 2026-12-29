@@ -1,0 +1,213 @@
+# 只差錢的時候去的地方，除了 expanded.yaml 的「存轉職的錢」和「穩穩存錢」以外的選擇。ro-agent 依角色現在的攻擊、HP 和防禦
+# 算每一張一小時淨賺多少（ro_agent/rules/grounds.py，文件 152 §5），挑最好的幾張之一。大家擠在同一張、怪被打光時換下一張。
+# 不會因為等級被選到。只打不死怪的驅魔祭司不用這幾張。
+routes:
+- key: saver_pay_fild02
+  name: 存錢 pay_fild02
+  jobs: [novice]
+  styles: []
+  mode: solo
+  script: jobs/novice_basic.yaml
+  steps:
+  - levels: [45, 276]
+    map: pay_fild02
+    hunt: [SNAKE, SPORE, WORM_TAIL]
+    avoid: [C3_SNAKE]
+    home: prontera
+    dps: 500
+    range: 1
+    targets: 1
+    element: Neutral
+    potions: [紅色藥水]
+    values: calculated
+    sources: []
+    note: "兩百多隻，全是 26 級以下、不會先動手的怪，蛇掉的東西 NPC 收得好。沒有王。"
+
+- key: saver_gef_fild05
+  name: 存錢 gef_fild05
+  jobs: [novice]
+  styles: []
+  mode: solo
+  script: jobs/novice_basic.yaml
+  steps:
+  - levels: [45, 276]
+    map: gef_fild05
+    hunt: [CREAMY, STAINER, SMOKIE, THIEF_BUG]
+    avoid: [C1_CREAMY]
+    home: prontera
+    dps: 500
+    range: 1
+    targets: 1
+    element: Neutral
+    potions: [紅色藥水]
+    values: calculated
+    sources: []
+    note: "兩百隻不會先動手的怪，以粉蝶最多。沒有王。"
+
+- key: saver_pay_fild06
+  name: 存錢 pay_fild06
+  jobs: [novice]
+  styles: []
+  mode: solo
+  script: jobs/novice_basic.yaml
+  steps:
+  - levels: [45, 276]
+    map: pay_fild06
+    hunt: [WORM_TAIL, SNAKE, SPORE]
+    avoid: [C3_WORM_TAIL]
+    home: prontera
+    dps: 500
+    range: 1
+    targets: 1
+    element: Neutral
+    potions: [紅色藥水]
+    values: calculated
+    sources: []
+    note: "兩百隻不會先動手的怪。沒有王。"
+
+- key: saver_pay_fild08
+  name: 存錢 pay_fild08
+  jobs: [novice]
+  styles: []
+  mode: solo
+  script: jobs/novice_basic.yaml
+  steps:
+  - levels: [45, 276]
+    map: pay_fild08
+    hunt: [SPORE, SNAKE, WORM_TAIL]
+    avoid: []
+    home: prontera
+    dps: 500
+    range: 1
+    targets: 1
+    element: Neutral
+    potions: [紅色藥水]
+    values: calculated
+    sources: []
+    note: "兩百隻不會先動手的怪，以魔菇最多。沒有王。"
+
+- key: saver_mjolnir_01
+  name: 存錢 mjolnir_01
+  jobs: [novice]
+  styles: []
+  mode: solo
+  script: jobs/novice_basic.yaml
+  steps:
+  - levels: [45, 276]
+    map: mjolnir_01
+    hunt: [CARAMEL, CREAMY, BIGFOOT, STAINER]
+    avoid: [C1_CARAMEL]
+    home: prontera
+    dps: 500
+    range: 1
+    targets: 1
+    element: Neutral
+    potions: [紅色藥水]
+    values: calculated
+    sources: []
+    note: "兩百多隻不會先動手的怪，以豪豬最多。沒有王。"
+
+- key: saver_cmd_fild02
+  name: 存錢 cmd_fild02
+  jobs: [novice]
+  styles: []
+  mode: solo
+  script: jobs/novice_basic.yaml
+  steps:
+  - levels: [45, 276]
+    map: cmd_fild02
+    hunt: [FUR_SEAL, GALAPAGO, CRAB, SHELLFISH]
+    avoid: [MOBSTER, C1_FUR_SEAL]
+    home: prontera
+    dps: 500
+    range: 1
+    targets: 1
+    element: Neutral
+    potions: [紅色藥水]
+    values: calculated
+    sources: []
+    note: "兩百多隻怪，海狗會先動手，給打得快又扛得住的人。沒有王。"
+
+- key: saver_ayo_dun01
+  name: 存錢 ayo_dun01
+  jobs: [novice]
+  styles: []
+  mode: solo
+  script: jobs/novice_basic.yaml
+  steps:
+  - levels: [45, 276]
+    map: ayo_dun01
+    hunt: [LEAF_CAT, GHOUL, KRABEN]
+    avoid: [C3_LEAF_CAT]
+    home: prontera
+    dps: 500
+    range: 1
+    targets: 1
+    element: Neutral
+    potions: [紅色藥水]
+    values: calculated
+    sources: []
+    note: "葉貓掉的東西比別的怪值錢，但一隻有兩千多 HP，給打得快的人。沒有王。"
+
+- key: saver_ayo_fild02
+  name: 存錢 ayo_fild02
+  jobs: [novice]
+  styles: []
+  mode: solo
+  script: jobs/novice_basic.yaml
+  steps:
+  - levels: [45, 276]
+    map: ayo_fild02
+    hunt: [LEAF_CAT, YOYO, KRABEN]
+    avoid: [C2_YOYO]
+    home: prontera
+    dps: 500
+    range: 1
+    targets: 1
+    element: Neutral
+    potions: [紅色藥水]
+    values: calculated
+    sources: []
+    note: "葉貓掉的東西值錢，其他是溜溜猴，多半不會先動手。沒有王。"
+
+- key: saver_xmas_dun01
+  name: 存錢 xmas_dun01
+  jobs: [novice]
+  styles: []
+  mode: solo
+  script: jobs/novice_basic.yaml
+  steps:
+  - levels: [45, 276]
+    map: xmas_dun01
+    hunt: [COOKIE_XMAS, COOKIE, MYSTCASE, MARIN, POPORING, C3_COOKIE]
+    avoid: [MASTERING, ANGELING]
+    home: prontera
+    dps: 500
+    range: 1
+    targets: 1
+    element: Neutral
+    potions: [紅色藥水]
+    values: calculated
+    sources: []
+    note: "薑餅一個賣 500。怪都在 40 級上下，沒有 MVP。1 倍倍率算起來，法師系 70 級每小時約 27,000～28,000 Zeny，比斐揚森林多一成。血少的人 60 級以前別來。"
+
+- key: saver_xmas_dun02
+  name: 存錢 xmas_dun02
+  jobs: [novice]
+  styles: []
+  mode: solo
+  script: jobs/novice_basic.yaml
+  steps:
+  - levels: [45, 276]
+    map: xmas_dun02
+    hunt: [MYSTCASE, CRUISER, COOKIE, COOKIE_XMAS]
+    avoid: [KNIGHT_OF_WINDSTORM]
+    home: prontera
+    dps: 500
+    range: 1
+    targets: 1
+    element: Neutral
+    potions: [紅色藥水]
+    values: calculated
+    sources: []
+    note: "1 倍倍率算起來，99 級每小時約 30,000～50,000 Zeny。玩具士兵會從遠處開槍，打一下幾十點。冰暴騎士一小時出來一次，看到就飛走。"

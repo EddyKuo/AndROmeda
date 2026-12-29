@@ -30,6 +30,12 @@ def test_a_gauge_is_as_wide_as_told_and_never_lies(width: int) -> None:
     assert draw.bar(900, 100, width, draw.HP).cell_length == width
 
 
+def test_pack_goes_to_a_new_line_by_cell_width() -> None:
+    packed = draw.pack([draw.row("模擬"), draw.row("觀察"), draw.row("已連線")], 10).plain
+    assert packed == "模擬  觀察\n已連線"
+    assert all(cell_len(row) <= 10 for row in packed.splitlines())
+
+
 def test_a_chart_has_its_newest_at_the_right() -> None:
     above, below = draw.chart([0, 4, 8, None, 16], 7, 2, draw.EXP)
     assert (above.plain, below.plain) == ("      █", "  ▁▄█ █")
@@ -53,6 +59,9 @@ def test_text_wraps_as_chinese_does() -> None:
     assert draw.wrap("寫上 ro_client.exe 的位置", 14) == ["寫上", "ro_client.exe", "的位置"]
     assert draw.wrap("a" * 25, 10) == ["a" * 10, "a" * 10, "a" * 5]
     assert draw.wrap("", 10) == [""]
+    # An opening mark does not end a line, and a closing one after a Latin word does not begin one.
+    assert draw.wrap("你可以改寫成「中文」", 14) == ["你可以改寫成", "「中文」"]
+    assert draw.wrap("修好再按（F4）", 13) == ["修好再按", "（F4）"]
     text = "設定.yaml 的「client」寫上 C:\\很長\\的資料夾\\ro_client.exe，再開一次。"
     for width in range(4, 60):
         found = draw.wrap(text, width)

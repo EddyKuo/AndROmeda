@@ -155,7 +155,7 @@ void WorldInfoWindows::toggle(int id) {
 
 void WorldInfoWindows::navigate(const std::string& map, int x, int y, bool services, const std::string& display) {
     if (!db.loaded()) {
-        if (data_) data_->say("沒有導航資料（world_info.tsv）", {255, 120, 120, 255});
+        if (data_) data_->say("沒有導航資料", {255, 120, 120, 255});
         return;
     }
     const std::string target = normalize_map(map);
@@ -222,7 +222,7 @@ bool WorldInfoWindows::command(const std::string& line, std::string& reply) {
     if (verb == "/cl") {
         // ProcessCommand.js "cl": clan chat.
         if (!data_) return true;
-        if (!data_->clan.known) reply = "沒有加入氏族";
+        if (!data_->clan.known) reply = "沒有加入代理公會";
         else if (!rest.empty()) data_->clan_chat(hero_name, rest);
         return true;
     }

@@ -25,7 +25,7 @@ def owned(s: Situation, ref: Ref) -> int:
 
 def zeny(s: Situation) -> int:
     """In the purse and in the bank. What the bank has is known once it was asked, or when we paid it in ourselves."""
-    bank = s.memory.town.banked if s.me.bank is None else s.me.bank
+    bank = s.memory.town.bank.ours if s.me.bank is None else s.me.bank
     return (s.me.zeny or 0) + bank
 
 

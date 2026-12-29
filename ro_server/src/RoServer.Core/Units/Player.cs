@@ -96,6 +96,8 @@ public sealed class Player : Unit
     public bool NoAsk { get; set; }
     /// <summary>sd->invincible_timer as the map-clock tick it ends at; 0 when none (Battle/WarpInvincibility.cs).</summary>
     public long InvincibleUntil { get; set; }
+    /// <summary>sd->state.snovice_dead_flag: the angel of a Super Novice has saved this level already (Battle/DeathRevive.cs).</summary>
+    public bool AngelUsed { get; set; }
     /// <summary>Last status_calc_pc result (battle_status); recalculated on equip and stat changes.</summary>
     public Data.StatusData Status { get; set; } = new();
     /// <summary>sd->hd: the homunculus (null when the character has none; rathena status.hom_id).</summary>

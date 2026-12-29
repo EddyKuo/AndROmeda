@@ -117,7 +117,7 @@ async def test_the_first_acceptance_scene() -> None:
     assert view.self.hp == 420 and decision is not None and decision.intent is not None
     assert decision.intent.label == "白色藥水 × 1"
     assert decision.reason == "42% < 45%，剩 12 瓶"
-    assert str(decision.intent.source) == "control/config.yaml:23"
+    assert str(decision.intent.source) == "設定.yaml:23"
     assert "二連矢後僅剩 198 SP" in decision.skipped[0].reason
     assert view.target is not None and view.target.name == "波利"
     assert game.tape.sent == []
@@ -440,7 +440,7 @@ async def test_stale_epochs_and_a_changed_bag_are_refused() -> None:
     source.world.bag.reverse()
     source.world.bag[:] = [i for i in source.world.bag if i.item_id != WHITE_POTION]
     refused = await sink.submit("b", wanted)
-    assert refused.state is TicketState.REJECTED and refused.reason == "背包已變動"
+    assert refused.state is TicketState.REJECTED and refused.reason == "StaleFingerprint"
 
 
 async def test_walking_against_something_ends_in_another_waypoint() -> None:

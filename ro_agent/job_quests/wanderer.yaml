@@ -104,6 +104,7 @@ steps:
 - name: 黃諾博斯 50 隻
   when: {quest: 2221}
   do: gather
+  hurry: true          # 實測：走路找，十分鐘只打到 24 隻，試了七次；一隻平均要 5 秒，找的時間不能更長
   items:
   - {kill: 1718, quest: 2221, count: 50, from: [{map: hu_fild05}]}
   source: quest_db 2221

@@ -45,6 +45,8 @@ public interface IHomunculusApi
     ApiResult GainExp(CallContext ctx, long exp);
     /// <summary>@homfriendly: intimacy = value (0..1000) * 100.</summary>
     ApiResult SetIntimacy(CallContext ctx, int value);
+    /// <summary>addhomintimacy: adds delta to the intimacy (0..100000, negative takes away). NotFound without a homunculus.</summary>
+    ApiResult AddIntimacy(CallContext ctx, int delta);
     /// <summary>@homhungry: hunger = value (0..100).</summary>
     ApiResult SetHunger(CallContext ctx, int value);
 }
@@ -64,4 +66,6 @@ public interface IMercenaryApi
     /// NotFound without a mercenary.
     /// </summary>
     ApiResult Dismiss(CallContext ctx, int reply);
+    /// <summary>mercenary_heal: status_heal of the subject's mercenary. NotFound without one.</summary>
+    ApiResult Heal(CallContext ctx, int hp, int sp);
 }

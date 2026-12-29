@@ -57,11 +57,11 @@ def test_why_something_waits_is_told_in_words() -> None:
 
 
 def test_the_codes_the_player_met() -> None:
-    assert explain("BagFull: the cart") == "放不下了：the cart"
+    assert explain("BagFull: the cart") == "放不下了：手推車"
     assert explain("ManualInput") == "玩家正在操作"
     # The emergency stop while the agent logs in: the step's own code is inside.
     nested = explain("InvalidParams: ManualInput: the player is using the login screens")
     assert nested == "玩家正在操作：你碰了登入畫面，或按了緊急停止"
-    assert explain("InvalidParams: pin must be 4 digits") == "參數不正確：pin must be 4 digits"
+    assert explain("InvalidParams: pin must be 4 digits") == "參數不正確：PIN 碼要 4 個數字"
     assert explain("Timeout: the server did not cast it").endswith("：伺服器沒有放出來")
     assert explain("ServerRefused: no ammunition") == "伺服器拒絕：沒有裝備這招要用的彈藥"

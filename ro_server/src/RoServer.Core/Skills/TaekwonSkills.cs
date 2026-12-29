@@ -20,8 +20,8 @@
 //   status.cpp:3684-3685), SG_FRIEND (skill.cpp:2447-2449, 2932-2937, party.cpp:1145-1172, battle.cpp:7274-7277),
 //   SG_*_BLESS exp (mob.cpp:3093-3100), TK_MISSION kills (mob.cpp:3557-3573). TK_HPTIME / TK_SPTIME are in
 //   Status/NaturalHeal.cs.
-// SG_*_ANGER changes nothing in RENEWAL: its ATK_ADDRATE on wd.damage (battle.cpp:4688-4705) is overwritten for
-// players by the rebuilt damage (battle.cpp:5525). taekwon_mission_mobname 1 reads the mob Race2 (MissionKill).
+// SG_*_ANGER: + (base level + DEX + LUK [+ STR]) / (12 - 3 * lv) % against the hated class, in RENEWAL at most 25 % a level
+// and on all the ATK parts (AngerRate, battle.cpp:4675-4710). taekwon_mission_mobname 1 reads the mob Race2 (MissionKill).
 // SC_FUSION: always hits and ignores DEF (WeaponAttack.IsHitting / IgnoresDef, battle.cpp:3244-3245, 3340-3341) and
 // costs HP on each weapon hit (FusionCost, 5224-5234).
 using RoServer.Core.Battle;
@@ -96,6 +96,38 @@ public static class TaekwonSkills
     /// <summary>sd->hate_mob[pos]: the hated class, -1 = none.</summary>
     public static int HateMob(MapInstance map, Player sd, int pos) =>
         map.World?.CharVariables is { } v ? (int)v.GetNum(sd.CharId, HateVars[pos]) - 1 : -1;
+
+    /// <summary>skill_counter_additional_effect: a Star Gladiator's Miracle of the Sun, Moon and Stars, 0.005 % a hit, less with AGI above 46.</summary>
+    // Ported from rathena src/map/skill.cpp:1742-1748 (commit 1c33058), GPL-3.0
+    public static void TryMiracle(MapInstance map, Unit src)
+    {
+        if (src is not Player sd || map.Data is not { } data || data.Jobs.Get(sd.Character.Class) is not { } job
+            || !data.Jobs.IsJob(job.MapId, Data.JobDb.SecondMask, "STAR_GLADIATOR")
+            || map.World?.MapFlags.On(map.Name, Battle.Pvp.MfNoSunMoonStarMiracle) == true) return;
+        if (map.Random.Next(20000) >= data.Battle.Get("sg_miracle_skill_ratio", 1) || map.Random.Next(Math.Max(1, sd.Status.Agi)) >= 46) return;
+        StatusChange.ScStart1(map, sd, sd, TaekwonSc.Miracle, 100, 1, data.Battle.Get("sg_miracle_skill_duration", 3600000));
+    }
+
+    /// <summary>The Anger of the Sun, Moon and Stars against a hated target: the % added to every ATK part. A Miracle takes any target for the star's.</summary>
+    // Ported from rathena src/map/battle.cpp:4675-4710 (battle_attack_sc_bonus) (commit 1c33058), GPL-3.0
+    public static int AngerRate(Player sd, Unit target, int str, int dex, int luk)
+    {
+        if (SkillTree.Check(sd, SG_SUN_ANGER) <= 0 && SkillTree.Check(sd, SG_MOON_ANGER) <= 0 && SkillTree.Check(sd, SG_STAR_ANGER) <= 0) return 0;
+        var pos = sd.Sc.Has(TaekwonSc.Miracle) ? 2 : -1;
+        if (pos < 0 && sd.Map is { } map)
+            for (var i = 0; i < 3 && pos < 0; i++)
+                if (HateMob(map, sd, i) == ClassOf(target)) pos = i;
+        if (pos < 0) return 0;
+        var lv = SkillTree.Check(sd, pos switch { 0 => SG_SUN_ANGER, 1 => SG_MOON_ANGER, _ => SG_STAR_ANGER });
+        if (lv <= 0) return 0;
+        var rate = sd.Character.BaseLevel + dex + luk;
+        if (pos == 2) rate += str; // SG_STAR_ANGER has STR in its formula too
+        if (lv < 4) rate /= 12 - 3 * lv;
+        return Math.Min(rate, 25 * lv); // RENEWAL: (skill level x 25) %
+    }
+
+    /// <summary>status_get_class of a player or a monster.</summary>
+    private static int ClassOf(Unit u) => u switch { Mob m => m.Data.Id, Player p => p.Character.Class, _ => int.MinValue };
 
     public static bool OnFeelMap(MapInstance map, Player sd, int pos) => FeelMap(map, sd, pos) is var f and not 0 && f == FeelIndex(map);
 

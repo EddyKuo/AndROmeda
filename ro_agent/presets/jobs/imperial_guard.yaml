@@ -15,9 +15,9 @@ combat:
   basic_attack_fallback: true
 
 buffs:
-  - skill: 霸體               # 被圍時才開，避免一直被打斷
+  - skill: 霸體               # 被圍時、SP 用不完才開。它只讓走路不停頓，不加攻擊；SP 低的時候留給攻擊技能
     use_learned_max: true
-    sp_above: 20%
+    sp_above: 60%
     min_aggressives: 2
     when_status_missing: [霸體]
 
@@ -70,23 +70,19 @@ attack_skills:
     sp_above: 25%
     dist_range: [0, 3]
 
-  # 三轉，要拿長矛
-  - skill: 支配烙印           # 以自己為中心
-    use_learned_max: true
-    sp_above: 30%
-    min_safe_hits: 2
-
-  - skill: 加農砲攻擊         # 範圍技，7 格內
+  # 三轉，要拿長矛。照「每點 SP 打出多少傷害」排：SP 回得慢，門檻一樣時排前面的先放。
+  # 支配烙印 112%（每多一隻再加一份）、放逐攻擊 45%、聖十字攻擊 40%、加農砲攻擊 23%
+  - skill: 支配烙印           # 前方的範圍技，打三下
     use_learned_max: true
     sp_above: 25%
 
-  - skill: 支配烙印           # 單隻，SP 多才用
+  - skill: 放逐攻擊           # 打單隻，7 格內
     use_learned_max: true
-    sp_above: 45%
+    sp_above: 25%
 
-  - skill: 放逐攻擊           # 打單隻
+  - skill: 加農砲攻擊         # 範圍技，7 格內，很花 SP
     use_learned_max: true
-    sp_above: 35%
+    sp_above: 60%
 
   # 進階二轉以下
   - skill: 聖十字攻擊         # 拿雙手長矛時傷害加倍

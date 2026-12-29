@@ -10,7 +10,9 @@ more_scripts: [npc/merchants/refine.txt, npc/cities/einbroch.txt]
 never_sell: [7053, 1010]
 # 兩行之間會多一個空白，所以在句號後面換行
 pre:
-  base_level: 65       # 腳本只查 Job 10。會掉賽依伐的怪最低 45 級，初學者要先練到打得贏
+  # 腳本只查 Job 10。會掉賽依伐的怪最低 45 級，旁邊的海豹會先動手，初學者要先練到打得贏。1 倍率的帳（推論）：
+  # 練到 45、50、55、60、65 級要 5、8、11、20、35 小時，之後收 10 個要死 20、5、5、3、3 次。初學者死了不扣經驗，所以是 50。
+  base_level: 50
   skill_points: 0      # 最後轉職時查
   sex: any
   other: []
@@ -61,6 +63,7 @@ steps:
   nearest_town: einbroch
   answers:
   - {zh: "只買入場券", en: "Tower Admission Only"}
+  cost: 10
   next: {map: einbroch, at: [181, 196]}
   source: npc/cities/einbroch.txt:37-116
 # 6018 時少了東西，表示半路弄丟，補一份
@@ -73,20 +76,26 @@ steps:
   - {zh: "強化武器金屬-級數一 - 200 Zeny。", en: "Phracon - 200z."}
   inputs: [{kind: number, value: 1}]
   source: npc/merchants/refine.txt:24-260
-- when: {quest_any: [6015, 6016], has: {7053: 10}}
+- when: {quest_any: [6015, 6016], has: {7053: 10}, zeny: 410}
   do: talk
   npc: {name: 克里斯多福, map: geffen_in, x: 110, y: 172, touch: false}
   nearest_town: geffen
   answers: *metal
   inputs: [{kind: number, value: 2}]
+  cost: 400            # 收賽依伐時買翅膀和補品不會動到這筆錢
   source: npc/merchants/refine.txt:24-260
+- when: {quest_any: [6015, 6016], has: {7053: 10}}
+  do: gather
+  items: []
+  zeny: 500            # 錢不夠時先去打怪賺
 - when: {quest: 6018}
   do: gather
   items:
   - item: 7053
     count: 5
     from: &cyfar
-    # 不會先打人；掉落率 26.68%
+    # 都不會先打人。拉古拉有 116 隻，比啤酒企鵝快三倍多（tools/datagen/compare_agent_materials.py 的估算）
+    - {monster: 1254, name: 拉古拉, map: cmd_fild07, amount: 116, chance_pct: 15, level: 48, hp: 985}
     - {monster: 1391, name: 啤酒企鵝, map: cmd_fild02, amount: 40, chance_pct: 27, level: 45, hp: 982}
     - {monster: 1391, name: 啤酒企鵝, map: cmd_fild04, amount: 37, chance_pct: 27, level: 45, hp: 982}
     shop: ~
@@ -95,4 +104,4 @@ steps:
   items:
   - {item: 7053, count: 10, from: *cyfar, shop: ~}
 reward: [{item: 13010, count: 1}]
-hard: 賽依伐（7053）沒有商店賣，會掉的怪最低 45 級，所以比其他一轉多練 20 級左右。
+hard: 賽依伐（7053）沒有商店賣，會掉的怪最低 45 級，所以要先以初學者練到 Base 50。

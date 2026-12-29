@@ -1,4 +1,5 @@
 #include "ui/window_data.hpp"
+#include "locale/fallback_names.hpp"
 
 #include <algorithm>
 #include <cstring>
@@ -87,7 +88,7 @@ std::string WindowData::name_of(std::uint32_t item_id) const {
         auto name = item_name(item_id);
         if (!name.empty()) return name;
     }
-    return "item " + std::to_string(item_id);
+    return fallback_names::item(item_id);
 }
 
 const char* pick_kind(ItemPick::Kind kind) {
@@ -141,7 +142,7 @@ bool WindowData::handle(std::span<const std::uint8_t> packet) {
                 o.hunt_id = in.u32(at), o.mob_type = in.u32(at + 4), o.mob_id = in.u32(at + 8);
                 o.min_level = in.u16(at + 12), o.max_level = in.u16(at + 14);
                 o.count = in.u16(at + 16), o.total = in.u16(at + 18);
-                o.mob_name = in.str(at + 20, 24);
+                o.sent = o.mob_name = in.str(at + 20, 24);
                 quest.objectives.push_back(std::move(o));
                 at += 44;
             }
@@ -166,7 +167,7 @@ bool WindowData::handle(std::span<const std::uint8_t> packet) {
             QuestObjective o;
             o.hunt_id = in.u32(at), o.mob_type = in.u32(at + 4), o.mob_id = in.u32(at + 8);
             o.min_level = in.u16(at + 12), o.max_level = in.u16(at + 14), o.count = in.u16(at + 16);
-            o.mob_name = in.str(at + 18, 24);
+            o.sent = o.mob_name = in.str(at + 18, 24);
             quest.objectives.push_back(std::move(o));
             at += 42;
         }
@@ -491,6 +492,10 @@ void WindowData::request_card_list(std::uint16_t card_index) {
     // Item.js onUseCard: CZ_REQ_ITEMCOMPOSITION_LIST instead of using the card.
     pending_card_ = card_index;
     outbox_.push_back(Out(4, cz_req_itemcomposition_list).u16(2, card_index).b);
+}
+
+void WindowData::insert_card(std::uint16_t card_index, std::uint16_t gear_index) {
+    outbox_.push_back(Out(6, cz_req_itemcomposition).u16(2, card_index).u16(4, gear_index).b);
 }
 
 void WindowData::pick(std::optional<std::size_t> row) {

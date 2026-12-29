@@ -8,7 +8,6 @@ from __future__ import annotations
 
 from collections.abc import Mapping
 from dataclasses import replace
-from functools import lru_cache
 from typing import Any
 
 from ro_agent.behavior import combat
@@ -30,8 +29,11 @@ EARLY = 4
 # Between two bombs or two potions. A bomb goes off three seconds after it was put down, five cells wide.
 USE_MS = 250
 BLAST = 4
-# Potions as soon as so much of the HP is gone.
-DRINK_PCT = 75
+# The staff gives a hundred small potions, more than one can drink on the way: from the first blow on. Seen live: from
+# 75 % on a sniper came to the last six plants with 4,093 of 6,219 HP, and fell among them twice.
+DRINK_PCT = 97
+# A blow ends the walk, and the order for it stays open: after so long on one spot it is given again.
+HALTED_MS = 250
 # Somebody can be spoken to from here.
 NPC_CELLS = 3
 BLOW_MS = 1_500
@@ -78,7 +80,7 @@ def _armed(s: Situation, step: QuestStep, label: str) -> Outcome:
         if s.waiting(kind):
             return Hold(f"{label}，裝上{ours[0].name or item_id}")
         best = min(ours, key=lambda item: item.index)
-        args = {"index": best.index, "item_id": item_id, "fingerprint": best.fingerprint}
+        args = best.args()
         return s.intent(kind, args, Priority.SUPPORT, f"裝上{best.name or item_id}", label, None)
     return None
 
@@ -119,7 +121,7 @@ def _with_bombs(
 ) -> Outcome:
     """The time before the errand is taken is for shooting, from where no plant reaches: with the papers in the bag we
     are too heavy to strike. Then all the bombs are dropped at a run and left behind, and we go to the end."""
-    c, floor = q.course, _floor(room)
+    c, floor = q.course, Floor.of(room["floor"])
     gone = s.now - c.entered_ms
     label += f"，剩 {max(0, room['limit_ms'] - gone) // 1000} 秒"
     if (out := _armed(s, step, label)) is not None:
@@ -158,9 +160,7 @@ def _use(s: Situation, item: BagItem, label: str, *, moving: bool) -> Intent | N
     late = s.now - s.memory.last_used.get(f"item:{item.item_id}", -USE_MS) < USE_MS
     if s.waiting(ActionKind.USE_ITEM) or late or not moving:
         return None
-    args = {"index": item.index, "item_id": item.item_id, "fingerprint": item.fingerprint, "amount": 1}
-    what = f"使用{item.name or item.item_id}，還有 {item.amount} 個"
-    return s.intent(ActionKind.USE_ITEM, args, Priority.SUPPORT, what, label, None, {f"item:{item.item_id}": 1})
+    return s.use(item, f"使用{item.name or item.item_id}，還有 {item.amount:,} 個", label, None)
 
 
 def _item(s: Situation, item_id: int) -> BagItem | None:
@@ -236,7 +236,12 @@ def _thin_out(s: Situation, c: Course, floor: Floor, room: Mapping[str, Any], la
 
 def _run(s: Situation, c: Course, floor: Floor, me: Cell, goal: Cell, near: int, label: str, why: str) -> Outcome:
     """Without a stop at the corners."""
+    if s.me.moving or s.me.cell != c.last:
+        c.last, c.halted_ms = s.me.cell, s.now
     going = s.waiting(ActionKind.MOVE_TO) is not None or s.me.moving
+    if s.now - c.halted_ms >= HALTED_MS:
+        # Seen live: nine seconds for twenty cells, most of them spent standing where the plants reach.
+        c.halted_ms, going = s.now, False
     if going and c.to is not None and square_distance(me, c.to) > EARLY:
         return Hold(f"{label}，{why}")
     if not floor.safe(goal):
@@ -255,16 +260,6 @@ def _run(s: Situation, c: Course, floor: Floor, me: Cell, goal: Cell, near: int,
         return Hold(f"{label}，{why}")
     c.to = to
     return arena.go(s, to, label, why)
-
-
-def _floor(room: Mapping[str, Any]) -> Floor:
-    data = room["floor"]
-    return _built((data["at"][0], data["at"][1]), tuple(data["rows"]))
-
-
-@lru_cache(maxsize=2)
-def _built(at: Cell, rows: tuple[str, ...]) -> Floor:
-    return Floor(at, rows)
 
 
 # --- the third: the wolf -------------------------------------------------------------------------

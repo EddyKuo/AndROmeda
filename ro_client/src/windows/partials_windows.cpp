@@ -166,7 +166,7 @@ bool PartialsWindows::command(const std::string& line, const std::string& navi_m
         if (last_ctx_ && last_ctx_->partials) {
             auto& on = last_ctx_->partials->whisper_boxes;
             on = !on;
-            reply = on ? "密語視窗：開" : "密語視窗：關（密語回到聊天框）";
+            reply = on ? "悄悄話視窗：開" : "悄悄話視窗：關（悄悄話回到聊天框）";
         }
         return true;
     }

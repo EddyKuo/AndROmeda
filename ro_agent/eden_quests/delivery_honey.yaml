@@ -1,0 +1,46 @@
+# 伊甸園看板 Base 26–40 的運送蜂蜜。說明在 docs/5-research/56-eden-quests/561 §4。
+# 收件人是昆蟲學家（Entomologist），離免費傳送師的落點 23,249 只有七格。三個運送裡最快的一個。
+# 可以一直重複：沒有冷卻，交完任務就從任務視窗消失，馬上能再接。所以沒有 done，任務視窗看不出以前做過沒有。
+name: 運送蜂蜜
+repeat: true
+levels: [26, 40]  # 只有接的時候看等級，領箱子和交貨都不看
+script: npc/re/quests/eden/26-40.txt
+more_scripts: [npc/re/quests/eden/eden_common.txt]
+quest_ids: [8272]
+join: true
+exp: [1000, 0]
+reward: [{item: 569, count: 100}]
+# 三個運送任務用同一種箱子（6218），一次只能帶一個。箱子不能丟、賣、存倉，收件人只看自己的任務在不在、有沒有箱子。
+# 所以身上有上次剩下的箱子也能直接送，不必先找迪信快遞員。
+steps:
+- when: {quest: 8272, has: {6218: 1}}
+  do: talk
+  npc: {map: prt_fild03, x: 30, y: 254}
+  nearest_town: prt_fild03
+  needs_room: {slots: 1, weight: 350}
+  answers:
+  - {zh: 蜂蜜在這裡。, en: Here is the Honey.}
+  gives: [{item: 569, count: 100}]
+  next: {no_quest: true}
+  source: 26-40.txt:333-396
+- when: {quest: 8272}
+  do: talk
+  npc: {map: moc_ruins, x: 173, y: 55}  # 迪信快遞員
+  nearest_town: moc_ruins
+  needs_room: {slots: 1, weight: 350}
+  answers:
+  - {zh: 我接了運送任務。, en: I've got a Delivery Mission.}
+  - {zh: 運送蜂蜜。, en: Deliver Honey.}
+  gives: [{item: 6218, count: 1}]
+  next: {quest: 8272, has: {6218: 1}}
+  source: 26-40.txt:184-266
+- when: {no_quest: true}
+  do: talk
+  npc: {map: moc_para01, x: 38, y: 38}  # 看板在大廳，不用進成員房間
+  nearest_town: prontera
+  answers:
+  - {zh: 運送任務, en: Delivery Mission}
+  - {zh: 運送蜂蜜, en: Deliver Honey}
+  - {zh: 好，我接受。, en: "Yes, I will accept it."}
+  next: {quest: 8272}
+  source: 26-40.txt:19-101

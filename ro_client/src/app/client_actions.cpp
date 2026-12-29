@@ -1,8 +1,8 @@
 // ClientApp helpers that act for the player: window context, typed commands, shop, NPC, skills.
 // Moved out of main.cpp run() (refactor stages A and D).
 #include "app/client_app.hpp"
+#include "locale/server_words.hpp"
 #include "app/client_game_api.hpp"
-#include "ro/data_files.hpp"
 #include "windows/standing_resurrection.hpp"
 #include "world/look_to.hpp" // sit-turn
 #include "world/target_snap.hpp"
@@ -26,6 +26,7 @@ WindowContext ClientApp::window_context() {
         return info ? info->display_name : std::string{};
     };
     ctx.item_icon = [this](std::uint32_t item_id) { return icon_of(item_id); };
+    ctx.option_text = [this](int id) { return game_windows.partials.db.option(id); };
     if (online && !online->window_data.item_name) online->window_data.item_name = ctx.item_name;
     if (online) {
         // Mail and refine windows (mail_refine_windows.hpp).
@@ -251,6 +252,10 @@ WindowContext ClientApp::window_context() {
     }
     if (online) {
         online->world_info.self = online->self();
+        if (!online->world_info.map_title) {
+            online->world_info.map_title = [&tables = game_windows.world_info.db](const std::string& map) { return tables.map_name(map); };
+            npc_window.is_map = [&tables = game_windows.world_info.db](const std::string& code) { return tables.maps.contains(code); };
+        }
         online->world_info.zeny = online->sheet().get(ro::protocol::sp_zeny);
         online->world_info.base_level = int(online->sheet().get(ro::protocol::sp_base_level));
         online->world_info.now_ms = double(SDL_GetTicks());
@@ -287,16 +292,6 @@ WindowContext ClientApp::window_context() {
             online->companions.pets.load(table_file(options, "pet_db.tsv"));
             if (options.trace) {
                 std::cerr << "pet_db.tsv: " << online->companions.pets.job_of_egg.size() << " pets\n";
-            }
-            // twro_text.tsv beside appearance_db.json (tools/twro_text/build_twro_text.py).
-            const auto twro = table_file(options, "twro_text.tsv");
-            if (twro_text.load(twro)) {
-                online->set_twro_text(twro_text, world);
-                npc_window.translate = &twro_text;
-                // What stays English, gathered while playing (342-twro-text-all.md §8).
-                twro_text.set_missing_log(ro::data::log_file(twro, "twro_text_missing.tsv"));
-                std::cerr << "twro_text.tsv: " << twro_text.monsters() << " monsters, " << twro_text.npcs()
-                          << " NPCs, " << twro_text.dialogue_rows() << " dialogue rows\n";
             }
         }
     }
@@ -620,7 +615,7 @@ void ClientApp::send_typed(const std::string& line) {
         const auto position_of = [&](const std::string& text) -> std::optional<std::uint32_t> {
             if (const auto id = number(text)) return id;
             for (const auto& [id, position] : online->guild.positions) {
-                if (position.name == text) return id;
+                if (position.name == text || server_words::guild_position(position.name) == text) return id;
             }
             return std::nullopt;
         };
@@ -651,7 +646,7 @@ void ClientApp::send_typed(const std::string& line) {
             const auto tax = number(rest.substr(split + 1));
             const auto found = id ? online->guild.positions.find(*id) : online->guild.positions.end();
             if (found == online->guild.positions.end() || !tax || *tax > 50) {
-                online->chat_lines.push_back({"用法：/gposright 編號 ies 稅率（0～50）", ro::Rgba{255, 120, 120, 255}});
+                online->chat_lines.push_back({"用法：/gposright 編號 權限 稅率（權限：i 邀請、e 開除、s 倉庫；稅率 0～50）", ro::Rgba{255, 120, 120, 255}});
             } else {
                 auto changed = found->second;
                 changed.mode = (rights.find('i') != std::string::npos ? ro::protocol::guild_perm_invite : 0) |
@@ -662,7 +657,7 @@ void ClientApp::send_typed(const std::string& line) {
             }
             return;
         }
-        online->chat_lines.push_back({"用法：/gpos 名字 職位、/gposname 編號 名稱、/gposright 編號 ies 稅率",
+        online->chat_lines.push_back({"用法：/gpos 名字 職位、/gposname 編號 名稱、/gposright 編號 權限 稅率",
                                       ro::Rgba{255, 120, 120, 255}});
         return;
     }

@@ -1,0 +1,44 @@
+# 王宮的每日任務之一：替東方生蠔拿四次材料，4 個榮譽之證，約一分鐘。隔天 04:00 以後可以再做。
+# 11422 是休息時間；時間過了以後第一次說話只會把它消掉，再說一次才接得到。
+name: 宴會的醬料
+levels: [100, 275]
+script: npc/re/quests/quests_16_1.txt
+quest_ids: [11421]
+after: 王宮宴會
+again: 11422
+exp: [0, 0]
+reward: [{item: 6919, count: 4}]
+steps:
+- when: {quest: 11428}
+  do: talk
+  npc: {name: 清爽的果汁, map: prt_cas, x: 303, y: 216}
+  nearest_town: prontera
+- when: {quest: 11429}
+  do: talk
+  npc: {name: 有嚼勁的果凍, map: prt_cas, x: 307, y: 196}
+  nearest_town: prontera
+- when: {quest: 11430}
+  do: talk
+  npc: {name: 閃亮的粉末, map: prt_cas, x: 338, y: 206}
+  nearest_town: prontera
+- when: {quest: 11431}
+  do: talk
+  npc: {name: 柔滑的奶油, map: prt_cas, x: 330, y: 211}
+  nearest_town: prontera
+- when: {quest: 11421}
+  do: talk
+  npc: {name: 東方生蠔, map: prt_cas, x: 319, y: 211}
+  nearest_town: prontera
+  needs_room: {slots: 3, weight: 360}
+  source: quests_16_1.txt:3183-3215
+- when: {quest: 11422, timer: over}
+  do: talk
+  npc: {name: 東方生蠔, map: prt_cas, x: 319, y: 211}
+  nearest_town: prontera
+  source: quests_16_1.txt:3246-3251
+- when: {no_quest: true}
+  do: talk
+  npc: {name: 東方生蠔, map: prt_cas, x: 319, y: 211}
+  nearest_town: prontera
+  next: {quest: 11421}
+  source: quests_16_1.txt:3225-3236

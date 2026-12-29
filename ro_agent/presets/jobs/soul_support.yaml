@@ -14,6 +14,7 @@ combat:
   max_distance: 9
   kite_when_closer_than: 3
   basic_attack_fallback: true   # 一轉只有普攻和腳技
+  sit_for_skills: [艾斯麻]    # 學會以後靠法術打怪，SP 低就坐下回，不用普攻頂著
 
 buffs:
   - skill: 凱阿希               # 二轉，被打時用 SP 回 HP
@@ -37,9 +38,17 @@ buffs:
     when_status_missing: [靈魂收割]
     only_when_safe: true
 
+  - skill: 溫暖的風             # 武器屬性，艾斯系的招和腳技都跟著變。自動挑剋目標的那一級
+    use_learned_max: true
+    sp_above: 30%
+    cooldown_sec: 3
+
   - skill: 迴旋準備             # 一轉用
     use_learned_max: true
     when_status_missing: [迴旋準備]
+  - skill: 還擊準備             # 一轉用
+    use_learned_max: true
+    when_status_missing: [還擊準備]
   - skill: 法師符             # 四轉，魔法攻擊力上升。用一張符
     use_learned_max: true
     sp_above: 30%
@@ -80,6 +89,10 @@ combo_skills:
   - skill: 迴旋踢               # 一轉，踢周圍 2 格
     use_learned_max: true
     after_skill: 迴旋準備
+    sp_above: 10%
+  - skill: 還擊踢               # 一轉，單體最痛
+    use_learned_max: true
+    after_skill: 還擊準備
     sp_above: 10%
 
 attack_skills:

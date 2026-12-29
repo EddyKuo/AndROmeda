@@ -33,7 +33,8 @@ public:
         int refine = 0;
         bool identified = true;
         std::array<std::uint32_t, 4> cards{};
-        int options = 0, grade = 0;
+        ro::protocol::ItemOptions options{};
+        int grade = 0;
     };
     struct Pick {
         enum class Part { none, frame, title, row, buy, sell, ok, cancel } part = Part::none;

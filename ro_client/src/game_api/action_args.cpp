@@ -8,7 +8,7 @@ namespace client::game_api {
 
 namespace {
 
-enum class Type { integer, text, boolean, buy_items, sell_items };
+enum class Type { integer, text, boolean, buy_items, sell_items, barter_rows };
 struct Field {
     const char* name;
     Type type;
@@ -39,6 +39,11 @@ Fields used() {
 Fields worn() {
     auto out = item(1);
     out.pop_back();
+    return out;
+}
+Fields worn_and(const Fields& more) {
+    auto out = worn();
+    out.insert(out.end(), more.begin(), more.end());
     return out;
 }
 
@@ -92,7 +97,12 @@ const std::map<std::string, Fields>& table() {
             {"shop_buy", {shop, revision, {"items", Type::buy_items}, total}},
             {"shop_sell", {shop, revision, {"items", Type::sell_items}}},
             {"shop_close", {}},
+            {"barter_buy", {shop, revision, {"rows", Type::barter_rows}, total}},
             {"repair", {target, total}},
+            {"refine_put", worn()},
+            {"refine_do", worn_and({{"material", Type::integer, 1, max_u32}, {"blessing", Type::boolean, 0, 0, true}, total})},
+            {"refine_close", {}},
+            {"card_insert", worn_and({{"cardIndex", Type::integer, 0, max_u16}, {"cardItemId", Type::integer, 1, max_u32}})},
             {"storage_put", item(max_stack)},
             {"storage_take", item(max_stack)},
             {"cart_to_storage", item(max_stack)},
@@ -136,15 +146,20 @@ std::string check_field(const Field& field, const Json& value, const std::string
         return n >= field.min && n <= field.max ? std::string{} : wrong("is out of range");
     }
     case Type::buy_items:
-    case Type::sell_items: {
+    case Type::sell_items:
+    case Type::barter_rows: {
         static const Fields buying{{"itemId", Type::integer, 1, max_u32},
                                    {"amount", Type::integer, 1, max_stack},
                                    {"unitPrice", Type::integer, 0, max_counter}};
         static const Fields selling = item(max_stack);
+        static const Fields exchanged{{"row", Type::integer, 0, max_u16},
+                                      {"itemId", Type::integer, 1, max_u32},
+                                      {"amount", Type::integer, 1, max_stack}};
+        const bool barter = field.type == Type::barter_rows;
         if (!value.is_array() || value.as_array().empty()) return wrong("must list at least one item");
         if (value.as_array().size() > 100) return wrong("lists too many items");
         for (const auto& entry : value.as_array()) {
-            auto error = check(field.type == Type::buy_items ? buying : selling, entry, "items.");
+            auto error = check(barter ? exchanged : field.type == Type::buy_items ? buying : selling, entry, barter ? "rows." : "items.");
             if (!error.empty()) return error;
         }
         return {};

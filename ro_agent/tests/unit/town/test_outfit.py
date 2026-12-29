@@ -2,24 +2,38 @@
 
 from __future__ import annotations
 
+import json
 from dataclasses import replace
 from pathlib import Path
 from types import SimpleNamespace
 from typing import Any, cast
 
 import pytest
+from smithy import goal, with_list
 from town_fakes import Town
 
 from ro_agent.behavior import combat, outfit, weapons
 from ro_agent.behavior.memory import Memory
 from ro_agent.behavior.situation import Situation
-from ro_agent.behavior.town import goods, outfitting
-from ro_agent.behavior.town.state import BUTTERFLY_WING, Trip
+from ro_agent.behavior.town import errands, goods, outfitting, storing
+from ro_agent.behavior.town.money import For
+from ro_agent.behavior.town.state import Trip
 from ro_agent.config.builds import Build
-from ro_agent.config.job_quests import read
+from ro_agent.config.gear_goals import Way
+from ro_agent.config.job_quests import Shop, read
 from ro_agent.config.profile import LoadedProfile, Resolved
 from ro_agent.engine.ports import PlanContext
-from ro_agent.engine.types import ActionKind, BagItem, Intent, Mode, RunState, SkillState, SkillTarget
+from ro_agent.engine.types import (
+    ActionKind,
+    BagItem,
+    Intent,
+    Mode,
+    RunState,
+    SkillState,
+    SkillTarget,
+    StorageState,
+)
+from ro_agent.rules.bag import BUTTERFLY_WING
 from ro_agent.rules.gear_table import GEAR
 from ro_agent.rules.job_forms import FOURTH, NORMAL, THIRD, THIRD_UPPER, UPPER, form_of
 from ro_agent.sources.mock_town import (
@@ -29,9 +43,12 @@ from ro_agent.sources.mock_town import (
     INDOORS,
     NAMES,
     PLACES,
+    QUIVER,
     WEIGHTS,
     WHITE_POTION,
     Npc,
+    Page,
+    Script,
     TownWorld,
     demo_profile,
     new_item,
@@ -42,7 +59,7 @@ KNIFE, MAIN_GAUCHE, STILETTO, GLADIUS = 1201, 1207, 1216, 1219
 SWORD, BLADE, KATANA, BASTARD = 1101, 1107, 1116, 1154
 BOW = 1701
 ROD, WAND, STAFF, AXE = 1601, 1604, 1607, 1351
-JACKET, SUIT, SUIT_1, MANTLE, CHAIN = 2303, 2305, 2306, 2307, 2314
+JACKET, SUIT, SUIT_1, MANTLE, CHAIN, PLATE = 2303, 2305, 2306, 2307, 2314, 2316
 GUARD, BUCKLER, SANDALS, BOOTS = 2101, 2103, 2401, 2405
 SWORDMAN, MAGE, ARCHER, MERCHANT, THIEF, KNIGHT, ASSASSIN = 1, 2, 3, 5, 6, 7, 12
 RUNE_KNIGHT, DRAGON_KNIGHT = 4060, 4252
@@ -54,6 +71,7 @@ ARMOURY = f"{INDOORS} 172 130"
 CATALOG = {
     **{
         BOW: "弓",
+        1713: "亞伯雷弓",
         KNIFE: "短刀",
         MAIN_GAUCHE: "短劍",
         STILETTO: "尖銳短劍",
@@ -73,10 +91,12 @@ CATALOG = {
         JACKET: "夾克",
         SUIT: "冒險衣",
     },
+    **{15009: "伊甸園制服I", 15010: "伊甸園制服Ⅱ", 2456: "伊甸園短靴I", 2457: "伊甸園短靴 Ⅱ", 15031: "伊甸園 制服Ⅳ"},
     **{
         SUIT_1: "冒險衣1",
         MANTLE: "斗篷",
         CHAIN: "鎖子甲",
+        PLATE: "鎧甲",
         GUARD: "盾牌",
         BUCKLER: "圓盾",
         SANDALS: "涼鞋",
@@ -105,8 +125,8 @@ def known(monkeypatch: pytest.MonkeyPatch) -> None:
 def gear(index: int, item_id: int, on: bool = False, **more: Any) -> BagItem:
     slots = GEAR[item_id].slots
     # The cards and the like of a plain thing.
-    made = replace(new_item(index, FALCHION, 1), item_id=item_id, fingerprint=f"{item_id}-{index}", wear_slots=slots)
-    return replace(made, name=CATALOG[item_id], equipped=on, equip_slots=slots if on else 0, **more)
+    made = replace(new_item(index, FALCHION, 1), item_id=item_id, fingerprint=f"{item_id}-{index}", fits_in=slots)
+    return replace(made, name=CATALOG[item_id], equipped=on, worn_in=slots if on else 0, **more)
 
 
 def skill(skill_id: int, level: int) -> SkillState:
@@ -181,6 +201,24 @@ async def test_better_armour_goes_on() -> None:
     assert await worn(gear(61, SANDALS), gear(62, SUIT), gear(63, GUARD), gear(64, KNIFE)) == {
         *(SANDALS, SUIT, GUARD, KNIFE)
     }
+
+
+async def test_the_next_gear_of_the_eden_group_goes_on_over_the_one_before() -> None:
+    first, second, boots, better = 15009, 15010, 2456, 2457
+    found = (gear(60, first, True), gear(61, second), gear(62, boots, True), gear(63, better))
+    assert await worn(*found, base_level=45) == {second, better}
+    # And never back again.
+    assert await worn(gear(60, first), gear(61, second, True), base_level=45) == {second}
+
+
+async def test_what_was_enchanted_goes_on_again() -> None:
+    """Seen live: the armour of the Eden Group came back from its enchantment into the bag, and stayed there."""
+    assert await worn(gear(60, 15031, cards=(0, 0, 4787, 4702)), base_level=90) == {15031}
+    assert await worn(gear(60, 15031, True, cards=(0, 0, 4787, 4702)), gear(61, SUIT_1), base_level=90) == {15031}
+    chains = json.loads((PRESETS / "eden_quests.json").read_text("utf-8"))["quests"]
+    advanced = [set(row["keep"]) for row in chains if "高階訓練" in row["name"]]
+    # The hat is not among them, and the ice cave has things to hand over as well.
+    assert advanced and all(outfit.ENCHANTABLE < kept for kept in advanced)
 
 
 async def test_what_makes_armour_better() -> None:
@@ -302,7 +340,7 @@ async def test_the_shield_stays_on_for_a_weapon_for_both_hands() -> None:
 
 
 def necklace(index: int, **more: Any) -> BagItem:
-    made = replace(new_item(index, FALCHION, 1), item_id=NECKLACE, fingerprint=f"necklace-{index}", wear_slots=136)
+    made = replace(new_item(index, FALCHION, 1), item_id=NECKLACE, fingerprint=f"necklace-{index}", fits_in=136)
     return replace(made, name="沙漏項鍊", category="equipment", **more)
 
 
@@ -312,9 +350,9 @@ async def test_what_the_quest_for_the_fourth_job_gives_is_worn(monkeypatch: pyte
     assert await worn(necklace(60), base_level=200) == {NECKLACE}
     # Too early, and both places taken: what is there may be worth more.
     assert await worn(necklace(60), base_level=199) == set()
-    rings = [replace(necklace(61 + n), item_id=2601, equipped=True, equip_slots=bit) for n, bit in enumerate((8, 128))]
+    rings = [replace(necklace(61 + n), item_id=2601, equipped=True, worn_in=bit) for n, bit in enumerate((8, 128))]
     assert await worn(*rings, necklace(60), base_level=200) == {2601}
-    one = replace(necklace(61), item_id=2601, equipped=True, equip_slots=8)
+    one = replace(necklace(61), item_id=2601, equipped=True, worn_in=8)
     assert NECKLACE in await worn(one, necklace(60), base_level=200)
 
 
@@ -362,6 +400,43 @@ async def test_what_lies_in_the_storage_is_fetched_when_the_level_is_there() -> 
 
     town = await hunt(change, profile())
     assert GLADIUS in on(town)
+
+
+@pytest.mark.parametrize(("weight", "armour"), [(1_000, True), (55_000, False)])
+async def test_one_thing_in_the_storage_does_not_hide_the_others(weight: int, armour: bool) -> None:
+    """Seen live: a Ranger took his bow out, and a worse one was then the best of what lay there. On the next visit the
+    armour was too heavy. So he hunted without armour, shoes and cloak from level 99 to 170."""
+
+    def change(world: TownWorld) -> None:
+        world_with(gear(60, KNIFE, on=True), base_level=40)(world)
+        world.stored += [gear(90, GLADIUS), gear(91, STILETTO), gear(92, BOOTS)]
+        world.stored.append(gear(93, SUIT_1, unit_weight=weight))
+
+    town = await hunt(change, profile())
+    assert on(town) >= {GLADIUS, BOOTS} and (SUIT_1 in on(town)) is armour, town.why
+    assert STILETTO in [item.item_id for item in town.world.stored]
+
+
+async def test_what_only_the_new_job_can_use_is_fetched_after_the_guild() -> None:
+    """Seen live: a high novice went to the storage and then to the guild. The bow lay there, so none was bought either,
+    and the archer hunted with a dagger from level 10 to 59."""
+
+    def guild(world: TownWorld) -> Script:
+        world.me = replace(world.me, job_id=SWORDMAN, job_level=1)
+        yield Page("close", "恭喜！")
+
+    def change(world: TownWorld) -> None:
+        # The other gladius is what brings it to the storage before.
+        world_with(gear(60, KNIFE, on=True), gear(61, GLADIUS), job_id=0, base_level=12, job_level=10)(world)
+        world.skills = [skill(1, 9)]
+        world.stored.append(gear(90, CHAIN))
+        world.npcs.append(Npc(601, "劍士公會服務人員", INDOORS, (74, 172), guild))
+
+    town = await Town(change, profile=profile(job_change=[{"to": "劍士", "npc": f"{INDOORS} 74 172"}])).begin()
+    await town.until(lambda: town.world.me.job_id == SWORDMAN)
+    assert town.did(ActionKind.STORAGE_PUT) and CHAIN not in on(town), "it was there, and could not use it yet"
+    await town.until(lambda: town.world.me.map == FIELD)
+    assert CHAIN in on(town), town.why
 
 
 # --- buying -----------------------------------------------------------------------------------------
@@ -511,13 +586,24 @@ async def test_the_savings_for_the_quest_stay(savings: int, bought: bool) -> Non
 @pytest.mark.parametrize(("price", "bought"), [(40_000, True), (150_000, False)])
 async def test_a_weapon_that_earns_its_price_is_bought_out_of_the_savings(level: int, price: int, bought: bool) -> None:
     """Seen live: a priest of level 99 went for the 1,285,000 Zeny of the rebirth with the hammer of a novice."""
-    quests, sold = read(PRESETS), {BLADE: price, BUCKLER: 100}
+    quests, sold = read(PRESETS), {BLADE: price, BUCKLER: 40_000}
     plan = profile(sold=sold, job_change=[{"to": "騎士"}])
     plan = replace(plan, job_quests={"騎士": replace(quests["騎士"], zeny=1_285_000)})
     change = world_with(gear(60, SWORD, on=True), sold=sold, zeny=RICH, job_id=SWORDMAN, job_level=level)
     town = await hunt(change, plan)
     asked = ids(town, ActionKind.SHOP_BUY)
     assert (BLADE in asked) is bought and BUCKLER not in asked
+
+
+@pytest.mark.parametrize("level", [20, 50])
+@pytest.mark.parametrize(("price", "bought"), [(30_000, True), (40_000, False)])
+async def test_a_little_of_the_savings_goes_where_nothing_is_worn(level: int, price: int, bought: bool) -> None:
+    """Seen live: a knight earned the 1,285,000 Zeny of the rebirth for hours without any body armour."""
+    plan = profile(sold={BUCKLER: price}, job_change=[{"to": "騎士"}])
+    plan = replace(plan, job_quests={"騎士": replace(read(PRESETS)["騎士"], zeny=1_285_000)})
+    change = world_with(gear(60, SWORD, on=True), sold={BUCKLER: price}, zeny=RICH, job_id=SWORDMAN, job_level=level)
+    town = await hunt(change, plan)
+    assert (BUCKLER in ids(town, ActionKind.SHOP_BUY)) is bought
 
 
 @pytest.mark.parametrize(("level", "armed", "buys"), [(49, True, True), (50, True, False), (50, False, True)])
@@ -629,7 +715,7 @@ def test_a_weapon_that_a_monster_took_off_is_kept_and_put_on_later() -> None:
     assert weapons.hold_one(stripped) is None and outfit.best(stripped, stripped.frame.bag) is None
     assert isinstance(weapons.hold_one(free), Intent)
     stripped.memory.refusals[f"equip:{KNIFE}"] = (3, "")
-    assert KNIFE not in {move.item.item_id for move in goods.to_store(stripped)}
+    assert KNIFE not in {move.item.item_id for move in storing.to_store(stripped)}
 
 
 def test_a_dealer_who_was_not_there_is_not_looked_for_on_every_trip() -> None:
@@ -638,9 +724,9 @@ def test_a_dealer_who_was_not_there_is_not_looked_for_on_every_trip() -> None:
     frame = Town(world_with(zeny=RICH, map="prontera", base_level=60), profile=plan).world.frame(1)
     s = Situation(PlanContext(frame, plan, (), Mode.ACTIVE), Memory(), (), None, True)
     assert outfitting.choice(s) is not None
-    s.memory.town.shut[ARMOURY] = s.now + 1
+    s.memory.town.shut.put_off(ARMOURY, until_ms=s.now + 1)
     assert outfitting.choice(s) is None
-    s.memory.town.shut[ARMOURY] = s.now
+    s.memory.town.shut.put_off(ARMOURY, until_ms=s.now)
     assert outfitting.choice(s) is not None
 
 
@@ -688,6 +774,55 @@ def test_an_archer_with_a_knife_buys_the_bow_however_weak_it_is() -> None:
     assert offer is not None and offer.item_id == BOW
 
 
+@pytest.mark.parametrize("already", [0, 1])
+def test_an_empty_hand_is_filled_before_the_coat_of_the_list(already: int) -> None:
+    """Seen live: a gunslinger without a gun bought coat, shoes and cloak of the list, had used up what a trip may buy,
+    and stood at the sea with 2,000 bullets and nothing to shoot them with."""
+    shop = Shop(map=INDOORS, x=172, y=130, price=22_000, town="prontera", near=("prontera",))
+    sold = {SWORD: 100, BLADE: 2_000, CHAIN: 22_000}
+    plan = profile(sold=sold, town_service={"save_map": "prontera"})
+    listed = with_list(plan, goal(CHAIN, 1, Way(kind="buy", zeny=22_000, shops=(shop,))))
+
+    def buys(*bag: BagItem) -> int | None:
+        change = world_with(*bag, zeny=RICH, map="prontera", job_id=KNIGHT, base_level=60)
+        memory = Memory()
+        memory.town.wardrobe, memory.town.trip = (), Trip("gear", "", 0)
+        memory.town.trip.outfits = already
+        frame = Town(change, profile=listed).world.frame(1)
+        offer = outfitting.choice(Situation(PlanContext(frame, listed, (), Mode.ACTIVE), memory, (), None, True))
+        return None if offer is None else offer.item_id
+
+    assert buys() == BLADE
+    assert buys(gear(60, BLADE, on=True)) == CHAIN
+
+
+@pytest.mark.parametrize(
+    ("limit", "takes"),
+    [
+        ({}, 60_000),
+        ({"goal": {"max_zeny_spent": 5_000}}, 1_000),
+        ({"goal": {"max_zeny_spent": 900}}, None),
+        # With the goal reached only the rest is spent, but a bow there must be.
+        ({"goal": {"zeny": 95_000}}, 1_000),
+        ({"goal": {"zeny": 100_000}}, 1_000),
+        ({"town_service": {"min_zeny_reserve": 90_000}}, 1_000),
+    ],
+)
+def test_the_bow_stays_within_the_players_limits(limit: dict[str, Any], takes: int | None) -> None:
+    """With 5,000 for the whole run a bow for 60,000 was bought."""
+    sold = {BOW: 1_000, 1713: 60_000}
+    knife = gear(60, MAIN_GAUCHE, on=True)
+    change = world_with(knife, sold=sold, zeny=100_000, job_id=ARCHER, base_level=60, attack_range=1)
+    plan = profile(sold=sold, combat={"auto_ammo": [1750]}, **limit)
+    frame, memory = Town(change, profile=plan).world.frame(1), Memory()
+    memory.town.wardrobe = ()
+    s = Situation(PlanContext(frame, plan, (), Mode.ACTIVE), memory, (), None, True)
+    offer = outfitting.choice(s)
+    assert s.no_bow and (None if offer is None else offer.price) == takes
+    memory.town.allowance = 800
+    assert goods.budget(s, For.BOW) <= 800
+
+
 @pytest.mark.parametrize(("zeny", "buys"), [(1_259, True), (300, False)])
 def test_the_bow_comes_before_the_arrows(zeny: int, buys: bool) -> None:
     """Seen live: the guild gives none to who has been reborn. One put its last 1,259 Zeny into arrows, could not put
@@ -702,12 +837,50 @@ def test_the_bow_comes_before_the_arrows(zeny: int, buys: bool) -> None:
     s = Situation(PlanContext(frame, plan, (), Mode.ACTIVE), memory, (), None, True)
     offer = outfitting.choice(s)
     assert (offer is not None and offer.item_id == BOW) is buys
-    assert not outfitting._lacks_something(s) and 1750 not in {item_id for item_id, *_ in goods.to_buy(s)}
+    assert not outfitting.lacks_something(s) and 1750 not in {item_id for item_id, *_ in goods.to_buy(s)}
     assert s.no_bow and s.by_hand and s.broke is not buys
     assert not combat.out_of_ammo(s) and combat.ammo(s) is None
     bag = (*frame.bag, gear(61, BOW))
     s = Situation(PlanContext(replace(frame, bag=bag), plan, (), Mode.ACTIVE), memory, (), None, True)
     assert not s.no_bow and 1750 in {item_id for item_id, *_ in goods.to_buy(s)}
+
+
+SEARCHED = StorageState(True, "personal", 1, 600, (gear(5, PLATE),))
+
+
+@pytest.mark.parametrize(
+    ("kind", "seen"), [("personal", True), (None, True), ("guild", False)], ids=["personal", "unknown", "guild"]
+)
+def test_the_gear_in_the_storage_is_that_of_our_own(kind: str | None, seen: bool) -> None:
+    memory = Memory()
+    memory.town._see_storage(replace(SEARCHED, kind=kind))
+    assert (memory.town.wardrobe is not None) is seen
+
+
+def test_what_the_player_took_out_during_a_stop_is_not_one_of_two() -> None:
+    """The list of the storage was kept over the stop, so the same coat in the bag was thought to be a second one."""
+    coat = gear(60, PLATE)
+    plan = profile()
+    change = world_with(coat, job_id=SWORDMAN, base_level=GEAR[PLATE].level - 1)
+    frame, memory = Town(change, profile=plan).world.frame(1), Memory()
+    s = Situation(PlanContext(frame, plan, (), Mode.ACTIVE), memory, (), None, True)
+    memory.town._see_storage(SEARCHED)
+    assert outfit.why_kept(s, coat) is None, "one of the two is enough"
+    memory.town.reset("stop", errands.LASTING)
+    assert memory.town.wardrobe is None and outfit.why_kept(s, coat) is not None
+
+
+def test_what_was_seen_of_the_storage_is_forgotten_when_the_player_stops_it() -> None:
+    """Else a way to town for things that the player has taken out, or bought and sold, meanwhile."""
+    town, fresh = Memory().town, Memory().town
+    town._see_storage(replace(SEARCHED, items=(gear(5, PLATE, identified=False), new_item(6, QUIVER, 2))))
+    town.unsold, town.traded = {"5-odd"}, {PLATE}
+    seen = ("stored", "wardrobe", "dusty", "quivers", "unsold", "traded")
+    assert all(getattr(town, name) != getattr(fresh, name) for name in seen)
+    town.reset("pause", errands.LASTING)
+    assert all(getattr(town, name) != getattr(fresh, name) for name in seen), "a pause is none"
+    town.reset("stop", errands.LASTING)
+    assert {name: getattr(town, name) for name in seen} == {name: getattr(fresh, name) for name in seen}
 
 
 def test_instruments_are_for_bards_and_whips_for_dancers() -> None:
@@ -727,7 +900,7 @@ async def test_what_the_high_maps_drop_is_worn_by_whom_it_is_for() -> None:
     assert await worn(held, better, job_id=RUNE_KNIGHT, base_level=200) == {KATANA}, "for fourth jobs only"
     # What dropped has options, and gives way to something better all the same.
     about = {"job_id": DRAGON_KNIGHT, "base_level": 200}
-    assert await worn(replace(better, equipped=True, equip_slots=34), gear(62, FORCE), **about) == {FORCE}
+    assert await worn(replace(better, equipped=True, worn_in=34), gear(62, FORCE), **about) == {FORCE}
 
 
 def test_the_forms_of_the_jobs() -> None:
@@ -735,3 +908,21 @@ def test_the_forms_of_the_jobs() -> None:
     assert form_of(4054) == form_of(4239) == THIRD and form_of(4008) == UPPER
     assert form_of(KNIGHT) == form_of(4211) == form_of(4215) == NORMAL
     assert max(row.weapon_level for row in GEAR.values()) < len(outfit.REFINEMENT)
+
+
+@pytest.mark.parametrize("skills", [(524,), (3009, 524)])
+@pytest.mark.parametrize("found", [13066, 13332])
+def test_a_ninja_takes_the_stronger_of_dagger_and_huuma(skills: tuple[int, ...], found: int) -> None:
+    """Kunai (524) fly from any weapon. One skill of the plan that wants a huuma shuriken (3009) must not make a dagger
+    useless."""
+    plan = profile(attack_skills=[{"skill": number} for number in skills])
+    new = replace(gear(61, KNIFE), item_id=found, name="新的", fingerprint="new", fits_in=GEAR[found].slots)
+
+    def change(world: TownWorld) -> None:
+        world_with(gear(60, KNIFE, on=True), new, job_id=4211, base_level=101)(world)
+        world.skills = [SkillState(number, 5, SkillTarget.ENEMY, sp_cost=10, range_cells=9) for number in skills]
+
+    frame = Town(change, profile=plan).world.frame(1)
+    s = Situation(PlanContext(frame, plan, (), Mode.ACTIVE), Memory(), (), None, True)
+    best = outfit.best(s, s.frame.bag)
+    assert best is not None and best[0].item_id == found

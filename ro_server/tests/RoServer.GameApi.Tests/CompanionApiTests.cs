@@ -21,9 +21,14 @@ public sealed class CompanionApiTests
     [InlineData("Homunculus.GainExp",     "YYY.YY.YY")]
     [InlineData("Homunculus.SetIntimacy", "YYY.YY.YY")]
     [InlineData("Homunculus.SetHunger",   "YYY.YY.YY")]
+    [InlineData("Homunculus.AddIntimacy", "YYY.YY.YY")]
     [InlineData("Mercenary.Get",          "YYYYYYYYY")]
     [InlineData("Mercenary.Create",       "YYY.YY.YY")]
     [InlineData("Mercenary.Dismiss",      "YYY.YY.YY")]
+    [InlineData("Mercenary.Heal",         "YYY.YY.YY")]
+    [InlineData("Unit.GetElemental",      "YYYYYYYYY")]
+    [InlineData("Unit.OpenCookingList",   "YYY.YY.YY")]
+    [InlineData("Guild.GiveExp",          "YYY.YY.YY")]
     public void Permissions_(string op, string expected)
     {
         var actual = new string(PermissionTests.Callers.Select(c => Permissions.Allowed(c, op) ? 'Y' : '.').ToArray());
@@ -51,6 +56,30 @@ public sealed class CompanionApiTests
         Assert.Equal(ResultCode.InvalidArgument, w.Api.Mercenary.Create(ctx, ArcherMerc01, 0).Code);
         Assert.Equal(ResultCode.NotFound, w.Api.Mercenary.Dismiss(ctx, 2).Code);
         Assert.Equal(ResultCode.InvalidArgument, w.Api.Mercenary.Dismiss(ctx, 4).Code);
+    }
+
+    /// <summary>The operations behind the items' commands addhomintimacy, mercenary_heal, geteleminfo and guildgetexp.</summary>
+    [Fact]
+    public void WhatTheCompanionsItemsDo()
+    {
+        using var w = new TestWorld();
+        var p = w.AddPlayer("HomItems");
+        var ctx = TestWorld.Npc(p);
+        Assert.Equal(ResultCode.NotFound, w.Api.Homunculus.AddIntimacy(ctx, 100).Code);
+        Assert.Equal(ResultCode.NotFound, w.Api.Mercenary.Heal(ctx, 1000, 0).Code);
+        Assert.Equal(ResultCode.NotFound, w.Api.Unit.GetElemental(ctx, p.CharId).Code);
+        Assert.Equal(ResultCode.InvalidArgument, w.Api.Guild.GiveExp(ctx, 0).Code);
+        Assert.Equal(ResultCode.NotFound, w.Api.Guild.GiveExp(ctx, 1_000_000).Code);
+        Assert.True(w.Api.Homunculus.Create(ctx, Lif).Ok);
+        Assert.True(w.Api.Homunculus.SetIntimacy(ctx, 500).Ok);
+        Assert.True(w.Api.Homunculus.AddIntimacy(ctx, 100).Ok);
+        Assert.Equal(50_100, p.Homun!.Intimacy);
+        Assert.True(w.Api.Homunculus.AddIntimacy(ctx, -60_000).Ok);
+        Assert.Equal(0, p.Homun!.Intimacy);
+        Assert.True(w.Api.Mercenary.Create(ctx, ArcherMerc01, 60_000).Ok);
+        p.Merc!.SetVitals(10, 5);
+        Assert.True(w.Api.Mercenary.Heal(ctx, 50, 5).Ok);
+        Assert.Equal((60, 10), (p.Merc.Hp, p.Merc.Sp));
     }
 
     [Fact]

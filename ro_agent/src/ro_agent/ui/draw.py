@@ -68,8 +68,8 @@ def pack(items: Iterable[Content], width: int, gap: int = 2) -> Content:
     return Content.assemble(*result)
 
 
-#: A word of Latin letters with the spaces after it, or one Chinese character with what may not begin a line.
-_PIECE = re.compile(r"[!-~]+ *|.[，。、；：？！）」』…]* *")
+#: A word of Latin letters with the spaces after it, or one Chinese character; with what may not end or begin a line.
+_PIECE = re.compile(r"[（「『【［]*(?:[!-~]+|.)[，。、；：？！）」』】］…]* *")
 
 
 def wrap(text: str, width: int) -> list[str]:
@@ -89,6 +89,12 @@ def wrap(text: str, width: int) -> list[str]:
         found[-1] += piece
         used += cell_len(piece)
     return found
+
+
+def warning(name: str, style: str, text: str, width: int) -> Content:
+    """A name and what it is about, folded in its own column."""
+    first, *more = wrap(text, max(20, width - cell_len(name)))
+    return rows([Content.assemble((name, style), first), *(Content(" " * cell_len(name) + line) for line in more)])
 
 
 def spread(left: Content, right: Content, width: int) -> Content:

@@ -1,7 +1,7 @@
 // Experience, level ups and the death penalty. Ported from rathena
 // src/map/pc.cpp (commit 1c33058), GPL-3.0: pc_checkbaselevelup 8244-8304,
 // pc_baselevelchanged 8306-8315, pc_checkjoblevelup 8317-8357, pc_calcexp
-// 8366-8423 (pk_mode part only), pc_gainexp 8452-8535, pc_lostexp 8541-8565,
+// 8366-8423 (without VIP), pc_gainexp 8452-8535, pc_lostexp 8541-8565,
 // pc_maxbaselv/pc_maxjoblv/pc_is_maxbaselv/pc_is_maxjoblv 8579-8621,
 // pc_nextbaseexp 8640, pc_nextjobexp 8666, and the exp/zeny penalty block of
 // pc_dead 9999-10057. Packets as in clif.cpp clif_updatestatus (SP_BASEEXP..
@@ -9,13 +9,9 @@
 // clif_displayexp 18976-19004 (ZC_NOTIFY_EXP2) and clif_misceffect 4366
 // (ZC_NOTIFY_EFFECT, NOTIFYEFFECT_BASE_LEVEL_UP 0 / JOB_LEVEL_UP 1, clif.hpp:806).
 //
-// Left out: card/item exp bonuses (expaddrace/expaddclass), SC_EXPBOOST and other
-// status-change bonuses, VIP rates, the pvp/noexp map flags,
-// @showexp chat line (pc_gainexp_disp), pet level update, Super Novice /
-// Taekwon level-up buffs, SG_DEVIL, party level-up notice (level-up achievements: the Player.BaseLevelUp /
-// JobLevelUp events, Host/M5Setup.cs),
-// quest info refresh, sc.cant.deathpenalty (only SC_PROTECTEXP is checked) and the
-// noexppenalty/nozenypenalty/gvg map flags.
+// Level-up achievements: the Player.BaseLevelUp / JobLevelUp events (Host/M5Setup.cs).
+//
+// Left out: VIP rates, sc.cant.deathpenalty of other statuses than SC_PROTECTEXP.
 using RoServer.Core.Data;
 using RoServer.Core.Items;
 using RoServer.Core.Units;
@@ -30,6 +26,7 @@ public static class Experience
     public const long MaxLevelBaseExp = 99_999_999;      // const.hpp:73
     public const long MaxLevelJobExp = 999_999_999;      // const.hpp:75
     public const ushort SpTraitPoint = 231;              // map.hpp:532
+    private const int ScExpBoost = 257, ScJexpBoost = 292, ScPeriodPlusExp2nd = 949; // status.hpp sc_type
     public const int ItemIdNewInsurance = 6413;          // itemdb.hpp:87
     private const long MapIdNovice = 0x0;                // map.hpp:108
 
@@ -84,8 +81,7 @@ public static class Experience
 
         if ((expFlag & GainFlag.Param) == 0)
         {
-            // pc_calcexp: bExpAddRace / bExpAddClass of the monster (pc.cpp:8370-8380) and the pk_mode bonus; the status bonuses
-            // (SC_EXPBOOST ...) are not ported
+            // pc_calcexp: bExpAddRace / bExpAddClass of the monster (pc.cpp:8370-8380), the pk_mode bonus and the status bonuses
             var bonus = 0;
             if (srcMob is not null)
             {
@@ -98,11 +94,13 @@ public static class Experience
                 bonus += b.ExpAddClass[BonusDims.ClassAll];
             }
             if (srcLevel is { } lv && bc.Get("pk_mode", 0) != 0 && lv - p.Character.BaseLevel >= 20) bonus += 15;
-            if (bonus != 0)
-            {
-                if (baseExp != 0) baseExp = (long)Math.Clamp(baseExp + baseExp * (bonus / 100.0), 1, MaxExp);
-                if (jobExp != 0) jobExp = (long)Math.Clamp(jobExp + jobExp * (bonus / 100.0), 1, MaxExp);
-            }
+            // Battle Manuals, for quests too (src is null there, 8392-8412). The job bonus adds to the base one, so
+            // SC_PERIOD_PLUSEXP_2ND counts twice for job exp, as in rathena.
+            var period = p.Sc.Get(ScPeriodPlusExp2nd)?.Val1 ?? 0;
+            bonus += (p.Sc.Get(ScExpBoost)?.Val1 ?? 0) + period;
+            if (baseExp != 0 && bonus != 0) baseExp = (long)Math.Clamp(baseExp + baseExp * (bonus / 100.0), 1, MaxExp);
+            bonus += (p.Sc.Get(ScJexpBoost)?.Val1 ?? 0) + period;
+            if (jobExp != 0 && bonus != 0) jobExp = (long)Math.Clamp(jobExp + jobExp * (bonus / 100.0), 1, MaxExp);
         }
 
         var c = p.Character;
@@ -182,10 +180,27 @@ public static class Experience
         EnterSequence.LongPar(p, Sp.NextBaseExp, NextBaseExp(p, data));
         StatusNotify.Recalc(p, data);
         PercentHealFull(p);
+        LevelUpBlessings(p, data);
         MiscEffect(p, 0); // NOTIFYEFFECT_BASE_LEVEL_UP
         BaseLevelChanged(p, data);
         p.Map?.RaiseEvent(new GameApi.PlayerBaseLevelUp(p.CharId, c.BaseLevel)); // pc.cpp:8293 NPCE_BASELVUP
         return true;
+    }
+
+    /// <summary>
+    /// A level-up blesses the Super Novice line for two minutes (Impositio, Suffragium, Kyrie, Magnificat, Gloria, level 1) and
+    /// the Taekwon line for ten (Blessing, Increase AGI, level 10): SCF_SUPERNOVICEANGEL and SCF_TAEKWONANGEL of status.yml.
+    /// </summary>
+    // Ported from rathena src/map/pc.cpp:8279-8292 (commit 1c33058), GPL-3.0
+    private static void LevelUpBlessings(Player p, GameData data)
+    {
+        if (p.Map is not { } map || data.Jobs.Get(p.Character.Class) is not { } job) return;
+        var novice = (job.MapId & JobDb.SecondMask) == JobDb.MapIdSuperNovice;
+        if (novice) p.AngelUsed = false; // the guardian angel saves once a level (Battle/DeathRevive.cs)
+        else if ((job.MapId & JobDb.FirstMask) != JobDb.MapIdTaekwon) return;
+        var (flag, lv, ms) = novice ? ("SuperNoviceAngel", 1, 120_000) : ("TaekwonAngel", 10, 600_000);
+        foreach (var s in data.StatusChanges.All)
+            if (s.Flags.Contains(flag)) StatusChange.ScStart1(map, p, p, s.Type, 100, lv, ms);
     }
 
     /// <summary>pc_baselevelchanged: take off gear whose maximum level is now exceeded.</summary>
@@ -231,7 +246,7 @@ public static class Experience
     }
 
     /// <summary>status_percent_heal(sd, 100, 100).</summary>
-    private static void PercentHealFull(Player p)
+    internal static void PercentHealFull(Player p)
     {
         var c = p.Character;
         if (c.Hp <= 0) return; // status_heal does not revive
@@ -278,6 +293,9 @@ public static class Experience
         var mapId = data.Jobs.Get(c.Class)?.MapId ?? 0;
         if (type == 0 || (mapId & JobDb.SecondMask) == MapIdNovice) return (0, 0);
         if (Skills.WeddingRingSkills.NoDeathPenalty(p)) return (0, 0); // sc.cant.deathpenalty: SC_PROTECTEXP (pc.cpp:10000)
+        var (world, map) = (p.Map?.World, p.Map?.Name);
+        if (world is not null && map is not null // pc.cpp:10002
+            && (world.MapFlags.On(map, MapFlags.NoExpPenalty) || Battle.WoeBattle.FlagGvg2(world, map))) return (0, 0);
 
         long basePenalty = bc.Get("death_penalty_base", 0);
         long jobPenalty = bc.Get("death_penalty_job", 0);
@@ -328,7 +346,7 @@ public static class Experience
             }
         }
 
-        if (zenyPenalty > 0)
+        if (zenyPenalty > 0 && world?.MapFlags.On(map, MapFlags.NoZenyPenalty) != true) // pc.cpp:10052
         {
             var zeny = (long)(c.Zeny * (zenyPenalty / 10000.0));
             if (zeny > 0) PayZeny(p, (int)Math.Min(zeny, c.Zeny));

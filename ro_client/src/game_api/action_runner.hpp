@@ -81,6 +81,9 @@ private:
         // Dialogs.
         std::uint64_t step = 0;
         std::string pages; // repair: what the NPC said since the last menu
+        // Refining.
+        unsigned lists = 0; // RefineNow::lists then
+        int outcome = -1;   // of ZC_ACK_ITEMREFINING; -1: not told yet
     };
 
     // Before sending; go: also send.
@@ -102,7 +105,11 @@ private:
     Started plan_shop(const Action& action, bool go);
     Started plan_buy(const Action& action, const ShopNow& shop, bool go);
     Started plan_sell(const Action& action, const ShopNow& shop, bool go);
+    Started plan_barter(const Action& action, const ShopNow& shop, bool go);
     Started plan_repair(const Action& action, bool go);
+    Started plan_refine(const Action& action, bool go);
+    Started plan_refine_try(const Action& action, const RefineNow& now, const Item& item, bool go);
+    Started plan_card(const Action& action, bool go);
     Started plan_storage(const Action& action, bool go);
     Started plan_bank(const Action& action, bool go);
     Started plan_points(const Action& action, bool go);
@@ -110,9 +117,12 @@ private:
 
     // Empty: allowed.
     [[nodiscard]] std::string busy_refusal() const;
+    [[nodiscard]] std::string held_refusal() const; // a window in which the server lets the body do nothing
     [[nodiscard]] std::string body_refusal(bool into_a_cast = false) const; // walk, hit, cast, pick up, talk
     [[nodiscard]] std::string item_refusal(const Items& where, const Json& args, const Item** found) const;
     [[nodiscard]] std::string npc_refusal(const std::string& key, std::optional<UnitNow>& npc) const;
+    [[nodiscard]] bool window_open() const; // one that keeps the character from walking and talking
+    [[nodiscard]] std::string cost_refusal(const ShopNow::Barter::Cost& cost, std::int64_t amount) const;
 
     Track& open(const Action& action);
     void finish(Track& track, Progress state, std::string reason = {}, Json result = {});
@@ -136,6 +146,7 @@ private:
     void on_party_event(Track& track, const GameEvent& event);
     void step_party(Track& track);
     void step_repair(Track& track);
+    void step_refine(Track& track);
     void step_storage(Track& track);
     void step_points(Track& track);
     void send_piece(Track& track);
@@ -165,6 +176,10 @@ inline constexpr double menu_again_ms = 600;
 [[nodiscard]] ro::GridPoint cell(int x, int y);
 [[nodiscard]] std::int64_t amount_of(const Items& items, std::uint32_t item_id);
 [[nodiscard]] int damaged_in(const Items& bag);
+// The fee for this material; nothing: not one of those in the window.
+[[nodiscard]] std::optional<std::int64_t> refine_fee(const RefineNow& now, std::uint32_t material);
+[[nodiscard]] const ShopNow::Barter* barter_row(const ShopNow& shop, const Json& line);
+inline constexpr std::uint32_t blacksmith_blessing = 6635; // rathena ITEMID_BLACKSMITH_BLESSING
 // The character's body does one of these at a time.
 [[nodiscard]] bool uses_body(const std::string& kind);
 // A Fly Wing, Butterfly Wing or their beginners' kind.

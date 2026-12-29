@@ -16,12 +16,9 @@
 // Differences on purpose:
 // - map_data.npc[] keeps the NPCs with an area first, warps before scripts, so a warp wins
 //   like rathena's "warp type sorted first"; CELL_NPC is computed from the spans.
-// - npc_event_sub queues an event while the player runs another script (npc_event_enqueue);
-//   here the event is dropped instead.
 // - The warp goes through GameWorld.WarpAsync, which runs after the current map job: the walk
 //   is stopped at once so no further step happens on the old map. It vanishes with CLR_TELEPORT
 //   instead of CLR_OUTSIGHT, and count_rewarp / pc_job_can_entermap are not checked.
-// - Hiding (pc_ishiding, SC_CAMOUFLAGE) does not exist yet, so only death blocks a warp.
 using RoServer.Core.Status;
 using RoServer.Core.Units;
 using RoServer.Core.Primitives;
@@ -100,6 +97,7 @@ public sealed partial class MapInstance
         if (Find(npc.Id) == npc) Remove(npc, VanishType.Retired);
         DelBlock(npc); // npc_remove_map: map_delblock (npc.cpp:3417), also for one never shown
         npc.Map = null;
+        TargetChanged(npc);
     }
 
     /// <summary>

@@ -6,12 +6,15 @@ from __future__ import annotations
 
 from collections.abc import Sequence
 
+from ro_agent.behavior.groups import word_for
+from ro_agent.behavior.job_quest import progress
 from ro_agent.behavior.situation import Halt, Hold, Outcome, Situation
-from ro_agent.behavior.town import departure, talk, travel
+from ro_agent.behavior.town import counter, departure, goods, stock, talk, travel
 from ro_agent.behavior.town.places import Place
 from ro_agent.config.routes import STRANDED
-from ro_agent.engine.types import ActionKind, BagItem, Priority, ShopState, Unit
+from ro_agent.engine.types import ActionKind, BagItem, ShopState, Unit
 from ro_agent.rules import far_star
+from ro_agent.rules.names import is_any
 
 # So many pieces are worth the way to the dealer: most of them bring 3 Zeny or more, which makes the fare.
 PIECES = 40
@@ -41,12 +44,17 @@ def step(s: Situation) -> Outcome:
     if not s.safe:
         return None
     if s.me.zeny >= fare:
-        return _talk(s, far_star.SAILOR, far_star.TO_IZLUDE, f"搭船到依斯魯得（{fare} Zeny）", "warper")
+        return _talk(s, far_star.SAILOR, far_star.TO_IZLUDE, f"搭船到依斯魯得（{fare:,} Zeny）", "warper")
+    if not _may_sell(s):
+        why = f"離開羅札納的船票要 {fare:,} Zeny，現在只有 {s.me.zeny or 0:,}，可是方案不准賣東西，湊不到。"
+        return Halt("no_fare", why + "請自己湊到船票，或在設定的物品（items）寫哪些可以賣，再按 F1")
     if town.voyage.selling or _pieces(s) >= PIECES + MORE * town.voyage.sales:
         town.voyage.selling = True
-        return _talk(s, far_star.DEALER, far_star.SELL, f"賣掉撿來的東西，湊 {fare} Zeny 的船票", "dealer")
+        return _talk(s, far_star.DEALER, far_star.SELL, f"賣掉撿來的東西，湊 {fare:,} Zeny 的船票", "dealer")
     if s.profile.training is None:
-        return Halt("no_fare", f"離開羅札納的船票要 {fare} Zeny，現在只有 {s.me.zeny}，請先在附近打怪賺到再按 F1")
+        return Halt(
+            "no_fare", f"離開羅札納的船票要 {fare:,} Zeny，現在只有 {s.me.zeny or 0:,}，請先在附近打怪賺到再按 F1"
+        )
     # behavior/routes takes it from here: the ground of the castaways.
     town.stranded = True
     return None
@@ -73,13 +81,32 @@ def _landed(s: Situation) -> Outcome:
     return departure.start(s, "refit", "離開羅札納了，先整備再去練功")
 
 
+def _may_sell(s: Situation) -> bool:
+    items = s.profile.settings.items
+    return s.config.town_service.auto_sell_whitelist and bool(items.default_excess != "keep" or items.sell_whitelist)
+
+
 def _pieces(s: Situation) -> int:
     return sum(item.amount for item in _goods(s))
 
 
 def _goods(s: Situation) -> list[BagItem]:
-    """The game lets nobody sell a card for us."""
-    return [i for i in s.frame.bag if i.category == "material" and not i.favorite and i.amount > 0]
+    """The game lets nobody sell a card for us. What is not named anywhere goes too, unless the player keeps all that:
+    nothing else makes the fare."""
+    items, names = s.profile.settings.items, s.profile.names
+    needed = progress.needed_later(s) | progress.keeps(s)
+    carried = {item_id for item_id, _, _ in goods.supplies(s)}
+
+    def is_kept(item: BagItem) -> bool:
+        if item.item_id in needed or stock.is_wanted(s, item.item_id):
+            return True
+        if is_any(names, "item", items.sell_whitelist, item.item_id) is True:
+            return False
+        word, _ = word_for(s, item.item_id) or (items.default_excess if items.default_excess == "keep" else "", "")
+        return item.item_id in carried or word in ("keep", "store")
+
+    plain = (i for i in s.frame.bag if i.category == "material" and not i.favorite and i.amount > 0)
+    return [item for item in plain if not is_kept(item)]
 
 
 def _talk(s: Situation, cell: tuple[int, int], wanted: Sequence[str], label: str, about: str) -> Outcome:
@@ -108,21 +135,16 @@ def _sell(s: Situation, shop: ShopState) -> Outcome:
     town = s.memory.town
     if s.waiting(ActionKind.SHOP_SELL):
         return Hold("等待賣出的結果")
-    prices = {row.index: row.price for row in shop.sell_rows}
-    items = [
-        {"index": i.index, "item_id": i.item_id, "fingerprint": i.fingerprint, "amount": i.amount}
-        for i in _goods(s)
-        if prices.get(i.index)
-    ]
+    pays = counter.offers(shop)
+    moves = [counter.Move(item, item.amount, goods.name_of(s, item)) for item in _goods(s) if pays.get(item.index)]
     if refused := town.failed(ActionKind.SHOP_SELL):
         # Something among them is not for sale: one by one, each once.
-        items = items[refused - 1 : refused]
-    if shop.mode == "sell" and len(items) <= MOST:
+        moves = moves[refused - 1 : refused]
+    if shop.mode == "sell" and len(moves) <= MOST:
         # This is the last of it. The game closes the shop after a sale.
         town.voyage.sales += town.voyage.selling
         town.voyage.selling, town.talk = False, None
-    if shop.mode != "sell" or not items:
+    if shop.mode != "sell" or not moves:
         town.failures.pop(ActionKind.SHOP_SELL, None)
-        return travel.close_windows(s)
-    args = {"shop_key": shop.shop_key, "revision": shop.revision, "items": items[:MOST]}
-    return s.intent(ActionKind.SHOP_SELL, args, Priority.SUPPORT, "賣掉撿來的東西", "湊船票", None)
+        return talk.close_windows(s)
+    return counter.sell(s, shop, moves[:MOST], "賣掉撿來的東西", "湊船票", None)

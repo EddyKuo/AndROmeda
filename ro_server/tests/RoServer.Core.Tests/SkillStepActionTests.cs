@@ -76,6 +76,96 @@ public sealed class SkillStepActionTests
     }
 
     /// <summary>
+    /// A walk that ends on somebody's cell goes on to a free one (official_cell_stack_limit) and the request goes with it:
+    /// "Execute step timer on next step instead" (unit.cpp:770-776). It was dropped, without an answer (thief, 2026-12-29:
+    /// 28 of 145 casts of Steal).
+    /// </summary>
+    [Theory]
+    [InlineData(true)]
+    [InlineData(false)]
+    public void ARequestIsKeptWhenTheWalkGoesOnToAFreeCell(bool skill)
+    {
+        var env = new SkillEnv();
+        env.Map.Random = new Lowest(); // DIR_NORTHEAST first
+        var p = KnightSkillTests.Knight(env, 10, 6, out var client);
+        var golem = env.AddMob("GOLEM", 14, 10);
+        Assert.True(env.Run(() => env.Map.RequestWalk(p, 14, 10)));
+        env.Advance(3 * p.Speed * 14 / 10 + 10); // on the last step, at the corner of it: not within range - 1
+        Assert.Equal((13, 9), (p.X, p.Y));
+        env.Run(() => { if (skill) UnitSkill.UseId(env.Map, p, golem.Id, SkillIds.SM_BASH, 5); else RoServer.Core.Battle.Combat.UnitAttack(env.Map, p, golem.Id, 1); });
+        Assert.DoesNotContain(client.Of<ZcNotifySkill>(), n => n.SkillId == SkillIds.SM_BASH);
+        env.Advance(1000);
+        Assert.Equal((15, 11), (p.X, p.Y));
+        if (skill) Assert.Contains(client.Of<ZcNotifySkill>(), n => n.SkillId == SkillIds.SM_BASH && n.TargetId == (uint)golem.Id);
+        else Assert.Contains(client.Of<ZcNotifyAct>(), a => a.SrcId == p.Id && a.TargetId == golem.Id);
+    }
+
+    /// <summary>unit.cpp:723-744: the step timer is set before the new target of the walk is looked at, also one that is the cell itself.</summary>
+    [Fact]
+    public void ARequestIsKeptWhenTheWalkIsEndedByAnotherOne()
+    {
+        var env = new SkillEnv();
+        var p = KnightSkillTests.Knight(env, 10, 10, out var client);
+        var golem = env.AddMob("GOLEM", 13, 11);
+        Assert.True(env.Run(() => env.Map.RequestWalk(p, 18, 10)));
+        env.Advance(p.Speed + 10); // on the way from (11, 10) to (12, 10)
+        Assert.True(env.Run(() => env.Map.RequestWalk(p, 12, 10))); // the cell it is just stepping on
+        Assert.False(env.Run(() => UnitSkill.UseId(env.Map, p, golem.Id, SkillIds.SM_BASH, 5))); // remembered
+        env.Advance(1000);
+        Assert.Equal((12, 10), (p.X, p.Y));
+        Assert.Contains(client.Of<ZcNotifySkill>(), n => n.SkillId == SkillIds.SM_BASH);
+    }
+
+    /// <summary>
+    /// A blow stops the walk (unit_set_walkdelay, USW_MOVE_FULL_CELL). A step that is half done is finished by
+    /// unit_walktoxy_timer, which sets the step timer (unit.cpp:1724-1729, 723-736); a request that was there when the step
+    /// began has its timer running; one made in the first half of this step is not run (rathena too).
+    /// </summary>
+    [Theory]
+    [InlineData(100, 110, 13, true)]  // asked and struck in the second half: the cell is reached, then the skill
+    [InlineData(-50, 40, 12, true)]   // asked on the step before, struck in the first half: from where he stands
+    [InlineData(20, 40, 12, false)]   // asked and struck in the first half
+    public void ARequestOutlivesTheBlowThatStopsTheWalk(int askedAt, int struckAt, int x, bool casts)
+    {
+        var env = new SkillEnv();
+        var p = KnightSkillTests.Knight(env, 10, 10, out var client);
+        Assert.Equal(150, p.Speed);
+        var golem = env.AddMob("GOLEM", x + 1, 11); // at the corner of the last cell: within range, not within range - 1
+        Assert.True(env.Run(() => env.Map.RequestWalk(p, 18, 10)));
+        env.Advance(2 * p.Speed + askedAt); // the third step, 12 to 13, begins at 2 * 150
+        Assert.False(env.Run(() => UnitSkill.UseId(env.Map, p, golem.Id, SkillIds.SM_BASH, 5)));
+        env.Advance(struckAt - askedAt);
+        env.Run(() => RoServer.Core.Battle.Combat.SetWalkDelay(env.Map, p, env.Map.Now, 1, 0));
+        Assert.False(p.IsWalking);
+        env.Advance(500);
+        Assert.Equal((x, 10), (p.X, p.Y));
+        Assert.Equal(casts, client.Of<ZcNotifySkill>().Any(n => n.SkillId == SkillIds.SM_BASH));
+    }
+
+    /// <summary>unit_blown forgets the request of a player (unit.cpp:1318-1319).</summary>
+    [Fact]
+    public void ARequestIsForgottenWhenThePlayerIsPushed()
+    {
+        var env = new SkillEnv();
+        var p = KnightSkillTests.Knight(env, 10, 10, out var client);
+        var golem = env.AddMob("GOLEM", 14, 10);
+        Assert.True(env.Run(() => env.Map.RequestWalk(p, 18, 10)));
+        env.Advance(p.Speed - 10);
+        Assert.False(env.Run(() => UnitSkill.UseId(env.Map, p, golem.Id, SkillIds.SM_BASH, 5)));
+        env.Advance(30); // on the second step: tried once, still remembered
+        env.Run(() => Knockback.UnitBlown(env.Map, p, 1, 0, 2, BlownFlag.None));
+        Assert.Equal((13, 10), (p.X, p.Y));
+        env.Advance(1500);
+        Assert.DoesNotContain(client.Of<ZcNotifySkill>(), n => n.SkillId == SkillIds.SM_BASH);
+    }
+
+    private sealed class Lowest : IRandom
+    {
+        public int Next(int maxExclusive) => 0;
+        public int Between(int min, int max) => min;
+    }
+
+    /// <summary>
     /// do_timer hands a function the tick its timer was due at (timer.cpp:374-380) and unit_walktoxy_nextcell adds the
     /// step to that, so a step that runs late does not make the whole walk late.
     /// </summary>

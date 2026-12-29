@@ -20,6 +20,8 @@ class Style:
     mastery: int = 0
     # Magic attack is what counts.
     magic: bool = False
+    # What it lives by goes with each of these kinds, so a skill that wants one of them does not decide which.
+    either: bool = False
 
 
 _ANY = ("1hSword", "Mace", "1hAxe", "Dagger")
@@ -38,7 +40,7 @@ _GUNS = (
     Style("霰彈槍", ("Shotgun",)),
     Style("格林機關槍", ("Gatling",)),
 )
-_NINJA = (Style("短劍", ("Dagger",)), Style("風魔飛鏢", ("Huuma",)))
+_NINJA = (Style("短劍", ("Dagger", "Huuma"), either=True), Style("風魔飛鏢", ("Huuma",)))
 
 # By line; the first style is for who has nothing in the hand that tells, and no skill either.
 STYLES: Final[Mapping[str, tuple[Style, ...]]] = {

@@ -3,6 +3,8 @@
 #include "locale/twro_text.hpp"
 #include "windows/world_info_db.hpp"
 
+#include "ro/protocol.hpp"
+
 #include <algorithm>
 #include <cctype>
 #include <cstdlib>
@@ -69,7 +71,7 @@ bool MapNpcs::add_row(std::string_view line) {
     const auto f = split_tabs(line);
     const auto u = [](std::string_view s) { return std::uint32_t(std::max(0, to_int(s))); };
     if (f[0] == "npc" && f.size() >= 6) {
-        maps_[std::string(f[1])].npcs.push_back({u(f[2]), u(f[3]), to_int(f[4]), std::string(f[5])});
+        maps_[std::string(f[1])].npcs.push_back({u(f[2]), u(f[3]), to_int(f[4]), ro::protocol::readable_text(std::string(f[5]))});
     } else if (f[0] == "warp" && f.size() >= 8) {
         auto& warps = maps_[std::string(f[1])].warps;
         warps.push_back({u(f[2]), u(f[3]), std::string(f[4]), to_int(f[5]), to_int(f[6]), std::string(f[7])});

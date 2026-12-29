@@ -168,13 +168,10 @@ async def test_without_the_right_nothing_is_asked(host: FakeHost) -> None:
     assert not host.asked("query.path") and not host.asked("query.los")
 
 
-async def test_routes_and_prices(host: FakeHost, link: LiveLink) -> None:
-    route = await link.queries.route("prontera", (150, 150), 500)
-    assert (route.reachable, route.zeny, route.legs) == (True, 500, 2)
-    assert (await link.queries.shop_quote("k", 3, {504: 10}))["total"] == 1000
-    host.fail("query.route", "Forbidden", "query.path")
+async def test_a_look_that_is_refused_is_told(host: FakeHost, link: LiveLink) -> None:
+    host.fail("query.path", "Forbidden", "query.path")
     with pytest.raises(IpcError) as refused:
-        await link.queries.route("prontera", (150, 150))
+        await link.queries.path((1, 1), (4, 1))
     assert refused.value.code == "Forbidden"
 
 

@@ -28,6 +28,7 @@ public sealed class JobDbTests
         var mapIds = RathenaConstants.ReadEnum(mapHpp, "enum e_mapid : uint64{", defines);
         Assert.Equal(JobDb.MapIdGunslinger, mapIds["MAPID_GUNSLINGER"]);
         Assert.Equal(JobDb.MapIdNinja, mapIds["MAPID_NINJA"]);
+        Assert.Equal(JobDb.MapIdTaekwon, mapIds["MAPID_TAEKWON"]);
         Assert.Equal(JobDb.MapIdSummoner, mapIds["MAPID_SUMMONER"]);
         Assert.Equal(JobDb.MapIdSuperNovice, mapIds["MAPID_SUPER_NOVICE"]);
         Assert.Equal(0x100000L | 0x100, mapIds["MAPID_SUPER_NOVICE"] | JobDb.JoblUpper); // expression evaluation

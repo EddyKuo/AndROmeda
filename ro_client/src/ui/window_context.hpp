@@ -1,6 +1,7 @@
 #pragma once
 
 #include "windows/mail_refine_data.hpp"
+#include "locale/fallback_names.hpp"
 #include "windows/shop_enchant_data.hpp"
 #include "windows/companion_data.hpp"
 #include "windows/equip_misc_data.hpp"
@@ -35,6 +36,8 @@ struct WindowContext {
     const std::map<std::uint16_t, ro::protocol::InventoryItem>* inventory = nullptr;
     std::function<std::string(std::uint32_t)> item_name;
     std::function<const ro::TextureImage*(std::uint32_t)> item_icon;
+    // PartialsDb::option: the text of a random option, %d for its value.
+    std::function<std::string(int)> option_text;
     // RODEX mail and the refine UI (mail_refine_data.hpp; null offline).
     MailRefineData* mail = nullptr;
     CompanionData* companions = nullptr; // companion_data.hpp (null offline)
@@ -58,7 +61,7 @@ struct WindowContext {
 
     [[nodiscard]] std::string name(std::uint32_t item_id) const {
         auto out = item_name ? item_name(item_id) : std::string{};
-        return out.empty() ? "item " + std::to_string(item_id) : out;
+        return out.empty() ? fallback_names::item(item_id) : out;
     }
     [[nodiscard]] const ro::protocol::InventoryItem* item_at(std::uint16_t index) const {
         if (!inventory) return nullptr;

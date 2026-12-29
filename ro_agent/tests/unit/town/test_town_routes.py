@@ -7,22 +7,36 @@ from pathlib import Path
 from typing import Any, cast
 
 import pytest
-from test_town_jobs import Shelf
+from test_town_jobs import Shelf, novice
 from town_fakes import Town
 
 from ro_agent.behavior import routes
 from ro_agent.behavior.job_quest import progress
-from ro_agent.behavior.memory import Memory
-from ro_agent.behavior.memory import Training as Seen
+from ro_agent.behavior.memory import Memory, TrainingMemory
+from ro_agent.behavior.planner import RulePlanner
 from ro_agent.behavior.routes import TOO_OFTEN_DRY
 from ro_agent.behavior.situation import Situation
 from ro_agent.behavior.town import goods
 from ro_agent.config.models import Supply
-from ro_agent.config.profile import LoadedProfile
+from ro_agent.config.profile import ConfigError, LoadedProfile, Problem
 from ro_agent.config.route_layer import layers
-from ro_agent.config.routes import EARNING, EASY, SAFE, STRANDED, Stage, Training, fitting, read, step_of, training
-from ro_agent.engine.ports import PlanContext
+from ro_agent.config.routes import (
+    EARNING,
+    EASY,
+    MONEY,
+    SAFE,
+    STRANDED,
+    Stage,
+    TooHard,
+    Training,
+    fitting,
+    read,
+    step_of,
+    training,
+)
+from ro_agent.engine.ports import Command, CommandKind, PlanContext
 from ro_agent.engine.types import ActionKind, Mode, RunState, SkillState, SkillTarget
+from ro_agent.rules.needs_table import AMMO
 from ro_agent.sources.mock_town import (
     ARROW,
     FIELD,
@@ -47,6 +61,10 @@ def plan(current: str | None, map_name: str = FIELD, **config: Any) -> LoadedPro
     return replace(profile, name=name, training=Training("全自動", current, jobs, {"bow": STAGES}))
 
 
+def below(levels: dict[str, int]) -> TooHard:
+    return lambda step, level: level < levels.get(step, 0)
+
+
 def grown(level: int) -> Any:
     def change(world: TownWorld) -> None:
         world.me = replace(world.me, base_level=level)
@@ -54,25 +72,48 @@ def grown(level: int) -> Any:
     return change
 
 
+def test_what_was_too_hard_in_the_last_life_says_nothing_about_this_one() -> None:
+    """After a rebirth the harder maps came one to three levels late, for the deaths of level 60."""
+    town = Town(grown(99), profile=plan("弓箭3"))
+    planner, world = town.controller._planner, town.world
+    assert isinstance(planner, RulePlanner)
+
+    def see(number: int) -> TrainingMemory:
+        planner.plan(PlanContext(world.frame(number), plan("弓箭3"), (), Mode.ACTIVE, 0, {}))
+        return planner._memory.training
+
+    known = see(1)
+    known.rests.put_off("弓箭2", until_ms=1, level=60)
+    known.costly = {"弓箭2"}
+    world.me = replace(world.me, base_level=98)
+    assert see(2).rests.of, "a level more or less is no new life"
+    world.me = replace(world.me, base_level=1)
+    known = see(3)
+    assert not known.rests.of and not known.costly
+
+
 def test_below_the_first_step_there_is_the_ground_of_the_novices() -> None:
     known = read(PRESETS)
     for route in (r for r in known if r.mode == "solo"):
         stages = training("甲", None, {1: (route,)}, known).of_job(1)
-        assert fitting(stages, 1, {}) is not None
+        assert fitting(stages, 1) is not None
         if route.steps[0].map == "prt_fild08":
             continue
         first, second = stages[:2]
-        assert first.name.endswith(EASY) and fitting(stages, 1, {second.name: 2}) == first
+        assert first.name.endswith(EASY) and fitting(stages, 1, below({second.name: 2})) == first
         found = step_of(known, first.name)
         assert found is not None and found[0] is route and found[1].map == "prt_fild08"
         assert found[1].ammo == route.steps[0].ammo
 
 
 def test_the_step_goes_by_the_level() -> None:
-    assert [fitting(STAGES, level, {}) for level in (1, 39, 40, 89)] == [STAGES[0], STAGES[0], STAGES[1], STAGES[2]]
-    assert fitting(STAGES, 90, {}) is None and fitting((), 5, {}) is None
-    assert fitting(STAGES, 61, {"弓箭3": 63}) == STAGES[1] and fitting(STAGES, 63, {"弓箭3": 63}) == STAGES[2]
-    assert fitting(STAGES, 61, {"弓箭3": 63, "弓箭2": 63}) == STAGES[0]
+    assert [fitting(STAGES, level) for level in (1, 39, 40, 89)] == [STAGES[0], STAGES[0], STAGES[1], STAGES[2]]
+    assert fitting(STAGES, 90) is None and fitting((), 5) is None
+    assert (
+        fitting(STAGES, 61, below({"弓箭3": 63})) == STAGES[1]
+        and fitting(STAGES, 63, below({"弓箭3": 63})) == STAGES[2]
+    )
+    assert fitting(STAGES, 61, below({"弓箭3": 63, "弓箭2": 63})) == STAGES[0]
 
 
 async def test_the_step_is_chosen_before_anything_else() -> None:
@@ -81,6 +122,19 @@ async def test_the_step_is_chosen_before_anything_else() -> None:
     await town.until(lambda: bool(town.sent(ActionKind.ATTACK)))
     assert town.controller.view().profile_name == "全自動＠弓箭1" and town.world.me.map == FIELD
     assert not town.sent(ActionKind.NAVIGATE), "nowhere near the map of the plan without a step"
+
+
+async def test_a_plan_that_goes_on_with_itself_after_the_job_change_is_in_use_already() -> None:
+    """Seen as another plan than 全自動＠弓箭1, it was loaded again and again, each time with a trip to town."""
+    first = plan("弓箭1", job_change=[{"to": "弓箭手", "then": "全自動"}])
+    shelf = Shelf(**{first.name: first, "全自動": plan(None)})
+
+    def archer(world: TownWorld) -> None:
+        world.me = replace(world.me, base_level=20, job_id=3)
+
+    town = await Town(archer, profile=first, loader=shelf).begin()
+    await town.until(lambda: len(town.sent(ActionKind.ATTACK)) >= 3)
+    assert not shelf.asked and town.controller.view().profile_name == first.name
 
 
 async def test_with_a_new_level_by_way_of_the_town_to_the_next_map() -> None:
@@ -110,25 +164,100 @@ async def test_no_step_for_the_level_is_told() -> None:
 async def test_a_step_that_does_not_load_is_told() -> None:
     town = await Town(grown(20), profile=plan(None), loader=Shelf()).begin()
     await town.until(lambda: False)
-    assert town.state is RunState.PAUSED and "弓箭1" in town.why
+    assert town.state is RunState.PAUSED and "甲地" in town.why
+
+
+@pytest.mark.parametrize("keeps_going", [True, False])
+async def test_an_edit_that_is_wrong_only_with_the_step_leaves_the_settings_in_use(keeps_going: bool) -> None:
+    """The plan alone was loaded instead, no step could be taken from it, and the hunt was over."""
+    more = {"safety": {"keep_going": keeps_going}}
+    here = plan("弓箭1", **more)
+    shelf = Shelf(**{here.name: here, "全自動": plan(None, **more)})
+    town = await Town(grown(20), profile=here, loader=shelf).begin()
+    await town.until(lambda: town.controller.view().stats.kills >= 3)
+    shelf.wrong[here.name] = ConfigError([Problem("「箭矢」的 min 150 比 keep 100 多")])
+    town.controller.post(Command(CommandKind.RELOAD))
+    kills = town.controller.view().stats.kills
+    await town.until(lambda: town.controller.view().stats.kills >= kills + 3)
+    view = town.controller.view()
+    assert view.profile_name == here.name and view.config_errors == ("「箭矢」的 min 150 比 keep 100 多",)
+    assert view.stats.kills >= kills + 3, town.why
 
 
 async def test_one_death_leads_to_the_step_before_and_each_one_more_for_longer() -> None:
     """Every death costs experience."""
     easier, now = plan("弓箭1", **ENDLESS), plan("弓箭2", **ENDLESS)
     town = await Town(grown(41), profile=now, loader=Shelf(**{easier.name: easier, now.name: now})).begin()
-    seen: Seen = town.controller._planner._memory.training  # type: ignore[attr-defined]
+    seen: TrainingMemory = town.controller._planner._memory.training  # type: ignore[attr-defined]
     level = 41
     for more in (1, 2, 3, 3):
         await town.until(lambda: "巡邏" in town.last.reason and town.controller.view().profile_name == now.name)
         assert (seen.stage, seen.level) == ("弓箭2", level)
         town.world.hurt_to(0)
         await town.until(lambda: town.controller.view().profile_name == easier.name)
-        assert town.world.me.map in (TOWN, "prt_in") and seen.too_hard == {"弓箭2": level + more}
+        assert town.world.me.map in (TOWN, "prt_in") and seen.rests.levels() == {"弓箭2": level + more}
         await town.until(lambda: "巡邏" in town.last.reason)
         level += more
         town.world.me = replace(town.world.me, base_level=level)
     assert ARROW and town.state is RunState.RUNNING
+
+
+@pytest.mark.parametrize(
+    ("where", "counts"), [("ground", True), ("way out", True), ("town", False), ("way home", False)]
+)
+async def test_a_death_counts_for_the_ground_or_the_way_out_to_it(where: str, counts: bool) -> None:
+    """Whoever was killed in town, or on another errand, found its ground too hard."""
+    easier, now = plan("弓箭1", **ENDLESS), plan("弓箭2", SPARE, **ENDLESS)
+    town = await Town(grown(41), profile=now, loader=Shelf(**{easier.name: easier, now.name: now})).begin()
+    memory = town.controller._planner._memory  # type: ignore[attr-defined]
+    await town.until(lambda: "巡邏" in town.last.reason and town.world.me.map == SPARE)
+    if where != "ground":
+        weight = town.world.me.weight
+        town.world.me = replace(town.world.me, weight=town.world.me.max_weight)
+        await town.until(lambda: town.world.me.map == FIELD)
+        assert memory.town.trip is not None
+        if where != "way home":
+            await town.until(lambda: town.world.me.map == TOWN)
+            town.world.me = replace(town.world.me, weight=weight)
+        if where == "way out":
+            await town.until(lambda: town.world.me.map == FIELD)
+            assert memory.town.trip.now == "back"
+    town.world.hurt_to(0)
+    for _ in range(600):
+        assert await town.controller.step()
+    seen: TrainingMemory = memory.training
+    assert town.controller.view().stats.deaths == 1 and bool(seen.rests.of) is counts, seen
+
+
+@pytest.mark.parametrize("last", [True, False])
+async def test_at_the_last_level_a_ground_is_tried_again_after_its_time(last: bool) -> None:
+    """There is no next level to wait for: each death took a ground away for good, down to that of the novices."""
+    easier, now = plan("弓箭1", **ENDLESS), plan("弓箭2", **ENDLESS)
+
+    def begins(world: TownWorld) -> None:
+        world.me = replace(world.me, base_level=45, base_exp_next=99_999_999 if last else 50_000)
+
+    town = await Town(begins, profile=now, loader=Shelf(**{easier.name: easier, now.name: now})).begin()
+
+    def hunts(name: str) -> bool:
+        return "巡邏" in town.last.reason and town.controller.view().profile_name == name
+
+    for rounds in (1, 2):
+        await town.until(lambda: hunts(now.name), 4_000)
+        town.world.hurt_to(0)
+        await town.until(lambda: hunts(easier.name), 4_000)
+        # Each time it takes as much longer.
+        town.world.now_ms += (240 * rounds - 10) * 60_000
+        town.world.bag = [replace(i, amount=900) if i.item_id == ARROW else i for i in town.world.bag]
+        for _ in range(600):
+            assert await town.controller.step()
+        assert town.controller.view().profile_name == easier.name, "too soon"
+        town.world.now_ms += 10 * 60_000
+        if not last:
+            for _ in range(600):
+                assert await town.controller.step()
+            assert town.controller.view().profile_name == easier.name, "that takes a level"
+            return
 
 
 async def test_the_map_never_changes_in_the_middle_of_a_hunt() -> None:
@@ -236,7 +365,10 @@ async def test_with_no_other_settings_to_be_had_the_old_ones_go_on(level: int) -
         kills.append(town.controller.view().stats.kills)
     assert kills[-1] - kills[3_000] > 20, town.why
     # Stood for a minute every five minutes, to wait for them.
-    assert sum(decision.reason.startswith("等待換成") for decision in town.tape.decisions) < 700
+    waits = [decision.reason for decision in town.tape.decisions if decision.reason.startswith("等待換成")]
+    assert len(waits) < 700
+    # By where it is, not by the name that the step has in our files (弓箭3).
+    assert set(waits) == ({"等待換成「丙地」"} if level == 70 else set())
 
 
 async def test_a_new_level_as_the_trip_begins_makes_one_round_of_it() -> None:
@@ -279,14 +411,34 @@ async def test_the_next_map_says_what_is_stored_and_bought(listed: bool) -> None
     assert town.world.has(JELLOPY) == 0 and len(town.did(ActionKind.SHOP_SELL)) == 1
 
 
+async def test_what_the_player_says_on_the_trip_goes_before_the_list_of_the_last_map() -> None:
+    first, second = plan("弓箭1", **ENDLESS), plan("弓箭2", SPARE, **ENDLESS)
+
+    def says(**words: Any) -> LoadedProfile:
+        items = second.settings.items.model_copy(update=words)
+        return replace(second, settings=second.settings.model_copy(update={"items": items}))
+
+    shelf = Shelf(**{second.name: says(sell_whitelist=[705])})
+    town = await Town(grown(39), profile=first, loader=shelf).begin()
+    await town.until(lambda: bool(town.sent(ActionKind.ATTACK)))
+    memory = town.controller._planner._memory.town  # type: ignore[attr-defined]
+    had = town.world.has(JELLOPY)
+    town.world.me = replace(town.world.me, base_level=40)
+    await town.until(lambda: memory.trip is not None and memory.trip.asked and JELLOPY in memory.trip.sells)
+    shelf.profiles[second.name] = says(sell_whitelist=[705], sell_others=False, default_excess="keep")
+    town.controller.post(Command(CommandKind.RELOAD))
+    await town.until(lambda: town.world.me.map == SPARE and memory.trip is None, 9_000)
+    assert town.world.has(JELLOPY) == had and not town.did(ActionKind.SHOP_SELL)
+
+
 async def test_potions_gone_within_minutes_go_one_step_back_too() -> None:
     easier, now = plan("弓箭1"), plan("弓箭2")
     town = await Town(grown(41), profile=now, loader=Shelf(**{easier.name: easier, now.name: now})).begin()
     await town.until(lambda: bool(town.sent(ActionKind.ATTACK)))
-    seen: Seen = town.controller._planner._memory.training  # type: ignore[attr-defined]
+    seen: TrainingMemory = town.controller._planner._memory.training  # type: ignore[attr-defined]
     seen.dry = TOO_OFTEN_DRY
     await town.until(lambda: town.controller.view().profile_name == easier.name)
-    assert seen.too_hard == {"弓箭2": 42} and seen.dry == 0
+    assert seen.rests.levels() == {"弓箭2": 42} and seen.dry == 0
 
 
 @pytest.mark.parametrize(("zeny", "basic", "calls"), [(0, 1, False), (90, 5, False), (90, 6, True)])
@@ -448,6 +600,29 @@ async def test_who_was_poor_goes_on_with_the_money_for_a_few_trips(monkeypatch: 
     assert town.state is RunState.RUNNING
 
 
+async def test_what_the_trip_costs_does_not_lead_back_to_where_the_money_is(monkeypatch: pytest.MonkeyPatch) -> None:
+    """Seen live: 30,230 Zeny in loot were enough to go, 19,701 after the shops were not: eight more minutes there."""
+    worth = [500]
+    monkeypatch.setattr(goods, "worth", lambda s: worth[0] if s.memory.town.trip is None else min(worth[0], 19_701))
+    name = f"弓箭{EARNING}"
+    stages = (*STAGES, Stage(0, 0, name, "斐揚洞穴"))
+
+    def of(current: str | None, where: str) -> LoadedProfile:
+        found = plan(current, where, **ENDLESS)
+        assert found.training is not None
+        return replace(found, training=replace(found.training, stages={"bow": stages}))
+
+    earner, usual = of(name, FIELD), of("弓箭3", SPARE)
+    town = await Town(
+        grown(70), profile=of(None, SPARE), loader=Shelf(**{earner.name: earner, usual.name: usual})
+    ).begin()
+    await town.until(lambda: bool(town.sent(ActionKind.ATTACK)))
+    assert town.controller.view().profile_name == earner.name
+    worth[0] = 30_230
+    await town.until(lambda: town.controller.view().profile_name == usual.name)
+    assert town.state is RunState.RUNNING
+
+
 GROUNDS = {
     "mage_fire": "pay_dun00",
     "mage_ice": "pay_dun00",
@@ -458,11 +633,22 @@ GROUNDS = {
 }
 
 
+OTHERS_FOR_MONEY = {
+    "pay_fild02", "gef_fild05", "pay_fild06", "pay_fild08", "mjolnir_01", "cmd_fild02", "ayo_dun01", "ayo_fild02",
+    "xmas_dun01", "xmas_dun02",
+}  # fmt: skip
+
+
 def test_near_morocc_there_is_a_step_for_who_cannot_pay_the_way_home() -> None:
     known = read(PRESETS)
     route = next(r for r in known if r.key == "novice")
     stages = training("甲", None, {0: (route,)}, known).of_job(0)
-    last, earner, saver = stages[-3:]
+    last, earner, saver, *others = stages[-3 - len(OTHERS_FOR_MONEY) :]
+    assert {stage.map for stage in others} == OTHERS_FOR_MONEY
+    for stage in others:
+        found = step_of(known, stage.name)
+        assert stage.name.endswith(SAFE) and found is not None and (found[0].key, found[1].map) == ("novice", stage.map)
+        assert found[1].on_foot
     paid = step_of(known, earner.name)
     assert earner.name.endswith(EARNING) and paid is not None and paid[1].map == "cmd_fild04"
     # The money goes for no wings there but a few to get away with.
@@ -473,16 +659,32 @@ def test_near_morocc_there_is_a_step_for_who_cannot_pay_the_way_home() -> None:
     priest = next(r for r in known if r.key == "acolyte_exorcist")
     safe = step_of(known, saver.name)
     assert saver.name.endswith(SAFE) and safe is not None and safe[1].map == "pay_dun00"
+    marks = tuple(MONEY)
+    alone = [stage for stage in training("甲", None, {8: (priest,)}, known).of_job(8) if stage.name.endswith(marks)]
+    assert [stage.map for stage in alone] == ["pay_dun01", "pay_dun00"], "the others have nothing for its spells"
     undead = step_of(known, f"{priest.name}{EARNING}")
     assert undead is not None and undead[1].map == "pay_dun01", "its spells are for the undead only"
     mages = {r.key: step_of(known, f"{r.name}{EARNING}") for r in known if r.key in GROUNDS}
     grounds = {key: step[1].map for key, step in mages.items() if step is not None}
     assert grounds == GROUNDS, "otters break off what mages cast, and a bard calls the way to help 輔助 as the sages do"
-    assert last.name.endswith(STRANDED) and all(fitting(stages, level, {}) != last for level in range(1, 100))
+    assert last.name.endswith(STRANDED) and all(fitting(stages, level) != last for level in range(1, 100))
     found = step_of(known, last.name)
     assert found is not None and (found[1].map, found[1].home) == ("moc_fild12", "moc_ruins")
     layer = layers(*found, follows=False)["config"]
     assert "save_map" in str(layer), "the wing that is bought there leads to Prontera"
+
+
+@pytest.mark.parametrize("end", [EARNING, SAFE])
+def test_who_saves_up_throws_no_kunai(end: str) -> None:
+    known = read(PRESETS)
+    kinds = {}
+    for key in ("ninja_throw", "ninja_throw_4th", "bow"):
+        route = next(r for r in known if r.key == key)
+        found = step_of(known, f"{route.name}{end}")
+        assert found is not None
+        kinds[key] = {AMMO.get(item) for item, _, _ in found[1].ammo}
+        assert found[1].ammo, "something to throw is left"
+    assert kinds == {"ninja_throw": {"Shuriken"}, "ninja_throw_4th": {"Shuriken"}, "bow": {"Arrow"}}
 
 
 async def test_who_is_stranded_earns_the_wing_where_it_is_and_goes_home_with_it() -> None:
@@ -720,6 +922,33 @@ async def test_a_new_job_on_the_way_changes_the_choice() -> None:
     assert town.controller.view().profile_name == right.name
 
 
+async def test_the_settings_of_the_new_job_say_what_is_stored() -> None:
+    """Seen live: 500 arrows came with the bow, the settings of the novice put them away, and with the 36 that its last
+    Zeny bought the archer went out."""
+    jobs = {0: "new", 1: "bow"}
+    stages = {"new": (Stage(1, 99, "初心者1", "甲地"),), "bow": STAGES}
+
+    def of(current: str, potions: int) -> LoadedProfile:
+        found = plan(current, job_change=[{"to": "劍士"}], **ENDLESS)
+        found.settings.items.supplies["白色藥水"] = Supply(min=0, keep=potions, buy_to=potions)
+        return replace(found, training=Training("全自動", current, jobs, stages))
+
+    def new(world: TownWorld) -> None:
+        novice()(world)
+        world.me = replace(world.me, base_level=12)
+        world._take(WHITE_POTION, world.has(WHITE_POTION))
+        world.give(WHITE_POTION, 5)
+
+    first, right = of("初心者1", 5), of("弓箭1", 15)
+    town = await Town(new, profile=first, loader=Shelf(**{right.name: right})).begin()
+    memory = town.controller._planner._memory.town  # type: ignore[attr-defined]
+    await town.until(lambda: town.world.me.job_id == 1, 9_000)
+    town.world.give(WHITE_POTION, 10)
+    await town.until(lambda: memory.trip is None and town.world.me.map == FIELD, 9_000)
+    assert town.controller.view().profile_name == right.name
+    assert WHITE_POTION not in [row["item_id"] for row in town.did(ActionKind.STORAGE_PUT)]
+
+
 @pytest.mark.parametrize(("reach", "missing"), [(1, True), (3, True), (5, False)])
 def test_who_has_a_bow_needs_no_spell(reach: int, missing: bool) -> None:
     """Seen live: an archer of Base 56 and Job 1, bow in hand, was sent to the ground of the beginners."""
@@ -730,6 +959,25 @@ def test_who_has_a_bow_needs_no_spell(reach: int, missing: bool) -> None:
         world.skills = []
 
     settings = plan("弓箭1", SPARE, combat=fight, attack_skills=[{"skill": 14}])
+    frame = Town(change, profile=settings).world.frame(1)
+    s = Situation(PlanContext(frame, settings, (), Mode.ACTIVE), Memory(), (), None, True)
+    assert s.no_spell_yet is missing
+
+
+@pytest.mark.parametrize(
+    ("job", "known", "missing"),
+    [(4046, (418, 419), False), (4046, (418,), True), (4046, (), True), (4049, (418, 419), True)],
+)
+def test_who_kicks_needs_no_spell(job: int, known: tuple[int, ...], missing: bool) -> None:
+    """Seen live: a taekwon kid on its way to the soul linker stayed with the porings from Base 22 to 83."""
+    fight = {"preferred_distance": 7, "max_distance": 9, "basic_attack_fallback": True}
+
+    def change(world: TownWorld) -> None:
+        world.me = replace(world.me, attack_range=1, job_id=job)
+        world.skills = [SkillState(skill, 1, SkillTarget.SELF, "踢") for skill in known]
+
+    kick = [{"skill": 419, "after_skill": 418}]
+    settings = plan("弓箭1", SPARE, combat=fight, attack_skills=[{"skill": 14}], combo_skills=kick)
     frame = Town(change, profile=settings).world.frame(1)
     s = Situation(PlanContext(frame, settings, (), Mode.ACTIVE), Memory(), (), None, True)
     assert s.no_spell_yet is missing

@@ -24,8 +24,9 @@ from pathlib import Path
 from typing import Any
 
 import yaml
+from agent_items import items, numbers, pays
+from agent_stamps import finish, watch
 from build_agent_bows import ROOT
-from build_agent_worth import IMPORT
 from rank_hunting_spots import body
 
 SOURCE = ROOT / "ro_agent" / "loot" / "groups.yaml"
@@ -72,25 +73,16 @@ class Known:
             cells = line.split("\t")
             if cells[0] == "item":
                 self.names[int(cells[1])] = cells[3].strip()
-        self.pays: dict[int, int] = {}
-        self.cards: set[int] = set()
-        numbers: dict[str, int] = {}
-        for file in [*(rathena / f"db/re/item_db_{kind}.yml" for kind in ("etc", "equip", "usable")), IMPORT]:
-            for item in body(file) if file.is_file() else ():
-                number = item["Id"]
-                numbers[item["AegisName"]] = number
-                if "Sell" in item or "Buy" in item or number not in self.pays:
-                    self.pays[number] = item.get("Sell", item.get("Buy", 0) // 2)
-                if (item.get("Trade") or {}).get("NoSell"):
-                    self.pays[number] = 0
-                if item.get("Type") == "Card":
-                    self.cards.add(number)
+        rows = items(rathena)
+        self.pays = {number: pays(row) for number, row in rows.items()}
+        self.cards = {number for number, row in rows.items() if row.get("Type") == "Card"}
+        ids = numbers(rows)
         self.found = {
-            numbers[drop["Item"]]
+            ids[drop["Item"]]
             for mob in body(rathena / "db/re/mob_db.yml")
             for kind in ("Drops", "MvpDrops")
             for drop in mob.get(kind) or ()
-            if drop["Item"] in numbers
+            if drop["Item"] in ids
         }
         for script in (rathena / "npc").rglob("*.txt"):
             for goods in SHOP.findall(script.read_text(encoding="utf-8", errors="replace")):
@@ -211,15 +203,16 @@ def listing(groups: list[Group], pays: Mapping[int, int]) -> str:
         rows.append(f"\n════ {title} ════")
         for group in (group for group in groups if group.store == store):
             rows += [f"\n【@{group.name}】　{len(group.items)} 種", f"  {group.about}"]
-            for why, items in group.parts:
+            for why, part in group.parts:
                 rows.append(f"\n  {why}：")
-                for item in items if store else sorted(items, key=lambda item: -pays[item.number]):
+                for item in part if store else sorted(part, key=lambda item: -pays[item.number]):
                     most = f"　最多留 {item.most}" if item.most else ""
                     rows.append(f"    {item.name}　{f'{pays[item.number]:,} z' if pays[item.number] else '不收'}{most}")
     return "\n".join(rows) + "\n"
 
 
 def main() -> int:
+    watch()
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--rathena", type=Path, required=True)
     parser.add_argument("--tables", type=Path, required=True, help="the folder with agent_catalog.tsv")
@@ -230,14 +223,8 @@ def main() -> int:
         print("\n".join(f"wrong: {line}" for line in wrong), file=sys.stderr)
         return 1
     files = {TABLE: table(groups), LIST: listing(groups, known.pays)}
-    if args.check:
-        stale = [path for path, text in files.items() if not path.is_file() or path.read_text(encoding="utf-8") != text]
-        print("\n".join(f"{path} is not up to date" for path in stale) or "up to date")
-        return 1 if stale else 0
-    for path, text in files.items():
-        path.write_text(text, encoding="utf-8", newline="\n")
-    print("\n".join(f"{'store' if group.store else 'sell '} {group.name} {len(group.items)}" for group in groups))
-    return 0
+    done = "\n".join(f"{'store' if group.store else 'sell '} {group.name} {len(group.items)}" for group in groups)
+    return finish(files, args.rathena, args.check, done)
 
 
 if __name__ == "__main__":

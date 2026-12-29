@@ -107,7 +107,7 @@ void PartialsData::whisper(const std::string& to, const std::string& text) {
         outbox_.push_back(ro::protocol::encode_whisper(to, text));
         pending_.push_back({to, text});
     } catch (const ro::protocol::ProtocolError&) {
-        notices_.push_back({"name too long: " + to, ro::Rgba{255, 120, 120, 255}});
+        notices_.push_back({"名字太長：" + to, ro::Rgba{255, 120, 120, 255}});
     }
 }
 

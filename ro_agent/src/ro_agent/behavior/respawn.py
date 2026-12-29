@@ -5,12 +5,13 @@ from __future__ import annotations
 
 from ro_agent.behavior import company
 from ro_agent.behavior.memory import Memory
-from ro_agent.behavior.monsters import map_key, on_lock_map
+from ro_agent.behavior.monsters import on_lock_map
 from ro_agent.behavior.raising import waits_ms
 from ro_agent.behavior.situation import Halt, Hold, Outcome, Situation
-from ro_agent.config.models import Safety
 from ro_agent.engine.ports import PlanContext
 from ro_agent.engine.types import ActionKind, Priority
+from ro_agent.rules import map_names
+from ro_agent.rules.names import map_key
 
 # Dying again this soon, or max_deaths_in_30_min times in the span below: going on makes no sense.
 AGAIN_MS = 300_000
@@ -59,11 +60,6 @@ def dead(s: Situation) -> Outcome:
     return s.intent(ActionKind.RESPAWN, {}, Priority.DANGER, "回存檔點復活", "角色死亡", s.where("safety", "on_death"))
 
 
-def gets_up(safety: Safety) -> bool:
-    """Back to the save point by itself: at once, or once no friend has come."""
-    return safety.on_death == "respawn" or (safety.on_death == "wait" and safety.keep_going)
-
-
 def back_on_the_ground(s: Situation) -> Outcome:
     """Standing at the save point with nothing made ready yet. Refitting and going back belong to the town service,
     whose step goes before this one and clears ``refit_since_ms``."""
@@ -76,14 +72,14 @@ def back_on_the_ground(s: Situation) -> Outcome:
     if at_home or (s.config.lock_map.map is not None and on_lock_map(here, s.profile)):
         s.memory.refit_since_ms = None
         return None
-    return Halt("wrong_map", f"已在 {here} 復活；此版本不會整備後走回練功地圖")
+    return Halt("wrong_map", f"已在{map_names.told(here)}復活；此版本不會整備後走回練功地圖")
 
 
 def expects(code: str, context: PlanContext, memory: Memory) -> bool:
     how = context.profile.settings.config.safety.on_death
     if code == "death":
         return how != "pause"
-    if not gets_up(context.profile.settings.config.safety):
+    if not context.profile.settings.config.safety.gets_up:
         return False
     seen = (*context.open_tickets, *context.frame.tickets)
     return memory.down and (memory.respawning or any(t.kind is ActionKind.RESPAWN for t in seen))

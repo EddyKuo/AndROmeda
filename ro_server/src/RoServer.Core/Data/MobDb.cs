@@ -9,7 +9,8 @@ using static RoServer.Core.Data.RathenaYaml;
 
 namespace RoServer.Core.Data;
 
-public sealed record MobDrop(int ItemId, int Rate, bool StealProtected);
+/// <summary>s_mob_drop. Options is randomopt_group: the random options the dropped piece gets (mob_setdropitem_option).</summary>
+public sealed record MobDrop(int ItemId, int Rate, bool StealProtected, RandomOptionGroup? Options = null);
 
 [Flags]
 public enum MobMode : uint
@@ -145,7 +146,8 @@ public sealed class MobDb
     /// <summary>The BaseExp / JobExp / MvpExp of mob_db.yml before the rates, for ReloadRates.</summary>
     private readonly Dictionary<int, (long Base, long Job, long Mvp)> _rawExp = new();
 
-    public static MobDb Load(RathenaPaths paths, ItemDb items, BattleConfig bc)
+    /// <summary>options: item_randomopt_group.yml, for the drops with random options (null: none).</summary>
+    public static MobDb Load(RathenaPaths paths, ItemDb items, BattleConfig bc, RandomOptionDb? options = null)
     {
         var root = paths.Root;
         var modes = RathenaConstants.ReadEnum(Path.Combine(root, "src", "common", "mmo.hpp"), "enum e_mode {");
@@ -215,8 +217,8 @@ public sealed class MobDb
                 foreach (var (k, val) in modeNode.Children)
                     if (modes.TryGetValue("MD_" + ((YamlScalarNode)k).Value!.ToUpperInvariant(), out var bit))
                         m.Mode = ((YamlScalarNode)val).Value == "true" ? m.Mode | (MobMode)bit : m.Mode & ~(MobMode)bit;
-            ParseDrops(n, "MvpDrops", m.MvpDrops, MaxMvpDrop, items);
-            ParseDrops(n, "Drops", m.Drops, MaxMobDrop, items);
+            ParseDrops(n, "MvpDrops", m.MvpDrops, MaxMvpDrop, items, options);
+            ParseDrops(n, "Drops", m.Drops, MaxMobDrop, items, options);
             if (m.AegisName != "") db._byAegis[m.AegisName] = m;
         }
         foreach (var m in db._mobs.Values) Finish(m, bc);
@@ -241,13 +243,14 @@ public sealed class MobDb
     private static long Long(YamlMappingNode n, string key) => long.Parse(Str(n, key)!);
     private static long Rate(long exp, int rate) => (long)Math.Clamp(exp * (double)rate / 100.0, 0, long.MaxValue);
 
-    private static void ParseDrops(YamlMappingNode n, string key, List<MobDrop> drops, int max, ItemDb items)
+    private static void ParseDrops(YamlMappingNode n, string key, List<MobDrop> drops, int max, ItemDb items, RandomOptionDb? options)
     {
         if (!n.Children.TryGetValue(new YamlScalarNode(key), out var seq) || seq is not YamlSequenceNode list) return;
         foreach (var e in list.Children.OfType<YamlMappingNode>())
         {
             if (items.Get(Str(e, "Item") ?? "") is not { } item) continue; // rathena warns and skips
-            var drop = new MobDrop(item.Id, Int(e, "Rate"), Bool(e, "StealProtected"));
+            var group = Str(e, "RandomOptionGroup") is { } name ? options?.Group(name) : null; // an unknown group: none (4908-4916)
+            var drop = new MobDrop(item.Id, Int(e, "Rate"), Bool(e, "StealProtected"), group);
             if (Has(e, "Index"))
             {
                 var i = Int(e, "Index");

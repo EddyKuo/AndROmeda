@@ -1,0 +1,67 @@
+# 一瓶聖水（523）。十字軍最後考場和賢者的物理學都要，商店沒有賣，練功的地方也打不到。
+# 引用方式：任務檔的 steps 放一列 `- {part: holy_water, when: {quest: 編號}}`，產生器把下面每一步插在那裡，並把那個 when 加進每一步的 when。
+#
+# 兩條自己拿得到的路，由上往下比對，先做到哪一步就從哪一步接著做：
+# 1. 伊甸園市集的沾血硬幣（7642）一枚 10,000z，拿到姆塔（xmas）找黃金手比利換 1 瓶。約 3 分鐘。硬幣全伺服器一天只有 1 枚，週三公休。
+# 2. 買不到硬幣，就去毀葛押單場魔物賽跑，一張票 2,000z，猜中給 4 個神奇的獎牌，3 個換 6 瓶。一場約 12 分鐘。
+script: [npc/other/monster_race.txt, npc/re/merchants/HorrorToyFactory_merchants.txt]
+steps:
+# 已經在賽場裡。先問六隻的狀態，押中途停最少的那隻，等跑完，領獎牌，再請人送我們出去。
+- when: {lacks: {523: 1}, map: p_track01}
+  do: race
+  npc: {name: 票券服務員, map: p_track01, x: 73, y: 22}         # 只有開賽前的 5 分鐘在
+  also:
+  - {name: 獎牌發放員, map: p_track01, x: 67, y: 45}            # 只有跑完後的 5 分鐘在
+  - {name: 出口引導員, map: p_track01, x: 76, y: 36}
+  answers:                 # 順序不能換：race.py 照位置選（0 狀態、1 到 6 魔物、7 領獎、8 出場）
+  - {zh: 魔物狀態, en: Monster Status}
+  - {zh: 魔物1, en: Monster 1}
+  - {zh: 魔物2, en: Monster 2}
+  - {zh: 魔物3, en: Monster 3}
+  - {zh: 魔物4, en: Monster 4}
+  - {zh: 魔物5, en: Monster 5}
+  - {zh: 魔物6, en: Monster 6}
+  - {zh: 好，麻煩你了。, en: "Yes, please."}
+  - {zh: 是, en: "Yes"}
+  inputs:
+  - {kind: text, own_name: true}
+  - {kind: number, shown: true, ask: 你的票券兌換號碼是, ask_en: exchange number is}
+  source: npc/other/monster_race.txt:151-206、256-484
+- when: {lacks: {523: 1}, has: {7515: 3}}
+  do: talk
+  npc: {name: 偉吟, map: hugel, x: 71, y: 83}
+  nearest_town: hugel
+  needs_room: {slots: 1, weight: 60}
+  answers:
+  - {zh: 兌換神奇的獎牌, en: Prize Medal Exchange}
+  - {zh: 3 Prize medal, en: 3 Prize medal}      # 選單是腳本用數字接出來的，沒有中文
+  - {zh: 6 瓶聖水, en: 6 Holy Waters}
+  gives: [{item: 523, count: 6}]
+  source: npc/other/monster_race.txt:2620-2740
+- when: {lacks: {523: 1}, has: {7642: 1}}
+  do: talk
+  npc: {name: 黃金手比利, map: xmas, x: 240, y: 291}
+  nearest_town: xmas
+  needs_room: {slots: 1, weight: 1000}          # 負重要剩 1,000 以上
+  answers:
+  - {zh: 聖水（1 枚硬幣）, en: Holy Water (1 Coin)}
+  - {zh: 購買, en: Purchase}
+  gives: [{item: 523, count: 1}]
+  source: npc/re/merchants/HorrorToyFactory_merchants.txt:12-66
+- when: {lacks: {523: 1}, sold_out: 7642}
+  do: talk
+  npc: {name: 愛卡樂 伊樂伯特, map: hugel, x: 58, y: 72}
+  nearest_town: hugel
+  needs_room: {slots: 2, weight: 70}            # checkweight("Spawn",700)
+  wait_s: 40                                    # 「還在準備」和「剛比完」時過一會兒再問
+  retry: 25
+  answers:
+  - {zh: 參加魔物賽跑, en: Enter Monster Race}
+  - {zh: 好，麻煩你了。, en: "Yes, please."}
+  - {zh: 進入, en: Enter}                       # 已經開跑：付 500z 進場看。場裡沒有人的時候魔物不跑，比賽不會結束，也就不會有下一場
+  source: npc/other/monster_race.txt:486-660
+- when: {lacks: {523: 1}}
+  do: gather
+  items:
+  - {item: 7642, count: 1, from: [], shop: {name: 海姆獵人, map: paramk, x: 71, y: 15, menu: 1, market: true}}   # 沾血硬幣
+  source: npc/re/merchants/eden_market.txt:534-560

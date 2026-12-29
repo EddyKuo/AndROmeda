@@ -109,6 +109,7 @@ public static class Knockback
         Combat.StopWalking(map, bl, StopFlag.None);
         if (bl is Player)
         {
+            UnitSkill.StopStepAction(bl); // unit.cpp:1318-1319
             bl.ToX = nx;
             bl.ToY = ny;
         }

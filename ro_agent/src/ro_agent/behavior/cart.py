@@ -3,6 +3,7 @@ What is done with it in town is in behavior.town.barrow."""
 
 from __future__ import annotations
 
+from ro_agent.behavior import shafts
 from ro_agent.behavior.job_quest import progress
 from ro_agent.behavior.mech import FUEL
 from ro_agent.behavior.memory import WINGS
@@ -87,8 +88,8 @@ def _refill(s: Situation) -> Intent | None:
         if amount <= 0:
             s.skip(label, "拿了會太重，或重量未知", source)
             continue
-        reason = f"身上 {have} 個，少於 {rule.bag_min}"
-        return moved(s, ActionKind.CART_TAKE, stack, amount, f"從手推車拿{label} × {amount}", reason, source)
+        reason = f"身上 {have:,} 個，少於 {rule.bag_min}"
+        return moved(s, ActionKind.CART_TAKE, stack, amount, f"從手推車拿{label} × {amount:,}", reason, source)
     return None
 
 
@@ -105,8 +106,8 @@ def _potions(s: Situation) -> Intent | None:
         wanted = -(-(full * who.max_hp - left) // who.gets(stack.item_id))
         amount = min(int(wanted), stack.amount, _room(s, stack))
         if amount > 0 and not _not_now(s, stack.item_id, label, source):
-            reason = f"身上的藥水只夠補 {int(left)} HP"
-            return moved(s, ActionKind.CART_TAKE, stack, amount, f"從手推車拿{label} × {amount}", reason, source)
+            reason = f"身上的藥水只夠補 {int(left):,} HP"
+            return moved(s, ActionKind.CART_TAKE, stack, amount, f"從手推車拿{label} × {amount:,}", reason, source)
     return None
 
 
@@ -121,8 +122,8 @@ def _supplies(s: Situation) -> Intent | None:
         if stack is None or (amount := min(wanted - have, stack.amount, _room(s, stack))) <= 0:
             continue
         if not _not_now(s, item_id, label, source):
-            reason = f"身上剩 {count(s.frame.bag, item_id)} 個"
-            return moved(s, ActionKind.CART_TAKE, stack, amount, f"從手推車拿{label} × {amount}", reason, source)
+            reason = f"身上剩 {count(s.frame.bag, item_id):,} 個"
+            return moved(s, ActionKind.CART_TAKE, stack, amount, f"從手推車拿{label} × {amount:,}", reason, source)
     return None
 
 
@@ -136,7 +137,7 @@ def _for_the_quest(s: Situation) -> Intent | None:
             continue
         source = s.profile.where("items", "cart")
         if not _not_now(s, item.item, item.name, source):
-            label = f"從手推車拿{item.name} × {amount}"
+            label = f"從手推車拿{item.name} × {amount:,}"
             return moved(s, ActionKind.CART_TAKE, stack, amount, label, "轉職任務要用", source)
     return None
 
@@ -164,7 +165,7 @@ def _put_loot(s: Situation) -> Intent | None:
             continue
         reason = f"負重 {percent(s.me.weight, s.me.max_weight)}，超過 {limit}%"
         return moved(
-            s, ActionKind.CART_PUT, stack, stack.amount, f"把{label} × {stack.amount} 放進手推車", reason, source
+            s, ActionKind.CART_PUT, stack, stack.amount, f"把{label} × {stack.amount:,} 放進手推車", reason, source
         )
     return None
 
@@ -175,7 +176,7 @@ def _needed(s: Situation) -> list[Ref]:
     gear = [ref for rule in config.equip_rules for ref in (rule.right_hand, rule.left_hand) if ref is not None]
     return [
         *(rule.item for rule in config.recovery_items),
-        *config.combat.auto_ammo,
+        *shafts.refs(s),
         *gear,
         # Without a number it only says where the rest goes.
         *(ref for ref, supply in items.supplies.items() if supply.excess == "keep" or supply != Supply()),
@@ -206,5 +207,5 @@ def _not_now(s: Situation, item_id: int, label: str, source: SourceRef | None) -
 def moved(
     s: Situation, kind: ActionKind, stack: BagItem, amount: int, label: str, reason: str, source: SourceRef | None
 ) -> Intent:
-    args = {"index": stack.index, "item_id": stack.item_id, "fingerprint": stack.fingerprint, "amount": amount}
+    args = stack.args(amount)
     return s.intent(kind, args, Priority.SUPPORT, label, reason, source)

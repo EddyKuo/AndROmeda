@@ -15,9 +15,10 @@ from typing import Any, cast
 from quest_world import PRESETS, warper
 from ruamel.yaml import YAML
 
-from ro_agent.behavior.job_quest.arena import _floor
+from ro_agent.behavior.job_quest.floor import Floor
 from ro_agent.behavior.job_quest.progress import within
-from ro_agent.behavior.planner import Purse, RulePlanner
+from ro_agent.behavior.keeping import Book
+from ro_agent.behavior.planner import RulePlanner
 from ro_agent.behavior.town.errands import KAFRAS
 from ro_agent.config.catalog import JsonCatalog
 from ro_agent.config.job_quests import JobQuest, QuestStep, When, read
@@ -39,6 +40,7 @@ from ro_agent.engine.types import (
     RunState,
     SkillState,
     SkillTarget,
+    TicketState,
 )
 from ro_agent.rules import job_tree
 from ro_agent.rules.first_jobs import NOVICES
@@ -75,8 +77,21 @@ FLY_WING = 601
 FILES = Path(__file__).parents[3] / "job_quests"
 
 
+def load(file: str) -> dict[str, Any]:
+    return YAML(typ="safe").load((FILES / f"{file}.yaml").read_text(encoding="utf-8")) or {}
+
+
+def of_part(step: dict[str, Any]) -> list[dict[str, Any]]:
+    """``part``: steps that several quests share."""
+    if "part" not in step:
+        return [step]
+    return [each | {"when": step["when"] | each["when"]} for each in load(f"parts/{step['part']}")["steps"]]
+
+
 def read_file(file: str) -> dict[str, Any]:
-    found: dict[str, Any] = YAML(typ="safe").load((FILES / f"{file}.yaml").read_text(encoding="utf-8")) or {}
+    found = load(file)
+    if "steps" in found:
+        found["steps"] = [each for step in found["steps"] for each in of_part(step)]
     if "like" in found:
         base = read_file(found["like"])
         for step in base["steps"]:
@@ -179,6 +194,8 @@ class CourseWorld(TownWorld):
             and all(self.has(item) < amount for item, amount in when.lacks)
             and all(any(i.item_id == n and (i.refine or 0) >= at for i in self.bag) for n, at in when.refined)
             and (self.me.zeny or 0) >= when.zeny
+            # What the agent has learnt about a shop is nothing that the server knows.
+            and (anywhere or not when.sold_out)
             and (not when.status or when.status in (self.me.statuses or ()))
             and (not when.not_status or when.not_status not in (self.me.statuses or ()))
         )
@@ -295,7 +312,7 @@ class CourseWorld(TownWorld):
             self.ended.append("passed")
             self.trial = None
             self.go_on(at)
-        elif not enough and _floor(arena).kind(cell) == "x":
+        elif not enough and Floor.of(arena["floor"]).kind(cell) == "x":
             self.fail("trap")
         elif self.unlucky and self.now_ms - self.since_ms > 1_000:
             self.unlucky -= 1
@@ -442,7 +459,7 @@ class CourseWorld(TownWorld):
             self.fail("unlucky")
         elif act.get("treads") and square_distance(cell, tuple(act["to"])) <= act["near"]:
             if self._page is None:
-                self._stand_still("有人搭話")
+                self._stand_still("NoPath: the server does not walk there", state=TicketState.REJECTED)
                 self.talk_to(Npc(990, "目標", self.quest.steps[at].trial["map"], tuple(act["to"]), listener))
         elif "kill" in act and "then" not in act and not self.monsters:
             self._next_act(self.act + 1)
@@ -499,7 +516,7 @@ class CourseWorld(TownWorld):
             return False
         if step.do == "talk":
             if self._page is None:
-                self._stand_still("有人搭話")
+                self._stand_still("NoPath: the server does not walk there", state=TicketState.REJECTED)
                 self.talk_to(next(npc for npc in self.npcs if (npc.map, *npc.cell) == near))
             return True
         self.warped += 1
@@ -605,7 +622,7 @@ class CourseWorld(TownWorld):
             return "TargetLost: no NPC in sight keeps this room"
         if intent.kind in (ActionKind.DIALOG_NUMBER, ActionKind.DIALOG_TEXT):
             if self._page is None or intent.args.get("step") != self._step:
-                return "StaleStep: 對話已變動"
+                return "StaleStep"
         if self.in_room and intent.kind in (ActionKind.MOVE_TO, ActionKind.ATTACK):
             return "Busy: in a chat room"
         return None
@@ -924,13 +941,13 @@ class Run:
         bring: bool = True,
         plan: str = PLAN,
         world: type[CourseWorld] = CourseWorld,
-        purse: Purse | None = None,
+        book: Book | None = None,
     ) -> None:
         name = job_name(read_file(file))
-        book = folder / "設定.yaml"
+        settings = folder / "設定.yaml"
         lines = "".join(f"    {line}\n" for line in plan.format(job=name).strip().splitlines())
-        book.write_text(f"plans:\n  小初:\n{lines}", encoding="utf-8")
-        loader = FileProfileLoader(PRESETS, None, JsonCatalog.demo(), None, book)
+        settings.write_text(f"plans:\n  小初:\n{lines}", encoding="utf-8")
+        loader = FileProfileLoader(PRESETS, None, JsonCatalog.demo(), None, settings)
 
         def build(made: Any) -> None:
             standard(made, file, variant, bring=bring)
@@ -943,7 +960,7 @@ class Run:
         self.controller = Controller(
             source=self.source,
             sink=MockSink(self.source),
-            planner=RulePlanner(purse),
+            planner=RulePlanner(book),
             profile=self.source.profile,
             run_id=file,
             mode=Mode.ACTIVE,

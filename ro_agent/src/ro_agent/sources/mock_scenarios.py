@@ -23,7 +23,7 @@ from ro_agent.sources.mock_world import (
 
 PORING, LUNATIC, GREEN_PLANT = 1002, 1063, 1080
 MAP = "prt_fild08"
-CONFIG, JOB, MONSTERS = "control/config.yaml", "jobs/bow_ranged.yaml", "control/monsters.yaml"
+CONFIG, JOB, MONSTERS = "設定.yaml", "presets/jobs/bow_ranged.yaml", "presets/control/monsters.yaml"
 
 
 @dataclass(frozen=True, slots=True)

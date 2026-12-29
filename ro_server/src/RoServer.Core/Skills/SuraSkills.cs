@@ -26,7 +26,7 @@
 // Shaker's -2 level skill packet (skill.cpp:3009-3011, in SkillAttack.Attack), Crescent Elbow's reflected base from
 // the player formula (WeaponAttack.RightHandBaseDamage, battle.cpp:2515-2635), the Flash Combo timers surviving the
 // caster's death (skill_cleartimerskill 4056-4066, SkillTimers.Clear).
-// Left out: the fourth-job statuses that make the spheres free (SC_FIRST_FAITH_POWER and the others), the SC_GT_CHANGE ATK
+// The fourth-job statuses that make the spheres free are in InquisitorSkills.cs. Left out: the SC_GT_CHANGE ATK
 // rate (battle.cpp:4585-4586: Renewal player damage is rebuilt from its parts afterwards, so it only reaches monsters,
 // which never have it).
 using RoServer.Core.Battle;

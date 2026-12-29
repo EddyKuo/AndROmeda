@@ -254,7 +254,8 @@ bool Navigator::start(const WorldInfoDb& db, const std::string& from_map, ro::Gr
     }
     std::ranges::reverse(steps);
     steps_ = std::move(steps);
-    display_ = std::move(display);
+    // A map named by its code only (a plugin's trip): the player reads its title.
+    display_ = normalize_map(display) == goal ? db.map_name(goal) : std::move(display);
     target_map_ = goal;
     target_x_ = to_x, target_y_ = to_y;
     services_ = services;

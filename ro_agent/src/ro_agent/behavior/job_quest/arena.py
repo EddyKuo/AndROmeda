@@ -7,7 +7,6 @@ lead from the waiting room to the way out, and lets nobody else have a turn.
 from __future__ import annotations
 
 from collections.abc import Mapping
-from functools import lru_cache
 from typing import Any
 
 from ro_agent.behavior import combat, recovery
@@ -119,7 +118,7 @@ def _rest(s: Situation, a: Arena, label: str) -> Outcome:
         # With too much in the bag nothing comes back by itself, and between two potions there is a pause.
         a.rest_ms = s.now if a.rest_ms is None else a.rest_ms
         if s.now - a.rest_ms < DRINK_MS:
-            return Hold(f"{label}，進場前先喝藥水（HP {s.me.hp}/{s.me.max_hp}）")
+            return Hold(f"{label}，進場前先喝藥水（HP {s.me.hp or 0:,} / {s.me.max_hp or 0:,}）")
     if a.rested or full or late or recovery.why_not_rest(s) is not None:
         a.rested = True
         return stand_up(s, label) if s.me.sitting else None
@@ -135,7 +134,7 @@ def _rest(s: Situation, a: Arena, label: str) -> Outcome:
 
 
 def _fight(s: Situation, q: QuestMemory, name: str, arena: Mapping[str, Any], me: Cell) -> Outcome:
-    a, floor = q.arena, _floor(arena)
+    a, floor = q.arena, Floor.of(arena["floor"])
     if not a.inside:
         a.inside, a.entered_ms, a.named, a.killed, a.visited = True, s.now, {}, set(), set()
         a.look, a.attack_ms, a.then, a.on_it_ms, a.step_off = None, 0, 0, None, False
@@ -258,13 +257,3 @@ def go(s: Situation, cell: Cell, label: str, why: str) -> Outcome:
         s.memory.town.failures.pop(ActionKind.MOVE_TO)
         return Halt("stuck", f"{label}：走不到 ({cell[0]}, {cell[1]})")
     return s.intent(ActionKind.MOVE_TO, {"x": cell[0], "y": cell[1]}, Priority.MOVE, label, why, None)
-
-
-def _floor(arena: Mapping[str, Any]) -> Floor:
-    data = arena["floor"]
-    return _built((data["at"][0], data["at"][1]), tuple(data["rows"]))
-
-
-@lru_cache(maxsize=4)
-def _built(at: Cell, rows: tuple[str, ...]) -> Floor:
-    return Floor(at, rows)

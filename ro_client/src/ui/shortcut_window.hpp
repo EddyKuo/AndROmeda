@@ -10,7 +10,7 @@
 
 // Shortcut settings, after roBrowserLegacy src/UI/Components/ShortCutOption:
 // click a shortcut's cell, press the new combination (Escape clears it,
-// shown "N/A"); a combination already used elsewhere moves that shortcut to
+// shown 無); a combination already used elsewhere moves that shortcut to
 // the old combination (tempMatch / onKeyDown); Apply stores the changes
 // (applySettings -> ShortCutControls.save()), Reset puts every shortcut back
 // to its initial key (resetKeysToDefault), Cancel drops the pending changes

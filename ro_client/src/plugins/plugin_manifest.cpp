@@ -111,12 +111,15 @@ std::string check_entrypoint(const std::string& text, const fs::path& folder) {
     return {};
 }
 
-bool read_permissions(const Json& list, std::set<std::string>& seen, std::vector<std::string>& out, std::string& why) {
+// skip_unknown: for names that a client of a later version may know.
+bool read_permissions(const Json& list, std::set<std::string>& seen, std::vector<std::string>& out, std::string& why,
+                      bool skip_unknown = false) {
     if (list.is_null()) return true;
     if (!list.is_array()) return why = "permissions 必須是字串清單", false;
     for (const auto& entry : list.as_array()) {
         if (!entry.is_string()) return why = "permissions 必須是字串清單", false;
         const auto& name = entry.as_string();
+        if (skip_unknown && !is_known_permission(name)) continue;
         if (!is_known_permission(name)) return why = "不認得的權限 " + (clean_text(name) ? name.substr(0, 64) : "（無法顯示）"), false;
         if (seen.insert(name).second) out.push_back(name);
     }
@@ -137,7 +140,7 @@ const std::vector<std::string>& known_permissions() {
         "ui.panel", "ui.map_overlay", "command.local", "input.binding", "store.own",
         "control.acquire", "act.session.login", "act.char.select", "act.char.create",
         "act.move", "act.attack", "act.skill", "act.item", "act.pickup", "act.equip", "act.companion", "act.party",
-        "act.navigate", "act.dialog", "act.shop.buy", "act.shop.sell", "act.shop.repair",
+        "act.navigate", "act.dialog", "act.shop.buy", "act.shop.sell", "act.shop.repair", "act.refine",
         "act.storage.deposit", "act.storage.withdraw", "act.allocate.stat", "act.allocate.skill",
     };
     return names;
@@ -202,7 +205,8 @@ std::optional<Manifest> parse_manifest(std::string_view text, const fs::path& fo
     std::set<std::string> seen;
     std::string why;
     if (!read_permissions((*json)["permissions"], seen, out.permissions, why) ||
-        !read_permissions((*json)["optional_permissions"], seen, out.optional_permissions, why)) {
+        !read_permissions((*json)["optional_permissions"], seen, out.optional_permissions, why) ||
+        !read_permissions((*json)["newer_permissions"], seen, out.optional_permissions, why, true)) {
         return fail(why);
     }
     return out;

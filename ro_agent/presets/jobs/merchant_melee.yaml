@@ -22,12 +22,9 @@ buffs:
     sp_above: 25%
     when_status_missing: [速度激發]
 
-  - skill: 無視體型攻擊
-    use_learned_max: true
-    sp_above: 25%
-    when_status_missing: [無視體型攻擊]
+  # 無視體型攻擊不放：新版只有拳套和鞭子打大型怪會少痛，放了白花 SP
 
-  - skill: 凶砍                 # 武器可能會損壞
+  - skill: 凶砍                 # 新版不會弄壞武器
     use_learned_max: true
     sp_above: 25%
     when_status_missing: [凶砍]

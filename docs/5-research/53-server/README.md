@@ -20,6 +20,11 @@
 | [536-fourth-job-change.md](536-fourth-job-change.md) | 四轉怎麼轉：台、韓、日、iRO 的官方條件，直接轉職服務的做法，ro_server 四轉轉職官照哪些規則做 |
 | [537-illusion-maps-and-gates.md](537-illusion-maps-and-gates.md) | 幻影圖和 150 級以上練功圖：入口、要不要任務、怪和經驗、哪些圖沒有等級懲罰 |
 | [538-warlock-trial-rathena.md](538-warlock-trial-rathena.md) | 咒術士任務的伺服器規則：材料掉給誰、彩虹紅寶石、冰牆的方向和壽命、考場的怪 |
+| [539-tower-trial.md](539-tower-trial.md) | 無限之塔試煉：RO3 公開了什麼，ro_server 的三選一強化怎麼做、數值、測了什麼 |
+| [53a-refining-and-cards.md](53a-refining-and-cards.md) | 精煉和插卡：安全值、成功率、手續費、失敗會怎樣，精煉師在哪裡，插卡的條件 |
+| [53b-refine-card-barter-server.md](53b-refine-card-barter-server.md) | 精煉視窗、插卡、以物易物的伺服器規則：什麼請求會被默默丟掉、結果怎麼回、哪些 NPC 開視窗、哪裡換礦石 |
+| [53c-acolyte-line-facts.md](53c-acolyte-line-facts.md) | 服事系的伺服器規則：暗之障壁擋幾下、轉生術的成功率、一轉免費重置的 NPC、`gef_d01_i` 的守門人 |
+| [56-eden-quests/](../56-eden-quests/README.md) | 伊甸園的全部任務，九份：入會和教學、裝備課程、11–99 級看板、100–140 級每日任務、官方差別和玩家建議 |
 
 ## 一頁結論
 

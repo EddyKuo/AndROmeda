@@ -7,6 +7,8 @@ from dataclasses import dataclass, fields, replace
 
 from ro_agent.engine import events
 from ro_agent.engine.types import Epochs, Frame
+from ro_agent.engine.words import CONTROL_LOST
+from ro_agent.rules import map_names
 
 
 @dataclass(frozen=True, slots=True)
@@ -92,16 +94,6 @@ class StateStore:
         return next((i for i in _found(base, frame) if i.code not in MAY_BE_EXPECTED or not expects(i.code)), None)
 
 
-_CONTROL_LOST = {
-    "expired": "控制權逾時，已停止操作",
-    # In the middle of a run only our own link gives it back: when no decision came for too long (ipc/control.py).
-    "released": "決策停頓太久，已交回控制權",
-    # The host does not say which: over the spending limit, paused in its window, or a permission taken away.
-    "revoked": "遊戲暫停了 ro-agent 或收回權限，原因寫在 RO Agent 面板",
-    "emergency": "玩家按了緊急停止",
-    "session": "登入狀態已改變，控制權已收回",
-    "takeover": "玩家手動操作，交回控制權",
-}
 #: These are no hand on the mouse, and the difference counts for whether the run may go on by itself.
 _LOST_CODES = {
     "expired": CONTROL_EXPIRED,
@@ -130,10 +122,10 @@ def _planned_move(frame: Frame) -> bool:
 
 def who_took_control(frame: Frame) -> Interruption | None:
     told = [str(event.data.get("reason")) for event in frame.events if event.type == events.CONTROL_CHANGED]
-    if not told or told[-1] not in _CONTROL_LOST:
+    if not told or told[-1] not in CONTROL_LOST:
         return None
     code = _LOST_CODES.get(told[-1], _EPOCH_CHANGES["control"][0])
-    return Interruption(code, _CONTROL_LOST[told[-1]])
+    return Interruption(code, CONTROL_LOST[told[-1]])
 
 
 def touched(frame: Frame) -> bool:
@@ -162,5 +154,5 @@ def _found(base: Epochs, frame: Frame) -> Iterator[Interruption]:
         if name in changed:
             if name == "control" and (taken := who_took_control(frame)) is not None:
                 code, text = taken.code, taken.reason
-            where = f"，目前在 {frame.self.map}" if name == "map" and frame.self.map else ""
+            where = f"，目前在{map_names.told(frame.self.map)}" if name == "map" and frame.self.map else ""
             yield Interruption(code, text + where)

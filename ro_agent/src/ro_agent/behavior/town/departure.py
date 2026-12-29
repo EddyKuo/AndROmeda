@@ -6,6 +6,7 @@ from ro_agent.behavior.situation import Hold, Situation
 from ro_agent.behavior.town import quivers
 from ro_agent.behavior.town.places import Place
 from ro_agent.behavior.town.state import Trip
+from ro_agent.behavior.until import forget
 from ro_agent.rules import far_star
 
 # Back in the field and the same is wanting again: another trip would not help either. Not so for the weight: no trip
@@ -25,7 +26,7 @@ def request(s: Situation, code: str, why: str, *, urgent: bool = False, about: s
     if town.trip is not None:
         town.trip.urgent = town.trip.urgent or urgent
         return Hold(f"準備回城：{town.trip.reason}")
-    return start(s, code, why, urgent=urgent) if can_request(s, code, about) else None
+    return start(s, code, why, urgent=urgent) if s.waits is None and can_request(s, code, about) else None
 
 
 def unmended_key(code: str, about: str) -> str:
@@ -38,7 +39,11 @@ def can_request(s: Situation, code: str, about: str = "") -> bool:
     if far_star.is_there(s.me.map) and town.stranded:
         # Beyond the sea: only the ship leads home, and its fare is still to be earned.
         return False
-    if not _helps(s, code) or s.now < town.unmended.get(unmended_key(code, about), (0, 0))[1]:
+    if town.way_out is not None and town.way_out.hunting is not None:
+        # No trip gets home from here. Seen live: a Ranger without potions stood for minutes among the mummies, "on the
+        # way to town".
+        return False
+    if not helps(s, code) or town.unmended.why_not(unmended_key(code, about), s.now):
         return False
     again = town.last_trip is not None and town.last_trip[1] == code and s.now - town.last_trip[0] < AGAIN_MS
     # What the last trip did not bring is known by name, so this supply was used up since.
@@ -47,7 +52,7 @@ def can_request(s: Situation, code: str, about: str = "") -> bool:
 
 def wrap_up(s: Situation, text: str) -> Hold | None:
     """A goal has been reached: put things in order in town, then end the run."""
-    if not _helps(s, "goal"):
+    if not helps(s, "goal"):
         return None
     out = start(s, "goal", f"達到停機目標：{text}")
     if s.memory.town.trip is not None:
@@ -61,15 +66,14 @@ def start(s: Situation, code: str, why: str, *, urgent: bool = False, rest: bool
     home = None
     if s.memory.refit_since_ms is None and s.me.map is not None and s.me.cell is not None:
         home = Place(s.me.map, s.me.cell)
+    forget(town, "trip")
     town.trip = Trip(code, why, s.now, home, urgent=urgent, rest=rest)
-    town.failures, town.tried, town.prices = {}, set(), {}
-    town.repair_asked, town.allowance, town.passed_up = 0, None, 0
     quivers.try_again(s)
-    town.hop_ms = town.arrived = None
     return Hold(f"準備回城：{why}")
 
 
-def _helps(s: Situation, code: str) -> bool:
+def helps(s: Situation, code: str) -> bool:
+    """Whether the settings let us do something about it in town. Without that nobody sets out."""
     town, items = s.config.town_service, s.profile.settings.items
     if not town.enabled:
         return False

@@ -9,22 +9,27 @@ from collections.abc import Mapping
 from typing import Any
 
 from ro_agent.config.profile import Problem
-from ro_agent.config.yaml_reader import Map
+from ro_agent.config.tree import Map, chapter
 from ro_agent.engine.types import SourceRef
 
 _BY_CLIENT = "路線由遊戲客戶端決定"
-_KEEP_GOING = "遇到時要暫停還是接著做，看 safety 的 keep_going"
+_KEEP_GOING = "遇到時要暫停還是接著做，看意外處理（safety）的自動繼續（keep_going）"
 # Section, then the way to it; and what holds instead.
 OPTIONS: Mapping[str, Mapping[tuple[str, ...], str]] = {
     "config": {
         ("routing",): _BY_CLIENT,
-        ("server_features", "preset"): "只是註記，要用的功能在 server_features 分別開啟",
+        ("server_features", "preset"): "只是註記，要用的功能在伺服器功能（server_features）分別開啟",
         ("server_features", "boss_radar"): "這項功能沒有做",
         ("safety", "manual_takeover"): _KEEP_GOING,
         ("safety", "on_unknown_dialog"): "不認得的對話一律交給你",
         ("safety", "on_unexpected_warp"): _KEEP_GOING,
     },
     "timeouts": {("move_retry_sec",): "走路重試由遊戲客戶端決定"},
+}
+# Plans that came with the program and are one with another by now.
+PLANS: Mapping[str, str] = {
+    "單張地圖": "單地圖練功",
+    **dict.fromkeys(("打寶", "穩定打寶-近戰", "穩定打寶-弓箭", "穩定打寶-魔法"), "單地圖打寶"),
 }
 # Whole files of a control/ folder, by their name without .yaml.
 FILES: Mapping[str, str] = {"routing": _BY_CLIENT}
@@ -34,10 +39,9 @@ def drop(section: str, tree: Map) -> list[Problem]:
     """Takes them out of ``tree``."""
     told = []
     for path, instead in OPTIONS.get(section, {}).items():
-        holder: Any = tree
+        holder = tree
         for part in path[:-1]:
-            entry = holder.entries.get(part)
-            holder = entry.value if entry is not None and isinstance(entry.value, Map) else Map({}, tree.at)
+            holder = chapter(holder, part)
         if (entry := holder.entries.pop(path[-1], None)) is not None:
             told.append(_word(".".join(path), instead, entry.at))
     return told
@@ -45,6 +49,10 @@ def drop(section: str, tree: Map) -> list[Problem]:
 
 def file_word(stem: str, at: SourceRef) -> Problem | None:
     return _word(f"{stem}.yaml", FILES[stem], at) if stem in FILES else None
+
+
+def plan_word(name: str, at: SourceRef) -> Problem:
+    return Problem(f"「{name}」現在叫「{PLANS[name]}」，用的就是它", at)
 
 
 def without(settings: Mapping[str, Any]) -> dict[str, Any]:

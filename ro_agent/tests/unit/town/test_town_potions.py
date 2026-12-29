@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from dataclasses import replace
 from pathlib import Path
+from types import SimpleNamespace
 from typing import Any, cast
 
 import pytest
@@ -14,12 +15,13 @@ from ro_agent.behavior.job_quest import progress
 from ro_agent.behavior.memory import Memory, Mend
 from ro_agent.behavior.planner import RulePlanner
 from ro_agent.behavior.situation import Situation
-from ro_agent.behavior.town import goods, potions
+from ro_agent.behavior.town import goods, potions, storing
 from ro_agent.config import job_quests
 from ro_agent.config.models import Boosts, JobChange, Supply
 from ro_agent.config.profile import LoadedProfile
 from ro_agent.engine.ports import PlanContext
 from ro_agent.engine.types import ActionKind, Epochs, Frame, Mode, RunState, SelfState
+from ro_agent.rules.bag import FLY_WING
 from ro_agent.rules.potions import Drinker
 from ro_agent.sources.mock_town import (
     ARROW,
@@ -36,7 +38,7 @@ from ro_agent.sources.mock_town import (
 )
 
 SHOP = f"{INDOORS} 126 76"
-HERB, WHITE_SYRUP = 507, 11_623
+HERB, WHITE_SYRUP, CAT_NIP = 507, 11_623, 11_602
 SITS = {"enabled": True, "hp_enter": "45%", "hp_exit": "85%", "only_when_needed": True}
 
 
@@ -101,12 +103,13 @@ def test_what_the_potions_for_a_trial_still_cost(monkeypatch: pytest.MonkeyPatch
     monkeypatch.setattr(potions, "prices", lambda s: {RED_POTION: 10, WHITE_SYRUP: 1_500})
     have = {WHITE_SYRUP: 0}
     monkeypatch.setattr(potions, "bag", lambda s: have)
-    empty = potions.price_for_a_trial(cast(Situation, None))
+    nothing = cast(Situation, SimpleNamespace(memory=SimpleNamespace(quest=SimpleNamespace(wild=False))))
+    empty = potions.price_for_a_trial(nothing)
     assert empty / 1_500 == pytest.approx(270_000 / syrup, abs=1)
     have[WHITE_SYRUP] = round(250_000 / syrup)
-    assert potions.price_for_a_trial(cast(Situation, None)) == 0
+    assert potions.price_for_a_trial(nothing) == 0
     have[WHITE_SYRUP] = round(200_000 / syrup)
-    assert 0 < potions.price_for_a_trial(cast(Situation, None)) < empty / 2
+    assert 0 < potions.price_for_a_trial(nothing) < empty / 2
 
 
 async def test_the_gear_for_a_trial_goes_before_dear_potions() -> None:
@@ -143,7 +146,7 @@ def test_herbs_that_heal_next_to_nothing_are_put_away(better: bool) -> None:
 
     town = Town(strong, profile=plan)
     s = Situation(PlanContext(town.world.frame(1), plan, (), Mode.ACTIVE), Memory(), (), None, True)
-    assert (HERB in {move.item.item_id for move in goods._spare(s)}) is better
+    assert any(one.spare for one in storing.verdicts(s) if one.item.item_id == HERB) is better
 
 
 @pytest.mark.parametrize("saving", [False, True])
@@ -366,6 +369,15 @@ def test_which_potions_for_the_fight_are_bought(asked: dict[str, Any], expected:
     assert {i: n for i, _, n in boosts.to_carry(s, goods.budget(s))} == expected
 
 
+def test_no_more_potions_of_speed_are_carried_than_are_wanted() -> None:
+    """Seen live: 39 came out of the storage to be sold, as too many, and a Ranger carried 390 kg of them about."""
+    s = boosted(1_000, job=11)
+    for amount in (1, 39):
+        frame = replace(s.frame, bag=(replace(new_item(7, RED_POTION, amount), item_id=GREEN_SPEED),))
+        s = Situation(PlanContext(frame, s.profile, (), Mode.ACTIVE), Memory(), [], None, True, ())
+        assert {i: n for i, _, n in boosts.to_carry(s, 0)} == {GREEN_SPEED: min(amount, Boosts().carry)}
+
+
 @pytest.mark.parametrize(("zeny", "job_level", "bought"), [(50_000, 50, 0), (60_000, 50, 1), (50_000, 49, 1)])
 def test_money_for_a_quest_is_not_drunk(zeny: int, job_level: int, bought: int) -> None:
     """Seen live: an archer who needed 55,000 Zeny to become a bard went on buying potions of speed."""
@@ -376,3 +388,63 @@ def test_money_for_a_quest_is_not_drunk(zeny: int, job_level: int, bought: int) 
     frame = replace(s.frame, self=replace(s.me, job_level=job_level), quests=())
     s = Situation(PlanContext(frame, profile, (), Mode.ACTIVE), Memory(), [], None, True, ())
     assert len(list(boosts.to_carry(s, 30_000))) == bought
+
+
+def test_a_hunt_among_stronger_monsters_asks_for_strong_potions() -> None:
+    """Seen live: a high wizard with 6,400 HP flew among the nagas with 60 red potions, one of 100 HP after the other,
+    and died three times while his money went from 29,000 to 4,750."""
+    world = TownWorld(1_000, 1)
+    bare(world, 1_000_000)
+    world.me = replace(world.me, base_level=99, max_hp=6_400, hp=6_400, weight=0, max_weight=25_000)
+    config = auto(town_service={"goods": {SHOP: {RED_POTION: 10, WHITE_SYRUP: 1_500}}})
+    s = Situation(PlanContext(world.frame(1), config, (), Mode.ACTIVE), Memory(), (), None, True)
+    calm = potions.pick(s, room=30_000, zeny=1_000_000)
+    s.memory.quest.wild = True
+    wild = potions.pick(s, room=30_000, zeny=1_000_000)
+    who = potions.drinker(s)
+    assert who is not None and wild.get(WHITE_SYRUP, 0) * who.gets(WHITE_SYRUP) >= 10 * who.max_hp
+    assert calm.get(WHITE_SYRUP, 0) < wild[WHITE_SYRUP] and RED_POTION not in wild
+    # The whole of it before the way there; whoever is there already goes on.
+    asked = potions.price_for_the_wild(s)
+    assert asked > 0.9 * 1_500 * potions.WILD * who.max_hp / who.gets(WHITE_SYRUP)
+
+
+def test_leaves_and_red_potions_do_not_count_for_that_hunt() -> None:
+    """Seen live: the same high wizard came back with 404 leaves of 38 HP each, they passed for half of what the hunt
+    takes, and it set out with nine syrups and died within a minute."""
+    world = TownWorld(1_000, 1)
+    bare(world, 1_000_000)
+    world.me = replace(world.me, base_level=99, max_hp=6_400, hp=6_400, weight=0, max_weight=25_000)
+    config = auto(town_service={"goods": {SHOP: {RED_POTION: 10, WHITE_SYRUP: 1_500}}})
+
+    def with_leaves(amount: int) -> Situation:
+        leaves = replace(new_item(70, RED_POTION, amount), item_id=CAT_NIP, name="貓薄荷果實", unit_weight=1)
+        world.bag = [leaves, new_item(71, RED_POTION, amount)] if amount else []
+        s = Situation(PlanContext(world.frame(1), config, (), Mode.ACTIVE), Memory(), (), None, True)
+        s.memory.quest.wild = True
+        return s
+
+    full, bare_one = with_leaves(400), with_leaves(0)
+    assert potions.price_for_the_wild(full) == potions.price_for_the_wild(bare_one) > 0
+    of = [potions.pick(s, room=30_000, zeny=1_000_000) for s in (full, bare_one)]
+    assert of[0] == of[1] and of[0].keys() == {WHITE_SYRUP}
+    # While we earn the money for it they do.
+    full.memory.quest.earning = 40_000
+    assert potions.pick(full, room=30_000, zeny=1_000_000).get(WHITE_SYRUP, 0) < of[0][WHITE_SYRUP]
+
+
+def test_that_hunt_takes_wings_and_keeps_them_while_the_money_is_earned() -> None:
+    """Seen live: 61 wings in six minutes, and the wizard who went there with six walked into the first crowd."""
+    world = TownWorld(1_000, 1)
+    world.bag = [replace(new_item(70, RED_POTION, 26), item_id=FLY_WING, name="蒼蠅翅膀")]
+    profile = demo_profile({"supplies": {FLY_WING: {"buy_to": 10}}}, mode="active")
+    s = Situation(PlanContext(world.frame(1), profile, (), Mode.ACTIVE), Memory(), (), None, True)
+
+    def of_wings() -> Supply:
+        return next(supply for item_id, _, supply in goods.written(s) if item_id == FLY_WING)
+
+    as_set = of_wings()
+    s.memory.quest.wild = True
+    assert as_set.buy_to < of_wings().buy_to == of_wings().keep == goods.WILD_WINGS and of_wings().min > 0
+    s.memory.quest.earning = 40_000
+    assert (of_wings().buy_to, of_wings().keep) == (as_set.buy_to, goods.WILD_WINGS)

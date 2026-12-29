@@ -1,4 +1,6 @@
 #include "login/login_screen.hpp"
+#include "locale/map_titles.hpp"
+#include "locale/network_text.hpp"
 
 #include "ui/ui_scale.hpp"
 
@@ -408,11 +410,6 @@ std::string format_numbers(std::string text, std::initializer_list<long long> va
         }
     }
     return text;
-}
-
-std::string map_stem(const std::string& map) {
-    const auto dot = map.find('.');
-    return dot == std::string::npos ? map : map.substr(0, dot);
 }
 
 std::string with_commas(std::int64_t value) {
@@ -837,7 +834,7 @@ void LoginFlow::ask_delete() {
     modal.text = messages_.get(19) + "（" + name + "）";
     modal.confirm = true;
     modal.input = true;
-    modal.input_label = "出生年月日（YYMMDD 或 YYYYMMDD；帳號沒有設定可留空）";
+    modal.input_label = "出生年月日（六碼或八碼，如 990131；帳號沒有設定可留空）";
     modal.field.digits_only = true;
     modal.field.max_bytes = 8;
     std::cerr << "login screen: message: " << modal.text << '\n';
@@ -1323,7 +1320,7 @@ void LoginFlow::char_panels(const Frame& f, double now_ms) {
         row("等級", "Base " + std::to_string(c.base_level) + " / Job " + std::to_string(c.job_level));
         row("經驗值", with_commas(c.base_exp));
         row("HP / SP", std::to_string(c.hp) + " / " + std::to_string(c.sp));
-        row("地圖", map_stem(c.map));
+        row("地圖", map_titles::of(c.map));
         row("Zeny", with_commas(c.zeny));
         y += 24;
         static constexpr const char* stat_names[]{"STR", "AGI", "VIT", "INT", "DEX", "LUK"};
@@ -1454,7 +1451,7 @@ Panel LoginFlow::create_panel(const Frame& f, double now_ms) {
     login_ui::button(out, text_, p.control("female", {fx + 110, y, 100, 30}, idle), "女", p.hovered("female", mouse_),
                      idle, sex_ == 0 ? ui::tab_on : ui::tab_off);
     y += 50;
-    for (const auto& line : login_ui::wrap(text_, "名稱最多 23 個位元組；伺服器的 char_name_option 可能只接受英數字。", 12,
+    for (const auto& line : login_ui::wrap(text_, "名稱最多 23 個位元組；有的伺服器只接受英文字母和數字。", 12,
                                            w - lx - 16)) {
         ui::text_left(out, text_.render(line, 12, ui::dim), lx, y + 14);
         y += 18;
@@ -1980,7 +1977,7 @@ std::optional<ro::net::Ticket> LoginFlow::run() {
                 status_.clear();
                 set_stage(Stage::login);
                 error_ = login_error(LoginError::disconnected);
-                show(messages_.get(1) + "\n" + error.what());
+                show(messages_.get(1) + "\n" + network_text::in_chinese(error.what()));
             }
         }
         if (enter_task_.valid() && enter_task_.wait_for(std::chrono::seconds(0)) == std::future_status::ready) {
@@ -1996,7 +1993,7 @@ std::optional<ro::net::Ticket> LoginFlow::run() {
             } catch (const std::exception& error) {
                 std::cerr << "login screen: " << error.what() << '\n';
                 error_ = login_error(LoginError::disconnected);
-                show(messages_.get(2) + "\n" + error.what(), [this] { back_to_login(); });
+                show(messages_.get(2) + "\n" + network_text::in_chinese(error.what()), [this] { back_to_login(); });
             }
         }
         // A PIN the worker waits for.

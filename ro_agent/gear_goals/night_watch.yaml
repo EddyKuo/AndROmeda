@@ -1,0 +1,212 @@
+# 格式見 README.md。槍手 → 叛亂者 → 夜行使，沒有轉生。
+# 沒寫飾品和頭飾中段、下段：商店和一般怪掉的只有加 LUK 2、STR 1 這種，不值得花時間。
+# 洛克理奇有一套更好的，要解主線任務，程式還不會，寫在 docs/1-guide/12-agent-leveling/126-expanded-jobs.md。
+career: 夜行使
+shared:                   # shared/ 裡大家共用的目標
+  - noblesse_attack
+  - zombie_hat
+  - { of: illusion_ring, styles: [格林, 霰彈] }
+goals:
+  # ---- 武器 ----
+  - from: 30
+    until: 39
+    slot: right_hand
+    item: 13112         # P.左輪手槍Ⅰ
+    get:
+      - { quest: 伊甸園訓練二 征服殭屍洞 }
+      - { quest: 伊甸園訓練二 征服螞蟻地獄 }
+    why: 免費，攻擊 44。轉職送的是來福槍，用不了五連擊，要先有左輪（rAthena skill_db.yml、eden_quests.txt）
+  - from: 40
+    until: 59
+    slot: right_hand
+    item: 13113         # P.左輪手槍Ⅱ
+    get:
+      - { quest: 伊甸園訓練三 征服獸人村 }
+      - { quest: 伊甸園訓練三 征服獸人迷宮 }
+    why: 免費，攻擊 60。商店的鮮紅閃電要 20,000，攻擊才 45（rAthena item_db_equip.yml）
+  - from: 60
+    until: 69
+    slot: right_hand
+    item: 13114         # P.左輪手槍Ⅲ
+    get:
+      - { quest: 高階訓練 克魔島 }
+    why: 免費，攻擊 76（rAthena eden_quests.txt）
+  - from: 70
+    slot: right_hand
+    item: 13127         # 緋紅色左輪手槍[2]
+    styles: [手槍]
+    refine: 7
+    get:
+      - { drop: [1613, 1628], map: ein_fild06, most_hours: 6 }
+    why: 練功的地方就會掉，每把 0.5%。攻擊 100，再加精煉的平方和 70 級以後每 10 級 5 點；精煉 7 在 99 級約 194，贏過 120 萬的紅翼左輪手槍（rAthena item_db_equip.yml）
+    note: 不會壞（不會被怪打壞），精煉失敗還是會碎，但這裡會一直掉。
+  - from: 100
+    until: 139
+    slot: right_hand
+    item: 13120         # 紅翼左輪手槍[1]
+    styles: [手槍]
+    refine: 5
+    get:
+      - { buy: true, zeny: 1200000 }
+    why: "攻擊 150、亂射傷害 +20%，+5 比 +5 的緋紅色左輪手槍多 14%，一個洞。買了能用到 140 級，那四十級 1 倍要練幾千小時，120 萬 Zeny 划得來（ro-agent 的傷害算式和 1 倍時數，見 docs/5-research/506；rAthena item_db_equip.yml、mob_db.yml）"
+  - from: 140
+    slot: right_hand
+    item: 13122         # 戰神手槍
+    styles: [手槍]
+    refine: 5
+    get:
+      - { buy: true, zeny: 1450000 }
+    why: 攻擊 200（+5 以內不會壞，再多 5%）、攻擊速度加 10%、遠距離傷害加 30%；170 級以後的左輪都只從箱子或副本來，所以用到畢業（rAthena item_db_equip.yml、npc/merchants/shops.txt）
+  - from: 106
+    slot: right_hand
+    item: 13197         # 小而美格特林機槍[2]
+    styles: [格林]
+    refine: 7
+    get:
+      - { buy: true, zeny: 1600000 }
+    why: 商店買得到的格林機槍裡第一把有洞又過 200 攻擊的；屠殺者只有 75，還要王才掉（rAthena item_db_equip.yml）
+  - from: 140
+    slot: right_hand
+    item: 13198         # 暴雪格特林機槍
+    styles: [格林]
+    refine: 4
+    get:
+      - { buy: true, zeny: 2200000 }
+    why: 攻擊 250、爆擊加 10、遠距離傷害加 20%（rAthena item_db_equip.yml）
+  - from: 35
+    until: 107
+    slot: right_hand
+    item: 13155         # 黑玫瑰霰彈槍[1]
+    styles: [霰彈]
+    refine: 6
+    get:
+      - { buy: true, zeny: 32000 }
+    why: 攻擊 180，打到的目標旁邊也會中，32,000（rAthena item_db_equip.yml、npc/merchants/shops.txt）
+  - from: 108
+    slot: right_hand
+    item: 13192         # 烈火散彈槍[1]
+    styles: [霰彈]
+    refine: 5
+    cards: [4092]   # 邪骸礦工卡片
+    get:
+      - { buy: true, zeny: 1250000 }
+    card_from:
+      - { drop: 1169, map: mjo_dun03, from: 145, most_hours: 60 }
+    why: 攻擊 400，後面幾把都只有 280 以下；HIT 少 50，所以 DEX 要點高（rAthena item_db_equip.yml）。145 級起洞裡插一張邪骸礦工卡片：對中型怪傷害 +15%、攻擊 +5，會自己去妙勒尼廢礦 3 樓打，1 倍平均 35 小時上下，之後到 200 級傷害多一成
+  # ---- 伊甸園的課程：不花錢，每一階一套 ----
+  - from: 12
+    until: 25
+    slot: armor
+    item: 15009         # 伊甸園制服I
+    get:
+      - { quest: 伊甸園訓練一 征服沙漠 }
+      - { quest: 伊甸園訓練一 征服地下水道 }
+    why: 免費，防禦 35，比商店同等級的衣服高，還附帽子、斗篷和鞋子（rAthena item_db_equip.yml、eden_quests.txt；56 伊甸園任務）
+  - from: 26
+    until: 39
+    slot: armor
+    item: 15010         # 伊甸園制服Ⅱ
+    get:
+      - { quest: 伊甸園訓練二 征服殭屍洞 }
+      - { quest: 伊甸園訓練二 征服螞蟻地獄 }
+    why: 免費，防禦 46，同一門課還給武器（rAthena eden_quests.txt）
+  - from: 40
+    until: 59
+    slot: armor
+    item: 15011         # 伊甸園制服 Ⅲ
+    get:
+      - { quest: 伊甸園訓練三 征服獸人村 }
+      - { quest: 伊甸園訓練三 征服獸人迷宮 }
+    why: 免費，防禦 58，同一門課還給武器（rAthena eden_quests.txt）
+  - from: 60
+    slot: armor
+    item: 15031         # 伊甸園 制服Ⅳ
+    get:
+      - { quest: 高階訓練 克魔島 }
+    why: 免費，防禦 70、HP 加 500、SP 加 50，STR、INT、DEX 各加 1；175 級以前買得到、打得到的衣服都沒有它好（rAthena item_db_equip.yml）
+  - from: 12
+    until: 59
+    slot: garment
+    item: 2560          # 伊甸園斗篷
+    get:
+      - { quest: 伊甸園訓練一 征服沙漠 }
+      - { quest: 伊甸園訓練一 征服地下水道 }
+      - { quest: 伊甸園訓練二 征服殭屍洞 }
+      - { quest: 伊甸園訓練二 征服螞蟻地獄 }
+      - { quest: 伊甸園訓練三 征服獸人村 }
+    why: 免費，和衣服同一門課
+  - from: 60
+    slot: garment
+    item: 2571          # 伊甸園斗篷Ⅱ
+    get:
+      - { quest: 高階訓練 克魔島 }
+    why: 免費，防禦 18，無屬性傷害少 10%。大多數怪的普攻是無屬性（rAthena item_db_equip.yml）
+  - from: 12
+    until: 25
+    slot: shoes
+    item: 2456          # 伊甸園短靴I
+    get:
+      - { quest: 伊甸園訓練一 征服沙漠 }
+      - { quest: 伊甸園訓練一 征服地下水道 }
+    why: 免費，和衣服同一門課
+  - from: 26
+    until: 39
+    slot: shoes
+    item: 2457          # 伊甸園短靴 Ⅱ
+    get:
+      - { quest: 伊甸園訓練二 征服殭屍洞 }
+      - { quest: 伊甸園訓練二 征服螞蟻地獄 }
+    why: 免費，和衣服同一門課
+  - from: 40
+    until: 59
+    slot: shoes
+    item: 2458          # 伊甸園短靴 Ⅲ
+    get:
+      - { quest: 伊甸園訓練三 征服獸人村 }
+      - { quest: 伊甸園訓練三 征服獸人迷宮 }
+    why: 免費，和衣服同一門課
+  - from: 60
+    slot: shoes
+    item: 2473          # 伊甸園短靴Ⅳ
+    get:
+      - { quest: 高階訓練 克魔島 }
+    why: 免費，防禦 20，SP 恢復加 12%、HP 恢復加 28%；五連擊一次 40 SP
+  - from: 12
+    until: 59
+    slot: head_top
+    item: 5583          # 伊甸園圓帽
+    get:
+      - { quest: 伊甸園訓練一 征服沙漠 }
+      - { quest: 伊甸園訓練一 征服地下水道 }
+      - { quest: 伊甸園訓練二 征服殭屍洞 }
+      - { quest: 伊甸園訓練二 征服螞蟻地獄 }
+      - { quest: 伊甸園訓練三 征服獸人村 }
+    why: 免費，和衣服同一門課
+  - from: 60
+    slot: head_top
+    item: 18514         # 伊甸園圓帽Ⅱ[1]
+    get:
+      - { quest: 高階訓練 克魔島 }
+    why: 免費，有一個洞，攻擊時有機會加 ATK 10（rAthena item_db_equip.yml）
+  # 熔岩洞窟 3 樓的一套（熔岩獸皮外套 #15379、長靴 #22199、斗篷 #20935，每件 0.5%）不寫：那裡的怪血 122 萬，
+  # 180 級一小時只打得死 7 到 15 隻、死 1 到 3 次，湊一件要十幾小時（用練功點的帳算的，推論）。
+
+  # ---- 100 級起：貴族鎧甲，其他幾件在 shared/ ----
+  - from: 100
+    slot: armor
+    item: 450039         # 貴族火焰暴雨戰袍[1]
+    styles: [格林]
+    refine: 4
+    cards: [4031]         # 大嘴鳥卡片：HP 多 10%，練功時撿到才插
+    get:
+      - { barter: 貴族裝備 }
+    why: 防禦 70、攻擊 +50；伊甸園制服Ⅳ 防禦 70，不加攻擊（rAthena db/re/item_db_equip.yml，讀 2026-12-29）
+  - from: 100
+    slot: armor
+    item: 450038         # 貴族圓桌舞蹈戰袍[1]
+    styles: [手槍, 霰彈]
+    refine: 4
+    cards: [4031]         # 大嘴鳥卡片：HP 多 10%，練功時撿到才插
+    get:
+      - { barter: 貴族裝備 }
+    why: 防禦 70、攻擊 +50；伊甸園制服Ⅳ 防禦 70，不加攻擊（rAthena db/re/item_db_equip.yml，讀 2026-12-29）

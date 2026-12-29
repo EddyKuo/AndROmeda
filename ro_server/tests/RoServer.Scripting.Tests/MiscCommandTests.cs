@@ -310,7 +310,7 @@ public sealed class MiscCommandTests
                 $@n = needed_status_point(bStr, 4); $@t = needed_trait_point(bPow, 1);
                 needed_trait_point(bStr, 1);
                 showscript "Hi"; showscript "There", 77, 24;
-                bonus_script_clear 1;
+                bonus_script_clear 1; recalculatestat;
                 end;
             }
             """);
@@ -323,6 +323,7 @@ public sealed class MiscCommandTests
         Assert.Equal((NpcTestApi.AccountId, 2), ((int)shows[0].Args[1]!, (int)shows[0].Args[3]!));
         Assert.Equal((77, 24), ((int)shows[1].Args[1]!, (int)shows[1].Args[3]!));
         Assert.True((bool)Single(f, "ClearBonusScripts")[1]!);
+        Single(f, "RecalculateStatus");
     }
 
     [Fact]

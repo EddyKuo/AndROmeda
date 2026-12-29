@@ -58,7 +58,8 @@ private:
     ro::TextureImage background_; // side x side
     ro::TextureImage source_;     // the picture before scaling (dpi-scale)
     std::uint32_t map_w_ = 1, map_h_ = 1;
-    std::string name_;
+    std::string name_, shown_name_; // the title, and as much of it as fits beside the cell
+    std::size_t name_cell_ = 0;     // the length of the cell's text shown_name_ was cut for; 0: cut it again
     ro::RasterImage image_;
     // The named marks of the last image(): where, how big, what.
     std::vector<std::pair<int, int>> places_;

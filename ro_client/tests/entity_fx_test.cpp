@@ -213,8 +213,8 @@ int main() {
         ranks.tick(5100);
         const auto lines = ranks.take_notices();
         check(lines.size() == 11 && lines[1].text.find("Tester3 : 30") != std::string::npos &&
-                  lines[2].text.find("None : 20") != std::string::npos,
-              "printed after the 5 s wait, missing name as None");
+                  lines[2].text.find("無 : 20") != std::string::npos,
+              "printed after the 5 s wait, a missing name as 無");
         Packet other(32);
         other.u16(0, rank_names::zc_ack_reqname_bygid).u16(2, 3).u32(4, 999).text(8, "Maker");
         check(!ranks.handle(other.b, 200) && ranks.names.find(999), "answers we did not ask for pass on (cached)");

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Builds ro_agent/src/ro_agent/rules/food_table.py: what monsters drop that gives back HP or SP when it is used, and
-does nothing else. ro-agent eats it where it finds it (docs/2-dev/26-agent/265 §5.24).
+does nothing else. ro-agent eats it where it finds it (docs/2-dev/26-agent/265 §5.25).
 
   python tools/datagen/build_agent_food.py --rathena upstream/rathena --tables dist/data/tables
   python tools/datagen/build_agent_food.py --rathena upstream/rathena --tables dist/data/tables --check
@@ -19,10 +19,11 @@ import argparse
 import re
 import sys
 from pathlib import Path
-from typing import Any
 
+import agent_items
+from agent_stamps import finish, watch
 from build_agent_bows import ROOT
-from build_agent_worth import IMPORT, read_items
+from build_agent_worth import read_items
 from rank_hunting_spots import body
 
 OUT = ROOT / "ro_agent" / "src" / "ro_agent" / "rules" / "food_table.py"
@@ -53,10 +54,7 @@ def healed(script: str) -> tuple[float, float] | None:
 
 
 def build(rathena: Path, tables: Path) -> tuple[str, list[str]]:
-    items, rows = read_items(rathena), dict[int, dict[str, Any]]()
-    for file in [*(rathena / f"db/re/item_db_{kind}.yml" for kind in ("usable", "etc")), IMPORT]:
-        for row in body(file) if file.is_file() else ():
-            rows[row["Id"]] = rows.get(row["Id"], {}) | row
+    items, rows = read_items(rathena), agent_items.items(rathena)
     dropped = {
         items.ids[drop["Item"]]
         for mob in body(rathena / "db/re/mob_db.yml")
@@ -97,6 +95,7 @@ def build(rathena: Path, tables: Path) -> tuple[str, list[str]]:
 
 
 def main() -> int:
+    watch()
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--rathena", type=Path, required=True)
     parser.add_argument("--tables", type=Path, required=True, help="the folder with agent_catalog.tsv")
@@ -107,13 +106,8 @@ def main() -> int:
     if args.left_out:
         print("\n".join(left_out))
         return 0
-    if args.check:
-        same = OUT.is_file() and OUT.read_text(encoding="utf-8") == text
-        print("up to date" if same else f"{OUT} is not up to date")
-        return 0 if same else 1
-    OUT.write_text(text, encoding="utf-8", newline="\n")
-    print(f"{OUT}: {text.count(': Food(')} things to eat, {len(left_out)} left out")
-    return 0
+    done = f"{OUT.name}: {text.count(': Food(')} things to eat, {len(left_out)} left out"
+    return finish({OUT: text}, args.rathena, args.check, done)
 
 
 if __name__ == "__main__":

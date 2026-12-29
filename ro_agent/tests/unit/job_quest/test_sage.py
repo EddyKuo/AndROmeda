@@ -95,19 +95,19 @@ async def test_every_subject_leads_to_the_new_job(tmp_path: Path, quest: int) ->
     assert quest in seen and set(run.world.ended) == {"passed"}
 
 
-async def test_physics_buys_its_arrows_and_asks_the_player_for_the_holy_water(tmp_path: Path) -> None:
+async def test_physics_buys_its_arrows_and_asks_nobody_for_the_holy_water(tmp_path: Path) -> None:
     def physics(world: CourseWorld) -> None:
         world.choose = frozenset({2049})
         for number in (*ARROWS, HOLY_WATER):
             world._take(number, world.has(number))
 
     run = Run(tmp_path, "sage", 0, physics)
-    await run.until(lambda: "請服事系的角色用天使之淚做一瓶" in run.reasons[-1])
     world = run.world
-    assert [quest.quest_id for quest in world.quests] == [2062]
+    await run.until(lambda: [quest.quest_id for quest in world.quests] == [2062])
     assert all(world.has(arrow) == 0 for arrow in ARROWS)
-    world.give(HOLY_WATER, 1)
+    # Where it comes from: test_holy_water.py.
     await run.until(run.changed)
+    assert not any("請服事" in reason for reason in run.reasons)
 
 
 @pytest.mark.parametrize("right", [HISTORY, BIOLOGY, PHYSICS])

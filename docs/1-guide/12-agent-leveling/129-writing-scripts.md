@@ -9,7 +9,7 @@
 先講結論：
 
 - 只寫角色名稱和 `route: 自動` 就能練。其他每一行都是用來改掉預設，沒有要改就不用寫。
-- 選單的「檢查方案」會連路線的每一段一起檢查，要等十幾秒。物品和怪物的名字也會拿遊戲附的名稱表核對。
+- 選單的「檢查方案」會連路線的每一段一起檢查，要等幾秒到半分鐘。畫面會說看過幾段，不想等就按 Esc。物品和怪物的名字也會拿遊戲附的名稱表核對。
 - 換職業的方案裡不要寫打鬥距離和技能，初學者那一段也會吃到。轉職後另開一個方案再寫。
 
 ## 1. 兩個循環，各由哪幾行控制
@@ -45,7 +45,7 @@
 | --- | --- | --- |
 | `開始.cmd` | 選單。後面加方案名稱就直接開始 | 不用 |
 | `設定.yaml` | 帳號、權限、花費上限、全部的方案 | 只改這個 |
-| `範本/` | 各職業的完整方案、`全部選項.yaml`、`職業流派.txt`、`練功路線.txt`、`存賣清單.txt` | 只拿來抄，更新時會換掉 |
+| `範本/` | 各職業的完整方案、`全部選項.yaml`、`職業流派.txt`、`練功路線.txt`、`存賣清單.txt`、`卡片清單.txt` | 只拿來抄，更新時會換掉 |
 | `紀錄/` | 統計在 `plugins/ro-agent/state/stats.sqlite3`，紀錄檔在 `logs/`。開始時加 `--record-live` 才有錄製檔，在 `plugins/ro-agent/state/replays/` | 不用 |
 | `program/` | 程式和內建設定 | 不要改，更新時會換掉 |
 | `方案/`、`帳號/` | 舊版留下的，還能讀。同名時以 `設定.yaml` 為準 | 建議搬過去 |
@@ -147,7 +147,7 @@ plans:
       - { item: 綠色藥水, when_status_active: [中毒, 沉默, 黑暗] }   # 不寫就不會解狀態
     sit_auto: { hp_enter: 45%, hp_exit: 85%, sp_enter: 0 }   # SP 不夠不坐，改用普攻
     teleport_auto: { enabled: true, hp_below: 20% } # HP 低於兩成就飛走
-    town_service: { return_weight_pct: 66, resume_weight_pct: 60, max_fare: 2000 }  # 付費傳送一次最多 2000
+    town_service: { return_weight_pct: 69, resume_weight_pct: 60, max_fare: 2000 }  # 付費傳送一次最多 2000
     items:
       potions: { enabled: true, weight_pct: 20, zeny_pct: 30 }  # 自動挑藥水，最多占兩成負重、三成 Zeny
       each:
@@ -248,6 +248,8 @@ flowchart LR
 
 在原始碼根目錄執行，例如 `python tools/datagen/build_agent_routes.py --rathena upstream/rathena --tables dist/data/tables --check`。加 `--check` 只比對、不寫檔。配點那一支要改成 `--tables build`，它需要的 `skill_list.tsv` 不在 `dist/data/tables`。2026-12-25 四支都回答 `up to date`。
 
+改了一份手寫檔，別的產物也可能跟著過期，例如 `maps.yaml` 會影響箭的表。最後跑一次 `python tools/datagen/check_agent_data.py --fix`，它會照順序重做所有過期的檔案。
+
 ### 4.3 挑地圖的步驟
 
 1. 決定等級和每秒傷害。傷害照同職業那一段的 `dps`，實際打起來比較慢就改小。
@@ -316,17 +318,16 @@ plans:
 
 想讓二轉也自動跑，把 `job_change` 改成 `[{ to: 弓箭手 }, { to: 獵人 }]`，其他職業照樣換成自己的。這時 `goal.job_level: 50` 算的是二轉職業的 Job。騎士、獵人、祭司、吟遊詩人測過，開始前要多少錢、準備什麼見[265](../../2-dev/26-agent/265-agent-control-files.md#二轉自己跑官方任務)。
 
-### 5.2 單張地圖賺錢
+### 5.2 單地圖打寶
 
 ```yaml
 plans:
   青蛇賺錢:
     character: { name: 小商 }
-    route: pay_fild02                  # 全部的怪都不會先動手。32 級後可改 xmas_dun01
+    route: { map: pay_fild02, aim: 打寶 }   # 全部的怪都不會先動手。寫 單地圖打寶 就自己挑地圖
     build: 自動
     spending: { max_total: 0, min_zeny_left: 0 }   # 不限制。存到錢後再調高 min_zeny_left
     items:
-      sell_others_below_zeny: 3000     # 錢少於 3000 時，沒列出的普通材料也賣
       pickup: { priority_items: [青蛇卡片, 魔菇卡片] }
       each:                            # 蛇鱗、毒牙、草莓路線會自己賣，不用寫
         青蛇卡片: store
@@ -372,7 +373,7 @@ plans:
     goal: { job_level: 50 }              # 倒下回存檔點是預設，不用寫
 ```
 
-倒下一次就退回前一張，升 1 級後再試；再倒下要升 2 級、3 級。弓箭手和法師的清單可以抄 `範本/單張地圖.yaml`。
+倒下一次就退回前一張，升 1 級後再試；再倒下要升 2 級、3 級。Base 滿級後不會再升級，改成過 4 小時再試。弓箭手和法師的清單可以抄 `範本/單地圖練功.yaml`。
 
 ### 5.5 兩人隊伍
 

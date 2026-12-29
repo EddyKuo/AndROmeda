@@ -60,7 +60,7 @@ FREED_BY: Final[Mapping[int, tuple[int, ...]]] = {
 WORN: Final = frozenset({2257, 2563})
 
 GEMSTONES: Final = frozenset({715, 716, 717})
-TRAP, ALLOY_TRAP = 1065, 7940
+ALLOY_TRAP = 7940
 #: The hunter's traps: a ranger may lay them with the other kind too.
 HUNTER_TRAPS: Final = frozenset(range(115, 126))
 

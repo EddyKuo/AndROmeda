@@ -5,7 +5,9 @@
   python tools/datagen/build_warper_npc.py --world-info build/world_info.tsv --check
 
 Writes ro_server/data/import/npc/warper_tw.txt, a script in the rAthena script
-dialect, with every town, field and dungeon the server loads.
+dialect, with every town, field and dungeon the server loads, and beside it
+ro_agent/src/ro_agent/behavior/town/warper_table.py: which of its menu entries
+lead to which map, for ro-agent.
 
 Sources (read at build time):
 
@@ -35,12 +37,14 @@ import argparse
 import re
 import struct
 import sys
+import textwrap
 import zlib
 from collections import Counter, defaultdict
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 OUT = ROOT / 'ro_server' / 'data' / 'import' / 'npc' / 'warper_tw.txt'
+TABLE = ROOT / 'ro_agent' / 'src' / 'ro_agent' / 'behavior' / 'town' / 'warper_table.py'
 RATHENA = ROOT / 'upstream' / 'rathena'
 
 # Where the NPC stands: prt_fild08 just outside Prontera's south gate. Players from the gate land on 170,375
@@ -459,12 +463,46 @@ def render(towns, fields, dungeons) -> str:
     return '\n'.join(s.lines) + '\n'
 
 
+TABLE_HEAD = '''"""Which menu entries of 免費傳送師 lead to which map.
+
+Written by tools/datagen/build_warper_npc.py together with the NPC itself (warper_tw.txt): do not edit it by hand.
+A map that is not here is not offered by the warper. What the menus really show is compared again when talking.
+"""
+
+from __future__ import annotations
+
+# Kind of place to its regions: (menu entry, maps). The towns have no menu of regions.
+REGIONS: dict[str, tuple[tuple[str, str], ...]] = {
+'''
+
+
+def render_table(towns, fields, dungeons) -> str:
+    """As `ruff format` in ro_agent wants it: at most 120 columns, of which a Chinese character takes two."""
+    out = [TABLE_HEAD]
+    for kind, groups in (('城鎮', [('', towns)]), ('野外', fields), ('迷宮', dungeons)):
+        out.append(f'    "{kind}": (\n')
+        for name, entries in groups:
+            maps = ' '.join(e[0] for e in entries)
+            row = f'        ("{name}", "{maps}"),\n'
+            if sum(1 + (ord(c) > 0x2e7f) for c in row) - 1 <= 120:
+                out.append(row)
+                continue
+            out.append(f'        (\n            "{name}",\n')
+            lines = [maps] if len(maps) <= 105 else textwrap.wrap(maps, 91)
+            out += [f'            "{text} "\n' for text in lines[:-1]] + [f'            "{lines[-1]}",\n']
+            out.append('        ),\n')
+        out.append('    ),\n')
+    out.append('}\n')
+    return ''.join(out)
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument('--world-info', required=True, type=Path)
     ap.add_argument('--rathena', type=Path, default=RATHENA)
     ap.add_argument('--out', type=Path, default=OUT)
-    ap.add_argument('--check', action='store_true', help='exit 1 if the script is out of date')
+    ap.add_argument('--table', type=Path, default=TABLE)
+    ap.add_argument('--check', action='store_true', help='exit 1 if one of the two files is out of date')
     ap.add_argument('--report', action='store_true', help='print the counts and the skipped maps')
     a = ap.parse_args()
     towns, fields, dungeons, skipped = build(a.world_info, a.rathena)
@@ -474,12 +512,15 @@ def main() -> int:
               f'dungeons {sum(len(e) for _, e in dungeons)} in {len(dungeons)}', file=sys.stderr)
         for why, ms in skipped.items():
             print(f'skipped ({why}) {len(ms)}: {" ".join(ms)}', file=sys.stderr)
+    files = {a.out: text, a.table: render_table(towns, fields, dungeons)}
     if a.check:
-        if not a.out.exists() or a.out.read_text(encoding='utf-8').replace('\r\n', '\n') != text:  # a CRLF checkout is fine
-            print(f'{a.out} is out of date: run tools/datagen/build_warper_npc.py', file=sys.stderr)
-            return 1
-        return 0
-    a.out.write_text(text, encoding='utf-8', newline='\n')
+        # a CRLF checkout is fine
+        old = [p for p, t in files.items() if not p.exists() or p.read_text(encoding='utf-8').replace('\r\n', '\n') != t]
+        for p in old:
+            print(f'{p} is out of date: run tools/datagen/build_warper_npc.py', file=sys.stderr)
+        return 1 if old else 0
+    for p, t in files.items():
+        p.write_text(t, encoding='utf-8', newline='\n')
     return 0
 
 

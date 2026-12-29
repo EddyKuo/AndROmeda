@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import json
+from dataclasses import replace
 from pathlib import Path
 
 import pytest
@@ -9,15 +10,18 @@ from replay_fakes import MemoryFile, full_frame, full_intent, make_profile, reco
 from ro_agent.engine.ports import Command, CommandKind
 from ro_agent.engine.types import (
     ActionKind,
+    BagItem,
     Decision,
     Mode,
     RunState,
     Skipped,
     SourceKind,
     SourceRef,
+    StorageState,
     Ticket,
     TicketState,
 )
+from ro_agent.telemetry.changes import changes
 from ro_agent.telemetry.format import (
     FORMAT_VERSION,
     CommandRecord,
@@ -77,6 +81,24 @@ def test_every_record_type_survives(tmp_path: Path) -> None:
     assert recording.name == "a.jsonl"
     # The settings come back as they were, and the header says which they are.
     assert PROFILE.load().digest() == make_profile().digest() == HEADER.profile_digest
+
+
+@pytest.mark.parametrize("version", [1, 2])
+def test_the_places_of_an_item_come_out_of_an_older_file(version: int) -> None:
+    """Up to version 2 they were called equip_slots (where it is worn) and wear_slots (where it could be)."""
+    ring = BagItem(7, 2601, 1, "ring", worn_in=8, fits_in=136)
+    worn = replace(full_frame(0, 0), bag=(ring, replace(ring, index=8, worn_in=128)), cart=(ring,))
+    off = replace(worn, index=1, now_ms=100, bag=(replace(ring, worn_in=0), worn.bag[1]))
+    stored = replace(off, index=2, now_ms=200, storage=StorageState(open=True, items=(ring,)), bag=())
+    now = [encode(replace(HEADER, format=version)), encode(FrameRecord(worn))]
+    if version == 1:
+        now += [encode(FrameRecord(off)), encode(FrameRecord(stored))]
+    else:
+        now += [encode(changes(worn, off)), encode(changes(off, stored))]
+    now.append(encode(EndRecord(3, 0)))
+    old = [line.replace(b'"worn_in"', b'"equip_slots"').replace(b'"fits_in"', b'"wear_slots"') for line in now]
+    assert [line for line in old if b"equip_slots" in line] == old[1:-1]
+    assert parse_recording(old).frames == (worn, off, stored)
 
 
 @pytest.mark.parametrize("version", [FORMAT_VERSION + 1, 0, True, "1", None])

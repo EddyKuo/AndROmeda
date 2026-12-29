@@ -9,7 +9,7 @@
 //   skill_attack) and 7438-7449 (UNT_CLOUD_KILL with SD_ANIMATION|SD_LEVEL, UNT_VACUUM_EXTREME pulls one more target
 //   every 500 ms); skill_unit_onleft 7733-7737 (Warmer and insignias end off the field); SO_SPELLFIST castbegin
 //   8368-8372 (only while a bolt is being cast); SO_FIREWALK / SO_ELECTRICWALK castbegin 8894-8901 (not before every
-//   cell was walked); SO_PSYCHIC_WAVE SP 10053-10056 (elemental options are not ported, so never 1.5x);
+//   cell was walked); SO_PSYCHIC_WAVE SP 10053-10056 (1.5x with an elemental option);
 //   unit.cpp:2259-2265 (the bolts remember skill_id_old) and 2211 (Spell Fist may be used while casting);
 //   map.cpp map_moveblock 598-613 (SC_PROPERTYWALK leaves a unit on the cell left, up to MaxCount);
 //   status.cpp: SC_STRIKING 12037-12042 / 14678-14685 (SP each second) / WATK 7381-7382 / perfect hit 4879-4880,
@@ -22,15 +22,8 @@
 // Coverage: SO_PSYCHIC_WAVE, SO_DIAMONDDUST, SO_EARTHGRAVE, SO_VARETYR_SPEAR, SO_POISON_BUSTER, SO_STRIKING, SO_WARMER,
 // SO_VACUUM_EXTREME, SO_CLOUD_KILL, SO_SPELLFIST, SO_ARRULLO, SO_FIREWALK, SO_ELECTRICWALK, SO_FIRE_INSIGNIA,
 // SO_WATER_INSIGNIA, SO_WIND_INSIGNIA, SO_EARTH_INSIGNIA.
-// Left out: the Elemental spirits (SO_SUMMON_AGNI / AQUA / VENTUS / TERA, SO_EL_CONTROL / ACTION / ANALYSIS / CURE /
-// SYMPATHY: rathena's elemental.cpp unit type BL_ELEM is not ported), so the *_OPTION bonuses (Psychic Wave element,
-// Diamond Dust / Earth Grave / Varetyr / Poison Buster / Cloud Kill / Fire Walk job level bonuses) never apply; the
-// insignia regen rate on elementals; SC_CLOUD_POISON's poison resist cut (battle_calc_cardfix_debuff is not ported);
-// the 10 % WATK of a level 2 insignia (status.cpp:7387-7391), Earth Insignia's max HP / SP (3170-3171, 3334-3335) and
-// Wind Insignia's ASPD (8343-8344, 8533-8534); Crystalize raising wind magic damage (battle.cpp:650-657: AttrFix does not
-// know the skill type); fire hits ending SC_CRYSTALIZE (battle.cpp:603-604);
-// Crystalize making weapon hits on players break armor (battle.cpp:1767); Deep Sleep ending on damage
-// (battle.cpp:1763-1765, also SC_DEEPSLEEP's 1.5x damage taken).
+// The Elemental spirits are in ElementalSkills.cs and Units/ElementalPort.cs. Left out: the insignia regen rate on
+// elementals, SC_CLOUD_POISON's poison resist cut (battle_calc_cardfix_debuff is not ported).
 using RoServer.Core.Battle;
 using RoServer.Core.Data;
 using RoServer.Core.Status;
@@ -105,17 +98,28 @@ public static class SorcererSkills
             case SO_DIAMONDDUST when sc.Has(SorcererSc.CoolerOption): ratio += JobLevel(src) * 5; break;
             case SO_EARTHGRAVE or SO_POISON_BUSTER when sc.Has(SorcererSc.CursedSoilOption): ratio += JobLevel(src) * 5; break;
             case SO_VARETYR_SPEAR when sc.Has(SorcererSc.BlastOption): ratio += JobLevel(src) * 5; break;
-            case SO_CLOUD_KILL when sc.Has(SorcererSc.CursedSoilOption): ratio += JobLevel(src); break;
+            case SO_CLOUD_KILL: // cloudkill.cpp:26-32
+                if (sc.Has(SorcererSc.CursedSoilOption)) ratio += JobLevel(src);
+                if (sc.Has(ElementalMasterSpiritSc.DeepPoisoningOption)) ratio += ratio * 1500 / 100;
+                break;
             case SO_FIREWALK when sc.Has(SorcererSc.HeaterOption): ratio += JobLevel(src) / 2; break;
             case SO_ELECTRICWALK when sc.Has(SorcererSc.BlastOption): ratio += JobLevel(src) / 2; break;
         }
     }
 
+    /// <summary>The options that Psychic Wave takes its element from, in rathena's order (psychicwave.cpp:40-50).</summary>
+    private static readonly int[] PsychicWaveOptions =
+    [
+        SorcererSc.HeaterOption, SorcererSc.CoolerOption, SorcererSc.BlastOption, SorcererSc.CursedSoilOption,
+        ElementalMasterSpiritSc.FlameTechnicOption, ElementalMasterSpiritSc.ColdForceOption, ElementalMasterSpiritSc.GraceBreezeOption,
+        ElementalMasterSpiritSc.EarthCareOption, ElementalMasterSpiritSc.DeepPoisoningOption,
+    ];
+
     /// <summary>SkillPsychicWave::modifyElement: the element of the first option the caster has (its val3).</summary>
     public static int Element(BattleUnit src, int skillId, int element)
     {
         if (skillId != SO_PSYCHIC_WAVE || src.Unit?.Sc is not { Empty: false } sc) return element;
-        foreach (var t in new[] { SorcererSc.HeaterOption, SorcererSc.CoolerOption, SorcererSc.BlastOption, SorcererSc.CursedSoilOption })
+        foreach (var t in PsychicWaveOptions)
             if (sc.Get(t) is { } e) return e.Val3;
         return element;
     }
@@ -585,6 +589,16 @@ public static class SorcererSkills
 
     /// <summary>pc_bonus perfect hit (status.cpp:4879-4880): Striking.</summary>
     public static int PerfectHit(Player p) => p.Sc.Has(SorcererSc.Striking) ? 20 + 10 * SkillTree.Check(p, SO_STRIKING) : 0;
+
+    /// <summary>A level 3 insignia raises the offensive magic of its element (battle.cpp:5985-5992).</summary>
+    public static int InsigniaMagic(StatusChanges sc, int element) => element switch
+    {
+        EleFire => Insignia(sc, SorcererSc.FireInsignia),
+        EleWater => Insignia(sc, SorcererSc.WaterInsignia),
+        EleWind => Insignia(sc, SorcererSc.WindInsignia),
+        EleEarth => Insignia(sc, SorcererSc.EarthInsignia),
+        _ => 0,
+    } == 3 ? 25 : 0;
 
     /// <summary>battle_attr_fix (battle.cpp:603-675, RENEWAL): the ratio the target's statuses add for this element.</summary>
     public static int AttrRatio(StatusChanges? tsc, int atkElem, bool magic)

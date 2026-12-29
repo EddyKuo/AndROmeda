@@ -5,18 +5,21 @@ from __future__ import annotations
 import json
 import os
 import shutil
+import subprocess
+import sys
+import threading
 from collections.abc import Iterator
 from pathlib import Path
 
 import pytest
 from test_starter import FIRST, PROJECT, Answers
 
-from ro_agent import connect, home, policy, starter
+from ro_agent import connect, home, policy, starter, whole_file
 from ro_agent.config.catalog import JsonCatalog
 from ro_agent.config.credentials import Credentials, load_credentials
 from ro_agent.config.loader import FileProfileLoader
 from ro_agent.config.private_file import is_private
-from ro_agent.config.profile import ConfigError
+from ro_agent.config.profile import ConfigError, Problem
 from ro_agent.home import Home, SettingsFile, home_of
 from ro_agent.launch import CLIENT, prepare_prefs
 from ro_agent.live import LiveOptions
@@ -145,6 +148,68 @@ def test_the_menu_changes_a_line_and_leaves_the_comments(computer: Computer) -> 
     assert list(here.folder.glob(".*")) == []
 
 
+@pytest.mark.parametrize("private", [True, False])
+def test_a_change_while_the_file_is_in_use_leaves_no_copy_of_it(
+    computer: Computer, monkeypatch: pytest.MonkeyPatch, private: bool
+) -> None:
+    here = computer.home
+    here.settings.write_text('server: "x:1"\naccount: { user: "me", password: "hunter2" }\n', encoding="utf-8")
+    settings, before = SettingsFile(here), files(here.folder)
+
+    def in_use(self: Path, target: Path) -> Path:
+        raise PermissionError(13, "in use")
+
+    with monkeypatch.context() as patch:
+        patch.setattr(Path, "replace", in_use)
+        with pytest.raises(OSError):
+            settings.put_account({"pin": "0012"}) if private else settings.put("server", "y:2")
+    assert files(here.folder) == before
+
+
+def test_notepad_does_not_get_the_account(computer: Computer, monkeypatch: pytest.MonkeyPatch) -> None:
+    computer.home.settings.touch()
+    monkeypatch.setattr(sys, "platform", "win32")
+    monkeypatch.setenv("RO_AGENT_PASSWORD", "hunter2")
+    asked: list[set[str]] = []
+    monkeypatch.setattr(subprocess, "Popen", lambda words, env=os.environ: asked.append({*map(str.upper, env)}))
+    home.show(computer.home.settings)
+    assert len(asked) == 1 and "RO_AGENT_PASSWORD" not in asked[0] and "PATH" in asked[0]
+
+
+def test_a_copy_that_was_left_before_is_taken_away(computer: Computer) -> None:
+    here = computer.home
+    for name in (f".{home.SETTINGS}.75784", f"{home.SETTINGS}.75784.tmp"):
+        (here.folder / name).write_text('account: { user: "me", password: "hunter2" }\n', encoding="utf-8")
+        os.utime(here.folder / name, (1, 1))
+    home.prepare(here, PROJECT / "presets", renew=False)
+    assert not [name for name in files(here.folder) if "75784" in name]
+
+
+def test_a_file_that_nobody_can_tell_of_is_not_opened_to_others(
+    computer: Computer, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    here = computer.home
+    here.settings.write_text('server: "x:1"\n', encoding="utf-8")
+    settings = SettingsFile(here)
+
+    def cannot_tell(path: Path) -> bool:
+        raise PermissionError(5, "no")
+
+    for place in (home, whole_file):
+        monkeypatch.setattr(place, "is_private", cannot_tell)
+    settings.put("server", "y:2")
+    assert is_private(here.settings)
+
+
+def test_a_file_saved_as_ansi_meanwhile_is_told_with_its_line(computer: Computer) -> None:
+    here = computer.home
+    here.settings.write_text("mode: active\n", encoding="utf-8")
+    settings = SettingsFile(here)
+    here.settings.write_bytes('mode: active\nserver: "x:1"  # 主機\n'.encode("cp950"))
+    with pytest.raises(ConfigError, match=r"設定\.yaml 第 2 行.*UTF-8"):
+        settings.put("server", "y:2")
+
+
 @pytest.mark.parametrize(
     ("text", "line"),
     [
@@ -236,8 +301,8 @@ def test_what_a_plan_may_do_and_spend(computer: Computer) -> None:
     settings = SettingsFile(computer.home)
     settings.put("deny", ["分配素質點數"])
     settings.put("ask_in_game", True, "新手練功")
-    text = settings.path.read_text(encoding="utf-8").replace("max_total: 0", "max_total: 5000")
-    settings.path.write_text(text, encoding="utf-8")
+    text = computer.home.settings.read_text(encoding="utf-8").replace("max_total: 0", "max_total: 5000")
+    computer.home.settings.write_text(text, encoding="utf-8")
     computer.start(plan="新手練功")
     launched = computer.runs[1].launch
     assert launched is not None and launched.policy is not None
@@ -255,6 +320,47 @@ def test_what_cannot_be_denied(computer: Computer, word: str) -> None:
         policy.allowed(keys, at)
 
 
+LIMITED = """
+deny: [修理裝備]
+plans:
+  甲:
+    mode: active
+    auto_reload: false
+    build: 自動
+    route: 自動
+    deny: [賣東西給 NPC, 分配素質點數]
+    spending: { max_total: 4000 }
+"""
+
+
+@pytest.mark.parametrize(
+    "step", ["", "＠弓箭單人練功1", "＠弓箭單人練功1＋轉職獵人4002：瑪哪樹枝1", "＠＋任務製作箭矢1：樹脂1"]
+)
+def test_the_limits_of_a_plan_hold_in_every_step_of_it(
+    computer: Computer, monkeypatch: pytest.MonkeyPatch, step: str
+) -> None:
+    """They held only until the first step of the route was loaded: then there was no limit at all."""
+    monkeypatch.setattr(policy, "SEEN_SEC", 0.0)
+    settings, told = computer.home.settings, computer.home.settings.with_name("told.json")
+    settings.write_text(LIMITED, encoding="utf-8")
+    assert policy.write(told, settings, "甲")
+    before = told.read_text(encoding="utf-8")
+    data = json.loads(before)
+    assert set(LABELS) - set(data["permissions"]) == {"act.shop.repair", "act.shop.sell", "act.allocate.stat"}
+    assert data["limits"]["maxTotal"] == 4000
+
+    class Any_:
+        def names(self) -> tuple[str, ...]:
+            return ()
+
+        def load(self, name: str | None) -> object:
+            return name
+
+    assert policy.TellingLoader(Any_(), told, settings).load(f"甲{step}")  # type: ignore[arg-type]
+    assert told.read_text(encoding="utf-8") == before
+    assert policy.read_keys(settings, f"甲{step}")[0].auto_reload is False
+
+
 def test_a_reload_tells_the_game_what_is_allowed_now(computer: Computer, monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.setattr(policy, "SEEN_SEC", 0.0)
     computer.start(*FIRST, plan="新手練功")
@@ -270,3 +376,81 @@ def test_a_reload_tells_the_game_what_is_allowed_now(computer: Computer, monkeyp
     other = launched.policy.with_name("other.json")
     policy.TellingLoader(files, other, here.settings).load("新手練功")
     assert not other.exists()
+
+
+def test_settings_that_do_not_come_into_use_do_not_leave_their_limits(
+    computer: Computer, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    monkeypatch.setattr(policy, "SEEN_SEC", 0.0)
+    settings, told = computer.home.settings, computer.home.settings.with_name("told.json")
+
+    def limit(name: str, zeny: int) -> None:
+        settings.write_text(f"plans:\n  {name}: {{ spending: {{ max_total: {zeny} }} }}\n", encoding="utf-8")
+
+    def allowed() -> int:
+        return int(json.loads(told.read_text(encoding="utf-8"))["limits"]["maxTotal"])
+
+    class Files:
+        def names(self) -> tuple[str, ...]:
+            return ()
+
+        def load(self, name: str | None) -> object:
+            if name == "丙":
+                raise ConfigError([Problem("寫錯了", None)])
+            return name
+
+    loader = policy.TellingLoader(Files(), told, settings)  # type: ignore[arg-type]
+    loader.put_back()
+    limit("甲", 1000)
+    policy.write(told, settings, "甲")
+    # What the run begins with.
+    loader.load("甲")
+    limit("乙", 900000)
+    loader.load("乙")
+    assert allowed() == 900000
+    # The file of the player says something else by now, so it cannot be read there any more.
+    with pytest.raises(ConfigError):
+        loader.load("丙")
+    loader.put_back()
+    assert allowed() == 1000
+    loader.load("乙")
+    loader.used()
+    limit("丁", 5)
+    loader.load("丁")
+    loader.put_back()
+    assert allowed() == 900000
+
+
+def test_an_older_load_that_ends_later_does_not_set_the_limits(
+    computer: Computer, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    monkeypatch.setattr(policy, "SEEN_SEC", 0.0)
+    settings, told = computer.home.settings, computer.home.settings.with_name("told.json")
+    settings.write_text(
+        "plans:\n  甲: { spending: { max_total: 1000 } }\n  乙: { spending: { max_total: 900000 } }\n", encoding="utf-8"
+    )
+    policy.write(told, settings, None)
+    reading, may_end = threading.Event(), threading.Event()
+
+    class Slow:
+        def names(self) -> tuple[str, ...]:
+            return ()
+
+        def load(self, name: str | None) -> object:
+            if name == "乙":
+                reading.set()
+                assert may_end.wait(10)
+            return name
+
+    loader = policy.TellingLoader(Slow(), told, settings)  # type: ignore[arg-type]
+    # What the engine does when 甲 is wanted while 乙 is still being read: the thread of 乙 goes on.
+    older = threading.Thread(target=loader.load, args=("乙",))
+    older.start()
+    assert reading.wait(10)
+    loader.load("甲")
+    may_end.set()
+    older.join(10)
+    assert json.loads(told.read_text(encoding="utf-8"))["limits"]["maxTotal"] == 1000
+    # And the one that is asked for next counts again.
+    loader.load("乙")
+    assert json.loads(told.read_text(encoding="utf-8"))["limits"]["maxTotal"] == 900000

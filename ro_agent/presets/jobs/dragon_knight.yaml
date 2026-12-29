@@ -15,9 +15,9 @@ combat:
 
 # 缺少狀態時自動補上
 buffs:
-  - skill: 霸體               # 被圍時才開，避免一直被打斷
+  - skill: 霸體               # 被圍時、SP 用不完才開。它只讓走路不停頓，不加攻擊；SP 低的時候留給攻擊技能
     use_learned_max: true
-    sp_above: 20%
+    sp_above: 60%
     min_aggressives: 2
     when_status_missing: [霸體]
 
@@ -26,10 +26,10 @@ buffs:
     sp_above: 25%
     when_status_missing: [雙手劍攻擊速度增加]
 
-  - skill: 雙劍挌擋           # 騎士領主，要拿雙手劍。被打時才開
+  - skill: 雙劍挌擋           # 騎士領主，要拿雙手劍。一分鐘 50 SP，是回復量的一大半，所以兩隻以上在打你才開
     use_learned_max: true
     sp_above: 25%
-    min_aggressives: 1
+    min_aggressives: 2
     when_status_missing: [104]   # 雙劍挌擋的狀態
 
   - skill: 靈氣劍             # 騎士領主
@@ -80,12 +80,9 @@ attack_skills:
     use_learned_max: true
     sp_above: 40%
 
+  # 三轉和二轉照「每點 SP 打出多少傷害」排：SP 回得慢，門檻一樣時排前面的先放。
+  # 音速衝擊波 127%、風壓飛刃 71%（每多一隻再加一份）、怪物互擊 45%、致命爆裂 41%、狂擊 27%
   # 三轉
-  - skill: 致命爆裂           # 以自己為中心
-    use_learned_max: true
-    sp_above: 25%
-    min_safe_hits: 2
-
   - skill: 風壓飛刃           # 以自己為中心
     use_learned_max: true
     sp_above: 25%
@@ -93,27 +90,27 @@ attack_skills:
 
   - skill: 音速衝擊波         # 打單隻
     use_learned_max: true
-    sp_above: 40%
+    sp_above: 25%
 
-  - skill: 致命爆裂           # 還沒學音速衝擊波時，單隻也用
-    use_learned_max: true
-    sp_above: 50%
-
-  # 進階二轉以下
-  - skill: 怪物互擊
+  - skill: 風壓飛刃           # 音速衝擊波還在冷卻，或還沒學到時
     use_learned_max: true
     sp_above: 25%
+
+  - skill: 致命爆裂           # 以自己為中心，很花 SP
+    use_learned_max: true
+    sp_above: 60%
     min_safe_hits: 2
+
+  # 進階二轉以下
+  - skill: 怪物互擊           # 拿雙手劍打單隻也中兩下，是狂擊的 2.5 倍
+    use_learned_max: true
+    sp_above: 25%
 
   - skill: 怒爆
     use_learned_max: true
     sp_above: 35%
     min_safe_hits: 3
     min_hp_after: 50%
-
-  - skill: 怪物互擊           # 單隻也比狂擊痛，SP 多才用
-    use_learned_max: true
-    sp_above: 50%
 
   - skill: 狂擊
     use_learned_max: true

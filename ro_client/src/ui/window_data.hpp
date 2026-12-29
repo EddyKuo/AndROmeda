@@ -53,7 +53,8 @@ inline constexpr std::uint16_t zc_itemidentify_list = 0x0177, cz_req_itemidentif
 struct QuestObjective {
     std::uint32_t hunt_id = 0, mob_type = 0, mob_id = 0;
     std::uint16_t min_level = 0, max_level = 0, count = 0, total = 0;
-    std::string mob_name;
+    std::string mob_name; // as it is shown
+    std::string sent;     // as the server wrote it: what mob_name is made from, each time anew
 };
 struct QuestEntry {
     std::uint32_t id = 0;
@@ -137,6 +138,8 @@ public:
     void homun_rename(const std::string& name);
     void merc_command(std::uint8_t command); // 1 info, 2 delete
     void request_card_list(std::uint16_t card_index);
+    // For a plugin: without the list (rathena clif_parse_InsertCard does not ask for it).
+    void insert_card(std::uint16_t card_index, std::uint16_t gear_index);
     // The row picked in the open ItemPick; nullopt = cancel.
     void pick(std::optional<std::size_t> row);
     void emote(std::uint8_t type);

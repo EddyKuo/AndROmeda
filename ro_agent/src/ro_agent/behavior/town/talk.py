@@ -5,16 +5,23 @@ from __future__ import annotations
 import re
 from collections.abc import Callable, Sequence
 
+from ro_agent.behavior.memory import WAITING
 from ro_agent.behavior.situation import Halt, Hold, Outcome, Situation
-from ro_agent.behavior.town.state import HOSTED, TALKING, Talk
+from ro_agent.behavior.town.state import HOSTED, TALKING, WINDOWS, Talk
 from ro_agent.engine import events
-from ro_agent.engine.types import ActionKind, DialogState, Priority, SourceRef, Unit
+from ro_agent.engine.types import ActionKind, DialogState, Priority, SourceRef, Ticket, Unit
+from ro_agent.rules.names import visible
 
 # No new page and no window for this long after our answer.
 ANSWER_MS = 10_000
 MAX_TURNS = 30
+# So many answers of one talk may never have been given. After that the player looks at it.
+MAX_UNHEARD = 2
+LAST_MS = 5_000
 # The client's own talks (repair, paid routes) may leave their window for a moment.
 HOSTED_MS = 3_000
+# A window that has refused so often to close stays open.
+MOST_REFUSALS = 3
 
 _COLOR = re.compile(r"\^[0-9A-Fa-f]{6}")
 
@@ -35,6 +42,22 @@ def last_words(text: str) -> str:
         elif line:
             lines.append(line)
     return "".join(lines)[:80]
+
+
+def close_windows(s: Situation) -> Outcome:
+    """Nothing else goes while a shop or the storage is open."""
+    if s.waiting(*WINDOWS):
+        return Hold("等待視窗開關的結果")
+    for kind, state, name in (
+        (ActionKind.SHOP_CLOSE, s.frame.shop, "商店"),
+        (ActionKind.STORAGE_CLOSE, s.frame.storage, "倉庫"),
+        (ActionKind.REFINE_CLOSE, s.frame.refine, "精煉視窗"),
+    ):
+        if state is not None and state.open:
+            if s.memory.town.failed(kind) >= MOST_REFUSALS:
+                return Halt("window_stuck", f"{name}關不掉（{s.memory.town.failures[kind][1]}）")
+            return s.intent(kind, {}, Priority.SUPPORT, f"關閉{name}", "這裡的事辦完了", None)
+    return None
 
 
 def pick(texts: Sequence[str]) -> Chooser:
@@ -71,7 +94,8 @@ def stranger(s: Situation) -> Outcome:
         return None
     if town.talk is not None and (dialog is None or not dialog.open or _is_with(dialog, town.talk)):
         return None
-    who = "" if dialog is None or not dialog.npc_name else f"（{dialog.npc_name}）"
+    who = visible(dialog.npc_name or "") if dialog is not None else ""
+    who = f"（{who}）" if who else ""
     # The guards of a guild do so again when a trip leads past them while its quest goes on (behavior.job_quest).
     changing = town.job is not None or (town.trip is not None and bool(s.memory.quest.job))
     if changing and dialog is not None and dialog.open and dialog.kind == "close":
@@ -109,18 +133,58 @@ def _is_with(dialog: DialogState, talk: Talk) -> bool:
     return dialog.npc is not None and dialog.npc == talk.npc
 
 
+def _lost(s: Situation, talk: Talk) -> Ticket | None:
+    """The first of this talk whose end nobody knows, and that has not been dealt with."""
+    return next(
+        (
+            ticket
+            for ticket in s.context.open_tickets
+            if ticket.kind in TALKING
+            and ticket.state not in WAITING
+            and ticket.created_ms >= talk.since_ms
+            and ticket.operation_id not in talk.heard
+        ),
+        None,
+    )
+
+
+def _went_on(dialog: DialogState | None, talk: Talk, lost: Ticket) -> bool:
+    """The page shows it."""
+    if dialog is None or not dialog.open:
+        return talk.opened
+    if lost.kind is ActionKind.DIALOG_TALK:
+        return _is_with(dialog, talk)
+    return dialog.step != lost.args.get("step")
+
+
 def converse(
-    s: Situation, npc: Unit, about: str, choose: Chooser, label: str, source: SourceRef | None, pages: int = MAX_TURNS
+    s: Situation,
+    npc: Unit,
+    about: str,
+    choose: Chooser,
+    label: str,
+    source: SourceRef | None,
+    pages: int = MAX_TURNS,
+    number: int | None = None,
 ) -> Outcome:
-    """None: the conversation has taken place and is over."""
+    """None: the conversation has taken place and is over. ``number``: the answer when he asks how many."""
     town, dialog = s.memory.town, s.frame.dialog
     if town.talk is None or (town.talk.about, town.talk.npc) != (about, npc.key):
         town.talk = Talk(npc.key, about, s.now, last_ms=s.now)
     talk = town.talk
     if (waiting := s.waiting(*TALKING)) is not None:
         return Hold(f"{label}：等待對話回應" if waiting.kind is not ActionKind.DIALOG_TALK else f"{label}：等 NPC 回應")
-    if (lost := s.locked(*TALKING)) is not None and lost.created_ms >= talk.since_ms:
-        return Halt("unknown_result", f"{label}：對話操作的結果不明，請看畫面上的對話")
+    if (lost := _lost(s, talk)) is not None:
+        if _went_on(dialog, talk, lost):
+            town.count_talk(talk, lost, s.now)
+        else:
+            # The client shows another page as soon as it has sent an answer, and takes none for a page that has gone
+            # (its dialog_next and answered()). So if this page stays until the ticket is let go of (ticket_book.py
+            # ANSWER_MS), it was never answered, and what comes below cannot do it twice.
+            talk.unheard.add(lost.operation_id)
+            if len(talk.unheard) > MAX_UNHEARD and s.now - lost.updated_ms >= LAST_MS:
+                return Halt("unknown_result", f"{label}：對話操作的結果一直不明，請看畫面上的對話")
+            return Hold(f"{label}：等對話回應")
     if town.failed(*TALKING) >= 3:
         why = next(town.failures[kind][1] for kind in TALKING if kind in town.failures)
         return Halt("dialog_stuck", f"{label}：對話連續被拒絕（{why}）")
@@ -161,9 +225,12 @@ def converse(
                 # Chosen once already, and here is the same menu again: the NPC will not do it.
                 chosen, answer = plain(dialog.options[index]), last_words(talk.said)
                 talk.refusal = f"{label}：NPC 不接受「{chosen}」" + (f"，說「{answer}」" if answer else "")
-                return converse(s, npc, about, choose, label, source, pages)
+                return converse(s, npc, about, choose, label, source, pages, number)
             talk.asked = (talk.menus, dialog.options, index)
             text = dialog.options[index]
             args = {"step": dialog.step, "option": index, "text": text}
             return s.intent(ActionKind.DIALOG_CHOOSE, args, Priority.SUPPORT, label, f"選「{plain(text)}」", source)
+        case "number" if number is not None:
+            args = {"step": dialog.step, "value": number}
+            return s.intent(ActionKind.DIALOG_NUMBER, args, Priority.SUPPORT, label, f"輸入 {number}", source)
     return Halt("unknown_dialog", f"{label}：NPC 要求輸入，交給玩家")

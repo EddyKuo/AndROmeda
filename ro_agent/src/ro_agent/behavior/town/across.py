@@ -9,7 +9,8 @@ from __future__ import annotations
 from ro_agent.behavior.situation import Situation
 from ro_agent.behavior.town import warper
 from ro_agent.behavior.town.places import Place
-from ro_agent.behavior.town.state import FREE_WING, count, wings_home
+from ro_agent.behavior.town.state import count, wings_home
+from ro_agent.rules.bag import FREE_BUTTERFLY_WING
 
 CITY = "prontera"
 # Reached through doors in the north of the city.
@@ -25,15 +26,15 @@ KEPT = 2
 
 def worth_a_wing(s: Situation, goal: Place) -> bool:
     """Out of a shop to the south gate."""
-    if (s.me.map or "").casefold() not in INDOORS or not _is_south(goal):
+    if s.here not in INDOORS or not _is_south(goal):
         return False
     # Only what was given: a bought one costs 1,000 Zeny, and a quest in far towns wants them for the way back.
-    return count(s.frame.bag, FREE_WING) > 0 and wings_home(s.frame.bag) > KEPT and saved_here(s)
+    return count(s.frame.bag, FREE_BUTTERFLY_WING) > 0 and wings_home(s.frame.bag) > KEPT and saved_here(s)
 
 
 def worth_the_warper(s: Situation, goal: str) -> bool:
     """Whether he is the shorter way to a place in the north of the city."""
-    here, cell = (s.me.map or "").casefold(), s.me.cell
+    here, cell = s.here, s.me.cell
     if goal.casefold() not in INDOORS or cell is None or s.memory.town.not_into_the_city:
         return False
     return (here == CITY and cell[1] <= SOUTH_Y) or at_the_gate(s)
@@ -42,14 +43,14 @@ def worth_the_warper(s: Situation, goal: str) -> bool:
 def out_of_izlude(s: Situation) -> bool:
     """Home by one of the wings that were given. Seen live: 68 seconds on foot from the swordmen's guild to the tool
     shop of Prontera, with eight such wings in the bag."""
-    if (s.me.map or "").casefold() not in IZLUDE or "wing" in s.memory.town.tried:
+    if s.here not in IZLUDE or "wing" in s.memory.town.tried:
         return False
-    return count(s.frame.bag, FREE_WING) > 0 and wings_home(s.frame.bag) > KEPT and saved_here(s)
+    return count(s.frame.bag, FREE_BUTTERFLY_WING) > 0 and wings_home(s.frame.bag) > KEPT and saved_here(s)
 
 
 def at_the_gate(s: Situation) -> bool:
     """In the field, a few steps from the gate of the city and from the warper: a wing would lead back over them."""
-    return (s.me.map or "").casefold() == warper.PLACE.map and s.me.cell is not None and s.me.cell[1] >= BY_THE_GATE_Y
+    return s.here == warper.PLACE.map and s.me.cell is not None and s.me.cell[1] >= BY_THE_GATE_Y
 
 
 def saved_here(s: Situation) -> bool:

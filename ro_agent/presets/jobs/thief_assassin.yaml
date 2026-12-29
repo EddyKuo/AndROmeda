@@ -30,6 +30,10 @@ status_cure_skills:
     when_status_active: [中毒]
 
 attack_skills:
+  - skill: 偷竊                 # 多一份掉落物可以賣。一隻只偷得到一次，最多試 3 次
+    use_learned_max: true
+    sp_above: 10%   # 只要 10 SP，門檻比音速投擲那些低才輪得到
+
   - skill: 音速投擲             # 二轉，要拿拳刃
     use_learned_max: true
     sp_above: 30%

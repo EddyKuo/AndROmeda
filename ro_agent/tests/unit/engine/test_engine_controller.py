@@ -3,6 +3,7 @@ from __future__ import annotations
 import asyncio
 import random
 import threading
+from collections.abc import Callable
 from dataclasses import replace
 from typing import Any
 
@@ -27,8 +28,8 @@ from engine_fakes import (
 )
 
 from ro_agent.behavior.planner import RulePlanner
-from ro_agent.config.profile import ConfigError, LoadedProfile, Problem
-from ro_agent.engine.controller import Controller
+from ro_agent.config.profile import STEP_IS_GONE, ConfigError, LoadedProfile, Problem
+from ro_agent.engine.controller import STILL_SO_MS, Controller
 from ro_agent.engine.ports import CommandKind, PlanContext
 from ro_agent.engine.ticket_book import TicketBook
 from ro_agent.engine.types import (
@@ -41,6 +42,7 @@ from ro_agent.engine.types import (
     Mode,
     Priority,
     RunState,
+    Skipped,
     SourceKind,
     SourceRef,
     Ticket,
@@ -196,8 +198,18 @@ async def test_the_lock_outlives_pause_stop_and_reload(state: TicketState) -> No
     assert len(sink.given) == 1
     # The settings wait for the books.
     view = controller.view()
-    assert view.profile_name == "測試" and "換版" in view.config_warnings[0]
+    assert view.profile_name == "測試" and "等 1 筆花費有結果就換上" in view.config_warnings[0]
     assert [t.operation_id for t in view.open_tickets] == ["t-0001"]
+
+
+async def test_what_waits_for_the_lock_is_told_once() -> None:
+    """In every frame it was, and after twenty seconds nothing else was left of the log."""
+    sink = FakeSink(lambda op, i: Ticket(op, "m", i.kind, TicketState.UNKNOWN, dict(i.args)))
+    controller = await running(build(frames(30), sink=sink))
+    for _ in range(20):
+        await controller.step()
+    assert len(sink.given) == 1
+    assert len([line for line in controller.view().log if "先等上一個動作" in line.text]) == 1
 
 
 async def test_the_lock_opens_with_the_answer() -> None:
@@ -390,8 +402,63 @@ async def test_reload_shows_what_changed_and_an_error_keeps_the_old() -> None:
     assert loader.asked == ["測試", "二", "二", "二"]
 
 
+@pytest.mark.parametrize("at_once", [True, False])
+async def test_a_request_that_fails_leaves_none_of_those_before_it(at_once: bool) -> None:
+    """It said that the old settings stay, and took those of the request before as soon as the potion was drunk."""
+    seen = frames(40)
+    planner, sink, recorder = FixedPlanner(potion_intent()), FakeSink(), ListRecorder()
+    loader = Loader(profile(name="乙"), ConfigError([Problem("寫錯了", None)]), profile(name="丁"))
+    source = ScriptSource(seen)
+    parts = {"sink": sink, "planner": planner, "recorder": recorder, "loader": loader, "wait_for_load": at_once}
+    controller = await running(build(source, **parts))
+    await controller.step()
+    planner.intent = None
+
+    async def choose(name: str, until: Callable[[], Any]) -> None:
+        controller.post(command(CommandKind.SELECT_PROFILE, name))
+        for _ in range(9):
+            await controller.step()
+            if until():
+                return
+            await asyncio.sleep(0.01)
+        raise AssertionError(controller.view().log[-3:])
+
+    await choose("乙", lambda: controller.view().config_held)
+    await choose("丙", lambda: controller.view().config_errors == ("寫錯了",))
+    held = controller.view().config_held
+    done = ticket(state=TicketState.CONFIRMED, operation_id="t-0001")
+    source.frames[source.at] = replace(source.frames[source.at], tickets=(done,))
+    for _ in range(4):
+        await controller.step()
+    view = controller.view()
+    assert view.open_tickets == () and view.profile_name == "測試" and held is None
+    assert [entry[1] for entry in recorder.seen if entry[0] == "profile"] == ["測試"]
+    assert [line.text for line in view.log if line.category == "設定"][-1] == "沿用原本的設定"
+    # The next one counts again.
+    await choose("丁", lambda: controller.view().profile_name == "丁")
+
+
+async def test_a_request_that_fails_does_not_give_back_what_the_one_before_took() -> None:
+    sink, planner = FakeSink(), FixedPlanner(potion_intent())
+    less = profile({"mode": "observe"}, name="乙")
+    loader = Loader(less, ConfigError([Problem("寫錯了", None)]))
+    active = profile({"mode": "active"})
+    controller = await running(
+        build(frames(9), sink=sink, planner=planner, loader=loader, profile=active, wait_for_load=True)
+    )
+    await controller.step()
+    controller.post(command(CommandKind.SELECT_PROFILE, "乙"))
+    await controller.step()
+    assert controller.view().mode is Mode.OBSERVE and sink.calls == ["cancel_unsent", "release"]
+    controller.post(command(CommandKind.SELECT_PROFILE, "丙"))
+    await controller.step()
+    view = controller.view()
+    assert (view.mode, view.profile_name, view.config_held) == (Mode.OBSERVE, "測試", None)
+
+
 async def test_a_reload_after_another_map_was_chosen_forgets_the_step_in_use() -> None:
-    gone = ConfigError([Problem("沒有「弓箭單人練功＋pay_fild02」這一段練功路線", SourceRef("設定.yaml", 16, 5))])
+    told = Problem("沒有「弓箭單人練功＋pay_fild02」這一段練功路線", SourceRef("設定.yaml", 16, 5), STEP_IS_GONE)
+    gone = ConfigError([told])
     loader = Loader(gone, profile(name="全自動"))
     first = profile(name="全自動＠弓箭單人練功＋pay_fild02")
     controller = await running(
@@ -428,6 +495,29 @@ async def test_a_live_reload_holds_up_neither_frames_nor_a_stop() -> None:
     assert controller.view().profile_name == "二"
     at = next(i for i, entry in enumerate(recorder.seen) if entry[0:2] == ("command", CommandKind.RELOAD))
     assert recorder.seen[at + 1][0] == "profile"
+
+
+async def test_what_only_the_player_can_change_is_told_once() -> None:
+    class Full:
+        def plan(self, context: PlanContext) -> Decision:
+            # A decision that ends sooner does not come to the rule.
+            full = (Skipped("已經滿級", "不會再升", loud=True),) if context.frame.index == 2 else ()
+            passed = (*full, Skipped("撿東西", "太遠"))
+            return Decision(context.frame.index, context.frame.now_ms, None, "找怪", passed)
+
+        def reset(self, reason: str) -> None: ...
+
+        def see(self, tickets: Any, now_ms: int) -> None: ...
+
+    controller = await running(build(frames(12), planner=Full()))
+    for _ in range(6):
+        await controller.step()
+    told = [line.text for line in controller.view().log]
+    assert sum("已經滿級：不會再升" in line for line in told) == 1 and not any("太遠" in line for line in told)
+    # It stays in sight; not for ever, for the player may have changed the settings meanwhile.
+    assert controller.view().to_do == ("不會再升",)
+    controller._loud["不會再升"] -= STILL_SO_MS + 60_000
+    assert controller.view().to_do == ()
 
 
 async def test_other_settings_wished_for_in_every_frame_are_read_once() -> None:
@@ -854,6 +944,25 @@ async def test_an_answer_for_a_character_that_is_away_is_kept_for_them() -> None
     assert [op for op, _ in sink.given] == ["t-0001", "t-0002"]
 
 
+@pytest.mark.parametrize("state", [TicketState.CONFIRMED, TicketState.REJECTED, TicketState.UNKNOWN])
+async def test_how_an_order_ended_is_heard_by_the_one_who_gave_it(state: TicketState) -> None:
+    """965 R2-05: when it ended while somebody else was played, nobody ever heard of it."""
+    sink = FakeSink(lambda op, intent: Ticket(op, "m", intent.kind, TicketState.UNKNOWN, dict(intent.args)))
+    done = ticket(state=state, operation_id="t-0001", updated_ms=150)
+    # Told twice, and once more by somebody who has not heard yet.
+    news = [(), (), (done,), (done,), (replace(done, state=TicketState.UNKNOWN, updated_ms=120),), (), ()]
+    script = [of("乙" if 0 < i < 5 else "甲", i, 1 + (i > 0) + (i > 4), tickets=told) for i, told in enumerate(news)]
+    recorder = ListRecorder()
+    controller = await running(build(script, sink=sink, recorder=recorder))
+    for _ in script:
+        await controller.step()
+    seen = [entry[1] for entry in recorder.seen if entry[0] == "frame"]
+    assert [[(t.operation_id, t.state) for t in frame.tickets] for frame in seen if frame.index] == [
+        [], [], [], [], [("t-0001", state)], []
+    ]  # fmt: skip
+    assert len(controller.view().open_tickets) == (state is TicketState.UNKNOWN)
+
+
 async def test_the_same_character_again_keeps_the_run() -> None:
     script = [of("甲", 0, 1, zeny=1000), of(None, 1, 2), of("甲", 2, 2, zeny=400)]
     controller = await running(build(script, planner=FixedPlanner(replace(potion_intent(), kind=ActionKind.SHOP_BUY))))
@@ -862,3 +971,13 @@ async def test_the_same_character_again_keeps_the_run() -> None:
     view = controller.view()
     # Paid just before the link went: it still counts.
     assert view.run_state is RunState.PAUSED and view.stats.zeny_spent == 600 and view.open_tickets
+
+
+async def test_what_is_known_of_the_plan_before_is_not_told_again() -> None:
+    note, other = Problem("轉了不能復原"), Problem("只在新的方案裡")
+    controller = build([], profile=replace(profile(), warnings=(note,)))
+    await controller.start()
+    controller.swap_profile(replace(profile(), warnings=(note, other)))
+    told = [line.text for line in controller.view().log if line.category == "設定"]
+    assert sum("轉了不能復原" in text for text in told) == 1 and sum("只在新的方案裡" in text for text in told) == 1
+    assert len(controller.view().config_warnings) == 2

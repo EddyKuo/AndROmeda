@@ -9,9 +9,9 @@ namespace chat_filter {
 
 std::string_view name(int filter) {
     static constexpr std::array<std::string_view, count> names{
-        "公開訊息", "一般聊天", "密語",     "隊伍",       "公會",     "物品",       "裝備穿脫", "異常狀態",
+        "公開訊息", "一般聊天", "悄悄話",   "隊伍",       "公會",     "物品",       "裝備穿脫", "異常狀態",
         "隊伍物品", "隊伍狀態", "技能失敗", "隊伍設定",   "裝備損壞", "攻城戰",     "組隊搜尋", "戰鬥",
-        "隊伍戰鬥", "經驗值",   "隊伍經驗", "任務",       "戰場",     "氏族"};
+        "隊伍戰鬥", "經驗值",   "隊伍經驗", "任務",       "戰場",     "代理公會"};
     return filter >= 0 && filter < count ? names[std::size_t(filter)] : std::string_view{};
 }
 

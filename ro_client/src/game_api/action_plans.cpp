@@ -43,11 +43,18 @@ std::string ActionRunner::busy_refusal() const {
     return {};
 }
 
+// rathena pc_cant_act2: state.refineui_open, state.barter_open. The server drops whatever is asked for meanwhile.
+std::string ActionRunner::held_refusal() const {
+    if (hands_->refine().open) return "Busy: the refining window is open";
+    return hands_->shop().mode == "barter" ? "Busy: a barter shop is open" : std::string{};
+}
+
 std::string ActionRunner::body_refusal(bool into_a_cast) const {
     if (hero_.dead) return "Dead";
     if (hero_.sitting) return "Sitting";
     if (hero_.casting && !into_a_cast) return "Casting";
     if (hero_.room) return "Busy: in a chat room"; // rathena pc_cant_act
+    if (auto held = held_refusal(); !held.empty()) return held;
     if (auto busy = busy_refusal(); !busy.empty()) return busy;
     // An approach is Online's until it is done (263 §7.1): a second order would silently replace it.
     for (const auto& t : tracks_) {
@@ -76,9 +83,13 @@ std::string ActionRunner::npc_refusal(const std::string& key, std::optional<Unit
     npc = hands_->unit(key);
     if (!npc) return "TargetLost";
     if (npc->kind != UnitNow::Kind::npc) return "InvalidTarget: not an NPC";
-    if (hands_->dialog().open || hands_->shop().open || hands_->storage().open) return "Busy: a dialog is open";
+    if (window_open()) return "Busy: a dialog is open";
     if (skill_reach::distance(here(), cell(npc->x, npc->y)) > talk_cells) return "OutOfRange";
     return {};
+}
+
+bool ActionRunner::window_open() const {
+    return hands_->dialog().open || hands_->shop().open || hands_->storage().open || hands_->refine().open;
 }
 
 Started ActionRunner::plan(const Action& action, bool go) {
@@ -88,7 +99,8 @@ Started ActionRunner::plan(const Action& action, bool go) {
     if (!hero_.ready) return refuse("NotReady");
     const auto& kind = action.kind;
     const bool only_ends = kind == "stop_attack" || kind == "cancel_navigation" || kind == "shop_close" ||
-                           kind == "storage_close" || kind == "pick_cancel" || kind == "make_cancel";
+                           kind == "storage_close" || kind == "pick_cancel" || kind == "make_cancel" ||
+                           kind == "refine_close";
     if (hero_.manual && !only_ends) return refuse("ManualInput");
     if (kind == "move_to") return plan_move(action, go);
     if (kind == "set_sitting") return plan_sitting(action, go);
@@ -122,7 +134,9 @@ Started ActionRunner::plan(const Action& action, bool go) {
     if (kind.starts_with("dialog_")) return plan_dialog(action, go);
     if (kind.starts_with("room_")) return plan_room(action, go);
     if (kind.starts_with("party_")) return plan_party(action, go);
-    if (kind.starts_with("shop_")) return plan_shop(action, go);
+    if (kind.starts_with("shop_") || kind == "barter_buy") return plan_shop(action, go);
+    if (kind.starts_with("refine_")) return plan_refine(action, go);
+    if (kind == "card_insert") return plan_card(action, go);
     if (kind == "repair") return plan_repair(action, go);
     if (kind.starts_with("storage_") || kind.starts_with("cart_")) return plan_storage(action, go);
     if (kind.starts_with("bank_")) return plan_bank(action, go);
@@ -332,6 +346,8 @@ Started ActionRunner::plan_item(const Action& action, bool go) {
         } else if (a.has("x")) {
             aim_cell = cell(int(integer(a, "x")), int(integer(a, "y")));
         }
+    } else if (auto held = held_refusal(); !held.empty()) {
+        return refuse(std::move(held));
     } else if (kind == "unequip") {
         if (!item->wear_state) return no_op();
     } else {
@@ -401,7 +417,7 @@ Started ActionRunner::plan_navigate(const Action& action, bool go) {
     if (hero_.dead) return refuse("Dead");
     if (hero_.sitting) return refuse("Sitting");
     if (hero_.casting) return refuse("Casting");
-    if (hands_->dialog().open || hands_->shop().open || hands_->storage().open) return refuse("Busy: a dialog is open");
+    if (window_open()) return refuse("Busy: a dialog is open");
     for (const auto& t : tracks_) {
         if (t.state != Progress::waiting) continue;
         if (!t.sent || t.kind == "teleport") return refuse("Busy: " + t.kind);
@@ -477,7 +493,7 @@ Started ActionRunner::plan_room(const Action& action, bool go) {
     if (!room) return refuse("TargetLost: no NPC in sight keeps this room");
     if (hero_.room == room->id) return no_op();
     if (auto why = body_refusal(); !why.empty()) return refuse(std::move(why));
-    if (hands_->dialog().open || hands_->shop().open || hands_->storage().open) return refuse("Busy: a dialog is open");
+    if (window_open()) return refuse("Busy: a dialog is open");
     if (room->locked) return refuse("ServerRefused: the room asks for a password");
     if (!go) return dispatched();
     auto& t = open(action);
@@ -564,18 +580,21 @@ Started ActionRunner::plan_shop(const Action& action, bool go) {
         const auto& mode = text(a, "mode");
         if (mode != "buy" && mode != "sell") return refuse("InvalidParams: mode must be buy or sell");
         if (shop.mode == mode) return no_op();
+        if (shop.mode == "barter") return refuse("StaleStep: the shop shows something else");
         if (!go) return dispatched();
         (void)open(action);
         hands_->shop_open(mode == "sell");
         return dispatched();
     }
-    const bool buying = kind == "shop_buy";
-    if (shop.mode != (buying ? "buy" : "sell")) return refuse("StaleStep: the shop shows something else");
+    const bool buying = kind == "shop_buy", barter = kind == "barter_buy";
+    if (shop.mode != (barter ? "barter" : buying ? "buy" : "sell")) return refuse("StaleStep: the shop shows something else");
     if (shop.revision != std::uint64_t(integer(a, "revision"))) return refuse("StaleStep: the list changed");
     for (const auto& t : tracks_) {
         // The answer names no order, so a second one could not be told from the first.
-        if (t.state == Progress::waiting && (t.kind == "shop_buy" || t.kind == "shop_sell")) return refuse("Busy: trading");
+        const bool trade = t.kind == "shop_buy" || t.kind == "shop_sell" || t.kind == "barter_buy" || t.kind == "refine_do";
+        if (t.state == Progress::waiting && trade) return refuse("Busy: trading");
     }
+    if (barter) return plan_barter(action, shop, go);
     return buying ? plan_buy(action, shop, go) : plan_sell(action, shop, go);
 }
 
@@ -611,7 +630,7 @@ Started ActionRunner::plan_sell(const Action& action, const ShopNow& shop, bool 
         const Item* item = nullptr;
         if (auto why = item_refusal(hands_->bag(), line, &item); !why.empty()) return refuse(std::move(why));
         const auto name = hands_->item_name(item->item_id);
-        if (auto why = sell_refusal(*item, name, hands_->quest_item(item->item_id)); !why.empty()) return refuse(std::move(why));
+        if (auto why = sell_refusal(*item, name, hands_->quest_item(item->item_id), hero_.char_id); !why.empty()) return refuse(std::move(why));
         if (!shop.sell.contains(item->index)) return refuse("ProtectedItem: the shop does not take it");
         if (std::ranges::any_of(orders, [&](const auto& o) { return o.index == item->index; })) {
             return refuse("InvalidParams: a slot is listed twice");
@@ -621,6 +640,139 @@ Started ActionRunner::plan_sell(const Action& action, const ShopNow& shop, bool 
     if (!go) return dispatched();
     (void)open(action);
     hands_->shop_sell(orders);
+    return dispatched();
+}
+
+// The server picks what it takes (rathena npc_barter_purchase): any of that kind that is not worn. So a thing with cards
+// or a refine of its own must not lie beside what is meant, nor a favourite, which only a server with hide_fav_sell
+// leaves alone. What a quest asks for is not given away either, as in sell_refusal.
+std::string ActionRunner::cost_refusal(const ShopNow::Barter::Cost& cost, std::int64_t amount) const {
+    std::int64_t have = 0;
+    const auto risky = [](std::uint16_t index) { return "ProtectedItem: it might take slot " + std::to_string(index); };
+    for (const auto& [index, item] : hands_->bag()) {
+        if (item.item_id != cost.item_id || item.wear_state) continue;
+        if (item.equipment) {
+            if (cost.refine && item.refine != cost.refine) continue;
+            const bool carded = std::ranges::any_of(item.cards, [](std::uint32_t card) { return card != 0; });
+            if (carded || item.grade || item.option_count || (item.refine && !cost.refine)) return risky(index);
+        }
+        if (item.favorite) return risky(index);
+        have += item.amount;
+    }
+    if (have && hands_->quest_item(cost.item_id)) return "ProtectedItem: a quest needs item " + std::to_string(cost.item_id);
+    return have < amount ? "MissingItem: item " + std::to_string(cost.item_id) : std::string{};
+}
+
+Started ActionRunner::plan_barter(const Action& action, const ShopNow& shop, bool go) {
+    std::vector<std::pair<std::uint32_t, std::uint32_t>> rows;
+    std::int64_t total = 0, weight = 0;
+    std::map<std::pair<std::uint32_t, int>, std::int64_t> costs;
+    std::vector<std::uint32_t> bought;
+    for (const auto& line : action.args["rows"].as_array()) {
+        const auto number = std::uint32_t(integer(line, "row")), item = std::uint32_t(integer(line, "itemId"));
+        const auto amount = integer(line, "amount");
+        const auto* row = barter_row(shop, line);
+        if (!row) return refuse("StaleStep: row " + std::to_string(number) + " is something else");
+        // rathena clif_parse_barter_buy drops the whole list without a word then.
+        const bool twice = std::ranges::find(bought, item) != bought.end() ||
+                           std::ranges::any_of(rows, [&](const auto& r) { return r.first == number; });
+        if (twice) return refuse("InvalidParams: a row or an item is listed twice");
+        if (row->stock >= 0 && amount > row->stock) return refuse("MissingItem: only " + std::to_string(row->stock) + " in stock");
+        total += row->price * amount;
+        weight += hands_->item_weight(item).value_or(0) * amount;
+        for (const auto& cost : row->cost) {
+            costs[{cost.item_id, cost.refine}] += cost.amount * amount;
+            weight -= hands_->item_weight(cost.item_id).value_or(0) * cost.amount * amount;
+        }
+        bought.push_back(item);
+        rows.push_back({number, std::uint32_t(amount)});
+    }
+    for (const auto& [what, amount] : costs) {
+        if (auto why = cost_refusal({what.first, 0, what.second}, amount); !why.empty()) return refuse(std::move(why));
+    }
+    if (total > integer(action.args, "maxTotal")) return refuse("BudgetExceeded: " + std::to_string(total));
+    if (total > hero_.zeny) return refuse("NotEnoughZeny");
+    if (hero_.max_weight > 0 && hero_.weight + weight > hero_.max_weight) return refuse("Overweight");
+    if (!go) return dispatched();
+    auto& t = open(action);
+    t.item = bought.front();
+    hands_->barter_buy(rows);
+    return dispatched();
+}
+
+// The window of a smith (rathena clif_parse_refineui_*). The server says nothing at all to a request it does not take,
+// so everything it looks at is looked at here first.
+Started ActionRunner::plan_refine(const Action& action, bool go) {
+    const auto now = hands_->refine();
+    if (action.kind == "refine_close") {
+        if (!now.open) return no_op();
+        if (go) hands_->refine_close();
+        return done();
+    }
+    if (hero_.dead) return refuse("Dead");
+    if (!now.open) return refuse("NotReady: no refining window is open");
+    const Item* item = nullptr;
+    if (auto why = item_refusal(hands_->bag(), action.args, &item); !why.empty()) return refuse(std::move(why));
+    for (const auto& t : tracks_) {
+        // An empty list names no thing, so the answer to a second one could not be told from the first.
+        if (t.state == Progress::waiting && t.kind.starts_with("refine_")) return refuse("Busy: refining");
+    }
+    if (action.kind == "refine_do") return plan_refine_try(action, now, *item, go);
+    if (item->wear_state) return refuse("NotReady: it is worn");
+    if (!item->identified) return refuse("NotReady: it is not identified");
+    if (!is_gear(*item)) return refuse("InvalidTarget: not a weapon or armour");
+    if (item->damaged) return refuse("Damaged");
+    if (now.index == item->index) return no_op();
+    if (!go) return dispatched();
+    auto& t = open(action);
+    t.index = item->index, t.item = item->item_id, t.lists = now.lists;
+    hands_->refine_put(item->index);
+    return dispatched();
+}
+
+Started ActionRunner::plan_refine_try(const Action& action, const RefineNow& now, const Item& item, bool go) {
+    if (now.index != item.index) return refuse("StaleStep: another thing lies in the window");
+    const auto material = std::uint32_t(integer(action.args, "material"));
+    const auto fee = refine_fee(now, material);
+    if (!fee) return refuse("StaleStep: not one of the materials");
+    const bool blessed = action.args["blessing"].as_bool();
+    if (amount_of(hands_->bag(), material) < 1) return refuse("MissingItem: item " + std::to_string(material));
+    if (blessed && now.blessing <= 0) return refuse("InvalidTarget: no blessing helps at this level");
+    if (blessed && amount_of(hands_->bag(), blacksmith_blessing) < now.blessing) {
+        return refuse("MissingItem: item " + std::to_string(blacksmith_blessing));
+    }
+    if (*fee > integer(action.args, "maxTotal")) return refuse("BudgetExceeded: " + std::to_string(*fee));
+    if (*fee > hero_.zeny) return refuse("NotEnoughZeny");
+    if (!go) return dispatched();
+    auto& t = open(action);
+    t.index = item.index, t.item = item.item_id, t.lists = now.lists;
+    hands_->refine_do(item.index, material, blessed ? now.blessing : 0);
+    return dispatched();
+}
+
+// A card goes into a thing at once: the server asks for no list first (rathena clif_parse_InsertCard) and says nothing
+// when it does not take the two. It never comes out again, so what the player has marked as a favourite stays as it is.
+Started ActionRunner::plan_card(const Action& action, bool go) {
+    if (hero_.dead) return refuse("Dead");
+    const Item* gear = nullptr;
+    if (auto why = item_refusal(hands_->bag(), action.args, &gear); !why.empty()) return refuse(std::move(why));
+    if (gear->wear_state) return refuse("NotReady: it is worn");
+    if (!gear->identified) return refuse("NotReady: it is not identified");
+    if (!is_gear(*gear)) return refuse("InvalidTarget: not a weapon or armour");
+    const auto card = hands_->bag().find(std::uint16_t(integer(action.args, "cardIndex")));
+    if (card == hands_->bag().end() || card->second.type != ro::protocol::it_card ||
+        card->second.item_id != std::uint32_t(integer(action.args, "cardItemId"))) {
+        return refuse("StaleFingerprint: the card");
+    }
+    if (gear->favorite || card->second.favorite) return refuse("ProtectedItem: a favourite");
+    if (const auto slots = hands_->item_slots(gear->item_id); slots && !free_slots(*gear, *slots)) {
+        return refuse("InvalidTarget: no free slot");
+    }
+    if (!card_fits(*gear, card->second)) return refuse("InvalidTarget: the card does not go there");
+    if (!go) return dispatched();
+    auto& t = open(action);
+    t.index = gear->index, t.item = card->second.item_id;
+    hands_->insert_card(card->first, gear->index);
     return dispatched();
 }
 

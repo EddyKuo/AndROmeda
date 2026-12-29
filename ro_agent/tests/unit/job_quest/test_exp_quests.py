@@ -5,6 +5,7 @@ from __future__ import annotations
 from dataclasses import dataclass, field, replace
 from pathlib import Path
 from types import SimpleNamespace
+from typing import cast
 
 import pytest
 from quest_world import PRESETS, warper
@@ -12,6 +13,7 @@ from quest_world import PRESETS, warper
 from ro_agent.behavior.job_quest import offers
 from ro_agent.behavior.job_quest.offers import _strikes_there, ran_dry
 from ro_agent.behavior.job_quest.state import Offers
+from ro_agent.behavior.memory import Memory
 from ro_agent.behavior.planner import RulePlanner
 from ro_agent.behavior.situation import Situation
 from ro_agent.config.catalog import JsonCatalog
@@ -39,7 +41,7 @@ PLAN = """plans:
     route: 自動
     server_features: {{ tw_warper: true }}
     safety: {{ on_death: respawn, keep_going: true }}
-    items: {{ craft_arrows: {{ enabled: false }} }}
+    items: {{ gear: {{ goals: false }}, craft_arrows: {{ enabled: false }} }}
     exp_quests: {on}
 {more}
 """
@@ -174,8 +176,33 @@ async def test_dying_there_once_is_enough(tmp_path: Path) -> None:
     await run.go(30)
     run.controller._stats._deaths += 1
     await run.go(3_000)
-    assert run.planner._memory.offers.too_hard == {FIRST.name: 73}
+    assert run.planner._memory.offers.rests.levels() == {FIRST.name: 73}
     assert run.world.me.map != GROUND and not run.world.handed_in
+
+
+@pytest.mark.parametrize("gathers", [False, True])
+async def test_dying_there_says_nothing_about_our_own_ground(tmp_path: Path, gathers: bool) -> None:
+    """By the usual settings on the way to who gives it, or by those of the quest among its monsters: once the usual
+    ones were back, the step of the route was too hard."""
+    # With the boards of the Eden Group we would go straight on to the next one, by the settings of this one.
+    run = Run(tmp_path, '    eden_quests: { enabled: true, gear: false, lessons: false, boards: "off" }')
+    for _ in range(20_000):
+        await run.go(1)
+        if run.world.me.map == GROUND and is_gathering(run.controller.view().profile_name or "") is gathers:
+            break
+    assert run.world.me.map == GROUND
+    run.world.hurt_to(0)
+    if not gathers:
+        # It was not begun yet, so it is not given up.
+        await run.go(20_000, until="handed_in")
+    seen, offers = run.planner._memory.training, run.planner._memory.offers
+    for _ in range(3_000):
+        await run.go(1)
+        if not offers.name and run.world.me.map not in (GROUND, TOWN, "prt_in"):
+            break
+    await run.go(100)
+    assert run.controller.view().stats.deaths == 1 and not offers.name and bool(offers.rests.levels()) is gathers
+    assert seen.stage and not seen.rests.of
 
 
 async def test_who_cannot_pay_for_potions_earns_the_money_first(tmp_path: Path) -> None:
@@ -192,7 +219,8 @@ async def test_who_is_poor_or_was_beaten_twice_takes_none(tmp_path: Path, zeny: 
     run = Run(tmp_path)
     run.world.me = replace(run.world.me, zeny=zeny)
     others = [name for name in BOOK.known if name != FIRST.name][:hard]
-    run.planner._memory.offers.too_hard = dict.fromkeys(others, 73)
+    for name in others:
+        run.planner._memory.offers.rests.put_off(name, level=73)
     await run.go(20)
     assert bool(run.planner._memory.offers.name) is taken
 
@@ -237,7 +265,7 @@ async def test_where_nothing_falls_it_does_not_stay(tmp_path: Path, monkeypatch:
     run.world.quests = [run.world.hunt(0)]
     offers.task.ms = 5 * 60_000
     await run.go(1)
-    assert offers.name != FIRST.name and offers.closed[FIRST.name] > 0
+    assert offers.name != FIRST.name and offers.rests.about(FIRST.name).until_ms > 0
 
 
 @pytest.mark.parametrize(("drunk", "zeny", "goes_on"), [(100_000, 100_000, False), (100_000, 5_000_000, True)])
@@ -250,7 +278,7 @@ async def test_not_when_the_potions_take_all_of_the_money(tmp_path: Path, drunk:
     run.world.quests, run.world.me = [run.world.hunt(1)], replace(run.world.me, zeny=zeny)
     offers.task.ms, offers.task.drunk = 5 * 60_000, drunk
     await run.go(1)
-    left = FIRST.name in offers.closed or FIRST.name in offers.too_hard
+    left = FIRST.name in offers.rests.of
     assert (offers.name == FIRST.name) is goes_on and left is not goes_on
 
 
@@ -263,7 +291,7 @@ async def test_where_the_potions_are_gone_at_once_is_too_hard(tmp_path: Path) ->
     memory.offers.name = FIRST.name
     for profile, hard in ((replace(own, name="練功"), {}), (task, {FIRST.name: 73})):
         ran_dry(Situation(PlanContext(run.world.frame(1), profile, (), Mode.ACTIVE), memory, (), None, True))
-        assert memory.offers.too_hard == hard
+        assert memory.offers.rests.levels() == hard
 
 
 @pytest.mark.parametrize(("seconds", "drunk", "goes_on"), [(70, 7_000, False), (70, 700, True), (40, 7_000, True)])
@@ -277,7 +305,7 @@ async def test_what_ruins_us_shows_after_a_minute(tmp_path: Path, seconds: int, 
     offers.task.ms, offers.task.drunk = seconds * 1_000, drunk
     await run.go(1)
     assert (offers.name == FIRST.name) is goes_on
-    assert offers.too_hard == ({} if goes_on else {FIRST.name: 73})
+    assert offers.rests.levels() == ({} if goes_on else {FIRST.name: 73})
 
 
 @pytest.mark.parametrize(("level", "killed", "goes_on"), [(90, 1, True), (150, 1, False), (150, NEED, True)])
@@ -313,7 +341,7 @@ async def test_who_only_lacks_the_price_of_the_next_job_takes_none(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
     """Seen live: a merchant 70/50 with 1,800 Zeny took a hunt that pays none, and died of it twice."""
-    monkeypatch.setattr(offers, "jobs", SimpleNamespace(ripe=lambda s: 0, due=lambda s: None))
+    monkeypatch.setattr(offers, "next_job", SimpleNamespace(ripe=lambda s: 0))
     run = Run(tmp_path)
     await run.go(200)
     assert not run.planner._memory.offers.name
@@ -397,3 +425,19 @@ async def test_what_takes_longer_to_kill_takes_longer(tmp_path: Path) -> None:
     assert 1.8 < offers._tougher(s, o, reward, offers._each(s, reward)) < 2.5
     o.prey = ()
     assert offers._tougher(s, o, reward, offers._each(s, reward)) == 1
+
+
+def test_what_falls_after_a_new_start_counts_from_the_first_on() -> None:
+    """The run counts from zero again: until it had killed as many as the one before, our own ground gave nothing, and
+    every quest was better than that."""
+    memory = Memory()
+    book = SimpleNamespace(mobs={1002: (1, 10)}, share=lambda above: 1)
+
+    def killed(so_many: int) -> float:
+        s = SimpleNamespace(profile=SimpleNamespace(exp_quests=book), me=SimpleNamespace(base_level=1))
+        s.context = SimpleNamespace(counters={"kills": so_many, "kills:1002": so_many})
+        return offers._killed(cast(Situation, s), memory.offers, True)
+
+    assert killed(50) == 500
+    memory.forget("stop")
+    assert killed(3) == 30 and killed(4) == 10

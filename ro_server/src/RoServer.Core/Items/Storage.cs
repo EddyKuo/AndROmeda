@@ -10,8 +10,8 @@
 //
 // Every move is written at once with the character in one transaction (Items/EconomyCommit.cs); rathena
 // marks the storage dirty and saves on close or with the character.
-// Left out: guild storage (flag 2), premium storages (flag 3), cart <-> storage (the cart belongs to the
-// vending work), client_sort_storage, VIP storage size, storage passwords,
+// The guild storage (flag 2) is Items/GuildStorage.cs, cart <-> storage is Items/Cart.cs.
+// Left out: premium storages (flag 3), client_sort_storage, VIP storage size, storage passwords,
 // splitting the item list into several packets (600 items fit in one).
 using System.Runtime.CompilerServices;
 using System.Text;

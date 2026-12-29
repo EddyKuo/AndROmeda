@@ -9,7 +9,8 @@ from dataclasses import dataclass
 
 from ro_agent.behavior.situation import Hold, Outcome, Situation
 from ro_agent.config.builds import Build
-from ro_agent.engine.types import ActionKind, Priority, SourceRef
+from ro_agent.engine.reasons import has_no_answer
+from ro_agent.engine.types import ActionKind, Intent, Priority, SourceRef
 from ro_agent.rules import job_tree
 from ro_agent.rules.first_jobs import NOVICES
 from ro_agent.rules.names import id_of
@@ -21,6 +22,8 @@ SETTLE_MS = 1_500
 MOST_AT_ONCE = 20
 # A plan that is far behind is not finished first: about ten points.
 LAST_POINTS_MS = 15_000
+# After the first look at a character in a game that was started anew: by then all of its values are there.
+FRESH_MS = 20_000
 # So many points left do not wait for a quiet moment. Seen live: a Wanderer who fought without a pause kept 49 and 2.
 MANY = {"stat": 30, "trait": 7, "skill": 2}
 
@@ -96,7 +99,30 @@ def grow(s: Situation) -> Outcome:
         # The game refuses a second one until the first is settled, and what is refused rests for a while: seen live,
         # "49 points left, please spend them yourself" in the middle of spending them.
         return None
+    _find_out(s)
     return _stat(s) or _skill(s)
+
+
+def _find_out(s: Situation) -> None:
+    """A point on its way when the game went down: nobody will ever answer for it, and all later ones would wait. What
+    the character has in the new game tells. (Of other orders: behavior/orphans.py.)"""
+    town = s.memory.town
+    for kind in (ActionKind.ALLOCATE_STAT, ActionKind.ALLOCATE_SKILL):
+        lost = s.locked(kind)
+        if lost is None or not has_no_answer(lost.reason):
+            continue
+        if s.now - max(town.session_ms, lost.updated_ms) < FRESH_MS:
+            continue
+        what = str(lost.args.get("stat") or lost.args.get("skill_id"))
+        before, now = s.memory.grown.get(what), _value(s, what)
+        if before is not None and now is not None:
+            town.bank.proofs[lost.operation_id] = now > before[0]
+
+
+def _value(s: Situation, what: str) -> int | None:
+    if s.me.stats is not None and what in s.me.stats:
+        return s.me.stats[what][0]
+    return next((skill.level for skill in s.frame.skills if str(skill.skill_id) == what), None)
 
 
 def first_of_all(s: Situation) -> Outcome:
@@ -105,7 +131,7 @@ def first_of_all(s: Situation) -> Outcome:
     windows = (s.frame.dialog, s.frame.shop, s.frame.storage)
     if _wanted(s) and s.safe and s.waiting(ActionKind.ALLOCATE_STAT, ActionKind.ALLOCATE_SKILL):
         # Until it is settled the client refuses to set out.
-        return Hold("等配點的結果")
+        return Hold("等配點的結果", yields=True)
     if not s.safe or not _many(s) or any(window is not None and window.open for window in windows):
         return None
     return grow(s)
@@ -134,7 +160,7 @@ def _stat(s: Situation) -> Outcome:
     # Traits have points of their own, so the order holds among the basic stats and among the traits.
     waiting: set[bool] = set()
     for stat, until, source in _stats(s):
-        label = f"素質 {stat} {until}"
+        label = f"素質 {stat.upper()} {until}"
         trait = stat not in BASIC
         if trait in waiting:
             continue
@@ -158,7 +184,8 @@ def _stat(s: Situation) -> Outcome:
         raise_by = _affordable(base, until, price, points)
         reason = f"{base} → {base + raise_by}，目標 {until}，剩 {points} 點"
         args = {"stat": stat, "amount": raise_by}
-        return s.intent(ActionKind.ALLOCATE_STAT, args, Priority.SUPPORT, f"配素質 {stat}", reason, source)
+        out = s.intent(ActionKind.ALLOCATE_STAT, args, Priority.SUPPORT, f"配素質 {stat.upper()}", reason, source)
+        return _spends(s, out, stat, (base, points))
     return None
 
 
@@ -195,14 +222,16 @@ def _skill(s: Situation) -> Outcome:
             return None
         reason = f"Lv{level} → Lv{level + 1}，目標 Lv{goal.level}，剩 {points} 點"
         args = {"skill_id": skill_id}
-        return s.intent(ActionKind.ALLOCATE_SKILL, args, Priority.SUPPORT, f"學{name}", reason, source)
+        out = s.intent(ActionKind.ALLOCATE_SKILL, args, Priority.SUPPORT, f"學{name}", reason, source)
+        return _spends(s, out, str(skill_id), (level, points))
     return None
 
 
 def _leftover(s: Situation) -> Outcome:
     """Nobody changes job with a skill point left (rathena pc_jobchange, and most of the NPCs ask). The build has no
     use for these: the player has spent some by hand, or a skill of a quest is missing."""
-    if not s.me.skill_points or _skills(s)[1] or s.waiting(ActionKind.ALLOCATE_SKILL) is not None:
+    learns = any(build.skills for build in s.profile.builds.values())
+    if not s.me.skill_points or not learns or _skills(s)[1] or s.waiting(ActionKind.ALLOCATE_SKILL) is not None:
         return None
     open_ones = [k for k in s.frame.skills if k.upgradable is True]
     # What has been learned already gains more from a point than something new at Lv1.
@@ -214,7 +243,8 @@ def _leftover(s: Situation) -> Outcome:
         return None
     reason = f"轉職前要用完技能點，流派用不到的還剩 {s.me.skill_points} 點"
     args = {"skill_id": best.skill_id}
-    return s.intent(ActionKind.ALLOCATE_SKILL, args, Priority.SUPPORT, f"學{name}", reason, s.where("build"))
+    out = s.intent(ActionKind.ALLOCATE_SKILL, args, Priority.SUPPORT, f"學{name}", reason, s.where("build"))
+    return _spends(s, out, str(best.skill_id), (best.level, s.me.skill_points))
 
 
 def _affordable(base: int, until: int, price: int, points: int) -> int:
@@ -243,5 +273,9 @@ def _not_now(s: Situation, kind: ActionKind, what: str, label: str, state: tuple
         # Both have moved: that was the last one, there is no need to wait any longer.
         if before is None or before[0] == state[0] or before[1] == state[1]:
             return True
-    s.memory.grown[what] = state
     return False
+
+
+def _spends(s: Situation, out: Intent, what: str, state: tuple[int, int]) -> Intent:
+    """``state``: as for _not_now."""
+    return s.once_sent(out, lambda memory: memory.grown.update({what: state}))

@@ -19,10 +19,13 @@ from ro_agent.behavior.job_quest.state import Course, QuestMemory
 from ro_agent.behavior.memory import CASTS
 from ro_agent.behavior.monsters import Assessed
 from ro_agent.behavior.situation import Halt, Hold, Outcome, Situation
+from ro_agent.behavior.town.state import count
 from ro_agent.config.job_quests import QuestStep
 from ro_agent.config.models import SkillRule
 from ro_agent.engine import events
 from ro_agent.engine.types import NO_WAY, ActionKind, Cell, Intent, Priority, SkillState
+from ro_agent.rules import needs
+from ro_agent.rules.effects import SAFETY_WALL
 from ro_agent.rules.geometry import skill_distance, square_distance
 
 # One walk goes so far: the server finds a way of its own for a longer one. The next begins before this one ends.
@@ -56,6 +59,9 @@ FIRE_WALL, ICE_WALL, FROST_NOVA, FROST_CELLS = 18, 87, 88, 3
 REACH, LURE_MS, WALL_MS, FIRE_MS, NOVA_MS = 9, 8_000, 700, 15_000, 3_000
 # Ice of level L has 200 + 200 L HP and loses 50 a second. No spell of ours takes longer to cast than LONG_CAST_MS.
 MELT_MS, MELT_AHEAD_MS, LONG_CAST_MS, AT_THE_ICE = 4_000, 5_000, 4_500, 5
+# So long after one Safety Wall no other is begun. One that is through within QUICK_MS gets in between two blows; from
+# level QUICK_WALL on it is.
+SHELTER_MS, QUICK_MS, QUICK_WALL = 900, 300, 9
 # After the last step into the corner, until the server has us there too.
 REST_MS = 400
 # A cell of the outer ring that stayed bare is one the spell does not get to. Seen live: eleven tries in 22 seconds.
@@ -214,9 +220,13 @@ def fight(s: Situation, c: Course, room: Mapping[str, Any], leg: Mapping[str, An
             return out
     if few and nook and s.me.cell and not (s.me.casting or s.waiting(*CASTS)) and _struck(s.me.cell, ours):
         # Seen live: two of them broke every spell, one after the other, until she was dead.
-        if (out := _freeze(s, c, label)) is not None:
+        # Who has a quick spell kills them meanwhile, and would only thaw them.
+        if (out := _shelter(s, c, ours, label)) is not None:
             return out
-    if (out := gems.cast(s, c, room, ours, label)) is not None:
+        if not s.sheltered and not _is_quick(s, room) and (out := _freeze(s, c, label)) is not None:
+            return out
+    hasty = _is_quick(s, room) and not s.sheltered and s.me.cell is not None and _struck(s.me.cell, ours)
+    if not hasty and (out := gems.cast(s, c, room, ours, label)) is not None:
         return out
     if (out := _from_afar(s, c, room, ours, label)) is not None:
         return out
@@ -316,6 +326,8 @@ def _behind_ice(
         args = {"skill_id": ICE_WALL, "level": wall.level, "x": x, "y": y}
         why = "擋住唯一的入口"
         return s.intent(ActionKind.CAST_GROUND, args, Priority.COMBAT, label, why, None, {"sp": wall.sp_cost or 0})
+    if (out := _shelter(s, c, near, label)) is not None:
+        return out
     if not near:
         return Hold(f"{label}，等牠們過來")
     # Those that still reach us break every longer spell. Shut in with us, when they were too fast, or just before the
@@ -326,7 +338,7 @@ def _behind_ice(
     stands_ms = MELT_MS * (wall.level + 1) - (s.now - c.ice_ms) if c.ice_ms is not None else MELT_AHEAD_MS
     melting = stands_ms < MELT_AHEAD_MS
     shut_in = any(m.unit.attacking_us and square_distance(me, m.unit.cell) <= 1 for m in at_us)
-    if at_us and (melting or shut_in) and (out := _freeze(s, c, label)) is not None:
+    if at_us and not s.sheltered and (melting or shut_in) and (out := _freeze(s, c, label)) is not None:
         return out
     fire = next((k for k in s.frame.skills if k.skill_id == FIRE_WALL and k.level > 0), None)
     for cell in standing:
@@ -340,23 +352,55 @@ def _behind_ice(
             why = "把隔著冰牆也打得到我們的怪推開"
             cost = {"sp": (fire.sp_cost if fire else 0) or 0}
             return s.intent(ActionKind.CAST_GROUND, args, Priority.COMBAT, label, why, None, cost)
-    if any(m.unit.attacking_us for m in at_us) and (out := _freeze(s, c, label)) is not None:
+    # With a quick spell the blows matter less than the time: seen live, Frost Nova every three seconds held one Naga
+    # of two, and after 100 seconds of it and of walls that were broken off six of the eight still stood.
+    patient = not s.sheltered and not _is_quick(s, room)
+    if patient and any(m.unit.attacking_us for m in at_us) and (out := _freeze(s, c, label)) is not None:
         return out
-    if abs(stands_ms) < LONG_CAST_MS and close:
+    if patient and abs(stands_ms) < LONG_CAST_MS and close:
         # Seen live: the ice melted in the middle of a long spell, and they were in before the next wall stood.
         return Hold(f"{label}，冰牆快化了，等著再放一道")
-    if (out := gems.cast(s, c, room, prey, label)) is not None:
+    if (patient or s.sheltered or not _struck(me, near)) and (out := gems.cast(s, c, room, prey, label)) is not None:
         return out
     now = min(near, key=lambda m: (m.unit.key != c.target, _far(m.distance), m.unit.key))
+    if _is_quick(s, room):
+        # It hits all around, and is not worth a word at one behind the corner.
+        now = max((m for m in near if m.unit.in_sight_line is not False), key=lambda m: _beside(m, near), default=now)
     s.target = now
     c.target = now.unit.key
-    out = combat.attack_rules(s, _wishes(s, room, now))
-    return out if isinstance(out, Intent) else Hold(f"{label}，{out.reason if out else '等技能可以再放'}")
+    out = _alone(s, room, now) or combat.attack_rules(s, _wishes(s, room, now))
+    return out if isinstance(out, Intent | Hold) else Hold(f"{label}，{out.reason if out else '等技能可以再放'}")
+
+
+def _shelter(s: Situation, c: Course, near: Sequence[Assessed], label: str) -> Outcome:
+    """Safety Wall under our feet: all of them strike from near, so what we cast gets through until it has taken its
+    blows. None: not learned, no stone for it left, or it takes too long. Seen live: at level 7 it takes 0.6 seconds,
+    two Nagas strike every 0.86, and 61 walls of 76 were broken off; at 10 it takes 0.15, and all of 13 stood."""
+    known, me = s.learned(SAFETY_WALL), s.me.cell
+    if known is None or me is None or s.sheltered:
+        return None
+    if any(count(s.frame.bag, item) < amount for item, amount in needs.items_at(SAFETY_WALL, known.level)):
+        return None
+    # The time is told only once it has been cast.
+    quick = known.level >= QUICK_WALL if known.cast_ms is None else known.cast_ms <= QUICK_MS
+    if _struck(me, near) and not quick:
+        return None
+    if c.shelter_ms is not None and s.now - c.shelter_ms < SHELTER_MS:
+        return None
+    out = combat.try_rule(s, ("config", "attack_skills"), SkillRule(skill=SAFETY_WALL), Priority.COMBAT)
+    if out is None:
+        return None
+    c.shelter_ms = s.now
+    return replace(out, label=f"{label}：{out.label}", reason="站進去，法術才放得完")
 
 
 def _icy(nook: Mapping[str, Any]) -> set[Cell]:
     """Where our own ice shuts us in."""
     return {(x, y) for wall in (nook, *(nook.get("ring") or ())) for x, y in wall["cells"]}
+
+
+def _beside(m: Assessed, near: Sequence[Assessed]) -> int:
+    return sum(square_distance(m.unit.cell, other.unit.cell) <= 1 for other in near)
 
 
 def _struck(me: Cell, prey: Sequence[Assessed]) -> bool:
@@ -392,16 +436,35 @@ def _leaves(out: Outcome, room: Mapping[str, Any]) -> bool:
     return not within(tuple(room["box"]), (cast(int, out.args["x"]), cast(int, out.args["y"])))
 
 
+def _is_quick(s: Situation, room: Mapping[str, Any]) -> bool:
+    return any(wish.get("alone") and s.learned(wish["skill"]) for wish in room.get("prefer", ()))
+
+
+def _alone(s: Situation, room: Mapping[str, Any], target: Assessed) -> Outcome:
+    """One spell again and again, with nothing in between: it is ready before any other would be through. None: none
+    like that, or not learned."""
+    if not _is_quick(s, room):
+        return None
+    for wish in _wishes(s, room, target):
+        out = combat.try_rule(s, ("config", "attack_skills"), wish, Priority.COMBAT, target=target)
+        if out is not None:
+            return out
+    return Hold("等技能可以再放")
+
+
 def _wishes(s: Situation, room: Mapping[str, Any], target: Assessed) -> list[SkillRule]:
     """What the file would have us cast on this one, of what has been learned."""
     learned = {k.skill_id: k.level for k in s.frame.skills if k.level > 0}
+    ours = room.get("prefer", ())
+    if alone := [wish for wish in ours if wish.get("alone") and wish["skill"] in learned]:
+        ours = alone
     return [
         SkillRule(
             skill=wish["skill"],
             level=min(wish.get("level", learned[wish["skill"]]), learned[wish["skill"]]),
             min_safe_hits=wish.get("hits"),
         )
-        for wish in room.get("prefer", ())
+        for wish in ours
         if wish["skill"] in learned and target.unit.class_id in wish.get("against", (target.unit.class_id,))
     ]
 
@@ -486,7 +549,7 @@ def _drink_mana(s: Situation, room: Mapping[str, Any], label: str) -> Outcome:
     wish = room.get("mana")
     if not wish or s.me.sp is None or s.me.sp >= wish["below"]:
         return None
-    return _consume(s, wish["item"], label, f"SP 剩 {s.me.sp}")
+    return _consume(s, wish["item"], label, f"SP 剩 {s.me.sp:,}")
 
 
 def _consume(s: Situation, item_id: int, label: str, why: str) -> Outcome:
@@ -495,9 +558,7 @@ def _consume(s: Situation, item_id: int, label: str, why: str) -> Outcome:
         return None
     if item.ready_at_ms is not None and item.ready_at_ms > s.now:
         return None
-    args = {"index": item.index, "item_id": item.item_id, "fingerprint": item.fingerprint, "amount": 1}
-    why, cost = f"{why}，用掉 1 個，剩 {item.amount - 1} 個", {f"item:{item_id}": 1}
-    return s.intent(ActionKind.USE_ITEM, args, Priority.SUPPORT, label, why, None, cost)
+    return s.use(item, label, f"{why}，用掉 1 個，剩 {item.amount - 1:,} 個", None)
 
 
 def _breathe(s: Situation, c: Course, room: Mapping[str, Any], label: str) -> Outcome:
@@ -506,17 +567,17 @@ def _breathe(s: Situation, c: Course, room: Mapping[str, Any], label: str) -> Ou
     limit = room.get("limit_ms")
     late = limit is not None and s.now - c.entered_ms > limit - NO_TIME_MS
     saving = _saves_sp(s, c, room)
-    if (s.by_hand and not saving) or sp is None or not most or late or s.on_us or recovery.why_not_rest(s) is not None:
+    if not (s.needs_sp or saving) or sp is None or not most or late or s.on_us or recovery.why_not_rest(s) is not None:
         c.breathing = False
     else:
         c.breathing = sp * 100 < (100 if saving else BREATH if c.breathing else OUT_OF_BREATH) * most
     if not c.breathing:
         return arena.stand_up(s, label) if s.me.sitting else None
     if s.waiting(ActionKind.SET_SITTING) or s.me.sitting or s.me.casting:
-        return Hold(f"{label}，SP {sp}/{most}，坐下等 SP")
+        return Hold(f"{label}，SP {sp:,} / {most:,}，坐下等 SP")
     if s.waiting(ActionKind.MOVE_TO) or s.me.moving:
         return Hold(f"{label}，走動中")
-    text = f"SP {sp}/{most}，沒有怪在打我們"
+    text = f"SP {sp:,} / {most:,}，沒有怪在打我們"
     return s.intent(ActionKind.SET_SITTING, {"sitting": True}, Priority.RECOVERY, label, text, None)
 
 

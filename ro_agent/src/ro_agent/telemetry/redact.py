@@ -27,9 +27,10 @@ from ro_agent.engine.types import (
     PartyInfo,
     PetState,
     Quest,
+    RefineMaterial,
+    ShopCost,
     ShopRow,
     ShopState,
-    Skipped,
     SourceRef,
     Ticket,
     Unit,
@@ -52,6 +53,8 @@ _PERSON_KEYS = frozenset(
     "player playername character charactername charname sender from leader leadername member members membername "
     "owner ownername attackername killername partyname guildname".split()
 )
+# Settings in which the player names another plan or file, or a rule of their own. All others are names of the game.
+_OWN_WORDS = frozenset({"then", "includes", "route"})
 _ID_KEYS = frozenset("map kind type state key fingerprint operationid ticketid".split())
 _CHAT_EVENT = re.compile(r"chat|whisper|message|speech|talk", re.IGNORECASE)
 _SECRET_TEXT = re.compile(
@@ -123,13 +126,21 @@ class Redactor:
         return None if text is None else self.text(text)
 
     def _source(self, ref: SourceRef | None) -> SourceRef | None:
-        return None if ref is None else replace(ref, file=self._own_only(ref.file))
+        return None if ref is None else replace(ref, file=self.own_only(ref.file))
 
-    def _own_only(self, text: str) -> str:
-        """File and profile names are the player's own words: only their character's name can be in them."""
+    def own_only(self, text: str) -> str:
+        """File and plan names are the player's own words: only their character's name can be in them."""
         for name in sorted(self._own, key=lambda n: (-len(n), n)):
             text = text.replace(name, SELF)
         return text
+
+    def _settings(self, value: Any, key: str = "") -> Any:
+        """One plan has one name everywhere, or a replay would not find the one that a setting asks for."""
+        if isinstance(value, dict):
+            return {name: self._settings(one, name) for name, one in value.items()}
+        if isinstance(value, list):
+            return [self._settings(one, key) for one in value]
+        return self.own_only(value) if key in _OWN_WORDS and isinstance(value, str) else value
 
     def _data(self, data: Mapping[str, JsonValue], *, chat: bool = False) -> dict[str, JsonValue]:
         return {key: self._value(str(key), value, chat) for key, value in data.items()}
@@ -171,13 +182,18 @@ class Redactor:
         if party := snapshot["settings"].get("config", {}).get("party"):
             party |= {"name": self.person(party["name"]), "leader": self.person(party["leader"])}
             party["members"] = [self.person(name) for name in party["members"]]
-        snapshot["name"] = self._own_only(snapshot["name"])
+        snapshot["settings"] = self._settings(snapshot["settings"])
+        for rule in snapshot["settings"].get("config", {}).get("equip_rules", ()):
+            rule["name"] = self.own_only(rule["name"])
+        snapshot["name"] = self.own_only(snapshot["name"])
+        if training := snapshot.get("training"):
+            training["plan"] = self.own_only(training["plan"])
         for ref in snapshot["sources"].values():
-            ref[0] = self._own_only(ref[0])
+            ref[0] = self.own_only(ref[0])
         return snapshot
 
     def command(self, command: Command) -> Command:
-        return replace(command, arg=None if command.arg is None else self._own_only(command.arg))
+        return replace(command, arg=None if command.arg is None else self.own_only(command.arg))
 
     def frame(self, frame: Frame) -> Frame:
         if frame.self.name:
@@ -217,11 +233,16 @@ class Redactor:
             if frame.rooms is None
             else tuple(replace(room, title=self.text(room.title)) for room in frame.rooms),
             shop=None if frame.shop is None else self._shop(frame.shop),
+            refine=None
+            if frame.refine is None
+            else replace(frame.refine, materials=self._items(frame.refine.materials)),
             storage=None if frame.storage is None else replace(frame.storage, items=self._items(frame.storage.items)),
             cart=None if frame.cart is None else self._items(frame.cart),
         )
 
-    def _items[T: (BagItem, GroundItem, ShopRow)](self, items: tuple[T, ...]) -> tuple[T, ...]:
+    def _items[T: (BagItem, GroundItem, ShopRow, ShopCost, RefineMaterial)](
+        self, items: tuple[T, ...]
+    ) -> tuple[T, ...]:
         # A forged item carries its maker's name.
         return tuple(replace(i, name=self._maybe(i.name)) for i in items)
 
@@ -256,7 +277,9 @@ class Redactor:
         )
 
     def _shop(self, shop: ShopState) -> ShopState:
-        return replace(shop, rows=self._items(shop.rows), sell_rows=self._items(shop.sell_rows))
+        rows = tuple(replace(row, cost=self._items(row.cost)) for row in shop.rows)
+        sell_rows = tuple(replace(row, cost=self._items(row.cost)) for row in shop.sell_rows)
+        return replace(shop, rows=self._items(rows), sell_rows=self._items(sell_rows))
 
     def _quest(self, quest: Quest) -> Quest:
         objectives = tuple(replace(one, name=self._maybe(one.name)) for one in quest.objectives)
@@ -271,7 +294,9 @@ class Redactor:
         return replace(event, data=self._data(event.data, chat=bool(_CHAT_EVENT.search(event.type))))
 
     def ticket(self, ticket: Ticket) -> Ticket:
-        return replace(ticket, args=self._data(ticket.args), reason=self._maybe(ticket.reason))
+        return replace(
+            ticket, args=self._data(ticket.args), reason=self._maybe(ticket.reason), result=self._data(ticket.result)
+        )
 
     def intent(self, intent: Intent) -> Intent:
         return replace(
@@ -287,7 +312,10 @@ class Redactor:
             decision,
             intent=None if decision.intent is None else self.intent(decision.intent),
             reason=self.text(decision.reason),
+            # As in the command that comes of it and in the settings.
+            profile=None if decision.profile is None else self.own_only(decision.profile),
             skipped=tuple(
-                Skipped(self.text(s.label), self.text(s.reason), self._source(s.source)) for s in decision.skipped
+                replace(s, label=self.text(s.label), reason=self.text(s.reason), source=self._source(s.source))
+                for s in decision.skipped
             ),
         )

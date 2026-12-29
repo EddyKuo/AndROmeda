@@ -38,7 +38,9 @@ from ro_agent.rules.arrow_table import CRAFTS
 from ro_agent.rules.geometry import square_distance
 from ro_agent.rules.quiver_table import QUIVERS
 from ro_agent.rules.weapon_table import WEAPONS
-from ro_agent.sources.mock_world import ARROW, DOUBLE_STRAFE, JELLOPY, WHITE_POTION, MockWorld, Monster
+from ro_agent.sources import mock_smith
+from ro_agent.sources.mock_smith import Smith
+from ro_agent.sources.mock_world import ARROW, DOUBLE_STRAFE, JELLOPY, WHITE_POTION, MockWorld, Monster, _why_not_item
 from ro_agent.sources.mock_world import _Order as Order
 
 WING, BOW, SPARE_BOW, RED_POTION, TELEPORT = 602, 1705, 1704, 501, 26
@@ -70,6 +72,7 @@ WEIGHTS = {
     RED_BLOOD: 50,
     BURNT_TREE: 10,
     TRUNK: 10,
+    **mock_smith.WEIGHTS,
 }
 NAMES = {
     WHITE_POTION: "白色藥水",
@@ -87,6 +90,7 @@ NAMES = {
     RED_BLOOD: "火靈礦石",
     BURNT_TREE: "燃燒一半的木材",
     TRUNK: "瑪哪樹枝",
+    **mock_smith.NAMES,
 }
 CATEGORIES = {
     WHITE_POTION: "healing",
@@ -100,10 +104,13 @@ CATEGORIES = {
     SPARE_BOW: "equipment",
     FALCHION: "equipment",
     MAIN_GAUCHE: "equipment",
+    **mock_smith.CATEGORIES,
 }
 # Where it is worn; of the other gear the game does not say.
 PLACES = {BOW: BOTH_HANDS, SPARE_BOW: BOTH_HANDS}
 OPENS_DIALOG = "DialogOpened"
+
+Args = dict[str, JsonValue]
 
 
 @dataclass(frozen=True, slots=True)
@@ -113,7 +120,7 @@ class Page:
     options: tuple[str, ...] = ()
 
 
-#: Yields pages and is sent the option picked (None for "next" and "close").
+#: Yields pages and is sent the option picked, or the number (None for "next" and "close").
 Script = Generator[Page, int | None, None]
 
 
@@ -129,6 +136,8 @@ class Npc:
     sells: frozenset[int] | None = None
     # A dealer with a menu first, whose shop only sells: the entry that opens it.
     entry: int | None = None
+    # What a barter shop has; each row with its number, and what it costs.
+    barter: tuple[ShopRow, ...] = ()
     # So far from the NPC a route ends.
     counter: int = 2
 
@@ -170,13 +179,20 @@ class TownWorld(MockWorld):
     # Bag indexes that the server will not make out, and whether magnifiers open no list at all.
     puzzling: set[int] = field(default_factory=set)
     blind: bool = False
-    # The skill for arrows opens no list.
+    # The skill for arrows opens no list, and no hammer does.
     no_bench: bool = False
+    # Of a smith by the hammer, of an alchemist by the skill: what can be made with it, and from what (0: it must only
+    # be there). And how the next tries end; after them well.
+    forges: dict[int, dict[int, dict[int, int]]] = field(default_factory=dict)
+    forge_ends: list[bool] = field(default_factory=list)
     quests: list[Quest] = field(default_factory=list)
     cart: list[BagItem] = field(default_factory=list)
+    smith: Smith = field(default_factory=Smith)
     connected: bool = True
     # The connection breaks at this order: before the server gets it, or after it has carried it out.
     breaks_at: tuple[ActionKind, str] | None = None
+    # The game goes on, but nobody tells what became of this order: "before", nothing; "after", it was carried out.
+    loses: list[tuple[ActionKind, str]] = field(default_factory=list)
     # Called when an order of this kind comes in, before it is looked at. Once.
     on_order: dict[ActionKind, Callable[[TownWorld], None]] = field(default_factory=dict)
 
@@ -205,115 +221,17 @@ class TownWorld(MockWorld):
         if (act := self.on_order.pop(intent.kind, None)) is not None:
             act(self)
         if not self.connected:
-            return "Disconnected: 沒有連線"
+            return "NotReady: not in the game"
         refused = super()._why_refused(intent)
         return refused or self._why_not_in_town(intent.kind, intent.args)
 
-    def _why_not_in_town(self, kind: ActionKind, args: dict[str, JsonValue]) -> str | None:
-        busy = self._page is not None or self._shop_mode is not None or self._storage_open
+    def _why_not_in_town(self, kind: ActionKind, args: Args) -> str | None:
         if (self.pick or self.making) and kind in (ActionKind.CAST_UNIT, ActionKind.CAST_GROUND, ActionKind.TELEPORT):
-            return "NoEffect: 選物品的清單開著"
-        match kind:
-            case ActionKind.USE_ITEM if args.get("item_id") == GLASS and busy:
-                return "NotReady: 有視窗開著"
-            case ActionKind.USE_ITEM if args.get("item_id") == WING and self.me.sitting:
-                return "ServerRefused"
-            case ActionKind.IDENTIFY:
-                if self.pick is None or self.pick.kind != "identify":
-                    return "NotReady: 沒有鑑定的清單"
-                if args.get("index") not in self.pick.indexes:
-                    return "StaleStep: 不在清單裡"
-                stack = self._stack(args.get("index"))
-                if stack is None or stack.fingerprint != args.get("fingerprint"):
-                    return "ItemChanged: 背包已變動"
-            case ActionKind.MAKE:
-                if self.making is None:
-                    return "NotReady: 沒有製作的清單"
-                if args.get("item") not in self.making.items:
-                    return "StaleStep: 不在清單裡"
-            case ActionKind.NAVIGATE:
-                if busy:
-                    return "WindowOpen: 有視窗開著"
-                if self._route(str(args["map"])) is None:
-                    return "NoPath: none that is free" if not int(args.get("max_zeny") or 0) else "NoPath"
-            case ActionKind.MOVE_TO | ActionKind.ATTACK if busy:
-                return "WindowOpen: 有視窗開著"
-            case ActionKind.DIALOG_TALK | ActionKind.REPAIR:
-                npc = self._npc_by_key(args.get("target"))
-                if npc is None or busy:
-                    return "TargetGone: NPC 不在或有視窗開著"
-                if kind is ActionKind.REPAIR:
-                    if self.max_per_purchase is not None and args["max_total"] > self.max_per_purchase:
-                        return "BudgetExceeded: over the player's limit for one payment"
-                    if (cost := self._repair_cost()) > min(args["max_total"], self.me.zeny or 0):
-                        return f"BudgetExceeded: {cost}"
-            case ActionKind.DIALOG_NEXT | ActionKind.DIALOG_CLOSE | ActionKind.DIALOG_CHOOSE:
-                page = self._page
-                if page is None or args.get("step") != self._step:
-                    return "StaleStep: 對話已變動"
-                if kind is ActionKind.DIALOG_CHOOSE:
-                    option = args.get("option")
-                    if not isinstance(option, int) or page.options[option : option + 1] != (args.get("text"),):
-                        return "OptionChanged: 選項不同"
-            case ActionKind.SHOP_OPEN if self._shop_mode != "choose":
-                return "NoShop: 沒有商店"
-            case ActionKind.SHOP_BUY:
-                return self._why_not_bought(args)
-            case ActionKind.SHOP_SELL:
-                if self._shop_mode != "sell" or args.get("revision") != self.revision:
-                    return "StaleRevision: 商店已變動"
-                if any(self._stack(row["index"]) is None for row in args["items"]):
-                    return "ItemChanged: 背包已變動"
-                if any(row["item_id"] in self.protected for row in args["items"]):
-                    return "ProtectedItem: a quest needs it"
-            case ActionKind.STORAGE_PUT | ActionKind.STORAGE_TAKE:
-                return self._why_not_moved(kind, args)
-            case ActionKind.BANK_DEPOSIT if args["zeny"] > (self.me.zeny or 0):
-                return "NotEnoughZeny"
-            case ActionKind.BANK_WITHDRAW if self.me.bank is None or args["zeny"] > self.bank:
-                return "NotEnoughZeny" if self.me.bank is not None else "NotReady: look first"
-            case ActionKind.CART_PUT | ActionKind.CART_TAKE | ActionKind.CART_TO_STORAGE:
-                if kind is ActionKind.CART_TO_STORAGE and not self._storage_open:
-                    return "NotReady: the storage is closed"
-                here = self.bag if kind is ActionKind.CART_PUT else self.cart
-                if not self.has_cart or not any(
-                    i.index == args["index"] and i.item_id == args["item_id"] and i.amount >= args["amount"]
-                    for i in here
-                ):
-                    return "ItemChanged: 物品已變動"
-        return None
-
-    def _why_not_bought(self, args: dict[str, JsonValue]) -> str | None:
-        if self._shop_mode != "buy" or args.get("revision") != self.revision:
-            return "StaleRevision: 商店已變動"
-        if any(self.prices.get(row["item_id"]) != row["unit_price"] for row in args["items"]):
-            return "PriceChanged: 價格已變動"
-        total = sum(row["amount"] * row["unit_price"] for row in args["items"])
-        weight = sum(row["amount"] * WEIGHTS[row["item_id"]] for row in args["items"])
-        if self.max_per_purchase is not None and total > self.max_per_purchase:
-            return "BudgetExceeded: over the player's limit for one payment"
-        if self.left_in_total is not None and total > self.left_in_total:
-            return "BudgetExceeded: over the player's limit in total"
-        if total > min(args["max_total"], self.me.zeny or 0):
-            return "NotEnoughZeny: 錢不夠"
-        if (self.me.weight or 0) + weight > (self.me.max_weight or 0):
-            return "TooHeavy: 超重"
-        return None
-
-    def _why_not_moved(self, kind: ActionKind, args: dict[str, JsonValue]) -> str | None:
-        if not self._storage_open:
-            return "NoStorage: 倉庫沒開"
-        here = self.bag if kind is ActionKind.STORAGE_PUT else self.stored
-        if kind is ActionKind.STORAGE_PUT and args["item_id"] in self.not_stored:
-            return "ServerRefused"
-        if kind is ActionKind.STORAGE_PUT and any(i.index == args["index"] and i.equipped for i in here):
-            return "ProtectedItem: worn"
-        if not any(i.index == args["index"] and i.item_id == args["item_id"] for i in here):
-            return "ItemChanged: 物品已變動"
-        new = all(i.item_id != args["item_id"] for i in self.stored)
-        if kind is ActionKind.STORAGE_PUT and new and len(self.stored) >= self.storage_max:
-            return "StorageFull: 倉庫滿了"
-        return None
+            # The server drops a skill then and says nothing (rathena clif_parse_UseSkillToId).
+            silent = "Timeout: the server did not cast it"
+            return "ServerRefused: no menu came" if kind is ActionKind.TELEPORT else silent
+        act = ACTS.get(kind)
+        return act.refuses(self, args) if act is not None and act.refuses is not None else None
 
     def _begin(self, order: Order) -> None:
         kind, args = order.intent.kind, order.intent.args
@@ -323,11 +241,16 @@ class TownWorld(MockWorld):
                 self._carry_out(kind, args)
             self.break_connection(but=order)
             return
+        if self.loses and self.loses[0][0] is kind:
+            if self.loses.pop(0)[1] == "after":
+                self._carry_out(kind, args)
+            self._set(order, TicketState.UNKNOWN, "Timeout")
+            return
         if kind in (ActionKind.MOVE_TO, ActionKind.ATTACK):
-            self._stop_route("改做別的事")
+            self._stop_route()
         if kind is ActionKind.NAVIGATE:
-            self._stand_still("改為導航", order)
-            self._stop_route("改去別處", order)
+            self._stand_still(but=order)
+            self._stop_route(but=order)
             self.me = replace(self.me, sitting=False)
             self._legs, self._goal = self._route(args["map"]) or [], (args["map"], (args["x"], args["y"]))
             self._next_leg_ms = self.now_ms + LEG_MS
@@ -341,114 +264,378 @@ class TownWorld(MockWorld):
             return
         if self._carry_out(order.intent.kind, order.intent.args):
             self._set(order, TicketState.CONFIRMED)
+            if self.smith.told:
+                self._changed[order.ticket.operation_id] = order.ticket = replace(order.ticket, result=self.smith.told)
+                self.smith.told = {}
         else:
             super()._answer(order)
         if order.intent.kind is ActionKind.USE_ITEM and order.intent.args["item_id"] == WING:
             self.enter(*self.save_point, expected=True)
 
-    def _carry_out(self, kind: ActionKind, args: dict[str, JsonValue]) -> bool:
+    def _carry_out(self, kind: ActionKind, args: Args) -> bool:
         """What the server does. False: it is not about a town."""
-        match kind:
-            case ActionKind.CANCEL_NAVIGATION:
-                self._stop_route("已取消導航")
-            case ActionKind.USE_ITEM if args["item_id"] == GLASS:
-                if self.open_pick():
-                    self._take(GLASS, 1)
-            case ActionKind.USE_ITEM if args["item_id"] in QUIVERS:
-                self._take(QUIVER, 1)
-                self.give(ARROW, QUIVERS[QUIVER].amount)
-            case ActionKind.CAST_UNIT if args["skill_id"] == IDENTIFY:
-                if self.open_pick():
-                    self.me = replace(self.me, sp=(self.me.sp or 0) - 10)
-            case ActionKind.IDENTIFY:
-                self.pick = None
-                self.bag = [replace(i, identified=True) if i.index == args["index"] else i for i in self.bag]
-            case ActionKind.PICK_CANCEL:
-                self.pick = None
-            case ActionKind.CAST_UNIT if args["skill_id"] == CRAFTING:
-                self.me = replace(self.me, sp=(self.me.sp or 0) - 10)
-                loot = tuple(sorted({item.item_id for item in self.bag if item.item_id in CRAFTS}))
-                self.making = MakeList("arrow", loot) if loot and not self.no_bench else None
-            case ActionKind.MAKE:
-                self.making = None
-                self._take(args["item"], 1)
-                for arrow, amount in CRAFTS[args["item"]]:
-                    if arrow in WEIGHTS:
-                        self.give(arrow, amount)
-            case ActionKind.MAKE_CANCEL:
-                self.making = None
-            case ActionKind.TELEPORT if args["choice"] == "save":
-                self.enter(*self.save_point, expected=True)
-            case ActionKind.RESPAWN:
-                self.enter(*self.save_point, expected=True)
-                self.me = replace(self.me, alive=True, hp=(self.me.max_hp or 0) // 2, sitting=False, statuses=())
-            case ActionKind.DIALOG_TALK:
-                npc = self._npc_by_key(args["target"])
-                if npc is not None:
-                    self.talk_to(npc)
-            case ActionKind.DIALOG_CLOSE if self._page is not None and self._page.kind == "menu":
-                # Cancelling a menu ends the script.
-                self._script = self._page = None
-            case ActionKind.DIALOG_NEXT | ActionKind.DIALOG_CLOSE:
-                self._turn(None)
-            case ActionKind.DIALOG_CHOOSE:
-                self._turn(args["option"])
-            case ActionKind.SHOP_OPEN:
-                self._shop_mode = args["mode"]
-            case ActionKind.SHOP_CLOSE:
-                self._shop_mode = None
-            case ActionKind.STORAGE_CLOSE:
-                self._storage_open = False
-            case ActionKind.SHOP_BUY:
-                for row in args["items"]:
-                    self._pay(row["amount"] * row["unit_price"])
-                    self.give(row["item_id"], row["amount"])
-                self._shop_mode = None
-            case ActionKind.SHOP_SELL:
-                for row in args["items"]:
-                    self._remove(self.bag, row["index"], row["amount"])
-                    self._pay(-row["amount"] * self.pays[row["item_id"]])
-                    self._weigh(-row["amount"] * WEIGHTS[row["item_id"]])
-                self._shop_mode = None
-            case ActionKind.BANK_LOOK:
-                self.me = replace(self.me, bank=self.bank)
-            case ActionKind.BANK_DEPOSIT | ActionKind.BANK_WITHDRAW:
-                self._pay(paid := args["zeny"] if kind is ActionKind.BANK_DEPOSIT else -args["zeny"])
-                self.bank += paid
-                self.me = replace(self.me, bank=self.bank)
-            case ActionKind.UNEQUIP:
-                self.bag = [replace(i, equipped=False) if i.index == args["index"] else i for i in self.bag]
-            case ActionKind.DISMOUNT if args.get("all"):
-                self.me = replace(self.me, mounts=(), falcon=False)
-                self.has_cart = None if self.has_cart is None else False
-            case ActionKind.REPAIR:
-                self._pay(self._repair_cost())
-                self.bag = [replace(i, damaged=False) if i.damaged else i for i in self.bag]
-            case ActionKind.EQUIP:
-                self._wear(args["index"])
-            case ActionKind.STORAGE_PUT:
-                like = self._stack(args["index"])
-                self._remove(self.bag, args["index"], args["amount"])
-                _put(self.stored, args["item_id"], args["amount"], like)
-                self._weigh(-args["amount"] * WEIGHTS[args["item_id"]])
-            case ActionKind.STORAGE_TAKE:
-                like = next(i for i in self.stored if i.index == args["index"])
-                self._remove(self.stored, args["index"], args["amount"])
-                self.give(args["item_id"], args["amount"], like)
-            case ActionKind.CART_PUT | ActionKind.CART_TAKE | ActionKind.CART_TO_STORAGE:
-                here = self.bag if kind is ActionKind.CART_PUT else self.cart
-                like = next(i for i in here if i.index == args["index"])
-                self._remove(here, args["index"], args["amount"])
-                if kind is ActionKind.CART_TAKE:
-                    self.give(args["item_id"], args["amount"], like)
-                else:
-                    putting = kind is ActionKind.CART_PUT
-                    _put(self.cart if putting else self.stored, args["item_id"], args["amount"], like)
-                    self._weigh(-args["amount"] * WEIGHTS[args["item_id"]] if putting else 0)
-            case _:
-                return False
+        act = ACTS.get(kind)
+        if act is None or act.does is None or act.does(self, args) is False:
+            return False
         self.done.append((kind, dict(args)))
         return True
+
+    @property
+    def _busy(self) -> bool:
+        return self._page is not None or self._shop_mode is not None or self._storage_open or self.smith.open
+
+    # --- the operations (ACTS): when one is refused, and what it does ---------------------------
+
+    # on the way
+
+    # With a window open the client asks for these two, and the server answers nothing (rathena pc_cant_act).
+
+    def _why_not_walk(self, args: Args) -> str | None:
+        return "NoPath: the server does not walk there" if self._busy else None
+
+    def _why_not_attack(self, args: Args) -> str | None:
+        return "Timeout" if self._busy else None
+
+    def _why_not_travel(self, args: Args) -> str | None:
+        if self._busy:
+            return "Busy: a dialog is open"
+        if self._route(str(args["map"])) is None:
+            return "NoPath: none that is free" if not int(args.get("max_zeny") or 0) else "NoPath"
+        return None
+
+    def _do_stop_travelling(self, args: Args) -> None:
+        self._stop_route()
+
+    def _do_teleport(self, args: Args) -> bool:
+        if args["choice"] != "save":
+            return False
+        self.enter(*self.save_point, expected=True)
+        return True
+
+    def _do_rise(self, args: Args) -> None:
+        self.enter(*self.save_point, expected=True)
+        self.me = replace(self.me, alive=True, hp=(self.me.max_hp or 0) // 2, sitting=False, statuses=())
+
+    # --- things and skills that open a list ----------------------------------------------------
+
+    def _why_not_use(self, args: Args) -> str | None:
+        if args.get("item_id") == GLASS and self._busy:
+            return "ServerRefused"
+        return "ServerRefused" if args.get("item_id") == WING and self.me.sitting else None
+
+    def _do_use(self, args: Args) -> bool:
+        if args["item_id"] == GLASS:
+            if self.open_pick():
+                self._take(GLASS, 1)
+        elif args["item_id"] in QUIVERS:
+            self._take(QUIVER, 1)
+            self.give(ARROW, QUIVERS[QUIVER].amount)
+        elif args["item_id"] in self.forges:
+            self._take(args["item_id"], 1)
+            self._open_bench(args["item_id"])
+        else:
+            return False
+        return True
+
+    def _open_bench(self, with_it: int) -> None:
+        makes = self.forges[with_it]
+        can = tuple(item for item, of in makes.items() if all(self.has(i) >= max(1, n) for i, n in of.items()))
+        self.making = MakeList("produce", can) if can and not self.no_bench else None
+
+    def _do_cast(self, args: Args) -> bool:
+        if args["skill_id"] == IDENTIFY:
+            if self.open_pick():
+                self.me = replace(self.me, sp=(self.me.sp or 0) - 10)
+        elif args["skill_id"] in self.forges:
+            self.me = replace(self.me, sp=(self.me.sp or 0) - 5)
+            self._open_bench(args["skill_id"])
+        elif args["skill_id"] == CRAFTING:
+            self.me = replace(self.me, sp=(self.me.sp or 0) - 10)
+            loot = tuple(sorted({item.item_id for item in self.bag if item.item_id in CRAFTS}))
+            self.making = MakeList("arrow", loot) if loot and not self.no_bench else None
+        else:
+            return False
+        return True
+
+    def _why_not_identify(self, args: Args) -> str | None:
+        if (why := _why_not_item(self.bag, args)) is not None:
+            return why
+        if self.pick is None or self.pick.kind != "identify":
+            return "NotReady: no list of unidentified things is open"
+        return "StaleStep: not in the list" if args.get("index") not in self.pick.indexes else None
+
+    def _do_identify(self, args: Args) -> None:
+        self.pick = None
+        self.bag = [replace(i, identified=True) if i.index == args["index"] else i for i in self.bag]
+
+    def _do_pick_nothing(self, args: Args) -> None:
+        self.pick = None
+
+    def _why_not_make(self, args: Args) -> str | None:
+        if self.making is None:
+            return "NotReady: no list of things to make is open"
+        return "StaleStep: not in the list" if args.get("item") not in self.making.items else None
+
+    def _do_make(self, args: Args) -> None:
+        kind, self.making = self.making.kind if self.making else "", None
+        if kind == "produce":
+            wanted = next(makes[args["item"]] for makes in self.forges.values() if args["item"] in makes)
+            for item, count in wanted.items():
+                if count:
+                    self._take(item, count)
+            if not self.forge_ends or self.forge_ends.pop(0):
+                self.give(args["item"], 1)
+            return
+        self._take(args["item"], 1)
+        for arrow, amount in CRAFTS[args["item"]]:
+            if arrow in WEIGHTS:
+                self.give(arrow, amount)
+
+    def _do_make_nothing(self, args: Args) -> None:
+        self.making = None
+
+    # --- gear ----------------------------------------------------------------------------------
+
+    def _do_put_on(self, args: Args) -> None:
+        self._wear(args["index"])
+
+    def _do_take_off(self, args: Args) -> None:
+        self.bag = [replace(i, equipped=False) if i.index == args["index"] else i for i in self.bag]
+
+    def _do_dismount(self, args: Args) -> bool:
+        if not args.get("all"):
+            return False
+        self.me = replace(self.me, mounts=(), falcon=False)
+        self.has_cart = None if self.has_cart is None else False
+        return True
+
+    # --- talks ---------------------------------------------------------------------------------
+
+    def _why_not_talk(self, args: Args) -> str | None:
+        if self._npc_by_key(args.get("target")) is None:
+            return "TargetLost"
+        return "Busy: a dialog is open" if self._busy else None
+
+    def _do_talk(self, args: Args) -> None:
+        npc = self._npc_by_key(args["target"])
+        if npc is not None:
+            self.talk_to(npc)
+
+    def _why_not_turn(self, args: Args) -> str | None:
+        return "StaleStep" if self._page is None or args.get("step") != self._step else None
+
+    def _do_next_page(self, args: Args) -> None:
+        self._turn(None)
+
+    def _do_close_page(self, args: Args) -> None:
+        if self._page is not None and self._page.kind == "menu":
+            # Cancelling a menu ends the script.
+            self._script = self._page = None
+        else:
+            self._turn(None)
+
+    def _why_not_choose(self, args: Args) -> str | None:
+        if (why := self._why_not_turn(args)) is not None:
+            return why
+        assert self._page is not None
+        if self._page.kind != "menu":
+            return "StaleStep: no menu"
+        option = args.get("option")
+        if not isinstance(option, int) or self._page.options[option : option + 1] != (args.get("text"),):
+            return "StaleStep: the option reads differently"
+        return None
+
+    def _do_choose(self, args: Args) -> None:
+        self._turn(args["option"])
+
+    def _why_not_number(self, args: Args) -> str | None:
+        wants = self._page is not None and self._page.kind == "number"
+        return self._why_not_turn(args) or (None if wants else "StaleStep: no number")
+
+    def _do_number(self, args: Args) -> None:
+        self._turn(args["value"])
+
+    def _why_not_repair(self, args: Args) -> str | None:
+        if (why := self._why_not_talk(args)) is not None:
+            return why
+        if self.max_per_purchase is not None and args["max_total"] > self.max_per_purchase:
+            return "BudgetExceeded: over the player's limit for one payment"
+        if (cost := self._repair_cost()) > args["max_total"]:
+            return f"BudgetExceeded: {cost}"
+        return "NotEnoughZeny" if cost > (self.me.zeny or 0) else None
+
+    def _do_repair(self, args: Args) -> None:
+        self._pay(self._repair_cost())
+        self.bag = [replace(i, damaged=False) if i.damaged else i for i in self.bag]
+
+    # --- shops and the bank --------------------------------------------------------------------
+
+    def _why_not_open_shop(self, args: Args) -> str | None:
+        return "StaleStep: another shop, or none" if self._shop_mode != "choose" else None
+
+    def _do_open_shop(self, args: Args) -> None:
+        self._shop_mode = args["mode"]
+
+    def _do_close_shop(self, args: Args) -> None:
+        self._shop_mode = None
+
+    def _why_no_trade(self, mode: str, args: Args) -> str | None:
+        if self._shop_mode is None:
+            return "StaleStep: another shop, or none"
+        if self._shop_mode != mode:
+            return "StaleStep: the shop shows something else"
+        return "StaleStep: the list changed" if args.get("revision") != self.revision else None
+
+    def _why_not_buy(self, args: Args) -> str | None:
+        if (why := self._why_no_trade("buy", args)) is not None:
+            return why
+        for row in args["items"]:
+            if (price := self.prices.get(row["item_id"])) is None:
+                return f"StaleStep: item {row['item_id']} is not sold here"
+            if price > row["unit_price"]:
+                return f"BudgetExceeded: item {row['item_id']} costs {price}"
+        total = sum(row["amount"] * self.prices[row["item_id"]] for row in args["items"])
+        weight = sum(row["amount"] * WEIGHTS[row["item_id"]] for row in args["items"])
+        if (why := self._why_not_paid(total, args["max_total"])) is not None:
+            return why
+        return "Overweight" if (self.me.weight or 0) + weight > (self.me.max_weight or 0) else None
+
+    def _why_not_paid(self, total: int, most: int) -> str | None:
+        """The limits of the player, that of the order, and the purse."""
+        if self.max_per_purchase is not None and total > self.max_per_purchase:
+            return "BudgetExceeded: over the player's limit for one payment"
+        if self.left_in_total is not None and total > self.left_in_total:
+            return "BudgetExceeded: over the player's limit in total"
+        if total > most:
+            return f"BudgetExceeded: {total}"
+        return "NotEnoughZeny" if total > (self.me.zeny or 0) else None
+
+    def _do_buy(self, args: Args) -> None:
+        for row in args["items"]:
+            self._pay(row["amount"] * row["unit_price"])
+            self.give(row["item_id"], row["amount"])
+        self._shop_mode = None
+
+    def _why_not_sell(self, args: Args) -> str | None:
+        if (why := self._why_no_trade("sell", args)) is not None:
+            return why
+        if (why := next(filter(None, (_why_not_item(self.bag, row) for row in args["items"])), None)) is not None:
+            return why
+        offered = [item for row in args["items"] for item in self.bag if item.index == row["index"]]
+        return next(filter(None, (self._why_not_sold(item) for item in offered)), None)
+
+    def _why_not_sold(self, item: BagItem) -> str | None:
+        """sell_refusal of the client (game_api/item_rules.cpp), for what an item here can say of itself."""
+        if item.equipped:
+            return "ProtectedItem: worn"
+        if item.favorite:
+            return "ProtectedItem: a favourite"
+        if item.bound:
+            return "ProtectedItem: bound"
+        if item.rented:
+            return "ProtectedItem: rented"
+        if item.refine:
+            return "ProtectedItem: refined"
+        if item.grade:
+            return "ProtectedItem: graded"
+        if any(item.cards or ()):
+            return "ProtectedItem: cards or a maker's name"
+        if item.options:
+            return "ProtectedItem: random options"
+        if item.category == "card":
+            return "ProtectedItem: a card or a pet's"
+        if item.item_id in self.protected:
+            return "ProtectedItem: a quest needs it"
+        if item.identified is False and item.category != "equipment":
+            return "ProtectedItem: not identified"
+        return None
+
+    def _do_sell(self, args: Args) -> None:
+        for row in args["items"]:
+            self._remove(self.bag, row["index"], row["amount"])
+            self._pay(-row["amount"] * self.pays[row["item_id"]])
+            self._weigh(-row["amount"] * WEIGHTS[row["item_id"]])
+        self._shop_mode = None
+
+    def _do_look_at_the_bank(self, args: Args) -> None:
+        self.me = replace(self.me, bank=self.bank)
+
+    def _why_not_deposit(self, args: Args) -> str | None:
+        return "NotEnoughZeny" if args["zeny"] > (self.me.zeny or 0) else None
+
+    def _do_deposit(self, args: Args) -> None:
+        self._to_the_bank(args["zeny"])
+
+    def _why_not_withdraw(self, args: Args) -> str | None:
+        if self.me.bank is None:
+            return "NotReady: the balance is not known, look first"
+        return f"NotEnoughZeny: the bank has {self.bank}" if args["zeny"] > self.bank else None
+
+    def _do_withdraw(self, args: Args) -> None:
+        self._to_the_bank(-args["zeny"])
+
+    def _to_the_bank(self, zeny: int) -> None:
+        self._pay(zeny)
+        self.bank += zeny
+        self.me = replace(self.me, bank=self.bank)
+
+    # --- the storage and the pushcart ----------------------------------------------------------
+
+    def _do_close_storage(self, args: Args) -> None:
+        self._storage_open = False
+
+    def _why_not_store(self, args: Args) -> str | None:
+        if not self._storage_open:
+            return "NotReady: the storage is closed"
+        if args["item_id"] in self.not_stored:
+            return "ServerRefused"
+        if any(i.index == args["index"] and i.equipped for i in self.bag):
+            return "ProtectedItem: worn"
+        if (why := _why_not_item(self.bag, args)) is not None:
+            return why
+        new = all(i.item_id != args["item_id"] for i in self.stored)
+        return "BagFull: the storage" if new and len(self.stored) >= self.storage_max else None
+
+    def _do_store(self, args: Args) -> None:
+        self._move(self.bag, self.stored, args)
+
+    def _why_not_fetch(self, args: Args) -> str | None:
+        if not self._storage_open:
+            return "NotReady: the storage is closed"
+        return _why_not_item(self.stored, args)
+
+    def _do_fetch(self, args: Args) -> None:
+        self._move(self.stored, self.bag, args)
+
+    def _why_not_load(self, args: Args) -> str | None:
+        return self._why_not_cart(self.bag, args)
+
+    def _do_load(self, args: Args) -> None:
+        self._move(self.bag, self.cart, args)
+
+    def _why_not_unload(self, args: Args) -> str | None:
+        return self._why_not_cart(self.cart, args)
+
+    def _do_unload(self, args: Args) -> None:
+        self._move(self.cart, self.bag, args)
+
+    def _why_not_store_the_load(self, args: Args) -> str | None:
+        return self._why_not_cart(self.cart, args) if self._storage_open else "NotReady: the storage is closed"
+
+    def _do_store_the_load(self, args: Args) -> None:
+        self._move(self.cart, self.stored, args)
+
+    def _why_not_cart(self, here: list[BagItem], args: Args) -> str | None:
+        return _why_not_item(here, args) if self.has_cart else "NotReady: no cart"
+
+    def _move(self, here: list[BagItem], there: list[BagItem], args: Args) -> None:
+        """Only what we carry ourselves weighs anything."""
+        like = next((i for i in here if i.index == args["index"]), None)
+        self._remove(here, args["index"], args["amount"])
+        _put(there, args["item_id"], args["amount"], like)
+        if here is self.bag or there is self.bag:
+            weight = args["amount"] * WEIGHTS[args["item_id"]]
+            self._weigh(weight if there is self.bag else -weight)
 
     # --- the connection ------------------------------------------------------------------------
 
@@ -458,10 +645,10 @@ class TownWorld(MockWorld):
         self._news = True
         for order in self._orders.values():
             if order.ticket.open and order is not but:
-                self._set(order, TicketState.UNKNOWN, "斷線")
+                self._set(order, TicketState.UNKNOWN, "SessionLost")
         if but is not None:
-            but.ticket = replace(but.ticket, state=TicketState.UNKNOWN, reason="斷線")
-        self._stand_still("斷線")
+            but.ticket = replace(but.ticket, state=TicketState.UNKNOWN, reason="SessionLost")
+        self._stand_still("SessionLost")
         self._close_all()
 
     def reconnect(self) -> None:
@@ -469,11 +656,12 @@ class TownWorld(MockWorld):
         self.epochs = replace(self.epochs, session=self.epochs.session + 1)
         self._news = True
 
-    def reconcile(self, kind: ActionKind, state: TicketState, reason: str = "對帳完成") -> None:
+    def reconcile(self, kind: ActionKind, state: TicketState, reason: str | None = None) -> None:
         """The client has found out what became of the lost order."""
+        found = {TicketState.CONFIRMED: "Reconciled", TicketState.REJECTED: "NoEffect"}
         for order in self._orders.values():
             if order.ticket.kind is kind and order.ticket.state is TicketState.UNKNOWN:
-                self._set(order, state, reason)
+                self._set(order, state, reason or found.get(state))
 
     def deliver(self) -> bool:
         if not self.connected:
@@ -485,7 +673,7 @@ class TownWorld(MockWorld):
     def advance(self, tick_ms: int) -> None:
         super().advance(tick_ms)
         if self.me.alive is not True:
-            self._stop_route("角色已倒下")
+            self._stop_route("Dead", state=TicketState.REJECTED)
         if self._goal is not None and self.connected and self.now_ms >= self._next_leg_ms:
             self._next_leg_ms += LEG_MS
             if self._legs:
@@ -503,7 +691,7 @@ class TownWorld(MockWorld):
         """Journeys go map by map here."""
 
     def release(self) -> None:
-        self._stop_route("已釋放控制")
+        self._stop_route("LeaseLost")
         super().release()
 
     # --- maps ----------------------------------------------------------------------------------
@@ -524,11 +712,13 @@ class TownWorld(MockWorld):
                     ways.append([*way, (name, cell)])
         return None
 
-    def _stop_route(self, why: str, but: Order | None = None) -> None:
+    def _stop_route(
+        self, why: str = "Superseded", but: Order | None = None, state: TicketState = TicketState.CANCELLED
+    ) -> None:
         self._legs, self._goal = [], None
         for order in self._open(ActionKind.NAVIGATE):
             if order is not but:
-                self._set(order, TicketState.CANCELLED, why)
+                self._set(order, state, why)
 
     def enter(self, name: str, cell: Cell, *, expected: bool) -> None:
         self._close_all()
@@ -549,6 +739,8 @@ class TownWorld(MockWorld):
         self._npc = npc
         if npc.shop:
             self._shop_mode, self._shop_no = "choose", self._shop_no + 1
+        elif npc.barter and npc.talk is None:
+            self.swap_only()
         elif npc.talk is not None or npc.entry is not None:
             self._script = npc.talk(self) if npc.talk is not None else dealer(self, npc)
             self.tell(OPENS_DIALOG, npc.key)
@@ -556,6 +748,9 @@ class TownWorld(MockWorld):
 
     def sell_only(self) -> None:
         self._shop_mode, self._shop_no = "buy", self._shop_no + 1
+
+    def swap_only(self) -> None:
+        self._shop_mode, self._shop_no = "barter", self._shop_no + 1
 
     def _turn(self, picked: int | None) -> None:
         assert self._script is not None
@@ -575,9 +770,18 @@ class TownWorld(MockWorld):
     def open_storage(self) -> None:
         self._storage_open = True
 
+    def open_refine(self) -> None:
+        """As an NPC of the server does it: he has his say, and the window comes when the talk is closed."""
+        self.smith.open = True
+        self.smith.show(None)
+
+    def barter_rows(self) -> tuple[ShopRow, ...]:
+        return self._npc.barter if self._npc is not None else ()
+
     def _close_all(self) -> None:
         self._script = self._page = self._shop_mode = self.pick = self.making = None
         self._storage_open = False
+        self.smith.close()
 
     def _repair_cost(self) -> int:
         return self.repair_fee * sum(1 for item in self.bag if item.damaged)
@@ -636,7 +840,14 @@ class TownWorld(MockWorld):
             connected=self.connected,
             item_pick=self.pick,
             make_list=self.making,
-            blocking_window="item_pick" if self.pick else "make_list" if self.making else None,
+            refine=mock_smith.window(self),
+            blocking_window="item_pick"
+            if self.pick
+            else "make_list"
+            if self.making
+            else "refine"
+            if self.smith.open
+            else None,
             units=tuple(sorted([*seen.units, *npcs], key=lambda unit: unit.key)),
             quests=tuple(self.quests),
             cart=tuple(self.cart) if self.has_cart else seen.cart,
@@ -670,9 +881,62 @@ class TownWorld(MockWorld):
             f"shop:{self._shop_no}",
             self.revision,
             mode,
-            rows if mode == "buy" else (),
+            rows if mode == "buy" else self.barter_rows() if mode == "barter" else (),
             sales if mode == "sell" else (),
         )
+
+
+@dataclass(frozen=True, slots=True)
+class Act:
+    """An operation in a town."""
+
+    # What the server does. False: it is not about a town.
+    does: Callable[[TownWorld, Args], bool | None] | None = None
+    # Why it is not done, if it is not.
+    refuses: Callable[[TownWorld, Args], str | None] | None = None
+
+
+ACTS = {
+    ActionKind.MOVE_TO: Act(refuses=TownWorld._why_not_walk),
+    ActionKind.ATTACK: Act(refuses=TownWorld._why_not_attack),
+    ActionKind.NAVIGATE: Act(refuses=TownWorld._why_not_travel),
+    ActionKind.CANCEL_NAVIGATION: Act(TownWorld._do_stop_travelling),
+    ActionKind.TELEPORT: Act(TownWorld._do_teleport),
+    ActionKind.RESPAWN: Act(TownWorld._do_rise),
+    ActionKind.USE_ITEM: Act(TownWorld._do_use, TownWorld._why_not_use),
+    ActionKind.CAST_UNIT: Act(TownWorld._do_cast),
+    ActionKind.IDENTIFY: Act(TownWorld._do_identify, TownWorld._why_not_identify),
+    ActionKind.PICK_CANCEL: Act(TownWorld._do_pick_nothing),
+    ActionKind.MAKE: Act(TownWorld._do_make, TownWorld._why_not_make),
+    ActionKind.MAKE_CANCEL: Act(TownWorld._do_make_nothing),
+    ActionKind.REFINE_PUT: Act(mock_smith.put, mock_smith.why_not_put),
+    ActionKind.REFINE_DO: Act(mock_smith.refine, mock_smith.why_not_refine),
+    ActionKind.REFINE_CLOSE: Act(lambda world, args: world.smith.close()),
+    ActionKind.CARD_INSERT: Act(mock_smith.insert, mock_smith.why_not_insert),
+    ActionKind.BARTER_BUY: Act(mock_smith.barter, mock_smith.why_not_barter),
+    ActionKind.EQUIP: Act(TownWorld._do_put_on),
+    ActionKind.UNEQUIP: Act(TownWorld._do_take_off),
+    ActionKind.DISMOUNT: Act(TownWorld._do_dismount),
+    ActionKind.DIALOG_TALK: Act(TownWorld._do_talk, TownWorld._why_not_talk),
+    ActionKind.DIALOG_NEXT: Act(TownWorld._do_next_page, TownWorld._why_not_turn),
+    ActionKind.DIALOG_CLOSE: Act(TownWorld._do_close_page, TownWorld._why_not_turn),
+    ActionKind.DIALOG_CHOOSE: Act(TownWorld._do_choose, TownWorld._why_not_choose),
+    ActionKind.DIALOG_NUMBER: Act(TownWorld._do_number, TownWorld._why_not_number),
+    ActionKind.REPAIR: Act(TownWorld._do_repair, TownWorld._why_not_repair),
+    ActionKind.SHOP_OPEN: Act(TownWorld._do_open_shop, TownWorld._why_not_open_shop),
+    ActionKind.SHOP_CLOSE: Act(TownWorld._do_close_shop),
+    ActionKind.SHOP_BUY: Act(TownWorld._do_buy, TownWorld._why_not_buy),
+    ActionKind.SHOP_SELL: Act(TownWorld._do_sell, TownWorld._why_not_sell),
+    ActionKind.BANK_LOOK: Act(TownWorld._do_look_at_the_bank),
+    ActionKind.BANK_DEPOSIT: Act(TownWorld._do_deposit, TownWorld._why_not_deposit),
+    ActionKind.BANK_WITHDRAW: Act(TownWorld._do_withdraw, TownWorld._why_not_withdraw),
+    ActionKind.STORAGE_CLOSE: Act(TownWorld._do_close_storage),
+    ActionKind.STORAGE_PUT: Act(TownWorld._do_store, TownWorld._why_not_store),
+    ActionKind.STORAGE_TAKE: Act(TownWorld._do_fetch, TownWorld._why_not_fetch),
+    ActionKind.CART_PUT: Act(TownWorld._do_load, TownWorld._why_not_load),
+    ActionKind.CART_TAKE: Act(TownWorld._do_unload, TownWorld._why_not_unload),
+    ActionKind.CART_TO_STORAGE: Act(TownWorld._do_store_the_load, TownWorld._why_not_store_the_load),
+}
 
 
 def _put(where: list[BagItem], item_id: int, amount: int, like: BagItem | None = None) -> None:
@@ -689,7 +953,7 @@ def new_item(index: int, item_id: int, amount: int, **more: Any) -> BagItem:
     # As the game tells of every item.
     more = {"identified": True, "refine": 0, "cards": (), "options": 0, **more}
     if item_id in PLACES:
-        more = {"wear_slots": PLACES[item_id], **more}
+        more = {"fits_in": PLACES[item_id], **more}
     return BagItem(index, item_id, amount, f"{item_id}-0", NAMES[item_id], category, WEIGHTS[item_id], **more)
 
 
@@ -702,11 +966,11 @@ def kafra(world: TownWorld) -> Script:
     picked = yield Page("menu", "需要什麼服務呢？", options)
     if picked == 0 and world.me.map is not None and world.me.cell is not None:
         world.save_point = (world.me.map, world.me.cell)
-        yield Page("close", "已經為您儲存了。")
+        yield Page("close", "已經為你儲存了。")
         return
     if picked == 3 and world.has_cart is False:
         # As the scripts of the real one: the fee, once more the question, and then the first menu again.
-        text = f"[卡普拉職員]\n手推車租用費為 {CART_FEE} Zeny。\n請問您要租用手推車嗎？"
+        text = f"[卡普拉職員]\n手推車租用費為 {CART_FEE} Zeny。\n請問你要租用手推車嗎？"
         if (yield Page("menu", text, ("租用手推車。", "取消"))) == 0:
             world._pay(CART_FEE)
             world.has_cart = True
@@ -716,16 +980,30 @@ def kafra(world: TownWorld) -> Script:
         yield Page("close", "歡迎再度光臨。")
         return
     if (world.me.zeny or 0) < STORAGE_FEE:
-        yield Page("close", "您身上的錢不夠。")
+        yield Page("close", "你身上的錢不夠。")
         return
     world._pay(STORAGE_FEE)
-    yield Page("close", "我來為您開啟倉庫。")
+    yield Page("close", "我來為你開啟倉庫。")
     world.open_storage()
+
+
+def refiner(world: TownWorld) -> Script:
+    """Hollgrehenn and his like (npc/merchants/refine.txt): a word, and the window."""
+    yield Page("close", "[武器店老闆]\n我是專門精煉武器和防具的鐵匠。")
+    world.open_refine()
+
+
+def ore_dealer(world: TownWorld) -> Script:
+    """Vurewell and his like (npc/re/merchants/refine.txt): two kinds of ore for Zeny, the others for other ore."""
+    options = ("基本的精煉材料", "進階的精煉材料", "乙太礦石", "取消")
+    if (picked := (yield Page("menu", "我們買賣和交換精煉用的礦石。", options))) in (0, 1):
+        yield Page("close", "請慢慢看。")
+        world.sell_only() if picked == 0 else world.swap_only()
 
 
 def renamed_kafra(world: TownWorld) -> Script:
     """After an update of the server the menu reads differently."""
-    yield Page("menu", "需要什麼服務呢？", ("使用公會倉庫", "使用倉庫（活動價 5000 Zeny）", "取消"))
+    yield Page("menu", "需要什麼服務呢？", ("使用公會倉庫", "使用倉庫（活動價 5,000 Zeny）", "取消"))
     yield Page("close", "歡迎再度光臨。")
 
 

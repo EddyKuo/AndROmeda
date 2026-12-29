@@ -10,10 +10,13 @@ from typing import Any
 import pytest
 from town_fakes import Town
 
-from ro_agent.behavior import bows
+from ro_agent.behavior import bows, weapons
+from ro_agent.behavior.memory import Memory
+from ro_agent.behavior.situation import Situation
 from ro_agent.config.job_quests import read
 from ro_agent.config.models import JobChange
-from ro_agent.engine.types import ActionKind, BagItem, RunState, SelfState
+from ro_agent.engine.ports import PlanContext
+from ro_agent.engine.types import ActionKind, BagItem, Intent, Mode, RunState, SelfState
 from ro_agent.rules.bow_table import ARCHERS, BOWS
 from ro_agent.sources.mock_town import FALCHION, FIELD, NAMES, WEIGHTS, TownWorld, demo_profile, new_item
 
@@ -29,7 +32,7 @@ def bow(index: int, item_id: int, **more: Any) -> BagItem:
 
 def world_with(*bows: BagItem, job: int = ARCHER, level: int = 60, heavy: bool = False) -> Any:
     def change(world: TownWorld) -> None:
-        knife = replace(new_item(2, FALCHION, 1), item_id=KNIFE, equipped=True, equip_slots=2, wear_slots=2)
+        knife = replace(new_item(2, FALCHION, 1), item_id=KNIFE, equipped=True, worn_in=2, fits_in=2)
         world.bag = [knife, *(item for item in world.bag if item.index != 2), *bows]
         world.me = replace(world.me, job_id=job, base_level=level)
         for item in bows:
@@ -72,6 +75,20 @@ async def test_no_bow_without_arrows() -> None:
     for _ in range(40):
         await town.controller.step()
     assert not town.did(ActionKind.EQUIP)
+
+
+def test_a_bow_that_a_monster_took_off_is_not_asked_for_until_it_can_be_held() -> None:
+    """Each refusal makes the next try later, and long after the hand was free again the archer still had none."""
+
+    def stands(*statuses: int) -> Situation:
+        world = Town(world_with(bow(61, CROSSBOW))).world
+        world.me = replace(world.me, statuses=statuses)
+        return Situation(PlanContext(world.frame(1), demo_profile(), (), Mode.ACTIVE), Memory(), (), None, True)
+
+    stripped = stands(50)
+    assert weapons.hold_one(stripped) is None
+    assert any("卸下" in skipped.reason for skipped in stripped.skipped)
+    assert isinstance(weapons.hold_one(stands()), Intent)
 
 
 async def test_only_archers() -> None:

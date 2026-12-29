@@ -1,8 +1,8 @@
 // Ported from rathena src/map/script.cpp:11238-11323 (BUILDIN_FUNC(monster)) (commit 1c33058), GPL-3.0.
 // mob_once_spawn is Game API Monster.Spawn; the event label is stored on the monster (md->npc_event) and runs
 // when it dies (Combat.MobDead -> Monster.Died -> NpcRuntime). The size becomes md->special_state.size (Units/Mob.cs
-// SpecialSize). Left out: ai is passed but the monster ignores it yet (AI_*); md->next_walktime; random classes
-// (negative mob ids).
+// SpecialSize). A negative class is a random monster of a group (MOBG_*). Left out: ai is passed but the monster ignores
+// it yet (AI_*); md->next_walktime.
 using RoServer.GameApi;
 using RoServer.Scripting.Rathena;
 using RoServer.Scripting.Runtime;
@@ -15,7 +15,7 @@ public sealed class Monster : IScriptCommand
     public IReadOnlyList<string> Names { get; } = ["monster"];
 
     /// <summary>SZ_BIG, AI_MAX (src/map/mob.hpp).</summary>
-    internal const int SzBig = 2, AiMax = 8;
+    internal const int SzBig = 2, AiMax = 11;
 
     public bool Run(ScriptState st)
     {
@@ -52,7 +52,7 @@ public sealed class Monster : IScriptCommand
                 return false;
             }
         }
-        if (amount <= 0 || cls < 0) return true;
+        if (amount <= 0) return true;
         return SpawnAndRecord(st, h, mapn, new MonsterSpawn(mapn, x, y, mob, amount, ShownName(str), 0, ev, size, ai));
     }
 

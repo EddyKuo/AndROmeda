@@ -53,7 +53,9 @@ def cast(s: Situation, c: Course, room: Mapping[str, Any], prey: Sequence[Assess
             continue
         if s.now - c.gems.get(gem["item"], -gem["every_ms"]) < gem["every_ms"]:
             continue
-        ours = [m for m in prey if m.unit.class_id in gem["against"] and not _dying(m)]
+        # Behind a pillar nothing would come of it, and the thing is gone all the same (seen live, three of them).
+        seen = [m for m in prey if m.unit.in_sight_line is not False]
+        ours = [m for m in seen if m.unit.class_id in gem["against"] and not _dying(m)]
         spread, spot = gem.get("spread", 0), gem.get("at")
         aims: dict[Cell, Assessed | None] = {(spot[0], spot[1]): None} if spot else {m.unit.cell: m for m in ours}
         # Seen live: the first of these broke our own ice, and all eight came in.
@@ -73,15 +75,9 @@ def cast(s: Situation, c: Course, room: Mapping[str, Any], prey: Sequence[Assess
 def _use(s: Situation, c: Course, item: BagItem, at: Cell, unit: Assessed | None, hits: int, label: str) -> Outcome:
     c.gem_ms, c.gem_begun, c.gem_tries = s.now, False, c.gem_tries + 1
     c.gems[item.item_id] = s.now
-    args: dict[str, JsonValue] = {
-        "index": item.index,
-        "item_id": item.item_id,
-        "fingerprint": item.fingerprint,
-        "amount": 1,
-    }
-    args |= {"x": at[0], "y": at[1]} if unit is None else {"target": unit.unit.key}
-    why = f"用{item.name or '寶石'}的魔法，可命中 {hits} 隻，剩 {item.amount} 個"
-    return s.intent(ActionKind.USE_ITEM, args, Priority.COMBAT, label, why, None, {f"item:{item.item_id}": 1})
+    aim: dict[str, JsonValue] = {"x": at[0], "y": at[1]} if unit is None else {"target": unit.unit.key}
+    why = f"用{item.name or '寶石'}的魔法，可命中 {hits} 隻，剩 {item.amount:,} 個"
+    return s.use(item, label, why, None, Priority.COMBAT, **aim)
 
 
 def _hits(centre: Cell, prey: Sequence[Assessed], spread: int) -> int:

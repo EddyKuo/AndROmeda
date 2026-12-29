@@ -47,7 +47,7 @@ class IpcError(Exception):
         self.message = message or _LOCAL.get(code) or CODES.get(code) or "遊戲拒絕了這個要求"
         self.retry_after_ms = retry_after_ms
         self.sent = sent
-        super().__init__(f"{self.message}（{code}）")
+        super().__init__(self.message)
 
     @property
     def reason(self) -> str:

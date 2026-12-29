@@ -38,7 +38,9 @@ public sealed class SkillData
     /// <summary>e_damage_type of the hit (DMG_NORMAL, DMG_SINGLE, DMG_MULTI_HIT...).</summary>
     public int Hit { get; set; }
     public int[] Num { get; } = new int[MaxSkillLevel];
-    /// <summary>ELE_* per level; ELE_WEAPON (-1) and ELE_ENDOWED (-2) as rathena defines them.</summary>
+    /// <summary>The weapon's element, the endowing status's, a random one: numbers of ours, see SkillDb.Element.</summary>
+    public const int EleWeapon = -1, EleEndowed = -2, EleRandom = -3;
+    /// <summary>ELE_* per level, or EleWeapon, EleEndowed, EleRandom.</summary>
     public int[] Element { get; } = new int[MaxSkillLevel];
     public int[] Splash { get; } = new int[MaxSkillLevel];
     public int[] MaxCount { get; } = new int[MaxSkillLevel];
@@ -171,6 +173,17 @@ public sealed class SkillDb
         }
     }
 
+    /// <summary>
+    /// The number of an element. map.hpp puts ELE_WEAPON, ELE_ENDOWED and ELE_RANDOM behind ELE_MAX (12, 13, 14); here they are
+    /// -1, -2 and -3, so that a number of 0 or more is a real element (battle.cpp:3460-3560 asks for the three by name). Taken
+    /// over as 12, every weapon skill hit with a random element.
+    /// </summary>
+    private static int Element(SkillConstants k, string name) => name.ToLowerInvariant() switch
+    {
+        "weapon" => SkillData.EleWeapon, "endowed" => SkillData.EleEndowed, "random" => SkillData.EleRandom,
+        _ => (int)k.Get("ELE_" + name),
+    };
+
     /// <summary>atoi: the leading digits, 0 when none.</summary>
     private static int LeadingInt(string s)
     {
@@ -224,9 +237,9 @@ public sealed class SkillDb
             {
                 foreach (var it in seq.Children.OfType<YamlMappingNode>())
                     if (Int(it, "Level") is var l and >= 1 and <= SkillData.MaxSkillLevel && Str(it, "Element") is { } e)
-                        s!.Element[l - 1] = (int)k.Get("ELE_" + e);
+                        s!.Element[l - 1] = Element(k, e);
             }
-            else Array.Fill(s!.Element, (int)k.Get("ELE_" + Str(node, "Element")));
+            else Array.Fill(s!.Element, Element(k, Str(node, "Element") ?? "Neutral"));
         }
         if (Has(node, "SplashArea")) ParseNode(node, "SplashArea", "Area", s!.Splash);
         if (Has(node, "ActiveInstance")) ParseNode(node, "ActiveInstance", "Max", s!.MaxCount);

@@ -169,9 +169,9 @@ async def test_a_failed_write_leaves_a_readable_file_with_the_gap_marked() -> No
     await recorder.close()
     recording = file.recording()
     assert [f.index for f in recording.frames] == [0, 2]
-    assert any("No space left" in problem for problem in recording.problems)
+    assert any("磁碟空間不足" in problem for problem in recording.problems)
     assert recorder.status.lost == 1
-    assert "No space left" in (recorder.status.problem or "")
+    assert "磁碟空間不足" in (recorder.status.problem or "")
 
 
 async def test_a_disk_that_stays_broken_is_reported() -> None:

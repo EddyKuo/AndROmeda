@@ -2,26 +2,19 @@
 
 from __future__ import annotations
 
-from ro_agent.behavior.job_quest import beset
+import re
+
+from ro_agent.behavior.job_quest import beset, progress
 from ro_agent.behavior.memory import CASTS, WAITING
 from ro_agent.behavior.situation import Halt, Hold, Outcome, Situation
 from ro_agent.behavior.stand import stand
-from ro_agent.behavior.town import across, areas, fly_on, goods, talk, warper, wing_shops
+from ro_agent.behavior.town import across, areas, fly_on, goods, talk, warper, windows, wing_shops
+from ro_agent.behavior.town.money import For
 from ro_agent.behavior.town.places import Place, npc_at, parse_place, same_map
-from ro_agent.behavior.town.state import (
-    HOP_MS,
-    NAV_STALL_MS,
-    TALKING,
-    TELEPORT_SKILL,
-    WINDOWS,
-    WINGS_HOME,
-    is_hop,
-    place_of,
-    wings_home,
-)
+from ro_agent.behavior.town.state import HOP_MS, TALKING, TELEPORT_SKILL, WINGS_HOME, is_hop, place_of, wings_home
 from ro_agent.engine.ticket_book import lock_group
 from ro_agent.engine.types import ActionKind, Intent, Priority, SourceRef, Ticket, Unit
-from ro_agent.rules import gates
+from ro_agent.rules import gates, map_names
 from ro_agent.rules.first_jobs import NOVICES
 from ro_agent.rules.geometry import square_distance
 from ro_agent.rules.one_way_table import NEAR_MOROCC
@@ -60,23 +53,12 @@ NONE_FREE = "不用花 Zeny"
 TALKED_TO = "對話視窗"
 # The same, for something that was being paid just then.
 UNSETTLED = "還沒對帳"
+# Of the GPS: that it goes, that it has come (to the place before this one), that it has ended.
+_NO_NEWS = re.compile("^(?:出發|已抵達|走向目的地)|停止$")
 # Saving is the second level of the skill.
 SAVE_LEVEL = 2
-
-
-def close_windows(s: Situation) -> Outcome:
-    """Nothing else goes while a shop or the storage is open."""
-    if s.waiting(*WINDOWS):
-        return Hold("等待視窗開關的結果")
-    for kind, state, name in (
-        (ActionKind.SHOP_CLOSE, s.frame.shop, "商店"),
-        (ActionKind.STORAGE_CLOSE, s.frame.storage, "倉庫"),
-    ):
-        if state is not None and state.open:
-            if s.memory.town.failed(kind) >= MAX_FAILURES:
-                return Halt("window_stuck", f"{name}關不掉（{s.memory.town.failures[kind][1]}）")
-            return s.intent(kind, {}, Priority.SUPPORT, f"關閉{name}", "這裡的事辦完了", None)
-    return None
+# For the quests, that look for it here.
+close_windows = talk.close_windows
 
 
 def go(s: Situation, place: Place, cells: int, label: str, why: str, source: SourceRef | None) -> Outcome:
@@ -90,26 +72,27 @@ def go(s: Situation, place: Place, cells: int, label: str, why: str, source: Sou
     if under_way is not None:
         if s.waiting(ActionKind.CANCEL_NAVIGATION):
             return Hold("等待導航取消")
-        stalled = s.now - max(town.moved_ms, under_way.created_ms) >= NAV_STALL_MS
+        stalled = town.stands(s.now, s.now - under_way.created_ms)
         if place_of(under_way) != place or stalled:
             reason = "一直沒有前進" if stalled else "目的地變了"
             return s.intent(ActionKind.CANCEL_NAVIGATION, {}, Priority.MOVE, "取消導航", reason, source)
         nav = s.frame.nav
         if (flying := fly_on.on_the_way(s, place, label)) is not None:
             return flying
-        return Hold(f"{label}：前往 {place}" + (f"（{nav.message}）" if nav is not None and nav.message else ""))
+        news = _news_of(nav.message) if nav is not None else ""
+        return Hold(f"{label}：前往{place}" + (f"（{news}）" if news else ""))
     if there:
         if town.arrived == place:
             # Whoever leaves again may be sent here again.
             town.arrived = None
         return None
-    if (closing := close_windows(s)) is not None:
+    if (closing := talk.close_windows(s)) is not None:
         return closing
     if s.me.casting:
         return Hold("詠唱中")
     if town.arrived == place:
         if s.now - town.moved_ms < STANDS_MS:
-            return Hold(f"{label}：快到 {place} 了")
+            return Hold(f"{label}：快到{place}了")
         if cells and here and square_distance(s.me.cell, place.cell) <= COUNTER_CELLS:
             # Nearer than this one does not get to somebody behind a counter.
             return None
@@ -120,28 +103,41 @@ def go(s: Situation, place: Place, cells: int, label: str, why: str, source: Sou
             town.short += 1
             step: dict[str, object] = {"x": place.cell[0], "y": place.cell[1]}
             why = f"導航停在 {s.me.cell}，還差幾步"
-            return s.intent(ActionKind.MOVE_TO, step, Priority.MOVE, f"走到 {place}", why, source)
+            return s.intent(ActionKind.MOVE_TO, step, Priority.MOVE, f"走到{place}", why, source)
         if here and s.on_us and square_distance(s.me.cell, place.cell) <= COUNTER_CELLS:
             # Blows stopped us on the last steps.
             town.arrived = None
-            return Hold(f"{label}：被怪擋在 {place} 前面")
-        return Halt("no_route", f"{label}：導航說已經到了 {place}，但人在 {s.me.map} {s.me.cell}")
+            return Hold(f"{label}：被怪擋在{place}前面")
+        return Halt("no_route", f"{label}：導航說已經到了{place}，但人在{map_names.told(s.me.map, s.me.cell)}")
     if town.failed(ActionKind.NAVIGATE) and _none_free(s) and fare(s, place) == 0 and _near_morocc(s):
         town.stranded = town.stranded or s.profile.training is not None
+    if (stuck := windows.in_the_way(s)) is not None:
+        return stuck
     if town.failed(ActionKind.NAVIGATE) >= MAX_FAILURES:
-        why = f"{label}：到不了 {place}（{town.failures[ActionKind.NAVIGATE][1]}）"
+        why = f"{label}：到不了{place}（{town.failures[ActionKind.NAVIGATE][1]}）"
         return Halt("no_route", f"{why}。請先自己走到附近或坐傳送服務過去，再按 F1 繼續")
     if s.me.sitting:
         if s.waiting(ActionKind.SET_SITTING) or s.memory.why_suspended("sit") is not None:
             return Hold("等待起身")
-        return s.intent(ActionKind.SET_SITTING, {"sitting": False}, Priority.MOVE, "起身", f"要前往 {place}", source)
+        return s.intent(ActionKind.SET_SITTING, {"sitting": False}, Priority.MOVE, "起身", f"要前往{place}", source)
     if talk.in_the_way(s):
         return Hold(f"{label}：有對話視窗開著，先不出發")
     # The client takes no route while it closes a dialog, and three refusals would count as no way there.
     if s.waiting(*TALKING):
         return Hold(f"{label}：等待對話關閉")
-    args = {"map": place.map, "x": place.cell[0], "y": place.cell[1], "max_zeny": fare(s, place)}
-    return s.intent(ActionKind.NAVIGATE, args, Priority.MOVE, f"導航到 {place}", f"{label}：{why}", source)
+    most = fare(s, place)
+    if most and any(t.state in WAITING and lock_group(t) not in (None, "cast") for t in s.context.open_tickets):
+        # Nor one with a fare before it knows what became of the last thing used up. Seen live: the server never
+        # answered to a fruit, twelve refusals in a second struck off both shops, and a Doram left without a wing home.
+        return Hold(f"{label}：等剛才用掉的東西有結果再出發")
+    args = {"map": place.map, "x": place.cell[0], "y": place.cell[1], "max_zeny": most}
+    return s.intent(ActionKind.NAVIGATE, args, Priority.MOVE, f"導航到{place}", f"{label}：{why}", source)
+
+
+def _news_of(message: str | None) -> str:
+    """What the GPS of the client says, unless it is of its last way or what stands before it already."""
+    said = (message or "").removeprefix("GPS：")
+    return "" if _NO_NEWS.search(said) else map_names.spoken(said)
 
 
 def fare(s: Situation, place: Place) -> int:
@@ -152,10 +148,15 @@ def fare(s: Situation, place: Place) -> int:
     if s.memory.town.failed(ActionKind.NAVIGATE) and not _none_free(s) and not _in_between(s):
         # After a refusal the free way is tried: it may be the money.
         return 0
-    if any(t.state not in WAITING and lock_group(t) == "trade" for t in s.context.open_tickets):
+    if s.trade_in_doubt:
         return 0
     # At home there is something to sell. On the way out half of it stays for the next trip.
-    left = goods.budget(s) if is_home(s, place.map) or _none_free(s) else goods.budget(s) // 2
+    homeward = is_home(s, place.map) or place == warper.PLACE  # From him every way is free.
+    left = goods.budget(s) if homeward or _none_free(s) else goods.budget(s) // 2
+    if homeward and (kept := progress.fare_home(s)):
+        # Seen live: an archer had passed the trial in Payon and kept 1,200 of its 3,128 Zeny for her, and walked round
+        # by Morroc, for what a quest has kept is not to be spent.
+        left = min(left + kept, goods.budget(s, For.FARE))
     most = min(s.config.town_service.max_fare, left)
     return most if most >= CHEAPEST_FARE else 0
 
@@ -180,7 +181,7 @@ def _in_between(s: Situation) -> bool:
 
 
 def _near_morocc(s: Situation) -> bool:
-    return (s.me.map or "").casefold() in NEAR_MOROCC
+    return s.here in NEAR_MOROCC
 
 
 def finish(s: Situation) -> Outcome:
@@ -201,13 +202,13 @@ def finish(s: Situation) -> Outcome:
 def _abroad(s: Situation, goal: str) -> bool:
     """Not on the hunting ground, but far from home and on the way there: a quest leads to other towns. Seen live: a
     merchant with three wings walked home from Einbroch and died twice."""
-    here = (s.me.map or "").casefold()
+    here = s.here
     near = here in warper.NEAR and not across.out_of_izlude(s)
     return bool(here) and is_home(s, goal) and not is_home(s, s.me.map) and not near
 
 
 def _near_the_gate(s: Situation) -> bool:
-    return (s.me.map or "").casefold() in warper.NEAR
+    return s.here in warper.NEAR
 
 
 def _is_late(s: Situation) -> bool:
@@ -236,10 +237,10 @@ def hop(s: Situation, goal: str) -> Outcome:
             return Hold("等待換圖")
         # Gone on from where it set us down, by the free warper for one, says nothing of the save point.
         moved = town.came_ms > town.hopped_ms
-        landed = moved and (town.save_seen or "").casefold() == (s.me.map or "").casefold()
+        landed = moved and (town.save_seen or "").casefold() == s.here
         if asked and not town.saved_elsewhere and (landed or (not moved and not abroad and _is_late(s))):
             town.saved_elsewhere = True
-            return Hold(f"存檔點不在 {save_map}，這次用走的，到了就在那裡的卡普拉存檔")
+            return Hold(f"存檔點不在{map_names.told(save_map)}，這次用走的，到了就在那裡的卡普拉存檔")
         if not abroad:
             return None
     if town.saved_elsewhere:
@@ -283,9 +284,7 @@ def wing_home(s: Situation, why: str, source: SourceRef | None) -> Intent | Hold
         # Seen live: a mage at rest for its SP was refused six times and set out for home on foot, through two maps.
         return _rise(s, why, source)
     wing = min(wings, key=lambda item: (WINGS_HOME.index(item.item_id), item.index))
-    args = {"index": wing.index, "item_id": wing.item_id, "fingerprint": wing.fingerprint, "amount": 1}
-    label = f"{wing.name or '蝴蝶翅膀'} × 1"
-    return s.intent(ActionKind.USE_ITEM, args, Priority.MOVE, label, why, source, {f"item:{wing.item_id}": 1})
+    return s.use(wing, f"{wing.name or '蝴蝶翅膀'} × 1", why, source, Priority.MOVE)
 
 
 def _by_way_of_the_save_point(s: Situation, halt: Halt, source: SourceRef | None) -> Hold | Intent | None:
@@ -331,7 +330,7 @@ def _to_npc(
     if not here and (going := s.waiting(ActionKind.NAVIGATE)) is not None and place_of(going) == place:
         # From home to the guild the way led over the hunting ground, and there the wing took us home again. Seen live:
         # a high novice went to and fro between Prontera and Izlude, one wing for every round.
-        return go(s, place, cells, label, "NPC 在那裡", source) or Hold(f"{label}：前往 {place}")
+        return go(s, place, cells, label, "NPC 在那裡", source) or Hold(f"{label}：前往{place}")
     out = _across(s, place) or (None if here else hop(s, place.map) or by_warper(s, place.map))
     out = out or go(s, place, cells, label, "NPC 在那裡", source)
     return out if out is not None else _npc_at(s, place, label)
@@ -348,7 +347,7 @@ def _npc_at(s: Situation, place: Place, label: str) -> Unit | Hold | Halt:
     town.missing_ms = s.now if town.missing_ms is None else town.missing_ms
     if s.now - town.missing_ms < APPEAR_MS:
         return Hold(f"{label}：等 NPC 出現")
-    return Halt("npc_missing", f"{label}：{place} 沒有 NPC，請檢查設定的位置")
+    return Halt("npc_missing", f"{label}：{place}沒有 NPC，請檢查設定的位置")
 
 
 def npc_there(s: Situation, place: Place, label: str) -> Unit | Intent | Hold | Halt:
@@ -363,7 +362,7 @@ def _across(s: Situation, place: Place) -> Outcome:
         return None
     if s.waiting(ActionKind.USE_ITEM) or (town.hop_ms is not None and s.now - town.hop_ms < HOP_MS):
         return Hold("等待回存檔點的結果")
-    return close_windows(s) or wing_home(s, "從這裡走到南門要半分鐘", None)
+    return talk.close_windows(s) or wing_home(s, "從這裡走到南門要半分鐘", None)
 
 
 def to_ground(s: Situation, why: str) -> Outcome:
@@ -372,11 +371,14 @@ def to_ground(s: Situation, why: str) -> Outcome:
         s.memory.town.flown_to = None
         return finish(s)
     if (going := s.waiting(ActionKind.NAVIGATE)) is not None and place_of(going) in s.memory.town.rounds:
-        return Hold(f"巡邏到 {place_of(going)}：路上經過 {s.me.map}")
+        return Hold(f"巡邏到{place_of(going)}：路上經過{map_names.told(s.me.map)}")
     if (landing := _hopping(s)) is not None:
         return landing
     place, source = areas.ground(s), s.where("lock_map", "map")
-    out: Outcome = Halt("wrong_map", f"目前在 {s.me.map}，不知道練功地圖的座標；請寫 center 或 waypoints")
+    out: Outcome = Halt(
+        "wrong_map",
+        f"目前在{map_names.told(s.me.map)}，不知道練功地圖的座標；請在設定的練功地圖寫中心座標（center）或巡邏點（waypoints）",
+    )
     gate = gates.on_the_way(s.me.map, place.map) if place is not None else None
     if place is not None:
         town = s.memory.town
@@ -386,13 +388,13 @@ def to_ground(s: Situation, why: str) -> Outcome:
         town.far = town.far or (not (gate and town.gate_stop) and _long_on_foot(s, going, place))
         town.far = town.far and "wing" not in town.tried and wings_home(s.frame.bag) > 0
         # Shopping on the way brought us to his town already, and the save point is farther from him than the shops.
-        town.far = town.far and (s.me.map or "").casefold() not in warper.NEAR
+        town.far = town.far and s.here not in warper.NEAR
         if town.far:
             if s.waiting(ActionKind.USE_ITEM):
                 return Hold("等待回存檔點的結果")
             return wing_home(s, "離練功地圖很遠，先回去找免費傳送師", source) or Hold("等待可以使用蝴蝶翅膀")
         out = _across(s, warper.PLACE) if warper.way_to(place.map) or place.map == warper.PLACE.map else None
-        if out is None and warper.is_shorter((s.me.map or "").casefold(), place.map):
+        if out is None and warper.is_shorter(s.here, place.map):
             out = wing_shops.buy(s)
         out = out or _to_gate(s, gate, why, source) or by_warper(s, place.map)
         out = out or go(s, place, 0, "前往練功地圖", why, source)
@@ -498,7 +500,7 @@ def _next_stop(s: Situation, gate: gates.Gate, stops: int) -> Outcome:
 def _shut(s: Situation, gate: gates.Gate) -> Halt:
     town = s.memory.town
     town.gate_ms, town.gate_talks, town.gate_stop = None, 0, 0
-    return Halt("no_route", f"{Place(gate.map, gate.cell)} 進不去，要 Base {gate.level}")
+    return Halt("no_route", f"{Place(gate.map, gate.cell)}進不去，要 Base {gate.level}")
 
 
 def far_cells(s: Situation) -> float:
@@ -520,7 +522,7 @@ def _long_on_foot(s: Situation, going: Ticket | None, place: Place) -> bool:
     walked = going is not None and s.now - going.created_ms >= most * 1000
     if not fetched and not walked and (cells is None or cells < far_cells(s)):
         return False
-    if home is None or (s.me.map or "").casefold() in warper.NEAR:
+    if home is None or s.here in warper.NEAR:
         return False
     # A wing leads there, wherever it is. Seen live: from Geffen a hunter walked home to another town, and died.
     is_home = same_map(s.profile.names, place.map, home)
@@ -544,7 +546,7 @@ def _no_wing(s: Situation) -> bool:
 def by_warper(s: Situation, map_name: str) -> Outcome:
     """None: the warper is of no use here."""
     town, source = s.memory.town, s.where("server_features", "tw_warper")
-    here, home = (s.me.map or "").casefold(), s.config.town_service.save_map
+    here, home = s.here, s.config.town_service.save_map
     if in_the_city := across.worth_the_warper(s, map_name):
         map_name = across.CITY
     if warper.way_to(map_name) is None and home is not None and is_home(s, map_name):
@@ -569,7 +571,7 @@ def by_warper(s: Situation, map_name: str) -> Outcome:
         return None
     if not isinstance(npc, Unit):
         return npc
-    out = talk.converse(s, npc, "warper", warper.chooser(map_name), f"傳送到 {map_name}", source)
+    out = talk.converse(s, npc, "warper", warper.chooser(map_name), f"傳送到{map_names.told(map_name)}", source)
     if out is None and town.talk is not None and s.now - town.talk.last_ms < HOP_MS:
         return Hold("等待換圖")
     if out is None:

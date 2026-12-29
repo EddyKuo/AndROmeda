@@ -8,10 +8,12 @@ from typing import Any
 
 from ro_agent.config import job_quests, maps
 from ro_agent.config.maps import Ground
-from ro_agent.config.routes import FIGHT, HEAL, LEAD, NAME, Route, Step
-from ro_agent.config.yaml_reader import Entry, Map, Node, Scalar, Seq
+from ro_agent.config.resolver import OTHERS
+from ro_agent.config.routes import FIGHT, FOR_MONEY, HEAL, LEAD, NAME, Route, Step
+from ro_agent.config.tree import Map, tree_of
 from ro_agent.engine.types import SourceRef
 from ro_agent.rules.arrow_table import BETTER
+from ro_agent.rules.bag import FLY_WING
 from ro_agent.rules.boost_table import SYRUP
 
 LABEL = f"presets/{NAME}"
@@ -36,7 +38,6 @@ FOE_HOSTILES = 6
 FOE_KEEPS_WINGS = 25
 # Arrows and silver arrows. HP potions are reckoned out in town (rules.potions).
 USUAL = (1750, 1751)
-FLY_WING = 601
 # How the healers of a party fight, from the acolyte on.
 HEALER_FILE = "jobs/cardinal_party.yaml"
 # Each raising takes one blue gemstone.
@@ -139,6 +140,13 @@ def _fled(bosses: Iterable[int]) -> dict[int, dict[str, str]]:
     return {mob: {"policy": "ignore", "teleport": "on_sight"} for mob in bosses}
 
 
+def aim_layers(aim: str) -> dict[str, Map]:
+    """What goes over the step for who wants a single map: no errand that leads to other maps. For money all that is not
+    worth keeping is sold: what is, has a group of its own in presets/player.yaml."""
+    found = {"config": _map({"exp_quests": False, "eden_quests": False})}
+    return found | {"items": _map({"each": {OTHERS: {"do": "sell"}}})} if aim == FOR_MONEY else found
+
+
 def party_layers(part: str, leader: str, route: str = "") -> dict[str, Map]:
     """What goes over the step for who trains with the party of the settings (``party``)."""
     config: dict[str, Any] = {
@@ -217,11 +225,11 @@ def quest_layers(
         data["items"] |= {
             "pickup": {"default": "skip", "priority_categories": [], "priority_items": [i.item for i in step.items]},
         }
-    if item.quest and item.count >= MANY:
+    if is_a_round(step, item):
         # Of a quest for experience: what does not count is left alone until it bites.
         data["monsters"]["default_policy"] = "retaliate"
         data["items"]["each"] |= _loot(ground)
-    elif item.quest:
+    elif item.quest or place.fly:
         # One or a few on a whole map, that may be anywhere: only they are looked for, by flying on. The others are
         # struck back at.
         data["monsters"]["default_policy"] = "retaliate"
@@ -230,6 +238,10 @@ def quest_layers(
         data["config"]["teleport_auto"] = {"min_threat_weight": QUEST_THREAT}
         data["config"]["teleport_search"] = {"enabled": True, "after_sec": 2, "use_wings": True, "keep_wings": 5}
         data["items"]["each"][FLY_WING] = {"min": 0, "buy_to": SEARCH_WINGS}
+        if step.hurry:
+            # Seen live: fifty yellow novus in ten minutes, and on foot from one to the next it was 24, seven times.
+            data["config"]["teleport_search"]["after_sec"] = 1
+            data["config"]["loot"] = {"mode": "none"}
         if item.foe is not None:
             data["items"]["each"] |= {
                 SYRUP: {"min": 0, "buy_to": FOE_SYRUPS},
@@ -244,15 +256,20 @@ def quest_layers(
     return {section: tree_of(tree, SourceRef(job_quests.LABEL, 1)) for section, tree in data.items()}
 
 
+def is_a_round(step: job_quests.QuestStep, item: job_quests.Material) -> bool:
+    """So many kills, and time for them: a hunt like any other, on foot."""
+    return bool(item.quest) and item.count >= MANY and not step.hurry
+
+
 def _all_there(
     step: job_quests.QuestStep, item: job_quests.Material, place: job_quests.HuntingPlace
 ) -> tuple[tuple[int, str], ...]:
     """Also those of the later kills on the same map. Seen live: ten each of four kinds in nif_fild01, one kind after
     the other, past the headless knights that came next: 45 minutes for forty."""
-    if not item.quest or item.foe is not None:
+    if not (item.quest or place.fly) or item.foe is not None:
         return place.hunt
-    later = step.items[step.items.index(item) + 1 :]
-    more = [p.hunt for it in later if it.quest and it.foe is None for p in it.places[:1] if p.map == place.map]
+    later = [it for it in step.items[step.items.index(item) + 1 :] if it.foe is None]
+    more = [p.hunt for it in later for p in it.places[:1] if (it.quest or p.fly) and p.map == place.map]
     return tuple(dict.fromkeys((*place.hunt, *(row for hunt in more for row in hunt))))
 
 
@@ -265,7 +282,11 @@ def _shopping(step: job_quests.QuestStep, item: job_quests.Material) -> dict[str
     each[item.item] |= {"buy_to": item.count, "max_price": item.shop.price * 12 // 10}
     # A dealer with a menu buys nothing from us, so it can only be one of the others.
     place = item.shop.place
-    shops = {"shop_npc": "", "more_shops": [place]} if item.shop.menu else {"shop_npc": place, "more_shops": []}
+    shops: dict[str, Any] = (
+        {"shop_npc": "", "more_shops": [place]} if item.shop.menu else {"shop_npc": place, "more_shops": []}
+    )
+    # A shop of which nothing is known may have everything: it was asked for magnifiers, behind a gate that is shut.
+    shops["goods"] = {" ".join(place.split()): {item.item: item.shop.price}}
     data: dict[str, dict[Any, Any]] = {
         "config": {"town_service": shops},
         "items": {"each": each} | {part: {"enabled": False} for part in ("potions", "boosts", "skill_items")},
@@ -274,19 +295,6 @@ def _shopping(step: job_quests.QuestStep, item: job_quests.Material) -> dict[str
 
 
 _AT = SourceRef(LABEL, 1)
-
-
-def _node(data: Any, at: SourceRef) -> Node:
-    if isinstance(data, Mapping):
-        return tree_of(data, at)
-    if isinstance(data, list):
-        return Seq([_node(item, at) for item in data], at)
-    return Scalar(data, at)
-
-
-def tree_of(data: Mapping[Any, Any], at: SourceRef) -> Map:
-    """Settings as if they were read from a file."""
-    return Map({key: Entry(at, _node(value, at), key) for key, value in data.items()}, at)
 
 
 def _map(data: Mapping[Any, Any]) -> Map:

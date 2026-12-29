@@ -9,6 +9,7 @@ from ro_agent.engine.play import ROUND, Stage
 from ro_agent.engine.reasons import explain
 from ro_agent.engine.types import Mode, RunState, SourceKind
 from ro_agent.engine.view import DashboardView
+from ro_agent.rules import map_names
 from ro_agent.ui import cells as console_cells
 from ro_agent.ui import labels
 from ro_agent.ui.draw import FOE, GOOD, INK, MAIN, SOFT, WARN, Part, bar, pad, percent, row, rows, short_time, spread
@@ -48,10 +49,28 @@ def hero(view: DashboardView, width: int, height: int) -> Content:
         words.append(row(_label("進度"), about))
     elif limits := _home_when(view, room - _LABEL):
         words.append(row(_label("回城"), (limits, SOFT)))
+    # One row is left for the way of the round, and a second one for what comes next only beside its plate.
+    if (ahead := labels.ahead(view)) and (not height or len(words) + 2 <= height):
+        many = 2 if height >= len(words) + 5 else 1
+        told = _ahead(ahead, room - _LABEL, many)
+        words += [row(_label("接著" if at == 0 else ""), each) for at, each in enumerate(told)]
     way = track(view, room, tall=height >= len(words) + 3)
     if height >= len(words) + len(way) + 1:
         way.append(Content(""))
     return rows(line.truncate(room, ellipsis=True).pad_left(1) for line in (*way, *words))
+
+
+def _ahead(aims: tuple[tuple[str, str], ...], width: int, most: int) -> list[Content]:
+    """In up to ``most`` rows. None is cut in two as long as there is another row for it."""
+    found: list[Content] = []
+    for text, far in aims:
+        each = row(map_names.in_short(text), (f" {far}" if far else "", "bold"))
+        longer = Content.assemble(found[-1], ("　｜　", SOFT), each) if found else each
+        if found and (longer.cell_length <= width or len(found) == most):
+            found[-1] = longer
+        else:
+            found.append(each)
+    return found
 
 
 def _label(text: str) -> Content:
@@ -102,14 +121,18 @@ def doing(view: DashboardView) -> tuple[Content, str]:
     made, state = view.decision, view.run_state
     if state is not RunState.RUNNING:
         hint = "，按 F1 或「開始」" if state in (RunState.READY, RunState.PAUSED) else ""
+        if view.lease == labels.LEASE_ASKED:
+            hint = "，等你在遊戲裡按允許"
+        elif view.coming_back:
+            hint = "，等一下會自己繼續。不想等就按 F1"
         style = f"bold {STATES.get(state, WARN)}"
         return row((labels.STATES[state] + hint, style)), view.state_reason
     if made is None:
-        return row(("尚無決策", "bold")), "等待遊戲的第一份資料"
+        return row(("還沒決定要做什麼", "bold")), "等待遊戲的第一份資料"
     if made.intent is None:
         if made.halt:
             return row((f"停下：{labels.halt(made.halt)}", f"bold {WARN}")), made.reason
-        return row(("不動作", "bold")), made.reason
+        return row((labels.under_way(view), "bold")), made.reason
     acts = view.mode is Mode.ACTIVE and view.source is not SourceKind.REPLAY
     waits = ""
     if view.open_tickets:
@@ -143,7 +166,8 @@ def _home_when(view: DashboardView, width: int) -> str:
     if survey is None or survey.stage is not Stage.HUNT:
         return ""
     limits = [f"負重到 {survey.home_weight_pct}%"] if survey.home_weight_pct else []
-    limits += [f"{entry.name}低於 {entry.least:,}" for entry in survey.stocks if entry.least]
+    if survey.home_for_stock:
+        limits += [f"{entry.name}低於 {entry.least:,}" for entry in survey.stocks if entry.least]
     text = "、".join(limits)
     for most in range(len(limits) - 1, 0, -1):
         if cell_len(text) <= width:

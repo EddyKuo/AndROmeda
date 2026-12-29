@@ -114,13 +114,10 @@ def test_the_ready_made_profiles_are_careful(loader: FileProfileLoader) -> None:
         "新手練功",
         "遠程獵人",
         "瞬移找怪",
-        "單張地圖",
-        "打寶",
+        "單地圖練功",
+        "單地圖打寶",
         "全自動",
         "自動組隊",
-        "穩定打寶-近戰",
-        "穩定打寶-弓箭",
-        "穩定打寶-魔法",
         "存錢",
         "收集材料",
         *PARTY,
@@ -309,7 +306,48 @@ def test_files_are_plain_and_point_at_their_schema(path: Path) -> None:
     assert b"\r" not in raw and not raw.startswith(b"\xef\xbb\xbf") and raw.endswith(b"\n")
     match = re.match(r"# yaml-language-server: \$schema=(\S+)\n", raw.decode("utf-8"))
     assert match
-    wanted = {"jobs": "job", "encounters": "encounter", "profiles": "plan"}.get(path.parent.name, path.stem)
+    wanted = {"jobs": "job", "encounters": "encounter", "profiles": "plan", "careers": "settings"}.get(
+        path.parent.name, path.stem
+    )
     wanted = "plan" if wanted == "player" else wanted
     assert (path.parent / match[1]).resolve() == (schema.SCHEMA_DIR / f"{wanted}.schema.json").resolve()
     assert (path.parent / match[1]).is_file()
+
+
+@pytest.mark.parametrize(("job", "skill", "level"), [("chaser_dagger", "致命威脅", 6), ("shadow_cross", "迴旋刀刃", 3)])
+def test_what_a_third_job_has_just_learnt_does_not_replace_what_does_more(job: str, skill: str, level: int) -> None:
+    """Seen live: Fatal Menace of level 1 missed six times in ten, with 2,360 a blow; Back Stab did 5,300. Up to level 5
+    it hits less often than a plain blow. And Rolling Cutter of level 1 or 2 (130 %, 210 %) does less than Meteor
+    Assault."""
+    rules = YAML(typ="safe").load(PRESETS / f"jobs/{job}.yaml")["attack_skills"]
+    assert min(rule.get("learned_at_least", 1) for rule in rules if rule["skill"] == skill) == level
+
+
+def test_a_chaser_strikes_one_alone_with_fatal_menace_once_that_does_more_for_its_sp() -> None:
+    """Measured at Base 180 on the same robot of 154,760 HP: Fatal Menace of level 10 took 20.3 % for 46 SP, Back Stab
+    5.5 % for 16, both in 0.65 s. With less than 60 % SP it fell back to Back Stab and stood 15 s before each robot.
+    Fatal Menace does (1300 + AGI) % x Base / 100, Back Stab 700 % at any level: for each SP they are even at 143."""
+    rules = YAML(typ="safe").load(PRESETS / "jobs/chaser_dagger.yaml")["attack_skills"]
+    names = [rule["skill"] for rule in rules]
+    full = next(i for i, rule in enumerate(rules) if rule.get("learned_at_least") == 10)
+    assert rules[full]["skill"] == "致命威脅" and "min_safe_hits" not in rules[full]
+    level, agi = rules[full]["base_level_at_least"], 110
+    assert (1300 + agi) * level / 100 / 46 == pytest.approx(700 / 16, rel=0.01)
+    assert names.index("偷竊") < full < names.index("背刺")
+    assert int(rules[full]["sp_above"].rstrip("%")) < int(rules[names.index("背刺")]["sp_above"].rstrip("%"))
+
+
+@pytest.mark.parametrize("job", ["shadow_cross", "assassin_burst", "assassin_dual"])
+def test_an_assassin_spends_its_sp_where_it_does_most(job: str) -> None:
+    """In percent of a plain blow for each SP: Rolling Cutter 90 (450 for 5), Meteor Assault 50 for each one that it
+    hits (1400 for 28), Cross Impact 54 for one alone (2150 for 40), Dark Claw 7 (500 for 70)."""
+    rules = YAML(typ="safe").load(PRESETS / f"jobs/{job}.yaml")["attack_skills"]
+    of = {name: [rule for rule in rules if rule["skill"] == name] for name in ("黑暗瞬間", "十字斬", "致命爪痕")}
+    (area,), (single,), (claw,) = of.values()
+    assert area["min_safe_hits"] == 2 and rules.index(area) < rules.index(single)
+    assert claw["target_hp_above"] >= 100_000
+    if job == "shadow_cross":
+        several, alone = (rule for rule in rules if rule["skill"] == "迴旋刀刃")
+        assert (several["min_safe_hits"], alone["min_safe_hits"]) == (2, 1)
+        assert rules.index(several) < rules.index(single) < rules.index(alone)
+        assert int(single["sp_above"].rstrip("%")) > 2 * int(alone["sp_above"].rstrip("%"))

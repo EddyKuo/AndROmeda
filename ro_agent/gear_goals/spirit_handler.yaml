@@ -1,0 +1,157 @@
+# 格式見 README.md。喵族只能用自己的武器，商店沒有賣。
+# 12～25 級沒有目標：1% 會掉的狐尾草手杖（#1683、#1684）在 lasa_fild02，免費傳送師不去那裡。
+career: 魂靈師
+styles: [物理, 魔法, 輔助]
+shared:                   # shared/ 裡大家共用的目標
+  - { of: noblesse_attack, styles: [物理] }
+  - { of: noblesse_magic, styles: [魔法, 輔助] }
+  - zombie_hat
+goals:
+  - from: 20
+    until: 59           # 之後讓撿到的更好的盾（例如 銀盾 #2146，防禦 60）換上去
+    slot: left_hand
+    item: 2101          # 鐵盾
+    get:
+      - { buy: true, zeny: 500 }
+    why: "防禦 20 才 500 Zeny（rAthena db/re/item_db_equip.yml，讀 2026-12-29）"
+  - from: 26
+    until: 39
+    slot: armor
+    item: 15010         # 伊甸園制服Ⅱ
+    get:
+      - { quest: 伊甸園訓練二 征服殭屍洞 }
+    why: "任務送的，不花錢。防禦 46、HP+200（rAthena db/re/item_db_equip.yml，讀 2026-12-29）"
+  - from: 26
+    until: 39
+    slot: shoes
+    item: 2457          # 伊甸園短靴 Ⅱ
+    get:
+      - { quest: 伊甸園訓練二 征服殭屍洞 }
+    why: "任務送的，不花錢。防禦 16，和一件一起拿（rAthena db/re/item_db_equip.yml，讀 2026-12-29）"
+  - from: 26
+    until: 39
+    slot: right_hand
+    item: 1699          # 狐尾草Ⅰ
+    get:
+      - { quest: 伊甸園訓練二 征服殭屍洞 }
+    why: "攻擊 120、魔攻 135，商店沒有喵族的武器，不拿就要用新手的到 60 級（rAthena db/re/item_db_equip.yml，讀 2026-12-29）"
+  - from: 40
+    until: 59
+    slot: armor
+    item: 15011         # 伊甸園制服 Ⅲ
+    get:
+      - { quest: 伊甸園訓練三 征服獸人村 }
+    why: "任務送的，不花錢。防禦 58、HP+300（rAthena db/re/item_db_equip.yml，讀 2026-12-29）"
+  - from: 40
+    until: 59
+    slot: shoes
+    item: 2458          # 伊甸園短靴 Ⅲ
+    get:
+      - { quest: 伊甸園訓練三 征服獸人村 }
+    why: "任務送的，不花錢。防禦 18（rAthena db/re/item_db_equip.yml，讀 2026-12-29）"
+  - from: 40
+    until: 59
+    slot: right_hand
+    item: 26100         # 狐尾草Ⅱ
+    get:
+      - { quest: 伊甸園訓練三 征服獸人村 }
+    why: "攻擊 135、魔攻 165（rAthena db/re/item_db_equip.yml，讀 2026-12-29）"
+  - from: 60
+    until: 99
+    slot: armor
+    item: 15031         # 伊甸園 制服Ⅳ
+    get:
+      - { quest: 高階訓練 克魔島 }
+    why: "任務送的，不花錢。防禦 70、MDEF+5、HP+500、SP+50，商店最好的大衣才 37（rAthena db/re/item_db_equip.yml，讀 2026-12-29）"
+  - from: 60
+    until: 99
+    slot: shoes
+    item: 2473          # 伊甸園短靴Ⅳ
+    get:
+      - { quest: 高階訓練 克魔島 }
+    why: "任務送的，不花錢。防禦 20（rAthena db/re/item_db_equip.yml，讀 2026-12-29）"
+  - from: 60
+    until: 99
+    slot: garment
+    item: 2571          # 伊甸園斗篷Ⅱ
+    get:
+      - { quest: 高階訓練 克魔島 }
+    why: "任務送的，不花錢。防禦 18、迴避 +12，商店最好的 13（rAthena db/re/item_db_equip.yml，讀 2026-12-29）"
+  - from: 60
+    slot: head_top
+    item: 18514         # 伊甸園圓帽Ⅱ[1]
+    get:
+      - { quest: 高階訓練 克魔島 }
+    why: "任務送的，不花錢。有洞（rAthena db/re/item_db_equip.yml，讀 2026-12-29）"
+  - from: 60
+    until: 99
+    slot: right_hand
+    item: 26101         # 狐尾草Ⅲ
+    get:
+      - { quest: 高階訓練 克魔島 }
+    why: "攻擊 150、魔攻 195、DEX+5、INT+5（rAthena db/re/item_db_equip.yml，讀 2026-12-29）"
+  - from: 60
+    until: 99
+    slot: right_hand
+    item: 1694          # 狐尾草模型[3]
+    refine: 7
+    styles: [物理]
+    get:
+      - { drop: 1058, map: cmd_fild09, most_hours: 3 }
+    why: "攻擊 150、遠距傷害 +8%、三個洞；掉落 0.15%（rAthena db/re/item_db_equip.yml，讀 2026-12-29、mob_db.yml）"
+  - from: 100
+    slot: right_hand
+    item: 1695          # 精美狐尾草模型[2]
+    refine: 7
+    styles: [物理]
+    cards: [4092, 4092]   # 邪骸礦工卡片
+    get:
+      - { drop: 1782, map: ra_fild12, most_hours: 4 }
+      - { drop: 1776, map: ice_dun01, most_hours: 4 }
+    card_from:
+      - { drop: 1169, map: mjo_dun03, from: 145, most_hours: 60 }
+    why: "攻擊 195、遠距傷害 +8%，+7 起攻擊再加 78（rAthena db/re/item_db_equip.yml，讀 2026-12-29；韓服攻略 inven.co.kr/board/ro/1957/1507 也用 100 級的喵族武器 +7～+10，讀 2026-12-29）。145 級起兩個洞各插一張邪骸礦工卡片：每張對中型怪傷害 +15%、攻擊 +5，會自己去妙勒尼廢礦 3 樓打，1 倍平均一張 35 小時上下，之後到 200 級傷害共多兩成"
+  - from: 100
+    slot: right_hand
+    item: 1691          # 奇妙狐尾草手杖[2]
+    refine: 7
+    styles: [魔法, 輔助]
+    get:
+      - { drop: 1776, map: ice_dun01, most_hours: 10 }
+      - { drop: 1692, map: lhz_fild03, most_hours: 10 }
+      - { drop: 1109, map: gef_dun02, most_hours: 10 }
+    why: "攻擊 100、魔攻 240，兩個洞。掉 0.2%，1 倍平均打 2～4 小時；精煉 +7 再多 23%，超過 +5 會爆，所以要玩家自己准（rAthena db/re/item_db_equip.yml，讀 2026-12-29）"
+
+  # ---- 100 級起：貴族鎧甲，其他幾件在 shared/ ----
+  - from: 100
+    slot: armor
+    item: 450036         # 貴族小雞啄擊長袍[1]
+    styles: [物理]
+    refine: 4
+    cards: [4031]         # 大嘴鳥卡片：HP 多 10%，練功時撿到才插
+    get:
+      - { barter: 貴族裝備 }
+    why: 防禦 70、攻擊 +50；伊甸園制服Ⅳ 防禦 70，不加攻擊（rAthena db/re/item_db_equip.yml，讀 2026-12-29）
+  - from: 100
+    slot: armor
+    item: 450037         # 貴族貓薄荷隕石長袍[1]
+    styles: [魔法, 輔助]
+    refine: 4
+    cards: [4031]         # 大嘴鳥卡片：HP 多 10%，練功時撿到才插
+    get:
+      - { barter: 貴族裝備 }
+    why: 防禦 70、魔攻 +50，一套再加魔攻 2%、貓薄荷隕石 10%；伊甸園制服Ⅳ 防禦 70，不加攻擊（rAthena db/re/item_db_equip.yml、item_combos.yml，讀 2026-12-29）
+  - from: 100
+    slot: accessory_left
+    item: 28382           # 護符草項鍊[1]
+    styles: [魔法, 輔助]
+    get:
+      - { drop: 1782, map: ra_fild12, most_hours: 3 }
+    why: 貓薄荷隕石的變動詠唱少一秒、魔防 +5。土狼 95 級、HP 6,617、掉 0.2%，1 倍倍率平均一小時（rAthena item_db_equip.yml、mob_db.yml，讀 2026-12-29）
+  - from: 100
+    slot: accessory_left
+    item: 28380           # 青澀草項鍊[1]
+    styles: [物理]
+    get:
+      - { drop: 1207, map: gl_sew03, most_hours: 3 }
+    why: 完全迴避 +5、太郎的傷痕冷卻少 5 秒。1 倍倍率平均一小時出頭（rAthena item_db_equip.yml、mob_db.yml，讀 2026-12-29）

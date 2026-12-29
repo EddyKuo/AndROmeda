@@ -25,7 +25,7 @@
 // aspd_rate (Status/StatusChangeCalc.ApplyMob). invincible.nodamage is in Battle/Combat.StatusDamage.
 // Left out (one line each in the report): SC_HELLPOWER's
 // no-resurrection, SC_DEADLY_DEFEASANCE's effects,
-// SC_NPC_HALLUCINATIONWALK's magic dodge, SC_WIDEWEB's fire damage, the EF_HEAL /
+// SC_NPC_HALLUCINATIONWALK's magic dodge, the EF_HEAL /
 // green number packets of SC_DAMAGE_HEAL (0x284 is not generated), SC_RELIEVE_ON's position after the mob DamageTaken rate (it runs in StatusDamage.Reduce here).
 using RoServer.Core.Battle;
 using RoServer.Core.Data;
@@ -44,6 +44,7 @@ public static class NpcSc
     public const int Hallucination = 52, Keeping = 66, Barrier = 67, Armor = 104, ChangeUndead = 128, ElementalChange = 165,
         ArmorChange = 252, CriticalWound = 253, MagicMirror = 254, SlowCast = 255, HellPower = 294, Invincible = 295,
         MaxPain = 668, NpcHallucinationWalk = 758, WideWeb = 770, WeaponBreaker = 909, GradualGravity = 913, AllStatDown = 914,
+        Regeneration = 153, StomachAche = 427, TearGasSob = 593, EmergencyMove = 756, Burnt = 771,
         DamageHeal = 916, RelieveOn = 927, RelieveOff = 928, PowerUp = 951, AgiUp = 952;
 }
 
@@ -508,7 +509,7 @@ public static class NpcStatusSkills
     // ---- status hooks (called from StatusChange / StatusChangeCalc / StatusDamage / SkillStatusHooks) ----
 
     /// <summary>status_change_start's value setup for the monster statuses.</summary>
-    public static void StartValues(MapInstance map, Unit bl, int type, int val1, ref int val2, ref int val3, ref int val4, ref long tick,
+    public static void StartValues(MapInstance map, Unit bl, int type, ref int val1, ref int val2, ref int val3, ref int val4, ref long tick,
         ref int tickTime)
     {
         switch (type)
@@ -518,6 +519,8 @@ public static class NpcStatusSkills
                 var endtick = map.Now + tick;
                 bl.AttackableTime = endtick;
                 bl.CanActTick = endtick;
+                bl.CanMoveTick = endtick;
+                bl.EndureTick = endtick;
                 val4 = (int)Math.Min(tick - tickTime, int.MaxValue); // remaining time
                 break;
             }
@@ -541,9 +544,40 @@ public static class NpcStatusSkills
             case NpcSc.SlowCast: // status.cpp:11762-11764
                 val2 = 20 * val1; // cast rate
                 break;
-            case NpcSc.ArmorChange: // status.cpp:11766-11772
+            case NpcSc.ArmorChange: // status.cpp:11766-11779
                 if (val2 == NPC_ANTIMAGIC) { val2 = -20; val3 = 20; } // boost mdef
                 else { val2 = 20; val3 = -20; } // boost def
+                val1 = 1 + (val1 - 1) % 5; // Level 6 ~ 10 use effect of level 1 ~ 5
+                val2 *= val1; // 20% per level
+                val3 *= val1;
+                break;
+            case NpcSc.CriticalWound: // status.cpp:11751-11756
+                val1 = 1 + (val1 - 1) % 5; // Level 6 ~ 10 use effect of level 1 ~ 5
+                val2 = 20 * val1; // Heal effectiveness decrease
+                break;
+            case NpcSc.Regeneration: // status.cpp:11451-11458; a val4 blocks regen rather than increase it
+                val2 = val1 == 1 ? 2 : val1; // HP Regerenation rate
+                val3 = val1; // SP Regeneration Rate
+                break;
+            case NpcSc.Burnt: // status.cpp:12568-12575 (NPC_FIRESTORM)
+                val3 = 10;
+                val4 = (int)(tick / 1000);
+                tickTime = 1000;
+                break;
+            case NpcSc.StomachAche: // status.cpp:12312-12316
+                val2 = 8; // SP consume.
+                val4 = (int)(tick / 10000);
+                tickTime = 10000;
+                break;
+            case NpcSc.TearGasSob: // status.cpp:12308-12311
+                val4 = (int)(tick / 3000);
+                tickTime = 3000;
+                break;
+            case SoulReaperSc.SoulCurse: // battle.cpp:687-700: + 100 % shadow damage, + 20 % on a boss; kept here for AttrRatio, which
+                val2 = bl is Mob { Data.Class: MobClass.Boss } ? 20 : 100; // does not always know the target
+                break;
+            case NpcSc.EmergencyMove: // status.cpp:12704-12706
+                val2 = 25; // Movement speed increase
                 break;
             case NpcSc.Invincible: // status.cpp:11821-11825
                 val2 = 100; // ATKpercent increase
@@ -571,6 +605,8 @@ public static class NpcStatusSkills
             case NpcSc.Keeping or NpcSc.Barrier:
                 bl.AttackableTime = map.Now;
                 bl.CanActTick = map.Now;
+                bl.CanMoveTick = map.Now;
+                bl.EndureTick = map.Now;
                 break;
             case Sc.Stop when e.Val2 != 0:
                 if (map.Find(e.Val2) is { } tbl && tbl.Sc.Get(Sc.Stop) is { } tsce && tsce.Val2 == bl.Id) StatusChange.End(map, tbl, Sc.Stop);
@@ -581,7 +617,24 @@ public static class NpcStatusSkills
     /// <summary>status_change_timer SC_GRADUAL_GRAVITY (status.cpp:14378-14382): max HP * val2 % each second.</summary>
     public static int? Tick(MapInstance map, Unit bl, StatusChangeEntry e)
     {
-        if (e.Type != NpcSc.GradualGravity) return null;
+        switch (e.Type)
+        {
+            case NpcSc.Burnt: // status.cpp:15115-15128: 2000 HP a second, never the last one
+                if (--e.Val4 < 0) return 0;
+                Combat.StatusDamage(map, null, bl, Math.Min(2000, Combat.Hp(bl) - 1), 0);
+                return bl.Sc.Get(e.Type) == e ? 1000 : 0;
+            case NpcSc.TearGasSob: // status.cpp:14894-14900
+                if (--e.Val4 < 0) return 0;
+                map.SendArea(bl.X, bl.Y, new RoServer.Protocol.ZcEmotion { Gid = bl.Id, Type = 28 /* ET_CRY (clif.hpp:292) */ });
+                return 3000;
+            case NpcSc.StomachAche: // status.cpp:14901-14912: SP down and forced to sit
+                if (--e.Val4 < 0) return 0;
+                StatusChange.Charge(map, bl, 0, e.Val2);
+                if (bl is Player sd && !Sitting.IsSitting(sd)) Sitting.SetSit(map, sd);
+                return 10000;
+            case NpcSc.GradualGravity: break;
+            default: return null;
+        }
         if (e.Val4 >= 0) Combat.StatusDamage(map, null, bl, (long)Combat.MaxHp(bl) * e.Val2 / 100, 0); // status_zap
         if (bl.Sc.Get(e.Type) != e || bl.IsDead) return 0;
         // status.cpp:15218-15223: with an interval and at least 100 ms left, wait for the next one
@@ -673,6 +726,23 @@ public static class NpcStatusSkills
         if (sc.Get(NpcSc.Armor) is { } ar && (ar.Val3 & flag) != 0 && (ar.Val4 & flag) != 0) damage /= ar.Val2; // NPC_DEFENDER
         if (sc.Get(NpcSc.RelieveOn) is { } rel && !sc.Has(NpcSc.RelieveOff)) damage = Math.Max(damage - damage * rel.Val2 / 100, 1);
         return damage;
+    }
+
+    /// <summary>battle_attr_fix (RENEWAL): what the target's statuses add to the ratio of an element; fire burns a wide web away.</summary>
+    // Ported from rathena src/map/battle.cpp:612-625, 687-700 (commit 1c33058), GPL-3.0
+    public static int AttrRatio(StatusChanges? tsc, Unit? target, int atkElem)
+    {
+        const int EleFire = 3, EleDark = 7;
+        if (tsc is null || tsc.Empty) return 0;
+        if (atkElem == EleDark) return tsc.Get(SoulReaperSc.SoulCurse)?.Val2 ?? 0;
+        if (atkElem != EleFire) return 0;
+        var add = tsc.Has(NpcSc.Burnt) ? 400 : 0;
+        if (tsc.Has(NpcSc.WideWeb))
+        {
+            add += 100;
+            if (target?.Map is { } map) StatusChange.End(map, target, NpcSc.WideWeb);
+        }
+        return add;
     }
 
     /// <summary>skill_vfcastfix: SC_SLOWCAST is a negative VARCAST_REDUCTION (skill.cpp:10315-10316).</summary>

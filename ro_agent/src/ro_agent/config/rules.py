@@ -8,18 +8,15 @@ from difflib import get_close_matches
 
 from ro_agent.config.job_quests import SEXES, ByHand, JobQuest, is_automatic
 from ro_agent.config.models import Conditions, JobChange
+from ro_agent.config.plan_name import plan_of
 from ro_agent.config.profile import LoadedProfile, Problem
 from ro_agent.config.values import Amount, Ref
 from ro_agent.rules import job_tree
-from ro_agent.rules.first_jobs import JOB_LEVEL, first_job
+from ro_agent.rules.bag import NO_REGEN_PCT, OVERWEIGHT_PCT
+from ro_agent.rules.first_jobs import first_job
 from ro_agent.rules.geometry import in_polygon
 from ro_agent.rules.roles import KNOWN, is_known
 
-# From NO_REGEN_PCT of the weight limit on, HP and SP do not come back by themselves; from OVERWEIGHT_PCT on nobody can
-# attack. ro_server: BattleConfig natural_heal_weight_rate 70 and major_overweight_rate 90, as rAthena has them for
-# renewal (its 50 is for pre-renewal) (263 §11).
-NO_REGEN_PCT = 70
-OVERWEIGHT_PCT = 90
 # Vaporize goes off only from this much HP on (rAthena skill_check_condition_castbegin, AM_REST).
 REST_FROM_PCT = 80
 _PLACE = re.compile(r"\S+\s+[0-9]+\s+[0-9]+")
@@ -49,6 +46,7 @@ class _Checks:
 
     def run(self) -> None:
         self.character()
+        self.goal()
         self.fighting()
         self.recovery()
         self.town()
@@ -64,6 +62,19 @@ class _Checks:
             self.bad("喵族的髮型只有 1 到 6", "config", "character", "hair_style")
         if who.create_if_missing and not who.name:
             self.bad("要自動創角，就要寫角色名稱 name", "config", "character", "create_if_missing")
+
+    def goal(self) -> None:
+        """Too many deaths and too much spent end the run for good (behavior.town.goals): nothing goes on after them."""
+        goal = self.profile.settings.config.goal
+        numbers = goal.base_level, goal.job_level, goal.max_minutes, goal.zeny
+        things = goal.kill_counts, goal.collect_items, goal.stock
+        if any(numbers) or any(any(wanted.values()) for wanted in things):
+            return
+        if goal.then and goal.then != plan_of(self.profile.name):
+            text = (
+                f"沒有寫目標，所以不會換成 goal.then 的方案「{goal.then}」。請加上 base_level、max_minutes 這類的目標"
+            )
+            self.warn(text, "config", "goal", "then")
 
     def fighting(self) -> None:
         config = self.profile.settings.config
@@ -163,13 +174,13 @@ class _Checks:
             self.bad(f"出城門檻 {leave} 要比回城門檻 {back} 低，不然會來回跑", *here, "resume_weight_pct")
         if town.enabled and not (town.storage_npc or town.shop_npc or town.repair_npc):
             self.bad("要自動回城，就要寫倉庫、商店或修裝 NPC 的位置", *here, "enabled")
-        for switch, npc in (
-            ("auto_storage", "storage_npc"),
-            ("auto_sell_whitelist", "shop_npc"),
-            ("auto_repair", "repair_npc"),
+        for switch, npc, who in (
+            ("auto_storage", "storage_npc", "倉庫"),
+            ("auto_sell_whitelist", "shop_npc", "商店"),
+            ("auto_repair", "repair_npc", "修裝"),
         ):
             if town.enabled and getattr(town, switch) and not getattr(town, npc):
-                self.warn(f"沒有寫 {npc} 的位置，不會執行", *here, switch)
+                self.warn(f"沒有寫{who} NPC（{npc}）的位置，不會執行", *here, switch)
         for name in ("storage_npc", "shop_npc", "repair_npc"):
             self.place(getattr(town, name), *here, name)
         for index, place in enumerate(town.more_shops):
@@ -195,12 +206,13 @@ class _Checks:
             if change.to in seen:
                 self.bad(f"「{change.to}」寫了兩次", *here, "to")
             seen.add(change.to)
-            if third := job_tree.dead_end(change.to, [earlier.to for earlier in changes[:index]]):
+            earlier = [name for before in changes[:index] for name in (before.from_job, before.to) if name]
+            if third := job_tree.dead_end(change.to, earlier):
                 text = f"沒有轉生的{third}不能轉成{change.to}。只寫 job_change: {change.to}，中間的職業和轉生會自動補上"
                 self.bad(text, *here, "to")
+            if known is not None and known.job_level and not change.npc:
+                self.levels(change, known, [before.to for before in changes[:index]], *here)
             if first is not None:
-                if change.at_job_level and change.at_job_level < JOB_LEVEL:
-                    self.bad(f"轉職成{change.to}至少要 Job {JOB_LEVEL}", *here, "at_job_level")
                 ready = self.profile.settings.config.combat.auto_ammo or self.profile.training is not None
                 if first.boxes and not change.then and not ready:
                     self.warn(f"轉職成{change.to}後要拿弓和箭，請用 then 指定接著用的方案", *here, "to")
@@ -234,6 +246,32 @@ class _Checks:
             )
             self.warn(text, "config", "job_change", later[0], "to")
 
+    def levels(self, change: JobChange, job: job_tree.Job, earlier: Sequence[str], *here: str | int) -> None:
+        """Too low: the guild sends us away. Too high: nobody ever gets there, and all the experience is for nothing."""
+        quest = self.profile.job_quests.get(job.name)
+        goal = job.name if job.name == job_tree.REBIRTH else f"轉職成{change.to}"
+        begin = job_tree.find(change.from_job)
+        numbers = begin.every if begin is not None else job_tree.before(change.to, earlier)
+        # Who goes on without the rebirth has fewer levels to be had.
+        last = [level for number, level in quest.last_levels.items() if number in numbers] if quest else []
+        for name, written, least, most in (
+            (
+                "Job",
+                change.at_job_level,
+                (quest.job_level if quest else 0) or job_tree.LEAST_JOB.get(job.tier, 0),
+                max(last, default=job.job_level),
+            ),
+            # That of the quest is only our advice, for the sake of its materials.
+            ("Base", change.at_base_level, job.base_level, max(job_tree.MOST_BASE, job.base_level)),
+        ):
+            if written and not least <= written <= most:
+                why = (
+                    f"{goal}至少要 {name} {least}，{written} 級去公會不會收"
+                    if written < least
+                    else f"{goal}之前 {name} 最高 {most}，寫 {written} 永遠不會去轉"
+                )
+                self.bad(why, *here, f"at_{name.lower()}_level")
+
     def quest(self, change: JobChange, quest: JobQuest, *here: str | int) -> None:
         if quest.sex:
             self.sex(quest, *here, "to")
@@ -249,17 +287,20 @@ class _Checks:
 
     def unknown(self, name: str) -> str:
         close = get_close_matches(name, [job.name for job in job_tree.JOBS], n=1, cutoff=0.5)
-        maybe = f"，您是不是指「{close[0]}」" if close else ""
+        maybe = f"，你是不是指「{close[0]}」" if close else ""
         return f"不認得職業「{name}」{maybe}？伺服器自己的職業要寫 from_job、npc 和 options"
 
     def sex(self, quest: JobQuest, *path: str | int) -> None:
         """Before the start nobody can tell what the character is, unless we are to make it."""
         text = f"{quest.name}只收{SEXES[quest.sex]}角色，性別不合的話不會轉職，會繼續練功"
         made = self.profile.settings.config.character
-        if made.create_if_missing and made.sex != quest.sex:
-            self.bad(f"{text}；自動建立角色的 sex 也要改成 {quest.sex}", *path)
-        else:
+        ours = self.profile.character.sex
+        if not made.create_if_missing:
             self.warn(text, *path)
+        elif made.sex == "auto" and ours != quest.sex:
+            self.bad(f"{text}；前面的職業只收{SEXES[ours]}角色，兩種不能寫在同一個方案", *path)
+        elif ours != quest.sex:
+            self.bad(f"{text}；自動建立角色的 sex 也要改成 {quest.sex}，或寫 auto", *path)
 
     def told_to(self, job: ByHand, level: int) -> str:
         return (

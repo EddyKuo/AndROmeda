@@ -140,7 +140,7 @@ void RefineWindow::refresh(const WindowContext& ctx, std::uint32_t now_s) {
     const bool showing_result = hammer_ > 0 && (st.result.has_value() || waiting_);
     const int rows = showing_result ? 0 : int(st.materials.size()) + (st.blessing ? 1 : 0);
     const int h = title_h + 8 + 40 + 8 + (showing_result ? 60 : rows * row_h + (rows ? 4 : 24)) + 22 + 22 + 34;
-    auto& out = panel.begin(ctx.text, window_w, h, "精煉", "@refineui");
+    auto& out = panel.begin(ctx.text, window_w, h, "精煉", "Esc");
     int y = title_h + 6;
 
     // The item to refine (.item_to_refine and its name).

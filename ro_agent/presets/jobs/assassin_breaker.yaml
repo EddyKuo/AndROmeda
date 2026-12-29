@@ -34,10 +34,11 @@ status_cure_skills:
 
 # 攻擊技能。由上往下選第一個符合條件的
 attack_skills:
-  - skill: 致命爪痕             # 三轉，60 秒一次，留給血多的怪
+  - skill: 致命爪痕             # 三轉，60 秒一次，要 70 SP。只給血多的怪，之後打它傷害變高
     use_learned_max: true
     sp_above: 30%
     cooldown_sec: 60
+    target_hp_above: 100000
 
   - skill: 黑暗瞬間             # 打自己周圍，被圍才用
     use_learned_max: true
@@ -51,6 +52,10 @@ attack_skills:
   - skill: 十字斬               # SP 多的時候用
     use_learned_max: true
     sp_above: 60%
+
+  - skill: 偷竊                 # 多一份掉落物可以賣。一隻只偷得到一次，最多試 3 次
+    use_learned_max: true
+    sp_above: 10%   # 只要 10 SP，門檻比音速投擲那些低才輪得到
 
   - skill: 音速投擲             # 拿拳刃才放得出來
     use_learned_max: true

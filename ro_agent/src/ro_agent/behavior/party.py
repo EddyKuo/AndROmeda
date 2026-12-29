@@ -1,4 +1,4 @@
-"""Skills for friends: revive, heal, support (263 §8, 265 §3.3)."""
+"""Skills for friends: revive, heal, support (263 §8, 265 §3.3). The party itself is the business of ``company``."""
 
 from __future__ import annotations
 
@@ -7,9 +7,9 @@ from dataclasses import replace
 from ro_agent.behavior import combat
 from ro_agent.behavior.combat import Ally
 from ro_agent.behavior.movement import crosses_avoid_zone, stand_up, walk
-from ro_agent.behavior.sights import friends, is_dead, is_elsewhere, unit_of
 from ro_agent.behavior.situation import Halt, Outcome, Situation
 from ro_agent.config.models import SkillRule
+from ro_agent.engine.leader import friends, is_dead, is_elsewhere, unit_of
 from ro_agent.engine.types import Intent, Priority, SkillTarget
 from ro_agent.rules.conditions import Check
 from ro_agent.rules.geometry import square_distance, towards
@@ -94,7 +94,7 @@ def _help(s: Situation, index: int, rule: SkillRule, ally: Ally) -> Outcome:
 
 
 def _hurt(s: Situation) -> bool:
-    return any(r.hp_below is not None and r.hp_below.below(s.me.hp, s.me.max_hp) for r in s.config.buffs)
+    return s.may_heal
 
 
 def _just_helped(s: Situation, rule: SkillRule, ally: Ally) -> Check | None:

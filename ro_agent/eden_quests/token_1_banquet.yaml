@@ -1,0 +1,176 @@
+# 王宮宴會（16.1）：做完一次拿 10 個榮譽之證，三個每日任務也從這裡開始。說明在 docs/5-research/506-gear-100-200.md
+# 裝備清單裡有要用榮譽之證換的東西才會做。
+# order：1 還沒有去過異世界，先請貓咪手商隊的人帶路；5 去過了，再找一次王室侍者；2 以前就參加過宴會。
+# 7682「先打招呼」是另一條很長的任務，放著不做，不影響這裡。
+name: 王宮宴會
+levels: [100, 275]
+script: npc/re/quests/quests_16_1.txt
+more_scripts: [npc/re/quests/quests_dicastes.txt, npc/re/quests/eden/eden_common.txt]
+quest_ids: [7681, 11394, 11395, 11396, 11397, 11398, 11399, 11413, 11414, 11415, 11416, 11417, 11418, 11419, 11420, 11428, 11429, 11430, 11431]
+join: true
+zeny: 50000  # 只有還沒去過異世界的人要付
+exp: [700000, 700000]
+reward: [{item: 6919, count: 10}]
+finished:
+- {zh: 你似乎真的很有料理天分！, en: "However, you really seem to have a true talent in cooking!"}
+- {zh: 抱歉誤會你了。, en: I am sorry about the misunderstanding.}
+steps:
+- when: {quest: 11420}
+  do: talk
+  npc: {name: 大廚, map: prt_cas, x: 309, y: 200}
+  nearest_town: prontera
+  needs_room: {slots: 3, weight: 360}
+  source: quests_16_1.txt:2951-2985
+- when: {quest: 11419, has: {6935: 15}}
+  do: talk
+  npc: {name: 洗碗工, map: prt_cas, x: 302, y: 205}
+  nearest_town: prontera
+  next: {quest: 11420}
+  source: quests_16_1.txt:3348-3376
+- when: {quest: 11419, lacks: {6935: 15}}
+  do: smash  # 餐廳地上的盤子，打破三個約有一個拿得到碗盤
+  smash: 3455
+  at: {map: prt_cas, x: 367, y: 138}
+  nearest_town: prontera
+  source: npc/re/mobs/prt_cas.txt:10
+- when: {quest: 11418}
+  do: talk
+  npc: {name: 塔莫琳, map: prt_cas, x: 361, y: 142}
+  nearest_town: prontera
+  next: {quest: 11419}
+  source: quests_16_1.txt:3820-3836
+- when: {quest: 11417}
+  do: talk
+  npc: {name: 愛麗絲, map: prt_cas, x: 83, y: 270}
+  nearest_town: prontera
+  next: {quest: 11418}
+  source: quests_16_1.txt:3583-3594
+- when: {quest: 11416}
+  do: talk
+  npc: {name: 馬克, map: prt_cas, x: 82, y: 268}
+  nearest_town: prontera
+  answers:
+  - {zh: 告訴他塔莫琳的事。, en: Tell him about Tamarin.}
+  next: {quest: 11417}
+  source: quests_16_1.txt:3511-3537
+- when: {quest: 11415}
+  do: talk
+  npc: {name: 瑪基, map: prt_cas, x: 111, y: 234}
+  nearest_town: prontera
+  next: {quest: 11416}
+  source: quests_16_1.txt:3619-3638
+- when: {quest: 11414}
+  do: talk
+  npc: {name: 杜利安, map: prt_cas, x: 111, y: 235}
+  nearest_town: prontera
+  answers:
+  - {zh: 告訴他塔莫琳的事。, en: Tell him about Tamarin.}
+  next: {quest: 11415}
+  source: quests_16_1.txt:3674-3712
+- when: {quest: 11413}
+  do: talk
+  npc: {name: 塔莫琳, map: prt_cas, x: 361, y: 142}
+  nearest_town: prontera
+  next: {quest: 11414}
+  source: quests_16_1.txt:3762-3799
+- when: {quest: 11399}
+  do: talk
+  npc: {name: 烤獅鷲, map: prt_cas, x: 358, y: 124}
+  nearest_town: prontera
+  next: {quest: 11413}
+  source: quests_16_1.txt:3885-3895
+- when: {quest: 11398}
+  do: talk
+  npc: {name: 廚房的空位, map: prt_cas, x: 313, y: 199, touch: true}
+  nearest_town: prontera
+  next: {quest: 11399}
+  source: quests_16_1.txt:3047-3066
+- when: {quest: 11397}
+  do: talk
+  npc: {name: 大廚, map: prt_cas, x: 309, y: 200}
+  nearest_town: prontera
+  next: {quest: 11398}
+  source: quests_16_1.txt:2909-2922
+# 東方生蠔一次要一種材料，拿對四次就好；任務視窗寫的是哪一種。拿錯就從頭來。
+- when: {quest: 11428}
+  do: talk
+  npc: {name: 清爽的果汁, map: prt_cas, x: 303, y: 216}
+  nearest_town: prontera
+  source: quests_16_1.txt:3283-3325
+- when: {quest: 11429}
+  do: talk
+  npc: {name: 有嚼勁的果凍, map: prt_cas, x: 307, y: 196}
+  nearest_town: prontera
+  source: quests_16_1.txt:3327-3332
+- when: {quest: 11430}
+  do: talk
+  npc: {name: 閃亮的粉末, map: prt_cas, x: 338, y: 206}
+  nearest_town: prontera
+  source: quests_16_1.txt:3334-3339
+- when: {quest: 11431}
+  do: talk
+  npc: {name: 柔滑的奶油, map: prt_cas, x: 330, y: 211}
+  nearest_town: prontera
+  source: quests_16_1.txt:3341-3346
+- when: {quest_any: [11395, 11396]}
+  do: talk
+  npc: {name: 東方生蠔, map: prt_cas, x: 319, y: 211}
+  nearest_town: prontera
+  source: quests_16_1.txt:3123-3215
+- when: {quest: 11394}
+  do: talk
+  npc: {name: 大廚, map: prt_cas, x: 309, y: 200}
+  nearest_town: prontera
+  answers:
+  - {zh: 詢問狀況。, en: Ask about the situation.}
+  next: {quest: 11395}
+  source: quests_16_1.txt:2839-2899
+- when: {quest: 7681}
+  do: talk
+  npc: {name: 僕人 貝爾, map: prt_cas_q, x: 26, y: 30}
+  nearest_town: prontera
+  answers:
+  - {zh: 特別來賓是什麼意思？, en: What do you mean by the special guest?}
+  - {zh: 這跟我有什麼關係？, en: "What's it got to do with me?"}
+  - {zh: 儀式什麼時候舉行？, en: When will the ritual take place?}
+  next: {quest: 7682}
+  source: quests_16_1.txt:267-369
+# 走廊上的廚師。一走近他就會自己開口；做完的人他會說認錯人了。
+- when: {quest: 7682}
+  do: talk
+  npc: {name: 王室廚師, map: prt_cas, x: 213, y: 177}
+  nearest_town: prontera
+  next: {quest: 11394}
+  source: quests_16_1.txt:2786-2829
+- when: {no_quest: true, order: 2}
+  do: talk
+  npc: {name: 王室廚師, map: prt_cas, x: 213, y: 177}
+  nearest_town: prontera
+  next: {quest: 11394}
+  source: quests_16_1.txt:2786-2829
+- when: {no_quest: true, order: 1}
+  do: talk
+  npc: {name: 貓咪手組員 格克, map: moc_para01, x: 44, y: 19}
+  nearest_town: prontera
+  cost: 50000
+  answers:
+  - {zh: 你為什麼不自己去收集？, en: "Why don't you collect it yourself?"}
+  - {zh: 我也想去幫忙商隊。, en: I also want to go and help the merchants.}
+  - {zh: "支付50,000 Zeny。", en: "Pay 50,000 zeny."}
+  inputs:
+  - {kind: text, value: ok, free: true}
+  next: {order: 5}
+  source: quests_dicastes.txt:7450-7560
+- when: {no_quest: true, order: [0, 5]}
+  do: talk
+  npc: {name: 王室 侍者, map: prontera, x: 121, y: 72}
+  nearest_town: prontera
+  needs_room: {slots: 5, weight: 400}
+  answers:
+  - {zh: 需要幫忙嗎？, en: May I help you?}
+  - {zh: 我馬上去。, en: "I'll go right away."}
+  told:
+  - {zh: 王宮正在為從虛無之地歸來的英雄們舉辦宴會, en: the palace is hosting a banquet for the returning heroes from Vacuum, order: 1}
+  - {zh: 聽說您已經平安出席宴會了。, en: I have heard that you have attended the banquet safely., order: 2}
+  next: {quest: 7681}
+  source: quests_16_1.txt:13-141

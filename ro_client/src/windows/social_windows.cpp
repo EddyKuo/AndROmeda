@@ -1,5 +1,6 @@
 #include "windows/social_windows.hpp"
 
+#include "locale/map_titles.hpp"
 #include "windows/guild_window.hpp"
 #include "windows/party_window.hpp"
 #include "windows/partials_data.hpp"
@@ -26,10 +27,6 @@ std::string with_name(std::string text, const std::string& name) {
 // The chosen one of a pair of buttons (this client's own mark).
 std::string mark(bool on) { return on ? "● " : ""; }
 
-std::string map_stem(std::string map) {
-    if (map.ends_with(".gat")) map.resize(map.size() - 4);
-    return map;
-}
 } // namespace
 
 // --- context menus ---------------------------------------------------------------
@@ -508,8 +505,14 @@ void SocialWindows::refresh_mini(std::uint32_t aid, Panel& panel, const WindowCo
     if (!m) return;
     const auto& info = m->info;
     const int y = title_h + 3;
-    panel.label(ctx.text, pad, y, "Lv" + std::to_string(info.level) + " " + job_name(info.job), info.online ? white : dim, 11);
-    panel.label_right(ctx.text, mini_w - pad, y, info.online ? map_stem(info.map) : "離線", dim, 11);
+    const auto who = "Lv" + std::to_string(info.level) + " " + job_name(info.job);
+    panel.label(ctx.text, pad, y, who, info.online ? white : dim, 11);
+    const int room = mini_w - 2 * pad - 8 - ctx.text.measure(who, 11);
+    const auto place = info.online ? map_titles::end_of(map_titles::of(info.map), [&](const std::string& s) {
+                                         return ctx.text.measure(s, 11) <= room;
+                                     })
+                                   : std::string("離線");
+    panel.label_right(ctx.text, mini_w - pad, y, place, dim, 11);
     if (info.online && m->max_hp > 0) {
         bar(out, pad, y + 17, 100, 7, double(m->hp) / double(m->max_hp), m->dead ? ro::Rgba{120, 120, 120, 255} : hp_fill);
         panel.label_right(ctx.text, mini_w - pad, y + 14, std::to_string(m->hp) + "/" + std::to_string(m->max_hp), dim, 10);
@@ -663,7 +666,7 @@ void SocialWindows::draw(const WindowContext& ctx, const std::function<void(cons
             }
             for (const auto& banned : s->ban_list) {
                 guild_.label(ctx.text, pad, y, banned.name.empty() ? s->msg(581, "無名") : banned.name, white, 12);
-                guild_.label_right(ctx.text, w - pad, y, "CID " + std::to_string(banned.char_id), dim, 11);
+                guild_.label_right(ctx.text, w - pad, y, "角色編號 " + std::to_string(banned.char_id), dim, 11);
                 guild_.label(ctx.text, pad + 12, y + 15, banned.reason, dim, 11);
                 y += 34;
             }
@@ -672,7 +675,7 @@ void SocialWindows::draw(const WindowContext& ctx, const std::function<void(cons
             y += 22;
             std::string list;
             for (const auto castle : s->castles) list += (list.empty() ? "" : "、") + std::string("#") + std::to_string(int(castle));
-            guild_.label(ctx.text, pad, y, list.empty() ? "（沒有據點）" : "castle_db client_id：" + list, list.empty() ? dim : white, 12);
+            guild_.label(ctx.text, pad, y, list.empty() ? "（沒有據點）" : "據點編號：" + list, list.empty() ? dim : white, 12);
         }
     }
     if (confirm_.place.visible && confirm_dirty_) {

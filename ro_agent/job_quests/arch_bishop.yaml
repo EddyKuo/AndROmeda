@@ -127,6 +127,7 @@ steps:
   npc: {name: 巴基力的幻影, map: odin_tem02, x: 281, y: 275, comes_out: [282, 263], touch: false}
   nearest_town: odin_tem02
   fight_back: true         # 從入口走到幻影要兩百多格，沿路都是一下五千的女武神
+  stock_up: true           # 只帶 5 個蒼蠅翅膀的話，路上死兩次、回城補三次（2026-12-29 實測）
   answers:
   - {zh: 觸碰巴基力的幻影。, en: "Touch Valkyrie's Illusion."}
   next: {map: job3_arch01, at: [29, 29]}

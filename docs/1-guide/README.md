@@ -14,6 +14,7 @@
 | 108 | [C++ 程式的命令列參數](108-command-line-reference.md) | 每支 C++ 執行檔的所有參數、預設值和範例 |
 | 109 | [C# 程式的命令列參數](109-server-command-line-reference.md) | `ro_server`、`ro_bot`、`ro_diff`、`ro_proxy` 的參數與設定檔 |
 | 110 | [發佈資料夾 `dist/`](110-dist-layout.md) | 裡面放什麼、程式怎麼找檔案、怎麼加上伺服器 |
+| 160 | [開伺服器給朋友玩：放哪裡](160-hosting-for-friends.md) | 免費雲端比較、500 人要多少 CPU 和流量、用自己的電腦要準備什麼 |
 
 ![主畫面](../images/hud.jpg)
 
@@ -32,6 +33,7 @@
 | 117 | [盜賊系](11-job-change/117-thief.md) | 十字影武、深淵追跡者 |
 | 118 | [跆拳系](11-job-change/118-taekwon.md) | 天帝、契靈士 |
 | 119 | [其他擴充職業](11-job-change/119-expanded.md) | 流浪忍者、疾風忍者、夜行使、終極初學者、魂靈師 |
+| 11a | [轉職材料從哪裡來](11-job-change/11a-materials.md) | 每個任務要的材料和要打倒的怪、價錢、地圖、機率、大約幾分鐘；要先存多少錢、伊甸園市集、聖水 |
 
 ## 12 用 ro-agent 練功
 

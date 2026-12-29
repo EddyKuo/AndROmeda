@@ -241,6 +241,14 @@ def test_what_every_skill_needs() -> None:
     assert ask_skill({}, None).reason == "未學"
     assert "只學到 5 級" in ask_skill({"level": 6}, skill()).reason
     assert ask_skill({"level": 6, "use_learned_max": True}, skill()).fires
+    # Seen live: a new shadow chaser gave up Back Stab for Fatal Menace of level 1, that missed six times in ten.
+    young = {"use_learned_max": True, "learned_at_least": 6}
+    assert "學到 6 級才用，現在 5 級" in ask_skill(young, skill()).reason
+    assert ask_skill(young, skill(level=6)).fires
+    # Per SP Fatal Menace does more than Back Stab from Base 143 on, for it grows with the level.
+    level = me().base_level
+    assert ask_skill({"base_level_at_least": level}, skill()).fires
+    assert f"Base {level + 1} 級以後才用" in ask_skill({"base_level_at_least": level + 1}, skill()).reason
     assert "還要 0.5 秒" in ask_skill({}, skill(ready_at_ms=1_500)).reason
     # An unknown cooldown is not taken for ready (263 §4).
     assert ask_skill({}, skill(ready_at_ms=None)).value is None

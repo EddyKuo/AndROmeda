@@ -116,6 +116,7 @@ public static class MagicCardFix
             foreach (var it in tsd.AddMdef)
                 if (it.Id == sId) { cardfix = cardfix * (100 - it.Val) / 100; break; }
             cardfix = cardfix * (100 - tsd.MagicDefRate) / 100;
+            if (tp.Sc.Get(265) is { } mdefRate) cardfix = cardfix * (100 - mdefRate.Val1) / 100; // SC_MDEF_RATE (battle.cpp:932-933)
             damage = Apply(damage, cardfix);
         }
         return damage;

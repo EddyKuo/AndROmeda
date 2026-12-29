@@ -653,6 +653,22 @@
           ],
           "default": null,
           "description": "詠唱超過幾秒就不放。"
+        },
+        "monsters": {
+          "default": [],
+          "description": "正在打你的是這些怪才放，例如 [中邪的那迦]。只能和 cast 一起寫。",
+          "items": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "minLength": 1,
+                "type": "string"
+              }
+            ]
+          },
+          "type": "array"
         }
       },
       "type": "object"
@@ -734,7 +750,7 @@
         },
         "deny": {
           "default": [],
-          "description": "不准 ro-agent 做的事，例如 [建立角色, 分配素質點數]。沒寫的都准。",
+          "description": "不准 ro-agent 做的事，例如 [建立角色, 分配素質點數]。沒寫的都准。最外層和方案裡都有寫時，兩邊寫的都不准。",
           "items": {
             "type": "string"
           },
@@ -794,6 +810,7 @@
             "auto_ammo": [],
             "ammo_optional": false,
             "basic_attack_fallback": true,
+            "sit_for_skills": [],
             "kite_pause_sec": 1.0,
             "cornered_sec": 10.0
           },
@@ -801,7 +818,7 @@
         },
         "buffs": {
           "default": [],
-          "description": "自動補的 Buff、姿態與蓄氣，由上往下檢查。",
+          "description": "自動補的輔助狀態、姿態與蓄氣，由上往下檢查。",
           "items": {
             "$ref": "#/$defs/SkillRule"
           },
@@ -880,7 +897,7 @@
             "create_if_missing": false,
             "preferred_slot": 0,
             "race": "human",
-            "sex": "male",
+            "sex": "auto",
             "hair_style": 1,
             "hair_color": 0
           },
@@ -909,6 +926,11 @@
             "$ref": "#/$defs/Break"
           },
           "type": "array"
+        },
+        "kill_steal": {
+          "default": false,
+          "description": "要不要搶怪。true＝搶：別人正在打的怪、已經受傷的怪都打。false＝不搶：別人正在打的不打，受了傷又沒看到是誰打的也不打，除非牠先打你。同隊的人打的不算別人的。",
+          "type": "boolean"
         },
         "lock_map": {
           "$ref": "#/$defs/LockMap",
@@ -1029,6 +1051,7 @@
           "default": {
             "deaths": 1,
             "deaths_on_my_map": 3,
+            "most_deaths_an_hour": 2.0,
             "potions_last_min": 8,
             "money_lasts_min": 180,
             "levels_before_return": 3,
@@ -1172,7 +1195,7 @@
         },
         "route": {
           "default": "",
-          "description": "去哪裡練。自動＝照職業、流派和等級走單人路線，升級後自己換地圖；組隊＝走組隊路線；路線的名字＝走那一條；一張地圖，例如 pay_fild02＝一直待在那裡打怪、回城、再去打；好幾張地圖，例如 [pay_fild02, mjolnir_08]＝由低到高，等級到了就換下一張。有哪些路線和地圖見「範本」的「練功路線.txt」。會一起選好打法、要打的怪、藥水、彈藥和補給的城，方案裡自己寫的優先。不能和 lock_map 的 map 一起寫。空白＝不用。",
+          "description": "去哪裡練。自動＝照職業、流派和等級走單人路線，升級後自己換地圖；組隊＝走組隊路線；單地圖練功＝自己挑一張現在最適合練等的地圖，等級過了才換；單地圖打寶＝自己挑一張現在最賺錢的，不轉職、不接任務；{ map: pay_dun00, aim: 打寶 }＝一直待在這張，aim 寫 練功 或 打寶，一小時內倒下太多次會停下來告訴你；路線的名字＝走那一條；一張地圖，例如 pay_fild02＝一直待在那裡打怪、回城、再去打；好幾張地圖，例如 [pay_fild02, mjolnir_08]＝由低到高，等級到了就換下一張。有哪些路線和地圖見「範本」的「練功路線.txt」。會一起選好打法、要打的怪、藥水、彈藥和補給的城，方案裡自己寫的優先。不能和 lock_map 的 map 一起寫。空白＝不用。",
           "oneOf": [
             {
               "type": "string"
@@ -1190,6 +1213,9 @@
                 ]
               },
               "type": "array"
+            },
+            {
+              "$ref": "#/$defs/OneMap"
             }
           ]
         },
@@ -1208,6 +1234,24 @@
           },
           "description": "順路接可以重複做的討伐任務，經驗比單純打怪多。等級符合、算上來回的路程還是划算才去接，打完自己交，隔天再接。只有一個人練的時候做；自己指定練功地圖時，只接怪就在那張地圖上的。"
         },
+        "eden_quests": {
+          "$ref": "#/$defs/EdenQuests",
+          "default": {
+            "enabled": false,
+            "gear": true,
+            "lessons": true,
+            "boards": "worth",
+            "enchant": false,
+            "from_zeny": 3000,
+            "max_min": 120,
+            "max_deaths": 3,
+            "try_again_hours": 6.0,
+            "never": [
+              "高階訓練 拉赫冰穴"
+            ]
+          },
+          "description": "伊甸園的任務：訓練課程（送裝備）、教學、看板和每日討伐。只有一個人練的時候做，沒有標誌會先加入。"
+        },
         "job_quests": {
           "$ref": "#/$defs/JobQuests",
           "default": {
@@ -1217,8 +1261,10 @@
             "trial_potions": 10,
             "boss_potions": 30,
             "boss_wings": 200,
+            "boss_drink_below": 75,
             "wait_for_wing_min": 30,
-            "next_place_min": 15
+            "next_place_min": 15,
+            "learn_skills": true
           },
           "description": "打轉職任務的試煉和王。要轉什麼職業寫在 job_change。"
         },
@@ -1236,6 +1282,7 @@
           "default": {
             "auto_loot": "unknown",
             "tw_warper": false,
+            "drop_rate": 1.0,
             "novice_academy": false
           },
           "description": "這個伺服器有哪些功能。"
@@ -1277,7 +1324,7 @@
               "by_worth": false,
               "default": "normal",
               "last_slot_zeny": 2000,
-              "leave_below_zeny": 500,
+              "leave_below_zeny": 0,
               "priority_categories": [],
               "priority_items": [],
               "skip_items": [],
@@ -1337,10 +1384,34 @@
               "effect_points": 20,
               "enabled": false,
               "fetch_weapon_times": 2.0,
+              "goal_max_hours": 4.0,
+              "goal_max_hours_third": 80.0,
+              "goals": true,
               "other_towns_from_level": 40,
               "per_trip": 1,
               "save_for_better_pct": 50,
               "zeny_pct": 50
+            },
+            "craft": {
+              "brew": true,
+              "forge": true,
+              "max_zeny": 1000000,
+              "npc": true
+            },
+            "refine": {
+              "armour": "safe",
+              "beyond_safe": "never",
+              "enabled": false,
+              "pays_back_hours": 10.0,
+              "tries_per_trip": 20,
+              "weapon": "safe",
+              "zeny_pct": 50
+            },
+            "cards": {
+              "enabled": false,
+              "never": [],
+              "points": 15,
+              "prefer": []
             },
             "cart": {
               "enabled": false,
@@ -1503,6 +1574,56 @@
       ],
       "type": "object"
     },
+    "CardCare": {
+      "additionalProperties": false,
+      "properties": {
+        "enabled": {
+          "default": false,
+          "description": "true＝自動把便宜好用的卡片插進身上裝備的空洞，背包和倉庫裡有的才插，不會去買。只插 範本/卡片清單.txt 裡的普通卡片和 prefer 寫的，其他的卡片留著。插上去就拿不下來，所以貴的卡片請自己決定。你鎖定的、在 each 寫了怎麼處理的裝備和卡片都不動。",
+          "type": "boolean"
+        },
+        "prefer": {
+          "default": [],
+          "description": "最想插的卡片，寫前面的先插。每張只會插在它能插的部位。例如 [海葵卡片, 蟲蛹卡片]。",
+          "items": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "minLength": 1,
+                "type": "string"
+              }
+            ]
+          },
+          "type": "array"
+        },
+        "never": {
+          "default": [],
+          "description": "就算列在好用卡片裡也不要插的卡片。",
+          "items": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "minLength": 1,
+                "type": "string"
+              }
+            ]
+          },
+          "type": "array"
+        },
+        "points": {
+          "default": 15,
+          "description": "〔微調〕身上裝備插了這裡會插的卡片時，換裝比較時一張算幾點攻擊或防禦。新裝備要比這樣算出來的還好才換。",
+          "maximum": 200,
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
     "Cart": {
       "additionalProperties": false,
       "properties": {
@@ -1598,9 +1719,10 @@
           "type": "string"
         },
         "sex": {
-          "default": "male",
-          "description": "male＝男，female＝女。",
+          "default": "auto",
+          "description": "auto＝看要轉的職業，只收女性的（舞孃、疾風忍者等）建女角色，其他建男角色。male＝男，female＝女。",
           "enum": [
+            "auto",
             "male",
             "female"
           ],
@@ -1669,6 +1791,22 @@
           "default": true,
           "description": "true＝沒有技能可用時改用普攻。",
           "type": "boolean"
+        },
+        "sit_for_skills": {
+          "default": [],
+          "description": "學會這裡的任何一招以後，SP 低就坐下回，不靠普攻頂著；被打時還是會普攻。給靠法術打怪的職業。",
+          "items": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "minLength": 1,
+                "type": "string"
+              }
+            ]
+          },
+          "type": "array"
         },
         "kite_pause_sec": {
           "default": 1,
@@ -1875,7 +2013,7 @@
         },
         "when_status_missing": {
           "default": [],
-          "description": "身上沒有這些狀態才用，常用來補 Buff。",
+          "description": "身上沒有這些狀態才用，常用來補輔助狀態。",
           "items": {
             "anyOf": [
               {
@@ -1955,7 +2093,7 @@
         },
         "monsters": {
           "default": [],
-          "description": "只對這些怪用。",
+          "description": "只對這些怪用。寫在 buffs 裡，是這些怪正在打你才用。",
           "items": {
             "anyOf": [
               {
@@ -2162,7 +2300,7 @@
               "type": "string"
             }
           ],
-          "description": "技能名稱、Aegis 符號或編號，例如 二連矢、AC_DOUBLE、46。還沒學會就自動略過。"
+          "description": "技能名稱、英文代號或編號，例如 二連矢、AC_DOUBLE、46。還沒學會就自動略過。"
         },
         "level": {
           "anyOf": [
@@ -2181,6 +2319,32 @@
           "default": false,
           "description": "true＝用目前學到的最高等級。",
           "type": "boolean"
+        },
+        "learned_at_least": {
+          "anyOf": [
+            {
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "學到第幾級以後才用。剛學會的招常常比練滿的舊招弱，例如致命威脅 1 級時還不如背刺。"
+        },
+        "base_level_at_least": {
+          "anyOf": [
+            {
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "角色 Base 等級到這裡以後才用。給傷害跟著 Base 等級長的招用，等級低時舊招比較省 SP。"
         },
         "after_skill": {
           "anyOf": [
@@ -2240,6 +2404,33 @@
             "sync_ignore_monsters": true
           },
           "description": "傭兵。"
+        }
+      },
+      "type": "object"
+    },
+    "Craft": {
+      "additionalProperties": false,
+      "properties": {
+        "npc": {
+          "default": true,
+          "description": "true＝裝備清單上要找 NPC 做的，自己收齊材料再去請 NPC 做。清單由 items.gear.goals 開關。",
+          "type": "boolean"
+        },
+        "forge": {
+          "default": true,
+          "description": "true＝裝備清單上寫了自己打造的武器，鐵匠系就自己收材料、買鎚子來打。會失敗，失敗時材料全沒了。",
+          "type": "boolean"
+        },
+        "max_zeny": {
+          "default": 1000000,
+          "description": "做一件最多花多少 Zeny，手續費和要買的材料都算在內。更貴的不做。",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "brew": {
+          "default": true,
+          "description": "true＝鍊金術師系學會配藥後，撿到的藍色、白色、黃色藥草存倉庫，回城時自己做成藥水，再看喝掉還是賣掉比較划算。說明書 100,000 Zeny，等倉庫裡的藥草做出來賺得回來才買。false＝藥草照平常處理。在 each 寫了藥草或藥水怎麼處理，就照寫的。",
+          "type": "boolean"
         }
       },
       "type": "object"
@@ -2394,6 +2585,86 @@
               ],
               "default": null,
               "description": "一個最多出多少 Zeny，比這貴就不買。0＝不限制。沒寫＝home 那個城的賣價，最多貴到 items 的 max_price_pct。"
+            }
+          },
+          "type": "object"
+        }
+      ]
+    },
+    "EdenQuests": {
+      "anyOf": [
+        {
+          "type": "boolean"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "enabled": {
+              "default": false,
+              "description": "true＝自己做伊甸園的任務。其他幾項都不改時，可以直接寫 eden_quests: true 或 false。",
+              "type": "boolean"
+            },
+            "gear": {
+              "default": true,
+              "description": "上訓練課程，領伊甸園的制服、鞋子、披風、帽子和武器。每一階只做一次。",
+              "type": "boolean"
+            },
+            "lessons": {
+              "default": true,
+              "description": "做大廳裡的教學任務，拿經驗和小獎勵。只做一次。",
+              "type": "boolean"
+            },
+            "boards": {
+              "default": "worth",
+              "description": "看板和每日的討伐、收集、運送。worth＝比自己打怪划算才接，門檻用 exp_quests 那幾項；all＝等級符合又打得過的都做，每個一天一次，不管划不划算；off＝不接。",
+              "enum": [
+                "worth",
+                "all",
+                "off"
+              ],
+              "type": "string"
+            },
+            "enchant": {
+              "default": false,
+              "description": "領過高階訓練的裝備以後，每天打鐵板換一次防具附魔，直到三件都附好。沒有經驗，附到什麼是隨機的。",
+              "type": "boolean"
+            },
+            "from_zeny": {
+              "default": 3000,
+              "description": "可用的錢加上要賣的東西有這麼多才出發。藥水和車錢要自己出。",
+              "minimum": 0,
+              "type": "integer"
+            },
+            "max_min": {
+              "default": 120,
+              "description": "一個課程或教學最多連續做幾分鐘，超過就先回去練功，過 try_again_hours 再做。",
+              "maximum": 600,
+              "minimum": 10,
+              "type": "integer"
+            },
+            "max_deaths": {
+              "default": 3,
+              "description": "同一個課程倒下幾次就先放著，升 3 級以後再試。",
+              "maximum": 20,
+              "minimum": 1,
+              "type": "integer"
+            },
+            "try_again_hours": {
+              "default": 6,
+              "description": "沒做成的課程，幾小時後才再試。",
+              "maximum": 168,
+              "minimum": 0,
+              "type": "number"
+            },
+            "never": {
+              "default": [
+                "高階訓練 拉赫冰穴"
+              ],
+              "description": "不要做的任務，寫名稱，例如 [運送蜂蜜]。有哪些看「範本」的「伊甸園任務.txt」。預設不上冰穴那一門，因為要收的冰塊很難掉，等 100 級上異界那一門就好；要上就寫 []。",
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
             }
           },
           "type": "object"
@@ -2760,6 +3031,25 @@
           "description": "true＝自動換裝和買裝。背包裡比身上好、現在能穿的就換上，等級還沒到的先存倉庫；補給買完還有多的錢，就在 home 那個城買一件明顯比較好的來穿。身上有插卡、附加能力的不換。equip_rules 寫了哪隻手，或這裡寫了那件裝備怎麼處理，就照寫的，不自動換。要買裝得開 town_service。",
           "type": "boolean"
         },
+        "goals": {
+          "default": true,
+          "description": "true＝照職業的裝備清單準備：每個等級想要哪一件、怎麼拿，ro-agent 先寫好了，會去別的城買、去掉它的怪那裡打、上伊甸園的課程領。清單上的那一件優先於自己比較出來的，你插了卡、附了能力或在設定裡點名的裝備還是不動。職業還沒有清單，或看不出要轉哪一個四轉時，和 false 一樣。",
+          "type": "boolean"
+        },
+        "goal_max_hours": {
+          "default": 4,
+          "description": "為了清單上的一件裝備，最多打幾小時，照 server_features.drop_rate 估。估起來更久的不去打，打了這麼久還沒掉就先回去練功，升 5 級再試。0＝不專程去打。",
+          "maximum": 100,
+          "minimum": 0,
+          "type": "number"
+        },
+        "goal_max_hours_third": {
+          "default": 80,
+          "description": "Base 100 以後改用這個上限，意思和 goal_max_hours 一樣。三轉以後練一級要很久，一把武器會用上幾十級，多打幾十小時還是划算；那邊的怪也照樣給經驗。0＝三轉以後不專程去打。",
+          "maximum": 300,
+          "minimum": 0,
+          "type": "number"
+        },
         "zeny_pct": {
           "default": 50,
           "description": "買裝備最多花掉多出來的錢的百分之幾，只寫數字。0＝只換撿到的，不買。多出來的錢＝身上的錢，扣掉保留金、再補一趟補給、修理和轉職任務要用的。還在存轉職的錢時，明顯比較好的武器也會買，但價錢要賺得回來。那個部位什麼都沒穿時，不先扣下一趟補給的錢；攻擊力差很多的武器，和試煉前要換的裝備，不受這個比例限制。",
@@ -3022,7 +3312,7 @@
               100
             ],
             "take_all_below_pct": 30,
-            "leave_below_zeny": 500,
+            "leave_below_zeny": 0,
             "last_slot_zeny": 2000,
             "by_worth": false
           },
@@ -3144,6 +3434,9 @@
           "$ref": "#/$defs/GearCare",
           "default": {
             "enabled": false,
+            "goals": true,
+            "goal_max_hours": 4.0,
+            "goal_max_hours_third": 80.0,
             "zeny_pct": 50,
             "per_trip": 1,
             "better_weapon_pct": 20,
@@ -3155,6 +3448,39 @@
             "effect_points": 20
           },
           "description": "自動換裝和買裝。"
+        },
+        "craft": {
+          "$ref": "#/$defs/Craft",
+          "default": {
+            "npc": true,
+            "forge": true,
+            "max_zeny": 1000000,
+            "brew": true
+          },
+          "description": "請 NPC 做或自己打造裝備清單上的東西，和自己做藥水。"
+        },
+        "refine": {
+          "$ref": "#/$defs/RefineCare",
+          "default": {
+            "enabled": false,
+            "weapon": "safe",
+            "armour": "safe",
+            "beyond_safe": "never",
+            "zeny_pct": 50,
+            "tries_per_trip": 20,
+            "pays_back_hours": 10.0
+          },
+          "description": "自動精煉武器和防具。"
+        },
+        "cards": {
+          "$ref": "#/$defs/CardCare",
+          "default": {
+            "enabled": false,
+            "prefer": [],
+            "never": [],
+            "points": 15
+          },
+          "description": "自動把卡片插進裝備。"
         },
         "cart": {
           "$ref": "#/$defs/Cart",
@@ -3192,7 +3518,7 @@
         },
         "sell_others_below_zeny": {
           "default": 0,
-          "description": "回城時身上的 Zeny 少於這個數，那一趟就把沒列出的普通材料也賣掉，不存倉。0＝不這樣做。寶石也賣，倉庫裡的寶石會領出來賣。礦石、精煉用的金屬照樣存倉。",
+          "description": "回城時身上的 Zeny 少於這個數，那一趟就把沒列出的普通材料也賣掉，不存倉。0＝不這樣做。寶石也賣，倉庫裡的寶石會領出來賣；想留就在 each 寫 \"@寶石\": store。礦石、精煉用的金屬照樣存倉。",
           "minimum": 0,
           "type": "integer"
         },
@@ -3248,7 +3574,7 @@
         },
         "at_job_level": {
           "default": 0,
-          "description": "Job 等級到了才去轉。0＝自動：一轉 10，二轉、轉生和進階二轉 50，三轉和四轉 70。練滿再轉，技能點才不會少。一轉至少 10。",
+          "description": "Job 等級到了才去轉。0＝自動：一轉 10，二轉、轉生和進階二轉 50，三轉和四轉 70。練滿再轉，技能點才不會少。比公會要求的低，或比前一個職業的最高等級高，開始前就會說寫錯。",
           "maximum": 99,
           "minimum": 0,
           "type": "integer"
@@ -3334,6 +3660,13 @@
           "minimum": 0,
           "type": "integer"
         },
+        "boss_drink_below": {
+          "default": 75,
+          "description": "去找任務指定的王和打牠的時候，HP 低於百分之幾就喝有用的補血藥水。recovery_items 寫得比較高就照那邊的，0 是都照那邊的。",
+          "maximum": 95,
+          "minimum": 0,
+          "type": "integer"
+        },
         "wait_for_wing_min": {
           "default": 30,
           "description": "〔微調〕買不起回程的蝴蝶翅膀時，先打怪存錢，最多存幾分鐘就出發。去轉第一次職業時只等它的六分之一。",
@@ -3343,10 +3676,15 @@
         },
         "next_place_min": {
           "default": 15,
-          "description": "〔微調〕在一個地方幾分鐘都沒有收集到任務要的東西，就換下一個地方。",
+          "description": "〔微調〕在一個地方幾分鐘都沒有收集到任務要的東西，就換下一個地方。過了三倍的時間，要打的怪一隻都沒打到，就先放下轉職任務回去練功，晚一點再試。",
           "maximum": 120,
           "minimum": 1,
           "type": "integer"
+        },
+        "learn_skills": {
+          "default": true,
+          "description": "true＝有任務才教的技能，錢和等級夠了就自己去學。目前是商人系的大聲吶喊（攻擊多一成半，珍珠要花 32,000 到 42,000 Zeny）。打算轉生、快到等級的不去，轉生後會白送。製作箭矢看 items.craft_arrows。",
+          "type": "boolean"
         }
       },
       "type": "object"
@@ -3363,10 +3701,17 @@
         },
         "deaths_on_my_map": {
           "default": 3,
-          "description": "地圖是自己在 route 指定的時候，一小時內死幾次才先去別的地方。0＝死了也不換。",
+          "description": "地圖是自己在 route 指定的時候，一小時內死幾次才先去別的地方。0＝死了也不換。route 寫成 { map: 地圖, aim: 練功 } 時不會去別的地方，死這麼多次就停下來。",
           "maximum": 20,
           "minimum": 0,
           "type": "integer"
+        },
+        "most_deaths_an_hour": {
+          "default": 2.0,
+          "description": "照角色現在的 HP、防禦和迴避，估計一小時會死超過幾次的地圖就先不去，改去前一張。自己在 route 指定的地圖不看這個。0＝不估計，死了才換。",
+          "maximum": 20,
+          "minimum": 0,
+          "type": "number"
         },
         "potions_last_min": {
           "default": 8,
@@ -3384,14 +3729,14 @@
         },
         "levels_before_return": {
           "default": 3,
-          "description": "太難而離開的地圖，要升幾級才再去。第一次 1 級，每失敗一次多 1 級，最多到這個數。因為虧錢離開的，一次就到這個數。",
+          "description": "太難而離開的地圖，要升幾級才再去。第一次 1 級，每失敗一次多 1 級，最多到這個數。因為虧錢離開的，一次就到這個數。Base 滿級後改看 try_again_min。",
           "maximum": 10,
           "minimum": 1,
           "type": "integer"
         },
         "try_again_min": {
           "default": 240,
-          "description": "自己指定的地圖，離開幾分鐘後可以再試，不用等升級，但是錢要夠（when_poor 的 until_zeny）。每失敗一次多等一輪。",
+          "description": "自己指定的地圖，離開幾分鐘後可以再試，不用等升級，但是錢要夠（when_poor 的 until_zeny）。每失敗一次多等一輪。Base 滿級後不會再升級，每張地圖都只等這段時間。",
           "maximum": 1440,
           "minimum": 1,
           "type": "integer"
@@ -3529,7 +3874,7 @@
         },
         "respect_other_parties": {
           "default": true,
-          "description": "true＝不搶別人正在打的怪。",
+          "description": "〔舊寫法〕請改用 kill_steal，意思相反。true＝不搶別人正在打的怪。",
           "type": "boolean"
         },
         "allow_target_switch": {
@@ -3858,9 +4203,32 @@
             }
           ],
           "default": null,
-          "description": "機甲 HP 低於這個值就用修復。背包要有修復工具組，以及對應等級的補血丹 A、B 或 C。"
+          "description": "機甲 HP 低於這個值就用修復。背包要有修復工具組，以及和修復技能等級相配的補血丹。"
         }
       },
+      "type": "object"
+    },
+    "OneMap": {
+      "additionalProperties": false,
+      "properties": {
+        "map": {
+          "description": "地圖代號或名稱，例如 pay_dun00。遊戲裡打 /where 看得到代號。",
+          "minLength": 1,
+          "type": "string"
+        },
+        "aim": {
+          "default": "練功",
+          "description": "練功＝打經驗多的怪，打寶＝打掉的東西值錢的怪，撿到的能賣就賣。",
+          "enum": [
+            "練功",
+            "打寶"
+          ],
+          "type": "string"
+        }
+      },
+      "required": [
+        "map"
+      ],
       "type": "object"
     },
     "Party": {
@@ -3967,7 +4335,7 @@
         },
         "no_kill_sec": {
           "default": 75,
-          "description": "〔微調〕整隊打了幾秒都沒有得到經驗，隊長就帶大家換簡單一點的地圖。",
+          "description": "〔微調〕整隊打了幾秒，沒有得到經驗，也沒有打倒怪，隊長就帶大家換簡單一點的地圖。",
           "maximum": 600,
           "minimum": 10,
           "type": "integer"
@@ -4135,8 +4503,8 @@
           "type": "integer"
         },
         "leave_below_zeny": {
-          "default": 500,
-          "description": "by_worth 開著時，總共賣不到多少錢的，錢多的人不停下來撿。門檻是身上的錢的兩萬分之一，最多到這個數。",
+          "default": 0,
+          "description": "by_worth 開著時，錢多了就不撿便宜的：總共賣不到身上的錢兩萬分之一的留在地上，這個門檻最多到這裡寫的數。0＝不看身上有多少錢。",
           "minimum": 0,
           "type": "integer"
         },
@@ -4385,7 +4753,7 @@
         },
         "when_status_missing": {
           "default": [],
-          "description": "身上沒有這些狀態才用，常用來補 Buff。",
+          "description": "身上沒有這些狀態才用，常用來補輔助狀態。",
           "items": {
             "anyOf": [
               {
@@ -4460,6 +4828,78 @@
       "required": [
         "item"
       ],
+      "type": "object"
+    },
+    "RefineCare": {
+      "additionalProperties": false,
+      "properties": {
+        "enabled": {
+          "default": false,
+          "description": "true＝自動精煉身上的武器和防具。補給、存倉、買裝備都辦完，還有多的錢時才做，材料先用背包和倉庫裡的，一、二級武器用的強化武器金屬會去買，神之金屬原石和鋁原石會拿去換。home 那個城要有精煉師：普隆德拉、斐揚、艾爾貝塔、朱諾、艾音布羅克、里希塔樂鎮。你鎖定的、在 each 寫了怎麼處理的裝備不精煉。",
+          "type": "boolean"
+        },
+        "weapon": {
+          "anyOf": [
+            {
+              "const": "safe",
+              "type": "string"
+            },
+            {
+              "maximum": 20,
+              "minimum": 0,
+              "type": "integer"
+            }
+          ],
+          "default": "safe",
+          "description": "武器精煉到幾。safe＝到安全值：一級武器 +7、二級 +6、三級 +5、四級 +4、五級 +3，不會失敗。寫數字就是到那裡，超過安全值的部分要看 beyond_safe。0＝武器不精煉。"
+        },
+        "armour": {
+          "anyOf": [
+            {
+              "const": "safe",
+              "type": "string"
+            },
+            {
+              "maximum": 20,
+              "minimum": 0,
+              "type": "integer"
+            }
+          ],
+          "default": "safe",
+          "description": "防具精煉到幾，盾牌、頭飾、披肩和鞋子都算。safe＝到安全值：一般是 +4，防具等級 2 的是 +3。寫數字的意思和 weapon 相同。0＝防具不精煉。"
+        },
+        "beyond_safe": {
+          "default": "never",
+          "description": "要不要衝過安全值。never＝不衝。no_break＝只用不會讓裝備消失的方法：鐵匠的祝福，或失敗只降級的材料，身上要有才行。if_it_pays＝先算平均要花多少錢、多久賺得回來，划算才衝，可能會爆；武器要有備用的，或店裡買得到同一把，才會去衝。",
+          "enum": [
+            "never",
+            "no_break",
+            "if_it_pays"
+          ],
+          "type": "string"
+        },
+        "zeny_pct": {
+          "default": 50,
+          "description": "一趟最多花掉多出來的錢的百分之幾，只寫數字。多出來的錢的算法和 gear.zeny_pct 一樣：保留金、下一趟補給、修理和轉職要用的先扣掉。",
+          "maximum": 100,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "tries_per_trip": {
+          "default": 20,
+          "description": "回城一趟最多精煉幾次。一次大約 3 秒。",
+          "maximum": 100,
+          "minimum": 1,
+          "type": "integer"
+        },
+        "pays_back_hours": {
+          "default": 10,
+          "description": "〔微調〕beyond_safe 是 if_it_pays 時，多打的怪和省下的藥水要在幾小時內賺回花掉的錢，才去衝。",
+          "exclusiveMinimum": 0,
+          "maximum": 1000,
+          "type": "number"
+        }
+      },
       "type": "object"
     },
     "RouteMap": {
@@ -4588,6 +5028,13 @@
           "default": false,
           "description": "true＝確認南門有免費傳送師。",
           "type": "boolean"
+        },
+        "drop_rate": {
+          "default": 1,
+          "description": "伺服器的掉寶倍率，1 是原廠。只用來估打一件裝備要多久，估太久就不去；寫錯不會影響撿東西。",
+          "exclusiveMinimum": 0,
+          "maximum": 10000,
+          "type": "number"
         },
         "novice_academy": {
           "default": false,
@@ -4950,7 +5397,7 @@
         },
         "when_status_missing": {
           "default": [],
-          "description": "身上沒有這些狀態才用，常用來補 Buff。",
+          "description": "身上沒有這些狀態才用，常用來補輔助狀態。",
           "items": {
             "anyOf": [
               {
@@ -5030,7 +5477,7 @@
         },
         "monsters": {
           "default": [],
-          "description": "只對這些怪用。",
+          "description": "只對這些怪用。寫在 buffs 裡，是這些怪正在打你才用。",
           "items": {
             "anyOf": [
               {
@@ -5237,7 +5684,7 @@
               "type": "string"
             }
           ],
-          "description": "技能名稱、Aegis 符號或編號，例如 二連矢、AC_DOUBLE、46。還沒學會就自動略過。"
+          "description": "技能名稱、英文代號或編號，例如 二連矢、AC_DOUBLE、46。還沒學會就自動略過。"
         },
         "level": {
           "anyOf": [
@@ -5256,6 +5703,32 @@
           "default": false,
           "description": "true＝用目前學到的最高等級。",
           "type": "boolean"
+        },
+        "learned_at_least": {
+          "anyOf": [
+            {
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "學到第幾級以後才用。剛學會的招常常比練滿的舊招弱，例如致命威脅 1 級時還不如背刺。"
+        },
+        "base_level_at_least": {
+          "anyOf": [
+            {
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "角色 Base 等級到這裡以後才用。給傷害跟著 Base 等級長的招用，等級低時舊招比較省 SP。"
         }
       },
       "required": [
@@ -5465,7 +5938,7 @@
             }
           ],
           "default": null,
-          "description": "一下受到超過這麼多傷害就瞬移。寫 30% 是最大 HP 的三成，寫 1500 是固定的傷害。"
+          "description": "一下受到超過這麼多傷害就瞬移。寫 30% 是最大 HP 的三成，寫 1500 是固定的傷害。初學者死了不扣經驗，身上還有補品時不照這一條。"
         },
         "on_deadly_blow": {
           "default": false,
@@ -5867,7 +6340,7 @@
     },
     "deny": {
       "default": [],
-      "description": "不准 ro-agent 做的事，例如 [建立角色, 分配素質點數]。沒寫的都准。",
+      "description": "不准 ro-agent 做的事，例如 [建立角色, 分配素質點數]。沒寫的都准。最外層和方案裡都有寫時，兩邊寫的都不准。",
       "items": {
         "type": "string"
       },
@@ -5927,6 +6400,7 @@
         "auto_ammo": [],
         "ammo_optional": false,
         "basic_attack_fallback": true,
+        "sit_for_skills": [],
         "kite_pause_sec": 1.0,
         "cornered_sec": 10.0
       },
@@ -5934,7 +6408,7 @@
     },
     "buffs": {
       "default": [],
-      "description": "自動補的 Buff、姿態與蓄氣，由上往下檢查。",
+      "description": "自動補的輔助狀態、姿態與蓄氣，由上往下檢查。",
       "items": {
         "$ref": "#/$defs/SkillRule"
       },
@@ -6013,7 +6487,7 @@
         "create_if_missing": false,
         "preferred_slot": 0,
         "race": "human",
-        "sex": "male",
+        "sex": "auto",
         "hair_style": 1,
         "hair_color": 0
       },
@@ -6042,6 +6516,11 @@
         "$ref": "#/$defs/Break"
       },
       "type": "array"
+    },
+    "kill_steal": {
+      "default": false,
+      "description": "要不要搶怪。true＝搶：別人正在打的怪、已經受傷的怪都打。false＝不搶：別人正在打的不打，受了傷又沒看到是誰打的也不打，除非牠先打你。同隊的人打的不算別人的。",
+      "type": "boolean"
     },
     "lock_map": {
       "$ref": "#/$defs/LockMap",
@@ -6162,6 +6641,7 @@
       "default": {
         "deaths": 1,
         "deaths_on_my_map": 3,
+        "most_deaths_an_hour": 2.0,
         "potions_last_min": 8,
         "money_lasts_min": 180,
         "levels_before_return": 3,
@@ -6305,7 +6785,7 @@
     },
     "route": {
       "default": "",
-      "description": "去哪裡練。自動＝照職業、流派和等級走單人路線，升級後自己換地圖；組隊＝走組隊路線；路線的名字＝走那一條；一張地圖，例如 pay_fild02＝一直待在那裡打怪、回城、再去打；好幾張地圖，例如 [pay_fild02, mjolnir_08]＝由低到高，等級到了就換下一張。有哪些路線和地圖見「範本」的「練功路線.txt」。會一起選好打法、要打的怪、藥水、彈藥和補給的城，方案裡自己寫的優先。不能和 lock_map 的 map 一起寫。空白＝不用。",
+      "description": "去哪裡練。自動＝照職業、流派和等級走單人路線，升級後自己換地圖；組隊＝走組隊路線；單地圖練功＝自己挑一張現在最適合練等的地圖，等級過了才換；單地圖打寶＝自己挑一張現在最賺錢的，不轉職、不接任務；{ map: pay_dun00, aim: 打寶 }＝一直待在這張，aim 寫 練功 或 打寶，一小時內倒下太多次會停下來告訴你；路線的名字＝走那一條；一張地圖，例如 pay_fild02＝一直待在那裡打怪、回城、再去打；好幾張地圖，例如 [pay_fild02, mjolnir_08]＝由低到高，等級到了就換下一張。有哪些路線和地圖見「範本」的「練功路線.txt」。會一起選好打法、要打的怪、藥水、彈藥和補給的城，方案裡自己寫的優先。不能和 lock_map 的 map 一起寫。空白＝不用。",
       "oneOf": [
         {
           "type": "string"
@@ -6323,6 +6803,9 @@
             ]
           },
           "type": "array"
+        },
+        {
+          "$ref": "#/$defs/OneMap"
         }
       ]
     },
@@ -6341,6 +6824,24 @@
       },
       "description": "順路接可以重複做的討伐任務，經驗比單純打怪多。等級符合、算上來回的路程還是划算才去接，打完自己交，隔天再接。只有一個人練的時候做；自己指定練功地圖時，只接怪就在那張地圖上的。"
     },
+    "eden_quests": {
+      "$ref": "#/$defs/EdenQuests",
+      "default": {
+        "enabled": false,
+        "gear": true,
+        "lessons": true,
+        "boards": "worth",
+        "enchant": false,
+        "from_zeny": 3000,
+        "max_min": 120,
+        "max_deaths": 3,
+        "try_again_hours": 6.0,
+        "never": [
+          "高階訓練 拉赫冰穴"
+        ]
+      },
+      "description": "伊甸園的任務：訓練課程（送裝備）、教學、看板和每日討伐。只有一個人練的時候做，沒有標誌會先加入。"
+    },
     "job_quests": {
       "$ref": "#/$defs/JobQuests",
       "default": {
@@ -6350,8 +6851,10 @@
         "trial_potions": 10,
         "boss_potions": 30,
         "boss_wings": 200,
+        "boss_drink_below": 75,
         "wait_for_wing_min": 30,
-        "next_place_min": 15
+        "next_place_min": 15,
+        "learn_skills": true
       },
       "description": "打轉職任務的試煉和王。要轉什麼職業寫在 job_change。"
     },
@@ -6369,6 +6872,7 @@
       "default": {
         "auto_loot": "unknown",
         "tw_warper": false,
+        "drop_rate": 1.0,
         "novice_academy": false
       },
       "description": "這個伺服器有哪些功能。"
@@ -6410,7 +6914,7 @@
           "by_worth": false,
           "default": "normal",
           "last_slot_zeny": 2000,
-          "leave_below_zeny": 500,
+          "leave_below_zeny": 0,
           "priority_categories": [],
           "priority_items": [],
           "skip_items": [],
@@ -6470,10 +6974,34 @@
           "effect_points": 20,
           "enabled": false,
           "fetch_weapon_times": 2.0,
+          "goal_max_hours": 4.0,
+          "goal_max_hours_third": 80.0,
+          "goals": true,
           "other_towns_from_level": 40,
           "per_trip": 1,
           "save_for_better_pct": 50,
           "zeny_pct": 50
+        },
+        "craft": {
+          "brew": true,
+          "forge": true,
+          "max_zeny": 1000000,
+          "npc": true
+        },
+        "refine": {
+          "armour": "safe",
+          "beyond_safe": "never",
+          "enabled": false,
+          "pays_back_hours": 10.0,
+          "tries_per_trip": 20,
+          "weapon": "safe",
+          "zeny_pct": 50
+        },
+        "cards": {
+          "enabled": false,
+          "never": [],
+          "points": 15,
+          "prefer": []
         },
         "cart": {
           "enabled": false,

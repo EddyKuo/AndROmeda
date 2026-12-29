@@ -13,13 +13,16 @@ from typing import TYPE_CHECKING, Any, Protocol
 
 from ro_agent.behavior.login import LoginCall, LoginDriver, LoginStop
 from ro_agent.config.compare import name_differences
+from ro_agent.config.needs import permissions_for
 from ro_agent.config.profile import LoadedProfile
-from ro_agent.config.validate import permissions_for
 from ro_agent.engine import events
 from ro_agent.engine.clock import Clock
 from ro_agent.engine.ports import Command, CommandKind, ControllerPort
 from ro_agent.engine.types import Frame, Mode, RunState
 from ro_agent.engine.view import DashboardView, LiveStatus, LogLine
+from ro_agent.rules import map_names
+from ro_agent.rules.error_words import fault_text
+from ro_agent.rules.names import visible
 from ro_agent.telemetry.recorder import RecordingStatus
 from ro_agent.telemetry.stats_store import Stats, StatsError
 from ro_agent.telemetry.trips import TripRecorder
@@ -80,6 +83,8 @@ class LiveParts:
     waiting: Callable[[], str | None] = lambda: None
     # Asks the game to let us in again.
     ask_in: Callable[[], None] = lambda: None
+    # Whom to play instead of the one that the settings name.
+    character: str | None = None
 
 
 @dataclass(slots=True)
@@ -106,10 +111,16 @@ class LiveController:
         self._log: deque[LogLine] = deque(maxlen=LOG_LINES)
         self._stats_problem: str | None = None
         self._waited_for: str | None = None
+        self._told_names = False
         self._trouble_told: str | None = None
         self._start_from = {RunState.READY}
         # As it was with the link still there: what goes on once we are back.
         self._was_running = False
+        # The last word of the player was to pause or stop. Doing it may take a step, and the link can break just then:
+        # it was not the link that stopped the play.
+        self._told_to_stop = False
+        # Who was played when the link broke; None before that.
+        self._ran_as: str | None = None
         # At the last sight of the game: it played, or was about to by itself.
         self._wanted = False
         self._ended = self._closed = False
@@ -130,7 +141,9 @@ class LiveController:
         self._tell_waiting()
         if more:
             view = self._inner.view()
-            self._wanted = self._auto_start or view.run_state is RunState.RUNNING or view.coming_back
+            # With the link away the controller has only paused. How it was before counts then, or what was asked since.
+            away = self._parts.waiting() is not None and self._was_running
+            self._wanted = away or self._auto_start or view.run_state is RunState.RUNNING or view.coming_back
         profile = self._parts.trips.profile_now
         if profile is not None and (self._about is None or self._about.profile is not profile):
             self._about = _About(profile)
@@ -147,8 +160,9 @@ class LiveController:
             # The player has said what they want; nothing is started behind their back after that.
             if command.kind in (CommandKind.START, CommandKind.PAUSE, CommandKind.STOP, CommandKind.QUIT):
                 self._auto_start = False
-                if self._parts.waiting() is not None:
-                    self._was_running = command.kind is CommandKind.START
+                self._told_to_stop = command.kind is not CommandKind.START
+                if self._parts.waiting() is not None or self._told_to_stop:
+                    self._was_running = not self._told_to_stop
             if command.kind is CommandKind.START and self._parts.waiting() is not None:
                 self._parts.ask_in()
         if command.kind in (CommandKind.PAUSE, CommandKind.STOP, CommandKind.QUIT):
@@ -244,12 +258,30 @@ class LiveController:
         self._login_text = f"{reason}。請在遊戲視窗自己登入"
         self._say("登入", reason)
 
+    def _not_ours(self, name: str | None) -> str | None:
+        """The character that the settings in use are for, when this is another one."""
+        if self._about is None or not name:
+            return None
+        who = self._about.profile.settings.config.character
+        wanted = self._parts.character or who.name
+        return wanted if wanted and name not in (wanted, *who.fallback_names) else None
+
     def _start_once(self, frame: Frame) -> None:
         if not self._auto_start:
             return
         if any(event.type == events.TAKEOVER for event in frame.events):
             self._auto_start = False
             self._say("狀態", "玩家自己操作，不自動開始")
+            return
+        if (wanted := self._not_ours(frame.self.name)) is not None:
+            # What a plan does with points and goods cannot be taken back.
+            self._auto_start = False
+            text = f"遊戲裡是「{frame.self.name}」，方案寫的是「{wanted}」，不自動開始。真的要用這個方案玩就按開始"
+            self._say("狀態", text)
+            return
+        if self._ran_as is not None and frame.self.name != self._ran_as:
+            # Nobody knows yet who that is, or it is another one: the controller has said so.
+            self._auto_start = frame.self.name is None
             return
         view = self._inner.view()
         # Changed since we asked: it runs, waits for the player's leave, or the leave was refused. Never ask that twice.
@@ -278,7 +310,10 @@ class LiveController:
                 self._auto_start, self._start_from = True, {RunState.READY, RunState.PAUSED}
                 self._asked_start_ms = self._start_seen = None
         if now is None:
-            self._was_running = self._inner.view().run_state is RunState.RUNNING
+            view = self._inner.view()
+            self._was_running = view.run_state is RunState.RUNNING and not self._told_to_stop
+            if self._was_running and view.self is not None and view.self.name:
+                self._ran_as = view.self.name
 
     async def _look_into(self, about: _About) -> None:
         def work() -> None:
@@ -286,8 +321,11 @@ class LiveController:
             about.differences = name_differences(about.profile)
 
         await asyncio.to_thread(work)
-        for text in about.differences:
-            self._say("設定", text)
+        # Once in a run: they are much the same for each plan, and the page of the settings has those of this one.
+        if about.differences and not self._told_names:
+            self._told_names = True
+            for text in about.differences:
+                self._say("設定", text)
 
     def _status(self, view: DashboardView) -> LiveStatus:
         frame, about, granted = self._frame, self._about, self._parts.link.granted
@@ -321,6 +359,10 @@ class LiveController:
         ours = [entry for entry in self._log if entry.at_ms >= first]
         return tuple(sorted((*log, *ours), key=lambda entry: entry.at_ms))[-LOG_LINES:]
 
+    def tell(self, category: str, text: str) -> None:
+        """For the parts of a live run that have no log of their own."""
+        self._say(category, text)
+
     def _say(self, category: str, text: str) -> None:
         self._log.append(LogLine(self._parts.clock.now_ms(), category, text))
 
@@ -334,20 +376,19 @@ class LiveController:
         self._tasks.discard(task)
         if not task.cancelled() and (error := task.exception()) is not None:
             # Without its text: it may hold what was sent.
-            self._say("錯誤", f"背景工作出錯（{type(error).__name__}）")
+            self._say("錯誤", f"背景工作出錯：{fault_text(error)}")
             self._stop_login("登入停止：內部錯誤")
 
 
 def _errand(frame: Frame) -> str | None:
     if frame.dialog is not None and frame.dialog.open:
-        return f"和「{frame.dialog.npc_name or '未知的 NPC'}」對話"
+        return f"和「{visible(frame.dialog.npc_name or '') or '沒有名字的 NPC'}」對話"
     if frame.shop is not None and frame.shop.open:
         return {"buy": "在商店購買", "sell": "在商店販售"}.get(frame.shop.mode or "", "在商店")
     if frame.storage is not None and frame.storage.open:
         return "在倉庫整理"
     if frame.nav is not None and frame.nav.active:
-        where = f"（{frame.nav.cell[0]}, {frame.nav.cell[1]}）" if frame.nav.cell else ""
-        return f"前往 {frame.nav.map or '未知的地圖'}{where}"
+        return f"前往{map_names.told(frame.nav.map, frame.nav.cell)}"
     return None
 
 

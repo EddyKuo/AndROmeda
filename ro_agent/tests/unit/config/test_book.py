@@ -2,17 +2,20 @@
 
 from __future__ import annotations
 
+from collections import Counter
 from pathlib import Path
+from typing import Any
 
 import pytest
 from settings_folders import PRESETS
 
 from ro_agent import home
-from ro_agent.config import book, book_edit
+from ro_agent.config import book, book_edit, loader
 from ro_agent.config.catalog import JsonCatalog
 from ro_agent.config.credentials import load_credentials
 from ro_agent.config.loader import DEFAULT_NAME, FileProfileLoader
 from ro_agent.config.profile import ConfigError, LoadedProfile
+from ro_agent.config.tree import to_data
 
 ALL = """# 我的設定
 start: 弓手
@@ -54,6 +57,12 @@ class Desk:
         with pytest.raises(ConfigError) as caught:
             self.load(text, name)
         return [str(problem) for problem in caught.value.problems]
+
+
+def parse(text: str) -> Any:
+    tree = book.parse_book(text.encode(), [])
+    assert tree is not None
+    return to_data(tree)
 
 
 @pytest.fixture
@@ -111,6 +120,13 @@ def test_a_mistake_is_told_with_its_line(desk: Desk, change: tuple[str, str], li
     assert any(f"{book.NAME} 第 {line} 行" in row and words in row for row in wrong), wrong
 
 
+def test_without_a_plan_only_what_holds_for_all_counts(desk: Desk) -> None:
+    text = 'plans:\n  甲: { deny: [攻擊], goal: { base_level: 25 }, account: { user: "x" } }\n'
+    assert desk.load(text, "甲").settings.config.goal.base_level == 25 and desk.load(text, "甲").denied
+    assert desk.load(text).settings.config.goal.base_level == 0 and not desk.load(text).denied
+    assert load_credentials(None, None, {}, book_file=desk.file).user is None
+
+
 def test_whose_account(desk: Desk) -> None:
     desk.file.write_text(ALL, encoding="utf-8-sig")
     assert load_credentials(None, "弓手", {}, book_file=desk.file).user == "tester"
@@ -161,6 +177,59 @@ def test_a_change_leaves_all_other_lines_alone() -> None:
     assert "tester" not in changed and "# 我的設定" in changed and "# 第一段" in changed
 
 
+LINE_BY_LINE = """\
+game_args:   # 開遊戲用的
+  - "--mute"      # 靜音
+  # 看得到畫面更新率
+  - --fps
+  - "--no-bgm"    # 不要音樂
+
+# ---------- 2. 帳號 ----------
+account: { user: "tester" }  # 我的
+"""
+
+
+@pytest.mark.parametrize(
+    ("args", "gone", "new"),
+    [
+        (["--mute", "--fps"], ['  - "--no-bgm"    # 不要音樂'], []),
+        (["--mute", "--fps", "--no-bgm", "--x"], [], ['  - "--x"']),
+        (["--a", "--mute", "--b"], ["  - --fps", '  - "--no-bgm"    # 不要音樂'], ['  - "--a"', '  - "--b"']),
+        (["--no-bgm", "--fps", "--mute"], [], []),
+        (["--b"], ['  - "--mute"      # 靜音', "  - --fps", '  - "--no-bgm"    # 不要音樂'], ['  - "--b"']),
+    ],
+)
+def test_a_list_with_a_line_for_each_keeps_its_comments(args: list[str], gone: list[str], new: list[str]) -> None:
+    changed = book_edit.put(LINE_BY_LINE, ("game_args",), args)
+    assert parse(changed)["game_args"] == args
+    before, after = Counter(LINE_BY_LINE.splitlines()), Counter(changed.splitlines())
+    assert sorted((before - after).elements()) == sorted(gone) and sorted((after - before).elements()) == sorted(new)
+
+
+def test_a_list_at_the_very_end_can_grow() -> None:
+    changed = book_edit.put("game_args:\n  - a  # 甲", ("game_args",), ["a", "b"])
+    assert changed == 'game_args:\n  - a  # 甲\n  - "b"\n'
+
+
+def test_an_emptied_list_is_told_so() -> None:
+    changed = book_edit.put(LINE_BY_LINE, ("game_args",), [])
+    assert parse(changed)["game_args"] == []
+    assert changed.startswith("game_args: []   # 開遊戲用的\n") and "# 看得到畫面更新率" in changed
+    assert "# ---------- 2. 帳號 ----------\naccount:" in changed
+
+
+@pytest.mark.parametrize(
+    "text",
+    [
+        "game_args: [\n  --mute,  # 靜音\n  --fps ]\n",
+        "game_args:\n  - >-  # 靜音\n    --mute\n  - --fps\n",
+    ],
+)
+def test_a_comment_that_would_get_lost_stops_the_change(text: str) -> None:
+    with pytest.raises(ConfigError, match="用記事本改"):
+        book_edit.put(text, ("game_args",), ["--fps"])
+
+
 def test_a_plan_is_added_as_a_chapter(desk: Desk) -> None:
     for text in (home.default_settings(), ALL, ALL + "\n# 給自己看的\nsafety: { retry_times: 3 }\n"):
         for name, body in home.templates(PRESETS).items():
@@ -176,6 +245,40 @@ def test_a_plan_is_added_as_a_chapter(desk: Desk) -> None:
     assert (lines.start, lines.stop) == (14, 19)
 
 
+NUMBERS = """\
+start: "007"
+goal: { base_level: 10 }
+plans:
+  "007":  # 甲
+    server: "10.0.0.5:7000"
+    account: { user: "other", password: "s3cret" }
+    goal: { base_level: 25, then: "010" }
+  010:
+    goal: { base_level: 40 }
+"""
+
+
+def test_a_plan_may_be_called_by_a_number(desk: Desk) -> None:
+    loader = desk.loader(NUMBERS)
+    assert loader.own_names() == ("007", "010")
+    # And by the number alone, which was the only name that worked before.
+    for name, level in (("007", 25), ("7", 25), ("010", 40), ("10", 40)):
+        assert loader.load(name).settings.config.goal.base_level == level
+        assert load_credentials(None, name, {}, book_file=desk.file).user == ("other" if level == 25 else None)
+    keys, _ = book.home_keys(book.read_whole(desk.file), "007")
+    assert keys.server == "10.0.0.5:7000"
+
+
+def test_the_menu_changes_a_plan_called_by_a_number() -> None:
+    changed = book_edit.put(NUMBERS, ("plans", "007", "server"), "x")
+    assert changed == NUMBERS.replace("10.0.0.5:7000", "x")
+    changed = book_edit.put(NUMBERS, ("plans", "007", "account", "user"), "new")
+    assert changed.count("007") == 2 and "other" not in changed and "# 甲" in changed
+    changed = book_edit.add_plan(NUMBERS, "008", "mode: active\n")
+    assert changed == NUMBERS + '\n  "008":\n    mode: active\n'
+    assert list(book_edit.plan_lines(changed, "010")) == [8, 9, 10] and len(book_edit.plan_lines(changed, "008")) == 2
+
+
 def test_the_examples_of_the_default_file_work_when_the_mark_is_taken_away(desk: Desk) -> None:
     head, mark, rest = home.default_settings().partition("# home: ")
     shown, _, tail = (mark + rest).partition("\n\n")
@@ -184,3 +287,31 @@ def test_the_examples_of_the_default_file_work_when_the_mark_is_taken_away(desk:
     config, items = profile.settings.config, profile.settings.items
     assert config.town_service.shop_npc == "payon 159 96" and items.supplies["箭矢"].buy_to == 1500
     assert "樹根" in items.sell_whitelist and config.mode == "active"
+
+
+CHAIN = """\
+plans:
+  甲: { job_change: [{ to: 弓箭手, then: 乙 }, { to: 獵人, then: 乙 }, { to: 詩人, from_job: 弓箭手, then: 丙 }] }
+  乙:
+    job_change: [{ to: 獵人, then: 丙 }, { to: 詩人, from_job: 弓箭手, then: 丙 }]
+    goal: { job_level: 40, then: 丙 }
+  丙: { goal: { job_level: 50 } }
+"""
+
+
+def test_a_plan_that_follows_in_several_places_is_read_once(desk: Desk, monkeypatch: pytest.MonkeyPatch) -> None:
+    read: list[str | None] = []
+    run = loader._Load.run
+
+    def counted(self: loader._Load) -> LoadedProfile:
+        read.append(self.name)
+        return run(self)
+
+    monkeypatch.setattr(loader._Load, "run", counted)
+    warnings = [w for w in desk.load(CHAIN, "甲").warnings if "只會觀察" in w.message]
+    assert sorted(map(str, read)) == ["丙", "乙", "甲"]
+    # What is wrong with one of them is still told at every place that names it, and a circle still found.
+    observed = CHAIN.replace("甲: {", "甲: { mode: active,").replace("乙:", "乙:\n    mode: observe")
+    assert not warnings
+    assert len([w for w in desk.load(observed, "甲").warnings if "「乙」" in w.message and "觀察" in w.message]) == 2
+    assert "換來換去" in desk.wrong(CHAIN.replace("job_level: 50", "job_level: 50, then: 乙"), "甲")[0]

@@ -41,8 +41,8 @@ int main(int argc, char** argv) {
         }
         discover(*options);
         if (options->sources.empty()) {
-            const char* message = "No resources: put the twRO GRF files in assets/twro/ (beside dist/) "
-                                  "or pass them on the command line.";
+            const char* message = "找不到遊戲資源：請把 twRO 的 GRF 檔放進 assets/twro/（和 dist/ 同一層），"
+                                  "或在命令列指定檔案位置。";
             std::cerr << "ro_client: " << message << '\n';
             SDL_ShowSimpleMessageBox(SDL_MESSAGEBOX_ERROR, "ro_client", message, nullptr);
             return 2;

@@ -14,7 +14,7 @@ from course_world import PLAN, PRESETS, CourseWorld, Run, person
 from ro_agent.behavior.job_quest import bare, ranger
 from ro_agent.behavior.job_quest.floor import Floor
 from ro_agent.behavior.job_quest.progress import within
-from ro_agent.behavior.job_quest.state import QuestMemory
+from ro_agent.behavior.job_quest.state import Course, QuestMemory
 from ro_agent.behavior.memory import Mend
 from ro_agent.behavior.planner import RulePlanner
 from ro_agent.config.job_quests import read
@@ -95,6 +95,8 @@ class RangerWorld(CourseWorld):
         self.shot = self.shot or (self.test == 1 and intent.kind is ActionKind.CAST_UNIT)
         if intent.kind in (ActionKind.UNEQUIP, ActionKind.COMPANION_ATTACK):
             return None
+        if intent.kind is ActionKind.USE_ITEM and self._storage_open:
+            return "NoEffect: the server refuses it"
         return super()._why_refused(intent)
 
     def _carry_out(self, kind: ActionKind, args: dict[str, JsonValue]) -> bool:
@@ -175,6 +177,9 @@ async def test_from_a_full_bag_to_the_new_job(tmp_path: Path) -> None:
     assert world.has(BOW) and world.has(ARROW)
     await run.until(lambda: any(quest.quest_id == 8256 for quest in world.quests))
     assert world.has_stored(BOW) == 1 and world.has(BOW) == 0
+    # Seen live: 200 cells with nothing on from where the warper sets us down, and dead of it. The ship lands
+    # beside him, and nobody drinks ten bottles there.
+    assert "烏龜島 -> 10000 Zeny" in world.said and not any("喝掉" in why for why in run.reasons)
     await run.until(run.changed)
     assert world.ended == ["passed"] and not world.wrong
     # The plant that reaches eight cells, from where it does not reach us; the one that does no harm is passed by.
@@ -219,6 +224,11 @@ async def test_after_a_death_a_few_potions_come_along(tmp_path: Path) -> None:
     planner = run.controller._planner
     assert isinstance(planner, RulePlanner)
     planner._memory.mend = Mend()
+    # It had flown off with too many before.
+    await run.until(lambda: planner._memory.quest.index is not None, 5)
+    planner._memory.quest.shed = True
+    await run.until(lambda: run.world.me.map == "tur_dun01")
+    assert run.world.has(504) >= 15
     await run.until(lambda: any(quest.quest_id == 8257 for quest in run.world.quests))
     assert run.world.has_stored(504) == 80 and not run.world.has(504)
 
@@ -256,6 +266,7 @@ def test_the_bottles_are_emptied_where_nobody_follows(monkeypatch: pytest.Monkey
     monkeypatch.setattr(bare, "_is_there", lambda s, step: there[0])
     monkeypatch.setattr(bare, "_drink", lambda s, potion, name: "drinks")
     monkeypatch.setattr(bare, "fly_off", lambda s, why, source: "flies")
+    monkeypatch.setattr(bare.travel, "close_windows", lambda s: None)
 
     def does(followers: int, bottles: int = 10) -> Any:
         potion.amount = bottles
@@ -286,7 +297,7 @@ def test_the_flytraps_beside_the_way_are_shot_from_where_nothing_reaches() -> No
     """Seen live: three times dead beside one of the two, 650 to 870 each 0.7 seconds."""
     steps = read(PRESETS)["遊俠"].steps
     room = next(room for step in steps for room in step.trial.get("rooms", ()) if room["test"] == "bombs")
-    floor, left = ranger._floor(room), {(x, y): far for _, x, y, far in room["plants"]}
+    floor, left = Floor.of(room["floor"]), {(x, y): far for _, x, y, far in room["plants"]}
     assert {(117, 22), (165, 48)} <= {tuple(cell) for cell in room["shoot"]}
     me: Cell = (116, 37)
     for x, y in room["shoot"]:
@@ -318,6 +329,24 @@ async def test_after_a_death_with_no_potion_left_anywhere_some_are_bought(tmp_pa
     planner._memory.mend = Mend()
     await run.until(lambda: any(quest.quest_id == 8255 for quest in run.world.quests))
     assert run.world.me.zeny < 20_000
+
+
+def test_a_blow_does_not_leave_her_standing_among_the_plants(monkeypatch: pytest.MonkeyPatch) -> None:
+    """Seen live: each blow ended the walk, its order stayed open for a second more, and she fell twice at (175, 66)."""
+    steps = read(PRESETS)["遊俠"].steps
+    room = next(room for step in steps for room in step.trial.get("rooms", ()) if room["test"] == "bombs")
+    monkeypatch.setattr(ranger.arena, "go", lambda s, cell, label, why: cell)
+    c, floor = Course(), Floor.of(room["floor"])
+
+    def walks(now: int, me: Cell, *, moving: bool) -> bool:
+        s = SimpleNamespace(now=now, me=SimpleNamespace(cell=me, moving=moving), waiting=lambda *kinds: "open")
+        out = ranger._run(cast(Any, s), c, floor, me, (180, 78), 0, "遊俠", "帶著文件往前跑")
+        return isinstance(out, tuple)
+
+    assert walks(1_000, (163, 47), moving=False)
+    assert not walks(1_100, (164, 47), moving=True) and not walks(1_300, (165, 48), moving=False)
+    assert not walks(1_400, (165, 48), moving=False) and walks(1_600, (165, 48), moving=False)
+    assert not walks(1_700, (165, 48), moving=False) and walks(1_900, (165, 48), moving=False)
 
 
 def test_a_shot_goes_only_where_the_server_draws_its_line() -> None:

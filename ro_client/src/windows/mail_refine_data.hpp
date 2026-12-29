@@ -92,6 +92,7 @@ struct MailItem {
     std::uint8_t type = 0, refine = 0, grade = 0;
     bool identified = true, damaged = false;
     std::array<std::uint32_t, 4> cards{};
+    ro::protocol::ItemOptions options{};
 };
 
 struct OpenedMail {
@@ -162,6 +163,8 @@ public:
     void refine(std::uint16_t index, std::uint32_t material, std::uint8_t blessing);
     void refine_close();
     void refine_clear_item(); // the item was taken out of the window (onRemoveItem)
+    // The server has ended it by itself (a map change): gone without a word to it.
+    void refine_drop();
 
     std::vector<ro::protocol::Bytes> take_outbox() { return std::exchange(outbox_, {}); }
     struct Notice {
@@ -186,6 +189,7 @@ public:
     std::optional<std::uint8_t> sent_result;
     RefineState refine_state;
     unsigned refine_version = 0;
+    unsigned refine_lists = 0; // every material list of this session, over all openings
 
     // Text of a notice: roBrowserLegacy takes it from msgstringtable line id
     // (named by its MSI_ key in twRO's data/msgstringtable.csv). Those lines

@@ -59,7 +59,7 @@ public static class NinjaGunHooks
         RebellionSkills.Derived(sc, s);
     }
 
-    public static int Batk(StatusChanges sc) => sc.Empty ? 0 : GunslingerSkills.Batk(sc) + KagerouOboroSkills.Batk(sc);
+    public static int Batk(StatusChanges sc) => sc.Empty ? 0 : KagerouOboroSkills.Batk(sc);
 
     public static int Watk(StatusChanges sc) => sc.Empty ? 0 : RebellionSkills.Watk(sc);
 

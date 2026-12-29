@@ -75,7 +75,7 @@ class OwnConditions(Moment):
         default=[],
         description="身上有清單裡任一種狀態才用，例如 [中毒, 沉默]。",
     )
-    when_status_missing: list[StatusRef] = Field(default=[], description="身上沒有這些狀態才用，常用來補 Buff。")
+    when_status_missing: list[StatusRef] = Field(default=[], description="身上沒有這些狀態才用，常用來補輔助狀態。")
 
 
 class Conditions(OwnConditions):
@@ -85,7 +85,7 @@ class Conditions(OwnConditions):
     min_sp_after: Amount | None = Field(default=None, description="扣掉這次消耗後，SP 至少要剩這麼多。")
     min_ap_after: Amount | None = Field(default=None, description="扣掉這次消耗後，AP 至少要剩這麼多。")
     min_safe_hits: Count | None = Field(default=None, description="至少會打中幾隻可以打的怪，而且不會波及禁打的怪。")
-    monsters: list[MonsterRef] = Field(default=[], description="只對這些怪用。")
+    monsters: list[MonsterRef] = Field(default=[], description="只對這些怪用。寫在 buffs 裡，是這些怪正在打你才用。")
     not_monsters: list[MonsterRef] = Field(default=[], description="不對這些怪用。")
     target_elements: list[Element] = Field(default=[], description="只對這些屬性的目標用。屬性未知時不用。")
     target_races: list[Race] = Field(default=[], description="只對這些種族的目標用。")
@@ -111,13 +111,21 @@ class Conditions(OwnConditions):
 
 class SkillRule(Conditions):
     skill: SkillRef = Field(
-        description="技能名稱、Aegis 符號或編號，例如 二連矢、AC_DOUBLE、46。還沒學會就自動略過。",
+        description="技能名稱、英文代號或編號，例如 二連矢、AC_DOUBLE、46。還沒學會就自動略過。",
     )
     level: Annotated[int, Field(ge=1)] | None = Field(
         default=None,
         description="固定用第幾級。要用學到的最高級請改寫 use_learned_max。",
     )
     use_learned_max: bool = Field(default=False, description="true＝用目前學到的最高等級。")
+    learned_at_least: Annotated[int, Field(ge=1)] | None = Field(
+        default=None,
+        description="學到第幾級以後才用。剛學會的招常常比練滿的舊招弱，例如致命威脅 1 級時還不如背刺。",
+    )
+    base_level_at_least: Annotated[int, Field(ge=1)] | None = Field(
+        default=None,
+        description="角色 Base 等級到這裡以後才用。給傷害跟著 Base 等級長的招用，等級低時舊招比較省 SP。",
+    )
 
 
 class ComboRule(SkillRule):
@@ -145,6 +153,10 @@ class Combat(Model):
         description="true＝彈藥用完或裝不上也繼續打，只有要用彈藥的招放不出來。false＝回城補給，沒有設定回城就暫停。",
     )
     basic_attack_fallback: bool = Field(default=True, description="true＝沒有技能可用時改用普攻。")
+    sit_for_skills: list[SkillRef] = Field(
+        default=[],
+        description="學會這裡的任何一招以後，SP 低就坐下回，不靠普攻頂著；被打時還是會普攻。給靠法術打怪的職業。",
+    )
     kite_pause_sec: Annotated[float, Field(ge=0.2, le=5)] = Field(
         default=1, description="〔微調〕後退一步後，幾秒內先攻擊，不再退。"
     )
@@ -179,7 +191,7 @@ class MountAndMech(Model):
     )
     auto_repair_below: Amount | None = Field(
         default=None,
-        description="機甲 HP 低於這個值就用修復。背包要有修復工具組，以及對應等級的補血丹 A、B 或 C。",
+        description="機甲 HP 低於這個值就用修復。背包要有修復工具組，以及和修復技能等級相配的補血丹。",
     )
 
 
@@ -189,7 +201,7 @@ class JobFile(Model):
         description="先引入的同類檔案，例如 [jobs/我的基礎.yaml]。這個檔案寫的會蓋過它們。",
     )
     combat: Combat = Field(default=Combat(), description="走位、距離、普攻與彈藥。")
-    buffs: list[SkillRule] = Field(default=[], description="自動補的 Buff、姿態與蓄氣，由上往下檢查。")
+    buffs: list[SkillRule] = Field(default=[], description="自動補的輔助狀態、姿態與蓄氣，由上往下檢查。")
     status_cure_skills: list[SkillRule] = Field(default=[], description="用來解除異常狀態的技能。")
     party_skills: list[SkillRule] = Field(default=[], description="對隊友用的技能：復活、補血、輔助。")
     combo_skills: list[ComboRule] = Field(default=[], description="連段：前一招成功後要接的招。")
@@ -248,7 +260,10 @@ class Character(Model):
     )
     preferred_slot: Count = Field(default=0, description="優先使用的角色格，從 0 開始。")
     race: Literal["human", "doram"] = Field(default="human", description="human＝人類初學者，doram＝喵族召喚師。")
-    sex: Literal["male", "female"] = Field(default="male", description="male＝男，female＝女。")
+    sex: Literal["auto", "male", "female"] = Field(
+        default="auto",
+        description="auto＝看要轉的職業，只收女性的（舞孃、疾風忍者等）建女角色，其他建男角色。male＝男，female＝女。",
+    )
     hair_style: Annotated[int, Field(ge=1, le=23)] = Field(
         default=1,
         description="髮型編號。人類 1 到 23，喵族 1 到 6。",
@@ -320,7 +335,9 @@ class LockMap(Model):
         description="none＝不打怪，retaliate＝只反擊，active＝主動找怪。",
     )
     check_line_of_sight: bool = Field(default=True, description="true＝遠距攻擊前先確認中間沒有障礙。")
-    respect_other_parties: bool = Field(default=True, description="true＝不搶別人正在打的怪。")
+    respect_other_parties: bool = Field(
+        default=True, description="〔舊寫法〕請改用 kill_steal，意思相反。true＝不搶別人正在打的怪。"
+    )
     allow_target_switch: bool = Field(default=True, description="true＝有高威脅的怪貼身時可以換目標。")
     max_chase_cells: Count = Field(default=14, description="追一隻怪最多走幾格。")
     give_up_after_misses: Count = Field(
@@ -431,6 +448,9 @@ class AutoUse(Moment):
     min_sp_after: Amount | None = Field(default=None, description="放完技能後，SP 至少要剩這麼多。")
     min_ap_after: Amount | None = Field(default=None, description="放完技能後，AP 至少要剩這麼多。")
     max_cast_sec: Seconds | None = Field(default=None, description="詠唱超過幾秒就不放。")
+    monsters: list[MonsterRef] = Field(
+        default=[], description="正在打你的是這些怪才放，例如 [中邪的那迦]。只能和 cast 一起寫。"
+    )
 
     @model_validator(mode="after")
     def makes_sense(self) -> AutoUse:
@@ -441,7 +461,7 @@ class AutoUse(Moment):
 
 ACTIONS = ("use", "cast", "do", "never_use", "never_cast", "never_do")
 _GATES = ("hp_below", "sp_below", "ap_below", "status", "missing", "friend_hp_below", "friend_dead", "friend_missing")
-_SKILL_ONLY = ("level", "min_hp_after", "min_sp_after", "min_ap_after", "max_cast_sec")
+_SKILL_ONLY = ("level", "min_hp_after", "min_sp_after", "min_ap_after", "max_cast_sec", "monsters")
 _OF_FRIENDS = ("friend_hp_below", "friend_dead", "friend_missing", "friend_roles")
 _OF_ITEMS = ("ap_below", "keep_at_least")
 
@@ -521,7 +541,8 @@ class TeleportAuto(Model):
     )
     single_hit_damage: Amount | None = Field(
         default=None,
-        description="一下受到超過這麼多傷害就瞬移。寫 30% 是最大 HP 的三成，寫 1500 是固定的傷害。",
+        description="一下受到超過這麼多傷害就瞬移。寫 30% 是最大 HP 的三成，寫 1500 是固定的傷害。"
+        "初學者死了不扣經驗，身上還有補品時不照這一條。",
     )
     on_deadly_blow: bool = Field(default=False, description="true＝估計下一擊會死就瞬移。")
     critical_below: Amount = Field(
@@ -570,7 +591,13 @@ class LeaveMap(Model):
     )
     deaths_on_my_map: Annotated[int, Field(ge=0, le=20)] = Field(
         default=3,
-        description="地圖是自己在 route 指定的時候，一小時內死幾次才先去別的地方。0＝死了也不換。",
+        description="地圖是自己在 route 指定的時候，一小時內死幾次才先去別的地方。0＝死了也不換。"
+        "route 寫成 { map: 地圖, aim: 練功 } 時不會去別的地方，死這麼多次就停下來。",
+    )
+    most_deaths_an_hour: Annotated[float, Field(ge=0, le=20)] = Field(
+        default=2.0,
+        description="照角色現在的 HP、防禦和迴避，估計一小時會死超過幾次的地圖就先不去，改去前一張。"
+        "自己在 route 指定的地圖不看這個。0＝不估計，死了才換。",
     )
     potions_last_min: Annotated[int, Field(ge=0, le=60)] = Field(
         default=8,
@@ -584,12 +611,12 @@ class LeaveMap(Model):
     levels_before_return: Annotated[int, Field(ge=1, le=10)] = Field(
         default=3,
         description="太難而離開的地圖，要升幾級才再去。第一次 1 級，每失敗一次多 1 級，最多到這個數。"
-        "因為虧錢離開的，一次就到這個數。",
+        "因為虧錢離開的，一次就到這個數。Base 滿級後改看 try_again_min。",
     )
     try_again_min: Annotated[int, Field(ge=1, le=1440)] = Field(
         default=240,
         description="自己指定的地圖，離開幾分鐘後可以再試，不用等升級，但是錢要夠（when_poor 的 until_zeny）。"
-        "每失敗一次多等一輪。",
+        "每失敗一次多等一輪。Base 滿級後不會再升級，每張地圖都只等這段時間。",
     )
     stay_min: Annotated[int, Field(ge=0, le=60)] = Field(
         default=3,
@@ -807,7 +834,8 @@ class Party(Model):
         default=25, description="倒下時附近有補師，躺著等幾秒讓他用復活術，沒等到才回存檔點。"
     )
     no_kill_sec: Annotated[int, Field(ge=10, le=600)] = Field(
-        default=75, description="〔微調〕整隊打了幾秒都沒有得到經驗，隊長就帶大家換簡單一點的地圖。"
+        default=75,
+        description="〔微調〕整隊打了幾秒，沒有得到經驗，也沒有打倒怪，隊長就帶大家換簡單一點的地圖。",
     )
 
     @field_validator("name", "leader")
@@ -869,6 +897,10 @@ class ServerFeatures(Model):
         description="伺服器的自動撿取。unknown＝不確定，確認是 full 才會略過地上的東西。",
     )
     tw_warper: bool = Field(default=False, description="true＝確認南門有免費傳送師。")
+    drop_rate: Annotated[float, Field(gt=0, le=10000)] = Field(
+        default=1,
+        description="伺服器的掉寶倍率，1 是原廠。只用來估打一件裝備要多久，估太久就不去；寫錯不會影響撿東西。",
+    )
     novice_academy: bool = Field(
         default=False,
         description="true＝依斯魯得的克里圖拉學院有開。一轉前的初學者先去註冊，領 300 瓶藥水和一套裝備，只領一次。",
@@ -923,6 +955,11 @@ class Safety(Model):
         default=300, description="〔微調〕同一個問題一直解決不了時，最久隔幾秒再試一次。"
     )
 
+    @property
+    def gets_up(self) -> bool:
+        """Back to the save point by itself: at once, or once no friend has come."""
+        return self.on_death == "respawn" or (self.on_death == "wait" and self.keep_going)
+
 
 class RouteMap(Model):
     """One of several maps to train on, lowest first."""
@@ -935,9 +972,19 @@ class RouteMap(Model):
     )
 
 
+class OneMap(Model):
+    """A map to stay on whatever happens, and what for (config.one_map)."""
+
+    map: Name = Field(description="地圖代號或名稱，例如 pay_dun00。遊戲裡打 /where 看得到代號。")
+    aim: Literal["練功", "打寶"] = Field(
+        default="練功", description="練功＝打經驗多的怪，打寶＝打掉的東西值錢的怪，撿到的能賣就賣。"
+    )
+
+
 def _name_or_maps(value: Any) -> str:
-    # One row without its list is told to be put into one.
-    return "maps" if isinstance(value, list | dict) else "name"
+    if isinstance(value, dict | OneMap):
+        return "one"
+    return "maps" if isinstance(value, list) else "name"
 
 
 def _name_or_row(value: Any) -> str:
@@ -950,7 +997,8 @@ RouteName = Annotated[
     | Annotated[
         list[Annotated[Annotated[Name, Tag("name")] | Annotated[RouteMap, Tag("row")], Discriminator(_name_or_row)]],
         Tag("maps"),
-    ],
+    ]
+    | Annotated[OneMap, Tag("one")],
     Discriminator(_name_or_maps),
 ]
 
@@ -981,7 +1029,7 @@ class JobChange(Rule):
         ge=0,
         le=99,
         description="Job 等級到了才去轉。0＝自動：一轉 10，二轉、轉生和進階二轉 50，三轉和四轉 70。"
-        "練滿再轉，技能點才不會少。一轉至少 10。",
+        "練滿再轉，技能點才不會少。比公會要求的低，或比前一個職業的最高等級高，開始前就會說寫錯。",
     )
     at_base_level: int = Field(
         default=0, ge=0, le=275, description="Base 等級到了才去轉。0＝自動：轉生和三轉 99，四轉 200。"
@@ -1071,6 +1119,48 @@ class ExpQuests(Model):
         return {"enabled": raw} if isinstance(raw, bool) else raw
 
 
+class EdenQuests(Model):
+    """``eden_quests: true`` is short for ``eden_quests: {enabled: true}``, as with ``exp_quests``."""
+
+    model_config = ConfigDict(json_schema_extra=_switch_or_table)
+
+    enabled: bool = Field(
+        default=False, description="true＝自己做伊甸園的任務。其他幾項都不改時，可以直接寫 eden_quests: true 或 false。"
+    )
+    gear: bool = Field(default=True, description="上訓練課程，領伊甸園的制服、鞋子、披風、帽子和武器。每一階只做一次。")
+    lessons: bool = Field(default=True, description="做大廳裡的教學任務，拿經驗和小獎勵。只做一次。")
+    boards: Literal["worth", "all", "off"] = Field(
+        default="worth",
+        description="看板和每日的討伐、收集、運送。worth＝比自己打怪划算才接，門檻用 exp_quests 那幾項；"
+        "all＝等級符合又打得過的都做，每個一天一次，不管划不划算；off＝不接。",
+    )
+    enchant: bool = Field(
+        default=False,
+        description="領過高階訓練的裝備以後，每天打鐵板換一次防具附魔，直到三件都附好。沒有經驗，附到什麼是隨機的。",
+    )
+    from_zeny: Count = Field(default=3000, description="可用的錢加上要賣的東西有這麼多才出發。藥水和車錢要自己出。")
+    max_min: Annotated[int, Field(ge=10, le=600)] = Field(
+        default=120, description="一個課程或教學最多連續做幾分鐘，超過就先回去練功，過 try_again_hours 再做。"
+    )
+    max_deaths: Annotated[int, Field(ge=1, le=20)] = Field(
+        default=3, description="同一個課程倒下幾次就先放著，升 3 級以後再試。"
+    )
+    try_again_hours: Annotated[float, Field(ge=0, le=168)] = Field(
+        default=6, description="沒做成的課程，幾小時後才再試。"
+    )
+    never: list[str] = Field(
+        # 30 of a thing that drops at 7.5 to 22.5 %, and the course from level 100 on counts for the same (566 §3.4).
+        default=["高階訓練 拉赫冰穴"],
+        description="不要做的任務，寫名稱，例如 [運送蜂蜜]。有哪些看「範本」的「伊甸園任務.txt」。預設不上冰穴那一門，"
+        "因為要收的冰塊很難掉，等 100 級上異界那一門就好；要上就寫 []。",
+    )
+
+    @model_validator(mode="before")
+    @classmethod
+    def _one_word(cls, raw: Any) -> Any:
+        return {"enabled": raw} if isinstance(raw, bool) else raw
+
+
 class JobQuests(Model):
     max_fails: Annotated[int, Field(ge=1, le=100)] = Field(
         default=10, description="同一個試煉連續幾次沒過，就停下來告訴你。"
@@ -1088,13 +1178,25 @@ class JobQuests(Model):
     boss_wings: Annotated[int, Field(ge=0, le=1000)] = Field(
         default=200, description="去找任務指定的王，要買幾個蒼蠅翅膀。王只有一隻，要一直飛才找得到。"
     )
+    boss_drink_below: Annotated[int, Field(ge=0, le=95)] = Field(
+        default=75,
+        description="去找任務指定的王和打牠的時候，HP 低於百分之幾就喝有用的補血藥水。"
+        "recovery_items 寫得比較高就照那邊的，0 是都照那邊的。",
+    )
     wait_for_wing_min: Annotated[int, Field(ge=0, le=240)] = Field(
         default=30,
         description="〔微調〕買不起回程的蝴蝶翅膀時，先打怪存錢，最多存幾分鐘就出發。"
         "去轉第一次職業時只等它的六分之一。",
     )
     next_place_min: Annotated[int, Field(ge=1, le=120)] = Field(
-        default=15, description="〔微調〕在一個地方幾分鐘都沒有收集到任務要的東西，就換下一個地方。"
+        default=15,
+        description="〔微調〕在一個地方幾分鐘都沒有收集到任務要的東西，就換下一個地方。"
+        "過了三倍的時間，要打的怪一隻都沒打到，就先放下轉職任務回去練功，晚一點再試。",
+    )
+    learn_skills: bool = Field(
+        default=True,
+        description="true＝有任務才教的技能，錢和等級夠了就自己去學。目前是商人系的大聲吶喊（攻擊多一成半，"
+        "珍珠要花 32,000 到 42,000 Zeny）。打算轉生、快到等級的不去，轉生後會白送。製作箭矢看 items.craft_arrows。",
     )
 
 
@@ -1120,6 +1222,11 @@ class ConfigFile(JobFile, EncounterFile):
     character: Character = Field(default=Character(), description="要用哪個角色，以及找不到時怎麼建立。")
     goal: Goal = Field(default=Goal(), description="什麼時候停。任何一項達到就停。")
     break_schedule: list[Break] = Field(default=[], description="每天的休息時段。")
+    kill_steal: bool = Field(
+        default=False,
+        description="要不要搶怪。true＝搶：別人正在打的怪、已經受傷的怪都打。"
+        "false＝不搶：別人正在打的不打，受了傷又沒看到是誰打的也不打，除非牠先打你。同隊的人打的不算別人的。",
+    )
     lock_map: LockMap = Field(default=LockMap(), description="練功地圖、巡邏路線與接戰限制。")
     fallback_areas: list[FallbackArea] = Field(default=[], description="備用練功區。")
     auto_use: list[AutoUse] = Field(
@@ -1171,6 +1278,8 @@ class ConfigFile(JobFile, EncounterFile):
     route: RouteName = Field(
         default="",
         description="去哪裡練。自動＝照職業、流派和等級走單人路線，升級後自己換地圖；組隊＝走組隊路線；"
+        "單地圖練功＝自己挑一張現在最適合練等的地圖，等級過了才換；單地圖打寶＝自己挑一張現在最賺錢的，不轉職、不接任務；"
+        "{ map: pay_dun00, aim: 打寶 }＝一直待在這張，aim 寫 練功 或 打寶，一小時內倒下太多次會停下來告訴你；"
         "路線的名字＝走那一條；一張地圖，例如 pay_fild02＝一直待在那裡打怪、回城、再去打；"
         "好幾張地圖，例如 [pay_fild02, mjolnir_08]＝由低到高，等級到了就換下一張。"
         "有哪些路線和地圖見「範本」的「練功路線.txt」。會一起選好打法、要打的怪、藥水、"
@@ -1180,6 +1289,10 @@ class ConfigFile(JobFile, EncounterFile):
         default=ExpQuests(),
         description="順路接可以重複做的討伐任務，經驗比單純打怪多。等級符合、算上來回的路程還是划算才去接，"
         "打完自己交，隔天再接。只有一個人練的時候做；自己指定練功地圖時，只接怪就在那張地圖上的。",
+    )
+    eden_quests: EdenQuests = Field(
+        default=EdenQuests(),
+        description="伊甸園的任務：訓練課程（送裝備）、教學、看板和每日討伐。只有一個人練的時候做，沒有標誌會先加入。",
     )
     job_quests: JobQuests = Field(
         default=JobQuests(), description="打轉職任務的試煉和王。要轉什麼職業寫在 job_change。"
@@ -1255,9 +1368,9 @@ class Pickup(Model):
         description="by_worth 開著時，負重不到百分之幾就當背包是空的，超過才越撿越挑。只寫數字，最多 60。",
     )
     leave_below_zeny: Count = Field(
-        default=500,
-        description="by_worth 開著時，總共賣不到多少錢的，錢多的人不停下來撿。門檻是身上的錢的兩萬分之一，"
-        "最多到這個數。",
+        default=0,
+        description="by_worth 開著時，錢多了就不撿便宜的：總共賣不到身上的錢兩萬分之一的留在地上，"
+        "這個門檻最多到這裡寫的數。0＝不看身上有多少錢。",
     )
     last_slot_zeny: Count = Field(
         default=2000,
@@ -1419,12 +1532,48 @@ class CraftArrows(Model):
     )
 
 
+class Craft(Model):
+    npc: bool = Field(
+        default=True,
+        description="true＝裝備清單上要找 NPC 做的，自己收齊材料再去請 NPC 做。清單由 items.gear.goals 開關。",
+    )
+    forge: bool = Field(
+        default=True,
+        description="true＝裝備清單上寫了自己打造的武器，鐵匠系就自己收材料、買鎚子來打。會失敗，失敗時材料全沒了。",
+    )
+    max_zeny: Annotated[int, Field(ge=0)] = Field(
+        default=1_000_000, description="做一件最多花多少 Zeny，手續費和要買的材料都算在內。更貴的不做。"
+    )
+    brew: bool = Field(
+        default=True,
+        description="true＝鍊金術師系學會配藥後，撿到的藍色、白色、黃色藥草存倉庫，回城時自己做成藥水，"
+        "再看喝掉還是賣掉比較划算。說明書 100,000 Zeny，等倉庫裡的藥草做出來賺得回來才買。"
+        "false＝藥草照平常處理。在 each 寫了藥草或藥水怎麼處理，就照寫的。",
+    )
+
+
 class GearCare(Model):
     enabled: bool = Field(
         default=False,
         description="true＝自動換裝和買裝。背包裡比身上好、現在能穿的就換上，等級還沒到的先存倉庫；補給買完還有多的錢，"
         "就在 home 那個城買一件明顯比較好的來穿。身上有插卡、附加能力的不換。"
         "equip_rules 寫了哪隻手，或這裡寫了那件裝備怎麼處理，就照寫的，不自動換。要買裝得開 town_service。",
+    )
+    goals: bool = Field(
+        default=True,
+        description="true＝照職業的裝備清單準備：每個等級想要哪一件、怎麼拿，ro-agent 先寫好了，"
+        "會去別的城買、去掉它的怪那裡打、上伊甸園的課程領。清單上的那一件優先於自己比較出來的，"
+        "你插了卡、附了能力或在設定裡點名的裝備還是不動。職業還沒有清單，或看不出要轉哪一個四轉時，和 false 一樣。",
+    )
+    goal_max_hours: Annotated[float, Field(ge=0, le=100)] = Field(
+        default=4,
+        description="為了清單上的一件裝備，最多打幾小時，照 server_features.drop_rate 估。估起來更久的不去打，"
+        "打了這麼久還沒掉就先回去練功，升 5 級再試。0＝不專程去打。",
+    )
+    goal_max_hours_third: Annotated[float, Field(ge=0, le=300)] = Field(
+        default=80,
+        description="Base 100 以後改用這個上限，意思和 goal_max_hours 一樣。三轉以後練一級要很久，"
+        "一把武器會用上幾十級，多打幾十小時還是划算；那邊的怪也照樣給經驗。0＝三轉以後不專程去打。",
     )
     zeny_pct: Pct = Field(
         default=50,
@@ -1459,6 +1608,62 @@ class GearCare(Model):
     )
     effect_points: Annotated[int, Field(ge=0, le=200)] = Field(
         default=20, description="〔微調〕身上那件有特殊效果時多算幾點，免得被數字高一點的換掉。"
+    )
+
+
+class RefineCare(Model):
+    enabled: bool = Field(
+        default=False,
+        description="true＝自動精煉身上的武器和防具。補給、存倉、買裝備都辦完，還有多的錢時才做，"
+        "材料先用背包和倉庫裡的，一、二級武器用的強化武器金屬會去買，神之金屬原石和鋁原石會拿去換。"
+        "home 那個城要有精煉師：普隆德拉、斐揚、艾爾貝塔、朱諾、艾音布羅克、里希塔樂鎮。"
+        "你鎖定的、在 each 寫了怎麼處理的裝備不精煉。",
+    )
+    weapon: Literal["safe"] | Annotated[int, Field(ge=0, le=20)] = Field(
+        default="safe",
+        description="武器精煉到幾。safe＝到安全值：一級武器 +7、二級 +6、三級 +5、四級 +4、五級 +3，不會失敗。"
+        "寫數字就是到那裡，超過安全值的部分要看 beyond_safe。0＝武器不精煉。",
+    )
+    armour: Literal["safe"] | Annotated[int, Field(ge=0, le=20)] = Field(
+        default="safe",
+        description="防具精煉到幾，盾牌、頭飾、披肩和鞋子都算。safe＝到安全值：一般是 +4，防具等級 2 的是 +3。"
+        "寫數字的意思和 weapon 相同。0＝防具不精煉。",
+    )
+    beyond_safe: Literal["never", "no_break", "if_it_pays"] = Field(
+        default="never",
+        description="要不要衝過安全值。never＝不衝。no_break＝只用不會讓裝備消失的方法：鐵匠的祝福，"
+        "或失敗只降級的材料，身上要有才行。if_it_pays＝先算平均要花多少錢、多久賺得回來，划算才衝，可能會爆；"
+        "武器要有備用的，或店裡買得到同一把，才會去衝。",
+    )
+    zeny_pct: Pct = Field(
+        default=50,
+        description="一趟最多花掉多出來的錢的百分之幾，只寫數字。多出來的錢的算法和 gear.zeny_pct 一樣："
+        "保留金、下一趟補給、修理和轉職要用的先扣掉。",
+    )
+    tries_per_trip: Annotated[int, Field(ge=1, le=100)] = Field(
+        default=20, description="回城一趟最多精煉幾次。一次大約 3 秒。"
+    )
+    pays_back_hours: Annotated[float, Field(gt=0, le=1000)] = Field(
+        default=10,
+        description="〔微調〕beyond_safe 是 if_it_pays 時，多打的怪和省下的藥水要在幾小時內賺回花掉的錢，才去衝。",
+    )
+
+
+class CardCare(Model):
+    enabled: bool = Field(
+        default=False,
+        description="true＝自動把便宜好用的卡片插進身上裝備的空洞，背包和倉庫裡有的才插，不會去買。"
+        "只插 範本/卡片清單.txt 裡的普通卡片和 prefer 寫的，其他的卡片留著。插上去就拿不下來，所以貴的卡片請自己決定。"
+        "你鎖定的、在 each 寫了怎麼處理的裝備和卡片都不動。",
+    )
+    prefer: list[ItemRef] = Field(
+        default=[], description="最想插的卡片，寫前面的先插。每張只會插在它能插的部位。例如 [海葵卡片, 蟲蛹卡片]。"
+    )
+    never: list[ItemRef] = Field(default=[], description="就算列在好用卡片裡也不要插的卡片。")
+    points: Annotated[int, Field(ge=0, le=200)] = Field(
+        default=15,
+        description="〔微調〕身上裝備插了這裡會插的卡片時，換裝比較時一張算幾點攻擊或防禦。"
+        "新裝備要比這樣算出來的還好才換。",
     )
 
 
@@ -1500,6 +1705,9 @@ class ItemsFile(Model):
     identify: Identify = Field(default=Identify(), description="鑑定沒鑑定的裝備。")
     craft_arrows: CraftArrows = Field(default=CraftArrows(), description="用撿到的材料做箭。")
     gear: GearCare = Field(default=GearCare(), description="自動換裝和買裝。")
+    craft: Craft = Field(default=Craft(), description="請 NPC 做或自己打造裝備清單上的東西，和自己做藥水。")
+    refine: RefineCare = Field(default=RefineCare(), description="自動精煉武器和防具。")
+    cards: CardCare = Field(default=CardCare(), description="自動把卡片插進裝備。")
     cart: Cart = Field(default=Cart(), description="手推車。")
     sell_whitelist: list[ItemRef] = Field(
         default=[], description="〔舊寫法〕請改在 each 寫 名稱: sell。可以賣給商店的普通物品。沒列在這裡的不賣。"
@@ -1512,7 +1720,7 @@ class ItemsFile(Model):
     sell_others_below_zeny: Count = Field(
         default=0,
         description="回城時身上的 Zeny 少於這個數，那一趟就把沒列出的普通材料也賣掉，不存倉。0＝不這樣做。"
-        "寶石也賣，倉庫裡的寶石會領出來賣。礦石、精煉用的金屬照樣存倉。",
+        '寶石也賣，倉庫裡的寶石會領出來賣；想留就在 each 寫 "@寶石": store。礦石、精煉用的金屬照樣存倉。',
     )
 
     groups: dict[str, Literal["sell", "store", "keep", "skip"]] = Field(

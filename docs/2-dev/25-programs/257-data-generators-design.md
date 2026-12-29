@@ -83,12 +83,15 @@ flowchart TB
     RB --> APP
     RA --> APP
     LD --> UIP["build_ui_partials.py<br/>ui_partials.tsv"]
+    RA --> UIP
+    APP --> UIP
+    TT --> UIP
     LD --> Q["quest、pet、hat、<br/>shop_enchant 四張表"]
     RA --> D["item_delay、mob_element"]
     LD --> WI["build_world_info.py<br/>world_info.tsv"]
     RB --> WI
     RA --> WI
-    WI --> WP["build_warper_npc.py<br/>warper_tw.txt"]
+    WI --> WP["build_warper_npc.py<br/>warper_tw.txt、warper_table.py"]
     RA --> WP
     WP --> MN["build_map_npcs.py<br/>map_npcs.tsv"]
     RA --> MN
@@ -138,8 +141,6 @@ export PYTHONUTF8=1
 # 1. 只需要資源或 rAthena 的表，彼此沒有先後
 python tools/datagen/build_quest_db.py --lub-tool build/tools/Release/ro_lub_dump.exe \
   assets/twro/System/OngoingQuestInfoList_True.lub > build/quest_db.tsv
-python tools/datagen/build_ui_partials.py --lub-tool build/tools/Release/ro_lub_dump.exe --system assets/twro/System \
-  --grf-tool build/tools/Release/ro_grf_tool.exe --grf assets/twro/data.grf > build/ui_partials.tsv
 python tools/datagen/build_hat_effects.py --lub-tool build/tools/Release/ro_lub_dump.exe --grf assets/twro/data.grf > build/hat_effect_db.tsv
 python tools/datagen/build_pet_db.py --lub-tool build/tools/Release/ro_lub_dump.exe --grf assets/twro/data.grf \
   --evolution assets/twro/System/PetEvolutionCln.lub > build/pet_db.tsv
@@ -163,10 +164,13 @@ python tools/datagen/build_map_npcs.py --rathena upstream/rathena --import ro_se
 python tools/datagen/build_server_cells.py --grf-tool build/tools/Release/ro_grf_tool.exe --rathena upstream/rathena \
   --gat-grf assets/twro/data0.grf --gat-grf assets/twro/event.grf --gat-grf assets/twro/data.grf > build/server_cells.tsv
 
-# 4. 外觀表完成後，產生中文名稱與對話
+# 4. 外觀表完成後，產生中文名稱與對話，再產生物品說明
 python tools/twro_text/build_twro_text.py --lub-tool build/tools/Release/ro_lub_dump.exe \
   --grf assets/twro/data.grf --grf assets/twro/data0.grf --rathena upstream/rathena \
   --appearance build/appearance_db.json --out build/twro_text.tsv --report build/twro_gaps/no_twro_name.tsv
+python tools/datagen/build_ui_partials.py --lub-tool build/tools/Release/ro_lub_dump.exe --system assets/twro/System \
+  --grf-tool build/tools/Release/ro_grf_tool.exe --grf assets/twro/data.grf \
+  --rathena upstream/rathena --tables build > build/ui_partials.tsv
 
 # 5. 前面的表都完成後，產生外掛用的目錄
 python tools/datagen/build_agent_catalog.py --rathena upstream/rathena --tables build > build/agent_catalog.tsv
@@ -236,8 +240,8 @@ client 從 `appearance_db.json` 所在的資料夾找其他 TSV，所以全部�
 
 | 腳本 | 讀 | 產生 | client 的用途 |
 | --- | --- | --- | --- |
-| `build_quest_db.py` | `OngoingQuestInfoList_True.lub` | `quest_db.tsv` | 任務視窗的標題、說明、獎勵 |
-| `build_ui_partials.py` | `iteminfo_new.lub`、`mapInfo.lub`、`PrivateAirplane_True.lub`、GRF 的 `metalprocessitemlist.txt` | `ui_partials.tsv` | 物品說明、地圖名稱、私人飛空艇、製作材料 |
+| `build_quest_db.py` | `OngoingQuestInfoList_True.lub`、`own_quests.tsv` | `quest_db.tsv` | 任務視窗的標題、說明、獎勵 |
+| `build_ui_partials.py` | `iteminfo_new.lub`、`mapInfo.lub`、`PrivateAirplane_True.lub`、GRF 的 `metalprocessitemlist.txt`；rAthena 物品資料庫、`appearance_db.json`、`twro_text.tsv`、`own_*.tsv` 用來補 twRO 沒有的名稱和說明（[345](../../3-features/34-text/345-own-names.md)） | `ui_partials.tsv` | 物品說明、地圖名稱、私人飛空艇、製作材料 |
 | `build_hat_effects.py` | GRF 的 `hateffectids.lub`、`hateffectinfo.lub` | `hat_effect_db.tsv` | 頭飾特效 |
 | `build_pet_db.py` | GRF 的 `petinfo.lub`、`PetEvolutionCln.lub` | `pet_db.tsv` | 寵物進化、自動餵食、配件外觀 |
 | `build_shop_enchant_db.py` | GRF 的 Laphine 合成與升級、物品改造、附魔資料表，rAthena 物品資料庫 | `shop_enchant_db.tsv` | 對應的四種視窗 |
@@ -248,8 +252,8 @@ client 從 `appearance_db.json` 所在的資料夾找其他 TSV，所以全部�
 
 | 腳本 | 參數 |
 | --- | --- |
-| `build_quest_db.py` | `--lub-tool`（必填）、`--codec`（預設 `cp950`）、`LUB…`（必填） |
-| `build_ui_partials.py` | `--lub-tool`、`--system DIR`（必填）；`--grf-tool` 和 `--grf` 用來讀製作材料，兩個一起給 |
+| `build_quest_db.py` | `--lub-tool`（必填）、`--codec`（預設 `cp950`）、`--own`（預設旁邊的 `own_quests.tsv`）、`LUB…`（必填） |
+| `build_ui_partials.py` | `--lub-tool`、`--system DIR`（必填）；`--grf-tool` 和 `--grf` 用來讀製作材料，兩個一起給；`--rathena` 和 `--tables` 用來替沒有說明的物品產生說明，兩個一起給 |
 | `build_hat_effects.py` | `--lub-tool`、`--grf`（必填） |
 | `build_pet_db.py` | `--lub-tool`、`--grf`、`--evolution LUB`（必填） |
 | `build_shop_enchant_db.py` | `--lub-tool`、`--grf`（必填）、`--item-db FILE`（可重複） |
@@ -277,13 +281,14 @@ twRO 的傳點和伺服器去處不同時以伺服器為準（`without_other_end
 
 ### 3.4 傳送 NPC：`build_warper_npc.py`
 
-讀 `world_info.tsv` 的中文地圖名、rAthena 的地圖清單與格子、魔物腳本，產生 `ro_server/data/import/npc/warper_tw.txt`，讓 `ro_server` 載入。這個檔案進 Git，不要手改。
+讀 `world_info.tsv` 的中文地圖名、rAthena 的地圖清單與格子、魔物腳本，產生 `ro_server/data/import/npc/warper_tw.txt`，讓 `ro_server` 載入。同時寫出 ro-agent 用的對照表 `ro_agent/src/ro_agent/behavior/town/warper_table.py`（哪個選項通往哪張地圖），兩邊才不會不一樣。兩個檔案都進 Git，不要手改。
 
 | 參數 | 說明 |
 | --- | --- |
 | `--world-info TSV` | 必填 |
 | `--rathena DIR` | 預設 `upstream/rathena` |
 | `--out FILE` | 預設 `ro_server/data/import/npc/warper_tw.txt` |
+| `--table FILE` | 預設 `ro_agent/src/ro_agent/behavior/town/warper_table.py` |
 | `--check` | 只檢查，過期時回傳 1 |
 | `--report` | 印出數量和略過的地圖 |
 
@@ -308,7 +313,8 @@ CMake 建置時會自動執行。隱形的 NPC、沒有座標的腳本，以及�
 | 參數 | 說明 |
 | --- | --- |
 | `--rathena DIR` | 必填，讀 `db/re` 與 `db/import` |
-| `--tables DIR` | 中文名稱來源：`skill_list.tsv`、`twro_text.tsv`、`ui_partials.tsv`、`world_info.tsv`。少了哪張，那一類就沒有中文名 |
+| `--tables DIR` | 中文名稱來源：`appearance_db.json`、`skill_list.tsv`、`twro_text.tsv`、`ui_partials.tsv`、`world_info.tsv`。少一張就停下來，什麼都不寫。要用 `build`，`dist/data/tables` 裡沒有 `skill_list.tsv` |
+| `--allow-missing` | 少了表也照樣產生，那一類沒有中文名 |
 
 沒有這個檔案時遊戲照常執行，但外掛的 `query.catalog` 會回 `Unsupported`，種族、重量和價格都是未知。
 
@@ -383,7 +389,8 @@ flowchart LR
 | `twro_text_prepare.py` | 掃過所有載入的腳本，產生待翻譯的列，並把參考資料放到 `--gaps` 的資料夾 | `--rathena`、`--table`、`--appearance`、`--gaps DIR`（以上必填）；`--custom DIR`、`--batch`（預設 700） |
 | `twro_text_parts.py` | 找出腳本用變數和條件拼句子的片段 | `--rathena`、`--out`（必填）；`--custom DIR`、`--context FILE`（附上腳本原句） |
 | `twro_text_fill.py` | 用「英文＋Tab＋中文」的檔案填中文欄 | `FILE.tsv PAIRS.tsv` |
-| `twro_text_check.py` | 檢查 `{*}` 和顏色碼數量、簡體字、忘記翻譯 | `[--strict] FILE.tsv…`。`--strict` 時空白中文也算錯 |
+| `twro_text_check.py` | 檢查 `{*}`、顏色碼、標籤、簡體字、忘記翻譯、重複的答案 | `[--strict] FILE.tsv…` 或資料夾。`--strict` 時空白中文也算錯 |
+| `twro_text_sweep.py` | 把每一頁、每個選項交給 client 的查表程式，列出還是英文的和看起來一樣的選項 | `--rathena`、`--table`、`--replay`（必填，`ro_twro_text_replay.exe`）；`--custom DIR`、`--show N` |
 | `twro_text_gaps.py` | 比對腳本和成品，列出仍是英文的內容 | `--rathena`、`--table`、`--out DIR`（必填）；`--custom DIR`、`--dialogue DIR`、`--mapnames FILE` |
 
 `{*}` 代表腳本填入的變數，例如玩家名稱。中英文的數量不同時，client 填進去的值會錯位，所以一定要跑檢查。英文欄是比對用的鍵，不要直接改；翻譯者用 `twro_text_fill.py` 填入，就不會碰到它。
@@ -637,6 +644,8 @@ flowchart LR
 | `check_render_no_send.py` | `[ROOT]` | `ro_render_no_send` | 繪製程式不能送封包 |
 | `test_datagen_parsers.py` | 無 | `ro_datagen_parsers_selftest` | §3 的解析函式 |
 | `test_build_map_npcs.py` | 無 | `ro_build_map_npcs_selftest` | NPC 載入順序、傳點、複製、隱藏 |
+| `test_own_names.py` | 無 | `ro_own_names_selftest` | 官方名稱優先，沒有才用 `own_*.tsv`；同名的技能和狀態分得開 |
+| `test_item_texts.py` | 無 | `ro_item_texts_selftest` | 從伺服器腳本產生的物品說明 |
 | `test_build_hd_pack.py` | 無 | `ro_build_hd_pack_selftest` | 暗邊、快取鍵、縮小；缺套件時略過 |
 | `test_refactor_baseline.py` | 無 | `ro_refactor_baseline_selftest` | 比對工具抓得到缺少和失敗 |
 | `test_test_backend.py` | `[--offline]` | 沒有登記 | 測試資料的備份與還原。沒加 `--offline` 會連本機資料庫 |

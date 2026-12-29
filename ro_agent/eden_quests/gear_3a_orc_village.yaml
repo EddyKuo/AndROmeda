@@ -1,0 +1,141 @@
+# 伊甸園訓練三 征服獸人村。接 40–49 級。屋子免費傳送師到不了，從 orcsdun01 的落點走三格就是門；從 gef_fild10 走要穿過 143 格會先動手的獸人戰士。
+# 說明在 docs/5-research/56-eden-quests/565-gear-boya.md。一個角色同一階段只能做一個課程，裝備一樣。
+# 等級只在向保亞接的時候看，之後升過頭也能做完。整個課程沒有經驗值。
+# 交完報告任務就從任務視窗消失，所以用鞋子和保亞的話證明做完；鞋子不能交易、丟棄、存倉、放手推車。done 的鞋子有任一雙就算。
+# order：0 不知道，先問保亞；1 麥可那裡沒有東西等著；2 有裝備在麥可那裡，去倉庫領。
+name: 伊甸園訓練三 征服獸人村
+levels: [40, 49]
+script: npc/re/quests/eden/eden_quests.txt
+more_scripts: [npc/re/quests/eden/eden_common.txt]
+quest_ids: [7147, 7148, 7149, 7150, 7151]
+done: {has: {2458: 1}}
+finished:
+- {zh: 訓練課程全都是我老闆設計的。, en: "My boss created all the courses for the training."}
+join: true
+exp: [0, 0]
+reward:
+- {item: 2458, count: 1}
+- {item: 15011, count: 1}
+- {item: 5583, count: 1, if: 沒有做過訓練一和二}
+- {item: 2560, count: 1, if: 沒有做過訓練一和二}
+- {item: 1193, count: 1, if: 劍士系選雙手劍}
+- {item: 13424, count: 1, if: 劍士系、商人系選騎兵劍}
+- {item: 16005, count: 1, if: 服事系、商人系選鐵錘}
+- {item: 1651, count: 1, if: 魔法師系，或服事系選魔杖}
+- {item: 1748, count: 1, if: 弓箭手系}
+- {item: 13051, count: 1, if: 盜賊系、忍者、初學者、超級初學者、靈媒}
+- {item: 13113, count: 1, if: 槍手}
+- {item: 26100, count: 1, if: 喵族}
+never_sell: [5583, 2560, 2458, 15011, 1193, 13424, 16005, 1651, 1748, 13051, 13113, 26100]
+steps:
+- when: {quest: 7151}
+  do: talk
+  npc: {map: moc_para01, x: 25, y: 35}
+  nearest_town: prontera
+  answers: []
+  next: {no_quest: true, order: 2}
+  source: eden_quests.txt:288-301
+- when: {quest: 7148, hunted: true}
+  do: talk
+  npc: {map: in_orcs01, x: 38, y: 175}  # 雷諾
+  nearest_town: orcsdun01
+  answers: []
+  next: {quest: 7149}
+  source: eden_quests.txt:1424-1446
+- when: {quest: 7148}  # 獸人嬰兒
+  do: gather
+  items:
+  - kill: 1686
+    quest: 7148
+    count: 10
+    from: [{map: gef_fild10}, {map: gef_fild03}]
+  next: {hunted: 7148}
+  source: eden_quests.txt:1424-1446
+- when: {quest: 7149, hunted: true}
+  do: talk
+  npc: {map: in_orcs01, x: 38, y: 175}  # 雷諾
+  nearest_town: orcsdun01
+  answers: []
+  next: {quest: 7150}
+  source: eden_quests.txt:1446-1477
+- when: {quest: 7149}  # 獸人戰士
+  do: gather
+  items:
+  - kill: 1023
+    quest: 7149
+    count: 10
+    from: [{map: gef_fild10}, {map: gef_fild03}]
+  next: {hunted: 7149}
+  source: eden_quests.txt:1446-1477
+- when: {quest: 7150, hunted: true}
+  do: talk
+  npc: {map: in_orcs01, x: 38, y: 175}  # 雷諾
+  nearest_town: orcsdun01
+  answers: []
+  next: {quest: 7151}
+  source: eden_quests.txt:1477-1503
+- when: {quest: 7150}  # 獸人女戰士
+  do: gather
+  items:
+  - kill: 1273
+    quest: 7150
+    count: 10
+    from: [{map: gef_fild03}, {map: gef_fild10}]
+  next: {hunted: 7150}
+  source: eden_quests.txt:1477-1503
+- when: {quest: 7147}
+  do: talk
+  npc: {map: in_orcs01, x: 38, y: 175}  # 雷諾
+  nearest_town: orcsdun01
+  answers: []
+  next: {quest: 7148}
+  source: eden_quests.txt:1363-1424
+# 大廳那扇門是看不見的 NPC，要選「進去。」。門後走廊的 113,32 踩了就到倉庫。
+- when: {order: 2, region: {map: moc_para01, x: [12, 57], y: [10, 39]}}
+  do: talk
+  npc: {map: moc_para01, x: 47, y: 39}
+  nearest_town: prontera
+  answers:
+  - {zh: 進去。, en: Enter.}
+  next: {map: moc_para01, at: [106, 14]}
+  source: eden_common.txt:320
+# 武器選單照職業出現兩種，其他職業直接給。有 skill 的那一行只在學過那個技能時選：3 雙手劍使用熟練度、156 神聖之光、79 十字驅魔攻擊。
+# 三行都沒選到時：劍士系和商人系拿騎兵劍，服事系拿鐵錘。背包滿的話裝備會直接不見，所以先空出格子。
+- when: {order: 2}
+  do: talk
+  npc: {map: moc_para01, x: 112, y: 96}  # 麥可
+  nearest_town: prontera
+  needs_room: {slots: 5}
+  answers:
+  - {zh: 領取補給品, en: To get supplies}
+  - {zh: 我的空間夠。, en: I have enough room.}
+  - {zh: 我的空間夠了。, en: I have got enough space.}
+  - {zh: P.雙手劍Ⅰ, en: Eden Slayer I, skill: 3}
+  - {zh: 伊甸園騎兵之劍 I, en: Eden Saber I}
+  - {zh: P.魔杖Ⅰ, en: Eden Staff I, skill: 156}
+  - {zh: P.魔杖Ⅰ, en: Eden Staff I, skill: 79}
+  - {zh: P.鐵錘Ⅰ, en: Eden Mace I}
+  - {zh: P.雙手劍 Ⅱ, en: Eden Slayer II, skill: 3}
+  - {zh: 伊甸園騎兵之劍 II, en: Eden Saber II}
+  - {zh: P.魔杖 Ⅱ, en: Eden Staff II, skill: 156}
+  - {zh: P.魔杖 Ⅱ, en: Eden Staff II, skill: 79}
+  - {zh: P.鐵錘 Ⅱ, en: Eden Mace II}
+  next: {has: {2458: 1}, order: 1}
+  retry: 2
+  source: eden_quests.txt:1903-1981,2083-2156
+- when: {no_quest: true}  # 接課程，或問出裝備是不是還在麥可那裡
+  do: talk
+  npc: {map: moc_para01, x: 25, y: 35}
+  nearest_town: prontera
+  answers:
+  - {zh: 你負責什麼工作？, en: "What is your responsibility?"}
+  - {zh: 參加訓練。, en: Participate in the training.}
+  - {zh: 當然，我要。, en: "Absolutely, I will."}
+  - {zh: 我想參加訓練。, en: I want to join training.}
+  told:
+  - {zh: 快去找倉庫管理員領裝備。, en: Get the equipment from the storage manager., order: 2}
+  - {zh: 去倉庫找那裡的負責人吧。, en: Go to the storage and meet the person in charge there., order: 2}
+  - {zh: 就去領補給品吧。, en: If you finish all of the steps go and get your supplies., order: 2}
+  next: {quest: 7147}
+  retry: 2
+  source: eden_quests.txt:23-125,531-555

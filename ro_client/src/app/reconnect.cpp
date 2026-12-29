@@ -1,5 +1,7 @@
 #include "app/reconnect.hpp"
 
+#include "locale/network_text.hpp"
+
 #include "ro/char_select.hpp"
 
 #include <algorithm>
@@ -96,7 +98,7 @@ std::optional<Reconnect::Session> Reconnect::update() {
     if (screen_) {
         if (state_ != State::waiting || window_closed_) return std::nullopt;
         state_ = State::trying;
-        const auto ticket = screen_(last_error_.empty() ? reason_ : reason_ + "\n" + last_error_);
+        const auto ticket = screen_(last_error_.empty() ? reason() : reason() + "\n" + network_text::in_chinese(last_error_));
         if (!ticket) {
             window_closed_ = true;
             state_ = State::gave_up;
@@ -165,6 +167,8 @@ std::string ask_pincode_on_console(const std::string& what) {
     return line;
 }
 
+std::string Reconnect::reason() const { return network_text::in_chinese(reason_); }
+
 std::string Reconnect::progress() const {
     const auto nth = [&](int n) { return "第 " + std::to_string(n) + (endless_ ? "" : "/" + std::to_string(max_tries)) + " 次"; };
     switch (state_) {
@@ -174,13 +178,13 @@ std::string Reconnect::progress() const {
     case State::waiting: {
         const auto left = std::chrono::duration_cast<std::chrono::seconds>(next_ - Clock::now()).count();
         auto line = std::to_string(std::max<long long>(0, left) + 1) + " 秒後" + nth(tries_ + 1) + "重試";
-        if (!last_error_.empty()) line += "（上次：" + last_error_ + "）";
+        if (!last_error_.empty()) line += "（上次：" + network_text::in_chinese(last_error_) + "）";
         return line;
     }
     case State::gave_up:
-        if (refused_) return "伺服器拒絕登入，不再自動重試（" + last_error_ + "）；按 F12 重試";
+        if (refused_) return "伺服器拒絕登入，不再自動重試（" + network_text::in_chinese(last_error_) + "）；按 F12 重試";
         return last_error_.empty() ? "不再自動重試；按 F12 重試，Esc 結束"
-                                   : "重試 " + std::to_string(tries_) + " 次都失敗（" + last_error_ + "）；按 F12 重試";
+                                   : "重試 " + std::to_string(tries_) + " 次都失敗（" + network_text::in_chinese(last_error_) + "）；按 F12 重試";
     }
     return {};
 }

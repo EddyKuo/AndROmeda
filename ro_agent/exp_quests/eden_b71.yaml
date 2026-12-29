@@ -1,0 +1,200 @@
+# 伊甸園看板 Base 71–85。數字讀自 npc/re/quests/eden/71-85.txt 和 db/re/quest_db.yml，說明在 docs/5-research/56-eden-quests/562。
+# 接和交都是同一塊看板。沒有冷卻，可以同時接好幾個。只給 Base 經驗。
+# 86 級以上還能交：看板先問要不要回報（當然。），再把打完的一個一個問（回報任務。）。未滿 71 級不能接也不能交，轉生前要先交完。
+family: eden
+name: 伊甸園
+script: [npc/re/quests/eden/71-85.txt, npc/re/quests/eden/eden_common.txt]
+join: eden.yaml
+# 看板在大廳，不進成員房間：eden.yaml 裡寫 door 的那一步不要做，做了會走進另一個房間，要從 107,12 的傳點才回得來。
+door: false
+way_min: 4
+npc: [moc_para01, 44, 38]
+town: prontera
+hand_in_level: any
+answers:
+- {zh: 是。, en: "Yes."}
+- {zh: 回報任務。, en: Turn in quest.}
+- {zh: 當然。, en: Of course.}
+each:
+- map: in_sphinx2  # 諾可伊 80 隻，會先動手
+  level: 71
+  until: 85
+  quest: 10107
+  count: 10
+  exp: [15000, 0]
+  answers:
+  - {zh: 人面獅身像, en: Sphinx Dungeon}
+  - {zh: 討伐諾可伊, en: Hunt Requiem}
+- map: in_sphinx3  # 馬爾杜克 82 隻，會先動手。傳送師放人的那一塊只占全圖 11%，要再走一個傳點，看 562 §4.3
+  level: 71
+  until: 85
+  quest: 10108
+  count: 10
+  exp: [15000, 0]
+  answers:
+  - {zh: 人面獅身像, en: Sphinx Dungeon}
+  - {zh: 討伐馬爾杜克, en: Hunt Marduk}
+- map: in_sphinx4  # 帕莎納 30 隻，會先動手。同圖有 Lv 105 的胡狼頭神。in_sphinx5 有 79 隻，但有法老王（MVP）
+  level: 71
+  until: 85
+  quest: 10109
+  count: 10
+  exp: [15000, 0]
+  answers:
+  - {zh: 人面獅身像, en: Sphinx Dungeon}
+  - {zh: 討伐帕莎納, en: Hunt Pasana}
+- map: gl_cas01  # 鏡妖 35 隻，會先動手。同圖有 Lv 120 的鴞裊男爵
+  level: 71
+  until: 85
+  quest: 10110
+  count: 10
+  exp: [20000, 0]
+  answers:
+  - {zh: 克雷斯特漢姆古城, en: Glast Heim}
+  - {zh: 討伐鏡妖, en: Hunt Dark Frame}
+- map: gl_church  # 闇神官 85 隻，會先動手
+  level: 71
+  until: 85
+  quest: 10111
+  count: 10
+  exp: [20000, 0]
+  answers:
+  - {zh: 克雷斯特漢姆古城, en: Glast Heim}
+  - {zh: 討伐闇神官, en: Hunt Evil Druid}
+- map: gl_church  # 惡靈 78 隻，會先動手
+  level: 71
+  until: 85
+  quest: 10112
+  count: 10
+  exp: [20000, 0]
+  answers:
+  - {zh: 克雷斯特漢姆古城, en: Glast Heim}
+  - {zh: 討伐惡靈, en: Hunt Wraith}
+- map: gl_step  # 幽靈弓箭手 13 隻，會先動手。gl_knt02 有 38 隻，但同圖是一大群 Lv 115 以上的怪
+  level: 71
+  until: 85
+  quest: 10113
+  count: 10
+  exp: [20000, 0]
+  answers:
+  - {zh: 克雷斯特漢姆古城, en: Glast Heim}
+  - {zh: 討伐幽靈弓箭手, en: Hunt Raydric Archer}
+- map: yuno_fild09  # 七彩大嘴鳥 182 隻
+  level: 71
+  until: 85
+  quest: 10114
+  count: 20
+  exp: [30000, 0]
+  answers:
+  - {zh: 朱諾一帶, en: Juno Area}
+  - {zh: 討伐七彩大嘴鳥, en: Hunt Grand Peco}
+- map: yuno_fild02  # 沙妖 185 隻，會先動手
+  level: 71
+  until: 85
+  quest: 10115
+  count: 20
+  exp: [30000, 0]
+  answers:
+  - {zh: 朱諾一帶, en: Juno Area}
+  - {zh: 討伐沙妖, en: Hunt Sleeper}
+- map: yuno_fild11  # 魔羌 139 隻
+  level: 71
+  until: 85
+  quest: 10116
+  count: 20
+  exp: [30000, 0]
+  answers:
+  - {zh: 朱諾一帶, en: Juno Area}
+  - {zh: 討伐魔羌, en: Hunt Goat}
+- map: yuno_fild03  # 鳥人哈比 174 隻，會先動手
+  level: 71
+  until: 85
+  quest: 10117
+  count: 20
+  exp: [30000, 0]
+  answers:
+  - {zh: 朱諾一帶, en: Juno Area}
+  - {zh: 討伐鳥人哈比, en: Hunt Harpy}
+- map: c_tower2  # 古鐘魔 55 隻
+  level: 71
+  until: 85
+  quest: 10118
+  count: 15
+  exp: [25000, 0]
+  answers:
+  - {zh: 鐘塔, en: Clock Tower}
+  - {zh: 討伐古鐘魔, en: Hunt Clock}
+- map: c_tower1  # 朽魔 107 隻，會先動手
+  level: 71
+  until: 85
+  quest: 10119
+  count: 15
+  exp: [25000, 0]
+  answers:
+  - {zh: 鐘塔, en: Clock Tower}
+  - {zh: 討伐朽魔, en: Hunt Punk}
+- map: c_tower1  # 飛行魔書 107 隻，會先動手
+  level: 71
+  until: 85
+  quest: 10120
+  count: 15
+  exp: [25000, 0]
+  answers:
+  - {zh: 鐘塔, en: Clock Tower}
+  - {zh: 討伐飛行魔書, en: Hunt Rideword}
+- map: mosk_dun03  # 樹林女巫 39 隻，會先動手。圖上有青冠龍（MVP）
+  level: 71
+  until: 85
+  quest: 10121
+  count: 15
+  exp: [30000, 0]
+  answers:
+  - {zh: 地方島嶼, en: Localized Islands}
+  - {zh: 討伐樹林女巫, en: Hunt Kikimora}
+- map: ama_dun01  # 米雅畢 91 隻
+  level: 71
+  until: 85
+  quest: 10122
+  count: 15
+  exp: [30000, 0]
+  answers:
+  - {zh: 地方島嶼, en: Localized Islands}
+  - {zh: 討伐米雅畢, en: Hunt Miyabi Doll}
+- map: lou_fild01  # 米糕 60 隻
+  level: 71
+  until: 85
+  quest: 10123
+  count: 15
+  exp: [30000, 0]
+  answers:
+  - {zh: 地方島嶼, en: Localized Islands}
+  - {zh: 討伐米糕, en: Hunt Mi Gao}
+- map: bra_fild01  # 無頭騾 40 隻，會先動手。免費傳送師到不了，走法看 562 §4.3
+  level: 71
+  until: 85
+  quest: 5055
+  count: 15
+  exp: [30000, 0]
+  answers:
+  - {zh: 地方島嶼, en: Localized Islands}
+  - {zh: 討伐無頭騾, en: Hunt Headless Mule}
+- map: ayo_dun02  # 塔嚕安 116 隻，會先動手
+  level: 71
+  until: 85
+  quest: 5056
+  count: 15
+  exp: [30000, 0]
+  answers:
+  - {zh: 地方島嶼, en: Localized Islands}
+  - {zh: 討伐塔嚕安, en: Hunt Tamruan}
+- map: gon_fild01  # 元宵童子 70 隻。只看背包裡的面具，不算打了幾隻
+  level: 71
+  until: 85
+  quest: 5057
+  count: 0
+  exp: [30000, 0]
+  items:
+  - {item: 7187, count: 30, from: [{monster: 1409, map: gon_fild01, amount: 70, chance_pct: 15}]}  # 慶典面具
+  answers:
+  - {zh: 地方島嶼, en: Localized Islands}
+  - {zh: 為慶典收集慶典面具, en: Gather Festival Masks for the Festival}

@@ -3,12 +3,13 @@
 from __future__ import annotations
 
 import functools
-from collections.abc import Mapping, Sequence
+from collections.abc import Sequence
 
 from ro_agent.behavior.town.places import Place
 from ro_agent.behavior.town.talk import Chooser, plain
 from ro_agent.behavior.town.warper_table import REGIONS
 from ro_agent.rules.one_way_table import PORTALS
+from ro_agent.rules.ways_out import portals_from
 
 PLACE = Place("prt_fild08", (166, 372))
 #: From here the walk to the warper is short. Elsewhere the client's own route is taken.
@@ -17,21 +18,10 @@ NEXT_PAGE = "下一頁"
 TOWNS = "城鎮"
 
 
-@functools.lru_cache(maxsize=32)
-def _portals_from(start: str) -> Mapping[str, int]:
-    found, todo = {start: 0}, [start]
-    for name in todo:
-        for to in PORTALS.get(name, ()):
-            if to not in found:
-                found[to] = found[name] + 1
-                todo.append(to)
-    return found
-
-
 def is_shorter(here: str, goal: str) -> bool:
     """On foot to him and by him to the goal, and not all of the way on foot. Seen live: with 706 Zeny and no wing from
     Geffen to the cave of Payon, thirteen portals, and he stands seven away."""
-    far = _portals_from(here.casefold())
+    far = portals_from(here.casefold())
     him, there = far.get(PLACE.map), far.get(goal.casefold())
     return him is not None and (there is None or him + 1 < there)
 

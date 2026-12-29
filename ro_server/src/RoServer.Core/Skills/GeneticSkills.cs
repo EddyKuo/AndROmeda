@@ -10,15 +10,13 @@
 //   12048-12051 / 14703-14707 (interval 333, 9595-9596), SC_TEARGAS 12303-12306 / 14880-14890 / HIT 7579-7580 /
 //   FLEE 7707-7708, SC_SMOKEPOWDER FLEE 7705-7706;
 //   battle.cpp: SC_GN_CARTBOOST mastery ATK 3864-3867, SC_SPORE_EXPLOSION 1851-1852, SC_SMOKEPOWDER 1862-1867,
-//   SC_BLOODSUCKER 1983-1984, SC_THORNSTRAP ending on fire hits 601-602 (not ported: needs the attacker's skill).
+//   SC_BLOODSUCKER 1983-1984.
 // Coverage: GN_CART_TORNADO, GN_CARTCANNON, GN_CARTBOOST, GN_THORNS_TRAP, GN_BLOOD_SUCKER (the status), GN_SPORE_EXPLOSION,
 // GN_CRAZYWEED(_ATK), GN_DEMONIC_FIRE, GN_FIRE_EXPANSION (all five levels), GN_FIRE_EXPANSION_SMOKE_POWDER / TEAR_GAS /
 // ACID, GN_HELLS_PLANT(_ATK), GN_MANDRAGORA.
-// Left out: GN_WALLOFTHORN (its HP, knockback and the fire turning it into a Fire Wall), GN_SLINGITEM and the thrown
-// items (the produce menus are in ProduceMix.cs with their clif_msg_skill lines, skill.cpp:13386-13503, 13867, 13889),
-// Cart Tornado / Cart Cannon hit bonus (modifyHitRate),
-// Cart Cannon's cannonball element, SC_BLOODSUCKER's heal (battle_calc_damage on the attacker side is not hooked),
-// SC_MANDRAGORA's fixed cast time (skill.cpp:10356-10357), Cart Boost's speed and mastery ATK.
+// Elsewhere: GN_WALLOFTHORN's cells in SkillUnits.cs / SkillUnitBlocks.cs, the produce menus of the thrown items in
+// ProduceMix.cs, the hit bonus in WeaponAttack.cs (modifyHitRate).
+// Left out: SC_THORNSTRAP ending on fire hits (battle.cpp:601-602: AttrFix does not know the attacker's skill).
 // The fourth-job SC_BIONIC_WOODENWARRIOR / SC_BIONIC_WOODEN_FAIRY doubles are ported (carttornado.cpp:21-22,
 // cartcannon.cpp:15-20, sporeexplosion.cpp:22-23).
 using RoServer.Core.Battle;

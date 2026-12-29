@@ -133,6 +133,9 @@ steps:
       - {item: 12385, against: [2035], every_s: 6, keep: [0]}
       - {item: 12384, against: [2035], every_s: 9, keep: [0], ground: true}
       prefer:
+      # 念力連擊 5 級 1,750%，詠唱 0.4 秒，一秒一次。學了就只放它：隕石術要唱三秒，等它唱完已經可以再放三次。
+      # 沒學的（沒轉生的巫師、冰雷流）照下面的順序。
+      - {skill: 400, alone: true}
       - {skill: 83, against: [2035]}
       - {skill: 83, hits: 2}
       - {skill: 89, hits: 2}
@@ -177,8 +180,8 @@ steps:
   do: gather
   wear: [2796, 2797]
   items:
-  - {item: 6152, count: 1, from: [{monster: 2047, map: spl_fild02, wearing: 2796}], shop: ~}
-  - {item: 6151, count: 1, from: [{monster: 2049, map: spl_fild02, wearing: 2797}], shop: ~}
+  - {item: 6152, count: 1, from: [{monster: 2047, map: spl_fild02, wearing: 2796, fly: true}], shop: ~}
+  - {item: 6151, count: 1, from: [{monster: 2049, map: spl_fild02, wearing: 2797, fly: true}], shop: ~}
   source: db/re/item_db_equip.yml（2796、2797 的 bAddMonsterIdDropItem）
 - when: {no_quest: true}
   do: talk
@@ -209,4 +212,5 @@ never_sell: [2796, 2797, 6151, 6152, 12384, 12385, 12386, 12387]
 reward: [{item: 5753, count: 1}, {item: 2795, count: 1}]
 hard: >-
   兩種材料掉率只有 0.7%，不受伺服器掉寶倍率影響，平均要打 286 隻、每隻約 46,000 HP。超魔導師 99/70 自己打，在地圖上
-  468 秒只打倒 1 隻（2026-12-26 實測），照這樣推算要三十幾小時；要組隊。考場兩批怪要在 303 秒內清完，靠彩虹紅寶石和角落的冰牆。
+  468 秒只打倒 1 隻（2026-12-26 實測），照這樣推算要三十幾小時；要組隊。考場兩批怪要在 303 秒內清完，靠念力連擊；
+  2026-12-29 一個人試了九次才過，每次約 76 瓶白色糖漿。

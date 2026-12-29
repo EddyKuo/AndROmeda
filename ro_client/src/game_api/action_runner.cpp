@@ -25,6 +25,16 @@ int damaged_in(const Items& bag) {
     return int(std::ranges::count_if(bag, [](const auto& entry) { return entry.second.damaged; }));
 }
 
+std::optional<std::int64_t> refine_fee(const RefineNow& now, std::uint32_t material) {
+    const auto found = std::ranges::find(now.materials, material, &RefineNow::Material::item_id);
+    return found == now.materials.end() ? std::nullopt : std::optional(found->fee);
+}
+
+const ShopNow::Barter* barter_row(const ShopNow& shop, const Json& line) {
+    const auto row = std::ranges::find(shop.barter, std::uint32_t(integer(line, "row")), &ShopNow::Barter::row);
+    return row != shop.barter.end() && row->item_id == std::uint32_t(integer(line, "itemId")) ? &*row : nullptr;
+}
+
 bool uses_body(const std::string& kind) {
     static const std::vector<std::string> kinds{"move_to", "attack",   "cast_unit",       "cast_ground", "pick_up",
                                                 "navigate", "teleport", "homunculus_rest", "set_sitting"};
@@ -69,7 +79,7 @@ constexpr double cast_answer_ms = 2000, cast_settle_ms = 700, wing_ms = 1500, go
 constexpr double motion_margin_ms = 140;
 constexpr double combo_margin_ms = 30;
 constexpr int max_asked_again = 4;
-constexpr double answer_gap_ms = 300, page_ms = 6000, late_fee_ms = 500;
+constexpr double answer_gap_ms = 300, page_ms = 6000, late_fee_ms = 500, list_ms = 1000;
 
 int option_at(const std::vector<std::string>& options, const std::string& start) {
     const auto found = std::ranges::find_if(options, [&](const std::string& o) { return o.starts_with(start); });
@@ -80,6 +90,8 @@ std::string buy_failure(std::int64_t code) { // rathena e_purchase_result
     if (code == 1) return "NotEnoughZeny";
     if (code == 2) return "Overweight";
     if (code == 3) return "BagFull";
+    if (code == 14) return "MissingItem";                 // PURCHASE_FAIL_GOODS
+    if (code == 13) return "MissingItem: out of stock";   // PURCHASE_FAIL_STOCK_EMPTY
     return "ServerRefused: code " + std::to_string(code);
 }
 std::string bank_failure(const std::string& kind, int reason) { // rathena e_BANKING_DEPOSIT_ACK, e_BANKING_WITHDRAW_ACK
@@ -129,7 +141,7 @@ ActionRunner::Track& ActionRunner::open(const Action& action) {
     t.sent_at = hands_->now_ms();
     t.moves = hero_.moves;
     t.zeny = hero_.zeny;
-    t.bank = hands_->bank().answers;
+    t.bank = action.kind == "bank_look" ? hands_->bank().looks : hands_->bank().answers;
     t.listed = hands_->make_list().has_value();
     t.sp = hero_.sp;
     t.requests = hands_->order().sent;
@@ -265,6 +277,22 @@ Price ActionRunner::price_of(const Action& action) const {
         }
         return {true, total};
     }
+    if (action.kind == "barter_buy") {
+        if (!hands_ || !args_error(action.kind, action.args).empty()) return {};
+        const auto shop = hands_->shop();
+        std::int64_t total = 0;
+        for (const auto& line : action.args["rows"].as_array()) {
+            const auto* row = barter_row(shop, line);
+            if (!row) return {};
+            total += row->price * integer(line, "amount");
+        }
+        return {true, total};
+    }
+    if (action.kind == "refine_do") {
+        if (!hands_ || !args_error(action.kind, action.args).empty()) return {};
+        const auto fee = refine_fee(hands_->refine(), std::uint32_t(integer(action.args, "material")));
+        return {fee.has_value(), fee.value_or(0)};
+    }
     // The price is only known once the NPC names it, so the most it may cost is what counts.
     if (action.kind == "repair") return {action.args["maxTotal"].is_number(), integer(action.args, "maxTotal")};
     if (action.kind == "navigate") return {true, integer(action.args, "maxZeny")};
@@ -354,6 +382,17 @@ void ActionRunner::on_event(Track& t, const GameEvent& e) {
         auto result = spent(t);
         result.set("itemId", t.item).set("delta", (long long)(amount_of(hands_->bag(), t.item) - t.before));
         finish(t, Progress::confirmed, {}, result);
+    } else if (e.type == "_buy_result" && kind == "barter_buy") {
+        if (n("code") != 0 && n("code") != 12) return finish(t, Progress::rejected, buy_failure(n("code")));
+        finish(t, Progress::confirmed, {}, spent(t));
+    } else if (e.type == "_buy_result" && kind == "refine_do" && t.outcome < 0) {
+        finish(t, Progress::rejected, buy_failure(n("code"))); // the fee cannot be paid; nothing is said otherwise
+    } else if (e.type == "_refine_ack" && kind == "refine_do" && n("index") == t.index && t.outcome < 0) {
+        t.outcome = int(n("result"));
+        t.amount = int(n("refine"));
+        t.sent_at = hands_->now_ms();
+    } else if (e.type == "_card_ack" && kind == "card_insert" && n("index") == t.index) {
+        finish(t, ok ? Progress::confirmed : Progress::rejected, ok ? "" : "ServerRefused");
     } else if (e.type == "_sell_result" && kind == "shop_sell") {
         if (n("code") != 0) return finish(t, Progress::rejected, "ServerRefused: code " + std::to_string(n("code")));
         finish(t, Progress::confirmed, {}, with("earned", std::max<std::int64_t>(0, hero_.zeny - t.zeny)));
@@ -455,6 +494,7 @@ void ActionRunner::step(Track& t) {
     if (kind.starts_with("room_")) return step_room(t);
     if (kind.starts_with("party_")) return step_party(t);
     if (kind == "repair") return step_repair(t);
+    if (kind.starts_with("refine_")) return step_refine(t);
     if (kind.starts_with("allocate_")) return step_points(t);
     if (kind == "set_sitting") {
         if (hero_.sitting == t.args["sitting"].as_bool()) finish(t, Progress::confirmed);
@@ -486,10 +526,12 @@ void ActionRunner::step(Track& t) {
         else if (shop.mode == text(t.args, "mode")) finish(t, Progress::confirmed);
     } else if (kind.starts_with("bank_")) {
         const auto bank = hands_->bank();
-        if (bank.answers == t.bank) return;
+        const bool look = kind == "bank_look"; // seen live: its answer was taken for that of a deposit which never arrived
+        if ((look ? bank.looks : bank.answers) == t.bank) return;
         auto result = with("balance", bank.zeny);
         result.set("delta", (long long)(hero_.zeny - t.zeny));
-        finish(t, bank.reason == 0 ? Progress::confirmed : Progress::rejected, bank.reason == 0 ? "" : bank_failure(kind, bank.reason), result);
+        const int reason = look ? 0 : bank.reason;
+        finish(t, reason == 0 ? Progress::confirmed : Progress::rejected, reason == 0 ? "" : bank_failure(kind, reason), result);
     } else if (kind == "storage_close") {
         if (!hands_->storage().open) finish(t, Progress::confirmed);
     } else if (kind.starts_with("storage_") || kind.starts_with("cart_")) {
@@ -809,6 +851,31 @@ void ActionRunner::step_repair(Track& t) {
     t.zeny = hero_.zeny;
     t.sent_at = now;
     hands_->dialog_choose(std::size_t(yes));
+}
+
+void ActionRunner::step_refine(Track& t) {
+    const auto now = hands_->refine();
+    if (t.kind == "refine_put") {
+        if (now.lists != t.lists && now.cannot_refine) return finish(t, Progress::rejected, "InvalidTarget: it cannot be refined any further");
+        if (now.lists != t.lists && now.index == t.index) return finish(t, Progress::confirmed);
+        if (!now.open) finish(t, Progress::rejected, hero_.moves != t.moves ? "MapChanged" : "NotReady: the window was closed");
+        return;
+    }
+    if (t.outcome < 0) {
+        // The answer may be lost with the map; what was used up is still in the bag's list, or not.
+        if (hero_.moves != t.moves) finish(t, Progress::unknown, "MapChanged");
+        return;
+    }
+    // Settled once the client shows it, so that the next try is planned with the new list and the new fingerprint. The
+    // thing leaves the bag, or a new list comes, right behind the answer.
+    static constexpr const char* outcomes[]{"success", "broken", "downgraded", "failed"}; // rathena e_ack_itemrefining
+    const bool broken = t.outcome == 1;
+    const bool shown = broken ? !hands_->bag().contains(std::uint16_t(t.index)) : now.lists != t.lists || !now.open;
+    if (!shown && hands_->now_ms() - t.sent_at < list_ms) return;
+    auto result = spent(t);
+    result.set("result", t.outcome < 4 ? Json(outcomes[t.outcome]) : Json("failed"));
+    result.set("refine", broken ? Json() : Json(t.amount));
+    finish(t, Progress::confirmed, {}, result);
 }
 
 void ActionRunner::step_storage(Track& t) {

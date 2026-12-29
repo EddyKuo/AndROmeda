@@ -39,7 +39,7 @@ def saves(s: Situation, q: QuestMemory, name: str) -> bool:
     if not too_poor(s, q):
         return False
     wanted = s.memory.town.trial_zeny
-    q.label = f"{name}：下一關要好的裝備和藥水，先存到 {wanted} Zeny，現在有 {s.me.zeny or 0}"
+    q.label = f"{name}：下一關要好的裝備和藥水，先存到 {wanted:,} Zeny，現在有 {s.me.zeny or 0:,}"
     return True
 
 

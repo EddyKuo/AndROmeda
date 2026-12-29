@@ -50,6 +50,7 @@
 | `npc_markup_case.py` | 對話裡的 `<b>`、`<i>`、`<font>`、`<NAVI>` 標籤顯示成樣式 |
 | `npc_links_case.py` | 點對話裡的導航連結和物品連結；client 讀到自己的封包長度表 |
 | `npc_menu_scroll_case.py` | 針對 `ro_server`。免費傳送師的長選單可以捲動，點選後傳送 |
+| `tower_trial_case.py` | 針對測試用的 `ro_server`（不接受 7900）。無限之塔試煉：入口、進塔、女神像三選一 |
 | `memorial_case.py` | 兩人組隊進出記憶迷宮：建立、進入、倒數、解散視窗 |
 | `bgqueue_case.py` | 自己啟動一個 `ro_server` 和機器人。戰場排隊視窗的申請、取消、入場 |
 | `job_paths_case.py` | 自己啟動多個暫用的 `ro_server`。照 `job_paths.json` 走完轉職路線，拍下每個 NPC 和每頁對話，給轉職指南用 |

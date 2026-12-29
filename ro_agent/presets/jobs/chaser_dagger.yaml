@@ -59,14 +59,26 @@ attack_skills:
     sp_above: 30%
     min_safe_hits: 2
 
-  - skill: 致命威脅             # 三轉，打一群
+  - skill: 致命威脅             # 三轉，打一群。6 級以前容易打空，範圍也小，還不如背刺
     use_learned_max: true
+    learned_at_least: 6
     sp_above: 20%
     min_safe_hits: 2
 
-  - skill: 致命威脅             # 只有一隻時，SP 多才用
+  - skill: 致命威脅             # 只有一隻時，143 級以前 SP 多才用
     use_learned_max: true
+    learned_at_least: 6
     sp_above: 60%
+
+  - skill: 偷竊                 # 多一份掉落物可以賣。一隻只偷得到一次，最多試 3 次
+    use_learned_max: true
+    sp_above: 10%   # 只要 10 SP，門檻比音速投擲那些低才輪得到
+
+  - skill: 致命威脅             # 傷害跟著 Base 等級長。143 級起，同樣的 SP 打得比背刺多，又快三倍
+    use_learned_max: true
+    learned_at_least: 10
+    base_level_at_least: 143
+    sp_above: 20%
 
   - skill: 背刺                 # 二轉，單體
     use_learned_max: true

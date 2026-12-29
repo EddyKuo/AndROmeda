@@ -9,7 +9,8 @@ namespace client::plugins {
 namespace {
 
 // args: "name:type" words; a trailing '?' marks an optional key. Types: cell, id, level, index, amount, one
-// (exactly 1), zeny, step, int, bool, key (a unit or item key), print (fingerprint), text, a|b|c (one of).
+// (exactly 1), zeny, step, int, bool, key (a unit or item key), print (fingerprint), text, a|b|c (one of), and the
+// lists buy, sell and barter.
 constexpr const char* bag_key = "index:index itemId:id fingerprint:print";
 
 ActionSpec spec(std::string kind, std::vector<std::string> any_of, std::string read, std::string args, Lane lane, Lock lock, double settle_ms) {
@@ -60,6 +61,13 @@ std::vector<ActionSpec> build() {
         spec("shop_buy", {"act.shop.buy"}, "", "shopKey:key revision:step items:buy maxTotal:zeny", Lane::consume, Lock::money, 10000),
         spec("shop_sell", {"act.shop.sell"}, "read.bag", "shopKey:key revision:step items:sell", Lane::consume, Lock::money, 10000),
         spec("shop_close", shop, "", "", Lane::none, Lock::none, 5000),
+        spec("barter_buy", {"act.shop.buy"}, "read.bag", "shopKey:key revision:step rows:barter maxTotal:zeny", Lane::consume, Lock::money, 10000),
+        // A smith's window: nothing is used up by putting a thing in.
+        spec("refine_put", {"act.refine"}, "read.bag", bag, Lane::dialog, Lock::none, 5000),
+        spec("refine_do", {"act.refine"}, "read.bag", bag + " material:id blessing:bool? maxTotal:zeny", Lane::consume, Lock::money, 10000),
+        spec("refine_close", {"act.refine"}, "", "", Lane::none, Lock::none, 1000),
+        // The card is gone from the bag for good, so an unknown end is one of things moved, not of a potion drunk.
+        spec("card_insert", {"act.refine"}, "read.bag", bag + " cardIndex:index cardItemId:id", Lane::consume, Lock::storage, 5000),
         spec("repair", {"act.shop.repair"}, "read.world", "target:key maxTotal:zeny", Lane::consume, Lock::money, 20000),
         spec("storage_put", {"act.storage.deposit"}, "read.bag", bag_amount, Lane::consume, Lock::storage, 5000),
         spec("cart_to_storage", {"act.storage.deposit"}, "read.bag", bag_amount, Lane::consume, Lock::storage, 5000),
@@ -108,6 +116,21 @@ std::string check_value(const std::string& type, const Json& v) {
             const auto why = check_object(type == "buy" ? "itemId:id amount:amount unitPrice:zeny" : std::string(bag_key) + " amount:amount", copy, "items");
             if (!why.empty()) return "a list of items (" + why + ")";
             if (!rows.insert(item[type == "buy" ? "itemId" : "index"].as_number()).second) return "a list without the same item twice";
+        }
+        return "";
+    }
+    if (type == "barter") {
+        if (!v.is_array() || v.as_array().empty() || v.as_array().size() > 100) return "a list of 1 to 100 rows";
+        std::set<double> rows, items;
+        for (const auto& line : v.as_array()) {
+            if (!line.is_object()) return "a list of objects";
+            Json copy = line;
+            const auto why = check_object("row:index itemId:id amount:amount", copy, "rows");
+            if (!why.empty()) return "a list of rows (" + why + ")";
+            // The server drops the whole order then (rathena clif_parse_barter_buy).
+            if (!rows.insert(line["row"].as_number()).second || !items.insert(line["itemId"].as_number()).second) {
+                return "a list without the same row or item twice";
+            }
         }
         return "";
     }
@@ -180,7 +203,7 @@ bool permitted(const ActionSpec& spec, const Json& args, const Permissions& gran
 }
 
 bool spends(const ActionSpec& spec, const Json& args) {
-    return spec.kind == "shop_buy" || spec.kind == "repair" || (spec.kind == "navigate" && args["maxZeny"].as_number() > 0);
+    return spec.kind == "shop_buy" || spec.kind == "barter_buy" || spec.kind == "refine_do" || spec.kind == "repair" || (spec.kind == "navigate" && args["maxZeny"].as_number() > 0);
 }
 
 std::int64_t money_cap(const Json& args) { return std::int64_t(args[args.has("maxTotal") ? "maxTotal" : "maxZeny"].as_number(0)); }
@@ -192,6 +215,12 @@ Evidence compare(const ActionSpec& spec, const Json& args, const Belongings& bef
     const auto item = std::int64_t(args["itemId"].as_number());
     const auto amount = std::int64_t(args["amount"].as_number());
     if (spec.kind == "use_item") bag[item] = -1;
+    // How a try ended cannot be told any more, only that it was made: the material goes in every case.
+    else if (spec.kind == "refine_do") bag[std::int64_t(args["material"].as_number())] = -1;
+    else if (spec.kind == "card_insert") bag[std::int64_t(args["cardItemId"].as_number())] = -1;
+    else if (spec.kind == "barter_buy") {
+        for (const auto& row : args["rows"].as_array()) bag[std::int64_t(row["itemId"].as_number())] += std::int64_t(row["amount"].as_number());
+    }
     else if (spec.kind == "shop_buy" || spec.kind == "shop_sell") {
         zeny = spec.kind == "shop_buy" ? -1 : 1;
         for (const auto& row : args["items"].as_array()) bag[std::int64_t(row["itemId"].as_number())] -= zeny * std::int64_t(row["amount"].as_number());

@@ -69,6 +69,34 @@ public sealed partial class MapInstance
     }
     public Unit? Find(int id) { Actor.CheckAccess(); return _units.GetValueOrDefault(id); }
 
+    /// <summary>The units of this map that have a target: the ones TargetedCount has to look at.</summary>
+    private readonly HashSet<Unit> _aiming = [];
+
+    /// <summary>After unit.Target was set, or the unit came to this map with one (Combat.SetTarget, Place).</summary>
+    internal void TargetChanged(Unit unit)
+    {
+        Actor.CheckAccess();
+        lock (_aiming)
+        {
+            if (unit.Target != 0 && unit.Map == this) _aiming.Add(unit);
+            else _aiming.Remove(unit);
+        }
+    }
+
+    /// <summary>
+    /// unit_counttargeted: the units on this map whose target is id, at most 255 (unsigned char target_count). Counted afresh:
+    /// a kept number was one too high for good whenever a target or an attacker went away in a way nobody had thought of.
+    /// From any thread, as the number was: Combat.Side(unit) is.
+    /// </summary>
+    internal int TargetedCount(int id)
+    {
+        var n = 0;
+        lock (_aiming)
+            foreach (var unit in _aiming)
+                if (unit.Target == id) n++;
+        return Math.Min(n, 255);
+    }
+
     /// <summary>The char ids of Players, kept by Add and Remove (how many players with each id are on the map).</summary>
     private readonly Dictionary<int, int> _pcChars = new();
     /// <summary>Whether a player with this char id is on the map (Players has one), without walking the blocks.</summary>
@@ -146,6 +174,7 @@ public sealed partial class MapInstance
     {
         unit.Map = this;
         _units[unit.Id] = unit;
+        if (unit.Target != 0) TargetChanged(unit);
         unit.Listed = true;
         AddBlock(unit); // map_addblock: the head of its block's list (a disabled NPC coming back keeps its place)
         World?.UnitPlaced(unit, this); // map_id2bl from any thread (GameWorld.UnitAt)
@@ -189,6 +218,12 @@ public sealed partial class MapInstance
         Actor.CheckAccess();
         StopWalking(unit);
         if (!_units.ContainsKey(unit.Id)) return;
+        if (!keepBlock) // npc_enable_target does not call unit_remove_map
+        {
+            // unit_remove_map (unit.cpp:3601-3607): "Clear target even if there is no timer", "Clear stepaction even if ..."
+            Battle.Combat.StopAttack(this, unit);
+            if (unit.StepAction || unit.StepTimer is not null) Skills.UnitSkill.StopStepAction(unit);
+        }
         Lifecycle.OnRemoving(this, unit);
         if (!_units.Remove(unit.Id)) return;
         if (unit is Player lp)
@@ -392,6 +427,11 @@ public sealed partial class MapInstance
             else if (MobWarp.TouchArea(this, tmd)) return; // Warped
         }
 
+        // A request remembered while walking (ud->stepaction): tried once the next step is under way or the walk is over
+        // (unit_step_timer runs half a step later). An attack too: between two steps the unit counts as standing, so it
+        // struck, told the client to stop here (clif_fixpos) and then walked on unseen.
+        var stepAction = TakeStepAction(unit);
+
         if (unit.ChangeTarget is { } t)
         {
             unit.ChangeTarget = null;
@@ -403,23 +443,10 @@ public sealed partial class MapInstance
             {
                 unit.ToX = unit.X;
                 unit.ToY = unit.Y;
-                return;
             }
-            if (!StartWalk(unit, unit.X, unit.Y, t.X, t.Y)) StopWalking(unit, sendStop: true);
+            else if (!StartWalk(unit, unit.X, unit.Y, t.X, t.Y)) StopWalking(unit, sendStop: true);
+            if (stepAction is { } asked) RunStepAction(unit, asked); // unit.cpp:723-744: its timer is set before the new walk
             return;
-        }
-        (int, int, int)? stepAction = null;
-        // A request remembered while walking (ud->stepaction): try it now that the step is done.
-        if (unit.StepAction && unit.TargetTo != 0)
-        {
-            unit.StepAction = false;
-            var target = unit.TargetTo;
-            unit.TargetTo = 0;
-            var (skid, sklv) = (unit.StepSkillId, unit.StepSkillLv); // unit.cpp:474-492
-            unit.StepSkillId = unit.StepSkillLv = 0;
-            // Run below, once the next step is under way or the walk ended. An attack too: between two steps the unit
-            // counts as standing, so it struck, told the client to stop here (clif_fixpos) and then walked on unseen.
-            stepAction = (target, skid, sklv);
         }
         if (unit.PathPos >= unit.Path.Count)
         {
@@ -432,7 +459,14 @@ public sealed partial class MapInstance
             // unit_walktoxy_timer: the chase path ended, update it (unit_update_chase full check).
             if (unit.TargetTo != 0) Battle.Combat.UpdateChase(this, unit, true);
             RoServer.Core.Units.ScriptUnits.WalkEnded(this, unit); // unit_walktoxy_timer: force_walk off, walk_done_event
-            if (unit.Path is null && CellStackWalk(unit)) return; // the step timer is dropped (unit.cpp:770-776)
+            if (unit.Path is null && CellStackWalk(unit))
+            {
+                // "Execute step timer on next step instead" (unit.cpp:770-776): the request stays. It was dropped here, and
+                // whoever went up to a monster and asked for a skill or a blow on the way got neither (LESSONS 2026-12-29).
+                if (stepAction is { } kept)
+                    (unit.StepAction, unit.TargetTo, unit.StepSkillId, unit.StepSkillLv) = (true, kept.Target, kept.Skill, kept.Lv);
+                return;
+            }
             if (stepAction is { } last) RunStepAction(unit, last); // the walk is over: the plain range check
             return;
         }
@@ -460,10 +494,41 @@ public sealed partial class MapInstance
         if (stepAction is { } next) RunStepAction(unit, next);
     }
 
+    /// <summary>The remembered request, no longer remembered (unit_step_timer, unit.cpp:461-472).</summary>
+    private static (int Target, int Skill, int Lv)? TakeStepAction(Unit unit)
+    {
+        if (!unit.StepAction || unit.TargetTo == 0) return null;
+        var r = (unit.TargetTo, unit.StepSkillId, unit.StepSkillLv);
+        Skills.UnitSkill.StopStepAction(unit);
+        return r;
+    }
+
+    /// <summary>
+    /// A walk that a blow stops does not take the request with it: unit_stop_walking finishes a step that is half done
+    /// with unit_walktoxy_timer, which sets the step timer (unit.cpp:1724-1729, 723-736), and leaves one that is running
+    /// from the last cell alone. One made in the first half of this step has no timer yet and is not run.
+    /// </summary>
+    private void StepActionAfterStop(Unit unit, bool fullCell)
+    {
+        if (!unit.StepAction || unit.TargetTo == 0 || (!fullCell && !unit.StepActionTried)) return;
+        unit.StepTimer?.Cancel();
+        unit.StepTimer = Actor.AddTimer(Now + unit.StepSpeed / 2, _ =>
+        {
+            unit.StepTimer = null;
+            if (unit.Map == this && !unit.IsDead && TakeStepAction(unit) is { } r) RunStepAction(unit, r);
+        });
+    }
+
     /// <summary>unit_step_timer for a remembered skill or attack (unit.cpp:474-492).</summary>
     private void RunStepAction(Unit unit, (int Target, int Skill, int Lv) r)
     {
         if (unit.Map != this) return;
+        RunRequest(unit, r);
+        unit.StepActionTried = unit.StepAction; // still out of reach: remembered again
+    }
+
+    private void RunRequest(Unit unit, (int Target, int Skill, int Lv) r)
+    {
         if (Data?.Skills.Get(r.Skill) is { } sk && (sk.Inf & 0x02) != 0) // INF_GROUND_SKILL: target_to is a cell
             Skills.UnitSkill.UsePos(this, unit, r.Target % Cells.Width, r.Target / Cells.Width, r.Skill, r.Lv);
         else if (Find(r.Target) is { } tbl && Battle.Combat.CheckVisibility(unit, tbl))
@@ -555,6 +620,7 @@ public sealed partial class MapInstance
     /// </summary>
     public void StopWalking(Unit unit, bool sendStop = false, bool moveFullCell = false)
     {
+        var fullCell = false;
         if (moveFullCell && unit.WalkTimer is { IsCancelled: false } && unit.Path is { } path && unit.PathPos < path.Count
             && unit.StepDue - Now <= unit.StepSpeed / 2 && unit.Map == this)
         {
@@ -565,6 +631,7 @@ public sealed partial class MapInstance
             {
                 MoveCell(unit, nx, ny);
                 unit.Dir = d;
+                fullCell = true;
             }
         }
         unit.WalkTimer?.Cancel();
@@ -575,6 +642,60 @@ public sealed partial class MapInstance
         unit.ToY = unit.Y;
         if (sendStop && unit.Map == this)
             Battle.Combat.FixPos(this, unit); // clif_fixpos: a disguised player's copy too
+        StepActionAfterStop(unit, fullCell);
+    }
+
+    // Ported from rathena src/map/unit.cpp:1536-1587 and 1636-1687 (commit 1c33058), GPL-3.0
+    /// <summary>
+    /// unit_stop_walking_soon: the walk ends after 0.5 to 1.5 cells, and whoever sees it is told the shorter walk, from the
+    /// exact place (cell and sixteenth of it) where the unit is now. No packet if it is on its last cell anyway.
+    /// </summary>
+    public void StopWalkingSoon(Unit unit)
+    {
+        Actor.CheckAccess();
+        if (unit.Path is not { } path || unit.WalkTimer is null || unit.PathPos >= path.Count) return;
+        int px = unit.X, py = unit.Y, sx = 8, sy = 8; // unit_data::update_pos
+        var remain = 1;
+        var shortened = false;
+        if (unit.PathPos + 1 < path.Count)
+        {
+            var d = (int)path[unit.PathPos];
+            var part = 1.0 - (double)(unit.StepDue - Now) / unit.StepSpeed;
+            if (part is > 0.0 and < 1.0)
+            {
+                // 16-31 is the cell it is on, below and above the cells beside it
+                sx = (byte)(24.0 + PathSearchPort.DirX[d] * 16.0 * part);
+                sy = (byte)(24.0 + PathSearchPort.DirY[d] * 16.0 * part);
+                px += sx < 16 ? -1 : sx > 31 ? 1 : 0;
+                py += sy < 16 ? -1 : sy > 31 ? 1 : 0;
+                sx %= 16;
+                sy %= 16;
+            }
+            else if (part >= 1.0)
+            {
+                px += PathSearchPort.DirX[d];
+                py += PathSearchPort.DirY[d];
+            }
+            if (px != unit.X || py != unit.Y) remain = 2; // more than half of this cell is done: one more
+            if (unit.PathPos + remain < path.Count)
+            {
+                path.RemoveRange(unit.PathPos + remain, path.Count - unit.PathPos - remain);
+                shortened = true;
+            }
+        }
+        (unit.ToX, unit.ToY) = (unit.X, unit.Y);
+        for (var i = unit.PathPos; i < path.Count; i++)
+        {
+            unit.ToX += PathSearchPort.DirX[(int)path[i]];
+            unit.ToY += PathSearchPort.DirY[(int)path[i]];
+        }
+        unit.ChangeTarget = null;
+        if (!shortened || GmHidden(unit)) return;
+        var move = unit.AppearPacket(Now, false); // clif_move, with bl.x, bl.y, ud->sx and ud->sy at the exact place
+        if (move is ZcNotifyMoveentry walk) walk.MoveData = new Pos2((ushort)px, (ushort)py, (ushort)unit.ToX, (ushort)unit.ToY, (byte)sx, (byte)sy);
+        SendArea(px, py, move, unit);
+        Disguise.SendSelfCopy(unit, move);
+        if (unit is Mob zm && zm.SizeEffect != 0) SendArea(px, py, SizeEffectPacket(zm)); // clif_move: tiny/big mobs (clif.cpp:2104-2107)
     }
 
     // Ported from rathena src/map/unit.cpp:3044-3095 (commit 1c33058), GPL-3.0

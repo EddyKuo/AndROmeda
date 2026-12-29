@@ -32,6 +32,34 @@ public sealed class InventoryTests : IDisposable
         Assert.Equal(ResultCode.NotFound, inv.FindItem(ctx, "No_Such_Item").Code);
     }
 
+    /// <summary>buildin_delitem_search: a quest that takes a Knife leaves the one in the hand and the carded one.</summary>
+    [Fact]
+    public void AScriptTakesThePlainItemFirst()
+    {
+        var p = _w.AddPlayer("Inv3");
+        var ctx = TestWorld.Npc(p);
+        var inv = _w.Api.Inventory;
+        Assert.True(inv.Give(ctx, new ItemAmount(Knife, 4)).Ok);
+        var knives = p.Inventory.OrderBy(i => i.Index).ToList();
+        knives[0].Equip = 2;
+        knives[1].Refine = 7;
+        knives[2].Cards[0] = 4001;
+        Assert.True(inv.Take(ctx, new ItemAmount(Knife, 1)).Ok);
+        Assert.Equal(knives.Take(3).Select(i => i.Index), p.Inventory.Select(i => i.Index).Order());
+        Assert.True(inv.Take(ctx, new ItemAmount(Knife, 1)).Ok); // only better ones left: by their slot
+        Assert.Equal(knives.Skip(1).Take(2).Select(i => i.Index), p.Inventory.Select(i => i.Index).Order());
+    }
+
+    [Fact]
+    public void ARentedItemDoesNotCount()
+    {
+        var p = _w.AddPlayer("Inv4"); // script_countitem_sub (script.cpp:7147-7155)
+        var ctx = TestWorld.Npc(p);
+        Assert.True(_w.Api.Inventory.Give(ctx, new ItemAmount(Knife, 2)).Ok);
+        p.Inventory[0].ExpireTime = DateTime.UtcNow.AddHours(1);
+        Assert.Equal(1, _w.Api.Inventory.Count(ctx, Knife).Value);
+    }
+
     [Fact]
     public void FailuresLeaveTheInventoryUnchanged()
     {

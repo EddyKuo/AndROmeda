@@ -9,6 +9,7 @@ from __future__ import annotations
 from dataclasses import replace
 
 from ro_agent.behavior.memory import WAITING, Memory, Setback
+from ro_agent.behavior.rests import Rests
 from ro_agent.behavior.situation import Halt, Hold, Outcome, Situation
 from ro_agent.behavior.town.state import TownMemory
 from ro_agent.engine.ports import PlanContext
@@ -34,6 +35,8 @@ PASSING = frozenset(
 )
 #: safety.on_storage_full: only the player can make room there.
 STORAGE_FULL = "storage_full"
+#: The one map that the player has named is too hard, or takes what we do not have (behavior.routes).
+CANNOT_STAY = "cannot_stay"
 WAITS_MS = (5_000, 15_000, 30_000, 60_000, 120_000, 300_000)
 # So long without a setback: the next one is a new one.
 FORGET_MS = 600_000
@@ -41,12 +44,16 @@ FORGET_MS = 600_000
 ENOUGH_ZENY = 100
 # A walk has ended this long ago: the game has given back what was left of the fare.
 SET_ASIDE_MS = 2_000
-# At the longest until the limits are told anew after a sale (three times ipc.control.MONEY_SEC, and a slow answer).
-LIMITS_MS = 1_500
+# At the longest until the limits are told anew after a sale: three times ipc.control.MONEY_SEC, and an answer that
+# comes late. Seen live with the CPU full: 2.3 s, and the novice gave up the lesson that brings its wings. Told earlier,
+# the wait is over at once.
+LIMITS_MS = 8_000
 
 
 # With safety.keep_going these still end the run: the player's own, or they come back by themselves (engine/comeback).
-_ENDS = frozenset({"goal_reached", "manual_takeover", "disconnected", "leader_lost", "death", STORAGE_FULL})
+_ENDS = frozenset(
+    {"goal_reached", "manual_takeover", "disconnected", "leader_lost", "death", STORAGE_FULL, CANNOT_STAY}
+)
 
 
 def goes_on(s: Situation) -> bool:
@@ -89,7 +96,9 @@ def bear(s: Situation, halt: Halt) -> Outcome:
         return Hold(f"{halt.reason}；再試一次")
     seconds = -(-(last.until_ms - s.now) // 1000)
     most = "會一直試" if endless else f"最多 {limit} 次"
-    return Hold(f"{halt.reason}；{seconds} 秒後再試（第 {last.count} 次，{most}）")
+    # That can be minutes. The dead can do nothing meanwhile, and in the middle of a talk the server lets nobody drink.
+    free = s.me.alive is not False and not _dialog_open(s)
+    return Hold(f"{halt.reason}；{seconds} 秒後再試（第 {last.count} 次，{most}）", yields=free)
 
 
 def steady_limit(context: PlanContext, town: TownMemory) -> PlanContext:
@@ -138,7 +147,7 @@ def see_limits(s: Situation) -> None:
     before, town.pay_seen = town.pay_seen, now
     if before is None or before >= ENOUGH_ZENY or now < ENOUGH_ZENY:
         return
-    town.unmended, town.last_trip = {}, None
+    town.unmended, town.last_trip = Rests(), None
     if s.memory.setback is not None and s.memory.setback.until_ms is not None:
         s.memory.setback.until_ms = s.now
 

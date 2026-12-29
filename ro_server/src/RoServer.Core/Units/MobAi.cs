@@ -312,7 +312,10 @@ public static class MobAi
             case MobSkillState.Idle:
                 break;
             default:
-                if (md.SkillState == MobSkillState.Loot) map.StopWalking(md); // unit_stop_walking_soon
+                // Looters that lost their target stop after 0.5-1.5 cells moved (mob.cpp:1642-1644). It stopped at once and
+                // without a packet, and the client let it walk on to the item: a player who picks things up beside it then
+                // struck at, or cast at, a monster that stood somewhere else for the server (LESSONS 2026-12-29).
+                if (md.SkillState == MobSkillState.Loot) map.StopWalkingSoon(md);
                 Combat.StopAttack(map, md);
                 md.SetState(MobSkillState.Idle);
                 md.NextWalkTime = (Conf(map).Get("monster_ai", 0) & 0x8) != 0
@@ -500,7 +503,7 @@ public static class MobAi
         var bc = Conf(map);
         var ai = bc.Get("monster_ai", 0);
         var chaseRefresh = bc.Get("monster_chase_refresh", 32);
-        var viewRange = md.Data.ViewRange;
+        var viewRange = md.Sc.Has(Status.Sc.Blind) ? 1 : md.Data.ViewRange; // mob.cpp:1894-1897
         var mode = md.Mode;
         var range = md.Status.Rhw.Range;
         var canMove = (mode & MobMode.CanMove) != 0 && Combat.CanMove(md, tick);

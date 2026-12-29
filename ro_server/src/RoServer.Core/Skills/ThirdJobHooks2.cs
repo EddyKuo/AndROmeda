@@ -137,6 +137,8 @@ public static class ThirdJobHooks2
         if (rnd is not null) HomunBasicSkills.Bloodlust(src, damage, flag, rnd); // SC_BLOODLUST (battle.cpp:1980-1981)
         HomunSSkills.OnAttack(src, rnd); // SC_STYLE_CHANGE fighting: a sphere (battle.cpp:1998-2002)
         if (rnd is not null) GeneticSkills.BloodSucker(src, damage, flag, rnd);
+        if ((flag & 1) != 0 && src.Sc.Get(739) is { } addAtk) damage += damage * addAtk.Val1 / 100; // SC_ADD_ATK_DAMAGE, BF_WEAPON (battle.cpp:2004-2005)
+        if ((flag & 2) != 0 && src.Sc.Get(740) is { } addMatk) damage += damage * addMatk.Val1 / 100; // SC_ADD_MATK_DAMAGE, BF_MAGIC (2006-2007)
         return MinstrelSkills.SourceDamage(src.Sc, damage, flag);
     }
 
@@ -183,7 +185,7 @@ public static class ThirdJobHooks2
 
     /// <summary>skill_check_condition_castbegin extras for players. False = fail (sent).</summary>
     public static bool CheckCastBegin(MapInstance map, Player p, SkillData s, int lv) =>
-        MechanicSkills.CheckCastBegin(p, s) && RoyalGuardSkills.CheckCastBegin(map, p, s, lv);
+        ShadowChaserSkills.CheckCastBegin(p, s) && MechanicSkills.CheckCastBegin(p, s) && RoyalGuardSkills.CheckCastBegin(map, p, s, lv);
 
     // ---- battle ----
 

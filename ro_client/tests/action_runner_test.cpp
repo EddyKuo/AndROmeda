@@ -764,16 +764,19 @@ void banking() {
     auto a = r.go("bank_look", "{}", "look");
     r.tick();
     r.expect(a, Progress::waiting, "", "no answer yet");
-    r.game.bank_ = {true, 40, 1, 0};
+    r.game.bank_ = {true, 40, 0, 0, 1};
     r.tick();
     r.expect(a, confirmed, "", "the balance");
     r.refused("bank_withdraw", R"({"zeny":41})", "NotEnoughZeny", "more than is there");
     a = r.go("bank_deposit", R"({"zeny":500})", "all of it");
-    r.game.bank_ = {true, 540, 2, 0};
+    r.game.bank_ = {true, 40, 0, 0, 2};
+    r.tick();
+    r.expect(a, Progress::waiting, "", "only the balance was told");
+    r.game.bank_ = {true, 540, 1, 0, 2};
     r.tick();
     r.expect(a, confirmed, "", "in the bank");
     a = r.go("bank_withdraw", R"({"zeny":540})", "out again");
-    r.game.bank_ = {true, 540, 3, 2};
+    r.game.bank_ = {true, 540, 2, 2, 2};
     r.tick();
     r.expect(a, Progress::rejected, "ServerRefused", "refused");
 }
@@ -1216,10 +1219,295 @@ void trading() {
     r.game.push("_sell_result", {{"code", 0}});
     r.tick();
     r.expect(a, confirmed, "", "plain gear, not identified");
+    // A potion that we have made has our name on it, and may go; that of somebody else may not.
+    auto potion = item(10, 504, it_healing, 3);
+    potion.cards = {0x00fe, 0, 0x49f1, 0x0002};
+    r.game.names[504] = "White Potion";
+    r.game.bag_[10] = potion;
+    r.refused("shop_sell", sell(potion, 3), "ProtectedItem", "nobody knows who we are");
+    r.game.me.char_id = 0x000349f1;
+    r.refused("shop_sell", sell(potion, 3), "ProtectedItem", "made by somebody else");
+    r.game.me.char_id = 0x000249f1;
+    a = r.go("shop_sell", sell(potion, 3), "sell");
+    r.game.me.zeny += 1800;
+    r.game.push("_sell_result", {{"code", 0}});
+    r.tick();
+    r.expect(a, confirmed, "", "our own potions");
+    keep("made by us, but no potion", [](Item& i) { i.cards = {0x00fe, 0, 0x49f1, 0x0002}; });
+    keep("forged by us", [](Item& i) { i.cards = {0x00ff, 0, 0x49f1, 0x0002}; });
     auto unknown = junk;
     unknown.identified = false;
     r.game.bag_[9] = unknown;
     r.refused("shop_sell", sell(unknown, 1), "ProtectedItem", "not identified and no gear");
+    check(r.runner.start(r.action("shop_close", "{}")).verdict == Verdict::done, "closing is done at once");
+}
+
+// A smith's window: what the server would drop without a word is refused, and a try is settled once the client shows it.
+void refining() {
+    using namespace ro::protocol;
+    Rig r;
+    constexpr int oridecon = 984, blessing = 6635;
+    auto knife = item(7, 1201, it_weapon);
+    knife.equipment = true, knife.location = 2, knife.refine = 7;
+    r.game.bag_[7] = knife;
+    const auto put = [&] { return line(r.game.bag_[7]); };
+    const auto attempt = [&](const std::string& more = R"("maxTotal":2000)", int material = 984) {
+        return put().substr(0, put().size() - 1) + ",\"material\":" + std::to_string(material) + "," + more + "}";
+    };
+    r.refused("refine_put", put(), "NotReady", "no window");
+    r.refused("refine_do", attempt(), "NotReady", "no window to refine in");
+    r.no_op("refine_close", "{}", "nothing to close");
+    r.game.refine_.open = true;
+    r.refused("move_to", R"({"x":51,"y":50})", "Busy", "the server lets nobody walk meanwhile");
+    r.refused("equip", put(), "Busy", "nor change clothes");
+    r.refused("navigate", R"({"map":"geffen","x":1,"y":2})", "Busy", "nor travel");
+
+    const auto unfit = [&](const char* code, const char* what, auto change) {
+        change(r.game.bag_[7]);
+        r.refused("refine_put", put(), code, what);
+        r.game.bag_[7] = knife;
+    };
+    unfit("NotReady: it is worn", "worn", [](Item& i) { i.wear_state = 2; });
+    unfit("NotReady: it is not identified", "not identified", [](Item& i) { i.identified = false; });
+    unfit("InvalidTarget", "a potion", [](Item& i) { i.type = it_healing; });
+    unfit("InvalidTarget", "a pet's egg", [](Item& i) { i.type = it_armor, i.cards[0] = 0x100; });
+    unfit("Damaged", "damaged", [](Item& i) { i.damaged = true; });
+
+    auto a = r.go("refine_put", put(), "put it in");
+    r.sent("refine put 7", "asked for its materials");
+    r.refused("refine_put", put(), "Busy", "one at a time");
+    r.tick();
+    r.waiting(a, "no list yet");
+    auto& window = r.game.refine_;
+    const auto list = [&](int fee = 2000) {
+        window.index = std::uint16_t(7), window.materials = {{oridecon, fee}}, window.blessing = 1, window.cannot_refine = false;
+        ++window.lists;
+    };
+    list();
+    r.tick();
+    r.expect(a, confirmed, "", "the list came");
+    r.no_op("refine_put", put(), "in it already");
+
+    r.refused("refine_do", attempt(R"("maxTotal":2000)", 985), "StaleStep", "a material that is not offered");
+    r.refused("refine_do", attempt(), "MissingItem: item 984", "none of it");
+    r.game.bag_[8] = item(8, oridecon, it_etc, 3);
+    r.refused("refine_do", attempt(R"("maxTotal":1999)"), "BudgetExceeded", "dearer than allowed");
+    r.refused("refine_do", attempt(R"("maxTotal":2000,"blessing":true)"), "MissingItem: item 6635", "no blessing");
+    window.blessing = 0;
+    r.refused("refine_do", attempt(R"("maxTotal":2000,"blessing":true)"), "InvalidTarget", "none may be used at this level");
+    window.blessing = 2;
+    r.game.me.zeny = 1999;
+    r.refused("refine_do", attempt(), "NotEnoughZeny", "too poor");
+    r.game.me.zeny = 10000;
+    window.index = std::uint16_t(9);
+    r.refused("refine_do", attempt(), "StaleStep", "another thing lies in it");
+    window.index = std::uint16_t(7);
+    auto quote = r.runner.price_of(r.action("refine_do", attempt()));
+    check(quote.known && quote.zeny == 2000, "the fee from the list");
+    check(!r.runner.price_of(r.action("refine_do", attempt(R"("maxTotal":2000)", 985))).known, "no fee for what is not offered");
+
+    // Success: settled with the new list, so that the next try is planned with what is true by then.
+    a = r.go("refine_do", attempt(), "refine");
+    r.sent("refine 7 with 984", "without a blessing");
+    r.refused("refine_do", attempt(), "Busy", "one try at a time");
+    check(!r.runner.cancel(a), "a try cannot be taken back");
+    r.game.me.zeny -= 2000;
+    r.game.push("_refine_ack", {{"index", 9}, {"result", 1}, {"refine", 0}});
+    r.tick();
+    r.waiting(a, "somebody else's thing");
+    r.game.push("_refine_ack", {{"index", 7}, {"result", 0}, {"refine", 8}});
+    r.game.bag_[7].refine = 8;
+    r.tick();
+    r.waiting(a, "the new list is still to come");
+    list();
+    r.tick();
+    r.expect(a, confirmed, "", "refined");
+    auto result = r.runner.poll(a).result;
+    check(result["result"].as_string() == "success" && result["refine"].as_number() == 8 && result["spent"].as_number() == 2000, "how it ended", result.dump());
+
+    const auto end = [&](int code, int refine, const char* word, const std::string& args) {
+        const auto ticket = r.go("refine_do", args, word);
+        r.game.me.zeny -= 2000;
+        r.game.push("_refine_ack", {{"index", 7}, {"result", code}, {"refine", refine}});
+        if (code == 1) r.game.bag_.erase(7);
+        else list();
+        r.tick();
+        r.expect(ticket, confirmed, "", word); // the server answered: that is what the ticket was for
+        const auto said = r.runner.poll(ticket).result;
+        check(said["result"].as_string() == word && said["spent"].as_number() == 2000, word, said.dump());
+        check(code == 1 ? said["refine"].is_null() : said["refine"].as_number() == refine, "its level then", said.dump());
+        r.game.me.zeny = 10000;
+    };
+    r.game.bag_[9] = item(9, blessing, it_etc, 2);
+    end(3, 8, "failed", attempt(R"("maxTotal":2000,"blessing":true)"));
+    r.sent("refine 7 with 984 and blessings 1", "as many as the list asks for");
+    end(2, 7, "downgraded", attempt());
+    r.game.bag_[7].refine = 7;
+    end(1, 0, "broken", attempt());
+
+    // The fee could not be paid after all; and no answer at all.
+    r.game.bag_[7] = knife;
+    a = r.go("refine_do", attempt(), "too poor by now");
+    r.game.push("_buy_result", {{"code", 1}});
+    r.tick();
+    r.expect(a, rejected, "NotEnoughZeny", "the server says so");
+    a = r.go("refine_do", attempt(), "no answer");
+    r.tick(60000);
+    r.waiting(a, "never settled by the clock");
+    ++r.game.me.moves;
+    window = {};
+    r.tick();
+    r.expect(a, unknown, "MapChanged", "the map changed: nobody knows");
+
+    // The last level: an empty list.
+    window.open = true;
+    a = r.go("refine_put", put(), "put it in");
+    window.cannot_refine = true;
+    ++window.lists;
+    r.tick();
+    r.expect(a, rejected, "InvalidTarget", "cannot be refined any further");
+    a = r.go("refine_put", put(), "put it in");
+    window.open = false;
+    r.tick();
+    r.expect(a, rejected, "NotReady", "somebody closed the window");
+    window.open = true;
+    r.game.me.manual = true;
+    check(r.runner.start(r.action("refine_close", "{}")).verdict == Verdict::done, "closing is done at once, whoever steers");
+    r.sent("refine close", "closed");
+}
+
+void inserting_cards() {
+    using namespace ro::protocol;
+    Rig r;
+    auto shirt = item(7, 2302, it_armor);
+    shirt.equipment = true, shirt.location = equip::armor;
+    auto card = item(8, 4003, it_card);
+    card.location = equip::armor;
+    r.game.bag_[7] = shirt, r.game.bag_[8] = card;
+    r.game.slots[2302] = 1;
+    const auto order = [&](int index = 8, int id = 4003) {
+        const auto gear = line(r.game.bag_[7]);
+        return gear.substr(0, gear.size() - 1) + ",\"cardIndex\":" + std::to_string(index) + ",\"cardItemId\":" + std::to_string(id) + "}";
+    };
+    const auto unfit = [&](const char* code, const char* what, auto change) {
+        change(r.game.bag_[7], r.game.bag_[8]);
+        r.refused("card_insert", order(), code, what);
+        r.game.bag_[7] = shirt, r.game.bag_[8] = card;
+    };
+    unfit("NotReady: it is worn", "worn", [](Item& gear, Item&) { gear.wear_state = 16; });
+    unfit("NotReady: it is not identified", "not identified", [](Item& gear, Item&) { gear.identified = false; });
+    unfit("InvalidTarget: no free slot", "full", [](Item& gear, Item&) { gear.cards[0] = 4001; });
+    unfit("InvalidTarget: no free slot", "forged", [](Item& gear, Item&) { gear.cards[0] = 0xff; });
+    unfit("InvalidTarget: the card does not go there", "a card for weapons", [](Item&, Item& c) { c.location = equip::hand_r; });
+    unfit("InvalidTarget: not a weapon or armour", "not a thing to wear", [](Item& gear, Item&) { gear.type = it_etc; });
+    unfit("StaleFingerprint", "no card", [](Item&, Item& c) { c.type = it_etc; });
+    unfit("ProtectedItem: a favourite", "a favourite to put it in", [](Item& gear, Item&) { gear.favorite = true; });
+    unfit("ProtectedItem: a favourite", "a favourite card", [](Item&, Item& c) { c.favorite = true; });
+    r.refused("card_insert", order(9), "StaleFingerprint", "a slot with nothing in it");
+    r.refused("card_insert", order(8, 4004), "StaleFingerprint", "another card");
+
+    auto a = r.go("card_insert", order(), "insert");
+    r.sent("card 8 into 7", "sent at once");
+    r.game.push("_card_ack", {{"index", 7}, {"cardIndex", 8}, {"ok", true}});
+    r.tick();
+    r.expect(a, confirmed, "", "it is in");
+    r.game.bag_[8].location = 0; // picked up a moment ago
+    a = r.go("card_insert", order(), "a card nobody knows the place of");
+    r.game.push("_card_ack", {{"index", 7}, {"cardIndex", 8}, {"ok", false}});
+    r.tick();
+    r.expect(a, rejected, "ServerRefused", "the server's to say");
+    r.game.slots.clear();
+    (void)r.go("card_insert", order(), "without a table of slots the server decides");
+
+    // Two sides, and a weapon for the left hand.
+    auto ring = item(1, 2601, it_armor), dagger = item(2, 1201, it_weapon), any = item(3, 4027, it_card);
+    ring.location = equip::acc_l, dagger.location = equip::hand_r | equip::hand_l;
+    any.location = equip::acc_l | equip::acc_r;
+    check(card_fits(ring, any), "a card for either accessory");
+    any.location = equip::acc_r;
+    ring.location = equip::acc_l | equip::acc_r;
+    check(!card_fits(ring, any), "a card for the right one only");
+    any.location = equip::hand_l;
+    check(!card_fits(dagger, any), "a shield's card");
+    any.location = equip::hand_r;
+    check(card_fits(dagger, any), "a weapon's card");
+}
+
+void bartering() {
+    using namespace ro::protocol;
+    Rig r;
+    constexpr int stone = 756, oridecon = 984;
+    r.game.weights = {{stone, 200}, {oridecon, 200}, {1201, 400}};
+    const auto order = [](const std::string& rows, int most = 0, const char* key = "b1", int revision = 4) {
+        return R"({"shopKey":")" + std::string(key) + R"(","revision":)" + std::to_string(revision) + R"(,"rows":[)" + rows +
+               R"(],"maxTotal":)" + std::to_string(most) + "}";
+    };
+    const std::string two = R"({"row":3,"itemId":984,"amount":2})";
+    r.refused("barter_buy", order(two), "StaleStep", "no shop");
+    r.game.shop_ = {true, "b1", "barter", 4, {}, {}, {}};
+    r.game.shop_.barter = {{3, oridecon, 0, -1, {{stone, 5, 0}}}, {5, 1010, 50000, 4, {{oridecon, 3, 0}}}, {6, 2302, 0, -1, {{1201, 1, 0}}}};
+    r.refused("barter_buy", order(two, 0, "b2"), "StaleStep", "another shop");
+    r.refused("barter_buy", order(two, 0, "b1", 3), "StaleStep", "an old list");
+    r.refused("barter_buy", order(R"({"row":5,"itemId":984,"amount":1})"), "StaleStep: row 5", "the row is something else");
+    r.refused("barter_buy", order(R"({"row":4,"itemId":984,"amount":1})"), "StaleStep: row 4", "no such row");
+    r.refused("barter_buy", order(two + "," + two), "InvalidParams", "a row twice: the server would drop it all");
+    r.refused("barter_buy", order(two), "MissingItem: item 756", "nothing to give");
+    r.refused("shop_open", R"({"shopKey":"b1","mode":"buy"})", "StaleStep", "it is no shop to buy in");
+    r.refused("move_to", R"({"x":51,"y":50})", "Busy", "the server lets nobody walk meanwhile");
+    r.game.bag_[2] = item(2, stone, it_etc, 9);
+    r.refused("barter_buy", order(two), "MissingItem: item 756", "one too few");
+    r.game.bag_[2].amount = 12;
+    r.game.me.weight = r.game.me.max_weight; // five are given for each one: it gets lighter
+    auto a = r.go("barter_buy", order(two), "exchange");
+    r.sent("barter row 3x2", "the server's number of the row");
+    r.refused("barter_buy", order(two), "Busy", "one order at a time");
+    r.game.push("_buy_result", {{"code", 0}});
+    r.tick();
+    r.expect(a, confirmed, "", "exchanged");
+    check(r.runner.poll(a).result["spent"].as_number() == 0, "for no Zeny");
+    a = r.go("barter_buy", order(two), "refused");
+    r.game.push("_buy_result", {{"code", 14}});
+    r.tick();
+    r.expect(a, rejected, "MissingItem", "the server's reason");
+    r.game.me.weight = 0;
+
+    const std::string dear = R"({"row":5,"itemId":1010,"amount":2})";
+    r.game.bag_[3] = item(3, oridecon, it_etc, 30);
+    r.game.me.zeny = 99999;
+    check(r.runner.price_of(r.action("barter_buy", order(dear, 200000))).zeny == 100000, "the Zeny on top");
+    r.refused("barter_buy", order(dear, 99999), "BudgetExceeded", "over the limit");
+    r.refused("barter_buy", order(dear, 100000), "NotEnoughZeny", "too poor");
+    r.game.me.zeny = 1000000;
+    r.refused("barter_buy", order(R"({"row":5,"itemId":1010,"amount":5})", 1000000), "MissingItem: only 4", "not so many in stock");
+    r.game.bag_[3].favorite = true;
+    r.refused("barter_buy", order(dear, 100000), "ProtectedItem: it might take slot 3", "a favourite stack");
+    r.game.bag_[4] = item(4, oridecon, it_etc, 30);
+    r.refused("barter_buy", order(dear, 100000), "ProtectedItem: it might take slot 3", "a favourite stack beside another one");
+    r.game.bag_.erase(4), r.game.bag_[3].favorite = false;
+    r.game.quest.insert(oridecon);
+    r.refused("barter_buy", order(dear, 100000), "ProtectedItem: a quest needs item 984", "what a quest asks for");
+    r.game.quest.clear();
+    a = r.go("barter_buy", order(dear, 100000), "with Zeny");
+    r.game.me.zeny -= 100000;
+    r.game.push("_buy_result", {{"code", 0}});
+    r.tick();
+    check(r.runner.poll(a).result["spent"].as_number() == 100000, "for how much");
+
+    // The server takes any one of the kind: not when that could be the good one.
+    const std::string swap = R"({"row":6,"itemId":2302,"amount":1})";
+    auto knife = item(7, 1201, it_weapon);
+    knife.equipment = true, knife.location = 2, knife.wear_state = 2;
+    r.game.bag_[7] = knife;
+    r.refused("barter_buy", order(swap), "MissingItem: item 1201", "what is worn does not count");
+    r.game.bag_[7].wear_state = 0;
+    auto good = knife;
+    good.index = 8, good.wear_state = 0, good.refine = 7;
+    r.game.bag_[8] = good;
+    r.refused("barter_buy", order(swap), "ProtectedItem", "a refined one beside it");
+    r.game.bag_.erase(8);
+    (void)r.go("barter_buy", order(swap), "a plain one");
+    r.game.shop_.barter.clear();
+    check(!r.runner.price_of(r.action("barter_buy", order(dear, 200000))).known, "no price without the row");
     check(r.runner.start(r.action("shop_close", "{}")).verdict == Verdict::done, "closing is done at once");
 }
 
@@ -1415,6 +1703,9 @@ int main() {
     rooms();
     parties();
     trading();
+    refining();
+    inserting_cards();
+    bartering();
     repairing();
     storage();
     points();

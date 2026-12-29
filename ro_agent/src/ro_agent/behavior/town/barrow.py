@@ -4,21 +4,22 @@ rents it."""
 from __future__ import annotations
 
 from ro_agent.behavior import cart
-from ro_agent.behavior.loot import BAG_SLOTS
 from ro_agent.behavior.situation import Hold, Outcome, Situation
-from ro_agent.behavior.town import goods, potions, travel
+from ro_agent.behavior.town import brews, goods, ledger, potions, talk
 from ro_agent.behavior.town.state import Trip
 from ro_agent.engine.types import ActionKind, BagItem, Intent, StorageState
+from ro_agent.rules.bag import BAG_SLOTS
 from ro_agent.rules.potions import KINDS
 from ro_agent.rules.unstorable_table import UNSTORABLE
 
-# As much of it as the bag takes, for the sale (goods.fits would leave room for the way).
+# As much of it as the bag takes, for the sale (buying.fits would leave room for the way).
 FULL_PCT = 85
 # How often what is in the cart is carried to the shop, and how often it is filled with potions, on one trip.
 MOST_LOADS, MOST_FILLS = 8, 2
 # So many times our own HP stay in the bag, the other potions ride in the cart.
 AT_HAND = 6
 UNLOAD, FILL = "unload", "fill"
+MOVES = (ActionKind.CART_TAKE, ActionKind.CART_PUT, ActionKind.CART_TO_STORAGE)
 
 
 def _on(s: Situation) -> bool:
@@ -26,7 +27,13 @@ def _on(s: Situation) -> bool:
 
 
 def _there(s: Situation) -> bool:
-    return _on(s) and s.frame.has_cart is True and s.frame.cart is not None
+    if not _on(s) or s.frame.has_cart is not True or s.frame.cart is None:
+        return False
+    if (lost := s.locked(*MOVES)) is None or ledger.late(s, lost):
+        return True
+    # That may last until the next login: the trip goes on without the cart.
+    s.skip("手推車", "上一次搬動的結果不明，對帳前不再搬", s.profile.where("items", "cart"))
+    return False
 
 
 # --- emptying ------------------------------------------------------------------------------------
@@ -34,18 +41,7 @@ def _there(s: Situation) -> bool:
 
 def _for_sale(s: Situation) -> list[BagItem]:
     trip = s.memory.town.trip
-    if not goods.sells(s) or trip is None or trip.loads >= MOST_LOADS:
-        return []
-    kept = goods.in_use(s) | {item_id for item_id, _, _ in goods.supplies(s)}
-    return [
-        item
-        for item in sorted(s.frame.cart or (), key=lambda i: i.index)
-        if item.amount > 0
-        and item.item_id not in kept
-        and item.item_id not in trip.refused
-        and item.fingerprint not in s.memory.town.unsold
-        and goods.why_not_sold(s, item) is None
-    ]
+    return [] if trip is None or trip.loads >= MOST_LOADS else goods.in_the_cart(s)
 
 
 def to_unload(s: Situation) -> bool:
@@ -57,7 +53,7 @@ def to_unload(s: Situation) -> bool:
 
 def unload(s: Situation, trip: Trip) -> Outcome:
     """Into the bag as much as it holds; the shop comes next, and then the rest."""
-    if (closing := travel.close_windows(s)) is not None:
+    if (closing := talk.close_windows(s)) is not None:
         return closing
     if (waits := _moving(s)) is not None:
         return waits
@@ -68,7 +64,7 @@ def unload(s: Situation, trip: Trip) -> Outcome:
         if amount > 0 and len(s.frame.bag) < BAG_SLOTS - 1:
             # Now: with this in the bag there may be no room for more, and then it is not our turn again.
             trip.done.discard("shop")
-            label = f"從手推車拿{goods.name_of(s, item)} × {amount}"
+            label = f"從手推車拿{goods.name_of(s, item)} × {amount:,}"
             source = s.profile.where("items", "cart")
             return cart.moved(s, ActionKind.CART_TAKE, item, amount, label, "拿去賣", source)
     trip.loads += 1
@@ -84,8 +80,10 @@ def to_put_away(s: Situation) -> BagItem | None:
     if s.memory.town.failed(ActionKind.CART_TO_STORAGE):
         return None
     kept = goods.in_use(s) | {item_id for item_id, _, _ in goods.supplies(s)}
+    refused = s.memory.town.refused(ActionKind.STORAGE_PUT)
+    drinks = KINDS.keys() - brews.kept(s)
     for item in sorted(s.frame.cart or (), key=lambda i: i.index):
-        ours = item.item_id in kept or item.item_id in KINDS or item.item_id in trip.refused or item.bound
+        ours = item.item_id in kept or item.item_id in drinks or item.item_id in refused or item.bound
         ours = ours or item.item_id in UNSTORABLE
         if item.amount > 0 and not ours and goods.why_not_sold(s, item) is not None:
             return item
@@ -100,7 +98,7 @@ def put_away(s: Situation, store: StorageState) -> Intent | Hold | None:
         return waits
     if store.used is not None and store.max is not None and store.used >= store.max:
         return None
-    label = f"存倉：{goods.name_of(s, item)} × {item.amount}（手推車）"
+    label = f"存倉：{goods.name_of(s, item)} × {item.amount:,}（手推車）"
     source = s.where("town_service", "auto_storage")
     return cart.moved(s, ActionKind.CART_TO_STORAGE, item, item.amount, label, "手推車裡的戰利品", source)
 
@@ -136,26 +134,23 @@ def _next(s: Situation) -> tuple[BagItem, int] | None:
 
 
 def fill(s: Situation, trip: Trip) -> Outcome:
-    if (closing := travel.close_windows(s)) is not None:
+    if (closing := talk.close_windows(s)) is not None:
         return closing
     if (waits := _moving(s)) is not None:
         return waits
     if (found := _next(s)) is not None and not s.memory.town.failed(ActionKind.CART_PUT):
         stack, amount = found
         trip.pushed[stack.item_id] = trip.pushed.get(stack.item_id, 0) + 1
-        label = f"把{goods.name_of(s, stack)} × {amount} 放進手推車"
+        label = f"把{goods.name_of(s, stack)} × {amount:,} 放進手推車"
         return cart.moved(
             s, ActionKind.CART_PUT, stack, amount, label, "身上夠用了，其他的用推的", s.profile.where("items", "cart")
         )
     trip.fills += 1
-    trip.potions = None
-    trip.bought.clear()
-    trip.done = {name for name in trip.done if not name.startswith("shop")}
+    trip.shop_again()
     return None
 
 
 def _moving(s: Situation) -> Hold | None:
-    kinds = (ActionKind.CART_TAKE, ActionKind.CART_PUT, ActionKind.CART_TO_STORAGE)
-    if s.waiting(*kinds) is not None or s.locked(*kinds) is not None:
+    if s.waiting(*MOVES) is not None or s.locked(*MOVES) is not None:
         return Hold("等待手推車搬動的結果")
     return None

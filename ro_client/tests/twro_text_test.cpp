@@ -39,6 +39,11 @@ int main() {
     t.add_row("foe\tJob Change Monster\t轉職用魔物");
     require(*t.monster(1002, "Job Change Monster") == "轉職用魔物" && *t.monster(1002, "Job Change Monster#1") == "轉職用魔物");
     require(*t.monster(1002, "Poring") == "波利" && !t.monster(1003, "Poring"));
+    // Companions: only under the name their class came with; one that its owner named stays.
+    t.add_row("mate\t1002\tPoring\t波利");
+    t.add_row("mate\t6001\tLif\t麗芙");
+    require(*t.mate(1002, "Poring") == "波利" && *t.mate(6001, "Lif") == "麗芙");
+    require(!t.mate(1002, "Lif") && !t.mate(6001, "Ben") && !t.mate(1002, ""));
     require(t.npc("prontera", 29, 207, "Kafra Employee#prt") && *t.npc("prontera", 29, 207, "Kafra Employee") == "卡普拉 職員");
     require(!t.npc("prontera", 30, 207, "Kafra Employee"));
 
@@ -160,5 +165,31 @@ int main() {
             std::vector<std::string>{"[迪特里希]", "謝謝您，請好好休息～"});
     require(p.dialogue({"Bring me 3 Porings."}) == std::vector<std::string>{"請帶3 波利給我。"});
     require(p.dialogue({"Bring me something."}) == std::vector<std::string>{"請帶something給我。"});
+    // What the player types where a script waits for an English answer.
+    p.add_row("answer\tBruspetti\t布魯");
+    p.add_row("answer\tGunther Doubleharmony\t鈞特．雙和弦");
+    p.add_row("answer\tthe 1st squad's final mission\t第1分隊最後任務");
+    p.add_row("answer\tHopeless bastard!\t沒救的混蛋！");
+    p.add_row("answer\tVarmunt\t布魯"); // the first row counts
+    p.add_row("answer\tCardinal's Hat\t樞機");
+    require(p.answer("布魯") == "Bruspetti");
+    require(p.answer(" 布魯。 ") == "Bruspetti");
+    require(p.answer("鈞特 雙和弦") == "Gunther Doubleharmony"); // nobody types the middle dot
+    require(p.answer("鈞特・雙和弦") == "Gunther Doubleharmony");
+    require(p.answer("第１分隊最後任務") == "the 1st squad's final mission");
+    require(p.answer("沒救的混蛋!") == "Hopeless bastard!");
+    require(p.answer("Bruspetti") == "Bruspetti");
+    require(p.answer("bruspetti!") == "bruspetti!"); // English goes out as typed
+    require(p.answer("布魯斯") == "布魯斯");
+    // Several keywords in one line (quests/seals/megingard_seal.txt).
+    p.add_row("answer\tcrusader\t十字軍");
+    p.add_row("answer\t3rd_company\t第3中隊");
+    require(p.answer("十字軍 第3中隊") == "crusader 3rd_company");
+    require(p.answer("十字軍　第３中隊 ") == "crusader 3rd_company");
+    require(p.answer("十字軍 第4中隊") == "十字軍 第4中隊"); // not all of them known: as typed
+    require(p.answer("，") == "，");
+    require(p.answer("").empty());
+    p.own_name = "樞機";
+    require(p.answer("樞機") == "樞機"); // "type your name to confirm"
     return failures ? EXIT_FAILURE : EXIT_SUCCESS;
 }

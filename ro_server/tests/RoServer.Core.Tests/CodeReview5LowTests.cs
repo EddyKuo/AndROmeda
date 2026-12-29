@@ -121,6 +121,43 @@ public sealed class CodeReview5LowTests
     }
 
     /// <summary>
+    /// status_calc_regen 5276-5293 and status_natural_heal 15552-15607 for BL_HOM: VIT / 5 + max HP / 200 every 2 s and
+    /// 1 + INT / 6 + max SP / 100 every 4 s; nothing while walking.
+    /// </summary>
+    [Fact]
+    public void AHomunculusRegainsItsHpAndSp()
+    {
+        var (_, _, a, _, p) = TwoMaps();
+        var hd = p.Homun!;
+        var st = hd.Status;
+        var (hp, sp) = (st.Vit / 5 + Math.Max(1, st.MaxHp / 200), 1 + st.Int / 6 + st.MaxSp / 100);
+        Assert.Equal((hp, sp), HomunculusPort.RegenValues(hd));
+        a.Actor.Post(() =>
+        {
+            hd.SetVitals(1, 1);
+            var now = a.Now + 100_000;
+            for (var t = 0; t <= 4000; t += NaturalHeal.Interval) HomunculusPort.NaturalHeal(a, hd, now + t);
+        });
+        a.Actor.Pump();
+        Assert.Equal((1 + 2 * hp, 1 + sp), (hd.Hp, hd.Sp));
+    }
+
+    /// <summary>status_heal for BL_MER (status.cpp:1879-1881): the mercenary's potions and healing skills.</summary>
+    [Fact]
+    public void AMercenaryIsHealed()
+    {
+        var (_, _, a, _, p) = TwoMaps();
+        var md = p.Merc!;
+        a.Actor.Post(() =>
+        {
+            md.SetVitals(1, 1);
+            Assert.Equal(100, RoServer.Core.Skills.SkillHelpers.Heal(a, md, 100, 5));
+        });
+        a.Actor.Pump();
+        Assert.Equal((101, 6), (md.Hp, md.Sp));
+    }
+
+    /// <summary>
     /// Open question of round 5: a homunculus or mercenary leaves the map with its master (unit_remove_map_pc) and comes
     /// back on the master's next map at LoadEnd. Its status timers stayed on the old map's actor, which then ended the
     /// status of a unit on another map. They now follow it as a player's do (R5-1, StatusChange.OnOwnMap).

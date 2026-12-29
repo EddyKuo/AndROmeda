@@ -50,6 +50,8 @@
 | 341 | [怪物、NPC 名稱與對話](34-text/341-twro-text.md) | － | [`locale/`](../../ro_client/src/locale/README.md) `twro_text.cpp`；[`tools/twro_text`](../../tools/twro_text/README.md) `build_twro_text.py` |
 | 342 | [對話以外的文字](34-text/342-twro-text-all.md) | 廣播、系統訊息、頭上的話 | [`locale/`](../../ro_client/src/locale/README.md) `twro_text.cpp` |
 | 343 | [對話裡的標籤](34-text/343-npc-markup.md) | 粗體、顏色與連結 | [`ui/`](../../ro_client/src/ui/README.md) `npc_markup.cpp` |
+| 344 | [client 自己的文字](34-text/344-client-text.md) | 全中文、防止英文回來的檢查、用語表 | [`locale/`](../../ro_client/src/locale/README.md) `message_texts.inc`、`server_words.cpp`；[`tools/testing`](../../tools/testing/README.md) `client_text_scan.py` |
+| 345 | [twRO 沒有中文的名稱與說明](34-text/345-own-names.md) | 物品、怪物、技能、狀態的自訂譯名，物品說明 | [`tools/twro_text`](../../tools/twro_text/README.md) `own_names.py`、`item_texts.py` |
 
 ## 35 移動與操作
 

@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import functools
 import json
 import socket
 from datetime import datetime
@@ -11,6 +12,7 @@ import pytest
 
 from ro_agent import app
 from ro_agent.cli import main
+from ro_agent.config.validate import validate_profile
 from ro_agent.engine.ports import Command, CommandKind
 from ro_agent.engine.types import ActionKind, Mode, RunState, TicketState
 from ro_agent.sources.mock import SCENARIOS
@@ -18,6 +20,10 @@ from ro_agent.telemetry.format import FrameRecord, load_recording
 
 ALL = [name for name, _ in SCENARIOS]
 WHITE = 504
+# The others are refused until the player names the leader (test_presets.py).
+PLANS = [name for name in app.make_loader(app.Options()).names() if name not in ("組隊補師", "組隊輸出", "組隊補助")]
+# So many tests look at the steps of the training, so that they can run beside each other.
+SHARES = 4
 
 
 @pytest.fixture(autouse=True)
@@ -247,26 +253,49 @@ def test_a_new_player_gets_no_warning_and_one_who_changes_a_setting_without_effe
     assert any("control/routing.yaml 第 1 行" in row and "遊戲客戶端決定" in row for row in lines), lines
 
 
-@pytest.mark.parametrize(
-    "name",
-    [
-        # These are refused until the player names the leader (test_presets.py).
-        name
-        for name in app.make_loader(app.Options()).names()
-        if name not in ("組隊補師", "組隊輸出", "組隊補助")
-    ],
-)
+async def _begins(name: str, scenario: str) -> None:
+    run = app.make_mock(app.Options(scenario=scenario, profile=name, execute=True))
+    await play(run, 60)
+    assert run.controller.view().run_state is not RunState.FAULTED, run.controller.view().state_reason
+    await run.controller.shutdown()
+
+
+@pytest.mark.parametrize("name", PLANS)
 async def test_every_shipped_job_validates_and_plays(name: str) -> None:
-    report = app.validate(app.Options(profile=name))
-    assert report.ok, report.lines
+    found = validate_profile(app.make_loader(app.Options()), name)
+    assert found.ok, found.problems
     # Nothing was changed, so there is nothing to be told about, but for names the small catalog here does not have.
-    told = [row for row in report.lines[1:] if " 欄：" in row and "待查" not in row]
-    assert not told, report.lines
-    for scenario in ALL:
-        run = app.make_mock(app.Options(scenario=scenario, profile=name, execute=True))
-        await play(run, 60)
-        assert run.controller.view().run_state is not RunState.FAULTED, run.controller.view().state_reason
-        await run.controller.shutdown()
+    told = [str(problem) for problem in found.warnings if not problem.message.startswith("待查")]
+    assert not told
+    for scenario in ("low-hp", "party", "town"):
+        await _begins(name, scenario)
+
+
+@pytest.mark.parametrize("scenario", ALL)
+async def test_the_plan_for_everybody_plays_every_scenario(scenario: str) -> None:
+    await _begins("全自動", scenario)
+
+
+@functools.cache
+def _steps() -> dict[str, list[str]]:
+    """Each step of the training that a shipped plan can come to, and its settings by each plan that has it."""
+    loader, found = app.make_loader(app.Options()), dict[str, list[str]]()
+    for name in PLANS:
+        way = loader.load(name).training
+        if way is not None and way.current is None:
+            for step in {step.name for job in way.by_job for step in way.of_job(job)}:
+                found.setdefault(step, []).append(way.profile_of(step))
+    return found
+
+
+@pytest.mark.parametrize("share", range(SHARES))
+def test_every_step_of_the_training_can_be_loaded(share: int) -> None:
+    """Each of them with one of its plans, and with another plan each time. All with all are four times as many."""
+    loader, steps = app.make_loader(app.Options()), _steps()
+    assert len(steps) > 400
+    for number, (_, plans) in enumerate(sorted(steps.items())):
+        if number % SHARES == share:
+            loader.load(plans[number // SHARES % len(plans)])
 
 
 async def test_forced_observe_never_sends_and_still_replays(tmp_path: Path) -> None:

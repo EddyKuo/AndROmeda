@@ -5,8 +5,8 @@ which jobs can drink them. ro-agent buys and drinks the best one (docs/2-dev/26-
   python tools/datagen/build_agent_boosts.py --rathena upstream/rathena --tables dist/data/tables
   python tools/datagen/build_agent_boosts.py --rathena upstream/rathena --tables dist/data/tables --check
 
-Read at build time: item_db_usable.yml, the numbers of the statuses and of the jobs of rAthena. Only numbers are taken
-over.
+Read at build time: item_db_usable.yml, the numbers of the statuses and of the jobs of rAthena, and item_db.yml of
+ro_server's import folder (agent_items.py). Only numbers are taken over.
 """
 
 from __future__ import annotations
@@ -17,10 +17,11 @@ import sys
 import textwrap
 from pathlib import Path
 
+from agent_items import USABLE, items
+from agent_stamps import finish, watch
 from build_agent_bows import ROOT
 from build_agent_routes import Tables
 from build_agent_weapons import LINES
-from rank_hunting_spots import body
 
 OUT = ROOT / "ro_agent" / "src" / "ro_agent" / "rules" / "boost_table.py"
 EVERYBODY = LINES | {
@@ -47,7 +48,7 @@ def build(rathena: Path, tables: Path) -> tuple[str, list[str]]:
         cells = line.split("\t")
         if cells[0] == "status" and cells[2] in ICONS:
             numbers[cells[2]] = int(cells[1])
-    known = {row["Id"]: row for row in body(rathena / "db/re/item_db_usable.yml") if row["Id"] in (*DRINKS, SYRUP)}
+    known = items(rathena, USABLE)
     rows, jobs_of_all = [], []
     for item in DRINKS:
         row = known[item]
@@ -79,6 +80,7 @@ def build(rathena: Path, tables: Path) -> tuple[str, list[str]]:
 
 
 def main() -> int:
+    watch()
     parser = argparse.ArgumentParser(description="Builds ro_agent/src/ro_agent/rules/boost_table.py")
     parser.add_argument("--rathena", type=Path, required=True)
     parser.add_argument("--tables", type=Path, required=True, help="the folder with agent_catalog.tsv")
@@ -89,13 +91,7 @@ def main() -> int:
         print("wrong:", line, file=sys.stderr)
     if wrong:
         return 1
-    if args.check:
-        same = OUT.is_file() and OUT.read_text(encoding="utf-8") == made
-        print("up to date" if same else f"stale: {OUT}")
-        return 0 if same else 1
-    OUT.write_text(made, encoding="utf-8", newline="\n")
-    print(f"{OUT.name}: {len(DRINKS)} potions")
-    return 0
+    return finish({OUT: made}, args.rathena, args.check, f"{OUT.name}: {len(DRINKS)} potions")
 
 
 if __name__ == "__main__":

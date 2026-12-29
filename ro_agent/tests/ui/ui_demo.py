@@ -6,7 +6,7 @@ from dataclasses import replace
 
 from ui_fakes import RULE, full_view
 
-from ro_agent.engine.play import Fate, Minute, Moved, Planned, Play, SettingRow, Stage, Stock, Survey
+from ro_agent.engine.play import Aim, Fate, Killed, Minute, Moved, Planned, Play, SettingRow, Stage, Stock, Survey
 from ro_agent.engine.types import (
     ActionKind,
     Decision,
@@ -50,13 +50,18 @@ BAG = (
     Planned(4, "長老樹精卡片", 1, Fate.STORE, 1, "卡片一律不賣"),
     Planned(5, "箭矢", 1240, Fate.KEEP, 0, "補給，要帶 3,000 個"),
     Planned(6, "黃色藥水", 38, Fate.KEEP, 0, "補給，要帶 60 個"),
-    Planned(7, "獵弓", 1, Fate.WORN, 0, "正在用"),
+    Planned(7, "+4 獵弓", 1, Fate.WORN, 0, "正在用；插著海葵卡片；還要精煉到 +7"),
+)
+AIMS = (
+    Aim("轉職", "轉職成獵人", 43, 50, "Job"),
+    Aim("下張地圖", "龜之洞穴 1樓（tur_dun01）", 78, 82, "Base"),
+    Aim("存錢", "買 +4 獵弓［1］", 230_000, 300_000, "Zeny"),
 )
 LOG = (
-    LogLine(3_012_000, "狀態", "執行中：繼續"),
-    LogLine(3_340_000, "事件", "受到 214 傷害，HP 3120"),
+    LogLine(3_012_000, "狀態", "進行中：繼續"),
+    LogLine(3_340_000, "事件", "受到 214 傷害，HP 3,120"),
     LogLine(4_120_000, "設定", "已套用「弓手練功」，第 3 版"),
-    LogLine(4_300_000, "決策", "負重 50%，已達回城門檻 50%"),
+    LogLine(4_300_000, "決策", "負重 69%，已達回城門檻 69%"),
     LogLine(4_610_000, "事件", "玩家手動操作"),
     LogLine(4_640_000, "狀態", "自動繼續"),
 )
@@ -71,7 +76,7 @@ def _action(at: int, number: int, label: str, why: str, kind: ActionKind, *ends:
     return (
         LogLine(at, "決策", f"決定{label}：{why}", Deed(label, kind, why=why)),
         *(
-            LogLine(at + 100 * i, "票據", f"{name} {label}：{_STATES[state]}", Deed(label, kind, name, state))
+            LogLine(at + 100 * i, "動作", f"{label}：{_STATES[state]}", Deed(label, kind, name, state))
             for i, state in enumerate(ends, 1)
         ),
     )
@@ -81,7 +86,7 @@ for _i in range(14):
     _at = 4_985_000 + _i * 2_800
     LOG += _action(_at, 413 + _i * 2, SHOOT.label, SHOOT.reason, SHOOT.kind, TicketState.SENT, TicketState.CONFIRMED)
     if _i % 3 == 2:
-        LOG += (LogLine(_at + 900, "事件", f"受到 {190 + _i * 7} 傷害，HP {3120 - _i * 9}"),)
+        LOG += (LogLine(_at + 900, "事件", f"受到 {190 + _i * 7} 傷害，HP {3120 - _i * 9:,}"),)
         LOG += _action(
             _at + 1_500,
             414 + _i * 2,
@@ -92,11 +97,26 @@ for _i in range(14):
             TicketState.CONFIRMED,
         )
 SETTINGS = (
-    SettingRow(("mode",), "active", SourceRef("設定.yaml", 12, 5)),
-    SettingRow(("lock_map", "map"), "payon_dun", SourceRef("設定.yaml", 31, 7), "只在這張地圖打怪。"),
-    SettingRow(("lock_map", "attack_mode"), "active"),
-    SettingRow(("town_service", "return_weight_pct"), "50", SourceRef("設定.yaml", 44, 7), "負重到幾 % 就回城。"),
-    SettingRow(("items", "supplies", "箭矢", "min"), "300", SourceRef("設定.yaml", 52, 9), "身上少於幾個就回城補。"),
+    SettingRow(("執行方式（mode）",), "active（正式操作）", SourceRef("設定.yaml", 12, 5)),
+    SettingRow(
+        ("練功地圖（lock_map）", "地圖（map）"),
+        "pay_dun02（斐揚洞穴 3樓）",
+        SourceRef("設定.yaml", 31, 7),
+        "只在這張地圖打怪。",
+    ),
+    SettingRow(("練功地圖（lock_map）", "接戰方式（attack_mode）"), "active（主動找怪）"),
+    SettingRow(
+        ("回城整補（town_service）", "回城的負重（return_weight_pct）"),
+        "69",
+        SourceRef("設定.yaml", 44, 7),
+        "負重到幾 % 就回城。",
+    ),
+    SettingRow(
+        ("物品（items）", "隨身補給（supplies）", "箭矢", "少於幾個就補（min）"),
+        "300",
+        SourceRef("設定.yaml", 52, 9),
+        "身上少於幾個就回城補。",
+    ),
 )
 
 
@@ -115,9 +135,7 @@ def minutes(count: int = 58) -> tuple[Minute, ...]:
 
 def party(friends: int) -> tuple[PartyMember, ...]:
     """Ourselves and so many others: one lies there, one is not online, one is on another map."""
-    found = [
-        PartyMember("0", "小弓箭手", 11, 78, "payon_dun02", (120, 88), 3120, 4860, True, False, True, is_self=True)
-    ]
+    found = [PartyMember("0", "小弓箭手", 11, 78, "pay_dun02", (120, 88), 3120, 4860, True, False, True, is_self=True)]
     for n in range(1, friends + 1):
         found.append(
             PartyMember(
@@ -125,7 +143,7 @@ def party(friends: int) -> tuple[PartyMember, ...]:
                 f"隊友{n}",
                 (8, 7, 9, 19, 12)[n % 5],
                 60 + n,
-                "payon" if n == 4 else "payon_dun02",
+                "payon" if n == 4 else "pay_dun02",
                 (120 + n, 88),
                 0 if n == 2 else 5200 * n // 12,
                 5200,
@@ -160,7 +178,7 @@ def demo_view(**changes: object) -> DashboardView:
             weight=1720,
             max_weight=4100,
             zeny=284_310,
-            map="payon_dun02",
+            map="pay_dun02",
             cell=(120, 88),
             ammo_item_id=1750,
         ),
@@ -185,7 +203,7 @@ def demo_view(**changes: object) -> DashboardView:
             party=(PartyMember("1", "補師", hp=4000, max_hp=5200), PartyMember("2", "小弓箭手", is_self=True))
         ),
         play=Play(
-            Survey(Stage.HUNT, "", STOCKS, BAG, 50),
+            Survey(Stage.HUNT, "", STOCKS, BAG, 69, aims=AIMS),
             stage_ms=723_000,
             rounds=3,
             minutes=minutes(),
@@ -197,7 +215,7 @@ def demo_view(**changes: object) -> DashboardView:
                 Moved(1750, "bought", 4000),
             ),
             zeny_change=61_200,
-            killed=(("長老樹精", 300), ("殭屍", 112)),
+            killed=(Killed(1033, "長老樹精", 300), Killed(1015, "殭屍", 112)),
         ),
         settings=SETTINGS,
     )

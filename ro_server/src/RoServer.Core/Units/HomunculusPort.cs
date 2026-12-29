@@ -21,7 +21,7 @@
 // and SC_STYLE_CHANGE are Skills/HomunSSkills.cs.
 // Left out: status_change_clear on vaporize / death (SC_HOMUN_TIME is Units/HomunTime.cs),
 // hom_shuffle / hom_reset_stats, skill_unit_move after evolution / mutation (HOMSET_NO_INSTANT_LAND_SKILL),
-// regeneration, autofeed configuration packets, feeding logs, the char server round trips (the server
+// autofeed configuration packets, feeding logs, the char server round trips (the server
 // does the create, load and rename at once; the row id comes with the next save), and the character name
 // rules of the char server for a rename (only the map server's own checks run).
 using System.Text;
@@ -410,6 +410,57 @@ public static class HomunculusPort
     {
         if (hp) UpdateStatus(hd.Owner, SpHp);
         if (sp) UpdateStatus(hd.Owner, SpSp);
+    }
+
+    // ---- natural regeneration ----
+
+    /// <summary>status_calc_regen for BL_HOM: HP and SP a tick, with the HAMI_SKIN and HLIF_BRAIN bonuses.</summary>
+    // Ported from rathena src/map/status.cpp:5276-5293, 5346-5355 (commit 1c33058), GPL-3.0
+    public static (int Hp, int Sp) RegenValues(Homunculus hd)
+    {
+        var st = hd.Status;
+        var hp = Math.Clamp(st.Vit / 5 + Math.Max(1, st.MaxHp / 200), 1, short.MaxValue);
+        var sp = 1 + st.Int / 6 + st.MaxSp / 100;
+        if (st.Int >= 120) sp += (st.Int - 120) / 2 + 4;
+        sp = Math.Clamp(sp, 1, short.MaxValue);
+        if (HomunSkillTree.Check(hd, HomunSkillTree.HAMI_SKIN) is var skin and > 0) hp = Math.Clamp(hp * (100 + 5 * skin) / 100, 1, short.MaxValue);
+        if (HomunSkillTree.Check(hd, HomunSkillTree.HLIF_BRAIN) is var brain and > 0) sp = Math.Clamp(sp * (100 + 3 * brain) / 100, 1, short.MaxValue);
+        return (Skills.ThirdJobExtras.RegenHp(hd.Sc, hp), sp); // SC_GT_REVITALIZE (5450-5453)
+    }
+
+    /// <summary>
+    /// status_natural_heal for a homunculus: HP every 2 s and SP every 4 s (a third and a half of the players' intervals),
+    /// none while dead, hidden or walking. prev = natural_heal_prev_tick.
+    /// </summary>
+    // Ported from rathena src/map/status.cpp:15444-15607 (commit 1c33058), GPL-3.0
+    public static void NaturalHeal(MapInstance map, Homunculus hd, long prev)
+    {
+        if (hd.Map != map || map.Data is not { } data) return;
+        if (hd.RegenHpTick == 0) hd.RegenHpTick = hd.RegenSpTick = prev; // hom_alloc (homunculus.cpp:1084-1085)
+        var (flagHp, flagSp, rateHp, rateSp) = MercenaryPort.RegenRates(hd, data.StatusChanges);
+        if (!hd.IsActive || hd.IsDead || StatusChange.IsHiding(hd)) flagHp = flagSp = false;
+        if (hd.IsWalking && !hd.Sc.Has(Skills.SuraSc.GtRevitalize)) flagHp = flagSp = false; // regen.state.walk
+        var (hp, sp) = RegenValues(hd);
+        if (!flagHp) hd.RegenHpTick = prev;
+        else if (hd.RegenHpTick + (int)(data.Battle.Get("natural_healhp_interval", 6000) / (rateHp / 100.0)) / 3 - Status.NaturalHeal.Interval / 2 <= prev)
+        {
+            hd.RegenHpTick = prev;
+            if (hd.Hp < hd.MaxHp)
+            {
+                hd.Hp = Math.Min(hd.MaxHp, hd.Hp + hp);
+                Heal(hd, true, false);
+            }
+        }
+        if (!flagSp) hd.RegenSpTick = prev;
+        else if (hd.RegenSpTick + (int)(data.Battle.Get("natural_healsp_interval", 8000) / (rateSp / 100.0)) / 2 - Status.NaturalHeal.Interval / 2 <= prev)
+        {
+            hd.RegenSpTick = prev;
+            if (hd.Sp < hd.MaxSp)
+            {
+                hd.Sp = Math.Min(hd.MaxSp, hd.Sp + sp);
+                Heal(hd, false, true);
+            }
+        }
     }
 
     // ---- feeding and hunger ----

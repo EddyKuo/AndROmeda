@@ -116,7 +116,7 @@ bool GameWindows::command(const std::string& line, WindowData* data, std::string
         reply = names[s.merc_ai];
     } else if (line == "/fog") {
         s.fog = !s.fog;
-        reply = s.fog ? "fog on" : "fog off";
+        reply = s.fog ? "霧：開" : "霧：關";
     } else {
         return false;
     }

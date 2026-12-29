@@ -68,19 +68,24 @@ attack_skills:
     use_learned_max: true
     sp_above: 30%
 
-  - skill: 致命爪痕             # 三轉，60 秒一次，留給血多的怪
+  - skill: 致命爪痕             # 三轉，60 秒一次，要 70 SP。只給血多的怪，之後打它傷害變高
     use_learned_max: true
     sp_above: 30%
     cooldown_sec: 60
+    target_hp_above: 100000
+
+  - skill: 黑暗瞬間             # 進階二轉，打自己周圍。兩隻以上就比十字斬划算
+    use_learned_max: true
+    sp_above: 25%
+    min_safe_hits: 2
 
   - skill: 十字斬               # 三轉主力，打得到 7 格
     use_learned_max: true
     sp_above: 30%
 
-  - skill: 黑暗瞬間             # 進階二轉，打自己周圍
+  - skill: 偷竊                 # 多一份掉落物可以賣。一隻只偷得到一次，最多試 3 次
     use_learned_max: true
-    sp_above: 50%
-    min_safe_hits: 3
+    sp_above: 10%   # 只要 10 SP，門檻比音速投擲那些低才輪得到
 
   - skill: 施毒                 # 一轉。對不死和毒屬性沒有用，所以列出適合的屬性
     use_learned_max: true

@@ -6,8 +6,9 @@ from ro_agent.behavior.escape import get_away
 from ro_agent.behavior.memory import near
 from ro_agent.behavior.monsters import on_fight_map
 from ro_agent.behavior.movement import crosses_avoid_zone, on_the_way, text, walk
-from ro_agent.behavior.sights import friends, is_dead, is_elsewhere, on_the_way_back
+from ro_agent.behavior.sights import on_the_way_back
 from ro_agent.behavior.situation import Outcome, Situation
+from ro_agent.engine.leader import friends, is_dead, is_elsewhere
 from ro_agent.engine.types import PartyMember, Priority
 from ro_agent.rules.roles import role_of
 
@@ -47,7 +48,7 @@ def healer_down(s: Situation) -> Outcome:
     else:
         return None
     source = s.where("encounter", "retreat_on_healer_dead")
-    return on_the_way(s, get_away(s, "healer_dead", why, source, fly=False))
+    return on_the_way(get_away(s, "healer_dead", why, source, fly=False))
 
 
 def look_for_boss(s: Situation) -> Outcome:

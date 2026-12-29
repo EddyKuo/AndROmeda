@@ -1,0 +1,288 @@
+# 格式見 README.md。劍士 → 十字軍 → 聖殿十字軍 → 皇家禁衛隊 → 帝國聖衛軍。
+# 怎麼選的：和盧恩龍爵一樣，60 級以前拿伊甸園課程送的武器，之後換緋紅色武器（普通怪 0.5%，每精煉 1 多加精煉值的平方）。
+# 長矛型：十字軍起拿雙手長矛，聖十字攻擊的傷害是單手的 1.8 倍；四轉的光輝刺擊只能用單手長矛，那時才換回單手加盾。
+career: 帝國聖衛軍
+shared:                   # shared/ 裡大家共用的目標
+  - { of: noblesse_attack, styles: [長矛, 盾牌] }
+  - { of: noblesse_magic, styles: [聖十字] }
+  - zombie_hat
+  - { of: illusion_ring, styles: [長矛, 盾牌] }
+goals:
+  # ---- 武器 ----
+  - from: 26
+    until: 39
+    slot: right_hand
+    item: 1192            # P.雙手劍Ⅰ
+    styles: [長矛, 聖十字]
+    get:
+      - { quest: 伊甸園訓練二 征服殭屍洞 }
+      - { quest: 伊甸園訓練二 征服螞蟻地獄 }
+    why: 攻擊 162，不用錢；劍士還沒有長矛技能，雙手劍使用熟練度每級多 4 攻擊（rAthena item_db_equip.yml、eden_quests.txt）
+  - from: 40
+    slot: right_hand
+    item: 1193            # P.雙手劍Ⅱ
+    styles: [長矛, 聖十字]
+    get:
+      - { quest: 伊甸園訓練三 征服獸人村 }
+      - { quest: 伊甸園訓練三 征服獸人迷宮 }
+      - { quest: 伊甸園訓練三 征服海底都市 }
+    why: 攻擊 185，不用錢；這一階段沒有送長矛（rAthena item_db_equip.yml、eden_quests.txt）
+  - from: 60
+    until: 69
+    slot: right_hand
+    item: 1434            # P.長矛Ⅰ，單手
+    styles: [長矛]
+    get:
+      - { quest: 高階訓練 克魔島 }
+    why: 攻擊 165，不用錢，和全套四階防具同一個課程，撐到買得起騎士長矛（rAthena item_db_equip.yml）
+  - from: 62
+    slot: right_hand
+    item: 1410            # 騎士長矛，雙手
+    styles: [長矛]
+    get:
+      - { buy: true, zeny: 60000 }
+    why: >-
+      聖十字攻擊 10 級拿雙手長矛是 800%，單手長矛只有 450%，沒有冷卻也沒有延遲（rAthena holycross.cpp、skill_db.yml）。
+      攻擊 185，商店的雙手長矛裡最高（npc/merchants/shops.txt）
+  - from: 88
+    slot: right_hand
+    item: 1498            # 緋紅色騎士長矛[2]，雙手
+    styles: [長矛]
+    refine: 7
+    wear_at: 5            # +5 以前不會壞，到 +5 才比伊甸園的武器強
+    cards: [4025, 4025]   # 邪骸戰士卡片：攻擊 +10、2% 昏迷，斐揚洞穴 1 樓 0.1%，存錢時順便掉
+    get:
+      - { drop: 1030, map: ra_fild08, most_hours: 3 }
+    why: >-
+      攻擊 175，70 級以後每 10 級多 5，精煉 +N 再多 N 的平方：+7 在 100 級是 274。毒蛇 100 級、HP 9,233、滿圖 159 隻、掉 0.5%
+      （rAthena mob_db.yml、npc/re/mobs/fields/rachel.txt）。轉生後 70 級就能再拿起來
+  - from: 88
+    until: 199
+    slot: right_hand
+    item: 1498            # 緋紅色騎士長矛[2]，雙手
+    styles: [聖十字]
+    refine: 7
+    wear_at: 5
+    get:
+      - { drop: 1030, map: ra_fild08, most_hours: 3 }
+    why: >-
+      聖十字攻擊拿雙手長矛的傷害是單手武器的 1.8 倍（rAthena holycross.cpp），放逐攻擊和霸權震域也要拿長矛。只算攻擊力，+5 就比 P.騎兵劍Ⅲ
+      多 10%～15%。代價是三轉期間不能拿盾，自動防禦和大地毀滅不會用；四轉的聖盾系技能要盾，200 級換回單手劍加盾
+      （ro-agent 的傷害算式和 1 倍時數，見 docs/5-research/506）
+  - from: 150
+    until: 199
+    slot: right_hand
+    item: 26007         # 幻影妖怪的槍[1]
+    styles: [長矛, 聖十字]
+    refine: 4
+    cards: [4092]   # 邪骸礦工卡片
+    get:
+      - { drop: 3761, map: pay_d03_i, most_hours: 80 }
+    card_from:
+      - { drop: 1169, map: mjo_dun03, from: 145, most_hours: 60 }
+    why: "攻擊 240，對惡魔、暗屬性、不死屬性各 +20% 以上，月夜貓的惡夢和極凍幻影的怪多半吃得到，+4 比緋紅色騎士長矛多 20% 左右。憤恨的妖道掉 0.025%，1 倍平均打 36～43 小時，本來就在這裡練級（ro-agent 的傷害算式和 1 倍時數，見 docs/5-research/506；rAthena item_db_equip.yml、mob_db.yml）。145 級起洞裡插一張邪骸礦工卡片：對中型怪傷害 +15%、攻擊 +5，會自己去妙勒尼廢礦 3 樓打，1 倍平均 35 小時上下，之後到 200 級傷害多一成"
+  - from: 200
+    slot: right_hand
+    item: 1443            # 緋紅色長矛[2]，單手
+    styles: [長矛]
+    refine: 9
+    cards: [4025, 4025]
+    get:
+      - { drop: 1215, map: lhz_fild02, most_hours: 3 }
+    why: 光輝刺擊只能拿單手長矛；+9 在 200 級是 281。灰森靈 84 級、HP 4,084、滿圖 100 隻、掉 0.5%（rAthena mob_db.yml）
+  - from: 26
+    until: 39
+    slot: right_hand
+    item: 13423           # P.騎兵劍Ⅰ
+    styles: [盾牌]
+    get:
+      - { quest: 伊甸園訓練二 征服殭屍洞 }
+      - { quest: 伊甸園訓練二 征服螞蟻地獄 }
+    why: 攻擊 147，單手可以加盾，不用錢（rAthena item_db_equip.yml、eden_quests.txt）
+  - from: 40
+    slot: right_hand
+    item: 13424           # P.騎兵劍Ⅱ
+    styles: [盾牌]
+    get:
+      - { quest: 伊甸園訓練三 征服獸人村 }
+      - { quest: 伊甸園訓練三 征服獸人迷宮 }
+      - { quest: 伊甸園訓練三 征服海底都市 }
+    why: 攻擊 170，單手可以加盾，不用錢；商店最好的水紋之劍 150 要 60,000
+  - from: 60
+    slot: right_hand
+    item: 13434           # P.騎兵劍Ⅲ
+    styles: [盾牌, 聖十字]
+    get:
+      - { quest: 高階訓練 克魔島 }
+      - { quest: 高階訓練 克雷斯特漢姆古城 }
+      - { quest: 高階訓練 艾音布羅克 }
+      - { quest: 高階訓練 拉赫冰穴 }
+    why: 攻擊 185，單手可以加盾，不用錢
+  - from: 150
+    slot: right_hand
+    item: 13027           # 解剖刀[3]
+    styles: [盾牌]
+    refine: 4
+    cards: [4092, 4092, 4092]   # 邪骸礦工卡片
+    get:
+      - { drop: 1771, map: ra_san01, most_hours: 40 }
+    card_from:
+      - { drop: 1169, map: mjo_dun03, from: 145, most_hours: 60 }
+    why: "短劍也能配盾牌。攻擊只有 135，看上的是三個洞：插滿三張邪骸礦工卡片（每張對中型怪傷害 +15%）以後比 P.騎兵劍Ⅲ 多 21%，插滿以前少一成。潘貝勒克掉 0.03%，1 倍平均打 26 小時，卡片一張 33 小時（ro-agent 的傷害算式和 1 倍時數，見 docs/5-research/506；rAthena item_db_equip.yml、mob_db.yml）"
+  # ---- 盾：拿單手武器的時候 ----
+  - from: 45
+    slot: left_hand
+    item: 2103            # 圓盾
+    styles: [盾牌, 聖十字]
+    get:
+      - { buy: true, zeny: 14000 }
+    why: 防禦 40，盾牌技能都要拿盾（npc/merchants/shops.txt）
+  - from: 75
+    slot: left_hand
+    item: 2105            # 鋼盾
+    styles: [盾牌, 聖十字]
+    refine: 4
+    get:
+      - { buy: true, zeny: 56000 }
+    why: 防禦 60，商店最好的盾；連環盾擊的傷害看盾的精煉值（npc/merchants/shops.txt）
+  - from: 135
+    slot: left_hand
+    item: 2153            # 帝國黃金盾[1]
+    styles: [盾牌, 聖十字]
+    refine: 6
+    get:
+      - { drop: 2091, map: dic_dun02, most_hours: 2 }
+    why: 防禦 120、魔防 5，盾壓多兩成；蛋不會走也不會打人，HP 72,000，掉 2.5%（rAthena mob_db.yml）
+  - from: 200
+    slot: left_hand
+    item: 2153            # 帝國黃金盾[1]
+    styles: [長矛]
+    get:
+      - { drop: 2091, map: dic_dun02, most_hours: 2 }
+    why: 換回單手長矛以後左手空出來；防禦 120，蛋不會打人
+
+  # ---- 防具：伊甸園四階，都不用錢 ----
+  - from: 12
+    until: 39
+    slot: armor
+    item: 15009           # 伊甸園制服Ⅰ
+    get:
+      - { quest: 伊甸園訓練一 征服沙漠 }
+      - { quest: 伊甸園訓練一 征服地下水道 }
+    why: 防禦 35，不用錢，一次給齊帽子、衣服、斗篷、鞋子；商店 1,000 的冒險衣 20（rAthena item_db_equip.yml）
+  - from: 26
+    slot: armor
+    item: 15010           # 伊甸園制服Ⅱ
+    get:
+      - { quest: 伊甸園訓練二 征服殭屍洞 }
+      - { quest: 伊甸園訓練二 征服螞蟻地獄 }
+    why: 防禦 46，和武器同一個課程
+  - from: 40
+    slot: armor
+    item: 15011           # 伊甸園制服Ⅲ
+    get:
+      - { quest: 伊甸園訓練三 征服獸人村 }
+      - { quest: 伊甸園訓練三 征服獸人迷宮 }
+      - { quest: 伊甸園訓練三 征服海底都市 }
+    why: 防禦 58，和武器同一個課程；商店最好的長大衣 42 要 22,000
+  - from: 60
+    slot: armor
+    item: 15031           # 伊甸園制服Ⅳ
+    get:
+      - { quest: 高階訓練 克魔島 }
+      - { quest: 高階訓練 克雷斯特漢姆古城 }
+      - { quest: 高階訓練 艾音布羅克 }
+      - { quest: 高階訓練 拉赫冰穴 }
+      - { quest: 高階訓練 異界 }
+    why: 防禦 70，一次給齊四件和武器；烏魯、培烏茲鎧甲（110）只有騎士系能穿，十字軍系沒有更好又打得到的
+  - from: 12
+    slot: garment
+    item: 2560            # 伊甸園斗篷Ⅰ
+    get:
+      - { quest: 伊甸園訓練一 征服沙漠 }
+      - { quest: 伊甸園訓練一 征服地下水道 }
+      - { quest: 伊甸園訓練二 征服殭屍洞 }
+      - { quest: 伊甸園訓練二 征服螞蟻地獄 }
+    why: 防禦 14，商店 5,000 的披肩 8
+  - from: 60
+    slot: garment
+    item: 2571            # 伊甸園斗篷Ⅱ
+    get:
+      - { quest: 高階訓練 克魔島 }
+      - { quest: 高階訓練 克雷斯特漢姆古城 }
+      - { quest: 高階訓練 艾音布羅克 }
+      - { quest: 高階訓練 拉赫冰穴 }
+      - { quest: 高階訓練 異界 }
+    why: 防禦 18，和武器同一個課程
+  - from: 12
+    until: 25
+    slot: shoes
+    item: 2456            # 伊甸園短靴Ⅰ
+    get:
+      - { quest: 伊甸園訓練一 征服沙漠 }
+      - { quest: 伊甸園訓練一 征服地下水道 }
+    why: 防禦 14，商店 3,500 的長靴 10
+  - from: 26
+    slot: shoes
+    item: 2457            # 伊甸園短靴Ⅱ
+    get:
+      - { quest: 伊甸園訓練二 征服殭屍洞 }
+      - { quest: 伊甸園訓練二 征服螞蟻地獄 }
+    why: 防禦 16，和武器同一個課程
+  - from: 40
+    slot: shoes
+    item: 2458            # 伊甸園短靴Ⅲ
+    get:
+      - { quest: 伊甸園訓練三 征服獸人村 }
+      - { quest: 伊甸園訓練三 征服獸人迷宮 }
+      - { quest: 伊甸園訓練三 征服海底都市 }
+    why: 防禦 18，和武器同一個課程
+  - from: 60
+    slot: shoes
+    item: 2473            # 伊甸園短靴Ⅳ
+    get:
+      - { quest: 高階訓練 克魔島 }
+      - { quest: 高階訓練 克雷斯特漢姆古城 }
+      - { quest: 高階訓練 艾音布羅克 }
+      - { quest: 高階訓練 拉赫冰穴 }
+      - { quest: 高階訓練 異界 }
+    why: 防禦 20，和武器同一個課程
+  - from: 12
+    slot: head_top
+    item: 5583            # 伊甸園圓帽
+    get:
+      - { quest: 伊甸園訓練一 征服沙漠 }
+      - { quest: 伊甸園訓練一 征服地下水道 }
+      - { quest: 伊甸園訓練二 征服殭屍洞 }
+      - { quest: 伊甸園訓練二 征服螞蟻地獄 }
+    why: 和衣服同一個課程送的
+  - from: 60
+    slot: head_top
+    item: 18514           # 伊甸園圓帽Ⅱ[1]
+    get:
+      - { quest: 高階訓練 克魔島 }
+      - { quest: 高階訓練 克雷斯特漢姆古城 }
+      - { quest: 高階訓練 艾音布羅克 }
+      - { quest: 高階訓練 拉赫冰穴 }
+      - { quest: 高階訓練 異界 }
+    why: 防禦 5，和武器同一個課程
+
+  # ---- 100 級起：貴族鎧甲，其他幾件在 shared/ ----
+  - from: 100
+    slot: armor
+    item: 450020         # 貴族加農砲攻擊鎧甲[1]
+    styles: [長矛, 盾牌]
+    refine: 4
+    cards: [4031]         # 大嘴鳥卡片：HP 多 10%，練功時撿到才插
+    get:
+      - { barter: 貴族裝備 }
+    why: 防禦 100、攻擊 +50；伊甸園制服Ⅳ 防禦 70，不加攻擊（rAthena db/re/item_db_equip.yml，讀 2026-12-29）
+  - from: 100
+    slot: armor
+    item: 450021         # 貴族創世之光鎧甲[1]
+    styles: [聖十字]
+    refine: 4
+    cards: [4031]         # 大嘴鳥卡片：HP 多 10%，練功時撿到才插
+    get:
+      - { barter: 貴族裝備 }
+    why: 防禦 100、魔攻 +50，一套再加魔攻 25、創世之光 10%；伊甸園制服Ⅳ 防禦 70，不加攻擊（rAthena db/re/item_db_equip.yml、item_combos.yml，讀 2026-12-29）

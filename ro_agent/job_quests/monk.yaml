@@ -56,7 +56,7 @@ steps:
 # chance_pct 是 mob_db 的原始機率，伺服器倍率 1 倍。等級差會再打折（db/re/level_penalty.yml）：
 # 差 4-6 級 90%、7-9 級 80%、10-12 級 70%、13-15 級 60%、16 級以上 50%。
 # 伊甸園市集的鍊金術師艾爾（paramk 80,104）沒有賣 905 和 7033：npc/re/merchants 的清單裡沒有，其他商店也買不到，所以只能打。
-# few: true 是那張圖只有 4-6 株，比產生程式要的 10 隻少，但走得到、附近的怪也弱，值得輪流去採。
+# few: true 是那張圖只有幾株，比產生程式要的 10 隻少，但走得到、附近的怪也弱，值得輪流去採。
 # 遇難船（treasure_n1、treasure_n2）的草 50 秒就重生，但不能用：免費傳送師放人的房間是封死的，只占整張圖的 1% 和 19%。
 - when: {quest: 3017, has: {938: 5, 1055: 10, 511: 20}}
   do: talk
@@ -72,7 +72,7 @@ steps:
   items:
   - {item: 938, count: 5, from: [{monster: 1031, map: pay_fild04, amount: 141, chance_pct: 60}, {monster: 1031, map: prt_fild02, amount: 40, chance_pct: 60}, {monster: 1031, map: prt_fild03, amount: 38, chance_pct: 60}], shop: ~}   # 粘稠液體；波波利 Lv30 HP489，不主動打人
   - {item: 1055, count: 10, from: [{monster: 1127, map: moc_fild17, amount: 170, chance_pct: 45}, {monster: 1127, map: moc_fild16, amount: 30, chance_pct: 45}], shop: ~}   # 蚯蚓皮；蚯蚓 Lv63 HP2347 攻擊 194，不主動打人；同圖有主動的泥人 Lv61
-  - {item: 511, count: 20, from: [{monster: 1007, map: prt_fild06, amount: 149, chance_pct: 30}, {monster: 1007, map: pay_fild03, amount: 130, chance_pct: 30}, {monster: 1080, map: ayo_fild01, amount: 10, chance_pct: 35}], shop: ~}   # 綠色藥草；綠棉蟲 Lv6 HP59；綠草每下固定扣 1、HP5，10 秒就重生
+  - {item: 511, count: 20, from: [{monster: 1007, map: prt_fild06, amount: 149, chance_pct: 30}, {monster: 1007, map: pay_fild03, amount: 130, chance_pct: 30}], shop: ~}   # 綠色藥草；綠棉蟲 Lv6 HP59
 - when: {quest: 3018, has: {942: 20, 1002: 5, 510: 3}}
   do: talk
   npc: {name: 長老, map: monk_in, x: 99, y: 58, touch: false}
@@ -87,7 +87,7 @@ steps:
   items:
   - {item: 942, count: 20, from: [{monster: 1057, map: prt_fild03, amount: 127, chance_pct: 45}, {monster: 1057, map: ayo_fild02, amount: 82, chance_pct: 45}], shop: ~}   # 猴子尾巴；溜溜猴 Lv38 HP694，不主動打人。prt_fild03 就是修道院門口那張圖
   - {item: 1002, count: 5, from: [{monster: 1008, map: gef_fild07, amount: 134, chance_pct: 5}, {monster: 1011, map: gef_fild00, amount: 160, chance_pct: 2}], shop: ~}   # 鐵礦石；蟲蛹 Lv4 HP51 不會動；打折後約 200 隻才有 5 個，是這組最慢的。身上或倉庫有就先用
-  - {item: 510, count: 3, from: [{monster: 1079, map: mjolnir_02, amount: 6, chance_pct: 27.5, few: true}, {monster: 1079, map: mjolnir_01, amount: 5, chance_pct: 27.5, few: true}, {monster: 1079, map: gef_fild02, amount: 4, chance_pct: 27.5, few: true}], shop: ~}   # 藍色藥草；藍草每下固定扣 1、HP10，6 分鐘重生，平均要採 11 株，三張圖輪流採。同圖的怪 Lv21-38
+  - {item: 510, count: 3, from: [{monster: 1079, map: yggdrasil01, amount: 15, chance_pct: 27.5}, {monster: 1083, map: yggdrasil01, amount: 26, chance_pct: 50}, {monster: 1079, map: mjolnir_01, amount: 5, chance_pct: 27.5, few: true}, {monster: 1083, map: mjolnir_01, amount: 2, chance_pct: 50, few: true}, {monster: 1079, map: gef_fild02, amount: 4, chance_pct: 27.5, few: true}, {monster: 1083, map: gef_fild02, amount: 1, chance_pct: 50, few: true}], shop: ~}   # 藍色藥草；草每下固定扣 1。yggdrasil01 只有草沒有怪，一趟採得完；mjolnir_01 的藍草 6 分鐘重生
 - when: {quest: 3019, has: {905: 30, 909: 5, 955: 10}}
   do: talk
   npc: {name: 長老, map: monk_in, x: 99, y: 58, touch: false}
@@ -130,9 +130,9 @@ steps:
 - when: {quest: 3021}
   do: gather
   items:
-  - {item: 7053, count: 5, from: [{monster: 1391, map: cmd_fild02, amount: 40, chance_pct: 26.68}, {monster: 1273, map: gef_fild03, amount: 160, chance_pct: 23.28}, {monster: 1254, map: cmd_fild07, amount: 116, chance_pct: 15}], shop: ~}   # 賽依伐；啤酒企鵝 Lv45 HP982，還會掉黃色藥草 17.5%；獸人女戰士主動、隻數最多
-  - {item: 509, count: 10, from: [{monster: 1082, map: pay_dun02, amount: 6, chance_pct: 27.5, few: true}, {monster: 1082, map: orcsdun01, amount: 5, chance_pct: 27.5, few: true}, {monster: 1082, map: gef_dun01, amount: 10, chance_pct: 27.5}], shop: ~}   # 白色藥草；白草每下固定扣 1、HP7，3 分鐘重生，平均要採 37 株，這組最慢的一項。pay_dun02、orcsdun01 的怪多半 Lv34-59，有些會主動打人。gef_dun01 有主動的夢魘 Lv69，走得到的又不到 10 株，產生程式不會用
-  - {item: 508, count: 10, from: [{monster: 1081, map: moc_fild13, amount: 15, chance_pct: 27.5}, {monster: 1391, map: cmd_fild02, amount: 40, chance_pct: 17.5}], shop: ~}   # 黃色藥草；黃草 3 分鐘重生，同圖的鋼鐵蒼蠅 Lv48 會主動打人
+  - {item: 7053, count: 5, from: [{monster: 1254, map: cmd_fild07, amount: 116, chance_pct: 15}, {monster: 1273, map: gef_fild03, amount: 160, chance_pct: 23.28}, {monster: 1391, map: cmd_fild02, amount: 40, chance_pct: 26.68}, {monster: 1317, map: cmd_fild02, amount: 162, chance_pct: 6}], shop: ~}   # 賽依伐；拉古拉 116 隻、獸人女戰士 160 隻，都比啤酒企鵝多
+  - {item: 509, count: 10, from: [{monster: 1082, map: gef_dun03, amount: 18, chance_pct: 27.5}, {monster: 1037, map: mjolnir_03, amount: 140, chance_pct: 5}, {monster: 1082, map: mosk_fild02, amount: 5, chance_pct: 27.5}, {monster: 1037, map: mosk_fild02, amount: 56, chance_pct: 5}], shop: ~}   # 白色藥草；白草每下固定扣 1、HP7，gef_dun03 有 18 株；黑蛇 Lv70 有 140 隻
+  - {item: 508, count: 10, from: [{monster: 1081, map: ein_fild06, amount: 10, chance_pct: 27.5, few: true}, {monster: 1081, map: ein_fild09, amount: 10, chance_pct: 27.5, few: true}, {monster: 1081, map: moc_fild13, amount: 15, chance_pct: 27.5}], shop: ~}   # 黃色藥草；黃草 3 分鐘重生，每下固定扣 1
 - when: {quest: 3022, has: {913: 10, 948: 5, 7033: 20}}
   do: talk
   npc: {name: 長老, map: monk_in, x: 99, y: 58, touch: false}
@@ -169,14 +169,14 @@ steps:
     誓詞有三篇，隨機一篇，每篇十句，他一句一頁念完，接著連續十個選單，每個選單都是同樣那十句（順序不同），要照原順序選。
     不用打字，全部是選項，所以寫在 answers，不是 inputs。
     選下去的那一句會馬上顯示在對話框，中間沒有「下一頁」，所以每句的 ask 是它的前一句。
-    第一個選單之前最後一頁一定是「et Spiritus Sancti.」，三篇都一樣；那個選單裡只會有其中一篇的第一句。
+    第一個選單之前最後一頁一定是「及聖神之名。」，三篇都一樣；那個選單裡只會有其中一篇的第一句。
   do: talk
   npc: {name: 道武俠, map: prt_monk, x: 251, y: 255, touch: false}
   nearest_town: prt_fild03
-  answers:                      # 兩句拉丁文在畫面上是英文字母原文，所以只寫 ask_en
+  answers:
   - {zh: 是。, en: "Yes."}      # 只有 3024 才問
   # 第一篇
-  - {zh: "我追尋著", en: "I seek the path", ask_en: "et Spiritus Sancti."}
+  - {zh: "我追尋著", en: "I seek the path", ask: "及聖神之名。", ask_en: "et Spiritus Sancti."}
   - {zh: "開悟之道。", en: "of enlightenment.", ask: "我追尋著", ask_en: "I seek the path"}
   - {zh: "我們武道家", en: "We monks", ask: "開悟之道。", ask_en: "of enlightenment."}
   - {zh: "必將堅守", en: "shall hold true", ask: "我們武道家", ask_en: "We monks"}
@@ -184,19 +184,19 @@ steps:
   - {zh: "並守護他人，", en: "and will help protect others", ask: "自己的信仰，", ask_en: "to what we believe"}
   - {zh: "憑藉著", en: "through the teachings", ask: "並守護他人，", ask_en: "and will help protect others"}
   - {zh: "一生所學的教誨。", en: "we learn through our lives.", ask: "憑藉著", ask_en: "through the teachings"}
-  - {zh: "In nomine Patris, et Filii", en: "In nomine Patris, et Filii", ask: "一生所學的教誨。", ask_en: "we learn through our lives."}
+  - {zh: "因父、及子", en: "In nomine Patris, et Filii", ask: "一生所學的教誨。", ask_en: "we learn through our lives."}
   # 第二篇
-  - {zh: "我誓言奉行", en: "I commit myself to", ask_en: "et Spiritus Sancti."}
-  - {zh: "veritas 與 aequitas。", en: "veritas and aequitas.", ask: "我誓言奉行", ask_en: "I commit myself to"}
-  - {zh: "我將走在", en: "I will follow my path", ask: "veritas 與 aequitas。", ask_en: "veritas and aequitas."}
+  - {zh: "我誓言奉行", en: "I commit myself to", ask: "及聖神之名。", ask_en: "et Spiritus Sancti."}
+  - {zh: "真理與正義。", en: "veritas and aequitas.", ask: "我誓言奉行", ask_en: "I commit myself to"}
+  - {zh: "我將走在", en: "I will follow my path", ask: "真理與正義。", ask_en: "veritas and aequitas."}
   - {zh: "通往開悟與純潔的路上。", en: "to enlightenment and purity.", ask: "我將走在", ask_en: "I will follow my path"}
   - {zh: "我將以生命", en: "I will protect my", ask: "通往開悟與純潔的路上。", ask_en: "to enlightenment and purity."}
   - {zh: "守護我的兄弟。", en: "brothers with my life.", ask: "我將以生命", ask_en: "I will protect my"}
   - {zh: "邪惡永遠無法", en: "Evil shall never be", ask: "守護我的兄弟。", ask_en: "brothers with my life."}
   - {zh: "在我有生之年得勝。", en: "victorious while I breathe.", ask: "邪惡永遠無法", ask_en: "Evil shall never be"}
-  - {zh: "In nomine Patris, et Filii", en: "In nomine Patris, et Filii", ask: "在我有生之年得勝。", ask_en: "victorious while I breathe."}
+  - {zh: "因父、及子", en: "In nomine Patris, et Filii", ask: "在我有生之年得勝。", ask_en: "victorious while I breathe."}
   # 第三篇
-  - {zh: "我們將成為牧者，", en: "And shepherds we shall be,", ask_en: "et Spiritus Sancti."}
+  - {zh: "我們將成為牧者，", en: "And shepherds we shall be,", ask: "及聖神之名。", ask_en: "et Spiritus Sancti."}
   - {zh: "為了祢，我主，為了祢。", en: "for thee my lord for thee.", ask: "我們將成為牧者，", ask_en: "And shepherds we shall be,"}
   - {zh: "力量已然降臨", en: "Power hath descended forth", ask: "為了祢，我主，為了祢。", ask_en: "for thee my lord for thee."}
   - {zh: "自祢的手中，", en: "from the hand", ask: "力量已然降臨", ask_en: "Power hath descended forth"}
@@ -204,8 +204,8 @@ steps:
   - {zh: "執行祢的命令。我們將", en: "out thy command. And we shall", ask: "使我們的雙足迅速", ask_en: "so our feet may swiftly carry"}
   - {zh: "為祢匯流成河，", en: "flow a river forth to thee and", ask: "執行祢的命令。我們將", ask_en: "out thy command. And we shall"}
   - {zh: "河中永遠充滿靈魂。", en: "teeming with souls shall it ever be", ask: "為祢匯流成河，", ask_en: "flow a river forth to thee and"}
-  - {zh: "In nomine Patris, et Filii", en: "In nomine Patris, et Filii", ask: "河中永遠充滿靈魂。", ask_en: "teeming with souls shall it ever be"}
-  - {zh: "et Spiritus Sancti.", en: "et Spiritus Sancti.", ask_en: "In nomine Patris, et Filii"}   # 三篇共用的最後一句
+  - {zh: "因父、及子", en: "In nomine Patris, et Filii", ask: "河中永遠充滿靈魂。", ask_en: "teeming with souls shall it ever be"}
+  - {zh: "及聖神之名。", en: "et Spiritus Sancti.", ask: "因父、及子", ask_en: "In nomine Patris, et Filii"}   # 三篇共用的最後一句
   inputs: []
   gives: []
   next: {quest: 3026}

@@ -3,9 +3,9 @@ on with a talk that began by walking into somebody."""
 
 from __future__ import annotations
 
+import re
 from collections.abc import Mapping, Sequence
 
-from ro_agent.behavior.job_quest import progress
 from ro_agent.behavior.job_quest.state import QuestMemory, QuestTalk
 from ro_agent.behavior.situation import Halt, Hold, Outcome, Situation
 from ro_agent.behavior.town.state import REFUSED, TALKING
@@ -24,6 +24,10 @@ MAX_REFUSALS = 3
 
 def is_open(s: Situation) -> bool:
     return s.frame.dialog is not None and s.frame.dialog.open
+
+
+# To be typed: what we are called.
+OWN_NAME = "<name>"
 
 
 def begin(s: Situation, q: QuestMemory, npc: Unit, step: QuestStep, label: str) -> Outcome:
@@ -121,7 +125,8 @@ def _answer(s: Situation, dialog: DialogState, talk: QuestTalk) -> Outcome:
             learnt = {0, *(skill.skill_id for skill in s.frame.skills or () if skill.level)}
             index = None
             for answers in (talk.about.answers, *_of_before(s, talk.about)):
-                index = pick([answer for answer in answers if answer.skill in learnt], dialog, talk.picked)
+                fitting = [answer for answer in answers if answer.skill in learnt and _is_ours(s, answer)]
+                index = pick(fitting, dialog, talk.picked)
                 if index is not None:
                     break
             if index is None:
@@ -134,16 +139,24 @@ def _answer(s: Situation, dialog: DialogState, talk: QuestTalk) -> Outcome:
             if isinstance(given, int):
                 args = args | {"value": given}
                 return s.intent(ActionKind.DIALOG_NUMBER, args, Priority.SUPPORT, label, f"輸入 {given}", None)
-            written = args | {"text": given}
+            written = args | {"text": s.me.name if given == OWN_NAME else given}
             return s.intent(ActionKind.DIALOG_TEXT, written, Priority.SUPPORT, label, "輸入文字", None)
     asked = last_words(dialog.text)
     return Halt("unknown_dialog", f"{label}：NPC 要求輸入（{asked}），交給玩家")
 
 
+def _is_ours(s: Situation, answer: Answer) -> bool:
+    if answer.jobs and s.me.job_id not in answer.jobs:
+        return False
+    if answer.has and not any(item.item_id == answer.has for item in s.frame.bag):
+        return False
+    return not answer.plain or any(item.item_id == answer.plain and not item.has_cards for item in s.frame.bag)
+
+
 def _of_before(s: Situation, step: QuestStep) -> list[Sequence[Answer]]:
     """What the same people were told in the steps before this one. Seen live: the connection broke in the interview of
     the hunters, their log said that it had begun, and they asked from the first question on again."""
-    quest = progress.current(s)
+    quest = s.quest
     if quest is None or step not in quest.steps:
         return []
     before = quest.steps[: quest.steps.index(step)]
@@ -193,9 +206,16 @@ def _written(inputs: Sequence[Input], kind: str | None, shown: str, server: str)
         where = max(_how_late(text, entry.ask), _how_late(text, entry.ask_en), _how_late(original, entry.ask_en))
         if (entry.ask or entry.ask_en) and where < 0:
             continue
-        if best is None or where > best[0]:
-            best = where, entry.value
+        value = _number_after(text, entry.ask) or _number_after(text, entry.ask_en) if entry.shown else entry.value
+        if value is not None and (best is None or where > best[0]):
+            best = where, value
     return None if best is None else best[1]
+
+
+def _number_after(text: str, words: str) -> int | None:
+    """He names it himself, and wants to see it again."""
+    found = re.match(r"\D*(\d+)", text[text.rfind(words) + len(words) :]) if words and words in text else None
+    return int(found[1]) if found else None
 
 
 def _told(words: Sequence[Told], dialog: DialogState) -> int:

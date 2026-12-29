@@ -8,6 +8,7 @@
 - `item_cash.yml` — 商城（client 的 `/cashshop`）的分頁、物品和點數價格。rAthena 自己的 `db/item_cash.yml` 是空的，會匯入這個檔。
 - `skill_db.yml` — 改 rAthena 原有技能的數值。目前只有一項：瞬間移動（`AL_TELEPORT`）不用 SP，侍祭和戴克瑞米卡片的人都適用。
 - `quest_db.yml` — ro_server 自己的任務編號，給 `src/RoServer.Content/Npcs/BioloJobQuest.cs` 用。
+- `instance_db.yml` — ro_server 自己的副本，目前是無限之塔試煉（9001），給 `../npc/tower_trial_tw.txt` 用。
 - `battleground_db.yml` — 只把戰場 Id 3 的名稱改成 twRO client 送來的名稱，報名時才查得到。
 
 ## 怎麼修改

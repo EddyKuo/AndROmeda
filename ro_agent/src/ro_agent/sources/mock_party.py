@@ -122,7 +122,7 @@ class Party(Extra):
             if skill_distance(world.me.cell, friend.cell) > (skill.range_cells or 0):
                 return "OutOfRange"
         if (friend.hp > 0) == (intent.args.get("skill_id") == REVIVE):
-            return "ServerRefused"
+            return "ServerRefused" if friend.hp > 0 else "TargetLost"
         return None
 
     def answer(self, world: MockWorld, intent: Intent) -> None:
@@ -237,7 +237,7 @@ class Seat(Extra):
                 if not leads:
                     return "NotPartyLeader"
                 if "items" in args and server.items is None:
-                    return "BadArgs: items"
+                    return "InvalidParams: args has an unknown key"
                 return "LevelsTooFar" if args["exp"] == "even" and not server.levels_fit else None
             case ActionKind.PARTY_INVITE:
                 who = str(args["name"])
@@ -245,10 +245,11 @@ class Seat(Extra):
                     return "NotPartyLeader"
                 if who not in server.worlds or who in server.offline:
                     return "Offline"
-                return "InParty" if server.of(who) or who in server.asked else None
+                taken = "InParty: in another party, or not answered another invitation yet"
+                return taken if server.of(who) or who in server.asked else None
             case ActionKind.PARTY_LEAVE:
                 if server.items is None:
-                    return "UnknownAction"
+                    return "Unsupported: this client cannot do that action"
                 return None if mine == args["party"] else "StaleStep: in another party"
             case ActionKind.PARTY_ANSWER:
                 return (

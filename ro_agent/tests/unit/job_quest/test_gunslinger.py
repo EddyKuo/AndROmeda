@@ -58,6 +58,8 @@ def test_it_begins_with_the_level_and_the_money(tmp_path: Path, base: int, zeny:
     told: list[str] = []
     s: Any = SimpleNamespace(
         now=0,
+        known={},
+        quest=None,
         profile=profile,
         config=profile.settings.config,
         memory=Memory(),
@@ -66,7 +68,7 @@ def test_it_begins_with_the_level_and_the_money(tmp_path: Path, base: int, zeny:
         skip=lambda _, why, __: told.append(why),
         where=lambda *_: None,
     )
-    assert (progress.current(s) is not None) is due and bool(told) is not due
+    assert (progress.for_a_job(s) is not None) is due and bool(told) is not due
 
 
 async def test_the_basic_skill_comes_first(tmp_path: Path) -> None:
@@ -116,6 +118,8 @@ def test_the_fare_home_from_a_new_save_point_is_not_spent(
     profile = Run(tmp_path, "assassin").source.profile
     s: Any = SimpleNamespace(
         now=0,
+        known={},
+        quest=None,
         profile=profile,
         config=profile.settings.config,
         memory=Memory(),
@@ -125,7 +129,7 @@ def test_the_fare_home_from_a_new_save_point_is_not_spent(
         where=lambda *_: None,
     )
     assert progress.set_aside(s) == kept
-    assert (progress.current(s) is None) is (kept == 0)
+    assert (progress.for_a_job(s) is None) is (kept == 0)
 
 
 @pytest.mark.parametrize(
@@ -141,6 +145,9 @@ def test_the_fare_home_from_a_new_save_point_is_not_spent(
         ("月影忍者", (5134,), 25, 30_000, 0),
         ("月影忍者", (5135,), 0, 30_000, 0),
         ("月影忍者", (5134,), 0, 20_000, 0),
+        # While the ten Cyfar are hunted for: the metal and the way up the tower come after them.
+        ("忍者", (6015,), 0, 5_000, 410),
+        ("忍者", (6018,), 0, 5_000, 0),
         # A thousand Lunatics come before the 100,000 for Mister Nudor.
         ("擴充型超級初學者", (5095,), 0, 104_000, 100_000),
         ("擴充型超級初學者", (5100,), 0, 104_000, 0),
@@ -156,6 +163,7 @@ def test_what_a_quest_will_want_is_not_spent_on_the_way(
         memory=Memory(),
         config=SimpleNamespace(town_service=SimpleNamespace(min_zeny_reserve=0)),
         me=SelfState(map=FIELD, zeny=zeny),
+        here=FIELD,
         frame=SimpleNamespace(
             quests=tuple(Quest(q) for q in quests),
             unread=(),

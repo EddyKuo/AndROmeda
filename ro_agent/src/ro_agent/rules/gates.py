@@ -15,8 +15,8 @@ Cell = tuple[int, int]
 MOST_MENUS = 14
 #: Gein tells his story on 56 pages.
 MOST_PAGES = 90
-#: So many conversations one of them needs before he lets one in: the first tell why one is there.
-MOST_TALKS = 4
+#: So many conversations one of them needs before he lets one in: the first ones tell why one is there.
+MOST_TALKS = 5
 
 
 @dataclass(frozen=True, slots=True)
@@ -42,6 +42,8 @@ GATES: dict[str, Gate] = {
     "ice_d03_i": Gate("ice_dun02", (150, 11), (149, 24), 120, talks=False),
     "iz_d04_i": Gate("izlude", (132, 54), (130, 227), 140, first=(GEIN, JERRYMON, GEIN, JERRYMON)),
     "iz_d05_i": Gate("iz_d04_i", (129, 232), (141, 186), 180),
+    # Father Grimm tells his story in four talks and lets one in at the fifth.
+    "gef_d01_i": Gate("gef_dun01", (132, 223), (114, 216), 130),
     "tur_d03_i": Gate("alberta", (211, 28), (132, 187), 150),
     "tur_d04_i": Gate("tur_d03_i", (217, 73), (99, 186), 150, talks=False),
     "ant_d02_i": Gate("anthell02", (177, 190), (172, 185), 160),

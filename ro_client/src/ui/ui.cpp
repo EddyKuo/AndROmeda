@@ -421,4 +421,20 @@ void Placement::drag_to(float mx, float my, int width, int height, int screen_w,
     y = std::clamp(my - drag_dy, 0.f, float(std::max(0, screen_h - height)));
 }
 
+void Placement::keep_inside(int width, int height, int screen_w, int screen_h) {
+    x = std::clamp(x, 0.f, float(std::max(0, screen_w - width)));
+    y = std::clamp(y, 0.f, float(std::max(0, screen_h - height)));
+}
+
+std::string fitted(const TextRenderer& text, const std::string& label, int size, int room) {
+    if (text.measure(label, size) <= room) return label;
+    std::string shown = label;
+    while (!shown.empty()) {
+        while (shown.size() > 1 && (static_cast<unsigned char>(shown.back()) & 0xc0) == 0x80) shown.pop_back();
+        shown.pop_back();
+        if (text.measure(shown + "…", size) <= room) break;
+    }
+    return shown + "…";
+}
+
 } // namespace ui

@@ -7,7 +7,7 @@
 namespace client {
 
 auto ClientApp::idle_frame(const ro::ResolvedAppearance& art, const Character& who, bool player_body,
-                           std::uint32_t unit) -> Drawn {
+                           std::uint32_t unit, const DollPictures::Doll* shared) -> Drawn {
     // The stand pose draw_doll uses (action 0, first frame, the unit's facing
     // to the camera), drawn once per unit, look and facing.
     const auto& clips = art.assets.front().animation.actions;
@@ -22,6 +22,10 @@ auto ClientApp::idle_frame(const ro::ResolvedAppearance& art, const Character& w
         pose.head_direction = 0;
         pose.elapsed_ms = 0;
         const auto commands = art.compose(pose);
+        if (shared && *shared) { // hundreds of things that drop at once are a few pictures
+            const auto& image = doll_pictures.get(*shared, commands, ro::RasterSampling::nearest);
+            return target_snap::Frame{image.origin_x, image.origin_y, image.image.width, image.image.height};
+        }
         const auto image = ro::rasterize(commands, [&](std::uint32_t asset) -> const ro::Sprite* {
             return asset < art.assets.size() ? &art.assets[asset].sprite : nullptr;
         });

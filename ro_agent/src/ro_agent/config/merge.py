@@ -31,8 +31,8 @@ from enum import IntEnum
 
 from ro_agent.config.profile import Problem, Resolved
 from ro_agent.config.resolver import as_range, ident
+from ro_agent.config.tree import Entry, Map, Node, Scalar, Seq, find, plain, with_entry, without
 from ro_agent.config.values import Ref
-from ro_agent.config.yaml_reader import Entry, Map, Node, Scalar, Seq
 from ro_agent.engine.types import SourceRef
 
 
@@ -69,22 +69,39 @@ def merge(low: Node | None, high: Node) -> Node:
         return high
     # Always new mappings and entries: the layers stay as they were read.
     entries = dict(low.entries) if isinstance(low, Map) else {}
+    keys = _first_keys(entries)
     # Shared names first, so that a rule for one of the monsters has the last word within a file.
     for key, entry in sorted(high.entries.items(), key=lambda item: _shared(item[1].ident) is None):
-        members = _shared(entry.ident)
-        for other, old in list(entries.items()) if members else ():
-            if _is_one_of(old.ident, members):
-                if isinstance(entry.value, Map):
-                    entries[other] = Entry(old.at, merge(old.value, entry.value), old.ident)
-                else:
-                    del entries[other]
+        if members := _shared(entry.ident):
+            for other, old in list(entries.items()):
+                if _is_one_of(old.ident, members):
+                    if isinstance(entry.value, Map):
+                        entries[other] = Entry(old.at, merge(old.value, entry.value), old.ident)
+                    else:
+                        del entries[other]
+            keys = _first_keys(entries)
         # The same monster in another spelling is the same rule; the key it had first is kept.
-        same = next((k for k, e in entries.items() if e.ident == entry.ident), key)
-        base = entries.get(same) or next(
-            (e for e in entries.values() if _is_one_of(entry.ident, _shared(e.ident))), None
-        )
+        same = keys.get(entry.ident, key)
+        was = entries.get(same)
+        base = was or _shared_with(entry.ident, entries)
         entries[same] = Entry(entry.at, merge(base.value if base else None, entry.value), entry.ident)
+        if was is None or was.ident == entry.ident:
+            keys[entry.ident] = same
+        else:
+            keys = _first_keys(entries)
     return Map(entries, high.at)
+
+
+def _first_keys(entries: dict[str | int, Entry]) -> dict[Hashable, str | int]:
+    """What a key means to the first key that means it. To look through all the entries for each new one takes long."""
+    return {entry.ident: key for key, entry in reversed(entries.items())}
+
+
+def _shared_with(ident: Hashable, entries: Mapping[str | int, Entry]) -> Entry | None:
+    """The rule for all monsters of a name, if there is one and this is one of them."""
+    if not (isinstance(ident, tuple) and ident[0] == "monster"):
+        return None
+    return next((entry for entry in entries.values() if _is_one_of(ident, _shared(entry.ident))), None)
 
 
 def _shared(ident: Hashable) -> frozenset[int] | None:
@@ -105,7 +122,7 @@ def merge_layers(
     for layer in ordered:
         root = layer.root
         if layer.rank in (Rank.JOB, Rank.ENCOUNTER):
-            root = Map({k: e for k, e in root.entries.items() if k != "includes"}, root.at)
+            root = without(root, "includes")
         if layer.section == "config":
             top = _on_another_map(top, root, names)
         top_entry = Map({layer.section: Entry(root.at, root, layer.section)}, top.at)
@@ -123,7 +140,7 @@ def merge_layers(
 
 def _on_another_map(top: Map, root: Map, names: Mapping[tuple[str, Ref], Resolved]) -> Map:
     """``top`` without the places of its hunting map when ``root`` chooses another map."""
-    old, new = _find(top, ("config", "lock_map", "map")), _find(root, ("lock_map", "map"))
+    old, new = find(top, ("config", "lock_map", "map")), find(root, ("lock_map", "map"))
     if old is None or new is None or _map_ident(old, names) == _map_ident(new, names):
         return top
     return _without_places(top, _PLACES)
@@ -132,37 +149,25 @@ def _on_another_map(top: Map, root: Map, names: Mapping[tuple[str, Ref], Resolve
 def goes_with_leader(layers: Sequence[Layer]) -> bool:
     """Party following is on, and no file but the preset names a hunting map."""
     roots = sorted((layer for layer in layers if layer.section == "config"), key=lambda layer: layer.rank)
-    told = [found.value for layer in roots if (found := _find(layer.root, ("party_follow", "enabled"))) is not None]
+    told = [found.value for layer in roots if (found := find(layer.root, ("party_follow", "enabled"))) is not None]
     on = bool(told) and isinstance(told[-1], Scalar) and told[-1].value is True
-    named = any(layer.rank is not Rank.PRESET and _find(layer.root, ("lock_map", "map")) for layer in roots)
+    named = any(layer.rank is not Rank.PRESET and find(layer.root, ("lock_map", "map")) for layer in roots)
     return on and not named
 
 
 def _without_places(top: Map, left_out: Set[str]) -> Map:
-    config, area = _find(top, ("config",)), _find(top, ("config", "lock_map"))
+    config, area = find(top, ("config",)), find(top, ("config", "lock_map"))
     if config is None or area is None or not isinstance(config.value, Map) or not isinstance(area.value, Map):
         return top
-    kept = Map({k: e for k, e in area.value.entries.items() if k not in left_out}, area.value.at)
-    entries = config.value.entries | {"lock_map": Entry(area.at, kept, area.ident)}
-    return Map(top.entries | {"config": Entry(config.at, Map(entries, config.value.at), config.ident)}, top.at)
+    kept = without(area.value, *left_out)
+    return with_entry(top, "config", with_entry(config.value, "lock_map", kept))
 
 
 def _map_ident(entry: Entry, names: Mapping[tuple[str, Ref], Resolved]) -> Hashable:
-    value = entry.value.value if isinstance(entry.value, Scalar) else None
+    value = plain(entry.value)
     if isinstance(value, str) and ("map", value) not in names:
         return "map", value.casefold()
     return ident("map", value, names) if isinstance(value, int | str) else None
-
-
-def _find(root: Map, path: Sequence[str]) -> Entry | None:
-    entry: Entry | None = None
-    node: Node = root
-    for part in path:
-        entry = node.entries.get(part) if isinstance(node, Map) else None
-        if entry is None:
-            return None
-        node = entry.value
-    return entry
 
 
 Span = tuple[int, int]
@@ -183,7 +188,7 @@ class _Ban:
 
 
 def _bans(layer: Layer, key: str, names: Mapping[tuple[str, Ref], Resolved]) -> list[_Ban]:
-    found = _find(layer.root, [key]) if layer.section == "monsters" else None
+    found = find(layer.root, [key]) if layer.section == "monsters" else None
     bans = []
     for item in found.value.items if found and isinstance(found.value, Seq) else ():
         if not isinstance(item, Scalar) or not isinstance(item.value, int | str):
@@ -236,7 +241,7 @@ def _add_up_ignored(
             bans = [b for b in bans if not (b.cut and b.ident == ban.ident)]
             if all(b.ident != ban.ident for b in bans):
                 bans.append(ban)
-    if target := _find(top, ["monsters", "ignore_list"]):
+    if target := find(top, ["monsters", "ignore_list"]):
         target.value = Seq([node for ban in bans for node in ban.nodes()], target.value.at)
 
 
@@ -246,14 +251,14 @@ def _strictest(
     set_by = [
         (layer.rank, entry)
         for layer in ordered
-        if layer.section == "config" and (entry := _find(layer.root, path)) and isinstance(entry.value, Scalar)
+        if layer.section == "config" and (entry := find(layer.root, path)) and isinstance(entry.value, Scalar)
     ]
     players = [entry for rank, entry in set_by if rank >= Rank.PLAYER]
     if len(players) < 2:
         return
 
     def strictness(entry: Entry) -> float:
-        value = entry.value.value if isinstance(entry.value, Scalar) else None
+        value = plain(entry.value)
         number = value if isinstance(value, int) else 0
         return -(number or float("inf")) if smallest else number
 
@@ -261,7 +266,7 @@ def _strictest(
     last = players[-1]
     if best.at.file == last.at.file or strictness(best) == strictness(last):
         return
-    target = _find(top, ("config", *path))
+    target = find(top, ("config", *path))
     assert target is not None and isinstance(best.value, Scalar) and isinstance(last.value, Scalar)
     target.at, target.value = best.at, best.value
     rule = "支出上限取最小的" if smallest else "保留金額取最大的"

@@ -1,4 +1,6 @@
 #include "windows/coverage_extras.hpp"
+#include "locale/fallback_names.hpp"
+#include "locale/map_titles.hpp"
 
 #include <algorithm>
 #include <cctype>
@@ -291,7 +293,8 @@ bool CoverageExtras::handle(std::span<const std::uint8_t> p, double now_ms) {
         warp_skill_ = u16(p, 4);
         warp_maps_.clear();
         for (std::size_t at = 6; at + 16 <= p.size(); at += 16) warp_maps_.push_back(text(p, at, 16));
-        auto options = warp_maps_;
+        std::vector<std::string> options;
+        for (const auto& map : warp_maps_) options.push_back(map_titles::of_warp(map));
         options.push_back("取消");
         menu(warp_menu_id, msg(213, "請選擇空間移動的位置"), options);
         return true;
@@ -304,7 +307,7 @@ bool CoverageExtras::handle(std::span<const std::uint8_t> p, double now_ms) {
         if (autospell_skills_.empty()) return true;
         std::vector<std::string> options;
         for (const auto id : autospell_skills_) options.push_back(skill_label(id)); // entity-fx: SkillInfo name
-        menu(autospell_menu_id, "自動施放（Auto Spell）", options);
+        menu(autospell_menu_id, "自動施放", options);
         return true;
     }
     case zc_skill_select_request: { // Skill.js onSelectSkillList.
@@ -331,7 +334,7 @@ bool CoverageExtras::handle(std::span<const std::uint8_t> p, double now_ms) {
     case zc_msg_skill: { // Skill.js onMessageSkill: "[skill] message".
         const auto skill = u16(p, 2);
         const auto id = u32(p, 4);
-        say("[技能 " + std::to_string(skill) + "] " + msg(id, ("msg " + std::to_string(id)).c_str()), {184, 190, 235, 255});
+        say("[技能 " + std::to_string(skill) + "] " + msg(id, fallback_names::message(id).c_str()), {184, 190, 235, 255});
         return true;
     }
     case zc_starskill: {
@@ -350,7 +353,7 @@ bool CoverageExtras::handle(std::span<const std::uint8_t> p, double now_ms) {
         const int result = p.size() > 31 ? p[31] : 20;
         const ro::Rgba white{248, 248, 255, 255};
         if (result == 20) { // Skill.js onTaekwonMission, msg 927.
-            auto line = replace(msg(927, "[太極任務] Target Monster : %s (%d%%)"), "%s", name);
+            auto line = replace(msg(927, "[太極任務] 目標魔物：%s (%d%%)"), "%s", name);
             line = replace(line, "%d%", std::to_string(star)); // star / 100 * 100
             say(line, white);
             self_effects_.push_back("543");
@@ -474,7 +477,7 @@ bool CoverageExtras::command(const std::string& line, const Hero& hero) {
     case K::none: return false;
     case K::who: outbox_.push_back(only(cz_req_user_count)); break;
     case K::memo: outbox_.push_back(only(cz_remember_warppoint)); break;
-    case K::where: say(hero.map + " : " + std::to_string(hero.x) + ", " + std::to_string(hero.y), info); break;
+    case K::where: say(map_titles::of(hero.map) + "：" + std::to_string(hero.x) + ", " + std::to_string(hero.y), info); break;
     case K::ex:
         outbox_.push_back(encode_whisper_setting(c.text, 0));
         whisper_names_.push_back(c.text);

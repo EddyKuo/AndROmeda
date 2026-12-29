@@ -6,8 +6,8 @@
 //  - status.cpp: the hom_checkskill bonuses of status_calc_homunculus_ 5105-5121 (HAMI_SKIN, HVAN_INSTRUCT, HLIF_BRAIN)
 // Left out: clif_homskillup (ZC_HOSKILLINFO_UPDATE 0x0239 is not in protocol/packets.yaml; hom_skillup sends the
 // whole list right after it, so the client still sees the new level), SKILL_FLAG_TMP_COMBO / granted skills (every
-// homunculus skill is SKILL_FLAG_PERMANENT here), the MH_* bonuses of status_calc_homunculus_ 5123-5150, the regen
-// bonuses (status.cpp:5346-5355, no homunculus regeneration yet), saving the cooldowns (hd->homunculus.scd) and
+// homunculus skill is SKILL_FLAG_PERMANENT here), the MH_* bonuses of status_calc_homunculus_ 5123-5150 (status_calc_misc
+// overwrites them, see Skills/HomunSSkills.cs), saving the cooldowns (hd->homunculus.scd) and
 // MAX_SKILLCOOLDOWN.
 using RoServer.Core.Data;
 using RoServer.Core.Skills;

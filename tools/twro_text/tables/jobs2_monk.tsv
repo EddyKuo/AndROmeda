@@ -104,7 +104,7 @@ say	[Sensei Moohae]\nThink about it a little more and return!\nWe cannot accept 
 say	[Sensei Moohae]\nWill you take advantage of the abilities gained through our training to use for personal benefit?	[長老]\n你會利用修行中得到的能力，來謀取個人利益嗎？
 say	[Sensei Moohae]\n...then we cannot accept you as a monk. We, monks do not practice for personal benefit.\nWe lead our lives honorably and as holy executioners to the damned.	[長老]\n……那我們就不能接受你成為武道家。我們武道家不是為了私利而修行。\n我們光明正大地生活，是制裁罪人的神聖執行者。
 say	[Sensei Moohae]\nGo back where you're from and reconsider what it means to be a monk...\nHow you stand before me now, you will never last as a monk and will be tainted by that which is evil...	[長老]\n回去你原本的地方，重新想想身為武道家的意義……\n照你現在站在我面前的樣子，絕對當不成武道家，還會被邪惡所玷污……
-say	[Sensei Moohae]\nWill you punishing those who are against\nveritas and aequitas? ^CCCCCC(Truth and Justice)^000000	[長老]\n你會懲罰那些違背 veritas 與 aequitas ^CCCCCC（真理與正義）^000000的人嗎？
+say	[Sensei Moohae]\nWill you punishing those who are against\nveritas and aequitas? ^CCCCCC(Truth and Justice)^000000	[長老]\n你會懲罰那些違背^CCCCCC真理與正義^000000的人嗎？
 say	[Sensei Moohae]\nWho do you think we, the monks are for!\nAny creature that is against the will of such spawns from the dregs of the world!\nThey are not worthy to exist!	[長老]\n你以為我們武道家是為了什麼而存在！\n任何違背這份意志的生物，都是從世間渣滓中誕生的東西！\n牠們不配存在！
 say	[Sensei Moohae]\nReturn when you are ready to face and eliminate that which is evil.\nThen you will know what you have to do next without my instructions.	[長老]\n等你準備好面對並消滅邪惡時再回來。\n到時候不用我指示，你也會知道接下來該做什麼。
 say	[Sensei Moohae]\nWill you cooperate with others who have the same goal as yours and sacrifice yourself as a means to an end?	[長老]\n你願意和與你目標相同的人合作，並為了達成目的犧牲自己嗎？
@@ -177,10 +177,10 @@ say	[Touha]\nto what we believe	[道武俠]\n自己的信仰，
 say	[Touha]\nand will help protect others	[道武俠]\n並守護他人，
 say	[Touha]\nthrough the teachings	[道武俠]\n憑藉著
 say	[Touha]\nwe learn through our lives.	[道武俠]\n一生所學的教誨。
-say	[Touha]\nIn nomine Patris, et Filii	[道武俠]\nIn nomine Patris, et Filii
-say	[Touha]\net Spiritus Sancti.	[道武俠]\net Spiritus Sancti.
+say	[Touha]\nIn nomine Patris, et Filii	[道武俠]\n因父、及子
+say	[Touha]\net Spiritus Sancti.	[道武俠]\n及聖神之名。
 say	I commit myself to	我誓言奉行
-say	[Touha]\nveritas and aequitas.	[道武俠]\nveritas 與 aequitas。
+say	[Touha]\nveritas and aequitas.	[道武俠]\n真理與正義。
 say	[Touha]\nI will follow my path	[道武俠]\n我將走在
 say	[Touha]\nto enlightenment and purity.	[道武俠]\n通往開悟與純潔的路上。
 say	[Touha]\nI will protect my	[道武俠]\n我將以生命
@@ -200,33 +200,33 @@ menu	shall hold true	必將堅守
 menu	We monks	我們武道家
 menu	and will help protect others	並守護他人，
 menu	through the teachings	憑藉著
-menu	In nomine Patris, et Filii	{keep}
+menu	In nomine Patris, et Filii	因父、及子
 menu	to what we believe	自己的信仰，
 menu	I seek the path	我追尋著
 menu	we learn through our lives.	一生所學的教誨。
-menu	et Spiritus Sancti.	{keep}
+menu	et Spiritus Sancti.	及聖神之名。
 menu	of enlightenment.	開悟之道。
 say	[{*}]\nshall hold true	[{*}]\n必將堅守
 say	[{*}]\nWe monks	[{*}]\n我們武道家
 say	[{*}]\nand will help protect others	[{*}]\n並守護他人，
 say	[{*}]\nthrough the teachings	[{*}]\n憑藉著
-say	[{*}]\nIn nomine Patris, et Filii	{keep}
+say	[{*}]\nIn nomine Patris, et Filii	[{*}]\n因父、及子
 say	[{*}]\nto what we believe	[{*}]\n自己的信仰，
 say	[{*}]\nI seek the path	[{*}]\n我追尋著
 say	[{*}]\nwe learn through our lives.	[{*}]\n一生所學的教誨。
-say	[{*}]\net Spiritus Sancti.	{keep}
+say	[{*}]\net Spiritus Sancti.	[{*}]\n及聖神之名。
 say	[{*}]\nof enlightenment.	[{*}]\n開悟之道。
 say	We monks	我們武道家
-say	In nomine Patris, et Filii	{keep}
+say	In nomine Patris, et Filii	因父、及子
 say	shall hold true	必將堅守
 say	of enlightenment.	開悟之道。
 say	and will help protect others	並守護他人，
 say	we learn through our lives.	一生所學的教誨。
 say	through the teachings	憑藉著
 say	to what we believe	自己的信仰，
-say	et Spiritus Sancti.	{keep}
+say	et Spiritus Sancti.	及聖神之名。
 menu	I will follow my path	我將走在
-menu	veritas and aequitas.	veritas 與 aequitas。
+menu	veritas and aequitas.	真理與正義。
 menu	to enlightenment and purity.	通往開悟與純潔的路上。
 menu	I commit myself to	我誓言奉行
 menu	I will protect my	我將以生命
@@ -234,7 +234,7 @@ menu	victorious while I breathe.	在我有生之年得勝。
 menu	brothers with my life.	守護我的兄弟。
 menu	Evil shall never be	邪惡永遠無法
 say	[{*}]\nI will follow my path	[{*}]\n我將走在
-say	[{*}]\nveritas and aequitas.	[{*}]\nveritas 與 aequitas。
+say	[{*}]\nveritas and aequitas.	[{*}]\n真理與正義。
 say	[{*}]\nto enlightenment and purity.	[{*}]\n通往開悟與純潔的路上。
 say	[{*}]\nI will protect my	[{*}]\n我將以生命
 say	[{*}]\nvictorious while I breathe.	[{*}]\n在我有生之年得勝。
@@ -246,7 +246,7 @@ say	brothers with my life.	守護我的兄弟。
 say	to enlightenment and purity.	通往開悟與純潔的路上。
 say	Evil shall never be	邪惡永遠無法
 say	victorious while I breathe.	在我有生之年得勝。
-say	veritas and aequitas.	veritas 與 aequitas。
+say	veritas and aequitas.	真理與正義。
 menu	for thee my lord for thee.	為了祢，我主，為了祢。
 menu	And shepherds we shall be,	我們將成為牧者，
 menu	Power hath descended forth	力量已然降臨
@@ -293,7 +293,7 @@ say	[Touha]\nNever shall innocent blood be shed.	[道武俠]\n絕不讓無辜之
 say	[Touha]\nYet the blood of the wicked shall flow like a river.	[道武俠]\n但惡人之血將匯流成河。
 say	[Touha]\nWe shall spread our blackened wings and be the vengeful striking hammer of god.	[道武俠]\n我們將展開漆黑的羽翼，成為神復仇的重錘。
 say	[Touha]\nWe shall flow a river forth to thee, and teeming with souls shall it ever be.	[道武俠]\n我們將為祢匯流成河，河中永遠充滿靈魂。
-say	[Touha]\nIn nomine Patris, et Filii, et Spiritus Sancti.	[道武俠]\nIn nomine Patris, et Filii, et Spiritus Sancti.
+say	[Touha]\nIn nomine Patris, et Filii, et Spiritus Sancti.	[道武俠]\n因父、及子、及聖神之名。
 say	[Touha]\n...You don't have to be afraid of me...	[道武俠]\n……你不必怕我……
 say	[Boohae]\n...	[富海]\n……
 say	[Boohae]\n......	[富海]\n………

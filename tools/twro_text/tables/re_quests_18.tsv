@@ -211,13 +211,13 @@ say	[Elena Volkova]\nI hate untrained animals.\nThey must be kept on tight leash
 say	[Elena Volkova]\nHey, Adventurer. Why didn't you tell me you did what I asked? I almost asked you again.\nBut no need to report to me now. My men already did on your behalf.	[埃琳娜博克巴]\n喂，冒險家。我交代的事你辦完了，怎麼不跟我說？我差點又要拜託你一次。\n不過現在不用跟我報告了，我的手下已經替你報告過了。
 say	[Elena Volkova]\nThe area has been closed. The evacuation process is almost complete.\nWe'll go in there soon. Soldiers, are you ready?	[埃琳娜博克巴]\n這一帶已經封鎖，撤離也快完成了。\n我們馬上就要進去。士兵們，準備好了嗎？
 say	[Elena Volkova]\nAlright, you're the elite of the elites in the Rebellion, especially picked to capture this researcher who's been attacking everyone in this area, friend and foe alike.	[埃琳娜博克巴]\n聽好，你們是叛亂者精銳中的精銳，特地挑來抓這個不分敵我、到處攻擊的研究員。
-say	[Elena Volkova]\nAs for you, Adventurer, please select Ready and wait for us.\nWhen MD is activated, select Enter. Our operation will begin as soon as you do.	[埃琳娜博克巴]\n冒險家，你就選擇「準備」，然後等我們。\nMD啟動後，選擇「進入」。你一進來，作戰就開始。
+say	[Elena Volkova]\nAs for you, Adventurer, please select Ready and wait for us.\nWhen MD is activated, select Enter. Our operation will begin as soon as you do.	[埃琳娜博克巴]\n冒險家，你就選擇「準備」，然後等我們。\n即時地下城啟動後，選擇「進入」。你一進來，作戰就開始。
 say	^ff0000Please note that you can't clear this dungeon if you try to tame monsters or perform any other irrelevant monster-related activities.^000000	^ff0000請注意，若試圖馴服魔物或進行其他與攻略無關的魔物相關行為，將無法通關此副本。^000000
 say	[Elena Volkova]\nI told you, you have to do this alone.\nUse the ^0000Cd/organize [party name]^000000 command and come back in a ^0000Cdparty of 1^000000.	[埃琳娜博克巴]\n我說過了，你得一個人來。\n請用^0000Cd/organize [隊伍名稱]^000000指令組成^0000Cd1人隊伍^000000再回來。
 say	[Elena Volkova]\nWait, are you trying to take other adventurers with you?\nI trust you, but I don't know about your friends. Please come back in a ^0000Cdparty of 1^000000.	[埃琳娜博克巴]\n等等，你想帶其他冒險家一起去？\n我信得過你，但你的朋友我可不清楚。請組成^0000Cd1人隊伍^000000再回來。
 menu	Ready	準備
 say	[Elena Volkova]\nThere seems to be a problem. Your request has failed. Please try again later. If the problem persists, please contact the Operation Team.	[埃琳娜博克巴]\n好像出了點問題，申請失敗了。請稍後再試。如果問題持續發生，請聯絡營運團隊。
-say	[Elena Volkova]\nAlright, if MD is activated, talk to me again and select ^0000CDEnter^000000. Our operation will begin as soon as you enter.	[埃琳娜博克巴]\n好，MD啟動後再跟我說話，選擇^0000CD進入^000000。你一進來，作戰就開始。
+say	[Elena Volkova]\nAlright, if MD is activated, talk to me again and select ^0000CDEnter^000000. Our operation will begin as soon as you enter.	[埃琳娜博克巴]\n好，即時地下城啟動後再跟我說話，選擇^0000CD進入^000000。你一進來，作戰就開始。
 say	[Elena Volkova]\nYour party leader hasn't created the dungeon. Check with them.	[埃琳娜博克巴]\n你的隊長還沒建立副本。去跟他確認一下。
 say	[Elena Volkova]\nThe dungeon is not created yet. Check again.	[埃琳娜博克巴]\n副本還沒建立。再確認一次。
 say	[Elena Volkova]\nWhat kind of error is this? Check it.	[埃琳娜博克巴]\n這是什麼錯誤？檢查一下。
@@ -496,7 +496,7 @@ say	[Rebellion]\nMm, I'm sorry to hear that. Adventurer, if you'd like to join t
 say	[Rebellion]\nAnd after the Memorial dungeon is created and all your party members select Enter, you can select Enter to start the operation.	[叛亂者]\n副本建立好、所有隊員都選擇「進入」之後，你就可以選擇「進入」開始作戰。
 say	[Rebellion]\nMm? Mina doesn't think you can do this alone. Please come back in a party, Adventurer.	[叛亂者]\n嗯？米娜覺得你一個人辦不到。冒險家，請組隊再來。
 say	[Rebellion]\nThere seems to be a problem. Your request has failed. Please try again later. If the problem persists, please contact the Operation Team.	[叛亂者]\n好像出了點問題，申請失敗了。請稍後再試。如果問題持續發生，請聯絡營運團隊。
-say	[Rebellion]\nAlright, if MD is activated, talk to me again and select ^0000CDEnter^000000. Our operation will begin as soon as you enter.	[叛亂者]\n好，MD啟動後再跟我說話，選擇^0000CD進入^000000。你一進來，作戰就開始。
+say	[Rebellion]\nAlright, if MD is activated, talk to me again and select ^0000CDEnter^000000. Our operation will begin as soon as you enter.	[叛亂者]\n好，即時地下城啟動後再跟我說話，選擇^0000CD進入^000000。你一進來，作戰就開始。
 say	[Rebellion]\nThe dungeon is not yet created. Let me check again.	[叛亂者]\n副本還沒建立。我再確認一次。
 say	[Rebellion]\nYour party leader hasn't created the dungeon. Let me check again.	[叛亂者]\n你的隊長還沒建立副本。我再確認一次。
 say	[Rebellion]\nAn unknown error has occurred. Let's check it again.	[叛亂者]\n發生了未知的錯誤。我們再確認一次吧。

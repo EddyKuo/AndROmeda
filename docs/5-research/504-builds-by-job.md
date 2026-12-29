@@ -91,87 +91,87 @@
 
 | 職業 | 流派 | 素質的終點 | 特性點的順序 | 主力技能 | 依據 |
 | --- | --- | --- | --- | --- | --- |
-| 劍士 | 雙手劍（預設） | AGI 90、STR 80、DEX 40、VIT 40、LUK 18 | — | 狂擊、怒爆 | [1](https://irowiki.org/wiki/Swordman) [2](https://irowiki.org/wiki/Knight) |
-| 劍士 | 長矛 | STR 90、VIT 66、DEX 60、AGI 40、INT 15、LUK 2 | — | 狂擊、怒爆 | 推論 [1](https://irowiki.org/wiki/Knight) [2](https://irowiki.org/wiki/Crusader) |
+| 劍士 | 雙手劍（預設） | STR 80、AGI 80、DEX 41、INT 40、VIT 40 | — | 狂擊、怒爆 | [1](https://irowiki.org/wiki/Swordman) [2](https://irowiki.org/wiki/Knight) |
+| 劍士 | 長矛 | STR 85、VIT 60、AGI 50、INT 50、DEX 41、LUK 2 | — | 狂擊、怒爆 | 推論 [1](https://irowiki.org/wiki/Knight) [2](https://irowiki.org/wiki/Crusader) |
 | 劍士 | 怪物互擊 | STR 90、VIT 80、DEX 40、AGI 40、INT 18 | — | 怒爆、狂擊 | [1](https://irowiki.org/wiki/Swordman) [2](https://irowiki.org/wiki/Knight) |
 | 劍士 | 龍息 | VIT 80、DEX 64、STR 60、INT 50、AGI 31 | — | 怒爆、狂擊 | 推論 [1](https://irowiki.org/wiki/Swordman) [2](https://www.irowiki.org/wiki/RK) |
 | 劍士 | 聖十字 | INT 80、VIT 70、STR 60、DEX 50、LUK 18、AGI 2 | — | 怒爆、狂擊 | [1](https://irowiki.org/wiki/Swordman) [2](https://irowiki.org/wiki/Crusader) |
 | 劍士 | 盾牌 | STR 85、VIT 80、DEX 50、AGI 30、INT 20、LUK 16 | — | 狂擊、怒爆 | [1](https://irowiki.org/wiki/Swordman) [2](https://irowiki.org/wiki/Crusader) |
-| 騎士 | 雙手劍（預設） | AGI 90、STR 80、DEX 40、VIT 40、LUK 18 | — | 雙手劍攻擊速度增加、怪物互擊、狂擊 | [1](https://irowiki.org/wiki/Knight) [2](https://irowiki.org/classic/Knight) [3](https://openpscalc.com/guides/knight-hybrid.html) |
+| 騎士 | 雙手劍（預設） | STR 80、AGI 80、DEX 41、INT 40、VIT 40 | — | 雙手劍攻擊速度增加、怪物互擊、狂擊 | [1](https://irowiki.org/wiki/Knight) [2](https://irowiki.org/classic/Knight) [3](https://openpscalc.com/guides/knight-hybrid.html) |
 | 騎士 | 長矛 | STR 90、VIT 66、DEX 60、AGI 40、INT 15、LUK 2 | — | 連刺攻擊、騎乘攻擊、長矛刺擊 | 推論 [1](https://irowiki.org/wiki/Knight) [2](https://irowiki.org/classic/Knight) |
 | 騎士 | 怪物互擊 | STR 90、VIT 80、DEX 40、AGI 40、INT 18 | — | 怪物互擊、雙手劍攻擊速度增加、怒爆 | [1](https://irowiki.org/wiki/Knight) [2](https://irowiki.org/classic/Knight) |
 | 騎士 | 龍息 | VIT 80、DEX 64、STR 60、INT 50、AGI 31 | — | 連刺攻擊、騎乘攻擊 | 推論 [1](https://irowiki.org/wiki/Knight) [2](https://www.irowiki.org/wiki/RK) |
-| 騎士領主 | 雙手劍（預設） | AGI 90、STR 85、DEX 40、VIT 40、LUK 19 | — | 雙手劍攻擊速度增加、靈氣劍、集中攻擊、雙劍挌擋、怪物互擊、狂擊 | [1](https://irowiki.org/wiki/Knight) [2](https://irowiki.org/classic/Lord_Knight) [3](https://myrolife.blogspot.com/2016/05/hybrid-lord-knight-guide-version-13.html) |
+| 騎士領主 | 雙手劍（預設） | STR 85、AGI 81、DEX 40、INT 40、VIT 40 | — | 雙手劍攻擊速度增加、靈氣劍、集中攻擊、雙劍挌擋、怪物互擊、狂擊 | [1](https://irowiki.org/wiki/Knight) [2](https://irowiki.org/classic/Lord_Knight) [3](https://myrolife.blogspot.com/2016/05/hybrid-lord-knight-guide-version-13.html) |
 | 騎士領主 | 長矛 | STR 90、VIT 71、DEX 62、AGI 40、INT 15 | — | 螺旋擊刺、騎乘攻擊、連刺攻擊、集中攻擊、靈氣劍 | 推論 [1](https://myrolife.blogspot.com/2016/05/hybrid-lord-knight-guide-version-13.html) [2](https://irowiki.org/classic/Lord_Knight) [3](https://irowiki.org/wiki/Knight) |
 | 騎士領主 | 怪物互擊 | STR 90、VIT 80、DEX 50、AGI 40、INT 16 | — | 怪物互擊、靈氣劍、集中攻擊、雙手劍攻擊速度增加、怒爆 | [1](https://irowiki.org/wiki/Knight) [2](https://irowiki.org/classic/Lord_Knight) [3](https://myrolife.blogspot.com/2016/05/hybrid-lord-knight-guide-version-13.html) |
 | 騎士領主 | 龍息 | VIT 80、DEX 66、STR 61、INT 55、AGI 30 | — | 螺旋擊刺、騎乘攻擊、連刺攻擊、集中攻擊 | 推論 [1](https://myrolife.blogspot.com/2016/05/hybrid-lord-knight-guide-version-13.html) [2](https://www.irowiki.org/wiki/RK) |
-| 盧恩騎士 | 雙手劍（預設） | STR 120、LUK 120、AGI 110、VIT 100、INT 60、DEX 53 | — | 致命爆裂、風壓飛刃、音速衝擊波、魔力劍、雙手劍攻擊速度增加 | [1](https://www.irowiki.org/wiki/RK) [2](https://myntsu.github.io/ragnarok/leinarth.html) |
+| 盧恩騎士 | 雙手劍（預設） | STR 120、INT 110、LUK 110、AGI 100、VIT 97、DEX 40 | — | 致命爆裂、風壓飛刃、音速衝擊波、魔力劍、雙手劍攻擊速度增加 | [1](https://www.irowiki.org/wiki/RK) [2](https://myntsu.github.io/ragnarok/leinarth.html) |
 | 盧恩騎士 | 長矛 | STR 125、DEX 125、VIT 100、AGI 98、INT 60、LUK 33 | — | 百矛穿刺、風壓飛刃、魔力劍 | [1](https://www.irowiki.org/wiki/RK) |
 | 盧恩騎士 | 怪物互擊 | STR 125、VIT 110、DEX 110、AGI 100、LUK 67、INT 60 | — | 風壓飛刃、致命爆裂、怪物互擊、魔力劍 | [1](https://www.irowiki.org/wiki/RK) |
 | 盧恩騎士 | 龍息 | VIT 120、INT 120、STR 100、DEX 100、AGI 100、LUK 12 | — | 龍之氣息、龍之氣息-水 | [1](https://www.irowiki.org/wiki/RK) |
-| 盧恩騎士（進階轉的） | 雙手劍（預設） | STR 120、LUK 120、AGI 110、VIT 100、DEX 61、INT 60 | — | 致命爆裂、風壓飛刃、音速衝擊波、魔力劍、雙手劍攻擊速度增加 | [1](https://www.irowiki.org/wiki/RK) [2](https://myntsu.github.io/ragnarok/leinarth.html) |
+| 盧恩騎士（進階轉的） | 雙手劍（預設） | STR 122、INT 110、LUK 110、AGI 100、VIT 96、DEX 40 | — | 致命爆裂、風壓飛刃、音速衝擊波、魔力劍、雙手劍攻擊速度增加 | [1](https://www.irowiki.org/wiki/RK) [2](https://myntsu.github.io/ragnarok/leinarth.html) |
 | 盧恩騎士（進階轉的） | 長矛 | STR 125、DEX 125、VIT 100、AGI 98、INT 60、LUK 43 | — | 百矛穿刺、風壓飛刃、魔力劍 | [1](https://www.irowiki.org/wiki/RK) |
 | 盧恩騎士（進階轉的） | 怪物互擊 | STR 125、VIT 110、DEX 110、AGI 100、LUK 73、INT 60 | — | 風壓飛刃、致命爆裂、怪物互擊、魔力劍 | [1](https://www.irowiki.org/wiki/RK) |
 | 盧恩騎士（進階轉的） | 龍息 | VIT 120、INT 120、STR 100、DEX 100、AGI 100、LUK 27 | — | 龍之氣息、龍之氣息-水 | [1](https://www.irowiki.org/wiki/RK) |
-| 盧恩龍爵 | 雙手劍（預設） | STR 120、LUK 120、AGI 110、VIT 100、DEX 61、INT 60 | POW 50 → CRT 30 → POW 80 → CRT 70 → POW 110 → CRT 110 → CON 72 | 橫揮斬、風暴斬擊、死侍武器、活力之源、雙手劍攻擊速度增加 | [1](https://forum.gamer.com.tw/C.php?bsn=4212&snA=435916) [2](https://forum.gamer.com.tw/C.php?bsn=4212&snA=435991) [3](https://irowiki.org/wiki/Dragon_Knight) [4](https://freyawiki.ragnarevival.com/jobs/muhro/cheverlotte_s_guide_to_becoming_a_daring_dragon_knight) [5](https://wiki.muhro.eu/Hybrid_Dragon_Knight_Luxury_Sub-Guide_by_Sophie/Joan) |
+| 盧恩龍爵 | 雙手劍（預設） | STR 122、INT 110、LUK 110、AGI 100、VIT 96、DEX 40 | POW 50 → CRT 30 → POW 80 → CRT 70 → POW 110 → CRT 110 → CON 72 | 橫揮斬、風暴斬擊、死侍武器、活力之源、雙手劍攻擊速度增加 | [1](https://forum.gamer.com.tw/C.php?bsn=4212&snA=435916) [2](https://forum.gamer.com.tw/C.php?bsn=4212&snA=435991) [3](https://irowiki.org/wiki/Dragon_Knight) [4](https://freyawiki.ragnarevival.com/jobs/muhro/cheverlotte_s_guide_to_becoming_a_daring_dragon_knight) [5](https://wiki.muhro.eu/Hybrid_Dragon_Knight_Luxury_Sub-Guide_by_Sophie/Joan) |
 | 盧恩龍爵 | 長矛 | STR 125、DEX 125、VIT 100、AGI 98、INT 60、LUK 43 | POW 50 → CON 30 → POW 80 → CON 70 → POW 110 → CON 110 → STA 72 | 狂暴粉碎、神龍貫刺、橫揮斬、百矛穿刺、蓄力刺擊、死侍武器 | 推論 [1](https://forum.gamer.com.tw/C.php?bsn=4212&snA=435916) [2](https://forum.gamer.com.tw/C.php?bsn=4212&snA=435991) [3](https://irowiki.org/wiki/Dragon_Knight) [4](https://www.irowiki.org/wiki/RK) [5](https://freyawiki.ragnarevival.com/jobs/muhro/cheverlotte_s_guide_to_becoming_a_daring_dragon_knight) |
 | 盧恩龍爵 | 怪物互擊 | STR 125、VIT 110、DEX 110、AGI 100、LUK 73、INT 60 | POW 50 → CON 30 → POW 80 → CON 70 → POW 110 → CON 110 → STA 72 | 狂暴粉碎、橫揮斬、死侍武器、活力之源 | 推論 [1](https://forum.gamer.com.tw/C.php?bsn=4212&snA=435916) [2](https://forum.gamer.com.tw/C.php?bsn=4212&snA=435991) [3](https://freyawiki.ragnarevival.com/jobs/muhro/cheverlotte_s_guide_to_becoming_a_daring_dragon_knight) [4](https://irowiki.org/wiki/Dragon_Knight) [5](https://www.irowiki.org/wiki/RK) |
 | 盧恩龍爵 | 龍息 | VIT 120、INT 120、STR 100、DEX 100、AGI 100、LUK 27 | POW 50 → CON 30 → POW 80 → CON 70 → POW 110 → CON 110 → STA 72 | 天龍氣息、天龍光環、龍之氣息、龍之氣息-水 | [1](https://forum.gamer.com.tw/C.php?bsn=4212&snA=435916) [2](https://forum.gamer.com.tw/C.php?bsn=4212&snA=435991) [3](https://irowiki.org/wiki/Dragon_Knight) [4](https://freyawiki.ragnarevival.com/jobs/muhro/cheverlotte_s_guide_to_becoming_a_daring_dragon_knight) [5](https://wiki.muhro.eu/Hybrid_Dragon_Knight_Luxury_Sub-Guide_by_Sophie/Joan) |
-| 十字軍 | 長矛（預設） | AGI 80、STR 70、VIT 60、DEX 42、LUK 31 | — | 長矛加速術、聖十字攻擊、狂擊 | [1](https://irowiki.org/wiki/Crusader) [2](https://irowiki.org/classic/Crusader) |
+| 十字軍 | 長矛（預設） | STR 78、VIT 60、INT 60、AGI 50、DEX 41 | — | 長矛加速術、聖十字攻擊、狂擊 | [1](https://irowiki.org/wiki/Crusader) [2](https://irowiki.org/classic/Crusader) |
 | 十字軍 | 聖十字 | INT 80、VIT 70、STR 60、DEX 50、LUK 18、AGI 2 | — | 聖十字審判、聖十字攻擊、治癒術 | [1](https://irowiki.org/wiki/Crusader) [2](https://irowiki.org/classic/Crusader) [3](https://openpscalc.com/guides/crusader-grand-cross.html) |
 | 十字軍 | 盾牌 | STR 85、VIT 80、DEX 50、AGI 30、INT 20、LUK 16 | — | 迴旋盾擊、盾擊、自動防禦、反射盾 | [1](https://irowiki.org/wiki/Crusader) [2](https://irowiki.org/classic/Crusader) |
-| 聖殿十字軍 | 長矛（預設） | AGI 80、STR 75、VIT 60、DEX 44、LUK 30 | — | 長矛加速術、聖十字攻擊、自動防禦、狂擊 | [1](https://irowiki.org/wiki/Crusader) [2](https://irowiki.org/wiki/RG) |
+| 聖殿十字軍 | 長矛（預設） | STR 76、AGI 60、VIT 60、INT 60、DEX 41 | — | 長矛加速術、聖十字攻擊、自動防禦、狂擊 | [1](https://irowiki.org/wiki/Crusader) [2](https://irowiki.org/wiki/RG) |
 | 聖殿十字軍 | 聖十字 | INT 80、VIT 70、STR 60、DEX 60、LUK 13 | — | 聖十字審判、聖十字攻擊、治癒術、自動防禦 | [1](https://irowiki.org/wiki/Crusader) [2](https://irowiki.org/classic/Paladin) [3](https://irowiki.org/wiki/RG) |
 | 聖殿十字軍 | 盾牌 | STR 90、VIT 80、DEX 50、AGI 30、INT 20、LUK 16 | — | 連續盾擊、迴旋盾擊、自動防禦、反射盾 | [1](https://irowiki.org/wiki/Crusader) [2](https://irowiki.org/classic/Paladin) [3](https://irowiki.org/wiki/Rapid_Smiting) |
-| 皇家禁衛隊 | 長矛（預設） | STR 130、LUK 125、AGI 90、VIT 90、INT 56、DEX 42 | — | 加農砲攻擊、支配烙印、放逐攻擊、長矛加速術 | [1](https://irowiki.org/wiki/RG) [2](https://ragnarok-guide-phillippines.blogspot.com/p/royal-guard-guide.html) [3](https://www.ptt.cc/bbs/RO/M.1467605097.A.B49.html) |
+| 皇家禁衛隊 | 長矛（預設） | STR 126、INT 120、AGI 91、LUK 91、VIT 90、DEX 40 | — | 加農砲攻擊、支配烙印、放逐攻擊、長矛加速術 | [1](https://irowiki.org/wiki/RG) [2](https://ragnarok-guide-phillippines.blogspot.com/p/royal-guard-guide.html) [3](https://www.ptt.cc/bbs/RO/M.1467605097.A.B49.html) |
 | 皇家禁衛隊 | 聖十字 | INT 130、DEX 120、VIT 100、AGI 90、STR 60、LUK 45 | — | 放逐攻擊、創世之光、聖十字審判、威信 | [1](https://irowiki.org/wiki/RG) [2](https://wiki.muhro.eu/Lxna%27s_Here_Comes_the_(Cross)_Rain_Again_Guide) |
 | 皇家禁衛隊 | 盾牌 | STR 120、VIT 120、DEX 110、AGI 90、INT 70、LUK 58 | — | 大地毀滅、重壓盾擊、迴旋盾擊、威信 | 推論 [1](https://ragnarok-guide-phillippines.blogspot.com/p/royal-guard-guide.html) [2](https://irowiki.org/wiki/RG) |
-| 皇家禁衛隊（進階轉的） | 長矛（預設） | STR 130、LUK 125、AGI 90、VIT 90、INT 61、DEX 44 | — | 加農砲攻擊、支配烙印、放逐攻擊、長矛加速術 | [1](https://irowiki.org/wiki/RG) [2](https://ragnarok-guide-phillippines.blogspot.com/p/royal-guard-guide.html) [3](https://www.ptt.cc/bbs/RO/M.1467605097.A.B49.html) |
+| 皇家禁衛隊（進階轉的） | 長矛（預設） | STR 128、INT 120、AGI 90、VIT 90、LUK 90、DEX 40 | — | 加農砲攻擊、支配烙印、放逐攻擊、長矛加速術 | [1](https://irowiki.org/wiki/RG) [2](https://ragnarok-guide-phillippines.blogspot.com/p/royal-guard-guide.html) [3](https://www.ptt.cc/bbs/RO/M.1467605097.A.B49.html) |
 | 皇家禁衛隊（進階轉的） | 聖十字 | INT 130、DEX 120、VIT 100、AGI 90、STR 60、LUK 54 | — | 放逐攻擊、創世之光、聖十字審判、威信 | [1](https://irowiki.org/wiki/RG) [2](https://wiki.muhro.eu/Lxna%27s_Here_Comes_the_(Cross)_Rain_Again_Guide) |
 | 皇家禁衛隊（進階轉的） | 盾牌 | STR 120、VIT 120、DEX 110、AGI 90、INT 70、LUK 65 | — | 大地毀滅、重壓盾擊、迴旋盾擊、威信 | 推論 [1](https://ragnarok-guide-phillippines.blogspot.com/p/royal-guard-guide.html) [2](https://irowiki.org/wiki/RG) |
-| 帝國聖衛軍 | 長矛（預設） | STR 130、LUK 125、AGI 90、VIT 90、INT 61、DEX 44 | POW 50 → CRT 30 → POW 80 → CRT 70 → POW 110 → CRT 110 → CON 72 | 光輝刺擊、加農砲攻擊、瞬間斬擊、末日審判、攻擊架式、長矛加速術 | [1](https://irowiki.org/wiki/RG) [2](https://irowiki.org/wiki/Imperial_Guard) |
+| 帝國聖衛軍 | 長矛（預設） | STR 128、INT 120、AGI 90、VIT 90、LUK 90、DEX 40 | POW 50 → CRT 30 → POW 80 → CRT 70 → POW 110 → CRT 110 → CON 72 | 光輝刺擊、加農砲攻擊、瞬間斬擊、末日審判、攻擊架式、長矛加速術 | [1](https://irowiki.org/wiki/RG) [2](https://irowiki.org/wiki/Imperial_Guard) |
 | 帝國聖衛軍 | 聖十字 | INT 130、DEX 120、VIT 100、AGI 90、STR 60、LUK 54 | SPL 50 → CON 30 → SPL 80 → CON 70 → SPL 110 → CON 110 → STA 72 | 聖十字雨、霸權震域、交錯審判、抗性聖盾、創世之光 | [1](https://wiki.muhro.eu/Lxna%27s_Here_Comes_the_(Cross)_Rain_Again_Guide) [2](https://irowiki.org/wiki/RG) [3](https://irowiki.org/wiki/Imperial_Guard) |
 | 帝國聖衛軍 | 盾牌 | STR 120、VIT 120、DEX 110、AGI 90、INT 70、LUK 65 | POW 50 → CON 30 → POW 80 → CON 70 → POW 110 → CON 110 → STA 72 | 盾牌投擲、瞬間斬擊、大地毀滅、攻擊架式 | 推論 [1](https://irowiki.org/wiki/Imperial_Guard) [2](https://ragnarok-guide-phillippines.blogspot.com/p/royal-guard-guide.html) |
 | 商人 | 斧頭（預設） | AGI 85、STR 70、VIT 60、DEX 41、LUK 20 | — | 金錢攻擊 | [1](https://irowiki.org/wiki/Merchant) [2](https://irowiki.org/wiki/Blacksmith) |
 | 商人 | 手推車 | STR 90、VIT 70、DEX 50、AGI 40、LUK 26、INT 2 | — | 金錢攻擊、手推車攻擊 | [1](https://irowiki.org/wiki/Merchant) [2](https://irowiki.org/wiki/Blacksmith) [3](https://irowiki.org/wiki/Alchemist) |
-| 商人 | 機甲 | STR 70、DEX 70、VIT 60、AGI 40、INT 40、LUK 22 | — | 金錢攻擊 | 推論 [1](https://irowiki.org/wiki/Merchant) [2](https://freyawiki.ragnarevival.com/guides/muhro/cannon_meat_s_arm_cannon_triple_laser_guide) |
-| 商人 | 加農砲 | STR 70、DEX 60、INT 60、VIT 54、AGI 40、LUK 20 | — | 金錢攻擊 | 推論 [1](https://irowiki.org/wiki/Merchant) [2](https://irowiki.org/wiki/Geneticist) |
+| 商人 | 機甲 | AGI 85、STR 70、VIT 60、DEX 41、LUK 20 | — | 金錢攻擊 | 推論 [1](https://irowiki.org/wiki/Merchant) [2](https://freyawiki.ragnarevival.com/guides/muhro/cannon_meat_s_arm_cannon_triple_laser_guide) |
+| 商人 | 加農砲 | AGI 80、STR 75、DEX 53、VIT 50、LUK 20 | — | 金錢攻擊 | 推論 [1](https://irowiki.org/wiki/Merchant) [2](https://irowiki.org/wiki/Geneticist) |
 | 商人 | 強酸瓶 | STR 80、VIT 60、INT 55、DEX 50、AGI 30、LUK 26 | — | 金錢攻擊 | 推論 [1](https://irowiki.org/wiki/Merchant) [2](https://irowiki.org/wiki/Alchemist) |
-| 鐵匠 | 斧頭（預設） | AGI 85、STR 70、VIT 60、DEX 41、LUK 20 | — | 速度激發、凶砍、無視體型攻擊、金錢攻擊 | [1](https://irowiki.org/wiki/Blacksmith) [2](https://irowiki.org/classic/Blacksmith) [3](https://openpscalc.com/guides/blacksmith-battle-smith.html) |
+| 鐵匠 | 斧頭（預設） | AGI 85、STR 70、VIT 60、DEX 41、LUK 20 | — | 速度激發、凶砍、金錢攻擊 | [1](https://irowiki.org/wiki/Blacksmith) [2](https://irowiki.org/classic/Blacksmith) [3](https://openpscalc.com/guides/blacksmith-battle-smith.html) |
 | 鐵匠 | 手推車 | STR 90、VIT 70、DEX 50、AGI 40、LUK 26、INT 2 | — | 手推車攻擊、金錢攻擊、凶砍、速度激發 | [1](https://irowiki.org/wiki/Blacksmith) |
-| 鐵匠 | 機甲 | STR 70、DEX 70、VIT 60、AGI 40、INT 40、LUK 22 | — | 速度激發、凶砍、無視體型攻擊、金錢攻擊 | 推論 [1](https://irowiki.org/wiki/Blacksmith) [2](https://freyawiki.ragnarevival.com/guides/muhro/cannon_meat_s_arm_cannon_triple_laser_guide) |
+| 鐵匠 | 機甲 | AGI 85、STR 70、VIT 60、DEX 41、LUK 20 | — | 速度激發、凶砍、金錢攻擊 | 推論 [1](https://irowiki.org/wiki/Blacksmith) [2](https://freyawiki.ragnarevival.com/guides/muhro/cannon_meat_s_arm_cannon_triple_laser_guide) |
 | 鐵匠 | 鍛造 | DEX 99、LUK 99、STR 9 | — | 武器研究、神之金屬研究 | [1](https://irowiki.org/wiki/Blacksmith) [2](https://irowiki.org/classic/Blacksmith) |
-| 神工匠 | 斧頭（預設） | AGI 85、STR 78、VIT 54、DEX 45、LUK 20 | — | 速度激發、凶砍、無視體型攻擊、野蠻凶砍、凶砍最大值、金錢攻擊 | [1](https://irowiki.org/wiki/Blacksmith) [2](https://irowiki.org/classic/Mastersmith) |
+| 神工匠 | 斧頭（預設） | AGI 85、STR 78、VIT 54、DEX 45、LUK 20 | — | 速度激發、凶砍、野蠻凶砍、凶砍最大值、金錢攻擊 | [1](https://irowiki.org/wiki/Blacksmith) [2](https://irowiki.org/classic/Mastersmith) |
 | 神工匠 | 手推車 | STR 90、VIT 70、AGI 50、DEX 50、LUK 24、INT 2 | — | 手推車終結技、手推車加速、速度激發、凶砍、手推車攻擊 | [1](https://irowiki.org/classic/Mastersmith) [2](https://irowiki.org/wiki/Blacksmith) |
-| 神工匠 | 機甲 | DEX 75、STR 70、VIT 65、AGI 40、INT 40、LUK 12 | — | 速度激發、凶砍、無視體型攻擊、野蠻凶砍、金錢攻擊 | 推論 [1](https://irowiki.org/wiki/Blacksmith) [2](https://freyawiki.ragnarevival.com/guides/muhro/cannon_meat_s_arm_cannon_triple_laser_guide) |
+| 神工匠 | 機甲 | AGI 80、STR 77、DEX 60、VIT 54、LUK 4 | — | 速度激發、凶砍、野蠻凶砍、金錢攻擊 | 推論 [1](https://irowiki.org/wiki/Blacksmith) [2](https://freyawiki.ragnarevival.com/guides/muhro/cannon_meat_s_arm_cannon_triple_laser_guide) |
 | 神工匠 | 鍛造 | DEX 99、LUK 99、STR 16、VIT 10、INT 9 | — | 武器研究、神之金屬研究、武器精練 | [1](https://irowiki.org/wiki/Blacksmith) [2](https://irowiki.org/classic/Blacksmith) |
 | 機械工匠 | 斧頭（預設） | STR 120、VIT 110、AGI 100、DEX 100、LUK 100、INT 62 | — | 戰斧颶風、迴旋斧、速度激發、凶砍 | 推論 [1](https://irowiki.org/wiki/Mechanic) |
 | 機械工匠 | 手推車 | STR 120、VIT 110、AGI 100、DEX 100、LUK 100、INT 62 | — | 戰斧颶風、金錢攻擊、速度激發 | 推論 [1](https://irowiki.org/wiki/Mechanic) |
-| 機械工匠 | 機甲 | DEX 130、INT 120、STR 100、VIT 90、AGI 60、LUK 45 | — | 加農砲、火神砲、噴射飛拳、緊急冷卻 | [1](https://freyawiki.ragnarevival.com/guides/muhro/cannon_meat_s_arm_cannon_triple_laser_guide) [2](https://irowiki.org/wiki/Mechanic) |
+| 機械工匠 | 機甲 | DEX 130、INT 120、STR 100、VIT 90、AGI 80 | — | 加農砲、火神砲、噴射飛拳、緊急冷卻 | [1](https://freyawiki.ragnarevival.com/guides/muhro/cannon_meat_s_arm_cannon_triple_laser_guide) [2](https://irowiki.org/wiki/Mechanic) |
 | 機械工匠（進階轉的） | 斧頭（預設） | STR 120、VIT 110、AGI 100、DEX 100、LUK 100、INT 69 | — | 戰斧颶風、迴旋斧、速度激發、凶砍 | 推論 [1](https://irowiki.org/wiki/Mechanic) |
 | 機械工匠（進階轉的） | 手推車 | STR 120、VIT 110、AGI 100、DEX 100、LUK 100、INT 69 | — | 戰斧颶風、手推車終結技、速度激發 | 推論 [1](https://irowiki.org/wiki/Mechanic) |
-| 機械工匠（進階轉的） | 機甲 | DEX 130、INT 120、STR 100、VIT 90、AGI 60、LUK 54 | — | 加農砲、火神砲、噴射飛拳、緊急冷卻 | [1](https://freyawiki.ragnarevival.com/guides/muhro/cannon_meat_s_arm_cannon_triple_laser_guide) [2](https://irowiki.org/wiki/Mechanic) |
+| 機械工匠（進階轉的） | 機甲 | DEX 130、INT 121、STR 101、VIT 90、AGI 80、LUK 3 | — | 加農砲、火神砲、噴射飛拳、緊急冷卻 | [1](https://freyawiki.ragnarevival.com/guides/muhro/cannon_meat_s_arm_cannon_triple_laser_guide) [2](https://irowiki.org/wiki/Mechanic) |
 | 機甲神匠 | 斧頭（預設） | STR 120、VIT 110、AGI 100、DEX 100、LUK 100、INT 69 | POW 50 → CON 30 → POW 80 → CON 70 → POW 110 → CON 110 → STA 72 | 強力粉碎、戰斧踏滅、戰斧颶風、衝擊撼動、速度激發 | 推論 [1](https://forum.gamer.com.tw/C.php?bsn=4212&snA=435506) [2](https://irowiki.org/wiki/Meister) [3](https://irowiki.org/wiki/Mighty_Smash) [4](https://irowiki.org/wiki/Mechanic) |
 | 機甲神匠 | 手推車 | STR 120、VIT 110、AGI 100、DEX 100、LUK 100、INT 69 | POW 50 → CON 30 → POW 80 → CON 70 → POW 110 → CON 110 → STA 72 | 強力粉碎、戰斧踏滅、戰斧颶風、手推車終結技 | 推論 [1](https://forum.gamer.com.tw/C.php?bsn=4212&snA=435506) [2](https://irowiki.org/wiki/Meister) [3](https://irowiki.org/wiki/Mechanic) |
-| 機甲神匠 | 機甲 | DEX 130、INT 120、STR 100、VIT 90、AGI 60、LUK 54 | POW 50 → CON 30 → POW 80 → CON 70 → POW 110 → CON 110 → CRT 72 | 閃光衝擊波、三連雷射、加農砲、緊急冷卻 | [1](https://forum.gamer.com.tw/C.php?bsn=4212&snA=435506) [2](https://freyawiki.ragnarevival.com/guides/muhro/cannon_meat_s_arm_cannon_triple_laser_guide) [3](https://irowiki.org/wiki/Meister) |
+| 機甲神匠 | 機甲 | DEX 130、INT 121、STR 101、VIT 90、AGI 80、LUK 3 | POW 50 → CON 30 → POW 80 → CON 70 → POW 110 → CON 110 → CRT 72 | 閃光衝擊波、三連雷射、加農砲、緊急冷卻 | [1](https://forum.gamer.com.tw/C.php?bsn=4212&snA=435506) [2](https://freyawiki.ragnarevival.com/guides/muhro/cannon_meat_s_arm_cannon_triple_laser_guide) [3](https://irowiki.org/wiki/Meister) |
 | 鍊金術師 | 手推車（預設） | AGI 80、STR 75、DEX 53、VIT 50、LUK 20 | — | 金錢攻擊、火煙瓶投擲 | [1](https://irowiki.org/wiki/Alchemist) [2](https://irowiki.org/classic/Alchemist) |
-| 鍊金術師 | 加農砲 | STR 70、DEX 60、INT 60、VIT 54、AGI 40、LUK 20 | — | 金錢攻擊、強酸攻擊、火煙瓶投擲 | 推論 [1](https://irowiki.org/wiki/Alchemist) [2](https://irowiki.org/wiki/Geneticist) |
+| 鍊金術師 | 加農砲 | AGI 80、STR 75、DEX 53、VIT 50、LUK 20 | — | 金錢攻擊、強酸攻擊、火煙瓶投擲 | 推論 [1](https://irowiki.org/wiki/Alchemist) [2](https://irowiki.org/wiki/Geneticist) |
 | 鍊金術師 | 強酸瓶 | STR 80、VIT 60、INT 55、DEX 50、AGI 30、LUK 26 | — | 強酸攻擊、火煙瓶投擲、金錢攻擊 | 推論 [1](https://irowiki.org/wiki/Alchemist) [2](https://openpscalc.com/guides/alchemist-acid-demonstration.html) |
 | 鍊金術師 | 製藥 | LUK 94、DEX 90、INT 46 | — | 配藥 | [1](https://irowiki.org/wiki/Alchemist) [2](https://irowiki.org/classic/Alchemist) |
 | 創造者 | 手推車（預設） | AGI 80、STR 78、DEX 55、VIT 50、LUK 23 | — | 金錢攻擊、強酸火煙瓶投擲 | [1](https://irowiki.org/wiki/Alchemist) [2](https://irowiki.org/wiki/Creator) |
-| 創造者 | 加農砲 | STR 70、DEX 65、INT 60、VIT 54、AGI 40、LUK 24 | — | 金錢攻擊、強酸火煙瓶投擲 | 推論 [1](https://irowiki.org/wiki/Creator) [2](https://irowiki.org/wiki/Geneticist) |
+| 創造者 | 加農砲 | AGI 80、STR 78、DEX 60、VIT 50、LUK 12 | — | 金錢攻擊、強酸火煙瓶投擲 | 推論 [1](https://irowiki.org/wiki/Creator) [2](https://irowiki.org/wiki/Geneticist) |
 | 創造者 | 強酸瓶 | STR 80、VIT 60、INT 60、DEX 55、AGI 30、LUK 22 | — | 強酸火煙瓶投擲、強酸攻擊、火煙瓶投擲 | 推論 [1](https://irowiki.org/wiki/Creator) [2](https://irowiki.org/wiki/Alchemist) [3](https://irowiki.org/classic/Biochemist) |
 | 創造者 | 製藥 | LUK 94、DEX 90、INT 46、STR 21、VIT 2 | — | 配藥、纖細藥水投擲 | [1](https://irowiki.org/wiki/Alchemist) [2](https://irowiki.org/wiki/Geneticist) |
 | 基因學者 | 手推車（預設） | STR 125、LUK 120、DEX 100、AGI 90、VIT 84、INT 41 | — | 手推車龍捲風、手推車加速、地獄植物 | 推論 [1](https://irowiki.org/wiki/Geneticist) [2](https://irowiki.org/wiki/Biolo) |
-| 基因學者 | 加農砲 | STR 120、INT 120、DEX 110、VIT 90、AGI 80、LUK 44 | — | 手推車加農砲、手推車加速、手推車龍捲風、地獄植物 | [1](https://irowiki.org/wiki/Geneticist) |
+| 基因學者 | 加農砲 | STR 122、INT 120、DEX 110、VIT 91、AGI 80、LUK 30 | — | 手推車加農砲、手推車加速、手推車龍捲風、地獄植物 | [1](https://irowiki.org/wiki/Geneticist) |
 | 基因學者 | 強酸瓶 | STR 120、INT 120、DEX 110、VIT 96、AGI 70、LUK 48 | — | 瘋狂野草、強酸攻擊、地獄植物 | 推論 [1](https://irowiki.org/wiki/Geneticist) |
 | 基因學者 | 製藥 | LUK 130、DEX 124、INT 104、VIT 87、STR 60、AGI 4 | — | 專門配藥、調配料理、素材變化、配藥 | [1](https://irowiki.org/wiki/Geneticist) |
 | 基因學者（進階轉的） | 手推車（預設） | STR 125、LUK 120、DEX 100、AGI 90、VIT 89、INT 41 | — | 手推車龍捲風、手推車加速、地獄植物 | 推論 [1](https://irowiki.org/wiki/Geneticist) [2](https://irowiki.org/wiki/Biolo) |
-| 基因學者（進階轉的） | 加農砲 | STR 120、INT 120、DEX 110、VIT 90、AGI 80、LUK 52 | — | 手推車加農砲、手推車加速、手推車龍捲風、地獄植物 | [1](https://irowiki.org/wiki/Geneticist) |
+| 基因學者（進階轉的） | 加農砲 | STR 122、INT 120、DEX 110、VIT 91、AGI 80、LUK 40 | — | 手推車加農砲、手推車加速、手推車龍捲風、地獄植物 | [1](https://irowiki.org/wiki/Geneticist) |
 | 基因學者（進階轉的） | 強酸瓶 | STR 120、INT 120、DEX 110、VIT 96、AGI 70、LUK 56 | — | 強酸火煙瓶投擲、瘋狂野草、地獄植物、火焰擴散 | [1](https://irowiki.org/wiki/Geneticist) |
 | 基因學者（進階轉的） | 製藥 | LUK 130、DEX 124、INT 104、VIT 92、STR 60、AGI 5 | — | 專門配藥、調配料理、素材變化、配藥 | [1](https://irowiki.org/wiki/Geneticist) |
 | 生命締造者 | 手推車（預設） | STR 125、LUK 120、DEX 100、AGI 90、VIT 89、INT 41 | POW 50 → CRT 30 → POW 80 → CRT 70 → POW 110 → CRT 110 → CON 72 | 混亂的荊棘、手推車龍捲風、召喚神木戰士、研究報告、手推車加速 | [1](https://irowiki.org/wiki/Biolo) |
-| 生命締造者 | 加農砲 | STR 120、INT 120、DEX 110、VIT 90、AGI 80、LUK 52 | POW 50 → CON 30 → POW 80 → CON 70 → POW 110 → CON 110 → STA 72 | 混亂的荊棘、手推車加農砲、強酸禁地(火)、研究報告 | [1](https://irowiki.org/wiki/Geneticist) [2](https://irowiki.org/wiki/Biolo) |
+| 生命締造者 | 加農砲 | STR 122、INT 120、DEX 110、VIT 91、AGI 80、LUK 40 | POW 50 → CON 30 → POW 80 → CON 70 → POW 110 → CON 110 → STA 72 | 混亂的荊棘、手推車加農砲、強酸禁地(火)、研究報告 | [1](https://irowiki.org/wiki/Geneticist) [2](https://irowiki.org/wiki/Biolo) |
 | 生命締造者 | 強酸瓶 | STR 120、INT 120、DEX 110、VIT 96、AGI 70、LUK 56 | POW 50 → CON 30 → POW 80 → CON 70 → POW 110 → CON 110 → STA 72 | 強酸禁地(火)、強酸禁地(水)、強酸禁地(地)、強酸禁地(風)、研究報告 | 推論 [1](https://irowiki.org/wiki/Biolo) [2](https://irowiki.org/wiki/Geneticist) |
 
 ### 魔法師、服事
@@ -179,6 +179,7 @@
 | 職業 | 流派 | 素質的終點 | 特性點的順序 | 主力技能 | 依據 |
 | --- | --- | --- | --- | --- | --- |
 | 魔法師 | 火（預設） | INT 99、DEX 80、VIT 53 | — | 火球術、火箭術 | [1](https://irowiki.org/wiki/Mage) [2](https://wiki.muhro.eu/The_Complete_Elemental_Master_Guide_by_Goldie) [3](https://irowiki.org/wiki/Wizard) |
+| 進階魔法師 | 火（預設） | INT 99、DEX 86、VIT 52 | — | 聖靈召喚、火球術、火箭術 | 推論 [1](https://irowiki.org/wiki/Mage) [2](https://wiki.muhro.eu/The_Complete_Elemental_Master_Guide_by_Goldie) [3](https://irowiki.org/wiki/Wizard) |
 | 魔法師 | 冰雷 | INT 90、DEX 90、VIT 52、AGI 4 | — | 冰凍術、雷擊術、冰箭術、雷爆術 | [1](https://irowiki.org/wiki/Mage) [2](https://irowiki.org/classic/Wizard) |
 | 魔法師 | 念力 | INT 99、DEX 80、VIT 53 | — | 聖靈召喚、心靈爆破 | 推論 [1](https://irowiki.org/wiki/Mage) [2](https://wiki.muhro.eu/Choi%27s_SVS_Arch_Mage_Guide) |
 | 魔法師 | 元素 | INT 99、DEX 74、VIT 60、AGI 3 | — | 火球術、火箭術、冰箭術 | [1](https://irowiki.org/wiki/Mage) [2](https://irowiki.org/wiki/Sage) [3](https://irowiki.org/w/images/0/0f/EMSkillTree.png) |
@@ -187,7 +188,7 @@
 | 巫師 | 火（預設） | INT 99、DEX 80、VIT 53 | — | 隕石術、崩裂術、火球術、火箭術、暴風雪、雷鳴術 | [1](https://irowiki.org/wiki/Wizard) [2](https://irowiki.org/wiki/Warlock) [3](https://irowiki.org/~himeyasha/skill4/wlk.html?10rEeKoXfbdqcBeBebhXcAacdBeBaFqSaSeBdorAIn1) |
 | 巫師 | 冰雷 | INT 90、DEX 90、VIT 52、AGI 4 | — | 暴風雪、怒雷強擊、雷鳴術、崩裂術 | 推論 [1](https://irowiki.org/classic/Wizard) [2](https://irowiki.org/wiki/Wizard) [3](https://openpscalc.com/guides/wizard-pve-dex.html) |
 | 巫師 | 念力 | INT 99、DEX 80、VIT 53 | — | 聖靈召喚、雷鳴術、崩裂術、暴風雪 | 推論 [1](https://irowiki.org/wiki/Wizard) [2](https://irowiki.org/wiki/Warlock) |
-| 超魔導師 | 火（預設） | INT 99、DEX 86、VIT 52 | — | 魔力增幅、隕石術、崩裂術、火球術、火箭術、暴風雪、雷鳴術 | [1](https://irowiki.org/wiki/Warlock) [2](https://irowiki.org/wiki/Wizard) [3](https://irowiki.org/classic/High_Wizard) [4](https://irowiki.org/w/images/8/8b/CometSkillBuild.png) |
+| 超魔導師 | 火（預設） | INT 99、DEX 86、VIT 52 | — | 念力連擊、隕石術、暗之障壁、崩裂術、雷鳴術、吸魂術、魔力增幅 | [1](https://irowiki.org/wiki/Warlock) [2](https://irowiki.org/wiki/Wizard) [3](https://irowiki.org/classic/High_Wizard) [4](https://irowiki.org/w/images/8/8b/CometSkillBuild.png) |
 | 超魔導師 | 冰雷 | INT 94、DEX 91、VIT 52、AGI 3 | — | 魔力增幅、暴風雪、怒雷強擊、雷鳴術、崩裂術 | 推論 [1](https://irowiki.org/classic/High_Wizard) [2](https://irowiki.org/wiki/Warlock) |
 | 超魔導師 | 念力 | INT 99、DEX 86、VIT 52 | — | 魔力增幅、念力連擊、聖靈召喚、雷鳴術、崩裂術、暴風雪 | [1](https://irowiki.org/wiki/Warlock) [2](https://irowiki.org/w/images/8/8b/CometSkillBuild.png) |
 | 咒術士 | 火（預設） | INT 130、DEX 126、VIT 90、AGI 90、LUK 70、STR 2 | — | 碧血隕石、靈魂爆炸、毀滅慧星、地獄火焰、魔法省悟 | [1](https://irowiki.org/wiki/Warlock) [2](https://irowiki.org/w/images/8/8b/CometSkillBuild.png) |
@@ -214,33 +215,33 @@
 | 元素支配者 | 元素（預設） | INT 130、DEX 130、VIT 103、AGI 91、LUK 30 | SPL 60 → CON 40 → SPL 110 → CON 110 → WIS 72 | 鑽石風暴、大地驅動、雷霆陣地、灼熱岩漿、毒液沼澤、心靈波流、咒力賦予、召喚元素:迪盧比奧、超自然波 | [1](https://forum.gamer.com.tw/C.php?bsn=4212&snA=440418) [2](https://wiki.muhro.eu/Lxna's_Elemental_Master_of_Puppets_Build_Guide) [3](https://wiki.muhro.eu/The_Complete_Elemental_Master_Guide_by_Goldie) [4](https://irowiki.org/wiki/Sorcerer) |
 | 元素支配者 | 魔拳 | INT 126、DEX 120、AGI 111、VIT 97、LUK 61、STR 28 | SPL 60 → CON 40 → SPL 110 → CON 110 → STA 72 | 魔力拳、雙倍投擲、火箭術、雷擊術、冰箭術、咒力賦予、召喚元素:普羅賽拉、雷霆陣地 | [1](https://forum.gamer.com.tw/C.php?bsn=4212&snA=440418) [2](https://irowiki.org/wiki/Sorcerer) [3](https://wiki.muhro.eu/The_Complete_Elemental_Master_Guide_by_Goldie) [4](https://wiki.muhro.eu/Elemental_Master) |
 | 元素支配者 | 輔助 | DEX 121、VIT 120、INT 92、LUK 90、AGI 90、STR 71 | WIS 50 → SPL 50 → STA 72 → WIS 110 → SPL 110 | 鑽石風暴、灼熱岩漿、咒力賦予、能量轉換、能量燃燼、打擊強化、地元素領域、心靈波流 | 推論 [1](https://forum.gamer.com.tw/C.php?bsn=4212&snA=440418) [2](https://irowiki.org/wiki/Sorcerer) [3](https://wiki.muhro.eu/Lxna's_Elemental_Master_of_Puppets_Build_Guide) |
-| 服事 | 驅魔（預設） | INT 99、DEX 70、VIT 60、LUK 17、AGI 2 | — | 神聖之光、治癒術、天使之賜福、加速術 | [1](https://irowiki.org/wiki/Acolyte) [2](https://irowiki.org/wiki/Priest) [3](https://irowiki.org/w/images/d/db/Ado_SkillBuild.png) |
+| 服事 | 驅魔 | INT 99、DEX 70、VIT 60、LUK 17、AGI 2 | — | 神聖之光、治癒術、天使之賜福、加速術 | [1](https://irowiki.org/wiki/Acolyte) [2](https://irowiki.org/wiki/Priest) [3](https://irowiki.org/w/images/d/db/Ado_SkillBuild.png) |
 | 服事 | 輔助 | INT 99、VIT 85、DEX 40、LUK 14 | — | 治癒術、神聖之光、天使之賜福、加速術、天使之障壁 | [1](https://irowiki.org/wiki/Acolyte) [2](https://irowiki.org/wiki/Priest) [3](https://irowiki.org/w/images/d/db/Ado_SkillBuild.png) |
-| 服事 | 戰牧 | AGI 80、STR 70、VIT 50、DEX 40、INT 40、LUK 16 | — | 治癒術、天使之賜福、加速術 | [1](https://irowiki.org/wiki/Acolyte) [2](https://irowiki.org/wiki/Priest) |
-| 服事 | 連技 | STR 90、AGI 90、DEX 40、VIT 20、INT 14、LUK 2 | — | 治癒術、天使之賜福、加速術 | [1](https://irowiki.org/wiki/Acolyte) [2](https://irowiki.org/wiki/Monk) |
+| 服事 | 戰牧（預設） | AGI 80、STR 70、VIT 50、DEX 40、INT 40、LUK 16 | — | 治癒術、天使之賜福、加速術 | [1](https://irowiki.org/wiki/Acolyte) [2](https://irowiki.org/wiki/Priest) |
+| 服事 | 連技 | STR 90、AGI 80、VIT 42、DEX 40、INT 14、LUK 2 | — | 治癒術、天使之賜福、加速術 | [1](https://irowiki.org/wiki/Acolyte) [2](https://irowiki.org/wiki/Monk) |
 | 服事 | 阿修羅 | STR 90、INT 80、DEX 60、VIT 20、AGI 2 | — | 治癒術、天使之賜福、加速術 | 推論 [1](https://irowiki.org/wiki/Acolyte) [2](https://irowiki.org/classic/Monk) [3](https://lokagamers.gitbook.io/rowiki/guide/class-guide/monk) |
-| 祭司 | 驅魔（預設） | INT 99、DEX 70、VIT 60、LUK 17、AGI 2 | — | 十字驅魔攻擊、轉生術、神聖之光、治癒術、聖母之頌歌、霸邪之陣、天使之怒 | [1](https://irowiki.org/wiki/Priest) [2](https://irowiki.org/classic/Priest) [3](https://lokagamers.gitbook.io/rowiki/guide/class-guide/priest) [4](https://irowiki.org/wiki/Arch_Bishop) |
+| 祭司 | 驅魔 | INT 99、DEX 70、VIT 60、LUK 17、AGI 2 | — | 十字驅魔攻擊、轉生術、神聖之光、治癒術、聖母之頌歌、霸邪之陣、天使之怒 | [1](https://irowiki.org/wiki/Priest) [2](https://irowiki.org/classic/Priest) [3](https://lokagamers.gitbook.io/rowiki/guide/class-guide/priest) [4](https://irowiki.org/wiki/Arch_Bishop) |
 | 祭司 | 輔助 | INT 99、VIT 85、DEX 40、LUK 14 | — | 治癒術、霸邪之陣、聖母之頌歌、幸運之頌歌、神威祈福、犧牲祈福、光耀之堂、天使之賜福、加速術、天使之怒、轉生術 | [1](https://irowiki.org/wiki/Priest) [2](https://irowiki.org/classic/Priest) |
-| 祭司 | 戰牧 | AGI 80、STR 70、VIT 50、DEX 40、INT 40、LUK 16 | — | 神威祈福、撒水祈福、霸邪之陣、幸運之頌歌、聖母之頌歌、天使之賜福、加速術、治癒術、天使之怒 | [1](https://irowiki.org/wiki/Priest) |
-| 神官 | 驅魔（預設） | INT 99、DEX 76、VIT 60、LUK 17 | — | 十字驅魔攻擊、轉生術、聖母之祈福、神聖殿堂、聖母之頌歌、治癒術、天使之怒 | [1](https://irowiki.org/wiki/Priest) [2](https://irowiki.org/wiki/Arch_Bishop) [3](https://irowiki.org/w/images/d/db/Ado_SkillBuild.png) |
+| 祭司 | 戰牧（預設） | AGI 80、STR 70、VIT 50、DEX 40、INT 40、LUK 16 | — | 暗之障壁、神威祈福、聖母之頌歌、天使之賜福、加速術、治癒術、轉生術 | [1](https://irowiki.org/wiki/Priest) |
+| 神官 | 驅魔 | INT 99、DEX 76、VIT 60、LUK 17 | — | 十字驅魔攻擊、轉生術、聖母之祈福、神聖殿堂、聖母之頌歌、治癒術、天使之怒 | [1](https://irowiki.org/wiki/Priest) [2](https://irowiki.org/wiki/Arch_Bishop) [3](https://irowiki.org/w/images/d/db/Ado_SkillBuild.png) |
 | 神官 | 輔助 | INT 99、VIT 85、DEX 49、LUK 14 | — | 治癒術、聖母之祈福、霸邪之陣、聖母之頌歌、幸運之頌歌、神威祈福、犧牲祈福、光耀之堂、天使之賜福、加速術、天使之怒 | [1](https://irowiki.org/wiki/Priest) [2](https://irowiki.org/wiki/High_Priest) |
-| 神官 | 戰牧 | AGI 81、STR 75、VIT 50、DEX 40、INT 40、LUK 16 | — | 神威祈福、撒水祈福、聖母之祈福、霸邪之陣、幸運之頌歌、聖母之頌歌、天使之賜福、加速術、治癒術、天使之怒 | [1](https://irowiki.org/wiki/Priest) [2](https://irowiki.org/wiki/High_Priest) |
-| 大主教 | 驅魔（預設） | INT 130、DEX 122、VIT 100、AGI 90、LUK 73 | — | 謳歌、審判、十字驅魔攻擊、祈禱文、慈悲術、純白百合花、高階治癒術、天使之怒 | [1](https://irowiki.org/wiki/Arch_Bishop) [2](https://irowiki.org/w/images/d/db/Ado_SkillBuild.png) |
+| 神官 | 戰牧（預設） | AGI 81、STR 75、VIT 50、DEX 40、INT 40、LUK 16 | — | 暗之障壁、神威祈福、聖母之祈福、聖母之頌歌、天使之賜福、加速術、治癒術、轉生術 | [1](https://irowiki.org/wiki/Priest) [2](https://irowiki.org/wiki/High_Priest) |
+| 大主教 | 驅魔 | INT 130、DEX 122、VIT 100、AGI 90、LUK 73 | — | 謳歌、審判、十字驅魔攻擊、祈禱文、慈悲術、純白百合花、高階治癒術、天使之怒 | [1](https://irowiki.org/wiki/Arch_Bishop) [2](https://irowiki.org/w/images/d/db/Ado_SkillBuild.png) |
 | 大主教 | 輔助 | INT 120、DEX 120、VIT 110、AGI 90、LUK 80、STR 44 | — | 燦爛聖光、高階治癒術、慈悲術、純白百合花、感恩歌、聖典、淨化、解除、羔羊歌頌、折枝讚頌、審判、聖母之頌歌 | [1](https://irowiki.org/wiki/Arch_Bishop) |
-| 大主教 | 戰牧 | STR 120、AGI 110、LUK 101、VIT 95、DEX 90、INT 80 | — | 二道聖光、贖罪、慈悲術、純白百合花、神威祈福、撒水祈福、審判、治癒術、天使之怒 | [1](https://irowiki.org/wiki/Arch_Bishop) |
-| 大主教（進階轉的） | 驅魔（預設） | INT 130、DEX 123、VIT 101、AGI 91、LUK 72、STR 2 | — | 謳歌、審判、十字驅魔攻擊、祈禱文、聖母之祈福、慈悲術、純白百合花、高階治癒術、天使之怒 | [1](https://irowiki.org/wiki/Arch_Bishop) [2](https://irowiki.org/w/images/d/db/Ado_SkillBuild.png) |
+| 大主教 | 戰牧（預設） | STR 120、AGI 110、LUK 101、VIT 95、DEX 90、INT 80 | — | 二道聖光、贖罪、慈悲術、純白百合花、神威祈福、暗之障壁、治癒術、轉生術 | [1](https://irowiki.org/wiki/Arch_Bishop) |
+| 大主教（進階轉的） | 驅魔 | INT 130、DEX 123、VIT 101、AGI 91、LUK 72、STR 2 | — | 謳歌、審判、十字驅魔攻擊、祈禱文、聖母之祈福、慈悲術、純白百合花、高階治癒術、天使之怒 | [1](https://irowiki.org/wiki/Arch_Bishop) [2](https://irowiki.org/w/images/d/db/Ado_SkillBuild.png) |
 | 大主教（進階轉的） | 輔助 | INT 121、DEX 120、VIT 110、AGI 92、LUK 80、STR 44 | — | 燦爛聖光、高階治癒術、慈悲術、純白百合花、感恩歌、聖典、淨化、聖母之祈福、解除、羔羊歌頌、折枝讚頌、審判、聖母之頌歌 | [1](https://irowiki.org/wiki/Arch_Bishop) |
-| 大主教（進階轉的） | 戰牧 | STR 122、AGI 110、LUK 100、VIT 95、DEX 90、INT 80 | — | 二道聖光、贖罪、慈悲術、純白百合花、聖母之祈福、神威祈福、撒水祈福、審判、治癒術、天使之怒 | [1](https://irowiki.org/wiki/Arch_Bishop) |
-| 樞機主教 | 驅魔（預設） | INT 130、DEX 123、VIT 101、AGI 91、LUK 72、STR 2 | SPL 60 → CON 40 → SPL 110 → CON 110 → WIS 72 | 制裁謳歌、神聖花雨、聖靈鎮魂、驅魔風暴、祈禱文、全心奉獻、光耀天命、聖母之祈福、博愛治癒 | [1](https://forum.gamer.com.tw/C.php?bsn=4212&snA=439876) [2](https://wiki.muhro.eu/Choi's_Magic_and_Support_Cardinal_Guide) [3](https://irowiki.org/wiki/Arch_Bishop) |
+| 大主教（進階轉的） | 戰牧（預設） | STR 122、AGI 110、LUK 100、VIT 95、DEX 90、INT 80 | — | 二道聖光、贖罪、慈悲術、純白百合花、聖母之祈福、神威祈福、暗之障壁、治癒術、轉生術 | [1](https://irowiki.org/wiki/Arch_Bishop) |
+| 樞機主教 | 驅魔 | INT 130、DEX 123、VIT 101、AGI 91、LUK 72、STR 2 | SPL 60 → CON 40 → SPL 110 → CON 110 → WIS 72 | 制裁謳歌、神聖花雨、聖靈鎮魂、驅魔風暴、祈禱文、全心奉獻、光耀天命、聖母之祈福、博愛治癒 | [1](https://forum.gamer.com.tw/C.php?bsn=4212&snA=439876) [2](https://wiki.muhro.eu/Choi's_Magic_and_Support_Cardinal_Guide) [3](https://irowiki.org/wiki/Arch_Bishop) |
 | 樞機主教 | 輔助 | INT 121、DEX 120、VIT 110、AGI 92、LUK 80、STR 44 | WIS 72 → STA 72 → WIS 110 → STA 110 → CRT 72 | 治癒誓言、博愛治癒、聖光治癒、全心奉獻、祝福讚歌、光耀天命、神聖防護、爆裂聖光、神聖權能、慈悲術、純白百合花、感恩歌、聖靈鎮魂 | [1](https://forum.gamer.com.tw/C.php?bsn=4212&snA=432654) [2](https://wiki.muhro.eu/Choi's_Magic_and_Support_Cardinal_Guide) |
-| 樞機主教 | 戰牧 | STR 122、AGI 110、LUK 100、VIT 95、DEX 90、INT 80 | POW 60 → CON 40 → POW 110 → CON 110 → CRT 72 | 聖光打擊、破壞擊、二道聖光、祝福讚歌、神聖防護、爆裂聖光、聖母之祈福、慈悲術、純白百合花、博愛治癒 | 推論 [1](https://forum.gamer.com.tw/C.php?bsn=4212&snA=434344) [2](https://irowiki.org/wiki/Cardinal) [3](https://irowiki.org/wiki/Arch_Bishop) |
-| 武道家 | 連技（預設） | STR 90、AGI 90、DEX 40、VIT 20、INT 14、LUK 2 | — | 六合拳、連環全身掌、猛龍誇強、蓄氣、爆氣 | [1](https://irowiki.org/wiki/Monk) [2](https://irowiki.org/classic/Monk) [3](https://lokagamers.gitbook.io/rowiki/guide/class-guide/monk) |
+| 樞機主教 | 戰牧（預設） | STR 122、AGI 110、LUK 100、VIT 95、DEX 90、INT 80 | POW 60 → CON 40 → POW 110 → CON 110 → CRT 72 | 聖光打擊、破壞擊、二道聖光、祝福讚歌、神聖防護、爆裂聖光、聖母之祈福、慈悲術、純白百合花、博愛治癒 | 推論 [1](https://forum.gamer.com.tw/C.php?bsn=4212&snA=434344) [2](https://irowiki.org/wiki/Cardinal) [3](https://irowiki.org/wiki/Arch_Bishop) |
+| 武道家 | 連技（預設） | STR 90、AGI 80、VIT 42、DEX 40、INT 14、LUK 2 | — | 彈指神通、六合拳、連環全身掌、猛龍誇強、蓄氣、爆氣 | [1](https://irowiki.org/wiki/Monk) [2](https://irowiki.org/classic/Monk) [3](https://lokagamers.gitbook.io/rowiki/guide/class-guide/monk) |
 | 武道家 | 阿修羅 | STR 90、INT 80、DEX 60、VIT 20、AGI 2 | — | 蓄氣、浸透勁、彈指神通、爆氣、阿修羅霸凰拳 | [1](https://openpscalc.com/guides/monk-asura.html) [2](https://irowiki.org/classic/Monk) [3](https://lokagamers.gitbook.io/rowiki/guide/class-guide/monk) |
-| 武術宗師 | 連技（預設） | STR 90、AGI 90、DEX 49、VIT 20、INT 14 | — | 六合拳、連環全身掌、猛龍誇強、伏虎拳、氣絕崩擊、猛虎硬爬山、爆氣、狂蓄氣 | [1](https://irowiki.org/wiki/Monk) [2](https://irowiki.org/wiki/Champion) [3](https://irowiki.org/classic/Champion) |
+| 武術宗師 | 連技（預設） | STR 90、AGI 80、VIT 50、DEX 41、INT 14 | — | 六合拳、連環全身掌、猛龍誇強、伏虎拳、氣絕崩擊、彈指神通、爆氣、狂蓄氣 | [1](https://irowiki.org/wiki/Monk) [2](https://irowiki.org/wiki/Champion) [3](https://irowiki.org/classic/Champion) |
 | 武術宗師 | 阿修羅 | STR 95、INT 80、DEX 60、VIT 20 | — | 狂蓄氣、猛虎硬爬山、浸透勁、彈指神通、爆氣、阿修羅霸凰拳 | 推論 [1](https://irowiki.org/classic/Champion) [2](https://openpscalc.com/guides/monk-asura.html) |
-| 修羅 | 連技（預設） | STR 125、VIT 110、DEX 105、AGI 101、INT 90、LUK 40 | — | 天羅地網、閃光連擊、虎砲、爆氣散彈、潛龍昇天、吸氣攻、點穴-活 | [1](https://irowiki.org/wiki/Sura) |
+| 修羅 | 連技（預設） | STR 125、VIT 110、DEX 105、AGI 101、INT 90、LUK 40 | — | 雙龍腳、天羅地網、虎砲、爆氣散彈、閃光連擊、潛龍昇天、吸氣攻、點穴-活 | [1](https://irowiki.org/wiki/Sura) |
 | 修羅 | 阿修羅 | STR 120、VIT 120、INT 110、DEX 96、AGI 81、LUK 30 | — | 羅剎破凰擊、爆氣散彈、修羅身彈、虎砲、潛龍昇天、吸氣攻、阿修羅霸凰拳 | [1](https://irowiki.org/wiki/Sura) |
-| 修羅（進階轉的） | 連技（預設） | STR 126、VIT 111、DEX 105、AGI 100、INT 91、LUK 40 | — | 天羅地網、閃光連擊、虎砲、爆氣散彈、潛龍昇天、吸氣攻、點穴-活 | [1](https://irowiki.org/wiki/Sura) |
+| 修羅（進階轉的） | 連技（預設） | STR 126、VIT 111、DEX 105、AGI 100、INT 91、LUK 40 | — | 雙龍腳、天羅地網、虎砲、爆氣散彈、閃光連擊、潛龍昇天、吸氣攻、點穴-活 | [1](https://irowiki.org/wiki/Sura) |
 | 修羅（進階轉的） | 阿修羅 | STR 121、VIT 120、INT 111、DEX 96、AGI 80、LUK 31 | — | 羅剎破凰擊、爆氣散彈、修羅身彈、虎砲、潛龍昇天、吸氣攻、阿修羅霸凰拳 | [1](https://irowiki.org/wiki/Sura) |
 | 聖裁者 | 連技（預設） | STR 126、VIT 111、DEX 105、AGI 100、INT 91、LUK 40 | POW 60 → CRT 40 → POW 110 → CRT 110 → CON 72 | 爆破衝擊、烈焰爆彈、焰魔散彈、聖油洗禮、堅毅信念、第二擊:信念、第三擊:懲治、潛龍昇天、狂蓄氣 | [1](https://wiki.muhro.eu/Flame_of_Annihilation_-_An_Inquisitor_Guide_by_Cruro) [2](https://irowiki.org/wiki/Inquisitor) |
 | 聖裁者 | 阿修羅 | STR 121、VIT 120、INT 111、DEX 96、AGI 80、LUK 31 | POW 60 → CON 40 → POW 110 → CON 110 → STA 72 | 首章:信仰之力、次章:審判者、最終章:驅魔火焰、第二擊:火焰滅絕、第三擊:火焰彈、堅毅信念、羅剎破凰擊、潛龍昇天 | [1](https://wiki.muhro.eu/Flame_of_Annihilation_-_An_Inquisitor_Guide_by_Cruro) |
@@ -343,20 +344,20 @@
 | 初學者 | 通用（預設） | DEX 15 | — |  | 推論 [1](https://irowiki.org/wiki/Novice) |
 | 初學者 | 近戰 | AGI 50、STR 25、DEX 20 | — |  | [1](https://irowiki.org/wiki/Novice) |
 | 初學者 | 魔法 | DEX 40、INT 40、VIT 30、STR 20 | — |  | 推論 [1](https://irowiki.org/wiki/Novice) [2](https://irowiki.org/wiki/Super_Novice) |
-| 超級初學者 | 魔法（預設） | DEX 90、INT 90、VIT 45、STR 20、AGI 2 | — | 火箭術、冰箭術、雷擊術、雷爆術 | [1](https://irowiki.org/wiki/Super_Novice) [2](https://www.ptt.cc/bbs/RO/M.1589251269.A.904.html) |
-| 擴充型超級初學者 | 魔法（預設） | INT 130、DEX 121、VIT 101、LUK 80、AGI 70、STR 41 | — | 暴風雪、雷鳴術、怒雷強擊、隕石術 | 推論 [1](https://irowiki.org/wiki/Super_Novice) [2](https://irowiki.org/wiki/Expanded_Super_Novice) [3](https://www.ptt.cc/bbs/RO/M.1589251269.A.904.html) |
-| 終極初學者 | 魔法（預設） | INT 130、DEX 121、VIT 101、LUK 80、AGI 70、STR 41 | SPL 60 → CON 40 → SPL 110 → CON 110 → WIS 72 | 念力連擊攻擊、地獄毀滅、雷鳴術風暴 | 推論 [1](https://forum.gamer.com.tw/C.php?bsn=4212&snA=438424) [2](https://irowiki.org/wiki/Hyper_Novice) [3](https://wiki.muhro.eu/Hyper_Novice) [4](https://www.scribd.com/document/954780993/Guide-Hyper-Novice) |
-| 超級初學者 | 近戰 | STR 90、AGI 90、DEX 50、INT 10 | — | 二刀連擊、狂擊、怒爆 | [1](https://irowiki.org/wiki/Super_Novice) |
-| 擴充型超級初學者 | 近戰 | STR 120、AGI 110、VIT 101、DEX 100、LUK 100、INT 60 | — | 聖十字攻擊、狂擊、怒爆 | 推論 [1](https://irowiki.org/wiki/Super_Novice) [2](https://irowiki.org/wiki/Expanded_Super_Novice) |
-| 終極初學者 | 近戰 | STR 120、AGI 110、VIT 101、DEX 100、LUK 100、INT 60 | POW 60 → CON 40 → POW 110 → CON 110 → STA 72 | 雙重怪物互擊、巨型音速投擲、連續盾擊衝撞 | 推論 [1](https://irowiki.org/wiki/Hyper_Novice) [2](https://wiki.muhro.eu/Hyper_Novice) |
-| 跆拳少年少女 | 月光（預設） | STR 95、DEX 70、VIT 60、INT 25、AGI 10 | — | 迴旋準備、迴旋踢、溫暖的風 | 推論 [1](https://irowiki.org/wiki/TaeKwon_Kid) [2](https://irowiki.org/wiki/Star_Gladiator) |
-| 拳聖 | 月光（預設） | STR 95、DEX 70、VIT 60、INT 25、AGI 10 | — | 月亮的溫暖、迴旋踢、月亮的平安感 | 推論 [1](https://irowiki.org/wiki/Star_Gladiator) [2](https://irowiki.org/wiki/TaeKwon_Kid) |
-| 拳皇 | 月光（預設） | LUK 125、STR 121、DEX 110、VIT 100、INT 60、AGI 13 | — | 月亮英姿、朔月腳、滿月腳、月亮光輝 | 推論 [1](https://irowiki.org/wiki/Star_Emperor) [2](https://irowiki.org/wiki/Sky_Emperor) [3](https://www.ptt.cc/bbs/RO/M.1605382393.A.A7B.html) |
-| 天帝 | 月光（預設） | LUK 125、STR 121、DEX 110、VIT 100、INT 60、AGI 13 | POW 60 → CON 40 → POW 110 → CON 110 → STA 72 | 天晨一月、天月、天晨一陽 | [1](https://irowiki.org/wiki/Sky_Emperor) [2](https://wiki.muhro.eu/Sky_Emperor) |
-| 跆拳少年少女 | 太陽 | STR 91、AGI 80、DEX 50、VIT 31、INT 10 | — | 還擊準備、還擊踢、踢準備、轉身踢 | 推論 [1](https://irowiki.org/wiki/TaeKwon_Kid) [2](https://irowiki.org/wiki/Star_Gladiator) |
-| 拳聖 | 太陽 | STR 91、AGI 80、DEX 50、VIT 31、INT 10 | — | 還擊踢、轉身踢、太陽的溫暖、星星的平安感 | 推論 [1](https://irowiki.org/wiki/Star_Gladiator) |
-| 拳皇 | 太陽 | STR 120、AGI 110、LUK 110、DEX 101、VIT 90、INT 50 | — | 太陽英姿、紅焰腳、太陽爆炸、太陽光輝 | 推論 [1](https://irowiki.org/wiki/Star_Emperor) [2](https://www.ptt.cc/bbs/RO/M.1605382393.A.A7B.html) |
-| 天帝 | 太陽 | STR 120、AGI 110、LUK 110、DEX 101、VIT 90、INT 50 | POW 60 → CON 40 → POW 110 → CRT 72 → CON 110 | 天晨一陽、天陽、天氣神陽 | 推論 [1](https://irowiki.org/wiki/Sky_Emperor) [2](https://wiki.muhro.eu/Sky_Emperor) |
+| 超級初學者 | 魔法 | DEX 90、INT 90、VIT 45、STR 20、AGI 2 | — | 火箭術、冰箭術、雷擊術、雷爆術 | [1](https://irowiki.org/wiki/Super_Novice) [2](https://www.ptt.cc/bbs/RO/M.1589251269.A.904.html) |
+| 擴充型超級初學者 | 魔法 | INT 130、DEX 121、VIT 101、LUK 80、AGI 70、STR 41 | — | 暴風雪、雷鳴術、怒雷強擊、隕石術 | 推論 [1](https://irowiki.org/wiki/Super_Novice) [2](https://irowiki.org/wiki/Expanded_Super_Novice) [3](https://www.ptt.cc/bbs/RO/M.1589251269.A.904.html) |
+| 終極初學者 | 魔法 | INT 130、DEX 121、VIT 101、LUK 80、AGI 70、STR 41 | SPL 60 → CON 40 → SPL 110 → CON 110 → WIS 72 | 念力連擊攻擊、地獄毀滅、雷鳴術風暴 | 推論 [1](https://forum.gamer.com.tw/C.php?bsn=4212&snA=438424) [2](https://irowiki.org/wiki/Hyper_Novice) [3](https://wiki.muhro.eu/Hyper_Novice) [4](https://www.scribd.com/document/954780993/Guide-Hyper-Novice) |
+| 超級初學者 | 近戰（預設） | STR 90、AGI 90、DEX 50、INT 10 | — | 二刀連擊、狂擊、怒爆 | [1](https://irowiki.org/wiki/Super_Novice) |
+| 擴充型超級初學者 | 近戰（預設） | STR 120、AGI 110、VIT 101、DEX 100、LUK 100、INT 60 | — | 背刺、狂擊、怒爆 | 推論 [1](https://irowiki.org/wiki/Super_Novice) [2](https://irowiki.org/wiki/Expanded_Super_Novice) |
+| 終極初學者 | 近戰（預設） | STR 120、AGI 110、VIT 101、DEX 100、LUK 100、INT 60 | POW 60 → CON 40 → POW 110 → CON 110 → STA 72 | 雙重怪物互擊、巨型音速投擲、連續盾擊衝撞 | 推論 [1](https://irowiki.org/wiki/Hyper_Novice) [2](https://wiki.muhro.eu/Hyper_Novice) |
+| 跆拳少年少女 | 月光 | STR 99、DEX 64、VIT 60、INT 25、AGI 11、LUK 2 | — | 迴旋準備、迴旋踢、溫暖的風 | 推論 [1](https://irowiki.org/wiki/TaeKwon_Kid) [2](https://irowiki.org/wiki/Star_Gladiator) |
+| 拳聖 | 月光 | STR 99、DEX 64、VIT 60、INT 25、AGI 11、LUK 2 | — | 還擊踢、迴旋踢、太陽和月亮和星星的憎惡、太陽的憤怒、月亮的憤怒、星星的憤怒 | 推論 [1](https://irowiki.org/wiki/Star_Gladiator) [2](https://irowiki.org/wiki/TaeKwon_Kid) |
+| 拳皇 | 月光 | LUK 125、STR 120、DEX 107、VIT 100、INT 72、AGI 12 | — | 月亮英姿、朔月腳、滿月腳、月亮光輝 | 推論 [1](https://irowiki.org/wiki/Star_Emperor) [2](https://irowiki.org/wiki/Sky_Emperor) [3](https://www.ptt.cc/bbs/RO/M.1605382393.A.A7B.html) |
+| 天帝 | 月光 | LUK 125、STR 120、DEX 107、VIT 100、INT 72、AGI 12 | POW 60 → CON 40 → POW 110 → CON 110 → STA 72 | 天晨一月、天月、天晨一陽 | [1](https://irowiki.org/wiki/Sky_Emperor) [2](https://wiki.muhro.eu/Sky_Emperor) |
+| 跆拳少年少女 | 太陽（預設） | STR 99、DEX 64、VIT 60、INT 25、AGI 11、LUK 2 | — | 還擊準備、還擊踢、踢準備、轉身踢 | 推論 [1](https://irowiki.org/wiki/TaeKwon_Kid) [2](https://irowiki.org/wiki/Star_Gladiator) [3](https://www.inven.co.kr/board/ro/1957/1678) [4](https://www.inven.co.kr/board/ro/1957/2229) |
+| 拳聖 | 太陽（預設） | STR 99、DEX 64、VIT 60、INT 25、AGI 11、LUK 2 | — | 還擊踢、轉身踢、太陽和月亮和星星的憎惡、太陽的憤怒、月亮的憤怒、星星的憤怒 | 推論 [1](https://irowiki.org/wiki/Star_Gladiator) [2](https://www.inven.co.kr/board/ro/1957/1678) |
+| 拳皇 | 太陽（預設） | LUK 125、STR 120、DEX 107、VIT 100、INT 72、AGI 12 | — | 太陽英姿、紅焰腳、太陽爆炸、太陽光輝 | 推論 [1](https://irowiki.org/wiki/Star_Emperor) [2](https://www.inven.co.kr/board/ro/1957/1678) [3](https://www.ptt.cc/bbs/RO/M.1605382393.A.A7B.html) |
+| 天帝 | 太陽（預設） | LUK 125、STR 120、DEX 107、VIT 100、INT 72、AGI 12 | POW 60 → CON 40 → POW 110 → CRT 72 → CON 110 | 天晨一陽、天陽、天氣神陽 | 推論 [1](https://irowiki.org/wiki/Sky_Emperor) [2](https://wiki.muhro.eu/Sky_Emperor) |
 | 跆拳少年少女 | 魔法 | INT 99、DEX 80、VIT 38、STR 30、AGI 2 | — | 迴旋準備、迴旋踢 | 推論 [1](https://irowiki.org/wiki/TaeKwon_Kid) [2](https://irowiki.org/wiki/Soul_Linker) |
 | 跆拳少年少女 | 靈擊 | INT 99、AGI 72、DEX 51、STR 30 | — | 迴旋準備、迴旋踢 | 推論 [1](https://irowiki.org/wiki/TaeKwon_Kid) [2](https://irowiki.org/wiki/Soul_Linker) |
 | 跆拳少年少女 | 輔助 | INT 90、VIT 80、DEX 60、STR 20、AGI 2 | — | 迴旋準備、迴旋踢 | 推論 [1](https://irowiki.org/wiki/TaeKwon_Kid) [2](https://irowiki.org/wiki/Soul_Linker) |
@@ -369,35 +370,35 @@
 | 契靈士 | 魔法（預設） | INT 130、DEX 120、AGI 100、VIT 81、LUK 80、STR 31 | SPL 60 → CON 40 → SPL 110 → CON 110 → WIS 72 | 青龍符、白虎符、朱雀符、玄武符 | [1](https://irowiki.org/wiki/Soul_Ascetic) [2](https://www.ptt.cc/bbs/RO/M.1705929166.A.FAD.html) |
 | 契靈士 | 靈擊 | INT 130、DEX 120、AGI 100、VIT 81、LUK 80、STR 31 | SPL 60 → CON 40 → SPL 110 → CON 110 → WIS 72 | 死靈淨化、邪惡靈魂詛咒、竊魂平安符、靈魂聚集 | 推論 [1](https://irowiki.org/wiki/Soul_Ascetic) |
 | 契靈士 | 輔助 | INT 121、DEX 120、VIT 120、LUK 80、AGI 71、STR 20 | SPL 40 → WIS 60 → STA 40 → SPL 110 → WIS 100 → STA 82 | 武士符、法師符、護身符、城隍廟 | 推論 [1](https://irowiki.org/wiki/Soul_Ascetic) |
-| 忍者 | 投擲（預設） | STR 92、VIT 91、DEX 40、INT 20 | — | 投擲飛刀、投擲飛鏢、金蟬脫殼、念 | [1](https://irowiki.org/wiki/Ninja) |
+| 忍者 | 投擲（預設） | STR 90、AGI 70、DEX 40、VIT 40、INT 39 | — | 投擲飛刀、投擲飛鏢、金蟬脫殼、念 | [1](https://irowiki.org/wiki/Ninja) |
 | 忍者 | 忍術 | INT 91、DEX 90、VIT 51、AGI 2 | — | 火炎陣、爆炎龍、火炎花、冰閃槍、金蟬脫殼 | [1](https://irowiki.org/wiki/Ninja) [2](https://irowiki.org/classic/Ninja) |
 | 忍者 | 近戰 | STR 90、AGI 80、DEX 50、LUK 30、INT 15 | — | 霧裡砍劈、隱身攻擊、金蟬脫殼 | [1](https://irowiki.org/wiki/Ninja) |
-| 日影忍者 | 投擲（預設） | STR 121、DEX 111、VIT 100、AGI 100、INT 80、LUK 80 | — | 炸彈飛刀、八方飛刀、風魔飛鏢之飛舞、十六夜 | [1](https://irowiki.org/wiki/Oboro) [2](https://www.ptt.cc/bbs/RO/M.1547420894.A.CE5.html) |
+| 日影忍者 | 投擲（預設） | STR 121、DEX 111、AGI 100、VIT 100、INT 80、LUK 80 | — | 投擲飛刀、八方飛刀、風魔飛鏢之飛舞 | [1](https://irowiki.org/wiki/Oboro) [2](https://www.ptt.cc/bbs/RO/M.1547420894.A.CE5.html) |
 | 日影忍者 | 忍術 | DEX 120、INT 120、AGI 110、VIT 100、LUK 70、STR 41 | — | 十六夜、爆炎龍、火炎陣、火炎花、火符:炎天 | [1](https://irowiki.org/wiki/Oboro) |
 | 日影忍者 | 近戰 | STR 124、AGI 110、DEX 100、VIT 100、LUK 90、INT 60 | — | 幽冥十字斬、暗雲、十六夜 | 推論 [1](https://irowiki.org/wiki/Oboro) [2](https://divine-pride.net/database/skill/3004) |
-| 流浪忍者 | 投擲（預設） | STR 121、DEX 111、VIT 100、AGI 100、INT 80、LUK 80 | POW 60 → CON 40 → POW 110 → CON 110 → STA 72 | 飛刀–扭曲、飛刀 - 旋轉、飛刀 - 噩夢、詭影狩獵 | [1](https://wiki.muhro.eu/Ranged_Shinkiro_Guide_by_Hurt_Locker) [2](https://wiki.muhro.eu/Shinkiro) [3](https://irowiki.org/wiki/Shinkiro) |
+| 流浪忍者 | 投擲（預設） | STR 121、DEX 111、AGI 100、VIT 100、INT 80、LUK 80 | POW 60 → CON 40 → POW 110 → CON 110 → STA 72 | 飛刀–扭曲、飛刀 - 旋轉、飛刀 - 噩夢、詭影狩獵 | [1](https://wiki.muhro.eu/Ranged_Shinkiro_Guide_by_Hurt_Locker) [2](https://wiki.muhro.eu/Shinkiro) [3](https://irowiki.org/wiki/Shinkiro) |
 | 流浪忍者 | 忍術 | DEX 120、INT 120、AGI 110、VIT 100、LUK 70、STR 41 | SPL 60 → CON 40 → SPL 110 → CON 110 → WIS 72 | 暗戰砲、火焰砲、暗黑龍 - 噩夢、十六夜 | [1](https://wiki.muhro.eu/Dark_Flame_Master_Shiranui_Luxury_Sub-Guide_by_Sophie/Joan) [2](https://wiki.muhro.eu/Shinkiro) [3](https://irowiki.org/wiki/Shinkiro) |
 | 流浪忍者 | 近戰 | STR 124、AGI 110、DEX 100、VIT 100、LUK 90、INT 60 | POW 60 → CON 40 → POW 110 → CON 110 → STA 72 | 詭影狩獵、詭影舞動、詭影閃光、詭影 - 噩夢 | 推論 [1](https://wiki.muhro.eu/Shinkiro) [2](https://irowiki.org/wiki/Shinkiro) |
-| 月影忍者 | 投擲（預設） | STR 121、DEX 111、VIT 100、AGI 100、INT 80、LUK 80 | — | 炸彈飛刀、八方飛刀、風魔飛鏢之飛舞、十六夜 | [1](https://irowiki.org/wiki/Oboro) [2](https://www.ptt.cc/bbs/RO/M.1547420894.A.CE5.html) |
+| 月影忍者 | 投擲（預設） | STR 121、DEX 111、AGI 100、VIT 100、INT 80、LUK 80 | — | 投擲飛刀、八方飛刀、風魔飛鏢之飛舞 | [1](https://irowiki.org/wiki/Oboro) [2](https://www.ptt.cc/bbs/RO/M.1547420894.A.CE5.html) |
 | 月影忍者 | 忍術 | DEX 120、INT 120、AGI 110、VIT 100、LUK 70、STR 41 | — | 十六夜、爆炎龍、火炎陣、火炎花、火符:炎天 | [1](https://irowiki.org/wiki/Oboro) |
 | 月影忍者 | 近戰 | STR 124、AGI 110、DEX 100、VIT 100、LUK 90、INT 60 | — | 幽冥十字斬、暗雲、十六夜 | 推論 [1](https://irowiki.org/wiki/Oboro) [2](https://divine-pride.net/database/skill/3004) |
-| 疾風忍者 | 投擲（預設） | STR 121、DEX 111、VIT 100、AGI 100、INT 80、LUK 80 | POW 60 → CON 40 → POW 110 → CON 110 → STA 72 | 飛刀–扭曲、飛刀 - 旋轉、飛刀 - 噩夢、詭影狩獵 | [1](https://wiki.muhro.eu/Ranged_Shinkiro_Guide_by_Hurt_Locker) [2](https://wiki.muhro.eu/Shinkiro) [3](https://irowiki.org/wiki/Shiranui) |
+| 疾風忍者 | 投擲（預設） | STR 121、DEX 111、AGI 100、VIT 100、INT 80、LUK 80 | POW 60 → CON 40 → POW 110 → CON 110 → STA 72 | 飛刀–扭曲、飛刀 - 旋轉、飛刀 - 噩夢、詭影狩獵 | [1](https://wiki.muhro.eu/Ranged_Shinkiro_Guide_by_Hurt_Locker) [2](https://wiki.muhro.eu/Shinkiro) [3](https://irowiki.org/wiki/Shiranui) |
 | 疾風忍者 | 忍術 | DEX 120、INT 120、AGI 110、VIT 100、LUK 70、STR 41 | SPL 60 → CON 40 → SPL 110 → CON 110 → WIS 72 | 暗戰砲、火焰砲、暗黑龍 - 噩夢、十六夜 | [1](https://wiki.muhro.eu/Dark_Flame_Master_Shiranui_Luxury_Sub-Guide_by_Sophie/Joan) [2](https://wiki.muhro.eu/Shinkiro) [3](https://irowiki.org/wiki/Shiranui) |
 | 疾風忍者 | 近戰 | STR 124、AGI 110、DEX 100、VIT 100、LUK 90、INT 60 | POW 60 → CON 40 → POW 110 → CON 110 → STA 72 | 詭影狩獵、詭影舞動、詭影閃光、詭影 - 噩夢 | 推論 [1](https://wiki.muhro.eu/Shinkiro) [2](https://irowiki.org/wiki/Shiranui) |
 | 神槍手 | 格林 | DEX 92、AGI 91、INT 40、VIT 20 | — | 格林狂熱、命中率遞增、三連攻擊 | 推論 [1](https://irowiki.org/wiki/Gunslinger) [2](https://irowiki.org/classic/Gunslinger) |
 | 神槍手 | 手槍（預設） | DEX 92、AGI 91、INT 40、VIT 20 | — | 連鎖衝擊、五連擊、亡命之徒、命中率遞增 | 推論 [1](https://irowiki.org/wiki/Gunslinger) [2](https://irowiki.org/classic/Gunslinger) |
 | 神槍手 | 霰彈 | DEX 91、VIT 90、INT 51、AGI 2 | — | 火力全開、全面破壞、命中率遞增 | [1](https://irowiki.org/wiki/Gunslinger) |
 | 叛亂者 | 格林 | DEX 120、STR 120、AGI 110、VIT 100、LUK 70、INT 41 | — | 圓桌舞蹈、火焰暴雨、格林狂熱、無限連鎖 | [1](https://irowiki.org/wiki/Rebellion) [2](https://irowiki.org/wiki/Night_Watch) |
-| 叛亂者 | 手槍（預設） | DEX 120、STR 120、AGI 110、VIT 100、LUK 70、INT 41 | — | 殺戮暗舞、亡命之徒、墮落天使、五連擊、無限連鎖 | [1](https://irowiki.org/wiki/Rebellion) [2](https://irowiki.org/wiki/Night_Watch) |
+| 叛亂者 | 手槍（預設） | DEX 120、STR 120、AGI 110、VIT 100、LUK 70、INT 41 | — | 殺戮暗舞、亡命之徒、五連擊、無限連鎖 | [1](https://irowiki.org/wiki/Rebellion) [2](https://irowiki.org/wiki/Night_Watch) |
 | 叛亂者 | 霰彈 | DEX 121、VIT 100、INT 100、AGI 100、STR 100、LUK 80 | — | 強制驅逐、根源破壞、粉碎風暴、火力全開 | [1](https://irowiki.org/wiki/Rebellion) |
-| 夜行使 | 格林 | DEX 120、STR 120、AGI 110、VIT 100、LUK 70、INT 41 | CON 40 → POW 60 → CON 100 → POW 110 → STA 82 | 專注瞄準、夜裡的警惕、梅格競直擊、午夜殞落 | [1](https://irowiki.org/wiki/Night_Watch) |
-| 夜行使 | 手槍（預設） | DEX 122、AGI 110、LUK 110、VIT 100、STR 91、INT 40 | POW 50 → CRT 40 → POW 100 → CRT 100 → CON 35 → POW 110 → CRT 110 → CON 72 | 專注瞄準、獨一槍彈、梅格競直擊、狂野射擊 | [1](https://irowiki.org/wiki/Night_Watch) [2](https://forum.gamer.com.tw/C.php?bsn=4212&snA=436306) [3](https://forum.gamer.com.tw/C.php?bsn=4212&snA=430446) |
-| 夜行使 | 霰彈 | DEX 121、VIT 100、INT 100、AGI 100、STR 100、LUK 80 | CON 40 → POW 60 → CON 100 → POW 110 → STA 82 | 專注瞄準、曠野之火、夜裡的警惕、午夜殞落 | 推論 [1](https://irowiki.org/wiki/Night_Watch) |
-| 召喚師 | 物理（預設） | STR 130、DEX 111、VIT 101、LUK 100、AGI 70、INT 51 | — | 小雞啄擊、瘋兔胡蘿蔔重擊、白鼠創傷 | [1](https://irowiki.org/wiki/Summoner) [2](https://irowiki.org/wiki/Spirit_Handler) |
-| 召喚師 | 魔法 | INT 130、DEX 121、VIT 100、LUK 100、AGI 51、STR 31 | — | 獼猴桃梗槍、貓薄荷隕石 | [1](https://irowiki.org/wiki/Summoner) [2](https://irowiki.org/wiki/Spirit_Handler) |
+| 夜行使 | 格林 | DEX 120、STR 120、AGI 110、VIT 100、LUK 70、INT 41 | CON 40 → POW 60 → CON 100 → POW 110 → STA 82 | 夜裡的警惕、梅格競直擊、午夜殞落 | [1](https://irowiki.org/wiki/Night_Watch) |
+| 夜行使 | 手槍（預設） | DEX 122、AGI 110、LUK 110、VIT 100、STR 91、INT 40 | POW 50 → CRT 40 → POW 100 → CRT 100 → CON 35 → POW 110 → CRT 110 → CON 72 | 獨一槍彈、梅格競直擊、狂野射擊 | [1](https://irowiki.org/wiki/Night_Watch) [2](https://forum.gamer.com.tw/C.php?bsn=4212&snA=436306) [3](https://forum.gamer.com.tw/C.php?bsn=4212&snA=430446) |
+| 夜行使 | 霰彈 | DEX 121、VIT 100、INT 100、AGI 100、STR 100、LUK 80 | CON 40 → POW 60 → CON 100 → POW 110 → STA 82 | 曠野之火、夜裡的警惕、午夜殞落 | 推論 [1](https://irowiki.org/wiki/Night_Watch) |
+| 召喚師 | 物理 | STR 130、DEX 100、VIT 100、LUK 100、INT 80、AGI 68 | — | 小雞啄擊、瘋兔胡蘿蔔重擊、白鼠創傷 | 推論 [1](https://irowiki.org/wiki/Summoner) [2](https://irowiki.org/wiki/Spirit_Handler) |
+| 召喚師 | 魔法（預設） | INT 130、DEX 121、VIT 100、LUK 100、AGI 51、STR 31 | — | 貓薄荷隕石、小雞啄擊、獼猴桃梗槍 | 推論 [1](https://irowiki.org/wiki/Summoner) [2](https://irowiki.org/wiki/Spirit_Handler) [3](https://www.inven.co.kr/board/ro/4544/357) |
 | 召喚師 | 輔助 | INT 120、DEX 120、VIT 120、LUK 80、AGI 70、STR 30 | — | 鮪魚派對、鮪魚肚肉、活蝦、蝦群 | [1](https://irowiki.org/wiki/Summoner) |
-| 魂靈師 | 物理（預設） | STR 130、DEX 111、LUK 101、VIT 100、AGI 70、INT 51 | POW 60 → CON 40 → POW 110 → CON 110 → CRT 72 | 鐵虎空心爪、鐵虎咆哮、虎高空亂打、小雞啄擊 | [1](https://irowiki.org/wiki/Spirit_Handler) [2](https://irowiki.org/wiki/Summoner) [3](https://forum.gamer.com.tw/C.php?bsn=4212&snA=436312) |
-| 魂靈師 | 魔法 | INT 130、DEX 121、VIT 100、LUK 100、AGI 51、STR 31 | SPL 60 → CON 40 → SPL 110 → CON 110 → WIS 72 | 玄鹿砲、玄鹿葉風、玄鹿五色角 | [1](https://irowiki.org/wiki/Spirit_Handler) [2](https://irowiki.org/wiki/Summoner) |
+| 魂靈師 | 物理 | STR 130、DEX 100、VIT 100、LUK 100、INT 80、AGI 68 | POW 60 → CON 40 → POW 110 → CON 110 → CRT 72 | 鐵虎空心爪、鐵虎咆哮、虎高空亂打、小雞啄擊 | [1](https://irowiki.org/wiki/Spirit_Handler) [2](https://irowiki.org/wiki/Summoner) [3](https://forum.gamer.com.tw/C.php?bsn=4212&snA=436312) |
+| 魂靈師 | 魔法（預設） | INT 130、DEX 121、VIT 100、LUK 100、AGI 51、STR 31 | SPL 60 → CON 40 → SPL 110 → CON 110 → WIS 72 | 玄鹿砲、玄鹿葉風、玄鹿五色角 | [1](https://irowiki.org/wiki/Summoner) [2](https://irowiki.org/wiki/Spirit_Handler) [3](https://www.inven.co.kr/board/ro/4544/357) |
 | 魂靈師 | 輔助 | INT 120、DEX 120、VIT 120、LUK 80、AGI 70、STR 30 | SPL 40 → WIS 60 → STA 40 → SPL 110 → WIS 100 → STA 82 | 神龜海洋慶典、神龜沙雕節、靈物祝福、鮪魚派對 | 推論 [1](https://irowiki.org/wiki/Spirit_Handler) [2](https://irowiki.org/wiki/Summoner) |
 
 <!-- 產生的部分到此為止 -->

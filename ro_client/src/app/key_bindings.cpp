@@ -29,7 +29,7 @@ bool is_modifier(SDL_Keycode key) {
 } // namespace
 
 std::string KeyCombo::label() const {
-    if (!key) return "N/A";
+    if (!key) return "無";
     std::string out;
     if (alt) out += "Alt + ";
     if (ctrl) out += "Ctrl + ";
@@ -136,7 +136,7 @@ const std::vector<ShortcutDef>& KeyBindings::defs() {
         {"ChatSize", "聊天框高度", plain(SDLK_F10)},
         {"SkillBarSize", "快捷列列數", plain(SDLK_F12)},
         {"Bank", "銀行", ctrl(SDLK_B)},
-        {"ClanChat", "氏族", ctrl(SDLK_G)},
+        {"ClanChat", "代理公會", ctrl(SDLK_G)},
         {"Achievement", "成就", alt(SDLK_K)},
         // ShortCuts.js EXECUTE_MACRO_1..0: the chat lines of the macro window.
         {"Macro1", "巨集 1", alt(SDLK_1)},
@@ -166,18 +166,18 @@ const std::vector<ShortcutDef>& KeyBindings::defs() {
         // in ShortCutControls.js); listed here so it can be moved too.
         {"ScreenShot", "截圖", alt(SDLK_P)},
         // This client's own shortcuts (not in roBrowserLegacy).
-        {"Option", "設定（本專案）", alt(SDLK_O)},
-        {"CommandHelp", "指令說明（本專案）", alt(SDLK_SLASH)},
-        {"Minimap", "小地圖（本專案）", ctrl(SDLK_TAB)},
+        {"Option", "設定", alt(SDLK_O)},
+        {"CommandHelp", "指令說明", alt(SDLK_SLASH)},
+        {"Minimap", "小地圖", ctrl(SDLK_TAB)},
         // hd2d: the HD-2D preset on / off (graphics_option::set_hd2d).
-        {"HD2D", "HD-2D 畫面切換（本專案）", alt(SDLK_F11)},
+        {"HD2D", "HD-2D 畫面切換", alt(SDLK_F11)},
         // smooth58: unit sprite smoothing on / off (graphics_option::toggle_smooth_sprites);
         // Alt+F10 is in neither ShortCutControls.js nor ScreenShot.js.
-        {"SmoothSprites", "人物平滑切換（本專案）", alt(SDLK_F10)},
+        {"SmoothSprites", "人物平滑切換", alt(SDLK_F10)},
         // Element icons over monsters (graphics_option::toggle_mob_elements); free in the same two files.
-        {"MobElements", "魔物屬性圖示切換（本專案）", alt(SDLK_F9)},
+        {"MobElements", "魔物屬性圖示切換", alt(SDLK_F9)},
         // plugins/plugin_keys.hpp; own choice: nothing here or in Windows uses it, and one hand reaches it.
-        {"PluginEmergencyStop", "緊急停止所有外掛（本專案）", {SDLK_F12, false, true, true}},
+        {"PluginEmergencyStop", "緊急停止所有外掛", {SDLK_F12, false, true, true}},
     };
     return list;
 }

@@ -163,3 +163,30 @@ def test_songs_for_the_party_and_gemstones_for_its_healer(tmp_path: Path) -> Non
     assert "布萊奇之詩" in str(bard.buffs) and bard.party_follow.enabled
     healer = load(f"練功＠補師・{stage_of(load('練功'), 8, 80, leads=False)}")
     assert healer.settings.items.supplies[717].buy_to == 10
+
+
+OUT = "party: null, lock_map: { map: prt_fild08 }"
+
+
+def shared(tmp_path: Path, plan: str) -> FileProfileLoader:
+    """The party stands at the top, for all plans."""
+    file = tmp_path / "設定.yaml"
+    file.write_text(f"{SIX}\nplans:\n  獨行:\n    {{ {plan} }}\n", encoding="utf-8")
+    return FileProfileLoader(PRESETS, None, JsonCatalog.demo(), None, file)
+
+
+@pytest.mark.parametrize(
+    "plan", [OUT, f'{OUT}, route: ""', "party: null, party_follow: { leader_name: 朋友, enabled: true }"]
+)
+def test_a_plan_can_leave_the_party_that_stands_for_all(tmp_path: Path, plan: str) -> None:
+    profile = shared(tmp_path, plan).load("獨行")
+    assert profile.settings.config.party is None and profile.training is None
+
+
+def test_the_player_is_told_how_a_plan_leaves_the_party(tmp_path: Path) -> None:
+    with pytest.raises(ConfigError) as caught:
+        shared(tmp_path, "lock_map: { map: prt_fild08 }").load("獨行")
+    (problem,) = caught.value.problems
+    # There is no ``route`` in the file: the word would only be looked for in vain.
+    assert "party: null" in problem.message and "route" not in problem.message
+    assert problem.source is not None and problem.source.line == 4

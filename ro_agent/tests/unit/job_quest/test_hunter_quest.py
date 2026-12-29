@@ -5,6 +5,7 @@ from __future__ import annotations
 from collections.abc import Callable
 from dataclasses import replace
 from pathlib import Path
+from types import SimpleNamespace
 from typing import Any
 
 import pytest
@@ -21,14 +22,18 @@ from quest_world import (
     step_of,
 )
 
+from ro_agent.behavior.memory import Memory
 from ro_agent.behavior.planner import RulePlanner
+from ro_agent.behavior.town import travel, warper
+from ro_agent.behavior.town.places import Place
 from ro_agent.config.catalog import JsonCatalog
 from ro_agent.config.job_quests import is_gathering
 from ro_agent.config.loader import FileProfileLoader
 from ro_agent.config.profile import LoadedProfile
 from ro_agent.engine.controller import Controller
 from ro_agent.engine.ports import Command, CommandKind
-from ro_agent.engine.types import ActionKind, Mode, RunState
+from ro_agent.engine.types import ActionKind, Mode, RunState, SelfState
+from ro_agent.engine.types import Quest as QuestLine
 from ro_agent.sources.mock import MockSink, MockSource
 from ro_agent.sources.mock_scenarios import Scenario
 from ro_agent.sources.mock_town import FIELD, JELLOPY, WING, new_item
@@ -322,3 +327,40 @@ async def test_nothing_begins_below_job_50(tmp_path: Path) -> None:
         await run.controller.step()
     # A better bow is bought in Payon.
     assert not run.world.quests and run.maps <= {FIELD, "prontera", "prt_in", "payon", "payon_in01"}
+
+
+@pytest.mark.parametrize(
+    ("zeny", "to", "quest", "fare"),
+    # The road to the warper stands for all that leads out: from him every way is free.
+    [
+        (3_128, warper.PLACE, 4012, 2_000),
+        (1_250, warper.PLACE, 4012, 1_250),
+        (1_100, warper.PLACE, 4012, 1_100),
+        (3_128, Place("geffen", (120, 60)), 4012, 964),
+        (3_128, warper.PLACE, None, 1_828),
+    ],
+)
+def test_the_kept_fare_is_there_to_be_spent(tmp_path: Path, zeny: int, to: Place, quest: int | None, fare: int) -> None:
+    """Seen live: an archer had passed the trial in Payon, where the quest had saved it, and walked round by Morroc to
+    the warper for three minutes with 3,128 Zeny, for the 1,200 for the Kafra were kept, and half of the rest too."""
+    profile = Run(tmp_path, plan=PLAN + "town_service: { max_fare: 2000 }\n").source.profile
+    frame = SimpleNamespace(
+        now_ms=0, quests=(QuestLine(quest),) if quest else (), unread=(), bag=(), pay_once=None, pay_left=None
+    )
+    s: Any = SimpleNamespace(
+        now=0,
+        known={},
+        quest=None,
+        profile=profile,
+        config=profile.settings.config,
+        context=SimpleNamespace(counters={}),
+        memory=Memory(),
+        me=SelfState(map="payon", job_id=3, job_level=50, base_level=78, zeny=zeny),
+        frame=frame,
+        here="payon",
+        no_bow=False,
+        trade_in_doubt=False,
+        skip=lambda *_: None,
+        where=lambda *_: None,
+    )
+    assert travel.fare(s, to) == fare

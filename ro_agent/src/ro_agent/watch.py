@@ -9,6 +9,7 @@ from pathlib import Path
 
 from ro_agent import policy
 from ro_agent.config.profile import ConfigError
+from ro_agent.rules.error_words import fault_text
 
 EVERY_SEC = 1.0
 
@@ -26,14 +27,22 @@ def stamp(file: Path) -> Stamp | None:
 
 class SettingsWatch:
     """``changed`` is called once for each change, when the file has stayed the same for one more look: an editor may
-    write it in parts. What is wrong in the file is then told by whoever reads it, once for each change too."""
+    write it in parts. What is wrong in the file is then told by whoever reads it, once for each change too.
+    ``tell``: an error of our own, for the player."""
 
-    def __init__(self, file: Path, plan: Callable[[], str], changed: Callable[[], None]) -> None:
-        self._file, self._plan, self._changed = file, plan, changed
+    def __init__(
+        self,
+        file: Path,
+        plan: Callable[[], str],
+        changed: Callable[[], None],
+        tell: Callable[[str], None] = lambda text: None,
+    ) -> None:
+        self._file, self._plan, self._changed, self._tell = file, plan, changed, tell
         # From now on: made before the settings are read for the first time, it misses nothing.
         self._seen = stamp(file)
         self._new: Stamp | None = None
         self._wanted = True
+        self._told: str | None = None
         self._task: asyncio.Task[None] | None = None
 
     def start(self) -> None:
@@ -48,11 +57,24 @@ class SettingsWatch:
     async def _run(self) -> None:
         while True:
             await asyncio.sleep(EVERY_SEC)
-            await self.check()
+            before = self._seen
+            try:
+                await self.check()
+            except Exception as error:
+                # One error, and no save would take effect any more. The same one is looked at again.
+                self._seen = before
+                if (why := fault_text(error)) != self._told:
+                    self._told = why
+                    self._tell(f"檢查設定檔有沒有改過時出錯：{why}。會再試，急的話按「重載設定」")
 
     async def check(self) -> None:
-        if self.look() and await asyncio.to_thread(self._is_wanted):
+        if not self.look():
+            return
+        # Asked here and not in the thread: what it looks at changes meanwhile.
+        plan = self._plan()
+        if await asyncio.to_thread(self._is_wanted, plan):
             self._changed()
+        self._told = None
 
     def look(self) -> bool:
         """True: changed, and settled since the last look."""
@@ -66,8 +88,8 @@ class SettingsWatch:
         self._seen, self._new = now, None
         return True
 
-    def _is_wanted(self) -> bool:
+    def _is_wanted(self, plan: str) -> bool:
         """``auto_reload``. In a file with mistakes it cannot be read: then what it said before counts."""
         with contextlib.suppress(ConfigError):
-            self._wanted = policy.read_keys(self._file, self._plan())[0].auto_reload
+            self._wanted = policy.read_keys(self._file, plan)[0].auto_reload
         return self._wanted

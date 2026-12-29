@@ -86,9 +86,9 @@ public sealed class Wave1PersistenceTests(ServerFixture f)
         {
             mails = [.. await c.QueryAsync<long>(
                 """
-                INSERT INTO mail (dest_id, dest_name, title, message, time, status) SELECT @cid, 'x', t, '', 1, 0 FROM UNNEST(@titles) AS t
+                INSERT INTO mail (dest_id, dest_name, title, message, time, status) SELECT @cid, 'x', t, '', @now, 0 FROM UNNEST(@titles) AS t
                 RETURNING id
-                """, new { cid = p.CharId, titles = new[] { "a", "b", "none" } })];
+                """, new { cid = p.CharId, titles = new[] { "a", "b", "none" }, now = DateTimeOffset.UtcNow.ToUnixTimeSeconds() })]; // an old mail would be deleted by the running server's expiry
             async Task<long> Attach(long mail, int nameId) => await c.ExecuteScalarAsync<long>(
                 "INSERT INTO item (container, mail_id, nameid, amount) VALUES (4, @mail, @nameId, 1) RETURNING id", new { mail, nameId });
             var a1 = await Attach(mails[0], 1201);

@@ -16,11 +16,12 @@ import textwrap
 from dataclasses import dataclass
 from pathlib import Path
 
+from agent_items import items, numbers, pays
+from agent_stamps import finish, watch
 from build_agent_bows import ROOT
 from rank_hunting_spots import body
 
 OUT = ROOT / "ro_agent" / "src" / "ro_agent" / "rules" / "worth_table.py"
-IMPORT = ROOT / "ro_server" / "data" / "import" / "db" / "item_db.yml"
 # Of 10000: no monster drops it more often than one in 200 times. Gear is judged by its price all the same.
 RARE = 50
 
@@ -36,37 +37,29 @@ class Items:
 
 def read_items(rathena: Path) -> Items:
     """Of rAthena, with what ro_server changes."""
-    ids: dict[str, int] = {}
-    pays: dict[int, int] = {}
-    gear: set[int] = set()
-    cards: set[int] = set()
-    files = [rathena / f"db/re/item_db_{kind}.yml" for kind in ("etc", "equip", "usable")]
-    for file in [*files, IMPORT]:
-        for item in body(file) if file.is_file() else ():
-            number = item["Id"]
-            ids[item["AegisName"]] = number
-            if "Sell" in item or "Buy" in item or number not in pays:
-                pays[number] = item.get("Sell", item.get("Buy", 0) // 2)
-            if (item.get("Trade") or {}).get("NoSell"):
-                pays[number] = 0
-            kind = item.get("Type", "Etc")
-            if kind in ("Weapon", "Armor", "Shadowgear", "Petarmor"):
-                gear.add(number)
-            if kind == "Card":
-                cards.add(number)
-    return Items(ids, pays, gear, cards)
+    rows = items(rathena)
+    kinds = {number: row.get("Type", "Etc") for number, row in rows.items()}
+    return Items(
+        numbers(rows),
+        {number: pays(row) for number, row in rows.items()},
+        {number for number, kind in kinds.items() if kind in ("Weapon", "Armor", "Shadowgear", "Petarmor")},
+        {number for number, kind in kinds.items() if kind == "Card"},
+    )
 
 
 def build(rathena: Path) -> str:
     found = read_items(rathena)
-    ids, pays, gear, cards = found.ids, found.pays, found.gear, found.cards
+    ids, gear, cards = found.ids, found.gear, found.cards
     best: dict[int, int] = {}
+    given = set[int]()
     for mob in body(rathena / "db/re/mob_db.yml"):
+        # What the one who killed an MVP is given never lies on the ground: only its price counts.
+        given |= {ids[drop["Item"]] for drop in mob.get("MvpDrops") or () if drop["Item"] in ids} - cards
         for drop in mob.get("Drops") or ():
             if (number := ids.get(drop["Item"])) is not None and number not in cards:
                 best[number] = max(best.get(number, 0), drop["Rate"])
     rare = sorted(number for number, rate in best.items() if rate <= RARE and number not in gear)
-    prices = " ".join(f"{number}:{pays[number]}" for number in sorted(best))
+    prices = " ".join(f"{number}:{found.pays[number]}" for number in sorted(best.keys() | given))
     return f'''"""Made by tools/datagen/build_agent_worth.py from the item and monster databases. Not to be changed by hand."""
 
 from __future__ import annotations
@@ -98,18 +91,13 @@ def _lines(text: str) -> str:
 
 
 def main() -> int:
+    watch()
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--rathena", type=Path, required=True)
     parser.add_argument("--check", action="store_true", help="only say whether the file is up to date")
     args = parser.parse_args()
     text = build(args.rathena)
-    if args.check:
-        same = OUT.is_file() and OUT.read_text(encoding="utf-8") == text
-        print("up to date" if same else f"{OUT} is not up to date")
-        return 0 if same else 1
-    OUT.write_text(text, encoding="utf-8", newline="\n")
-    print(f"{OUT}: {text.count(':')} rows, {len(text) // 1024} KB")
-    return 0
+    return finish({OUT: text}, args.rathena, args.check, f"{OUT.name}: {text.count(':')} rows, {len(text) // 1024} KB")
 
 
 if __name__ == "__main__":

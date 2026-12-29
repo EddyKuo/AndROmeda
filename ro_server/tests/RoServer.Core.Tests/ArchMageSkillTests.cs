@@ -64,7 +64,7 @@ public sealed class ArchMageSkillTests
     [InlineData(ArchMageSkills.AG_STORM_CANNON, 5, 99, 0, 7750)]
     [InlineData(ArchMageSkills.AG_CRYSTAL_IMPACT, 5, 99, 0, 7400)]           // 400 + 7000
     [InlineData(ArchMageSkills.AG_DESTRUCTIVE_HURRICANE, 5, 99, 0, 16850)]   // 600 + 16250
-    [InlineData(ArchMageSkills.AG_DESTRUCTIVE_HURRICANE_CLIMAX, 5, 200, 0, 25000)] // 12500, RE_LVL_DMOD at 200
+    [InlineData(ArchMageSkills.AG_DESTRUCTIVE_HURRICANE_CLIMAX, 5, 200, 0, 12500)] // no RE_LVL_DMOD (destructivehurricane.cpp:75-77)
     [InlineData(ArchMageSkills.AG_FROZEN_SLASH, 5, 99, 0, 5200)]             // 450 + 4750
     [InlineData(ArchMageSkills.AG_ROCK_DOWN, 5, 99, 0, 7750)]
     [InlineData(ArchMageSkills.AG_SOUL_VC_STRIKE, 5, 99, 0, 1700)]           // 50 + 1650

@@ -10,12 +10,25 @@ from pydantic import ValidationError
 from test_carry import SHOP, SYRUP, me, measured, on_ground, profile, situation, stack
 from town_fakes import Town
 
-from ro_agent.behavior import cart, escape, loot, mend, movement, recovery, respawn, routes, setbacks, stand
+from ro_agent.behavior import cart, company, escape, loot, mend, movement, recovery, respawn, routes, setbacks, stand
 from ro_agent.behavior.job_quest import arena, gather, way
 from ro_agent.behavior.job_quest.state import Arena
 from ro_agent.behavior.memory import Memory, Mend, Setback
+from ro_agent.behavior.rests import Rest
 from ro_agent.behavior.situation import Halt, Hold, Situation
-from ro_agent.behavior.town import catalysts, goods, magnify, outfitting, potions, rest, steeds, travel, trip
+from ro_agent.behavior.town import (
+    buying,
+    catalysts,
+    goods,
+    magnify,
+    outfitting,
+    potions,
+    rest,
+    state,
+    steeds,
+    travel,
+    why_go,
+)
 from ro_agent.config.job_quests import HuntingPlace, Material, QuestStep
 from ro_agent.config.models import (
     Cart,
@@ -35,9 +48,10 @@ from ro_agent.config.models import (
     WhenPoor,
 )
 from ro_agent.config.profile import LoadedProfile
-from ro_agent.config.routes import Stage, Training
-from ro_agent.engine.types import Intent, SkillState, SkillTarget, SourceRef
-from ro_agent.sources.mock_town import ARROW, JELLOPY, TOWN, WING, TownWorld, demo_profile, new_item
+from ro_agent.config.routes import EARNING, Stage, Training
+from ro_agent.engine.types import BagItem, Intent, SkillState, SkillTarget, SourceRef
+from ro_agent.rules.boost_table import SYRUP as BLUE
+from ro_agent.sources.mock_town import ARROW, FIELD, JELLOPY, SPARE, TOWN, WING, TownWorld, demo_profile, new_item
 
 MINUTE = 60_000
 
@@ -55,16 +69,23 @@ def on_route(named: bool, **config: Any) -> LoadedProfile:
     return replace(demo_profile(**config), training=route)
 
 
+@pytest.mark.parametrize(("exp_next", "why"), [(99_999_999, "已經滿級，先到乙地存錢"), (5_000, "只差錢，先到乙地存錢")])
+def test_why_it_goes_where_the_money_is(exp_next: int, why: str) -> None:
+    own = me(base_level=99, job_level=50, base_exp_next=exp_next, job_exp_next=999_999_999, zeny=10_863_386)
+    s = situation(on_route(False), own)
+    assert routes._why(s, None, Stage(0, 0, f"弓箭{EARNING}", "乙地")) == why
+
+
 def too_hard_below(named: bool, died: int, times: int = 1, **rule: Any) -> tuple[int | None, int]:
     """Up to which level the ground is left alone after so many deaths there, and when it may be tried again."""
     memory = Memory()
     memory.training.stage, memory.training.level = "弓箭2", 95
-    memory.training.setbacks["弓箭2"] = times - 1
-    memory.deaths += [1_000] * died
+    memory.training.rests.of["弓箭2"] = Rest(times=times - 1)
+    memory.training.died["弓箭2"] = [1_000] * died
     s = situation(on_route(named, leave_map=rule), None, memory)
-    s = replace(s, context=replace(s.context, counters={"deaths": died}))
     routes._count_setbacks(s, "弓箭2", 95)
-    return memory.training.too_hard.get("弓箭2"), memory.training.again_ms.get("弓箭2", 1_000) - 1_000
+    rest = memory.training.rests.about("弓箭2")
+    return rest.level or None, max(0, rest.until_ms - 1_000)
 
 
 def test_after_how_many_deaths_a_ground_is_left() -> None:
@@ -76,6 +97,44 @@ def test_after_how_many_deaths_a_ground_is_left() -> None:
     assert too_hard_below(False, 9, deaths=0)[0] is too_hard_below(True, 9, deaths_on_my_map=0)[0] is None
 
 
+@pytest.mark.parametrize(
+    ("here", "errand", "leads", "counts"),
+    [
+        (FIELD, "", False, True),
+        (FIELD, "storage", False, True),
+        (SPARE, "", False, False),
+        (SPARE, "risen", False, True),
+        (SPARE, "back", False, True),
+        (SPARE, "storage", False, False),
+        (TOWN, "back", False, False),
+        # The leader sets out when they have met.
+        (SPARE, "back", True, False),
+        # Caught on a map without a way home: we hunt there, whichever it is.
+        (FIELD, "way out", False, True),
+        (SPARE, "way out", False, False),
+    ],
+)
+def test_where_a_death_counts_for_our_ground(here: str, errand: str, leads: bool, counts: bool) -> None:
+    memory, stages = Memory(), (Stage(1, 276, "弓箭2", "乙地", FIELD),)
+    route = Training("全自動", "弓箭2", {3: "bow"}, {"bow": stages}, {3: "bow"})
+    if errand == "way out":
+        memory.town.way_out = state.WayOut(0, hunting=here)
+    elif errand == "risen":
+        memory.refit_since_ms = 500
+    elif errand:
+        memory.town.trip = state.Trip("route", "", 0, leaving=False, now=errand)
+    memory.company.part = company.LEAD if leads else None
+    settings = replace(demo_profile(), training=route)
+    memory.training.stage, memory.training.level = "弓箭2", 95
+    # What lies on the ground is not shown to the planner when the run pauses for it.
+    for own, deaths in ((me(job_id=3, map=here), 0), (me(job_id=3, map=TOWN), 1)):
+        s = situation(settings, own, memory)
+        s = replace(s, context=replace(s.context, counters={"deaths": deaths}))
+        routes.see_deaths(s)
+        routes.step(s)
+    assert bool(memory.training.rests.levels()) is counts
+
+
 def test_when_it_is_tried_again() -> None:
     assert [too_hard_below(True, 3, times) for times in (1, 3, 9)] == [
         (96, 240 * MINUTE),
@@ -85,6 +144,60 @@ def test_when_it_is_tried_again() -> None:
     assert too_hard_below(True, 3, 9, levels_before_return=5, try_again_min=10) == (100, 90 * MINUTE)
 
 
+@pytest.mark.parametrize("last", [True, False])
+@pytest.mark.parametrize("why", ["death", "money", "no way"])
+@pytest.mark.parametrize("named", [True, False])
+def test_at_the_last_level_the_time_is_all_that_a_ground_waits_for(named: bool, why: str, last: bool) -> None:
+    """No level comes after it, whatever the ground was left for."""
+    memory, minutes = Memory(), 60 if why == "no way" else 240
+    memory.training.stage, memory.training.level = "弓箭2", 95
+    stages = (Stage(1, 90, "弓箭1", "甲地"), Stage(90, 276, "弓箭2", "乙地"), Stage(0, 0, f"弓箭{EARNING}", "存錢地"))
+    route = Training("全自動", "弓箭2", dict.fromkeys(range(5000), "bow"), {"bow": stages}, named=named)
+    settings = replace(demo_profile(safety={"keep_going": True}), training=route)
+    own = me(job_id=3, base_level=95, zeny=20_000, base_exp_next=99_999_999 if last else 50_000)
+    s = situation(settings, own, memory)
+
+    def ground(at_ms: int) -> str:
+        later = replace(s, context=replace(s.context, frame=replace(s.frame, now_ms=at_ms)))
+        return "" if (best := routes._best(later)) is None else best.name
+
+    assert ground(1_000) == "弓箭2"
+    if why == "no way":
+        memory.setback = Setback(1_000, count=routes.TRIES)
+        out = routes.elsewhere(s, Halt("no_route", "到不了"))
+        assert out is not None and out.profile is not None
+    else:
+        memory.training.dry = routes.TOO_OFTEN_DRY if why == "death" else 0
+        memory.town.balance.minutes, memory.town.balance.spent = (4.0, 15_000.0) if why == "money" else (0.0, 0.0)
+        routes._count_setbacks(s, "弓箭2", 95)
+    assert ground(1_000) != "弓箭2" and ground(1_000 + minutes * MINUTE - 1) != "弓箭2"
+    assert (ground(1_000 + minutes * MINUTE) == "弓箭2") is last
+
+
+def test_with_nowhere_else_to_go_an_old_mark_stays_over() -> None:
+    memory = Memory(setback=Setback(1_000, count=routes.TRIES))
+    memory.training.rests.put_off("弓箭2", until_ms=500, level=96)
+    s = situation(replace(on_route(False), settings=demo_profile(safety={"keep_going": True}).settings), None, memory)
+    s = replace(s, context=replace(s.context, frame=replace(s.frame, self=me(job_id=3, base_exp_next=99_999_999))))
+    assert not s.is_too_hard("弓箭2", 95) and routes.elsewhere(s, Halt("no_route", "到不了")) is None
+    assert not s.is_too_hard("弓箭2", 95) and memory.training.rests.ends() == {"弓箭2": 500}
+
+
+def test_what_was_to_wait_longer_still_does() -> None:
+    """An hour and one level for the way that could not be found, in place of the three hours and five levels for the
+    deaths before."""
+    memory = Memory(setback=Setback(1_000, count=routes.TRIES))
+    memory.training.rests.put_off("弓箭2", until_ms=180 * MINUTE, level=100)
+    stages = (Stage(1, 90, "弓箭1", "甲地"), Stage(90, 276, "弓箭2", "乙地"))
+    route = Training("全自動", "弓箭2", dict.fromkeys(range(5000), "bow"), {"bow": stages})
+    settings = replace(demo_profile(safety={"keep_going": True}), training=route)
+    s = situation(settings, me(job_id=3, base_level=95, zeny=20_000), memory)
+    out = routes.elsewhere(s, Halt("no_route", "到不了"))
+    assert out is not None and out.profile is not None
+    rest = memory.training.rests.about("弓箭2")
+    assert (rest.until_ms, rest.level) == (180 * MINUTE, 100)
+
+
 @pytest.mark.parametrize(
     ("minutes", "lasts", "counted"), [(8, 8, 0), (7, 8, 1), (2, 8, 2), (10, 12, 1), (4, 12, 2), (0, 0, 0)]
 )
@@ -92,8 +205,19 @@ def test_potions_that_are_gone_too_soon(minutes: int, lasts: int, counted: int) 
     assert LeaveMap().potions_last_min == 8
     memory = Memory()
     memory.town.area_since_ms = 1_000 - minutes * MINUTE
-    trip._count_dry(seen(None, memory, leave_map={"potions_last_min": lasts}))
+    why_go.count_dry(seen(None, memory, leave_map={"potions_last_min": lasts}))
     assert memory.training.dry == counted
+
+
+@pytest.mark.parametrize("quest", [False, True])
+def test_the_map_of_a_quest_is_not_the_ground_that_we_train_on(quest: bool) -> None:
+    """Potions gone within minutes at the monsters of a job quest: the ground of the route was left for it."""
+    memory = Memory()
+    memory.town.area_since_ms = 1_000 - 2 * MINUTE
+    s = seen(None, memory, leave_map={"potions_last_min": 8})
+    named = replace(s.profile, name="全自動＠弓箭2" + ("＋轉職騎士9001：老妖精鬍鬚1" if quest else ""))
+    why_go.count_dry(replace(s, context=replace(s.context, profile=named)))
+    assert memory.training.dry == (0 if quest else 2)
 
 
 @pytest.mark.parametrize(("lasts", "leaves"), [(60, True), (10, False), (0, False)])
@@ -216,7 +340,7 @@ def test_what_the_rules_for_things_say_by_themselves() -> None:
     assert items.more_supplies_weight_pct == [8, 15] and Identify().zeny_pct == 25
     assert (SkillItems().casts, SkillItems().weight_pct) == (200, 4) and Cart().potions_hp_times == [4, 10]
     assert (take.zeny_per_weight, take.take_all_below_pct) == ([1, 100], 30)
-    assert (take.leave_below_zeny, take.last_slot_zeny) == (500, 2_000)
+    assert (take.leave_below_zeny, take.last_slot_zeny) == (0, 2_000)
     assert (gear.better_weapon_pct, gear.better_armour_pct, gear.save_for_better_pct) == (20, 30, 50)
     assert (gear.other_towns_from_level, gear.fetch_weapon_times) == (40, 2)
     assert (gear.card_slot_points, gear.effect_points) == (3, 20)
@@ -225,7 +349,7 @@ def test_what_the_rules_for_things_say_by_themselves() -> None:
 def test_the_share_of_the_money(monkeypatch: pytest.MonkeyPatch) -> None:
     def shares(**items: Any) -> tuple[int, int, int]:
         s = situation(profile(items))
-        return goods._ammo_pct(s), goods._for_wings(s, 10_000), magnify._for_glasses(s, 10_000)
+        return goods.ammo_pct(s), goods.for_wings(s, 10_000), magnify._for_glasses(s, 10_000)
 
     assert shares() == (50, 2_500, 2_500)
     assert shares(ammo_zeny_pct=80, wings_zeny_pct=10, identify={"zeny_pct": 5}) == (80, 1_000, 500)
@@ -256,8 +380,10 @@ def test_what_is_picked_up() -> None:
     assert least(20, jellopy) and least(20, club) and least(40, jellopy) and not least(40, club)
     assert least(40, club, zeny_per_weight=[1, 2]) or least(40, club, take_all_below_pct=45)
     assert least(40, club, take_all_below_pct=45) and not least(40, jellopy, zeny_per_weight=[10, 100])
-    # Little for who is rich.
-    assert not least(20, jellopy, zeny=10_000_000) and least(20, jellopy, zeny=10_000_000, leave_below_zeny=0)
+    # Seen live: a hunter with 10,863,386 Zeny left all below 500 lying, and brought nothing home to sell. Only who asks
+    # for it gets that.
+    assert least(20, jellopy, zeny=10_863_386)
+    assert not least(20, jellopy, zeny=10_863_386, leave_below_zeny=500)
     many = tuple(replace(new_item(i, JELLOPY, 1), item_id=20_000 + i) for i in range(60))
     dear = on_ground(JELLOPY, 1, amount=20)
     assert not least(20, dear, *many) and least(20, dear, *many, last_slot_zeny=0)
@@ -303,7 +429,7 @@ def test_from_which_level_other_towns_are_visited(level: int, since: int, goes: 
 
 
 def test_what_the_skills_use_up(monkeypatch: pytest.MonkeyPatch) -> None:
-    monkeypatch.setattr(catalysts, "used_up", lambda s: {717: 1})
+    monkeypatch.setattr(catalysts, "used_up", lambda s: {717: (1, False)})
     monkeypatch.setattr(catalysts, "price_of", lambda s, item_id: 1)
 
     def many(weight: int = 0, **rule: Any) -> int:
@@ -314,6 +440,9 @@ def test_what_the_skills_use_up(monkeypatch: pytest.MonkeyPatch) -> None:
     assert many() == 200 and many(casts=50) == 50
     # Four hundredths of 3,000.
     assert many(30) == 40 and many(30, weight_pct=10) == 100
+    # Only a buff takes them, and that is not cast blow by blow.
+    monkeypatch.setattr(catalysts, "used_up", lambda s: {717: (1, True)})
+    assert many() == 30 and many(casts=10) == 10
 
 
 @pytest.mark.parametrize(("times", "takes"), [([4, 10], False), ([6, 10], True)])
@@ -456,7 +585,7 @@ def test_for_how_many_wings_it_goes_home(own: dict[str, int], goes: bool) -> Non
     settings = profile(
         town_service={"goods": {SHOP: {601: 250}}}, teleport_search={"enabled": True, "use_wings": True, **own}
     )
-    assert goods.out_of_wings(situation(settings, me(zeny=20_000), measured(15, 60, i601=4.0))) is goes
+    assert why_go.out_of_wings(situation(settings, me(zeny=20_000), measured(15, 60, i601=4.0))) is goes
 
 
 # --- job_quests ----------------------------------------------------------------------------------
@@ -485,8 +614,63 @@ def test_potions_and_wings_for_a_foe() -> None:
     assert potions.missing_for_the_foe(for_the_foe(boss_potions=12)) < potions.missing_for_the_foe(for_the_foe())
     for rule, kept in (({}, 200), ({"boss_wings": 70}, 70)):
         s = situation(profile({"supplies": {601: {"min": 0, "buy_to": 10}}}, job_quests=rule))
-        s.memory.quest.begun = 2077
-        assert next(supply.keep for item_id, _, supply in goods._written(s) if item_id == 601) == kept
+        assert next(supply.keep for item_id, _, supply in goods.written(s) if item_id == 601) < kept
+        for known in ("begun", "saves_for"):
+            s.memory.quest.begun = s.memory.quest.saves_for = None
+            setattr(s.memory.quest, known, 2077)
+            assert next(supply.keep for item_id, _, supply in goods.written(s) if item_id == 601) == kept
+
+
+def test_what_lies_in_the_storage_is_not_paid_for_twice() -> None:
+    """31 syrups of a stalker went there while it earned the money for the fight, and were asked for once more."""
+    s = for_the_foe()
+    before = potions.missing_for_the_foe(s)
+    s.memory.town.stored = {SYRUP: 31, BLUE: 6}
+    assert potions.missing_for_the_foe(s) < before - 6 * potions.SYRUP_ZENY
+    # In town it is in the bag by then, or stays where it is.
+    s.memory.town.trip = state.Trip("no_supply", "", 0)
+    assert potions.missing_for_the_foe(s) == before
+
+
+def test_the_least_wings_for_a_foe_are_not_a_share_of_the_money() -> None:
+    """25 of the 54 that were missing were bought, with the money for all of them, and off it went to earn some more."""
+    flies = {"enabled": True, "use_wings": True}
+    s = situation(profile({"supplies": {601: {"min": 0, "buy_to": 200}}}, teleport_search=flies), me(zeny=25_000))
+    wings = Supply(min=0, buy_to=200)
+    assert (buying._pays_a_wing(s, 601, wings, 25_000, 250) or 0) < 60
+    s.memory.quest.foe = 2077
+    assert buying._pays_a_wing(s, 601, wings, 25_000, 250) == 60
+    assert buying._pays_a_wing(s, 601, wings, 5_000, 250) == 20
+
+
+@pytest.mark.parametrize(("more", "wings", "syrups"), [(0, 60, 6), (100_000, 200, 13), (900_000, 200, 15)])
+def test_the_potions_for_a_foe_come_before_more_wings_and_syrups(more: int, wings: int, syrups: int) -> None:
+    """All of the money went into the most of both, and one potion was bought."""
+    supplies = {601: {"min": 0, "buy_to": 200}, BLUE: {"min": 0, "buy_to": 15}}
+
+    def seen(zeny: int) -> Situation:
+        s = situation(profile({"supplies": supplies}), me(zeny=zeny))
+        s.memory.quest.foe = 2077
+        return s
+
+    found = seen(potions.missing_for_the_foe(seen(0)) + more)
+    assert {i: supply.buy_to for i, _, supply in goods.written(found)} == {601: wings, BLUE: syrups}
+    found.memory.quest.foe = None
+    assert {i: supply.buy_to for i, _, supply in goods.written(found)} == {601: 200, BLUE: 15}
+
+
+@pytest.mark.parametrize(("wings", "counted"), [(200, 60), (30, 30), (0, 0)])
+def test_a_foe_costs_as_much_with_the_settings_of_before(wings: int, counted: int) -> None:
+    """What was enough with them was too little with the settings for the foe, that fly, and so on for ever."""
+
+    def costs(flies: bool, *bag: BagItem) -> int:
+        search = {"enabled": True, "use_wings": flies}
+        s = situation(profile(job_quests={"boss_wings": wings}, teleport_search=search), bag=bag)
+        s.memory.quest.foe = 2077
+        return potions.missing_for_the_foe(s)
+
+    assert costs(False) == costs(True)
+    assert costs(False) - costs(False, stack(potions.FLY_WING, 60, 5)) == counted * 250
 
 
 @pytest.mark.parametrize(("times", "enough"), [(10, False), (3, True)])
@@ -526,8 +710,8 @@ def test_after_how_many_trials_the_player_is_asked(most: int, stops: bool) -> No
 
 @pytest.mark.parametrize(("own", "at"), [({}, 15), ({"next_place_min": 5}, 5)])
 def test_when_the_next_place_is_tried(own: dict[str, int], at: int) -> None:
-    here = HuntingPlace("prt_fild08", "", (), (), ())
-    item = Material(909, "", 5, (here, here))
+    here = HuntingPlace(map="prt_fild08", map_name="", hunt=(), bosses=(), waypoints=())
+    item = Material(item=909, name="", count=5, places=(here, here))
     for minutes, place in ((at - 1, 0), (at, 1)):
         s = seen(job_quests=own)
         q = s.memory.quest
@@ -541,6 +725,6 @@ def test_how_long_the_money_for_the_wing_home_is_earned(own: dict[str, int], min
     def waits(ago: int) -> bool:
         s = seen(me(zeny=0), job_quests=own)
         s.memory.quest.index, s.memory.quest.saving_ms = 0, s.now - ago
-        return way.saving(s, QuestStep(cast(Any, None), "talk"))
+        return way.saving(s, QuestStep(when=cast(Any, None), do="talk"))
 
     assert waits(minutes * MINUTE - 1) and not waits(minutes * MINUTE)

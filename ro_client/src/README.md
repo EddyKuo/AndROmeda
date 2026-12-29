@@ -79,7 +79,7 @@
 | 郵件 | `windows/` | `mail_window.*` |
 | 隊伍、公會、好友、交易、右鍵選單 | `windows/` | `party_window.*`、`guild_window.*`、`friend_window.*`、`trade_window.*`、`social_windows.*` |
 | 寵物、生命體、傭兵 | `windows/`、`skills/` | `pet_window.*`、`homun_window.*`、`companion_windows.*`、`homun_ai.*` |
-| 任務、成就、銀行、簽到、氏族、聲望 | `windows/` | `quest_window.*`、`achievement_window.*`、`info_windows.*` |
+| 任務、成就、銀行、簽到、代理公會、聲望 | `windows/` | `quest_window.*`、`achievement_window.*`、`info_windows.*` |
 | 副本、戰場排隊 | `windows/` | `memorial_window.*`、`bg_queue_window.*` |
 | NPC 對話、選單、輸入框 | `ui/`、`net/` | `npc_dialog.*`、`npc_markup.*`、`npc_media.*`、`online_npc.cpp` |
 | 設定視窗 | `windows/`、`app/` | `settings_window.*`、`preferences.*` |

@@ -52,7 +52,8 @@ internal sealed partial class InventoryApiService : ApiServiceBase, IInventoryAp
     {
         if (Denied(ctx, "Inventory.Count")) return ResultCode.NotPermitted;
         if (Subject(ctx) is not { } p) return ResultCode.NoSubject;
-        return ApiResult<int>.Success(OnMap(p, () => InventoryOps.Count(p, itemId)).GetAwaiter().GetResult());
+        // script_countitem_sub (script.cpp:7147-7155): a rented item (expire_time) does not count
+        return ApiResult<int>.Success(OnMap(p, () => p.Inventory.Where(i => i.NameId == itemId && i.ExpireTime is null).Sum(i => i.Amount)).GetAwaiter().GetResult());
     }
 
     public ApiResult<int> FindItem(CallContext ctx, string idOrName)
@@ -130,7 +131,7 @@ internal sealed partial class InventoryApiService : ApiServiceBase, IInventoryAp
         {
             if (InventoryOps.Count(p, item.ItemId) < item.Amount) return ResultCode.NotEnoughItems;
             var left = item.Amount;
-            foreach (var it in p.Inventory.Where(i => i.NameId == item.ItemId).OrderBy(i => i.Index).ToList())
+            foreach (var it in InventoryOps.TakeOrder(p, _world.Data, item.ItemId))
             {
                 var n = Math.Min(left, it.Amount);
                 InventoryOps.Delete(p, _world.Data, it.Index, n);

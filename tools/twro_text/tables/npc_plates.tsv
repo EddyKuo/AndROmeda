@@ -1,0 +1,59 @@
+# Name plates that twRO's table (navi_npc_tw.lub) does not decide. docs/3-features/34-text/344-client-text.md section 6.
+# npc <map> <x> <y> <English> <Chinese>: the twRO row nearest to this NPC is certainly somebody else's; this wins.
+#   A notice board (29,98 and 19,96), a door label, an enchanting machine, a wandering ghost, a player-like name:
+npc	moc_para01	29	95	Runane	魯那茵
+npc	moc_para01	17	95	Mingmin	明明
+npc	iz_ac02	204	115	Kafra Guide Trainer	卡普拉指導員
+npc	rachel	132	117	Rhehe Ravies	蕾嘿嘿 拉比斯
+npc	morocc_in	79	163	Public Security Officer	治安負責人
+npc	prontera	167	281	New Guild Master	新公會會長
+npc	prt_cas	373	75	Librarian	圖書館員
+npc	payon	200	113	Continental Messenger	大陸傳令員
+npc	alberta_in	75	39	Eden Teleport Officer	伊甸園傳送師
+npc	pay_arche	41	136	Eden Member Karl	伊甸園成員 卡爾
+npc	tha_t01	142	78	Guide	解說員
+#   twRO's four administrators are Amy, Thorn, Michael and BK; ours of the name Thorn stands where twRO's Michael does.
+npc	moc_para01	111	83	Blacksmith Thorn	管理員涂崙
+#   Two twRO rows on one cell (97,112): the woman and the ghost.
+npc	tur_d04_i	96	112	Fragile Woman	沒力氣的女孩
+#   Here another NPC of ours stands on the cell that is this one's in twRO.
+npc	moc_para01	26	174	Grandma Boxter	波克斯特婆婆
+npc	moc_para01	24	175	Siege Master	攻城達人
+npc	que_ng	72	29	Kunai Merchant Kashin	飛刀商人卡新
+npc	que_ng	72	31	Boonji	文治
+npc	e_tower	69	117	Purification Stone	淨化石
+#   twRO's own name has lost its characters ("?????", "?魚漁船船長"):
+npc	ba_pw02	90	93	Dew	杜爾
+npc	cmd_in02	94	208	Investigator	調查員
+npc	dic_fild01	146	281	Capital City Guard	首都警備兵
+npc	dicastes01	187	230	Laponte	拉馮泰
+npc	eclage	101	130	Wutapoa	烏塔波亞
+npc	lasagna	139	299	Captain of Anchovy Fish	鯷魚漁船船長
+npc	lasagna	244	231	Crewman of Anchovy Fish	捕鯷魚船員
+npc	lighthalzen	366	289	Windmill Owner's Helper	風車主人的助手
+npc	manuk	321	182	Entrance Manager	入口管理員
+npc	mora	105	176	Master Tailor	裁縫大師
+npc	morocc	138	238	Piled Rags	堆積的破布
+# name <English> <Chinese>: NPCs whose nearest twRO row belongs to a neighbour (build_twro_text.py own_rows).
+name	BBQ Mama	用餐中的戀人
+name	Beginning Compass	起點羅盤
+name	Dew	杜爾
+name	Dragon Breeder	飛龍飼育員
+name	Grampa	伯伯
+name	Guardian of Artifacts	古物守護者
+name	Hallosu	哈洛蘇
+name	Hospital Door	醫院大門
+name	Inventor Jaax	發明家 賈克斯
+name	Jeremy	傑瑞米
+name	Kafra Voting Staff	卡普拉投票 宣傳人員
+name	Knight Leader	騎士團長
+name	Meowbell	喵喵鈴
+name	Namis	納米斯
+name	Nine Tail Spirit	九尾狐之靈
+name	Noisy Machine	吵鬧的機器
+name	Open Manhole	打開的人孔
+name	Petrified Sapha	石化的邪派
+name	Record player	留聲機
+name	Strange Machine	奇怪的機器
+name	Thief Trainer	盜賊教官
+name	Trading Merchant	貿易商人

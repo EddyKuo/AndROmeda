@@ -14,9 +14,10 @@ combat:
   basic_attack_fallback: true
 
 buffs:
-  - skill: 治癒術
+  - skill: 治癒術          # 一次 40 SP 只補 700 HP 左右，SP 過半才補；不然攻擊技能永遠等不到 SP，血用藥水補
     use_learned_max: true
     hp_below: 60%
+    sp_above: 50%
 
   - skill: 天使之賜福
     use_learned_max: true
@@ -28,9 +29,9 @@ buffs:
     sp_above: 30%
     when_status_missing: [加速術]
 
-  - skill: 狂蓄氣          # 進階二轉，一次蓄滿
+  - skill: 狂蓄氣          # 進階二轉，一次蓄滿。只花 20 SP，換成吸氣攻回的 SP 多好幾倍，所以 SP 見底也要放
     use_learned_max: true
-    sp_above: 15%
+    sp_above: 1%
     spirits_below: 2
 
   - skill: 蓄氣

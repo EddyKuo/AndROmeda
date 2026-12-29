@@ -1,0 +1,182 @@
+# 格式見 README.md。流浪忍者的那一份除了名稱都一樣，改一份就要改另一份。
+# 沒寫飾品和頭飾中段、下段：商店和一般怪掉的只有加 LUK 2、STR 1 這種，不值得花時間。
+# 洛克理奇有一套更好的，要解主線任務，程式還不會，寫在 docs/1-guide/12-agent-leveling/126-expanded-jobs.md。
+career: 疾風忍者
+shared:                   # shared/ 裡大家共用的目標
+  - { of: noblesse_attack, styles: [投擲, 近戰] }
+  - { of: noblesse_magic, styles: [忍術] }
+  - zombie_hat
+  - { of: illusion_ring, styles: [投擲, 近戰] }
+goals:
+  # ---- 武器 ----
+  - from: 26
+    until: 39
+    slot: right_hand
+    item: 13050         # P.短劍Ⅰ
+    get:
+      - { quest: 伊甸園訓練二 征服殭屍洞 }
+      - { quest: 伊甸園訓練二 征服螞蟻地獄 }
+    why: 忍者要 50 級才轉職，之前是初學者，這把初學者也能拿。攻擊 124，學院送的那把只有 45（rAthena item_db_equip.yml）
+  - from: 40
+    until: 59
+    slot: right_hand
+    item: 13051         # P.短劍 Ⅱ
+    get:
+      - { quest: 伊甸園訓練三 征服獸人村 }
+      - { quest: 伊甸園訓練三 征服獸人迷宮 }
+    why: 免費，攻擊 158。商店 49,000 的大馬士革短劍才 118（rAthena item_db_equip.yml）
+  - from: 60
+    slot: right_hand
+    item: 13066         # P.短劍Ⅲ
+    get:
+      - { quest: 高階訓練 克魔島 }
+    why: 免費，攻擊 165、魔攻 80。投擲飛刀吃武器攻擊，一把飛刀多打四成，等於省四成的飛刀錢（rAthena throwkunai.cpp；126 的算式）
+  - from: 150
+    slot: right_hand
+    item: 28725         # 幻影月靈短劍[1]
+    styles: [近戰]
+    refine: 4
+    cards: [4092]   # 邪骸礦工卡片
+    get:
+      - { drop: 3762, map: pay_d03_i, most_hours: 60 }
+    card_from:
+      - { drop: 1169, map: mjo_dun03, from: 145, most_hours: 60 }
+    why: "+4 比 P.短劍Ⅲ 多 3%，再插一張邪骸礦工卡片（對中型怪傷害 +15%）多 14%。憤恨的鬼女掉 0.025%，1 倍平均打 30 小時，本來就在這裡練級；卡片會自己去妙勒尼廢礦 3 樓打，35 小時上下（ro-agent 的傷害算式和 1 倍時數，見 docs/5-research/506；rAthena item_db_equip.yml、mob_db.yml）"
+  - from: 100
+    slot: right_hand
+    item: 13332         # 風魔飛鏢之百花瓣[2]
+    styles: [投擲]
+    refine: 4
+    cards: [4092, 4092]   # 邪骸礦工卡片
+    get:
+      - { drop: 3737, map: rockrdg2, most_hours: 12 }
+    card_from:
+      - { drop: 1169, map: mjo_dun03, from: 145, most_hours: 60 }
+    why: 攻擊 250，兩個洞，拿著也能丟飛刀，還能用旋風風魔飛鏢；韓服建議平常打怪走風魔飛鏢，打王才走飛刀（rAthena item_db_equip.yml；inven 1950/4909 的試算表，2026-12-29 讀）。145 級起兩個洞各插一張邪骸礦工卡片：每張對中型怪傷害 +15%、攻擊 +5，會自己去妙勒尼廢礦 3 樓打，1 倍平均一張 35 小時上下，之後到 200 級傷害共多兩成
+    note: 精煉 7 遠距離傷害再加 10%，但第四級武器過 4 會碎，又只能用打的，所以停在 4。
+  # ---- 左手 ----
+  - from: 20
+    until: 99
+    slot: left_hand
+    item: 2117          # 手臂護腕
+    get:
+      - { buy: true, zeny: 10000 }
+    why: 忍者能拿的盾，防禦 50，一萬；鐵盾只有 20（rAthena item_db_equip.yml、npc/merchants/shops.txt）
+    note: 初學者拿不了，轉職後才會買。
+  # ---- 伊甸園的課程：不花錢，每一階一套 ----
+  - from: 12
+    until: 25
+    slot: armor
+    item: 15009         # 伊甸園制服I
+    get:
+      - { quest: 伊甸園訓練一 征服沙漠 }
+      - { quest: 伊甸園訓練一 征服地下水道 }
+    why: 免費，防禦 35，比商店同等級的衣服高，還附帽子、斗篷和鞋子（rAthena item_db_equip.yml、eden_quests.txt；56 伊甸園任務）
+  - from: 26
+    until: 39
+    slot: armor
+    item: 15010         # 伊甸園制服Ⅱ
+    get:
+      - { quest: 伊甸園訓練二 征服殭屍洞 }
+      - { quest: 伊甸園訓練二 征服螞蟻地獄 }
+    why: 免費，防禦 46，同一門課還給武器（rAthena eden_quests.txt）
+  - from: 40
+    until: 59
+    slot: armor
+    item: 15011         # 伊甸園制服 Ⅲ
+    get:
+      - { quest: 伊甸園訓練三 征服獸人村 }
+      - { quest: 伊甸園訓練三 征服獸人迷宮 }
+    why: 免費，防禦 58，同一門課還給武器（rAthena eden_quests.txt）
+  - from: 60
+    slot: armor
+    item: 15031         # 伊甸園 制服Ⅳ
+    get:
+      - { quest: 高階訓練 克魔島 }
+    why: 免費，防禦 70、HP 加 500、SP 加 50，STR、INT、DEX 各加 1；175 級以前買得到、打得到的衣服都沒有它好（rAthena item_db_equip.yml）
+  - from: 12
+    until: 59
+    slot: garment
+    item: 2560          # 伊甸園斗篷
+    get:
+      - { quest: 伊甸園訓練一 征服沙漠 }
+      - { quest: 伊甸園訓練一 征服地下水道 }
+      - { quest: 伊甸園訓練二 征服殭屍洞 }
+      - { quest: 伊甸園訓練二 征服螞蟻地獄 }
+      - { quest: 伊甸園訓練三 征服獸人村 }
+    why: 免費，和衣服同一門課
+  - from: 60
+    slot: garment
+    item: 2571          # 伊甸園斗篷Ⅱ
+    get:
+      - { quest: 高階訓練 克魔島 }
+    why: 免費，防禦 18，無屬性傷害少 10%。大多數怪的普攻是無屬性（rAthena item_db_equip.yml）
+  - from: 12
+    until: 25
+    slot: shoes
+    item: 2456          # 伊甸園短靴I
+    get:
+      - { quest: 伊甸園訓練一 征服沙漠 }
+      - { quest: 伊甸園訓練一 征服地下水道 }
+    why: 免費，和衣服同一門課
+  - from: 26
+    until: 39
+    slot: shoes
+    item: 2457          # 伊甸園短靴 Ⅱ
+    get:
+      - { quest: 伊甸園訓練二 征服殭屍洞 }
+      - { quest: 伊甸園訓練二 征服螞蟻地獄 }
+    why: 免費，和衣服同一門課
+  - from: 40
+    until: 59
+    slot: shoes
+    item: 2458          # 伊甸園短靴 Ⅲ
+    get:
+      - { quest: 伊甸園訓練三 征服獸人村 }
+      - { quest: 伊甸園訓練三 征服獸人迷宮 }
+    why: 免費，和衣服同一門課
+  - from: 60
+    slot: shoes
+    item: 2473          # 伊甸園短靴Ⅳ
+    get:
+      - { quest: 高階訓練 克魔島 }
+    why: 免費，防禦 20，SP 恢復加 12%、HP 恢復加 28%；飛刀一次 10 SP，SP 比 HP 先用完（results/career-expa.md）
+  - from: 12
+    until: 59
+    slot: head_top
+    item: 5583          # 伊甸園圓帽
+    get:
+      - { quest: 伊甸園訓練一 征服沙漠 }
+      - { quest: 伊甸園訓練一 征服地下水道 }
+      - { quest: 伊甸園訓練二 征服殭屍洞 }
+      - { quest: 伊甸園訓練二 征服螞蟻地獄 }
+      - { quest: 伊甸園訓練三 征服獸人村 }
+    why: 免費，和衣服同一門課
+  - from: 60
+    slot: head_top
+    item: 18514         # 伊甸園圓帽Ⅱ[1]
+    get:
+      - { quest: 高階訓練 克魔島 }
+    why: 免費，有一個洞，攻擊時有機會加 ATK 10（rAthena item_db_equip.yml）
+  # 熔岩洞窟 3 樓的一套（熔岩獸皮外套 #15379、長靴 #22199、斗篷 #20935，每件 0.5%）不寫：那裡的怪血 122 萬，
+  # 180 級一小時只打得死 7 到 15 隻、死 1 到 3 次，湊一件要十幾小時（用練功點的帳算的，推論）。
+
+  # ---- 100 級起：貴族鎧甲，其他幾件在 shared/ ----
+  - from: 100
+    slot: armor
+    item: 450047         # 貴族八方飛刀戰袍[1]
+    styles: [投擲, 近戰]
+    refine: 4
+    cards: [4031]         # 大嘴鳥卡片：HP 多 10%，練功時撿到才插
+    get:
+      - { barter: 貴族裝備 }
+    why: 防禦 70、攻擊 +50；伊甸園制服Ⅳ 防禦 70，不加攻擊（rAthena db/re/item_db_equip.yml，讀 2026-12-29）
+  - from: 100
+    slot: armor
+    item: 450046         # 貴族忍術戰袍[1]
+    styles: [忍術]
+    refine: 4
+    cards: [4031]         # 大嘴鳥卡片：HP 多 10%，練功時撿到才插
+    get:
+      - { barter: 貴族裝備 }
+    why: 防禦 70、魔攻 +50，一套再加魔攻 2%，火炎陣、風刃、冰柱槍各 10%；伊甸園制服Ⅳ 防禦 70，不加攻擊（rAthena db/re/item_db_equip.yml、item_combos.yml，讀 2026-12-29）

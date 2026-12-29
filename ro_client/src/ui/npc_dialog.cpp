@@ -1,4 +1,5 @@
 #include "ui/npc_dialog.hpp"
+#include "ui/menu_labels.hpp"
 #include "ui/npc_markup.hpp"
 
 #include <algorithm>
@@ -97,6 +98,7 @@ void NpcWindow::apply(const ro::protocol::NpcDialog& packet) {
                 option = chinese;
             }
         }
+        drawn_ = menu_labels::as_drawn(options_, is_map);
         selected_ = 0;
         scroll_ = 0;
         move_selection(1);
@@ -280,7 +282,9 @@ const ro::RasterImage& NpcWindow::image(const TextRenderer& text) {
     const npc_markup::Measure measure = [&](const std::string& s, const Piece& style) {
         return piece_advance(text, s, style);
     };
-    const auto rows = npc_markup::wrap(lines_, text_default, window_w - 4 * pad, measure);
+    auto lines = lines_;
+    for (auto& line : lines) line = npc_markup::item_icons(line, item_name);
+    const auto rows = npc_markup::wrap(lines, text_default, window_w - 4 * pad, measure);
     const std::size_t first = rows.size() > std::size_t(lines_shown) ? rows.size() - std::size_t(lines_shown) : 0;
     // npc-links: where the link labels are, for pick() (window coordinates).
     links_ = npc_markup::link_boxes(rows, first, 2 * pad, body_top + 4, line_h, measure);
@@ -310,7 +314,7 @@ const ro::RasterImage& NpcWindow::image(const TextRenderer& text) {
             const int option = rows[std::size_t(scroll_ + r)];
             if (option == selected_) fill(out, pad, y, row_w, option_h, tab_on);
             int x = 2 * pad;
-            for (const auto& piece : npc_markup::parse(options_[std::size_t(option - 1)], white)) {
+            for (const auto& piece : npc_markup::parse(drawn_[std::size_t(option - 1)], white)) {
                 const auto image = render_piece(text, piece.text, piece);
                 text_left(out, image, x, y + option_h - 5);
                 x += piece_advance(text, piece.text, piece);

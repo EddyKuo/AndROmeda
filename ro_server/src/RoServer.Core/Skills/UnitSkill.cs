@@ -310,6 +310,7 @@ public static class UnitSkill
     {
         if (p.SkillState.SkillItem == s.Id && !p.SkillState.SkillItemKeepRequirement)
             return (0, 0, 0, [], 0); // item skills don't have requirements (skill.cpp:9746)
+        if (SwitchesOff(p, s)) return (0, 0, 0, [], 0); // disabling a skill: no SP requirements are necessary (skill.cpp:9753-9755)
         lv = Math.Clamp(lv, 1, SkillData.MaxSkillLevel);
         var q = s.Require;
         var st = p.Status;
@@ -443,8 +444,8 @@ public static class UnitSkill
                 return Status.RegenState.Of(p).Overweight ? SkillFail.Level : null;
             case StMoveEnable:
                 return Combat.CanMove(p, map.Now) ? null : SkillFail.Level;
-            case StWater: // Deluge or a water cell outside Land Protector (9083-9089; SC_SUITON: ninja not ported)
-                if (sc.Has(SageSc.Deluge)) return null;
+            case StWater: // Deluge, Suiton or a water cell outside Land Protector (9083-9089)
+                if (sc.Has(SageSc.Deluge) || sc.Has(NinjaSc.Suiton)) return null;
                 return map.Cells.HasCell(p.X, p.Y, MapCells.CellWater) && !map.Cells.HasCell(p.X, p.Y, MapCells.CellLandProtector)
                     ? null : SkillFail.Level;
             case StRidingDragon: // USESKILL_FAIL_DRAGON (9090-9095)
@@ -477,6 +478,15 @@ public static class UnitSkill
     /// <summary>pc_isriding: OPTION_RIDING (Peco Peco and the other second-job mounts).</summary>
     public static bool IsRiding(Player p) => (p.Character.Option & UnitOption.OptionRiding) != 0;
 
+    // Ported from rathena src/map/skill.cpp:14623-14640 (commit 1c33058), GPL-3.0
+    /// <summary>skill_disable_check: the cast ends the caster's own running status of a skill with the Toggleable flag (coming
+    /// out of Hiding, putting Defender down).</summary>
+    public static bool SwitchesOff(Unit u, SkillData s)
+    {
+        if (u.Sc.Empty || s.Sc < 0 || !s.Inf2.Contains("Toggleable")) return false;
+        return u.Sc.Has(s.Sc);
+    }
+
     // Ported from rathena src/map/skill.cpp:8237-9222 (commit 1c33058), GPL-3.0
     public static bool CheckCastBegin(MapInstance map, Player p, SkillData s, int lv)
     {
@@ -504,6 +514,7 @@ public static class UnitSkill
             if (!st.SkillItemKeepRequirement) return true;
         }
         if (p.Sc.Has(Status.Sc.Weight90)) { Fail(p, s.Id, SkillFail.WeightOver); return false; } // skill.cpp:8312-8315
+        if (SwitchesOff(p, s)) return true; // Checks if disabling skill - in which case no SP requirements are necessary (skill.cpp:8320-8322)
         // on a warg only AllowOnWarg skills (skill.cpp:8326-8330); in official there is no message
         if (IsRidingWug(p) && !s.Inf2.Contains("AllowOnWarg")) return false;
         if (!ThirdJobHooks2.CheckCastBegin(map, p, s, lv)) return false; // Mado Gear rules (skill.cpp:8331-8337, 9108-9113)
@@ -763,21 +774,23 @@ public static class UnitSkill
         if (src.IsDead) return false;
         // You can't use skills while in the new mounts (status.cpp:2093-2095): the client does not let you, cheat-safe
         if (src.Sc.Has(Sc.AllRiding)) return false;
+        // "Do not block item-casted skills" (status.cpp:2169-2172): a Fly Wing works while silenced
+        var ofItem = src is Player user && user.SkillState.SkillItem == s.Id;
         // RK_REFRESH and SR_GENTLETOUCH_CURE can be used under any cast block (status.cpp:2107, 2174; clif.cpp:12917)
-        if (src.Sc.CantCast > 0 && s.Id is not (RuneKnightSkills.RK_REFRESH or SuraSkills.SR_GENTLETOUCH_CURE)) return false;
+        if (!ofItem && src.Sc.CantCast > 0 && s.Id is not (RuneKnightSkills.RK_REFRESH or SuraSkills.SR_GENTLETOUCH_CURE)) return false;
         // status.cpp:2204-2208: a hidden player uses only AllowWhenHidden skills (TF_HIDING, AS_GRIMTOOTH, RG_RAID,
         // NJ_SHADOWJUMP, NJ_KIRIKAGE, KO_YAMIKUMO); monsters are not checked here
         if (src is Player && (StatusChange.Option(src) & OptionHide) != 0 && !s.Inf2.Contains("AllowWhenHidden")) return false;
         if (src.Sc.Has(Sc.TrickDead) && s.Id != SkillIds.NV_TRICKDEAD) return false;
         if (src.Sc.Has(Sc.AutoCounter)) return false; // status.cpp:2116 (SC_AUTOCOUNTER && !flag && skill_id)
         if (!MonkSkills.BladeStopAllows(src, s.Id)) return false; // status.cpp:2122-2140
-        if (!BardSkills.Allows(src, s.Id)) return false; // SC_ENSEMBLEFATIGUE / SC_ROKISWEIL (status.cpp:2187, 2196)
+        if (!ofItem && !BardSkills.Allows(src, s.Id)) return false; // SC_ENSEMBLEFATIGUE / SC_ROKISWEIL (status.cpp:2187, 2196)
         if (!StalkerSkills.Allows(src, s.Id)) return false; // OPTION_CHASEWALK (status.cpp:2210-2211)
-        if (ThirdJobExtras.Blocks(src, s)) return false; // SC_STASIS (status.cpp:2181)
-        if (NinjaGunHooks.BlocksSkill(src, s)) return false; // SC_KAGEHUMI (status.cpp:2185)
+        if (!ofItem && ThirdJobExtras.Blocks(src, s)) return false; // SC_STASIS (status.cpp:2181)
+        if (!ofItem && NinjaGunHooks.BlocksSkill(src, s)) return false; // SC_KAGEHUMI (status.cpp:2185)
         if (ClownSkills.Blocks(src, s)) return false; // SC_MARIONETTE(2), SC_HERMODE (status.cpp:2178-2179, 2198)
         if (PaladinSkills.BlocksSkill(src, s.Id)) return false; // a casting SC_GOSPEL (status.cpp:2117)
-        if (Manner.Blocks(src, Manner.NoSkill)) return false; // SC_NOCHAT with MANNER_NOSKILL (status.cpp:2199)
+        if (!ofItem && Manner.Blocks(src, Manner.NoSkill)) return false; // SC_NOCHAT with MANNER_NOSKILL (status.cpp:2199)
         if (target is not null && target != src)
         {
             if (target.IsDead && !s.Inf2.Contains("TargetDead") && s.Id is not (SkillIds.ALL_RESURRECTION or WeddingRingSkills.WE_ONEFOREVER or MinstrelSkills.WM_DEADHILLHERE)) return false;
@@ -891,9 +904,11 @@ public static class UnitSkill
     /// <summary>unit_stop_stepaction (unit.cpp:2848-2866): forget a remembered request.</summary>
     public static void StopStepAction(Unit u)
     {
-        u.StepAction = false;
+        u.StepAction = u.StepActionTried = false;
         u.TargetTo = 0;
         u.StepSkillId = u.StepSkillLv = 0;
+        u.StepTimer?.Cancel();
+        u.StepTimer = null;
     }
 
     public static bool UseId(MapInstance map, Unit src, int targetId, int skillId, int lv, int casttime = -1, bool castcancel = true)
@@ -978,6 +993,7 @@ public static class UnitSkill
         ud.SkillLv = lv;
         if (sd?.SkillState.SkillItem != skillId) Combat.SetAttackDelay(map, src, tick, Combat.DelayEvent.CastBegin); // DELAY_EVENT_CASTBEGIN_ID (none for item skills)
         SetCastDelay(map, src, tick, s.GetCast(lv) != 0 ? casttime : 0);
+        ShowOnCast(map, src, skillId);
         if (casttime > 0)
         {
             ud.CastEnd = tick + casttime;
@@ -987,6 +1003,23 @@ public static class UnitSkill
         else CastEndId(map, src, tick);
         PreventLogout.Touch(src, PreventLogout.Trigger.Skill, data.Battle, map.Now); // unit.cpp:2570-2571
         return true;
+    }
+
+    /// <summary>
+    /// Beginning a skill ends Cloaking and Cloaking Exceed (unless val4&amp;4, a monster's) and New Moon. The skills that keep
+    /// them only do so in unit_skilluse_id2; skillId 0 = a ground skill (unit_skilluse_pos2, no exceptions).
+    /// </summary>
+    // Ported from rathena src/map/unit.cpp:2542-2559, 2729-2747 (commit 1c33058), GPL-3.0
+    private static void ShowOnCast(MapInstance map, Unit src, int skillId)
+    {
+        var sc = src.Sc;
+        if (sc.Empty) return;
+        if (sc.Get(Sc.Cloaking) is { } cloak && (cloak.Val4 & 4) == 0 && skillId is not (SkillIds.AS_CLOAKING or ShadowCrossSkills.SHC_SHADOW_STAB))
+            StatusChange.End(map, src, Sc.Cloaking);
+        else if (sc.Get(GuillotineCrossSc.CloakingExceed) is { } exceed && (exceed.Val4 & 4) == 0
+                 && skillId is not (GuillotineCrossSkills.GC_CLOAKINGEXCEED or ShadowCrossSkills.SHC_SHADOW_STAB or ShadowCrossSkills.SHC_SAVAGE_IMPACT))
+            StatusChange.End(map, src, GuillotineCrossSc.CloakingExceed);
+        else if (sc.Has(StarEmperorSc.NewMoon) && skillId != StarEmperorSkills.SJ_NEWMOONKICK) StatusChange.End(map, src, StarEmperorSc.NewMoon);
     }
 
     /// <summary>unit_skilluse_pos2.</summary>
@@ -1033,6 +1066,7 @@ public static class UnitSkill
         ud.TargetId = 0;
         if (sd?.SkillState.SkillItem != skillId) Combat.SetAttackDelay(map, src, tick, Combat.DelayEvent.CastBegin); // DELAY_EVENT_CASTBEGIN_POS
         SetCastDelay(map, src, tick, s.GetCast(lv) != 0 ? casttime : 0);
+        ShowOnCast(map, src, 0);
         Casting(map, src, null, x, y, skillId, lv, s.GetElement(lv), casttime);
         if (casttime > 0)
         {
@@ -1165,6 +1199,7 @@ public static class UnitSkill
         if (!ok)
         {
             if (!ItemSkillNoDelay(sd, s, ud.SkillLv)) src.CanActTick = tick;
+            if (sd is not null && s.Id == SkillIds.MO_EXTREMITYFIST) MonkSkills.AsuraFailed(map, sd, s, ud.SkillLv, target, tick);
             sd?.SkillState.ClearSkillItem();
         }
         if (src is Mob dmd) MobSkills.CastEndDone(dmd, ok, s.Id); // skill.cpp:5181-5185, 5239: skill_idx = -1
@@ -1362,11 +1397,6 @@ public static class UnitSkill
         {
             if (s.Sc >= 0) StatusChange.End(map, bl, s.Sc);
             Damage(map, src, bl, tick, Combat.StatusOf(src).Amotion, Combat.StatusOf(bl).Dmotion, 0, 1, skillId, lv, (DamageType)s.Hit);
-            return;
-        }
-        if ((flag & 1) == 0 && s.SkillType == 2 && (bl is Mob m && (m.Mode & MobMode.IgnoreMagic) != 0)) // magic vs MD_IGNOREMAGIC
-        {
-            if (src is Player p0) Fail(p0, skillId);
             return;
         }
         if (SkillImpls.Get(skillId) is { } impl) impl.CastEndDamageId(map, src, bl, lv, tick, flag);

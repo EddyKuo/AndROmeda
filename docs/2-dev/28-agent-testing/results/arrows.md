@@ -2,7 +2,7 @@
 
 > 2026-12-26 在測試伺服器（7910，EXP 和掉落都是 ×1）實測，程式是 `agent5/arrows` 分支。
 
-目標是確認弓箭手系會自己學會製作箭矢、會拿戰利品做箭，以及一小時能省多少箭錢。規則見 [265 §5.26](../../26-agent/265-agent-control-files.md#526-itemscraft_arrows用材料做箭)，哪些材料划算見 [12e](../../../1-guide/12-agent-leveling/12e-arrow-crafting.md)。
+目標是確認弓箭手系會自己學會製作箭矢、會拿戰利品做箭，以及一小時能省多少箭錢。規則見 [265 §5.27](../../26-agent/265-agent-control-files.md#527-itemscraft_arrows用材料做箭)，哪些材料划算見 [12e](../../../1-guide/12-agent-leveling/12e-arrow-crafting.md)。
 
 角色的職業、等級、素質、Zeny、裝備和一開始的材料都是直接寫進測試資料庫的。當時電腦很忙，同時還有六隻別的測試角色在跑。
 

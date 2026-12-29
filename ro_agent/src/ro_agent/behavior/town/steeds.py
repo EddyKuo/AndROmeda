@@ -10,7 +10,7 @@ from dataclasses import dataclass
 
 from ro_agent.behavior import mounts
 from ro_agent.behavior.situation import Outcome, Situation
-from ro_agent.behavior.town import goods, rental, travel, warper
+from ro_agent.behavior.town import goods, rental, talk, travel, warper
 from ro_agent.behavior.town.places import Place
 from ro_agent.behavior.town.state import Trip, wings_home
 from ro_agent.engine.types import Unit
@@ -22,11 +22,10 @@ RIDING, CAVALIER, FALCONRY, DRAGON_TRAINING, MADO_LICENCE = 63, 64, 127, 2007, 2
 #: From this level on nobody strikes slower on it than on foot.
 NO_SLOWER = 5
 MOUNTED, CASH, WARG, MADO = "騎乘", "商城坐騎", "騎狼", "魔導機甲"
-# "State" in db/re/skill_db.yml. Those of the falcon also fly by themselves, so to have learned one is enough.
+# "State" in db/re/skill_db.yml.
 SPEAR = frozenset({57})
 BREATH = frozenset({2008, 2009, 5004, 6001})
 MACHINE = frozenset({*range(2256, 2266), *range(2267, 2276), 6002, 6003, 6508})
-FLIGHT = frozenset({129, 381, 5326, 5329, 6520})
 
 
 @dataclass(frozen=True, slots=True)
@@ -113,7 +112,7 @@ def lacks(s: Situation) -> Steed | None:
     job, on = job_tree.of(s.me.job_id), s.me.mounts
     if not s.config.town_service.rent_mount:
         return None
-    if job is None or on is None or CASH in on or s.memory.town.job is not None:
+    if job is None or on is None or s.memory.town.job is not None:
         return None
     if s.memory.quest.job and not s.profile.is_aside(s.memory.quest.job_name):
         # On the way to another job somebody may want us on foot. Those who only want something hunted do not mind.
@@ -121,12 +120,20 @@ def lacks(s: Situation) -> Steed | None:
     steed = next((steed for steed in STEEDS if job.constant in steed.jobs), None)
     if steed is None or _has(s, steed) or rental.put_off(s, steed.rental):
         return None
+    if CASH in on and steed is not FALCON:
+        # A bird flies beside whatever one rides.
+        return None
     levels = {skill.skill_id: skill.level for skill in s.frame.skills if skill.level > 0}
+    if steed is FALCON:
+        # Whoever can keep one has one (owner, 2026-12-28): Blitz Beat is learned right after Falconry.
+        if s.me.falcon is not False or WARG in on or mounts.keeps_no_falcon(s):
+            return None
+        if steed.learned not in levels:
+            s.skip(f"租{steed.rental.thing}", "還沒學馴鷹術，管理員不租", None)
+            return None
+        return steed
     if steed.learned not in levels:
         return None
-    if steed is FALCON:
-        alone = s.me.falcon is False and WARG not in on and not mounts.keeps_no_falcon(s)
-        return steed if alone and FLIGHT & levels.keys() else None
     rules = (*s.config.attack_skills, *s.config.buffs)
     planned = {id_of(s.profile.names, "skill", rule.skill) for rule in rules if rule.skill is not None}
     trained = levels.get(steed.training, 0) >= NO_SLOWER
@@ -136,7 +143,12 @@ def lacks(s: Situation) -> Steed | None:
 def wanted(s: Situation) -> Steed | None:
     """With as much left for potions."""
     steed = lacks(s)
-    return steed if steed is not None and goods.budget(s) >= 2 * steed.rental.fee else None
+    if steed is None:
+        return None
+    if (budget := goods.budget(s)) < (least := 2 * steed.rental.fee):
+        s.skip(f"租{steed.rental.thing}", f"可以花的錢有 {budget:,}，要有 {least:,} 才去", None)
+        return None
+    return steed
 
 
 def due(s: Situation) -> bool:
@@ -156,7 +168,7 @@ def _is_far(steed: Steed) -> bool:
 
 
 def _is_there(s: Situation, steed: Steed) -> bool:
-    return (s.me.map or "").casefold() in (steed.place.map, steed.town)
+    return s.here in (steed.place.map, steed.town)
 
 
 def fetch(s: Situation, trip: Trip) -> Outcome:
@@ -164,7 +176,7 @@ def fetch(s: Situation, trip: Trip) -> Outcome:
     steed = next((steed for steed in STEEDS if job is not None and job.constant in steed.jobs), None)
     if steed is None:
         return None
-    if (closing := travel.close_windows(s)) is not None:
+    if (closing := talk.close_windows(s)) is not None:
         return closing
     label = f"租{steed.rental.thing}"
     if s.memory.town.talk is None or s.memory.town.talk.about != ERRAND:

@@ -13,6 +13,9 @@ import subprocess
 import sys
 import tempfile
 
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "twro_text"))
+import own_names  # noqa: E402
+
 DATAINFO = "data/luafiles514/lua files/datainfo/"
 # Views 1-4 follow roBrowserLegacy src/DB/Items/ShieldTable.js. View 6 is
 # inferred: rathena db/re/item_db_equip.yml gives Mad_Bunny (2189) View 6 and
@@ -178,6 +181,17 @@ def read_skills(args):
     return sorted(skills, key=lambda skill: skill["id"])
 
 
+def name_skills(skills, ours):
+    """Our own Chinese (tools/twro_text/own_names.py) for the skills skillinfolist.lub has no name for: those of
+    monsters, mercenaries and items. A skill that is not in it at all gets an entry with its name only."""
+    known = {skill["id"] for skill in skills}
+    for skill in skills:
+        skill["name"] = own_names.better(skill["name"], ours.get(skill["id"], ("", ""))[1])
+    skills += [dict(id=skill_id, aegis=aegis, name=name) for skill_id, (aegis, name) in ours.items()
+               if skill_id not in known]
+    return sorted(skills, key=lambda skill: skill["id"])
+
+
 STATEICON = "data/luafiles514/lua files/stateicon/"
 
 
@@ -292,6 +306,16 @@ def read_statuses(args):
     statuses += [dict(id=efst, name="", debuff=False, timed=True, description=[], icon=icon)
                  for efst, icon in icons.items() if efst not in named]
     return sorted(statuses, key=lambda status: status["id"])
+
+
+def name_statuses(statuses, ours):
+    """Our own Chinese for the statuses whose title is empty or only "%s". Some of ours are the first line of twRO's
+    own description, which is then not said twice."""
+    for status in statuses:
+        status["name"] = own_names.better(status["name"], ours.get(status["id"]))
+        if status["description"][:1] == [status["name"]]:
+            status["description"] = status["description"][1:]
+    return statuses
 
 
 # Effect rows the client can play (STR and SPR only), and the fields read.
@@ -1459,6 +1483,38 @@ def read_item_info(tool, filename):
         yield item
 
 
+# rathena SubType -> the weapon types of src/map/pc.hpp (enum weapon_type), which are the client's ClassNum.
+WEAPON_VIEWS = {name: number for number, name in enumerate(
+    ("Dagger", "1hSword", "2hSword", "1hSpear", "2hSpear", "1hAxe", "2hAxe", "Mace", "2hMace", "Staff", "Bow",
+     "Knuckle", "Musical", "Whip", "Book", "Katar", "Revolver", "Rifle", "Gatling", "Shotgun", "Grenade", "Huuma",
+     "2hStaff"), 1)}
+
+
+def read_item_views(path):
+    """What a rathena item_db YAML file says an item looks like: a weapon's type, else its View (headgears, garments)."""
+    views, current = {}, None
+    with open(path, encoding="utf-8") as source:
+        for line in source:
+            if match := re.match(r"  - Id: (\d+)", line):
+                current = int(match[1])
+            elif match := re.match(r"    SubType: (\w+)", line):
+                views.setdefault(current, WEAPON_VIEWS.get(match[1], 0))
+            elif match := re.match(r"    View: (\d+)", line):
+                views[current] = int(match[1])
+    return views
+
+
+def name_items(items, ours, views):
+    """Our own Chinese for the items iteminfo_new.lub has no name for. One that is not in it at all gets an entry with
+    its name and, from the server's table, its look; it has no icon, because twRO has none for it."""
+    for item_id, name in ours.items():
+        if item_id in items:
+            items[item_id]["name"] = own_names.better(items[item_id]["name"], name)
+        else:
+            items[item_id] = {"id": item_id, "view": views.get(item_id, 0), "name": name}
+    return items
+
+
 # Non-player actor folders, following roBrowserLegacy
 # src/DB/Jobs/JobClassification.js (ID ranges) and ActorResourcePaths.js
 # getBodyPath (folders). The first folder is roBrowserLegacy's; the others are
@@ -1909,18 +1965,24 @@ def main():
                     locations[item_id] = value
                     if item_id in file_types:
                         types[item_id] = file_types[item_id]
+        views = {}
+        for file in args.item_db:
+            if not file.endswith(".conf"):
+                views = {**read_item_views(file), **views}
+        name_items(items, own_names.own("itemname"), views)
         for item_id, item in items.items():
             if item_id in locations:
                 item["slots"] = item_slots(locations[item_id], types.get(item_id))
         output["items"] = [items[item_id] for item_id in sorted(items)]
         print(f"{len(items)} item IDs with ClassNum", file=sys.stderr)
-    output["skills"] = read_skills(args)
+    output["skills"] = name_skills(read_skills(args), {number: (aegis, name) for number, aegis, name
+                                                     in own_names.rows("skillname")})
     print(f"{len(output['skills'])} skills", file=sys.stderr)
     output["skill_tree"] = read_skill_tree(args)
     print(f"{len(output['skill_tree'])} skill tree layouts", file=sys.stderr)
     output["battlegrounds"] = read_battlegrounds(args)
     print(f"{len(output['battlegrounds'])} battlegrounds", file=sys.stderr)
-    output["statuses"] = read_statuses(args)
+    output["statuses"] = name_statuses(read_statuses(args), own_names.own("statusname"))
     print(f"{len(output['statuses'])} status icons", file=sys.stderr)
     if args.effect_reference:
         skill_effects = read_skill_effects(args.effect_reference / "Skills")

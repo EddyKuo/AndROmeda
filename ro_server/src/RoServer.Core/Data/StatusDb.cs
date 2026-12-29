@@ -2,8 +2,8 @@
 // StatusDatabase::parseBodyNode 15871-16330 (commit 1c33058), GPL-3.0. Names are resolved with
 // the SC_, EFST_, SCS_, SCF_, OPT1_, OPT2_, OPT3_ and OPTION_ enums of rathena's status.hpp.
 // CalcFlags is read but the server recalculates everything on a change (status_calc_bl with all
-// flags), so it is kept only for reference. Not read: Script (scripted statuses), the Skill2/AP
-// lookups.
+// flags), so it is kept only for reference. Script (the bonuses of foods, ATK / MATK potions, event buffs ...) is run by
+// StatusCalcPort. Not read: the Skill2/AP lookups.
 // db/status_disabled.txt and db/import/status_disabled.txt (SCDisabled, status_readdb_status_disabled 15750-15766 and
 // the sv_readdb call in status_readdb 16466; rules47a): the map types a status is removed from and cannot start on
 // (Status/StatusDisabled.cs).
@@ -36,6 +36,8 @@ public sealed class StatusChangeData
     public List<int> EndOnStart { get; } = [];
     public List<int> EndReturn { get; } = [];
     public List<int> EndOnEnd { get; } = [];
+    /// <summary>s_status_change_db::script as an item for StatusCalcPort; null = the status has none.</summary>
+    public ItemData? Script { get; set; }
 }
 
 public sealed class StatusDb
@@ -51,6 +53,7 @@ public sealed class StatusDb
         return _sc.TryGetValue(name, out var v) ? (int)v : -1;
     }
     public int Count => _db.Count;
+    public IEnumerable<StatusChangeData> All => _db.Values;
 
     private readonly Dictionary<int, int> _disabled = new();
 
@@ -113,6 +116,8 @@ public sealed class StatusDb
             List(db, node, "EndOnStart", s.EndOnStart);
             List(db, node, "EndReturn", s.EndReturn);
             List(db, node, "EndOnEnd", s.EndOnEnd);
+            if (Str(node, "Script") is { } script) // status.cpp:16293-16308 (parse_script); an empty one takes it away
+                s.Script = string.IsNullOrWhiteSpace(script) ? null : new ItemData { Id = 0, AegisName = "", Name = "status " + name, Script = script };
         }
         db.LoadDisabled(paths);
         return db;

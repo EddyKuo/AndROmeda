@@ -1,5 +1,7 @@
 #include "windows/shop_enchant_db.hpp"
 
+#include "locale/message_texts.hpp"
+
 #include <fstream>
 #include <sstream>
 
@@ -63,7 +65,7 @@ void ShopEnchantDb::load(const std::filesystem::path& file) {
                 box.no_cards = n(6) != 0;
                 box.text = f.size() > 7 ? unescape(f[7]) : std::string{};
             } else {
-                box.text = f.size() > 5 ? unescape(f[5]) : std::string{};
+                box.text = f.size() > 5 ? message_texts::in_chinese(unescape(f[5])) : std::string{};
             }
         } else if (kind == "lapsys_src") {
             synthesis_[std::uint32_t(n(1))].items.push_back({std::uint32_t(n(2)), std::uint32_t(n(3))});

@@ -35,7 +35,10 @@ from ro_agent.engine.types import (
     PetState,
     Quest,
     QuestObjective,
+    RefineMaterial,
+    RefineState,
     SelfState,
+    ShopCost,
     ShopRow,
     ShopState,
     SkillState,
@@ -69,6 +72,7 @@ SECTIONS: Final[dict[str, str]] = {
     "nav": "read.world",
     "dialog": "act.dialog",
     "shop": "act.shop.*",
+    "refine": "act.refine",
     "storage": "act.storage.*",
 }
 #: Wrong content here leaves no frame to act on.
@@ -273,6 +277,7 @@ class GroundIn(In):
 
 class HazardIn(In):
     skill_id: int | None = None
+    unit_type: int | None = None
     x: int
     y: int
     owner: str | None = None
@@ -298,6 +303,7 @@ class BagIn(In):
     bound: bool | None = None
     favorite: bool | None = None
     grade: int | None = None
+    slots: int | None = None
     # Unix seconds; of a rented thing only.
     expires_at: int | None = None
     ready_at_ms: Ms | None = None
@@ -411,6 +417,13 @@ class DialogIn(In):
     server_options: list[str] | None = None
 
 
+class ShopCostIn(In):
+    item_id: int
+    amount: int
+    name: str | None = None
+    refine: int = 0
+
+
 class ShopRowIn(In):
     item_id: int
     price: int
@@ -418,6 +431,26 @@ class ShopRowIn(In):
     index: int | None = None
     stock: int | None = None
     unit_weight: int | None = None
+    row: int | None = None
+    refine: int | None = None
+    cost: list[ShopCostIn] | None = None
+
+
+class RefineMaterialIn(In):
+    item_id: int
+    name: str | None = None
+    chance: int
+    zeny: int
+
+
+class RefineIn(In):
+    open: bool | None = None
+    revision: int | None = None
+    index: int | None = None
+    item_id: int | None = None
+    cannot_refine: bool | None = None
+    materials: list[RefineMaterialIn] | None = None
+    blessing: int | None = None
 
 
 class ShopIn(In):
@@ -530,6 +563,7 @@ def _assemble(found: Mapping[str, Any], unread: tuple[str, ...], bad: dict[str, 
         else tuple(ChatRoom(r.id, r.title, r.users, r.limit, r.locked) for r in session.rooms),
         "in_room": None if session.rooms is None else session.room is not None,
         "shop": found.get("shop"),
+        "refine": found.get("refine"),
         "storage": storage,
         "has_cart": session.has_cart,
         "cart": found.get("cart"),
@@ -625,9 +659,21 @@ def _ground(data: Data, at: Clocked) -> tuple[GroundItem, ...]:
     return tuple(GroundItem(key=key, cell=(item.x, item.y), **_same(item, "x", "y")) for key, item in seen)
 
 
+# Ground units that two skills have (rathena skill_db.yml, Unit): the game names neither. Safety Wall is the homunculus'
+# Steinwand too, and Fire Wall a thorn wall that burns. For us they do the same.
+SHARED_UNITS = {0x7E: 12, 0x7F: 18}
+
+
 def _hazards(data: Data, at: Clocked) -> tuple[Hazard, ...]:
     seen = ((key, HazardIn.model_validate(record)) for key, record in data.items())
-    return tuple(Hazard(key=key, cell=(one.x, one.y), **_same(one, "x", "y")) for key, one in seen)
+    return tuple(
+        Hazard(
+            key=key,
+            cell=(one.x, one.y),
+            **{**_same(one, "x", "y", "unit_type"), "skill_id": one.skill_id or SHARED_UNITS.get(one.unit_type or 0)},
+        )
+        for key, one in seen
+    )
 
 
 def _bag(data: Data, at: Clocked) -> tuple[BagItem, ...]:
@@ -637,9 +683,9 @@ def _bag(data: Data, at: Clocked) -> tuple[BagItem, ...]:
             **_same(item, "equipped", "ready_at_ms", "equip_slots", "wear_slots", "expires_at"),
             rented=item.expires_at is not None,
             equipped=item.equipped is True,
-            # The game's equipSlots is where it can be worn, its wearSlots where it is.
-            equip_slots=item.wear_slots,
-            wear_slots=item.equip_slots,
+            # The game's wearSlots is where it is worn, its equipSlots where it could be.
+            worn_in=item.wear_slots,
+            fits_in=item.equip_slots,
             ready_at_ms=_when(item.ready_at_ms, at),
         )
         for item in sorted(seen, key=lambda item: item.index)
@@ -730,6 +776,23 @@ def _dialog(data: Data, at: Clocked) -> DialogState:
     )
 
 
+def _refine(data: Data, at: Clocked) -> RefineState:
+    seen = RefineIn.model_validate(data)
+    return RefineState(
+        seen.open is True,
+        seen.revision or 0,
+        seen.index,
+        seen.item_id,
+        seen.cannot_refine is True,
+        tuple(RefineMaterial(**_same(one)) for one in seen.materials or ()),
+        seen.blessing or 0,
+    )
+
+
+def _shop_row(row: ShopRowIn) -> ShopRow:
+    return ShopRow(**_same(row, "cost"), cost=tuple(ShopCost(**_same(one)) for one in row.cost or ()))
+
+
 def _shop(data: Data, at: Clocked) -> ShopState:
     seen = ShopIn.model_validate(data)
     return ShopState(
@@ -737,8 +800,8 @@ def _shop(data: Data, at: Clocked) -> ShopState:
         seen.shop_key,
         seen.revision or 0,
         seen.mode,
-        tuple(ShopRow(**_same(row)) for row in seen.rows or ()),
-        tuple(ShopRow(**_same(row)) for row in seen.sell_rows or ()),
+        tuple(_shop_row(row) for row in seen.rows or ()),
+        tuple(_shop_row(row) for row in seen.sell_rows or ()),
     )
 
 
@@ -764,6 +827,7 @@ _READERS: Final[dict[str, Callable[[Data, Clocked], Any]]] = {
     "nav": _nav,
     "dialog": _dialog,
     "shop": _shop,
+    "refine": _refine,
     "storage": _bag,
 }
 

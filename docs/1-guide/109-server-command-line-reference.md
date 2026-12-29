@@ -137,6 +137,7 @@ $proxy = "$bin/RoServer.Proxy/Release/net10.0/ro_proxy.exe"
 | `MaxGuildStorage` | 600 | 100～32767 | 公會倉庫技能 5 級時的格數 |
 | `MaxFriends` | 40 | 1～200 | 好友人數上限 |
 | `MaxRateCommand` | 1000 | 1～100000 | `@exprate`、`@droprate` 能輸入的最大倍數 |
+| `BattleConf` | 空的 | rAthena `conf/battle/*.conf` 的設定名稱 | 只改這一台的戰鬥設定，蓋過設定檔和 `data/import/conf/`，例如 `"BattleConf": {"mob_count_rate": 300}` 讓野外魔物變三倍（只有一隻的 MVP 和任務怪不變）。啟動時讀一次；名稱打錯會在主控台警告，其他照常 |
 
 ### 3.6 server MCP
 

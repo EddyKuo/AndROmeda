@@ -37,7 +37,6 @@ class RunState(StrEnum):
     READY = "ready"
     RUNNING = "running"
     PAUSED = "paused"
-    RECOVERING = "recovering"
     STOPPING = "stopping"
     FAULTED = "faulted"
 
@@ -211,9 +210,9 @@ class BagItem:
     equipped: bool = False
     # When the item can be used again; None: no known delay.
     ready_at_ms: int | None = None
-    # Bit masks of the places it is worn in and could be worn in.
-    equip_slots: int | None = None
-    wear_slots: int | None = None
+    # Bit masks: the places it is worn in now, and those it could be worn in (wearSlots and equipSlots of the protocol).
+    worn_in: int | None = None
+    fits_in: int | None = None
     identified: bool | None = None
     damaged: bool | None = None
     refine: int | None = None
@@ -225,12 +224,19 @@ class BagItem:
     # Graded or rented: no shop gets it. None: the game did not say.
     grade: int | None = None
     rented: bool | None = None
+    # How many cards it can take in all; those in it are ``cards``. None: the client has no such table.
+    slots: int | None = None
 
     @property
     def has_cards(self) -> bool:
         """What a quest gives may be signed for us, and the name lies where the cards do. Seen live: an Oboro put the
         weapon of its new job into the storage, and went on with the knife of the ninjas."""
         return any(self.cards or ()) and (self.cards or ())[0] != SIGNED
+
+    def args(self, amount: int | None = None) -> dict[str, JsonValue]:
+        """For an operation on this very stack. The game refuses it when something else has come to lie there."""
+        found: dict[str, JsonValue] = {"index": self.index, "item_id": self.item_id, "fingerprint": self.fingerprint}
+        return found if amount is None else {**found, "amount": amount}
 
 
 class SkillTarget(StrEnum):
@@ -392,6 +398,17 @@ class ChatRoom:
 
 
 @dataclass(frozen=True, slots=True)
+class ShopCost:
+    """What a barter shop wants for one piece of a row, beside the Zeny."""
+
+    item_id: int
+    amount: int
+    name: str | None = None
+    # At least this level. 0: any, or just +0 - the server's packet does not tell the two apart.
+    refine: int = 0
+
+
+@dataclass(frozen=True, slots=True)
 class ShopRow:
     item_id: int
     price: int
@@ -401,6 +418,10 @@ class ShopRow:
     stock: int | None = None
     # Of a buying list, in 0.1: the bag tells it only of what is there already.
     unit_weight: int | None = None
+    # Only of a barter shop: the number of the row, how far the thing is refined, and what it costs beside ``price``.
+    row: int | None = None
+    refine: int | None = None
+    cost: tuple[ShopCost, ...] = ()
 
 
 @dataclass(frozen=True, slots=True)
@@ -408,7 +429,7 @@ class ShopState:
     open: bool = False
     shop_key: str | None = None
     revision: int = 0
-    # choose, buy, sell
+    # choose, buy, sell, barter
     mode: str | None = None
     rows: tuple[ShopRow, ...] = ()
     sell_rows: tuple[ShopRow, ...] = ()
@@ -422,6 +443,33 @@ class StorageState:
     used: int | None = None
     max: int | None = None
     items: tuple[BagItem, ...] = ()
+
+
+@dataclass(frozen=True, slots=True)
+class RefineMaterial:
+    item_id: int
+    # The fee of one try.
+    zeny: int
+    # Per cent, as the server tells it.
+    chance: int
+    name: str | None = None
+
+
+@dataclass(frozen=True, slots=True)
+class RefineState:
+    """The refining window of an NPC. What a failure does is not told by the server: rAthena db/re/refine.yml."""
+
+    open: bool = False
+    # Goes up with each list of materials: after ``refine_put``, and after each try that has left the thing whole.
+    revision: int = 0
+    # The thing that lies in it; None: nothing yet, or it broke.
+    index: int | None = None
+    item_id: int | None = None
+    # The server has no materials for it: at the end of its way, or not to be refined at all.
+    cannot_refine: bool = False
+    materials: tuple[RefineMaterial, ...] = ()
+    # Blacksmith Blessings (6635) that one safe try takes; 0: it cannot be made safe at this level.
+    blessing: int = 0
 
 
 @dataclass(frozen=True, slots=True)
@@ -484,6 +532,10 @@ class ActionKind(StrEnum):
     PICK_CANCEL = "pick_cancel"
     MAKE = "make"
     MAKE_CANCEL = "make_cancel"
+    REFINE_PUT = "refine_put"
+    REFINE_DO = "refine_do"
+    REFINE_CLOSE = "refine_close"
+    CARD_INSERT = "card_insert"
     TELEPORT = "teleport"
     RESPAWN = "respawn"
     NAVIGATE = "navigate"
@@ -505,6 +557,7 @@ class ActionKind(StrEnum):
     SHOP_BUY = "shop_buy"
     SHOP_SELL = "shop_sell"
     SHOP_CLOSE = "shop_close"
+    BARTER_BUY = "barter_buy"
     REPAIR = "repair"
     STORAGE_PUT = "storage_put"
     STORAGE_TAKE = "storage_take"
@@ -566,6 +619,9 @@ class Ticket:
     updated_ms: int = 0
     expires_ms: int | None = None
     reason: str | None = None
+    # What came of it, as the game tells it with the end of some kinds (266 §15): {"result": "broken", "spent": 2000}.
+    # Empty: nothing told, an older client too.
+    result: dict[str, JsonValue] = field(default_factory=dict)
 
     @property
     def open(self) -> bool:
@@ -608,10 +664,12 @@ class Frame:
     # login or map; None: a source without scenes, taken as map.
     scene: str | None = None
     login: LoginState | None = None
-    # npc_dialog, shop, storage, trade, item_pick, make_list, other
+    # npc_dialog, shop, storage, trade, item_pick, make_list, refine, other
     blocking_window: str | None = None
     item_pick: ItemPick | None = None
     make_list: MakeList | None = None
+    # None too with a client from before 2026-12-29.
+    refine: RefineState | None = None
     hazards: tuple[Hazard, ...] | None = None
     party: tuple[PartyMember, ...] | None = None
     party_info: PartyInfo | None = None
@@ -681,6 +739,8 @@ class Skipped:
     label: str
     reason: str
     source: SourceRef | None = None
+    # Nothing changes until the player does something: said in the log too, and in the window in the game.
+    loud: bool = False
 
 
 @dataclass(frozen=True, slots=True)
@@ -697,3 +757,5 @@ class Decision:
     halt: str | None = None
     # Go on with this profile: the character has become what it was made for (job_change.then).
     profile: str | None = None
+    # Operations whose end nobody can tell any more, and whether the game shows that they went through.
+    settled: tuple[tuple[str, bool], ...] = ()

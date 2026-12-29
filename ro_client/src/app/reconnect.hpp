@@ -59,7 +59,7 @@ public:
     // Disconnected: waiting for, or running, a try, or given up.
     [[nodiscard]] bool active() const { return state_ != State::idle && state_ != State::entering; }
     [[nodiscard]] bool gave_up() const { return state_ == State::gave_up; }
-    [[nodiscard]] const std::string& reason() const { return reason_; }
+    [[nodiscard]] std::string reason() const; // in Chinese (network_text.hpp)
     // One line for the banner: "第 2/6 次重試，5 秒後" and the like.
     [[nodiscard]] std::string progress() const;
     // The PIN the char server accepted, reused for the next try.

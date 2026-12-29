@@ -14,6 +14,8 @@ namespace ro {
 
 // Resolve names referenced inside legacy assets to normalized VFS paths.
 [[nodiscard]] std::string decode_legacy_path(std::string_view cp949_path);
+// CP949 as UTF-8, or nothing when the bytes are not valid CP949.
+[[nodiscard]] std::optional<std::string> cp949_to_utf8(std::string_view cp949);
 
 class GrfArchive {
 public:

@@ -2,10 +2,12 @@
 // Moved out of main.cpp run() (refactor stages A and D).
 #include "app/client_app.hpp"
 #include "app/client_game_api.hpp"
+#include "locale/fallback_names.hpp"
 #include "windows/item_source.hpp" // shoptip56
 #include "app/hd_pack.hpp"
 #include "app/frame_step.hpp"
 #include "ui/window_chrome.hpp" // glow-styles
+#include "ro/data_files.hpp"
 
 #include <algorithm>
 #include <set>
@@ -165,8 +167,31 @@ void ClientApp::forget_units() {
     func_effects.body().forget(gone);
 }
 
+void ClientApp::give_twro_text() {
+    if (!online || online->twro_text || options.appearance.empty()) return;
+    if (!twro_loaded) {
+        // twro_text.tsv beside appearance_db.json (tools/twro_text/build_twro_text.py).
+        const auto file = table_file(options, "twro_text.tsv");
+        twro_loaded = twro_text.load(file);
+        if (*twro_loaded) {
+            // What stays English, gathered while playing (342-twro-text-all.md §8).
+            twro_text.set_missing_log(ro::data::log_file(file, "twro_text_missing.tsv"));
+            std::cerr << "twro_text.tsv: " << twro_text.monsters() << " monsters, " << twro_text.npcs() << " NPCs, "
+                      << twro_text.dialogue_rows() << " dialogue rows\n";
+        }
+    }
+    if (!*twro_loaded) return;
+    online->set_twro_text(twro_text, world);
+    npc_window.translate = &twro_text;
+    npc_window.item_name = [this](std::uint32_t id) {
+        return online && online->window_data.item_name ? online->window_data.item_name(id) : std::string{};
+    };
+}
+
 void ClientApp::update_online() {
     if (online) {
+        // Not at the first draw: the message of the day comes with the first packets.
+        give_twro_text();
         online->update(world, hero, [&](const std::string& name) {
             enter(world, files, name);
             last = SDL_GetTicksNS(); // review client#11: loading the map is not one time step
@@ -271,7 +296,7 @@ void ClientApp::update_online() {
                 item.doll = item_sprites.get(*db, files, item_id);
                 if (const auto info = db->item_appearance(item_id)) item.name = info->display_name;
             }
-            if (item.name.empty()) item.name = "item " + std::to_string(item_id);
+            if (item.name.empty()) item.name = fallback_names::item(item_id);
             online->item_names[item_id] = item.name;
             if (options.trace) {
                 std::cerr << "item " << id << " (" << item_id << " " << item.name << ") at (" << item.info.at.x
@@ -287,7 +312,7 @@ void ClientApp::update_online() {
                 if (const auto info = db ? db->item_appearance(item.item_id) : std::nullopt) {
                     entry.name = info->display_name;
                 }
-                if (entry.name.empty()) entry.name = "item " + std::to_string(item.item_id);
+                if (entry.name.empty()) entry.name = fallback_names::item(item.item_id);
                 online->item_names[item.item_id] = entry.name;
                 entries.push_back(std::move(entry));
             }
@@ -643,7 +668,7 @@ void ClientApp::update_online() {
                 if (const auto info = db ? db->item_appearance(item.item_id) : std::nullopt) {
                     entry.name = info->display_name;
                 }
-                if (entry.name.empty()) entry.name = "item " + std::to_string(item.item_id);
+                if (entry.name.empty()) entry.name = fallback_names::item(item.item_id);
                 entries.push_back(std::move(entry));
             }
             storage_window.set_entries(std::move(entries));
@@ -700,7 +725,7 @@ void ClientApp::update_online() {
                 if (const auto info = db ? db->item_appearance(item.item_id) : std::nullopt) {
                     entry.name = info->display_name;
                 }
-                if (entry.name.empty()) entry.name = "item " + std::to_string(item.item_id);
+                if (entry.name.empty()) entry.name = fallback_names::item(item.item_id);
                 entries.push_back(std::move(entry));
             }
             cart_window.set_entries(std::move(entries));
@@ -783,7 +808,7 @@ void ClientApp::update_online() {
         const auto item_name = [&](std::uint32_t item_id) {
             std::string name;
             if (const auto info = db ? db->item_appearance(item_id) : std::nullopt) name = info->display_name;
-            return name.empty() ? "item " + std::to_string(item_id) : name;
+            return name.empty() ? fallback_names::item(item_id) : name;
         };
         // shoptip56: what the item tooltip shows of a bag or cart item in a shop row.
         const auto with_item = [](ShopWindow::Row row, const ro::protocol::InventoryItem& item) {
@@ -1434,7 +1459,7 @@ void ClientApp::update_title() {
         // Map, cell, FPS and status are on screen now (SessionHud);
         // the title only names the client and the character or map.
         fps_shown = frames * 1000.0 / title_timer;
-        const auto title = "ro_client - " + (online ? ro::protocol::display_name(online->ticket().character.name)
+        const auto title = "仙境傳說 - " + (online ? ro::protocol::display_name(online->ticket().character.name)
                                                     : world.name);
         if (title != SDL_GetWindowTitle(window)) SDL_SetWindowTitle(window, title.c_str());
         title_timer = 0;

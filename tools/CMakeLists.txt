@@ -42,11 +42,20 @@ if(Python3_Interpreter_FOUND AND BUILD_TESTING)
              COMMAND ${Python3_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/testing/test_agent_stalls.py)
     add_test(NAME ro_agent_trips_selftest
              COMMAND ${Python3_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/testing/test_agent_trips.py)
+    # Two of its tests are skipped without PyYAML.
+    add_test(NAME ro_agent_stays_selftest
+             COMMAND ${Python3_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/testing/test_agent_stays.py)
     add_test(NAME ro_datagen_parsers_selftest
              COMMAND ${Python3_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/testing/test_datagen_parsers.py)
     # minimap-markers: the NPC / warp list from the NPC scripts (tools/datagen/build_map_npcs.py).
     add_test(NAME ro_build_map_npcs_selftest
              COMMAND ${Python3_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/testing/test_build_map_npcs.py)
+    # Our own Chinese names where twRO has none (tools/twro_text/own_names.py).
+    add_test(NAME ro_own_names_selftest
+             COMMAND ${Python3_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/testing/test_own_names.py)
+    # Descriptions made from the scripts of the server (tools/twro_text/item_texts.py).
+    add_test(NAME ro_item_texts_selftest
+             COMMAND ${Python3_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/testing/test_item_texts.py)
     add_test(NAME ro_build_tables_selftest
              COMMAND ${Python3_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/testing/test_build_tables.py)
     if(EXISTS ${CMAKE_CURRENT_SOURCE_DIR}/release/test_tidy_dist.py) # not in the public source
@@ -61,6 +70,28 @@ if(Python3_Interpreter_FOUND AND BUILD_TESTING)
     set_tests_properties(ro_build_hd_pack_selftest PROPERTIES SKIP_RETURN_CODE 77)
     add_test(NAME ro_render_no_send
              COMMAND ${Python3_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/testing/check_render_no_send.py ${PROJECT_SOURCE_DIR})
+    # No English on the screen of the client (docs/3-features/34-text/344-client-text.md).
+    add_test(NAME ro_client_text
+             COMMAND ${Python3_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/testing/client_text_scan.py ${PROJECT_SOURCE_DIR})
+    add_test(NAME ro_client_text_selftest
+             COMMAND ${Python3_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/testing/test_client_text_scan.py)
+    # The server speaks English and the client translates: each of its texts has a row.
+    add_test(NAME ro_server_text
+             COMMAND ${Python3_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/twro_text/server_text_scan.py)
+    # {*}, colours, tags with their <INFO>, no Chinese answer for two English ones.
+    add_test(NAME ro_text_tables
+             COMMAND ${Python3_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/twro_text/twro_text_check.py
+                     ${CMAKE_CURRENT_SOURCE_DIR}/twro_text/tables)
+    add_test(NAME ro_server_text_selftest
+             COMMAND ${Python3_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/twro_text/test_server_text_scan.py)
+    add_test(NAME ro_text_check_selftest
+             COMMAND ${Python3_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/twro_text/test_twro_text_check.py)
+    add_test(NAME ro_script_text_selftest
+             COMMAND ${Python3_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/twro_text/test_script_text.py)
+    add_test(NAME ro_npc_plates_selftest
+             COMMAND ${Python3_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/twro_text/test_npc_plates.py)
+    add_test(NAME ro_text_parts_selftest
+             COMMAND ${Python3_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/twro_text/test_twro_text_parts.py)
 endif()
 
 if(NOT RO_BUILD_LUB_TOOLS)

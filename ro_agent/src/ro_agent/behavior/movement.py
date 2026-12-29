@@ -7,17 +7,21 @@ shorter step is tried, the next waypoint, and in the end the run pauses.
 from __future__ import annotations
 
 from collections.abc import Sequence
+from dataclasses import replace
 
 from ro_agent.behavior import close_up
-from ro_agent.behavior.memory import GIVE_UP_MS, STEP_SIZES, near
+from ro_agent.behavior.memory import GIVE_UP_MS, STEP_SIZES, Memory, near
 from ro_agent.behavior.monsters import Assessed, in_avoid_zone, on_lock_map, outside_area, rally_cell
 from ro_agent.behavior.sights import on_the_way_back
 from ro_agent.behavior.situation import Halt, Hold, Outcome, Situation
 from ro_agent.behavior.town import departure
 from ro_agent.behavior.town.places import Place
 from ro_agent.behavior.town.state import place_of
-from ro_agent.engine.types import ActionKind, Cell, Intent, Priority, SourceRef
+from ro_agent.engine.types import NO_WAY, ActionKind, Cell, Intent, Priority, SourceRef
+from ro_agent.rules import pits
+from ro_agent.rules.blasts import FULL_SIGHT
 from ro_agent.rules.geometry import beyond, in_polygon, line, square_distance, towards
+from ro_agent.rules.one_a_blow import ONE_A_BLOW
 
 # Waypoints given up in a row before the run pauses: "at most two new plans" (263 §10).
 MAX_FAILURES = 2
@@ -45,9 +49,17 @@ LONG_STEP, LONG_WAY = 40, 60
 NEXT_CELLS = 4
 # How long to stay with a monster until the game can tell whether somebody else fights it; it needs 1.5 s.
 UNSURE_MS = 2_000
+# For so long we try to come near to one of those that a quest wants, before we fly on.
+NEARER_MS = 8_000
 # Without a round: how far each walk goes, the farthest first, and how many places are kept in mind.
 ROAM_CELLS = (32, 20, 10)
 ROAMED = 24
+
+
+# So far from a boss we are not to meet it is not to be seen any more, and one cell is left for its next step.
+CLEAR_CELLS = FULL_SIGHT + 1
+# So many ways out of its sight may be refused in a row, then we wait before the next ones.
+MAX_TURNS, TURN_AGAIN_MS = 12, 10_000
 
 
 # A portal takes who comes this near its middle: most are 3 to 5 cells wide. Of the wider ones
@@ -83,15 +95,20 @@ def walk(
         if heading == step or (nearer and not ending and s.memory.patrol.stalled_ms <= going.created_ms):
             return Hold(f"{label}：正在走向 {text(heading)}")
     args = {"x": step[0], "y": step[1]} | ({} if max_steps is None else {"max_steps": max_steps})
-    return s.intent(ActionKind.MOVE_TO, args, priority, label, reason, source)
+    return s.once_sent(s.intent(ActionKind.MOVE_TO, args, priority, label, reason, source), _walks_on)
 
 
-def on_the_way(s: Situation, out: Outcome) -> Outcome:
-    """While walking away there is nothing to do but take potions: the hold comes after those."""
-    if isinstance(out, Hold):
-        s.retreat = out
-        return None
-    return out
+def _walks_on(memory: Memory) -> None:
+    memory.walks_up = False
+
+
+def _walks_up(memory: Memory) -> None:
+    memory.walks_up = True
+
+
+def on_the_way(out: Outcome) -> Outcome:
+    """While we get away there is time for a potion."""
+    return replace(out, yields=True) if isinstance(out, Hold) else out
 
 
 def stand_up(s: Situation, why: str, priority: Priority) -> Outcome:
@@ -102,8 +119,9 @@ def stand_up(s: Situation, why: str, priority: Priority) -> Outcome:
     return s.intent(ActionKind.SET_SITTING, {"sitting": False}, priority, "起身", why, s.where("sit_auto"))
 
 
-def leave(s: Situation, code: str, why: str) -> Outcome:
-    """Go to the retreat point; without one, or once there, hand over to the player.
+def leave(s: Situation, code: str, why: str, armed: bool = True) -> Outcome:
+    """Go to the retreat point; without one, or once there, hand over to the player, but not while something is at us
+    that we can hit (``armed``).
 
     A boss fight has a rally point instead, where the party gathers for the next try; only so many times.
     """
@@ -111,19 +129,20 @@ def leave(s: Situation, code: str, why: str) -> Outcome:
         return home
     rally = rally_cell(s.me.map, s.profile)
     point = rally or s.config.lock_map.retreat_point
+    strikes = armed and bool(s.attackers)
     if point is None:
-        if s.attackers:
+        if strikes:
             return _hit_back(s, why)
         return Halt(code, f"{why}；沒有設定撤退點，暫停交給玩家")
     if not on_lock_map(s.me.map, s.profile):
         why = f"{why}；不在練功地圖，撤退點用不上"
-        return _hit_back(s, why) if s.attackers else Halt(code, why)
+        return _hit_back(s, why) if strikes else Halt(code, why)
     goal = (point[0], point[1])
     name, key = ("集合點", ("encounter", "rally_point")) if rally else ("撤退點", ("lock_map", "retreat_point"))
     if near(s.me.cell, goal, 2):
         if rally:
-            return _regroup(s, code, why)
-        return _hit_back(s, why) if s.attackers else Halt(code, f"{why}；已在{name}")
+            return _regroup(s, code, why, strikes)
+        return _hit_back(s, why) if strikes else Halt(code, f"{why}；已在{name}")
     s.memory.regroup_ms = None
     label, source = f"撤退到{name} {text(goal)}" if rally else f"撤退到 {text(goal)}", s.where(*key)
     # No time to try every shorter step at a wall.
@@ -132,18 +151,91 @@ def leave(s: Situation, code: str, why: str) -> Outcome:
     return led or walk(s, goal, Priority.DANGER, label, why, source)
 
 
+def is_retreat_clear(s: Situation, seen: Sequence[Assessed]) -> bool:
+    """The retreat point is no place to go to while they can see it, nor when the way there leads nearer to them. Seen
+    live: three cells away from such a point it was led back to it, again and again."""
+    point, me = s.config.lock_map.retreat_point, s.me.cell
+    if point is None or me is None:
+        return True
+    goal, now = (point[0], point[1]), _apart(me, seen)
+    return _apart(goal, seen) >= CLEAR_CELLS and all(_apart(cell, seen) >= now for cell in line(me, goal))
+
+
+def out_of_sight(s: Situation, seen: Sequence[Assessed], why: str, source: SourceRef | None) -> Outcome:
+    """On foot away from what we are not to meet, until it is not to be seen any more. None: there is no way that leads
+    farther from it. Where it stood is kept clear of for a while (``_is_nearer``), or the round would lead us back."""
+    me, memory = s.me.cell, s.memory.patrol
+    if me is None:
+        return None
+    for one in seen:
+        s.memory.shunned[one.unit.key] = one.unit.cell, s.now
+    goal = memory.away
+    refused = goal is not None and s.memory.why_suspended(f"cell:{goal[0]}:{goal[1]}") is not None
+    if goal is not None and (refused or memory.shrink or memory.failures):
+        # Another way is tried, not a shorter step on the same one.
+        memory.walls = [*memory.walls, goal][-2 * ROAMED :]
+        memory.shrink = memory.failures = 0
+        memory.turned += 1
+        goal = None
+        if memory.turned >= MAX_TURNS:
+            memory.turned = 0
+            s.memory.suspend("away", s.now + TURN_AGAIN_MS, "四周都走不過去")
+    if goal is None or near(me, goal, 0) or not _leads_away(s, me, goal, seen):
+        goal = _way_from(s, me, seen)
+    memory.away = goal
+    closed = "沒有離牠更遠的路" if goal is None else s.memory.why_suspended("away")
+    if goal is None or closed is not None:
+        s.skip("走出視野", closed or "", source)
+        return None
+    far = square_distance(me, goal)
+    out = walk(
+        s, goal, Priority.DANGER, f"走出{seen[0].label}的視野，到 {text(goal)}", why, source, far, far + far // 2 + 2
+    )
+    return None if isinstance(out, Halt) else out
+
+
+def _way_from(s: Situation, me: Cell, seen: Sequence[Assessed]) -> Cell | None:
+    """The cell farthest from all of them, of those around us that may be walked to without coming nearer."""
+    walls = s.memory.patrol.walls
+    for wary, far in [(w, far) for w in (True, False) for far in STEP_SIZES]:
+        cells = [
+            cell
+            for dx in (-1, -0.5, 0, 0.5, 1)
+            for dy in (-1, -0.5, 0, 0.5, 1)
+            if max(abs(dx), abs(dy)) == 1
+            and min(cell := (me[0] + int(dx * far), me[1] + int(dy * far))) > 0
+            and s.memory.why_suspended(f"cell:{cell[0]}:{cell[1]}") is None
+            and not (wary and any(square_distance(cell, wall) <= far // 2 for wall in walls))
+            and _leads_away(s, me, cell, seen)
+        ]
+        if cells:
+            return max(cells, key=lambda c: (_apart(c, seen), c))
+    return None
+
+
+def _apart(cell: Cell, seen: Sequence[Assessed]) -> int:
+    return min(square_distance(cell, one.unit.cell) for one in seen)
+
+
+def _leads_away(s: Situation, me: Cell, goal: Cell, seen: Sequence[Assessed]) -> bool:
+    now = _apart(me, seen)
+    if _apart(goal, seen) <= now or any(_apart(cell, seen) < now for cell in line(me, goal)):
+        return False
+    return not (_on_portal(s, goal) or is_barred(s, goal) or _crosses(s, goal))
+
+
 def _hit_back(s: Situation, why: str) -> Outcome:
     """To hand over now would leave the character standing there to be beaten. It fights until nothing is at us."""
     s.skip("暫停", f"{why}；沒有更安全的地方，正被攻擊，先還手")
     return None
 
 
-def _regroup(s: Situation, code: str, why: str) -> Outcome:
+def _regroup(s: Situation, code: str, why: str, strikes: bool) -> Outcome:
     memory = s.memory
     if code == "danger" and not any(near(s.me.cell, m.unit.cell, CASTER_CELLS) for m in s.attackers):
         # A cast is over in a moment, however many there are, and who casts it over there does not hit us here.
         return Hold(f"在集合點重整：{why}")
-    if s.attackers:
+    if strikes:
         if code == "healer_dead":
             # Without a healer we keep out of the fight, but we do hit back.
             return None
@@ -167,24 +259,24 @@ def close_in(s: Situation, target: Assessed, reach: int | None = None) -> Outcom
         return Hold("自己的位置未知，先不移動")
     wanted = min(s.config.combat.preferred_distance, reach or s.config.combat.preferred_distance)
     apart = square_distance(s.me.cell, target.unit.cell)
-    if s.memory.patrol.failures or s.memory.stands_still(target.unit.key, s.me.cell, s.now):
-        # Every way there was tried: it is this one that cannot be reached, not we who are stuck.
+    approach = s.memory.approach_to(target.unit.key, s.me.cell, s.now)
+    if approach.leads_nowhere(s.now):
         why = "走不到，先放棄"
         s.skip(target.label, why, s.where("lock_map", "max_chase_cells"))
         s.memory.suspend(f"unit:{target.unit.key}", s.now + GIVE_UP_MS, why)
-        s.memory.patrol.failures = s.memory.patrol.shrink = 0
+        s.memory.approach = None
         return None
-    goal, stride = towards(s.me.cell, target.unit.cell, max(1, apart - wanted)), None
-    if s.memory.patrol.shrink:
+    goal = towards(s.me.cell, target.unit.cell, max(1, apart - wanted))
+    if approach.refused:
         # The cell in a straight line may be a tree. The one it stands on can be walked on for sure.
-        goal, stride = target.unit.cell, STEP_SIZES[0]
+        goal = target.unit.cell
     if no_way(s, target, goal):
         return None
     reason = f"距離 {apart} 格，走到 {wanted} 格內"
     source = s.where("combat", "preferred_distance")
     # A monster behind a wall is not worth the long way round: that leads out of the hunting ground and back.
     most = round_about(s, apart)
-    return walk(s, goal, Priority.COMBAT, f"接近{target.label}", reason, source, stride, most)
+    return _walk_up(s, goal, f"接近{target.label}", reason, source, most)
 
 
 def round_about(s: Situation, apart: int = 0) -> int:
@@ -207,18 +299,27 @@ def round_the_wall(s: Situation, target: Assessed) -> Outcome:
     """
     if s.me.cell is None:
         return Hold("自己的位置未知，先不移動")
-    if s.memory.patrol.failures or s.memory.stands_still(target.unit.key, s.me.cell, s.now):
+    approach = s.memory.approach_to(target.unit.key, s.me.cell, s.now)
+    if approach.leads_nowhere(s.now):
         why = "隔著牆，走不過去，先放棄"
         s.skip(target.label, why, s.where("lock_map", "max_chase_cells"))
         s.memory.suspend(f"unit:{target.unit.key}", s.now + GIVE_UP_MS, why)
-        s.memory.patrol.failures = s.memory.patrol.shrink = 0
+        s.memory.approach = None
         return None
     goal = target.unit.cell
     if no_way(s, target, goal):
         return None
     most = round_about(s, square_distance(s.me.cell, goal))
     source = s.where("lock_map", "check_line_of_sight")
-    return walk(s, goal, Priority.COMBAT, f"接近{target.label}", "隔著牆，繞過去打", source, STEP_SIZES[0], most)
+    return _walk_up(s, goal, f"接近{target.label}", "隔著牆，繞過去打", source, most)
+
+
+def _walk_up(s: Situation, goal: Cell, label: str, reason: str, source: SourceRef | None, most: int) -> Outcome:
+    """That the round could not go on says nothing about the way to this monster. Seen in a pit without a way out: nine
+    of eleven monsters on open ground were given up the moment they came into sight."""
+    s.memory.patrol.failures = s.memory.patrol.shrink = 0
+    out = walk(s, goal, Priority.COMBAT, label, reason, source, max_steps=most)
+    return s.once_sent(out, _walks_up) if isinstance(out, Intent) and out.kind is ActionKind.MOVE_TO else out
 
 
 def no_way(s: Situation, target: Assessed, goal: Cell) -> bool:
@@ -230,6 +331,8 @@ def no_way(s: Situation, target: Assessed, goal: Cell) -> bool:
         why, left_out = "走過去會進到詠唱的落點" if landing else "走過去會穿過地面危險區", ZONE_MS
         if s.portals and not _crosses(s, goal, portals=False):
             why = "走過去會踩到傳點"
+        elif s.me.cell is not None and any(_is_nearer(s, s.me.cell, cell) for cell in line(s.me.cell, goal)):
+            why = "走過去會被要避開的王看到"
     else:
         why, left_out = "走過去會穿過禁入區", NO_WAY_MS
     s.skip(target.label, why, s.where("lock_map", "avoid_zones"))
@@ -244,11 +347,16 @@ def step_back(s: Situation, target: Assessed) -> Outcome:
     me = s.me.cell
     if limit == 0 or me is None or s.hand_to_hand:
         return None
+    if s.sheltered:
+        s.skip("拉開距離", "站在暗之障壁裡，近的打不到", s.where("combat", "kite_when_closer_than"))
+        return None
     wanted = max(limit, s.config.combat.preferred_distance)
     after_us = [
         m
         for m in s.monsters
         if (m.unit.key in s.on_us or m is target) and m.unit.hp != 0 and not s.memory.as_good_as_dead(m.unit)
+        # A herb does nothing to us. Seen live: ten seconds of a blow and a walk away, a blow and a walk away.
+        if m.unit.class_id not in ONE_A_BLOW
     ]
     going = s.waiting(ActionKind.MOVE_TO)
     if (
@@ -303,11 +411,16 @@ def step_back(s: Situation, target: Assessed) -> Outcome:
         return None
     reason = f"{close[0].label}在 {nearest} 格內，少於 {limit} 格"
     out = walk(s, best, Priority.COMBAT, "拉開距離", reason, source)
-    if isinstance(out, Intent):
-        s.memory.stepped_from = {m.unit.key: s.now for m in close}
-        s.memory.retreat = (out.args["x"], out.args["y"]) if out.kind is ActionKind.MOVE_TO else None
-    # Being stuck while stepping back is no reason to stop: fight where we stand.
-    return None if isinstance(out, Halt) else out
+    if not isinstance(out, Intent):
+        # Being stuck while stepping back is no reason to stop: fight where we stand.
+        return None if isinstance(out, Halt) else out
+    left = {m.unit.key: (s.now, me) for m in close}
+    leads_to = (out.args["x"], out.args["y"]) if out.kind is ActionKind.MOVE_TO else None
+
+    def steps_back(memory: Memory) -> None:
+        memory.stepped_from, memory.retreat = left, leads_to
+
+    return s.once_sent(out, steps_back)
 
 
 def off_its_cell(s: Situation, target: Assessed) -> Outcome:
@@ -333,10 +446,11 @@ def off_its_cell(s: Situation, target: Assessed) -> Outcome:
         return None
     # The terrain is not known: another one of them each time, and plain blows in between.
     cell = cells[s.now // ASIDE_MS % len(cells)]
-    s.memory.suspend("aside", s.now + ASIDE_MS, "剛讓開過")
+    until = s.now + ASIDE_MS
     args = {"x": cell[0], "y": cell[1]}
     reason = f"{f'和{target.label}站在同一格' if me == its else f'{target.label}背後沒有空位'}，技能放不出來"
-    return s.intent(ActionKind.MOVE_TO, args, Priority.COMBAT, "讓開一格", reason, None)
+    out = s.intent(ActionKind.MOVE_TO, args, Priority.COMBAT, "讓開一格", reason, None)
+    return s.once_sent(out, lambda memory: memory.suspend("aside", until, "剛讓開過"))
 
 
 def _inside(polygon: Sequence[Sequence[int]]) -> list[Cell]:
@@ -388,7 +502,7 @@ def patrol(s: Situation) -> Outcome:
         elif is_barred(s, goal) or _crosses(s, goal, portals=turn < len(points)):
             s.skip(
                 f"路點 {number + 1}",
-                "在禁入區或地面危險區內，或路上會穿過（包括傳點）",
+                "在禁入區、地面危險區或要避開的王附近，或路上會穿過（包括傳點）",
                 s.where("lock_map", "avoid_zones"),
             )
         else:
@@ -422,6 +536,8 @@ def _open_ground(s: Situation, me: Cell) -> bool:
     if s.hazards or s.zones or any(square_distance(me, portal) <= LONG_STEP + PORTAL_CELLS for portal in s.portals):
         return False
     zones = s.config.lock_map.avoid_zones
+    if pits.is_near(s.here, me, LONG_STEP):
+        return False
     return not any(square_distance(me, (z.center[0], z.center[1])) <= LONG_STEP + z.radius for z in zones)
 
 
@@ -494,11 +610,35 @@ def wait_for_one(s: Situation) -> Outcome:
     return Hold(why) if isinstance(out, Halt) else out
 
 
+def up_to_the_sought(s: Situation) -> Outcome:
+    """One of the few that a quest wants is in sight, but too far for a clear line to it. Seen live: a high wizard came
+    down 14 cells from a naga, walked past it for a moment and flew on, and had paid six wings to find it."""
+    sought, given_up = s.memory.quest.sought, s.memory.given_up()
+    if not sought or s.me.cell is None or s.me.sitting or s.memory.patrol.shrink or s.memory.patrol.failures:
+        return None
+    near = []
+    for m in s.monsters:
+        unit = m.unit
+        if unit.class_id not in sought or m.wanted or m.distance == NO_WAY or unit.engaged_by_others:
+            continue
+        if unit.key not in given_up and s.now - s.memory.unsure.setdefault(unit.key, s.now) < NEARER_MS:
+            near.append(m)
+    if not near:
+        return None
+    best = min(near, key=lambda m: (m.distance or 0, m.unit.key))
+    apart, wanted = square_distance(s.me.cell, best.unit.cell), s.config.combat.preferred_distance
+    why = f"轉職要找的，還隔 {apart} 格"
+    goal = towards(s.me.cell, best.unit.cell, max(1, apart - wanted))
+    if crosses_avoid_zone(s, goal):
+        return None
+    out = walk(s, goal, Priority.COMBAT, f"接近{best.label}", why, None, None, round_about(s))
+    return None if isinstance(out, Halt) else out
+
+
 def _led_by_the_client(
     s: Situation, place: Place, label: str, reason: str, source: SourceRef | None, blocked: bool, priority: Priority
 ) -> Outcome:
     """Where a straight line ends at a wall, the client knows the way. None: walk in a straight line."""
-    memory = s.memory.patrol
     if (going := s.waiting(ActionKind.NAVIGATE)) is not None:
         if place_of(going) == place:
             return Hold(f"{label}：由導航帶路")
@@ -508,10 +648,17 @@ def _led_by_the_client(
     refused = s.memory.why_suspended("navigate") or s.memory.why_suspended(f"way:{place}")
     if not blocked or s.me.sitting or s.locked(ActionKind.NAVIGATE) or refused:
         return None
-    memory.shrink = memory.failures = 0
-    s.memory.town.rounds.add(place)
+    if s.me.cell is not None and pits.is_between(s.here, s.me.cell, place.cell):
+        # The client knows the walls, but not what is a hole.
+        return None
+
+    def is_led(memory: Memory) -> None:
+        memory.patrol.shrink = memory.patrol.failures = 0
+        memory.town.rounds.add(place)
+
     args = {"map": place.map, "x": place.cell[0], "y": place.cell[1], "max_zeny": 0}
-    return s.intent(ActionKind.NAVIGATE, args, priority, label, f"{reason}；直線走不過去，改用導航", source)
+    out = s.intent(ActionKind.NAVIGATE, args, priority, label, f"{reason}；直線走不過去，改用導航", source)
+    return s.once_sent(out, is_led)
 
 
 def _searched(s: Situation) -> str:
@@ -526,17 +673,29 @@ def crosses_avoid_zone(s: Situation, goal: Cell) -> bool:
 
 
 def _on_portal(s: Situation, cell: Cell) -> bool:
-    return any(square_distance(cell, portal) <= PORTAL_CELLS for portal in s.portals)
+    """Asked for each cell of each way, and on a map with wide portals there are a hundred of them."""
+    portals, beside = s.memory.beside_portals
+    if portals is not s.portals:
+        if portals != s.portals:
+            around = range(-PORTAL_CELLS, PORTAL_CELLS + 1)
+            beside = frozenset((x + dx, y + dy) for x, y in s.portals for dx in around for dy in around)
+        s.memory.beside_portals = s.portals, beside
+    return cell in beside
 
 
 def _crosses(s: Situation, goal: Cell, lasting: bool = False, portals: bool = True) -> bool:
     me = s.me.cell
-    passing = not lasting and (s.hazards or s.zones or (portals and s.portals))
-    if me is None or not (s.config.lock_map.avoid_zones or passing):
+    passing = not lasting and (s.hazards or s.zones or s.memory.shunned or (portals and s.portals))
+    holes = s.here in pits.PITS
+    if me is None or not (s.config.lock_map.avoid_zones or passing or holes):
         return False
+    if holes and pits.leads_into_one(s.here, me, goal):
+        return True
 
     def barred(cell: Cell) -> bool:
-        return is_barred(s, cell, lasting) or (portals and not lasting and _on_portal(s, cell))
+        if is_barred(s, cell, lasting) or (portals and not lasting and _on_portal(s, cell)):
+            return True
+        return not lasting and _is_nearer(s, me, cell)
 
     inside = barred(me)
     for cell in line(me, goal):
@@ -545,6 +704,15 @@ def _crosses(s: Situation, goal: Cell, lasting: bool = False, portals: bool = Tr
             return True
         inside = now_inside
     return inside
+
+
+def _is_nearer(s: Situation, me: Cell, cell: Cell) -> bool:
+    """To where a boss was that we walked away from, and so near that it would be in sight. From within, every way that
+    does not lead nearer is open."""
+    return any(
+        square_distance(cell, at) <= CLEAR_CELLS and square_distance(cell, at) < square_distance(me, at)
+        for at, _ in s.memory.shunned.values()
+    )
 
 
 def is_barred(s: Situation, cell: Cell, lasting: bool = False) -> bool:

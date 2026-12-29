@@ -28,14 +28,14 @@ def first(s: Situation, q: QuestMemory, step: QuestStep, name: str) -> Outcome:
         if not ours:
             return Halt("quest_by_hand", f"{name}：要戴著{label}，背包裡沒有")
         if s.waiting(ActionKind.EQUIP) or (q.dressed_ms is not None and s.now - q.dressed_ms < SHOWS_MS):
-            return Hold(f"{name}：等待戴上{label}")
+            return None if s.attackers else Hold(f"{name}：等待戴上{label}")
         town = s.memory.town
         if town.failed(ActionKind.EQUIP) >= MAX_REFUSALS:
             why = town.failures.pop(ActionKind.EQUIP)[1]
             return Halt("quest_by_hand", f"{name}：{label}戴不上（{why}），請自己戴好再繼續")
         q.dressed_ms = s.now
         best = min(ours, key=lambda item: item.index)
-        args = {"index": best.index, "item_id": item_id, "fingerprint": best.fingerprint}
+        args = best.args()
         return s.intent(ActionKind.EQUIP, args, Priority.SUPPORT, f"戴上{label}", name, None)
     return None
 
@@ -51,7 +51,7 @@ def off(s: Situation, step: QuestStep, name: str) -> Outcome:
     if town.failed(ActionKind.UNEQUIP) >= MAX_REFUSALS:
         why = town.failures.pop(ActionKind.UNEQUIP)[1]
         return Halt("quest_by_hand", f"{name}：{label}脫不下來（{why}），請自己脫下再繼續")
-    args = {"index": item.index, "item_id": item.item_id, "fingerprint": item.fingerprint}
+    args = item.args()
     return s.intent(ActionKind.UNEQUIP, args, Priority.SUPPORT, f"脫下{label}", name, None)
 
 

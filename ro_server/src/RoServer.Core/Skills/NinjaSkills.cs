@@ -38,6 +38,17 @@ public static class NinjaSc
 /// <summary>pc_addspiritcharm / pc_delspiritcharm: the elemental charms of Ninja, Kagerou / Oboro and Shinkiro / Shiranui.</summary>
 public static class SpiritCharms
 {
+    /// <summary>Kagerou/Oboro Spirit Charm bonus: ten charms raise the mastery damage against the element they beat by 30 %.</summary>
+    // Ported from rathena src/map/battle.cpp:2317-2324 (commit 1c33058), GPL-3.0
+    public static int MasteryRate(Player sd, int defElement) => Count(sd) >= Max && defElement == Type(sd) switch
+    {
+        TypeFire => 2, // earth
+        TypeWater => 3, // fire
+        TypeLand => 4, // wind
+        TypeWind => 1, // water
+        _ => -1,
+    } ? 30 : 0;
+
     public const int Max = 10; // MAX_SPIRITCHARM (map.hpp)
     /// <summary>CHARM_TYPE_* (pc.hpp spirit_charm_types): the element of the charms.</summary>
     public const int TypeNone = 0, TypeWater = 1, TypeLand = 2, TypeFire = 3, TypeWind = 4;

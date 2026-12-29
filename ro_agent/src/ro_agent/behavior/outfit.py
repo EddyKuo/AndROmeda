@@ -7,20 +7,23 @@ from __future__ import annotations
 from collections.abc import Iterable
 from dataclasses import dataclass
 
-from ro_agent.behavior import bows, weapons
+from ro_agent.behavior import weapons, wishes
+from ro_agent.behavior.gear import FAILED_MS, SETTLE_MS
 from ro_agent.behavior.job_quest import progress
-from ro_agent.behavior.situation import Outcome, Situation
+from ro_agent.behavior.job_quest.rewards import REFINEMENT
+from ro_agent.behavior.situation import LEFT_HAND, Outcome, Situation, places_of
 from ro_agent.behavior.town.state import RIGHT_HAND
+from ro_agent.behavior.wishes import ACCESSORIES, is_named
+from ro_agent.config.gear_goals import Goal
 from ro_agent.engine.types import ActionKind, BagItem, Priority
+from ro_agent.rules.card_table import CARDS
+from ro_agent.rules.first_jobs import ACADEMY_GEAR
 from ro_agent.rules.gear_styles import STYLES, Style, weapon_of
 from ro_agent.rules.gear_table import GEAR, LINE_OF, LINES, MAGIC_SKILLS, SKILL_KINDS, Gear
 from ro_agent.rules.job_forms import form_of
 from ro_agent.rules.names import id_of, is_any
 
-LEFT_HAND = 32
 BOTH_HANDS = RIGHT_HAND | LEFT_HAND
-# What one refinement adds, by the level of the weapon; 0 stands for armour (rathena db/re/refine.yml).
-REFINEMENT = (1, 2, 3, 5, 7, 8)
 # What drops on the maps from this level on has chance options as a rule (db/re/map_drops.yml), so they do not say that
 # somebody chose the thing: it gives way to a better one. Below, what has options is the player's own.
 ENCHANTED = 99
@@ -28,14 +31,24 @@ ENCHANTED = 99
 SHOOTING = frozenset({"Bow", "Revolver", "Rifle", "Shotgun", "Gatling"})
 # These leave a hand for the shield.
 ONE_HANDED = frozenset({"1hSword", "1hAxe", "1hSpear", "Mace", "Staff", "Dagger", "Book", "Knuckle", "Musical", "Whip"})
-# A change shows in the bag within this time. What was put on and is not on is left alone for the other.
-SETTLE_MS, FAILED_MS = 2_000, 30_000
-MOST_REFUSALS = 3
+MOST_REFUSALS = wishes.MOST_REFUSALS
+# A weapon in the hand that is so much stronger than the one on the list stays there.
+FAR_BETTER_PCT = 150
+# The gear of the Eden Group, each better than the one before in all that it does (item_db_equip.yml; doc 565 §6.1,
+# 566 §5.2). What they do besides their numbers is the same kind of thing, so it holds nobody back. Seen live: a
+# swordsman carried the second uniform and boots in the bag, and the first ones stayed on.
+SERIES = ((2456, 2457, 2458, 2473), (15009, 15010, 15011, 15031), (2560, 2571), (5583, 18514))
+# These are handed over to be enchanted (doc 566 §4), and come back unworn, with the enchantments where cards would be.
+# Seen live: the armour stayed in the bag from then on, and so did the two-hand sword and the bow that the second of the
+# advanced courses had made stronger.
+ENCHANTABLE = frozenset({15031, 2571, 2473}) | {
+    *(1197, 13434, 1434, 13066, 1289, 16014, 1391, 1658, 1583, 1831, 18106, 1931, 1986, 13310, 13114, 26101)
+}
 # What every quest for a fourth job gives, from which base level it can be worn, and where: up to 6 more of all six
 # traits. Its numbers say nothing (gear_table leaves it out), and no storage takes it. Those of the third jobs are
 # written in their quests (JobQuest.gifts).
-ACCESSORIES = 8 | 128
 GIFTS = {490087: (200, ACCESSORIES)}
+PLAIN_CARDS = frozenset(card.item_id for card in CARDS)
 
 
 @dataclass(frozen=True, slots=True)
@@ -67,11 +80,11 @@ def put_on(s: Situation) -> Outcome:
     """None: nothing better is in the bag, or this is not the moment."""
     if not (is_on(s) or s.memory.town.undressed) or s.me.weapon_broken or s.memory.town.broken:
         return None
-    if "bag" in s.frame.unread or s.waiting(ActionKind.EQUIP) is not None or bows.is_busy(s):
+    if "bag" in s.frame.unread or s.waiting(ActionKind.EQUIP) is not None or weapons.is_busy(s):
         return None
     if s.now - s.memory.last_used.get("worn", -SETTLE_MS) < SETTLE_MS:
         return None
-    if progress.is_light(s):
+    if progress.is_light(s) or s.memory.town.undressing:
         return None
     if (worn := _again(s)) is not None:
         return worn
@@ -80,10 +93,18 @@ def put_on(s: Situation) -> Outcome:
     if (found := best(s, s.frame.bag)) is None:
         return _put_on_a_gift(s)
     item, change = found
-    args = {"index": item.index, "item_id": item.item_id, "fingerprint": item.fingerprint}
+    if (other := _in_the_way(s, item)) is not None:
+        label = f"脫下{other.name or s.label('item', other.item_id)}"
+        why = f"換{item.name or s.label('item', item.item_id)}要先空出那一邊"
+        return s.intent(
+            ActionKind.UNEQUIP, other.args(), Priority.SUPPORT, label, why, s.profile.where("items", "gear")
+        )
+    args = item.args()
     label = f"換上{item.name or s.label('item', item.item_id)}"
     what = "攻擊" if change.weapon else "防禦"
     why = f"比身上的好（{what} {change.now} → {change.then}）"
+    if wishes.of(s).to_wear(item.item_id) is not None:
+        why = "裝備清單這個等級要穿的"
     return s.intent(ActionKind.EQUIP, args, Priority.SUPPORT, label, why, s.profile.where("items", "gear"))
 
 
@@ -91,15 +112,22 @@ def _again(s: Situation) -> Outcome:
     """What we wore before a quest had us take it all off."""
     kept = s.memory.town.undressed
     for item in s.frame.bag:
-        if (mark(item) in kept) and (item.equipped or _is_at_rest(s, item.item_id) or not _still_fits(s, item)):
+        if (mark(item) in kept) and (item.equipped or not _still_fits(s, item) or _asked_in_vain(s, item.item_id)):
             # On again, or the new job cannot wear it: from now on it is like any other thing.
             kept.remove(mark(item))
-    worn = next((item for item in s.frame.bag if was_worn(s, item)), None)
+            s.memory.town.redressed.pop(item.item_id, None)
+    # What was refused once may go on later: armour with a card in it would stay in the bag for good.
+    worn = next((item for item in s.frame.bag if was_worn(s, item) and not _is_at_rest(s, item.item_id)), None)
     if worn is None:
         return None
-    args = {"index": worn.index, "item_id": worn.item_id, "fingerprint": worn.fingerprint}
+    args = worn.args()
     label = f"換上{worn.name or s.label('item', worn.item_id)}"
     return s.intent(ActionKind.EQUIP, args, Priority.SUPPORT, label, "任務前脫下來的，穿回去", None)
+
+
+def _asked_in_vain(s: Situation, item_id: int) -> bool:
+    """So many times, and the last one has had its time to be seen."""
+    return s.memory.town.redressed.get(item_id, 0) >= MOST_REFUSALS and not _is_at_rest(s, item_id)
 
 
 def mark(item: BagItem) -> tuple[int, int, tuple[int, ...]]:
@@ -127,9 +155,9 @@ def _put_on_a_gift(s: Situation) -> Outcome:
     taken = 0
     for item in s.frame.bag:
         if item.equipped and item.category == "equipment":
-            if not _slots(item):
+            if not places_of(item):
                 return None
-            taken |= _slots(item)
+            taken |= places_of(item)
     gifts = _gifts(s)
     for item in s.frame.bag:
         if not is_gift(s, item) or item.equipped:
@@ -141,7 +169,7 @@ def _put_on_a_gift(s: Situation) -> Outcome:
             continue
         if s.memory.refused_times(f"equip:{item.item_id}") >= MOST_REFUSALS or _is_at_rest(s, item.item_id):
             continue
-        args = {"index": item.index, "item_id": item.item_id, "fingerprint": item.fingerprint}
+        args = item.args()
         label = f"戴上{item.name or s.label('item', item.item_id)}"
         where = s.profile.where("items", "gear")
         return s.intent(ActionKind.EQUIP, args, Priority.SUPPORT, label, "轉職任務送的，那個位置還空著", where)
@@ -160,34 +188,169 @@ def is_gift(s: Situation, item: BagItem) -> bool:
 
 def best(s: Situation, items: Iterable[BagItem]) -> tuple[BagItem, Change] | None:
     """The one of ``items`` that is the most worth to be put on now."""
+    return next(iter(by_worth(s, items)), None)
+
+
+def by_worth(s: Situation, items: Iterable[BagItem]) -> list[tuple[BagItem, Change]]:
+    """All of them that are better than what is on, the best first, a weapon before the rest."""
     found = [(item, change) for item in items if (change := improves(s, item)) is not None]
-    return max(found, key=lambda pair: (pair[1].weapon, pair[1].gain, -pair[0].index), default=None)
+    return sorted(found, key=lambda pair: (not pair[1].weapon, -pair[1].gain, pair[0].index))
 
 
 def improves(s: Situation, item: BagItem, *, later: bool = False) -> Change | None:
     """Better than what is on, and it can be worn now. ``later``: once we have the level, or it is not refused."""
+    if (goal := wishes.of(s).to_wear(item.item_id)) is not None and not _is_passed(s, goal):
+        return _as_wished(s, item, goal, later=later)
     gear = GEAR.get(item.item_id)
     if gear is None or item.equipped or item.amount <= 0 or item.damaged or item.identified is False:
         return None
-    if item.rented or item.has_cards or is_named(s, item.item_id) or not suits(s, gear, later=later):
+    if gear.slots & wishes.of(s).places:
+        # What goes there has been chosen.
+        return None
+    if wishes.waits(s, item):
+        # The list has reckoned it with what it does for each level; the numbers here know the plain ATK.
+        return None
+    cards = card_points(s, item)
+    carded = cards is None and item.item_id not in ENCHANTABLE
+    if item.rented or carded or is_named(s, item.item_id) or not suits(s, gear, later=later):
         # Gear with cards that lies in the bag is there for some use that the player has for it.
         return None
     if s.memory.refused_times(f"equip:{item.item_id}") >= MOST_REFUSALS or (not later and _is_at_rest(s, item.item_id)):
         return None
-    if not later and weapons.is_stripped(s, gear.slots):
+    if not later and s.is_stripped(gear.slots):
         return None
-    then = worth(s, gear, item.refine or 0) + s.profile.settings.items.gear.card_slot_points * gear.holes
+    then = worth(s, gear, item.refine or 0) + (cards or 0)
+    then += s.profile.settings.items.gear.card_slot_points * _free_holes(gear, item)
+    if _follows(s, item):
+        then += s.profile.settings.items.gear.effect_points
     change = compare(s, gear, then)
-    if change is None or change.gain <= 0 or item.item_id in progress.keeps(s):
+    if change is None or change.gain <= 0 or item.item_id in progress.asks_for(s):
         # What a quest asks for has to be handed over, and what is worn cannot be.
         return None
     return change
+
+
+def _as_wished(s: Situation, item: BagItem, goal: Goal, *, later: bool) -> Change | None:
+    """Of the list of gear: whatever the numbers say, but not over what the player has chosen."""
+    if item.equipped or item.amount <= 0 or item.damaged or item.identified is False or item.rented:
+        return None
+    subject = f"equip:{item.item_id}"
+    if s.memory.refused_times(subject) >= MOST_REFUSALS or (not later and _is_at_rest(s, item.item_id)):
+        return None
+    if (not later and s.is_stripped(goal.slots)) or is_named(s, item.item_id) or _is_handed_over(s, item.item_id):
+        return None
+    if (off := _taken_off(s, goal, item)) is None:
+        return None
+    gear = GEAR.get(item.item_id)
+    now, then = sum(strength(s, other) for other in off), worth(s, gear, item.refine or 0) if gear is not None else 0
+    return Change(now, max(then, now + 1), goal.weapon)
+
+
+def _is_passed(s: Situation, goal: Goal) -> bool:
+    """The list wants something else there by now, and what is on is not of the list: the numbers say what is better."""
+    if goal in wishes.of(s).aims or goal.slots == ACCESSORIES:
+        return False
+    on = (other for other in s.frame.bag if other.equipped and places_of(other) & goal.slots)
+    return any(not _is_listed(s, other) for other in on)
+
+
+def _is_handed_over(s: Situation, item_id: int) -> bool:
+    """A quest asks for it. Not when the quest is about getting it."""
+    return item_id in progress.asks_for(s) and (s.quest is None or s.quest.piece != item_id)
+
+
+def strength(s: Situation, item: BagItem) -> int:
+    """0: its numbers are not known."""
+    gear = GEAR.get(item.item_id)
+    return 0 if gear is None else worth(s, gear, item.refine or 0)
+
+
+def _taken_off(s: Situation, goal: Goal, item: BagItem | None = None) -> list[BagItem] | None:
+    """What makes room for it. None: there is no room, or what is on is as good. ``item``: the very one."""
+    worn = [other for other in s.frame.bag if other.equipped and other.category == "equipment"]
+    if any(not places_of(other) for other in worn):
+        return None
+    if (goal.weapon and _told(s) & goal.slots) or (goal.slots & LEFT_HAND and _told(s) & LEFT_HAND):
+        return None
+    listed, alike = wishes.of(s), [other for other in worn if other.item_id == goal.item]
+    if len(alike) >= listed.count(goal.item):
+        # The same again, when it is refined higher and has no fewer cards.
+        worst = min(alike, key=lambda other: (other.refine or 0, _cards(other)))
+        better = item is not None and (item.refine or 0) > (worst.refine or 0) and _cards(item) >= _cards(worst)
+        return [worst] if better else None
+    if goal.slots == ACCESSORIES:
+        taken = [other for other in worn if places_of(other) & ACCESSORIES]
+        if len(taken) < 2 and not any(places_of(other) == ACCESSORIES for other in taken):
+            return []
+        ours = [other for other in taken if listed.to_wear(other.item_id) is None and not is_the_players(s, other)]
+        # The game puts it on the left when both are taken.
+        return [max(ours, key=places_of)] if ours else None
+    off = [other for other in worn if places_of(other) & goal.slots]
+    if not goal.weapon and any(places_of(other) & BOTH_HANDS == BOTH_HANDS for other in off):
+        # No shield for a weapon that takes both hands.
+        return None
+    if any(is_the_players(s, other) for other in off if not _is_listed(s, other)):
+        return None
+    if any((now := listed.to_wear(other.item_id)) is not None and now.level > goal.level for other in off):
+        return None
+    if goal.weapon and (gear := GEAR.get(goal.item)) is not None:
+        held = max((strength(s, other) for other in off if not _is_listed(s, other)), default=0)
+        if held * 100 >= FAR_BETTER_PCT * worth(s, gear, item.refine or 0 if item is not None else 0) > 0:
+            return None
+    return off
+
+
+def has_room(s: Situation, goal: Goal, item: BagItem | None = None) -> bool:
+    """Whether it would be put on, so that it is worth being fetched. ``item``: as it is to be by then."""
+    return _taken_off(s, goal, item) is not None
+
+
+def _cards(item: BagItem) -> int:
+    return len([card for card in item.cards or () if card])
+
+
+def _is_listed(s: Situation, item: BagItem) -> bool:
+    """Of the list for this career, whenever it was wanted."""
+    ours = wishes.career(s)
+    return ours is not None and any(goal.item == item.item_id for goal in ours.goals)
+
+
+def is_the_players(s: Situation, item: BagItem) -> bool:
+    """Chosen by somebody for more than its numbers: it stays on."""
+    if is_named(s, item.item_id) or is_gift(s, item) or item.rented or item.grade:
+        return True
+    gear = GEAR.get(item.item_id)
+    if gear is None or None in (item.refine, item.options, item.cards):
+        # Nothing puts on what it does not know the numbers of, so somebody else did.
+        return not _is_listed(s, item) and item.item_id not in ACADEMY_GEAR
+    # Cards that we have put in by ourselves say nothing (card_points). Seen live: two of them in a Katar, and nothing
+    # of the list was fetched for the right hand from then on.
+    carded = card_points(s, item) is None and item.item_id not in ENCHANTABLE
+    return bool(item.options and gear.level < ENCHANTED) or carded
+
+
+def _in_the_way(s: Situation, item: BagItem) -> BagItem | None:
+    """Of two accessories the game takes off the one on the left: the one on the right has to go first."""
+    goal = wishes.of(s).to_wear(item.item_id)
+    if goal is None or goal.slots != ACCESSORIES:
+        return None
+    off, worn = _taken_off(s, goal, item) or [], [other for other in s.frame.bag if other.equipped]
+    both = sum(places_of(other) for other in worn if places_of(other) & ACCESSORIES) == ACCESSORIES
+    return off[0] if both and off and places_of(off[0]) != 128 else None
+
+
+def _follows(s: Situation, item: BagItem) -> bool:
+    """An earlier one of its series is on."""
+    before = next((row[: row.index(item.item_id)] for row in SERIES if item.item_id in row), ())
+    return any(worn.equipped and worn.item_id in before for worn in s.frame.bag)
 
 
 def why_kept(s: Situation, item: BagItem) -> str | None:
     """Why this is not for sale. Of several that are alike one is enough."""
     if was_worn(s, item):
         return "任務前脫下來的，要穿回去"
+    if (wished := wishes.why_kept(s, item)) is not None:
+        return wished
     if not is_on(s) or (change := improves(s, item, later=True)) is None:
         return None
     if goes_on(s, item):
@@ -209,6 +372,8 @@ def goes_on(s: Situation, item: BagItem) -> bool:
         return True
     if not is_on(s) or improves(s, item, later=True) is None:
         return False
+    if wishes.of(s).to_wear(item.item_id) is not None:
+        return True
     return GEAR[item.item_id].level <= (s.me.base_level or 0)
 
 
@@ -233,31 +398,28 @@ def _is_at_rest(s: Situation, item_id: int) -> bool:
     return s.memory.why_suspended(subject) is not None or (asked is not None and s.now - asked < FAILED_MS)
 
 
-def is_named(s: Situation, item_id: int) -> bool:
-    """The player has said something about it: a rule, a number to carry, or that it is to be sold."""
-    items = s.profile.settings.items
-    hands = [ref for rule in s.config.equip_rules for ref in (rule.right_hand, rule.left_hand) if ref is not None]
-    refs = [*items.supplies, *items.sell_whitelist, *hands]
-    return is_any(s.profile.names, "item", refs, item_id) is True
-
-
 # --- comparing -----------------------------------------------------------------------------------
+
+
+def _kind_in_hand(s: Situation) -> str:
+    """The kind of weapon we hold; "": none that we know."""
+    return next((g.kind for i in s.frame.bag if i.equipped and (g := GEAR.get(i.item_id)) and g.kind), "")
 
 
 def unarmed(s: Situation) -> bool:
     """With bare hands, or an archer with a knife: whatever does the work is better than that."""
     fight = fighting(s)
-    held = next((g.kind for i in s.frame.bag if i.equipped and (g := GEAR.get(i.item_id)) and g.kind), "")
+    held = _kind_in_hand(s)
     return not held or (fight is not None and bool(fight.kinds & SHOOTING) and held not in fight.kinds)
 
 
 def compare(s: Situation, gear: Gear, then: int) -> Change | None:
     """``then``: what the new thing is worth. None: these places are not ours to change."""
     worn = [item for item in s.frame.bag if item.equipped and item.category == "equipment"]
-    if any(not _slots(item) for item in worn):
+    if any(not places_of(item) for item in worn):
         # Nobody knows where that one is.
         return None
-    fight, right = fighting(s), next((item for item in worn if _slots(item) & RIGHT_HAND), None)
+    fight, right = fighting(s), next((item for item in worn if places_of(item) & RIGHT_HAND), None)
     if gear.kind:
         if fight is None or gear.kind not in fight.kinds or _told(s) & RIGHT_HAND:
             return None
@@ -265,7 +427,7 @@ def compare(s: Situation, gear: Gear, then: int) -> Change | None:
     elif gear.slots & LEFT_HAND:
         off = _shield_off(s, fight, right, worn)
     else:
-        off = [item for item in worn if _slots(item) & gear.slots]
+        off = [item for item in worn if places_of(item) & gear.slots]
     if off is None:
         return None
     values = [_worth_on(s, item) for item in off]
@@ -278,28 +440,24 @@ def compare(s: Situation, gear: Gear, then: int) -> Change | None:
 
 
 def _weapon_off(s: Situation, gear: Gear, fight: Fight, worn: list[BagItem]) -> list[BagItem] | None:
-    left = next((i for i in worn if _slots(i) & LEFT_HAND and not _slots(i) & RIGHT_HAND), None)
+    left = next((i for i in worn if places_of(i) & LEFT_HAND and not places_of(i) & RIGHT_HAND), None)
     if gear.slots == BOTH_HANDS and left is not None and fight.kinds & ONE_HANDED:
         # A weapon for one hand will do, and the shield stays.
         return None
     if gear.slots == BOTH_HANDS and left is not None and (_told(s) & LEFT_HAND or _worth_on(s, left) is None):
         return None
-    return [item for item in worn if _slots(item) & RIGHT_HAND]
+    return [item for item in worn if places_of(item) & RIGHT_HAND]
 
 
 def _shield_off(s: Situation, fight: Fight | None, right: BagItem | None, worn: list[BagItem]) -> list[BagItem] | None:
-    if _told(s) & LEFT_HAND or (right is not None and _slots(right) & LEFT_HAND):
+    if _told(s) & LEFT_HAND or (right is not None and places_of(right) & LEFT_HAND):
         return None
     if fight is not None and (right is None or not fight.kinds & ONE_HANDED):
         # What the hand is still to get may take both.
         return None
-    off = [item for item in worn if _slots(item) & LEFT_HAND]
+    off = [item for item in worn if places_of(item) & LEFT_HAND]
     # A second weapon there is no shield.
     return None if any((g := GEAR.get(i.item_id)) is None or g.kind for i in off) else off
-
-
-def _slots(item: BagItem) -> int:
-    return item.equip_slots or item.wear_slots or 0
 
 
 def worth(s: Situation, gear: Gear, refine: int) -> int:
@@ -318,19 +476,39 @@ def worth(s: Situation, gear: Gear, refine: int) -> int:
 def _worth_on(s: Situation, item: BagItem) -> int | None:
     """None: it stays on, for it is more than its numbers, or they are not known."""
     gear = GEAR.get(item.item_id)
-    if item.item_id in progress.keeps(s):
+    if item.item_id in progress.asks_for(s):
         # A quest has it worn.
         return None
     if gear is None or gear.own == 2 or item.damaged or None in (item.refine, item.options, item.cards):
         return None
-    if item.has_cards or item.grade or item.rented or is_named(s, item.item_id):
+    cards = card_points(s, item)
+    if cards is None or item.grade or item.rented or is_named(s, item.item_id):
         return None
     if item.options and gear.level < ENCHANTED:
         return None
     points = s.profile.settings.items.gear
     # What it does besides its numbers these do not tell, so it takes more to replace it.
     effects = points.effect_points * (gear.own + bool(item.options))
-    return worth(s, gear, item.refine or 0) + points.card_slot_points * gear.holes + effects
+    return worth(s, gear, item.refine or 0) + points.card_slot_points * _free_holes(gear, item) + cards + effects
+
+
+def card_points(s: Situation, item: BagItem) -> int | None:
+    """What the cards in it count for. None: the player has put them in and has a use for them. Those that we put in by
+    ourselves (town/cards.py) must not keep a thing on for ever."""
+    if not item.has_cards:
+        return 0
+    care, found = s.profile.settings.items.cards, [card for card in item.cards or () if card]
+    if not care.enabled or any(card not in PLAIN_CARDS and not _is_preferred(s, card) for card in found):
+        return None
+    return care.points * len(found)
+
+
+def _is_preferred(s: Situation, card: int) -> bool:
+    return is_any(s.profile.names, "item", s.profile.settings.items.cards.prefer, card) is True
+
+
+def _free_holes(gear: Gear, item: BagItem) -> int:
+    return gear.holes if not item.has_cards else max(0, gear.holes - sum(1 for card in item.cards or () if card))
 
 
 def _told(s: Situation) -> int:
@@ -356,7 +534,7 @@ def fighting(s: Situation) -> Fight | None:
     styles = [style for style in STYLES.get(line or "", ()) if shoots or not SHOOTING & {*style.kinds}]
     if not styles:
         return None
-    held = next((g.kind for i in s.frame.bag if i.equipped and (g := GEAR.get(i.item_id)) and g.kind), "")
+    held = _kind_in_hand(s)
     build = s.profile.builds.get(s.me.job_id) if s.me.job_id is not None else None
     named = weapon_of(build.style, s.me.job_id) if build is not None and s.me.job_id is not None else None
     if shoots and (own := [style for style in styles if style.name == named and SHOOTING & {*style.kinds}]):
@@ -382,6 +560,6 @@ def fighting(s: Situation) -> Fight | None:
     # Of those that are alike the first.
     style = max(styles, key=fits)
     kinds = frozenset(style.kinds)
-    for skill in skills:
+    for skill in [] if style.either else skills:
         kinds = kinds & {*SKILL_KINDS.get(skill, ())} or kinds
     return Fight(kinds, style.magic)

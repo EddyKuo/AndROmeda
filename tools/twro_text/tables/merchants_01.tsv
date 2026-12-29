@@ -491,11 +491,11 @@ say	[Old Pharmacist]\nIf you ask eagerly and politely, I will make them for you.
 say	[Old Pharmacist]\nRed Potion - ^0098E52 Red Herbs, 1 Empty Bottle, 2 zeny fee.^000000\nOrange Potion - ^0098E51 Red Herb, 1 Yellow Herb, 1 Empty Bottle, 5 zeny fee.^000000\nYellow Potion - ^0098E52 Yellow Herbs, 1 Empty Bottle, 10 zeny.^000000	[老藥劑師]\n紅色藥水 - ^0098E52個紅色藥草、1個空瓶、手工費2 Zeny。^000000\n赤色藥水 - ^0098E51個紅色藥草、1個黃色藥草、1個空瓶、手工費5 Zeny。^000000\n黃色藥水 - ^0098E52個黃色藥草、1個空瓶、10 Zeny。^000000
 say	[Old Pharmacist]\nWhite Potion - ^0098E52 White Herbs, 1 Empty Bottle, 20 zeny fee.^000000\nBlue Potion - ^0098E52 Blue Herbs, 1 Empty Bottle, 30 zeny fee.^000000\nGreen Potion - ^0098E52 Green Herbs, 1 Empty Bottle, 3 zeny fee.^000000	[老藥劑師]\n白色藥水 - ^0098E52個白色藥草、1個空瓶、手工費20 Zeny。^000000\n藍色藥水 - ^0098E52個藍色藥草、1個空瓶、手工費30 Zeny。^000000\n綠色藥水 - ^0098E52個綠色藥草、1個空瓶、手工費3 Zeny。^000000
 say	[Old Pharmacist]\nWhat a boring person. If you have something to say, why don't you say it?!	[老藥劑師]\n真是個無趣的傢伙。\n有話要說就直說啊？！
-say	[Inventor Jaax]\nHey, you're carrying\nway too much stuff. Why don't you stash it away in Kafra Storage? We can talk after you do that, right?	[符咒商人]\n喂，你身上帶太多東西了。\n要不要先存進卡普拉倉庫？\n存好之後我們再聊，好嗎？
-say	[Inventor Jaax]\nMy name is Jaax.\nWithout ego, I can\nsay that I am perhaps the\n^663300greatest inventor of our time^000000.	[符咒商人]\n我叫賈克斯。\n不是我自誇，我大概是\n^663300當代最偉大的發明家^000000。
-say	[Inventor Jaax]\nThis time, I've\ncreated something\ntruly extraordinary. I call them... ^663300Magic Quivers^000000 !! This will be remembered in history as an\narrow revolution!	[符咒商人]\n這次我做出了真正非凡的東西。\n我叫它們……^663300魔法箭矢筒^000000！！\n這將會成為箭矢革命而名留青史！
-say	[Inventor Jaax]\nI've studied magic and quivers for years, working night and day until I finally figured how to condense arrows with magic! With magic quivers, you'll be carrying more arrows, but with less weight!	[符咒商人]\n我研究魔法和箭筒好幾年，日以繼夜，\n終於找出用魔法壓縮箭矢的方法！\n有了魔法箭矢筒，你能帶更多箭，重量卻更輕！
-say	[Inventor Jaax]\nWould you like to try using one of my arrow quivers? I have no doubt that someone like you can appreciate my genius!	[符咒商人]\n要不要試用看看我的箭矢筒？\n我相信像你這樣的人一定懂得欣賞我的天才！
+say	[Inventor Jaax]\nHey, you're carrying\nway too much stuff. Why don't you stash it away in Kafra Storage? We can talk after you do that, right?	[發明家 賈克斯]\n喂，你身上帶太多東西了。\n要不要先存進卡普拉倉庫？\n存好之後我們再聊，好嗎？
+say	[Inventor Jaax]\nMy name is Jaax.\nWithout ego, I can\nsay that I am perhaps the\n^663300greatest inventor of our time^000000.	[發明家 賈克斯]\n我叫賈克斯。\n不是我自誇，我大概是\n^663300當代最偉大的發明家^000000。
+say	[Inventor Jaax]\nThis time, I've\ncreated something\ntruly extraordinary. I call them... ^663300Magic Quivers^000000 !! This will be remembered in history as an\narrow revolution!	[發明家 賈克斯]\n這次我做出了真正非凡的東西。\n我叫它們……^663300魔法箭矢筒^000000！！\n這將會成為箭矢革命而名留青史！
+say	[Inventor Jaax]\nI've studied magic and quivers for years, working night and day until I finally figured how to condense arrows with magic! With magic quivers, you'll be carrying more arrows, but with less weight!	[發明家 賈克斯]\n我研究魔法和箭筒好幾年，日以繼夜，\n終於找出用魔法壓縮箭矢的方法！\n有了魔法箭矢筒，你能帶更多箭，重量卻更輕！
+say	[Inventor Jaax]\nWould you like to try using one of my arrow quivers? I have no doubt that someone like you can appreciate my genius!	[發明家 賈克斯]\n要不要試用看看我的箭矢筒？\n我相信像你這樣的人一定懂得欣賞我的天才！
 menu	Quiver	箭矢筒
 menu	Iron Arrow Quiver	鐵箭矢筒
 menu	Steel Arrow Quiver	鋼鐵箭矢筒
@@ -508,19 +508,19 @@ menu	Crystal Arrow Quiver	水靈箭矢筒
 menu	Shadow Arrow Quiver	影子箭矢筒
 menu	Immaterial Arrow Quiver	無形箭矢筒
 menu	Rusty Arrow Quiver	鐵銹箭矢筒
-say	[Inventor Jaax]\nExcellent!\nAre you carrying any Arrows with you? I'll provide you with a quiver that can carry {*} of your {*}s for only ^FF3131{*} Zeny^000000.	[符咒商人]\n太好了！\n你身上有帶箭矢嗎？\n只要^FF3131{*} Zeny^000000，\n我就給你一個能裝{*}支{*}的箭矢筒。
+say	[Inventor Jaax]\nExcellent!\nAre you carrying any Arrows with you? I'll provide you with a quiver that can carry {*} of your {*}s for only ^FF3131{*} Zeny^000000.	[發明家 賈克斯]\n太好了！\n你身上有帶箭矢嗎？\n能裝{*}支{*}的箭矢筒，\n一個只要^FF3131{*} Zeny^000000。
 menu	Store as many Arrows in quivers as possible	把身上的箭矢盡量裝進箭矢筒
 menu	Purchase 1 quiver	購買1個箭矢筒
 say	Number of\nArrows: ^3131FF{*} ^000000\nMaximum Number\nof Purchasable\nQuivers: ^3131FF{*} ^000000\nZeny required: ^3131FF{*} Zeny^000000	箭矢數量：^3131FF{*} ^000000\n最多可購買的箭矢筒數量：^3131FF{*} ^000000\n所需Zeny：^3131FF{*} Zeny^000000
-say	[Inventor Jaax]\nWould you like to\nbuy as many Quivers\nas you can for the Arrows\nyou are currently carrying?	[符咒商人]\n要用你身上現有的箭矢，\n買下能買的所有箭矢筒嗎？
-say	[Inventor Jaax]\nThere you go!\nJust remember, ^FF0000you won't be able to use the Quiver when your carried weight is 90% of your maximum weight limit^000000.	[符咒商人]\n給你！\n不過要記住，^FF0000負重達到最大負重的90%時，\n就不能使用箭矢筒^000000。
-say	[Inventor Jaax]\nSo...\nJust keep track\nof how much you're\ncarrying from time\nto time and you should\nbe alright.	[符咒商人]\n所以……\n只要隨時注意自己的負重，\n應該就沒問題了。
-say	[Inventor Jaax]\nI'm sorry, but you don't have enough Zeny. I can't just give these away after working years\nto develop this revolutionary technology!	[符咒商人]\n很抱歉，你的Zeny不夠。\n我花了好幾年才研發出這項革命性的技術，\n不能就這樣白送啊！
-say	[Inventor Jaax]\nYou changed your mind?\nWhen the glory of owning\na quiver is so close?	[符咒商人]\n你改變主意了？\n擁有箭矢筒的榮耀就近在眼前耶？
-say	[Inventor Jaax]\nYou don't even\nhave {*} Zeny?\nI'm so sorry. I had no\nidea that you were so...\n^333333Destitute^000000.	[符咒商人]\n你連{*} Zeny都沒有？\n真抱歉，我不知道你這麼……\n^333333窮困潦倒^000000。
-say	[Inventor Jaax]\nWhat...?\nDo you not see that this invention can forever change the way Arrows are carried?! The future is now!	[符咒商人]\n什麼……？\n你看不出這項發明會徹底改變帶箭的方式嗎？！\n未來就是現在！
-say	[Inventor Jaax]\nYou can carry a maximum of {*} Arrows within this quiver. It was made using my secret method,\nso the total weight of the Arrows and Quiver is less than carrying the Arrows alone.	[符咒商人]\n這個箭矢筒最多可以裝{*}支箭矢。\n因為是用我的獨門方法做的，\n箭矢加箭矢筒的總重量比單帶箭矢還輕。
-say	[Inventor Jaax]\nIt's a miracle of science! One that you can experience for yourself if you bring me at least {*} Arrows and {*} Zeny for each Quiver.	[符咒商人]\n這是科學的奇蹟！\n只要每個箭矢筒帶至少{*}支箭矢和{*} Zeny來，\n你就能親身體驗。
+say	[Inventor Jaax]\nWould you like to\nbuy as many Quivers\nas you can for the Arrows\nyou are currently carrying?	[發明家 賈克斯]\n要用你身上現有的箭矢，\n買下能買的所有箭矢筒嗎？
+say	[Inventor Jaax]\nThere you go!\nJust remember, ^FF0000you won't be able to use the Quiver when your carried weight is 90% of your maximum weight limit^000000.	[發明家 賈克斯]\n給你！\n不過要記住，^FF0000負重達到最大負重的90%時，\n就不能使用箭矢筒^000000。
+say	[Inventor Jaax]\nSo...\nJust keep track\nof how much you're\ncarrying from time\nto time and you should\nbe alright.	[發明家 賈克斯]\n所以……\n只要隨時注意自己的負重，\n應該就沒問題了。
+say	[Inventor Jaax]\nI'm sorry, but you don't have enough Zeny. I can't just give these away after working years\nto develop this revolutionary technology!	[發明家 賈克斯]\n很抱歉，你的Zeny不夠。\n我花了好幾年才研發出這項革命性的技術，\n不能就這樣白送啊！
+say	[Inventor Jaax]\nYou changed your mind?\nWhen the glory of owning\na quiver is so close?	[發明家 賈克斯]\n你改變主意了？\n擁有箭矢筒的榮耀就近在眼前耶？
+say	[Inventor Jaax]\nYou don't even\nhave {*} Zeny?\nI'm so sorry. I had no\nidea that you were so...\n^333333Destitute^000000.	[發明家 賈克斯]\n你連{*} Zeny都沒有？\n真抱歉，我不知道你這麼……\n^333333窮困潦倒^000000。
+say	[Inventor Jaax]\nWhat...?\nDo you not see that this invention can forever change the way Arrows are carried?! The future is now!	[發明家 賈克斯]\n什麼……？\n你看不出這項發明會徹底改變帶箭的方式嗎？！\n未來就是現在！
+say	[Inventor Jaax]\nYou can carry a maximum of {*} Arrows within this quiver. It was made using my secret method,\nso the total weight of the Arrows and Quiver is less than carrying the Arrows alone.	[發明家 賈克斯]\n這個箭矢筒最多可以裝{*}支箭矢。\n因為是用我的獨門方法做的，\n箭矢加箭矢筒的總重量比單帶箭矢還輕。
+say	[Inventor Jaax]\nIt's a miracle of science! One that you can experience for yourself if you bring me at least {*} Arrows and {*} Zeny for each Quiver.	[發明家 賈克斯]\n這是科學的奇蹟！\n只要每個箭矢筒帶至少{*}支箭矢和{*} Zeny來，\n你就能親身體驗。
 say	[Christopher Guillenrow]\nWelcome to Christopher's Workshop. Ye can get all yer stuff for forging here. What business\nbrings ye to me?	[克里斯多福 吉倫羅]\n歡迎來到克里斯多福工房。\n鍛造要用的東西這裡都買得到。\n你找我有啥事啊？
 menu	Purchase Anvil	購買鐵砧
 menu	Purchase Forging Item	購買鍛造用品

@@ -13,6 +13,7 @@ from typing import Literal
 
 from ro_agent.engine.play import Play, Stage
 from ro_agent.engine.view import DashboardView
+from ro_agent.rules import map_names
 from ro_agent.ui.draw import number
 
 KEPT = 80
@@ -57,12 +58,17 @@ class News:
         self._before: DashboardView | None = None
         # Hunting since it was last in town.
         self._hunted = False
+        # What the statistics of the whole run said when the trip now going on began. None: the purse was not known.
+        self._kills = 0
+        self._zeny: int | None = 0
 
     def hear(self, view: DashboardView) -> list[Toast]:
         before, self._before = self._before, view
         if before is None or view.stats.active_ms < before.stats.active_ms or view.stats.kills < before.stats.kills:
             # Another run: its numbers begin at nothing.
             self._see_stage(view)
+            self._kills = view.stats.kills
+            self._zeny = (view.play.zeny_change if view.play else None) or 0
             return []
         now = _now(view)
         found = [*self._see_self(before, view, now), *self._see_death(before, view, now)]
@@ -102,17 +108,17 @@ class News:
     def _see_death(self, before: DashboardView, view: DashboardView, now: int) -> list[Toast]:
         if view.stats.deaths <= before.stats.deaths:
             return []
-        where = view.self.map or before.self.map or ""
+        where = map_names.told(view.self.map or before.self.map)
         self._add(now, Kind.DEATH, where)
-        return [Toast("角色倒地", f"在 {where}，這次第 {view.stats.deaths} 次", "error", 30)]
+        return [Toast("角色倒地", f"在{where}，這次第 {view.stats.deaths} 次", "error", 30)]
 
     def _see_goods(self, old: Play, view: DashboardView, now: int, toasts: list[Toast]) -> None:
         play = view.play
         assert play is not None
-        dead = dict(old.killed)
-        for name, amount in play.killed:
-            if (more := amount - dead.get(name, 0)) > 0:
-                self._add(now, Kind.KILL, name, more)
+        dead = {kind.class_id: kind.amount for kind in old.killed}
+        for kind in play.killed:
+            if (more := kind.amount - dead.get(kind.class_id, 0)) > 0:
+                self._add(now, Kind.KILL, kind.name, more)
         had = {moved.item_id: moved.amount for moved in old.moved if moved.how == "picked"}
         for moved in play.moved:
             if moved.how == "picked" and (more := moved.amount - had.get(moved.item_id, 0)) > 0:
@@ -137,11 +143,14 @@ class News:
         assert play is not None
         came = self._see_stage(view)
         if came:
-            change = "" if play.zeny_change is None else f"，Zeny {play.zeny_change:+,}"
-            self._add(now, Kind.TOWN, f"第 {play.rounds + 1} 趟{change}")
-            return [Toast("回到城裡", f"第 {play.rounds + 1} 趟打完了，共打倒 {number(view.stats.kills)} 隻{change}")]
+            kills, self._kills = view.stats.kills - self._kills, view.stats.kills
+            self._add(now, Kind.TOWN, f"第 {play.rounds + 1} 趟，打倒 {number(kills)} 隻")
+            return [Toast("回到城裡", f"第 {play.rounds + 1} 趟打完了，打倒 {number(kills)} 隻")]
         if not hunted and self._hunted and play.rounds:
-            self._add(now, Kind.OUT, f"第 {play.rounds + 1} 趟開始")
+            # Only now: what the trip has brought was sold, and what it used up bought anew.
+            before, self._zeny = self._zeny, play.zeny_change
+            change = "" if before is None or self._zeny is None else f"，上一趟 Zeny {self._zeny - before:+,}"
+            self._add(now, Kind.OUT, f"第 {play.rounds + 1} 趟開始{change}")
         return []
 
 

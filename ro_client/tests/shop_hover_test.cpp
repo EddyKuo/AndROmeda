@@ -31,7 +31,7 @@ void test_shop_window() {
     ShopWindow::Row sword{1201, 7, "短劍", nullptr, 5000, 1, 0};
     sword.refine = 7;
     sword.cards = {4001, 0, 0, 0};
-    sword.options = 2;
+    sword.options[0] = {17, 30, 0}, sword.options[1] = {18, 5, 0};
     sword.grade = 3;
     sword.identified = false;
     shop.show(ShopWindow::Mode::buy, {potion, sword});
@@ -41,7 +41,7 @@ void test_shop_window() {
     const auto a = shop.item_at((*first)[0], (*first)[1]);
     check(a && a->item_id == 501 && a->refine == 0 && a->cards[0] == 0, "NPC buy row: the item");
     const auto b = shop.item_at((*second)[0] - 100, (*second)[1]);
-    check(b && b->item_id == 1201 && b->refine == 7 && b->cards[0] == 4001 && b->options == 2 && b->grade == 3 &&
+    check(b && b->item_id == 1201 && b->refine == 7 && b->cards[0] == 4001 && b->options[0].value == 30 && b->options[1].index == 18 && b->grade == 3 &&
               !b->identified,
           "vending row: refine, cards, options, grade, identified");
     const auto ok = shop.button_centre(ShopWindow::Pick::Part::ok);

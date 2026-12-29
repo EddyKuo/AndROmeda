@@ -16,6 +16,8 @@ ERRAND, LABEL = "academy", "學院註冊"
 # rathena npc/re/jobs/novice/academy.txt, Academy Receptionist#1. She takes only real novices (Class == Job_Novice).
 PLACE, NOVICE = Place("iz_ac01", (100, 39)), 0
 REGISTER = ("註冊入學", "Register for the Academy")
+# In the menu of whoever is registered already ("End Coversation." as the script has it).
+LEAVE = ("結束對話。", "End Coversation.")
 
 
 def due(s: Situation) -> bool:
@@ -29,7 +31,7 @@ def due(s: Situation) -> bool:
 
 def register(s: Situation, trip: Trip) -> Outcome:
     source = s.where("server_features", "novice_academy")
-    if s.memory.town.talk is None and (closing := travel.close_windows(s)) is not None:
+    if s.memory.town.talk is None and (closing := talk.close_windows(s)) is not None:
         return closing
     npc = travel.to_npc(s, PLACE, LABEL, source)
     if not isinstance(npc, Unit):
@@ -41,6 +43,6 @@ def register(s: Situation, trip: Trip) -> Outcome:
 
 
 def _choose(options: Sequence[str], menus: int) -> int | None:
-    """Who is registered already is not asked again, and takes leave: the last entry."""
+    """Who is registered already is not asked again, and takes leave."""
     found = talk.pick(REGISTER)(options, menus)
-    return len(options) - 1 if found is None and menus == 0 and options else found
+    return talk.pick(LEAVE)(options, menus) if found is None and menus == 0 else found

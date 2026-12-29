@@ -92,7 +92,7 @@ steps:
   items:
      - {item: 1752, name: "火箭矢", count: 7500,
        from: [],
-       shop: {map: lhz_in03, x: 258, y: 101, price: 5, note: "共 37,500z、負重 750。aldeba_in 37,47 的箭矢商人也有，但要先回答選單才開店"}}
+       shop: {map: aldeba_in, x: 37, y: 47, menu: 1, price: 5, town: aldebaran, note: "共 37,500z、負重 750。以前寫里希塔樂鎮的店，在貧民窟裡，導航走不到"}}
 
 # 4. 拉斯普琴。Job 50 第一次講話就直接過關
 - when: {quest: 2031}
@@ -261,13 +261,13 @@ steps:
 - when: {quest: 2036}
   do: gather
   items:
-     - {item: 972, name: "卡勒波迪藥水", count: 1,
+     - {item: 972, name: "卡勒波迪藥水", count: 1, save_up: true,
        from: [{monster: 1077, name: "毒魔菇", map: mjolnir_06, amount: 100, chance_pct: 0.25}],
-       shop: ~,
+       shop: {name: 鍊金術師塔伊, map: paramk, x: 75, y: 102, menu: 1, market: true},
        note: "平均要打 400 隻，等級差掉率減半時 800 隻，大約一小時。只排一張圖，換圖只會白走路。
          紅菇（1085，ein_fild08 有 13 朵）掉 0.5%，但一分鐘長不到 7 朵。
          帝特立米 971 更難：黑菇（1084）0.5%、海葵（1068）0.1%。
-         伊甸園市集 paramk 75,102 鍊金術師塔伊賣 972（12,000z）和 971（20,000z），全伺服器每天限 20 個，週三休息，進場方法見 hard；agent 不會去"}
+         伊甸園市集的塔伊賣 12,000z（971 要 20,000z），全伺服器每天限 20 瓶，週三休息。自己打平均要一個半小時，所以先存錢買，買不到才打"}
 
 # 9. 尼可拉斯的找字遊戲。隨機三套各 4 題，4 題都要對
 - when: {quest: 2037}
@@ -360,7 +360,7 @@ steps:
        shop: ~,
        note: "尼可拉斯給的，弄丟才要打"}
      - {item: 757, name: "鋁原石", count: 3,
-       from: [{monster: 1191, name: "邪惡箱", map: moc_pryd06, amount: 35, chance_pct: 1.35}],
+       from: [{monster: 1278, map: beach_dun2, amount: 65, chance_pct: 1.25}, {monster: 1274, map: beach_dun2, amount: 15, chance_pct: 1.04}, {monster: 1279, map: beach_dun2, amount: 20, chance_pct: 0.53}, {monster: 1099, map: mjolnir_11, amount: 170, chance_pct: 0.88}, {monster: 1099, map: mjolnir_05, amount: 166, chance_pct: 0.88}],
        shop: ~,
        note: "尼可拉斯給的，弄丟才要打"}
 
@@ -388,10 +388,8 @@ needs:
 hard: 沒有試煉場、陷阱、聊天室。難在兩件事：一、摩肯修塔尹的隱藏前置，旗標看不到，只能從選單和題目反推，
   還要弄到一瓶帝特立米或卡勒波迪藥水；二、5 個煤礦（掉率約 1%）。
   兩樣都能先放在倉庫，agent 要用時會自己去拿。
-  不想打藥水的人可以自己走伊甸園市集：各城鎮的伊甸園傳送師選「前往伊甸園。」→ moc_para01 31,14，先找 27,35 萊茵伊貝努勒選「加入伊甸園。」「好，我要加入。」
-  （中間要打兩次名字，內容隨意，會拿到伊甸園徽章 22508），從 47,39 的門選「進去。」→ 106,14 → 106,38 選「前往伊甸園市集！」→ paramk 97,17。
+  藥水在錢夠的時候會去伊甸園市集買。
 unsure:
-- "unsure: 伊甸園市集的進場路線、庫存和週三以外是否真的營業，只讀過腳本，沒有走過。"
 - "unsure: 掉率用 rathena 資料庫的值，沒有確認 ro_server 執行時的倍率。"
 - "unsure: 朱諾那十分之一不收材料的分支是讀腳本得到的，沒有實測。"
 - "unsure: 找字遊戲的選項和題目在 twRO 文字表裡標成保留英文，畫面應該是英文原文，沒有截圖確認。"

@@ -3,8 +3,9 @@
 from __future__ import annotations
 
 import types
-from collections.abc import Iterator
+from collections.abc import Callable, Iterator, Mapping
 from dataclasses import dataclass
+from functools import cache, partial
 from typing import Annotated, Any, Union, get_args, get_origin
 
 from pydantic import BaseModel
@@ -48,9 +49,9 @@ def model_of(hint: Any) -> type[BaseModel] | None:
 
 def child_hint(hint: Any, part: str | int) -> Any:
     """The hint of a field, a list item or a dict value; None if there is none."""
-    if (owner := model_of(hint)) is not None:
-        info = owner.model_fields.get(str(part))
-        return info.annotation if info else None
+    # Of ``route`` there are both: a map with its aim, and a list of maps.
+    if (owner := model_of(hint)) is not None and (info := owner.model_fields.get(str(part))) is not None:
+        return info.annotation
     for arm in _arms(_open(hint)[0]):
         bare = _open(arm)[0]
         if get_origin(bare) in (list, dict):
@@ -58,31 +59,78 @@ def child_hint(hint: Any, part: str | int) -> Any:
     return None
 
 
-def names_in(hint: Any, value: Any, path: Path = (), metadata: list[Any] | None = None) -> Iterator[NameUse]:
+def names_in(model: type[BaseModel], value: Any) -> Iterator[NameUse]:
     """Every name in ``value``. Parts of the wrong shape are passed over: checking the shape is not done here."""
+    return _in_model(model, value, ())
+
+
+# Gives the names in a value that stands at this path.
+_Finder = Callable[[Any, Path], Iterator[NameUse]]
+
+
+@cache
+def _fields(model: type[BaseModel]) -> Mapping[str, _Finder]:
+    """How to find the names in each field that can have some. Every file of every load asks for this, and to look into
+    the type hints takes much longer than to look into the file."""
+    found = ((name, _finder(info.annotation, info.metadata)) for name, info in model.model_fields.items())
+    return {name: finder for name, finder in found if finder is not None}
+
+
+def _finder(hint: Any, metadata: list[Any]) -> _Finder | None:
+    """None: no name can be in it."""
     hint, domain = _open(hint, metadata)
     if domain is not None:
-        if isinstance(value, int | str) and not isinstance(value, bool):
-            yield NameUse(domain, value, path)
-        return
-    for arm in _arms(hint):
-        bare, _ = _open(arm)
-        if arm is not hint and _open(arm)[1] is not None:
-            yield from names_in(arm, value, path)
-        elif get_origin(bare) is list and isinstance(value, list):
-            for index, item in enumerate(value):
-                yield from names_in(get_args(bare)[0], item, (*path, index))
-        elif get_origin(bare) is dict and isinstance(value, dict):
-            key_hint, value_hint = get_args(bare)
-            key_domain = _open(key_hint)[1]
-            for key, item in value.items():
-                if key_domain is not None:
-                    yield NameUse(key_domain, key, (*path, key), True)
-                yield from names_in(value_hint, item, (*path, key))
-        elif isinstance(bare, type) and issubclass(bare, BaseModel) and isinstance(value, dict):
-            for name, info in bare.model_fields.items():
-                if name in value:
-                    yield from names_in(info.annotation, value[name], (*path, name), info.metadata)
+        return partial(_name, domain)
+    arms = [finder for arm in _arms(hint) if (finder := _of_arm(arm)) is not None]
+    return partial(_in_any, arms) if len(arms) > 1 else next(iter(arms), None)
+
+
+def _of_arm(arm: Any) -> _Finder | None:
+    bare, domain = _open(arm)
+    if domain is not None:
+        return partial(_name, domain)
+    if get_origin(bare) is list:
+        item = _finder(get_args(bare)[0], [])
+        return None if item is None else partial(_in_list, item)
+    if get_origin(bare) is dict:
+        key, value = get_args(bare)
+        key_domain, finder = _open(key)[1], _finder(value, [])
+        return None if key_domain is None and finder is None else partial(_in_dict, key_domain, finder)
+    if isinstance(bare, type) and issubclass(bare, BaseModel) and _fields(bare):
+        return partial(_in_model, bare)
+    return None
+
+
+def _name(domain: str, value: Any, path: Path) -> Iterator[NameUse]:
+    if isinstance(value, int | str) and not isinstance(value, bool):
+        yield NameUse(domain, value, path)
+
+
+def _in_any(arms: list[_Finder], value: Any, path: Path) -> Iterator[NameUse]:
+    for finder in arms:
+        yield from finder(value, path)
+
+
+def _in_list(item: _Finder, value: Any, path: Path) -> Iterator[NameUse]:
+    if isinstance(value, list):
+        for index, one in enumerate(value):
+            yield from item(one, (*path, index))
+
+
+def _in_dict(domain: str | None, finder: _Finder | None, value: Any, path: Path) -> Iterator[NameUse]:
+    if isinstance(value, dict):
+        for key, one in value.items():
+            if domain is not None:
+                yield NameUse(domain, key, (*path, key), True)
+            if finder is not None:
+                yield from finder(one, (*path, key))
+
+
+def _in_model(model: type[BaseModel], value: Any, path: Path) -> Iterator[NameUse]:
+    if isinstance(value, dict):
+        for name, finder in _fields(model).items():
+            if name in value:
+                yield from finder(value[name], (*path, name))
 
 
 def with_number_keys(hint: Any, value: Any) -> Any:

@@ -189,7 +189,7 @@ void BgQueueWindow::refresh(const TextRenderer& text, const BgQueueData& data, d
         details = {{data.msg(msg_name, "名稱 :"), bg->display},
                    {data.msg(msg_aim, "目標 :"), bg->goal},
                    {data.msg(msg_member, "戰場人數架構:"),
-                    fill(data.msg(msg_vs, "%d VS %d"), {std::to_string(bg->sizes[0]), std::to_string(bg->sizes[1])})},
+                    fill(data.msg(msg_vs, "%d 對 %d"), {std::to_string(bg->sizes[0]), std::to_string(bg->sizes[1])})},
                    {data.msg(msg_required, "參與條件:"), data.level_line(*bg)},
                    {data.msg(msg_win, "獎勵(勝) :"), bg->rewards[0]},
                    {data.msg(msg_draw, "獎勵(平手) :"), bg->rewards[1]},

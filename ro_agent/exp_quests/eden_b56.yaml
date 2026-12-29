@@ -1,0 +1,150 @@
+# 伊甸園看板 Base 56–70。數字讀自 npc/re/quests/eden/56-70.txt 和 db/re/quest_db.yml，說明在 docs/5-research/56-eden-quests/562。
+# 接和交都是同一塊看板，走同樣的選單。沒有冷卻，可以同時接好幾個，交的時候不看等級。
+# 看板寫 56 級，腳本實際從 55 級就讓人接。count 是 0 的只收東西，不算打了幾隻。
+family: eden
+name: 伊甸園
+script: [npc/re/quests/eden/56-70.txt, npc/re/quests/eden/eden_common.txt]
+join: eden.yaml
+# 看板在大廳，不進成員房間：eden.yaml 裡寫 door 的那一步不要做，做了會走進另一個房間，要從 107,12 的傳點才回得來。
+door: false
+way_min: 4
+npc: [moc_para01, 42, 38]
+town: prontera
+hand_in_level: any
+answers:
+- {zh: 接受任務。, en: Accept the mission.}
+- {zh: 回報任務。, en: Report the mission.}
+each:
+- map: moc_pryd03  # 木乃伊 70 隻。打 30 隻平均只掉 13、14 個繃帶，要多打。任務視窗寫 20 個是錯的，腳本收 30 個
+  level: 55
+  until: 70
+  quest: 3250
+  count: 30
+  exp: [15000, 5000]
+  items:
+  - {item: 930, count: 30, from: [{monster: 1041, map: moc_pryd03, amount: 70, chance_pct: 45}, {monster: 1041, map: moc_pryd02, amount: 31, chance_pct: 45}]}  # 腐爛繃帶
+  answers:
+  - {zh: 任務編號1～5, en: Mission Numbers 1~5}
+  - {zh: 這繃帶是怎麼回事？, en: "What is this Bandage?"}
+- map: cmd_fild03  # 鱷魚人 194 隻
+  level: 55
+  until: 70
+  quest: 3251
+  count: 30
+  exp: [16000, 6000]
+  answers:
+  - {zh: 任務編號1～5, en: Mission Numbers 1~5}
+  - {zh: 危險的鱷魚, en: Dangerous Alligators.}
+- map: iz_dun04  # 人魚士兵 61 隻，會先動手
+  level: 55
+  until: 70
+  quest: 3252
+  count: 30
+  exp: [17000, 8000]
+  answers:
+  - {zh: 任務編號1～5, en: Mission Numbers 1~5}
+  - {zh: 那不是美人魚……, en: "That wasn't a mermaid..."}
+- map: yuno_fild02  # 沙妖 185 隻，會先動手。黃晶沙很難掉，看 562 §3.3
+  level: 55
+  until: 70
+  quest: 3254
+  count: 0
+  exp: [18000, 8000]
+  items:
+  - {item: 7043, count: 10, from: [{monster: 1386, map: yuno_fild02, amount: 185, chance_pct: 6}, {monster: 1165, map: moc_fild16, amount: 130, chance_pct: 1.75}]}  # 黃晶沙
+  - {item: 1056, count: 30, from: [{monster: 1386, map: yuno_fild02, amount: 185, chance_pct: 26.68}, {monster: 1165, map: moc_fild16, amount: 130, chance_pct: 26.68}]}  # 黃玉碎片
+  answers:
+  - {zh: 任務編號1～5, en: Mission Numbers 1~5}
+  - {zh: 國家在召喚我！, en: "My country is calling me!"}
+- map: mjolnir_07  # 野豬 161 隻
+  level: 55
+  until: 70
+  quest: 3255
+  count: 30
+  exp: [16000, 7000]
+  answers:
+  - {zh: 任務編號6～10, en: Mission Numbers 6~10}
+  - {zh: 討伐野豬, en: Hunt Wild Boar}
+- map: prt_fild00  # 羅達蛙 169 隻
+  level: 55
+  until: 70
+  quest: 3256
+  count: 0
+  exp: [15000, 5000]
+  items:
+  - {item: 918, count: 30, from: [{monster: 1012, map: prt_fild00, amount: 169, chance_pct: 45}, {monster: 1012, map: gef_fild01, amount: 112, chance_pct: 45}]}  # 粘糊的蹼
+  answers:
+  - {zh: 任務編號6～10, en: Mission Numbers 6~10}
+  - {zh: 準備過夏天, en: Preparing the Summer}
+- map: pay_dun03  # 鬼女 70 隻
+  level: 55
+  until: 70
+  quest: 3257
+  count: 30
+  exp: [17000, 8000]
+  answers:
+  - {zh: 任務編號6～10, en: Mission Numbers 6~10}
+  - {zh: 女人的怨念, en: "A Woman's Grudge"}
+- map: ayo_dun01  # 群葉貓 104 隻
+  level: 55
+  until: 70
+  quest: 3258
+  count: 0
+  exp: [16000, 7000]
+  items:
+  - {item: 7198, count: 40, from: [{monster: 1586, map: ayo_dun01, amount: 104, chance_pct: 21.83}, {monster: 1586, map: ayo_fild02, amount: 63, chance_pct: 21.83}]}  # 巨大葉子
+  answers:
+  - {zh: 任務編號6～10, en: Mission Numbers 6~10}
+  - {zh: 特殊材料, en: Special ingredients}
+- map: gef_dun02  # 傀儡娃娃 30 隻，Lv 90，會先動手。圖上有死靈（MVP）
+  level: 55
+  until: 70
+  quest: 3259
+  count: 30
+  exp: [17000, 7000]
+  items:
+  - {item: 1060, count: 30, from: [{monster: 1143, map: gef_dun02, amount: 30, chance_pct: 45}]}  # 金色頭髮
+  answers:
+  - {zh: 任務編號6～10, en: Mission Numbers 6~10}
+  - {zh: 傀儡師的苦惱, en: "Puppet Master's Agony"}
+- map: mjolnir_12  # 赤蒼蠅 43 隻，會先動手
+  level: 55
+  until: 70
+  quest: 3260
+  count: 30
+  exp: [16000, 6000]
+  answers:
+  - {zh: 任務編號11～15, en: Mission Numbers 11~15}
+  - {zh: 煩人的蒼蠅, en: Tiresome Flies}
+- map: pay_dun02  # 僵屍 40 隻，會先動手
+  level: 55
+  until: 70
+  quest: 3261
+  count: 30
+  exp: [16000, 7000]
+  answers:
+  - {zh: 任務編號11～15, en: Mission Numbers 11~15}
+  - {zh: 危險的僵屍, en: Dangerous Munak}
+- map: cmd_fild01  # 噬人花 67 隻，會先動手
+  level: 55
+  until: 70
+  quest: 3262
+  count: 0
+  exp: [17000, 7000]
+  items:
+  - {item: 1032, count: 40, from: [{monster: 1118, map: cmd_fild01, amount: 67, chance_pct: 45}, {monster: 1118, map: mjolnir_11, amount: 45, chance_pct: 45}]}  # 噬人樹花
+  answers:
+  - {zh: 任務編號11～15, en: Mission Numbers 11~15}
+  - {zh: 讓世界變綠, en: Make the World green}
+- map: pay_dun04  # 土人 40 隻。任務視窗寫竹筒是錯的，腳本收瑪哪樹枝
+  level: 55
+  until: 70
+  quest: 3263
+  count: 0
+  exp: [18000, 8000]
+  items:
+  - {item: 1021, count: 30, from: [{monster: 1110, map: pay_dun04, amount: 40, chance_pct: 45}]}  # 土人之角
+  - {item: 1019, count: 30, from: [{monster: 1277, map: pay_fild10, amount: 129, chance_pct: 10}, {monster: 1400, map: ama_fild01, amount: 72, chance_pct: 16}]}  # 瑪哪樹枝
+  answers:
+  - {zh: 任務編號11～15, en: Mission Numbers 11~15}
+  - {zh: 魔法棒, en: Magic Wand}

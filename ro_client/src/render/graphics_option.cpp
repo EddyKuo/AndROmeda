@@ -137,7 +137,7 @@ bool graphics_option::apply_command(const std::string& line, GraphicsOptions& g,
     }
     if (!done) return false;
     ++g.version;
-    reply = "graphics " + key + " " + value;
+    reply = "畫面設定已改：" + key + " " + value;
     return true;
 }
 

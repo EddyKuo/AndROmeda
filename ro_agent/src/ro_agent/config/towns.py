@@ -8,12 +8,18 @@ from __future__ import annotations
 import json
 from collections.abc import Callable, Collection, Mapping
 from dataclasses import dataclass
+from functools import lru_cache
 from pathlib import Path
-from typing import Self
+
+from ro_agent.rules import map_names
 
 FILE = "towns.json"
 # What there is to wear in these shops; made by tools/datagen/build_agent_gear.py.
 GEAR_FILE = "gear.json"
+
+
+# Nobody has so much who has just lost the weapon.
+DEAR = 100_000
 
 
 @dataclass(frozen=True, slots=True)
@@ -29,7 +35,7 @@ class Town:
 
     @property
     def label(self) -> str:
-        return f"{self.map}（{self.name}）"
+        return map_names.told(self.map)
 
     def shops_for(self, wanted: Collection[int]) -> list[str]:
         """The one that sells most of it, then those for what is still missing. At least one, to sell to."""
@@ -56,8 +62,9 @@ class Towns:
     gear: frozenset[int] = frozenset()
 
     def armouries_but(self, home: Town, weapons: Mapping[int, tuple[str, int]]) -> dict[str, list[str]]:
-        """Town to its shops with the strongest weapon of some kind, as far as the shops of ``home`` have none like it.
-        ``weapons``: item to its kind and power. Of towns that are alike the first."""
+        """Town to its shops with the strongest weapon of some kind, as far as the shops of ``home`` have none like it,
+        and one that whoever has lost theirs can pay. ``weapons``: item to its kind and power. Of towns that are alike
+        the first."""
 
         def strongest(town: Town) -> dict[str, tuple[int, str]]:
             found: dict[str, tuple[int, str]] = {}
@@ -76,23 +83,29 @@ class Towns:
         for _, name, place in best.values():
             if place not in found.setdefault(name, []):
                 found[name].append(place)
+        chosen = [
+            *home.shops.values(),
+            *(self.known[name].shops[at] for name, places in found.items() for at in places),
+        ]
+        paid = {weapons[item][0] for sold in chosen for item in sold if item in weapons and sold[item] < DEAR}
+        for town in self.known.values():
+            for place, sold in town.shops.items():
+                # Seen live: a gunslinger without a gun and 300,000 Zeny. The shop at home begins at 1,200,000.
+                cheap = {weapons[item][0] for item in sold if item in weapons and sold[item] < DEAR} - paid
+                if cheap:
+                    found.setdefault(town.map, []).append(place)
+                    paid |= cheap
         return found
 
     def sold_in(self, shops: Mapping[str, list[str]]) -> dict[str, dict[str, Mapping[int, int]]]:
         """The same with the goods of each shop."""
         return {town: {place: self.known[town].shops[place] for place in places} for town, places in shops.items()}
 
-    @classmethod
-    def read(cls, presets: Path) -> Self:
+    @staticmethod
+    def read(presets: Path) -> Towns:
         """Without the file no town is known."""
         path, gear = presets / FILE, presets / GEAR_FILE
-        data = json.loads(path.read_text(encoding="utf-8")) if path.is_file() else {}
-        worn = json.loads(gear.read_text(encoding="utf-8"))["items"] if gear.is_file() else {}
-        known = {}
-        for name, row in data.items():
-            shops = {place: {int(id_): price for id_, price in goods.items()} for place, goods in row["shops"].items()}
-            known[name] = Town(name, row["name"], row["storage"], row["repair"], shops)
-        return cls(known, frozenset(map(int, worn)))
+        return _towns(path.read_bytes() if path.is_file() else b"", gear.read_bytes() if gear.is_file() else b"")
 
     def find(self, text: str) -> Town | None:
         """By the code of the map or by the name; a part of the name will do if only one town has it."""
@@ -113,3 +126,13 @@ class Towns:
     @property
     def labels(self) -> str:
         return "、".join(town.label for town in self.known.values())
+
+
+# By what the files hold, so that a change is seen. To check a plan with a route it is loaded some hundred times.
+@lru_cache(maxsize=2)
+def _towns(towns: bytes, gear: bytes) -> Towns:
+    known = {}
+    for name, row in (json.loads(towns) if towns else {}).items():
+        shops = {place: {int(id_): price for id_, price in goods.items()} for place, goods in row["shops"].items()}
+        known[name] = Town(name, row["name"], row["storage"], row["repair"], shops)
+    return Towns(known, frozenset(map(int, json.loads(gear)["items"] if gear else ())))

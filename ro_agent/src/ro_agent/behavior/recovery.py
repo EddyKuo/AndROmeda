@@ -2,23 +2,25 @@
 
 from __future__ import annotations
 
-from ro_agent.behavior import boosts, combat, setbacks
+from ro_agent.behavior import boosts, close_up, combat, setbacks, thrift
 from ro_agent.behavior.escape import fly_off, get_away
-from ro_agent.behavior.memory import CASTS
-from ro_agent.behavior.movement import leave, on_the_way, stand_up
+from ro_agent.behavior.memory import CASTS, HIT_MEMORY_MS
+from ro_agent.behavior.monsters import Assessed
+from ro_agent.behavior.movement import is_retreat_clear, leave, on_the_way, out_of_sight, stand_up
 from ro_agent.behavior.situation import Halt, Hold, Outcome, Situation
 from ro_agent.behavior.town import areas, departure, food, goods, potions
 from ro_agent.config.models import RecoveryItem
 from ro_agent.config.routes import MONEY
-from ro_agent.config.rules import NO_REGEN_PCT
 from ro_agent.config.values import Amount
 from ro_agent.engine.types import ActionKind, Intent, Priority, SourceRef, Ticket
+from ro_agent.rules.bag import NO_REGEN_PCT
 from ro_agent.rules.boost_table import SPEED, SYRUP
 from ro_agent.rules.conditions import check_cooldown, check_recovery, judge, keeps_up, percent, shown
-from ro_agent.rules.first_jobs import SITTING_LEVEL
+from ro_agent.rules.effects import SAFETY_WALL
+from ro_agent.rules.first_jobs import NOVICES, SITTING_LEVEL
 from ro_agent.rules.keep_table import GROUPS
-from ro_agent.rules.names import has_status, id_of
-from ro_agent.rules.potions import KINDS, SNACKS
+from ro_agent.rules.names import has_status, id_of, map_key
+from ro_agent.rules.potions import KINDS, SNACKS, is_feeble
 from ro_agent.rules.resources import item_key
 
 # An item that is ready again within this time still counts as help.
@@ -27,6 +29,9 @@ SOON_MS = 1_000
 HEAL_MS = 3_000
 # A step from whom a quest leads us to we do not fly from a mob, for so long after we were last seen there.
 BESIDE_MS = 1_500
+# On the way so few cells are walked to their end in a crowd; a cell takes so long on foot.
+# With so many potions they may take all that we have.
+NEAR_CELLS, CELL_MS, ENOUGH_POTIONS = 200, 150, 10
 # So long after our own healing that stands above a potion we wait for what it did.
 HEALED_MS = 1_500
 # So many things that are not there are told by name.
@@ -50,10 +55,23 @@ def is_critical(s: Situation) -> bool:
 def flee(s: Situation) -> Outcome:
     """What is dangerous whatever our HP is."""
     found = _danger(s)
-    if found is None or s.me.casting is not False:
+    if found is None or s.me.casting is not False or s.cannot_use is not None:
+        # Frozen, nobody goes anywhere.
         return None
     why, source, fly = found
-    return on_the_way(s, get_away(s, "danger", why, source, fly=fly))
+    seen = _bosses_in_sight(s) if s.config.encounter is None else []
+    if fly and (out := fly_off(s, why, source)) is not None:
+        return on_the_way(out)
+    # Nobody has struck us yet. To stand there is to wait until it does.
+    if seen and not s.attackers and not is_retreat_clear(s, seen):
+        out = out_of_sight(s, seen, why, source) or leave(s, "danger", why)
+    elif isinstance(out := leave(s, "danger", why), Halt) and seen:
+        out = out_of_sight(s, seen, why, source) or out
+    return on_the_way(out)
+
+
+def _bosses_in_sight(s: Situation) -> list[Assessed]:
+    return [m for m in s.monsters if m.rule is not None and m.rule.teleport == "on_sight"]
 
 
 def flee_on_the_road(s: Situation) -> Outcome:
@@ -74,7 +92,8 @@ def fly_before_drinking(s: Situation) -> Outcome:
     if s.me.casting is not False or not s.on_us or s.me.hp is None:
         return None
     found = _deadly_blow(s) or _low_and_attacked(s)
-    return None if found is None else fly_off(s, *found)
+    # While we wait for the answer there is time for a potion.
+    return None if found is None else on_the_way(fly_off(s, *found))
 
 
 def low_on_the_road(s: Situation) -> Outcome:
@@ -87,13 +106,14 @@ def low_on_the_road(s: Situation) -> Outcome:
 
 def on_the_road(s: Situation) -> Outcome:
     """Beside a journey: off from what is deadly, our own healing, a potion. None: walk on."""
-    if (off := flee_on_the_road(s)) is not None:
+    off = flee_on_the_road(s)
+    if off is not None and not isinstance(off, Hold):
         return off
     if not s.on_us and (heal := _heal_on_the_road(s)) is not None:
         # It costs nothing that will not come back.
         return heal
     out = use_recovery_item(s)
-    if isinstance(out, Intent) or (out := low_on_the_road(s)) is not None:
+    if isinstance(out, Intent) or (out := off or low_on_the_road(s)) is not None:
         return out
     return _heal_on_the_road(s) if s.on_us and not s.hp_item_soon else None
 
@@ -112,7 +132,7 @@ def _deadly_blow(s: Situation) -> tuple[str, SourceRef | None] | None:
     auto, worst = s.config.teleport_auto, s.memory.worst_hit()
     if s.me.hp is None or not (auto.enabled and auto.on_deadly_blow and s.attackers and worst >= s.me.hp):
         return None
-    why = f"HP 剩 {s.me.hp}，近期單下受傷 {worst}，下一擊可能致死"
+    why = f"HP 剩 {s.me.hp:,}，近期單下受傷 {worst:,}，下一擊可能致死"
     return why, s.where("teleport_auto", "on_deadly_blow")
 
 
@@ -122,7 +142,7 @@ def _is_low(s: Situation) -> bool:
 
 
 def _low_and_attacked(s: Situation) -> tuple[str, SourceRef | None] | None:
-    if not _is_low(s) or s.safe:
+    if not _is_low(s) or not s.attackers:
         return None
     why = f"HP {percent(s.me.hp, s.me.max_hp)} < {s.config.teleport_auto.hp_below}，正被攻擊"
     return why, s.where("teleport_auto", "hp_below")
@@ -142,20 +162,54 @@ def _danger(s: Situation) -> tuple[str, SourceRef | None, bool] | None:
     beside = s.memory.quest.beside_ms
     if beside is not None and s.now - beside < BESIDE_MS and not is_critical(s):
         return None
+    # Beside the boss of a quest escape.from_the_crowd_around_the_foe says when there are too many. Seen live: a stalker
+    # had taken a quarter off a shadow in ten seconds, with 91 % of the HP and 63 of the best potions left, flew from
+    # the sixth turtle, and went home from the search for it.
+    beside_the_foe = s.foe_is_here and not is_critical(s) and not nothing_to_drink(s)
     if auto.enabled and attackers:
         weight = sum(m.weight for m in attackers)
-        if auto.min_threat_weight is not None and weight >= auto.min_threat_weight and not _scratches(s):
+        crowded = auto.min_threat_weight is not None and weight >= auto.min_threat_weight and not beside_the_foe
+        if crowded and auto.min_threat_weight is not None and not _scratches(s) and not _is_nearly_there(s):
             source = s.where("teleport_auto", "min_threat_weight")
-            return f"圍毆的威脅權重 {weight:g}，達到 {auto.min_threat_weight:g}", source, True
+            return f"圍著打的怪太多，威脅 {weight:g}，到 {auto.min_threat_weight:g} 就走", source, True
         worst = s.memory.worst_hit()
-        if auto.single_hit_damage is not None and auto.single_hit_damage.above(worst, s.me.max_hp) is True:
+        hard = auto.single_hit_damage is not None and auto.single_hit_damage.above(worst, s.me.max_hp) is True
+        if hard and not _bears_it(s):
             source = s.where("teleport_auto", "single_hit_damage")
             return f"單下受傷 {worst}，超過 {auto.single_hit_damage}", source, True
     limit = s.config.lock_map.max_hostiles
-    if limit and len(attackers) > limit and not _scratches(s):
+    if limit and len(attackers) > limit and not (beside_the_foe or _scratches(s) or _is_nearly_there(s)):
         why = f"{len(attackers)} 隻怪同時攻擊，超過 {limit} 隻"
         return why, s.where("lock_map", "max_hostiles"), auto.enabled
     return None
+
+
+def _bears_it(s: Situation) -> bool:
+    """A novice who still has something to drink stays until the next blow could kill it (``on_deadly_blow``). Dying
+    costs it no experience, and it has so few HP that every monster of its level takes a third of them with a blow.
+
+    Seen live: Base 53 with 308 HP among the seals of cmd_fild02, for the ten Cyfar of the ninja. It flew from every
+    third blow of 90, and had two of them after 15 minutes, seven deaths and 7,750 z for wings.
+    """
+    return s.me.job_id in NOVICES and any(b.amount for b in s.frame.bag if b.category == "healing")
+
+
+def _is_nearly_there(s: Situation) -> bool:
+    """The door or the person we walk to is so near that what follows us cannot take half of what we have until then,
+    or all of it when there is something to drink on the way.
+
+    Seen live: a hunter was 61 cells from the examiner in the undersea tunnel, flew from four monsters with 72% HP and
+    came down 434 cells away. In five minutes that cost 24 wings and all 36 potions, and he never got there. A knight
+    with 4750 HP did the same at 101 cells.
+    """
+    nav = s.frame.nav
+    left = nav.leg_cells if nav is not None and nav.active else None
+    if areas.on_ground(s) or left is None or left > NEAR_CELLS or s.me.hp is None or not s.me.max_hp:
+        return False
+    lost = sum(amount for _, amount in s.memory.hits)
+    potions = sum(b.amount for b in s.frame.bag if b.category == "healing")
+    share = 1 if potions >= ENOUGH_POTIONS else 2
+    return s.me.hp * 2 >= s.me.max_hp and lost * (left * CELL_MS / HIT_MEMORY_MS) * share <= s.me.hp
 
 
 def _scratches(s: Situation) -> bool:
@@ -184,13 +238,17 @@ def use_recovery_item(s: Situation) -> Outcome:
         out = None if s.now - waiting.created_ms < SOON_MS else low_hp(s)
         return out or Hold(f"等待{_item_label(s, waiting)}的回覆，期間不重複用藥")
     # What was found goes before what was bought, but not before what the player wrote.
-    meal = food.next_meal(s) if s.locked(ActionKind.USE_ITEM) is None else None
+    meal = food.next_meal(s) if s.locked(ActionKind.USE_ITEM) is None and s.cannot_use is None else None
     for line in lines(s):
         rule = line[0][1]
         eaten = meal is not None and ((meal.hp and rule.hp_below) or (meal.sp and rule.sp_below))
         if keeps_up(rule) or (eaten and not rule.mine):
             continue
-        if id_of(s.profile.names, "item", rule.item) == SYRUP and s.memory.quest.foe is not None:
+        quest = s.memory.quest
+        if id_of(s.profile.names, "item", rule.item) == SYRUP and (
+            quest.foe is not None or quest.saves_for is not None
+        ):
+            # Seen live: one of 7,000 Zeny drunk among the otters that were to bring the money for more of them.
             boosts = s.profile.settings.items.boosts
             if not s.foe_is_here and not (s.all_sp and _in_stock(s, SYRUP) > boosts.foe_syrups):
                 source = s.profile.where("config", "recovery_items", line[0][0])
@@ -199,12 +257,29 @@ def use_recovery_item(s: Situation) -> Outcome:
             # It works once in ten seconds: who waits until the SP are gone strikes plain blows for most of the fight.
             rule = rule.model_copy(update={"sp_below": boosts.foe_sp_below if s.foe_is_here else SPENT_SP})
             line = [(line[0][0], rule), *line[1:]]
+        elif (sooner := _sooner_for_a_foe(s, rule)) is not None:
+            line = [(line[0][0], rule.model_copy(update={"hp_below": sooner})), *line[1:]]
+        elif (above := thrift.sooner(s, rule, line[0][0])) is not None:
+            line = [(line[0][0], rule.model_copy(update={"sp_below": above})), *line[1:]]
         out = _drink(s, line)
         if out is not None:
             return out
     if meal is not None and meal.bite is None:
         s.hp_item_soon = s.hp_item_soon or meal.hp
     return None if meal is None else meal.bite
+
+
+def _sooner_for_a_foe(s: Situation, rule: RecoveryItem) -> Amount | None:
+    """Around the boss of a quest a blow of more than half of the HP comes without a warning, and to drink sooner costs
+    no potion more. Seen live: a stalker with 38 of the best potions had 62 % left, waited for 50 %, and the Sonic Blow
+    of a turtle took 5,720 of 9,611 HP."""
+    below, item_id = s.config.job_quests.boss_drink_below, id_of(s.profile.names, "item", rule.item)
+    who, sooner = potions.drinker(s), Amount(below, True)
+    if s.memory.quest.foe is None or rule.hp_below is None or who is None:
+        return None
+    if item_id is None or item_id not in KINDS or is_feeble(who, item_id):
+        return None
+    return sooner if (rule.hp_below.reserve(who.max_hp) or 0) < (sooner.reserve(who.max_hp) or 0) else None
 
 
 def keep_statuses(s: Situation) -> Outcome:
@@ -247,6 +322,11 @@ def _drink(s: Situation, line: Line) -> Outcome:
     if not wanted.fires:
         s.skip_rule(label, wanted)
         return None
+    if (state := s.cannot_use) is not None:
+        s.skip(label, f"{state}，現在不能用道具", source)
+        if rule.hp_below is not None and any(not is_missing(s, each) for _, each in line):
+            s.hp_item_soon = True
+        return None
     if (locked := s.locked(ActionKind.USE_ITEM)) is not None:
         s.skip(label, f"上一次使用{_item_label(s, locked)}的結果不明，對帳前不再用藥", source)
         return None
@@ -273,9 +353,7 @@ def _drink(s: Situation, line: Line) -> Outcome:
             s.skip(name, why, source)
             continue
         if (got := _take(s, each, item_id, name, source, _names(s, gone) if gone else "")) is not None:
-            if keeps_up(each):
-                s.memory.boosts_unseen[item_id] = s.memory.boosts_unseen.get(item_id, 0) + 1
-            return got
+            return boosts.count_from_here(s, got, item_id) if keeps_up(each) else got
         if s.memory.why_suspended(item_key(item_id)) is None:
             # It only waits for its delay: that is no reason to take what stands behind it.
             return None
@@ -297,7 +375,7 @@ def _of_no_use(s: Situation, item_id: int) -> str:
     boost = SPEED.get(item_id)
     if boost is not None and (s.me.job_id not in boost.jobs or (s.me.base_level or 0) < boost.level):
         return "這個職業或等級不能喝"
-    if s.memory.boosts_unseen.get(item_id, 0) < boosts.TRIES:
+    if s.memory.boosts_unseen.get(item_id, (0, 0))[0] < boosts.TRIES:
         return ""
     s.memory.boosts_unseen.pop(item_id)
     s.memory.suspend(item_key(item_id), s.now + boosts.GIVEN_UP_MS, why := "用了沒有看到效果，先不再用")
@@ -307,8 +385,12 @@ def _of_no_use(s: Situation, item_id: int) -> str:
 def _skill_first(s: Situation, rule: RecoveryItem, label: str) -> Outcome | bool:
     """The healing that the player wrote above this item. True: it was cast just now, so the item waits. None: it
     cannot be cast."""
+    if rule.hp_below and s.me.casting is False and s.waiting(*CASTS) is None:
+        if (wall := _shelter(s, rule.after_skills)) is not None:
+            return stand_up(s, "要放暗之障壁", Priority.RECOVERY) if s.me.sitting is True else wall
     for index, buff in enumerate(s.config.buffs[: rule.after_skills]):
-        same = (rule.hp_below and buff.hp_below) or (rule.sp_below and buff.sp_below)
+        heals = buff.hp_below and any(index == at for at, _ in s.heals)
+        same = (rule.hp_below and heals) or (rule.sp_below and buff.sp_below)
         if not (same or (rule.when_status_active and buff.when_status_active)):
             continue
         skill_id = id_of(s.profile.names, "skill", buff.skill)
@@ -341,7 +423,9 @@ def fill_up(s: Situation, pct: int, spare: int) -> Outcome:
         if rule.hp_below is None or item_id is None or _in_stock(s, item_id) <= max(spare, rule.keep_at_least):
             continue
         source = s.profile.where("config", "recovery_items", index)
-        if (drink := _take(s, rule, item_id, s.label("item", rule.item), source)) is not None:
+        # The player is told what we drink it for: seen live, 80% < 50%.
+        until = rule.model_copy(update={"hp_below": Amount(pct, True)})
+        if (drink := _take(s, until, item_id, s.label("item", rule.item), source)) is not None:
             return drink
     return None
 
@@ -372,12 +456,12 @@ def _take(
 ) -> Intent | None:
     """``gone``: what stands before it in its line and is not in the bag."""
     if potions.saved(s, item_id):
-        s.skip(label, "轉職任務要用，不喝", source)
+        s.skip(label, "任務、做藥水或賣錢要用，不喝", source)
         return None
     stacks = [b for b in s.frame.bag if b.item_id == item_id and b.amount > 0]
     left = _in_stock(s, item_id)
     unit = "瓶" if "藥水" in label else "個"
-    if _is_built_in(rule, source) and (other := potions.cheaper_will_do(s, item_id)) is not None:
+    if (other := _cheaper_one(s, rule, item_id, source)) is not None:
         s.skip(label, f"怪打得不痛，先喝便宜的{KINDS[other].name}", source)
         return None
     if left - 1 < rule.keep_at_least or not stacks:
@@ -388,6 +472,8 @@ def _take(
         return None
     if (refused := s.memory.why_suspended(item_key(item_id))) is not None:
         s.skip(label, refused, source)
+        if rule.hp_below is not None and s.memory.suspended_until(item_key(item_id)) - s.now <= SOON_MS:
+            s.hp_item_soon = True
         return None
     ready = [b for b in stacks if b.ready_at_ms is None or b.ready_at_ms <= s.now]
     if not ready:
@@ -397,19 +483,14 @@ def _take(
             s.hp_item_soon = True
         return None
     stack = min(ready, key=lambda b: b.index)
-    return s.intent(
-        ActionKind.USE_ITEM,
-        {"index": stack.index, "item_id": item_id, "fingerprint": stack.fingerprint, "amount": 1},
-        _urgency(s, rule),
-        f"{label} × 1",
-        f"{_wanted_text(s, rule)}，{f'沒有{gone}，' if gone else ''}剩 {left} {unit}",
-        source,
-        {item_key(item_id): 1},
-    )
+    why = f"{_wanted_text(s, rule)}，{f'沒有{gone}，' if gone else ''}剩 {left} {unit}"
+    return s.use(stack, f"{label} × 1", why, source, _urgency(s, rule))
 
 
-def _is_built_in(rule: RecoveryItem, source: SourceRef | None) -> bool:
-    return not rule.mine and source is not None and source.file.startswith("presets/")
+def _cheaper_one(s: Situation, rule: RecoveryItem, item_id: int, source: SourceRef | None) -> int | None:
+    """What is drunk in its place, once HP are low enough for that one. Never for a rule of the player."""
+    built_in = not rule.mine and source is not None and source.file.startswith("presets/")
+    return potions.cheaper_will_do(s, item_id) if built_in else None
 
 
 def _urgency(s: Situation, rule: RecoveryItem) -> Priority:
@@ -462,11 +543,18 @@ def low_hp(s: Situation) -> Outcome:
             # Seen live: resting for SP, and a healing skill refused every two seconds, for nobody casts while sitting.
             up = isinstance(heal, Intent) and s.me.sitting is True
             return stand_up(s, "要施放補血技能", Priority.RECOVERY) if up else heal
+    if s.waits is not None and s.safe:
+        # With nothing at us the rest has time until the steps in between have been asked.
+        return None
     if s.used_up and not sits_for_hp(s) and not _more_hp_items(s):
         why = f"{now}，補血道具用完：{'、'.join(s.used_up)}"
         about = departure.POTIONS if s.profile.settings.items.potions.enabled else ""
         if (home := departure.request(s, "no_supply", why, urgent=True, about=about)) is not None:
             return home
+    if low and not s.safe:
+        # One that is to be cleared first stands beside us and does not strike yet.
+        why = f"{now} < {auto.hp_below}，怪就在旁邊，沒有可用的補血"
+        return get_away(s, "danger", why, s.where("teleport_auto", "hp_below"), fly=True)
     if low:
         # Nothing is at us: flying would only bring us to something that is.
         return leave(s, "danger", f"{now} < {auto.hp_below}，沒有可用的補血")
@@ -489,19 +577,30 @@ def _well_enough(s: Situation) -> bool:
 def own_heal(s: Situation) -> tuple[Outcome, bool]:
     """The healing skill among the buffs: cast now, and whether it is there at all to live on without potions."""
     able = False
-    for index, rule in enumerate(s.config.buffs):
-        if rule.hp_below is None:
-            continue
+    for index, rule in s.heals:
         if s.waiting(*CASTS) is not None:
             return Hold("等待施法的結果"), True
-        if (out := combat.try_rule(s, ("config", "buffs", index), rule, Priority.RECOVERY)) is not None:
+        out = _shelter(s, index) or combat.try_rule(s, ("config", "buffs", index), rule, Priority.RECOVERY)
+        if out is not None:
             return out, True
-        skill_id = id_of(s.profile.names, "skill", rule.skill)
-        skill = next((k for k in s.frame.skills if k.skill_id == skill_id and k.level > 0), None)
+        skill = s.learned(id_of(s.profile.names, "skill", rule.skill))
         sp = s.memory.reservations.available(s.frame, "sp")
         if skill is not None and sp is not None and skill.sp_cost is not None and sp >= skill.sp_cost:
             able = able or rule.sp_above is None or rule.sp_above.above(s.me.sp, s.me.max_sp) is True
     return None, able
+
+
+def _shelter(s: Situation, above: int) -> Outcome:
+    """A Safety Wall for a low HP, when the player has it above the healing in place ``above``. Seen live: an arch
+    bishop with two illusion zombies on her healed 66 times in 2.5 minutes until her SP was gone, and cast it once. On
+    the way to another map we would walk out of it."""
+    if (ground := s.config.lock_map.map) is not None and map_key(ground) != map_key(s.me.map):
+        return None
+    for index, rule in enumerate(s.config.buffs[:above]):
+        if rule.hp_below is not None and id_of(s.profile.names, "skill", rule.skill) == SAFETY_WALL:
+            extra = [close_up.wants_shelter(s)]
+            return combat.try_rule(s, ("config", "buffs", index), rule, Priority.RECOVERY, extra=extra)
+    return None
 
 
 def heal_in_a_trial(s: Situation) -> Intent | None:
@@ -522,7 +621,8 @@ def _more_hp_items(s: Situation) -> bool:
 
 
 def wants_hp_item(s: Situation) -> bool:
-    """HP is still so low that one of those in the bag is for it."""
+    """HP is still so low that one of those in the bag is for it, and it will be taken. Seen live: with 72 % the bread
+    waited for the cheaper red potion, that one for 70 %, and the mage stood beside the shop for a minute."""
     if not s.me.max_hp or s.me.hp is None:
         return False
     return any(
@@ -530,7 +630,8 @@ def wants_hp_item(s: Situation) -> bool:
         and rule.hp_below.below(s.me.hp, s.me.max_hp) is True
         and (item_id := id_of(s.profile.names, "item", rule.item)) is not None
         and _in_stock(s, item_id) > rule.keep_at_least
-        for rule in s.config.recovery_items
+        and _cheaper_one(s, rule, item_id, s.profile.where("config", "recovery_items", index)) is None
+        for index, rule in enumerate(s.config.recovery_items)
     )
 
 
@@ -585,19 +686,14 @@ def why_not_rest(s: Situation) -> tuple[str, SourceRef | None] | None:
         return f"看到要先清掉的{first.label}", first.source
     if s.me.weight is None or not s.me.max_weight:
         return "負重未知，無法確認坐下會不會回復", source
-    if no_regen(s):
+    if s.no_regen:
         return f"負重 {percent(s.me.weight, s.me.max_weight)}，坐下不會自然回復", source
     refused = s.memory.why_suspended("sit")
     return None if refused is None else (refused, source)
 
 
-def no_regen(s: Situation) -> bool:
-    """HP and SP do not come back by themselves."""
-    return bool(s.me.max_weight) and (s.me.weight or 0) * 100 >= NO_REGEN_PCT * (s.me.max_weight or 0)
-
-
 def _can_go_on_without_sp(s: Situation) -> bool:
-    return s.by_hand or any(
+    return not s.needs_sp or any(
         rule.sp_below is not None
         and (item_id := id_of(s.profile.names, "item", rule.item)) is not None
         and _in_stock(s, item_id) > rule.keep_at_least
@@ -610,8 +706,7 @@ def sits_for_sp(s: Situation) -> bool:
     drink. Seen live: a monk with 50 potions hunted for forty seconds and sat for three minutes, again and again."""
     if not s.config.sit_auto.only_when_needed or "sp" in s.config.sit_auto.always:
         return True
-    heals = any(rule.hp_below is not None for rule in s.config.buffs)
-    return not s.by_hand or (heals and not _more_hp_items(s))
+    return s.needs_sp or (bool(s.heals) and not _more_hp_items(s))
 
 
 def _too_dear(s: Situation) -> bool:
@@ -641,13 +736,13 @@ def rest(s: Situation) -> Outcome:
         _, leave_at, now, top = limits[name]
         if leave_at is not None and leave_at.below(now, top) is not False:
             wish.add(name)
-    if auto.sp_enter is not None and not s.by_hand and _too_dear(s):
+    if auto.sp_enter is not None and s.needs_sp and _too_dear(s):
         wish.add("sp")
     if "hp" in wish and not sits_for_hp(s):
         wish.discard("hp")
     if "sp" in wish and not sits_for_sp(s):
         wish.discard("sp")
-    if "hp" in wish and any(r.hp_below is not None and r.hp_below.below(s.me.hp, s.me.max_hp) for r in s.config.buffs):
+    if "hp" in wish and s.may_heal:
         # Our own healing is much faster than sitting.
         heal, can_heal = own_heal(s)
         if can_heal:
@@ -659,7 +754,7 @@ def rest(s: Situation) -> Outcome:
         if wish and auto.enabled:
             s.skip("坐下休息", *why_not)
         s.memory.resting = frozenset()
-        if "sp" in wish and auto.enabled and s.safe and no_regen(s) and not _can_go_on_without_sp(s):
+        if "sp" in wish and auto.enabled and s.safe and s.no_regen and not _can_go_on_without_sp(s):
             why = f"SP {percent(s.me.sp, s.me.max_sp)}，{why_not[0]}；請減輕負重到 {NO_REGEN_PCT}% 以下"
             return leave(s, "overweight", why)
         return _stand_up(s, why_not[0])

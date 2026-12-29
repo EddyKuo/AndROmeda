@@ -28,7 +28,7 @@
 class TwroText {
 public:
     bool load(const std::filesystem::path& file);
-    // Rows: "mob", "npc", "name", "say", "menu", "term", "noun", "talk" or "sys"
+    // Rows: "mob", "npc", "name", "say", "menu", "term", "noun", "talk", "sys" or "answer"
     // (see build_twro_text.py).
     void add_row(std::string_view line);
     // The player's character: a name like "Cardinal" is not an NPC or an item.
@@ -37,6 +37,8 @@ public:
     [[nodiscard]] const std::string* monster(std::uint32_t class_id) const;
     // The same, but a name a script gave one monster ("Job Change Monster", `foe` rows) comes before its class.
     [[nodiscard]] const std::string* monster(std::uint32_t class_id, std::string_view name) const;
+    // A pet, homunculus, mercenary or elemental that still has the name its class came with ("Poring", "Lif"; `mate` rows).
+    [[nodiscard]] const std::string* mate(std::uint32_t class_id, std::string_view name) const;
     // `name` as the server sends it (anything after '#' is ignored).
     [[nodiscard]] const std::string* npc(const std::string& map, int x, int y, std::string_view name) const;
     // One dialogue page or part (the lines said since the last next, close
@@ -44,6 +46,11 @@ public:
     // speaker lines through the NPC names). Untranslated lines stay.
     [[nodiscard]] std::vector<std::string> dialogue(const std::vector<std::string>& lines) const;
     [[nodiscard]] std::string menu_option(const std::string& option) const;
+    // What to send for `typed` in an NPC's text box: scripts compare it with
+    // an English text ("Bruspetti") that the page shows in Chinese ("布魯"),
+    // so an `answer` row turns the Chinese back. Spaces and punctuation do not
+    // count; anything else, English too, goes out as typed.
+    [[nodiscard]] std::string answer(const std::string& typed) const;
     // A chat or announcement line as the server sends it: "Name : text"
     // (npctalk, a unit's talk) gets both halves translated; any other line
     // (an announcement, dispbottom, a server message) as a whole. What
@@ -88,8 +95,10 @@ private:
 
     std::map<std::uint32_t, std::string> monsters_;
     std::map<std::tuple<std::string, int, int, std::string>, std::string> npcs_;
+    std::map<std::pair<std::uint32_t, std::string>, std::string> mates_;
     std::map<std::string, std::string> npc_by_name_; // first Chinese name per English name
     std::map<std::string, std::string> says_, menus_, terms_, talks_, syss_, names_, nouns_, foes_;
+    std::map<std::string, std::string> answers_; // Chinese without punctuation -> English
     std::vector<Pattern> patterns_;
     std::size_t chat_patterns_ = 0;
     std::filesystem::path missing_file_;

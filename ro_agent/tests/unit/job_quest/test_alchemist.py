@@ -9,10 +9,10 @@ from functools import partial
 from pathlib import Path
 
 import pytest
-from course_world import CourseWorld, Run, person
+from course_world import PLAN, CourseWorld, Run, person
 
 from ro_agent.engine.types import Cell, Quest
-from ro_agent.sources.mock_town import WEIGHTS, Npc, Page, Script, TownWorld
+from ro_agent.sources.mock_town import GLASS, SPARE_BOW, WEIGHTS, Npc, Page, Script, TownWorld, new_item
 
 FLOWER, FURNACE, KARVODAILNIROL, MIXTURE = 710, 612, 972, 974
 # What Juno wants, as the quest has it by then.
@@ -80,6 +80,24 @@ async def test_a_hundred_furnaces_are_bought_in_a_talk_and_carried_home(
     assert run.world.said.count(105) == 1
     # Those for Juno are there already.
     assert run.world.has(FURNACE) == 5
+
+
+async def test_what_was_made_out_at_the_storage_is_not_sold_at_the_dealer_of_the_quest(tmp_path: Path) -> None:
+    """Seen live: three bows made out in Prontera, and off on foot to sell them to the arrow dealer in Lighthalzen."""
+
+    def finds(world: CourseWorld) -> None:
+        begin_at(world, 2030, {})
+        world.pays[SPARE_BOW] = 100
+        world.bag += [new_item(90 + n, SPARE_BOW, 1, identified=False) for n in range(3)]
+        # With wings nothing has to be bought first, on another trip.
+        world.bag += [new_item(80, GLASS, 5), new_item(81, 602, 5)]
+
+    more = PLAN + "items: {{ identify: {{ enabled: true }} }}\n"
+    run = Run(tmp_path, "alchemist", 0, finds, bring=False, plan=more)
+    await run.until(lambda: any("買轉職要的" in reason for reason in run.reasons))
+    first = next(at for at, reason in enumerate(run.reasons) if "先看倉庫" in reason)
+    assert any(reason.startswith("鑑定裝備") for reason in run.reasons[first:])
+    assert not [reason for reason in run.reasons[first:] if reason.startswith("和商人交易")]
 
 
 async def test_the_hidden_way_begins_again_when_somebody_was_not_ready(tmp_path: Path) -> None:

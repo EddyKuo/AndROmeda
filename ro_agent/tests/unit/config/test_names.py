@@ -8,8 +8,10 @@ import pytest
 from settings_folders import Folders
 
 from ro_agent.config.catalog import JsonCatalog, NoCatalog
+from ro_agent.config.loader import SHOT
 from ro_agent.config.profile import NameTable, Resolved
 from ro_agent.config.resolver import MAX_BATCH, CatalogChanged, look_up
+from ro_agent.config.spoken import ITEMS
 from ro_agent.config.values import Ref
 
 SMALL: dict[str, Any] = {
@@ -133,7 +135,7 @@ def test_a_misspelt_name_is_refused_with_suggestions(folders: Folders) -> None:
     (problem,) = folders.problems()
     assert str(problem.source) == "control/config.yaml:2" and problem.path == "config.attack_skills.0.skill"
     assert (
-        "找不到技能「箭雨風爆」，您是不是指" in problem.message
+        "找不到技能「箭雨風爆」，你是不是指" in problem.message
         and '"箭雨風暴 #2233"（RA_ARROWSTORM）' in problem.message
     )
 
@@ -172,7 +174,8 @@ def test_names_that_are_not_names(folders: Folders, text: str, part: str) -> Non
 def test_others_and_ranges_need_no_look_up(folders: Folders) -> None:
     folders.write({"control/monsters.yaml": 'priority_order: [瘋兔, "@others"]\nignore_list: ["6001..6046"]\n'})
     profile = folders.loader().load(None)
-    assert set(profile.names.entries) == {("monster", "瘋兔")} and not profile.warnings
+    ours = {*SHOT, *(("item", item_id) for item_id in ITEMS)}
+    assert set(profile.names.entries) - ours == {("monster", "瘋兔")} and not profile.warnings
 
 
 def test_without_a_catalog_names_wait_and_do_not_fail(folders: Folders) -> None:
@@ -202,3 +205,12 @@ def test_the_table_of_the_game_knows_every_name(tmp_path: Path) -> None:
     # A slip is a mistake here, and no name to be looked up later.
     wrong = one(table, "item", "蒼蠅翅榜")
     assert wrong.status == "not_found" and "蒼蠅翅膀 #601" in wrong.candidates[0]
+
+
+def test_arrows_that_no_settings_name_are_called_by_their_names(folders: Folders) -> None:
+    """Seen live: 「買1774」 and 「排在1754前面」. They are chosen by what they do with the bow."""
+    rows = [[1754, "Crystal_Arrow", "水靈箭矢", 0], [1774, "Hunting_Arrow", "終極獵殺箭矢", 0]]
+    catalog = JsonCatalog({"version": "arrows", "domains": {"item": {"complete": True, "rows": rows}}})
+    folders.write({"control/config.yaml": "combat: {}\n"})
+    names = folders.loader(catalog).load(None).names
+    assert [names.label("item", id_) for id_ in (1754, 1774)] == ["水靈箭矢", "終極獵殺箭矢"]

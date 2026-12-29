@@ -141,12 +141,12 @@ BETTER: Mapping[int, tuple[int, ...]] = {
 # To a hunting map the arrow of the shops that kills fastest what lives there.
 _ON = {
     1751: """
-abbey01 abbey02 abbey03 alde_dun04 ama_dun01 ayo_dun02 ba_2whs01 einbech gef_dun01 gef_dun02 gef_dun03 gl_cas01_
-gl_cas02 gl_church gl_chyard gl_chyard_ gl_in01 gl_knt01 gl_knt02 gl_prison gl_prison1 gon_dun03 in_sphinx1 in_sphinx2
-in_sphinx4 kh_dun01 kh_dun02 lou_dun02 ma_dun01 ma_fild01 mag_dun02 mag_dun03 moc_fild20 moc_fild21 moc_fild22
-moc_pryd02 moc_pryd03 moc_pryd04 nameless_n nif_fild02 niflheim odin_tem01 odin_tem02 odin_tem03 orcsdun01 orcsdun02
-pay_d03_i pay_dun01 pay_dun02 pay_dun04 prt_q prt_sewb1 prt_sewb2 prt_sewb3 prt_sewb4 ra_san01 ra_san02 ra_san03
-ra_san05 tha_t03 tha_t05 tha_t06 tha_t07 tha_t08 tha_t10 tha_t12 treasure_n2
+abbey01 abbey02 abbey03 alde_dun04 ama_dun01 ayo_dun02 ba_2whs01 einbech gef_d01_i gef_dun01 gef_dun02 gef_dun03
+gl_cas01_ gl_cas02 gl_church gl_chyard gl_chyard_ gl_in01 gl_knt01 gl_knt02 gl_prison gl_prison1 gon_dun03 in_sphinx1
+in_sphinx2 in_sphinx4 kh_dun01 kh_dun02 lou_dun02 ma_dun01 ma_fild01 mag_dun02 mag_dun03 moc_fild20 moc_fild21
+moc_fild22 moc_pryd02 moc_pryd03 moc_pryd04 nameless_n nif_fild02 niflheim odin_tem01 odin_tem02 odin_tem03 orcsdun01
+orcsdun02 pay_d03_i pay_dun01 pay_dun02 pay_dun04 prt_q prt_sewb1 prt_sewb2 prt_sewb3 prt_sewb4 ra_san01 ra_san02
+ra_san03 ra_san05 tha_t03 tha_t05 tha_t06 tha_t07 tha_t08 tha_t10 tha_t12 treasure_n2
 """,
     1752: """
 alde_dun01 alde_dun03 ama_dun03 ant_d02_i anthell01 anthell02 ayo_dun01 ayo_fild01 ayo_fild02 ba_lib ba_maison ba_pw02
@@ -194,3 +194,22 @@ ba_lost c_tower3 c_tower3_ ein_d02_i gefenia01 gefenia02 gefenia03 gefenia04 hu_
 """,
 }
 BEST: Mapping[str, int] = {place: arrow for arrow, on in _ON.items() for place in on.split()}
+# Where one without an element is not worth shooting, whatever else speaks for it.
+GHOSTS = frozenset(
+    """
+ecl_tdun01 ecl_tdun02 ecl_tdun03 ein_dun03 odin_tem01 odin_tem02 odin_tem03 tha_t12
+""".split()
+)
+# To a bow the arrow that belongs to it, and by how many per cent the two hit harder from afar.
+PAIRS: Mapping[int, tuple[int, int]] = {
+    1718: (1774, 50),
+    1726: (1774, 50),
+    1746: (1773, 50),
+    18174: (1774, 50),
+}
+# Of those arrows: who alone has them, as in the settings (map, cell, entry of his menu), the price of one,
+# and its weight in tenths.
+FAR: Mapping[int, tuple[str, int, int]] = {
+    1773: ("mora 106 117 2", 5, 1),
+    1774: ("mora 106 117 2", 5, 1),
+}

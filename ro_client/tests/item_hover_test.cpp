@@ -122,11 +122,12 @@ int main() {
     // The information of a list row.
     auto bow = entry(7, 1701, it_weapon).item;
     bow.refine = 7, bow.location = 34, bow.cards = {4001, 0, 0, 0}, bow.identified = false, bow.grade = 2;
-    bow.option_count = 3, bow.options[0].index = 1, bow.options[2].index = 5; // the second one is empty
-    require(item_tooltip::source_of(bow).options == 2, "random options counted");
+    bow.option_count = 3, bow.options[0].index = 1, bow.options[2] = {5, 12, 1}; // the second one is empty
+    require(item_tooltip::source_of(bow).options[2].value == 12, "random options kept");
     const auto back = item_tooltip::inventory_item_of(item_tooltip::source_of(bow), 3);
     require(back.item_id == 1701 && back.type == it_weapon && back.location == 34 && back.refine == 7 &&
-                back.cards == bow.cards && !back.identified && back.grade == 2 && back.equipment,
+                back.cards == bow.cards && !back.identified && back.grade == 2 && back.equipment &&
+                back.option_count == 3 && back.options[0].index == 1 && back.options[2].value == 12,
             "nothing lost on the way");
     require(item_tooltip::inventory_item_of({.item_id = 2301}, 1).type == it_armor, "no type, card slots: equipment");
     require(item_tooltip::inventory_item_of({.item_id = 501}, 0).type == it_etc, "no type, no slots");

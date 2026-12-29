@@ -19,7 +19,16 @@ ACTION = "動作"
 IMPORTANT = frozenset({"狀態", "設定", "事件", "錯誤", "登入", "連線", "重播"})
 #: What changes the bag or the purse for good.
 TRADES = frozenset(
-    {ActionKind.SHOP_BUY, ActionKind.SHOP_SELL, ActionKind.REPAIR, ActionKind.STORAGE_PUT, ActionKind.STORAGE_TAKE}
+    {
+        ActionKind.SHOP_BUY,
+        ActionKind.SHOP_SELL,
+        ActionKind.BARTER_BUY,
+        ActionKind.REPAIR,
+        ActionKind.REFINE_DO,
+        ActionKind.CARD_INSERT,
+        ActionKind.STORAGE_PUT,
+        ActionKind.STORAGE_TAKE,
+    }
 )
 RESULTS = {
     TicketState.CONFIRMED: "完成",

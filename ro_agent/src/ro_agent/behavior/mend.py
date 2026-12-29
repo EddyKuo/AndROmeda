@@ -3,11 +3,11 @@
 from __future__ import annotations
 
 from ro_agent.behavior import recovery
-from ro_agent.behavior.memory import CASTS, Mend
+from ro_agent.behavior.memory import CASTS, Memory, Mend
 from ro_agent.behavior.movement import stand_up
 from ro_agent.behavior.situation import Hold, Outcome, Situation
 from ro_agent.behavior.town import goods
-from ro_agent.engine.types import ActionKind, Priority
+from ro_agent.engine.types import ActionKind, Intent, Priority
 from ro_agent.rules.conditions import percent
 from ro_agent.rules.first_jobs import NOVICES
 
@@ -66,22 +66,30 @@ def too_low(s: Situation) -> bool:
 
 
 def _skill(s: Situation, mend: Mend) -> Outcome:
-    if not any(r.hp_below is not None and r.hp_below.below(s.me.hp, s.me.max_hp) for r in s.config.buffs):
+    if not s.may_heal:
         return None
-    heal, able = recovery.own_heal(s)
+    heal, able, now = *recovery.own_heal(s), s.now
     if heal is not None:
         if s.me.sitting is True:
             return stand_up(s, "要施放補血技能", Priority.RECOVERY)
-        mend.cast_ms = s.now
+        if isinstance(heal, Intent):
+            return s.once_sent(heal, lambda memory: _has_cast(memory, now))
+        # The one before is still on its way.
+        mend.cast_ms = now
         return heal
     if able and mend.cast_ms is not None and s.now - mend.cast_ms < SKILL_SOON_MS:
         return Hold("復活後先回血：等補血技能")
     return None
 
 
+def _has_cast(memory: Memory, now: int) -> None:
+    if memory.mend is not None:
+        memory.mend.cast_ms = now
+
+
 def _by_itself(s: Situation, mend: Mend) -> Outcome:
     now = f"HP {percent(s.me.hp, s.me.max_hp)}"
-    if recovery.no_regen(s):
+    if s.no_regen:
         return _done(s, f"復活後 {now}，負重太高不會自然回血，直接出發")
     if s.me.job_id in NOVICES:
         # Dying costs a novice nothing, and the first kill brings a level with all of its HP.
@@ -92,8 +100,7 @@ def _by_itself(s: Situation, mend: Mend) -> Outcome:
     trip = s.memory.town.trip
     if trip is not None and not mend.shopped and (goods.budget(s) >= FEW_POTIONS_ZENY or goods.to_sell(s)):
         mend.shopped = True
-        trip.done = {name for name in trip.done if name.partition(":")[0] not in ("storage", "shop")}
-        trip.potions, trip.bought = None, set()
+        trip.shop_again("storage")
         return Hold(f"復活後 {now}，沒有藥水：再到倉庫和商店看一次")
     if s.profile.training is not None:
         # The death has made that ground too hard for now, and the plan has an easier one (routes). Nobody waits in

@@ -1,6 +1,6 @@
 // Swordman skills. Ported from rathena src/map/skills/swordman/bash.cpp, magnum.cpp, provoke.cpp and
 // skill_factory_swordman.cpp (SM_ENDURE as StatusSkillImpl) (commit 1c33058), GPL-3.0.
-// SM_SWORD / SM_TWOHAND are masteries (WeaponAttack.AddMastery), SM_RECOVERY is natural regen (not ported yet).
+// SM_SWORD / SM_TWOHAND are masteries (WeaponAttack.AddMastery), SM_RECOVERY is natural regen (Status/NaturalHeal.cs).
 // Provoke sets the monster's provoke_flag (provoke.cpp:38-42, Units/MobAi.CanChangeTarget).
 // Provoke's Coma check: Combat.CheckComa (battle_check_coma, provoke.cpp:43-45).
 using RoServer.Core.Battle;

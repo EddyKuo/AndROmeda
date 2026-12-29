@@ -1,0 +1,879 @@
+{
+ "build_agent_arrows.py": {
+  "rathena": "1c3305835acb7387463b9e1395c2b58082bc8a1b",
+  "folders": [],
+  "from": {
+   "ro_agent/presets/maps.json": "04e72780d4b11782",
+   "ro_agent/src/ro_agent/rules/gates.py": "2f29563ddb3c1e76",
+   "ro_server/data/import/db/item_db.yml": "def4faae550877d9",
+   "tools/datagen/agent_items.py": "397b600457b2df10",
+   "tools/datagen/build_agent_arrows.py": "55f4198db48570fb",
+   "tools/datagen/build_agent_builds.py": "51b17fe2622d859a",
+   "tools/datagen/build_agent_routes.py": "804db5eea8365669",
+   "tools/datagen/rank_hunting_spots.py": "6ab2c2021ac6cc44"
+  },
+  "made": {
+   "ro_agent/src/ro_agent/rules/arrow_table.py": "85b8315a0d60d8ed"
+  }
+ },
+ "build_agent_boosts.py": {
+  "rathena": "1c3305835acb7387463b9e1395c2b58082bc8a1b",
+  "folders": [],
+  "from": {
+   "ro_agent/presets/builds.json": "a1e986c4b64e7160",
+   "ro_agent/presets/control/monsters.yaml": "d85b09c0053fd8e5",
+   "ro_agent/presets/towns.json": "dd3ead3d6239df6d",
+   "ro_agent/src/ro_agent/rules/gates.py": "2f29563ddb3c1e76",
+   "ro_server/data/import/db/item_db.yml": "def4faae550877d9",
+   "ro_server/data/import/npc/warper_tw.txt": "2e4d887b1e4bd8da",
+   "tools/datagen/agent_items.py": "397b600457b2df10",
+   "tools/datagen/build_agent_boosts.py": "cf32d6145715b443",
+   "tools/datagen/build_agent_bows.py": "30b09b9c33a1bb3e",
+   "tools/datagen/build_agent_builds.py": "51b17fe2622d859a",
+   "tools/datagen/build_agent_routes.py": "804db5eea8365669",
+   "tools/datagen/build_agent_weapons.py": "688609d2e59fc307",
+   "tools/datagen/rank_hunting_spots.py": "6ab2c2021ac6cc44"
+  },
+  "made": {
+   "ro_agent/src/ro_agent/rules/boost_table.py": "4c0ad81231d59b32"
+  }
+ },
+ "build_agent_bows.py": {
+  "rathena": "1c3305835acb7387463b9e1395c2b58082bc8a1b",
+  "folders": [],
+  "from": {
+   "ro_agent/presets/builds.json": "a1e986c4b64e7160",
+   "ro_agent/presets/control/monsters.yaml": "d85b09c0053fd8e5",
+   "ro_agent/presets/towns.json": "dd3ead3d6239df6d",
+   "ro_agent/src/ro_agent/rules/gates.py": "2f29563ddb3c1e76",
+   "ro_server/data/import/db/item_db.yml": "def4faae550877d9",
+   "ro_server/data/import/npc/warper_tw.txt": "2e4d887b1e4bd8da",
+   "tools/datagen/agent_items.py": "397b600457b2df10",
+   "tools/datagen/build_agent_bows.py": "30b09b9c33a1bb3e",
+   "tools/datagen/build_agent_builds.py": "51b17fe2622d859a",
+   "tools/datagen/build_agent_routes.py": "804db5eea8365669",
+   "tools/datagen/rank_hunting_spots.py": "6ab2c2021ac6cc44"
+  },
+  "made": {
+   "ro_agent/src/ro_agent/rules/bow_table.py": "d82a20b86a9493e4"
+  }
+ },
+ "build_agent_builds.py": {
+  "rathena": "1c3305835acb7387463b9e1395c2b58082bc8a1b",
+  "folders": [
+   "ro_agent/builds/*.yaml"
+  ],
+  "from": {
+   "ro_agent/builds/archer_thief.yaml": "78c30eea24b6dbcd",
+   "ro_agent/builds/expanded.yaml": "443e1170a3d9527b",
+   "ro_agent/builds/mage_acolyte.yaml": "056655d83a5fbb0f",
+   "ro_agent/builds/swordman_merchant.yaml": "4fdf2633d2facf11",
+   "ro_client/src/locale/job_titles.cpp": "0ec4b72d9569bb1e",
+   "tools/datagen/build_agent_builds.py": "51b17fe2622d859a"
+  },
+  "made": {
+   "ro_agent/presets/builds.json": "a1e986c4b64e7160",
+   "ro_agent/tests/unit/config/build_rules.json": "2b02943d0396037f"
+  }
+ },
+ "build_agent_cards.py": {
+  "rathena": "1c3305835acb7387463b9e1395c2b58082bc8a1b",
+  "folders": [],
+  "from": {
+   "ro_agent/loot/cards.yaml": "33ef0a5dc9fbaf4a",
+   "ro_agent/src/ro_agent/rules/gates.py": "2f29563ddb3c1e76",
+   "ro_agent/src/ro_agent/rules/gear_styles.py": "77bb5534956cc67e",
+   "ro_server/data/import/db/item_db.yml": "def4faae550877d9",
+   "tools/datagen/agent_items.py": "397b600457b2df10",
+   "tools/datagen/build_agent_bows.py": "30b09b9c33a1bb3e",
+   "tools/datagen/build_agent_builds.py": "51b17fe2622d859a",
+   "tools/datagen/build_agent_cards.py": "557ede065b5272ab",
+   "tools/datagen/build_agent_gear.py": "ef34e9444fc6dd47",
+   "tools/datagen/build_agent_routes.py": "804db5eea8365669",
+   "tools/datagen/build_agent_towns.py": "5717cdcfc6938221",
+   "tools/datagen/build_agent_weapons.py": "688609d2e59fc307",
+   "tools/datagen/build_map_npcs.py": "672414bd2677efa7",
+   "tools/datagen/rank_hunting_spots.py": "6ab2c2021ac6cc44"
+  },
+  "made": {
+   "ro_agent/presets/card_list.txt": "0c0bf8d4d522bc5b",
+   "ro_agent/src/ro_agent/rules/card_table.py": "7d44f18149bc8733"
+  }
+ },
+ "build_agent_careers.py": {
+  "rathena": "1c3305835acb7387463b9e1395c2b58082bc8a1b",
+  "folders": [],
+  "from": {
+   "ro_agent/presets/builds.json": "a1e986c4b64e7160",
+   "ro_agent/presets/gear_goals.json": "628f7f00063c6c3a",
+   "ro_agent/presets/maps.json": "04e72780d4b11782",
+   "ro_agent/presets/one_map.json": "aba03f74c14a5674",
+   "ro_agent/presets/routes.json": "1d76ad6f9af95a88",
+   "ro_agent/src/ro_agent/config/builds.py": "3c915a18a1ec8844",
+   "ro_agent/src/ro_agent/config/careers.py": "d8695a989d12a9c4",
+   "ro_agent/src/ro_agent/config/ladder.py": "3d76a760a685059d",
+   "ro_agent/src/ro_agent/config/plan_name.py": "fc065e869eadb55e",
+   "ro_agent/src/ro_agent/config/routes.py": "c81305fb865f24b5",
+   "ro_agent/src/ro_agent/engine/types.py": "0a22175bed54f2ee",
+   "ro_agent/src/ro_agent/rules/grounds.py": "a2f28e8a13e69b5e",
+   "ro_agent/src/ro_agent/rules/grounds_table.py": "a3cd6b45a7f1ee7c",
+   "ro_agent/src/ro_agent/rules/job_names.py": "fd8c8adca0d1f80b",
+   "ro_agent/src/ro_agent/rules/job_tree.py": "de26c0cf59001515",
+   "ro_agent/src/ro_agent/rules/map_names.py": "6a2fe60cccc5ea7d",
+   "ro_agent/src/ro_agent/rules/map_names_table.py": "872f6c0b65739f6b",
+   "ro_agent/src/ro_agent/rules/needs_table.py": "d10e8808724983e8",
+   "tools/datagen/build_agent_careers.py": "afacbf9316baf17a"
+  },
+  "made": {
+   "ro_agent/presets/careers/元素支配者.yaml": "b01c3b1ce5a2eaf0",
+   "ro_agent/presets/careers/十字影武.yaml": "5d728fe3a04da0a5",
+   "ro_agent/presets/careers/夜行使.yaml": "c98e4ab015b3d693",
+   "ro_agent/presets/careers/天帝.yaml": "9e4c913c1eb9b443",
+   "ro_agent/presets/careers/天籟頌者.yaml": "fafad2f78945bb31",
+   "ro_agent/presets/careers/契靈士.yaml": "4881234f35b86134",
+   "ro_agent/presets/careers/帝國聖衛軍.yaml": "c2895159b659d022",
+   "ro_agent/presets/careers/樂之舞靈.yaml": "83c38bb4206e310a",
+   "ro_agent/presets/careers/樞機主教.yaml": "631e82a96fff3bc5",
+   "ro_agent/presets/careers/機甲神匠.yaml": "05e8913498f2433c",
+   "ro_agent/presets/careers/流浪忍者.yaml": "bdc975b37ce6354f",
+   "ro_agent/presets/careers/深淵追跡者.yaml": "cd4744ad6329bce7",
+   "ro_agent/presets/careers/生命締造者.yaml": "53f3c7431135e37f",
+   "ro_agent/presets/careers/疾風忍者.yaml": "8092613fc50714b3",
+   "ro_agent/presets/careers/盧恩龍爵.yaml": "283f2f9cbf70d739",
+   "ro_agent/presets/careers/禁咒魔導士.yaml": "e99dfaf89079ed22",
+   "ro_agent/presets/careers/終極初學者.yaml": "b06f3d0e6c29649e",
+   "ro_agent/presets/careers/聖裁者.yaml": "5fe9955f619f2d8e",
+   "ro_agent/presets/careers/風鷹狩獵者.yaml": "ca622ed4863cd5b6",
+   "ro_agent/presets/careers/魂靈師.yaml": "370363dc55497a0f"
+  }
+ },
+ "build_agent_eden_quests.py": {
+  "rathena": "1c3305835acb7387463b9e1395c2b58082bc8a1b",
+  "folders": [
+   "ro_agent/eden_quests/*.yaml"
+  ],
+  "from": {
+   "ro_agent/eden_quests/aigu.yaml": "07e8ec0414100144",
+   "ro_agent/eden_quests/delivery_blanket.yaml": "e01ada4e79543c39",
+   "ro_agent/eden_quests/delivery_honey.yaml": "c7f393ac388e933f",
+   "ro_agent/eden_quests/delivery_insecticide.yaml": "e14ca2151045e711",
+   "ro_agent/eden_quests/gear2_100_ashvacuum.yaml": "1feab9b81ab1e08d",
+   "ro_agent/eden_quests/gear2_60_comodo.yaml": "e6a0a29eac871301",
+   "ro_agent/eden_quests/gear2_70_glastheim.yaml": "8d944e3ae63efd6a",
+   "ro_agent/eden_quests/gear2_80_einbroch.yaml": "70338deefcf7ada1",
+   "ro_agent/eden_quests/gear2_90_icedungeon.yaml": "ee2f398329438b20",
+   "ro_agent/eden_quests/gear2_errand.yaml": "86fd82321d0eb33a",
+   "ro_agent/eden_quests/gear_1a_desert.yaml": "f0b5ca228a47b870",
+   "ro_agent/eden_quests/gear_1b_culvert.yaml": "d86f739169139d82",
+   "ro_agent/eden_quests/gear_2a_ghost_cave.yaml": "fe929c7a76472779",
+   "ro_agent/eden_quests/gear_2b_ant_hell.yaml": "d7a2025d132bccf8",
+   "ro_agent/eden_quests/gear_3a_orc_village.yaml": "3c9e89404e9b025b",
+   "ro_agent/eden_quests/gear_3b_orc_dungeon.yaml": "5b4b8ca28c223e9b",
+   "ro_agent/eden_quests/gear_3c_ocean_city.yaml": "ca308e46640d182e",
+   "ro_agent/eden_quests/search.yaml": "64518da64c942c01",
+   "ro_agent/eden_quests/tickets.yaml": "aadc955cfa82649e",
+   "ro_agent/eden_quests/token_1_banquet.yaml": "a8e5c01b83cd1476",
+   "ro_agent/eden_quests/token_2_sauce.yaml": "06ae2f67fb734474",
+   "ro_agent/eden_quests/token_3_griffon.yaml": "01a6bfca61824489",
+   "ro_agent/eden_quests/token_4_dishes.yaml": "8a4e9d2a02c0c72b",
+   "ro_agent/eden_quests/tutorial_goal.yaml": "a18f1b996bb5a09b",
+   "ro_agent/eden_quests/tutorial_instructor.yaml": "f37e7cdcbaae7f89",
+   "ro_agent/exp_quests/eden.yaml": "343522aef53c0a4a",
+   "ro_agent/presets/builds.json": "a1e986c4b64e7160",
+   "ro_agent/presets/control/monsters.yaml": "d85b09c0053fd8e5",
+   "ro_agent/presets/towns.json": "dd3ead3d6239df6d",
+   "ro_agent/src/ro_agent/rules/gates.py": "2f29563ddb3c1e76",
+   "ro_agent/src/ro_agent/rules/gear_table.py": "429a3e2a61fc8b5e",
+   "ro_agent/src/ro_agent/rules/job_names.py": "fd8c8adca0d1f80b",
+   "ro_agent/src/ro_agent/rules/job_tree.py": "de26c0cf59001515",
+   "ro_server/data/import/db/item_db.yml": "def4faae550877d9",
+   "ro_server/data/import/npc/warper_tw.txt": "2e4d887b1e4bd8da",
+   "tools/datagen/agent_items.py": "397b600457b2df10",
+   "tools/datagen/build_agent_builds.py": "51b17fe2622d859a",
+   "tools/datagen/build_agent_eden_quests.py": "acc075cd03633c61",
+   "tools/datagen/build_agent_jobs.py": "687156a098695020",
+   "tools/datagen/build_agent_routes.py": "804db5eea8365669",
+   "tools/datagen/build_agent_towns.py": "5717cdcfc6938221",
+   "tools/datagen/build_map_npcs.py": "672414bd2677efa7",
+   "tools/datagen/prey_spots.py": "2425e2d084b49f93",
+   "tools/datagen/quest_files.py": "0ac8539073df724f",
+   "tools/datagen/rank_hunting_spots.py": "6ab2c2021ac6cc44"
+  },
+  "made": {
+   "ro_agent/presets/eden_quests.json": "e11240425d5b30f5"
+  }
+ },
+ "build_agent_effects.py": {
+  "rathena": "1c3305835acb7387463b9e1395c2b58082bc8a1b",
+  "folders": [],
+  "from": {
+   "ro_agent/src/ro_agent/rules/gates.py": "2f29563ddb3c1e76",
+   "ro_server/data/import/db/item_db.yml": "def4faae550877d9",
+   "tools/datagen/agent_items.py": "397b600457b2df10",
+   "tools/datagen/build_agent_bows.py": "30b09b9c33a1bb3e",
+   "tools/datagen/build_agent_builds.py": "51b17fe2622d859a",
+   "tools/datagen/build_agent_effects.py": "effdb37cd6d79b2e",
+   "tools/datagen/build_agent_routes.py": "804db5eea8365669",
+   "tools/datagen/rank_hunting_spots.py": "6ab2c2021ac6cc44"
+  },
+  "made": {
+   "ro_agent/src/ro_agent/rules/effect_table.py": "580997a2dba8e4e9"
+  }
+ },
+ "build_agent_exp_quests.py": {
+  "rathena": "1c3305835acb7387463b9e1395c2b58082bc8a1b",
+  "folders": [
+   "ro_agent/exp_quests/*.yaml"
+  ],
+  "from": {
+   "ro_agent/exp_quests/eden.yaml": "343522aef53c0a4a",
+   "ro_agent/exp_quests/eden_100.yaml": "2cbda17e4c481d91",
+   "ro_agent/exp_quests/eden_100b.yaml": "474f68c92b134f7d",
+   "ro_agent/exp_quests/eden_111.yaml": "83d0abab31821714",
+   "ro_agent/exp_quests/eden_111b.yaml": "6ee9861a010d25b2",
+   "ro_agent/exp_quests/eden_121.yaml": "b5b22a78d9427efe",
+   "ro_agent/exp_quests/eden_131b.yaml": "2f1c9ec48a6a603c",
+   "ro_agent/exp_quests/eden_b11.yaml": "482f41ea53bdc8bc",
+   "ro_agent/exp_quests/eden_b26.yaml": "08255e5f66c65188",
+   "ro_agent/exp_quests/eden_b41.yaml": "7d34cd9f36f337b1",
+   "ro_agent/exp_quests/eden_b56.yaml": "f8c5c0874c5abc8b",
+   "ro_agent/exp_quests/eden_b71.yaml": "7099768f13b897d3",
+   "ro_agent/exp_quests/eden_b86.yaml": "62c60af978825af5",
+   "ro_agent/exp_quests/eden_b91.yaml": "645378c89542e2e4",
+   "ro_agent/exp_quests/illusion.yaml": "870baec14745721b",
+   "ro_agent/exp_quests/society.yaml": "4b389fd5548aab3e",
+   "ro_agent/presets/builds.json": "a1e986c4b64e7160",
+   "ro_agent/presets/control/monsters.yaml": "d85b09c0053fd8e5",
+   "ro_agent/presets/towns.json": "dd3ead3d6239df6d",
+   "ro_agent/src/ro_agent/rules/gates.py": "2f29563ddb3c1e76",
+   "ro_agent/src/ro_agent/rules/job_names.py": "fd8c8adca0d1f80b",
+   "ro_agent/src/ro_agent/rules/job_tree.py": "de26c0cf59001515",
+   "ro_server/data/import/db/item_db.yml": "def4faae550877d9",
+   "ro_server/data/import/npc/warper_tw.txt": "2e4d887b1e4bd8da",
+   "tools/datagen/agent_items.py": "397b600457b2df10",
+   "tools/datagen/build_agent_builds.py": "51b17fe2622d859a",
+   "tools/datagen/build_agent_exp_quests.py": "8955d8fbad686f21",
+   "tools/datagen/build_agent_jobs.py": "687156a098695020",
+   "tools/datagen/build_agent_routes.py": "804db5eea8365669",
+   "tools/datagen/build_agent_towns.py": "5717cdcfc6938221",
+   "tools/datagen/build_map_npcs.py": "672414bd2677efa7",
+   "tools/datagen/prey_spots.py": "2425e2d084b49f93",
+   "tools/datagen/quest_files.py": "0ac8539073df724f",
+   "tools/datagen/rank_hunting_spots.py": "6ab2c2021ac6cc44"
+  },
+  "made": {
+   "ro_agent/presets/exp_quests.json": "20937739a40222f5"
+  }
+ },
+ "build_agent_food.py": {
+  "rathena": "1c3305835acb7387463b9e1395c2b58082bc8a1b",
+  "folders": [],
+  "from": {
+   "ro_agent/src/ro_agent/rules/gates.py": "2f29563ddb3c1e76",
+   "ro_server/data/import/db/item_db.yml": "def4faae550877d9",
+   "tools/datagen/agent_items.py": "397b600457b2df10",
+   "tools/datagen/build_agent_bows.py": "30b09b9c33a1bb3e",
+   "tools/datagen/build_agent_builds.py": "51b17fe2622d859a",
+   "tools/datagen/build_agent_food.py": "b809c4346897dbe3",
+   "tools/datagen/build_agent_routes.py": "804db5eea8365669",
+   "tools/datagen/build_agent_worth.py": "d7bc3ad07ba82622",
+   "tools/datagen/rank_hunting_spots.py": "6ab2c2021ac6cc44"
+  },
+  "made": {
+   "ro_agent/src/ro_agent/rules/food_table.py": "fd19477a36545c8e"
+  }
+ },
+ "build_agent_gear.py": {
+  "rathena": "1c3305835acb7387463b9e1395c2b58082bc8a1b",
+  "folders": [
+   "ro_server/data/import/npc/*.conf",
+   "ro_server/data/import/npc/*.txt"
+  ],
+  "from": {
+   "ro_agent/presets/builds.json": "a1e986c4b64e7160",
+   "ro_agent/presets/control/monsters.yaml": "d85b09c0053fd8e5",
+   "ro_agent/presets/towns.json": "dd3ead3d6239df6d",
+   "ro_agent/src/ro_agent/rules/gates.py": "2f29563ddb3c1e76",
+   "ro_agent/src/ro_agent/rules/gear_styles.py": "77bb5534956cc67e",
+   "ro_server/data/import/db/item_db.yml": "def4faae550877d9",
+   "ro_server/data/import/npc/fourth_job_tw.conf": "eb5c290291d9502b",
+   "ro_server/data/import/npc/fourth_job_tw.txt": "f1ec392f6ccb1c1b",
+   "ro_server/data/import/npc/library_tw.conf": "d830815e629db5c1",
+   "ro_server/data/import/npc/library_tw.txt": "9af365c5517a2e41",
+   "ro_server/data/import/npc/ro_client_test.conf": "e101af7b6e144d92",
+   "ro_server/data/import/npc/rune_room_tw.conf": "a54fc50bc9a37018",
+   "ro_server/data/import/npc/rune_room_tw.txt": "83f34bccf60c184d",
+   "ro_server/data/import/npc/tower_trial_tw.conf": "d64df54289e0e735",
+   "ro_server/data/import/npc/tower_trial_tw.txt": "489957b3547e46dd",
+   "ro_server/data/import/npc/warper_tw.conf": "8ec7dd18465cad77",
+   "ro_server/data/import/npc/warper_tw.txt": "2e4d887b1e4bd8da",
+   "server/npc/ro_client_test.txt": "1b4fe830b42f5452",
+   "tools/datagen/agent_items.py": "397b600457b2df10",
+   "tools/datagen/build_agent_bows.py": "30b09b9c33a1bb3e",
+   "tools/datagen/build_agent_builds.py": "51b17fe2622d859a",
+   "tools/datagen/build_agent_gear.py": "ef34e9444fc6dd47",
+   "tools/datagen/build_agent_routes.py": "804db5eea8365669",
+   "tools/datagen/build_agent_towns.py": "5717cdcfc6938221",
+   "tools/datagen/build_agent_weapons.py": "688609d2e59fc307",
+   "tools/datagen/build_map_npcs.py": "672414bd2677efa7",
+   "tools/datagen/rank_hunting_spots.py": "6ab2c2021ac6cc44"
+  },
+  "made": {
+   "ro_agent/presets/gear.json": "365e84073f10107f",
+   "ro_agent/src/ro_agent/rules/gear_table.py": "429a3e2a61fc8b5e"
+  }
+ },
+ "build_agent_gear_goals.py": {
+  "rathena": "1c3305835acb7387463b9e1395c2b58082bc8a1b",
+  "folders": [
+   "ro_agent/gear_goals/*.yaml",
+   "ro_agent/gear_goals/crafts/*.yaml",
+   "ro_agent/gear_goals/exchanges/*.yaml",
+   "ro_agent/gear_goals/ores/*.yaml",
+   "ro_agent/gear_goals/shared/*.yaml",
+   "ro_server/data/import/npc/*.conf",
+   "ro_server/data/import/npc/*.txt"
+  ],
+  "from": {
+   "ro_agent/gear_goals/abyss_chaser.yaml": "41ee9a3675167cd0",
+   "ro_agent/gear_goals/arch_mage.yaml": "88242da14eec1cd5",
+   "ro_agent/gear_goals/biolo.yaml": "21168c8cf7c13d5d",
+   "ro_agent/gear_goals/cardinal.yaml": "ea145ddd89cf28e4",
+   "ro_agent/gear_goals/crafts/arm_guard.yaml": "e897e9a8b84ce766",
+   "ro_agent/gear_goals/crafts/crescent_armguard.yaml": "19ae5067b79325a9",
+   "ro_agent/gear_goals/crafts/huuma_blaze.yaml": "a3b0fe4c20c20431",
+   "ro_agent/gear_goals/crafts/huuma_wing.yaml": "761e6fe2a2a35bb0",
+   "ro_agent/gear_goals/crafts/improved_arm_guard.yaml": "0c7db65dd9f029fe",
+   "ro_agent/gear_goals/crafts/murasame.yaml": "a110456aa7ebb61c",
+   "ro_agent/gear_goals/crafts/welding_mask.yaml": "8ab31ecd67bdceb6",
+   "ro_agent/gear_goals/dragon_knight.yaml": "1c222c3e699e191a",
+   "ro_agent/gear_goals/elemental_master.yaml": "7e3428552c1c7b4d",
+   "ro_agent/gear_goals/exchanges/noblesse.yaml": "65e864a623ad6bf1",
+   "ro_agent/gear_goals/hyper_novice.yaml": "320c0114a8121614",
+   "ro_agent/gear_goals/imperial_guard.yaml": "c16caa9830414fd5",
+   "ro_agent/gear_goals/inquisitor.yaml": "8c7dd140943417c8",
+   "ro_agent/gear_goals/meister.yaml": "cf91567a653efcf9",
+   "ro_agent/gear_goals/night_watch.yaml": "b35a1a687b6e3b43",
+   "ro_agent/gear_goals/ores/oridecon.yaml": "2d81b67b91030199",
+   "ro_agent/gear_goals/shadow_cross.yaml": "a66bc2cad2cb2514",
+   "ro_agent/gear_goals/shared/illusion_ring.yaml": "00b8e78bf08678fa",
+   "ro_agent/gear_goals/shared/noblesse_attack.yaml": "96e5c608a08ae4f7",
+   "ro_agent/gear_goals/shared/noblesse_magic.yaml": "c8a7d3bad2612616",
+   "ro_agent/gear_goals/shared/round_buckler.yaml": "5ee6123b637f8de2",
+   "ro_agent/gear_goals/shared/zombie_hat.yaml": "8982cca385853513",
+   "ro_agent/gear_goals/shinkiro.yaml": "848733e625a88024",
+   "ro_agent/gear_goals/shiranui.yaml": "218a1c52f72ff24f",
+   "ro_agent/gear_goals/sky_emperor.yaml": "e77eb7cc3a2ee5ea",
+   "ro_agent/gear_goals/soul_ascetic.yaml": "32fe7b0498a4b300",
+   "ro_agent/gear_goals/spirit_handler.yaml": "85c1c99ea14d6376",
+   "ro_agent/gear_goals/troubadour.yaml": "5f789c67d116c7eb",
+   "ro_agent/gear_goals/trouvere.yaml": "40244cff54348102",
+   "ro_agent/gear_goals/windhawk.yaml": "5b703fc03cf19c73",
+   "ro_agent/presets/builds.json": "a1e986c4b64e7160",
+   "ro_agent/presets/control/monsters.yaml": "d85b09c0053fd8e5",
+   "ro_agent/presets/eden_quests.json": "e11240425d5b30f5",
+   "ro_agent/presets/job_quests.json": "520779eeec748c37",
+   "ro_agent/presets/towns.json": "dd3ead3d6239df6d",
+   "ro_agent/src/ro_agent/rules/gates.py": "2f29563ddb3c1e76",
+   "ro_agent/src/ro_agent/rules/gear_styles.py": "77bb5534956cc67e",
+   "ro_agent/src/ro_agent/rules/gear_table.py": "429a3e2a61fc8b5e",
+   "ro_agent/src/ro_agent/rules/job_names.py": "fd8c8adca0d1f80b",
+   "ro_agent/src/ro_agent/rules/job_tree.py": "de26c0cf59001515",
+   "ro_server/data/import/db/item_db.yml": "def4faae550877d9",
+   "ro_server/data/import/npc/fourth_job_tw.conf": "eb5c290291d9502b",
+   "ro_server/data/import/npc/fourth_job_tw.txt": "f1ec392f6ccb1c1b",
+   "ro_server/data/import/npc/library_tw.conf": "d830815e629db5c1",
+   "ro_server/data/import/npc/library_tw.txt": "9af365c5517a2e41",
+   "ro_server/data/import/npc/ro_client_test.conf": "e101af7b6e144d92",
+   "ro_server/data/import/npc/rune_room_tw.conf": "a54fc50bc9a37018",
+   "ro_server/data/import/npc/rune_room_tw.txt": "83f34bccf60c184d",
+   "ro_server/data/import/npc/tower_trial_tw.conf": "d64df54289e0e735",
+   "ro_server/data/import/npc/tower_trial_tw.txt": "489957b3547e46dd",
+   "ro_server/data/import/npc/warper_tw.conf": "8ec7dd18465cad77",
+   "ro_server/data/import/npc/warper_tw.txt": "2e4d887b1e4bd8da",
+   "server/npc/ro_client_test.txt": "1b4fe830b42f5452",
+   "tools/datagen/agent_items.py": "397b600457b2df10",
+   "tools/datagen/build_agent_bows.py": "30b09b9c33a1bb3e",
+   "tools/datagen/build_agent_builds.py": "51b17fe2622d859a",
+   "tools/datagen/build_agent_exp_quests.py": "8955d8fbad686f21",
+   "tools/datagen/build_agent_gear.py": "ef34e9444fc6dd47",
+   "tools/datagen/build_agent_gear_goals.py": "a49f2e07d6e1f3ff",
+   "tools/datagen/build_agent_jobs.py": "687156a098695020",
+   "tools/datagen/build_agent_routes.py": "804db5eea8365669",
+   "tools/datagen/build_agent_towns.py": "5717cdcfc6938221",
+   "tools/datagen/build_agent_weapons.py": "688609d2e59fc307",
+   "tools/datagen/build_map_npcs.py": "672414bd2677efa7",
+   "tools/datagen/gear_crafts.py": "9db2559854a2c99d",
+   "tools/datagen/prey_spots.py": "2425e2d084b49f93",
+   "tools/datagen/quest_files.py": "0ac8539073df724f",
+   "tools/datagen/rank_hunting_spots.py": "6ab2c2021ac6cc44"
+  },
+  "made": {
+   "ro_agent/presets/gear_goals.json": "628f7f00063c6c3a"
+  }
+ },
+ "build_agent_grounds.py": {
+  "rathena": "1c3305835acb7387463b9e1395c2b58082bc8a1b",
+  "folders": [
+   "ro_agent/routes/*.yaml"
+  ],
+  "from": {
+   "ro_agent/presets/builds.json": "a1e986c4b64e7160",
+   "ro_agent/presets/control/monsters.yaml": "d85b09c0053fd8e5",
+   "ro_agent/presets/gear.json": "365e84073f10107f",
+   "ro_agent/presets/gear_goals.json": "628f7f00063c6c3a",
+   "ro_agent/presets/routes.json": "1d76ad6f9af95a88",
+   "ro_agent/presets/towns.json": "dd3ead3d6239df6d",
+   "ro_agent/routes/archer_thief.yaml": "d5bb26221041b427",
+   "ro_agent/routes/bosses.yaml": "7a74b12e5ba04529",
+   "ro_agent/routes/earners.yaml": "b599265620d8d65d",
+   "ro_agent/routes/expanded.yaml": "a5f489e99d147a17",
+   "ro_agent/routes/mage_acolyte.yaml": "a848c823a5c56638",
+   "ro_agent/routes/party.yaml": "0eaab49c9339054a",
+   "ro_agent/routes/swordman_merchant.yaml": "c51e82ec0e2e741c",
+   "ro_agent/src/ro_agent/behavior/town/warper_table.py": "6acb935e98d504a4",
+   "ro_agent/src/ro_agent/rules/gates.py": "2f29563ddb3c1e76",
+   "ro_agent/src/ro_agent/rules/gear_table.py": "429a3e2a61fc8b5e",
+   "ro_agent/src/ro_agent/rules/grounds.py": "a2f28e8a13e69b5e",
+   "ro_agent/src/ro_agent/rules/job_names.py": "fd8c8adca0d1f80b",
+   "ro_agent/src/ro_agent/rules/job_tree.py": "de26c0cf59001515",
+   "ro_agent/src/ro_agent/rules/potions.py": "327d7f0e5d2b2ed9",
+   "ro_agent/src/ro_agent/rules/refining.py": "99c75cbb3c910589",
+   "ro_agent/src/ro_agent/rules/refining_table.py": "2f2cfc6dbbc276bd",
+   "ro_server/data/import/db/item_db.yml": "def4faae550877d9",
+   "ro_server/data/import/npc/warper_tw.txt": "2e4d887b1e4bd8da",
+   "tools/datagen/agent_items.py": "397b600457b2df10",
+   "tools/datagen/agent_measured.yaml": "66ff3370fc44b447",
+   "tools/datagen/agent_stays.jsonl": "9c7b8359e822142a",
+   "tools/datagen/build_agent_builds.py": "51b17fe2622d859a",
+   "tools/datagen/build_agent_exp_quests.py": "8955d8fbad686f21",
+   "tools/datagen/build_agent_grounds.py": "4198b834820c7ece",
+   "tools/datagen/build_agent_jobs.py": "687156a098695020",
+   "tools/datagen/build_agent_routes.py": "804db5eea8365669",
+   "tools/datagen/build_agent_towns.py": "5717cdcfc6938221",
+   "tools/datagen/build_map_npcs.py": "672414bd2677efa7",
+   "tools/datagen/compare_agent_routes.py": "0632537918ccad06",
+   "tools/datagen/ground_careers.py": "8346c753d8fc08e9",
+   "tools/datagen/ground_fighters.py": "efd8c2fa1c988f63",
+   "tools/datagen/ground_measured.py": "edb034acc5802eb4",
+   "tools/datagen/ground_nature.py": "749193f0c047cf73",
+   "tools/datagen/listed_weapons.py": "e8e2381ee8c83b39",
+   "tools/datagen/prey_spots.py": "2425e2d084b49f93",
+   "tools/datagen/quest_files.py": "0ac8539073df724f",
+   "tools/datagen/rank_hunting_spots.py": "6ab2c2021ac6cc44",
+   "tools/datagen/weapon_power.py": "4c74253a01bf5740",
+   "tools/twro_text/item_script.py": "1d0dec9c5d4eb661"
+  },
+  "made": {
+   "docs/1-guide/15-agent-routes/152-map-yields/152a-swordman.md": "ed63c93339f5078b",
+   "docs/1-guide/15-agent-routes/152-map-yields/152b-mage.md": "1616c94b6e7cbe5c",
+   "docs/1-guide/15-agent-routes/152-map-yields/152c-archer.md": "043678a2f74441bd",
+   "docs/1-guide/15-agent-routes/152-map-yields/152d-acolyte.md": "6d6b67016baea85d",
+   "docs/1-guide/15-agent-routes/152-map-yields/152e-merchant.md": "b5737adb8385e9a5",
+   "docs/1-guide/15-agent-routes/152-map-yields/152f-thief.md": "3ea82668806cbbd4",
+   "docs/1-guide/15-agent-routes/152-map-yields/152g-expanded.md": "42efef18f53ed2aa",
+   "docs/1-guide/15-agent-routes/152-map-yields/152h-careers.md": "9c646e679c2ae18c",
+   "docs/1-guide/15-agent-routes/152-map-yields/152i-measured.md": "ad13862c43777e83",
+   "docs/1-guide/15-agent-routes/152-map-yields/152j-routes.md": "24c928dde5bd058f",
+   "ro_agent/presets/grounds.json": "c09149baf78e7230",
+   "ro_agent/src/ro_agent/rules/grounds_table.py": "a3cd6b45a7f1ee7c"
+  }
+ },
+ "build_agent_jobs.py": {
+  "rathena": "1c3305835acb7387463b9e1395c2b58082bc8a1b",
+  "folders": [
+   "ro_agent/job_quests/*.yaml",
+   "ro_server/data/import/npc/*.conf",
+   "ro_server/data/import/npc/*.txt"
+  ],
+  "from": {
+   "ro_agent/exp_quests/eden.yaml": "343522aef53c0a4a",
+   "ro_agent/job_quests/abyss_chaser.yaml": "cca416cc8159c581",
+   "ro_agent/job_quests/alchemist.yaml": "97b46eea64a1b787",
+   "ro_agent/job_quests/arch_bishop.yaml": "5753464b25835ae2",
+   "ro_agent/job_quests/arch_mage.yaml": "65087a03bb61ef60",
+   "ro_agent/job_quests/assassin.yaml": "313fc0f804c433a6",
+   "ro_agent/job_quests/assassin_cross.yaml": "8948a72f0bcb97f9",
+   "ro_agent/job_quests/bard.yaml": "b141a885b0a4c7bc",
+   "ro_agent/job_quests/biolo.yaml": "67b23f74bac1f043",
+   "ro_agent/job_quests/blacksmith.yaml": "0a5a0bdc5fb2567f",
+   "ro_agent/job_quests/cardinal.yaml": "45514c756b2ce8c1",
+   "ro_agent/job_quests/champion.yaml": "737dca2ea8f07d5e",
+   "ro_agent/job_quests/clown.yaml": "a73730d4b0f4111b",
+   "ro_agent/job_quests/creator.yaml": "05ec4586db8683ef",
+   "ro_agent/job_quests/crusader.yaml": "f86670ad9a2a1f17",
+   "ro_agent/job_quests/dancer.yaml": "a6b2d5e204f02493",
+   "ro_agent/job_quests/dragon_knight.yaml": "90c66cd40faf0fe7",
+   "ro_agent/job_quests/elemental_master.yaml": "77ddc374b7d4dab4",
+   "ro_agent/job_quests/genetic.yaml": "083accfa8e07859f",
+   "ro_agent/job_quests/guillotine_cross.yaml": "cdbbea526749b1a4",
+   "ro_agent/job_quests/gunslinger.yaml": "f28c62d36612de3a",
+   "ro_agent/job_quests/gypsy.yaml": "cfa80ae3303c076f",
+   "ro_agent/job_quests/high_priest.yaml": "e01d440824e2761d",
+   "ro_agent/job_quests/high_wizard.yaml": "361d7850675134b6",
+   "ro_agent/job_quests/hunter.yaml": "4ba7ee499db528b3",
+   "ro_agent/job_quests/hyper_novice.yaml": "14648abafb56ef80",
+   "ro_agent/job_quests/imperial_guard.yaml": "22656bed568d1ea3",
+   "ro_agent/job_quests/inquisitor.yaml": "cf0baf94ba28a62b",
+   "ro_agent/job_quests/kagerou.yaml": "985e3ceb57031a11",
+   "ro_agent/job_quests/knight.yaml": "c7157c53bbdabf59",
+   "ro_agent/job_quests/lord_knight.yaml": "651cb111c76e6f3e",
+   "ro_agent/job_quests/mechanic.yaml": "2025f0374e9547c5",
+   "ro_agent/job_quests/meister.yaml": "2fbf29127ab2bb0b",
+   "ro_agent/job_quests/minstrel.yaml": "2983fa82c7db0bd9",
+   "ro_agent/job_quests/monk.yaml": "4758234b79d17b20",
+   "ro_agent/job_quests/night_watch.yaml": "7f21c9e61ca75196",
+   "ro_agent/job_quests/ninja.yaml": "60fa8c3741190ac3",
+   "ro_agent/job_quests/oboro.yaml": "f641c6d47af2227d",
+   "ro_agent/job_quests/paladin.yaml": "ef90dd68f795566b",
+   "ro_agent/job_quests/parts/holy_water.yaml": "03762d83dc68f1be",
+   "ro_agent/job_quests/priest.yaml": "be344f4d00a7c41d",
+   "ro_agent/job_quests/professor.yaml": "1f3bfa02d55f0501",
+   "ro_agent/job_quests/ranger.yaml": "687e1753705bab4f",
+   "ro_agent/job_quests/rebellion.yaml": "c36f7ceb4b04c9e5",
+   "ro_agent/job_quests/rebirth.yaml": "b959c1302147405c",
+   "ro_agent/job_quests/rogue.yaml": "acc44d0cebe1eb8e",
+   "ro_agent/job_quests/royal_guard.yaml": "88eb1de6fa703a58",
+   "ro_agent/job_quests/rune_knight.yaml": "a676b79b71ac2520",
+   "ro_agent/job_quests/sage.yaml": "ea1253df529ae5bf",
+   "ro_agent/job_quests/shadow_chaser.yaml": "5767501a04510022",
+   "ro_agent/job_quests/shadow_cross.yaml": "8a76fa36d0822f2b",
+   "ro_agent/job_quests/shinkiro.yaml": "652c4ad64c7b2c1f",
+   "ro_agent/job_quests/shiranui.yaml": "6212f23fe69701be",
+   "ro_agent/job_quests/sky_emperor.yaml": "16f912d913d949e8",
+   "ro_agent/job_quests/sniper.yaml": "68d34973f064f627",
+   "ro_agent/job_quests/sorcerer.yaml": "3e925f08746360aa",
+   "ro_agent/job_quests/soul_ascetic.yaml": "e8124e7e625c3f43",
+   "ro_agent/job_quests/soul_linker.yaml": "d65c13e530f718a2",
+   "ro_agent/job_quests/soul_reaper.yaml": "9cfd10c1f35485f4",
+   "ro_agent/job_quests/spirit_handler.yaml": "693384dcfc61028f",
+   "ro_agent/job_quests/stalker.yaml": "7ef2bd4496a72774",
+   "ro_agent/job_quests/star_emperor.yaml": "958b612ef3182533",
+   "ro_agent/job_quests/star_gladiator.yaml": "93c894d16c60ab84",
+   "ro_agent/job_quests/super_novice.yaml": "20a6abe0c69b852b",
+   "ro_agent/job_quests/super_novice_ex.yaml": "a17980be1a4bdb3e",
+   "ro_agent/job_quests/sura.yaml": "9aa9684737f99575",
+   "ro_agent/job_quests/troubadour.yaml": "d46f9efa71d2876d",
+   "ro_agent/job_quests/trouvere.yaml": "2871bf058ace3c76",
+   "ro_agent/job_quests/wanderer.yaml": "50a9446e7576c92a",
+   "ro_agent/job_quests/warlock.yaml": "8cd984ab47d329e7",
+   "ro_agent/job_quests/whitesmith.yaml": "b5c2441a6be37a60",
+   "ro_agent/job_quests/windhawk.yaml": "7868ff69484475b7",
+   "ro_agent/job_quests/wizard.yaml": "88e05e03273c2aef",
+   "ro_agent/presets/builds.json": "a1e986c4b64e7160",
+   "ro_agent/presets/control/monsters.yaml": "d85b09c0053fd8e5",
+   "ro_agent/presets/towns.json": "dd3ead3d6239df6d",
+   "ro_agent/src/ro_agent/rules/gates.py": "2f29563ddb3c1e76",
+   "ro_agent/src/ro_agent/rules/job_names.py": "fd8c8adca0d1f80b",
+   "ro_agent/src/ro_agent/rules/job_tree.py": "de26c0cf59001515",
+   "ro_server/data/import/db/item_db.yml": "def4faae550877d9",
+   "ro_server/data/import/npc/fourth_job_tw.conf": "eb5c290291d9502b",
+   "ro_server/data/import/npc/fourth_job_tw.txt": "f1ec392f6ccb1c1b",
+   "ro_server/data/import/npc/library_tw.conf": "d830815e629db5c1",
+   "ro_server/data/import/npc/library_tw.txt": "9af365c5517a2e41",
+   "ro_server/data/import/npc/ro_client_test.conf": "e101af7b6e144d92",
+   "ro_server/data/import/npc/rune_room_tw.conf": "a54fc50bc9a37018",
+   "ro_server/data/import/npc/rune_room_tw.txt": "83f34bccf60c184d",
+   "ro_server/data/import/npc/tower_trial_tw.conf": "d64df54289e0e735",
+   "ro_server/data/import/npc/tower_trial_tw.txt": "489957b3547e46dd",
+   "ro_server/data/import/npc/warper_tw.conf": "8ec7dd18465cad77",
+   "ro_server/data/import/npc/warper_tw.txt": "2e4d887b1e4bd8da",
+   "server/npc/ro_client_test.txt": "1b4fe830b42f5452",
+   "tools/datagen/agent_items.py": "397b600457b2df10",
+   "tools/datagen/build_agent_builds.py": "51b17fe2622d859a",
+   "tools/datagen/build_agent_jobs.py": "687156a098695020",
+   "tools/datagen/build_agent_routes.py": "804db5eea8365669",
+   "tools/datagen/build_agent_towns.py": "5717cdcfc6938221",
+   "tools/datagen/build_map_npcs.py": "672414bd2677efa7",
+   "tools/datagen/prey_spots.py": "2425e2d084b49f93",
+   "tools/datagen/quest_files.py": "0ac8539073df724f",
+   "tools/datagen/rank_hunting_spots.py": "6ab2c2021ac6cc44"
+  },
+  "made": {
+   "ro_agent/presets/job_quests.json": "520779eeec748c37"
+  }
+ },
+ "build_agent_keep.py": {
+  "rathena": "1c3305835acb7387463b9e1395c2b58082bc8a1b",
+  "folders": [],
+  "from": {
+   "ro_agent/loot/groups.yaml": "daf32085062f407b",
+   "ro_agent/src/ro_agent/rules/gates.py": "2f29563ddb3c1e76",
+   "ro_server/data/import/db/item_db.yml": "def4faae550877d9",
+   "tools/datagen/agent_items.py": "397b600457b2df10",
+   "tools/datagen/build_agent_bows.py": "30b09b9c33a1bb3e",
+   "tools/datagen/build_agent_builds.py": "51b17fe2622d859a",
+   "tools/datagen/build_agent_keep.py": "0e732027be4015ca",
+   "tools/datagen/build_agent_routes.py": "804db5eea8365669",
+   "tools/datagen/rank_hunting_spots.py": "6ab2c2021ac6cc44"
+  },
+  "made": {
+   "ro_agent/presets/keep_list.txt": "79e317f33ff10ead",
+   "ro_agent/src/ro_agent/rules/keep_table.py": "04bbe28095b4b550"
+  }
+ },
+ "build_agent_map_names.py": {
+  "rathena": "1c3305835acb7387463b9e1395c2b58082bc8a1b",
+  "folders": [],
+  "from": {
+   "tools/datagen/agent_map_names.tsv": "79446d253892aa3d",
+   "tools/datagen/build_agent_map_names.py": "9ed0b06eb6d841f7"
+  },
+  "made": {
+   "ro_agent/src/ro_agent/rules/map_names_table.py": "872f6c0b65739f6b"
+  }
+ },
+ "build_agent_maps.py": {
+  "rathena": "1c3305835acb7387463b9e1395c2b58082bc8a1b",
+  "folders": [],
+  "from": {
+   "ro_agent/maps/maps.yaml": "20ba337fa4f5bc7b",
+   "ro_agent/presets/builds.json": "a1e986c4b64e7160",
+   "ro_agent/presets/control/monsters.yaml": "d85b09c0053fd8e5",
+   "ro_agent/presets/player.yaml": "e8e6e19d3194a0aa",
+   "ro_agent/presets/towns.json": "dd3ead3d6239df6d",
+   "ro_agent/src/ro_agent/behavior/town/warper_table.py": "6acb935e98d504a4",
+   "ro_agent/src/ro_agent/rules/gates.py": "2f29563ddb3c1e76",
+   "ro_server/data/import/db/item_db.yml": "def4faae550877d9",
+   "ro_server/data/import/npc/warper_tw.txt": "2e4d887b1e4bd8da",
+   "tools/datagen/agent_items.py": "397b600457b2df10",
+   "tools/datagen/build_agent_builds.py": "51b17fe2622d859a",
+   "tools/datagen/build_agent_maps.py": "d5536155461192ea",
+   "tools/datagen/build_agent_routes.py": "804db5eea8365669",
+   "tools/datagen/rank_hunting_spots.py": "6ab2c2021ac6cc44"
+  },
+  "made": {
+   "ro_agent/presets/maps.json": "04e72780d4b11782"
+  }
+ },
+ "build_agent_needs.py": {
+  "rathena": "1c3305835acb7387463b9e1395c2b58082bc8a1b",
+  "folders": [],
+  "from": {
+   "ro_agent/src/ro_agent/rules/gates.py": "2f29563ddb3c1e76",
+   "ro_server/data/import/db/item_db.yml": "def4faae550877d9",
+   "tools/datagen/agent_items.py": "397b600457b2df10",
+   "tools/datagen/build_agent_bows.py": "30b09b9c33a1bb3e",
+   "tools/datagen/build_agent_builds.py": "51b17fe2622d859a",
+   "tools/datagen/build_agent_needs.py": "ee2686e3f4551978",
+   "tools/datagen/build_agent_routes.py": "804db5eea8365669",
+   "tools/datagen/rank_hunting_spots.py": "6ab2c2021ac6cc44"
+  },
+  "made": {
+   "ro_agent/src/ro_agent/rules/needs_table.py": "d10e8808724983e8",
+   "ro_agent/tests/unit/config/skill_kinds.json": "c9f5db9746c914ba"
+  }
+ },
+ "build_agent_one_map.py": {
+  "rathena": "1c3305835acb7387463b9e1395c2b58082bc8a1b",
+  "folders": [],
+  "from": {
+   "ro_agent/presets/maps.json": "04e72780d4b11782",
+   "ro_agent/presets/routes.json": "1d76ad6f9af95a88",
+   "ro_agent/src/ro_agent/config/builds.py": "3c915a18a1ec8844",
+   "ro_agent/src/ro_agent/config/ladder.py": "3d76a760a685059d",
+   "ro_agent/src/ro_agent/config/plan_name.py": "fc065e869eadb55e",
+   "ro_agent/src/ro_agent/config/routes.py": "c81305fb865f24b5",
+   "ro_agent/src/ro_agent/engine/types.py": "0a22175bed54f2ee",
+   "ro_agent/src/ro_agent/rules/grounds.py": "a2f28e8a13e69b5e",
+   "ro_agent/src/ro_agent/rules/grounds_table.py": "a3cd6b45a7f1ee7c",
+   "ro_agent/src/ro_agent/rules/map_names.py": "6a2fe60cccc5ea7d",
+   "ro_agent/src/ro_agent/rules/map_names_table.py": "872f6c0b65739f6b",
+   "ro_agent/src/ro_agent/rules/needs_table.py": "d10e8808724983e8",
+   "tools/datagen/build_agent_one_map.py": "14c4e524eb5e1ec0"
+  },
+  "made": {
+   "ro_agent/presets/one_map.json": "aba03f74c14a5674"
+  }
+ },
+ "build_agent_quivers.py": {
+  "rathena": "1c3305835acb7387463b9e1395c2b58082bc8a1b",
+  "folders": [],
+  "from": {
+   "ro_server/data/import/db/item_db.yml": "def4faae550877d9",
+   "tools/datagen/agent_items.py": "397b600457b2df10",
+   "tools/datagen/build_agent_quivers.py": "47490856dcbeb47c",
+   "tools/datagen/rank_hunting_spots.py": "6ab2c2021ac6cc44"
+  },
+  "made": {
+   "ro_agent/src/ro_agent/rules/quiver_table.py": "725a870d93301a3c"
+  }
+ },
+ "build_agent_refining.py": {
+  "rathena": "1c3305835acb7387463b9e1395c2b58082bc8a1b",
+  "folders": [
+   "ro_server/data/import/npc/*.conf",
+   "ro_server/data/import/npc/*.txt"
+  ],
+  "from": {
+   "ro_agent/src/ro_agent/rules/gates.py": "2f29563ddb3c1e76",
+   "ro_agent/src/ro_agent/rules/gear_styles.py": "77bb5534956cc67e",
+   "ro_server/data/import/db/item_db.yml": "def4faae550877d9",
+   "ro_server/data/import/npc/fourth_job_tw.conf": "eb5c290291d9502b",
+   "ro_server/data/import/npc/fourth_job_tw.txt": "f1ec392f6ccb1c1b",
+   "ro_server/data/import/npc/library_tw.conf": "d830815e629db5c1",
+   "ro_server/data/import/npc/library_tw.txt": "9af365c5517a2e41",
+   "ro_server/data/import/npc/ro_client_test.conf": "e101af7b6e144d92",
+   "ro_server/data/import/npc/rune_room_tw.conf": "a54fc50bc9a37018",
+   "ro_server/data/import/npc/rune_room_tw.txt": "83f34bccf60c184d",
+   "ro_server/data/import/npc/tower_trial_tw.conf": "d64df54289e0e735",
+   "ro_server/data/import/npc/tower_trial_tw.txt": "489957b3547e46dd",
+   "ro_server/data/import/npc/warper_tw.conf": "8ec7dd18465cad77",
+   "ro_server/data/import/npc/warper_tw.txt": "2e4d887b1e4bd8da",
+   "server/npc/ro_client_test.txt": "1b4fe830b42f5452",
+   "tools/datagen/agent_items.py": "397b600457b2df10",
+   "tools/datagen/build_agent_bows.py": "30b09b9c33a1bb3e",
+   "tools/datagen/build_agent_builds.py": "51b17fe2622d859a",
+   "tools/datagen/build_agent_gear.py": "ef34e9444fc6dd47",
+   "tools/datagen/build_agent_refining.py": "861c7e995324f673",
+   "tools/datagen/build_agent_routes.py": "804db5eea8365669",
+   "tools/datagen/build_agent_towns.py": "5717cdcfc6938221",
+   "tools/datagen/build_agent_weapons.py": "688609d2e59fc307",
+   "tools/datagen/build_map_npcs.py": "672414bd2677efa7",
+   "tools/datagen/rank_hunting_spots.py": "6ab2c2021ac6cc44"
+  },
+  "made": {
+   "ro_agent/src/ro_agent/rules/refining_table.py": "2f2cfc6dbbc276bd"
+  }
+ },
+ "build_agent_routes.py": {
+  "rathena": "1c3305835acb7387463b9e1395c2b58082bc8a1b",
+  "folders": [
+   "ro_agent/routes/*.yaml"
+  ],
+  "from": {
+   "ro_agent/presets/builds.json": "a1e986c4b64e7160",
+   "ro_agent/presets/control/monsters.yaml": "d85b09c0053fd8e5",
+   "ro_agent/presets/towns.json": "dd3ead3d6239df6d",
+   "ro_agent/routes/archer_thief.yaml": "d5bb26221041b427",
+   "ro_agent/routes/bosses.yaml": "7a74b12e5ba04529",
+   "ro_agent/routes/earners.yaml": "b599265620d8d65d",
+   "ro_agent/routes/expanded.yaml": "a5f489e99d147a17",
+   "ro_agent/routes/mage_acolyte.yaml": "a848c823a5c56638",
+   "ro_agent/routes/party.yaml": "0eaab49c9339054a",
+   "ro_agent/routes/swordman_merchant.yaml": "c51e82ec0e2e741c",
+   "ro_agent/src/ro_agent/behavior/town/warper_table.py": "6acb935e98d504a4",
+   "ro_agent/src/ro_agent/rules/gates.py": "2f29563ddb3c1e76",
+   "ro_server/data/import/npc/warper_tw.txt": "2e4d887b1e4bd8da",
+   "tools/datagen/build_agent_builds.py": "51b17fe2622d859a",
+   "tools/datagen/build_agent_routes.py": "804db5eea8365669",
+   "tools/datagen/rank_hunting_spots.py": "6ab2c2021ac6cc44"
+  },
+  "made": {
+   "ro_agent/presets/routes.json": "1d76ad6f9af95a88",
+   "ro_agent/src/ro_agent/rules/one_way_table.py": "cd45de5cce504d1e",
+   "ro_agent/src/ro_agent/rules/wide_portals_table.py": "fbd2db7c1df30f2c"
+  }
+ },
+ "build_agent_skill_quests.py": {
+  "rathena": "1c3305835acb7387463b9e1395c2b58082bc8a1b",
+  "folders": [
+   "ro_agent/skill_quests/*.yaml"
+  ],
+  "from": {
+   "ro_agent/presets/builds.json": "a1e986c4b64e7160",
+   "ro_agent/presets/control/monsters.yaml": "d85b09c0053fd8e5",
+   "ro_agent/presets/towns.json": "dd3ead3d6239df6d",
+   "ro_agent/skill_quests/arrow_crafting.yaml": "3c27a30ef57398e6",
+   "ro_agent/skill_quests/crazy_uproar.yaml": "8912dfcd8ef8a685",
+   "ro_agent/src/ro_agent/rules/gates.py": "2f29563ddb3c1e76",
+   "ro_agent/src/ro_agent/rules/job_names.py": "fd8c8adca0d1f80b",
+   "ro_agent/src/ro_agent/rules/job_tree.py": "de26c0cf59001515",
+   "ro_server/data/import/db/item_db.yml": "def4faae550877d9",
+   "ro_server/data/import/npc/warper_tw.txt": "2e4d887b1e4bd8da",
+   "tools/datagen/agent_items.py": "397b600457b2df10",
+   "tools/datagen/build_agent_builds.py": "51b17fe2622d859a",
+   "tools/datagen/build_agent_jobs.py": "687156a098695020",
+   "tools/datagen/build_agent_routes.py": "804db5eea8365669",
+   "tools/datagen/build_agent_skill_quests.py": "eff6ffb4cb90a70f",
+   "tools/datagen/build_agent_towns.py": "5717cdcfc6938221",
+   "tools/datagen/build_map_npcs.py": "672414bd2677efa7",
+   "tools/datagen/prey_spots.py": "2425e2d084b49f93",
+   "tools/datagen/quest_files.py": "0ac8539073df724f",
+   "tools/datagen/rank_hunting_spots.py": "6ab2c2021ac6cc44"
+  },
+  "made": {
+   "ro_agent/presets/skill_quests.json": "a51440f25ae5130c"
+  }
+ },
+ "build_agent_towns.py": {
+  "rathena": "1c3305835acb7387463b9e1395c2b58082bc8a1b",
+  "folders": [
+   "ro_server/data/import/npc/*.conf",
+   "ro_server/data/import/npc/*.txt"
+  ],
+  "from": {
+   "ro_server/data/import/db/item_db.yml": "def4faae550877d9",
+   "ro_server/data/import/npc/fourth_job_tw.conf": "eb5c290291d9502b",
+   "ro_server/data/import/npc/fourth_job_tw.txt": "f1ec392f6ccb1c1b",
+   "ro_server/data/import/npc/library_tw.conf": "d830815e629db5c1",
+   "ro_server/data/import/npc/library_tw.txt": "9af365c5517a2e41",
+   "ro_server/data/import/npc/ro_client_test.conf": "e101af7b6e144d92",
+   "ro_server/data/import/npc/rune_room_tw.conf": "a54fc50bc9a37018",
+   "ro_server/data/import/npc/rune_room_tw.txt": "83f34bccf60c184d",
+   "ro_server/data/import/npc/tower_trial_tw.conf": "d64df54289e0e735",
+   "ro_server/data/import/npc/tower_trial_tw.txt": "489957b3547e46dd",
+   "ro_server/data/import/npc/warper_tw.conf": "8ec7dd18465cad77",
+   "ro_server/data/import/npc/warper_tw.txt": "2e4d887b1e4bd8da",
+   "server/npc/ro_client_test.txt": "1b4fe830b42f5452",
+   "tools/datagen/agent_items.py": "397b600457b2df10",
+   "tools/datagen/build_agent_towns.py": "5717cdcfc6938221",
+   "tools/datagen/build_map_npcs.py": "672414bd2677efa7",
+   "tools/datagen/rank_hunting_spots.py": "6ab2c2021ac6cc44"
+  },
+  "made": {
+   "ro_agent/presets/towns.json": "dd3ead3d6239df6d"
+  }
+ },
+ "build_agent_unstorable.py": {
+  "rathena": "1c3305835acb7387463b9e1395c2b58082bc8a1b",
+  "folders": [],
+  "from": {
+   "ro_server/data/import/db/item_db.yml": "def4faae550877d9",
+   "tools/datagen/agent_items.py": "397b600457b2df10",
+   "tools/datagen/build_agent_unstorable.py": "e7f05df5f9d6d97f",
+   "tools/datagen/rank_hunting_spots.py": "6ab2c2021ac6cc44"
+  },
+  "made": {
+   "ro_agent/src/ro_agent/rules/unstorable_table.py": "b18cd9b2d0a51d68"
+  }
+ },
+ "build_agent_weapons.py": {
+  "rathena": "1c3305835acb7387463b9e1395c2b58082bc8a1b",
+  "folders": [],
+  "from": {
+   "ro_agent/presets/builds.json": "a1e986c4b64e7160",
+   "ro_agent/presets/control/monsters.yaml": "d85b09c0053fd8e5",
+   "ro_agent/presets/towns.json": "dd3ead3d6239df6d",
+   "ro_agent/src/ro_agent/rules/gates.py": "2f29563ddb3c1e76",
+   "ro_server/data/import/db/item_db.yml": "def4faae550877d9",
+   "ro_server/data/import/npc/warper_tw.txt": "2e4d887b1e4bd8da",
+   "tools/datagen/agent_items.py": "397b600457b2df10",
+   "tools/datagen/build_agent_bows.py": "30b09b9c33a1bb3e",
+   "tools/datagen/build_agent_builds.py": "51b17fe2622d859a",
+   "tools/datagen/build_agent_routes.py": "804db5eea8365669",
+   "tools/datagen/build_agent_weapons.py": "688609d2e59fc307",
+   "tools/datagen/rank_hunting_spots.py": "6ab2c2021ac6cc44"
+  },
+  "made": {
+   "ro_agent/src/ro_agent/rules/weapon_table.py": "a25207c5fa6ca2a9"
+  }
+ },
+ "build_agent_worth.py": {
+  "rathena": "1c3305835acb7387463b9e1395c2b58082bc8a1b",
+  "folders": [],
+  "from": {
+   "ro_agent/src/ro_agent/rules/gates.py": "2f29563ddb3c1e76",
+   "ro_server/data/import/db/item_db.yml": "def4faae550877d9",
+   "tools/datagen/agent_items.py": "397b600457b2df10",
+   "tools/datagen/build_agent_bows.py": "30b09b9c33a1bb3e",
+   "tools/datagen/build_agent_builds.py": "51b17fe2622d859a",
+   "tools/datagen/build_agent_routes.py": "804db5eea8365669",
+   "tools/datagen/build_agent_worth.py": "d7bc3ad07ba82622",
+   "tools/datagen/rank_hunting_spots.py": "6ab2c2021ac6cc44"
+  },
+  "made": {
+   "ro_agent/src/ro_agent/rules/worth_table.py": "fe176524f5305248"
+  }
+ }
+}

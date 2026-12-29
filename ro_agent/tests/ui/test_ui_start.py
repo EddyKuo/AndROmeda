@@ -5,6 +5,7 @@ from __future__ import annotations
 import asyncio
 import queue
 import threading
+import time
 from collections.abc import AsyncIterator, Callable
 from contextlib import asynccontextmanager
 from pathlib import Path
@@ -19,7 +20,7 @@ from ro_agent.launch import CLIENT
 from ro_agent.starter import Cancelled, Chooser, Starter, StartOptions
 from ro_agent.ui import start as screen
 from ro_agent.ui.look import Look
-from ro_agent.ui.start import Done, Item, Job, Question, ScreenTalk, StartScreen
+from ro_agent.ui.start import Done, Item, Job, Question, ScreenTalk, StartScreen, Working
 
 Work = Callable[[ScreenTalk], Any]
 
@@ -33,10 +34,10 @@ class Menu:
         shown = self.app.screen._compositor.render_strips()
         return "\n".join("".join(segment.text for segment in strip) for strip in shown)
 
-    async def until(self, words: str) -> None:
-        for _ in range(400):
+    async def until(self, words: str, *, question: bool = True) -> None:
+        for _ in range(2000):
             await self.pilot.pause(0.01)
-            if self.app.question is not None and words in self.text:
+            if (self.app.question is not None) == question and words in self.text:
                 return
         raise AssertionError(f"no {words}:\n{self.text}")
 
@@ -112,6 +113,60 @@ async def test_what_was_said_stands_above_the_question() -> None:
         await m.write("乙")
         await m.pilot.pause(0.2)
     assert result == ["甲乙"]
+
+
+async def test_what_takes_long_is_shown_at_once() -> None:
+    go_on = [threading.Event(), threading.Event()]
+
+    def work(talk: ScreenTalk) -> str:
+        talk.ask("哪個方案？")
+        for n, gate in enumerate(go_on):
+            talk.working(f"檢查中，第 {n} 段")
+            gate.wait(5)
+        talk.say("設定正確")
+        return talk.ask("名稱：")
+
+    async with menu(work) as (m, result):
+        await m.until("哪個方案？")
+        await m.write("甲")
+        for n, gate in enumerate(go_on):
+            await m.until(f"檢查中，第 {n} 段", question=False)
+            assert "哪個方案？" not in m.text
+            # There is nothing to answer.
+            await m.press("enter", "3")
+            gate.set()
+        await m.until("名稱：")
+        assert "設定正確" in m.text and "檢查中" not in m.text
+        await m.write("乙")
+        await m.pilot.pause(0.2)
+    assert result == ["乙"]
+
+
+@pytest.mark.parametrize(("key", "kind"), [("escape", Cancelled), ("ctrl+c", KeyboardInterrupt)])
+async def test_what_takes_long_can_be_left(key: str, kind: type[BaseException]) -> None:
+    pressed = threading.Event()
+
+    def work(talk: ScreenTalk) -> str:
+        for _ in range(2):
+            talk.ask("哪個方案？")
+            talk.working("檢查中")
+        pressed.wait(5)
+        talk.working("還在檢查")
+        time.sleep(0.3)
+        talk.working("還在檢查")
+        return "not left"
+
+    async with menu(work) as (m, result):
+        await m.until("哪個方案？")
+        await m.press("enter")
+        await m.until("哪個方案？")
+        await m.press("enter")
+        await m.until("檢查中", question=False)
+        await m.press(key)
+        await m.until("正在取消", question=False)
+        pressed.set()
+        await m.pilot.pause(0.2)
+    assert [type(found) for found in result] == [kind]
 
 
 async def test_a_password_is_never_shown() -> None:
@@ -215,11 +270,13 @@ def test_without_a_screen_the_words_do(monkeypatch: pytest.MonkeyPatch) -> None:
     def work(talk: Any, _: Any) -> int:
         assert isinstance(talk, Chooser)
         assert talk.choose("要哪個？", ("甲", "乙\n說明"), "離開") == 1
+        talk.working("檢查中")
         assert talk.ask("名稱：") + talk.secret("密碼：") == "甲密"
         return 0
 
     assert screen.start(work, lambda _: 0, plain) == 0
     assert "  2. 乙\n       說明" in plain.shown and "請輸入 0 到 2 的數字。" in plain.shown
+    assert "檢查中" in plain.shown
 
 
 # --- with the starter --------------------------------------------------------------------------
@@ -259,3 +316,15 @@ async def test_from_the_menu_to_a_run(tmp_path: Path, monkeypatch: pytest.Monkey
 
 def test_a_job_holds_nothing_of_the_account() -> None:
     assert "answers" not in repr(Job("x")) and "answers" not in repr(Question("密碼："))
+
+
+async def test_leaving_is_not_lost_on_words_that_were_on_their_way() -> None:
+    async with menu(lambda talk: talk.ask("名稱：")) as (m, _):
+        await m.until("名稱：")
+        first, second = Working("檢查中"), Working("還在檢查")
+        m.app.question = None
+        await m.app._show_work(first)
+        await m.press("escape")
+        await m.app._show_work(second)
+        assert isinstance(second.answers.get_nowait(), Cancelled)
+        await m.until("正在取消", question=False)

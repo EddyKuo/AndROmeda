@@ -149,6 +149,12 @@ def test_every_action_has_its_arguments() -> None:
     line = {"item_id": 504, "amount": 10, "unit_price": 1200}
     bought = {"shop_key": "s", "revision": 1, "items": [line], "max_total": 12000}
     assert action_args(ActionKind.SHOP_BUY, bought)["items"] == [{"itemId": 504, "amount": 10, "unitPrice": 1200}]
+    swap = {"shop_key": "s", "revision": 1, "rows": [{"row": 1, "item_id": 985, "amount": 2}], "max_total": 0}
+    assert action_args(ActionKind.BARTER_BUY, swap)["rows"] == [{"row": 1, "itemId": 985, "amount": 2}]
+    refine = action_args(ActionKind.REFINE_DO, bag | {"material": 985, "max_total": 2000})
+    assert (refine["material"], refine["blessing"], refine["maxTotal"]) == (985, False, 2000)
+    card = action_args(ActionKind.CARD_INSERT, bag | {"card_index": 9, "card_item_id": 4035})
+    assert (card["index"], card["cardIndex"], card["cardItemId"]) == (2, 9, 4035)
 
 
 @pytest.mark.parametrize(
@@ -160,6 +166,10 @@ def test_every_action_has_its_arguments() -> None:
         (ActionKind.USE_ITEM, {"index": 2, "item_id": 504, "fingerprint": "f", "amount": 2}),
         (ActionKind.TELEPORT, {"choice": "home"}),
         (ActionKind.SHOP_SELL, {"shop_key": "s", "revision": 1, "items": []}),
+        (ActionKind.BARTER_BUY, {"shop_key": "s", "revision": 1, "rows": [], "max_total": 0}),
+        # Never without a limit, and never without the material.
+        (ActionKind.REFINE_DO, {"index": 2, "item_id": 1201, "fingerprint": "f", "material": 1010}),
+        (ActionKind.REFINE_DO, {"index": 2, "item_id": 1201, "fingerprint": "f", "max_total": 200}),
     ],
 )
 def test_wrong_arguments_never_leave(kind: ActionKind, args: dict[str, Any]) -> None:
@@ -329,7 +339,7 @@ async def test_a_refusal_says_why() -> None:
         assert first.value.reason == "RateLimited: slow down"
         with pytest.raises(IpcError) as second:
             await client.call("action.pending")
-        assert (second.value.code, second.value.message) == ("SomethingNew", "a new word")
+        assert (second.value.code, second.value.message) == ("SomethingNew", "遊戲拒絕了這個要求")
         with pytest.raises(IpcError) as third:
             await client.call("action.pending")
         assert third.value.code == "ProtocolError"

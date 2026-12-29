@@ -1,7 +1,7 @@
 // Ported from rathena src/map/script.cpp (commit 1c33058), GPL-3.0: BUILDIN_FUNC(skilleffect) 15519-15559,
 // BUILDIN_FUNC(npcskilleffect) 15566-15591 and BUILDIN_FUNC(areamobuseskill) 22447-22514. script_skill_effect and
 // buildin_mobuseskill_sub are the Unit group's (Core/Units/ScriptUnits.Misc.cs).
-// Left out: skilleffect standing a sitting player up first (players do not sit on this server yet).
+// Left out: skilleffect standing a sitting player up first (only the look; no NPC file needs it).
 using RoServer.GameApi;
 using RoServer.Scripting.Rathena;
 

@@ -1,0 +1,23 @@
+# 忍者村的泰：50 個鋼鐵、20 根哈比的羽毛、5 個神之金屬加 90,000 Zeny 打一把風魔翼飛鏢（風屬性，ATK 150）。
+# 哈比 83 級，所以從 78 級起才去收材料。
+name: 忍者村的風魔翼飛鏢
+item: 13300
+zeny: 90000
+jobs: [Ninja]
+base_level: 78
+script: npc/quests/ninja_quests.txt
+steps:
+- when: {has: {999: 50, 7115: 20, 984: 5}}
+  do: talk
+  npc: {map: que_ng, x: 22, y: 62}
+  nearest_town: einbroch
+  cost: 90000
+  answers:
+  - {zh: 風魔翼飛鏢, en: Fuuma Shuriken Beneki}
+  - {zh: 好！幫我做！, en: Yes! Make it for me!}
+- when: {}
+  do: gather
+  items:
+  - {item: 999, count: 50}  # 鋼鐵
+  - {item: 7115, count: 20}  # 哈比的羽毛
+  - {item: 984, count: 5}  # 神之金屬

@@ -14,7 +14,7 @@ from dataclasses import replace
 from typing import Any
 
 from ro_agent.behavior import combat, recovery
-from ro_agent.behavior.job_quest import arena, course, dialog
+from ro_agent.behavior.job_quest import arena, course, dialog, using
 from ro_agent.behavior.job_quest.state import Course, QuestMemory
 from ro_agent.behavior.memory import CASTS
 from ro_agent.behavior.situation import Halt, Hold, Outcome, Situation
@@ -37,8 +37,6 @@ COMES_MS = 6_000
 BUFF_CELLS = 5
 # EFST_HEALTHSTATE_CURSE, and the skills of an acolyte. Below this share of her HP the helper is healed.
 CURSE, HEAL, BLESSING, HURT_PCT = 884, 28, 34, 70
-# A window opens beside somebody within this many cells.
-TALK_CELLS = 3
 # Set down by a talk: so near to where it takes us.
 CARRIED_CELLS = 3
 # What speaks up when it is trodden on does so within this time. Then off it and on again.
@@ -203,17 +201,12 @@ def _use(s: Situation, c: Course, item_id: int, label: str) -> Outcome:
     if c.there_ms is None and s.frame.mercenary is not None:
         # The next one does not come as long as the last one is under contract.
         return _dismiss(s, label)
-    if s.waiting(ActionKind.USE_ITEM):
-        return Hold(f"{label}，等結果")
-    town = s.memory.town
-    if town.failed(ActionKind.USE_ITEM) >= MAX_REFUSALS:
-        return Halt("quest_stuck", f"{label}：用不了（{town.failures.pop(ActionKind.USE_ITEM)[1]}）")
     item = next((item for item in s.frame.bag if item.item_id == item_id and item.amount > 0), None)
-    if item is None or (c.there_ms is not None and s.now - c.there_ms < COMES_MS):
-        return Hold(f"{label}，等更新")
-    c.there_ms = s.now
-    args = {"index": item.index, "item_id": item.item_id, "fingerprint": item.fingerprint, "amount": 1}
-    return s.intent(ActionKind.USE_ITEM, args, Priority.SUPPORT, label, "會叫來幫手", None, {f"item:{item_id}": 1})
+    may_still_come = c.there_ms is not None and s.now - c.there_ms < COMES_MS
+    out = using.one(s, None if may_still_come else item, label, label, "會叫來幫手")
+    if isinstance(out, Intent):
+        c.there_ms = s.now
+    return out
 
 
 def _dismiss(s: Situation, label: str) -> Outcome:

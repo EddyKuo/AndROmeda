@@ -17,7 +17,7 @@ from typing import TYPE_CHECKING, Any
 from ro_agent import connect
 from ro_agent.app import FAILED, OK, Refused, RunFailed, Write, added, local_minute, shipped
 from ro_agent.config.profile import ConfigError
-from ro_agent.connect import ConnectError, Details, Instance, ReusedFile, WayBack
+from ro_agent.connect import ConnectError, Details, Instance, TokenFile, WayBack
 from ro_agent.engine.ports import ControllerPort
 from ro_agent.engine.types import Mode, RunState, SourceKind
 from ro_agent.engine.view import LogLine, RunStats
@@ -29,6 +29,8 @@ from ro_agent.ui.runner import NoWait, Runner
 
 if TYPE_CHECKING:
     from ro_agent.behavior.login import LoginDriver
+    from ro_agent.config.profile import LoadedProfile
+    from ro_agent.sources.live import LiveLink
 
 # sysexits EX_NOPERM. The client tells it from a crash: starting again without a change to the settings is no use.
 BAD_SETTINGS = 77
@@ -64,6 +66,8 @@ class LiveOptions:
     read_only: bool = False
     # With attach: begin to play without waiting for F1. A game that we start always does.
     auto_start: bool = False
+    # With launch: the caller starts the game again after AGAIN, so one that hangs may be ended.
+    restarts: bool = False
 
 
 @dataclass(slots=True)
@@ -102,8 +106,10 @@ async def _open(options: LiveOptions, write: Write, ask: Ask | None) -> _Opened:
         write(f"連接 {chosen.label}")
         if options.home is not None and chosen.tag:
             policy = policy_file(connect.settings_root(), chosen.tag)
-    file = ReusedFile(path)
-    return _Opened(await asyncio.to_thread(file.first), WayBack(file.next, pid=pid), policy=policy)
+    file = TokenFile(path)
+    first = await file.next(must_exist=True)
+    assert first is not None, "it waits without an end"
+    return _Opened(first, WayBack(file.next, pid=pid), policy=policy)
 
 
 @dataclass(slots=True)
@@ -175,7 +181,7 @@ async def make_live(options: LiveOptions, write: Write, ask: Ask | None = None) 
 
 
 async def _build(
-    options: LiveOptions, link: Any, opened: _Opened, closing: list[Callable[[], Awaitable[None]]]
+    options: LiveOptions, link: LiveLink, opened: _Opened, closing: list[Callable[[], Awaitable[None]]]
 ) -> LiveRun:
     from ro_agent.behavior.planner import RulePlanner
     from ro_agent.config.listing import setting_rows
@@ -186,7 +192,7 @@ async def _build(
     from ro_agent.ipc.errors import IpcError
     from ro_agent.ipc.panel import ClientPanel
     from ro_agent.policy import TellingLoader
-    from ro_agent.telemetry.purse import PurseFile
+    from ro_agent.telemetry.characters import CharacterFiles
     from ro_agent.telemetry.recorder import RunInfo, new_run_id, open_recorder
     from ro_agent.telemetry.stats_store import open_stats
     from ro_agent.telemetry.trips import TripRecorder
@@ -216,7 +222,12 @@ async def _build(
     if home:
         # As if the player had pressed the panel's button for it.
         reload = Command(CommandKind.RELOAD, origin="system")
-        watch = SettingsWatch(home.settings, lambda: live.view().profile_name, lambda: live.post(reload))
+        watch = SettingsWatch(
+            home.settings,
+            lambda: live.view().profile_name,
+            lambda: live.post(reload),
+            lambda text: live.tell("設定", text),
+        )
     if not options.observe:
         await _need_names(link)
     # The catalog asks the client: not on the event loop.
@@ -227,7 +238,9 @@ async def _build(
 
     mode = Mode.OBSERVE if options.observe else Mode(profile.settings.config.mode)
     run_id = new_run_id()
-    names = tuple(name for name in (options.character, *_own_names(profile)) if name)
+    # With a game that is open already, only that one knows who is in it before the first frame.
+    seen = _instance_of(hello.host_pid)
+    names = tuple(name for name in (options.character, seen.character if seen else None, *_own_names(profile)) if name)
     info = RunInfo(run_id, profile, SourceKind.LIVE, mode, 0, link.source.clock.now_ms(), names)
     recorder = open_recorder(state_dir, info, enabled=options.record, read_only=read_only)
     stats = open_stats(state_dir, read_only=read_only, close_limit_s=STATS_CLOSE_SEC)
@@ -236,19 +249,23 @@ async def _build(
         view = controller.view()
         return view.mode, view.stats
 
+    def server() -> str | None:
+        at = _instance_of(hello.host_pid)
+        return None if at is None else at.server
+
     trips = TripRecorder(
         recorder,
         stats,
         run_id=run_id,
         summary=summary,
         wall_ms=lambda: time.time_ns() // 1_000_000,
-        server=lambda: _server_of(hello.host_pid),
+        server=server,
     )
-    purse = None if state_dir is None else PurseFile(state_dir, lambda: _server_of(hello.host_pid))
+    book = None if state_dir is None else CharacterFiles(state_dir, server)
     controller = Controller(
         source=link.source,
         sink=link.sink,
-        planner=RulePlanner(purse),
+        planner=RulePlanner(book),
         profile=profile,
         run_id=run_id,
         loader=loader,
@@ -280,6 +297,7 @@ async def _build(
             pace=link.source.set_pace,
             waiting=lambda: way.waiting if way and link.session.away else None,
             ask_in=way.ask if way else lambda: None,
+            character=options.character,
         ),
     )
     locked = "這次是以 --observe 啟動，只看不操作" if options.observe else None
@@ -288,10 +306,11 @@ async def _build(
         link.session,
         live.post,
         live.view,
-        profiles=loader.names,
+        profiles=files.plans,
         locked=locked,
         open_settings=None if plans is None else partial(show, plans),
         rows=rows,
+        tell=partial(live.tell, "設定"),
     )
     closing.insert(0, panel.close)
     await panel.start()
@@ -305,13 +324,21 @@ async def _build(
             return ()
         return (f"{'已錄製' if status.complete else '錄製不完整'} {status.frames} 格：{status.path}",)
 
+    if client is not None and way is not None and options.restarts:
+
+        def end_hung() -> None:
+            live.tell("連線", f"遊戲視窗 {connect.HUNG_SEC // 60:.0f} 分鐘沒有回應，已經把它關掉")
+            client.end()
+
+        way.may_end, way.end = lambda: live.wanted, end_hung
+
     def crashed() -> bool:
         return client is not None and client.exit_code not in (None, 0) and live.wanted
 
     return LiveRun(live, loader.names, closing, ending, crashed)
 
 
-async def _need_names(link: Any) -> None:
+async def _need_names(link: LiveLink) -> None:
     """Without its table the client knows no name: every rule would be left out, and we would stand there and be hit."""
     from ro_agent.ipc.errors import IpcError
 
@@ -320,7 +347,7 @@ async def _need_names(link: Any) -> None:
     except IpcError as error:
         if error.code == "Unsupported":
             raise Refused(
-                "遊戲少了資料表 agent_catalog.tsv，查不到技能、物品和怪物的名稱，不能操作。"
+                "遊戲少了資料表（agent_catalog.tsv），查不到技能、物品和怪物的名稱，不能操作。"
                 "它要和 appearance_db.json 放在同一個資料夾。只想看不操作的話，加上 --observe",
                 FAILED,
             ) from None
@@ -330,12 +357,14 @@ def _folder(told: Path | str | None) -> Path | None:
     return Path(told) if told else None
 
 
-def _own_names(profile: Any) -> tuple[str, ...]:
+def _own_names(profile: LoadedProfile) -> tuple[str, ...]:
     who = profile.settings.config.character
     return (who.name, *who.fallback_names)
 
 
-def _login(config_dir: Path | None, home: Home | None, options: LiveOptions, profile: Any, link: Any) -> LoginDriver:
+def _login(
+    config_dir: Path | None, home: Home | None, options: LiveOptions, profile: LoadedProfile, link: LiveLink
+) -> LoginDriver:
     from ro_agent.behavior.login import ALL, LoginDriver
     from ro_agent.config.credentials import load_credentials
 
@@ -348,18 +377,19 @@ def _login(config_dir: Path | None, home: Home | None, options: LiveOptions, pro
 
     def granted() -> frozenset[str]:
         # Not known for a moment after a change: the client itself refuses what it does not allow.
-        now: frozenset[str] | None = link.session.granted
+        now = link.session.granted
         return ALL if now is None else now
 
-    character = profile.settings.config.character
+    character = profile.character
     if options.character is not None:
         character = character.model_copy(update={"name": options.character})
     return LoginDriver(character, credentials, granted, lambda: bool(profile.settings.config.safety.login_again))
 
 
-def _server_of(pid: int | None) -> str | None:
+def _instance_of(pid: int | None) -> connect.Instance | None:
+    """What the game tells of itself in its own file."""
     found = connect.find_instances(connect.instances_folder(), alive=lambda other: other == pid)
-    return found[0].server if found else None
+    return found[0] if found else None
 
 
 # --- running -----------------------------------------------------------------------------------
@@ -386,13 +416,18 @@ async def run_live(options: LiveOptions, *, screen: bool, write: Write, ask: Ask
     finally:
         await runner.close()
         await run.close()
+    # A game that is gone may be why something broke here. It is started again then, and the error only told.
+    crashed = run.crashed()
     if runner.error is not None:
-        raise RunFailed(runner.error)
+        failed = RunFailed(runner.error)
+        if not crashed:
+            raise failed
+        write(str(failed))
     write("")
     write(panels.summary(result).plain)
     for row in run.ending():
         write(row)
-    if run.crashed():
+    if crashed:
         write("遊戲不正常結束了")
         return AGAIN
     return FAILED if result.run_state is RunState.FAULTED else OK
@@ -400,7 +435,7 @@ async def run_live(options: LiveOptions, *, screen: bool, write: Write, ask: Ask
 
 async def _leave_after_crash(run: LiveRun, runner: Runner, leave: Callable[[], object]) -> None:
     """The screen stays after the end so that a person can read it. A new game cannot wait for that."""
-    while not (runner.ended and run.crashed()):  # noqa: ASYNC110 (the end of a process tells nobody)
+    while not ((runner.ended or runner.error is not None) and run.crashed()):  # noqa: ASYNC110 (the end of a process tells nobody)
         await asyncio.sleep(TELL_SEC)
     leave()
 
@@ -409,15 +444,16 @@ async def _without_screen(runner: Runner, write: Write) -> None:
     """Goes on until the connection ends: start and pause come from the panel in the game."""
     shown: tuple[LogLine, ...] = ()
 
-    def tell() -> None:
+    async def tell() -> None:
         nonlocal shown
         now = runner.controller.view().log
         for entry in added(shown, now):
-            write(panels.log((entry,)).plain)
+            # A terminal in which text is being marked takes nothing until it is let go. The game goes on meanwhile.
+            await asyncio.to_thread(write, panels.log((entry,)).plain)
         shown = now
 
     runner.start()
     while not runner.ended and runner.error is None:
-        tell()
+        await tell()
         await asyncio.sleep(TELL_SEC)
-    tell()
+    await tell()

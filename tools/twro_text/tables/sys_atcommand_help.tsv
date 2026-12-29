@@ -1,0 +1,597 @@
+# What @help and a GM command without its parameters answer: rathena conf/atcommands.yml, Help. Names of jobs and
+# skills are twRO's; words the player types ("reset", "party") stay. docs/3-features/34-text/344-client-text.md §6.
+sys	Accepts an invitation to a duel.	接受決鬥邀請。
+sys	Params: <char name>. Searches for a character with the name <char name>. You may use % as a placeholder.	參數：<角色名稱>。以名稱搜尋角色，可用 % 代表任意文字。
+sys	Params: <account ID>. Searches login information for the account <account ID>.	參數：<帳號編號>。搜尋該帳號的登入資料。
+sys	Displays basic information about the account with the account ID <account ID> or with the character <char name> on it.	顯示指定帳號，或擁有指定角色的帳號的基本資料。
+sys	Params: <amount>.	參數：<數量>
+sys	Adds or reduces the player's fame points by <amount>.	增加或減少玩家的名聲點數。
+sys	Params: <permission_name>	參數：<權限名稱>
+sys	Temporarily add a permission to a player.	暫時給玩家一項權限。
+sys	Params: <map name> <x coord> <y coord> <NPC name>	參數：<地圖名稱> <x 座標> <y 座標> <NPC 名稱>
+sys	Params: <level> <char name>	參數：<等級> <角色名稱>
+sys	Do a temporary adjustment of the group level of a player.	暫時調整玩家的權限等級。
+sys	Params: <char name>	參數：<角色名稱>
+sys	Adopts the specified player <char name>.	收養指定的玩家。
+sys	Params: <amount>	參數：<數量>
+sys	Raises AGI by given amount.	把 AGI 提升指定的點數。
+sys	End War of Emperium	結束攻城戰
+sys	End War of Emperium SE	結束攻城戰 SE
+sys	End War of Emperium TE	結束攻城戰 TE
+sys	Starts War of Emperium	開始攻城戰
+sys	Starts War of Emperium SE	開始攻城戰 SE
+sys	Starts War of Emperium TE	開始攻城戰 TE
+sys	Revives yourself from death.	讓自己復活。
+sys	Enables or disables kill stealing on this map.	允許或禁止在這張地圖搶怪。
+sys	Give you all skills.	給你所有技能。
+sys	Opens the auction window.	開啟拍賣視窗。
+sys	Params: <on|off|#>	參數：<on|off|#>
+sys	Makes items go straight into your inventory.	掉落的道具直接進入背包。
+sys	Params: None. Shows a short help.	不加參數：顯示簡短說明。
+sys	Params: +<Item ID> to add an item ID	參數：+<道具編號>，加入一個道具編號
+sys	Params: -<Item ID> to remove an item ID	參數：-<道具編號>，移除一個道具編號
+sys	Params: reset to remove all item IDs	參數：reset，移除所有道具編號
+sys	Makes items of this specific item ID go straight into your inventory.	指定編號的道具直接進入背包。
+sys	Params: +<type name/ID> to add an item type	參數：+<類型名稱／編號>，加入一個道具類型
+sys	Params: -<type name/ID> to remove an item type	參數：-<類型名稱／編號>，移除一個道具類型
+sys	Params: reset to remove all item types	參數：reset，移除所有道具類型
+sys	Makes items of this specific item type go straight into your inventory.	指定類型的道具直接進入背包。
+sys	Type List:	類型列表：
+sys	  healing = 0, usable = 2, etc = 3, weapon = 4, armor = 5,	  恢復（healing）= 0，消耗品（usable）= 2，其他（etc）= 3，武器（weapon）= 4，防具（armor）= 5，
+sys	  card = 6, petegg = 7, petarmor = 8, ammo = 10	  卡片（card）= 6，寵物蛋（petegg）= 7，寵物裝備（petarmor）= 8，箭矢彈藥（ammo）= 10
+sys	Allows you to vend while you are offline.	離線時繼續擺攤。
+sys	Params: <time> <name>\\n" "Temporarily ban an account.	參數：<時間> <名稱>。暫時停權一個帳號。
+sys	time usage: adjustment (+/- value) and element (y/a, m, d/j, h, mn, s)	時間寫法：增減的數值（+／-）加上單位（y/a 年、m 月、d/j 日、h 時、mn 分、s 秒）
+sys	Example: @ban +1m-2mn1s-6y testplayer	例：@ban +1m-2mn1s-6y testplayer
+sys	Params: <number of levels>	參數：<級數>
+sys	Raises your base level the desired number of levels.	把 Base 等級提升指定的級數。
+sys	Params: <job ID>	參數：<職業編號>
+sys	Params: off. Restores default job bodystyle.	參數：off。恢復職業原本的外觀。
+sys	Changes the character's bodystyle to <job ID>.	把角色的外觀換成指定職業的樣子。
+sys	Breaks the guild of the attached character.	解散這個角色的公會。
+sys	You must be the guildmaster to use this command.	只有公會會長能使用這個指令。
+sys	Params: <message>	參數：<訊息>
+sys	Broadcasts a message with your name (in yellow).	以你的名字發布公告（黃色）。
+sys	Shows or updates the client's camera settings.	顯示或更新遊戲的鏡頭設定。
+sys	Params: <cart ID>	參數：<手推車編號>
+sys	Gives or removes a cart to a player and also change the cart skin.	給玩家手推車或把它收回，也能換手推車的外觀。
+sys	Available cart IDs:	可用的手推車編號：
+sys	    0: remove cart	    0：移除手推車
+sys	  1-5: normal carts	  1-5：一般手推車
+sys	  6-9: new carts	  6-9：新手推車
+sys	Displays a list of items in the cart.	列出手推車裡的道具。
+sys	Params: <amount> - Gives you the specified amount of cash points.	參數：<數量>。給你指定數量的商城點數。
+sys	Removes all character costumes.	移除角色的所有服裝外觀。
+sys	Params: <charname>	參數：<角色名稱>
+sys	Changes the leader of your guild (You must be guild leader)	更換公會會長（你必須是公會會長）
+sys	Changes the leader of your party (You must be party leader)	更換隊長（你必須是隊長）
+sys	If you run this command without any parameters, you will get a more detailed help information.	不加參數執行這個指令，會看到更詳細的說明。
+sys	Changes your character's gender.	變更角色的性別。
+sys	Params: <position> <view ID>	參數：<部位> <外觀編號>
+sys	Changes the player's appearance to the specified view ID.	把玩家的外觀換成指定的外觀編號。
+sys	Available positions:	可用的部位：
+sys	  1: Top	  1：頭飾上
+sys	  2: Middle	  2：頭飾中
+sys	  3: Bottom	  3：頭飾下
+sys	  4: Weapon	  4：武器
+sys	  5: Shield	  5：盾牌
+sys	  6: Shoes	  6：鞋子
+sys	  7: Robe	  7：披肩
+sys	  8: Bodystyle	  8：體型外觀
+sys	Changes your account's gender.	變更帳號的性別。
+sys	Params: <time> <name>	參數：<時間> <名稱>
+sys	Temporarily ban a character.	暫時停權一個角色。
+sys	Example: @char_ban +1m-2mn1s-6y testplayer	例：@char_ban +1m-2mn1s-6y testplayer
+sys	Permanently blocks an account.	永久封鎖一個帳號。
+sys	Params: <name>	參數：<名稱>
+sys	Unban a character	解除角色的停權
+sys	Unblocks an account.	解除帳號的封鎖。
+sys	Displays a list of charcommands that you can use.	列出你能使用的角色指令。
+sys	Params: <quest ID>	參數：<任務編號>
+sys	Shows status information for the quest with quest ID <quest ID>.	顯示指定任務的狀態。
+sys	Params: <clan name|id>	參數：<代理公會名稱|編號>
+sys	You will receive all messages of the clan chat (Chat logging must be enabled)	你會收到代理公會頻道的所有訊息（必須開啟聊天記錄）
+sys	Deletes floor items in sight range.	刪除視野內掉在地上的道具。
+sys	Deletes floor items on the current map.	刪除目前地圖上掉在地上的道具。
+sys	Deletes all items in the cart.	刪除手推車裡的所有道具。
+sys	Deletes all items in the guild storage.	刪除公會倉庫裡的所有道具。
+sys	Deletes all items in the storage.	刪除倉庫裡的所有道具。
+sys	Stops all weather effects on the current map.	停止目前地圖的所有天氣效果。
+sys	Spawns a supportive clone of the given player.	召喚指定玩家的分身來支援。
+sys	Params: <char ID>	參數：<角色編號>
+sys	Copies the equipment of player <char name/char ID>.	複製指定玩家的裝備。
+sys	Copies the status values of player <char name/char ID>.	複製指定玩家的能力值。
+sys	Makes all maps to have the cloudy weather effect.	讓所有地圖出現多雲的天氣效果。
+sys	Makes all maps to have another cloudy weather effect.	讓所有地圖出現另一種多雲的天氣效果。
+sys	Displays a list of atcommands that you can use.	列出你能使用的 @ 指令。
+sys	Completes the quest with quest ID <quest ID>.	完成指定的任務。
+sys	Raises CON by given amount.	把 CON 提升指定的點數。
+sys	Params: <costume>	參數：<服裝>
+sys	Changes the player's visible appearance to that of the selected <costume>.	把玩家的外觀換成選擇的服裝。
+sys	Available costumes:	可用的服裝：
+sys	  Hanbok	  韓服（Hanbok）
+sys	  Oktoberfest	  啤酒節（Oktoberfest）
+sys	  Summer	  夏日（Summer）
+sys	  Wedding	  婚禮（Wedding）
+sys	  Xmas	  聖誕（Xmas）
+sys	Raises CRT by given amount.	把 CRT 提升指定的點數。
+sys	Disables night mode and restores regular lighting, all characters are affected.	關閉夜晚模式並恢復正常光線，影響所有角色。
+sys	Params: <item name> <amount>	參數：<道具名稱> <數量>
+sys	Params: <item ID> <amount>	參數：<道具編號> <數量>
+sys	Deletes <amount> of the specified item <item name/ID> from the player's inventory.	從玩家的背包刪除指定數量的道具。
+sys	Raises DEX by given amount.	把 DEX 提升指定的點數。
+sys	Params: <monster name|ID>	參數：<魔物名稱|編號>
+sys	Change your appearence to other players to a mob.	讓其他玩家看到你是一隻魔物。
+sys	Disguises all online characters.	讓所有線上角色變身。
+sys	Disguises all online characters of a guild.	讓公會所有線上角色變身。
+sys	Params: <skill ID> {<skill level>}	參數：<技能編號> {<技能等級>}
+sys	Displays the skill animation of a skill without really using the skill.	只播放技能的動畫，不會真的施放。
+sys	Params: <skill ID> {<skill level> <ground target flag> <cast time>}	參數：<技能編號> {<技能等級> <地面目標> <詠唱時間>}
+sys	Displays the cast animation of a skill without really casting the skill.	只播放技能的詠唱動畫，不會真的詠唱。
+sys	Params: <skill unit ID> {<skill level> <range>}	參數：<技能地面效果編號> {<技能等級> <範圍>}
+sys	Displays the skill unit animation of a skill unit without really using the skill.	只播放技能地面效果的動畫，不會真的施放。
+sys	Params: <status ID> <flag> <tick> {<val1> <val2> <val3>}	參數：<狀態編號> <旗標> <時間> {<值 1> <值 2> <值 3>}
+sys	Displays the status animation of a status change without really having the status change.	只播放狀態變化的動畫，不會真的有那個狀態。
+sys	Divorce player.	讓玩家離婚。
+sys	Kills all NON GM chars on the server.	殺死伺服器上所有不是 GM 的角色。
+sys	Kills all non GM characters on the map.	殺死地圖上所有不是 GM 的角色。
+sys	Params: [<item type>]	參數：[<道具類型>]
+sys	Throws all your possession on the ground. No type specified will drop all items.	把身上的道具丟到地上。沒有指定類型就全部丟掉。
+sys	Starts a duel.	開始決鬥。
+sys	Params: <clothes palette no.>	參數：<衣服顏色編號>
+sys	Changes your characters clothes color.	變更角色的衣服顏色。
+sys	Params: <effect id> [<flag>]	參數：<效果編號> [<旗標>]
+sys	Give an effect to your character.	在角色身上播放一個效果。
+sys	Params: <current email> <new email>	參數：<目前的信箱> <新的信箱>
+sys	Changes your account e-mail address.	變更帳號的電子郵件地址。
+sys	Opens the enchantgrade UI.	開啟附魔等級視窗。
+sys	Removes the quest <quest ID> from the quest log.	從任務清單移除指定的任務。
+sys	Spawns an aggressive clone of the given player.	召喚指定玩家的敵對分身。
+sys	Displays current levels and % progress.	顯示目前的等級和經驗值百分比。
+sys	Changes your name to your choice temporarily.	暫時換一個自己選的名字。
+sys	Resets a Star Gladiator's marked maps.	重設拳聖標記的地圖。
+sys	Makes all maps to have the fireworks weather effect.	讓所有地圖出現煙火效果。
+sys	Makes all maps to have the fog weather effect.	讓所有地圖出現起霧效果。
+sys	Params: <type> - value between 0-9	參數：<類型>，0 到 9
+sys	Sets the client font to <type>.	把遊戲的字型換成指定的類型。
+sys	Available types:	可用的類型：
+sys	  0: Default	  0：預設
+sys	  1: RixLoveangel	{keep}
+sys	  2: RixSquirrel	{keep}
+sys	  3: NHCgogo	{keep}
+sys	  4: RixDiary	{keep}
+sys	  5: RixMiniHeart	{keep}
+sys	  6: RixFreshman	{keep}
+sys	  7: RixKid	{keep}
+sys	  8: RixMagic	{keep}
+sys	  9: RixJJangu	{keep}
+sys	Params: <color_name>	參數：<顏色名稱>
+sys	Sets channel chat font color for the invoking character only.	設定頻道聊天的文字顏色，只影響自己。
+sys	Follow a player.	跟隨玩家。
+sys	Unequips all items currently equipped by <char name>.	脫下指定角色身上的所有裝備。
+sys	For debugging (you inspect around gat)	除錯用（查看周圍的地形格）
+sys	Params: <# of levels>	參數：<級數>
+sys	Raise Guild by desired number of levels	把公會提升指定的級數
+sys	Broadcasts the Message of The Day to all players.	向所有玩家公告今日訊息。
+sys	Params: <city name|number>	參數：<城市名稱|編號>
+sys	Warps you to a city.	傳送到城市。
+sys	-3: (Memo point 2)  14: louyang         31: mora	-3：記憶點 2  14：龍之城  31：穆拉
+sys	-2: (Memo point 1)  15: start point     32: dewata	-2：記憶點 1  15：起始點  32：德瓦他
+sys	-1: (Memo point 0)  16: prison/jail     33: malangdo island	-1：記憶點 0  16：監獄  33：綿綿島
+sys	 0: prontera              17: jawaii             34: malaya port	0：普隆德拉  17：爪哇島  34：馬來港
+sys	 1: morocc                18: ayothaya       35: eclage	1：夢羅克  18：哎喲泰雅  35：埃克拉珠
+sys	 2: geffen                  19: einbroch       36: lasagna	2：吉芬  19：艾音布羅克  36：羅札納
+sys	 3: payon                  20: lighthalzen	3：斐揚  20：里希塔樂鎮
+sys	 4: alberta                 21: einbech	4：艾爾貝塔  21：艾音貝赫
+sys	 5: izlude                   22: hugel	5：依斯魯得島  22：毀葛
+sys	 6: aldebaran           23: rachel	6：艾爾帕蘭  23：拉赫
+sys	 7: xmas (lutie)        24: veins	7：薑餅城  24：菲音斯
+sys	 8: comodo               25: moscovia	8：克魔島  25：莫斯科
+sys	 9: yuno                     26: midgard camp	9：朱諾  26：米德加爾特營區
+sys	10: amatsu               27: manuk	10：天津町  27：魔怒克
+sys	11: gonryun              28: splendide	11：崑崙  28：史波浪壯麗
+sys	12: umbala               29: brasilis	12：汶巴拉  29：巴西
+sys	13: niflheim              30: el dicastes	13：尼芙菲姆  30：艾爾迪卡斯特
+sys	Params: <equip position> <+/- amount>	參數：<裝備部位> <+/- 數值>
+sys	Params: <guild_name>	參數：<公會名稱>
+sys	Create a guild.	建立公會。
+sys	Params: <guild name|ID>	參數：<公會名稱|編號>
+sys	Warps all online characters of a guild to you.	把公會所有線上角色傳送到你身邊。
+sys	Params: <guild name|id>	參數：<公會名稱|編號>
+sys	You will receive all messages of the guild chat (Chat logging must be enabled)	你會收到公會頻道的所有訊息（必須開啟聊天記錄）
+sys	Opens guild storage.	開啟公會倉庫。
+sys	Disables GvG on the current map	在目前地圖關閉 GvG
+sys	Enables GvG on the current map	在目前地圖開啟 GvG
+sys	Params <hair palette no.>	參數：<髮色編號>
+sys	Changes your hair color.	變更髮色。
+sys	Params: <hairstyle no.>	參數：<髮型編號>
+sys	Changes your hair style.	變更髮型。
+sys	Create a pet from your inventory eggs list.	從背包裡的寵物蛋孵化一隻寵物。
+sys	Resets a Star Gladiator's marked monsters.	重設拳聖標記的魔物。
+sys	Params: [<HP> <SP>]	參數：[<HP> <SP>]
+sys	Heals the desired amount of HP and SP. No value specified will do a full heal.	恢復指定數量的 HP 和 SP。沒有指定就全部補滿。
+sys	Params: [<AP>]	參數：[<AP>]
+sys	Heals the desired amount of AP. No value specified will do a full AP heal.	恢復指定數量的 AP。沒有指定就全部補滿。
+sys	Params: <command>	參數：<指令>
+sys	Shows help for specified command.	顯示指定指令的說明。
+sys	Makes you character invisible (GM invisibility). Type again to become visible.	讓角色隱形（GM 隱身）。再輸入一次就會現身。
+sys	Params: <NPC name>	參數：<NPC 名稱>
+sys	Disable a NPC.	停用一個 NPC。
+sys	Evolves your homunculus, if possible.	讓生命體進化（條件符合時）。
+sys	Params: <level of intimacy> - value between 0-1000	參數：<親密度>，0 到 1000
+sys	Sets your homunculus intimacy level to the desired value.	設定生命體的親密度。
+sys	Params: <level of hunger> - value between 0-100	參數：<飽食度>，0 到 100
+sys	Sets your homunculus hunger level to the desired value.	設定生命體的飽食度。
+sys	Displays homunculus stats.	顯示生命體的能力值。
+sys	Params: <level>	參數：<等級>
+sys	Increases the homunculus level by <level>.	把生命體提升指定的級數。
+sys	Params: <mutated homunculus ID>	參數：<突變生命體編號>
+sys	Mutates your homunculus to <mutated homunculus ID>, if possible.	讓生命體突變成指定的種類（條件符合時）。
+sys	Recalculates the homunculus stats, as if the homunculus was leveled again from level 1.	重新計算生命體的能力值，像從 1 級重新練起一樣。
+sys	Let the player's homunculus say the text <message>.	讓玩家的生命體說出指定的文字。
+sys	Opens the identification window if any unidentified items are in your inventory.	背包裡有未鑑定的道具時，開啟鑑定視窗。
+sys	Any unidentified items in your inventory will automatically be identified.	自動鑑定背包裡所有未鑑定的道具。
+sys	Params: <part_of_item_name>	參數：<道具名稱的一部分>
+sys	Search all items that name have part_of_item_name	搜尋名稱包含指定文字的所有道具
+sys	Raises INT by given amount.	把 INT 提升指定的點數。
+sys	Invites a player to a duel.	邀請玩家決鬥。
+sys	Params: <item name or ID> <quantity>	參數：<道具名稱或編號> <數量>
+sys	Gives you the desired item.	給你指定的道具。
+sys	Params: <item name or ID> <quantity> <identified_flag> <refine> <broken_flag> <Card1> <Card2> <Card3> <Card4>	參數：<道具名稱或編號> <數量> <是否已鑑定> <精煉值> <是否損壞> <卡片 1> <卡片 2> <卡片 3> <卡片 4>
+sys	Params: <item name or ID> <quantity> <bound type>	參數：<道具名稱或編號> <數量> <綁定類型>
+sys	Creates an item bounded to the character.	製作一個綁定的道具。
+sys	The items cannot be dropped, sold, vended, auctioned, or mailed, and in some cases cannot be traded or stored.	這種道具不能丟棄、販賣、擺攤、拍賣或郵寄，有些也不能交易或存倉庫。
+sys	Available bound types:	可用的綁定類型：
+sys	  1: Account	  1：帳號
+sys	  2: Guild	  2：公會
+sys	  3: Party	  3：隊伍
+sys	  4: Character	  4：角色
+sys	Params: <item name or ID> <quantity> <identified_flag> <refine> <broken_flag> <Card1> <Card2> <Card3> <Card4> <bound type>	參數：<道具名稱或編號> <數量> <是否已鑑定> <精煉值> <是否損壞> <卡片 1> <卡片 2> <卡片 3> <卡片 4> <綁定類型>
+sys	Params: <item name|ID>	參數：<道具名稱|編號>
+sys	Shows item info (type, price etc).	顯示道具資訊（類型、價格等）。
+sys	Displays a list of items in the inventory.	列出背包裡的道具。
+sys	Remove all your items.	移除你的所有道具。
+sys	Sends specified character in jails.	把指定的角色關進監獄。
+sys	Params: <time> <char name>	參數：<時間> <角色名稱>
+sys	Sends specified character in jails for the given <time>.	把指定的角色關進監獄一段時間。
+sys	Displays remaining jail time.	顯示剩餘的刑期。
+sys	Params: <job name|ID>	參數：<職業名稱|編號>
+sys	Changes your job.	變更職業。
+sys	----- Novice / 1st Class -----	----- 初學者／一轉 -----
+sys	   0 Novice              1 Swordman            2 Magician            3 Archer	0 初學者  1 劍士  2 魔法師  3 弓箭手
+sys	   4 Acolyte              5 Merchant               6 Thief	4 服事  5 商人  6 盜賊
+sys	----- 2nd Class -----	----- 二轉 -----
+sys	   7 Knight               8 Priest                     9 Wizard               10 Blacksmith	7 騎士  8 祭司  9 巫師  10 鐵匠
+sys	  11 Hunter           12 Assassin            14 Crusader          15 Monk	11 獵人  12 刺客  14 十字軍  15 武道家
+sys	  16 Sage              17 Rogue                 18 Alchemist         19 Bard	16 賢者  17 流氓  18 鍊金術師  19 吟遊詩人
+sys	  20 Dancer	20 舞孃
+sys	----- High Novice / High 1st Class -----	----- 進階初學者／進階一轉 -----
+sys	4001 Novice High     4002 Swordman High    4003 Magician High    4004 Archer High	4001 進階初學者  4002 進階劍士  4003 進階魔法師  4004 進階弓箭手
+sys	4005 Acolyte High     4006 Merchant High       4007 Thief High	4005 進階服事  4006 進階商人  4007 進階盜賊
+sys	----- Transcendent 2nd Class -----	----- 進階二轉 -----
+sys	4008 Lord Knight      4009 High Priest             4010 High Wizard      4011 Whitesmith	4008 騎士領主  4009 神官  4010 超魔導師  4011 神工匠
+sys	4012 Sniper               4013 Assassin Cross   4015 Paladin              4016 Champion	4012 神射手  4013 十字刺客  4015 聖殿十字軍  4016 武術宗師
+sys	4017 Professor         4018 Stalker                    4019 Creator               4020 Clown	4017 智者  4018 神行太保  4019 創造者  4020 搞笑藝人
+sys	4021 Gypsy	4021 冷豔舞姬
+sys	----- 3rd Class (Regular) -----	----- 三轉（一般） -----
+sys	4054 Rune Knight    4055 Warlock                 4056 Ranger            4057 Arch Bishop	4054 盧恩騎士  4055 咒術士  4056 遊俠  4057 大主教
+sys	4058 Mechanic         4059 Guillotine Cross  4066 Royal Guard   4067 Sorcerer	4058 機械工匠  4059 十字斬首者  4066 皇家禁衛隊  4067 妖術師
+sys	4068 Minstrel            4069 Wanderer              4070 Sura                 4071 Genetic	4068 宮廷樂師  4069 浪姬舞者  4070 修羅  4071 基因學者
+sys	4072 Shadow Chaser	4072 魅影追蹤者
+sys	----- 3rd Class (Transcendent) -----	----- 三轉（進階） -----
+sys	4060 Rune Knight    4061 Warlock                 4062 Ranger             4063 Arch Bishop	4060 盧恩騎士  4061 咒術士  4062 遊俠  4063 大主教
+sys	4064 Mechanic         4065 Guillotine Cross  4073 Royal Guard    4074 Sorcerer	4064 機械工匠  4065 十字斬首者  4073 皇家禁衛隊  4074 妖術師
+sys	4075 Minstrel            4076 Wanderer              4077 Sura                  4078 Genetic	4075 宮廷樂師  4076 浪姬舞者  4077 修羅  4078 基因學者
+sys	4079 Shadow Chaser	4079 魅影追蹤者
+sys	----- 4th Class -----	----- 四轉 -----
+sys	4252 Dragon Knight    4253 Meister                    4254 Shadow Cross     4255 Arch Mage	4252 盧恩龍爵  4253 機甲神匠  4254 十字影武  4255 禁咒魔導士
+sys	4256 Cardinal               4257 Windhawk              4258 Imperial Guard     4259 Biolo	4256 樞機主教  4257 風鷹狩獵者  4258 帝國聖衛軍  4259 生命締造者
+sys	4260 Abyss Chaser     4261 Elemental Master 4262 Inquisitor               4263 Troubadour	4260 深淵追跡者  4261 元素支配者  4262 聖裁者  4263 天籟頌者
+sys	4264 Trouvere	4264 樂之舞靈
+sys	----- Expanded Class -----	----- 擴充職業 -----
+sys	     23 Super Novice      24 Gunslinger              25 Ninja                 4045 Super Baby	23 超級初學者  24 神槍手  25 忍者  4045 超級初學者（小孩）
+sys	4046 Taekwon           4047 Star Gladiator     4049 Soul Linker	4046 跆拳少年少女  4047 拳聖  4049 悟靈士
+sys	4190 Ex. Super Novice  4191 Ex. Super Baby	4190 擴充型超級初學者  4191 擴充型超級初學者（小孩）
+sys	4211 Kagerou            4212 Oboro             4215 Rebellion        4218 Summoner	4211 日影忍者  4212 月影忍者  4215 叛亂者  4218 召喚師
+sys	4239 Star Emperor   4240 Soul Reaper	4239 拳皇  4240 獵靈士
+sys	4302 Sky Emperor    4303 Soul Ascetic         4304 Shinkiro                 4305 Shiranui	4302 天帝  4303 契靈士  4304 流浪忍者  4305 疾風忍者
+sys	4306 Night Watch     4307 Hyper Novice        4308 Spirit Handler	4306 夜行使  4307 終極初學者  4308 魂靈師
+sys	----- Baby Novice And Baby 1st Class -----	----- 小孩初學者與小孩一轉 -----
+sys	4023 Baby Novice      4024 Baby Swordman    4025 Baby Magician   4026 Baby Archer	4023 初學者（小孩）  4024 劍士（小孩）  4025 魔法師（小孩）  4026 弓箭手（小孩）
+sys	4027 Baby Acolyte      4028 Baby Merchant       4029 Baby Thief	4027 服事（小孩）  4028 商人（小孩）  4029 盜賊（小孩）
+sys	---- Baby 2nd Class ----	---- 小孩二轉 ----
+sys	4030 Baby Knight     4031 Baby Priest         4032 Baby Wizard         4033 Baby Blacksmith	4030 騎士（小孩）  4031 祭司（小孩）  4032 巫師（小孩）  4033 鐵匠（小孩）
+sys	4034 Baby Hunter    4035 Baby Assassin   4037 Baby Crusader    4038 Baby Monk	4034 獵人（小孩）  4035 刺客（小孩）  4037 十字軍（小孩）  4038 武道家（小孩）
+sys	4039 Baby Sage       4040 Baby Rogue        4041 Baby Alchemist   4042 Baby Bard	4039 賢者（小孩）  4040 流氓（小孩）  4041 鍊金術師（小孩）  4042 吟遊詩人（小孩）
+sys	4043 Baby Dancer	4043 舞孃（小孩）
+sys	---- Baby 3rd Class ----	---- 小孩三轉 ----
+sys	4096 Baby Rune Knight  4097 Baby Warlock     4098 Baby Ranger           4099 Baby Arch Bishop	4096 盧恩騎士（小孩）  4097 咒術士（小孩）  4098 遊俠（小孩）  4099 大主教（小孩）
+sys	4100 Baby Mechanic       4101 Baby Glt. Cross  4102 Baby Royal Guard  4103 Baby Sorcerer	4100 機械工匠（小孩）  4101 十字斬首者（小孩）  4102 皇家禁衛隊（小孩）  4103 妖術師（小孩）
+sys	4104 Baby Minstrel          4105 Baby Wanderer   4106 Baby Sura             4107 Baby Genetic	4104 宮廷樂師（小孩）  4105 浪姬舞者（小孩）  4106 修羅（小孩）  4107 基因學者（小孩）
+sys	4108 Baby Shadow Chaser	4108 魅影追蹤者（小孩）
+sys	---- Expanded Baby Class ----	---- 小孩擴充職業 ----
+sys	4220 Baby Summoner        4222 Baby Ninja        4223 Baby Kagero         4224 Baby Oboro	4220 召喚師（小孩）  4222 忍者（小孩）  4223 日影忍者（小孩）  4224 月影忍者（小孩）
+sys	4225 Baby Taekwon       4226 Baby Star Glad    4227 Baby Soul Linker    4228 Baby Gunslinger	4225 跆拳少年少女（小孩）  4226 拳聖（小孩）  4227 悟靈士（小孩）  4228 神槍手（小孩）
+sys	4229 Baby Rebellion   4241 Baby Star Emperor    4242 Baby Soul Reaper	4229 叛亂者（小孩）  4241 拳皇（小孩）  4242 獵靈士（小孩）
+sys	Raises your job level the desired number of levels.	把 Job 等級提升指定的級數。
+sys	Params: <#channel_name> {<password>}	參數：<#頻道名稱> {<密碼>}
+sys	Joins the specified channel <#channel_name>, if necessary by using the supplied <password>.	加入指定的頻道，有需要時使用給的密碼。
+sys	Params: [<x> [<y>]]	參數：[<x> [<y>]]
+sys	Randomly warps you like a flywing.	像蒼蠅翅膀一樣隨機傳送。
+sys	Warps you to selected character.	傳送到指定的角色身邊。
+sys	Broadcasts a message without your name (in yellow).	發布不顯示名字的公告（黃色）。
+sys	Broadcasts a message without your name (in blue).	發布不顯示名字的公告（藍色）。
+sys	Params: <color> <message> - color is a hexadecimal value	參數：<顏色> <訊息>，顏色是十六進位數值
+sys	Broadcasts a message without your name in the color <color>.	以指定的顏色發布不顯示名字的公告。
+sys	Kicks specified character off the server	把指定的角色踢下線
+sys	Kick all characters off the server	把所有角色踢下線
+sys	Kills player.	殺死玩家。
+sys	Allows other players to attack you outside of PvP.	允許其他玩家在 PvP 之外攻擊你。
+sys	Allows you to attack other players outside of PvP.	允許你在 PvP 之外攻擊其他玩家。
+sys	Params: <map>	參數：<地圖>
+sys	Kill all monsters of the map (they drop)	殺死地圖上的所有魔物（會掉落道具）
+sys	Kills all monsters of your map (without drops).	殺死你所在地圖的所有魔物（不會掉落道具）。
+sys	Params: None. Disables kill stealing protection or displays a help message.	不加參數：關閉搶怪保護，或顯示說明。
+sys	Params: self. Enables kill stealing protection against any other players.	參數：self。不讓任何其他玩家搶怪。
+sys	Params: party. Enables kill stealing protection against any other players not in your party.	參數：party。不讓隊伍以外的玩家搶怪。
+sys	Params: guilds. Enables kill stealing protection against any other players not in your guild.	參數：guilds。不讓公會以外的玩家搶怪。
+sys	Prevents other players from kill stealing.	防止其他玩家搶怪。
+sys	Params: <language>	參數：<語言>
+sys	Changes your language setting.	變更語言設定。
+sys	Leaves a duel.	離開決鬥。
+sys	Makes all maps to have the leaves weather effect.	讓所有地圖出現落葉效果。
+sys	Opens the limited sale window.	開啟限時特賣視窗。
+sys	Broadcasts a message without your name on the current map (in yellow).	在目前地圖發布不顯示名字的公告（黃色）。
+sys	Warps you to your save point.	傳送到儲存點。
+sys	Params: <path to script>	參數：<腳本路徑>
+sys	Load the specified script file path.	載入指定路徑的腳本檔。
+sys	Broadcasts a message with your name (in yellow) only on your map.	只在你所在的地圖以你的名字發布公告（黃色）。
+sys	Params: <#>	參數：<#>
+sys	Takes away the specified quest skill from you	移除指定的任務技能
+sys	Novice = 142: First Aid, 143: Act Dead	初學者 = 142：緊急治療、143：裝死
+sys	Archer = 147: Create Arrow, 148: Charge Arrow	弓箭手 = 147：製作箭、148：衝鋒箭
+sys	Swordman = 144: Moving HP Recovery, 145: Attack Weak Point, 146: Auto Berserk	劍士 = 144：移動時恢復HP、145：攻擊弱點、146：狂暴狀態
+sys	Acolyte = 156: Holy Light	服事 = 156：神聖之光
+sys	Thief = 149: Throw Sand, 150: Back Sliding, 151: Take Stone, 152: Throw Stone	盜賊 = 149：噴砂、150：後退迴避、151：撿石頭、152：投擲石頭
+sys	Merchant = 153: Cart Revolution, 154: Change Cart, 155: Crazy Uproar, 2535: Open Buying Store	商人 = 153：手推車攻擊、154：改裝手推車、155：大聲吶喊、2535：開設購買商店(BUYING STORE)
+sys	Magician = 157: Energy Coat	魔法師 = 157：能量外套
+sys	Hunter = 1009: Phantasmic Arrow	獵人 = 1009：幻影箭
+sys	Bard = 1010: Pang Voice	吟遊詩人 = 1010：陣痛之聲
+sys	Dancer = 1011: Wink of Charm	舞孃 = 1011：眨眼之誘
+sys	Knight = 1001: Charge Attack	騎士 = 1001：衝鋒攻擊
+sys	Crusader = 1002: Shrink	十字軍 = 1002：退縮
+sys	Priest = 1014: Redemptio	祭司 = 1014：捨身取義
+sys	Monk = 1015: Ki Translation, 1016: Ki Explosio	武道家 = 1015：振氣注入、1016：發勁
+sys	Assassin = 1003: Sonic Acceleration, 1004: Throw Venom Knife	刺客 = 1003：超音速投擲、1004：毒刃
+sys	Rogue = 1005: Close Confine	流氓 = 1005：緊密的約束
+sys	Blacksmith = 1012: Unfair Trick, 1013: Greed	鐵匠 = 1012：詭計的商術、1013：貪婪
+sys	Alchemist = 238: Basis of Life	鍊金術師 = 238：生命倫理
+sys	Wizard = 1006: Sight Blaster	巫師 = 1006：火狩芽
+sys	Sage = 1007: Create Elemental Converter, 1008: Elemental Change (Water), 1017: Elemental Change (Earth), 1018: Elemental Change (Fire), 1019: Elemental Change (Wind)	賢者 = 1007：元素肯貝特製作、1008：元素更換(水)、1017：元素更換(地)、1018：元素更換(火)、1019：元素更換(風)
+sys	Raises LUK by given amount.	把 LUK 提升指定的點數。
+sys	Params: <mapname>	參數：<地圖名稱>
+sys	Trigger a macro detection on all players of the given map.	對指定地圖的所有玩家執行外掛偵測。
+sys	Open mail box.	開啟信箱。
+sys	Params: <pet_id>	參數：<寵物編號>
+sys	Gives pet egg for monster number in pet DB	給你指定寵物編號的寵物蛋
+sys	Params: <homunculus ID>	參數：<生命體編號>
+sys	Creates a homunculus with the given <homunculus ID>.	建立指定種類的生命體。
+sys	Kick all players and shut down map-server.	把所有玩家踢下線並關閉地圖伺服器。
+sys	Params: None - Shows mapflags that are active on the current map.	不加參數：顯示目前地圖上生效的地圖旗標。
+sys	Params: "available" - Shows a list of possible mapflags.	參數：「available」，列出所有地圖旗標。
+sys	Params: <name> - Activates mapflag <name> on the current map.	參數：<名稱>，在目前地圖啟用指定的地圖旗標。
+sys	Params: [<0-3> [map]]	參數：[<0-3> [地圖]]
+sys	Give information about a map (general info +: 0: no more, 1: players, 2: NPC, 3: chatrooms).	顯示地圖資訊（基本資訊再加上：0 沒有、1 玩家、2 NPC、3 聊天室）。
+sys	Params: <mapname> [<x> <y>]	參數：<地圖名稱> [<x> <y>]
+sys	Warps you to the selected map and position.	傳送到指定的地圖和位置。
+sys	Params: <player name>	參數：<玩家名稱>
+sys	Marry another player.	和另一位玩家結婚。
+sys	Displays normal text as a message in this format: *name message* (like /me in mIRC).	以「*名字 訊息*」的格式顯示一段文字。
+sys	Params: [memo position]	參數：[記憶點]
+sys	Set/change a memo location (no position: display memo points).	設定或變更記憶點（不加位置：顯示記憶點）。
+sys	Params: <effect ID>	參數：<效果編號>
+sys	Does some visual effect on the character.	在角色身上播放視覺效果。
+sys	Available effect IDs:	可用的效果編號：
+sys	  0 = base level up	  0 = Base 等級提升
+sys	  1 = job level up	  1 = Job 等級提升
+sys	  2 = refine failure	  2 = 精煉失敗
+sys	  3 = refine success	  3 = 精煉成功
+sys	  4 = game over	  4 = 遊戲結束
+sys	  5 = pharmacy success	  5 = 製藥成功
+sys	  6 = pharmacy failure	  6 = 製藥失敗
+sys	  7 = base level up (super novice)	  7 = Base 等級提升（超級初學者）
+sys	  8 = job level up (super novice)	  8 = Job 等級提升（超級初學者）
+sys	  9 = base level up (taekwon)	  9 = Base 等級提升（跆拳少年少女）
+sys	Shows monster info (stats, exp, drops etc).	顯示魔物資訊（能力值、經驗值、掉落物等）。
+sys	Shows the location of a certain mob on the current map.	顯示指定魔物在目前地圖的位置。
+sys	Params:  <hair ID: 0-17> <hair color: 0-8> <clothes color: 0-4> - Changes your characters appearence.	參數：<髮型：0-17> <髮色：0-8> <衣服顏色：0-4>。變更角色的外觀。
+sys	Params: <monster name|ID> [<number to spawn> [<desired_monster_name> [<x coord> [<y coord>]]]]	參數：<魔物名稱|編號> [<召喚數量> [<想要的魔物名稱> [<x 座標> [<y 座標>]]]]
+sys	@monster2 <desired_monster_name> <monster name|ID> [<number to spawn> [<x coord> [<y coord>]]]	@monster2 <想要的魔物名稱> <魔物名稱|編號> [<召喚數量> [<x 座標> [<y 座標>]]]
+sys	@spawn/@monster/@summon/@monster2 "desired monster name" <monster name|ID> [<number to spawn> [<x coord> [<y coord>]]]	@spawn/@monster/@summon/@monster2 "想要的魔物名稱" <魔物名稱|編號> [<召喚數量> [<x 座標> [<y 座標>]]]
+sys	@spawn/@monster/@summon/@monster2 <monster name|ID> "desired monster name" [<number to spawn> [<x coord> [<y coord>]]]	@spawn/@monster/@summon/@monster2 <魔物名稱|編號> "想要的魔物名稱" [<召喚數量> [<x 座標> [<y 座標>]]]
+sys	Spawns the desired monster with any desired name.	召喚指定的魔物，名稱可以自訂。
+sys	Spawns a larger version of a monster.	召喚比較大的魔物。
+sys	Makes the player unattackable by monsters, other players, etc.	讓玩家不會被魔物、其他玩家等攻擊。
+sys	Spawns a smaller version of a monster.	召喚比較小的魔物。
+sys	Give/remove a job-based mount (class is required, but not the skill).	給予或移除職業坐騎（需要對應的職業，不需要技能）。
+sys	Give/remove a cash mount.	給予或移除商城坐騎。
+sys	Mutes the player <char name> (prevents talking, usage of skills, and commands).	禁言指定的玩家（不能說話、使用技能和指令）。
+sys	Params: <time> amount of minutes to mute the players	參數：<時間>，禁言的分鐘數
+sys	Mutes every player on screen for the specified time (prevents talking, usage of skills, and commands).	在指定時間內禁言畫面上的所有玩家（不能說話、使用技能和指令）。
+sys	Enables night mode on all maps, all characters are affected.	在所有地圖開啟夜晚模式，影響所有角色。
+sys	Auto rejects deals/invites.	自動拒絕交易和邀請。
+sys	Params: <x coord> <y coord> <NPC name>	參數：<x 座標> <y 座標> <NPC 名稱>
+sys	Move a NPC.	移動一個 NPC。
+sys	Params: <NPC name> <message>	參數：<NPC 名稱> <訊息>
+sys	Forces a NPC to display a message in normal chat.	讓 NPC 在一般聊天說出一段話。
+sys	Blow somebody up, including those surrounding them.	炸飛某個角色和他周圍的人。
+sys	Params: <param1> <param2>(stackable) <param3>(stackable)	參數：<參數 1> <參數 2>（可疊加） <參數 3>（可疊加）
+sys	Adds different visual effects on or around your character.	在角色身上或周圍加上各種視覺效果。
+sys	 <param1>       <param2>        <param3>	 <參數 1>       <參數 2>        <參數 3>
+sys	01: Stone      01: Sight       01: Sight          512: Cart Lv. 4	01：石化      01：火狩      01：火狩          512：手推車 Lv. 4
+sys	02: Frozen     02: Curse       02: Hiding        1024: Cart Lv. 5	02：冰凍      02：詛咒      02：隱匿        1024：手推車 Lv. 5
+sys	03: Stun       04: Silence     04: Cloaking      2048: Orc Head	03：昏迷      04：沉默      04：偽裝        2048：獸人頭
+sys	04: Sleep      08: Signum      08: Cart Lv. 1    4096: Wedding	04：睡眠      08：十字驅魔   08：手推車 Lv. 1  4096：婚禮
+sys	06: Petrify    16: Blind       16: Falcon        8192: Ruwach	06：石化中    16：黑暗      16：獵鷹        8192：光獵
+sys	07: Burning    32: Angelus     32: Riding       16384: Chasewalk	07：燃燒      32：天使之障壁 32：騎乘       16384：偷襲潛行
+sys	08: Imprison   64: Bleeding    64: Invisible	08：監禁      64：出血      64：隱形
+sys	16: (Nothing) 128: D. Poison  128: Cart Lv. 2	16：（無）    128：猛毒     128：手推車 Lv. 2
+sys	32: (Nothing) 256: Fear       256: Cart Lv. 3	32：（無）    256：恐懼     256：手推車 Lv. 3
+sys	Params: <party_name>	參數：<隊伍名稱>
+sys	Create a party.	建立隊伍。
+sys	Params: <item sharing> <item distribution> - yes/no	參數：<道具共享> <道具分配>，填 yes／no
+sys	Changes party options for item sharing and item distribution.	變更隊伍的道具共享和分配方式。
+sys	Params: <party name|ID>	參數：<隊伍名稱|編號>
+sys	Warps all online characters of a party to you.	把隊伍所有線上角色傳送到你身邊。
+sys	Params: <level difference>	參數：<等級差距>
+sys	Temporarily adjusts the party share level range to <level difference>.	暫時調整隊伍共享經驗值的等級差距。
+sys	@partyspy <party name|id> - You will receive all messages of the party channel (Chat logging must be enabled)	@partyspy <隊伍名稱|編號>，你會收到隊伍頻道的所有訊息（必須開啟聊天記錄）
+sys	Set pet friendly amount (0-1000) 1000 = Max	設定寵物的親密度（0-1000），1000 為最高
+sys	Set pet hungry amount (0-100) 100 = Max	設定寵物的飽食度（0-100），100 為最高
+sys	Re-enable pet rename	讓寵物可以再改一次名字
+sys	Makes your pet say a message.	讓你的寵物說一段話。
+sys	Params: <amount> - Gives you the specified amount of Kafra Points.	參數：<數量>。給你指定數量的卡普拉點數。
+sys	Raises POW by given amount.	把 POW 提升指定的點數。
+sys	Params: <equip name or equip ID> <element> <# of very's>	參數：<裝備名稱或編號> <屬性> <very 的數量>
+sys	Element: 0=None 1=Ice 2=Earth 3=Fire 4=Wind	屬性：0=無 1=冰 2=地 3=火 4=風
+sys	You can add up to 3 Star Crumbs and 1 element	最多可以加 3 個星塵和 1 種屬性
+sys	Disables PvP on the current map	在目前地圖關閉 PvP
+sys	Enables PvP on the current map	在目前地圖開啟 PvP
+sys	Gives you the specified quest skill	給你指定的任務技能
+sys	Merchant = 153: Cart Revolution, 154: Change Cart, 155: Crazy Uproar, 2535: Open Buying Store, 2544: Decorate Cart	商人 = 153：手推車攻擊、154：改裝手推車、155：大聲吶喊、2535：開設購買商店(BUYING STORE)、2544：改裝手推車II
+sys	Revives target character.	復活指定的角色。
+sys	Resurrects all characters on the map.	復活地圖上的所有角色。
+sys	Displays the server's current rates.	顯示伺服器目前的倍率。
+sys	Warps target character to you.	把指定的角色傳送到你身邊。
+sys	Warps every character online to you.	把所有線上角色傳送到你身邊。
+sys	Opens the refine UI.	開啟精煉視窗。
+sys	Synchronizes the position and state between client and server.	同步遊戲和伺服器之間的位置與狀態。
+sys	Synchronizes the position and state of all players between client and server.	同步所有玩家在遊戲和伺服器之間的位置與狀態。
+sys	Automatically reject duel invitations.	自動拒絕決鬥邀請。
+sys	Params: <type>	參數：<類型>
+sys	Reload a database or a configuration file.	重新載入一個資料庫或設定檔。
+sys	itemdb               mobdb               skilldb	{keep}
+sys	atcommand         battleconf          statusdb	{keep}
+sys	pcdb                  motd                 script	{keep}
+sys	questdb             msgconf             packetdb	{keep}
+sys	cashdb               logconf	{keep}
+sys	Reload achievement database.	重新載入成就資料庫。
+sys	Reload atcommand settings.	重新載入 @ 指令設定。
+sys	Reload attendance database.	重新載入簽到資料庫。
+sys	Reload the barter database.	重新載入以物易物資料庫。
+sys	Reload battle settings.	重新載入戰鬥設定。
+sys	Reload cash shop database.	重新載入商城資料庫。
+sys	Reload instance database.	重新載入副本資料庫。
+sys	Reload item database.	重新載入道具資料庫。
+sys	Reload the log settings.	重新載入記錄設定。
+sys	Reload monster database.	重新載入魔物資料庫。
+sys	Reload Message of the Day.	重新載入今日訊息。
+sys	Reload message configuration.	重新載入訊息設定。
+sys	Params: <path> - path to script	參數：<路徑>，腳本的路徑
+sys	Unloads and loads a script file from <path>.	從指定路徑卸載並重新載入腳本檔。
+sys	Reload player settings.	重新載入玩家設定。
+sys	Reload quest database.	重新載入任務資料庫。
+sys	Reload all scripts.	重新載入所有腳本。
+sys	Reload skills definition database.	重新載入技能資料庫。
+sys	Reload status settings.	重新載入狀態設定。
+sys	Repair all items of your inventory	修理背包裡的所有道具
+sys	Sends a message to all connected GMs (via the gm whisper system)	傳訊息給所有線上的 GM（透過 GM 悄悄話）
+sys	Resets the player's status and skill points.	重設玩家的能力值和技能點數。
+sys	Resets the cooldown of all skills of the player and if active also of the homunculus or the mercenary.	重設玩家所有技能的冷卻時間，生命體或傭兵在場時也一起重設。
+sys	Resets the player's skill points.	重設玩家的技能點數。
+sys	Resets the player's status points.	重設玩家的能力值點數。
+sys	Resurrects a player, if the necessary conditions (items in inventory or status changes) are fulfilled.	條件符合時（背包裡的道具或身上的狀態）復活玩家。
+sys	Temporarily remove a permission from a player.	暫時移除玩家的一項權限。
+sys	Opens the roulette UI.	開啟輪盤視窗。
+sys	Makes all maps to have the sakura weather effect.	讓所有地圖出現櫻花效果。
+sys	Sets respawn point to current spot.	把儲存點設在目前的位置。
+sys	Params: <Hex Number> [<value>]	參數：<十六進位數值> [<數值>]
+sys	For debugging (packet variety)	除錯用（測試封包）
+sys	Shows the date and time of the server.	顯示伺服器的日期和時間。
+sys	Params: <variable name> {<value>}	參數：<變數名稱> {<數值>}
+sys	Shows the value of the variable <variable name>.	顯示指定變數的值。
+sys	If a <value> is provided, it changes the variable <variable name> to the given value.	有給數值時，把變數改成那個值。
+sys	Params: <battle config name> <value> {<reload>}	參數：<戰鬥設定名稱> <數值> {<重新載入>}
+sys	Changes <battle config name> to <value> without rebooting the server.	不用重開伺服器就能變更戰鬥設定。
+sys	If <reload> is specified, the monster database will also be reloaded.	有加上重新載入時，魔物資料庫也會重新載入。
+sys	Adds a card or enchant to the specific slot of the equipment.	在裝備的指定插槽加上卡片或附魔。
+sys	Activates the quest with quest ID <quest ID>.	啟用指定的任務。
+sys	Shows/hides the "There is a delay after this skill" message.	顯示／隱藏「技能使用後的延遲」訊息。
+sys	Displays/hides experience gained.	顯示／隱藏獲得的經驗值。
+sys	Params: <monster ID>	參數：<魔物編號>
+sys	Params: <monster name>	參數：<魔物名稱>
+sys	Locates and displays the position of a certain mob on your mini-map.	在小地圖上標出指定魔物的位置。
+sys	This shows up as a small white cross (+).	標記是一個白色的小十字（+）。
+sys	Enable a NPC.	啟用一個 NPC。
+sys	Enable or disable to show the rate information on every mapchange.	換地圖時是否顯示倍率資訊。
+sys	Displays/hides Zeny gained.	顯示／隱藏獲得的 Zeny。
+sys	Params:  <0-2> Changes your size (0-Normal 1-Small 2-Large)	參數：<0-2>。變更體型大小（0 一般、1 小、2 大）
+sys	Changes the size of all players.	變更所有玩家的體型大小。
+sys	Changes the size of all online characters of a guild.	變更公會所有線上角色的體型大小。
+sys	Look up a skill by name	用名稱查詢技能
+sys	Turn skills off for a map.	在地圖上禁止使用技能。
+sys	Turn skills on for a map.	在地圖上允許使用技能。
+sys	Params: <number of points> - Gives you the desired number of skill points.	參數：<點數>。給你指定數量的技能點數。
+sys	Params: <skillnum> <charname>	參數：<技能編號> <角色名稱>
+sys	Prints the skill tree needed to get a skill for the target player.	列出目標玩家要學會某個技能所需的技能樹。
+sys	Spawns a supportive clone of the given player that follows the creator around.	召喚指定玩家的分身，跟著你支援。
+sys	Makes all maps to have the snow weather effect.	讓所有地圖出現下雪效果。
+sys	Params: <amount> - value between 0-20	參數：<數量>，0 到 20
+sys	Summons the specified <amount> of soul spheres around you.	在你身邊召喚指定數量的靈魂球體。
+sys	Params: <path to file in data folder or GRF file>	參數：<data 資料夾或 GRF 檔裡的路徑>
+sys	Plays a sound from the data folder or GRF file located on the client.	播放遊戲 data 資料夾或 GRF 檔裡的音效。
+sys	Params: <1-1000>	參數：<1-1000>
+sys	Changes you walking speed. 1 being the fastest and 1000 the slowest. Default is 150.	變更走路速度。1 最快，1000 最慢，預設是 150。
+sys	Params: <1-100>	參數：<1-100>
+sys	Gives you "spirit spheres" like from the skill "Call Spirits".	給你氣彈，和「蓄氣」技能一樣。
+sys	Raises SPL by given amount.	把 SPL 提升指定的點數。
+sys	Raises STA by given amount.	把 STA 提升指定的點數。
+sys	Params: <value>	參數：<數值>
+sys	Adds value in all stats (maximum if no value).	所有能力值都增加指定的數值（沒有指定就加到最高）。
+sys	Displays the stats of the player in your chat.	在聊天視窗顯示玩家的能力值。
+sys	Params: <number of points> - Gives you the desired number of stat points.	參數：<點數>。給你指定數量的能力值點數。
+sys	Transfer items from cart to your inventory. No type specified will transfer all items.	把手推車裡的道具移到背包。沒有指定類型就全部移動。
+sys	Opens storage.	開啟倉庫。
+sys	Puts all your possessions in storage.	把身上所有的東西放進倉庫。
+sys	Displays a list of items in the storage.	列出倉庫裡的道具。
+sys	Raises STR by given amount.	把 STR 提升指定的點數。
+sys	Opens the stylist user interface.	開啟造型設計視窗。
+sys	Params: <monster name/ID> {<duration>}	參數：<魔物名稱／編號> {<持續時間>}
+sys	Spawns the monster with <monster name/ID> and let it treat you as their master.	召喚指定的魔物，並讓牠把你當成主人。
+sys	If a duration is specified, it will stay with you until the duration has ended.	有指定時間時，牠會跟著你直到時間結束。
+sys	Warps to the specified NPC.	傳送到指定的 NPC。
+sys	Params: <char name> - Open a trade window with a another player	參數：<角色名稱>。開啟和另一位玩家的交易視窗
+sys	Adds value in all traits (maximum if no value).	所有特性能力值都增加指定的數值（沒有指定就加到最高）。
+sys	Params: <number of points> - Gives you the desired number of trait stat points.	參數：<點數>。給你指定數量的特性點數。
+sys	Params: <name> - Unban an account	參數：<名稱>。解除帳號的停權
+sys	Restore your normal appearance.	恢復原本的外觀。
+sys	Restore the normal appearance of all connected players.	恢復所有線上玩家原本的外觀。
+sys	Restore the normal appearance of all characters of a guild.	恢復公會所有角色原本的外觀。
+sys	Discharges specified character/prisoner	釋放指定的角色／犯人
+sys	Unload the specified NPC according to name.	依名稱卸載指定的 NPC。
+sys	Params: <path>	參數：<路徑>
+sys	Unload the specified script file path.	卸載指定路徑的腳本檔。
+sys	Unmutes the player <char name>.	解除指定玩家的禁言。
+sys	Displays how long the server has been online.	顯示伺服器已經運作多久。
+sys	Displays the distribution of players on the server per map.	顯示伺服器上每張地圖的玩家人數。
+sys	Params: <skillid> <skillv> <target>	參數：<技能編號> <技能等級> <目標>
+sys	Use a skill on target	對目標使用技能
+sys	Displays SVN version of the server.	顯示伺服器的版本。
+sys	Params: <+/- time> <char name>	參數：<+/- 時間> <角色名稱>
+sys	Set a player in VIP mode for a limited time.	讓玩家在一段時間內成為 VIP。
+sys	Time elements: y/a, m, d/j, h, mn, s	時間單位：y/a 年、m 月、d/j 日、h 時、mn 分、s 秒
+sys	Raises VIT by given amount.	把 VIT 提升指定的點數。
+sys	Tells you the location of a character.	告訴你角色在哪裡。
+sys	Params: <monster name/ID>	參數：<魔物名稱／編號>
+sys	Displays the maps in which monster <monster name/ID> normally spawns.	顯示指定魔物平常出現的地圖。
+sys	Params: [<name>]	參數：[<名稱>]
+sys	Shows a list of online players and their party and guild.	列出線上玩家和他們的隊伍、公會。
+sys	Shows a list of online players and their job.	列出線上玩家和他們的職業。
+sys	Shows a list of online players and their location.	列出線上玩家和他們的位置。
+sys	Shows who drops an item (monster with highest drop rates).	顯示哪些魔物會掉落這個道具（掉落率最高的）。
+sys	Params: [match_text] - Like @who+@who2+who3, but only for GM.	參數：[比對文字]。和 @who、@who2、@who3 一樣，但只列出 GM。
+sys	Like @who but only for specified map <mapname>.	和 @who 一樣，但只列出指定的地圖。
+sys	Like @who2 but only for specified map <mapname>.	和 @who2 一樣，但只列出指定的地圖。
+sys	Like @who3 but only for specified map <mapname>.	和 @who3 一樣，但只列出指定的地圖。
+sys	Raises WIS by given amount.	把 WIS 提升指定的點數。
+sys	Params: <amount> - Gives you desired amount of Zeny.	參數：<數量>。給你指定數量的 Zeny。

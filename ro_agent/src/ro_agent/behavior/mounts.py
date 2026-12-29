@@ -46,7 +46,7 @@ def off_the_halter(s: Situation) -> Outcome:
     if (refused := s.memory.why_suspended(subject)) is not None:
         s.skip("下商城坐騎", refused, source)
         return Hold("還不能下商城坐騎")
-    use = {"index": reins.index, "item_id": REINS, "fingerprint": reins.fingerprint, "amount": 1}
+    use = reins.args(1)
     return s.intent(ActionKind.USE_ITEM, use, Priority.SUPPORT, f"用{name}下商城坐騎", "騎著不能攻擊與施法", source)
 
 
@@ -83,7 +83,7 @@ def has_a_warg(s: Situation) -> bool:
 
 def keeps_no_falcon(s: Situation) -> bool:
     """The warg takes the place of the falcon."""
-    return has_a_warg(s) and not any(k.skill_id == HAWK_MASTERY and k.level > 0 for k in s.frame.skills)
+    return has_a_warg(s) and s.learned(HAWK_MASTERY) is None
 
 
 def call_the_warg(s: Situation) -> Outcome:
@@ -126,7 +126,7 @@ def repair(s: Situation) -> Outcome:
     if mech.REPAIR_KIT not in have or not levels:
         s.skip(
             "修復機甲",
-            "背包要有修復工具組，以及對應等級的補血丹（Lv1–2 用 A、Lv3–4 用 B、Lv5 用 C）",
+            "背包要有修復工具組，以及和修復技能等級相配的補血丹",
             s.where("mount_and_mech", "auto_repair_below"),
         )
         return None

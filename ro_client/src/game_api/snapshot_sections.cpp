@@ -48,7 +48,8 @@ Section SnapshotReader::Impl::session() const {
     const char* window = nullptr;
     if (in_game) {
         if (r.ctx_.dialog && r.ctx_.dialog->place.visible) window = "npc_dialog";
-        else if ((r.ctx_.shop && r.ctx_.shop->place.visible) || o->shops_inv.market()) window = "shop";
+        else if ((r.ctx_.shop && r.ctx_.shop->place.visible) || o->shops_inv.market() || o->shops_inv.barter()) window = "shop";
+        else if (o->mail_refine.refine_state.open) window = "refine";
         else if (o->storage_open()) window = "storage";
         else if (o->trade.open) window = "trade";
         else if (o->window_data.pick_list.kind != ItemPick::Kind::none) window = "item_pick";
@@ -557,14 +558,43 @@ Section SnapshotReader::Impl::shop() const {
             sell_rows.push(Json(Json::Object{{"index", row.index}, {"itemId", row.item_id}, {"price", (long long)row.price}}));
         } else {
             const auto* facts = r.facts_.item(row.item_id);
-            rows.push(Json(Json::Object{{"itemId", row.item_id}, {"name", text_or_null(item_name(row.item_id))},
-                                        {"price", (long long)row.price}, {"stock", row.stocked ? Json(row.amount) : Json()},
-                                        {"unitWeight", facts ? Json(facts->weight) : row.weight ? Json(row.weight) : Json()}}));
+            Json out_row(Json::Object{{"itemId", row.item_id}, {"name", text_or_null(item_name(row.item_id))},
+                                      {"price", (long long)row.price}, {"stock", row.stocked ? Json(row.amount) : Json()},
+                                      {"unitWeight", facts ? Json(facts->weight) : row.weight ? Json(row.weight) : Json()}});
+            if (view.mode == "barter") {
+                Json cost{Json::Array{}};
+                for (const auto& one : row.cost) {
+                    cost.push(Json(Json::Object{{"itemId", one.item_id}, {"name", text_or_null(item_name(one.item_id))},
+                                                {"amount", (long long)one.amount}, {"refine", one.refine}}));
+                }
+                out_row.set("row", row.number).set("refine", row.refine).set("cost", std::move(cost));
+            }
+            rows.push(std::move(out_row));
         }
     }
     out.value.set("open", view.open).set("shopKey", text_or_null(r.shop_.key()));
     out.value.set("revision", (unsigned long long)r.shop_.revision()).set("mode", text_or_null(view.mode));
     out.value.set("rows", rows).set("sellRows", sell_rows);
+    return out;
+}
+
+// The window of a smith. What a failure does to the thing is nowhere in what the server sends.
+Section SnapshotReader::Impl::refine() const {
+    Section out;
+    const auto& data = online().mail_refine;
+    const auto& state = data.refine_state;
+    // A thing that broke has left the bag, and no list comes for it.
+    const auto item = state.index ? online().inventory().find(*state.index) : online().inventory().end();
+    const bool there = state.open && item != online().inventory().end();
+    Json materials{Json::Array{}};
+    for (const auto& one : there ? state.materials : std::vector<RefineMaterial>{}) {
+        materials.push(Json(Json::Object{{"itemId", one.item_id}, {"name", text_or_null(item_name(one.item_id))},
+                                         {"chance", int(one.chance)}, {"zeny", one.zeny}}));
+    }
+    out.value.set("open", state.open).set("revision", data.refine_lists);
+    out.value.set("index", there ? Json(int(*state.index)) : Json()).set("itemId", there ? Json(item->second.item_id) : Json());
+    out.value.set("cannotRefine", state.cannot_refine).set("materials", std::move(materials));
+    out.value.set("blessing", there ? int(state.blessing) : 0);
     return out;
 }
 

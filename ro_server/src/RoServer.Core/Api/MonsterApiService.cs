@@ -97,15 +97,17 @@ internal sealed partial class MonsterApiService : ApiServiceBase, IMonsterApi
     {
         if (Denied(ctx, "Monster.Spawn")) return ResultCode.NotPermitted;
         if (spawn.Amount < 1 || spawn.Range < 0) return ResultCode.InvalidArgument;
-        var mobId = FindMob(spawn.Monster);
-        if (mobId == 0) return ResultCode.NotFound;
+        // A negative class is a random monster of a group, -1 - MOBG_* (the Dead Branch): mob_once_spawn, mob.cpp:691
+        var group = int.TryParse(spawn.Monster, out var cls) && cls < 0 ? -cls - 1 : -1;
+        var mobId = group >= 0 ? 0 : FindMob(spawn.Monster);
+        if (mobId == 0 && group < 0) return ResultCode.NotFound;
         if (!_world.HasMap(spawn.Map)) return ResultCode.NotFound;
         var near = spawn.X < 0 || spawn.Y < 0;
         var subject = Subject(ctx);
         if (near && subject is null) return ResultCode.NoSubject;
         var map = _world.Map(spawn.Map)!;
         var data = _world.Data;
-        var mob = data.Mobs.Get(mobId)!;
+        var fixedMob = data.Mobs.Get(mobId);
         if (!map.Actor.IsCurrent && !MayWait(map))
         {
             // From another map's actor (a player's script spawning on another map): no cross-actor wait (review I1, perf48).
@@ -134,6 +136,10 @@ internal sealed partial class MonsterApiService : ApiServiceBase, IMonsterApi
             for (var i = 0; i < spawn.Amount; i++)
             {
                 int x = spawn.X, y = spawn.Y;
+                var mob = fixedMob ?? data.Mobs.Get(data.MobSummon.RandomId(group,
+                    bc.Get("random_monster_checklv", 0) != 0 ? Data.MobSummonDb.Rmf.DbRate | Data.MobSummonDb.Rmf.CheckMobLv : Data.MobSummonDb.Rmf.DbRate,
+                    subject?.Character.BaseLevel ?? 255, map.Random));
+                if (mob is null) continue;
                 if (area)
                 {
                     // mob_once_spawn_area (mob.cpp:732-782): a random passable cell of the rectangle, else the last good one
@@ -170,7 +176,11 @@ internal sealed partial class MonsterApiService : ApiServiceBase, IMonsterApi
                     SpecialSize = spawn.Size is Mob.SizeSmall or Mob.SizeBig ? spawn.Size : 0,
                 };
                 _world.Guilds.EmperiumSpawned(map, md); // mob.cpp:697-716
-                if (Spawner.Spawn(map, md) == 0) ids.Add(md.Id);
+                if (Spawner.Spawn(map, md) != 0) continue;
+                ids.Add(md.Id);
+                if (group >= 0 && bc.Get("dead_branch_active", 1) != 0) // mob.cpp:720-723: what a branch calls attacks whoever is near
+                    StatusChange.ScStart4(map, null, md, MobSkills.ScModeChange, 100, 1, 0,
+                        (int)(Data.MobMode.Aggressive | Data.MobMode.CanAttack | Data.MobMode.CanMove | Data.MobMode.Angry), 0, 60_000);
             }
             return ids;
         }

@@ -65,8 +65,8 @@ def knight(world: CourseWorld) -> None:
     world.me = replace(world.me, job_id=LORD, base_level=99, job_level=70)
     world.bag = [
         *(item for item in world.bag if item.item_id not in (BOW, BLUE)),
-        new_item(90, SWORD, 1, equipped=True, identified=True, equip_slots=HANDS, wear_slots=HANDS),
-        new_item(91, PLATE, 1, equipped=True, identified=True, equip_slots=BODY, wear_slots=BODY),
+        new_item(90, SWORD, 1, equipped=True, identified=True, worn_in=HANDS, fits_in=HANDS),
+        new_item(91, PLATE, 1, equipped=True, identified=True, worn_in=BODY, fits_in=BODY),
         new_item(92, JUNK, 100),
         new_item(93, BLUE, 5),
     ]
@@ -97,7 +97,8 @@ async def test_potions_are_bought_before_a_trial(tmp_path: Path) -> None:
 
     def rich(world: CourseWorld) -> None:
         knight(world)
-        world.me = replace(world.me, zeny=300_000)
+        # They are bought twice: for the way through the castle, and for the trial.
+        world.me = replace(world.me, zeny=900_000)
         dealer = next(npc for npc in world.npcs if npc.shop and npc.map == "prt_in")
         for item, kind in KINDS.items():
             NAMES.setdefault(item, kind.name)

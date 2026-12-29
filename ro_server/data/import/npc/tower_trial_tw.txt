@@ -1,0 +1,482 @@
+//===== ro_server：無限之塔試煉（三選一強化） =======================
+//= ro_server 自有的玩法，twRO 和 rAthena 都沒有（227-csharp-server-prd.md「刻意不同」）。說明見 docs/5-research/53-server/539-tower-trial.md。
+//= 樓層、怪物和開門都是 rAthena 的 npc/instances/EndlessTower.txt：試煉是另一個用同樣地圖的副本
+//= （data/import/db/instance_db.yml 的 9001），所以原版的塔完全不變。這個檔只加入口、神像和強化。
+//= 強化的等級記在 $@tw_lv_<副本>_<角色>[]，離開再進來還在；@tw_b[] 是同一份，給加成腳本讀。
+//====================================================================
+
+// ---- 設定 ----------------------------------------------------------
+-	script	tw_tower_run	-1,{
+	end;
+OnInit:
+	$@tw_name$ = "無限之塔試煉";	// 副本名稱，要和 instance_db.yml 的 Name 相同
+	$@tw_daily = 3;			// 每個角色每天能開始幾次，0 是不限
+	$@tw_minlv = 50;		// 最低基本等級
+	$@tw_rerolls = 3;		// 每一趟能重抽幾次
+
+	setarray $@tw_school$[1], "寒霜", "烈焰", "雷霆", "守護", "狂戰", "詛咒";
+	setarray $@tw_rare$[1], "^4488FF普通", "^AA55EE稀有", "^EE8811傳說";
+	// 強化：名稱、流派（$@tw_school$ 的編號）、稀有度（1 普通、2 稀有、3 傳說）、最高等級。效果在 F_TwBoonScript，說明在 F_TwBoonText。
+	setarray $@tw_bn$[1],
+		"冰稜", "霜環", "破炎", "極地風暴",
+		"火舌", "爆裂火球", "焚地", "天隕",
+		"落雷", "疾風", "順風", "連鎖閃電",
+		"巨人之心", "磐石", "荊棘", "聖光護盾",
+		"戰意", "致命", "嗜血", "弒王",
+		"妖精之翼", "玻璃大砲";
+	setarray $@tw_bs[1], 1,1,1,1, 2,2,2,2, 3,3,3,3, 4,4,4,4, 5,5,5,5, 6,6;
+	setarray $@tw_br[1], 1,2,1,3, 1,2,1,3, 1,1,2,3, 1,2,1,3, 1,2,2,3, 2,3;
+	setarray $@tw_bm[1], 3,3,3,3, 3,3,3,3, 3,3,3,3, 3,3,3,3, 3,3,3,3, 1,1;
+	$@tw_boons = 22;
+	end;
+
+// 每 3 秒看一次人還在不在塔裡：離開就取消加成，順便記最高樓層。
+OnTick:
+	.@floor = callfunc("F_TwFloor");
+	if (.@floor > 0) {
+		@tw_seen = 1;
+		if (.@floor > TW_TOWER_BEST) TW_TOWER_BEST = .@floor;
+	} else if (@tw_seen || ++@tw_wait > 20) {	// 進場讀取地圖最多等一分鐘
+		callfunc "F_TwLeave";
+		detachrid;
+		end;
+	}
+	addtimer 3000, "tw_tower_run::OnTick";
+	detachrid;	// 有玩家時 end 會送「關閉對話」給客戶端，每 3 秒一次會干擾別的 NPC 視窗
+	end;
+
+// 斷線後重新登入，如果人還在塔裡（伺服器讓副本的主人和隊員留在原地），強化照樣算。
+OnPCLoginEvent:
+	setarray .@mode[0], IM_CHAR, IM_PARTY;
+	for (.@i = 0; .@i < 2; .@i++) {
+		if (.@mode[.@i] == IM_PARTY && !getcharid(1)) continue;
+		.@id = instance_id(.@mode[.@i]);
+		if (.@id <= 0) continue;
+		if (instance_live_info(ILI_NAME, .@id) != $@tw_name$) continue;
+		@tw_iid = .@id;
+		if (callfunc("F_TwFloor") > 0) {
+			callfunc "F_TwJoin", .@id;
+			break;
+		}
+		@tw_iid = 0;
+	}
+	detachrid;
+	end;
+}
+
+// ---- 共用 ----------------------------------------------------------
+// 人在這一趟試煉的第幾層，不在塔裡是 0。每張地圖 5 欄 5 列，共 25 層。
+function	script	F_TwFloor	{
+	if (@tw_iid <= 0) return 0;
+	getmapxy(.@m$, .@x, .@y, BL_PC);
+	for (.@i = 1; .@i <= 6; .@i++) {
+		if (instance_mapname(.@i + "@tower", @tw_iid) != .@m$) continue;
+		if (.@i >= 5) return 95 + .@i;	// 100、101 層各自一張地圖
+		.@col = (.@x < 80) ? 0 : (.@x < 168) ? 1 : (.@x < 254) ? 2 : (.@x < 340) ? 3 : 4;
+		.@row = (.@y > 325) ? 0 : (.@y > 240) ? 1 : (.@y > 155) ? 2 : (.@y > 70) ? 3 : 4;
+		return (.@i - 1) * 25 + .@row * 5 + .@col + 1;
+	}
+	return 0;
+}
+
+// 進塔（或重新進塔）：讀回這一趟拿過的強化，開始計算加成。
+function	script	F_TwJoin	{
+	@tw_iid = getarg(0);
+	.@key$ = "$@tw_lv_" + @tw_iid + "_" + getcharid(0);
+	for (.@i = 1; .@i <= $@tw_boons; .@i++)
+		@tw_b[.@i] = getd(.@key$ + "[" + .@i + "]");
+	@tw_seen = 0;
+	@tw_wait = 0;
+	@tw_on = 1;
+	callfunc "F_TwApply";
+	deltimer "tw_tower_run::OnTick";
+	addtimer 3000, "tw_tower_run::OnTick";
+	return;
+}
+
+function	script	F_TwLeave	{
+	@tw_on = 0;
+	@tw_iid = 0;
+	deletearray @tw_b[0];
+	deletearray @tw_r[0];
+	recalculatestat;
+	return;
+}
+
+// 算各流派的總等級，掛上加成腳本，再重算能力值。
+function	script	F_TwApply	{
+	deletearray @tw_r[0];
+	for (.@i = 1; .@i <= $@tw_boons; .@i++)
+		@tw_r[$@tw_bs[.@i]] = @tw_r[$@tw_bs[.@i]] + @tw_b[.@i];
+	// 腳本只有一份，等級從 @tw_b[]、@tw_r[] 讀。8 登出移除、512 不被其他 bonus_script_clear 清掉、1024 已經有了就延長。
+	for (.@i = 1; .@i <= $@tw_boons; .@i++)
+		if (@tw_b[.@i]) bonus_script callfunc("F_TwBoonScript", .@i), 14400, 8|512|1024;
+	for (.@s = 1; .@s <= 5; .@s++)
+		if (@tw_r[.@s] >= 4) bonus_script callfunc("F_TwBoonScript", $@tw_boons + .@s), 14400, 8|512|1024;
+	recalculatestat;
+	return;
+}
+
+// 強化 1～22 的加成腳本，接著是五個流派的共鳴。技能用編號，名稱在後面的註解。
+function	script	F_TwBoonScript	{
+	.@bf$ = "BF_WEAPON|BF_MAGIC|BF_NORMAL|BF_SKILL|BF_SHORT|BF_LONG";
+	.@matk$ = " bonus bMatk,BaseLevel*.@l/4;";
+	.@i = getarg(0);
+	switch (.@i) {
+	case 1: .@s$ = "bonus5 bAutoSpell,14,3*.@l,100*.@l," + .@bf$ + ",1;" + .@matk$; break;	// 冰箭術
+	case 2: .@s$ = "bonus3 bAutoSpellWhenHit,88,3*.@l,80*.@l;" + .@matk$; break;	// 霜凍之術
+	case 3: .@s$ = "bonus2 bAddEle,Ele_Fire,10*.@l; bonus2 bMagicAddEle,Ele_Fire,10*.@l;"; break;
+	case 4: .@s$ = "bonus5 bAutoSpell,89,2*.@l,40*.@l," + .@bf$ + ",1;" + .@matk$; break;	// 暴風雪
+	case 5: .@s$ = "bonus5 bAutoSpell,19,3*.@l,100*.@l," + .@bf$ + ",1;" + .@matk$; break;	// 火箭術
+	case 6: .@s$ = "bonus5 bAutoSpell,17,3*.@l,80*.@l," + .@bf$ + ",1;" + .@matk$; break;	// 火球術
+	case 7: .@s$ = "bonus2 bAddEle,Ele_Earth,10*.@l; bonus2 bMagicAddEle,Ele_Earth,10*.@l;"; break;
+	case 8: .@s$ = "bonus5 bAutoSpell,83,2*.@l,40*.@l," + .@bf$ + ",1;" + .@matk$; break;	// 隕石術
+	case 9: .@s$ = "bonus5 bAutoSpell,20,3*.@l,100*.@l," + .@bf$ + ",1;" + .@matk$; break;	// 雷擊術
+	case 10: .@s$ = "bonus bAspdRate,6*.@l;"; break;
+	case 11: .@s$ = "bonus bSpeedAddRate,8*.@l; bonus bFlee,15*.@l;"; break;
+	case 12: .@s$ = "bonus5 bAutoSpell,2214,2+.@l,60*.@l," + .@bf$ + ",1;" + .@matk$; break;	// 連鎖電擊
+	case 13: .@s$ = "bonus bMaxHPrate,8*.@l;"; break;
+	case 14: .@s$ = "bonus2 bSubSize,Size_All,5*.@l;"; break;
+	case 15: .@s$ = "bonus bShortWeaponDamageReturn,8*.@l;"; break;
+	case 16: .@s$ = "bonus3 bAutoSpellWhenHit,73,3*.@l,50*.@l;"; break;	// 霸邪之陣
+	case 17: .@s$ = "bonus bAtkRate,5*.@l; bonus bMatkRate,5*.@l;"; break;
+	case 18: .@s$ = "bonus bCritical,10*.@l; bonus bCritAtkRate,10*.@l;"; break;
+	case 19: .@s$ = "bonus2 bHPDrainRate,100*.@l,3;"; break;
+	case 20: .@s$ = "bonus2 bAddClass,Class_Boss,10*.@l; bonus2 bMagicAddClass,Class_Boss,10*.@l;"; break;
+	case 21: .@s$ = "bonus bSpeedAddRate,25; bonus bFlee,40; bonus bDefRate,-20; bonus bMdefRate,-20;"; break;
+	case 22: .@s$ = "bonus bAtkRate,25; bonus bMatkRate,25; bonus bMaxHPrate,-25;"; break;
+	case 23: .@s$ = "bonus2 bAddEff,Eff_Freeze,(.@l>1?1200:500);"; break;
+	case 24: .@s$ = "bonus2 bAddEff,Eff_Burning,(.@l>1?2500:1000);"; break;
+	case 25: .@s$ = "bonus bAspdRate,(.@l>1?20:8);"; break;
+	case 26: .@s$ = "bonus2 bSubSize,Size_All,(.@l>1?12:5);"; break;
+	case 27: .@s$ = "bonus bAtkRate,(.@l>1?12:5); bonus bMatkRate,(.@l>1?12:5);"; break;
+	}
+	if (.@i <= $@tw_boons)
+		return "{ .@l = @tw_on ? @tw_b[" + .@i + "] : 0; if (.@l) { " + .@s$ + " } }";
+	return "{ .@l = @tw_on ? @tw_r[" + (.@i - $@tw_boons) + "] / 4 : 0; if (.@l) { " + .@s$ + " } }";
+}
+
+// 強化在某一級的效果說明，數字要和 F_TwBoonScript 一致。
+function	script	F_TwBoonText	{
+	.@l = getarg(1);
+	switch (getarg(0)) {
+	case 1: return "攻擊時 " + 10*.@l + "% 機率施放冰箭術 Lv " + 3*.@l;
+	case 2: return "被打中時 " + 8*.@l + "% 機率施放霜凍之術 Lv " + 3*.@l;
+	case 3: return "對火屬性的敵人傷害 +" + 10*.@l + "%";
+	case 4: return "攻擊時 " + 4*.@l + "% 機率施放暴風雪 Lv " + 2*.@l;
+	case 5: return "攻擊時 " + 10*.@l + "% 機率施放火箭術 Lv " + 3*.@l;
+	case 6: return "攻擊時 " + 8*.@l + "% 機率施放火球術 Lv " + 3*.@l;
+	case 7: return "對地屬性的敵人傷害 +" + 10*.@l + "%";
+	case 8: return "攻擊時 " + 4*.@l + "% 機率施放隕石術 Lv " + 2*.@l;
+	case 9: return "攻擊時 " + 10*.@l + "% 機率施放雷擊術 Lv " + 3*.@l;
+	case 10: return "攻擊速度 +" + 6*.@l + "%";
+	case 11: return "移動速度 +" + 8*.@l + "%，迴避 +" + 15*.@l;
+	case 12: return "攻擊時 " + 6*.@l + "% 機率施放連鎖電擊 Lv " + (2+.@l);
+	case 13: return "HP 上限 +" + 8*.@l + "%";
+	case 14: return "受到的傷害 -" + 5*.@l + "%";
+	case 15: return "反射 " + 8*.@l + "% 近距離物理傷害";
+	case 16: return "被打中時 " + 5*.@l + "% 機率施放霸邪之陣 Lv " + 3*.@l;
+	case 17: return "物理和魔法攻擊力 +" + 5*.@l + "%";
+	case 18: return "暴擊 +" + 10*.@l + "，暴擊傷害 +" + 10*.@l + "%";
+	case 19: return "攻擊時 " + 10*.@l + "% 機率吸收 3% 傷害回復 HP";
+	case 20: return "對王級魔物傷害 +" + 10*.@l + "%";
+	case 21: return "移動速度 +25%，迴避 +40，裝備的防禦和魔防 -20%";
+	case 22: return "物理和魔法攻擊力 +25%，HP 上限 -25%";
+	}
+	return "";
+}
+
+// 流派共鳴的說明，參數是流派編號和第幾段。
+function	script	F_TwEchoText	{
+	.@two = getarg(1) > 1;
+	switch (getarg(0)) {
+	case 1: return "攻擊時 " + (.@two ? 12 : 5) + "% 機率冰凍敵人";
+	case 2: return "攻擊時 " + (.@two ? 25 : 10) + "% 機率讓敵人燃燒";
+	case 3: return "攻擊速度 +" + (.@two ? 20 : 8) + "%";
+	case 4: return "受到的傷害 -" + (.@two ? 12 : 5) + "%";
+	case 5: return "物理和魔法攻擊力 +" + (.@two ? 12 : 5) + "%";
+	}
+	return "";
+}
+
+// 列出現在有的強化和共鳴。
+function	script	F_TwList	{
+	.@n = 0;
+	for (.@i = 1; .@i <= $@tw_boons; .@i++) {
+		if (!@tw_b[.@i]) continue;
+		mes "‧" + $@tw_bn$[.@i] + " Lv " + @tw_b[.@i] + "：" + callfunc("F_TwBoonText", .@i, @tw_b[.@i]);
+		.@n++;
+	}
+	if (!.@n) mes "還沒有強化。";
+	for (.@s = 1; .@s <= 5; .@s++)
+		if (@tw_r[.@s] >= 4)
+			mes "^EE5555" + $@tw_school$[.@s] + "共鳴^000000：" + callfunc("F_TwEchoText", .@s, @tw_r[.@s] / 4);
+	return;
+}
+
+// 抽三個不同、還沒滿級的強化，放進 @tw_pick[0..2]，不夠就放 0。參數 1 是剛打過王的樓層：稀有和傳說機率較高。
+function	script	F_TwRoll	{
+	deletearray @tw_pick[0];
+	for (.@n = 0; .@n < 3; .@n++) {
+		.@sum = 0;
+		for (.@i = 1; .@i <= $@tw_boons; .@i++) {
+			.@w[.@i] = 0;
+			if (@tw_b[.@i] >= $@tw_bm[.@i] || inarray(@tw_pick, .@i) >= 0) continue;
+			switch ($@tw_br[.@i]) {
+			case 1: .@w[.@i] = getarg(0) ? 3 : 6; break;
+			case 2: .@w[.@i] = getarg(0) ? 5 : 3; break;
+			case 3: .@w[.@i] = getarg(0) ? 4 : 1; break;
+			}
+			.@sum += .@w[.@i];
+		}
+		if (!.@sum) break;
+		.@r = rand(.@sum);
+		for (.@i = 1; .@r >= .@w[.@i]; .@i++) .@r -= .@w[.@i];
+		@tw_pick[.@n] = .@i;
+	}
+	return;
+}
+
+// ---- 神像 ----------------------------------------------------------
+// 名稱 # 後面是樓層。第 1 層，以及剛打完 3 或 5 的倍數那一層之後的下一層各一座，放在進場的地方旁邊。
+// 樓層沒清完上不來，所以走得到神像就代表前一層打完了。
+1@tower,52,357,4	script	女神像#twt1	4_F_08_STATUE,{
+	.@floor = atoi(replacestr(strnpcinfo(2), "twt", ""));
+	.@iid = instance_id();
+	if (instance_live_info(ILI_NAME, .@iid) != $@tw_name$) end;
+	if (@tw_iid != .@iid) callfunc "F_TwJoin", .@iid;	// 例如被 GM 傳進來
+	@tw_seen = 1;
+	.@me$ = "_" + .@iid + "_" + getcharid(0);
+
+	if (getd("$@tw_pk" + .@me$ + "[" + .@floor + "]")) {
+		mes "[女神像] 你已經得到這座神像的力量了。";
+		callfunc "F_TwList";
+		close;
+	}
+	// 抽到的三個記在副本裡，關掉再點不會變。
+	.@boss = .@floor > 1 && (.@floor - 1) % 5 == 0;
+	if (getd("$@tw_rf" + .@me$) == .@floor) {
+		for (.@i = 0; .@i < 3; .@i++) @tw_pick[.@i] = getd("$@tw_ro" + .@me$ + "[" + .@i + "]");
+	} else {
+		callfunc "F_TwRoll", .@boss;
+		callsub S_Keep, .@me$, .@floor;
+	}
+	if (!@tw_pick[0]) {
+		mes "[女神像] 你的強化全部滿級了，女神為你恢復體力。";
+		setd "$@tw_pk" + .@me$ + "[" + .@floor + "]", 1;
+		percentheal 100, 100;
+		close;
+	}
+	if (.@floor == 1) mes "[女神像] 試煉開始之前，選一個強化帶著走。";
+	else mes "[女神像] 第 " + (.@floor - 1) + " 層通過。選一個強化：";
+	while (1) {
+		.@menu$ = "";
+		for (.@i = 0; .@i < 3; .@i++) {
+			.@b = @tw_pick[.@i];
+			if (!.@b) {
+				.@menu$ += ":";
+				continue;
+			}
+			.@lv = @tw_b[.@b] + 1;
+			mes $@tw_rare$[$@tw_br[.@b]] + "‧" + $@tw_bn$[.@b] + (.@lv > 1 ? " Lv " + (.@lv - 1) + " → " + .@lv : " Lv 1") + "^000000（" + $@tw_school$[$@tw_bs[.@b]] + "）";
+			mes callfunc("F_TwBoonText", .@b, .@lv);
+			.@menu$ += $@tw_bn$[.@b] + " Lv " + .@lv + ":";
+		}
+		.@left = $@tw_rerolls - getd("$@tw_rr" + .@me$);
+		.@menu$ += (.@left > 0 ? "重抽（剩 " + .@left + " 次）" : "") + ":看我現在的強化:等一下再選";
+		.@c = select(.@menu$);
+		if (.@c <= 3) break;	// 不換頁：結果接在下面，少按一次「下一步」
+		if (.@c == 4) {
+			setd "$@tw_rr" + .@me$, getd("$@tw_rr" + .@me$) + 1;
+			callfunc "F_TwRoll", .@boss;
+			callsub S_Keep, .@me$, .@floor;
+			mes "[女神像] 再選一次：";
+		} else if (.@c == 5) {
+			next;
+			mes "[女神像] 你現在的強化：";
+			callfunc "F_TwList";
+			next;
+			mes "[女神像] 選一個強化：";
+		} else {
+			next;
+			mes "[女神像] 準備好了再來。離開這一層就不能回頭選了。";
+			close;
+		}
+	}
+	.@b = @tw_pick[.@c - 1];
+	.@lv = @tw_b[.@b] + 1;
+	.@old = @tw_r[$@tw_bs[.@b]] / 4;
+	setd "$@tw_pk" + .@me$ + "[" + .@floor + "]", 1;
+	setd "$@tw_lv" + .@me$ + "[" + .@b + "]", .@lv;
+	@tw_b[.@b] = .@lv;
+	callfunc "F_TwApply";
+	specialeffect2 EF_ANGEL2;
+	mes "[女神像] 得到^4488FF" + $@tw_bn$[.@b] + " Lv " + .@lv + "^000000。";
+	mes callfunc("F_TwBoonText", .@b, .@lv);
+	.@new = @tw_r[$@tw_bs[.@b]] / 4;
+	if ($@tw_bs[.@b] <= 5 && .@new > .@old && .@new <= 2) {
+		mes "^EE5555" + $@tw_school$[$@tw_bs[.@b]] + "共鳴^000000：" + callfunc("F_TwEchoText", $@tw_bs[.@b], .@new);
+	}
+	close;
+
+S_Keep:
+	setd "$@tw_rf" + getarg(0), getarg(1);
+	for (.@i = 0; .@i < 3; .@i++) setd "$@tw_ro" + getarg(0) + "[" + .@i + "]", @tw_pick[.@i];
+	return;
+
+OnInstanceInit:
+	if (instance_live_info(ILI_NAME, instance_id()) != $@tw_name$) disablenpc();	// 原版的塔沒有神像
+	end;
+}
+1@tower,310,357,4	duplicate(女神像#twt1)	女神像#twt4	4_F_08_STATUE
+1@tower,52,273,4	duplicate(女神像#twt1)	女神像#twt6	4_F_08_STATUE
+1@tower,136,273,4	duplicate(女神像#twt1)	女神像#twt7	4_F_08_STATUE
+1@tower,395,273,4	duplicate(女神像#twt1)	女神像#twt10	4_F_08_STATUE
+1@tower,52,186,4	duplicate(女神像#twt1)	女神像#twt11	4_F_08_STATUE
+1@tower,224,186,4	duplicate(女神像#twt1)	女神像#twt13	4_F_08_STATUE
+1@tower,52,102,4	duplicate(女神像#twt1)	女神像#twt16	4_F_08_STATUE
+1@tower,310,102,4	duplicate(女神像#twt1)	女神像#twt19	4_F_08_STATUE
+1@tower,52,15,4	duplicate(女神像#twt1)	女神像#twt21	4_F_08_STATUE
+1@tower,136,15,4	duplicate(女神像#twt1)	女神像#twt22	4_F_08_STATUE
+1@tower,395,15,4	duplicate(女神像#twt1)	女神像#twt25	4_F_08_STATUE
+2@tower,52,357,4	duplicate(女神像#twt1)	女神像#twt26	4_F_08_STATUE
+2@tower,224,357,4	duplicate(女神像#twt1)	女神像#twt28	4_F_08_STATUE
+2@tower,52,273,4	duplicate(女神像#twt1)	女神像#twt31	4_F_08_STATUE
+2@tower,310,273,4	duplicate(女神像#twt1)	女神像#twt34	4_F_08_STATUE
+2@tower,52,186,4	duplicate(女神像#twt1)	女神像#twt36	4_F_08_STATUE
+2@tower,136,186,4	duplicate(女神像#twt1)	女神像#twt37	4_F_08_STATUE
+2@tower,395,186,4	duplicate(女神像#twt1)	女神像#twt40	4_F_08_STATUE
+2@tower,52,102,4	duplicate(女神像#twt1)	女神像#twt41	4_F_08_STATUE
+2@tower,224,102,4	duplicate(女神像#twt1)	女神像#twt43	4_F_08_STATUE
+2@tower,52,15,4	duplicate(女神像#twt1)	女神像#twt46	4_F_08_STATUE
+2@tower,310,15,4	duplicate(女神像#twt1)	女神像#twt49	4_F_08_STATUE
+3@tower,52,357,4	duplicate(女神像#twt1)	女神像#twt51	4_F_08_STATUE
+3@tower,136,357,4	duplicate(女神像#twt1)	女神像#twt52	4_F_08_STATUE
+3@tower,395,357,4	duplicate(女神像#twt1)	女神像#twt55	4_F_08_STATUE
+3@tower,52,273,4	duplicate(女神像#twt1)	女神像#twt56	4_F_08_STATUE
+3@tower,224,273,4	duplicate(女神像#twt1)	女神像#twt58	4_F_08_STATUE
+3@tower,52,186,4	duplicate(女神像#twt1)	女神像#twt61	4_F_08_STATUE
+3@tower,310,186,4	duplicate(女神像#twt1)	女神像#twt64	4_F_08_STATUE
+3@tower,52,102,4	duplicate(女神像#twt1)	女神像#twt66	4_F_08_STATUE
+3@tower,136,102,4	duplicate(女神像#twt1)	女神像#twt67	4_F_08_STATUE
+3@tower,395,102,4	duplicate(女神像#twt1)	女神像#twt70	4_F_08_STATUE
+3@tower,52,15,4	duplicate(女神像#twt1)	女神像#twt71	4_F_08_STATUE
+3@tower,224,15,4	duplicate(女神像#twt1)	女神像#twt73	4_F_08_STATUE
+4@tower,52,357,4	duplicate(女神像#twt1)	女神像#twt76	4_F_08_STATUE
+4@tower,310,357,4	duplicate(女神像#twt1)	女神像#twt79	4_F_08_STATUE
+4@tower,52,273,4	duplicate(女神像#twt1)	女神像#twt81	4_F_08_STATUE
+4@tower,136,273,4	duplicate(女神像#twt1)	女神像#twt82	4_F_08_STATUE
+4@tower,395,273,4	duplicate(女神像#twt1)	女神像#twt85	4_F_08_STATUE
+4@tower,52,186,4	duplicate(女神像#twt1)	女神像#twt86	4_F_08_STATUE
+4@tower,224,186,4	duplicate(女神像#twt1)	女神像#twt88	4_F_08_STATUE
+4@tower,52,102,4	duplicate(女神像#twt1)	女神像#twt91	4_F_08_STATUE
+4@tower,310,102,4	duplicate(女神像#twt1)	女神像#twt94	4_F_08_STATUE
+4@tower,52,15,4	duplicate(女神像#twt1)	女神像#twt96	4_F_08_STATUE
+4@tower,136,15,4	duplicate(女神像#twt1)	女神像#twt97	4_F_08_STATUE
+
+// ---- 入口 ----------------------------------------------------------
+prt_fild08,156,372,4	script	試煉使者#tw	4_F_VALKYRIE,{
+	mes "[試煉使者]";
+	mes "無限之塔試煉：一路往上打，途中向女神像選強化，三個裡面挑一個。";
+	mes "同一個流派的強化等級加起來到 4 和 8，還會產生共鳴。";
+	if (TW_TOWER_BEST) mes "你的最高紀錄是^4488FF第 " + TW_TOWER_BEST + " 層^000000。";
+	if (BaseLevel < $@tw_minlv) {
+		mes "基本等級 " + $@tw_minlv + " 以上才能參加。";
+		close;
+	}
+	.@solo = callsub(S_Mine, IM_CHAR);
+	.@team = getcharid(1) ? callsub(S_Mine, IM_PARTY) : 0;
+	switch (select(
+		(.@solo ? "回到我的試煉" : "單人挑戰") + ":" +
+		(.@team ? "進入隊伍的試煉" : getcharid(1) ? "隊伍挑戰（隊長開啟）" : "") + ":" +
+		(.@solo ? "放棄單人試煉" : "") + ":規則說明:離開")) {
+	case 1:
+		if (!.@solo) .@solo = callsub(S_Create, IM_CHAR);
+		callsub S_Enter, IM_CHAR, .@solo;
+		end;
+	case 2:
+		if (!.@team) {
+			if (!is_party_leader()) {
+				next;
+				mes "[試煉使者]";
+				mes "隊伍的試煉要由隊長開啟，開好之後隊員再來找我進場。";
+				close;
+			}
+			.@team = callsub(S_Create, IM_PARTY);
+		}
+		callsub S_Enter, IM_PARTY, .@team;
+		end;
+	case 3:
+		next;
+		mes "[試煉使者]";
+		mes "放棄之後，這一趟的強化和進度都會消失。確定嗎？";
+		if (select("先不要:放棄") == 2) {
+			instance_destroy .@solo;
+			next;
+			mes "[試煉使者]";
+			mes "已經結束這一趟試煉。";
+		}
+		close;
+	case 4:
+		next;
+		mes "[試煉使者]";
+		mes "‧樓層和魔物跟無限之塔相同，打完一層才會開門，總共 4 小時。每 5 層有王。";
+		mes "‧第 1 層就有一座女神像。之後每打完 3 或 5 的倍數那一層，下一層的入口旁都有一座。";
+		mes "‧同一個強化再拿到會升級。每一趟可以重抽 " + $@tw_rerolls + " 次。";
+		mes "‧強化只在塔裡有效。死掉或出來以後，再找我就能回去，強化都還在。";
+		mes "‧塔裡超過 5 分鐘沒有人，這一趟就結束。";
+		if ($@tw_daily) mes "‧每天可以開始 " + $@tw_daily + " 次，隊伍和單人合起來算。";
+		close;
+	}
+	close;
+
+// 這個人（隊伍）進行中的試煉，沒有是 0。
+S_Mine:
+	.@id = instance_id(getarg(0));
+	if (.@id > 0 && instance_live_info(ILI_NAME, .@id) == $@tw_name$) return .@id;
+	return 0;
+
+S_Create:
+	callsub S_CheckDaily;
+	.@id = instance_create($@tw_name$, getarg(0));
+	if (.@id < 0) {
+		next;
+		mes "[試煉使者]";
+		if (.@id == -3) mes "你還有別的副本沒有結束，結束之後再來。";
+		else mes "現在開不了試煉，等一下再試。";
+		close;
+	}
+	return .@id;
+
+S_CheckDaily:
+	.@day = atoi(gettimestr("%Y%m%d", 9));
+	if (TW_TOWER_DAY != .@day) {
+		TW_TOWER_DAY = .@day;
+		TW_TOWER_RUNS = 0;
+	}
+	if ($@tw_daily && TW_TOWER_RUNS >= $@tw_daily) {
+		next;
+		mes "[試煉使者]";
+		mes "你今天已經開始 " + TW_TOWER_RUNS + " 次了，明天再來。";
+		close;
+	}
+	return;
+
+S_Enter:
+	.@id = getarg(1);
+	.@in$ = "$@tw_in_" + .@id + "_" + getcharid(0);
+	if (!getd(.@in$)) callsub S_CheckDaily;
+	if (instance_enter($@tw_name$, -1, -1, getcharid(0), .@id) != IE_OK) {
+		next;
+		mes "[試煉使者]";
+		mes "現在進不去，等一下再試。";
+		close;
+	}
+	if (!getd(.@in$)) {	// 第一次進這一趟才算一次
+		setd .@in$, 1;
+		TW_TOWER_RUNS++;
+	}
+	callfunc "F_TwJoin", .@id;
+	close;
+}
+e_tower,79,108,4	duplicate(試煉使者#tw)	試煉使者#tw2	4_F_VALKYRIE

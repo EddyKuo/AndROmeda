@@ -18,7 +18,7 @@
 // SC_CAMOUFLAGE's hiding is Combat.HiddenFrom / CheckVisibility (status.cpp:2252, 2327, 2340). unit_set_walkdelay on a
 // runner and unit_resume_running (unit.cpp:2052-2054, 1846-1859) are RunningLevel / ResumeRunning. The BL_SKILL targets
 // of a detonated Claymore / Firing / Icebound trap are SkillUnits.DetonateOnSkillUnits (skill.cpp:11157-11160).
-// Left out: RA_RANGERMAIN's DEF / Warg damage parts. vs_traps_bctall is SkillUnitGroup.Target (SkillUnits.PlaceTarget);
+// vs_traps_bctall is SkillUnitGroup.Target (SkillUnits.PlaceTarget);
 // the trap debuffs' tick_def2 is in StatusChange.ScDef.
 using RoServer.Core.Battle;
 using RoServer.Core.Status;
@@ -41,7 +41,7 @@ public static class RangerSkills
 {
     public const int RA_ARROWSTORM = 2233, RA_FEARBREEZE = 2234, RA_AIMEDBOLT = 2236, RA_WUGMASTERY = 2240, RA_WUGRIDER = 2241,
         RA_WUGSTRIKE = 2243, RA_WUGBITE = 2244, RA_TOOTHOFWUG = 2245, RA_SENSITIVEKEEN = 2246, RA_CAMOUFLAGE = 2247, RA_UNLIMIT = 5002;
-    public const int RA_DETONATOR = 2237, RA_ELECTRICSHOCKER = 2238, RA_CLUSTERBOMB = 2239, RA_WUGDASH = 2242, RA_RESEARCHTRAP = 2248,
+    public const int RA_DETONATOR = 2237, RA_ELECTRICSHOCKER = 2238, RA_CLUSTERBOMB = 2239, RA_WUGDASH = 2242, RA_RESEARCHTRAP = 2248, RA_RANGERMAIN = 2235,
         RA_MAGENTATRAP = 2249, RA_COBALTTRAP = 2250, RA_MAIZETRAP = 2251, RA_VERDURETRAP = 2252, RA_FIRINGTRAP = 2253, RA_ICEBOUNDTRAP = 2254;
 
     public static void Register(Action<SkillImpl> add)

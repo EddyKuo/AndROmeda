@@ -25,8 +25,9 @@ from pathlib import Path
 from typing import Any
 
 import build_agent_towns
-import yaml
-from build_agent_bows import IMPORT, ROOT
+from agent_items import EQUIP, items
+from agent_stamps import finish, watch
+from build_agent_bows import ROOT
 from build_agent_routes import Tables
 from build_agent_weapons import LINES as FIGHTERS
 from rank_hunting_spots import body
@@ -148,11 +149,7 @@ def skills(rathena: Path) -> tuple[dict[int, list[str]], list[int]]:
 
 def build(rathena: Path, tables: Path) -> tuple[str, str, list[str]]:
     wrong: list[str] = []
-    known: dict[int, dict[str, Any]] = {row["Id"]: row for row in body(rathena / "db/re/item_db_equip.yml")}
-    if IMPORT.is_file():
-        for row in (yaml.safe_load(IMPORT.read_text(encoding="utf-8")) or {}).get("Body") or ():
-            known[row["Id"]] = known.get(row["Id"], {}) | row
-    names, table = Tables(rathena, tables), gear(known)
+    names, table = Tables(rathena, tables), gear(items(rathena, EQUIP))
     jobs = {number: name for name, line in LINES.items() for number in names.ids_of(line, wrong)}
     wrong += [f"no such line: {name}" for name in (*STYLES, *FIRST) if name not in LINES]
     kinds, magic = skills(rathena)
@@ -257,6 +254,7 @@ def numbers(ids: list[int]) -> str:
 
 
 def main() -> int:
+    watch()
     parser = argparse.ArgumentParser(description="Builds rules/gear_table.py and presets/gear.json of ro_agent")
     parser.add_argument("--rathena", type=Path, required=True)
     parser.add_argument("--tables", type=Path, required=True, help="the folder with agent_catalog.tsv")
@@ -267,16 +265,8 @@ def main() -> int:
         print("wrong:", line, file=sys.stderr)
     if wrong:
         return 1
-    stale = 0
-    for path, made in ((TABLE, table), (SHOPS, shops)):
-        if args.check:
-            same = path.is_file() and path.read_text(encoding="utf-8") == made
-            print("up to date" if same else f"stale: {path}")
-            stale += not same
-        else:
-            path.write_text(made, encoding="utf-8", newline="\n")
-            print(f"{path}: {len(made) // 1024} KiB")
-    return int(stale > 0)
+    done = f"{TABLE.name}: {len(table) // 1024} KiB, {SHOPS.name}: {len(shops) // 1024} KiB"
+    return finish({TABLE: table, SHOPS: shops}, args.rathena, args.check, done)
 
 
 if __name__ == "__main__":

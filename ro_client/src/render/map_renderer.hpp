@@ -120,8 +120,9 @@ public:
     // render-gaps (effect_order.hpp): later draws write their depth this many
     // world units nearer the camera (0: as drawn). Stays until set again.
     void set_depth_pull(float units);
+    // opacity: of the whole picture, on top of its pixels' own.
     void draw_billboard(const Mat4& projection, const Mat4& view, Vec3 feet, const ro::RasterImage& image,
-                        float scale);
+                        float scale, float opacity = 1);
 
     // One effect quad facing the camera: corners are offsets from the anchor
     // in eye space (world units, x right, y up) for uv (0,0), (1,0), (0,1),

@@ -1,0 +1,153 @@
+# 明明（Mingmin）的每日任務裡，eden_111.yaml 沒列的十二個。
+# 數字讀自 npc/re/quests/eden/eden_111_120.txt 和 db/re/quest_db.yml，說明在 docs/5-research/56-eden-quests/567。
+# 用到的新寫法：count 可以寫成 {怪物編號: 隻數}，一個任務分開算幾種怪；items 是交任務要帶的物品，quest_db 不幫忙數。
+family: eden
+name: 伊甸園
+script: [npc/re/quests/eden/eden_111_120.txt, npc/re/quests/eden/eden_common.txt]
+join: eden.yaml
+way_min: 4
+count: 30
+npc: [moc_para01, 17, 95]
+town: prontera
+# 121 級以上去找她：打完的、材料帶齊的一次全部給經驗，其他的刪掉。
+hand_in_level: any
+answers:
+- {zh: "我不是。", en: "I am not."}
+- {zh: "找任務！妳是誰？", en: "Quests! Who are you?"}
+- {zh: "伊甸園的委託與研究", en: "Eden Group requests and research"}
+- {zh: "聽起來很危險……我什麼時候可以開始？", en: "Sounds dangerous... when can I start?"}
+- {zh: "什麼叫新僕人？", en: "Waddya mean new servant?"}
+- {zh: "……呃……", en: "......Uh......"}
+- {zh: "魔物研究委託", en: "Request to research monsters"}
+- {zh: "像瘋子一樣亂跳舞", en: "Dance around like a crazy person"}
+- {zh: "不說話，點點頭……", en: "Say nothing and nod..."}
+- {zh: "是的，我的主人……", en: "Yes, my leige..."}
+- {zh: "簽下契約。", en: "Sign the contract."}
+- {zh: "接下委託。", en: "Take the request."}
+each:
+- map: gl_knt02  # 卡利斯格 50 隻
+  level: 111
+  until: 120
+  quest: 13069
+  again: 13070
+  exp: [700000, 200000]
+  answers:
+  - {zh: "克雷斯特漢姆古城相關委託", en: "Glastheim related requests"}
+  - {zh: "卡利斯格研究", en: "Khalitzberg Research"}
+- map: tha_t06  # 鴞裊男爵 40 隻，頭目階級
+  level: 111
+  until: 120
+  quest: 13077
+  again: 13078
+  count: 20
+  exp: [700000, 300000]
+  answers:
+  - {zh: "達納托斯塔相關委託", en: "Thanatos tower related requests"}
+  - {zh: "鴞裊男爵研究", en: "Owl Baron research"}
+- map: tha_t03  # 只看背包裡的血跡書頁。和 13075（死亡魔書 30 隻）同一張圖，一起接
+  level: 111
+  until: 120
+  quest: 13079
+  again: 13080
+  count: 0
+  items:
+  - {item: 7449, count: 20, from: [{monster: 1698, map: tha_t03, amount: 80, chance_pct: 7.5}]}
+  exp: [700000, 300000]
+  answers:
+  - {zh: "達納托斯塔相關委託", en: "Thanatos tower related requests"}
+  - {zh: "血跡書頁研究", en: "Bloody Page research"}
+- map: spl_fild01  # 黑暗捕蟲堇妖 98 隻。那迦、獨角飛馬、魔力長角也在這張圖
+  level: 111
+  until: 120
+  quest: 13081
+  again: 13082
+  exp: [700000, 180000]
+  answers:
+  - {zh: "灰燼真空相關委託", en: "Ash Vacuum related requests"}
+  - {zh: "黑暗捕蟲堇妖研究", en: "Dark Pinguicula research"}
+- map: spl_fild01  # 那迦 68 隻
+  level: 111
+  until: 120
+  quest: 13085
+  again: 13086
+  exp: [700000, 180000]
+  answers:
+  - {zh: "灰燼真空相關委託", en: "Ash Vacuum related requests"}
+  - {zh: "那迦研究", en: "Naga research"}
+- map: man_fild01  # 變異蜈蚣幼蟲 42 隻。和 13083（豬籠草）同一張圖
+  level: 111
+  until: 120
+  quest: 13087
+  again: 13088
+  count: 20
+  exp: [700000, 180000]
+  answers:
+  - {zh: "灰燼真空相關委託", en: "Ash Vacuum related requests"}
+  - {zh: "變異蜈蚣幼蟲研究", en: "Centipede Larva research"}
+- map: spl_fild01  # 獨角飛馬 49 隻
+  level: 111
+  until: 120
+  quest: 13089
+  again: 13090
+  exp: [700000, 180000]
+  answers:
+  - {zh: "灰燼真空相關委託", en: "Ash Vacuum related requests"}
+  - {zh: "獨角飛馬研究", en: "Cornus research"}
+- map: spl_fild01  # 只看背包裡的魔力長角。和 13089 一起接
+  level: 111
+  until: 120
+  quest: 13091
+  again: 13092
+  count: 0
+  items:
+  - {item: 6023, count: 20, from: [{monster: 1992, map: spl_fild01, amount: 49, chance_pct: 40}]}
+  exp: [700000, 180000]
+  answers:
+  - {zh: "灰燼真空相關委託", en: "Ash Vacuum related requests"}
+  - {zh: "我們知道那天看到的角擁有魔力。", en: "We know the magic power of the horn we saw that day."}
+- map: moc_pryd06  # 狂暴木乃伊 23 隻。王（古埃及王）在 102,85
+  level: 111
+  until: 120
+  quest: 13093
+  again: 13094
+  exp: [700000, 200000]
+  answers:
+  - {zh: "明明的私人委託", en: "Mingmin's personal request"}
+  - {zh: "狂暴木乃伊研究", en: "Ancient Mummy research"}
+- map: gefenia03  # 惡魔侍者 21、惡魔女僕 10、薇歐莉 42 隻
+  level: 111
+  until: 120
+  quest: 13095
+  again: 13096
+  count: {1374: 10, 1370: 10, 1390: 10}
+  exp: [700000, 200000]
+  answers:
+  - {zh: "明明的私人委託", en: "Mingmin's personal request"}
+  - {zh: "葛帔尼亞調查", en: "Geffenia survey"}
+- map: juperos_01  # 綠 70、橘 70、藍 50 隻。褐凡娜圖（1676）不算
+  level: 111
+  until: 120
+  quest: 13097
+  again: 13098
+  count: {1677: 30, 1678: 30, 1679: 30}
+  exp: [700000, 300000]
+  answers:
+  - {zh: "明明的私人委託", en: "Mingmin's personal request"}
+  - {zh: "優配擂斯調查", en: "Juperos survey"}
+- map: juperos_02  # 只看背包。螺絲可以先去 ein_fild03 打玩偶熊，比在優配擂斯快
+  level: 111
+  until: 120
+  quest: 13099
+  again: 13100
+  count: 0
+  items:
+  - {item: 7094, count: 10, from: [{monster: 1365, map: juperos_02, amount: 70, chance_pct: 12}]}
+  - item: 7317
+    count: 20
+    from:
+    - {monster: 1622, map: ein_fild03, amount: 100, chance_pct: 19}
+    - {monster: 1677, map: juperos_01, amount: 70, chance_pct: 10}
+  exp: [700000, 200000]
+  answers:
+  - {zh: "明明的私人委託", en: "Mingmin's personal request"}
+  - {zh: "收集未知的碎片與生鏽的螺絲。", en: "Fragment and Rusty Screw collecting."}

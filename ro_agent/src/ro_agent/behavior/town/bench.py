@@ -1,13 +1,14 @@
-"""What has become of the arrows that were to be made. Fed by the tickets only."""
+"""What has become of the arrows or potions that were to be made. Fed by the tickets only."""
 
 from __future__ import annotations
 
 from dataclasses import dataclass
 
+from ro_agent.config.job_quests import CRAFTING
 from ro_agent.engine.reasons import explain
 from ro_agent.engine.types import ActionKind, Ticket, TicketState
+from ro_agent.rules.brewing import PHARMACY
 
-CRAFTING = 147
 # In a row, before it is left alone, and for how long.
 MAX_MISSES, OFF_MS = 3, 600_000
 
@@ -25,16 +26,16 @@ class Bench:
         """An operation has ended."""
         refused = ticket.state in (TicketState.REJECTED, TicketState.CANCELLED)
         kind, why = ticket.kind, explain(ticket.reason or "")
-        if kind is ActionKind.CAST_UNIT and ticket.args.get("skill_id") == CRAFTING:
+        if kind is ActionKind.CAST_UNIT and ticket.args.get("skill_id") in (CRAFTING, PHARMACY):
             self.asked_ms = None if refused else now
             if refused:
-                self.miss(why or "製箭用不出來", now)
+                self.miss(why or "技能用不出來", now)
         elif kind is ActionKind.MAKE:
             self.asked_ms = None
             if ticket.state is TicketState.CONFIRMED:
                 self.misses = 0
             else:
-                self.miss(why or "做箭沒有結果", now)
+                self.miss(why or "做了沒有結果", now)
         elif kind is ActionKind.MAKE_CANCEL:
             self.asked_ms = None
 

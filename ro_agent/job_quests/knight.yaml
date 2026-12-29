@@ -55,8 +55,8 @@ steps:
 - when: {quest: 9001}
   do: gather
   items:
-  - {item: 1040, count: 5, from: [{monster: 1121, map: mjo_dun02, amount: 41, chance_pct: 27.5}, {monster: 1121, map: mjo_dun03, amount: 5, chance_pct: 27.5}], shop: ~}   # 老妖精鬍鬚；基爾瑟 Lv42
-  - {item: 7006, count: 5, from: [{monster: 1111, map: mjo_dun02, amount: 23, chance_pct: 27.5}, {monster: 1111, map: in_sphinx1, amount: 76, chance_pct: 27.5}, {monster: 1111, map: alde_dun01, amount: 47, chance_pct: 27.5}], shop: ~}   # 紅色蝙蝠翅膀；和 1040 同一張 mjo_dun02 最省
+  - {item: 1040, count: 5, from: [{monster: 1121, map: mjo_dun02, amount: 41, chance_pct: 27.5}], shop: ~}   # 老妖精鬍鬚；基爾瑟 Lv42
+  - {item: 7006, count: 5, from: [{monster: 1111, map: mjo_dun02, amount: 23, chance_pct: 27.5}, {monster: 1111, map: in_sphinx1, amount: 76, chance_pct: 27.5}], shop: ~}   # 紅色蝙蝠翅膀；和 1040 同一張 mjo_dun02 最省
   - {item: 931, count: 5, from: [{monster: 1023, map: gef_fild10, amount: 179, chance_pct: 45}, {monster: 1023, map: gef_fild03, amount: 73, chance_pct: 45}], shop: ~}   # 獸人戰士之證
   - {item: 1057, count: 5, from: [{monster: 1114, map: mjolnir_12, amount: 162, chance_pct: 45}, {monster: 1114, map: yuno_fild01, amount: 52, chance_pct: 45}], shop: ~}   # 蛾蝶蟲翅膀粉末
   - {item: 903, count: 5, from: [{monster: 1687, map: cmd_fild01, amount: 202, chance_pct: 5}, {monster: 1119, map: moc_fild17, amount: 13, chance_pct: 7.5}], shop: ~}   # 爬蟲類舌頭；這組最慢，約要 100 隻

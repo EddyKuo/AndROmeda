@@ -5,17 +5,16 @@ from __future__ import annotations
 
 from ro_agent.behavior.memory import CASTS
 from ro_agent.behavior.situation import Halt, Hold, Outcome, Situation
-from ro_agent.behavior.town import areas, goods, magnify, travel
+from ro_agent.behavior.town import areas, goods, magnify, storing, talk, travel
 from ro_agent.behavior.town.places import parse_place
 from ro_agent.behavior.town.state import TALKING, Trip
 from ro_agent.engine.types import ActionKind, Intent, Priority, SourceRef, Unit
+from ro_agent.rules.bag import OVERWEIGHT_PCT
 
 KIND = "identify"
 LABEL = "鑑定裝備"
 # The list follows the magnifier within this time, or there is none.
 LIST_MS = 4_000
-# From here on the server casts nothing.
-OVERWEIGHT_PCT = 90
 MAX_REFUSALS = 3
 
 
@@ -27,7 +26,7 @@ def step(s: Situation, trip: Trip) -> Outcome:
         item = next((i for i in magnify.wanted(s, trip) if i.index in pick.indexes), None)
         if pick.kind != KIND or item is None:
             return _close(s, "清單裡沒有要鑑定的東西")
-        args = {"index": item.index, "item_id": item.item_id, "fingerprint": item.fingerprint}
+        args = item.args()
         left = len(magnify.unknown(s))
         label = f"鑑定{goods.name_of(s, item)}"
         return s.intent(ActionKind.IDENTIFY, args, Priority.SUPPORT, label, f"還有 {left} 件沒鑑定", _source(s))
@@ -53,7 +52,7 @@ def sort_out(s: Situation, trip: Trip) -> None:
     if not trip.looks.fresh or magnify.due(s, trip):
         return
     trip.looks.fresh = False
-    if goods.to_store(s):
+    if storing.to_store(s):
         trip.done.discard("storage")
     if goods.to_sell(s):
         trip.done.discard("shop")
@@ -76,7 +75,7 @@ def ready(s: Situation, label: str, source: SourceRef | None) -> Outcome:
                 there = travel.to_npc(s, place, label, s.where("town_service", name))
                 return None if isinstance(there, Unit) else there
         return Halt("bad_place", "不知道城在哪裡")
-    if (closing := travel.close_windows(s)) is not None:
+    if (closing := talk.close_windows(s)) is not None:
         return closing
     if s.waiting(*TALKING) or (s.frame.dialog is not None and s.frame.dialog.open):
         return Hold(f"{label}：等待對話關閉")
@@ -102,9 +101,7 @@ def _ask(s: Situation) -> Intent | Hold | None:
     for glass in magnify.glasses(s):
         if s.memory.why_suspended(f"item:{glass.item_id}") is not None:
             return Hold(f"{LABEL}：放大鏡剛被拒絕，等一下再試")
-        args = {"index": glass.index, "item_id": glass.item_id, "fingerprint": glass.fingerprint, "amount": 1}
-        label, cost = f"{glass.name or magnify.LABEL} × 1", {f"item:{glass.item_id}": 1}
-        return s.intent(ActionKind.USE_ITEM, args, Priority.SUPPORT, label, why, _source(s), cost)
+        return s.use(glass, f"{glass.name or magnify.LABEL} × 1", why, _source(s))
     return None
 
 

@@ -37,7 +37,7 @@ internal sealed partial class SkillApiService : ApiServiceBase, ISkillApi
 {
     internal SkillApiService(GameApiFacade api) : base(api) { }
 
-    private const int MadoRobot = 0, MadoSuit = 1; // e_mado_type (pc.hpp)
+    private const int MadoRobot = 0, MadoSuit = 2; // e_mado_type (pc.hpp)
 
     public ApiResult LearnQuestSkill(CallContext ctx, int skillId)
     {
@@ -381,15 +381,19 @@ internal sealed partial class SkillApiService : ApiServiceBase, ISkillApi
     public ApiResult<IReadOnlyList<StatusEntry>> GetStatuses(CallContext ctx)
     {
         if (Denied(ctx, "Skill.GetStatuses")) return ResultCode.NotPermitted;
-        if (Subject(ctx) is not { } p) return ResultCode.NoSubject;
-        return OnMapSync(p, () =>
+        static ApiResult<IReadOnlyList<StatusEntry>> List(Player p)
         {
             var now = p.Map?.Now ?? 0;
             IReadOnlyList<StatusEntry> list = p.Sc.All
                 .Select(e => new StatusEntry(e.Type, e.Val1, e.Val2, e.Val3, e.Val4, e.EndTick == long.MaxValue ? -1 : Math.Max(0, e.EndTick - now)))
                 .ToList();
             return ApiResult<IReadOnlyList<StatusEntry>>.Success(list);
-        });
+        }
+        // getstatus in the script of a status or an item, run by the calculation on this thread: the player may be between
+        // two maps then, so nothing is asked of a map
+        if (ctx.Subject != 0 && StatusCalcPort.Calculating(ctx.Subject) is { } calculating) return List(calculating);
+        if (Subject(ctx) is not { } p) return ResultCode.NoSubject;
+        return OnMapSync(p, () => List(p));
     }
 
     public ApiResult ItemSkill(CallContext ctx, string skill, int level, bool keepRequirement = false)
