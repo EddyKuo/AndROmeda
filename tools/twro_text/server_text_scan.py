@@ -191,6 +191,21 @@ def scan(texts, rows):
                 yield where, line
 
 
+# A unit that the code itself names from map_msg.conf: "var name = …Msg(656)); // msg_txt 656: Tomb".
+NAMED = re.compile(r'\b[nN]ame = [^;\n]*\bMsg\(\d+\)[^;\n]*;\s*//\s*msg_txt \d+: (.+?)\s*$', re.M)
+
+
+def names_without_row(source: Path, tables):
+    """What stands over a head is looked up in the `name` rows only; the `sys` row of the same message does not count."""
+    known = {cells[1] for path in tables for line in path.read_text(encoding='utf-8').splitlines()
+             if (cells := line.split('\t'))[0] == 'name' and len(cells) > 2 and cells[2].strip()}
+    for path in sorted(source.rglob('*.cs')):
+        text = path.read_text(encoding='utf-8-sig')
+        for m in NAMED.finditer(text):
+            if m[1] not in known:
+                yield f'{path.relative_to(source).as_posix()}:{text.count(chr(10), 0, m.start()) + 1}', m[1]
+
+
 def main() -> int:
     for stream in (sys.stdout, sys.stderr):
         stream.reconfigure(encoding='utf-8')
@@ -199,9 +214,10 @@ def main() -> int:
     ap.add_argument('--tables', type=Path, default=ROOT / 'tools/twro_text/tables')
     ap.add_argument('--rathena', type=Path)
     a = ap.parse_args()
-    rows = Rows(sorted(a.tables.glob('*.tsv')))
+    tables = sorted(a.tables.glob('*.tsv'))
+    rows = Rows(tables)
     texts = list(server_texts(a.source))
-    left = list(scan(texts, rows))
+    left = [*scan(texts, rows), *names_without_row(a.source, tables)]
     if a.rathena:
         left += scan(rathena_texts(a.rathena), rows)
     for where, text in left:

@@ -39,6 +39,17 @@ class ServerTextScan(unittest.TestCase):
     def test_every_text_of_the_commands(self):
         self.assertEqual(found('return new(false, "Nobody is here.");', module=scan.ALL_OF + '/Gm.cs'), ['Nobody is here.'])
 
+    def test_a_name_over_a_head_needs_a_row_of_names(self):
+        code = 'var name = Encoding.Latin1.GetBytes(Messages(map).Msg(656)); // msg_txt 656: Tomb\n'
+        with tempfile.TemporaryDirectory() as folder:
+            source = Path(folder, 'src')
+            source.mkdir()
+            Path(source, 'Tomb.cs').write_text(code, encoding='utf-8')
+            table = Path(folder, 'rows.tsv')
+            for row, left in (('sys\tTomb\t墓碑\n', ['Tomb']), ('name\tTomb\t墓碑\n', [])):
+                table.write_text(row, encoding='utf-8')
+                self.assertEqual([text for _, text in scan.names_without_row(source, [table])], left)
+
 
 if __name__ == '__main__':
     unittest.main()

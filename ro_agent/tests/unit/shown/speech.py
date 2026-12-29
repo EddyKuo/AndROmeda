@@ -44,6 +44,7 @@ PATTERNS: dict[str, str] = {
     r"\bassets/twro\b|\b(?:jobs|encounters)/|「\.yaml」|\b[A-Z]:[\\/][^\s，。；：（）「」]*": "the name of a folder",
     r"(?<![\w-])--[a-z][a-z-]*(?: [A-Z]+\b)?": "a switch of the command line",
     r"(?<![\w/])/(?:where|navi|plugin(?: attach [\w-]+)?|agent(?: \w+)?)\b": "a command of the game",
+    r"@zeny -": "a command of a GM, typed as it stands",
     r"\bF(?:1[0-2]|[1-9])\b|\b(?:Ctrl|Shift|Alt)(?:\+(?:Shift|F\d+|[A-Z]))+|\bEnter\b|\bEsc\b|\bEnd\b|\bTab\b": "a key",
     r"\A(?:NotFound|Timeout): ": "a code that engine.reasons.explain takes away",
     r"\b[A-Za-z_][A-Za-z0-9_]*(?:（[\u3400-\u9fff，]+）|＝)": "what is typed, with its meaning",

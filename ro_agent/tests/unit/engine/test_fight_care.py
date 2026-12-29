@@ -570,6 +570,22 @@ def test_what_the_player_wrote_goes_before_the_build() -> None:
     assert args(built(mine).see(own=grown(30, 20, skills=1), skills=book)) == {"skill_id": STRAFE}
 
 
+def test_points_that_no_plan_spends_are_told_once() -> None:
+    """A wizard with 885 and 88 points struck with bare hands for seventeen minutes, and nobody said why."""
+    own = grown(points=885, skills=88)
+    out = Plans(profile({})).see(own=own)
+    told = [rule for rule in out.skipped if rule.loud]
+    assert [rule.label for rule in told] == ["配點"]
+    assert "素質點和技能點" in told[0].reason and "build: 自動" in told[0].reason
+    # The same words after the next level: the controller tells what it has not told yet.
+    later = Plans(profile({})).see(own=replace(own, status_points=901))
+    assert [rule.reason for rule in later.skipped if rule.loud] == [told[0].reason]
+    only = Plans(profile({})).see(own=grown(points=0, skills=88))
+    assert next(rule.reason for rule in only.skipped if rule.loud).startswith("還有很多技能點")
+    for plans, mine in ((Plans(profile({})), grown(points=9, skills=1)), (Plans(profile(PLAN)), own), (built(), own)):
+        assert not [rule for rule in plans.see(own=mine).skipped if rule.loud and rule.label == "配點"]
+
+
 def test_the_points_of_the_last_level_are_spent_before_the_run_ends() -> None:
     plans = Plans(profile({**PLAN, "goal": {"job_level": 10}}))
     before = {"stats": {"dex": (30, 0, 3), "agi": (20, 0, 2)}, "status_points": 0}

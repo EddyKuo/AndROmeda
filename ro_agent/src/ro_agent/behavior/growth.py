@@ -125,11 +125,26 @@ def _value(s: Situation, what: str) -> int | None:
     return next((skill.level for skill in s.frame.skills if str(skill.skill_id) == what), None)
 
 
+def _tell_unspent(s: Situation) -> None:
+    """Seen live: with a plan that had no ``build`` a wizard kept 885 and 88 points and struck with bare hands for
+    seventeen minutes, and nobody said why. Who may not spend them, or spends them by hand, wants it so."""
+    kinds = (("素質點", "stat", s.me.status_points), ("技能點", "skill", s.me.skill_points))
+    left = [
+        name for name, kind, n in kinds if (n or 0) >= MANY[kind] and f"act.allocate.{kind}" not in s.profile.denied
+    ]
+    if left:
+        how = "這個方案沒有選流派，不會自動點。加一行「build: 自動」就照流派點；想自己點，不用理這一行"
+        s.skip("配點", f"還有很多{'和'.join(left)}沒用。{how}", loud=True)
+
+
 def first_of_all(s: Situation) -> Outcome:
     """Many points at once are spent where we stand, before we set out: with bare stats the first monster kills us."""
+    if not _wanted(s):
+        _tell_unspent(s)
+        return None
     # Not in the middle of a talk or a trade: these have steps to answer.
     windows = (s.frame.dialog, s.frame.shop, s.frame.storage)
-    if _wanted(s) and s.safe and s.waiting(ActionKind.ALLOCATE_STAT, ActionKind.ALLOCATE_SKILL):
+    if s.safe and s.waiting(ActionKind.ALLOCATE_STAT, ActionKind.ALLOCATE_SKILL):
         # Until it is settled the client refuses to set out.
         return Hold("等配點的結果", yields=True)
     if not s.safe or not _many(s) or any(window is not None and window.open for window in windows):

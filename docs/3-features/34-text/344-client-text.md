@@ -128,6 +128,8 @@ python tools/twro_text/server_text_scan.py
 python tools/twro_text/server_text_scan.py --rathena upstream/rathena   # 再加 GM 指令說明、副本名、代理公會名
 ```
 
+頭上的名字另外查：畫面只認 `name` 列，同一句有 `sys` 列也沒用。MVP 死掉後留下的墓碑就漏在這裡，`map_msg.conf` 656 有 `sys` 列，名字卻一直顯示 `Tomb`（2026-12-29 補上）。現在程式拿 `map_msg.conf` 的字當名字時，沒有 `name` 列也算漏翻。
+
 看過 858 個字串，缺的都補了，現在是 0。CTest：`ro_server_text`、`ro_server_text_selftest`。
 
 | 新的翻譯檔 | 列數 | 內容 |

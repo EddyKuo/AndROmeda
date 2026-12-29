@@ -20,6 +20,8 @@ MAX_REFUSALS = 3
 SHOWS_MS, UNBURDENED_MS = 2_500, 300_000
 # The bank has answered, and within this time the frame shows the balance as well.
 TOLD_MS = 2_500
+# What an account's bank holds at most (rathena MAX_BANK_ZENY).
+MOST_IN_THE_BANK = 2_147_483_647
 _MOVES = (ActionKind.BANK_DEPOSIT, ActionKind.BANK_WITHDRAW)
 
 
@@ -86,6 +88,11 @@ def _to_the_bank(s: Situation, name: str) -> Outcome:
         # A bank that is closed answers nothing at all (rathena clif_parse_BankDeposit, feature.banking). Then a deposit
         # would be an order without an answer, and nothing could be bought or sold any more.
         return _look(s, label)
+    if s.me.bank + zeny > MOST_IN_THE_BANK:
+        # Seen live with a GM's account. It is no use to ask three times.
+        why = f"銀行已經有 {s.me.bank:,}，最多 {MOST_IN_THE_BANK:,}，放不下身上的 {zeny:,}"
+        how = f"請先把身上的 Zeny 花掉或交給別人，GM 可以在聊天框打 @zeny -{zeny}，再繼續"
+        return Halt("quest_by_hand", f"{name}：身上不能有 Zeny，但{why}。{how}")
     return s.intent(ActionKind.BANK_DEPOSIT, {"zeny": zeny}, Priority.SUPPORT, f"把 {zeny:,} Zeny 存進銀行", name, None)
 
 

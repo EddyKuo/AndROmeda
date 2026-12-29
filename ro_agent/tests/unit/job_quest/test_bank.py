@@ -183,6 +183,18 @@ async def test_a_full_bank_is_not_asked_all_the_time(tmp_path: Path) -> None:
     await r.until(lambda: r.world.bank == SAVINGS)
 
 
+async def test_a_bank_without_room_is_told_before_anything_is_sent(tmp_path: Path) -> None:
+    """A GM's bank held 2,147,483,647: the player saw only "no room: the bank", after three tries (2026-12-29)."""
+    r = run(tmp_path, before_the_maze(savings=2_147_483_647), book(tmp_path), QuietBank)
+    await r.until(lambda: any("放不下" in reason for reason in r.reasons))
+    why = next(reason for reason in r.reasons if "放不下" in reason)
+    assert "2,147,483,647" in why and f"@zeny -{PURSE}" in why and DEPOSIT not in quiet(r).asked
+    # The player empties the purse, and it goes on to the Valkyrie.
+    r.world.me = replace(r.world.me, zeny=0)
+    await r.until(r.changed)
+    assert DEPOSIT not in quiet(r).asked and r.world.bank == 2_147_483_647
+
+
 async def test_what_the_player_has_taken_out_is_forgotten(tmp_path: Path) -> None:
     r = run(tmp_path, before_the_maze(savings=0), book(tmp_path), QuietBank)
     await r.until(lambda: r.world.bank == PURSE)
