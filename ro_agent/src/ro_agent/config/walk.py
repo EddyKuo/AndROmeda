@@ -59,6 +59,12 @@ def child_hint(hint: Any, part: str | int) -> Any:
     return None
 
 
+def rows_of(hint: Any) -> type[BaseModel] | None:
+    """What a list holds, or a table, or a table of lists."""
+    child = child_hint(hint, 0)
+    return None if child is None else model_of(child) or model_of(child_hint(child, 0))
+
+
 def names_in(model: type[BaseModel], value: Any) -> Iterator[NameUse]:
     """Every name in ``value``. Parts of the wrong shape are passed over: checking the shape is not done here."""
     return _in_model(model, value, ())

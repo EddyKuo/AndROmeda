@@ -109,16 +109,17 @@ def test_no_level_is_without_a_map_a_script_and_supplies(career: careers.Career,
 
 
 @EVERY
-def test_the_tables_in_it_are_those_that_it_goes_by(career: careers.Career, loader: FileProfileLoader) -> None:
+def test_what_is_written_in_it_is_what_it_goes_by(career: careers.Career, loader: FileProfileLoader) -> None:
     text = career.file.read_text(encoding="utf-8")
     assert " → ".join(career.way) in text and all(style.name in text for style in styles(jobs_of(career)[-1]))
     last = min(jobs_of(career)[-1].ids)
     for plan in career.plans:
+        written = careers.body(career, plan)
         for stage in training(loader.load(plan).training).of_job(last):
             # Before Base 200 the last job is not to be had, so its own steps up to there need not be told.
             if stage.high > 200:
-                until = f"\\d+–{stage.high - 1}" if stage.high < TOP else r"\d+ 以上"
-                assert re.search(rf"^ *# +{until} .*（{stage.map}）", text, re.MULTILINE), (plan, stage)
+                row = rf"^ +- {{ levels: \[{stage.low}, {stage.high}\], map: {stage.map},"
+                assert re.search(row, written, re.MULTILINE), (plan, stage)
     # The player's lines are marked, and nothing goes over the edge of the editor.
     assert text.count('name: ""                      # ←') == 3
     assert max(map(len, text.splitlines())) <= 120

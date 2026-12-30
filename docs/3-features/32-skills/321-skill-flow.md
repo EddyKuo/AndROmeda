@@ -47,7 +47,7 @@ STR 效果本身畫不出來、效果 renderer 的問題由 `skill-fx` 處理；
 | 補助技能的效果 | 只有目標在視野內才播 `effectId`／`effectIdOnCaster`，`result` 為 1 才播 `successEffectId` | 目標不在視野也會播 | 加上目標在視野的條件 |
 | 補血數字 | `AL_HEAL`、`AB_HIGHNESSHEAL`、`AB_CHEAL` 的 level 欄位是補血量，綠色 HEAL 數字，播 `_heal_effect.wav` | 只有 AL_HEAL，顯示「+N」 | 三個技能都顯示，綠色、往上飄、淡出，播音效 |
 | 受擊動作 | `onEntityWillBeHitSub`：有傷害且不是 endure（action 4／9）或 lucky（11）時，每一段在 `attackMT + 200 i` 受擊 | 一次、立刻受擊 | 每段各受擊一次，時間照 JS |
-| 傷害數字 | 每段 `damage / count`，在 `attackMT + 200 i` 出現；目標不是玩家且多段時另外顯示累計（黃色 COMBO，最後一段 COMBO_FINAL，3000 ms）；打玩家是紅色；沒傷害不顯示 | 一次顯示總傷害；0 傷害顯示「Miss」 | `skill_flow::damage_numbers`，數字照 `Damage.js` 的顏色、時間，往右上飄、淡出 |
+| 傷害數字 | 每段 `damage / count`，在 `attackMT + 200 i` 出現；目標不是玩家且多段時另外顯示累計（黃色 COMBO，最後一段 COMBO_FINAL，3000 ms）；打玩家是紅色；沒傷害不顯示 | 一次顯示總傷害；0 傷害顯示「Miss」 | `skill_flow::damage_numbers`，數字照 `Damage.js` 的顏色、時間，往右上飄、淡出。2026-12-29 起改用原版的圖和動作，見 [329](329-damage-numbers.md) |
 | 技能失敗訊息 | `onSkillResult` 依 skill、NUM、cause 對應 msgstringtable 列號；1536 代入物品名與數量 | 「技能 failed (cause N)」 | `skill_flow::failure_message`，例如武器不符顯示「用這武器無法使用此技能」；沒有對應列號（cause 0、14、100 等）時保留原本的「failed (cause N)」 |
 | 地面技能 | `onSkillToGround` 只播 `effectId`（位置在格子），施放者除了位移類技能外不另外做動作；格子效果來自 ZC_SKILL_ENTRY | 已正確 | 不變（施法姿勢在施法時間結束後回到站立，JS 會一直停在 SKILL 第一格直到下一個動作，這點不同，待使用者決定） |
 

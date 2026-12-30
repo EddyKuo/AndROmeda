@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from dataclasses import replace
+from types import SimpleNamespace
 from typing import Any, cast
 
 import pytest
@@ -29,7 +30,7 @@ from ro_agent.behavior.town import (
     travel,
     why_go,
 )
-from ro_agent.config.job_quests import HuntingPlace, Material, QuestStep
+from ro_agent.config.job_quests import HuntingPlace, Material, QuestStep, When
 from ro_agent.config.models import (
     Cart,
     Combat,
@@ -337,7 +338,7 @@ def test_what_a_repair_is_reckoned_at() -> None:
 def test_what_the_rules_for_things_say_by_themselves() -> None:
     items, take, gear = ItemsFile(), Pickup(), GearCare()
     assert (items.max_price_pct, items.ammo_zeny_pct, items.wings_zeny_pct) == (120, 50, 25)
-    assert items.more_supplies_weight_pct == [8, 15] and Identify().zeny_pct == 25
+    assert items.more_supplies_weight_pct == [8, 25] and Identify().zeny_pct == 25
     assert (SkillItems().casts, SkillItems().weight_pct) == (200, 4) and Cart().potions_hp_times == [4, 10]
     assert (take.zeny_per_weight, take.take_all_below_pct) == ([1, 100], 30)
     assert (take.leave_below_zeny, take.last_slot_zeny) == (0, 2_000)
@@ -366,6 +367,41 @@ def test_how_much_more_the_supplies_may_weigh(
     given = Supply(min=1, keep=100, buy_to=100)
     source = SourceRef("presets/control/items.yaml", 1, 1)
     monkeypatch.setattr(LoadedProfile, "where", lambda *_: source)
+    assert goods._as_long_as_the_bag(s, "箭矢", ARROW, given).buy_to == arrows
+
+
+@pytest.mark.parametrize(
+    ("steps", "arrows"),
+    [
+        (
+            [
+                QuestStep(when=When(), do="talk", stock_up=True),
+                QuestStep(when=When(), do="trial", kind="tour"),
+            ],
+            1_500,
+        ),
+        ([QuestStep(when=When(), do="talk"), QuestStep(when=When(), do="trial", kind="tour")], 500),
+        (
+            [
+                QuestStep(when=When(), do="talk", stock_up=True),
+                QuestStep(when=When(), do="trial", kind="arena"),
+            ],
+            500,
+        ),
+    ],
+)
+def test_nobody_goes_out_of_a_private_instance_for_arrows(
+    monkeypatch: pytest.MonkeyPatch, steps: list[QuestStep], arrows: int
+) -> None:
+    """Seen live: 930 of 1,000 arrows were gone after 80 of the 162 guards in Sara's memories."""
+    s = situation(profile({}))
+    s.memory.town.weights[ARROW] = 1
+    s.quest = SimpleNamespace(steps=steps)  # type: ignore[assignment]
+    monkeypatch.setattr(goods.progress, "due", lambda _: steps[0])
+    monkeypatch.setattr(goods.progress, "saving", lambda _: False)
+    source = SourceRef("presets/control/items.yaml", 1, 1)
+    monkeypatch.setattr(LoadedProfile, "where", lambda *_: source)
+    given = Supply(min=100, keep=500, buy_to=500)
     assert goods._as_long_as_the_bag(s, "箭矢", ARROW, given).buy_to == arrows
 
 

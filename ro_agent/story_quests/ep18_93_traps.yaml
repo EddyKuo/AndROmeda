@@ -1,0 +1,66 @@
+# 灰狼村的每日任務：和第一次一樣，從灰狼叢林的陷阱帶 5 個獵物給艾魯茵。每天清晨四點換日（冷卻任務的 TimeLimit 是 4h）。
+name: 巡陷阱
+chapter: EP18 祈禱的方向
+after: 今天也感謝糧食
+levels: [170, 275]
+script: npc/re/quests/quests_18.txt
+kind: daily
+again: 8689
+quest_ids: [8690]
+exp: [18252408, 2000000]
+never_sell: [1000412, 1000413, 1000414]
+steps:
+- when:
+    quest: 8690
+    heard: {zh: 今天陷阱抓到的東西已經收集夠了。, en: I've collected enough things caught in the traps today.}
+  do: talk
+  npc: {name: None, map: wolfvill, x: 202, y: 166}
+  nearest_town: wolfvill
+  needs_room: {slots: 1}
+  answers:
+  - {zh: 好, en: Okay}
+  next: {quest: 8689}
+  source: quests_18.txt:9656
+# 陷阱點了會跑 10 秒的進度條，五次有三次拿得到東西，那個陷阱要 60 秒才會再出現。三種東西合計 5 個就夠，
+# 夠了再點一個陷阱，視窗會說「夠了」，上面那一步才接得下去。
+- when: {quest: 8690}
+  do: talk
+  npc: {map: gw_fild01, x: 24, y: 122}
+  also:
+  - {map: gw_fild01, x: 93, y: 113}
+  - {map: gw_fild01, x: 106, y: 126}
+  - {map: gw_fild01, x: 213, y: 130}
+  - {map: gw_fild01, x: 267, y: 156}
+  - {map: gw_fild01, x: 229, y: 205}
+  - {map: gw_fild01, x: 192, y: 210}
+  - {map: gw_fild01, x: 153, y: 212}
+  - {map: gw_fild01, x: 121, y: 245}
+  - {map: gw_fild01, x: 86, y: 327}
+  - {map: gw_fild01, x: 126, y: 356}
+  - {map: gw_fild01, x: 175, y: 339}
+  - {map: gw_fild01, x: 192, y: 361}
+  - {map: gw_fild01, x: 232, y: 319}
+  - {map: gw_fild01, x: 257, y: 297}
+  - {map: gw_fild01, x: 249, y: 245}
+  - {map: gw_fild01, x: 303, y: 276}
+  - {map: gw_fild01, x: 325, y: 254}
+  - {map: gw_fild01, x: 335, y: 241}
+  - {map: gw_fild01, x: 308, y: 318}
+  in_turn: true
+  nearest_town: wolfvill
+  silent: 13
+  fight_back: true
+  well_pct: 70
+  needs_room: {slots: 4}
+  retry: 80
+  source: quests_18.txt:9803-9870
+- when: {no_quest: true}
+  do: talk
+  npc: {map: wolfvill, x: 202, y: 166}
+  nearest_town: wolfvill
+  needs_room: {slots: 1}
+  answers:
+  - {zh: 去檢查陷阱, en: Go investigate the trap}
+  - {zh: 收下, en: Accept}
+  next: {quest: 8690}
+  source: quests_18.txt:9601

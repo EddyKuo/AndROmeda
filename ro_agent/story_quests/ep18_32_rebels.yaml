@@ -1,0 +1,25 @@
+# EP18 的第六段：在灰狼村的倉庫抓到走私武器的人，接著約在拉赫發信號。全部是對話。
+name: 反叛軍
+chapter: EP18 祈禱的方向
+after: 武器的來源
+levels: [170, 275]
+script: npc/re/quests/quests_18.txt
+quest_ids: [17517, 17518, 17519]
+exp: [18252408, 2000000]
+never_sell: [400127]
+steps:
+- when: {quest: 17517}
+  do: talk
+  npc: {name: 好東西, map: wolfvill, x: 131, y: 257}
+  nearest_town: wolfvill
+  next: {quest: 17518}
+  source: quests_18.txt:4574
+- when: {quest: 17518}
+  do: talk
+  npc: {name: 拉馬庫斯, map: wolfvill, x: 131, y: 252, comes_out: [146, 148]}
+  nearest_town: wolfvill
+  needs_room: {slots: 1}
+  answers:
+  - {zh: 就這樣放著不管好嗎……？, en: "Can we leave it as it is...?"}
+  next: {order: 99}
+  source: quests_18.txt:4742

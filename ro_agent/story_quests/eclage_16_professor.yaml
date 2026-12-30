@@ -1,0 +1,159 @@
+# 守護精靈之塔頂樓的智者楓找回記憶，Base 120，110 萬／70 萬經驗和 1 枚史波浪壯麗硬幣。只能做一次。
+# 要打的是花瓣怪蟲（星星香菇 20 個，後面再 10 個）和塔 1 樓的藍色阿莉恩特 15 隻，其他都是在塔裡走動和說話。
+# ep14_2_profe 是伺服器的變數；任務編號一次只有一個，看任務視窗就知道做到哪裡。五面牆的筆記（1218–1222）一讀完就算完成，視窗裡看不到。
+chapter: 埃克拉珠
+name: 智者楓的記憶
+levels: [120, 275]
+script: npc/re/quests/quests_eclage.txt
+quest_ids: [1214, 1215, 1216, 1217, 1223, 1224, 1225, 1226, 1227, 1228]
+exp: [1100000, 700000]
+never_sell: [6542]
+reward: [{item: 6081, count: 1}]
+finished:
+- {zh: 非常感謝你幫我回想, en: Thanks a lot for helping me remember}
+steps:
+- when: {quest: 1228}
+  do: talk
+  fight_back: true
+  npc: &worm {name: 智者助理, map: ecl_tdun04, x: 26, y: 39, on_foot_from: [ecl_tdun03, ecl_tdun04]}
+  nearest_town: ecl_tdun03
+  needs_room: {slots: 4, weight: 140}
+  gives: [{item: 6081, count: 1}]
+  next: {order: 99}
+  source: quests_eclage.txt:12370-12390
+- when: {quest: 1227, has: {6542: 10}}
+  do: talk
+  fight_back: true
+  npc: &no30 {name: 日記青蛙30號, map: ecl_fild01, x: 173, y: 95}
+  nearest_town: ecl_fild01
+  takes: [{item: 6542, count: 10}]
+  next: {quest: 1228}
+  source: quests_eclage.txt:12833-12868
+- when: {quest: 1227}
+  do: gather
+  items:
+  - item: 6542  # 星星香菇
+    count: 10
+    from: &petal
+    - {monster: 2364, map: ecl_fild01, amount: 73, chance_pct: 30}
+- when: {quest: 1226}
+  do: talk
+  fight_back: true
+  npc: *no30
+  nearest_town: ecl_fild01
+  answers:
+  - {zh: 請冷靜一下，讓我聽聽日記吧。, en: Please calm down and let me hear the diary.}
+  - {zh: 我去幫你帶來。, en: "I'll bring them for you."}
+  next: {quest: 1227}
+  source: quests_eclage.txt:12804-12832
+- when: {quest: 1225, hunted: true}
+  do: talk
+  npc: &no6 {name: 日記青蛙6號, map: ecl_tdun01, x: 23, y: 79}
+  nearest_town: ecl_tdun01
+  fight_back: true
+  well_pct: 60
+  next: {quest: 1226}
+  source: quests_eclage.txt:12698-12729
+- when: {quest: 1225}
+  do: gather
+  items:
+  - {kill: 2367, quest: 1225, count: 15, from: [{map: ecl_tdun01}]}
+- when: {quest: 1224}
+  do: talk
+  npc: *no6
+  nearest_town: ecl_tdun01
+  fight_back: true
+  well_pct: 60
+  answers:
+  - {zh: 請冷靜一下，讓我聽聽日記吧。, en: Please calm down and let me hear the diary.}
+  - {zh: 我去除掉牠們。, en: "I'll get rid of them."}
+  next: {quest: 1225}
+  source: quests_eclage.txt:12666-12697
+- when: {quest: 1223}
+  do: talk
+  npc: {name: 日記青蛙3號, map: ecl_tdun03, x: 21, y: 69}
+  nearest_town: ecl_tdun03
+  fight_back: true
+  well_pct: 60
+  answers:
+  - {zh: 我想聽智者楓的日記。, en: "I want to listen to Professor Worm's diary."}
+  next: {quest: 1224}
+  source: quests_eclage.txt:12605-12633
+# 五面牆的筆記。走過去就會問；讀過的會問要不要再讀一次
+- when: {quest: 1217, order: 0}
+  do: talk
+  fight_back: true
+  retry: 5
+  stops:
+  - npc: {map: ecl_tdun04, x: 24, y: 31, touch: true}
+    nearest_town: ecl_tdun03
+    answers: &wall
+    - {zh: 讀讀看。, en: Read it.}
+    - {zh: 再讀一次。, en: Read it again.}
+  - npc: {map: ecl_tdun04, x: 35, y: 31, touch: true}
+    nearest_town: ecl_tdun03
+    answers: *wall
+  - npc: {map: ecl_tdun04, x: 39, y: 31, touch: true}
+    nearest_town: ecl_tdun03
+    answers: *wall
+  - npc: {map: ecl_tdun04, x: 39, y: 27, touch: true}
+    nearest_town: ecl_tdun03
+    answers: *wall
+  - npc: {map: ecl_tdun04, x: 28, y: 43, touch: true}
+    nearest_town: ecl_tdun03
+    answers: *wall
+  next: {quest: 1217, order: 1}
+  source: quests_eclage.txt:12448-12596
+- when: {quest: 1217, order: 1}
+  do: talk
+  fight_back: true
+  npc: *worm
+  nearest_town: ecl_tdun03
+  told:
+  - {zh: 請你去看看五面不同的牆, en: Please take a look at five different walls, order: 0}
+  next: {no_quest: true, order: 2}
+  source: quests_eclage.txt:12291-12309
+- when: {quest: 1216, has: {6542: 20}}
+  do: talk
+  fight_back: true
+  npc: *worm
+  nearest_town: ecl_tdun03
+  takes: [{item: 6542, count: 20}]
+  next: {quest: 1217, order: 0}
+  source: quests_eclage.txt:12262-12290
+- when: {quest: 1216}
+  do: gather
+  items:
+  - {item: 6542, count: 20, from: *petal}
+- when: {quest: 1215}
+  do: talk
+  fight_back: true
+  npc: *worm
+  nearest_town: ecl_tdun03
+  answers:
+  - {zh: 我去幫你帶回來。, en: "I'll bring them back for you."}
+  next: {quest: 1216}
+  source: quests_eclage.txt:12219-12258
+- when: {quest: 1214}  # 走到書架旁邊，五次有一次找到
+  do: talk
+  fight_back: true
+  npc: {map: ecl_tdun04, x: 21, y: 41, touch: true}
+  nearest_town: ecl_tdun03
+  retry: 40
+  next: {quest: 1215}
+  source: quests_eclage.txt:12402-12446
+- when: {no_quest: true}
+  do: talk
+  fight_back: true
+  npc: *worm
+  nearest_town: ecl_tdun03
+  needs_room: {slots: 4, weight: 140}
+  answers:
+  - {zh: 什麼要來了？, en: "What's coming?"}
+  - {zh: 是會說話的蟲耶！, en: "It's a talking worm!"}
+  - {zh: 我幹嘛要幫你！, en: "Why should I!"}
+  - {zh: 你再用力想想！, en: "Think harder!"}
+  - {zh: 拿給我看。, en: Show it to me.}
+  - {zh: 要我去找日記青蛙嗎？, en: "Should I find the Diary Frog?"}
+  next: {quest_any: [1214, 1223]}
+  source: quests_eclage.txt:12140-12207,12311-12360

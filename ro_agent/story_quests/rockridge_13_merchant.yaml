@@ -1,0 +1,33 @@
+# 異國商人收洛克理奇的特產，每天一次（凌晨 4 點重來）：5 個褐色披肩換 20,000／18,000 經驗和 2 枚硬幣。
+# 他收十種東西，每種 5 個；褐色披肩最好收，城外（rockrdg2）戴眼罩的草寇有 60 隻，掉率 25%。
+chapter: 洛克理奇岩嶺
+kind: daily
+name: 異國商人的特產收購
+levels: [100, 275]
+again: 12411
+script: npc/re/quests/quests_rockridge.txt
+quest_ids: [12410]
+exp: [20000, 18000]
+reward: [{item: 25250, count: 2}]
+steps:
+- when: {no_quest: true, lacks: {25283: 5}}
+  do: gather
+  items:
+  - item: 25283  # 褐色披肩
+    count: 5
+    from:
+    - {monster: 3738, map: rockrdg2, amount: 60, chance_pct: 25}
+- when: {no_quest: true, has: {25283: 5}}
+  do: talk
+  npc: {map: harboro1, x: 231, y: 254}
+  nearest_town: harboro1
+  needs_room: {slots: 1, weight: 100}
+  retry: 3
+  answers:
+  - {zh: 什麼樣的東西？, en: "What kinds of things?"}
+  - {zh: 沒什麼，你繼續說。, en: Nothing. Go on.}
+  - {zh: 褐色披肩, en: Brown Muffler}
+  takes: [{item: 25283, count: 5}]
+  gives: [{item: 25250, count: 2}]
+  next: {quest: 12411}
+  source: quests_rockridge.txt:3140-3229

@@ -1,0 +1,347 @@
+# 「飛空艇的秘密」：國際線船長裴陸是一隻馴鹿，問他飛空艇怎麼飛，他要人替他送信給國內線的船長杜陸。
+# 接著替甲板上的海倫跑腿，回艾音布羅克研究所打開資料室的鎖，最後向杜陸問出巴洛門特計畫。
+# 裴陸給 20,000 Base、1,000 Job 經驗，杜陸給 70,000、40,000。做過「詛咒的遺言」可以少跟凱西說一次。
+# 研究所門口照打兩句英文；資料室是三位數的密碼鎖，1 到 9 不重複，猜五次，每次會說幾個位置對、幾個數字對位置錯。
+# 搭一次飛空艇 1,200 Zeny。
+name: 飛空艇的秘密
+chapter: 艾音布羅克
+after: 詛咒的遺言
+levels: [110, 140]
+script: npc/quests/quests_airship.txt
+more_scripts: [npc/quests/quests_ein.txt, npc/airports/hugel.txt, npc/airports/izlude.txt, npc/re/airports/izlude.txt, npc/warps/other/airplane.txt]
+quest_ids: [8032, 8033, 8034, 8035, 8036, 8037, 8038, 8039, 8040, 8041, 8042, 8043]
+exp: [70000, 40000]
+reward: []
+zeny: 30000
+never_sell: [576, 7340]
+finished:
+- {zh: 我會忙於船長的職務, en: "I'll be quite busy with my"}
+steps:
+# 第一段：國際線的船長裴陸。問兩次他才肯說。
+- when: {no_quest: true, order: 0, region: {map: airplane_01, x: [225, 250], y: [145, 175]}}
+  do: talk
+  npc: {map: airplane_01, x: 238, y: 154}
+  answers:
+  - {zh: 這艘飛空艇是怎麼飛的？, en: "How does this Airship fly?"}
+  next: {order: 1}
+  source: quests_airship.txt:2050-2060
+- when: {no_quest: true, order: 1, region: {map: airplane_01, x: [225, 250], y: [145, 175]}}
+  do: talk
+  npc: {map: airplane_01, x: 238, y: 154}
+  answers:
+  - {zh: 這艘飛空艇是怎麼飛的？, en: "How does this Airship fly?"}
+  - {zh: 是的，我真的很想知道！, en: "Yes, I really want to know!"}
+  - {zh: 好啊。, en: "Sure."}
+  next: {quest: 8032}
+  source: quests_airship.txt:1862-1944
+- when: {no_quest: true, order: [0, 1], region: {map: airplane_01, x: [20, 110], y: [40, 100]}}
+  do: warp
+  npc: {map: airplane_01, x: 87, y: 67, touch: true}
+  back: [91, 67]
+  source: npc/warps/other/airplane.txt:68
+- when: {no_quest: true, order: [0, 1], map: airplane_01}
+  do: warp
+  npc: {map: airplane_01, x: 208, y: 53, touch: true}
+  back: [214, 54]
+  source: npc/warps/other/airplane.txt:69
+- when: {no_quest: true, order: [0, 1]}
+  do: talk
+  npc: {map: izlude, x: 202, y: 75}
+  nearest_town: izlude
+  cost: 1200
+  answers:
+  - {zh: 搭乘前往朱諾／拉赫的飛空艇。, en: "Board the Airship to Juno/Rachel."}
+  - {zh: 是, en: "Yes"}
+  next: {map: airplane_01}
+  source: npc/airports/izlude.txt:15-52
+# 國內線的船長杜陸是他弟弟。
+- when: {quest: 8032, region: {map: airplane, x: [225, 250], y: [145, 175]}}
+  do: talk
+  npc: {map: airplane, x: 236, y: 163}
+  answers:
+  - {zh: 把裴陸的信交給他。, en: "Give him Tarlock's Letter."}
+  next: {quest: 8033}
+  source: quests_airship.txt:2367-2426
+- when: {quest: 8032, region: {map: airplane, x: [20, 110], y: [40, 100]}}
+  do: warp
+  npc: {map: airplane, x: 87, y: 67, touch: true}
+  back: [91, 67]
+  source: npc/warps/other/airplane.txt:68
+- when: {quest: 8032, map: airplane}
+  do: warp
+  npc: {map: airplane, x: 208, y: 53, touch: true}
+  back: [214, 54]
+  source: npc/warps/other/airplane.txt:69
+- when: {quest: 8032}
+  do: talk
+  npc: {map: hugel, x: 178, y: 142, touch: true}
+  nearest_town: hugel
+  cost: 1200
+  answers:
+  - {zh: 是, en: "Yes"}
+  next: {map: airplane}
+  source: npc/airports/hugel.txt:15-40
+- when: {quest: 8033, has: {7340: 2, 576: 2}, region: {map: airplane, x: [225, 250], y: [145, 175]}}
+  do: talk
+  npc: {map: airplane, x: 236, y: 163}
+  answers:
+  - {zh: 這些是我找到的物品。, en: "Here are the items I've found."}
+  next: {quest: 8034}
+  source: quests_airship.txt:2427-2450
+- when: {quest: 8033, has: {7340: 2, 576: 2}, region: {map: airplane, x: [20, 110], y: [40, 100]}}
+  do: warp
+  npc: {map: airplane, x: 87, y: 67, touch: true}
+  back: [91, 67]
+  source: npc/warps/other/airplane.txt:68
+- when: {quest: 8033, has: {7340: 2, 576: 2}, map: airplane}
+  do: warp
+  npc: {map: airplane, x: 208, y: 53, touch: true}
+  back: [214, 54]
+  source: npc/warps/other/airplane.txt:69
+- when: {quest: 8033, has: {7340: 2, 576: 2}}
+  do: talk
+  npc: {map: hugel, x: 178, y: 142, touch: true}
+  nearest_town: hugel
+  cost: 1200
+  answers:
+  - {zh: 是, en: "Yes"}
+  next: {map: airplane}
+  source: npc/airports/hugel.txt:15-40
+# 兩樣都是拉赫神殿地下的怪掉的，機率各 15%。
+- when: {quest: 8033}
+  do: gather
+  items:
+  - {item: 7340, count: 2, from: [{monster: 1773, map: ra_san03}, {monster: 1774, map: ra_san03}, {monster: 1632, map: ra_san03}]}
+  - {item: 576, count: 2, from: [{monster: 1633, map: ra_san02}]}
+- when: {quest: 8034, region: {map: airplane_01, x: [225, 250], y: [145, 175]}}
+  do: talk
+  npc: {map: airplane_01, x: 238, y: 154}
+  answers:
+  - {zh: 我把信交給杜陸船長了。, en: "I handed the letter to Captain Ferlock."}
+  next: {quest: 8035}
+  source: quests_airship.txt:1945-1953
+- when: {quest: 8035, order: [0, 1], region: {map: airplane_01, x: [225, 250], y: [145, 175]}}
+  do: talk
+  npc: {map: airplane_01, x: 238, y: 154}
+  answers:
+  - {zh: 信你看完了嗎？, en: "You finished reading the letter?"}
+  next: {order: 2}
+  source: quests_airship.txt:1954-1964
+- when: {quest: 8035, order: 2, region: {map: airplane_01, x: [225, 250], y: [145, 175]}}
+  do: talk
+  npc: {map: airplane_01, x: 238, y: 154}
+  answers:
+  - {zh: 已經看完了嗎？, en: "Already finished reading?"}
+  - {zh: 嗯？就這樣？沒別的了？, en: "Um? Only that? There's no more?"}
+  - {zh: 咦？盧恩機關是什麼？, en: "Uh? What's a Rune Mechanism?"}
+  next: {no_quest: true, order: 3}
+  source: quests_airship.txt:1965-2040
+- when: {quest_any: [8034, 8035], region: {map: airplane_01, x: [20, 110], y: [40, 100]}}
+  do: warp
+  npc: {map: airplane_01, x: 87, y: 67, touch: true}
+  back: [91, 67]
+  source: npc/warps/other/airplane.txt:68
+- when: {quest_any: [8034, 8035], map: airplane_01}
+  do: warp
+  npc: {map: airplane_01, x: 208, y: 53, touch: true}
+  back: [214, 54]
+  source: npc/warps/other/airplane.txt:69
+- when: {quest_any: [8034, 8035]}
+  do: talk
+  npc: {map: izlude, x: 202, y: 75}
+  nearest_town: izlude
+  cost: 1200
+  answers:
+  - {zh: 搭乘前往朱諾／拉赫的飛空艇。, en: "Board the Airship to Juno/Rachel."}
+  - {zh: 是, en: "Yes"}
+  next: {map: airplane_01}
+  source: npc/airports/izlude.txt:15-52
+# 第二段：甲板上掃地的海倫。
+- when: {no_quest: true, order: 3, region: {map: airplane, x: [190, 256], y: [20, 80]}}
+  do: talk
+  npc: {map: airplane, x: 236, y: 63}
+  answers:
+  - {zh: 我不是乘客。, en: "I'm not a passenger."}
+  - {zh: 凱西？, en: "Kaci?"}
+  next: {order: 4}
+  source: quests_airship.txt:2479-2552
+- when: {no_quest: true, order: 4, region: {map: airplane, x: [190, 256], y: [20, 80]}}
+  do: talk
+  npc: {map: airplane, x: 236, y: 63}
+  answers:
+  - {zh: 什麼事？, en: "What is it?"}
+  next: {quest: 8036}
+  source: quests_airship.txt:2553-2606
+- when: {no_quest: true, order: [3, 4], region: {map: airplane, x: [225, 250], y: [145, 175]}}
+  do: warp
+  npc: {map: airplane, x: 245, y: 160, touch: true}
+  back: [239, 160]
+  source: npc/warps/other/airplane.txt:70
+- when: {no_quest: true, order: [3, 4], region: {map: airplane, x: [20, 110], y: [40, 100]}}
+  do: warp
+  npc: {map: airplane, x: 87, y: 67, touch: true}
+  back: [91, 67]
+  source: npc/warps/other/airplane.txt:68
+- when: {no_quest: true, order: [3, 4]}
+  do: talk
+  npc: {map: hugel, x: 178, y: 142, touch: true}
+  nearest_town: hugel
+  cost: 1200
+  answers:
+  - {zh: 是, en: "Yes"}
+  next: {map: airplane}
+  source: npc/airports/hugel.txt:15-40
+- when: {quest: 8036, region: {map: airplane, x: [20, 110], y: [40, 100]}}
+  do: talk
+  npc: {map: airplane, x: 33, y: 69}
+  answers:
+  - {zh: 把海倫的信交給她。, en: "Give her the letter from Hallen."}
+  next: {quest: 8037}
+  source: quests_airship.txt:2955-2977
+# 三個問題都問過才會放人走。
+- when: {quest: 8037, region: {map: airplane, x: [20, 110], y: [40, 100]}}
+  do: talk
+  npc: {map: airplane, x: 33, y: 69}
+  answers:
+  - {zh: 問關於海倫的事, en: "Ask about Hallen", times: 1}
+  - {zh: 問關於馬旺的事, en: "Ask about Mawong", times: 1}
+  - {zh: 問關於飛空艇的事, en: "Ask about the Airship"}
+  next: {quest: 8038}
+  source: quests_airship.txt:2978-3081
+- when: {quest: 8041, region: {map: airplane, x: [20, 110], y: [40, 100]}}
+  do: talk
+  npc: {map: airplane, x: 33, y: 69}
+  answers:
+  - {zh: 那邊那個醉漢是誰？, en: "Who's that drunk over there?"}
+  next: {quest: 8042}
+  source: quests_airship.txt:3082-3125
+- when: {quest_any: [8036, 8037, 8041], region: {map: airplane, x: [190, 256], y: [20, 80]}}
+  do: warp
+  npc: {map: airplane, x: 254, y: 54, touch: true}
+  back: [250, 54]
+  source: npc/warps/other/airplane.txt:67
+- when: {quest_any: [8036, 8037, 8041]}
+  do: talk
+  npc: {map: hugel, x: 178, y: 142, touch: true}
+  nearest_town: hugel
+  cost: 1200
+  answers:
+  - {zh: 是, en: "Yes"}
+  next: {map: airplane}
+  source: npc/airports/hugel.txt:15-40
+- when: {quest: 8038, region: {map: airplane, x: [190, 256], y: [20, 80]}}
+  do: talk
+  npc: {map: airplane, x: 236, y: 63}
+  answers:
+  - {zh: 完全不覺得。人不為己，天誅地滅！, en: "Not at all. Every man for himself!"}
+  next: {quest: 8039}
+  source: quests_airship.txt:2629-2680
+- when: {quest: 8039, order: [0, 1, 2, 3, 4], region: {map: airplane, x: [190, 256], y: [20, 80]}}
+  do: talk
+  npc: {map: airplane, x: 236, y: 63}
+  answers:
+  - {zh: 賢者巴洛門特？, en: "Sage Varmunt?"}
+  next: {order: 5}
+  source: quests_airship.txt:2681-2744
+- when: {quest: 8039, order: 5, region: {map: airplane, x: [190, 256], y: [20, 80]}}
+  do: talk
+  npc: {map: airplane, x: 236, y: 63}
+  answers:
+  - {zh: 嗯，算是吧。, en: "Umm, yeah, kind of."}
+  - {zh: 其實還有另一個動力來源。, en: "Actually, there's another power source."}
+  next: {quest: 8040}
+  source: quests_airship.txt:2745-2794
+- when: {quest: 8040, region: {map: airplane, x: [190, 256], y: [20, 80]}}
+  do: talk
+  npc: {map: airplane, x: 236, y: 63}
+  next: {quest: 8042}
+  source: quests_airship.txt:2812-2868
+- when: {quest_any: [8038, 8039, 8040], region: {map: airplane, x: [225, 250], y: [145, 175]}}
+  do: warp
+  npc: {map: airplane, x: 245, y: 160, touch: true}
+  back: [239, 160]
+  source: npc/warps/other/airplane.txt:70
+- when: {quest_any: [8038, 8039, 8040], region: {map: airplane, x: [20, 110], y: [40, 100]}}
+  do: warp
+  npc: {map: airplane, x: 87, y: 67, touch: true}
+  back: [91, 67]
+  source: npc/warps/other/airplane.txt:68
+- when: {quest_any: [8038, 8039, 8040]}
+  do: talk
+  npc: {map: hugel, x: 178, y: 142, touch: true}
+  nearest_town: hugel
+  cost: 1200
+  answers:
+  - {zh: 是, en: "Yes"}
+  next: {map: airplane}
+  source: npc/airports/hugel.txt:15-40
+# 回研究所：先踩到密碼檢查器，再開資料室的鎖。
+- when: {quest: 8042, order: [0, 1, 2, 3, 4, 5], region: {map: ein_in01, x: [235, 300], y: [5, 60]}}
+  do: talk
+  npc: {map: ein_in01, x: 264, y: 17, touch: true}
+  next: {order: 6}
+  source: quests_airship.txt:3151-3170
+- when: {quest: 8042, order: 6, region: {map: ein_in01, x: [235, 300], y: [5, 60]}}
+  do: talk
+  npc: {map: ein_in01, x: 261, y: 35, touch: true}
+  retry: 8
+  inputs:
+  - {kind: number, guess: true}
+  next: {quest: 8043}
+  source: quests_airship.txt:3187-3354
+- when: {quest: 8042}
+  do: talk
+  npc: {map: einbroch, x: 51, y: 52, touch: true}
+  nearest_town: einbroch
+  retry: 6
+  answers:
+  - {zh: 確認身分。, en: Identify.}
+  inputs:
+  - {kind: text, value: "burrdingdingdilidingdingphoohudaambandoorabambarambambamburanbamding", ask: "burrdingdingdilidingdingphoohudaambandoorabambarambambamburanbamding", ask_en: "burrdingdingdilidingdingphoohudaambandoorabambarambambamburanbamding"}
+  - {kind: text, value: "burapaphurarlandreamduranbatuhiwooikabamturubamdingding", ask: "burapaphurarlandreamduranbatuhiwooikabamturubamdingding", ask_en: "burapaphurarlandreamduranbatuhiwooikabamturubamdingding"}
+  - {kind: text, value: "...silence. quiet benevolence... soul mate... wonder. enigma... cloud.", ask: "...silence. quiet benevolence... soul mate... wonder. enigma... cloud.", ask_en: "...silence. quiet benevolence... soul mate... wonder. enigma... cloud."}
+  - {kind: text, value: "opeN,Open!op3n.openOpen0p3nOpEn0pen`open'0Pen open?open!111OPENSESAME", ask: "opeN,Open!op3n.openOpen0p3nOpEn0pen`open'0Pen open?open!111OPENSESAME", ask_en: "opeN,Open!op3n.openOpen0p3nOpEn0pen`open'0Pen open?open!111OPENSESAME"}
+  - {kind: text, value: "Coboman no chikara-yumei na chikara-daiookii na chikara da ze! COBO ON", ask: "Coboman no chikara-yumei na chikara-daiookii na chikara da ze! COBO ON", ask_en: "Coboman no chikara-yumei na chikara-daiookii na chikara da ze! COBO ON"}
+  - {kind: text, value: "hfjdkeldjsieldjshfjdjeiskdlefvbd", ask: "hfjdkeldjsieldjshfjdjeiskdlefvbd", ask_en: "hfjdkeldjsieldjshfjdjeiskdlefvbd"}
+  - {kind: text, value: "belief love luck grimace sweat rush folktale rodimus optimus bumblebee", ask: "belief love luck grimace sweat rush folktale rodimus optimus bumblebee", ask_en: "belief love luck grimace sweat rush folktale rodimus optimus bumblebee"}
+  - {kind: text, value: "LiGhTsPeEd RiGhT SPEed LeFT TURn RiGhT BuRn OrIGInAL GaNgSteR SmACk", ask: "LiGhTsPeEd RiGhT SPEed LeFT TURn RiGhT BuRn OrIGInAL GaNgSteR SmACk", ask_en: "LiGhTsPeEd RiGhT SPEed LeFT TURn RiGhT BuRn OrIGInAL GaNgSteR SmACk"}
+  - {kind: text, value: "By the power of p-po-poi-po-poi-poin-poing GOD-POING. I NEVER LOSE!", ask: "GOD-POING. I NEVER LOSE!", ask_en: "GOD-POING. I NEVER LOSE!"}
+  - {kind: text, value: "uNflAPPaBLe LoVaBLe SeCreTs AnD BoWLiNg aGaINST tHe KarMA of YoUtH", ask: "uNflAPPaBLe LoVaBLe SeCreTs AnD BoWLiNg aGaINST tHe KarMA of YoUtH", ask_en: "uNflAPPaBLe LoVaBLe SeCreTs AnD BoWLiNg aGaINST tHe KarMA of YoUtH"}
+  - {kind: text, value: "You give me no choice. I guess it's time for me to reveal my secret...", ask: "You give me no choice. I guess it's time for me to reveal my secret...", ask_en: "You give me no choice. I guess it's time for me to reveal my secret..."}
+  - {kind: text, value: "fReeDoM eCstAcy JoUrnaLiSm ArMpIt DisCoverY hEaDaChE MoonbeAmS jUsTiCE", ask: "fReeDoM eCstAcy JoUrnaLiSm ArMpIt DisCoverY hEaDaChE MoonbeAmS jUsTiCE", ask_en: "fReeDoM eCstAcy JoUrnaLiSm ArMpIt DisCoverY hEaDaChE MoonbeAmS jUsTiCE"}
+  - {kind: text, value: "I'm the King of All Weirdos! Now you know of my true power. Obey~!", ask: "I'm the King of All Weirdos! Now you know of my true power. Obey~!", ask_en: "I'm the King of All Weirdos! Now you know of my true power. Obey~!"}
+  next: {map: ein_in01}
+  source: quests_ein.txt:5682-5810
+- when: {quest: 8043, order: [0, 1, 2, 3, 4, 5, 6], region: {map: airplane, x: [225, 250], y: [145, 175]}}
+  do: talk
+  npc: {map: airplane, x: 236, y: 163}
+  answers:
+  - {zh: 嗯，我有個需要幫忙的人……, en: "Well, there's someone I need to help..."}
+  - {zh: 我答應你……, en: "I promise..."}
+  - {zh: 等等，巴洛門特計畫是什麼？, en: "Wait, what's the Varmunt Project?"}
+  next: {order: 7}
+  source: quests_airship.txt:2142-2252
+- when: {quest: 8043, order: 7, region: {map: airplane, x: [225, 250], y: [145, 175]}}
+  do: talk
+  npc: {map: airplane, x: 236, y: 163}
+  next: {no_quest: true, order: 99}
+  source: quests_airship.txt:2254-2338
+- when: {quest: 8043, region: {map: airplane, x: [20, 110], y: [40, 100]}}
+  do: warp
+  npc: {map: airplane, x: 87, y: 67, touch: true}
+  back: [91, 67]
+  source: npc/warps/other/airplane.txt:68
+- when: {quest: 8043, map: airplane}
+  do: warp
+  npc: {map: airplane, x: 208, y: 53, touch: true}
+  back: [214, 54]
+  source: npc/warps/other/airplane.txt:69
+- when: {quest: 8043}
+  do: talk
+  npc: {map: hugel, x: 178, y: 142, touch: true}
+  nearest_town: hugel
+  cost: 1200
+  answers:
+  - {zh: 是, en: "Yes"}
+  next: {map: airplane}
+  source: npc/airports/hugel.txt:15-40

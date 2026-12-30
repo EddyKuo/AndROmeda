@@ -31,12 +31,13 @@ from ro_agent.config import (
     ladder,
     maps,
     one_map,
+    own_styles,
     routes,
     shortcuts,
 )
 from ro_agent.config.check import check
 from ro_agent.config.merge import Layer, Rank, goes_with_leader, merge_layers
-from ro_agent.config.models import ConfigFile, EncounterFile, JobChange, JobFile, Settings
+from ro_agent.config.models import ConfigFile, EncounterFile, JobChange, JobFile, OwnStyle, Settings
 from ro_agent.config.plan_name import PlanName, plan_of
 from ro_agent.config.profile import Catalog, ConfigError, LoadedProfile, NameTable, Problem, Resolved
 from ro_agent.config.resolver import (
@@ -296,11 +297,15 @@ class _Load:
         # (root folder, how its files are called), searched in this order for an include.
         self.roots: list[tuple[Path, str]] = []
         self.step = StepLayers(loader.preset_dir, parts, self.home_of, self.problems, self.warnings)
+        self.styles = own_styles.Written()
+        # The names in the chapter of ``styles`` that is in use, for what has still to be looked up in the game.
+        self.own_names: list[PlacedName] = []
 
     def run(self) -> LoadedProfile:
         self.read_control_files()
         if not self.files:
             self.fail_if_problems()
+        self.read_own_style()
         self.read_step()
         self.read_includes()
         table, version = self.resolve_names()
@@ -322,9 +327,13 @@ class _Load:
         profile = replace(profile, exp_quests=self.exp_quests_of(profile), skill_quests=self.lessons_of(profile))
         profile = replace(profile, gear_goals=self.gear_goals_of(profile))
         profile = replace(profile, eden_quests=self.chains_of(profile))
+        profile = self.with_stories(profile)
         problems, warnings = cross_check(profile, job_quests.read_by_hand(self.loader.preset_dir))
         self.problems += problems
         self.fail_if_problems()
+        if self.step.own is not None:
+            profile = replace(profile, own=tuple(dict.fromkeys(self.step.own.told)))
+            warnings = [*warnings, *pending_warnings(self.own_names, self.step.own.names)]
         warnings = [*self.warnings, *warnings, *pending_warnings(used, names)]
         return denied.without(replace(profile, warnings=tuple(warnings)), self.denied)
 
@@ -421,6 +430,48 @@ class _Load:
             known = "、".join((*self.loader.plans(), *self.loader.careers())) or "（沒有）"
             self.problems.append(Problem(f"找不到方案「{name}」，可以用的有：{known}"))
         return None
+
+    def read_own_style(self) -> None:
+        """The chapter of ``styles`` that ``build`` means. Its names are looked up apart: the others are for ways to
+        fight that are not in use, and may be hundreds."""
+        if self.problems or not self.styles.chapters:
+            return
+        presets, jobs = self.loader.preset_dir, builds.read(self.loader.preset_dir)
+        roots = [file.root for file in self.files if file.section == "config"]
+        word = own_styles.last_word(roots, "build")
+        build = str(plain(word) or "") if word is not None else ""
+        last = job_names.ids(own_styles.last_job(own_styles.last_word(roots, "job_change")))
+        name = own_styles.choose(self.styles, build, last, jobs)
+        known = {word.casefold() for job in jobs for style in job.styles for word in (style.name, style.key)}
+        for other, (entry, _, _) in self.styles.chapters.items():
+            if other != name and other.strip().casefold() not in known:
+                text = f"「{other}」不是內建的流派，build 也沒有寫它，這一章不會用"
+                self.warnings.append(Problem(text, entry.at, f"config.styles.{other}"))
+        if name is None:
+            return
+        entry, path, label = self.styles.chapters[name]
+        assert isinstance(entry.value, Map)
+        file = _File(label, Rank.PROFILE, "config", OwnStyle, entry.value, path)
+        file.names = self.own_names = names_of(OwnStyle, entry.value, "config", own_styles.KEY, name)
+        try:
+            table, version = look_up(self.loader.catalog, [(p.use.domain, p.use.ref) for p in file.names])
+        except CatalogChanged:
+            self.problems.append(Problem("名稱目錄在核對途中換了版本，請再試一次"))
+            return
+        ours = own_styles.spoken(presets)
+        for placed in file.names:
+            key = (placed.use.domain, placed.use.ref)
+            if key not in ours and (problem := problem_of(placed, table[key])):
+                self.problems.append(problem)
+        self.refuse_lost_numbers(file, table)
+        names, warnings = NameTable(table, version), self.warnings
+        own = own_styles.OwnWay(
+            name, entry.value, names, presets, last, self.problems, warnings, has_build=bool(build.strip())
+        )
+        if own.build.strip().casefold() not in known:
+            text = f"「{own.build}」不是內建的流派，要多寫一行 like，說它照哪個內建流派打，例如 like: 弓箭"
+            self.problems.append(Problem(text, entry.at, f"config.styles.{name}"))
+        self.step.own = own
 
     def read_step(self) -> None:
         self.step.layers = self.layers()
@@ -524,6 +575,8 @@ class _Load:
         if section == "items":
             shortcuts.write_out_words(tree)
         if section == "config":
+            self.styles.take(tree, real, label)
+            tree = without(tree, own_styles.KEY)
             shortcuts.write_out_kill_steal(tree)
             auto_use.tidy(tree)
         file = _File(label, rank, section, model, tree, real)
@@ -657,7 +710,11 @@ class _Load:
         jobs = builds.read(self.loader.preset_dir)
         changes = profile.settings.config.job_change
         last = job_names.ids(changes[-1].to) if changes else ()
-        found, known = builds.pick(jobs, wanted := profile.settings.config.build, last)
+        own = self.step.own
+        wanted = own.build if own is not None and own.has_build else profile.settings.config.build
+        found, known = builds.pick(jobs, wanted, last)
+        if own is not None:
+            found = own.with_points(found, jobs)
         if self.step.party is not None and builds.is_auto(wanted):
             found |= builds.for_party(jobs, last, roles.HELPERS)
         if known and (other := builds.without_style(jobs, wanted, last)) is not None:
@@ -727,6 +784,41 @@ class _Load:
             if quest.chain is not None and kinds[quest.chain.kind] and name not in eden.never
         }
 
+    def with_stories(self, profile: LoadedProfile) -> LoadedProfile:
+        """The pieces of the chapters that the player wants, and of others what has to be done before them; and those
+        that he has done himself."""
+        rule, known = profile.settings.config.story_quests, job_quests.read_stories(self.loader.preset_dir)
+        titles: dict[str, set[str]] = {}
+        after = {name: quest.chain.after for name, quest in known.items() if quest.chain is not None}
+        for name, quest in known.items():
+            titles.setdefault(quest.chain.chapter if quest.chain is not None else "", set()).add(name)
+
+        def named(option: str, words: list[str], *, chapters: bool = False) -> set[str]:
+            found: set[str] = set()
+            for word in words:
+                if word not in titles and (chapters or word not in known):
+                    kind = "這一章" if chapters else "這一章或這一段"
+                    text = f"劇情任務沒有「{word}」{kind}，名稱看「範本」的「劇情任務.txt」"
+                    at, path = profile.where("config", "story_quests"), f"config.story_quests.{option}"
+                    self.problems.append(Problem(text, at, path))
+                found |= titles.get(word, {word})
+            return found
+
+        def with_those_before(names: set[str]) -> set[str]:
+            found, todo = set(names), [*names]
+            while todo:
+                new = {*after.get(todo.pop(), ())} - found
+                found |= new
+                todo += new
+            return found
+
+        never, done = named("never", rule.never), with_those_before(named("done", rule.done))
+        wanted = with_those_before(named("chapters", rule.chapters, chapters=True)) if rule.chapters else {*known}
+        if rule.errands == "off":
+            never |= {name for name, quest in known.items() if quest.chain is not None and quest.chain.repeats}
+        found = {name: quest for name, quest in known.items() if name in wanted - never} if rule.enabled else {}
+        return replace(profile, story_quests=found, stories_done=frozenset(done))
+
     def gear_goals_of(self, profile: LoadedProfile) -> gear_goals.GearGoals:
         """The lists of the careers that the plan may lead to. Which job we have is known only in the game."""
         care, entries = profile.settings.items.gear, profile.settings.config.job_change
@@ -735,6 +827,8 @@ class _Load:
         known = gear_goals.read(self.loader.preset_dir)
         last = job_tree.find(entries[-1].to) if entries else None
         ours = {name for name, career in known.careers.items() if last is None or last.ids & career.ids}
+        if self.step.own is not None:
+            known = self.step.own.with_gear(known, ours, self.towns)
         return known.only(ours) if ours else gear_goals.GearGoals()
 
     def lessons_of(self, profile: LoadedProfile) -> dict[str, job_quests.JobQuest]:
@@ -751,7 +845,7 @@ class _Load:
     def training_of(self, profile: LoadedProfile) -> routes.Training | None:
         if not self.step.route:
             return None
-        known = routes.read(self.loader.preset_dir)
+        known = self.step.known
         if not self.step.choices and not self.step.aim and not routes.is_known(known, self.step.route):
             names = "、".join(dict.fromkeys(route.name for route in known))
             text = (
@@ -772,8 +866,9 @@ class _Load:
             ways, grounds = routes.pick(known, builds.AUTO[0], styles), maps.read(self.loader.preset_dir)
             plan, leads = self.name or DEFAULT_NAME, self.step.party is not None
             asides = partial(routes.asides, known)
-            ladders = ladder.read(self.loader.preset_dir)
-            return one_map.training(plan, self.step.stage, self.step.aim, ways, grounds, ladders, asides, leads=leads)
+            return one_map.training(
+                plan, self.step.stage, self.step.aim, ways, grounds, self.step.ladders, asides, leads=leads
+            )
         alone, leading = self.step.route, None
         if self.step.party is not None:
             leading = routes.pick(known, routes.PARTY[0], styles)

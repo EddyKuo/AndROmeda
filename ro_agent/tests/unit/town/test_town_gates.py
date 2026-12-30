@@ -33,6 +33,10 @@ DOOR, FRIEND = (150, 100), (170, 100)
         ("TUR_D04_I", "tur_d04_i", None),
         (None, "ice_d03_i", "ice_d03_i"),
         ("prontera", "gef_d01_i", "gef_d01_i"),
+        # One behind the other: the village of the grey wolves, their wood, the lower maze.
+        ("prontera", "oz_dun02", "gw_fild01"),
+        ("gw_fild01", "oz_dun02", "oz_dun01"),
+        ("gw_fild01", "gw_fild02", "gw_fild02"),
     ],
 )
 def test_the_next_gate(here: str | None, goal: str, gate: str | None) -> None:
@@ -180,6 +184,37 @@ def test_the_last_steps_to_a_gate_are_walked_when_the_navigation_stops_short() -
         step = travel.go(s, door, 0, "gate", "", None)
         assert isinstance(step, Intent) and step.kind is ActionKind.MOVE_TO and dict(step.args) == {"x": 150, "y": 100}
     assert isinstance(travel.go(s, door, 0, "gate", "", None), Halt)
+
+
+def test_whoever_was_there_and_was_led_away_by_a_fight_goes_there_again() -> None:
+    """Seen live: at a machine in the bunker of Verus a mob came, 16 cells back we were done with it, and the piece of
+    the story was put off, for the navigation had said that we were there."""
+
+    def back_in_the_room(world: TownWorld) -> None:
+        world.enter(TOWN, (150, 118), expected=True)
+
+    memory, plan, door = Memory(), demo_profile(), Place(TOWN, DOOR)
+    frame = Town(back_in_the_room, profile=plan).world.frame(1)
+    s = Situation(PlanContext(frame, plan, (), Mode.ACTIVE), memory, (), None, True)
+    town = memory.town
+    town.arrived, town.where, town.moved_ms = door, (TOWN, (150, 118)), s.now - 5_000
+    town.ended = (150, 118)
+    assert isinstance(travel.go(s, door, 0, "gate", "", None), Halt), "the navigation ended far from it"
+    town.ended = (151, 101)
+    again = travel.go(s, door, 0, "gate", "", None)
+    assert isinstance(again, Intent) and again.kind is ActionKind.NAVIGATE
+
+
+@pytest.mark.parametrize(("why", "tries"), [("走不到：找不到路線", 3), ("卡住了，走不過去：卡住走不動", 10)])
+def test_whoever_is_held_on_the_way_tries_longer_than_where_there_is_none(why: str, tries: int) -> None:
+    """Seen live: two people met in a corridor of the palace, and for 75 seconds nobody could take a step."""
+    memory, plan = Memory(), demo_profile()
+    s = Situation(PlanContext(Town(profile=plan).world.frame(1), plan, (), Mode.ACTIVE), memory, (), None, True)
+    for tried in range(tries):
+        memory.town.failures[ActionKind.NAVIGATE] = tried, why
+        assert isinstance(travel.go(s, Place(TOWN, DOOR), 0, "gate", "", None), Intent)
+    memory.town.failures[ActionKind.NAVIGATE] = tries, why
+    assert isinstance(travel.go(s, Place(TOWN, DOOR), 0, "gate", "", None), Halt)
 
 
 @pytest.mark.parametrize(("met_at", "flies"), [(165, False), (205, True)])

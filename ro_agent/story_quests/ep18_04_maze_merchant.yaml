@@ -1,0 +1,97 @@
+# 灰狼村支線之一：伊姆利要我們去歐茲迷宮找失蹤的小販，一樓打 10 隻，再到二樓問老先生。
+# 進出迷宮用繩子，客戶端的導航認得。做完開放兩個迷宮每日討伐。
+name: 歐茲迷宮與小販
+chapter: EP18 祈禱的方向
+after: 歐茲迷宮
+opens: ["灰狼村的聲望 100，十件支線做完剛好 1,000，主線才會繼續", 每日任務：歐茲迷宮一樓、二樓]
+levels: [170, 275]
+script: npc/re/quests/quests_18.txt
+quest_ids: [11725, 11726, 11727, 11728, 11729, 11730, 11731, 11732, 11733, 11734, 11735]
+exp: [18252408, 2000000]
+steps:
+- when: {no_quest: true}
+  do: talk
+  npc: {name: 伊姆利, map: wolfvill, x: 143, y: 113}
+  nearest_town: wolfvill
+  needs_room: {slots: 1}
+  answers:
+  - {zh: 現在就出發！, en: Depart now!}
+  next: {quest: 11725}
+  source: quests_18.txt:2943
+- when: {quest: 11725}
+  do: talk
+  npc: {map: oz_dun01, x: 27, y: 184}
+  nearest_town: oz_dun01
+  retry: 3
+  next: {quest: 11726}
+  source: quests_18.txt:5815
+- when: {quest: 11726}
+  do: talk
+  npc: {name: 箱子, map: oz_dun01, x: 68, y: 284}
+  nearest_town: oz_dun01
+  retry: 3
+  next: {quest: 11727}
+  source: quests_18.txt:5843
+- when: {quest: 11727}
+  do: talk
+  npc: {map: oz_dun01, x: 65, y: 189}
+  nearest_town: oz_dun01
+  retry: 3
+  next: {quest: 11728}
+  source: quests_18.txt:5875
+- when: {quest: 11728}
+  do: talk
+  npc: {map: oz_dun01, x: 111, y: 96}
+  nearest_town: oz_dun01
+  retry: 3
+  next: {quest: 11729}
+  source: quests_18.txt:5901
+- when: {quest: 11729}
+  do: talk
+  npc: {name: ？？？, map: oz_dun01, x: 100, y: 92}
+  nearest_town: oz_dun01
+  retry: 3
+  next: {quest: 11730}
+  source: quests_18.txt:5935
+- when: {quest: 11730, hunted: true}
+  do: talk
+  npc: {name: ？？？, map: oz_dun01, x: 100, y: 92}
+  nearest_town: oz_dun01
+  next: {quest: 11731}
+  source: quests_18.txt:5935
+- when: {quest: 11730}
+  do: gather
+  items:
+  - {kill: 0, quest: 11730, count: 10, from: [{map: oz_dun01}]}
+  source: db/re/quest_db.yml 11730（oz_dun01 上的怪都算）
+- when: {quest: 11731}
+  do: talk
+  npc: {name: 箱子, map: oz_dun01, x: 134, y: 56}
+  nearest_town: oz_dun01
+  next: {quest: 11732}
+  source: quests_18.txt:6056
+- when: {quest: 11732}
+  do: talk
+  npc: {map: oz_dun01, x: 110, y: 37}
+  nearest_town: oz_dun01
+  next: {quest: 11733}
+  source: quests_18.txt:6085
+- when: {quest: 11733}
+  do: talk
+  npc: {map: oz_dun02, x: 152, y: 276}
+  nearest_town: oz_dun02
+  next: {quest: 11734}
+  source: quests_18.txt:6116
+- when: {quest: 11734}
+  do: talk
+  npc: {name: 老人, map: oz_dun02, x: 143, y: 231}
+  nearest_town: oz_dun02
+  next: {quest: 11735}
+  source: quests_18.txt:6142
+- when: {quest: 11735}
+  do: talk
+  npc: {name: 伊姆利, map: wolfvill, x: 143, y: 113}
+  nearest_town: wolfvill
+  needs_room: {slots: 1}
+  next: {order: 99}
+  source: quests_18.txt:2943

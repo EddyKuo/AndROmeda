@@ -1,0 +1,34 @@
+# 村落騎士團團長的工作，Base 100，100 萬／100 萬經驗和 2 個穆拉村硬幣，只能做一次。
+# 「娟娟和愷愷」做完才有，再交 30 個愷愷之線索（6383，迷霧森林副本的惡魔啄木鳥掉），所以身上有 30 個才開始做。
+# 旁邊的首領每天收 200 個神奇種子換 1 個硬幣，種子也只有那個副本有，沒有寫。
+chapter: 穆拉
+name: 村落騎士團團長的工作
+after: 娟娟和愷愷
+levels: [100, 275]
+script: npc/re/quests/quests_mora.txt
+quest_ids: [1118]
+exp: [1000000, 1000000]
+needs: {6383: 30}
+never_sell: [6383]
+reward: [{item: 6380, count: 2}]
+finished:
+- {zh: 我們在考慮改組成, en: "We're thinking of forming"}
+steps:
+- when: {quest: 1118, has: {6383: 30}}
+  do: talk
+  npc: &head {map: mora, x: 114, y: 163}
+  nearest_town: mora
+  needs_room: {slots: 1, weight: 50}
+  takes: [{item: 6383, count: 30}]
+  gives: [{item: 6380, count: 2}]
+  next: {order: 99}
+  source: quests_mora.txt:5291-5325
+- when: {no_quest: true}
+  do: talk
+  npc: *head
+  nearest_town: mora
+  needs_room: {slots: 1, weight: 50}
+  answers:
+  - {zh: 是的，長官！, en: "Yes, sir!"}
+  next: {quest: 1118}
+  source: quests_mora.txt:5258-5289

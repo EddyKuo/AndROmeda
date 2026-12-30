@@ -1,0 +1,89 @@
+# 記憶迷宮「Regenschirm」（1@rgsr，2 小時），一個人做得完。
+# 7862 在裡面完成後任務視窗就空了，所以離開時記 order：10，回去找菲洛芬泰斯。
+# 7863（散落的文件）是順便撿的，交給菲洛芬泰斯多 200,000 經驗。
+name: 虛幻浮現 雷根貝勒研究所
+chapter: EP17.1 虛幻浮現
+levels: [130, 275]
+script: npc/re/quests/quests_17_1.txt
+more_scripts: [npc/re/instances/Regenschirm.txt]
+quest_ids: [7862, 7863, 7864]
+after: 虛幻浮現 貓酒吧的密室
+exp: [1000000, 1000000]
+done: {quest: 7864}
+steps:
+# 沒有隊伍時自己組一個，只有自己一個人也進得去。
+- when: {quest: 7862, not_map: 1@rgsr}
+  do: instance
+  npc: {name: 雷根貝勒警衛 奧斯卡, map: lighthalzen, x: 55, y: 278}
+  nearest_town: lighthalzen
+  create: [{zh: 建立「Regenschirm」, en: "Create 'Regenschirm'", made: ["Create '", Regenschirm, "'"]}]
+  enter: [{zh: 進入「Regenschirm」, en: "Enter 'Regenschirm'", made: ["Enter '", Regenschirm, "'"]}]
+  next: {map: 1@rgsr}
+  source: "quests_17_1.txt:882-941"
+- when: {map: 1@rgsr}
+  do: trial
+  trial: 雷根貝勒研究所
+  trial_data:
+    kind: tour
+    map: 1@rgsr
+    start: [127, 38]
+    acts:
+    - {text: 找亞斯報到, speaks: [[131, 58]], until: {at: [127, 67, 4]}, carries: [127, 67]}
+    # 58 個特別警衛（3627）全倒，60,138 才會出現門禁控制器。
+    - {text: 清掉大廳和休息區的警衛, round: [[127, 70], [154, 81], [138, 87], [152, 96], [151, 113], [118, 101], [118, 88], [102, 113], [101, 96], [94, 68], [57, 62], [30, 54], [17, 55], [55, 97], [36, 110], [46, 130]], until: {out: [[60, 138], [59, 132]]}}
+    # 他不開對話視窗，只在頭上說話，說完要 28 秒。之後控制器消失，換成 59,132 的研究員。
+    - {text: 操作門禁控制器, speaks: [[60, 138]], silent: true, until: {after_s: 33}}
+    - {text: 請研究員開門, speaks: [[59, 132]]}
+    - {text: 進走廊, treads: [59, 136], until: {at: [66, 136, 4]}, carries: [66, 136]}
+    # 西邊 11 團毒氣（20352）全倒，51,184 的門才會開，艾絲特才會出現。
+    - {text: 清掉西邊的毒氣, round: [[85, 152], [85, 170], [58, 184], [58, 214]]}
+    - {text: 進西邊的研究室, treads: [51, 184], until: {at: [46, 184, 3]}, back: [55, 184], carries: [46, 184]}
+    - {text: 找艾絲特, speaks: [[36, 211]]}
+    # 他說完要 19 秒，說完東邊的門才會開。
+    - {text: 操作第二個控制器, speaks: [[26, 219]], until: {after_s: 24}}
+    - {text: 回走廊, treads: [49, 184], until: {at: [54, 184, 3]}, back: [45, 184], carries: [54, 184]}
+    # 東邊的毒氣全倒，214 那一排的四扇門才會開。北邊的（169–184,203–217）不用打。
+    - {text: 清掉東邊的毒氣, round: [[103, 136], [137, 136], [167, 136], [188, 123], [187, 107], [206, 107], [187, 91], [188, 68], [203, 75], [187, 47], [205, 44], [206, 136]]}
+    - {text: 進第一間, treads: [214, 136], until: {at: [219, 136, 3]}, back: [210, 136], carries: [219, 136]}
+    - {text: 放走第一位研究員, speaks: [[235, 143]]}
+    - {text: 出來, treads: [216, 136], until: {at: [211, 136, 3]}, back: [220, 136], carries: [211, 136]}
+    - {text: 進第二間, treads: [214, 108], until: {at: [219, 108, 3]}, back: [210, 108], carries: [219, 108]}
+    - {text: 放走第二位研究員, speaks: [[237, 108]]}
+    - {text: 出來, treads: [216, 108], until: {at: [211, 108, 3]}, back: [220, 108], carries: [211, 108]}
+    - {text: 進第三間, treads: [214, 76], until: {at: [219, 76, 3]}, back: [210, 76], carries: [219, 76]}
+    - {text: 放走第三位研究員, speaks: [[237, 71]]}
+    - {text: 出來, treads: [216, 76], until: {at: [211, 76, 3]}, back: [220, 76], carries: [211, 76]}
+    - {text: 進警衛室, treads: [214, 44], until: {at: [219, 44, 3]}, back: [210, 44], carries: [219, 44]}
+    # 7863，回去給菲洛芬泰斯看多 200,000 Base／Job 經驗。
+    - {text: 撿起散落的文件, speaks: [[241, 51]]}
+    - {text: 告訴亞斯三位都放走了, speaks: [[235, 44]]}
+    - {text: 出來, treads: [216, 44], until: {at: [211, 44, 3]}, back: [220, 44], carries: [211, 44]}
+    - {text: 打開中央室, speaks: [[125, 157]], silent: true, until: {out: [[128, 157]]}}
+    # 第一次點，三個人在頭上說 24 秒的話。
+    - {text: 聽亞斯安排, speaks: [[128, 157]], silent: true, until: {after_s: 27}}
+    # 第二次點才問要不要進去。
+    - {text: 和亞斯一起進中央室, speaks: [[128, 157]], answers: [{zh: 進去。, en: Enter.}], until: {at: [126, 164, 4]}, carries: [126, 164]}
+    # 走近也會自己觸發。之後四個控制裝置才能按，順序和顏色在腳本 548-552 行。
+    - {text: 看看被綁住的實驗體, speaks: [[125, 188]], silent: true, until: {after_s: 2}}
+    - {text: 關掉第一個重力控制, speaks: [[144, 180]], answers: [{zh: 藍色按鈕。, en: Blue Button.}]}
+    - {text: 關掉第二個重力控制, speaks: [[108, 168]], answers: [{zh: 紅色按鈕。, en: Red Button.}]}
+    - {text: 關掉第三個重力控制, speaks: [[114, 191]], answers: [{zh: 黃色按鈕。, en: Yellow Button.}]}
+    - {text: 關掉第四個重力控制, speaks: [[143, 168]], answers: [{zh: 白色按鈕。, en: White Button.}]}
+    # 20353，HP 3,441,000。
+    - {text: 打倒失敗的實驗體, round: [[125, 184]], until: {out: [[127, 164]]}, wait_s: 20}
+    - {text: 離開, speaks: [[127, 164]], answers: [{zh: 移動到里希塔樂鎮。, en: Move to Lighthalzen.}], order: 10, until: {leaves: true}}
+  next: {order: 10}
+  source: "Regenschirm.txt:1-890"
+# 第一次說話給 7864，再說一次收掉 7863。
+- when: {quest: 7863}
+  do: talk
+  npc: {name: 菲洛芬泰斯, map: pub_cat, x: 93, y: 105}
+  nearest_town: einbroch
+  next: {quest: 7864}
+  source: "quests_17_1.txt:2563-2845"
+- when: {no_quest: true, order: [0, 10]}
+  do: talk
+  npc: {name: 菲洛芬泰斯, map: pub_cat, x: 93, y: 105}
+  nearest_town: einbroch
+  next: {quest: 7864}
+  source: "quests_17_1.txt:2563-2845"

@@ -1,0 +1,97 @@
+# 迷霧森林迷宮：在裡面打倒彷徨的紫龍，和洛基說話，再到穆拉村找他們。40 萬／40 萬經驗，洛基的披肩（2568）和守護者的項鍊（2858）。
+# 做完以後穆拉村才肯派工作（ep14_1_mistwoods >= 10），每天有三十幾個，給穆拉硬幣（6380）換裝備。
+# 迷宮是單人就能開的記憶迷宮，2 小時；出來後 2 小時 30 分鐘才能再開。隊伍沒有的話會自己開一個。
+# 裡面有 78 塊互不相通的地、105 個單向的門，其中 13 個被庭園樹擋住，打倒那棵樹的園丁才砍得掉。門和園丁由產生器從副本腳本讀出來（tools/datagen/maze.py）。
+# 紫龍 2131 是 135 級的 BOSS，60 萬 HP，出現在六個地方之一，路上會依序經過。裡面的怪 140 到 145 級、8 到 12 萬 HP、會主動打人，
+# 腳本 98 級就讓人進，那是給整隊的人的；一個人去寫 150 級起（推論：以遊俠和 4 轉的打怪速度估的）。
+# ep14_1_mistwoods 是伺服器的變數：0 → 2（7212）→ 3（7213）→ 4 → 10（做完）。
+chapter: 穆拉
+name: 迷霧森林的守護者
+opens: 穆拉村的每日任務：象牙、材料商、烹飪材料和靈魂導師，給穆拉硬幣換裝備
+levels: [150, 275]
+script: npc/re/instances/HazyForest.txt
+quest_ids: [7212, 7213]
+exp: [400000, 400000]
+reward: [{item: 2568, count: 1}, {item: 2858, count: 1}]
+finished:
+- {zh: 我會在這裡待一陣子。, en: "I'll be staying here for a while."}
+steps:
+- when: {quest: 7213}
+  do: talk
+  retry: 4
+  needs_room: {slots: 3, weight: 130}
+  stops:
+  - npc: {name: 花香女孩, map: mora, x: 46, y: 152}
+    nearest_town: mora
+  - npc: {name: 眼神犀利的青年, map: mora, x: 48, y: 152}
+    nearest_town: mora
+    answers:
+    - {zh: 你並不孤單。, en: "You're not alone."}
+  gives: [{item: 2568, count: 1}, {item: 2858, count: 1}]
+  next: {no_quest: true, order: 99}
+  source: npc/re/instances/HazyForest.txt:757-925
+- when: {map: 1@mist}
+  do: trial
+  trial_data:
+    kind: maze
+    map: 1@mist
+    script: npc/re/instances/HazyForest.txt
+    start: [89, 29]
+    links: [[109, 70, 116, 40]]
+    text: 穿過迷宮
+    opens:
+    - {zh: 砍倒庭園樹。, en: Chop down the garden tree.}
+    acts:
+    - text: 和洛基說話
+      speaks: [[97, 30]]
+      answers:
+      - {zh: 你是誰？, en: "Who are you?"}
+      - {zh: 是的，我要。, en: "Yes, I do."}
+      - {zh: 不，我沒見過。, en: "No, I haven't."}
+      - {zh: 你想要什麼？, en: "What do you want?"}
+      until: {log: 7212}
+    - {text: 找彷徨的紫龍, cell: [268, 183], round: all, kills: [2131]}
+    - {text: 找彷徨的紫龍, cell: [65, 278], round: all, kills: [2131]}
+    - {text: 找彷徨的紫龍, cell: [182, 263], round: all, kills: [2131]}
+    - &loki
+      text: 和洛基說話
+      speaks: [[183, 304]]  # 紫龍倒下才出現；不在就再往下找
+      answers:
+      - {zh: 發生什麼事了？, en: "What's happening?"}
+      - {zh: 你現在打算怎麼做？, en: "What are you going to do now?"}
+      until: {log: 7213}
+    - {text: 找彷徨的紫龍, cell: [194, 350], round: all, kills: [2131]}
+    - {text: 找彷徨的紫龍, cell: [77, 240], round: all, kills: [2131]}
+    - {text: 找彷徨的紫龍, cell: [147, 261], round: all, kills: [2131]}
+    - *loki
+  next: {quest: 7213}
+  source: npc/re/instances/HazyForest.txt:173-744,926-1171
+- when: {quest: 7212, not_map: 1@mist}
+  do: instance
+  fight_back: true  # 彩虹橋南部滿地都是主動怪，不還手會被圍住，一步也走不動
+  npc: &soldier {name: 守護精靈士兵, map: bif_fild01, x: 158, y: 340}
+  nearest_town: bif_fild01
+  create: &create
+  - {zh: 進入霧林探險。, en: Venture into the Hazy Forest.}
+  - {zh: 你的人類語言說得很好嘛？, en: "You speak our language quite well, don't you?"}
+  through: &tunnel {map: bif_fild01, x: 161, y: 355}
+  enter: &enter
+  - {zh: 進入隧道。, en: Enter the tunnel.}
+  next: {map: 1@mist}
+  source: npc/re/instances/HazyForest.txt:20-168
+- when: {no_quest: true, not_map: 1@mist, order: 1}
+  do: instance
+  fight_back: true
+  npc: *soldier
+  nearest_town: bif_fild01
+  create: *create
+  through: *tunnel
+  enter: *enter
+  next: {map: 1@mist}
+  source: npc/re/instances/HazyForest.txt:20-168
+- when: {no_quest: true, order: 0}
+  do: talk
+  npc: {name: 眼神犀利的青年, map: mora, x: 48, y: 152}
+  nearest_town: mora
+  next: {order: 1}
+  source: npc/re/instances/HazyForest.txt:813-816,928-940

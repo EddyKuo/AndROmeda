@@ -154,6 +154,17 @@ public:
                                const std::vector<std::array<float, 5>>& corners,
                                const std::vector<std::array<float, 4>>& colors, std::array<float, 4> color, int blend);
 
+    // Triangles in eye space with a colour per corner (the numbers over the
+    // units, all in one call): unlit, no fog, no depth written; over walls and
+    // the ground when over_all.
+    struct SignCorner {
+        std::array<float, 3> at;
+        std::array<float, 2> uv;
+        std::array<float, 4> color;
+    };
+    void draw_signs(const Mat4& projection, const std::vector<SignCorner>& corners, const std::string& texture_key,
+                    bool over_all);
+
     // An RSM effect model's triangles in world space (x, y, z, u, v per
     // corner) with one texture (map_effect_model.cpp, after RsmEffect.js):
     // unlit, alpha-blended by alpha, depth tested and written, map fog.

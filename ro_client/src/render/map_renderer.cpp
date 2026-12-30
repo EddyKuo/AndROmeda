@@ -1072,6 +1072,41 @@ void MapRenderer::draw_effect_triangles_with(const Mat4& projection, const Mat4&
     glUniform1i(u_effect_, 0);
 }
 
+void MapRenderer::draw_signs(const Mat4& projection, const std::vector<SignCorner>& corners,
+                             const std::string& texture_key, bool over_all) {
+    const auto texture_id = texture(texture_key);
+    if (texture_id == white_ || corners.empty()) return;
+    std::vector<float> vertices;
+    vertices.reserve(corners.size() * 16);
+    for (const auto& corner : corners) push(vertices, corner.at, corner.uv, corner.color, {0, 1, 0}, {0, 0});
+    glBindVertexArray(quad_.vao);
+    glBindBuffer(GL_ARRAY_BUFFER, quad_.vbo);
+    glBufferData(GL_ARRAY_BUFFER, GLsizeiptr(vertices.size() * sizeof(float)), vertices.data(), GL_DYNAMIC_DRAW);
+    glUseProgram(program_);
+    const auto id = identity();
+    glUniformMatrix4fv(u_projection_, 1, GL_FALSE, projection.data());
+    glUniformMatrix4fv(u_view_, 1, GL_FALSE, id.data());
+    set_model(id);
+    glUniform1i(u_lit_, 0);
+    glUniform1i(u_use_lightmap_, 0);
+    glUniform4f(u_tint_, 1, 1, 1, 1);
+    glUniform1f(u_alpha_cut_, 0.0f); // they fade out below the scene's cut
+    glEnable(GL_BLEND);
+    gl::glBlendFuncSeparate(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA, GL_ZERO, GL_ONE); // as draw_effect
+    glDepthMask(GL_FALSE);
+    if (over_all) glDisable(GL_DEPTH_TEST);
+    gl::glActiveTexture(GL_TEXTURE0);
+    glBindTexture(GL_TEXTURE_2D, texture_id);
+    // As the units' sprites: pixels, or smoothed with the option (sprite_filter.hpp).
+    glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, sprite_filter::smooth() ? GL_LINEAR : GL_NEAREST);
+    glDrawArrays(GL_TRIANGLES, 0, GLsizei(corners.size()));
+    ++stats_.draw_calls;
+    glEnable(GL_DEPTH_TEST);
+    glDepthMask(GL_TRUE);
+    glUniform1f(u_alpha_cut_, scene_alpha_cut);
+    glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA);
+}
+
 void MapRenderer::draw_cylinder(const Mat4& projection, const Mat4& view, Vec3 base,
                                 const std::string& texture_path, const CylinderPose& pose) {
     if (pose.total_sides <= 0) return;

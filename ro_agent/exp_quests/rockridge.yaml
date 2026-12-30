@@ -1,0 +1,70 @@
+# 洛克理奇岩嶺的每日討伐。都要先做完主線（story_quests 的 rockridge_01_bandits），不然他們只打招呼。
+# 戴蒙要 Base 130（Demon#srdg01）；賈斯特和蹲馬不看等級，等級是照那裡的怪定的。凱特倫的郊狼做不到：前面那段故事的果汁粉湊不齊（docs 的 quests-epfo.md）。
+# 每個每天可以接一次（凌晨 4 點重來），除了經驗還給洛克理奇硬幣（25250），城裡的商人收硬幣換裝備。
+# 數字讀自 npc/re/quests/quests_rockridge.txt 和 db/re/quest_db.yml，產生器會逐條核對。
+family: rockridge
+name: 洛克理奇：
+script: npc/re/quests/quests_rockridge.txt
+after: 洛克理奇的草寇
+needs_room: {slots: 3, weight: 100}
+way_min: 5
+each:
+- map: rockmi1
+  npc: [rockrdg2, 295, 328]  # 柔弱的賈斯特，在城外，礦坑門口的北邊
+  level: 135  # 瓦斯特 141 級、9 萬 HP
+  quest: 1298
+  again: 1299
+  count: 20
+  exp: [101600, 94320]
+  gives: [{item: 25250, count: 3}]
+  answers:
+  - {zh: 幫忙。, en: Help.}
+  - {zh: 是。, en: Yes.}
+- map: rockmi1
+  npc: [harboro2, 164, 80]  # 戴蒙，在下水道
+  well_pct: 80  # 他一講就是八十幾頁，旁邊的怪會把人打死
+  level: 130
+  quest: 14672
+  again: 14673
+  count: 15
+  exp: [76200, 70740]
+  items:
+  - item: 25277  # 劇毒粉
+    count: 10
+    from:
+    - {monster: 3740, map: rockmi1, chance_pct: 25}
+  - item: 6213  # 炸藥粉
+    count: 1
+    from:
+    - {monster: 3740, map: rockmi1, chance_pct: 3}
+  gives: [{item: 25250, count: 3}]
+  answers:  # 只有第一次談生意，之後直接給工作
+  - {zh: 什麼生意？, en: "What business?"}
+- map: rockrdg1
+  at: [262, 90]  # 蹲馬。經驗不多，順路打郊狼和草寇時收得到
+  level: 100
+  quest: 9460
+  again: 9461
+  count: 0
+  exp: [25000, 20000]
+  items:
+  - item: 25260  # 紫羅蘭礦石碎片，任務在身上才會掉
+    count: 10
+    from:
+    - {monster: 3739, map: rockrdg1, chance_pct: 50}
+    - {monster: 3736, map: rockrdg1, chance_pct: 50}
+  gives: [{item: 25250, count: 1}]
+  answers:
+  - {zh: 沒問題，我馬上回來。, en: "Sure thing. I'll be right back."}
+  - {zh: 沒問題，我很樂意。, en: "Sure thing. It'd be my pleasure."}
+- map: harboro2
+  npc: [harboro1, 138, 157]  # 唐納文，要人清掉堵住水管的海葵。海葵只在下水道的西北角，一次 20 隻
+  level: 110
+  quest: 9458
+  again: 9459
+  count: 20
+  exp: [25000, 20000]
+  gives: [{item: 25250, count: 1}]
+  answers:
+  - {zh: 我可以幫忙。, en: I can do that.}
+  - {zh: 好啊。, en: Sure.}

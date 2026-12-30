@@ -16,8 +16,6 @@ from ro_agent.rules.unstorable_table import UNSTORABLE
 FULL_PCT = 85
 # How often what is in the cart is carried to the shop, and how often it is filled with potions, on one trip.
 MOST_LOADS, MOST_FILLS = 8, 2
-# So many times our own HP stay in the bag, the other potions ride in the cart.
-AT_HAND = 6
 UNLOAD, FILL = "unload", "fill"
 MOVES = (ActionKind.CART_TAKE, ActionKind.CART_PUT, ActionKind.CART_TO_STORAGE)
 
@@ -123,7 +121,7 @@ def _next(s: Situation) -> tuple[BagItem, int] | None:
     # Seen live: a blacksmith bought 63 red potions, pushed them, had none in the bag and bought 63 again, eleven times,
     # until there were 3,146 of 15,629 Zeny left. The shop came before this could count a round.
     pushed = {} if trip is None else trip.pushed
-    over = who.holds(potions.bag(s)) - AT_HAND * who.max_hp
+    over = who.holds(potions.bag(s)) - s.profile.settings.items.cart.shop_hp_times * who.max_hp
     # The weak and heavy ones go first.
     stacks = [b for b in s.frame.bag if b.amount > 0 and potions.is_ours(s, b.item_id)]
     stacks = [b for b in stacks if pushed.get(b.item_id, 0) < MOST_FILLS]

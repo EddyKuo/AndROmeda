@@ -33,6 +33,10 @@ CRAFTING = 147
 # ro_agent/eden_quests/*.yaml. Its hunts are in exp_quests.json.
 CHAINS_NAME = "eden_quests.json"
 EDEN = "eden"
+# The stories of the episodes piece by piece, made by tools/datagen/build_agent_story_quests.py from
+# ro_agent/story_quests/*.yaml: ``JobQuest.family``, and the ``Chain.kind`` that they all have.
+STORIES_NAME = "story_quests.json"
+STORY, CHAPTER = "story", "chapter"
 # ``QuestStep.then`` of a talk after which nothing is left to do.
 FINISHED = 99
 # Instead of the number of a hunting place.
@@ -59,7 +63,7 @@ class When:
     lacks: tuple[tuple[int, int], ...] = ()
     zeny: int = 0
     map: str = ""
-    not_map: str = ""
+    not_map: tuple[str, ...] = ()
     # x1, y1, x2, y2: in one of them.
     areas: tuple[tuple[int, int, int, int], ...] = ()
     # Of steps that the quest log does not tell apart: which of them is next, as remembered. 0: not known.
@@ -110,12 +114,14 @@ class Answer:
 class Input:
     """What to type when the NPC asks for a number or a word."""
 
-    # ``<name>``: what we are called.
+    # ``<name>``: what we are called. ``<guess>``: see ``behavior/job_quest/cipher.py``.
     value: int | str
     ask: str = ""
     ask_en: str = ""
     # Not ``value`` but the first number that is shown after ``ask``.
     shown: bool = False
+    # Only as the how manieth that is typed in one talk, counted from 1. 0: whenever it is asked for.
+    nth: int = 0
 
 
 @dataclass(frozen=True, slots=True)
@@ -181,6 +187,8 @@ class Material:
     quest: int = 0
     # Of a monster: what one of them has.
     hp: int = 0
+    # The quest does not count them: we do, from the beginning of the hunt on. Then it goes on with ``QuestStep.then``.
+    tally: bool = False
 
     @property
     def foe(self) -> int | None:
@@ -212,6 +220,8 @@ class QuestStep:
     # Any of them will do, or ``in_turn``: another one after each talk that changed nothing.
     npcs: tuple[tuple[str, int, int], ...] = ()
     in_turn: bool = False
+    # Of those the nearest first, and whom we have just dealt with last.
+    nearest: bool = False
     # The free warper goes there, and from these maps one walks to the NPC.
     town: str = ""
     near: tuple[str, ...] = ()
@@ -225,6 +235,9 @@ class QuestStep:
     wait_ms: int = 0
     # Item ids to be worn before we speak, or while we hunt.
     wear: tuple[int, ...] = ()
+    # Of a talk with something that has to be broken: what is in the right hand must be a weapon of this level, no less
+    # and no more (rathena getequipweaponlv). 0: whatever it is.
+    weapon_level: int = 0
     # Nobody speaks to a rider: off the Peco or the dragon first.
     on_foot: bool = False
     # Before we speak everything is taken off and stored, for we may weigh nothing (behavior/job_quest/bare.py).
@@ -241,7 +254,7 @@ class QuestStep:
     # Of a talk: the ``When.orders`` that holds when it is over, unless ``told`` knows better.
     then: int = 0
     told: tuple[Told, ...] = ()
-    # Of a trial: what behavior/job_quest/arena, course, dance, errand, harvest or seek reads.
+    # Of a trial: what behavior/job_quest/arena, course, dance, errand, harvest, seek or tour reads (a maze is a tour).
     kind: str = ""
     trial: Mapping[str, Any] = field(default_factory=dict)
     inputs: tuple[Input, ...] = ()
@@ -283,6 +296,8 @@ class QuestStep:
     # Of a talk: he is out of sight until somebody treads here; and for how long he may stay away.
     comes_out: tuple[int, int] | None = None
     away_ms: int = 0
+    # He walks about: what he looks like (class), and how many cells from his place he may be.
+    roams: tuple[int, int] | None = None
     # He stands among monsters: so much HP we want before we speak to him.
     well_pct: int = 0
     # He takes all of our gear off, so what we wear is to be remembered.
@@ -293,15 +308,24 @@ class QuestStep:
     stock_up: bool = False
     # The trial is behind us, what is left is talk: no trip for potions any more.
     passed: bool = False
+    # Of a talk with something that has no words: a rock to dig at, or fish. A bar fills up, and then there is something
+    # in the bag or not. So long after the click it is over.
+    silent_ms: int = 0
     # Of a hunt: the quest gives it only a few minutes.
     hurry: bool = False
     # And one that is lost with poor gear: so much one piece of it may cost (behavior/job_quest/readiness.py).
     gear_up: int = 0
     # Of a talk: so many pages at most, where the usual number is not enough. 0: the usual one.
     pages: int = 0
+    # And somebody who keeps us waiting for the next page: he goes on over his head meanwhile. 0: the usual time.
+    page_ms: int = 0
+    # Somebody whose window closes in the middle of what he has to say: the next one opens within this time.
+    resumes_ms: int = 0
     # A board with a sign on every square, each in a room of its own: x1, y1, x2, y2, the sign to walk into
     # there, and where to step off it.
     signs: tuple[tuple[int, int, int, int, int, int, int, int], ...] = ()
+    # Of a talk with whoever opens a private instance: he speaks only to the leader of a party.
+    party: bool = False
 
 
 @dataclass(frozen=True, slots=True)
@@ -339,16 +363,19 @@ class Reward:
     brings: tuple[tuple[int, int, float], ...] = ()
     # Of these quests only one can be had at a time.
     shares: frozenset[int] = frozenset()
+    # Its giver has nothing for us before these pieces of a story are over.
+    after: tuple[str, ...] = ()
 
 
 @dataclass(frozen=True, slots=True, kw_only=True)
 class Chain:
-    """One of the Eden Group that is more than a hunt (behavior/job_quest/chains.py). A client is not told of quests
-    that are over (rathena quest.cpp quest_update_status): what somebody says shows it, and it is written down."""
+    """One of the Eden Group that is more than a hunt, or a piece of a story (behavior/job_quest/chains.py). A client is
+    not told of quests that are over (rathena quest.cpp quest_update_status): what somebody says shows it, and it is
+    written down."""
 
     # gear: courses that give equipment; lesson: the tutorials; story: opens other quests; daily: again and again;
     # craft: again and again, for something else than experience; token: once or again and again, for what a piece of
-    # the gear list is paid with.
+    # the gear list is paid with; chapter: a piece of a story.
     kind: str
     # From and up to which Base level it can be begun.
     levels: tuple[int, int]
@@ -358,7 +385,7 @@ class Chain:
     # Words of somebody that show that it is over; and items that nobody has who has not finished it: one of them.
     finished: tuple[str, ...] = ()
     proof: tuple[int, ...] = ()
-    # A quest that stays in the log for good once it is over.
+    # One of these in the log shows that it is over: a quest that stays there for good, or of a later piece.
     logged: tuple[int, ...] = ()
     # It is over for now when none of these in the bag has empty slots.
     carded: tuple[int, ...] = ()
@@ -368,14 +395,23 @@ class Chain:
     group: str = ""
     # The gear that it gives, for all jobs together.
     gifts: tuple[int, ...] = ()
-    # Nobody has it for us before this one is over.
-    after: str = ""
+    # Nobody has it for us before these are over.
+    after: tuple[str, ...] = ()
     # Of a ``token``: the item, and how many each time.
     brings: tuple[int, int] = (0, 0)
+    # Of a piece of a story: which one, as the player names it, and what it opens, for people.
+    chapter: str = ""
+    opens: tuple[str, ...] = ()
+    # The pieces before leave these in the log for it: that is no beginning yet.
+    left: frozenset[int] = frozenset()
 
     @property
     def repeats(self) -> bool:
         return self.kind in ("daily", "craft") or (self.kind == "token" and self.again > 0)
+
+
+# Of the kinds of ``Chain`` that are not the Eden Group's.
+_WHOSE = {"token": "", CHAPTER: "劇情"}
 
 
 @dataclass(frozen=True, slots=True, kw_only=True)
@@ -418,7 +454,7 @@ class JobQuest:
     until: int = 0
     # Nor that: for this piece of gear (config/gear_goals.py).
     piece: int = 0
-    # Who gives it, as the file of its family says; and what makes it one of ``eden_quests``.
+    # Who gives it, as the file of its family says; and what makes it one of ``eden_quests`` or ``story_quests``.
     family: str = ""
     chain: Chain | None = None
     # As read, for a snapshot.
@@ -436,7 +472,8 @@ class JobQuest:
         if self.piece:
             return f"取得裝備「{self.name}」"
         if self.chain is not None:
-            return f"{'' if self.chain.kind == 'token' else '伊甸園'}任務「{self.name}」"
+            whose = "劇情" if self.family == STORY else _WHOSE.get(self.chain.kind, "伊甸園")
+            return f"{whose}任務「{self.name}」"
         return self.name if self.name == REBIRTH else f"轉職成{self.name}"
 
     @property
@@ -502,6 +539,14 @@ def read_chains(presets: Path) -> Mapping[str, JobQuest]:
     return {quest.name: quest for quest in map(from_data, rows)}
 
 
+@lru_cache(maxsize=4)
+def read_stories(presets: Path) -> Mapping[str, JobQuest]:
+    """By name, chapter by chapter, in the order in which they are to be done."""
+    file = presets / STORIES_NAME
+    rows = json.loads(file.read_text(encoding="utf-8"))["quests"] if file.is_file() else ()
+    return {quest.name: quest for quest in map(from_data, rows)}
+
+
 def from_data(row: Mapping[str, Any]) -> JobQuest:
     weapon = row["weapon"] or {"item": 0, "weaker": ()}
     return JobQuest(
@@ -551,8 +596,11 @@ def _chain(row: Mapping[str, Any]) -> Chain:
         needs=tuple((item, count) for item, count in row.get("needs", ())),
         group=row.get("group", ""),
         gifts=tuple(row.get("gifts", ())),
-        after=row.get("after", ""),
+        after=tuple(row.get("after", ())),
         brings=(row["brings"][0], row["brings"][1]) if "brings" in row else (0, 0),
+        chapter=row.get("chapter", ""),
+        opens=tuple(row.get("opens", ())),
+        left=frozenset(row.get("left", ())),
     )
 
 
@@ -570,6 +618,7 @@ def _reward(row: Mapping[str, Any]) -> Reward:
         flat=row.get("flat", False),
         brings=tuple((item, count, chance) for item, count, chance in row.get("brings", ())),
         shares=frozenset(row.get("shares", ())),
+        after=tuple(row.get("after", ())),
     )
 
 
@@ -593,14 +642,16 @@ def _step(row: Mapping[str, Any]) -> QuestStep:
         do=row["do"],
         npcs=tuple((npc[0], npc[1], npc[2]) for npc in row.get("npcs", ())),
         in_turn=row.get("in_turn", False),
+        nearest=row.get("nearest", False),
         town=row.get("town", ""),
         near=tuple(row.get("near", ())),
         far=tuple(row.get("far", ())),
         touch=row.get("touch", False),
-        answers=tuple(_answer(answer) for answer in row.get("answers", ())),
+        answers=tuple(answer_of(answer) for answer in row.get("answers", ())),
         tries=row.get("tries", 5),
         wait_ms=row.get("wait_ms", 0),
         wear=tuple(row.get("wear", ())),
+        weapon_level=row.get("weapon_level", 0),
         on_foot=row.get("on_foot", False),
         bare=_bare(row["bare"]) if row.get("bare") else None,
         light=row.get("light", False),
@@ -628,6 +679,11 @@ def _step(row: Mapping[str, Any]) -> QuestStep:
                 "sees",
                 "harvest",
                 "seek",
+                "kills",
+                "never",
+                "floors",
+                "shuns",
+                "stays",
             )
             if key in row
         },
@@ -635,7 +691,12 @@ def _step(row: Mapping[str, Any]) -> QuestStep:
         reach=row.get("reach", 1),
         use=tuple(row.get("use", ())),
         text=row.get("text", ""),
-        stops=tuple(_step({"when": {}, "do": row["do"], **stop}) for stop in row.get("stops", ())),
+        stops=tuple(
+            _step(
+                {"when": {}, "do": row["do"], "in_turn": row.get("in_turn", False), "wear": row.get("wear", ()), **stop}
+            )
+            for stop in row.get("stops", ())
+        ),
         room=tuple(row.get("room", (0, 0))),
         back=tuple(row["back"]) if "back" in row else None,
         unburdened=row.get("unburdened", False),
@@ -651,20 +712,25 @@ def _step(row: Mapping[str, Any]) -> QuestStep:
         smash=row.get("smash", 0),
         stands={(place, x, y): (a, b) for place, x, y, a, b in row.get("stands", ())},
         comes_out=tuple(row["comes_out"]) if "comes_out" in row else None,
+        roams=tuple(row["roams"]) if "roams" in row else None,
         away_ms=row.get("away_ms", 0),
         well_pct=row.get("well_pct", 0),
         strips=row.get("strips", False),
         fight_back=row.get("fight_back", False),
         stock_up=row.get("stock_up", False),
         passed=row.get("passed", False),
+        silent_ms=row.get("silent_ms", 0),
         hurry=row.get("hurry", False),
         gear_up=row.get("gear_up", 0),
         pages=row.get("pages", 0),
+        page_ms=row.get("page_ms", 0),
+        resumes_ms=row.get("resumes_ms", 0),
         signs=tuple((s[0], s[1], s[2], s[3], s[4], s[5], s[6], s[7]) for s in row.get("signs", ())),
+        party=row.get("party", False),
     )
 
 
-def _answer(row: Sequence[Any]) -> Answer:
+def answer_of(row: Sequence[Any]) -> Answer:
     if len(row) <= 7:
         return Answer(*row)
     zh, en, ask, ask_en, nth, skill, times, jobs, plain, has = row
@@ -683,7 +749,7 @@ def _when(row: Mapping[str, Any]) -> When:
         lacks=amounts("lacks"),
         zeny=row.get("zeny", 0),
         map=row.get("map", ""),
-        not_map=row.get("not_map", ""),
+        not_map=(away,) if isinstance(away := row.get("not_map", ()), str) else tuple(away),
         areas=tuple((a[0], a[1], a[2], a[3]) for a in row.get("areas", ())),
         orders=tuple(row.get("orders", ())),
         heard=tuple(row.get("heard", ())),
@@ -721,6 +787,7 @@ def _material(row: Mapping[str, Any]) -> Material:
         save_up=row.get("save_up", False),
         quest=row.get("quest", 0),
         hp=row.get("hp", 0),
+        tally=row.get("tally", False),
     )
 
 
@@ -744,14 +811,20 @@ def _shop(row: Mapping[str, Any]) -> Shop:
 def gather_name(profile: str, quest: JobQuest, step: QuestStep, item: Material, place: int | None) -> str:
     """What to load instead of ``profile`` to hunt ``item`` at that one of its places. None: to buy it, or
     only to look for it in the storage when no shop has it either."""
-    where = IN_SHOP if place is None else str(place + 1)
+    where = IN_SHOP if place is None else str(_places_before(step, item) + place + 1)
     errand = f"{TASK if quest.aside else GATHER}{quest.name}{step.key}：{item.name}{where}"
     return str(replace(PlanName.parse(profile), errand=errand))
 
 
+def _places_before(step: QuestStep, item: Material) -> int:
+    """Monsters of one name in one step, as the three 草寇 of Rock Ridge, count their places on. Seen live: the third
+    kind was looked for where the first one lives, and never found."""
+    return sum(len(other.places) for other in step.items[: step.items.index(item)] if other.name == item.name)
+
+
 def told_errand(name: PlanName, known: Iterable[str]) -> str:
     """For people: 「轉職成獵人：瑪哪樹枝」 for "＋轉職獵人4002：瑪哪樹枝1"."""
-    head, _, item = name.sought.partition("：")
+    head, _, item = name.sought.rpartition("：")
     quest = max((each for each in known if head.startswith(each)), key=len, default=head.rstrip("0123456789"))
     if name.errand.startswith(GATHER):
         quest = f"轉職成{quest}"
@@ -770,7 +843,8 @@ def is_gathering(profile: str) -> bool:
 
 def find(known: Mapping[str, JobQuest], text: str) -> tuple[QuestStep, Material, HuntingPlace | None] | None:
     """``text``: PlanName.sought. No place: the shop."""
-    head, _, tail = text.partition("：")
+    # The name of the quest may have one of its own: 莎莉的研究：艾音貝赫礦山3樓.
+    head, _, tail = text.rpartition("：")
     # 騎士領主 begins like 騎士.
     names = sorted((name for name in known if head.startswith(name)), key=len)
     quest = known[names[-1]] if names else None
@@ -781,6 +855,6 @@ def find(known: Mapping[str, JobQuest], text: str) -> tuple[QuestStep, Material,
             continue
         if where == IN_SHOP and (item.shop is not None or not item.places):
             return step, item, None
-        if where.isdecimal() and 0 < int(where) <= len(item.places):
-            return step, item, item.places[int(where) - 1]
+        if where.isdecimal() and 0 <= (place := int(where) - 1 - _places_before(step, item)) < len(item.places):
+            return step, item, item.places[place]
     return None

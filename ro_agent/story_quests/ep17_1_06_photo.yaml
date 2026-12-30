@@ -1,0 +1,41 @@
+# 11603 完成後任務視窗會空，人已經在柯爾，order：10 記著要找先遣隊。
+name: 虛幻浮現 狄恩的照片
+chapter: EP17.1 虛幻浮現
+levels: [130, 275]
+script: npc/re/quests/quests_17_1.txt
+quest_ids: [11601, 11602, 11603, 17015]
+after: 虛幻浮現 封印的歐斯
+exp: [200000, 100000]
+opens: [特別警戒區柯爾（sp_cor）]
+done: {quest: 17015}
+never_sell: [25665]
+steps:
+- when: {quest: 11601}
+  do: talk
+  npc: {name: 叛亂者隊員, map: rebel_in, x: 68, y: 41}
+  nearest_town: einbech
+  next: {quest: 11602}
+  source: "quests_17_1.txt:110-144"
+- when: {quest: 11602}
+  do: talk
+  npc: {name: 裝飾盒, map: rebel_in, x: 161, y: 91}
+  nearest_town: einbech
+  gives: [{item: 25665, count: 1}]
+  needs_room: {slots: 1}
+  answers:
+  - {zh: 直接拿走。, en: Just take it.}
+  next: {quest: 11603}
+  source: "quests_17_1.txt:146-178"
+- when: {quest: 11603}
+  do: talk
+  npc: {name: 狄恩, map: sp_os, x: 252, y: 359}
+  nearest_town: sp_os
+  next: {no_quest: true, order: 10, map: sp_cor, at: [163, 60]}
+  source: "quests_17_1.txt:4226-4274"
+- when: {no_quest: true, order: [0, 10]}
+  do: talk
+  npc: {name: 先發部隊, map: sp_cor, x: 168, y: 81}
+  nearest_town: sp_os
+  page_s: 60
+  next: {quest: 17015}
+  source: "quests_17_1.txt:4592-4814"

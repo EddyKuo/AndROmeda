@@ -125,6 +125,7 @@ void ClientApp::render_labels() {
     heads = {}; // unit ID -> head position on screen
     hidden_sign_heads = {};
     emotion_spots = {};
+    label_stacks = {};
     if (text) {
         client::plugins::draw_mark_labels(*world.renderer, *text, world.map->altitude, camera.projection, camera.view,
                                           game_windows.plugin_ui.marks(), cell_size, width, height); // plugins
@@ -161,6 +162,7 @@ void ClientApp::render_labels() {
                     emotion_spots[board.id] = *spot;
                 }
             }
+            const float over_head = sy;
             if (online && board.id && board.id == online->target()) {
                 world.renderer->draw_overlay(name_image("▼", ro::Rgba{255, 230, 80, 255}, 14), sx, sy - 34, width,
                                              height);
@@ -230,6 +232,9 @@ void ClientApp::render_labels() {
                 const auto& image = name_image(board.name, board.name_color);
                 world.renderer->draw_overlay(image, sx, sy, width, height);
                 sy -= float(image.image.height);
+            }
+            if (board.id && !board.item && !board.monster && !board.npc) {
+                label_stacks[board.id] = {heights[i], over_head - sy + 4}; // 4: as sy starts above
             }
             // This client draws the name and HP bar over the head (the
             // original draws them under the feet): the bubble moves up to
@@ -434,41 +439,19 @@ void ClientApp::render_labels() {
                 }
             }
         }
-        // Damage numbers rise 40 pixels over their 1.2 seconds.
+        // Lines of text (a level gained, an item picked up) rise 40 pixels over
+        // their 1.2 seconds; the numbers of the game's own pictures come after.
         if (online) {
             for (const auto& popup : online->popups) {
                 const auto head = heads.find(popup.target);
-                if (head == heads.end()) continue;
-                if (popup.motion == 0) {
-                    const float rise = float(popup.age_ms) / 1200.0f * 40.0f;
-                    world.renderer->draw_overlay(name_image(popup.text, popup.color, 18), head->second[0],
-                                                 head->second[1] - 20 - rise, width, height);
-                    continue;
-                }
-                // skill-flow: Damage.js render, in screen pixels (推論: one
-                // cell drawn as about 10 px at the default zoom): damage
-                // drifts up-right with a bounce, heal waits then rises,
-                // combo totals stay high over the head; all fade out.
-                const double perc = std::clamp(popup.age_ms / popup.life_ms, 0.0, 1.0);
-                float dx = 0, dy = 0;
-                int size = 18;
-                if (popup.motion == 1) {
-                    const double arc = std::sin(-std::numbers::pi / 2 + std::numbers::pi * (0.5 + perc * 1.5)) * 5;
-                    dx = float(perc * 40);
-                    dy = -float(arc * 8 + perc * 20);
-                    size = 22;
-                } else if (popup.motion == 2) {
-                    dy = -float(perc < 0.4 ? 0 : (perc - 0.4) * 50);
-                    size = 20;
-                } else {
-                    dy = -float(40 + perc * 10);
-                    size = 20;
-                }
-                world.renderer->draw_overlay(name_image(popup.text, popup.color, size), head->second[0] + dx,
-                                             head->second[1] - 20 + dy, width, height, float(1 - perc));
+                if (popup.number || head == heads.end()) continue;
+                const float rise = float(popup.age_ms) / 1200.0f * 40.0f;
+                world.renderer->draw_overlay(name_image(popup.text, popup.color, 18), head->second[0],
+                                             head->second[1] - 20 - rise, width, height);
             }
         }
     }
+    render_numbers();
 }
 
 void ClientApp::render_hud() {

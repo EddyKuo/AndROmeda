@@ -1,0 +1,79 @@
+# 每日任務：幫洛伊特裝 10 瓶凝聚的能量（7628）。貝魯茲中央廣場的機器一台只裝得到一瓶，空瓶先在普隆德拉買好。
+# 做完以後，當天的「收集核心」（7615，在 exp_quests/verus_core.yaml）也交了，奧蘭斯才肯寫每日報告（ep15_1_51_daily_report）。
+name: 洛伊特的凝聚能量
+chapter: EP15.1 夢幻祕境
+kind: daily
+after: 利安的最後一次勘查
+levels: [140, 275]
+script: npc/re/quests/quests_15_1.txt
+quest_ids: [7628]
+again: 7629
+exp: [150000, 1000000]
+reward: []
+never_sell: [6756, 713]   # 凝聚的能量、空瓶
+steps:
+- when: {quest: 7628, has: {6756: 10}}
+  do: talk
+  npc: &lloyd {map: verus03, x: 103, y: 177}    # 機械學者洛伊特
+  nearest_town: verus03
+  needs_room: &room {slots: 3, weight: 240}
+  fight_back: true
+  answers: []
+  next: {no_quest: true}
+  source: quests_15_1.txt:3855-3873
+- when: {quest: 7628, lacks: {713: 10, 6756: 1}}
+  do: gather
+  items: &bottles
+  - {item: 713, count: 10, from: [], shop: {map: prt_in, x: 126, y: 76}}   # 空瓶
+  source: quests_15_1.txt:3906-3907
+- when: {quest: 7628, has: {713: 1}}
+  do: talk
+  npc: {map: verus03, x: 104, y: 181}
+  also:
+  - {map: verus03, x: 84, y: 152}
+  - {map: verus03, x: 62, y: 120}
+  - {map: verus03, x: 41, y: 121}
+  - {map: verus03, x: 24, y: 74}
+  - {map: verus03, x: 54, y: 78}
+  - {map: verus03, x: 124, y: 61}
+  - {map: verus03, x: 127, y: 145}
+  - {map: verus03, x: 207, y: 115}
+  - {map: verus03, x: 198, y: 181}
+  - {map: verus03, x: 204, y: 202}
+  - {map: verus03, x: 219, y: 199}
+  - {map: verus03, x: 260, y: 194}
+  - {map: verus03, x: 168, y: 229}
+  - {map: verus03, x: 44, y: 195}
+  in_turn: true
+  retry: 40
+  nearest_town: verus03
+  needs_room: *room
+  fight_back: true
+  well_pct: 60
+  answers: []
+  next: {quest: 7628}
+  source: quests_15_1.txt:3895-3944
+- when: {quest: 7628}
+  do: gather
+  items: *bottles
+  source: quests_15_1.txt:3906-3907
+# 過了冷卻時間，第一次說話只是把舊的消掉。
+- when: {quest: 7629, timer: over}
+  do: talk
+  npc: *lloyd
+  nearest_town: verus03
+  needs_room: *room
+  fight_back: true
+  answers: []
+  source: quests_15_1.txt:3883-3892
+- when: {no_quest: true}
+  do: talk
+  npc: *lloyd
+  nearest_town: verus03
+  needs_room: *room
+  fight_back: true
+  answers:
+  - {zh: 好啊。, en: "Sure."}
+  retry: 3
+  next: {quest: 7628}
+  source: quests_15_1.txt:3832-3854

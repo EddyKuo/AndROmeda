@@ -1,0 +1,38 @@
+# 守護精靈之塔 3 樓的紐奧茲：趕走 20 隻惡靈之霧、收集 20 張楓葉書籤，各每天一次（凌晨 4 點重來），各 30 萬／30 萬經驗和 1 個史波浪壯麗硬幣。
+# 要先做完 story_quests 的 eclage_04_fili。送吃的那一個在 story_quests/eclage_14_food.yaml。他不看等級，等級照塔裡的怪定。
+# 數字讀自 npc/re/quests/quests_eclage.txt:11502-11745 和 db/re/quest_db.yml，產生器會逐條核對。
+family: new_oz
+name: 紐奧茲：
+script: npc/re/quests/quests_eclage.txt
+after: 比利的花田和冒險家
+npc: [ecl_tdun03, 68, 80]
+way_min: 5
+needs_room: {slots: 1, weight: 10}
+each:
+- map: ecl_tdun02
+  level: 130
+  quest: 13063
+  again: 13064
+  count: 20
+  exp: [300000, 300000]
+  gives: [{item: 6081, count: 1}]
+  answers:
+  - {zh: 拍掉灰塵, en: Brush off the dust}
+  - {zh: 所以你要我幫你撢灰塵？, en: "So you want me to help you brushing off the dust?"}
+- map: ecl_tdun03
+  level: 130
+  well_pct: 50  # 他就站在獵場裡：不先清掉旁邊的怪，會一直被拉去打，走不到他面前
+  quest: 13065
+  again: 13066
+  count: 0
+  exp: [300000, 300000]
+  items:
+  - item: 6560  # 楓葉書籤
+    count: 20
+    from:
+    - {monster: 2366, map: ecl_tdun03, chance_pct: 12.5}
+    - {monster: 2366, map: ecl_tdun02, chance_pct: 12.5}
+  gives: [{item: 6081, count: 1}]
+  answers:
+  - {zh: 送朋友的禮物, en: Gifts for friend}
+  - {zh: 真是個可憐的傢伙！我幫他吧。, en: "What a poor guy! I'll help him."}

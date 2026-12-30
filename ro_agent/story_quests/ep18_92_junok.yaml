@@ -1,0 +1,79 @@
+# 拉赫的每日任務，全在城裡走：朱洛從十個人裡隨機點六個，去聽他們說話，再回去告訴他。每天清晨四點換日（冷卻任務的 TimeLimit 是 4h）。
+# 第一次給 7,769,124／3,000,000，之後每次 18,252,408／2,000,000。
+name: 察言觀色
+chapter: EP18 祈禱的方向
+after: 尼樂研的委託
+levels: [170, 275]
+script: npc/re/quests/quests_18.txt
+kind: daily
+again: 3504
+quest_ids: [3503, 3505, 3493, 3494, 3495, 3496, 3497, 3498, 3499, 3500, 3501, 3502]
+exp: [18252408, 2000000]
+steps:
+- when: {quest: 3505}
+  do: talk
+  npc: {map: rachel, x: 155, y: 236}
+  nearest_town: rachel
+  needs_room: {slots: 1}
+  next: {quest: 3504}
+  source: quests_18.txt:11006
+- when: {quest: 3493}
+  do: talk
+  npc: {map: rachel, x: 69, y: 234}
+  nearest_town: rachel
+  source: quests_18.txt:11163
+- when: {quest: 3494}
+  do: talk
+  npc: {map: rachel, x: 100, y: 72}
+  nearest_town: rachel
+  source: quests_18.txt:11219
+- when: {quest: 3501}
+  do: talk
+  npc: {map: rachel, x: 240, y: 182}
+  nearest_town: rachel
+  source: quests_18.txt:11592
+- when: {quest: 3495}
+  do: talk
+  npc: {map: rachel, x: 258, y: 207}
+  nearest_town: rachel
+  source: quests_18.txt:11274
+- when: {quest: 3496}
+  do: talk
+  npc: {map: rachel, x: 159, y: 173}
+  nearest_town: rachel
+  source: quests_18.txt:11325
+- when: {quest: 3500}
+  do: talk
+  npc: {map: rachel, x: 88, y: 151}
+  nearest_town: rachel
+  source: quests_18.txt:11534
+- when: {quest: 3499}
+  do: talk
+  npc: {map: rachel, x: 40, y: 73}
+  nearest_town: rachel
+  source: quests_18.txt:11482
+- when: {quest: 3497}
+  do: talk
+  npc: {map: rachel, x: 190, y: 30}
+  nearest_town: rachel
+  source: quests_18.txt:11372
+- when: {quest: 3498}
+  do: talk
+  npc: {map: rachel, x: 210, y: 52}
+  nearest_town: rachel
+  source: quests_18.txt:11427
+- when: {quest: 3502}
+  do: talk
+  npc: {map: rachel, x: 212, y: 52}
+  nearest_town: rachel
+  source: quests_18.txt:11644
+- when: {no_quest: true}
+  do: talk
+  npc: {map: rachel, x: 155, y: 236}
+  nearest_town: rachel
+  needs_room: {slots: 1}
+  answers:
+  - {zh: 是。, en: Yes.}
+  - {zh: 是, en: "Yes"}
+  next: {quest: 3503}
+  source: quests_18.txt:11006

@@ -1,0 +1,122 @@
+# 萌萌每天收一種材料，每天一次（凌晨 4 點重來），五種隨機抽一種，交給雜貨商，1 個穆拉村硬幣。
+# 沒有 Base 經驗，做它是為了硬幣：10 個換一件裝備。材料都是低等怪掉的，倉庫裡常常就有。
+# 冷卻（12241）從接任務那一刻算起，不是交的時候。沒做完也要等到隔天，去雜貨商那裡讓他把舊的刪掉。
+chapter: 穆拉
+kind: daily
+name: 萌萌收的材料
+after: 迷霧森林的守護者
+levels: [100, 275]
+again: 12241
+script: npc/re/quests/quests_mora.txt
+quest_ids: [12231, 12232, 12233, 12234, 12235]
+exp: [0, 0]
+reward: [{item: 6380, count: 1}]
+never_sell: [928, 929, 930, 931, 932]
+steps:
+- when: {quest: 12241, timer: over}
+  do: talk
+  npc: &dealer {name: 雜貨商, map: mora, x: 119, y: 118}
+  nearest_town: mora
+  needs_room: &room {slots: 1, weight: 1100}  # 負重剩不到 1000，他不理人
+  next: {no_quest: [12241]}
+  source: quests_mora.txt:4685-4701
+- when: {quest: 12231, has: {928: 4}}
+  do: talk
+  npc: *dealer
+  nearest_town: mora
+  needs_room: *room
+  answers: &done
+  - {zh: 我完成任務了。, en: I have completed a task.}
+  takes: [{item: 928, count: 4}]
+  gives: [{item: 6380, count: 1}]
+  next: {no_quest: [12231]}
+  source: quests_mora.txt:4702-4743
+- when: {quest: 12232, has: {929: 5}}
+  do: talk
+  npc: *dealer
+  nearest_town: mora
+  needs_room: *room
+  answers: *done
+  takes: [{item: 929, count: 5}]
+  gives: [{item: 6380, count: 1}]
+  next: {no_quest: [12232]}
+  source: quests_mora.txt:4702-4743
+- when: {quest: 12233, has: {930: 1}}
+  do: talk
+  npc: *dealer
+  nearest_town: mora
+  needs_room: *room
+  answers: *done
+  takes: [{item: 930, count: 1}]
+  gives: [{item: 6380, count: 1}]
+  next: {no_quest: [12233]}
+  source: quests_mora.txt:4702-4743
+- when: {quest: 12234, has: {931: 3}}
+  do: talk
+  npc: *dealer
+  nearest_town: mora
+  needs_room: *room
+  answers: *done
+  takes: [{item: 931, count: 3}]
+  gives: [{item: 6380, count: 1}]
+  next: {no_quest: [12234]}
+  source: quests_mora.txt:4702-4743
+- when: {quest: 12235, has: {932: 3}}
+  do: talk
+  npc: *dealer
+  nearest_town: mora
+  needs_room: *room
+  answers: *done
+  takes: [{item: 932, count: 3}]
+  gives: [{item: 6380, count: 1}]
+  next: {no_quest: [12235]}
+  source: quests_mora.txt:4702-4743
+- when: {quest: 12231}
+  do: gather
+  items:
+  - item: 928
+    count: 4
+    from:
+    - {monster: 1054, map: prt_sewb4, chance_pct: 27.5}
+    - {monster: 1054, map: prt_sewb3, chance_pct: 27.5}
+- when: {quest: 12232}
+  do: gather
+  items:
+  - item: 929
+    count: 5
+    from:
+    - {monster: 1032, map: moc_pryd05, chance_pct: 45}
+    - {monster: 1032, map: moc_pryd06, chance_pct: 45}
+- when: {quest: 12233}
+  do: gather
+  items:
+  - item: 930
+    count: 1
+    from:
+    - {monster: 1041, map: moc_pryd03, chance_pct: 45}
+    - {monster: 1041, map: moc_pryd04, chance_pct: 45}
+- when: {quest: 12234}
+  do: gather
+  items:
+  - item: 931
+    count: 3
+    from:
+    - {monster: 1023, map: gef_fild10, chance_pct: 45}
+    - {monster: 1023, map: gef_fild03, chance_pct: 45}
+- when: {quest: 12235}
+  do: gather
+  items:
+  - item: 932
+    count: 3
+    from:
+    - {monster: 1028, map: pay_dun01, chance_pct: 27.5}
+    - {monster: 1028, map: pay_dun02, chance_pct: 27.5}
+- when: {no_quest: true}
+  do: talk
+  npc: {name: 萌萌, map: mora, x: 119, y: 103}
+  nearest_town: mora
+  needs_room: *room
+  answers:
+  - {zh: 告訴我今天的任務。, en: "Tell me about today's task."}
+  next: {quest_any: [12231, 12232, 12233, 12234, 12235]}
+  source: quests_mora.txt:4549-4655

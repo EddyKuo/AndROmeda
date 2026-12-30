@@ -1,0 +1,157 @@
+# 「失蹤的布魯」：拉赫的有錢人孫達魯找不到女兒布魯，一路問到她的男朋友卡汀休爾，最後在菲依雅之泉找到她的屍體。
+# 做完「朋友」的前三分之二才接得到（卡汀休爾只對去過圖書館拿日記本的人開口，quests_rachel.txt:1922），所以排在它後面。
+# 經驗看當時的等級：Base 91 以上 130,000，76–90 是 85,000，75 以下 45,000，所以寫成 91 級才做。
+# 卡汀休爾最後要一把短劍（1201）：「朋友」送一把，沒有就在拉赫的武器商人買。
+# 孫達魯聽到女兒交男朋友會打人，扣一半 HP。
+name: 失蹤的布魯
+chapter: 拉赫
+after: 朋友
+levels: [91, 130]
+script: npc/quests/quests_rachel.txt
+quest_ids: [8106, 8107, 8108, 8109, 8110, 8111, 8112, 8113, 8114, 8115, 8116, 8117, 8118, 8119, 8120, 8121, 8122]
+exp: [130000, 0]
+reward: []
+never_sell: [1201, 7571]
+finished:
+- {zh: 要是當初我去自首……, en: If I had only turned}
+steps:
+# 他聽過「朋友」的事，心裡才起疑，任務視窗沒有變化。
+- when: {no_quest: true, order: 0}
+  do: talk
+  npc: {map: ra_in01, x: 235, y: 194}
+  nearest_town: rachel
+  next: {order: 1}
+  source: quests_rachel.txt:1906-1925
+- when: {no_quest: true, order: 1}
+  do: talk
+  npc: {map: ra_in01, x: 250, y: 19}
+  nearest_town: rachel
+  next: {quest: 8106}
+  source: quests_rachel.txt:2155-2183
+- when: {quest: 8106}
+  do: talk
+  npc: {map: rachel, x: 73, y: 244}
+  nearest_town: rachel
+  next: {quest: 8107}
+  source: quests_rachel.txt:2329-2348
+- when: {quest: 8107}
+  do: talk
+  npc: {map: ra_in01, x: 235, y: 194}
+  nearest_town: rachel
+  next: {quest: 8108}
+  source: quests_rachel.txt:1856-1874
+- when: {quest: 8108}
+  do: talk
+  npc: {map: ra_in01, x: 250, y: 19}
+  nearest_town: rachel
+  next: {quest: 8109}
+  source: quests_rachel.txt:2116-2136
+# 里希塔樂警察局裡，達伊戈次的房間。
+- when: {quest: 8109}
+  do: talk
+  npc: {map: lhz_in02, x: 213, y: 207, touch: true}
+  nearest_town: lighthalzen
+  next: {quest: 8110}
+  source: quests_rachel.txt:2479-2499
+- when: {quest: 8110}
+  do: talk
+  npc: {map: rachel, x: 73, y: 244}
+  nearest_town: rachel
+  next: {quest: 8111}
+  source: quests_rachel.txt:2293-2328
+# 菲依雅之泉邊。
+- when: {quest: 8111}
+  do: talk
+  npc: {map: rachel, x: 265, y: 47, touch: true}
+  nearest_town: rachel
+  next: {quest: 8112}
+  source: quests_rachel.txt:2594-2615
+- when: {quest: 8112}
+  do: talk
+  npc: {map: ra_in01, x: 250, y: 19}
+  nearest_town: rachel
+  next: {quest: 8113}
+  source: quests_rachel.txt:2075-2115
+- when: {quest: 8113}
+  do: talk
+  npc: {map: ra_in01, x: 255, y: 25}
+  nearest_town: rachel
+  next: {quest: 8114}
+  source: quests_rachel.txt:2640-2650
+- when: {quest: 8114}
+  do: talk
+  npc: {map: ra_in01, x: 235, y: 194}
+  nearest_town: rachel
+  inputs:
+  - {kind: text, value: "Freya's Spring"}
+  next: {quest: 8115}
+  source: quests_rachel.txt:1790-1846
+- when: {quest: 8115}
+  do: talk
+  npc: {map: rachel, x: 73, y: 244}
+  nearest_town: rachel
+  inputs:
+  - {kind: text, value: "Freya's Spring"}
+  next: {quest: 8116}
+  source: quests_rachel.txt:2212-2274
+- when: {quest: 8116}
+  do: talk
+  npc: {map: rachel, x: 266, y: 35}
+  nearest_town: rachel
+  next: {quest: 8117}
+  source: quests_rachel.txt:2434-2465
+- when: {quest: 8117}
+  do: talk
+  npc: {map: ra_in01, x: 250, y: 19}
+  nearest_town: rachel
+  next: {quest: 8118}
+  source: quests_rachel.txt:1984-2065
+- when: {quest: 8118}
+  do: talk
+  npc: {map: ra_in01, x: 255, y: 25}
+  nearest_town: rachel
+  next: {quest: 8119}
+  source: quests_rachel.txt:2628-2639
+- when: {quest: 8119, has: {7571: 1}}
+  do: talk
+  npc: {map: ra_in01, x: 235, y: 194}
+  nearest_town: rachel
+  next: {quest: 8120}
+  source: quests_rachel.txt:1733-1789
+# 問到他說溜嘴，再逼問三次。
+- when: {quest: 8120}
+  do: talk
+  npc: {map: ra_in01, x: 235, y: 194}
+  nearest_town: rachel
+  retry: 8
+  answers:
+  - {zh: 里希塔樂鎮, en: Lighthalzen}
+  - {zh: 最近分手的事, en: Recent Break-up}
+  - {zh: 菲依雅之泉, en: "Freya's Spring"}
+  next: {quest: 8121}
+  source: quests_rachel.txt:1420-1732
+- when: {quest: 8121, lacks: {1201: 1}}
+  do: gather
+  items:
+  - {item: 1201, count: 1, from: [], shop: {map: ra_in01, x: 176, y: 389}}
+  source: npc/merchants/shops.txt:266
+- when: {quest: 8121, has: {1201: 1}}
+  do: talk
+  npc: {map: ra_in01, x: 235, y: 194}
+  nearest_town: rachel
+  retry: 5
+  next: {quest: 8122}
+  source: quests_rachel.txt:1243-1419
+# 回泉邊看兩次，走開再踩上去。
+- when: {quest: 8122, order: [0, 1]}
+  do: talk
+  npc: {map: rachel, x: 265, y: 47, touch: true}
+  nearest_town: rachel
+  next: {order: 2}
+  source: quests_rachel.txt:2554-2584
+- when: {quest: 8122, order: 2}
+  do: talk
+  npc: {map: rachel, x: 265, y: 47, touch: true}
+  nearest_town: rachel
+  next: {order: 99}
+  source: quests_rachel.txt:2502-2553

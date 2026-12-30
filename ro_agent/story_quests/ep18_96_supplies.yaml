@@ -1,0 +1,42 @@
+# 灰狼村的每日任務：帶 1 個鋼鐵和 10 個堅不可摧結晶給埃澤基爾。結晶只有任務在任務視窗裡時，灰狼（21304）才會掉，每隻五成，直接進背包。每天清晨四點換日（冷卻任務的 TimeLimit 是 4h）。
+name: 物資不足
+chapter: EP18 祈禱的方向
+after: 我家在哪裡
+levels: [170, 275]
+script: npc/re/quests/quests_18.txt
+kind: daily
+again: 17509
+quest_ids: [17508]
+exp: [18252408, 2000000]
+never_sell: [1000406]
+steps:
+- when: {quest: 17508, has: {999: 1, 1000406: 10}}
+  do: talk
+  npc: {map: wolfvill, x: 171, y: 253}
+  nearest_town: wolfvill
+  needs_room: {slots: 1}
+  next: {quest: 17509}
+  source: quests_18.txt:8909
+- when: {quest: 17508}
+  do: gather
+  items:
+  - item: 1000406
+    count: 10
+    from:
+    - {monster: 21304, map: gw_fild01}
+    - {monster: 21304, map: gw_fild02}
+  - item: 999
+    count: 1
+    from:
+    - {monster: 3248, map: verus01}
+    - {monster: 3249, map: verus01}
+  source: quests_18.txt:9405，db/re/quest_db.yml 17508
+- when: {no_quest: true}
+  do: talk
+  npc: {map: wolfvill, x: 171, y: 253}
+  nearest_town: wolfvill
+  needs_room: {slots: 1}
+  answers:
+  - {zh: 我幫你拿來。, en: I'll get it for you.}
+  next: {quest: 17508}
+  source: quests_18.txt:8909

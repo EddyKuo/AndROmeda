@@ -1,0 +1,135 @@
+# 幻影螞蟻地獄（ant_d02_i）的劇情，Base 160 起。冒險者布里亞森進去找一個叫卡赫里斯的人，不肯出來。
+# 做完米爾科才給每日任務（../exp_quests/ant_hell.yaml）。最後一個任務 8730 是用 completequest 收掉的，任務視窗裡看不到。
+# 每個 NPC 變數都跟著任務編號一起變，所以全程看任務視窗就知道走到哪裡，不用 order。
+chapter: 幻影螞蟻地獄
+name: 布里亞森要找的人
+levels: [160, 275]
+script: npc/re/quests/quests_illusion_dungeons.txt
+quest_ids: [8719, 8720, 8721, 8722, 8723, 8724, 8725, 8726, 8727, 8728, 8729, 8730]
+exp: [7364117, 2600000]
+reward: [{item: 25271, count: 5}]
+opens: [幻影螞蟻地獄四個每日任務]
+finished:
+- {zh: 還是要接委託？, en: Or do you have a request to take on?}
+steps:
+- when: {quest: 8730}
+  do: talk
+  npc: &mirko {name: 米爾科, map: anthell02, x: 177, y: 190}
+  nearest_town: anthell02
+  needs_room: {slots: 1}
+  answers:
+  - {zh: 我也看到了, en: I saw it too}
+  - {zh: 她跟布里亞森長得一模一樣, en: She looks just like Briashen}
+  next: {order: 99}
+  source: quests_illusion_dungeons.txt:10673-10777
+- when: {quest: 8729}
+  do: talk  # 踩到旁邊才現身，說完會被送回 anthell02
+  npc: {name: 布里亞森, map: ant_d02_i, x: 130, y: 73, comes_out: [130, 73]}
+  nearest_town: ant_d02_i
+  fight_back: true
+  answers:
+  - {zh: 那個布里亞森是真的嗎？, en: Is that Briashen real?}
+  - {zh: 那隻黑蟻就是卡赫里斯, en: That Vitata is Khahris}
+  - {zh: 我怎麼會知道, en: How can I know that}
+  next: {quest: 8730}
+  source: quests_illusion_dungeons.txt:11701-11792
+- when: {quest: 8728}
+  do: talk
+  npc: *mirko
+  nearest_town: anthell02
+  answers:
+  - {zh: 被彈出來了, en: It bounced}
+  - {zh: 好，我這就回去, en: "Okay, I'll be back"}
+  next: {quest: 8729}
+  source: quests_illusion_dungeons.txt:10581-10656
+# 三個假的卡赫里斯，哪個先都可以。最後一個說完，8724 到 8727 一起換成 8728，人被送回 anthell02。
+# 下面照 8725 → 8727 → 8726 走。先說過 8726 的（手動玩到一半）就把剩下兩個輪流找。
+- when: {quest: 8726}
+  do: talk
+  npc: &west {name: 勒韋拉, map: ant_d02_i, x: 86, y: 189, comes_out: [86, 189]}
+  also:
+  - &east {name: 卡赫里斯, map: ant_d02_i, x: 259, y: 147, comes_out: [259, 147]}
+  nearest_town: ant_d02_i
+  in_turn: true
+  fight_back: true
+  answers: &who
+  - {zh: 你是誰？, en: Who are you?}
+  next: {quest: 8728}
+  source: quests_illusion_dungeons.txt:11353-11437, 11569-11671
+- when: {quest: 8727}
+  do: talk
+  npc: {name: 卡赫里斯, map: ant_d02_i, x: 258, y: 42, comes_out: [258, 42]}
+  nearest_town: ant_d02_i
+  fight_back: true
+  answers: *who
+  next: {quest: 8728}
+  source: quests_illusion_dungeons.txt:11455-11552
+- when: {quest: 8725}
+  do: talk
+  npc: *east
+  nearest_town: ant_d02_i
+  fight_back: true
+  answers: *who
+  next: {quest: 8727, with: [8724, 8725]}
+  source: quests_illusion_dungeons.txt:11569-11671
+- when: {quest: 8724}
+  do: talk
+  npc: *west
+  nearest_town: ant_d02_i
+  fight_back: true
+  next: {quest: 8725, with: [8724]}
+  source: quests_illusion_dungeons.txt:11353-11437
+- when: {quest: 8723}
+  do: talk
+  npc: &briashen {name: 布里亞森, map: ant_d02_i, x: 44, y: 258, comes_out: [44, 258]}
+  nearest_town: ant_d02_i
+  fight_back: true
+  answers:
+  - {zh: 我不覺得你有說過什麼, en: "I don't think you said anything"}
+  - {zh: 也許……, en: Maybe...}
+  - {zh: 叫卡赫里斯的人，真的存在嗎？, en: "A man named Khahris, is that real?"}
+  next: {quest: 8724}
+  source: quests_illusion_dungeons.txt:11236-11328
+- when: {quest: 8722}
+  do: talk
+  npc: *mirko
+  nearest_town: anthell02
+  answers:
+  - {zh: 是, en: "Yes"}
+  next: {quest: 8723}
+  source: quests_illusion_dungeons.txt:10532-10563
+- when: {quest: 8721}
+  do: talk
+  npc: *briashen
+  nearest_town: ant_d02_i
+  fight_back: true
+  answers:
+  - {zh: 那不是委託裡的名字, en: "That's not the requested name"}
+  - {zh: 米爾科和約嵐達, en: Mirko and Yolanda}
+  next: {quest: 8722}
+  source: quests_illusion_dungeons.txt:11176-11226
+- when: {quest: 8720}
+  do: talk
+  npc: *mirko
+  nearest_town: anthell02
+  answers:
+  - {zh: 好, en: Okay}
+  - {zh: 你真勇敢, en: "You're brave"}
+  - {zh: 大概懂了, en: I got it roughly}
+  next: {quest: 8721}
+  source: quests_illusion_dungeons.txt:10414-10514
+- when: {quest: 8719}
+  do: talk
+  npc: *mirko
+  nearest_town: anthell02
+  next: {quest: 8720}
+  source: quests_illusion_dungeons.txt:10373-10407
+- when: {no_quest: true}
+  do: talk
+  npc: *mirko
+  nearest_town: anthell02
+  answers:
+  - {zh: 我嗎？, en: Me?}
+  - {zh: 說話啊……, en: Speak and sleep...}
+  next: {quest: 8719}
+  source: quests_illusion_dungeons.txt:10318-10371

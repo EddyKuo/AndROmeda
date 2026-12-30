@@ -84,7 +84,11 @@ public static class Spawner
         var made = 0;
         for (var i = active; i < spawn.Amount; i++)
         {
-            var md = new Mob(newId(), mob, spawn, name, spawn.Level) { HpBars = bars, SpawnMap = map, DynamicLine = dynamicLine };
+            var md = new Mob(newId(), mob, spawn, name, spawn.Level)
+            {
+                HpBars = bars, SpawnMap = map, DynamicLine = dynamicLine,
+                NpcEvent = spawn.Event.Length >= 4 ? spawn.Event : "", // mob_spawn_dataset (mob.cpp:484-485)
+            };
             map.LineMobList.Add(md);
             Spawn(map, md);
             made++;

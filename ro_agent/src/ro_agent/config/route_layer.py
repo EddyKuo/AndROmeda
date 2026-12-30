@@ -8,6 +8,7 @@ from typing import Any
 
 from ro_agent.config import job_quests, maps
 from ro_agent.config.maps import Ground
+from ro_agent.config.models import JobQuests, RouteSupplies
 from ro_agent.config.resolver import OTHERS
 from ro_agent.config.routes import FIGHT, FOR_MONEY, HEAL, LEAD, NAME, Route, Step
 from ro_agent.config.tree import Map, tree_of
@@ -17,38 +18,33 @@ from ro_agent.rules.bag import FLY_WING
 from ro_agent.rules.boost_table import SYRUP
 
 LABEL = f"presets/{NAME}"
-# How many to carry, by weight; and of each kind if there are two.
-AMMO, AMMO_OF_TWO, AMMO_LEFT = 1500, 1000, 150
-WINGS = 60
-# Only to get away with.
-FEW_WINGS = 5
-# So many for the search for a single monster on a whole map.
-SEARCH_WINGS = 60
 # So many kills are no search but a hunt like any other.
 MANY = 20
-# And so many others around it, at a weight of one each, before we fly from it: half as many again as in the presets.
-QUEST_THREAT = 6
-# SP for a foe of some 200,000 HP: a Rogue strikes 60 to 160 skill blows of 16 SP, and has 600 SP. One in ten seconds.
-FOE_SYRUPS = 15
-# From where one comes down 1.4 to 2.8 % of the floor of these maps is seen (reckoned from the map cache): 36 to 71
-# flights on the average, and 200 (``job_quests.boss_wings``) find it in 19 of 20 cases on the worst of them.
-FOE_HOSTILES = 6
-# Of those, so many are for the way back to whoever sent us. Seen live: the shadow was dead, 19 were left, and the rogue
-# died on the 120 cells to the flame.
-FOE_KEEPS_WINGS = 25
+# The defaults of ``job_quests``: 15 syrups are for a foe of some 200,000 HP, for a Rogue strikes 60 to 160 skill blows
+# of 16 SP, and has 600 SP. From where one comes down 1.4 to 2.8 % of the floor of these maps is seen (reckoned from the
+# map cache): 36 to 71 flights on the average, and 200 wings find it in 19 of 20 cases on the worst of them. 25 of those
+# are for the way back to whoever sent us: seen live, the shadow was dead, 19 were left, and the rogue died on the 120
+# cells to the flame.
 # Arrows and silver arrows. HP potions are reckoned out in town (rules.potions).
 USUAL = (1750, 1751)
 # How the healers of a party fight, from the acolyte on.
 HEALER_FILE = "jobs/cardinal_party.yaml"
 # Each raising takes one blue gemstone.
-GEMSTONE, GEMSTONES = 717, 10
+GEMSTONE = 717
 # The routes of those who fight otherwise in a party than alone: songs and dances for all of them first.
 IN_A_PARTY = {"song_support": "jobs/song_support.yaml"}
 
 
-def layers(route: Route | None, step: Step | None, *, follows: bool, ground: Ground | None = None) -> dict[str, Map]:
+def layers(
+    route: Route | None,
+    step: Step | None,
+    *,
+    follows: bool,
+    ground: Ground | None = None,
+    carried: RouteSupplies = RouteSupplies(),  # noqa: B008 (frozen)
+) -> dict[str, Map]:
     """Section to its settings. ``ground``: the map of the step, if what drops there is to be sold. ``follows``: the
-    leader chooses the map.
+    leader chooses the map. ``carried``: ``items.route_supplies``.
 
     Without a step: what holds for every one, for the time until the job is seen.
     """
@@ -99,11 +95,11 @@ def layers(route: Route | None, step: Step | None, *, follows: bool, ground: Gro
     each: dict[int, Any] = {item: {"min": 0, "buy_to": 0} for item in USUAL}
     for item, _, weight in step.ammo:
         # Weights are in tenths: about a sixth of what a young character carries.
-        most = min(AMMO if len(step.ammo) == 1 else AMMO_OF_TWO, 4000 // max(1, weight))
-        each[item] = {"min": min(AMMO_LEFT, most // 5), "buy_to": most}
+        most = min(carried.arrows if len(step.ammo) == 1 else carried.arrows_of_two, 4000 // max(1, weight))
+        each[item] = {"min": min(carried.arrows_left, most // 5), "buy_to": most}
     if route.mode == "solo" and not follows:
         # Never a reason to go to town: without them it walks. More are bought when they are used up fast.
-        each[FLY_WING] = {"min": 0, "buy_to": FEW_WINGS if step.on_foot else WINGS}
+        each[FLY_WING] = {"min": 0, "buy_to": carried.fly_wings_on_foot if step.on_foot else carried.fly_wings}
     # The money for all of this comes from what is found there.
     each |= _loot(ground)
     found = {"config": _map(config), "items": _map({"each": each, "potions": {"enabled": True, "eat_found": True}})}
@@ -143,11 +139,11 @@ def _fled(bosses: Iterable[int]) -> dict[int, dict[str, str]]:
 def aim_layers(aim: str) -> dict[str, Map]:
     """What goes over the step for who wants a single map: no errand that leads to other maps. For money all that is not
     worth keeping is sold: what is, has a group of its own in presets/player.yaml."""
-    found = {"config": _map({"exp_quests": False, "eden_quests": False})}
+    found = {"config": _map({"exp_quests": False, "eden_quests": False, "story_quests": False})}
     return found | {"items": _map({"each": {OTHERS: {"do": "sell"}}})} if aim == FOR_MONEY else found
 
 
-def party_layers(part: str, leader: str, route: str = "") -> dict[str, Map]:
+def party_layers(part: str, leader: str, route: str = "", gemstones: int = 10) -> dict[str, Map]:
     """What goes over the step for who trains with the party of the settings (``party``)."""
     config: dict[str, Any] = {
         "home": "prontera",
@@ -179,7 +175,7 @@ def party_layers(part: str, leader: str, route: str = "") -> dict[str, Map]:
             "loot": {"mode": "none"},
         }
         # An acolyte cannot use them yet, but they are light, and the next trip may come after the job change.
-        each[GEMSTONE] = {"min": 0, "buy_to": GEMSTONES}
+        each[GEMSTONE] = {"min": 0, "buy_to": gemstones}
     elif part == FIGHT:
         config |= {
             "lock_map": {"attack_mode": "active", "max_chase_cells": 10, "max_hostiles": 4},
@@ -195,10 +191,11 @@ def quest_layers(
     item: job_quests.Material,
     place: job_quests.HuntingPlace | None,
     ground: Ground | None = None,
-    boss_wings: int = 200,
+    rule: JobQuests = JobQuests(),  # noqa: B008 (frozen)
 ) -> dict[str, Map]:
     """Section to its settings: that place, those monsters, and all of what the step asks for is to be kept. No place:
-    ``item`` is bought in its shop, and nothing else is. ``ground``: the map, if what drops there is to be sold."""
+    ``item`` is bought in its shop, and nothing else is. ``ground``: the map, if what drops there is to be sold.
+    ``rule``: ``job_quests``."""
     if place is None:
         return _shopping(step, item)
     hunt = _all_there(step, item, place)
@@ -229,30 +226,33 @@ def quest_layers(
         # Of a quest for experience: what does not count is left alone until it bites.
         data["monsters"]["default_policy"] = "retaliate"
         data["items"]["each"] |= _loot(ground)
+        if len(place.waypoints) == 1:
+            # All of them are in one corner: there we wait for the next, for a wing would carry us off.
+            data["config"]["teleport_search"] = {"enabled": False}
     elif item.quest or place.fly:
         # One or a few on a whole map, that may be anywhere: only they are looked for, by flying on. The others are
         # struck back at.
         data["monsters"]["default_policy"] = "retaliate"
         # Seen live: found after minutes, and flown from half a second later, for three others stood around it.
         data["monsters"]["rules"] |= {mob: rules[mob] | {"threat_weight": 0} for mob, _ in hunt}
-        data["config"]["teleport_auto"] = {"min_threat_weight": QUEST_THREAT}
+        data["config"]["teleport_auto"] = {"min_threat_weight": rule.search_threat}
         data["config"]["teleport_search"] = {"enabled": True, "after_sec": 2, "use_wings": True, "keep_wings": 5}
-        data["items"]["each"][FLY_WING] = {"min": 0, "buy_to": SEARCH_WINGS}
+        data["items"]["each"][FLY_WING] = {"min": 0, "buy_to": rule.search_wings}
         if step.hurry:
             # Seen live: fifty yellow novus in ten minutes, and on foot from one to the next it was 24, seven times.
             data["config"]["teleport_search"]["after_sec"] = 1
             data["config"]["loot"] = {"mode": "none"}
         if item.foe is not None:
             data["items"]["each"] |= {
-                SYRUP: {"min": 0, "buy_to": FOE_SYRUPS},
-                FLY_WING: {"min": 0, "buy_to": boss_wings},
+                SYRUP: {"min": 0, "buy_to": rule.boss_syrups},
+                FLY_WING: {"min": 0, "buy_to": rule.boss_wings},
             }
             # Seen live: found after two minutes, and flown from at once with three small ones beside it.
-            data["config"]["lock_map"]["max_hostiles"] = FOE_HOSTILES
+            data["config"]["lock_map"]["max_hostiles"] = rule.boss_hostiles
             data["config"]["teleport_auto"]["single_hit_damage"] = "60%"
             data["config"]["town_service"] = {"return_weight_pct": 85, "resume_weight_pct": 65}
             data["config"]["loot"] = {"mode": "none"}
-            data["config"]["teleport_search"] |= {"after_sec": 1, "keep_wings": FOE_KEEPS_WINGS}
+            data["config"]["teleport_search"] |= {"after_sec": 1, "keep_wings": rule.boss_keep_wings}
     return {section: tree_of(tree, SourceRef(job_quests.LABEL, 1)) for section, tree in data.items()}
 
 

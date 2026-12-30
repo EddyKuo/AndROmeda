@@ -1,0 +1,39 @@
+# 古城的宮廷魔法師尼倫（Base 175）：打 gl_cas01_ 的怪，三個任務可以同時接，一天一次（清晨 4 點重算）。
+# 數字讀自 npc/re/quests/quests_exp_175.txt 和 db/re/quest_db.yml，builder 會逐條核對。
+# 進 gl_cas01_ 也是找他，選「我們走吧！」（rules/gates.py）。
+family: glastheim
+name: 尼倫的研究：
+script: npc/re/quests/quests_exp_175.txt
+# 免費傳送師落在 glast_01 54,108，走到他那裡 1 分多鐘，來回再加對話。
+way_min: 6
+npc: [glast_01, 191, 273]
+town: glast_01
+answers:
+- {zh: 我發現的東西, en: What I found}
+- {zh: 這不難。, en: "That's not hard."}
+- {zh: 你發現了什麼？, en: "What do you get?"}
+each:
+- map: gl_cas01_
+  level: 175
+  quest: 8541
+  again: 8542
+  count: {20367: 20, 20368: 20}
+  exp: [8142552, 5674080]
+  answers:
+  - {zh: 空洞之物, en: An Empty Thing}
+- map: gl_cas01_
+  level: 175
+  quest: 8544
+  again: 8545
+  count: {20369: 5, 20371: 5}
+  exp: [2036754, 1425726]
+  answers:
+  - {zh: 凝固點很高之物, en: A Thing with High Freezing Point}
+- map: gl_cas01_
+  level: 175
+  quest: 8547
+  again: 8548
+  count: {20379: 10, 20380: 10}
+  exp: [4138800, 2897160]
+  answers:
+  - {zh: 像鏡子一樣之物, en: A Thing Like A Mirror}

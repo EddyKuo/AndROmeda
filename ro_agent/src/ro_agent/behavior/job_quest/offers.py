@@ -43,9 +43,6 @@ MOST = 0.5
 # test characters, 60 hours in all: 4.8 deaths an hour from 0.06 to 0.10, 13.8 from 0.10 on. It rises all the way, there
 # is no edge. No harder than our own ground by more than ``AS_HARD`` is all right as well.
 AS_HARD = 1.1
-# Died at one, or a blow took so much of our HP: it is too hard until so many levels later, and each time so many more.
-# Seen live: with 12,000 HP on ice_d03_i, where a blow takes 8,000, back again after the first death.
-STRONGER, HARD_BLOW = 3, 0.5
 # With so many that are too hard for us now, the others are as well. Seen live: a monk of level 80, badly geared,
 # went from one to the next, seven in nine minutes: five deaths, 24,000 Zeny.
 WARNED = 2
@@ -177,12 +174,10 @@ def _count(quest: JobQuest) -> int:
 
 
 def _left(s: Situation, quest: JobQuest) -> int:
-    """So many are still to be killed."""
-    entry = _entry(s, quest.quests)
-    if entry is None:
-        kills = _count(quest)
-    else:
-        kills = 0 if entry.complete else sum(max(0, goal.need - goal.count) for goal in entry.objectives)
+    """So many are still to be killed. Some give several quests in one talk."""
+    entries = [entry for entry in s.frame.quests or () if entry.quest_id in quest.quests]
+    goals = (goal for entry in entries if not entry.complete for goal in entry.objectives)
+    kills = sum(max(0, goal.need - goal.count) for goal in goals) if entries else _count(quest)
     brings = quest.reward.brings if quest.reward is not None else ()
     missing = [
         math.ceil(max(0, count - goods.have(s, item)) * 100 / chance) for item, count, chance in brings if chance > 0
@@ -192,8 +187,8 @@ def _left(s: Situation, quest: JobQuest) -> int:
 
 def _is_done(s: Situation, quest: JobQuest) -> bool:
     """Only to be handed in. The log says nothing of a quest that only wants something brought."""
-    entry = _entry(s, quest.quests)
-    return entry is not None and (entry.complete or not entry.objectives) and _left(s, quest) == 0
+    entries = [entry for entry in s.frame.quests or () if entry.quest_id in quest.quests]
+    return bool(entries) and all(e.complete or not e.objectives for e in entries) and _left(s, quest) == 0
 
 
 def _resting(s: Situation, reward: Reward) -> bool:
@@ -204,18 +199,27 @@ def _resting(s: Situation, reward: Reward) -> bool:
     return entry is not None and (entry.ends_at_ms is None or entry.ends_at_ms > s.now)
 
 
+def _has_another(s: Situation, reward: Reward) -> bool:
+    """One of those of the same giver is in the log, of which one may be had at a time. When its time is over, it is
+    struck off by whoever is asked for a new one."""
+    if not any(entry.quest_id in reward.shares for entry in s.frame.quests or ()):
+        return False
+    since = _entry(s, frozenset({reward.again})) if reward.again else None
+    return since is None or since.ends_at_ms is None or since.ends_at_ms > s.now
+
+
 def _worth(s: Situation, o: Offers, quest: JobQuest) -> float:
     """How much more it gives than our own ground, as a factor. 0: not enough, or it cannot be had now."""
     reward, level, begun = quest.reward, s.me.base_level or 0, _entry(s, quest.quests) is not None
     assert reward is not None
     anyway = _anyway(s, quest)
-    if level < reward.levels[0] or o.rests.why_not(quest.name, s.now, level):
+    if level < reward.levels[0] or o.rests.why_not(quest.name, s.now, level) or not _is_open(s, quest):
         return 0
     if anyway and s.memory.chains.rested.why_not(quest.name, s.now):
         return 0
     if begun and _is_outgrown(s, quest):
         return 0
-    if not begun and any(entry.quest_id in reward.shares for entry in s.frame.quests or ()):
+    if not begun and _has_another(s, reward):
         # Its giver has nothing for us before the other one is handed in.
         return 0
     above = _average(reward, 0) - level
@@ -235,6 +239,19 @@ def _worth(s: Situation, o: Offers, quest: JobQuest) -> float:
     minutes = way + left * max(KILL_MIN, each / rate * _tougher(s, o, reward, each))
     factor = (reward.base * o.bonus + left * each) / minutes / rate
     return factor if anyway or factor * 100 >= 100 + s.config.exp_quests.better_by_pct else 0
+
+
+def _is_open(s: Situation, quest: JobQuest) -> bool:
+    """The piece of a story is done without which its giver has nothing for us. Whoever has the quest, or the time to
+    wait for it, has done that piece."""
+    reward, done = quest.reward, s.memory.chains.finished
+    assert reward is not None
+    if done | s.profile.stories_done >= {*reward.after}:
+        return True
+    if _entry(s, quest.quests) is None and not _resting(s, reward):
+        return False
+    done |= {*reward.after}
+    return True
 
 
 def _is_outgrown(s: Situation, quest: JobQuest) -> bool:
@@ -318,8 +335,14 @@ def _each(s: Situation, reward: Reward) -> float:
 def ran_dry(s: Situation) -> None:
     """All potions went at one of these soon after we came."""
     o = s.memory.offers
-    if o.name and is_gathering(s.profile.name) and o.name in s.profile.exp_quests.known:
-        o.rests.put_off(o.name, level=(s.me.base_level or 0) + STRONGER)
+    quest = s.profile.exp_quests.known.get(o.name)
+    if quest is not None and is_gathering(s.profile.name):
+        if _is_done(s, quest) and not o.task.spared:
+            # Seen live: fifteen gasters, ten powders and the rare one were together, and with new potions the ranger
+            # went home and laid all of it into the storage. Once more, only to hand it in.
+            o.task.spared = True
+            return
+        o.rests.put_off(o.name, level=(s.me.base_level or 0) + s.config.exp_quests.again_after_levels)
 
 
 def _is_ruinous(s: Situation, o: Offers) -> bool:
@@ -337,6 +360,9 @@ def _goes_on(s: Situation, o: Offers, quest: JobQuest) -> bool:
         return False
     if _is_outgrown(s, quest):
         return False
+    if entry is None and _has_another(s, reward):
+        # Some givers draw lots: this is not the one that we have asked for, but it is ours now.
+        return False
     if entry is None:
         if o.taken and not reward.again:
             # Handed in. Those without a time to wait are done once a day, when all are wanted.
@@ -351,7 +377,7 @@ def _goes_on(s: Situation, o: Offers, quest: JobQuest) -> bool:
     complete = _is_done(s, quest)
     if not complete and _is_ruinous(s, o):
         s.skip(quest.goal, f"每分鐘要喝掉 {o.task.costs:,.0f} Zeny 的藥水，那裡的怪太痛，先不做")
-        o.rests.put_off(quest.name, level=(s.me.base_level or 0) + STRONGER)
+        o.rests.put_off(quest.name, level=(s.me.base_level or 0) + rule.again_after_levels)
         return False
     if complete or o.task.ms < NONE_MS or (done and o.task.ms < LOOK_MS and not o.task.drunk):
         return True
@@ -399,10 +425,13 @@ def _watch(s: Situation, o: Offers) -> None:
         pace.exp += exp
     _reward(s, o, exp)
     deaths = s.context.counters.get("deaths", 0)
-    hard = hunting and s.memory.worst_hit() >= HARD_BLOW * (s.me.max_hp or math.inf)
+    # Died at one, or a blow took so much of our HP: it is too hard until so many levels later, and each time so many
+    # more. Seen live: with 12,000 HP on ice_d03_i, where a blow takes 8,000, back again after the first death.
+    rule = s.config.exp_quests
+    hard = hunting and s.memory.worst_hit() * 100 >= rule.hard_blow_pct * (s.me.max_hp or math.inf)
     level = s.me.base_level or 0
     if tasked and o.name and (deaths > o.deaths or hard) and level >= o.rests.about(o.name).level:
-        o.rests.put_off(o.name, level=level + STRONGER * o.rests.once_more(o.name))
+        o.rests.put_off(o.name, level=level + rule.again_after_levels * o.rests.once_more(o.name))
     o.deaths = deaths
 
 

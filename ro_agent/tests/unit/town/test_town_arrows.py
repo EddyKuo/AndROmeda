@@ -13,7 +13,7 @@ from ro_agent.behavior.memory import Memory
 from ro_agent.behavior.situation import Situation
 from ro_agent.behavior.town import goods, storing
 from ro_agent.behavior.town.arrows import NOTHING, Plan
-from ro_agent.behavior.town.fletching import LOW
+from ro_agent.config.models import CraftArrows
 from ro_agent.config.profile import LoadedProfile
 from ro_agent.config.routes import Stage, Training
 from ro_agent.engine.ports import PlanContext
@@ -180,7 +180,7 @@ async def test_out_of_the_storage() -> None:
 
 @pytest.mark.parametrize("plain", [0, 1000])
 async def test_in_the_field_before_the_last_one_is_gone(plain: int) -> None:
-    town = await Town(loot(fire=LOW - 1, tree=2, arrow=plain), profile=archer()).begin()
+    town = await Town(loot(fire=CraftArrows().below - 1, tree=2, arrow=plain), profile=archer()).begin()
     await town.until(lambda: bool(town.did(ActionKind.MAKE)))
     assert town.world.me.map == FIELD and town.world.making is None
     kills = town.controller.view().stats.kills

@@ -1,0 +1,55 @@
+# 瑪莉絲走失的孩子，每天一次（凌晨 4 點重來），20 萬／20 萬經驗和 1 個平安符(小)。Base 100，做完馬來港的謹慎村民才有。
+# 要交 1 件翻面襯衫。馬來港的怪都會掉，可是只有 1% 到 2%，所以身上有才開始做；「食月暴龍的陷阱」會給 5 件。
+# 孩子不是在東南邊就是在西邊，每次有人帶走一個就換另一邊。
+chapter: 馬來港
+kind: daily
+name: 瑪莉絲走失的孩子
+after: 馬來港的謹慎村民
+levels: [100, 275]
+again: 7390
+script: npc/re/quests/quests_malaya.txt
+quest_ids: [7388, 7389]
+exp: [200000, 200000]
+needs: {12700: 1}
+never_sell: [12700]
+reward: [{item: 6497, count: 1}]
+steps:
+- when: {quest: 7389}
+  do: talk
+  npc: &mother {map: ma_fild01, x: 200, y: 190}
+  nearest_town: &field ma_fild01
+  fight_back: true
+  well_pct: 80
+  needs_room: &room {slots: 1, weight: 100}
+  gives: [{item: 6497, count: 1}]
+  next: {quest: 7390}
+  source: quests_malaya.txt:2985-3035
+- when: {quest: 7388, has: {12700: 1}}
+  do: talk
+  npc: {map: ma_fild01, x: 251, y: 93}
+  also:
+  - {map: ma_fild01, x: 114, y: 141}
+  nearest_town: *field
+  fight_back: true
+  well_pct: 80
+  in_turn: true
+  retry: 6
+  answers:
+  - {zh: 你想回家嗎？, en: "Do you want to go home?"}
+  - {zh: 拿去吧。, en: "Here you are."}
+  takes: [{item: 12700, count: 1}]
+  next: {quest: 7389}
+  source: quests_malaya.txt:3104-3148
+# 隔天第一次說話只會清掉昨天的紀錄，要再說一次才會派工作
+- when: {no_quest: true}
+  do: talk
+  npc: *mother
+  nearest_town: *field
+  fight_back: true
+  well_pct: 80
+  retry: 3
+  needs_room: *room
+  answers:
+  - {zh: 當然。, en: Of course.}
+  next: {quest: 7388}
+  source: quests_malaya.txt:2985-3090

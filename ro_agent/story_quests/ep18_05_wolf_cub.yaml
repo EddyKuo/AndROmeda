@@ -1,0 +1,44 @@
+# 灰狼村支線之二：史卡尼亞懷疑艾莎養的小狗是狼，去看看，餵牠一塊肉。
+name: 世上沒有壞野獸
+chapter: EP18 祈禱的方向
+after: 歐茲迷宮
+opens: ["灰狼村的聲望 100，十件支線做完剛好 1,000，主線才會繼續", 每日任務：意外的牧羊人]
+levels: [170, 275]
+script: npc/re/quests/quests_18.txt
+quest_ids: [17510, 17511, 17512]
+exp: [7769124, 3000000]
+steps:
+- when: {no_quest: true}
+  do: talk
+  npc: {map: wolfvill, x: 117, y: 119}
+  nearest_town: wolfvill
+  needs_room: {slots: 1}
+  next: {quest: 17510}
+  source: quests_18.txt:6265
+- when: {quest: 17510}
+  do: talk
+  npc: {map: wolfvill, x: 99, y: 178}
+  nearest_town: wolfvill
+  next: {quest: 17511}
+  source: quests_18.txt:6652
+- when: {quest: 17511, has: {517: 1}}
+  do: talk
+  npc: {name: 灰太狼, map: wolfvill, x: 100, y: 177}
+  nearest_town: wolfvill
+  needs_room: {slots: 1}
+  next: {quest: 17512}
+  source: quests_18.txt:6779
+- when: {quest: 17511}
+  do: gather
+  items:
+  - item: 517
+    count: 1
+    shop: {map: prontera, x: 64, y: 125, price: 50}
+  source: quests_18.txt:6796（1 塊肉）
+- when: {quest: 17512}
+  do: talk
+  npc: {map: wolfvill, x: 117, y: 119}
+  nearest_town: wolfvill
+  needs_room: {slots: 1}
+  next: {order: 99}
+  source: quests_18.txt:6265

@@ -476,10 +476,14 @@ class TownMemory:
     idle_wings: int = field(default=0, metadata=until("character"))
     # Where the last navigation ended.
     arrived: Place | None = field(default=None, metadata=until("pause", "trip"))
+    # And the cell we stood on then.
+    ended: Cell | None = field(default=None, metadata=until("pause", "trip"))
     # How often on this map we have walked its last steps ourselves.
     short: int = field(default=0, metadata=until("itself"))
     # Since when the NPC we came for has not been in sight.
     missing_ms: int | None = field(default=None, metadata=until("pause"))
+    # Who has not answered though somebody else stands on his cell.
+    mute: set[str] = field(default_factory=set, metadata=until("pause"))
     # Place in fallback_areas; -1: the main hunting ground.
     area: int = field(default=-1, metadata=until("settings", "stop"))
     area_since_ms: int | None = field(default=None, metadata=until("settings", "stop"))
@@ -926,7 +930,7 @@ class TownMemory:
             if kind is ActionKind.SHOP_BUY and self.allowance is not None:
                 self.allowance = max(0, self.allowance - _paid(ticket))
             if kind is ActionKind.NAVIGATE:
-                self.arrived = place_of(ticket)
+                self.arrived, self.ended = place_of(ticket), self.where[1]
 
     def not_sold(self, fingerprint: str) -> None:
         self.unsold.add(fingerprint)

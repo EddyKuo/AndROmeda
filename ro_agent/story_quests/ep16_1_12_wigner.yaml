@@ -1,0 +1,141 @@
+# 魏格納家族的支線：替約爾根查太太為什麼生氣。要到廚房刷三面牆、找送家具的人，最後收集信物。
+# 材料：聖水、酒精沒有普通怪好打，放在倉庫裡就會去拿；其他的自己打。永恆玫瑰一朵 41,250 Zeny。
+# 三面牆的任務（14481、14480、14482）刷完就從任務視窗消失，只剩 14479，所以看菜瓜布剩幾塊決定輪到哪一面。
+name: 魏格納家的信物
+chapter: EP16.1 七王
+levels: [100, 275]
+script: npc/re/quests/quests_16_1.txt
+zeny: 41250
+quest_ids: [14476, 14477, 14478, 14479, 14481, 14480, 14482, 14483, 14484, 14485, 14486, 14487]
+after: 王宮的請帖
+exp: [1000000, 500000]
+reward: [{item: 6919, count: 10}]
+steps:
+- when: {quest: 14487, has: {748: 1, 6927: 10}}
+  do: talk
+  npc: {name: 尤爾根 魏格納, map: prt_cas_q, x: 95, y: 9}
+  nearest_town: prontera
+  needs_room: {slots: 1, weight: 100}
+  next: {order: 99}
+  source: quests_16_1.txt:10361-11534
+- when: {quest: 14487}
+  do: gather
+  items:
+  - {item: 6927, count: 10, from: [{monster: 1148, name: 梅杜莎, map: beach_dun, amount: 60, chance_pct: 30}], shop: ~}
+  - {item: 748, count: 1, from: [], shop: {map: morocc, x: 34, y: 68, price: 41250}}
+  source: quests_16_1.txt:10958-11076
+- when: {quest: 14486}
+  do: talk
+  npc: {name: 尤爾根 魏格納, map: prt_cas_q, x: 95, y: 9}
+  nearest_town: prontera
+  next: {quest: 14487}
+  source: quests_16_1.txt:10361-11534
+- when: {quest: 14485, has: {6254: 3}}
+  do: talk
+  npc: {name: Furniture Deliveryman, map: prontera, x: 68, y: 68}
+  nearest_town: prontera
+  next: {quest: 14486}
+  source: quests_16_1.txt:12894-13092
+- when: {quest: 14485}
+  do: gather
+  items:
+  - {item: 6254, count: 3, from: [{monster: 1310, name: 牛頭人王, map: gl_dun02, amount: 52, chance_pct: 5}], shop: ~}
+  source: quests_16_1.txt:12999-13070
+- when: {quest: 14484}
+  do: talk
+  npc: {name: Furniture Deliveryman, map: prontera, x: 68, y: 68}
+  nearest_town: prontera
+  next: {quest: 14485}
+  source: quests_16_1.txt:12894-13092
+- when: {quest: 14483}
+  do: talk
+  npc: {name: Maid, map: prt_cas, x: 322, y: 216}
+  nearest_town: prontera
+  next: {quest: 14484}
+  source: quests_16_1.txt:12061-12573
+# 潮濕陰暗的牆壁，要黴菌粉和聖水。刷的時候會重刷幾次，每次 3 秒。
+- when: {quest: 14481, has: {7001: 1, 523: 1}}
+  do: talk
+  npc: {name: 陰暗潮濕的牆壁, map: prt_cas, x: 339, y: 212}
+  nearest_town: prontera
+  needs_room: {slots: 1, weight: 20}
+  stand: [337, 212]
+  source: quests_16_1.txt:12575-12671
+- when: {quest: 14481}
+  do: gather
+  items:
+  - {item: 7001, count: 1, from: [{monster: 1199, name: 龐克, map: c_tower1, amount: 107, chance_pct: 26.68}], shop: ~}
+  - {item: 523, count: 1, from: [], shop: ~, note: 服事系自己做，或在露天商店買}
+  source: quests_16_1.txt:12575-12890
+# 油膩的牆壁，要橘子和酒精。刷的時候會重刷幾次，每次 3 秒。
+- when: {quest: 14480, has: {582: 1, 970: 1}}
+  do: talk
+  npc: {name: 黏黏的牆壁, map: prt_cas, x: 339, y: 198}
+  nearest_town: prontera
+  needs_room: {slots: 1, weight: 20}
+  stand: [337, 198]
+  source: quests_16_1.txt:12673-12776
+- when: {quest: 14480}
+  do: gather
+  items:
+  - {item: 582, count: 1, from: [{monster: 1009, name: 禿鷹, map: moc_fild11, amount: 137, chance_pct: 6}], shop: ~}
+  - {item: 970, count: 1, from: [], shop: ~, note: 鍊金術師公會用材料換，或在露天商店買}
+  source: quests_16_1.txt:12575-12890
+# 漆黑的地板，要細沙和檸檬。刷的時候會重刷幾次，每次 3 秒。
+- when: {quest: 14482, has: {7043: 1, 568: 1}}
+  do: talk
+  npc: {name: 漆黑的地板, map: prt_cas, x: 309, y: 215}
+  nearest_town: prontera
+  needs_room: {slots: 1, weight: 20}
+  stand: [309, 215]
+  next: {quest: 14483}
+  source: quests_16_1.txt:12778-12892
+- when: {quest: 14482}
+  do: gather
+  items:
+  - {item: 7043, count: 1, from: [{monster: 1386, name: 蘇蘭, map: yuno_fild02, amount: 185, chance_pct: 6}], shop: ~}
+  - {item: 568, count: 1, from: [{monster: 1264, name: 人魚, map: iz_dun04, amount: 61, chance_pct: 2}], shop: ~}
+  source: quests_16_1.txt:12575-12890
+- when: {quest: 14479, has: {6928: 3}}
+  do: talk
+  npc: {name: 陰暗潮濕的牆壁, map: prt_cas, x: 339, y: 212, touch: true}
+  nearest_town: prontera
+  stand: [337, 212]
+  back: [330, 208]
+  next: {quest: 14481}
+  source: quests_16_1.txt:12575-12671
+- when: {quest: 14479, has: {6928: 2}}
+  do: talk
+  npc: {name: 黏黏的牆壁, map: prt_cas, x: 339, y: 198, touch: true}
+  nearest_town: prontera
+  stand: [337, 198]
+  back: [330, 200]
+  next: {quest: 14480}
+  source: quests_16_1.txt:12673-12776
+- when: {quest: 14479, has: {6928: 1}}
+  do: talk
+  npc: {name: 漆黑的地板, map: prt_cas, x: 309, y: 215, touch: true}
+  nearest_town: prontera
+  stand: [309, 215]
+  back: [317, 215]
+  next: {quest: 14482}
+  source: quests_16_1.txt:12778-12892
+- when: {quest: 14478}
+  do: talk
+  npc: {name: Maid, map: prt_cas, x: 322, y: 216}
+  nearest_town: prontera
+  needs_room: {slots: 2, weight: 60}
+  next: {quest: 14479}
+  source: quests_16_1.txt:12061-12573
+- when: {quest: 14477}
+  do: talk
+  npc: {name: 凱特琳 魏格納, map: prt_cas_q, x: 96, y: 7}
+  nearest_town: prontera
+  next: {quest: 14478}
+  source: quests_16_1.txt:11536-11696
+- when: {quest: 14476}
+  do: talk
+  npc: {name: 羅比艾樂 魏格納, map: prt_cas_q, x: 82, y: 21}
+  nearest_town: prontera
+  next: {quest: 14477}
+  source: quests_16_1.txt:10011-10272

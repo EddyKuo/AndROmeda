@@ -1,0 +1,256 @@
+# 路恩家的竊案，Base 120：從埃克拉珠街上聽到聲音開始，問完一家人、找六樣證物、再去城裡和城外對口供。
+# 五個人各給 30 萬／15 萬，合計 150 萬／75 萬經驗，還有天地樹果實 2 個、天地樹種子 1 個、橡實堆 20 個和 2 枚史波浪壯麗硬幣。
+# 要打的只有花妖精 5 隻和花瓣怪蟲 30 隻，要花的錢只有流浪商人的 1 萬 Zeny 抽獎。
+# 屋子在 ecl_in04 的一角，門（eclage 156,56 和 ecl_in04 81,102）要用選單進出，第一次是被打昏抬進去的。
+chapter: 埃克拉珠
+name: 路恩家的竊案
+levels: [120, 275]
+script: npc/re/quests/quests_eclage.txt
+quest_ids: [9225, 9226, 9227, 9228, 9229, 9230, 9231, 9232, 9233, 9234, 9235, 9236, 9237, 9238, 9239, 9262, 9240, 9241, 9242, 9243, 9244, 9245, 9246, 9247, 9248, 9249, 9250, 9251, 9252, 9253, 9254, 9255, 9256, 9257, 9258, 9259, 9260]
+exp: [1500000, 750000]
+reward: [{item: 6081, count: 2}, {item: 607, count: 2}, {item: 608, count: 1}, {item: 6558, count: 20}]
+steps:
+# 領賞：一家三口、柯羅安、巴祿民
+- when: {quest: 9262}
+  do: talk
+  fight_back: true
+  npc: &balumin {name: 巴祿民, map: ecl_fild01, x: 98, y: 299}
+  nearest_town: ecl_fild01
+  needs_room: {slots: 5, weight: 60}
+  gives: [{item: 6558, count: 20}]
+  next: {order: 99}
+  source: quests_eclage.txt:5595-5629
+- when: {quest: 9239, map: ecl_in04}
+  do: talk
+  npc: &out {map: ecl_in04, x: 81, y: 102}
+  nearest_town: ecl_in04
+  answers: &leave
+  - {zh: 離開住家。, en: Exit the residence.}
+  next: {map: eclage}
+  source: quests_eclage.txt:6995-7003
+- when: {quest: 9239}
+  do: talk
+  npc: &cruyan {name: 柯羅安, map: eclage, x: 164, y: 102}
+  nearest_town: eclage
+  needs_room: {slots: 1, weight: 30}
+  gives: [{item: 608, count: 1}]
+  next: {quest: 9262}
+  source: quests_eclage.txt:5531-5568
+# 出事的房子外面：要進去才找得到人
+- when: {quest_any: [9225, 9226, 9227, 9228, 9229, 9230, 9234, 9235, 9236, 9237, 9238], not_map: ecl_in04}
+  do: talk
+  npc: {map: eclage, x: 156, y: 56}
+  nearest_town: eclage
+  answers:
+  - {zh: 進入住家。, en: Enter the residence.}
+  next: {map: ecl_in04}
+  source: quests_eclage.txt:6985-6993
+- when: {quest: 9238}
+  do: talk
+  npc: &rosa {map: ecl_in04, x: 77, y: 104}
+  nearest_town: ecl_in04
+  needs_room: {slots: 2, weight: 40}
+  gives: [{item: 6081, count: 1}, {item: 607, count: 1}]
+  next: {quest: 9239}
+  source: quests_eclage.txt:5368-5419
+- when: {quest: 9237}
+  do: talk
+  npc: &dames {map: ecl_in04, x: 85, y: 110}
+  nearest_town: ecl_in04
+  needs_room: {slots: 1, weight: 30}
+  gives: [{item: 607, count: 1}]
+  next: {quest: 9238}
+  source: quests_eclage.txt:5183-5217
+# 大家集合在另一間房間（x 200 以上）
+- when: {quest: 9236, region: {map: ecl_in04, x: [195, 220], y: [185, 210]}}
+  do: talk
+  npc: &gathered {map: ecl_in04, x: 208, y: 194}
+  nearest_town: ecl_in04
+  answers:
+  - {zh: 離開屋子。, en: Leave the house.}
+  next: {region: {map: ecl_in04, x: [70, 95], y: [98, 118]}}
+  source: quests_eclage.txt:6966-6982
+- when: {quest: 9236}
+  do: talk
+  npc: &luen {map: ecl_in04, x: 78, y: 108}
+  nearest_town: ecl_in04
+  needs_room: {slots: 2, weight: 40}
+  gives: [{item: 6081, count: 1}]
+  next: {quest: 9237}
+  source: quests_eclage.txt:5000-5024
+- when: {quest: 9235, region: {map: ecl_in04, x: [195, 220], y: [185, 210]}}
+  do: talk
+  npc: *gathered
+  nearest_town: ecl_in04
+  answers:
+  - {zh: 現在我要揪出小偷。, en: Now I will track down the robber.}
+  - {zh: 柯羅安, en: Cruyan}
+  - {zh: 為了得到和路恩交往的許可, en: To gain permission to date Luen}
+  - {zh: 恐怕不是這樣。, en: "I'm afraid that's not true."}
+  - {zh: 根據巴祿民的說法……, en: "According to Balumin's statements..."}
+  - {zh: 不搜身，直接說明。, en: Explain it without looking.}
+  next: {quest: 9236}
+  source: quests_eclage.txt:6351-6377,6623-6950
+- when: {quest_any: [9234, 9235]}
+  do: talk
+  npc: *luen
+  nearest_town: ecl_in04
+  answers:
+  - {zh: 我知道小偷是誰了。, en: I found out who the robber was.}
+  next: {quest: 9235, region: {map: ecl_in04, x: [195, 220], y: [185, 210]}}
+  source: quests_eclage.txt:4965-4998
+# 對口供：柯羅安、巴祿民、流浪商人
+- when: {quest_any: [9231, 9232, 9233], map: ecl_in04}
+  do: talk
+  npc: *out
+  nearest_town: ecl_in04
+  answers: *leave
+  next: {map: eclage}
+  source: quests_eclage.txt:6995-7003
+- when: {quest: 9233}
+  do: talk
+  npc: {name: 流浪商人, map: eclage, x: 222, y: 131}
+  nearest_town: eclage
+  cost: 10000
+  needs_room: {slots: 2, weight: 60}
+  answers:
+  - {zh: 你在賣什麼？, en: "What are you selling?"}
+  - {zh: 你有賣什麼？, en: "What do you have for sale?"}
+  - {zh: 試試看。, en: Try it.}
+  - {zh: 這是什麼詐騙嗎？蛤？, en: "Is this some kind of fraud? Huh?"}
+  - {zh: 這是什麼詐騙嗎？, en: "Is this some kind of fraud?"}
+  next: {quest: 9234}
+  source: quests_eclage.txt:5716-5812
+- when: {quest: 9259, hunted: true}
+  do: talk
+  fight_back: true
+  npc: *balumin
+  nearest_town: ecl_fild01
+  next: {quest: 9233}
+  source: quests_eclage.txt:5630-5692
+- when: {quest: 9259}
+  do: gather
+  items:
+  - {kill: 2364, quest: 9259, count: 30, from: [{map: ecl_fild01}]}
+  - {kill: 2363, quest: 9259, count: 5, from: [{map: ecl_fild01}]}
+- when: {quest: 9231}
+  do: talk
+  npc: *cruyan
+  nearest_town: eclage
+  needs_room: {slots: 2, weight: 60}
+  next: {quest: 9232}
+  source: quests_eclage.txt:5463-5530
+# 六樣證物，一定要照順序，每次調查 5 秒、四成成功
+- when: {quest: 9257}
+  do: talk
+  npc: *luen
+  nearest_town: ecl_in04
+  next: {quest: 9231}
+  source: quests_eclage.txt:4877-4958
+- when: {quest: 9256}
+  do: talk
+  npc: {map: ecl_in04, x: 80, y: 105}
+  nearest_town: ecl_in04
+  retry: 30
+  answers: &look
+  - {zh: 調查看看。, en: Examine it.}
+  next: {quest: 9257}
+  source: quests_eclage.txt:6219-6288
+- when: {quest: 9255}
+  do: talk
+  npc: {map: ecl_in04, x: 76, y: 107}
+  nearest_town: ecl_in04
+  retry: 30
+  answers: *look
+  next: {quest: 9256}
+  source: quests_eclage.txt:6142-6217
+- when: {quest: 9254}
+  do: talk
+  npc: {map: ecl_in04, x: 83, y: 111}
+  nearest_town: ecl_in04
+  retry: 30
+  answers: *look
+  next: {quest: 9255}
+  source: quests_eclage.txt:6061-6140
+- when: {quest: 9253}
+  do: talk
+  npc: {map: ecl_in04, x: 78, y: 111}
+  nearest_town: ecl_in04
+  retry: 30
+  answers: *look
+  next: {quest: 9254}
+  source: quests_eclage.txt:5993-6059
+- when: {quest: 9252}
+  do: talk
+  npc: {map: ecl_in04, x: 80, y: 112}
+  nearest_town: ecl_in04
+  retry: 30
+  answers:
+  - {zh: 調查。, en: Examine them.}
+  next: {quest: 9253}
+  source: quests_eclage.txt:5921-5991
+- when: {quest: 9230}
+  do: talk
+  npc: {map: ecl_in04, x: 85, y: 104}
+  nearest_town: ecl_in04
+  retry: 30
+  answers:
+  - {zh: 觀察牠, en: Observe it}
+  next: {quest: 9252}
+  source: quests_eclage.txt:5844-5919
+# 問話
+- when: {quest: 9229}
+  do: talk
+  npc: &middle {map: ecl_in04, x: 81, y: 106, touch: true}
+  nearest_town: ecl_in04
+  stand: [82, 106]
+  retry: 5
+  next: {quest: 9230}
+  source: quests_eclage.txt:4492-4596
+- when: {quest: 9228}
+  do: talk
+  npc: *rosa
+  nearest_town: ecl_in04
+  answers:
+  - {zh: 你為什麼直接進屋？, en: "Why did you just go into the house?"}
+  - {zh: 你懷疑誰嗎？, en: "Do you suspect anyone?"}
+  next: {quest: 9229}
+  source: quests_eclage.txt:5228-5366
+- when: {quest: 9227}
+  do: talk
+  npc: *dames
+  nearest_town: ecl_in04
+  answers:
+  - {zh: 他是什麼樣的朋友？, en: "What kind of friend is he?"}
+  - {zh: 他以前有什麼可疑的地方嗎？, en: "Has he been suspicious before?"}
+  next: {quest: 9228}
+  source: quests_eclage.txt:5044-5163
+- when: {quest: 9226}
+  do: talk
+  npc: *luen
+  nearest_town: ecl_in04
+  answers:
+  - {zh: 那個人是男的還是女的？, en: "Was the person male or female?"}
+  - {zh: 最先發現我的是誰？, en: "Who's the first person to find me?"}
+  next: {quest: 9227}
+  source: quests_eclage.txt:4641-4870
+- when: {quest: 9225}
+  do: talk
+  npc: *middle
+  nearest_town: ecl_in04
+  stand: [82, 106]
+  retry: 5
+  answers:
+  - {zh: 我來幫你們抓小偷。, en: "I'll help you catch the thief."}
+  next: {quest: 9226}
+  source: quests_eclage.txt:4355-4491
+- when: {no_quest: true}
+  do: talk
+  npc: {map: eclage, x: 156, y: 51, touch: true}
+  nearest_town: eclage
+  stand: [156, 53]
+  retry: 5
+  answers:
+  - {zh: 這是什麼聲音？, en: "What are these sounds?"}
+  next: {quest: 9225, map: ecl_in04}
+  source: quests_eclage.txt:4314-4353

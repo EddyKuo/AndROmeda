@@ -1,0 +1,24 @@
+# 維爾納研究所的凱美拉（16.2，每天一次）：軍事基地裡的尤斯蘭要人打 10 隻人形凱美拉和 10 隻物質凱美拉。
+# 做完 EP16.2 主線「祝福之星」以後，艾音布羅克 ein_fild04 的菜鳥隨時都會放人進基地，研究所就在基地後門（rules/gates.py）。
+# 凱美拉 Lv 100、HP 3.7 萬，對 100 級上下的角色也不難；同一張圖還有躲起來的研究員（story_quests/ep16_2_55_researchers.yaml）。
+# 數字讀自 npc/re/quests/quests_16_2.txt 和 db/re/quest_db.yml。
+family: werner
+name: 尤斯蘭的請求：
+after: 祝福之星
+script: npc/re/quests/quests_16_2.txt
+way_min: 5
+npc: [que_swat, 161, 53]
+town: ein_fild04
+by_words: true
+answers:
+- {zh: 幫他打倒凱美拉。, en: Help him defeat Chimeras.}
+needs_room: {slots: 1, weight: 40}
+each:
+- map: slabw01
+  level: 100
+  until: 275
+  quest: 7761
+  again: 7762
+  count: {3631: 10, 3632: 10}
+  exp: [300000, 300000]
+  gives: [{item: 25155, count: 3}]

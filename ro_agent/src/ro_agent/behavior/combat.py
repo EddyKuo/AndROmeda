@@ -59,8 +59,6 @@ NEARER_CELLS = 2
 MAX_DELAY_MS = 5_000
 # Ammunition that is in the bag and was refused so often in a row cannot be used with what we have in our hands.
 AMMO_TRIES = 3
-# A few that a monster dropped are not put on in place of what is on.
-WORTH_A_CHANGE = 30
 
 # Backstab steps behind the target, and the server refuses it to whoever stands on the same cell
 # (rathena src/map/skills/thief/backstab.cpp:55).
@@ -263,7 +261,7 @@ def attack_rules(s: Situation, first: Sequence[SkillRule] = (), nearer: list[int
     slow: list[tuple[int, SkillRule]] = []
     short = Short(s, target)
     for index, attack in enumerate(s.config.attack_skills):
-        used: SkillRule = attack
+        path, used = ("config", "attack_skills", index), attack
         if id_of(s.profile.names, "skill", attack.skill) == FIST:
             if s.fist_is_on and not spell_fist.is_due(s):
                 return None  # The blows do more now than what follows.
@@ -276,10 +274,15 @@ def attack_rules(s: Situation, first: Sequence[SkillRule] = (), nearer: list[int
             # and drank 33 of the best potions in a minute.
             used = attack.model_copy(update={"sp_above": None, "min_sp_after": None})
             spends = not _does_the_work(s, attack)
+        elif s.packs and (attack.min_safe_hits or 1) > 1 and thrift.is_built_in(s, *path):
+            # Seen live in Sara's memories: ten guards came at a ranger with 270 of 1,300 SP. One Arrow Storm takes four
+            # fifths of the HP of each, but it waited for 25 % of the SP, and Double Strafe kept them under that. She
+            # drank 120 potions in two minutes; another one died.
+            used = attack.model_copy(update={"sp_above": None, "min_sp_after": None})
         broken = close_up.breaks_off(s, _learned(s, attack), gap)
         if broken is not None:
             slow.append((index, used))
-        path, extra = ("config", "attack_skills", index), [] if broken is None else [broken]
+        extra = [] if broken is None else [broken]
         out = try_rule(s, path, used, Priority.COMBAT, target=target, extra=extra, nearer=nearer)
         if out is not None and (out := short.of_sp(index, used, out)) is not None:
             return out
@@ -789,7 +792,7 @@ def ammo(s: Situation) -> Outcome:
             problem = refused
         elif not stacks:
             problem = "背包沒有"
-        elif shoots and (total < WORTH_A_CHANGE or (named and AMMO.get(item_id) != AMMO.get(on))):
+        elif shoots and (total < s.config.combat.ammo_least or (named and AMMO.get(item_id) != AMMO.get(on))):
             # Another kind was put on for a skill (needs.load); the next one that wants this changes it back.
             continue
         if problem is not None:

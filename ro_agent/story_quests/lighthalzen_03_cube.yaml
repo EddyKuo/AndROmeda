@@ -1,0 +1,318 @@
+# 「潛入活體研究所」：貧民區的彼士本以前是雷根貝勒的研究員，20 個傑勒比結晶就肯帶路。
+# 他把人丟進地下的迷宮。迷宮九間房間各有四個傳點，走錯的隨機丟回開頭三間，走對的在 npc/warps/dungeons/lhz_dun.txt 寫死。
+# 走到底是一間密室：翻東西找鑰匙，三樣形狀的東西放進盒子，拿到研究所進出卡片（2657），再從門出去找彼士本。
+# 他再送一次迷宮，把卡片插進實驗管，走下樓梯就完成。之後貧民區的下水道通得進生體研究所。
+# 密室裡做到哪裡只有伺服器知道，用 order 記；每一樣多翻一次都沒有壞處，所以忘了就從頭翻一遍。
+# 畫後面的號碼有三組，看到哪一組，木桶裡的金屬板就照那一組按，一次一位數。
+# 沒有經驗。「總統」要先做完這一段。
+name: 潛入活體研究所
+chapter: 里希塔樂
+after: 朋友
+levels: [91, 160]
+opens: 從貧民區的下水道進生體研究所
+script: npc/quests/quests_lighthalzen.txt
+more_scripts: [npc/warps/dungeons/lhz_dun.txt]
+quest_ids: [12014]
+exp: [0, 0]
+reward: [{item: 2657, count: 1}]
+never_sell: [2657]
+finished:
+- {zh: 就得從我東北邊那根下水道管子進去。, en: "you gotta enter that Sewer Pipe"}
+steps:
+# 有了卡片、任務也交了，剩下插卡下樓。
+- when: {no_quest: true, region: &room {map: lhz_cube, x: [222, 250], y: [178, 203]}}
+  do: talk
+  npc: {map: lhz_cube, x: 224, y: 197}
+  inputs:
+  - {kind: text, value: "Laboratory Permit"}
+  answers:
+  - {zh: 走下樓梯, en: "Go downstairs"}
+  next: {order: 99}
+  source: quests_lighthalzen.txt:1499-1530
+- when: {quest: 12014, has: {2657: 1}, region: *room}
+  do: talk
+  npc: {map: lhz_cube, x: 250, y: 184}
+  answers:
+  - {zh: 離開, en: "Exit"}
+  next: {map: lighthalzen}
+  source: quests_lighthalzen.txt:1675-1683
+# 地上的文件：紅色鑰匙。
+- when: {quest: 12014, order: [0, 1], region: *room}
+  do: talk
+  npc: {map: lhz_cube, x: 237, y: 198}
+  answers:
+  - {zh: 翻找文件。, en: "Rummage through the files."}
+  next: {order: 2}
+  source: quests_lighthalzen.txt:649-689
+# 抽屜：折疊刀。
+- when: {quest: 12014, order: 2, region: *room}
+  do: talk
+  npc: {map: lhz_cube, x: 242, y: 201}
+  inputs:
+  - {kind: text, value: "Red Key"}
+  next: {order: 3}
+  source: quests_lighthalzen.txt:784-822
+# 箱子上的工具斧。
+- when: {quest: 12014, order: 3, region: *room}
+  do: talk
+  npc: {map: lhz_cube, x: 248, y: 179}
+  answers:
+  - {zh: 拿走工具斧。, en: "Take the utility Axe."}
+  next: {order: 4}
+  source: quests_lighthalzen.txt:824-853
+# 劈開木桶。已經劈開的話會改問號碼，隨便按一個就好。
+- when: {quest: 12014, order: 4, region: *room}
+  do: talk
+  npc: {map: lhz_cube, x: 237, y: 183}
+  inputs:
+  - {kind: text, value: "Axe"}
+  - {kind: number, value: 1}
+  next: {order: 5}
+  source: quests_lighthalzen.txt:855-893
+# 畫後面的號碼。
+- when: {quest: 12014, order: 5, region: *room}
+  do: talk
+  npc: {map: lhz_cube, x: 234, y: 202}
+  answers:
+  - {zh: 看看畫的後面。, en: "Look behind picture."}
+  - {zh: 看看畫的下面。, en: "Look beneath picture."}
+  inputs:
+  - {kind: text, value: "Jackknife"}
+  told:
+  - {zh: "4 3 2 9 1 6 8 2 7", en: "4 3 2 9 1 6 8 2 7", order: 6}
+  - {zh: "3 6 4 1 2 8 7 1 5", en: "3 6 4 1 2 8 7 1 5", order: 7}
+  - {zh: "4 9 3 7 6 2 8 6 6", en: "4 9 3 7 6 2 8 6 6", order: 8}
+  - {zh: "不過現在已經不需要記住了。", en: "no need to memorize them.", order: 10}
+  next: {order: 6}
+  source: quests_lighthalzen.txt:691-782
+# 木桶裡的金屬板：黃色鑰匙。
+- when: {quest: 12014, order: 6, region: *room}
+  do: talk
+  npc: {map: lhz_cube, x: 237, y: 183}
+  inputs:
+  - {kind: number, in_turn: [4, 3, 2, 9, 1, 6, 8, 2, 7]}
+  told:
+  - {zh: "黃色鑰匙", en: "Yellow Key", order: 10}
+  next: {order: 10}
+  source: quests_lighthalzen.txt:895-949
+- when: {quest: 12014, order: 7, region: *room}
+  do: talk
+  npc: {map: lhz_cube, x: 237, y: 183}
+  inputs:
+  - {kind: number, in_turn: [3, 6, 4, 1, 2, 8, 7, 1, 5]}
+  told:
+  - {zh: "黃色鑰匙", en: "Yellow Key", order: 10}
+  next: {order: 10}
+  source: quests_lighthalzen.txt:895-949
+- when: {quest: 12014, order: 8, region: *room}
+  do: talk
+  npc: {map: lhz_cube, x: 237, y: 183}
+  inputs:
+  - {kind: number, in_turn: [4, 9, 3, 7, 6, 2, 8, 6, 6]}
+  told:
+  - {zh: "黃色鑰匙", en: "Yellow Key", order: 10}
+  next: {order: 10}
+  source: quests_lighthalzen.txt:895-949
+# 關掉發電機，床邊的燈才會冷。
+- when: {quest: 12014, order: 10, region: *room}
+  do: talk
+  npc: {map: lhz_cube, x: 224, y: 192}
+  inputs:
+  - {kind: text, value: "Yellow Key"}
+  next: {order: 11}
+  source: quests_lighthalzen.txt:952-999
+# 燈泡裡的黑色鑰匙。
+- when: {quest: 12014, order: 11, region: *room}
+  do: talk
+  npc: {map: lhz_cube, x: 244, y: 201}
+  answers:
+  - {zh: 砸破燈泡。, en: "Smash the light bulb."}
+  next: {order: 12}
+  source: quests_lighthalzen.txt:1001-1034
+# 實驗管：橢圓體。
+- when: {quest: 12014, order: 12, region: *room}
+  do: talk
+  npc: {map: lhz_cube, x: 224, y: 197}
+  inputs:
+  - {kind: text, value: "Black Key"}
+  next: {order: 13}
+  source: quests_lighthalzen.txt:1450-1497
+# 書桌底下和床底下各一根短棍，接成長棍，再從床底下勾出立方體。
+- when: {quest: 12014, order: 13, region: *room}
+  do: talk
+  npc: {map: lhz_cube, x: 234, y: 200}
+  answers:
+  - {zh: 書桌底下, en: "Under the desk"}
+  next: {order: 14}
+  source: quests_lighthalzen.txt:1036-1171
+- when: {quest: 12014, order: 14, region: *room}
+  do: talk
+  npc: {map: lhz_cube, x: 247, y: 198}
+  answers:
+  - {zh: 床底下, en: "Under the bed"}
+  inputs:
+  - {kind: text, value: "Long Stick"}
+  next: {order: 15}
+  source: quests_lighthalzen.txt:1173-1319
+- when: {quest: 12014, order: 15, region: *room}
+  do: talk
+  npc: {map: lhz_cube, x: 247, y: 198}
+  answers:
+  - {zh: 床底下, en: "Under the bed"}
+  inputs:
+  - {kind: text, value: "Long Stick"}
+  next: {order: 16}
+  source: quests_lighthalzen.txt:1173-1319
+# 高腳杯裡生鏽的鑰匙，用藥劑洗乾淨，打開櫃子：多邊形。
+- when: {quest: 12014, order: 16, region: *room}
+  do: talk
+  npc: {map: lhz_cube, x: 229, y: 184}
+  answers:
+  - {zh: 檢查高腳杯。, en: "Examine the goblet."}
+  next: {order: 17}
+  source: quests_lighthalzen.txt:1321-1348
+- when: {quest: 12014, order: 17, region: *room}
+  do: talk
+  npc: {map: lhz_cube, x: 231, y: 202}
+  inputs:
+  - {kind: text, value: "Rusty Key"}
+  next: {order: 18}
+  source: quests_lighthalzen.txt:1350-1396
+- when: {quest: 12014, order: 18, region: *room}
+  do: talk
+  npc: {map: lhz_cube, x: 249, y: 191}
+  answers:
+  - {zh: 打開, en: "Open"}
+  inputs:
+  - {kind: text, value: "Green Key"}
+  next: {order: 19}
+  source: quests_lighthalzen.txt:1398-1448
+# 三樣放進盒子裡。
+- when: {quest: 12014, order: 19, region: *room}
+  do: talk
+  npc: {map: lhz_cube, x: 248, y: 193}
+  answers:
+  - {zh: 橢圓形的洞, en: "Oval Hole"}
+  - {zh: 打開盒子。, en: "Open the box."}
+  inputs:
+  - {kind: text, value: "Oval"}
+  next: {order: 20}
+  source: quests_lighthalzen.txt:1549-1588
+- when: {quest: 12014, order: 20, region: *room}
+  do: talk
+  npc: {map: lhz_cube, x: 248, y: 193}
+  answers:
+  - {zh: 立方體的洞, en: "Cube Hole"}
+  - {zh: 打開盒子。, en: "Open the box."}
+  inputs:
+  - {kind: text, value: "Cube"}
+  next: {order: 21}
+  source: quests_lighthalzen.txt:1589-1615
+- when: {quest: 12014, order: 21, region: *room}
+  do: talk
+  npc: {map: lhz_cube, x: 248, y: 193}
+  answers:
+  - {zh: 多邊形的洞, en: "Polygon Hole"}
+  - {zh: 打開盒子。, en: "Open the box."}
+  inputs:
+  - {kind: text, value: "Polygon"}
+  next: {order: 22}
+  source: quests_lighthalzen.txt:1616-1643
+- when: {quest: 12014, order: 22, region: *room}
+  do: talk
+  npc: {map: lhz_cube, x: 248, y: 193}
+  answers:
+  - {zh: 打開盒子。, en: "Open the box."}
+  next: {has: {2657: 1}}
+  source: quests_lighthalzen.txt:1645-1673
+# 迷宮：每間房走寫死的那個傳點。第二次進來也走這裡。
+- when: {region: {map: lhz_cube, x: [57, 76], y: [184, 201]}}
+  do: warp
+  npc: {map: lhz_cube, x: 67, y: 200, touch: true}
+  back: [67, 193]
+  source: npc/warps/dungeons/lhz_dun.txt:132-146
+- when: {region: {map: lhz_cube, x: [57, 76], y: [127, 145]}}
+  do: warp
+  npc: {map: lhz_cube, x: 74, y: 136, touch: true}
+  back: [66, 136]
+  source: npc/warps/dungeons/lhz_dun.txt:116-131
+- when: {region: {map: lhz_cube, x: [57, 76], y: [65, 83]}}
+  do: warp
+  npc: {map: lhz_cube, x: 66, y: 67, touch: true}
+  back: [66, 74]
+  source: npc/warps/dungeons/lhz_dun.txt:100-115
+- when: {region: {map: lhz_cube, x: [57, 76], y: [9, 27]}}
+  do: warp
+  npc: {map: lhz_cube, x: 66, y: 26, touch: true}
+  back: [66, 18]
+  source: npc/warps/dungeons/lhz_dun.txt:147-157
+- when: {region: {map: lhz_cube, x: [1, 19], y: [184, 201]}}
+  do: warp
+  npc: {map: lhz_cube, x: 3, y: 192, touch: true}
+  back: [10, 193]
+  source: npc/warps/dungeons/lhz_dun.txt:201-211
+- when: {region: {map: lhz_cube, x: [1, 19], y: [127, 145]}}
+  do: warp
+  npc: {map: lhz_cube, x: 18, y: 136, touch: true}
+  back: [10, 136]
+  source: npc/warps/dungeons/lhz_dun.txt:186-200
+- when: {region: {map: lhz_cube, x: [1, 19], y: [65, 83]}}
+  do: warp
+  npc: {map: lhz_cube, x: 10, y: 67, touch: true}
+  back: [10, 74]
+  source: npc/warps/dungeons/lhz_dun.txt:172-185
+- when: {region: {map: lhz_cube, x: [1, 19], y: [9, 27]}}
+  do: warp
+  npc: {map: lhz_cube, x: 10, y: 11, touch: true}
+  back: [10, 18]
+  source: npc/warps/dungeons/lhz_dun.txt:158-171
+- when: {region: {map: lhz_cube, x: [113, 131], y: [9, 27]}}
+  do: warp
+  npc: {map: lhz_cube, x: 115, y: 18, touch: true}
+  back: [123, 18]
+  source: npc/warps/dungeons/lhz_dun.txt:212-226
+# 彼士本：問五次他才開價。
+- when: {quest: 12014, has: {2657: 1}}
+  do: talk
+  npc: &fishbone {map: lighthalzen, x: 341, y: 224}
+  nearest_town: lighthalzen
+  answers:
+  - {zh: 好啊, en: "Sure"}
+  next: {no_quest: true, map: lhz_cube}
+  source: quests_lighthalzen.txt:563-627
+- when: {quest: 12014, order: 0, has: {909: 20}}
+  do: talk
+  npc: *fishbone
+  nearest_town: lighthalzen
+  answers:
+  - {zh: 拿去吧！, en: "Here you go!"}
+  - {zh: 還沒。, en: "Not yet."}
+  - {zh: 不是。, en: "No."}
+  told:
+  - {zh: 再告訴你真正需要知道的事。, en: "really need to know.", order: 1}
+  - {zh: 你慢慢來。, en: "Just take your time.", order: 1}
+  - {zh: 你在那裡一定吃了不少苦頭。, en: "really had a hard time", order: 1}
+  next: {order: 1}
+  source: quests_lighthalzen.txt:422-491
+- when: {quest: 12014, order: 0}
+  do: gather
+  items:
+  - {item: 909, count: 20, from: [{monster: 2398, map: prt_fild08}, {monster: 1002, map: prt_fild08}]}
+- when: {quest: 12014, order: [1, 23]}
+  do: talk
+  npc: *fishbone
+  nearest_town: lighthalzen
+  answers:
+  - {zh: 是。, en: "Yes."}
+  next: {map: lhz_cube}
+  source: quests_lighthalzen.txt:492-562
+- when: {no_quest: true}
+  do: talk
+  npc: *fishbone
+  nearest_town: lighthalzen
+  retry: 8
+  answers:
+  - {zh: 好。, en: "Okay."}
+  - {zh: 好啊, en: "Sure"}
+  next: {quest: 12014}
+  source: quests_lighthalzen.txt:210-421

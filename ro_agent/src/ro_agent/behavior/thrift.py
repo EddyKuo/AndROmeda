@@ -21,15 +21,9 @@ from ro_agent.config.values import Amount
 from ro_agent.engine.types import SkillState
 from ro_agent.rules.names import id_of
 
-# So many times the damage for the same SP, for skills are not alike from blow to blow.
-MARGIN = 1.5
-# For what comes back within so many seconds a weak skill waits; plain blows go on meanwhile.
-WAIT_SEC = 10
 # SP come back once in so many seconds, twice as many for who sits (rathena conf/battle/player.conf,
 # natural_healsp_interval; status.cpp status_calc_regen).
 REGEN_SEC = 8
-# Under a limit higher than this SP are kept for something else, a heal mostly, and no bottle is opened for an attack.
-DRINK_AT_MOST_PCT = 35
 
 
 def is_built_in(s: Situation, *path: str | int) -> bool:
@@ -67,9 +61,11 @@ def does_more(s: Situation, strong: SkillState, weak: SkillState, hp: int | None
         return hp is None or hp > small
     if blow <= small:
         return False
+    # More for the same SP by a margin, for skills are not alike from blow to blow.
+    margin = s.config.combat.sp_saving_times
     if hp is not None and hp > 0:
-        return small == 0 or strong.sp_cost * _casts(hp, blow) * MARGIN <= weak.sp_cost * _casts(hp, small)
-    return small * strong.sp_cost * MARGIN <= blow * weak.sp_cost
+        return small == 0 or strong.sp_cost * _casts(hp, blow) * margin <= weak.sp_cost * _casts(hp, small)
+    return small * strong.sp_cost * margin <= blow * weak.sp_cost
 
 
 def _casts(hp: int, blow: int) -> int:
@@ -77,13 +73,13 @@ def _casts(hp: int, blow: int) -> int:
 
 
 def comes_soon(s: Situation, cost: int) -> bool:
-    """So many SP are there before long, without a bottle."""
+    """So many SP are there before long, without a bottle. A weak skill waits for that; plain blows go on meanwhile."""
     have, most = s.me.sp, s.me.max_sp
     if have is None or most is None or cost > most or s.no_regen:
         return False
     base, more, _ = (s.me.stats or {}).get("int", (0, 0, 0))
     each = 1 + (base + more) // 6 + most // 100
-    return (cost - have) * REGEN_SEC <= each * WAIT_SEC
+    return (cost - have) * REGEN_SEC <= each * s.config.combat.sp_wait_sec
 
 
 def sooner(s: Situation, rule: RecoveryItem, index: int) -> Amount | None:
@@ -94,7 +90,10 @@ def sooner(s: Situation, rule: RecoveryItem, index: int) -> Amount | None:
     if not is_built_in(s, "config", "recovery_items", index):
         return None
     least = min(_wanted(s), default=0)
-    if least * 100 > DRINK_AT_MOST_PCT * (s.me.max_sp or 0) or least <= (rule.sp_below.reserve(s.me.max_sp) or 0):
+    # Under a higher limit SP are kept for something else, a heal mostly, and no bottle is opened for an attack.
+    if least * 100 > s.config.combat.sp_drink_at_most_pct * (s.me.max_sp or 0) or least <= (
+        rule.sp_below.reserve(s.me.max_sp) or 0
+    ):
         return None
     return Amount(least)
 

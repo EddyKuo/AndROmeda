@@ -151,6 +151,10 @@ HIT_MEMORY_MS = 5_000
 ATTACK_QUIET_MS = 3_000
 # An attack asked for again and again from one cell without a blow, not even a miss: it is left.
 IN_VAIN_MS = 8_000
+# So long nobody else is in sight before a hurt one that the quest wants is taken for left behind.
+ALONE_MS = 2_000
+# So often a monster gets HP back without having come below its least before it is let be.
+HEALED_TIMES = 8
 # Out of potions so often within minutes: more time goes into the way than into the hunt (behavior.routes).
 TOO_OFTEN_DRY = 2
 # What we struck is ours for this long out of sight; and for how long what lies where it fell goes before a new fight.
@@ -480,6 +484,8 @@ class Memory:
     # seen to have: dealt that, it is dead, though the news comes a second later.
     dealt: dict[str, int] = field(default_factory=dict, metadata=until("landing"))
     hp_left: dict[str, int] = field(default_factory=dict, metadata=until("landing"))
+    # The least HP that we brought each to, and how often it got some back since.
+    healed_up: dict[str, tuple[int, int]] = field(default_factory=dict, metadata=until("landing"))
     most_hp: dict[int, int] = field(default_factory=dict, metadata=until("character"))
     # On the way through a place: since when we fight the one that came at us, and the kinds that we did nothing to
     # (job_quest.beset).
@@ -489,6 +495,8 @@ class Memory:
     can_hurt: set[int] = field(default_factory=set, metadata=until("life"))
     # Since when nobody can tell whether another player fights a monster that we would take.
     unsure: dict[str, int] = field(default_factory=dict, metadata=until("landing"))
+    # Since when one that the quest wants is in sight with no player outside our party there.
+    alone_ms: dict[str, int] = field(default_factory=dict, metadata=until("landing"))
     kills: list[tuple[Cell, int]] = field(default_factory=list, metadata=until("landing"))
     # What we were fighting in the last frame; when one of them was last gone from sight.
     fought: frozenset[str] = field(default=frozenset(), metadata=until("landing"))
@@ -574,6 +582,9 @@ class Memory:
         self.struck_ms = {k: v for k, v in self.struck_ms.items() if k in in_sight}
         self._see_healed(frame)
         self.unsure = {k: v for k, v in self.unsure.items() if k in in_sight}
+        strangers = any(unit.kind is UnitKind.PLAYER and not unit.party_member for unit in frame.units)
+        sought = () if strangers else [unit.key for unit in frame.units if unit.class_id in self.quest.sought]
+        self.alone_ms = {key: self.alone_ms.get(key, now) for key in sought}
         for unit in frame.units:
             if unit.kind is UnitKind.MONSTER and unit.class_id is not None and unit.max_hp:
                 self.most_hp[unit.class_id] = unit.max_hp
@@ -604,6 +615,25 @@ class Memory:
         healed = {key for key, hp in left.items() if hp > self.hp_left.get(key, hp)}
         in_sight = {unit.key for unit in frame.units} - healed
         self.dealt, self.hp_left = {k: v for k, v in self.dealt.items() if k in in_sight}, left
+        self._see_healed_again_and_again(frame, healed)
+
+    def _see_healed_again_and_again(self, frame: Frame, healed: set[str]) -> None:
+        """Somebody beside it gives back what we take. Seen live: a box of 30 HP that loses one a blow, next to an
+        incarnation of Morocc that heals its friends, was struck for two and a half minutes. Bosses are for whoever
+        leads the fight against them."""
+        seen, self.healed_up = self.healed_up, {}
+        for unit in frame.units:
+            if unit.hp is None or unit.key not in self.struck_ms or unit.boss or unit.class_id == self.quest.foe:
+                continue
+            least, times = seen.get(unit.key, (unit.hp, 0))
+            if unit.hp < least:
+                least, times = unit.hp, 0
+            elif unit.key in healed:
+                times += 1
+            if times < HEALED_TIMES:
+                self.healed_up[unit.key] = (least, times)
+            else:
+                self.suspend(f"unit:{unit.key}", frame.now_ms + GIVE_UP_MS, f"補血 {times} 次，打不下去，先放棄")
 
     def _see_around(self, context: PlanContext) -> None:
         """With other gear, on another map or as another job a skill may well work."""
@@ -1117,6 +1147,11 @@ class Memory:
 
     def given_up(self) -> dict[str, str]:
         return {k.removeprefix("unit:"): why for k, (_, why) in self.suspended.items() if k.startswith("unit:")}
+
+    def nobodys(self, now: int) -> set[str]:
+        """Hurt before we came, and whoever did it has gone. Seen live: a Sonia of 15 HP of 20, left behind by a wing
+        of our own; we stood beside it for eight seconds and flew on."""
+        return {key for key, since in self.alone_ms.items() if now - since >= ALONE_MS}
 
     def attack_goes_on(self, key: str, now: int, in_reach: bool = False) -> bool:
         return self.attacking == key and now - self.attack_seen_ms < quiet_ms(in_reach)

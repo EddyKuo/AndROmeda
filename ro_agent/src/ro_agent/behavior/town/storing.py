@@ -16,15 +16,6 @@ from ro_agent.rules.quiver_table import QUIVERS
 from ro_agent.rules.unstorable_table import UNSTORABLE
 from ro_agent.rules.worth_table import PAYS
 
-# What no shop wants waits for the next visit to the storage below this share of the weight.
-LEFTOVER_PCT = 10
-# So much is taken out of the storage of ammunition that no supply is written for.
-SOME_AMMO = 500
-# Out of the storage at most so many things at once, to be sold when there is no money at all.
-MOST_FOR_SALE = 10
-# What is of no use comes out of the storage to be sold when the lot of it brings this much: each one takes a second.
-LOT_ZENY = 1_000
-
 
 def verdicts(s: Situation) -> list[goods.Verdict]:
     """The one answer to it: the trip goes by this, and the console shows it."""
@@ -93,7 +84,8 @@ def leftover_is_heavy(s: Situation) -> bool:
     left = [item for item in s.frame.bag or () if item.fingerprint in trip.leftover]
     if not s.me.max_weight or any(item.unit_weight is None for item in left):
         return True
-    return sum((item.unit_weight or 0) * item.amount for item in left) * 100 >= LEFTOVER_PCT * s.me.max_weight
+    least = s.profile.settings.items.leftover_pct
+    return sum((item.unit_weight or 0) * item.amount for item in left) * 100 >= least * s.me.max_weight
 
 
 def for_sale_in(s: Situation, stored: tuple[BagItem, ...]) -> BagItem | None:
@@ -108,7 +100,7 @@ def for_sale_in(s: Situation, stored: tuple[BagItem, ...]) -> BagItem | None:
     clears = items.clear_storage and (s.memory.town.trip is None or "shop" not in s.memory.town.trip.done)
     if not (poor or jewels or clears):
         return None
-    if (poor or clears) and len(goods.to_sell(s)) >= MOST_FOR_SALE:
+    if (poor or clears) and len(goods.to_sell(s)) >= s.profile.settings.items.clear_storage_kinds:
         return None
     refused = {*s.memory.town.refused(ActionKind.STORAGE_TAKE), *s.memory.town.refused(ActionKind.SHOP_SELL)}
     carried_along = {item_id for item_id, _, _ in goods.supplies(s)} | goods.in_use(s)
@@ -137,7 +129,8 @@ def _is_only_in_the_way(s: Situation, item: BagItem) -> bool:
     much in the storage was too little once it was in the bag, and went to and fro eight times a second."""
     if item.category == "equipment" or (s.memory.town.trip is not None and item.item_id in s.memory.town.trip.cleared):
         return False
-    return PAYS.get(item.item_id, 0) * too_many_in(s, item) >= LOT_ZENY
+    # Each one takes a second.
+    return PAYS.get(item.item_id, 0) * too_many_in(s, item) >= s.profile.settings.items.clear_storage_zeny
 
 
 def too_many_in(s: Situation, item: BagItem) -> int:
@@ -164,9 +157,11 @@ def to_take(s: Situation) -> list[tuple[int, int, str]]:
     if combat.out_of_ammo(s):
         # Any kind that can be shot will do, also one that we do not usually carry.
         kinds = {ref: id_of(s.profile.names, "item", ref) for ref in shafts.refs(s)}
-        wanted |= {i: (SOME_AMMO, s.label("item", r)) for r, i in kinds.items() if i is not None and i not in wanted}
+        some = s.profile.settings.items.ammo_from_storage
+        wanted |= {i: (some, s.label("item", r)) for r, i in kinds.items() if i is not None and i not in wanted}
     wanted |= {item_id: (count, goods.called(s, item_id)) for item_id, count in progress.lacked(s).items()}
     wanted |= {item.item: (item.count, item.name) for item in progress.to_fetch(s)}
+    wanted |= {i: (n, goods.called(s, i)) for i, n in progress.for_a_story(s).items() if n > wanted.get(i, (0, ""))[0]}
     missing = [
         (item_id, keep - there, label)
         for item_id, (keep, label) in wanted.items()

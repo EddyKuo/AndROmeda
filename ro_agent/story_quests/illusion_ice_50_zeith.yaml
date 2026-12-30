@@ -1,0 +1,106 @@
+# 極凍幻影（ice_d03_i）的布里德和杰思，Base 110。整段劇情每天重來一次，凌晨 4 點換日，第一次和之後都一樣。
+# 兩個人凍在冰裡：先找 10 根乾樹枝，再打一種怪 10 隻（四種隨機一種），然後把兩塊冰打碎。
+# 乾沙堆翻一次要 5 秒，九成有東西（腳本 5468 行），翻過的 30 秒後才長回來。
+# 冰裡的人是腳本叫出來的怪（3798、3797，HP 100，每下只扣 1），就在 NPC 旁邊。
+# 兩個人是隱形的，走到 13 格內才會出現（cine1#frozen）。
+chapter: 極凍幻影
+kind: daily
+name: 冰裡的布里德和杰思
+again: 15115
+levels: [110, 275]
+script: npc/re/quests/quests_illusion_dungeons.txt
+quest_ids: [15110, 15111, 15117, 15118, 15119, 15112, 15113]
+exp: [1200000, 1200000]
+reward: [{item: 25271, count: 3}]
+steps:
+- when: {quest: 15113, hunted: true}
+  do: talk
+  npc: &zeith {name: 杰思, map: ice_d03_i, x: 155, y: 43}
+  nearest_town: ice_d03_i
+  needs_room: {slots: 1}
+  answers:
+  - {zh: "- 報什麼仇？說起來，你們是怎麼被冰凍的？", en: "- What revenge? How did you get frozen, anyway?"}
+  next: {quest: 15115}
+  source: quests_illusion_dungeons.txt:5312-5413
+- when: {quest: 15113}
+  do: gather
+  items:
+  - {kill: 3797, quest: 15113, count: 1, from: [{map: ice_d03_i, x: 150, y: 42}]}
+- when: {quest: 15112, hunted: true}
+  do: talk  # 先點布里德，杰思才會出現
+  npc: &vrid {name: 布里德, map: ice_d03_i, x: 150, y: 43}
+  also:
+  - *zeith
+  in_turn: true
+  nearest_town: ice_d03_i
+  next: {quest: 15113}
+  source: quests_illusion_dungeons.txt:5281-5311
+- when: {quest: 15112}
+  do: gather
+  items:
+  - {kill: 3798, quest: 15112, count: 1, from: [{map: ice_d03_i, x: 155, y: 42}]}
+- when: {quest_any: [15111, 15117, 15118, 15119], hunted: true}
+  do: talk
+  npc: *zeith
+  nearest_town: ice_d03_i
+  answers:
+  - {zh: "- 什麼愚蠢的故事？", en: "- What stupid story?"}
+  next: {quest: 15112}
+  source: quests_illusion_dungeons.txt:5171-5277
+- when: {quest: 15111}
+  do: gather
+  items:
+  - {kill: 3794, quest: 15111, count: 10, from: [{map: ice_d03_i}]}
+- when: {quest: 15117}
+  do: gather
+  items:
+  - {kill: 3792, quest: 15117, count: 10, from: [{map: ice_d03_i}]}
+- when: {quest: 15118}
+  do: gather
+  items:
+  - {kill: 3793, quest: 15118, count: 10, from: [{map: ice_d03_i}]}
+- when: {quest: 15119}
+  do: gather
+  items:
+  - {kill: 3795, quest: 15119, count: 10, from: [{map: ice_d03_i}]}
+- when: {quest: 15110, has: {25309: 10}}
+  do: talk  # 有一個選單只有角色自己的名字，只有一項就直接選
+  npc: *zeith
+  nearest_town: ice_d03_i
+  answers:
+  - {zh: "- 例如什麼？", en: "- Like what?"}
+  next: {quest_any: [15111, 15117, 15118, 15119]}
+  source: quests_illusion_dungeons.txt:5002-5167
+- when: {quest: 15110}
+  do: talk
+  npc: {name: 乾沙堆, map: ice_d03_i, x: 160, y: 48}
+  also:
+  - {map: ice_d03_i, x: 137, y: 38}
+  - {map: ice_d03_i, x: 111, y: 45}
+  - {map: ice_d03_i, x: 126, y: 73}
+  - {map: ice_d03_i, x: 150, y: 104}
+  - {map: ice_d03_i, x: 171, y: 72}
+  - {map: ice_d03_i, x: 186, y: 44}
+  - {map: ice_d03_i, x: 238, y: 64}
+  - {map: ice_d03_i, x: 219, y: 90}
+  - {map: ice_d03_i, x: 230, y: 111}
+  - {map: ice_d03_i, x: 189, y: 112}
+  - {map: ice_d03_i, x: 187, y: 149}
+  - {map: ice_d03_i, x: 186, y: 188}
+  - {map: ice_d03_i, x: 214, y: 208}
+  in_turn: true
+  silent: 9  # 進度條 5 秒，被打到就斷掉，視窗也不會關
+  nearest_town: ice_d03_i
+  needs_room: {slots: 1}
+  retry: 40
+  next: {has: {25309: 10}}
+  source: quests_illusion_dungeons.txt:5449-5507
+- when: {no_quest: true}
+  do: talk
+  npc: *zeith
+  nearest_town: ice_d03_i
+  answers:
+  - {zh: －你在叫我嗎？, en: "- Are you calling me?"}
+  - {zh: －要怎麼把你們放出來？, en: "- How can I let you out?"}
+  next: {quest: 15110}
+  source: quests_illusion_dungeons.txt:4946-5000

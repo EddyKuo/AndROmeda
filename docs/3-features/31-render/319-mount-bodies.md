@@ -1,4 +1,4 @@
-# 319 坐騎身體：職業坐騎、通用坐騎與服裝
+# 319 坐騎身體：職業坐騎、通用坐騎與服裝，還有鷹與狼
 
 2026-12-07 補上。之前 `ro_client` 騎上任何坐騎，畫面都不會變；現在職業坐騎（大嘴鳥、龍、狼、魔導機甲、獅鷲）、商城的通用坐騎（坐騎韁繩），以及婚紗、聖誕裝等服裝，都會換成對應的身體。檢查結果：twRO 資源裡所有 150 個玩家職業都有通用坐騎身體，284 組「職業 × 性別」的坐騎身體共 344 個，全部找得到（[319-mount-bodies.tsv](319-mount-bodies.tsv)）。
 
@@ -96,3 +96,28 @@ python tools/mcp/scenarios/mount_case.py --client build/ro_client/Release/ro_cli
 - 第二套外觀（`LOOK_BODY2`，4331–4350）本來就還沒支援，騎乘時的第二套外觀也一樣。roBrowserLegacy 用 `cashMountCostume` 處理（`EntityView.js:565-575`）。
 - 頭上特效有一條「騎通用坐騎時頭的位置」規則，rustnarok-client 在 `world_str::Body` 裡用到 `rides`（`upstream/rustnarok-client/src/draw.rs:27-30`），本專案還沒有。
 - 推車跟隨距離仍只看 option 的坐騎位元（`ro_client/src/world/cart_follow.cpp:46`），騎通用坐騎時沒有拉遠。roBrowserLegacy 會一起看 `allRidingState`（`upstream/roBrowserLegacy/src/Renderer/Entity/EntityWalk.js:856`）。
+
+## 6. 頭上的鷹與腳邊的狼
+
+2026-12-29 補上。之前伺服器有送「帶著鷹」的狀態，client 卻沒有畫鷹的程式，獵人領了鷹也看不到；遊俠的狼也一樣，只有騎上去才看得到。
+
+![左：獵人的鷹和遊俠的貓頭鷹；右：遊俠的狼](../../images/falcon_warg.jpg)
+
+| 項目 | 內容 | 出處 |
+| --- | --- | --- |
+| 什麼時候畫 | 玩家的 option 有 `OPTION_FALCON` 0x10 就畫鷹，有 `OPTION_WUG` 0x100000 就畫狼。騎著狼（`OPTION_WUGRIDER` 0x200000）時，狼是角色的身體，不另外畫 | `upstream/rathena/src/map/status.hpp:3030`、`:3046` |
+| 圖檔 | 獵人 `이팩트/매`、神射手 `이팩트/매2`、遊俠 `이팩트/owl`、風鷹狩獵者 `이팩트/windhawk_hawk`；狼是 `몬스터/워그`，風鷹狩獵者是 `이팩트/windhawk_wolf`。小獵人、小遊俠共用大人的圖，換成比較小的 ACT | `upstream/rustnarok-client/src/actor.rs` `companion_sprites`；`upstream/roBrowserLegacy/src/DB/Jobs/ActorResourcePaths.js` |
+| 鷹怎麼飛 | 離地 25 個世界單位（5 格），從主人背後 2 格飛進來；離 12 以上每 1/60 秒飛 1 單位，12 到 3 之間每次補上距離的 1/20，3 以內停住拍翅 | 同上 `falcon_step` |
+| 狼怎麼跟 | 主人走到 15 單位（3 格）外才動，每 1/60 秒跑 0.7 單位；主人倒地時狼也趴下 | 同上 `warg_step` |
+| 閃電衝擊（技能 129） | 收到傷害封包時，鷹朝目標腳下俯衝，每 16 ms 走全程的 1/10，飛過頭之後再回到主人頭上 | 同上 `Companion::dive`、`tick` |
+
+程式在 `ro_client/src/world/companion_follow.*`（移植 rustnarok-client，MIT OR Apache-2.0），畫面由 `render_world.cpp` 的 `collect_companions()` 跟手推車一起排序、一起畫。測試是 `ro_client/tests/companion_follow_test.cpp`。
+
+跟參考 client 不一樣的地方：
+
+- **鷹飛得比較高**：本專案的名字和血量畫在頭上（原版在腳下），鷹照原本的高度會被字蓋住。現在會量出名字和血條的高度，讓鷹停在最上面那行字的上方；不顯示名字時就是原本的 25 單位。
+- **俯衝的結尾**：rustnarok-client 在第 25 個 tick 之後讓鷹上下甩動，每次乘 −1.9，算出來會鑽到地下上千單位。本專案到第 25 個 tick 就直接飛回主人身邊。
+- 主人在同一張地圖瞬移超過 150 單位（30 格）時，鷹和狼直接出現在主人背後，不會橫越整張地圖飛過來。
+- 狼的圖比手推車低很多，前腳會被地面切掉，所以畫的時候往鏡頭方向拉近一點。
+
+2026-12-29 在測試伺服器（port 7910）看過的畫面：獵人與遊俠的鷹（自己的和別人的）、走路跟隨、閃電衝擊俯衝、遊俠的狼站著和跟著走。神射手、風鷹狩獵者和小職業只驗證過會挑哪個圖檔，沒有實際登入看。狼的主人受擊時狼會縮一下的動作還沒做。

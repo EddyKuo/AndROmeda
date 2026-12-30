@@ -292,6 +292,9 @@ RO_ONLINE_HANDLER(Online::on_zc_notify_skill) {
         }
     }
     if (hit.level >= 0) shout_skill(hit.source, hit.skill); // skill-flow: onEntityUseSkillToAttack
+    if (hit.skill == companion_follow::blitz_beat && hit.source != hit.target && falcon_dives.size() < 64) {
+        falcon_dives.emplace_back(hit.source, hit.target);
+    }
     if (hit.source != hit.target) {
         homun_ai.on_hit(hit.source, hit.target, double(SDL_GetTicks())); // homun_ai.hpp
         merc_ai.on_hit(hit.source, hit.target, double(SDL_GetTicks()));
@@ -322,13 +325,19 @@ RO_ONLINE_HANDLER(Online::on_zc_notify_skill) {
     const bool target_player = is_player(hit.target);
     for (const auto& number : skill_flow::damage_numbers({hit.skill, hit.damage, hit.count, hit.attack_motion, hit.action,
                                                           target != nullptr, target_player, hit.source == hit.target})) {
-        Popup popup{hit.target, std::to_string(number.amount), skill_flow::color(number.kind, target_player), 0,
-                    skill_flow::life_ms(number.kind), int(number.kind) + 1};
-        const bool sound = number.kind == skill_flow::Kind::damage;
-        later.at(double(SDL_GetTicks()) + number.delay_ms, [this, popup, sound, from = hit.source](Character&) {
-            popups.push_back(popup);
-            if (sound) queue_hit_sound(from, popup.target);
-        });
+        const bool blow = number.kind == skill_flow::Kind::damage;
+        // A skill can be critical too (rathena skill.cpp skill_attack sends the
+        // blow's own type); rustnarok-client game.rs show_hit draws it the same.
+        const bool critical = blow && (hit.action == dmg_critical || hit.action == dmg_multi_hit_critical);
+        const auto kind = critical ? damage_number::Kind::critical
+                          : blow   ? damage_number::Kind::hit
+                                   : damage_number::Kind::total;
+        const auto color = critical ? ro::Rgba{255, 255, 0, 255} : skill_flow::color(number.kind, target_player);
+        later.at(double(SDL_GetTicks()) + number.delay_ms,
+                 [this, kind, color, blow, amount = number.amount, to = hit.target, from = hit.source](Character& hero_now) {
+                     popups.push_back(number_over(to, kind, amount, color, hero_now));
+                     if (blow) queue_hit_sound(from, to);
+                 });
     }
     if (hit.source == self) control_casting_ = 0;
     control_skill_event("skill_hit", hit.skill, hit.source, true,
@@ -401,8 +410,8 @@ RO_ONLINE_HANDLER(Online::on_zc_use_skill) {
     // _heal_effect.wav at the target (was: AL_HEAL only, "+" text).
     if (target && skill_flow::heal_in_level(used.skill)) {
         if (used.level >= 0) {
-            popups.push_back({used.target, std::to_string(used.level), skill_flow::color(skill_flow::Kind::heal, false), 0,
-                              skill_flow::life_ms(skill_flow::Kind::heal), int(skill_flow::Kind::heal) + 1});
+            popups.push_back(number_over(used.target, damage_number::Kind::heal, used.level,
+                                         skill_flow::color(skill_flow::Kind::heal, false), hero));
         }
         sound_events.push_back({"_heal_effect.wav", used.target});
     }

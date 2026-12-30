@@ -1,0 +1,54 @@
+# 梅森的每日任務：把三張傳單交給艾音貝赫的三個人。全部是說話，路也近，弱的角色也能做。
+# 第一次是 16054（10 個勳章），以後是 16059；三個人各是 16055、16056、16057，給完就從任務視窗消失。
+name: 武器店的傳單
+chapter: EP16.2 星火同盟
+kind: daily
+levels: [100, 275]
+script: npc/re/quests/quests_16_2.txt
+quest_ids: [16054, 16055, 16056, 16057, 16059]
+again: 16058
+after: 說服三位首領
+exp: [100000, 100000]
+reward: [{item: 25155, count: 3}]
+steps:
+- when: {quest: 16055}
+  do: talk
+  npc: {name: Tired Looking Man, map: einbech, x: 71, y: 168}
+  nearest_town: einbech
+  source: quests_16_2.txt:9945-9982
+- when: {quest: 16056}
+  do: talk
+  npc: {name: Tired Looking Old man, map: einbech, x: 79, y: 100}
+  nearest_town: einbech
+  source: quests_16_2.txt:9984-10021
+- when: {quest: 16057}
+  do: talk
+  npc: {name: Sleepy Looking Old woman, map: einbech, x: 170, y: 143}
+  nearest_town: einbech
+  source: quests_16_2.txt:10023-10060
+- when: {quest_any: [16054, 16059]}
+  do: talk
+  npc: {name: Mason Bender, map: rebel_in, x: 19, y: 48}
+  nearest_town: einbech
+  needs_room: {slots: 1, weight: 60}
+  next: {quest: 16058}
+  source: quests_16_2.txt:9572-9943
+- when: {quest: 16058, timer: over}
+  do: talk
+  npc: {name: Mason Bender, map: rebel_in, x: 19, y: 48}
+  nearest_town: einbech
+  needs_room: {slots: 1, weight: 60}
+  answers:
+  - {zh: 我會去做。, en: I will do it.}
+  next: {quest: 16055}
+  source: quests_16_2.txt:9572-9943
+- when: {no_quest: true}
+  do: talk
+  npc: {name: Mason Bender, map: rebel_in, x: 19, y: 48}
+  nearest_town: einbech
+  needs_room: {slots: 1, weight: 60}
+  answers:
+  - {zh: 幫助他。, en: Help him.}
+  - {zh: 我會去做。, en: I will do it.}
+  next: {quest: 16055}
+  source: quests_16_2.txt:9572-9943

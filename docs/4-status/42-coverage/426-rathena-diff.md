@@ -275,6 +275,7 @@ xychart-beta
 
 | 項目 | 為什麼先不做 |
 | --- | --- |
+| 隱身的 NPC 走近時自己現身（`OnInit: cloakonnpc()` 加上同一個 NPC 的 `OnTouch: cloakoffnpcself()`） | 2026-12-30 實測洛克理奇的果汁粉任務（16078）時查到。`ro_server` 和 rAthena 一樣，不執行隱身 NPC 的 `OnTouch`（`npc.cpp:1902`、`:1781`），所以這種寫法在兩邊都沒有作用，任務湊不齊東西。整個 `npc/` 有 7 個 NPC 這樣寫：`quests_rockridge.txt` 6 個、`quests_illusion_dungeons.txt` 的 `Wizard#ilgf02`。要修就得讓這種 NPC 的 `OnTouch` 照樣執行，是和 rAthena 不同的規則，先不改 |
 | 造型顯示開關（`CZ_CONFIG` 的 `CONFIG_DISABLE_SHOWCOSTUMES`，`pc_set_costume_view` 的 `disable_showcostumes`，`pc.cpp:15498-15500`） | 2026-12-19 look59 做造型外觀時查到：ro_server 進圖時送「開著」（`EnterSequence.cs`），但收到切換不處理、也沒有存這個欄位。使用者沒有用到，等要做 `CZ_CONFIG` 其他項目時一起做 |
 | 地圖禁止穿戴或使用的道具（`db/re/item_noequip.txt`，`itemdb_isNoEquip`，`pc.cpp:12256`、`status.cpp:3918`） | 還沒移植，`Items/EquipScripts.cs` 和 `StatusCalcPort` 的效果腳本每張圖都執行。2026-12-29 看過檔案：多半是攻城戰和 WoE:TE 的裝備、藥水，其餘是 `turbo_*`、`force_*`、`sec_pri` 等地圖禁用蒼蠅翅膀，練功路線都碰不到 |
 | 料理和煉製的失敗效果：`MT_M_MACHINE` 失敗時的處理、料理熟練度 `cook_mastery`、`AM_TWILIGHT1`～`3` | 2026-12-29 server 對照 `skill_produce_mix` 時查到。鍛造、製藥的機率已經一樣，這三項沒有職業路線用到 |
@@ -292,6 +293,12 @@ xychart-beta
 
 | 項目 | commit |
 | --- | --- |
+| **在副本裡離線後登不回來**（2026-12-30 劇情任務實測）：`last_map` 存的是副本內部名稱（例如 `1076#000002`），角色清單和 `HC_NOTIFY_ZONESVR` 直接送給客戶端，客戶端沒有這張地圖，登入後馬上結束，之後每次都一樣。現在送來源地圖的名稱；副本已經關閉就送存檔點（`pc.cpp:1412-1421`、`2024-2029`） | `9b366b531` |
+| **腳本一開始就該隱藏的 NPC**（同日）：`script(DISABLED)`、`script(HIDDEN)`、`script(CLOAKED)` 的狀態有讀進來，但沒有用上，所以這些 NPC 一開始就站在那裡，也點得到 | `f5b1ace06` |
+| **`cloakoffnpcself` 叫出來的 NPC 走近看不到**（同日）：只在下指令的當下送給玩家，之後才走進視野的人收到的還是隱形的樣子（`clif.cpp:1112-1127`） | `622166a17` |
+| **換地圖後對話沒有結束**（同日）：NPC 在玩家腳下打開傳送點時（例如 `HazyForest.txt` 的 `F_Mora_Mist`），玩家被送走，客戶端關掉對話視窗，伺服器卻還在等回答，之後不能走路也不能放技能。現在照 `clif.cpp:11002-11011`，登入以外的每次進地圖都結束等回答的對話。**刻意不同**：rAthena 連 `sleep` 中的腳本也一起丟掉，ro_server 讓它跑完 | `82b17b2ee` |
+| **腳本叫 NPC 走路時看不到它走**（同日）：站在旁邊的人只看到它留在原地，要離開視野再回來才更新。現在照其他單位送走路的封包（`clif.cpp:1368`） | `1044ed229` |
+| **生怪那一行寫的事件沒有觸發**（同日）：怪死掉時不會執行該行最後的事件名稱，所以要打夠小怪才出現的頭目一直不出來，例如 `pay_d03_i` 的真理超魔導師。現在照 `mob.cpp:446-452`、`484-485` 交給每隻怪。單元測試通過，頭目出現還沒有實測 | `e92dbe83a` |
 | **技能的武器屬性**（2026-12-29 server）：`skill_db.yml` 的 `Element: Weapon`（306 個技能）、`Endowed`、`Random` 在 rAthena 是 12、13、14（排在 `ELE_MAX` 後面，`map.hpp:390-407`），ro_server 的程式認的是 -1、-2、-3。讀進來的 12 被當成「沒有這種屬性」，每一下都隨機抽一個，所以狂擊、二連矢這類技能用屬性武器、附魔、屬性箭都沒有效果。從最早的版本（`0e33e63`）就有，現在載入時換成 -1～-3 | `Data/SkillDb.cs` 的 `Element` |
 | **對全部種類的加成**（同日）：rAthena 加了 `CLASS_EVENT` 之後，`CLASS_ALL` 是 6、`CLASS_MAX` 是 7（`mob.hpp:184-193`），ro_server 還是 5 和 6。物品腳本寫的 `Class_All` 因此被當成無效參數丟掉，449 個加成沒有作用，其中 348 個是 `bAddClass,Class_All`（物理傷害 +n %）。測試現在直接拿標頭檔的數字來比 | `Data/BonusState.cs` 的 `BonusDims` |
 | **關掉技能不收費**（同日）：有 `Toggleable` 旗標的 29 個技能（隱匿、偽裝、自動防禦、光之盾、聖音等），再按一次關掉時不需要也不扣 SP、AP（`skill_disable_check`，`skill.cpp:8320-8322`、`9753-9755`、`14623-14640`）。ro_server 原本照收，SP 不夠時還關不掉 | `Skills/UnitSkill.cs` 的 `SwitchesOff` |

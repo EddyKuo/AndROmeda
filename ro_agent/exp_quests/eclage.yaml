@@ -1,0 +1,19 @@
+# 埃克拉珠護衛雷歐的巡邏：花妖精和花瓣怪蟲各 5 隻，每天一次（凌晨 4 點重來）。Base 120，要先做完 story_quests 的 eclage_01_king。
+# 數字讀自 npc/re/quests/quests_eclage.txt:15696-15785 和 db/re/quest_db.yml，產生器會逐條核對。
+family: eclage
+name: 雷歐的巡邏：
+script: npc/re/quests/quests_eclage.txt
+after: 新王柯杜威
+way_min: 4
+needs_room: {slots: 1, weight: 10}
+each:
+- map: ecl_fild01
+  npc: [eclage, 112, 40]
+  level: 120
+  quest: 7432
+  again: 7433
+  count: {2363: 5, 2364: 5}
+  exp: [200000, 200000]
+  gives: [{item: 6081, count: 1}]
+  answers:
+  - {zh: 我去！我來！我會把牠們趕走！, en: "I'll go! I'll do it! I'll get rid of them!"}

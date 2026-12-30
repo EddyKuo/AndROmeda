@@ -1,0 +1,50 @@
+# EP16.2 主線第二段：在艾音布羅克找到懶蟲，一路跟到艾音貝赫南邊牆壁裡的入口，進星火同盟的基地。
+# 懶蟲在艾音布羅克的洞口叫人鑽下水道，不鑽也沒關係：直接到艾音貝赫的車站找他，任務一樣會往下走。
+# 7737 會一直留在任務視窗，到第三段的最後才消失。
+name: 通往星火同盟的路
+chapter: EP16.2 星火同盟
+levels: [100, 275]
+script: npc/re/quests/quests_16_2.txt
+more_scripts: [npc/re/warps/cities/einbech.txt]
+quest_ids: [7737, 14595, 14596, 14597, 14598]
+after: 祕密行動
+opens: 星火同盟的基地
+exp: [0, 0]
+reward: []
+steps:
+- when: {quest: 14598, map: rebel_in}
+  do: talk
+  npc: {name: Lazy, map: rebel_in, x: 21, y: 45}
+  next: {quest: 14599, order: 99}
+  source: quests_16_2.txt:2258-2743
+- when: {quest: 14598}
+  do: warp
+  npc: {name: nemi, map: einbech, x: 215, y: 84, touch: true}
+  nearest_town: einbech
+  back: [215, 80]
+  next: {map: rebel_in}
+  source: einbech.txt:10-30
+- when: {quest: 14597}
+  do: talk
+  npc: {name: Lazy, map: einbech, x: 217, y: 82, comes_out: [200, 79]}
+  nearest_town: einbech
+  next: {quest: 14598}
+  source: quests_16_2.txt:2101-2195
+- when: {quest: 14596}
+  do: talk
+  npc: {name: Lazy, map: einbech, x: 76, y: 131, comes_out: [92, 139]}
+  nearest_town: einbech
+  next: {quest: 14597}
+  source: quests_16_2.txt:1944-2081
+- when: {quest: 14595}
+  do: talk
+  npc: {name: Lazy, map: einbech, x: 46, y: 208}
+  nearest_town: einbech
+  next: {quest: 14596}
+  source: quests_16_2.txt:1791-1927
+- when: {quest: 7737}
+  do: talk
+  npc: {name: Unusual person, map: einbroch, x: 239, y: 269}
+  nearest_town: einbroch
+  next: {quest: 14595}
+  source: quests_16_2.txt:1413-1706

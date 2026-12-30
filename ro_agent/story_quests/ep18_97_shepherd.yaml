@@ -1,0 +1,53 @@
+# 灰狼村的每日任務：帶史卡尼亞的山羊去灰狼叢林吃草，在那裡打 20 隻灰燼戒靈（21303）。每天清晨四點換日（冷卻任務的 TimeLimit 是 4h）。
+# gw_fild01 138,106 的草地點了不開視窗，說完話任務就換了。
+name: 意外的牧羊人
+chapter: EP18 祈禱的方向
+after: 世上沒有壞野獸
+levels: [170, 275]
+script: npc/re/quests/quests_18.txt
+kind: daily
+again: 17516
+quest_ids: [17513, 17514, 17515]
+exp: [7769124, 3000000]
+steps:
+- when: {quest: 17515}
+  do: talk
+  npc: {map: wolfvill, x: 117, y: 119}
+  nearest_town: wolfvill
+  needs_room: {slots: 1}
+  next: {quest: 17516}
+  source: quests_18.txt:6265
+- when: {quest: 17514, hunted: true}
+  do: talk
+  npc: {map: gw_fild01, x: 138, y: 106}
+  nearest_town: wolfvill
+  silent: 9
+  retry: 5
+  fight_back: true
+  well_pct: 70
+  next: {quest: 17515}
+  source: quests_18.txt:6890
+- when: {quest: 17514}
+  do: gather
+  items:
+  - {kill: 21303, quest: 17514, count: 20, from: [{map: gw_fild01}]}
+  source: db/re/quest_db.yml 17514
+- when: {quest: 17513}
+  do: talk
+  npc: {map: gw_fild01, x: 138, y: 106}
+  nearest_town: wolfvill
+  silent: 8
+  retry: 5
+  fight_back: true
+  well_pct: 70
+  next: {quest: 17514}
+  source: quests_18.txt:6890
+- when: {no_quest: true}
+  do: talk
+  npc: {map: wolfvill, x: 117, y: 119}
+  nearest_town: wolfvill
+  needs_room: {slots: 1}
+  answers:
+  - {zh: 那就這樣吧。, en: Alright then.}
+  next: {quest: 17513}
+  source: quests_18.txt:6265

@@ -473,7 +473,7 @@ class Book:
         for row in quests:
             if brings := row["chain"].get("brings"):
                 names = self.earned.setdefault(brings[0], [])
-                names += [name for name in (row["chain"].get("after"), row["name"]) if name and name not in names]
+                names += [name for name in (*row["chain"].get("after", ()), row["name"]) if name not in names]
         self.shared = {f.stem: yaml.safe_load(f.read_text(encoding="utf-8")) for f in sorted(SHARED.glob("*.yaml"))}
         # The first jobs whose quest a novice begins only from a Base level on.
         jobs = json.loads((PRESETS / "job_quests.json").read_text(encoding="utf-8"))["jobs"]

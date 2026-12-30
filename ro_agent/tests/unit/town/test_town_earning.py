@@ -36,7 +36,7 @@ def someone(name: str = "甲", *, current: str | None = None, **more: Any) -> An
         known={},
         frame=SimpleNamespace(bag=(BagItem(1, 1718, 1, "1718-0", equipped=True),), unread=()),
         profile=SimpleNamespace(training=Training("全自動", current, {11: "bow"}, {"bow": STAGES})),
-        config=SimpleNamespace(leave_map=LeaveMap()),
+        config=SimpleNamespace(when_poor=WhenPoor(), leave_map=LeaveMap()),
         context=SimpleNamespace(counters={}),
         memory=SimpleNamespace(
             training=TrainingMemory(stage=current),
@@ -163,7 +163,6 @@ def on_my_map(monkeypatch: pytest.MonkeyPatch, mine: int) -> Stage:
     monkeypatch.setattr(routes, "_earns_first", lambda s, stages, best, usual, level: best)
     s = someone(current=own.name)
     s.broke = False
-    s.config.when_poor = WhenPoor()
     return routes._of_the_named(s, stages, own, 99)
 
 
@@ -191,7 +190,7 @@ def test_the_nine_that_save_for_the_rebirth_do_not_stand_in_one_place() -> None:
         safe = {place: grounds.surely(hour) for place, hour in hours.items() if hour is not None and hour.danger < 0.5}
         most = max(safe.values())
         assert most > 15_000, style
-        good = {place for place, brings in safe.items() if brings >= earning.AS_GOOD * most}
+        good = {place for place, brings in safe.items() if brings * 100 >= WhenPoor().as_good_pct * most}
         assert good - {"pay_dun00"}, f"{style} has nothing but the small cave"
         best |= good
     # The otters pay everybody best since the ledger knows the weapons of the lists.

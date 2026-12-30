@@ -1,0 +1,137 @@
+# 「布魯德的委託」：達納托斯塔的入口嚮導布魯德想知道同事為什麼死在塔裡，請人上樓解開封印，找出雷根貝勒公司在找什麼。
+# 120,000 Base、10,000 Job 經驗和一個神秘紫箱（thana_quest.txt:815-818）。腳本不看等級。
+# 官方走法要五個人：2 樓往 3 樓的門要門前站滿 5 個人才開（:538），3 樓以上沒有別的路。這個伺服器的免費傳送師直接到
+# tha_t01 到 tha_t12，所以一個人也做得到；沒有免費傳送師的伺服器做不了。塔也不用買門票，不必經過門口的管理員。
+# 3 樓的裝置要右手拿武器等級 4 的武器才打得破（:917，跆拳少年用踢的），等級 5 的不行。商店買不到這種武器，所以身上沒有的
+# 人不會開始。
+# 4 樓是三位數的密碼鎖，猜五次；6 樓的雕像要把五個齒輪轉成同一種狀態；6 樓的劍選錯會扣兩成 HP。
+# 鑰匙不能丟、不能存倉。接任務以前就把鑰匙拿到手的人，裝置不會再理他，這段做不下去。
+# 危險的地方：3 到 6 樓全是主動怪，死亡魔書 Base 114、狂暴邪惡箱 112、鴞裊男爵 120、達納托斯的苦惱 129，一下 600
+# 到 1,000。Base 125 的遊俠八分鐘內倒下 5 次，140 的一次都沒倒下。
+name: 布魯德的委託
+chapter: 達納托斯塔
+levels: [140, 275]
+script: npc/quests/thana_quest.txt
+quest_ids: [7048, 7049, 7050, 7051, 7052, 7053]
+exp: [120000, 10000]
+reward: [{item: 617, count: 1}]
+opens: 黑色鑰匙：從 6 樓走進往天使之房的門。免費傳送師本來就到得了那些樓層
+never_sell: [7421, 7422, 7423, 7424, 7425, 11011]
+finished:
+- {zh: 秘密都有好好守住嗎？, en: Are you keeping the secrets well?}
+steps:
+# 簽臨時工作合約。簽過的人他只講客套話，一樣往下走。
+- when: {no_quest: true, order: 0}
+  do: talk
+  npc: {map: tha_t01, x: 149, y: 78}
+  fight_back: true
+  nearest_town: tha_t01
+  answers:
+  - {zh: 臨時工作合約, en: Temporary Work Contract}
+  - {zh: 好啊，我想替你們工作。, en: "Sure, I'd like to work for you."}
+  - {zh: 簽名, en: Sign}
+  next: {order: 1}
+  source: thana_quest.txt:164-411
+- when: {no_quest: true, order: 1}
+  do: talk
+  npc: {map: tha_t02, x: 231, y: 161}
+  fight_back: true
+  nearest_town: tha_t02
+  well_pct: 70
+  answers:
+  - {zh: 隨便聊聊。, en: Start a conversation.}
+  - {zh: 關於開發的事。, en: About the development.}
+  - {zh: 直接告訴我就好。, en: Just tell me about it.}
+  - {zh: 你說的是什麼意外？, en: "What accident are you referring to?"}
+  - {zh: 好！我答應。, en: Ok! I will.}
+  next: {quest: 7048}
+  source: thana_quest.txt:612-714
+# 紅色鑰匙：打破 3 樓裝置外面的能量場。
+- when: {quest: 7048}
+  do: talk
+  npc: {map: tha_t03, x: 67, y: 70}
+  fight_back: true
+  nearest_town: tha_t03
+  weapon_level: 4
+  well_pct: 70
+  answers:
+  - {zh: 調查看看。, en: Investigate it.}
+  - {zh: 集中精神。, en: Concentrate on it.}
+  next: {quest: 7049}
+  source: thana_quest.txt:893-1007
+# 黃色鑰匙：三位數密碼鎖，1 到 9 不重複。猜五次不中會換一組數字，再來一次。
+- when: {quest: 7049}
+  do: talk
+  npc: {map: tha_t04, x: 195, y: 195}
+  fight_back: true
+  nearest_town: tha_t04
+  well_pct: 70
+  retry: 8
+  answers:
+  - {zh: 集中精神。, en: Concentrate on it.}
+  inputs:
+  - {kind: number, guess: true}
+  next: {quest: 7050}
+  source: thana_quest.txt:1011-1124
+# 藍色鑰匙：左邊的翅膀插紅色鑰匙，右邊插黃色的。字要打英文，腳本拿英文比對。
+- when: {quest: 7050}
+  do: talk
+  npc: {map: tha_t05, x: 62, y: 179}
+  fight_back: true
+  stock_up: true       # 用走的要 418 格。只帶 19 個蒼蠅翅膀的人走了七分鐘沒到，倒下兩次；帶一百個的不到一分鐘（2026-12-30 實測）
+  nearest_town: tha_t05
+  well_pct: 70
+  answers:
+  - {zh: 把鑰匙插進裂縫裡……, en: Stick the key into the crack...}
+  - {zh: 集中精神。, en: Concentrate on it.}
+  inputs:
+  - {kind: text, value: Red Key, ask: 先試試左邊的翅膀。, ask_en: "I'll try the left wing first."}
+  - {kind: text, value: Yellow Key, ask: 接下來是右邊……, ask_en: Now the right side...}
+  next: {quest: 7051}
+  source: thana_quest.txt:1162-1229
+# 綠色鑰匙：五個齒輪都轉成同一種狀態（這裡全部是 1）。先選哪一個、再選怎麼轉，次數對上順序就不用看問的是哪一個。
+- when: {quest: 7051}
+  do: talk
+  npc: {map: tha_t06, x: 226, y: 230}
+  fight_back: true
+  stock_up: true
+  nearest_town: tha_t06
+  well_pct: 70
+  answers:
+  - {zh: 調查。, en: Investigate.}
+  - {zh: 調查齒輪, en: Investigate the Wheels}
+  - {zh: 第2個小齒輪, en: 2nd Small Wheel, times: 1}
+  - {zh: 第2個大齒輪, en: 2nd Big Wheel, times: 1}
+  - {zh: 第1個小齒輪, en: 1st Small Wheel, times: 1}
+  - {zh: 第3個大齒輪, en: 3rd Big Wheel, times: 1}
+  - {zh: 第1個大齒輪, en: 1st Big Wheel, times: 1}
+  - {zh: 按下齒輪, en: Press Wheel, times: 1}
+  - {zh: 垂直移動齒輪, en: Vertically Shift Wheel, times: 1}
+  - {zh: 降低齒輪, en: Lower Wheel, times: 2}
+  - {zh: 升高齒輪, en: Raise Wheel, times: 1}
+  - {zh: 集中精神。, en: Concentrate on it.}
+  next: {quest: 7052}
+  source: thana_quest.txt:1247-1497
+- when: {quest: 7052}
+  do: talk
+  npc: {map: tha_t06, x: 204, y: 181}
+  fight_back: true
+  nearest_town: tha_t06
+  well_pct: 70
+  answers:
+  - {zh: 仔細觀察。, en: Observe it.}
+  - {zh: 伸向劍柄, en: Towards the hilt of the sword}
+  - {zh: 把劍插進洞裡, en: Insert the sword into the hole}
+  next: {quest: 7053}
+  source: thana_quest.txt:1519-1582
+- when: {quest: 7053}
+  do: talk
+  npc: {map: tha_t02, x: 231, y: 161}
+  fight_back: true
+  nearest_town: tha_t02
+  well_pct: 70
+  answers:
+  - {zh: 隨便聊聊。, en: Start a conversation.}
+  - {zh: 我找到了巴洛門特的筆記本……, en: "I found Varmunt's Journal..."}
+  next: {no_quest: true, order: 99}
+  source: thana_quest.txt:754-819

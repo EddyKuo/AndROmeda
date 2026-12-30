@@ -24,8 +24,6 @@ from ro_agent.rules.names import id_of, is_any
 
 ERRAND, LABEL = CARDS, "插卡片"
 CHANGING = (*WORK, ActionKind.EQUIP, ActionKind.UNEQUIP, ActionKind.REFINE_CLOSE)
-# What a shop has for us so many levels from now is as good as there: the card would be lost with the old one.
-SOON_LEVELS = 10
 # Made or forged by somebody: the name lies where the cards do.
 CRAFTED = frozenset({SIGNED, 0x00FF})
 ONE_SIDE = (8, 128)
@@ -216,7 +214,7 @@ def _gives_way_soon(s: Situation, item: BagItem) -> bool:
             if (
                 other is not None
                 and other.slots & gear.slots
-                and level < other.level <= level + SOON_LEVELS
+                and level < other.level <= level + care(s).wait_levels
                 and price <= most
                 and outfit.suits(s, other, later=True)
                 and outfit.worth(s, other, 0) > ours

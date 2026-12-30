@@ -1,0 +1,150 @@
+# EP16.1 主線第一段：向王室侍者拿請帖，到王宮別館見僕人貝爾，再把七個家族都拜訪一遍。
+# 沒有去過異世界的人拿不到請帖。最快的補法是付 50,000 Zeny 請貓咪手商隊的人帶路（和 eden_quests/token_1_banquet.yaml 一樣）。
+# 拜訪過哪幾家，任務視窗看不出來（7682 一直都在），所以從貝爾說的那一串倒著做：他最後講到的那家先去。
+# 11401、14470、14476、14496 是各家順便給的支線，寫在 quest_ids，才不會被當成這一段已經做完的證據。
+# order 1–7：下一家是凱渥寶樂格、魯賓布勒格、魏格納、發特、理查、奈裏烏思、海涅。11：還沒去過異世界；15：剛付過錢。
+name: 王宮的請帖
+chapter: EP16.1 七王
+levels: [100, 275]
+script: npc/re/quests/quests_16_1.txt
+more_scripts: [npc/re/quests/quests_dicastes.txt, npc/re/quests/eden/eden_common.txt]
+zeny: 50000  # 只有還沒去過異世界的人要付
+quest_ids: [7681, 7682, 7683, 7684, 7685, 5402, 11400, 11401, 14469, 14470, 14475, 14476, 14495, 14496]
+opens: 普隆德拉王宮別館
+exp: [300000, 300000]
+reward: [{item: 6919, count: 10}]
+steps:
+- when: {quest: 7685}
+  do: talk
+  npc: {name: Chamberlain Bell, map: prt_cas_q, x: 26, y: 30}
+  nearest_town: prontera
+  needs_room: {slots: 1, weight: 100}
+  next: {quest: 7687}
+  source: quests_16_1.txt:260-696
+- when: {quest: 11400}
+  do: talk
+  npc: {name: Queen, map: prt_cas_q, x: 93, y: 129}
+  nearest_town: prontera
+  answers:
+  - {zh: 詢問凱渥寶樂格家族的事, en: Ask about the Geoborg family.}
+  next: {order: 2}
+  source: quests_16_1.txt:9304-9433
+- when: {quest: 14495}
+  do: talk
+  npc: {name: 包孚 魯賓布勒格, map: prt_cas_q, x: 96, y: 186}
+  nearest_town: prontera
+  next: {order: 3}
+  source: quests_16_1.txt:7042-7806
+- when: {quest: 14475}
+  do: talk
+  npc: {name: 尤爾根 魏格納, map: prt_cas_q, x: 95, y: 9}
+  nearest_town: prontera
+  next: {order: 4}
+  source: quests_16_1.txt:10361-11534
+- when: {quest: 14469}
+  do: talk
+  npc: {name: 阿伊建 阿諾發特, map: prt_cas_q, x: 14, y: 184}
+  nearest_town: prontera
+  next: {order: 5}
+  source: quests_16_1.txt:4499-4692
+- when: {quest: 5402}
+  do: talk
+  npc: {name: 包理查, map: prt_cas_q, x: 93, y: 74}
+  nearest_town: prontera
+  answers:
+  - {zh: 有，我聽過。, en: "Yes, I have."}
+  next: {order: 6}
+  source: quests_16_1.txt:8864-9057
+- when: {quest: 7683}
+  do: talk
+  npc: {name: 克羅內克 G. 海涅, map: prt_cas_q, x: 19, y: 85}
+  nearest_town: prontera
+  next: {quest: 7685}
+  source: quests_16_1.txt:5462-5761
+- when: {quest: 7682, order: 1}
+  do: talk
+  npc: {name: Bodyguard, map: prt_cas_q, x: 87, y: 132}
+  nearest_town: prontera
+  next: {quest: 11400}
+  source: quests_16_1.txt:9175-9215
+- when: {quest: 7682, order: 2}
+  do: talk
+  npc: {name: 馬西米利安 魯賓布勒格, map: prt_cas_q, x: 90, y: 186}
+  nearest_town: prontera
+  next: {quest: 14495}
+  source: quests_16_1.txt:5884-6126
+- when: {quest: 7682, order: 3}
+  do: talk
+  npc: {name: 羅比艾樂 魏格納, map: prt_cas_q, x: 82, y: 21}
+  nearest_town: prontera
+  next: {quest: 14475}
+  source: quests_16_1.txt:10011-10272
+- when: {quest: 7682, order: 4}
+  do: talk
+  npc: {name: 李安發特, map: prt_cas_q, x: 20, y: 184}
+  nearest_town: prontera
+  next: {quest: 14469}
+  source: quests_16_1.txt:4354-4497
+- when: {quest: 7682, order: 5}
+  do: talk
+  npc: {name: Butler for the Richards, map: prt_cas_q, x: 80, y: 80}
+  nearest_town: prontera
+  next: {quest: 5402}
+  source: quests_16_1.txt:8643-8862
+- when: {quest: 7682, order: 6}
+  do: talk  # 7684 在同一次對話裡接了又完成，看不到
+  npc: {name: 史皮卡 奈裏烏思, map: prt_cas_q, x: 20, y: 139}
+  nearest_town: prontera
+  next: {order: 7}
+  source: quests_16_1.txt:3941-4187
+- when: {quest: 7682, order: 7}
+  do: talk
+  npc: {name: 說話聲, map: prt_cas_q, x: 22, y: 77, touch: true}
+  nearest_town: prontera
+  next: {quest: 7683}
+  source: quests_16_1.txt:5765-5805
+- when: {quest: 7682}
+  do: talk
+  npc: {name: Chamberlain Bell, map: prt_cas_q, x: 26, y: 30}
+  nearest_town: prontera
+  told:
+  - {zh: 凱渥寶樂格, en: Geoborg, order: 1}
+  - {zh: 魯賓布勒格, en: Roegenburg, order: 2}
+  - {zh: 魏格納, en: Wigner, order: 3}
+  - {zh: 發特, en: Walther, order: 4}
+  - {zh: 理查, en: Richard, order: 5}
+  - {zh: 奈裏烏思, en: Nerius, order: 6}
+  - {zh: 海涅, en: Heine, order: 7}
+  next: {order: 1}
+  source: quests_16_1.txt:260-696
+- when: {quest: 7681}
+  do: talk
+  npc: {name: Chamberlain Bell, map: prt_cas_q, x: 26, y: 30}
+  nearest_town: prontera
+  next: {quest: 7682, order: 1}
+  source: quests_16_1.txt:260-696
+- when: {no_quest: true, order: 11}
+  do: talk
+  npc: {name: 貓咪手組員 格克, map: moc_para01, x: 44, y: 19}
+  nearest_town: prontera
+  cost: 50000
+  answers:
+  - {zh: 你為什麼不自己去收集？, en: "Why don't you collect it yourself?"}
+  - {zh: 我也想去幫忙商隊。, en: I also want to go and help the merchants.}
+  - {zh: "支付50,000 Zeny。", en: "Pay 50,000 zeny."}
+  inputs:
+  - {kind: text, value: ok, free: true}
+  next: {order: 15}
+  source: quests_dicastes.txt:7450-7560
+- when: {no_quest: true, order: [0, 15]}
+  do: talk
+  npc: {name: Royal Messenger, map: prontera, x: 121, y: 72}
+  nearest_town: prontera
+  needs_room: {slots: 3, weight: 120}
+  told:
+  - {zh: 王宮正在為從虛無之地歸來的英雄們舉辦宴會, en: the palace is hosting a banquet for the returning heroes from Vacuum, order: 11}
+  - {zh: 聽說您已經平安出席宴會了。, en: I have heard that you have attended the banquet safely., order: 99}
+  answers:
+  - {zh: 我馬上去。, en: "I'll go right away."}
+  next: {quest: 7681}
+  source: quests_16_1.txt:13-132

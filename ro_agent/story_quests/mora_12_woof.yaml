@@ -1,0 +1,121 @@
+# 康稜每天收一種材料，每天一次（凌晨 4 點重來），五種隨機抽一種，交給生活用品商，1 個穆拉村硬幣。
+# 沒有 Base 經驗，做它是為了硬幣：10 個換一件裝備。材料都是低等怪掉的，倉庫裡常常就有。
+# 冷卻（12242）從接任務那一刻算起，不是交的時候。沒做完也要等到隔天，去生活用品商那裡讓他把舊的刪掉。
+chapter: 穆拉
+kind: daily
+name: 康稜收的材料
+after: 迷霧森林的守護者
+levels: [100, 275]
+again: 12242
+script: npc/re/quests/quests_mora.txt
+quest_ids: [12236, 12237, 12238, 12239, 12240]
+exp: [0, 0]
+reward: [{item: 6380, count: 1}]
+never_sell: [934, 935, 936, 937, 938]
+steps:
+- when: {quest: 12242, timer: over}
+  do: talk
+  npc: &dealer {name: 生活用品商, map: mora, x: 127, y: 112}
+  nearest_town: mora
+  needs_room: &room {slots: 1, weight: 1100}  # 負重剩不到 1000，他不理人
+  next: {no_quest: [12242]}
+  source: quests_mora.txt:4881-4897
+- when: {quest: 12236, has: {934: 2}}
+  do: talk
+  npc: *dealer
+  nearest_town: mora
+  needs_room: *room
+  answers: &done
+  - {zh: 我完成任務了。, en: I have completed a task.}
+  takes: [{item: 934, count: 2}]
+  gives: [{item: 6380, count: 1}]
+  next: {no_quest: [12236]}
+  source: quests_mora.txt:4898-4939
+- when: {quest: 12237, has: {935: 3}}
+  do: talk
+  npc: *dealer
+  nearest_town: mora
+  needs_room: *room
+  answers: *done
+  takes: [{item: 935, count: 3}]
+  gives: [{item: 6380, count: 1}]
+  next: {no_quest: [12237]}
+  source: quests_mora.txt:4898-4939
+- when: {quest: 12238, has: {936: 3}}
+  do: talk
+  npc: *dealer
+  nearest_town: mora
+  needs_room: *room
+  answers: *done
+  takes: [{item: 936, count: 3}]
+  gives: [{item: 6380, count: 1}]
+  next: {no_quest: [12238]}
+  source: quests_mora.txt:4898-4939
+- when: {quest: 12239, has: {937: 2}}
+  do: talk
+  npc: *dealer
+  nearest_town: mora
+  needs_room: *room
+  answers: *done
+  takes: [{item: 937, count: 2}]
+  gives: [{item: 6380, count: 1}]
+  next: {no_quest: [12239]}
+  source: quests_mora.txt:4898-4939
+- when: {quest: 12240, has: {938: 5}}
+  do: talk
+  npc: *dealer
+  nearest_town: mora
+  needs_room: *room
+  answers: *done
+  takes: [{item: 938, count: 5}]
+  gives: [{item: 6380, count: 1}]
+  next: {no_quest: [12240]}
+  source: quests_mora.txt:4898-4939
+- when: {quest: 12236}
+  do: gather
+  items:
+  - item: 934
+    count: 2
+    from:
+    - {monster: 1164, map: in_sphinx2, chance_pct: 7.5}
+    - {monster: 1864, map: abbey02, chance_pct: 7.5}
+- when: {quest: 12237}
+  do: gather
+  items:
+  - item: 935
+    count: 3
+    from:
+    - {monster: 1011, map: gef_fild00, chance_pct: 70}
+    - {monster: 1128, map: pay_fild09, chance_pct: 27.5}
+- when: {quest: 12238}
+  do: gather
+  items:
+  - item: 936
+    count: 3
+    from:
+    - {monster: 1029, map: moc_pryd04, chance_pct: 26.68}
+- when: {quest: 12239}
+  do: gather
+  items:
+  - item: 937
+    count: 2
+    from:
+    - {monster: 1030, map: ra_fild08, chance_pct: 45}
+    - {monster: 1025, map: pay_fild02, chance_pct: 8}
+- when: {quest: 12240}
+  do: gather
+  items:
+  - item: 938
+    count: 5
+    from:
+    - {monster: 1031, map: pay_fild04, chance_pct: 60}
+    - {monster: 1031, map: prt_fild02, chance_pct: 60}
+- when: {no_quest: true}
+  do: talk
+  npc: {name: 康稜, map: mora, x: 124, y: 108}
+  nearest_town: mora
+  needs_room: *room
+  answers:
+  - {zh: 告訴我今天的任務。, en: "Tell me about today's task."}
+  next: {quest_any: [12236, 12237, 12238, 12239, 12240]}
+  source: quests_mora.txt:4745-4851

@@ -13,8 +13,6 @@ from ro_agent.rules.bag import BAG_SLOTS, OVERWEIGHT_PCT
 from ro_agent.rules.names import id_of
 from ro_agent.rules.quiver_table import AMMUNITION, QUIVERS
 
-# With fewer loose arrows than this the next quiver is opened, before the last one is shot.
-LOW = 100
 # In a row. After that it holds nothing for us until the next trip.
 MAX_REFUSALS = 3
 
@@ -99,7 +97,7 @@ def open_one(s: Situation) -> Outcome:
     if ammo is None:
         return None
     left = count(s.frame.bag, ammo)
-    boxes = _of(s, ammo) if left < LOW else []
+    boxes = _of(s, ammo) if left < s.profile.settings.items.quiver_below else []
     if not boxes:
         return None
     if any(t.args.get("item_id") in QUIVERS for t in s.context.open_tickets if t.kind is ActionKind.USE_ITEM):

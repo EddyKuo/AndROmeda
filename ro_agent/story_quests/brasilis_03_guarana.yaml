@@ -1,0 +1,91 @@
+# 「瓜拿那任務」：替糖果製作業者找瓜拿那，在巴西城裡和城外（bra_fild01）找九個人和動物說話，70,000 Base、10,000 Job 經驗。
+# 不用準備東西，也不用打怪。城外的美洲虎會主動打人（Lv 71）。
+name: 瓜拿那任務
+chapter: 巴西
+levels: [45, 110]
+script: npc/quests/quests_brasilis.txt
+quest_ids: [2192, 2193, 2194, 2195, 2196, 2197, 2198, 2199, 2200]
+exp: [70000, 10000]
+reward: [{item: 12414, count: 1}]
+never_sell: [6237]
+finished:
+- {zh: 絕對是我這輩子最獨一無二的傑作！, en: "That was the most unique masterpiece in my life for sure!"}
+steps:
+- when: {no_quest: true}
+  do: talk
+  npc: {map: brasilis, x: 187, y: 162}
+  nearest_town: brasilis
+  needs_room: {slots: 2, weight: 130}
+  answers:
+  - {zh: 要怎樣才能嚐到瓜拿那糖果？, en: "How can I taste this guarana candy?"}
+  - {zh: 要怎麼找到瓜拿那？, en: "How do I find guarana?"}
+  - {zh: 取消。, en: Cancel.}
+  next: {quest: 2192}
+  source: quests_brasilis.txt:320-379
+# 第一次說話只說原住民的事，第二次才換任務。
+- when: {quest_any: [2192, 2194]}
+  do: talk
+  npc: {map: bra_in01, x: 95, y: 179}
+  nearest_town: brasilis
+  retry: 3
+  answers:
+  - {zh: 瓜拿那？, en: "Guarana?"}
+  - {zh: 什麼～～？？, en: "Whaaaat??"}
+  - {zh: 你在說什麼？, en: "What are you talking about?"}
+  - {zh: 瓜拿那之子？, en: "Guarana kid?"}
+  next: {quest_any: [2193, 2195]}
+  source: quests_brasilis.txt:463-603
+- when: {quest_any: [2193, 2199]}
+  do: talk
+  npc: {map: brasilis, x: 203, y: 64}
+  nearest_town: brasilis
+  needs_room: {slots: 2, weight: 130}
+  answers:
+  - {zh: 試著跟他說話。, en: Try to talk.}
+  - {zh: 結束對話。, en: End conversation.}
+  next: {quest_any: [2194, 2200]}
+  source: quests_brasilis.txt:606-758
+- when: {quest: 2195}
+  do: talk
+  npc: {map: brasilis, x: 56, y: 224}
+  nearest_town: brasilis
+  answers:
+  - {zh: 什麼樣的魔法？, en: "What kind of magic?"}
+  next: {quest: 2196}
+  source: quests_brasilis.txt:760-805
+- when: {quest: 2196}
+  do: talk
+  npc: {map: bra_fild01, x: 75, y: 83, touch: true}
+  nearest_town: brasilis
+  fight_back: true
+  answers:
+  - {zh: 你在說什麼？, en: "What are you talking about?"}
+  - {zh: 還不是……不過我想成為他的朋友。, en: Not yet... but I want to be a friend.}
+  - {zh: 當然！, en: "Absolutely!"}
+  next: {quest: 2197}
+  source: quests_brasilis.txt:809-867
+- when: {quest: 2197}
+  do: talk
+  npc: {map: bra_fild01, x: 34, y: 184, touch: true}
+  nearest_town: brasilis
+  fight_back: true
+  answers:
+  - {zh: 是？不……不是……其實……, en: "Yes? N...o......actually...."}
+  next: {quest: 2198}
+  source: quests_brasilis.txt:869-929
+- when: {quest: 2198}
+  do: talk
+  npc: {map: bra_fild01, x: 245, y: 52}
+  nearest_town: brasilis
+  fight_back: true
+  answers:
+  - {zh: 我是來幫他的。, en: "I've come here to help him."}
+  next: {quest: 2199}
+  source: quests_brasilis.txt:933-978
+- when: {quest: 2200}
+  do: talk
+  npc: {map: brasilis, x: 187, y: 162}
+  nearest_town: brasilis
+  needs_room: {slots: 2, weight: 130}
+  next: {order: 99}
+  source: quests_brasilis.txt:386-421

@@ -1,0 +1,256 @@
+# 埃克拉珠主線前半：三個旅行家 → 首席參謀 → 晉見新王柯杜威 → 幫三個護衛做事 → 聽四個人的傳聞 → 回去問柯杜威。
+# Base 99。經驗一共 100 萬／100 萬，另外給 1 個精靈展翅（搖一搖就回埃克拉珠）。
+# 三件事是：三角幼獅獸之角、魔力長角、馬蹄各 5；去壯麗之城替傳令兵拿一箱信；捕蟲堇妖果醬和魯修拉的蜜醬各 3 罐。
+# 果醬和蜜醬沒有怪掉，只有壯麗之城的商人用史波浪壯麗硬幣換（1 個硬幣 3 罐，要戴賢者之王的戒指），所以寫在 needs，備齊了才開始。
+# ep14_2_mylord 是伺服器的變數：0 → 2（旅行家）→ 4 → 5 → 6 → 7 → 8 → 9 → 10 → 11 → 12（做完）。
+chapter: 埃克拉珠
+name: 新王柯杜威
+opens: 埃克拉珠的每日任務：亞伊的裝飾、收信、花開之地的搗蛋鬼；Base 120 以後接「柯杜威的哥哥」
+levels: [99, 275]
+script: npc/re/quests/quests_eclage.txt
+quest_ids: [7411, 7412, 7413, 7414, 7415, 7416, 7417, 7418, 7419, 7420, 7421, 7422, 7423, 7424, 7425, 7426, 7427]
+exp: [1000000, 1000000]
+reward: [{item: 2916, count: 1}]
+needs: {12344: 3, 12345: 3}
+never_sell: [12344, 12345, 6552, 6032, 6023, 944]
+finished:
+- {zh: 他們在慶祝國王誕生的時候看起來很不安, en: "they were anxious while celebrating the birth of the king"}
+steps:
+- when: {quest: 7427}
+  do: talk
+  npc: &kardui {name: 馬友樂 俊 柯杜威, map: ecl_in03, x: 41, y: 90, warps: 4}
+  nearest_town: eclage
+  needs_room: &room {slots: 3, weight: 130}
+  answers:
+  - {zh: 那是什麼？, en: "What is that?"}
+  - {zh: 告訴他那個傳聞。, en: Tell him about the rumor.}
+  - {zh: 很有意思，可是這為什麼重要？, en: "It's interesting, but why is that important?"}
+  next: {no_quest: true, order: 99}
+  source: quests_eclage.txt:14646-14752
+- when: {quest: 7422}
+  do: talk
+  npc: &chief {name: 首席參謀, map: ecl_in03, x: 245, y: 93, warps: 4}
+  nearest_town: eclage
+  needs_room: *room
+  answers:
+  - {zh: 我應該要給你某樣東西……, en: "I'm supposed to give you something.."}
+  gives: [{item: 2916, count: 1}]
+  next: {has: {2916: 1}}
+  source: quests_eclage.txt:13960-13978
+- when: {quest: 7421}
+  do: talk
+  npc: *kardui
+  nearest_town: eclage
+  needs_room: *room
+  answers:
+  - {zh: 是啊，託你的福。, en: "Yes, thanks to you."}
+  - {zh: 我沒生氣。, en: "I'm not mad."}
+  - {zh: 那為什麼？, en: "Then why?"}
+  - {zh: 所以一切只是因為……, en: So it all started just because...}
+  next: {quest: 7422}
+  source: quests_eclage.txt:14506-14634
+# 三件事。做完最後一件，那個人會順便轉告柯杜威要見你，7417 變成 7421
+- when: {quest: 7418, has: {6032: 5, 6023: 5, 944: 5}}
+  do: talk
+  npc: &minuel {name: 埃克拉珠護衛, map: ecl_in01, x: 82, y: 70}
+  nearest_town: eclage
+  needs_room: *room
+  takes: [{item: 6032, count: 5}, {item: 6023, count: 5}, {item: 944, count: 5}]
+  next: {order: 1}
+  source: quests_eclage.txt:13460-13505
+- when: {quest: 7418}
+  do: gather
+  items: &decorations
+  - item: 944  # 馬蹄
+    count: 5
+    from:
+    - {monster: 1061, map: gef_dun01, amount: 30, chance_pct: 30}
+    - {monster: 1061, map: gef_dun02, amount: 20, chance_pct: 30}
+  - item: 6023  # 魔力長角
+    count: 5
+    from:
+    - {monster: 1992, map: spl_fild03, amount: 52, chance_pct: 40}
+    - {monster: 1992, map: spl_fild01, amount: 49, chance_pct: 40}
+  - item: 6032  # 三角幼獅獸之角
+    count: 5
+    from:
+    - {monster: 1989, map: man_fild03, amount: 33, chance_pct: 15}
+    - {monster: 1989, map: man_fild01, amount: 14, chance_pct: 15}
+  next: {has: {6032: 5, 6023: 5, 944: 5}}
+  source: quests_eclage.txt:13462、mob_db.yml 1061、1989、1992
+- when: {quest: 7420}
+  do: talk
+  npc: &leo {name: 埃克拉珠護衛 雷歐, map: eclage, x: 112, y: 40}
+  nearest_town: eclage
+  needs_room: *room
+  answers: &dislike
+  - {zh: 你不喜歡國王嗎？, en: "You don't like the king?"}
+  takes: [{item: 12344, count: 3}, {item: 12345, count: 3}]
+  next: {order: 2}
+  source: quests_eclage.txt:15532-15592,15794-15806
+- when: {quest: 7419, has: {6552: 1}}
+  do: talk
+  fight_back: true
+  npc: &roy {name: 埃克拉珠傳令兵 羅伊, map: ecl_fild01, x: 205, y: 86}
+  nearest_town: ecl_fild01
+  needs_room: *room
+  takes: [{item: 6552, count: 1}]
+  next: {order: 0}
+  source: quests_eclage.txt:15886-15942
+- when: {quest: 7419}
+  do: talk
+  npc: &officer {name: 後勤連絡官, map: splendide, x: 267, y: 368}
+  nearest_town: splendide
+  needs_room: *room
+  gives: [{item: 6552, count: 1}]
+  next: {has: {6552: 1}}
+  source: quests_eclage.txt:16035-16070
+- when: {quest: 7417, order: 0}
+  do: talk
+  npc: *minuel
+  nearest_town: eclage
+  needs_room: *room
+  answers:
+  - {zh: 有工作可以給我做嗎？, en: "Do they have a job for me?"}
+  - {zh: 好啊。, en: Sure.}
+  told:
+  - {zh: 都為我那用魔物素材裝飾的亞伊瘋狂, en: "have gone crazy about my Yai", order: 1}
+  next: {quest: 7418, order: 1}
+  source: quests_eclage.txt:13392-13458
+- when: {quest: 7417, order: 1}
+  do: talk
+  npc: *leo
+  nearest_town: eclage
+  needs_room: *room
+  answers:
+  - {zh: 他是想要什麼嗎？, en: "Does he want something?"}
+  - {zh: 你要我怎麼做？, en: "What do you want me to do?"}
+  - {zh: 你說是緊急的事耶！！！, en: "You said it's something urgent!!!"}
+  told:
+  - {zh: 那蜜醬和果醬真是太好吃了, en: "The honey jam and pickled fruits were so delicious.", order: 2}
+  next: {quest: 7420, order: 2}
+  source: quests_eclage.txt:15464-15524
+- when: {quest: 7417, order: 2}
+  do: talk
+  fight_back: true
+  npc: *roy
+  nearest_town: ecl_fild01
+  needs_room: *room
+  answers:
+  - {zh: 什麼事？, en: "What is it?"}
+  - {zh: 交給我吧！, en: "Leave it to me!"}
+  told:
+  - {zh: 要是那個……罐頭也能拿到, en: "...Only if we could get that...canned food, too", order: 0}
+  next: {quest: 7419, order: 0}
+  source: quests_eclage.txt:15816-15885
+# 晉見：護衛帶進去，要先等十分鐘
+- when: {quest: 7416, map: ecl_in03}
+  do: talk
+  npc: *kardui
+  nearest_town: eclage
+  needs_room: *room
+  retry: 2
+  answers:
+  - {zh: 什麼意思？, en: "What do you mean?"}
+  - {zh: 這關係到天地樹！, en: "It's about Yggdrasil!"}
+  - {zh: 那你為什麼要發動戰爭、無視真相？, en: "Then why do you make war and disregard the truth?"}
+  - {zh: 那你乾脆雇個工人啊！, en: "Just hire a worker then!"}
+  - {zh: 「我們兩個」是什麼意思？, en: "What do you mean 'the two of us?'"}
+  next: {quest: 7417, order: 0}
+  source: quests_eclage.txt:14396-14490
+- when: {quest: 7416, timer: running}
+  do: wait
+  source: quest_db.yml 7416 TimeLimit +10mn
+- when: {quest: 7416, timer: over}
+  do: talk
+  npc: *minuel
+  nearest_town: eclage
+  answers:
+  - {zh: 好，麻煩你了。, en: "Yes, please."}
+  next: {map: ecl_in03}
+  source: quests_eclage.txt:13576-13615
+- when: {quest: 7415}
+  do: talk
+  npc: *chief
+  nearest_town: eclage
+  needs_room: *room
+  answers:
+  - {zh: 所以我不是第一個？, en: "So, I'm not the first one?"}
+  - {zh: 現在想想……, en: Now that I think about it...}
+  - {zh: 怎麼了？, en: "What's the matter?"}
+  - {zh: 你為什麼要隱瞞真相……, en: Why are you trying to hide the truth...}
+  - {zh: 什麼？, en: "What?"}
+  - {zh: 好，我答應你。, en: "Yes, I promise."}
+  - {zh: 好吧，我不會告訴任何人。, en: "Fine, I won't tell anyone."}
+  next: {quest: 7416}
+  source: quests_eclage.txt:13746-13880
+# 第一次沒跟護衛走的人
+- when: {quest: 7414}
+  do: talk
+  npc: *minuel
+  nearest_town: eclage
+  needs_room: *room
+  answers: &come
+  - {zh: 我是，怎麼了？, en: "I am, but why?"}
+  - {zh: 好啊，走吧。, en: "Sure. Let's go."}
+  next: {quest: 7415}
+  source: quests_eclage.txt:13535-13546
+# 傳聞。7423 在交果醬的時候就有了
+- when: {quest_any: [7423, 7424, 7425, 7426]}
+  do: talk
+  retry: 3
+  stops:
+  - npc: {name: 埃克拉珠村民, map: eclage, x: 275, y: 294}
+    nearest_town: eclage
+    answers:
+    - {zh: 你們在聊什麼？, en: "What was it about?"}
+  - npc: &fome {name: 旅行家 波默, map: ecl_in01, x: 32, y: 52}
+    nearest_town: eclage
+  - npc: {name: 執行公務的守護精靈, map: ecl_in03, x: 245, y: 54, warps: 4}
+    nearest_town: eclage
+    answers:
+    - {zh: 「那樣」是指什麼？, en: "What is 'that?'"}
+  - npc: *leo
+    nearest_town: eclage
+    answers: *dislike
+  next: {quest: 7427}
+  source: quests_eclage.txt:13097-13130,15651-15683,16143-16204,16216-16290
+- when: {quest_any: [7411, 7412, 7413]}
+  do: talk
+  retry: 3
+  stops:
+  - npc: {name: 旅行家 呂托利, map: ecl_in01, x: 32, y: 51}
+    nearest_town: eclage
+    answers: &lit
+    - {zh: 好啊，走吧。, en: "Sure. Let's go."}
+    - {zh: 我是，怎麼了？, en: "I am, but why?"}
+    - {zh: 我進去塔裡過。, en: "I've gone inside the tower."}
+    - {zh: 那守護精靈呢？, en: "What about Laphines?"}
+  - npc: {name: 旅行家 千葉, map: ecl_in01, x: 35, y: 51}
+    nearest_town: eclage
+    answers:
+    - {zh: 好啊，走吧。, en: "Sure. Let's go."}
+    - {zh: 我是，怎麼了？, en: "I am, but why?"}
+    - {zh: 是。, en: Yes.}
+  - npc: *fome
+    nearest_town: eclage
+    answers: &first
+    - {zh: 加入他們。, en: Join the group.}
+    - {zh: 好啊，走吧。, en: "Sure. Let's go."}
+    - {zh: 我是，怎麼了？, en: "I am, but why?"}
+    - {zh: 是。, en: Yes.}
+    - {zh: 埃克拉珠為什麼受旅人歡迎？, en: "Why is Eclage popular among travelers?"}
+    - {zh: 是……？！, en: "It is...?!"}
+    - {zh: 馬什麼什麼？, en: "Whosa whatsits?"}
+    - {zh: 那是什麼時候的事？, en: "When was that?"}
+  next: {quest: 7415}
+  source: quests_eclage.txt:12912-13083,13161-13233,13260-13351
+- when: {no_quest: true, order: 0}
+  do: talk
+  retry: 3  # 第一次走近，三個旅行家會先問要不要一起聊
+  npc: *fome
+  nearest_town: eclage
+  needs_room: *room
+  answers: *first
+  next: {quest: 7411}
+  source: quests_eclage.txt:12966-13083,13141-13157

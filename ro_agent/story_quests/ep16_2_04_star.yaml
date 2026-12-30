@@ -1,0 +1,164 @@
+# EP16.2 主線第四段：和反抗軍攻進獵心者的基地（1@swat），再到維爾納研究所中央室（1@slw）拿回祝福之星，送回王宮。
+# 兩個副本都是自己一個人的隊伍就能開。7739 從頭留到拿到祝福之星為止，所以靠菜鳥說的話分辨攻過基地了沒有。
+# 最後和反抗軍的菲洛龐特斯報告（order 5），EP16.2 才算全部結束（EP17.1 要查）。那時任務視窗是空的，忘了走到哪裡也是去找他。
+name: 祝福之星
+chapter: EP16.2 星火同盟
+levels: [130, 275]
+script: npc/re/quests/quests_16_2.txt
+more_scripts: [npc/re/instances/HeartHunterWarBase.txt, npc/re/instances/WernerLaboratoryCentralRoom.txt]
+quest_ids: [7738, 7739, 12374, 7740, 7741]  # 12375 打完還留在任務視窗，寫進來的話會以為任務還沒做完
+after: 說服三位首領
+opens: 維爾納研究所的每日任務
+exp: [1000000, 1000000]
+reward: [{item: 25155, count: 20}, {item: 6919, count: 10}, {item: 23087, count: 1}]
+steps:
+# 基地的入口是一間武器店，裡面沒有路通到大廳，要跟店員說一聲。
+- when: {region: {map: rebel_in, x: [18, 28], y: [38, 48]}}
+  do: talk
+  npc: {name: Nemi, map: rebel_in, x: 24, y: 45}
+  source: quests_16_2.txt:2209-2220
+- when: {no_quest: true, order: [0, 5], map: que_swat}
+  do: talk
+  npc: {name: Philopontess, map: que_swat, x: 145, y: 57}
+  needs_room: {slots: 1, weight: 60}
+  next: {order: 99}
+  source: quests_16_2.txt:3604-3752
+- when: {no_quest: true, order: [0, 5]}
+  do: talk
+  npc: {name: Rookie, map: ein_fild04, x: 284, y: 332}
+  nearest_town: einbroch
+  answers:
+  - {zh: 進入軍事基地。, en: Enter the military base.}
+  next: {map: que_swat}
+  source: quests_16_2.txt:3345-3393
+- when: {quest: 7741}
+  do: talk
+  npc: {name: 斯基亞 奈裏烏思, map: prt_cas_q, x: 18, y: 37, comes_out: [29, 28]}
+  nearest_town: prontera
+  needs_room: {slots: 1, weight: 60}
+  answers:
+  - {zh: 什麼時候最嚴重？, en: "When is it most serious?"}
+  - {zh: 該不會是戀愛了吧？, en: "Perhaps it's love?"}
+  next: {no_quest: true, order: 5}
+  source: quests_16_2.txt:470-680
+- when: {quest: 7740, map: que_swat}
+  do: talk
+  npc: {name: Rookie, map: que_swat, x: 150, y: 58}
+  next: {map: ein_fild04}
+  source: quests_16_2.txt:3397-3589
+- when: {quest: 7740}
+  do: talk
+  npc: {name: Nihil, map: ein_in01, x: 269, y: 285, comes_out: [273, 275]}
+  nearest_town: einbroch
+  next: {quest: 7741}
+  source: quests_16_2.txt:3071-3256
+- when: {quest: 7739, map: 1@slw}
+  do: trial
+  trial_data:
+    kind: tour
+    map: 1@slw
+    start: [187, 24]
+    acts:
+    - {text: 走進研究所, treads: [187, 25], until: {after_s: 2}}
+    - {text: 聽維爾納說話, speaks: [[188, 42]]}
+    - {text: 聽維爾納說話, speaks: [[189, 164]]}
+    - text: 關掉左邊的保全裝置
+      speaks: [[155, 191]]
+      answers: &codes
+      - {zh: 純潔, en: Purity, nth: 2}
+      - {zh: 永恆, en: Eternity, nth: 2}
+      - {zh: 黎明, en: Dawn, nth: 2}
+      - {zh: 玫瑰, en: Rose, nth: 1}
+      - {zh: 矛盾, en: Contradiction, nth: 1}
+      - {zh: 喜悅, en: Joy, nth: 1}
+      - {zh: 海洋, en: Sea, nth: 1}
+      - {zh: 歸途, en: Way back home, nth: 1}
+      - {zh: 孤獨, en: Loneliness, nth: 1}
+      - {zh: 光輝, en: Glow, nth: 1}
+      - {zh: 黃昏, en: Twilight, nth: 1}
+    - {text: 關掉右邊的保全裝置, speaks: [[220, 191]], answers: *codes}
+    - {text: 到第二個房間, treads: [187, 170], back: [187, 165], until: {at: [71, 32, 8]}, carries: [71, 32]}
+    - {text: 聽維爾納說話, speaks: [[72, 70]], room: [10, 20, 135, 85]}
+    - {text: 關掉左邊的保全裝置, speaks: [[22, 61]], answers: *codes}
+    - {text: 關掉右邊的保全裝置, speaks: [[122, 61]], answers: *codes}
+    - {text: 到第三個房間, treads: [71, 77], back: [71, 72], until: {at: [54, 134, 8]}, carries: [54, 134]}
+    - {text: 聽維爾納說話, speaks: [[57, 141]], room: [40, 125, 70, 147]}
+    - {text: 進中央室, treads: [54, 146], back: [54, 141], until: {at: [55, 153, 4]}, carries: [55, 153]}
+    - {text: 找維爾納把話問完, speaks: [[53, 171]], until: {leaves: true}, resumes_s: 20, room: [35, 148, 75, 190]}
+  next: {quest: 7740}
+  source: npc/re/instances/WernerLaboratoryCentralRoom.txt
+- when: {quest: 7739, map: slabw01}
+  do: instance
+  npc: {name: 菜鳥, map: slabw01, x: 236, y: 91}
+  create:
+  - {zh: 現在進入。, en: Enter now.}
+  through: {name: 中央室, map: slabw01, x: 246, y: 88}
+  enter:
+  - {zh: 進去。, en: Go in.}
+  fight_back: true
+  next: {map: 1@slw}
+  source: npc/re/instances/WernerLaboratoryCentralRoom.txt:20-120
+- when: {quest: 7739, map: que_swat}
+  do: warp
+  npc: {name: 往研究所的門, map: que_swat, x: 155, y: 61, touch: true, elsewhere: true}
+  back: [155, 56]
+  next: {map: slabw01}
+  source: npc/re/warps/dungeons/slabw01.txt:7
+# 獵心者的基地。火藥堆和裝置點了沒有視窗；東西掉在地上，撿一個就夠交差。最後伊蓓兒只要撐一分鐘，朱利安會把她打倒。
+- when: {quest: 7739, map: 1@swat}
+  do: trial
+  trial_data:
+    kind: tour
+    map: 1@swat
+    start: [35, 65]
+    kills: [3626, 3627, 3628]
+    acts:
+    - {text: 和朱利安會合, treads: [40, 65], near: 1, until: {after_s: 19}}
+    - {text: 走到第一道牆, treads: [105, 50], near: 1, until: {after_s: 14}, carries: [105, 50]}
+    - {text: 弄翻火藥堆, speaks: [[58, 90]], silent: true, wait_s: 2}
+    - {text: 撿火藥, picks: [58, 85], item: 25154}
+    - {text: 把火藥交給朱利安, speaks: [[105, 50]], until: {after_s: 18}, answers: [{zh: 把火藥交給他, en: Give him the gunpowder}]}
+    - {text: 走到第二道牆, treads: [140, 50], near: 1, until: {after_s: 11}, carries: [140, 50], room: [117, 30, 150, 130]}
+    - {text: 按下可疑的裝置, speaks: [[150, 119]], answers: [{zh: 按下按鈕, en: Push the button}]}
+    - {text: 打倒獵心者, round: [[140, 118], [126, 118], [126, 102], [140, 102], [134, 110]], wait_s: 3}
+    - {text: 回到第二道牆, treads: [140, 50], near: 1, until: {after_s: 16}}
+    - {text: 走到第三道牆, treads: [238, 39], near: 1, until: {after_s: 15}, carries: [238, 39], room: [152, 25, 249, 90]}
+    - {text: 弄翻火藥堆, speaks: [[163, 58]], silent: true, wait_s: 2}
+    - {text: 撿火藥, picks: [163, 53], item: 25154}
+    - {text: 把火藥交給朱利安, speaks: [[238, 39]], until: {after_s: 15}, answers: [{zh: 把火藥交給他, en: Give him the gunpowder}]}
+    - {text: 撐到朱利安把伊蓓兒打倒, treads: [310, 47], near: 1, until: {out: [[320, 47]]}, wait_s: 150, carries: [310, 47], room: [251, 25, 330, 70]}
+    - {text: 和朱利安說話, speaks: [[320, 47]], until: {leaves: true}, wait_s: 15, order: 2}
+  next: {map: ein_fild04}
+  source: npc/re/instances/HeartHunterWarBase.txt
+# 進過基地卻沒打完：基地在整理（12375），凌晨 4 點以後才能再進去。打完的人也有 12375，但是菜鳥會直接放行，不會走到這裡。
+- when: {quest: 12375, timer: running, order: 3}
+  do: wait
+  text: 軍事基地還在整理，凌晨 4 點以後才能再進去
+- when: {quest: 7739, order: 3}
+  do: instance
+  npc: {name: 朱利安, map: ein_fild04, x: 281, y: 337}
+  nearest_town: einbroch
+  create:
+  - {zh: 沒時間了，現在就開始吧。, en: "No time, let's proceed now."}
+  - {zh: 我準備好了。, en: "I'm ready."}
+  through: {name: 突擊隊指揮官, map: ein_fild04, x: 275, y: 342}
+  enter: []
+  next: {map: 1@swat}
+  source: npc/re/instances/HeartHunterWarBase.txt:10-160
+- when: {quest: 7739, order: [0, 2]}
+  do: talk
+  npc: {name: Rookie, map: ein_fild04, x: 284, y: 332}
+  nearest_town: einbroch
+  told:
+  - {zh: 請去問他吧。, en: Please go and ask him., order: 3}
+  retry: 6
+  answers:
+  - {zh: 進入軍事基地。, en: Enter the military base.}
+  next: {map: que_swat}
+  source: quests_16_2.txt:3345-3393
+- when: {quest: 7738}
+  do: talk
+  npc: {name: Nihil, map: ein_in01, x: 269, y: 285, comes_out: [273, 275]}
+  nearest_town: einbroch
+  next: {quest: 7739}
+  source: quests_16_2.txt:3071-3256

@@ -1,0 +1,56 @@
+# 鋼鐵巡守隊的每日討伐，每天一次（凌晨 4 點重來），六種隨機抽一種：三種草寇各 15、郊狼 20、下水道的捲甲蟲或溝鼠 10。
+# 經驗依抽到的不同，6,810 到 37,040，硬幣 2 枚。不用先做主線。
+# 第一次只是聽說明，做完 12389 就消失，再說一次話才抽任務。
+chapter: 洛克理奇岩嶺
+kind: daily
+name: 鋼鐵巡守隊的討伐
+levels: [100, 275]
+again: 12390
+script: npc/re/quests/quests_rockridge.txt
+quest_ids: [12389, 12391, 12392, 12393, 12394, 12395, 12396]
+exp: [6810, 7230]
+reward: [{item: 25250, count: 2}]
+steps:
+- when: {quest_any: [12391, 12392, 12393, 12394, 12395, 12396], hunted: true}
+  do: talk
+  npc: &post {map: harboro1, x: 357, y: 155}
+  nearest_town: harboro1
+  needs_room: &room {slots: 1, weight: 1000}  # 負重剩不到 1000，他不理人
+  gives: [{item: 25250, count: 2}]
+  next: {quest: 12390}
+  source: quests_rockridge.txt:3628-3659
+- when: {quest: 12391}
+  do: gather
+  items:
+  - {kill: 3736, quest: 12391, count: 15, from: [{map: rockrdg1}]}
+- when: {quest: 12392}
+  do: gather
+  items:
+  - {kill: 3737, quest: 12392, count: 15, from: [{map: rockrdg2}]}
+- when: {quest: 12393}
+  do: gather
+  items:
+  - {kill: 3738, quest: 12393, count: 15, from: [{map: rockrdg2}]}
+- when: {quest: 12394}
+  do: gather
+  items:
+  - {kill: 3739, quest: 12394, count: 20, from: [{map: rockrdg1}]}
+- when: {quest: 12395}
+  do: gather
+  items:
+  - {kill: 3787, quest: 12395, count: 10, from: [{map: harboro2}]}
+- when: {quest: 12396}
+  do: gather
+  items:
+  - {kill: 3788, quest: 12396, count: 10, from: [{map: harboro2}]}
+- when: {no_quest: true}
+  do: talk
+  npc: *post
+  nearest_town: harboro1
+  needs_room: *room
+  retry: 3
+  answers:
+  - {zh: 好吧，說來聽聽。, en: "Alright, let me hear it."}
+  - {zh: 好。, en: Okay.}
+  next: {quest_any: [12391, 12392, 12393, 12394, 12395, 12396]}
+  source: quests_rockridge.txt:3491-3626

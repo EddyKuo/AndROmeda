@@ -186,7 +186,7 @@ class CourseWorld(TownWorld):
             and (not when.orders or self.order in when.orders)
             and (anywhere or not when.map or here == when.map)
             and (not when.heard or self.told in when.heard)
-            and (not when.not_map or here != when.not_map)
+            and here not in when.not_map
             and (anywhere or not when.areas or (cell is not None and any(within(area, cell) for area in when.areas)))
             and (not when.timer or (self.time_left(when.quests) > 0) == (when.timer == "running"))
             and all(self.has(item) >= amount for item, amount in when.has)

@@ -204,7 +204,7 @@ class GearGoals:
 
     @classmethod
     def from_data(cls, data: Mapping[str, Any]) -> GearGoals:
-        careers = (_career(row) for row in data["careers"])
+        careers = (career_from(row) for row in data["careers"])
         return cls(
             {career.name: career for career in careers},
             {piece.name: piece for piece in map(from_data, data["pieces"])},
@@ -220,7 +220,7 @@ def read(presets: Path) -> GearGoals:
     return GearGoals.from_data(json.loads(file.read_text(encoding="utf-8"))) if file.is_file() else GearGoals()
 
 
-def _career(row: Mapping[str, Any]) -> Career:
+def career_from(row: Mapping[str, Any]) -> Career:
     return Career(
         name=job_tree.official(row["name"]),
         ids=frozenset(row["ids"]),

@@ -1,0 +1,41 @@
+# 地下監獄 G 區（16.1，每日）：送花給囚犯。第一次什麼花都行；之後看機率，712 的花每朵 10%，賣花女那裡一朵 2 Zeny，所以帶 40 朵。
+# 幻想之花（710）一定成功，但是商店沒有賣。第一次接（5442）是「地下監獄巡視」順便接到的，之後每天是 5444。
+name: 囚犯 G 區的花
+chapter: EP16.1 七王
+kind: daily
+levels: [140, 275]
+script: npc/re/quests/quests_16_1.txt
+quest_ids: [5442, 5444]
+after: 地下監獄巡視
+again: 5443
+exp: [700000, 500000]
+reward: [{item: 6919, count: 4}]
+steps:
+- when: {quest_any: [5442, 5444], has: {712: 1}}
+  do: talk  # 一次給一朵
+  npc: {name: 犯人 103GD214, map: prt_prison, x: 103, y: 214, on_foot_from: [prt_prison]}
+  nearest_town: prt_prison
+  needs_room: {slots: 1, weight: 40}
+  retry: 60
+  next: {no_quest: true}
+  source: quests_16_1.txt:18218-18445
+- when: {quest_any: [5442, 5444]}
+  do: gather
+  items:
+  - {item: 712, name: 花, count: 40, shop: {map: prontera, x: 58, y: 182, price: 2}}
+  next: {has: {712: 40}}
+  source: npc/merchants/shops.txt:246
+# 冷卻時間過了以後，第一次說話只會把它消掉，再說一次才接得到。
+- when: {quest: 5443, timer: over}
+  do: talk
+  npc: {name: 犯人 103GD214, map: prt_prison, x: 103, y: 214, on_foot_from: [prt_prison]}
+  nearest_town: prt_prison
+  source: quests_16_1.txt:18218-18445
+- when: {no_quest: true}
+  do: talk
+  npc: {name: 犯人 103GD214, map: prt_prison, x: 103, y: 214, on_foot_from: [prt_prison]}
+  nearest_town: prt_prison
+  answers:
+  - {zh: 好。, en: Okay.}
+  next: {quest: 5444}
+  source: quests_16_1.txt:18218-18445

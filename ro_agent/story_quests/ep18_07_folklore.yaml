@@ -1,0 +1,45 @@
+# 灰狼村支線之四：谷德蘿在收集民間故事，帶著她的筆記本去問三個人。
+name: 請收集故事
+chapter: EP18 祈禱的方向
+after: 歐茲迷宮
+opens: ["灰狼村的聲望 100，十件支線做完剛好 1,000，主線才會繼續", 每日任務：收集故事]
+levels: [170, 275]
+script: npc/re/quests/quests_18.txt
+quest_ids: [16551, 16552, 16553, 16554]
+exp: [7769124, 3000000]
+never_sell: [1000408]
+steps:
+- when: {no_quest: true}
+  do: talk
+  npc: {map: wolfvill, x: 61, y: 170}
+  nearest_town: wolfvill
+  needs_room: {slots: 2}
+  answers:
+  - {zh: 有興趣, en: Interested.}
+  next: {quest_any: [16551, 16552, 16553]}
+  source: quests_18.txt:7545
+- when: {quest: 16551}
+  do: talk
+  npc: {map: wolfvill, x: 106, y: 224}
+  nearest_town: wolfvill
+  next: {quest: 16552}
+  source: quests_18.txt:7778
+- when: {quest: 16552}
+  do: talk
+  npc: {map: wolfvill, x: 180, y: 204}
+  nearest_town: wolfvill
+  next: {quest: 16553}
+  source: quests_18.txt:7838
+- when: {quest: 16553}
+  do: talk
+  npc: {map: wolfvill, x: 154, y: 184}
+  nearest_town: wolfvill
+  next: {quest: 16554}
+  source: quests_18.txt:7891
+- when: {quest: 16554}
+  do: talk
+  npc: {map: wolfvill, x: 61, y: 170}
+  nearest_town: wolfvill
+  needs_room: {slots: 1}
+  next: {order: 99}
+  source: quests_18.txt:7545

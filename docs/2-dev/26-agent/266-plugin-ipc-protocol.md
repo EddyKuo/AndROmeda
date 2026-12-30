@@ -258,7 +258,7 @@ ui.register_panel 登記 panelId 與控制項 ID，ui.update_panel 帶 panelId�
 | `navigate` | `act.navigate` | `map`、`x`、`y`、`maxZeny`（預設 0＝只走免費路線；大於 0 時，付費路線至少少走 2 張地圖，或沒有免費路線，才會付，見 `Gps::fare`）。`x`、`y` 都是 0 表示到那張圖就好，不能是負數 | D：抵達；期間獨占移動與對話 |
 | `cancel_navigation` | `act.navigate` | 無 | F |
 | `dialog_talk` | `act.dialog` | `target`（單位鍵） | D：對話、商店或倉庫開啟 |
-| `dialog_next`、`dialog_close`、`dialog_choose`、`dialog_number`、`dialog_text` | `act.dialog` | `step`，另依序帶 `option`（0 起）與 `text`（須與選項文字相同）、`value`、`text` | D：`step` 前進或關閉 |
+| `dialog_next`、`dialog_close`、`dialog_choose`、`dialog_number`、`dialog_text` | `act.dialog` | `step`，另依序帶 `option`（0 起）與 `text`（須與選項文字相同）、`value`、`text` | D：`step` 前進或關閉。`dialog_close` 之後 5 秒內，同一個 NPC 再送來的頁也會跟著關掉，選單當作取消；關的那一頁只剩「關閉」按鈕時就不會，因為腳本可能馬上再開一個新的視窗（`client_hands.cpp`） |
 | `room_enter` | `act.dialog`，還要 `read.world` | `room`（`session.rooms` 的 `id`） | D：人進了那個聊天室，或人數一滿就被傳走。只限 NPC 開的等候室；滿了或條件不合回 `ServerRefused` |
 | `room_leave` | `act.dialog` | 無 | D：送出離開。不在聊天室裡回 `NoOp` |
 | `shop_open` | `act.shop.buy`／`act.shop.sell` | `shopKey`、`mode`（`buy`／`sell`） | D |

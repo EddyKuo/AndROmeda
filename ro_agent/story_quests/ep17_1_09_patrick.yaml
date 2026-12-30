@@ -1,0 +1,78 @@
+# 柯爾的支線。17018 做完（見過亞斯）凱雅才會拜託。
+# 五個可疑的痕跡裡只有 364,134 有派特的手環（腳本 7519 行），直接去那裡。
+# 最後一步是讓亞斯說出要更多手環（17033），她的每日任務才接得到。
+name: 虛幻浮現 尋找派特
+chapter: EP17.1 虛幻浮現
+levels: [130, 275]
+script: npc/re/quests/quests_17_1.txt
+quest_ids: [17018, 17019, 17020, 17021, 17022, 17023, 17024, 17025, 17026, 17032]
+after: 虛幻浮現 柯爾的研究員
+exp: [1200000, 1200000]
+opens: [亞斯的每日任務「魯杜斯」]
+steps:
+- when: {no_quest: true, order: 0}
+  do: talk
+  npc: {map: sp_cor, x: 137, y: 146}
+  nearest_town: sp_os
+  page_s: 60
+  answers:
+  - {zh: 我覺得這間研究所也一樣。, en: I think this lab is the same.}
+  - {zh: 我會去查查看。, en: "I'll look into it."}
+  next: {quest: 17020}
+  source: "quests_17_1.txt:5647-5772"
+- when: {quest: 17020}
+  do: talk
+  npc: {name: 工人, map: sp_cor, x: 132, y: 144}
+  nearest_town: sp_os
+  next: {quest: 17021}
+  source: "quests_17_1.txt:7040-7105"
+- when: {quest: 17021}
+  do: talk
+  npc: {name: 研究員, map: sp_cor, x: 224, y: 77}
+  nearest_town: sp_os
+  next: {quest: 17022}
+  source: "quests_17_1.txt:7107-7163"
+- when: {quest: 17022}
+  do: talk
+  npc: {name: 工人, map: sp_cor, x: 151, y: 180}
+  nearest_town: sp_os
+  next: {quest: 17023}
+  source: "quests_17_1.txt:7165-7249"
+- when: {quest: 17023}
+  do: talk
+  npc: {name: 工人, map: sp_cor, x: 70, y: 263}
+  nearest_town: sp_os
+  next: {quest: 17024}
+  source: "quests_17_1.txt:7251-7315"
+- when: {quest: 17024}
+  do: talk
+  npc: {map: sp_rudus, x: 227, y: 351}
+  nearest_town: sp_rudus
+  next: {quest: 17025}
+  source: "quests_17_1.txt:7326-7364"
+- when: {quest: 17025}
+  do: talk
+  npc: {map: sp_rudus, x: 15, y: 280}
+  nearest_town: sp_rudus
+  next: {quest: 17026}
+  source: "quests_17_1.txt:7317-7324"
+- when: {quest: 17026}
+  do: talk
+  npc: {map: sp_rudus, x: 364, y: 134}
+  nearest_town: sp_rudus
+  next: {quest: 17032}
+  source: "quests_17_1.txt:7553-7553"
+- when: {quest: 17032}
+  do: talk
+  npc: {map: sp_cor, x: 137, y: 146}
+  nearest_town: sp_os
+  next: {order: 10}
+  source: "quests_17_1.txt:5647-5772"
+- when: {no_quest: true, order: 10}
+  do: talk
+  npc: {name: 亞斯, map: sp_cor, x: 135, y: 147}
+  nearest_town: sp_os
+  answers:
+  - {zh: 有什麼我能幫忙的嗎？, en: "Is there anything I can help with?"}
+  next: {order: 99}
+  source: "quests_17_1.txt:5789-6115"

@@ -1,0 +1,114 @@
+# 跟著雷基找失蹤的派特，全部是對話。好幾步說完會被送到下一個地方。
+# 每一步的選單都只有一個選項，engine 會自己按。
+name: 虛幻浮現 失蹤的人
+chapter: EP17.1 虛幻浮現
+levels: [130, 275]
+script: npc/re/quests/quests_17_1.txt
+quest_ids: [7863, 7864, 17000, 17001, 17002, 17003, 17004, 17005, 17006, 17007, 17008, 17009, 17010, 17011, 17012, 17013, 17014, 7865]
+after: 虛幻浮現 雷根貝勒研究所
+exp: [900000, 900000]
+done: {quest: 7865}
+steps:
+# 研究所裡撿到的文件：給 7864 之後還要再和他說一次才收，多 200,000 經驗。
+- when: {quest: 7863}
+  do: talk
+  npc: {name: 菲洛芬泰斯, map: pub_cat, x: 93, y: 105}
+  nearest_town: einbroch
+  source: "quests_17_1.txt:2563-2845"
+- when: {quest: 7864}
+  do: talk
+  npc: {name: 雷基, map: pub_cat, x: 106, y: 69}
+  nearest_town: einbroch
+  next: {quest: 17000}
+  source: "quests_17_1.txt:3207-3413"
+- when: {quest: 17000}
+  do: talk
+  npc: {name: 雷基, map: pub_cat, x: 105, y: 58}
+  nearest_town: einbroch
+  next: {quest: 17001}
+  source: "quests_17_1.txt:3415-3733"
+- when: {quest: 17001}
+  do: talk
+  npc: {map: pub_cat, x: 109, y: 71}
+  nearest_town: einbroch
+  next: {quest: 17002}
+  source: "quests_17_1.txt:3735-3899"
+- when: {quest: 17002}
+  do: talk
+  npc: {name: 雷基, map: pub_cat, x: 105, y: 58}
+  nearest_town: einbroch
+  next: {quest: 17003}
+  source: "quests_17_1.txt:3415-3733"
+- when: {quest: 17003}
+  do: talk
+  npc: {name: 雷基, map: einbroch, x: 42, y: 208}
+  nearest_town: einbroch
+  next: {quest: 17004}
+  source: "quests_17_1.txt:192-433"
+- when: {quest: 17004}
+  do: talk
+  npc: {name: 雷基, map: lighthalzen, x: 259, y: 215}
+  nearest_town: lighthalzen
+  next: {quest: 17005}
+  source: "quests_17_1.txt:945-1063"
+- when: {quest: 17005}
+  do: talk
+  npc: {name: 雷基, map: lighthalzen, x: 336, y: 266}
+  nearest_town: lighthalzen
+  next: {quest: 17006}
+  source: "quests_17_1.txt:1076-1321"
+- when: {quest: 17006}
+  do: talk
+  npc: {name: 雷基, map: lighthalzen, x: 108, y: 163}
+  nearest_town: lighthalzen
+  next: {quest: 17007}
+  source: "quests_17_1.txt:1323-1617"
+- when: {quest: 17007}
+  do: talk
+  npc: {name: 智慧魔杖, map: lhz_in01, x: 107, y: 137}
+  nearest_town: lighthalzen
+  next: {quest: 17008}
+  source: "quests_17_1.txt:1619-1698"
+- when: {quest: 17008}
+  do: talk
+  npc: {name: 智慧魔杖, map: lhz_in01, x: 163, y: 258}
+  nearest_town: lighthalzen
+  next: {quest: 17009}
+  source: "quests_17_1.txt:1700-1876"
+- when: {quest: 17009}
+  do: talk
+  npc: {map: rgsr_in, x: 161, y: 85}
+  nearest_town: lighthalzen
+  next: {quest: 17010}
+  source: "quests_17_1.txt:2228-2308"
+- when: {quest: 17010}
+  do: talk
+  npc: {name: 智慧魔杖, map: rgsr_in, x: 12, y: 46}
+  nearest_town: lighthalzen
+  next: {quest: 17011}
+  source: "quests_17_1.txt:2310-2509"
+- when: {quest: 17011}
+  do: talk
+  npc: {name: 秘書, map: lhz_in01, x: 80, y: 210}
+  nearest_town: lighthalzen
+  next: {quest: 17012}
+  source: "quests_17_1.txt:1878-2014"
+- when: {quest: 17012}
+  do: talk
+  npc: {name: 智慧魔杖, map: lhz_in01, x: 32, y: 264}
+  nearest_town: lighthalzen
+  next: {quest: 17013}
+  source: "quests_17_1.txt:2016-2226"
+# 他隱身，走到 91,133、103,137 或 107,149 附近才出現（腳本 458-468 行）。
+- when: {quest: 17013}
+  do: talk
+  npc: {map: ein_fild01, x: 95, y: 146, comes_out: [91, 133]}
+  nearest_town: einbroch
+  next: {quest: 17014}
+  source: "quests_17_1.txt:470-603"
+- when: {quest: 17014}
+  do: talk
+  npc: {name: 菲洛芬泰斯, map: pub_cat, x: 93, y: 105}
+  nearest_town: einbroch
+  next: {quest: 7865}
+  source: "quests_17_1.txt:2563-2845"

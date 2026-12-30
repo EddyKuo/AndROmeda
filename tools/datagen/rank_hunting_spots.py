@@ -49,11 +49,13 @@ def body(path: Path) -> list[dict[str, Any]]:
 
 #: Monsters that a script sets out, not a spawn line (npc/re/mobs/dungeons/beach_dun.txt and iz_dun.txt, read 2026-12-26).
 #: On com_d02_i two sets of three kinds take turns, 50 of each; a dead one is back after five seconds. The MVPs come
-#: after 1500 kills, and not again for two hours.
+#: after 1500 kills, and not again for two hours. On moro_vol (npc/re/quests/quests_14_3_bis.txt) three guard a corner each,
+#: and are back after a minute.
 SCRIPTED = {
     "com_d02_i": {mob: (25, 5.0) for mob in (20270, 20271, 20272, 20274, 20275, 20276)}
     | {20273: (1, 7200.0), 20277: (1, 7200.0)},
     "iz_d04_i": {20811: (1, 7200.0)},
+    "moro_vol": {mob: (1, 60.0) for mob in (3039, 3040, 3041)},
 }
 
 
@@ -131,7 +133,8 @@ class World:
         from ro_agent.rules.gates import GATES
         from ro_agent.behavior.town.warper_table import REGIONS
 
-        return {name for places in REGIONS.values() for _, maps in places for name in maps.split()} | GATES.keys()
+        behind = {name for name, gate in GATES.items() if not gate.for_quests}
+        return {name for places in REGIONS.values() for _, maps in places for name in maps.split()} | behind
 
     @staticmethod
     def least_level(place: str) -> int:

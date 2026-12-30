@@ -1,0 +1,403 @@
+# 「督察的密令」：替營區的督察杜哈查有貓耳朵的人，一路查到大臣阿哈特。
+# 艾爾迪卡斯特的室內（dic_in01）分成好幾塊，之間只有電梯。客戶端的導航認得保鏢，不認得電梯，所以搭電梯都寫成步驟。
+#   住宅區 x10-43 y94-127 → 5 號電梯（44,116）→ 酒吧 x234-261 y92-119
+#   服務處 x26-63 y242-286 → 1 號電梯（46,288）→ 行政辦公室 x110-147 y184-226 → 保鏢 → 大臣樓層 x218-265 y174-194 → 保鏢 → 阿哈特的房間 x276-307 y248-283
+# 功勳證（6304）一共要 6 張：皮凱伊 3 張、受理人 3 張。做首都的狩獵委託，一個給 1 張。
+# 見過阿哈特（7198 消失）到契休派工作（7199）之間，任務視窗是空的，靠人在哪個房間分辨。
+# 裂縫的痕跡撿過會消失 1 到 5 分鐘，所以每一種把整張圖的都列出來輪流撿。要 11 個：契休收 10 個，留 1 個給杜哈當證據。
+name: 督察的密令
+chapter: EP13.3 艾爾迪卡斯特
+after: 艾爾迪卡斯特的邀請
+levels: [100, 275]
+opens: 契休每天的清理工作、EP14.3 後續劇情和霧之森林要的進度
+script: npc/re/quests/quests_dicastes.txt
+more_scripts: [npc/re/warps/cities/dicastes.txt]
+quest_ids: [7185, 7186, 7187, 7188, 7189, 7190, 7191, 7192, 7193, 7194, 7197, 7198, 7199, 7200, 7202, 7203]
+exp: [0, 0]
+reward: [{item: 2790, count: 1}, {item: 2553, count: 1}]
+needs: {6304: 6}
+never_sell: [2782, 2790, 2553, 6304, 6305, 6306, 6307]
+steps:
+# 一、杜哈的委託
+- when: {quest: 7185}
+  do: talk
+  npc: {map: mid_campin, x: 168, y: 170}
+  nearest_town: mid_camp
+  needs_room: {slots: 1, weight: 100}
+  retry: 3
+  answers:
+  - {zh: 我是來見督察的。, en: Came to meet the inspector.}
+  - {zh: 報告書事件？, en: "Report case?"}
+  - {zh: 目擊者！, en: "Witness!"}
+  - {zh: 同類？貓？, en: "Same race? Cat?"}
+  - {zh: 是貓嗎？, en: "It was a cat?"}
+  - {zh: 會不會是個人嗜好？, en: "Could it be a hobby?"}
+  - {zh: 他是不是變裝了？, en: "Was he in disguise?"}
+  next: {quest: 7186}
+  source: quests_dicastes.txt:3407-3587
+# 二、酒吧的夏伊
+- when: {quest_any: [7186, 7190, 7192, 7194], region: &pub {map: dic_in01, x: [234, 261], y: [92, 119]}}
+  do: talk
+  npc: {map: dic_in01, x: 245, y: 119}
+  nearest_town: dicastes01
+  needs_room: {slots: 1, weight: 100}
+  retry: 3
+  answers:
+  - {zh: 聊天。, en: Talk.}
+  - {zh: 關於其他種族, en: About other races}
+  - {zh: 有貓耳朵的。, en: With cat ears.}
+  - {zh: 這個切碎的材料是……, en: The minced ingredient is...}
+  - {zh: 你相信皮凱伊嗎？, en: "Do you trust BK?"}
+  - {zh: 你想親自去見他嗎？, en: "Do you want to meet in person?"}
+  - {zh: 你沒有邪派的功績認證書嗎？, en: "Don't you have any exploit certification of Sapha?"}
+  next: {quest_any: [7187, 7191, 7193, 7197]}
+  source: quests_dicastes.txt:3655-4061
+- when: {quest_any: [7186, 7190, 7192, 7194]}
+  do: talk
+  npc: {map: dic_in01, x: 44, y: 116}
+  nearest_town: dicastes01
+  wear: [2782]
+  answers:
+  - {zh: 伯曼佛隆酒吧, en: Pub Burman Flone}
+  next: {region: *pub}
+  source: re/warps/cities/dicastes.txt:41-66
+- when: {quest_any: [7187, 7191, 7193, 7197], region: *pub}
+  do: talk
+  npc: {map: dic_in01, x: 261, y: 115}
+  nearest_town: dicastes01
+  wear: [2782]
+  answers:
+  - {zh: 住宅區 1, en: Residential Zone 1}
+  next: {region: {map: dic_in01, x: [10, 43], y: [94, 127]}}
+  source: re/warps/cities/dicastes.txt:41-69
+# 三、問廣場、工廠和校場的邪派
+- when: {quest: 7189}
+  do: talk
+  npc: {map: dicastes01, x: 249, y: 140}
+  nearest_town: dicastes01
+  wear: [2782]
+  answers:
+  - {zh: 關於有貓耳朵的人類……, en: About a human with cat ears..}
+  next: {quest: 7190}
+  source: quests_dicastes.txt:4467-4511
+- when: {quest: 7188}
+  do: talk
+  npc: {map: dicastes01, x: 112, y: 248}
+  nearest_town: dicastes01
+  wear: [2782]
+  answers:
+  - {zh: 關於有貓耳朵的人類……, en: About a human with cat ears..}
+  next: {quest: 7189}
+  source: quests_dicastes.txt:4395-4440
+- when: {quest: 7187}
+  do: talk
+  npc: {map: dicastes01, x: 207, y: 210}
+  nearest_town: dicastes01
+  wear: [2782]
+  answers:
+  - {zh: 除了人類還有其他種族嗎？, en: "Are there races other than humans?"}
+  - {zh: 你見過這個男人嗎？, en: "Have you seen this man?"}
+  next: {quest: 7188}
+  source: quests_dicastes.txt:4294-4361
+# 四、貓咪商人皮凱伊，要打一句暗號，再收 3 張功勳證
+- when: {quest: 7191}
+  do: talk
+  npc: {map: dic_fild01, x: 231, y: 174}
+  nearest_town: dicastes01
+  retry: 4
+  answers:
+  - {zh: 關於其他貓族, en: About other feline races}
+  - {zh: 給他。, en: Give.}
+  - {zh: 大臣是誰？, en: "Who is the minister?"}
+  - {zh: 交出功績認證書。, en: Give a certification.}
+  - {zh: 為什麼這麼覺得？, en: "What do you think so?"}
+  - {zh: 你說大臣是外星人？, en: "That the minister is an alien?"}
+  - {zh: 他不是邪派？, en: "He isn't a Sapha?"}
+  inputs:
+  - {kind: text, value: "Shay's special drink will be delivered"}
+  next: {quest: 7192}
+  source: quests_dicastes.txt:4575-4768
+# 五、裂縫旁邊的痕跡
+- when: {quest: 7193}
+  do: talk
+  npc: {map: dic_fild02, x: 228, y: 55, on_foot_from: [dic_fild02]}
+  also:
+  - {map: dic_fild02, x: 228, y: 63}
+  - {map: dic_fild02, x: 213, y: 35}
+  - {map: dic_fild02, x: 220, y: 34}
+  - {map: dic_fild02, x: 236, y: 29}
+  - {map: dic_fild02, x: 266, y: 44}
+  - {map: dic_fild02, x: 269, y: 55}
+  nearest_town: dic_fild02
+  in_turn: true
+  fight_back: true
+  retry: 20
+  needs_room: {slots: 1, weight: 100}
+  answers:
+  - {zh: 仔細研究這堆石頭。, en: Study the pile closely.}
+  next: {quest: 7194}
+  source: quests_dicastes.txt:4775-4851
+# 六、向受理人申請見大臣
+- when: {quest: 7197}
+  do: talk
+  npc: {map: dic_in01, x: 42, y: 264}
+  nearest_town: dicastes01
+  wear: [2782]
+  answers:
+  - {zh: 聊天。, en: Talk.}
+  - {zh: 我想見大臣。, en: I want to meet the minister.}
+  - {zh: 阿哈特, en: Ahat}
+  next: {quest: 7198}
+  source: quests_dicastes.txt:6812-6839
+# 七、裂縫的 30 個痕跡
+- when: {quest: 7199, lacks: {6307: 11}}
+  do: talk
+  npc: {map: dic_fild02, x: 228, y: 55, on_foot_from: [dic_fild02]}
+  also: &rocks
+  - {map: dic_fild02, x: 228, y: 63}
+  - {map: dic_fild02, x: 210, y: 75}
+  - {map: dic_fild02, x: 174, y: 79}
+  - {map: dic_fild02, x: 171, y: 49}
+  - {map: dic_fild02, x: 213, y: 35}
+  - {map: dic_fild02, x: 220, y: 34}
+  - {map: dic_fild02, x: 236, y: 29}
+  - {map: dic_fild02, x: 266, y: 44}
+  - {map: dic_fild02, x: 269, y: 55}
+  nearest_town: dic_fild02
+  in_turn: true
+  fight_back: true
+  retry: 60
+  next: {has: {6307: 11}}
+  source: quests_dicastes.txt:4861-4910
+- when: {quest: 7199, lacks: {6306: 11}}
+  do: talk
+  npc: {map: dic_fild02, x: 230, y: 71, on_foot_from: [dic_fild02]}
+  also: &dirt
+  - {map: dic_fild02, x: 215, y: 85}
+  - {map: dic_fild02, x: 207, y: 94}
+  - {map: dic_fild02, x: 206, y: 115}
+  - {map: dic_fild02, x: 184, y: 63}
+  - {map: dic_fild02, x: 188, y: 50}
+  - {map: dic_fild02, x: 207, y: 41}
+  - {map: dic_fild02, x: 232, y: 41}
+  - {map: dic_fild02, x: 248, y: 36}
+  - {map: dic_fild02, x: 245, y: 68}
+  nearest_town: dic_fild02
+  in_turn: true
+  fight_back: true
+  retry: 60
+  next: {has: {6306: 11}}
+  source: quests_dicastes.txt:4861-4910
+- when: {quest: 7199, lacks: {6305: 11}}
+  do: talk
+  npc: {map: dic_fild02, x: 224, y: 74, on_foot_from: [dic_fild02]}
+  also: &split
+  - {map: dic_fild02, x: 200, y: 81}
+  - {map: dic_fild02, x: 194, y: 86}
+  - {map: dic_fild02, x: 178, y: 119}
+  - {map: dic_fild02, x: 176, y: 65}
+  - {map: dic_fild02, x: 205, y: 54}
+  - {map: dic_fild02, x: 240, y: 51}
+  - {map: dic_fild02, x: 254, y: 45}
+  - {map: dic_fild02, x: 244, y: 59}
+  nearest_town: dic_fild02
+  in_turn: true
+  fight_back: true
+  retry: 60
+  next: {has: {6305: 11}}
+  source: quests_dicastes.txt:4861-4910
+# 八、阿哈特的房間
+- when: {quest: 7198, region: &ahat {map: dic_in01, x: [276, 307], y: [248, 283]}}
+  do: talk
+  npc: {map: dic_in01, x: 299, y: 268, touch: true}
+  nearest_town: dicastes01
+  silent: 8
+  retry: 3
+  next: {order: 1}
+  source: quests_dicastes.txt:1338-1367
+- when: {quest: 7199, region: *ahat}
+  do: talk
+  npc: {map: dic_in01, x: 294, y: 276}
+  nearest_town: dicastes01
+  needs_room: {slots: 1, weight: 100}
+  next: {quest: 7200}
+  source: quests_dicastes.txt:1407-1420
+- when: {quest: 7200, lacks: {2790: 1}, region: *ahat}
+  do: talk
+  npc: {map: dic_in01, x: 300, y: 280}
+  nearest_town: dicastes01
+  needs_room: {slots: 1, weight: 100}
+  answers:
+  - {zh: 那些是什麼？, en: "What are those?"}
+  next: {has: {2790: 1}}
+  source: quests_dicastes.txt:1773-1806
+- when: {no_quest: true, order: 2, region: *ahat}
+  do: talk
+  npc: {map: dic_in01, x: 294, y: 276}
+  nearest_town: dicastes01
+  needs_room: {slots: 1, weight: 100}
+  answers:
+  - {zh: 尾巴？, en: "Tail?"}
+  - {zh: 你去過三角地帶附近嗎？, en: "Have you ever been near the triangle?"}
+  next: {quest: 7199}
+  source: quests_dicastes.txt:1371-1406
+- when: {no_quest: true, region: *ahat}
+  do: talk
+  npc: {map: dic_in01, x: 300, y: 280}
+  nearest_town: dicastes01
+  needs_room: {slots: 1, weight: 100}
+  retry: 4
+  answers:
+  - {zh: 你不是邪派嗎？, en: "You aren't a Sapha?"}
+  - {zh: 住手！, en: "Stop that!"}
+  - {zh: 用意志力克服。, en: Overcome with willpower.}
+  - {zh: 你閉上眼睛……, en: You close your eyes..}
+  - {zh: 試著唱歌。, en: Try to sing a song.}
+  - {zh: 試著扭動身體。, en: Try to twist your body.}
+  - {zh: 假裝中了咒術。, en: Pretend to be under the spell.}
+  - {zh: 忠誠的僕人。, en: Loyal servant.}
+  - {zh: 遵命，主人。, en: Your wish is my command.}
+  told:
+  - {zh: 從現在起你必須聽從契休的命令。, en: "You must follow Cheshire's orders from now on.", order: 2}
+  source: quests_dicastes.txt:1530-1766
+# 上樓：1 號電梯、兩個保鏢
+- when: {quest_any: [7198, 7199], region: &top {map: dic_in01, x: [218, 265], y: [174, 194]}}
+  do: talk
+  npc: {map: dic_in01, x: 263, y: 193}
+  nearest_town: dicastes01
+  wear: [2782]
+  next: {region: *ahat}
+  source: quests_dicastes.txt:1258-1284
+- when: {no_quest: true, region: *top}
+  do: talk
+  npc: {map: dic_in01, x: 263, y: 193}
+  nearest_town: dicastes01
+  wear: [2782]
+  next: {region: *ahat}
+  source: quests_dicastes.txt:1258-1284
+- when: {quest_any: [7198, 7199], region: &office {map: dic_in01, x: [110, 147], y: [184, 226]}}
+  do: talk
+  npc: {map: dic_in01, x: 138, y: 225}
+  nearest_town: dicastes01
+  wear: [2782]
+  answers:
+  - {zh: 我有許可。, en: I have permission.}
+  next: {region: *top}
+  source: quests_dicastes.txt:1198-1246
+- when: {no_quest: true, region: *office}
+  do: talk
+  npc: {map: dic_in01, x: 138, y: 225}
+  nearest_town: dicastes01
+  wear: [2782]
+  next: {region: *top}
+  source: quests_dicastes.txt:1198-1246
+- when: {quest_any: [7198, 7199]}
+  do: talk
+  npc: {map: dic_in01, x: 46, y: 288}
+  nearest_town: dicastes01
+  wear: [2782]
+  answers:
+  - {zh: 行政辦公室, en: Administrative Office}
+  next: {region: *office}
+  source: re/warps/cities/dicastes.txt:41-62
+- when: {no_quest: true}
+  do: talk
+  npc: {map: dic_in01, x: 46, y: 288}
+  nearest_town: dicastes01
+  wear: [2782]
+  answers:
+  - {zh: 行政辦公室, en: Administrative Office}
+  next: {region: *office}
+  source: re/warps/cities/dicastes.txt:41-62
+# 九、傑盧拓海斯藍特：走過辦公室中間就被他叫進去
+- when: {quest: 7203, region: &lanta {map: dic_in01, x: [153, 158], y: [180, 195]}}
+  do: talk
+  npc: {map: dic_in01, x: 158, y: 188}
+  nearest_town: dicastes01
+  wear: [2782]
+  answers:
+  - {zh: 我也是。, en: Me too.}
+  next: {region: *office}
+  source: quests_dicastes.txt:2234-2262
+- when: {quest: 7200, region: *lanta}
+  do: talk
+  npc: {map: dic_in01, x: 158, y: 188}
+  nearest_town: dicastes01
+  wear: [2782]
+  retry: 3
+  answers:
+  - {zh: 我不懂你的問題。, en: "I don't understand your question."}
+  - {zh: 為什麼這樣問？, en: "Why are you asking?"}
+  - {zh: 你可以說這種話嗎？, en: "Are you allowed to say that?"}
+  - {zh: 我剛才是開玩笑的。, en: I was joking before.}
+  - {zh: 要是我傷害你呢？, en: "What if I hurt you?"}
+  - {zh: 好了，別說了。, en: Okay. Stop it.}
+  - {zh: 他對我施了咒術。, en: He casted a spell on me.}
+  - {zh: 不是那樣的！, en: "That's not it!"}
+  - {zh: 他是人類。, en: He is human.}
+  - {zh: 他在抹除自己從裂縫留下的痕跡！！, en: "Erasing his own traces from the crack!!"}
+  - {zh: 那你為什麼要調查阿哈特？, en: "Then why are you investigating Ahat?"}
+  - {zh: 你知道契休嗎？, en: "Do you know about Cheshire?"}
+  - {zh: 契休, en: Cheshire}
+  - {zh: 為了讓三國之間的衝突惡化, en: To make the conflict between 3 countries worse}
+  - {zh: 一定是阿哈特在指使他。, en: Ahat must be ordering him.}
+  - {zh: 阿哈特自己。, en: Ahat himself.}
+  - {zh: 魔王夢羅克的內容……, en: Content about evil lord Morocc..}
+  next: {quest: 7203}
+  source: quests_dicastes.txt:1850-2232
+- when: {quest: 7200, region: *ahat}
+  do: warp
+  npc: {map: dic_in01, x: 299, y: 248, touch: true}
+  nearest_town: dicastes01
+  next: {region: *top}
+  source: re/warps/cities/dicastes.txt:33
+- when: {quest: 7200, region: *top}
+  do: talk
+  npc: {map: dic_in01, x: 242, y: 182}
+  nearest_town: dicastes01
+  wear: [2782]
+  answers:
+  - {zh: 行政辦公室, en: Administrative Office}
+  next: {region: *office}
+  source: quests_dicastes.txt:1249-1253
+- when: {quest: 7203, region: *office}
+  do: talk
+  npc: {map: dic_in01, x: 121, y: 203}
+  nearest_town: dicastes01
+  wear: [2782]
+  answers:
+  - {zh: 民政處, en: Civil Services}
+  next: {region: {map: dic_in01, x: [26, 63], y: [242, 286]}}
+  source: re/warps/cities/dicastes.txt:41-64
+- when: {quest: 7203}
+  do: talk
+  npc: {map: mid_campin, x: 168, y: 170}
+  nearest_town: mid_camp
+  needs_room: {slots: 1, weight: 100}
+  next: {order: 3}
+  source: quests_dicastes.txt:3605-3644
+# 十、走出總部大門時有人來問話。不算數的話，EP14.3 就接不下去
+- when: {quest: 7200, order: 3}
+  do: talk
+  npc: {map: mid_camp, x: 216, y: 246, touch: true}
+  nearest_town: mid_camp
+  silent: 8
+  next: {order: 99}
+  source: quests_dicastes.txt:308-335
+- when: {quest: 7200, region: *office}
+  do: talk
+  npc: {map: dic_in01, x: 138, y: 188, touch: true}
+  nearest_town: dicastes01
+  silent: 8
+  retry: 3
+  next: {region: *lanta}
+  source: quests_dicastes.txt:1816-1831
+- when: {quest: 7200}
+  do: talk
+  npc: {map: dic_in01, x: 46, y: 288}
+  nearest_town: dicastes01
+  wear: [2782]
+  answers:
+  - {zh: 行政辦公室, en: Administrative Office}
+  next: {region: *office}
+  source: re/warps/cities/dicastes.txt:41-62

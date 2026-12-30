@@ -1,0 +1,82 @@
+# 埃克拉珠的入境手續和斷掉的橋。只有對話，沒有經驗；做完精靈木工的部分，城外的比利才開始派工作（ep14_2_oliver > 4）。
+# 後面還有一長串找奧利弗的故事，要 128 個塵埃，只給一頂服飾帽（天狼保暖毛帽 19543），沒有寫。
+# 任務 11315 會一直留在任務視窗，那是下一段的開頭，不用理它。
+chapter: 埃克拉珠
+name: 埃克拉珠的斷橋
+opens: 比利的花田和冒險家（每天三到五個 30 萬／30 萬的跑腿）
+levels: [120, 275]
+script: npc/re/quests/quests_eclage.txt
+quest_ids: [11310, 11311, 11312, 11313, 11314]
+exp: [0, 0]
+reward: []
+done: {quest: 11315}
+finished:
+- {zh: 真想快點見到我的朋友們, en: "I wanna see my friends real soon."}
+steps:
+- when: {quest: 11314, has: {6553: 2}}
+  do: talk
+  npc: &carpenter {name: 精靈木工, map: eclage, x: 102, y: 32}
+  nearest_town: eclage
+  takes: [{item: 6553, count: 2}]
+  next: {quest: 11315}
+  source: quests_eclage.txt:630-789
+- when: {quest_any: [11313, 11314]}
+  do: talk
+  fight_back: true
+  npc: {name: 歌利, map: ecl_fild01, x: 192, y: 94}
+  nearest_town: ecl_fild01
+  needs_room: {slots: 1, weight: 120}
+  gives: [{item: 6553, count: 2}]
+  next: {has: {6553: 2}}
+  source: quests_eclage.txt:806-856
+- when: {quest: 11312}
+  do: talk
+  npc: *carpenter
+  nearest_town: eclage
+  answers:
+  - {zh: 用魔法修不就好了？, en: "What if you use magic to repair it?"}
+  inputs:
+  - {kind: text, value: "002"}
+  next: {quest: 11313}
+  source: quests_eclage.txt:559-625
+# 入境：填表格、等 30 秒、交給管理員、回來找警備兵
+- when: {quest: 11311}
+  do: talk
+  fight_back: true
+  npc: &guard {name: 警備兵, map: ecl_fild01, x: 94, y: 322}
+  nearest_town: ecl_fild01
+  next: {map: eclage, order: 1}
+  source: quests_eclage.txt:154-167
+- when: {quest: 11310, timer: running}
+  do: wait
+  source: quest_db.yml 11310 TimeLimit +30s
+- when: {quest: 11310}
+  do: talk
+  fight_back: true
+  npc: {name: 入出境管理員, map: ecl_fild01, x: 111, y: 320}
+  nearest_town: ecl_fild01
+  retry: 2
+  next: {quest: 11311}
+  source: quests_eclage.txt:181-337
+- when: {no_quest: true, order: 1}
+  do: talk
+  npc: *carpenter
+  nearest_town: eclage
+  answers:
+  - {zh: 橋壞掉的原因, en: The reason for the bridge being broken}
+  - {zh: 幫忙。, en: Give help.}
+  next: {quest: 11312}
+  source: quests_eclage.txt:510-553
+- when: {no_quest: true, order: 0}
+  do: talk
+  fight_back: true
+  npc: *guard
+  nearest_town: ecl_fild01
+  answers:
+  - {zh: 填寫表格。, en: Fill out the forms.}
+  inputs:
+  - {kind: text, value: ro, free: true}
+  told:
+  - {zh: 歡迎來到守護精靈的首都——埃克拉珠, en: "Welcome to Eclage, the capital of the Laphines.", order: 1}
+  next: {quest: 11310, order: 1}
+  source: quests_eclage.txt:118-150,168-177

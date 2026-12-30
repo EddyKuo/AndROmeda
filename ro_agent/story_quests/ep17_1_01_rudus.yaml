@@ -1,0 +1,78 @@
+# EP17.1 的開頭。前一章 EP16.2 做完時伺服器的變數 terra_gloria_main 是 25（quests_16_2.txt:3650），任務視窗看不到，
+# 所以第一步先去問菲洛芬泰斯。order：1 還沒見過尼希爾；2 見過了。
+# Rebellion Crew（einbech 219,80）只是帶路，不找他也接得到（菲洛芬泰斯自己會補 7850）。
+name: 虛幻浮現 魯杜斯的柵欄
+chapter: EP17.1 虛幻浮現
+levels: [130, 275]
+script: npc/re/quests/quests_17_1.txt
+quest_ids: [7850, 7851, 7852, 7853, 7854, 7855, 7856, 7857, 7858, 7859]
+after: 祝福之星
+exp: [800000, 800000]
+opens: [實驗體廢棄場魯杜斯（sp_rudus）一樓到三樓]
+done: {quest: 7859}
+steps:
+- when: {quest: 7850}
+  do: talk
+  npc: {name: 菲洛芬泰斯, map: pub_cat, x: 93, y: 105}
+  nearest_town: einbroch
+  next: {quest: 7851}
+  source: "quests_17_1.txt:2563-2845"
+# 腳本查 terra_gloria_main：不到 26 他只說沒聽過這種地方，那就要先去見尼希爾。
+- when: {no_quest: true, order: [0, 2]}
+  do: talk
+  npc: {name: 菲洛芬泰斯, map: pub_cat, x: 93, y: 105}
+  nearest_town: einbroch
+  told:
+  - {zh: 誰會想到有這種地方, en: Who knew that there was such a place., order: 1}
+  next: {quest: 7851}
+  source: "quests_17_1.txt:2563-2845"
+# 他隱身，走到 29,28 附近才出現（腳本 12-17 行）。他在行宮的貴賓室，導航會自己進去。
+- when: {no_quest: true, order: 1}
+  do: talk
+  npc: {map: prt_cas_q, x: 21, y: 39, comes_out: [29, 28]}
+  nearest_town: prontera
+  next: {no_quest: true, order: 2}
+  source: "quests_17_1.txt:21-71"
+# 免費傳送師送到柵欄裡面（185,258），艾蕾娜在外面，翻過 197,271 的柵欄就到，導航知道。
+- when: {quest: 7851}
+  do: talk
+  npc: {name: 埃琳娜 博克巴, map: sp_rudus, x: 184, y: 360}
+  nearest_town: sp_rudus
+  next: {quest: 7852}
+  source: "quests_17_1.txt:3902-3982"
+- when: {quest: 7852}
+  do: talk
+  npc: {name: 小蟲, map: sp_rudus, x: 193, y: 284}
+  nearest_town: sp_rudus
+  next: {quest: 7853}
+  source: "quests_17_1.txt:3984-4102"
+# 三個地方都要看，順序不拘（7854、7855、7856）。最後一個看完會自己換成 7857。
+- when: {quest: 7853}
+  do: talk
+  stops:
+  - {npc: {map: sp_rudus, x: 304, y: 266}, nearest_town: sp_rudus}
+  - {npc: {map: sp_rudus, x: 122, y: 286}, nearest_town: sp_rudus}
+  - {npc: {map: sp_rudus, x: 27, y: 300}, nearest_town: sp_rudus}
+  next: {quest: 7857}
+  source: "quests_17_1.txt:4104-4220"
+- when: {quest: 7857}
+  do: talk
+  npc: {name: 小蟲, map: sp_rudus, x: 193, y: 284}
+  nearest_town: sp_rudus
+  next: {quest: 7858}
+  source: "quests_17_1.txt:3984-4102"
+# 從裡面出來要翻柵欄（197,272），導航知道。
+- when: {quest: 7858, hunted: true}
+  do: talk
+  npc: {name: 埃琳娜 博克巴, map: sp_rudus, x: 184, y: 360}
+  nearest_town: sp_rudus
+  next: {quest: 7859}
+  source: "quests_17_1.txt:3902-3982"
+# 柵欄外面和裡面都有這三種怪，裡面（免費傳送到的那一邊）比較多。
+- when: {quest: 7858}
+  do: gather
+  items:
+  - {kill: 20361, quest: 7858, count: 10, from: [{map: sp_rudus}]}
+  - {kill: 20363, quest: 7858, count: 10, from: [{map: sp_rudus}]}
+  - {kill: 20365, quest: 7858, count: 10, from: [{map: sp_rudus}]}
+  source: "quests_17_1.txt:4060-4070"

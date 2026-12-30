@@ -71,6 +71,14 @@ inline constexpr std::uint16_t
 [[nodiscard]] ro::protocol::Bytes encode_pet_act(std::uint32_t data);
 [[nodiscard]] ro::protocol::Bytes encode_rodex_return(std::uint32_t mail_id);
 [[nodiscard]] ro::protocol::Bytes encode_reqname_bygid(std::uint32_t char_id);
+
+// What ZC_DELETE_MEMBER_FROM_GROUP (0x0105) tells about somebody, by its result (rathena src/common/mmo.hpp
+// e_party_member_withdraw): 0 left, 1 expelled; 2 may not leave and 3 may not be expelled, both of which change nothing.
+struct PartyExit {
+    bool gone = true;
+    std::string line; // for the chat
+};
+[[nodiscard]] PartyExit party_exit(const std::string& name, std::uint8_t result);
 [[nodiscard]] ro::protocol::Bytes encode_bare(std::uint16_t id); // 0x014d, 0x0292, 0x01ed, 0x0447
 
 // DB/Pets/PetEmotionTable.js [hunger][friendly][act] (ET_* values, -1 none)

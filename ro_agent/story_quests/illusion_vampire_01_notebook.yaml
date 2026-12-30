@@ -1,0 +1,160 @@
+# 第250頁（gef_d01_i，幻影吉芬地下城）的劇情，Base 130 起：進格林神父的筆記本找失蹤的朱畢雷和曹照。
+# 格林就是 rules/gates.py 那個關卡的守門人，前四次對話（14652 到 14655）是過關卡時做的，
+# 所以這裡直接寫「去找甄」，路上會自己補完，進去的時候已經是 14656。
+# 德古拉、金、曹照是隱形的，走進他們旁邊 5 格內才會出現；剛和德古拉說完就重新登入的話，要再問一次波蜜才看得到金。
+chapter: 第250頁
+name: 格林神父的筆記本
+levels: [130, 275]
+script: npc/re/quests/quests_illusion_dungeons.txt
+quest_ids: [14652, 14653, 14654, 14655, 14656, 14657, 14658, 14659, 14660, 14661, 14662, 14663, 14664, 14665, 14666]
+never_sell: [25268, 25269]
+exp: [2000000, 2000000]
+reward: [{item: 25271, count: 5}]
+opens: [第250頁六個每日任務]
+finished:  # 甄
+- {zh: 冒險家，你忙嗎？, en: "Adventurer, are you busy?"}
+- {zh: 距離你上次狩獵還沒過多久, en: not enough time has passed since you hunted last time}
+steps:
+- when: {quest: 14666}
+  do: talk
+  npc: &grimm {name: 格林神父, map: gef_dun01, x: 132, y: 223}
+  nearest_town: gef_dun01
+  needs_room: {slots: 1, weight: 100}
+  answers:
+  - {zh: 你們兩個還在吵嗎？, en: Are you two still fighting?}
+  next: {order: 99}
+  source: quests_illusion_dungeons.txt:1790-1837
+- when: {quest: 14665}
+  do: talk  # 說完被送回吉芬地下城
+  npc: &gem {name: 甄, map: gef_d01_i, x: 113, y: 230}
+  nearest_town: gef_d01_i
+  needs_room: {slots: 1, weight: 100}
+  answers:
+  - {zh: 格林神父現在應該很著急了。, en: Father Grimm must be getting anxious by now.}
+  - {zh: 我很驚訝。, en: I was surprised.}
+  next: {quest: 14666, map: gef_dun01}
+  source: quests_illusion_dungeons.txt:2248-2294
+- when: {quest: 14664}
+  do: talk
+  npc: &bomi {name: 波蜜, map: gef_d01_i, x: 81, y: 135}
+  nearest_town: gef_d01_i
+  needs_room: {slots: 1, weight: 100}
+  fight_back: true
+  answers:
+  - {zh: 終於全都走了。好險。, en: "Finally, they all left. That was close."}
+  - {zh: 妳問過我妳看起來像不像人類，還記得嗎？, en: "You asked me if you looked like a human. Remember?"}
+  - {zh: 妳覺得怎樣才算是人類？, en: "What do you think defines a human?"}
+  next: {quest: 14665}
+  source: quests_illusion_dungeons.txt:3539-3713
+- when: {quest: 14663}
+  do: talk
+  npc: *bomi
+  nearest_town: gef_d01_i
+  needs_room: {slots: 1, weight: 100}
+  fight_back: true
+  answers:
+  - {zh: 我來解釋。, en: I can explain.}
+  next: {quest: 14664}
+  source: quests_illusion_dungeons.txt:3312-3538
+- when: {quest: 14662}
+  do: talk  # 金沒出現就先問波蜜，她會把三個人都叫出來
+  npc: {name: 金, map: gef_d01_i, x: 185, y: 97}
+  also:
+  - *bomi
+  in_turn: true
+  nearest_town: gef_d01_i
+  needs_room: {slots: 1, weight: 100}
+  fight_back: true
+  next: {quest: 14663}
+  source: quests_illusion_dungeons.txt:3973-3998
+- when: {quest: 14661}
+  do: talk
+  npc: {name: 德古拉, map: gef_d01_i, x: 189, y: 98, comes_out: [188, 97]}
+  nearest_town: gef_d01_i
+  fight_back: true
+  well_pct: 80
+  silent: 44  # 演出 36 秒，演完才有對話視窗
+  answers:
+  - {zh: 曹照？你是曹照嗎？, en: "Jojo? Are you Jojo?"}
+  - {zh: 曹照的同伴在找他。, en: "Jojo's colleagues are looking for him."}
+  - {zh: 是你們救了曹照。, en: You saved Jojo.}
+  - {zh: 我來這裡之前遇到了波蜜。, en: I met Bomi before I came here.}
+  - {zh: 她說德古拉背叛了她。, en: She said Dracula betrayed her.}
+  - {zh: 一定有什麼誤會。, en: There must be some misunderstanding.}
+  next: {quest: 14662}
+  source: quests_illusion_dungeons.txt:4566-4801
+- when: {quest: 14660, has: {25268: 10, 25269: 10}}
+  do: talk
+  npc: *bomi
+  nearest_town: gef_d01_i
+  needs_room: {slots: 1, weight: 100}
+  fight_back: true
+  answers:
+  - {zh: 人造血要怎麼做？, en: How do you make artificial blood?}
+  - {zh: 也許妳該選別條路走。, en: "Maybe you should've chosen a different career path."}
+  - {zh: 曹照。, en: Jojo.}
+  next: {quest: 14661}
+  source: quests_illusion_dungeons.txt:3231-3303
+# 兩種東西只有掛著 14660 時才會掉（quest_db.yml 的 Drops，70%）。
+- when: {quest: 14660}
+  do: gather
+  items:
+  - {item: 25268, count: 10, from: [{monster: 3750, map: gef_d01_i, chance_pct: 70}]}
+  - {item: 25269, count: 10, from: [{monster: 3755, map: gef_d01_i, chance_pct: 70}]}
+- when: {quest: 14659}
+  do: talk  # 先看一段演出，約 40 秒，演完才有對話視窗；這段時間動不了，身邊的怪照打
+  npc: *bomi
+  nearest_town: gef_d01_i
+  needs_room: {slots: 1, weight: 100}
+  fight_back: true
+  well_pct: 80
+  silent: 48
+  answers:
+  - {zh: 妳到現在是怎麼撐過來的？, en: How did you sustain yourself so far?}
+  - {zh: 當然，為了妳什麼都行。, en: "Sure, anything for you."}
+  next: {quest: 14660}
+  source: quests_illusion_dungeons.txt:3118-3230
+# 找朱畢雷和找曹照同時給，先找朱畢雷；波蜜要等他走了才肯說。
+- when: {quest: 14658}
+  do: talk  # 走到 3 格內才現身
+  npc: {name: 祭司, map: gef_d01_i, x: 250, y: 164, comes_out: [250, 164]}
+  nearest_town: gef_d01_i
+  fight_back: true
+  answers:
+  - {zh: 典型的祭司……等等，該不會就是他？, en: "Typical priest... Wait, is that him?"}
+  - {zh: 還好它們只長在這裡。, en: "I'm glad they only grow here."}
+  - {zh: 我還以為祭司可以自我治療。, en: I thought priests could heal themselves.}
+  next: {quest: 14657}
+  source: quests_illusion_dungeons.txt:2455-2624
+- when: {quest: 14657}
+  do: talk
+  npc: *bomi
+  nearest_town: gef_d01_i
+  needs_room: {slots: 1, weight: 100}
+  fight_back: true
+  answers:
+  - {zh: 曹照？, en: "Jojo?"}
+  - {zh: ……你不是人類嗎？, en: "...Are you not a human?"}
+  - {zh: 我撿到了妳的筆記本。, en: "I've picked up your notebook."}
+  - {zh: 妳為什麼覺得自己是怪物？, en: "Why do you think you're a monster?"}
+  - {zh: 吸血鬼？！, en: "A vampire?!"}
+  next: {quest: 14659}
+  source: quests_illusion_dungeons.txt:3024-3117
+- when: {quest_any: [14652, 14653, 14654, 14655, 14656]}
+  do: talk
+  npc: *gem
+  nearest_town: gef_d01_i
+  needs_room: {slots: 1, weight: 100}
+  answers: &found
+  - {zh: 不好意思，我是受格林神父之託來的。, en: "Excuse me. I came here on behalf of Father Grimm."}
+  - {zh: 失蹤的人長什麼樣子？, en: What do the missing members look like?}
+  next: {quest: 14657, with: [14658]}
+  source: quests_illusion_dungeons.txt:2140-2219
+- when: {no_quest: true}
+  do: talk
+  npc: *gem
+  nearest_town: gef_d01_i
+  needs_room: {slots: 1, weight: 100}
+  answers: *found
+  next: {quest: 14657, with: [14658]}
+  source: quests_illusion_dungeons.txt:2140-2219

@@ -1,0 +1,97 @@
+# 謹慎的村莊：讓馬來港的人信任你。只有對話，沒有怪，20 萬／20 萬經驗。
+# 村子裡的每日任務都要先做完這一段，每個每天一次（凌晨 4 點重來）、20 萬／20 萬。腳本沒有等級限制，但每日任務要 Base 100，所以寫 100。
+# 要 6 個聖水和 6 個藍色魔力礦石。藍色魔力礦石商店有賣；聖水沒有商店賣，要跟服事系的玩家買，或自己是服事系就自己做，所以寫在 needs。
+# malaya_hi 是伺服器的變數：0 → 1（羅德）→ 10（峰）→ 11（六個村民都說過）→ 12（峰）→ 13（六個人都送過）→ 20。
+# 變數 10 時任務視窗是空的，所以用 order 2 記住。
+chapter: 馬來港
+name: 馬來港的謹慎村民
+opens: 馬來港的每日任務：驅魔十字架、鑄鐵鍋、食人波利、銀之刃、獨眼怪、渡船的亡靈
+levels: [100, 275]
+script: npc/re/quests/quests_malaya.txt
+quest_ids: [7350, 7351, 7358, 7365]
+exp: [200000, 200000]
+reward: []
+needs: {523: 6, 717: 6}
+never_sell: [523, 717]
+finished:
+- {zh: 如果你不太忙的話，有件工作可以給你, en: "there is a job for you if you are not too busy"}
+- {zh: 多虧有你，我少了一件煩惱, en: "I have one less thing to worry about"}
+- {zh: 關於你之前討伐的食人波利, en: "about Jejeling that you hunted down before"}
+steps:
+- when: {quest: 7365}
+  do: talk
+  npc: &phong {map: malaya, x: 185, y: 358}
+  nearest_town: malaya
+  needs_room: &room {slots: 1, weight: 100}
+  next: {no_quest: true, order: 99}
+  source: quests_malaya.txt:378-390
+- when: {quest: 7351}  # 送過的人不會再收，所以從頭再走一輪也沒關係
+  do: talk
+  retry: 3
+  takes: [{item: 523, count: 6}, {item: 717, count: 6}]
+  stops:
+  - npc: {map: malaya, x: 326, y: 68}
+    nearest_town: malaya
+  - npc: {map: malaya, x: 181, y: 353}
+    nearest_town: malaya
+  - npc: {map: malaya, x: 119, y: 217}
+    nearest_town: malaya
+  - npc: {map: malaya, x: 295, y: 171}
+    nearest_town: malaya
+  - npc: {map: malaya, x: 223, y: 267}
+    nearest_town: malaya
+  - npc: {map: malaya, x: 224, y: 267}
+    nearest_town: malaya
+  next: {quest: 7365}
+  source: quests_malaya.txt:956-992,1219-1257,1372-1405,1589-1630,1831-1862,2186-2220
+- when: {quest: 7358}
+  do: talk
+  npc: *phong
+  nearest_town: malaya
+  needs_room: *room
+  answers:
+  - {zh: 說明發生的事。, en: Explain what happened.}
+  - {zh: 聖水！, en: "Holy Water!"}
+  next: {quest: 7351}
+  source: quests_malaya.txt:273-365
+- when: {no_quest: true, order: 2}
+  do: talk
+  retry: 3
+  stops:
+  - npc: {map: malaya, x: 326, y: 68}
+    nearest_town: malaya
+    answers:
+    - {zh: 好啊。, en: "Sure."}
+    - {zh: 喔不，連你也……, en: "Oh no, you too..."}
+  - npc: {map: malaya, x: 181, y: 353}
+    nearest_town: malaya
+  - npc: {map: malaya, x: 119, y: 217}
+    nearest_town: malaya
+  - npc: {map: malaya, x: 295, y: 171}
+    nearest_town: malaya
+  - npc: {map: malaya, x: 223, y: 267}
+    nearest_town: malaya
+  - npc: {map: malaya, x: 224, y: 267}
+    nearest_town: malaya
+  next: {quest: 7358}
+  source: quests_malaya.txt:917-949,1181-1213,1337-1367,1545-1576,1782-1818,2130-2180
+- when: {quest: 7350}
+  do: talk
+  npc: *phong
+  nearest_town: malaya
+  needs_room: *room
+  answers:
+  - {zh: 走向影子。, en: Step toward the shadow.}
+  next: {no_quest: true, order: 2}
+  source: quests_malaya.txt:198-267
+- when: {no_quest: true, order: 0}
+  do: talk
+  npc: {map: malaya, x: 266, y: 76}
+  nearest_town: malaya
+  needs_room: *room
+  answers:
+  - {zh: 拒絕, en: Refuse.}  # 早就做完的人，他會問要不要去打食人波利
+  told:
+  - {zh: 就算大家用警戒的眼神看你, en: "Please understand even if people look at you warily", order: 2}
+  next: {quest: 7350}
+  source: quests_malaya.txt:36-63,128-133,170-174

@@ -1,0 +1,70 @@
+# 艾爾迪卡斯特的狩獵委託（一）：拉馮泰，Base 97 起。
+# 數字讀自 npc/re/quests/quests_dicastes.txt（發任務 2857-3055，負責人 484-560）和 db/re/quest_db.yml。
+# 每天一個，由他抽籤：從 97 到自己的等級之間抽一個數字，數字落在哪一段就給哪一個，所以 level 寫的是抽得到的最低等級。
+# 拿到的不是想接的那一個時，agent 改做拿到的那一個。交的時候給 1 張邪派功勳證（6304）。
+# 冷卻到凌晨 4 點。隔天要先讓負責人銷掉紀錄，才能再接；沒交的會一起被銷掉。
+# 要先做完劇情「艾爾迪卡斯特的邀請」，說話時戴著智慧王之戒（2782）。
+family: dicastes_1
+name: 艾爾迪卡斯特
+script: [npc/re/quests/quests_dicastes.txt]
+after: 艾爾迪卡斯特的邀請
+wear: [2782]
+one_at_a_time: true
+asks_from: 97
+needs_room: {slots: 1, weight: 100}
+way_min: 6
+npc: [dicastes01, 187, 230]
+town: dicastes01
+answers:
+- {zh: 請給我委託。, en: Please give me a request.}
+hand_in:
+  npc: [dic_in01, 48, 263]
+  town: dicastes01
+  answers:
+  - {zh: 我完成委託了。, en: I completed the request.}
+renew:
+  npc: [dic_in01, 48, 263]
+  town: dicastes01
+each:
+- map: nyd_dun01  # 暴躁龍蛋 10 隻
+  level: 97
+  quest: 12099
+  again: 12159
+  count: {2014: 10}
+  exp: [4000, 0]
+- map: spl_fild03  # 魯修拉黃蜂 74 隻
+  level: 103
+  quest: 12100
+  again: 12159
+  count: {1994: 12}
+  exp: [49000, 0]
+- map: nyd_dun01  # 暴躁龍 40 隻
+  level: 109
+  quest: 12101
+  again: 12159
+  count: {2013: 5}
+  exp: [18000, 0]
+- map: spl_fild01  # 那迦 68 隻
+  level: 115
+  quest: 12102
+  again: 12159
+  count: {1993: 10}
+  exp: [45000, 0]
+- map: spl_fild03  # 獨角飛馬 52 隻
+  level: 118
+  quest: 12103
+  again: 12159
+  count: {1992: 1}
+  exp: [4000, 0]
+- map: dic_fild01  # 變異蜈蚣 60 隻
+  level: 121
+  quest: 12104
+  again: 12159
+  count: {1987: 15}
+  exp: [73000, 0]
+- map: man_fild02  # 鈽鐳巨人 75 隻
+  level: 125
+  quest: 12105
+  again: 12159
+  count: {2024: 10}
+  exp: [59000, 0]

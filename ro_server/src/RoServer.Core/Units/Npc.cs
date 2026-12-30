@@ -15,6 +15,7 @@
 using System.Text;
 using RoServer.Core.Data;
 using RoServer.Core.World;
+using RoServer.GameApi;
 using RoServer.Protocol;
 using static RoServer.Core.Primitives.UnitOption;
 
@@ -55,6 +56,8 @@ public sealed record NpcSpawn
     public string? WarpMap { get; init; }
     public int WarpX { get; init; }
     public int WarpY { get; init; }
+    /// <summary>The state in w2, script(DISABLED) or warp(CLOAKED): how it stands there until enablenpc and the like.</summary>
+    public NpcView State { get; init; } = NpcView.Enable;
     /// <summary>warp2: hidden players also trigger it.</summary>
     public bool TriggerOnHidden { get; init; }
     public IReadOnlyList<NpcShopItem> Shop { get; init; } = [];
@@ -95,6 +98,14 @@ public sealed class Npc : Unit
         Y = spawn.Y;
         Dir = (Dir)(byte)spawn.Dir; // nd->ud.dir = (uint8)dir, not clamped: the guild flags face 8 (npc.cpp:4230)
         Speed = DefaultSpeed;
+        // npc_enable_target(*nd, 0, nd->state) of npc_parse_warp, npc_parse_script and npc_parse_duplicate; nobody sees it yet
+        IsInvisible = spawn.State == NpcView.Disable;
+        Option = spawn.State switch
+        {
+            NpcView.Disable or NpcView.HideOn => OptionHide,
+            NpcView.CloakOn => OptionCloak,
+            _ => 0,
+        };
     }
 
     public NpcSpawn Spawn { get; }
@@ -258,16 +269,27 @@ public sealed class Npc : Unit
     public bool InArea(int x, int y) => HasArea
         && x >= X - Spawn.TouchXs && x <= X + Spawn.TouchXs && y >= Y - Spawn.TouchYs && y <= Y + Spawn.TouchYs;
 
-    /// <summary>clif_bl_type for BL_NPC (PACKETVER &gt;= 20170726): a mob sprite is 0xC, everything else 0x6 (NPCs do not walk).</summary>
+    /// <summary>clif_bl_type for BL_NPC (PACKETVER &gt;= 20170726): a mob sprite is 0xC, everything else 0x6.</summary>
     public static byte ObjectType(int cls, Data.MobDb? mobs) => mobs?.Get(cls) is not null ? (byte)0xC : (byte)0x6;
 
     internal Data.MobDb? Mobs { get; set; }
+    internal Data.JobDb? Jobs { get; set; }
 
-    public override IPacket AppearPacket(long now, bool spawned)
+    public override IPacket AppearPacket(long now, bool spawned) => Appearance(Option, now);
+
+    /// <summary>
+    /// clif_set_unit_idle with tbl a player: whoever has the NPC in sd-&gt;cloaked_npc is sent the cloak the other way
+    /// round. Without it somebody uncloaked by cloakoffnpcself out of sight came into view cloaked all the same.
+    /// </summary>
+    // Ported from rathena src/map/clif.cpp:1112-1127 (commit 1c33058), GPL-3.0
+    public override IPacket AppearPacketFor(Player viewer, long now, bool spawned) =>
+        Appearance(DeadSit == 0 && CloakListed(viewer) ? Option ^ OptionCloak : Option, now);
+
+    private IPacket Appearance(int option, long now)
     {
         var name = Name.Length >= NameLength ? Name[..(NameLength - 1)] : Name;
         // clif_spawn and clif_getareachar_unit send ZC_NOTIFY_STANDENTRY for an NPC that is not dead/sitting
-        return new ZcNotifyStandentry
+        var i = new ZcNotifyStandentry
         {
             Objecttype = ObjectType(Class, Mobs),
             Aid = (uint)Id,
@@ -291,12 +313,24 @@ public sealed class Npc : Unit
             XSize = 0,
             YSize = 0,
             State = (byte)DeadSit, // vd->dead_sit
-            EffectState = Option, // sc->option
+            EffectState = option, // sc->option
             Clevel = (short)NpcLevel, // nd->level
             MaxHp = -1,
             Hp = -1,
             IsBoss = 0,
             UnitName = name,
+        };
+        if (!IsWalking) return i;
+        // clif_move (clif.cpp:2065-2110) and clif_getareachar_unit with ud->walktimer set: clif_set_unit_walking, as for any other unit.
+        // Else nobody sees unitwalk and npcwalkto: the NPC stands where it set out, or where it came into sight, for good.
+        return new ZcNotifyMoveentry
+        {
+            Objecttype = Jobs?.Get(Class) is null ? i.Objecttype : (byte)0, // clif_bl_type: with the sprite of a player
+            Aid = i.Aid, Gid = i.Gid, Speed = i.Speed, EffectState = Option, Job = i.Job, Head = i.Head,
+            Weapon = i.Weapon, Shield = i.Shield, Accessory = i.Accessory, MoveStartTime = (uint)now, Accessory2 = i.Accessory2,
+            Accessory3 = i.Accessory3, Headpalette = i.Headpalette, Bodypalette = i.Bodypalette, Robe = i.Robe, Body = i.Body, Sex = i.Sex,
+            Guid = i.Guid, GEmblemVer = i.GEmblemVer, MoveData = new Pos2((ushort)X, (ushort)Y, (ushort)ToX, (ushort)ToY, 8, 8),
+            Clevel = i.Clevel, MaxHp = i.MaxHp, Hp = i.Hp, IsBoss = i.IsBoss, UnitName = i.UnitName,
         };
     }
 }

@@ -246,9 +246,8 @@ async def test_with_all_of_it_in_the_storage_only_the_way(tmp_path: Path, route:
     assert not run.world.been & {"pay_fild01", "pay_fild08", "pay_fild06", "pay_fild10"}
 
 
-async def test_where_nothing_falls_the_training_goes_on(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
-    monkeypatch.setattr(lessons, "MOST_MS", 10 * lessons.MINUTE)
-    run = Run(tmp_path, lambda world: setattr(world, "barren", True))
+async def test_where_nothing_falls_the_training_goes_on(tmp_path: Path) -> None:
+    run = Run(tmp_path, lambda world: setattr(world, "barren", True), more="    job_quests: { skill_max_min: 10 }")
     await run.until(lambda: is_gathering(run.controller.view().profile_name))
     await run.until(lambda: not is_gathering(run.controller.view().profile_name))
     await run.until(lambda: run.world.me.map == GROUND)

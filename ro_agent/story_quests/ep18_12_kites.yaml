@@ -1,0 +1,35 @@
+# 灰狼村支線之九：愛希爾被風火老鷹吵得睡不著，要打 30 隻（gw_fild02）。
+name: 睡不著
+chapter: EP18 祈禱的方向
+after: 歐茲迷宮
+opens: ["灰狼村的聲望 100，十件支線做完剛好 1,000，主線才會繼續", 每日任務：睡不著]
+levels: [170, 275]
+script: npc/re/quests/quests_18.txt
+quest_ids: [16548]
+exp: [7769124, 3000000]
+steps:
+- when: {no_quest: true}
+  do: talk
+  npc: {map: wolfvill, x: 147, y: 97}
+  nearest_town: wolfvill
+  needs_room: {slots: 1}
+  answers:
+  - {zh: 交給我吧！, en: Just leave it to me!}
+  next: {quest: 16548}
+  source: quests_18.txt:9871
+- when: {quest: 16548, hunted: true}
+  do: talk
+  npc: {map: wolfvill, x: 147, y: 97}
+  nearest_town: wolfvill
+  needs_room: {slots: 1}
+  next: {order: 99}
+  source: quests_18.txt:9871
+- when: {quest: 16548}
+  do: gather
+  items:
+  - kill: 21306
+    quest: 16548
+    count: 30
+    from:
+    - {map: gw_fild02}
+  source: db/re/quest_db.yml 16548

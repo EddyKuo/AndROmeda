@@ -703,6 +703,31 @@ def test_without_a_wing_the_way_leads_by_the_warper_when_he_is_nearer(here: str,
 
 
 @pytest.mark.parametrize(
+    ("home", "goal", "to"),
+    [
+        # Nobody walks into the nightmare of the pyramid: only the warper goes there.
+        ("alberta", "moc_prydn1", "prt_fild08"),
+        ("alberta", "pay_fild03", "pay_fild03"),
+        (TOWN, "moc_prydn1", "moc_prydn1"),
+    ],
+)
+def test_a_wing_that_leads_to_another_town_is_no_way_to_the_warper(home: str, goal: str, to: str) -> None:
+    """Seen live: at home in Alberta, with three wings, a ranger asked the client twenty minutes long, ten times a
+    second, for a way on foot that there is not."""
+
+    def change(world: TownWorld) -> None:
+        world.give(602, 3)
+        world.me = replace(world.me, map="alberta", cell=(100, 100))
+
+    ground = {"map": goal, "waypoints": [[103, 63]]}
+    settings = demo_profile(town_service={"save_map": home}, server_features={"tw_warper": True}, lock_map=ground)
+    memory, frame = Memory(), Town(change, profile=settings).world.frame(1)
+    s = Situation(PlanContext(frame, settings, (), Mode.ACTIVE), memory, (), None, True)
+    out = travel.to_ground(s, "整補完成")
+    assert isinstance(out, Intent) and out.kind is ActionKind.NAVIGATE and out.args["map"] == to
+
+
+@pytest.mark.parametrize(
     ("zeny", "minutes", "waits"), [(100, 4, True), (100, 6, False), (900, 6, True), (900, 11, False)]
 )
 def test_the_wait_for_the_wing_is_longer_when_most_of_it_is_there(zeny: int, minutes: int, waits: bool) -> None:

@@ -1,0 +1,35 @@
+# 死寂良龜村的娜琳每天都會忘記昨天的事：接 16106，去淒涼舊良宮找伊爾分（換成 16107），再回來找她。沒有怪要數。
+# 娜琳就是劇情裡的少女。冷卻 16108 到隔天凌晨 4 點；劇情剛做完那天要等 16105 到期。
+chapter: 死寂良龜村
+kind: daily
+name: 娜琳不該忘記的事
+after: 失蹤的考古學家伊爾分
+again: 16108
+levels: [150, 275]
+script: npc/re/quests/quests_illusion_dungeons.txt
+quest_ids: [16106, 16107]
+exp: [1200000, 1000000]
+reward: [{item: 25271, count: 1}]
+steps:
+- when: {quest: 16107}
+  do: talk
+  npc: &narin {name: 娜琳, map: tur_d03_i, x: 139, y: 186}
+  nearest_town: tur_d03_i
+  needs_room: {slots: 1}
+  next: {quest: 16108}
+  source: quests_illusion_dungeons.txt:6253-6302
+- when: {quest: 16106}
+  do: talk  # 走到 15 格內才現身
+  npc: {name: 考古學家 伊爾分, map: tur_d04_i, x: 26, y: 167, comes_out: [26, 167]}
+  nearest_town: tur_d04_i
+  fight_back: true
+  next: {quest: 16107}
+  source: quests_illusion_dungeons.txt:7172-7199
+- when: {no_quest: true}
+  do: talk
+  npc: *narin
+  nearest_town: tur_d03_i
+  answers:
+  - {zh: 她到底想要什麼……, en: What does was she want...}
+  next: {quest: 16106}
+  source: quests_illusion_dungeons.txt:6223-6245

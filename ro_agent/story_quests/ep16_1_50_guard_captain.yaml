@@ -1,0 +1,135 @@
+# 警備隊長的請託（16.1，每日）：被入侵的普隆德拉裡四件差事隨機抽一件，全部是說話和撿東西。
+# 不用做過主線，只要 Base 140。免費傳送師直接到得了那張地圖。路上有會主動攻擊的不死怪物（Lv 145–160）。
+# 要見的人平常看不到，踩到他旁邊的一塊地才會出來（comes_out）；講完又會不見。
+name: 警備隊長的請託
+chapter: EP16.1 七王
+kind: daily
+levels: [140, 275]
+script: npc/re/quests/quests_16_1.txt
+quest_ids: [5448, 5449, 5450, 5451, 5453, 5454, 5455, 5456, 5457, 5458, 5459, 5460, 5461, 5462, 5463, 5464, 5465, 5466, 5467, 5468]
+again: 5452
+exp: [800000, 250000]
+reward: [{item: 6919, count: 4}]
+steps:
+# 抽到村落青年：他要人去鍊金所前面撿一個袋子。
+- when: {quest: 5448}
+  do: talk
+  npc: {name: Village Lad, map: prt_q, x: 221, y: 193, comes_out: [221, 193]}
+  nearest_town: prt_q
+  next: {quest: 5453}
+  source: quests_16_1.txt:14917-14953
+- when: {quest: 5453}
+  do: talk
+  npc: {name: Village Lad, map: prt_q, x: 77, y: 98, comes_out: [79, 96]}
+  nearest_town: prt_q
+  next: {quest: 5454}
+  source: quests_16_1.txt:14991-15058
+- when: {quest: 5454}
+  do: talk
+  npc: {name: 工具袋, map: prt_q, x: 178, y: 185, touch: true}
+  nearest_town: prt_q
+  answers:
+  - {zh: 撿起來。, en: Pick up.}
+  next: {quest: 5455}
+  source: quests_16_1.txt:15060-15079
+- when: {quest: 5455}
+  do: talk
+  npc: {name: Village Lad, map: prt_q, x: 77, y: 98, comes_out: [79, 96]}
+  nearest_town: prt_q
+  next: {quest: 5456}
+  source: quests_16_1.txt:14991-15058
+# 抽到走失的妹妹
+- when: {quest: 5449}
+  do: talk
+  npc: {name: 少女, map: prt_q, x: 276, y: 242, comes_out: [276, 242]}
+  nearest_town: prt_q
+  next: {quest: 5457}
+  source: quests_16_1.txt:15195-15234
+- when: {quest: 5457}
+  do: talk
+  npc: {name: 少女, map: prt_q, x: 229, y: 317, comes_out: [235, 315]}
+  nearest_town: prt_q
+  next: {quest: 5458}
+  source: quests_16_1.txt:15373-15438
+- when: {quest: 5458}
+  do: talk
+  npc: {name: Rosa Erinin, map: prt_q, x: 55, y: 347, comes_out: [52, 340]}
+  nearest_town: prt_q
+  next: {quest: 5459}
+  source: quests_16_1.txt:15489-15535
+# 抽到說大話的士兵
+- when: {quest: 5450}
+  do: talk
+  npc: {name: 士兵, map: prt_q, x: 140, y: 304, comes_out: [140, 304]}
+  nearest_town: prt_q
+  next: {quest: 5460}
+  source: quests_16_1.txt:15548-15598
+- when: {quest: 5460}
+  do: talk
+  npc: {name: 士兵, map: prt_q, x: 68, y: 336, comes_out: [52, 340]}
+  nearest_town: prt_q
+  next: {quest: 5461}
+  source: quests_16_1.txt:15600-15638
+- when: {quest: 5461}
+  do: talk
+  npc: {name: 士兵, map: prt_q, x: 79, y: 102, comes_out: [79, 96]}
+  nearest_town: prt_q
+  next: {quest: 5462}
+  source: quests_16_1.txt:15640-15704
+# 抽到找太太的先生：太太昏倒在西南邊的路上，藥掉在她旁邊。
+- when: {quest: 5451}
+  do: talk
+  npc: {name: Eryus, map: prt_q, x: 38, y: 261, comes_out: [38, 261]}
+  nearest_town: prt_q
+  next: {quest: 5463}
+  source: quests_16_1.txt:15715-15772
+- when: {quest: 5463}
+  do: talk
+  npc: {name: Eryus, map: prt_q, x: 231, y: 310, comes_out: [235, 315]}
+  nearest_town: prt_q
+  next: {quest: 5464}
+  source: quests_16_1.txt:15774-15879
+- when: {quest: 5464}
+  do: talk
+  npc: {name: Female, map: prt_q, x: 108, y: 164, comes_out: [111, 166]}
+  nearest_town: prt_q
+  next: {quest: 5465}
+  source: quests_16_1.txt:15883-15919
+- when: {quest: 5465}
+  do: talk
+  npc: {name: Eryus, map: prt_q, x: 231, y: 310, comes_out: [235, 315]}
+  nearest_town: prt_q
+  next: {quest: 5466}
+  source: quests_16_1.txt:15774-15879
+- when: {quest: 5466}
+  do: talk
+  npc: {name: 急救藥品, map: prt_q, x: 111, y: 166, touch: true}
+  nearest_town: prt_q
+  answers:
+  - {zh: 撿起來。, en: Pick up.}
+  next: {quest: 5467}
+  source: quests_16_1.txt:15982-15998
+- when: {quest: 5467}
+  do: talk
+  npc: {name: Eryus, map: prt_q, x: 231, y: 310, comes_out: [235, 315]}
+  nearest_town: prt_q
+  next: {quest: 5468}
+  source: quests_16_1.txt:15774-15879
+# 回報。冷卻時間過了以後，同一次說話就會消掉 5452 再給下一件。
+- when: {quest_any: [5456, 5459, 5462, 5468]}
+  do: talk
+  npc: {name: Chief Guard, map: prt_q, x: 156, y: 324}
+  nearest_town: prt_q
+  needs_room: {slots: 1, weight: 40}
+  next: {no_quest: true}
+  source: quests_16_1.txt:14698-14906
+- when: {quest: 5452, timer: over}
+  do: talk
+  npc: {name: Chief Guard, map: prt_q, x: 156, y: 324}
+  nearest_town: prt_q
+  source: quests_16_1.txt:14698-14906
+- when: {no_quest: true}
+  do: talk
+  npc: {name: Chief Guard, map: prt_q, x: 156, y: 324}
+  nearest_town: prt_q
+  source: quests_16_1.txt:14698-14906

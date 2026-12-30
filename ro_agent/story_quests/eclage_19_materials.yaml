@@ -1,0 +1,49 @@
+# 吳哈里的研究材料，Base 120：30 萬 Base 經驗和 5 枚史波浪壯麗硬幣，只能做一次。
+# 翅膀碎片和頭髮在城外要得到。其他四樣要自己有：卡勒波迪藥水 1（鍊金術士做的，怪掉的不到 3%）、精製鈽鐳 1（鈽鐳高崙掉）、
+# 黑暗的盧恩 1（斯科葛、弗魯斯掉）、血光的盧恩 1（法納特掉）。湊齊了才開始做。
+chapter: 埃克拉珠
+name: 吳哈里的研究材料
+after: 吳哈里和吳虎路
+levels: [120, 275]
+script: npc/re/quests/quests_eclage.txt
+quest_ids: [14141]
+exp: [300000, 0]
+needs: {972: 1, 6090: 1, 7511: 1, 7563: 1}
+never_sell: [972, 6090, 7511, 7563, 6545, 6548]
+reward: [{item: 6081, count: 5}]
+finished:
+- {zh: 研究還在進行中, en: The research is still ongoing}
+steps:
+- when: {quest: 14141, has: {6548: 1, 6545: 1}}
+  do: talk
+  npc: {name: 吳哈里, map: eclage, x: 282, y: 255}
+  nearest_town: eclage
+  needs_room: &room {slots: 1, weight: 210}
+  answers:
+  - {zh: 我全部帶來了。, en: I brought them all.}
+  takes: [{item: 6548, count: 1}, {item: 6545, count: 1}, {item: 972, count: 1}, {item: 6090, count: 1}, {item: 7511, count: 1}, {item: 7563, count: 1}]
+  gives: [{item: 6081, count: 5}]
+  next: {order: 99}
+  source: quests_eclage.txt:3204-3246
+- when: {quest: 14141, has: {6548: 1}}
+  do: talk
+  npc: {map: ecl_fild01, x: 269, y: 165}
+  nearest_town: ecl_fild01
+  fight_back: true
+  well_pct: 80
+  needs_room: *room
+  gives: [{item: 6545, count: 1}]
+  next: {has: {6545: 1}}
+  source: quests_eclage.txt:4063-4071
+- when: {quest: 14141}
+  do: talk
+  npc: {name: 稚娜妮, map: ecl_fild01, x: 70, y: 285}
+  nearest_town: ecl_fild01
+  fight_back: true
+  well_pct: 80
+  needs_room: *room
+  answers:
+  - {zh: 我需要一片你父親的翅膀碎片。, en: "I need a piece of your father's wing."}
+  gives: [{item: 6548, count: 1}]
+  next: {has: {6548: 1}}
+  source: quests_eclage.txt:3993-4020

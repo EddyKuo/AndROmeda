@@ -27,8 +27,6 @@ from ro_agent.rules.names import is_any, map_key
 HOUR = 3_600_000
 # A shop in another town: two wings home, and a few minutes in which nothing is hunted.
 AWAY_ZENY = 3_000
-# A later way that is so many times as quick goes before an earlier one.
-QUICKER = 2
 # The way to a hunt and back, and a course of the Eden Group: hours.
 WAY_H, COURSE_H = 0.2, 1.5
 # What an hour brings and how many we kill in it is measured after so long. Until then so much Zeny for each level.
@@ -37,8 +35,8 @@ MEASURED_MS, ZENY_A_LEVEL = 20 * 60_000, 500
 CLOSER = 1.5
 # No harder than what we fight now by more than this is all right too (job_quest/offers.py).
 AS_HARD = 1.1
-# From here on the limit for the third job counts. More hours than this are long: something else is worn until then.
-THIRD_LEVEL, LONG_H = 100, 4.0
+# From here on the limit for the third job counts.
+THIRD_LEVEL = 100
 WEAPON_RESEARCH = 107
 # What an easy weapon has on top, by its level (rathena skill.cpp skill_produce_mix); all of it in percent.
 EASY = {1: 40, 2: 20, 3: 10}
@@ -119,14 +117,15 @@ def _until_then(s: Situation, plan: Plan, before: Iterable[Goal], have: Mapping[
     """From the third job on a list may name what takes days, or what only a server with more drops gives. Then what it
     wanted before that comes first, unless we have it; and so it does while what lies in the storage waits for its ore.
     What quests bring the pay for is on its way already."""
+    rule = s.profile.settings.items.gear
     young = (s.me.base_level or 0) < THIRD_LEVEL and plan.lack is None
-    if young or plan.earned_by or (plan.way is not None and plan.hours <= LONG_H):
+    if young or plan.earned_by or (plan.way is not None and plan.hours <= rule.goal_long_hours):
         return None
     for goal in before:
         if have.get(goal.item, 0) > 0:
             return None
         earlier = _plan(s, goal)
-        sooner = earlier.earned_by or (earlier.way is not None and earlier.hours * QUICKER < plan.hours)
+        sooner = earlier.earned_by or (earlier.way is not None and earlier.hours * rule.goal_quicker_times < plan.hours)
         if sooner and outfit.has_room(s, goal):
             return earlier
     return None
@@ -174,7 +173,7 @@ def _plan(s: Situation, goal: Goal) -> Plan:
         why = why or no
         if way.kind == "barter" and way.needs is not None and (s.me.base_level or 0) >= way.level:
             earned_by |= _earned_by(s, way.needs)
-        if not no and (best.way is None or hours * QUICKER < best.hours):
+        if not no and (best.way is None or hours * s.profile.settings.items.gear.goal_quicker_times < best.hours):
             best = Plan(goal, way, hours)
     return best if best.way is not None else Plan(goal, why=why, earned_by=earned_by)
 
@@ -189,8 +188,8 @@ def _is_ours(s: Situation, name: str) -> bool:
     ours = s.profile.eden_quests
     if (quest := ours.get(name)) is None:
         return False
-    first = quest.chain.after if quest.chain is not None else ""
-    return not first or first in ours or first in s.memory.chains.finished
+    before = quest.chain.after if quest.chain is not None else ()
+    return all(first in ours or first in s.memory.chains.finished for first in before)
 
 
 def to_earn(s: Situation, goal: Goal) -> list[tuple[Part, int]]:

@@ -1,0 +1,91 @@
+# 瑞秋·史密斯的每日任務：神之金屬 2 個、鋁 2 個或鐵 5 個，由她抽一種。第一次要先替她送槍給艾音布羅克的鐵匠傑克。
+name: 瑞秋的材料
+chapter: EP16.2 星火同盟
+kind: daily
+levels: [100, 275]
+script: npc/re/quests/quests_16_2.txt
+quest_ids: [16035, 16036, 16038, 16039, 16040]
+again: 16037
+after: 說服三位首領
+exp: [200000, 200000]
+reward: [{item: 25155, count: 3}]
+steps:
+# 基地的入口是一間武器店，裡面沒有路通到大廳，要跟店員說一聲。
+- when: {region: {map: rebel_in, x: [18, 28], y: [38, 48]}}
+  do: talk
+  npc: {name: Nemi, map: rebel_in, x: 24, y: 45}
+  source: quests_16_2.txt:2209-2220
+- when: {quest: 16038, has: {984: 2}}
+  do: talk
+  npc: {name: Rachel Smith, map: rebel_in, x: 90, y: 51}
+  nearest_town: einbech
+  needs_room: {slots: 1, weight: 60}
+  answers:
+  - {zh: 當然。, en: Of course.}
+  next: {quest: 16037}
+  source: quests_16_2.txt:10626-10891
+- when: {quest: 16038}
+  do: gather
+  items:
+  - {item: 984, count: 2, from: [], shop: ~, note: 沒有普通怪好打，放在倉庫裡就會去拿}
+  source: quests_16_2.txt:10786-10876
+- when: {quest: 16039, has: {985: 2}}
+  do: talk
+  npc: {name: Rachel Smith, map: rebel_in, x: 90, y: 51}
+  nearest_town: einbech
+  needs_room: {slots: 1, weight: 60}
+  answers:
+  - {zh: 當然。, en: Of course.}
+  next: {quest: 16037}
+  source: quests_16_2.txt:10626-10891
+- when: {quest: 16039}
+  do: gather
+  items:
+  - {item: 985, count: 2, from: [], shop: ~, note: 沒有普通怪好打，放在倉庫裡就會去拿}
+  source: quests_16_2.txt:10786-10876
+- when: {quest: 16040, has: {998: 5}}
+  do: talk
+  npc: {name: Rachel Smith, map: rebel_in, x: 90, y: 51}
+  nearest_town: einbech
+  needs_room: {slots: 1, weight: 60}
+  answers:
+  - {zh: 當然。, en: Of course.}
+  next: {quest: 16037}
+  source: quests_16_2.txt:10626-10891
+- when: {quest: 16040}
+  do: gather
+  items:
+  - {item: 998, count: 5, from: [{monster: 1403, name: 武士火槍兵, map: ama_dun01, amount: 63, chance_pct: 27.5}], shop: ~}
+  source: quests_16_2.txt:10786-10876
+- when: {quest: 16036}
+  do: talk
+  npc: {name: Rachel Smith, map: rebel_in, x: 90, y: 51}
+  nearest_town: einbech
+  needs_room: {slots: 1, weight: 60}
+  answers:
+  - {zh: 答應她的請求。, en: Grant her favor.}
+  next: {quest: 16040}
+  source: quests_16_2.txt:10626-10891
+- when: {quest: 16035}
+  do: talk
+  npc: {name: Blacksmith Jack, map: ein_in01, x: 38, y: 21}
+  nearest_town: einbroch
+  next: {quest: 16036}
+  source: quests_16_2.txt:10893-10947
+- when: {quest: 16037, timer: over}
+  do: talk
+  npc: {name: Rachel Smith, map: rebel_in, x: 90, y: 51}
+  nearest_town: einbech
+  answers:
+  - {zh: 當然可以。, en: "Of course it's okay."}
+  next: {quest_any: [16038, 16039, 16040]}
+  source: quests_16_2.txt:10626-10891
+- when: {no_quest: true}
+  do: talk
+  npc: {name: Rachel Smith, map: rebel_in, x: 90, y: 51}
+  nearest_town: einbech
+  answers:
+  - {zh: 好。, en: Say yes.}
+  - {zh: 當然可以。, en: "Of course it's okay."}
+  next: {quest_any: [16035, 16038, 16039, 16040]}
+  source: quests_16_2.txt:10626-10891

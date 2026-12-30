@@ -1,0 +1,205 @@
+# EP18 的第七段：記憶迷宮「Wolves Gathering Place」（1@nyr、2@nyr）。跟著示威的灰狼族人混進神殿，一路打倒叛變的神殿衛兵，最後擋住邪心獵人。
+# 一個人做得完：怪都是劇情叫出來的，每次 5～10 隻（21310、21308，各約 180～240 萬 HP）。
+name: 羊群中的狼
+chapter: EP18 祈禱的方向
+after: 反叛軍
+opens: 記憶迷宮「聖域淨化」（每日）
+levels: [170, 275]
+script: npc/re/quests/quests_18.txt
+more_scripts: [npc/re/instances/Wolves.txt]
+quest_ids: [17519, 17520, 17521]
+exp: [18252408, 2000000]
+never_sell: [400127]
+steps:
+- when: {quest_any: [17519, 17520], not_map: ["1@nyr", "2@nyr"]}
+  do: instance
+  npc: {name: None, map: rachel, x: 169, y: 245}
+  nearest_town: rachel
+  create:
+  - {zh: 好，發出信號吧。, en: "Yes, go ahead and send the signal."}
+  enter:
+  - {zh: 我們快進去吧。, en: Let's enter quickly.}
+  next: {map: 1@nyr}
+  source: Wolves.txt:15
+- when: {quest: 17520, map: "1@nyr"}
+  do: trial
+  trial: 混進神殿
+  trial_data:
+    kind: tour
+    map: 1@nyr
+    start: [194, 30]
+    acts:
+    # 她走 65 格到蘇亞德那裡。等她站定才跟過去：附近那群人站得很近，看到人不代表看到她。
+    - text: 讓米莉安先走
+      treads: [194, 30]
+      near: 3
+      until: {after_s: 14}
+      room: [180, 20, 215, 60]
+    - text: 等米莉安走到蘇亞德那裡
+      treads: [126, 39]
+      near: 2
+      until: {out: [[128, 41]]}
+      wait_s: 10
+      room: [90, 20, 179, 200]
+    # 米莉安要先走到，他才有話說。
+    - text: 跟蘇亞德說話
+      speaks: [[125, 41]]
+      answers:
+      - {zh: 看來上面暴動的事鬧得很大。, en: Looks like the issue with the riot on top is a big one.}
+      - {zh: 看來他們正往神殿去。, en: Looks like they're heading for the temple.}
+    - text: 進神殿
+      treads: [179, 168]
+      until: {leaves: true}
+    # 她繞過去站到人群前面，走 60 格。
+    - text: 讓米莉安先走
+      treads: [65, 169]
+      near: 3
+      until: {after_s: 16}
+      room: [50, 150, 88, 175]
+    - text: 跟上米莉安
+      treads: [125, 167]
+      near: 2
+      until: {out: [[128, 165]]}
+      wait_s: 10
+    # 看得到她站在那裡，不代表她走到了：走到以前點她不會有反應，所以說到蘇亞德出來為止。
+    - text: 跟米莉安說話
+      speaks: [[128, 165]]
+      until: {out: [[127, 163]]}
+      wait_s: 5
+    - text: 跟蘇亞德說話
+      speaks: [[127, 163]]
+      until: {after_s: 2}
+      answers:
+      - {zh: 我來說明。, en: Let me explain.}
+    - text: 打倒邪心獵人
+      round: [[120, 170], [116, 174], [126, 175]]
+    - text: 再跟米莉安說話
+      speaks: [[128, 165]]
+      until: {gone: [[128, 165]]}
+      wait_s: 5
+    - text: 離開
+      treads: [43, 26]
+      until: {leaves: true}
+      carries: [43, 30]
+  next: {order: 1}
+  source: Wolves.txt:688-900、1960-2330
+- when: {quest: 17520, map: "2@nyr"}
+  do: trial
+  trial: 神殿裡面
+  trial_data:
+    kind: tour
+    map: 2@nyr
+    start: [34, 221]
+    acts:
+    - text: 等米莉安說完
+      treads: [37, 217]
+      near: 1
+      until: {out: [[35, 215]]}
+      wait_s: 8
+      room: [20, 140, 60, 230]
+    - text: 跟衛兵說話
+      speaks: [[35, 215]]
+      until: {after_s: 2}
+      answers:
+      - {zh: 好，這裡交給我，你去追他們。, en: "Yes. I'll handle it, you go after them."}
+    # 衛兵沒人打就會自己走開，少倒一隻，下一扇門就不開；所以每一場都把整個房間繞過。
+    - text: 打倒神殿衛兵
+      round: [[35, 212], [35, 198]]
+    - text: 往書庫
+      treads: [56, 104]
+      until: {at: [49, 104, 3]}
+    - text: 跟拉馬庫斯說話
+      speaks: [[37, 93]]
+      until: {after_s: 2}
+      room: [25, 50, 52, 125]
+      answers:
+      - {zh: 這要怎麼辦？, en: "How do I do this?"}
+      - {zh: 這個交給我！, en: Leave this one to me!}
+    - text: 打倒神殿衛兵
+      round: [[44, 96], [48, 82], [34, 90], [34, 104]]
+    - text: 過門
+      treads: [49, 55]
+      until: {at: [53, 55, 3]}
+    - text: 過門
+      treads: [119, 73]
+      until: {at: [119, 65, 3]}
+    - text: 跟拉馬庫斯說話
+      speaks: [[99, 47]]
+      until: {after_s: 2}
+      room: [53, 30, 125, 68]
+      answers:
+      - {zh: 噓——等一下。, en: Shhh-hold on a second.}
+      - {zh: 他們看起來是不是在找某一本特定的書？, en: "Doesn't it look like they're looking for a specific book?"}
+    - text: 打倒神殿衛兵
+      round: [[87, 45], [84, 32], [95, 32], [104, 46], [84, 60]]
+    - text: 過門
+      treads: [119, 67]
+      until: {at: [119, 75, 3]}
+    - text: 過門
+      treads: [183, 104]
+      until: {at: [190, 104, 3]}
+    - text: 跟拉馬庫斯說話
+      speaks: [[212, 104]]
+      until: {after_s: 2}
+      room: [190, 80, 225, 125]
+      answers:
+      - {zh: 你們是收錢做這種事的嗎？, en: "Are you guys paid to do this?"}
+    - text: 打倒神殿衛兵
+      round: [[201, 95], [207, 104], [222, 102], [208, 84], [195, 86]]
+    - text: 過門
+      treads: [186, 104]
+      until: {at: [180, 104, 3]}
+    - text: 跟米莉安說話
+      speaks: [[133, 109]]
+      until: {after_s: 2}
+      room: [80, 75, 182, 124]
+      answers:
+      - {zh: 有幾個我不認識的人。, en: There are a few people I don't recognize.}
+      - {zh: 你認識他們嗎？, en: "Do you know them?"}
+    - text: 過門
+      treads: [120, 123]
+      until: {at: [120, 126, 3]}
+    - text: 過門
+      treads: [120, 137]
+      until: {at: [120, 147, 3]}
+    - text: 跟米莉安說話
+      speaks: [[118, 199]]
+      until: {after_s: 2}
+      room: [95, 142, 150, 225]
+      answers:
+      - {zh: 邪心獵人一直在臥底。, en: The Heart Hunters were undercover.}
+      - {zh: 那是你們的錯覺吧。, en: That would be Illusion.}
+      - {zh: 小心，他們被改造過了。, en: "Watch out, they're modified."}
+      - {zh: 這裡似乎跟伊美樂心臟產生了共鳴。, en: It seems to resonate with the heart of Ymir here.}
+    - text: 打倒邪心獵人和衛兵
+      round: [[117, 204], [130, 194], [104, 194], [100, 208], [132, 208]]
+    - text: 再跟米莉安說話
+      speaks: [[118, 199]]
+      until: {after_s: 2}
+      answers:
+      - {zh: 可是他們都跑去哪裡了？, en: "But where did they all go?"}
+      - {zh: 事情是這樣的……, en: "Here's what..."}
+      - {zh: 神殿守衛裡也有。, en: It's also among the Temple Guard.}
+      - {zh: 我知道……, en: "I know..."}
+    - text: 過門
+      treads: [120, 141]
+      until: {at: [120, 134, 3]}
+    - text: 過門
+      treads: [151, 131]
+      until: {at: [159, 131, 3]}
+    - text: 到外面去
+      treads: [203, 220]
+      until: {leaves: true}
+  next: {order: 0}
+  source: Wolves.txt:955-1900
+- when: {quest: 17521}
+  do: talk
+  npc: {name: 尼樂研, map: rachel, x: 116, y: 200}
+  nearest_town: rachel
+  wear: [400127]
+  needs_room: {slots: 1}
+  answers:
+  - {zh: 因為我親眼看到了。, en: Because I even witnessed it.}
+  - {zh: 明白了。, en: Understood.}
+  next: {order: 99}
+  source: quests_18.txt:4950

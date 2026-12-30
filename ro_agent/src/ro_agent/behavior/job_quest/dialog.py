@@ -6,12 +6,15 @@ from __future__ import annotations
 import re
 from collections.abc import Mapping, Sequence
 
+from ro_agent.behavior import escape
+from ro_agent.behavior.job_quest import cipher
 from ro_agent.behavior.job_quest.state import QuestMemory, QuestTalk
 from ro_agent.behavior.situation import Halt, Hold, Outcome, Situation
+from ro_agent.behavior.town.places import UNSEEN
 from ro_agent.behavior.town.state import REFUSED, TALKING
 from ro_agent.behavior.town.talk import last_words, plain
 from ro_agent.config.job_quests import Answer, Input, QuestStep, Told
-from ro_agent.engine.types import ActionKind, DialogState, Priority, Ticket, Unit
+from ro_agent.engine.types import ActionKind, DialogState, Priority, Ticket, Unit, UnitKind
 from ro_agent.rules.geometry import square_distance
 
 # No window after we spoke to somebody; no next page. Some scripts let one wait for half a minute between pages.
@@ -19,6 +22,8 @@ OPEN_MS, PAGE_MS = 10_000, 35_000
 MAX_TURNS = 150
 # Whoever speaks up while we are farther than this from the people of the step is none of them.
 NEAR_CELLS = 15
+# So far from the place in the file an NPC may stand.
+BESIDE_CELLS = 2
 MAX_REFUSALS = 3
 
 
@@ -32,8 +37,14 @@ OWN_NAME = "<name>"
 
 def begin(s: Situation, q: QuestMemory, npc: Unit, step: QuestStep, label: str) -> Outcome:
     """Speak to ``npc``; ``go_on`` takes over when the window is open."""
-    if q.talk is None or q.talk.npc != npc.key:
-        q.talk = QuestTalk(npc.key, s.now, s.now, step, label)
+    # A scene without a window may have led to the next step, of the same person, before its time was over.
+    led_on = q.talk is not None and not q.talk.opened and q.talk.about.silent_ms and q.talk.about != step
+    if q.talk is None or q.talk.npc != npc.key or led_on:
+        q.talk = QuestTalk(npc.key, s.now, s.now, step, label, ours=True)
+        # Others were refused, not this one. Seen live: no rock answers whoever digs at it, and after the third the ring
+        # of the wise king was given up for the day.
+        for kind in TALKING:
+            s.memory.town.failures.pop(kind, None)
     if s.waiting(*TALKING) is not None:
         return Hold(f"{label}：等 NPC 回應")
     if s.memory.town.failed(*TALKING) >= MAX_REFUSALS:
@@ -43,16 +54,47 @@ def begin(s: Situation, q: QuestMemory, npc: Unit, step: QuestStep, label: str) 
         return Hold(f"{label}：等 NPC 回應")
     if s.now - q.talk.since_ms >= OPEN_MS:
         q.talk = None
+        if _is_mute(s, npc, step):
+            return Hold(f"{label}：這個人沒有回應，換另一個")
         return Halt("dialog_stuck", f"{label}：NPC 沒有回應")
     return s.intent(ActionKind.DIALOG_TALK, {"target": npc.key}, Priority.SUPPORT, label, "開始對話", None)
 
 
-def _far_from_ours(s: Situation, step: QuestStep) -> bool:
-    """A window that opened by itself while we are nowhere near anybody of this step."""
+def _is_mute(s: Situation, npc: Unit, step: QuestStep) -> bool:
+    """Somebody else stands on his cell, or has yet to be called out, and has not been tried. Seen live: Skia Nerius in
+    the palace, once as herself and once in the shape of her sister, and only one of the two is there for us."""
+    mute = s.memory.town.mute
+    here = [u for u in s.frame.units if u.kind is UnitKind.NPC and u.cell == npc.cell and u.class_id not in UNSEEN]
+    others = {unit.key for unit in here} - {npc.key}
+    if npc.key in mute or (others <= mute and step.comes_out is None):
+        mute.clear()
+        return False
+    mute.add(npc.key)
+    return True
+
+
+def listen(s: Situation, q: QuestMemory, step: QuestStep, label: str) -> Outcome:
+    """Something without words (``QuestStep.silent_ms``). None: nothing has been touched, or it is over, and that was
+    a try. It may be gone from the map by then."""
+    talk = q.talk
+    if talk is None or talk.opened or not _asked(s, talk):
+        return None
+    if s.now - talk.since_ms < step.silent_ms:
+        return Hold(f"{label}：等進度條跑完")
+    q.talk, q.tries, q.said = None, q.tries + 1, "沒有說話"
+    return None
+
+
+def _is_stranger(s: Situation, step: QuestStep, dialog: DialogState) -> bool:
+    """A window that opened by itself, and not of anybody of this step: we are nowhere near them, or whoever speaks can
+    be seen to stand somewhere else. Seen live in the manor of Einbroch: the lord of the house scolds everybody who
+    comes in, and with that the maid ten cells further on counted as asked."""
     me = s.me.cell
     if step.do != "talk" or step.touch or me is None:
         return False
-    return all(place != s.me.map or square_distance(me, (x, y)) > NEAR_CELLS for place, x, y in step.npcs)
+    speaker = next((unit.cell for unit in s.frame.units if unit.key == dialog.npc and unit.cell is not None), None)
+    where, near = (me, NEAR_CELLS) if speaker is None or step.roams is not None else (speaker, BESIDE_CELLS)
+    return all(place != s.me.map or square_distance(where, (x, y)) > near for place, x, y in step.npcs)
 
 
 def _asked(s: Situation, talk: QuestTalk) -> bool:
@@ -73,8 +115,8 @@ def go_on(s: Situation, q: QuestMemory, step: QuestStep, label: str) -> Outcome:
     """A window is open: the next page, or the answer to what is asked."""
     dialog = s.frame.dialog
     assert dialog is not None
-    talk = q.talk = q.talk or QuestTalk(dialog.npc, s.now, s.now, step, label, stranger=_far_from_ours(s, step))
-    talk.opened = True
+    talk = q.talk = q.talk or QuestTalk(dialog.npc, s.now, s.now, step, label, stranger=_is_stranger(s, step, dialog))
+    talk.opened, talk.closed_ms, talk.called = True, None, False
     if dialog.step != talk.step:
         talk.step, talk.last_ms = dialog.step, s.now
     if dialog.text and dialog.text != talk.text:
@@ -88,7 +130,12 @@ def go_on(s: Situation, q: QuestMemory, step: QuestStep, label: str) -> Outcome:
     if s.memory.town.failed(*TALKING) >= MAX_REFUSALS:
         return Halt("dialog_stuck", f"{label}：對話連續被拒絕（{_why_refused(s)}）")
     if talk.answered == dialog.step or dialog.kind in (None, "waiting"):
-        if s.now - talk.last_ms < PAGE_MS:
+        if talk.about.silent_ms and s.now - talk.last_ms >= talk.about.silent_ms:
+            # Whoever is struck loses the bar, and the server leaves the window open for ever. Flying closes it. Seen
+            # live: 35 s before a heap of soil, and then all the way from the town again.
+            if (out := escape.wing_on(s, f"{label}：進度條被打斷，換下一個", 0)) is not None:
+                return out
+        if s.now - talk.last_ms < (talk.about.page_ms or PAGE_MS):
             return Hold(f"{label}：等下一頁")
         return Halt("dialog_stuck", f"{label}：對話停住沒有下一頁")
     if talk.turns >= (most := talk.about.pages or MAX_TURNS):
@@ -112,9 +159,19 @@ def _count(talk: QuestTalk, tickets: Sequence[Ticket], shown: int | None, now: i
         if ticket.kind is ActionKind.DIALOG_CHOOSE:
             text = plain(str(ticket.args.get("text") or ""))
             talk.picked[text] = talk.picked.get(text, 0) + 1
+        talk.typed += ticket.kind in (ActionKind.DIALOG_NUMBER, ActionKind.DIALOG_TEXT)
 
 
 def _answer(s: Situation, dialog: DialogState, talk: QuestTalk) -> Outcome:
+    out = _reply(s, dialog, talk)
+    if isinstance(out, Halt) and not talk.ours and not talk.about.touch:
+        # Seen live: a beggar called out ten cells before the friend whom we were going to. His window was closed, and
+        # the talk with the friend counted as over.
+        talk.stranger = True
+    return out
+
+
+def _reply(s: Situation, dialog: DialogState, talk: QuestTalk) -> Outcome:
     label, args = talk.label, {"step": dialog.step}
     match dialog.kind:
         case "next":
@@ -135,7 +192,7 @@ def _answer(s: Situation, dialog: DialogState, talk: QuestTalk) -> Outcome:
             text = dialog.options[index]
             choice = args | {"option": index, "text": text}
             return s.intent(ActionKind.DIALOG_CHOOSE, choice, Priority.SUPPORT, label, f"選「{plain(text)}」", None)
-        case "number" | "text" if (given := type_in(talk.about.inputs, dialog, talk.heard)) is not None:
+        case "number" | "text" if (given := type_in(talk.about.inputs, dialog, talk.heard, talk.typed)) is not None:
             if isinstance(given, int):
                 args = args | {"value": given}
                 return s.intent(ActionKind.DIALOG_NUMBER, args, Priority.SUPPORT, label, f"輸入 {given}", None)
@@ -188,9 +245,12 @@ def pick(answers: Sequence[Answer], dialog: DialogState, picked: Mapping[str, in
     return 0 if len(options) == 1 else None
 
 
-def type_in(inputs: Sequence[Input], dialog: DialogState, heard: str = "") -> int | str | None:
+def type_in(inputs: Sequence[Input], dialog: DialogState, heard: str = "", typed: int = 0) -> int | str | None:
     """What to write, by what was asked last, as with the menus; else by what was said earlier in this talk (``heard``):
-    a riddle may show its number on one page and ask for the answer some pages later."""
+    a riddle may show its number on one page and ask for the answer some pages later. ``typed``: so many before it."""
+    if dialog.kind == "number" and any(entry.value == cipher.GUESS for entry in inputs):
+        return cipher.next_guess(heard)
+    inputs = [entry for entry in inputs if entry.nth in (0, typed + 1)]
     now = _written(inputs, dialog.kind, dialog.text, dialog.server_text)
     return _written(inputs, dialog.kind, heard, "") if now is None else now
 
@@ -243,12 +303,15 @@ def _next_in_order(q: QuestMemory, talk: QuestTalk) -> None:
     if step.told and not talk.told:
         # Whoever is asked where we are has not said it.
         return
-    order = talk.told or step.then
+    # Of a trial whose acts say themselves which talk leads on, a window that opens by itself does not.
+    names = step.do == "trial" and not talk.ours and any("then" in act for act in step.trial.get("acts", ()))
+    order = talk.told or (0 if names else step.then)
     if not order:
         return
     if talk.told and q.order and talk.told < max(q.order, step.then):
         q.sent_back += 1
     q.order = order
+    q.tallied.clear()
 
 
 def carried_off(q: QuestMemory) -> None:
@@ -259,6 +322,26 @@ def carried_off(q: QuestMemory) -> None:
 
 def is_closing(s: Situation, q: QuestMemory) -> bool:
     return q.talk is not None and q.talk.opened and not is_open(s) and s.waiting(*TALKING) is not None
+
+
+def resumes(s: Situation, q: QuestMemory) -> Outcome:
+    """He closes his window for a scene and then goes on by himself (``QuestStep.resumes_ms``). Seen live: for five
+    seconds after a window was closed the client takes the next one of the same NPC for the rest of it and sends that
+    away as well, with the choice in it. To speak to him ends that, and the server does not listen while he goes on."""
+    talk = q.talk
+    if talk is None or not talk.opened or is_open(s) or not talk.about.resumes_ms or talk.npc is None:
+        return None
+    talk.closed_ms = s.now if talk.closed_ms is None else talk.closed_ms
+    if s.now - talk.closed_ms >= talk.about.resumes_ms:
+        return None
+    if talk.called or s.waiting(*TALKING) is not None:
+        return Hold(f"{talk.label}：等他接著說")
+    click = s.intent(ActionKind.DIALOG_TALK, {"target": talk.npc}, Priority.SUPPORT, talk.label, "等他接著說", None)
+    return s.once_sent(click, lambda _: _is_called(talk))
+
+
+def _is_called(talk: QuestTalk) -> None:
+    talk.called = True
 
 
 def ended(s: Situation, q: QuestMemory) -> bool:

@@ -1,0 +1,51 @@
+# 《布里刊月刊》的主編凱羅切在研究洞（verus02）找三個走散的同事：找到一個，回來說一次，再找下一個。
+# 找到人的時候任務就從任務視窗消失，所以「找到了、還沒回報」和「還沒接下一個」看起來一樣，都是去找凱羅切說話。
+# 做完，三位記者每天各有一個打怪或收集的任務。
+name: 布里刊月刊的失蹤記者
+chapter: EP15.2 被遺忘的實驗室
+after: 利安的最後一次勘查
+levels: [140, 275]
+script: npc/re/quests/quests_15_2.txt
+quest_ids: [13195, 13196, 13197]
+exp: [1500000, 1000000]
+reward: []
+opens: 布里刊月刊三位記者的每日任務（13200、13202、13204）
+done: {quest: 13199}
+steps:
+- when: {quest: 13195}
+  do: talk
+  npc: {map: verus01, x: 172, y: 146}           # 菜鳥記者特拉普
+  nearest_town: verus01
+  fight_back: true
+  answers:
+  - {zh: 詢問是否平安, en: "Ask if safe"}
+  next: {no_quest: true}
+  source: quests_15_2.txt:2187-2200
+- when: {quest: 13196}
+  do: talk
+  npc: {map: verus02, x: 134, y: 169}           # 攝影記者珊妮金
+  nearest_town: verus02
+  fight_back: true
+  answers:
+  - {zh: 詢問是否平安, en: "Ask if safe"}
+  next: {no_quest: true}
+  source: quests_15_2.txt:2042-2055
+- when: {quest: 13197}
+  do: talk
+  npc: {map: verus01, x: 41, y: 103}            # 無精打采的記者格立斯
+  nearest_town: verus01
+  fight_back: true
+  answers:
+  - {zh: 詢問是否平安, en: "Ask if safe"}
+  next: {no_quest: true}
+  source: quests_15_2.txt:2115-2130
+- when: {no_quest: true}
+  do: talk
+  npc: {map: verus02, x: 79, y: 31}             # 凱羅切
+  nearest_town: verus02
+  fight_back: true
+  answers:
+  - {zh: 尋找實習記者, en: "Look for Probationary reporter"}
+  retry: 4
+  next: {quest_any: [13195, 13196, 13197, 13199]}
+  source: quests_15_2.txt:1890-1985

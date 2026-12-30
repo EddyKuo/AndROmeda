@@ -31,6 +31,7 @@ from ro_agent.engine.types import ActionKind, BagItem, ShopState, Unit
 from ro_agent.rules import job_tree, map_names
 from ro_agent.rules.bag import BAG_SLOTS, OVERWEIGHT_PCT, WING_ZENY
 from ro_agent.rules.first_jobs import NOVICES, STORAGE_LEVEL
+from ro_agent.rules.gear_fit import can_wear
 from ro_agent.rules.gear_styles import STYLES
 from ro_agent.rules.gear_table import GEAR, LINE_OF, SOLD, Gear
 
@@ -38,39 +39,17 @@ ERRAND = "gear"
 # In memory.last_used: not before then do we look again for a weapon that is far too weak.
 SMITH = "smith"
 LABEL = "買裝備"
-# Clearly better: by at least so much, and by the part of what we have that the settings say.
-LEAST_ATTACK, LEAST_DEFENCE = 10, 4
-# A novice with money buys a weapon for the ten levels too, if this many of it could be had: a high novice comes back
-# with bare hands, and what is worn after that was bought for the job to come.
-FOR_NOW = 20
-# For a weapon from another town: only for so much more than what the shops at home have.
-FAR_PCT, FAR_LEAST = 150, 30
-# For who has at least so many times its price to spend this much more will do. Seen live: a ranger went from Base 99 to
-# 200 with a horn bow (100), the money for a hunter bow (125) always in the purse.
-RICH, RICH_PCT, RICH_LEAST = 3, 120, 20
 # From here on the shops have nothing better to save for: what can be paid is worth the way.
 LAST_LEVEL = 99
-# Far too weak (``fetch_weapon_times``): another would do at least so much more. For that we also go home from the
-# field, and not again for the time given.
-WEAK_LEAST = 40
+# For a weapon that is far too weak (``fetch_weapon_times``) we also go home from the field, and not again for the time
+# given.
 LOOK_MS, AGAIN_MS = 30_000, 30 * 60_000
 # A dealer who was not there is not looked for again so soon: each trip of a quest led to Payon and back for a bow.
 SHUT_MS = 60 * 60_000
 # What the wing back from another town may cost before we have one.
 WING_MONEY = 5_000
-# A weapon out of the money for the next job: it has to bring in so many times its price by then.
-PAYS_BACK = 4
-# So many times what we strike with now: the fights take half as long, and so many potions are saved.
-FAR_BETTER = 2
-# Where nothing is worn this part of what is still missing for the next job may go, however much that is.
-BARE_PCT = 3
-# Before a trial: so much better than ours, and it is bought first. And where an armour goes (worn_in).
-TRIAL_PCT, TRIAL_LEAST = 130, 20
+# Where an armour goes (worn_in).
 BODY = 16
-# While a piece of the list is still too dear, a stopgap for its place may cost so much of its price.
-STOPGAP = 4
-# So much of what we have a piece of the list may cost while we still save for the next job.
-LISTED_PART = 5
 MAX_REFUSALS = 2
 MAX_VISITS = 3
 
@@ -132,7 +111,7 @@ def _rule(s: Situation) -> GearCare:
 
 def _is_far_too_weak(offer: Offer, rule: GearCare) -> bool:
     times = rule.fetch_weapon_times
-    return bool(times) and offer.then >= times * offer.now and offer.then - offer.now >= WEAK_LEAST
+    return bool(times) and offer.then >= times * offer.now and offer.then - offer.now >= rule.fetch_weapon_attack
 
 
 def is_away(s: Situation, trip: Trip) -> bool:
@@ -230,7 +209,7 @@ def to_spend(s: Situation, bare: bool = False) -> int:
     changed went off naked with 93,000 Zeny, for his next round was reckoned at 89,500, and three kills cost him a
     hundred potions. And a little of the savings goes for it: a knight earned the 1,285,000 Zeny of the rebirth for
     hours without any body armour, with 280,000 in the purse."""
-    little = progress.missing(s) * BARE_PCT // 100 if bare else 0
+    little = progress.missing(s) * _rule(s).saving_bare_pct // 100 if bare else 0
     spare = left_over(s, bare) * _rule(s).zeny_pct // 100
     return min(max(little, spare), goods.budget(s, For.PURCHASE))
 
@@ -257,22 +236,22 @@ def _to_spend_on(s: Situation, offer: Offer) -> int:
 
 
 def _worth_spending_on(s: Situation, offer: Offer) -> int:
-    most, missing = to_spend(s, _is_bare(offer)), progress.missing(s)
+    most, missing, rule = to_spend(s, _is_bare(offer)), progress.missing(s), _rule(s)
     if offer.listed and not progress.saving(s):
         # It is what the money is for: all but the next round and what the next job costs, and a part of that too, for
         # who is well equipped earns it sooner.
         free = goods.budget(s) - _next_round(s) - s.config.town_service.repair_zeny
-        most = max(most, free - progress.put_by(s), free // LISTED_PART)
+        most = max(most, free - progress.put_by(s), free * rule.saving_listed_pct // 100)
     # All but the next repair.
     rest = max(0, goods.budget(s) - s.config.town_service.repair_zeny)
-    if offer.weapon and offer.then >= FAR_BETTER * offer.now and not missing:
+    if offer.weapon and offer.then >= rule.strong_weapon_times * offer.now and not missing:
         # Nor does the next round wait for it. Seen live: a lord knight of level 99 with 43,000 Zeny went on with the
         # scimitar of a novice, attack 38, for that round was reckoned at 53,700.
         most = max(most, rest)
     if s.memory.town.trial_gear and (offer.weapon or offer.slots == BODY):
         # That is what we have saved for.
         most = max(most, rest)
-    if not offer.weapon or offer.price * PAYS_BACK * offer.then > missing * (offer.then - offer.now):
+    if not offer.weapon or offer.price * rule.saving_pays_back_times * offer.then > missing * (offer.then - offer.now):
         return most
     return max(most, goods.budget(s) - _next_round(s))
 
@@ -297,8 +276,9 @@ def for_a_trial(s: Situation, most: int) -> int:
     if not _may_buy(s):
         return 0
     offers = [offer for offer in _offers(s, ahead=True) if offer.price <= most]
-    arms = [o for o in offers if o.weapon and o.then * 100 >= TRIAL_PCT * o.now and o.then - o.now >= TRIAL_LEAST]
-    mail = [o for o in offers if o.slots == BODY and o.then - o.now >= TRIAL_LEAST]
+    pct, least = _rule(s).trial_pct, _rule(s).trial_points
+    arms = [o for o in offers if o.weapon and o.then * 100 >= pct * o.now and o.then - o.now >= least]
+    mail = [o for o in offers if o.slots == BODY and o.then - o.now >= least]
     best = (max(found, key=lambda o: (o.then, -o.price), default=None) for found in (arms, mail))
     price = sum(offer.price for offer in best if offer is not None)
     return price + WING_MONEY if price and not wings_home(s.frame.bag) else price
@@ -328,7 +308,7 @@ def _by_itself(s: Situation, listed: Sequence[Offer], unarmed: bool) -> Offer | 
         offers = [replace(offer, needed=offer.slots == LEFT_HAND) for offer in offers]
     ours = max((offer.then for offer in offers if offer.weapon and not offer.town), default=0)
     wanted = [offer for offer in offers if _is_clear(offer, _rule(s)) or (unarmed and offer.weapon)]
-    wanted = [offer for offer in wanted if _is_worth_the_way(offer, ours, _to_spend_on(s, offer), s.me.base_level or 0)]
+    wanted = [offer for offer in wanted if _is_worth_the_way(s, offer, ours)]
     waits = [offer for offer in wanted if any(_worth_waiting(offer, other, _rule(s)) for other in wanted)]
     found = [offer for offer in wanted if offer.price <= _to_spend_on(s, offer) and offer not in waits]
     if trip is not None and trip.outfits >= s.profile.settings.items.gear.per_trip:
@@ -384,7 +364,7 @@ def _waits_for_the_list(s: Situation, offer: Offer, listed: Sequence[Offer]) -> 
     wanted = next((other for other in listed if other.slots & offer.slots), None)
     if wanted is None or _is_bare(offer) or (offer.weapon and outfit.unarmed(s)):
         return False
-    return offer.price * STOPGAP > wanted.price
+    return offer.price * 100 > wanted.price * _rule(s).stopgap_pct
 
 
 def _offers(s: Situation, ahead: bool = False) -> list[Offer]:
@@ -406,7 +386,9 @@ def _offers(s: Situation, ahead: bool = False) -> list[Offer]:
             gear = GEAR.get(item_id)
             if gear is None or item_id in have or wishes.is_named(s, item_id) or not outfit.suits(s, gear):
                 continue
-            for_now = gear.kind and s.me.job_id in NOVICES and price * FOR_NOW <= most_now
+            # For the ten levels too: a high novice comes back with bare hands, and what is worn after that was bought
+            # for the job to come.
+            for_now = gear.kind and s.me.job_id in NOVICES and price * 100 <= most_now * _rule(s).novice_weapon_pct
             if s.memory.refused_times(f"equip:{item_id}"):
                 continue
             if not for_now and not all(_goes_on_with(gear, line) for line in lines):
@@ -468,10 +450,13 @@ def _can_come_back(s: Situation) -> bool:
     return near and wings_home(s.frame.bag) > 0
 
 
-def _is_worth_the_way(offer: Offer, ours: int, most: int, level: int) -> bool:
-    have = max(offer.now, ours)
-    rich = offer.price * RICH <= most or level >= LAST_LEVEL
-    pct, least = (RICH_PCT, RICH_LEAST) if rich else (FAR_PCT, FAR_LEAST)
+def _is_worth_the_way(s: Situation, offer: Offer, ours: int) -> bool:
+    """For a weapon from another town: only for so much more than what the shops at home have. For the rich less will
+    do. Seen live: a ranger went from Base 99 to 200 with a horn bow (100), the money for a hunter bow (125) always in
+    the purse."""
+    have, rule = max(offer.now, ours), _rule(s)
+    rich = offer.price * rule.rich_times <= _to_spend_on(s, offer) or (s.me.base_level or 0) >= LAST_LEVEL
+    pct, least = (rule.rich_pct, rule.rich_attack) if rich else (rule.other_town_pct, rule.other_town_attack)
     return not offer.town or (offer.then * 100 >= pct * have and offer.then - have >= least)
 
 
@@ -480,8 +465,8 @@ def _is_bare(offer: Offer) -> bool:
 
 
 def _is_clear(offer: Offer, rule: GearCare) -> bool:
-    weapon = (LEAST_ATTACK, rule.better_weapon_pct)
-    least, share = weapon if offer.weapon else (LEAST_DEFENCE, rule.better_armour_pct)
+    weapon = (rule.least_attack, rule.better_weapon_pct)
+    least, share = weapon if offer.weapon else (rule.least_defence, rule.better_armour_pct)
     gain = offer.then - offer.now
     return gain >= least and gain * 100 >= share * offer.now
 
@@ -508,7 +493,7 @@ def is_for_the_next_job(s: Situation, gear: Gear) -> bool:
 
 def _goes_on_with(gear: Gear, line: str) -> bool:
     kinds = {kind for style in STYLES.get(line, ()) for kind in style.kinds}
-    return outfit.can_wear(gear, line) and (not gear.kind or gear.kind in kinds)
+    return can_wear(gear, line) and (not gear.kind or gear.kind in kinds)
 
 
 # --- the errand ----------------------------------------------------------------------------------

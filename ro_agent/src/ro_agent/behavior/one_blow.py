@@ -11,8 +11,6 @@ from ro_agent.engine.types import ActionKind, Priority
 from ro_agent.rules.geometry import square_distance
 
 LABEL = "補師補一下"
-# Nobody is to need us in the meantime.
-WELL_PCT = 70
 REACH_CELLS = 6
 TRIES = 3
 
@@ -41,14 +39,16 @@ def one_blow_each(s: Situation) -> Outcome:
 
 
 def _safe(s: Situation) -> bool:
-    if s.attackers or not _is_well(s.me.hp, s.me.max_hp):
+    """Nobody is to need us in the meantime."""
+    pct = s.config.party.tag_hp_pct if s.config.party is not None else 70
+    if s.attackers or not _is_well(s.me.hp, s.me.max_hp, pct):
         return False
     beside = [m for m in friends(s.frame) if m.unit_key is not None]
-    return all(is_dead(m, s.frame) is not True and _is_well(m.hp, m.max_hp) for m in beside)
+    return all(is_dead(m, s.frame) is not True and _is_well(m.hp, m.max_hp, pct) for m in beside)
 
 
-def _is_well(hp: int | None, most: int | None) -> bool:
-    return hp is None or not most or hp * 100 >= most * WELL_PCT
+def _is_well(hp: int | None, most: int | None, pct: int) -> bool:
+    return hp is None or not most or hp * 100 >= most * pct
 
 
 def _has_hit(s: Situation, key: str) -> bool:

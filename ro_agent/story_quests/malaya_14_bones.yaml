@@ -1,0 +1,63 @@
+# 警備犬仔仔的骨頭，每天一次（凌晨 4 點重來），20 萬／20 萬經驗和 1 個平安符(小)。Base 100，做完馬來港的謹慎村民才有。
+# 接了以後打邪魔馬、惡魔嬰兒有一半機會拿到骨頭，10 根大約打 20 隻。淨化要 10 瓶聖水，商店不賣，所以身上有 10 瓶才開始做。
+# 給警衛的人在巴勒攸，淨化的人也在同一張地圖。
+chapter: 馬來港
+kind: daily
+name: 警備犬仔仔的骨頭
+after: 馬來港的謹慎村民
+levels: [100, 275]
+again: 7408
+script: npc/re/quests/quests_malaya.txt
+quest_ids: [7406, 7407]
+exp: [200000, 200000]
+needs: {523: 10}
+never_sell: [523, 6505, 6507]
+reward: [{item: 6497, count: 1}]
+steps:
+- when: {quest: 7407, has: {6505: 10}}
+  do: talk
+  npc: &guard {map: ma_fild01, x: 239, y: 253}
+  nearest_town: &field ma_fild01
+  fight_back: true
+  well_pct: 80
+  needs_room: &room {slots: 1, weight: 100}
+  answers: &dog
+  - {zh: 警備犬仔仔, en: Guard Dog Vantai}
+  - {zh: 好吧。, en: Alright.}
+  takes: [{item: 6505, count: 10}]
+  gives: [{item: 6497, count: 1}]
+  next: {quest: 7408}
+  source: quests_malaya.txt:2894-2939
+- when: {quest: 7406, has: {523: 10, 6507: 10}}
+  do: talk
+  npc: {map: ma_fild01, x: 261, y: 208}
+  nearest_town: *field
+  fight_back: true
+  well_pct: 80
+  needs_room: *room
+  answers:
+  - {zh: 請求淨化儀式。, en: Request Purification Ritual.}
+  takes: [{item: 523, count: 10}, {item: 6507, count: 10}]
+  gives: [{item: 6505, count: 10}]
+  next: {quest: 7407}
+  source: quests_malaya.txt:2727-2828
+- when: {quest: 7406}
+  do: gather
+  items:
+  - item: 6507  # 任務 7406 在身上才會掉
+    count: 10
+    from:
+    - {monster: 2314, map: ma_fild01, amount: 67, chance_pct: 50}
+    - {monster: 2313, map: ma_fild01, amount: 67, chance_pct: 50}
+# 隔天第一次說話只會清掉昨天的紀錄，要再說一次才會派工作
+- when: {no_quest: true}
+  do: talk
+  npc: *guard
+  nearest_town: *field
+  fight_back: true
+  well_pct: 80
+  retry: 3
+  needs_room: *room
+  answers: *dog
+  next: {quest: 7406}
+  source: quests_malaya.txt:2838-2970

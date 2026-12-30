@@ -40,6 +40,7 @@ OpenGL 3.3 繪圖：地圖、單位、特效的繪製入口、文字、介面貼
 | `render_effects.cpp` | 技能特效、光環、氣彈和對應的音效 |
 | `render_effects_procedural.cpp` | 把程式繪製的特效接進特效迴圈和單位繪製 |
 | `render_overlays.cpp` | 天氣與全螢幕狀態效果、名字與血條、左上角資訊、FPS、滑鼠游標 |
+| `render_numbers.cpp` | 傷害、補血、`Miss`、`Lucky`：用 `숫자.spr` 的圖畫，暴擊加紅色爆炸底 |
 | `plugin_overlay_draw.*` | 外掛在地上畫的標記（格子、範圍、路徑）和文字，沒有外掛時不畫 |
 | `render_windows.cpp` | 小地圖、所有視窗、物品說明框 |
 

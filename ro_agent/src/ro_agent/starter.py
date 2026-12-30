@@ -21,7 +21,7 @@ from typing import IO, Any, Protocol, runtime_checkable
 
 from ro_agent import PLUGIN_ID, connect, launch
 from ro_agent.app import CHECKING, FAILED, OK, Options, Refused, RunFailed, in_tenths, make_loader, shipped
-from ro_agent.config import builds, careers, gone, ladder, maps
+from ro_agent.config import builds, careers, gone, ladder, maps, new_options
 from ro_agent.config.credentials import ENVIRONMENT
 from ro_agent.config.profile import ConfigError, LoadedProfile
 from ro_agent.config.validate import validate_profile
@@ -246,8 +246,11 @@ class Starter:
         self._presets = shipped("presets")
         self._kept: Store
         if options.home:
+            first_time = options.home.is_new
             prepare(options.home, self._presets, renew=False)
             self._kept = SettingsFile(options.home)
+            if told := new_options.tell(options.home.records, self._presets, first_time=first_time):
+                talk.say(f"{told}\n")
         else:
             self._kept = Choices(own / "state" / "start.json", options.config_dir or own / "config")
 
@@ -404,7 +407,7 @@ class Starter:
         if (career := careers.find(self._presets, name)) is None:
             return (self._presets / "profiles" / f"{name}.yaml").read_text(encoding="utf-8")
         kind = careers.KINDS[career.plans.index(name)]
-        told = f"每個等級的地圖、流派、裝備寫在「範本」裡的「職業」，檔名 {career.name}.yaml"
+        told = f"其他流派的地圖、配點和裝備在「範本」裡的「職業」，檔名 {career.name}.yaml"
         return f"# {name}：{careers.ABOUT[kind]}\n# {told}\n\n{careers.body(career, name)}"
 
     def _about(self, name: str) -> str:
@@ -479,7 +482,8 @@ class Starter:
         if (line := re.search(rf'^job_change: ""(?=.*{MARK})', text, re.MULTILINE)) is not None:
             text = text.replace(line[0], f"job_change: {self._ask_last_job() or json.dumps('')}", 1)
         if (style := re.search(rf"^build: (\S+)(?=.*{MARK})", text, re.MULTILINE)) is not None:
-            text = text.replace(style[0], f"build: {self._ask_style(style[1], text)}", 1)
+            chosen_style = self._ask_style(style[1], text)
+            text = careers.only_style(text.replace(style[0], f"build: {chosen_style}", 1), chosen_style)
         if (route := re.search(rf"^route: (\w+)(?=.*{MARK})", text, re.MULTILINE)) is not None:
             text = text.replace(route[0], f"route: {self._ask_ground(ladder.aim_of(route[1]))}", 1)
         if (area := re.search(rf"^  map: (\S+)(?=.*{MARK})", text, re.MULTILINE)) is not None:

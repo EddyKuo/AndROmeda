@@ -1,0 +1,124 @@
+# 支線。浴池裡的人都要走到附近才會現身，所以寫 comes_out。
+# 四個標記位置點一下就把冰凍陷阱放好，不開對話視窗。
+# 鍋爐的每日任務（17376）要的自動人偶破碎零件（1000231）在這個伺服器上沒有怪會掉，所以沒有寫進 exp_quests。
+name: 賢者遺跡 大浴池的鬼
+chapter: EP17.2 賢者遺跡
+levels: [130, 275]
+script: npc/re/quests/quests_17_2.txt
+quest_ids: [17363, 17364, 17365, 17366, 17367, 17368, 17369, 17370, 17371, 17372, 17373, 17374]
+after: 賢者遺跡 故障的中繼器
+exp: [1085335, 0]
+opens: [大浴池的每日任務「消滅魚群」]
+steps:
+- when: {no_quest: true}
+  do: talk
+  npc: {name: 紳士, map: ba_in01, x: 384, y: 38}
+  nearest_town: ba_maison
+  answers:
+  - {zh: 小蟲？發生什麼事了？, en: "Rookie? What's going on?"}
+  next: {quest: 17363}
+  source: "quests_17_2.txt:4605-4848"
+- when: {quest: 17363}
+  do: talk
+  npc: {name: 紳士, map: ba_bath, x: 165, y: 43}
+  nearest_town: ba_bath
+  fight_back: true
+  next: {quest: 17364}
+  source: "quests_17_2.txt:4861-5056"
+- when: {quest: 17364}
+  do: talk
+  npc: {name: 小鍋爐, map: ba_bath, x: 286, y: 68}
+  nearest_town: ba_bath
+  fight_back: true
+  needs_room: {slots: 1, weight: 7}
+  well_pct: 70
+  next: {quest: 17365}
+  source: "quests_17_2.txt:5077-5473"
+- when: {quest: 17365}
+  do: talk
+  npc: {map: ba_bath, x: 270, y: 94, comes_out: [270, 94]}
+  nearest_town: ba_bath
+  fight_back: true
+  well_pct: 70
+  next: {quest: 17366}
+  source: "quests_17_2.txt:5476-5482"
+- when: {quest: 17366}
+  do: talk
+  npc: {name: 紳士, map: ba_bath, x: 165, y: 43}
+  nearest_town: ba_bath
+  fight_back: true
+  next: {quest: 17367}
+  source: "quests_17_2.txt:4861-5056"
+- when: {quest: 17367}
+  do: talk
+  npc: {map: ba_bath, x: 203, y: 58, comes_out: [203, 58]}
+  nearest_town: ba_bath
+  fight_back: true
+  needs_room: {slots: 1, weight: 12}
+  well_pct: 70
+  next: {quest: 17368}
+  source: "quests_17_2.txt:5516-5522"
+- when: {quest: 17368}
+  do: talk
+  npc: {map: ba_bath, x: 55, y: 55, comes_out: [55, 55]}
+  nearest_town: ba_bath
+  fight_back: true
+  silent: 10
+  well_pct: 70
+  next: {quest: 17369}
+  source: "quests_17_2.txt:5668-5676"
+- when: {quest: 17369}
+  do: talk
+  npc: {map: ba_bath, x: 306, y: 121, comes_out: [306, 121]}
+  nearest_town: ba_bath
+  fight_back: true
+  silent: 10
+  well_pct: 70
+  next: {quest: 17370}
+  source: "quests_17_2.txt:5700-5708"
+- when: {quest: 17370}
+  do: talk
+  npc: {map: ba_bath, x: 21, y: 276, comes_out: [21, 276]}
+  nearest_town: ba_bath
+  fight_back: true
+  silent: 10
+  well_pct: 70
+  next: {quest: 17371}
+  source: "quests_17_2.txt:5732-5740"
+- when: {quest: 17371}
+  do: talk
+  npc: {map: ba_bath, x: 155, y: 305, comes_out: [155, 305]}
+  nearest_town: ba_bath
+  fight_back: true
+  silent: 10
+  well_pct: 70
+  next: {quest: 17372}
+  source: "quests_17_2.txt:5764-5772"
+- when: {quest: 17372}
+  do: talk
+  npc: {map: ba_bath, x: 286, y: 298, comes_out: [286, 298]}
+  nearest_town: ba_bath
+  fight_back: true
+  needs_room: {slots: 1, weight: 16}
+  well_pct: 70
+  answers:
+  - {zh: 沉默的那一個。, en: The silent one.}
+  next: {quest: 17373}
+  source: "quests_17_2.txt:5805-5824"
+- when: {quest: 17373}
+  do: talk
+  npc: {map: ba_bath, x: 286, y: 298, comes_out: [286, 298]}
+  nearest_town: ba_bath
+  fight_back: true
+  well_pct: 70
+  next: {quest: 17374}
+  source: "quests_17_2.txt:5805-5824"
+- when: {quest: 17374}
+  do: talk
+  npc: {map: ba_bath, x: 286, y: 298, comes_out: [286, 298]}
+  nearest_town: ba_bath
+  fight_back: true
+  needs_room: {slots: 1, weight: 16}
+  well_pct: 70
+  next: {order: 99}
+  source: "quests_17_2.txt:5805-5824"

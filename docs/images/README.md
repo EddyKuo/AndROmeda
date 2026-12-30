@@ -47,6 +47,7 @@
 | `window_glow.jpg` | 8 種視窗光框 |
 | `warper.jpg` | 免費傳送師的選單 |
 | `mob_elements.jpg` | 魔物的屬性圖示 |
+| `damage_numbers.jpg` | 傷害數字：普攻、暴擊、二刀連擊、連擊暴擊、打在自己身上 |
 | `item_hover.jpg` | 倉庫的物品說明框和物品資訊 |
 
 **畫質**

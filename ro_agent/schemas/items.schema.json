@@ -19,7 +19,7 @@
         },
         "zeny_pct": {
           "default": 50,
-          "description": "一趟最多花掉可用 Zeny 的百分之幾，只寫數字。500 Zeny 以內不受這個限制；打轉職任務那隻很耐打的怪時至少用 70%，進長時間的試煉前可以全部花掉。",
+          "description": "一趟最多花掉可用 Zeny 的百分之幾，只寫數字。small_change_zeny 以內不受這個限制；打任務指定的王時至少可以用到 job_quests 的 boss_zeny_pct，進長時間的試煉前可以全部花掉。",
           "maximum": 100,
           "minimum": 0,
           "type": "integer"
@@ -27,6 +27,62 @@
         "first_trip_pct": {
           "default": 20,
           "description": "還不知道喝多快的第一趟，補血藥水最多占負重上限的百分之幾。weight_pct 比較小時照 weight_pct。",
+          "maximum": 100,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "first_trip_hp_times": {
+          "default": 12,
+          "description": "還不知道喝多快的第一趟，藥水買到補得到最大 HP 的幾倍，不超過 first_trip_pct 的重量。",
+          "maximum": 100,
+          "minimum": 1,
+          "type": "integer"
+        },
+        "carry_hp_times": {
+          "default": [
+            6,
+            60
+          ],
+          "description": "知道喝多快以後，出門的藥水最少、最多補得到最大 HP 的幾倍，寫 [最少, 最多]。中間照 town_service.hunt_min 算。",
+          "items": {
+            "minimum": 0,
+            "type": "integer"
+          },
+          "maxItems": 2,
+          "minItems": 2,
+          "type": "array"
+        },
+        "spare_hp_times": {
+          "default": 2.5,
+          "description": "照喝的速度算好以後，再多帶補得到最大 HP 幾倍的藥水備用。負重快滿時，至少也會帶這麼多。",
+          "maximum": 20,
+          "minimum": 0,
+          "type": "number"
+        },
+        "room_pct": {
+          "default": [
+            50,
+            25
+          ],
+          "description": "掉的東西很重時，背包空位至少留百分之幾給藥水，寫 [平常, 存轉職或轉生的錢時]。其他留給戰利品。",
+          "items": {
+            "maximum": 100,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "maxItems": 2,
+          "minItems": 2,
+          "type": "array"
+        },
+        "saving_zeny": {
+          "default": 10000,
+          "description": "存轉職或轉生的錢時，買藥水當成身上最多只有這麼多錢，所以會買便宜的。調高就買得比較好，錢也存得比較慢。",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "cheap_first_above_pct": {
+          "default": 35,
+          "description": "HP 高於百分之幾時，背包裡有便宜很多、又補得夠快的藥水就先喝那種。只寫數字，100＝不這樣做。",
           "maximum": 100,
           "minimum": 0,
           "type": "integer"
@@ -57,6 +113,55 @@
             ]
           },
           "type": "array"
+        },
+        "eat_below_pct": {
+          "default": 88,
+          "description": "eat_found 開著時，HP 低於百分之幾就吃撿到的食物，只寫數字。回城的路上沒滿就吃。",
+          "maximum": 100,
+          "minimum": 1,
+          "type": "integer"
+        },
+        "eat_sp_below_pct": {
+          "default": [
+            50,
+            30
+          ],
+          "description": "eat_found 開著時，SP 低於百分之幾就吃補 SP 的食物，寫 [靠法術打怪的職業, 也會普攻的職業]。",
+          "items": {
+            "maximum": 100,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "maxItems": 2,
+          "minItems": 2,
+          "type": "array"
+        },
+        "food_weight_pct": {
+          "default": 10,
+          "description": "撿到的食物最多占負重上限的百分之幾，只寫數字。再多的就拿去賣。",
+          "maximum": 100,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "food_counts_pct": {
+          "default": 50,
+          "description": "〔微調〕背包裡的食物最多抵掉百分之幾的藥水，剩下的還是買藥水，因為食物補得少。",
+          "maximum": 100,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "small_change_zeny": {
+          "default": 500,
+          "description": "〔微調〕買藥水的錢在這個數以內時，不受 zeny_pct 限制。",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "worth_hp_pct": {
+          "default": 50,
+          "description": "〔微調〕買得起的藥水補不到最大 HP 的百分之幾，就不為了買藥水回城。",
+          "maximum": 1000,
+          "minimum": 0,
+          "type": "integer"
         }
       },
       "type": "object"
@@ -182,6 +287,13 @@
           "maximum": 200,
           "minimum": 0,
           "type": "integer"
+        },
+        "wait_levels": {
+          "default": 10,
+          "description": "〔微調〕再升幾級以內店裡就有更好的，卡片先不插在身上這一件。",
+          "maximum": 275,
+          "minimum": 0,
+          "type": "integer"
         }
       },
       "type": "object"
@@ -222,6 +334,13 @@
           "maxItems": 2,
           "minItems": 2,
           "type": "array"
+        },
+        "shop_hp_times": {
+          "default": 6,
+          "description": "〔微調〕買藥水裝手推車時，身上留補得到最大 HP 幾倍的，其他的推進車裡。",
+          "maximum": 100,
+          "minimum": 1,
+          "type": "integer"
         }
       },
       "type": "object"
@@ -267,6 +386,33 @@
           "default": true,
           "description": "true＝鍊金術師系學會配藥後，撿到的藍色、白色、黃色藥草存倉庫，回城時自己做成藥水，再看喝掉還是賣掉比較划算。說明書 100,000 Zeny，等倉庫裡的藥草做出來賺得回來才買。false＝藥草照平常處理。在 each 寫了藥草或藥水怎麼處理，就照寫的。",
           "type": "boolean"
+        },
+        "brew_per_trip": {
+          "default": 200,
+          "description": "回城一趟最多做幾瓶藥水，剩下的藥草下一趟再做。一瓶大約一秒。",
+          "maximum": 2000,
+          "minimum": 1,
+          "type": "integer"
+        },
+        "brew_least_gain_zeny": {
+          "default": 30,
+          "description": "〔微調〕配一瓶要比賣掉藥草多賺多少 Zeny 才做。",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "brew_tools": {
+          "default": [
+            100,
+            300
+          ],
+          "description": "〔微調〕去買空瓶和研磨缽時，一次最少、最多買幾個，寫 [最少, 最多]。",
+          "items": {
+            "minimum": 0,
+            "type": "integer"
+          },
+          "maxItems": 2,
+          "minItems": 2,
+          "type": "array"
         }
       },
       "type": "object"
@@ -278,6 +424,31 @@
           "default": false,
           "description": "true＝用撿到的材料做箭。弓箭手系會製作箭矢這個技能才有用：回城買箭以前先做，練功時箭快用完也做。箭比材料值錢才做，不然材料照樣賣掉；之後的練功地圖用得到的先存倉庫。還沒學會時自己去解製箭任務。在 each 寫了某樣材料怎麼處理，就照寫的。",
           "type": "boolean"
+        },
+        "below": {
+          "default": 100,
+          "description": "練功時，某種箭剩不到幾支就用身上的材料做。",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "keep_ahead": {
+          "default": 3000,
+          "description": "之後的練功地圖用得到的箭，每種最多先存做得出幾支的材料，再多的材料賣掉。0＝不先存。",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "levels_ahead": {
+          "default": 25,
+          "description": "〔微調〕先存材料時，看到再練幾級會去的地圖為止。",
+          "maximum": 275,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "least_gain_zeny": {
+          "default": 30,
+          "description": "〔微調〕做成箭要比賣掉材料多賺多少 Zeny 才做，每次一兩秒。",
+          "minimum": 0,
+          "type": "integer"
         }
       },
       "type": "object"
@@ -371,6 +542,44 @@
         }
       ]
     },
+    "FarArrows": {
+      "additionalProperties": false,
+      "properties": {
+        "enabled": {
+          "default": true,
+          "description": "true＝手上的弓有專用的箭、home 那個城又沒賣時，自己去別的城買，例如精靈弓的精靈之箭要去魔拉。",
+          "type": "boolean"
+        },
+        "below": {
+          "default": 500,
+          "description": "背包和倉庫加起來剩不到幾支，就去買。",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "buy": {
+          "default": [
+            1000,
+            6000
+          ],
+          "description": "一趟最少買幾支才值得去、最多買到有幾支，寫 [最少, 最多]。",
+          "items": {
+            "minimum": 0,
+            "type": "integer"
+          },
+          "maxItems": 2,
+          "minItems": 2,
+          "type": "array"
+        },
+        "money_part": {
+          "default": 3,
+          "description": "最多花掉可用 Zeny 的幾分之一。3 是三分之一。",
+          "maximum": 100,
+          "minimum": 1,
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
     "GearCare": {
       "additionalProperties": false,
       "properties": {
@@ -386,7 +595,7 @@
         },
         "goal_max_hours": {
           "default": 4,
-          "description": "為了清單上的一件裝備，最多打幾小時，照 server_features.drop_rate 估。估起來更久的不去打，打了這麼久還沒掉就先回去練功，升 5 級再試。0＝不專程去打。",
+          "description": "為了清單上的一件裝備，最多打幾小時，照 server_features.drop_rate 估。估起來更久的不去打，打了這麼久還沒掉就先回去練功，升 goal_again_levels 級再試。0＝不專程去打。",
           "maximum": 100,
           "minimum": 0,
           "type": "number"
@@ -396,6 +605,41 @@
           "description": "Base 100 以後改用這個上限，意思和 goal_max_hours 一樣。三轉以後練一級要很久，一把武器會用上幾十級，多打幾十小時還是划算；那邊的怪也照樣給經驗。0＝三轉以後不專程去打。",
           "maximum": 300,
           "minimum": 0,
+          "type": "number"
+        },
+        "goal_max_deaths": {
+          "default": 3,
+          "description": "專程去打清單上的裝備，倒下幾次就先回去練功。",
+          "maximum": 50,
+          "minimum": 1,
+          "type": "integer"
+        },
+        "goal_again_levels": {
+          "default": 5,
+          "description": "專程去打裝備沒成的，升幾級以後再試。",
+          "maximum": 50,
+          "minimum": 1,
+          "type": "integer"
+        },
+        "goal_again_min": {
+          "default": 60,
+          "description": "〔微調〕要的裝備去不了（路不通、NPC 沒反應），幾分鐘後再試。",
+          "maximum": 1440,
+          "minimum": 1,
+          "type": "integer"
+        },
+        "goal_long_hours": {
+          "default": 4,
+          "description": "〔微調〕三轉以後，清單上的一件要打超過幾小時，就先準備清單上比較早、又快很多的那一件。",
+          "maximum": 300,
+          "minimum": 0,
+          "type": "number"
+        },
+        "goal_quicker_times": {
+          "default": 2,
+          "description": "〔微調〕比較兩種取得方法或兩件裝備時，快幾倍以上才先做後面的那個。",
+          "maximum": 20,
+          "minimum": 1,
           "type": "number"
         },
         "zeny_pct": {
@@ -414,16 +658,30 @@
         },
         "better_weapon_pct": {
           "default": 20,
-          "description": "攻擊力要高百分之幾，才花錢買新武器。只寫數字，另外至少要多 10。",
+          "description": "攻擊力要高百分之幾，才花錢買新武器。只寫數字，另外至少要多 least_attack 點。",
           "maximum": 200,
           "minimum": 1,
           "type": "integer"
         },
         "better_armour_pct": {
           "default": 30,
-          "description": "防禦力要高百分之幾，才花錢買新防具。只寫數字，另外至少要多 4。",
+          "description": "防禦力要高百分之幾，才花錢買新防具。只寫數字，另外至少要多 least_defence 點。",
           "maximum": 200,
           "minimum": 1,
+          "type": "integer"
+        },
+        "least_attack": {
+          "default": 10,
+          "description": "買新武器，攻擊力至少要多幾點，和 better_weapon_pct 都要達到。",
+          "maximum": 200,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "least_defence": {
+          "default": 4,
+          "description": "買新防具，防禦力至少要多幾點，和 better_armour_pct 都要達到。",
+          "maximum": 200,
+          "minimum": 0,
           "type": "integer"
         },
         "save_for_better_pct": {
@@ -440,12 +698,122 @@
           "minimum": 0,
           "type": "integer"
         },
+        "other_town_pct": {
+          "default": 150,
+          "description": "別的城的武器，攻擊力要有現在（或 home 買得到的）的百分之幾才去買，150 是多一半。",
+          "maximum": 1000,
+          "minimum": 100,
+          "type": "integer"
+        },
+        "other_town_attack": {
+          "default": 30,
+          "description": "別的城的武器，攻擊力至少要多幾點才去買，和 other_town_pct 都要達到。",
+          "maximum": 500,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "rich_times": {
+          "default": 3,
+          "description": "〔微調〕能花的錢是那把武器的幾倍以上，或 Base 99 以後，改看 rich_pct 和 rich_attack，好一點就去買。",
+          "maximum": 100,
+          "minimum": 1,
+          "type": "integer"
+        },
+        "rich_pct": {
+          "default": 120,
+          "description": "〔微調〕錢多的時候，別的城的武器攻擊力有現在的百分之幾就去買。",
+          "maximum": 1000,
+          "minimum": 100,
+          "type": "integer"
+        },
+        "rich_attack": {
+          "default": 20,
+          "description": "〔微調〕錢多的時候，別的城的武器攻擊力多幾點就去買。",
+          "maximum": 500,
+          "minimum": 0,
+          "type": "integer"
+        },
         "fetch_weapon_times": {
           "default": 2,
           "description": "店裡買得起的武器，攻擊力是手上的幾倍，才專程從練功地圖回城買。0＝不專程回去，補給時順便買。",
           "maximum": 10,
           "minimum": 0,
           "type": "number"
+        },
+        "fetch_weapon_attack": {
+          "default": 40,
+          "description": "〔微調〕專程從練功地圖回城買武器，攻擊力至少還要多幾點。",
+          "maximum": 500,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "strong_weapon_times": {
+          "default": 2,
+          "description": "〔微調〕武器的攻擊力是手上的幾倍時，先買武器，不替下一趟的補給留錢。沒有在存轉職的錢時才這樣。",
+          "maximum": 10,
+          "minimum": 1,
+          "type": "number"
+        },
+        "saving_pays_back_times": {
+          "default": 4,
+          "description": "存轉職或轉生的錢時，新武器多賺的錢要有價錢的幾倍才買。越大越不肯花，0＝一定買。",
+          "maximum": 100,
+          "minimum": 0,
+          "type": "number"
+        },
+        "saving_listed_pct": {
+          "default": 20,
+          "description": "存轉職或轉生的錢時，裝備清單上的一件最多花掉身上錢的百分之幾。0＝存夠再買。",
+          "maximum": 100,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "saving_bare_pct": {
+          "default": 3,
+          "description": "存轉職或轉生的錢時，什麼都沒穿的部位最多花掉還差的錢的百分之幾。轉生要 1,285,000 Zeny，3% 大約 38,000。",
+          "maximum": 100,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "trial_pct": {
+          "default": 130,
+          "description": "進試煉前，攻擊力有現在的百分之幾的武器會先存錢買。",
+          "maximum": 1000,
+          "minimum": 100,
+          "type": "integer"
+        },
+        "trial_points": {
+          "default": 20,
+          "description": "進試煉前要換的武器和鎧甲，攻擊或防禦至少要多幾點。",
+          "maximum": 500,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "stopgap_pct": {
+          "default": 25,
+          "description": "清單上想要的那一件還買不起時，先買來頂著用的裝備最多花它價錢的百分之幾。0＝不買頂著用的。",
+          "maximum": 100,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "keep_stronger_pct": {
+          "default": 150,
+          "description": "〔微調〕手上的武器攻擊力有清單那一把的百分之幾，就繼續用手上的。",
+          "maximum": 1000,
+          "minimum": 100,
+          "type": "integer"
+        },
+        "novice_weapon_pct": {
+          "default": 5,
+          "description": "〔微調〕初心者只會用到轉職前的武器，最多花能用的錢的百分之幾。",
+          "maximum": 100,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "sell_eden_gear": {
+          "default": true,
+          "description": "true＝不會再轉生的角色，把換下來的伊甸園裝備賣掉。商店給 0 Zeny，但留著只是占背包的格子。還會轉生的角色一定留著，轉生以後要從頭穿一次；精煉過的遊戲不讓賣。false＝都留在身上。",
+          "type": "boolean"
         },
         "card_slot_points": {
           "default": 3,
@@ -490,6 +858,48 @@
           "default": 25,
           "description": "買放大鏡最多花掉可用 Zeny 的百分之幾，只寫數字。",
           "maximum": 100,
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "LightBag": {
+      "additionalProperties": false,
+      "properties": {
+        "enabled": {
+          "default": true,
+          "description": "true＝力量低、背不多的角色少帶一點補給，空位留給撿到的東西，不會一直回城。只管隨附設定裡的數量，自己在 each 寫了要帶幾個的照寫的。false＝照隨附的數量帶。",
+          "type": "boolean"
+        },
+        "own_arrows": {
+          "default": 1000,
+          "description": "手上的弓專用的箭（例如精靈弓的精靈之箭）至少帶幾支出門，其他的存倉庫。",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "own_arrows_first": {
+          "default": 2000,
+          "description": "還不知道一趟會射掉幾支時，專用的箭改帶這麼多支。打一陣子以後就照 own_arrows。",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "other_arrows": {
+          "default": 200,
+          "description": "專用的箭夠用時，別種箭每種帶幾支。專用的箭不到 own_arrows，或在專用的箭打不到怪的地圖（念屬性的怪），就照原本的數量帶。",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "fly_wings_pct": {
+          "default": 10,
+          "description": "蒼蠅翅膀最多占負重上限的百分之幾，只寫數字。寫太少會為了翅膀提早回城。用得很快時還是會多買，看 more_supplies_weight_pct。",
+          "maximum": 100,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "fly_wings_least": {
+          "default": 20,
+          "description": "不管多重，蒼蠅翅膀都可以帶到這麼多個。",
           "minimum": 0,
           "type": "integer"
         }
@@ -578,7 +988,7 @@
         },
         "leave_below_zeny": {
           "default": 0,
-          "description": "by_worth 開著時，錢多了就不撿便宜的：總共賣不到身上的錢兩萬分之一的留在地上，這個門檻最多到這裡寫的數。0＝不看身上有多少錢。",
+          "description": "by_worth 開著時，錢多了就不撿便宜的：總共賣不到身上的錢的 purse_part 分之一的留在地上，這個門檻最多到這裡寫的數。0＝不看身上有多少錢。",
           "minimum": 0,
           "type": "integer"
         },
@@ -586,6 +996,40 @@
           "default": 2000,
           "description": "〔微調〕by_worth 開著時，背包格子快用完，身上還沒有的東西要賣得到多少才撿。",
           "minimum": 0,
+          "type": "integer"
+        },
+        "go_home_for_zeny": {
+          "default": 3000,
+          "description": "背包快滿、撿不下的東西加起來賣得到這麼多，就先回城，不等到 return_weight_pct。要 by_worth 開著。",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "go_home_for_min": {
+          "default": 5,
+          "description": "撿不下的東西還要值幾分鐘的收入才回城，和 go_home_for_zeny 比，看比較多的那個。0＝只看 go_home_for_zeny。",
+          "maximum": 60,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "nearly_full_pct": {
+          "default": 75,
+          "description": "〔微調〕背包的空位用掉百分之幾以後，沒撿的東西才算進 go_home_for_zeny。",
+          "maximum": 100,
+          "minimum": 10,
+          "type": "integer"
+        },
+        "roomy_slots": {
+          "default": 50,
+          "description": "〔微調〕背包裡不到幾樣東西時，不因為格子少而挑東西。",
+          "maximum": 90,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "purse_part": {
+          "default": 20000,
+          "description": "〔微調〕leave_below_zeny 有寫時，賣不到身上的錢的幾分之一就不撿。20000 是兩萬分之一。",
+          "maximum": 1000000,
+          "minimum": 100,
           "type": "integer"
         },
         "by_worth": {
@@ -658,12 +1102,82 @@
           "minimum": 1,
           "type": "integer"
         },
+        "least_points": {
+          "default": 2,
+          "description": "只精煉防具的時候，這一趟至少要多幾點防禦才去找精煉師。武器不看這個。",
+          "maximum": 50,
+          "minimum": 0,
+          "type": "number"
+        },
+        "spare_ore": {
+          "default": 5,
+          "description": "〔微調〕會失敗的精煉，材料一次買幾個，省得來回跑。",
+          "maximum": 100,
+          "minimum": 1,
+          "type": "integer"
+        },
+        "wait_trips": {
+          "default": 4,
+          "description": "〔微調〕再存幾趟的錢就買得起更好的，便不精煉、不插卡片在身上這一件，等那一件。",
+          "maximum": 100,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "wait_hours": {
+          "default": 3,
+          "description": "〔微調〕裝備清單上同一個部位的下一件，幾小時內拿得到，就不精煉、不插卡片在身上這一件。",
+          "maximum": 100,
+          "minimum": 0,
+          "type": "number"
+        },
         "pays_back_hours": {
           "default": 10,
           "description": "〔微調〕beyond_safe 是 if_it_pays 時，多打的怪和省下的藥水要在幾小時內賺回花掉的錢，才去衝。",
           "exclusiveMinimum": 0,
           "maximum": 1000,
           "type": "number"
+        }
+      },
+      "type": "object"
+    },
+    "RouteSupplies": {
+      "additionalProperties": false,
+      "properties": {
+        "arrows": {
+          "default": 1500,
+          "description": "這張地圖只用一種彈藥時，帶幾個出門。太重的彈藥會少帶。",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "arrows_of_two": {
+          "default": 1000,
+          "description": "這張地圖用兩種彈藥時，每種帶幾個。",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "arrows_left": {
+          "default": 150,
+          "description": "彈藥剩幾個就回城補。寫得比要帶的五分之一多時，照五分之一。",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "fly_wings": {
+          "default": 60,
+          "description": "用蒼蠅翅膀找怪的地圖，帶幾個出門。",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "fly_wings_on_foot": {
+          "default": 5,
+          "description": "用走的找怪的地圖，帶幾個蒼蠅翅膀逃命。",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "healer_gemstones": {
+          "default": 10,
+          "description": "〔微調〕組隊的補師帶幾個藍色魔力礦石，復活隊友一次用一個。",
+          "minimum": 0,
+          "type": "integer"
         }
       },
       "type": "object"
@@ -686,6 +1200,13 @@
         "casts": {
           "default": 200,
           "description": "每一種帶夠放幾次技能的份量。",
+          "maximum": 2000,
+          "minimum": 1,
+          "type": "integer"
+        },
+        "buff_casts": {
+          "default": 30,
+          "description": "只有輔助技能要用的東西，帶夠放幾次的份量。輔助很久才放一次，比 casts 少。",
           "maximum": 2000,
           "minimum": 1,
           "type": "integer"
@@ -764,6 +1285,11 @@
         "take_all_below_pct": 30,
         "leave_below_zeny": 0,
         "last_slot_zeny": 2000,
+        "go_home_for_zeny": 3000,
+        "go_home_for_min": 5,
+        "nearly_full_pct": 75,
+        "roomy_slots": 50,
+        "purse_part": 20000,
         "by_worth": false
       },
       "description": "撿東西的規則。"
@@ -830,11 +1356,69 @@
         "weight_pct": 35,
         "zeny_pct": 50,
         "first_trip_pct": 20,
+        "first_trip_hp_times": 12,
+        "carry_hp_times": [
+          6,
+          60
+        ],
+        "spare_hp_times": 2.5,
+        "room_pct": [
+          50,
+          25
+        ],
+        "saving_zeny": 10000,
+        "cheap_first_above_pct": 35,
         "keep_after_death": 5,
         "eat_found": false,
-        "never_eat": []
+        "never_eat": [],
+        "eat_below_pct": 88,
+        "eat_sp_below_pct": [
+          50,
+          30
+        ],
+        "food_weight_pct": 10,
+        "food_counts_pct": 50,
+        "small_change_zeny": 500,
+        "worth_hp_pct": 50
       },
       "description": "自動選補血藥水。"
+    },
+    "light_bag": {
+      "$ref": "#/$defs/LightBag",
+      "default": {
+        "enabled": true,
+        "own_arrows": 1000,
+        "own_arrows_first": 2000,
+        "other_arrows": 200,
+        "fly_wings_pct": 10,
+        "fly_wings_least": 20
+      },
+      "description": "背不多的角色少帶一點補給。"
+    },
+    "route_supplies": {
+      "$ref": "#/$defs/RouteSupplies",
+      "default": {
+        "arrows": 1500,
+        "arrows_of_two": 1000,
+        "arrows_left": 150,
+        "fly_wings": 60,
+        "fly_wings_on_foot": 5,
+        "healer_gemstones": 10
+      },
+      "description": "用路線練功時帶多少彈藥和蒼蠅翅膀。自己在 each 寫了的照寫的。"
+    },
+    "far_arrows": {
+      "$ref": "#/$defs/FarArrows",
+      "default": {
+        "enabled": true,
+        "below": 500,
+        "buy": [
+          1000,
+          6000
+        ],
+        "money_part": 3
+      },
+      "description": "去別的城買弓專用的箭。"
     },
     "boosts": {
       "$ref": "#/$defs/Boosts",
@@ -859,6 +1443,7 @@
         "enabled": false,
         "zeny_pct": 15,
         "casts": 200,
+        "buff_casts": 30,
         "weight_pct": 4
       },
       "description": "自動買技能要用掉的東西。"
@@ -876,7 +1461,11 @@
     "craft_arrows": {
       "$ref": "#/$defs/CraftArrows",
       "default": {
-        "enabled": false
+        "enabled": false,
+        "below": 100,
+        "keep_ahead": 3000,
+        "levels_ahead": 25,
+        "least_gain_zeny": 30
       },
       "description": "用撿到的材料做箭。"
     },
@@ -887,13 +1476,36 @@
         "goals": true,
         "goal_max_hours": 4.0,
         "goal_max_hours_third": 80.0,
+        "goal_max_deaths": 3,
+        "goal_again_levels": 5,
+        "goal_again_min": 60,
+        "goal_long_hours": 4.0,
+        "goal_quicker_times": 2.0,
         "zeny_pct": 50,
         "per_trip": 1,
         "better_weapon_pct": 20,
         "better_armour_pct": 30,
+        "least_attack": 10,
+        "least_defence": 4,
         "save_for_better_pct": 50,
         "other_towns_from_level": 40,
+        "other_town_pct": 150,
+        "other_town_attack": 30,
+        "rich_times": 3,
+        "rich_pct": 120,
+        "rich_attack": 20,
         "fetch_weapon_times": 2.0,
+        "fetch_weapon_attack": 40,
+        "strong_weapon_times": 2.0,
+        "saving_pays_back_times": 4.0,
+        "saving_listed_pct": 20,
+        "saving_bare_pct": 3,
+        "trial_pct": 130,
+        "trial_points": 20,
+        "stopgap_pct": 25,
+        "keep_stronger_pct": 150,
+        "novice_weapon_pct": 5,
+        "sell_eden_gear": true,
         "card_slot_points": 3,
         "effect_points": 20
       },
@@ -905,7 +1517,13 @@
         "npc": true,
         "forge": true,
         "max_zeny": 1000000,
-        "brew": true
+        "brew": true,
+        "brew_per_trip": 200,
+        "brew_least_gain_zeny": 30,
+        "brew_tools": [
+          100,
+          300
+        ]
       },
       "description": "請 NPC 做或自己打造裝備清單上的東西，和自己做藥水。"
     },
@@ -918,6 +1536,10 @@
         "beyond_safe": "never",
         "zeny_pct": 50,
         "tries_per_trip": 20,
+        "least_points": 2.0,
+        "spare_ore": 5,
+        "wait_trips": 4,
+        "wait_hours": 3.0,
         "pays_back_hours": 10.0
       },
       "description": "自動精煉武器和防具。"
@@ -928,7 +1550,8 @@
         "enabled": false,
         "prefer": [],
         "never": [],
-        "points": 15
+        "points": 15,
+        "wait_levels": 10
       },
       "description": "自動把卡片插進裝備。"
     },
@@ -941,7 +1564,8 @@
         "potions_hp_times": [
           4,
           10
-        ]
+        ],
+        "shop_hp_times": 6
       },
       "description": "手推車。"
     },
@@ -988,15 +1612,47 @@
     },
     "clear_storage": {
       "default": false,
-      "description": "true＝倉庫裡依 each 可以賣、整疊值 1,000 Zeny 以上的東西，回城時領出來賣，一趟最多 10 種。倉庫裡的裝備和卡片不動。",
+      "description": "true＝倉庫裡依 each 可以賣、整疊值得夠多（clear_storage_zeny）的東西，回城時領出來賣。倉庫裡的裝備和卡片不動。",
       "type": "boolean"
+    },
+    "clear_storage_zeny": {
+      "default": 1000,
+      "description": "clear_storage 開著時，倉庫裡的一種東西整疊賣得到多少，才領出來賣。",
+      "minimum": 0,
+      "type": "integer"
+    },
+    "clear_storage_kinds": {
+      "default": 10,
+      "description": "從倉庫領東西出來賣時，一趟最多幾種。",
+      "maximum": 60,
+      "minimum": 1,
+      "type": "integer"
+    },
+    "leftover_pct": {
+      "default": 10,
+      "description": "〔微調〕商店不收的東西占負重上限的百分之幾以上，才為了它再去一次倉庫。",
+      "maximum": 100,
+      "minimum": 0,
+      "type": "integer"
+    },
+    "ammo_from_storage": {
+      "default": 500,
+      "description": "〔微調〕彈藥用完，倉庫裡有設定沒提到、但是能用的彈藥時，領幾個出來。",
+      "minimum": 0,
+      "type": "integer"
+    },
+    "quiver_below": {
+      "default": 100,
+      "description": "〔微調〕箭剩不到幾支時，打開下一個箭筒。",
+      "minimum": 0,
+      "type": "integer"
     },
     "more_supplies_weight_pct": {
       "default": [
         8,
-        15
+        25
       ],
-      "description": "〔微調〕彈藥和蒼蠅翅膀用得快、又沒有自己寫數量時會多買，最多占負重上限的百分之幾。寫 [彈藥, 蒼蠅翅膀]。",
+      "description": "〔微調〕彈藥和蒼蠅翅膀用得快、又沒有自己寫數量時會多買，最多占負重上限的百分之幾。寫 [彈藥, 蒼蠅翅膀]。翅膀超過 15 的部分，要背包還輕、買完仍在 resume_weight_pct 以下才買。",
       "items": {
         "maximum": 100,
         "minimum": 0,

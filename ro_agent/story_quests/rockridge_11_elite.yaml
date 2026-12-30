@@ -1,0 +1,54 @@
+# 另一位鋼鐵巡守隊的每日討伐，Base 140 起，每天一次（凌晨 4 點重來）：礦坑 1 樓的三種菁英草寇或瓦斯特，隨機一種，10 隻。
+# 經驗依抽到的不同，約 5 萬到 9.6 萬，硬幣 3 枚。要先聽過隔壁那一位的說明（12389）。
+chapter: 洛克理奇岩嶺
+kind: daily
+name: 鋼鐵巡守隊的菁英討伐
+levels: [140, 275]
+again: 12398
+script: npc/re/quests/quests_rockridge.txt
+quest_ids: [12389, 12399, 12400, 12401, 12402]
+exp: [50800, 47160]
+reward: [{item: 25250, count: 3}]
+steps:
+- when: {quest_any: [12399, 12400, 12401, 12402], hunted: true}
+  do: talk
+  npc: &post {map: harboro1, x: 357, y: 152}
+  nearest_town: harboro1
+  needs_room: &room {slots: 1, weight: 1000}
+  gives: [{item: 25250, count: 3}]
+  next: {quest: 12398}
+  source: quests_rockridge.txt:3771-3795
+- when: {quest: 12399}
+  do: gather
+  items:
+  - {kill: 3747, quest: 12399, count: 10, from: [{map: rockmi1}]}
+- when: {quest: 12400}
+  do: gather
+  items:
+  - {kill: 3748, quest: 12400, count: 10, from: [{map: rockmi1}]}
+- when: {quest: 12401}
+  do: gather
+  items:
+  - {kill: 3749, quest: 12401, count: 10, from: [{map: rockmi1}]}
+- when: {quest: 12402}
+  do: gather
+  items:
+  - {kill: 3740, quest: 12402, count: 10, from: [{map: rockmi1}]}
+- when: {no_quest: true, heard: {zh: 你不是我們的人, en: "Mm? You're not one of us. If you need a job"}}
+  do: talk
+  npc: {map: harboro1, x: 357, y: 155}
+  nearest_town: harboro1
+  needs_room: *room
+  answers:
+  - {zh: 好吧，說來聽聽。, en: "Alright, let me hear it."}
+  - {zh: 好。, en: Okay.}
+  source: quests_rockridge.txt:3491-3533
+- when: {no_quest: true}
+  do: talk
+  npc: *post
+  nearest_town: harboro1
+  needs_room: *room
+  answers:
+  - {zh: 好啊，何樂而不為？, en: "Sure, why not?"}
+  next: {quest_any: [12399, 12400, 12401, 12402]}
+  source: quests_rockridge.txt:3679-3769

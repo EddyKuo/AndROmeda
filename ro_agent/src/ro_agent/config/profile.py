@@ -11,40 +11,13 @@ from typing import Any, Protocol
 from ro_agent.config import builds, exp_quests, gear_goals, job_quests, routes
 from ro_agent.config.models import Character, Settings
 from ro_agent.config.plan_name import PlanName
+from ro_agent.config.problem import STEP_IS_GONE as STEP_IS_GONE
+from ro_agent.config.problem import ConfigError as ConfigError
+from ro_agent.config.problem import Problem as Problem
 from ro_agent.config.values import Ref
 from ro_agent.config.walk import with_number_keys
 from ro_agent.engine.types import SourceRef
 from ro_agent.rules import job_tree, status_names
-
-
-@dataclass(frozen=True, slots=True)
-class Problem:
-    message: str
-    source: SourceRef | None = None
-    # Dotted path of the setting, if there is one.
-    path: str | None = None
-
-    def __str__(self) -> str:
-        if self.source is None:
-            return self.message
-        return f"{self.source.file} 第 {self.source.line} 行第 {self.source.column} 欄：{self.message}"
-
-
-#: The path of a problem with what stands behind the plan in the name that was asked for (config.plan_name).
-STEP_IS_GONE = "step"
-
-
-class ConfigError(Exception):
-    """The files were refused. Whatever was loaded before stays in use."""
-
-    def __init__(self, problems: Sequence[Problem]) -> None:
-        self.problems = tuple(problems)
-        super().__init__("\n".join(str(p) for p in self.problems))
-
-    @property
-    def step_is_gone(self) -> bool:
-        """The plan has no such step or errand any more. Anything else is wrong with the settings themselves."""
-        return any(problem.path == STEP_IS_GONE for problem in self.problems)
 
 
 @dataclass(frozen=True, slots=True)
@@ -128,12 +101,18 @@ class LoadedProfile:
     denied: Mapping[str, SourceRef | None] = field(default_factory=dict)
     # Job id to how it spends its points, when the settings name a ``build``.
     builds: Mapping[int, builds.Build] = field(default_factory=dict)
+    # For people: what goes as the player has written it under ``styles`` and not by itself.
+    own: tuple[str, ...] = ()
     # Where to train at which level, when the settings name a ``route``.
     training: routes.Training | None = None
     # Those that teach a skill, by its name.
     skill_quests: Mapping[str, job_quests.JobQuest] = field(default_factory=dict)
     # Those of the Eden Group that are more than a hunt, by name, in the order in which they are done.
     eden_quests: Mapping[str, job_quests.JobQuest] = field(default_factory=dict)
+    # The pieces of the stories, by name, in the order in which they are done.
+    story_quests: Mapping[str, job_quests.JobQuest] = field(default_factory=dict)
+    # Those of them that the player has done himself, with all that come before them; also when they are off.
+    stories_done: frozenset[str] = frozenset()
     # Which gear the career wants, when ``items.gear`` goes by the list.
     gear_goals: gear_goals.GearGoals = field(default_factory=gear_goals.GearGoals)
     # The official quests that ``job_change`` leaves to us, by the name of the job.
@@ -157,6 +136,7 @@ class LoadedProfile:
             self.job_quests,
             self.skill_quests,
             self.eden_quests,
+            self.story_quests,
             self.exp_quests.known,
             self.gear_goals.pieces,
         )
@@ -166,7 +146,8 @@ class LoadedProfile:
 
     def is_aside(self, quest: str) -> bool:
         """Not for a job."""
-        others = (self.exp_quests.known, self.skill_quests, self.eden_quests, self.gear_goals.pieces)
+        chains = (self.eden_quests, self.story_quests)
+        others = (self.exp_quests.known, self.skill_quests, *chains, self.gear_goals.pieces)
         return any(quest in known for known in others)
 
     def where(self, *parts: str | int) -> SourceRef | None:
@@ -207,6 +188,8 @@ class LoadedProfile:
             **({"expQuests": self.exp_quests.to_data()} if self.exp_quests.known else {}),
             **({"skillQuests": [quest.data for quest in self.skill_quests.values()]} if self.skill_quests else {}),
             **({"edenQuests": [quest.data for quest in self.eden_quests.values()]} if self.eden_quests else {}),
+            **({"storyQuests": [quest.data for quest in self.story_quests.values()]} if self.story_quests else {}),
+            **({"storiesDone": sorted(self.stories_done)} if self.stories_done else {}),
             **({"gearGoals": self.gear_goals.to_data()} if self.gear_goals.careers else {}),
         }
 
@@ -231,6 +214,8 @@ class LoadedProfile:
             else exp_quests.ExpQuests(),
             skill_quests={quest.name: quest for quest in map(job_quests.from_data, data.get("skillQuests", ()))},
             eden_quests={quest.name: quest for quest in map(job_quests.from_data, data.get("edenQuests", ()))},
+            story_quests={quest.name: quest for quest in map(job_quests.from_data, data.get("storyQuests", ()))},
+            stories_done=frozenset(data.get("storiesDone", ())),
             gear_goals=gear_goals.GearGoals.from_data(data["gearGoals"])
             if "gearGoals" in data
             else gear_goals.GearGoals(),

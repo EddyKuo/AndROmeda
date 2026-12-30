@@ -1,0 +1,66 @@
+# 十個倒下的玩偶裡看五個，各拿一個核心（1000226）。
+# 關著艾蕾娜的房間由 35,142 的叛亂者放人進去。
+name: 賢者遺跡 破損的玩偶
+chapter: EP17.2 賢者遺跡
+levels: [130, 275]
+script: npc/re/quests/quests_17_2.txt
+quest_ids: [18002, 18013, 18014, 18015, 18016, 18017]
+after: 賢者遺跡 傭兵的紀錄
+exp: [1547004, 0]
+done: {quest: 18017}
+steps:
+- when: {quest: 18002}
+  do: talk
+  npc: {map: ba_maison, x: 150, y: 47}
+  nearest_town: ba_maison
+  fight_back: true
+  in_turn: true
+  retry: 12
+  also:
+  - {map: ba_maison, x: 208, y: 87}
+  - {map: ba_maison, x: 221, y: 193}
+  - {map: ba_maison, x: 314, y: 146}
+  - {map: ba_maison, x: 338, y: 267}
+  - {map: ba_maison, x: 275, y: 313}
+  - {map: ba_maison, x: 207, y: 276}
+  - {map: ba_maison, x: 131, y: 197}
+  - {map: ba_maison, x: 64, y: 187}
+  - {map: ba_maison, x: 70, y: 256}
+  needs_room: {slots: 1, weight: 5}
+  next: {quest: 18013}
+  source: "quests_17_2.txt:3345-3380"
+- when: {quest: 18013}
+  do: talk
+  npc: {name: 埃琳娜 博克巴, map: ba_maison, x: 303, y: 141}
+  nearest_town: ba_maison
+  fight_back: true
+  needs_room: {slots: 1, weight: 5}
+  resumes_s: 20
+  next: {quest: 18014}
+  source: "quests_17_2.txt:3403-3561"
+- when: {quest: 18014}
+  do: talk
+  npc: {name: 埃琳娜 博克巴, map: ba_in01, x: 20, y: 145}
+  nearest_town: ba_maison
+  resumes_s: 20
+  next: {quest: 18015}
+  source: "quests_17_2.txt:3586-3789"
+- when: {quest: 18015, has: {7110: 10, 7326: 10}}
+  do: talk
+  npc: {name: 愛魯梅納, map: ba_in01, x: 15, y: 147}
+  nearest_town: ba_maison
+  needs_room: {slots: 1, weight: 20}
+  next: {quest: 18016}
+  source: "quests_17_2.txt:3800-3888"
+- when: {quest: 18015}
+  do: gather
+  items:
+  - {item: 7110, count: 10, from: [{monster: 1154, map: in_sphinx5}]}
+  - {item: 7326, count: 10, from: [{monster: 20359, map: sp_rudus2}]}
+  source: "quests_17_2.txt:3650-3700"
+- when: {quest: 18016}
+  do: talk
+  npc: {name: 艾絲特, map: ba_in01, x: 51, y: 157}
+  nearest_town: ba_maison
+  next: {quest: 18017}
+  source: "quests_17_2.txt:3890-4007"

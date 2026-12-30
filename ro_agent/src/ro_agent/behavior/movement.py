@@ -350,6 +350,9 @@ def step_back(s: Situation, target: Assessed) -> Outcome:
     if s.sheltered:
         s.skip("拉開距離", "站在暗之障壁裡，近的打不到", s.where("combat", "kite_when_closer_than"))
         return None
+    if s.stands:
+        s.skip("拉開距離", "這裡時間不夠，HP 還夠就站著打", s.where("combat", "kite_when_closer_than"))
+        return None
     wanted = max(limit, s.config.combat.preferred_distance)
     after_us = [
         m

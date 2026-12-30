@@ -34,6 +34,8 @@ from ro_agent.engine.types import (
     StorageState,
 )
 from ro_agent.rules.bag import BUTTERFLY_WING
+from ro_agent.rules.eden_gear import EDEN_GEAR
+from ro_agent.rules.gear_fit import can_wear
 from ro_agent.rules.gear_table import GEAR
 from ro_agent.rules.job_forms import FOURTH, NORMAL, THIRD, THIRD_UPPER, UPPER, form_of
 from ro_agent.sources.mock_town import (
@@ -56,6 +58,7 @@ from ro_agent.sources.mock_town import (
 from ro_agent.sources.mock_world import Extra, MockWorld
 
 KNIFE, MAIN_GAUCHE, STILETTO, GLADIUS = 1201, 1207, 1216, 1219
+DRAGON, LOKI = 2553, 2568
 SWORD, BLADE, KATANA, BASTARD = 1101, 1107, 1116, 1154
 BOW = 1701
 ROD, WAND, STAFF, AXE = 1601, 1604, 1607, 1351
@@ -63,6 +66,7 @@ JACKET, SUIT, SUIT_1, MANTLE, CHAIN, PLATE = 2303, 2305, 2306, 2307, 2314, 2316
 GUARD, BUCKLER, SANDALS, BOOTS = 2101, 2103, 2401, 2405
 SWORDMAN, MAGE, ARCHER, MERCHANT, THIEF, KNIGHT, ASSASSIN = 1, 2, 3, 5, 6, 7, 12
 RUNE_KNIGHT, DRAGON_KNIGHT = 4060, 4252
+HUNTER, RANGER = 11, 4062
 # Both hands: from amicitia1, for level 200, and one for level 99 that is stronger.
 CLAYMORE, FORCE = 600013, 21053
 DOUBLE_ATTACK, KATAR = 48, 134
@@ -94,6 +98,8 @@ CATALOG = {
     **{15009: "伊甸園制服I", 15010: "伊甸園制服Ⅱ", 2456: "伊甸園短靴I", 2457: "伊甸園短靴 Ⅱ", 15031: "伊甸園 制服Ⅳ"},
     **{
         SUIT_1: "冒險衣1",
+        DRAGON: "龍族披風",
+        LOKI: "洛基的圍巾",
         MANTLE: "斗篷",
         CHAIN: "鎖子甲",
         PLATE: "鎧甲",
@@ -219,6 +225,54 @@ async def test_what_was_enchanted_goes_on_again() -> None:
     advanced = [set(row["keep"]) for row in chains if "高階訓練" in row["name"]]
     # The hat is not among them, and the ice cave has things to hand over as well.
     assert advanced and all(outfit.ENCHANTABLE < kept for kept in advanced)
+
+
+@pytest.mark.parametrize(
+    ("job_id", "level", "sold"),
+    [
+        # A ranger who was born anew: only what is better than the thing worn stays, and that is put on.
+        (RANGER, 133, {15009, 15010, 2456}),
+        # Before the rebirth all of it stays, for afterwards it is worn once more, and no course is given twice.
+        (HUNTER, 90, set()),
+    ],
+)
+async def test_the_old_gear_of_the_eden_group_goes_though_no_shop_pays_for_it(
+    job_id: int, level: int, sold: set[int]
+) -> None:
+    """The owner's bag: twelve pieces that no storage takes, for the shop said 0 Zeny and that passed for a refusal."""
+    found = (gear(60, 15031, True), gear(61, 15009), gear(62, 15010), gear(63, 2457, True), gear(64, 2456))
+    plan = profile(town_service={"auto_sell_whitelist": True})
+
+    def nothing_paid(world: TownWorld) -> None:
+        world_with(*found, job_id=job_id, base_level=level)(world)
+        world.pays |= dict.fromkeys((15009, 15010, 2456), 0)
+
+    town = await hunt(nothing_paid, plan)
+    assert {item_id for item_id in ids(town, ActionKind.SHOP_SELL) if item_id in EDEN_GEAR} == sold
+
+
+async def test_or_it_stays_when_the_player_says_so() -> None:
+    keeps = {"gear": {**ITEMS["gear"], "sell_eden_gear": False}}
+    plan = profile(keeps, town_service={"auto_sell_whitelist": True})
+    town = await hunt(world_with(gear(60, 15031, True), gear(61, 15009), job_id=RANGER, base_level=133), plan)
+    assert not EDEN_GEAR.intersection(ids(town, ActionKind.SHOP_SELL))
+
+
+async def test_what_a_story_gives_once_is_not_sold_unless_the_player_names_it() -> None:
+    """Seen live: the leek from Poring Village went to the first dealer, and it is never given again."""
+    # Neither is better than what is worn, which would keep it as well.
+    worn_ones = gear(60, DRAGON, True, refine=9), gear(61, SUIT, True)
+    found = world_with(*worn_ones, gear(62, DRAGON), gear(63, LOKI), gear(64, JACKET))
+    selling = {"auto_sell_whitelist": True}
+    sold = ids(await hunt(found, profile(town_service=selling)), ActionKind.SHOP_SELL)
+    assert JACKET in sold and not {DRAGON, LOKI} & {*sold}
+    named = {**ITEMS, "sell_whitelist": [CATALOG[LOKI]]}
+    assert LOKI in ids(await hunt(found, profile(named, town_service=selling)), ActionKind.SHOP_SELL)
+
+
+def test_what_the_courses_give_is_known() -> None:
+    chains = json.loads((PRESETS / "eden_quests.json").read_text("utf-8"))["quests"]
+    assert {item_id for row in chains for item_id in row["keep"] if item_id in GEAR} == EDEN_GEAR
 
 
 async def test_what_makes_armour_better() -> None:
@@ -695,11 +749,14 @@ def test_the_warper_leads_to_a_weapon_that_no_shop_at_home_has(
 
 
 @pytest.mark.parametrize(("level", "goes"), [(98, False), (99, True), (200, True)])
-def test_the_last_weapon_of_the_shops_is_worth_the_way(level: int, goes: bool) -> None:
+def test_the_last_weapon_of_the_shops_is_worth_the_way(monkeypatch: pytest.MonkeyPatch, level: int, goes: bool) -> None:
     """Seen live: a windhawk with 400,000 Zeny set out with the horn bow (100), the hunter bow (125) two towns away."""
     offer = outfitting.Offer(1, FAR, 64_000, 100, 125, True, "alberta")
-    assert outfitting._is_worth_the_way(offer, 100, 90_000, level) is goes
-    assert outfitting._is_worth_the_way(offer, 100, 192_000, level)
+    s: Any = SimpleNamespace(me=SimpleNamespace(base_level=level), profile=profile())
+    monkeypatch.setattr(outfitting, "_to_spend_on", lambda s, offer: 90_000)
+    assert outfitting._is_worth_the_way(s, offer, 100) is goes
+    monkeypatch.setattr(outfitting, "_to_spend_on", lambda s, offer: 192_000)
+    assert outfitting._is_worth_the_way(s, offer, 100)
 
 
 def test_a_weapon_that_a_monster_took_off_is_kept_and_put_on_later() -> None:
@@ -886,8 +943,8 @@ def test_what_was_seen_of_the_storage_is_forgotten_when_the_player_stops_it() ->
 def test_instruments_are_for_bards_and_whips_for_dancers() -> None:
     """Live: a clown sold the guitar he had come with, for the table knew nothing that only one sex can wear."""
     guitar, whip = GEAR[1907], GEAR[1960]
-    assert outfit.can_wear(guitar, "Bard") and not outfit.can_wear(guitar, "Dancer")
-    assert outfit.can_wear(whip, "Dancer") and not outfit.can_wear(whip, "Bard")
+    assert can_wear(guitar, "Bard") and not can_wear(guitar, "Dancer")
+    assert can_wear(whip, "Dancer") and not can_wear(whip, "Bard")
 
 
 # --- above level 99 ---------------------------------------------------------------------------------

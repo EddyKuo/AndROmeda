@@ -1,0 +1,31 @@
+# 支線，Base 150，ep17_2_main 9 以後。和露伊娜說兩次話就好，之後旁邊的科頓才會給每日任務。
+# 第三次說話會問要不要進記憶迷宮「Lost Farm」，不用進去。
+name: 賢者遺跡 失落的山谷飼養場
+chapter: EP17.2 賢者遺跡
+levels: [150, 275]
+script: npc/re/quests/quests_17_2.txt
+more_scripts: [npc/re/instances/LostFarm.txt]
+quest_ids: [8586]
+after: 賢者遺跡 故障的中繼器
+exp: [0, 0]
+opens: [飼養場的每日任務]
+steps:
+- when: {no_quest: true}
+  do: talk
+  npc: {name: 路易南, map: ba_maison, x: 311, y: 206}
+  nearest_town: ba_maison
+  fight_back: true
+  needs_room: {slots: 1, weight: 20}
+  answers:
+  - {zh: 喔。, en: Huh.}
+  - {zh: 尾巴？, en: "Tail?"}
+  next: {quest: 8586}
+  source: "LostFarm.txt:12-282"
+- when: {quest: 8586}
+  do: talk
+  npc: {name: 路易南, map: ba_maison, x: 311, y: 206}
+  nearest_town: ba_maison
+  fight_back: true
+  needs_room: {slots: 1, weight: 20}
+  next: {order: 99}
+  source: "LostFarm.txt:12-282"

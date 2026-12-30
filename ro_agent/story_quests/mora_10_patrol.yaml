@@ -1,0 +1,57 @@
+# 象象的每日討伐，Base 135 起，每天一次（凌晨 4 點重來），五種隨機抽一種，打 3 到 7 隻，3 個穆拉村硬幣。
+# 沒有 Base 經驗（腳本寫 0），Job 50 以上連 Job 經驗也沒有，做它是為了硬幣：10 個換一件裝備。
+# 冷卻（12230）從接任務那一刻算起，不是交的時候。沒做完也只能等到隔天，去哈查那裡讓他把舊的刪掉。
+# 惡魔啄木鳥（12227）只住在迷霧森林迷宮裡，抽到那一種就放著，隔天重抽。
+chapter: 穆拉
+kind: daily
+name: 象象的巡邏隊
+after: 迷霧森林的守護者
+levels: [140, 275]
+again: 12230
+script: npc/re/quests/quests_mora.txt
+quest_ids: [12225, 12226, 12227, 12228, 12229]
+exp: [0, 0]
+reward: [{item: 6380, count: 3}]
+steps:
+- when: {quest: 12230, timer: over}
+  do: talk
+  npc: &hotcha {name: 哈查, map: mora, x: 115, y: 98}
+  nearest_town: mora
+  needs_room: &room {slots: 1, weight: 1100}  # 負重剩不到 1000，他不理人
+  next: {no_quest: [12230]}
+  source: quests_mora.txt:4505-4517
+- when: {quest_any: [12225, 12226, 12228, 12229], hunted: true}
+  do: talk
+  npc: *hotcha
+  nearest_town: mora
+  needs_room: *room
+  answers:
+  - {zh: 我完成任務了。, en: I have completed a task.}
+  gives: [{item: 6380, count: 3}]
+  next: {no_quest: [12225, 12226, 12228, 12229]}
+  source: quests_mora.txt:4518-4547
+- when: {quest: 12225}
+  do: gather
+  items:
+  - {kill: 2132, quest: 12225, count: 3, from: [{map: bif_fild01, few: true}, {map: bif_fild02, few: true}]}
+- when: {quest: 12226}
+  do: gather
+  items:
+  - {kill: 2133, quest: 12226, count: 4, from: [{map: bif_fild01, few: true}, {map: bif_fild02, few: true}]}
+- when: {quest: 12228}
+  do: gather
+  items:
+  - {kill: 2136, quest: 12228, count: 6, from: [{map: bif_fild02}, {map: bif_fild01}]}
+- when: {quest: 12229}
+  do: gather
+  items:
+  - {kill: 2137, quest: 12229, count: 7, from: [{map: bif_fild01}, {map: bif_fild02}]}
+- when: {no_quest: true}
+  do: talk
+  npc: {name: 象象, map: mora, x: 133, y: 80}
+  nearest_town: mora
+  needs_room: *room
+  answers:
+  - {zh: 告訴我今天的任務。, en: "Tell me about today's task."}
+  next: {quest_any: [12225, 12226, 12227, 12228, 12229]}
+  source: quests_mora.txt:4366-4472

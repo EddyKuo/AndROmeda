@@ -61,8 +61,9 @@ RO_ONLINE_HANDLER(Online::on_zc_add_member_to_group) {
 RO_ONLINE_HANDLER(Online::on_zc_delete_member_from_group) {
     using namespace ro::protocol;
     const auto left = decode_party_left(packet);
-    chat_lines.push_back({left.name + (left.result == 1 ? " 被踢出隊伍" : " 離開隊伍"),
-                          ro::Rgba{200, 255, 200, 255}});
+    const auto told = social::party_exit(left.name, left.result);
+    chat_lines.push_back({told.line, told.gone ? ro::Rgba{200, 255, 200, 255} : ro::Rgba{255, 120, 120, 255}});
+    if (!told.gone) return; // refused: everybody is still in the party
     if (left.account_id == ticket_.login.account_id) {
         party = {};
         social.party_options = {};

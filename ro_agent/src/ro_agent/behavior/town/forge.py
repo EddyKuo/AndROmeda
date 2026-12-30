@@ -30,16 +30,8 @@ from ro_agent.rules.worth_table import PAYS
 
 # Body, shield, cloak, shoes, hat: in this order after the weapon.
 ORDER = (RIGHT_HAND, 16, LEFT_HAND, 4, 64, 256, 512, 1)
-# One point of defence is not worth the way to the smith.
-LEAST_POINTS = 2
-# So much ore is bought for tries that can fail: the dealer is a few steps from the smith.
-SPARE_ORE = 5
 # What another one costs that no shop near us has: it has to be found again.
 FOUND_AGAIN = 50_000
-# A better piece that we could pay within so many trips is waited for.
-TRIPS_AHEAD = 4
-# So is one that the list of our career has for us within so many hours.
-NEAR_H = 3.0
 
 
 @dataclass(frozen=True, slots=True)
@@ -85,16 +77,16 @@ def due(s: Situation) -> bool:
     ):
         return False
     found = plan(s, to_use(s, in_the_bag(s)), to_spend(s))
-    return bool(found.blows) and _is_worth_the_way(found)
+    return bool(found.blows) and _is_worth_the_way(s, found)
 
 
-def _is_worth_the_way(found: Plan) -> bool:
+def _is_worth_the_way(s: Situation, found: Plan) -> bool:
     points = 0.0
     for blow in found.blows:
         if GEAR[blow.item.item_id].kind:
             return True
         points += _adds(blow)
-    return points >= LEAST_POINTS
+    return points >= s.profile.settings.items.refine.least_points
 
 
 def _adds(blow: Blow) -> float:
@@ -199,7 +191,7 @@ def next_is_near(s: Situation, item: BagItem) -> bool:
         return False
     return any(
         plan.way is not None
-        and plan.hours <= NEAR_H
+        and plan.hours <= s.profile.settings.items.refine.wait_hours
         and plan.goal.slot & places_of(item)
         # What ore is fetched for is the better for each blow.
         and plan.goal.item != item.item_id
@@ -279,7 +271,7 @@ def may_break(s: Situation, item: BagItem) -> bool:
 
 
 def within_reach(s: Situation) -> int:
-    return TRIPS_AHEAD * max(1, outfitting.left_over(s))
+    return s.profile.settings.items.refine.wait_trips * max(1, outfitting.left_over(s))
 
 
 def _waits_for_a_better_one(s: Situation, item: BagItem, zeny: float, points: float, offers: list[Offer]) -> bool:
@@ -345,7 +337,7 @@ def _risky(
         yield Blow(item, at, choice)
         till.strike(choice)
         ore = choice.way.material
-        for _ in range(min(SPARE_ORE, left) - 1):
+        for _ in range(min(s.profile.settings.items.refine.spare_ore, left) - 1):
             if ore not in till.buy or till.zeny < choice.way.fee + (till.cost(ore) or 0):
                 break
             till.take(ore)

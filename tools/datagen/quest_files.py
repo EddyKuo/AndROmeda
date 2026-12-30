@@ -1,4 +1,5 @@
-"""What may be written in the files of quests (ro_agent/job_quests, eden_quests, exp_quests, skill_quests), for the builders.
+"""What may be written in the files of quests (ro_agent/job_quests, eden_quests, story_quests, exp_quests,
+skill_quests), for the builders.
 
 A builder that does not know a field leaves it out, and the quest is another one: without ``penniless`` nobody brings the
 Zeny to the bank before the rebirth. So every field is in one of two lists here: those that something reads (a builder,
@@ -40,9 +41,9 @@ class Row:
 SPOKEN = Row("zh en")
 WALK = {"npc": "npc", "answers": "answer", "inputs": "input"}
 STEP = Row(
-    "when do nearest_town retry cost order wait_s well_pct fight_back on_foot reach wear stand hint in_turn strips"
-    " stock_up passed hurry pages gear_up signs take_off away_s back light unburdened penniless arms by_hand zeny skill water"
-    " trial_data smash"
+    "when do nearest_town retry cost order wait_s well_pct fight_back on_foot reach wear stand hint in_turn nearest strips"
+    " stock_up passed hurry pages page_s resumes_s gear_up signs take_off away_s back light unburdened penniless arms by_hand zeny skill water"
+    " trial_data smash party silent weapon_level"
     # The test world.
     " takes repeat name",
     "source route unseen how trial needs on_fail never area monsters exit path fail way exit_back text ways npcs",
@@ -63,6 +64,10 @@ STEP = Row(
         "gives": "given",
         "turns": "turns",
         "tells": "spoken",
+        # Of ``do: instance``.
+        "create": "answer",
+        "enter": "answer",
+        "through": "npc",
     },
 )
 WHEN = Row(
@@ -70,16 +75,16 @@ WHEN = Row(
     " hunted sold_out",
     inside={"region": "region", "heard": "spoken"},
 )
-ANSWER = Row("zh en ask ask_en nth skill times", "note set source index with", {"by_turns": "answer"})
+ANSWER = Row("zh en ask ask_en nth skill times made", "note set source index with", {"by_turns": "answer"})
 WISHES = {"prefer": "wish"}
 
 # In every folder.
 COMMON = {
     "when": WHEN,
     "step": STEP,
-    "npc": Row("map x y name touch far elsewhere comes_out", "head unit speaker"),
+    "npc": Row("map x y name touch far elsewhere comes_out on_foot_from roams warps", "head unit speaker"),
     "answer": ANSWER,
-    "input": Row("kind value ask ask_en free own_name shown", "how"),
+    "input": Row("kind value ask ask_en free own_name shown guess in_turn", "how"),
     "told": Row("zh en order"),
     "spoken": SPOKEN,
     "next": Row(
@@ -89,11 +94,16 @@ COMMON = {
     ),
     "region": Row("map x y"),
     "room": Row("slots weight"),
-    "item": Row("item count kill quest by_hand save_up", "name note how keep", {"from": "source", "shop": "shop"}),
-    "source": Row("monster map wearing few fly chance_pct", "name amount level hp element chance_at_base55 lv"),
+    "item": Row(
+        "item count kill quest tally by_hand save_up", "name note how keep", {"from": "source", "shop": "shop"}
+    ),
+    "source": Row(
+        "monster map x y start wearing few fly also chance_pct calls_by",
+            "name amount level hp element chance_at_base55 lv"
+    ),
     "shop": Row("map x y menu town market", "price note also name way npc zeny"),
     "used": Row("item"),
-    "stop": Row("nearest_town", "route source", WALK),
+    "stop": Row("nearest_town stand pages", "route source", WALK | {"also": "npc"}),
     "bare": Row("hands weight keep bottles", inside={"kafra": "region"}),
     "chat_room": Row("name name_en map stand", "x y limit starts_with"),
     "given": Row("item count refine if", "name"),
@@ -104,6 +114,15 @@ COMMON = {
 # ``trial_data``, by its ``kind``. What they mean stands in build_agent_jobs.py, at the function of that name.
 WAIT = Row("box stand room map saves")
 WISH = Row("skill hits level against alone")
+TOUR = {
+    "act": Row(
+        "text speaks silent round strays treads picks item waits chat back order kills wait_s comes_s resumes_s near cells"
+        " carries room",
+        inside={"answers": "answer", "until": "until"},
+    ),
+    "until": Row("out at log no_log count after_s gone leaves"),
+    "answer": Row(f"{ANSWER.read} built", ANSWER.notes, ANSWER.inside),
+}
 TRIALS: dict[str, dict[str, Row]] = {
     "errand": {
         "trial": Row("kind map start out guards sees", "limit_s", {"acts": "act"}),
@@ -162,6 +181,12 @@ TRIALS: dict[str, dict[str, Row]] = {
     "seek": {
         "trial": Row("kind map box places", inside={"kill": "named"}),
         "named": Row("name_zh name_en"),
+    },
+    "tour": {"trial": Row("kind map start kills never shuns stays", inside={"acts": "act"}), **TOUR},
+    "maze": {
+        "trial": Row("kind map script start links text kills never", inside={"opens": "answer", "acts": "act"}),
+        **TOUR,
+        "act": Row(f"{TOUR['act'].read} cell", inside=TOUR["act"].inside),
     },
     "harvest": {"trial": Row("kind map box item enough want again_s stand door status leave_s")},
     "ranger": {
@@ -223,14 +248,27 @@ EDEN = {
     "step": Row(f"{STEP.read} jobs jobs_only", STEP.notes, STEP.inside),
     "answer": Row(f"{ANSWER.read} jobs jobs_only plain has built", ANSWER.notes, ANSWER.inside),
 }
+# ro_agent/story_quests: a piece of a chapter, else as a course of the Eden Group.
+STORY = EDEN | {
+    "file": Row(f"{EDEN['file'].read} chapter opens gives", EDEN["file"].notes, EDEN["file"].inside),
+}
 EXP = {
     "file": Row(
-        "family name script more_scripts way_min count npc town join door one_at_a_time hand_in_level",
+        "family name script more_scripts way_min count npc town join door one_at_a_time hand_in_level by_words"
+        " wear asks_from asks_level after fight_back",
         "job_exp_by_level",
-        {"answers": "answer", "before": "step", "each": "each", "hand_in": "hand_in", "needs_room": "room"},
+        {
+            "answers": "answer",
+            "before": "step",
+            "each": "each",
+            "hand_in": "hand_in",
+            "renew": "hand_in",
+            "needs_room": "room",
+        },
     ),
     "each": Row(
-        "map at npc level until quest again exp count way_min why_not",
+        "map at npc comes_out level until quest again exp exp_times exp_more count counts calls_by at_once way_min why_not"
+        " town after roams wait_s well_pct",
         "gives exp_late hand_in_level",
         {"answers": "answer", "items": "item", "hand_in": "hand_in", "needs_room": "room"},
     ),
@@ -244,6 +282,7 @@ FOLDERS = {
         ("job", JOB),
         ("part", PART),
         ("eden", EDEN),
+        ("story", STORY),
         ("exp", EXP),
         ("skill", SKILL),
         ("craft", CRAFT),

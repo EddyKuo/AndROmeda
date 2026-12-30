@@ -201,6 +201,8 @@
 | 285 | [RO Agent 1.0.0 完成總結](2-dev/28-agent-testing/285-agent-1-0-summary.md) |
 | 286 | [RO Agent 1.0.0 改動清單：client、server、agent](2-dev/28-agent-testing/286-agent-1-0-changes.md) |
 | 287 | [全職業腳本：從初心者到四轉](2-dev/28-agent-testing/287-full-career-scripts.md) |
+| 288 | [twRO 任務：分工、檔案格式、完成標準](2-dev/28-agent-testing/288-twro-quests-round.md) |
+| 289 | [寫和測劇情任務的經驗](2-dev/28-agent-testing/289-story-quest-lessons.md) |
 
 ### 3 功能說明
 
@@ -214,7 +216,7 @@
 | 316 | [地圖環境音與 RSM2 貼圖捲動](3-features/31-render/316-ambient-uv.md) |
 | 317 | [天氣開關（設定視窗）](3-features/31-render/317-weather-switch.md) |
 | 318 | [Granny 2（`.gr2`）模型：讀取、姿勢、動畫與繪製](3-features/31-render/318-gr2.md) |
-| 319 | [坐騎身體：職業坐騎、通用坐騎與服裝](3-features/31-render/319-mount-bodies.md) |
+| 319 | [坐騎身體：職業坐騎、通用坐騎與服裝，還有鷹與狼](3-features/31-render/319-mount-bodies.md) |
 
 **32 skills**
 
@@ -228,6 +230,7 @@
 | 326 | [技能說明：還沒學的技能與快捷列上的技能](3-features/32-skills/326-skill-description.md) |
 | 327 | [冷卻扇形：技能與物品圖示上的冷卻效果](3-features/32-skills/327-cooldown-fan.md) |
 | 328 | [喝藥水的特效與打死魔物後的血條](3-features/32-skills/328-item-use-effects.md) |
+| 329 | [傷害數字](3-features/32-skills/329-damage-numbers.md) |
 
 **33 ui**
 
@@ -291,6 +294,8 @@
 | 504 | [各職業的配點與技能](5-research/504-builds-by-job.md) |
 | 505 | [RO 仙境傳說 3（Ragnarok 3）的遊戲機制](5-research/505-ragnarok-3-mechanics.md) |
 | 506 | [100 到 200 級穿什麼](5-research/506-gear-100-200.md) |
+| 507 | [twRO 任務清單（伊甸園以外）](5-research/507-twro-quest-list.md) |
+| 508 | [RO Agent 共用任務、練功與打寶設定](5-research/508-agent-shared-policies.md) |
 
 **51 foundations**
 

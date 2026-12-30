@@ -17,14 +17,10 @@ from ro_agent.rules.conditions import percent
 from ro_agent.rules.food import MEALS, SP_ZENY, SP_ZENY_BY_HAND, Eater, price_of_hp
 from ro_agent.rules.food_table import FOODS as FOODS
 from ro_agent.rules.names import id_of, is_any
-from ro_agent.rules.potions import ENOUGH, KINDS
+from ro_agent.rules.potions import KINDS
 from ro_agent.rules.resources import item_key
 
 SP_RECOVERY = 9  # MG_SRECOVERY, 禪心
-# Below this share of HP; potions wait until 70 % and less. On a trip what fits in is eaten: less to carry about.
-HUNGRY = 0.88
-# Below this share of SP: who fights with magic, and who can strike by hand as well.
-THIRSTY, THIRSTY_BY_HAND = 0.5, 0.3
 # So much of what it heals must have room in the gap.
 FITS = 0.8
 # With somebody at us and less than this share of HP the strongest that there is goes first.
@@ -33,10 +29,8 @@ PRESSED = 0.45
 IN_NEED = 0.5
 # Between two bites, as with potions (RecoveryItem.cooldown_sec). With the answer of the server one takes so long.
 AGAIN_MS, BITE_MS = 500, 600
-# No more of it is carried than this share of the weight, nor more than so many times the whole HP and SP.
-CARRY_PCT, ENOUGH_SP = 10, 5
-# Potions are half of the supply at the least: food is weak, and does not help against hard blows.
-HALF = 0.5
+# No more of it is carried than so many times the whole HP and SP.
+ENOUGH_SP = 5
 CRITICAL = 0.25
 
 
@@ -118,8 +112,9 @@ def to_keep(s: Situation) -> dict[int, int]:
     ids = {b.item_id for b in s.frame.bag if b.amount > 0 and b.item_id in MEALS}
     if not ids or (eater := _eater(s)) is None or not s.me.max_weight:
         return {}
-    room = s.me.max_weight * CARRY_PCT // 100
-    hp, sp = float(ENOUGH * eater.who.max_hp), float(ENOUGH_SP * eater.max_sp)
+    rule = s.profile.settings.items.potions
+    room = s.me.max_weight * rule.food_weight_pct // 100
+    hp, sp = float(rule.first_trip_hp_times * eater.who.max_hp), float(ENOUGH_SP * eater.max_sp)
     kept: dict[int, int] = {}
     ours = [i for i in ids if is_free(s, i) and _is_food(s, eater, i)]
     for i in sorted(ours, key=lambda i: (-_lightness(eater, i), i)):
@@ -147,7 +142,9 @@ def holds(s: Situation, wanted: float) -> float:
     kept = to_keep(s)
     if not kept or (eater := _eater(s)) is None:
         return 0.0
-    return min(HALF * wanted, sum(eater.hp(i) * amount for i, amount in kept.items()))
+    # Food is weak, and does not help against hard blows.
+    part = s.profile.settings.items.potions.food_counts_pct / 100
+    return min(part * wanted, sum(eater.hp(i) * amount for i, amount in kept.items()))
 
 
 def is_loot(s: Situation, item: BagItem) -> bool:
@@ -160,7 +157,8 @@ def is_wanted(s: Situation, item_id: int) -> bool:
     if item_id not in MEALS or not is_ours(s, item_id):
         return False
     held = sum(MEALS[i].weight * amount for i, amount in to_keep(s).items())
-    return held + MEALS[item_id].weight <= (s.me.max_weight or 0) * CARRY_PCT // 100
+    share = s.profile.settings.items.potions.food_weight_pct
+    return held + MEALS[item_id].weight <= (s.me.max_weight or 0) * share // 100
 
 
 def is_at_hand(s: Situation) -> bool:
@@ -181,12 +179,13 @@ def next_meal(s: Situation) -> Meal | None:
     free = [i for i in stacks if is_free(s, i) and s.memory.why_suspended(item_key(i)) is None]
     food = [i for i in free if _is_food(s, eater, i)]
     bottles = [i for i in KINDS if count(s.frame.bag, i) and KINDS[i].level <= eater.who.level]
-    pressed = bool(s.on_us) and hp < PRESSED * max_hp
+    pressed, rule = bool(s.on_us) and hp < PRESSED * max_hp, s.profile.settings.items.potions
     item_id = None
     if not bottles and s.on_us and hp < IN_NEED * max_hp:
         # Whatever a shop would pay for it.
         item_id = max((i for i in free if eater.can_use(i) and eater.hp(i)), key=eater.hp, default=None)
-    elif hp < (1.0 if s.memory.town.trip is not None else HUNGRY) * max_hp:
+    elif hp * 100 < (100 if s.memory.town.trip is not None else rule.eat_below_pct) * max_hp:
+        # On a trip what fits in is eaten: less to carry about.
         # More than what the blows of the last seconds take away in the time of one bite.
         lost = sum(amount for _, amount in s.memory.hits) * BITE_MS / HIT_MEMORY_MS if bottles and s.on_us else 0.0
         strongest = max((eater.who.gets(i) for i in bottles), default=0.0) if pressed else 0.0
@@ -197,8 +196,9 @@ def next_meal(s: Situation) -> Meal | None:
     if item_id is not None:
         why = f"HP {percent(hp, max_hp)}，先吃撿到的"
         return Meal(True, False, _bite(s, stacks[item_id], why, critical=hp < CRITICAL * max_hp))
-    sp, share = s.me.sp, THIRSTY if eater.sp_zeny == SP_ZENY else THIRSTY_BY_HAND
-    if pressed or sp is None or not eater.max_sp or sp >= share * eater.max_sp:
+    # Who fights with magic, and who can strike by hand as well.
+    sp, share = s.me.sp, rule.eat_sp_below_pct[0 if eater.sp_zeny == SP_ZENY else 1]
+    if pressed or sp is None or not eater.max_sp or sp * 100 >= share * eater.max_sp:
         return None
     fits = [i for i in food if eater.sp(i) and FITS * eater.sp(i) <= eater.max_sp - sp]
     item_id = min(fits, key=lambda i: (eater.sp(i) / max(1, MEALS[i].weight), i), default=None)

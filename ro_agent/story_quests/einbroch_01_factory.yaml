@@ -1,0 +1,108 @@
+# 「艾音布羅克工廠調查」：替工廠的廠長羅武檢查六台機器，再去城裡問工廠主人利茨堡。全部是走路和對話，十分鐘內。
+# 這一段沒有獎勵，但是「詛咒的遺言」裡的老人要工廠查過才肯說下去。最後廠長還要 20 條軟管、
+# 10 顆螺絲、10 片舊鐵板，只換 29,067 Base 經驗，這裡不做。任務 8031 會留在任務視窗裡。
+name: 艾音布羅克工廠調查
+chapter: 艾音布羅克
+levels: [70, 130]
+opens: 「詛咒的遺言」的後半段
+script: npc/quests/quests_ein.txt
+quest_ids: [8017, 8018, 8019, 8020, 8021, 8022, 8023, 8024, 8025, 8026, 8027, 8028, 8029, 8030, 8031]
+exp: [0, 0]
+reward: []
+done: {quest: 8031}
+finished:
+- {zh: 可是我們根本不可能, en: "But there's no way"}
+steps:
+- when: {no_quest: true}
+  do: talk
+  npc: {map: ein_in01, x: 67, y: 242}
+  nearest_town: einbroch
+  answers:
+  - {zh: 你們人手不足？, en: "You're understaffed?"}
+  - {zh: 我可以幫你。, en: I can help you.}
+  next: {quest: 8017}
+  source: quests_ein.txt:3972-4055
+- when: {quest: 8017}
+  do: talk
+  npc: {map: ein_in01, x: 49, y: 232}
+  nearest_town: einbroch
+  next: {quest: 8018}
+  source: quests_ein.txt:4077-4091
+- when: {quest: 8018}
+  do: talk
+  npc: {map: ein_in01, x: 67, y: 242}
+  nearest_town: einbroch
+  next: {quest: 8019}
+  source: quests_ein.txt:3933-3960
+- when: {quest: 8019}
+  do: talk
+  npc: {map: ein_in01, x: 108, y: 217}
+  nearest_town: einbroch
+  next: {quest: 8020}
+  source: quests_ein.txt:4093-4107
+- when: {quest: 8020}
+  do: talk
+  npc: {map: ein_in01, x: 67, y: 242}
+  nearest_town: einbroch
+  next: {quest: 8021}
+  source: quests_ein.txt:3871-3910
+- when: {quest: 8021}
+  do: talk
+  npc: {map: ein_in01, x: 62, y: 258}
+  nearest_town: einbroch
+  next: {quest: 8022}
+  source: quests_ein.txt:4110-4124
+- when: {quest: 8022}
+  do: talk
+  npc: {map: ein_in01, x: 67, y: 242}
+  nearest_town: einbroch
+  next: {quest: 8023}
+  source: quests_ein.txt:3822-3860
+- when: {quest: 8023}
+  do: talk
+  npc: {map: ein_in01, x: 46, y: 197}
+  nearest_town: einbroch
+  next: {quest: 8024}
+  source: quests_ein.txt:4127-4141
+- when: {quest: 8024}
+  do: talk
+  npc: {map: ein_in01, x: 67, y: 242}
+  nearest_town: einbroch
+  next: {quest: 8025}
+  source: quests_ein.txt:3770-3805
+- when: {quest: 8025}
+  do: talk
+  npc: {map: ein_in01, x: 100, y: 266}
+  nearest_town: einbroch
+  next: {quest: 8026}
+  source: quests_ein.txt:4143-4157
+- when: {quest: 8026}
+  do: talk
+  npc: {map: ein_in01, x: 67, y: 242}
+  nearest_town: einbroch
+  next: {quest: 8027}
+  source: quests_ein.txt:3717-3754
+- when: {quest: 8027}
+  do: talk
+  npc: {map: ein_in01, x: 95, y: 239}
+  nearest_town: einbroch
+  next: {quest: 8028}
+  source: quests_ein.txt:4160-4174
+- when: {quest: 8028}
+  do: talk
+  npc: {map: ein_in01, x: 67, y: 242}
+  nearest_town: einbroch
+  next: {quest: 8029}
+  source: quests_ein.txt:3669-3700
+- when: {quest: 8029}
+  do: talk
+  npc: {map: einbroch, x: 132, y: 84}
+  nearest_town: einbroch
+  next: {quest: 8030}
+  source: quests_ein.txt:3372-3397
+- when: {quest: 8030}
+  do: talk
+  npc: {map: ein_in01, x: 67, y: 242}
+  nearest_town: einbroch
+  next: {quest: 8031, order: 99}
+  source: quests_ein.txt:3611-3654

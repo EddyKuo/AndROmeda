@@ -1,0 +1,21 @@
+# 理查家的波要人參加戰士修練，答應他以後，門口的管家每天給一次「打 50 隻某一族的怪」（exp_quests/richard.yaml）。
+# 5403 會留在任務視窗，直到第一次修練完成。
+name: 理查家的戰士修練
+chapter: EP16.1 七王
+levels: [140, 275]
+script: npc/re/quests/quests_16_1.txt
+done: {quest: 5403}
+quest_ids: [5403]
+after: 王宮的請帖
+opens: 理查家的戰士修練（每日）
+exp: [0, 0]
+reward: []
+steps:
+- when: {no_quest: true}
+  do: talk
+  npc: {name: 包理查, map: prt_cas_q, x: 93, y: 74}
+  nearest_town: prontera
+  answers:
+  - {zh: 我試試看。, en: "I'll try."}
+  next: {quest: 5403}
+  source: quests_16_1.txt:8864-9057

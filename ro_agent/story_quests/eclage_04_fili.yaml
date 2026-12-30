@@ -1,0 +1,202 @@
+# 比利的花田和冒險家：傳話給花田裡的四個守護精靈 → 確認塔裡三個冒險家平安 → 照顧 3 樓的紐奧茲（送肉和橡實、趕走惡靈之霧、收集書籤）。
+# 五次各 30 萬／30 萬和 1 個史波浪壯麗硬幣，一共 150 萬／150 萬。做完以後每天可以重複五個同樣的跑腿（eclage_12 到 15、exp_quests/eclage.yaml）。
+# ep14_2_nines 是伺服器的變數：0 → 1 → 2（花田）→ 3（冒險家）→ 4（食物）→ 5（灰塵）→ 6（做完）。3、4、5 的時候任務視窗是空的，用 order 記住。
+# 羅希和銀青各有三個位置，說過話就換到下一個，走過去自己會開口，不用點。
+chapter: 埃克拉珠
+name: 比利的花田和冒險家
+after: 埃克拉珠的斷橋
+opens: 比利和紐奧茲的每日任務，每個 30 萬／30 萬和 1 個史波浪壯麗硬幣
+levels: [120, 275]
+script: npc/re/quests/quests_eclage.txt
+quest_ids: [13050, 13051, 13052, 13053, 13054, 13055, 13056, 13057, 13058, 13061, 13063, 13065]
+exp: [1500000, 1500000]
+reward: [{item: 6081, count: 5}]
+never_sell: [6558, 6560]
+finished:
+- {zh: 一直都這麼美, en: "It's always so beautiful with flowers blooming everywhere."}
+steps:
+- when: {quest: 13065, has: &marks {6560: 20}}
+  do: talk
+  fight_back: true
+  npc: &oz {name: 紐奧茲, map: ecl_tdun03, x: 68, y: 80}
+  nearest_town: ecl_tdun03
+  answers:
+  - {zh: 我覺得寫得很棒。, en: "I think it's excellent."}
+  takes: [{item: 6560, count: 20}]
+  next: {no_quest: true, order: 99}
+  source: quests_eclage.txt:11747-11796
+- when: {quest: 13065}
+  do: gather
+  items:
+  - item: 6560  # 楓葉書籤
+    count: 20
+    from:
+    - {monster: 2366, map: ecl_tdun03, amount: 15, chance_pct: 12.5}
+    - {monster: 2366, map: ecl_tdun02, amount: 15, chance_pct: 12.5}
+  next: {has: *marks}
+  source: mob_db.yml 2366
+- when: {quest: 13063, hunted: true}
+  do: talk
+  fight_back: true
+  npc: *oz
+  nearest_town: ecl_tdun03
+  answers:
+  - {zh: 這附近魔物掉的戰利品, en: Loots from local monsters}
+  next: {no_quest: true, order: 5}
+  source: quests_eclage.txt:11818-11881
+- when: {quest: 13063}
+  do: gather
+  items:
+  - {kill: 2365, quest: 13063, count: 20, from: [{map: ecl_tdun02}, {map: ecl_tdun01}]}
+  next: {hunted: true}
+  source: quest_db.yml 13063
+- when: {quest: 13061, has: &food {517: 10, 6558: 10}}
+  do: talk
+  fight_back: true
+  npc: *oz
+  nearest_town: ecl_tdun03
+  answers:
+  - {zh: 出了什麼問題嗎？, en: "Is there a problem?"}
+  takes: [{item: 517, count: 10}, {item: 6558, count: 10}]
+  next: {no_quest: true, order: 4}
+  source: quests_eclage.txt:11906-11946
+- when: {quest: 13061}
+  do: gather
+  items:
+  - {item: 517, count: 10, from: [], shop: {map: prontera, x: 64, y: 125}}  # 肉。比利會給 10 個，吃掉了才要買
+  - item: 6558  # 橡實堆
+    count: 10
+    from:
+    - {monster: 2364, map: ecl_fild01, amount: 73, chance_pct: 30}
+  next: {has: *food}
+  source: mob_db.yml 2364、npc/merchants/shops.txt:245
+- when: {no_quest: true, order: [3, 4, 5]}
+  do: talk
+  fight_back: true
+  npc: *oz
+  nearest_town: ecl_tdun03
+  answers:
+  - {zh: 我從比利那裡帶了些肉來！, en: "I brought some meat from Fili!"}
+  - {zh: 我什麼都沒看到。, en: "I don't see anything."}
+  - {zh: 我覺得那只是你的錯覺！, en: "I think it's just your imagination!"}
+  next: {quest_any: [13061, 13063, 13065]}
+  source: quests_eclage.txt:11805-11816,11886-11904,11951-11968
+# 三個冒險家
+- when: {quest: 13056}
+  do: talk
+  fight_back: true
+  in_turn: true
+  retry: 6
+  npc: {name: 羅希, map: ecl_tdun02, x: 99, y: 63, touch: true}
+  also:
+  - {name: 羅希, map: ecl_tdun02, x: 84, y: 21, touch: true}
+  - {name: 羅希, map: ecl_tdun02, x: 22, y: 36, touch: true}
+  nearest_town: ecl_tdun02
+  answers:
+  - {zh: 說明狀況, en: Explain the situation}
+  next: {quest_done: 13056}
+  source: quests_eclage.txt:11371-11426
+- when: {quest: 13058}
+  do: talk
+  fight_back: true
+  npc: *oz
+  nearest_town: ecl_tdun03
+  answers:
+  - {zh: 我來看看你還好不好。, en: "I'm here to see if you're doing okay."}
+  next: {quest_done: 13058}
+  source: quests_eclage.txt:11970-11988
+- when: {quest: 13057}
+  do: talk
+  fight_back: true
+  in_turn: true
+  retry: 6
+  npc: {name: 銀青, map: ecl_tdun01, x: 11, y: 62, touch: true}
+  also:
+  - {name: 銀青, map: ecl_tdun01, x: 51, y: 103, touch: true}
+  - {name: 銀青, map: ecl_tdun01, x: 98, y: 47, touch: true}
+  nearest_town: ecl_tdun01
+  answers:
+  - {zh: 什麼意思？我沒有插隊！, en: "What do you mean? I didn't cut in!"}
+  - {zh: 說明狀況, en: Explain the situation}
+  - {zh: 冒險王？, en: "King of adventurers?"}
+  - {zh: 不用了，小朋友。, en: "Never mind, young boy."}
+  next: {quest_done: 13057}
+  source: quests_eclage.txt:11428-11500
+- when: {quest: 13055}
+  do: talk
+  fight_back: true
+  npc: &fili {name: 比利, map: ecl_fild01, x: 190, y: 93}
+  nearest_town: ecl_fild01
+  needs_room: {slots: 2, weight: 200}
+  answers:
+  - {zh: 3樓的冒險家快餓死了！, en: "The adventurer on the third floor is starving!"}
+  gives: [{item: 517, count: 10}]
+  next: {no_quest: true, order: 3}
+  source: quests_eclage.txt:11048-11080
+# 花田的四個守護精靈
+- when: {quest: 13054}
+  do: talk
+  fight_back: true
+  npc: {name: 可愛的守護精靈, map: ecl_fild01, x: 237, y: 181}
+  nearest_town: ecl_fild01
+  answers:
+  - {zh: 我是受比利之託來的。, en: "I'm here at Fili's request."}
+  - {zh: 不，我是冒險家, en: "No, I'm an adventurer"}
+  - {zh: 那你又是做什麼的？, en: "Well, what do you do then?"}
+  next: {quest_done: 13054}
+  source: quests_eclage.txt:11305-11362
+- when: {quest: 13051}
+  do: talk
+  fight_back: true
+  npc: {name: 唱歌的守護精靈, map: ecl_fild01, x: 222, y: 290}
+  nearest_town: ecl_fild01
+  next: {quest_done: 13051}
+  source: quests_eclage.txt:11194-11225
+- when: {quest: 13052}
+  do: talk
+  fight_back: true
+  npc: {name: 澆水的守護精靈, map: ecl_fild01, x: 83, y: 263}
+  nearest_town: ecl_fild01
+  next: {quest_done: 13052}
+  source: quests_eclage.txt:11228-11256
+- when: {quest: 13053}
+  do: talk
+  fight_back: true
+  npc: {name: 跳舞的守護精靈, map: ecl_fild01, x: 163, y: 196}
+  nearest_town: ecl_fild01
+  answers:
+  - {zh: 所以，跳舞到底對大地有什麼幫助……？, en: "So, how does dancing help the earth exactly...?"}
+  next: {quest_done: 13053}
+  source: quests_eclage.txt:11259-11302
+- when: {quest: 13050}
+  do: talk
+  fight_back: true
+  npc: *fili
+  nearest_town: ecl_fild01
+  needs_room: &room {slots: 1, weight: 10}
+  next: {no_quest: true, order: 2}
+  source: quests_eclage.txt:11124-11144
+- when: {no_quest: true, order: 2}
+  do: talk
+  fight_back: true
+  npc: *fili
+  nearest_town: ecl_fild01
+  answers: &both
+  - {zh: 交給我吧！我也是冒險家！, en: "I'll do it! I'm an adventurer, too!"}
+  - {zh: 你那個「昂」的聲音是怎麼回事？, en: "What's up with that 'ahng' sound you make?"}
+  - {zh: 看看是什麼樣的工作。, en: See what kind of work it is.}
+  next: {quest: 13055}
+  source: quests_eclage.txt:11081-11114
+# 第一次他只說花田沒精神，再說一次才派工作
+- when: {no_quest: true, order: 0}
+  do: talk
+  fight_back: true
+  retry: 3
+  npc: *fili
+  nearest_town: ecl_fild01
+  answers: *both
+  told:
+  - {zh: 你看到這裡的高塔了嗎？, en: "Do you see the tower here?", order: 2}
+  - {zh: 一直都這麼美, en: "It's always so beautiful with flowers blooming everywhere.", order: 3}
+  next: {quest: 13050}
+  source: quests_eclage.txt:11144-11190

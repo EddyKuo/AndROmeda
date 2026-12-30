@@ -14,8 +14,6 @@ from ro_agent.rules.arrow_table import ARROWS, CRAFTS
 ERRAND = "arrows"
 KIND = "arrow"
 LABEL = "製作箭矢"
-# With fewer loose arrows than this some are made between two fights.
-LOW = 100
 
 
 def due(s: Situation) -> bool:
@@ -42,7 +40,8 @@ def in_the_field(s: Situation) -> Outcome:
     ours = arrows.shot(s)
     loose = sum(count(s.frame.bag, item_id) for item_id in ours)
     makes = goods.arrow_plan(s).makes
-    if not any(item_id in makes and count(s.frame.bag, item_id) < LOW for item_id in ours):
+    low = s.profile.settings.items.craft_arrows.below
+    if not any(item_id in makes and count(s.frame.bag, item_id) < low for item_id in ours):
         return None
     if loose and (s.attackers or s.me.attack_target is not None):
         return None

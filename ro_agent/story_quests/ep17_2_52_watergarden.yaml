@@ -1,0 +1,98 @@
+# 每天進一次水上花園，兩個任務一起做：打倒席瓦帕皮利亞（16431），找失蹤的園丁拿餅乾（16435）。各 800,000／500,000 和 4 張代幣。
+# 一天只能進一次，普通和困難算在一起（16439，隔天 04:00）。困難的「狩獵格蘭帕皮利亞」（16433）沒有寫。
+name: 水上花園的帕皮利亞和園丁
+chapter: EP17.2 賢者遺跡
+levels: [130, 275]
+script: npc/re/quests/quests_17_2.txt
+more_scripts: [npc/re/instances/WaterGarden.txt]
+quest_ids: [16431, 16435]
+after: 賢者遺跡 水上花園的解毒劑
+exp: [1600000, 1000000]
+kind: daily
+again: 16439
+reward: [{item: 1000103, count: 8}]
+steps:
+- when: {quest: 16431, hunted: true, not_map: 1@ghg}
+  do: talk
+  npc: {name: 賽修, map: ba_maison, x: 239, y: 47}
+  nearest_town: ba_maison
+  fight_back: true
+  needs_room: {slots: 1, weight: 4}
+  answers:
+  - {zh: 狩獵席瓦帕皮利亞, en: Silva Papilla Hunt}
+  next: {order: 3}
+  source: "quests_17_2.txt:10047-10606"
+- when: {quest: 16435, has: {1000099: 1}, not_map: 1@ghg}
+  do: talk
+  npc: {name: 賽修, map: ba_maison, x: 239, y: 47}
+  nearest_town: ba_maison
+  fight_back: true
+  needs_room: {slots: 1, weight: 4}
+  answers:
+  - {zh: 失蹤的園丁, en: Missing Gardener}
+  - {zh: 交出收到的餅乾。, en: Hand over the cookies you received.}
+  next: {order: 99}
+  source: "quests_17_2.txt:10047-10606"
+- when: {quest: 16431, map: 1@ghg}
+  do: trial
+  trial: 水上花園
+  trial_data:
+    kind: maze
+    map: 1@ghg
+    script: npc/re/instances/WaterGarden.txt
+    start: [64, 69]
+    links: [[75, 69, 208, 57], [343, 184, 345, 235]]
+    text: 到下一區
+    opens: []
+    kills: [20622, 20665, 20667, 20669, 20671, 20674, 20677]
+    acts:
+    # 說完話，場上的人每 24 秒被隨機丟到這一區的八個地方之一。打到剩一隻，往下一區的門才開。
+    - {text: 和第一區的園丁說話, speaks: [[216, 58]]}
+    - {text: 清掉第一區的怪, round: [[240, 54], [257, 66], [253, 90], [240, 80], [227, 92]]}
+    - {text: 和第二區的園丁說話, speaks: [[316, 69]]}
+    - {text: 清掉第二區的怪, round: [[330, 72], [340, 82], [327, 86]]}
+    # 踩過這裡，出口的園丁才肯開門。
+    - {text: 走進玫瑰園, treads: [341, 143], near: 1}
+    # 九個地方，走到才冒出三隻。
+    - {text: 清掉玫瑰園的怪, round: [[315, 149], [295, 149], [275, 149], [255, 149], [231, 162], [255, 173], [275, 173], [295, 173], [315, 173]]}
+    # 他先跑 5 秒的進度條才說話，說完人就不見。傳點隨機送到第四區的四個地方之一。
+    - {text: 請園丁開門, speaks: [[344, 173]], until: {gone: [[344, 173]]}, wait_s: 10}
+    - {text: 打倒第四區的兩隻帕皮利亞, round: [[278, 241], [278, 301]], kills: [20671, 20674]}
+    # 四個地方只有一個有人。她給餅乾（1000099）。
+    - {text: 找失蹤的園丁, speaks: [[346, 248], [334, 272], [334, 310], [288, 272]], silent: true, wait_s: 3}
+    - {text: 請園丁叫出席瓦帕皮利亞, speaks: [[186, 287]], until: {gone: [[186, 287]]}}
+    # 20667，HP 7,375,012。每 33 秒左右把人拉到中間，扣掉一半 HP，再丟到角落。
+    - {text: 打倒席瓦帕皮利亞, round: [[180, 288]], kills: [20667], wait_s: 10, until: {out: [[187, 287]]}}
+    - {text: 請園丁送自己出去, speaks: [[187, 287]], until: {leaves: true}}
+  next: {map: ba_maison}
+  source: "WaterGarden.txt:134-1029"
+- when: {quest: 16435, not_map: 1@ghg}
+  do: instance
+  npc: {name: 哈洛德, map: ba_maison, x: 238, y: 44}
+  nearest_town: ba_maison
+  create: [{zh: 建立水上花園, en: Create Water Garden}]
+  enter: [{zh: 花園入口, en: Garden Entrance}, {zh: 進入水上花園, en: Enter Water Garden}]
+  next: {map: 1@ghg}
+  source: "WaterGarden.txt:14-132"
+- when: {quest: 16431, not_map: 1@ghg}
+  do: talk
+  npc: {name: 賽修, map: ba_maison, x: 239, y: 47}
+  nearest_town: ba_maison
+  fight_back: true
+  needs_room: {slots: 1, weight: 4}
+  answers:
+  - {zh: 失蹤的園丁, en: Missing Gardener}
+  - {zh: 我去幫你確認。, en: "I'll go and check for you."}
+  next: {quest: 16435}
+  source: "quests_17_2.txt:10047-10606"
+- when: {no_quest: true}
+  do: talk
+  npc: {name: 賽修, map: ba_maison, x: 239, y: 47}
+  nearest_town: ba_maison
+  fight_back: true
+  needs_room: {slots: 1, weight: 4}
+  answers:
+  - {zh: 狩獵席瓦帕皮利亞, en: Silva Papilla Hunt}
+  - {zh: 我來幫你。, en: "I'll help you."}
+  next: {quest: 16431}
+  source: "quests_17_2.txt:10047-10606"

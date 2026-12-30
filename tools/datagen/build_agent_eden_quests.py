@@ -19,7 +19,7 @@ from pathlib import Path
 from typing import Any
 
 import yaml
-from build_agent_jobs import Job, Sources, generate
+from build_agent_jobs import Job, Sources, by_turns, generate
 from build_agent_routes import PRESETS
 from quest_files import strange, unknown_jobs, who_fits, with_job
 
@@ -41,6 +41,9 @@ ORDER = ("token", "gear", "lesson", "story", "daily", "craft")
 class Course(Job):
     """One file."""
 
+    family = "eden"
+    kinds = ORDER
+
     def __init__(self, sources: Sources, data: dict[str, Any], kind: str, group: str = "") -> None:
         super().__init__(sources, data)
         self.kind, self.group = data.get("kind", kind), group
@@ -57,6 +60,11 @@ class Course(Job):
         fits, no_jobs = who_fits([d, *rows])
         self.wrong += no_jobs
         done = d.get("done") or {}
+        logged = done.get("quest", [])
+        logged = logged if isinstance(logged, list) else [logged]
+        for quest in logged:
+            if quest not in self.src.quests:
+                self.bad(f"done: no quest {quest}")
         least, most = d["levels"]
         chain = {
             "kind": self.kind,
@@ -66,24 +74,24 @@ class Course(Job):
             "finished": self.finished(),
             "proof": sorted(done.get("has", {})),
             "gifts": self.gifts(),
-            "logged": [done["quest"]] if "quest" in done else [],
+            "logged": logged,
             "carded": done.get("carded", []),
             "needs": sorted((d.get("needs") or {}).items()),
             "group": self.group,
-            "after": d.get("after", ""),
+            "after": names_in(d.get("after")),
             "brings": self.brings(),
         }
         if again := d.get("again"):
             if again not in self.src.timed:
                 self.bad(f"{again} is not the time to wait")
-        if self.kind not in ORDER:
+        if self.kind not in self.kinds:
             self.bad(f"no kind {self.kind}")
         goes_on = self.kind in ("daily", "craft") or (self.kind == "token" and again)
-        if not goes_on and not any(chain[k] for k in ("finished", "proof", "logged")):
+        if not goes_on and not any(chain[k] for k in ("finished", "proof", "logged")) and not self.tells(steps):
             self.bad("nothing shows that it is over")
         return {
-            "job": f"eden:{d['name']}",
-            "family": "eden",
+            "job": f"{self.family}:{d['name']}",
+            "family": self.family,
             "name": d["name"],
             "ids": [],
             "from": fits,
@@ -96,6 +104,10 @@ class Course(Job):
             "steps": steps,
             "chain": {key: value for key, value in chain.items() if value},
         }
+
+    def tells(self, steps: list[dict[str, Any]]) -> bool:
+        """Whether something else shows that it is over."""
+        return False
 
     def brings(self) -> list[int]:
         """What a piece of the gear list is paid with, and how many of it at a time."""
@@ -138,7 +150,7 @@ class Course(Job):
 
     def answers(self, who: str, step: dict[str, Any]) -> list[list[Any]]:
         rows = []
-        for answer in step.get("answers") or []:
+        for answer in by_turns(step.get("answers") or []):
             if answer.get("built"):
                 # Put together by the script, so nobody has it in one piece.
                 row = [answer["zh"], answer["en"], "", ""]
@@ -163,6 +175,11 @@ class Course(Job):
         if any("ask" in entry or "kind" in entry for entry in step.get("inputs") or ()):
             return super().inputs(who, step)
         return [[entry["value"], "", ""] for entry in step.get("inputs") or ()]
+
+
+def names_in(written: str | list[str] | None) -> list[str]:
+    """``after``: one name, or several."""
+    return [written] if isinstance(written, str) else [*(written or ())]
 
 
 def joining() -> list[dict[str, Any]]:
@@ -230,8 +247,9 @@ def build(rathena: Path, tables: Path) -> tuple[str, list[str], list[str]]:
         wrong.append("two quests have the same name")
     names = {row["name"] for row in rows}
     for row in rows:
-        if (before := row["chain"].get("after", row["name"])) not in names:
-            wrong.append(f"{row['name']}: there is no quest {before}")
+        for before in row["chain"].get("after", ()):
+            if before not in names:
+                wrong.append(f"{row['name']}: there is no quest {before}")
     rows.sort(key=lambda row: (ORDER.index(row["chain"]["kind"]), row["chain"]["levels"][0], row["name"]))
     lines = ",\n".join(json.dumps(row, ensure_ascii=False, separators=(",", ":")) for row in rows)
     return '{"quests":[\n' + lines + "\n]}\n", wrong, left_out

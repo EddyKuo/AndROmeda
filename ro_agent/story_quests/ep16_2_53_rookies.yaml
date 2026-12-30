@@ -1,0 +1,145 @@
+# 星火同盟基地三個菜鳥的每日任務（凌晨 4 點重來）：修水管、燃料、亮晶晶的東西，隨機抽一種。
+# 每一種都要先打倒幾隻怪，再收集材料；怪和材料都在艾音布羅克礦山地下二樓（Lv 92–97）。
+# 第一次是 14603–14605，以後是 14606–14608，內容一樣。鋼鐵和煤炭很難打到，倉庫裡有就會先拿來用。
+name: 三個菜鳥的材料
+chapter: EP16.2 星火同盟
+kind: daily
+levels: [100, 275]
+script: npc/re/quests/quests_16_2.txt
+quest_ids: [14603, 14604, 14605, 14606, 14607, 14608]
+again: 14609
+after: 說服三位首領
+exp: [200000, 200000]
+reward: [{item: 25155, count: 3}]
+steps:
+# 基地的入口是一間武器店，裡面沒有路通到大廳，要跟店員說一聲。
+- when: {region: {map: rebel_in, x: [18, 28], y: [38, 48]}}
+  do: talk
+  npc: {name: Nemi, map: rebel_in, x: 24, y: 45}
+  source: quests_16_2.txt:2209-2220
+- when: {quest: 14603, hunted: true, has: {999: 5, 7319: 15}}
+  do: talk
+  npc: {name: Rookie, map: rebel_in, x: 88, y: 61}
+  nearest_town: einbech
+  needs_room: {slots: 1, weight: 60}
+  next: {quest: 14609}
+  source: quests_16_2.txt:11989-13473
+- when: {quest: 14603, hunted: true}
+  do: gather
+  items:
+  - {item: 999, count: 5, from: [{monster: 1615, name: 黑曜怪, map: ein_dun02, amount: 40, chance_pct: 2.5}], shop: ~}
+  - {item: 7319, count: 15, from: [{monster: 1617, name: 廢棄火爐, map: ein_dun02, amount: 30, chance_pct: 19}], shop: ~}
+  source: quests_16_2.txt:12034-13455
+- when: {quest: 14603}
+  do: gather
+  items:
+  - {kill: 1617, quest: 14603, count: 10, from: [{map: ein_dun02}]}
+  source: quest_db.yml 14603
+- when: {quest: 14606, hunted: true, has: {999: 5, 7319: 15}}
+  do: talk
+  npc: {name: Rookie, map: rebel_in, x: 88, y: 61}
+  nearest_town: einbech
+  needs_room: {slots: 1, weight: 60}
+  next: {quest: 14609}
+  source: quests_16_2.txt:11989-13473
+- when: {quest: 14606, hunted: true}
+  do: gather
+  items:
+  - {item: 999, count: 5, from: [{monster: 1615, name: 黑曜怪, map: ein_dun02, amount: 40, chance_pct: 2.5}], shop: ~}
+  - {item: 7319, count: 15, from: [{monster: 1617, name: 廢棄火爐, map: ein_dun02, amount: 30, chance_pct: 19}], shop: ~}
+  source: quests_16_2.txt:12034-13455
+- when: {quest: 14606}
+  do: gather
+  items:
+  - {kill: 1617, quest: 14606, count: 10, from: [{map: ein_dun02}]}
+  source: quest_db.yml 14606
+- when: {quest: 14604, hunted: true, has: {7068: 10, 1003: 3}}
+  do: talk
+  npc: {name: Rookie, map: rebel_in, x: 88, y: 61}
+  nearest_town: einbech
+  needs_room: {slots: 1, weight: 60}
+  next: {quest: 14609}
+  source: quests_16_2.txt:11989-13473
+- when: {quest: 14604, hunted: true}
+  do: gather
+  items:
+  - {item: 7068, count: 10, from: [{monster: 1617, name: 廢棄火爐, map: ein_dun02, amount: 30, chance_pct: 5}], shop: ~}
+  - {item: 1003, count: 3, from: [{monster: 1615, name: 黑曜怪, map: ein_dun02, amount: 40, chance_pct: 2.5}], shop: ~}
+  source: quests_16_2.txt:12034-13455
+- when: {quest: 14604}
+  do: gather
+  items:
+  - {kill: 1617, quest: 14604, count: 10, from: [{map: ein_dun02}]}
+  source: quest_db.yml 14604
+- when: {quest: 14607, hunted: true, has: {7068: 10, 1003: 3}}
+  do: talk
+  npc: {name: Rookie, map: rebel_in, x: 88, y: 61}
+  nearest_town: einbech
+  needs_room: {slots: 1, weight: 60}
+  next: {quest: 14609}
+  source: quests_16_2.txt:11989-13473
+- when: {quest: 14607, hunted: true}
+  do: gather
+  items:
+  - {item: 7068, count: 10, from: [{monster: 1617, name: 廢棄火爐, map: ein_dun02, amount: 30, chance_pct: 5}], shop: ~}
+  - {item: 1003, count: 3, from: [{monster: 1615, name: 黑曜怪, map: ein_dun02, amount: 40, chance_pct: 2.5}], shop: ~}
+  source: quests_16_2.txt:12034-13455
+- when: {quest: 14607}
+  do: gather
+  items:
+  - {kill: 1617, quest: 14607, count: 10, from: [{map: ein_dun02}]}
+  source: quest_db.yml 14607
+- when: {quest: 14605, hunted: true, has: {7321: 10, 7315: 10}}
+  do: talk
+  npc: {name: Rookie, map: rebel_in, x: 88, y: 61}
+  nearest_town: einbech
+  needs_room: {slots: 1, weight: 60}
+  next: {quest: 14609}
+  source: quests_16_2.txt:11989-13473
+- when: {quest: 14605, hunted: true}
+  do: gather
+  items:
+  - {item: 7321, count: 10, from: [{monster: 1614, name: 礦石怪, map: ein_dun02, amount: 50, chance_pct: 15}], shop: ~}
+  - {item: 7315, count: 10, from: [{monster: 1615, name: 黑曜怪, map: ein_dun02, amount: 40, chance_pct: 15}], shop: ~}
+  source: quests_16_2.txt:12034-13455
+- when: {quest: 14605}
+  do: gather
+  items:
+  - {kill: 1615, quest: 14605, count: 5, from: [{map: ein_dun02}]}
+  - {kill: 1614, quest: 14605, count: 5, from: [{map: ein_dun02}]}
+  source: quest_db.yml 14605
+- when: {quest: 14608, hunted: true, has: {7321: 10, 7315: 10}}
+  do: talk
+  npc: {name: Rookie, map: rebel_in, x: 88, y: 61}
+  nearest_town: einbech
+  needs_room: {slots: 1, weight: 60}
+  next: {quest: 14609}
+  source: quests_16_2.txt:11989-13473
+- when: {quest: 14608, hunted: true}
+  do: gather
+  items:
+  - {item: 7321, count: 10, from: [{monster: 1614, name: 礦石怪, map: ein_dun02, amount: 50, chance_pct: 15}], shop: ~}
+  - {item: 7315, count: 10, from: [{monster: 1615, name: 黑曜怪, map: ein_dun02, amount: 40, chance_pct: 15}], shop: ~}
+  source: quests_16_2.txt:12034-13455
+- when: {quest: 14608}
+  do: gather
+  items:
+  - {kill: 1615, quest: 14608, count: 5, from: [{map: ein_dun02}]}
+  - {kill: 1614, quest: 14608, count: 5, from: [{map: ein_dun02}]}
+  source: quest_db.yml 14608
+- when: {quest: 14609, timer: over}
+  do: talk
+  npc: {name: Rookie, map: rebel_in, x: 88, y: 61}
+  nearest_town: einbech
+  next: {quest_any: [14606, 14607, 14608]}
+  source: quests_16_2.txt:11989-13473
+- when: {no_quest: true}
+  do: talk
+  npc: {name: Rookie, map: rebel_in, x: 88, y: 61}
+  nearest_town: einbech
+  answers:
+  - {zh: 接受。, en: Accept.}
+  - {zh: 你需要燃料嗎？, en: "Do you need the fuel?"}
+  - {zh: 什麼事？, en: "What is it?"}
+  next: {quest_any: [14603, 14604, 14605]}
+  source: quests_16_2.txt:11989-13473

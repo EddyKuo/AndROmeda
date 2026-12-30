@@ -1,0 +1,68 @@
+# 北邊洞穴盧安達（com_d02_i）的布告欄，Base 160。四張委託可以同時接，各自一天一次（凌晨 4 點換日），
+# 一律向旁邊的防衛負責人盧安達回報。數字讀自 npc/re/quests/quests_illusion_dungeons.txt 和 db/re/quest_db.yml。
+# 盧安達的劇情（看到幻影再回報，十一段，每段 112 萬經驗）和委託無關，不用先做。
+# 地圖上只有一族：古代巨石或古代伍坦，王倒下才換另一族，所以另一族的委託有時候打不到。
+family: luanda
+name: 盧安達的委託：
+script: npc/re/quests/quests_illusion_dungeons.txt
+way_min: 7
+npc: [com_d02_i, 238, 266]
+town: com_d02_i
+# 腳本把四張的經驗合起來算（每張的數字 × 張數），選單前後的字也是執行時才拼的。
+by_words: true
+before:
+# 還沒跟盧安達打過招呼，布告欄是空的。
+- when: {heard: {zh: 這塊告示板上寫著村子的委託, en: "It's a bulletin board with things requested by the village"}}
+  do: talk
+  npc: {map: com_d02_i, x: 241, y: 255}
+  nearest_town: com_d02_i
+hand_in:
+  npc: [com_d02_i, 241, 255]
+  town: com_d02_i
+needs_room: {slots: 1}
+answers:
+- {zh: 接受委託, en: Accept request}
+- {zh: 不取消, en: Do not cancel}
+each:
+- map: com_d02_i
+  level: 160
+  quest: 5852
+  again: 5853
+  count: {20270: 5, 20271: 5, 20272: 5}
+  exp: [4300000, 2800000]
+  gives: [{item: 25271, count: 1}]
+  answers:
+  - {zh: "[每日] 巨石討伐作戰", en: "[Daily] Operation to eradicate Megaliths", made: ["[Daily] ", Operation to eradicate Megaliths]}
+- map: com_d02_i
+  level: 160
+  quest: 5854
+  again: 5855
+  count: {20274: 5, 20275: 5, 20276: 5}
+  exp: [4300000, 2800000]
+  gives: [{item: 25271, count: 1}]
+  answers:
+  - {zh: "[每日] 伍坦討伐作戰", en: "[Daily] Operation to eradicate Wootan", made: ["[Daily] ", Operation to eradicate Wootan]}
+- map: com_d02_i
+  level: 160
+  quest: 5848
+  again: 5849
+  count: 0
+  items:
+  - {item: 25638, count: 3, from: [{monster: 20270, map: com_d02_i, chance_pct: 2.5}, {monster: 20271, map: com_d02_i, chance_pct: 2.5}, {monster: 20272, map: com_d02_i, chance_pct: 2.5}]}
+  exp: [4300000, 2800000]
+  gives: [{item: 25271, count: 1}]
+  answers:
+  - {zh: "[每日] 討伐巨石的證明", en: "[Daily] Evidence of eradication of Megaliths", made: ["[Daily] ", Evidence of eradication of Megaliths]}
+  - {zh: "[每日]討伐巨石的證明", en: "[Daily]Evidence of eradication of Megaliths", made: ["[Daily]", Evidence of eradication of Megaliths]}
+- map: com_d02_i
+  level: 160
+  quest: 5850
+  again: 5851
+  count: 0
+  items:
+  - {item: 25633, count: 3, from: [{monster: 20274, map: com_d02_i, chance_pct: 2.5}, {monster: 20275, map: com_d02_i, chance_pct: 2.5}, {monster: 20276, map: com_d02_i, chance_pct: 2.5}]}
+  exp: [4300000, 2800000]
+  gives: [{item: 25271, count: 1}]
+  answers:
+  - {zh: "[每日] 討伐伍坦的證明", en: "[Daily] Evidence of eradication of Wootan", made: ["[Daily] ", Evidence of eradication of Wootan]}
+  - {zh: "[每日]討伐伍坦的證明", en: "[Daily]Evidence of eradication of Wootan", made: ["[Daily]", Evidence of eradication of Wootan]}

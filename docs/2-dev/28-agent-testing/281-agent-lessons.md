@@ -7,6 +7,7 @@
 | 281（本文） | 怎麼查、怎麼加；測試環境、操作 client、佈置場景、建置與合併 |
 | [282](282-agent-lessons-combat.md) | 走路、GPS、瞬移、攻擊、技能、狀態、坐騎與機甲、隊伍、王、方案 |
 | [283](283-agent-lessons-town-and-host.md) | 權限、控制權、票據、回城與花錢、NPC、介面、封包、打包、設定 |
+| [289](289-story-quest-lessons.md) | 劇情任務、每日任務、副本：檔案寫法、實測方法、多組同時做、一個人做不到的任務 |
 | [284](284-agent-live-results.md) | 哪些功能實測過、結果怎樣、還有什麼沒測 |
 
 指令怎麼下見 ro-agent skill（未公開）。功能上的已知限制見 [263 §16.3](../26-agent/263-client-agent.md#163-已知限制)。
@@ -31,6 +32,7 @@
 | 直接寫資料庫做測試角色 | §5.7 |
 | 測轉職任務、試煉 | §5.8、[282 §10](282-agent-lessons-combat.md#10-寫和測轉職任務) |
 | 寫或改 `job_quests/` 的任務檔 | [282 §10](282-agent-lessons-combat.md#10-寫和測轉職任務)、[格式說明](../../../ro_agent/job_quests/README.md) |
+| 寫或測 `story_quests/`、`exp_quests/` 的任務（劇情、每日、副本） | [289](289-story-quest-lessons.md) |
 | 在新的 worktree 跑測試 | §3.5、§6.1、§6.11 |
 | 重新啟動測試 server，或改倍率、怪物數量 | §3.8（倍率會回到 1，§5.6） |
 | 比較兩個版本的打怪速度，或抽測方案、地圖 | §5.3、§5.9 |

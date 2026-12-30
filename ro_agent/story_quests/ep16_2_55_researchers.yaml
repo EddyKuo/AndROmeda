@@ -1,0 +1,55 @@
+# 菲洛龐特斯的每日任務：在維爾納研究所裡找出三個躲起來的研究員。八個地方都可能有人，點下去要等 3 秒的讀條，
+# 沒有對話視窗。每個地方被點過要 30 秒才恢復，所以輪流點。怪物是 Lv 147–160 的機器人和人造生命。
+# 7752–7759 是找到的那幾個，找滿三個就換成 7760。
+name: 躲起來的研究員
+chapter: EP16.2 星火同盟
+kind: daily
+levels: [140, 275]
+script: npc/re/quests/quests_16_2.txt
+quest_ids: [7744, 7760, 7752, 7753, 7754, 7755, 7756, 7757, 7758, 7759]
+again: 7745
+after: 祝福之星
+exp: [200000, 200000]
+reward: [{item: 25155, count: 3}]
+steps:
+- when: {quest: 7760}
+  do: talk
+  npc: {name: Philopontess, map: que_swat, x: 145, y: 57}
+  nearest_town: ein_fild04
+  needs_room: {slots: 1, weight: 60}
+  next: {quest: 7745}
+  source: quests_16_2.txt:3604-3752
+- when: {quest: 7744}
+  do: talk
+  npc: {name: Hiding researcher, map: slabw01, x: 235, y: 137}
+  nearest_town: ein_fild04
+  in_turn: true
+  silent: 5
+  retry: 30
+  fight_back: true
+  also:
+  - {map: slabw01, x: 254, y: 131, name: 可疑的櫃子}
+  - {map: slabw01, x: 247, y: 111, name: 可疑的櫃子}
+  - {map: slabw01, x: 255, y: 63, name: 可疑的櫃子}
+  - {map: slabw01, x: 179, y: 58, name: 可疑的櫃子}
+  - {map: slabw01, x: 143, y: 100, name: 可疑的櫃子}
+  - {map: slabw01, x: 247, y: 34, name: 可疑的櫃子}
+  - {map: slabw01, x: 231, y: 125, name: 可疑的櫃子}
+  next: {quest: 7760}
+  source: quests_16_2.txt:13521-13526
+- when: {quest: 7745, timer: over}
+  do: talk
+  npc: {name: Philopontess, map: que_swat, x: 145, y: 57}
+  nearest_town: ein_fild04
+  answers:
+  - {zh: 交給我吧。, en: Leave it to me.}
+  next: {quest: 7744}
+  source: quests_16_2.txt:3604-3752
+- when: {no_quest: true}
+  do: talk
+  npc: {name: Philopontess, map: que_swat, x: 145, y: 57}
+  nearest_town: ein_fild04
+  answers:
+  - {zh: 接受。, en: Accept.}
+  next: {quest: 7744}
+  source: quests_16_2.txt:3604-3752

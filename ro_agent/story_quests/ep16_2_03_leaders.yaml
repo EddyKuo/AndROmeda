@@ -1,0 +1,145 @@
+# EP16.2 主線第三段：說服反抗軍的隊長、三位女士、特殊部隊指揮官和埃琳娜，最後由懶蟲把長老們說服。
+# 14600、14601、14613 是中途自己完成的，做完就從任務視窗消失；14602 是埃琳娜那一邊，兩邊都做完，懶蟲才會繼續。
+# 埃琳娜要在競技場裡兩分鐘內打倒（HP 110 萬）；服事系的職業她不打，回答四次「我要打」她就會答應。
+name: 說服三位首領
+chapter: EP16.2 星火同盟
+levels: [100, 275]
+script: npc/re/quests/quests_16_2.txt
+done: {quest: 7738}
+quest_ids: [14599, 14600, 14601, 14602, 14613, 14614, 14615, 11454, 11455, 11456, 11457, 11458, 11459, 11460, 11461, 11462, 16060, 16061, 16011, 16010, 7737]
+after: 通往星火同盟的路
+opens: 星火同盟基地的每日任務
+exp: [1400000, 900000]
+reward: [{item: 25155, count: 30}]
+steps:
+# 基地的入口是一間武器店，裡面沒有路通到大廳，要跟店員說一聲。
+- when: {region: {map: rebel_in, x: [18, 28], y: [38, 48]}}
+  do: talk
+  npc: {name: Nemi, map: rebel_in, x: 24, y: 45}
+  source: quests_16_2.txt:2209-2220
+- when: {quest: 14615}
+  do: talk
+  npc: {name: Rebellion Squadder, map: rebel_in, x: 65, y: 46}
+  nearest_town: einbech
+  answers:
+  - {zh: 是！, en: "Yes!"}
+  next: {quest: 7738}
+  source: quests_16_2.txt:2775-2873
+# 埃琳娜。輸了可以再進場，次數沒有限制。
+- when: {quest: 16011, region: {map: rebel_in, x: [172, 208], y: [12, 34]}}
+  do: trial
+  trial_data:
+    kind: tour
+    map: rebel_in
+    start: [184, 28]
+    kills: [3630]
+    acts:
+    - {text: 等輪到自己進場, waits: [179, 28], chat: [進入叛亂者競技場, Enter Rebellion arena], until: {at: [201, 19, 9]}, carries: [201, 19], room: [172, 20, 190, 34]}
+    - {text: 打倒埃琳娜, round: [[201, 19]], until: {at: [68, 76, 6]}, wait_s: 150, room: [191, 11, 208, 28]}
+  next: {map: rebel_in}
+  source: quests_16_2.txt:4869-4915
+- when: {quest: 16011}
+  do: talk
+  npc: {name: 埃琳娜 博克巴, map: rebel_in, x: 70, y: 78}
+  nearest_town: einbech
+  needs_room: {slots: 1, weight: 60}
+  answers:
+  - {zh: 進入等候室。, en: Enter the waiting room.}
+  next: {quest: 16010}
+  source: quests_16_2.txt:3853-4842
+- when: {quest: 16060}
+  do: talk  # 服事系的職業在這裡就談完了
+  npc: {name: 埃琳娜 博克巴, map: rebel_in, x: 70, y: 78}
+  nearest_town: einbech
+  needs_room: {slots: 1, weight: 60}
+  answers:
+  - {zh: 前往等候室, en: Go to the waiting room}
+  - {zh: 但我還是要打。, en: But I will fight.}
+  - {zh: 不，我要打。, en: "No, I will fight."}
+  - {zh: 這也是我的問題。, en: This is my problem too.}
+  - {zh: 這是信任我的人的問題。, en: This is the problem of those who trust me.}
+  next: {quest: 16011}
+  source: quests_16_2.txt:3853-4842
+- when: {quest: 14602}
+  do: talk
+  npc: {name: 埃琳娜 博克巴, map: rebel_in, x: 70, y: 78}
+  nearest_town: einbech
+  answers:
+  - {zh: 和埃琳娜決鬥。, en: Fight Elena.}
+  next: {quest: 16060}
+  source: quests_16_2.txt:3853-4842
+# 二樓的女士們、特殊部隊指揮官、隊長。
+- when: {quest: 11462}
+  do: talk
+  npc: {name: Rebellion leader, map: rebel_in, x: 122, y: 71}
+  nearest_town: einbech
+  needs_room: {slots: 1, weight: 60}
+  next: {order: 2}
+  source: quests_16_2.txt:4990-5496
+- when: {quest: 11461}
+  do: talk
+  npc: {name: 狄恩, map: rebel_in, x: 121, y: 69, comes_out: [122, 71]}
+  nearest_town: einbech
+  next: {quest: 11462}
+  source: quests_16_2.txt:5518-5627
+- when: {quest: 11460}
+  do: talk
+  npc: {name: Rebellion leader, map: rebel_in, x: 122, y: 71}
+  nearest_town: einbech
+  next: {quest: 11461}
+  source: quests_16_2.txt:4990-5496
+- when: {quest: 11459}
+  do: talk
+  npc: {name: Rebellion Guard leader, map: rebel_in, x: 119, y: 68, comes_out: [122, 71]}
+  nearest_town: einbech
+  next: {quest: 11460}
+  source: quests_16_2.txt:5498-5516
+- when: {quest: 11458}
+  do: talk
+  npc: {name: Rebellion leader, map: rebel_in, x: 122, y: 71}
+  nearest_town: einbech
+  answers:
+  - {zh: 談合作的事。, en: Talk about cooperation.}
+  next: {quest: 11459}
+  source: quests_16_2.txt:4990-5496
+- when: {quest: 11457}
+  do: talk
+  npc: {name: Special Force commander, map: rebel_in, x: 210, y: 89}
+  nearest_town: einbech
+  next: {quest: 11458}
+  source: quests_16_2.txt:7773-7916
+- when: {quest: 11456}
+  do: talk
+  npc: {name: 狄恩, map: rebel_in, x: 164, y: 88}
+  nearest_town: einbech
+  next: {quest: 11457}
+  source: quests_16_2.txt:7190-7588
+- when: {quest: 11455}
+  do: talk
+  npc: {name: 狄恩, map: rebel_in, x: 164, y: 88, touch: true}
+  nearest_town: einbech
+  next: {quest: 11456}
+  source: quests_16_2.txt:7190-7588
+- when: {quest: 11454}
+  do: talk
+  npc: {name: Rebellion guard, map: rebel_in, x: 125, y: 44}
+  nearest_town: einbech
+  answers:
+  - {zh: 對他大吼。, en: Shout at him.}
+  next: {quest: 11455}
+  source: quests_16_2.txt:6969-6972
+- when: {quest: 14600}
+  do: talk
+  npc: {name: Rebellion leader, map: rebel_in, x: 122, y: 71}
+  nearest_town: einbech
+  answers:
+  - {zh: 談合作的事。, en: Talk about cooperation.}
+  next: {quest: 11454}
+  source: quests_16_2.txt:4990-5496
+- when: {quest_any: [14599, 14614]}
+  do: talk
+  npc: {name: Lazy, map: rebel_in, x: 86, y: 61}
+  nearest_town: einbech
+  needs_room: {slots: 1, weight: 110}
+  next: {quest_any: [14614, 14615]}
+  source: quests_16_2.txt:5653-6829

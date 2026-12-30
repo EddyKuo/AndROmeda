@@ -1,0 +1,300 @@
+# 「總統」：官方任務「總統」的後十一段（12018–12028）。秘密之翼的首領就是秀發茲發德的總統，替他跑腿查雷根貝勒。
+# 秘書第一次放人進去要看伺服器的時間：上午 11 點到下午 3 點、晚上 8 點到 12 點（quests_lighthalzen.txt:7324）。
+# 不在這段時間就先放著，過幾個小時再來。之後不看時間。
+# 門口的警衛和看文件的總統都是擲骰子：警衛每次 1/10、總統 1/5 和 1/10，所以多問幾次。
+# 中途總統要找西諾卡斯，要做過「詛咒的遺言」才接得下去（Shinokas_Quest 11，quests_lighthalzen.txt:7928、7953）。
+# 最後要闖雷根貝勒的祕密檔案庫：門口的觸發點不是每次都有反應，密碼 738495，進去 3 分鐘就被趕出來。
+# 回頭找雷斯汀時不能再走捷徑，要戴「白鬍鬚」（2241）和「旋轉眼鏡」（2243）騙過警衛，兩樣玩具店都有賣，共 25,000 Zeny。
+# 180,000 Base 在最後一次對話給，另外送一個神秘紫箱。
+name: 總統
+chapter: 里希塔樂
+after: [秘密之翼, 詛咒的遺言]
+levels: [135, 200]
+script: npc/quests/quests_lighthalzen.txt
+more_scripts: [npc/cities/lighthalzen.txt, npc/warps/cities/lighthalzen.txt]
+quest_ids: [12017, 12018, 12019, 12020, 12021, 12022, 12023, 12024, 12025, 12026, 12027, 12028]
+exp: [180000, 0]
+reward: [{item: 617, count: 1}]
+zeny: 60000
+never_sell: [7342, 7343, 7344, 7348, 7349]
+finished:
+- {zh: 我最討厭等待，, en: "I hate being patient,"}
+steps:
+- when: {quest: 12017}
+  do: talk
+  npc: {map: yuno_fild04, x: 165, y: 245}
+  nearest_town: yuno
+  retry: 5
+  answers:
+  - {zh: 紅色藥水, en: "Red Tonic"}
+  - {zh: 喔，對喔！, en: "Oh, right!"}
+  next: {quest: 12018}
+  source: quests_lighthalzen.txt:7056-7223
+# 總統官邸：秘書把人送進走廊，警衛再放人進辦公室。
+- when: {quest_any: [12018, 12022, 12023, 12027, 12028], region: &hall {map: yuno_pre, x: [90, 116], y: [48, 72]}}
+  do: talk
+  npc: {map: yuno_pre, x: 95, y: 71}
+  retry: 90
+  answers:
+  - {zh: 剛才那位先生是……？, en: "Who was that gentleman...?"}
+  next: {map: yuno_pre, at: [78, 69]}
+  source: quests_lighthalzen.txt:7492-7620
+- when: {quest: 12018, region: &office {map: yuno_pre, x: [60, 82], y: [63, 82]}}
+  do: talk
+  npc: &karl {map: yuno_pre, x: 69, y: 79}
+  retry: 4
+  answers:
+  - {zh: 我準備好接任務了。, en: "I'm ready for my mission."}
+  - {zh: 是的，總統先生。, en: "Yes sir, Mr. President."}
+  next: {quest: 12019}
+  source: quests_lighthalzen.txt:7651-7829
+- when: {quest: 12018}
+  do: talk
+  npc: &secretary {map: yuno_pre, x: 69, y: 20}
+  nearest_town: yuno
+  retry: 2
+  hint: 秘書只在上午 11 點到下午 3 點、晚上 8 點到 12 點放人進去，過幾小時會再來
+  answers:
+  - {zh: 出示秘密之翼組織員之證。, en: "Show Secret Wing Card."}
+  next: {map: yuno_pre, at: [113, 53]}
+  source: quests_lighthalzen.txt:7312-7347
+- when: {quest: 12019, has: {7342: 1}}
+  do: talk
+  npc: *secretary
+  nearest_town: yuno
+  answers:
+  - {zh: 我把這個帶來了。, en: "I brought this."}
+  next: {lacks: {7342: 1}}
+  source: quests_lighthalzen.txt:7398-7427
+- when: {quest: 12019}
+  do: talk
+  npc: &benith {map: aldeba_in, x: 155, y: 240}
+  nearest_town: aldebaran
+  answers:
+  - {zh: 好。, en: "Okay."}
+  - {zh: 妳是威尼斯嗎……？, en: "Are you Benith..?"}
+  - {zh: 出示會員卡。, en: "Show Membership Card."}
+  next: {quest: 12020}
+  source: quests_lighthalzen.txt:8713-8852
+# 紮爾吉亞躺在死神峽谷的斷橋旁，走近了才看得到。旁邊怪多，先清光、補好血再開口。
+- when: {quest: 12020}
+  do: talk
+  npc: {map: lhz_fild02, x: 228, y: 214, comes_out: [224, 220]}
+  nearest_town: lighthalzen
+  fight_back: true
+  well_pct: 70
+  retry: 6
+  answers:
+  - {zh: 紮爾吉亞？, en: "Jargeah?"}
+  inputs:
+  - {kind: text, value: "Secret Wing"}
+  next: {quest: 12021}
+  source: quests_lighthalzen.txt:8949-9063
+- when: {quest: 12021}
+  do: talk
+  npc: *benith
+  nearest_town: aldebaran
+  retry: 3
+  answers:
+  - {zh: 他去了更好的地方。, en: "He's in a better place."}
+  next: {quest: 12022}
+  source: quests_lighthalzen.txt:8871-8936
+- when: {quest: 12022, region: *office}
+  do: talk
+  npc: *karl
+  retry: 40
+  next: {quest: 12023}
+  source: quests_lighthalzen.txt:7844-7950
+- when: {quest: 12023, region: *office}
+  do: talk
+  npc: *karl
+  retry: 90
+  hint: 要先做完艾音布羅克的「詛咒的遺言」，總統才說得下去
+  answers:
+  - {zh: 其實，西諾卡斯他……, en: "Actually, Shinokas is..."}
+  next: {quest: 12024}
+  source: quests_lighthalzen.txt:7951-8165
+# 里希塔樂西邊的原野，踩到定點艾絲娜才出來。
+- when: {quest: 12024}
+  do: talk
+  npc: &esuna {map: lhz_fild01, x: 66, y: 219, comes_out: [76, 214]}
+  nearest_town: lighthalzen
+  fight_back: true
+  well_pct: 70
+  retry: 6
+  next: {quest: 12025}
+  source: quests_lighthalzen.txt:9065-9135
+- when: {quest: 12025, region: &lestin {map: lhz_in01, x: [270, 287], y: [155, 178]}}
+  do: talk
+  npc: {map: lhz_in01, x: 285, y: 169}
+  next: {quest: 12026}
+  source: quests_lighthalzen.txt:9418-9452
+- when: {quest: 12025}
+  do: talk
+  npc: {map: lhz_in01, x: 93, y: 45}
+  nearest_town: lighthalzen
+  answers:
+  - {zh: 紅色, en: "Red"}
+  - {zh: 是, en: "Yes"}
+  - {zh: 出示秘密之翼組織員之證。, en: "Show Secret Wing Card."}
+  next: {map: lhz_in01, at: [283, 166]}
+  source: quests_lighthalzen.txt:9307-9376
+# 祕密檔案庫裡面：查出文件在哪一區、拿走、開門出去。
+- when: {quest: 12026, has: {7344: 1}, region: &archive {map: lhz_in01, x: [172, 183], y: [32, 58]}}
+  do: talk
+  npc: {map: lhz_in01, x: 177, y: 31}
+  answers:
+  - {zh: 操作裝置。, en: "Manipulate device."}
+  next: {map: lhz_in01, at: [177, 26]}
+  source: quests_lighthalzen.txt:9865-9901
+- when: {quest: 12026, order: 5, region: *archive}
+  do: talk
+  npc: {map: lhz_in01, x: 184, y: 40}
+  stand: [183, 40]
+  next: {has: {7344: 1}}
+  source: quests_lighthalzen.txt:9903-9950
+- when: {quest: 12026, region: *archive}
+  do: talk
+  npc: {map: lhz_in01, x: 182, y: 35}
+  stand: [181, 38]
+  answers:
+  - {zh: 搜尋引擎。, en: "Search Engine."}
+  inputs:
+  - {kind: text, value: "shinokas"}
+  next: {order: 5}
+  source: quests_lighthalzen.txt:9735-9778
+# 戴上假鬍子和眼鏡，從警衛守的樓梯下去，經過地下研究所走到雷斯汀那裡。
+- when: {quest: 12026, has: {7344: 1}, region: *lestin}
+  do: talk
+  npc: {map: lhz_in01, x: 285, y: 169}
+  next: {quest: 12027, order: 1}
+  source: quests_lighthalzen.txt:9486-9536
+- when: {quest: 12026, has: {7344: 1, 2241: 1, 2243: 1}, region: {map: lhz_in01, x: [10, 60], y: [115, 146]}}
+  do: warp
+  npc: {map: lhz_in01, x: 43, y: 144, touch: true}
+  back: [43, 139]
+  wear: [2241, 2243]
+  answers:
+  - {zh: 取消, en: "Cancel"}
+  source: npc/warps/cities/lighthalzen.txt:33
+- when: {quest: 12026, has: {7344: 1, 2241: 1, 2243: 1}, region: {map: lhz_in01, x: [37, 43], y: [222, 227]}}
+  do: warp
+  npc: {map: lhz_in01, x: 40, y: 224, touch: true}
+  back: [42, 226]
+  wear: [2241, 2243]
+  source: npc/warps/cities/lighthalzen.txt:31
+- when: {quest: 12026, has: {7344: 1, 2241: 1, 2243: 1}}
+  do: talk
+  npc: {map: lhz_in01, x: 35, y: 226}
+  nearest_town: lighthalzen
+  wear: [2241, 2243]
+  next: {map: lhz_in01, at: [37, 225]}
+  source: npc/cities/lighthalzen.txt:1790-1798
+- when: {quest: 12026, has: {7344: 1}}
+  do: gather
+  items:
+  - {item: 2241, count: 1, from: [], shop: {map: lhz_in02, x: 87, y: 208}}
+  - {item: 2243, count: 1, from: [], shop: {map: lhz_in02, x: 87, y: 208}}
+# 檔案庫門口的轉角：聽得到警衛換班才溜得進去，沒有反應就退開再走一次。
+- when: {quest: 12026}
+  do: talk
+  npc: {map: lhz_in01, x: 187, y: 31, touch: true}
+  nearest_town: lighthalzen
+  stand: [187, 28]
+  back: [187, 23]
+  answers:
+  - {zh: 現在溜進去。, en: "Sneak in now."}
+  - {zh: 插入卡片, en: "Insert Card"}
+  - {zh: 進入, en: "Enter"}
+  inputs:
+  - {kind: number, value: 738495}
+  next: {map: lhz_in01, at: [177, 35]}
+  source: quests_lighthalzen.txt:9551-9706
+# 12027：艾絲娜和總統之間來回送文件。
+- when: {quest: 12027, has: {7343: 1}, region: *office}
+  do: talk
+  npc: *karl
+  answers:
+  - {zh: 交出艾絲娜給的檔案。, en: "Give the file from Esuna."}
+  next: {lacks: {7343: 1}, order: 3}
+  source: quests_lighthalzen.txt:8244-8290
+- when: {quest: 12027, has: {7344: 1}, region: *office}
+  do: talk
+  npc: *karl
+  told:
+  - {zh: 她似乎剛收到, en: "It seems that she just", order: 2}
+  - {zh: 希望你繼續好好努力，, en: "I hope you continue", order: 1}
+  next: {order: 2}
+  source: quests_lighthalzen.txt:8166-8230
+- when: {quest: 12027, has: {7344: 1}, order: 1}
+  do: talk
+  npc: *esuna
+  nearest_town: lighthalzen
+  fight_back: true
+  well_pct: 70
+  retry: 6
+  told:
+  - {zh: 但你得先幫我去看看總統的狀況。, en: "have to check on the president", order: 2}
+  next: {order: 2}
+  source: quests_lighthalzen.txt:9153-9174
+- when: {quest: 12027, has_any: {7343: 1, 7344: 1}}
+  do: talk
+  npc: *secretary
+  nearest_town: yuno
+  next: {map: yuno_pre, at: [113, 53]}
+  source: quests_lighthalzen.txt:7438-7449
+- when: {quest_any: [12022, 12023]}
+  do: talk
+  npc: *secretary
+  nearest_town: yuno
+  next: {map: yuno_pre, at: [113, 53]}
+  source: quests_lighthalzen.txt:7438-7449
+- when: {quest: 12027, order: 3}
+  do: talk
+  npc: *esuna
+  nearest_town: lighthalzen
+  fight_back: true
+  well_pct: 70
+  retry: 6
+  answers:
+  - {zh: 發生什麼事了？, en: "What happened?"}
+  - {zh: 到底是誰做出這種……？, en: "Who could have done such....?"}
+  next: {quest: 12028}
+  source: quests_lighthalzen.txt:9214-9281
+- when: {quest: 12027}
+  do: talk
+  npc: *esuna
+  nearest_town: lighthalzen
+  fight_back: true
+  well_pct: 70
+  retry: 6
+  answers:
+  - {zh: 發生什麼事了？, en: "What happened?"}
+  - {zh: 到底是誰做出這種……？, en: "Who could have done such....?"}
+  next: {has: {7343: 1}}
+  source: quests_lighthalzen.txt:9182-9202
+# 12028：總統找顧問對質，說完就去找加爾斯坦領獎。
+- when: {quest: 12028, order: 5}
+  do: talk
+  npc: {map: lighthalzen, x: 179, y: 170}
+  nearest_town: lighthalzen
+  needs_room: {slots: 1, weight: 20}
+  next: {no_quest: true, order: 99}
+  source: quests_lighthalzen.txt:6911-6956
+- when: {quest: 12028, region: *office}
+  do: talk
+  npc: *karl
+  retry: 4
+  told:
+  - {zh: 馬上把克雷爾帶進來！, en: "Bring Kurelle in", order: 4}
+  - {zh: 是時候讓你自由行動了，冒險者。, en: "we let you loose, adventurer.", order: 5}
+  next: {order: 5}
+  source: quests_lighthalzen.txt:8291-8428
+- when: {quest: 12028}
+  do: talk
+  npc: *secretary
+  nearest_town: yuno
+  told:
+  - {zh: 總統現在似乎想一個人靜一靜。, en: "to have some privacy now.", order: 5}
+  next: {map: yuno_pre, at: [113, 53]}
+  source: quests_lighthalzen.txt:7438-7490

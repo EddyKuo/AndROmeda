@@ -1,0 +1,83 @@
+# 支線，ep17_2_main 10 以後找塔瑪琳就開始（故障的中繼器做完是 15）。
+# 登記後要找回五個走散的人，誰先誰後都可以。全部完成時任務都刪掉，所以最後一步記 order：99。
+name: 賢者遺跡 安靜的圖書館
+chapter: EP17.2 賢者遺跡
+levels: [130, 275]
+script: npc/re/quests/quests_17_2.txt
+quest_ids: [11621, 11622, 11623, 11624, 11625, 11626, 11627, 11628, 11629, 11630, 11631, 11632, 11633]
+after: 賢者遺跡 故障的中繼器
+exp: [1031336, 0]
+opens: [圖書館的兩個每日任務, 塔瑪琳的每日任務「守護者零件」]
+steps:
+- when: {no_quest: true}
+  do: talk
+  npc: {name: 塔莫琳, map: ba_maison, x: 70, y: 145}
+  nearest_town: ba_maison
+  fight_back: true
+  next: {quest: 11621}
+  source: "quests_17_2.txt:384-648"
+- when: {quest: 11621}
+  do: talk
+  npc: {name: 噴水池, map: ba_maison, x: 85, y: 111}
+  nearest_town: ba_maison
+  fight_back: true
+  next: {quest: 11622}
+  source: "quests_17_2.txt:8034-8215"
+# 說完會被帶進圖書館（ba_lib 159,12）。
+- when: {quest: 11622}
+  do: talk
+  npc: {map: ba_in01, x: 211, y: 183}
+  nearest_town: ba_maison
+  next: {quest: 11623}
+  source: "quests_17_2.txt:8225-8364"
+- when: {quest: 11623}
+  do: talk
+  npc: {map: ba_lib, x: 157, y: 19}
+  nearest_town: ba_lib
+  fight_back: true
+  needs_room: {slots: 1, weight: 5}
+  next: {quest: 11624}
+  source: "quests_17_2.txt:8384-8587"
+- when: {quest: 11624}
+  do: talk
+  npc: {name: 馬克, map: ba_lib, x: 84, y: 85}
+  nearest_town: ba_lib
+  fight_back: true
+  next: {quest: 11629}
+  source: "quests_17_2.txt:8597-8627"
+- when: {quest: 11627}
+  do: talk
+  npc: {name: 塔莫琳, map: ba_lib, x: 96, y: 208}
+  nearest_town: ba_lib
+  fight_back: true
+  next: {quest: 11632}
+  source: "quests_17_2.txt:8629-8684"
+- when: {quest: 11628}
+  do: talk
+  npc: {name: 奧利佛, map: ba_lib, x: 199, y: 233}
+  nearest_town: ba_lib
+  fight_back: true
+  next: {quest: 11633}
+  source: "quests_17_2.txt:8688-8747"
+- when: {quest: 11625}
+  do: talk
+  npc: {name: 米奇, map: ba_lib, x: 112, y: 266}
+  nearest_town: ba_lib
+  fight_back: true
+  next: {quest: 11630}
+  source: "quests_17_2.txt:8751-8777"
+- when: {quest: 11626}
+  do: talk
+  npc: {name: 艾普, map: ba_lib, x: 293, y: 234}
+  nearest_town: ba_lib
+  fight_back: true
+  next: {quest: 11631}
+  source: "quests_17_2.txt:8779-8799"
+- when: {quest: 11629}
+  do: talk
+  npc: {map: ba_lib, x: 157, y: 19}
+  nearest_town: ba_lib
+  fight_back: true
+  needs_room: {slots: 1, weight: 5}
+  next: {order: 99}
+  source: "quests_17_2.txt:8384-8587"

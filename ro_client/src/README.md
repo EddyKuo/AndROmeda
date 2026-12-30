@@ -45,7 +45,7 @@
 | GPS 自動尋路（卡普拉、船、飛空艇） | `windows/`、`app/` | `gps.*`、`gps_services.*`、`navigation.*`、`client_gps.cpp` |
 | 鏡頭旋轉、縮放、俯角 | `app/`、`world/` | `client_events.cpp`、`camera_tilt.hpp`、`world.*` |
 | 點擊與瞄準自動鎖定（`/snap`、`/itemsnap`） | `world/`、`app/` | `target_snap.*`、`client_snap.cpp` |
-| 騎乘與坐騎、手推車跟隨 | `world/` | `mount_body.*`、`cart_follow.*` |
+| 騎乘與坐騎；跟著走的手推車、鷹、狼 | `world/` | `mount_body.*`、`cart_follow.*`、`companion_follow.*` |
 
 ### 戰鬥、技能與特效
 
@@ -53,7 +53,7 @@
 | --- | --- | --- |
 | 普通攻擊、受擊、倒地動作 | `net/`、`world/` | `online_units.cpp`、`online_motion.cpp`、`actor_motion.*` |
 | 攻擊目標腳下的箭頭 | `app/` | `lock_on.*` |
-| 傷害、治療數字與技能失敗訊息 | `skills/`、`world/` | `skill_flow.*`、`hit_timing.hpp`、`head_anchor.hpp` |
+| 傷害、治療數字與技能失敗訊息 | `skills/`、`world/` | `skill_flow.*`、`damage_number.*`、`hit_timing.hpp`、`head_anchor.hpp`；畫圖在 `render/render_numbers.cpp` |
 | 施放技能：走進射程、詠唱、中斷 | `skills/`、`net/` | `skill_reach.hpp`、`cast_cancel.*`、`online_skills.cpp` |
 | 技能的角色動作與命中時機 | `skills/` | `skill_action.*`、`skill_hit_effects.*` |
 | 冷卻扇形、狀態圖示 | `skills/` | `cooldowns.*`、`status_icons.*` |

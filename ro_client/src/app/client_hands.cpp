@@ -485,9 +485,11 @@ void ClientHands::talk(std::uint32_t npc) {
     app_.online->talk(npc);
 }
 
-// The script goes on after a "next", so closing takes as many pages as it still has (clean_up()).
+// The script goes on after a "next", so closing takes as many pages as it still has (clean_up()). Behind a close button
+// there are none: what the same NPC opens then is a new window ("close2; select(...)"), and the menu in it is a question.
 void ClientHands::dialog_close() {
-    closing_ = app_.npc_window.npc(), closing_until_ = now_ms() + closing_ms;
+    const bool over = app_.npc_window.wait() == NpcWindow::Wait::close;
+    closing_ = over ? 0 : app_.npc_window.npc(), closing_until_ = now_ms() + closing_ms;
     app_.npc_cancel();
 }
 

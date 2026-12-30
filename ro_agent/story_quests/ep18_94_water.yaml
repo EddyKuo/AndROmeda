@@ -1,0 +1,49 @@
+# 灰狼村的每日任務：再去拉赫買一個淨水聖物（550 Zeny），把乾淨的水交給布丹。每天清晨四點換日（冷卻任務的 TimeLimit 是 4h）。
+name: 籌措純淨水
+chapter: EP18 祈禱的方向
+after: 淨水聖物
+levels: [170, 275]
+script: npc/re/quests/quests_18.txt
+kind: daily
+again: 8694
+quest_ids: [8695, 8696, 8697]
+exp: [18252408, 2000000]
+never_sell: [1000410, 1000411]
+zeny: 550
+steps:
+- when: {quest: 8697}
+  do: talk
+  npc: {map: wolfvill, x: 103, y: 230}
+  nearest_town: wolfvill
+  needs_room: {slots: 1}
+  answers:
+  - {zh: 我有空, en: I do}
+  next: {quest: 8694}
+  source: quests_18.txt:7949
+- when: {quest: 8696, has: {1000410: 1}}
+  do: talk
+  npc: {name: 水桶, map: wolfvill, x: 104, y: 235}
+  nearest_town: wolfvill
+  needs_room: {slots: 1}
+  next: {quest: 8697}
+  source: quests_18.txt:8255
+- when: {quest_any: [8695, 8696]}
+  do: talk
+  npc: {map: rachel, x: 103, y: 141}
+  nearest_town: rachel
+  cost: 550
+  needs_room: {slots: 1}
+  answers:
+  - {zh: 購買聖物, en: Buy a relic}
+  - {zh: 購買, en: buy}
+  next: {with: {1000410: 1}}
+  source: quests_18.txt:8136
+- when: {no_quest: true}
+  do: talk
+  npc: {map: wolfvill, x: 103, y: 230}
+  nearest_town: wolfvill
+  needs_room: {slots: 1}
+  answers:
+  - {zh: 這不難, en: It won't be difficult}
+  next: {quest: 8695}
+  source: quests_18.txt:7949

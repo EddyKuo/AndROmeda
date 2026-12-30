@@ -1,0 +1,167 @@
+# 每日任務：艾昆妮收 5 片實驗洞地下碉堡（un_bunker）的記憶音盤，交了以後放一次，經驗在放完時給。
+# 身上沒有任何一片記憶音盤碎片（22691–22695）時，還會給一片，用了就回到過去的地下碉堡（un_bk_q）。
+# 所以每次接了工作先把上次拿到的碎片用掉，幫地下碉堡的艾雷倫跑腿（5366–5369，750,000／1,000,000），回來再收音盤。
+# 碎片有五種，拿到哪一種是隨機的，各自落在不同的房間，沒接下那個房間的工作之前門不讓人出去。只寫了 22695（艾雷倫的餐廳）：
+# 他只要跑兩個地方說話。另外四種用掉以後拿蝴蝶翅膀離開，把位置空出來，下次才有機會拿到 22695。
+# 沒有寫的四種：22691 要數人頭（750,000／750,000），22692 要搬五個 1,000 重的箱子，22693 要等葡萄掉在地上，22694 要打發作的病人。
+# 從碉堡的出口走，會把那一天的冷卻時間（5366，22 小時）一起消掉；用蝴蝶翅膀離開就不會。
+name: 收集實驗洞的記憶音盤
+chapter: EP15.2 被遺忘的實驗室
+kind: daily
+after: 實驗洞的記憶音盤
+levels: [140, 275]
+script: npc/re/quests/quests_15_2.txt
+quest_ids: [7652, 7655, 5367, 5368, 5369]
+again: 7653
+exp: [2250000, 2000000]
+reward: []
+never_sell: [6824]
+steps:
+- when: {quest: 7655}
+  do: talk
+  npc: {map: verus04, x: 170, y: 150}           # 音盤播放器
+  nearest_town: ver_tunn
+  needs_room: &room {slots: 3, weight: 240}
+  page_s: 90
+  retry: 12
+  wait_s: 20                                       # 別人正在放
+  answers: []
+  next: {no_quest: true}
+  source: quests_15_2.txt:3126-3434
+# 在過去的地下碉堡裡：5367、5368、5369 是一個一個多出來的，前面的還在，所以從後面的看起。
+- when: {quest: 5369, map: un_bk_q}
+  do: talk
+  npc: &ernon {map: un_bk_q, x: 279, y: 294}    # 運輸執行官艾雷倫
+  nearest_town: un_bk_q
+  answers: []
+  next: {quest: 7652}
+  source: quests_15_2.txt:5280-5310
+- when: {quest: 5368, map: un_bk_q}
+  do: talk
+  npc: {map: un_bk_q, x: 82, y: 323}            # 機械技師艾爾
+  nearest_town: un_bk_q
+  answers:
+  - {zh: 艾雷倫有話要轉告……, en: "The message from Ernon.."}
+  inputs:
+  - {kind: text, value: "You idiots!! Stop wasting material with stupid machines!!", how: "艾雷倫說的那句話，照腳本的原文打，差一個字就少 500,000 Job 經驗"}
+  next: {quest: 5369, keep: true}
+  source: quests_15_2.txt:4056-4080
+- when: {quest: 5367, map: un_bk_q}
+  do: talk
+  npc: {map: un_bk_q, x: 72, y: 53}             # 物流主管，在 Z-2 區
+  nearest_town: un_bk_q
+  answers: []
+  next: {quest: 5368, keep: true}
+  source: quests_15_2.txt:5362-5378
+# 半路離開了：現在的地下碉堡裡有可疑的機關可以再進去一次，超過 22 小時就把任務消掉。
+- when: {quest_any: [5367, 5368, 5369], not_map: un_bk_q}
+  do: talk
+  npc: {map: un_bunker, x: 103, y: 95}          # 可疑的機關
+  nearest_town: un_bunker
+  fight_back: true
+  answers:
+  - {zh: 拉下去, en: "Pull it"}
+  next: {map: un_bk_q}
+  source: quests_15_2.txt:5458-5505
+- when: {quest: 5366, map: un_bk_q}
+  do: talk
+  npc: {map: un_bk_q, x: 97, y: 84}             # 次元移動傳送門
+  nearest_town: un_bk_q
+  answers:
+  - {zh: 回去。, en: "Go back."}
+  next: {map: un_bunker}
+  source: quests_15_2.txt:5433-5456
+- when: {quest: 7652, region: {map: un_bk_q, x: [268, 330], y: [276, 312]}}
+  do: talk
+  npc: *ernon
+  nearest_town: un_bk_q
+  answers:
+  - {zh: 咦？, en: "Eh?"}
+  next: {quest: 5367, keep: true}
+  source: quests_15_2.txt:5181-5217
+# 其他四個房間：離開，碎片就用掉了。
+- when: {quest: 7652, map: un_bk_q, has: {602: 1}}
+  do: use
+  use: [{item: 602}]                             # 蝴蝶翅膀
+  source: npc/re/warps/other/verus.txt:274-285
+# 接了今天的工作才用碎片。放在接工作以前的話，放完音盤剛拿到新的一片就會當場用掉，那時當天的工作已經結束。
+- when: {quest: 7652, not_map: un_bk_q, has: {22695: 1}}
+  do: use
+  use: [{item: 22695}]                           # 記憶音盤碎片
+  next: {map: un_bk_q}
+  source: db/re/item_db_usable.yml 22695
+- when: {quest: 7652, not_map: un_bk_q, has: {22691: 1}}
+  do: use
+  use: [{item: 22691}]                           # 記憶音盤碎片
+  next: {map: un_bk_q}
+  source: db/re/item_db_usable.yml 22691
+- when: {quest: 7652, not_map: un_bk_q, has: {22692: 1}}
+  do: use
+  use: [{item: 22692}]                           # 記憶音盤碎片
+  next: {map: un_bk_q}
+  source: db/re/item_db_usable.yml 22692
+- when: {quest: 7652, not_map: un_bk_q, has: {22693: 1}}
+  do: use
+  use: [{item: 22693}]                           # 記憶音盤碎片
+  next: {map: un_bk_q}
+  source: db/re/item_db_usable.yml 22693
+- when: {quest: 7652, not_map: un_bk_q, has: {22694: 1}}
+  do: use
+  use: [{item: 22694}]                           # 記憶音盤碎片
+  next: {map: un_bk_q}
+  source: db/re/item_db_usable.yml 22694
+- when: {quest: 7652, has: {6824: 5}}
+  do: talk
+  npc: &arquien {map: verus04, x: 172, y: 149}  # 團長艾昆妮，在綠洲的帳篷裡
+  nearest_town: ver_tunn
+  needs_room: *room
+  answers: &talk
+  - {zh: 研究所的記憶音盤, en: "Laboratories Memory Records"}
+  - {zh: 接受。, en: "Accept."}
+  next: {quest: 7655}
+  source: quests_15_2.txt:2681-2740
+- when: {quest: 7652}
+  do: talk
+  npc: {map: un_bunker, x: 50, y: 292}          # 機器殘骸
+  also:
+  - {map: un_bunker, x: 57, y: 314}
+  - {map: un_bunker, x: 128, y: 314}
+  - {map: un_bunker, x: 143, y: 308}
+  - {map: un_bunker, x: 147, y: 287}
+  - {map: un_bunker, x: 87, y: 167}
+  - {map: un_bunker, x: 103, y: 175}
+  - {map: un_bunker, x: 280, y: 243}
+  - {map: un_bunker, x: 288, y: 263}
+  - {map: un_bunker, x: 287, y: 304}
+  - {map: un_bunker, x: 321, y: 305}
+  - {map: un_bunker, x: 382, y: 335}
+  - {map: un_bunker, x: 316, y: 243}
+  - {map: un_bunker, x: 245, y: 360}
+  - {map: un_bunker, x: 286, y: 348}
+  - {map: un_bunker, x: 331, y: 375}
+  in_turn: true
+  retry: 40
+  nearest_town: un_bunker
+  needs_room: *room
+  fight_back: true
+  well_pct: 60
+  answers:
+  - {zh: 仔細檢查。, en: "Check adequately."}
+  source: quests_15_2.txt:2259-2378
+# 過了冷卻時間，第一次說話只是把 7653 消掉，再說一次才接得到。
+- when: {quest: 7653, timer: over}
+  do: talk
+  npc: *arquien
+  nearest_town: ver_tunn
+  needs_room: *room
+  answers: *talk
+  source: quests_15_2.txt:2681-2740
+- when: {no_quest: true}
+  do: talk
+  npc: *arquien
+  nearest_town: ver_tunn
+  needs_room: *room
+  answers: *talk
+  retry: 3
+  next: {quest: 7652}
+  source: quests_15_2.txt:2681-2740

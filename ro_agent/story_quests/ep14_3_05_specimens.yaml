@@ -1,0 +1,100 @@
+# 替巴捷特收集火蟻的蟲繭和索妮雅的枝幹，再拿去救中毒的士兵。給 1,500,000 Job 經驗，打開中央的洞窟（moro_cav）。
+# 後面沒有接別的任務，又要好幾個小時，所以排在這一章最後。掉寶 1 倍時蟲繭和枝幹都是一成，索妮雅只有 17 級，
+# 等級差 16 以上再打對折（db/re/level_penalty.yml）：平均要打五百隻火蟻、五百株索妮雅，實測一分鐘找得到一株多。
+# 火蟻全圖只有 10 隻，但是打掉一個火坑會跑出三隻，所以火坑也一起打。
+# 火坑和索妮雅不管用什麼打，一下都只扣 1。
+name: 索妮雅解藥
+chapter: EP14.3 夢羅克
+levels: [140, 275]
+script: npc/re/quests/quests_14_3_bis.txt
+after: 塔莫琳的裂縫
+quest_ids: [11354, 11355, 11356, 11357, 11358, 11359, 11360, 11361, 11362]
+opens: [神秘的洞窟（moro_cav）]
+exp: [0, 1500000]
+never_sell: [6689, 6690]
+steps:
+- when: {quest: 11354}
+  do: talk
+  npc: {map: moro_vol, x: 142, y: 131}
+  nearest_town: mid_camp
+  next: {quest: 11355}
+  source: quests_14_3_bis.txt:2671-2714
+- when: {quest: 11355, hunted: true, has: {6689: 50}}
+  do: talk
+  npc: {map: moro_vol, x: 142, y: 131}
+  nearest_town: mid_camp
+  next: {quest: 11356}
+  source: quests_14_3_bis.txt:2715-2776
+- when: {quest: 11355, hunted: true}
+  do: gather
+  items:
+  - {item: 6689, count: 50, from: [{monster: 3027, map: moro_vol, amount: 10, few: true, fly: true, also: [3026]}]}
+- when: {quest: 11355}
+  do: gather
+  items:
+  - {kill: 3026, quest: 11355, count: 20, from: [{map: moro_vol}]}
+- when: {quest: 11356}
+  do: talk
+  npc: {map: moro_vol, x: 132, y: 140}
+  nearest_town: mid_camp
+  next: {quest: 11357}
+  source: quests_14_3_bis.txt:2624-2637
+- when: {quest: 11357, hunted: true, has: {6690: 25}}
+  do: talk
+  npc: {map: moro_vol, x: 198, y: 179}
+  nearest_town: mid_camp
+  takes: false
+  next: {quest: 11358}
+  source: quests_14_3_bis.txt:2889-2945
+- when: {quest: 11357, hunted: true}
+  do: gather
+  items:
+  - {item: 6690, count: 25, from: [{monster: 3028, map: moro_vol, amount: 30, fly: true}]}
+- when: {quest: 11357}
+  do: gather
+  items:
+  - {kill: 3028, quest: 11357, count: 25, from: [{map: moro_vol}]}
+- when: {quest: 11358, has: {6690: 25}}
+  do: talk
+  npc: {map: moro_vol, x: 142, y: 131}
+  nearest_town: mid_camp
+  takes: false
+  answers:
+  - {zh: 告訴她中央那塊石頭的事。, en: Tell her about the central rock.}
+  - {zh: 轉述事情經過。, en: Relay what happened.}
+  next: {quest: 11359}
+  source: quests_14_3_bis.txt:2777-2830
+- when: {quest: 11359, has: {6690: 25}}
+  do: talk
+  npc: {map: moro_vol, x: 105, y: 71}
+  nearest_town: mid_camp
+  answers:
+  - {zh: 跟她說話。, en: Talk to him.}
+  - {zh: 交出索妮雅莖。, en: Give Sonia stems.}
+  next: {quest: 11360}
+  source: quests_14_3_bis.txt:3015-3060
+# 莖丟了：再採。
+- when: {quest_any: [11358, 11359]}
+  do: gather
+  items:
+  - {item: 6690, count: 25, from: [{monster: 3028, map: moro_vol, amount: 30, fly: true}]}
+- when: {quest: 11360}
+  do: talk
+  npc: {map: moro_vol, x: 104, y: 70}
+  nearest_town: mid_camp
+  next: {quest: 11361}
+  source: quests_14_3_bis.txt:3114-3125
+- when: {quest: 11361}
+  do: talk
+  npc: {map: moro_vol, x: 105, y: 71}
+  nearest_town: mid_camp
+  next: {quest: 11362}
+  source: quests_14_3_bis.txt:3069-3095
+- when: {quest: 11362}
+  do: talk
+  npc: {map: moro_vol, x: 142, y: 131}
+  nearest_town: mid_camp
+  answers:
+  - {zh: 什麼洞窟？, en: "What cave?"}
+  next: {order: 99}
+  source: quests_14_3_bis.txt:2850-2888

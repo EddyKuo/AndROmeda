@@ -1,0 +1,107 @@
+# 支線。愛魯梅納掉進污水，要去水上花園（1@ghg）打倒席瓦帕皮利亞換解毒劑。一個人做得完。
+# 普通的水上花園不看等級，怪是 136 到 145 級。經驗 3,094,009 只有 Base。
+# 困難的那種要 Base 180，頭目 HP 74,730,723，沒有寫。
+# 進場時的冷卻 16439 做完還在，所以不寫進 quest_ids。
+name: 賢者遺跡 水上花園的解毒劑
+chapter: EP17.2 賢者遺跡
+levels: [130, 275]
+script: npc/re/quests/quests_17_2.txt
+more_scripts: [npc/re/instances/WaterGarden.txt]
+quest_ids: [16427, 16428, 16429, 16430]
+after: 賢者遺跡 故障的中繼器
+exp: [3094009, 0]
+opens: [水上花園的每日任務「狩獵席瓦帕皮利亞」和「失蹤的園丁」]
+steps:
+- when: {no_quest: true}
+  do: talk
+  npc: {name: 藍西斯, map: ba_pw02, x: 42, y: 267}
+  nearest_town: ba_pw02
+  fight_back: true
+  answers:
+  - {zh: 不是該去看醫生嗎？, en: "Shouldn't you see a doctor?"}
+  - {zh: 交給我吧！, en: "Leave it to me!"}
+  next: {quest: 16427}
+  source: "quests_17_2.txt:9514-9667"
+- when: {quest: 16427}
+  do: talk
+  npc: {name: 尼德, map: ba_maison, x: 169, y: 270}
+  nearest_town: ba_maison
+  fight_back: true
+  answers:
+  - {zh: 我需要醫療設施。, en: I need a medical facility.}
+  - {zh: 不，不是我……, en: "No, it's not......"}
+  next: {quest: 16428}
+  source: "quests_17_2.txt:9690-9835"
+- when: {quest: 16428}
+  do: talk
+  npc: {name: 賽修, map: ba_maison, x: 239, y: 47}
+  nearest_town: ba_maison
+  fight_back: true
+  needs_room: {slots: 1, weight: 4}
+  answers:
+  - {zh: 愛魯梅納是我們的夥伴。, en: Elyumina is our colleague.}
+  - {zh: 幫忙。, en: Help.}
+  - {zh: 我馬上回來。, en: "I'll be right back."}
+  next: {quest: 16429}
+  source: "quests_17_2.txt:10047-10606"
+- when: {quest: 16429, hunted: true, not_map: 1@ghg}
+  do: talk
+  npc: {name: 賽修, map: ba_maison, x: 239, y: 47}
+  nearest_town: ba_maison
+  fight_back: true
+  needs_room: {slots: 1, weight: 4}
+  answers:
+  - {zh: 交出席瓦帕皮利亞的葉子, en: Hand over the leaves of Silva Papilla}
+  - {zh: 接過解毒劑。, en: Receive the antidote.}
+  next: {quest: 16430}
+  source: "quests_17_2.txt:10047-10606"
+- when: {quest: 16429, map: 1@ghg}
+  do: trial
+  trial: 水上花園
+  trial_data:
+    kind: maze
+    map: 1@ghg
+    script: npc/re/instances/WaterGarden.txt
+    start: [64, 69]
+    links: [[75, 69, 208, 57], [343, 184, 345, 235]]
+    text: 到下一區
+    opens: []
+    kills: [20622, 20665, 20667, 20669, 20671, 20674, 20677]
+    acts:
+    # 說完話，場上的人每 24 秒被隨機丟到這一區的八個地方之一。打到剩一隻，往下一區的門才開。
+    - {text: 和第一區的園丁說話, speaks: [[216, 58]]}
+    - {text: 清掉第一區的怪, round: [[240, 54], [257, 66], [253, 90], [240, 80], [227, 92]]}
+    - {text: 和第二區的園丁說話, speaks: [[316, 69]]}
+    - {text: 清掉第二區的怪, round: [[330, 72], [340, 82], [327, 86]]}
+    # 踩過這裡，出口的園丁才肯開門。
+    - {text: 走進玫瑰園, treads: [341, 143], near: 1}
+    # 九個地方，走到才冒出三隻。
+    - {text: 清掉玫瑰園的怪, round: [[315, 149], [295, 149], [275, 149], [255, 149], [231, 162], [255, 173], [275, 173], [295, 173], [315, 173]]}
+    # 他先跑 5 秒的進度條才說話，說完人就不見。傳點隨機送到第四區的四個地方之一。
+    - {text: 請園丁開門, speaks: [[344, 173]], until: {gone: [[344, 173]]}, wait_s: 10}
+    - {text: 打倒第四區的兩隻帕皮利亞, round: [[278, 241], [278, 301]], kills: [20671, 20674]}
+    - {text: 請園丁叫出席瓦帕皮利亞, speaks: [[186, 287]], until: {gone: [[186, 287]]}}
+    # 20667，HP 7,375,012。每 33 秒左右把人拉到中間，扣掉一半 HP，再丟到角落。
+    - {text: 打倒席瓦帕皮利亞, round: [[180, 288]], kills: [20667], wait_s: 10, until: {out: [[187, 287]]}}
+    - {text: 請園丁送自己出去, speaks: [[187, 287]], until: {leaves: true}}
+  next: {map: ba_maison}
+  source: "WaterGarden.txt:134-1029"
+- when: {quest: 16429, not_map: 1@ghg}
+  do: instance
+  npc: {name: 哈洛德, map: ba_maison, x: 238, y: 44}
+  nearest_town: ba_maison
+  create: [{zh: 建立水上花園, en: Create Water Garden}]
+  enter: [{zh: 花園入口, en: Garden Entrance}, {zh: 進入水上花園, en: Enter Water Garden}]
+  next: {map: 1@ghg}
+  source: "WaterGarden.txt:14-132"
+# 前一步說完話，他們三個才現身。
+- when: {quest: 16430}
+  do: talk
+  npc: {name: 愛魯梅納, map: ba_maison, x: 234, y: 51}
+  nearest_town: ba_maison
+  fight_back: true
+  needs_room: {slots: 1, weight: 20}
+  answers:
+  - {zh: 交出解毒劑。, en: Hand over the antidote.}
+  next: {order: 99}
+  source: "quests_17_2.txt:9856-10032"

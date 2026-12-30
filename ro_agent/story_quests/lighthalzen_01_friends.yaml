@@ -1,0 +1,140 @@
+# 「朋友」：里希塔樂鎮上城區的達伊戈次和貧民區的麻庫鬧翻了，去朱諾找他們共同的朋友班卡依史丁來勸和。
+# 經驗分兩次給，看當時的等級：Base 91 以上各 70,000，76–90 各 40,000，75 以下各 20,000，所以寫成 91 級才做。
+# 最後拿到里希塔樂的通行證（7350），有了它，兩個警衛每次都放人進出貧民區。
+# 還沒有通行證時，警衛六次裡有一次看別的地方，問到他放行為止（rules/gates.py 的 DOORS）。
+# 達伊戈次要帶的六句話是英文原文，腳本拿來和原文比。說錯了從第一句重來。
+name: 朋友
+chapter: 里希塔樂
+levels: [91, 130]
+opens: 里希塔樂鎮的貧民區（通行證）
+script: npc/quests/quests_lighthalzen.txt
+quest_ids: [12000, 12001, 12002, 12003, 12004, 12005, 12006]
+exp: [140000, 0]
+reward: [{item: 7350, count: 1}, {item: 1201, count: 1}]
+never_sell: [7350, 7351]
+finished:
+- {zh: 等他一出現，我發誓一定要……！, en: "I swear, I'm gonna...!"}
+steps:
+- when: {no_quest: true}
+  do: talk
+  npc: {map: lighthalzen, x: 337, y: 232}
+  nearest_town: lighthalzen
+  next: {quest: 12000}
+  source: quests_lighthalzen.txt:2958-3010
+- when: {quest: 12000}
+  do: talk
+  npc: {map: lhz_in02, x: 201, y: 210}
+  nearest_town: lighthalzen
+  answers:
+  - {zh: 你認識一個叫麻庫的人嗎？, en: "Do you know someone named Maku?"}
+  next: {quest: 12001}
+  source: quests_lighthalzen.txt:2481-2518
+- when: {quest: 12001}
+  do: talk
+  npc: {map: lighthalzen, x: 337, y: 232}
+  nearest_town: lighthalzen
+  answers:
+  - {zh: 其實我見到達伊戈次了，而且……, en: I actually met Digotz and...}
+  next: {quest: 12002}
+  source: quests_lighthalzen.txt:2921-2957
+- when: {quest: 12002, order: 0}
+  do: talk
+  npc: {map: lhz_in02, x: 201, y: 210}
+  nearest_town: lighthalzen
+  answers:
+  - {zh: 嗯，我已經去過了……, en: "Yes, I did already..."}
+  next: {order: 1}
+  source: quests_lighthalzen.txt:2373-2464
+- when: {quest: 12002, order: 1}
+  do: talk
+  npc: {map: lighthalzen, x: 337, y: 232}
+  nearest_town: lighthalzen
+  answers:
+  - {zh: 說到這個……, en: Speaking of which...}
+  inputs:
+  - {kind: text, value: "Hopeless bastard!", ask: 把那個叛徒說的話一句一句告訴我！, ask_en: "has to say, line by line!"}
+  - {kind: text, value: "You're still a stubborn jerk!", ask: 他還說了什麼？！, ask_en: "anyway! What else'd he say?!"}
+  - {kind: text, value: "You owe me at least 3 lunches!", ask: 咕嚕嚕！他接下來說什麼？！, ask_en: "Grrr! What'd he say next?!"}
+  - {kind: text, value: "Not to mention an apology!", ask: 那個白癡還說了什麼？！, ask_en: "What else did that moron say?!"}
+  - {kind: text, value: "But who cares what you think?!", ask: 他、他還跟你說了什麼？！, ask_en: "W-what else did he tell you?!"}
+  - {kind: text, value: "I'm so goddamn happy without you!", ask: 他不可能讓我比現在更火大了！, ask_en: "make me angrier than I am now!"}
+  next: {order: 2}
+  source: quests_lighthalzen.txt:2799-2896
+# 他氣得把人撞開，扣一半 HP。
+- when: {quest: 12002, order: 2}
+  do: talk
+  npc: {map: lighthalzen, x: 337, y: 232}
+  nearest_town: lighthalzen
+  next: {order: 3}
+  source: quests_lighthalzen.txt:2743-2798
+- when: {quest: 12002, order: 3}
+  do: talk
+  npc: {map: lhz_in02, x: 201, y: 210}
+  nearest_town: lighthalzen
+  next: {quest: 12003}
+  source: quests_lighthalzen.txt:2293-2353
+- when: {quest: 12003, order: [0, 3]}
+  do: talk
+  npc: {map: yuno_in04, x: 107, y: 14}
+  nearest_town: yuno
+  next: {order: 4}
+  source: quests_lighthalzen.txt:3016-3034
+- when: {quest: 12003, order: 4}
+  do: talk
+  npc: {map: yuno_in04, x: 96, y: 106}
+  nearest_town: yuno
+  answers:
+  - {zh: 不好意思……, en: Excuse me...}
+  - {zh: 喂……, en: Hey...}
+  - {zh: 喂！你啊……！, en: "HEY YOU...!"}
+  next: {order: 5}
+  source: quests_lighthalzen.txt:3197-3257
+- when: {quest: 12003, order: 5}
+  do: talk
+  npc: {map: yuno_in04, x: 96, y: 106}
+  nearest_town: yuno
+  answers:
+  - {zh: 告訴他麻庫和達伊戈次的事。, en: Tell him about Maku and Digotz.}
+  next: {quest: 12004}
+  source: quests_lighthalzen.txt:3159-3196
+# 書架裡的日記本。
+- when: {quest: 12004, lacks: {7351: 1}}
+  do: talk
+  npc: {map: yuno_in04, x: 168, y: 117}
+  nearest_town: yuno
+  stand: [168, 115]
+  next: {has: {7351: 1}}
+  source: quests_lighthalzen.txt:3275-3298
+- when: {quest: 12004, has: {7351: 1}}
+  do: talk
+  npc: {map: yuno_in04, x: 96, y: 106}
+  nearest_town: yuno
+  next: {quest: 12005}
+  source: quests_lighthalzen.txt:3100-3144
+- when: {quest: 12005, has: {7351: 1}, order: [0, 5]}
+  do: talk
+  npc: {map: lhz_in02, x: 201, y: 210}
+  nearest_town: lighthalzen
+  answers:
+  - {zh: 給他看班卡依史丁的日記本。, en: "Show Benkaistein's Journal."}
+  next: {order: 6}
+  source: quests_lighthalzen.txt:2134-2272
+- when: {quest: 12005, has: {7351: 1}, order: 6}
+  do: talk
+  npc: {map: lighthalzen, x: 337, y: 232}
+  nearest_town: lighthalzen
+  next: {lacks: {7351: 1}}
+  source: quests_lighthalzen.txt:2561-2726
+- when: {quest: 12005, lacks: {7351: 1}}
+  do: talk
+  npc: {map: lhz_in02, x: 201, y: 210}
+  nearest_town: lighthalzen
+  next: {quest: 12006}
+  source: quests_lighthalzen.txt:2054-2122
+- when: {quest: 12006}
+  do: talk
+  npc: {map: yuno_in04, x: 96, y: 106}
+  nearest_town: yuno
+  needs_room: {slots: 2, weight: 60}
+  next: {order: 99}
+  source: quests_lighthalzen.txt:3055-3099

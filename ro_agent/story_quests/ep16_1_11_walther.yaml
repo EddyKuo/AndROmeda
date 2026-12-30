@@ -1,0 +1,49 @@
+# 發特家族的支線：找守護騎士，問地下監獄裡的囚犯，再去貝因斯找一個叫 K 的人。
+# 囚犯要吃的兩種菜（辣炒包子 3 個、蔬菜沙拉 1 個）沒有怪會掉、店裡也沒賣，要有人做料理或在露天商店買，倉庫裡有才會接著做。
+name: 發特家的守護騎士
+chapter: EP16.1 七王
+levels: [100, 275]
+script: npc/re/quests/quests_16_1.txt
+quest_ids: [14470, 14471, 14472, 14473, 14474]
+after: 王宮的請帖
+exp: [1000000, 500000]
+reward: [{item: 6919, count: 10}]
+steps:
+- when: {quest: 14474}
+  do: talk
+  npc: {name: 阿伊建 阿諾發特, map: prt_cas_q, x: 14, y: 184}
+  nearest_town: prontera
+  needs_room: {slots: 1, weight: 100}
+  next: {order: 99}
+  source: quests_16_1.txt:4499-4692
+- when: {quest: 14473}
+  do: talk
+  npc: {name: K, map: veins, x: 156, y: 160}
+  nearest_town: veins
+  needs_room: {slots: 1, weight: 20}
+  next: {quest: 14474}
+  source: quests_16_1.txt:5108-5245
+- when: {quest: 14472, has: {12055: 3, 12065: 1}}
+  do: talk
+  npc: {name: Bigfoot, map: prt_pri00, x: 57, y: 119}
+  nearest_town: prontera
+  next: {quest: 14473}
+  source: quests_16_1.txt:4870-5106
+- when: {quest: 14472}
+  do: gather
+  items:
+  - {item: 12055, count: 3, from: [], shop: ~, note: 料理，露天商店或會做菜的人}
+  - {item: 12065, count: 1, from: [], shop: ~, note: 料理，露天商店或會做菜的人}
+  source: quests_16_1.txt:4870-5106
+- when: {quest: 14471}
+  do: talk
+  npc: {name: Bigfoot, map: prt_pri00, x: 57, y: 119}
+  nearest_town: prontera
+  next: {quest: 14472}
+  source: quests_16_1.txt:4870-5106
+- when: {quest: 14470}
+  do: talk
+  npc: {name: Guardian Knight, map: alberta, x: 187, y: 147}
+  nearest_town: alberta
+  next: {quest: 14471}
+  source: quests_16_1.txt:4694-4827

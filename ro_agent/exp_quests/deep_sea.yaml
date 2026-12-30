@@ -1,0 +1,34 @@
+# 幻影 水路下層（iz_d05_i）的肯納，Base 180。兩個可以同時接，各自一天一次（凌晨 4 點換日）。
+# 數字讀自 npc/re/quests/quests_illusion_dungeons.txt 和 db/re/quest_db.yml。
+# 只要讓傑瑞孟帶下去過一次（變數 ill_underwater 到 5）她就肯說話，那一段由 rules/gates.py 的關卡去說，
+# 所以不用先做完任何劇情。選單後面接的「 - Done」是腳本執行時才拼上去的，用 made 寫出是哪幾塊拼的。
+family: deep_sea
+name: 深海討伐：
+script: npc/re/quests/quests_illusion_dungeons.txt
+way_min: 8
+answers:
+- {zh: 是, en: "Yes"}
+needs_room: {slots: 1}
+each:
+- map: iz_d05_i
+  at: [138, 186]
+  level: 180
+  quest: 3417
+  again: 3418
+  count: {20807: 10, 20809: 10, 20810: 10}
+  exp: [20107500, 14075250]
+  gives: [{item: 25271, count: 1}]
+  answers:
+  - {zh: 討伐深海生物, en: Kill Deep Sea Creatures}
+  - {zh: 討伐深海生物 - 完成, en: Kill Deep Sea Creatures - Done}
+- map: iz_d05_i
+  at: [138, 186]
+  level: 180
+  quest: 3419
+  again: 3420
+  count: {20806: 15, 20808: 15}
+  exp: [20107500, 14075250]
+  gives: [{item: 25271, count: 1}]
+  answers:
+  - {zh: 消滅深海魚人, en: Destroy the Deep Sea Fishmen}
+  - {zh: 消滅深海魚人 - 完成, en: Destroy the Deep Sea Fishmen - Done, made: [Destroy the Deep Sea Fishmen, " - Done"]}

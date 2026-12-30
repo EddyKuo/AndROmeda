@@ -25,12 +25,6 @@ GONE_MS = 400
 WHOSE_MS = 600
 # While we wait for the drop we go to where it will lie, unless we stand this near.
 BESIDE_CELLS = 2
-# From this fullness on it counts what we leave lying for want of room.
-NEARLY_FULL = 0.75
-# With fewer things in the bag than that there are places for anything.
-ROOMY_SLOTS = 50
-# For less than this part of the purse nobody bends down, up to ``leave_below_zeny``.
-PURSE_PART = 20_000
 
 
 def pick_up(s: Situation) -> Outcome:
@@ -204,7 +198,7 @@ def most_pct(s: Situation) -> int:
 
 def _leave(s: Situation, item: GroundItem) -> None:
     """Seen live: a wizard with a bag full to 69% killed for forty minutes more and took nothing of it."""
-    if item.key not in s.memory.left_lying and fullness(s) >= NEARLY_FULL:
+    if item.key not in s.memory.left_lying and fullness(s) * 100 >= s.profile.settings.items.pickup.nearly_full_pct:
         s.memory.left_lying.add(item.key)
         s.memory.town.passed_up += PAYS.get(item.item_id, 0) * item.amount
 
@@ -214,8 +208,9 @@ def fullness(s: Situation) -> float:
     top = most_pct(s)
     pct = (s.me.weight or 0) * 100 / (s.me.max_weight or 1)
     last = BAG_SLOTS - s.config.loot.min_free_slots
-    roomy = s.profile.settings.items.pickup.take_all_below_pct
-    by_place = (len(s.frame.bag) - ROOMY_SLOTS) / max(1, last - ROOMY_SLOTS)
+    pickup = s.profile.settings.items.pickup
+    roomy, slots = pickup.take_all_below_pct, pickup.roomy_slots
+    by_place = (len(s.frame.bag) - slots) / max(1, last - slots)
     return min(1.0, max(0.0, (pct - roomy) / (top - roomy), by_place))
 
 
@@ -244,15 +239,15 @@ def _not_worth_it(s: Situation, item: GroundItem) -> str | None:
 def _too_cheap(s: Situation, item: GroundItem, price: int, each: int) -> str | None:
     pickup = s.profile.settings.items.pickup
     full, brings = fullness(s), price * item.amount
-    if brings < min(pickup.leave_below_zeny, (s.me.zeny or 0) // PURSE_PART):
+    if brings < min(pickup.leave_below_zeny, (s.me.zeny or 0) // pickup.purse_part):
         return f"只賣 {brings:,} Zeny，不值得停下來"
     if price * 10 < least_worth(full, *pickup.zeny_per_weight) * each:
         if not _always_taken(s, item.item_id):
             _leave(s, item)
         return f"一個只賣 {price:,} Zeny、重 {each / 10:g}，背包的空位用掉 {round(full * 100)}%，留給值錢的"
     new = all(b.item_id != item.item_id for b in s.frame.bag) or item.category == "equipment"
-    last = pickup.last_slot_zeny
-    if new and brings < last * max(0.0, (len(s.frame.bag) - ROOMY_SLOTS) / (BAG_SLOTS - ROOMY_SLOTS)) ** 2:
+    last, slots = pickup.last_slot_zeny, pickup.roomy_slots
+    if new and brings < last * max(0.0, (len(s.frame.bag) - slots) / (BAG_SLOTS - slots)) ** 2:
         if not _always_taken(s, item.item_id):
             _leave(s, item)
         return f"只賣 {brings:,} Zeny，背包剩 {BAG_SLOTS - len(s.frame.bag)} 格，留給值錢的"

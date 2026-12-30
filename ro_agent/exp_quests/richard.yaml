@@ -1,0 +1,37 @@
+# 理查家的戰士修練（16.1，每天一次）：管家要人打 50 隻某一族、Lv 140 以上的怪，打哪一族由自己選，一次只能接一種。
+# 這裡只寫兩種：動物在普隆德拉地下監獄打，和囚犯的差事（prison.yaml）同一個地方；昆蟲在開枝散葉的大地（ecl_fild01）打。
+# 要先跟波說過話（story_quests/ep16_1_14_richard.yaml）。
+# 數字讀自 npc/re/quests/quests_16_1.txt 和 db/re/quest_db.yml。
+family: richard
+name: 理查家的：
+after: 理查家的戰士修練
+script: npc/re/quests/quests_16_1.txt
+way_min: 4
+npc: [prt_cas_q, 80, 80]
+town: prontera
+one_at_a_time: true
+by_words: true  # 腳本只查一次 Base 140
+answers:
+- {zh: 挑戰。, en: Try.}
+count: 50
+each:
+- map: prt_prison
+  quest: 5405
+  level: 140
+  until: 275
+  again: 5414
+  exp: [500000, 550000]
+  gives: [{item: 6919, count: 4}]
+  needs_room: {slots: 1, weight: 131}
+  answers:
+  - {zh: 戰士修練－動物, en: Warrior Discipline-Animal}
+- map: ecl_fild01
+  quest: 5406
+  level: 140
+  until: 275
+  again: 5414
+  exp: [500000, 550000]
+  gives: [{item: 6919, count: 4}]
+  needs_room: {slots: 1, weight: 131}
+  answers:
+  - {zh: 戰士修練－昆蟲, en: Warrior Discipline-Insect}

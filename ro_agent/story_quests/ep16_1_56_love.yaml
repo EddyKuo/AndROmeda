@@ -1,0 +1,65 @@
+# 約爾根的每日任務（凌晨 4 點重來）：替他把梅杜莎身上的石頭和永恆玫瑰送給女僕。第一次多傳兩趟話，任務是 14488–14491。
+# 每次要一朵永恆玫瑰（41,250 Zeny）和 15 顆石頭（打梅杜莎，任務在身上才會掉）。
+name: 約爾根的信物
+chapter: EP16.1 七王
+kind: daily
+again: 14492
+levels: [100, 275]
+script: npc/re/quests/quests_16_1.txt
+zeny: 41250
+quest_ids: [14488, 14489, 14490, 14491, 14493, 14494]
+after: 魏格納家的信物
+exp: [200000, 200000]
+reward: [{item: 6919, count: 4}]
+steps:
+- when: {quest_any: [14491, 14494]}
+  do: talk
+  npc: {name: 尤爾根 魏格納, map: prt_cas_q, x: 95, y: 9}
+  nearest_town: prontera
+  needs_room: {slots: 1, weight: 40}
+  next: {quest: 14492}
+  source: quests_16_1.txt:10361-11534
+- when: {quest: 14490, has: {748: 1, 6927: 15}}
+  do: talk
+  npc: {name: Maid, map: prt_cas, x: 322, y: 216}
+  nearest_town: prontera
+  next: {quest: 14491}
+  source: quests_16_1.txt:12061-12573
+- when: {quest: 14493, has: {748: 1, 6927: 15}}
+  do: talk
+  npc: {name: Maid, map: prt_cas, x: 322, y: 216}
+  nearest_town: prontera
+  next: {quest: 14494}
+  source: quests_16_1.txt:12061-12573
+- when: {quest_any: [14490, 14493]}
+  do: gather
+  items:
+  - {item: 6927, count: 15, from: [{monster: 1148, name: 梅杜莎, map: beach_dun, amount: 60, chance_pct: 30}], shop: ~}
+  - {item: 748, count: 1, from: [], shop: {map: morocc, x: 34, y: 68, price: 41250}}
+  source: quests_16_1.txt:12337-12502
+- when: {quest: 14489}
+  do: talk
+  npc: {name: 尤爾根 魏格納, map: prt_cas_q, x: 95, y: 9}
+  nearest_town: prontera
+  next: {quest: 14490}
+  source: quests_16_1.txt:10361-11534
+- when: {quest: 14488}
+  do: talk
+  npc: {name: Maid, map: prt_cas, x: 322, y: 216}
+  nearest_town: prontera
+  next: {quest: 14489}
+  source: quests_16_1.txt:12061-12573
+- when: {quest: 14492, timer: over}
+  do: talk
+  npc: {name: 尤爾根 魏格納, map: prt_cas_q, x: 95, y: 9}
+  nearest_town: prontera
+  next: {quest: 14493}
+  source: quests_16_1.txt:10361-11534
+- when: {no_quest: true}
+  do: talk
+  npc: {name: 尤爾根 魏格納, map: prt_cas_q, x: 95, y: 9}
+  nearest_town: prontera
+  answers:
+  - {zh: 好。, en: OK.}
+  next: {quest: 14488}
+  source: quests_16_1.txt:10361-11534

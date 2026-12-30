@@ -26,18 +26,21 @@ from agent_stamps import ROOT, finish, watch
 
 sys.path.insert(0, str(ROOT / "ro_agent" / "src"))
 
-from ro_agent.config import builds, routes
+from ro_agent.config import builds, maps, routes
 from ro_agent.config.careers import ABOUT, FOLDER, KINDS, Career
 from ro_agent.config.ladder import TOP, Ladders, ladder
 from ro_agent.config.ladder import read as read_ladders
-from ro_agent.config.routes import FOR_EXP, FOR_MONEY, Route
+from ro_agent.config.one_map import usual_step
+from ro_agent.config.routes import FOR_EXP, FOR_MONEY, Route, Step
+from ro_agent.config.style_words import AND, SLOTS, in_full
 from ro_agent.rules import grounds as reckoned
 from ro_agent.rules import job_tree
 
 PRESETS = ROOT / "ro_agent" / "presets"
-MAPS = PRESETS / "maps.json"
 GOALS = PRESETS / "gear_goals.json"
 LINE = "# " + "=" * 76
+# Letters in a line, for the editor.
+WIDTH = 116
 # The Base levels that a job of this tier is played at: a first job has all of its points at Base 60 to 70.
 LEVELS = {
     job_tree.FIRST: (1, 70),
@@ -54,18 +57,6 @@ ABOUT_THE_NUMBERS = {
     "200 級以上沒有實測過，可能高估好幾倍。",
 }
 SEXES = {"male": "男", "female": "女"}
-SLOTS = {
-    "head_top": "頭上",
-    "head_mid": "頭中",
-    "head_low": "頭下",
-    "armor": "鎧甲",
-    "right_hand": "武器",
-    "left_hand": "左手",
-    "garment": "披肩",
-    "shoes": "鞋子",
-    "accessory_right": "飾品",
-    "accessory_left": "飾品",
-}
 
 
 @dataclass(frozen=True)
@@ -82,7 +73,7 @@ class Part:
 class Source:
     jobs: tuple[builds.Job, ...]
     known: tuple[Route, ...]
-    maps: dict[str, dict[str, Any]]
+    grounds: maps.Grounds
     goals: dict[str, dict[str, Any]]
     # What is hunted for a piece of gear, by the name of the hunt.
     prey: dict[str, list[str]]
@@ -90,12 +81,11 @@ class Source:
 
 
 def read() -> Source:
-    rows = json.loads(MAPS.read_text(encoding="utf-8"))["maps"]
     goals = json.loads(GOALS.read_text(encoding="utf-8")) if GOALS.is_file() else {"careers": [], "pieces": []}
     return Source(
         builds.read(PRESETS),
         routes.read(PRESETS),
-        {ground["map"]: ground for ground in rows},
+        maps.read(PRESETS),
         {own["career"]: own for own in goals["careers"]},
         {piece["name"]: _prey(piece) for piece in goals["pieces"]},
         read_ladders(PRESETS),
@@ -158,7 +148,7 @@ def some(names: Sequence[str], most: int = 4) -> str:
 
 
 def between(low: int, high: int) -> str:
-    return f"{low}–{high - 1}" if high < TOP else f"{low} 以上"
+    return f"{low}–{high - 1} 級" if high < TOP else f"{low} 級以上"
 
 
 def in_an_hour(part: Part, name: str, low: int, high: int, aim: str) -> str:
@@ -180,10 +170,6 @@ def plain(value: float) -> str:
             two = float(f"{value / size:.2g}")
             return f"{two:g}{word}" if two < 10 else f"{two:.0f}{word}"
     return "0"
-
-
-def by_job(part: Part, alone: bool) -> list[str]:
-    return [] if alone else ["#", f"#  {'、'.join(part.jobs)}："]
 
 
 # --- the chapters --------------------------------------------------------------------------------
@@ -218,53 +204,166 @@ def ways_to_fight(styles: Sequence[builds.Style]) -> Iterator[str]:
     yield from table([(style.name, style.use) for style in styles])
 
 
-def grounds(source: Source, parts: Sequence[Part], style: str) -> Iterator[str]:
-    yield f"# ---------- 一路練到四轉：每個等級的地圖（{style}）----------"
-    yield "# 等級到了就回城換下一張。倒下一次先退回前一張，升 1 級再來。"
-    yield f"# {ABOUT_THE_NUMBERS[FOR_EXP]}"
-    for part in parts:
-        yield from by_job(part, len(parts) == 1)
-        steps = [step for step in part.way.steps if step.low < part.high and step.high > part.low]
-        rows = [("Base", "地圖", "每小時經驗", "打什麼")]
-        young = min((step.low for step in steps), default=1)
-        if part.low < young:
-            rows.append((between(1, young), "普隆德拉原野（prt_fild08）", "", "新手區，波利、瘋兔這些"))
-        rows += [
-            (
-                between(max(step.low, part.low), min(step.high, part.high)),
-                f"{step.map_name}（{step.map}）",
-                in_an_hour(part, step.map, max(step.low, part.low), min(step.high, part.high), FOR_EXP),
-                some([name for _, name in step.hunt]),
-            )
-            for step in steps
-        ]
-        yield from table(rows)
+def flow(rows: Sequence[str], indent: int, begin: str, end: str) -> Iterator[str]:
+    """Words of a list or a chapter on as many lines as they need."""
+    line = " " * indent + begin
+    for at, word in enumerate(rows):
+        piece = word + (end if at == len(rows) - 1 else ",")
+        if len(line) + len(piece) + 1 > WIDTH and line.strip():
+            yield line.rstrip()
+            line = " " * (indent + 2)
+        line += piece + " "
+    yield line.rstrip()
 
 
-def single(source: Source, parts: Sequence[Part], aim: str) -> Iterator[str]:
-    head = "經驗多、又打得過的" if aim == FOR_EXP else "東西好賣、又打得過的"
-    yield f"# 只待在一張地圖，照等級挑{head}："
-    yield f"# {ABOUT_THE_NUMBERS[aim]}"
-    # The same map for all of them needs to be told once.
-    told: list[tuple[list[Part], list[tuple[str, ...]]]] = []
+def named(pairs: Sequence[tuple[int, str]]) -> str:
+    return f"[{', '.join(quoted(id_, name) for id_, name in pairs)}]"
+
+
+def quoted(id_: int, name: str) -> str:
+    return f'"{in_full(id_, name)}"'
+
+
+def map_row(low: int, high: int, step: Step, about: str) -> Iterator[str]:
+    """A map with all that the program knows to do there."""
+    yield f"{' ' * 12}# {between(low, high)}　{about}"
+    words = [f"levels: [{low}, {high}]", f"map: {step.map}", f"monsters: {named(step.hunt)}"]
+    if step.avoid:
+        words.append(f"avoid: {named(step.avoid)}")
+    if step.ammo:
+        words.append(f"arrows: {named([(id_, name) for id_, name, _ in step.ammo])}")
+    yield from one_of_a_list(words, 12)
+
+
+def one_of_a_list(words: Sequence[str], deep: int) -> Iterator[str]:
+    """``- { word, word }`` in as few lines as fit."""
+    line = f"{' ' * deep}- {{ "
+    for at, word in enumerate(words):
+        piece = word + (" }" if at == len(words) - 1 else ",")
+        if len(line) + len(piece) > WIDTH and at > 1:
+            yield line.rstrip()
+            line = " " * (deep + 2)
+        if len(line) + len(piece) > WIDTH:
+            # Cut only between the names.
+            *full, line = flow(piece.split(", "), deep + 2, "", "")
+            yield from full
+        else:
+            line += piece
+        line += " "
+    yield line.rstrip()
+
+
+def own_maps(source: Source, parts: Sequence[Part], aim: str) -> Iterator[str]:
+    """``aim`` empty: the whole way, one map after the other. Else the single maps for it."""
+    yield f"{' ' * 8}maps:"
     for part in parts:
-        rows = []
-        for rung in ladder(part.way, aim, source.ladders):
-            if rung.low >= part.high or rung.high <= part.low:
+        yield f"{' ' * 10}{AND.join(part.jobs)}:"
+        rows: list[tuple[int, int, Step]] = []
+        if aim:
+            for rung in ladder(part.way, aim, source.ladders):
+                rows.append((rung.low, rung.high, usual_step(source.grounds, part.way, rung.map, aim)))
+        else:
+            rows = [(step.low, step.high, step) for step in part.way.steps]
+            if rows[0][0] > 1 and part.low < rows[0][0]:
+                yield f"{' ' * 12}# {between(1, rows[0][0])}　在新手區（prt_fild08），打波利、瘋兔這些"
+        for low, high, step in rows:
+            if low >= part.high or high <= part.low:
                 continue
-            ground = source.maps[rung.map]
-            levels = between(max(rung.low, part.low), min(rung.high, part.high))
-            more = [name for _, name in ground.get("sell", ())] if aim == FOR_MONEY else _hunted(part, rung.map)
-            hour = in_an_hour(part, rung.map, max(rung.low, part.low), min(rung.high, part.high), aim)
-            rows.append((levels, f"{ground['name']}（{rung.map}）", hour, some(more)))
-        told.append(([part], rows))
-    for own, rows in told:
-        yield from by_job(own[0], len(told) == 1)
-        yield from table([("Base", "地圖", "每小時", "賣什麼" if aim == FOR_MONEY else "打什麼"), *rows])
+            hour = in_an_hour(part, step.map, max(low, part.low), min(high, part.high), aim or FOR_EXP)
+            unit = "" if aim == FOR_MONEY else "經驗"
+            about = f"{step.map_name}{f'，每小時約 {hour}{unit}' if hour else ''}"
+            yield from map_row(low, high, step, about)
 
 
-def _hunted(part: Part, name: str) -> list[str]:
-    return next(([mob for _, mob in step.hunt] for step in part.way.steps if step.map == name), [])
+def forms(job: job_tree.Job) -> Iterator[frozenset[int]]:
+    """The jobs of the way as the character has them: the first one comes back after the rebirth, and a third job is
+    not the same for who has not been born anew."""
+    way = [one for name in job_tree.way(job.name) if (one := job_tree.find(name)) is not None]
+    for one in way:
+        if one.tier == job_tree.REBORN:
+            yield from (first.high for first in way if first.tier == job_tree.FIRST and first.high)
+        else:
+            yield one.ids if one.tier == job_tree.FIRST else one.high or one.ids
+
+
+def own_points(source: Source, job: job_tree.Job, style: str) -> Iterator[str]:
+    chosen = builds.pick(source.jobs, style, job.every)[0]
+    told: list[tuple[list[str], builds.Build]] = []
+    for ids in forms(job):
+        name = next(known.name for known in source.jobs if not ids.isdisjoint(known.ids))
+        build = chosen[min(ids)]
+        if any(name in names for names, _ in told):
+            continue
+        if told and (told[-1][1].stats, told[-1][1].skills) == (build.stats, build.skills):
+            told[-1][0].append(name)
+        else:
+            told.append(([name], build))
+    yield f"{' ' * 8}points:"
+    for names, build in told:
+        yield f"{' ' * 10}{AND.join(names)}:"
+        for key, pairs in (
+            ("stats", [(stat, until) for stat, until in build.stats]),
+            ("skills", [(quoted(id_, name), until) for id_, until, name in build.skills]),
+        ):
+            yield f"{' ' * 12}{key}:"
+            for round_ in rounds(pairs):
+                yield from flow([f"{word}: {until}" for word, until in round_], 14, "- { ", " }")
+
+
+def rounds(pairs: Sequence[tuple[str, int]]) -> list[list[tuple[str, int]]]:
+    """In one line of a chapter each name can stand only once."""
+    found: list[list[tuple[str, int]]] = [[]]
+    for word, until in pairs:
+        if any(word == before for before, _ in found[-1]):
+            found.append([])
+        found[-1].append((word, until))
+    return found
+
+
+def own_gear(source: Source, job: job_tree.Job, style: str) -> Iterator[str]:
+    listed = source.goals.get(job.constant)
+    goals = [g for g in (listed["goals"] if listed else ()) if not g.get("styles") or style in g["styles"]]
+    if not goals:
+        return
+    yield f"{' ' * 8}gear:"
+    words = {bits: word for word, bits in SLOTS.items()}
+    for goal in goals:
+        parts = [f"level: {goal['from']}", *([f"until: {goal['until']}"] if goal.get("until") else [])]
+        parts += [f"slot: {words[goal['slot']]}", f"item: {quoted(goal['item'], goal['name'])}"]
+        parts += [f"refine: {goal['refine']}"] if goal.get("refine") else []
+        parts += [f"cards: {named(goal['cards'])}"] if goal.get("cards") else []
+        (line, *more), how = one_of_a_list(parts, 10), _how(source, goal)
+        if how and (more or len(line) + len(how) + 4 > WIDTH):
+            yield f"{' ' * 10}# {how}"
+            how = ""
+        yield f"{line}{f'  # {how}' if how else ''}"
+        yield from more
+
+
+def _how(source: Source, goal: dict[str, Any]) -> str:
+    found = []
+    for way in goal["get"]:
+        if way["kind"] == "buy":
+            found.append(f"買，{min(shop['price'] for shop in way['shops']):,} Zeny")
+        elif way["kind"] == "drop":
+            found.append(f"打{some(source.prey[way['piece']], 2)}（{way['map']}）")
+        elif way["kind"] == "quest":
+            found.append(f"任務「{way['quest']}」")
+        else:
+            found.append("自己做" if way["kind"] == "forge" else "找人製作")
+    # The first two are enough to know where it comes from.
+    return "，或".join(found[:2])
+
+
+def own_styles(source: Source, job: job_tree.Job, aim: str = "") -> Iterator[str]:
+    """What the program would do by itself, for each way to fight."""
+    yield "    styles:"
+    for style in styles_of(source, job):
+        yield f"      {style.name}:"
+        yield from own_maps(source, parts_of(source, job, style.name), aim)
+        if not aim:
+            yield from own_points(source, job, style.name)
+            yield from own_gear(source, job, style.name)
 
 
 def shopping(parts: Sequence[Part]) -> Iterator[str]:
@@ -352,9 +451,6 @@ def career(source: Source, job: job_tree.Job) -> str:
         "#",
         *changes(job),
         "#",
-        *grounds(source, parts, style),
-        *(["#", *found] if (found := list(gear(source, job, style))) else []),
-        "#",
         *shopping(parts),
         "",
         "plans:",
@@ -362,7 +458,7 @@ def career(source: Source, job: job_tree.Job) -> str:
         "    mode: active",
         *_character(job),
         row(f"    job_change: {job.name}", "不想練到四轉，就改成前面的職業。轉了不能復原"),
-        row("    route: 自動", "照上面的表換地圖"),
+        row("    route: 自動", "照下面 styles 的 maps 換地圖。倒下一次先退回前一張，升 1 級再來"),
         _build(style),
         row("    exp_quests: false", "true＝70 級起順路接每天能重做的討伐任務，多拿經驗但花藥水錢"),
         row("    eden_quests: true", "做伊甸園的課程和教學，拿免費裝備和經驗。不要就改成 false"),
@@ -373,7 +469,15 @@ def career(source: Source, job: job_tree.Job) -> str:
         row('        "@others": store', "不在任何分類裡的東西存倉。轉職要的材料會自己留著"),
         '        "蝴蝶翅膀 #602": { min: 1, buy_to: 3 }   # 從遠方回城用',
         "",
-        *(f"  {row}" for row in single(source, parts, FOR_EXP)),
+        "    # ---------- 每個流派的地圖、怪、配點、裝備：改了就照你的 ----------",
+        "    # 下面寫的就是程式會自己選的。沒改的行照舊，刪掉的行也照內建的，改過的行才算你的。",
+        "    # maps　 levels 是 [從幾級, 到幾級]，到了後面那個數字就換下一張。monsters 前面的先打，avoid 是不主動打、",
+        "    # 　　　 被打到就飛走的。換了 map，monsters 也要換成那張地圖的怪，或整個刪掉讓它自己選。",
+        "    # points 由上往下、由左到右點，數字是點到多少，已經點過的會跳過。點了不能復原。",
+        "    # gear　 寫了某個部位，那個部位就全部照你寫的。cards 是想插的卡片。",
+        f"    # {ABOUT_THE_NUMBERS[FOR_EXP]}",
+        *own_styles(source, job),
+        "",
         f"  {exp}:",
         "    mode: active",
         *_character(job),
@@ -381,7 +485,11 @@ def career(source: Source, job: job_tree.Job) -> str:
         row("    route: 單地圖練功", "← 讓它挑，或指定一張：{ map: 地圖代號, aim: 練功 }，幾級都不換"),
         _build(style),
         "",
-        *(f"  {row}" for row in single(source, parts, FOR_MONEY)),
+        "    # 只待在一張地圖，照等級挑經驗多、又打得過的。寫法和上面那個方案的 maps 一樣。",
+        "    # 配點和裝備沒寫就照內建的，要改就把上面那個方案的 points 和 gear 抄過來。",
+        f"    # {ABOUT_THE_NUMBERS[FOR_EXP]}",
+        *own_styles(source, job, FOR_EXP),
+        "",
         f"  {money}:",
         "    mode: active",
         *_character(job),
@@ -394,6 +502,10 @@ def career(source: Source, job: job_tree.Job) -> str:
         "      each:",
         row('        "@寶石": sell', "想留著就改成 store"),
         row('        "@精煉材料": store', "想換錢就改成 sell"),
+        "",
+        "    # 只待在一張地圖，照等級挑東西好賣、又打得過的。寫法和第一個方案的 maps 一樣。",
+        f"    # {ABOUT_THE_NUMBERS[FOR_MONEY]}",
+        *own_styles(source, job, FOR_MONEY),
     ]
     return "\n".join(rows) + "\n"
 

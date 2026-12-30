@@ -1,0 +1,77 @@
+# 北邊的滅亡祈禱團：40 顆祈福石頭、30 份怪獸血液、30 個火焰巨石怪石牙、30 個火焰傘蜥頸。最後給 2,000,000 Base 經驗。
+name: 滅亡的祝福
+chapter: EP14.3 夢羅克
+levels: [150, 275]
+script: npc/re/quests/quests_14_3_bis.txt
+after: 火焰盆地的調查
+quest_ids: [1297, 1270, 1271, 1272, 1273, 1274, 1275]
+exp: [2000000, 0]
+never_sell: [6693, 6694, 6695, 6696]
+steps:
+- when: {quest: 1297}
+  do: talk
+  npc: {map: moro_vol, x: 91, y: 197}
+  nearest_town: mid_camp
+  needs_room: {slots: 1, weight: 140}
+  answers:
+  - {zh: 回去吧！, en: Go back!}
+  - {zh: 你能證明嗎？, en: "Can you prove it?"}
+  - {zh: 滅亡之地？, en: "Doomsland?"}
+  - {zh: 我去收集石頭。, en: I'll collect the stones.}
+  next: {quest: 1270}
+  source: quests_14_3_bis.txt:3745-3845
+- when: {quest: 1270, has: {6693: 40}}
+  do: talk
+  npc: {map: moro_vol, x: 91, y: 197}
+  nearest_town: mid_camp
+  answers:
+  - {zh: 停手。, en: Stop throwing.}
+  next: {quest: 1271}
+  source: quests_14_3_bis.txt:3847-3932
+- when: {quest: 1270}
+  do: gather
+  items:
+  - {item: 6693, count: 40, from: [{monster: 3023, map: moro_vol, amount: 30, fly: true}]}
+- when: {quest: 1271}
+  do: talk
+  npc: {map: moro_vol, x: 91, y: 197}
+  nearest_town: mid_camp
+  answers:
+  - {zh: 我去收集怪獸血液。, en: I'll collect Monster Bloods.}
+  next: {quest: 1272}
+  source: quests_14_3_bis.txt:4014-4036
+- when: {quest: 1272, has: {6694: 30}}
+  do: talk
+  npc: {map: moro_vol, x: 91, y: 197}
+  nearest_town: mid_camp
+  next: {quest: 1273}
+  source: quests_14_3_bis.txt:4038-4087
+- when: {quest: 1272}
+  do: gather
+  items:
+  - {item: 6694, count: 30, from: [{monster: 3022, map: moro_vol, amount: 30, fly: true}, {monster: 3021, map: moro_vol, amount: 30, fly: true}]}
+- when: {quest: 1273}
+  do: talk
+  npc: {map: moro_vol, x: 95, y: 195}
+  nearest_town: mid_camp
+  answers:
+  - {zh: 我去帶來。, en: I'll bring them.}
+  next: {quest: 1274}
+  source: quests_14_3_bis.txt:4178-4202
+- when: {quest: 1274, has: {6695: 30, 6696: 30}}
+  do: talk
+  npc: {map: moro_vol, x: 95, y: 195}
+  nearest_town: mid_camp
+  next: {quest: 1275}
+  source: quests_14_3_bis.txt:4205-4275
+- when: {quest: 1274}
+  do: gather
+  items:
+  - {item: 6695, count: 30, from: [{monster: 3023, map: moro_vol, amount: 30, fly: true}]}
+  - {item: 6696, count: 30, from: [{monster: 3022, map: moro_vol, amount: 30, fly: true}]}
+- when: {quest: 1275}
+  do: talk
+  npc: {map: moro_vol, x: 91, y: 197}
+  nearest_town: mid_camp
+  next: {order: 99}
+  source: quests_14_3_bis.txt:4095-4116

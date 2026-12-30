@@ -27,12 +27,13 @@ public sealed class NpcScriptWireTests(ServerFixture f)
     /// #3rdgc_battleroom01 (npc/re/jobs/3-1/guillotine_cross.txt:2332-2353) warps into job3_guil02 34,44, on top of
     /// #3rdgc_room01_mag01's 2x2 OnTouch_ (:2371-2392), then reaches close. pc_setpos sends ZC_NPCACK_MAPMOVE before
     /// the script goes on, so the client loads the map first; its CZ_CLOSE_DIALOG would be dropped while it is off
-    /// the map (clif.cpp:25791-25792). The touch then waits behind the warping script and runs when it ends.
-    /// ro_server used to send the close first (the warp ran after the script's map job), so a client closing at once
-    /// lost the close and the touch never ran.
+    /// the map (clif.cpp:25791-25792). ro_server used to send the close first (the warp ran after the script's map
+    /// job), so a client closing at once lost the close and the touch never ran.
+    /// Arriving ends the script that still waits for that close (clif_parse_LoadEndAck, clif.cpp:11002-11011), before
+    /// the touch areas are looked at further down in the same function: the touch runs without any answer.
     /// </summary>
     [Fact]
-    public async Task AScriptWarpOntoAnOnTouchAreaRunsItAfterTheScriptEnds()
+    public async Task AScriptWarpOntoAnOnTouchAreaRunsItOnArrival()
     {
         const string door = "TouchDoor#twtest", room = "#touchroom_twtest", probe = "$@touchwarp_probe";
         var file = Path.Combine(Path.GetTempPath(), $"ro_touchwarp_{Guid.NewGuid():N}.txt");
@@ -67,13 +68,14 @@ public sealed class NpcScriptWireTests(ServerFixture f)
             Assert.Equal([ZcNpcackMapmove.PacketId, ZcCloseDialog.PacketId], order);
             await WaitProbe(probe, 1);
 
-            // the client loads, then closes the dialog
+            // the client loads: the door's script ends, the touch runs
             await c.Map.SendAsync(new CzNotifyActorinit());
             await c.Map.ExpectAsync(ZcMappropertyR2.PacketId);
-            await c.Map.DrainAsync(0.5);
-            Assert.Equal(1, Probe(probe)); // queued behind the door's script (npc_event_sub)
-            await c.Map.SendAsync(new CzCloseDialog { NpcId = (uint)doorNpc.Id });
             await WaitProbe(probe, 11);
+            // the answer to the window that is gone does nothing any more
+            await c.Map.SendAsync(new CzCloseDialog { NpcId = (uint)doorNpc.Id });
+            await c.Map.DrainAsync(0.5);
+            Assert.Equal(11, Probe(probe));
             Assert.Equal(("prontera", 150, 130), (p.Map!.Name, p.X, p.Y));
         }
         finally

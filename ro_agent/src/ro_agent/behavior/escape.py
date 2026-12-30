@@ -3,6 +3,8 @@
 
 from __future__ import annotations
 
+from collections.abc import Container
+
 from ro_agent.behavior.memory import CASTS, WINGS, Memory, is_flight
 from ro_agent.behavior.monsters import on_lock_map
 from ro_agent.behavior.movement import MAX_FAILURES, leave, stand_up
@@ -25,11 +27,11 @@ FROM_THE_KEPT_MS = 60_000
 EMPTY_MS = 180_000
 # Who is around where we came down shows within this time.
 LOOK_MS = 1_000
-# So long the foe of a quest is struck with others around it, or until there are so many, or until two and a half
-# times our HP has gone in the last five seconds: a syrup every second is still cheaper than to find it again,
-# which took 20 to 30 wings and up to a minute. Whoever is about to fall flies anyway (recovery.flee).
+# So long the foe of a quest is struck with others around it, or until there are ``boss_crowd``, or until so many times
+# our HP (``boss_lost_hp_times``) has gone in the last five seconds: a syrup every second is still cheaper than to find
+# it again, which took 20 to 30 wings and up to a minute. Whoever is about to fall flies anyway (recovery.flee).
 # With so little HP left it is ended where it stands.
-CROWD_OF_TWO, CROWDED_MS, TOO_MANY, TOO_MUCH, NEARLY_DEAD = 2, 120_000, 8, 2.5, 0.1
+CROWD_OF_TWO, CROWDED_MS, NEARLY_DEAD = 2, 120_000, 0.1
 # A fly wing is used for the search when walking on would cost more than it does, and at the latest after
 # ``teleport_search.longest_walk_sec``; as long as nobody knows what a minute brings after this part of it.
 NOT_KNOWN = 0.4
@@ -85,6 +87,8 @@ def search(s: Situation) -> Outcome:
         return Hold("等待瞬間移動的結果：找怪")
     looked = s.now - max(since, s.memory.flew_ms or 0)
     stuck = s.memory.patrol.failures >= MAX_FAILURES
+    if s.memory.quest.sought and _knows_where(s) and not stuck:
+        return None
     patience = rule.after_sec if _flies_for_nothing(s) else max(rule.after_sec, _a_wing_pays_after(s))
     if (looked < rule.after_sec * 1000 or s.foe_is_here) and not stuck:
         # The foe of a quest is no target yet while we make sure whose it is. Seen live: after two minutes of flights a
@@ -136,16 +140,28 @@ def _a_wing_pays_after(s: Situation) -> float:
     return min(longest, WING_ZENY[FLY_WING] * 60 * balance.minutes / max(1.0, balance.brought))
 
 
+def _knows_where(s: Situation) -> bool:
+    """A single spot to go to: what we want comes out there and nowhere else. Seen live: four came upon us beside a man
+    in ice, and after the wing we looked for him all over the map, five wings more, half a minute."""
+    return len(s.config.lock_map.waypoints) == 1
+
+
 def flies_on(s: Situation) -> bool:
     """We look for one or a few of a kind by wing, and none of them is in sight. Without a wing for it we walk and fight
     as ever: a healer with 15 % of the HP and all the SP struck on and did not heal."""
     quest = s.memory.quest
     sought = quest.sought if quest.foe is None else {quest.foe}
-    if not sought or not s.can_fly_off or not on_lock_map(s.me.map, s.profile):
+    if not sought or not s.can_fly_off or not on_lock_map(s.me.map, s.profile) or _knows_where(s):
         return False
     if s.cannot_use is not None or s.locked(ActionKind.USE_ITEM) is not None:
         return False
-    return not any(unit.class_id in sought for unit in s.frame.units)
+    return not _in_sight(s, sought)
+
+
+def _in_sight(s: Situation, sought: Container[int | None]) -> bool:
+    """One of them that has not been given up."""
+    given_up = s.memory.given_up()
+    return any(unit.class_id in sought and unit.key not in given_up for unit in s.frame.units)
 
 
 def on_to_the_foe(s: Situation) -> Outcome:
@@ -157,8 +173,10 @@ def on_to_the_foe(s: Situation) -> Outcome:
     sought = quest.sought if quest.foe is None else {quest.foe}
     if not sought or not (s.attackers or s.target) or not search.use_wings or not on_lock_map(s.me.map, s.profile):
         return None
+    if _knows_where(s):
+        return None
     landed = s.memory.flew_ms
-    if any(unit.class_id in sought for unit in s.frame.units) or (landed is not None and s.now - landed < LOOK_MS):
+    if _in_sight(s, sought) or (landed is not None and s.now - landed < LOOK_MS):
         return None
     if s.flying:
         return Hold("等待瞬間移動的結果：找怪")
@@ -179,8 +197,8 @@ def from_the_crowd_around_the_foe(s: Situation) -> Outcome:
         quest.crowded_ms = None
         return None
     quest.crowded_ms = s.now if quest.crowded_ms is None else quest.crowded_ms
-    lost = sum(amount for _, amount in s.memory.hits)
-    bearable = len(others) < TOO_MANY and lost < (s.me.max_hp or 0) * TOO_MUCH
+    lost, rule = sum(amount for _, amount in s.memory.hits), s.config.job_quests
+    bearable = len(others) < rule.boss_crowd and lost < (s.me.max_hp or 0) * rule.boss_lost_hp_times
     if bearable and s.now - quest.crowded_ms < CROWDED_MS:
         return None
     hurt = [m.unit for m in s.monsters if m.unit.class_id == quest.foe and m.unit.hp is not None and m.unit.max_hp]

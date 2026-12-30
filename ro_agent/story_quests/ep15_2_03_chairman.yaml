@@ -1,0 +1,80 @@
+# 被遺忘的實驗室最後一段：雷根貝勒的主任秘書來請人，到里希塔樂鎮的總部見會長，聽秘書說出記憶音盤的來歷。
+# 什麼時候等得到秘書，任務紀錄看不出來：要放過研究洞的記憶音盤（7650）四次，一天只能放一次（ep15_2_permit 從 1 加到 5，
+# 下一次放完變 6）。還沒到的時候利安只會說這種分工也不壞，這一段就先放下，過一陣子再來問。
+# order：0 不知道，問利安；1 去總部見會長；2 會長說完了，找利安；3 換秘書說。
+name: 雷根貝勒總部的邀請
+chapter: EP15.2 被遺忘的實驗室
+after: 實驗洞的記憶音盤
+levels: [140, 275]
+script: npc/re/quests/quests_15_2.txt
+more_scripts: [npc/re/quests/quests_15_1.txt]
+quest_ids: []
+exp: [4500000, 3000000]
+reward: []
+finished:
+- {zh: 能拿到記憶音盤的獨家權利，我想我該滿足了, en: "I guess I should be happy with exclusive rights to the Memory Records."}
+- {zh: 希望這件事一切順利, en: "I hope everything goes smoothly with this"}
+steps:
+- when: {order: 0}
+  do: talk
+  npc: {map: verus04, x: 144, y: 193}           # 利安 亞奈德
+  nearest_town: ver_tunn
+  needs_room: {slots: 3, weight: 240}
+  answers:
+  - {zh: 有什麼問題嗎？, en: "Is there something wrong?"}
+  - {zh: 雷根貝勒會長的秘書？, en: "Chairman Rekenber's secretary?"}
+  - {zh: 我嗎？, en: "Me?"}
+  - {zh: 關於記憶音盤, en: "About the Memory Records"}
+  told:
+  - {zh: 我們在雷根貝勒公司總部會合吧, en: "Let's meet at the Rekenber Corporation Headquarters.", order: 1}
+  - {zh: 雷根貝勒總部在里希塔樂鎮, en: "Rekenber Headquarters is in Lighthalzen", order: 1}
+  next: {order: 1}
+  retry: 1
+  hint: 要先放過四次研究洞的記憶音盤（每天一次），秘書才會來
+  source: quests_15_1.txt:1823-1950
+# 會長室在 lhz_in01 右上角，門口的守衛送人進去。裡面的人說話不看任務，只看說到哪裡。
+- when: {order: 1, region: &office {map: lhz_in01, x: [262, 290], y: [239, 262]}}
+  do: talk
+  npc: &chairman {map: lhz_in01, x: 270, y: 257}   # 雷根貝勒 會長
+  nearest_town: lighthalzen
+  answers:
+  - {zh: 你說什麼？, en: "What did you say?"}
+  - {zh: 家庭支離破碎是什麼意思？, en: "What do you mean family's destruction?"}
+  told:
+  - {zh: 要不要先聽亞奈德父女說, en: "Should we listen to the Atnads first?", order: 2}
+  - {zh: 會長的工作就是什麼都不做, en: "A chairman's job is to do nothing in times like this.", order: 3}
+  next: {order: 2}
+  retry: 3
+  source: quests_15_2.txt:371-545
+- when: {order: 2, region: *office}
+  do: talk
+  npc: {map: lhz_in01, x: 272, y: 255}          # 利安 亞奈德
+  nearest_town: lighthalzen
+  answers:
+  - {zh: 要不要乾脆掀桌？, en: "Should the table be turned over?"}
+  told:
+  - {zh: 看來大家都到齊了, en: "It seems everybody has gathered.", order: 1}
+  - {zh: 那個秘書不就是這整件事的始作俑者嗎, en: "isn't that secretary the main instigator of this whole incident?", order: 3}
+  - {zh: 不是應該先問他為什麼襲擊我嗎, en: "Shouldn't you ask why he attacked me first.", order: 3}
+  next: {order: 3}
+  retry: 3
+  source: quests_15_2.txt:717-790
+- when: {order: 3, region: *office}
+  do: talk
+  npc: {map: lhz_in01, x: 267, y: 257}          # 主任秘書
+  nearest_town: lighthalzen
+  answers: []
+  told:
+  - {zh: 會長已經等了很久, en: "The chairman has waited for a long time.", order: 1}
+  - {zh: 嚇到了嗎, en: "Are you taken aback?", order: 2}
+  - {zh: 就像在翻我的日記一樣, en: "It is like going through my diary.", order: 99}
+  next: {order: 99}
+  retry: 3
+  source: quests_15_2.txt:536-711
+- when: {order: [1, 2, 3]}
+  do: talk
+  npc: {map: lhz_in01, x: 277, y: 234}          # 雷根貝勒 守衛
+  nearest_town: lighthalzen
+  answers: []
+  next: {map: lhz_in01, at: [275, 241]}
+  source: quests_15_2.txt:340-352

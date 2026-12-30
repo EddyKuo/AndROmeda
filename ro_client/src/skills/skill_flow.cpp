@@ -46,11 +46,6 @@ std::vector<Number> damage_numbers(const SkillDamage& packet) {
     return out;
 }
 
-double life_ms(Kind kind) {
-    // Damage.add: obj.delay = 1500, COMBO 3000.
-    return kind == Kind::combo || kind == Kind::combo_final ? 3000 : 1500;
-}
-
 ro::Rgba color(Kind kind, bool target_is_player) {
     // Damage.add: SP blue, HEAL green, ENEMY (a player hit) red, COMBO
     // yellow (0.9, 0.9, 0.15), else white (COMBO_B white too).

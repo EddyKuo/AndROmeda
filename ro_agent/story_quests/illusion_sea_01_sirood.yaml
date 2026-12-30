@@ -1,0 +1,43 @@
+# 深淵海底洞穴上層樓（iz_d04_i，幻影水路上層）的劇情前半，Base 140 起：去海底找失蹤的釣客希魯德。
+# 下去之前要在依斯魯得和普隆德拉圖書館來回說四次話（3407 到 3409），那一段是 rules/gates.py 的關卡在做，
+# 所以這裡直接寫「去找海底的傑瑞孟」，路上會自己補完。
+chapter: 深淵海底洞穴
+name: 失蹤的釣客希魯德
+levels: [140, 275]
+script: npc/re/quests/quests_illusion_dungeons.txt
+quest_ids: [3407, 3408, 3409, 3410, 3411]
+exp: [4441860, 3109150]
+reward: [{item: 25271, count: 2}]
+done: {quest: 3412}
+finished:
+- {zh: 研究進行得很順利, en: research is going well}
+steps:
+- when: {quest: 3411, hunted: true}
+  do: talk
+  npc: &jerrymon {name: 傑瑞孟, map: iz_d04_i, x: 127, y: 228}
+  nearest_town: iz_d04_i
+  needs_room: {slots: 1}
+  next: {quest: 3412}
+  source: quests_illusion_dungeons.txt:9425-9450
+- when: {quest: 3411}
+  do: gather
+  items:
+  - {kill: 20801, quest: 3411, count: 10, from: [{map: iz_d04_i}]}
+  - {kill: 20803, quest: 3411, count: 10, from: [{map: iz_d04_i}]}
+  - {kill: 20804, quest: 3411, count: 10, from: [{map: iz_d04_i}]}
+- when: {quest_any: [3407, 3408, 3409, 3410]}
+  do: talk
+  npc: *jerrymon
+  nearest_town: iz_d04_i
+  answers: &take
+  - {zh: 呃，喂，我是來找希魯德的……, en: "Oh hey, I'm here to find Sirood..."}
+  - {zh: 好, en: Okay}
+  next: {quest: 3411}
+  source: quests_illusion_dungeons.txt:9378-9420
+- when: {no_quest: true}
+  do: talk
+  npc: *jerrymon
+  nearest_town: iz_d04_i
+  answers: *take
+  next: {quest: 3411}
+  source: quests_illusion_dungeons.txt:9378-9420

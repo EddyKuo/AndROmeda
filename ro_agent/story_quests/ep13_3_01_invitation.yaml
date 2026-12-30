@@ -1,0 +1,65 @@
+# 「艾爾迪卡斯特的邀請」：從營區的邪派使者拿到邀請，請魔怒克的警備隊長放行，到首都的事務所登記。
+# 登記以後首都的公告任務（狩獵、補給、運輸）才接得到。隧道不用走，免費傳送師直接到首都（dicastes01）。
+# 全程要戴著古代賢者之戒（2782），不然沒有人聽得懂。
+# 使者第一次說話時就多給一個任務 7185（督察杜哈的委託），那是下一段的開頭，這裡不管它。
+# 使者的房間在總部二樓，走不進去，要請門口的士兵送進去；同一個人要說三次話。
+name: 艾爾迪卡斯特的邀請
+chapter: EP13.3 艾爾迪卡斯特
+after: 異界語翻譯戒指
+levels: [100, 275]
+opens: 艾爾迪卡斯特的公告任務
+script: npc/re/quests/quests_dicastes.txt
+quest_ids: [7182, 7183, 7184, 7185]
+exp: [0, 0]
+reward: [{item: 2844, count: 1}]
+never_sell: [2782, 2844]
+done: {has: {2844: 1}}
+steps:
+- when: {no_quest: true}
+  do: talk
+  npc: {map: mid_campin, x: 93, y: 114}
+  nearest_town: mid_camp
+  next: {quest: 7182}
+  source: quests_dicastes.txt:6190-6218
+- when: {quest: 7182, region: {map: mid_campin, x: [162, 172], y: [121, 130]}}
+  do: talk
+  npc: {map: mid_campin, x: 168, y: 125}
+  nearest_town: mid_camp
+  wear: [2782]
+  answers:
+  - {zh: 是的。他叫我來見邪派。, en: "Yes. He told me to meet the Sapha."}
+  - {zh: 我也是。, en: Same here.}
+  - {zh: 您這話是什麼意思？, en: "What are you implying?"}
+  - {zh: 艾爾迪卡斯特？, en: "El Dicastes?"}
+  - {zh: 邀請？拜訪？城市？！, en: "Invite? Visit? City?!"}
+  - {zh: ……你的意思是……, en: "..You mean.."}
+  - {zh: 真是想都沒想到。, en: Never would have imagined.}
+  next: {quest: 7183}
+  source: quests_dicastes.txt:6284-6656
+- when: {quest: 7182}
+  do: talk
+  npc: {map: mid_campin, x: 111, y: 120}
+  nearest_town: mid_camp
+  answers:
+  - {zh: 我已經獲得許可了。, en: I have authorization.}
+  next: {region: {map: mid_campin, x: [162, 172], y: [121, 130]}}
+  source: quests_dicastes.txt:6246-6276
+- when: {quest: 7183}
+  do: talk
+  npc: {map: man_in01, x: 315, y: 52}
+  nearest_town: manuk
+  wear: [2782]
+  answers:
+  - {zh: 我是受皮夏努斯邀請而來的。, en: "I've come with Vyhannus's invitation."}
+  next: {quest: 7184}
+  source: quests_dicastes.txt:6667-6711
+- when: {quest: 7184}
+  do: talk
+  npc: {map: dic_in01, x: 42, y: 264}
+  nearest_town: dicastes01
+  wear: [2782]
+  needs_room: {slots: 1, weight: 10}
+  answers:
+  - {zh: 登記為冒險者。, en: Register as an adventurer.}
+  next: {order: 99}
+  source: quests_dicastes.txt:6745-6805

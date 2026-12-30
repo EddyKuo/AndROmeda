@@ -18,7 +18,7 @@ from ro_agent.behavior.routes import _earner
 from ro_agent.behavior.situation import Situation
 from ro_agent.behavior.town import stock
 from ro_agent.behavior.town.balance import BOOST_MIN, LEAST_MIN, Balance
-from ro_agent.config.models import ConfigFile
+from ro_agent.config.models import ConfigFile, WhenPoor
 from ro_agent.config.profile import LoadedProfile
 from ro_agent.config.routes import EARNING, SAFE, Stage
 from ro_agent.engine.ports import Command, CommandKind, PlanContext
@@ -277,6 +277,7 @@ def test_the_safer_money_ground_comes_first_until_the_gear_is_good(level: int, h
     # What we are is not told yet, so nothing can be reckoned (test_town_earning has the other case).
     s: Any = SimpleNamespace(
         is_too_hard=lambda step, now: now < {f"弓箭{e}": n for e, n in hard.items()}.get(step, 0),
+        config=SimpleNamespace(when_poor=WhenPoor()),
         profile=SimpleNamespace(training=None),
         me=SelfState(),
         known={},

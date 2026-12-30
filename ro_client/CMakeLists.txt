@@ -89,7 +89,9 @@ target_sources(ro_client PRIVATE src/game_api/game_port.hpp src/game_api/event_f
 target_sources(ro_client PRIVATE src/world/mount_body.cpp src/world/mount_body.hpp src/world/all_riding_bodies.inc src/world/mount_check.cpp
                src/world/mount_check.hpp) # mounts
 target_sources(ro_client PRIVATE src/world/doll_look.cpp src/world/doll_look.hpp src/world/invisible_units.hpp) # shield look, skipped part log
-target_sources(ro_client PRIVATE src/world/weapon_look.cpp src/world/weapon_look.hpp src/world/cart_follow.cpp src/world/cart_follow.hpp src/effects/effect_order.cpp src/effects/effect_order.hpp
+target_sources(ro_client PRIVATE src/world/weapon_look.cpp src/world/weapon_look.hpp src/world/cart_follow.cpp src/world/cart_follow.hpp
+                         src/world/companion_follow.cpp src/world/companion_follow.hpp src/effects/effect_order.cpp src/effects/effect_order.hpp
+                         src/world/damage_number.cpp src/world/damage_number.hpp src/render/render_numbers.cpp
                    src/effects/effect_order_draw.cpp)
 # Homunculus / mercenary skills and orders, pet capture, auto-feed, evolution (companions).
 target_sources(ro_client PRIVATE src/windows/companion_data.cpp src/windows/companion_data.hpp src/windows/companion_windows.cpp
@@ -580,6 +582,24 @@ if(BUILD_TESTING)
     endif()
     target_compile_features(ro_render_gaps_test PRIVATE cxx_std_20)
     add_test(NAME ro_render_gaps_test COMMAND ro_render_gaps_test)
+    # The numbers over who is hit or healed.
+    add_executable(ro_damage_number_test tests/damage_number_test.cpp src/world/damage_number.cpp)
+    target_link_libraries(ro_damage_number_test PRIVATE ro_core)
+    target_include_directories(ro_damage_number_test PRIVATE src)
+    if(MSVC)
+        target_compile_options(ro_damage_number_test PRIVATE /utf-8)
+    endif()
+    target_compile_features(ro_damage_number_test PRIVATE cxx_std_20)
+    add_test(NAME ro_damage_number_test COMMAND ro_damage_number_test)
+    # The falcon and the warg beside their owner.
+    add_executable(ro_companion_follow_test tests/companion_follow_test.cpp src/world/companion_follow.cpp
+                   src/world/cart_follow.cpp)
+    target_include_directories(ro_companion_follow_test PRIVATE src)
+    if(MSVC)
+        target_compile_options(ro_companion_follow_test PRIVATE /utf-8)
+    endif()
+    target_compile_features(ro_companion_follow_test PRIVATE cxx_std_20)
+    add_test(NAME ro_companion_follow_test COMMAND ro_companion_follow_test)
     # Shield looks sent as item IDs, skipped part log once (doll_look).
     add_executable(ro_doll_look_test tests/doll_look_test.cpp src/world/doll_look.cpp)
     target_link_libraries(ro_doll_look_test PRIVATE ro_core)

@@ -1,0 +1,66 @@
+# 埃琳娜的每日任務：到競技場兩分鐘內把她打倒（HP 110 萬，服事系的職業來打只有 1.9 萬）。輸了可以再進場，次數沒有限制。
+# 打贏以後任務視窗看不出來（16061 完成就消失），所以從她的選單認：贏了是「戰鬥的結果如何？」，沒贏是「……就是這個。」
+name: 埃琳娜的比試
+chapter: EP16.2 星火同盟
+kind: daily
+levels: [100, 275]
+script: npc/re/quests/quests_16_2.txt
+quest_ids: [16009, 16011, 16061]
+again: 16010
+after: 說服三位首領
+exp: [400000, 400000]
+reward: [{item: 25155, count: 3}]
+steps:
+# 基地的入口是一間武器店，裡面沒有路通到大廳，要跟店員說一聲。
+- when: {region: {map: rebel_in, x: [18, 28], y: [38, 48]}}
+  do: talk
+  npc: {name: Nemi, map: rebel_in, x: 24, y: 45}
+  source: quests_16_2.txt:2209-2220
+- when: {quest: 16011, region: {map: rebel_in, x: [172, 208], y: [12, 34]}}
+  do: trial
+  trial_data:
+    kind: tour
+    map: rebel_in
+    start: [184, 28]
+    kills: [3630]
+    acts:
+    - {text: 等輪到自己進場, waits: [179, 28], chat: [進入叛亂者競技場, Enter Rebellion arena], until: {at: [201, 19, 9]}, carries: [201, 19], room: [172, 20, 190, 34]}
+    - {text: 打倒埃琳娜, round: [[201, 19]], until: {at: [68, 76, 6]}, wait_s: 150, room: [191, 11, 208, 28]}
+  next: {map: rebel_in}
+  source: quests_16_2.txt:4869-4915
+- when: {quest: 16011}
+  do: talk
+  npc: {name: 埃琳娜 博克巴, map: rebel_in, x: 70, y: 78}
+  nearest_town: einbech
+  needs_room: {slots: 1, weight: 60}
+  answers:
+  - {zh: 戰鬥的結果如何？, en: "How was the result of the fight?"}
+  - {zh: ……就是這個。, en: ...This is it.}
+  - {zh: 進入等候室。, en: Enter the waiting room.}
+  next: {quest: 16010}
+  source: quests_16_2.txt:3853-4842
+- when: {quest: 16009}
+  do: talk
+  npc: {name: 埃琳娜 博克巴, map: rebel_in, x: 70, y: 78}
+  nearest_town: einbech
+  answers:
+  - {zh: 我準備好了。, en: I am ready.}
+  - {zh: 前往等候室, en: Go to the waiting room}
+  next: {quest: 16011}
+  source: quests_16_2.txt:3853-4842
+- when: {quest: 16010, timer: over}
+  do: talk
+  npc: {name: 埃琳娜 博克巴, map: rebel_in, x: 70, y: 78}
+  nearest_town: einbech
+  answers:
+  - {zh: 我是來戰鬥的。, en: I have come to fight.}
+  next: {quest: 16009}
+  source: quests_16_2.txt:3853-4842
+- when: {no_quest: true}
+  do: talk
+  npc: {name: 埃琳娜 博克巴, map: rebel_in, x: 70, y: 78}
+  nearest_town: einbech
+  answers:
+  - {zh: 我是來戰鬥的。, en: I have come to fight.}
+  next: {quest: 16009}
+  source: quests_16_2.txt:3853-4842

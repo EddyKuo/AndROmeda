@@ -64,6 +64,7 @@
 #include "world/three_d_motion.hpp"
 #include "world/weapon_look.hpp"
 #include "world/cart_follow.hpp"
+#include "world/companion_follow.hpp"
 #include "app/grid_selector.hpp" // mouse-walk: cell under the cursor
 #include "ui/game_cursor.hpp"   // cursor: the animated game cursor
 #include "app/mouse_walk.hpp"    // mouse-walk: hold to walk, camera follow, walk trace
@@ -288,6 +289,17 @@ public:
     [[nodiscard]] std::vector<actor_motion::Step> hurt_steps(std::uint32_t unit, int attacked_mt) const;
     void schedule_hurts(std::uint32_t target, double attack_ms, int attacked_mt, int count, bool left);
     void start_death(std::uint32_t unit);
+    // A number over a unit (damage_number.hpp), drifting away from where it faces.
+    [[nodiscard]] Popup number_over(std::uint32_t unit, damage_number::Kind kind, std::int64_t amount, ro::Rgba color,
+                                    const Character& hero_now);
+    // rustnarok-client game.rs red_number: red on all but monsters, NPCs and skill units.
+    [[nodiscard]] bool takes_red(std::uint32_t unit) const {
+        if (is_player(unit)) return true;
+        const auto it = actors_.find(unit);
+        if (it == actors_.end()) return false;
+        const auto kind = ro::protocol::UnitKind(it->second.info.kind);
+        return kind == ro::protocol::UnitKind::homunculus || kind == ro::protocol::UnitKind::mercenary;
+    }
     // Damage.js: a player hit sounds by job (JobHitSoundTable, 0 when not
     // listed); anything else by the attacker's weapon type (WeaponHitSound).
     void queue_hit_sound(std::uint32_t source, std::uint32_t target) {
@@ -688,6 +700,8 @@ public:
     ro::protocol::UnitState self_state;
     // Other players pushing a cart (EFST_ON_PUSH_CART), by account ID.
     std::map<std::uint32_t, int> carts; // account ID -> cart type (val1)
+    // Blitz Beats since the last frame: hunter, target (companion_follow.hpp).
+    std::vector<std::pair<std::uint32_t, std::uint32_t>> falcon_dives;
     int own_cart_type = 1;
     // Party, guild and guild position of players, by account ID (0x0a30).
     std::map<std::uint32_t, ro::protocol::NameAll> name_info;

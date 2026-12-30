@@ -43,6 +43,7 @@ CAREERS = "職業"
 STYLES = "職業流派.txt"
 ROUTES = "練功路線.txt"
 EDEN = "伊甸園任務.txt"
+STORIES = "劇情任務.txt"
 # From here on a quest has no upper level worth telling.
 TOP_LEVEL = 250
 # What is stored and what is sold, group by group. Made by tools/datagen/build_agent_keep.py.
@@ -58,6 +59,8 @@ ACCOUNTS = "帳號"
 RECORDS = "紀錄"
 STARTER = "開始.cmd"
 README = "說明.txt"
+# The client's own file: keys, sound, picture.
+PREFERENCES = "preferences.ini"
 # Notepad and cmd.exe both want CRLF in what they are given; we read either.
 NEWLINE = "\r\n"
 
@@ -88,6 +91,13 @@ class Home:
         return self.folder / RECORDS
 
     @property
+    def is_new(self) -> bool:
+        """Nobody has played from here yet: there is no more than what the zip holds and ``settle`` makes."""
+        if not self.settings.exists() or not self.records.is_dir():
+            return True
+        return all(entry.name == PREFERENCES for entry in self.records.iterdir())
+
+    @property
     def work(self) -> Path:
         return self.records / "runtime" / "launch"
 
@@ -107,7 +117,7 @@ def settle(home: Home) -> None:
     chosen in the environment stays."""
     if os.environ.get(connect.DATA_DIR):
         return
-    usual = connect.settings_root() / "preferences.ini"
+    usual = connect.settings_root() / PREFERENCES
     os.environ[connect.DATA_DIR] = str(home.records)
     home.records.mkdir(parents=True, exist_ok=True)
     own = home.records / usual.name
@@ -396,6 +406,18 @@ _EDEN_KINDS = {
     "token": ("王宮宴會，換貴族裝備", "裝備清單要換貴族裝備時才做，和上面的開關無關。不要做就寫進 never"),
 }
 
+_STORY_HEAD = """劇情任務
+
+在「設定.yaml」的方案裡寫一行，就會照等級一章一章做，從第一句話走到最後一段：
+  story_quests: true                                    全部的章
+  story_quests: { chapters: [EP14.3 夢羅克] }             只做這幾章
+  story_quests: { chapters: [EP14.3 夢羅克], never: [某一段的名稱] }
+  story_quests: { enabled: true, done: [EP14.3 夢羅克] }   這一章自己做過了，從別章接下去
+
+章的名稱是下面 ════ 中間的字，一段的名稱是【】裡的字，要一字不差。一章裡的每一段照順序做，前一段做完才有下一段。
+標「每日」的是做完那一段才接得到的討伐任務，要另外寫 exp_quests: true 才會去做。
+其他選項看「全部選項.yaml」的 story_quests。等級是可以開始做的 Base 等級，經驗沒有乘伺服器的倍率。"""
+
 _README = f"""ro-agent 自動遊玩
 
 {STARTER}　　按兩下就開始玩。
@@ -406,6 +428,7 @@ _README = f"""ro-agent 自動遊玩
 　　{reference.NAME}　　每個選項是什麼、沒寫時的值，拿來查的。
 　　{RULES}　　每種打法內建會喝什麼、放什麼技能，可以抄到 auto_use 再改。
 　　{EDEN}　　eden_quests 會做的伊甸園任務，等級和獎勵。
+　　{STORIES}　　story_quests 會做的各章劇情，和做完會打開什麼。
 {RECORDS}　　　　統計和錄製檔，由程式寫入。
 {PROGRAM}　　　程式本身，不用打開。
 
@@ -528,12 +551,37 @@ def route_list(
     return "\n".join(rows) + "\n"
 
 
+def _levels(low: int, high: int) -> str:
+    return f"{low} 級起" if high >= TOP_LEVEL else f"{low}–{high} 級"
+
+
+def _hunt_row(quest: job_quests.JobQuest, reward: job_quests.Reward) -> str:
+    job = f"　Job 經驗 {reward.job:,}" if reward.job else ""
+    return f"【{quest.name}】　{_levels(*reward.levels)}　Base 經驗 {reward.base:,}{job}"
+
+
+def story_list(stories: Mapping[str, job_quests.JobQuest], hunts: Mapping[str, job_quests.JobQuest]) -> str:
+    """Every piece of every chapter, with the names that the options of ``story_quests`` take, and what it opens."""
+    rows, title = [_STORY_HEAD], ""
+    for name, quest in stories.items():
+        if (chain := quest.chain) is None:
+            continue
+        if chain.chapter != title:
+            title = chain.chapter
+            rows.append(f"\n════ {title} ════")
+        pay = f"　Base 經驗 {chain.base:,}" if chain.base else ""
+        fee = f"　要花 {quest.zeny:,} Zeny" if quest.zeny else ""
+        rows.append(f"【{name}】　{_levels(*chain.levels)}{pay}{fee}")
+        others = [(before, stories[before].chain) for before in chain.after if before in stories]
+        first = [f"{there.chapter}的「{before}」" for before, there in others if there and there.chapter != title]
+        rows += [f"  要先做完：{'、'.join(first)}"] if first else []
+        rows += [f"  做完打開：{'、'.join(chain.opens)}"] if chain.opens else []
+        rows += [f"  每日　{_hunt_row(q, q.reward)}" for q in hunts.values() if q.reward and name in q.reward.after]
+    return "\n".join(rows) + "\n"
+
+
 def eden_list(chains: Mapping[str, job_quests.JobQuest], hunts: Mapping[str, job_quests.JobQuest]) -> str:
     """Every quest of the Eden Group that is done, with the names that ``never`` takes."""
-
-    def levels(low: int, high: int) -> str:
-        return f"{low} 級起" if high >= TOP_LEVEL else f"{low}–{high} 級"
-
     rows = [_EDEN_HEAD]
     for kind, (title, note) in _EDEN_KINDS.items():
         rows += [f"\n════ {title} ════", f"{note}。"]
@@ -541,13 +589,11 @@ def eden_list(chains: Mapping[str, job_quests.JobQuest], hunts: Mapping[str, job
             if (chain := quest.chain) is not None and chain.kind == kind:
                 pay = f"　Base 經驗 {chain.base:,}" if chain.base else ""
                 fee = f"　要花 {quest.zeny:,} Zeny" if quest.zeny else ""
-                rows.append(f"【{name}】　{levels(*chain.levels)}{pay}{fee}")
+                rows.append(f"【{name}】　{_levels(*chain.levels)}{pay}{fee}")
     rows += ["\n════ 看板的討伐和收集 ════", "可以重做的隔一段時間再接。用 boards 決定做不做。"]
     of_eden = [quest for quest in hunts.values() if quest.family == job_quests.EDEN and quest.reward is not None]
-    for quest in sorted(of_eden, key=lambda one: one.reward.levels if one.reward else (0, 0)):
-        if (reward := quest.reward) is not None:
-            job = f"　Job 經驗 {reward.job:,}" if reward.job else ""
-            rows.append(f"【{quest.name}】　{levels(*reward.levels)}　Base 經驗 {reward.base:,}{job}")
+    of_eden.sort(key=lambda one: one.reward.levels if one.reward else (0, 0))
+    rows += [_hunt_row(quest, quest.reward) for quest in of_eden if quest.reward is not None]
     return "\n".join(rows) + "\n"
 
 
@@ -581,6 +627,8 @@ def prepare(home: Home, presets: Path, *, renew: bool) -> None:
         files[f"{TEMPLATES}/{ROUTES}"] = route_list(known, jobs, maps.read(presets).scripts)
     if chains := job_quests.read_chains(presets):
         files[f"{TEMPLATES}/{EDEN}"] = eden_list(chains, exp_quests.read(presets).known)
+    if stories := job_quests.read_stories(presets):
+        files[f"{TEMPLATES}/{STORIES}"] = story_list(stories, exp_quests.read(presets).known)
     if (loot := presets / LOOT_LIST).is_file():
         files[f"{TEMPLATES}/{LOOT}"] = loot.read_text(encoding="utf-8")
     if (cards := presets / CARD_LIST).is_file():

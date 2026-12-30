@@ -130,9 +130,9 @@ steps:
   npc: {name: 僕人 貝爾, map: prt_cas_q, x: 26, y: 30}
   nearest_town: prontera
   answers:
-  - {zh: 特別來賓是什麼意思？, en: What do you mean by the special guest?}
+  - {zh: 特別來賓是什麼意思？, en: "What do you mean by the special guest?"}
   - {zh: 這跟我有什麼關係？, en: "What's it got to do with me?"}
-  - {zh: 儀式什麼時候舉行？, en: When will the ritual take place?}
+  - {zh: 儀式什麼時候舉行？, en: "When will the ritual take place?"}
   next: {quest: 7682}
   source: quests_16_1.txt:267-369
 # 走廊上的廚師。一走近他就會自己開口；做完的人他會說認錯人了。
@@ -167,7 +167,7 @@ steps:
   nearest_town: prontera
   needs_room: {slots: 5, weight: 400}
   answers:
-  - {zh: 需要幫忙嗎？, en: May I help you?}
+  - {zh: 需要幫忙嗎？, en: "May I help you?"}
   - {zh: 我馬上去。, en: "I'll go right away."}
   told:
   - {zh: 王宮正在為從虛無之地歸來的英雄們舉辦宴會, en: the palace is hosting a banquet for the returning heroes from Vacuum, order: 1}

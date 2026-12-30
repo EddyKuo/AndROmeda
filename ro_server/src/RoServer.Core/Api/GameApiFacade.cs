@@ -95,6 +95,20 @@ public sealed class GameApiFacade : IGameApi
     }
 
     /// <summary>
+    /// clif_parse_LoadEndAck of every entry but the login ("abort currently running script", clif.cpp:11002-11011,
+    /// commit 1c33058, GPL-3.0): npc_event_dequeue frees the script the player still has. The client has closed the window
+    /// at the map change, so no answer would ever come, and the player could neither walk nor cast (a portal that a dialog
+    /// enables under the player's feet: npc/re/instances/HazyForest.txt F_Mora_Mist). Only a dialog that waits for the
+    /// player is ended here; one that sleeps goes on (deliberate difference). Call on the character's map actor.
+    /// </summary>
+    public void LoadEnd(int charId)
+    {
+        if (Dialogs.Current(charId) is not { Step: not (DialogStep.Running or DialogStep.Sleeping or DialogStep.Closed) }) return;
+        Dialogs.Cancel(charId, CancelReason.Warped, clear: false, code: ResultCode.SessionClosed);
+        GameWorld.NpcScripts?.Close(charId);
+    }
+
+    /// <summary>
     /// A dialog timer (the idle timeout check): a timer on the map actor of the character at dueMs on the world clock;
     /// when it fires on a map the character has left, the job goes to the character's map now. Dropped when offline.
     /// </summary>

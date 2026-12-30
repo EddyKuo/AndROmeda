@@ -1,0 +1,309 @@
+# 埃克拉珠主線後半：送信給柯杜威的哥哥希西艾 → 追查許乃任贊助的魔法學者 → 阿凡特的書桌 → 寶珠的照明室 → 首席參謀的下場。
+# Base 120。經驗：交塵埃和楓葉書籤 15 萬／15 萬、交研究資料 35 萬／25 萬、最後 50 萬／40 萬，一共 100 萬／80 萬。
+# 要湊兩次塵埃 10、楓葉書籤 10，都是碧芙羅斯特塔的怪掉的。
+# 研究室裡選「交給希西艾處理。」不用打；選自己打要對付 5 隻黑暗神官，只多 5 萬／5 萬。
+# 照明室是單人就能開的記憶迷宮（20 分鐘）：先 4 隻可疑的生物（2375），再 8 隻惡魔之王的部下（2376）。
+# ep14_2_mylord 是伺服器的變數：13 → 14（7434）→ … → 33（做完）。24 的時候任務視窗是空的，用 order 24 記住。
+chapter: 埃克拉珠
+name: 柯杜威的哥哥
+after: 新王柯杜威
+levels: [120, 275]
+script: [npc/re/quests/quests_eclage.txt, npc/re/instances/EclageInterior.txt]
+quest_ids: [7434, 7435, 7436, 7437, 7438, 7439, 7440, 7441, 7442, 7443, 7444, 7445, 7446, 7447, 7448, 7449, 7450, 7451, 7452, 7453]
+exp: [1000000, 800000]
+reward: []
+never_sell: [6560, 6561, 6541]
+finished:
+- {zh: 我腦袋裡塞了太多東西, en: "My head is cluttered with too many things."}
+- {zh: 他一直在替寶珠補充魔力，一定累壞了, en: "He must be very tired from replacing the magical powers of the Orb."}
+- {zh: 我絞盡腦汁翻遍了歷代馬友樂所有的記憶, en: "I'm racking my brains searching through all the memories, informations, and history of every Mayor,"}
+steps:
+- when: {quest: 7453}
+  do: talk
+  npc: &kardui {name: 馬友樂 俊 柯杜威, map: ecl_in03, x: 41, y: 90, warps: 4}
+  nearest_town: eclage
+  needs_room: &room {slots: 3, weight: 130}
+  next: {no_quest: true, order: 99}
+  source: quests_eclage.txt:15416-15447
+- when: {quest: 7452}
+  do: talk
+  fight_back: true
+  npc: {name: 死亡的守護精靈, map: bif_fild02, x: 311, y: 91}
+  nearest_town: bif_fild02
+  next: {quest: 7453}
+  source: quests_eclage.txt:17208-17229
+- when: {quest: 7451}
+  do: talk
+  npc: *kardui
+  nearest_town: eclage
+  needs_room: *room
+  answers:
+  - {zh: 那寶珠呢？, en: "What about the Orb?"}
+  - {zh: 告訴他阿凡特的事。, en: Tell him about Avant.}
+  - {zh: 我去追許乃任！, en: "I'll go after Shenime!"}
+  next: {quest: 7452}
+  source: quests_eclage.txt:15244-15406
+# 照明室。說完一段就被送到同一張圖的下一個房間，所以人站在哪裡就從哪裡接著做
+- when: {quest: 7450, map: 1@ecl}
+  do: trial
+  trial_data:
+    kind: tour
+    map: 1@ecl
+    start: [60, 50]
+    kills: [2375, 2376]
+    acts:
+    - {text: 走到燈下面, treads: [57, 63], near: 1}
+    - {text: 打倒可疑的生物, round: [[55, 66], [47, 68], [56, 78], [60, 75]]}
+    - {text: 走向後面來的那一群, treads: [53, 80], near: 1}
+    - {text: 打倒惡魔之王的部下, round: [[45, 80], [49, 84], [57, 84], [58, 82], [42, 72], [48, 64], [50, 60]], until: {out: [[58, 69]]}}
+    - text: 和許乃任說話
+      speaks: [[58, 69]]
+      answers:
+      - {zh: 我是在跟魔物戰鬥！, en: "I fought monsters off!"}
+      until: {at: [146, 95, 5]}
+      carries: [146, 95]
+    - text: 和阿凡特說話
+      speaks: [[148, 97]]
+      room: [135, 88, 158, 110]
+      answers:
+      - {zh: 許乃任說……, en: Shenime said...}
+      - {zh: 什麼意思？, en: "What do you mean?"}
+      - {zh: 你也有良心啊？, en: "You had a conscience?"}
+      until: {at: [146, 29, 5]}
+      carries: [146, 29]
+    - text: 和希西艾說話
+      speaks: [[144, 27]]
+      room: [130, 15, 160, 45]
+      answers:
+      - {zh: 我是在跟魔物戰鬥。, en: I fought with monsters.}
+      - {zh: 現在想想……, en: Now that I think about it...}
+      - {zh: 寶珠怎麼了？, en: "What happened to the Orb?"}
+      until: {log: 7451}
+  next: {quest: 7451}
+  source: npc/re/instances/EclageInterior.txt:99-476
+- when: {quest: 7450, map: ecl_hub01}
+  do: instance
+  npc: {name: 首席參謀, map: ecl_hub01, x: 132, y: 12}
+  nearest_town: eclage
+  create: &in
+  - {zh: 進去。, en: Enter it.}
+  through: {map: ecl_hub01, x: 130, y: 15}
+  enter: *in
+  next: {map: 1@ecl}
+  source: npc/re/instances/EclageInterior.txt:17-95
+- when: {quest: 7450}
+  do: talk
+  npc: &chief {name: 首席參謀, map: ecl_in03, x: 245, y: 93, warps: 4}
+  nearest_town: eclage
+  next: {map: ecl_hub01}
+  source: quests_eclage.txt:14316-14321
+- when: {quest_any: [7448, 7449]}
+  do: talk
+  npc: *chief
+  nearest_town: eclage
+  needs_room: *room
+  answers:
+  - {zh: 你為什麼要跟我說這些？, en: "Why are you saying all this?"}
+  - {zh: 握住他的手。, en: Hold his hand.}
+  - {zh: 只是錯覺嗎……？, en: "Is it just imagination...?"}
+  next: {quest: 7450}
+  source: quests_eclage.txt:13891-13915,14253-14313
+- when: {quest_any: [7446, 7447]}
+  do: talk
+  npc: *kardui
+  nearest_town: eclage
+  needs_room: *room
+  answers:
+  - {zh: 我把一切都告訴他之後……, en: When I told him everything...}
+  - {zh: 比起那位魔法學者，他對寶珠更有興趣。, en: He was more interested in the Orb than the scholar of magics.}
+  - {zh: 他想把我拉下水。, en: He is trying to get me involved.}
+  - {zh: 樂意效勞。, en: "I'm at your service. "}
+  next: {quest: 7448}
+  source: quests_eclage.txt:15071-15186
+- when: {quest: 7445}
+  do: talk
+  npc: *chief
+  nearest_town: eclage
+  needs_room: *room
+  answers:
+  - {zh: 你很生氣嗎？, en: "Are you upset?"}
+  - {zh: 你知道他在研究什麼嗎？, en: "Did you know what he was researching?"}
+  - {zh: 都過這麼久了，你幹嘛還在抱怨？, en: "Why do you complain after so long a time?"}
+  - {zh: 沒有那種事。, en: There is no such thing.}
+  - {zh: 我也不知道。, en: "I don't know, either."}
+  - {zh: 你不想服從他的命令嗎？, en: "You don't want to follow his order?"}
+  next: {quest: 7447}
+  source: quests_eclage.txt:14081-14228
+- when: {no_quest: true, order: 24}
+  do: talk
+  fight_back: true
+  npc: &hisie {name: 希西艾, map: ecl_tdun04, x: 32, y: 35, on_foot_from: [ecl_tdun03, ecl_tdun04]}
+  nearest_town: ecl_tdun03
+  answers:
+  - {zh: 關於首席參謀, en: About the Chief of Staff}
+  - {zh: 要我去看看他嗎？, en: "Should I go and check on him?"}
+  next: {quest: 7445}
+  source: quests_eclage.txt:16571-16621
+- when: {quest: 7444, has: {6541: 1}}
+  do: talk
+  npc: *kardui
+  nearest_town: eclage
+  needs_room: *room
+  takes: [{item: 6541, count: 1}]
+  answers:
+  - {zh: 天地樹和寶珠有什麼關係？, en: "How are Yggdrasil and the Orb related?"}
+  - {zh: 要我幫忙保護寶珠嗎？, en: "Should I help protecting the Orb?"}
+  next: {no_quest: true, order: 24}
+  source: quests_eclage.txt:14937-15037
+# 阿凡特的研究室。書放成第二、第四、第一、第三、第五格，再開鉸鏈的鎖 31425。
+# 往北走到 y 31 就踩進希西艾（25, 41，範圍 10 格）的地板，他藏著也會說「回去吧」把人送出去，所以在南邊隔 9 格點書桌。
+- when: {quest: 7443, map: que_avan01}
+  do: talk
+  npc: {name: 書桌, map: que_avan01, x: 18, y: 38}
+  stand: [26, 29]
+  retry: 3
+  needs_room: *room
+  answers:
+  - {zh: 檢查桌子。, en: Examine the desk.}
+  - {zh: 看書架上的書。, en: Look at the book on the bookshelf., times: 1}
+  - {zh: 看書桌上有鉸鏈的裝置。, en: Look at the hinged devices on top of the desk.}
+  - {zh: 試著重新排列書本。, en: Try rearranging the books.}
+  - by_turns:
+    - {zh: 第二, en: Second}
+    - {zh: 第四, en: Fourth}
+    - {zh: 第一, en: First}
+    - {zh: 第三, en: Third}
+    - {zh: 第五, en: Fifth}
+    times: 1
+  - {zh: 輸入數字。, en: Input a number.}
+  - {zh: 看看這些文件！, en: "Look at these documents!"}
+  - {zh: 這到底是什麼？, en: "Just what is it?"}
+  - {zh: 交給希西艾處理。, en: Let Hisie handle it.}
+  inputs:
+  - {kind: number, value: 31425}
+  gives: [{item: 6541, count: 1}]
+  next: {quest: 7444}
+  source: quests_eclage.txt:16856-17030
+- when: {quest: 7443}
+  do: talk
+  retry: 15
+  wait_s: 30  # 裡面一次一個人，被占住最多 6 分 11 秒（quests_eclage.txt:16844-16850）
+  npc: &yai {name: 普通的雅伊, map: eclage, x: 307, y: 237}
+  nearest_town: eclage
+  answers:
+  - {zh: 馬上進去。, en: Go in right now.}
+  next: {map: que_avan01}
+  source: quests_eclage.txt:16761-16776
+- when: {quest: 7442}
+  do: talk
+  npc: *kardui
+  nearest_town: eclage
+  needs_room: *room
+  answers:
+  - {zh: 你是怎麼進來的？, en: "How did you get in here?"}
+  - {zh: 講重點啦！, en: "Get to the point!"}
+  - {zh: 你明知道我不是那個意思！！, en: "You know it doesn't mean that!!"}
+  next: {quest: 7443}
+  source: quests_eclage.txt:14832-14927
+- when: {quest: 7441, has: &both {6561: 10, 6560: 10}}
+  do: talk
+  npc: *yai
+  nearest_town: eclage
+  answers:
+  - {zh: 許乃任叫我來……, en: "Shenime told me to..."}
+  takes: &ten [{item: 6561, count: 10}, {item: 6560, count: 10}]
+  next: {quest: 7442}
+  source: quests_eclage.txt:16686-16750
+- when: {quest: 7437, has: *both}
+  do: talk
+  npc: *chief
+  nearest_town: eclage
+  needs_room: *room
+  answers:
+  - {zh: 那位魔法學者是誰？, en: "Who is the scholar of magics?"}
+  - {zh: 我想見見他。, en: I would like to meet him.}
+  - {zh: 關於阿凡特。, en: About Avant.}
+  takes: *ten
+  next: {quest_any: [7438, 7439]}
+  source: quests_eclage.txt:14012-14051
+- when: {quest_any: [7437, 7441]}
+  do: gather
+  items:
+  - item: 6561  # 塵埃
+    count: 10
+    from:
+    - {monster: 2365, map: ecl_tdun01, amount: 15, chance_pct: 12.5}
+    - {monster: 2365, map: ecl_tdun02, amount: 15, chance_pct: 12.5}
+  - item: 6560  # 楓葉書籤
+    count: 10
+    from:
+    - {monster: 2366, map: ecl_tdun02, amount: 15, chance_pct: 12.5}
+    - {monster: 2366, map: ecl_tdun03, amount: 15, chance_pct: 12.5}
+  next: {has: *both}
+  source: quests_eclage.txt:14011-14020,16533-16560、mob_db.yml 2365、2366
+- when: {quest: 7440}
+  do: talk
+  fight_back: true
+  npc: *hisie
+  nearest_town: ecl_tdun03
+  next: {quest: 7441}
+  source: quests_eclage.txt:16480-16509
+- when: {quest_any: [7438, 7439]}
+  do: talk
+  npc: {name: 埃克拉珠護衛, map: ecl_in01, x: 82, y: 70}
+  nearest_town: eclage
+  needs_room: *room
+  answers:
+  - {zh: 許乃任贊助的魔法學者, en: A scholar of magics sponsored by Shenime}
+  - {zh: 什麼意思？, en: "What do you mean?"}
+  next: {quest: 7440}
+  source: quests_eclage.txt:13638-13667
+- when: {quest: 7436}
+  do: talk
+  npc: *chief
+  nearest_town: eclage
+  needs_room: *room
+  answers:
+  - {zh: 好啊。, en: Sure.}
+  next: {quest: 7437}
+  source: quests_eclage.txt:13979-14004
+- when: {quest: 7435, timer: running}
+  do: wait
+  source: quest_db.yml 7435 TimeLimit +3mn
+- when: {quest: 7435}
+  do: talk
+  fight_back: true
+  npc: *hisie
+  nearest_town: ecl_tdun03
+  retry: 2
+  answers:
+  - {zh: 阿凡特？, en: "Avant?"}
+  - {zh: 可是他是你們的父親吧？, en: "But he's your father?"}
+  - {zh: 實驗？假說？, en: "Experiments? Hypothesis?"}
+  - {zh: 愛哭鬼？, en: "A crybaby?"}
+  - {zh: 你何不親自去見他？, en: "What if you go and see him in person?"}
+  next: {quest: 7436}
+  source: quests_eclage.txt:16352-16464
+- when: {quest: 7434}
+  do: talk
+  fight_back: true
+  npc: *hisie
+  nearest_town: ecl_tdun03
+  answers:
+  - {zh: 他長得一模一樣！！, en: "He looks the same!!"}
+  - {zh: 我得見柯杜威的哥哥。, en: "I need to meet Kardui's brother."}
+  next: {quest: 7435}
+  source: quests_eclage.txt:16309-16351
+# 前半做完以後，他先說兩次別的話
+- when: {no_quest: true, order: 0}
+  do: talk
+  npc: *kardui
+  nearest_town: eclage
+  needs_room: *room
+  retry: 4
+  answers:
+  - {zh: 有，我聽過。, en: "Yes, I have."}
+  told:
+  - {zh: 我命令護衛們加強寶珠周圍的巡邏, en: "I commanded the guards to strengthen security patrols around the Orb.", order: 24}
+  next: {quest: 7434}
+  source: quests_eclage.txt:14753-14815,15049-15057

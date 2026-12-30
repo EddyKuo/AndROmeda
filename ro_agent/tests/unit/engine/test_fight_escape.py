@@ -33,6 +33,8 @@ from ro_agent.engine.types import (
 from ro_agent.rules.geometry import square_distance
 
 HOP = spell(TELEPORT, SkillTarget.SELF, sp_cost=10, level=2)
+# 飛來飛去的箱子
+BOX = 3061
 RUN: dict[str, Any] = {"lock_map": {"map": "prt_fild08", "retreat_point": [120, 100]}}
 CROWD = tuple(monster(f"{10 + i}:1", (101 + i, 100), attacking_us=True) for i in range(3))
 
@@ -345,6 +347,22 @@ def test_too_many_at_once_flies_only_when_allowed() -> None:
     few = {"lock_map": {**RUN["lock_map"], "max_hostiles": 2}}
     assert kind(Plans(profile(few)).see(**crowd)) is ActionKind.MOVE_TO
     assert kind(Plans(profile({**few, "teleport_auto": {"enabled": True}})).see(**crowd)) is ActionKind.TELEPORT
+
+
+@pytest.mark.parametrize(("struck", "blow", "stays"), [(True, 50, True), (False, 50, False), (True, 600, False)])
+def test_what_the_quest_wants_and_loses_one_hp_a_blow_is_ended_first(struck: bool, blow: int, stays: bool) -> None:
+    """Seen live: two boxes of 30 HP, down to 13 and 10, left for a fourth monster; no box in four minutes."""
+    few = {"lock_map": {**RUN["lock_map"], "max_hostiles": 2}, "teleport_auto": {"enabled": True}}
+    kites = {"combat": {"preferred_distance": 6, "kite_when_closer_than": 3}}
+    plans = Plans(profile({**few, **kites}))
+    plans.planner._memory.quest.sought = frozenset({BOX})
+    box = monster("90:1", (102, 100), class_id=BOX, attacking_us=True, hp=13, max_hp=30)
+    seen: dict[str, Any] = {"units": (box, *CROWD), "skills": (HOP,), "bag": (item(501, 50, category="healing"),)}
+    blows = [damage("10:1", "self", blow, 100)] + [damage("self", "90:1", 1, 100, 2)] * struck
+    plans.see(**seen, now_ms=100, events=tuple(blows))
+    out = plans.see(**seen, now_ms=300)
+    assert (kind(out) is ActionKind.ATTACK and args(out)["target"] == "90:1") is stays, out.reason
+    assert (kind(out) is ActionKind.TELEPORT) is not stays, out.reason
 
 
 def test_low_hp_with_nothing_around_rests_instead_of_flying() -> None:

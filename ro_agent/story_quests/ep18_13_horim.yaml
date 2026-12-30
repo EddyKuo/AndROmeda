@@ -1,0 +1,63 @@
+# 灰狼村支線之十：替艾貝爾去拉赫旅館找郝林，一路陪他走回灰狼村。
+name: 朋友的問候
+chapter: EP18 祈禱的方向
+after: 歐茲迷宮
+opens: ["灰狼村的聲望 100，十件支線做完剛好 1,000，主線才會繼續"]
+levels: [170, 275]
+script: npc/re/quests/quests_18.txt
+quest_ids: [8718, 8698, 8699, 8700, 8701, 8702, 8703]
+exp: [7769124, 3000000]
+steps:
+- when: {no_quest: true}
+  do: talk
+  npc: {map: wolfvill, x: 182, y: 82}
+  nearest_town: wolfvill
+  answers:
+  - {zh: 好啊, en: Sure}
+  next: {quest: 8718}
+  source: quests_18.txt:10060
+- when: {quest: 8718}
+  do: talk
+  npc: {map: ra_in01, x: 388, y: 59, comes_out: [386, 44]}
+  nearest_town: rachel
+  answers:
+  - {zh: 我知道。, en: I know.}
+  next: {quest: 8698}
+  source: quests_18.txt:10136
+- when: {quest: 8698}
+  do: talk
+  npc: {map: ra_fild11, x: 350, y: 236, comes_out: [350, 236]}
+  nearest_town: rachel
+  next: {quest: 8699}
+  source: quests_18.txt:10249
+- when: {quest: 8699}
+  do: talk
+  npc: {map: ra_fild10, x: 375, y: 293, comes_out: [375, 293]}
+  nearest_town: rachel
+  next: {quest: 8700}
+  source: quests_18.txt:10300
+- when: {quest: 8700}
+  do: talk
+  npc: {map: oz_dun01, x: 285, y: 170}
+  nearest_town: oz_dun01
+  next: {quest: 8701}
+  source: quests_18.txt:10350
+- when: {quest: 8701}
+  do: talk
+  npc: {map: gw_fild01, x: 272, y: 342, comes_out: [272, 342]}
+  nearest_town: wolfvill
+  next: {quest: 8702}
+  source: quests_18.txt:10410
+- when: {quest: 8702}
+  do: talk
+  npc: {map: gw_fild01, x: 36, y: 99, comes_out: [36, 99]}
+  nearest_town: wolfvill
+  next: {quest: 8703}
+  source: quests_18.txt:10473
+- when: {quest: 8703}
+  do: talk
+  npc: {map: wolfvill, x: 266, y: 26, comes_out: [271, 26]}
+  nearest_town: wolfvill
+  needs_room: {slots: 1}
+  next: {order: 99}
+  source: quests_18.txt:10572

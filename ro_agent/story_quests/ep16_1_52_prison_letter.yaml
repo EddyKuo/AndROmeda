@@ -1,0 +1,50 @@
+# 地下監獄 A 區（16.1，每日）：替囚犯找他的老伙伴拿一封信。黑影同時只在五個地方之一。
+# 第一次接（5425）是「地下監獄巡視」順便接到的，之後每天是 5427。
+name: 囚犯 A 區的信
+chapter: EP16.1 七王
+kind: daily
+levels: [140, 275]
+script: npc/re/quests/quests_16_1.txt
+quest_ids: [5425, 5427]
+after: 地下監獄巡視
+again: 5426
+exp: [700000, 500000]
+reward: [{item: 6919, count: 4}]
+steps:
+- when: {quest_any: [5425, 5427], has: {6925: 1}}
+  do: talk
+  npc: {name: 犯人 243AD265, map: prt_prison, x: 243, y: 265, on_foot_from: [prt_prison]}
+  nearest_town: prt_prison
+  needs_room: {slots: 1, weight: 40}
+  next: {no_quest: true}
+  source: quests_16_1.txt:16962-17253
+# 五個地方輪流出現，一次只有一個在。
+- when: {quest_any: [5425, 5427]}
+  do: talk
+  npc: {name: Dark Shape, map: prt_prison, x: 205, y: 139, on_foot_from: [prt_prison]}
+  nearest_town: prt_prison
+  in_turn: true
+  retry: 40
+  also:
+  - {map: prt_prison, x: 153, y: 175}
+  - {map: prt_prison, x: 160, y: 224}
+  - {map: prt_prison, x: 169, y: 81}
+  - {map: prt_prison, x: 203, y: 215}
+  answers:
+  - {zh: 再等一下。, en: Wait a little more.}
+  next: {has: {6925: 1}}
+  source: quests_16_1.txt:17255-17315
+# 冷卻時間過了以後，第一次說話只會把它消掉，再說一次才接得到。
+- when: {quest: 5426, timer: over}
+  do: talk
+  npc: {name: 犯人 243AD265, map: prt_prison, x: 243, y: 265, on_foot_from: [prt_prison]}
+  nearest_town: prt_prison
+  source: quests_16_1.txt:16962-17253
+- when: {no_quest: true}
+  do: talk
+  npc: {name: 犯人 243AD265, map: prt_prison, x: 243, y: 265, on_foot_from: [prt_prison]}
+  nearest_town: prt_prison
+  answers:
+  - {zh: 包在我身上。, en: You can count on me.}
+  next: {quest: 5427}
+  source: quests_16_1.txt:16962-17253

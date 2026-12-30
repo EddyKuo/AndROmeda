@@ -1,0 +1,31 @@
+# EP17.2 的結尾。33,220 的事走近就開始，克勒克斯會把人送到普隆德拉王城。
+# 做完時 ep17_2_main 是 36。
+name: 賢者遺跡 王城的消息
+chapter: EP17.2 賢者遺跡
+levels: [130, 275]
+script: npc/re/quests/quests_17_2.txt
+quest_ids: [18018, 18021]
+after: 賢者遺跡 微光庭園
+exp: [0, 0]
+steps:
+- when: {no_quest: true, order: 0}
+  do: talk
+  npc: {name: 克魯斯, map: ba_maison, x: 38, y: 219, comes_out: [33, 220]}
+  nearest_town: ba_maison
+  fight_back: true
+  answers:
+  - {zh: 現在就走吧。, en: "Let's go right now."}
+  next: {quest: 18021}
+  source: "quests_17_2.txt:4369-4436"
+- when: {quest: 18021}
+  do: talk
+  npc: {map: prt_cas, x: 138, y: 342, touch: true}
+  nearest_town: prontera
+  next: {no_quest: true, order: 10}
+  source: "quests_17_2.txt:4473-4517"
+- when: {no_quest: true, order: 10}
+  do: talk
+  npc: {name: 尼西 M. 海涅, map: prt_cas, x: 325, y: 263}
+  nearest_town: prontera
+  next: {no_quest: true, order: 99}
+  source: "quests_17_2.txt:4538-4582"

@@ -1,0 +1,50 @@
+# 「聽不懂的語言」：在營區外的兩邊原野各遇到一個異種族，回營區向警備隊長報告，各 90,000 Base 經驗。
+# 戒指的故事要這兩次見面的紀錄（任務 2158、2159，做完的也算，quests_13_2.txt:3880-3882）。
+# 兩個人都站在會主動攻擊的怪物中間（Lv 105–148）。
+name: 聽不懂的語言
+chapter: EP13.1 進入異界
+after: 人類前往異界
+levels: [100, 275]
+opens: 異界語翻譯戒指
+script: npc/quests/quests_13_1.txt
+quest_ids: [2158, 2159]
+exp: [180000, 0]
+reward: []
+steps:
+# 沒有這兩個任務：還沒見過妖精，或是已經報告過了。問了就知道。
+- when: {no_quest: true, order: 0}
+  do: talk
+  npc: {map: spl_fild02, x: 34, y: 223}
+  nearest_town: spl_fild02
+  fight_back: true
+  told:
+  - {zh: 你應該盡快向聯合遠征隊回報這件事。, en: You should report this to the united expedition quickly., order: 1}
+  - {zh: 受到驚嚇的妖精對你說了些什麼, en: The surprised fairy is saying something to you, order: 2}
+  next: {quest: 2158}
+  source: quests_13_1.txt:4849-4885
+- when: {quest: 2159}
+  do: talk
+  npc: {map: mid_camp, x: 212, y: 237}
+  nearest_town: mid_camp
+  told:
+  - {zh: 在史波浪壯麗地區遇到小精靈的事, en: You report your encounter with a small fairy, order: 3}
+  - {zh: 在魔怒克地區遇到樹木巨人的事, en: You report your encounter with a tree giant, order: 99}
+  next: {order: 3}
+  source: quests_13_1.txt:4924-4980
+- when: {quest: 2158}
+  do: talk
+  npc: {map: man_fild03, x: 236, y: 105}
+  nearest_town: man_fild03
+  fight_back: true
+  next: {quest: 2159}
+  source: quests_13_1.txt:4887-4921
+- when: {no_quest: true, order: [1, 2]}
+  do: talk
+  npc: {map: man_fild03, x: 236, y: 105}
+  nearest_town: man_fild03
+  fight_back: true
+  told:
+  - {zh: 你應該盡快向聯合遠征隊回報這件事。, en: You should report this to the united expedition quickly., order: 2}
+  - {zh: 受到驚嚇的巨人對你說了些什麼, en: The surprised giant is saying something to you, order: 99}
+  next: {quest: 2159}
+  source: quests_13_1.txt:4887-4921

@@ -20,12 +20,7 @@ from ro_agent.rules import job_tree
 from ro_agent.rules.job_tree import REBIRTH
 
 MINUTE = 60_000
-# So long among the monsters, or so many deaths, and it is left alone for a while. What was found is kept.
-MOST_MS, MOST_DEATHS = 120 * MINUTE, 3
 AGAIN_MS = 6 * 60 * MINUTE
-# Whoever is born anew learns Arrow Crafting for nothing on becoming a high archer (npc/re/jobs/1-1/archer.txt): from
-# this Base on it is no longer worth the way before the rebirth.
-REBORN_SOON = 85
 # Frames farther apart than this are a pause.
 PAUSE_MS = 5_000
 
@@ -102,8 +97,10 @@ def _find(s: Situation, lesson: Lesson, gone: int) -> str:
     else:
         lesson.ms += gone
     died = s.context.counters.get("deaths", 0) - lesson.deaths
-    if lesson.ms >= MOST_MS or died >= MOST_DEATHS:
-        why = f"已經死了 {died} 次" if died >= MOST_DEATHS else f"花了 {lesson.ms // MINUTE} 分鐘還沒收齊"
+    rule = s.config.job_quests
+    if lesson.ms >= rule.skill_max_min * MINUTE or died >= rule.skill_max_deaths:
+        # What was found is kept.
+        why = f"已經死了 {died} 次" if died >= rule.skill_max_deaths else f"花了 {lesson.ms // MINUTE} 分鐘還沒收齊"
         s.skip(quest.goal, f"{why}，先回去練功，晚一點再試")
         _leave(s, lesson, quest.name)
         return ""
@@ -141,6 +138,8 @@ def _may_be_taught(s: Situation, quest: JobQuest) -> bool:
 
 
 def _comes_for_nothing(s: Situation, quest: JobQuest) -> bool:
-    if (s.me.base_level or 0) < (quest.until or REBORN_SOON):
+    """Whoever is born anew learns Arrow Crafting for nothing on becoming a high archer (npc/re/jobs/1-1/archer.txt):
+    from some Base on it is no longer worth the way before the rebirth."""
+    if (s.me.base_level or 0) < (quest.until or s.config.job_quests.skill_until_level):
         return False
     return any(entry.to == REBIRTH for entry in next_job.to_come(s))

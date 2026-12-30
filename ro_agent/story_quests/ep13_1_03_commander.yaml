@@ -1,0 +1,38 @@
+# 「遠征隊司令的委託」：找司令領到遠征報告書就算完成。這一步做完（變數 ep13_1_edq 大於 2）機械工學家才肯談戒指的事。
+# 司令要營區裡的功績加起來超過 115 分才理人：進入異界 100 分，加上三國代表的會議 100 分就夠了（quests_13_1.txt:8488-8489）。
+# 報告書要送去哪裡是下一段的事。
+name: 遠征隊司令的委託
+chapter: EP13.1 進入異界
+after: 三國代表的會議
+levels: [70, 275]
+opens: 異界語翻譯戒指
+script: npc/quests/quests_13_1.txt
+quest_ids: [3085, 3086]
+exp: [0, 0]
+reward: []
+never_sell: [11012]
+done: {quest: 3087}
+finished:
+- {zh: 你還沒出發嗎？, en: Haven't you left yet?}
+steps:
+- when: {no_quest: true}
+  do: talk
+  npc: {map: mid_campin, x: 90, y: 121}
+  nearest_town: mid_camp
+  needs_room: {slots: 2, weight: 10}
+  next: {quest: 3085}
+  source: quests_13_1.txt:8489-8548
+- when: {quest: 3085}
+  do: talk
+  npc: {map: mid_campin, x: 94, y: 118}
+  nearest_town: mid_camp
+  answers:
+  - {zh: 是。, en: "Yes."}
+  next: {quest: 3086}
+  source: quests_13_1.txt:9298-9339
+- when: {quest: 3086}
+  do: talk
+  npc: {map: mid_campin, x: 90, y: 121}
+  nearest_town: mid_camp
+  next: {quest: 3087, order: 99}
+  source: quests_13_1.txt:8555-8602

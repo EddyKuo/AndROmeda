@@ -1,0 +1,164 @@
+# 「詛咒的遺言」：艾音貝赫的礦工海宜柯曼把人錯認成害死同伴的西諾卡斯，替他們兩個查出礦坑裡挖到的是什麼。
+# Base 90 以上拿 90,000 Base、90,000 Job 經驗，80 到 89 是 70,000，70 到 79 是 40,000。
+# 老人要先看過工廠才說得下去，所以排在「艾音布羅克工廠調查」後面。
+# 研究所門口的保全系統會抽一組字，60 秒內照打兩次。字是英文原文，看它顯示哪一句就打哪一句。
+# 飛空艇上的醉漢要拿走身上全部的蘋果（至少 100 顆）去擲骰子，十次贏三次，輸了要再買 100 顆重來。搭一次船 1,200 Zeny。
+name: 詛咒的遺言
+chapter: 艾音布羅克
+after: 艾音布羅克工廠調查
+levels: [90, 130]
+script: npc/quests/quests_ein.txt
+more_scripts: [npc/warps/cities/einbroch.txt, npc/airports/hugel.txt, npc/warps/other/airplane.txt]
+quest_ids: [2071, 2072, 2073, 2074, 2075, 2076, 2077, 2078]
+exp: [90000, 90000]
+reward: []
+zeny: 30000
+never_sell: [512]
+finished:
+- {zh: 已經冰冷了。, en: cold to the touch.}
+steps:
+- when: {no_quest: true}
+  do: talk
+  npc: {map: einbech, x: 165, y: 105}
+  nearest_town: einbech
+  answers:
+  - {zh: 「你在說什麼？」, en: "'What are you talking about?'"}
+  - {zh: 神秘的礦石，對吧？, en: "A mysterious ore, right?"}
+  next: {quest: 2071}
+  source: quests_ein.txt:4226-4406
+- when: {quest: 2071}
+  do: talk
+  npc: {map: einbech, x: 165, y: 105}
+  nearest_town: einbech
+  answers:
+  - {zh: 你是怎麼在那場意外中活下來的？, en: "How did you survive the accident?"}
+  - {zh: 我想向你道歉。, en: "I'd like to apologize."}
+  next: {quest: 2072}
+  source: quests_ein.txt:4408-4519
+# 老人要被問中七次才肯說。問第三個選項會重來。
+- when: {quest: 2072}
+  do: talk
+  npc: {map: ein_in01, x: 231, y: 163}
+  nearest_town: einbroch
+  answers:
+  - {zh: 你聽過海宜柯曼這個人嗎？, en: "Have you ever heard of Hikeman before?"}
+  - {zh: 還記得礦坑坑道崩塌的事嗎？, en: "Remember the mine tunnel collapse?"}
+  next: {quest: 2073}
+  source: quests_ein.txt:4751-4911
+- when: {quest: 2073}
+  do: talk
+  npc: {map: ein_in01, x: 231, y: 163}
+  nearest_town: einbroch
+  answers:
+  - {zh: 你找到了嗎？, en: "Did you find it?"}
+  - {zh: 等等，是誰要抓你？, en: "Wait, who's trying to get you?"}
+  next: {quest: 2074}
+  source: quests_ein.txt:4912-4990
+# 卡佩爾坦家的主人站在大廳中央，走到他 3 格內就被趕出門。貼著最上面那一排繞過去，才走得到女僕那裡。
+- when: {quest: 2074, order: 0, region: {map: ein_in01, x: [10, 45], y: [128, 155]}}
+  do: trial
+  trial_data:
+    kind: tour
+    map: ein_in01
+    start: [14, 147]
+    acts:
+    - {text: 繞過屋主, treads: [16, 150]}
+    - {text: 繞過屋主, treads: [18, 151]}
+    - {text: 繞過屋主, treads: [25, 151]}
+    - {text: 繞過屋主, treads: [27, 148]}
+    - {text: 問女僕, speaks: [[32, 133]], order: 1, room: [26, 128, 45, 146]}
+  next: {order: 1}
+  source: quests_ein.txt:5261-5284
+- when: {quest: 2074, order: 0}
+  do: warp
+  npc: {map: einbroch, x: 129, y: 229, touch: true}
+  nearest_town: einbroch
+  back: [126, 226]
+  source: npc/warps/cities/einbroch.txt:77
+- when: {quest: 2074, order: 1}
+  do: talk
+  npc: {map: ein_in01, x: 231, y: 163}
+  nearest_town: einbroch
+  next: {quest: 2075}
+  source: quests_ein.txt:5000-5036
+- when: {quest: 2075}
+  do: talk
+  npc: {map: ein_in01, x: 231, y: 163}
+  nearest_town: einbroch
+  answers:
+  - {zh: 研究所, en: Laboratory}
+  next: {quest: 2076}
+  source: quests_ein.txt:5037-5118
+- when: {quest: 2076, order: [0, 1], region: {map: ein_in01, x: [235, 300], y: [5, 60]}}
+  do: talk
+  npc: {map: ein_in01, x: 254, y: 35}
+  answers:
+  - {zh: 怎麼了？, en: "What's wrong?"}
+  next: {order: 2}
+  source: quests_ein.txt:5294-5340
+- when: {quest: 2076, order: [0, 1]}
+  do: talk
+  npc: {map: einbroch, x: 51, y: 52, touch: true}
+  nearest_town: einbroch
+  retry: 6
+  answers:
+  - {zh: 確認身分。, en: Identify.}
+  inputs:
+  - {kind: text, value: "burrdingdingdilidingdingphoohudaambandoorabambarambambamburanbamding", ask: "burrdingdingdilidingdingphoohudaambandoorabambarambambamburanbamding", ask_en: "burrdingdingdilidingdingphoohudaambandoorabambarambambamburanbamding"}
+  - {kind: text, value: "burapaphurarlandreamduranbatuhiwooikabamturubamdingding", ask: "burapaphurarlandreamduranbatuhiwooikabamturubamdingding", ask_en: "burapaphurarlandreamduranbatuhiwooikabamturubamdingding"}
+  - {kind: text, value: "...silence. quiet benevolence... soul mate... wonder. enigma... cloud.", ask: "...silence. quiet benevolence... soul mate... wonder. enigma... cloud.", ask_en: "...silence. quiet benevolence... soul mate... wonder. enigma... cloud."}
+  - {kind: text, value: "opeN,Open!op3n.openOpen0p3nOpEn0pen`open'0Pen open?open!111OPENSESAME", ask: "opeN,Open!op3n.openOpen0p3nOpEn0pen`open'0Pen open?open!111OPENSESAME", ask_en: "opeN,Open!op3n.openOpen0p3nOpEn0pen`open'0Pen open?open!111OPENSESAME"}
+  - {kind: text, value: "Coboman no chikara-yumei na chikara-daiookii na chikara da ze! COBO ON", ask: "Coboman no chikara-yumei na chikara-daiookii na chikara da ze! COBO ON", ask_en: "Coboman no chikara-yumei na chikara-daiookii na chikara da ze! COBO ON"}
+  - {kind: text, value: "hfjdkeldjsieldjshfjdjeiskdlefvbd", ask: "hfjdkeldjsieldjshfjdjeiskdlefvbd", ask_en: "hfjdkeldjsieldjshfjdjeiskdlefvbd"}
+  - {kind: text, value: "belief love luck grimace sweat rush folktale rodimus optimus bumblebee", ask: "belief love luck grimace sweat rush folktale rodimus optimus bumblebee", ask_en: "belief love luck grimace sweat rush folktale rodimus optimus bumblebee"}
+  - {kind: text, value: "LiGhTsPeEd RiGhT SPEed LeFT TURn RiGhT BuRn OrIGInAL GaNgSteR SmACk", ask: "LiGhTsPeEd RiGhT SPEed LeFT TURn RiGhT BuRn OrIGInAL GaNgSteR SmACk", ask_en: "LiGhTsPeEd RiGhT SPEed LeFT TURn RiGhT BuRn OrIGInAL GaNgSteR SmACk"}
+  - {kind: text, value: "By the power of p-po-poi-po-poi-poin-poing GOD-POING. I NEVER LOSE!", ask: "GOD-POING. I NEVER LOSE!", ask_en: "GOD-POING. I NEVER LOSE!"}
+  - {kind: text, value: "uNflAPPaBLe LoVaBLe SeCreTs AnD BoWLiNg aGaINST tHe KarMA of YoUtH", ask: "uNflAPPaBLe LoVaBLe SeCreTs AnD BoWLiNg aGaINST tHe KarMA of YoUtH", ask_en: "uNflAPPaBLe LoVaBLe SeCreTs AnD BoWLiNg aGaINST tHe KarMA of YoUtH"}
+  - {kind: text, value: "You give me no choice. I guess it's time for me to reveal my secret...", ask: "You give me no choice. I guess it's time for me to reveal my secret...", ask_en: "You give me no choice. I guess it's time for me to reveal my secret..."}
+  - {kind: text, value: "fReeDoM eCstAcy JoUrnaLiSm ArMpIt DisCoverY hEaDaChE MoonbeAmS jUsTiCE", ask: "fReeDoM eCstAcy JoUrnaLiSm ArMpIt DisCoverY hEaDaChE MoonbeAmS jUsTiCE", ask_en: "fReeDoM eCstAcy JoUrnaLiSm ArMpIt DisCoverY hEaDaChE MoonbeAmS jUsTiCE"}
+  - {kind: text, value: "I'm the King of All Weirdos! Now you know of my true power. Obey~!", ask: "I'm the King of All Weirdos! Now you know of my true power. Obey~!", ask_en: "I'm the King of All Weirdos! Now you know of my true power. Obey~!"}
+  next: {map: ein_in01}
+  source: quests_ein.txt:5682-5810
+- when: {quest: 2076, order: 2, region: {map: airplane, x: [190, 256], y: [20, 80]}, has: {512: 100}}
+  do: warp
+  npc: {map: airplane, x: 254, y: 54, touch: true}
+  back: [250, 54]
+  source: npc/warps/other/airplane.txt:67
+- when: {quest: 2076, order: 2, map: airplane, has: {512: 100}}
+  do: talk
+  npc: {map: airplane, x: 31, y: 77}
+  retry: 3
+  answers:
+  - {zh: 你剛才說的伊美樂心臟是怎麼回事？, en: "So what was that about Ymir's Heart?"}
+  - {zh: 計畫？, en: "Project?"}
+  next: {quest: 2077}
+  source: quests_ein.txt:5392-5593
+- when: {quest: 2076, order: 2, has: {512: 100}}
+  do: talk
+  npc: {map: hugel, x: 178, y: 142, touch: true}
+  nearest_town: hugel
+  cost: 1200
+  answers:
+  - {zh: 是, en: "Yes"}
+  next: {map: airplane}
+  source: npc/airports/hugel.txt:15-40
+- when: {quest: 2076, order: 2}
+  do: gather
+  items:
+  - {item: 512, count: 100, from: [], shop: {map: hugel, x: 77, y: 167}}
+- when: {quest: 2077}
+  do: talk
+  npc: {map: ein_in01, x: 231, y: 163}
+  nearest_town: einbroch
+  inputs:
+  - {kind: text, value: "Ymir"}
+  next: {quest: 2078}
+  source: quests_ein.txt:5130-5246
+- when: {quest: 2078}
+  do: talk
+  npc: {map: einbech, x: 165, y: 105}
+  nearest_town: einbech
+  answers:
+  - {zh: 告訴海宜柯曼西諾卡斯的死訊。, en: "Tell Hikeman about Shinokas's death."}
+  next: {no_quest: true, order: 99}
+  source: quests_ein.txt:4528-4686

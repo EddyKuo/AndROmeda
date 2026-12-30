@@ -1,0 +1,73 @@
+# 從可魯到汙水處理場（ba_pw02），再走進大宅。
+# 塔瑪琳說完 11620 就消失，所以 order：10 記著要找管家艾爾法。
+# 大宅的餐券（1000103）是獎勵，背包要有空位。
+name: 賢者遺跡 霸肋門德大宅
+chapter: EP17.2 賢者遺跡
+levels: [130, 275]
+script: npc/re/quests/quests_17_2.txt
+quest_ids: [18001, 11615, 11616, 11617, 11618, 11620, 17333]
+after: 虛幻浮現 柯爾的回憶
+exp: [401075, 0]
+opens: [霸肋門德大宅（ba_maison）和大宅的每日任務]
+done: {quest: 17333}
+steps:
+- when: {quest: 18001}
+  do: talk
+  npc: {name: "???????????????", map: ba_pw02, x: 90, y: 93}
+  nearest_town: ba_pw02
+  fight_back: true
+  answers:
+  - {zh: 幫助他。, en: Help him.}
+  next: {quest: 11615}
+  source: "quests_17_2.txt:13-135"
+- when: {quest: 11615, has: {610: 1}}
+  do: talk
+  npc: {name: "???????????????", map: ba_pw02, x: 90, y: 93}
+  nearest_town: ba_pw02
+  fight_back: true
+  next: {quest: 11616}
+  source: "quests_17_2.txt:13-135"
+# 天地樹葉子一片，給倒在地上的人。
+- when: {quest: 11615}
+  do: gather
+  items:
+  - {item: 610, count: 1, shop: {map: aldeba_in, x: 94, y: 56, town: aldebaran}}
+  source: "quests_17_2.txt:40-60"
+# 走到就會開始說話。
+- when: {quest: 11616}
+  do: talk
+  npc: {map: ba_pw01, x: 14, y: 115, touch: true}
+  nearest_town: ba_pw01
+  fight_back: true
+  next: {quest: 11617}
+  source: "quests_17_2.txt:140-289"
+# 說完會被帶進大宅。
+- when: {quest: 11617}
+  do: talk
+  npc: {name: 艾普, map: ba_pw01, x: 87, y: 290}
+  nearest_town: ba_pw01
+  fight_back: true
+  next: {quest: 11618}
+  source: "quests_17_2.txt:296-330"
+- when: {quest: 11618}
+  do: talk
+  npc: {name: 羅希斯, map: ba_in01, x: 20, y: 319}
+  nearest_town: ba_maison
+  next: {quest: 11620}
+  source: "quests_17_2.txt:332-377"
+- when: {quest: 11620}
+  do: talk
+  npc: {name: 塔莫琳, map: ba_maison, x: 70, y: 145}
+  nearest_town: ba_maison
+  fight_back: true
+  needs_room: {slots: 1, weight: 5}
+  next: {no_quest: true, order: 10}
+  source: "quests_17_2.txt:384-648"
+- when: {no_quest: true, order: [0, 10]}
+  do: talk
+  npc: {map: ba_maison, x: 74, y: 150}
+  nearest_town: ba_maison
+  fight_back: true
+  needs_room: {slots: 1, weight: 5}
+  next: {quest: 17333}
+  source: "quests_17_2.txt:655-1150"

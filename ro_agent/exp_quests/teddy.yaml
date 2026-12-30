@@ -1,0 +1,31 @@
+# 羅斯里安帝國（ein_d02_i）的史蒂芬和憂鬱的泰迪熊，Base 150。各自一天一次（凌晨 4 點換日）。
+# 要先做完 story_quests/illusion_teddy_01_steven.yaml。陶瓷娃娃工匠（11570）要打王，不列。
+# 泰迪熊一次給兩個任務（11567、11568），兩個都打完才能交，用 counts 分開寫、at_once 一起交。
+# 數字讀自 npc/re/quests/quests_illusion_dungeons.txt 和 db/re/quest_db.yml。
+family: teddy
+name: 礦坑裡的委託：
+after: 躲在礦坑裡的史蒂芬
+script: npc/re/quests/quests_illusion_dungeons.txt
+way_min: 6
+by_words: true
+needs_room: {slots: 1}
+answers:
+- {zh: 收下, en: Accept}
+each:
+- map: ein_d02_i
+  at: [170, 193]
+  level: 150
+  quest: 11565
+  again: 11566
+  count: {20261: 10, 20262: 10, 20263: 10}
+  exp: [1000000, 900000]
+  gives: [{item: 25271, count: 1}]
+- map: ein_d02_i
+  at: [168, 206]
+  level: 150
+  quest: [11567, 11568]
+  at_once: true
+  again: 11569
+  counts: {11567: {20255: 10, 20256: 10, 20257: 10}, 11568: {20259: 10, 20258: 10}}
+  exp: [1300000, 1000000]
+  gives: [{item: 25271, count: 1}]

@@ -1,0 +1,37 @@
+# 莫照的每日任務，怪也在第250頁（gef_d01_i），Base 130，一天一次（凌晨 4 點換日）。人站在外面的吉芬地下城，格林神父旁邊。
+# 自己一個檔案是因為名字：三種不死怪的中文都叫「活死人」，跟 vampire.yaml 的討伐任務會撞名。
+# 要先做完 story_quests/illusion_vampire_01_notebook.yaml。
+# 數字讀自 npc/re/quests/quests_illusion_dungeons.txt、db/re/quest_db.yml 和 db/re/mob_db.yml。
+family: vampire
+name: 莫照的委託：
+after: 格林神父的筆記本
+script: npc/re/quests/quests_illusion_dungeons.txt
+way_min: 5
+by_words: true
+needs_room: {slots: 1, weight: 100}
+each:
+- map: gef_d01_i
+  npc: [gef_dun01, 134, 224]
+  level: 130
+  quest: 14679
+  again: 14680
+  count: {3751: 5, 3752: 5}
+  items:
+  - item: 25266
+    count: 10
+    from:
+    - {monster: 3751, map: gef_d01_i, chance_pct: 20}
+    - {monster: 3752, map: gef_d01_i, chance_pct: 15}
+    - {monster: 3753, map: gef_d01_i, chance_pct: 20}
+  - item: 25267
+    count: 10
+    from:
+    - {monster: 3751, map: gef_d01_i, chance_pct: 20}
+    - {monster: 3752, map: gef_d01_i, chance_pct: 3}
+    - {monster: 3753, map: gef_d01_i, chance_pct: 4}
+  exp: [500000, 500000]
+  gives: [{item: 25271, count: 1}]
+  answers:
+  - {zh: 你最想知道什麼？, en: What do you want to know the most?}
+  - {zh: 你是說乾枯的天地樹葉子和五芒星吧。, en: You mean dried Yggdrasil leaves and some pentacles.}
+  - {zh: 所以你們達成共識了嗎？, en: So have you come to an agreement?}

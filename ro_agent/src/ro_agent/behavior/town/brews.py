@@ -21,10 +21,6 @@ from ro_agent.rules.names import id_of
 from ro_agent.rules.potions import KINDS, is_feeble
 from ro_agent.rules.worth_table import PAYS
 
-# One takes about a second. Whoever earns 100,000 Zeny an hour earns this much in it.
-LEAST_GAIN = 30
-# No more than this on one visit: two or three minutes. The rest waits for the next one.
-MOST = 200
 # In town, for as long as it takes to sell them. From 90 % on no skill works.
 FULL_PCT = 85
 # rathena itemdb.hpp CARD0_CREATE: the maker's name stands where the cards would.
@@ -113,7 +109,8 @@ def kept(s: Situation) -> frozenset[int]:
 
 
 def _is_wanted(s: Situation, brew: Brew) -> bool:
-    return gain(s, brew) >= LEAST_GAIN and not any(arrows.has_a_rule(s, herb) for herb in brew.herbs)
+    least = s.profile.settings.items.craft.brew_least_gain_zeny
+    return gain(s, brew) >= least and not any(arrows.has_a_rule(s, herb) for herb in brew.herbs)
 
 
 @once_a_look(_prices)
@@ -205,7 +202,8 @@ def plan(s: Situation) -> Plan:
     known, trip = skill(s), s.memory.town.trip
     if not is_on(s) or known is None or "bag" in s.frame.unread or s.now < s.memory.town.bench.off_ms:
         return NOTHING
-    most = min(MOST - (0 if trip is None else trip.brewed), (s.me.sp or 0) // max(1, known.sp_cost or 0))
+    a_trip = s.profile.settings.items.craft.brew_per_trip
+    most = min(a_trip - (0 if trip is None else trip.brewed), (s.me.sp or 0) // max(1, known.sp_cost or 0))
     here, most = _bag(s), min(most, _room(s) // brewing.WEIGHT)
     now = _with_tools(s, here, most) if (s.me.weight or 0) * 100 < FULL_PCT * (s.me.max_weight or 0) else {}
     ready = _with_tools(s, _there(s), most)

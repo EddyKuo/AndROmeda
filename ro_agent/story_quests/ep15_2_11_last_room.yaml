@@ -1,0 +1,121 @@
+# 貝魯茲的最後一個房間（一）：杜爾和朋友們在實驗洞發現一扇打不開的門，一路找到地下深處（un_myst）的房間門口。
+# 做完「貝魯茲的電梯與痕跡」和「利安的最後一次勘查」才接得到。
+# un_myst 是一段一段分開的走廊，只能靠和「可疑的碎片」說話往前送：第一塊 3 次、第二塊 4 次、第三塊 9 次，任務一直是 11389，
+# 所以看人在哪一段走廊決定找哪一塊。半路離開就要從頭走一次（ep15_2_bsmemo 歸 1）。
+# 做完得 1,000,000 Job。門後的副本「最後的房間」不寫：要組隊開門，最後的 T_W_O 有 4,800 萬 HP。
+name: 最後的房間門口
+chapter: EP15.2 被遺忘的實驗室
+after: [利安的最後一次勘查, 貝魯茲的電梯與痕跡]
+levels: [140, 275]
+script: npc/re/quests/quests_15_2.txt
+quest_ids: [11381, 11382, 11383, 11384, 11385, 11386, 11387, 11388, 11389]
+exp: [0, 1000000]
+reward: [{item: 6827, count: 1}, {item: 6828, count: 1}]
+opens: 副本「最後的房間」（要組隊）
+steps:
+- when: {quest: 11389, region: {map: un_myst, x: [200, 219], y: [28, 48]}}
+  do: talk
+  npc: {map: un_myst, x: 209, y: 42}            # 塔莫琳，在最後的房間門口
+  nearest_town: un_myst
+  needs_room: {slots: 3, weight: 240}
+  answers:
+  - {zh: 開門。, en: "Open door."}
+  next: {no_quest: true, order: 99}
+  source: quests_15_2.txt:1676-1711
+- when: {quest: 11389, region: {map: un_myst, x: [0, 239], y: [75, 105]}}
+  do: talk
+  npc: {map: un_myst, x: 214, y: 86}             # 可疑的碎片（三），9 次
+  nearest_town: un_myst
+  answers: []
+  retry: 12
+  source: quests_15_2.txt:1631-1674
+- when: {quest: 11389, region: {map: un_myst, x: [60, 399], y: [115, 165]}}
+  do: talk
+  npc: {map: un_myst, x: 182, y: 137}            # 可疑的碎片（二），4 次
+  nearest_town: un_myst
+  answers: []
+  retry: 7
+  source: quests_15_2.txt:1567-1629
+- when: {quest: 11389, region: {map: un_myst, x: [72, 399], y: [180, 230]}}
+  do: talk
+  npc: &first {map: un_myst, x: 333, y: 206}     # 可疑的碎片（一），3 次
+  nearest_town: un_myst
+  answers: []
+  retry: 6
+  source: quests_15_2.txt:1516-1565
+- when: {quest: 11388, region: {map: un_myst, x: [72, 399], y: [180, 230]}}
+  do: talk
+  npc: *first
+  nearest_town: un_myst
+  answers: []
+  retry: 3
+  next: {quest: 11389}
+  source: quests_15_2.txt:1516-1540
+- when: {quest: 11387, region: {map: un_myst, x: [72, 399], y: [180, 230]}}
+  do: talk
+  npc: {map: un_myst, x: 100, y: 190}            # 杜爾
+  nearest_town: un_myst
+  answers: []
+  retry: 3
+  next: {quest: 11388}
+  source: quests_15_2.txt:1416-1514
+# 門：走上去就會問要不要破壞它，之後每次走上去都直接送到裡面。
+- when: {quest_any: [11386, 11387, 11388, 11389], region: &hall {map: un_myst, x: [0, 71], y: [180, 230]}}
+  do: warp
+  npc: {map: un_myst, x: 56, y: 206}
+  nearest_town: un_myst
+  answers:
+  - {zh: 破壞它。, en: "Break it."}
+  next: {map: un_myst, at: [81, 190]}
+  source: quests_15_2.txt:1380-1414
+- when: {quest: 11385, region: *hall}
+  do: talk
+  npc: {map: un_myst, x: 27, y: 208}            # 貝莉蒂
+  nearest_town: un_myst
+  answers: []
+  next: {quest: 11386}
+  source: quests_15_2.txt:1335-1378
+# 回地下深處的路：入口的艾芙、裡面的艾芙，各說一次。
+- when: {quest_any: [11384, 11385, 11386, 11387, 11388, 11389], region: {map: un_bunker, x: [375, 398], y: [70, 98]}}
+  do: talk
+  npc: {map: un_bunker, x: 388, y: 86}          # 艾芙，在門裡
+  nearest_town: un_bunker
+  answers:
+  - {zh: 進去。, en: "Go in."}
+  next: {map: un_myst}
+  source: quests_15_2.txt:1293-1333
+- when: {quest_any: [11383, 11384, 11385, 11386, 11387, 11388, 11389], not_map: un_myst}
+  do: talk
+  npc: {map: un_bunker, x: 363, y: 171}         # 艾芙，在門口
+  nearest_town: un_bunker
+  fight_back: true
+  answers:
+  - {zh: 調查。, en: "Investigate."}
+  - {zh: 進去。, en: "Go in."}
+  next: {map: un_bunker, at: [385, 83]}
+  source: quests_15_2.txt:1188-1291
+- when: {quest: 11382}
+  do: talk
+  npc: {map: un_bunker, x: 100, y: 96}          # 馬克
+  nearest_town: un_bunker
+  fight_back: true
+  answers: []
+  next: {quest: 11383}
+  source: quests_15_2.txt:1126-1186
+- when: {quest: 11381}
+  do: talk
+  npc: {map: verus01, x: 151, y: 173}           # 朴樂
+  nearest_town: verus01
+  fight_back: true
+  answers:
+  - {zh: 來吧。, en: "Do it."}
+  next: {quest: 11382}
+  source: quests_15_2.txt:983-1047
+- when: {no_quest: true}
+  do: talk
+  npc: {map: verus01, x: 221, y: 65}            # 杜爾
+  nearest_town: verus01
+  fight_back: true
+  answers: []
+  next: {quest: 11381}
+  source: quests_15_2.txt:908-981

@@ -187,12 +187,14 @@ class Ground:
         self.landing |= {name: gate.lands for name, gate in GATES.items()} | BORN
 
     @functools.lru_cache(maxsize=1)  # noqa: B019 - one for the whole run
-    def part(self, name: str) -> tuple[bytes, int]:
-        """1 for each cell that one can walk to from where the warper sets one down, and that part in percent of all
-        ground. Links cut some maps into parts."""
+    def part(
+        self, name: str, start: tuple[int, int] | None = None
+    ) -> tuple[bytes, int]:
+        """1 for each cell that one can walk to from where the warper sets one down (or from ``start``), and that part
+        in percent of all ground. Links cut some maps into parts."""
         width, _, packed = self.packed[name]
         cells = zlib.decompress(packed)
-        start = self.landing[name]
+        start = start or self.landing[name]
         home = start[1] * width + start[0]
         reached = bytearray(len(cells))
         reached[home] = 1
@@ -215,9 +217,11 @@ class Ground:
             1, len(cells) - len(cells.translate(None, WALKABLE))
         )
 
-    def points(self, name: str) -> list[list[int]]:
+    def points(
+        self, name: str, start: tuple[int, int] | None = None
+    ) -> list[list[int]]:
         width, height, _ = self.packed[name]
-        start, (reached, _) = self.landing[name], self.part(name)
+        start, (reached, _) = start or self.landing[name], self.part(name, start)
         found = []
         warps = self.warps.get(name, [])
 

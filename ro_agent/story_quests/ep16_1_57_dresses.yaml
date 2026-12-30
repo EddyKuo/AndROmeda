@@ -1,0 +1,115 @@
+# 艾格尼絲的每日任務（凌晨 4 點重來）：七種布料和飾品隨機抽一種。第一次一定是 14508（珍珠 3 個、羽毛 50 根）。
+name: 艾格尼絲的布料
+chapter: EP16.1 七王
+kind: daily
+again: 14509
+levels: [100, 275]
+script: npc/re/quests/quests_16_1.txt
+quest_ids: [14508, 14510, 14511, 14512, 14513, 14514, 14515]
+after: 魯賓布勒格家的孩子
+exp: [200000, 200000]
+reward: [{item: 6919, count: 4}]
+steps:
+- when: {quest: 14508, has: {722: 3, 949: 50}}
+  do: talk
+  npc: {name: 艾格尼絲 魯賓布勒格, map: prt_cas_q, x: 96, y: 184}
+  nearest_town: prontera
+  needs_room: {slots: 1, weight: 40}
+  next: {quest: 14509}
+  source: quests_16_1.txt:6128-6966
+- when: {quest: 14508}
+  do: gather
+  items:
+  - {item: 722, count: 3, from: [], shop: {map: morocc, x: 154, y: 55, price: 6000}}
+  - {item: 949, count: 50, from: [{monster: 1063, name: 瘋兔, map: prt_fild08, amount: 167, chance_pct: 30}], shop: ~}
+  source: quests_16_1.txt:6239-6622
+- when: {quest: 14510, has: {7166: 15, 507: 30, 509: 10}}
+  do: talk
+  npc: {name: 艾格尼絲 魯賓布勒格, map: prt_cas_q, x: 96, y: 184}
+  nearest_town: prontera
+  needs_room: {slots: 1, weight: 40}
+  next: {quest: 14509}
+  source: quests_16_1.txt:6128-6966
+- when: {quest: 14510}
+  do: gather
+  items:
+  - {item: 7166, count: 15, from: [{monster: 1416, name: 仙女芙蓉, map: gon_dun03, amount: 67, chance_pct: 6.9}], shop: ~}
+  - {item: 507, count: 30, from: [{monster: 1078, name: 紅草, map: pay_dun00, amount: 15, chance_pct: 50}], shop: ~}
+  - {item: 509, count: 10, from: [{monster: 1082, name: 白草, map: gon_dun01, amount: 11, chance_pct: 27.5}], shop: ~}
+  source: quests_16_1.txt:6239-6622
+- when: {quest: 14511, has: {6511: 5, 6509: 5, 6510: 5}}
+  do: talk
+  npc: {name: 艾格尼絲 魯賓布勒格, map: prt_cas_q, x: 96, y: 184}
+  nearest_town: prontera
+  needs_room: {slots: 1, weight: 40}
+  next: {quest: 14509}
+  source: quests_16_1.txt:6128-6966
+- when: {quest: 14511}
+  do: gather
+  items:
+  - {item: 6511, count: 5, from: [{monster: 2311, name: 瑪納南加爾, map: ma_dun01, amount: 40, chance_pct: 10}], shop: ~}
+  - {item: 6509, count: 5, from: [{monster: 2311, name: 瑪納南加爾, map: ma_dun01, amount: 40, chance_pct: 10}], shop: ~}
+  - {item: 6510, count: 5, from: [{monster: 2311, name: 瑪納南加爾, map: ma_dun01, amount: 40, chance_pct: 10}], shop: ~}
+  source: quests_16_1.txt:6239-6622
+- when: {quest: 14512, has: {7205: 20}}
+  do: talk
+  npc: {name: 艾格尼絲 魯賓布勒格, map: prt_cas_q, x: 96, y: 184}
+  nearest_town: prontera
+  needs_room: {slots: 1, weight: 40}
+  next: {quest: 14509}
+  source: quests_16_1.txt:6128-6966
+- when: {quest: 14512}
+  do: gather
+  items:
+  - {item: 7205, count: 20, from: [{monster: 1508, name: 古貝, map: niflheim, amount: 35, chance_pct: 16}], shop: ~}
+  source: quests_16_1.txt:6239-6622
+- when: {quest: 14513, has: {7122: 20}}
+  do: talk
+  npc: {name: 艾格尼絲 魯賓布勒格, map: prt_cas_q, x: 96, y: 184}
+  nearest_town: prontera
+  needs_room: {slots: 1, weight: 40}
+  next: {quest: 14509}
+  source: quests_16_1.txt:6128-6966
+- when: {quest: 14513}
+  do: gather
+  items:
+  - {item: 7122, count: 20, from: [{monster: 1383, name: 爆彈, map: mag_dun01, amount: 30, chance_pct: 16}], shop: ~}
+  source: quests_16_1.txt:6239-6622
+- when: {quest: 14514, has: {6557: 5}}
+  do: talk
+  npc: {name: 艾格尼絲 魯賓布勒格, map: prt_cas_q, x: 96, y: 184}
+  nearest_town: prontera
+  needs_room: {slots: 1, weight: 40}
+  next: {quest: 14509}
+  source: quests_16_1.txt:6128-6966
+- when: {quest: 14514}
+  do: gather
+  items:
+  - {item: 6557, count: 5, from: [{monster: 2363, name: 蝶妖, map: ecl_fild01, amount: 73, chance_pct: 30}], shop: ~}
+  source: quests_16_1.txt:6239-6622
+- when: {quest: 14515, has: {1001: 5}}
+  do: talk
+  npc: {name: 艾格尼絲 魯賓布勒格, map: prt_cas_q, x: 96, y: 184}
+  nearest_town: prontera
+  needs_room: {slots: 1, weight: 40}
+  next: {quest: 14509}
+  source: quests_16_1.txt:6128-6966
+- when: {quest: 14515}
+  do: gather
+  items:
+  - {item: 1001, count: 5, from: [], shop: ~, note: 沒有普通怪好打，放在倉庫裡就會去拿}
+  source: quests_16_1.txt:6239-6622
+- when: {quest: 14509, timer: over}
+  do: talk
+  npc: {name: 艾格尼絲 魯賓布勒格, map: prt_cas_q, x: 96, y: 184}
+  nearest_town: prontera
+  next: {quest_any: [14510, 14511, 14512, 14513, 14514, 14515]}
+  source: quests_16_1.txt:6128-6966
+- when: {no_quest: true}
+  do: talk
+  npc: {name: 艾格尼絲 魯賓布勒格, map: prt_cas_q, x: 96, y: 184}
+  nearest_town: prontera
+  answers:
+  - {zh: 當然。, en: Of course.}
+  next: {quest: 14508}
+  source: quests_16_1.txt:6128-6966

@@ -12,10 +12,6 @@ from ro_agent.behavior.town.state import count
 from ro_agent.rules import needs
 from ro_agent.rules.names import id_of
 
-# A buff goes up now and then, not blow by blow: so many are enough for a trip. Seen live: 334 blue gemstones for
-# 150,000 Zeny within an hour, for a Safety Wall that was cast 17 times.
-BUFF_CASTS = 30
-
 
 def _on(s: Situation) -> bool:
     return s.profile.settings.items.skill_items.enabled
@@ -46,7 +42,7 @@ def to_carry(s: Situation, zeny: int) -> Iterator[tuple[int, str, int]]:
     share = 0 if progress.saving(s) else zeny * rule.zeny_pct // 100
     prices = {item_id: price for item_id in used_up(s) if (price := price_of(s, item_id)) is not None}
     for item_id, (amount, buffs_only) in used_up(s).items():
-        casts = min(rule.casts, BUFF_CASTS) if buffs_only else rule.casts
+        casts = min(rule.casts, rule.buff_casts) if buffs_only else rule.casts
         there, price = count(s.frame.bag, item_id), prices.get(item_id)
         most = 0
         if price is not None:

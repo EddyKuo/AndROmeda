@@ -24,16 +24,9 @@ from ro_agent.rules import far_star, levels
 from ro_agent.rules.names import map_key
 from ro_agent.rules.one_way_table import LONG_WALK, ONE_WAY
 
-# Up to this level the ground of the novices still pays.
-YOUNG = 40
 # Sooner than that when so much is lost, and the rest would be gone within so many minutes more. Seen live: after two
 # minutes a knight went home for potions for 45 minutes like these: 47,310 of its 50,000 Zeny.
-EARLY_MIN, EARLY_ZENY, EARLY_LASTS_MIN = 1.5, 3_000, 20
-# Below this level the safer ground for money comes first. Measured at 82 with what the shops sell: a knight and an
-# assassin lost 22,000 and 30,000 Zeny an hour to the otters, and won 29,000 and 25,000 in the cave of Payon.
-GEARED = 100
-# After so long on a ground for money it must have brought some.
-MONEY_MIN = 15.0
+EARLY_MIN = 1.5
 HOUR_MS = 3_600_000
 # No way was found to the ground so often in a row, over two minutes in all.
 TRIES = 4
@@ -413,8 +406,9 @@ def _of_the_aim(s: Situation, stages: tuple[Stage, ...], best: Stage, level: int
 
 def _earner(s: Situation, stages: tuple[Stage, ...], level: int) -> Stage | None:
     """The best one for money that was not too hard. Which that is cannot be reckoned while the game has not told
-    enough of us: then it goes by the level."""
-    ends = MONEY if level >= GEARED else MONEY[::-1]
+    enough of us: then it goes by the level. Measured at 82 with what the shops sell: a knight and an assassin lost
+    22,000 and 30,000 Zeny an hour to the otters, and won 29,000 and 25,000 in the cave of Payon."""
+    ends = MONEY if level >= s.config.when_poor.good_map_from_level else MONEY[::-1]
     too_hard = _too_hard(s, stages)
     found = [stage for end in ends for stage in stages if stage.name.endswith(end) and not too_hard(stage.name, level)]
     return earning.richest(s, found) or next(iter(found), None)
@@ -518,7 +512,7 @@ def _earns_first(s: Situation, stages: tuple[Stage, ...], best: Stage, usual: St
     none. So it is earned nearer to the town first."""
     if not goods.no_wing_home(s) or map_key(stages[0].map) in ONE_WAY:
         return best
-    if level < YOUNG and stages[0].name.endswith(EASY):
+    if level < s.config.when_poor.novice_until_level and stages[0].name.endswith(EASY):
         return stages[0]
     # Those with a mark of their own are for one purpose each, only it leads there, and they come after all the others.
     # Seen live: from the ground of the earner "one step below" was the last step but one, too hard by twenty levels.
@@ -535,21 +529,22 @@ def _first_of_ours(stages: tuple[Stage, ...]) -> int:
 def _loses_money(s: Situation) -> bool:
     """Seen live at normal rates: a knight, an assassin and a wizard of level 82 with 50,000 Zeny each drank all of it
     on yuno_fild07 within half an hour, for 14, 4 and 0 monsters."""
-    balance, lasts = s.memory.town.balance, s.config.leave_map.money_lasts_min
+    balance, rule = s.memory.town.balance, s.config.leave_map
+    lasts = rule.money_lasts_min
     if not lasts:
         return False
     left = goods.worth(s)
     if (a_minute := balance.a_minute) is not None:
         plan = s.profile.training
-        if plan is not None and plan.for_money and balance.minutes >= MONEY_MIN:
+        if plan is not None and plan.for_money and balance.minutes >= rule.money_map_min:
             # There for nothing but the money.
             return a_minute < 0
         return a_minute < 0 and left < -a_minute * lasts
     # The money was gone before ten minutes were over.
     lost = balance.spent - balance.brought
-    if balance.minutes < EARLY_MIN or lost < EARLY_ZENY:
+    if balance.minutes < EARLY_MIN or lost < rule.early_loss_zeny:
         return False
-    return left < lost / balance.minutes * min(lasts, EARLY_LASTS_MIN)
+    return left < lost / balance.minutes * min(lasts, rule.early_loss_min)
 
 
 def _count_setbacks(s: Situation, current: str, level: int) -> None:

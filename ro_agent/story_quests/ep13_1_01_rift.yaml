@@ -1,0 +1,180 @@
+# 「人類前往異界」：普隆德拉報名，跑完三個分站和里希塔樂鎮的聯盟，從次元裂縫走到米德加爾特聯盟營區。
+# 地圖不用它就進得去（免費傳送師直接到營區、魔怒克、史波浪壯麗），但營區裡的人都要先做完這一條（變數 ep13_ryu 是 100）才肯給任務。
+# 做完以後任務從視窗消失，看不出做過沒有：沒有任務時先去問報名的人，他說「什麼也沒有」就是做過了。
+# 最後的考驗：沙漠裂縫地圖上跑出 80 個暴徒（怪物 1851，Lv 61，HP 7,991），15 分鐘內全伺服器一起打到剩 40 個。任務視窗不算隻數。
+name: 人類前往異界
+chapter: EP13.1 進入異界
+levels: [70, 275]
+opens: 米德加爾特聯盟營區的所有任務
+script: npc/quests/quests_13_1.txt
+more_scripts: [npc/re/quests/quests_13_1.txt]
+quest_ids: [10057, 10058, 10059, 10060, 10061, 10062, 10063, 10064, 10065, 10066, 10067, 10068, 10069, 10070, 10071, 10072, 10073, 10074, 10075, 10076, 10077, 10078]
+exp: [132000, 42000]  # 報名完 66,000 / 21,000，最後再一次。腳本寫 660,000 的那一段是舊制（checkre(3)）
+reward: []
+finished:
+- {zh: 你從我這裡什麼也得不到。, en: You can get nothing from me.}
+steps:
+- when: {no_quest: true}
+  do: talk
+  npc: {map: prt_cas, x: 207, y: 165}
+  nearest_town: prontera
+  answers:
+  - {zh: 好，我有興趣。, en: "Yes, I am interested."}
+  next: {quest: 10057}
+  source: quests_13_1.txt:286-343
+- when: {quest: 10057}
+  do: talk
+  npc: {map: aldebaran, x: 127, y: 138}
+  nearest_town: aldebaran
+  answers:
+  - {zh: 我有東西要給你。, en: I have something for you.}
+  next: {quest: 10058}
+  source: quests_13_1.txt:415-450
+- when: {quest: 10058, has: {909: 300}}
+  do: talk
+  npc: {map: aldebaran, x: 127, y: 138}
+  nearest_town: aldebaran
+  next: {quest: 10059}
+  source: quests_13_1.txt:368-412
+- when: {quest: 10058}
+  do: gather
+  items:
+  - {item: 909, count: 300, from: [{monster: 2398, map: prt_fild08, amount: 30, chance_pct: 90}, {monster: 1002, map: prt_fild08, amount: 70, chance_pct: 70}], shop: ~}
+  source: quests_13_1.txt:369
+- when: {quest: 10059}
+  do: talk
+  npc: {map: geffen, x: 90, y: 67}
+  nearest_town: geffen
+  answers:
+  - {zh: 是艾爾帕蘭的廣宣人員叫我來的。, en: The Staff in Aldebaran sent me.}
+  next: {quest: 10060}
+  source: quests_13_1.txt:540-566
+- when: {quest: 10060, has: {721: 1}}
+  do: talk
+  npc: {map: geffen, x: 90, y: 67}
+  nearest_town: geffen
+  next: {quest: 10061}
+  source: quests_13_1.txt:510-537
+- when: {quest: 10060}
+  do: gather
+  items:
+  - {item: 721, count: 1, from: [], shop: {map: moc_ruins, x: 110, y: 105, price: 4500}}
+  source: quests_13_1.txt:511
+- when: {quest: 10061, has: {723: 1}}
+  do: talk
+  npc: {map: geffen, x: 90, y: 67}
+  nearest_town: geffen
+  next: {quest: 10062}
+  source: quests_13_1.txt:470-507
+- when: {quest: 10061}
+  do: gather
+  items:
+  - {item: 723, count: 1, from: [], shop: {map: moc_ruins, x: 110, y: 105, price: 4500}}
+  source: quests_13_1.txt:471
+- when: {quest_any: [10062, 10063]}
+  do: talk
+  npc: {map: izlude, x: 102, y: 171}
+  nearest_town: izlude
+  answers:
+  - {zh: 我有東西要給你。, en: I have something for you.}
+  next: {quest: 10064}
+  source: quests_13_1.txt:585-700
+- when: {quest: 10064}
+  do: talk
+  npc: {map: prt_cas, x: 207, y: 165}
+  nearest_town: prontera
+  answers:
+  - {zh: 灰燼真空？, en: "Ash-Vacuum?"}
+  next: {quest: 10065}
+  source: quests_13_1.txt:223-285
+# 里希塔樂鎮雷肯貝爾總公司三樓的會議室：西卡伊茲（任務視窗分得出每一段）。
+- when: {quest_any: [10065, 10066, 10067, 10069, 10070, 10072]}
+  do: talk
+  npc: {map: lhz_in01, x: 132, y: 259}
+  nearest_town: lighthalzen
+  answers:
+  - {zh: 好啊。, en: Sure.}
+  - {zh: 三國的事……, en: The three kingdoms...}
+  next: {quest_any: [10066, 10067, 10068, 10070, 10071, 10073]}
+  source: quests_13_1.txt:846-1097
+- when: {quest: 10068}
+  do: talk
+  npc: {map: prt_cas, x: 19, y: 98}
+  nearest_town: prontera
+  next: {quest: 10069}
+  source: quests_13_1.txt:110-171
+- when: {quest: 10071}
+  do: talk
+  npc: {map: ra_temple, x: 119, y: 113}
+  nearest_town: rachel
+  next: {quest: 10072}
+  source: quests_13_1.txt:1344-1367
+- when: {quest: 10073}
+  do: talk
+  npc: {map: lhz_in01, x: 132, y: 259}
+  nearest_town: lighthalzen
+  inputs:
+  - {kind: text, own_name: true}
+  next: {quest: 10074}
+  source: quests_13_1.txt:804-845
+# 同一棟的宴會廳，要說兩次。
+- when: {quest_any: [10074, 10075]}
+  do: talk
+  npc: {map: lhz_in01, x: 32, y: 22}
+  nearest_town: lighthalzen
+  next: {quest_any: [10075, 10076]}
+  source: quests_13_1.txt:1393-1479
+# 會議室的警衛直接送到沙漠的裂縫前面；倒下以後從城裡走免費傳送師再來。
+- when: {quest: 10076, map: lhz_in01}
+  do: talk
+  npc: {map: lhz_in01, x: 130, y: 232}
+  nearest_town: lighthalzen
+  answers:
+  - {zh: 送我過去。, en: Send me there.}
+  next: {map: moc_fild20}
+  source: quests_13_1.txt:1163-1186
+- when: {quest_any: [10076, 10077, 10078], not_map: moc_fild22b}
+  do: talk
+  npc: {map: moc_fild20, x: 349, y: 179}
+  nearest_town: moc_fild20
+  answers:
+  - {zh: 好，當然。, en: "Yes, sure."}
+  next: {map: moc_fild22b, at: [38, 195]}
+  source: quests_13_1.txt:1595-1613
+- when: {quest: 10076}
+  do: talk
+  npc: {map: moc_fild22b, x: 230, y: 197}
+  next: {quest: 10077}
+  source: quests_13_1.txt:1689-1723
+- when: {quest: 10077}
+  do: talk
+  npc: {map: moc_fild22b, x: 230, y: 197}
+  answers:
+  - {zh: 準備好了！！, en: "Ready!!"}
+  next: {order: 6}
+  source: quests_13_1.txt:1725-1745
+# 15 分鐘到了還沒打完：他罵一句，要重新說準備好了才會再來一批。
+- when: {quest: 10078, order: 7}
+  do: talk
+  npc: {map: moc_fild22b, x: 230, y: 197}
+  answers:
+  - {zh: 準備好了！！, en: "Ready!!"}
+  next: {order: 6}
+  source: quests_13_1.txt:1725-1745
+- when: {quest: 10078, order: 6}
+  do: gather
+  items:
+  - {kill: 1851, quest: 10078, tally: true, count: 40, from: [{map: moc_fild22b, start: [38, 195]}]}
+  next: {order: 5}
+  source: quests_13_1.txt:1801-1846
+# 剛接手（不知道打到哪）或打完了都來問他。
+- when: {quest: 10078}
+  do: talk
+  npc: {map: moc_fild22b, x: 230, y: 197}
+  retry: 3
+  told:
+  - {zh: 我們正在測試其他冒險家, en: We are testing the other adventurers, order: 6}
+  - {zh: 你之前是怎麼通過測試的？, en: How come you passed the test, order: 7}
+  - {zh: 很好！你做得很好！, en: Good! You did a good job!, order: 99}
+  next: {order: 99}
+  source: quests_13_1.txt:1746-1799

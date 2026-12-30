@@ -1,0 +1,111 @@
+# 做完「埃琳娜的雙胞胎」以後，賈娜每天會請人幫一件事，隨機抽：到普隆德拉圖書館借一本書、
+# 到艾音貝赫礦山一樓打 20 隻廢氣魔和 20 隻毒液魔再帶一份爆炸粉末、把五包餅乾送給基地裡的五個人。
+# 餅乾送到誰手上，誰那一件（16027–16031）就算完成；五件都完成時任務視窗裡什麼都沒有，再找賈娜一次就領獎。
+name: 雙胞胎今天的事
+chapter: EP16.2 星火同盟
+levels: [100, 275]
+script: npc/re/quests/quests_16_2.txt
+quest_ids: [16021, 16023, 16024, 16026, 16027, 16028, 16029, 16030, 16031]
+after: 埃琳娜的雙胞胎
+kind: daily
+again: 16020
+exp: [200000, 200000]
+reward: [{item: 25155, count: 3}]
+steps:
+- when: {quest: 16028}
+  do: talk
+  npc: {name: Mason Bender, map: rebel_in, x: 19, y: 48}
+  nearest_town: einbech
+  next: {order: 5}
+  source: quests_16_2.txt:9572-9943
+# 基地的入口是一間武器店，裡面沒有路通到大廳，要跟店員說一聲。
+- when: {region: {map: rebel_in, x: [18, 28], y: [38, 48]}}
+  do: talk
+  npc: {name: Nemi, map: rebel_in, x: 24, y: 45}
+  source: quests_16_2.txt:2209-2220
+# 五個人都收到餅乾時任務視窗裡什麼都沒有，靠 order 5 記得還要回去找賈娜。
+- when: {no_quest: true, order: 5}
+  do: talk
+  npc: {name: Jana Levedeva, map: rebel_in, x: 109, y: 54}
+  nearest_town: einbech
+  needs_room: {slots: 1, weight: 100}
+  answers:
+  - {zh: 我是來找你們玩的！, en: "I have come to play with you!"}
+  next: {quest: 16020, order: 99}
+  source: quests_16_2.txt:13714-14310
+- when: {quest: 16024, has: {25160: 1}}
+  do: talk
+  npc: {name: Jana Levedeva, map: rebel_in, x: 109, y: 54}
+  nearest_town: einbech
+  needs_room: {slots: 1, weight: 60}
+  next: {quest: 16020}
+  source: quests_16_2.txt:13714-14310
+- when: {quest_any: [16021, 16023]}
+  do: talk
+  npc: {name: 女青年圖書管理員, map: prt_in, x: 165, y: 89}
+  nearest_town: prontera
+  answers:
+  - {zh: "被搖了1,000次之後，頭好暈。", en: "It's dizzy after being shaken 1,000 times."}
+  - {zh: 諾格羅德地平線, en: Norgroad Horizon}
+  next: {quest: 16024, has: {25160: 1}}
+  source: quests_16_2.txt:14315-14391
+- when: {quest: 16026, hunted: true, has: {6213: 1}}
+  do: talk
+  npc: {name: Jana Levedeva, map: rebel_in, x: 109, y: 54}
+  nearest_town: einbech
+  needs_room: {slots: 1, weight: 60}
+  next: {quest: 16020}
+  source: quests_16_2.txt:13714-14310
+- when: {quest: 16026, hunted: true}
+  do: gather
+  items:
+  - {item: 6213, count: 1, from: [{monster: 1620, name: 廢氣魔, map: ein_dun01, amount: 30, chance_pct: 3}], shop: ~}
+  source: quests_16_2.txt:14240-14262
+- when: {quest: 16026}
+  do: gather
+  items:
+  - {kill: 1620, quest: 16026, count: 20, from: [{map: ein_dun01}]}
+  - {kill: 1621, quest: 16026, count: 20, from: [{map: ein_dun01}]}
+  source: quest_db.yml 16026
+- when: {quest: 16031}
+  do: talk
+  npc: {name: 埃琳娜 博克巴, map: rebel_in, x: 70, y: 78}
+  nearest_town: einbech
+  next: {order: 5}
+  source: quests_16_2.txt:3853-4842
+- when: {quest: 16030}
+  do: talk
+  npc: {name: Ericsson Adler, map: rebel_in, x: 91, y: 67}
+  nearest_town: einbech
+  next: {order: 5}
+  source: quests_16_2.txt:9050-9294
+- when: {quest: 16029}
+  do: talk
+  npc: {name: Rachel Smith, map: rebel_in, x: 90, y: 51}
+  nearest_town: einbech
+  next: {order: 5}
+  source: quests_16_2.txt:10626-10891
+- when: {quest: 16027}
+  do: talk
+  npc: {name: Milo River, map: rebel_in, x: 108, y: 27}
+  nearest_town: einbech
+  next: {order: 5}
+  source: quests_16_2.txt:10061-10566
+- when: {quest: 16020, timer: over}
+  do: talk
+  npc: {name: Jana Levedeva, map: rebel_in, x: 109, y: 54}
+  nearest_town: einbech
+  needs_room: {slots: 1, weight: 100}
+  answers:
+  - {zh: 我是來找你們玩的！, en: "I have come to play with you!"}
+  next: {quest_any: [16020, 16021, 16023, 16026, 16027]}
+  source: quests_16_2.txt:13714-14310
+- when: {no_quest: true}
+  do: talk
+  npc: {name: Jana Levedeva, map: rebel_in, x: 109, y: 54}
+  nearest_town: einbech
+  needs_room: {slots: 1, weight: 100}
+  answers:
+  - {zh: 我是來找你們玩的！, en: "I have come to play with you!"}
+  next: {quest_any: [16020, 16021, 16023, 16026, 16027]}
+  source: quests_16_2.txt:13714-14310

@@ -49,6 +49,8 @@ EARNER_LEVEL = 50
 # threw kunai at zombies, and one of them had spent the last Zeny on 109 more. A shuriken for 2 to 12 Zeny kills them
 # too.
 DEAR = "Kunai"
+# Behind the key of a route that only some of its jobs follow, for the player has changed it (config.own_styles).
+OWN = "#"
 # "隊長・組隊坦克帶路線2": before the step, the part of who trains with the party that the settings name (``party``).
 LEAD, HEAL, FIGHT = "lead", "heal", "fight"
 PARTS = {LEAD: "隊長・", HEAL: "補師・", FIGHT: "隊員・"}

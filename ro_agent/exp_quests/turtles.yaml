@@ -1,0 +1,45 @@
+# 死寂良龜村的敏感的軍人和淒涼舊良宮的沒力氣的女孩，Base 150。各自一天一次（凌晨 4 點換日）。
+# 要先做完 story_quests/illusion_turtle_01_leiphen.yaml，而且過了那天的凌晨 4 點（16105 到期）。
+# 舊金屬碎片只有掛著 16109 時才會掉（quest_db.yml 的 Drops，50%）。沒力氣的女孩一次給兩個任務，用 counts 分開寫、at_once 一起交。
+# 娜琳的那一個沒有怪要數，寫在 story_quests/illusion_turtle_50_narin.yaml。
+# 數字讀自 npc/re/quests/quests_illusion_dungeons.txt、db/re/quest_db.yml 和 db/re/mob_db.yml。
+family: turtles
+name: 被遺忘的人：
+after: 失蹤的考古學家伊爾分
+script: npc/re/quests/quests_illusion_dungeons.txt
+way_min: 6
+by_words: true
+needs_room: {slots: 1}
+each:
+- map: tur_d04_i
+  npc: [tur_d03_i, 235, 187]
+  level: 150
+  quest: 16109
+  again: 16110
+  count: {3799: 10}
+  items:
+  - {item: 25316, count: 5, from: [{monster: 3799, map: tur_d04_i, chance_pct: 50}]}
+  exp: [1200000, 1000000]
+  gives: [{item: 25271, count: 1}]
+  answers:
+  - {zh: 什麼寶物？, en: What treasure?}
+  - {zh: 讓我找找看。, en: Let me search.}
+- map: tur_d04_i
+  at: [96, 112]
+  level: 150
+  quest: [16111, 16112]
+  at_once: true
+  again: 16113
+  counts: {16111: {3800: 10, 3802: 10}, 16112: {3801: 10, 3803: 10}}
+  items:
+  - item: 7564
+    count: 10
+    from:
+    - {monster: 3800, map: tur_d04_i, chance_pct: 28}
+    - {monster: 3801, map: tur_d04_i, chance_pct: 28}
+    - {monster: 3802, map: tur_d04_i, chance_pct: 28}
+    - {monster: 3803, map: tur_d04_i, chance_pct: 28}
+  exp: [1200000, 1000000]
+  gives: [{item: 25271, count: 1}]
+  answers:
+  - {zh: 我去拿。, en: I will take it.}

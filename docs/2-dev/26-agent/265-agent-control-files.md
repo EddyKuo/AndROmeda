@@ -93,7 +93,8 @@ program/ro-agent/
     profiles/                              # 現成的方案，由啟動選單寫進 設定.yaml 的 plans 再改
       新手練功.yaml  遠程獵人.yaml  瞬移找怪.yaml
       坦克帶隊.yaml  組隊輸出.yaml  組隊補師.yaml  組隊補助.yaml
-    careers/                               # 二十種四轉職業各一份腳本，每份三個方案（§5.12）
+    careers/                               # 二十種四轉職業各一份腳本，每份三個方案和各流派的 styles（§5.36）
+    options_before.json                    # 推出「新選項提示」以前就有的選項（§5.38）
       盧恩龍爵.yaml  帝國聖衛軍.yaml  …
     routes.json                            # 練功路線（§5.12）
     builds.json                            # 流派的配點（§5.11）
@@ -511,6 +512,9 @@ exp_quests: true
 
 # 自己上伊甸園的課、領不用錢的裝備，划算的看板也接（§5.22，預設關閉）
 eden_quests: true
+
+# 自己做各章的劇情任務，打開後面的地圖和每日任務（§5.35，預設關閉）
+story_quests: { chapters: [EP14.3 夢羅克] }
 
 # 自動配點計畫（預設關閉；開啟時只按明列順序點擊，不會洗點）
 growth_plan:
@@ -1282,11 +1286,13 @@ build: 自動        # 或流派的名字，例如 獵鷹
 - 素質和特性一次最多加 20 點。剩很多點（素質 60、特性 7、技能 5 以上）時先點完再出門，在路上被打也會繼續點，不等安全。
 - 轉職要求技能點歸零。流派用不到的點數會在轉職前花掉，優先補已經學過的技能；自己寫了 `skill_targets` 時不會替你花。
 - 整行不寫就不會自動點。剩很多點（素質 30、技能 2 以上）又沒有 `growth_plan` 時，紀錄會提醒一次。`deny` 寫了「分配素質點數」「分配技能點數」的不提醒。
-- 每個職業有哪些流派、點到多少，看 `範本/職業流派.txt`。
+- 每個職業有哪些流派、點到多少，看 `範本/職業流派.txt`。想改其中幾行，寫在 `styles` 的 `points`（[§5.36](#536-styles各流派的地圖怪配點和裝備)）。
 
 資料在 `ro_agent/builds/*.yaml`，每一筆都附來源網址，整理成表在 [504](../../5-research/504-builds-by-job.md)；`values: inferred` 是沒找到現成攻略、照傷害公式推估的，清單裡也會寫明。改完執行 `python tools/datagen/build_agent_builds.py --rathena upstream/rathena --tables build`，它會檢查職業、技能等級、前置技能和點數上限，沒有錯才寫出 `presets/builds.json`、504 的表和測試用的規則檔。
 
 ### 5.12 `route`：練功路線
+
+想換掉其中幾張地圖，其他照路線走，寫在 `styles` 的 `maps`（[§5.36](#536-styles各流派的地圖怪配點和裝備)）。
 
 ```yaml
 plans:
@@ -1695,6 +1701,11 @@ items:
 | `goals` | 預設開。照職業的裝備清單準備，見下面「照裝備清單」 |
 | `goal_max_hours` | 預設 4。為了清單上的一件，最多打幾小時。0 是不專程去打 |
 | `goal_max_hours_third` | 預設 80。Base 100 以後改用這個上限。1 倍倍率下三轉練一級要幾十到幾百小時，一把武器會用上幾十級 |
+| `sell_eden_gear` | 預設開。不會再轉生的角色，把換下來的伊甸園裝備賣掉。寫 `false` 就都留在身上 |
+
+**伊甸園的裝備。** 這些裝備不能存倉庫、不能交易，商店只給 0 Zeny。以前程式把 0 Zeny 當成「商店不收」，換下來的就一直堆在背包裡，實測有遊俠身上堆了 12 件。現在照職業決定：還會轉生的留著，轉生以後從初學者開始還要穿一次，課程也不會再給第二套；不會再轉生的（三轉以後，和沒有轉生的職業）就賣掉。身上穿著的不賣。精煉過的遊戲不讓賣，只能自己丟掉。這些裝備的重量是 0，賣掉是為了空出背包的格子。清單在 `ro_agent/src/ro_agent/rules/eden_gear.py`。
+
+**劇情任務送的裝備。** 只送一次的裝備（例如龍族披風、洛基的圍巾、精靈翅膀、波利村的頭飾）不會自己賣掉。想賣就把名字寫進 `sell_whitelist`。清單在 `ro_agent/src/ro_agent/rules/story_gear.py`。
 
 **照裝備清單。** 每個四轉職業有一份清單（`ro_agent/gear_goals/<職業>.yaml`，格式看[那邊的 README](../../../ro_agent/gear_goals/README.md)），寫好幾級要哪一件、怎麼拿。`job_change` 看得出要轉哪個四轉，而且那個職業有清單時才照做；沒有就只用下面「怎麼比」的規則。
 
@@ -1784,7 +1795,20 @@ items:
 | `cart.put_loot_when_bag_weight_above` | 負重超過百分之幾，戰利品改放手推車 |
 
 - **用量是量出來的。** `behavior/town/pace.py` 記錄打怪時每分鐘用掉的藥水、箭、蒼蠅翅膀和撿到的重量，15 分鐘前的只算一半。補血藥水另外量一份短的，4 分鐘前的只算一半，兩份取高的來買。重新啟動 ro-agent 會從頭量。
-- **只加範本的數量。** 用量大時，範本寫的箭和蒼蠅翅膀會多買，箭最多占負重上限的 8%，蒼蠅翅膀 15%。自己寫的數量不會動。
+- **只加範本的數量。** 用量大時，範本寫的箭和蒼蠅翅膀會多買，箭最多占負重上限的 8%，蒼蠅翅膀 15%；背包還輕時翅膀可以到 25%，買完要比 `resume_weight_pct` 少 3 以上（`more_supplies_weight_pct`）。自己寫的數量不會動。
+- **背不多的少帶一點（`light_bag`）。** 範本的數量是給背得多的角色寫的。實測一個 STR 1 的遊俠上限 3,230，出門時補給就占了 51%：蒼蠅翅膀 265、沒在射的兩種箭 200。69% 就要回城，只剩一成八能裝戰利品，大約 3 分鐘跑一趟。現在照下表帶，實測第一趟出門是 42%。第二趟起知道用多快，蒼蠅翅膀會照實際用量補，負重又回到 48% 到 52%。自己在 `each` 寫了數量的照寫的。
+
+```yaml
+items:
+  light_bag:
+    enabled: true
+    own_arrows: 1000        # 手上的弓專用的箭，至少帶幾支
+    own_arrows_first: 2000  # 還不知道一趟射掉幾支時帶幾支
+    other_arrows: 200       # 專用的箭夠用時，別種箭每種幾支
+    fly_wings_pct: 10       # 蒼蠅翅膀最多占負重上限的百分之幾
+    fly_wings_least: 20     # 不管多重都可以帶到幾個
+```
+
 - **收購價表**是 `rules/worth_table.py`，由 `tools/datagen/build_agent_worth.py` 從 rAthena 的物品表和怪物掉落表產生，不要手改。
 - **手推車**裡的東西一趟最多分八批拿出來賣，藥水最多裝兩次。程式在 `behavior/town/barrow.py`。
 
@@ -1825,6 +1849,7 @@ exp_quests: { better_by_pct: 30, max_min: 45 }
 | --- | --- | --- |
 | 70–95 起 | 朱諾怪物學會：在那張圖打 80 隻 | 地圖鑑定員就站在練功的地圖上，原地交 |
 | 100 起 | 幻影調查：在幻影地圖打 100 隻 | 第一次先自己去普隆德拉城堡入團，之後找地圖上的調查員 |
+| 175–240 起 | 克雷斯特漢姆古城深淵、諾可羅德 3 樓、艾音貝赫礦山 3 樓、魯杜斯 4 樓、尼芙菲姆密穴、廢棄研究所，共 21 個 | 各地的研究員，位置見 [141 §2.5](../../1-guide/14-exp-quests/141-novice-and-exp-quests.md#25-175-級以上)。魯杜斯和尼芙菲姆第一次要先和另一個人談過，也會自己去 |
 | 11–140 | 伊甸園的看板和每日任務，152 個 | 伊甸園，沒有標誌會先加入。100 級那位要先收 50 個布里刊，111 級那位要先聊完簽契約，121 級那位要先做完 Aigu 的對話（要開 `eden_quests`）。99 級以前的經驗通常比自己打怪少，所以平常不會接 |
 
 去伊甸園要用 2026-12-26 以後建的 `ro_client.exe`，舊版的 GPS 進不去（[351 §13](../../3-features/35-movement/351-gps.md#13-不存在的傳點免費的傳送師2026-12-26)）。
@@ -1946,8 +1971,9 @@ items:
 | `money_lasts_min` | `180` | 照現在虧錢的速度，錢撐不到幾分鐘就換。0＝虧錢也留著練。在存錢的地圖不看這個數，15 分鐘後還在虧就換 |
 | `levels_before_return` | `3` | 離開的地圖要升幾級才再去。第一次 1 級，每失敗一次多 1 級，最多到這個數。因為虧錢離開的，一次就到這個數。Base 滿級後改看 `try_again_min` |
 | `try_again_min` | `240` | 自己指定的地圖，離開幾分鐘後可以再試，但是錢要到 `until_zeny`。Base 滿級後每張地圖都只等這段時間，不看錢。每失敗一次多等一輪 |
+| `money_map_min` | `15` | 在賺錢的地圖打幾分鐘後還在虧錢，就換一張 |
 
-微調：`stay_min`。
+微調：`stay_min`、`early_loss_zeny`、`early_loss_min`、`in_use_times`。
 
 **太窮先賺錢：`when_poor`**
 
@@ -1956,8 +1982,10 @@ items:
 | `below_zeny` | `3000` | 可用的錢加上要賣的東西少於這個數，就先去好賺的地方 |
 | `until_zeny` | `30000` | 賺到這麼多才回來。比 `below_zeny` 少時會報錯 |
 | `sit_until` | `55%` | 買不起藥水時，坐到 HP 恢復這麼多就起來 |
+| `deaths_an_hour` | `0.5` | 去賺錢的地圖，估計一小時會死的次數在這個數以內的先選，都超過才選別的 |
+| `good_map_from_level` | `100` | Base 幾級起先選收入多、怪也比較強的賺錢地圖，還不到就先選輕鬆的。估得出收入時直接比收入 |
 
-微調：`from_level`。
+微調：`from_level`、`novice_until_level`、`as_good_pct`。
 
 **回城和補給：`town_service`**
 
@@ -1968,7 +1996,7 @@ items:
 | `room_for_loot_pct` | `15` | 補給最多買到離回城重量還差百分之幾，空位留給撿到的東西 |
 | `rent_mount` | `true` | 打法需要坐騎、魔導機甲時，自己去租。獵人系學了馴鷹術就去毀葛租獵鷹（2,500 Zeny），可以花的錢要有 5,000。沒去的原因會寫在畫面的「略過」裡 |
 
-微調：`potions_worth_min`、`wing_if_walk_sec`、`repair_zeny`。
+微調：`potions_worth_min`、`wing_if_walk_sec`、`repair_zeny`、`things_worth_a_trip`、`least_loot_pct`、`light_below_pct`。
 
 **買、撿、賣：`items`**
 
@@ -1981,8 +2009,50 @@ items:
 | `pickup.zeny_per_weight` | `[1, 100]` | 每 1 重量要賣得到多少才撿，寫 `[背包空的時候, 快滿的時候]`。背包快滿、撿不下的東西加起來值 3,000 Zeny（或 5 分鐘的收入，看哪個多）就回城，不用等到 `return_weight_pct` |
 | `pickup.take_all_below_pct` | `30` | 負重不到百分之幾時，背包當成空的 |
 | `pickup.leave_below_zeny` | `0` | 錢多了就不撿便宜的：總共賣不到身上 Zeny 兩萬分之一的留在地上，門檻最多到這個數。0＝不看身上有多少錢 |
+| `pickup.go_home_for_zeny` | `3000` | 背包快滿、撿不下的東西加起來賣得到這麼多，就先回城，不等到 `return_weight_pct`。要 `by_worth` 開著 |
+| `pickup.go_home_for_min` | `5` | 撿不下的東西還要值幾分鐘的收入才回城，和 `go_home_for_zeny` 比，看比較多的那個。0＝只看 `go_home_for_zeny` |
+| `potions.first_trip_hp_times` | `12` | 還不知道喝多快的第一趟，藥水買到補得到最大 HP 的幾倍，不超過 `first_trip_pct` 的重量 |
+| `potions.carry_hp_times` | `[6, 60]` | 知道喝多快以後，出門的藥水最少、最多補得到最大 HP 的幾倍，寫 `[最少, 最多]`。中間照 `town_service.hunt_min` 算 |
+| `potions.spare_hp_times` | `2.5` | 照喝的速度算好以後，再多帶補得到最大 HP 幾倍的藥水備用。負重快滿時，至少也會帶這麼多 |
+| `potions.room_pct` | `[50, 25]` | 掉的東西很重時，背包空位至少留百分之幾給藥水，寫 `[平常, 存轉職或轉生的錢時]`。其他留給戰利品 |
+| `potions.saving_zeny` | `10000` | 存轉職或轉生的錢時，買藥水當成身上最多只有這麼多錢，所以會買便宜的。調高就買得比較好，錢也存得比較慢 |
+| `potions.cheap_first_above_pct` | `35` | HP 高於百分之幾時，背包裡有便宜很多、又補得夠快的藥水就先喝那種。100＝不這樣做 |
+| `potions.eat_below_pct` | `88` | `eat_found` 開著時，HP 低於百分之幾就吃撿到的食物。回城的路上沒滿就吃 |
+| `potions.eat_sp_below_pct` | `[50, 30]` | `eat_found` 開著時，SP 低於百分之幾就吃補 SP 的食物，寫 `[靠法術打怪的職業, 也會普攻的職業]` |
+| `potions.food_weight_pct` | `10` | 撿到的食物最多占負重上限的百分之幾。再多的就拿去賣 |
+| `skill_items.buff_casts` | `30` | 只有輔助技能要用的東西，帶夠放幾次的份量。輔助很久才放一次，比 `casts` 少 |
+| `craft_arrows.below` | `100` | 練功時，某種箭剩不到幾支就用身上的材料做 |
+| `craft_arrows.keep_ahead` | `3000` | 之後的練功地圖用得到的箭，每種最多先存做得出幾支的材料，再多的材料賣掉。0＝不先存 |
+| `craft.brew_per_trip` | `200` | 回城一趟最多做幾瓶藥水，剩下的藥草下一趟再做。一瓶大約一秒 |
+| `clear_storage_zeny` | `1000` | `clear_storage` 開著時，倉庫裡的一種東西整疊賣得到多少，才領出來賣 |
+| `clear_storage_kinds` | `10` | 從倉庫領東西出來賣時，一趟最多幾種 |
+| `route_supplies` 的 `arrows`、`arrows_of_two`、`arrows_left` | `1500`、`1000`、`150` | 照路線練功時帶多少彈藥：只用一種帶幾個、用兩種各帶幾個、剩幾個就回城。太重的彈藥會少帶 |
+| `route_supplies` 的 `fly_wings`、`fly_wings_on_foot` | `60`、`5` | 飛著找怪的地圖和走路找怪的地圖，各帶幾個蒼蠅翅膀 |
+| `far_arrows` 的 `enabled`、`below`、`buy`、`money_part` | `true`、`500`、`[1000, 6000]`、`3` | 弓有專用箭、`home` 又沒賣時，剩不到 500 支就去別的城買。一趟買 1,000 到 6,000 支，最多花可用 Zeny 的三分之一 |
 
-微調：`more_supplies_weight_pct`、`skill_items.weight_pct`、`cart.potions_hp_times`、`pickup.last_slot_zeny`。換裝和買裝的門檻（`gear` 的 `better_weapon_pct`、`better_armour_pct`、`save_for_better_pct`、`other_towns_from_level` 等）也可以改，現在的規則寫在 [§5.19](#519-自動換裝和買裝)。
+微調：`more_supplies_weight_pct`、`skill_items.weight_pct`、`cart.potions_hp_times`、`pickup.last_slot_zeny`、`pickup.nearly_full_pct`、`pickup.roomy_slots`、`pickup.purse_part`、`potions.food_counts_pct`、`potions.small_change_zeny`、`potions.worth_hp_pct`、`craft_arrows.levels_ahead`、`craft_arrows.least_gain_zeny`、`craft.brew_least_gain_zeny`、`craft.brew_tools`、`cart.shop_hp_times`、`leftover_pct`、`ammo_from_storage`、`quiver_below`、`route_supplies.healer_gemstones`。
+
+**裝備、精煉、插卡：`items` 的 `gear`、`refine`、`cards`**
+
+| 欄位 | 預設 | 作用 |
+| --- | --- | --- |
+| `gear.least_attack` | `10` | 買新武器，攻擊力至少要多幾點，和 `better_weapon_pct` 都要達到 |
+| `gear.least_defence` | `4` | 買新防具，防禦力至少要多幾點，和 `better_armour_pct` 都要達到 |
+| `gear.other_town_pct` | `150` | 別的城的武器，攻擊力要有現在（或 `home` 買得到的）的百分之幾才去買，150 是多一半 |
+| `gear.other_town_attack` | `30` | 別的城的武器，攻擊力至少要多幾點才去買，和 `other_town_pct` 都要達到 |
+| `gear.saving_pays_back_times` | `4` | 存轉職或轉生的錢時，新武器多賺的錢要有價錢的幾倍才買。越大越不肯花，0＝一定買 |
+| `gear.saving_listed_pct` | `20` | 存轉職或轉生的錢時，裝備清單上的一件最多花掉身上錢的百分之幾。0＝存夠再買 |
+| `gear.saving_bare_pct` | `3` | 存轉職或轉生的錢時，什麼都沒穿的部位最多花掉還差的錢的百分之幾。轉生要 1,285,000 Zeny，3% 大約 38,000 |
+| `gear.trial_pct` | `130` | 進試煉前，攻擊力有現在的百分之幾的武器會先存錢買 |
+| `gear.trial_points` | `20` | 進試煉前要換的武器和鎧甲，攻擊或防禦至少要多幾點 |
+| `gear.stopgap_pct` | `25` | 清單上想要的那一件還買不起時，先買來頂著用的裝備最多花它價錢的百分之幾。0＝不買頂著用的 |
+| `gear.goal_max_deaths` | `3` | 專程去打清單上的裝備，倒下幾次就先回去練功 |
+| `gear.goal_again_levels` | `5` | 專程去打裝備沒成的，升幾級以後再試 |
+| `refine.least_points` | `2` | 只精煉防具的時候，這一趟至少要多幾點防禦才去找精煉師。武器不看這個 |
+
+微調：`gear.rich_times`、`gear.rich_pct`、`gear.rich_attack`、`gear.fetch_weapon_attack`、`gear.strong_weapon_times`、`gear.keep_stronger_pct`、`gear.novice_weapon_pct`、`gear.goal_again_min`、`gear.goal_long_hours`、`gear.goal_quicker_times`、`refine.spare_ore`、`refine.wait_trips`、`refine.wait_hours`、`cards.wait_levels`。
+
+換裝和買裝的門檻（`gear` 的 `better_weapon_pct`、`better_armour_pct`、`save_for_better_pct`、`other_towns_from_level` 等）也可以改，現在的規則寫在 [§5.19](#519-自動換裝和買裝)。
 
 **倒下和休息：`safety`、`break_schedule`**
 
@@ -1992,6 +2062,7 @@ items:
 | `safety.max_deaths_in_30_min` | `3` | `keep_going` 關著時，30 分鐘內死幾次就暫停。大於 0 時，5 分鐘內連死兩次也會暫停。0＝兩樣都不看 |
 | `safety.heal_wait_min` | `5` | 復活後沒有藥水、也不能坐下時，等幾分鐘讓 HP 自己回來 |
 | `safety.on_storage_full` | `go_on` | 倉庫沒有空格時，`go_on` 是帶著東西繼續練，`pause` 是開著倉庫暫停，等你清出空位 |
+| `safety.most_falls_in_5_min` | `5` | `on_death` 是 `wait` 時，5 分鐘內倒下幾次就不再等人復活：暫停，`keep_going` 開著就回存檔點 |
 | `break_schedule` 的 `days` | 每天 | 只在星期幾休息。休息到隔天早上的，算開始的那一天 |
 
 微調：`safety.longest_retry_sec`。平日半夜休息、週末多睡一點可以這樣寫：
@@ -2002,7 +2073,7 @@ break_schedule:
   - { start: "03:00", end: "10:00", days: [六, 日] }
 ```
 
-**找怪和打法。** `teleport_search` 的欄位在 [§5.7](#57-找怪換區死亡與回報任務)。`lock_map` 的 `detour_times`、`close_cells`、`switch_points`、`fight_on_the_way_sec`、`search_sec`，以及 `combat` 的 `kite_pause_sec`、`cornered_sec` 都是微調。
+**找怪和打法。** `teleport_search` 的欄位在 [§5.7](#57-找怪換區死亡與回報任務)。`lock_map` 的 `detour_times`、`close_cells`、`switch_points`、`fight_on_the_way_sec`、`search_sec`，以及 `combat` 的 `kite_pause_sec`、`cornered_sec`、`ammo_least`、`sp_saving_times`、`sp_wait_sec`、`sp_drink_at_most_pct`、`teleport_search.unsold_wings` 都是微調。`combat.steal_tries`（預設 `3`）是同一隻怪最多偷幾次，0＝不偷。
 
 **轉職任務：`job_quests`**
 
@@ -2015,14 +2086,39 @@ break_schedule:
 | `boss_wings` | `200` | 去找任務指定的王，買幾個蒼蠅翅膀 |
 | `learn_skills` | `true` | 有任務才教的技能，錢和等級夠了就自己去學。目前是商人系的大聲吶喊；製作箭矢看 [§5.27](#527-itemscraft_arrows用材料做箭) |
 | `boss_drink_below` | `75` | 去找任務指定的王和打牠的時候，HP 低於百分之幾就喝補得夠多的藥水。`recovery_items` 寫得比較高就照那邊的，0 是都照那邊的 |
+| `boss_ready_pct` | `65` | 去打任務指定的王，藥水和糖漿帶到 `boss_potions` 的百分之幾就可以出發 |
+| `boss_zeny_pct` | `70` | 去打任務指定的王，藥水至少可以花掉身上錢的百分之幾。`potions.zeny_pct` 比較高就照那邊的 |
+| `boss_syrups` | `15` | 去打任務指定的王，藍色糖漿買幾瓶，用來補 SP |
+| `boss_keep_wings` | `25` | 找任務指定的王時，蒼蠅翅膀留幾個，打完回去交任務的路上用 |
+| `boss_hostiles` | `6` | 和任務指定的王對打時，同時被超過幾隻怪打就先保命，代替 `lock_map` 的 `max_hostiles` |
+| `search_wings` | `60` | 任務要打地圖上只有一兩隻的怪時，買幾個蒼蠅翅膀去找 |
+| `way_wings` | `60` | 任務要穿過很多怪的地方時，最多買幾個蒼蠅翅膀飛過去。花的錢不超過可用 Zeny 的四分之一 |
+| `wild_wings` | `40` | 任務的怪住在很危險的地圖時，帶幾個蒼蠅翅膀邊飛邊找 |
+| `skill_max_min` | `120` | 學技能的任務（製作箭矢、大聲吶喊）打材料打了幾分鐘還沒收齊，就先回去練功，晚一點再繼續 |
+| `skill_max_deaths` | `3` | 做學技能的任務時倒下幾次，就先回去練功 |
+| `skill_until_level` | `85` | 還要轉生的角色，Base 幾級以後就不再去解學技能的任務，轉生後會白送 |
 
-微調：`wait_for_wing_min`、`next_place_min`。
+微調：`wait_for_wing_min`、`next_place_min`、`boss_crowd`、`boss_lost_hp_times`、`boss_wings_zeny`、`search_threat`。
 
 `next_place_min`（預設 15）分鐘沒有收集到東西，就換下一個有這種怪的地方。過了三倍的時間，要打的怪一隻都沒打到，轉職任務就先放下，回去練功，30 分鐘後再試，之後每次等久一點，最多 2 小時；`keep_going` 關著時改成停下來。有打到怪、只是東西還沒掉，就會一直打，「略過」裡會寫已經幾分鐘沒有收集到。
 
 大聲吶喊的任務要珍珠 7 顆、香蕉汁 1 瓶、香菇芽孢 50 個。商人、鐵匠、鍊金術師 Base 60 到 91、身上有 45,000 Zeny 才去；一轉的 Job 要 15。92 級以後又打算轉生的不去，轉生後公會會白送。`route` 寫地圖的方案不會為了材料離開你選的地圖。值不值得，算在 [career-smith §2.4](../28-agent-testing/results/career-smith.md#24-大聲吶喊自己去學)。
 
-`party` 的欄位在 [§5.17](#517-party自動組隊)，`exp_quests` 的在 [§5.21](#521-exp_quests順路接經驗任務)，`eden_quests` 的在 [§5.22](#522-eden_quests做伊甸園的任務)。
+**隊伍和看板任務**
+
+| 欄位 | 預設 | 作用 |
+| --- | --- | --- |
+| `party.share_levels` | `15` | 隊伍裡最多差幾級，伺服器才肯平分經驗。官方是 15，自己的伺服器改過（`party_share_level`）才需要改 |
+| `eden_quests.again_after_levels` | `3` | 倒下太多次或太危險的課程，升幾級以後再試 |
+| `eden_quests.worth_pct` | `2` | `boards` 是 `worth` 時，每天都能做的運送和收集，經驗至少要有升一級的百分之幾才做 |
+| `story_quests.again_after_levels` | `3` | 倒下太多次的那一段劇情，升幾級以後再試 |
+| `story_quests.worth_pct` | `2` | `errands` 是 `worth` 時，每天的跑腿經驗至少要有升一級的百分之幾才做 |
+
+微調：`party.near_levels`、`party.raise_cells`、`party.errand_sec`、`party.fight_cells`、`party.tag_hp_pct`、`exp_quests.hard_blow_pct`、`exp_quests.again_after_levels`。
+
+`party` 的欄位在 [§5.17](#517-party自動組隊)，`exp_quests` 的在 [§5.21](#521-exp_quests順路接經驗任務)，`eden_quests` 的在 [§5.22](#522-eden_quests做伊甸園的任務)，`story_quests` 的在 [§5.35](#535-story_quests做各章的劇情任務)。
+
+還寫在程式裡的數字和不能改的原因，見 [§5.37](#537-還寫在程式裡的數字)。
 
 要加新的選項時，在 `config/models.py` 寫中文說明和預設值，再跑 `python -m ro_agent.config.schema`。很少人會改的，說明開頭加 `〔微調〕`；只為舊檔案留著的寫法加 `〔舊寫法〕`，`全部選項.yaml` 會把它們排到最後面。
 
@@ -2308,6 +2404,121 @@ plans:
 **什麼時候不管。** 你在 `sell_whitelist`、`each` 或分類寫了某種藥草怎麼處理，那種就照你寫的。
 
 程式在 `rules/brewing.py`（配方和成功率）、`behavior/town/brews.py`（留什麼、做幾瓶）、`behavior/town/brewing.py`（動手做和去買）。公式來自 rAthena `src/map/skill.cpp` 的 `skill_produce_mix`，配方來自 `db/re/produce_db.txt`。
+
+### 5.35 `story_quests`：做各章的劇情任務
+
+```yaml
+plans:
+  全自動:
+    route: 自動
+    story_quests: true        # 預設是 false
+```
+
+高等級的地圖和經驗最多的每日任務，要先做完那一章的劇情才接得到。打開以後 ro-agent 會自己一段一段做。只在一個人練的時候做，正要轉職時不做。只想做某幾章就列出來：
+
+```yaml
+story_quests: { chapters: [EP14.3 夢羅克], max_deaths: 2 }
+```
+
+| 欄位 | 預設 | 作用 |
+| --- | --- | --- |
+| `enabled` | `false` | 要不要做。寫了 `chapters` 就算打開 |
+| `chapters` | `[]` | 只做這幾章。要先做完別章才接得到的，那幾段也會做。`[]` 是全部，等級低的章先做 |
+| `never` | `[]` | 不要做的章，或其中一段。接在它後面的也就做不到了 |
+| `done` | `[]` | 自己手動做過的章，或做到哪一段。會從下一段接下去 |
+| `errands` | `worth` | 故事裡每天可以重做的跑腿、收集和一個人打得完的副本。`worth` 經驗有升一級的 `worth_pct`（2%）以上才做；`all` 等級符合的都做；`off` 不做 |
+| `from_zeny` | `50000` | 可用的錢加上要賣的東西有這麼多才出發 |
+| `max_min` | `120` | 一段最多連續做幾分鐘，超過就先回去練功 |
+| `max_deaths` | `3` | 同一段倒下幾次就先放著，升 `again_after_levels`（3）級以後再試 |
+| `try_again_hours` | `6` | 沒做成的，幾小時後才再試 |
+
+章和每一段的名稱、等級、經驗、做完打開什麼，都列在 `範本` 資料夾的 `劇情任務.txt`。名稱寫錯，載入時會告訴你。
+
+**順序。** 做到一半的先做完。其他的照章的等級，同一章照先後。等級還不到的那一段會先跳過，去練功或做別章。伊甸園的課程排在劇情前面，學技能的任務和[裝備清單](#519-自動換裝和買裝)上的東西又排在伊甸園前面。想早點開始劇情，可以先關掉裝備清單（`items: { gear: { goals: false } }`）。
+
+**後面的每日討伐是另一個開關。** 要 [`exp_quests: true`](#521-exp_quests順路接經驗任務) 才會接。需要劇情的那幾個，劇情沒做完不會跑去問；劇情是自己手動做的，就在 `done` 寫那一章，只開 `exp_quests` 也有效。
+
+**做過的怎麼記。** 和伊甸園一樣，伺服器不會告訴客戶端哪些做完了，所以記在 `紀錄/characters/` 裡那個角色的檔案，做到第幾步也記在那裡。檔案不見時，任務視窗裡有後面幾段的任務，就知道前面的做完了；看不出來的會從頭問 NPC 一次。
+
+**滿級以後** 還是會做，因為做完會打開地圖和每日任務。每天重做的跑腿就不做了，除非寫 `errands: all`。
+
+要組隊才進得去的副本、要打王或要別人幫忙的劇情沒有做。資料在 `ro_agent/story_quests/*.yaml`，寫法見 [README](../../../ro_agent/story_quests/README.md)，做了哪些章見 [288 §4](../28-agent-testing/288-twro-quests-round.md)。
+
+### 5.36 `styles`：各流派的地圖、怪、配點和裝備
+
+`route: 自動` 和 `build: 弓箭` 會選好的東西，都可以在方案裡自己寫。最快的做法是抄 `範本/職業/<四轉>.yaml`：裡面的 `styles` 就是程式會自己選的內容，改哪一行，就只有那一行照你的。
+
+```yaml
+plans:
+  風鷹狩獵者:
+    job_change: 風鷹狩獵者
+    route: 自動
+    build: 弓箭                    # 用下面叫「弓箭」的那一章
+    styles:
+      弓箭:
+        maps:                      # 每個等級去哪裡、打什麼、帶什麼箭
+          弓箭手、獵人、神射手、遊俠、風鷹狩獵者:
+            - { levels: [40, 62], map: xmas_dun01, monsters: ["綠餅人 #1265", "甜餅人 #1246"], arrows: ["風靈箭矢 #1755"] }
+        points:                    # 素質和技能，由上往下、由左到右點
+          獵人:
+            stats: [{ dex: 40, agi: 30 }, { dex: 60, agi: 50 }]
+            skills: [{ 二連矢: 5, 鶚梟之眼: 3 }, { 二連矢: 10 }]
+        gear:                      # 幾級要換什麼裝備
+          - { level: 60, slot: 武器, item: "獵人之弓 #1718", refine: 5 }
+```
+
+| 欄位 | 意思 | 沒寫的部分 |
+| --- | --- | --- |
+| `maps` | `levels: [40, 62]` 是 40 級去、62 級換下一張，276 是沒有上限。`monsters` 前面的先打，別的被打才還手，`[]` 是除了王都打。`avoid` 不主動打，被牠打到就飛走。`arrows` 最多兩種 | 沒寫到的等級照內建的路線 |
+| `points` | `stats`、`skills` 的數字是點到多少，點過的跳過，同一個可以寫好幾次 | 沒寫的職業，或只寫了 `stats` 沒寫 `skills`，照內建的 |
+| `gear` | `level` 起要換上 `slot` 部位的 `item`。`until` 是用到幾級，`refine` 精煉到多少，`cards` 想插的卡片 | 整個部位都沒寫才照內建的；寫了一件，那個部位就只看你寫的 |
+| `like` | 這一章是自己取的名字時，寫它照哪個內建流派打 | 內建流派的章不用寫 |
+
+- **用哪一章看 `build`。** 寫 `自動` 或空白時，用最後一個職業的第一個流派。其他章只檢查寫法，不會用到。
+- **職業的寫法。** 幾個職業一樣就用頓號隔開。`魔法師` 連轉生後的進階魔法師也算；兩個要不同，就把 `進階魔法師` 另外寫一行。三轉分成兩種：`盧恩騎士` 兩種都算，`盧恩騎士（進階職業轉的）` 只算轉生過的。
+- **`maps` 只在 `route` 是 `自動`、路線名字、`單地圖練功` 或 `單地圖打寶` 時有用。** `單地圖…` 的 `maps` 是每個等級待在哪一張。`route` 自己寫了地圖（[§5.18](#518-route-寫地圖單張地圖練功和打寶)）就不看 `maps`，載入時會提醒。
+- **換了 `map` 要一起換 `monsters`。** 不住在那張地圖的怪會略過並提醒；整個刪掉 `monsters`，就由它照那張地圖選。
+- **`gear` 寫清單裡有的裝備，取得方法照舊**（買、打、任務、製作）。清單沒有的，城裡有賣就去買；沒有賣的會提醒「不知道要從哪裡拿」，拿到了才穿。
+- 自己寫的 `growth_plan`、`items`、`monsters`、`combat` 還是優先。
+- 「檢查設定」會列出哪幾項照你改的。從範本抄過來沒改，就不會有這一段。
+
+**怎麼做到「沒改就一樣」。** `config/own_styles.py` 把每一行和內建的表（`routes.json`、`one_map.json`、`builds.json`、`gear_goals.json`）比對，一樣就用原來那一份，不一樣的欄位才蓋過去。`tests/unit/config/test_own_styles.py` 拿 20 個職業、每個三種方案、每個流派，比較有寫和沒寫 `styles` 載入後的設定、配點、路線和裝備目標，全部相同。範本由 `tools/datagen/build_agent_careers.py` 產生，內建的表改了，範本會跟著改。
+
+「照職業建立」只把選到的流派抄進 `設定.yaml`，其他流派留在範本裡。
+
+### 5.37 還寫在程式裡的數字
+
+玩家會想改的數字都搬進設定檔了（§5.24）。`behavior/` 和 `rules/` 裡還有 847 個（2026-12-30），用 `python tools/datagen/list_agent_numbers.py` 可以列出來，加 `--all` 會連註解一起印。
+
+| 種類 | 個數 | 為什麼不做成設定 |
+| --- | ---: | --- |
+| 等待時間 | 291 | 等伺服器回答、等畫面更新的時間。改短會重複送封包，改長只會變慢 |
+| 重試次數 | 82 | 被拒絕幾次就換別的做法。改大會卡在原地 |
+| 遊戲資料和伺服器規則 | 144 | 技能、狀態、物品的編號，手續費，伺服器規定的等級。改了就和伺服器對不上 |
+| 距離和走法 | 108 | 封包和地圖格子決定的，例如幾格內才算站在 NPC 旁邊 |
+| 任務的步驟 | 90 | 照任務劇本走的次數和編號 |
+| 估算用的係數 | 93 | 拿實測校過的公式（[152](../../1-guide/15-agent-routes/152-map-yields.md)）。只改一個，估出來的數字就不準 |
+| 一次做多少、記多少 | 7 | 一次送幾個點數、畫面列幾個名稱 |
+| 細部判斷 | 32 | 還是會影響打法，只是差別很小，例如 SP 放不出四次技能就算沒力氣再打。有人需要時再搬 |
+
+新增數字時先想它屬於哪一種。玩家可能想改的，直接寫進 `config/models.py`；其他的寫在程式裡，再跑一次上面的指令。出現「還沒分類」就把名稱補進那支程式，`tests/unit/config/test_agent_numbers.py` 會檢查。
+
+### 5.38 更新後告訴玩家有哪些新選項
+
+更新不會動玩家的 `設定.yaml`，所以新選項要另外告訴他們。`開始.cmd` 開始時會比對上次看過的選項，有新的就列一次：
+
+```text
+更新以後，「設定.yaml」多了 106 個可以寫的選項。你的檔案沒有改過，沒寫的都照預設值，不用做什麼。
+  物品（items） › 精煉（refine）：防具多幾點才去煉（least_points）
+  …
+每一個的意思、預設值和寫法在「範本」資料夾的「全部選項.yaml」。這段話只會出現一次。
+```
+
+- 看過的選項記在 `紀錄/seen_options.json`。刪掉它，下次會再說一次。
+- 第一次玩的人不會看到。壓縮檔裡本來就有 `設定.yaml`，所以是看 `紀錄` 裡有沒有遊玩留下的東西來分辨（`home.py` 的 `is_new`）。
+- 這個功能推出前就有 `設定.yaml` 的人，拿 `presets/options_before.json` 比對。這份清單固定是推出前的選項，以後加選項不用改它。
+- 〔微調〕的只說有幾個，不列名稱。整章都是新的，只列那一章的名稱。
+- 程式在 `config/new_options.py`，選項從 `config/models.py` 讀，加了新的就會自動出現。
 
 ## 6. JSON Schema 編輯器防呆、載入驗證與熱重載
 

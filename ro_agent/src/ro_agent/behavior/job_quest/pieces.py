@@ -15,9 +15,6 @@ from ro_agent.config.plan_name import PlanName
 from ro_agent.config.routes import MONEY
 
 MINUTE = 60_000
-MOST_DEATHS = 3
-# So many levels later it is tried again, and when something was in the way so much later.
-STRONGER, AGAIN_MS = 5, 60 * MINUTE
 # Frames farther apart than this are a pause.
 PAUSE_MS = 5_000
 
@@ -38,7 +35,7 @@ def give_up(s: Situation) -> str:
     """The one we are at does not work out. Empty: we are at none."""
     if s.quest is None or not s.quest.piece:
         return ""
-    s.memory.pieces.rests.put_off(s.quest.name, until_ms=s.now + AGAIN_MS)
+    s.memory.pieces.rests.put_off(s.quest.name, until_ms=s.now + s.profile.settings.items.gear.goal_again_min * MINUTE)
     s.memory.pieces.name = ""
     return s.quest.goal
 
@@ -72,11 +69,13 @@ def _find(s: Situation, p: Pieces, gone: int) -> str:
 
 def _is_too_much(s: Situation, p: Pieces, way: Way) -> bool:
     died, goal = s.context.counters.get("deaths", 0) - p.deaths, s.profile.gear_goals.pieces[p.name].goal
-    if died < MOST_DEATHS and p.ms < gear_goals.most_ms(s, way):
+    rule = s.profile.settings.items.gear
+    if died < rule.goal_max_deaths and p.ms < gear_goals.most_ms(s, way):
         return False
-    why = f"已經倒下 {died} 次" if died >= MOST_DEATHS else f"花了 {p.ms // MINUTE} 分鐘還沒拿到"
-    s.skip(goal, f"{why}，先回去練功，升 {STRONGER} 級再試")
-    p.rests.put_off(p.name, level=(s.me.base_level or 0) + STRONGER, why=f"{why}，升 {STRONGER} 級再試")
+    why = f"已經倒下 {died} 次" if died >= rule.goal_max_deaths else f"花了 {p.ms // MINUTE} 分鐘還沒拿到"
+    later = f"升 {rule.goal_again_levels} 級再試"
+    s.skip(goal, f"{why}，先回去練功，{later}")
+    p.rests.put_off(p.name, level=(s.me.base_level or 0) + rule.goal_again_levels, why=f"{why}，{later}")
     p.name = ""
     return True
 

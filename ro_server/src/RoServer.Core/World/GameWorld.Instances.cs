@@ -45,6 +45,15 @@ public sealed partial class GameWorld
     private MapInstance? InstanceMap(string name) =>
         _maps.TryGetValue(MapName(name), out var m) && m.InstanceId > 0 ? m : null;
 
+    /// <summary>
+    /// The map of a character that is not in the world, by the name a client has files for. ro_server saves the inner
+    /// name of an instance's copy ("1076#000002") where rathena saves the source map and the instance id apart
+    /// (pc_makesavestatus, pc.cpp:1412-1421); a client that is told the inner name finds no map and ends. An instance
+    /// that is gone leads to the save point, as pc_setpos_lastpoint does (pc.cpp:2024-2029).
+    /// </summary>
+    public string ClientMapName(string lastMap, string saveMap) =>
+        lastMap.Contains('#') ? InstanceMap(lastMap)?.ClientName ?? saveMap : lastMap;
+
     /// <summary>map_addinstancemap: a new map on its own actor; null when the name is taken.</summary>
     internal MapInstance? AddInstanceMap(MapCells cells, int instanceId, string sourceMap)
     {

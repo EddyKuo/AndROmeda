@@ -170,12 +170,14 @@ public:
     void render_map(); // Draw phase 1: clear, map (terrain, models), cell under the cursor, sky.
     void collect_billboards(); // Draw phase 2: the hero, units and items to draw, far to near.
     void collect_carts(); // Draw phase 3: where each pushcart stands (cart_follow.hpp).
+    void collect_companions(); // The same for falcons and wargs (companion_follow.hpp).
     void render_units(); // Draw phase 4: renderBeforeEntities effects, units far to near with their carts.
     void render_water(); // Draw phase 5: water, then the faded occluders.
     void render_effects(); // Draw phase 6: skill effects, auras, spirits, sounds (EffectManager).
     void render_weather(); // Draw phase 7: weather, the scene to the window (post-process), screen effects.
     void render_labels(); // Draw phase 8: names, HP bars, chat bubbles, emotions over the units.
     void render_windows(); // Draw phase 9: minimap and every window.
+    void render_numbers(); // Damage, heals, MISS (render_numbers.cpp), the last of render_labels.
     void render_hud(); // Draw phase 10: the top-left read-out and the reconnect banner.
     void update_title(); // Frame counters and the window title.
     void update_companions(); // Homunculus / mercenary follow and the homunculus AI.
@@ -331,6 +333,12 @@ public:
     std::map<int, CartArt> cart_art; // by cart type
     cart_follow::Follower cart_carts; // cart_follow.hpp: where each owner's cart stands
     std::map<std::tuple<int, std::size_t, std::size_t>, ro::RasterImage> cart_frames;
+    companion_follow::Follower companions;
+    struct CompanionArt : CartArt {
+        int below = 0; // pixels its idle pictures reach under the point it hangs at
+    };
+    std::map<std::string, CompanionArt> companion_art; // by the path of the ACT
+    std::map<std::tuple<const CartArt*, std::size_t, std::size_t>, ro::RasterImage> companion_frames;
     bool emotion_art_loaded = false;
     std::optional<EntityShadow> entity_shadow; // loaded on first use
     std::optional<ro::Sprite> emotion_sprite;
@@ -810,6 +818,9 @@ public:
     struct CartDraw {
         float depth, x, z;
         const ro::RasterImage* image;
+        float lift = 0;   // a falcon, above the ground
+        float shadow = 0; // a warg, in shadows of a body
+        float pull = 0;   // nearer the camera, so that the ground does not cut off its paws
     };
     // cart_follow.hpp: owner, its ID, cart picture (Entity.js setCart:
     // 0 for a Super Novice, else the EFST_ON_PUSH_CART type or the
@@ -836,6 +847,21 @@ public:
     // float57: a dying unit's labels keep the height it had alive (world/head_anchor.hpp).
     head_anchor::Held held_heights;
     std::map<std::uint32_t, std::array<float, 2>> heads;
+    struct LabelStack {
+        int head = 0;     // sprite pixels over the feet
+        float pixels = 0; // on the screen, above that
+    };
+    // Where the pictures of the numbers lie in their one texture (render_numbers.cpp).
+    struct NumberArt {
+        struct Piece {
+            std::array<float, 4> uv{}; // left, top, right, bottom
+            float left = 0, top = 0, width = 0, height = 0; // sprite pixels from the anchor, top upward
+        };
+        std::vector<Piece> digits, burst, lucky; // digits lie round their own middle
+        std::optional<Piece> miss;
+    };
+    std::optional<NumberArt> number_art; // made on first use
+    std::map<std::uint32_t, LabelStack> label_stacks; // players: a falcon hangs above them (collect_companions)
     std::map<std::uint32_t, std::array<float, 2>> hidden_sign_heads; // hidden NPCs with a waiting room: only its sign shows
     // Unit ID -> where its emotion bubble hangs (world/emotion_anchor.hpp).
     std::map<std::uint32_t, std::array<float, 2>> emotion_spots;

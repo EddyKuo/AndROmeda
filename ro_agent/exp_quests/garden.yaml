@@ -1,0 +1,86 @@
+# 時間庭園五個精靈的每日任務（Base 250），清晨四點換日。先做完 story_quests 的「時間庭園」才接得到，被遺忘的時間也才進得去。
+# 一次接兩件：前四位各抽第 1 區一件、第 2 區一件，每件打兩種怪各 50 隻；兩件都交了，下次才肯再給，所以兩件都要做。
+# 塞爾彭斯那兩件（12637～12643）寫在 story_quests/garden_91_serpens.yaml：打 150 隻的抽第 1 區或第 2 區，另一件抽五種東西之一收 10 或 20 個，這裡的格式一筆只能寫一張地圖。
+# 怪物 Base 262～266，HP 2,100 萬～5,000 萬，攻擊力 2 萬以上。交給精靈委託受理機，不是交給精靈。
+# 經驗在腳本裡是分 10 次給的，每次 13,890,900（Job 腳本寫 0，註明不確定）。數字讀自 npc/re/quests/garden_of_time.txt 和 db/re/quest_db.yml。
+family: garden
+name: 精靈的委託：
+script: npc/re/quests/garden_of_time.txt
+way_min: 8
+by_words: true
+after: 時間庭園
+town: t_garden
+npc: [t_garden, 100, 117]
+needs_room: {slots: 1}
+answers:
+- {zh: 我來幫你, en: I will help you}
+hand_in:
+  npc: [t_garden, 126, 126]
+  needs_room: {slots: 1}
+  answers:
+  - {zh: 處理精靈申訴, en: Spirit complaint processing}
+each:
+- map: for_dun01   # Terremotus
+  npc: [t_garden, 100, 117]
+  level: 250
+  quest: [12621, 12622]
+  again: 12599
+  counts: {12621: {22192: 50, 22195: 50}, 12622: {22193: 50, 22194: 50}}
+  exp: [13890900, 0]
+  exp_times: 10
+- map: for_dun02   # Terremotus
+  npc: [t_garden, 100, 117]
+  level: 250
+  quest: [12623, 12624]
+  again: 12599
+  counts: {12623: {22228: 50, 22231: 50}, 12624: {22229: 50, 22230: 50}}
+  exp: [13890900, 0]
+  exp_times: 10
+- map: for_dun01   # Ardor
+  npc: [t_garden, 109, 126]
+  level: 250
+  quest: [12625, 12626]
+  again: 12602
+  counts: {12625: {22196: 50, 22199: 50}, 12626: {22197: 50, 22198: 50}}
+  exp: [13890900, 0]
+  exp_times: 10
+- map: for_dun02   # Ardor
+  npc: [t_garden, 109, 126]
+  level: 250
+  quest: [12627, 12628]
+  again: 12602
+  counts: {12627: {22224: 50, 22227: 50}, 12628: {22225: 50, 22226: 50}}
+  exp: [13890900, 0]
+  exp_times: 10
+- map: for_dun01   # Procella
+  npc: [t_garden, 106, 123]
+  level: 250
+  quest: [12629, 12630]
+  again: 12601
+  counts: {12629: {22200: 50, 22203: 50}, 12630: {22201: 50, 22202: 50}}
+  exp: [13890900, 0]
+  exp_times: 10
+- map: for_dun02   # Procella
+  npc: [t_garden, 106, 123]
+  level: 250
+  quest: [12631, 12632]
+  again: 12601
+  counts: {12631: {22220: 50, 22223: 50}, 12632: {22221: 50, 22222: 50}}
+  exp: [13890900, 0]
+  exp_times: 10
+- map: for_dun01   # Diluvio
+  npc: [t_garden, 97, 114]
+  level: 250
+  quest: [12633, 12634]
+  again: 12598
+  counts: {12633: {22204: 50, 22207: 50}, 12634: {22205: 50, 22206: 50}}
+  exp: [13890900, 0]
+  exp_times: 10
+- map: for_dun02   # Diluvio
+  npc: [t_garden, 97, 114]
+  level: 250
+  quest: [12635, 12636]
+  again: 12598
+  counts: {12635: {22216: 50, 22219: 50}, 12636: {22217: 50, 22218: 50}}
+  exp: [13890900, 0]
+  exp_times: 10

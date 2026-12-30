@@ -1,0 +1,193 @@
+# 「三國代表的會議」：米德加爾特聯盟營區裡三個國家的研究員互相看不順眼，替他們跑腿、撈文件、開會、講和。
+# 任務視窗分不出來的地方用他們說的話來分（told／order）。
+# 等對方慢慢看文件的三段是抽籤的：修 4 次中 1 次、韓吉奴 5 次中 1 次，多問幾次就會過。
+# 撈文件：對著魚群點一下，15 秒的進度條跑完，20 次中 1 次會撈到（quests_13_1.txt:8272-8284）。平均要 5 分鐘。
+# 會議以後房間裡會跑出 10 隻小蟲，聯合調查隊事務官躲起來，蟲清完或 5 分鐘後才回來。
+name: 三國代表的會議
+chapter: EP13.1 進入異界
+after: 人類前往異界
+levels: [70, 275]
+opens: [向大陸回報, 異界語翻譯戒指]
+script: npc/quests/quests_13_1.txt
+quest_ids: [8196, 8197, 8198, 8199, 8200, 8201, 8202, 8203, 8204, 8205, 8206, 8207, 8208, 8209, 8210]
+exp: [80000, 3000]
+reward: [{item: 12110, count: 1}, {item: 12319, count: 1}, {item: 12320, count: 1}, {item: 12321, count: 1}]
+never_sell: [6036, 6037, 6038]
+finished:
+- {zh: 謝謝你所做的一切。, en: Thank you for everything.}
+steps:
+- when: {no_quest: true}
+  do: talk
+  npc: {map: mid_campin, x: 376, y: 120, touch: true}
+  reach: 2
+  nearest_town: mid_camp
+  needs_room: {slots: 4, weight: 350}
+  next: {quest: 8196}
+  source: quests_13_1.txt:4994-5042
+- when: {quest: 8196}
+  do: talk
+  npc: {map: mid_camp, x: 165, y: 245}
+  nearest_town: mid_camp
+  retry: 6
+  answers:
+  - {zh: 好吧。, en: Alright.}
+  next: {quest: 8197, order: 1}
+  source: quests_13_1.txt:5502-5646
+# 修（史瓦茲發德）。剛接手不知道到哪裡時也先問他。
+- when: {quest: 8197, has: {6036: 1}, order: [0, 1]}
+  do: talk
+  npc: {map: mid_camp, x: 247, y: 255}
+  nearest_town: mid_camp
+  answers:
+  - {zh: 我是來給你看這個的。, en: I came to show you this.}
+  told:
+  - {zh: 你就吃點沙洲脆片吧。, en: You should have some Sand chips while I'm reading this., order: 2}
+  - {zh: 簡直是在考驗耐心。, en: it'll be like testing your patience to get Hansenne, order: 3}
+  - {zh: 別在這一帶亂晃, en: Don't walk around this area., order: 5}
+  source: quests_13_1.txt:6052-6093
+- when: {quest: 8197, lacks: {6036: 1}, order: [0, 2]}
+  do: talk
+  npc: {map: mid_camp, x: 247, y: 255}
+  nearest_town: mid_camp
+  retry: 30
+  answers:
+  - {zh: 請在邀請函上簽名。, en: Please sign the invitation.}
+  told:
+  - {zh: 跟韓吉奴說話你會吃點苦頭, en: You'll experience some hard time talking to Hansenne, order: 3}
+  - {zh: 別在這一帶亂晃, en: Don't walk around this area., order: 4}
+  source: quests_13_1.txt:6103-6157
+- when: {quest: 8197, has: {6036: 1}, order: 3}
+  do: talk
+  npc: {map: mid_camp, x: 222, y: 218}
+  nearest_town: mid_camp
+  answers:
+  - {zh: 來看看這個。, en: Come and look at this.}
+  next: {order: 4}
+  source: quests_13_1.txt:6447-6491
+- when: {quest: 8197, lacks: {6036: 1}, order: 4}
+  do: talk
+  npc: {map: mid_camp, x: 222, y: 218}
+  nearest_town: mid_camp
+  retry: 40
+  answers:
+  - {zh: 喂，快簽名就是了。, en: "Hey, just sign this thing."}
+  told:
+  - {zh: 廖森真是個很好笑的傢伙。, en: Ryosen's avery funny guy., order: 5}
+  - {zh: 雪熊海葵！！！, en: Sasquatch Hydra!!!, order: 6}
+  source: quests_13_1.txt:6504-6598
+- when: {quest: 8197, has: {6036: 1}, order: 5}
+  do: talk
+  npc: {map: mid_camp, x: 165, y: 245}
+  nearest_town: mid_camp
+  next: {order: 6}
+  source: quests_13_1.txt:5661-5678
+- when: {quest: 8197, order: 6}
+  do: talk
+  npc: {map: mid_camp, x: 165, y: 245}
+  nearest_town: mid_camp
+  next: {quest: 8198}
+  source: quests_13_1.txt:5688-5719
+- when: {quest: 8198}
+  do: talk
+  npc: {map: mid_campin, x: 376, y: 120, touch: true}
+  reach: 2
+  nearest_town: mid_camp
+  next: {quest: 8199}
+  source: quests_13_1.txt:5054-5102
+- when: {quest: 8199}
+  do: talk
+  npc: {map: mid_camp, x: 165, y: 245}
+  nearest_town: mid_camp
+  answers:
+  - {zh: 有什麼需要幫忙的嗎？, en: Can I help you with anything?}
+  next: {quest: 8200}
+  source: quests_13_1.txt:5731-5754
+- when: {quest: 8200}
+  do: talk
+  npc: {map: mid_camp, x: 222, y: 218}
+  nearest_town: mid_camp
+  answers:
+  - {zh: 我來拿之前要的文件。, en: I came to pick up the requested document.}
+  next: {quest: 8201}
+  source: quests_13_1.txt:6606-6658
+- when: {quest: 8201, has: {6037: 1}}
+  do: talk
+  npc: {map: mid_camp, x: 222, y: 218}
+  nearest_town: mid_camp
+  next: {quest: 8202}
+  source: quests_13_1.txt:6671-6691
+- when: {quest: 8201}
+  do: talk
+  npc: {map: mid_camp, x: 75, y: 135}
+  nearest_town: mid_camp
+  silent: 17
+  retry: 120
+  next: {has: {6037: 1}}
+  source: quests_13_1.txt:8258-8322
+- when: {quest: 8202}
+  do: talk
+  npc: {map: mid_camp, x: 247, y: 255}
+  nearest_town: mid_camp
+  next: {quest: 8203}
+  source: quests_13_1.txt:6165-6199
+# 文件交出去了，等他修好。
+- when: {quest: 8203, lacks: {6037: 1}}
+  do: talk
+  npc: {map: mid_camp, x: 247, y: 255}
+  nearest_town: mid_camp
+  retry: 30
+  next: {quest: 8204}
+  source: quests_13_1.txt:6240-6263
+- when: {quest: 8203, has: {6037: 1, 7262: 1, 7031: 1, 7521: 1, 1024: 1}}
+  do: talk
+  npc: {map: mid_camp, x: 247, y: 255}
+  nearest_town: mid_camp
+  next: {quest: 8203}
+  source: quests_13_1.txt:6209-6227
+- when: {quest: 8203}
+  do: gather
+  items:
+  - {item: 7031, count: 1, from: [{monster: 1138, map: prt_fild09, amount: 212, chance_pct: 45}], shop: ~}
+  - {item: 1024, count: 1, from: [{monster: 1144, map: iz_dun02, amount: 40, chance_pct: 45}], shop: ~}
+  - {item: 7262, count: 1, from: [{monster: 1513, map: lou_dun03, amount: 18, chance_pct: 21}], shop: ~}
+  - {item: 7521, count: 1, from: [], shop: {map: prontera, x: 178, y: 244, price: 50}}
+  source: quests_13_1.txt:6210
+- when: {quest: 8204}
+  do: talk
+  npc: {map: mid_camp, x: 165, y: 245}
+  nearest_town: mid_camp
+  next: {quest: 8205}
+  source: quests_13_1.txt:5804-5839
+- when: {quest_any: [8205, 8206]}
+  do: talk
+  npc: {map: mid_campin, x: 376, y: 120, touch: true}
+  reach: 2
+  nearest_town: mid_camp
+  retry: 6
+  next: {quest_any: [8206, 8207]}
+  source: quests_13_1.txt:5121-5352
+- when: {quest: 8207}
+  do: talk
+  npc: {map: mid_camp, x: 222, y: 218}
+  nearest_town: mid_camp
+  next: {quest: 8208}
+  source: quests_13_1.txt:6733-6795
+- when: {quest: 8208}
+  do: talk
+  npc: {map: mid_camp, x: 247, y: 255}
+  nearest_town: mid_camp
+  next: {quest: 8209}
+  source: quests_13_1.txt:6292-6324
+- when: {quest: 8209}
+  do: talk
+  npc: {map: mid_camp, x: 165, y: 245}
+  nearest_town: mid_camp
+  next: {quest: 8210}
+  source: quests_13_1.txt:5858-5929
+- when: {quest: 8210}
+  do: talk
+  npc: {map: mid_campin, x: 376, y: 120, touch: true}
+  reach: 2
+  nearest_town: mid_camp
+  next: {order: 99}
+  source: quests_13_1.txt:5370-5408

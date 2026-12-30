@@ -1,0 +1,153 @@
+# 「提供武器」：里希塔樂公司大樓裡的卡吉彥缺人手，替他的弟弟羅吉彥把包裹送到依斯魯得島，交給阿萬。
+# 卡吉彥先給一個假任務試人：到艾音布羅克研究所找一個不存在的人。對警衛說出要找誰就不及格，所以選「晚點再來」。
+# 羅吉彥站在國際線飛空艇的貨艙裡，前後要上船五次，一次 1,200 Zeny。有兩次會冒出流氓（40 級、HP 8,000），
+# 第一次兩隻、第二次三隻，打完羅吉彥才回來；120 秒內沒打完他也會自己回來。
+# 12013 以後任務視窗不再變，走到哪裡看羅吉彥說了什麼。
+# 經驗分三次給：40,000、45,000、55,000 Base。卡吉彥要 70 級才肯用人。
+name: 提供武器
+chapter: 里希塔樂
+levels: [75, 130]
+script: npc/quests/quests_lighthalzen.txt
+more_scripts: [npc/re/quests/quests_lighthalzen.txt, npc/airports/izlude.txt, npc/re/airports/izlude.txt, npc/warps/other/airplane.txt]
+quest_ids: [12007, 12008, 12009, 12010, 12011, 12012, 12013]
+exp: [140000, 0]
+reward: []
+zeny: 15000
+finished:
+- {zh: 看到你我只覺得愧疚。, en: "guilt when I see you."}
+steps:
+- when: {no_quest: true}
+  do: talk
+  npc: {map: lighthalzen, x: 141, y: 162}
+  nearest_town: lighthalzen
+  next: {quest: 12007}
+  source: quests_lighthalzen.txt:11031-11059
+- when: {quest: 12007}
+  do: talk
+  npc: &kazien {map: lhz_in01, x: 174, y: 258}
+  nearest_town: lighthalzen
+  retry: 3
+  answers:
+  - {zh: 是的，當然。, en: "Yes, of course."}
+  next: {quest: 12008}
+  source: quests_lighthalzen.txt:10883-10996
+- when: {quest: 12008}
+  do: talk
+  npc: {map: einbroch, x: 55, y: 52}
+  nearest_town: einbroch
+  answers:
+  - {zh: 其實，我在這裡有事要辦。, en: "Actually, I do have business here."}
+  - {zh: 我……晚點再來。, en: "I'll... come back later."}
+  next: {quest: 12010}
+  source: quests_lighthalzen.txt:11061-11133
+- when: {quest: 12010}
+  do: talk
+  npc: *kazien
+  nearest_town: lighthalzen
+  retry: 3
+  next: {quest: 12011}
+  source: quests_lighthalzen.txt:10648-10804
+- when: {quest: 12012}
+  do: talk
+  npc: &ahman {map: izlude, x: 172, y: 73}
+  nearest_town: izlude
+  next: {quest: 12013}
+  source: quests_lighthalzen.txt:11697-11754
+# 12013：不在船上的四步先排，其餘都在船上找羅吉彥。
+- when: {quest: 12013, order: 11}
+  do: talk
+  npc: *kazien
+  nearest_town: lighthalzen
+  next: {order: 12}
+  source: quests_lighthalzen.txt:10552-10632
+- when: {quest: 12013, order: 14}
+  do: talk
+  npc: *ahman
+  nearest_town: izlude
+  next: {order: 15}
+  source: quests_lighthalzen.txt:11643-11673
+- when: {quest: 12013, order: 16}
+  do: talk
+  npc: *kazien
+  nearest_town: lighthalzen
+  next: {order: 17}
+  source: quests_lighthalzen.txt:10469-10538
+- when: {quest: 12013, order: 20}
+  do: talk
+  npc: *ahman
+  nearest_town: izlude
+  next: {order: 21}
+  source: quests_lighthalzen.txt:11604-11622
+- when: {quest: 12013, order: 21}
+  do: talk
+  npc: *kazien
+  nearest_town: lighthalzen
+  next: {order: 99}
+  source: quests_lighthalzen.txt:10311-10456
+- when: {quest: 12011, region: &hold {map: airplane_01, x: [20, 110], y: [40, 100]}}
+  do: talk
+  npc: &lyozien {map: airplane_01, x: 96, y: 48}
+  next: {quest: 12012}
+  source: quests_lighthalzen.txt:11491-11559
+- when: {quest: 12013, order: 13, region: *hold}
+  do: trial
+  trial_data:
+    kind: tour
+    map: airplane_01
+    start: [96, 50]
+    acts:
+    - {text: 打退流氓, round: [[96, 52], [88, 47], [96, 46]], kills: [1592], until: {out: [[96, 48]]}, wait_s: 10}
+    - {text: 找羅吉彥, speaks: [[96, 48]], order: 14}
+  next: {order: 14}
+  source: quests_lighthalzen.txt:11349-11379
+- when: {quest: 12013, order: 19, region: *hold}
+  do: trial
+  trial_data:
+    kind: tour
+    map: airplane_01
+    start: [96, 50]
+    acts:
+    - {text: 打退流氓, round: [[96, 52], [88, 47], [96, 44]], kills: [1592]}
+    - {text: 看破掉的包裹, treads: [98, 46], back: [97, 42], until: {out: [[96, 48]]}, wait_s: 8}
+    - {text: 找羅吉彥, speaks: [[96, 48]], order: 20}
+  next: {order: 20}
+  source: quests_lighthalzen.txt:11193-11231
+- when: {quest: 12013, region: *hold}
+  do: talk
+  npc: *lyozien
+  told:
+  - {zh: 要找我的話，我就在這裡等。, en: "here waiting when you need", order: 11}
+  - {zh: 要再找我的話，我就在這裡等。, en: "I'll be waiting right here.", order: 11}
+  - {zh: 我們又有一個包裹, en: "Hey, we already have another", order: 13}
+  - {zh: 你救了我一命！, en: "You saved my life!", order: 14}
+  - {zh: 既然那些流氓走了，, en: "Now that those thugs are", order: 14}
+  - {zh: 你已經跟阿萬先生說過了？, en: "Mr. Ahman already?", order: 16}
+  - {zh: 等你準備好接下一份工作，, en: "around to keep those", order: 16}
+  - {zh: 讓我哥有點不高興。, en: "I heard that you upset", order: 18}
+  - {zh: 那些流氓又來了！, en: "Those thugs are back! Don't", order: 19}
+  - {zh: 你卻輕鬆就把他們打發了。, en: "this time, but you easily", order: 20}
+  - {zh: 這趟送貨就結束了。, en: "done with this delivery.", order: 20}
+  - {zh: 阿萬先生剛把他的貨領走了。, en: "Mr. Ahman just left and", order: 21}
+  next: {order: 11}
+  source: quests_lighthalzen.txt:11144-11475
+# 上船的地方是客艙，東邊的傳點通貨艙；人在船長室的話先回客艙。
+- when: {quest_any: [12011, 12013], region: {map: airplane_01, x: [225, 250], y: [145, 175]}}
+  do: warp
+  npc: {map: airplane_01, x: 245, y: 160, touch: true}
+  back: [239, 160]
+  source: npc/warps/other/airplane.txt:75
+- when: {quest_any: [12011, 12013], map: airplane_01}
+  do: warp
+  npc: {map: airplane_01, x: 254, y: 54, touch: true}
+  back: [250, 54]
+  source: npc/warps/other/airplane.txt:72
+- when: {quest_any: [12011, 12013]}
+  do: talk
+  npc: {map: izlude, x: 202, y: 75}
+  nearest_town: izlude
+  cost: 1200
+  answers:
+  - {zh: 搭乘前往朱諾／拉赫的飛空艇。, en: "Board the Airship to Juno/Rachel."}
+  - {zh: 是, en: "Yes"}
+  next: {map: airplane_01}
+  source: npc/airports/izlude.txt:15-52

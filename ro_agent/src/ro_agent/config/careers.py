@@ -7,6 +7,7 @@ to the fourth job, "盧恩龍爵-單地圖練功" and "盧恩龍爵-單地圖打
 
 from __future__ import annotations
 
+import re
 from dataclasses import dataclass
 from functools import lru_cache
 from pathlib import Path
@@ -59,6 +60,19 @@ def read(presets: Path) -> tuple[Career, ...]:
 def find(presets: Path, plan: str) -> Career | None:
     """The career that has the plan of this name."""
     return next((career for career in read(presets) if plan in career.plans), None)
+
+
+def only_style(text: str, style: str) -> str:
+    """The plan without the chapters of ``styles`` for the other ways to fight: who plays has chosen one."""
+    rows, found, inside, keep = text.splitlines(), list[str](), False, True
+    for row in rows:
+        if row and not row.startswith((" ", "#")):
+            inside, keep = row.startswith("styles:"), True
+        elif inside and (begin := re.match(r"  (\S.*?):$", row)):
+            keep = begin[1] == style
+        if keep:
+            found.append(row)
+    return "\n".join(found).rstrip() + "\n"
 
 
 def body(career: Career, plan: str) -> str:

@@ -1,0 +1,193 @@
+# 星火同盟基地裡看書的阿里諾亞從不說話，跟她說話以後旁邊會冒出弟弟阿里韋羅，請人去四個城鎮拆掉禁止瞬間移動的裝置：
+# 艾音貝赫、里希塔樂鎮、朱諾、艾音布羅克。全部是說話，第一次談完要等到凌晨 4 點。
+# 阿里韋羅平常看不到，要先點姊姊，所以兩個人輪流問；在別的城鎮要走到裝置旁邊他才出現。
+# 材料總共是火靈原石 4 個、水靈原石 4 個、風靈原石 3 個、土靈原石 4 個、星星的角 1 個。
+name: 悠洛西克姊弟
+chapter: EP16.2 星火同盟
+levels: [100, 275]
+script: npc/re/quests/quests_16_2.txt
+quest_ids: [5727, 5728, 5729, 5730, 5731, 5732, 5733, 5734, 5735, 5736, 5737]
+after: 說服三位首領
+exp: [1000000, 4000000]
+reward: [{item: 25155, count: 10}]
+steps:
+# 基地的入口是一間武器店，裡面沒有路通到大廳，要跟店員說一聲。
+- when: {region: {map: rebel_in, x: [18, 28], y: [38, 48]}}
+  do: talk
+  npc: {name: Nemi, map: rebel_in, x: 24, y: 45}
+  source: quests_16_2.txt:2209-2220
+# 首領要先跟阿里諾亞說過話才會出來；他說完任務就從視窗消失，再去問阿里諾亞一次，知道真的做完了。
+- when: {no_quest: true, order: 2}
+  do: talk
+  npc: {name: Arinoa Yurhik, map: rebel_in, x: 82, y: 68}
+  nearest_town: einbech
+  answers:
+  - {zh: 不是。, en: No.}
+  next: {order: 99}
+  source: quests_16_2.txt:7952-8072
+- when: {quest: 5737, order: 2}
+  do: talk
+  npc: {name: Rebellion leader, map: rebel_in, x: 78, y: 63}
+  nearest_town: einbech
+  in_turn: true
+  also:
+  - {map: rebel_in, x: 82, y: 68, name: 阿里諾亞 悠洛西克}
+  retry: 6
+  silent: 10
+  needs_room: {slots: 1, weight: 110}
+  source: quests_16_2.txt:8539-8611
+- when: {quest: 5737}
+  do: talk
+  npc: {name: Arinoa Yurhik, map: rebel_in, x: 82, y: 68}
+  nearest_town: einbech
+  needs_room: {slots: 1, weight: 110}
+  next: {order: 2}
+  source: quests_16_2.txt:7952-8072
+- when: {quest: 5736, has: {994: 3, 997: 1}}
+  do: talk
+  npc: {name: Arivero Yurhik, map: einbroch, x: 262, y: 42, comes_out: [260, 40]}
+  nearest_town: einbroch
+  next: {quest: 5737}
+  source: quests_16_2.txt:8945-9035
+- when: {quest: 5736}
+  do: gather
+  items:
+  - {item: 994, count: 3, from: [], shop: ~, note: 沒有普通怪好打，放在倉庫裡就會去拿}
+  - {item: 997, count: 1, from: [{monster: 1386, name: 沙妖, map: yuno_fild02, amount: 185, chance_pct: 12.5}], shop: ~}
+  source: quests_16_2.txt:7952-9048
+- when: {quest: 5735, has: {997: 3}}
+  do: talk
+  npc: {name: Arivero Yurhik, map: yuno, x: 204, y: 226, comes_out: [206, 224]}
+  nearest_town: yuno
+  next: {quest: 5736}
+  source: quests_16_2.txt:8870-8930
+- when: {quest: 5735}
+  do: gather
+  items:
+  - {item: 997, count: 3, from: [{monster: 1386, name: 沙妖, map: yuno_fild02, amount: 185, chance_pct: 12.5}], shop: ~}
+  source: quests_16_2.txt:7952-9048
+- when: {quest: 5734, has: {1000: 1}}
+  do: talk
+  npc: {name: Arinoa Yurhik, map: rebel_in, x: 82, y: 68}
+  nearest_town: einbech
+  in_turn: true
+  also:
+  - {map: rebel_in, x: 78, y: 66, name: 阿里韋羅 悠洛西克}
+  retry: 6
+  silent: 10
+  needs_room: {slots: 1, weight: 110}
+  answers:
+  - {zh: 一笑置之吧。, en: Just laugh it off.}
+  next: {quest: 5735}
+  source: quests_16_2.txt:7952-8072
+- when: {quest: 5734}
+  do: gather
+  items:
+  - {item: 1000, count: 1, from: [{monster: 1404, name: 米雅畢, map: ama_dun01, amount: 91, chance_pct: 6.25}], shop: ~}
+  source: quests_16_2.txt:7952-9048
+- when: {quest: 5733}
+  do: talk
+  npc: {name: Arinoa Yurhik, map: rebel_in, x: 82, y: 68}
+  nearest_town: einbech
+  in_turn: true
+  also:
+  - {map: rebel_in, x: 78, y: 66, name: 阿里韋羅 悠洛西克}
+  retry: 6
+  silent: 10
+  needs_room: {slots: 1, weight: 110}
+  next: {quest: 5734}
+  source: quests_16_2.txt:7952-8072
+- when: {quest: 5732, has: {995: 1, 996: 3}}
+  do: talk
+  npc: {name: Arivero Yurhik, map: lighthalzen, x: 135, y: 233, comes_out: [137, 231]}
+  nearest_town: lighthalzen
+  next: {quest: 5733}
+  source: quests_16_2.txt:8754-8849
+- when: {quest: 5732}
+  do: gather
+  items:
+  - {item: 995, count: 1, from: [], shop: ~, note: 沒有普通怪好打，放在倉庫裡就會去拿}
+  - {item: 996, count: 3, from: [], shop: ~, note: 沒有普通怪好打，放在倉庫裡就會去拿}
+  source: quests_16_2.txt:7952-9048
+- when: {quest: 5731}
+  do: talk
+  npc: {name: Arinoa Yurhik, map: rebel_in, x: 82, y: 68}
+  nearest_town: einbech
+  in_turn: true
+  also:
+  - {map: rebel_in, x: 78, y: 66, name: 阿里韋羅 悠洛西克}
+  retry: 6
+  silent: 10
+  needs_room: {slots: 1, weight: 110}
+  answers:
+  - {zh: 風靈原石, en: Rough Wind}
+  next: {quest: 5732}
+  source: quests_16_2.txt:7952-8072
+- when: {quest: 5730, has: {995: 3}}
+  do: talk
+  npc: {name: Arivero Yurhik, map: einbech, x: 212, y: 212, comes_out: [215, 210]}
+  nearest_town: einbech
+  next: {quest: 5731}
+  source: quests_16_2.txt:8614-8739
+- when: {quest: 5730}
+  do: gather
+  items:
+  - {item: 995, count: 3, from: [], shop: ~, note: 沒有普通怪好打，放在倉庫裡就會去拿}
+  source: quests_16_2.txt:7952-9048
+- when: {quest: 5729, has: {994: 1}}
+  do: talk
+  npc: {name: Arivero Yurhik, map: einbech, x: 212, y: 212, comes_out: [215, 210]}
+  nearest_town: einbech
+  next: {quest: 5730}
+  source: quests_16_2.txt:8614-8739
+- when: {quest: 5729}
+  do: gather
+  items:
+  - {item: 994, count: 1, from: [], shop: ~, note: 沒有普通怪好打，放在倉庫裡就會去拿}
+  source: quests_16_2.txt:7952-9048
+- when: {quest: 5728}
+  do: talk
+  npc: {name: Arinoa Yurhik, map: rebel_in, x: 82, y: 68}
+  nearest_town: einbech
+  in_turn: true
+  also:
+  - {map: rebel_in, x: 78, y: 66, name: 阿里韋羅 悠洛西克}
+  retry: 6
+  silent: 10
+  needs_room: {slots: 1, weight: 110}
+  answers:
+  - {zh: 熄滅的火把, en: "The turned-off torch"}
+  next: {quest: 5729}
+  source: quests_16_2.txt:7952-8072
+- when: {quest: 5727, timer: over}
+  do: talk
+  npc: {name: Arinoa Yurhik, map: rebel_in, x: 82, y: 68}
+  nearest_town: einbech
+  in_turn: true
+  also:
+  - {map: rebel_in, x: 78, y: 66, name: 阿里韋羅 悠洛西克}
+  retry: 6
+  silent: 10
+  needs_room: {slots: 1, weight: 110}
+  answers:
+  - {zh: 我知道。, en: I know.}
+  next: {quest: 5728}
+  source: quests_16_2.txt:7952-8072
+- when: {quest: 5727, timer: running}
+  do: wait
+  text: 等阿里韋羅準備好
+  source: quests_16_2.txt:7966-7990；quest_db.yml 5727 TimeLimit 4h
+- when: {no_quest: true}
+  do: talk
+  npc: {name: Arinoa Yurhik, map: rebel_in, x: 82, y: 68}
+  nearest_town: einbech
+  in_turn: true
+  also:
+  - {map: rebel_in, x: 78, y: 66, name: 阿里韋羅 悠洛西克}
+  retry: 6
+  silent: 10
+  needs_room: {slots: 1, weight: 110}
+  answers:
+  - {zh: 來吧。, en: Do it.}
+  next: {quest: 5727}
+  source: quests_16_2.txt:7952-8072

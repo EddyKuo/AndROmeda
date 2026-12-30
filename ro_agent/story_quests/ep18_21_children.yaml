@@ -1,0 +1,38 @@
+# 拉赫的小支線：幾個小孩在城西吵架，聽他們說完。和主線無關，沒有經驗，給 10 個紫水晶碎片。
+name: 連小朋友都知道
+chapter: EP18 祈禱的方向
+opens: 紫水晶碎片（1000405）10 個
+levels: [170, 275]
+script: npc/re/quests/quests_18.txt
+quest_ids: [16581, 16582, 16583]
+exp: [0, 0]
+steps:
+- when: {no_quest: true}
+  do: talk
+  npc: {map: rachel, x: 38, y: 44}
+  nearest_town: rachel
+  next: {quest: 16581}
+  source: quests_18.txt:10649
+- when: {quest: 16581}
+  do: talk
+  npc: {map: rachel, x: 37, y: 42}
+  nearest_town: rachel
+  next: {quest: 16582}
+  source: quests_18.txt:10695
+- when: {quest: 16582}
+  do: talk
+  npc: {map: rachel, x: 40, y: 45}
+  nearest_town: rachel
+  answers:
+  - {zh: 別再欺負他了。, en: Stop bothering us.}
+  - {zh: 這是在玩，不是在欺負人。, en: "It's playing, not bothering."}
+  - {zh: 是你們的行為讓人生氣。, en: You're behaving in a way that makes people angry.}
+  next: {quest: 16583}
+  source: quests_18.txt:10741
+- when: {quest: 16583}
+  do: talk
+  npc: {map: rachel, x: 36, y: 45}
+  nearest_town: rachel
+  needs_room: {slots: 1}
+  next: {order: 99}
+  source: quests_18.txt:10790

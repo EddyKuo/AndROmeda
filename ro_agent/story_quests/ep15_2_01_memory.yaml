@@ -1,0 +1,116 @@
+# 被遺忘的實驗室第一段：在研究洞（verus02）的文件堆裡找到記憶音盤，向艾昆妮要音盤播放器，湊 5 片放來聽，回去告訴利安。
+# 第二次聽完起，每次放音盤都是 24 到 64 秒：視窗開著，播放器在頭上一句一句說，說完才有下一頁（page_s）。放的時候走開或斷線，
+# 播放器會一直停在「播放中」，別人也不能用（quests_15_2.txt:2797，.is_playing 沒有人清），所以中途不要停。
+name: 研究洞的記憶音盤
+chapter: EP15.2 被遺忘的實驗室
+after: 利安的最後一次勘查
+levels: [140, 275]
+script: npc/re/quests/quests_15_2.txt
+more_scripts: [npc/re/quests/quests_15_1.txt]
+quest_ids: [7641, 7642, 7643, 7644, 7645, 7646]
+exp: [750000, 500000]
+reward: []
+never_sell: [6757, 6824]
+steps:
+# 出入管制員：說一次就消掉 7641，沒有獎勵。不說也進得去，只是任務會一直留在任務視窗。
+- when: {quest: 7641}
+  do: talk
+  npc: {map: verus03, x: 167, y: 257}           # 出入管制員 譚華
+  stand: [165, 254]                             # 旁邊就是去 verus02 的傳點
+  nearest_town: verus03
+  fight_back: true
+  answers:
+  - {zh: 我是亞奈德挖掘隊的, en: "I am coming from the atnad excavation"}
+  - {zh: 為什麼禁止進入？, en: "Why is access prohibited?"}
+  next: {quest: 7642}
+  source: quests_15_2.txt:1758-1818
+- when: {quest: 7642}
+  do: talk
+  npc: &paper {map: verus02, x: 60, y: 30}      # 散落的文件
+  also: &papers
+  - {map: verus02, x: 42, y: 37}
+  - {map: verus02, x: 125, y: 85}
+  - {map: verus02, x: 155, y: 64}
+  - {map: verus02, x: 178, y: 32}
+  - {map: verus02, x: 102, y: 135}
+  - {map: verus02, x: 80, y: 129}
+  - {map: verus02, x: 29, y: 129}
+  - {map: verus02, x: 51, y: 237}
+  - {map: verus02, x: 160, y: 150}
+  in_turn: true
+  retry: 30
+  nearest_town: verus02
+  needs_room: &room {slots: 3, weight: 240}
+  fight_back: true
+  well_pct: 60
+  answers: &search
+  - {zh: 仔細檢查。, en: "Check adequately."}
+  next: {quest: 7643}
+  source: quests_15_2.txt:2380-2457
+- when: {quest: 7643}
+  do: talk
+  npc: &ian {map: verus04, x: 144, y: 193}      # 利安 亞奈德
+  nearest_town: ver_tunn
+  needs_room: *room
+  answers:
+  - {zh: ……什麼？幹嘛看我？, en: "..What? Why are you looking at me?"}
+  next: {quest: 7644}
+  source: quests_15_1.txt:1608-1688
+# 團長室。第一次她不肯，再說一次就答應。
+- when: {quest: 7644}
+  do: talk
+  npc: {map: moc_para01, x: 133, y: 170}        # 團長艾昆妮
+  nearest_town: prontera
+  needs_room: *room
+  answers: []
+  inputs:
+  - {kind: text, value: Record Player}
+  retry: 3
+  next: {quest: 7645}
+  source: quests_15_2.txt:218-318
+- when: {quest: 7645, has: {6757: 5}}
+  do: talk
+  npc: &arquien {map: verus04, x: 172, y: 149}  # 團長艾昆妮，在綠洲的帳篷裡
+  nearest_town: ver_tunn
+  needs_room: *room
+  answers: []
+  next: {quest: 7646, order: 1}
+  source: quests_15_2.txt:2468-2495
+- when: {quest: 7645}
+  do: talk
+  npc: *paper
+  also: *papers
+  in_turn: true
+  retry: 40
+  nearest_town: verus02
+  needs_room: *room
+  fight_back: true
+  well_pct: 60
+  answers: *search
+  source: quests_15_2.txt:2380-2457
+# 聽過了沒有，任務紀錄看不出來。order：1 還沒放，2 放過了；不知道（0）就先問艾昆妮。
+- when: {quest: 7646, order: 1}
+  do: talk
+  npc: &player {map: verus04, x: 170, y: 150}   # 音盤播放器
+  nearest_town: ver_tunn
+  needs_room: *room
+  page_s: 90
+  retry: 12
+  wait_s: 20                                       # 別人正在放
+  answers: []
+  told:
+  - {zh: 記憶音盤中的聲音資訊已全部播放完畢, en: "All audible information in the Memory Record has been played.", order: 2}
+  - {zh: 可以不要沒問過就亂碰東西嗎, en: "Can you, not touch things without asking?", order: 2}
+  next: {quest: 7646, order: 2}
+  source: quests_15_2.txt:2791-2856
+- when: {quest: 7646}
+  do: talk
+  npc: *arquien
+  nearest_town: ver_tunn
+  needs_room: *room
+  answers:
+  - {zh: 剛才是怎麼了……, en: "What just happened.."}
+  told:
+  - {zh: 你只要播放就行了, en: "You just have to play it.", order: 1}
+  next: {quest: 7647}
+  source: quests_15_2.txt:2496-2532

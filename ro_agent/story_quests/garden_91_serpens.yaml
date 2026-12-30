@@ -1,0 +1,163 @@
+# 時間庭園塞爾彭斯的每日任務（Base 250），清晨四點換日。一次給兩件：在被遺忘的時間第 1 區或第 2 區打倒 150 隻，和收集一種「被汙染的……之怒」。每件 271,765,800 經驗（腳本分 10 次給），
+# 兩件都交了，下次才肯再給。打完 150 隻先交，再去收集。
+# 要收的東西每隻 2.5% 會掉，10 個大約要打 400 隻，一天收不完就下次接著收。五分之一的機會抽到 12643：要 20 個，只有每小時在兩區輪流出現的受污染精靈（7.5%）會掉，agent 不會去追，那一件要自己收。
+name: 塞爾彭斯的委託
+chapter: 時間庭園
+after: 時間庭園
+levels: [250, 275]
+script: npc/re/quests/garden_of_time.txt
+kind: daily
+again: 12600
+quest_ids: [12637, 12638, 12639, 12640, 12641, 12642, 12643]
+exp: [543531600, 0]
+never_sell: [1001432, 1001433, 1001434, 1001435, 1001436]
+steps:
+- when: {quest: 12637, hunted: true}
+  do: talk
+  npc: {map: t_garden, x: 126, y: 126, comes_out: [126, 123]}
+  nearest_town: t_garden
+  needs_room: {slots: 1}
+  answers:
+  - {zh: 處理精靈申訴, en: Spirit complaint processing}
+  next: {quest_any: [12639, 12640, 12641, 12642, 12643]}
+  source: garden_of_time.txt:1304
+- when: {quest: 12638, hunted: true}
+  do: talk
+  npc: {map: t_garden, x: 126, y: 126, comes_out: [126, 123]}
+  nearest_town: t_garden
+  needs_room: {slots: 1}
+  answers:
+  - {zh: 處理精靈申訴, en: Spirit complaint processing}
+  next: {quest_any: [12639, 12640, 12641, 12642, 12643]}
+  source: garden_of_time.txt:1304
+- when: {quest: 12637}
+  do: gather
+  items:
+  - {kill: 0, quest: 12637, count: 150, from: [{map: for_dun01}]}
+  source: db/re/quest_db.yml 12637
+- when: {quest: 12638}
+  do: gather
+  items:
+  - {kill: 0, quest: 12638, count: 150, from: [{map: for_dun02}]}
+  source: db/re/quest_db.yml 12638
+- when: {quest: 12639, has: {1001433: 10}}
+  do: talk
+  npc: {map: t_garden, x: 126, y: 126, comes_out: [126, 123]}
+  nearest_town: t_garden
+  needs_room: {slots: 1}
+  answers:
+  - {zh: 處理精靈申訴, en: Spirit complaint processing}
+  next: {order: 99}
+  source: garden_of_time.txt:1304
+- when: {quest: 12640, has: {1001434: 10}}
+  do: talk
+  npc: {map: t_garden, x: 126, y: 126, comes_out: [126, 123]}
+  nearest_town: t_garden
+  needs_room: {slots: 1}
+  answers:
+  - {zh: 處理精靈申訴, en: Spirit complaint processing}
+  next: {order: 99}
+  source: garden_of_time.txt:1304
+- when: {quest: 12641, has: {1001435: 10}}
+  do: talk
+  npc: {map: t_garden, x: 126, y: 126, comes_out: [126, 123]}
+  nearest_town: t_garden
+  needs_room: {slots: 1}
+  answers:
+  - {zh: 處理精靈申訴, en: Spirit complaint processing}
+  next: {order: 99}
+  source: garden_of_time.txt:1304
+- when: {quest: 12642, has: {1001436: 10}}
+  do: talk
+  npc: {map: t_garden, x: 126, y: 126, comes_out: [126, 123]}
+  nearest_town: t_garden
+  needs_room: {slots: 1}
+  answers:
+  - {zh: 處理精靈申訴, en: Spirit complaint processing}
+  next: {order: 99}
+  source: garden_of_time.txt:1304
+- when: {quest: 12643, has: {1001432: 20}}
+  do: talk
+  npc: {map: t_garden, x: 126, y: 126, comes_out: [126, 123]}
+  nearest_town: t_garden
+  needs_room: {slots: 1}
+  answers:
+  - {zh: 處理精靈申訴, en: Spirit complaint processing}
+  next: {order: 99}
+  source: garden_of_time.txt:1304
+- when: {quest: 12639}
+  do: gather
+  items:
+  - item: 1001433
+    count: 10
+    from:
+    - {monster: 22196, map: for_dun01}
+    - {monster: 22197, map: for_dun01}
+    - {monster: 22198, map: for_dun01}
+    - {monster: 22199, map: for_dun01}
+    - {monster: 22224, map: for_dun02}
+    - {monster: 22225, map: for_dun02}
+    - {monster: 22226, map: for_dun02}
+    - {monster: 22227, map: for_dun02}
+  source: garden_of_time.txt:1353-1365，db/re/mob_db.yml
+- when: {quest: 12640}
+  do: gather
+  items:
+  - item: 1001434
+    count: 10
+    from:
+    - {monster: 22204, map: for_dun01}
+    - {monster: 22205, map: for_dun01}
+    - {monster: 22206, map: for_dun01}
+    - {monster: 22207, map: for_dun01}
+    - {monster: 22216, map: for_dun02}
+    - {monster: 22217, map: for_dun02}
+    - {monster: 22218, map: for_dun02}
+    - {monster: 22219, map: for_dun02}
+  source: garden_of_time.txt:1353-1365，db/re/mob_db.yml
+- when: {quest: 12641}
+  do: gather
+  items:
+  - item: 1001435
+    count: 10
+    from:
+    - {monster: 22200, map: for_dun01}
+    - {monster: 22201, map: for_dun01}
+    - {monster: 22202, map: for_dun01}
+    - {monster: 22203, map: for_dun01}
+    - {monster: 22220, map: for_dun02}
+    - {monster: 22221, map: for_dun02}
+    - {monster: 22222, map: for_dun02}
+    - {monster: 22223, map: for_dun02}
+  source: garden_of_time.txt:1353-1365，db/re/mob_db.yml
+- when: {quest: 12642}
+  do: gather
+  items:
+  - item: 1001436
+    count: 10
+    from:
+    - {monster: 22192, map: for_dun01}
+    - {monster: 22193, map: for_dun01}
+    - {monster: 22194, map: for_dun01}
+    - {monster: 22195, map: for_dun01}
+    - {monster: 22228, map: for_dun02}
+    - {monster: 22229, map: for_dun02}
+    - {monster: 22230, map: for_dun02}
+    - {monster: 22231, map: for_dun02}
+  source: garden_of_time.txt:1353-1365，db/re/mob_db.yml
+- when: {quest: 12643}
+  do: gather
+  items:
+  - item: 1001432
+    count: 20
+    by_hand: 塞爾彭斯這次要 20 個被汙染的精靈之怒，只有受污染的精靈會掉。牠們每小時在被遺忘的時間第 1 區和第 2 區輪流出現，請自己去打。收齊以後會接著交
+  source: garden_of_time.txt:1365，npc/re/mobs/dungeons/for_dun.txt
+- when: {no_quest: true}
+  do: talk
+  npc: {map: t_garden, x: 103, y: 120, comes_out: [105, 118]}
+  nearest_town: t_garden
+  needs_room: {slots: 1}
+  answers:
+  - {zh: 我來幫你, en: I will help you}
+  next: {quest_any: [12637, 12638]}
+  source: garden_of_time.txt:1157

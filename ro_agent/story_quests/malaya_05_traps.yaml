@@ -1,0 +1,151 @@
+# 陪村長對付食月暴龍，Base 120，100 萬／60 萬經驗，途中還給翻面襯衫、邪魔馬皮帶和平安符(小)各 5 個。只能做一次。
+# 前半在馬來港把失蹤者留下的「失落的物品」（6520）分給四個家人，後半去原野和食月暴龍湖邊擺五個陷阱。
+# 這東西只有任務 1180 在身上時，打惡魔嬰兒才會掉，之後的三個人還要 15 個，所以一開始就要收齊 17 個。
+# 每一段在任務視窗裡都有自己的編號，看視窗就知道做到哪裡。陷阱走過去就會自己擺。
+chapter: 馬來港
+name: 食月暴龍的陷阱
+after: 馬來港的謹慎村民
+levels: [120, 275]
+script: npc/re/quests/quests_malaya.txt
+quest_ids: [1180, 1181, 1182, 1183, 1184, 1185, 1186, 1187, 1188, 1189, 1190, 1191, 1192, 1193]
+exp: [1000000, 600000]
+never_sell: [6520]
+reward: [{item: 12700, count: 5}, {item: 12699, count: 5}, {item: 6497, count: 5}]
+finished:
+- {zh: 為了他們打倒食月暴龍, en: and defeat Bakonawa}
+steps:
+- when: {quest: 1193}
+  do: talk
+  npc: &chief {name: 村長, map: malaya, x: 283, y: 265}
+  nearest_town: malaya
+  needs_room: &room {slots: 3, weight: 100}
+  gives: [{item: 6497, count: 5}]
+  next: {order: 99}
+  source: quests_malaya.txt:5845-5863
+- when: {quest: 1192}
+  do: talk
+  npc: {map: ma_scene01, x: 171, y: 174, touch: true}
+  nearest_town: ma_fild01
+  fight_back: true
+  well_pct: 80
+  retry: 5
+  next: {quest: 1193}
+  source: quests_malaya.txt:6481-6502
+- when: {quest: 1191}
+  do: talk
+  npc: {map: ma_scene01, x: 138, y: 122, touch: true}
+  nearest_town: ma_fild01
+  fight_back: true
+  well_pct: 80
+  retry: 5
+  next: {quest: 1192}
+  source: quests_malaya.txt:6414-6436
+- when: {quest: 1190}
+  do: talk
+  npc: {map: ma_scene01, x: 179, y: 85, touch: true}
+  nearest_town: ma_fild01
+  fight_back: true
+  well_pct: 80
+  retry: 5
+  next: {quest: 1191}
+  source: quests_malaya.txt:6344-6367
+- when: {quest: 1189}
+  do: talk
+  npc: {map: ma_fild01, x: 242, y: 116, touch: true}
+  nearest_town: ma_fild01
+  fight_back: true
+  well_pct: 80
+  retry: 5
+  next: {quest: 1190}
+  source: quests_malaya.txt:6271-6295
+- when: {quest: 1188}
+  do: talk
+  npc: {map: ma_fild01, x: 54, y: 244, touch: true}
+  nearest_town: ma_fild01
+  fight_back: true
+  well_pct: 80
+  retry: 5
+  next: {quest: 1189}
+  source: quests_malaya.txt:6202-6225
+- when: {quest: 1187}
+  do: talk
+  npc: *chief
+  nearest_town: malaya
+  needs_room: *room
+  answers:
+  - {zh: 沒問題。, en: Sure thing.}
+  next: {quest: 1188}
+  source: quests_malaya.txt:5770-5807
+- when: {quest: 1186, hunted: true}
+  do: talk
+  npc: &young {map: malaya, x: 289, y: 364}
+  nearest_town: malaya
+  needs_room: *room
+  gives: [{item: 12699, count: 5}]
+  next: {quest: 1187}
+  source: quests_malaya.txt:6132-6147
+- when: {quest: 1186}
+  do: gather
+  items:
+  - {kill: 2313, quest: 1186, count: 15, from: [{map: ma_fild01}]}
+- when: {quest: 1185}
+  do: talk
+  npc: *young
+  nearest_town: malaya
+  needs_room: *room
+  answers:
+  - {zh: 包在我身上。, en: You can count on me.}
+  next: {quest: 1186}
+  source: quests_malaya.txt:6103-6131
+- when: {quest: 1184}
+  do: talk
+  npc: *chief
+  nearest_town: malaya
+  needs_room: *room
+  gives: [{item: 12700, count: 5}]
+  next: {quest: 1185}
+  source: quests_malaya.txt:5734-5757
+- when: {quest: 1183, has: {6520: 5}}
+  do: talk
+  npc: {map: malaya, x: 265, y: 284}
+  nearest_town: malaya
+  takes: [{item: 6520, count: 5}]
+  next: {quest: 1184}
+  source: quests_malaya.txt:6044-6070
+- when: {quest: 1182, has: {6520: 3}}
+  do: talk
+  npc: {map: malaya, x: 270, y: 278}
+  nearest_town: malaya
+  takes: [{item: 6520, count: 3}]
+  next: {quest: 1183}
+  source: quests_malaya.txt:5998-6015
+- when: {quest: 1181, has: {6520: 7}}
+  do: talk
+  npc: {map: malaya, x: 265, y: 274}
+  nearest_town: malaya
+  takes: [{item: 6520, count: 7}]
+  next: {quest: 1182}
+  source: quests_malaya.txt:5948-5966
+- when: {quest: 1180, has: {6520: 17}}
+  do: talk
+  npc: {map: malaya, x: 269, y: 267}
+  nearest_town: malaya
+  takes: [{item: 6520, count: 2}]
+  next: {quest: 1181}
+  source: quests_malaya.txt:5893-5915
+- when: {quest: 1180}
+  do: gather
+  items:
+  - item: 6520  # 失落的物品，任務 1180 在身上才會掉
+    count: 17
+    from:
+    - {monster: 2314, map: ma_fild01, amount: 67, chance_pct: 30}
+- when: {no_quest: true}
+  do: talk
+  npc: *chief
+  nearest_town: malaya
+  needs_room: *room
+  answers:
+  - {zh: 我這就出發。, en: "I'm on my way."}
+  next: {quest: 1180}
+  source: quests_malaya.txt:5636-5708

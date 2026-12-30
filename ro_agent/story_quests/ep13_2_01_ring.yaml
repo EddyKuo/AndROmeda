@@ -1,0 +1,165 @@
+# 「異界語翻譯戒指」：做出古代賢者之戒（2782）。戴著它才能跟魔怒克、史波浪壯麗、El Dicastes 的居民說話，三個地方的任務都要它。
+# 妖精和巨人的話要自己打字，一字不差（腳本會比對，quests_13_2.txt:3893-4027）。
+# 挖寶石是 4 次中 1 次，沒中就跑出 10 隻盜蟲，寶石的位置躲起來，等蟲清完或 5 分鐘後才回來。
+# 挖礦石對著發光的石頭點，10 秒進度條，5 次中 1 次；挖過的石頭要 2 分鐘才會再出現，所以一顆挖完換下一顆。
+# 請魔法師灌魔力是 5 次中 1 次，多問幾次。最後等 1 小時（任務 8253 的時間）。
+name: 異界語翻譯戒指
+chapter: EP13.2 與異種族的相遇
+after: [遠征隊司令的委託, 聽不懂的語言]
+levels: [100, 275]
+opens: [魔怒克, 史波浪壯麗, 艾爾迪卡斯特]
+script: npc/quests/quests_13_2.txt
+more_scripts: [npc/quests/quests_13_1.txt]
+quest_ids: [8241, 8242, 8243, 8244, 8245, 8246, 8247, 8248, 8249, 8250, 8251, 8252, 8253]
+exp: [200000, 5000]
+reward: [{item: 2782, count: 1}]
+never_sell: [2782, 7575, 7576, 6048]
+done: {has: {2782: 1}}
+steps:
+- when: {no_quest: true}
+  do: talk
+  npc: {map: mid_camp, x: 197, y: 237}
+  nearest_town: mid_camp
+  needs_room: {slots: 3, weight: 50}
+  next: {quest: 8243}
+  source: quests_13_2.txt:3526-3548
+- when: {quest_any: [8243, 8244]}
+  do: talk
+  npc: {map: mid_campin, x: 168, y: 82}
+  nearest_town: mid_camp
+  answers:
+  - {zh: 我就是我！, en: "I am Me!"}
+  - {zh: 你剛剛在做什麼？, en: "What were you doing?"}
+  - {zh: 跟牠說話, en: Talk to him}
+  - {zh: 你有什麼發現嗎？, en: "Have you figured something out?"}
+  - {zh: 問他發生了什麼事。, en: Ask him what's going on.}
+  inputs:
+  - {kind: text, value: RLGHLRXLA TKANTLFDMS, ask: 妖精的語言是什麼樣子？, ask_en: What is the fairy's language like?}
+  - {kind: text, value: WJACK TNAHRDNJSDMFH, ask: RLGHLRXLA TKANTLFDMS, ask_en: RLGHLRXLA TKANTLFDMS}
+  - {kind: text, value: "WLSGHKWND !!", ask: WJACK TNAHRDNJSDMFH, ask_en: WJACK TNAHRDNJSDMFH}
+  - {kind: text, value: TJDTMFJDNS CJFDI, ask: 他們的語言是什麼樣子？, ask_en: What's their language like?}
+  - {kind: text, value: TKADLFDMF QKATOS, ask: TJDTMFJDNS CJFDI, ask_en: TJDTMFJDNS CJFDI}
+  - {kind: text, value: EKDTLSDML DLFMADMS.., ask: TKADLFDMF QKATOS, ask_en: TKADLFDMF QKATOS}
+  next: {quest_any: [8244, 8245]}
+  source: quests_13_2.txt:3777-4108
+- when: {quest: 8245}
+  do: talk
+  npc: {map: mid_camp, x: 147, y: 256}
+  nearest_town: mid_camp
+  answers:
+  - {zh: 呃，是狄克森納利先生叫我來……, en: "Uh, Mr. Dictionary sent..."}
+  - {zh: 要是我去拿回來呢？, en: "What if I go and retrieve them?"}
+  next: {quest: 8246}
+  source: quests_13_2.txt:4196-4263
+- when: {quest: 8246, has: {7575: 1, 7576: 1}}
+  do: talk
+  npc: {map: mid_camp, x: 147, y: 256}
+  nearest_town: mid_camp
+  next: {quest: 8247}
+  source: quests_13_2.txt:4264-4296
+- when: {quest: 8246, lacks: {7575: 1}, order: 1}
+  do: gather
+  items:
+  - {kill: 1051, quest: 8246, tally: true, count: 10, from: [{map: spl_fild02, x: 27, y: 218}]}
+  next: {order: 2}
+  source: quests_13_2.txt:4546-4563
+- when: {quest: 8246, lacks: {7575: 1}}
+  do: talk
+  npc: {map: spl_fild02, x: 27, y: 218}
+  nearest_town: spl_fild02
+  fight_back: true
+  away_s: 310
+  retry: 30
+  answers:
+  - {zh: 把寶石挖出來, en: Dig out the Gem}
+  told:
+  - {zh: 盜蟲向你發動攻擊！, en: a Thief Bug attacks you!, order: 1}
+  next: {has: {7575: 1}}
+  source: quests_13_2.txt:4476-4534
+- when: {quest: 8246, lacks: {7576: 1}, order: 3}
+  do: gather
+  items:
+  - {kill: 1051, quest: 8246, tally: true, count: 10, from: [{map: man_fild03, x: 227, y: 109}]}
+  next: {order: 4}
+  source: quests_13_2.txt:4583-4600
+- when: {quest: 8246, lacks: {7576: 1}}
+  do: talk
+  npc: {map: man_fild03, x: 227, y: 109}
+  nearest_town: man_fild03
+  fight_back: true
+  away_s: 310
+  retry: 30
+  answers:
+  - {zh: 把寶石挖出來, en: Dig out the Gem}
+  told:
+  - {zh: 盜蟲向你發動攻擊！, en: a Thief Bug attacks you!, order: 3}
+  next: {has: {7576: 1}}
+  source: quests_13_2.txt:4476-4534
+- when: {quest: 8247}
+  do: talk
+  npc: {map: mid_campin, x: 168, y: 82}
+  nearest_town: mid_camp
+  next: {quest: 8248}
+  source: quests_13_2.txt:4120-4143
+- when: {quest: 8248}
+  do: talk
+  npc: {map: mid_camp, x: 197, y: 237}
+  nearest_town: mid_camp
+  next: {quest: 8249}
+  source: quests_13_2.txt:3566-3601
+- when: {quest: 8249}
+  do: talk
+  npc: {map: mid_camp, x: 147, y: 256}
+  nearest_town: mid_camp
+  next: {quest: 8250}
+  source: quests_13_2.txt:4340-4359
+- when: {quest: 8250, has: {6048: 1}}
+  do: talk
+  npc: {map: mid_camp, x: 147, y: 256}
+  nearest_town: mid_camp
+  next: {quest: 8251}
+  source: quests_13_2.txt:4360-4396
+- when: {quest: 8250}
+  do: talk
+  npc: {map: man_fild01, x: 114, y: 174}
+  also:
+  - {map: man_fild01, x: 147, y: 157}
+  - {map: man_fild01, x: 180, y: 170}
+  - {map: man_fild01, x: 118, y: 238}
+  - {map: man_fild01, x: 146, y: 269}
+  - {map: man_fild01, x: 170, y: 318}
+  - {map: man_fild01, x: 70, y: 246}
+  - {map: man_fild01, x: 64, y: 197}
+  - {map: man_fild01, x: 92, y: 155}
+  nearest_town: man_fild01
+  in_turn: true
+  silent: 12
+  well_pct: 70
+  fight_back: true
+  retry: 90
+  next: {has: {6048: 1}}
+  source: quests_13_1.txt:8418-8456
+- when: {quest: 8251}
+  do: talk
+  npc: {map: mid_camp, x: 147, y: 256}
+  nearest_town: mid_camp
+  retry: 40
+  next: {quest: 8252}
+  source: quests_13_2.txt:4409-4441
+- when: {quest: 8252}
+  do: talk
+  npc: {map: mid_camp, x: 197, y: 237}
+  nearest_town: mid_camp
+  answers:
+  - {zh: 把寶石交給他。, en: Give him the Gem.}
+  next: {quest: 8253}
+  source: quests_13_2.txt:3619-3645
+- when: {quest: 8253, timer: running}
+  do: wait
+  source: quests_13_2.txt:3646-3648
+- when: {quest: 8253}
+  do: talk
+  npc: {map: mid_camp, x: 197, y: 237}
+  nearest_town: mid_camp
+  next: {order: 99}
+  source: quests_13_2.txt:3648-3719

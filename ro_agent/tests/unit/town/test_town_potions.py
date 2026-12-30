@@ -42,11 +42,11 @@ HERB, WHITE_SYRUP, CAT_NIP = 507, 11_623, 11_602
 SITS = {"enabled": True, "hp_enter": "45%", "hp_exit": "85%", "only_when_needed": True}
 
 
-def auto(**config: Any) -> LoadedProfile:
+def auto(potions: dict[str, Any] | None = None, **config: Any) -> LoadedProfile:
     drinks = [{"item": "白色藥水", "hp_below": "50%"}, {"item": "紅色藥水", "hp_below": "70%"}]
     town = {"goods": {SHOP: {RED_POTION: 10, WHITE_POTION: 1_200}}, **config.pop("town_service", {})}
     return demo_profile(
-        {"potions": {"enabled": True}, "sell_whitelist": ["傑勒比結晶"]},
+        {"potions": {"enabled": True, **(potions or {})}, "sell_whitelist": ["傑勒比結晶"]},
         town_service=town,
         recovery_items=drinks,
         **{"sit_auto": SITS, "mode": "active", **config},
@@ -152,13 +152,11 @@ def test_herbs_that_heal_next_to_nothing_are_put_away(better: bool) -> None:
 @pytest.mark.parametrize("saving", [False, True])
 def test_who_saves_up_takes_more_loot_and_fewer_potions(monkeypatch: pytest.MonkeyPatch, saving: bool) -> None:
     monkeypatch.setattr(progress, "saving", lambda s: saving)
-    plan = auto()
+    plan = auto({"room_pct": [100, 10]})
     town = Town(profile=plan)
     memory = Memory()
     memory.town.pace.minutes, memory.town.pace.gained = 10.0, 10_000.0
     s = Situation(PlanContext(town.world.frame(1), plan, (), Mode.ACTIVE), memory, (), None, True)
-    monkeypatch.setattr(potions, "LEAST_PART", 1.0)
-    monkeypatch.setattr(potions, "SAVING_PART", 0.1)
     assert (potions._share(s, {}) < (s.me.max_weight or 0) * 0.1) is saving
 
 
@@ -443,8 +441,8 @@ def test_that_hunt_takes_wings_and_keeps_them_while_the_money_is_earned() -> Non
     def of_wings() -> Supply:
         return next(supply for item_id, _, supply in goods.written(s) if item_id == FLY_WING)
 
-    as_set = of_wings()
+    as_set, wild = of_wings(), s.config.job_quests.wild_wings
     s.memory.quest.wild = True
-    assert as_set.buy_to < of_wings().buy_to == of_wings().keep == goods.WILD_WINGS and of_wings().min > 0
+    assert as_set.buy_to < of_wings().buy_to == of_wings().keep == wild and of_wings().min > 0
     s.memory.quest.earning = 40_000
-    assert (of_wings().buy_to, of_wings().keep) == (as_set.buy_to, goods.WILD_WINGS)
+    assert (of_wings().buy_to, of_wings().keep) == (as_set.buy_to, wild)

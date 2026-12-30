@@ -1,0 +1,137 @@
+# 支線，Base 160，ep17_2_main 9 以後。倉庫裡的唧啾先要人打 5 台故障的掃地機器人Ω。
+# 三把緊急鑰匙走近才看得到，誰先誰後都可以。地下室的門（276,290）用三把鑰匙開過以後，點一下就進得去。
+name: 賢者遺跡 地下倉庫的頭
+chapter: EP17.2 賢者遺跡
+levels: [160, 275]
+script: npc/re/quests/quests_17_2.txt
+quest_ids: [17342, 17343, 17344, 17345, 17346, 17347, 17348, 17349, 17350, 17351, 17352, 17353, 17355, 17358]
+after: 賢者遺跡 故障的中繼器
+exp: [3156050, 0]
+opens: [倉庫和地下室的每日任務（倉庫 Base 160、地下室 Base 170）]
+steps:
+- when: {no_quest: true}
+  do: talk
+  npc: {name: 八哥, map: ba_2whs01, x: 150, y: 51}
+  nearest_town: ba_2whs01
+  fight_back: true
+  needs_room: {slots: 1, weight: 3}
+  answers:
+  - {zh: 這裡是做什麼的？, en: "What's this place for?"}
+  - {zh: 我不是在找設計圖。, en: "I'm not looking for a blueprint."}
+  - {zh: 我覺得還是叫警衛比較好。, en: "I'd rather call the security."}
+  - {zh: 我不能做嗎？, en: "Can't I do it?"}
+  next: {quest: 17342}
+  source: "quests_17_2.txt:6643-7336"
+- when: {quest: 17342, hunted: true}
+  do: talk
+  npc: {name: 八哥, map: ba_2whs01, x: 150, y: 51}
+  nearest_town: ba_2whs01
+  fight_back: true
+  needs_room: {slots: 1, weight: 3}
+  next: {quest: 17343}
+  source: "quests_17_2.txt:6643-7336"
+- when: {quest: 17342}
+  do: gather
+  items:
+  - {kill: 20641, quest: 17342, count: 5, from: [{map: ba_2whs01}]}
+  source: "quests_17_2.txt:6643-6905"
+- when: {quest: 17343}
+  do: talk
+  npc: {map: ba_2whs01, x: 276, y: 290}
+  nearest_town: ba_2whs01
+  fight_back: true
+  next: {quest: 17344}
+  source: "quests_17_2.txt:7407-7455"
+- when: {quest: 17344}
+  do: talk
+  npc: {name: 八哥, map: ba_2whs01, x: 150, y: 51}
+  nearest_town: ba_2whs01
+  fight_back: true
+  needs_room: {slots: 1, weight: 3}
+  next: {quest: 17345}
+  source: "quests_17_2.txt:6643-7336"
+- when: {quest: 17345}
+  do: talk
+  npc: {map: ba_2whs01, x: 110, y: 218, comes_out: [110, 218]}
+  nearest_town: ba_2whs01
+  fight_back: true
+  silent: 15
+  next: {quest: 17346}
+  source: "quests_17_2.txt:7340-7350"
+- when: {quest: 17346}
+  do: talk
+  npc: {map: ba_2whs01, x: 14, y: 282, comes_out: [14, 282]}
+  nearest_town: ba_2whs01
+  fight_back: true
+  silent: 15
+  next: {quest: 17347}
+  source: "quests_17_2.txt:7352-7352"
+- when: {quest: 17347}
+  do: talk
+  npc: {map: ba_2whs01, x: 222, y: 257, comes_out: [222, 257]}
+  nearest_town: ba_2whs01
+  fight_back: true
+  silent: 15
+  next: {quest: 17348}
+  source: "quests_17_2.txt:7353-7353"
+# 頭上說 10 秒的話，然後被送進地下室。
+- when: {quest: 17348}
+  do: talk
+  npc: {map: ba_2whs01, x: 276, y: 290}
+  nearest_town: ba_2whs01
+  fight_back: true
+  silent: 20
+  next: {quest: 17349}
+  source: "quests_17_2.txt:7407-7455"
+- when: {quest: 17349}
+  do: talk
+  npc: {map: ba_2whs02, x: 37, y: 312, comes_out: [37, 312]}
+  nearest_town: ba_2whs02
+  fight_back: true
+  next: {quest: 17350}
+  source: "quests_17_2.txt:7458-7472"
+# 垃圾堆翻一次只有三分之一機會找到。
+- when: {quest: 17350}
+  do: talk
+  npc: {map: ba_2whs02, x: 31, y: 50}
+  nearest_town: ba_2whs02
+  fight_back: true
+  silent: 10
+  retry: 20
+  next: {quest: 17351}
+  source: "quests_17_2.txt:7653-7685"
+- when: {quest: 17351}
+  do: talk
+  npc: {map: ba_2whs02, x: 129, y: 82}
+  nearest_town: ba_2whs02
+  fight_back: true
+  silent: 10
+  retry: 20
+  next: {quest: 17352}
+  source: "quests_17_2.txt:7687-7719"
+- when: {quest: 17352}
+  do: talk
+  npc: {map: ba_2whs02, x: 239, y: 124}
+  nearest_town: ba_2whs02
+  fight_back: true
+  silent: 10
+  retry: 20
+  next: {quest: 17353}
+  source: "quests_17_2.txt:7721-7753"
+- when: {quest: 17353}
+  do: talk
+  npc: {map: ba_2whs02, x: 37, y: 312, comes_out: [37, 312]}
+  nearest_town: ba_2whs02
+  fight_back: true
+  silent: 10
+  needs_room: {slots: 1, weight: 3}
+  next: {quest: 17358}
+  source: "quests_17_2.txt:7458-7472"
+- when: {quest: 17358}
+  do: talk
+  npc: {name: 八哥, map: ba_2whs01, x: 150, y: 51}
+  nearest_town: ba_2whs01
+  fight_back: true
+  needs_room: {slots: 1, weight: 6}
+  next: {order: 99}
+  source: "quests_17_2.txt:6643-7336"

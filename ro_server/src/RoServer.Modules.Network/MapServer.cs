@@ -112,6 +112,7 @@ public sealed partial class MapServer(ServerConfig config, GameWorld world, Auth
             // npc_script_event(sd, NPCE_LOGIN) closes the connect_new part (clif.cpp:10974-10976), before the changemap part:
             // an OnPCLoginEvent's ZC_CLOSE_DIALOG comes before ZC_PARTY_CONFIG (live batches 27, 32, 44; order46)
             if (connectNew) api.Bus.Publish(new PlayerLogin(p.CharId, p.AccountId, p.Character.Name));
+            else api.LoadEnd(p.CharId); // abort currently running script (clif.cpp:11002-11011)
             if (changeMap) EnterSequence.ChangeMapConfig(p, world.Data, world.CharVariables); // sd->state.changemap: clif_partyinvitationstate .. clif_reputation_list (clif.cpp:11014-11041)
             // bg_flee_penalty / gvg_flee_penalty: status_calc_bl(SCB_FLEE) when the previous or this map has one (clif.cpp:11049-11054)
             // (a login already had the map in its first calculation, so nothing changes then)

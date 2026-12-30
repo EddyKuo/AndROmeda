@@ -17,6 +17,7 @@ from ro_agent.behavior.memory import Memory
 from ro_agent.behavior.situation import Hold, Situation
 from ro_agent.behavior.town import errands, far_arrows, goods
 from ro_agent.behavior.town.state import Trip
+from ro_agent.config.models import FarArrows, LightBag
 from ro_agent.config.profile import LoadedProfile
 from ro_agent.engine.ports import PlanContext
 from ro_agent.engine.types import ActionKind, Mode, SourceRef
@@ -125,10 +126,10 @@ async def test_they_are_fetched_put_on_and_kept() -> None:
     kills = town.controller.view().stats.kills
     await town.until(lambda: town.controller.view().stats.kills > kills + 2)
     bought = [i for b in town.did(ActionKind.SHOP_BUY) for i in b["items"] if i["item_id"] == FIRE_ARROW]
-    assert len(bought) == 1 and bought[0]["amount"] >= far_arrows.LEAST, "once, and enough"
+    assert len(bought) == 1 and bought[0]["amount"] >= FarArrows().buy[0], "once, and enough"
     assert town.world.me.map != "mora" and town.world.me.ammo_item_id == FIRE_ARROW, town.why
     carried = sum(item.amount for item in town.world.bag if item.item_id == FIRE_ARROW)
-    assert carried <= goods.SHAFTS, "the rest lies in the storage, and is not dragged along"
+    assert carried <= LightBag().own_arrows_first, "the rest lies in the storage, and is not dragged along"
 
 
 def test_the_wing_that_brought_them_back_is_bought_again() -> None:

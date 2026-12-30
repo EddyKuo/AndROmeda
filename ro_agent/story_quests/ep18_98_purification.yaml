@@ -1,0 +1,188 @@
+# 拉赫神殿的每日副本「聖域淨化」（1@nyr）的前半，任務 17522「整頓背叛者」。每天清晨四點換日。
+# 四區十一批，總共 50 個叛變的守衛（21310、21311，等級 179 和 182，183 萬和 233 萬 HP），一個人做得完。這些怪沒有經驗，也不掉東西。
+# 每一批都是走近一個守衛（5 格內）叫出來的，全部倒下，下一個守衛或傳點才會出現。
+# 報酬是 2 個紫水晶碎片（1000405），沒有經驗，所以只有 errands: all 才會做。灰狼裝備一件要 350 個。
+# 後半（17523）再給 2 個，但是要輸入守衛在頭上說的安全碼，沒有寫：這裡只接前半，進到神殿裡就回去交。
+# 冷卻 17527 在進場的那一刻開始算。倒下或離開就回不去，17522 會留著，隔天進去重新打。
+# 神官平常隱身，要先跟旁邊兩格的普通人（169,245）說話才會現身，換地圖又隱身。找不到神官時 agent 會點到普通人，下一次就找得到神官，所以每一步多給幾次 retry。
+name: 聖域淨化 整頓背叛者
+chapter: EP18 祈禱的方向
+kind: daily
+after: 羊群中的狼
+levels: [170, 275]
+script: npc/re/instances/Wolves.txt
+quest_ids: [17522, 17524]
+again: 17527
+exp: [0, 0]
+reward: [{item: 1000405, count: 2}]
+steps:
+- when: {quest: 17524}
+  do: talk
+  npc: &priest {name: Priest, map: rachel, x: 167, y: 244}   # 神官
+  nearest_town: rachel
+  needs_room: {slots: 1}
+  retry: 4
+  answers: []
+  next: {no_quest: true}
+  source: Wolves.txt:145-161
+- when: {quest: 17522, map: "1@nyr"}
+  do: trial
+  trial: 神殿外面的庭園
+  trial_data:
+    kind: tour
+    map: 1@nyr
+    start: [194, 30]
+    acts:
+    - text: 等守衛隊長說完
+      treads: [194, 30]
+      near: 4
+      until: {after_s: 13}
+      room: [188, 20, 221, 60]
+    # 第 1 區。
+    - text: 去找第 1 個守衛
+      treads: [165, 32]
+      near: 3
+    - text: 打倒第 1 批守衛
+      round: [[165, 44], [169, 56], [165, 88]]
+      strays: [[180, 32], [156, 32], [158, 61], [192, 61], [200, 45]]
+      until: {out: [[165, 98]]}
+      room: [151, 24, 187, 92]
+    - text: 去找第 2 個守衛
+      treads: [165, 98]
+      near: 3
+    - text: 打倒第 2 批守衛
+      round: [[161, 113], [186, 120], [186, 131]]
+      strays: [[200, 113], [156, 109], [167, 128], [192, 90]]
+      until: {out: [[184, 141]]}
+      room: [151, 93, 221, 134]
+    - text: 去找第 3 個守衛
+      treads: [184, 141]
+      near: 3
+    # 傳點打開以前，牠們不在就往四周找。
+    - text: 打倒第 3 批守衛
+      round: [[167, 141], [166, 129], [161, 144]]
+      strays: [[200, 144], [180, 158], [160, 160], [192, 125]]
+      until: {out: [[153, 145]]}
+      room: [155, 135, 221, 169]
+    - text: 到第 2 區
+      treads: [153, 145]
+      until: {at: [146, 145, 3]}
+      carries: [146, 145]
+    # 第 2 區。
+    - text: 去找第 4 個守衛
+      treads: [139, 134]
+      near: 3
+      room: [130, 128, 149, 153]
+    - text: 打倒第 4 批守衛
+      round: [[137, 124], [111, 111]]
+      strays: [[140, 105], [120, 145], [100, 145], [100, 125]]
+      until: {out: [[102, 109]]}
+      room: [112, 108, 149, 127]
+    - text: 去找第 5 個守衛
+      treads: [102, 109]
+      near: 3
+    - text: 打倒第 5 批守衛
+      round: [[114, 111], [126, 110], [102, 98], [107, 79], [128, 79]]
+      strays: [[140, 95], [95, 125], [97, 85], [140, 110]]
+      until: {out: [[137, 78]]}
+      room: [90, 75, 110, 127]
+    - text: 去找第 6 個守衛
+      treads: [137, 78]
+      near: 3
+    - text: 打倒第 6 批守衛
+      round: [[138, 61], [130, 47], [123, 36], [105, 46], [100, 35]]
+      strays: [[143, 32], [97, 60], [98, 72], [142, 45]]
+      until: {out: [[91, 33]]}
+      room: [90, 24, 149, 80]
+    - text: 到第 3 區
+      treads: [91, 33]
+      until: {at: [86, 33, 3]}
+      carries: [86, 33]
+    # 第 3 區。
+    - text: 去找第 7 個守衛
+      treads: [74, 32]
+      near: 3
+      room: [71, 24, 88, 60]
+    - text: 打倒第 7 批守衛
+      round: [[74, 38], [60, 31], [54, 46], [54, 51]]
+      strays: [[40, 33], [40, 52], [84, 32]]
+      until: {out: [[54, 61]]}
+      room: [24, 24, 70, 55]
+    - text: 去找第 8 個守衛
+      treads: [54, 61]
+      near: 3
+    - text: 打倒第 8 批守衛
+      round: [[63, 61], [54, 76], [74, 98]]
+      strays: [[74, 80], [82, 61], [40, 83], [54, 95], [40, 61]]
+      until: {out: [[65, 108]]}
+      room: [20, 56, 88, 101]
+    - text: 去找第 9 個守衛
+      treads: [65, 108]
+      near: 3
+    - text: 打倒第 9 批守衛
+      round: [[56, 111], [54, 126], [64, 140], [74, 121], [79, 142]]
+      strays: [[40, 113], [40, 130], [40, 143], [70, 158], [50, 158], [82, 110]]
+      until: {out: [[88, 146]]}
+      room: [20, 102, 88, 169]
+    - text: 到第 4 區
+      treads: [88, 146]
+      until: {at: [94, 158, 3]}
+      carries: [94, 158]
+    # 第 4 區，神殿門口。
+    - text: 去找第 10 個守衛
+      treads: [108, 167]
+      near: 3
+      room: [90, 154, 149, 171]
+    - text: 打倒第 10 批守衛
+      round: [[94, 184], [79, 180], [63, 183], [68, 198], [97, 178]]
+      strays: [[86, 198], [52, 180], [120, 165], [80, 212]]
+      until: {out: [[107, 178]]}
+      room: [47, 172, 101, 217]
+    - text: 去找第 11 個守衛
+      treads: [107, 178]
+      near: 3
+    - text: 打倒第 11 批守衛
+      round: [[119, 169], [146, 182], [176, 182], [127, 177]]
+      strays: [[160, 198], [188, 180], [145, 165], [95, 165]]
+      until: {out: [[119, 175]]}
+      room: [102, 172, 192, 217]
+    - text: 跟守衛隊長說話
+      speaks: [[119, 175]]
+      until: {out: [[120, 181]]}
+    # 走進神殿，任務就換成 17524。
+    - text: 進神殿
+      treads: [120, 181]
+      until: {leaves: true}
+  next: {quest: 17524}
+  source: Wolves.txt:2508-2755
+# 今天進去過了，17522 還在：倒下了，或是中途離開。神官不會再放人進去，問過就先做別的，隔天再來。
+- when: {quest: 17527, timer: running}
+  do: talk
+  npc: *priest
+  nearest_town: rachel
+  retry: 2
+  answers: []
+  next: {no_quest: true}
+  source: Wolves.txt:167-171
+- when: {quest: 17522, not_map: ["1@nyr", "2@nyr"]}
+  do: instance
+  npc: *priest
+  nearest_town: rachel
+  retry: 4
+  create:
+  - {zh: 好，我來發信號。, en: "Alright. I'll send the signal."}
+  enter:
+  - {zh: 我要繼續進行。, en: "I'll proceed."}
+  next: {map: 1@nyr}
+  source: Wolves.txt:162-228
+# 先前自己接過後半（17523）的人，神官不會主動問，要說還有任務沒完成。
+- when: {no_quest: true}
+  do: talk
+  npc: *priest
+  nearest_town: rachel
+  retry: 4
+  answers:
+  - {zh: 突襲叛變的神殿守衛。, en: Raid on the defected temple guards.}
+  - {zh: 我還有任務沒完成！, en: I still have a mission pending!}
+  next: {quest: 17522}
+  source: Wolves.txt:162-283

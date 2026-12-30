@@ -142,6 +142,14 @@ public static class NpcFiles
 
     private static int IntOr(string[] a, int i, int fallback) => i < a.Length && int.TryParse(a[i].Trim(), out var v) ? v : fallback;
 
+    /// <summary>mob_parse_dataset (mob.cpp:446-452): one quote off each end of the event label.</summary>
+    private static string EventName(string s)
+    {
+        s = s.TrimEnd('\r', ' ');
+        if (s.EndsWith('"')) s = s[..^1];
+        return s.StartsWith('"') ? s[1..] : s;
+    }
+
     internal static SpawnData? Parse(string w1, string w2, string w3, string w4, bool boss, MobDb mobs,
         IReadOnlyDictionary<string, MapCells> maps, BattleConfig bc, string file, int line, Action<string>? warn)
     {
@@ -173,7 +181,7 @@ public static class NpcFiles
         if (ys < 0) ys = 0; else if (ys == 0 && y > 0) ys = 1;
         // npc_parse_mob: no coordinates, or a fixed cell that cannot be reached, means anywhere on the map
         if (bc.Get("force_random_spawn", 0) != 0 || (x == 0 && y == 0) || (xs == 1 && ys == 1 && !cells.Walkable(x, y))) { x = y = -1; xs = ys = 0; }
-        return new SpawnData(map, x, y, xs, ys, a3[0], mob.Id, num, delay1, delay2, a4.Length > 4 ? a4[4] : "",
+        return new SpawnData(map, x, y, xs, ys, a3[0], mob.Id, num, delay1, delay2, a4.Length > 4 ? EventName(a4[4]) : "",
             size is >= 0 and <= 2 ? size : -1, ai, level, boss, file, line);
     }
 }

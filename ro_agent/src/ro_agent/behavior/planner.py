@@ -134,7 +134,7 @@ class RulePlanner:
         context = orphans.apart(context, memory.town)
         frame = context.frame
         context = setbacks.steady_limit(areas.in_use(context, memory.town), memory.town)
-        monsters = assess(frame, context.profile, memory.given_up(), memory.struck_ms)
+        monsters = assess(frame, context.profile, memory.given_up(), memory.struck_ms, memory.nobodys(frame.now_ms))
         on_us = memory.sights.on_us(frame)
         s = Situation(
             context,

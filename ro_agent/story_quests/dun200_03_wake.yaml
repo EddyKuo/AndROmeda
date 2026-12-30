@@ -1,0 +1,58 @@
+# 失眠的死者請人把密穴二樓兩個打呼、說夢話的鬼叫醒。Base 240，每天一次（清晨四點換日）。
+# 兩個都說過話要看 8658、8659 兩個任務，用 order 記著做到哪裡。
+name: 尼芙菲姆 叫醒他們
+chapter: "200 級地城的雜事"
+levels: [240, 275]
+script: npc/re/quests/quests_dungeons_200.txt
+kind: daily
+again: 8657
+quest_ids: [8656, 8658, 8659]
+exp: [13000000, 9100000]
+steps:
+- when: {heard: {zh: 吵到我都快死了, en: going to die because of the noise}}
+  do: talk
+  npc: {map: moc_para01, x: 14, y: 19}
+  nearest_town: prontera
+  answers:
+  - {zh: 聽聽他的委託, en: Listen to the request}
+  - {zh: 我還在協助喔……, en: "You're still cooperating..."}
+  - {zh: 夠了。我可以回來嗎？, en: "That's enough. Can I come back?"}
+  source: quests_dungeons_200.txt:486（第一次要先跟伊甸園大廳的老學者說過話）
+- when: {no_quest: true}
+  do: talk
+  npc: {map: niflheim, x: 164, y: 102}
+  nearest_town: niflheim
+  answers:
+  - {zh: 你的氣色很差, en: You have a bad complexion}
+  - {zh: 我又不是藥頭, en: I'm not a junkie}
+  - {zh: 宴會是……, en: "Banquet is..."}
+  - {zh: 聽聽她的委託。, en: Listen to the request.}
+  - {zh: 叫醒他們, en: Wake them up}
+  - {zh: 我接受, en: I accept}
+  next: {quest: 8656}
+  source: quests_dungeons_200.txt:582
+- when: {quest: 8656, order: 0}
+  do: talk
+  npc: {name: 說夢話的幽靈, map: nif_dun02, x: 37, y: 221}
+  nearest_town: niflheim
+  next: {order: 1}
+  source: quests_dungeons_200.txt:1248
+- when: {quest: 8656, order: 1}
+  do: talk
+  npc: {name: 打呼的幽靈, map: nif_dun02, x: 249, y: 221}
+  nearest_town: niflheim
+  next: {order: 2}
+  source: quests_dungeons_200.txt:1280
+- when: {quest: 8656, order: 2}
+  do: talk
+  npc: {map: niflheim, x: 164, y: 102}
+  nearest_town: niflheim
+  answers:
+  - {zh: 你的氣色很差, en: You have a bad complexion}
+  - {zh: 我又不是藥頭, en: I'm not a junkie}
+  - {zh: 宴會是……, en: "Banquet is..."}
+  - {zh: 聽聽她的委託。, en: Listen to the request.}
+  - {zh: 叫醒他們, en: Wake them up}
+  - {zh: 我接受, en: I accept}
+  next: {order: 99}
+  source: quests_dungeons_200.txt:582

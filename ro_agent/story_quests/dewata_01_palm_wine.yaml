@@ -1,0 +1,164 @@
+# 「德瓦他的椰子酒」：釀酒的梅墨等不到椰子油，替他去加替族的村子問，再替摔傷的保必搖椰子樹。Base 60 起，Base 50,000、Job 10,000。
+# 搖樹平均一次 0.75 顆，要 60 顆，大約搖 80 下。20 次中 3 次會被椰子打中：HP 少三成，被送到 371,211。戴著安全帽（5009）就沒事，但不值得為它去買。
+# 搖過的樹 1 到 5 分鐘後才會再出現，所以 40 棵都列出來，從保必旁邊開始照最近的走。
+# 雷洛給的 30 瓶油重 1,500，負重沒有空那麼多他不給。
+# 之後每天可以再做，只給 1 到 3 瓶椰子汁，沒有經驗，不寫。
+name: 德瓦他的椰子酒
+chapter: 德瓦他
+levels: [60, 275]
+script: npc/re/quests/quests_dewata.txt
+quest_ids: [5035, 5036, 5037, 5038, 5039, 5040, 5041, 5042, 5043, 5044]
+exp: [50000, 10000]
+reward: [{item: 617, count: 1}]
+never_sell: [6401, 6402]
+done: {quest: 5044}
+steps:
+- when: {no_quest: true}
+  do: talk
+  npc: {map: dewata, x: 109, y: 262}
+  nearest_town: dewata
+  needs_room: &room {slots: 1, weight: 500}
+  retry: 25
+  answers:
+  - {zh: 發生什麼事了？, en: "What happened?"}
+  - {zh: 聽起來是個大問題。, en: Sounds like a big problem.}
+  - {zh: 不，我不忙。, en: "No, I am not busy."}
+  next: {quest: 5035}
+  source: quests_dewata.txt:776-851
+- when: {quest: 5035}
+  do: talk
+  npc: {map: dew_fild01, x: 114, y: 275}
+  nearest_town: dewata
+  needs_room: *room
+  answers:
+  - {zh: 不好意思，請問你是雷洛嗎？, en: "Excuse me, but are you Lero?"}
+  - {zh: 是梅墨叫我來的。, en: Memo sent me here.}
+  - {zh: 好，我去找他們。, en: "Yes, I will find them."}
+  next: {quest: 5036}
+  source: quests_dewata.txt:1079-1123
+- when: {quest: 5036}
+  do: talk
+  npc: {map: dew_fild01, x: 259, y: 48}
+  nearest_town: dewata
+  answers:
+  - {zh: 你是保必嗎？, en: "Are you Poby?"}
+  - {zh: 是雷洛叫我來的。, en: Lero made me come here.}
+  next: {quest: 5037}
+  source: quests_dewata.txt:1346-1385
+- when: {quest: 5037}
+  do: talk
+  npc: {map: dew_fild01, x: 114, y: 275}
+  nearest_town: dewata
+  needs_room: *room
+  answers:
+  - {zh: 保必他……, en: Poby.....}
+  - {zh: 我去收集材料怎麼樣？, en: "Why don't I get the ingredients?"}
+  next: {quest: 5038}
+  source: quests_dewata.txt:1134-1170
+- when: {quest: 5038}
+  do: talk
+  npc: {map: dew_fild01, x: 259, y: 48}
+  nearest_town: dewata
+  next: {quest: 5039}
+  source: quests_dewata.txt:1406-1440
+- when: {quest: 5039, has: {6402: 60}}
+  do: talk
+  npc: {map: dew_fild01, x: 114, y: 275}
+  nearest_town: dewata
+  needs_room: *room
+  next: {quest: 5040}
+  source: quests_dewata.txt:1177-1199
+- when: {quest: 5039}
+  do: talk
+  npc: {map: dew_fild01, x: 247, y: 62}
+  also:
+  - {map: dew_fild01, x: 238, y: 80}
+  - {map: dew_fild01, x: 252, y: 97}
+  - {map: dew_fild01, x: 256, y: 98}
+  - {map: dew_fild01, x: 279, y: 93}
+  - {map: dew_fild01, x: 276, y: 73}
+  - {map: dew_fild01, x: 278, y: 63}
+  - {map: dew_fild01, x: 301, y: 88}
+  - {map: dew_fild01, x: 299, y: 107}
+  - {map: dew_fild01, x: 334, y: 107}
+  - {map: dew_fild01, x: 338, y: 121}
+  - {map: dew_fild01, x: 355, y: 113}
+  - {map: dew_fild01, x: 358, y: 93}
+  - {map: dew_fild01, x: 345, y: 88}
+  - {map: dew_fild01, x: 344, y: 71}
+  - {map: dew_fild01, x: 320, y: 68}
+  - {map: dew_fild01, x: 314, y: 72}
+  - {map: dew_fild01, x: 278, y: 136}
+  - {map: dew_fild01, x: 258, y: 128}
+  - {map: dew_fild01, x: 240, y: 125}
+  - {map: dew_fild01, x: 225, y: 117}
+  - {map: dew_fild01, x: 219, y: 121}
+  - {map: dew_fild01, x: 209, y: 137}
+  - {map: dew_fild01, x: 206, y: 156}
+  - {map: dew_fild01, x: 209, y: 201}
+  - {map: dew_fild01, x: 226, y: 99}
+  - {map: dew_fild01, x: 188, y: 72}
+  - {map: dew_fild01, x: 119, y: 42}
+  - {map: dew_fild01, x: 97, y: 145}
+  - {map: dew_fild01, x: 70, y: 196}
+  - {map: dew_fild01, x: 307, y: 146}
+  - {map: dew_fild01, x: 326, y: 147}
+  - {map: dew_fild01, x: 325, y: 159}
+  - {map: dew_fild01, x: 339, y: 163}
+  - {map: dew_fild01, x: 346, y: 193}
+  - {map: dew_fild01, x: 355, y: 193}
+  - {map: dew_fild01, x: 363, y: 219}
+  - {map: dew_fild01, x: 341, y: 261}
+  - {map: dew_fild01, x: 289, y: 302}
+  - {map: dew_fild01, x: 358, y: 136}
+  nearest_town: dew_fild01
+  in_turn: true
+  fight_back: true
+  retry: 400
+  needs_room: *room
+  answers:
+  - {zh: 搖樹, en: Shake the tree}
+  next: {has: {6402: 60}}
+  source: quests_dewata.txt:1500-1664
+- when: {quest: 5040}
+  do: talk
+  npc: {map: dewata, x: 109, y: 262}
+  nearest_town: dewata
+  needs_room: *room
+  answers:
+  - {zh: 棕櫚樹……的事是這樣的。, en: Palm tree... became.}
+  next: {quest: 5041}
+  source: quests_dewata.txt:866-893
+- when: {quest: 5041}
+  do: talk
+  npc: {map: dew_fild01, x: 114, y: 275}
+  nearest_town: dewata
+  needs_room: {slots: 1, weight: 1500}
+  next: {quest: 5042}
+  source: quests_dewata.txt:1204-1222
+- when: {quest: 5042, has: {6401: 30}}
+  do: talk
+  npc: {map: dewata, x: 109, y: 262}
+  nearest_town: dewata
+  needs_room: *room
+  next: {quest: 5043}
+  source: quests_dewata.txt:901-924
+- when: {quest: 5042}
+  do: talk
+  npc: {map: dew_fild01, x: 114, y: 275}
+  nearest_town: dewata
+  needs_room: {slots: 1, weight: 1500}
+  answers:
+  - {zh: 抱歉，都是我的錯……, en: "Sorry, it's my fault..."}
+  next: {has: {6401: 30}}
+  source: quests_dewata.txt:1223-1246
+- when: {quest: 5043, timer: running}
+  do: wait
+  source: quests_dewata.txt:925-931
+- when: {quest: 5043}
+  do: talk
+  npc: {map: dewata, x: 109, y: 262}
+  nearest_town: dewata
+  needs_room: *room
+  next: {quest: 5044}
+  source: quests_dewata.txt:932-971

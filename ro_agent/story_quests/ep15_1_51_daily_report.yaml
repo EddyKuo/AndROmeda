@@ -1,0 +1,42 @@
+# 每日任務：替奧蘭斯把報告交給總指揮路易斯（7617）。
+# 奧蘭斯要看到當天的「收集核心」（7616）和洛伊特的工作（7629）都做完，才肯寫報告；少了一樣，他只會說「能不能幫幫那兩位」。
+# 收集核心比較費時，所以等它做完才來找他。洛伊特那一份排在這一份前面，通常已經做好了；沒有的話先放下，晚一點再來。
+name: 考古隊的每日報告
+chapter: EP15.1 夢幻祕境
+kind: daily
+after: 利安的最後一次勘查
+levels: [140, 275]
+script: npc/re/quests/quests_15_1.txt
+quest_ids: [7617]
+again: 7618
+exp: [300000, 300000]
+reward: []
+never_sell: [6748]   # 奧蘭斯的報告
+steps:
+- when: {quest: 7617}
+  do: talk
+  npc: {map: verus04, x: 179, y: 165}           # 總指揮路易斯
+  nearest_town: ver_tunn
+  needs_room: &room {slots: 3, weight: 240}
+  answers:
+  - {zh: 回報挖掘成果。, en: "Report excavation results."}
+  next: {no_quest: true}
+  source: quests_15_1.txt:724-762
+# 過了冷卻時間，第一次說話只是把舊的消掉。
+- when: {quest: 7618, timer: over}
+  do: talk
+  npc: &aures {map: verus04, x: 141, y: 193}    # 考古學家奧蘭斯
+  nearest_town: ver_tunn
+  needs_room: *room
+  answers: []
+  source: quests_15_1.txt:1213-1218
+- when: {quest: 7616, timer: running}
+  do: talk
+  npc: *aures
+  nearest_town: ver_tunn
+  needs_room: *room
+  answers: []
+  next: {quest: 7617}
+  retry: 1
+  hint: 洛伊特的凝聚能量還沒做完，奧蘭斯就不寫報告
+  source: quests_15_1.txt:1155-1212

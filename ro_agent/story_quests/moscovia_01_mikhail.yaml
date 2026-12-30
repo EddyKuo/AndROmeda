@@ -1,0 +1,137 @@
+# 「躲起來的米海億」：莫斯科賣烙餅的凱莉娜找不到兒子，問了姊姊、旅館、酒館，最後在自己家的火爐裡找到他，
+# 再替他黏好打破的娃娃。90,000 Base 經驗。
+# 旅館住一晚 5,000 Zeny，酒館一杯牛奶 1,000 Zeny。
+# 黏黏草要在莫斯科森林最深處（mosk_dun03）的沼澤裡摸到 10 根（摸一次有五成），那裡的怪 Base 80 上下，所以寫成 80 級才做。
+# 每個人都要負重空 200 以上才說話。
+name: 躲起來的米海億
+chapter: 莫斯科
+levels: [80, 120]
+script: npc/quests/quests_moscovia.txt
+more_scripts: [npc/merchants/alchemist.txt]
+quest_ids: [18060, 18061, 18062, 18063, 18064, 18065, 18066, 18067, 18068, 18069]
+exp: [90000, 0]
+reward: []
+zeny: 10000
+never_sell: [7134, 7763, 7764]
+finished:
+- {zh: 我一直在嘗試做新料理。, en: "I'm always trying to prepare a new dish."}
+steps:
+- when: {no_quest: true}
+  do: talk
+  npc: {map: mosk_in, x: 144, y: 279}
+  nearest_town: moscovia
+  answers:
+  - {zh: 跟她說話。, en: Talk to her.}
+  - {zh: 好，我來找！, en: "Yes, I will!"}
+  next: {quest: 18060}
+  source: quests_moscovia.txt:2756-2828
+# 火爐看一眼，任務視窗沒有變化。
+- when: {quest: 18060, order: 0}
+  do: talk
+  npc: {map: mosk_in, x: 205, y: 268}
+  nearest_town: moscovia
+  next: {order: 1}
+  source: quests_moscovia.txt:3107-3112
+- when: {quest: 18060, order: 1}
+  do: talk
+  npc: {map: mosk_in, x: 148, y: 274}
+  nearest_town: moscovia
+  answers:
+  - {zh: 問當時的情況, en: About the situation, times: 1}
+  - {zh: 結束對話, en: End the conversation}
+  next: {quest: 18061}
+  source: quests_moscovia.txt:2903-3032
+# 住一晚：醒來在樓上的房間，下樓再問她。
+- when: {quest: 18061, order: [0, 1]}
+  do: talk
+  npc: {map: mosk_in, x: 135, y: 191}
+  nearest_town: moscovia
+  cost: 5000
+  answers:
+  - {zh: 問她關於米海億的事。, en: Ask her about Mikhail.}
+  - {zh: 住一晚並打聽消息。 - 5000z, en: Stay overnight and get the info. - 5000z}
+  next: {order: 2}
+  source: quests_moscovia.txt:3379-3455
+- when: {quest: 18061, order: 2}
+  do: talk
+  npc: {map: mosk_in, x: 135, y: 191}
+  nearest_town: moscovia
+  answers:
+  - {zh: 問她關於米海億的事。, en: Ask her about Mikhail.}
+  next: {quest: 18062}
+  source: quests_moscovia.txt:3305-3376
+- when: {quest: 18062, order: [0, 2]}
+  do: talk
+  npc: {map: mosk_in, x: 141, y: 212}
+  nearest_town: moscovia
+  cost: 1000
+  answers:
+  - {zh: 點一杯飲料。, en: Order a drink.}
+  - {zh: 牛奶 - 1000z, en: Milk - 1000z}
+  next: {order: 3}
+  source: quests_moscovia.txt:3466-3607
+- when: {quest: 18062, order: 3}
+  do: talk
+  npc: {map: mosk_in, x: 147, y: 202}
+  nearest_town: moscovia
+  next: {quest: 18063}
+  source: quests_moscovia.txt:3630-3710
+- when: {quest: 18063}
+  do: talk
+  npc: {map: mosk_dun03, x: 153, y: 90}
+  nearest_town: mosk_dun03
+  next: {quest: 18064}
+  source: quests_moscovia.txt:3840-3849
+- when: {quest: 18064}
+  do: talk
+  npc: {map: mosk_in, x: 205, y: 268}
+  nearest_town: moscovia
+  answers:
+  - {zh: 仔細查看, en: Look it over}
+  - {zh: 米海億在火爐裡面。, en: Mikhail is in the fire pot.}
+  next: {quest: 18065}
+  source: quests_moscovia.txt:3117-3228
+- when: {quest: 18065}
+  do: talk
+  npc: {map: mosk_in, x: 147, y: 202}
+  nearest_town: moscovia
+  next: {quest: 18066}
+  source: quests_moscovia.txt:3721-3748
+# 摸到第 10 根黏黏草才換任務。
+- when: {quest: 18066}
+  do: talk
+  npc: {map: mosk_dun03, x: 153, y: 90}
+  nearest_town: mosk_dun03
+  retry: 60
+  next: {quest: 18067}
+  source: quests_moscovia.txt:3855-3873
+- when: {quest: 18067, lacks: {7134: 1}}
+  do: talk
+  npc: {map: alde_alche, x: 24, y: 188}
+  nearest_town: aldebaran
+  answers:
+  - {zh: 購買材料。, en: Purchase materials.}
+  - {zh: 藥缽 - 8 Zeny, en: Medicine Bowl - 8 Zeny}
+  inputs:
+  - {kind: number, value: 1}
+  gives: [{item: 7134, count: 1}]
+  next: {has: {7134: 1}}
+  source: npc/merchants/alchemist.txt:23-96
+- when: {quest: 18067, has: {7134: 1}}
+  do: talk
+  npc: {map: mosk_in, x: 147, y: 202}
+  nearest_town: moscovia
+  next: {quest: 18068}
+  source: quests_moscovia.txt:3756-3782
+- when: {quest: 18068}
+  do: talk
+  npc: {map: mosk_in, x: 205, y: 268}
+  nearest_town: moscovia
+  next: {quest: 18069}
+  source: quests_moscovia.txt:3239-3284
+- when: {quest: 18069}
+  do: talk
+  npc: {map: mosk_in, x: 144, y: 279}
+  nearest_town: moscovia
+  next: {order: 99}
+  source: quests_moscovia.txt:2845-2884

@@ -1,0 +1,46 @@
+# 諾可羅德三樓，發任務的是朱諾原野上的莉莉（Base 175）：打 mag_dun03 的怪，四個可以同時接，一天一次。
+# 數字讀自 npc/re/quests/quests_exp_175.txt 和 db/re/quest_db.yml，builder 會逐條核對。
+# 第一次和之後的任務編號不同，冷卻是同一個。
+family: nogg
+name: 莉莉的報告：
+script: npc/re/quests/quests_exp_175.txt
+# 免費傳送師落在 yuno_fild03 215,375，她在 38,146，走路就要將近兩分鐘。
+way_min: 8
+npc: [yuno_fild03, 38, 146]
+town: yuno_fild03
+answers:
+- {zh: 聽聽他的委託, en: Listen to the request}
+- {zh: 我接受。, en: I accept.}
+each:
+- map: mag_dun03
+  level: 175
+  quest: [8550, 8552]
+  again: 8551
+  count: {20374: 15, 20375: 15}
+  exp: [4852278, 3396600]
+  answers:
+  - {zh: 造成異常進化的元兇, en: Dealer that caused abnormal evolution}
+- map: mag_dun03
+  level: 175
+  quest: [8553, 8555]
+  again: 8554
+  count: {20373: 10}
+  exp: [1661868, 1163304]
+  answers:
+  - {zh: 消滅成為現實的惡夢, en: Eradicate the nightmare that became a reality}
+- map: mag_dun03
+  level: 175
+  quest: [8556, 8558]
+  again: 8557
+  count: {20378: 10}
+  exp: [1590396, 1113275]
+  answers:
+  - {zh: 確認密度, en: Check density}
+- map: mag_dun03
+  level: 175
+  quest: [8559, 8561]
+  again: 8560
+  count: {20372: 10, 20376: 10}
+  exp: [3251388, 2275966]
+  answers:
+  - {zh: 碎裂的小東西, en: Small things crumbling}

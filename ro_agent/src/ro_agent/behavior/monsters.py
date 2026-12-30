@@ -16,6 +16,7 @@ from ro_agent.rules.geometry import in_polygon, square_distance
 from ro_agent.rules.logic import Truth
 from ro_agent.rules.looters import LOOTERS
 from ro_agent.rules.names import counted, is_one, map_key
+from ro_agent.rules.one_a_blow import ONE_A_BLOW
 
 # Threat weight that counts as the most there is (the sample teleport limit in 265 §5.1).
 FULL_THREAT = 4.0
@@ -50,11 +51,15 @@ class Assessed:
 
 
 def assess(
-    frame: Frame, profile: LoadedProfile, given_up: dict[str, str], struck: Container[str] = ()
+    frame: Frame,
+    profile: LoadedProfile,
+    given_up: dict[str, str],
+    struck: Container[str] = (),
+    nobodys: Container[str] = (),
 ) -> list[Assessed]:
-    """``struck``: those that our blows have reached."""
+    """``struck``: those that our blows have reached. ``nobodys``: hurt, and nobody is there who fights them."""
     found = [
-        _assess_one(unit, frame, profile, given_up.get(unit.key), unit.key in struck)
+        _assess_one(unit, frame, profile, given_up.get(unit.key), unit.key in struck, unit.key in nobodys)
         for unit in frame.units
         if unit.kind is UnitKind.MONSTER and unit.alive
     ]
@@ -78,7 +83,9 @@ def key_order(key: str) -> tuple[tuple[int, ...], str]:
     return (tuple(int(p) for p in parts) if all(p.isdigit() for p in parts) else (), key)
 
 
-def _assess_one(unit: Unit, frame: Frame, profile: LoadedProfile, given_up: str | None, struck: bool) -> Assessed:
+def _assess_one(
+    unit: Unit, frame: Frame, profile: LoadedProfile, given_up: str | None, struck: bool, nobodys: bool = False
+) -> Assessed:
     monsters = profile.settings.monsters
     label = unit.name or (f"不認得的魔物（#{unit.class_id}）" if unit.class_id is not None else "不明魔物")
     ref, rule, rule_known = _rule_of(unit, profile)
@@ -86,6 +93,8 @@ def _assess_one(unit: Unit, frame: Frame, profile: LoadedProfile, given_up: str 
     weight = rule.threat_weight if rule and rule.threat_weight is not None else monsters.default_threat_weight
     rule_source = profile.where("monsters", "rules", ref) if ref is not None else None
     forbidden, source = _forbidden(unit, policy, rule_known, rule_source, profile, struck)
+    if forbidden == UNSURE and (nobodys or _nobodys(unit, frame)):
+        forbidden = source = None
     me = frame.self.cell
     distance = (
         None if me is None else (unit.path_cells if unit.path_cells is not None else square_distance(me, unit.cell))
@@ -150,6 +159,13 @@ def _forbidden(
         # Last, so that whoever hears this knows that nothing else is against it.
         return UNSURE, respect
     return None, None
+
+
+def _nobodys(unit: Unit, frame: Frame) -> bool:
+    """A herb that somebody has begun with and left. Seen live: a man in ice had 71 of his 100 HP left, by our own
+    arrows of a minute ago, and was not touched again, for the client no longer knew whose they had been."""
+    others = (other for other in frame.units if other.kind is UnitKind.PLAYER)
+    return unit.class_id in ONE_A_BLOW and not any(others)
 
 
 def _passed_over(

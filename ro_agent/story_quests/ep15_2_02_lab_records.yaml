@@ -1,0 +1,92 @@
+# 被遺忘的實驗室第二段：替利安到實驗洞的地下碉堡（un_bunker）找 5 片實驗洞的記憶音盤，給艾昆妮放來聽。
+# 做完，艾昆妮每天各收一次研究洞和實驗洞的記憶音盤（7650、7652）。
+name: 實驗洞的記憶音盤
+chapter: EP15.2 被遺忘的實驗室
+after: 研究洞的記憶音盤
+levels: [140, 275]
+script: npc/re/quests/quests_15_2.txt
+more_scripts: [npc/re/quests/quests_15_1.txt]
+quest_ids: [7647, 7648, 7649]
+exp: [750000, 500000]
+reward:
+- {item: 22691, count: 1}
+opens: 艾昆妮每天收集記憶音盤的兩個任務（7650、7652）
+never_sell: [6757, 6824]
+steps:
+- when: {quest: 7647}
+  do: talk
+  npc: &ian {map: verus04, x: 144, y: 193}      # 利安 亞奈德
+  nearest_town: ver_tunn
+  needs_room: &room {slots: 3, weight: 240}
+  answers:
+  - {zh: 告訴他記憶音盤的內容。, en: "Tell him the contents of the Memory Record."}
+  - {zh: 這我們也不知道。, en: "That we don't know."}
+  next: {quest: 7648, order: 1}
+  source: quests_15_1.txt:1716-1771
+# 7648 從找音盤到放完都是同一個編號。order：1 還沒交音盤，2 音盤交了還沒放，3 放過了；不知道（0）就先問艾昆妮。
+- when: {quest: 7648, order: 2}
+  do: talk
+  npc: &player {map: verus04, x: 170, y: 150}   # 音盤播放器
+  nearest_town: ver_tunn
+  needs_room: *room
+  page_s: 90
+  retry: 12
+  wait_s: 20                                       # 別人正在放
+  answers: []
+  told:
+  - {zh: 記憶音盤中的聲音資訊已全部播放完畢, en: "All audible information in the Memory Record has been played.", order: 3}
+  - {zh: 連接部分喀啦一聲斷開, en: "the connecting part breaks with a cracking sound", order: 3}
+  - {zh: 可以不要沒問過就亂碰東西嗎, en: "Can you, not touch things without asking?", order: 3}
+  next: {quest: 7648, order: 3}
+  source: quests_15_2.txt:2820-2856
+- when: {quest: 7648, order: 1, lacks: {6824: 5}}
+  do: talk
+  npc: {map: un_bunker, x: 50, y: 292}          # 機器殘骸
+  also:
+  - {map: un_bunker, x: 57, y: 314}
+  - {map: un_bunker, x: 128, y: 314}
+  - {map: un_bunker, x: 143, y: 308}
+  - {map: un_bunker, x: 147, y: 287}
+  - {map: un_bunker, x: 87, y: 167}
+  - {map: un_bunker, x: 103, y: 175}
+  - {map: un_bunker, x: 280, y: 243}
+  - {map: un_bunker, x: 288, y: 263}
+  - {map: un_bunker, x: 287, y: 304}
+  - {map: un_bunker, x: 321, y: 305}
+  - {map: un_bunker, x: 382, y: 335}
+  - {map: un_bunker, x: 316, y: 243}
+  - {map: un_bunker, x: 245, y: 360}
+  - {map: un_bunker, x: 286, y: 348}
+  - {map: un_bunker, x: 331, y: 375}
+  in_turn: true
+  retry: 40
+  nearest_town: un_bunker
+  needs_room: *room
+  fight_back: true
+  well_pct: 60
+  answers:
+  - {zh: 仔細檢查。, en: "Check adequately."}
+  source: quests_15_2.txt:2259-2378
+- when: {quest: 7648}
+  do: talk
+  npc: &arquien {map: verus04, x: 172, y: 149}  # 團長艾昆妮，在綠洲的帳篷裡
+  nearest_town: ver_tunn
+  needs_room: *room
+  answers:
+  - {zh: 拿出碎片。, en: "Show piece."}
+  told:
+  - {zh: 你知道要收集5片吧, en: "You know 5 have to be collected, right?", order: 1}
+  - {zh: 留聲機就在我旁邊, en: "The record player is next to me.", order: 2}
+  - {zh: 把訊息好好記下來轉達給博士, en: "Record the message properly and pass it along to the doctor.", order: 2}
+  - {zh: 現在可以透過艾昆妮．尼羅．亞奈德接取, en: "You can now receive daily quests for collecting Memory Records", order: 4}
+  next: {quest: 7649}
+  source: quests_15_2.txt:2541-2620
+- when: {quest: 7649}
+  do: talk
+  npc: *ian
+  nearest_town: ver_tunn
+  needs_room: *room
+  answers:
+  - {zh: 關於記憶音盤, en: "About the Memory Records"}
+  next: {no_quest: true, order: 99}
+  source: quests_15_1.txt:1893-1949

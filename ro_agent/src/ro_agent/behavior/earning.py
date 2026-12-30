@@ -18,11 +18,6 @@ from ro_agent.config.routes import MONEY, Stage
 from ro_agent.rules import grounds
 from ro_agent.rules.grounds import Yield
 
-# For money nobody dies: so many deaths an hour at the most, as long as there is one like that.
-SOFT = 0.5
-# Of those that bring this share of the best one each character has its own. The ledger is right within a factor of 1.3
-# (152 §4): what lies closer together than that it cannot tell apart.
-AS_GOOD = 0.75
 # So long is looked how many fall. Below that share of what is reckoned (it is right within a third) others are at it,
 # and it is left alone for so long.
 LOOKS_MS, FEW, REST_MS = 240_000, 0.3, 1_800_000
@@ -38,8 +33,10 @@ def richest(s: Situation, stages: Sequence[Stage]) -> Stage | None:
             break
     else:
         return None
-    most = max(brings for _, brings in found)
-    good = [stage for stage, brings in found if brings >= most - (1 - AS_GOOD) * abs(most)]
+    # Of those that bring this share of the best one each character has its own. The ledger is right within a factor of
+    # 1.3 (152 §4): what lies closer together than that it cannot tell apart.
+    most, as_good = max(brings for _, brings in found), s.config.when_poor.as_good_pct / 100
+    good = [stage for stage, brings in found if brings >= most - (1 - as_good) * abs(most)]
     plan, seen = s.profile.training, s.memory.training
     names = {stage.name: stage for stage in good}
     for name in (seen.wanted, plan.current if plan is not None else None):
@@ -53,11 +50,13 @@ def richest(s: Situation, stages: Sequence[Stage]) -> Stage | None:
 def pays_as_well(s: Situation, stage: Stage, earner: Stage) -> bool:
     """The ground that the player has named, against the one that we would choose."""
     mine, best = (ground_risk.for_money(s, one.map) for one in (stage, earner))
-    return mine is not None and best is not None and grounds.surely(mine) >= AS_GOOD * grounds.surely(best)
+    as_good = s.config.when_poor.as_good_pct / 100
+    return mine is not None and best is not None and grounds.surely(mine) >= as_good * grounds.surely(best)
 
 
 def _soft_and_full(s: Situation, stage: Stage, hour: Yield) -> bool:
-    return hour.danger <= SOFT and _full(s, stage, hour)
+    # For money nobody dies, as long as there is one like that.
+    return hour.danger <= s.config.when_poor.deaths_an_hour and _full(s, stage, hour)
 
 
 def _full(s: Situation, stage: Stage, hour: Yield) -> bool:

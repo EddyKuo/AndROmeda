@@ -120,4 +120,7 @@ public abstract class Unit
 
     /// <summary>The packet that shows this unit to someone who starts seeing it.</summary>
     public abstract IPacket AppearPacket(long now, bool spawned);
+
+    /// <summary>The same as one player is to see it: an NPC may be cloaked for everybody else (clif.cpp:1112-1127).</summary>
+    public virtual IPacket AppearPacketFor(Player viewer, long now, bool spawned) => AppearPacket(now, spawned);
 }

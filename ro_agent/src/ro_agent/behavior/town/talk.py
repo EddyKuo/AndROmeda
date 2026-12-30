@@ -166,8 +166,10 @@ def converse(
     source: SourceRef | None,
     pages: int = MAX_TURNS,
     number: int | None = None,
+    word: str | None = None,
 ) -> Outcome:
-    """None: the conversation has taken place and is over. ``number``: the answer when he asks how many."""
+    """None: the conversation has taken place and is over. ``number``: the answer when he asks how many. ``word``: when
+    he asks for a name."""
     town, dialog = s.memory.town, s.frame.dialog
     if town.talk is None or (town.talk.about, town.talk.npc) != (about, npc.key):
         town.talk = Talk(npc.key, about, s.now, last_ms=s.now)
@@ -225,7 +227,7 @@ def converse(
                 # Chosen once already, and here is the same menu again: the NPC will not do it.
                 chosen, answer = plain(dialog.options[index]), last_words(talk.said)
                 talk.refusal = f"{label}：NPC 不接受「{chosen}」" + (f"，說「{answer}」" if answer else "")
-                return converse(s, npc, about, choose, label, source, pages, number)
+                return converse(s, npc, about, choose, label, source, pages, number, word)
             talk.asked = (talk.menus, dialog.options, index)
             text = dialog.options[index]
             args = {"step": dialog.step, "option": index, "text": text}
@@ -233,4 +235,7 @@ def converse(
         case "number" if number is not None:
             args = {"step": dialog.step, "value": number}
             return s.intent(ActionKind.DIALOG_NUMBER, args, Priority.SUPPORT, label, f"輸入 {number}", source)
+        case "text" if word is not None:
+            args = {"step": dialog.step, "text": word}
+            return s.intent(ActionKind.DIALOG_TEXT, args, Priority.SUPPORT, label, f"輸入「{word}」", source)
     return Halt("unknown_dialog", f"{label}：NPC 要求輸入，交給玩家")

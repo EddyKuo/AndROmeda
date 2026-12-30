@@ -53,8 +53,9 @@ _PERSON_KEYS = frozenset(
     "player playername character charactername charname sender from leader leadername member members membername "
     "owner ownername attackername killername partyname guildname".split()
 )
-# Settings in which the player names another plan or file, or a rule of their own. All others are names of the game.
-_OWN_WORDS = frozenset({"then", "includes", "route"})
+# Settings in which the player names another plan or file, a style or a rule of their own.
+# All others are names of the game.
+_OWN_WORDS = frozenset({"then", "includes", "route", "build"})
 _ID_KEYS = frozenset("map kind type state key fingerprint operationid ticketid".split())
 _CHAT_EVENT = re.compile(r"chat|whisper|message|speech|talk", re.IGNORECASE)
 _SECRET_TEXT = re.compile(
@@ -137,7 +138,8 @@ class Redactor:
     def _settings(self, value: Any, key: str = "") -> Any:
         """One plan has one name everywhere, or a replay would not find the one that a setting asks for."""
         if isinstance(value, dict):
-            return {name: self._settings(one, name) for name, one in value.items()}
+            own = key == "styles"  # each chapter is called what the player likes
+            return {self.own_only(name) if own else name: self._settings(one, name) for name, one in value.items()}
         if isinstance(value, list):
             return [self._settings(one, key) for one in value]
         return self.own_only(value) if key in _OWN_WORDS and isinstance(value, str) else value

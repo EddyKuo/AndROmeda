@@ -1,0 +1,151 @@
+# 「命運的烏鴉」：夢羅克的書迷要一本小說，去朱諾圖書館找時一碰書就作夢，夢裡的人住在艾音布羅克北邊的洞穴村。
+# 90,000 Base、90,000 Job 經驗，60 級就能做，沒有要打的東西，也不用帶東西。
+# 夢都在 que_ba 這張圖裡，每一段是一個不相通的房間，用座標分。腳本多半在人被送進去時自己開口，沒開口才自己走上去。
+# 舊報紙是隨機翻的，十次有一次翻到要的那一頁，所以對話可能上百頁。
+# 要打的字：關鍵字 Fate，女人的名字 Eva。
+name: 命運的烏鴉
+chapter: 夢羅克
+levels: [60, 125]
+script: npc/quests/quests_morocc.txt
+quest_ids: [2063, 2064, 2065, 2066, 2067, 2068]
+exp: [90000, 90000]
+reward: [{item: 617, count: 1}]
+never_sell: [7795, 7796, 7797]
+finished:
+- {zh: 喔……麻米……喔……, en: Oh... Mammi... Oh...}
+steps:
+# 最後一次交東西時，任務視窗已經沒有任務。
+- when: {no_quest: true, has: {7796: 1, 7797: 1}}
+  do: talk
+  npc: {map: moc_ruins, x: 137, y: 70}
+  nearest_town: morocc
+  answers:
+  - {zh: 給他, en: Give}
+  next: {order: 99}
+  source: quests_morocc.txt:2353-2386
+- when: {no_quest: true}
+  do: talk
+  npc: {map: moc_ruins, x: 137, y: 70}
+  nearest_town: morocc
+  needs_room: {slots: 3, weight: 60}
+  answers:
+  - {zh: 搭話, en: Speak}
+  - {zh: 幫助他, en: Help him}
+  next: {quest: 2063}
+  source: quests_morocc.txt:2095-2223
+- when: {quest: 2063}
+  do: talk
+  npc: {map: prt_in, x: 179, y: 92}
+  nearest_town: prontera
+  answers:
+  - {zh: 找書。, en: Search books.}
+  - {zh: 用關鍵字搜尋。, en: Search by keyword.}
+  inputs:
+  - {kind: text, value: "Fate"}
+  next: {quest: 2064}
+  source: quests_morocc.txt:2422-2516
+# 第一個夢：燒起來的實驗室，三個房間，最後被送到野外。
+- when: {quest: 2064, region: {map: que_ba, x: [230, 275], y: [10, 60]}}
+  do: warp
+  npc: {map: que_ba, x: 265, y: 34}
+  source: quests_morocc.txt:3609
+- when: {quest: 2064, region: {map: que_ba, x: [145, 195], y: [5, 65]}}
+  do: warp
+  npc: {map: que_ba, x: 183, y: 25}
+  source: quests_morocc.txt:3627
+- when: {quest: 2064, region: {map: que_ba, x: [60, 125], y: [5, 75]}}
+  do: talk
+  npc: {map: que_ba, x: 102, y: 56, touch: true}
+  next: {order: 2}
+  source: quests_morocc.txt:3630-3688
+- when: {quest: 2064, region: {map: que_ba, x: [25, 90], y: [205, 260]}}
+  do: talk
+  npc: {map: que_ba, x: 53, y: 232, touch: true}
+  next: {map: yuno_in04}
+  source: quests_morocc.txt:3701-3732
+- when: {quest: 2064, order: 0}
+  do: talk
+  npc: {map: yuno, x: 333, y: 210}
+  nearest_town: yuno
+  next: {order: 1}
+  source: quests_morocc.txt:2542-2632
+- when: {quest: 2064, order: 1}
+  do: talk
+  npc: {map: yuno_in04, x: 100, y: 5}
+  nearest_town: yuno
+  next: {map: que_ba}
+  source: quests_morocc.txt:2830-2901
+- when: {quest: 2064, order: 2}
+  do: talk
+  npc: {map: yuno_in04, x: 100, y: 3, touch: true}
+  nearest_town: yuno
+  back: [100, 7]
+  next: {quest: 2065}
+  source: quests_morocc.txt:2904-2956
+- when: {quest: 2065}
+  do: talk
+  npc: {map: yuno_in04, x: 117, y: 102}
+  nearest_town: yuno
+  pages: 900
+  next: {quest: 2066}
+  source: quests_morocc.txt:2965-3100
+# 洞穴村在 ein_fild01 西北角，免費傳送師只到隔壁的 ein_fild05。守門的人要聽到她的名字。
+- when: {quest: 2066, order: [0, 1, 2]}
+  do: talk
+  npc: {map: cave, x: 82, y: 97}
+  nearest_town: ein_fild05
+  answers:
+  - {zh: 不，聽我說！, en: "No, listen to me!"}
+  inputs:
+  - {kind: text, value: "Eva"}
+  next: {order: 3}
+  source: quests_morocc.txt:3873-3943
+- when: {quest: 2066, order: 3}
+  do: talk
+  npc: {map: cave, x: 22, y: 186}
+  nearest_town: ein_fild05
+  answers:
+  - {zh: 結束對話, en: End Conversation}
+  next: {quest: 2067}
+  source: quests_morocc.txt:4056-4200
+- when: {quest: 2067}
+  do: talk
+  npc: {map: moc_ruins, x: 137, y: 70}
+  nearest_town: morocc
+  answers:
+  - {zh: 我收下了。, en: "I'll take it."}
+  next: {quest: 2068}
+  source: quests_morocc.txt:2240-2348
+# 第二個和第三個夢。
+- when: {quest: 2068, region: {map: que_ba, x: [235, 300], y: [160, 205]}}
+  do: talk
+  npc: {map: que_ba, x: 264, y: 186, touch: true}
+  next: {map: yuno_in04}
+  source: quests_morocc.txt:3745-3778
+- when: {quest: 2068, region: {map: que_ba, x: [235, 300], y: [250, 295]}}
+  do: talk
+  npc: {map: que_ba, x: 270, y: 270, touch: true}
+  next: {map: yuno_in04}
+  source: quests_morocc.txt:3784-3861
+- when: {quest: 2068, has: {7796: 1}}
+  do: talk
+  npc: {map: yuno_in04, x: 169, y: 123}
+  nearest_town: yuno
+  answers:
+  - {zh: 烏鴉跟奧利佛有關。, en: The crow has something to do with Oliver.}
+  next: {no_quest: true}
+  source: quests_morocc.txt:3186-3310
+- when: {quest: 2068, order: [0, 1, 2, 3]}
+  do: talk
+  npc: {map: yuno_in04, x: 111, y: 57}
+  nearest_town: yuno
+  next: {order: 4}
+  source: quests_morocc.txt:2784-2816
+- when: {quest: 2068, order: 4}
+  do: talk
+  npc: {map: yuno_in04, x: 167, y: 120}
+  nearest_town: yuno
+  answers:
+  - {zh: 賣, en: Sell}
+  next: {has: {7796: 1}}
+  source: quests_morocc.txt:3317-3556

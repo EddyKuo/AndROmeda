@@ -1,0 +1,129 @@
+# 灰狼村支線之六：哈札爾商隊的貨車壞了，用強韌木藤條（7197）修車輪，再去森林找助手卡米爾、把散落的行李撿回來。
+# 修車每次成功的機會是五分之一，失敗不會用掉藤條。卡米爾和狼的那一仗在對話裡打，選「謹慎攻擊」勝算最大（大約一半），輸了可以重來。
+name: 商隊的苦難
+chapter: EP18 祈禱的方向
+after: 歐茲迷宮
+opens: ["灰狼村的聲望 100，十件支線做完剛好 1,000，主線才會繼續"]
+levels: [170, 275]
+script: npc/re/quests/quests_18.txt
+quest_ids: [12531, 12532, 12533, 12534, 12535, 12536, 12537, 12538, 12539]
+exp: [7769124, 3000000]
+never_sell: [7197]
+steps:
+- when: {no_quest: true, order: 0}
+  do: talk
+  npc: {map: wolfvill, x: 50, y: 234, comes_out: [53, 234]}
+  nearest_town: wolfvill
+  needs_room: {slots: 1}
+  answers:
+  - {zh: 插手, en: interfere}
+  - {zh: 至少試試看不是很好嗎？, en: "Wouldn't it be a good idea to at least give it a try?"}
+  - {zh: 好啊！, en: Alright!}
+  next: {quest: 12532}
+  source: quests_18.txt:8308
+# 每次五分之一。
+- when: {quest: 12532, has: {7197: 1}}
+  do: talk
+  npc: {map: wolfvill, x: 53, y: 234, comes_out: [53, 234]}
+  nearest_town: wolfvill
+  retry: 60
+  answers:
+  - {zh: 試著修理, en: I attempt maintenance work}
+  next: {order: 1}
+  source: quests_18.txt:8434
+- when: {quest: 12532}
+  do: gather
+  items:
+  - item: 7197
+    count: 1
+    from:
+    - {monster: 1493, map: um_fild01}
+  source: quests_18.txt:8437（1 條強韌木藤條，修好才收走）
+- when: {no_quest: true, order: 1}
+  do: talk
+  npc: {map: wolfvill, x: 50, y: 234, comes_out: [53, 234]}
+  nearest_town: wolfvill
+  answers:
+  - {zh: 我接受, en: I accept}
+  next: {quest: 12533}
+  source: quests_18.txt:8308
+- when: {quest: 12533}
+  do: talk
+  npc: {map: gw_fild01, x: 115, y: 130, comes_out: [115, 130]}
+  nearest_town: wolfvill
+  next: {quest: 12534}
+  source: quests_18.txt:8484
+# 一回合兩頁，打贏大約要 40 回合。
+- when: {quest: 12534}
+  do: talk
+  npc: {map: gw_fild01, x: 205, y: 102, comes_out: [202, 102]}
+  nearest_town: wolfvill
+  retry: 30
+  pages: 600
+  answers:
+  - {zh: 給卡米爾戰鬥建議, en: Give combat advice to Camille}
+  - {zh: 謹慎攻擊（機率高）, en: Timid attack(High probability)}
+  next: {order: 2}
+  source: quests_18.txt:8517
+- when: {no_quest: true, order: 2}
+  do: talk
+  npc: {map: gw_fild01, x: 201, y: 102, comes_out: [202, 102]}
+  nearest_town: wolfvill
+  answers:
+  - {zh: 你的動作還不錯嘛, en: You had pretty good movement}
+  - {zh: 我不跟你爭了。就照你覺得對的去做吧……, en: "I'm not going to argue with you anymore. Just do what you think is best.."}
+  next: {quest: 12535}
+  source: quests_18.txt:8614
+- when: {quest: 12535}
+  do: talk
+  npc: {map: wolfvill, x: 75, y: 214, comes_out: [76, 210]}
+  nearest_town: wolfvill
+  needs_room: {slots: 1}
+  answers:
+  - {zh: 我試試看。, en: I'll give it a try.}
+  next: {quest_any: [12536, 12537, 12538, 12539]}
+  source: quests_18.txt:8669
+- when: {quest: 12536}
+  do: talk
+  npc: {map: gw_fild01, x: 242, y: 325}
+  nearest_town: wolfvill
+  silent: 6
+  retry: 5
+  fight_back: true
+  well_pct: 70
+  source: quests_18.txt:8863
+- when: {quest: 12537}
+  do: talk
+  npc: {map: gw_fild01, x: 89, y: 211}
+  nearest_town: wolfvill
+  silent: 6
+  retry: 5
+  fight_back: true
+  well_pct: 70
+  source: quests_18.txt:8889
+- when: {quest: 12538}
+  do: talk
+  npc: {map: gw_fild01, x: 347, y: 194}
+  nearest_town: wolfvill
+  silent: 6
+  retry: 5
+  fight_back: true
+  well_pct: 70
+  source: quests_18.txt:8890
+- when: {quest: 12539}
+  do: talk
+  npc: {map: gw_fild01, x: 230, y: 52}
+  nearest_town: wolfvill
+  silent: 6
+  retry: 5
+  fight_back: true
+  well_pct: 70
+  next: {order: 3}
+  source: quests_18.txt:8891
+- when: {quest: 12531}
+  do: talk
+  npc: {map: wolfvill, x: 75, y: 214, comes_out: [76, 210]}
+  nearest_town: wolfvill
+  needs_room: {slots: 1}
+  next: {order: 99}
+  source: quests_18.txt:8669

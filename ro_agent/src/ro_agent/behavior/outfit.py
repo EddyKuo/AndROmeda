@@ -16,11 +16,11 @@ from ro_agent.behavior.town.state import RIGHT_HAND
 from ro_agent.behavior.wishes import ACCESSORIES, is_named
 from ro_agent.config.gear_goals import Goal
 from ro_agent.engine.types import ActionKind, BagItem, Priority
+from ro_agent.rules import gear_fit
 from ro_agent.rules.card_table import CARDS
 from ro_agent.rules.first_jobs import ACADEMY_GEAR
 from ro_agent.rules.gear_styles import STYLES, Style, weapon_of
-from ro_agent.rules.gear_table import GEAR, LINE_OF, LINES, MAGIC_SKILLS, SKILL_KINDS, Gear
-from ro_agent.rules.job_forms import form_of
+from ro_agent.rules.gear_table import GEAR, LINE_OF, MAGIC_SKILLS, SKILL_KINDS, Gear
 from ro_agent.rules.names import id_of, is_any
 
 BOTH_HANDS = RIGHT_HAND | LEFT_HAND
@@ -32,8 +32,6 @@ SHOOTING = frozenset({"Bow", "Revolver", "Rifle", "Shotgun", "Gatling"})
 # These leave a hand for the shield.
 ONE_HANDED = frozenset({"1hSword", "1hAxe", "1hSpear", "Mace", "Staff", "Dagger", "Book", "Knuckle", "Musical", "Whip"})
 MOST_REFUSALS = wishes.MOST_REFUSALS
-# A weapon in the hand that is so much stronger than the one on the list stays there.
-FAR_BETTER_PCT = 150
 # The gear of the Eden Group, each better than the one before in all that it does (item_db_equip.yml; doc 565 §6.1,
 # 566 §5.2). What they do besides their numbers is the same kind of thing, so it holds nobody back. Seen live: a
 # swordsman carried the second uniform and boots in the bag, and the first ones stayed on.
@@ -84,7 +82,7 @@ def put_on(s: Situation) -> Outcome:
         return None
     if s.now - s.memory.last_used.get("worn", -SETTLE_MS) < SETTLE_MS:
         return None
-    if progress.is_light(s) or s.memory.town.undressing:
+    if progress.is_light(s) or s.memory.town.undressing or _is_armed_for_a_quest(s):
         return None
     if (worn := _again(s)) is not None:
         return worn
@@ -106,6 +104,18 @@ def put_on(s: Situation) -> Outcome:
     if wishes.of(s).to_wear(item.item_id) is not None:
         why = "裝備清單這個等級要穿的"
     return s.intent(ActionKind.EQUIP, args, Priority.SUPPORT, label, why, s.profile.where("items", "gear"))
+
+
+def _is_armed_for_a_quest(s: Situation) -> bool:
+    """The weapon in the right hand is one of the level that the step asks for: it stays there until that is over."""
+    step = progress.due(s)
+    return step is not None and step.weapon_level > 0 and holds_level(s, step.weapon_level)
+
+
+def holds_level(s: Situation, level: int) -> bool:
+    """A weapon of this level is in the right hand; what an assassin has in the left one does not count."""
+    held = (item for item in s.frame.bag if item.equipped and places_of(item) & RIGHT_HAND)
+    return any((gear := GEAR.get(item.item_id)) is not None and gear.weapon_level == level for item in held)
 
 
 def _again(s: Situation) -> Outcome:
@@ -295,7 +305,8 @@ def _taken_off(s: Situation, goal: Goal, item: BagItem | None = None) -> list[Ba
         return None
     if goal.weapon and (gear := GEAR.get(goal.item)) is not None:
         held = max((strength(s, other) for other in off if not _is_listed(s, other)), default=0)
-        if held * 100 >= FAR_BETTER_PCT * worth(s, gear, item.refine or 0 if item is not None else 0) > 0:
+        stays = s.profile.settings.items.gear.keep_stronger_pct
+        if held * 100 >= stays * worth(s, gear, item.refine or 0 if item is not None else 0) > 0:
             return None
     return off
 
@@ -378,17 +389,7 @@ def goes_on(s: Situation, item: BagItem) -> bool:
 
 
 def suits(s: Situation, gear: Gear, *, later: bool = False) -> bool:
-    level, line = s.me.base_level, LINE_OF.get(s.me.job_id) if s.me.job_id is not None else None
-    if line is None or level is None or not can_wear(gear, line) or gear.own == 2:
-        return False
-    if gear.classes and not gear.classes & form_of(s.me.job_id or 0):
-        # Of a fourth job, say, and we are not there yet; whether it is for later, no number of a level tells.
-        return False
-    return (later or gear.level <= level) and (not gear.until or level <= gear.until)
-
-
-def can_wear(gear: Gear, line: str) -> bool:
-    return bool(gear.wearers >> LINES.index(line) & 1)
+    return gear_fit.suits(gear, s.me.job_id, s.me.base_level, later=later)
 
 
 def _is_at_rest(s: Situation, item_id: int) -> bool:

@@ -1,0 +1,73 @@
+# 幻影螞蟻地獄（ant_d02_i）的米爾科，Base 160。四個可以同時接，各自一天一次（凌晨 4 點換日）。
+# 要先做完 story_quests/illusion_ant_01_khahris.yaml，他才會問要不要接委託。
+# 數字讀自 npc/re/quests/quests_illusion_dungeons.txt、db/re/quest_db.yml 和 db/re/mob_db.yml。
+# 經驗分兩次給：第二次的寫在 exp_more。
+family: ant_hell
+name: 米爾科的委託：
+after: 布里亞森要找的人
+script: npc/re/quests/quests_illusion_dungeons.txt
+way_min: 8
+npc: [anthell02, 177, 190]
+town: anthell02
+by_words: true
+needs_room: {slots: 1}
+answers:
+- {zh: 收下, en: Accept}
+each:
+- map: ant_d02_i
+  level: 160
+  quest: 8735
+  again: 8736
+  count: {21387: 10, 21390: 10, 21394: 10}
+  exp: [6483984, 4821986]
+  exp_more: [1945195, 1446595]
+  gives: [{item: 25271, count: 1}]
+  answers:
+  - {zh: 同樣的東西, en: Same thing}
+- map: ant_d02_i
+  level: 160
+  quest: 8731
+  again: 8732
+  count: 0
+  items:
+  - {item: 1000504, count: 20, from: [{monster: 21392, map: ant_d02_i, chance_pct: 20}]}
+  exp: [3181074, 2404545]
+  exp_more: [954322, 721363]
+  gives: [{item: 25271, count: 1}]
+  answers:
+  - {zh: 地質調查, en: Geology Survey}
+- map: ant_d02_i
+  level: 160
+  quest: 8733
+  again: 8734
+  count: 0
+  items:
+  - {item: 1000505, count: 20, from: [{monster: 21386, map: ant_d02_i, chance_pct: 20}, {monster: 21389, map: ant_d02_i, chance_pct: 20}]}
+  exp: [3151005, 2395672]
+  exp_more: [945301, 718701]
+  gives: [{item: 25271, count: 1}]
+  answers:
+  - {zh: 力量的來源, en: Source of Power}
+- map: ant_d02_i
+  level: 160
+  quest: 8737
+  again: 8738
+  count: 0
+  items:
+  - item: 1000506
+    count: 20
+    from:
+    - {monster: 21386, map: ant_d02_i, chance_pct: 20}
+    - {monster: 21387, map: ant_d02_i, chance_pct: 20}
+    - {monster: 21388, map: ant_d02_i, chance_pct: 20}
+    - {monster: 21389, map: ant_d02_i, chance_pct: 20}
+    - {monster: 21390, map: ant_d02_i, chance_pct: 20}
+    - {monster: 21391, map: ant_d02_i, chance_pct: 20}
+    - {monster: 21392, map: ant_d02_i, chance_pct: 20}
+    - {monster: 21393, map: ant_d02_i, chance_pct: 20}
+    - {monster: 21394, map: ant_d02_i, chance_pct: 20}
+  exp: [3113916, 2347020]
+  exp_more: [934174, 704106]
+  gives: [{item: 25271, count: 1}]
+  answers:
+  - {zh: 共享的記憶, en: Shared Memory}

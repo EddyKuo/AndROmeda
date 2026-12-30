@@ -1,6 +1,6 @@
 # 朱諾怪物學會的討伐任務：地圖鑑定員就站在練功的地圖上，打 80 隻，原地交，每張圖一天一次（清晨 4 點重算）。
 # 數字讀自 npc/re/quests/juno_monster_society.txt 和 db/re/quest_db.yml，builder 會逐條核對。
-# 欄位說明見 README.md。ra_fild06（Base 93）沒有列：它的討伐任務在上游腳本裡用另一種寫法，還沒有整理。
+# 欄位說明見 README.md。ra_fild06 第一次和之後的任務編號不同，所以寫兩個。
 family: society
 name: 討伐
 script: npc/re/quests/juno_monster_society.txt
@@ -34,3 +34,4 @@ each:
 - {map: ve_fild01, at: [354, 280], level: 90, quest: 3481, again: 3482, exp: [209440, 157920]}
 - {map: ve_fild04, at: [52, 242], level: 90, quest: [8675, 8677], again: 8676, exp: [188600, 173200]}
 - {map: ve_fild03, at: [348, 230], level: 95, quest: 8680, again: 8679, exp: [209440, 193440]}
+- {map: ra_fild06, at: [292, 39], level: 93, quest: [8672, 8674], again: 8673, exp: [194712, 185136]}

@@ -1,0 +1,86 @@
+# EP18 的第四段：十件支線做完（聲望 1,000）以後，遊戲自己把 18082 放進任務欄。去灰狼村的叢林大會聽各派說話，再一路追查武器從哪裡來，
+# 最後到托爾火山的軍事基地。全部是對話。
+name: 灰狼村叢林大會
+chapter: EP18 祈禱的方向
+after: [歐茲迷宮, 歐茲迷宮與小販, 世上沒有壞野獸, 這裡不是那個地方, 請收集故事, 淨水聖物, 商隊的苦難, 我家在哪裡, 今天也感謝糧食, 睡不著, 朋友的問候]
+levels: [170, 275]
+script: npc/re/quests/quests_18.txt
+done: {quest: 16577}
+quest_ids: [18082, 16567, 16568, 16569, 16570, 16571, 16572, 16573, 16574, 16575, 16576, 16577]
+exp: [18252408, 2000000]
+never_sell: [400127]
+steps:
+- when: {quest: 18082}
+  do: talk
+  npc: {map: wolfvill, x: 180, y: 179}
+  nearest_town: wolfvill
+  next: {quest: 16567}
+  source: quests_18.txt:3284
+# 蘇亞德要踩到會場中間才出現。
+- when: {quest: 16567}
+  do: talk
+  npc: {name: 蘇亞德, map: wolfvill, x: 144, y: 151, comes_out: [146, 148]}
+  nearest_town: wolfvill
+  wear: [400127]
+  next: {quest_any: [16568, 16569, 16570, 16571]}
+  source: quests_18.txt:3398
+- when: {quest: 16568}
+  do: talk
+  npc: {map: wolfvill, x: 145, y: 146, comes_out: [146, 148]}
+  nearest_town: wolfvill
+  source: quests_18.txt:3728
+- when: {quest: 16569}
+  do: talk
+  npc: {map: wolfvill, x: 139, y: 148, comes_out: [146, 148]}
+  nearest_town: wolfvill
+  source: quests_18.txt:3774
+- when: {quest: 16570}
+  do: talk
+  npc: {map: wolfvill, x: 150, y: 147, comes_out: [146, 148]}
+  nearest_town: wolfvill
+  answers:
+  - {zh: 我跟你喝一樣的。, en: I'll have what you're having.}
+  source: quests_18.txt:3815
+- when: {quest: 16571}
+  do: talk
+  npc: {map: wolfvill, x: 152, y: 145, comes_out: [146, 148]}
+  nearest_town: wolfvill
+  source: quests_18.txt:3863
+- when: {quest: 16572}
+  do: talk
+  npc: {name: 蘇亞德, map: wolfvill, x: 144, y: 151, comes_out: [146, 148]}
+  nearest_town: wolfvill
+  wear: [400127]
+  next: {quest: 16573}
+  source: quests_18.txt:3398
+- when: {quest: 16573}
+  do: talk
+  npc: {name: 米麗安, map: wolfvill, x: 148, y: 153, comes_out: [146, 148]}
+  nearest_town: wolfvill
+  wear: [400127]
+  needs_room: {slots: 1}
+  next: {quest: 16574}
+  source: quests_18.txt:3944
+- when: {quest: 16574}
+  do: talk
+  npc: {map: wolfvill, x: 143, y: 145, comes_out: [146, 148]}
+  nearest_town: wolfvill
+  wear: [400127]
+  next: {quest: 16575}
+  source: quests_18.txt:4068
+- when: {quest: 16575}
+  do: talk
+  npc: {map: rachel, x: 75, y: 44}
+  nearest_town: rachel
+  answers:
+  - {zh: 臭蒲公英, en: Smelly Dandelion}
+  next: {quest: 16576}
+  source: quests_18.txt:4196
+- when: {quest: 16576}
+  do: talk
+  npc: {name: 丹達倫, map: veins, x: 293, y: 282}
+  nearest_town: veins
+  answers:
+  - {zh: 我是來買武器的……, en: "I came here to buy some weapons..."}
+  next: {quest: 16577}
+  source: quests_18.txt:4284

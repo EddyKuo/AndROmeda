@@ -1,0 +1,35 @@
+# 7860 完成後任務視窗會空一下，要再和凱亞說話才有 7861，所以用 order：10 菲洛芬泰斯說完了。
+name: 虛幻浮現 貓酒吧的密室
+chapter: EP17.1 虛幻浮現
+levels: [130, 275]
+script: npc/re/quests/quests_17_1.txt
+quest_ids: [7859, 7860, 7861, 7862]
+after: 虛幻浮現 魯杜斯的柵欄
+exp: [0, 0]
+done: {quest: 7862}
+steps:
+- when: {quest: 7859}
+  do: talk
+  npc: {name: 菲洛芬泰斯, map: pub_cat, x: 93, y: 105}
+  nearest_town: einbroch
+  next: {quest: 7860}
+  source: "quests_17_1.txt:2563-2845"
+# 密室由 104,106 的退役叛亂者放行，程式走不到時會自己找他（rules/gates.py 的 DOORS）。
+- when: {quest: 7860}
+  do: talk
+  npc: {name: 菲洛芬泰斯, map: pub_cat, x: 160, y: 102}
+  nearest_town: einbroch
+  next: {no_quest: true, order: 10}
+  source: "quests_17_1.txt:2873-3059"
+- when: {no_quest: true, order: [0, 10]}
+  do: talk
+  npc: {name: 中年叔叔, map: pub_cat, x: 163, y: 102}
+  nearest_town: einbroch
+  next: {quest: 7861}
+  source: "quests_17_1.txt:3061-3159"
+- when: {quest: 7861}
+  do: talk
+  npc: {name: 共和國警備兵, map: lighthalzen, x: 56, y: 270}
+  nearest_town: lighthalzen
+  next: {quest: 7862}
+  source: "quests_17_1.txt:795-865"

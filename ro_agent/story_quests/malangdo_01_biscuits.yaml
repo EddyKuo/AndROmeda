@@ -1,0 +1,102 @@
+# 「船上的貓餅乾」：幫綿綿島船上打掃的貓可莉找出害蟲的來源，再請廚師換菜單。Base 60 起，Base、Job 各 80,000。
+# 三個角落都是點一下就有，順便跑出一隻 HP 7 的小蟲。照 7261、7262、7263 的順序找，任務視窗才看得出找到哪裡。
+# 廚師生氣的那一段是抽籤的，3 次中 1 次會繼續說下去，多問幾次。
+# 穀物和純調味料在普隆德拉的廚師助手買，10 個 200 Zeny、1 個 525 Zeny。
+name: 船上的貓餅乾
+chapter: 綿綿島
+levels: [60, 275]
+opens: 每天找貓餅乾
+script: npc/re/quests/quests_malangdo.txt
+quest_ids: [7260, 7261, 7262, 7263, 7264, 7265, 7266, 7276, 7267]
+exp: [80000, 80000]
+reward: [{item: 12636, count: 30}]
+zeny: 10000
+finished:
+- {zh: 話說回來，怎麼了嗎？, en: "By the way, what is going on?"}
+steps:
+- when: {no_quest: true}
+  do: talk
+  npc: {map: mal_in02, x: 76, y: 63}
+  nearest_town: malangdo
+  answers:
+  - {zh: 安慰他。, en: Cheer him up.}
+  - {zh: 他們？, en: "They?"}
+  - {zh: 詢問害蟲是從哪裡來的。, en: Asking for the place of vermin came.}
+  next: {quest: 7260}
+  source: quests_malangdo.txt:3585-3646
+- when: {quest: 7263}
+  do: talk
+  npc: {map: mal_in02, x: 76, y: 63}
+  nearest_town: malangdo
+  answers:
+  - {zh: 對，就是這個。, en: "Yeah, this is it."}
+  - {zh: 磨牙餅？, en: "Teeth Grinder?"}
+  next: {quest: 7264}
+  source: quests_malangdo.txt:3653-3712
+- when: {quest: 7262}
+  do: talk
+  npc: {map: mal_in02, x: 183, y: 49}
+  nearest_town: malangdo
+  needs_room: {slots: 1, weight: 10}
+  answers:
+  - {zh: 看看這個。, en: Take a look at this.}
+  next: {quest: 7263}
+  source: quests_malangdo.txt:4030-4075
+- when: {quest: 7261}
+  do: talk
+  npc: {map: mal_in02, x: 103, y: 22}
+  nearest_town: malangdo
+  needs_room: {slots: 1, weight: 10}
+  answers:
+  - {zh: 稍微掀起床墊。, en: Raise the matress slightly.}
+  next: {quest: 7262}
+  source: quests_malangdo.txt:4077-4120
+- when: {quest: 7260}
+  do: talk
+  npc: {map: mal_in02, x: 29, y: 67}
+  nearest_town: malangdo
+  needs_room: {slots: 1, weight: 10}
+  answers:
+  - {zh: 我來打掃！, en: "I'll clean up!"}
+  next: {quest: 7261}
+  source: quests_malangdo.txt:3951-4003
+- when: {quest: 7264}
+  do: talk
+  npc: {map: mal_in02, x: 187, y: 58}
+  nearest_town: malangdo
+  answers:
+  - {zh: 說出貓可莉的事。, en: Talk about story of Cleanyang.}
+  - {zh: 你理解得真快。, en: You are quick understand.}
+  next: {quest: 7265}
+  source: quests_malangdo.txt:4362-4408
+- when: {quest: 7265}
+  do: talk
+  npc: {map: mal_in02, x: 187, y: 58}
+  nearest_town: malangdo
+  retry: 25
+  next: {quest: 7266}
+  source: quests_malangdo.txt:4409-4443
+- when: {quest: 7266, has: {577: 10, 7454: 1}}
+  do: talk
+  npc: {map: mal_in02, x: 187, y: 58}
+  nearest_town: malangdo
+  next: {quest: 7276}
+  source: quests_malangdo.txt:4444-4465
+- when: {quest: 7266}
+  do: gather
+  cost: 2525
+  items:
+  - {item: 577, count: 10, from: [], shop: {map: prontera, x: 156, y: 212, price: 200}}
+  - {item: 7454, count: 1, from: [], shop: {map: prontera, x: 156, y: 212, price: 525}}
+  source: re/merchants/shops.txt:186
+- when: {quest: 7276}
+  do: talk
+  npc: {map: mal_in02, x: 76, y: 63}
+  nearest_town: malangdo
+  needs_room: {slots: 1, weight: 10}
+  answers:
+  - {zh: 要給你們的新菜單。, en: New menu for you.}
+  - {zh: 搔他的下巴。, en: Tickling under the chin.}
+  - {zh: 什麼？, en: "What?"}
+  next: {order: 99}
+  source: quests_malangdo.txt:3746-3815

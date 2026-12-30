@@ -1,0 +1,74 @@
+# 地下監獄 C 區（16.1，每日）：清理一堆垃圾，每堆約五分之一的機會算數，清過的會消失半分鐘以上，就換下一堆。
+# 第一次接（5431）是「地下監獄巡視」順便接到的，之後每天是 5434。
+name: 囚犯 C 區的打掃
+chapter: EP16.1 七王
+kind: daily
+levels: [140, 275]
+script: npc/re/quests/quests_16_1.txt
+quest_ids: [5431, 5434, 5432, 5435]
+after: 地下監獄巡視
+again: 5433
+exp: [700000, 500000]
+reward: [{item: 6919, count: 4}]
+steps:
+- when: {quest_any: [5432, 5435]}
+  do: talk
+  npc: {name: 犯人 265CM154, map: prt_prison, x: 265, y: 154, on_foot_from: [prt_prison]}
+  nearest_town: prt_prison
+  needs_room: {slots: 1, weight: 40}
+  next: {no_quest: true}
+  source: quests_16_1.txt:17516-17670
+- when: {quest_any: [5431, 5434]}
+  do: talk
+  npc: {name: Rubbish heap, map: prt_prison, x: 252, y: 132, on_foot_from: [prt_prison]}
+  nearest_town: prt_prison
+  in_turn: true
+  retry: 60
+  also:
+  - {map: prt_prison, x: 232, y: 137}
+  - {map: prt_prison, x: 235, y: 107}
+  - {map: prt_prison, x: 212, y: 107}
+  - {map: prt_prison, x: 198, y: 87}
+  - {map: prt_prison, x: 218, y: 75}
+  - {map: prt_prison, x: 232, y: 83}
+  - {map: prt_prison, x: 231, y: 55}
+  - {map: prt_prison, x: 207, y: 50}
+  - {map: prt_prison, x: 220, y: 19}
+  - {map: prt_prison, x: 168, y: 31}
+  - {map: prt_prison, x: 160, y: 70}
+  - {map: prt_prison, x: 156, y: 87}
+  - {map: prt_prison, x: 140, y: 93}
+  - {map: prt_prison, x: 113, y: 98}
+  - {map: prt_prison, x: 112, y: 79}
+  - {map: prt_prison, x: 91, y: 101}
+  - {map: prt_prison, x: 135, y: 127}
+  - {map: prt_prison, x: 200, y: 133}
+  - {map: prt_prison, x: 188, y: 186}
+  - {map: prt_prison, x: 181, y: 230}
+  - {map: prt_prison, x: 171, y: 247}
+  - {map: prt_prison, x: 118, y: 247}
+  - {map: prt_prison, x: 220, y: 255}
+  - {map: prt_prison, x: 251, y: 259}
+  - {map: prt_prison, x: 243, y: 239}
+  - {map: prt_prison, x: 276, y: 195}
+  - {map: prt_prison, x: 238, y: 165}
+  - {map: prt_prison, x: 67, y: 149}
+  - {map: prt_prison, x: 122, y: 42}
+  answers:
+  - {zh: 清理。, en: Clean them.}
+  next: {quest_any: [5432, 5435]}
+  source: quests_16_1.txt:17671-17711
+# 冷卻時間過了以後，第一次說話只會把它消掉，再說一次才接得到。
+- when: {quest: 5433, timer: over}
+  do: talk
+  npc: {name: 犯人 265CM154, map: prt_prison, x: 265, y: 154, on_foot_from: [prt_prison]}
+  nearest_town: prt_prison
+  source: quests_16_1.txt:17516-17670
+- when: {no_quest: true}
+  do: talk
+  npc: {name: 犯人 265CM154, map: prt_prison, x: 265, y: 154, on_foot_from: [prt_prison]}
+  nearest_town: prt_prison
+  answers:
+  - {zh: 出發吧！, en: "Let's go!"}
+  next: {quest: 5434}
+  source: quests_16_1.txt:17516-17670

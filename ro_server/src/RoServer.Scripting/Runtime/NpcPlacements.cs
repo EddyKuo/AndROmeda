@@ -7,6 +7,7 @@
 //    the same without the discount; NPCTYPE_MARKETSHOP: ",<id>:<price>:<qty>" items, qty below -1 is unlimited; floating
 //    shops with w1 "-")
 //  - src/map/npc.cpp:4435-4445 npc_parse_script (the OnTouch span), 4525-4640 npc_parse_duplicate
+//  - src/map/npc.cpp:3957-3979, 4479-4501 the <state> in w2, 4653-4656 a duplicate has the state of its source
 //
 // Differences on purpose:
 // - Mob sprite names (mobdb_search_aegisname) and shop items (item_db) are resolved by the caller,
@@ -16,6 +17,7 @@
 // - The marketshop duplicate-item check of npc_parse_shop compares with the cost item id (0 here), so it never
 //   matches in rathena; repeated items are kept as separate entries here too.
 using System.Text;
+using RoServer.GameApi;
 using RoServer.Scripting.Rathena;
 
 namespace RoServer.Scripting.Runtime;
@@ -43,6 +45,8 @@ public sealed record NpcPlacement
     public int WarpX { get; init; }
     public int WarpY { get; init; }
     public bool TriggerOnHidden { get; init; }
+    /// <summary>How it stands there at first: script(DISABLED), script(HIDDEN), script(CLOAKED), the same for warps.</summary>
+    public NpcView State { get; init; } = NpcView.Enable;
     /// <summary>Shop items with the price as written (-1 means item_db's buy price).</summary>
     public IReadOnlyList<(int ItemId, int Price)> ShopItems { get; init; } = [];
     public bool Discount { get; init; }
@@ -107,8 +111,22 @@ public static class NpcPlacements
     private static NpcPlacement Base(NpcDefinition d, NpcPlacementKind kind) => new()
     {
         Definition = d, Kind = kind, Map = d.Map ?? FloatingMap, X = d.X, Y = d.Y, Dir = d.Dir,
-        Name = Encoding.Latin1.GetBytes(d.Name), ExName = d.ExName,
+        Name = Encoding.Latin1.GetBytes(d.Name), ExName = d.ExName, State = StateOf(d.Kind == NpcKind.Duplicate ? d.Source ?? d : d),
     };
+
+    /// <summary>The state in w2; without one, or with a word that rathena warns of, it is there for all.</summary>
+    internal static NpcView StateOf(NpcDefinition d)
+    {
+        var open = d.W2.IndexOf('(');
+        if (d.Kind is not (NpcKind.Script or NpcKind.Warp) || open < 0 || !d.W2.EndsWith(')')) return NpcView.Enable;
+        return d.W2[(open + 1)..^1].ToUpperInvariant() switch
+        {
+            "DISABLED" => NpcView.Disable,
+            "HIDDEN" => NpcView.HideOn,
+            "CLOAKED" => NpcView.CloakOn,
+            _ => NpcView.Enable,
+        };
+    }
 
     /// <summary>npc_parse_warp / the NPCTYPE_WARP part of npc_parse_duplicate.</summary>
     private static NpcPlacement? Warp(NpcDefinition d, NpcDefinition? src, Action<string> log)

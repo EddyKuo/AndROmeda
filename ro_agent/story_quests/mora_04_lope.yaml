@@ -1,0 +1,102 @@
+# 娟娟和愷愷，Base 100，100 萬／200 萬經驗和 10 個穆拉村硬幣，只能做一次。全部是走路和說話。
+# 中間要拿 30 個「愷愷之線索」（6383）。只有迷霧森林副本裡的惡魔啄木鳥會掉，不能交易也不能存倉，所以身上有 30 個才開始做。
+# 佳佳說要跟你要線索時不能給他：他會收走 5 個，什麼都不說。
+# 每一段在任務視窗裡有自己的編號（1109 到 1117），看視窗就知道做到哪裡。
+chapter: 穆拉
+name: 娟娟和愷愷
+opens: 村落騎士團團長的工作，100 萬／100 萬經驗
+after: 迷霧森林的守護者
+levels: [100, 275]
+script: npc/re/quests/quests_mora.txt
+quest_ids: [1109, 1110, 1111, 1112, 1113, 1114, 1115, 1116, 1117]
+exp: [1000000, 2000000]
+needs: {6383: 30}
+never_sell: [6383, 6384]
+reward: [{item: 6380, count: 10}]
+finished:
+- {zh: 我不會忘記你的幫忙, en: "I won't forget your help."}
+steps:
+- when: {quest: 1117}
+  do: talk
+  npc: &friend {map: mora, x: 115, y: 68}
+  nearest_town: mora
+  needs_room: &room {slots: 1, weight: 50}
+  gives: [{item: 6380, count: 10}]
+  next: {order: 99}
+  source: quests_mora.txt:2220-2240
+- when: {quest: 1116}
+  do: talk
+  npc: &euridi {map: mora, x: 117, y: 66}
+  nearest_town: mora
+  answers:
+  - {zh: 告訴她他已經死了。, en: Tell her he is dead.}
+  next: {quest: 1117}
+  source: quests_mora.txt:2111-2140
+# 第一次走近愷愷，他就叫起來、跑掉，兩秒後又回來。第二次要點他，不能再踩到他身邊兩格
+- when: {quest: 1115, order: 1}
+  do: talk
+  npc: &lope {map: bif_fild01, x: 132, y: 338}
+  stand: [136, 338]
+  nearest_town: bif_fild01
+  fight_back: true
+  retry: 6
+  answers: &talk
+  - {zh: 跟她說話。, en: Talk to him.}
+  next: {quest: 1116}
+  source: quests_mora.txt:2396-2467
+- when: {quest: 1115}
+  do: talk
+  npc: {map: bif_fild01, x: 132, y: 338, touch: true}
+  nearest_town: bif_fild01
+  fight_back: true
+  answers: *talk
+  next: {order: 1}
+  source: quests_mora.txt:2485-2510
+- when: {quest: 1114}
+  do: talk
+  npc: *friend
+  nearest_town: mora
+  next: {quest: 1115}
+  source: quests_mora.txt:2187-2205
+- when: {quest: 1113}
+  do: talk
+  npc: &pitt {map: mora, x: 65, y: 145}
+  nearest_town: mora
+  needs_room: *room
+  next: {quest: 1114}
+  source: quests_mora.txt:2324-2379
+- when: {quest: 1112}
+  do: talk
+  npc: *euridi
+  nearest_town: mora
+  next: {quest: 1113}
+  source: quests_mora.txt:2052-2094
+- when: {quest: 1111, has: {6383: 30}}
+  do: talk
+  npc: *pitt
+  nearest_town: mora
+  answers:
+  - {zh: 不給他。, en: "Don't give it to him."}
+  next: {quest: 1112}
+  source: quests_mora.txt:2283-2317
+- when: {quest: 1110}
+  do: talk
+  npc: *euridi
+  nearest_town: mora
+  next: {quest: 1111}
+  source: quests_mora.txt:2025-2046
+- when: {quest: 1109}
+  do: talk
+  npc: *pitt
+  nearest_town: mora
+  next: {quest: 1110}
+  source: quests_mora.txt:2257-2276
+- when: {no_quest: true}
+  do: talk
+  npc: *euridi
+  nearest_town: mora
+  answers:
+  - {zh: 不，我沒看到。, en: "No, I didn't."}
+  - {zh: 我來幫你！, en: "I'll help you!"}
+  next: {quest: 1109}
+  source: quests_mora.txt:1962-2017

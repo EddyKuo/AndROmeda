@@ -84,11 +84,15 @@ def _is_off(node: Node) -> bool:
 def write_out_switch(config: Map) -> None:
     """``exp_quests: true`` as ``exp_quests: {enabled: true}``, so that the numbers of the file below stay.
     Any other word too: then the player is told that it has to be true or false."""
-    for name in ("exp_quests", "eden_quests"):
+    for name in ("exp_quests", "eden_quests", "story_quests"):
         entry = config.entries.get(name)
         if entry is not None and isinstance(entry.value, Scalar):
             at = entry.value.at
             entry.value = Map({"enabled": Entry(at, entry.value, "enabled")}, at)
+    stories = chapter(config, "story_quests")
+    if (named := stories.entries.get("chapters")) is not None and "enabled" not in stories.entries:
+        # Whoever says which ones wants them done.
+        stories.entries["enabled"] = Entry(named.at, Scalar(True, named.at), "enabled")
 
 
 def write_out_kill_steal(config: Map) -> None:

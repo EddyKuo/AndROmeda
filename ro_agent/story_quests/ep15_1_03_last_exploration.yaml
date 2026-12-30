@@ -1,0 +1,74 @@
+# 夢幻祕境的第三段：利安嘴饞，替他弄一份「漢堡排」，他才肯說「最後的勘查」。說完會給研究洞和實驗洞的出入許可。
+# 肉和香蕉商店有賣。穆拉柑橘（11520）只有巨型蜘蛛（2132）會掉 5%，彩虹橋平原兩張圖各 5 隻；伊甸園市集的攤位一個 50,000 Zeny，
+# 只有星期五到日才開，agent 還不會去買。
+name: 利安的最後一次勘查
+chapter: EP15.1 夢幻祕境
+after: 考古隊的第一份工作
+levels: [140, 275]
+script: npc/re/quests/quests_15_1.txt
+quest_ids: [7623, 7624, 7625, 7626, 7627]
+exp: [0, 0]
+reward: []
+opens: 研究洞（verus02）和實驗洞（verus01）的出入許可，利安、洛伊特、奧蘭斯的每日任務
+never_sell: [11519, 11520]
+steps:
+- when: {quest: 7623}
+  do: talk
+  npc: &ian {map: verus04, x: 144, y: 193}      # 利安 亞奈德
+  nearest_town: ver_tunn
+  needs_room: &room {slots: 3, weight: 240}
+  answers: []
+  next: {quest: 7624}
+  source: quests_15_1.txt:1407-1439
+- when: {quest: 7624}
+  do: talk
+  npc: &luke {map: verus03, x: 107, y: 177}     # 路克 拉菲斯
+  nearest_town: verus03
+  needs_room: *room
+  fight_back: true
+  answers: []
+  next: {quest: 7625}
+  source: quests_15_1.txt:3611-3640
+- when: {quest: 7625, has: {517: 2, 513: 1, 11520: 1}}
+  do: talk
+  npc: *luke
+  nearest_town: verus03
+  needs_room: *room
+  fight_back: true
+  answers: []
+  next: {quest: 7626}
+  source: quests_15_1.txt:3641-3672
+- when: {quest: 7625}
+  do: gather
+  items:
+  - item: 11520                                   # 穆拉柑橘
+    count: 1
+    from:
+    - {monster: 2132, map: bif_fild01, chance_pct: 5, few: true, fly: true}
+    - {monster: 2132, map: bif_fild02, chance_pct: 5, few: true, fly: true}
+  - {item: 517, count: 2, from: [], shop: {map: prontera, x: 64, y: 125}}    # 肉
+  - {item: 513, count: 1, from: [], shop: {map: prontera, x: 104, y: 49}}    # 香蕉
+  source: quests_15_1.txt:3641-3646
+- when: {quest: 7626}
+  do: talk
+  npc: *ian
+  nearest_town: ver_tunn
+  needs_room: *room
+  answers:
+  - {zh: 試試包在外面的葉子。, en: "Try the leaves that are wrapped around the outside."}
+  - {zh: 想知道最後的勘查, en: "To know about the Last Exploration"}
+  next: {quest: 7627}
+  source: quests_15_1.txt:1451-1521
+# 要聊兩次，第二次才給 7641 和 7642。
+- when: {quest: 7627}
+  do: talk
+  npc: *ian
+  nearest_town: ver_tunn
+  needs_room: *room
+  answers:
+  - {zh: 交談, en: Converse}
+  - {zh: 那最後的勘查呢！, en: "What about the Last Exploration!"}
+  - {zh: 我沒得選了。, en: "I have no choice."}
+  retry: 3
+  next: {quest: 7642}
+  source: quests_15_1.txt:1522-1591

@@ -65,8 +65,9 @@ LEFT_HAND = 32
 # EFST_NOEQUIPWEAPON, SHIELD, ARMOR and HELM (rathena status.hpp): a monster has taken it off, and for a while the
 # server lets nothing be put on there.
 STRIPPED = {50: RIGHT_HAND, 51: LEFT_HAND, 52: 16, 53: 256}
-# With less there is no trip to town for wings (town.why_go.out_of_wings), so all but so many may be used up.
-MONEY_FOR_WINGS, FEW_WINGS = 35_000, 5
+# With less than ``boss_wings_zeny`` there is no trip to town for wings (town.why_go.out_of_wings), so all but so many
+# may be used up.
+FEW_WINGS = 5
 
 
 @dataclass(frozen=True, slots=True)
@@ -131,6 +132,11 @@ class Situation:
     stand_off: int = 0
     # On a way full of monsters nothing is kept of the SP: each fight that takes long brings the next one.
     all_sp: bool = False
+    # In a private instance they stand in packs, and nobody flies off: what the settings keep of the SP is for the
+    # skills that hit a whole pack.
+    packs: bool = False
+    # The time is short and the potions are many: a shooter shoots on, whoever is beside it.
+    stands: bool = False
     # The quest that is done now (job_quest/choice.py).
     quest: JobQuest | None = None
     # Answers of this moment that take long to find: asked for each thing that lies there, more than once.
@@ -190,7 +196,8 @@ class Situation:
     @property
     def wings_kept(self) -> int:
         """Those of the settings; beside the foe of a quest without the money for more, only a few."""
-        kept, poor = self.config.teleport_search.keep_wings, (self.me.zeny or 0) < MONEY_FOR_WINGS
+        kept = self.config.teleport_search.keep_wings
+        poor = (self.me.zeny or 0) < self.config.job_quests.boss_wings_zeny
         return min(kept, FEW_WINGS) if poor and self.memory.quest.foe is not None else kept
 
     @property

@@ -1,0 +1,55 @@
+# 廢棄研究所，發任務的在貓酒館（pub_cat，從艾音布羅克 302,331 的傳點走進去）：安蘇莉亞管一樓（Base 215），
+# 傑貝娜管二樓（Base 230）。一天一次。數字讀自 npc/re/quests/quests_dungeons_200.txt 和 db/re/quest_db.yml。
+# 第一次找安蘇莉亞會先聊一段，選項也寫在下面。沒有列「維爾納的痕跡」（16535）：那個要在地上找東西，不是打怪。
+family: amicitia
+name: 廢棄研究所的委託：
+script: npc/re/quests/quests_dungeons_200.txt
+way_min: 8
+town: einbroch
+each:
+- map: amicitia1
+  npc: [pub_cat, 86, 33]
+  level: 215
+  quest: 16531
+  again: 16530
+  count: {20924: 15, 20926: 15}
+  exp: [17726670, 12408690]
+  answers:
+  - {zh: 先聽聽是怎麼回事……, en: "Listen to what's going on..."}
+  - {zh: 幫助, en: Help}
+  - {zh: 我一個人比較自在, en: "I'm comfortable alone"}
+  - {zh: 狩獵, en: Hunt}
+  - {zh: 大地與火焰, en: Earth and Fire}
+- map: amicitia1
+  npc: [pub_cat, 86, 33]
+  level: 215
+  quest: 16533
+  again: 16532
+  count: {20925: 15, 20927: 15}
+  exp: [17724090, 12406890]
+  answers:
+  - {zh: 先聽聽是怎麼回事……, en: "Listen to what's going on..."}
+  - {zh: 幫助, en: Help}
+  - {zh: 我一個人比較自在, en: "I'm comfortable alone"}
+  - {zh: 狩獵, en: Hunt}
+  - {zh: 水與風, en: Water and Wind}
+- map: amicitia2
+  npc: [pub_cat, 89, 32]
+  level: 230
+  quest: 16537
+  again: 16536
+  count: {20922: 15, 20923: 15}
+  exp: [37253672, 26077570]
+  answers:
+  - {zh: 模仿與真實, en: Imitation and Real}
+  - {zh: 幫忙狩獵, en: Help hunting}
+- map: amicitia2
+  npc: [pub_cat, 89, 32]
+  level: 230
+  quest: 16539
+  again: 16538
+  count: {20920: 15, 20921: 15}
+  exp: [37325968, 26128177]
+  answers:
+  - {zh: 自然的變化, en: Natural change}
+  - {zh: 幫忙狩獵, en: Help hunting}

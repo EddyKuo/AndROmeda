@@ -1,0 +1,225 @@
+# 吳哈里和關在牢裡的哥哥吳虎路，Base 120：10 萬 Base 經驗和 1 個神秘紫箱，全部是走路和說話。接在後面的「吳哈里的研究材料」另有 30 萬和 5 枚硬幣。
+# 牢房在宮殿裡，沒有傳點通進去，要請門口的守衛帶（rules/gates.py 的 DOORS）；替國王做過事（新王柯杜威）他才放行。
+# 每一段在任務視窗裡都有自己的編號，看視窗就知道做到哪裡。
+chapter: 埃克拉珠
+name: 吳哈里和吳虎路
+after: 新王柯杜威
+opens: 吳哈里的研究材料
+levels: [120, 275]
+script: npc/re/quests/quests_eclage.txt
+quest_ids: [14118, 14119, 14120, 14121, 14122, 14123, 14125, 14126, 14127, 14128, 14131, 14133, 14134, 14135, 14136, 14137, 14138, 14139, 14140, 14141]
+exp: [100000, 0]
+reward: [{item: 617, count: 1}]
+never_sell: [6546, 6547, 6548]
+done: {quest: 14141}
+steps:
+- when: {quest: 14140}
+  do: talk
+  npc: &hari {name: 吳哈里, map: eclage, x: 282, y: 255}
+  nearest_town: eclage
+  needs_room: &room {slots: 1, weight: 210}
+  next: {quest: 14141}
+  source: quests_eclage.txt:3146-3203
+- when: {quest: 14139}
+  do: talk
+  npc: &huru {name: 吳虎路, map: ecl_in02, x: 149, y: 117, warps: 4}
+  nearest_town: eclage
+  needs_room: *room
+  answers:
+  - {zh: 我在原野上看到一具守護精靈的屍體。, en: I saw a dead corpse of a Laphine in the field.}
+  - {zh: 你是一時氣憤殺了他嗎？, en: "Did you murder him out of anger?"}
+  next: {quest: 14140}
+  source: quests_eclage.txt:3450-3528
+- when: {quest: 14138, has: {6548: 1}}
+  do: talk
+  npc: &daughter {name: 稚娜妮, map: ecl_fild01, x: 70, y: 285}
+  nearest_town: ecl_fild01
+  fight_back: true
+  well_pct: 80
+  needs_room: *room
+  takes: [{item: 6548, count: 1}]
+  gives: [{item: 617, count: 1}]
+  next: {quest: 14139}
+  source: quests_eclage.txt:3936-3990
+- when: {quest: 14138}  # 碎片弄丟了，屍體那裡再撿一次
+  do: talk
+  npc: &corpse {map: ecl_fild01, x: 269, y: 165}
+  nearest_town: ecl_fild01
+  fight_back: true
+  well_pct: 80
+  needs_room: *room
+  gives: [{item: 6548, count: 1}]
+  next: {has: {6548: 1}}
+  source: quests_eclage.txt:4055-4062
+- when: {quest: 14137}
+  do: talk
+  npc: *corpse
+  nearest_town: ecl_fild01
+  fight_back: true
+  well_pct: 80
+  needs_room: *room
+  gives: [{item: 6548, count: 1}]
+  next: {quest: 14138}
+  source: quests_eclage.txt:4038-4054
+- when: {quest: 14136}
+  do: talk
+  npc: *daughter
+  nearest_town: ecl_fild01
+  fight_back: true
+  well_pct: 80
+  needs_room: *room
+  answers:
+  - {zh: 你知道「道」嗎？, en: "Do you know the way?"}
+  - {zh: 好，我聽聽看。, en: "Sure, I'll hear you out."}
+  - {zh: 你有去問過官方嗎？, en: "Did you try asking the authorities?"}
+  - {zh: 他長什麼樣子？, en: "What's he look like?"}
+  - {zh: 我也在找他！, en: "I'm looking for him too!"}
+  next: {quest: 14137}
+  source: quests_eclage.txt:3864-3931
+- when: {quest: 14135}
+  do: talk
+  npc: {name: 彭拜, map: eclage, x: 126, y: 151}
+  nearest_town: eclage
+  needs_room: *room
+  answers:
+  - {zh: 是高娣叫我來的……, en: I was sent by Goatie...}
+  - {zh: 屍體？, en: "A corpse?"}
+  next: {quest: 14136}
+  source: quests_eclage.txt:3777-3856
+- when: {quest: 14134}
+  do: talk
+  npc: &goatie {name: 高娣, map: eclage, x: 163, y: 228}
+  nearest_town: eclage
+  needs_room: *room
+  answers:
+  - {zh: 我想問跟吳虎路合作的那位高等守護精靈的事。, en: I want to hear about the high-level Laphine who Wuhuru was working with.}
+  - {zh: 你還記得其他事嗎？, en: "Do you remember anything else?"}
+  next: {quest: 14135}
+  source: quests_eclage.txt:3621-3651
+- when: {quest: 14133}
+  do: talk
+  npc: &svery {name: 史貝利, map: eclage, x: 170, y: 195}
+  nearest_town: eclage
+  needs_room: *room
+  answers:
+  - {zh: 那位高等守護精靈是誰？, en: "Who's the high-level Laphine?"}
+  next: {quest: 14134}
+  source: quests_eclage.txt:3749-3766
+- when: {quest: 14131, timer: running}
+  do: wait
+  how: 吳哈里要 5 分鐘才看得完那本研究書
+- when: {quest: 14131}
+  do: talk
+  npc: *hari
+  nearest_town: eclage
+  needs_room: *room
+  answers:
+  - {zh: 你哥哥的體格變成……, en: "Your brother's physique was..."}
+  - {zh: 要我去找那位守護精靈嗎？, en: "Shall I look for that Laphine?"}
+  next: {quest: 14133}
+  source: quests_eclage.txt:3041-3119
+- when: {quest: 14128, has: {6547: 1}}
+  do: talk
+  npc: *hari
+  nearest_town: eclage
+  needs_room: *room
+  answers:
+  - {zh: 他們要我把這個交給你。, en: They told me to give this to you.}
+  takes: [{item: 6547, count: 1}]
+  next: {quest: 14131}
+  source: quests_eclage.txt:3001-3026
+- when: {quest: 14128}  # 書弄丟了
+  do: talk
+  npc: *svery
+  nearest_town: eclage
+  needs_room: *room
+  gives: [{item: 6547, count: 1}]
+  next: {has: {6547: 1}}
+  source: quests_eclage.txt:3727-3748
+- when: {quest: 14127}
+  do: talk
+  npc: *svery
+  nearest_town: eclage
+  needs_room: *room
+  answers:
+  - {zh: 我想問吳虎路拿著的那張紙。, en: I was wondering about the paper that Wuhuru was holding.}
+  - {zh: 吳哈里拜託我幫忙。, en: Wuhari asked me a favor.}
+  gives: [{item: 6547, count: 1}]
+  next: {quest: 14128}
+  source: quests_eclage.txt:3665-3726
+- when: {quest: 14126}
+  do: talk
+  npc: *goatie
+  nearest_town: eclage
+  needs_room: *room
+  answers:
+  - {zh: 我跟馬西奧談過之後過來的……, en: I came after talking with Masione...}
+  - {zh: 我想問問吳虎路的事。, en: I wanted to ask you about Wuhuru.}
+  - {zh: 那張紙是什麼？, en: "What was the piece of paper?"}
+  next: {quest: 14127}
+  source: quests_eclage.txt:3582-3620
+- when: {quest: 14125}
+  do: talk
+  npc: {name: 馬西奧, map: eclage, x: 200, y: 272}
+  nearest_town: eclage
+  needs_room: *room
+  answers:
+  - {zh: 那個，關於吳虎路……, en: "Um, about Wuhuru..."}
+  next: {quest: 14126}
+  source: quests_eclage.txt:3535-3577
+- when: {quest: 14123}
+  do: talk
+  npc: *hari
+  nearest_town: eclage
+  needs_room: *room
+  answers:
+  - {zh: 你有什麼不滿嗎？, en: "Do you have any complaints?"}
+  - {zh: 沒問題。, en: Sure thing.}
+  - {zh: 好吧，我可以幫你。, en: "Well, I can help you."}
+  next: {quest: 14125}
+  source: quests_eclage.txt:2893-2991
+- when: {quest: 14122}
+  do: talk
+  npc: *huru
+  nearest_town: eclage
+  needs_room: *room
+  next: {quest: 14123}
+  source: quests_eclage.txt:3370-3440
+- when: {quest: 14121, has: {6546: 1}}
+  do: talk
+  npc: *huru
+  nearest_town: eclage
+  needs_room: *room
+  takes: [{item: 6546, count: 1}]
+  next: {quest: 14122}
+  source: quests_eclage.txt:3335-3369
+- when: {quest: 14121}  # 信弄丟了，吳哈里再寫一封
+  do: talk
+  npc: *hari
+  nearest_town: eclage
+  needs_room: *room
+  answers:
+  - {zh: 我把信弄丟了。, en: I lost the letter.}
+  gives: [{item: 6546, count: 1}]
+  next: {has: {6546: 1}}
+  source: quests_eclage.txt:2869-2892
+- when: {quest_any: [14118, 14119, 14120]}
+  do: talk
+  npc: *huru
+  nearest_town: eclage
+  needs_room: *room
+  retry: 5
+  next: {quest: 14121}
+  source: quests_eclage.txt:3258-3334
+- when: {no_quest: true}
+  do: talk
+  npc: *hari
+  nearest_town: eclage
+  needs_room: *room
+  answers:
+  - {zh: 當然有！, en: "Of course!"}
+  - {zh: 好啊。, en: Sure.}
+  - {zh: 我想幫你。, en: I wanted to help you.}
+  gives: [{item: 6546, count: 1}]
+  next: {quest: 14118}
+  source: quests_eclage.txt:2742-2867

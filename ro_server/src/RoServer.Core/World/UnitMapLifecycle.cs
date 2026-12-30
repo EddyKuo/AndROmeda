@@ -114,7 +114,7 @@ public sealed class UnitMapLifecycle
                 continue;
             }
             if (MapInstance.HiddenFrom(other, p)) continue; // clif_getareachar_unit: JT_INVISIBLE and others' dynamic NPCs are not shown
-            var otherAppear = other.AppearPacket(now, false);
+            var otherAppear = other.AppearPacketFor(p, now, false);
             p.Send(otherAppear);
             Units.Disguise.SendSelfCopy(other, otherAppear); // clif_set_unit_idle / _walking: the disguise's copy to it (clif.cpp:1196-1208)
             if (other is Mob zo && zo.SizeEffect != 0) p.Send(MapInstance.SizeEffectPacket(zo)); // clif_specialeffect_single (clif.cpp:5112-5115)

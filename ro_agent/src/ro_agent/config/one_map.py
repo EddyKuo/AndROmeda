@@ -58,10 +58,13 @@ def step_of(
     """The settings' step of that name. None: it is one of the asides."""
     way_name, _, place = stage.partition(WITH)
     way = next((route for route in known if route.name == way_name), None)
-    ground = grounds.known.get(place)
-    if way is None or ground is None:
+    if way is None or place not in grounds.known:
         return None
+    return way, usual_step(grounds, way, place, aim, sold)
+
+
+def usual_step(grounds: Grounds, way: Route, place: str, aim: str, sold: set[int] | None = None) -> Step:
     # For experience the job's own route may know that map: what to hunt there and what to keep away from.
-    own = next((step for step in way.steps if step.map == ground.map), None) if aim == FOR_EXP else None
+    own = next((step for step in way.steps if step.map == place), None) if aim == FOR_EXP else None
     # There are monsters enough where the money is, and a wing costs as much as what most of them drop.
-    return way, own or replace(step_on(grounds, ground, way, sold), on_foot=aim == FOR_MONEY)
+    return own or replace(step_on(grounds, grounds.known[place], way, sold), on_foot=aim == FOR_MONEY)

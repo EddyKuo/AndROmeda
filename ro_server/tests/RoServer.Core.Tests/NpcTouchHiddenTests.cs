@@ -67,6 +67,28 @@ public sealed class NpcTouchHiddenTests
         Assert.Equal([(guard.Id, "OnTouch_")], _scripts.Events);
     }
 
+    /// <summary>script(DISABLED) (npc.cpp:4479-4501): nobody is there, and nothing happens where he would stand, before
+    /// enablenpc. script(CLOAKED) and script(HIDDEN) only hide him.</summary>
+    [Fact]
+    public void WhoBeginsDisabledIsNotThereYet()
+    {
+        Npc Add(string name, int y, NpcView state) => _env.World.AddNpc(new NpcSpawn
+        {
+            Subtype = NpcSubtype.Script, Map = "src", X = 20, Y = y, Name = System.Text.Encoding.ASCII.GetBytes(name), ExName = name,
+            Class = 456, TouchXs = 2, TouchYs = 2, HasOnTouch = true, State = state,
+        });
+        var npc = Add("later", 10, NpcView.Disable);
+        Assert.Equal((true, UnitOption.OptionHide), (npc.IsInvisible, npc.Option));
+        Assert.Equal((false, UnitOption.OptionCloak), (Add("cloaked", 60, NpcView.CloakOn).IsInvisible, Add("cloaked2", 60, NpcView.CloakOn).Option));
+        Assert.Equal((false, UnitOption.OptionHide), (Add("hidden", 60, NpcView.HideOn).IsInvisible, Add("hidden2", 60, NpcView.HideOn).Option));
+        _env.Pump();
+        Walk(20, 10);
+        Assert.Empty(_scripts.Events);
+        IGameApi api = new GameApiFacade(_env.World, new DialogPackets(_env.World));
+        _env.Run(_env.Src, () => Assert.True(api.Npc.SetView(new CallContext(Caller.System), npc.Id, NpcView.Enable, 0).Ok));
+        Assert.Equal((false, 0), (npc.IsInvisible, npc.Option));
+    }
+
     /// <summary>npc_enable_target (src/map/npc.cpp:1099-1114) looks for players in the area whether the NPC is ever drawn or
     /// not. The exam of the dancers (npc/jobs/2-2/dancer.txt) is made of such areas, all of class -1.</summary>
     [Theory]

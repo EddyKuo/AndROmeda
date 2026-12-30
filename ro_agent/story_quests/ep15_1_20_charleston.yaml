@@ -1,0 +1,118 @@
+# 查理斯頓的危機：一個人就能過的副本，每天 04:00 可以再進一次，第一次的獎勵在這裡領。
+# 進去以後是一條直線：四段走道各打一台盡頭的保全機器人，下一道門才開；修好二號之後打 40 多隻機器人，再打頭目查理斯頓３
+# （3124，等級 145，HP 2,367 萬）。副本只給第一次進去的人一次機會：倒下回到存檔點就進不來了，要等隔天（CharlestonCrisis.txt:141-156）。
+# 腳本 130 級就能進。這裡寫 170，因為頭目要一個人打完（推論：每秒打一萬也要 40 分鐘，沒有用一般的角色試過）。
+name: 查理斯頓的危機
+chapter: EP15.1 夢幻祕境
+after: 加入亞奈德考古隊
+levels: [170, 275]
+script: npc/re/instances/CharlestonCrisis.txt
+quest_ids: [13184]
+exp: [1500000, 500000]
+reward: [{item: 6752, count: 3}]
+never_sell: [6213, 6752]
+steps:
+- when: {no_quest: true, order: 1}
+  do: talk
+  npc: &charleston {map: verus04, x: 75, y: 114}  # 查理斯頓
+  nearest_town: ver_tunn
+  answers: []
+  next: {no_quest: true, order: 99}
+  source: CharlestonCrisis.txt:17-114
+- when: {quest: 13184, map: 1@mcd}
+  do: trial
+  trial_data:
+    kind: tour
+    map: 1@mcd
+    start: [127, 282]
+    kills: [3127]
+    acts:
+    - {text: 走到查理斯頓１前面, treads: [127, 280], near: 1}
+    - {text: 打第一段走道盡頭的保全機器人, round: [[67, 236], [24, 275]], room: [8, 234, 147, 291]}
+    - {text: 走進第一道門, treads: [44, 211], back: [44, 216], near: 2, until: {at: [41, 200, 3]}, wait_s: 6, carries: [41, 200]}
+    - {text: 打第二段走道盡頭的保全機器人, round: [[33, 130], [33, 59]], room: [20, 48, 35, 207]}
+    - {text: 走進第二道門, treads: [58, 72], back: [53, 72], near: 2, until: {at: [65, 66, 3]}, wait_s: 6, carries: [65, 66]}
+    - {text: 打第三段走道盡頭的保全機器人, round: [[150, 28], [239, 30]], room: [68, 7, 253, 40]}
+    - {text: 走進第三道門, treads: [104, 50], back: [99, 47], near: 2, until: {at: [115, 50, 3]}, wait_s: 6, carries: [115, 50]}
+    - {text: 打第四段走道盡頭的保全機器人, round: [[204, 74], [281, 183]], room: [224, 46, 295, 215]}
+    - {text: 走進第四道門, treads: [218, 211], back: [222, 207], near: 2, until: {at: [210, 217, 3]}, wait_s: 6, carries: [210, 217]}
+    - {text: 走進第五道門, treads: [211, 195], back: [211, 200], near: 2, until: {at: [211, 180, 3]}, wait_s: 6, carries: [211, 180]}
+    - {text: 走進總控制室, treads: &in_door [141, 199], back: [136, 203], near: 1, until: &inside {at: [141, 207, 3]}, wait_s: 6, carries: [141, 207]}
+    - text: 走到貝博士前面
+      treads: [118, 212]
+      room: [118, 205, 173, 224]
+      near: 0
+    - {text: 和查理斯頓１說話, speaks: [[121, 217]]}
+    - {text: 離開總控制室, treads: &out_door [142, 203], back: [142, 208], near: 1, until: &outside {at: [136, 198, 3]}, wait_s: 6, carries: [136, 200]}
+    - {text: 打倒三台重裝機器人, kills: [3126], round: [[183, 192], [210, 181], [130, 124], [84, 226]], room: [150, 54, 223, 202]}
+    - {text: 回總控制室, treads: *in_door, back: [136, 203], near: 1, until: *inside, wait_s: 6, carries: [141, 207]}
+    - {text: 問查理斯頓１接下來怎麼做, speaks: [[122, 217]]}
+    - {text: 離開總控制室, treads: *out_door, back: [142, 208], near: 1, until: *outside, wait_s: 6, carries: [136, 200]}
+    - {text: 啟動第一台備用發電機, treads: [172, 196], near: 0}
+    - {text: 啟動第二台備用發電機, treads: [126, 83], near: 1}
+    - {text: 啟動第三台備用發電機, treads: [86, 229], near: 0}
+    - {text: 回總控制室, treads: *in_door, back: [136, 203], near: 1, until: *inside, wait_s: 6, carries: [141, 207]}
+    - {text: 告訴查理斯頓１發電機好了, speaks: [[123, 217]], until: {out: [[141, 214]]}}
+    - {text: 和查理斯頓２說話, speaks: [[141, 214]]}
+    - text: 打退衝進來的機器人
+      kills: [3126, 3127, 3128]
+      round: [[144, 212], [138, 206], [150, 218]]
+      comes_s: 25
+      wait_s: 45
+      until: {out: [[143, 217]]}
+    - {text: 再和查理斯頓２說話, speaks: [[141, 214]], until: {gone: [[141, 214]]}}
+    - {text: 離開總控制室, treads: *out_door, back: [142, 208], near: 1, until: *outside, wait_s: 6, carries: [136, 200]}
+    - {text: 走到核心室門口, treads: [127, 128], near: 1}
+    # 她們先吵 80 秒，之後才收炸藥粉。早說的話只會被打發走，所以隔一陣子問一次。
+    - {text: 把炸藥粉交給查理斯頓１, speaks: [[132, 129]], until: {gone: [[132, 129]]}, wait_s: 26}
+    - {text: 走進核心室, treads: [130, 127], back: [130, 122], near: 1, until: {at: [129, 143, 3]}, wait_s: 6, carries: [129, 143]}
+    - {text: 和查理斯頓１說話, speaks: [[132, 148]], silent: true, room: [121, 134, 139, 167]}
+    - {text: 打倒查理斯頓３, kills: [3124], round: [[129, 149], [123, 156], [136, 141]], comes_s: 100}
+    # 頭目倒下 10 秒後二號才出來，點她一下，再聽 90 秒。
+    - {text: 等查理斯頓２過來, speaks: [[127, 148]], silent: true, comes_s: 30, until: {after_s: 95}, wait_s: 95}
+    - {text: 和查理斯頓２說話, speaks: [[127, 148]], until: {gone: [[127, 148]]}, wait_s: 20}
+    - {text: 離開核心室, treads: [130, 134], back: [130, 139], near: 1, until: {at: [130, 121, 3]}, wait_s: 6, carries: [130, 121]}
+    - {text: 回總控制室, treads: *in_door, back: [136, 203], near: 1, until: *inside, wait_s: 6, carries: [141, 207]}
+    - {text: 點一下查理斯頓２, speaks: [[121, 215]], silent: true, until: {after_s: 70}, wait_s: 70}
+    - {text: 和貝博士說話, speaks: [[116, 215]], until: {after_s: 2}}
+    - {text: 再和貝博士說一次, speaks: [[116, 215]], until: {after_s: 2}}
+    - {text: 離開總控制室, treads: *out_door, back: [142, 208], near: 1, until: *outside, wait_s: 6, carries: [136, 200]}
+    - text: 請夏洛許送我回去
+      speaks: [[77, 167]]
+      answers:
+      - {zh: 我想回去。, en: "I want to go back."}
+      - {zh: 回去。, en: "Go back."}
+      until: {leaves: true}
+  answers:                                        # 走到貝博士面前他就自己開口
+  - {zh: 你是在說我嗎？, en: "Are you talking about me?"}
+  - {zh: 我可以幫忙。, en: "I can help."}
+  next: {no_quest: true, order: 1}
+  source: CharlestonCrisis.txt:231-2160
+- when: {quest: 13184, has: {6213: 1}}
+  do: instance
+  npc: {map: verus04, x: 81, y: 112}              # 機械裝置
+  nearest_town: ver_tunn
+  create:
+  - {zh: 開啟次元入口。, en: Open the dimensional portal.}
+  enter:
+  - {zh: 進入查理斯頓工廠。, en: Enter the Charleston Factory.}
+  next: {map: 1@mcd}
+  source: CharlestonCrisis.txt:123-201
+# 副本裡要交一個炸藥粉，商店沒有賣。
+- when: {quest: 13184}
+  do: gather
+  items:
+  - item: 6213
+    count: 1
+    from:
+    - {monster: 1620, map: ein_dun01, chance_pct: 3}
+  source: CharlestonCrisis.txt:998-1006
+- when: {no_quest: true, order: 0}
+  do: talk
+  npc: *charleston
+  nearest_town: ver_tunn
+  answers:
+  - {zh: 好啊。, en: Sure.}
+  - {zh: 只要還有一絲希望，我就再試一次。, en: "I'll try again if there's a sliver of hope."}
+  next: {quest: 13184}
+  source: CharlestonCrisis.txt:17-93

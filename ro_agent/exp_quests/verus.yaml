@@ -1,0 +1,33 @@
+# 夢幻祕境的每日打怪任務，清晨四點換日。總指揮路易斯在綠洲（verus04），免費傳送師送到貝魯茲隧道（ver_tunn），往右走進綠洲就到。
+# 登記成考古隊員（story_quests 的「加入亞奈德考古隊」）以後就接得到，那時已經問過 Base 140，他自己不看等級。
+# 收集核心找利安，要等劇情做到「利安的最後一次勘查」之後。啟動控制裝置只在 7615 還在任務視窗時才會掉，直接進背包。
+# 數字讀自 npc/re/quests/quests_15_1.txt 和 db/re/quest_db.yml。
+family: verus
+name: 夢幻祕境的委託：
+script: npc/re/quests/quests_15_1.txt
+way_min: 5
+after: 加入亞奈德考古隊
+npc: [verus04, 179, 165]
+town: ver_tunn
+needs_room: {slots: 3, weight: 240}
+each:
+- map: ver_eju
+  level: 140
+  until: 185
+  quest: 7611
+  again: 7612
+  count: {3154: 10}
+  exp: [1500000, 1000000]
+  answers:
+  - {zh: 關於清理隧道。, en: "About cleaning the tunnel."}
+  - {zh: 我去。, en: "I'll go."}
+- map: verus03
+  level: 140
+  until: 185
+  quest: 7613
+  again: 7614
+  count: {3155: 15, 3156: 15}
+  exp: [1500000, 1000000]
+  answers:
+  - {zh: 關於討伐魔物。, en: "About monster subjugation."}
+  - {zh: 我去。, en: "I'll go."}

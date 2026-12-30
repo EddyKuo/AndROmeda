@@ -16,7 +16,7 @@ from ro_agent.behavior.town import buying, departure, goods, potions, pushcart, 
 from ro_agent.behavior.town.pace import Pace
 from ro_agent.behavior.town.state import Trip
 from ro_agent.config.models import Supply
-from ro_agent.config.profile import LoadedProfile
+from ro_agent.config.profile import LoadedProfile, Resolved
 from ro_agent.engine.ports import PlanContext
 from ro_agent.engine.types import (
     ActionKind,
@@ -275,6 +275,17 @@ def test_a_reason_that_is_put_off_does_not_hide_the_next(monkeypatch: pytest.Mon
     assert why_go.look(s, True) is None and asked[-2:] == ["bag_full", "bag_full begun"]
 
 
+@pytest.mark.parametrize(("wild", "wings", "leaves"), [(True, 0, True), (True, 9, None), (False, 0, None)])
+def test_without_a_wing_among_stronger_monsters_nobody_waits_for_the_end_of_the_fight(
+    wild: bool, wings: int, leaves: bool | None
+) -> None:
+    bag = (stack(FLY_WING, 30, wings),) if wings else ()
+    s = situation(profile(items={"supplies": {FLY_WING: {"keep": 50, "buy_to": 50}}}), bag=bag)
+    s.memory.quest.wild = wild
+    why = [r for r in why_go._short(s, why_go.Here(on_ground=True, no_trade=None)) if r.about == str(FLY_WING)]
+    assert [r.urgent for r in why] == ([] if leaves is None else [leaves])
+
+
 def test_a_trip_for_fly_wings_only_after_a_while_and_with_the_money_for_many() -> None:
     settings = profile(
         town_service={"goods": {SHOP: {FLY_WING: 250}}}, teleport_search={"enabled": True, "use_wings": True}
@@ -395,6 +406,92 @@ def too_heavy(world: TownWorld) -> None:
     more = 420 - world.has(JELLOPY)
     world.bag[-1] = new_item(5, JELLOPY, 420)
     world.me = replace(world.me, weight=(world.me.weight or 0) + 10 * more)
+
+
+def light(
+    own: SelfState, *bag: BagItem, memory: Memory | None = None, mine: bool = False, **light_bag: Any
+) -> dict[int, Supply]:
+    """What is to be carried of the arrows and wings, by the numbers of a route or by the player's."""
+    each = {"min": 0, "keep": 1_000, "buy_to": 1_000}
+    supplies = {"箭矢": each, "水靈箭矢": each, "蒼蠅翅膀": {"min": 0, "keep": 50, "buy_to": 50}}
+    settings = profile(
+        {"supplies": supplies, "light_bag": light_bag},
+        combat={"auto_ammo": ["水靈箭矢", "箭矢"]},
+        teleport_search={"enabled": True, "use_wings": True},
+    )
+    names = {("item", name): Resolved("resolved", number, name) for name, number in ARROWS_AND_WINGS.items()}
+    settings = replace(settings, names=replace(settings.names, entries={**settings.names.entries, **names}))
+    if not mine:
+        found = {
+            "items.supplies": SourceRef("presets/maps.json", 1),
+            "config.combat": SourceRef("presets/maps.json", 1),
+        }
+        settings = replace(settings, sources=found)
+    s = situation(settings, own, memory, bag=bag)
+    s.memory.town.weights |= {1750: 1, 1754: 1, FLY_WING: 50}
+    return {item_id: supply for item_id, _, supply in goods.supplies(s) if item_id in (1750, 1754, 1773, FLY_WING)}
+
+
+ARROWS_AND_WINGS = {"箭矢": 1750, "水靈箭矢": 1754, "蒼蠅翅膀": FLY_WING}
+ELVEN_BOW, ELVEN_ARROW = 1746, 1773
+
+
+def test_little_is_taken_of_what_only_fills_a_small_bag() -> None:
+    """The owner's ranger set out with half of what he can carry, and was home again after a few minutes."""
+    ranger = me(job_id=4062, base_level=133, max_weight=32_300, ammo_item_id=ELVEN_ARROW)
+    bow, arrows = stack(ELVEN_BOW, 1, 1_500, equipped=True, category="equipment"), stack(ELVEN_ARROW, 2_000, 1)
+    found = light(ranger, bow, arrows)
+    assert found[1750].buy_to == found[1754].buy_to == 200, "never shot beside those of the bow"
+    assert found[FLY_WING].buy_to == 50, "too few of them is what sends it home, not the weight"
+    assert light(replace(ranger, max_weight=20_000), bow, arrows)[FLY_WING].buy_to == 40
+    assert found[ELVEN_ARROW].keep == 2_000, "nobody knows how many it takes"
+    # Six a minute are 338 for 45 minutes.
+    known = light(ranger, bow, arrows, memory=measured(20, 60, i1773=6))
+    assert known[ELVEN_ARROW].keep == 1_000
+    assert light(ranger, bow, arrows, mine=True)[1750].buy_to == 1_000, "the player has said so many"
+    assert light(ranger, bow, arrows, mine=True)[FLY_WING].buy_to == 50
+
+
+def test_how_little_is_for_the_player_to_say() -> None:
+    ranger = me(job_id=4062, base_level=133, max_weight=32_300, ammo_item_id=ELVEN_ARROW)
+    bow, arrows = stack(ELVEN_BOW, 1, 1_500, equipped=True, category="equipment"), stack(ELVEN_ARROW, 2_000, 1)
+    found = light(ranger, bow, arrows, own_arrows_first=1_500, other_arrows=50, fly_wings_pct=1, fly_wings_least=12)
+    assert {item_id: max(one.keep, one.buy_to) for item_id, one in found.items()} == {
+        ELVEN_ARROW: 1_500,
+        1750: 50,
+        1754: 50,
+        FLY_WING: 12,
+    }
+    known = light(ranger, bow, arrows, memory=measured(20, 60, i1773=6), own_arrows=500)
+    assert known[ELVEN_ARROW].keep == 500
+    as_ever = light(ranger, bow, arrows, enabled=False)
+    assert as_ever[1750].buy_to == 1_000 and as_ever[FLY_WING].buy_to == 50
+
+
+def test_but_all_that_is_needed() -> None:
+    ranger = me(job_id=4062, base_level=133, max_weight=32_300, ammo_item_id=1750)
+    bow = stack(ELVEN_BOW, 1, 1_500, equipped=True, category="equipment")
+    assert light(ranger, bow, stack(ELVEN_ARROW, 100, 1))[1750].buy_to == 1_000, "the bow's own are nearly gone"
+    other = replace(bow, item_id=1701)
+    assert light(ranger, other, stack(ELVEN_ARROW, 2_000, 1))[1754].buy_to == 1_000, "they belong to another bow"
+    ghosts = replace(ranger, map="ein_dun03")
+    assert light(ghosts, bow, stack(ELVEN_ARROW, 2_000, 1))[1750].buy_to == 1_000
+    assert light(replace(ranger, max_weight=80_000), bow)[FLY_WING].buy_to == 50
+    # Two a minute.
+    assert light(ranger, bow, memory=measured(20, 60, i601=2))[FLY_WING].buy_to > 90
+
+
+def test_more_wings_when_the_bag_has_room_for_them() -> None:
+    """Seen live: home every 16 minutes for want of wings, with 37 % in the bag."""
+    bow, fast = stack(ELVEN_BOW, 1, 1_500, equipped=True, category="equipment"), {"i601": 5}
+    ranger = me(job_id=4062, base_level=133, max_weight=32_300, weight=16_000, ammo_item_id=1750)
+    # He may set out with 65 % here. Up to 62 % of the limit, 80 fit in beside what lies there; 96, 15 %, always do.
+    assert light(ranger, bow, memory=measured(20, 60, **fast))[FLY_WING].buy_to == 96
+    assert light(replace(ranger, weight=14_000), bow, memory=measured(20, 60, **fast))[FLY_WING].buy_to == 120
+    assert light(replace(ranger, weight=9_000), bow, memory=measured(20, 60, **fast))[FLY_WING].buy_to == 161
+    # The wings that are in the bag already are not counted twice.
+    held = light(ranger, bow, stack(FLY_WING, 40, 50), memory=measured(20, 60, **fast))
+    assert held[FLY_WING].buy_to == 120
 
 
 async def test_a_merchant_rents_a_cart_on_the_first_trip() -> None:

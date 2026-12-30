@@ -22,8 +22,6 @@ if TYPE_CHECKING:
 
 STEAL, MUG = 50, 211
 THEFTS: Final = frozenset({STEAL, MUG})
-# At two in three for each try, the fourth would be for one monster in 27.
-TRIES = 3
 
 
 @dataclass(slots=True)
@@ -72,4 +70,6 @@ def checks(s: Situation, skill_id: int, target: Assessed | None) -> Iterator[Che
     yield Check("skill", not s.all_sp, "趕路時先脫身，不偷")
     yield Check("skill", target.unit.boss is not True, "王身上偷不到東西")
     yield Check("skill", key not in pockets.empty, "這隻已經偷過了")
-    yield Check("skill", pockets.tried.get(key, 0) < TRIES, f"這隻偷了 {TRIES} 次都沒有得手")
+    # At two in three for each try, the fourth would be for one monster in 27.
+    tries = s.config.combat.steal_tries
+    yield Check("skill", pockets.tried.get(key, 0) < tries, f"這隻偷了 {tries} 次都沒有得手" if tries else "設定為不偷")

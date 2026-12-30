@@ -1,0 +1,43 @@
+# 替傳令兵羅伊去壯麗之城拿信，每天一次（凌晨 4 點重來），20 萬／20 萬經驗和 1 個史波浪壯麗硬幣。只跑腿，沒有怪，是埃克拉珠最划算的一個。
+chapter: 埃克拉珠
+kind: daily
+name: 羅伊的郵件收納箱
+after: 新王柯杜威
+levels: [99, 275]
+again: 7431
+script: npc/re/quests/quests_eclage.txt
+quest_ids: [7430]
+exp: [200000, 200000]
+never_sell: [6552]
+reward: [{item: 6081, count: 1}]
+steps:
+- when: {quest: 7430, has: {6552: 1}}
+  do: talk
+  fight_back: true
+  npc: &roy {name: 埃克拉珠傳令兵 羅伊, map: ecl_fild01, x: 205, y: 86}
+  nearest_town: ecl_fild01
+  needs_room: &room {slots: 1, weight: 100}
+  takes: [{item: 6552, count: 1}]
+  next: {quest: 7431}
+  source: quests_eclage.txt:15980-16003
+- when: {quest: 7430}
+  do: talk
+  npc: {name: 後勤連絡官, map: splendide, x: 267, y: 368}
+  nearest_town: splendide
+  needs_room: *room
+  answers:
+  - {zh: 對，我就是為這個來的。, en: "Yes, that's what I'm for."}
+  gives: [{item: 6552, count: 1}]
+  next: {has: {6552: 1}}
+  source: quests_eclage.txt:16034-16110
+- when: {no_quest: true}
+  do: talk
+  fight_back: true
+  retry: 3
+  npc: *roy
+  nearest_town: ecl_fild01
+  needs_room: *room
+  answers:
+  - {zh: 好啊。, en: Sure.}
+  next: {quest: 7430}
+  source: quests_eclage.txt:15959-15979,16005-16028

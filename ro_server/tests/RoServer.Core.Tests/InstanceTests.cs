@@ -293,6 +293,22 @@ public sealed class InstanceTests
     }
 
     [Fact]
+    public void WhoLeftTheGameInAnInstanceIsToldTheNameOfItsSourceMap()
+    {
+        // Live 2026-12-30: the char server sent "1076#000002.gat", for which no client has a map: it ended right after the login.
+        var (world, _, _) = NewWorld();
+        var p = Online(world, 150005, "prt", out _);
+        var id = world.Instances.Create(p.CharId, "Test Dungeon", InstanceMode.Char);
+        PumpAll(world);
+        Assert.Equal("1@tst", world.ClientMapName("0001#000001", "prt"));
+        Assert.Equal("prt", world.ClientMapName("prt", "2@tst"));
+        Assert.Equal("prt", world.ClientMapName("0001#000009", "prt")); // no such instance (any more): the save point
+        Assert.True(world.Instances.Destroy(id));
+        PumpAll(world);
+        Assert.Equal("prt", world.ClientMapName("0001#000001", "prt"));
+    }
+
+    [Fact]
     public async Task AJoiningPartyMemberGetsTheInstanceStatusRightAfterThePartyInfo()
     {
         // Live batch 43: party_recv_info sends the new member's clif_party_info and then instance_reqinfo, both to the

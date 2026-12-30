@@ -1,0 +1,96 @@
+# 地下監獄巡視（16.1，一次）：替守衛埃倫德把八個囚犯都看過一遍再回報，全部是說話。經驗 2,100,000／5,500,000。
+# 不用做過主線，只要 Base 140。每個囚犯同時會給一件自己的差事（5425、5428…），那些由後面的檔案去做，這裡不管。
+# 看過的囚犯會留在任務視窗（5416–5423），回報一個消失一個，順序由守衛決定，5423 最後。
+# order：1 守衛已經放我們進去，去見第一個囚犯；2 八個都回報完了，再說一次話領獎金。
+name: 地下監獄巡視
+chapter: EP16.1 七王
+levels: [140, 275]
+script: npc/re/quests/quests_16_1.txt
+quest_ids: [5415, 5416, 5417, 5418, 5419, 5420, 5421, 5422, 5423]
+gives: [5425, 5431, 5436, 5442]  # 犯人順便給的差事，巡視到一半就在任務視窗裡，不能當成做完的證據
+opens: 地下監獄的每日任務
+exp: [2100000, 5500000]
+reward: [{item: 6919, count: 2}]
+finished:
+- {zh: 既然你已經領到特別獎金, en: Now that you received the special reward money}
+- {zh: 感謝你為我們做的一切，冒險家。, en: "I appreciate what you do for us, adventurer."}
+steps:
+- when: {quest: 5423}
+  do: talk  # 一次說話回報一區
+  npc: {name: Ellond Lawrence, map: prt_pri00, x: 51, y: 116, on_foot_from: [prt_prison, prt_pri00]}
+  nearest_town: prt_prison
+  retry: 10
+  next: {order: 2}
+  source: quests_16_1.txt:16555-16916
+- when: {quest: 5422}
+  do: talk
+  npc: {name: Prisoner 55HK115, map: prt_prison, x: 55, y: 115, on_foot_from: [prt_prison]}
+  nearest_town: prt_prison
+  next: {quest: 5423}
+  source: quests_16_1.txt:18446-18579
+- when: {quest: 5421}
+  do: talk
+  npc: {name: 犯人 103GD214, map: prt_prison, x: 103, y: 214, on_foot_from: [prt_prison]}
+  nearest_town: prt_prison
+  next: {quest: 5422}
+  source: quests_16_1.txt:18218-18445
+- when: {quest: 5420}
+  do: talk
+  npc: {name: 犯人 117FM188, map: prt_prison, x: 117, y: 188, on_foot_from: [prt_prison]}
+  nearest_town: prt_prison
+  next: {quest: 5421}
+  source: quests_16_1.txt:18054-18217
+- when: {quest: 5419}
+  do: talk
+  npc: {name: 犯人 95EB72, map: prt_prison, x: 95, y: 72, on_foot_from: [prt_prison]}
+  nearest_town: prt_prison
+  next: {quest: 5420}
+  source: quests_16_1.txt:17845-17991
+- when: {quest: 5418}
+  do: talk  # 說完會被送回入口
+  npc: {name: 犯人 243DV17, map: prt_prison, x: 243, y: 17, on_foot_from: [prt_prison]}
+  nearest_town: prt_prison
+  inputs:
+  - {kind: text, value: hi, free: true}
+  next: {quest: 5419}
+  source: quests_16_1.txt:17743-17844
+- when: {quest: 5417}
+  do: talk
+  npc: {name: 犯人 265CM154, map: prt_prison, x: 265, y: 154, on_foot_from: [prt_prison]}
+  nearest_town: prt_prison
+  next: {quest: 5418}
+  source: quests_16_1.txt:17516-17670
+- when: {quest: 5416}
+  do: talk
+  npc: {name: 犯人 267BD184, map: prt_prison, x: 267, y: 184, on_foot_from: [prt_prison]}
+  nearest_town: prt_prison
+  answers:
+  - {zh: 我可以。, en: I can do it.}
+  next: {quest: 5417}
+  source: quests_16_1.txt:17322-17515
+- when: {quest: 5415}
+  do: talk
+  npc: {name: Ellond Lawrence, map: prt_pri00, x: 51, y: 116, on_foot_from: [prt_prison, prt_pri00]}
+  nearest_town: prt_prison
+  next: {no_quest: true}
+  source: quests_16_1.txt:16555-16916
+- when: {no_quest: true, order: 1}
+  do: talk
+  npc: {name: 犯人 243AD265, map: prt_prison, x: 243, y: 265, on_foot_from: [prt_prison]}
+  nearest_town: prt_prison
+  next: {quest: 5416}
+  source: quests_16_1.txt:16962-17253
+- when: {no_quest: true, order: [0, 2]}
+  do: talk
+  npc: {name: Ellond Lawrence, map: prt_pri00, x: 51, y: 116, on_foot_from: [prt_prison, prt_pri00]}
+  nearest_town: prt_prison
+  inputs:
+  - {kind: text, value: hi, free: true}
+  needs_room: {slots: 1, weight: 20}
+  told:
+  - {zh: 像你這麼勤奮的冒險家實在很少見。, en: "it's quite rare to see such a diligent adventurer like you.", order: 1}
+  answers:
+  - {zh: 幫他簽名。, en: Give him your autograph.}
+  - {zh: 前往地下監獄……, en: To the Underground Dungeon...}
+  next: {quest: 5415}
+  source: quests_16_1.txt:16555-16916

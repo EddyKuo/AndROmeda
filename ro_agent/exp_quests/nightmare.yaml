@@ -1,0 +1,31 @@
+# 夢羅克金字塔夢魘的可疑的貓咪：打夢魘的木乃伊犬、狂暴木乃伊各 20 隻，一天一次（清晨 4 點重算）。
+# 數字讀自 npc/re/quests/quests_morocc.txt 和 db/re/quest_db.yml。腳本不問等級，下面的等級照怪的等級寫（115、141）。
+# 貓咪站在地下 1 樓夢魘的入口旁，免費傳送師直接到，不用付盜賊公會那隻貓咪 5,000 Zeny 的帶路費。
+# 狂暴木乃伊只在地下 2 樓，那裡有王（古埃及王-夢魘）。兩個任務不能一起接，交的時候也各選各的。
+family: nightmare
+name: 可疑的貓咪：
+script: npc/re/quests/quests_morocc.txt
+way_min: 4
+npc: [moc_prydn1, 94, 98]
+town: moc_prydn1
+asks_level: false
+count: 20
+answers:
+- {zh: 幫助他, en: Help him}
+each:
+- map: moc_prydn1
+  level: 100
+  until: 140
+  quest: 2289
+  again: 2290
+  exp: [300000, 100000]
+  answers:
+  - {zh: 消滅畢萊特, en: Eliminate Verit}
+- map: moc_prydn2
+  level: 125
+  until: 165
+  quest: 2292
+  again: 2291
+  exp: [600000, 200000]
+  answers:
+  - {zh: 消滅狂暴木乃伊, en: Eliminate Ancient Mummy}

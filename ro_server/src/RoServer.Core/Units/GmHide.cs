@@ -52,7 +52,7 @@ public static class GmHide
             if (!other.Listed) continue;
             if (!MapInstance.HiddenFrom(other, sd)) // tsd: bl entered its view
             {
-                var otherAppear = other.AppearPacket(now, false);
+                var otherAppear = other.AppearPacketFor(sd, now, false);
                 sd.Send(otherAppear);
                 Disguise.SendSelfCopy(other, otherAppear);
                 if (other is Mob zo && zo.SizeEffect != 0) sd.Send(MapInstance.SizeEffectPacket(zo)); // clif.cpp:5112-5115

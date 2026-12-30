@@ -1,0 +1,51 @@
+# 馬來港的每日討伐，Base 100 起，每個每天一次（凌晨 4 點重來），20 萬／20 萬經驗和 1 個平安符(小)。
+# 三個都要先做完 story_quests 的 malaya_01_trust，不然村民不理人。
+# 數字讀自 npc/re/quests/quests_malaya.txt 和 db/re/quest_db.yml，產生器會逐條核對。
+# 冷卻剛過的那一次對話只說「歡迎再來」，再說一次才接得到。
+family: malaya
+name: 馬來港：
+script: npc/re/quests/quests_malaya.txt
+after: 馬來港的謹慎村民
+way_min: 5
+needs_room: {slots: 1, weight: 100}
+each:
+- map: ma_fild01
+  npc: [malaya, 266, 76]  # 警備隊員 羅德
+  level: 100
+  quest: 7404
+  again: 7405
+  count: 20
+  exp: [200000, 200000]
+  gives: [{item: 6497, count: 1}]
+  answers:
+  - {zh: 參加食人波利討伐。, en: Join the Jejeling hunt.}
+- map: ma_dun01
+  npc: [malaya, 119, 217]  # 實習鐵匠潘度伊
+  level: 100
+  quest: 7393
+  again: 7394
+  count: {2314: 10, 2311: 10}
+  exp: [200000, 200000]
+  items:
+  - item: 6508  # 純銀手環
+    count: 10
+    from:
+    - {monster: 2311, map: ma_dun01, chance_pct: 20}
+    - {monster: 2314, map: ma_dun01, chance_pct: 15}
+    - {monster: 2315, map: ma_dun01, chance_pct: 15}
+  gives: [{item: 6497, count: 1}]
+  answers:
+  - {zh: 銀之刃。, en: Silver Blade.}
+  - {zh: 當然！, en: "Indeed!"}
+  - {zh: 我會幫你拿材料的。打起精神來。, en: "I'll get you the materials. Cheer up."}
+- map: ma_fild02
+  at: [241, 39]  # 善良的卡普雷 布帝兌
+  level: 100
+  quest: 7409
+  again: 7410
+  count: 10
+  exp: [200000, 200000]
+  gives: [{item: 6497, count: 1}]
+  answers:
+  - {zh: 深入研究獨眼怪。, en: A profound study of one eyed monsters.}
+  - {zh: 要我去解決牠嗎？, en: "Shall I take care of it?"}

@@ -1,0 +1,40 @@
+# 魯杜斯四樓，發任務的是貓酒館（pub_cat，從艾音布羅克 302,331 的傳點走進去）的尤爾瑪（Base 200）。一天一次。
+# 數字讀自 npc/re/quests/quests_dungeons_200.txt 和 db/re/quest_db.yml。
+# 第一次（16521）要去三樓找皮翁，他放行到四樓；回來再聊一段（16522）才接得到。沒有列「資料備份」：那個是找人，不是打怪。
+family: rudus
+name: 尤爾瑪的研究：
+script: npc/re/quests/quests_dungeons_200.txt
+way_min: 8
+npc: [pub_cat, 94, 43]
+town: einbroch
+answers:
+- {zh: 是什麼生意？, en: "What is it for?"}
+- {zh: "嗯，我知道。", en: "Well, I know."}
+- {zh: 問能不能只負責狩獵, en: Ask if I can just hunt}
+- {zh: 耳垂, en: Earlobe}
+before:
+- when: {quest: 16521}
+  do: talk
+  npc: {map: sp_rudus3, x: 380, y: 42}
+  nearest_town: sp_rudus3
+  answers:
+  - {zh: 我想去魯杜斯4樓。, en: I want to go to the 4th floor of Rudus.}
+each:
+- map: sp_rudus4
+  level: 200
+  quest: 16524
+  again: 16523
+  count: {20932: 10, 20930: 10, 20931: 10}
+  exp: [15915940, 11141160]
+  answers:
+  - {zh: 深淵的孤獨, en: Abyssal Solitude}
+  - {zh: 我去狩獵, en: "I'll come hunting"}
+- map: sp_rudus4
+  level: 200
+  quest: 16526
+  again: 16525
+  count: {20929: 15, 20933: 15}
+  exp: [15176970, 11001900]
+  answers:
+  - {zh: 變形與進化, en: Transformation and Evolution}
+  - {zh: 我去狩獵牠們, en: "I'll hunt them"}

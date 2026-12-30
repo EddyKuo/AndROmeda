@@ -7,7 +7,9 @@ from ro_agent.behavior.once import once_a_look
 from ro_agent.behavior.situation import Situation
 from ro_agent.behavior.town import next_job
 from ro_agent.behavior.town.state import count
-from ro_agent.config.job_quests import JobQuest, Leave, Material, QuestStep, When
+from ro_agent.config.job_quests import FINISHED, STORY, JobQuest, Leave, Material, QuestStep, When
+from ro_agent.rules.gear_fit import suits
+from ro_agent.rules.gear_table import GEAR
 from ro_agent.rules.geometry import square_distance
 
 # What the Kafra takes for opening the storage a few times, before a quest is begun that costs all that we have.
@@ -224,6 +226,11 @@ def keep_receipt(s: Situation, quest: JobQuest) -> None:
     """Of what has been paid for and shows nowhere: 1,285,000 Zeny for the rebirth, and until the book has been read
     only the words of him who took them tell of it. Without it a new start would save up for the same thing again."""
     q = s.memory.quest
+    if quest.family == STORY:
+        # Its pieces are long, and between two quests nothing in the log tells how far we are: so also over a new start.
+        if q.job == quest.job and 0 < q.order < FINISHED:
+            s.memory.paid[quest.job] = q.order
+        return
     if begun(s, quest):
         s.memory.paid.pop(quest.job, None)
         return
@@ -238,6 +245,12 @@ def keep_receipt(s: Situation, quest: JobQuest) -> None:
 def next_step(s: Situation, quest: JobQuest) -> tuple[int, QuestStep] | None:
     """The first one that fits."""
     return next(((at, step) for at, step in enumerate(quest.steps) if _holds(s, quest, step.when)), None)
+
+
+def weapon_levels(s: Situation, quest: JobQuest) -> tuple[int, ...]:
+    """What the steps from here on ask of the weapon in the hand (``QuestStep.weapon_level``)."""
+    now = next_step(s, quest)
+    return tuple(step.weapon_level for step in quest.steps[0 if now is None else now[0] :] if step.weapon_level)
 
 
 def leads_into_the_wild(s: Situation, quest: JobQuest) -> bool:
@@ -287,7 +300,7 @@ def holds(s: Situation, when: When) -> bool:
     if when.heard and not any(part in s.memory.quest.heard for part in when.heard):
         return False
     here = s.here
-    if (when.map and here != when.map) or (when.not_map and here == when.not_map):
+    if (when.map and here != when.map) or here in when.not_map:
         return False
     if when.areas and not (s.me.cell and any(within(area, s.me.cell) for area in when.areas)):
         return False
@@ -351,6 +364,9 @@ def note_the_visit(s: Situation) -> None:
 
 def have(s: Situation, item: Material) -> int:
     """So many are in the bag, or have been killed."""
+    if item.tally:
+        fallen = s.context.counters.get(f"kills:{item.item}", 0)
+        return fallen - s.memory.quest.tallied.setdefault(item.item, fallen)
     if not item.quest:
         return count(s.frame.bag, item.item)
     log = (entry for entry in s.frame.quests or () if entry.quest_id == item.quest)
@@ -392,9 +408,11 @@ def asks_for(s: Situation) -> frozenset[int]:
 
 def keeps(s: Situation, *, given: bool = True) -> frozenset[int]:
     """What is not to be sold or put away now."""
-    quest = s.quest
+    quest, waits = s.quest, frozenset(for_a_story(s)).union(*(_held(one, given=given) for one in _waiting(s)))
+    waits |= _for_a_hunt(s)
+    waits |= _arms(s) if given else frozenset()
     if quest is None:
-        return frozenset(item.item for item in to_fetch(s))
+        return waits | {item.item for item in to_fetch(s)}
     found = None if unread(s) else next_step(s, quest)
     items = list(found[1].items) if found is not None else []
     if found is not None and found[1].when.guess:
@@ -402,10 +420,89 @@ def keeps(s: Situation, *, given: bool = True) -> frozenset[int]:
         items += [item for step in quest.steps if step.items and _holds(s, quest, step.when) for item in step.items]
     # The step is there because of these: put away, they would be fetched and put away for ever.
     had = {item for item, _ in (*found[1].when.has, *found[1].when.has_any)} if found is not None else set()
-    held = quest.keep if given or quest.chain is None else quest.keep - frozenset(quest.chain.gifts)
     # Some of what it lacks may be there already.
     lacks = {item for item, _ in found[1].when.lacks} if found is not None else set()
-    return held | {item.item for item in items if not item.quest} | had | lacks
+    return waits | _held(quest, given=given) | {item.item for item in items if not item.quest} | had | lacks
+
+
+@once_a_look()
+def _arms(s: Situation) -> frozenset[int]:
+    """The weapon that something on the way of a story yields to (``QuestStep.weapon_level``), while another one is in
+    the hand: the best one of that level, from the day when the piece could begin. Seen live: a ranger sold it on the
+    first trip to a shop, and no shop has another."""
+    done, level = s.memory.chains.finished | s.profile.stories_done, s.me.base_level or 0
+    ahead = [
+        quest
+        for name, quest in s.profile.story_quests.items()
+        if quest.chain is not None
+        and name not in done
+        and level >= quest.chain.levels[0]
+        and all(first in done for first in quest.chain.after)
+    ]
+    if s.quest is not None and s.quest not in ahead:
+        ahead.append(s.quest)
+    kept = set()
+    for wanted in {asked for quest in ahead for asked in weapon_levels(s, quest)}:
+        fit = [
+            (item.equipped, gear.power, item.item_id)
+            for item in s.frame.bag
+            if (gear := GEAR.get(item.item_id)) is not None
+            and gear.weapon_level == wanted
+            and item.identified is not False
+            and suits(gear, s.me.job_id, s.me.base_level)
+        ]
+        kept |= {max(fit)[2]} if fit else set()
+    return frozenset(kept)
+
+
+def handed_over(s: Situation) -> frozenset[int]:
+    """What the files of the quests under way tell us to keep, whatever else it is good for."""
+    quest = s.quest
+    at_it = quest.keep if quest is not None and begun(s, quest) else frozenset[int]()
+    return at_it.union(*(one.keep for one in _waiting(s)))
+
+
+def _held(quest: JobQuest, *, given: bool) -> frozenset[int]:
+    return quest.keep if given or quest.chain is None else quest.keep - frozenset(quest.chain.gifts)
+
+
+@once_a_look()
+def _waiting(s: Situation) -> tuple[JobQuest, ...]:
+    """A course or a story that was begun gives way to the shops, and to a rest. Seen live: on the trip for arrows the
+    six certificates for the minister of El Dicastes went into the storage, where nobody looks for them."""
+    log = {entry.quest_id for entry in s.frame.quests or ()}
+    known = (*s.profile.eden_quests.values(), *s.profile.story_quests.values()) if log else ()
+    return tuple(q for q in known if q.chain is not None and q.keep and log & (q.quests - q.chain.left))
+
+
+@once_a_look()
+def _for_a_hunt(s: Situation) -> frozenset[int]:
+    """What a hunt in the log wants brought, also while it is left alone for some levels. Seen live: 19 of the 20
+    bookmarks for New Oz were sold on the trip home, right after the place had proved too hard."""
+    log, level = {entry.quest_id for entry in s.frame.quests or ()}, s.me.base_level or 0
+    most = s.config.exp_quests.outgrown_levels
+    rewards = [quest.reward for quest in s.profile.exp_quests.known.values() if log & quest.quests]
+    return frozenset(
+        item
+        for reward in rewards
+        if reward is not None and level <= reward.levels[1] + most
+        for item, _, _ in reward.brings
+    )
+
+
+@once_a_look()
+def for_a_story(s: Situation) -> dict[int, int]:
+    """What has to be in the bag before the next piece of a story begins. The errands of El Dicastes give one
+    certificate each, and each trip home would put it away again: six for the minister would never come together."""
+    done, level = s.memory.chains.finished | s.profile.stories_done, s.me.base_level or 0
+    wanted: dict[int, int] = {}
+    for name, quest in s.profile.story_quests.items():
+        chain = quest.chain
+        if chain is None or not chain.needs or name in done or level < chain.levels[0] or begun(s, quest):
+            continue
+        if all(first in done for first in chain.after):
+            wanted |= {item: max(amount, wanted.get(item, 0)) for item, amount in chain.needs}
+    return wanted
 
 
 def way_out_of_the_hall(s: Situation) -> Leave | None:

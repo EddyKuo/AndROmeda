@@ -1,0 +1,80 @@
+# 餵醒破布堆裡的塔莫琳，跟著他從次元裂縫鑽進火焰盆地（moro_vol）。Base 140 起，不用先做別章的劇情。
+# 腳本記在 ep14_3_newerabs（0 到 9、15），任務視窗從 11349 換到 11354。只有鑽進去以後、和塔莫琳說話之前沒有任務，
+# 所以那一步用 order 記。
+name: 塔莫琳的裂縫
+chapter: EP14.3 夢羅克
+levels: [140, 275]
+script: npc/re/quests/quests_14_3_bis.txt
+quest_ids: [11349, 11350, 11351, 11352, 11353]
+opens: [火焰盆地（moro_vol）]
+exp: [0, 0]
+zeny: 200
+done: {quest: 11354}
+steps:
+# 破布堆：移開、搖一搖，他說要吃東西。
+- when: {no_quest: true, order: 0}
+  do: talk
+  npc: {map: morocc, x: 138, y: 238}
+  nearest_town: morocc
+  needs_room: {slots: 1, weight: 120}
+  answers:
+  - {zh: 移開破布。, en: Remove it.}
+  - {zh: 搖一搖破布。, en: Shake the rags.}
+  next: {quest: 11349}
+  retry: 2
+  hint: 如果你已經自己進過火焰盆地，在 story_quests 的 done 寫「塔莫琳的裂縫」
+  source: quests_14_3_bis.txt:2064-2113
+- when: {quest: 11349, has: {528: 1}}
+  do: talk
+  npc: {map: morocc, x: 138, y: 238}
+  nearest_town: morocc
+  answers: &bath
+  - {zh: 給他魔物飼料。, en: Give Monster's Feed.}
+  - {zh: 自我介紹。, en: Introduce yourself.}
+  - {zh: 告訴他地點。, en: Tell him the place.}
+  - {zh: 陪他一起去。, en: Accompany him.}
+  next: {quest: 11351}
+  source: quests_14_3_bis.txt:2114-2262
+- when: {quest: 11349}
+  do: gather
+  items:
+  - {item: 528, count: 1, shop: {map: morocc, x: 205, y: 247, price: 60}}
+# 餵完以後話沒說完。
+- when: {quest: 11350}
+  do: talk
+  npc: {map: morocc, x: 138, y: 238}
+  nearest_town: morocc
+  answers: *bath
+  next: {quest: 11351}
+  source: quests_14_3_bis.txt:2141-2262
+- when: {quest: 11351}
+  do: talk
+  npc: {map: moc_ruins, x: 106, y: 140}
+  nearest_town: morocc
+  answers:
+  - {zh: 我在聽。, en: I'm listening.}
+  - {zh: 請他講重點。, en: Ask him to be more straightforward.}
+  - {zh: 說你想跟他一起去。, en: Tell him you want to tag along.}
+  next: {quest: 11352}
+  source: quests_14_3_bis.txt:2283-2443
+- when: {quest: 11352}
+  do: talk
+  npc: {map: dali, x: 112, y: 69}
+  nearest_town: mid_camp
+  next: {quest: 11353}
+  source: quests_14_3_bis.txt:2467-2497
+# 沙堆：進去就到火焰盆地。
+- when: {quest: 11353}
+  do: talk
+  npc: {map: dali02, x: 90, y: 62}
+  nearest_town: mid_camp
+  answers:
+  - {zh: 進去。, en: Enter.}
+  next: {map: moro_vol, order: 1}
+  source: quests_14_3_bis.txt:2519-2549
+- when: {no_quest: true, order: 1}
+  do: talk
+  npc: {map: moro_vol, x: 132, y: 140}
+  nearest_town: mid_camp
+  next: {quest: 11354}
+  source: quests_14_3_bis.txt:2581-2615

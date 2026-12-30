@@ -1,0 +1,24 @@
+# 月夜貓的惡夢（pay_d03_i，幻影斐揚洞穴）的學士達崇海，Base 100。交完 4 小時後可以再接。
+# 要先做完 story_quests/illusion_moon_01_muyeon.yaml。
+# 真理超魔導師不在地圖上：打倒 10 隻狂熱的冒險家他才出現（npc/re/mobs/dungeons/pay_dun.txt 的 ill_moonlight_wizard），
+# 所以兩種都要打，寫在 calls_by。冒險家全圖 5 隻、15 秒重生，叫他出來的時間算在 way_min 裡。
+# 軍人中熙的兩個（7784、7786）只給一顆石頭，沒有經驗，不列。
+# 數字讀自 npc/re/quests/quests_illusion_dungeons.txt 和 db/re/quest_db.yml。
+family: moonlight
+name: 達崇海的委託：
+after: 霧淵的惡夢
+script: npc/re/quests/quests_illusion_dungeons.txt
+way_min: 12
+needs_room: {slots: 1, weight: 100}
+answers:
+- {zh: 好的。, en: Will do.}
+each:
+- map: pay_d03_i
+  at: [149, 45]
+  level: 100
+  quest: 7782
+  again: 7783
+  count: {3764: 1}
+  calls_by: [3765]
+  exp: [300000, 300000]
+  gives: [{item: 25271, count: 1}]

@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from dataclasses import replace
 from pathlib import Path
+from types import SimpleNamespace
 from typing import Any, cast
 
 import pytest
@@ -17,7 +18,7 @@ from ro_agent.behavior.planner import RulePlanner
 from ro_agent.behavior.routes import TOO_OFTEN_DRY
 from ro_agent.behavior.situation import Situation
 from ro_agent.behavior.town import goods
-from ro_agent.config.models import Supply
+from ro_agent.config.models import Supply, WhenPoor
 from ro_agent.config.profile import ConfigError, LoadedProfile, Problem
 from ro_agent.config.route_layer import layers
 from ro_agent.config.routes import (
@@ -515,8 +516,9 @@ def test_without_a_wing_the_step_below_the_earner_is_that_of_the_level(monkeypat
     earner stands last, so what came before it was the hardest that is near."""
     monkeypatch.setattr(routes.goods, "no_wing_home", lambda s: True)
     stages = (*STAGES, Stage(0, 0, f"弓箭{EARNING}", "克魔島", map="cmd_fild04"))
-    assert routes._earns_first(cast(Situation, None), stages, stages[-1], STAGES[1], 45) == STAGES[1]
-    assert routes._earns_first(cast(Situation, None), stages, stages[2], STAGES[2], 65) == STAGES[2]
+    s = cast(Situation, SimpleNamespace(config=SimpleNamespace(when_poor=WhenPoor())))
+    assert routes._earns_first(s, stages, stages[-1], STAGES[1], 45) == STAGES[1]
+    assert routes._earns_first(s, stages, stages[2], STAGES[2], 65) == STAGES[2]
 
 
 @pytest.mark.parametrize("why", ["saves", "throws", "full", "poor"])

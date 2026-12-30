@@ -1,0 +1,102 @@
+# 月夜貓的惡夢（pay_d03_i，幻影斐揚洞穴）的劇情，Base 100 起。幫斐揚的長老找霧淵，再替達崇海打倒真理超魔導師。
+# 地圖不用劇情就進得去（免費傳送師直接到），但是達崇海要等劇情走到這裡才開口。
+# 真理超魔導師不在地圖上：要先打倒 10 隻狂熱的冒險家，他才會出現在最後一隻倒下的地方
+# （npc/re/mobs/dungeons/pay_dun.txt 的 ill_moonlight_wizard），所以打的時候兩種都要找，寫在 calls_by。
+chapter: 月夜貓的惡夢
+name: 霧淵的惡夢
+levels: [100, 275]
+script: npc/re/quests/quests_illusion_dungeons.txt
+more_scripts: [npc/re/mobs/dungeons/pay_dun.txt]
+quest_ids: [7776, 7777, 7778, 7779, 7780, 7781, 7782, 7788]
+exp: [800000, 800000]
+reward: [{item: 25271, count: 6}]
+opens: [達崇海的每日任務]
+finished:  # 霧淵
+- {zh: 祝你和崇海調查這個現象順利, en: Good luck investigating the phenomenon with Chunghae}
+steps:
+- when: {quest: 7788}
+  do: talk
+  npc: &muyeon {name: 霧淵, map: payon_in03, x: 33, y: 95}
+  nearest_town: payon
+  needs_room: {slots: 1}
+  next: {order: 99}
+  source: quests_illusion_dungeons.txt:498-537
+- when: {quest: 7782, hunted: true}
+  do: talk
+  npc: &chunghae {name: 學士 達崇海, map: pay_d03_i, x: 149, y: 45}
+  nearest_town: pay_d03_i
+  needs_room: {slots: 1}
+  next: {quest: 7788}
+  source: quests_illusion_dungeons.txt:806-849
+- when: {quest: 7782}
+  do: gather
+  items:
+  - {kill: 3764, quest: 7782, count: 1, from: [{map: pay_d03_i, calls_by: [3765]}]}
+- when: {quest: 7781}
+  do: talk  # 說完 7781 就結束，任務視窗裡什麼都沒有，所以記成第 1 段
+  npc: *chunghae
+  nearest_town: pay_d03_i
+  next: {order: 1}
+  source: quests_illusion_dungeons.txt:703-725
+- when: {no_quest: true, order: 1}
+  do: talk
+  npc: *chunghae
+  nearest_town: pay_d03_i
+  needs_room: {slots: 1}
+  answers:
+  - {zh: 好的。, en: Will do.}
+  next: {quest: 7782}
+  source: quests_illusion_dungeons.txt:759-797
+- when: {quest: 7780}
+  do: talk
+  npc: {name: 飄動的空間, map: pay_dun03, x: 140, y: 46}
+  nearest_town: pay_dun03
+  answers:
+  - {zh: 我得查清楚才行。, en: "I'll have to figure that out."}
+  next: {quest: 7781}
+  source: quests_illusion_dungeons.txt:631-673
+- when: {quest: 7779}
+  do: talk  # 說完看一段演出，然後被送到廢村
+  npc: *muyeon
+  nearest_town: payon
+  needs_room: {slots: 1}
+  answers:
+  - {zh: 是。, en: "Yes."}
+  next: {quest: 7780}
+  source: quests_illusion_dungeons.txt:382-483
+- when: {quest: 7778}
+  do: talk
+  npc: *muyeon
+  nearest_town: payon
+  needs_room: {slots: 1}
+  next: {quest: 7779}
+  source: quests_illusion_dungeons.txt:323-381
+- when: {quest: 7777}
+  do: talk  # 沒有視窗，三個人在頭上說話，約 35 秒
+  npc: *muyeon
+  nearest_town: payon
+  needs_room: {slots: 1}
+  silent: 45
+  next: {quest: 7778}
+  source: quests_illusion_dungeons.txt:281-322
+- when: {quest: 7776}
+  do: talk
+  npc: {name: 女青年學士, map: pay_arche, x: 48, y: 137}
+  nearest_town: pay_arche
+  answers:
+  - {zh: 拒絕。, en: "Decline."}
+  - {zh: 你有看到一個叫霧淵的人嗎？, en: "Have you seen someone named Muyeon?"}
+  - {zh: 看來我得走了。, en: "I guess I have to leave now."}
+  - {zh: 跟他一起去。, en: "Go with him."}
+  next: {quest: 7777}
+  source: quests_illusion_dungeons.txt:147-235
+- when: {no_quest: true}
+  do: talk
+  npc: {name: 斐揚元老 姍姍, map: payon, x: 164, y: 229}
+  nearest_town: payon
+  answers:
+  - {zh: 不好意思。, en: "Excuse me."}
+  - {zh: 是霧淵的事嗎？, en: "Is it about Muyeon?"}
+  - {zh: 好，我去, en: "Sure, I will"}
+  next: {quest: 7776}
+  source: quests_illusion_dungeons.txt:32-92

@@ -13,6 +13,7 @@ from dataclasses import dataclass
 from functools import cache, cached_property, lru_cache
 from typing import Final
 
+from ro_agent.rules.job_forms import NORMAL, form_of
 from ro_agent.rules.job_names import canonical
 
 # To be born anew; the high novice.
@@ -373,3 +374,11 @@ LEAST_JOB: Final = {FIRST: 10, SECOND: 40}
 MOST_BASE: Final = 99
 
 _TOPS: Final = tuple(job for job in JOBS if job.tier == TOP_SECOND)
+# The novice, and the first and second jobs with a reborn form that were not born anew.
+_UNBORN: Final = frozenset({0}) | {
+    number for top in _TOPS for job in line_of(min(top.ids))[1:] for number in job.ids if form_of(number) == NORMAL
+}
+
+
+def may_be_reborn(job_id: int | None) -> bool:
+    return job_id in _UNBORN

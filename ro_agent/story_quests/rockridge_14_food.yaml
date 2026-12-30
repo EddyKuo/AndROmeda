@@ -1,0 +1,117 @@
+# 新大陸的食材，每天一次（凌晨 4 點重來）：16,000／12,800 經驗和 1 枚硬幣。
+# 每次隨機要六種食物的一種，商店都有賣，2,400 Zeny 左右。大部分的重量花在搬 160 個蔬果。
+chapter: 洛克理奇岩嶺
+kind: daily
+name: 新大陸的食材
+levels: [100, 275]
+again: 12382
+script: npc/re/quests/quests_rockridge.txt
+quest_ids: [12381, 12383, 12384, 12385, 12386, 12387, 12388]
+exp: [16000, 12800]
+reward: [{item: 25250, count: 1}]
+steps:
+- when: {quest: 12383, has: {516: 160}}
+  do: talk
+  npc: &cook {map: harboro1, x: 357, y: 163}
+  nearest_town: harboro1
+  needs_room: &room {slots: 1, weight: 1000}  # 負重剩不到 1000，他不理人
+  takes: [{item: 516, count: 160}]
+  gives: [{item: 25250, count: 1}]
+  next: {quest: 12382}
+  source: quests_rockridge.txt:3323-3336,3404-3418
+- when: {quest: 12383}
+  do: gather
+  items:
+  - {item: 516, count: 160, from: [], shop: {map: prontera, x: 48, y: 58}}  # 蕃薯
+  next: {has: {516: 160}}
+  source: npc/re/merchants/shops.txt:186、npc/merchants/shops.txt:244-250
+- when: {quest: 12384, has: {517: 50}}
+  do: talk
+  npc: *cook
+  nearest_town: harboro1
+  needs_room: *room
+  takes: [{item: 517, count: 50}]
+  gives: [{item: 25250, count: 1}]
+  next: {quest: 12382}
+  source: quests_rockridge.txt:3323-3336,3404-3418
+- when: {quest: 12384}
+  do: gather
+  items:
+  - {item: 517, count: 50, from: [], shop: {map: prontera, x: 64, y: 125}}  # 肉
+  next: {has: {517: 50}}
+  source: npc/re/merchants/shops.txt:186、npc/merchants/shops.txt:244-250
+- when: {quest: 12385, has: {515: 160}}
+  do: talk
+  npc: *cook
+  nearest_town: harboro1
+  needs_room: *room
+  takes: [{item: 515, count: 160}]
+  gives: [{item: 25250, count: 1}]
+  next: {quest: 12382}
+  source: quests_rockridge.txt:3323-3336,3404-3418
+- when: {quest: 12385}
+  do: gather
+  items:
+  - {item: 515, count: 160, from: [], shop: {map: prontera, x: 48, y: 58}}  # 紅蘿蔔
+  next: {has: {515: 160}}
+  source: npc/re/merchants/shops.txt:186、npc/merchants/shops.txt:244-250
+- when: {quest: 12386, has: {513: 160}}
+  do: talk
+  npc: *cook
+  nearest_town: harboro1
+  needs_room: *room
+  takes: [{item: 513, count: 160}]
+  gives: [{item: 25250, count: 1}]
+  next: {quest: 12382}
+  source: quests_rockridge.txt:3323-3336,3404-3418
+- when: {quest: 12386}
+  do: gather
+  items:
+  - {item: 513, count: 160, from: [], shop: {map: prontera, x: 104, y: 49}}  # 香蕉
+  next: {has: {513: 160}}
+  source: npc/re/merchants/shops.txt:186、npc/merchants/shops.txt:244-250
+- when: {quest: 12387, has: {535: 160}}
+  do: talk
+  npc: *cook
+  nearest_town: harboro1
+  needs_room: *room
+  takes: [{item: 535, count: 160}]
+  gives: [{item: 25250, count: 1}]
+  next: {quest: 12382}
+  source: quests_rockridge.txt:3323-3336,3404-3418
+- when: {quest: 12387}
+  do: gather
+  items:
+  - {item: 535, count: 160, from: [], shop: {map: prontera, x: 48, y: 58}}  # 南瓜
+  next: {has: {535: 160}}
+  source: npc/re/merchants/shops.txt:186、npc/merchants/shops.txt:244-250
+- when: {quest: 12388, has: {581: 60}}
+  do: talk
+  npc: *cook
+  nearest_town: harboro1
+  needs_room: *room
+  takes: [{item: 581, count: 60}]
+  gives: [{item: 25250, count: 1}]
+  next: {quest: 12382}
+  source: quests_rockridge.txt:3323-3336,3404-3418
+- when: {quest: 12388}
+  do: gather
+  items:
+  - {item: 581, count: 60, from: [], shop: {map: prontera, x: 156, y: 212}}  # 食用香菇
+  next: {has: {581: 60}}
+  source: npc/re/merchants/shops.txt:186、npc/merchants/shops.txt:244-250
+- when: {no_quest: true}
+  do: talk
+  npc: *cook
+  nearest_town: harboro1
+  needs_room: *room
+  retry: 3
+  answers:
+  - {zh: 我不是來吃飯的。, en: "I'm not here to eat."}
+  - {zh: 什麼貨沒送到？, en: "What missing shipment?"}
+  - {zh: 何不從外面張羅一些食材？, en: "Why don't you procure some ingredients from the outside?"}
+  - {zh: 我可以幫忙。, en: I can help.}
+  - {zh: 你需要食材，對吧？, en: "You need food ingredients, don't you?"}
+  - {zh: 沒問題。, en: Sure thing.}
+  next: {quest_any: [12383, 12384, 12385, 12386, 12387, 12388]}
+  source: quests_rockridge.txt:3247-3396

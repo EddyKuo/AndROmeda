@@ -13,7 +13,6 @@ from ro_agent.behavior import groups
 from ro_agent.behavior.job_quest import progress
 from ro_agent.behavior.memory import Memory
 from ro_agent.behavior.situation import Situation
-from ro_agent.behavior.town import storing
 from ro_agent.config.catalog import JsonCatalog
 from ro_agent.config.loader import FileProfileLoader
 from ro_agent.config.profile import ConfigError, LoadedProfile
@@ -148,7 +147,7 @@ async def test_what_is_to_be_sold_comes_out_of_the_storage(
 def test_the_row_of_the_item_goes_before_its_group(tmp_path: Path) -> None:
     items = load(tmp_path, '"@others": sell').settings.items
     assert items.sell_others and items.groups.get(NAME) != "sell"
-    assert storing.LOT_ZENY == 1_000 and BAG_SLOTS == 100
+    assert items.clear_storage_zeny == 1_000 and BAG_SLOTS == 100
 
 
 def test_the_defaults_name_every_group(tmp_path: Path) -> None:

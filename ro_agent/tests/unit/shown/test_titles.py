@@ -53,3 +53,9 @@ def test_a_way_to_a_value_is_told_in_words() -> None:
 )
 def test_a_value_is_told_with_what_it_means(value: str, about: str, told: str) -> None:
     assert titles.meaning(value, about) == told
+
+
+def test_a_row_of_gear_has_names_of_its_own() -> None:
+    """``level`` is that of a skill elsewhere, and ``until`` how far a quest is done."""
+    names = [titles.title(key, "GearRow") for key in ("level", "until", "item")]
+    assert names == ["幾級起要", "用到幾級", "哪一件"]

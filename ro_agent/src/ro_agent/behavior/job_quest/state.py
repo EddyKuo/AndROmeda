@@ -33,6 +33,11 @@ class QuestTalk:
     # The tickets those turns are.
     counted: set[str] = field(default_factory=set)
     opened: bool = False
+    # Since when its window is closed, and whether he was spoken to since: he goes on by himself (``resumes_ms``).
+    closed_ms: int | None = None
+    called: bool = False
+    # We have begun it; else a window opened by itself.
+    ours: bool = False
     # Somebody else on the way, who called out as we came by.
     stranger: bool = False
     text: str = ""
@@ -42,6 +47,8 @@ class QuestTalk:
     heard: str = ""
     # What was chosen, and how often.
     picked: dict[str, int] = field(default_factory=dict)
+    # How many numbers and words have been typed.
+    typed: int = 0
 
 
 @dataclass(slots=True)
@@ -137,6 +144,44 @@ class Seek:
 
 
 @dataclass(slots=True)
+class Tour:
+    """Of a whole instance (tour.py)."""
+
+    # Which act is next; -1: it is not known yet. And how often we have come to the end of the list.
+    at: int = -1
+    rounds: int = 0
+    # Since when we are at this act.
+    since_ms: int = 0
+    # Of this act: talks that are over, and when the last one was; which of its people or points is next.
+    talks: int = 0
+    told_ms: int | None = None
+    leg: int = 0
+    # There is nothing left to do for it.
+    passed: bool = False
+    # Of a round: whether somebody was fought on it, since when all of it is walked, what had been killed before it.
+    fought: bool = False
+    empty_ms: int | None = None
+    killed: int | None = None
+    # It is walked once more, because somebody fell on it: whoever was led away or driven off still stands somewhere.
+    again: bool = False
+    # It is walked and not over: the corners beside it are looked into (``strays``). Seen live: the last
+    # of 162 guards stood 40 cells off the way, and the door stayed shut.
+    strayed: bool = False
+    # Of a door: since when we stand on it, and how often it did not work.
+    there_ms: int | None = None
+    steps: int = 0
+    # Where no way led on, and since when.
+    held: tuple[Cell, int] | None = None
+    # Until then no other way is tried: the server says no each time.
+    still_ms: int = 0
+    # Whom we fight, with how much HP, since when that has not changed; and whom we have left for it.
+    beaten: tuple[str, int | None] | None = None
+    beaten_ms: int = 0
+    given_up: set[str] = field(default_factory=set)
+    course: Course = field(default_factory=Course)
+
+
+@dataclass(slots=True)
 class QuestMemory:
     # The job, and the step being done.
     job: str = field(default="", metadata=until("quest"))
@@ -157,6 +202,9 @@ class QuestMemory:
     # Talks that changed nothing, when the last one ended, and what was said.
     tries: int = field(default=0, metadata=until("pause", "step"))
     told_ms: int | None = field(default=None, metadata=until("pause", "step"))
+    # How often we have waited at this door for the last instance of our party to end, and since when (own_party).
+    waits: int = field(default=0, metadata=until("step"))
+    stale_ms: int | None = field(default=None, metadata=until("step"))
     # A trip has been made to have room for what this step gives.
     emptied: bool = field(default=False, metadata=until("step"))
     # What was said of the potions when we last went home for more, and our last death before that trip.
@@ -193,8 +241,18 @@ class QuestMemory:
     # All that was said in the last talk; and whom we went to for it, and after how many that changed nothing.
     heard: str = field(default="", metadata=until("quest"))
     asked: tuple[tuple[str, int, int], int] | None = field(default=None, metadata=until("quest"))
+    # ``nearest``: whom we are after, at which try and seen from where; and when each of them was last dealt with.
+    near: tuple[str, int, int] | None = field(default=None, metadata=until("step"))
+    near_tries: int = field(default=0, metadata=until("step"))
+    near_from: tuple[int, int] | None = field(default=None, metadata=until("step"))
+    been: dict[tuple[str, int, int], int] = field(default_factory=dict, metadata=until("step"))
     # Where we are going on foot from near by, and when we last looked.
     on_foot: tuple[Place, int] | None = field(default=None, metadata=until("step"))
+    # We have stood where somebody comes out who then stands out of sight from there.
+    trodden: bool = field(default=False, metadata=until("step"))
+    # The door on this map that somebody is to open for us (gates.DOORS), and how many have been tried.
+    door: int | None = field(default=None, metadata=until("step"))
+    doors: int = field(default=0, metadata=until("step"))
     # The bag has been seen to before the start; the step whose materials were looked for in the storage.
     tidied: bool = field(default=False, metadata=until("quest"))
     fetched: str = field(default="", metadata=until("quest"))
@@ -263,12 +321,15 @@ class QuestMemory:
     # So many of the monsters that have it had been killed, and the time gone since without another one.
     fallen: int = field(default=0, metadata=until("quest"))
     vain_ms: int = field(default=0, metadata=until("quest"))
+    # Monsters that no quest counts (Material.tally): how many of them had fallen before this hunt.
+    tallied: dict[int, int] = field(default_factory=dict, metadata=until("quest"))
     # Step number to how often its trial was begun.
     trials: dict[int, int] = field(default_factory=dict, metadata=until("quest"))
     arena: Arena = field(default_factory=Arena, metadata=until("quest"))
     course: Course = field(default_factory=Course, metadata=until("step"))
     harvest: Harvest = field(default_factory=Harvest, metadata=until("step"))
     seek: Seek = field(default_factory=Seek, metadata=until("step"))
+    tour: Tour = field(default_factory=Tour, metadata=until("step"))
 
     @property
     def in_the_wild(self) -> bool:
@@ -288,6 +349,8 @@ class Pace:
     exp: float = 0.0
     # Zeny for the potions drunk there.
     drunk: int = 0
+    # The potions were gone once with all of it done: we may go back and hand it in.
+    spared: bool = False
 
     @property
     def rate(self) -> float:

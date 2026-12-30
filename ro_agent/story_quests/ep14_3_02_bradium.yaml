@@ -1,0 +1,41 @@
+# 艾爾帝卡斯汀的將軍傑盧拓跟著軍隊到了火焰盆地，找人把契休偷走的鈽鐳箱追回來。先打一個亂動的箱子給他看，
+# 之後每天可以幫他收十個（exp_quests/ep14_3.yaml）。箱子只有 30 HP，不管用什麼打，一下都只扣 1；全圖只有 5 個。
+# 他只認得在艾爾帝卡斯汀查過阿哈特的人（變數 ep13_3_secret 到 24），所以要先做完 EP13.3 的那一段。
+name: 傑盧拓的鈽鐳箱
+chapter: EP14.3 夢羅克
+levels: [140, 275]
+script: npc/re/quests/quests_14_3_bis.txt
+after: [塔莫琳的裂縫, 督察的密令]
+quest_ids: [7578, 7579]
+opens: [每日任務「飛來飛去的箱子」]
+exp: [300000, 300000]
+done: {quest: [7579, 7580]}
+never_sell: [6392]
+steps:
+- when: {quest: 7578, hunted: true, has: {6392: 1}}
+  do: talk
+  npc: {map: moro_vol, x: 136, y: 84}
+  nearest_town: mid_camp
+  answers:
+  - {zh: 什麼時候開始？, en: "When do I start?"}
+  next: {quest: 7579}
+  source: quests_14_3_bis.txt:902-944
+- when: {quest: 7578}
+  do: gather
+  items:
+  - {kill: 3061, quest: 7578, count: 1, from: [{map: moro_vol}]}
+  - {item: 6392, count: 1, from: [{monster: 3061, map: moro_vol, few: true, fly: true}]}
+# 第一次說話只敘舊、給一張貢獻證明書，沒有任務；馬上再說一次才會給。
+- when: {no_quest: true}
+  do: talk
+  npc: {map: moro_vol, x: 136, y: 84}
+  nearest_town: mid_camp
+  needs_room: {slots: 2, weight: 140}
+  retry: 3
+  answers:
+  - {zh: 你為什麼在這裡？, en: "Why are you here?"}
+  - {zh: 什麼懷疑？, en: "What suspicion?"}
+  - {zh: 你在擔心什麼？, en: "You're concerned?"}
+  - {zh: 順便把被偷的鈽鐳拿回來。, en: And retrieve the stolen Bradiums as well.}
+  next: {quest: 7578}
+  source: quests_14_3_bis.txt:804-901

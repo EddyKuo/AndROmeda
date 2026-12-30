@@ -17,7 +17,7 @@ from pathlib import Path
 from typing import Any
 
 from ro_agent.config.plan_name import WITH
-from ro_agent.config.profile import Problem
+from ro_agent.config.problem import Problem
 from ro_agent.config.routes import Named, Route, Stage, Step, Training, ammo_at
 from ro_agent.config.tree import Map, Node, Scalar, Seq, step, to_data
 from ro_agent.engine.types import SourceRef
@@ -178,7 +178,7 @@ def _choice(grounds: Grounds, row: Node, problems: list[Problem]) -> Choice | No
     text, at = str(name[0].value or "").strip(), name[0].at
     some = grounds.find(text)
     if len(some) != 1:
-        problems.append(Problem(_not_one(grounds, text, some), at, "config.route"))
+        problems.append(Problem(not_one(grounds, text, some), at, "config.route"))
         return None
     ground = some[0]
     levels = to_data(found[0]) if isinstance(row, Map) and (found := step(row, "levels")) else None
@@ -189,7 +189,7 @@ def _choice(grounds: Grounds, row: Node, problems: list[Problem]) -> Choice | No
     return Choice(ground, low, high, at)
 
 
-def _not_one(grounds: Grounds, text: str, some: Sequence[Ground]) -> str:
+def not_one(grounds: Grounds, text: str, some: Sequence[Ground]) -> str:
     if some:
         names = "、".join(f"{g.map}（{g.title or f'{g.low}–{g.high} 級'}）" for g in some[:8])
         return f"叫「{text}」的地圖有 {len(some)} 張，請寫代號：{names}"

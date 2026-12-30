@@ -1,0 +1,43 @@
+# 衛恩每天收 30 個光澤傑勒比結晶，20 萬／20 萬經驗和 1 個平安符(小)。
+# 接了以後食人波利除了平常的 20% 還有 50% 會直接掉進背包，所以大約打 45 隻。
+chapter: 馬來港
+kind: daily
+name: 衛恩的傑勒比結晶
+after: 馬來港的謹慎村民
+levels: [100, 275]
+again: 7392
+script: npc/re/quests/quests_malaya.txt
+quest_ids: [7391]
+exp: [200000, 200000]
+never_sell: [6498]
+reward: [{item: 6497, count: 1}]
+steps:
+- when: {quest: 7391, has: {6498: 30}}
+  do: talk
+  npc: &woeon {map: malaya, x: 295, y: 171}
+  nearest_town: malaya
+  needs_room: &room {slots: 1, weight: 100}
+  answers:
+  - {zh: 商人與他的蒐集品, en: The Dealer and his Collection}
+  takes: [{item: 6498, count: 30}]
+  gives: [{item: 6497, count: 1}]
+  next: {quest: 7392}
+  source: quests_malaya.txt:1713-1740
+- when: {quest: 7391}
+  do: gather
+  items:
+  - item: 6498  # 光澤傑勒比結晶
+    count: 30
+    from:
+    - {monster: 2316, map: ma_fild01, amount: 40, chance_pct: 20}
+- when: {no_quest: true}
+  do: talk
+  npc: *woeon
+  nearest_town: malaya
+  needs_room: *room
+  answers:
+  - {zh: 商人與他的蒐集品, en: The Dealer and his Collection}
+  - {zh: 好啊，沒問題。, en: "Yeah, sure."}
+  - {zh: 交給我吧！, en: "Leave it to me!"}
+  next: {quest: 7391}
+  source: quests_malaya.txt:1677-1712,1741-1764

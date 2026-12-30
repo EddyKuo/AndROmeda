@@ -1,0 +1,105 @@
+# 魯賓布勒格家族的支線：替三兄弟傳話，再幫祕密基地的孩子們做三件事：33 隻牛頭人王、12 塊柔軟的絲綢、一本圖書館的書。
+# 圖書管理員的四題照腳本回答。孩子們做完前，那本書一次只能借一本。
+name: 魯賓布勒格家的孩子
+chapter: EP16.1 七王
+levels: [100, 275]
+script: npc/re/quests/quests_16_1.txt
+quest_ids: [14496, 14497, 14498, 14499, 14501, 14502, 14503, 14504, 14505, 14506, 14507]
+after: 王宮的請帖
+exp: [1000000, 500000]
+reward: [{item: 6919, count: 10}]
+steps:
+- when: {quest: 14507}
+  do: talk
+  npc: {name: 馬西米利安 魯賓布勒格, map: prt_cas_q, x: 90, y: 186}
+  nearest_town: prontera
+  needs_room: {slots: 1, weight: 100}
+  next: {order: 99}
+  source: quests_16_1.txt:5884-6126
+- when: {quest: 14506}
+  do: talk
+  npc: {name: Kiddo, map: prontera, x: 271, y: 70}
+  nearest_town: prontera
+  next: {quest: 14507}
+  source: quests_16_1.txt:8276-8346
+- when: {quest: 14505}
+  do: talk
+  npc: {name: 馬西米利安 魯賓布勒格, map: prt_cas_q, x: 90, y: 186}
+  nearest_town: prontera
+  next: {quest: 14506}
+  source: quests_16_1.txt:5884-6126
+- when: {quest: 14504}
+  do: talk
+  npc: {name: 海茉特 魯賓布勒格, map: yuno_fild01, x: 242, y: 175}
+  nearest_town: aldebaran
+  next: {quest: 14505}
+  source: quests_16_1.txt:8499-8597
+- when: {quest: 14503}
+  do: talk
+  npc: {name: 包孚 魯賓布勒格, map: prt_cas_q, x: 96, y: 186}
+  nearest_town: prontera
+  needs_room: {slots: 1, weight: 20}
+  next: {quest: 14504}
+  source: quests_16_1.txt:7042-7806
+- when: {quest: 14502}
+  do: talk
+  npc: {name: 愛子 魏格納, map: prt_cas_q, x: 94, y: 7}
+  nearest_town: prontera
+  next: {quest: 14503}
+  source: quests_16_1.txt:11698-11901
+- when: {quest: 14501}
+  do: talk
+  npc: {name: 包孚 魯賓布勒格, map: prt_cas_q, x: 96, y: 186}
+  nearest_town: prontera
+  needs_room: {slots: 1, weight: 20}
+  next: {quest: 14502}
+  source: quests_16_1.txt:7042-7806
+- when: {quest: 14499, hunted: true, has: {6926: 1, 7166: 12}}
+  do: talk
+  npc: {name: Kiddo, map: prontera, x: 271, y: 70}
+  nearest_town: prontera
+  next: {quest: 14501}
+  source: quests_16_1.txt:8276-8346
+- when: {quest: 14499, hunted: true, has: {7166: 12}}
+  do: talk
+  npc: {name: Uptight Librarian, map: prt_cas, x: 343, y: 67}
+  nearest_town: prontera
+  needs_room: {slots: 1, weight: 20}
+  answers:
+  - {zh: 紀念擊敗魔王夢羅克。, en: In memory of defeating Morocc.}
+  - {zh: 7個王室家族都出席了。, en: 7 royal families attended it.}
+  - {zh: 凱渥寶樂格家與發特家。, en: Geoborg and Walther.}
+  - {zh: 你是說凱渥寶樂格家嗎？, en: "You mean the Geoborg?"}
+  next: {has: {6926: 1}}
+  source: quests_16_1.txt:13634-13811
+- when: {quest: 14499, hunted: true}
+  do: gather
+  items:
+  - {item: 7166, count: 12, from: [{monster: 1416, name: 仙女芙蓉, map: gon_dun03, amount: 67, chance_pct: 6.9}], shop: ~}
+  source: quests_16_1.txt:8298-8320
+- when: {quest: 14499}
+  do: gather
+  items:
+  - {kill: 1310, quest: 14499, count: 33, from: [{map: gl_dun02}]}
+  source: quest_db.yml 14499
+- when: {quest: 14498}
+  do: talk
+  npc: {name: Kiddo, map: prontera, x: 271, y: 70}
+  nearest_town: prontera
+  next: {quest: 14499}
+  source: quests_16_1.txt:8276-8346
+- when: {quest: 14497}
+  do: talk
+  npc: {name: 包孚 魯賓布勒格, map: prt_cas_q, x: 96, y: 186}
+  nearest_town: prontera
+  inputs:
+  - {kind: text, value: "1618"}
+  next: {quest: 14498}
+  source: quests_16_1.txt:7042-7806
+- when: {quest: 14496}
+  do: talk
+  npc: {name: 愛子 魏格納, map: prt_cas_q, x: 94, y: 7}
+  nearest_town: prontera
+  needs_room: {slots: 1, weight: 20}
+  next: {quest: 14497}
+  source: quests_16_1.txt:11698-11901

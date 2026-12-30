@@ -15,6 +15,7 @@ from ro_agent.behavior.memory import Memory
 from ro_agent.behavior.situation import Situation
 from ro_agent.behavior.town import barrow, brewing, brews, goods, potions, storing
 from ro_agent.behavior.town.state import Trip
+from ro_agent.config.models import Craft
 from ro_agent.config.profile import LoadedProfile
 from ro_agent.engine.ports import PlanContext
 from ro_agent.engine.types import ActionKind, Mode, RunState, SkillState, SkillTarget, SourceRef
@@ -216,7 +217,7 @@ def test_not_more_than_there_is_time_and_sp_for() -> None:
     many = has({GUIDE: 1, BOWL: 400, BOTTLE: 400, WHITE_HERB: 400})
     s = seen(many)
     # 1,000 SP at 5 each.
-    assert sum(brews.plan(s).now.values()) == brews.MOST == 200
+    assert sum(brews.plan(s).now.values()) == Craft().brew_per_trip == 200
     tired = replace(s, context=replace(s.context, frame=replace(s.frame, self=replace(s.me, sp=60))))
     assert sum(brews.plan(tired).now.values()) == 12
 

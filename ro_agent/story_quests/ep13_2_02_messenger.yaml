@@ -1,0 +1,281 @@
+# 「精靈阿科的請託」：史波浪壯麗的守衛阿科請人去找朋友泰拉。Base 120,000、Job 10,000、史波浪壯麗硬幣 25 枚、魔怒克銅幣 15 枚。
+# 做完第一趟（拿到任務 7058）以後，營區的寵物飼養員、魔怒克的加爾頓 史特姆和史波浪壯麗的守護精靈匠人就會給委託。
+# 樹根的洞（spl_fild01 375,109）進去會少三成 HP。果實也一樣：同一顆再摸一次有一半機率少三成 HP。
+# 史努連（7064）會把身上的世界樹果實全部收走，不是只收 6 顆。自己的世界樹果實要先存倉。
+# 牢房（man_in01 13,125 那一塊）只能從史努連旁邊的門進去。客戶端的導航不認得那扇門，所以寫成步驟。
+name: 精靈阿科的請託
+chapter: EP13.2 與異種族的相遇
+after: 異界語翻譯戒指
+levels: [100, 275]
+opens: 加爾頓的狩獵、收集龍蛋和守護精靈匠人的委託
+script: npc/quests/quests_13_2.txt
+quest_ids: [7056, 7057, 7058, 7059, 7060, 7061, 7062, 7063, 7064, 7065, 7066, 7067, 7068, 7069, 7070, 7071]
+exp: [120000, 10000]
+reward: [{item: 6081, count: 25}, {item: 6080, count: 15}]
+never_sell: [2782, 607, 6084, 6085, 6080, 6081]
+steps:
+# 一、阿科的請託，跟著打結的草走
+- when: {no_quest: true}
+  do: talk
+  npc: &arc {map: spl_in01, x: 32, y: 306}
+  nearest_town: splendide
+  wear: [2782]
+  needs_room: &room {slots: 3, weight: 100}
+  retry: 4
+  answers:
+  - {zh: 是。, en: Yes.}
+  - {zh: 什麼事？, en: "What favor?"}
+  - {zh: 好，我來幫你。, en: "Sure, I will do it."}
+  next: {quest: 7056}
+  source: quests_13_2.txt:534-680
+- when: {quest: 7056}
+  do: talk
+  npc: {map: spl_fild02, x: 45, y: 214}
+  nearest_town: spl_fild02
+  fight_back: true
+  next: {quest: 7057}
+  source: quests_13_2.txt:952-963
+# 從洞裡掉下來離石像 98 格。整張圖都算到了：路上怪多，會用蒼蠅翅膀，落點不一定在石像這一帶。
+- when: {quest: 7057, map: nyd_dun01}
+  do: talk
+  npc: &rock {map: nyd_dun01, x: 58, y: 223}
+  nearest_town: nyd_dun01
+  fight_back: true
+  needs_room: *room
+  next: {quest: 7058}
+  source: quests_13_2.txt:1100-1146
+- when: {quest: 7057, order: 2}
+  do: talk
+  npc: {map: spl_fild01, x: 375, y: 109, touch: true}
+  nearest_town: spl_fild01
+  fight_back: true
+  well_pct: 60
+  answers:
+  - {zh: 追蹤痕跡。, en: Follow the trace.}
+  - {zh: 進去。, en: Go inside.}
+  next: {map: nyd_dun01}
+  source: quests_13_2.txt:1056-1098
+- when: {quest: 7057, order: 1}
+  do: talk
+  npc: {map: spl_fild01, x: 341, y: 109}
+  nearest_town: spl_fild01
+  fight_back: true
+  next: {order: 2}
+  source: quests_13_2.txt:1037-1054
+- when: {quest: 7057}
+  do: talk
+  npc: {map: spl_fild02, x: 328, y: 323}
+  nearest_town: spl_fild02
+  fight_back: true
+  next: {order: 1}
+  source: quests_13_2.txt:1016-1035
+# 二、泰拉不見了。去魔怒克打聽
+# 洞裡沒有傳點，只有這根樹幹爬得出去。客戶端的導航不認得它，身上又沒有蝴蝶翅膀時，不寫這一步就出不來。
+- when: {quest_any: [7058, 7060], map: nyd_dun01}
+  do: talk
+  npc: {map: nyd_dun01, x: 62, y: 233, touch: true}
+  stand: [62, 232]
+  nearest_town: nyd_dun01
+  fight_back: true
+  answers:
+  - {zh: 爬上去。, en: Climb up.}
+  next: {map: spl_fild01}
+  source: quests_13_2.txt:1334-1350
+- when: {quest: 7058}
+  do: talk
+  npc: *arc
+  nearest_town: splendide
+  wear: [2782]
+  needs_room: *room
+  retry: 4
+  answers:
+  - {zh: 什麼？發生什麼事了？, en: "What? What happened?"}
+  - {zh: 全身都是傷？, en: "Covered with wounds?"}
+  - {zh: 你的責任感真強。, en: You have a strong sense of responsibility.}
+  - {zh: 你想做什麼？, en: "What are you trying to do?"}
+  - {zh: 你可以離開崗位嗎？, en: "Is it okay for you to leave your post?"}
+  next: {quest: 7059}
+  source: quests_13_2.txt:703-794
+- when: {quest: 7059}
+  do: talk
+  npc: *rock
+  nearest_town: nyd_dun01
+  fight_back: true
+  needs_room: *room
+  next: {quest: 7060}
+  source: quests_13_2.txt:1154-1169
+- when: {quest: 7060}
+  do: talk
+  npc: {map: manuk, x: 278, y: 177}
+  nearest_town: manuk
+  wear: [2782]
+  needs_room: *room
+  answers:
+  - {zh: 保持安靜，在一旁聽。, en: Keep quiet and listen.}
+  next: {quest: 7061}
+  source: quests_13_2.txt:1352-1450
+- when: {quest: 7061}
+  do: talk
+  npc: &snorren {map: man_in01, x: 175, y: 59}
+  nearest_town: manuk
+  wear: [2782]
+  needs_room: *room
+  retry: 4
+  answers:
+  - {zh: 關於被抓的妖精。, en: About the Captured Fairy.}
+  - {zh: 你為什麼想跟她談？, en: "Why do you want to talk to her?"}
+  - {zh: 你的朋友？, en: "Your friend?"}
+  - {zh: 也許是那樣……, en: That could be right...}
+  - {zh: 什麼都瞞不過你……, en: Nothing gets past you...}
+  next: {quest: 7062}
+  source: quests_13_2.txt:1550-1745
+# 三、六顆世界樹果實：阿科給 3 顆，樹下撿 3 顆
+- when: {quest: 7062}
+  do: talk
+  npc: *arc
+  nearest_town: splendide
+  wear: [2782]
+  needs_room: *room
+  next: {quest: 7063}
+  source: quests_13_2.txt:801-848
+- when: {quest: 7063, order: 2}
+  do: talk
+  npc: {map: spl_fild01, x: 329, y: 29}
+  nearest_town: spl_fild01
+  fight_back: true
+  well_pct: 60
+  needs_room: *room
+  next: {quest: 7064}
+  source: quests_13_2.txt:2653-2672
+- when: {quest: 7063, order: 1}
+  do: talk
+  npc: {map: spl_fild01, x: 312, y: 79}
+  nearest_town: spl_fild01
+  fight_back: true
+  well_pct: 60
+  needs_room: *room
+  next: {order: 2}
+  source: quests_13_2.txt:2604-2617
+- when: {quest: 7063}
+  do: talk
+  npc: {map: spl_fild01, x: 357, y: 44}
+  nearest_town: spl_fild01
+  fight_back: true
+  well_pct: 60
+  needs_room: *room
+  next: {order: 1}
+  source: quests_13_2.txt:2555-2568
+- when: {quest: 7064, has: {607: 6}}
+  do: talk
+  npc: *snorren
+  nearest_town: manuk
+  wear: [2782]
+  needs_room: *room
+  next: {lacks: {607: 1}}
+  source: quests_13_2.txt:1752-1781
+# 四、牢房裡的守護精靈
+- when: {quest: 7064, region: &cell {map: man_in01, x: [5, 35], y: [112, 140]}}
+  do: talk
+  npc: {map: man_in01, x: 17, y: 128}
+  nearest_town: manuk
+  wear: [2782]
+  needs_room: *room
+  next: {quest: 7065}
+  source: quests_13_2.txt:2064-2085
+- when: {quest: 7065, region: *cell, order: 1}
+  do: talk
+  npc: &luik {map: man_in01, x: 19, y: 126}
+  nearest_town: manuk
+  wear: [2782]
+  needs_room: *room
+  answers:
+  - {zh: 為了拿給洞窟裡的邪派……, en: To give it to a Sapha in a cave...}
+  - {zh: 不是那樣的！, en: "That's not true!"}
+  next: {quest: 7066}
+  source: quests_13_2.txt:2205-2270
+- when: {quest: 7065, region: *cell}
+  do: talk
+  npc: {map: man_in01, x: 22, y: 126}
+  nearest_town: manuk
+  wear: [2782]
+  needs_room: *room
+  answers:
+  - {zh: 你的名字是泰拉嗎？, en: "Is your name Terra?"}
+  next: {order: 1}
+  source: quests_13_2.txt:1889-2022
+- when: {quest: 7067, region: *cell}
+  do: talk
+  npc: *luik
+  nearest_town: manuk
+  wear: [2782]
+  needs_room: *room
+  answers:
+  - {zh: 冷靜一點！, en: Calm down!}
+  next: {quest: 7068}
+  source: quests_13_2.txt:2283-2334
+# 門不讓人進去：果實還沒交，或在路上被當補品吃掉了。任務總共只給 6 顆，沒有第二次。
+- when: {quest: 7064, order: 1, lacks: {607: 6}}
+  do: gather
+  by_hand: 牢房的門沒開。史努連要 6 顆天地樹果實，任務給的 6 顆已經不夠了，請自己補到 6 顆再繼續
+  items:
+  - {item: 607, count: 6}
+  next: {has: {607: 6}}
+  source: quests_13_2.txt:1753-1780
+- when: {quest_any: [7064, 7065, 7067]}
+  do: talk
+  npc: {map: man_in01, x: 183, y: 58, touch: true}
+  nearest_town: manuk
+  told:
+  - {zh: 門鎖住了, en: The doors are locked, order: 1}
+  next: {region: *cell}
+  source: quests_13_2.txt:1860-1880
+# 五、向石化的邪派拿證據
+- when: {quest: 7066}
+  do: talk
+  npc: *rock
+  nearest_town: nyd_dun01
+  fight_back: true
+  needs_room: *room
+  answers:
+  - {zh: 披肩, en: Muffler}
+  - {zh: 鈽鐳碎片, en: Fragment of Bradium}
+  next: {quest: 7067}
+  source: quests_13_2.txt:1184-1240
+- when: {quest: 7068}
+  do: talk
+  npc: *rock
+  nearest_town: nyd_dun01
+  fight_back: true
+  wear: [2782]
+  needs_room: *room
+  answers:
+  - {zh: 難道……？, en: "You don't mean..?"}
+  next: {quest: 7069}
+  source: quests_13_2.txt:1246-1307
+- when: {quest: 7069}
+  do: talk
+  npc: *snorren
+  nearest_town: manuk
+  wear: [2782]
+  needs_room: *room
+  next: {quest: 7070}
+  source: quests_13_2.txt:1811-1840
+- when: {quest: 7070}
+  do: talk
+  npc: *arc
+  nearest_town: splendide
+  wear: [2782]
+  needs_room: *room
+  next: {quest: 7071}
+  source: quests_13_2.txt:871-886
+- when: {quest: 7071}
+  do: talk
+  npc: {map: spl_in02, x: 236, y: 92}
+  nearest_town: splendide
+  wear: [2782]
+  needs_room: *room
+  answers:
+  - {zh: 阿科？, en: "Arc?"}
+  - {zh: 原來是這樣。, en: "So that's what happened."}
+  next: {order: 99}
+  source: quests_13_2.txt:2370-2467

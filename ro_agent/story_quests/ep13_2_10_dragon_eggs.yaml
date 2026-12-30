@@ -1,0 +1,63 @@
+# 「收集龍蛋」：每天一次（到凌晨 4 點才能再接），替營區的寵物飼養員撿 10 顆暴躁龍蛋。Base、Job 各 40,000，兩種硬幣各 1 枚。
+# 蛋在史波浪壯麗粗暴者的傷口 1 樓有 6 個地方，撿走後 7 分鐘才會再有，所以要繞兩圈。2 樓也有，但免費傳送師不到那裡。
+# 冷卻時間到了以後，第一次找他只是把舊的紀錄銷掉，再說一次才接得到。
+name: 收集龍蛋
+chapter: EP13.2 與異種族的相遇
+kind: daily
+again: 7078
+after: 精靈阿科的請託
+levels: [110, 275]
+script: npc/quests/quests_13_2.txt
+quest_ids: [7077]
+exp: [40000, 40000]
+reward: [{item: 6080, count: 1}, {item: 6081, count: 1}]
+never_sell: [6080, 6081, 6093]
+steps:
+- when: {no_quest: true}
+  do: talk
+  npc: &breeder {map: mid_camp, x: 146, y: 306}
+  nearest_town: mid_camp
+  needs_room: &room {slots: 1, weight: 100}
+  retry: 4
+  answers:
+  - {zh: 可愛寵物調查。, en: Cute pet investigation.}
+  - {zh: 是。, en: Yes.}
+  - {zh: 好啊。, en: Sure.}
+  next: {quest: 7077}
+  source: quests_13_2.txt:3155-3189
+# 撿完了，從樹幹爬出去：洞裡沒有傳點，蝴蝶翅膀用完時只有這條路。
+- when: {quest: 7077, has: {6093: 10}, map: nyd_dun01}
+  do: talk
+  npc: {map: nyd_dun01, x: 62, y: 233, touch: true}
+  stand: [62, 232]
+  nearest_town: nyd_dun01
+  fight_back: true
+  answers:
+  - {zh: 爬上去。, en: Climb up.}
+  next: {map: spl_fild01}
+  source: quests_13_2.txt:1334-1350
+- when: {quest: 7077, has: {6093: 10}}
+  do: talk
+  npc: *breeder
+  nearest_town: mid_camp
+  needs_room: *room
+  answers:
+  - {zh: 可愛寵物調查。, en: Cute pet investigation.}
+  next: {quest: 7078}
+  source: quests_13_2.txt:3105-3121
+- when: {quest: 7077}
+  do: talk
+  npc: {map: nyd_dun01, x: 59, y: 185}
+  also:
+  - {map: nyd_dun01, x: 100, y: 210}
+  - {map: nyd_dun01, x: 98, y: 142}
+  - {map: nyd_dun01, x: 74, y: 68}
+  - {map: nyd_dun01, x: 258, y: 134}
+  - {map: nyd_dun01, x: 244, y: 157}
+  nearest_town: nyd_dun01
+  in_turn: true
+  fight_back: true
+  retry: 60
+  needs_room: *room
+  next: {has: {6093: 10}}
+  source: quests_13_2.txt:3254-3291

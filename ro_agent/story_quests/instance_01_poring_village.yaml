@@ -1,0 +1,66 @@
+# 波利村：一個人就能過的副本，腳本讓 Base 30 到 60 的人進去，每天 04:00 可以再進一次（12417，進去的時候就算）。
+# 一條路走到底，三道繩子牆：等艾蜜莉說完第一道才開，每一區的怪剩 3、4 隻就全部倒下，頭目跟著出來，打倒頭目 6 秒後下一道才開。
+# 頭目：巨大黃金波利 72,118 HP、巨大琥珀波利 72,810 HP、國王波利 140,000 HP，等級都是 35，攻擊力 100 上下。
+# 地上的藍色光柱會讓人變身一分鐘，全能力 +20 三十秒，沒有壞處，路過就踩到。
+# 經驗都在怪身上，艾蜜莉只給一個波利寶盒，第一次再加一件嘴邊的蔥或紅蘿蔔。exp 是全部的怪加起來。
+# 倒下就回存檔點，當天不能再進去：艾蜜莉會說看起來很累。
+# 等級從 55 開始：弓箭手 40、45、50 級都在國王波利那裡把藥水用完，獵人 55 級走一趟 29 分鐘。
+# 波利寶盒不開，存進倉庫。
+name: 波利村
+chapter: 單人副本
+kind: daily
+levels: [55, 60]
+script: npc/re/instances/PoringVillage.txt
+quest_ids: [12416]
+again: 12417
+exp: [80000, 64000]
+reward: [{item: 23302, count: 1}]
+never_sell: [19238, 19239]
+opens: 第一次另外送波利村的蔥或紅蘿蔔（頭飾，下層）
+steps:
+- when: {map: 1@begi}
+  do: trial
+  trial_data:
+    kind: tour
+    map: 1@begi
+    start: [100, 22]
+    acts:
+    - {text: 走到艾蜜莉旁邊, treads: [106, 27], near: 1, until: {out: [[140, 37]]}, wait_s: 8, room: [90, 10, 145, 50]}
+    - {text: 等第一道牆打開, treads: [142, 38], near: 1, until: {after_s: 30}}
+    - text: 打第一區的波利
+      room: [146, 20, 230, 85]
+      round: &first [[160, 34], [178, 38], [190, 50], [170, 67], [150, 67], [125, 68], [101, 67], [60, 56], [28, 74], [27, 90], [57, 113], [70, 113], [86, 113]]
+    - {text: 打巨大黃金波利, kills: [3811], room: [95, 88, 154, 125], round: [[128, 104]], comes_s: 15, wait_s: 8}
+    - text: 打第二區的波利
+      room: [155, 90, 230, 150]
+      round: &second [[193, 97], [203, 107], [214, 110], [205, 130], [192, 143], [160, 143], [142, 143], [124, 143], [104, 143], [84, 143], [68, 143], [52, 143]]
+    - {text: 打巨大琥珀波利, kills: [3812], room: [15, 150, 62, 210], round: [[42, 170]], comes_s: 15, wait_s: 8}
+    - text: 打第三區的波利
+      room: [60, 180, 215, 210]
+      round: &third [[84, 197], [100, 197], [111, 197], [130, 185], [148, 185]]
+    - {text: 打國王波利, kills: [3810], round: [[180, 193]], comes_s: 22}
+    - {text: 和艾蜜莉說話出去, speaks: [[199, 186]], until: {leaves: true}, comes_s: 10}
+  answers: []
+  next: {map: prt_fild05}
+  source: PoringVillage.txt:283-640
+# 時間到了要先找她一次，把舊紀錄清掉。
+- when: {quest: 12417, timer: over}
+  do: talk
+  npc: &emily {name: Emily, map: prt_fild05, x: 145, y: 235}   # 艾蜜莉
+  nearest_town: prt_fild05
+  answers: []
+  next: {no_quest: true}
+  source: PoringVillage.txt:215-230
+- when: {no_quest: true, not_map: 1@begi}
+  do: instance
+  npc: *emily
+  nearest_town: prt_fild05
+  retry: 4
+  create: &talk
+  - {zh: 進入副本, en: Enter the dungeon}
+  - {zh: 建立入口, en: Create the entrance}
+  - {zh: 誰說我要跟妳去冒險了？, en: "Who said I will adventure with you?"}
+  - {zh: 相應的報酬？, en: "Proper Reward?"}
+  enter: *talk
+  next: {map: 1@begi}
+  source: PoringVillage.txt:153-270

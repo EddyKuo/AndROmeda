@@ -1,0 +1,129 @@
+# 16441 期間四個機器人都要問（16442–16445），艾朵兒那一份還要再看清掃機器人（16453）。
+# 16452 完成後任務視窗會空，order：10 記著要去 106,65。
+name: 賢者遺跡 傭兵的紀錄
+chapter: EP17.2 賢者遺跡
+levels: [130, 275]
+script: npc/re/quests/quests_17_2.txt
+quest_ids: [17381, 16440, 16441, 16442, 16443, 16444, 16445, 16453, 16446, 16447, 16448, 16449, 16450, 16451, 16452, 18002]
+after: 賢者遺跡 故障的中繼器
+exp: [1800000, 0]
+done: {quest: 18002}
+steps:
+- when: {quest: 17381}
+  do: talk
+  npc: {name: 菲洛芬泰斯, map: ba_in01, x: 206, y: 106}
+  nearest_town: ba_maison
+  next: {quest: 16440}
+  source: "quests_17_2.txt:1661-1748"
+- when: {quest: 16440}
+  do: talk
+  npc: {name: 狄恩, map: ba_in01, x: 203, y: 103}
+  nearest_town: ba_maison
+  answers:
+  - {zh: 大宅管理員。, en: The Mansion Manager.}
+  - {zh: 接受。, en: Accept.}
+  next: {quest: 16441}
+  source: "quests_17_2.txt:1750-1899"
+- when: {quest: 16442}
+  do: talk
+  npc: {name: 尤納斯, map: ba_maison, x: 189, y: 56}
+  nearest_town: ba_maison
+  fight_back: true
+  answers:
+  - {zh: 我很好奇那個叫H先生的人。, en: "I'm curious about the guy named Mr. H."}
+  next: {lacks: {}}
+  source: "quests_17_2.txt:2671-2816"
+- when: {quest: 16443}
+  do: talk
+  npc: {name: 史基菲, map: ba_maison, x: 318, y: 169}
+  nearest_town: ba_maison
+  fight_back: true
+  source: "quests_17_2.txt:2823-2908"
+- when: {quest: 16444}
+  do: talk
+  npc: {name: 亞多倫, map: ba_maison, x: 249, y: 161}
+  nearest_town: ba_maison
+  fight_back: true
+  next: {quest: 16453}
+  source: "quests_17_2.txt:2913-3023"
+- when: {quest: 16453}
+  do: talk
+  npc: {name: 搓澡師, map: ba_maison, x: 357, y: 291}
+  nearest_town: ba_maison
+  fight_back: true
+  source: "quests_17_2.txt:3165-3187"
+- when: {quest: 16445}
+  do: talk
+  npc: {name: 小高, map: ba_maison, x: 232, y: 310}
+  nearest_town: ba_maison
+  fight_back: true
+  resumes_s: 20
+  answers:
+  - {zh: 發現的痕跡。, en: Traces of Discovery.}
+  source: "quests_17_2.txt:3028-3156"
+- when: {quest: 16441}
+  do: talk
+  npc: {name: 小蟲, map: ba_in01, x: 202, y: 108}
+  nearest_town: ba_maison
+  answers:
+  - {zh: 傭兵們。, en: The Mercenaries.}
+  - {zh: 與企業私下聯絡的證據。, en: Evidence of internal communication with the enterprise.}
+  next: {quest: 16446}
+  source: "quests_17_2.txt:1901-2105"
+- when: {quest: 16446}
+  do: talk
+  npc: {name: 莉德希, map: ba_in01, x: 208, y: 110}
+  nearest_town: ba_maison
+  next: {quest: 16447}
+  source: "quests_17_2.txt:2107-2216"
+- when: {quest: 16447}
+  do: talk
+  npc: {name: 卡亞托斯, map: ba_in01, x: 207, y: 102}
+  nearest_town: ba_maison
+  next: {quest: 16448}
+  source: "quests_17_2.txt:2218-2281"
+- when: {quest: 16448}
+  do: talk
+  npc: {name: 小蟲, map: ba_in01, x: 202, y: 108}
+  nearest_town: ba_maison
+  next: {quest: 16449}
+  source: "quests_17_2.txt:1901-2105"
+- when: {quest: 16449}
+  do: talk
+  npc: {name: 卡亞托斯, map: ba_maison, x: 103, y: 92}
+  nearest_town: ba_maison
+  fight_back: true
+  needs_room: {slots: 1, weight: 5}
+  next: {quest: 16450}
+  source: "quests_17_2.txt:2450-2619"
+- when: {quest: 16450}
+  do: talk
+  npc: {name: 狄恩, map: ba_maison, x: 100, y: 90}
+  nearest_town: ba_maison
+  fight_back: true
+  next: {quest: 16451}
+  source: "quests_17_2.txt:2621-2655"
+- when: {quest: 16451}
+  do: talk
+  npc: {name: 卡亞托斯, map: ba_maison, x: 103, y: 92}
+  nearest_town: ba_maison
+  fight_back: true
+  needs_room: {slots: 1, weight: 5}
+  next: {quest: 16452}
+  source: "quests_17_2.txt:2450-2619"
+- when: {quest: 16452}
+  do: talk
+  npc: {name: 拓堤奧, map: ba_in01, x: 205, y: 109}
+  nearest_town: ba_maison
+  needs_room: {slots: 1, weight: 5}
+  answers:
+  - {zh: 我想再多聽一下。, en: "I'll listen more."}
+  next: {no_quest: true, order: 10}
+  source: "quests_17_2.txt:2283-2425"
+- when: {no_quest: true, order: [0, 10]}
+  do: talk
+  npc: {name: 小蟲, map: ba_maison, x: 116, y: 67}
+  nearest_town: ba_maison
+  fight_back: true
+  next: {quest: 18002}
+  source: "quests_17_2.txt:3200-3339"

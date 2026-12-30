@@ -1,0 +1,157 @@
+# 「德瓦他的傳說」：替加替族的酋長做賈提王冠，收 15 根天堂鳥羽毛，再把沙嗲送給四個人。Base 60 起。
+# 沒有經驗，給賈提王冠（18520）1 頂；做到一半，喀拉喀托火山的守門人就肯放行（dewata 235,56），火山裡也才有人送我們回來。
+# 前四段任務視窗是空的：在屋子外面偷聽、問賢者、問酋長、走到門口再聽一次。問賢者，聽他說什麼就知道做到哪裡。
+# 沙嗲一次給兩串，只送得掉一串。多的留著，下一次沒拿到也還有。
+name: 德瓦他的傳說
+chapter: 德瓦他
+levels: [60, 275]
+script: npc/re/quests/quests_dewata.txt
+quest_ids: [9155, 9156, 9157, 9158, 9159, 9160, 9161, 9162, 9163, 9164, 9165]
+exp: [0, 0]
+reward: [{item: 18520, count: 1}]
+opens: 喀拉喀托火山島
+never_sell: [6405, 6406, 11533, 18520]
+done: {has: {18520: 1}}
+steps:
+- when: {quest: 9165}
+  do: talk
+  npc: &paiko {map: dew_in01, x: 15, y: 49}
+  nearest_town: dewata
+  needs_room: {slots: 2, weight: 200}
+  next: {has: {18520: 1}}
+  source: quests_dewata.txt:452-487
+- when: {quest: 9164}
+  do: talk
+  npc: {map: dewata, x: 78, y: 192}
+  nearest_town: dewata
+  next: {quest: 9165}
+  source: quests_dewata.txt:698-745
+- when: {quest: 9163}
+  do: talk
+  npc: *paiko
+  nearest_town: dewata
+  needs_room: &room {slots: 1, weight: 100}
+  next: {quest: 9164}
+  source: quests_dewata.txt:430-443
+- when: {quest: 9162}
+  do: talk
+  npc: {map: dewata, x: 235, y: 56}
+  nearest_town: dewata
+  answers:
+  - {zh: 部落酋長 帕伊庫, en: Tribal Chief Paiko}
+  next: {quest: 9163}
+  source: quests_dewata.txt:611-675
+- when: {quest: 9161}
+  do: talk
+  npc: *paiko
+  nearest_town: dewata
+  needs_room: *room
+  next: {quest: 9162}
+  source: quests_dewata.txt:410-423
+- when: {quest: 9160}
+  do: talk
+  npc: {map: dew_fild01, x: 185, y: 300}
+  nearest_town: dewata
+  next: {quest: 9161}
+  source: quests_dewata.txt:558-608
+- when: {quest: 9159}
+  do: talk
+  npc: *paiko
+  nearest_town: dewata
+  needs_room: *room
+  next: {quest: 9160}
+  source: quests_dewata.txt:389-401
+- when: {quest: 9158}
+  do: talk
+  npc: {map: dew_fild01, x: 78, y: 288}
+  nearest_town: dewata
+  next: {quest: 9159}
+  source: quests_dewata.txt:520-555
+# 羽毛拿到了，任務視窗又是空的
+- when: {no_quest: true, has: {6406: 1}}
+  do: talk
+  npc: *paiko
+  nearest_town: dewata
+  needs_room: *room
+  answers:
+  - {zh: 當然，我來幫忙, en: "Of course, I can help"}
+  next: {quest: 9158}
+  source: quests_dewata.txt:341-383
+- when: {quest: 9157}
+  do: talk
+  npc: &kasyapa {map: dew_in01, x: 22, y: 48}
+  nearest_town: dewata
+  needs_room: *room
+  next: {has: {6406: 1}}
+  source: quests_dewata.txt:167-209
+- when: {quest: 9156}
+  do: talk
+  npc: *paiko
+  nearest_town: dewata
+  next: {quest: 9157}
+  source: quests_dewata.txt:324-336
+- when: {quest: 9155, has: {6405: 15}}
+  do: talk
+  npc: *paiko
+  nearest_town: dewata
+  next: {quest: 9156}
+  source: quests_dewata.txt:304-323
+- when: {quest: 9155}
+  do: gather
+  items:
+  - {item: 6405, count: 15, from: [{monster: 2153, map: dew_fild01}]}
+  next: {has: {6405: 15}}
+  source: quests_dewata.txt:305
+# 任務視窗是空的
+- when: {no_quest: true, order: 4}
+  do: talk
+  npc: *paiko
+  nearest_town: dewata
+  answers:
+  - {zh: 王、王冠什麼的？, en: "Crown-a-whatsis?"}
+  - {zh: 好，我來幫忙, en: "Ok, I will help"}
+  next: {quest: 9155}
+  source: quests_dewata.txt:262-303
+- when: {no_quest: true, order: 3}
+  do: talk
+  npc: {map: dew_in01, x: 15, y: 33, touch: true}
+  nearest_town: dewata
+  told:
+  - {zh: 理由是什麼？, en: "What is the reason?", order: 4}
+  next: {order: 4}
+  source: quests_dewata.txt:57-86
+- when: {no_quest: true, order: 2}
+  do: talk
+  npc: *paiko
+  nearest_town: dewata
+  answers:
+  - {zh: 我不小心聽到了你們的談話, en: I overheard the story by accident}
+  - {zh: 卡錫亞帕說了王冠的事……, en: Kasyapa was talking about a crown...}
+  told:
+  - {zh: 看得出來你是, en: "I can see you are a traveler,", order: 3}
+  next: {order: 3}
+  source: quests_dewata.txt:227-253
+- when: {no_quest: true, order: 1}
+  do: talk
+  npc: {map: dew_fild01, x: 57, y: 274, touch: true}
+  nearest_town: dewata
+  told:
+  - {zh: 為什麼就是不行呢？, en: "Why won't it work?", order: 5}
+  next: {order: 5}
+  source: quests_dewata.txt:23-54
+- when: {no_quest: true}
+  do: talk
+  npc: *kasyapa
+  nearest_town: dewata
+  retry: 4
+  answers:
+  - {zh: 我好像聽到你們在談王冠的事？, en: I overheard talk about a crown?}
+  - {zh: 有什麼我能幫忙的嗎？, en: Anything I can do to help?}
+  told:
+  - {zh: "啊，來自異鄉的人。", en: "Ah, a stranger to our land.", order: 1}
+  - {zh: 啊，羽毛……！, en: "Ah, the feather......!", order: 2}
+  - {zh: 不如去跟我們部族的首領帕伊庫酋長談談吧。, en: "why don't you talk to our tribe's leader, Chief Paiko.", order: 2}
+  - {zh: 我也沒什麼好說的了。, en: I don't have any more to say., order: 3}
+  - {zh: 旅人，我一直在等你。, en: "I've been waiting for you traveler.", order: 4}
+  next: {order: 2}
+  source: quests_dewata.txt:88-146

@@ -47,8 +47,10 @@ route 練功路線
 aim 要經驗還是錢
 exp_quests 討伐任務
 eden_quests 伊甸園任務
+story_quests 劇情任務
 job_quests 轉職任務
 growth_plan 配點順序
+styles 各流派的內容
 server_features 伺服器功能
 safety 意外處理
 timeouts 等待時間
@@ -73,6 +75,9 @@ enabled 開關
 name 名稱
 skill 技能
 level 技能等級
+GearRow.level 幾級起要
+GearRow.until 用到幾級
+GearRow.item 哪一件
 item 道具
 map 地圖
 npc NPC 位置
@@ -217,6 +222,9 @@ max_min 最多做幾分鐘
 max_deaths 倒下幾次就停
 try_again_hours 幾小時後再試
 never 不做的任務
+chapters 做哪幾章
+errands 每日跑腿
+done 自己做過的
 better_by_pct 要多賺幾 %
 levels_above 怪物等級上限
 max_hit_pct 一下的傷害上限
@@ -274,6 +282,7 @@ save_for_better_pct 為更好的存錢
 other_towns_from_level 幾級起去別的城買
 fetch_weapon_times 專程買武器的門檻
 card_slot_points 卡片洞的分數
+sell_eden_gear 賣掉伊甸園裝備
 effect_points 特殊效果的分數
 
 # When it stops
@@ -291,6 +300,15 @@ stock 存量目標
 stat_targets 素質順序
 skill_targets 技能順序
 stat 素質
+like 照哪個流派打
+maps 每個等級的地圖
+points 素質和技能點法
+OwnStyle.gear 裝備目標
+avoid 不主動打的怪
+arrows 帶哪些箭
+stats 素質點法
+slot 裝備部位
+GearRow.refine 精煉到多少
 
 # Pets and the like
 auto_feed 自動餵食
@@ -333,6 +351,12 @@ sell_others 其他都賣
 sell_others_below_zeny 錢少就全賣
 groups 分類
 clear_storage 清倉庫
+light_bag 少帶一點補給
+own_arrows 專用箭最少幾支
+own_arrows_first 第一趟專用箭幾支
+other_arrows 別種箭帶幾支
+fly_wings_pct 蒼蠅翅膀占負重
+fly_wings_least 蒼蠅翅膀至少可帶
 more_supplies_weight_pct 多帶補給的負重
 casts 帶幾次的份量
 excess 多出來的
@@ -463,6 +487,121 @@ rent_mount 租坐騎
 potions_worth_min 藥水值不值得回城
 wing_if_walk_sec 用蝴蝶翅膀的路程
 repair_zeny 修裝費
+
+# How much, how far, how often: what the program went by before it could be written
+things_worth_a_trip 幾樣東西才去賣
+least_loot_pct 空位最少留多少
+light_below_pct 多輕就不必存倉
+go_home_for_zeny 撿不下多少就回城
+go_home_for_min 撿不下幾分鐘收入
+nearly_full_pct 多滿算快滿
+roomy_slots 幾樣以內不挑
+purse_part 錢的幾分之一不撿
+first_trip_hp_times 第一趟帶幾倍血量
+carry_hp_times 最少和最多帶幾倍
+spare_hp_times 多帶幾倍備用
+room_pct 空位留給藥水的份
+saving_zeny 存錢時當自己多窮
+cheap_first_above_pct 多少血以上喝便宜的
+eat_below_pct 血少於多少就吃
+eat_sp_below_pct 魔力少於多少就吃
+food_weight_pct 食物占負重幾 %
+food_counts_pct 食物抵多少藥水
+small_change_zeny 小錢不限比例
+worth_hp_pct 買多少才值得去
+buff_casts 輔助技能帶幾次
+below 剩幾支就做
+keep_ahead 先存多少支的材料
+levels_ahead 看到後面幾級
+least_gain_zeny 多賺多少才做
+brew_per_trip 一趟最多做幾瓶
+brew_least_gain_zeny 多賺多少才配藥
+brew_tools 一次買幾組瓶子
+shop_hp_times 買藥時身上留幾倍
+clear_storage_zeny 整疊值多少才領
+clear_storage_kinds 一次領幾種來賣
+leftover_pct 賣不掉的多重才存
+ammo_from_storage 從倉庫領幾支箭
+quiver_below 剩幾支就開箭筒
+boss_ready_pct 帶多少藥水就出發
+boss_zeny_pct 打王藥水花多少錢
+boss_syrups 打王帶幾瓶糖漿
+boss_keep_wings 打王留幾個翅膀
+boss_hostiles 打王時圍攻上限
+boss_crowd 王旁邊幾隻就飛走
+boss_lost_hp_times 掉幾倍血就飛走
+boss_wings_zeny 錢少就省著用翅膀
+search_wings 找一隻怪的翅膀
+way_wings 任務路上的翅膀
+wild_wings 危險地圖的翅膀
+search_threat 找怪時多危險才飛
+skill_max_min 學技能最多幾分鐘
+skill_max_deaths 學技能倒下幾次
+skill_until_level 快轉生就不學了
+unsold_wings 找怪翅膀留幾個
+least_attack 武器至少多幾點
+least_defence 防具至少多幾點
+other_town_pct 別城武器要多好
+other_town_attack 別城武器多幾點
+rich_times 錢是價錢幾倍算多
+rich_pct 錢多時要多好
+rich_attack 錢多時多幾點
+fetch_weapon_attack 專程買要多幾點
+strong_weapon_times 好幾倍就先買
+saving_pays_back_times 存錢時武器要回本
+saving_listed_pct 存錢時買清單裝備
+saving_bare_pct 存錢時補空的部位
+trial_pct 試煉前武器要多好
+trial_points 試煉前多幾點才買
+stopgap_pct 先頂著用的花多少
+keep_stronger_pct 手上強多少就不換
+novice_weapon_pct 初心者武器花多少
+goal_max_deaths 打裝備倒下幾次
+goal_again_levels 升幾級再去打裝備
+goal_again_min 幾分鐘後再去打
+goal_long_hours 幾小時算太久
+goal_quicker_times 快幾倍才先做
+least_points 防具多幾點才去煉
+spare_ore 一次買幾個金屬
+wait_trips 等幾趟就不煉舊的
+wait_hours 幾小時內會換就等
+wait_levels 再幾級就會換掉
+deaths_an_hour 賺錢時最多死幾次
+good_map_from_level 幾級起去好賺的
+novice_until_level 幾級前回新手區
+as_good_pct 差多少算一樣好
+money_map_min 賺錢地圖看幾分鐘
+early_loss_zeny 一開始虧多少就看
+early_loss_min 一開始撐不到幾分鐘
+in_use_times 正在打的寬鬆幾倍
+hard_blow_pct 一下多痛就放棄
+ExpQuests.again_after_levels 太難的升幾級再接
+EdenQuests.again_after_levels 太難的升幾級再試
+StoryQuests.again_after_levels 太難的升幾級再試
+worth_pct 經驗要有幾 %
+ammo_least 幾支以上才換上去
+steal_tries 一隻怪偷幾次
+sp_saving_times 省魔力要省幾倍
+sp_wait_sec 等幾秒魔力
+sp_drink_at_most_pct 喝魔力藥水的上限
+most_falls_in_5_min 五分鐘倒下幾次
+share_levels 差幾級內平分經驗
+near_levels 差幾級內再一起練
+raise_cells 補師在幾格內就等
+errand_sec 集合先等幾秒
+fight_cells 等人時幾格內還手
+tag_hp_pct 多少血才去摸怪
+route_supplies 路線帶多少補給
+RouteSupplies.arrows 一種彈藥帶幾個
+arrows_of_two 兩種彈藥各帶幾個
+arrows_left 彈藥剩幾個就回城
+fly_wings 飛著找怪帶幾個
+fly_wings_on_foot 走路找怪帶幾個
+healer_gemstones 補師帶幾個礦石
+far_arrows 去別城買專用箭
+FarArrows.below 剩幾支就去買
+buy 最少和最多買幾支
+money_part 最多花幾分之一
 
 # When there is no money
 below_zeny 錢少於多少

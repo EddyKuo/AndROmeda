@@ -1,0 +1,46 @@
+# 送吃的給守護精靈之塔 3 樓的紐奧茲：肉 10 和橡實堆 10，每天一次（凌晨 4 點重來），30 萬／30 萬經驗和 1 個史波浪壯麗硬幣。
+# 肉用買的，橡實堆 30%，打 33 隻左右的花瓣怪蟲。
+chapter: 埃克拉珠
+kind: daily
+name: 紐奧茲的肉和橡實
+after: 比利的花田和冒險家
+levels: [120, 275]
+again: 13062
+script: npc/re/quests/quests_eclage.txt
+quest_ids: [13061]
+exp: [300000, 300000]
+never_sell: [6558]
+reward: [{item: 6081, count: 1}]
+steps:
+- when: {quest: 13061, has: &food {517: 10, 6558: 10}}
+  do: talk
+  fight_back: true
+  npc: &oz {name: 紐奧茲, map: ecl_tdun03, x: 68, y: 80}
+  nearest_town: ecl_tdun03
+  answers: &talk
+  - {zh: 給他食物, en: Give him food}
+  - {zh: 還是說，其實只是你路痴？, en: "Or maybe it's just that you have a poor sense of direction?"}
+  - {zh: 好！我馬上回來！, en: "Alright! I'll be back in a second!"}
+  - {zh: 給你什麼你就吃什麼啦！, en: "Why don't you just eat whatever I get you!"}
+  takes: [{item: 517, count: 10}, {item: 6558, count: 10}]
+  next: {quest: 13062}
+  source: quests_eclage.txt:11565-11587
+- when: {quest: 13061}
+  do: gather
+  items:
+  - {item: 517, count: 10, from: [], shop: {map: prontera, x: 64, y: 125}}
+  - item: 6558
+    count: 10
+    from:
+    - {monster: 2364, map: ecl_fild01, amount: 73, chance_pct: 30}
+  next: {has: *food}
+  source: mob_db.yml 2364、npc/merchants/shops.txt:245
+- when: {no_quest: true}
+  do: talk
+  fight_back: true
+  retry: 3
+  npc: *oz
+  nearest_town: ecl_tdun03
+  answers: *talk
+  next: {quest: 13061}
+  source: quests_eclage.txt:11515-11540,11603-11630

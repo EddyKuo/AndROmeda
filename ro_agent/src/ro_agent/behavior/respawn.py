@@ -17,8 +17,9 @@ from ro_agent.rules.names import map_key
 AGAIN_MS = 300_000
 MANY_MS = 1_800_000
 MAX_REFUSALS = 3
-# How many falls in what span end the wait for somebody to raise us: with a boss two in a minute are nothing unusual.
-MANY_FALLS, FALLS_MS = 5, 300_000
+# In what span ``most_falls_in_5_min`` end the wait for somebody to raise us: with a boss two in a minute are nothing
+# unusual.
+FALLS_MS = 300_000
 
 
 def dead(s: Situation) -> Outcome:
@@ -30,9 +31,10 @@ def dead(s: Situation) -> Outcome:
     if 0 < most <= s.context.counters.get("deaths", 0):
         return Halt("death", f"角色死亡，已達上限 {most} 次")
     if how == "wait":
-        often = sum(1 for at in s.memory.falls if s.now - at < FALLS_MS) >= MANY_FALLS
+        many = s.config.safety.most_falls_in_5_min
+        often = sum(1 for at in s.memory.falls if s.now - at < FALLS_MS) >= many
         if often and not keeps_going:
-            return Halt("death", f"{FALLS_MS // 60_000} 分鐘內倒下 {MANY_FALLS} 次，這張地圖可能太危險")
+            return Halt("death", f"{FALLS_MS // 60_000} 分鐘內倒下 {many} 次，這張地圖可能太危險")
         lain = s.now - deaths[-1] if deaths else 0
         longest = s.config.safety.wait_for_raise_sec
         if lain >= longest * 1000 and not keeps_going:

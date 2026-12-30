@@ -583,7 +583,7 @@ public sealed partial class MapInstance
             if (!other.Listed) continue;
             if (other is Player op && op.OnMap && !HiddenFrom(unit, op))
             {
-                var appear = unit.AppearPacket(now, false);
+                var appear = unit.AppearPacketFor(op, now, false);
                 op.Send(appear); // clif_insight -> clif_getareachar_unit(tsd, bl)
                 Disguise.SendSelfCopy(unit, appear); // the disguise's copy goes to it each time (clif.cpp:1196-1208)
                 if (unit is Mob zi && zi.SizeEffect != 0) op.Send(SizeEffectPacket(zi)); // clif_specialeffect_single (clif.cpp:5112-5115)
@@ -599,7 +599,7 @@ public sealed partial class MapInstance
             }
             if (unit is Player up && !HiddenFrom(other, up)) // clif_getareachar_unit: JT_INVISIBLE and others' dynamic NPCs are not shown
             {
-                var otherAppear = other.AppearPacket(now, false);
+                var otherAppear = other.AppearPacketFor(up, now, false);
                 up.Send(otherAppear);
                 Disguise.SendSelfCopy(other, otherAppear); // a disguised player gets its copy too (clif.cpp:1196-1208)
                 if (other is Mob zs && zs.SizeEffect != 0) up.Send(SizeEffectPacket(zs)); // clif_specialeffect_single (clif.cpp:5112-5115)

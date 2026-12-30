@@ -1,0 +1,86 @@
+# 凱渥寶樂格家族的支線：隨從、斯嘉莉、利迪昂都不肯明說，最後在宴會廳裡偷聽七段悄悄話。全部在王宮裡走，沒有戰鬥。
+# 11401 在拜訪七個家族時就拿到了。
+name: 凱渥寶樂格家族的傳聞
+chapter: EP16.1 七王
+levels: [100, 275]
+script: npc/re/quests/quests_16_1.txt
+quest_ids: [11401, 11402, 11403, 11404, 11405, 11406, 11407, 11408, 11409, 11410, 11411, 11412]
+after: 王宮的請帖
+exp: [700000, 700000]
+reward: [{item: 6919, count: 10}]
+steps:
+- when: {quest: 11412}
+  do: talk
+  npc: {name: Scarlet Jaha, map: prt_cas, x: 73, y: 244}
+  nearest_town: prontera
+  needs_room: {slots: 1, weight: 100}
+  next: {order: 99}
+  source: quests_16_1.txt:9434-9579
+- when: {quest: 11405}
+  do: talk
+  npc: {name: 說話聲, map: prt_cas, x: 76, y: 258, touch: true}
+  nearest_town: prontera
+  next: {quest: 11406}
+  source: quests_16_1.txt:9652-9675
+- when: {quest: 11406}
+  do: talk
+  npc: {name: 說話聲, map: prt_cas, x: 84, y: 232, touch: true}
+  nearest_town: prontera
+  next: {quest: 11407}
+  source: quests_16_1.txt:9677-9696
+- when: {quest: 11407}
+  do: talk
+  npc: {name: 說話聲, map: prt_cas, x: 110, y: 242, touch: true}
+  nearest_town: prontera
+  next: {quest: 11408}
+  source: quests_16_1.txt:9698-9728
+- when: {quest: 11408}
+  do: talk
+  npc: {name: 說話聲, map: prt_cas, x: 111, y: 218, touch: true}
+  nearest_town: prontera
+  next: {quest: 11409}
+  source: quests_16_1.txt:9730-9745
+- when: {quest: 11409}
+  do: talk
+  npc: {name: 說話聲, map: prt_cas, x: 92, y: 224, touch: true}
+  nearest_town: prontera
+  next: {quest: 11410}
+  source: quests_16_1.txt:9747-9765
+- when: {quest: 11410}
+  do: talk
+  npc: {name: 說話聲, map: prt_cas, x: 77, y: 223, touch: true}
+  nearest_town: prontera
+  next: {quest: 11411}
+  source: quests_16_1.txt:9767-9793
+- when: {quest: 11411}
+  do: talk
+  npc: {name: 說話聲, map: prt_cas, x: 93, y: 226, touch: true}
+  nearest_town: prontera
+  next: {quest: 11412}
+  source: quests_16_1.txt:9795-9816
+- when: {quest: 11404}
+  do: talk
+  npc: {name: Scarlet Jaha, map: prt_cas, x: 73, y: 244}
+  nearest_town: prontera
+  next: {quest: 11405}
+  source: quests_16_1.txt:9434-9579
+- when: {quest: 11403}
+  do: talk
+  npc: {name: Lidion Geoborg, map: prt_cas, x: 82, y: 240}
+  nearest_town: prontera
+  next: {quest: 11404}
+  source: quests_16_1.txt:9581-9650
+- when: {quest: 11402}
+  do: talk
+  npc: {name: Scarlet Jaha, map: prt_cas, x: 73, y: 244}
+  nearest_town: prontera
+  answers:
+  - {zh: 詢問凱渥寶樂格家族的事, en: Ask about the Geoborg family.}
+  next: {quest: 11403}
+  source: quests_16_1.txt:9434-9579
+- when: {quest: 11401}
+  do: talk
+  npc: {name: Bodyguard, map: prt_cas_q, x: 85, y: 127}
+  nearest_town: prontera
+  next: {quest: 11402}
+  source: quests_16_1.txt:9217-9302

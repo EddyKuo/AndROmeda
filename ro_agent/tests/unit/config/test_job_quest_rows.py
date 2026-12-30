@@ -31,7 +31,20 @@ FILES = (
     ("eden_quests.json", "quests"),
     ("skill_quests.json", "quests"),
     ("gear_goals.json", "pieces"),
+    ("story_quests.json", "quests"),
 )
+# As the builder of the stories writes one, with all that only they have.
+STORY = {
+    **{"job": "story:裂縫", "name": "裂縫", "family": "story", "ids": [], "from": [], "zeny": 0, "quests": [900]},
+    **{"keep": [], "weapon": None, "steps": []},
+    "chain": {
+        "kind": "chapter",
+        "levels": [140, 275],
+        "chapter": "夢羅克",
+        "opens": ["地圖", "每日任務"],
+        "left": [900],
+    },
+}
 # As the builder of the gear lists writes one that a smith forges himself; the lists need not have any.
 FORGED = {
     **{"job": "piece:斧", "name": "斧", "piece": 1301, "ids": [], "from": [], "zeny": 0, "quests": [], "keep": []},
@@ -42,7 +55,9 @@ FOR_OTHERS = {"order"}
 
 
 def test_every_field_of_every_row_is_what_the_file_says() -> None:
-    whens, answers, inputs, tolds = Rows(When), Rows(Answer), Rows(Input), Rows(Told)
+    # One map, or a list of them.
+    away = {"not_map": lambda r: [there] if isinstance(there := r.get("not_map", []), str) else there}
+    whens, answers, inputs, tolds = Rows(When, away), Rows(Answer), Rows(Input), Rows(Told)
     places = Rows(HuntingPlace)
     shops = Rows(
         Shop,
@@ -68,7 +83,10 @@ def test_every_field_of_every_row_is_what_the_file_says() -> None:
         "told": lambda r: [tolds.in_order(row) for row in r.get("told", ())],
         "items": lambda r: [materials(row) for row in r.get("items", ())],
         "bare": lambda r: bares({} if r["bare"] is True else r["bare"]) if r.get("bare") else None,
-        "stops": lambda r: [steps({"when": {}, "do": r["do"], **stop}) for stop in r.get("stops", ())],
+        "stops": lambda r: [
+            steps({"when": {}, "do": r["do"], "in_turn": r.get("in_turn", False), "wear": r.get("wear", ()), **stop})
+            for stop in r.get("stops", ())
+        ],
         "stands": lambda r: {str([place, x, y]): [a, b] for place, x, y, a, b in r.get("stands", ())},
         "rooms": lambda r: r.get("rooms_near", ()),
         # What is no field of its own is for whoever does the trial.
@@ -109,6 +127,7 @@ def test_every_field_of_every_row_is_what_the_file_says() -> None:
     for row in rows("exp_quests.json", "quests"):
         compare(row["name"], job_quests.from_data(row), quests(row))
     compare("斧", job_quests.from_data(FORGED), quests(FORGED))
+    compare("裂縫", job_quests.from_data(STORY), quests(STORY))
     # And a mistake would be seen.
     known = (whens, answers, inputs, tolds, places, shops, materials, bares, steps, rewards, chains, quests)
     assert [(entry.kind.__name__, entry.look_alike()) for entry in known if entry.look_alike()] == []

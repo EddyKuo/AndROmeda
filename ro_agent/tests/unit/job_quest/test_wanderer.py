@@ -13,6 +13,7 @@ from quest_world import PRESETS
 
 from ro_agent.behavior.job_quest import gather, run, way
 from ro_agent.behavior.job_quest.state import QuestMemory
+from ro_agent.behavior.memory import Memory
 from ro_agent.behavior.town.places import Place
 from ro_agent.config.job_quests import read
 from ro_agent.engine.types import Unit, UnitKind
@@ -75,4 +76,5 @@ def test_the_clown_beside_her_place_is_not_dancer_kim() -> None:
     place = Place(*step.npcs[0][:1], step.npcs[0][1:])
     assert step.comes_out == (148, 131)
     for units, out in (((clown,), False), ((clown, kim), True)):
-        assert way._is_out(cast(Any, SimpleNamespace(frame=SimpleNamespace(units=units))), place) is out
+        s = SimpleNamespace(frame=SimpleNamespace(units=units), memory=Memory())
+        assert way._is_out(cast(Any, s), place) is out

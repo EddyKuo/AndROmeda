@@ -1,0 +1,170 @@
+# 每天一次，十樣裡抽一樣，各要 10 個，都是便宜的東西。
+# 他不開對話視窗，只跳出選單，拿到東西時連選單都沒有。
+# 第一次要先挖 124,195 的垃圾堆（5856，做完看不到）；挖過再挖也沒關係，所以每次都先挖。
+name: 晨光的早餐
+chapter: EP17.1 虛幻浮現
+levels: [130, 275]
+script: npc/re/quests/quests_17_1.txt
+quest_ids: [5862, 5863, 5864, 5865, 5866, 5867, 5868, 5869, 5870, 5871]
+after: 虛幻浮現 魯杜斯的柵欄
+exp: [750000, 750000]
+kind: daily
+again: 5861
+reward: [{item: 25669, count: 5}, {item: 25723, count: 1}]
+steps:
+- when: {quest: 5862, has: {909: 10}}
+  do: talk
+  npc: {map: sp_rudus, x: 130, y: 200}
+  nearest_town: sp_rudus
+  silent: 10
+  needs_room: {slots: 2, weight: 200}
+  next: {quest: 5861}
+  source: "quests_17_1.txt:4276-4419"
+- when: {quest: 5862}
+  do: gather
+  items:
+  - {item: 909, count: 10, from: [{monster: 1002, map: prt_fild08}]}
+  source: "quests_17_1.txt:5320-5480"
+- when: {quest: 5863, has: {902: 10}}
+  do: talk
+  npc: {map: sp_rudus, x: 130, y: 200}
+  nearest_town: sp_rudus
+  silent: 10
+  needs_room: {slots: 2, weight: 200}
+  next: {quest: 5861}
+  source: "quests_17_1.txt:4276-4419"
+- when: {quest: 5863}
+  do: gather
+  items:
+  - {item: 902, count: 10, from: [{monster: 1010, map: pay_fild01}]}
+  source: "quests_17_1.txt:5320-5480"
+- when: {quest: 5864, has: {940: 10}}
+  do: talk
+  npc: {map: sp_rudus, x: 130, y: 200}
+  nearest_town: sp_rudus
+  silent: 10
+  needs_room: {slots: 2, weight: 200}
+  next: {quest: 5861}
+  source: "quests_17_1.txt:4276-4419"
+- when: {quest: 5864}
+  do: gather
+  items:
+  - {item: 940, count: 10, from: [{monster: 1052, map: prt_fild07}]}
+  source: "quests_17_1.txt:5320-5480"
+- when: {quest: 5865, has: {705: 10}}
+  do: talk
+  npc: {map: sp_rudus, x: 130, y: 200}
+  nearest_town: sp_rudus
+  silent: 10
+  needs_room: {slots: 2, weight: 200}
+  next: {quest: 5861}
+  source: "quests_17_1.txt:4276-4419"
+- when: {quest: 5865}
+  do: gather
+  items:
+  - {item: 705, count: 10, from: [{monster: 1063, map: prt_fild01}]}
+  source: "quests_17_1.txt:5320-5480"
+- when: {quest: 5866, has: {916: 10}}
+  do: talk
+  npc: {map: sp_rudus, x: 130, y: 200}
+  nearest_town: sp_rudus
+  silent: 10
+  needs_room: {slots: 2, weight: 200}
+  next: {quest: 5861}
+  source: "quests_17_1.txt:4276-4419"
+- when: {quest: 5866}
+  do: gather
+  items:
+  - {item: 916, count: 10, from: [{monster: 1049, map: moc_fild12}]}
+  source: "quests_17_1.txt:5320-5480"
+- when: {quest: 5867, has: {1016: 10}}
+  do: talk
+  npc: {map: sp_rudus, x: 130, y: 200}
+  nearest_town: sp_rudus
+  silent: 10
+  needs_room: {slots: 2, weight: 200}
+  next: {quest: 5861}
+  source: "quests_17_1.txt:4276-4419"
+- when: {quest: 5867}
+  do: gather
+  items:
+  - {item: 1016, count: 10, from: [{monster: 1175, map: mjo_dun01}]}
+  source: "quests_17_1.txt:5320-5480"
+- when: {quest: 5868, has: {937: 10}}
+  do: talk
+  npc: {map: sp_rudus, x: 130, y: 200}
+  nearest_town: sp_rudus
+  silent: 10
+  needs_room: {slots: 2, weight: 200}
+  next: {quest: 5861}
+  source: "quests_17_1.txt:4276-4419"
+- when: {quest: 5868}
+  do: gather
+  items:
+  - {item: 937, count: 10, from: [{monster: 1030, map: ra_fild08}]}
+  source: "quests_17_1.txt:5320-5480"
+- when: {quest: 5869, has: {942: 10}}
+  do: talk
+  npc: {map: sp_rudus, x: 130, y: 200}
+  nearest_town: sp_rudus
+  silent: 10
+  needs_room: {slots: 2, weight: 200}
+  next: {quest: 5861}
+  source: "quests_17_1.txt:4276-4419"
+- when: {quest: 5869}
+  do: gather
+  items:
+  - {item: 942, count: 10, from: [{monster: 1057, map: prt_fild03}]}
+  source: "quests_17_1.txt:5320-5480"
+- when: {quest: 5870, has: {913: 10}}
+  do: talk
+  npc: {map: sp_rudus, x: 130, y: 200}
+  nearest_town: sp_rudus
+  silent: 10
+  needs_room: {slots: 2, weight: 200}
+  next: {quest: 5861}
+  source: "quests_17_1.txt:4276-4419"
+- when: {quest: 5870}
+  do: gather
+  items:
+  - {item: 913, count: 10, from: [{monster: 1005, map: moc_pryd01}]}
+  source: "quests_17_1.txt:5320-5480"
+- when: {quest: 5871, has: {948: 10}}
+  do: talk
+  npc: {map: sp_rudus, x: 130, y: 200}
+  nearest_town: sp_rudus
+  silent: 10
+  needs_room: {slots: 2, weight: 200}
+  next: {quest: 5861}
+  source: "quests_17_1.txt:4276-4419"
+- when: {quest: 5871}
+  do: gather
+  items:
+  - {item: 948, count: 10, from: [{monster: 1060, map: pay_fild07}]}
+  source: "quests_17_1.txt:5320-5480"
+- when: {quest: 5861, timer: over}
+  do: talk
+  npc: {map: sp_rudus, x: 130, y: 200}
+  nearest_town: sp_rudus
+  answers:
+  - {zh: 幫晨光找食物。, en: Find a meal for Morning.}
+  - {zh: 我去拿來。, en: "I'll bring it."}
+  next: {quest_any: [5862, 5863, 5864, 5865, 5866, 5867, 5868, 5869, 5870, 5871]}
+  source: "quests_17_1.txt:4276-4419"
+- when: {no_quest: true, order: 1}
+  do: talk
+  npc: {map: sp_rudus, x: 130, y: 200}
+  nearest_town: sp_rudus
+  answers:
+  - {zh: 幫晨光找食物。, en: Find a meal for Morning.}
+  - {zh: 我去拿來。, en: "I'll bring it."}
+  next: {quest_any: [5862, 5863, 5864, 5865, 5866, 5867, 5868, 5869, 5870, 5871]}
+  source: "quests_17_1.txt:4276-4419"
+- when: {no_quest: true, order: 0}
+  do: talk
+  npc: {map: sp_rudus, x: 124, y: 195}
+  nearest_town: sp_rudus
+  answers:
+  - {zh: 挖掘。, en: Dig.}
+  next: {order: 1}
+  source: "quests_17_1.txt:4421-4444"

@@ -1,0 +1,55 @@
+# 尤爾瑪要人去魯杜斯 4 樓找失聯的研究員。只有對話，每天一次（清晨四點換日）。第一次要先跟她和皮恩說過話，那兩段也寫在這裡。
+# 打怪的委託在 exp_quests/rudus.yaml。
+name: 魯杜斯 資料備份
+chapter: "200 級地城的雜事"
+levels: [200, 275]
+script: npc/re/quests/quests_dungeons_200.txt
+kind: daily
+again: 16527
+quest_ids: [16521, 16522, 16528, 16540]
+exp: [15000000, 11000000]
+steps:
+- when: {no_quest: true}
+  do: talk
+  npc: {map: pub_cat, x: 94, y: 43}
+  nearest_town: einbroch
+  answers:
+  - {zh: 是什麼生意？, en: "What is it for?"}
+  - {zh: 嗯，我知道。, en: "Well, I know."}
+  - {zh: 資料備份, en: Data Backup}
+  - {zh: 去找他, en: Look for him}
+  next: {quest_any: [16521, 16528]}
+  source: quests_dungeons_200.txt:12
+- when: {quest: 16521}
+  do: talk
+  npc: {map: sp_rudus3, x: 380, y: 42}
+  nearest_town: sp_rudus3
+  answers:
+  - {zh: 我想去魯杜斯4樓。, en: I want to go to the 4th floor of Rudus.}
+  next: {quest: 16522}
+  source: quests_dungeons_200.txt:363
+- when: {quest: 16522}
+  do: talk
+  npc: {map: pub_cat, x: 94, y: 43}
+  nearest_town: einbroch
+  answers:
+  - {zh: 問能不能只負責狩獵, en: Ask if I can just hunt}
+  - {zh: 耳垂, en: Earlobe}
+  - {zh: 資料備份, en: Data Backup}
+  - {zh: 去找他, en: Look for him}
+  next: {quest: 16528}
+  source: quests_dungeons_200.txt:12
+- when: {quest: 16528}
+  do: talk
+  npc: {map: sp_rudus4, x: 192, y: 204}
+  nearest_town: sp_rudus3
+  next: {quest: 16540}
+  source: quests_dungeons_200.txt:443
+- when: {quest: 16540}
+  do: talk
+  npc: {map: pub_cat, x: 94, y: 43}
+  nearest_town: einbroch
+  answers:
+  - {zh: 資料備份, en: Data Backup}
+  next: {order: 99}
+  source: quests_dungeons_200.txt:12

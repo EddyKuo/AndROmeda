@@ -55,7 +55,7 @@ from ro_agent.engine.types import (
 from ro_agent.rules.bag import FLY_WING
 from ro_agent.rules.boost_table import SYRUP
 
-WHITE_PLANT = 1082
+WHITE_PLANT, MAN_IN_ICE = 1082, 3798
 POTIONS = [
     {"item": "白色藥水", "hp_below": "40%"},
     {"item": "紅色藥水", "hp_below": "65%"},
@@ -300,9 +300,12 @@ def test_the_skill_that_would_eat_the_reserve_gives_way_to_the_basic_attack() ->
     assert "SP 212 → 200" in enough.reason
 
 
-def test_no_skill_is_wasted_on_an_herb() -> None:
+@pytest.mark.parametrize("what", [WHITE_PLANT, MAN_IN_ICE])
+def test_no_skill_is_wasted_on_an_herb(what: int) -> None:
+    """Seen live: 24 arrows took 29 of 100 HP of a man in ice, then came Double Strafe, which does nothing to him at
+    all, and after eight of them he was given up."""
     settings = profile({"attack_skills": [STRAFE_RULE]})
-    herb = monster(class_id=WHITE_PLANT)
+    herb = monster(class_id=what)
     out = plan_once(settings, own=me(sp=400), units=(herb,), skills=(skill(),))
     assert kind(out) is ActionKind.ATTACK, out.reason
 
@@ -401,6 +404,18 @@ def test_on_the_way_to_a_foe_nobody_else_is_fought() -> None:
     assert kind(Plans(settings).see(units=(biting,), bag=bag)) is ActionKind.ATTACK
 
 
+@pytest.mark.parametrize(("spots", "flies"), [([[150, 42]], False), ([[150, 42], [60, 60]], True)])
+def test_what_comes_out_on_one_spot_is_not_looked_for_elsewhere(spots: list[list[int]], flies: bool) -> None:
+    """Seen live: four came upon us beside a man in ice, and after the wing we looked for him all over the map."""
+    wings = {"enabled": True, "use_wings": True, "keep_wings": 5, "after_sec": 1}
+    plans = Plans(profile({"teleport_search": wings, "lock_map": {"waypoints": spots}}))
+    plans.planner._memory.quest.sought = frozenset({MAN_IN_ICE})
+    bag, biting = (item(601, 20),), monster("2:1", (99, 100), attacking_us=True)
+    assert (kind(plans.see(units=(biting,), bag=bag)) is ActionKind.USE_ITEM) is flies
+    alone = [plans.see(bag=bag, now_ms=now_ms) for now_ms in range(10_000, 14_000, 500)]
+    assert any(kind(out) is ActionKind.USE_ITEM for out in alone) is flies, [out.reason for out in alone]
+
+
 def test_nobody_flies_on_from_a_foe_that_has_just_come_into_sight() -> None:
     plans = Plans(profile({"teleport_search": {"enabled": True, "use_wings": True, "keep_wings": 5, "after_sec": 1}}))
     plans.planner._memory.quest.foe = BAPHOMET
@@ -422,6 +437,20 @@ def test_nor_beside_the_last_few_of_a_kind() -> None:
     assert kind(plans.see(units=(enough, monster("1:1", (105, 100), class_id=HORNET)), bag=bag)) is ActionKind.ATTACK
     # Without wings to spare they are struck back at.
     assert kind(plans.see(units=(enough,), bag=(item(601, 5),))) is ActionKind.ATTACK
+
+
+@pytest.mark.parametrize("healed", [True, False])
+def test_who_is_healed_faster_than_we_strike_is_left(healed: bool) -> None:
+    """Seen live: a box of 30 HP beside a monster that heals its friends, struck for two and a half minutes."""
+    plans = Plans(profile({"teleport_search": {"enabled": True, "use_wings": True, "keep_wings": 5}}))
+    plans.planner._memory.quest.sought = frozenset({HORNET})
+    box = monster("1:1", (101, 100), class_id=HORNET, attacking_us=True, max_hp=30)
+    seen = []
+    for blow in range(1, 40):
+        now, hp = 1_000 + 500 * blow, 29 - blow % 3 if healed else 30 - blow // 2
+        struck = damage("self", "1:1", 1, now, blow)
+        seen.append(plans.see(units=(replace(box, hp=hp),), bag=(item(601, 20),), now_ms=now, events=(struck,)))
+    assert (ActionKind.USE_ITEM in {kind(out) for out in seen}) is healed, [out.reason for out in seen]
 
 
 def test_what_the_sought_ones_leave_is_taken_before_we_fly_on(monkeypatch: pytest.MonkeyPatch) -> None:
@@ -464,6 +493,19 @@ def test_nobody_flies_on_from_a_sought_one_far_off() -> None:
     # But it is not waited for without end.
     later = [plans.see(units=(far,), bag=(item(601, 20),), now_ms=now) for now in range(4_000, 14_000, 200)]
     assert ActionKind.USE_ITEM in {kind(out) for out in later}
+
+
+def test_a_hurt_one_that_nobody_is_at_is_ours() -> None:
+    """Seen live: a Sonia of 15 HP of 20, left behind by a wing of our own, eight seconds beside it, and flew on."""
+    settings = profile({"teleport_search": {"enabled": True, "use_wings": True, "keep_wings": 5, "after_sec": 10}})
+    hurt = monster("1:1", (102, 100), class_id=HORNET, engaged_by_others=None, hp=15, max_hp=20)
+    stranger = Unit("60:80", UnitKind.PLAYER, (108, 100), party_member=False)
+    for others, wanted in (((), {HORNET}), ((stranger,), {HORNET}), ((), {PORING})):
+        plans = Plans(settings)
+        plans.planner._memory.quest.sought = frozenset(wanted)
+        units = (hurt, *others)
+        seen = {kind(plans.see(units=units, bag=(item(601, 20),), now_ms=now)) for now in range(1_000, 8_000, 200)}
+        assert (ActionKind.ATTACK in seen) is (not others and HORNET in wanted), (others, wanted, seen)
 
 
 def test_no_long_buffs_where_none_of_the_sought_is() -> None:
@@ -1412,6 +1454,17 @@ def test_no_stepping_back_from_what_has_had_enough(known: bool) -> None:
     assert kind(out) is not ActionKind.MOVE_TO
     alive = Plans(profile({"combat": {"preferred_distance": 6, "kite_when_closer_than": 3}}))
     assert kind(alive.see(units=(replace(close, max_hp=66),), events=blows)) is ActionKind.MOVE_TO
+
+
+@pytest.mark.parametrize(
+    ("what", "beside_it", "goes_on"), [(MAN_IN_ICE, False, True), (MAN_IN_ICE, True, False), (HORNET, False, False)]
+)
+def test_a_block_that_was_begun_with_is_nobodys_when_nobody_is_here(what: int, beside_it: bool, goes_on: bool) -> None:
+    """Seen live: he had 71 of 100 HP left, nobody could say who had taken the others, and he was not touched again."""
+    hurt = monster(class_id=what, hp=71, max_hp=100, engaged_by_others=None)
+    other = Unit("77:1", UnitKind.PLAYER, (104, 100))
+    out = plan_once(profile(), units=(hurt, other) if beside_it else (hurt,))
+    assert (kind(out) is ActionKind.ATTACK) is goes_on, out.reason
 
 
 def test_no_stepping_back_from_a_herb() -> None:

@@ -51,6 +51,8 @@ CROWD, CROWD_PCT = 3, 85
 SHIELD_MS = 4_000
 # So long no stepping back in a room that has no space for it.
 INDOORS_MS = 60_000
+# And so long beside what must not see us.
+BESIDE_MS = 5_000
 NOT_OURS = "這一關不能打"
 # EFST_BODYSTATE_FREEZING.
 FROZEN = 876
@@ -118,7 +120,7 @@ def _go_through(
         label += f"，剩 {max(0, limit - (s.now - c.entered_ms)) // 1000} 秒"
     if saving := _saves_sp(s, c, room):
         label += "，留 SP 給最後一波"
-    out = _breathe(s, c, room, label)
+    out = breathe(s, c, room, label)
     if (
         out is None
         and (room.get("save_ms") or room.get("buffs"))
@@ -244,6 +246,13 @@ def fight(s: Situation, c: Course, room: Mapping[str, Any], leg: Mapping[str, An
     if _leaves(out, room):
         s.memory.suspend("kite", s.now + INDOORS_MS, "後面就是牆，留在原地打")
         out = combat.fight(s, _wishes(s, room, now), skills)
+    elif _is_seen(s, out, room):
+        s.memory.suspend("kite", s.now + BESIDE_MS, "旁邊有監視的東西，留在原地打")
+        out = combat.fight(s, _wishes(s, room, now), skills)
+        if _is_seen(s, out, room):
+            # He has to come to us.
+            c.target = s.memory.approach = None
+            return Hold(f"{label}，等怪物靠近")
     ice = _icy(nook) if nook else set()
     if isinstance(out, Intent) and out.kind is ActionKind.MOVE_TO and any(h.cell in ice for h in s.frame.hazards or ()):
         # Seen live: refused behind our own ice, the stone was left alone for good; and again after four seconds of
@@ -436,6 +445,23 @@ def _leaves(out: Outcome, room: Mapping[str, Any]) -> bool:
     return not within(tuple(room["box"]), (cast(int, out.args["x"]), cast(int, out.args["y"])))
 
 
+def _is_seen(s: Situation, out: Outcome, room: Mapping[str, Any]) -> bool:
+    """A walk that leads into ``shuns``: watchtowers and the like, that do something to whoever comes near. Seen live: a
+    step back from six soldiers called six more, and so did the next one."""
+    me = s.me.cell
+    if me is None or not isinstance(out, Intent) or out.kind is not ActionKind.MOVE_TO:
+        return False
+    # Who stands in one of them has been seen already.
+    shuns = [tuple(area) for area in room.get("shuns", ()) if not within(tuple(area), me)]
+    if not shuns:
+        return False
+    way, (x, y) = [me], (cast(int, out.args["x"]), cast(int, out.args["y"]))
+    while way[-1] != (x, y):
+        a, b = way[-1]
+        way.append((a + (x > a) - (x < a), b + (y > b) - (y < b)))
+    return any(within(cast(Any, area), cell) for area in shuns for cell in way)
+
+
 def _is_quick(s: Situation, room: Mapping[str, Any]) -> bool:
     return any(wish.get("alone") and s.learned(wish["skill"]) for wish in room.get("prefer", ()))
 
@@ -561,7 +587,7 @@ def _consume(s: Situation, item_id: int, label: str, why: str) -> Outcome:
     return s.use(item, label, f"{why}，用掉 1 個，剩 {item.amount - 1:,} 個", None)
 
 
-def _breathe(s: Situation, c: Course, room: Mapping[str, Any], label: str) -> Outcome:
+def breathe(s: Situation, c: Course, room: Mapping[str, Any], label: str) -> Outcome:
     """Who fights with magic only and has no SP left can but wait. Sitting it comes back twice as fast."""
     sp, most = s.me.sp, s.me.max_sp
     limit = room.get("limit_ms")

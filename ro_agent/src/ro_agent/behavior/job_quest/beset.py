@@ -34,6 +34,17 @@ SPENT_CELLS = 60
 TRAIL = 6
 
 
+# On the maps before his own we run past them all, until so many are on us that their blows let us get no further.
+HELD = 3
+
+
+def is_held(s: Situation) -> bool:
+    """Seen live: on the field before the tower of Eclage twenty held a windhawk with 97,000 HP on one cell, which only
+    drank until it had to go home. Who has begun on one brings it to an end."""
+    target = s.memory.target
+    return len(s.on_us) >= HELD or (target is not None and target in s.on_us and s.memory.engaged(target))
+
+
 def beside(s: Situation, q: QuestMemory, step: QuestStep) -> bool:
     """Seen live: two cells from the flame that would have taken us in, three turtles made us fly to the other end."""
     if q.told_ms is not None and q.tries and s.now - q.told_ms < step.wait_ms:

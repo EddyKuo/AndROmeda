@@ -15,8 +15,10 @@ using RoServer.Protocol;
 
 namespace RoServer.Modules.Network.Char;
 
-public sealed class CharServer(ServerConfig config, ICharStore chars, AuthRegistry auth, GameData data)
+public sealed class CharServer(ServerConfig config, ICharStore chars, AuthRegistry auth, GameWorld world)
 {
+    private readonly GameData data = world.Data;
+
     // MAX_CHARS (upstream/rathena/src/common/mmo.hpp:66-73), a setting here; no VIP or billing slots, so MIN_CHARS is the same.
     private byte MaxChars => (byte)config.MaxCharacters;
 
@@ -75,7 +77,7 @@ public sealed class CharServer(ServerConfig config, ICharStore chars, AuthRegist
         conn.Send(new HcAcceptEnter
         {
             Total = MaxChars, PremiumStart = MaxChars, PremiumEnd = MaxChars, Extension = new byte[20],
-            Characters = s.Chars.Select(c => ToInfo(c, Now)).ToList(),
+            Characters = s.Chars.Select(Info).ToList(),
         });
         conn.Send(new HcCharlistNotify { Total = (uint)Math.Max(MaxChars / 3, 1) });
         conn.Send(new HcBlockCharacter());
@@ -87,7 +89,7 @@ public sealed class CharServer(ServerConfig config, ICharStore chars, AuthRegist
     // followed by an empty one so the client finishes.
     private void SendPage(PacketConnection conn, Session s)
     {
-        var page = new HcAckCharinfoPerPage { Characters = s.Chars.Select(c => ToInfo(c, Now)).ToList() };
+        var page = new HcAckCharinfoPerPage { Characters = s.Chars.Select(Info).ToList() };
         conn.Send(page);
         if (page.Characters.Count == 3) conn.Send(new HcAckCharinfoPerPage());
     }
@@ -106,7 +108,7 @@ public sealed class CharServer(ServerConfig config, ICharStore chars, AuthRegist
         conn.Send(new HcNotifyZonesvr
         {
             Cid = (uint)fresh.CharId,
-            Mapname = Encoding.ASCII.GetBytes(fresh.LastMap + ".gat"),
+            Mapname = Encoding.ASCII.GetBytes(world.ClientMapName(fresh.LastMap, fresh.SaveMap) + ".gat"),
             Ip = config.PublicIp,
             Port = (ushort)config.MapPort,
             Domain = [],
@@ -195,7 +197,9 @@ public sealed class CharServer(ServerConfig config, ICharStore chars, AuthRegist
     private DateTime Now => auth.Clock.GetUtcNow().UtcDateTime;
 
     /// <summary>char_mmo_char_tobuf (upstream/rathena/src/char/char.cpp:1774-1870) at PACKETVER 20260219; <paramref name="utcNow"/> is time(nullptr).</summary>
-    public static CharacterInfo ToInfo(CharacterRow p, DateTime utcNow) => new()
+    private CharacterInfo Info(CharacterRow p) => ToInfo(p, Now, world.ClientMapName(p.LastMap, p.SaveMap));
+
+    public static CharacterInfo ToInfo(CharacterRow p, DateTime utcNow, string? map = null) => new()
     {
         Gid = (uint)p.CharId,
         Exp = p.BaseExp,
@@ -233,7 +237,7 @@ public sealed class CharServer(ServerConfig config, ICharStore chars, AuthRegist
         CharNum = (byte)p.CharNum,
         HairColor = (byte)Math.Min(p.HairColor, (short)255),
         IsChangedCharName = (short)(p.Rename > 0 ? 0 : 1),
-        MapName = Encoding.ASCII.GetBytes(p.LastMap + ".gat"),
+        MapName = Encoding.ASCII.GetBytes((map ?? p.LastMap) + ".gat"),
         DelRevDate = p.DeleteDate is { } d ? (int)Math.Max(0, (d - utcNow).TotalSeconds) : 0,
         RobePalette = p.Robe,
         ChrSlotChangeCnt = 0,

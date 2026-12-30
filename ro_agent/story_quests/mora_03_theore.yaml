@@ -1,0 +1,285 @@
+# 穆拉村的德歐雷和守護精靈的小袋子，Base 100：沒有 Base 經驗，90 萬 Job 經驗和 10 個穆拉村硬幣（一件裝備 10 個）。
+# 小袋子是三個精靈其中一個掉的，只有她逃走那 5 秒看得到長相。agent 不看，三種長相輪流說給疲憊的精靈聽，再把袋子拿去問那個人，
+# 對的人才收，最多多跑兩趟。史波浪壯麗的守護精靈只理戴著智慧王之戒（2782，EP13.3 的任務給的）的人。
+chapter: 穆拉
+name: 守護精靈的小袋子
+levels: [100, 275]
+script: npc/re/quests/quests_mora.txt
+quest_ids: [11182, 11183, 11184, 11185, 11186, 11187, 11188, 11189, 11190, 11191, 11192, 11193, 11194, 11195, 11196, 11197, 11198, 11199, 11200, 11201, 11202, 11203, 11204, 11205, 11206, 11207, 11208]
+exp: [0, 900000]
+reward: [{item: 6380, count: 10}]
+needs: {2782: 1}
+never_sell: [2782, 6380, 6390, 6391]
+finished:
+- {zh: 我要用閃電般的速度寫完報告, en: "I'll write the report with lightning speed"}
+steps:
+- when: {no_quest: true, order: 2}
+  do: talk
+  npc: &theore {map: mid_camp, x: 148, y: 222}
+  nearest_town: mid_camp
+  needs_room: &room {slots: 1, weight: 50}
+  retry: 3
+  gives: [{item: 6380, count: 5}]
+  next: {order: 99}
+  source: quests_mora.txt:304-332
+# 補給送到以後再去找袋子的主人說一聲，任務紀錄才會清掉
+- when: {quest: 11193, order: 1}
+  do: talk
+  npc: &kusmi {map: splendide, x: 119, y: 138}
+  nearest_town: splendide
+  wear: &ring [2782]
+  next: {no_quest: true, order: 2}
+  source: quests_mora.txt:786-815
+- when: {quest: 11199, order: 1}
+  do: talk
+  npc: &theodore {map: splendide, x: 304, y: 295}
+  nearest_town: splendide
+  wear: *ring
+  next: {no_quest: true, order: 2}
+  source: quests_mora.txt:972-997
+- when: {quest: 11205, order: 1}
+  do: talk
+  npc: &pauchon {map: splendide, x: 168, y: 301}
+  nearest_town: splendide
+  wear: *ring
+  next: {no_quest: true, order: 2}
+  source: quests_mora.txt:1155-1180
+- when: {quest: 11208, has: {6391: 1}}
+  do: talk
+  npc: {map: splendide, x: 121, y: 260}
+  nearest_town: splendide
+  wear: *ring
+  needs_room: *room
+  takes: [{item: 6391, count: 1}]
+  gives: [{item: 6380, count: 5}]
+  next: {no_quest: [11208], order: 1}
+  source: quests_mora.txt:1406-1431
+- when: {quest: 11207}
+  do: talk
+  npc: &jones {map: mora, x: 55, y: 124}
+  nearest_town: mora
+  needs_room: {slots: 1, weight: 350}
+  gives: [{item: 6391, count: 1}]
+  next: {quest: 11208}
+  source: quests_mora.txt:1368-1385
+- when: {quest: 11206}
+  do: talk
+  npc: *jones
+  nearest_town: mora
+  answers:
+  - {zh: 是。, en: Yes.}
+  next: {quest: 11207}
+  source: quests_mora.txt:1345-1367
+- when: {quest_any: [11193, 11199, 11205]}
+  do: talk
+  npc: {map: mora, x: 185, y: 163}
+  nearest_town: mora
+  answers:
+  - {zh: 守護精靈的補給品？, en: "Supplies for Laphine?"}
+  next: {quest: 11206}
+  source: quests_mora.txt:1222-1249
+- when: {quest: 11192}
+  do: talk
+  npc: {map: mora, x: 35, y: 119}
+  nearest_town: mora
+  next: {quest: 11193}
+  source: quests_mora.txt:1266-1281
+- when: {quest: 11198}
+  do: talk
+  npc: {map: mora, x: 98, y: 66}
+  nearest_town: mora
+  next: {quest: 11199}
+  source: quests_mora.txt:1284-1308
+- when: {quest: 11204}
+  do: talk
+  npc: {map: mora, x: 139, y: 102}
+  nearest_town: mora
+  next: {quest: 11205}
+  source: quests_mora.txt:1311-1336
+- when: {quest: 11191}
+  do: talk
+  npc: *kusmi
+  nearest_town: splendide
+  wear: *ring
+  next: {quest: 11192}
+  source: quests_mora.txt:752-771
+- when: {quest: 11197}
+  do: talk
+  npc: *theodore
+  nearest_town: splendide
+  wear: *ring
+  next: {quest: 11198}
+  source: quests_mora.txt:942-961
+- when: {quest: 11203}
+  do: talk
+  npc: *pauchon
+  nearest_town: splendide
+  wear: *ring
+  next: {quest: 11204}
+  source: quests_mora.txt:1124-1141
+- when: {quest_any: [11190, 11196, 11202]}
+  do: talk
+  npc: {map: splendide, x: 262, y: 376}
+  nearest_town: splendide
+  wear: *ring
+  next: {quest_any: [11191, 11197, 11203]}
+  source: quests_mora.txt:1188-1219
+- when: {quest: 11189}
+  do: talk
+  npc: *kusmi
+  nearest_town: splendide
+  wear: *ring
+  answers:
+  - {zh: 來自本土的補給路線？, en: "Supply route from the mainland?"}
+  - {zh: 是。, en: Yes.}
+  next: {quest: 11190}
+  source: quests_mora.txt:715-742
+- when: {quest: 11188}
+  do: talk
+  npc: *kusmi
+  nearest_town: splendide
+  wear: *ring
+  next: {quest: 11189}
+  source: quests_mora.txt:680-714
+- when: {quest: 11195}
+  do: talk
+  npc: *theodore
+  nearest_town: splendide
+  wear: *ring
+  answers:
+  - {zh: 來自本土的補給路線？, en: "Supply route from the mainland?"}
+  - {zh: 是。, en: Yes.}
+  next: {quest: 11196}
+  source: quests_mora.txt:906-932
+- when: {quest: 11194}
+  do: talk
+  npc: *theodore
+  nearest_town: splendide
+  wear: *ring
+  next: {quest: 11195}
+  source: quests_mora.txt:874-905
+- when: {quest: 11201}
+  do: talk
+  npc: *pauchon
+  nearest_town: splendide
+  wear: *ring
+  answers:
+  - {zh: 來自本土的補給路線？, en: "Supply route from the mainland?"}
+  - {zh: 是。, en: Yes.}
+  next: {quest: 11202}
+  source: quests_mora.txt:1087-1114
+- when: {quest: 11200}
+  do: talk
+  npc: *pauchon
+  nearest_town: splendide
+  wear: *ring
+  next: {quest: 11201}
+  source: quests_mora.txt:1052-1086
+# 三種長相各說一次，說完就把袋子拿去問那個人
+- when: {quest: 11187, has: {6390: 1}}
+  do: talk
+  wear: *ring
+  retry: 2
+  stops:
+  - npc: &tired {map: splendide, x: 183, y: 117}
+    nearest_town: splendide
+    answers:
+    - {zh: 金色頭髮, en: Blonde hair}
+    - {zh: 皮膚白皙, en: Light-skinned}
+    - {zh: 葡萄紫的衣服, en: Grape clothing}
+    - {zh: 兩對翅膀, en: Two pairs of wings}
+    source: quests_mora.txt:566-620
+  - npc: *kusmi
+    nearest_town: splendide
+    answers:
+    - {zh: 拿出小袋子。, en: Show the pouch.}
+    - {zh: 問問那個傳聞。, en: Ask about the rumor.}
+    source: quests_mora.txt:628-680
+  - npc: *tired
+    nearest_town: splendide
+    answers:
+    - {zh: 草綠色頭髮, en: Grassy-green hair}
+    - {zh: 皮膚黝黑, en: Dark-skinned}
+    - {zh: 雪白的衣服, en: Snow-white clothing}
+    - {zh: 圓圓的翅膀, en: Round wings}
+    source: quests_mora.txt:566-620
+  - npc: *theodore
+    nearest_town: splendide
+    answers:
+    - {zh: 拿出小袋子。, en: Show the pouch.}
+    - {zh: 問問那個傳聞。, en: Ask about the rumor.}
+    source: quests_mora.txt:823-875
+  - npc: *tired
+    nearest_town: splendide
+    answers:
+    - {zh: 海藍色頭髮, en: Sea-blue hair}
+    - {zh: 皮膚黝黑, en: Dark-skinned}
+    - {zh: 草綠色的衣服, en: Grassy-green clothing}
+    - {zh: 很有特色的翅膀, en: Characteristic Wings}
+    source: quests_mora.txt:566-620
+  - npc: *pauchon
+    nearest_town: splendide
+    answers:
+    - {zh: 拿出小袋子。, en: Show the pouch.}
+    - {zh: 問問那個傳聞。, en: Ask about the rumor.}
+    source: quests_mora.txt:1005-1057
+  takes: [{item: 6390, count: 1}]
+  next: {quest_any: [11188, 11194, 11200]}
+- when: {quest: 11186}
+  do: talk
+  npc: *tired
+  nearest_town: splendide
+  wear: *ring
+  answers:
+  - {zh: 拿出小袋子。, en: Show the pouch.}
+  - {zh: 我在樹叢裡找到的。, en: I found it in the bushes.}
+  - {zh: 我考慮一下。, en: "I'll think about it."}
+  next: {quest: 11187}
+  source: quests_mora.txt:519-559
+- when: {quest: 11185, has: {6390: 1}}
+  do: talk
+  npc: *theore
+  nearest_town: mid_camp
+  next: {quest: 11186}
+  source: quests_mora.txt:244-297
+# 踩進去五次有一次會踢到袋子
+- when: {quest: 11184}
+  do: talk
+  npc: {map: spl_fild02, x: 79, y: 104, touch: true}
+  nearest_town: &field spl_fild02
+  fight_back: true
+  retry: 40
+  gives: [{item: 6390, count: 1}]
+  next: {quest: 11185, has: {6390: 1}}
+  source: quests_mora.txt:390-427,450
+# 六叢樹叢都一樣，翻五次有一次精靈會嚇得跳出來，所以守著同一叢翻
+- when: {quest: 11183}
+  do: talk
+  npc: {map: spl_fild02, x: 79, y: 104}
+  nearest_town: *field
+  fight_back: true
+  well_pct: 60
+  retry: 40
+  next: {quest: 11184}
+  source: quests_mora.txt:358-380,449
+- when: {quest: 11182}
+  do: talk
+  npc: *theore
+  nearest_town: mid_camp
+  retry: 6
+  wait_s: 20
+  answers:
+  - {zh: 被禁止？, en: "Banned?"}
+  next: {quest: 11183}
+  source: quests_mora.txt:140-219
+- when: {no_quest: true}
+  do: talk
+  npc: *theore
+  nearest_town: mid_camp
+  retry: 3
+  answers:
+  - {zh: 試著跟他說話。, en: Try talking to him.}
+  - {zh: 繼續聽他說。, en: Listen to him more.}
+  - {zh: 幫忙。, en: Help.}
+  next: {quest: 11182}
+  source: quests_mora.txt:29-139

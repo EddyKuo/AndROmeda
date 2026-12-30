@@ -1,0 +1,37 @@
+# 麥皮先生要替小白報仇，每天一次（凌晨 4 點重來）：三種草寇各 3 隻，14,499／13,863 經驗和 2 枚硬幣。
+# 三種怪都叫「草寇」，用編號分：3736 在 rockrdg1，3738 在 rockrdg2，3737 兩張都有。
+chapter: 洛克理奇岩嶺
+kind: daily
+name: 替小白報仇
+after: 小白和戒指
+levels: [100, 275]
+again: 1332
+script: npc/re/quests/quests_rockridge.txt
+quest_ids: [1331]
+exp: [14499, 13863]
+reward: [{item: 25250, count: 2}]
+steps:
+- when: {quest: 1331, hunted: true}
+  do: talk
+  npc: &sir {map: harboro1, x: 344, y: 61}
+  nearest_town: harboro1
+  needs_room: {slots: 1, weight: 1000}
+  gives: [{item: 25250, count: 2}]
+  next: {quest: 1332}
+  source: quests_rockridge.txt:5404-5441
+- when: {quest: 1331}
+  do: gather
+  items:
+  - {kill: 3738, quest: 1331, count: 3, from: [{map: rockrdg2}]}
+  - {kill: 3737, quest: 1331, count: 3, from: [{map: rockrdg2}, {map: rockrdg1}]}
+  - {kill: 3736, quest: 1331, count: 3, from: [{map: rockrdg1}]}
+- when: {no_quest: true}
+  do: talk
+  npc: *sir
+  nearest_town: harboro1
+  retry: 3
+  answers:
+  - {zh: 聽聽他要說什麼。, en: Listen to what he has to say.}
+  - {zh: 幫助他。, en: Help him.}
+  next: {quest: 1331}
+  source: quests_rockridge.txt:5363-5403,5442-5465

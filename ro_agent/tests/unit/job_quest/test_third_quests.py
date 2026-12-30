@@ -6,7 +6,7 @@ import json
 from dataclasses import replace
 from pathlib import Path
 from types import SimpleNamespace
-from typing import Any
+from typing import Any, cast
 
 import pytest
 from course_world import CourseWorld, Run
@@ -22,8 +22,8 @@ from ro_agent.behavior.rests import Rests
 from ro_agent.behavior.situation import Hold
 from ro_agent.behavior.town import departure, goods, potions
 from ro_agent.config import job_quests
-from ro_agent.config.job_quests import Input
-from ro_agent.config.models import ConfigFile, TeleportSearch
+from ro_agent.config.job_quests import Input, QuestStep, When
+from ro_agent.config.models import ConfigFile, JobQuests, Supply, TeleportSearch
 from ro_agent.config.route_layer import is_a_round, quest_layers
 from ro_agent.config.routes import MONEY
 from ro_agent.config.tree import to_data
@@ -110,6 +110,9 @@ def test_fifty_in_ten_minutes_are_looked_for_by_wing() -> None:
     slow = replace(step, hurry=False)
     assert "teleport_search" not in to_data(quest_layers(slow, wanted, wanted.places[0])["config"])
     assert is_a_round(slow, wanted) and not is_a_round(step, wanted), "whoever else strikes is left behind"
+    # The sea anemones in the sewer of Rock Ridge: all twenty in one corner.
+    corner = replace(wanted.places[0], waypoints=((50, 259),))
+    assert to_data(quest_layers(slow, wanted, corner)["config"])["teleport_search"] == {"enabled": False}
 
 
 async def test_without_the_money_for_the_potions_we_hunt_elsewhere_first(tmp_path: Path) -> None:
@@ -192,6 +195,20 @@ def test_to_the_ground_for_money_the_way_leads_by_the_warper(
     assert gather._to_where_money_is(s, q) is None
 
 
+@pytest.mark.parametrize(
+    ("wardrobe", "stored", "looks"),
+    [(None, {}, True), ((), {}, False), ((), {6692: 3}, True), ((), {3021: 3}, False)],
+)
+def test_no_way_home_for_what_is_not_in_the_storage(
+    wardrobe: tuple[Any, ...] | None, stored: dict[int, int], looks: bool
+) -> None:
+    """``wardrobe`` None: it has not been open yet. 3021 is no thing but a monster to beat."""
+    s: Any = SimpleNamespace(memory=SimpleNamespace(town=SimpleNamespace(wardrobe=wardrobe, stored=stored)))
+    items = [SimpleNamespace(item=6692, quest=0), SimpleNamespace(item=3021, quest=1268)]
+    step: Any = SimpleNamespace(items=items)
+    assert gather._may_be_stored(s, step) is looks
+
+
 @pytest.mark.parametrize(("hp", "stays"), [(400, True), (1_000, False)])
 async def test_a_shadow_that_is_already_hurt_is_not_left_for_money(tmp_path: Path, hp: int, stays: bool) -> None:
     """Seen live: after a new login a rogue went to earn money beside one with 44 % of its HP."""
@@ -244,6 +261,20 @@ async def test_for_the_way_back_to_the_flame_there_are_wings(tmp_path: Path, zen
         assert any("前往練功地圖" in reason for reason in run.reasons), run.reasons
 
 
+def test_the_way_back_to_several_people_leads_to_the_first() -> None:
+    """Seen live: with the three kinds of bandits counted, the agent stopped every ten seconds with an IndexError."""
+    first = QuestStep(when=When(), do="talk", npcs=(("rockrdg2", 279, 313),))
+    step = QuestStep(when=When(quests=(7807,), hunted=True), do="talk", fight_back=True, stops=(first, first))
+    s: Any = SimpleNamespace(
+        config=SimpleNamespace(town_service=SimpleNamespace(enabled=True)),
+        profile=SimpleNamespace(names=SimpleNamespace(label=lambda _, ref: ref)),
+        me=SimpleNamespace(map="rockrdg2"),
+    )
+    q: Any = SimpleNamespace(wings_back=20)
+    assert gather.arm(s, q, cast(Any, None), step) == (False, None)
+    assert q.wings_back == 0
+
+
 @pytest.mark.parametrize(
     ("begun", "left", "syrups", "wings", "enough"),
     [
@@ -290,12 +321,13 @@ def test_who_has_drunk_all_potions_goes_for_more_a_second_time(monkeypatch: pyte
     """Seen live: a whitesmith died with an empty bag, read what it had read before the last trip, and went back to the
     Dimiks with 2 HP."""
     quest = job_quests.read(PRESETS)["機械工匠"]
-    step = next(step for step in quest.steps if step.when.not_map == "jupe_core2")
+    step = next(step for step in quest.steps if step.when.not_map == ("jupe_core2",))
     q, empty = QuestMemory(), "補血藥水只夠補 0 HP"
     said: list[str | None] = [empty, empty, None, empty, empty, empty]
     monkeypatch.setattr(potions, "short", lambda *_, **__: said.pop(0))
     monkeypatch.setattr(potions, "wants_more", lambda _: False)
     monkeypatch.setattr(goods, "out_of_wings_for_the_way", lambda _: False)
+    monkeypatch.setattr(goods, "is_low_on_ammo", lambda _: False)
     monkeypatch.setattr(quest_run, "_ours", lambda _: False)
     monkeypatch.setattr(goods, "budget", lambda _: 0)
     monkeypatch.setattr(departure, "can_request", lambda *_: True)
@@ -322,7 +354,7 @@ def test_wings_are_bought_for_a_way_through_monsters(
     quest = job_quests.read(PRESETS)[job]
     monkeypatch.setattr(goods.progress, "due", lambda _: next(step for step in quest.steps if step.stock_up))
     monkeypatch.setattr(goods, "budget", lambda _: zeny)
-    s: Any = SimpleNamespace(quest=quest)
+    s: Any = SimpleNamespace(quest=quest, config=SimpleNamespace(job_quests=JobQuests()))
     assert goods._over_their_heads(s) == wings
     monkeypatch.setattr(goods, "have", lambda _, item_id: max(0, wings // 3 - 1))
     assert goods.out_of_wings_for_the_way(s) is (wings > 0)
@@ -344,9 +376,11 @@ def test_nobody_flies_home_a_few_steps_before_the_talk(monkeypatch: pytest.Monke
     monkeypatch.setattr(potions, "short", short)
     monkeypatch.setattr(potions, "wants_more", lambda _: False)
     monkeypatch.setattr(goods, "out_of_wings_for_the_way", lambda _: False)
+    monkeypatch.setattr(goods, "is_low_on_ammo", lambda _: False)
     monkeypatch.setattr(quest_run, "_ours", lambda _: False)
     monkeypatch.setattr(goods, "budget", lambda _: 0)
     monkeypatch.setattr(goods, "out_of_wings_for_the_way", lambda _: False)
+    monkeypatch.setattr(goods, "is_low_on_ammo", lambda _: False)
     monkeypatch.setattr(departure, "can_request", lambda *_: True)
     monkeypatch.setattr(departure, "start", lambda _s, _code, why: why)
     q, me = QuestMemory(index=index, tidied=True), SimpleNamespace(map="gl_knt02", cell=(161, 70))
@@ -388,6 +422,21 @@ def test_a_way_that_kills_three_times_waits_for_better_days(monkeypatch: pytest.
     held = answer()
     assert isinstance(held, Hold) and "倒下 3 次" in held.reason
     assert memory.quest_rests.why_not(quest.job, 2_000) and not memory.quest_rests.why_not(quest.job, 1_801_000)
+
+
+@pytest.mark.parametrize(("arrows", "zeny", "low"), [(499, 50_000, True), (500, 50_000, False), (499, 10, False)])
+def test_nobody_goes_into_a_long_fight_with_a_few_arrows(
+    monkeypatch: pytest.MonkeyPatch, arrows: int, zeny: int, low: bool
+) -> None:
+    """Seen live: a ranger was let into Sara's memories without an arrow, flew home from the first guard, and could not
+    go in again before the next day."""
+    supply = Supply(min=100, buy_to=1_000)
+    s: Any = None
+    monkeypatch.setattr(goods, "ammo", lambda _: {1750})
+    monkeypatch.setattr(goods, "written", lambda _: [(1750, "箭矢", supply), (601, "蒼蠅翅膀", supply)])
+    monkeypatch.setattr(goods, "have", lambda _, item_id: arrows if item_id == 1750 else 0)
+    monkeypatch.setattr(goods, "pays_for", lambda _, item_id, amount: zeny >= amount)
+    assert goods.is_low_on_ammo(s) is low
 
 
 def test_who_died_on_such_a_way_buys_wings_again(monkeypatch: pytest.MonkeyPatch) -> None:

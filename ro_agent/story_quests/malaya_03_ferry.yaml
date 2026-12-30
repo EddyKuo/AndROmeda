@@ -1,0 +1,93 @@
+# 渡船上的亡靈，第一次：上船看狄瓦泰、問首領峰、收三種花各 3 朵做成花圈、送給她。20 萬／20 萬經驗和 1 個平安符(小)。
+# 之後每天可以再送一次花圈，寫在 malaya_12_ferry.yaml。
+chapter: 馬來港
+name: 渡船上的亡靈
+opens: 每天送花圈給狄瓦泰，20 萬／20 萬經驗
+after: 馬來港的謹慎村民
+levels: [100, 275]
+script: npc/re/quests/quests_malaya.txt
+quest_ids: [7395, 7396, 7397, 7398, 7399]
+exp: [200000, 200000]
+never_sell: [6506, 6509, 6510, 6511]
+reward: [{item: 6497, count: 1}]
+done: {quest: 7401}
+finished:
+- {zh: 我真是受夠這些麻煩了, en: "I'm fed up with nuisance."}
+steps:
+- when: {quest: 7399}
+  do: talk
+  npc: &pedro {map: malaya, x: 326, y: 68}
+  nearest_town: malaya
+  needs_room: &room {slots: 1, weight: 100}
+  answers: &ride
+  - {zh: 關於搭乘渡船, en: About the Ferry Ride}
+  gives: [{item: 6497, count: 1}]
+  next: {quest: 7401}
+  source: quests_malaya.txt:2365-2385
+- when: {quest: 7398, has: {6506: 1}}
+  do: talk
+  npc: {map: ma_in01, x: 125, y: 107, touch: true}
+  nearest_town: malaya
+  answers:
+  - {zh: 把花從地上滑過去。, en: Slide it across on the floor.}
+  takes: [{item: 6506, count: 1}]
+  next: {quest: 7399}
+  source: quests_malaya.txt:2557-2628
+- when: {quest: 7397, has: {6509: 3, 6510: 3, 6511: 3}}
+  do: talk
+  npc: &phong {map: malaya, x: 185, y: 358}
+  nearest_town: malaya
+  needs_room: *room
+  answers:
+  - {zh: 請教意見。, en: Ask for advice.}
+  takes: [{item: 6509, count: 3}, {item: 6510, count: 3}, {item: 6511, count: 3}]
+  gives: [{item: 6506, count: 1}]
+  next: {quest: 7398}
+  source: quests_malaya.txt:447-476
+- when: {quest: 7397}
+  do: gather
+  items:
+  - item: 6509  # 神秘花朵
+    count: 3
+    from:
+    - {monster: 2312, map: ma_fild02, amount: 41, chance_pct: 10}
+    - {monster: 2315, map: ma_fild02, amount: 34, chance_pct: 10}
+  - item: 6510  # 典雅花朵
+    count: 3
+    from:
+    - {monster: 2312, map: ma_fild02, amount: 41, chance_pct: 10}
+  - item: 6511  # 美麗花朵
+    count: 3
+    from:
+    - {monster: 2312, map: ma_fild02, amount: 41, chance_pct: 10}
+    - {monster: 2309, map: ma_fild02, amount: 54, chance_pct: 10}
+    - {monster: 2310, map: ma_fild02, amount: 34, chance_pct: 10}
+- when: {quest: 7396}
+  do: talk
+  npc: *phong
+  nearest_town: malaya
+  needs_room: *room
+  answers:
+  - {zh: 請教意見。, en: Ask for advice.}
+  next: {quest: 7397}
+  source: quests_malaya.txt:415-446
+- when: {quest: 7395}
+  do: talk
+  npc: {map: ma_in01, x: 125, y: 107, touch: true}
+  nearest_town: malaya
+  answers:
+  - {zh: 這是誤會！, en: "It's a misunderstanding!"}
+  next: {quest: 7396}
+  source: quests_malaya.txt:2496-2545
+- when: {no_quest: true}
+  do: talk
+  npc: *pedro
+  nearest_town: malaya
+  needs_room: *room
+  answers:
+  - {zh: 關於搭乘渡船, en: About the Ferry Ride}
+  - {zh: 我在聽。, en: "I'm listening."}
+  - {zh: 原來如此。那你保重。, en: I see. Take care then.}  # 早就做完的人才會看到
+  - {zh: 這是坑錢吧！, en: "That's a rip off!"}
+  next: {quest: 7395}
+  source: quests_malaya.txt:2228-2326

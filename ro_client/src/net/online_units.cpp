@@ -2,6 +2,7 @@
 // unchanged out of the switch in Online::handle(); a `break` that left the
 // switch is now `return`. Registered in register_units_handlers().
 #include "net/online.hpp"
+#include "skills/skill_flow.hpp"
 #include "net/online_localize.hpp"
 #include "world/camera_rig.hpp" // hd2d: hit_trauma
 #include "world/hit_timing.hpp" // float57: number and death timing
@@ -467,14 +468,7 @@ RO_ONLINE_HANDLER(Online::on_zc_notify_act) {
     }
     if (hit.source == self && hit.target == target_) chase_tries_ = 0;
     const bool to_hero = hit.target == self;
-    std::string text;
-    if (hit.type == dmg_lucky_dodge) text = "幸運閃避";
-    else if (hit.damage <= 0) text = "MISS";
-    else text = std::to_string(std::int64_t(hit.damage) + std::max(hit.left_damage, 0));
     const bool critical = hit.type == dmg_critical || hit.type == dmg_multi_hit_critical;
-    const ro::Rgba color = to_hero ? ro::Rgba{255, 80, 80, 255}
-                           : critical ? ro::Rgba{255, 220, 60, 255}
-                                      : ro::Rgba{255, 255, 255, 255};
     // hd2d (camera_rig.hpp hit_trauma, critical_trauma): used only with the
     // shake option on.
     const float trauma = hit.damage > 0 && to_hero                              ? camera_rig::hit_trauma
@@ -487,13 +481,46 @@ RO_ONLINE_HANDLER(Online::on_zc_notify_act) {
     // anything but a bow). The hit sound goes with it (Damage.js render
     // plays obj.soundFile as the number starts); the bow's sound is queued
     // above with the arrow.
+    const double lands = double(SDL_GetTicks()) + hit_ms;
     const bool sound = hit.damage > 0 && land_ms <= 0;
-    later.at(double(SDL_GetTicks()) + hit_ms,
-             [this, popup = Popup{hit.target, text, color, 0}, trauma, sound, from = hit.source](Character&) {
-                 popups.push_back(popup);
-                 camera_trauma += trauma;
-                 if (sound) queue_hit_sound(from, popup.target);
-             });
+    // rustnarok-client game.rs show_hit: nothing over a unit nobody knows.
+    if (!target) return;
+    later.at(lands, [this, to = hit.target, trauma, sound, critical, landed = hit.damage > 0, from = hit.source](Character&) {
+        camera_trauma += trauma;
+        if (sound) queue_hit_sound(from, to);
+        // The second spark of a critical, EF_HIT2 (Damage.js add; rustnarok-client main.rs attack_sparks).
+        if (critical && landed) queue_effects({"1"}, to);
+    });
+    const auto look = look_of(hit.source);
+    const damage_number::Swing swing{hit.type, hit.damage, std::max(hit.left_damage, 0), hit.hits, look ? look->job : 0u,
+                                     takes_red(hit.target)};
+    for (const auto& shown : damage_number::of_swing(swing)) {
+        using damage_number::Kind;
+        // MISS shows over who missed, red when that is one of us (rustnarok-client
+        // game.rs show_hit; open-midgard sends it to the attacker too).
+        const bool missed = shown.kind == Kind::miss;
+        const auto over = missed ? hit.source : hit.target;
+        const ro::Rgba color = shown.kind == Kind::critical ? ro::Rgba{255, 255, 0, 255}
+                               : shown.kind == Kind::total  ? skill_flow::color(skill_flow::Kind::combo, false)
+                               : shown.kind != Kind::lucky && takes_red(over) ? ro::Rgba{255, 0, 0, 255}
+                                                                              : ro::Rgba{255, 255, 255, 255};
+        later.at(lands + shown.delay_ms, [this, over, shown, color](Character& hero_now) {
+            popups.push_back(number_over(over, shown.kind, shown.amount, color, hero_now));
+        });
+    }
+}
+
+Popup Online::number_over(std::uint32_t unit, damage_number::Kind kind, std::int64_t amount, ro::Rgba color,
+                          const Character& hero_now) {
+    Popup popup{unit,
+                kind == damage_number::Kind::miss    ? "MISS"
+                : kind == damage_number::Kind::lucky ? "幸運閃避"
+                                                     : std::to_string(amount),
+                color, 0, damage_number::life_ms(kind), kind, amount};
+    const auto it = actors_.find(unit);
+    const Character* who = unit == ticket_.login.account_id ? &hero_now : it != actors_.end() ? &it->second.motion : nullptr;
+    if (who) popup.drift = damage_number::drift(who->direction);
+    return popup;
 }
 
 RO_ONLINE_HANDLER(Online::on_zc_attack_failure_for_distance) {

@@ -130,7 +130,7 @@ NAMES_OF_THE_GAME = {
     "summon_rules.monsters", "combat.auto_ammo", "combat.sit_for_skills", "home",
     "break_schedule.start", "break_schedule.end",
     "lock_map.map", "fallback_areas.map", "recovery_items.item", "route.map", "eden_quests.never",
-    "growth_plan.skill_targets.skill", "build", "equip_rules.for_skills", "equip_rules.right_hand",
+    "growth_plan.skill_targets.skill", "equip_rules.for_skills", "equip_rules.right_hand",
     "equip_rules.left_hand", "goal.kill_counts", "goal.collect_items", "goal.stock",
     "quest_goals.quest", "quest_goals.npc", "quest_goals.options",
     "job_change.to", "job_change.from_job", "job_change.npc", "job_change.options",
@@ -146,6 +146,10 @@ NAMES_OF_THE_GAME = {
         "target_roles",
     )),
     "recovery_items.when_status_active", "recovery_items.when_status_missing", "combo_skills.after_skill",
+    "story_quests.chapters", "story_quests.done", "story_quests.never",
+    # What a style is called is the player's own word; the one that it is like, and all in it, are names of the game.
+    "styles.like", "styles.maps", "styles.maps.map", "styles.maps.monsters", "styles.maps.avoid", "styles.maps.arrows",
+    "styles.points", "styles.points.skills", "styles.gear.item", "styles.gear.cards",
 }  # fmt: skip
 
 
@@ -200,7 +204,7 @@ def left_in_data(value: Any, path: str = "") -> set[str]:
         keys = {path for key in value if isinstance(key, str) and OWN in key}
         return keys.union(
             *(
-                left_in_data(one, f"{path}.{key}".lstrip(".") if OWN not in str(key) else path)
+                left_in_data(one, path if OWN in str(key) or SELF in str(key) else f"{path}.{key}".lstrip("."))
                 for key, one in value.items()
             )
         )

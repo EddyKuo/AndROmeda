@@ -1,0 +1,91 @@
+# 意識之間再打一次保羅瓦朱（16.1，每日）。400,000／400,000 和 10 個榮譽之證。7706 是冷卻，隔天 04:00 以後再接。
+# 主線結束時克羅內克也會給一次 7706，那天要先去見過腓特烈，他才會開放這個每日任務。
+name: 邁倫不是萬能的
+chapter: EP16.1 七王
+levels: [140, 275]
+script: npc/re/quests/quests_16_1.txt
+kind: daily
+again: 7706
+more_scripts: [npc/re/instances/RoomOfConsciousness.txt]
+quest_ids: [7705]
+after: 過去王室的記憶
+exp: [400000, 400000]
+reward: [{item: 6919, count: 10}]
+steps:
+- when: {quest: 7705, hunted: true}
+  do: talk
+  npc: {name: 弗里德里希 S. 海涅, map: prt_cas_q, x: 21, y: 83}
+  nearest_town: prontera
+  needs_room: {slots: 1, weight: 100}
+  next: {quest: 7706}
+  source: quests_16_1.txt:5275-5428
+- when: {quest: 7705, map: 1@mir}
+  do: trial
+  trial_data:
+    kind: tour
+    map: 1@mir
+    start: [101, 12]
+    kills: [3445, 3446, 3447, 3448, 3450]
+    acts:
+    - {text: 和伊莉絲說話, speaks: [[100, 94]]}
+    - text: 打完兩批骷髏
+      round: [[83, 67], [92, 69], [111, 67], [109, 50], [90, 48]]
+      until: {out: [[103, 85]]}
+    - {text: 和伊莉絲說話, speaks: [[103, 85]]}
+    - {text: 打倒重生的闇答萊屍, round: [[101, 93]], until: {out: [[100, 90]]}, wait_s: 20}
+    - {text: 和伊莉絲說話, speaks: [[100, 90]], until: {after_s: 5}}
+    - {text: 打一下保羅瓦朱, round: [[102, 93]], until: {out: [[103, 90]]}, wait_s: 20}
+    - {text: 和潘利爾說話, speaks: [[103, 90]], until: {after_s: 5}}
+    - {text: 打倒保羅瓦朱, round: [[102, 93]], until: {out: [[100, 95]]}, wait_s: 20}
+    - {text: 和伊莉絲說話, speaks: [[100, 95]], until: {leaves: true}}
+  next: {map: prt_lib_q}
+  source: npc/re/instances/RoomOfConsciousness.txt
+- when: {quest: 7705, map: prt_lib_q}
+  do: instance
+  npc: {name: 邁倫, map: prt_lib_q, x: 91, y: 85}
+  create:
+  - {zh: 現在連接。, en: Connect now.}
+  - {zh: 連接到意識之間, en: Connect to the Room of Consciousness}
+  through: {name: 搖晃的空間, map: prt_lib_q, x: 88, y: 90}
+  enter:
+  - {zh: 進去。, en: Enter.}
+  next: {map: 1@mir}
+  source: quests_16_1.txt:2368-2705
+- when: {quest: 7705, map: prt_lib}
+  do: talk
+  npc: {name: Dimension Warper MkII, map: prt_lib, x: 94, y: 82}
+  in_turn: true
+  wait_s: 14
+  also:
+  - {map: prt_lib, x: 91, y: 85, name: 邁倫}
+  answers:
+  - {zh: 我準備好了！, en: "I am ready!"}
+  next: {map: prt_lib_q}
+  source: quests_16_1.txt:2337-2367
+- when: {quest: 7705}
+  do: talk
+  npc: {name: Chamberlain Bell, map: prt_cas_q, x: 26, y: 30}
+  nearest_town: prontera
+  in_turn: true
+  wait_s: 14
+  also:
+  - {map: prt_cas_q, x: 28, y: 28, name: 邁倫}
+  answers:
+  - {zh: 呼叫邁倫, en: Call Nillem}
+  - {zh: 現在就走吧！, en: "Let's go now!"}
+  - {zh: 移動到過去王室的記憶, en: Move to the Past Memories of the Royal Family}
+  next: {map: prt_lib}
+  source: quests_16_1.txt:260-696
+- when: {quest: 7706, timer: over}
+  do: talk
+  npc: {name: 弗里德里希 S. 海涅, map: prt_cas_q, x: 21, y: 83}
+  nearest_town: prontera
+  source: quests_16_1.txt:5275-5428
+- when: {no_quest: true}
+  do: talk
+  npc: {name: 弗里德里希 S. 海涅, map: prt_cas_q, x: 21, y: 83}
+  nearest_town: prontera
+  answers:
+  - {zh: 是。, en: Yes.}
+  next: {quest: 7705}
+  source: quests_16_1.txt:5275-5428

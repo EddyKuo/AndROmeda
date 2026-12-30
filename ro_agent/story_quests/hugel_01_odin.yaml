@@ -1,0 +1,187 @@
+# 「調查奧丁神殿」：毀葛的魔法師招人去奧丁神殿找遺物，兩個隊長互相較勁，這裡替拉蘿拉做事。
+# 100,000 Base 經驗和一個神秘紫箱。
+# 要兩次搭港口的船去神殿（一次 800 Zeny），免費傳送師也到得了神殿，但是只有坐船才算去過。
+# 第二次要 5 個黑暗的盧恩，神殿的怪（Base 126 到 128）掉，機率 17.5%。
+# 後段在神殿第三層找一個看不見的入口：五個地方輪流開一個，走過去踩到才會進去。那裡全是主動怪，被趕走也算試過那一處。
+# 裡面翻一塊石頭，三次有一次翻得到。
+name: 調查奧丁神殿
+chapter: 毀葛
+levels: [115, 145]
+script: npc/quests/quests_hugel.txt
+quest_ids: [11003, 11004, 11005, 11006, 11007, 11008]
+exp: [100000, 0]
+reward: [{item: 603, count: 1}]
+zeny: 5000
+never_sell: [7511]
+finished:
+- {zh: 加入我們的魔法師社群, en: Join our magician}
+steps:
+- when: {no_quest: true, order: 0}
+  do: talk
+  npc: {map: hugel, x: 91, y: 152}
+  nearest_town: hugel
+  next: {order: 1}
+  source: quests_hugel.txt:7680-7690
+- when: {no_quest: true, order: 1, map: hugel}
+  do: warp
+  npc: {map: hugel, x: 52, y: 90, touch: true}
+  stand: [53, 91]
+  back: [55, 93]
+  source: quests_hugel.txt:9943
+- when: {no_quest: true, order: 1}
+  do: talk
+  npc: {map: hu_in01, x: 14, y: 11}
+  nearest_town: hugel
+  answers:
+  - {zh: 好，我願意！, en: "Yes, I'll do it!"}
+  next: {quest: 11003}
+  source: quests_hugel.txt:8108-8224
+- when: {quest: 11003, order: [0, 1]}
+  do: talk
+  npc: {map: hugel, x: 209, y: 109}
+  nearest_town: hugel
+  cost: 800
+  answers:
+  - {zh: 好啊！, en: "Sure!"}
+  next: {order: 2}
+  source: quests_hugel.txt:9497-9541
+- when: {quest: 11003, order: 2, map: hugel}
+  do: warp
+  npc: {map: hugel, x: 52, y: 90, touch: true}
+  stand: [53, 91]
+  back: [55, 93]
+  source: quests_hugel.txt:9943
+- when: {quest: 11003, order: 2}
+  do: talk
+  npc: {map: hu_in01, x: 14, y: 11}
+  nearest_town: hugel
+  answers:
+  - {zh: 原來如此。, en: I see.}
+  - {zh: 不是。, en: "No."}
+  - {zh: 是！, en: "Yes!"}
+  next: {quest: 11004}
+  source: quests_hugel.txt:8355-8460
+- when: {quest: 11004, order: [0, 1, 2]}
+  do: talk
+  npc: {map: hugel, x: 209, y: 109}
+  nearest_town: hugel
+  cost: 800
+  answers:
+  - {zh: 好啊！, en: "Sure!"}
+  next: {order: 3}
+  source: quests_hugel.txt:9497-9541
+- when: {quest: 11004, order: 3, has: {7511: 5}, map: hugel}
+  do: warp
+  npc: {map: hugel, x: 52, y: 90, touch: true}
+  stand: [53, 91]
+  back: [55, 93]
+  source: quests_hugel.txt:9943
+- when: {quest: 11004, order: 3, has: {7511: 5}}
+  do: talk
+  npc: {map: hu_in01, x: 14, y: 11}
+  nearest_town: hugel
+  answers:
+  - {zh: 在這裡！, en: "Right here!"}
+  next: {quest: 11005}
+  source: quests_hugel.txt:8490-8586
+- when: {quest: 11004, order: 3}
+  do: gather
+  items:
+  - {item: 7511, count: 5, from: [{monster: 1752, map: odin_tem02}, {monster: 1753, map: odin_tem02}]}
+- when: {quest: 11005, map: hugel}
+  do: warp
+  npc: {map: hugel, x: 52, y: 90, touch: true}
+  stand: [53, 91]
+  back: [55, 93]
+  source: quests_hugel.txt:9943
+- when: {quest: 11005}
+  do: talk
+  npc: {map: hu_in01, x: 14, y: 11}
+  nearest_town: hugel
+  answers:
+  - {zh: ……我嗎？, en: "...Me?"}
+  - {zh: "是，女士！", en: "Yes, Ma'am!"}
+  next: {quest: 11006}
+  source: quests_hugel.txt:8659-8728
+# 走到往亞歷斯房間的門口，聽見裡面在吵架；再回拉蘿拉的房間，艾旭會先開口。
+- when: {quest: 11006, map: hugel}
+  do: warp
+  npc: {map: hugel, x: 52, y: 90, touch: true}
+  stand: [53, 91]
+  back: [55, 93]
+  source: quests_hugel.txt:9943
+- when: {quest: 11006, order: [0, 1, 2, 3]}
+  do: talk
+  npc: {map: hu_in01, x: 15, y: 108, touch: true}
+  nearest_town: hugel
+  next: {order: 4}
+  source: quests_hugel.txt:9853-9932
+- when: {quest: 11006, order: 4}
+  do: talk
+  npc: {map: hu_in01, x: 16, y: 21, touch: true}
+  nearest_town: hugel
+  next: {order: 5}
+  source: quests_hugel.txt:8956-8969
+- when: {quest: 11006, order: 5}
+  do: talk
+  npc: {map: hu_in01, x: 14, y: 11}
+  nearest_town: hugel
+  answers:
+  - {zh: 伊美樂心臟, en: "Ymir's Heart"}
+  - {zh: 伊美樂是一個巨人……, en: Ymir was a giant...}
+  next: {quest: 11007}
+  source: quests_hugel.txt:8740-8854
+- when: {quest: 11007, region: {map: que_hugel, x: [100, 230], y: [5, 200]}}
+  do: talk
+  npc: {map: que_hugel, x: 163, y: 178, touch: true}
+  next: {order: 6}
+  source: quests_hugel.txt:9837-9849
+- when: {quest: 11007, region: {map: que_hugel, x: [5, 80], y: [5, 200]}}
+  do: talk
+  npc: {map: que_hugel, x: 35, y: 29, touch: true}
+  back: [35, 35]
+  retry: 30
+  answers:
+  - {zh: 探索, en: Explore}
+  - {zh: 撿起來, en: Pick it up}
+  source: quests_hugel.txt:9764-9826
+- when: {quest: 11007, order: [0, 1, 2, 3, 4, 5]}
+  do: warp
+  npc: {map: odin_tem03, x: 283, y: 241, touch: true}
+  also:
+  - {map: odin_tem03, x: 288, y: 271, touch: true}
+  - {map: odin_tem03, x: 266, y: 302, touch: true}
+  - {map: odin_tem03, x: 320, y: 264, touch: true}
+  - {map: odin_tem03, x: 179, y: 275, touch: true}
+  in_turn: true
+  nearest_town: odin_tem03
+  reach: 2
+  fight_back: true
+  retry: 40
+  source: quests_hugel.txt:9570-9755
+- when: {quest: 11007, order: 6, map: hugel}
+  do: warp
+  npc: {map: hugel, x: 52, y: 90, touch: true}
+  stand: [53, 91]
+  back: [55, 93]
+  source: quests_hugel.txt:9943
+- when: {quest: 11007, order: 6}
+  do: talk
+  npc: {map: hu_in01, x: 159, y: 84}
+  nearest_town: hugel
+  next: {order: 7}
+  source: quests_hugel.txt:9130-9279
+- when: {quest: 11007, order: 7}
+  do: talk
+  npc: {map: hu_in01, x: 162, y: 85}
+  nearest_town: hugel
+  next: {quest: 11008}
+  source: quests_hugel.txt:9300-9334
+- when: {quest: 11008}
+  do: talk
+  npc: {map: moc_fild12, x: 160, y: 365, touch: true}
+  nearest_town: morocc
+  answers:
+  - {zh: 拉蘿拉怎麼了？, en: "What happened to Laura?"}
+  next: {no_quest: true, order: 99}
+  source: quests_hugel.txt:9399-9493

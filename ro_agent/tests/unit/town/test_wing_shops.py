@@ -14,6 +14,7 @@ from ro_agent.behavior.job_quest import way
 from ro_agent.behavior.memory import Memory
 from ro_agent.behavior.situation import Situation
 from ro_agent.behavior.town import wing_shops
+from ro_agent.config.job_quests import QuestStep, When
 from ro_agent.config.profile import LoadedProfile
 from ro_agent.engine.ports import PlanContext
 from ro_agent.engine.types import ActionKind, Intent, Mode, Priority, ShopState, Ticket, TicketState
@@ -84,6 +85,31 @@ def test_the_next_shop_is_not_taken_for_the_dealer_in_wings() -> None:
     bought = wing_shops.at_the_counter(seen(FAR, 1_000))
     assert isinstance(bought, Intent) and bought.kind is ActionKind.SHOP_CLOSE, "we have what we came for"
     assert wing_shops.at_the_counter(seen(INDOORS, 19_000)) is None, "this one is for the potions"
+
+
+@pytest.mark.parametrize(
+    ("cost", "wings", "zeny", "goes"),
+    [(1_200, 0, 9_000, True), (1_200, 2, 9_000, False), (0, 0, 9_000, False), (1_200, 0, 1_500, False)],
+)
+def test_a_fare_is_paid_with_a_wing_in_the_bag(cost: int, wings: int, zeny: int, goes: bool) -> None:
+    """Seen live: a ranger went aboard the airship at Izlude five times, and the fifth time no wing brought her back:
+    nobody finds a way off it on foot, and the story was put off with her in the hold."""
+
+    def there(world: TownWorld) -> None:
+        world.me = replace(world.me, zeny=zeny)
+        world.bag = [item for item in world.bag if item.item_id != WING]
+        world.enter("prontera", (120, 60), expected=True)
+        if wings:
+            world.give(WING, wings)
+
+    plan, memory = _profile(3), Memory()
+    frame = Town(there, profile=plan).world.frame(1)
+    s = Situation(PlanContext(frame, plan, (), Mode.ACTIVE), memory, (), None, True)
+    step = QuestStep(when=When(), do="talk", npcs=(("izlude", 202, 75),), town="izlude", near=("izlude",), cost=cost)
+    assert (way.wing_for_the_fare(s, step, "劇情任務") is not None) is goes
+    assert (memory.town.trip is not None) is goes
+    memory.town.trip, memory.town.last_trip = None, (s.now, "job")
+    assert way.wing_for_the_fare(s, step, "劇情任務") is None, "the trip brought none, and another one would not either"
 
 
 def far_off(zeny: int, loot: int) -> Callable[[TownWorld], None]:

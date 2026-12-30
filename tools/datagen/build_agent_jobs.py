@@ -37,13 +37,18 @@ import yaml
 from agent_items import IMPORT, asks, items
 from agent_stamps import finish, watch
 from build_agent_routes import APART, PRESETS, Tables
+from maze import Maze, doors_of
 from prey_spots import MANY, where_most_are
 from quest_files import strange
-from rank_hunting_spots import WALKABLE, body, is_boss
+from rank_hunting_spots import WALKABLE, body, is_boss, is_plant
+
+from ro_agent.rules.gates import maps_before
 
 ROOT = Path(__file__).resolve().parents[2]
 SOURCE = ROOT / "ro_agent" / "job_quests"
 OUT = PRESETS / "job_quests.json"
+# What a quest is said to count that counts whatever lives on its map.
+ANY = "怪物"
 # Quests that begin at this level are for a third job, or a fourth.
 THIRD_JOB_LEVEL = 99
 # The places of gear, as the bag of the client names them.
@@ -57,6 +62,10 @@ Room = tuple[str, str]
 SLACK = 1
 # Whoever stands further than this from any floor stands behind a counter; and nobody speaks over a wider one.
 BESIDE, MOST_BEHIND = 2, 8
+# So many of a boss without a reward for it on one map are no bosses to flee.
+CROWD = 10
+# As in the program (arena.OFF_CELLS).
+STEP_OFF = 4
 # A place that is fit for hunting has at least this many of the monster where the warper's guests can walk to (a source
 # that says ``few: true``: any number, if they can walk nearly everywhere); how many places to keep for one thing.
 FEWEST, OPEN, MOST_PLACES = 10, 90, 3
@@ -76,6 +85,8 @@ MARKET: dict[str, Any] = {
 }
 # What an answer is that cannot be written down: the only entry of its menu, with the character's name.
 OWN_NAME = re.compile(r"^[<{].*[>}]$")
+# So near to somebody one can speak to him in a trial.
+REACH = 3
 # Cells of an arena: may be stood on, sets off a trap, stops arrows too, stops only the feet.
 FLOOR, TRAP, WALL, PIT = ".", "x", "#", "~"
 CELL_WALL, CELL_WATER, CELL_PIT = 1, 3, 5
@@ -112,7 +123,14 @@ class Sources:
         self.rathena = rathena
         self.tables = Tables(rathena, tables)
         # Quest to what it has one kill.
-        self.quests = {row["Id"]: row.get("Targets") or () for row in body(rathena / "db/re/quest_db.yml")}
+        quests = body(rathena / "db/re/quest_db.yml")
+        self.quests = {row["Id"]: row.get("Targets") or () for row in quests}
+        # Quest to what falls only while it is in the log: the names of a monster and an item.
+        self.quest_drops = {
+            row["Id"]: {(drop.get("Mob"), drop["Item"]) for drop in drops}
+            for row in quests
+            if (drops := row.get("Drops"))
+        }
         self.item_ids: dict[str, int] = {}
         # Kind, attack, and whether that is all there is to it.
         self.weapons: dict[int, tuple[str, int, bool]] = {}
@@ -179,6 +197,32 @@ class Sources:
                     new.append(to)
         return seen
 
+    def off(self, place: str, at: tuple[int, int]) -> list[int]:
+        """Where to step off to from somebody one walks into, when nothing happens. Nothing: a little to the south, as
+        everybody does; the program knows no walls."""
+        width, height, packed = self.tables.ground.packed[place]
+        cells = zlib.decompress(packed)
+
+        def is_floor(x: int, y: int) -> bool:
+            return 0 <= x < width and 0 <= y < height and cells[y * width + x] in WALKABLE
+
+        seen, todo = {at}, [at]
+        if is_floor(at[0], at[1] - STEP_OFF):
+            return []
+        for x, y in todo:
+            if max(abs(x - at[0]), abs(y - at[1])) == STEP_OFF:
+                return [x, y]
+            for to in ((x + a, y + b) for a in (-1, 0, 1) for b in (-1, 0, 1)):
+                if to not in seen and is_floor(*to):
+                    seen.add(to)
+                    todo.append(to)
+        return []
+
+    def is_floor(self, place: str, x: int, y: int) -> bool:
+        """True as well where we have no floor plan, as inside of an instance."""
+        width, _, packed = self.tables.ground.packed.get(place, (0, 0, b""))
+        return not width or zlib.decompress(packed)[y * width + x] in WALKABLE
+
     def stand(self, place: str, x: int, y: int) -> list[Any]:
         """For somebody behind a counter the nearest cell to stand on, else nothing."""
         width, height, packed = self.tables.ground.packed[place]
@@ -207,13 +251,19 @@ class Sources:
 
     @cached_property
     def kills(self) -> dict[int, set[tuple[int, int]]]:
-        """Quest to the monsters it counts, and how many of each."""
+        """Quest to the monsters it counts, and how many of each. 0: any that lives on its map."""
         mobs = {row["AegisName"]: mob for mob, row in self.tables.world.mobs.items()}
         found = {
-            quest: {(mobs[t["Mob"]], t.get("Count", 1)) for t in rows if t.get("Mob") in mobs}
+            quest: {(mobs.get(t.get("Mob"), 0), t.get("Count", 1)) for t in rows if "Mob" not in t or t["Mob"] in mobs}
             for quest, rows in self.quests.items()
         }
         return {quest: rows for quest, rows in found.items() if rows}
+
+    def is_fled(self, mob: int, many: int) -> bool:
+        """A boss, but no crowd without a reward for them. Seen live in the Flaming Basin: sixty Incarnations of Morocc,
+        with half the HP of what is hunted beside them, cost a fly wing every second and nothing was found."""
+        row = self.tables.world.mobs[mob]
+        return is_boss(row) and ("MvpExp" in row or many < CROWD)
 
     @cached_property
     def champions(self) -> dict[str, set[int]]:
@@ -222,6 +272,15 @@ class Sources:
         text = (self.rathena / "npc/re/mobs/championmobs.txt").read_text(encoding="utf-8", errors="replace")
         for place, mob in re.findall(r"^(\w+),\d+,\d+[^\t]*\tmonster\t[^\t]*\t(\d+),", text, flags=re.MULTILINE):
             found.setdefault(place, set()).add(int(mob))
+        return found
+
+    @cached_property
+    def called(self) -> dict[int, set[int]]:
+        """Monster to those that it lets out when it dies."""
+        found: dict[int, set[int]] = {}
+        text = (self.rathena / "db/re/mob_skill_db.txt").read_text(encoding="utf-8", errors="replace")
+        for mob, more in re.findall(r"^(\d+),[^,]*@NPC_DEATHSUMMON,(.*)", text, flags=re.MULTILINE):
+            found.setdefault(int(mob), set()).update(int(who) for who in more.split(",")[10:15] if who.strip().isdigit())
         return found
 
     @cached_property
@@ -319,11 +378,11 @@ class Sources:
         beside = [(a, b) for a in (-2, -1, 0, 1, 2) for b in (-2, -1, 0, 1, 2)]
         return {room for room, at in doors.items() if any((x + a, y + b) in floor for x, y in at for a, b in beside)}
 
-    def near(self, place: str, cell: tuple[int, int] | None = None) -> list[str]:
+    def near(self, place: str, cell: tuple[int, int] | None = None, warps: int = NEAR_WARPS) -> list[str]:
         """The nearest first."""
         if place == EDEN:
             return [place, *self.officers]
-        return list(dict.fromkeys([place, *(name for name, _ in self._hops(place, cell))]))
+        return list(dict.fromkeys([place, *(name for name, _ in self._hops(place, cell, warps))]))
 
     @cached_property
     def officers(self) -> list[str]:
@@ -351,21 +410,31 @@ class Sources:
         ]
         return sorted(box for at, box in enumerate(boxes) if box not in boxes[:at])
 
-    def _hops(self, place: str, cell: tuple[int, int] | None) -> dict[Room, int]:
+    def _hops(self, place: str, cell: tuple[int, int] | None, warps: int = NEAR_WARPS) -> dict[Room, int]:
         begin = set() if cell is None else self.rooms(place, cell)
         hops = {room: 0 for room in sorted(self.ways_in) if room[0] == place and (not begin or room[1] in begin)}
         todo = deque(hops)
         while todo:
             here = todo.popleft()
             for before in sorted(self.ways_in.get(here, ())):
-                if hops[here] < NEAR_WARPS and before not in hops:
+                if hops[here] < warps and before not in hops:
                     hops[before] = hops[here] + 1
                     todo.append(before)
         return hops
 
-    def drops(self, mob: int, item: int) -> bool:
+    def drops(self, mob: int, item: int, quests: Sequence[int] = ()) -> bool:
+        """``quests``: those in the log then. What falls for one of them only goes straight into the bag."""
         row = self.tables.world.mobs.get(mob) or {}
-        return any(self.item_ids.get(drop["Item"]) == item for drop in row.get("Drops") or [])
+        # Without a monster it falls from all of them.
+        for_us = {
+            name
+            for quest in quests
+            for who, name in self.quest_drops.get(quest, ())
+            if who in (None, row.get("AegisName"))
+        }
+        return any(
+            self.item_ids.get(name) == item for name in (*for_us, *(drop["Item"] for drop in row.get("Drops") or []))
+        )
 
     def gives(self, ring: int, mob: int, item: int) -> bool:
         name = next((name for name, number in self.item_ids.items() if number == item), "?")
@@ -398,13 +467,19 @@ class Job:
         # ro_server/...: an NPC of our own server, where rAthena has none.
         roots = [ROOT if f.startswith("ro_server/") else sources.rathena for f in files]
         self.script = "\n".join((r / f).read_text(encoding="utf-8", errors="replace") for r, f in zip(roots, files))
-        self.spoken = COLOR.sub("", self.script).replace('\\"', '"')
+        # The sign for a degree is written in Korean letters (A1 C6) in quests_18.txt; the tables have it as we do.
+        self.spoken = COLOR.sub("", self.script.replace("\ufffd\ufffd", "°")).replace('\\"', '"')
         self.keys: set[str] = set()
         # What is said on one page, without its colours.
         self.lines = _pages(self.spoken)
 
     def bad(self, text: str) -> None:
         self.wrong.append(text)
+
+    @property
+    def in_the_log(self) -> Sequence[int]:
+        """The quests that we may have while we hunt for something."""
+        return self.data["quest_ids"]
 
     def build(self) -> dict[str, Any]:
         d, jobs = self.data, self.src.tables.jobs
@@ -503,6 +578,8 @@ class Job:
 
     def step(self, number: int, step: dict[str, Any]) -> dict[str, Any]:
         who = f"step {number}"
+        if step["do"] == "instance":
+            step = instance(step)
         out: dict[str, Any] = {"when": self.when(step["when"]), "do": step["do"]}
         if step.get("order"):
             out["order"] = step["order"]
@@ -521,7 +598,7 @@ class Job:
         for name in ("pages", "gear_up"):
             if step.get(name):
                 out[name] = step[name]
-        for flag in ("in_turn", "fight_back", "on_foot", "strips", "stock_up", "passed", "hurry"):
+        for flag in ("in_turn", "nearest", "fight_back", "on_foot", "strips", "stock_up", "passed", "hurry", "party"):
             if step.get(flag):
                 out[flag] = True
         for name in ("wear", "take_off"):
@@ -530,10 +607,23 @@ class Job:
                 for item in step[name]:
                     if item not in self.src.prices:
                         self.bad(f"{who}: no item {item} to {name}")
+        if level := step.get("weapon_level"):
+            out["weapon_level"] = level
+            if step["do"] != "talk" or f"getequipweaponlv(EQI_HAND_R) == {level}" not in self.script:
+                self.bad(f"{who}: the script does not look for a weapon of level {level}")
         if step.get("well_pct"):
             out["well_pct"] = step["well_pct"]
+        if step.get("silent"):
+            # Longer than its bar takes (rathena progressbar), or than he speaks over his head (npctalk).
+            out["silent_ms"] = step["silent"] * 1000
+            if step["do"] != "talk" or not re.search(r"\b(progressbar(?:_npc)?|npctalk)\b", self.script):
+                self.bad(f"{who}: silent is for talks with what only has a bar, or only speaks over its head")
         if step.get("away_s"):
             out["away_ms"] = step["away_s"] * 1000
+        if step.get("page_s"):
+            out["page_ms"] = step["page_s"] * 1000
+        if step.get("resumes_s"):
+            out["resumes_ms"] = step["resumes_s"] * 1000
         if step["do"] == "wait" and out["when"].get("timer") != "running" and "map" not in (step.get("next") or {}):
             self.bad(f"{who}: nothing to wait for")
         if step.get("back"):
@@ -564,14 +654,27 @@ class Job:
             if "comes_out" in npc:
                 out["comes_out"] = npc["comes_out"]
                 self.stands(who, npc | dict(zip("xy", npc["comes_out"], strict=True)))
-            out |= self.npc(who, npc, step.get("nearest_town"))
+            if "roams" in npc:
+                out["roams"] = self.roams(who, npc)
+            out |= self.npc(who, npc, step.get("nearest_town")) | ({"back": step["back"]} if step.get("back") else {})
             for other in step.get("also") or []:
                 out["npcs"] += self.npc(who, other, None)["npcs"]
-            if not npc.get("touch") and "stand" not in step:
+            # ``reach``: spoken to from where one is set down, whatever the floor says.
+            self.stands_on(who, step)
+            if not npc.get("touch") and "stand" not in step and "reach" not in step:
                 stands = [row for one in out["npcs"] if (row := self.src.stand(*one))]
                 out |= {"stands": stands} if stands else {}
+                if step["do"] == "talk":
+                    self.beside_portals(who, out["npcs"])
         if step.get("stops"):
+            # Seen live: the free warper was not asked, for the town stood beside the stops, where nobody reads it.
+            # (Of a ``do: instance`` they have been handed on already.)
+            if (own := sorted({"npc", "also", "nearest_town", "stand"} & {*step})) and not step.get("party"):
+                self.bad(f"{who}: {own} belongs to each of the stops")
             out["stops"] = [self.stop(f"{who}, stop {n}", stop) for n, stop in enumerate(step["stops"])]
+            if "then" in out:
+                # With the last of them the round is done, where neither the log nor the bag shows it.
+                out["stops"][-1]["then"] = out["then"]
         out["answers"] = self.answers(who, step)
         if step["do"] == "gather":
             out |= self.gather(who, step)
@@ -594,6 +697,12 @@ class Job:
             else:
                 out |= {"do": "by_hand", "text": step.get("by_hand") or "這一關還不會自己過，請自己過，過了再繼續"}
         return out
+
+    def stands_on(self, who: str, step: dict[str, Any]) -> None:
+        """Whoever speaks up when he is walked into can be in the wall himself, with floor round him."""
+        npc = step["npc"]
+        if npc.get("touch") and "stand" not in step and not self.src.is_floor(npc["map"], npc["x"], npc["y"]):
+            self.bad(f"{who}: the cell of {npc['map']} {npc['x']}, {npc['y']} is no floor: write ``stand``")
 
     def bare(self, who: str, told: dict[str, Any]) -> dict[str, Any]:
         """``{hands: true, weight: 390, kafra: {map: job3_rune01, x: 92, y: 62}, keep: [11624]}``"""
@@ -621,6 +730,14 @@ class Job:
     def stop(self, who: str, stop: dict[str, Any]) -> dict[str, Any]:
         """One of several people to see one after the other."""
         out = self.npc(who, stop["npc"], stop.get("nearest_town")) | {"answers": self.answers(who, stop)}
+        for other in stop.get("also") or []:
+            out["npcs"] += self.npc(who, other, None)["npcs"]
+        if "pages" in stop:
+            out["pages"] = stop["pages"]
+        if stand := stop.get("stand"):
+            if not self.src.room_around(stop["npc"]["map"], (stand[0], stand[1])):
+                self.bad(f"{who}: nobody can stand at {stand}")
+            out["stand"] = stand
         return out | ({"inputs": inputs} if (inputs := self.inputs(who, stop)) else {})
 
     def when(self, when: dict[str, Any]) -> dict[str, Any]:
@@ -657,6 +774,15 @@ class Job:
                 self.bad(f"nobody in the script says {heard['zh']!r}, {heard['en']!r}")
         return out
 
+    def roams(self, who: str, npc: dict[str, Any]) -> list[int]:
+        """``roams: 11``: he walks about, so many cells from his place at most. He is known by his looks."""
+        at = rf"^{re.escape(npc['map'])},{npc['x']},{npc['y']},\d+\tscript[^\t]*\t[^\t]*\t(\w+)"
+        found = re.search(at, self.script, flags=re.MULTILINE)
+        if found is None or not found[1].isdigit():
+            self.bad(f"{who}: roams: no NPC with the number of a sprite at {npc['map']} {npc['x']} {npc['y']}")
+            return [0, npc["roams"]]
+        return [int(found[1]), npc["roams"]]
+
     def stands(self, who: str, npc: dict[str, Any]) -> None:
         place, x, y = npc["map"], npc["x"], npc["y"]
         lines = re.findall(rf"^{re.escape(place)},(\d+),(\d+),\d+\t", self.script, flags=re.MULTILINE)
@@ -667,15 +793,23 @@ class Job:
         place, x, y = npc["map"], npc["x"], npc["y"]
         self.stands(who, npc)
         ground = self.src.tables.ground
-        boxes, near = self.src.boxes(place, (x, y)), self.src.near(place, (x, y))
+        doors = npc.get("warps", NEAR_WARPS)
+        boxes, near = self.src.boxes(place, (x, y)), self.src.near(place, (x, y), doors)
         if not boxes or (town and town not in near):
             # One house, though perhaps with many stairs.
-            boxes, near = [], self.src.near(place)
+            boxes, near = [], self.src.near(place, None, doors)
+        if only := npc.get("on_foot_from"):
+            # The other ways there are shut before some quest is done, and the client does not know that.
+            if unknown := set(only) - {*near}:
+                self.bad(f"{who}: on_foot_from: no way of {doors} warps from {sorted(unknown)} to {place}")
+            near = [name for name in near if name in only]
         if town and town not in ground.landing:
             town = next((name for name in near if name in ground.landing), None)
-        if town and town not in near:
-            self.bad(f"{who}: {place} is more than {NEAR_WARPS} warps from {town}")
+        if town and town not in near and town not in maps_before(place):
+            self.bad(f"{who}: {place} is more than {doors} warps from {town}")
         found = {"npcs": [[place, x, y]], "town": town or "", "near": near, "touch": bool(npc.get("touch"))}
+        if npc.get("touch") and (off := self.src.off(place, (x, y))):
+            found["back"] = off
         if town == place:
             # From there the warper is the safer way for whoever has a wing.
             hops: dict[str, int] = {}
@@ -687,6 +821,14 @@ class Job:
             # Even from the other end of his own map it is safer by way of ``town``, for whoever has a wing.
             found["far"] = [place]
         return found | ({"rooms_near": boxes} if boxes else {})
+
+    def beside_portals(self, who: str, people: list[list[Any]]) -> None:
+        """Whoever walks up to them is carried off. Seen live: into a portal in Verus and back, for ever, with nothing in
+        the log but that he was on his way."""
+        for place, x, y in people:
+            for at_x, at_y, half_x, half_y in self.src.tables.ground.warps.get(place, ()):
+                if abs(x - at_x) <= half_x + 1 and abs(y - at_y) <= half_y + 1:
+                    self.bad(f"{who}: {place} {x} {y} is beside the portal {at_x} {at_y}: say where to ``stand``")
 
     def signs(self, who: str, place: str, signs: list[list[int]]) -> list[list[int]]:
         """The room of each: all that can be walked to from its sign. And where to step off the sign (it reaches one
@@ -724,7 +866,9 @@ class Job:
                 continue
             ask, ask_en = str(answer.get("ask") or ""), str(answer.get("ask_en") or "")
             # A number may have been put before it.
-            if en not in self.spoken and en.lstrip("0123456789") not in self.spoken:
+            if "made" in answer:
+                self.pieced(who, en, answer["made"])
+            elif en not in self.spoken and en.lstrip("0123456789") not in self.spoken:
                 self.bad(f"{who}: the script does not say {en!r}")
             shown = self.src.menu.get(en)
             if shown is not None and COLOR.sub("", shown).strip() != zh:
@@ -744,25 +888,50 @@ class Job:
                 rows.append(row)
         return rows
 
+    def pieced(self, who: str, en: str, parts: list[str | dict[str, int]]) -> None:
+        """An entry that the script puts together as it runs: ``"Kill Deep Sea Creatures" + " - Done"``. ``parts``: what
+        it says each time, and ``{item: 25899}`` or ``{mob: 3803}`` for a name out of the tables."""
+        mobs, items, words = self.src.tables.world.mobs, self.src.items, []
+        for part in parts:
+            if isinstance(part, dict):
+                [(kind, number)] = part.items()
+                words.append(str((mobs if kind == "mob" else items).get(number, {}).get("Name")))
+                continue
+            words.append(str(part))
+            if str(part) not in self.spoken:
+                self.bad(f"{who}: the script does not say {part!r}")
+        if "".join(words).strip() != en:
+            self.bad(f"{who}: {''.join(words)!r} is not {en!r}")
+
     def inputs(self, who: str, step: dict[str, Any]) -> list[list[Any]]:
         """Numbers and words to type: ``{kind: number, value: 114, ask: 12 + 23, ask_en: 12 + 23}``.
-        ``free``: whatever is typed will do. ``own_name``: what we are called. ``shown``: the number after ``ask``."""
+        ``free``: whatever is typed will do. ``own_name``: what we are called. ``shown``: the number after ``ask``.
+        ``guess``: three digits that are narrowed down by what is said to each try (ro_agent behavior/job_quest/cipher.py).
+        ``in_turn``: several, one after the other with no word between them (``quests_lighthalzen.txt:920``)."""
         rows: list[list[Any]] = []
         for entry in step.get("inputs") or []:
             if entry.get("own_name"):
                 rows.append(["<name>", "", ""])
                 continue
+            if entry.get("guess"):
+                rows.append(["<guess>", "", ""])
+                continue
             if entry.get("shown"):
                 entry = entry | {"value": 0}
                 if not entry.get("ask") or not entry.get("ask_en"):
                     self.bad(f"{who}: after which words the number is shown, in both languages")
-            if "value" not in entry:
+            if "value" not in entry and not entry.get("in_turn"):
                 self.bad(f"{who}: nothing to type in {entry}")
                 continue
             ask, ask_en = (str(entry.get(key) or "").strip() for key in ("ask", "ask_en"))
             # With a colour in it: where that colour ends shows which line of a song is meant.
             if ask_en and ask_en not in (self.script if COLOR.search(ask_en) else self.spoken):
                 self.bad(f"{who}: the script does not ask {ask_en!r}")
+            if in_turn := entry.get("in_turn"):
+                if ",".join(map(str, in_turn)) not in self.script:
+                    self.bad(f"{who}: the script does not wait for {in_turn}")
+                rows += [[value, ask, ask_en, False, n] for n, value in enumerate(in_turn, 1)]
+                continue
             if isinstance(entry["value"], str) and not entry.get("free") and f'"{entry["value"]}"' not in self.script:
                 self.bad(f"{who}: the script does not wait for {entry['value']!r}")
             rows.append([entry["value"], ask, ask_en, *([True] if entry.get("shown") else [])])
@@ -814,6 +983,8 @@ class Job:
                     self.bad(f"{who}: {row['name']} can be had in none of the places of the file")
                 row["text"] = item.get("by_hand") or f"{row['name']}打不到也買不到，要自己準備 {row['count']} 個"
             items.append(row)
+        if any(row.get("tally") for row in items) and not (step.get("next") or {}).get("order"):
+            self.bad(f"{who}: nothing says what comes after the kills that we count ourselves")
         return {"key": key, "items": items} | ({"zeny": step["zeny"]} if step.get("zeny") else {})
 
     def smash(self, who: str, step: dict[str, Any]) -> dict[str, Any]:
@@ -829,37 +1000,79 @@ class Job:
 
     def kill(self, who: str, item: dict[str, Any]) -> dict[str, Any]:
         """So many of a monster, counted by a quest: ``{kill: 2076, quest: 7164, count: 1, from: [{map: tur_dun03}]}``.
-        One alone on a whole map will do, for the search is made by flying."""
+        One alone on a whole map will do, for the search is made by flying. ``kill: 0``: any on the map of the quest.
+        ``tally``: the script calls them, and no quest counts them: ``{kill: 1051, quest: 8246, tally: true, count: 10,
+        from: [{map: spl_fild02, x: 27, y: 218}]}``. ``quest``: the one in the log meanwhile. ``x``, ``y``: all of them
+        come there. ``start: [38, 195]``: on a map where the free warper does not go, the cell where one comes in.
+        ``calls_by: [3765]``: those that have to fall before it comes, so they are hunted too."""
         mob, quest, count, world = item["kill"], item["quest"], item["count"], self.src.tables.world
-        if (mob, count) not in self.src.kills.get(quest, ()):
+        tally, counted = bool(item.get("tally")), self.src.kills.get(quest, set())
+        if tally == bool(counted) or (counted and (mob, count) not in counted):
             self.bad(f"{who}: quest {quest} does not count {count} of {mob}")
-        places = []
-        for name in (source["map"] for source in item["from"]):
+        if not mob:
+            return {"item": 0, "name": ANY, "count": count, "quest": quest, "from": self.anywhere(who, quest, item["from"])}
+        places, callers = [], []
+        for source in item["from"]:
+            name = source["map"]
             spawn = rf"^{re.escape(name)},\d+,\d+[^\t]*\tmonster\t[^\t]*\t{mob},"
+            called = rf"\bmonster \"{re.escape(name)}\",.*\b{mob}\b"
             here = world.spawns.get(name, {})
-            if mob not in here and not re.search(spawn, self.script, flags=re.MULTILINE):
+            if mob not in here and not re.search(called if tally else f"{spawn}|{called}", self.script, flags=re.MULTILINE):
                 self.bad(f"{who}: {mob} does not live on {name}")
-            if name not in self.src.tables.ground.landing:
-                self.bad(f"{who}: the free warper does not go to {name}")
+            start = tuple(source["start"]) if "start" in source else None
+            if (name in self.src.tables.ground.landing) == bool(start):
+                self.bad(f"{who}: the free warper does {'' if start else 'not '}go to {name}")
                 continue
-            places.append(self.ground(name, mob, here))
+            if start and not re.search(rf'\bwarp "{re.escape(name)}", ?{start[0]}, ?{start[1]};', self.script):
+                self.bad(f"{who}: nobody sets us down on {name} at {start}")
+                continue
+            places.append(self.ground(name, mob, here, start))
+            for caller in source.get("calls_by", ()):
+                if caller not in here:
+                    self.bad(f"{who}: {caller} does not live on {name}")
+                    continue
+                callers.append(caller)
+                places[-1]["hunt"].append(self.src.tables.monster(world.mobs[caller]["AegisName"]))
             if count >= MANY:
                 spots = world.spots.get(name, {}).get(mob, [])
                 places[-1]["waypoints"] = where_most_are(places[-1]["waypoints"], spots, APART)
             # Seen live: two and a half minutes and fifty potions went into one of these, with whom we looked for beside us.
             others = self.src.champions.get(name, set()) - {mob}
             places[-1]["bosses"] = sorted({*places[-1]["bosses"], *others})
+            if "x" in source:
+                places[-1]["waypoints"] = [[source["x"], source["y"]]]
         label = self.src.tables.monster(world.mobs[mob]["AegisName"])[1]
-        return {"item": mob, "name": label, "count": count, "quest": quest, "hp": world.mobs[mob]["Hp"], "from": places}
+        row = {"item": mob, "name": label, "count": count, "quest": quest, "from": places}
+        # Without its HP it is no fight of its own, for which all others are left alone.
+        return row | ({} if callers else {"hp": world.mobs[mob]["Hp"]}) | ({"tally": True} if tally else {})
 
-    def ground(self, place: str, mob: int, here: dict[int, Any]) -> dict[str, Any]:
+    def anywhere(self, who: str, quest: int, sources: list[dict[str, Any]]) -> list[dict[str, Any]]:
+        """The one map on which a quest counts them all, or those that it names for it."""
+        world, targets, name = self.src.tables.world, self.src.quests[quest], sources[0]["map"]
+        if [source["map"] for source in sources] != [target.get("Location") for target in targets]:
+            self.bad(f"{who}: quest {quest} counts on {[target.get('Location') for target in targets]}")
+        if name not in self.src.tables.ground.landing:
+            self.bad(f"{who}: the free warper does not go to {name}")
+            return []
+        named = targets[0].get("MapMobTargets") or ()
+        here = {mob: spawn for mob, spawn in world.spawns.get(name, {}).items() if not is_boss(world.mobs[mob])}
+        hunt = [mob for mob in here if world.mobs[mob]["AegisName"] in named or (not named and not is_plant(world.mobs[mob]))]
+        if not hunt:
+            self.bad(f"{who}: nothing of it lives on {name}")
+            return []
+        monsters = [self.src.tables.monster(world.mobs[mob]["AegisName"]) for mob in hunt]
+        return [self.ground(name, hunt[0], world.spawns[name]) | {"hunt": monsters}]
+
+    def ground(
+        self, place: str, mob: int, here: dict[int, Any], start: tuple[int, int] | None = None
+    ) -> dict[str, Any]:
         world = self.src.tables.world
         return {
             "map": place,
             "map_name": self.src.map(place),
             "hunt": [self.src.tables.monster(world.mobs[mob]["AegisName"])],
-            "bosses": sorted(i for i in here if i != mob and is_boss(world.mobs[i])),
-            "waypoints": self.src.tables.ground.points(place),
+            "bosses": sorted(i for i in here if i != mob and self.src.is_fled(i, here[i][0])),
+            "waypoints": self.src.tables.ground.points(place, start),
         }
 
     def shop(self, who: str, item: int, shop: dict[str, Any]) -> dict[str, Any]:
@@ -899,7 +1112,7 @@ class Job:
             if not self.src.gives(ring, mob, item) or ring not in step_wears:
                 self.bad(f"{who}: {ring} does not make {mob} drop {item}, or it is not worn")
                 return None
-        elif not self.src.drops(mob, item):
+        elif not self.src.drops(mob, item, self.in_the_log):
             self.bad(f"{who}: {mob} does not drop {item}")
             return None
         ground = self.src.tables.ground
@@ -918,7 +1131,14 @@ class Job:
             few = f"{many} of {mob} and its like, and {open_to_us}% of the map can be walked to"
             self.left_out.append(f"{who}: {self.src.item(item)} on {place}, with only {few}")
             return None
-        return self.ground(place, mob, here) | ({"fly": True} if source.get("fly") else {})
+        found = self.ground(place, mob, here) | ({"fly": True} if source.get("fly") else {})
+        for other in source.get("also", ()):
+            # Struck as well, for it calls ours: ``{monster: 3027, map: moro_vol, also: [3026]}``.
+            if other not in here or mob not in self.src.called.get(other, ()):
+                self.bad(f"{who}: {other} does not call {mob}, or does not live on {place}")
+                continue
+            found["hunt"].append(self.src.tables.monster(world.mobs[other]["AegisName"]))
+        return found
 
     def floor(self, place: str, box: list[int], traps: list[list[int]]) -> dict[str, Any]:
         """The cells of ``box`` as rows of FLOOR, TRAP, WALL and PIT, the lowest y first. ``traps``: x1, y1, x2, y2."""
@@ -1339,8 +1559,143 @@ def errand(job: Job, step: dict[str, Any]) -> dict[str, Any]:
     }
 
 
-MORE = {"harvest": harvest, "seek": seek}
+# ``unitwalk getnpcid(0), 124,97, …``, ``unitwalk 'guide,245,248, …`` and ``npcwalkto 136,46;``
+WALKED = re.compile(r"\b(?:unitwalk\s(?:[^;\n]*?\)|\s*['.@$\w]+)\s*,|npcwalkto)\s*(\d+)\s*,\s*(\d+)")
+
+TOUR_ACTS = ("speaks", "round", "treads", "picks", "waits")
+
+
+def tour(job: Job, step: dict[str, Any]) -> dict[str, Any]:
+    """A whole private instance (behavior/job_quest/tour.py). In the file:
+
+    trial_data:
+      kind: tour
+      map: 1@rgsr
+      start: [x, y]             where one is set down
+      kills: [3627]             who is looked for on a round; without it: every monster. Whoever is on us is always fought
+      never: [20344]            who cannot be hurt
+      acts:                     one after the other, each with a ``text`` for people, and one of
+        - speaks: [[x, y]]      somebody; several: whoever of them is there. Nobody there: it is behind us
+          answers: [..]         as in a step, and these go first. ``order``: as ``next.order`` of a step.
+          silent: true          he opens no window; ``wait_s`` is how long the scene after it may last
+          back: [x, y]          where to stand meanwhile, when a door opens at his feet
+        - round: [[x, y]]       walk there, one after the other, and kill all that comes in sight
+          strays: [[x, y]]      the corners beside it, looked into after the round as long as ``until`` has not come
+        - treads: [x, y]        step on it: a door, or whatever speaks up
+          back: [x, y]          where to step off to when nothing happens
+        - picks: [x, y]         one ``item: 25154`` that lies about there. Over when it is in the bag
+        - waits: [x, y]         beside a chat room, ``chat: [zh, en]``, whose owner lets one in after the other
+        ``until``: how to see that it is over, and else it is done once more:
+          {out: [[x, y]]}       somebody has come out there (one of them), or a door has opened
+          {at: [x, y, cells]}   we have been set down there
+          {log: 16355}, {no_log: 16354}    a quest that is in the log, or no longer
+          {count: 40}           so many of ``kills`` of this act have fallen
+          {after_s: 30}         so long after the talk: until then he goes on speaking over his head. Or: so long
+                                have we stood on what we stepped on
+          {gone: [[x, y]]}      whom we have spoken to there is no longer there: he goes ahead of us
+          {leaves: true}        never as long as we are on this map
+          Without it: one talk, one round, one step.
+        ``wait_s``: how long to wait for that before it is tried again
+        ``resumes_s``: his window closes in the middle, and the next one opens by itself within this time
+        On a round without ``until``: how long is talked over our head when the last of them has fallen
+        ``resumes_s``: his window closes in the middle, and the next one opens by itself within this time
+        ``comes_s``: so long after the act before whoever is meant may take to come: people walk there, monsters are
+        called out
+        ``near``: so near to a point of a round, or to a door
+        ``carries: [x, y]``: from here on we are on the floor of this cell (else on that of ``until: {at: …}``)
+        ``room: [x1, y1, x2, y2]``: whoever stands in there after a restart goes on with this act
+    Beside ``acts``, ``shuns: [[x1, y1, x2, y2]]``: in a fight nobody walks in there, for something watches it.
+    ``stays: 60``: with 60 % of the HP and more a shooter takes no step back. For an instance whose hour is short"""
+    d = step["trial_data"]
+    floor, acts = job.src.walkable_from(d["map"], tuple(d["start"])), []
+    mobs = {*d.get("kills", ()), *d.get("never", ()), *(mob for act in d["acts"] for mob in act.get("kills", ()))}
+    for mob in sorted(mobs - job.src.tables.world.mobs.keys()):
+        job.bad(f"tour: no monster {mob}")
+    # In an instance people go ahead of us: they stand where the script sends them as well as where it puts them.
+    walked = {(int(x), int(y)) for x, y in WALKED.findall(job.script)}
+    for number, act in enumerate(d["acts"], start=1):
+        who, until = f"act {number}", act.get("until") or {}
+        if "on" in act:
+            floor = {(x, y) for y, first, last in d["floors"][act["on"]] for x in range(first, last + 1)}
+        if not act.get("text") or sum(kind in act for kind in TOUR_ACTS) != 1:
+            job.bad(f"{who}: one of {', '.join(TOUR_ACTS)}, and a text")
+        if ("waits" in act) != ("chat" in act):
+            job.bad(f"{who}: waits, and for which chat room")
+        if ("picks" in act) != ("item" in act) or act.get("item", 501) not in job.src.items:
+            job.bad(f"{who}: picks, and which item")
+        if "strays" in act and not ("round" in act and until):
+            job.bad(f"{who}: strays belong to a round with an ``until``")
+        if len(until) > 1 or ("count" in until and not act.get("kills")):
+            job.bad(f"{who}: one sign of its end; a ``count`` needs ``kills``")
+        for x, y in (*act.get("speaks", ()), *until.get("out", ()), *until.get("gone", ())):
+            if (x, y) not in walked:
+                job.stands(who, {"map": d["map"], "x": x, "y": y})
+        points = [act[kind] for kind in ("treads", "picks", "waits") if kind in act]
+        for x, y in (*act.get("speaks", ()), *act.get("round", ()), *act.get("strays", ()), *points):
+            if not any((x + a, y + b) in floor for a in range(-REACH, REACH + 1) for b in range(-REACH, REACH + 1)):
+                job.bad(f"{who}: {x} {y} cannot be walked to")
+        if "treads" in act and not act.get("near") and tuple(act["treads"]) not in floor:
+            job.bad(f"{who}: {act['treads']} is a wall, step on a cell beside it")
+        if to := act.get("carries") or until.get("at", ())[:2]:
+            floor = job.src.walkable_from(d["map"], tuple(to))
+        built = {key: value for key, value in act.items() if key not in ("answers", "carries", "order", "wait_s", "comes_s", "resumes_s")}
+        if "answers" in act:
+            built["answers"] = job.answers(who, act)
+        if "after_s" in until:
+            built["until"] = {"after_ms": until["after_s"] * 1000}
+        if "order" in act:
+            built["then"] = act["order"]
+        if "wait_s" in act:
+            built["wait_ms"] = act["wait_s"] * 1000
+        if "comes_s" in act:
+            built["comes_ms"] = act["comes_s"] * 1000
+        if "resumes_s" in act:
+            built["resumes_ms"] = act["resumes_s"] * 1000
+        acts.append(built)
+    more = {name: d[name] for name in ("kills", "never", "floors", "shuns", "stays") if name in d}
+    return {"kind": "tour", "map": d["map"], "acts": acts, **more}
+
+
+def maze(job: Job, step: dict[str, Any]) -> dict[str, Any]:
+    """A ``tour`` through a map of many small floors (maze.py). The file says what is to be done, in that order, and the
+    doors between are looked up:
+
+    trial_data:
+      kind: maze
+      map: 1@mist
+      script: npc/re/instances/HazyForest.txt     the doors, and who keeps the shut ones
+      start: [x, y]
+      links: [[x, y, to_x, to_y]]                 doors that a script of their own makes
+      text: 穿過迷宮                               for all that is not in ``acts``
+      opens: [{zh: .., en: ..}]                   what to answer the tree that shuts a door
+      acts: as in ``tour``, but ``round: all`` with ``cell: [x, y]`` walks all of the floor of that cell"""
+    d, place = step["trial_data"], step["trial_data"]["map"]
+    script = (job.src.rathena / d["script"]).read_text(encoding="utf-8", errors="replace")
+    for x, y, to_x, to_y in d.get("links", ()):
+        if f"{place},{x},{y}," not in script or f"{to_x},{to_y};" not in script:
+            job.bad(f"maze: no door from {x} {y} to {to_x} {to_y}")
+    here = Maze(doors_of(script, place, d.get("links", ())), lambda cell: job.src.room_around(place, cell))
+    acts, wrong = here.acts(d)
+    job.wrong += [f"maze: {text}" for text in wrong]
+    if wrong:
+        return {"kind": "tour", "map": place, "acts": []}
+    walked = {name: value for name, value in d.items() if name not in ("script", "links", "opens", "text")}
+    return tour(job, step | {"trial_data": walked | {"acts": acts, "floors": here.all_rows()}})
+
+
+MORE = {"harvest": harvest, "maze": maze, "seek": seek, "tour": tour}
 TRIALS = {"arena": arena, "course": course, "dance": dance, "errand": errand, "ranger": ranger, **MORE}
+
+
+def instance(step: dict[str, Any]) -> dict[str, Any]:
+    """The door of a private instance: ``{do: instance, npc: …, create: [answers], enter: [answers]}``. A party is made
+    when there is none; one talk has the instance opened, the next one goes in. When it is open already the first talk
+    changes nothing, and the second lets us in once more. ``through: {map, x, y}``: another one lets us in, a door."""
+    who = {key: step[key] for key in ("npc", "nearest_town") if key in step}
+    rest = {key: value for key, value in step.items() if key not in ("create", "enter", "through")}
+    door = who | ({"npc": step["through"]} if "through" in step else {})
+    stops = [who | {"answers": step["create"]}, door | {"answers": step["enter"]}]
+    return {"stock_up": True, **rest, "do": "talk", "party": True, "stops": stops}
 
 
 def by_turns(answers: list[dict[str, Any]]) -> list[dict[str, Any]]:

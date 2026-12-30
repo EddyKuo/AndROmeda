@@ -44,6 +44,12 @@
           "description": "true＝彈藥用完或裝不上也繼續打，只有要用彈藥的招放不出來。false＝回城補給，沒有設定回城就暫停。",
           "type": "boolean"
         },
+        "ammo_least": {
+          "default": 30,
+          "description": "〔微調〕身上某種彈藥不到幾個，就不特地換上去，免得一下子就用完。",
+          "minimum": 0,
+          "type": "integer"
+        },
         "basic_attack_fallback": {
           "default": true,
           "description": "true＝沒有技能可用時改用普攻。",
@@ -78,6 +84,34 @@
           "maximum": 60,
           "minimum": 0,
           "type": "number"
+        },
+        "steal_tries": {
+          "default": 3,
+          "description": "同一隻怪最多偷幾次，偷不到就不再偷。0＝不偷。",
+          "maximum": 20,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "sp_saving_times": {
+          "default": 1.5,
+          "description": "〔微調〕隨附的打法裡，強的技能用同樣的 SP 要多打幾倍的傷害，才跳過前面比較弱的技能。",
+          "maximum": 10,
+          "minimum": 1,
+          "type": "number"
+        },
+        "sp_wait_sec": {
+          "default": 10,
+          "description": "〔微調〕SP 幾秒內就會回到夠放強的技能時，先用普攻等，不放弱的技能。0＝不等。",
+          "maximum": 120,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "sp_drink_at_most_pct": {
+          "default": 35,
+          "description": "〔微調〕隨附的打法裡，為了放得出技能而提早喝 SP 藥水時，最早在 SP 剩百分之幾時喝。",
+          "maximum": 100,
+          "minimum": 0,
+          "type": "integer"
         }
       },
       "type": "object"
@@ -1334,10 +1368,15 @@
         "kite_when_closer_than": 0,
         "auto_ammo": [],
         "ammo_optional": false,
+        "ammo_least": 30,
         "basic_attack_fallback": true,
         "sit_for_skills": [],
         "kite_pause_sec": 1.0,
-        "cornered_sec": 10.0
+        "cornered_sec": 10.0,
+        "steal_tries": 3,
+        "sp_saving_times": 1.5,
+        "sp_wait_sec": 10,
+        "sp_drink_at_most_pct": 35
       },
       "description": "走位、距離、普攻與彈藥。"
     },

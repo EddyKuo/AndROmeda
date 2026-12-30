@@ -76,8 +76,6 @@ OPEN_MS = 5_000
 SEARCH_AGAIN_MS = 1_800_000
 # With less than this on us unidentified things are taken out before the shop.
 FETCH_FIRST_PCT = 70
-# Less weight than this keeps nobody from hunting on.
-LIGHT_PCT = 50
 MAX_VISITS = 6
 MAX_REFUSALS = 3
 # A purchase over the player's limit is tried again with half: down to a thirty-second.
@@ -187,7 +185,7 @@ def queue(s: Situation, trip: Trip) -> list[str]:
     # Seen live: what was made out on the way to be sold led a merchant from Prontera to the arrows of Lighthalzen, ten
     # minutes on foot.
     shop = shop and not trip.no_shop
-    light = (s.me.weight or 0) * 100 < LIGHT_PCT * (s.me.max_weight or 0)
+    light = (s.me.weight or 0) * 100 < town.light_below_pct * (s.me.max_weight or 0)
     if light and not at_storage and broke and ("shop" in trip.done or not (shop and goods.sale_pays(s))):
         # Seen live: with 8 Zeny left from the shop an archer went to the storage all the same. A swordman with 23 did
         # too, 49 seconds on foot: it had bought all it could, so the shop was no errand any more, and never "done".
@@ -686,7 +684,7 @@ def _sell(s: Situation, trip: Trip, shop: ShopState) -> Outcome:
     for move in goods.to_sell(s):
         price = prices.get(move.item.index)
         # For nothing only what we are to be rid of.
-        if price is None or (not price and not goods.is_outworn(s, move.item.item_id)):
+        if price is None or (not price and not goods.goes_for_nothing(s, move.item.item_id)):
             s.memory.town.not_sold(move.item.fingerprint)
             trip.note(f"商店不收{move.label}")
             continue

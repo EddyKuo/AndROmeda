@@ -1,0 +1,111 @@
+# 莎拉的記憶：Base 99 就能進，一個人可以走完，每天 04:00 可以再進一次（15002，進去的時候就算）。
+# 四批守衛要一隻不剩才會開下一個傳點，總共 162 隻，每隻兩萬 HP，等級都是 101，攻擊力 550 到 700，常常十幾隻站在一起。
+# 最後是八名士兵，再來艾琳村長 433,110 HP，攻擊力 1,749。副本只開一個小時，時間很緊。
+# 實測的遊俠 120 級，從第一次對話到領獎 51 分鐘。147 級起每天的經驗不到升一級的 2%，所以只到 146。
+# 倒下就回存檔點，當天不能再進去，但是任務還留著，隔天進去打完一樣有獎勵。
+# 出來以後雷文只看伺服器記在角色身上的變數，任務視窗看不出打完了沒有：沒打完時他只說「再仔細找找看」。
+name: 莎拉的記憶
+chapter: 單人副本
+kind: daily
+levels: [120, 146]
+script: npc/re/instances/SaraMemory.txt
+quest_ids: [15003]
+again: 15002
+exp: [712000, 1001000]
+opens: 第一次的獎勵比較多，770,000 和 1,000,000
+steps:
+- when: {map: 1@sara}
+  do: trial
+  trial_data:
+    kind: tour
+    map: 1@sara
+    start: [250, 155]
+    # 一邊退一邊打，120 級的遊俠一個小時打不完。
+    stays: 60
+    acts:
+    - {text: 和小女孩說話, speaks: [[260, 156]]}
+    - {text: 走進左下角的傳點, treads: [240, 145], back: [245, 150], near: 1, until: {at: [94, 320, 4]}, wait_s: 6}
+    - {text: 帶著莎拉逃走, speaks: [[107, 325]], room: [90, 300, 125, 335]}
+    # 每一圈的最後一點就是傳點，怪全部倒下它才會開。
+    # 走完一圈傳點還沒開，就去看 strays 那幾個角落：守衛追丟了人會在那裡晃。
+    - text: 打第一批守衛
+      room: [63, 186, 210, 343]
+      round: [[108, 316], [110, 297], [122, 222], [156, 229], [187, 220], [196, 254], [208, 250]]
+      strays: [[205, 209], [154, 191], [84, 205], [82, 254], [84, 300], [85, 330], [156, 311], [185, 311], [161, 267], [143, 247]]
+      near: 2
+      wait_s: 4
+      until: {at: [230, 311, 4]}
+    - text: 打第二批守衛
+      room: [212, 183, 277, 330]
+      round: [[228, 312], [248, 290], [223, 264], [228, 248], [238, 229], [226, 220], [221, 208], [226, 190]]
+      strays: [[219, 328], [266, 294], [259, 240], [246, 196]]
+      near: 2
+      wait_s: 4
+      until: {at: [263, 94, 4]}
+    - text: 打第三批守衛
+      room: [62, 27, 268, 70]
+      round: [[255, 92], [228, 63], [194, 60], [121, 39], [91, 70], [83, 59], [166, 67]]
+      strays: [[252, 56], [128, 66], [65, 67]]
+      near: 2
+      wait_s: 4
+      until: {at: [164, 81, 4]}
+    - text: 打第四批守衛
+      room: [118, 112, 237, 185]
+      round: [[158, 97], [207, 115], [222, 148], [207, 175], [169, 138], [155, 176], [155, 180]]
+      strays: [[161, 119], [232, 120], [229, 176], [178, 181], [123, 162]]
+      near: 2
+      wait_s: 4
+      until: {at: [155, 196, 4]}
+    - {text: 和莎拉說話, speaks: [[152, 233]]}
+    - text: 打倒士兵和艾琳村長
+      kills: [2542, 2544]
+      round: [[155, 226]]
+      strays: [[132, 232], [132, 210], [155, 200], [178, 212], [180, 232]]
+      comes_s: 8
+      until: {out: [[156, 236]]}
+    - {text: 和艾琳村長說話, speaks: [[156, 236]]}
+    - {text: 走進左邊的傳點, treads: [88, 188], back: [88, 194], near: 1, until: {at: [89, 175, 4]}, wait_s: 6}
+    - {text: 和莎拉說最後一次話, speaks: [[39, 142]], room: [14, 76, 90, 184]}
+    - {text: 走進傳點出去, treads: [16, 143], back: [22, 143], near: 1, until: {leaves: true}, wait_s: 6}
+  answers:
+  - {zh: 帶著莎拉逃走。, en: Escape with Sara.}
+  next: {map: dali}
+  source: SaraMemory.txt:290-1520
+# 隔天的時間到了，沒打完的任務還在：先把舊紀錄清掉再進去。
+- when: {quest: 15002, timer: over}
+  do: talk
+  npc: &device {name: Dimensional Device, map: dali, x: 139, y: 118}   # 次元移動機
+  nearest_town: dali
+  answers: []
+  next: {no_quest: true}
+  source: SaraMemory.txt:276-281
+# 進去過了。15003 一交掉，這一件就算做完，輪不到再問一次。
+- when: {quest: 15002, timer: running}
+  do: talk
+  npc: &leon {name: Adventurer Leon, map: dali, x: 130, y: 107}        # 探險家雷文
+  nearest_town: dali
+  answers: []
+  retry: 2
+  next: {no_quest: true}
+  source: SaraMemory.txt:22-46
+- when: {quest: 15003}
+  do: instance
+  npc: *device
+  nearest_town: dali
+  retry: 4
+  create:
+  - {zh: 啟動次元移動機。, en: Boot up the dimensional device.}
+  enter:
+  - {zh: 使用次元移動機。, en: Use the dimensional device.}
+  next: {map: 1@sara}
+  source: SaraMemory.txt:204-270
+# 他就站在副本門口旁邊，所以藥水和箭在找他以前就要買好。
+- when: {no_quest: true}
+  do: talk
+  npc: *leon
+  nearest_town: dali
+  stock_up: true
+  answers:
+  - {zh: 是, en: "Yes"}
+  next: {quest: 15003}
+  source: SaraMemory.txt:47-75

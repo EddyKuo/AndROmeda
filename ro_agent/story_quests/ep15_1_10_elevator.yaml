@@ -1,0 +1,156 @@
+# 貝魯茲的電梯：在優配擂斯廢墟門口跟愛莉莎登記，到里希塔樂鎮的雷根貝勒總部辦手續，再走進綠洲救卡在電梯裡的五個小孩，
+# 接著陪他們找城市留下的痕跡。做完，愛莉莎（yuno_fild07）和史嘉莉（verus04）之間的電梯就可以隨時搭，不用再走隧道。
+# 救人要 30 個老舊的鐵板，掉率 20%–25%（db/re/mob_db.yml），要打一百多隻，是這一段最花時間的地方。
+# order：0 不知道，先報名字；1 還沒登記；2 救完人、還沒拿到下一個任務，找小孩說話；99 做完。
+name: 貝魯茲的電梯與痕跡
+chapter: EP15.1 夢幻祕境
+after: 加入亞奈德考古隊
+levels: [140, 275]
+script: npc/re/quests/quests_15_1.txt
+quest_ids: [11363, 11364, 11365, 11366, 11367, 11368, 11369, 11370, 11371, 11372, 11373, 11374, 11375]
+exp: [1000000, 0]
+reward: []
+opens: 愛莉莎和史嘉莉之間的電梯（yuno_fild07 ↔ verus04）；「最後的房間」要先做完這一段
+never_sell: [7319]
+steps:
+- when: {quest: 11375}
+  do: talk
+  npc: {map: verus03, x: 35, y: 254}            # 米奇
+  nearest_town: verus03
+  fight_back: true
+  answers: []
+  next: {no_quest: true, order: 99}
+  source: quests_15_1.txt:6082-6173
+- when: {quest: 11374}
+  do: talk
+  npc: {map: verus03, x: 51, y: 256}               # 塔莫琳
+  stand: [48, 252]                               # 他腳邊就是去 verus01 的傳點（51–53, 253–255），走到面前會被傳走
+  nearest_town: verus03
+  fight_back: true
+  answers: []
+  next: {quest: 11375}
+  source: quests_15_1.txt:6062-6080
+- when: {quest: 11373}
+  do: talk
+  npc: {map: verus03, x: 88, y: 237}               # 馬克
+  nearest_town: verus03
+  fight_back: true
+  answers: []
+  next: {quest: 11374}
+  source: quests_15_1.txt:6018-6060
+- when: {quest: 11372}
+  do: talk
+  npc: {map: verus03, x: 44, y: 65}                # 噴水池
+  nearest_town: verus03
+  fight_back: true
+  answers: []
+  next: {quest: 11373}
+  source: quests_15_1.txt:5959-6016
+- when: {quest: 11371}
+  do: talk
+  npc: {map: verus03, x: 46, y: 23}                # 杜爾
+  nearest_town: verus03
+  fight_back: true
+  answers: []
+  next: {quest: 11372}
+  source: quests_15_1.txt:5923-5957
+- when: {quest: 11370}
+  do: talk
+  npc: {map: verus04, x: 62, y: 255}               # 看板
+  nearest_town: ver_tunn
+  answers: []
+  next: {quest: 11371}
+  source: quests_15_1.txt:5812-5921
+- when: {quest: 11369}
+  do: talk
+  npc: {map: verus04, x: 79, y: 249}               # 樹
+  nearest_town: ver_tunn
+  answers: []
+  next: {quest: 11370}
+  source: quests_15_1.txt:5765-5810
+- when: {quest: 11368}
+  do: talk
+  npc: {map: verus04, x: 95, y: 238}               # 雜物堆
+  nearest_town: ver_tunn
+  answers: []
+  next: {quest: 11369}
+  source: quests_15_1.txt:5735-5763
+- when: {quest: 11367}
+  do: talk
+  npc: {map: verus04, x: 116, y: 226}              # 噴水池旁，看不見的地方
+  nearest_town: ver_tunn
+  answers: []
+  next: {quest: 11368}
+  source: quests_15_1.txt:5664-5733
+- when: {quest: 11366, has: {7319: 30}}
+  do: talk
+  npc: &scarlet {map: verus04, x: 119, y: 220}  # 電梯引導員史嘉莉
+  nearest_town: ver_tunn
+  answers:
+  - {zh: 推入老舊的鐵板。, en: "Push in Used Iron Plates."}
+  next: {no_quest: true, order: 2}
+  source: quests_15_1.txt:5189-5322
+- when: {quest: 11366}
+  do: gather
+  items:
+  - item: 7319                                    # 老舊的鐵板
+    count: 30
+    from:
+    - {monster: 1682, map: lhz_dun01, chance_pct: 25}
+    - {monster: 1617, map: ein_dun02, chance_pct: 19}
+    - {monster: 3155, map: verus03, chance_pct: 20}
+  source: quests_15_1.txt:5211-5222
+- when: {quest: 11365}
+  do: talk
+  npc: *scarlet
+  nearest_town: ver_tunn
+  answers: []
+  next: {quest: 11366}
+  source: quests_15_1.txt:5091-5188
+- when: {quest: 11364}
+  do: talk
+  npc: &elisha {map: yuno_fild07, x: 216, y: 157}   # 電梯引導員愛莉莎
+  nearest_town: juno
+  answers:
+  - {zh: 說出名字。, en: "Say your name."}
+  - {zh: 是。, en: "Yes."}
+  next: {quest: 11365}
+  source: quests_15_1.txt:4803-4884
+- when: {quest: 11363}
+  do: talk
+  npc: {map: lhz_in01, x: 75, y: 209}           # 萊特諾，雷根貝勒總部一樓的服務台
+  nearest_town: lighthalzen
+  answers:
+  - {zh: 詢問登記流程。, en: "Ask about the registration process."}
+  next: {quest: 11364}
+  source: quests_15_1.txt:4994-5060
+- when: {no_quest: true, order: 2}
+  do: talk
+  npc: {map: verus04, x: 117, y: 219}           # 艾芙
+  nearest_town: ver_tunn
+  answers: []
+  told:
+  - {zh: ……謝謝你。, en: "...Thank you.", order: 99}
+  next: {quest: 11367}
+  source: quests_15_1.txt:5390-5440
+- when: {no_quest: true, order: 1}
+  do: talk
+  npc: *elisha
+  nearest_town: juno
+  answers:
+  - {zh: 詢問登記的事。, en: "Ask about the registration."}
+  - {zh: 詢問怎麼走。, en: "Ask for directions."}
+  next: {quest: 11363}
+  source: quests_15_1.txt:4942-4977
+- when: {no_quest: true, order: 0}
+  do: talk
+  npc: *elisha
+  nearest_town: juno
+  answers:
+  - {zh: 說出名字。, en: "Say your name."}
+  - {zh: 否, en: "No"}
+  told:
+  - {zh: 很抱歉，名單上沒有您, en: "I'm sorry, but you're not on the list.", order: 1}
+  - {zh: 您的登記已經確認, en: "your registration has been confirmed.", order: 2}
+  next: {order: 1}
+  source: quests_15_1.txt:4795-4801, 4902-4929

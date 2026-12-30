@@ -6,7 +6,8 @@
 //    onEntityUseSkill (heal amounts in the level field) and
 //    onEntityCastSkill (the cast pose);
 //  - src/Engine/MapEngine/Skill.js onSkillResult (the failure message);
-//  - src/Renderer/Effects/Damage.js (colours and how long each shows).
+//  - src/Renderer/Effects/Damage.js (colours). How a number moves and how long
+//    it shows is in world/damage_number.hpp.
 
 #include "ro/texture.hpp"
 
@@ -38,9 +39,6 @@ struct SkillDamage {
 };
 [[nodiscard]] std::vector<Number> damage_numbers(const SkillDamage& packet);
 
-// Damage.js: how long a number shows (combo 3000, others 1500 ms; the miss
-// text moves over 800 ms but stays as long).
-[[nodiscard]] double life_ms(Kind kind);
 // Damage.add colours: heal green, damage to a player red, combo yellow,
 // else white; Damage.color[3] = 1 - perc fades all of them.
 [[nodiscard]] ro::Rgba color(Kind kind, bool target_is_player);

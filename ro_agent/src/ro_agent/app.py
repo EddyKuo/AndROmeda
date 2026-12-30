@@ -305,6 +305,8 @@ def validate(options: Options, tell: Write | None = None) -> Report:
         rows += ["提醒：", *(f"  {problem}" for problem in named)]
     if found.pending:
         rows.append(f"待查的名稱（連上遊戲後才能確認）：{'、'.join(str(name) for name in found.pending)}")
+    if found.profile is not None and found.profile.own:
+        rows += ["照你在各流派的內容（styles）改的：", *(f"  {row}" for row in found.profile.own)]
     if found.profile is not None:
         rows.append("自動使用，由上往下（可以抄到「設定.yaml」的自動使用（auto_use）再改）：")
         rows += [f"  {row}" for row in in_force.report(found.profile)]

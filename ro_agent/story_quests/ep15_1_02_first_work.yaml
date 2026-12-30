@@ -1,0 +1,126 @@
+# 夢幻祕境的第二段：在綠洲（verus04）向利安報到，收集 20 個啟動控制裝置，去貝魯茲中央廣場（verus03）幫洛伊特裝 10 瓶凝聚的能量，
+# 再把奧蘭斯的報告交給總指揮路易斯。
+# 啟動控制裝置只在 7615 還在任務視窗時才會掉，直接進背包（db/re/quest_db.yml 7615 的 Drops，三種機器人各 50%）。
+# 7615 和 7617 後來也是每日任務的編號，所以選項也列了每日任務的那幾個。
+name: 考古隊的第一份工作
+chapter: EP15.1 夢幻祕境
+after: 加入亞奈德考古隊
+levels: [140, 275]
+script: npc/re/quests/quests_15_1.txt
+quest_ids: [7615, 7619, 7620, 7621, 7622, 7617]
+exp: [1050000, 800000]
+reward: []
+never_sell: [6749, 6756, 713, 6748]   # 啟動控制裝置、凝聚的能量、空瓶、奧蘭斯的報告
+steps:
+# 報到沒有任務編號：第一次說話只是見面，第二次才給 7615。
+- when: {no_quest: true}
+  do: talk
+  npc: &ian {map: verus04, x: 144, y: 193}      # 利安 亞奈德
+  nearest_town: ver_tunn
+  needs_room: &room {slots: 3, weight: 240}
+  answers:
+  - {zh: 只是來幫忙的。, en: "Just here to help."}
+  retry: 3
+  next: {quest: 7615}
+  source: quests_15_1.txt:1244-1326
+- when: {quest: 7615, has: {6749: 20}}
+  do: talk
+  npc: *ian
+  nearest_town: ver_tunn
+  needs_room: *room
+  answers: []
+  next: {quest: 7619}
+  source: quests_15_1.txt:1327-1376
+- when: {quest: 7615}
+  do: gather
+  items:
+  - item: 6749                                    # 啟動控制裝置
+    count: 20
+    from:
+    - {monster: 3155, map: verus03, chance_pct: 50}
+    - {monster: 3156, map: verus03, chance_pct: 50}
+    - {monster: 3154, map: ver_eju, chance_pct: 50}
+  source: quests_15_1.txt:1328-1334, db/re/quest_db.yml 7615
+- when: {quest: 7619}
+  do: talk
+  npc: &aures {map: verus04, x: 141, y: 193}    # 考古學家奧蘭斯
+  nearest_town: ver_tunn
+  needs_room: *room
+  answers: []
+  next: {quest: 7620}
+  source: quests_15_1.txt:1011-1030
+- when: {quest: 7620}
+  do: talk
+  npc: &lloyd {map: verus03, x: 103, y: 177}    # 機械學者洛伊特
+  nearest_town: verus03
+  needs_room: *room
+  fight_back: true
+  answers:
+  - {zh: 你是洛伊特嗎？, en: "Are you Lloyd?"}
+  - {zh: 好啊。, en: "Sure."}
+  next: {quest: 7621}
+  source: quests_15_1.txt:3716-3790
+- when: {quest: 7621, has: {6756: 10}}
+  do: talk
+  npc: *lloyd
+  nearest_town: verus03
+  needs_room: *room
+  fight_back: true
+  answers: []
+  next: {quest: 7622}
+  source: quests_15_1.txt:3791-3826
+# 每裝一次用掉一個空瓶。一個都還沒裝之前先備齊 10 個。
+- when: {quest: 7621, lacks: {713: 10, 6756: 1}}
+  do: gather
+  items: &bottles
+  - {item: 713, count: 10, from: [], shop: {map: prt_in, x: 126, y: 76}}   # 空瓶
+  source: quests_15_1.txt:3906-3907
+# 機器的殘骸：先問一句，再跑 3 秒進度條，走開就不算。裝好的那一座 30 秒後才會再出現。
+- when: {quest: 7621, has: {713: 1}}
+  do: talk
+  npc: {map: verus03, x: 104, y: 181}
+  also:
+  - {map: verus03, x: 84, y: 152}
+  - {map: verus03, x: 62, y: 120}
+  - {map: verus03, x: 41, y: 121}
+  - {map: verus03, x: 24, y: 74}
+  - {map: verus03, x: 54, y: 78}
+  - {map: verus03, x: 124, y: 61}
+  - {map: verus03, x: 127, y: 145}
+  - {map: verus03, x: 207, y: 115}
+  - {map: verus03, x: 198, y: 181}
+  - {map: verus03, x: 204, y: 202}
+  - {map: verus03, x: 219, y: 199}
+  - {map: verus03, x: 260, y: 194}
+  - {map: verus03, x: 168, y: 229}
+  - {map: verus03, x: 44, y: 195}
+  in_turn: true
+  retry: 40
+  nearest_town: verus03
+  needs_room: *room
+  fight_back: true
+  well_pct: 60
+  answers: []
+  next: {quest: 7621}
+  source: quests_15_1.txt:3895-3944
+- when: {quest: 7621}
+  do: gather
+  items: *bottles
+  source: quests_15_1.txt:3906-3907
+- when: {quest: 7622}
+  do: talk
+  npc: *aures
+  nearest_town: ver_tunn
+  needs_room: *room
+  answers: []
+  next: {quest: 7617}
+  source: quests_15_1.txt:1062-1092
+- when: {quest: 7617}
+  do: talk
+  npc: {map: verus04, x: 179, y: 165}           # 總指揮路易斯
+  nearest_town: ver_tunn
+  needs_room: *room
+  answers:
+  - {zh: 回報挖掘成果。, en: "Report excavation results."}
+  next: {quest: 7623}
+  source: quests_15_1.txt:656-717

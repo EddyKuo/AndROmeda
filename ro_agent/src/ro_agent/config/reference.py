@@ -21,7 +21,7 @@ from ro_agent.config.merge import merge
 from ro_agent.config.models import EncounterFile, JobFile
 from ro_agent.config.tree import Entry, Map, to_data
 from ro_agent.config.values import Amount
-from ro_agent.config.walk import child_hint, model_of
+from ro_agent.config.walk import child_hint, model_of, rows_of
 from ro_agent.config.yaml_reader import read_file
 from ro_agent.engine.types import SourceRef
 from ro_agent.rules.potions import KINDS
@@ -45,9 +45,11 @@ CHAPTERS: tuple[tuple[str, tuple[str, ...]], ...] = (
             "route",
             "exp_quests",
             "eden_quests",
+            "story_quests",
             "job_quests",
             "build",
             "growth_plan",
+            "styles",
             "quest_goals",
         ),
     ),
@@ -209,6 +211,11 @@ class _Writer:
             info = rule.model_fields[name]
             need = "（一定要寫）" if info.is_required() else ""
             yield f"{mark}   {name}{need}：{info.description}"
+        for name in fields:
+            inner = rows_of(rule.model_fields[name].annotation)
+            if inner is not None and inner not in self._told:
+                yield f"{mark}   {name} 裡面："
+                yield from self._explain(inner, f"{here}.{name}", f"{mark}  ")
         if mark.startswith(" "):
             yield ""
 

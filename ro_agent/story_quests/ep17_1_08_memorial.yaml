@@ -1,0 +1,92 @@
+# 記憶迷宮「Cor Memorial」（1@cor），一個人做得完。
+# 經驗另外照升級所需給：16357 那次 10%、16360 那次 15%（getbaseexp_ratio，Base 110 起算）。
+# 最後一步要 Base 130，把變數 ep17_2_main 設成 2，EP17.2 從 18001 開始。
+# 開場時遊戲自己把 16376（打倒 EL1_A17T）放進任務視窗。做完後留下的 16377 腳本永遠不會收掉，所以不能寫進 quest_ids，否則任務視窗看起來一直沒空。
+name: 虛幻浮現 柯爾的回憶
+chapter: EP17.1 虛幻浮現
+levels: [130, 275]
+script: npc/re/quests/quests_17_1.txt
+more_scripts: [npc/re/instances/CorOperation.txt]
+quest_ids: [16354, 16355, 16356, 16357, 16376, 16358, 16359, 16360, 18000, 18001]
+after: 虛幻浮現 柯爾的研究員
+exp: [0, 2050000]
+opens: [賢者遺跡（EP17.2）, 柯爾菜園、EL1_A17T 的每日任務]
+done: {quest: 18001}
+steps:
+# 沒有隊伍時自己組一個，只有自己一個人也進得去。
+- when: {quest: 16354, not_map: 1@cor}
+  do: instance
+  npc: {name: 艾蕾娜 沃爾科娃, map: sp_cor, x: 180, y: 169}
+  nearest_town: sp_os
+  create: [{zh: 準備, en: Ready}]
+  enter: [{zh: 進入, en: Enter}]
+  next: {map: 1@cor}
+  source: "quests_17_1.txt:6278-6396"
+- when: {map: 1@cor}
+  do: trial
+  trial: 柯爾的回憶
+  trial_data:
+    kind: tour
+    map: 1@cor
+    start: [176, 169]
+    never: [20344, 20345]
+    acts:
+    - {text: 找艾蕾娜, speaks: [[180, 169]]}
+    - {text: 打開第一個箱子, speaks: [[222, 236]], until: {log: 16355}}
+    - {text: 打倒守箱子的, round: [[222, 231]]}
+    - {text: 回報第一個箱子, speaks: [[224, 238]], until: {no_log: 16355}}
+    - {text: 打開第二個箱子, speaks: [[220, 170]], until: {log: 16356}}
+    - {text: 打倒守箱子的, round: [[217, 173]]}
+    - {text: 回報第二個箱子, speaks: [[218, 172]], until: {no_log: 16356}}
+    - {text: 請艾蕾娜發信號, speaks: [[172, 223]], answers: [{zh: 發出訊號。, en: Give signal.}], until: {out: [[161, 221]]}}
+    - {text: 走進傳點, treads: [161, 221], until: {at: [151, 220, 4]}, back: [165, 221]}
+    # 20340，劇情時只剩 5% 的 HP（約 820,000）。
+    - {text: 打倒 EL1_A17T, round: [[140, 221]], until: {out: [[138, 221]]}, wait_s: 20}
+    - {text: 告訴艾蕾娜, speaks: [[138, 221]], answers: [{zh: 我馬上回去。, en: "I'm going right back."}], until: {leaves: true}}
+  next: {quest: 16357}
+  source: "CorOperation.txt:1-960"
+- when: {quest: 16357}
+  do: talk
+  npc: {name: 埃琳娜 博克巴, map: sp_cor, x: 180, y: 169}
+  nearest_town: sp_os
+  needs_room: {slots: 2, weight: 1000}
+  next: {quest: 16358}
+  source: "quests_17_1.txt:6220-6490"
+- when: {quest: 16358}
+  do: talk
+  npc: {name: 高尼, map: sp_cor, x: 136, y: 210}
+  nearest_town: sp_os
+  page_s: 60
+  next: {quest: 16359}
+  source: "quests_17_1.txt:6493-6564"
+- when: {quest: 16359}
+  do: talk
+  npc: {name: 小蟲, map: sp_cor, x: 135, y: 216}
+  nearest_town: sp_os
+  page_s: 60
+  next: {quest: 16360}
+  source: "quests_17_1.txt:6566-6791"
+- when: {quest: 16360}
+  do: talk
+  npc: {name: 小蟲, map: sp_cor, x: 255, y: 285}
+  nearest_town: sp_os
+  needs_room: {slots: 2, weight: 1000}
+  page_s: 60
+  next: {no_quest: true, order: 10}
+  source: "quests_17_1.txt:6794-7037"
+- when: {quest: 18000}
+  do: talk
+  npc: {name: 小蟲, map: sp_cor, x: 255, y: 285}
+  nearest_town: sp_os
+  page_s: 60
+  answers:
+  - {zh: 出發吧！, en: "Let's Go!"}
+  next: {quest: 18001}
+  source: "quests_17_1.txt:6794-7037"
+- when: {no_quest: true, order: [0, 10]}
+  do: talk
+  npc: {name: 小蟲, map: sp_cor, x: 255, y: 285}
+  nearest_town: sp_os
+  page_s: 60
+  next: {quest: 18000}
+  source: "quests_17_1.txt:6794-7037"

@@ -169,6 +169,15 @@ Bytes encode_bare(std::uint16_t id) {
     return b;
 }
 
+PartyExit party_exit(const std::string& name, std::uint8_t result) {
+    switch (result) {
+    case 1: return {true, name + " 被踢出隊伍"};
+    case 2: return {false, "現在不能離開隊伍（副本還開著）"}; // party_leave: instance_block_leave
+    case 3: return {false, "現在不能把隊員踢出隊伍（副本還開著）"};
+    default: return {true, name + " 離開隊伍"};
+    }
+}
+
 int pet_hunger_state(int hunger) {
     // PetDatabase.js getPetHungryState (PetHungryState.js: HUNGER 0 .. FULL 4).
     if (hunger > 90) return 4;

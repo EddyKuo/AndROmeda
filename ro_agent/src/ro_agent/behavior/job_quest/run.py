@@ -26,6 +26,7 @@ from ro_agent.behavior.job_quest import (
     leave,
     lessons,
     offers,
+    own_party,
     pieces,
     progress,
     race,
@@ -33,6 +34,7 @@ from ro_agent.behavior.job_quest import (
     readiness,
     seek,
     smash,
+    tour,
     using,
     way,
     wear,
@@ -57,6 +59,8 @@ SETTLE_MS = 2_500
 # On a warp that does nothing, and how far to step off it. So near to it one simply walks: the client's navigation is
 # for the way from door to door, and does not know what a warp back into the same room means.
 WARP_MS, OFF_CELLS, WALK_CELLS = 4_000, 4, 20
+# A place that is open takes us at once, so whoever was driven off after this has tried it.
+TRIED_MS = 1_000
 # So near to somebody who stands among monsters we get well before the talk.
 BESIDE_CELLS = 8
 # HP enough for a short talk among monsters.
@@ -74,6 +78,7 @@ TRIALS = {
     "harvest": harvest.step,
     "seek": seek.step,
     "ranger": ranger.step,
+    "tour": tour.step,
 }
 # Sent back so often to a step that seemed to be done, and the player is asked.
 MAX_SENT_BACK = 4
@@ -209,7 +214,9 @@ def _find(s: Situation, quest: JobQuest) -> Due | Outcome:
         # Another one than before.
         s.memory.quest = QuestMemory(map=s.me.map)
     q, name = s.memory.quest, quest.goal
-    about = None if q.talk is None else q.talk.about
+    about, ours = (None, False) if q.talk is None else (q.talk.about, q.talk.ours)
+    if not _leads_on(s, quest) and (out := dialog.resumes(s, q)) is not None:
+        return out
     # Before the bag is looked at: what has just been handed over is not missing. It forgets the talk.
     ended = about if dialog.ended(s, q) else None
     if ended is None and dialog.is_closing(s, q):
@@ -224,8 +231,18 @@ def _find(s: Situation, quest: JobQuest) -> Due | Outcome:
     if (q.job, q.index) != (quest.job, index):
         _advance(s, q, quest, index)
     if ended is not None:
-        _count(s, q, step, ended)
+        _count(s, q, step, ended, ours)
     return Due(quest, step)
+
+
+def _leads_on(s: Situation, quest: JobQuest) -> bool:
+    """The log asks for another step than the one we were at, so there is nothing more to wait for. Seen live: the
+    manager of the mansion was asked for his next window for ever, and each time said once more where to go."""
+    q = s.memory.quest
+    if q.job != quest.job or q.index is None or progress.unread(s):
+        return False
+    found = progress.next_step(s, quest)
+    return found is None or found[0] != q.index
 
 
 def _lost(s: Situation, quest: JobQuest) -> Outcome:
@@ -306,7 +323,7 @@ def _goes_to_its_ground(s: Situation, due: Due) -> Checked:
     if quest.reward is None or _ours(s) or not _on_its_ground(quest, due.step):
         return GO_ON
     hunt = _hunt(quest, due.step)
-    if (settings := gather.settings(s, q, quest, hunt, hunt.items[0])) != s.profile.name:
+    if (settings := _for_its_ground(s, quest, due.step)) != s.profile.name:
         fighting = s.attackers and areas.on_ground(s)
         return None if fighting else gather.ask_for(s, q, settings, f"{due.name}：換上去那裡打怪的設定")
     q.wanted = None
@@ -364,7 +381,9 @@ def _saves_for_a_wing(s: Situation, due: Due) -> Checked:
 
 def _ends_the_fight(s: Situation, due: Due) -> Checked:
     step = due.step
-    among_them = step.do == "talk" and step.fight_back and bool(step.npcs) and s.me.map == step.npcs[0][0]
+    among_them = (
+        step.do == "talk" and step.fight_back and bool(step.npcs) and (s.me.map == step.npcs[0][0] or beset.is_held(s))
+    )
     if step.do == "smash" or not areas.in_a_fight(s) or among_them or _ours(s) or _quick_word(s, due.quest, step):
         return GO_ON
     # Finish this fight first. Not where the way itself is fought (beset): with the settings for the foe on, the others
@@ -376,10 +395,18 @@ def _is_beset(s: Situation, due: Due) -> Checked:
     """From here on we have the lead."""
     q, step = s.memory.quest, due.step
     q.led_ms = s.now
-    if not step.npcs or s.me.map != step.npcs[0][0] or dialog.is_open(s):
+    if not step.npcs or dialog.is_open(s):
         return GO_ON
-    # ``well_pct``: he takes his time, and each blow ends that. So first whoever is on us.
-    if (not step.well_pct and beset.beside(s, q, step)) or not step.fight_back:
+    if s.me.map != step.npcs[0][0]:
+        out = beset.fight_back(s, due.name) if step.fight_back and beset.is_held(s) else None
+        if out is None:
+            return GO_ON
+        q.label = due.name
+        return out
+    # He takes his time, or something has a bar to run, and each blow ends that. So first whoever is on us. Seen live:
+    # eleven tries at one rock among nepenthes, none of which got to the end, and forty potions.
+    takes_time = step.well_pct or step.silent_ms
+    if (not takes_time and beset.beside(s, q, step)) or not step.fight_back:
         return GO_ON
     out = beset.fly_nearer(s, q, step, due.name) or beset.fight_back(s, due.name, near=beset.near(s, step))
     if out is None:
@@ -422,6 +449,9 @@ def _quick_word(s: Situation, quest: JobQuest, step: QuestStep) -> bool:
     me, hp = s.me.cell, s.me.hp
     if quest.reward is None or step.do != "talk" or me is None or hp is None or not s.me.max_hp:
         return False
+    if step.silent_ms:
+        # A bar, and the first blow ends it.
+        return False
     near = any(s.me.map == place and square_distance(me, (x, y)) <= BESIDE_CELLS for place, x, y in step.npcs)
     return near and hp * 100 >= WELL_PCT * s.me.max_hp
 
@@ -429,6 +459,16 @@ def _quick_word(s: Situation, quest: JobQuest, step: QuestStep) -> bool:
 def _hunt(quest: JobQuest, step: QuestStep) -> QuestStep:
     """Its settings are for the talks as well: whoever gives the quest stands among the monsters."""
     return step if step.do == "gather" else next(step for step in quest.steps if step.do == "gather")
+
+
+def _for_its_ground(s: Situation, quest: JobQuest, step: QuestStep) -> str:
+    """The settings to be there with: of the monster that is still missing, as ``gather.step`` has it. Seen live: a rune
+    knight had beaten the ten of the first kind and not yet the ten of the second, and changed between the settings of
+    the two twice a second, for the rest of the hour."""
+    q, hunt = s.memory.quest, _hunt(quest, step)
+    if step is not hunt and any(gather.settings(s, q, quest, hunt, item) == s.profile.name for item in hunt.items):
+        return s.profile.name
+    return gather.settings(s, q, quest, hunt, gather.wanted(s, q, hunt) or hunt.items[0])
 
 
 def _set_out(s: Situation, q: QuestMemory, hunt: QuestStep, name: str) -> Outcome:
@@ -493,6 +533,7 @@ def _advance(s: Situation, q: QuestMemory, quest: JobQuest, index: int) -> None:
     forget(q, "step")
     q.job, q.job_name, q.index = quest.job, quest.name, index
     s.memory.town.failures, s.memory.town.tried, s.memory.town.arrived = {}, set(), None
+    s.memory.town.mute.clear()
     if q.asked is not None:
         # Whoever has just helped us is the first to be asked about the rest.
         q.asked = q.asked[0], 0
@@ -547,18 +588,18 @@ def _restock(s: Situation, q: QuestMemory, quest: JobQuest, step: QuestStep, nam
         # the storage again before the way.
         return None
     fall = s.memory.falls[-1] if s.memory.falls else None
-    wingless = step.stock_up and goods.out_of_wings_for_the_way(s)
+    lacking = step.stock_up and (goods.out_of_wings_for_the_way(s) or goods.is_low_on_ammo(s))
     if (
         step.stock_up
         # Once, and again after a death. Seen live: a mastersmith went back into Juperos ten times without a wing.
         and (not q.stocked or fall != q.stocked_fall)
         and s.me.map != step.npcs[0][0]
-        and (wingless or (potions.wants_more(s) and potions.worth_a_trip(s, goods.budget(s))))
+        and (lacking or (potions.wants_more(s) and potions.worth_a_trip(s, goods.budget(s))))
         and departure.can_request(s, "no_supply", departure.POTIONS)
     ):
         q.stocked_fall = fall
         q.stocked = True
-        return departure.start(s, "no_supply", f"{name}，下一關很耗藥水，先補滿")
+        return departure.start(s, "no_supply", f"{name}，下一關要打很久，先補滿")
     if step.fight_back and step.npcs and s.me.map == step.npcs[0][0] and beset.near(s, step):
         # Seen live: a lord knight flew home for more twenty cells before the man who would have taken him in, with
         # potions for 122,000 HP in the bag, and came back to 120 cells of raydrics. Where nothing strikes, as beside
@@ -614,10 +655,13 @@ def _get_well(s: Situation, *, wait: bool = True) -> Outcome:
     return mend.step(s, wait=wait) if s.memory.mend is not None else None
 
 
-def _count(s: Situation, q: QuestMemory, step: QuestStep, about: QuestStep) -> None:
+def _count(s: Situation, q: QuestMemory, step: QuestStep, about: QuestStep, ours: bool) -> None:
     """A talk is over that was about ``about``. One that has led to this step is no try of it."""
     if step.do == "trial":
         arena.answered(q)
+        if ours:
+            # Seen live: a door in the way speaks up by itself, and whom we were on the way to counted as asked.
+            tour.answered(q, s.now)
     elif about == _whom(s, q, step):
         q.tries += 1
         if step.stops:
@@ -630,7 +674,7 @@ def _lead(s: Situation, q: QuestMemory, step: QuestStep, name: str) -> Outcome:
     if q.sent_back >= MAX_SENT_BACK:
         q.sent_back = 0
         return Halt("quest_stuck", f"{name}：做過的步驟一直沒有算到，NPC 說「{q.said}」")
-    tries = step.tries * max(1, len(step.stops))
+    tries, party, others = step.tries * max(1, len(step.stops)), step.party, step.in_turn or bool(step.stops)
     step = _whom(s, q, step)
     if _ours(s) or (step.do == "trial" and dialog.is_open(s)):
         # Nobody else speaks to us in the arena.
@@ -652,7 +696,7 @@ def _lead(s: Situation, q: QuestMemory, step: QuestStep, name: str) -> Outcome:
             s.memory.town.exits.pop(step.trial["map"], None)
         return TRIALS[step.kind](s, q, name, step)
     if step.do == "warp":
-        return leave.first(s, step, name) or _come_near(s, step, name) or _step_in(s, q, step, name)
+        return _pass_through(s, q, step, name)
     if step.do == "use":
         return _use_up(s, q, step, name)
     if step.do == "cast":
@@ -665,6 +709,8 @@ def _lead(s: Situation, q: QuestMemory, step: QuestStep, name: str) -> Outcome:
         return race.step(s, q, step, name)
     if step.do != "talk":
         return Halt("quest_by_hand", f"{name}：{step.text or '這一步還不會自己做，請自己做完再繼續'}")
+    if party and q.talk is None and (out := own_party.outlast(s, q, name) or own_party.lead(s, name)) is not None:
+        return out
     if step.well_pct and q.talk is None and (out := _well(s, step)) is not None:
         return out
     if q.told_ms is not None and s.now - q.told_ms < SETTLE_MS:
@@ -685,9 +731,19 @@ def _lead(s: Situation, q: QuestMemory, step: QuestStep, name: str) -> Outcome:
         return out
     if step.touch and s.me.map == step.npcs[0][0]:
         return _step_in(s, q, step, name)
+    if step.silent_ms and (out := dialog.listen(s, q, step, name)) is not None:
+        return out
     npc = way.to(s, step, name)
+    if isinstance(npc, Halt) and npc.code == "npc_missing" and others:
+        # Gone for a while, like a rock that has just been mined. Or not there yet: the door of an instance shows once
+        # its guard has opened it, and the first time he only told us the story.
+        q.tries, s.memory.town.missing_ms = q.tries + 1, None
+        return Hold(f"{name}：這裡沒有，換下一個地方")
     if not isinstance(npc, Unit):
         return npc
+    if (out := wear.arm(s, q, step, name)) is not None:
+        # Not before: on the way we fight with what is best for that.
+        return out
     if step.strips:
         for item in s.frame.bag:
             if item.equipped:
@@ -715,6 +771,12 @@ def _use_up(s: Situation, q: QuestMemory, step: QuestStep, name: str) -> Outcome
     return out
 
 
+def _pass_through(s: Situation, q: QuestMemory, step: QuestStep, name: str) -> Outcome:
+    """A portal. What a guard on the other side wants to see (``wear``) is put on before it."""
+    ready = leave.first(s, step, name) or _come_near(s, step, name) or wear.first(s, q, step, name)
+    return ready or _step_in(s, q, step, name)
+
+
 def _come_near(s: Situation, step: QuestStep, name: str) -> Outcome:
     """To the map of a warp that is far from here: with the free warper's help. None: we are there."""
     if not step.town or s.me.map == step.npcs[0][0]:
@@ -728,6 +790,9 @@ def _step_in(s: Situation, q: QuestMemory, step: QuestStep, name: str) -> Outcom
     c, me = q.course, s.me.cell
     # ``in_turn``: a door that is there only for a while, and the switch that brings it back.
     place, x, y = step.npcs[c.doors % len(step.npcs) if step.in_turn else 0]
+    if step.stand is not None:
+        # He is in the wall, and hears whoever comes within some cells of it.
+        x, y = step.stand
     what = "傳點" if step.do == "warp" else "NPC"
     if (
         s.me.map != place
@@ -747,12 +812,22 @@ def _step_in(s: Situation, q: QuestMemory, step: QuestStep, name: str) -> Outcom
             return Hold(f"{name}：等{what}反應")
         c.there_ms, c.doors = None, c.doors + 1
         return arena.go(s, step.back or (x, y - OFF_CELLS), name, f"{what}沒有反應，退開再走一次")
+    if step.in_turn and c.there_ms is not None and s.now - c.there_ms >= TRIED_MS:
+        # Seen live in the temple of Odin: one of five places is open, the crowd there drove us off before the time was
+        # up, and we kept coming back to the same one.
+        c.there_ms, c.doors = None, c.doors + 1
+        return Hold(f"{name}：這裡沒有反應，換下一個地方")
     c.there_ms = None
     if (out := way.on_the_road(s)) is not None:
         return out
     if s.waiting(ActionKind.MOVE_TO, ActionKind.NAVIGATE) or s.me.moving:
         return Hold(f"{name}：走向{what}")
-    if apart is not None and apart <= WALK_CELLS:
+    # Seen live: a wall in between, and the way around it is longer than what the server walks at once.
+    refused = s.memory.town.failed
+    around = (apart or 0) > OFF_CELLS and refused(ActionKind.MOVE_TO) > 1 and not refused(ActionKind.NAVIGATE)
+    # Not among ``signs``: each is in a small room of its own, and all but one of them are refused (the ninjas' dice).
+    around = around and not step.signs
+    if apart is not None and apart <= WALK_CELLS and not around:
         return arena.go(s, (x, y), name, f"走到{what}")
     return s.intent(
         ActionKind.NAVIGATE, {"map": place, "x": x, "y": y, "max_zeny": 0}, Priority.MOVE, name, f"走到{what}", None
@@ -777,7 +852,7 @@ def _over(s: Situation, q: QuestMemory) -> Outcome:
         return gather.ask_for(s, q, job_quests.without_gathering(s.profile.name), "任務告一段落，換回平常的設定")
     if q.job and s.memory.town.trip is None and s.profile.is_aside(q.job_name):
         s.memory.quest = QuestMemory()
-        known = (s.profile.skill_quests, s.profile.gear_goals.pieces, s.profile.eden_quests)
+        known = (s.profile.skill_quests, s.profile.gear_goals.pieces, s.profile.eden_quests, s.profile.story_quests)
         other = next((quests[q.job_name] for quests in known if q.job_name in quests), None)
         if other is not None:
             if not s.config.town_service.enabled or areas.on_ground(s):
@@ -863,8 +938,7 @@ def leads(s: Situation) -> bool:
     q, (_, step) = s.memory.quest, found
     if quest.reward is not None and _on_its_ground(quest, step):
         # The trip leads there, as soon as it has the settings.
-        hunt = _hunt(quest, step)
-        return gather.settings(s, q, quest, hunt, hunt.items[0]) != s.profile.name
+        return _for_its_ground(s, quest, step) != s.profile.name
     if step.do == "wait":
         return False
     if step.gear_up and readiness.too_poor(s, q):

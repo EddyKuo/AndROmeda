@@ -1,0 +1,248 @@
+# EP18 的最後一段：記憶迷宮「High Priest's Villa」（1@adv）。阿瑪爾大神官的別墅，邪心獵人（21312，約 236 萬 HP）一批一批來，
+# 最後兩個頭目：修朗（21314）2,359 萬 HP、扭曲之神芙蕾雅（21315）2,383 萬 HP。懶洋洋愛麗人偶帽在這一段交回去。
+name: 調查大神官的別墅
+chapter: EP18 祈禱的方向
+after: 羊群中的狼
+opens: [記憶迷宮「Villa of Deception」, 聲望換來的裝備]
+levels: [170, 275]
+script: npc/re/quests/quests_18.txt
+more_scripts: [npc/re/instances/VillaofHighPriest.txt]
+quest_ids: [17525, 18083, 18084, 18085]
+exp: [36504816, 4000000]
+never_sell: [400127]
+steps:
+# 他說兩頁就關掉視窗，2.5 秒後自己接著說。旁邊都是主動怪，先打掉再說話。
+- when: {quest: 17525}
+  do: talk
+  npc: {map: oz_dun01, x: 223, y: 116}
+  nearest_town: oz_dun01
+  resumes_s: 10
+  fight_back: true
+  well_pct: 70
+  answers:
+  - {zh: 你在等米麗安嗎？, en: "Were you waiting for Miriam?"}
+  - {zh: 交給我吧。, en: Leave it to me.}
+  next: {quest: 18083}
+  source: quests_18.txt:5082
+- when: {quest: 18083, not_map: "1@adv"}
+  do: instance
+  npc: {name: 伊菈, map: oz_dun01, x: 219, y: 117, comes_out: [223, 116]}
+  nearest_town: oz_dun01
+  fight_back: true
+  well_pct: 70
+  create:
+  - {zh: 申請「大神官的別墅」。, en: Apply for 'High Priest's Villa'., made: ["Apply for '", "High Priest's Villa", "'."]}
+  enter:
+  - {zh: 進入「大神官的別墅」。, en: Enter 'High Priest's Villa'., made: ["Enter '", "High Priest's Villa", "'."]}
+  next: {map: 1@adv}
+  source: VillaofHighPriest.txt:11
+- when: {quest: 18083, map: "1@adv"}
+  do: trial
+  trial: 大神官的別墅
+  trial_data:
+    kind: tour
+    map: 1@adv
+    start: [123, 17]
+    acts:
+    # 在頭上說 22 秒，之後才開視窗。
+    - text: 聽米莉安說話
+      speaks: [[125, 23]]
+      silent: true
+      until: {after_s: 24}
+      room: [95, 10, 160, 105]
+    - text: 再跟米莉安說話
+      speaks: [[125, 23]]
+      until: {after_s: 1}
+    - text: 問別墅的員工
+      speaks: [[100, 24]]
+      answers:
+      - {zh: 阿瑪爾在哪裡？, en: "Where is Amal?"}
+      - {zh: 其他人呢？, en: "What about other people?"}
+    # 21 秒的劇情，完了怪才出來。
+    - text: 跟米莉安走
+      speaks: [[136, 46]]
+      silent: true
+      until: {after_s: 23}
+    - text: 打倒邪心獵人
+      round: [[134, 42]]
+    # 15 秒的劇情，人不能動。
+    - text: 回去找米莉安
+      speaks: [[124, 17]]
+      silent: true
+      until: {after_s: 18}
+    # 打完最後一個，米莉安才從樓下走到門口。
+    - text: 打倒邪心獵人
+      round: [[124, 42], [123, 63], [103, 64], [145, 65], [124, 93]]
+      until: {out: [[124, 97]]}
+      wait_s: 20
+    - text: 跟米莉安說話
+      speaks: [[124, 97]]
+      silent: true
+      until: {after_s: 7}
+    - text: 打倒邪心獵人
+      round: [[67, 117], [68, 140], [67, 159], [66, 181]]
+    - text: 撿銀鑰匙
+      speaks: [[67, 182]]
+      silent: true
+      until: {gone: [[67, 182]]}
+      wait_s: 5
+    # 2 秒的進度條。
+    - text: 開左邊的門
+      speaks: [[63, 142]]
+      silent: true
+      until: {gone: [[63, 142]]}
+      wait_s: 5
+    - text: 進左邊的房間
+      treads: [63, 142]
+      until: {at: [56, 142, 3]}
+      carries: [56, 142]
+    - text: 打倒邪心獵人
+      round: [[40, 142]]
+      room: [20, 120, 61, 170]
+    - text: 撿金鑰匙
+      speaks: [[29, 157]]
+      silent: true
+      until: {gone: [[29, 157]]}
+      wait_s: 5
+    - text: 出房間
+      treads: [60, 142]
+      until: {at: [66, 142, 3]}
+      carries: [66, 142]
+    - text: 跟米莉安說話
+      speaks: [[182, 144]]
+      until: {after_s: 1}
+    - text: 進右邊的房間
+      treads: [185, 142]
+      until: {at: [190, 142, 3]}
+      carries: [190, 142]
+    - text: 跟別墅的員工說話
+      speaks: [[204, 143]]
+      room: [188, 120, 230, 170]
+    - text: 出房間
+      treads: [187, 142]
+      until: {at: [182, 142, 3]}
+      carries: [182, 142]
+    - text: 開中間的門
+      speaks: [[173, 142]]
+      until: {gone: [[173, 142]]}
+      wait_s: 5
+    - text: 進中間的房間
+      treads: [174, 142]
+      until: {at: [167, 142, 3]}
+      carries: [167, 142]
+    - text: 打倒邪心獵人
+      round: [[156, 134], [155, 154], [124, 126], [124, 181]]
+      room: [80, 107, 169, 212]
+    - text: 調查左邊的擺飾
+      speaks: [[115, 208]]
+      silent: true
+      until: {after_s: 1}
+    - text: 調查右邊的擺飾
+      speaks: [[131, 208]]
+      silent: true
+      until: {after_s: 1}
+    - text: 開門到花園
+      speaks: [[124, 210]]
+      silent: true
+      until: {at: [124, 217, 3]}
+      carries: [124, 217]
+    - text: 試第 1 株花
+      speaks: [[129, 238]]
+      until: {after_s: 6}
+      room: [70, 214, 180, 270]
+      answers:
+      - {zh: 使用。, en: Use it.}
+    - text: 試第 2 株花
+      speaks: [[159, 221]]
+      until: {after_s: 6}
+      answers:
+      - {zh: 使用。, en: Use it.}
+    - text: 試第 3 株花
+      speaks: [[153, 255]]
+      until: {after_s: 6}
+      answers:
+      - {zh: 使用。, en: Use it.}
+    - text: 試第 4 株花
+      speaks: [[88, 244]]
+      until: {after_s: 6}
+      answers:
+      - {zh: 使用。, en: Use it.}
+    - text: 試第 5 株花
+      speaks: [[89, 225]]
+      until: {after_s: 6}
+      answers:
+      - {zh: 使用。, en: Use it.}
+    - text: 開門到中庭
+      speaks: [[124, 267]]
+      silent: true
+      until: {at: [124, 274, 3]}
+      carries: [124, 274]
+    - text: 跟修朗說話
+      speaks: [[124, 301]]
+      until: {after_s: 5}
+      room: [90, 271, 160, 312]
+      answers:
+      - {zh: 胡說八道。, en: Nonsense.}
+      - {zh: 你為什麼要給我這種提議？, en: "Why are you offering me that?"}
+      - {zh: 你說的頑固傢伙是什麼意思？, en: "If you're a stubborn guy, what do you mean?"}
+    - text: 打倒叛徒修朗
+      round: [[124, 300]]
+    - text: 進禮拜堂
+      treads: [123, 309]
+      until: {at: [123, 321, 3]}
+      carries: [123, 321]
+    # 視窗關掉兩次又自己開（最久隔 6.5 秒），最後一頁之後還有 32 秒的劇情，人不能動。
+    - text: 跟阿瑪爾說話
+      speaks: [[121, 355]]
+      resumes_s: 10
+      until: {after_s: 32}
+      room: [90, 314, 160, 375]
+      answers:
+      - {zh: 難道是教皇？！, en: Could it be the Pope?!}
+    - text: 打倒扭曲之神
+      round: [[123, 350]]
+    - text: 跟米莉安說話
+      speaks: [[121, 321]]
+      until: {log: 18084}
+      answers:
+      - {zh: 掉出了這個艾普理歐。, en: This Embryo fell out.}
+      - {zh: 我會在這裡進行分析。, en: I'll do the analysis here.}
+    - text: 離開
+      treads: [123, 312]
+      until: {leaves: true}
+  next: {quest: 18084}
+  source: VillaofHighPriest.txt:60-1148
+- when: {quest: 18084, map: 1@adv}
+  do: warp
+  npc: {map: 1@adv, x: 123, y: 312}
+  next: {map: oz_dun01}
+  source: VillaofHighPriest.txt（#boss_out）
+- when: {quest: 18084, not_map: ra_temin}
+  do: talk
+  npc: {name: 馬藍, map: oz_dun01, x: 225, y: 119, comes_out: [223, 116]}
+  nearest_town: oz_dun01
+  fight_back: true
+  well_pct: 70
+  answers:
+  - {zh: 拜託你幫忙了。, en: I'll ask for your help.}
+  next: {map: ra_temin}
+  source: quests_18.txt:5318
+- when: {quest: 18084, map: ra_temin}
+  do: talk
+  npc: {name: 米麗安, map: ra_temin, x: 254, y: 117, comes_out: [256, 130]}
+  nearest_town: rachel
+  take_off: [400127]
+  next: {quest: 18085}
+  source: quests_18.txt:5384
+- when: {quest: 18085}
+  do: talk
+  npc: {map: ra_temin, x: 258, y: 117, comes_out: [254, 117]}
+  nearest_town: rachel
+  take_off: [400127]
+  needs_room: {slots: 2}
+  answers:
+  - {zh: 因為那是幻影。, en: Because it's an illusion.}
+  - {zh: 我們得知道巴格特的下落。, en: We need to know Bagot's whereabouts.}
+  - {zh: 詛咒不重要。, en: The curse is not important.}
+  next: {order: 99}
+  source: quests_18.txt:5485

@@ -1,0 +1,98 @@
+# 淡水設備的四根排水管，每天一次（凌晨 4 點重來）：35,000／27,000 經驗、硬幣 2 枚。不用先做主線。那裡的捲甲蟲和溝鼠會咬人。
+# 下水道有四種顏色的水管各十根，每種修好一根。點了要讀條 3 秒，有一半機會修好，沒修好就再點。
+# 修好的那根會消失 30 秒，所以同一種準備了五根。
+chapter: 洛克理奇岩嶺
+kind: daily
+name: 修理下水道的排水管
+levels: [100, 275]
+again: 12404
+script: npc/re/quests/quests_rockridge.txt
+quest_ids: [12403, 12405, 12406, 12407, 12408, 12409]
+exp: [35000, 27000]
+reward: [{item: 25250, count: 2}]
+steps:
+- when: {quest: 12409}
+  do: talk
+  npc: &boss {map: harboro1, x: 334, y: 135}
+  nearest_town: harboro1
+  needs_room: &room {slots: 1, weight: 1000}  # 負重剩不到 1000，他不理人
+  gives: [{item: 25250, count: 2}]
+  next: {quest: 12404}
+  source: quests_rockridge.txt:4000-4012
+- when: {quest: 12405}  # 紅色
+  do: talk
+  silent: 8
+  fight_back: true  # 挨一下讀條就斷，先把追來的打掉
+  well_pct: 60
+  retry: 30
+  in_turn: true
+  npc: {map: harboro2, x: 148, y: 128}
+  nearest_town: harboro2
+  also:
+  - {map: harboro2, x: 120, y: 116}
+  - {map: harboro2, x: 169, y: 125}
+  - {map: harboro2, x: 181, y: 155}
+  - {map: harboro2, x: 73, y: 102}
+  next: {no_quest: true}
+  source: quests_rockridge.txt:4047-4112
+- when: {quest: 12406}  # 藍色
+  do: talk
+  silent: 8
+  fight_back: true
+  well_pct: 60
+  retry: 30
+  in_turn: true
+  npc: {map: harboro2, x: 151, y: 123}
+  nearest_town: harboro2
+  also:
+  - {map: harboro2, x: 121, y: 157}
+  - {map: harboro2, x: 187, y: 113}
+  - {map: harboro2, x: 74, y: 173}
+  - {map: harboro2, x: 170, y: 224}
+  next: {no_quest: true}
+  source: quests_rockridge.txt:4047-4112
+- when: {quest: 12407}  # 黃色
+  do: talk
+  silent: 8
+  fight_back: true
+  well_pct: 60
+  retry: 30
+  in_turn: true
+  npc: {map: harboro2, x: 140, y: 115}
+  nearest_town: harboro2
+  also:
+  - {map: harboro2, x: 158, y: 151}
+  - {map: harboro2, x: 177, y: 134}
+  - {map: harboro2, x: 108, y: 112}
+  - {map: harboro2, x: 92, y: 124}
+  next: {no_quest: true}
+  source: quests_rockridge.txt:4047-4112
+- when: {quest: 12408}  # 白色
+  do: talk
+  silent: 8
+  fight_back: true
+  well_pct: 60
+  retry: 30
+  in_turn: true
+  npc: {map: harboro2, x: 161, y: 163}
+  nearest_town: harboro2
+  also:
+  - {map: harboro2, x: 146, y: 95}
+  - {map: harboro2, x: 180, y: 114}
+  - {map: harboro2, x: 94, y: 106}
+  - {map: harboro2, x: 117, y: 197}
+  next: {no_quest: true}
+  source: quests_rockridge.txt:4047-4112
+- when: {no_quest: true}
+  do: talk
+  npc: *boss
+  nearest_town: harboro1
+  needs_room: *room
+  retry: 3
+  answers:
+  - {zh: 我只是路過的。, en: "I'm just a passersby."}
+  - {zh: 可是這裡不是有很多想工作的人嗎？, en: "But what about all these people who are eager to work?"}
+  - {zh: 告訴我這份工作要做什麼。, en: Tell me what this job entails.}
+  - {zh: 是。, en: Yes.}
+  next: {quest_any: [12405, 12406, 12407, 12408]}
+  source: quests_rockridge.txt:3860-3998

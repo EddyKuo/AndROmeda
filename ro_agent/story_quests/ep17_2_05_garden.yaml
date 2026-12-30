@@ -1,0 +1,85 @@
+# 記憶迷宮「Twilight Garden」（1@bamn、1@bamq），一個人做得完。
+# 做完時 ep17_2_main 是 33，EP18 從這裡接。
+name: 賢者遺跡 微光庭園
+chapter: EP17.2 賢者遺跡
+levels: [130, 275]
+script: npc/re/quests/quests_17_2.txt
+more_scripts: [npc/re/instances/TwilightGarden.txt]
+quest_ids: [18017, 18018]
+after: 賢者遺跡 破損的玩偶
+exp: [1547004, 0]
+opens: [斯威蒂的每日任務, EP18（從聰明的艾莉開始，Base 170）]
+steps:
+- when: {quest: 18017, hunted: true, not_map: [1@bamn, 1@bamq]}
+  do: talk
+  npc: {name: 艾絲特, map: ba_in01, x: 51, y: 157}
+  nearest_town: ba_maison
+  next: {quest: 18018}
+  source: "quests_17_2.txt:3890-4007"
+- when: {quest: 18017, not_map: [1@bamn, 1@bamq]}
+  do: instance
+  npc: {name: 艾絲特, map: ba_in01, x: 51, y: 157}
+  nearest_town: ba_maison
+  create: [{zh: 建立「Twilight Garden」。, en: "Create 'Twilight Garden'.", made: ["Create '", Twilight Garden, "'."]}]
+  enter: [{zh: 進入「Twilight Garden」。, en: "Enter 'Twilight Garden'.'", made: ["Enter '", Twilight Garden, "'.'"]}]
+  next: {map: 1@bamn}
+  source: "quests_17_2.txt:3760-3830"
+- when: {map: 1@bamn}
+  do: trial
+  trial: 微光庭園
+  trial_data:
+    kind: tour
+    map: 1@bamn
+    start: [100, 320]
+    acts:
+    # 進來就站在觸發點上，艾絲特會出現。她說完 12 秒，119,299 才出現獵心者，從這裡看不到。
+    - {text: 找艾絲特, speaks: [[96, 318]], until: {after_s: 14}}
+    - {text: 走近獵心者, treads: [119, 299], until: {at: [119, 299, 3]}}
+    # 六隻 20681。全倒以後艾絲特站到 119,299。
+    - {text: 打倒獵心者, round: [[121, 300], [119, 307], [128, 307], [120, 294]], comes_s: 8}
+    - {text: 找艾絲特, speaks: [[119, 299]]}
+    - {text: 打倒第二群獵心者, round: [[210, 283]], until: {out: [[202, 274]]}}
+    - {text: 找艾絲特, speaks: [[202, 274]]}
+    - {text: 請艾蒙帶路, speaks: [[199, 275]], until: {gone: [[199, 275]]}}
+    # 他慢慢走過去，到了再等 2 秒才肯說話。
+    - {text: 跟著艾蒙, speaks: [[245, 248]], comes_s: 40, wait_s: 4, until: {gone: [[245, 248]]}}
+    - {text: 打倒中繼器旁的獵心者, round: [[247, 207]], comes_s: 6}
+    - {text: 看看倒下的入侵者, speaks: [[242, 206]], until: {after_s: 5}}
+    - {text: 打倒獵心者指揮官, round: [[247, 207]], comes_s: 5}
+    - {text: 告訴艾蒙, speaks: [[245, 215]], comes_s: 10, wait_s: 4, until: {gone: [[245, 215]]}}
+    # 他邊說邊走，40 秒左右才到。測試時的 ro_server 不會告訴客戶端 NPC 在走路，跟在旁邊看，他就一直停在出發的地方；
+    # 等他到了再走過去，才看得到他站在哪裡。
+    - {text: 讓艾蒙先走, treads: [251, 215], until: {after_s: 40}}
+    - {text: 跟著艾蒙, speaks: [[327, 189]], comes_s: 70, wait_s: 4, until: {gone: [[327, 189]]}}
+    - {text: 走近打鬥的地方, treads: [331, 161], until: {at: [331, 161, 6]}}
+    # 叛亂者和獵心者的場面要演 25 秒左右。
+    - {text: 看看倒下的入侵者, speaks: [[333, 141]], comes_s: 40}
+    - {text: 告訴艾蒙, speaks: [[332, 169]], until: {gone: [[332, 169]]}}
+    - {text: 等艾蒙走到, speaks: [[261, 87]], comes_s: 80}
+    # 艾蒙走到這裡要 40 秒左右，他到了艾絲特才有話說。
+    - {text: 找艾絲特, speaks: [[257, 84]]}
+    # 路上 67,195、78,204、61,214 各會冒出三個獵心者指揮官。
+    - {text: 到斯威蒂的地方, treads: [33, 224], until: {leaves: true}}
+  next: {map: 1@bamq}
+  source: "TwilightGarden.txt:1-640"
+- when: {map: 1@bamq}
+  do: trial
+  trial: 微光庭園的斯威蒂
+  trial_data:
+    kind: tour
+    map: 1@bamq
+    start: [103, 39]
+    acts:
+    - {text: 走近斯威蒂, treads: [125, 39], until: {at: [125, 39, 5]}}
+    # 20642，劇情時 HP 500,000。
+    - {text: 打倒斯威蒂, round: [[125, 39]], wait_s: 8, until: {out: [[123, 39]]}}
+    - {text: 離開, treads: [101, 39], until: {leaves: true}}
+  next: {map: ba_maison}
+  source: "TwilightGarden.txt:640-760"
+- when: {quest: 18018}
+  do: talk
+  npc: {map: ba_in01, x: 26, y: 266}
+  nearest_town: ba_maison
+  needs_room: {slots: 1, weight: 15}
+  next: {no_quest: true, order: 99}
+  source: "quests_17_2.txt:4011-4345"

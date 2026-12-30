@@ -1,0 +1,44 @@
+# 深淵海底洞穴上層樓（iz_d04_i）的傑瑞孟，Base 140。兩個可以同時接，各自一天一次（凌晨 4 點換日）。
+# 要先做完 story_quests/illusion_sea_02_whirlpool.yaml。
+# 數字讀自 npc/re/quests/quests_illusion_dungeons.txt 和 db/re/quest_db.yml。
+family: abyss
+name: 傑瑞孟的研究：
+after: 帶希魯德回岸上
+script: npc/re/quests/quests_illusion_dungeons.txt
+way_min: 6
+by_words: true
+needs_room: {slots: 1}
+answers:
+- {zh: 好, en: Okay}
+each:
+- map: iz_d04_i
+  at: [127, 228]
+  level: 140
+  quest: 3415
+  again: 3416
+  count: {20801: 10, 20803: 10, 20804: 10}
+  exp: [4441860, 3109150]
+  gives: [{item: 25271, count: 1}]
+  answers:
+  - {zh: 討伐深海生物, en: Kill Deep Sea Creatures}
+  - {zh: 討伐深海生物 - 完成, en: Kill Deep Sea Creatures - Done}
+- map: iz_d04_i
+  at: [127, 228]
+  level: 140
+  quest: 3413
+  again: 3414
+  count: 0
+  items:
+  - item: 25899
+    count: 10
+    from:
+    - {monster: 20801, map: iz_d04_i, chance_pct: 2.5}
+    - {monster: 20802, map: iz_d04_i, chance_pct: 2.5}
+    - {monster: 20803, map: iz_d04_i, chance_pct: 2.5}
+    - {monster: 20804, map: iz_d04_i, chance_pct: 2.5}
+    - {monster: 20805, map: iz_d04_i, chance_pct: 2.5}
+  exp: [4441860, 3109150]
+  gives: [{item: 25271, count: 1}]
+  answers:
+  - {zh: 收集深淵精華, en: Collect Abyssal Essence, made: ["Collect ", {item: 25899}]}
+  - {zh: 收集深淵精華 - 完成, en: Collect Abyssal Essence - Done, made: ["Collect ", {item: 25899}, " - Done"]}

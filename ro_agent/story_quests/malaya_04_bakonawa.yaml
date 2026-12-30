@@ -1,0 +1,80 @@
+# 食月暴龍的傳說，Base 120，50 萬／20 萬經驗和御守平安符 3 個。只能做一次，全部是走路和說話，不用打怪。
+# 從馬來港的老說書人開始，到港邊拿石板，去兩張原野問移民、讀石碑，再回來。
+# 每一段在任務視窗裡都有自己的編號（1174 到 1179），看視窗就知道做到哪裡。
+chapter: 馬來港
+name: 食月暴龍的傳說
+after: 馬來港的謹慎村民
+levels: [120, 275]
+script: npc/re/quests/quests_malaya.txt
+quest_ids: [1174, 1175, 1176, 1177, 1178, 1179]
+exp: [500000, 200000]
+reward: [{item: 6499, count: 3}]
+finished:
+- {zh: 我們相信了 100 年的傳說, en: we believed for a hundred years}
+steps:
+- when: {quest: 1179}
+  do: talk
+  npc: &teller {name: 老說書人, map: malaya, x: 285, y: 332}
+  nearest_town: malaya
+  needs_room: {slots: 3, weight: 100}
+  answers:
+  - {zh: 當然有！, en: "Of course!"}
+  gives: [{item: 6499, count: 3}]
+  next: {order: 99}
+  source: quests_malaya.txt:5204-5240
+# 走到石碑旁邊就會自己讀
+- when: {quest: 1178}
+  do: talk
+  npc: {map: ma_fild01, x: 171, y: 235, touch: true}
+  nearest_town: ma_fild01
+  fight_back: true
+  retry: 5
+  next: {quest: 1179}
+  source: quests_malaya.txt:5481-5552
+- when: {quest: 1177}
+  do: talk
+  npc: {map: ma_fild01, x: 165, y: 237}
+  nearest_town: ma_fild01
+  fight_back: true
+  well_pct: 80
+  answers:
+  - {zh: 告訴我那個傳說。, en: Tell me the tale.}
+  - {zh: 我想看看那份紀錄。, en: I wish to see the record.}
+  next: {quest: 1178}
+  source: quests_malaya.txt:5379-5433
+- when: {quest: 1176}
+  do: talk
+  npc: {map: ma_fild02, x: 40, y: 240}
+  nearest_town: ma_fild02
+  fight_back: true
+  well_pct: 80
+  answers:
+  - {zh: 請告訴我那個故事。, en: Please tell me the story.}
+  - {zh: 他前往巴勒攸了？, en: "He left for Baryo Mahiwaga?"}
+  next: {quest: 1177}
+  source: quests_malaya.txt:5269-5347
+- when: {quest: 1175}
+  do: talk
+  npc: *teller
+  nearest_town: malaya
+  needs_room: {slots: 3, weight: 100}
+  answers:
+  - {zh: 馬上出發！, en: "On my way!"}
+  next: {quest: 1176}
+  source: quests_malaya.txt:5144-5183
+- when: {quest: 1174}
+  do: talk
+  npc: {map: malaya, x: 304, y: 100}
+  nearest_town: malaya
+  next: {quest: 1175}
+  source: quests_malaya.txt:5555-5580
+- when: {no_quest: true}
+  do: talk
+  npc: *teller
+  nearest_town: malaya
+  needs_room: {slots: 3, weight: 100}
+  answers:
+  - {zh: 平息食月暴龍的怒氣？, en: "Calm Bakonawa?"}
+  - {zh: 我來幫忙。, en: "I'll help."}
+  next: {quest: 1174}
+  source: quests_malaya.txt:5021-5108

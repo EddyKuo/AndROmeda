@@ -1,0 +1,64 @@
+# 艾爾迪卡斯特的狩獵委託（二）：卡利佛，Base 100 起。
+# 數字讀自 npc/re/quests/quests_dicastes.txt（發任務 2715-2852，負責人 561-620）和 db/re/quest_db.yml。
+# 每天一個，由他抽籤：從 100 到自己的等級之間抽一個數字，數字落在哪一段就給哪一個，所以 level 寫的是抽得到的最低等級。
+# 拿到的不是想接的那一個時，agent 改做拿到的那一個。交的時候給 1 張邪派功勳證（6304）。
+# 冷卻到凌晨 4 點。隔天要先讓負責人銷掉紀錄，才能再接；沒交的會一起被銷掉。
+# 要先做完劇情「艾爾迪卡斯特的邀請」，說話時戴著智慧王之戒（2782）。
+family: dicastes_2
+name: 艾爾迪卡斯特二課
+script: [npc/re/quests/quests_dicastes.txt]
+after: 艾爾迪卡斯特的邀請
+wear: [2782]
+one_at_a_time: true
+asks_from: 100
+needs_room: {slots: 1, weight: 100}
+way_min: 6
+npc: [dicastes01, 175, 217]
+town: dicastes01
+answers:
+- {zh: 請給我委託。, en: Please give me a request.}
+hand_in:
+  npc: [dic_in01, 51, 266]
+  town: dicastes01
+  answers:
+  - {zh: 我完成委託了。, en: I completed the request.}
+renew:
+  npc: [dic_in01, 51, 266]
+  town: dicastes01
+each:
+- map: spl_fild02  # 捕蟲堇妖 135 隻
+  level: 100
+  quest: 12106
+  again: 12160
+  count: {1995: 15}
+  exp: [77000, 0]
+- map: spl_fild01  # 黑暗捕蟲堇妖 98 隻
+  level: 109
+  quest: 12107
+  again: 12160
+  count: {2015: 10}
+  exp: [47000, 0]
+- map: man_fild01  # 豬籠草 148 隻
+  level: 112
+  quest: 12108
+  again: 12160
+  count: {1988: 12}
+  exp: [50000, 0]
+- map: man_fild01  # 變異蜈蚣幼蟲 42 隻
+  level: 116
+  quest: 12109
+  again: 12160
+  count: {1999: 14}
+  exp: [53000, 0]
+- map: nyd_dun01  # 水精靈 20 隻
+  level: 119
+  quest: 12110
+  again: 12160
+  count: {2016: 7}
+  exp: [30000, 0]
+- map: man_fild02  # 塔塔丘 37 隻
+  level: 124
+  quest: 12111
+  again: 12160
+  count: {1986: 10}
+  exp: [42000, 0]

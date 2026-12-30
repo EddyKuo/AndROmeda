@@ -1,0 +1,61 @@
+# 拉赫的另一條小支線，不用做主線，Base 170 就行：救一個被打的孩子，再跟梅宰學怎麼採神奇雙色花。
+# 四個問題答得對，花放得比較久（24 小時，錯一題少一半），馬上就交，所以差別不大；這裡寫的是對的答案。
+name: 採集神奇雙色花
+chapter: EP18 祈禱的方向
+opens: 每日任務：採收神奇雙色花
+levels: [170, 275]
+script: npc/re/quests/quests_18.txt
+quest_ids: [5932, 5933, 5934, 5935, 5936]
+exp: [7769124, 3000000]
+steps:
+# 走過去就會說話。
+- when: {no_quest: true}
+  do: talk
+  npc: {map: rachel, x: 176, y: 80, touch: true}
+  nearest_town: rachel
+  answers:
+  - {zh: 聽聽看發生了什麼事。, en: Listen to what's happening.}
+  next: {quest: 5932}
+  source: quests_18.txt:11712
+- when: {quest: 5932}
+  do: talk
+  npc: {map: rachel, x: 180, y: 80, comes_out: [176, 80]}
+  nearest_town: rachel
+  next: {quest: 5933}
+  source: quests_18.txt:11809
+- when: {quest: 5933}
+  do: talk
+  npc: {map: rachel, x: 70, y: 135, comes_out: [66, 135]}
+  nearest_town: rachel
+  answers:
+  - {zh: 發生什麼事了？, en: "What's going on?"}
+  - {zh: 來吧。, en: Let's do it.}
+  next: {quest: 5934}
+  source: quests_18.txt:11903
+- when: {quest: 5934}
+  do: talk
+  npc: {map: rachel, x: 70, y: 135, comes_out: [66, 135]}
+  nearest_town: rachel
+  answers:
+  - {zh: 經理，請開始吧。, en: "Manager, please proceed."}
+  next: {quest: 5935}
+  source: quests_18.txt:11903
+- when: {quest: 5935}
+  do: talk
+  npc: {map: rachel, x: 72, y: 133, comes_out: [66, 135]}
+  nearest_town: rachel
+  needs_room: {slots: 1}
+  answers:
+  - {zh: 以20度角剪下。, en: Cut at 20° angle.}
+  - {zh: 留下4片葉子。, en: Leave 4 leaves.}
+  - {zh: 倒入30毫升。, en: Pour 30 ml.}
+  - {zh: 加入6公克。, en: Add 6 grams.}
+  next: {quest: 5936}
+  source: quests_18.txt:12159
+- when: {quest: 5936}
+  do: talk
+  npc: {map: rachel, x: 70, y: 135, comes_out: [66, 135]}
+  nearest_town: rachel
+  needs_room: {slots: 1}
+  next: {order: 99}
+  source: quests_18.txt:11903

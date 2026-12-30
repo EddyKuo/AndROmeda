@@ -1,0 +1,99 @@
+# 埃琳娜拿雷貝傑夫雙胞胎沒辦法，請人去問兄妹倆、廚師和狙擊手，再勸他們好好道歉。全部是說話。
+# order 2：廚師和狙擊手都問過了（16013、16014 做完就從任務視窗消失）。梅森在基地外面的武器店，所以他那一步寫在進基地之前。
+name: 埃琳娜的雙胞胎
+chapter: EP16.2 星火同盟
+levels: [100, 275]
+script: npc/re/quests/quests_16_2.txt
+quest_ids: [16012, 16013, 16014, 16015, 16016, 16033, 16017, 16018, 16019]
+after: 說服三位首領
+exp: [200000, 200000]
+reward: [{item: 25155, count: 10}]
+steps:
+- when: {quest: 16014}
+  do: talk
+  npc: {name: Mason Bender, map: rebel_in, x: 19, y: 48}
+  nearest_town: einbech
+  next: {order: 2}
+  source: quests_16_2.txt:9572-9943
+# 基地的入口是一間武器店，裡面沒有路通到大廳，要跟店員說一聲。
+- when: {region: {map: rebel_in, x: [18, 28], y: [38, 48]}}
+  do: talk
+  npc: {name: Nemi, map: rebel_in, x: 24, y: 45}
+  source: quests_16_2.txt:2209-2220
+- when: {quest: 16019}
+  do: talk
+  npc: {name: 埃琳娜 博克巴, map: rebel_in, x: 70, y: 78}
+  nearest_town: einbech
+  needs_room: {slots: 1, weight: 60}
+  answers:
+  - {zh: 我把列別傑夫姐妹帶來了。, en: I have brought Lebedev sisters.}
+  next: {order: 99}
+  source: quests_16_2.txt:3853-4842
+- when: {quest: 16018}
+  do: talk
+  npc: {name: Jana Levedeva, map: rebel_in, x: 109, y: 54}
+  nearest_town: einbech
+  next: {quest: 16019}
+  source: quests_16_2.txt:13714-14310
+- when: {quest: 16017}
+  do: talk
+  npc: {name: 埃琳娜 博克巴, map: rebel_in, x: 70, y: 78}
+  nearest_town: einbech
+  answers:
+  - {zh: 跟她說說列別傑夫雙胞胎的事。, en: Tell her about Lebedev twins.}
+  next: {quest: 16018}
+  source: quests_16_2.txt:3853-4842
+- when: {quest: 16033, has: {25161: 1}}
+  do: talk
+  npc: {name: Jana Levedeva, map: rebel_in, x: 109, y: 54}
+  nearest_town: einbech
+  answers:
+  - {zh: 要不要吃餅乾？, en: "Want some cookie?"}
+  next: {quest: 16017}
+  source: quests_16_2.txt:13714-14310
+- when: {quest_any: [16016, 16033]}
+  do: talk
+  npc: {name: Ericsson Adler, map: rebel_in, x: 91, y: 67}
+  nearest_town: einbech
+  needs_room: {slots: 1, weight: 60}
+  next: {quest: 16033, has: {25161: 1}}
+  source: quests_16_2.txt:9050-9294
+- when: {quest: 16015}
+  do: talk
+  npc: {name: 埃琳娜 博克巴, map: rebel_in, x: 70, y: 78}
+  nearest_town: einbech
+  answers:
+  - {zh: 跟她說說列別傑夫雙胞胎的事。, en: Tell her about Lebedev twins.}
+  next: {quest: 16016}
+  source: quests_16_2.txt:3853-4842
+- when: {no_quest: true, order: 2}
+  do: talk
+  npc: {name: Jana Levedeva, map: rebel_in, x: 109, y: 54}
+  nearest_town: einbech
+  answers:
+  - {zh: 直接問他們。, en: Ask them directly.}
+  next: {quest: 16015}
+  source: quests_16_2.txt:13714-14310
+- when: {quest: 16013}
+  do: talk
+  npc: {name: Milo River, map: rebel_in, x: 108, y: 27}
+  nearest_town: einbech
+  next: {order: 2}
+  source: quests_16_2.txt:10061-10566
+- when: {quest: 16012}
+  do: talk
+  npc: {name: Jana Levedeva, map: rebel_in, x: 109, y: 54}
+  nearest_town: einbech
+  next: {quest: 16013}
+  source: quests_16_2.txt:13714-14310
+- when: {no_quest: true}
+  do: talk
+  npc: {name: 埃琳娜 博克巴, map: rebel_in, x: 70, y: 78}
+  nearest_town: einbech
+  answers:
+  - {zh: 我今天不忙，就順道過來了。, en: "I am not busy today, I stopped by."}
+  - {zh: 好，我願意。, en: "Yes, I will."}
+  - {zh: 優秀的……部隊？, en: "Superior... unit?"}
+  - {zh: 我來幫忙。, en: I will help.}
+  next: {quest: 16012}
+  source: quests_16_2.txt:3853-4842

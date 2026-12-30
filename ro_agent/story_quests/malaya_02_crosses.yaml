@@ -1,0 +1,166 @@
+# 傳統的驅魔十字架，第一次：替宜美達收尖頭竹竿、海鹽袋、純銀十字架各 6 個，等 10 分鐘，再把 6 個驅魔十字架送給村民。
+# 20 萬／20 萬經驗和 1 個平安符(小)。做完以後每天可以收一次材料、送一次十字架，寫在 malaya_11_crosses.yaml。
+chapter: 馬來港
+name: 宜美達的驅魔十字架
+opens: 每天收材料和送十字架，共 40 萬／40 萬經驗
+after: 馬來港的謹慎村民
+levels: [100, 275]
+script: npc/re/quests/quests_malaya.txt
+quest_ids: [7366, 7367, 7368, 7369, 7370, 7371, 7372, 7373, 7374, 7379]
+exp: [200000, 200000]
+never_sell: [6500, 6501, 6502, 6503, 6508]
+reward: [{item: 6497, count: 1}]
+done: {quest: 7375}
+finished:
+- {zh: 馬來港的風景你喜歡嗎, en: "Did you enjoy the scenery of Malaya?"}
+steps:
+- when: {quest: 7379}
+  do: talk
+  npc: &imelda {map: malaya, x: 169, y: 350}
+  nearest_town: malaya
+  needs_room: &room {slots: 1, weight: 100}
+  gives: [{item: 6497, count: 1}]
+  next: {order: 99}
+  source: quests_malaya.txt:694-717
+- when: {quest: 7368}
+  do: talk
+  npc: {map: malaya, x: 326, y: 68}
+  nearest_town: malaya
+  needs_room: *room
+  answers:
+  - {zh: 交給他驅魔十字架。, en: "Give Spiritual Protection."}
+  takes: [{item: 6503, count: 1}]
+  next: {quest_any: [7379, 7382, 7383, 7384, 7385, 7386, 7387]}
+  source: quests_malaya.txt:2234-2267
+- when: {quest: 7369}
+  do: talk
+  npc: {map: malaya, x: 181, y: 353}
+  nearest_town: malaya
+  needs_room: *room
+  answers:
+  - {zh: 交給他驅魔十字架。, en: "Give Spiritual Protection."}
+  takes: [{item: 6503, count: 1}]
+  next: {quest_any: [7379, 7382, 7383, 7384, 7385, 7386, 7387]}
+  source: quests_malaya.txt:1037-1065
+- when: {quest: 7370}
+  do: talk
+  npc: {map: malaya, x: 119, y: 217}
+  nearest_town: malaya
+  needs_room: *room
+  answers:
+  - {zh: 交給他驅魔十字架。, en: "Give Spiritual Protection."}
+  takes: [{item: 6503, count: 1}]
+  next: {quest_any: [7379, 7382, 7383, 7384, 7385, 7386, 7387]}
+  source: quests_malaya.txt:1891-1925
+- when: {quest: 7371}
+  do: talk
+  npc: {map: malaya, x: 295, y: 171}
+  nearest_town: malaya
+  needs_room: *room
+  answers:
+  - {zh: 交給他驅魔十字架。, en: "Give Spiritual Protection."}
+  takes: [{item: 6503, count: 1}]
+  next: {quest_any: [7379, 7382, 7383, 7384, 7385, 7386, 7387]}
+  source: quests_malaya.txt:1641-1669
+- when: {quest: 7372}
+  do: talk
+  npc: {map: malaya, x: 223, y: 267}
+  nearest_town: malaya
+  needs_room: *room
+  answers:
+  - {zh: 交給他驅魔十字架。, en: "Give Spiritual Protection."}
+  takes: [{item: 6503, count: 1}]
+  next: {quest_any: [7379, 7382, 7383, 7384, 7385, 7386, 7387]}
+  source: quests_malaya.txt:1415-1449
+- when: {quest: 7373}
+  do: talk
+  npc: {map: malaya, x: 224, y: 267}
+  nearest_town: malaya
+  needs_room: *room
+  answers:
+  - {zh: 交給他驅魔十字架, en: "Give Spiritual Protection"}
+  takes: [{item: 6503, count: 1}]
+  next: {quest_any: [7379, 7382, 7383, 7384, 7385, 7386, 7387]}
+  source: quests_malaya.txt:1287-1325
+- when: {quest: 7367, timer: running}
+  do: wait
+  how: 宜美達要 10 分鐘才做得好
+- when: {quest: 7367, timer: over}
+  do: talk
+  npc: *imelda
+  nearest_town: malaya
+  needs_room: *room
+  gives: [{item: 6503, count: 6}]
+  next: {quest: 7374}
+  source: quests_malaya.txt:648-684
+- when: {quest: 7366, has: {6500: 6, 6501: 6, 6502: 6}}
+  do: talk
+  npc: *imelda
+  nearest_town: malaya
+  needs_room: *room
+  takes: [{item: 6500, count: 6}, {item: 6501, count: 6}, {item: 6502, count: 6}]
+  next: {quest: 7367}
+  source: quests_malaya.txt:622-647
+- when: {quest: 7366, has: {6508: 12}, lacks: {6502: 6}}  # 2 個純銀手環做 1 個純銀十字架
+  do: talk
+  npc: {map: malaya, x: 119, y: 217}
+  nearest_town: malaya
+  needs_room: *room
+  answers:
+  - {zh: 銀十字架, en: Silver Cross}
+  - {zh: 製作6個銀十字架, en: Make 6 Silver Crosses}
+  takes: [{item: 6508, count: 12}]
+  gives: [{item: 6502, count: 6}]
+  next: {has: {6502: 6}}
+  source: quests_malaya.txt:2052-2113
+- when: {quest: 7366, lacks: {6508: 12, 6502: 6}}
+  do: gather
+  items:
+  - item: 6508  # 純銀手環
+    count: 12
+    from:
+    - {monster: 2311, map: ma_dun01, amount: 40, chance_pct: 20}
+    - {monster: 2314, map: ma_dun01, amount: 40, chance_pct: 15}
+    - {monster: 2315, map: ma_dun01, amount: 30, chance_pct: 15}
+- when: {quest: 7366, lacks: {6500: 6}}  # 一叢砍一根，30 秒後才長回來
+  do: talk
+  silent: 8
+  fight_back: true  # 挨一下進度條就斷，先把追來的打掉
+  well_pct: 60
+  retry: 40
+  in_turn: true
+  npc: {map: ma_fild01, x: 178, y: 206}
+  nearest_town: ma_fild01
+  also:
+  - {map: ma_fild01, x: 174, y: 238}
+  - {map: ma_fild01, x: 180, y: 273}
+  - {map: ma_fild01, x: 230, y: 244}
+  - {map: ma_fild01, x: 225, y: 186}
+  - {map: ma_fild01, x: 179, y: 145}
+  gives: [{item: 6500, count: 1}]
+  next: {has: {6500: 6}}
+  source: quests_malaya.txt:1495-1532
+- when: {quest: 7366, lacks: {6501: 6}}  # 沙灘上三個曬鹽的坑，30 秒後才能再刮
+  do: talk
+  silent: 10
+  retry: 40
+  in_turn: true
+  npc: {map: malaya, x: 62, y: 274}
+  nearest_town: malaya
+  also:
+  - {map: malaya, x: 66, y: 277}
+  - {map: malaya, x: 70, y: 282}
+  gives: [{item: 6501, count: 1}]
+  next: {has: {6501: 6}}
+  source: quests_malaya.txt:1461-1493
+- when: {no_quest: true}
+  do: talk
+  npc: *imelda
+  nearest_town: malaya
+  needs_room: *room
+  answers:
+  - {zh: 是這樣嗎？, en: "Is that so?"}
+  - {zh: 把愛與驅魔十字架獻給所有人。, en: Love and Spiritual Protection for all.}  # 做完的人才會看到這一題
+  - {zh: 今天不行。, en: Not today.}
+  next: {quest: 7366}
+  source: quests_malaya.txt:547-606

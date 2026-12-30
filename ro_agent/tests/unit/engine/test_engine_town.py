@@ -469,6 +469,10 @@ def test_places() -> None:
     two = Unit("5:1", UnitKind.NPC, (9, 9), class_id=139), Unit("6:1", UnitKind.NPC, (9, 9), class_id=47)
     found = npc_at(frame(units=two), Place("izlude", (9, 9)))
     assert found is not None and found.key == "6:1", "the other one only feels who walks over it"
+    twins = Unit("7:1", UnitKind.NPC, (9, 9), class_id=47), Unit("8:1", UnitKind.NPC, (9, 9), class_id=48)
+    for mute, key in ((), "7:1"), ({"7:1"}, "8:1"), ({"8:1"}, "7:1"):
+        found = npc_at(frame(units=twins), Place("izlude", (9, 9)), mute)
+        assert found is not None and found.key == key
 
 
 def test_the_table_of_the_warper_is_what_the_npc_says() -> None:

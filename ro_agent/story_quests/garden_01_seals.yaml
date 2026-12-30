@@ -1,0 +1,94 @@
+# 時間庭園（Base 250）。薑餅城原野 158,246 的次元結界走進去，偷聽奧斯卡他們說話，再幫忙打開東西兩邊的封印。全部是對話，沒有獎勵，
+# 做完才能進被遺忘的時間，也才接得到五個精靈的每日任務。數字和座標讀自 npc/re/quests/garden_of_time.txt。
+# 東西兩個封印都打開以後，任務欄只剩別的任務，看不出來要去找雷蒂西亞，所以用 order 分。
+name: 時間庭園
+chapter: 時間庭園
+opens: [精靈的每日任務（exp_quests 的 garden.yaml）, 被遺忘的時間第 1、2 區]
+levels: [250, 275]
+script: npc/re/quests/garden_of_time.txt
+quest_ids: [12593, 12594, 12595, 12596, 12597, 12618, 12620]
+exp: [0, 0]
+steps:
+- when: {no_quest: true}
+  do: talk
+  npc: {name: 奧斯卡, map: t_garden, x: 119, y: 46, comes_out: [116, 47]}
+  nearest_town: t_garden
+  answers:
+  - {zh: 在旁邊偷聽。, en: Eavesdrop from the side.}
+  - {zh: 咦？我也要去？, en: "Yes? Me too?"}
+  next: {quest: 12593}
+  source: garden_of_time.txt:91
+- when: {quest: 12593}
+  do: talk
+  npc: {map: t_garden, x: 118, y: 91, comes_out: [118, 91]}
+  nearest_town: t_garden
+  next: {quest_any: [12595, 12596]}
+  source: garden_of_time.txt:230
+# 踩到就會開口。
+- when: {quest: 12595}
+  do: talk
+  npc: {map: t_garden, x: 82, y: 92, touch: true}
+  nearest_town: t_garden
+  answers:
+  - {zh: 伸出手，注視封印, en: Reach out hand and watch the seal}
+  - {zh: 這話我好像在哪聽過, en: I think I've heard this before}
+  - {zh: 不是。, en: No.}
+  source: garden_of_time.txt:292
+- when: {quest: 12596}
+  do: talk
+  npc: {map: t_garden, x: 151, y: 92, touch: true}
+  nearest_town: t_garden
+  answers:
+  - {zh: 伸出手，注視封印, en: Reach out hand and watch the seal}
+  - {zh: 這話我好像在哪聽過, en: I think I've heard this before}
+  - {zh: 不是。, en: No.}
+  source: garden_of_time.txt:382
+- when: {quest: 12620}
+  do: talk
+  npc: {map: t_garden, x: 105, y: 118, touch: true}
+  nearest_town: t_garden
+  answers:
+  - {zh: 我沒關係，請告訴我該做什麼, en: "I'm fine, please tell me what to do"}
+  - {zh: 我願意。, en: I will.}
+  next: {order: 1}
+  source: garden_of_time.txt:1013
+# 封印都打開了才說下一段，說完有 12620。
+- when: {quest_any: [12594, 12618], order: 0}
+  do: talk
+  npc: {map: t_garden, x: 118, y: 91, comes_out: [118, 91]}
+  nearest_town: t_garden
+  next: {order: 1}
+  source: garden_of_time.txt:230
+- when: {quest: 12618}
+  do: talk
+  npc: {name: 奧斯卡, map: t_garden, x: 118, y: 142, comes_out: [118, 141]}
+  nearest_town: t_garden
+  answers:
+  - {zh: 你要進宅邸了嗎？, en: "Are you going into the mansion?"}
+  - {zh: 在宅邸裡有什麼我能幫忙的嗎？, en: "Is there anything I can do to help in the mansion?"}
+  - {zh: 意思是……, en: "That means..."}
+  source: garden_of_time.txt:533
+- when: {quest: 12594}
+  do: talk
+  npc: {map: t_garden, x: 166, y: 217, comes_out: [166, 217]}
+  nearest_town: t_garden
+  answers:
+  - {zh: 你們要在這裡做什麼？, en: "What are you going to do here?"}
+  - {zh: 你要在花園裡蓋監獄？, en: "You're making a prison in the flower garden?"}
+  next: {quest: 12597}
+  source: garden_of_time.txt:628
+- when: {quest: 12597}
+  do: talk
+  npc: {map: t_garden, x: 166, y: 235, comes_out: [166, 235]}
+  nearest_town: t_garden
+  answers:
+  - {zh: 把手放在指引上。, en: Put your hand on the guide.}
+  - {zh: 你要把誰關進那座監獄？, en: "Who are you going to put in that prison?"}
+  - {zh: 它現在是誰的樣子？, en: "Whose image do it take on now?"}
+  - {zh: 這是什麼意思？, en: "What does that mean?"}
+  - {zh: 你為什麼不親自打倒那個罪犯？, en: "Why don't you take down the criminal yourself?"}
+  - {zh: 那個囚犯有沒有可能奪走我們的身體？, en: "Is there any possibility that the prisoner will take over our bodies?"}
+  - {zh: 說不定在性命受到威脅的時候。, en: Maybe if your life is threatened.}
+  - {zh: 停止查看, en: Stop viewing}
+  next: {order: 99}
+  source: garden_of_time.txt:696

@@ -122,6 +122,20 @@ public sealed class DialogTests : IDisposable
         Assert.Equal(CancelReason.Warped, _w.Api.Dialogs.Current(c)?.CancelledBy ?? CancelReason.Warped);
     }
 
+    [Fact] // clif_parse_LoadEndAck: a portal took the player along while the dialog waited (HazyForest.txt, F_Mora_Mist)
+    public async Task ArrivingSomewhereEndsADialogThatWaits()
+    {
+        var (ctx, c) = Open("Moe");
+        _w.Api.LoadEnd(c);
+        Assert.NotNull(_w.Api.Dialogs.Current(c)); // the script runs: it warped its own player and goes on
+        var close = _w.Api.Dialog.Close(ctx).AsTask();
+        _w.DialogOut.Log.Clear();
+        _w.Api.LoadEnd(c);
+        Assert.Equal(ResultCode.SessionClosed, (await close).Code);
+        Assert.Null(_w.Api.Dialogs.Current(c));
+        Assert.Empty(_w.DialogOut.Log);
+    }
+
     [Fact] // A6: bytes reach the output unchanged
     public void StringsArePassedByteForByte()
     {

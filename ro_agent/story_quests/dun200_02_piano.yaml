@@ -1,0 +1,51 @@
+# 失眠的死者請人去密穴一樓把鋼琴彈完。每天一次（清晨四點換日）。打怪的委託在 exp_quests/niflheim.yaml。
+name: 尼芙菲姆 彈鋼琴
+chapter: "200 級地城的雜事"
+levels: [200, 275]
+script: npc/re/quests/quests_dungeons_200.txt
+kind: daily
+again: 8648
+quest_ids: [8647, 8649]
+exp: [10000000, 7500000]
+steps:
+- when: {heard: {zh: 吵到我都快死了, en: going to die because of the noise}}
+  do: talk
+  npc: {map: moc_para01, x: 14, y: 19}
+  nearest_town: prontera
+  answers:
+  - {zh: 聽聽他的委託, en: Listen to the request}
+  - {zh: 我還在協助喔……, en: "You're still cooperating..."}
+  - {zh: 夠了。我可以回來嗎？, en: "That's enough. Can I come back?"}
+  source: quests_dungeons_200.txt:486（第一次要先跟伊甸園大廳的老學者說過話）
+- when: {no_quest: true}
+  do: talk
+  npc: {map: niflheim, x: 164, y: 102}
+  nearest_town: niflheim
+  answers:
+  - {zh: 你的氣色很差, en: You have a bad complexion}
+  - {zh: 我又不是藥頭, en: I'm not a junkie}
+  - {zh: 宴會是……, en: "Banquet is..."}
+  - {zh: 聽聽她的委託。, en: Listen to the request.}
+  - {zh: 彈鋼琴, en: Playing the piano}
+  - {zh: 我接受, en: I accept}
+  next: {quest: 8647}
+  source: quests_dungeons_200.txt:582
+- when: {quest: 8647}
+  do: talk
+  npc: {name: 鋼琴, map: nif_dun01, x: 140, y: 202}
+  nearest_town: niflheim
+  next: {quest: 8649}
+  source: quests_dungeons_200.txt:1201
+- when: {quest: 8649}
+  do: talk
+  npc: {map: niflheim, x: 164, y: 102}
+  nearest_town: niflheim
+  answers:
+  - {zh: 你的氣色很差, en: You have a bad complexion}
+  - {zh: 我又不是藥頭, en: I'm not a junkie}
+  - {zh: 宴會是……, en: "Banquet is..."}
+  - {zh: 聽聽她的委託。, en: Listen to the request.}
+  - {zh: 彈鋼琴, en: Playing the piano}
+  - {zh: 我接受, en: I accept}
+  next: {order: 99}
+  source: quests_dungeons_200.txt:582

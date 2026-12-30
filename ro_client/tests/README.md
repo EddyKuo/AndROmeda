@@ -25,6 +25,8 @@
 | --- | --- |
 | `mount_body_test.cpp` | 騎乘、換裝、全職業坐騎時用哪個身體 |
 | `doll_look_test.cpp` | 以物品編號送來的盾牌外觀；缺少的部位只記一次 log |
+| `companion_follow_test.cpp` | 鷹與狼：依職業挑圖、跟隨、停在名字上方、閃電衝擊的俯衝 |
+| `damage_number_test.cpp` | 傷害數字：動作、透明度、方向，普攻、暴擊、連擊、左手各跳哪些數字 |
 | `render_gaps_test.cpp` | 武器外觀、手推車跟隨、特效列的前後順序與重播 |
 | `invisible_units_test.cpp` | 傳點、隱藏 NPC 不畫身體 |
 | `unit_model_test.cpp` | GR2 模型的座標軸、轉向、依貼圖分組 |

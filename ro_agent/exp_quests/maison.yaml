@@ -1,0 +1,166 @@
+# 霸肋門德大宅的每日任務，EP17.2 的劇情做到一半就接得到。一天一次。
+# 數字讀自 npc/re/quests/quests_17_2.txt 和 db/re/quest_db.yml。腳本不看等級的，level 寫這一章的 130。
+# until 是自己定的：那些怪是 137 到 146 級，任務給的經驗在 185 以前都比在原地打怪划算（推論，做不做由程式再算）。
+# 後面幾筆要先做完各自的支線。沒有列的：鍋爐的 17376 要自動人偶破碎零件（1000231），這個伺服器沒有怪會掉；
+# 水上花園（16431、16433、16435）和斯威蒂（18022、18024）要進記憶迷宮。
+family: maison
+name: 霸肋門德大宅的委託：
+script: npc/re/quests/quests_17_2.txt
+way_min: 6
+town: ba_maison
+after: 賢者遺跡 故障的中繼器
+each:
+# 掃地機器人Ω會在 16–31、311–332 之間走動，被點到先自言自語 5 秒才開口。第一次先答應幫忙（5892），再說一次才接得到。
+# 一次給三個任務，各打一種，三個都打完才能交。
+- map: ba_pw01
+  npc: [ba_in01, 24, 322]
+  roams: 11
+  wait_s: 8
+  level: 130
+  until: 185
+  quest: [5897, 5898, 5899]
+  again: 5900
+  at_once: true
+  counts: {5897: {20688: 44}, 5898: {20689: 44}, 5899: {20690: 44}}
+  exp: [5197368, 3500000]
+  answers:
+  - {zh: 好，我來幫你。, en: "Okay. I'll help you."}
+  - {zh: '[每日] 第1發電廠清掃', en: '[Daily] 1st Power Plant Cleaning', made: ['[Daily] ', 1st Power Plant Cleaning]}
+  - {zh: 我來幫忙。, en: "I'll help."}
+- map: ba_pw02
+  npc: [ba_in01, 24, 322]
+  roams: 11
+  wait_s: 8
+  level: 130
+  until: 185
+  quest: [5893, 5894, 5895]
+  again: 5896
+  at_once: true
+  counts: {5893: {20685: 44}, 5894: {20686: 44}, 5895: {20687: 44}}
+  exp: [5065368, 3500000]
+  answers:
+  - {zh: 好，我來幫你。, en: "Okay. I'll help you."}
+  - {zh: '[每日] 污水處理廠清掃', en: '[Daily] Sewage Plant Cleaning', made: ['[Daily] ', Sewage Plant Cleaning]}
+  - {zh: 我來幫忙。, en: "I'll help."}
+# 歐羅巴，Base 180。第一次（3390）給 11,560,465／9,728,632，之後每天（3392）是下面的數字。
+# 第一次先吃掉她面前的洋芋片（3389），再說一次才接得到。洋芋片平常就會掉，不用先接任務。
+- map: ba_pw03
+  npc: [ba_maison, 79, 278]
+  level: 180
+  quest: [3390, 3392]
+  again: 3391
+  count: 0
+  items:
+  - {item: 1000225, count: 10, from: [{monster: 20692, map: ba_pw03, amount: 80, chance_pct: 20}]}
+  exp: [6236863, 4365714]
+  answers:
+  - {zh: 吃掉。, en: Eat it.}
+  - {zh: 接受。, en: Accept.}
+# 大宅管理者 α。通訊晶片只有接了任務才會掉（quest_db 的 Drops，50%）。
+- map: ba_maison
+  npc: [ba_maison, 74, 150]
+  level: 130
+  quest: 17340
+  again: 17341
+  count: 0
+  items:
+  - {item: 1000232, count: 10, from: [{monster: 20630, map: ba_maison, amount: 15, chance_pct: 50}]}
+  exp: [949720, 664800]
+  answers:
+  - {zh: "我可以幫忙嗎？", en: "Can I help?"}
+  - {zh: 是。, en: "Yes."}
+# 科頓要先和旁邊的露伊娜說兩次話（8586）。每次隨便挑一種顏色。
+- map: ba_lost
+  npc: [ba_maison, 306, 206]
+  after: 賢者遺跡 失落的山谷飼養場
+  level: 150
+  quest: [8590, 8591, 8592, 8593, 8594]
+  again: 8595
+  counts: {8590: {20649: 20}, 8591: {20650: 20}, 8592: {20651: 20}, 8593: {20652: 20}, 8594: {20653: 20}}
+  exp: [1800000, 1320000]
+  answers:
+  - {zh: 接受委託。, en: Accept Request.}
+# 圖書館的登記台，先做完圖書館的支線。
+- map: ba_lib
+  npc: [ba_lib, 157, 19]
+  town: ba_lib
+  after: 賢者遺跡 安靜的圖書館
+  level: 130
+  until: 170
+  quest: 11634
+  again: 11635
+  count: {20683: 20}
+  exp: [910040, 637040]
+  answers:
+  - {zh: 'Ultimate Bookworm [130]', en: 'Ultimate Bookworm [130]', made: [Ultimate Bookworm, ' [130]']}
+  - {zh: 收下, en: Accept}
+- map: ba_lib
+  npc: [ba_lib, 157, 19]
+  town: ba_lib
+  after: 賢者遺跡 安靜的圖書館
+  level: 130
+  until: 170
+  quest: 11636
+  again: 11637
+  count: {20684: 20}
+  exp: [934000, 653800]
+  answers:
+  - {zh: 'Ultimate Book [130]', en: 'Ultimate Book [130]', made: [Ultimate Book, ' [130]']}
+  - {zh: 收下, en: Accept}
+- map: ba_maison
+  npc: [ba_maison, 70, 145]
+  after: 賢者遺跡 安靜的圖書館
+  level: 130
+  until: 160
+  quest: 11638
+  again: 11639
+  count: {20679: 20}
+  exp: [500000, 300000]
+  answers:
+  - {zh: 接受。, en: Accept.}
+# 大浴池的清潔人偶。第一次是聊完天直接給任務。
+- map: ba_bath
+  npc: [ba_bath, 288, 68]
+  town: ba_bath
+  way_min: 10
+  well_pct: 50
+  after: 賢者遺跡 大浴池的鬼
+  level: 130
+  until: 165
+  quest: 17379
+  again: 17380
+  count: {20646: 15, 20644: 15}
+  exp: [722940, 506070]
+  answers:
+  - {zh: 我很樂意。, en: I'd be happy to.}
+  - {zh: 消滅魚群, en: Fish extermination}
+  - {zh: 好的。, en: All right.}
+# 倉庫的唧啾，地上一種、地下一種。
+- map: ba_2whs01
+  npc: [ba_2whs01, 150, 51]
+  town: ba_2whs01
+  after: 賢者遺跡 地下倉庫的頭
+  level: 160
+  quest: 17359
+  again: 17360
+  count: {20682: 20}
+  # 他就站在要打的怪中間，不邊打邊走就走不回去。
+  well_pct: 50
+  exp: [4431108, 3101780]
+  answers:
+  - {zh: 倉庫清掃, en: Warehouse Clearance}
+  - {zh: 倉庫清掃 - 已完成, en: Warehouse Clearance - Completed, made: [Warehouse Clearance, ' - Completed']}
+  - {zh: 我知道了。, en: I got it.}
+- map: ba_2whs02
+  npc: [ba_2whs01, 150, 51]
+  town: ba_2whs01
+  after: 賢者遺跡 地下倉庫的頭
+  level: 170
+  quest: 17361
+  again: 17362
+  count: {20637: 20}
+  exp: [5974540, 4182156]
+  answers:
+  - {zh: 地下室清掃, en: Basement Clearance}
+  - {zh: 地下室清掃 - 已完成, en: Basement Clearance - Completed, made: [Basement Clearance, ' - Completed']}
+  - {zh: 我知道了。, en: I got it.}

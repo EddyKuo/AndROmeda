@@ -17,7 +17,7 @@
 // - Item, mob and mapflag values are not checked against the item/mob databases
 //   (the scripting module only sees the Game API); a shop counts when its item list
 //   has the right syntax, a monster line when its syntax and placement are valid.
-// - The OnTouch area, sprite and state suffix (script(...)) are read but not used.
+// - The OnTouch area, sprite and state suffix (script(...)) are read later, from w4 and w2 (NpcPlacements).
 using System.Text;
 
 namespace RoServer.Scripting.Rathena;

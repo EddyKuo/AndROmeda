@@ -1,0 +1,132 @@
+# 死寂良龜村（tur_d03_i）和淒涼舊良宮（tur_d04_i）的劇情，Base 150 起：騎士埃瓦爾請人去找失蹤的考古學家伊爾分。
+# 埃瓦爾就是 rules/gates.py 那個關卡的守門人，第一次讓他送過去時就會給 16096。
+# 做完會留下 16105（隔天凌晨 4 點才到期），到期後三個人才給每日任務。
+chapter: 死寂良龜村
+name: 失蹤的考古學家伊爾分
+levels: [150, 275]
+script: npc/re/quests/quests_illusion_dungeons.txt
+quest_ids: [16096, 16097, 16098, 16099, 16100, 16101, 16102, 16103, 16104, 16116, 16117]
+never_sell: [25315, 7564]
+exp: [2880000, 1920000]
+reward: [{item: 25271, count: 5}]
+done: {quest: 16105}
+opens: [死寂良龜村三個每日任務]
+steps:
+- when: {quest: 16117}
+  do: talk  # 有演出，伊爾分會站在旁邊一起說
+  npc: &girl {name: 少女, map: tur_d03_i, x: 139, y: 186}
+  nearest_town: tur_d03_i
+  needs_room: {slots: 1}
+  answers:
+  - {zh: 一直孤零零的，辛苦你了。, en: "It's been hard on you being alone."}
+  - {zh: 我不會丟下你一個人的。, en: "I won't leave you alone."}
+  - {zh: 別擔心，我會的。, en: "Don't worry. I will."}
+  next: {quest: 16105}
+  source: quests_illusion_dungeons.txt:6027-6189
+- when: {quest: 16116}
+  do: talk
+  npc: *girl
+  nearest_town: tur_d03_i
+  next: {quest: 16117}
+  source: quests_illusion_dungeons.txt:5966-6025
+- when: {quest: 16104}
+  do: talk
+  npc: *girl
+  nearest_town: tur_d03_i
+  answers:
+  - {zh: 別再說了。, en: Stop saying that.}
+  next: {quest: 16116}
+  source: quests_illusion_dungeons.txt:5885-5964
+- when: {quest: 16103}
+  do: talk  # 說完有一場鬧鬼的演出
+  npc: &woman {name: 沒力氣的女孩, map: tur_d04_i, x: 96, y: 112}
+  nearest_town: tur_d04_i
+  fight_back: true  # 對話要半分鐘，身邊有怪就會倒在那裡
+  well_pct: 80
+  next: {quest: 16104}
+  source: quests_illusion_dungeons.txt:6667-6816
+- when: {quest_any: [16101, 16102], hunted: true, has: {7564: 10}}
+  do: talk  # 走到 15 格內才現身
+  npc: &leiphen {name: 考古學家 伊爾分, map: tur_d04_i, x: 26, y: 167, comes_out: [26, 167]}
+  nearest_town: tur_d04_i
+  fight_back: true
+  next: {quest: 16103}
+  source: quests_illusion_dungeons.txt:7097-7166
+# 腐爛的肉四種龜都掉 28%，打完 40 隻通常就夠了，不夠再多打幾隻。
+- when: {quest_any: [16101, 16102], hunted: true}
+  do: gather
+  items:
+  - item: 7564
+    count: 10
+    from:
+    - {monster: 3800, map: tur_d04_i, chance_pct: 28}
+    - {monster: 3801, map: tur_d04_i, chance_pct: 28}
+    - {monster: 3802, map: tur_d04_i, chance_pct: 28}
+    - {monster: 3803, map: tur_d04_i, chance_pct: 28}
+- when: {quest_any: [16101, 16102]}
+  do: gather
+  items:
+  - {kill: 3800, quest: 16101, count: 10, from: [{map: tur_d04_i}]}
+  - {kill: 3802, quest: 16101, count: 10, from: [{map: tur_d04_i}]}
+  - {kill: 3801, quest: 16102, count: 10, from: [{map: tur_d04_i}]}
+  - {kill: 3803, quest: 16102, count: 10, from: [{map: tur_d04_i}]}
+- when: {quest: 16100}
+  do: talk
+  npc: *leiphen
+  nearest_town: tur_d04_i
+  fight_back: true
+  answers:
+  - {zh: 你要什麼魔物？, en: What kind of monster do you want?}
+  next: {quest: 16101, with: [16102]}
+  source: quests_illusion_dungeons.txt:7012-7095
+# 三個人要照這個順序找，後面的人在輪到他之前只會自言自語。每說完一個就少一個任務。
+- when: {quest: 16097}
+  do: talk
+  npc: {name: 著急的男子, map: tur_d03_i, x: 80, y: 180}
+  nearest_town: tur_d03_i
+  fight_back: true
+  answers:
+  - {zh: 你在找你的寶貝嗎？, en: Are you looking for your baby?}
+  next: {quest: 16098, with: [16099]}
+  source: quests_illusion_dungeons.txt:6324-6358
+- when: {quest: 16098}
+  do: talk
+  npc: {name: 敏感的軍人, map: tur_d03_i, x: 235, y: 187}
+  nearest_town: tur_d03_i
+  fight_back: true
+  answers:
+  - {zh: 你看過這個人嗎？, en: Have you seen this person?}
+  next: {quest: 16099}
+  source: quests_illusion_dungeons.txt:6400-6438
+- when: {quest: 16099}
+  do: talk
+  npc: *woman
+  nearest_town: tur_d04_i
+  fight_back: true
+  well_pct: 80
+  answers:
+  - {zh: 有什麼我能幫忙的嗎？, en: How can I help you?}
+  - {zh: 所以你想要什麼……, en: So what do you want...}
+  next: {quest: 16100}
+  source: quests_illusion_dungeons.txt:6634-6665
+- when: {quest: 16096}
+  do: talk
+  npc: *girl
+  nearest_town: tur_d03_i
+  answers:
+  - {zh: 我就是來找他的。, en: I am here to find him.}
+  - {zh: 好，但我有些問題。, en: "Ok, but I have some questions."}
+  next: {quest: 16097, with: [16098, 16099]}
+  source: quests_illusion_dungeons.txt:5809-5854
+- when: {no_quest: true}
+  do: talk
+  npc: {name: 騎士 埃瓦爾, map: alberta, x: 211, y: 28}
+  nearest_town: alberta
+  answers:
+  - {zh: 發生什麼事了？, en: "What's going on?"}
+  - {zh: 你朋友遇上麻煩了嗎？, en: "Is your friend in trouble?"}
+  - {zh: 請告訴我你朋友長什麼樣子。, en: Please tell me your friend looks like.}
+  - {zh: 把碎片給我，我看看。, en: Show me the piece. Let me take a look.}
+  gives: [{item: 25315, count: 1}]
+  next: {quest: 16096}
+  source: quests_illusion_dungeons.txt:5515-5626

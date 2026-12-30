@@ -1,0 +1,35 @@
+# 深淵海底洞穴上層樓（iz_d04_i）的劇情後半：收集 10 個深淵精華，讓傑瑞孟把希魯德帶回岸上。
+# 精華是那張地圖每種怪 2.5%，平均要打 400 隻，每隻本身也有 3 萬經驗。身上有剩的就不用打。
+# 做完傑瑞孟才給每日任務（../exp_quests/abyss.yaml）。
+chapter: 深淵海底洞穴
+name: 帶希魯德回岸上
+after: 失蹤的釣客希魯德
+levels: [140, 275]
+script: npc/re/quests/quests_illusion_dungeons.txt
+quest_ids: [3412]
+exp: [4441860, 3109150]
+reward: [{item: 25271, count: 2}]
+opens: [深淵海底洞穴上層樓兩個每日任務]
+finished:
+- {zh: 研究進行得很順利, en: research is going well}
+steps:
+- when: {quest: 3412, has: {25899: 10}}
+  do: talk  # 說完被送到依斯魯得
+  npc: {name: 傑瑞孟, map: iz_d04_i, x: 127, y: 228}
+  nearest_town: iz_d04_i
+  needs_room: {slots: 1}
+  answers:
+  - {zh: 回到岸上, en: Go ashore}
+  next: {order: 99, map: izlude}
+  source: quests_illusion_dungeons.txt:9454-9501
+- when: {quest: 3412}
+  do: gather
+  items:
+  - item: 25899
+    count: 10
+    from:
+    - {monster: 20801, map: iz_d04_i, chance_pct: 2.5}
+    - {monster: 20802, map: iz_d04_i, chance_pct: 2.5}
+    - {monster: 20803, map: iz_d04_i, chance_pct: 2.5}
+    - {monster: 20804, map: iz_d04_i, chance_pct: 2.5}
+    - {monster: 20805, map: iz_d04_i, chance_pct: 2.5}

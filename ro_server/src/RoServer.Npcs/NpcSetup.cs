@@ -269,7 +269,7 @@ public sealed class NpcSetup
         {
             Subtype = pl.Kind switch { NpcPlacementKind.Warp => NpcSubtype.Warp, NpcPlacementKind.Shop => NpcSubtype.Shop, _ => NpcSubtype.Script },
             Map = pl.Map, X = pl.X, Y = pl.Y, Dir = pl.Dir, Name = pl.Name, ExName = pl.ExName, Class = cls.Value,
-            TouchXs = pl.Xs, TouchYs = pl.Ys,
+            TouchXs = pl.Xs, TouchYs = pl.Ys, State = pl.State,
             WarpMap = pl.WarpMap, WarpX = pl.WarpX, WarpY = pl.WarpY, TriggerOnHidden = pl.TriggerOnHidden,
             Shop = shop, Discount = pl.Discount,
             ShopType = pl.ShopType switch { "cashshop" => NpcShopType.CashShop, "marketshop" => NpcShopType.MarketShop, _ => NpcShopType.Shop },

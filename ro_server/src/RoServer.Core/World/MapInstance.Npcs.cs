@@ -76,6 +76,7 @@ public sealed partial class MapInstance
         if (npc.Map is not null) return; // placed already
         if (!Cells.InBounds(npc.X, npc.Y)) return; // npc_parse_*: out of bounds, not added
         npc.Mobs = Data?.Mobs;
+        npc.Jobs = Data?.Jobs;
         AddInOrder(_npcs, ref _npcNumWarp, ref _npcNumArea, npc);
         if (npc.Visible && !npc.IsInvisible) Add(npc); // map_addblock + clif_spawn
         else
@@ -108,6 +109,7 @@ public sealed partial class MapInstance
     {
         Actor.CheckAccess();
         nd.Mobs = Data?.Mobs;
+        nd.Jobs = Data?.Jobs;
         AddInOrder(_npcs, ref _npcNumWarp, ref _npcNumArea, nd);
         AddUnshown(nd);
     }

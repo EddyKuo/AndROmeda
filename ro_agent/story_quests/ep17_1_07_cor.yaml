@@ -1,0 +1,53 @@
+# 柯爾不能直接傳送，從歐斯（sp_os）260,363 走過去。
+# 好幾個人說話時會停很久，旁邊的人輪流說。
+name: 虛幻浮現 柯爾的研究員
+chapter: EP17.1 虛幻浮現
+levels: [130, 275]
+script: npc/re/quests/quests_17_1.txt
+quest_ids: [17015, 17016, 17017, 17018, 17019, 16353, 16354]
+after: 虛幻浮現 狄恩的照片
+exp: [300000, 300000]
+done: {quest: 16354}
+steps:
+- when: {quest: 17015}
+  do: talk
+  npc: {name: 卡亞托斯, map: sp_cor, x: 165, y: 79}
+  nearest_town: sp_os
+  page_s: 60
+  next: {quest: 17016}
+  source: "quests_17_1.txt:4816-5034"
+- when: {quest: 17016}
+  do: talk
+  npc: {name: 泰斯, map: sp_cor, x: 166, y: 81}
+  nearest_town: sp_os
+  page_s: 60
+  next: {quest: 17017}
+  source: "quests_17_1.txt:5036-5315"
+- when: {quest: 17017}
+  do: talk
+  npc: {name: 泰斯, map: sp_cor, x: 122, y: 141}
+  nearest_town: sp_os
+  page_s: 60
+  next: {quest: 17018}
+  source: "quests_17_1.txt:5472-5645"
+- when: {quest: 17018}
+  do: talk
+  npc: {name: 亞斯, map: sp_cor, x: 135, y: 147}
+  nearest_town: sp_os
+  page_s: 60
+  next: {quest: 17019}
+  source: "quests_17_1.txt:5789-6115"
+- when: {quest: 17019}
+  do: talk
+  npc: {name: 埃琳娜 博克巴, map: sp_cor, x: 110, y: 130}
+  nearest_town: sp_os
+  page_s: 60
+  next: {quest: 16353}
+  source: "quests_17_1.txt:6152-6217"
+- when: {quest: 16353}
+  do: talk
+  npc: {name: 埃琳娜 博克巴, map: sp_cor, x: 180, y: 169}
+  nearest_town: sp_os
+  page_s: 60
+  next: {quest: 16354}
+  source: "quests_17_1.txt:6220-6490"

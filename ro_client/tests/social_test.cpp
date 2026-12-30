@@ -58,6 +58,11 @@ int main() {
     check(emblem_version("HTTP/1.0 200 OK\r\n\r\n{\"Type\":1,\"version\":12}") == 12u, "emblem answer");
     check(!emblem_version("HTTP/1.0 400 Bad\r\n\r\n{\"Type\":2}"), "emblem refused");
 
+    // Leaving a party in an instance is refused with the packet that tells of somebody who left.
+    check(party_exit("Tester", 0).gone && party_exit("Tester", 0).line == "Tester 離開隊伍", "left the party");
+    check(party_exit("Tester", 1).gone && party_exit("Tester", 1).line == "Tester 被踢出隊伍", "expelled");
+    check(!party_exit("Tester", 2).gone && !party_exit("Tester", 3).gone, "a refusal changes nothing");
+
     // Handling.
     PartyState party;
     party.members[2000000].info.account_id = 2000000;

@@ -1,0 +1,67 @@
+# 替比利看看守護精靈之塔裡的三個冒險家，每天一次（凌晨 4 點重來），30 萬／30 萬經驗和 1 個史波浪壯麗硬幣。塔裡的怪不用打。
+# 羅希和銀青各有三個位置，說過話就換到下一個，走過去自己會開口。
+chapter: 埃克拉珠
+kind: daily
+name: 塔裡的三個冒險家
+after: 比利的花田和冒險家
+levels: [120, 275]
+again: 13060
+script: npc/re/quests/quests_eclage.txt
+quest_ids: [13055, 13056, 13057, 13058]
+exp: [300000, 300000]
+reward: [{item: 6081, count: 1}]
+steps:
+- when: {quest: 13058}
+  do: talk
+  fight_back: true
+  npc: {name: 紐奧茲, map: ecl_tdun03, x: 68, y: 80}
+  nearest_town: ecl_tdun03
+  answers:
+  - {zh: 我來看看你是不是還活著。, en: "I'm here to see if you're still alive."}
+  next: {quest_done: 13058}
+  source: quests_eclage.txt:11504-11564
+- when: {quest: 13056}
+  do: talk
+  fight_back: true
+  in_turn: true
+  retry: 6
+  npc: {name: 羅希, map: ecl_tdun02, x: 99, y: 63, touch: true}
+  also:
+  - {name: 羅希, map: ecl_tdun02, x: 84, y: 21, touch: true}
+  - {name: 羅希, map: ecl_tdun02, x: 22, y: 36, touch: true}
+  nearest_town: ecl_tdun02
+  next: {quest_done: 13056}
+  source: quests_eclage.txt:11371-11426
+- when: {quest: 13057}
+  do: talk
+  fight_back: true
+  in_turn: true
+  retry: 6
+  npc: {name: 銀青, map: ecl_tdun01, x: 11, y: 62, touch: true}
+  also:
+  - {name: 銀青, map: ecl_tdun01, x: 51, y: 103, touch: true}
+  - {name: 銀青, map: ecl_tdun01, x: 98, y: 47, touch: true}
+  nearest_town: ecl_tdun01
+  next: {quest_done: 13057}
+  source: quests_eclage.txt:11428-11500
+- when: {quest: 13055}
+  do: talk
+  fight_back: true
+  npc: &fili {name: 比利, map: ecl_fild01, x: 190, y: 93}
+  nearest_town: ecl_fild01
+  needs_room: &room {slots: 1, weight: 10}
+  answers: &three
+  - {zh: 關心冒險家的狀況, en: Asking after adventurers}
+  - {zh: 當然，我也是冒險家！, en: "Sure, I'm an adventurer, too!"}
+  next: {quest: 13060}
+  source: quests_eclage.txt:11008-11023
+- when: {no_quest: true}
+  do: talk
+  fight_back: true
+  retry: 3
+  npc: *fili
+  nearest_town: ecl_fild01
+  needs_room: *room
+  answers: *three
+  next: {quest: 13055}
+  source: quests_eclage.txt:11000-11046

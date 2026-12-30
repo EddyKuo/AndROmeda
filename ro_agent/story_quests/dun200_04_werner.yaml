@@ -1,0 +1,40 @@
+# 安斯利亞要人去廢棄研究所一樓找維爾納留下的東西，五個地方隨便一個就好，被別人拿走的 5 分鐘後再出現。每天一次（清晨四點換日）。
+# 打怪的委託在 exp_quests/amicitia.yaml。
+name: 廢棄研究所 維爾納的痕跡
+chapter: "200 級地城的雜事"
+levels: [215, 275]
+script: npc/re/quests/quests_dungeons_200.txt
+kind: daily
+again: 16534
+quest_ids: [16535, 16545]
+exp: [17000000, 12000000]
+steps:
+- when: {no_quest: true}
+  do: talk
+  npc: {map: pub_cat, x: 86, y: 33}
+  nearest_town: einbroch
+  answers:
+  - {zh: 先聽聽是怎麼回事……, en: "Listen to what's going on..."}
+  - {zh: 幫助, en: Help}
+  - {zh: 我一個人比較自在, en: I'm comfortable alone}
+  - {zh: 維爾納的痕跡, en: Traces of Werner}
+  - {zh: 我去, en: I will go}
+  next: {quest: 16535}
+  source: quests_dungeons_200.txt:1335
+- when: {quest: 16535}
+  do: talk
+  npc: {map: amicitia1, x: 57, y: 242}
+  nearest_town: amicitia1
+  in_turn: true
+  retry: 9
+  also: [{map: amicitia1, x: 152, y: 159}, {map: amicitia1, x: 262, y: 139}, {map: amicitia1, x: 36, y: 106}, {map: amicitia1, x: 244, y: 49}]
+  next: {quest: 16545}
+  source: quests_dungeons_200.txt:1704
+- when: {quest: 16545}
+  do: talk
+  npc: {map: pub_cat, x: 86, y: 33}
+  nearest_town: einbroch
+  answers:
+  - {zh: 維爾納的痕跡, en: Traces of Werner}
+  next: {order: 99}
+  source: quests_dungeons_200.txt:1335

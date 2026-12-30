@@ -1,0 +1,71 @@
+# 每天送一次花圈給狄瓦泰，20 萬／20 萬經驗和 1 個平安符(小)。三種花各 3 朵，掉率 10%，要打幾十隻，做的時候順便有打怪的經驗。
+chapter: 馬來港
+kind: daily
+name: 狄瓦泰的花圈
+after: 渡船上的亡靈
+levels: [100, 275]
+again: 7401
+script: npc/re/quests/quests_malaya.txt
+quest_ids: [7402, 7403]
+exp: [200000, 200000]
+never_sell: [6506, 6509, 6510, 6511]
+reward: [{item: 6497, count: 1}]
+steps:
+- when: {quest: 7403}
+  do: talk
+  npc: &pedro {map: malaya, x: 326, y: 68}
+  nearest_town: malaya
+  needs_room: &room {slots: 1, weight: 100}
+  answers:
+  - {zh: 關於搭乘渡船, en: About the Ferry Ride}
+  gives: [{item: 6497, count: 1}]
+  next: {quest: 7401}
+  source: quests_malaya.txt:2430-2448
+- when: {quest: 7402, has: {6506: 1}}
+  do: talk
+  npc: {map: ma_in01, x: 125, y: 107, touch: true}
+  nearest_town: malaya
+  answers:
+  - {zh: 給她花束。, en: Give the Bouquet.}
+  takes: [{item: 6506, count: 1}]
+  next: {quest: 7403}
+  source: quests_malaya.txt:2674-2721
+- when: {quest: 7402, has: {6509: 3, 6510: 3, 6511: 3}}
+  do: talk
+  npc: {map: malaya, x: 185, y: 358}
+  nearest_town: malaya
+  needs_room: *room
+  answers:
+  - {zh: 祝福花朵……, en: Bless flowers...}
+  takes: [{item: 6509, count: 3}, {item: 6510, count: 3}, {item: 6511, count: 3}]
+  gives: [{item: 6506, count: 1}]
+  next: {has: {6506: 1}}
+  source: quests_malaya.txt:492-526
+- when: {quest: 7402}
+  do: gather
+  items:
+  - item: 6509  # 神秘花朵
+    count: 3
+    from:
+    - {monster: 2312, map: ma_fild02, amount: 41, chance_pct: 10}
+    - {monster: 2315, map: ma_fild02, amount: 34, chance_pct: 10}
+  - item: 6510  # 典雅花朵
+    count: 3
+    from:
+    - {monster: 2312, map: ma_fild02, amount: 41, chance_pct: 10}
+  - item: 6511  # 美麗花朵
+    count: 3
+    from:
+    - {monster: 2312, map: ma_fild02, amount: 41, chance_pct: 10}
+    - {monster: 2309, map: ma_fild02, amount: 54, chance_pct: 10}
+    - {monster: 2310, map: ma_fild02, amount: 34, chance_pct: 10}
+- when: {no_quest: true}
+  do: talk
+  npc: *pedro
+  nearest_town: malaya
+  needs_room: *room
+  answers:
+  - {zh: 關於搭乘渡船, en: About the Ferry Ride}
+  - {zh: 要不要獻花呢？, en: "How about a Floral Tribute?"}
+  next: {quest: 7402}
+  source: quests_malaya.txt:2454-2476

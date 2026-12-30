@@ -165,7 +165,8 @@ def _danger(s: Situation) -> tuple[str, SourceRef | None, bool] | None:
     # Beside the boss of a quest escape.from_the_crowd_around_the_foe says when there are too many. Seen live: a stalker
     # had taken a quarter off a shadow in ten seconds, with 91 % of the HP and 63 of the best potions left, flew from
     # the sixth turtle, and went home from the search for it.
-    beside_the_foe = s.foe_is_here and not is_critical(s) and not nothing_to_drink(s)
+    at_it = s.foe_is_here or close_up.holds_on(s)
+    beside_the_foe = at_it and not is_critical(s) and not nothing_to_drink(s)
     if auto.enabled and attackers:
         weight = sum(m.weight for m in attackers)
         crowded = auto.min_threat_weight is not None and weight >= auto.min_threat_weight and not beside_the_foe

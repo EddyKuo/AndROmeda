@@ -1,0 +1,47 @@
+# 《布里刊月刊》三位記者的每日任務，先替主編凱羅切把三個人都找到（story_quests 的「布里刊月刊的失蹤記者」）才接得到。
+# 第一位和第三位在實驗洞（verus01），第二位在研究洞（verus02），都站在怪堆裡。冷卻時間過了直接再說一次就能接，不用先說一次消掉。
+# 數字讀自 npc/re/quests/quests_15_2.txt 和 db/re/quest_db.yml。
+family: brigan
+name: 布里刊月刊的委託：
+script: npc/re/quests/quests_15_2.txt
+way_min: 4
+after: 布里刊月刊的失蹤記者
+answers:
+- {zh: 有什麼需要幫忙的嗎？, en: "Is there anything to help with?"}
+each:
+- map: verus01
+  at: [172, 146]
+  level: 140
+  until: 180
+  quest: 13200
+  again: 13201
+  count: {3247: 30}
+  exp: [1000000, 500000]
+  answers:
+  - {zh: 幫助菜鳥記者特拉普, en: "Help Rookie reporter Trapp"}
+- map: verus02
+  at: [134, 169]
+  level: 140
+  until: 185
+  quest: 13202
+  again: 13203
+  count: {3248: 30}
+  exp: [1000000, 500000]
+  answers:
+  - {zh: 幫助攝影記者珊妮金, en: "Help Photo Journalist Sunny Kim"}
+- map: verus02
+  npc: [verus01, 41, 103]
+  level: 140
+  until: 185
+  quest: 13204
+  again: 13205
+  count: 0
+  items:
+  - item: 11597                                    # 嗜鐵蟲
+    count: 30
+    from:
+    - {monster: 3248, map: verus02, chance_pct: 15}
+    - {monster: 3249, map: verus02, chance_pct: 15}
+  exp: [1000000, 500000]
+  answers:
+  - {zh: 幫助生存記者格立斯, en: "Help survival reporter Grylls"}

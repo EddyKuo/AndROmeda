@@ -14,7 +14,7 @@ from ro_agent.behavior.town.drinker import prices as prices
 from ro_agent.behavior.town.state import count
 from ro_agent.rules.bag import FLY_WING, NO_REGEN_PCT, WING_ZENY
 from ro_agent.rules.boost_table import SYRUP
-from ro_agent.rules.potions import ENOUGH, FOUND, KINDS, Drinker, choose, is_feeble
+from ro_agent.rules.potions import FOUND, KINDS, Drinker, choose, is_feeble
 from ro_agent.rules.worth_table import PAYS
 
 RECOVERY = 4  # SM_RECOVERY, 快速回復
@@ -25,8 +25,8 @@ LEFT_IN_A_HURRY = 0.5
 TRIAL_SHARE = 0.8
 # For a foe of some 200,000 HP. Seen live with every SP going into Backstab: a stalker drinks 10 white syrups and 9 blue
 # ones in the two minutes, a rogue 22 and 5 for little more than half of it, so 20 times the HP; the rest is for the way
-# there and a second try (``job_quests.boss_potions``). To go there with less than READY of it is no use.
-READY, FOE_ZENY_PCT = 0.65, 70
+# there and a second try (``job_quests.boss_potions``). To go there with less than ``boss_ready_pct`` of it
+# is no use.
 # The same once it has been struck: it costs two or three potions a visit, and the damage stays. Seen live: a stalker
 # with 43 white syrups and a shadow at 80 % was sent to earn the money for five more.
 AGAIN, AGAIN_SYRUPS = 0.3, 3
@@ -36,16 +36,6 @@ SPARE, ITS_DAMAGE_STAYS_MS = 1.5, 240_000
 # It is found by flying, with about 17 wings each time.
 FOE_LEAST_WINGS = 60
 FOE_LEAST_SYRUPS, SYRUP_ZENY = 6, 7_000
-# Not worth the way when all we can pay for heals less than this share of the whole HP.
-WORTH_IT = 0.5
-# So much may go into potions whatever share of the money it is: the cheap ones still beat minutes of sitting.
-SMALL_CHANGE = 500
-# Who only saves up for the next job buys like somebody who owns no more than this: many cheap ones, no dear ones.
-THRIFT = 10_000
-# So many times the whole HP is the least to set out with, also when the bag is rather heavy.
-LAST = 2.5
-# With the pace known: never less than this many times the whole HP, nor more than that.
-LEAST, MOST = 6, 60
 LONG_FIGHT = 40.0
 # So many times the whole HP go into the 310 seconds of the Rune Knights' first trial. Measured: a knight with armour
 # of 55 and a sword of 160 drank 22 times his HP in 248 seconds, and died when nothing was left.
@@ -58,14 +48,10 @@ WILD, WILD_LEAST, QUICK = 12.0, 6.0, 0.1
 A_FEW = 5
 # What a hunt brings, by its category.
 LOOT = ("material", "equipment", "card")
-# Of what the bag has room for potions get no less than this part while loot is what fills it: loot can be left lying.
-LEAST_PART = 0.5
-# The same on the easy ground where we earn the price of the next job. Seen live: a priest drank one potion in a quarter
-# of an hour there, carried 9,700 of them by weight, and went home every four minutes.
-SAVING_PART = 0.25
-# Above this share of HP a potion waits for one whose HP cost this much less, if that heals as much more as we lose
-# between two of them. Seen live: 32 syrups an hour at half of the HP, where 100 HP were lost now and then.
-CHEAP_ABOVE, CHEAPER, CHEAP_MARGIN, CHEAP_EACH_MS = 0.35, 1.5, 1.5, 800
+# Above a share of HP (``cheap_first_above_pct``) a potion waits for one whose HP cost this much less, if that heals as
+# much more as we lose between two of them. Seen live: 32 syrups an hour at half of the HP, where 100 HP were lost now
+# and then.
+CHEAPER, CHEAP_MARGIN, CHEAP_EACH_MS = 1.5, 1.5, 800
 
 
 def is_ours(s: Situation, item_id: int) -> bool:
@@ -77,6 +63,10 @@ def saved(s: Situation, item_id: int) -> bool:
     """A quest will ask for these herbs, or an alchemist makes potions of them, and no shop has them. In town also the
     potions that are for sale: making them takes SP, and the rule for that would drink the blue ones."""
     if item_id in brews.kept(s) or (s.memory.town.trip is not None and item_id in brews.for_the_shop(s)):
+        return True
+    # Seen live: of the six fruits of Yggdrasil that a story gives one by one, one was eaten on the way to the patient,
+    # and five are too few.
+    if item_id in progress.handed_over(s):
         return True
     if item_id not in FOUND:
         return False
@@ -103,7 +93,8 @@ def cheaper_will_do(s: Situation, item_id: int) -> int | None:
     """What is in the bag as well, heals for much less money, and faster than we are hurt now. Not when HP are really
     low, and not in a fight that counts."""
     who, hp = drinker(s), s.me.hp
-    if who is None or hp is None or item_id not in KINDS or item_id in FOUND or hp < CHEAP_ABOVE * who.max_hp:
+    above = s.profile.settings.items.potions.cheap_first_above_pct
+    if who is None or hp is None or item_id not in KINDS or item_id in FOUND or hp * 100 < above * who.max_hp:
         return None
     if s.memory.quest.foe is not None or s.config.encounter is not None or _long_fight(s):
         return None
@@ -142,10 +133,12 @@ def enough(s: Situation, who: Drinker) -> float:
         return LONG_FIGHT * who.max_hp
     if s.memory.quest.in_the_wild:
         return WILD * who.max_hp
+    rule = s.profile.settings.items.potions
     if (each := pace_of(s)) is None:
-        return ENOUGH * who.max_hp
-    wanted = each * s.config.town_service.hunt_min * pace.MARGIN + LAST * who.max_hp
-    return min(max(wanted, LEAST * who.max_hp), MOST * who.max_hp)
+        return rule.first_trip_hp_times * who.max_hp
+    wanted = each * s.config.town_service.hunt_min * pace.MARGIN + rule.spare_hp_times * who.max_hp
+    least, most = rule.carry_hp_times
+    return min(max(wanted, least * who.max_hp), most * who.max_hp)
 
 
 def _food(s: Situation, wanted: float) -> float:
@@ -184,7 +177,10 @@ def _share(s: Situation, have: Mapping[int, int]) -> int:
     loot = sum(i.amount * (i.unit_weight or 0) for i in s.frame.bag if not i.equipped and i.category in LOOT)
     others = max(0, s.me.weight - sum(KINDS[i].weight * amount for i, amount in have.items()) - loot)
     room = (NO_REGEN_PCT - 1) * (s.me.max_weight or 0) // 100 - others
-    least = SAVING_PART if progress.saving(s) else LEAST_PART
+    # Loot can be left lying. Less on the easy ground where we earn the price of the next job: seen live, a priest drank
+    # one potion in a quarter of an hour there, carried 9,700 of them by weight, and went home every four minutes.
+    usual, saving = s.profile.settings.items.potions.room_pct
+    least = (saving if progress.saving(s) else usual) / 100
     return min(most, round(max(0, room) * max(least, weight / (weight + gain))))
 
 
@@ -212,11 +208,13 @@ def pick(s: Situation, *, room: int, zeny: int) -> dict[int, int]:
         # And the gear for a trial goes before the potions for it. Seen live: a lord knight sold loot for 58,000 Zeny,
         # and 57,000 of it went for syrups while he hunted for a sword.
         put_by = progress.put_by(s) + s.memory.town.trial_gear
-        zeny = min(zeny, max(THRIFT, 0 if progress.saving(s) else zeny - put_by))
+        zeny = min(zeny, max(auto.saving_zeny, 0 if progress.saving(s) else zeny - put_by))
     # Only what the player keeps back (``zeny`` is without it) is not for the fight that the whole quest is about. For
     # a foe there are the syrups for SP to be paid as well.
-    share_pct = max(auto.zeny_pct, FOE_ZENY_PCT) if foe else 100 if _long_fight(s) else auto.zeny_pct
-    spend = max(zeny * share_pct // 100, min(zeny, SMALL_CHANGE))
+    share_pct = (
+        max(auto.zeny_pct, s.config.job_quests.boss_zeny_pct) if foe else 100 if _long_fight(s) else auto.zeny_pct
+    )
+    spend = max(zeny * share_pct // 100, min(zeny, auto.small_change_zeny))
     wanted = enough(s, who)
     wanted -= who.holds(in_cart(s)) + _food(s, wanted)
     # A fight that counts is not like the hunt.
@@ -266,7 +264,10 @@ def _quick(who: Drinker, kinds: Mapping[int, int]) -> dict[int, int]:
 
 def last_a_while(s: Situation, have: Mapping[int, int]) -> bool:
     who = drinker(s)
-    return who is None or who.holds(have) + _food(s, LAST * who.max_hp) >= LAST * who.max_hp
+    if who is None:
+        return True
+    least = s.profile.settings.items.potions.spare_hp_times * who.max_hp
+    return who.holds(have) + _food(s, least) >= least
 
 
 def worth_a_trip(s: Situation, zeny: int) -> bool:
@@ -274,7 +275,7 @@ def worth_a_trip(s: Situation, zeny: int) -> bool:
     if who is None:
         return False
     more = pick(s, room=(s.me.max_weight or 0), zeny=zeny)
-    least = WORTH_IT * who.max_hp
+    least = s.profile.settings.items.potions.worth_hp_pct / 100 * who.max_hp
     if s.profile.training is None:
         # Those that are gone again at once are not worth it: rather sit down now and then. With a route the next map is
         # an easier one instead (behavior.town.trip).
@@ -297,9 +298,10 @@ def missing_for_the_foe(s: Situation) -> int:
     if s.memory.quest.foe is None or not s.profile.settings.items.potions.enabled or who is None or not known:
         return 0
     again, seen = s.memory.quest.begun == s.memory.quest.foe, s.memory.quest.foe_left
-    share, blue = (AGAIN, AGAIN_SYRUPS) if again else (READY, FOE_LEAST_SYRUPS)
-    if again and seen is not None and s.now - seen[1] < ITS_DAMAGE_STAYS_MS and seen[0] * SPARE * READY < share:
-        share = seen[0] * SPARE * READY
+    ready = s.config.job_quests.boss_ready_pct / 100
+    share, blue = (AGAIN, AGAIN_SYRUPS) if again else (ready, FOE_LEAST_SYRUPS)
+    if again and seen is not None and s.now - seen[1] < ITS_DAMAGE_STAYS_MS and seen[0] * SPARE * ready < share:
+        share = seen[0] * SPARE * ready
         blue = round(AGAIN_SYRUPS * share / AGAIN)
     # Between two trips what lies in the storage is as good as ours, for the next one fetches it. Seen live: 31 syrups
     # of a stalker that went there while the money was earned were to be paid for once more.
@@ -317,7 +319,11 @@ def missing_for_the_foe(s: Situation) -> int:
     # 13,750 Zeny too little with the ones for the foe. It stood in the shop and changed settings 280 times.
     wings = max(0, min(FOE_LEAST_WINGS, s.config.job_quests.boss_wings) - count(s.frame.bag, FLY_WING))
     wings *= WING_ZENY[FLY_WING]
-    return syrups + wings + max(0, round(lacking * (each or min(drunk, default=0.0)) * 100 / FOE_ZENY_PCT))
+    return (
+        syrups
+        + wings
+        + max(0, round(lacking * (each or min(drunk, default=0.0)) * 100 / s.config.job_quests.boss_zeny_pct))
+    )
 
 
 def in_a_hurry(s: Situation) -> bool:

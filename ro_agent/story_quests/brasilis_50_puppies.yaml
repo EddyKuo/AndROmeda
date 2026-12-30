@@ -1,0 +1,41 @@
+# 「幫我找小狗」：巴西的安傑洛一天一次（清晨 4 點重算）請人到城外（bra_fild01）找 3 隻小狗，50,000 Base 經驗，不用打怪。
+# 另外當場回滿 HP、SP，並給 2 瓶白色藥水或 1 顆天地樹種子（10 次裡 6 次）。
+# 小狗有四群，每群三個位置，同時只有一個位置看得到；點過牠就跑到同一群的另一個位置。哪一群都算，所以只在城門附近的兩群找。
+name: 幫我找小狗
+chapter: 巴西
+kind: daily
+levels: [40, 125]
+script: npc/quests/quests_brasilis.txt
+quest_ids: [9030, 9031]
+again: 9032
+exp: [50000, 0]
+reward: []
+steps:
+- when: {quest: 9031}
+  do: talk
+  npc: {map: brasilis, x: 297, y: 307}
+  nearest_town: brasilis
+  needs_room: {slots: 2, weight: 40}
+  next: {no_quest: true}
+  source: quests_brasilis.txt:45-65
+- when: {quest: 9030}
+  do: talk
+  npc: {map: bra_fild01, x: 98, y: 96}
+  nearest_town: brasilis
+  in_turn: true
+  fight_back: true
+  retry: 40
+  also:
+  - {map: bra_fild01, x: 59, y: 116}
+  - {map: bra_fild01, x: 62, y: 142}
+  - {map: bra_fild01, x: 80, y: 163}
+  - {map: bra_fild01, x: 73, y: 210}
+  - {map: bra_fild01, x: 80, y: 210}
+  next: {quest: 9031}
+  source: quests_brasilis.txt:91-143
+- when: {no_quest: true}
+  do: talk
+  npc: {map: brasilis, x: 297, y: 307}
+  nearest_town: brasilis
+  next: {quest: 9030}
+  source: quests_brasilis.txt:66-75

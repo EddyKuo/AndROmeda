@@ -256,8 +256,112 @@ void ClientApp::collect_carts() {
         }
     }
     cart_carts.sweep();
+    collect_companions();
     std::ranges::sort(cart_draws, {}, &CartDraw::depth);
     carts_drawn = 0;
+}
+
+void ClientApp::collect_companions() {
+    using companion_follow::Kind;
+    const double now = scene_clock::now_ms();
+    const auto ground = [&](double x, double z) { return world.map->altitude.height_at(float(x), float(z)).value_or(0); };
+    const auto picture_of = [](const CartArt& art, const auto& frame) {
+        std::vector<ro::DrawCommand> commands;
+        for (const auto& layer : frame.layers) commands.push_back({0, layer, 0, 0});
+        const auto* sprite = &*art.sprite;
+        return ro::rasterize(commands, [&](std::uint32_t) -> const ro::Sprite* { return sprite; });
+    };
+    // The name and health bar of the last frame, over the head of someone whose falcon hangs there too.
+    const auto raise = [&](const Character& who, std::uint32_t id, int below) -> double {
+        const auto labels = label_stacks.find(id);
+        if (labels == label_stacks.end()) return 0;
+        const float feet = ground(who.x, who.z);
+        const auto screen_y = [&](float up, float eye_up) {
+            auto eye = transform(camera.view, {float(who.x), feet + up, float(who.z), 1});
+            eye[1] += eye_up;
+            const auto clip = transform(camera.projection, eye);
+            return clip[3] > 0 ? (1 - double(clip[1]) / clip[3]) * 0.5 * height : 0.0;
+        };
+        const float hangs = float(companion_follow::falcon_height);
+        return companion_follow::raise_above(screen_y(hangs, -float(below) * sprite_scale),
+                                             screen_y(0, float(labels->second.head) * sprite_scale) - labels->second.pixels,
+                                             screen_y(hangs, 0) - screen_y(hangs + 1, 0));
+    };
+    const auto art_of = [&](Kind kind, std::uint32_t job) -> const CompanionArt* {
+        for (const auto& [spr_path, act_path] : companion_follow::pictures(kind, job)) {
+            auto art = companion_art.find(act_path);
+            if (art == companion_art.end()) {
+                CompanionArt loaded;
+                const auto spr = files.read(spr_path), act = files.read(act_path);
+                if (spr && act) {
+                    try {
+                        loaded.sprite = ro::read_spr(*spr);
+                        loaded.animation = ro::read_act(*act);
+                        const auto& actions = loaded.animation->actions;
+                        for (std::size_t i = 0; i < std::min<std::size_t>(8, actions.size()); ++i) {
+                            for (const auto& frame : actions[i].frames) {
+                                const auto image = picture_of(loaded, frame);
+                                loaded.below = std::max(loaded.below, int(image.image.height) - int(image.origin_y));
+                            }
+                        }
+                    } catch (const std::exception& error) {
+                        std::cerr << "companion sprite " << act_path << ": " << error.what() << '\n';
+                        loaded = {};
+                    }
+                }
+                art = companion_art.emplace(act_path, std::move(loaded)).first;
+            }
+            if (art->second.sprite && art->second.animation && art->second.animation->actions.size() >= 8) return &art->second;
+        }
+        return nullptr;
+    };
+    const auto add = [&](const Character& who, std::uint32_t id, std::uint32_t job, std::uint32_t option) {
+        for (const Kind kind : {Kind::falcon, Kind::warg}) {
+            if (!companion_follow::out(kind, option)) continue;
+            const auto* art = art_of(kind, job);
+            if (!art) continue;
+            const auto& at = companions.update(id, kind, {who.x, who.z, who.direction % 8, who.dead(),
+                                                           kind == Kind::falcon ? raise(who, id, art->below) : 0}, now);
+            const auto& actions = art->animation->actions;
+            const std::size_t row = at.action * 8 + 7 < actions.size() ? at.action * 8 : 0;
+            const std::size_t action = row + (at.direction + camera.act_direction()) % 8;
+            const auto count = actions[action].frames.size();
+            if (!count) continue;
+            // As the pushcart's: an ACT counts in 24 ms.
+            const auto step = std::size_t((now - at.since_ms) / std::max(1.0, double(actions[action].interval) * 24.0));
+            const std::size_t frame = at.still                              ? 0
+                                      : at.action == companion_follow::dead ? std::min(step, count - 1)
+                                                                            : step % count;
+            const auto key = std::tuple{art, action, frame};
+            auto image = companion_frames.find(key);
+            if (image == companion_frames.end()) {
+                image = companion_frames.emplace(key, picture_of(*art, actions[action].frames[frame])).first;
+            }
+            const float x = float(at.x), z = float(at.z);
+            cart_draws.push_back(CartDraw{transform(camera.view, {x, ground(x, z), z, 1})[2], x, z, &image->second,
+                                          float(at.lift), companion_follow::shadow(kind, job),
+                                          kind == Kind::warg ? float(art->below) * sprite_scale : 0});
+        }
+    };
+    if (online) {
+        // Blitz Beat (online_skills.cpp): from where the falcon is to the feet of whom it hits.
+        for (const auto& [from, to] : online->falcon_dives) {
+            const Character* target = to == online->self() ? &hero : nullptr;
+            if (const auto it = online->actors().find(to); it != online->actors().end()) target = &it->second.motion;
+            const Character* owner = from == online->self() ? &hero : nullptr;
+            if (const auto it = online->actors().find(from); it != online->actors().end()) owner = &it->second.motion;
+            if (!target || !owner) continue;
+            companions.dive(from, target->x, target->z, ground(target->x, target->z) - ground(owner->x, owner->z));
+        }
+        online->falcon_dives.clear();
+        add(hero, online->self(), online->sheet().job, online->self_state.option);
+        for (const auto& [id, actor] : online->actors()) {
+            // The bits mean this for players only (rathena status.hpp).
+            if ((actor.info.option & hidden_options) || !online->is_player(id)) continue;
+            add(actor.motion, id, actor.info.look.job, actor.info.option);
+        }
+    }
+    companions.sweep();
 }
 
 void ClientApp::render_units() {
@@ -639,9 +743,19 @@ void ClientApp::draw_cart(float depth) {
     for (; carts_drawn < cart_draws.size() && cart_draws[carts_drawn].depth < depth; ++carts_drawn) {
         const auto& cart = cart_draws[carts_drawn];
         const float feet_y = world.map->altitude.height_at(cart.x, cart.z).value_or(0);
+        if (cart.shadow > 0 && game_windows.settings.shadows) {
+            if (!entity_shadow) entity_shadow.emplace(files);
+            if (const auto* image = entity_shadow->image(0)) { // a body's: a novice has the plain one
+                world.renderer->draw_shadow(camera.projection, camera.view,
+                                            {cart.x, feet_y + 0.05f * cell_size, cart.z}, *image,
+                                            sprite_scale * cart.shadow);
+            }
+        }
         world.renderer->light_units_at(Vec3{cart.x, feet_y + 5, cart.z}, game_windows.settings.shadows);
-        world.renderer->draw_billboard(camera.projection, camera.view, {cart.x, feet_y, cart.z}, *cart.image,
+        world.renderer->set_depth_pull(cart.pull);
+        world.renderer->draw_billboard(camera.projection, camera.view, {cart.x, feet_y + cart.lift, cart.z}, *cart.image,
                                        sprite_scale);
+        world.renderer->set_depth_pull(0);
         world.renderer->light_units_at(std::nullopt);
     }
 }

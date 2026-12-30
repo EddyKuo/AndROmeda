@@ -1,0 +1,108 @@
+# 「廁所裡的鬼魂」：巴西美術館的廁所，照傳聞念咒語、把每樣東西動固定的次數，最後從廁所下面的水溝到瀑布內的洞窟。
+# 那個洞窟（bra_dun01、bra_dun02，怪 Base 40–80）沒有別的入口，免費傳送師也不去，做完這段才進得去。
+# 90,000 Base 經驗。館長要 1 顆椰子才放人進廁所。
+# 最後照鏡子時和鬼擲骰子，比他小（36 次裡 15 次）就扣一半 HP、趕出門外，要再給一顆椰子從門開始重來，所以先買 4 顆。
+# 要打的字是英文原文，腳本拿來和原文比（quests_brasilis.txt:2017）。
+name: 廁所裡的鬼魂
+chapter: 巴西
+levels: [40, 110]
+opens: 瀑布內的洞窟
+script: npc/quests/quests_brasilis.txt
+quest_ids: [2208, 60351, 60352, 60353, 60354, 60355]
+exp: [90000, 0]
+reward: []
+finished:
+- {zh: 才能讓人幫我做一座雕像呢？, en: "I wonder what I need to do to have a statue made of me?"}
+steps:
+- when: {no_quest: true}
+  do: talk
+  npc: {map: brasilis, x: 185, y: 246}
+  nearest_town: brasilis
+  answers:
+  - {zh: 問問那個傳聞。, en: Ask about the gossip.}
+  - {zh: 可以多告訴我一點嗎？, en: "Can you tell me more?"}
+  - {zh: 然後發生了什麼事？, en: "So then what happened?"}
+  - {zh: 所以真的是鬼嗎？, en: "So was it a ghost?"}
+  - {zh: 有人告訴你咒語是什麼嗎？, en: "Did anyone tell you the magic words?"}
+  - {zh: 要不要幫我一起找這個鬼？, en: "Wanna help me find this ghost?"}
+  next: {quest: 2208}
+  source: quests_brasilis.txt:1731-1925
+- when: {quest: 2208, region: {map: bra_in01, x: [130, 155], y: [174, 192]}}
+  do: talk
+  npc: {map: bra_in01, x: 149, y: 184}
+  nearest_town: brasilis
+  answers:
+  - {zh: 轉動鑰匙。, en: Turn the key.}
+  inputs:
+  - {kind: text, value: "Mother the door won't open!"}
+  - {kind: number, value: 7}
+  next: {quest: 60351}
+  source: quests_brasilis.txt:2004-2091
+- when: {quest: 60351, region: {map: bra_in01, x: [130, 155], y: [174, 192]}}
+  do: talk
+  npc: {map: bra_in01, x: 144, y: 187}
+  nearest_town: brasilis
+  answers:
+  - {zh: 使用馬桶, en: Use the toilet}
+  - {zh: 沖馬桶。, en: Flush the toilet.}
+  inputs:
+  - {kind: text, value: "Mother the water is flooding!"}
+  - {kind: number, value: 3}
+  next: {quest: 60352}
+  source: quests_brasilis.txt:2093-2177
+- when: {quest: 60352, region: {map: bra_in01, x: [130, 155], y: [174, 192]}}
+  do: talk
+  npc: {map: bra_in01, x: 134, y: 189}
+  nearest_town: brasilis
+  answers:
+  - {zh: 調查看看。, en: Examine it.}
+  - {zh: 打開水龍頭。, en: Turn on the water.}
+  inputs:
+  - {kind: text, value: "Mother the drought has started!"}
+  - {kind: number, value: 1}
+  next: {quest: 60353}
+  source: quests_brasilis.txt:2179-2252
+- when: {quest: 60353, region: {map: bra_in01, x: [130, 155], y: [174, 192]}}
+  do: talk
+  npc: {map: bra_in01, x: 138, y: 184}
+  nearest_town: brasilis
+  answers:
+  - {zh: 調查看看。, en: Examine it.}
+  - {zh: 抖動地毯。, en: Shake the carpet.}
+  inputs:
+  - {kind: text, value: "Mother where are my friends?"}
+  - {kind: number, value: 7}
+  next: {quest: 60354}
+  source: quests_brasilis.txt:2254-2334
+- when: {quest: 60354, region: {map: bra_in01, x: [130, 155], y: [174, 192]}}
+  do: talk
+  npc: {map: bra_in01, x: 151, y: 180}
+  nearest_town: brasilis
+  answers:
+  - {zh: 調查看看。, en: Examine it.}
+  - {zh: 拿掉眼罩。, en: Take the eye bandage off.}
+  inputs:
+  - {kind: text, value: "Where are you mom?"}
+  next: {quest_any: [60355, 2208]}
+  source: quests_brasilis.txt:2336-2450
+- when: {quest: 60355}
+  do: talk
+  npc: {map: bra_in01, x: 206, y: 188}
+  nearest_town: brasilis
+  next: {order: 99}
+  source: quests_brasilis.txt:2560-2598
+# 還在門外：先帶椰子，再請館長開門。
+- when: {quest: 2208, lacks: {11515: 1}}
+  do: gather
+  items:
+  - {item: 11515, count: 4, from: [], shop: {map: brasilis, x: 221, y: 128}}
+  source: npc/merchants/shops.txt:83
+- when: {quest_any: [2208, 60351, 60352, 60353, 60354]}
+  do: talk
+  npc: {map: bra_in01, x: 7, y: 181}
+  nearest_town: brasilis
+  answers:
+  - {zh: 我需要上廁所。, en: I need to use the bathroom.}
+  - {zh: 可是我有東西忘在裡面了。, en: But I forgot something inside.}
+  - {zh: 今天真是熱死了！, en: "It's such a hot day!"}
+  source: quests_brasilis.txt:2460-2544

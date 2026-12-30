@@ -1,0 +1,63 @@
+# 灰狼村支線之三：亞賀總是罵人，替他去拉赫買醬油，再勸他改一改。
+name: 這裡不是那個地方
+chapter: EP18 祈禱的方向
+after: 歐茲迷宮
+opens: ["灰狼村的聲望 100，十件支線做完剛好 1,000，主線才會繼續"]
+levels: [170, 275]
+script: npc/re/quests/quests_18.txt
+quest_ids: [16560, 16561, 16562, 16563, 16564, 16565, 16566]
+exp: [7769124, 3000000]
+steps:
+- when: {no_quest: true}
+  do: talk
+  npc: {map: wolfvill, x: 85, y: 111}
+  nearest_town: wolfvill
+  needs_room: {slots: 1}
+  next: {quest: 16560}
+  source: quests_18.txt:7006
+- when: {quest: 16560}
+  do: talk
+  npc: {map: wolfvill, x: 83, y: 109}
+  nearest_town: wolfvill
+  next: {quest: 16561}
+  source: quests_18.txt:7148
+- when: {quest: 16561}
+  do: talk
+  npc: {map: wolfvill, x: 87, y: 109}
+  nearest_town: wolfvill
+  next: {quest: 16562}
+  source: quests_18.txt:7240
+- when: {quest: 16562}
+  do: talk
+  npc: {map: wolfvill, x: 127, y: 155}
+  nearest_town: wolfvill
+  answers:
+  - {zh: 我幫你跑腿。, en: I'll run the errand for you.}
+  next: {quest: 16563}
+  source: quests_18.txt:7323
+# 第三個才對。第三和第四個寫的一樣，但第四個不算。
+- when: {quest: 16563}
+  do: talk
+  npc: {map: rachel, x: 135, y: 64}
+  nearest_town: rachel
+  answers:
+  - {zh: 歐伊格醬, en: Oiger Sauce, nth: 1}
+  next: {quest: 16564}
+  source: quests_18.txt:7504
+- when: {quest_any: [16564, 16565]}
+  do: talk
+  npc: {map: wolfvill, x: 127, y: 155}
+  nearest_town: wolfvill
+  answers:
+  - {zh: 問題在你身上，亞賀。, en: "It's your problem, Ahab."}
+  - {zh: 要尊重別人。, en: Treat people with respect.}
+  - {zh: 聽聽別人怎麼說。, en: Listen to what others have to say.}
+  next: {quest: 16566}
+  source: quests_18.txt:7323
+- when: {quest: 16566}
+  do: talk
+  npc: {map: wolfvill, x: 85, y: 111}
+  nearest_town: wolfvill
+  needs_room: {slots: 1}
+  next: {order: 99}
+  source: quests_18.txt:7006

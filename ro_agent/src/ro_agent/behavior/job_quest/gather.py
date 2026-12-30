@@ -8,7 +8,6 @@ from ro_agent.behavior.job_quest.progress import FOE_LEAVES, SOLD_OUT, have, hol
 from ro_agent.behavior.job_quest.state import QuestMemory
 from ro_agent.behavior.situation import Halt, Hold, Outcome, Situation
 from ro_agent.behavior.town import areas, departure, goods, potions, state, travel, warper
-from ro_agent.behavior.town.errands import LIGHT_PCT
 from ro_agent.behavior.town.places import same_map
 from ro_agent.behavior.town.state import SWITCH_MS
 from ro_agent.config import job_quests
@@ -28,6 +27,8 @@ VAIN = 3
 MAX_LET_IN = 6
 # After a talk that takes us somewhere.
 CARRIED_MS = 2_500
+# Of those that we count ourselves (Material.tally): so long without one of them, and somebody is asked how it stands.
+NO_MORE_MS = 120_000
 # For the way back among the monsters of the foe's map: wings, and what they and a few potions cost.
 WINGS_BACK, ZENY_BACK = 30, 11_500
 # What the shops leave us of the price: percent off for each level, and on top (rathena pc_modifybuyvalue). The last
@@ -114,9 +115,10 @@ def _for_the_wild(s: Situation, q: QuestMemory, *, away: bool) -> int:
     if not away and potions.last_a_while(s, potions.bag(s)):
         return 0
     more, wings = potions.price_for_the_wild(s), goods.have(s, FLY_WING)
-    if more or wings < goods.WILD_WINGS // 4:
+    wild = s.config.job_quests.wild_wings
+    if more or wings < wild // 4:
         # Without them it goes on foot, and the first crowd is the end. Seen live: 61 in six minutes.
-        more += max(0, goods.WILD_WINGS - wings) * WING_ZENY[FLY_WING]
+        more += max(0, wild - wings) * WING_ZENY[FLY_WING]
     return more if more > goods.budget(s) else 0
 
 
@@ -161,6 +163,8 @@ def step(s: Situation, q: QuestMemory, quest: JobQuest, step: QuestStep) -> Outc
     item = wanted(s, q, step)
     q.foe, q.earning = None if item is None else item.foe, 0
     q.sought = _sought(s, step, item)
+    if counted_out(s, q, step, item):
+        return Hold(f"{quest.goal}：打完了，回去問結果")
     q.wild = item is not None and any(place.fly for place in item.places)
     if step.light and item is not None:
         return _lightly(s, q, quest, step, item)
@@ -231,10 +235,11 @@ def step(s: Situation, q: QuestMemory, quest: JobQuest, step: QuestStep) -> Outc
                 return out
         # The storage may have some of it. And the free warper, who knows the way to every field, is near the town.
         seen, q.fetched, q.peeked, q.ground = q.fetched == step.key, step.key, step.key, ground
-        if item.quest and areas.on_ground(s) and not more and potions.short(s, goods.budget(s)) is None:
+        at_hand = item.quest or not _may_be_stored(s, step)
+        if at_hand and areas.on_ground(s) and not more and potions.short(s, goods.budget(s)) is None:
             # Whom we are to beat is on this very map, and we have what we need. The way here again may be long.
             return wear.first(s, q, step, quest.goal)
-        light = (s.me.weight or 0) * 100 < LIGHT_PCT * (s.me.max_weight or 0)
+        light = (s.me.weight or 0) * 100 < s.config.town_service.light_below_pct * (s.me.max_weight or 0)
         if seen and light and not item.quest:
             # All that the storage has for this step was taken the first time. Seen live: an archer looked again after
             # each of three materials. The way to the next one still leads by the warper before the town.
@@ -247,6 +252,27 @@ def step(s: Situation, q: QuestMemory, quest: JobQuest, step: QuestStep) -> Outc
     return wear.first(s, q, step, quest.goal)
 
 
+def _may_be_stored(s: Situation, step: QuestStep) -> bool:
+    """Whether a look into the storage is worth the way. Seen live: six things of one story, all of them from the map
+    where we stood already, and six times home and back through two gates, two minutes each."""
+    town = s.memory.town
+    return town.wardrobe is None or any(town.stored.get(item.item, 0) for item in step.items if not item.quest)
+
+
+def counted_out(s: Situation, q: QuestMemory, step: QuestStep, item: Material | None) -> bool:
+    """Of kills that only we count: there are enough, or nobody is left. The next step asks how it stands."""
+    if not step.items[0].tally or (item is not None and q.vain_ms < NO_MORE_MS):
+        return False
+    q.order, q.vain_ms = step.then, 0
+    q.tallied.clear()
+    return True
+
+
+def _map_of_talk(step: QuestStep) -> str:
+    """The map of whom to see. Several people one after the other stand in ``stops``: the first of them."""
+    return (step.stops[0] if step.stops else step).npcs[0][0]
+
+
 def foe_ahead(quest: JobQuest, step: QuestStep) -> tuple[QuestStep, Material] | None:
     """The foe on the map of whoever is to tell of it, among the monsters of that map."""
     if step.do != "talk" or not step.fight_back or not step.when.quests or step.when.hunted:
@@ -256,7 +282,7 @@ def foe_ahead(quest: JobQuest, step: QuestStep) -> tuple[QuestStep, Material] | 
         (
             (hunt, item)
             for hunt, item in found
-            if item.quest > max(step.when.quests) and item.places[0].map == step.npcs[0][0]
+            if item.quest > max(step.when.quests) and item.places[0].map == _map_of_talk(step)
         ),
         None,
     )
@@ -294,7 +320,7 @@ def arm(s: Situation, q: QuestMemory, quest: JobQuest, step: QuestStep) -> tuple
 def _for_the_way_back(s: Situation, q: QuestMemory, quest: JobQuest, step: QuestStep) -> tuple[bool, Outcome]:
     """The foe is dead, and whoever sent us stands among the same monsters. Seen live: a rogue went there with 49 cheap
     potions and 5 wings out of its last 4,930 Zeny, and died on the way again and again."""
-    if same_map(s.profile.names, s.me.map, step.npcs[0][0]):
+    if same_map(s.profile.names, s.me.map, _map_of_talk(step)):
         q.wings_back = 0
         return False, None
     if q.wings_back or goods.have(s, FLY_WING) >= WINGS_BACK // 2:

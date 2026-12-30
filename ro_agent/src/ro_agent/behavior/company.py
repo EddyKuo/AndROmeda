@@ -20,6 +20,7 @@ from __future__ import annotations
 from collections.abc import Mapping
 
 from ro_agent.behavior import growth
+from ro_agent.behavior.job_quest import own_party
 from ro_agent.behavior.memory import TOO_OFTEN_DRY, Company, Memory
 from ro_agent.behavior.situation import Halt, Hold, Outcome, Situation
 from ro_agent.behavior.town import areas, departure, travel, warper
@@ -39,16 +40,11 @@ from ro_agent.rules.roles import RAISERS, role_of
 CREATE_LEVEL = 7
 # Asked anew after so long, whatever came of it.
 AGAIN_MS = 60_000
-# inter_athena.conf party_share_level; and how near they have to come before all of them train together again, where
-# nobody can leave the party.
-SHARE_LEVELS, NEAR_LEVELS = 15, 12
 # Asked again after we left for our level: we no longer see what level the leader has by now, so try.
 LEFT_MS = 1_200_000
 # The leader is on the way to somewhere else than a hunting ground or the town for so long: changing the job, most
 # likely. The walk through other maps to a ground takes less.
 STRAYED_MS = 90_000
-# How far a healer walks to raise somebody.
-RAISE_CELLS = 18
 # Out of sight of the party list for so long: a relog takes less.
 GONE_MS = 60_000
 # The street inside the south gate, away from every NPC. In other towns: beside the storage.
@@ -56,8 +52,6 @@ MEETING_PLACES = {"prontera": (156, 40)}
 # So that they do not all want the same cell.
 _SPOTS = ((0, 0), (2, 0), (-2, 0), (0, 2), (2, 2), (-2, 2), (0, 4), (2, 4), (-2, 4), (4, 0), (-4, 0), (4, 2))
 SPOT_CELLS, HERE_CELLS = 2, 6
-# So long is waited for one who is on a map where nobody trains.
-ERRAND_SEC = 20
 # Who only passes by does not count as there.
 STANDS_MS = 4_000
 # Home again so soon after we set out: that one comes after us alone.
@@ -73,8 +67,6 @@ STORY_MS, STORY_WAIT_MS = 720_000, 300_000
 EXCUSED_MS, ARRIVES = 120_000, 2
 # So long after we have come in the party may still form.
 FORMING_MS = 120_000
-# What stands this near is fought while we wait.
-AT_HAND_CELLS = 5
 
 _KINDS = (
     ActionKind.PARTY_CREATE,
@@ -189,11 +181,12 @@ def _see(s: Situation) -> None:
         _see_others(s, us, others)
 
 
-def in_range(levels: Mapping[str, int], leader: str) -> set[str]:
-    """The most of them who can share with the leader: of two such groups the one with the higher levels."""
+def in_range(levels: Mapping[str, int], leader: str, apart: int = 15) -> set[str]:
+    """The most of them who can share with the leader: of two such groups the one with the higher levels. ``apart``:
+    inter_athena.conf party_share_level."""
     best: set[str] = set()
     for low in sorted(set(levels.values()), reverse=True):
-        group = {name for name, level in levels.items() if low <= level <= low + SHARE_LEVELS}
+        group = {name for name, level in levels.items() if low <= level <= low + apart}
         if leader in group and len(group) > len(best):
             best = group
     return best
@@ -209,8 +202,8 @@ def _is_apart(s: Situation, party: Party, others: list[PartyMember], before: boo
     if party.leader not in levels or len(levels) < 2 or not s.me.base_level:
         return False
     if can_leave:
-        return s.me.name not in in_range(levels, party.leader)
-    return max(levels.values()) - min(levels.values()) > (NEAR_LEVELS if before else SHARE_LEVELS)
+        return s.me.name not in in_range(levels, party.leader, party.share_levels)
+    return max(levels.values()) - min(levels.values()) > (party.near_levels if before else party.share_levels)
 
 
 def _is_strange(s: Situation, m: PartyMember) -> bool:
@@ -263,7 +256,7 @@ def who_raises(s: Situation) -> str | None:
     for m in friends(s.frame):
         cell = cell_of(m, s.frame)
         if m.job_id in RAISERS and cell is not None and is_dead(m, s.frame) is not True:
-            if square_distance(cell, s.me.cell) <= RAISE_CELLS:
+            if square_distance(cell, s.me.cell) <= _rule(s).raise_cells:
                 return m.name
     return None
 
@@ -312,6 +305,10 @@ def form(s: Situation) -> Outcome:
     ready = is_ready(s)
     if info.invitation is not None:
         return _answer(s, party, info.invitation, join=ready and info.name is None and _may_fit(s))
+    if info.name is not None and info.name != party.name and own_party.is_ours(s) and s.quest is None:
+        # Of an instance that we have been through alone.
+        args: dict[str, JsonValue] = {"party": info.name}
+        return _ask(s, "party:leave", ActionKind.PARTY_LEAVE, args, "離開隊伍", "只為了副本建立的，現在要和大家組隊")
     if info.name is not None and info.name != party.name:
         s.skip(_LABEL, f"已經在隊伍「{info.name}」裡。要一起練功，請自己先離開那個隊伍", s.where("party"))
         return None
@@ -332,13 +329,13 @@ def _may_fit(s: Situation) -> bool:
     us = s.memory.company
     if us.left_at is None or us.left_ms is None or s.now - us.left_ms >= LEFT_MS:
         return True
-    return abs((s.me.base_level or 0) - us.left_at) <= SHARE_LEVELS
+    return abs((s.me.base_level or 0) - us.left_at) <= _rule(s).share_levels
 
 
 def _leave(s: Situation, party: Party) -> Outcome:
     leader = _leader(s)
     level = leader.level if leader is not None else None
-    why = f"和隊長差超過 {SHARE_LEVELS} 級，伺服器不讓全隊平分經驗。先自己練，等級接近再回來"
+    why = f"和隊長差超過 {party.share_levels} 級，伺服器不讓全隊平分經驗。先自己練，等級接近再回來"
     out = _ask(s, "party:leave", ActionKind.PARTY_LEAVE, {"party": party.name}, "離開隊伍", why)
     if out is None:
         return None
@@ -386,9 +383,9 @@ def _as_leader(s: Situation, party: Party) -> Outcome:
 def _share(s: Situation, party: Party, info: PartyInfo) -> Outcome:
     """The server ends the even share by itself as soon as the levels are too far apart, and begins it for nobody."""
     levels = [m.level for m in s.frame.party or () if m.level and m.online is not False]
-    fits = not levels or max(levels) - min(levels) <= SHARE_LEVELS
+    fits = not levels or max(levels) - min(levels) <= party.share_levels
     if not fits:
-        s.skip("經驗值平均分配", f"隊伍裡差超過 {SHARE_LEVELS} 級，伺服器不准", s.where("party"))
+        s.skip("經驗值平均分配", f"隊伍裡差超過 {party.share_levels} 級，伺服器不准", s.where("party"))
     exp, items = "even" if fits else info.exp or "each", "even" if party.share_items else "each"
     if info.exp == exp and info.items in (None, items):
         return None
@@ -471,7 +468,7 @@ def meet(s: Situation) -> Outcome:
     here = [m.name for m in others if _is_here(s, m, middle)]
     waited, most = (s.now - us.waiting_ms) // 1000, party.wait_min * 60
     # Who is out on an errand of their own comes after us when it is done.
-    if waited >= ERRAND_SEC:
+    if waited >= party.errand_sec:
         us.missed |= {m.name for m in others if _is_strange(s, m)}
     late = [m.name for m in others if m.name not in here and m.name not in us.missed]
     if late and waited < most:
@@ -677,7 +674,7 @@ def wait_for_them(s: Situation) -> Outcome:
     if not waiting:
         return None
     if s.target is not None and s.me.cell is not None:
-        if square_distance(s.me.cell, s.target.unit.cell) <= AT_HAND_CELLS:
+        if square_distance(s.me.cell, s.target.unit.cell) <= _rule(s).fight_cells:
             return None
     return Hold(f"等隊友：{'、'.join(waiting)}")
 

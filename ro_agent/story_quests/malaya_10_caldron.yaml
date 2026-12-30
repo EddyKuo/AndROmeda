@@ -1,0 +1,47 @@
+# 老人與鑄鐵鍋，每天一次（凌晨 4 點重來），20 萬／20 萬經驗和 1 個平安符(小)。只要跑一趟對話，沒有怪，是馬來港最划算的一個。
+chapter: 馬來港
+kind: daily
+name: 那勒德的鑄鐵鍋
+after: 馬來港的謹慎村民
+levels: [100, 275]
+again: 7378
+script: npc/re/quests/quests_malaya.txt
+quest_ids: [7376, 7377]
+exp: [200000, 200000]
+never_sell: [6503, 6504]
+reward: [{item: 6497, count: 1}]
+steps:
+- when: {quest: 7377}
+  do: talk
+  npc: &nardo {map: malaya, x: 181, y: 353}
+  nearest_town: malaya
+  needs_room: &room {slots: 1, weight: 100}
+  answers: &pot
+  - {zh: 老人與鑄鐵鍋, en: The Old Man and the Cast Iron Cauldron}
+  takes: [{item: 6503, count: 5}]
+  gives: [{item: 6497, count: 1}]
+  next: {quest: 7378}
+  source: quests_malaya.txt:1099-1125
+- when: {quest: 7376}
+  do: talk
+  npc: {map: ma_fild01, x: 261, y: 208}
+  nearest_town: ma_fild01
+  needs_room: *room
+  answers:
+  - {zh: 交給他鑄鐵鍋。, en: Give Cast-Iron Caldron.}
+  takes: [{item: 6504, count: 5}]
+  gives: [{item: 6503, count: 5}]
+  next: {quest: 7377}
+  source: quests_malaya.txt:2738-2783
+- when: {no_quest: true}
+  do: talk
+  npc: *nardo
+  nearest_town: malaya
+  needs_room: *room
+  retry: 3  # 冷卻剛過的那一次他只打招呼，再說一次才給
+  answers:
+  - {zh: 老人與鑄鐵鍋, en: The Old Man and the Cast Iron Cauldron}
+  - {zh: 我願意做。, en: "I'll do it."}
+  gives: [{item: 6504, count: 5}]
+  next: {quest: 7376}
+  source: quests_malaya.txt:1074-1168

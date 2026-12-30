@@ -1,0 +1,35 @@
+# 火焰盆地（moro_vol）的每日任務。數字讀自 npc/re/quests/quests_14_3_bis.txt 和 db/re/quest_db.yml，冷卻都到隔天凌晨四點。
+# 伊格莉德要三隻夢羅克化身，王級，HP 640 萬到 800 萬，各守一個角落，死了一分鐘後再出來：打得動的人才划算，由 offers.py 算。
+# 傑盧拓的箱子一下只扣 1，誰都打得動，但要先做完「傑盧拓的鈽鐳箱」。
+# 沒列的：7583（要 EP14.2 的劇情）、7593 到 7600（魔神殿副本，Base 160，要隊長開，王是 MM_MOROCC_ADT）。
+family: ep14_3
+name: 火焰盆地：
+script: npc/re/quests/quests_14_3_bis.txt
+way_min: 6
+town: mid_camp
+after: 塔莫琳的裂縫
+each:
+- map: moro_vol
+  level: 140
+  until: 275
+  at: [111, 87]
+  quest: 7581
+  again: 7582
+  count: {3039: 1, 3040: 1, 3041: 1}
+  exp: [1000000, 800000]
+  answers:
+  - {zh: 好啊。, en: Sure.}
+- map: moro_vol
+  level: 140
+  until: 275
+  at: [136, 84]
+  after: 傑盧拓的鈽鐳箱
+  quest: 7579
+  again: 7580
+  count: 10
+  items:
+  - {item: 6392, count: 10, from: [{monster: 3061, map: moro_vol, chance_pct: 100, few: true, fly: true}]}
+  exp: [800000, 800000]
+  gives: 貢獻證明書（6304）一張
+  answers:
+  - {zh: 這就去辦。, en: "I'll get on with it."}

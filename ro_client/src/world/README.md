@@ -42,6 +42,8 @@
 | `doll_look.*` | 盾牌的圖；找不到的部位略過，只記一次 log |
 | `second_body.*` | 狀態造成的光暈與殘影，例如 Assumptio、Energy Coat、Two-Hand Quicken |
 | `cart_follow.*` | 手推車跟在角色後面的走法 |
+| `companion_follow.*` | 獵人頭上的鷹、遊俠身邊的狼：用哪張圖、怎麼跟、閃電衝擊時的俯衝 |
+| `damage_number.*` | 傷害數字的動作、大小、時間，一次攻擊要跳哪些數字（[329](../../../docs/3-features/32-skills/329-damage-numbers.md)） |
 | `unit_model.*`、`unit_models.hpp` | 用 GR2 3D 模型顯示的單位：Emperium、守護者、公會旗、寶箱；後者讓同一個模型檔只讀一次 |
 | `invisible_units.hpp` | 沒有身體圖的單位：傳點、隱藏 NPC |
 

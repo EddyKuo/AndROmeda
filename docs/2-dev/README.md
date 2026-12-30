@@ -92,5 +92,8 @@
 | 284 | [RO Agent 實測結果](28-agent-testing/284-agent-live-results.md) | 各職業與功能的實測數字，還沒實測的項目 |
 | 285 | [RO Agent 1.0.0 完成總結](28-agent-testing/285-agent-1-0-summary.md) | 已完成功能、測試結果與後續工作 |
 | 286 | [RO Agent 1.0.0 改動清單](28-agent-testing/286-agent-1-0-changes.md) | client、server、agent 各加了什麼、改了什麼、程式在哪裡 |
+| 287 | [全職業腳本：從初心者到四轉](28-agent-testing/287-full-career-scripts.md) | 這一輪的目標、完成標準和結果 |
+| 288 | [twRO 任務：分工、檔案格式、完成標準](28-agent-testing/288-twro-quests-round.md) | 伊甸園以外的任務誰做哪些、做到哪裡 |
+| 289 | [寫和測劇情任務的經驗](28-agent-testing/289-story-quest-lessons.md) | 任務檔怎麼寫、怎麼測才算數、多組怎麼合併 |
 
 [回文件總索引](../README.md)

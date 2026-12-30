@@ -1,0 +1,74 @@
+# 每日任務：艾昆妮收 5 片研究洞（verus02）的記憶音盤，交了以後放一次，經驗在放完時給。
+# 放過四天，雷根貝勒的主任秘書才會來找利安（下一段劇情「雷根貝勒總部的邀請」）。
+name: 收集研究洞的記憶音盤
+chapter: EP15.2 被遺忘的實驗室
+kind: daily
+after: 實驗洞的記憶音盤
+levels: [140, 275]
+script: npc/re/quests/quests_15_2.txt
+quest_ids: [7650, 7654]
+again: 7651
+exp: [1500000, 1000000]
+reward: []
+never_sell: [6757]
+steps:
+- when: {quest: 7654}
+  do: talk
+  npc: {map: verus04, x: 170, y: 150}           # 音盤播放器
+  nearest_town: ver_tunn
+  needs_room: &room {slots: 3, weight: 240}
+  page_s: 90
+  retry: 12
+  wait_s: 20                                       # 別人正在放
+  answers: []
+  next: {no_quest: true}
+  source: quests_15_2.txt:2867-3125
+- when: {quest: 7650, has: {6757: 5}}
+  do: talk
+  npc: &arquien {map: verus04, x: 172, y: 149}  # 團長艾昆妮，在綠洲的帳篷裡
+  nearest_town: ver_tunn
+  needs_room: *room
+  answers: &talk
+  - {zh: 研究設施的記憶音盤, en: "Research facilities Memory Records"}
+  - {zh: 接受。, en: "Accept."}
+  next: {quest: 7654}
+  source: quests_15_2.txt:2624-2680
+- when: {quest: 7650}
+  do: talk
+  npc: {map: verus02, x: 60, y: 30}             # 散落的文件
+  also:
+  - {map: verus02, x: 42, y: 37}
+  - {map: verus02, x: 125, y: 85}
+  - {map: verus02, x: 155, y: 64}
+  - {map: verus02, x: 178, y: 32}
+  - {map: verus02, x: 102, y: 135}
+  - {map: verus02, x: 80, y: 129}
+  - {map: verus02, x: 29, y: 129}
+  - {map: verus02, x: 51, y: 237}
+  - {map: verus02, x: 160, y: 150}
+  in_turn: true
+  retry: 40
+  nearest_town: verus02
+  needs_room: *room
+  fight_back: true
+  well_pct: 60
+  answers:
+  - {zh: 仔細檢查。, en: "Check adequately."}
+  source: quests_15_2.txt:2380-2457
+# 過了冷卻時間，第一次說話只是把 7651 消掉，再說一次才接得到。
+- when: {quest: 7651, timer: over}
+  do: talk
+  npc: *arquien
+  nearest_town: ver_tunn
+  needs_room: *room
+  answers: *talk
+  source: quests_15_2.txt:2624-2680
+- when: {no_quest: true}
+  do: talk
+  npc: *arquien
+  nearest_town: ver_tunn
+  needs_room: *room
+  answers: *talk
+  retry: 3
+  next: {quest: 7650}
+  source: quests_15_2.txt:2624-2680

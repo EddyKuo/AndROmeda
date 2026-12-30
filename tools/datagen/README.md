@@ -14,6 +14,7 @@
 | --- | --- | --- | --- |
 | `build_appearance.py` | GRF 檔案清單、`accname.lub` 等資料表、`iteminfo_new.lub`、rAthena 物品資料庫、參考客戶端的職業與特效表 | `appearance_db.json` | 角色、裝備、魔物、技能、特效、音效的圖檔對照。`ro_client`、`ro_studio`、`ro_appearance_audit` 都會讀 |
 | `build_quest_db.py` | `OngoingQuestInfoList_True.lub`，以及我們自己寫的 `own_quests.tsv`（[345 §5](../../docs/3-features/34-text/345-own-names.md)） | `quest_db.tsv` | 任務視窗的標題、說明、獎勵 |
+| `build_twro_quest_list.py` | `OngoingQuestInfoList_True.lub`、rAthena 的 NPC 腳本和 `quest_db.yml`、`ro_agent/presets` | `docs/5-research/507-twro-quest-list.tsv` | 給人看的清單：伊甸園以外的每個 twRO 任務，伺服器有沒有腳本、給多少經驗、ro-agent 會不會做（[507](../../docs/5-research/507-twro-quest-list.md)） |
 | `build_ui_partials.py` | `iteminfo_new.lub`、`mapInfo.lub`、`PrivateAirplane_True.lub`、`metalprocessitemlist.txt`；twRO 沒有的名稱和說明用 `tables/own_*.tsv` 和 rAthena 的物品腳本補（[345](../../docs/3-features/34-text/345-own-names.md)） | `ui_partials.tsv` | 物品說明、進入地圖時的名稱、私人飛空艇、製作材料 |
 | `build_hat_effects.py` | `hateffectids.lub`、`hateffectinfo.lub` | `hat_effect_db.tsv` | 頭飾特效 |
 | `build_pet_db.py` | `petinfo.lub`、`PetEvolutionCln.lub` | `pet_db.tsv` | 寵物進化、自動餵食、配件外觀 |
@@ -28,6 +29,7 @@
 | `build_agent_gear.py` | rAthena 的 `item_db_equip.yml`、`skill_db.yml` 和職業編號、`ro_server` 的 `item_db.yml`、`build_agent_towns.py` 找到的商店、`agent_catalog.tsv` 的名稱 | `ro_agent/presets/gear.json`、`ro_agent/src/ro_agent/rules/gear_table.py` | ro-agent 自動換裝和買裝：Base 99 以下的裝備誰能穿、值多少，各城賣哪些、多少錢。進 Git，不要手改 |
 | `build_agent_cards.py` | `ro_agent/loot/cards.yaml`（手寫：每個部位插哪些卡片、誰用、為什麼），用 rAthena 的 `item_db_*.yml`、`mob_db.yml` 和 `agent_catalog.tsv` 核對 | `ro_agent/src/ro_agent/rules/card_table.py`、`ro_agent/presets/card_list.txt` | ro-agent 自己插哪些卡片（[265 §5.29](../../docs/2-dev/26-agent/265-agent-control-files.md#529-itemscards自動插卡)），後者變成玩家的 `範本/卡片清單.txt`。名稱、部位不對，或只有王會掉的，都會停下來。`--check` 只檢查是不是最新。進 Git，不要手改 |
 | `build_agent_refining.py` | rAthena 的 `db/re/refine.yml`、裝備資料、`ro_server` 的 `item_db.yml`、伺服器會載入的精煉師和礦石商人腳本（只取座標、選單順序和價格）、`npc/re/merchants/barters/refine.yml`、`world_info.tsv` | `ro_agent/src/ro_agent/rules/refining_table.py` | 每一級精煉的成功率、手續費、材料和失敗的下場，哪些裝備不能精煉，各城的精煉師和礦石商人在哪裡（[265 §5.28](../../docs/2-dev/26-agent/265-agent-control-files.md)） |
+| `build_agent_story_quests.py` | `ro_agent/story_quests/*.yaml`（手寫的各章劇情），其他來源和 `build_agent_jobs.py` 相同 | `ro_agent/presets/story_quests.json` | ro-agent 做劇情任務（[265 §5.35](../../docs/2-dev/26-agent/265-agent-control-files.md#535-story_quests做各章的劇情任務)、[格式](../../ro_agent/story_quests/README.md)）。`--only 檔名` 只檢查一個檔，不寫入。`--check` 只檢查是不是最新。進 Git，不要手改 |
 | `build_agent_gear_goals.py` | `ro_agent/gear_goals/*.yaml`（手寫的裝備目標），其他來源和 `build_agent_jobs.py` 相同，另外讀 `builds.json`、`eden_quests.json`、`level_penalty.yml` | `ro_agent/presets/gear_goals.json` | ro-agent 想要哪些裝備、怎麼拿（[格式](../../ro_agent/gear_goals/README.md)）。檢查物品、職業、等級、位置、洞數、卡片、商店、地圖、掉落和任務。`--find` 列出某職業某個位置拿得到的裝備，`--show` 印一個檔案的價錢和平均要打多久。進 Git，不要手改 |
 | `build_agent_routes.py` | `ro_agent/routes/*.yaml`（手寫的練功路線和 MVP 清單）、rAthena 的魔物出沒點與 `map_cache.dat`、`warper_tw.txt`、`towns.json`、`agent_catalog.tsv` | `ro_agent/presets/routes.json` | ro-agent 的 `route: 自動`（[265 §5.12](../../docs/2-dev/26-agent/265-agent-control-files.md#512-route練功路線)）。檢查怪、王、傳送師和城裡的貨，並算出巡邏路點，有錯就不寫檔。`--check` 只檢查是不是最新。進 Git，不要手改 |
 | `build_agent_one_map.py` | `ro_agent/presets/` 的 `routes.json`、`maps.json`，和 `ro_agent/rules/grounds.py`、`grounds_table.py` | `ro_agent/presets/one_map.json` | `單地圖練功`、`單地圖打寶` 每種打法、每個等級待哪一張地圖 |
@@ -89,6 +91,7 @@ python tools/datagen/check_agent_data.py           # 全部重做一次再比對
 | `agent_stamps.py` | 共用函式：各腳本寫檔時記下讀了什麼、寫了什麼（`agent_stamps.json`） |
 | `quest_files.py` | 共用函式：任務檔可以寫的欄位清單。腳本學會新欄位時要加進去，沒列到的欄位會當成寫錯 |
 | `audit_mechanics.py` | 比對伺服器有的技能、物品、狀態、職業，client 有沒有名稱、圖示和特效。寫出 `summary.md` 和各項 TSV |
+| `list_agent_numbers.py` | 列出 ro-agent 還寫在 `behavior/` 和 `rules/` 裡的數字，照不做成設定的原因分類（[265 §5.37](../../docs/2-dev/26-agent/265-agent-control-files.md#537-還寫在程式裡的數字)）。`--all` 連註解一起印 |
 | `check_skill_tree.py` | 列出每個職業學得到、但技能視窗的技能樹沒有放的技能 |
 | `effect_table_keys.py` | 列出 roBrowserLegacy 特效表的欄位，找出外觀表沒保留或 C++ 沒讀的 |
 | `skill_effect_keys.py` | 同上，對象是技能特效表 |

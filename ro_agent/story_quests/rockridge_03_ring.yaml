@@ -1,0 +1,40 @@
+# 麥皮夫婦的狗小白把戒指叼去礦區埋了，Base 100：沒有經驗，1 枚硬幣，一趟 2 分鐘左右。做過這一次，後面兩個每日任務才會開。
+# 洞一直都在，不用先問麥皮先生。
+chapter: 洛克理奇岩嶺
+name: 小白和戒指
+opens: 每日任務「小白埋的東西」（1 枚硬幣）和「替小白報仇」（2 枚硬幣）
+levels: [100, 275]
+script: npc/re/quests/quests_rockridge.txt
+quest_ids: [1321, 1322, 1330]
+exp: [0, 0]
+reward: [{item: 25250, count: 1}]
+finished:
+- {zh: 小白一直把家裡的東西叼到荒野去, en: "Spotty keeps taking things from the house to the wasteland"}
+steps:
+- when: {quest: 1322}
+  do: talk
+  npc: &lady {map: harboro1, x: 347, y: 65}
+  nearest_town: harboro1
+  needs_room: {slots: 1, weight: 1000}
+  answers:
+  - {zh: 拿出手上的東西給她看。, en: "Show what's in your hand."}
+  gives: [{item: 25250, count: 1}]
+  next: {no_quest: true, order: 99}
+  source: quests_rockridge.txt:4990-5019
+- when: {quest: 1321}
+  do: talk
+  npc: {map: rockrdg1, x: 43, y: 145}
+  nearest_town: rockrdg1
+  fight_back: true
+  next: {quest: 1322}
+  source: quests_rockridge.txt:5257-5296
+- when: {no_quest: true}
+  do: talk
+  npc: *lady
+  nearest_town: harboro1
+  answers:
+  - {zh: 看看發生了什麼事。, en: "Check what's going on."}
+  - {zh: 加入他們的對話。, en: Join the conversation.}
+  - {zh: 說你想幫他們找戒指。, en: Say you want to help them find the ring.}
+  next: {quest: 1321}
+  source: quests_rockridge.txt:5045-5136

@@ -1,0 +1,70 @@
+# Base 經驗三次各 300,000，每次另外給霸肋門德餐券。
+name: 賢者遺跡 故障的中繼器
+chapter: EP17.2 賢者遺跡
+levels: [130, 275]
+script: npc/re/quests/quests_17_2.txt
+quest_ids: [17333, 17334, 17335, 17336, 17337, 17338, 17381]
+after: 賢者遺跡 霸肋門德大宅
+exp: [900000, 0]
+done: {quest: 17381}
+steps:
+- when: {quest: 17333}
+  do: talk
+  npc: {map: ba_maison, x: 74, y: 150}
+  nearest_town: ba_maison
+  fight_back: true
+  needs_room: {slots: 1, weight: 5}
+  page_s: 60
+  resumes_s: 20
+  answers:
+  - {zh: 我來處理吧。, en: "I'll do that."}
+  next: {quest: 17334}
+  source: "quests_17_2.txt:655-1150"
+- when: {quest: 17334}
+  do: talk
+  npc: {name: 老饕, map: ba_maison, x: 146, y: 109}
+  nearest_town: ba_maison
+  fight_back: true
+  needs_room: {slots: 1, weight: 5}
+  next: {quest: 17335}
+  source: "quests_17_2.txt:1165-1369"
+- when: {quest: 17335, has: {1000232: 1}}
+  do: talk
+  npc: {name: 老饕, map: ba_maison, x: 146, y: 109}
+  nearest_town: ba_maison
+  fight_back: true
+  needs_room: {slots: 1, weight: 5}
+  next: {quest: 17336}
+  source: "quests_17_2.txt:1165-1369"
+# 只有任務期間，故障的β（20630）才會掉，機率 50%。
+- when: {quest: 17335}
+  do: gather
+  items:
+  - {item: 1000232, count: 1, from: [{monster: 20630, map: ba_maison}]}
+  source: quest_db.yml 17335
+- when: {quest: 17336}
+  do: talk
+  npc: {name: 轉播器, map: ba_maison, x: 334, y: 143}
+  nearest_town: ba_maison
+  fight_back: true
+  needs_room: {slots: 1, weight: 5}
+  next: {quest: 17337}
+  source: "quests_17_2.txt:1373-1506"
+- when: {quest: 17337}
+  do: talk
+  npc: {name: 格圖里, map: ba_maison, x: 245, y: 206}
+  nearest_town: ba_maison
+  fight_back: true
+  needs_room: {slots: 1, weight: 5}
+  next: {quest: 17338}
+  source: "quests_17_2.txt:1511-1645"
+- when: {quest: 17338}
+  do: talk
+  npc: {map: ba_maison, x: 74, y: 150}
+  nearest_town: ba_maison
+  fight_back: true
+  needs_room: {slots: 1, weight: 5}
+  page_s: 60
+  resumes_s: 20
+  next: {quest: 17381}
+  source: "quests_17_2.txt:655-1150"

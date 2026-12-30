@@ -1,0 +1,45 @@
+# 灰狼村的每日任務：替谷德蘿再問那三個人。每天清晨四點換日（冷卻任務的 TimeLimit 是 4h）。
+# 腳本的錯字（quests_18.txt:7869）：最後一個問的不能是艾米拉（16556），不然 16558 不會出現，所以順序不能換。
+name: 再去收集故事
+chapter: EP18 祈禱的方向
+after: 請收集故事
+levels: [170, 275]
+script: npc/re/quests/quests_18.txt
+kind: daily
+again: 16559
+quest_ids: [16555, 16556, 16557, 16558]
+exp: [18252408, 2000000]
+never_sell: [1000408]
+steps:
+- when: {quest: 16558}
+  do: talk
+  npc: {map: wolfvill, x: 61, y: 170}
+  nearest_town: wolfvill
+  needs_room: {slots: 1}
+  next: {quest: 16559}
+  source: quests_18.txt:7545
+- when: {quest: 16555}
+  do: talk
+  npc: {map: wolfvill, x: 106, y: 224}
+  nearest_town: wolfvill
+  source: quests_18.txt:7778
+- when: {quest: 16556}
+  do: talk
+  npc: {map: wolfvill, x: 180, y: 204}
+  nearest_town: wolfvill
+  source: quests_18.txt:7838
+- when: {quest: 16557}
+  do: talk
+  npc: {map: wolfvill, x: 154, y: 184}
+  nearest_town: wolfvill
+  next: {quest: 16558}
+  source: quests_18.txt:7891
+- when: {no_quest: true}
+  do: talk
+  npc: {map: wolfvill, x: 61, y: 170}
+  nearest_town: wolfvill
+  needs_room: {slots: 1}
+  answers:
+  - {zh: 我去。, en: I'll go.}
+  next: {quest_any: [16555, 16556, 16557]}
+  source: quests_18.txt:7545

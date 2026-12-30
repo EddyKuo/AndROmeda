@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from collections.abc import Collection
 from dataclasses import dataclass
 
 from ro_agent.config.profile import NameTable
@@ -49,11 +50,12 @@ def same_map(names: NameTable, seen: str | None, ref: str | None) -> bool:
 UNSEEN = frozenset({45, 139})
 
 
-def npc_at(frame: Frame, place: Place) -> Unit | None:
+def npc_at(frame: Frame, place: Place, mute: Collection[str] = ()) -> Unit | None:
     """The NPC on that cell, else the nearest one close by. Of two on one cell not the one who only feels our steps.
-    Seen live: five of us spoke to the invisible one below Jerrymon, who never answers, and walked off again."""
+    Seen live: five of us spoke to the invisible one below Jerrymon, who never answers, and walked off again. Nor one of
+    those who have not answered (``mute``)."""
     near = [
-        (square_distance(unit.cell, place.cell), unit.class_id in UNSEEN, unit.key, unit)
+        (square_distance(unit.cell, place.cell), unit.class_id in UNSEEN or unit.key in mute, unit.key, unit)
         for unit in frame.units
         if unit.kind is UnitKind.NPC and square_distance(unit.cell, place.cell) <= NPC_SLACK
     ]

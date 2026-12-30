@@ -84,8 +84,9 @@ RO_ONLINE_HANDLER(Online::on_zc_recovery) {
     const auto self = ticket_.login.account_id;
     const auto healed = decode_recovery(packet);
     if (healed.amount > 0 && (healed.id == sp_hp || healed.id == sp_sp)) {
-        popups.push_back({self, "+" + std::to_string(healed.amount),
-                          healed.id == sp_hp ? ro::Rgba{120, 255, 120, 255} : ro::Rgba{120, 170, 255, 255}, 0});
+        // rustnarok-client events.rs Recovered: a heal's number, green for HP and blue for SP.
+        popups.push_back(number_over(self, damage_number::Kind::heal, healed.amount,
+                                     healed.id == sp_hp ? ro::Rgba{0, 255, 0, 255} : ro::Rgba{0, 0, 255, 255}, hero));
         // rathena pc_heal type & 2 sends only ZC_RECOVERY (clif_heal), no
         // ZC_PAR_CHANGE: the amount is added here, as roBrowserLegacy
         // Main.js onRecovery does (life.hp += amount), capped at the maximum.

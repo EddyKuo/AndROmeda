@@ -22,14 +22,8 @@ from ro_agent.rules.arrow_table import ARROWS, BEST, BETTER, CRAFTS
 from ro_agent.rules.names import id_of
 from ro_agent.rules.worth_table import PAYS
 
-# One takes a second or two. Whoever earns 40,000 Zeny an hour earns this much in it.
-LEAST_GAIN = 30
 # An arrow that no shop has is worth so many times the one it takes the place of: 50 attack instead of 30, or 25.
 HARDER = 2
-# So many arrows of one kind are planned ahead, those we have counted; two or three hours of shooting.
-AHEAD = 3_000
-# Of the training route the grounds up to so many levels above us count as ahead.
-LEVELS_AHEAD = 25
 # Ores and gems lie in the storage otherwise and are hard to come by: only for so many times what a shop pays.
 ORE_FACTOR = 2
 # These refine gear, and are worth more than any arrows: Oridecon and Elunium with their ores, Gold, Steel, Phracon,
@@ -99,13 +93,17 @@ def plan(s: Situation, supplies: Mapping[int, int], ores: Container[int]) -> Pla
     ahead = {arrow: arrow for arrow in (main, *_to_come(s))}
     ahead |= {better: arrow for arrow in ahead for better in BETTER.get(arrow, ())}
     short = {arrow: max(0, supplies[arrow] - _held(s, arrow)) for arrow in {*here.values()}}
-    room = {a: max(0, AHEAD - _held(s, a) - stored.get(a, 0)) for a in {*here.values(), *ahead.values()}}
-    now = _share_out(bag, here, room, ores, short)
-    fetch = _share_out(chest, here, room, ores, short)
+    # Those we have counted; 3,000 are two or three hours of shooting. One thing takes a second or two: whoever earns
+    # 40,000 Zeny an hour earns 30 in it.
+    rule = s.profile.settings.items.craft_arrows
+    least = rule.least_gain_zeny
+    room = {a: max(0, rule.keep_ahead - _held(s, a) - stored.get(a, 0)) for a in {*here.values(), *ahead.values()}}
+    now = _share_out(bag, here, room, ores, least, short)
+    fetch = _share_out(chest, here, room, ores, least, short)
     # What lies in the storage comes before what is in the bag.
-    _share_out({item: n - fetch.get(item, 0) for item, n in chest.items()}, ahead, room, ores)
+    _share_out({item: n - fetch.get(item, 0) for item, n in chest.items()}, ahead, room, ores, least)
     left = {item: n - now.get(item, 0) for item, n in bag.items() if item not in ores}
-    later = _share_out(left, ahead, room, ores)
+    later = _share_out(left, ahead, room, ores, least)
     makes: dict[int, int] = {}
     for item, n in now.items():
         for arrow, amount in CRAFTS[item]:
@@ -151,7 +149,8 @@ def _to_come(s: Situation) -> list[int]:
     training, level = s.profile.training, s.me.base_level or 0
     if training is None or s.me.job_id is None:
         return []
-    near = [w for w in training.of_job(s.me.job_id) if training.named or (w.high >= level >= w.low - LEVELS_AHEAD)]
+    ahead = s.profile.settings.items.craft_arrows.levels_ahead
+    near = [w for w in training.of_job(s.me.job_id) if training.named or (w.high >= level >= w.low - ahead)]
     return list(dict.fromkeys(BEST[stage.map] for stage in near if stage.map in BEST))
 
 
@@ -164,10 +163,12 @@ def _share_out(
     places: Mapping[int, int],
     room: dict[int, int],
     ores: Container[int],
+    least: int,
     short: dict[int, int] | None = None,
 ) -> dict[int, int]:
     """How many of each become arrows, the best bargains first. ``places``: which arrow each kind saves us; ``room``:
-    how many of those we will still shoot, less from call to call. ``short``: only until there are so many of them."""
+    how many of those we will still shoot, less from call to call. ``least``: what one of them has to bring in Zeny.
+    ``short``: only until there are so many of them."""
 
     def makes(item: int) -> list[tuple[int, int, int]]:
         return [(arrow, places[arrow], amount) for arrow, amount in CRAFTS[item] if arrow in places]
@@ -183,7 +184,7 @@ def _share_out(
     left, used = {item: n for item, n in loot.items() if n > 0}, dict[int, int]()
     while left:
         item = max(left, key=lambda i: (gain(i), -i))
-        if gain(item) < LEAST_GAIN:
+        if gain(item) < least:
             break
         # As many at once as change nothing about the bargain.
         many = min([left[item], *(room[place] // amount for _, place, amount in makes(item) if room[place])])

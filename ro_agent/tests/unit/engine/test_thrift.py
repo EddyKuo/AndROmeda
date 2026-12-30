@@ -5,12 +5,14 @@ from __future__ import annotations
 import functools
 import itertools
 from pathlib import Path
+from types import SimpleNamespace
 from typing import Any
 
 import pytest
 from engine_fakes import BLUE, SILVER, Plans, item, me, monster, profile, skill, ticket
 from fight_fakes import args, kind, reasons
 
+from ro_agent.behavior import combat
 from ro_agent.behavior.steal import THEFTS
 from ro_agent.config.catalog import JsonCatalog
 from ro_agent.config.loader import FileProfileLoader
@@ -219,3 +221,40 @@ def test_no_bottle_while_the_attacks_go_on_or_for_what_is_kept_for_friends() -> 
         own = me(cell=HERE, ammo_item_id=SILVER, base_level=200, sp=sp, max_sp=1_000)
         out = Plans(fight(job)).see(now_ms=5_000, units=(foe,), own=own, skills=(known,), bag=(*ARROWS, item(BLUE, 30)))
         assert kind(out) is not ActionKind.USE_ITEM, job
+
+
+STORM = 2233
+
+
+@pytest.mark.parametrize("packs", [True, False])
+@pytest.mark.parametrize("built_in", [True, False])
+def test_in_a_private_instance_all_the_sp_may_go_into_a_pack(
+    monkeypatch: pytest.MonkeyPatch, packs: bool, built_in: bool
+) -> None:
+    """Seen live: a ranger with 270 of 1,300 SP shot at ten guards one by one, for the storm asks for 25 %."""
+    rules = [
+        SkillRule.model_validate({"skill": STORM, "sp_above": "25%", "min_safe_hits": 3}),
+        SkillRule.model_validate({"skill": STRAFE, "sp_above": "20%", "min_sp_after": "20%"}),
+    ]
+    asked: dict[Any, bool] = {}
+    monkeypatch.setattr(
+        combat, "try_rule", lambda _s, _path, rule, *_a, **_k: asked.update({rule.skill: rule.sp_above is not None})
+    )
+    monkeypatch.setattr(combat, "_knows", lambda *_: True)
+    monkeypatch.setattr(combat, "_learned", lambda *_: None)
+    monkeypatch.setattr(combat.close_up, "gap_ms", lambda _: None)
+    monkeypatch.setattr(combat.close_up, "breaks_off", lambda *_: None)
+    monkeypatch.setattr(combat, "id_of", lambda _names, _kind, skill: skill)
+    monkeypatch.setattr(combat.thrift, "is_built_in", lambda *_: built_in)
+    s: Any = SimpleNamespace(
+        target=object(),
+        config=SimpleNamespace(attack_skills=rules, combo_skills=[]),
+        memory=SimpleNamespace(combo=None),
+        profile=SimpleNamespace(names=None),
+        foe_is_here=False,
+        all_sp=False,
+        packs=packs,
+    )
+    assert combat.attack_rules(s) is None
+    # What is left for the single ones stays as it was, and so does what the player wrote.
+    assert asked == {STORM: not (packs and built_in), STRAFE: True}

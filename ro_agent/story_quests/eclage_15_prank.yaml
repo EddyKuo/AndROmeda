@@ -1,0 +1,220 @@
+# 埃克拉珠宮殿裡的惡作劇，Base 120：三個人的東西被多米尼克弄丟，幫他們補齊，再反過來捉弄他。
+# 全部 125 萬 Base 經驗，沒有 Job 經驗；另外有四樣可以吃的藥草和 2 枚史波浪壯麗硬幣。
+# 材料都是低等怪掉的，花時間的是城外的 20 隻花妖精和 10 個橡實堆（Lv.143、Lv.141，HP 8 萬）。
+# 任務做完就從任務視窗消失，所以用 order 記先後；忘記了就從艾琳開始問，每個人的話都看得出是第幾步。
+chapter: 埃克拉珠
+name: 埃克拉珠的惡作劇
+opens: 多米尼克書架上的書
+levels: [120, 275]
+script: npc/re/quests/quests_eclage.txt
+quest_ids: [4254, 4255, 4256, 4257, 4258, 4259, 4260, 4261, 4262, 4263, 4264]
+exp: [1250000, 0]
+reward: [{item: 12812, count: 1}, {item: 12813, count: 1}, {item: 12814, count: 1}, {item: 12815, count: 1}, {item: 6081, count: 2}]
+never_sell: [511, 905, 1016, 1097, 6558, 7001, 6562, 6563]
+finished:
+- {zh: 你可以在廣場的書架上盡情閱讀想看的書, en: "You'll be able to read as many books as you want from the bookshelves in the plaza"}
+steps:
+# 布納豐的老鼠
+- when: {quest: 4264}
+  do: talk
+  npc: {name: 多米尼克, map: ecl_in01, x: 80, y: 77, touch: true}
+  nearest_town: eclage
+  retry: 3
+  answers:
+  - {zh: 是。, en: Yes.}
+  next: {no_quest: true, order: 7}
+  source: quests_eclage.txt:7782-7801
+- when: {quest: 4263, has: {1016: 2}}
+  do: talk
+  npc: &bourbon {name: 布納豐, map: ecl_in03, x: 175, y: 69, warps: 4}
+  nearest_town: eclage
+  needs_room: {slots: 1, weight: 10}
+  takes: [{item: 1016, count: 2}]
+  gives: [{item: 6562, count: 1}]
+  next: {quest: 4264}
+  source: quests_eclage.txt:7384-7417
+- when: {quest: 4263}
+  do: gather
+  items:
+  - item: 1016  # 鼠尾
+    count: 2
+    from:
+    - {monster: 1175, map: mjo_dun01, amount: 63, chance_pct: 45}
+- when: {no_quest: true, order: 6}
+  do: talk
+  npc: *bourbon
+  nearest_town: eclage
+  answers:
+  - {zh: 好啊！, en: "Sure!"}
+  told:
+  - {zh: 多米尼克碰到老鼠會怎麼樣呢, en: What could Dominic have done about the rat, order: 7}
+  next: {quest: 4263}
+  source: quests_eclage.txt:7341-7383,7419-7460
+# 艾琳的雜草：種在書架旁邊，踩到那裡就會問
+- when: {quest: 4262}
+  do: talk
+  npc: {map: ecl_in01, x: 79, y: 84, touch: true}
+  nearest_town: eclage
+  retry: 3
+  answers:
+  - {zh: 來吧。, en: Do it.}
+  next: {no_quest: true, order: 6}
+  source: quests_eclage.txt:7805-7830
+- when: {quest: 4261, has: {511: 1, 905: 1}}
+  do: talk
+  npc: &eirinn {name: 艾琳, map: ecl_in02, x: 160, y: 36, warps: 4}
+  nearest_town: eclage
+  needs_room: {slots: 1, weight: 10}
+  takes: [{item: 511, count: 1}, {item: 905, count: 1}]
+  gives: [{item: 6563, count: 1}]
+  next: {quest: 4262}
+  source: quests_eclage.txt:7152-7188
+- when: {quest: 4261}
+  do: gather
+  items:
+  - item: 511  # 綠色藥草
+    count: 1
+    from: &herbs
+    - {monster: 1007, map: prt_fild06, amount: 149, chance_pct: 30}
+  - item: 905  # 植物梗
+    count: 1
+    from: &stems
+    - {monster: 1020, map: gef_fild04, amount: 125, chance_pct: 80}
+- when: {no_quest: true, order: 5}
+  do: talk
+  npc: *eirinn
+  nearest_town: eclage
+  answers:
+  - {zh: 好啊！, en: "Sure!"}
+  next: {quest: 4261}
+  source: quests_eclage.txt:7124-7151
+# 找出是誰弄的
+- when: {quest: 4260}
+  do: talk
+  npc: &cecilia {name: 聖西利亞, map: ecl_in01, x: 26, y: 88}
+  nearest_town: eclage
+  answers:
+  - {zh: 把多米尼克的事告訴聖西利亞。, en: Tell Cecilia about Dominic.}
+  next: {no_quest: true, order: 5}
+  source: quests_eclage.txt:7679-7709
+- when: {no_quest: true, order: 4}
+  do: talk
+  npc: {name: 多米尼克, map: ecl_in01, x: 80, y: 77}
+  nearest_town: eclage
+  answers:
+  - {zh: 聖西利亞說……, en: Cecilia says...}
+  next: {quest: 4260}
+  source: quests_eclage.txt:7740-7768
+- when: {quest: 4258}
+  do: talk
+  npc: *eirinn
+  nearest_town: eclage
+  next: {quest: 4257}
+  source: quests_eclage.txt:7092-7116
+- when: {quest: 4259}
+  do: talk
+  npc: *bourbon
+  nearest_town: eclage
+  next: {quest: 4257}
+  source: quests_eclage.txt:7315-7333
+- when: {quest: 4257}
+  do: talk
+  npc: *cecilia
+  nearest_town: eclage
+  next: {no_quest: true, order: 4}
+  source: quests_eclage.txt:7633-7664
+- when: {quest: 4256, has: {6558: 10, 1097: 10, 7001: 10}}
+  do: talk
+  npc: *cecilia
+  nearest_town: eclage
+  takes: [{item: 6558, count: 10}, {item: 1097, count: 10}, {item: 7001, count: 10}]
+  next: {no_quest: true, order: 3}
+  source: quests_eclage.txt:7555-7597
+- when: {quest: 4256}
+  do: gather
+  items:
+  - item: 6558  # 橡實堆
+    count: 10
+    from:
+    - {monster: 2364, map: ecl_fild01, amount: 73, chance_pct: 30}
+  - item: 1097  # 破舊書頁
+    count: 10
+    from:
+    - {monster: 1195, map: c_tower1, amount: 107, chance_pct: 24.25}
+  - item: 7001  # 黴菌粉末
+    count: 10
+    from:
+    - {monster: 1199, map: c_tower1, amount: 107, chance_pct: 26.68}
+- when: {quest: 4255, hunted: true}
+  do: talk
+  npc: *bourbon
+  nearest_town: eclage
+  needs_room: {slots: 1, weight: 10}
+  gives: [{item: 6081, count: 2}]
+  next: {no_quest: true, order: 2}
+  source: quests_eclage.txt:7288-7306
+- when: {quest: 4255}
+  do: gather
+  items:
+  - {kill: 2363, quest: 4255, count: 20, from: [{map: ecl_fild01}]}
+- when: {quest: 4254, has: {511: 10}}
+  do: talk
+  npc: *eirinn
+  nearest_town: eclage
+  needs_room: {slots: 4, weight: 20}
+  answers:
+  - {zh: 交出藥草, en: Give Herbs}
+  takes: [{item: 511, count: 10}]
+  gives: [{item: 12812, count: 1}, {item: 12813, count: 1}, {item: 12814, count: 1}, {item: 12815, count: 1}]
+  next: {no_quest: true, order: 1}
+  source: quests_eclage.txt:7050-7079
+- when: {quest: 4254}
+  do: gather
+  items:
+  - {item: 511, count: 10, from: *herbs}
+- when: {no_quest: true, order: 7}
+  do: talk
+  npc: *cecilia
+  nearest_town: eclage
+  next: {order: 99}
+  source: quests_eclage.txt:7710-7734
+- when: {no_quest: true, order: 3}
+  do: talk
+  npc: *cecilia
+  nearest_town: eclage
+  next: {quest: 4257}
+  source: quests_eclage.txt:7598-7632
+- when: {no_quest: true, order: 2}
+  do: talk
+  npc: *cecilia
+  nearest_town: eclage
+  answers:
+  - {zh: 你在做什麼？, en: "What are you doing?"}
+  - {zh: 好吧。, en: Fine.}
+  told:
+  - {zh: 我覺得多米尼克可能知道些什麼, en: I have a feeling that Dominic might know something, order: 4}
+  - {zh: 問他們最近有沒有借過或看過什麼書, en: Ask them if they have borrowed or read any books recently, order: 3}
+  next: {quest: 4256}
+  source: quests_eclage.txt:7473-7553
+- when: {no_quest: true, order: 1}
+  do: talk
+  npc: *bourbon
+  nearest_town: eclage
+  answers:
+  - {zh: 好啊！, en: "Sure!"}
+  told:
+  - {zh: 到處都找不到我的筆, en: "I can't find my pen anywhere", order: 2}
+  next: {quest: 4255}
+  source: quests_eclage.txt:7233-7269
+- when: {no_quest: true, order: 0}
+  do: talk
+  npc: *eirinn
+  nearest_town: eclage
+  answers:
+  - {zh: 好啊！, en: "Sure!"}
+  told:
+  - {zh: 為什麼還是沒好轉, en: "but why isn't it getting better", order: 1}
+  - {zh: 聖西利亞在調查什麼嗎, en: Is Cecilia investing something, order: 4}
+  - {zh: 我在這裡都聽得到多米尼克的慘叫, en: I could hear Dominic screaming from here, order: 6}
+  next: {quest: 4254}
+  source: quests_eclage.txt:7008-7048,7081-7090,7118-7121

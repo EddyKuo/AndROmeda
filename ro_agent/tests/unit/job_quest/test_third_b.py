@@ -340,7 +340,7 @@ def test_before_a_trial_the_bag_takes_more_potions(monkeypatch: pytest.MonkeyPat
     monkeypatch.setattr(goods.potions, "last_a_while", lambda *_: True)
     monkeypatch.setattr(goods.potions, "pick", lambda _, room, zeny: seen.append(room) or {})
     monkeypatch.setattr(goods.progress, "due", lambda _: SimpleNamespace(stock_up=stocked))
-    town = TownService(return_weight_pct=60 + goods.LEAST_LOOT_PCT, resume_weight_pct=60)
+    town = TownService(return_weight_pct=60 + TownService().least_loot_pct, resume_weight_pct=60)
     s: Any = SimpleNamespace(
         me=SimpleNamespace(weight=10_000, max_weight=25_000),
         config=SimpleNamespace(town_service=town),

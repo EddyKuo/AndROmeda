@@ -1,0 +1,109 @@
+# 每天一次，三塊田各做一件事，做哪一件由任務（16367–16375）指定。
+# 另外照升級所需給 Base 經驗：第一次（16364）10% 和 850,000 Job，之後（16366）3% 和 300,000 Job。
+# 做完的那塊田任務會消失，三塊都做完再回去找農場工人。
+name: 柯爾的菜園
+chapter: EP17.1 虛幻浮現
+levels: [130, 275]
+script: npc/re/quests/quests_17_1.txt
+quest_ids: [16364, 16366, 16367, 16368, 16369, 16370, 16371, 16372, 16373, 16374, 16375]
+after: 虛幻浮現 柯爾的回憶
+exp: [0, 300000]
+kind: daily
+again: 16365
+reward: [{item: 25669, count: 5}, {item: 25723, count: 1}]
+steps:
+- when: {quest: 16367}
+  do: talk
+  npc: {name: 葡萄, map: sp_cor, x: 249, y: 85}
+  nearest_town: sp_os
+  answers:
+  - {zh: 抓蚜蟲。, en: Catch aphids.}
+  next: {no_quest: true}
+  source: "quests_17_1.txt:8235-8291"
+- when: {quest: 16368}
+  do: talk
+  npc: {name: 葡萄, map: sp_cor, x: 249, y: 85}
+  nearest_town: sp_os
+  answers:
+  - {zh: 施肥。, en: Spread fertilizer.}
+  next: {no_quest: true}
+  source: "quests_17_1.txt:8235-8291"
+- when: {quest: 16369}
+  do: talk
+  npc: {name: 葡萄, map: sp_cor, x: 249, y: 85}
+  nearest_town: sp_os
+  answers:
+  - {zh: 拔雜草。, en: Pull weeds.}
+  next: {no_quest: true}
+  source: "quests_17_1.txt:8235-8291"
+- when: {quest: 16370}
+  do: talk
+  npc: {name: 豌豆, map: sp_cor, x: 160, y: 135}
+  nearest_town: sp_os
+  answers:
+  - {zh: 抓蚜蟲。, en: Catch aphids.}
+  next: {no_quest: true}
+  source: "quests_17_1.txt:8119-8175"
+- when: {quest: 16371}
+  do: talk
+  npc: {name: 豌豆, map: sp_cor, x: 160, y: 135}
+  nearest_town: sp_os
+  answers:
+  - {zh: 施肥。, en: Spread fertilizer.}
+  next: {no_quest: true}
+  source: "quests_17_1.txt:8119-8175"
+- when: {quest: 16372}
+  do: talk
+  npc: {name: 豌豆, map: sp_cor, x: 160, y: 135}
+  nearest_town: sp_os
+  answers:
+  - {zh: 拔雜草。, en: Pull weeds.}
+  next: {no_quest: true}
+  source: "quests_17_1.txt:8119-8175"
+- when: {quest: 16373}
+  do: talk
+  npc: {name: 南瓜, map: sp_cor, x: 240, y: 87}
+  nearest_town: sp_os
+  answers:
+  - {zh: 抓蚜蟲。, en: Catch aphids.}
+  next: {no_quest: true}
+  source: "quests_17_1.txt:8177-8233"
+- when: {quest: 16374}
+  do: talk
+  npc: {name: 南瓜, map: sp_cor, x: 240, y: 87}
+  nearest_town: sp_os
+  answers:
+  - {zh: 施肥。, en: Spread fertilizer.}
+  next: {no_quest: true}
+  source: "quests_17_1.txt:8177-8233"
+- when: {quest: 16375}
+  do: talk
+  npc: {name: 南瓜, map: sp_cor, x: 240, y: 87}
+  nearest_town: sp_os
+  answers:
+  - {zh: 拔雜草。, en: Pull weeds.}
+  next: {no_quest: true}
+  source: "quests_17_1.txt:8177-8233"
+- when: {quest_any: [16364, 16366]}
+  do: talk
+  npc: {name: 農場工人, map: sp_cor, x: 246, y: 97}
+  nearest_town: sp_os
+  needs_room: {slots: 2, weight: 200}
+  next: {quest: 16365}
+  source: "quests_17_1.txt:7972-8117"
+- when: {quest: 16365, timer: over}
+  do: talk
+  npc: {name: 農場工人, map: sp_cor, x: 246, y: 97}
+  nearest_town: sp_os
+  answers:
+  - {zh: 幫忙。, en: Help.}
+  next: {quest_any: [16364, 16366]}
+  source: "quests_17_1.txt:7972-8117"
+- when: {no_quest: true}
+  do: talk
+  npc: {name: 農場工人, map: sp_cor, x: 246, y: 97}
+  nearest_town: sp_os
+  answers:
+  - {zh: 幫忙。, en: Help.}
+  next: {quest_any: [16364, 16366]}
+  source: "quests_17_1.txt:7972-8117"

@@ -14,7 +14,7 @@
 | 316 | [環境音與貼圖捲動](31-render/316-ambient-uv.md) | 地圖音源、RSM2 貼圖捲動 | [`audio/`](../../ro_client/src/audio/README.md) `ambient_sound.cpp`；[`render/`](../../ro_client/src/render/README.md) `map_model_animation.cpp` |
 | 317 | [天氣開關](31-render/317-weather-switch.md) | 設定視窗與啟動參數 | [`weather/`](../../ro_client/src/weather/README.md) `weather.cpp`、`weather_command.cpp` |
 | 318 | [GR2 模型](31-render/318-gr2.md) | 公會旗、華麗金屬、守護者等 3D 模型 | [`ro_core/src`](../../ro_core/src/README.md) `gr2.cpp`、`gr2_pose.cpp`；[`render/`](../../ro_client/src/render/README.md) `map_unit_model.cpp` |
-| 319 | [坐騎身體](31-render/319-mount-bodies.md) | 職業坐騎、通用坐騎與服裝，對照表在 [319-mount-bodies.tsv](31-render/319-mount-bodies.tsv) | [`world/`](../../ro_client/src/world/README.md) `mount_body.cpp` |
+| 319 | [坐騎身體](31-render/319-mount-bodies.md) | 職業坐騎、通用坐騎與服裝，對照表在 [319-mount-bodies.tsv](31-render/319-mount-bodies.tsv)；跟著獵人的鷹、遊俠的狼 | [`world/`](../../ro_client/src/world/README.md) `mount_body.cpp`、`companion_follow.cpp` |
 
 ## 32 技能與特效
 
@@ -28,6 +28,7 @@
 | 326 | [技能說明](32-skills/326-skill-description.md) | 還沒學的技能、快捷列上的技能，檢查結果在 [326-skill-tree-check.tsv](32-skills/326-skill-tree-check.tsv) | [`windows/`](../../ro_client/src/windows/README.md) `skill_window.cpp` |
 | 327 | [冷卻扇形](32-skills/327-cooldown-fan.md) | 技能和物品圖示上的冷卻效果 | [`skills/`](../../ro_client/src/skills/README.md) `cooldowns.cpp` |
 | 328 | [物品特效與血條](32-skills/328-item-use-effects.md) | 喝藥水的特效、打死魔物後的血條 | [`effects/`](../../ro_client/src/effects/README.md) `item_use_effects.hpp` |
+| 329 | [傷害數字](32-skills/329-damage-numbers.md) | 普通攻擊、暴擊、連擊、Miss、補血的數字，照原版的圖和動作 | [`world/`](../../ro_client/src/world/README.md) `damage_number.*` |
 
 ## 33 介面
 

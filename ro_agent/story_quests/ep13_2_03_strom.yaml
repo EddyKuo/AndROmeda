@@ -1,0 +1,49 @@
+# 「守住和平」：魔怒克的加爾頓 史特姆請人除掉史波浪壯麗粗暴者的傷口 1 樓的兩隻頭目。只能做一次。
+# Base 50,000、Job 30,000、魔怒克銅幣 10 枚。
+# 兩種各只有 2 隻，倒下以後 15 分鐘才會再出現（re/mobs/dungeons/nyd_dun.txt:19-20），找不到就等。
+# 精靈阿科的請託做到樹根的洞（ep13_mdrama 大於 5）就會給。這裡寫成做完才接，免得兩件事搶著做。
+name: 守住和平
+chapter: EP13.2 與異種族的相遇
+after: 精靈阿科的請託
+levels: [120, 275]
+script: npc/quests/quests_13_2.txt
+quest_ids: [7074, 7075]
+exp: [50000, 30000]
+reward: [{item: 6080, count: 10}]
+never_sell: [2782, 6080]
+steps:
+- when: {no_quest: true}
+  do: talk
+  npc: &strom {map: manuk, x: 252, y: 116}
+  nearest_town: manuk
+  wear: [2782]
+  needs_room: &room {slots: 1, weight: 100}
+  answers:
+  - {zh: 維持和平。, en: Keep the peace.}
+  next: {quest: 7074}
+  source: quests_13_2.txt:2720-2753
+# 打完了，從樹幹爬出去：洞裡沒有傳點，蝴蝶翅膀用完時只有這條路。
+- when: {quest_any: [7074, 7075], hunted: true, map: nyd_dun01}
+  do: talk
+  npc: {map: nyd_dun01, x: 62, y: 233, touch: true}
+  stand: [62, 232]
+  nearest_town: nyd_dun01
+  fight_back: true
+  answers:
+  - {zh: 爬上去。, en: Climb up.}
+  next: {map: spl_fild01}
+  source: quests_13_2.txt:1334-1350
+- when: {quest_any: [7074, 7075], hunted: true}
+  do: talk
+  npc: *strom
+  nearest_town: manuk
+  wear: [2782]
+  needs_room: *room
+  next: {order: 99}
+  source: quests_13_2.txt:2762-2788
+- when: {quest: 7074}
+  do: gather
+  items:
+  - {kill: 2017, quest: 7074, count: 1, from: [{map: nyd_dun01}]}
+  - {kill: 2018, quest: 7075, count: 1, from: [{map: nyd_dun01}]}
+  source: quests_13_2.txt:2754-2755

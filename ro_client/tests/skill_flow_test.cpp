@@ -86,7 +86,6 @@ int main() {
     // Blue combo (TK_STORMKICK) on a player: COMBO_B final.
     numbers = damage_numbers({413, 50, 1, 300, 8, true, true, false});
     check(numbers.size() == 1 && numbers[0].blue && numbers[0].kind == Kind::combo_final, "blue combo");
-    check(near(life_ms(Kind::combo), 3000) && near(life_ms(Kind::damage), 1500), "Damage.js delays");
     check(color(Kind::heal, false)[1] == 255 && color(Kind::heal, false)[0] == 0, "heal green");
 
     check(heal_in_level(28) && heal_in_level(2043) && heal_in_level(2051) && !heal_in_level(34), "heal skills");

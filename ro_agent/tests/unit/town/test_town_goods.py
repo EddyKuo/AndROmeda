@@ -39,6 +39,8 @@ SUPPLIES = {"白色藥水": {"min": 5, "keep": 15, "buy_to": 20}}
 class _Asked:
     """As much of a situation as the question needs."""
 
+    quest = None
+
     def __init__(self, items: dict[str, Any]) -> None:
         self.profile = demo_profile(items)
         self.config = self.profile.settings.config

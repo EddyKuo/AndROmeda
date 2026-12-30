@@ -1,0 +1,270 @@
+# 穆拉村的草精研究員，Base 100：100 萬／400 萬經驗和 37 枚以上的穆拉村硬幣，是穆拉村硬幣最多的一條任務（一件裝備 10 枚）。
+# 要分好幾天做：打贏一次詭異生物要等 1 小時（共四次），化驗三溫暖的水 1 天，比對標本 6 小時（三次有兩次要重做），最後 12 小時。
+# 等的時候 agent 回去練功，時間到了再回來。研究員凌晨 0 點到 5 點在睡覺，那時候去問會白跑一趟，之後再問。
+# 詭異生物不是怪，是對話裡的回合制：雙方都是 200 HP。用牙齒咬每次 50、五次中一次，比另外兩招容易贏，估計十次贏四次；
+# 輸了 HP 剩 1%，被送回研究員旁邊，不會死，也不會掉東西。牠只在池子裡被踩到時有五分之一的機會出現。
+chapter: 穆拉
+name: 草精研究員的實驗
+levels: [100, 275]
+script: npc/re/quests/quests_mora.txt
+quest_ids: [5016, 5017, 5018, 5019, 5020, 5021, 5022, 5023, 5024, 5025, 5026, 5027, 5028, 5029]
+exp: [1000000, 4000000]
+reward: [{item: 6380, count: 37}]
+never_sell: [1092, 6380, 6385, 6386, 6387, 6388, 6389]
+finished:
+- {zh: 該不會是你突然想看, en: Could it be that you suddenly want to look at}
+steps:
+- when: {quest: 5028, timer: running}
+  do: wait
+  how: 研究員要 12 小時才比對得完
+- when: {quest: 5028}
+  do: talk
+  npc: &researcher {name: 草精研究員, map: mora, x: 31, y: 138}
+  nearest_town: mora
+  needs_room: &room {slots: 1, weight: 50}
+  retry: 3
+  answers:
+  - {zh: 其實，我不想看。, en: "Actually, I don't want to."}
+  gives: [{item: 6380, count: 30}]
+  next: {order: 99}
+  source: quests_mora.txt:3196-3322
+# 四個小坑的水，一次只收一個：東、西、南、北。取水要讀條 5 秒，挨一下就斷，斷了視窗不會自己關，所以等 7 秒就關掉，先把怪清掉再來
+- when: {quest: 5027, has: {6389: 1}}
+  do: talk
+  npc: *researcher
+  nearest_town: mora
+  needs_room: *room
+  takes: [{item: 6389, count: 1}]
+  gives: [{item: 6380, count: 4}]
+  next: {quest: 5028}
+  source: quests_mora.txt:3151-3194
+- when: {quest: 5027}
+  do: talk
+  npc: {map: bif_fild02, x: 113, y: 340}
+  nearest_town: &fields bif_fild02
+  fight_back: true
+  well_pct: 80
+  page_s: 7
+  retry: 8
+  answers: &water
+  - {zh: 採集樣本。, en: Collect a sample.}
+  next: {has: {6389: 1}}
+  source: quests_mora.txt:4221-4270,4364
+- when: {quest: 5026, has: {6389: 1}}
+  do: talk
+  npc: *researcher
+  nearest_town: mora
+  needs_room: *room
+  takes: [{item: 6389, count: 1}]
+  gives: [{item: 1092, count: 1}]
+  next: {quest: 5027}
+  source: quests_mora.txt:3119-3150
+- when: {quest: 5026}
+  do: talk
+  npc: {map: bif_fild02, x: 223, y: 71}
+  nearest_town: *fields
+  fight_back: true
+  well_pct: 80
+  page_s: 7
+  retry: 8
+  answers: *water
+  next: {has: {6389: 1}}
+  source: quests_mora.txt:4221-4270,4363
+- when: {quest: 5025, has: {6389: 1}}
+  do: talk
+  npc: *researcher
+  nearest_town: mora
+  needs_room: *room
+  takes: [{item: 6389, count: 1}]
+  gives: [{item: 1092, count: 1}]
+  next: {quest: 5026}
+  source: quests_mora.txt:3091-3118
+- when: {quest: 5025}
+  do: talk
+  npc: {map: bif_fild02, x: 65, y: 109}
+  nearest_town: *fields
+  fight_back: true
+  well_pct: 80
+  page_s: 7
+  retry: 8
+  answers: *water
+  next: {has: {6389: 1}}
+  source: quests_mora.txt:4221-4270,4362
+- when: {quest: 5024, has: {6389: 1}}
+  do: talk
+  npc: *researcher
+  nearest_town: mora
+  needs_room: *room
+  takes: [{item: 6389, count: 1}]
+  gives: [{item: 1092, count: 1}]
+  next: {quest: 5025}
+  source: quests_mora.txt:3062-3090
+- when: {quest: 5024}
+  do: talk
+  npc: {map: bif_fild02, x: 315, y: 285}
+  nearest_town: *fields
+  fight_back: true
+  well_pct: 80
+  page_s: 7
+  retry: 8
+  answers: *water
+  next: {has: {6389: 1}}
+  source: quests_mora.txt:4221-4270,4361
+# 牙齒或鱗片各 10 個，三次有兩次說不是牠的，要再撿一次
+- when: {quest: 5023, timer: running}
+  do: wait
+  how: 研究員要 6 小時才比對得完
+- when: {quest: 5023}
+  do: talk
+  npc: *researcher
+  nearest_town: mora
+  needs_room: *room
+  retry: 3
+  next: {quest_any: [5021, 5022, 5024]}
+  source: quests_mora.txt:2981-3061
+- when: {quest: 5022, has: {6388: 10}}
+  do: talk
+  npc: *researcher
+  nearest_town: mora
+  needs_room: *room
+  takes: [{item: 6388, count: 10}]
+  gives: [{item: 6380, count: 1}]
+  next: {quest: 5023}
+  source: quests_mora.txt:2931-2973
+- when: {quest: 5021, has: {6387: 10}}
+  do: talk
+  npc: *researcher
+  nearest_town: mora
+  needs_room: *room
+  takes: [{item: 6387, count: 10}]
+  gives: [{item: 6380, count: 1}]
+  next: {quest: 5023}
+  source: quests_mora.txt:2931-2973
+- when: {quest: 5022}
+  do: talk
+  retry: 150
+  pages: 600
+  in_turn: true
+  npc: &pool {map: mora, x: 108, y: 86}
+  nearest_town: mora
+  # 池子裡的五處，用過的要等 10–60 秒；最後一個是詭異生物，牠在的時候池子不能用，要先打
+  also: &pools
+  - {map: mora, x: 107, y: 82}
+  - {map: mora, x: 113, y: 84}
+  - {map: mora, x: 116, y: 81}
+  - {map: mora, x: 118, y: 86}
+  - {map: mora, x: 114, y: 79}
+  answers: &bath
+  - {zh: 採集樣本。, en: Collect samples.}
+  - {zh: 再仔細找找。, en: Look further.}
+  - {zh: 用牙齒攻擊。, en: Attack using teeth.}
+  - {zh: 閃避。, en: Dodge.}
+  - {zh: 檢查詭異生物的身體。, en: Check the body of the unidentified creature.}
+  gives: [{item: 6388, count: 10}]
+  next: {has: {6388: 10}}
+  source: quests_mora.txt:4082-4180
+- when: {quest: 5021}
+  do: talk
+  retry: 150
+  pages: 600
+  in_turn: true
+  npc: *pool
+  nearest_town: mora
+  also: *pools
+  answers: *bath
+  gives: [{item: 6387, count: 10}]
+  next: {has: {6387: 10}}
+  source: quests_mora.txt:4082-4180
+# 三溫暖的水 10 管
+- when: {quest: 5020, timer: running}
+  do: wait
+  how: 研究員要 24 小時才化驗得完
+- when: {quest: 5020}
+  do: talk
+  npc: *researcher
+  nearest_town: mora
+  retry: 3
+  next: {quest_any: [5021, 5022]}
+  source: quests_mora.txt:2889-2930
+- when: {quest: 5019, has: {6386: 10}}
+  do: talk
+  npc: *researcher
+  nearest_town: mora
+  needs_room: *room
+  takes: [{item: 6386, count: 10}]
+  gives: [{item: 6380, count: 1}]
+  next: {quest: 5020}
+  source: quests_mora.txt:2854-2888
+- when: {quest: 5019}
+  do: talk
+  retry: 150
+  pages: 600
+  in_turn: true
+  npc: *pool
+  nearest_town: mora
+  also: *pools
+  answers: *bath
+  gives: [{item: 6386, count: 10}]
+  next: {has: {6386: 10}}
+  source: quests_mora.txt:4082-4126
+- when: {quest: 5018}
+  do: talk
+  npc: *researcher
+  nearest_town: mora
+  needs_room: {slots: 2, weight: 100}
+  retry: 3
+  gives: [{item: 1092, count: 10}]
+  next: {quest: 5019}
+  source: quests_mora.txt:2816-2853
+# 拿回工具箱、欺負牠三次。每打贏一次，1 小時內不會再出現
+- when: {quest: 5016, has: {6385: 1}}
+  do: talk
+  npc: *researcher
+  nearest_town: mora
+  needs_room: *room
+  retry: 3
+  takes: [{item: 6385, count: 1}]
+  gives: [{item: 6380, count: 1}]
+  next: {quest: 5029}
+  source: quests_mora.txt:2669-2721
+- when: {quest: 5029, timer: running}
+  do: wait
+  how: 詭異生物躲起來了，1 小時後才會再出現
+- when: {quest_any: [5016, 5017]}
+  do: talk
+  retry: 40
+  in_turn: true
+  stops:
+  - npc: {map: mora, x: 114, y: 79}
+    nearest_town: mora
+    pages: 600
+    answers:
+    - {zh: 用牙齒攻擊。, en: Attack using teeth.}
+    - {zh: 閃避。, en: Dodge.}
+    inputs:
+    - {kind: text, value: 搔癢, free: true}
+  - npc: {map: mora, x: 108, y: 86, touch: true}
+    nearest_town: mora
+    also:
+    - {map: mora, x: 113, y: 84}
+    - {map: mora, x: 118, y: 86}
+  gives: [{item: 6385, count: 1}]
+  next: {quest_any: [5029, 5018]}
+  source: quests_mora.txt:3454-3800,4182-4215
+- when: {quest: 5029}  # 工具箱交了，過 1 小時再去，五次有一次會派工作
+  do: talk
+  npc: *researcher
+  nearest_town: mora
+  retry: 40
+  next: {quest: 5017}
+  source: quests_mora.txt:2722-2798
+- when: {no_quest: true}
+  do: talk
+  npc: *researcher
+  nearest_town: mora
+  retry: 40
+  answers:
+  - {zh: "……　……", en: "... ..."}
+  - {zh: 幫助他。, en: Help him.}
+  next: {quest_any: [5016, 5017]}
+  source: quests_mora.txt:2548-2665,2722-2798

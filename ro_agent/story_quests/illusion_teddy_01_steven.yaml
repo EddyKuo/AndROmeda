@@ -1,0 +1,91 @@
+# 羅斯里安帝國（ein_d02_i，幻影艾音貝赫礦坑）的劇情，Base 150 起。要幫咳嗽的青年找到躲在裡面的史蒂芬。
+# 做完三個人才給每日任務（../exp_quests/teddy.yaml）。任務編號和 NPC 變數一起變，全程看任務視窗就好。
+# 打的 11563、11564 是同時掛著的兩個任務，兩個都打完才能回報。
+chapter: 羅斯里安帝國
+name: 躲在礦坑裡的史蒂芬
+levels: [150, 275]
+script: npc/re/quests/quests_illusion_dungeons.txt
+quest_ids: [11556, 11557, 11558, 11559, 11560, 11561, 11562, 11563, 11564]
+exp: [3500000, 2500000]
+reward: [{item: 25271, count: 5}]
+opens: [羅斯里安帝國三個每日任務]
+finished:  # 咳嗽的青年
+- {zh: 咳嗽好像好多了, en: my cough seems to be getting better}
+steps:
+- when: {quest_any: [11563, 11564], hunted: true}
+  do: talk
+  npc: &steven {name: 史蒂芬, map: ein_d02_i, x: 170, y: 193}
+  nearest_town: ein_d02_i
+  needs_room: {slots: 1}
+  answers:
+  - {zh: 關於泰迪熊, en: About Teddy Bear}
+  next: {order: 99}
+  source: quests_illusion_dungeons.txt:12242-12314
+- when: {quest_any: [11563, 11564]}
+  do: gather
+  items:
+  - {kill: 20255, quest: 11563, count: 10, from: [{map: ein_d02_i}]}
+  - {kill: 20256, quest: 11563, count: 10, from: [{map: ein_d02_i}]}
+  - {kill: 20257, quest: 11563, count: 10, from: [{map: ein_d02_i}]}
+  - {kill: 20259, quest: 11564, count: 10, from: [{map: ein_d02_i}]}
+  - {kill: 20258, quest: 11564, count: 10, from: [{map: ein_d02_i}]}
+- when: {quest: 11562}
+  do: talk  # 踩到就開始演，一群泰迪熊
+  npc: {name: 可疑的地方, map: ein_d02_i, x: 132, y: 233, touch: true}
+  nearest_town: ein_d02_i
+  fight_back: true
+  next: {quest: 11563, with: [11564]}
+  source: quests_illusion_dungeons.txt:12417-12588
+- when: {quest: 11561}
+  do: talk
+  npc: *steven
+  nearest_town: ein_d02_i
+  next: {quest: 11562}
+  source: quests_illusion_dungeons.txt:12203-12231
+- when: {quest: 11560}
+  do: talk
+  npc: &young {name: 咳嗽的青年, map: einbroch, x: 149, y: 242}
+  nearest_town: einbroch
+  answers:
+  - {zh: 把錢交給他, en: Pass the money}
+  next: {quest: 11561}
+  source: quests_illusion_dungeons.txt:11912-11938
+- when: {quest: 11559}
+  do: talk
+  npc: *steven
+  nearest_town: ein_d02_i
+  answers:
+  - {zh: 告訴他咳嗽的青年的事。, en: Tell him about the coughing young man.}
+  next: {quest: 11560}
+  source: quests_illusion_dungeons.txt:12137-12184
+- when: {quest: 11558}
+  do: talk  # 走到 3 格內他就自己開口
+  npc: *steven
+  nearest_town: ein_d02_i
+  next: {quest: 11559}
+  source: quests_illusion_dungeons.txt:12114-12135
+- when: {quest: 11557}
+  do: talk
+  npc: {name: 泰迪熊, map: ein_dun01, x: 189, y: 85}
+  nearest_town: ein_dun01
+  answers:
+  - {zh: 關於那個男人。, en: About the man.}
+  next: {quest: 11558}
+  source: quests_illusion_dungeons.txt:12036-12066
+- when: {quest: 11556}
+  do: talk
+  npc: {name: 泰迪熊, map: ein_dun01, x: 198, y: 79}
+  nearest_town: ein_dun01
+  answers:
+  - {zh: 你們為什麼站在這裡？, en: Why are you standing here?}
+  next: {quest: 11557}
+  source: quests_illusion_dungeons.txt:11968-11994
+- when: {no_quest: true}
+  do: talk
+  npc: *young
+  nearest_town: einbroch
+  answers:
+  - {zh: 幫助他, en: Help him}
+  - {zh: 你最好休息一下, en: "You'd better take a break"}
+  next: {quest: 11556}
+  source: quests_illusion_dungeons.txt:11826-11884

@@ -1,0 +1,59 @@
+# 灰狼村（wolfvill）的每日打怪任務，EP18 主線到了村子才有，清晨四點換日。每次另外給 3 個紫水晶碎片、聲望 30。
+# 每一個要先做完那個人的第一件事（story_quests 的 ep18_04 到 ep18_12）。人和打怪的地方中間都是走路：
+# 灰狼村 276,25 走到灰狼叢林（gw_fild01），叢林 279,335 的繩子下歐茲迷宮，叢林 135,9 走到 gw_fild02。
+# 怪物 Base 177～188，每隻約 150～240 萬 HP。18086 算的是叢林裡任何怪。
+# 等級只有 11738（二樓）會問，其他的在主線已經問過 Base 170。數字讀自 npc/re/quests/quests_18.txt 和 db/re/quest_db.yml。
+family: wolfvill
+name: 灰狼村的委託：
+script: npc/re/quests/quests_18.txt
+way_min: 7
+by_words: true
+town: wolfvill
+npc: [wolfvill, 143, 113]
+needs_room: {slots: 1}
+each:
+- map: oz_dun01
+  after: 歐茲迷宮與小販
+  level: 170
+  until: 205
+  quest: 11736
+  again: 11737
+  count: {21295: 20}
+  exp: [4364880, 3000000]
+  answers:
+  - {zh: "Oz迷宮1樓 [170]", en: "Oz Labyrinth 1F [170]"}
+  - {zh: 接受。, en: Accept.}
+- map: oz_dun02
+  after: 歐茲迷宮與小販
+  level: 200
+  until: 235
+  quest: 11738
+  again: 11739
+  count: {21298: 20}
+  exp: [11588320, 3000000]
+  answers:
+  - {zh: "Oz迷宮2樓 [200]", en: "Oz Labyrinth 2F [200]"}
+  - {zh: 收下, en: Accept}
+- map: gw_fild01
+  after: 歐茲迷宮
+  npc: [gw_fild01, 32, 101]
+  level: 170
+  until: 215
+  quest: 18086
+  again: 18087
+  count: 30
+  exp: [9956480, 2000000]
+  answers:
+  - {zh: 讓灰狼叢林更安全, en: Make Grey Wolf Forest safer}
+  - {zh: 接受委託, en: Accept the request}
+- map: gw_fild02
+  after: 睡不著
+  npc: [wolfvill, 147, 97]
+  level: 170
+  until: 220
+  quest: 16549
+  again: 16550
+  count: {21306: 30}
+  exp: [10318080, 3000000]
+  answers:
+  - {zh: 沒問題，我會把牠們全部抓光。, en: "For sure, I will catch them all."}

@@ -17,10 +17,6 @@ from ro_agent.rules.first_jobs import STORAGE_LEVEL
 
 ERRAND = "far_arrows"
 LABEL = "買配弓的箭"
-# In the bag and the storage together. With fewer we go; and never for less than a thousand, or for more than this.
-LOW, LEAST, MOST = 500, 1_000, 6_000
-# One of so many parts of what is there to spend.
-SHARE = 3
 # He sells only to who has so much room (quivers.txt: 200, here in tenths).
 ROOM = 2_000
 MAX_REFUSALS, MAX_VISITS = 2, 2
@@ -36,7 +32,8 @@ def due(s: Situation, trip: Trip) -> bool:
     if is_away(trip):
         return True
     town, arrow = s.config.town_service, shafts.belongs(s)
-    if arrow is None or arrow not in FAR or arrow in trip.refused.get(ActionKind.SHOP_BUY, {}):
+    rule = s.profile.settings.items.far_arrows
+    if not rule.enabled or arrow is None or arrow not in FAR or arrow in trip.refused.get(ActionKind.SHOP_BUY, {}):
         return False
     if s.memory.town.wardrobe is None and town.auto_storage and town.storage_npc and s.knows_basics(STORAGE_LEVEL):
         # Some may lie there.
@@ -44,7 +41,7 @@ def due(s: Situation, trip: Trip) -> bool:
     busy = progress.saving(s) or s.memory.quest.foe is not None or s.memory.quest.hurry is not None
     if busy or not outfitting.may_go_far(s) or s.memory.town.shut.why_not(FAR[arrow][0], s.now):
         return False
-    return _left(s, arrow) < LOW and _amount(s, arrow) > 0
+    return _left(s, arrow) < rule.below and _amount(s, arrow) > 0
 
 
 def _left(s: Situation, arrow: int) -> int:
@@ -54,12 +51,13 @@ def _left(s: Situation, arrow: int) -> int:
 def _amount(s: Situation, arrow: int) -> int:
     """How many to buy. 0: too few to go for."""
     _, price, each = FAR[arrow]
+    rule = s.profile.settings.items.far_arrows
     room = (s.me.max_weight or 0) * OVERWEIGHT_PCT // 100 - (s.me.weight or 0)
     if (s.me.max_weight or 0) - (s.me.weight or 0) < ROOM:
         return 0
-    money = min((goods.budget(s) - outfitting.WING_MONEY) // SHARE, goods.budget(s, For.PURCHASE))
-    many = min(MOST - _left(s, arrow), money // price, room // max(1, each)) // 100 * 100
-    return many if many >= LEAST else 0
+    money = min((goods.budget(s) - outfitting.WING_MONEY) // rule.money_part, goods.budget(s, For.PURCHASE))
+    many = min(rule.buy[1] - _left(s, arrow), money // price, room // max(1, each)) // 100 * 100
+    return many if many >= max(1, rule.buy[0]) else 0
 
 
 def fetch(s: Situation, trip: Trip) -> Outcome:

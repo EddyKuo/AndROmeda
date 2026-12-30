@@ -1,0 +1,223 @@
+# 洛克理奇岩嶺的主線，Base 100。約 20 段對話，中間在礦山敲一塊礦石、打三隻一起出現的草寇，最後打三種草寇各 3 隻、收草寇圍巾和褐色披肩各 5 個。
+# 給 250 萬／120 萬經驗、洛克理奇硬幣 200 枚、巡守隊徽章一個（左右擇一）。
+# 做完以後，城裡的黑市商人才肯賣硬幣裝備，每日任務也有一半要先做完這一條。
+# rock_main_quest 是伺服器的變數，任務視窗看得到的只有 7790–7809、9457。標「變數 n」的是同一個任務編號裡的先後。
+chapter: 洛克理奇岩嶺
+name: 洛克理奇的草寇
+opens: 洛克理奇的硬幣裝備，和多諾萬、柔弱的賈斯特、戴蒙、溫克的每日任務
+levels: [100, 275]
+script: npc/re/quests/quests_rockridge.txt
+quest_ids: [7790, 7791, 7792, 7793, 7794, 7795, 7796, 7797, 7798, 7799, 7800, 7801, 7802, 7803, 7804, 7805, 7806, 7807, 7808, 7809, 9457]
+exp: [2500000, 1200000]
+zeny: 20000
+never_sell: [25247, 25248, 25249, 25250, 25278, 25283]
+reward: [{item: 25250, count: 200}]
+done: {has: {28495: 1, 28496: 1}}  # 徽章有一個就是做完了
+finished:
+- {zh: 我代表洛克理奇和我們公司向你道謝, en: "I'd like to thank you on behalf of Rock Ridge and my company"}
+- {zh: 你為洛克理奇帶回了希望, en: "You've brought hope back to Rock Ridge"}
+steps:
+- when: {quest: 7808}
+  do: talk
+  npc: {name: 艾亞特 沃普, map: har_in01, x: 20, y: 30}
+  nearest_town: harboro1
+  needs_room: {slots: 2, weight: 60}
+  answers:
+  - {zh: 巡守隊徽章（右）, en: Vigilante Badge (R)}
+  - {zh: 是。, en: Yes.}
+  gives: [{item: 25250, count: 200}]
+  next: {no_quest: true}
+  source: quests_rockridge.txt:758-817
+- when: {quest: 7807, hunted: true, has: {25278: 5, 25283: 5}}
+  do: talk
+  retry: 4
+  fight_back: true  # 契瓦瓦沙漠都是主動怪，艾伯特的話又長，先打掉、補滿血再開口
+  well_pct: 80
+  stops: &albert
+  # 站在 283 敲：艾伯特在 16 格外，站近一點他出來時才在視線裡。舊版 ro_server 在視線外叫出來的人，走過去也看不到
+  - npc: {name: 凹陷的岩石, map: rockrdg2, x: 279, y: 313}
+    nearest_town: rockrdg2
+    stand: [283, 312]
+    answers:
+    - {zh: 叩、叩叩叩、叩。, en: "Knock, knock-knock-knock, knock."}
+  - npc: {name: 艾伯特 福特, map: rockrdg2, x: 295, y: 309}  # 敲對了才出現，只有自己看得到
+    nearest_town: rockrdg2
+    answers:
+    - {zh: 你說得對。我不是來談判的。, en: "You're right. I'm not here to negotiate."}
+  next: {quest: 7808}
+  source: quests_rockridge.txt:1838-1846,2092-2194
+- when: {quest: 7807, hunted: true}
+  do: gather
+  items:
+  - item: 25278  # 草寇圍巾
+    count: 5
+    from:
+    - {monster: 3737, map: rockrdg2, amount: 20, chance_pct: 25}
+  - item: 25283  # 褐色披肩
+    count: 5
+    from:
+    - {monster: 3738, map: rockrdg2, amount: 60, chance_pct: 25}
+- when: {quest: 7807}
+  do: gather
+  items:
+  - {kill: 3738, quest: 7807, count: 3, from: [{map: rockrdg2}]}
+  - {kill: 3737, quest: 7807, count: 3, from: [{map: rockrdg2}, {map: rockrdg1}]}
+  - {kill: 3736, quest: 7807, count: 3, from: [{map: rockrdg1}]}
+- when: {quest: 7806, has: {25248: 1}}
+  do: talk
+  npc: &mine {name: 沙恩 麥考迪, map: rockmi2, x: 10, y: 86}
+  nearest_town: rockmi2
+  takes: false
+  next: {quest: 7807}
+  source: quests_rockridge.txt:1731-1751
+# 升降梯：第一次點會跑出 3 隻草寇，打完它才又出現，再點一次拿到礦石箱
+- when: {quest: 7806}
+  do: talk
+  npc: {name: 受損的升降梯, map: rockmi2, x: 97, y: 120}
+  nearest_town: rockmi2
+  fight_back: true
+  well_pct: 80  # 站在旁邊等牠們倒，沒有這一行只會一直喝水、不還手
+  away_s: 180
+  retry: 6
+  next: {has: {25248: 1}}
+  source: quests_rockridge.txt:1778-1811
+- when: {quest: 7805}
+  do: talk
+  npc: *mine
+  nearest_town: rockmi2
+  next: {quest: 7806}
+  source: quests_rockridge.txt:1692-1711
+- when: {quest: 7804}
+  do: talk
+  npc: {name: 艾亞特 沃普, map: har_in01, x: 20, y: 30}
+  nearest_town: harboro1
+  next: {quest: 7805}
+  source: quests_rockridge.txt:696-740
+- when: {quest: 7803, has: {25249: 1}}
+  do: talk
+  npc: {name: 喬尼 詹姆斯, map: har_in01, x: 89, y: 26}
+  nearest_town: harboro1
+  next: {quest: 7804}
+  source: quests_rockridge.txt:1148-1194
+# 鬃毛丟了，可以再去要一撮
+- when: {quest: 7803}
+  do: talk
+  retry: 4
+  fight_back: true
+  well_pct: 80
+  stops:
+  - npc: {name: 凹陷的岩石, map: rockrdg2, x: 279, y: 313}
+    nearest_town: rockrdg2
+    stand: [283, 312]
+  - npc: {name: 艾伯特 福特, map: rockrdg2, x: 295, y: 309}
+    nearest_town: rockrdg2
+  next: {has: {25249: 1}}
+  source: quests_rockridge.txt:1828-1833,2074-2090
+- when: {quest: 7802}
+  do: talk
+  retry: 4
+  fight_back: true
+  well_pct: 80
+  stops: *albert
+  next: {quest: 7803}
+  source: quests_rockridge.txt:1816-1826,1883-2072
+- when: {quest: 7801, has: {25247: 1}}
+  do: talk
+  npc: *mine
+  nearest_town: rockmi2
+  takes: false
+  next: {quest: 7802}
+  source: quests_rockridge.txt:1649-1668
+- when: {quest: 7801, lacks: {25247: 1}}
+  do: smash  # 礦石只有 HP 20、一次扣 1，打破一塊就有
+  smash: 3742
+  at: {map: rockmi2, x: 100, y: 36}
+  nearest_town: rockmi2
+  next: {has: {25247: 1}}
+  source: quest_db.yml 7801 Drops、npc/re/mobs/dungeons/rockmi2
+- when: {quest: 7800}
+  do: talk
+  npc: *mine
+  nearest_town: rockmi2
+  next: {quest: 7801}
+  source: quests_rockridge.txt:1634-1647
+- when: {quest: 7799}
+  do: talk
+  npc: {name: 沙恩 麥考迪, map: harboro1, x: 288, y: 193}
+  nearest_town: harboro1
+  next: {quest: 7800}
+  source: quests_rockridge.txt:1389-1470
+- when: {quest: 7798}
+  do: talk
+  npc: {name: 艾亞特 沃普, map: har_in01, x: 20, y: 30}
+  nearest_town: harboro1
+  next: {quest: 7799}
+  source: quests_rockridge.txt:619-638
+- when: {quest: 7797}
+  do: talk
+  npc: {name: 喬尼 詹姆斯, map: har_in01, x: 89, y: 26}
+  nearest_town: harboro1
+  next: {quest: 7798}
+  source: quests_rockridge.txt:1022-1140
+# 變數 6 先找艾亞特，變成 7 以後再找伊伏卡，任務視窗看不出差別
+- when: {quest: 7796}
+  do: talk
+  retry: 3
+  stops:
+  - npc: {name: 艾亞特 沃普, map: har_in01, x: 20, y: 30}
+    nearest_town: harboro1
+  - npc: {name: 伊伏卡 史庫迪, map: har_in01, x: 14, y: 24}
+    nearest_town: harboro1
+  next: {quest: 7797}
+  source: quests_rockridge.txt:556-606,843-922
+- when: {quest: 7795}
+  do: talk
+  npc: {name: 停駛中的貨運列車, map: rockrdg1, x: 156, y: 312}
+  nearest_town: rockrdg1
+  answers:
+  - {zh: 我是總部派來的。, en: "I'm from Headquarters."}
+  next: {quest: 7796}
+  source: quests_rockridge.txt:1235-1345
+- when: {quest: 7794}
+  do: talk
+  npc: {name: 艾亞特 沃普, map: har_in01, x: 20, y: 30}
+  nearest_town: harboro1
+  next: {quest: 7795}
+  source: quests_rockridge.txt:525-548
+- when: {quest: 7793}
+  do: talk
+  npc: {name: 科斯特, map: harboro1, x: 80, y: 218}
+  nearest_town: harboro1
+  next: {quest: 7794}
+  source: quests_rockridge.txt:269-319
+- when: {quest: 7792}
+  do: talk
+  npc: {name: 艾亞特 沃普, map: har_in01, x: 20, y: 30}
+  nearest_town: harboro1
+  answers:
+  - {zh: 我們應該先跟科斯特鎮長談談。, en: We should talk to Mayor Costello first.}
+  next: {quest: 7793}
+  source: quests_rockridge.txt:447-517
+- when: {quest: 7791}
+  do: talk
+  npc: {name: 科斯特, map: harboro1, x: 80, y: 218}
+  nearest_town: harboro1
+  next: {quest: 7792}
+  source: quests_rockridge.txt:182-261
+# 還沒做完的人找科斯特，他只抱怨草寇；做完的人他會道謝
+- when: {no_quest: true, order: 10}
+  do: talk
+  npc: {name: 科斯特, map: harboro1, x: 80, y: 218}
+  nearest_town: harboro1
+  source: quests_rockridge.txt:407-423
+# 第一次搭船免費。以前搭過的人要付 10,000 Zeny
+- when: {no_quest: true, order: 0}
+  do: talk
+  npc: {name: 卡蘭 普奇, map: alberta, x: 240, y: 103}
+  nearest_town: alberta
+  answers:
+  - {zh: 為什麼要找冒險家？, en: "Why are you looking for adventurers?"}
+  - {zh: 明白了。, en: Got it.}
+  - {zh: 出發去洛克理奇！, en: "Off we go to Rock Ridge!"}
+  next: {quest: 7791, order: 10}
+  source: quests_rockridge.txt:12-161

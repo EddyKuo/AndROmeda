@@ -1,0 +1,115 @@
+# EP18 的第五段：記憶迷宮「Thor Military Base」（1@tcamp）。跟馬藍潛進軍事基地，撬開三道鎖，拿五份文件給米莉安。一個人做得完：
+# 地圖上有 36 個基地士兵（21309、21310，各約 180 萬 HP、等級 179），十七座監視塔看到人會再冒 6 個，所以繞著塔走。
+name: 武器的來源
+chapter: EP18 祈禱的方向
+after: 灰狼村叢林大會
+levels: [170, 275]
+script: npc/re/quests/quests_18.txt
+more_scripts: [npc/re/instances/ThorGunsuBase.txt]
+quest_ids: [16577, 16578, 16579, 16580]
+exp: [0, 0]
+never_sell: [400127, 1000409]
+steps:
+- when: {quest: 16577, not_map: que_thr}
+  do: talk
+  npc: {name: 馬藍, map: thor_v01, x: 169, y: 169}
+  nearest_town: thor_v01
+  next: {map: que_thr}
+  source: quests_18.txt:4424
+# 倒下或被送出來以後，從這裡再進去。
+- when: {quest_any: [16578, 16579], not_map: [que_thr, "1@tcamp"]}
+  do: talk
+  npc: {name: 馬藍, map: thor_v01, x: 169, y: 169}
+  nearest_town: thor_v01
+  next: {map: que_thr}
+  source: quests_18.txt:4424
+- when: {quest_any: [16577, 16578, 16579], map: que_thr}
+  do: instance
+  npc: {name: 馬藍, map: que_thr, x: 133, y: 53}
+  nearest_town: que_thr
+  create:
+  - {zh: 申請進入托爾軍事基地, en: Apply for entry to Thor Military Base, made: ['Apply for entry to ', 'Thor Military Base']}
+  enter:
+  - {zh: 進入托爾軍事基地, en: Enter Thor Military Base, made: ['Enter ', 'Thor Military Base']}
+  next: {map: 1@tcamp}
+  source: ThorGunsuBase.txt:11
+- when: {quest: 16578, map: "1@tcamp"}
+  do: trial
+  trial: 軍事基地
+  trial_data:
+    kind: tour
+    map: 1@tcamp
+    start: [103, 237]
+    shuns: [[113, 221, 127, 235], [128, 221, 142, 235], [145, 126, 159, 140], [160, 126, 174, 140], [175, 126, 189, 140], [154, 89, 168, 103], [139, 89, 153, 103], [109, 95, 123, 109], [81, 85, 95, 99], [233, 141, 247, 155], [149, 64, 163, 78], [169, 187, 183, 201], [185, 187, 199, 201], [135, 146, 149, 160], [135, 161, 149, 175], [185, 172, 199, 186], [230, 83, 244, 97]]
+    acts:
+    # 監視塔看得到前後左右 7 格，一進去就冒 6 個士兵，走出來再走進去又是 6 個。下面每一點之間的最短路都在塔的視線外。
+    # 第二道鎖（136,145）不用開：從第一道鎖出來可以直接走到第三道。
+    - text: 從塔的南邊繞過去
+      treads: [108, 217]
+    # 馬藍撬鎖要 10 秒，這段時間人不能動、不能打、不能喝水，所以先清乾淨。撬開了鎖就不見。
+    - text: 先把第一道鎖附近的士兵打掉
+      round: [[138, 218]]
+    - text: 撬開第一道鎖
+      speaks: [[138, 216]]
+      silent: true
+      until: {gone: [[138, 216]]}
+      wait_s: 14
+    - text: 先把第三道鎖附近的士兵打掉
+      round: [[225, 110]]
+    - text: 撬開第三道鎖
+      speaks: [[223, 109]]
+      silent: true
+      until: {gone: [[223, 109]]}
+      wait_s: 14
+    - text: 繞過監視塔
+      treads: [165, 59]
+    - text: 繞過監視塔
+      treads: [141, 60]
+    - text: 繞過監視塔
+      treads: [104, 92]
+    - text: 繞過監視塔
+      treads: [97, 100]
+    - text: 從塔的北邊走到第四道鎖
+      treads: [87, 101]
+    - text: 先把第四道鎖附近的士兵打掉
+      round: [[87, 101]]
+    - text: 撬開第四道鎖
+      speaks: [[80, 99]]
+      silent: true
+      until: {gone: [[80, 99]]}
+      wait_s: 14
+      cells: 4
+    - text: 拿第 1 份文件
+      speaks: [[60, 122]]
+      room: [20, 75, 78, 130]
+    - text: 拿第 2 份文件
+      speaks: [[49, 123]]
+    - text: 拿第 3 份文件
+      speaks: [[32, 100]]
+    - text: 拿第 4 份文件
+      speaks: [[29, 86]]
+    - text: 拿第 5 份文件
+      speaks: [[31, 84]]
+    - text: 把文件交給米莉安
+      speaks: [[34, 100]]
+      until: {no_log: 16578}
+      answers:
+      - {zh: 說到妳的養父，是阿瑪爾神官嗎？, en: "If it's your adoptive father, is it Priest Amal?"}
+  next: {quest: 16579}
+  source: ThorGunsuBase.txt:84-440
+- when: {quest: 16579, map: "1@tcamp"}
+  do: talk
+  npc: {name: 馬藍, map: "1@tcamp", x: 32, y: 102}
+  needs_room: {slots: 1}
+  next: {quest: 16580}
+  source: ThorGunsuBase.txt:430
+- when: {quest: 16580}
+  do: talk
+  npc: {name: 蘇亞德, map: wolfvill, x: 140, y: 112, comes_out: [140, 112]}
+  nearest_town: wolfvill
+  wear: [400127]
+  answers:
+  - {zh: 我查到了，但來源是……, en: "I found out, but the origin is..."}
+  - {zh: 為了揭發武器走私……, en: "To expose the weapons smuggling..."}
+  next: {order: 99}
+  source: quests_18.txt:4445

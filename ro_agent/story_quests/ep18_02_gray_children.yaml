@@ -1,0 +1,150 @@
+# EP18 的第二段：尼樂研大神官要找馬藍。在拉赫一路問人、替灰色孩子們張羅物資，最後約在 ra_fild10 的歐茲峽谷見面。全部是對話，沒有獎勵。
+name: 尼樂研的委託
+chapter: EP18 祈禱的方向
+after: 前往教國
+opens: 拉赫的每日任務「察言觀色」（朱洛）
+levels: [170, 275]
+script: npc/re/quests/quests_18.txt
+more_scripts: [npc/re/instances/MazeofOz.txt]
+quest_ids: [11696, 11697, 11698, 11699, 11700, 11701, 11702, 11703, 11704, 11705, 11706, 11707, 11708, 11709, 11710, 11711, 11712, 11713, 11714, 11715, 11716, 11717]
+exp: [0, 0]
+never_sell: [400127]
+steps:
+- when: {quest: 11696}
+  do: talk
+  npc: {map: ra_temin, x: 174, y: 38}
+  nearest_town: rachel
+  next: {quest: 11697}
+  source: quests_18.txt:858
+- when: {quest: 11697}
+  do: talk
+  npc: {map: ra_temin, x: 172, y: 36}
+  nearest_town: rachel
+  next: {quest: 11698}
+  source: quests_18.txt:949
+- when: {quest: 11698}
+  do: talk
+  npc: {name: 尼樂研, map: ra_temin, x: 213, y: 87}
+  nearest_town: rachel
+  next: {quest: 11699}
+  source: quests_18.txt:1120
+- when: {quest: 11699}
+  do: talk
+  npc: {map: ra_temin, x: 174, y: 38}
+  nearest_town: rachel
+  next: {quest: 11700}
+  source: quests_18.txt:858
+- when: {quest: 11700}
+  do: talk
+  npc: {map: rachel, x: 137, y: 135}
+  nearest_town: rachel
+  next: {quest: 11701}
+  source: quests_18.txt:1200
+- when: {quest: 11701}
+  do: talk
+  npc: {map: rachel, x: 105, y: 134}
+  nearest_town: rachel
+  next: {quest: 11702}
+  source: quests_18.txt:1250
+- when: {quest: 11702}
+  do: talk
+  npc: {map: rachel, x: 69, y: 117}
+  nearest_town: rachel
+  next: {quest: 11703}
+  source: quests_18.txt:1302
+- when: {quest: 11703}
+  do: talk
+  npc: {name: 馬藍, map: rachel, x: 70, y: 147}
+  nearest_town: rachel
+  next: {quest: 11704}
+  source: quests_18.txt:1365
+- when: {quest: 11704}
+  do: talk
+  npc: {name: 米麗安, map: rachel, x: 62, y: 144, comes_out: [66, 135]}
+  nearest_town: rachel
+  wear: [400127]
+  next: {quest: 11705}
+  source: quests_18.txt:1597
+- when: {quest: 11705}
+  do: talk
+  npc: {name: 商人, map: rachel, x: 87, y: 122}
+  nearest_town: rachel
+  next: {quest: 11706}
+  source: quests_18.txt:1691
+- when: {quest: 11706}
+  do: talk
+  npc: {name: 商人, map: rachel, x: 107, y: 102}
+  nearest_town: rachel
+  next: {quest: 11707}
+  source: quests_18.txt:1750
+- when: {quest: 11707}
+  do: talk
+  npc: {name: 米麗安, map: rachel, x: 117, y: 104, comes_out: [115, 125]}
+  nearest_town: rachel
+  wear: [400127]
+  next: {quest: 11708}
+  source: quests_18.txt:1869
+- when: {quest: 11708}
+  do: talk
+  npc: {name: 馬藍, map: rachel, x: 119, y: 103, comes_out: [115, 125]}
+  nearest_town: rachel
+  answers:
+  - {zh: 幫助他們。, en: Help them.}
+  next: {quest: 11709}
+  source: quests_18.txt:1977
+- when: {quest: 11709}
+  do: talk
+  npc: {name: 商人, map: rachel, x: 137, y: 85, comes_out: [115, 125]}
+  nearest_town: rachel
+  answers:
+  - {zh: 說是在酒館。, en: Said to be at the tavern.}
+  next: {quest: 11710}
+  source: quests_18.txt:2077
+- when: {quest: 11710}
+  do: talk
+  npc: {name: 米麗安, map: rachel, x: 120, y: 79, comes_out: [115, 125]}
+  nearest_town: rachel
+  next: {quest: 11711}
+  source: quests_18.txt:2259
+- when: {quest: 11711}
+  do: talk
+  npc: {map: rachel, x: 108, y: 74}
+  nearest_town: rachel
+  next: {quest: 11712}
+  source: quests_18.txt:2355
+- when: {quest: 11712}
+  do: talk
+  npc: {name: 馬克, map: rachel, x: 122, y: 120}
+  nearest_town: rachel
+  next: {quest: 11713}
+  source: quests_18.txt:2434
+- when: {quest: 11713}
+  do: talk
+  npc: {name: 馬藍, map: rachel, x: 70, y: 147}
+  nearest_town: rachel
+  next: {quest: 11714}
+  source: quests_18.txt:1365
+- when: {quest: 11714}
+  do: talk
+  npc: {name: 商人, map: rachel, x: 137, y: 85, comes_out: [115, 125]}
+  nearest_town: rachel
+  next: {quest: 11715}
+  source: quests_18.txt:2077
+- when: {quest: 11715}
+  do: talk
+  npc: {name: 箱子, map: rachel, x: 41, y: 132}
+  nearest_town: rachel
+  next: {quest: 11716}
+  source: quests_18.txt:2503
+- when: {quest: 11716}
+  do: talk
+  npc: {name: 商人, map: ra_fild11, x: 354, y: 235}
+  nearest_town: rachel
+  next: {quest: 11717}
+  source: quests_18.txt:2547
+- when: {quest: 11717}
+  do: talk
+  npc: {name: 商人, map: ra_fild10, x: 179, y: 176}
+  nearest_town: rachel
+  next: {order: 99}
+  source: MazeofOz.txt:11

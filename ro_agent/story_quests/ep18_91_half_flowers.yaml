@@ -1,0 +1,102 @@
+# 拉赫的每日任務：梅宰隨機要一種花。同一種花開在好幾個地方，摘一朵就好，摘完馬上回去交。每天清晨四點換日（冷卻任務的 TimeLimit 是 4h）。
+# 灰狼村裡就有三種（5939、5940、5941），只有岩石旁的那種（5938）要進灰狼叢林。
+name: 採收神奇雙色花
+chapter: EP18 祈禱的方向
+after: 採集神奇雙色花
+levels: [170, 275]
+script: npc/re/quests/quests_18.txt
+kind: daily
+again: 5937
+quest_ids: [5938, 5939, 5940, 5941]
+exp: [18252408, 2000000]
+steps:
+- when: {quest_any: [5938, 5939, 5940, 5941], has: {1000407: 1}}
+  do: talk
+  npc: {name: 梅宰, map: rachel, x: 70, y: 135, comes_out: [66, 135]}
+  nearest_town: rachel
+  needs_room: {slots: 1}
+  answers:
+  - {zh: 採收神奇雙色花, en: Harvesting Half Flowers}
+  next: {quest: 5937}
+  source: quests_18.txt:12223
+- when: {quest: 5938}
+  do: talk
+  npc: {map: gw_fild01, x: 325, y: 376}
+  also:
+  - {map: gw_fild01, x: 280, y: 106}
+  - {map: gw_fild01, x: 382, y: 271}
+  - {map: gw_fild02, x: 291, y: 248}
+  - {map: gw_fild02, x: 119, y: 93}
+  - {map: gw_fild02, x: 287, y: 321}
+  in_turn: true
+  nearest_town: wolfvill
+  needs_room: {slots: 1}
+  retry: 12
+  answers:
+  - {zh: 以40度角剪下, en: Cut at 40° angle}
+  - {zh: 留下2片葉子, en: Leave 2 leaves}
+  - {zh: 放入50毫升, en: Put in 50 ml}
+  - {zh: 放入2公克。, en: Put in 2 grams.}
+  next: {with: {1000407: 1}}
+  source: quests_18.txt:12355-12480
+- when: {quest: 5939}
+  do: talk
+  npc: {map: wolfvill, x: 212, y: 86}
+  also:
+  - {map: wolfvill, x: 143, y: 43}
+  - {map: wolfvill, x: 58, y: 113}
+  in_turn: true
+  nearest_town: wolfvill
+  needs_room: {slots: 1}
+  retry: 6
+  answers:
+  - {zh: 以30度角剪下, en: Cut at 30° angle}
+  - {zh: 留下4片葉子, en: Leave 4 leaves}
+  - {zh: 放入40毫升, en: Put in 40 ml}
+  - {zh: 放入4公克。, en: Put in 4 grams.}
+  next: {with: {1000407: 1}}
+  source: quests_18.txt:12355-12480
+- when: {quest: 5940}
+  do: talk
+  npc: {map: wolfvill, x: 258, y: 226}
+  also:
+  - {map: wolfvill, x: 130, y: 203}
+  in_turn: true
+  nearest_town: wolfvill
+  needs_room: {slots: 1}
+  retry: 4
+  answers:
+  - {zh: 以20度角剪下, en: Cut at 20° angle}
+  - {zh: 留下4片葉子, en: Leave 4 leaves}
+  - {zh: 放入30毫升, en: Put in 30 ml}
+  - {zh: 放入6公克。, en: Put in 6 grams.}
+  next: {with: {1000407: 1}}
+  source: quests_18.txt:12355-12480
+- when: {quest: 5941}
+  do: talk
+  npc: {map: wolfvill, x: 193, y: 238}
+  also:
+  - {map: wolfvill, x: 208, y: 245}
+  - {map: wolfvill, x: 78, y: 222}
+  - {map: wolfvill, x: 65, y: 95}
+  - {map: wolfvill, x: 88, y: 57}
+  in_turn: true
+  nearest_town: wolfvill
+  needs_room: {slots: 1}
+  retry: 10
+  answers:
+  - {zh: 以10度角剪下, en: Cut at 10° angle}
+  - {zh: 留下8片葉子, en: Leave 8 leaves}
+  - {zh: 放入20毫升, en: Put in 20 ml}
+  - {zh: 放入8公克。, en: Put in 8 grams.}
+  next: {with: {1000407: 1}}
+  source: quests_18.txt:12355-12480
+- when: {no_quest: true}
+  do: talk
+  npc: {map: rachel, x: 70, y: 135, comes_out: [66, 135]}
+  nearest_town: rachel
+  answers:
+  - {zh: 採收神奇雙色花, en: Harvesting Half Flowers}
+  - {zh: 我去採集。, en: I'll go collect them.}
+  next: {quest_any: [5938, 5939, 5940, 5941]}
+  source: quests_18.txt:12223

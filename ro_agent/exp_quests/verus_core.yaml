@@ -1,0 +1,27 @@
+# 夢幻祕境的每日任務「收集核心」：替利安收 20 個啟動控制裝置。裝置只在 7615 還在任務視窗時才會掉，三種機器人各 50%，直接進背包
+# （db/re/quest_db.yml 7615 的 Drops）。劇情做到「利安的最後一次勘查」之後才接得到。
+family: verus
+name: 收集核心：
+script: npc/re/quests/quests_15_1.txt
+way_min: 5
+after: 利安的最後一次勘查
+npc: [verus04, 144, 193]
+town: ver_tunn
+needs_room: {slots: 3, weight: 240}
+each:
+- map: verus03
+  level: 140
+  until: 185
+  quest: 7615
+  again: 7616
+  count: 0
+  items:
+  - item: 6749
+    count: 20
+    from:
+    - {monster: 3155, map: verus03, chance_pct: 50}
+    - {monster: 3156, map: verus03, chance_pct: 50}
+  exp: [1500000, 1000000]
+  answers:
+  - {zh: 關於挖掘計畫, en: "About the excavation project"}
+  - {zh: 我去找啟動控制裝置。, en: "I will look for Power Control Devices."}

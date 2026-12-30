@@ -1,0 +1,228 @@
+# 「適應新環境」：到營區報到、修帳篷、送補給、替教官送信。Base 100,000、Job 10,000、神秘紫箱 1 個、巧克力派 20 個。
+# 大多在營區裡，要出門的只有三件：打 20 條堅韌的藤蔓，搖 20 根普通的樹枝，送一封信到魔怒克原野。
+# 藤蔓一隻 15%，角色比豬籠草（Base 114）高 16 級以上時只剩一半，所以 Base 99 到 129 做最快。
+# 樹枝搖一次 9 次中 1 次，大約要搖 180 次。5 棵樹都一樣，也不會消失，所以只寫一棵，站著一直搖。
+# 綁柱子是 5 次中 1 次綁緊，選單會一直回來，每次都選「用藤蔓綁起來」。
+# 有四個地方任務視窗是空的：報到完、修完帳篷、睡醒、補給送完。問瑪莉安、狄艾高、床和魯卡斯，聽他們說什麼就知道做到哪裡。
+name: 適應新環境
+chapter: EP13.1 進入異界
+after: 人類前往異界
+levels: [100, 275]
+script: npc/quests/quests_13_1.txt
+quest_ids: [11084, 11085, 11086, 11087, 11088, 11089, 11090, 11091, 11092, 11093, 11094, 11095, 11096, 11097, 11098, 11099, 11100]
+exp: [100000, 10000]
+reward: [{item: 617, count: 1}, {item: 12322, count: 20}]
+never_sell: [6041, 6042, 6043, 6044, 6045]
+steps:
+# 四、替教官送信給朋友
+- when: {quest: 11100}
+  do: talk
+  npc: &lugen {map: mid_camp, x: 261, y: 284}
+  nearest_town: mid_camp
+  needs_room: &room {slots: 2, weight: 1000}
+  retry: 3
+  next: {order: 99}
+  source: quests_13_1.txt:2635-2689
+- when: {quest: 11099}
+  do: talk
+  npc: {map: mid_camp, x: 123, y: 290}
+  nearest_town: mid_camp
+  needs_room: *room
+  retry: 3
+  next: {quest: 11100}
+  source: quests_13_1.txt:2726-2782
+# 三、送三箱補給
+- when: {quest: 11098}
+  do: talk
+  npc: *lugen
+  nearest_town: mid_camp
+  needs_room: *room
+  next: {order: 5}
+  source: quests_13_1.txt:2450-2467
+- when: {quest: 11097}
+  do: talk
+  npc: {map: man_fild01, x: 80, y: 248}
+  nearest_town: man_fild01
+  fight_back: true
+  needs_room: *room
+  next: {quest: 11098}
+  source: quests_13_1.txt:3339-3387
+- when: {quest: 11096}
+  do: talk
+  npc: *lugen
+  nearest_town: mid_camp
+  needs_room: *room
+  next: {quest: 11097}
+  source: quests_13_1.txt:2394-2423
+- when: {quest: 11095}
+  do: talk
+  npc: {map: mid_camp, x: 30, y: 168}
+  nearest_town: mid_camp
+  needs_room: *room
+  next: {quest: 11096}
+  source: quests_13_1.txt:3263-3305
+- when: {quest: 11094}
+  do: talk
+  npc: *lugen
+  nearest_town: mid_camp
+  needs_room: *room
+  next: {quest: 11095}
+  source: quests_13_1.txt:2348-2367
+- when: {quest: 11093}
+  do: talk
+  npc: {map: mid_camp, x: 160, y: 298}
+  nearest_town: mid_camp
+  needs_room: *room
+  next: {quest: 11094}
+  source: quests_13_1.txt:3198-3222
+- when: {quest: 11092}
+  do: talk
+  npc: *lugen
+  nearest_town: mid_camp
+  needs_room: *room
+  next: {quest: 11093}
+  source: quests_13_1.txt:2301-2321
+- when: {quest: 11091}
+  do: talk
+  npc: &marian {map: mid_camp, x: 222, y: 283}
+  nearest_town: mid_camp
+  needs_room: *room
+  next: {quest: 11092}
+  source: quests_13_1.txt:2044-2074
+# 二、修帳篷
+- when: {quest: 11090}
+  do: talk
+  npc: &diego {map: mid_camp, x: 266, y: 263}
+  nearest_town: mid_camp
+  needs_room: *room
+  next: {order: 2}
+  source: quests_13_1.txt:3046-3086
+- when: {quest: 11089}
+  do: talk
+  npc: {map: mid_camp, x: 267, y: 258}
+  stand: [267, 256]  # 帳篷的傳點就在柱子旁邊
+  nearest_town: mid_camp
+  pages: 200
+  answers:
+  - {zh: 用藤蔓綁起來。, en: Tie it with the vines.}
+  - {zh: 打結。, en: Knot it.}
+  next: {quest: 11090}
+  source: quests_13_1.txt:3588-3643
+- when: {quest: 11088}
+  do: talk
+  npc: {map: mid_camp, x: 267, y: 263}
+  nearest_town: mid_camp
+  pages: 200
+  answers:
+  - {zh: 用藤蔓綁起來。, en: Tie it with the vines.}
+  - {zh: 打結。, en: Knot it.}
+  next: {quest: 11089}
+  source: quests_13_1.txt:3504-3559
+- when: {quest: 11087, has: {6041: 20, 6042: 20}}
+  do: talk
+  npc: *diego
+  nearest_town: mid_camp
+  next: {quest: 11088}
+  source: quests_13_1.txt:3006-3024
+- when: {quest: 11087, lacks: {6042: 20}}
+  do: talk
+  npc: {map: spl_fild02, x: 348, y: 76}
+  nearest_town: spl_fild02
+  fight_back: true
+  needs_room: {slots: 1, weight: 100}
+  retry: 600
+  next: {has: {6042: 20}}
+  source: quests_13_1.txt:3445-3489
+- when: {quest: 11087}
+  do: gather
+  items:
+  - {item: 6041, count: 20, from: [{monster: 1988, map: man_fild01}]}
+  next: {has: {6041: 20}}
+  source: quests_13_1.txt:3007
+# 一、報到
+- when: {quest: 11086}
+  do: talk
+  npc: *lugen
+  nearest_town: mid_camp
+  needs_room: *room
+  next: {order: 1}
+  source: quests_13_1.txt:2240-2259
+- when: {quest: 11085}
+  do: talk
+  npc: {map: mid_campin, x: 106, y: 122}
+  nearest_town: mid_camp
+  needs_room: *room
+  answers:
+  - {zh: 我是來登記的。, en: I am here to register.}
+  next: {quest: 11086}
+  source: quests_13_1.txt:2839-2901
+- when: {quest: 11084}
+  do: talk
+  npc: *lugen
+  nearest_town: mid_camp
+  answers:
+  - {zh: 是。, en: Yes.}
+  next: {quest: 11085}
+  source: quests_13_1.txt:2131-2226
+# 任務視窗是空的
+- when: {no_quest: true, order: 5}
+  do: talk
+  npc: *lugen
+  nearest_town: mid_camp
+  needs_room: *room
+  retry: 30
+  answers:
+  - {zh: 幫忙。, en: Help.}
+  - {zh: 幫助他。, en: Help him.}
+  next: {quest: 11099}
+  source: quests_13_1.txt:2468-2617
+- when: {no_quest: true, order: 4}
+  do: talk
+  npc: *lugen
+  nearest_town: mid_camp
+  needs_room: *room
+  next: {quest: 11091}
+  source: quests_13_1.txt:2267-2292
+- when: {no_quest: true, order: 3}
+  do: talk
+  npc: {map: mid_campin, x: 295, y: 128}
+  nearest_town: mid_camp
+  needs_room: *room
+  answers:
+  - {zh: 危險的方法？, en: "Dangerous way?"}
+  told:
+  - {zh: 你似乎一直都過得很辛苦……, en: You seem to live hard all the time..., order: 4}
+  next: {order: 4}
+  source: quests_13_1.txt:3135-3178
+- when: {no_quest: true, order: 2}
+  do: talk
+  npc: {map: mid_campin, x: 291, y: 128, touch: true}
+  nearest_town: mid_camp
+  told:
+  - {zh: 這是我睡的床, en: The bed that I use, order: 3}
+  next: {order: 3}
+  source: quests_13_1.txt:3099-3127
+- when: {no_quest: true, order: 1}
+  do: talk
+  npc: *diego
+  nearest_town: mid_camp
+  retry: 4
+  answers:
+  - {zh: 幫助他。, en: Help him.}
+  - {zh: 那我要怎麼幫你？, en: So how can I help you.}
+  told:
+  - {zh: 我現在很忙！, en: "I'm busy right now!", order: 2}
+  next: {quest: 11087}
+  source: quests_13_1.txt:2932-2996
+- when: {no_quest: true}
+  do: talk
+  npc: *marian
+  nearest_town: mid_camp
+  needs_room: *room
+  answers:
+  - {zh: 是。, en: Yes.}
+  told:
+  - {zh: 哇，很高興又見到你。, en: "Wow, good to see you again.", order: 1}
+  - {zh: 最近過得怎麼樣？, en: "How have you been recently?", order: 5}
+  next: {quest: 11084}
+  source: quests_13_1.txt:1974-2110

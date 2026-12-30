@@ -1,0 +1,115 @@
+# EP16.1 主線第四段：和邁倫回到過去的王室圖書館，進意識之間（記憶迷宮 1@mir），再看一眼被入侵的普隆德拉，把真相告訴克羅內克。
+# 意識之間有兩批骷髏、重生的闇答萊屍（1,000 萬 HP）和保羅瓦朱（1,000 萬 HP，攻擊 1,444），太弱的角色過不了，所以從 Base 140 開始做。
+# 潘利爾每 25 秒左右會在場上某一處出現，把首領引到她旁邊會扣 70–130 萬 HP；不引過去也打得完，只是久一點。
+name: 過去王室的記憶
+chapter: EP16.1 七王
+levels: [140, 275]
+script: npc/re/quests/quests_16_1.txt
+more_scripts: [npc/re/instances/RoomOfConsciousness.txt, npc/re/warps/cities/prontera.txt]
+quest_ids: [7699, 7700, 7701, 7702, 7703]
+after: 祝福的儀式
+opens: 邁倫不是萬能的（每日）
+exp: [800000, 800000]
+reward: [{item: 6919, count: 30}]
+steps:
+- when: {quest: 7703, map: prt_lib}
+  do: talk
+  npc: {name: 克羅內克 G. 海涅, map: prt_lib, x: 80, y: 79, comes_out: [88, 80]}
+  needs_room: {slots: 1, weight: 300}
+  next: {order: 99}
+  source: quests_16_1.txt:1928-2070
+- when: {quest: 7703}
+  do: talk
+  npc: {name: Chamberlain Bell, map: prt_cas_q, x: 26, y: 30}
+  nearest_town: prontera
+  in_turn: true
+  wait_s: 14
+  also:
+  - {map: prt_cas_q, x: 28, y: 28, name: 邁倫}
+  answers:
+  - {zh: 呼叫邁倫, en: Call Nillem}
+  - {zh: 現在就走吧！, en: "Let's go now!"}
+  - {zh: 移動到過去王室的記憶, en: Move to the Past Memories of the Royal Family}
+  next: {map: prt_lib}
+  source: quests_16_1.txt:260-696
+- when: {quest: 7702, map: prt_lib_q}
+  do: warp
+  npc: {name: 出口, map: prt_lib_q, x: 9, y: 25, touch: true}
+  back: [12, 25]
+  next: {map: prt_q}
+  source: npc/re/warps/cities/prontera.txt:11
+- when: {quest: 7702}
+  do: talk
+  npc: {name: Nillem, map: prt_q, x: 157, y: 334, on_foot_from: [prt_q]}
+  nearest_town: prt_q
+  answers:
+  - {zh: 進去吧。, en: "Let's get in."}
+  next: {quest: 7703}
+  source: quests_16_1.txt:14445-14575
+- when: {quest: 7701, map: prt_lib_q}
+  do: talk
+  npc: {name: Nillem, map: prt_lib_q, x: 91, y: 85}
+  next: {quest: 7702}
+  source: quests_16_1.txt:2368-2659
+- when: {quest: 7700, map: 1@mir}
+  do: trial
+  trial_data:
+    kind: tour
+    map: 1@mir
+    start: [101, 12]
+    kills: [3445, 3446, 3447, 3448, 3450]
+    acts:
+    - {text: 和伊莉絲說話, speaks: [[100, 94]]}
+    - text: 打完兩批骷髏
+      round: [[83, 67], [92, 69], [111, 67], [109, 50], [90, 48]]
+      until: {out: [[103, 85]]}
+    - {text: 和伊莉絲說話, speaks: [[103, 85]]}
+    - {text: 打倒重生的闇答萊屍, round: [[101, 93]], until: {out: [[100, 90]]}, wait_s: 20}
+    - {text: 和伊莉絲說話, speaks: [[100, 90]], until: {after_s: 5}}
+    - {text: 打一下保羅瓦朱, round: [[102, 93]], until: {out: [[103, 90]]}, wait_s: 20}
+    - {text: 和潘利爾說話, speaks: [[103, 90]], until: {after_s: 5}}
+    - {text: 打倒保羅瓦朱, round: [[102, 93]], until: {out: [[100, 95]]}, wait_s: 20}
+    - {text: 和伊莉絲說話, speaks: [[100, 95]], until: {leaves: true}}
+  next: {quest: 7701}
+  source: npc/re/instances/RoomOfConsciousness.txt
+- when: {quest: 7700, map: prt_lib_q}
+  do: instance
+  npc: {name: 邁倫, map: prt_lib_q, x: 91, y: 85}
+  create:
+  - {zh: 現在連接。, en: Connect now.}
+  - {zh: 連接到意識之間, en: Connect to the Room of Consciousness}
+  through: {name: 搖晃的空間, map: prt_lib_q, x: 88, y: 90}
+  enter:
+  - {zh: 進去。, en: Enter.}
+  next: {map: 1@mir}
+  source: quests_16_1.txt:2368-2705
+- when: {quest_any: [7700, 7701], map: prt_lib}
+  do: talk
+  npc: {name: Dimension Warper MkII, map: prt_lib, x: 94, y: 82}
+  in_turn: true
+  wait_s: 14
+  also:
+  - {map: prt_lib, x: 91, y: 85, name: 邁倫}
+  answers:
+  - {zh: 我準備好了！, en: "I am ready!"}
+  next: {map: prt_lib_q}
+  source: quests_16_1.txt:2337-2367
+- when: {quest: 7699, map: prt_lib}
+  do: talk
+  npc: {name: Mage Nillem, map: prt_lib, x: 91, y: 85}
+  next: {quest: 7700}
+  source: quests_16_1.txt:1634-1827
+- when: {quest_any: [7699, 7700, 7701]}
+  do: talk
+  npc: {name: Chamberlain Bell, map: prt_cas_q, x: 26, y: 30}
+  nearest_town: prontera
+  in_turn: true
+  wait_s: 14
+  also:
+  - {map: prt_cas_q, x: 28, y: 28, name: 邁倫}
+  answers:
+  - {zh: 呼叫邁倫, en: Call Nillem}
+  - {zh: 現在就走吧！, en: "Let's go now!"}
+  - {zh: 移動到過去王室的記憶, en: Move to the Past Memories of the Royal Family}
+  next: {map: prt_lib}
+  source: quests_16_1.txt:260-696

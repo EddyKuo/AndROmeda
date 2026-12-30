@@ -1,3 +1,4 @@
+using RoServer.GameApi;
 using RoServer.Scripting.Rathena;
 using RoServer.Scripting.Runtime;
 using Xunit.Abstractions;
@@ -66,6 +67,20 @@ public sealed class NpcPlacementTests(ITestOutputHelper output)
         Assert.Equal(45, market.Count);
         Assert.All(market, m => Assert.Equal((NpcPlacements.FloatingMap, -1, m.ShopItems.Count), (m.Map, m.Class, m.ShopQty.Count)));
         Assert.DoesNotContain(placements, p => p.ShopType == "cashshop");
+    }
+
+    /// <summary>
+    /// npc.cpp:4479-4501 and 4653-4656. In the maze of Oz (npc/re/instances/MazeofOz.txt) Miriam waits at one place only,
+    /// script(DISABLED) at all others, and who comes with her is a duplicate of a script(CLOAKED).
+    /// </summary>
+    [Fact]
+    public void ThePeopleBeginInTheStateThatTheScriptGivesThem()
+    {
+        var placements = NpcPlacements.Build(Load.Value, ScriptCheck.Report(Load.Value, CommandRegistry.CreateDefault(), ScriptMode.Dev));
+        NpcView State(string name) => placements.Single(p => p.ExName == name).State;
+        Assert.Equal(NpcView.Enable, State("Miriam#ozmd1"));
+        Assert.Equal(NpcView.Disable, State("Miriam#ozmd2"));
+        Assert.Equal(NpcView.CloakOn, State("Maggi#ozmd1"));
     }
 
     [Fact]

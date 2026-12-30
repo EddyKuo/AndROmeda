@@ -1,0 +1,52 @@
+# 艾音貝赫礦山三樓，發任務的是見習研究員莎莉（Base 180）：五個可以同時接，一天一次，五個加起來約 1 億 Base 經驗。
+# 數字讀自 npc/re/quests/quests_exp_175.txt 和 db/re/quest_db.yml，builder 會逐條核對。
+# 打完的一跟她說話就全部給經驗，不用選；之後的選單再選一次只會說今天做過了。
+family: mine
+name: 莎莉的研究：
+script: npc/re/quests/quests_exp_175.txt
+way_min: 8
+npc: [einbech, 143, 244]
+town: einbech
+answers:
+- {zh: 接受委託, en: Received a request}
+each:
+- map: ein_dun03
+  level: 180
+  quest: 7879
+  again: 7880
+  count: {20592: 20, 20593: 20}
+  exp: [27512240, 19258560]
+  answers:
+  - {zh: 新毒物研究, en: New Poison Research}
+- map: ein_dun03
+  level: 180
+  quest: 7881
+  again: 7882
+  count: {20594: 20, 20595: 20}
+  exp: [27836640, 19485600]
+  answers:
+  - {zh: 特殊礦物研究 1, en: Special Mineral Research 1}
+- map: ein_dun03
+  level: 180
+  quest: 7883
+  again: 7884
+  count: {20596: 20, 20597: 20}
+  exp: [27838400, 19486880]
+  answers:
+  - {zh: 特殊礦物研究 2, en: Special Mineral Research 2}
+- map: ein_dun03
+  level: 180
+  quest: 7885
+  again: 7886
+  count: {20603: 10}
+  exp: [6938800, 4857160]
+  answers:
+  - {zh: 深淵礦工魔研究, en: Abyssman Research}
+- map: ein_dun03
+  level: 180
+  quest: 7887
+  again: 7888
+  count: {20598: 10, 20602: 10}
+  exp: [13854240, 9697960]
+  answers:
+  - {zh: 礦坑蟲研究, en: Mineworm Research}

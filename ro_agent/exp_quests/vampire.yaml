@@ -1,0 +1,83 @@
+# 第250頁（gef_d01_i，幻影吉芬地下城）裡五個人的每日任務，Base 130，莫照那個在 vampire_circle.yaml。各自一天一次（凌晨 4 點換日），怪都在同一張地圖。
+# 要先做完 story_quests/illusion_vampire_01_notebook.yaml。
+# 黏稠的血、蘑菇汁液、搖晃的鬃毛只有掛著那個任務時才會掉（quest_db.yml 的 Drops，70%），其他東西照怪自己的掉寶率。
+# 金和曹照是隱形的，走到 (188, 97) 旁邊 5 格內才會出現。
+# 波蜜每收 30 次血就會發狂變成怪（全伺服器一起算），打倒以後換成她的棺材在原地收，對話一樣。
+# 數字讀自 npc/re/quests/quests_illusion_dungeons.txt、db/re/quest_db.yml 和 db/re/mob_db.yml。
+family: vampire
+name: 筆記本裡的委託：
+after: 格林神父的筆記本
+script: npc/re/quests/quests_illusion_dungeons.txt
+way_min: 5
+by_words: true
+fight_back: true  # 金和曹照在地圖中間，沒寫的話 6 分鐘都走不到
+needs_room: {slots: 1, weight: 100}
+each:
+- map: gef_d01_i
+  at: [113, 230]
+  level: 130
+  quest: 14667
+  again: 14668
+  count: {3751: 10, 3752: 10, 3753: 10}
+  exp: [500000, 500000]
+  gives: [{item: 25271, count: 1}]
+  answers:
+  - {zh: 好啊，何樂而不為？, en: "Sure, why not?"}
+- map: gef_d01_i
+  at: [116, 228]
+  level: 130
+  quest: 14669
+  again: 14670
+  count: {3754: 10}
+  items:
+  - {item: 25270, count: 20, from: [{monster: 3754, map: gef_d01_i, chance_pct: 70}]}
+  exp: [500000, 500000]
+  gives: [{item: 25271, count: 1}]
+  answers:
+  - {zh: 沒問題。, en: Sure thing.}
+- map: gef_d01_i
+  at: [81, 135]
+  level: 130
+  quest: 14671
+  again: 14674
+  count: {3755: 5, 3750: 5}
+  items:
+  - {item: 25268, count: 10, from: [{monster: 3750, map: gef_d01_i, chance_pct: 70}]}
+  - {item: 25269, count: 10, from: [{monster: 3755, map: gef_d01_i, chance_pct: 70}]}
+  exp: [500000, 500000]
+  gives: [{item: 25271, count: 1}]
+  answers:
+  - {zh: 沒問題。, en: Sure thing.}
+- map: gef_d01_i
+  at: [185, 97]
+  comes_out: [188, 97]
+  level: 130
+  quest: 14675
+  again: 14676
+  count: {3750: 10}
+  items:
+  - {item: 25263, count: 20, from: [{monster: 3750, map: gef_d01_i, chance_pct: 15}]}
+  exp: [500000, 500000]
+  gives: [{item: 25271, count: 1}]
+  answers:
+  - {zh: 牠們真煩人。, en: "They're annoying."}
+  - {zh: 金，我有個問題想問你。, en: "I have a question for you, King."}
+  - {zh: 你為什麼是蝙蝠的樣子？, en: "Why are you in bat form?"}
+  - {zh: 咦？不，從來沒聽說過。, en: "Huh? No, I've never heard that."}
+  - {zh: 你們看到我幹嘛這麼興奮？, en: "Why are you so excited to see me?"}
+- map: gef_d01_i
+  at: [191, 96]
+  comes_out: [188, 97]
+  level: 130
+  quest: 14677
+  again: 14678
+  count: 0
+  items:
+  - {item: 25264, count: 10, from: [{monster: 3754, map: gef_d01_i, chance_pct: 15}]}
+  - {item: 25265, count: 10, from: [{monster: 3755, map: gef_d01_i, chance_pct: 10}]}
+  exp: [500000, 500000]
+  gives: [{item: 25271, count: 1}]
+  answers:
+  - {zh: 你們兩個感情還是一樣好。, en: You two get along as well as I remember.}
+  - {zh: 曹照說想見我。, en: Jojo wanted to see me.}
+  - {zh: 曹照？, en: "Jojo?"}

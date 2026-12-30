@@ -1,0 +1,68 @@
+# 米洛的每日任務：把鯷魚餅乾放在艾音貝赫的長椅上，把貓找回來。十次有一次貓不來，那張長椅要等 30 秒，就換另一張。
+name: 乖乖回家的貓
+chapter: EP16.2 星火同盟
+kind: daily
+levels: [100, 275]
+script: npc/re/quests/quests_16_2.txt
+quest_ids: [16041, 16043, 16044]
+again: 16042
+after: 說服三位首領
+exp: [100000, 100000]
+reward: [{item: 25155, count: 10}]
+steps:
+# 基地的入口是一間武器店，裡面沒有路通到大廳，要跟店員說一聲。
+- when: {region: {map: rebel_in, x: [18, 28], y: [38, 48]}}
+  do: talk
+  npc: {name: Nemi, map: rebel_in, x: 24, y: 45}
+  source: quests_16_2.txt:2209-2220
+- when: {quest: 16044}
+  do: talk
+  npc: {name: Milo River, map: rebel_in, x: 108, y: 27}
+  nearest_town: einbech
+  needs_room: {slots: 1, weight: 60}
+  answers:
+  - {zh: 請幫忙照顧貓咪, en: Take care of the cat please}
+  next: {quest: 16042}
+  source: quests_16_2.txt:10061-10566
+- when: {quest_any: [16041, 16043], has: {25162: 1}}
+  do: talk
+  npc: {name: 空長椅, map: einbech, x: 34, y: 209}
+  nearest_town: einbech
+  in_turn: true
+  also:
+  - {map: einbech, x: 144, y: 98, name: 空的長椅}
+  retry: 8
+  answers:
+  - {zh: 放在長椅上。, en: Put them on the bench.}
+  next: {quest: 16044}
+  source: quests_16_2.txt:10572-10620
+- when: {quest_any: [16041, 16043]}
+  do: talk
+  npc: {name: Milo River, map: rebel_in, x: 108, y: 27}
+  nearest_town: einbech
+  answers:
+  - {zh: 請幫忙照顧貓咪, en: Take care of the cat please}
+  next: {has: {25162: 1}}
+  source: quests_16_2.txt:10061-10566
+- when: {quest: 16042, timer: over}
+  do: talk
+  npc: {name: Milo River, map: rebel_in, x: 108, y: 27}
+  nearest_town: einbech
+  needs_room: {slots: 1, weight: 60}
+  answers:
+  - {zh: 請幫忙照顧貓咪, en: Take care of the cat please}
+  - {zh: 好。, en: Say yes.}
+  - {zh: 幫助他。, en: Help him.}
+  next: {quest_any: [16041, 16043]}
+  source: quests_16_2.txt:10061-10566
+- when: {no_quest: true}
+  do: talk
+  npc: {name: Milo River, map: rebel_in, x: 108, y: 27}
+  nearest_town: einbech
+  needs_room: {slots: 1, weight: 60}
+  answers:
+  - {zh: 請幫忙照顧貓咪, en: Take care of the cat please}
+  - {zh: 好。, en: Say yes.}
+  - {zh: 幫助他。, en: Help him.}
+  next: {quest_any: [16041, 16043]}
+  source: quests_16_2.txt:10061-10566

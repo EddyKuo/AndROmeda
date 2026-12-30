@@ -18,7 +18,9 @@ from ro_agent.behavior.town.money import For
 from ro_agent.behavior.town.state import count, damaged, items_of, wings_home
 from ro_agent.config.models import Supply
 from ro_agent.engine.types import ActionKind, BagItem, Ticket
+from ro_agent.rules import job_tree
 from ro_agent.rules.arrow_table import ARROWS as ARROW_KINDS
+from ro_agent.rules.arrow_table import GHOSTS
 from ro_agent.rules.bag import (
     BUTTERFLY_WING,
     FLY_WING,
@@ -31,21 +33,20 @@ from ro_agent.rules.bag import (
 )
 from ro_agent.rules.boost_table import SYRUP
 from ro_agent.rules.bow_table import BOWS
+from ro_agent.rules.eden_gear import EDEN_GEAR
 from ro_agent.rules.first_jobs import ACADEMY_GEAR, JOB_LEVEL, NOVICES, first_job
+from ro_agent.rules.gear_fit import can_wear
 from ro_agent.rules.gear_table import GEAR, LINE_OF
-from ro_agent.rules.names import id_of, is_any
+from ro_agent.rules.names import id_of, is_any, map_key
 from ro_agent.rules.needs_table import AMMO
 from ro_agent.rules.potions import KINDS
 from ro_agent.rules.quiver_table import AMMUNITION, QUIVERS
+from ro_agent.rules.story_gear import STORY_GEAR
 from ro_agent.rules.unstorable_table import UNSTORABLE
 from ro_agent.rules.worth_table import PAYS
 
-# Of the arrows that belong to our bow at least so many are taken along.
-SHAFTS = 2_000
 # Arrows and silver arrows: every plan has them among its supplies, from presets/control/items.yaml.
 ARROWS = frozenset({1750, 1751})
-# So much of it is left for the loot when potions would hardly have a place otherwise.
-LEAST_LOOT_PCT = 5
 # Metals, ores and gems: hard to come by, wanted for refining, quests and crafts.
 PRECIOUS = frozenset(
     {714, 756, 757, 969, 984, 985, 1010, 1011, 6090, 6223, 6224, 6240, 6241, 7444, 7619, 7620}
@@ -57,19 +58,18 @@ JEWELS = frozenset(range(718, 731))
 FEW_ZENY = 300
 # So much stays when more than one wing is bought: the fee of a storage and a few potions.
 SPARE_FOR_WINGS = 200
-# So many fly wings stay when the settings name no number and we look for monsters by wing.
-WINGS_FOR_THE_SEARCH = 25
-# For a long way through monsters that a quest leads (job_quest/beset.py flies it, but keeps 8), as far as a quarter of
-# the purse goes.
-WINGS_FOR_THE_WAY, WAY_PRICE = 60, 4
-# For a few monsters among many stronger ones: four minutes (seen live: 61 wings in six).
-WILD_WINGS = 40
+# The wings for a long way through monsters that a quest leads (job_quest/beset.py flies it, but keeps 8) cost no more
+# than this part of the purse.
+WAY_PRICE = 4
 # What the storage asks for at most, about.
 FEE_ZENY = 100
 # No storage opens for less (rathena npc/kafras/kafras.txt, the fourth number after F_Kafra).
 LEAST_FEE_ZENY = 20
 # What the ones of Prontera ask for. Seen live: a mage with 28 Zeny walked 33 seconds to be told so.
 CAPITAL, CAPITAL_FEE_ZENY = "prontera", 40
+# So many times the arrows of a hunt go into a private instance. Seen live: 930 were shot at the first 80 of the 162
+# guards in Sara's memories, and an archer took 1,350 through the village of the porings.
+INSTANCE_TIMES, LEAST_WEIGHT = 3, 1
 # The weight of a handful of potions.
 FEW_POTIONS = 500
 # Garment, body and shoes; and what one of them weighs at the shops, about (GEAR).
@@ -81,6 +81,11 @@ DEAR_ZENY = 500
 # For this part of ``job_quests.wait_for_wing_min`` a novice of Job 10 earns the wing for the way back from its guild.
 # After that it goes there and walks back.
 NOVICE_WAITS = 1 / 6
+
+#: So much of the limit may always go into fly wings that are used fast. More only when the bag has room, and then
+#: TO_SPARE stays free below the weight with which one may set out.
+WINGS_ANYWAY = 15
+TO_SPARE = 3
 
 
 def _may_change(s: Situation) -> tuple[object, ...]:
@@ -128,21 +133,26 @@ def _supplies(s: Situation) -> Iterator[tuple[int, str, Supply]]:
     if (arrow := shafts.belongs(s)) is not None and arrow not in ours:
         # Never a reason to go home, and not bought here: far_arrows fetches thousands. The rest lies in the storage.
         a_trip = round(s.memory.town.pace.of([arrow]) * s.config.town_service.hunt_min * pace.MARGIN)
-        yield arrow, s.label("item", arrow), Supply(keep=max(SHAFTS, a_trip))
+        light = s.profile.settings.items.light_bag
+        least = light.own_arrows if s.memory.town.pace.known else light.own_arrows_first
+        yield arrow, s.label("item", arrow), Supply(keep=max(least, a_trip))
 
 
 def written(s: Situation) -> Iterator[tuple[int, str, Supply]]:
     for ref, supply in s.profile.settings.items.supplies.items():
         item_id = id_of(s.profile.names, "item", ref)
         if item_id is not None and not potions.is_ours(s, item_id) and not _no_use(s, ref, item_id):
+            supply = _lighter(s, ref, item_id, supply)
             more = _more_wings(s, supply) if item_id == BUTTERFLY_WING else 0
             if item_id == FLY_WING and (back := s.memory.quest.wings_back) > supply.buy_to:
                 supply = supply.model_copy(update={"min": back, "buy_to": back, "keep": back})
             elif item_id == FLY_WING and s.memory.quest.wild:
                 # Also while we earn the money for it: here too they would be sold at half price.
-                wild = {"keep": max(supply.keep, WILD_WINGS)}
+                # For a few monsters among many stronger ones: 40 last four minutes (seen live: 61 wings in six).
+                many = s.config.job_quests.wild_wings
+                wild = {"keep": max(supply.keep, many)}
                 if s.memory.quest.in_the_wild:
-                    wild |= {"buy_to": max(supply.buy_to, WILD_WINGS), "min": max(supply.min, WILD_WINGS // 8)}
+                    wild |= {"buy_to": max(supply.buy_to, many), "min": max(supply.min, many // 8)}
                 supply = supply.model_copy(update=wild)
             elif item_id == FLY_WING and (s.memory.quest.begun is not None or s.memory.quest.saves_for is not None):
                 # Seen live: 84 of them sold at half price to earn the money for the next visit to a shadow, and 31
@@ -180,7 +190,7 @@ def _over_their_heads(s: Situation) -> int:
     step, quest = progress.due(s), s.quest
     if step is None or quest is None or not step.stock_up or not any(other.fight_back for other in quest.steps):
         return 0
-    return min(WINGS_FOR_THE_WAY, budget(s) // (WAY_PRICE * WING_ZENY[FLY_WING]))
+    return min(s.config.job_quests.way_wings, budget(s) // (WAY_PRICE * WING_ZENY[FLY_WING]))
 
 
 def _more_wings(s: Situation, supply: Supply) -> int:
@@ -195,20 +205,68 @@ def _more_wings(s: Situation, supply: Supply) -> int:
     return more if supply.buy_to and more > least else 0
 
 
+def _is_preset(s: Situation, ref: str | int) -> bool:
+    """A number of the player's own stays as it is."""
+    source = s.profile.where("items", "supplies", ref)
+    return source is not None and source.file.startswith("presets/")
+
+
+def _lighter(s: Situation, ref: str | int, item_id: int, supply: Supply) -> Supply:
+    """Fewer of what only fills the bag of somebody with little STR. Seen at the owner's: a ranger who can carry 3,230
+    set out with half of it, 265 in fly wings and 200 in two kinds of arrows that he never shot, and was home again
+    after a few minutes, for there was room for 580 of loot."""
+    light = s.profile.settings.items.light_bag
+    if not light.enabled or not s.me.max_weight or not _is_preset(s, ref):
+        return supply
+    most = None
+    if item_id == FLY_WING:
+        weighs = s.memory.town.weights.get(item_id) or 50
+        most = max(light.fly_wings_least, s.me.max_weight * light.fly_wings_pct // 100 // weighs)
+    elif item_id in ARROW_KINDS and (pair := shafts.belongs(s)) not in (None, item_id):
+        enough = have(s, pair) + s.memory.town.stored.get(pair, 0) >= light.own_arrows
+        most = light.other_arrows if enough and map_key(s.me.map) not in GHOSTS else None
+    if most is None or most >= max(supply.keep, supply.buy_to):
+        return supply
+    fewer = {"min": min(supply.min, most // 2), "keep": min(supply.keep, most), "buy_to": min(supply.buy_to, most)}
+    return supply.model_copy(update=fewer)
+
+
 def _as_long_as_the_bag(s: Situation, ref: str | int, item_id: int, supply: Supply) -> Supply:
     """More arrows and fly wings than the presets say when they would be gone before the bag is full. A number of the
     player's own stays as it is."""
     seen, each = s.memory.town.pace, s.memory.town.weights.get(item_id)
-    source = s.profile.where("items", "supplies", ref)
-    if not supply.buy_to or not each or source is None or not source.file.startswith("presets/"):
+    inside = item_id in AMMUNITION and _into_an_instance(s)
+    if inside and not each:
+        each = LEAST_WEIGHT  # Never had one of them: those for the hunting ground are only bought now.
+    if not supply.buy_to or not each or not _is_preset(s, ref):
         return supply
     if item_id not in AMMUNITION and not (item_id == FLY_WING and s.config.teleport_search.use_wings):
         return supply
     wanted = round(seen.of([item_id]) * s.config.town_service.hunt_min * pace.MARGIN)
+    if inside:
+        wanted = max(wanted, INSTANCE_TIMES * supply.buy_to)
     share = s.profile.settings.items.more_supplies_weight_pct[item_id == FLY_WING]
     most = (s.me.max_weight or 0) * share // 100 // each
+    if item_id == FLY_WING:
+        most = min(most, max(_fit_beside_the_rest(s, each), (s.me.max_weight or 0) * WINGS_ANYWAY // 100 // each))
     more = max(supply.buy_to, min(wanted, most))
     return supply if more == supply.buy_to else supply.model_copy(update={"buy_to": more, "keep": more})
+
+
+def _into_an_instance(s: Situation) -> bool:
+    """Next comes a private instance with all that has to be fought there. Nobody goes out for more in between."""
+    if (step := progress.due(s)) is None or s.quest is None or not step.stock_up or progress.saving(s):
+        return False
+    return any(other.do == "trial" and other.kind == "tour" for other in s.quest.steps)
+
+
+def _fit_beside_the_rest(s: Situation, each: int) -> int:
+    """How many wings fit in before the bag is too heavy to set out. Seen live: a ranger came home every 16 minutes for
+    want of wings, with 37 % in the bag, and set out again with 41 %."""
+    if s.me.weight is None or not s.me.max_weight:
+        return 0
+    others = s.me.weight - have(s, FLY_WING) * each
+    return max(0, s.me.max_weight * (s.config.town_service.resume_weight_pct - TO_SPARE) // 100 - others) // each
 
 
 def _no_use(s: Situation, ref: str | int, item_id: int) -> bool:
@@ -259,7 +317,7 @@ def reckon(s: Situation) -> dict[int, int]:
     if (step := progress.due(s)) is not None and step.stock_up:
         # Before a long fight, not a hunt: no loot is to come. Seen live: 7 potions with 499,000 Zeny.
         town = s.config.town_service
-        share = min(town.resume_weight_pct, town.return_weight_pct - LEAST_LOOT_PCT, most_pct(s))
+        share = min(town.resume_weight_pct, town.return_weight_pct - town.least_loot_pct, most_pct(s))
         room = max(room, share * (s.me.max_weight or 0) // 100 - weight)
     money = max(0, budget(s) - _for_ammo(s))
     picked = potions.pick(s, room=room, zeny=money)
@@ -291,9 +349,8 @@ def ammo_pct(s: Situation) -> int:
 
 def most_share(s: Situation) -> int:
     """More percent than one would like to carry, for what we cannot go without."""
-    return min(
-        s.config.town_service.return_weight_pct - LEAST_LOOT_PCT, most_pct(s) - s.config.town_service.room_for_loot_pct
-    )
+    town = s.config.town_service
+    return min(town.return_weight_pct - town.least_loot_pct, most_pct(s) - town.room_for_loot_pct)
 
 
 def _room_for_clothes(s: Situation) -> int:
@@ -397,7 +454,12 @@ def is_outworn(s: Situation, item_id: int) -> bool:
     line, gear = LINE_OF.get(s.me.job_id or 0), GEAR.get(item_id)
     if item_id not in ACADEMY_GEAR or item_id not in UNSTORABLE or gear is None or line is None:
         return False
-    return not outfit.can_wear(gear, line)
+    return not can_wear(gear, line)
+
+
+def goes_for_nothing(s: Situation, item_id: int) -> bool:
+    """What is to be sold although no shop pays for it: there is no other way to be rid of it."""
+    return item_id in EDEN_GEAR or is_outworn(s, item_id)
 
 
 @dataclass(slots=True)
@@ -488,7 +550,8 @@ def _looked_through(s: Situation, rules: Mapping[int, Supply]) -> Iterator[tuple
         elif item.item_id == FLY_WING and s.config.teleport_search.use_wings:
             # The settings buy none while we save up, and those that we have find us the next monster sooner. Seen live:
             # a merchant sold 14 just bought and looked for one for 99 seconds.
-            amount, why = max(0, item.amount - WINGS_FOR_THE_SEARCH), f"找怪用，留 {WINGS_FOR_THE_SEARCH} 個"
+            stay = s.config.teleport_search.unsold_wings
+            amount, why = max(0, item.amount - stay), f"找怪用，留 {stay} 個"
         else:
             amount = 0 if why else item.amount
         # What becomes arrows here, and what a quest for a skill will ask for.
@@ -587,6 +650,11 @@ def _is_for_sale(s: Situation, item: BagItem) -> tuple[bool, str]:
     gear, why = item.category == "equipment", "設定為可以賣"
     if is_outworn(s, item.item_id):
         return _if_plain(item, "已經不能穿了")
+    if gear and item.item_id in EDEN_GEAR:
+        if job_tree.may_be_reborn(s.me.job_id):
+            return False, "轉生以後還要從頭穿一次，留在身上"
+        if not items.gear.sell_eden_gear:
+            return False, "設定寫了伊甸園的裝備留著（sell_eden_gear）"
     if brews.may_be_sold(s, item):
         return _if_plain(replace(item, cards=()) if brews.is_signed(item) else item, "喝糖漿比較划算，做好的藥水賣掉")
     if item.item_id in brews.kept(s):
@@ -600,6 +668,8 @@ def _is_for_sale(s: Situation, item: BagItem) -> tuple[bool, str]:
         return False, "要存到目標數量（stock）的，不賣"
     if _is_named(s, item.item_id):
         return _if_plain(item, why)
+    if item.item_id in STORY_GEAR:
+        return False, "劇情任務送的，只給一次，不賣"
     if gear and items.equipment != "sell" and (word_for(s, item.item_id) or ("",))[0] != "sell":
         return False, "沒穿的裝備設定為不賣"
     if gear and outfit.is_gift(s, item):
@@ -691,7 +761,7 @@ def sale_pays(s: Situation) -> bool:
     """Something to sell that a shop gives Zeny for. Seen live: two new swordmen walked from their guild in Izlude to
     the shop of Prontera with the outgrown gear of the academy only, 90 and 210 seconds, and got 0 Zeny for it. It
     goes along with the next sale."""
-    return any(move.item.item_id not in ACADEMY_GEAR for move in to_sell(s))
+    return any(move.item.item_id not in ACADEMY_GEAR | EDEN_GEAR for move in to_sell(s))
 
 
 def too_many(s: Situation, item: BagItem) -> int | None:
@@ -873,6 +943,17 @@ def loaded_with(s: Situation, item_id: int) -> int:
     return sum(have(s, other) for other in {item_id, *ammo(s)} if AMMO.get(other) == kind)
 
 
+def is_low_on_ammo(s: Situation) -> bool:
+    """Less than half of what is bought for a hunt: too little for a long fight that nobody can leave and come back to.
+    Seen live: a ranger went into Sara's memories without an arrow of the kinds it shoots, flew home from the first
+    guard, and nobody is let in again on the same day."""
+    shot = ammo(s)
+    return any(
+        item_id in shot and loaded_with(s, item_id) < supply.buy_to // 2 and pays_for(s, item_id, supply.min)
+        for item_id, _, supply in written(s)
+    )
+
+
 def price_of(s: Situation, item_id: int) -> int | None:
     """In the cheapest shop of the plan."""
     return min((sold[item_id] for sold in s.config.town_service.goods.values() if item_id in sold), default=None)
@@ -920,7 +1001,7 @@ def to_buy(s: Situation) -> list[tuple[int, int, str, Supply]]:
     done = {FLY_WING} & set(bought) if s.config.teleport_search.use_wings else set()
     # Seen live: a new archer sold potions for its first arrows, and at the same counter bought them back.
     only_ammo = 0 < budget(s) <= for_the_first_shots(s)
-    if count(s.frame.bag, FREE_FLY_WING) >= WINGS_FOR_THE_SEARCH:
+    if count(s.frame.bag, FREE_FLY_WING) >= s.config.teleport_search.unsold_wings:
         # Seen live: 1,344 of a merchant's 6,042 Zeny for seven more, with 41 of the academy's in the bag.
         done.add(FLY_WING)
     saving = no_wing_home(s)

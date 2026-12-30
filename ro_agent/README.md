@@ -238,6 +238,18 @@ eden_quests: true     # 預設是 false
 - 高階訓練的冰穴那一門要撿 30 個冰塊一角，很難掉，所以預設不上，等 100 級上異界那一門。想上就寫 `never: []`。
 - 全部的名稱在 `範本` 資料夾的 `伊甸園任務.txt`，全部的設定見 [265 §5.22](../docs/2-dev/26-agent/265-agent-control-files.md#522-eden_quests做伊甸園的任務)，實際跑過哪些見[實測結果](../docs/2-dev/28-agent-testing/results/eden.md)。
 
+### 做各章的劇情任務
+
+高等級的地圖和每日任務要先做完劇情才接得到。加一行，ro-agent 就自己一段一段做：
+
+```yaml
+story_quests: true    # 預設是 false
+```
+
+- 只做某幾章，寫 `story_quests: { chapters: [EP14.3 夢羅克] }`。有哪些章、幾級做、做完打開什麼，看 `範本` 資料夾的 `劇情任務.txt`。
+- 自己手動做過的章寫在 `done`，因為伺服器不會告訴客戶端哪些做完了。
+- 身上的錢加上要賣的東西滿 50,000 Zeny 才出發，倒下 3 次就先放著。都能改，見 [265 §5.35](../docs/2-dev/26-agent/265-agent-control-files.md#535-story_quests做各章的劇情任務)。
+
 ### 停住了怎麼辦
 
 | 情況 | 怎麼恢復 |

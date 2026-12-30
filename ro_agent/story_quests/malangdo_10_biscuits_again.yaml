@@ -1,0 +1,112 @@
+# 「每天找貓餅乾」：船上和島上 10 個角落各點一下，回去交差，Base 30,000、Job 40,000 加 10 個罐頭。
+# 到凌晨 4 點才能再接（7267）。沒有怪要打，跑出來的小蟲 HP 7。
+# 角落照順序找：先把船上三個找完，再繞島一圈，最後回船上。
+name: 每天找貓餅乾
+chapter: 綿綿島
+kind: daily
+again: 7267
+after: 船上的貓餅乾
+levels: [60, 275]
+script: npc/re/quests/quests_malangdo.txt
+quest_ids: [7268, 7261, 7262, 7263, 7269, 7270, 7271, 7272, 7273, 7274, 7275]
+exp: [30000, 40000]
+reward: [{item: 12636, count: 10}]
+steps:
+- when: {no_quest: true}
+  do: talk
+  npc: {map: mal_in02, x: 76, y: 63}
+  nearest_town: malangdo
+  answers:
+  - {zh: 約定的時間到了～, en: "It's time to promise~"}
+  - {zh: 今天試著找找看。, en: Try to search today.}
+  next: {quest: 7268}
+  source: quests_malangdo.txt:3841-3882
+- when: {quest: 7274}
+  do: talk
+  npc: {map: mal_in02, x: 76, y: 63}
+  nearest_town: malangdo
+  needs_room: {slots: 1, weight: 10}
+  answers:
+  - {zh: 我來看結果了～, en: "I'm here to see the result~"}
+  next: {order: 99}
+  source: quests_malangdo.txt:3883-3929
+- when: {quest: 7270}
+  do: talk
+  npc: {map: mal_in01, x: 24, y: 72}
+  nearest_town: malangdo
+  needs_room: &one {slots: 1, weight: 10}
+  next: {quest: 7274}
+  source: quests_malangdo.txt:4299-4331
+- when: {quest: 7272}
+  do: talk
+  npc: {map: malangdo, x: 133, y: 134}
+  nearest_town: malangdo
+  needs_room: *one
+  answers:
+  - {zh: 豁出去了──！, en: "Darn it-!"}
+  next: {quest: 7270}
+  source: quests_malangdo.txt:4159-4200
+- when: {quest: 7271}
+  do: talk
+  npc: {map: mal_in01, x: 74, y: 20}
+  nearest_town: malangdo
+  needs_room: *one
+  next: {quest: 7272}
+  source: quests_malangdo.txt:4237-4266
+- when: {quest: 7269}
+  do: talk
+  npc: {map: malangdo, x: 232, y: 131}
+  nearest_town: malangdo
+  needs_room: *one
+  next: {quest: 7271}
+  source: quests_malangdo.txt:4203-4235
+- when: {quest: 7273}
+  do: talk
+  npc: {map: malangdo, x: 141, y: 178}
+  nearest_town: malangdo
+  needs_room: *one
+  answers:
+  - {zh: 在雜草堆裡翻找。, en: Search through the weeds.}
+  next: {quest: 7269}
+  source: quests_malangdo.txt:4122-4157
+- when: {quest: 7275}
+  do: talk
+  npc: {map: mal_in01, x: 159, y: 225}
+  nearest_town: malangdo
+  needs_room: *one
+  next: {quest: 7273}
+  source: quests_malangdo.txt:4268-4297
+- when: {quest: 7263}
+  do: talk
+  npc: {map: malangdo, x: 197, y: 237}
+  nearest_town: malangdo
+  needs_room: *one
+  answers:
+  - {zh: 豁出去了──！, en: "Darn it-!"}
+  next: {quest: 7275}
+  source: quests_malangdo.txt:4159-4201
+- when: {quest: 7262}
+  do: talk
+  npc: {map: mal_in02, x: 183, y: 49}
+  nearest_town: malangdo
+  needs_room: *one
+  answers:
+  - {zh: 看看這個。, en: Take a look at this.}
+  next: {quest: 7263}
+  source: quests_malangdo.txt:4030-4075
+- when: {quest: 7261}
+  do: talk
+  npc: {map: mal_in02, x: 103, y: 22}
+  nearest_town: malangdo
+  needs_room: *one
+  answers:
+  - {zh: 稍微掀起床墊。, en: Raise the matress slightly.}
+  next: {quest: 7262}
+  source: quests_malangdo.txt:4077-4120
+- when: {quest: 7268}
+  do: talk
+  npc: {map: mal_in02, x: 29, y: 67}
+  nearest_town: malangdo
+  needs_room: *one
+  next: {quest: 7261}
+  source: quests_malangdo.txt:4004-4026

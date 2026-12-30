@@ -1,0 +1,31 @@
+# 柯爾的兩個每日任務：地面上的伊伊德哈拉斯基地打邪心獵人，魯杜斯一樓打朵洛爾。一天一次，Base 130。
+# 數字讀自 npc/re/quests/quests_17_1.txt（尤士蘭在 sp_cor 155,94，亞斯在 135,147）和 db/re/quest_db.yml。
+# 任務裡的辨識手環只有接了任務才會掉（quest_db 的 Drops，50%）。
+family: cor
+name: 柯爾的委託：
+script: npc/re/quests/quests_17_1.txt
+way_min: 6
+town: sp_os
+each:
+- map: sp_os
+  npc: [sp_cor, 155, 94]
+  after: 虛幻浮現 狄恩的照片
+  level: 130
+  quest: 7867
+  again: 7868
+  count: {20355: 15, 20357: 15}
+  exp: [200000, 200000]
+  answers:
+  - {zh: 來吧。, en: "Let's do it."}
+- map: sp_rudus
+  npc: [sp_cor, 135, 147]
+  after: 虛幻浮現 尋找派特
+  level: 130
+  quest: 17034
+  again: 17035
+  count: {20361: 20}
+  items:
+  - {item: 25666, count: 10, from: [{monster: 20361, map: sp_rudus, amount: 30, chance_pct: 50}]}
+  exp: [200000, 200000]
+  answers:
+  - {zh: 對，我要去。, en: "Yes. I'll be going."}

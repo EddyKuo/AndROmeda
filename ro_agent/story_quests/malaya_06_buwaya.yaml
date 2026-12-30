@@ -1,0 +1,157 @@
+# 森林裡的祕密：土豆在巴勒攸看到兩顆頭的怪物。Base 100，100 萬／60 萬經驗和平安符(小) 5 個，只能做一次。
+# 後面每天打一次寶箱巨鱷（2281，60 萬 Job 經驗）要進副本打王，沒有寫。
+# 每一段在任務視窗裡有自己的編號（2271 到 2280），同一個編號裡說兩次的才用 order 分。
+chapter: 馬來港
+name: 森林裡的祕密
+after: 馬來港的謹慎村民
+levels: [100, 275]
+script: npc/re/quests/quests_malaya.txt
+quest_ids: [2271, 2272, 2273, 2274, 2275, 2276, 2277, 2278, 2279, 2280]
+exp: [1000000, 600000]
+never_sell: [6519]
+reward: [{item: 6497, count: 5}]
+finished:
+- {zh: 我們只好請外地人幫忙消滅寶箱巨鱷, en: we have no choice but to ask an outsider}
+steps:
+- when: {quest: 2280}
+  do: talk
+  npc: &leader {map: malaya, x: 290, y: 340}
+  nearest_town: malaya
+  needs_room: &room {slots: 1, weight: 200}
+  next: {order: 99}
+  source: quests_malaya.txt:4573-4653
+- when: {quest: 2279}
+  do: talk
+  npc: &boy {map: ma_in01, x: 47, y: 101}
+  nearest_town: malaya
+  needs_room: *room
+  gives: [{item: 6497, count: 5}]
+  next: {quest: 2280}
+  source: quests_malaya.txt:4247-4279
+- when: {quest: 2278}
+  do: talk
+  npc: *boy
+  nearest_town: malaya
+  next: {quest: 2279}
+  source: quests_malaya.txt:4183-4246
+# 狗平常看不到，走到樹叢邊才會跑出來
+- when: {quest: 2277}
+  do: talk
+  npc: {map: ma_fild02, x: 312, y: 259, comes_out: [317, 250]}
+  nearest_town: ma_fild02
+  fight_back: true
+  well_pct: 80
+  retry: 5
+  answers:
+  - {zh: 仔細看看這隻狗。, en: Look closely at the dog.}
+  next: {quest: 2278}
+  source: quests_malaya.txt:4722-4798
+- when: {quest: 2276}
+  do: talk
+  npc: *leader
+  nearest_town: malaya
+  needs_room: *room
+  answers:
+  - {zh: 告訴他寶箱巨鱷的事。, en: Tell him about Buwaya.}
+  - {zh: 交給我吧！, en: "Leave it to me!"}
+  next: {quest: 2277}
+  source: quests_malaya.txt:4594-4631
+# 摸一次有一半的機會什麼都沒有
+- when: {quest: 2275, order: 5}
+  do: talk
+  npc: {map: malaya, x: 291, y: 152}
+  nearest_town: malaya
+  retry: 12
+  answers:
+  - {zh: 寶箱巨鱷？, en: "Buwaya?"}
+  next: {quest: 2276}
+  source: quests_malaya.txt:4461-4521
+- when: {quest: 2275}
+  do: talk
+  npc: &hunter {map: malaya, x: 290, y: 152}
+  nearest_town: malaya
+  next: {order: 5}
+  source: quests_malaya.txt:4421-4444
+- when: {quest: 2274, has: {6519: 10}}
+  do: talk
+  npc: *hunter
+  nearest_town: malaya
+  takes: [{item: 6519, count: 10}]
+  next: {quest: 2275}
+  source: quests_malaya.txt:4406-4420
+# 七堆，摸過的 20 秒後才再出現；兩成的機會會中毒，沒拿到
+- when: {quest: 2274}
+  do: talk
+  npc: {map: ma_fild02, x: 155, y: 235}
+  also:
+  - {map: ma_fild02, x: 143, y: 142}
+  - {map: ma_fild02, x: 205, y: 85}
+  - {map: ma_fild02, x: 221, y: 91}
+  - {map: ma_fild02, x: 300, y: 98}
+  - {map: ma_fild02, x: 266, y: 155}
+  - {map: ma_fild02, x: 100, y: 275}
+  nearest_town: ma_fild02
+  fight_back: true
+  well_pct: 80
+  in_turn: true
+  nearest: true
+  retry: 60
+  gives: [{item: 6519, count: 1}]
+  next: {has: {6519: 10}}
+  source: quests_malaya.txt:4529-4571
+- when: {quest: 2273}
+  do: talk
+  npc: *hunter
+  nearest_town: malaya
+  answers:
+  - {zh: 關於土豆說的怪物, en: About Totoys monster}
+  - {zh: 關於有兩顆頭的怪物, en: About a monster with two heads}
+  - {zh: 我會證明給你看。, en: I will prove it.}
+  next: {quest: 2274}
+  source: quests_malaya.txt:4317-4381
+- when: {quest: 2272, order: 2}
+  do: talk
+  npc: *boy
+  nearest_town: malaya
+  answers: &all
+  - {zh: 拍拍他的肩膀。, en: Tap him on the shoulder.}
+  - {zh: 把綠色藥水交給他。, en: Hand over the Green Potion.}
+  - {zh: 告訴他大家在說什麼。, en: Tell him what the people are talking about.}
+  - {zh: 土豆看到了什麼, en: What Totoy saw}
+  - {zh: 怪物？！, en: "A monster?!"}
+  - {zh: 關於那隻怪物, en: About the monster}
+  next: {quest: 2273}
+  source: quests_malaya.txt:4067-4154
+- when: {quest: 2272, order: 1, has: {506: 1}}
+  do: talk
+  npc: *boy
+  nearest_town: malaya
+  answers: *all
+  takes: [{item: 506, count: 1}]
+  next: {order: 2}
+  source: quests_malaya.txt:4047-4066
+- when: {quest: 2272, has: {506: 1}}
+  do: talk
+  npc: *boy
+  nearest_town: malaya
+  answers: *all
+  next: {order: 1}
+  source: quests_malaya.txt:4007-4046
+- when: {quest: 2272}
+  do: gather
+  items:
+  - {item: 506, count: 1, from: [], shop: {map: prt_in, x: 126, y: 76}}  # 綠色藥水
+- when: {quest: 2271}
+  do: talk
+  npc: {map: malaya, x: 276, y: 288}
+  nearest_town: malaya
+  next: {quest: 2272}
+  source: quests_malaya.txt:3904-3995
+- when: {no_quest: true}
+  do: talk
+  npc: {map: malaya, x: 305, y: 281}
+  nearest_town: malaya
+  answers:
+  - {zh: 寶藏？, en: "Treasure?"}
+  next: {quest: 2271}
+  source: quests_malaya.txt:3844-3896

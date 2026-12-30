@@ -1,0 +1,74 @@
+# 埃里森大隊長的每日任務：帶光滑的紙去艾音布羅克買花束，放在大樹前面，回來說一聲。全部是說話，弱的角色也能做。
+# 第一次的任務編號是 16045–16048（200,000／200,000、10 個勳章），以後是 16050–16053。冷卻 16049 到隔天凌晨。
+name: 大隊長的花
+chapter: EP16.2 星火同盟
+kind: daily
+levels: [100, 275]
+script: npc/re/quests/quests_16_2.txt
+quest_ids: [16045, 16046, 16047, 16048, 16050, 16051, 16052, 16053]
+again: 16049
+after: 說服三位首領
+exp: [170000, 200000]
+reward: [{item: 25155, count: 3}]
+steps:
+# 基地的入口是一間武器店，裡面沒有路通到大廳，要跟店員說一聲。
+- when: {region: {map: rebel_in, x: [18, 28], y: [38, 48]}}
+  do: talk
+  npc: {name: Nemi, map: rebel_in, x: 24, y: 45}
+  source: quests_16_2.txt:2209-2220
+- when: {quest_any: [16048, 16053]}
+  do: talk
+  npc: {name: Ericsson Adler, map: rebel_in, x: 91, y: 67}
+  nearest_town: einbech
+  needs_room: {slots: 1, weight: 60}
+  answers:
+  - {zh: 她很好。, en: She was fine.}
+  next: {quest: 16049}
+  source: quests_16_2.txt:9050-9294
+- when: {quest_any: [16047, 16052], has: {25152: 1}}
+  do: talk
+  npc: {name: Huge Tree, map: einbroch, x: 162, y: 153}
+  nearest_town: einbroch
+  answers:
+  - {zh: 放下花束。, en: Put the bouquet down.}
+  - {zh: 再見。, en: Goodbye.}
+  next: {quest_any: [16048, 16053]}
+  source: quests_16_2.txt:9404-9571
+- when: {quest_any: [16046, 16047, 16051, 16052], has: {7111: 3}}
+  do: talk
+  npc: {name: Flower Girl, map: einbroch, x: 167, y: 160}
+  nearest_town: einbroch
+  needs_room: {slots: 1, weight: 20}
+  answers:
+  - {zh: 交出光滑的紙。, en: Hand over the slick paper.}
+  next: {has: {25152: 1}}
+  source: quests_16_2.txt:9296-9402
+- when: {quest_any: [16046, 16047, 16051, 16052]}
+  do: gather
+  items:
+  - {item: 7111, count: 3, from: [{monster: 1375, name: 紙人, map: ama_dun03, amount: 23, chance_pct: 24.7}, {monster: 1400, name: 傘妖, map: ama_fild01, amount: 72, chance_pct: 11}], shop: ~}
+  source: quests_16_2.txt:9320-9370
+- when: {quest_any: [16045, 16050]}
+  do: talk
+  npc: {name: Flower Girl, map: einbroch, x: 167, y: 160}
+  nearest_town: einbroch
+  next: {quest_any: [16046, 16051]}
+  source: quests_16_2.txt:9296-9402
+- when: {quest: 16049, timer: over}
+  do: talk
+  npc: {name: Ericsson Adler, map: rebel_in, x: 91, y: 67}
+  nearest_town: einbech
+  answers:
+  - {zh: 您有什麼話想說嗎？, en: "Would you like to say anything?"}
+  - {zh: 我會幫您的。, en: I will help you.}
+  next: {quest: 16050}
+  source: quests_16_2.txt:9050-9294
+- when: {no_quest: true}
+  do: talk
+  npc: {name: Ericsson Adler, map: rebel_in, x: 91, y: 67}
+  nearest_town: einbech
+  answers:
+  - {zh: 您有什麼話想說嗎？, en: "Would you like to say anything?"}
+  - {zh: 我會幫您的。, en: I will help you.}
+  next: {quest_any: [16045, 16050]}
+  source: quests_16_2.txt:9050-9294

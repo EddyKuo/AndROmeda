@@ -1,0 +1,68 @@
+# EP18 的第一段：霸肋門德大宅的愛麗查到信號來自拉赫，派我們去看。在廣場和瑟斯隆尼勒神殿跟著一個驚慌的神官，遇到假的邪心獵人。
+# Base 170，EP17.2 主線要全部做完（腳本看 ep17_2_main 到 33）。懶洋洋愛麗人偶帽要戴在頭上（上段），有些人才肯說話；最後一段才收走。
+# 拉赫的人多半要踩到定點才會出現（comes_out）。數字和座標讀自 npc/re/quests/quests_18.txt。
+name: 前往教國
+chapter: EP18 祈禱的方向
+after: 賢者遺跡 微光庭園
+opens: 懶洋洋愛麗人偶帽（400127），EP18 主線要戴著它
+levels: [170, 275]
+script: npc/re/quests/quests_18.txt
+more_scripts: [npc/re/quests/quests_17_2.txt]
+quest_ids: [8681, 8682, 8683, 8684, 8685, 8686, 8687]
+exp: [36504816, 4000000]
+never_sell: [400127]
+steps:
+- when: {no_quest: true}
+  do: talk
+  npc: {map: ba_in01, x: 26, y: 266}
+  nearest_town: ba_maison
+  needs_room: {slots: 1}
+  next: {quest: 8681}
+  source: quests_17_2.txt:4011
+- when: {quest: 8681}
+  do: talk
+  npc: {map: rachel, x: 182, y: 176}
+  nearest_town: rachel
+  wear: [400127]
+  answers:
+  - {zh: 沒錯, en: Correct}
+  next: {quest: 8682}
+  source: quests_18.txt:43
+- when: {quest: 8682}
+  do: talk
+  npc: {map: rachel, x: 183, y: 170, comes_out: [182, 176]}
+  nearest_town: rachel
+  needs_room: {slots: 1}
+  next: {quest: 8683}
+  source: quests_18.txt:273
+- when: {quest: 8683}
+  do: talk
+  npc: {map: rachel, x: 183, y: 170, comes_out: [182, 176]}
+  nearest_town: rachel
+  needs_room: {slots: 1}
+  answers:
+  - {zh: 請安靜一點。, en: Please try to be quiet.}
+  next: {quest: 8684}
+  source: quests_18.txt:273
+- when: {quest: 8684}
+  do: talk
+  npc: {map: ra_temple, x: 72, y: 54, comes_out: [72, 54]}
+  nearest_town: rachel
+  wear: [400127]
+  answers:
+  - {zh: 愛麗，怎麼了？, en: "Elly, what's going on?"}
+  next: {quest: 8685}
+  source: quests_18.txt:451
+- when: {quest_any: [8685, 8686]}
+  do: talk
+  npc: {map: ra_temple, x: 30, y: 142, comes_out: [30, 142]}
+  nearest_town: rachel
+  needs_room: {slots: 1}
+  next: {quest: 8687}
+  source: quests_18.txt:592
+- when: {quest: 8687}
+  do: talk
+  npc: {map: ra_temin, x: 173, y: 40}
+  nearest_town: rachel
+  next: {order: 99}
+  source: quests_18.txt:799

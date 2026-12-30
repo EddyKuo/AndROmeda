@@ -28,6 +28,10 @@ ro-agent 要做什麼，全部寫在一個叫 `設定.yaml` 的文字檔裡。�
 
 不想一存檔就生效，在檔案最外層寫 `auto_reload: false`，之後改好了按 F4 才會換。
 
+### 更新以後多了新的選項
+
+更新不會動你的 `設定.yaml`。有新的選項時，更新後第一次按 `開始.cmd` 會列出來，說明在 `範本/全部選項.yaml`。沒寫的照預設值，不用做什麼。這段話只會出現一次。
+
 ### 不進遊戲先檢查
 
 `開始.cmd` 選「4 檢查方案有沒有寫錯」，再選方案。沒問題會說「的設定正確」，有錯會說第幾行。每張地圖、每個等級階段都會一起檢查，要等幾秒到半分鐘。畫面會說看過幾段，不想等就按 Esc。
@@ -656,6 +660,29 @@ plans:
 
 新的 `設定.yaml` 最外層已經有一行 `build: 自動`。不想讓它點，把那一行改成 `build: ""`。
 
+想自己決定去哪些地圖、怎麼配點、幾級換什麼裝備，寫在 `styles`。最省事的做法是打開 `範本/職業` 裡你那個職業的檔案，把 `styles` 整章抄過來，只改想改的那幾行。沒改的行和沒寫的部分都照程式原本的選擇。
+
+```yaml
+plans:
+  我的方案:
+    character: { name: 小弓 }
+    route: 自動
+    build: 弓箭
+    job_change: 獵人
+    styles:
+      弓箭:                       # 和 build 同名的這一章才會用到
+        maps:                     # [40, 62] 是 40 級去，62 級換下一張
+          獵人:
+            - { levels: [40, 62], map: xmas_dun01, monsters: ["綠餅人 #1265", "甜餅人 #1246"], arrows: ["風靈箭矢 #1755"] }
+        points:                   # 由上往下點，數字是點到多少
+          獵人:
+            stats: [{ dex: 40, agi: 30 }, { dex: 60, agi: 50 }]
+        gear:                     # 60 級起武器要換成這一把
+          - { level: 60, slot: 武器, item: "獵人之弓 #1718" }
+```
+
+換了 `map` 就要一起換 `monsters`，不然會提醒那張地圖沒有這種怪。`gear` 寫到的部位只看你寫的，沒寫的部位照原本的清單。每個欄位的說明在 `全部選項.yaml` 的 `styles`。
+
 ### 4.12 組隊
 
 每個角色一個方案、一個帳號，`party` 寫在最外層大家共用：
@@ -971,6 +998,18 @@ plans:
 
 這是提醒，不影響使用。打得很輕鬆、不靠自然回復的角色才適合。`return_weight_pct` 最多寫 89，90 就不能攻擊了。
 
+剛出門就快一半重，是補給帶太多。第一趟本來就會少帶一點箭，還要再輕就改這幾行：
+
+```yaml
+items:
+  light_bag: { fly_wings_pct: 3, other_arrows: 100 }   # 翅膀最多占負重 3%，別種箭各 100 支
+  potions: { first_trip_hp_times: 8 }                  # 第一趟的藥水補得到最大 HP 的 8 倍，平常是 12
+  route_supplies: { arrows: 800, fly_wings: 30 }       # 照路線練功時，箭帶 800 支、翅膀帶 30 個
+  gear: { sell_eden_gear: true }                       # 伊甸園的裝備用完就賣掉，本來就是這樣
+```
+
+先看它是為了什麼回城。畫面上寫「找怪的蒼蠅翅膀用完了」的話，少帶東西沒有用，要把 `fly_wings_pct` 調高，預設是 10，可以試 15。
+
 ### 5.13 換更好的裝備
 
 ```yaml
@@ -1066,6 +1105,21 @@ plans:
 ```
 
 全部都做就寫 `eden_quests: true`。任務名稱從 `範本` 資料夾的 `伊甸園任務.txt` 抄。
+
+各章的劇情也有一個開關。做完會打開高等級的地圖和每日任務：
+
+```yaml
+plans:
+  我的方案:
+    character: { name: 小明 }
+    route: 自動
+    exp_quests: true              # 劇情打開的每日討伐
+    story_quests:
+      chapters: [EP14.3 夢羅克]
+      max_deaths: 2               # 同一段倒下兩次就先放著
+```
+
+全部照預設就寫 `story_quests: true`。只做某幾章寫 `chapters`，自己手動做過的章寫在 `done`，名稱從 `劇情任務.txt` 抄。
 
 ### 5.17 半夜休息，週末多睡一點
 
@@ -1348,7 +1402,7 @@ ro-agent 的視窗有五頁，按 1 到 5 切換：
 | --- | --- | --- |
 | 遊戲和帳號 | `start`、`client`、`server`、`game_args`、`auto_reload`、`account` | [§3](#3-設定yaml-長什麼樣子) |
 | 可以做什麼、花多少 | `ask_in_game`、`deny`、`spending` | §3、§4.10 |
-| 角色和目標 | `mode`、`character`、`goal`、`break_schedule`（休息時段）、`job_change`、`route`、`exp_quests`、`eden_quests`（伊甸園）、`job_quests`（轉職任務）、`build`、`growth_plan`、`quest_goals` | §4.1 到 §4.3、§4.10、§4.11、§5.16、§5.17 |
+| 角色和目標 | `mode`、`character`、`goal`、`break_schedule`（休息時段）、`job_change`、`route`、`exp_quests`、`eden_quests`（伊甸園）、`story_quests`（各章劇情）、`job_quests`（轉職任務）、`build`、`growth_plan`、`styles`（流派的地圖、配點、裝備）、`quest_goals` | §4.1 到 §4.3、§4.10、§4.11、§5.16、§5.17 |
 | 在哪裡打、打什麼 | `kill_steal`（搶怪）、`lock_map`、`fallback_areas`、`teleport_search`、`monsters`、`loot`、`leave_map` | §4.5、§4.9、§5.15 |
 | 保命 | `auto_use`、`auto_use_defaults`、`recovery_items`、`sit_auto`、`teleport_auto`、`safety` | §4.7、§4.10、§5.1、§5.3、§5.18 |
 | 回城、買賣和物品 | `home`、`town_service`、`when_poor`、`items` | §4.4、§4.8、§4.9、§5.15 |

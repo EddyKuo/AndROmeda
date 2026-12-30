@@ -26,6 +26,10 @@ COUNTER_CELLS = 10
 # The map we see so long after the wing is the one it has brought us to.
 LANDED_MS = 2_000
 MAX_FAILURES = 3
+# There is a way, and something holds us on it. Seen live: in the palace two people met in the corridor and talked for
+# 75 seconds, nobody could take a step meanwhile, and a story was put off for hours. A try takes twelve seconds, the
+# longest scene of that kind in rathena's scripts 104.
+MAX_STUCK, STUCK = 10, "卡住了"
 # After a wing the other map is there within this time (less than HOP_MS).
 LANDS_MS = 4_000
 # The last steps of a route are still being walked when the game calls it done.
@@ -90,6 +94,12 @@ def go(s: Situation, place: Place, cells: int, label: str, why: str, source: Sou
         return closing
     if s.me.casting:
         return Hold("詠唱中")
+    if town.arrived == place and town.ended is not None:
+        near = max(cells, SHORT_CELLS)
+        if square_distance(town.ended, place.cell) <= near < square_distance(s.me.cell, place.cell):
+            # We were there, and a fight has led us away again. Seen live: 16 cells back into the room before a
+            # machine in the bunker, and the whole piece of the story was put off.
+            town.arrived = None
     if town.arrived == place:
         if s.now - town.moved_ms < STANDS_MS:
             return Hold(f"{label}：快到{place}了")
@@ -113,7 +123,8 @@ def go(s: Situation, place: Place, cells: int, label: str, why: str, source: Sou
         town.stranded = town.stranded or s.profile.training is not None
     if (stuck := windows.in_the_way(s)) is not None:
         return stuck
-    if town.failed(ActionKind.NAVIGATE) >= MAX_FAILURES:
+    held = STUCK in town.failures.get(ActionKind.NAVIGATE, (0, ""))[1]
+    if town.failed(ActionKind.NAVIGATE) >= (MAX_STUCK if held else MAX_FAILURES):
         why = f"{label}：到不了{place}（{town.failures[ActionKind.NAVIGATE][1]}）"
         return Halt("no_route", f"{why}。請先自己走到附近或坐傳送服務過去，再按 F1 繼續")
     if s.me.sitting:
@@ -287,7 +298,7 @@ def wing_home(s: Situation, why: str, source: SourceRef | None) -> Intent | Hold
     return s.use(wing, f"{wing.name or '蝴蝶翅膀'} × 1", why, source, Priority.MOVE)
 
 
-def _by_way_of_the_save_point(s: Situation, halt: Halt, source: SourceRef | None) -> Hold | Intent | None:
+def by_way_of_the_save_point(s: Situation, halt: Halt, source: SourceRef | None) -> Hold | Intent | None:
     """There is no way from here. The save point may have one, wherever it is. None: no wing, or that is where we are.
 
     Wherever that wing takes us, the way from there is looked for anew."""
@@ -302,7 +313,7 @@ def _by_way_of_the_save_point(s: Situation, halt: Halt, source: SourceRef | None
     return wing
 
 
-def _hopping(s: Situation) -> Hold | None:
+def hopping(s: Situation) -> Hold | None:
     town = s.memory.town
     if any(is_hop(ticket) for ticket in s.context.open_tickets if ticket.state in WAITING):
         return Hold("等待回存檔點的結果")
@@ -315,11 +326,11 @@ def to_npc(
     s: Situation, place: Place, label: str, source: SourceRef | None, cells: int = NPC_CELLS
 ) -> Unit | Intent | Hold | Halt:
     here = same_map(s.profile.names, s.me.map, place.map)
-    if not here and (landing := _hopping(s)) is not None:
+    if not here and (landing := hopping(s)) is not None:
         return landing
     out = _to_npc(s, place, label, source, cells)
     if isinstance(out, Halt) and out.code == "no_route" and not here:
-        return _by_way_of_the_save_point(s, out, source) or out
+        return by_way_of_the_save_point(s, out, source) or out
     return out
 
 
@@ -338,7 +349,7 @@ def _to_npc(
 
 def _npc_at(s: Situation, place: Place, label: str) -> Unit | Hold | Halt:
     town = s.memory.town
-    npc = npc_at(s.frame, place)
+    npc = npc_at(s.frame, place, town.mute)
     if npc is not None:
         town.missing_ms = None
         return npc
@@ -372,7 +383,7 @@ def to_ground(s: Situation, why: str) -> Outcome:
         return finish(s)
     if (going := s.waiting(ActionKind.NAVIGATE)) is not None and place_of(going) in s.memory.town.rounds:
         return Hold(f"巡邏到{place_of(going)}：路上經過{map_names.told(s.me.map)}")
-    if (landing := _hopping(s)) is not None:
+    if (landing := hopping(s)) is not None:
         return landing
     place, source = areas.ground(s), s.where("lock_map", "map")
     out: Outcome = Halt(
@@ -396,10 +407,10 @@ def to_ground(s: Situation, why: str) -> Outcome:
         out = _across(s, warper.PLACE) if warper.way_to(place.map) or place.map == warper.PLACE.map else None
         if out is None and warper.is_shorter(s.here, place.map):
             out = wing_shops.buy(s)
-        out = out or _to_gate(s, gate, why, source) or by_warper(s, place.map)
+        out = out or to_gate(s, gate, why, source) or by_warper(s, place.map)
         out = out or go(s, place, 0, "前往練功地圖", why, source)
         if isinstance(out, Halt) and out.code == "no_route":
-            out = _by_way_of_the_save_point(s, out, source) or out
+            out = by_way_of_the_save_point(s, out, source) or out
     if isinstance(out, Halt) and out.code in ("no_route", "wrong_map") and s.memory.town.area >= 0:
         s.skip(areas.name_of(s, s.memory.town.area), out.reason, source)
         following = areas.close(s)
@@ -412,10 +423,10 @@ def to_map(s: Situation, name: str, label: str, why: str, source: SourceRef | No
     gate = gates.on_the_way(s.me.map, name)
     if (flying := _across(s, warper.PLACE) if warper.way_to(name) else None) is not None:
         return flying
-    return _to_gate(s, gate, why, source) or by_warper(s, name) or go(s, Place(name, (0, 0)), 0, label, why, source)
+    return to_gate(s, gate, why, source) or by_warper(s, name) or go(s, Place(name, (0, 0)), 0, label, why, source)
 
 
-def _to_gate(s: Situation, gate: gates.Gate | None, why: str, source: SourceRef | None) -> Outcome:
+def to_gate(s: Situation, gate: gates.Gate | None, why: str, source: SourceRef | None) -> Outcome:
     """None: there is no gate before us."""
     town = s.memory.town
     if gate is None:
@@ -539,7 +550,12 @@ def _long_on_foot(s: Situation, going: Ticket | None, place: Place) -> bool:
     return True
 
 
-def _no_wing(s: Situation) -> bool:
+def _no_wing_to_him(s: Situation) -> bool:
+    """We have none, or it leads to another town. Seen live: at home in Alberta, with three of them, a ranger asked
+    twenty minutes long for a way on foot into the nightmare of the pyramid, where only the warper goes."""
+    home = s.config.town_service.save_map
+    if home is not None and s.label("map", home).casefold() not in warper.NEAR:
+        return True
     return s.frame.bag is not None and not wings_home(s.frame.bag)
 
 
@@ -558,7 +574,7 @@ def by_warper(s: Situation, map_name: str) -> Outcome:
         not s.config.server_features.tw_warper
         or s.now < town.no_warper_ms
         or (map_name.casefold() in warper.NEAR and not in_the_city)
-        or (here not in warper.NEAR and not (_no_wing(s) and warper.is_shorter(here, map_name)))
+        or (here not in warper.NEAR and not (_no_wing_to_him(s) and warper.is_shorter(here, map_name)))
         or warper.way_to(map_name) is None
     ):
         return None

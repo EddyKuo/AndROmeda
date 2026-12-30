@@ -1,0 +1,62 @@
+# 夢幻祕境的第一段：伊甸園的萊茵 → 團長艾昆妮 → 職員室的萊茵 → 綠洲（verus04）的受理人員娜拉登記。
+# 團長室、職員室都在伊甸園二樓，從大廳 48,16 的樓梯上去，再踩 17,187 和 29,187 的傳點，不用過成員的門。
+# 大廳 31,14 有一塊看不見的地板，踩到也會跳出萊茵的同一段話，選項相同，所以照第一步回答就好。
+# 每個人開口前都看 checkweight(1301,3)：背包要空 3 格、負重要空 240，不然只會說東西太多。
+name: 加入亞奈德考古隊
+chapter: EP15.1 夢幻祕境
+levels: [140, 275]
+script: npc/re/quests/quests_15_1.txt
+more_scripts: [npc/re/quests/quests_15_2.txt, npc/re/quests/eden/eden_common.txt]
+quest_ids: [7607, 7608, 7609]
+join: true
+exp: [300000, 300000]
+reward: []
+opens: 清掃通道（7611）和阻止威脅（7613）兩個每日任務
+# 登記完任務就從任務視窗消失，只有娜拉的話看得出來。
+finished:
+- {zh: 有特別活動的時候我們會通知您, en: "We'll inform you in case of special events."}
+- {zh: 現在您可以自由出入這個區域了, en: "Now you have unlimited access to this area."}
+steps:
+- when: {no_quest: true}
+  do: talk
+  npc: {map: moc_para01, x: 38, y: 175}      # 秘書萊茵
+  nearest_town: prontera
+  needs_room: &room {slots: 3, weight: 240}
+  answers:
+  - {zh: 我都不知道你們有隊長。, en: "I didn't know you had a captain."}
+  next: {quest: 7607}
+  source: quests_15_1.txt:94-207
+- when: {quest: 7607}
+  do: talk
+  npc: {map: moc_para01, x: 133, y: 170}     # 團長艾昆妮
+  nearest_town: prontera
+  needs_room: *room
+  answers:
+  - {zh: 找我有什麼事？, en: "What brings you to see me?"}
+  - {zh: 所以呢？, en: "So?"}
+  - {zh: 請繼續說。, en: "Please continue."}
+  - {zh: 是, en: "Yes"}
+  - {zh: 想參加「夢幻祕境」？, en: "Wanting to participate in Phantasmagorika?"}
+  next: {quest: 7608}
+  source: quests_15_2.txt:21-179
+- when: {quest: 7608}
+  do: talk
+  npc: {map: moc_para01, x: 174, y: 165}     # 職員室的萊茵
+  nearest_town: prontera
+  needs_room: *room
+  answers:
+  - {zh: 他們是誰？, en: "Who are they?"}
+  - {zh: 父女？誰跟誰？, en: "Father and daughter? Who?"}
+  next: {quest: 7609}
+  source: quests_15_1.txt:210-375
+- when: {quest: 7609}
+  do: talk
+  npc: {map: verus04, x: 182, y: 168}        # 受理人員娜拉
+  nearest_town: ver_tunn
+  needs_room: *room
+  answers:
+  - {zh: 我是伊甸園的人。, en: "I'm from the Eden Group."}
+  inputs:
+  - {kind: text, value: Atnad Excavation Team}
+  next: {no_quest: true, order: 99}
+  source: quests_15_1.txt:540-654

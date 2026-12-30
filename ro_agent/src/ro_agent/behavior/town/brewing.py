@@ -37,8 +37,6 @@ ANSWERS = {
         ("購買。", "Purchase."),
     ),
 }
-# So many at least and at most: each weighs next to nothing, and the next time saves the way.
-LEAST, MOST = 100, 300
 # Weight of a bowl with a bottle.
 PAIR = 20
 # Each of the two towns takes so many minutes there and back, and costs a wing.
@@ -146,11 +144,12 @@ def _order(s: Situation) -> dict[int, int]:
     if quest.foe is not None or quest.hurry is not None or not outfitting.can_go_far(s):
         return {}
     room = (s.me.max_weight or 0) * OVERWEIGHT_PCT // 100 - (s.me.weight or 0)
-    tries = brews.waiting(s, min(MOST, room // PAIR))
+    least, most = s.profile.settings.items.craft.brew_tools
+    tries = brews.waiting(s, min(most, room // PAIR))
     lacks = brews.missing(s, sum(tries.values())) if tries else {}
     if not lacks:
         return {}
-    order = {item: 1 if item == GUIDE else min(MOST, max(LEAST, -(-n // 100) * 100)) for item, n in lacks.items()}
+    order = {item: 1 if item == GUIDE else min(most, max(least, -(-n // 100) * 100)) for item, n in lacks.items()}
     towns = list(dict.fromkeys(TOWNS[item][0] for item in order))
     cost = sum(PRICES[item] * n for item, n in order.items())
     way = len(towns) * max(WAY_ZENY, gear_goals.income(s) * MINUTES / 60 + WAY_ZENY)

@@ -1,0 +1,136 @@
+# 「每天清理裂縫的痕跡」：替阿哈特的祕書契休撿裂縫旁邊的三種痕跡，每天一次（到凌晨 4 點才能再接）。Base 70,000、Job 30,000。
+# 上樓時保鏢收 1 張邪派功勳證（6304），交差時契休會還 1 張。
+# 痕跡撿過會消失 1 到 5 分鐘，所以整張圖的都列出來輪流撿。
+# 路：1 號電梯（46,288）→ 行政辦公室 → 保鏢（138,225）→ 大臣樓層 → 保鏢（263,193）→ 阿哈特的房間。
+name: 每天清理裂縫的痕跡
+chapter: EP13.3 艾爾迪卡斯特
+kind: daily
+again: 7200
+after: 督察的密令
+levels: [100, 275]
+script: npc/re/quests/quests_dicastes.txt
+more_scripts: [npc/re/warps/cities/dicastes.txt]
+quest_ids: [7201]
+exp: [70000, 30000]
+needs: {6304: 1}
+never_sell: [2782, 6304, 6305, 6306, 6307]
+steps:
+# 一、交差
+- when: {quest: 7201, has: {6305: 10, 6306: 10, 6307: 10}, region: &ahat {map: dic_in01, x: [276, 307], y: [248, 283]}}
+  do: talk
+  npc: {map: dic_in01, x: 294, y: 276}
+  nearest_town: dicastes01
+  needs_room: {slots: 3, weight: 100}
+  next: {quest: 7200}
+  source: quests_dicastes.txt:1437-1458
+- when: {quest: 7201, has: {6305: 10, 6306: 10, 6307: 10}, region: &top {map: dic_in01, x: [218, 265], y: [174, 194]}}
+  do: talk
+  npc: {map: dic_in01, x: 263, y: 193}
+  nearest_town: dicastes01
+  wear: [2782]
+  next: {region: *ahat}
+  source: quests_dicastes.txt:1261-1308
+- when: {quest: 7201, has: {6305: 10, 6306: 10, 6307: 10}, region: &office {map: dic_in01, x: [110, 147], y: [184, 226]}}
+  do: talk
+  npc: {map: dic_in01, x: 138, y: 225}
+  nearest_town: dicastes01
+  wear: [2782]
+  next: {region: *top}
+  source: quests_dicastes.txt:1198-1246
+- when: {quest: 7201, has: {6305: 10, 6306: 10, 6307: 10}}
+  do: talk
+  npc: {map: dic_in01, x: 46, y: 288}
+  nearest_town: dicastes01
+  wear: [2782]
+  answers:
+  - {zh: 行政辦公室, en: Administrative Office}
+  next: {region: *office}
+  source: re/warps/cities/dicastes.txt:41-62
+# 二、三種痕跡各 10 個
+- when: {quest: 7201, lacks: {6307: 10}}
+  do: talk
+  npc: {map: dic_fild02, x: 228, y: 55, on_foot_from: [dic_fild02]}
+  also:
+  - {map: dic_fild02, x: 228, y: 63}
+  - {map: dic_fild02, x: 210, y: 75}
+  - {map: dic_fild02, x: 174, y: 79}
+  - {map: dic_fild02, x: 171, y: 49}
+  - {map: dic_fild02, x: 213, y: 35}
+  - {map: dic_fild02, x: 220, y: 34}
+  - {map: dic_fild02, x: 236, y: 29}
+  - {map: dic_fild02, x: 266, y: 44}
+  - {map: dic_fild02, x: 269, y: 55}
+  nearest_town: dic_fild02
+  in_turn: true
+  fight_back: true
+  retry: 60
+  next: {has: {6307: 10}}
+  source: quests_dicastes.txt:4861-4910
+- when: {quest: 7201, lacks: {6306: 10}}
+  do: talk
+  npc: {map: dic_fild02, x: 230, y: 71, on_foot_from: [dic_fild02]}
+  also:
+  - {map: dic_fild02, x: 215, y: 85}
+  - {map: dic_fild02, x: 207, y: 94}
+  - {map: dic_fild02, x: 206, y: 115}
+  - {map: dic_fild02, x: 184, y: 63}
+  - {map: dic_fild02, x: 188, y: 50}
+  - {map: dic_fild02, x: 207, y: 41}
+  - {map: dic_fild02, x: 232, y: 41}
+  - {map: dic_fild02, x: 248, y: 36}
+  - {map: dic_fild02, x: 245, y: 68}
+  nearest_town: dic_fild02
+  in_turn: true
+  fight_back: true
+  retry: 60
+  next: {has: {6306: 10}}
+  source: quests_dicastes.txt:4861-4910
+- when: {quest: 7201, lacks: {6305: 10}}
+  do: talk
+  npc: {map: dic_fild02, x: 224, y: 74, on_foot_from: [dic_fild02]}
+  also:
+  - {map: dic_fild02, x: 200, y: 81}
+  - {map: dic_fild02, x: 194, y: 86}
+  - {map: dic_fild02, x: 178, y: 119}
+  - {map: dic_fild02, x: 176, y: 65}
+  - {map: dic_fild02, x: 205, y: 54}
+  - {map: dic_fild02, x: 240, y: 51}
+  - {map: dic_fild02, x: 254, y: 45}
+  - {map: dic_fild02, x: 244, y: 59}
+  nearest_town: dic_fild02
+  in_turn: true
+  fight_back: true
+  retry: 60
+  next: {has: {6305: 10}}
+  source: quests_dicastes.txt:4861-4910
+# 三、去接
+- when: {no_quest: true, region: *ahat}
+  do: talk
+  npc: {map: dic_in01, x: 294, y: 276}
+  nearest_town: dicastes01
+  needs_room: {slots: 3, weight: 100}
+  next: {quest: 7201}
+  source: quests_dicastes.txt:1468-1492
+- when: {no_quest: true, region: *top}
+  do: talk
+  npc: {map: dic_in01, x: 263, y: 193}
+  nearest_town: dicastes01
+  wear: [2782]
+  next: {region: *ahat}
+  source: quests_dicastes.txt:1261-1308
+- when: {no_quest: true, region: *office}
+  do: talk
+  npc: {map: dic_in01, x: 138, y: 225}
+  nearest_town: dicastes01
+  wear: [2782]
+  next: {region: *top}
+  source: quests_dicastes.txt:1198-1246
+- when: {no_quest: true}
+  do: talk
+  npc: {map: dic_in01, x: 46, y: 288}
+  nearest_town: dicastes01
+  wear: [2782]
+  answers:
+  - {zh: 行政辦公室, en: Administrative Office}
+  next: {region: *office}
+  source: re/warps/cities/dicastes.txt:41-62

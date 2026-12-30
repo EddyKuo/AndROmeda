@@ -1,0 +1,33 @@
+# 拉赫的小支線：替阿莫迪平去問達希爾為什麼不發工錢。和主線無關，沒有經驗，給 10 個紫水晶碎片。
+name: 勞動的代價
+chapter: EP18 祈禱的方向
+opens: 紫水晶碎片（1000405）10 個
+levels: [170, 275]
+script: npc/re/quests/quests_18.txt
+quest_ids: [16584, 16585]
+exp: [0, 0]
+steps:
+- when: {no_quest: true}
+  do: talk
+  npc: {map: rachel, x: 181, y: 51}
+  nearest_town: rachel
+  needs_room: {slots: 1}
+  answers:
+  - {zh: 我來幫忙。, en: I'll help.}
+  next: {quest: 16584}
+  source: quests_18.txt:10858
+- when: {quest: 16584}
+  do: talk
+  npc: {map: rachel, x: 136, y: 95}
+  nearest_town: rachel
+  answers:
+  - {zh: 就算這樣，拖欠薪水也是不對的, en: "Still, withholding wages is wrong"}
+  next: {quest: 16585}
+  source: quests_18.txt:10941
+- when: {quest: 16585}
+  do: talk
+  npc: {map: rachel, x: 181, y: 51}
+  nearest_town: rachel
+  needs_room: {slots: 1}
+  next: {order: 99}
+  source: quests_18.txt:10858

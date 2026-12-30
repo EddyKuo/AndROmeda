@@ -1,0 +1,92 @@
+# 艾爾迪卡斯特的補給委託（三）：弗拉，Base 80 起，收集物品。
+# 數字讀自 npc/re/quests/quests_dicastes.txt（發任務 3028 行起，負責人 625 行起）和 db/re/mob_db.yml。
+# 每天一個，十種抽一種，和等級無關。level 寫的是怪的等級減 10：高 16 級以上掉寶減半，產生器往上只算 25 級，剛好到那裡為止。拿到的不是想接的那一個時，agent 改做拿到的那一個。交的時候給 1 張邪派功勳證（6304）。
+# 冷卻到凌晨 4 點。隔天要先讓負責人銷掉紀錄，才能再接；沒交的會一起被銷掉。
+# 要先做完劇情「艾爾迪卡斯特的邀請」，說話時戴著智慧王之戒（2782）。
+# 不寫 12124（小水瓶 1 個）：只有水精靈掉，掉率 0.5%，平均要打 200 隻。也不寫 12121（蛋殼碎片 26 個）：會掉的三葉蟲每層只有 30 隻，走得到的地方也只有四分之一。
+family: dicastes_3
+name: 艾爾迪卡斯特
+script: [npc/re/quests/quests_dicastes.txt]
+after: 艾爾迪卡斯特的邀請
+wear: [2782]
+one_at_a_time: true
+asks_from: 80
+needs_room: {slots: 1, weight: 100}
+way_min: 6
+npc: [dicastes01, 208, 230]
+town: dicastes01
+answers:
+- {zh: 請給我委託。, en: Please give me a request.}
+hand_in:
+  npc: [dic_in01, 51, 270]
+  town: dicastes01
+  answers:
+  - {zh: 我完成委託了。, en: I completed the request.}
+renew:
+  npc: [dic_in01, 51, 270]
+  town: dicastes01
+each:
+- map: spl_fild01  # 黑暗捕蟲堇妖
+  level: 103
+  quest: 12117
+  again: 12161
+  count: 0
+  exp: [26300, 0]
+  items:
+  - {item: 6086, count: 6, from: [{monster: 2015, map: spl_fild01, amount: 98, chance_pct: 5}]}  # 枯花
+- map: dic_fild02  # 狡蛛
+  level: 122
+  quest: 12118
+  again: 12161
+  count: 0
+  exp: [25600, 0]
+  items:
+  - {item: 6090, count: 3, from: [{monster: 2092, map: dic_fild02, amount: 87, chance_pct: 2.5}]}  # 精製鈽鐳
+- map: nyd_dun01  # 暴躁龍
+  level: 104
+  quest: 12119
+  again: 12161
+  count: 0
+  exp: [51100, 0]
+  items:
+  - {item: 6073, count: 16, from: [{monster: 2013, map: nyd_dun01, amount: 40, chance_pct: 15}]}  # 龍的鬃毛
+- map: mag_dun02  # 七彩飛龍、七彩地龍
+  level: 95
+  quest: 12120
+  again: 12161
+  count: 0
+  exp: [26300, 0]
+  items:
+  - {item: 1037, count: 6, from: [{monster: 1384, map: mag_dun02, amount: 38, chance_pct: 10}, {monster: 1385, map: mag_dun02, amount: 40, chance_pct: 10}]}  # 龍尾
+- map: nyd_dun01  # 水精靈
+  level: 111
+  quest: 12122
+  again: 12161
+  count: 0
+  exp: [26300, 0]
+  items:
+  - {item: 6075, count: 6, from: [{monster: 2016, map: nyd_dun01, amount: 20, chance_pct: 5}]}  # 眼淚結晶
+- map: nyd_dun01  # 水精靈
+  level: 111
+  quest: 12123
+  again: 12161
+  count: 0
+  exp: [79900, 0]
+  items:
+  - {item: 7326, count: 26, from: [{monster: 2016, map: nyd_dun01, amount: 20, chance_pct: 25}]}  # 螢光色的液體
+- map: spl_fild01  # 那迦
+  level: 107
+  quest: 12125
+  again: 12161
+  count: 0
+  exp: [56700, 0]
+  items:
+  - {item: 936, count: 18, from: [{monster: 1993, map: spl_fild01, amount: 68, chance_pct: 17.5}]}  # 鱗片皮膚
+- map: mjolnir_03  # 黑蛇
+  level: 80
+  quest: 12126
+  again: 12161
+  count: 0
+  exp: [37500, 0]
+  items:
+  - {item: 954, count: 11, from: [{monster: 1037, map: mjolnir_03, amount: 140, chance_pct: 26.68}]}  # 發亮鱗片

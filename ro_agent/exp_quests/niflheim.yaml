@@ -1,0 +1,50 @@
+# 尼芙菲姆密穴，發任務的是城裡睡不著的死者（一樓 Base 200，二樓 Base 240）。一天一次。
+# 數字讀自 npc/re/quests/quests_dungeons_200.txt 和 db/re/quest_db.yml。
+# 第一次要先去伊甸園大廳找老學者（8639），再回來聊（8640）；密穴的入口也要有 8640 才放行。
+# 沒有列的：彈鋼琴、叫醒他們（不是打怪）；抱玩偶的傢伙（8653）——第二次起是 8655，任務資料裡沒寫要打什麼，接了就算完成。
+family: niflheim
+name: 死者的委託：
+script: npc/re/quests/quests_dungeons_200.txt
+way_min: 5
+npc: [niflheim, 164, 102]
+town: niflheim
+answers:
+- {zh: 你的氣色很差, en: You have a bad complexion}
+- {zh: 我又不是藥頭, en: "I'm not a junkie"}
+- {zh: 宴會是……, en: "Banquet is..."}
+- {zh: 聽聽她的委託。, en: Listen to the request.}
+- {zh: 我接受, en: I accept}
+before:
+- when: {heard: {zh: 吵到我都快死了, en: going to die because of the noise}}
+  do: talk
+  npc: {map: moc_para01, x: 14, y: 19}
+  nearest_town: prontera
+  answers:
+  - {zh: 聽聽他的委託, en: Listen to the request}
+  - {zh: 我還在協助喔……, en: "You're still cooperating..."}
+  - {zh: 夠了。我可以回來嗎？, en: "That's enough. Can I come back?"}
+each:
+- map: nif_dun01
+  level: 200
+  quest: 8641
+  again: 8642
+  count: {20938: 15, 20939: 15}
+  exp: [20300909, 14210636]
+  answers:
+  - {zh: 看起來很可愛的傢伙, en: He looks cute}
+- map: nif_dun01
+  level: 200
+  quest: 8644
+  again: 8645
+  count: {20937: 10, 20935: 10}
+  exp: [14106860, 9874802]
+  answers:
+  - {zh: 那不是樂器, en: "That's not an instrument"}
+- map: nif_dun02
+  level: 240
+  quest: [8650, 8652]
+  again: 8651
+  count: {20936: 15, 20940: 15}
+  exp: [44984725, 31489308]
+  answers:
+  - {zh: 頭髮亂糟糟的傢伙, en: Guys with messy hair}

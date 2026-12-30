@@ -8,7 +8,7 @@ from typing import Any
 
 from town_fakes import Town
 
-from ro_agent.behavior.town.quivers import LOW
+from ro_agent.config.models import ItemsFile
 from ro_agent.config.profile import LoadedProfile
 from ro_agent.engine.types import ActionKind, RunState, TicketState
 from ro_agent.sources.mock_town import (
@@ -22,6 +22,9 @@ from ro_agent.sources.mock_town import (
 )
 
 ARROWS = {"箭矢": {"min": 100, "keep": 900, "buy_to": 900}}
+
+# The settings say when the next one is opened.
+LOW = ItemsFile().quiver_below
 
 
 def archer(supplies: dict[str, Any] | None = None, items: dict[str, Any] | None = None, **config: Any) -> LoadedProfile:

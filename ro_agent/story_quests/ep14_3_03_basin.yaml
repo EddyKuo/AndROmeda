@@ -1,0 +1,78 @@
+# 前線基地的調查官：15 根火焰羽毛、斥候的 20 本巡邏日誌、火焰泥人和火焰傘蜥各 20 隻。只有 100,000 Job 經驗，
+# 但是打開北邊那群人的任務（下一段，2,000,000 Base 經驗）。
+# 帶著日誌走過斥候附近的十個點會被火焰泥人偷襲，一次扣兩三本，還會多三隻，所以多收 6 本再回去。
+name: 火焰盆地的調查
+chapter: EP14.3 夢羅克
+levels: [150, 275]
+script: npc/re/quests/quests_14_3_bis.txt
+after: 塔莫琳的裂縫
+quest_ids: [1264, 1265, 1266, 1267, 1268, 1269]
+exp: [0, 100000]
+done: {quest: 1297}
+never_sell: [6691, 6692]
+steps:
+- when: {quest: 1264, has: {6691: 15}}
+  do: talk
+  npc: {map: moro_vol, x: 131, y: 103}
+  nearest_town: mid_camp
+  answers:
+  - {zh: 有，一眼就看出來了。, en: "I did, instantly."}
+  - {zh: 好啊。, en: Sure.}
+  next: {quest: 1265}
+  source: quests_14_3_bis.txt:3374-3457
+- when: {quest: 1264}
+  do: gather
+  items:
+  - {item: 6691, count: 15, from: [{monster: 3020, map: moro_vol, amount: 30, fly: true}]}
+- when: {quest: 1265}
+  do: talk
+  npc: {map: moro_vol, x: 234, y: 301}
+  nearest_town: mid_camp
+  fight_back: true
+  answers:
+  - {zh: 跟我一起回去吧。, en: Let's go back with me.}
+  - {zh: 有。, en: It does.}
+  next: {quest: 1266}
+  source: quests_14_3_bis.txt:3588-3641
+- when: {quest: 1266, has: {6692: 20}}
+  do: talk
+  npc: {map: moro_vol, x: 234, y: 301}
+  nearest_town: mid_camp
+  fight_back: true
+  next: {quest: 1267}
+  source: quests_14_3_bis.txt:3631-3669
+- when: {quest: 1266}
+  do: gather
+  items:
+  - {item: 6692, count: 26, from: [{monster: 3021, map: moro_vol, amount: 30, fly: true}]}
+- when: {quest: 1267}
+  do: talk
+  npc: {map: moro_vol, x: 131, y: 103}
+  nearest_town: mid_camp
+  answers:
+  - {zh: 我知道。, en: I know.}
+  - {zh: 我會盡力的。, en: I'll do my best.}
+  next: {quest: 1268}
+  source: quests_14_3_bis.txt:3468-3529
+- when: {quest_any: [1268, 1269], hunted: true}  # 兩個都打完才算
+  do: talk
+  npc: {map: moro_vol, x: 131, y: 103}
+  nearest_town: mid_camp
+  next: {quest: 1297}
+  source: quests_14_3_bis.txt:3532-3548
+- when: {quest_any: [1268, 1269]}  # 他一次給兩個任務
+  do: gather
+  items:
+  - {kill: 3021, quest: 1268, count: 20, from: [{map: moro_vol}]}
+  - {kill: 3022, quest: 1269, count: 20, from: [{map: moro_vol}]}
+- when: {no_quest: true}
+  do: talk
+  npc: {map: moro_vol, x: 131, y: 103}
+  nearest_town: mid_camp
+  needs_room: {slots: 1, weight: 140}
+  answers:
+  - {zh: 要我幫你嗎？, en: "Do you want me to do it?"}
+  - {zh: 要我去獵火焰禿鷹嗎？, en: "Do you want me to hunt Fire Condors?"}
+  - {zh: 明白了。, en: Got it.}
+  next: {quest: 1264}
+  source: quests_14_3_bis.txt:3309-3373

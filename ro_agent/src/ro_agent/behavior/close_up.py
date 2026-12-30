@@ -18,6 +18,7 @@ from ro_agent.rules.conditions import Check
 from ro_agent.rules.effects import SAFETY_WALL, UNSHAKEN_CARDS, UNSHAKEN_GEAR
 from ro_agent.rules.geometry import line, square_distance, towards
 from ro_agent.rules.needs_table import STEADY
+from ro_agent.rules.one_a_blow import ONE_A_BLOW
 
 # EFST_BODYSTATE_STONECURSE, _FREEZING and _SLEEP: they strike no more until they are hit.
 _STILL = frozenset({875, 876, 878})
@@ -26,6 +27,8 @@ _STILL = frozenset({875, 876, 878})
 SHIELD = 919
 # As long as one blow is all that was seen: most monsters strike once in one to one and a half seconds.
 USUAL_GAP_MS = 1_200
+# With more than so many around it even one of 30 HP is left (holds_on).
+MOST_AROUND = 6
 # From the blow that broke a cast off until the next one is under way (memory.INTERRUPTED_MS and the way there).
 LATE_MS = 350
 # Whoever is as near as this is or will be beside us before a wall further off stands.
@@ -104,11 +107,28 @@ def wall_between(s: Situation, cell: Cell) -> bool:
     return me is not None and any(at in flames for at in line(me, cell))
 
 
+def holds_on(s: Situation) -> bool:
+    """We are at one that the quest wants and that loses one HP a blow, and the others around it can be borne until it
+    falls: whoever leaves gets nothing for the blows. Seen live: a ranger flew from the fourth monster beside two boxes
+    of 30 HP that were down to 13 and 10, with half of the time gone into steps back, and had no box in four minutes."""
+    begun = any(
+        m.passed_over is None
+        and m.unit.class_id in ONE_A_BLOW
+        and m.unit.class_id in s.memory.quest.sought
+        and m.unit.key in s.memory.struck_ms
+        for m in s.monsters
+    )
+    lost = sum(amount for _, amount in s.memory.hits)
+    return begun and len(s.attackers) <= MOST_AROUND and lost * 2 < (s.me.hp or 0)
+
+
 def stays(s: Situation, close: Sequence[Assessed]) -> str | None:
     """Why we do not step back from these. A shot is not broken off by a blow, a cast is: a caster who steps back from
     what is quicker has it beside him again before the next spell is through."""
     if any(wall_between(s, m.unit.cell) for m in close):
         return "火牆擋在中間，不用退"
+    if holds_on(s):
+        return "任務要的怪一下只扣 1，先打完牠"
     if s.config.combat.basic_attack_fallback:
         _count_the_heels(s, close)
         return _too_quick(s, close)

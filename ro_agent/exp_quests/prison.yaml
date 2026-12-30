@@ -1,0 +1,52 @@
+# 普隆德拉地下監獄三個犯人的差事（16.1）：到監獄裡打怪，收 20 個東西交給他們，每天凌晨 4 點重來。
+# 第一次要先跟著 EP16.1 主線見過王宮別館的僕人（監獄才進得去），再做完 story_quests 的「地下監獄巡視」：
+# 巡視時跟這三個人說話，任務（5428、5439、5445）就已經拿到了。
+# 東西只有任務在身上時才會掉，機率 20%，所以一趟大約打 100 隻（Lv 140–145，HP 8 萬到 12 萬）。
+# 數字讀自 npc/re/quests/quests_16_1.txt 和 db/re/quest_db.yml。
+family: prison
+name: 地下監獄的差事：
+after: 地下監獄巡視
+script: npc/re/quests/quests_16_1.txt
+way_min: 4
+town: prt_prison
+by_words: true  # 腳本裡的等級寫在巡視那一段，不在這三個人身上
+count: 0
+answers:
+- {zh: 我可以。, en: I can do it.}
+- {zh: 幫個忙。, en: Give a hand.}
+- {zh: 馬上去辦。, en: Will do right away.}
+- {zh: 我這就出發。, en: "I'll be on my way."}
+each:
+- map: prt_prison
+  npc: [prt_prison, 267, 184]
+  level: 140
+  until: 275
+  quest: [5428, 5430]
+  again: 5429
+  exp: [700000, 500000]
+  gives: [{item: 6919, count: 4}]
+  needs_room: {slots: 1, weight: 40}
+  items:
+  - {item: 6924, count: 20, from: [{monster: 3444, map: prt_prison, amount: 30, chance_pct: 20}]}
+- map: prt_prison
+  npc: [prt_prison, 117, 188]
+  level: 140
+  until: 275
+  quest: [5439, 5441]
+  again: 5440
+  exp: [700000, 500000]
+  gives: [{item: 6919, count: 4}]
+  needs_room: {slots: 1, weight: 40}
+  items:
+  - {item: 6921, count: 20, from: [{monster: 3442, map: prt_prison, amount: 20, chance_pct: 20}]}
+- map: prt_prison
+  npc: [prt_prison, 55, 115]
+  level: 140
+  until: 275
+  quest: [5445, 5447]
+  again: 5446
+  exp: [700000, 500000]
+  gives: [{item: 6919, count: 4}]
+  needs_room: {slots: 1, weight: 40}
+  items:
+  - {item: 6922, count: 20, from: [{monster: 3443, map: prt_prison, amount: 50, chance_pct: 20}]}

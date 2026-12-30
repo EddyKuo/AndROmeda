@@ -1,0 +1,50 @@
+# 護衛敏紐樂的亞伊裝飾，每天一次（凌晨 4 點重來），20 萬／20 萬經驗和 1 個史波浪壯麗硬幣。三種材料各 10，都是平常打得到的。
+chapter: 埃克拉珠
+kind: daily
+name: 敏紐樂的亞伊裝飾
+after: 新王柯杜威
+levels: [99, 275]
+again: 7429
+script: npc/re/quests/quests_eclage.txt
+quest_ids: [7428]
+exp: [200000, 200000]
+never_sell: [6032, 6023, 944]
+reward: [{item: 6081, count: 1}]
+steps:
+- when: {quest: 7428, has: &all {6032: 10, 6023: 10, 944: 10}}
+  do: talk
+  npc: &minuel {name: 埃克拉珠護衛, map: ecl_in01, x: 82, y: 70}
+  nearest_town: eclage
+  needs_room: &room {slots: 1, weight: 10}
+  takes: [{item: 6032, count: 10}, {item: 6023, count: 10}, {item: 944, count: 10}]
+  next: {quest: 7429}
+  source: quests_eclage.txt:13689-13707
+- when: {quest: 7428}
+  do: gather
+  items:
+  - item: 944  # 馬蹄
+    count: 10
+    from:
+    - {monster: 1061, map: gef_dun01, amount: 30, chance_pct: 30}
+    - {monster: 1061, map: gef_dun02, amount: 20, chance_pct: 30}
+  - item: 6023  # 魔力長角
+    count: 10
+    from:
+    - {monster: 1992, map: spl_fild03, amount: 52, chance_pct: 40}
+    - {monster: 1992, map: spl_fild01, amount: 49, chance_pct: 40}
+  - item: 6032  # 三角幼獅獸之角
+    count: 10
+    from:
+    - {monster: 1989, map: man_fild03, chance_pct: 15}
+  next: {has: *all}
+  source: quests_eclage.txt:13689-13693、mob_db.yml 1061、1989、1992
+- when: {no_quest: true}
+  do: talk
+  retry: 3  # 冷卻剛過的那一次只打招呼
+  npc: *minuel
+  nearest_town: eclage
+  needs_room: *room
+  answers:
+  - {zh: 好吧，我來。, en: "Fine. I'll do it."}
+  next: {quest: 7428}
+  source: quests_eclage.txt:13669-13688,13708-13728

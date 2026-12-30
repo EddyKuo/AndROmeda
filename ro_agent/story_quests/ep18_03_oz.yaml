@@ -1,0 +1,123 @@
+# EP18 的第三段：記憶迷宮「Oz Labyrinth」（1@oz，2 小時）。替灰色孩子們帶路，穿過歐茲迷宮到灰狼村。一個人做得完：
+# 要打的是劇情叫出來的灰燼蟾蜍（21295）和耙爪（21296），各約 150 萬 HP、等級 177～179；走過 8 個定點各會再冒一對。
+# 裡面的人都不開視窗，話說完下一位才出現，那幾秒人不能動。
+name: 歐茲迷宮
+chapter: EP18 祈禱的方向
+after: 尼樂研的委託
+opens: [灰狼村的每日任務, 灰狼叢林、歐茲迷宮的繩子, 拉赫的每日任務「察言觀色」]
+levels: [170, 275]
+script: npc/re/quests/quests_18.txt
+more_scripts: [npc/re/instances/MazeofOz.txt]
+quest_ids: [11719, 11720, 11721, 11722, 11723, 11724]
+exp: [18252408, 2000000]
+never_sell: [400127]
+steps:
+- when: {quest: 11719, not_map: "1@oz"}
+  do: instance
+  npc: {name: 商人, map: ra_fild10, x: 179, y: 176}
+  nearest_town: rachel
+  create:
+  - {zh: 打開門。, en: Open the door.}
+  enter:
+  - {zh: 進去。, en: Enter.}
+  next: {map: 1@oz}
+  source: MazeofOz.txt:11
+- when: {quest: 11719, map: "1@oz"}
+  do: trial
+  trial: 歐茲迷宮
+  trial_data:
+    kind: tour
+    map: 1@oz
+    start: [284, 167]
+    acts:
+    - text: 找米莉安
+      speaks: [[282, 175]]
+      silent: true
+      until: {after_s: 20}
+    - text: 跟上米莉安
+      speaks: [[271, 272]]
+      silent: true
+      until: {after_s: 6}
+    # 他說完 10 秒，再自己走到 157,272。
+    - text: 再跟上米莉安
+      speaks: [[241, 272]]
+      silent: true
+      until: {after_s: 30}
+    - text: 米莉安遇到怪物
+      speaks: [[157, 272]]
+      silent: true
+      until: {after_s: 9}
+    # 打完有 49 秒的劇情，人不能動。
+    - text: 打倒兩隻灰燼蟾蜍
+      round: [[145, 274]]
+      wait_s: 52
+    # 說完他走到 68,165。
+    - text: 找馬藍
+      speaks: [[98, 172]]
+      silent: true
+      until: {after_s: 25}
+    - text: 再找馬藍
+      speaks: [[68, 165]]
+      silent: true
+      until: {after_s: 2}
+    # 打完有 22 秒的劇情。
+    - text: 救伊姆利
+      round: [[63, 163]]
+      wait_s: 25
+    - text: 往出口走
+      treads: [58, 256]
+      near: 2
+    - text: 跟馬藍說話
+      speaks: [[44, 255]]
+      silent: true
+      until: {after_s: 4}
+    - text: 在出口找馬藍
+      speaks: [[21, 189]]
+      silent: true
+      until: {log: 11720}
+  next: {quest: 11720}
+  source: MazeofOz.txt:80-540
+- when: {quest: 11720, map: "1@oz"}
+  do: talk
+  npc: {name: 繩索, map: "1@oz", x: 28, y: 190}
+  answers:
+  - {zh: 用繩子爬上去。, en: Use the rope to climb up.}
+  next: {map: gw_fild01}
+  source: MazeofOz.txt:552
+# 走過去就會說話。
+- when: {quest: 11720}
+  do: talk
+  npc: {map: gw_fild01, x: 273, y: 339, touch: true}
+  nearest_town: wolfvill
+  next: {quest: 11721}
+  source: quests_18.txt:2584
+- when: {quest: 11721}
+  do: talk
+  npc: {name: 馬藍, map: gw_fild01, x: 35, y: 102}
+  nearest_town: wolfvill
+  next: {quest: 11722}
+  source: quests_18.txt:2627
+# 馬藍說完話他才出現；程式重開過、他不在時，再找馬藍說一次。
+- when: {quest: 11722}
+  do: talk
+  npc: {name: 伊姆利, map: gw_fild01, x: 37, y: 105}
+  nearest_town: wolfvill
+  also: [{map: gw_fild01, x: 35, y: 102}]
+  in_turn: true
+  retry: 4
+  next: {quest: 11723}
+  source: quests_18.txt:2863
+# 說完被帶到灰狼村。
+- when: {quest: 11723}
+  do: talk
+  npc: {name: 馬藍, map: gw_fild01, x: 35, y: 102}
+  nearest_town: wolfvill
+  next: {quest: 11724}
+  source: quests_18.txt:2627
+- when: {quest: 11724}
+  do: talk
+  npc: {name: 伊姆利, map: wolfvill, x: 143, y: 113}
+  nearest_town: wolfvill
+  needs_room: {slots: 1}
+  next: {order: 99}
+  source: quests_18.txt:2943

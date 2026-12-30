@@ -1,0 +1,40 @@
+# EP16.1 主線第二段：在宴會廳外面撞見可疑的人，陪奈裏烏思家的姊妹找人，最後回貝爾那裡等儀式。全部在王宮裡走。
+name: 宴會上的可疑人物
+chapter: EP16.1 七王
+levels: [100, 275]
+script: npc/re/quests/quests_16_1.txt
+quest_ids: [7687, 7688, 7689, 7690, 7691]
+after: 王宮的請帖
+exp: [0, 0]
+reward: []
+steps:
+- when: {quest: 7687}
+  do: talk
+  npc: {name: 說話聲, map: prt_cas, x: 177, y: 164, touch: true}
+  nearest_town: prontera
+  next: {quest: 7688}
+  source: quests_16_1.txt:917-959
+- when: {quest: 7688}
+  do: talk
+  npc: {name: 斯基亞 奈裏烏思, map: prt_cas, x: 104, y: 240}
+  nearest_town: prontera
+  next: {quest: 7689}
+  source: quests_16_1.txt:1266-1309
+- when: {quest: 7689}
+  do: talk
+  npc: {name: 說話聲, map: prt_cas, x: 183, y: 164, touch: true}
+  nearest_town: prontera
+  next: {quest: 7690}
+  source: quests_16_1.txt:1427-1487
+- when: {quest: 7690}
+  do: talk
+  npc: {name: 斯基亞 奈裏烏思, map: prt_cas, x: 25, y: 35, comes_out: [27, 43]}
+  nearest_town: prontera
+  next: {quest: 7691}
+  source: quests_16_1.txt:1492-1566
+- when: {quest: 7691}
+  do: talk
+  npc: {name: Chamberlain Bell, map: prt_cas_q, x: 26, y: 30}
+  nearest_town: prontera
+  next: {quest: 7692}
+  source: quests_16_1.txt:260-696

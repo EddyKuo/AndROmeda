@@ -1,0 +1,61 @@
+# 地下監獄 E 區（16.1，每日）：從牆上的火把取火光，每支約四分之一的機會，取過的會熄掉半分鐘以上，就換下一支。
+# 第一次接（5436）是「地下監獄巡視」順便接到的，之後每天是 5438。
+name: 囚犯 E 區的火光
+chapter: EP16.1 七王
+kind: daily
+levels: [140, 275]
+script: npc/re/quests/quests_16_1.txt
+quest_ids: [5436, 5438]
+after: 地下監獄巡視
+again: 5437
+exp: [700000, 500000]
+reward: [{item: 6919, count: 4}]
+steps:
+- when: {quest_any: [5436, 5438], has: {6923: 1}}
+  do: talk
+  npc: {name: 犯人 95EB72, map: prt_prison, x: 95, y: 72, on_foot_from: [prt_prison]}
+  nearest_town: prt_prison
+  needs_room: {slots: 1, weight: 40}
+  next: {no_quest: true}
+  source: quests_16_1.txt:17845-17991
+- when: {quest_any: [5436, 5438]}
+  do: talk
+  npc: {name: 火把, map: prt_prison, x: 122, y: 46, on_foot_from: [prt_prison]}
+  nearest_town: prt_prison
+  in_turn: true
+  retry: 60
+  also:
+  - {map: prt_prison, x: 129, y: 46}
+  - {map: prt_prison, x: 186, y: 46}
+  - {map: prt_prison, x: 186, y: 37}
+  - {map: prt_prison, x: 158, y: 135}
+  - {map: prt_prison, x: 141, y: 135}
+  - {map: prt_prison, x: 141, y: 152}
+  - {map: prt_prison, x: 159, y: 153}
+  - {map: prt_prison, x: 81, y: 148}
+  - {map: prt_prison, x: 81, y: 138}
+  - {map: prt_prison, x: 72, y: 126}
+  - {map: prt_prison, x: 72, y: 160}
+  - {map: prt_prison, x: 39, y: 160}
+  - {map: prt_prison, x: 38, y: 126}
+  - {map: prt_prison, x: 237, y: 139}
+  - {map: prt_prison, x: 246, y: 140}
+  - {map: prt_prison, x: 177, y: 268}
+  - {map: prt_prison, x: 170, y: 286}
+  - {map: prt_prison, x: 146, y: 268}
+  next: {has: {6923: 1}}
+  source: quests_16_1.txt:17992-18033
+# 冷卻時間過了以後，第一次說話只會把它消掉，再說一次才接得到。
+- when: {quest: 5437, timer: over}
+  do: talk
+  npc: {name: 犯人 95EB72, map: prt_prison, x: 95, y: 72, on_foot_from: [prt_prison]}
+  nearest_town: prt_prison
+  source: quests_16_1.txt:17845-17991
+- when: {no_quest: true}
+  do: talk
+  npc: {name: 犯人 95EB72, map: prt_prison, x: 95, y: 72, on_foot_from: [prt_prison]}
+  nearest_town: prt_prison
+  answers:
+  - {zh: 好吧……, en: Okay...}
+  next: {quest: 5438}
+  source: quests_16_1.txt:17845-17991

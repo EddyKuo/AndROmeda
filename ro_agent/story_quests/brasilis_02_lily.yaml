@@ -1,0 +1,121 @@
+# 「幸運的睡蓮」：替植物學家卡門找巴西睡蓮，50,000 Base、10,000 Job 經驗，另外給一頂蓮花帽。
+# 睡蓮和隱居者在瀑布內的洞窟 2 樓（bra_dun02），從美術館廁所的馬桶下去，要先做完「廁所裡的鬼魂」。
+# 隱居者要看到 10 根香蕉才肯說，碰睡蓮時才收走；第二趟收 5 顆椰子。兩種都在巴西的水果商人買。
+name: 幸運的睡蓮
+chapter: 巴西
+after: 廁所裡的鬼魂
+levels: [60, 110]
+script: npc/quests/quests_brasilis.txt
+more_scripts: [npc/warps/dungeons/bra_dun.txt]
+quest_ids: [2201, 2202, 2203, 2204, 2205, 2206, 2207]
+exp: [50000, 10000]
+reward: [{item: 5302, count: 1}]
+never_sell: [7553, 513, 11515]
+finished:
+- {zh: 這裡是植物學家的夢想之地。, en: "It's a botanist's dream."}
+steps:
+- when: {no_quest: true}
+  do: talk
+  npc: {map: brasilis, x: 203, y: 286}
+  nearest_town: brasilis
+  answers:
+  - {zh: 真有意思。, en: Interesting.}
+  next: {quest: 2201}
+  source: quests_brasilis.txt:981-1015
+# 瑪爾塔說完，任務視窗沒有變化。
+- when: {quest: 2201, order: 0}
+  do: talk
+  npc: {map: bra_in01, x: 142, y: 27}
+  nearest_town: brasilis
+  next: {order: 1}
+  source: quests_brasilis.txt:1055-1190
+- when: {quest: 2201, order: 1}
+  do: talk
+  npc: {map: brasilis, x: 270, y: 145}
+  nearest_town: brasilis
+  needs_room: {slots: 3, weight: 130}
+  answers:
+  - {zh: 怎麼了？, en: "What's wrong?"}
+  - {zh: 我只是想幫忙。, en: Just trying to help.}
+  - {zh: 幫助紫希雅。, en: Help Jasira.}
+  next: {quest: 2202}
+  source: quests_brasilis.txt:1207-1382
+- when: {quest: 2204}
+  do: talk
+  npc: {map: brasilis, x: 270, y: 145}
+  nearest_town: brasilis
+  next: {quest: 2205}
+  source: quests_brasilis.txt:1393-1429
+- when: {quest: 2206, has: {7553: 1}}
+  do: talk
+  npc: {map: brasilis, x: 270, y: 145}
+  nearest_town: brasilis
+  needs_room: {slots: 3, weight: 130}
+  next: {quest: 2207}
+  source: quests_brasilis.txt:1436-1470
+- when: {quest: 2207}
+  do: talk
+  npc: {map: brasilis, x: 203, y: 286}
+  nearest_town: brasilis
+  next: {order: 99}
+  source: quests_brasilis.txt:1022-1040
+- when: {quest_any: [2202, 2203], lacks: {513: 10}}
+  do: gather
+  items:
+  - {item: 513, count: 10, from: [], shop: {map: brasilis, x: 221, y: 128}}
+  source: npc/merchants/shops.txt:83
+- when: {quest: 2205, lacks: {11515: 5}}
+  do: gather
+  items:
+  - {item: 11515, count: 5, from: [], shop: {map: brasilis, x: 221, y: 128}}
+  source: npc/merchants/shops.txt:83
+- when: {quest: 2202, has: {513: 10}, map: bra_dun02}
+  do: talk
+  npc: {map: bra_dun02, x: 67, y: 205}
+  fight_back: true
+  takes: false
+  answers:
+  - {zh: 你是月亮嗎？, en: "Are you the moon?"}
+  next: {quest: 2203}
+  source: quests_brasilis.txt:1496-1562
+- when: {quest: 2203, has: {513: 10}, map: bra_dun02}
+  do: talk
+  npc: {map: bra_dun02, x: 71, y: 200}
+  fight_back: true
+  answers:
+  - {zh: 摘下花朵。, en: Pick up the flower.}
+  next: {quest: 2204}
+  source: quests_brasilis.txt:1620-1703
+- when: {quest: 2205, has: {11515: 5}, map: bra_dun02}
+  do: talk
+  npc: {map: bra_dun02, x: 67, y: 205}
+  fight_back: true
+  next: {quest: 2206}
+  source: quests_brasilis.txt:1573-1607
+- when: {quest: 2206, map: bra_dun02}
+  do: talk
+  npc: {map: bra_dun02, x: 71, y: 200}
+  fight_back: true
+  needs_room: {slots: 3, weight: 130}
+  next: {has: {7553: 1}}
+  source: quests_brasilis.txt:1713-1727
+# 往洞窟的路：美術館的廁所、馬桶、水溝、洞窟 1 樓。
+- when: {quest_any: [2202, 2203, 2205, 2206], map: bra_dun01}
+  do: warp
+  npc: {map: bra_dun01, x: 199, y: 35, touch: true}
+  fight_back: true
+  next: {map: bra_dun02}
+  source: npc/warps/dungeons/bra_dun.txt
+- when: {quest_any: [2202, 2203, 2205, 2206], region: {map: bra_in01, x: [190, 225], y: [98, 192]}}
+  do: talk
+  npc: {map: bra_in01, x: 206, y: 188}
+  nearest_town: brasilis
+  next: {map: bra_dun01}
+  source: quests_brasilis.txt:2560-2598
+- when: {quest_any: [2202, 2203, 2205, 2206]}
+  do: talk
+  npc: {map: bra_in01, x: 144, y: 187}
+  nearest_town: brasilis
+  answers:
+  - {zh: 沖馬桶。, en: Flush the toilet.}
+  source: quests_brasilis.txt:2097-2104

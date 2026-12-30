@@ -35,8 +35,6 @@ from ro_agent.rules.conditions import percent
 from ro_agent.rules.first_jobs import NOVICES
 from ro_agent.rules.names import map_key
 
-# A trip pays once what we left lying would have brought as much Zeny, or as many minutes of the hunt.
-WORTH_A_TRIP, TRIP_MIN = 3_000, 5
 POTIONS = departure.POTIONS
 NO_WING = "no_wing"
 # Potions that last less than this part of ``leave_map.potions_last_min`` need not do so twice.
@@ -46,8 +44,6 @@ LONG_ENOUGH_MS = 900_000
 # After a trip that did not mend it: how long until the next one for the same, at first and at most.
 UNMENDED_MS, MOST_UNMENDED_MS = 300_000, 1_800_000
 
-# So many different things in the bag are worth the way to a shop, for who cannot pay a wing.
-THINGS_TO_SELL = 5
 # For what a trip costs, on top of what it is made for.
 SPARE_ZENY = 5_000
 
@@ -158,7 +154,10 @@ def too_heavy(s: Situation) -> tuple[str, bool] | None:
     limit = min(s.config.town_service.return_weight_pct, loot.most_pct(s) - 1)
     if s.me.weight * 100 < limit * s.me.max_weight:
         balance, passed_up = s.memory.town.balance, s.memory.town.passed_up
-        if passed_up < max(WORTH_A_TRIP, TRIP_MIN * balance.brought / max(1.0, balance.minutes)):
+        rule = s.profile.settings.items.pickup
+        # What we left lying would have brought as much Zeny, or as many minutes of the hunt.
+        minutes = rule.go_home_for_min * balance.brought / max(1.0, balance.minutes)
+        if passed_up < max(rule.go_home_for_zeny, minutes, 1):
             return None
         return f"背包快滿了（負重 {share}），已經有 {passed_up:,} Zeny 的東西撿不下", False
     return f"負重 {share}，已達回城門檻 {limit}%", s.me.weight * 100 >= OVERWEIGHT_PCT * s.me.max_weight
@@ -183,7 +182,10 @@ def _short(s: Situation, here: Here) -> Iterator[Reason]:
         if setbacks.goes_on(s) and goods.out_of_reach(s, about) and not _earned(s, here.on_ground):
             continue
         dry = about == POTIONS and here.on_ground
-        yield Reason("no_supply", text, about=about, begun=count_dry if dry else None)
+        # Seen live: without a wing among four or five who all came at us that fight never ended, so the trip for more
+        # wings never began, and a ranger died after two and a half minutes with 180 potions in the bag.
+        cornered = about == str(FLY_WING) and here.on_ground and s.memory.quest.in_the_wild
+        yield Reason("no_supply", text, about=about, urgent=cornered, begun=count_dry if dry else None)
 
 
 def _earned(s: Situation, on_ground: bool) -> bool:
@@ -494,4 +496,4 @@ def brings_money(s: Situation) -> bool:
         # Kept, since what is for sale depends in its turn on whether we still wait for the wing.
         s.memory.town.wing_near = goods.worth(s) * 2 >= goods.wing_price(s)
         return goods.pays_for_the_wing(s)
-    return len(goods.to_sell(s)) >= THINGS_TO_SELL
+    return len(goods.to_sell(s)) >= s.config.town_service.things_worth_a_trip

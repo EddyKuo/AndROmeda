@@ -1,0 +1,54 @@
+# 灰狼村支線之七：埃澤基爾想蓋診所，去說服長輩，再帶 3 個鋼鐵給他。
+name: 我家在哪裡
+chapter: EP18 祈禱的方向
+after: 歐茲迷宮
+opens: ["灰狼村的聲望 100，十件支線做完剛好 1,000，主線才會繼續", 每日任務：物資不足]
+levels: [170, 275]
+script: npc/re/quests/quests_18.txt
+quest_ids: [17504, 17505, 17506, 17507]
+exp: [7769124, 3000000]
+steps:
+- when: {no_quest: true}
+  do: talk
+  npc: {map: wolfvill, x: 171, y: 253}
+  nearest_town: wolfvill
+  needs_room: {slots: 1}
+  next: {quest: 17504}
+  source: quests_18.txt:8909
+- when: {quest: 17504}
+  do: talk
+  npc: {name: 老人, map: wolfvill, x: 176, y: 111}
+  nearest_town: wolfvill
+  next: {quest: 17505}
+  source: quests_18.txt:9480
+- when: {quest: 17505}
+  do: talk
+  npc: {map: wolfvill, x: 171, y: 253}
+  nearest_town: wolfvill
+  needs_room: {slots: 1}
+  next: {quest: 17506}
+  source: quests_18.txt:8909
+- when: {quest: 17506, has: {999: 3}}
+  do: talk
+  npc: {map: wolfvill, x: 171, y: 253}
+  nearest_town: wolfvill
+  needs_room: {slots: 1}
+  next: {quest: 17507}
+  source: quests_18.txt:8909
+- when: {quest: 17506}
+  do: gather
+  items:
+  - item: 999
+    count: 3
+    from:
+    # 兩種各掉 5%，和我們等級差不多。
+    - {monster: 3248, map: verus01}
+    - {monster: 3249, map: verus01}
+  source: quests_18.txt:8926（3 個鋼鐵）
+- when: {quest: 17507}
+  do: talk
+  npc: {map: wolfvill, x: 171, y: 253}
+  nearest_town: wolfvill
+  needs_room: {slots: 1}
+  next: {order: 99}
+  source: quests_18.txt:8909

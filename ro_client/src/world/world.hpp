@@ -8,6 +8,7 @@
 #include "render/math.hpp"
 #include "app/mouse_walk.hpp"
 #include "world/camera_matrices.hpp"
+#include "world/damage_number.hpp"
 
 #include "ro/appearance.hpp"
 #include "ro/map_scene.hpp"
@@ -280,11 +281,13 @@ struct Popup {
     std::string text;
     ro::Rgba color;
     double age_ms = 0;
-    // skill-flow: Damage.js numbers from the skill packets: how long they
-    // show and how they move (0 the old rise; 1 damage, 2 heal, 3 combo:
-    // skill_flow::Kind + 1); they fade out (Damage.color[3] = 1 - perc).
     double life_ms = 1200;
-    int motion = 0;
+    // A number of the game's own pictures (damage_number.hpp), not a line of
+    // text: what it is, its amount and which way it drifts.
+    std::optional<damage_number::Kind> number;
+    std::int64_t amount = 0;
+    std::array<float, 2> drift{1, 1};
+    std::optional<std::array<float, 3>> feet; // where its unit was last seen
 };
 
 // A plain coloured pillar for units whose sprite is missing from the

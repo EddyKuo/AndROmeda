@@ -1,0 +1,61 @@
+# 替比利傳話給花田裡的四個守護精靈，每天一次（凌晨 4 點重來），30 萬／30 萬經驗和 1 個史波浪壯麗硬幣。都在同一張地圖，沒有怪要打。
+chapter: 埃克拉珠
+kind: daily
+name: 比利的花田
+after: 比利的花田和冒險家
+levels: [120, 275]
+again: 13059
+script: npc/re/quests/quests_eclage.txt
+quest_ids: [13050, 13051, 13052, 13053, 13054]
+exp: [300000, 300000]
+reward: [{item: 6081, count: 1}]
+steps:
+- when: {quest: 13054}
+  do: talk
+  fight_back: true
+  npc: {name: 可愛的守護精靈, map: ecl_fild01, x: 237, y: 181}
+  nearest_town: ecl_fild01
+  next: {quest_done: 13054}
+  source: quests_eclage.txt:11308-11314
+- when: {quest: 13051}
+  do: talk
+  fight_back: true
+  npc: {name: 唱歌的守護精靈, map: ecl_fild01, x: 222, y: 290}
+  nearest_town: ecl_fild01
+  next: {quest_done: 13051}
+  source: quests_eclage.txt:11194-11225
+- when: {quest: 13052}
+  do: talk
+  fight_back: true
+  npc: {name: 澆水的守護精靈, map: ecl_fild01, x: 83, y: 263}
+  nearest_town: ecl_fild01
+  next: {quest_done: 13052}
+  source: quests_eclage.txt:11228-11241
+- when: {quest: 13053}
+  do: talk
+  fight_back: true
+  npc: {name: 跳舞的守護精靈, map: ecl_fild01, x: 163, y: 196}
+  nearest_town: ecl_fild01
+  next: {quest_done: 13053}
+  source: quests_eclage.txt:11259-11272
+- when: {quest: 13050}
+  do: talk
+  fight_back: true
+  npc: &fili {name: 比利, map: ecl_fild01, x: 190, y: 93}
+  nearest_town: ecl_fild01
+  needs_room: &room {slots: 1, weight: 10}
+  answers: &flowers
+  - {zh: 熱愛大地的守護精靈, en: Laphine that loves the earth}
+  - {zh: 好啊！, en: "Sure!"}
+  next: {quest: 13059}
+  source: quests_eclage.txt:10967-10978
+- when: {no_quest: true}
+  do: talk
+  fight_back: true
+  retry: 3  # 冷卻剛過的那一次只打招呼
+  npc: *fili
+  nearest_town: ecl_fild01
+  needs_room: *room
+  answers: *flowers
+  next: {quest: 13050}
+  source: quests_eclage.txt:10961-10999
