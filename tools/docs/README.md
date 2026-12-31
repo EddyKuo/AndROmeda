@@ -5,7 +5,7 @@
 ## 內容
 
 - `build_index.py`：更新 `docs/README.md` 標記之間的全部文件清單，並檢查編號、標題、相對連結和標題錨點。有問題時回傳 1。
-- `check_readmes.py`：檢查每個資料夾都有 `README.md`，而且用反引號寫到資料夾裡的每個檔案。可以寫檔名、不含副檔名的名稱，或 `*.bin` 這種樣式。README 提到的原始碼檔名在 repo 和 `upstream/` 都找不到時也會列出。有問題時回傳 1。
+- `check_readmes.py`：檢查每個資料夾都有 `README.md`，而且用反引號寫到資料夾裡的每個檔案。可以寫檔名、不含副檔名的名稱，或 `*.bin` 這種樣式。README 提到的原始碼檔名在 repo 和 `upstream/` 都找不到時也會列出。有問題時回傳 1。`docs/` 底下的附表資料夾不用另寫，由旁邊同名的文件說明，例如 `151-solo-routes.md`。
 - `check_urls.py`：檢查文件裡的外部網址還能不能開，同一站的請求之間會停頓。`--all` 連歸檔文件一起查。
 - `build_job_paths.py`：由 `ro_server/tools/gate/npc_walks/job_paths.json` 產生 [238](../../docs/2-dev/23-story/238-job-paths.md) 標記之間的各職業表。
 - `build_job_guide.py`：由 `tools/mcp/scenarios/job_paths_case.py` 的實機紀錄產生轉職圖文指南 `docs/1-guide/11-job-change/112`～`119`、111 的產生段落，以及 `docs/images/jobs/` 的截圖。需要 Pillow。

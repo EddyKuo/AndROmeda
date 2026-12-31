@@ -71,6 +71,12 @@ $srv = 'build/ro_server/bin/RoServer.Host/Release/net10.0/ro_server.exe'
 & $srv                                                  # 啟動：login 7900、char 7121、map 7122
 ```
 
+平常玩用裝好的那一份。關掉伺服器後執行下面這行，會裝到 `dist/server/`，你改過的設定和自己加的 NPC、資料檔都留著（[102 §11](../docs/1-guide/102-ro-server-quickstart.md#111-裝進-distserver)）：
+
+```powershell
+python tools/package/install_server.py dist
+```
+
 測試：
 
 ```powershell

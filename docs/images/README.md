@@ -65,6 +65,7 @@
 | `sprite_smooth.jpg` | 人物平滑 |
 | `hd_pack_off.jpg` | 原本的材質 |
 | `hd_pack_on.jpg` | HD 材質包 |
+| `falcon_warg.jpg` | 獵人的鷹、遊俠的貓頭鷹和狼 |
 
 **3D 重製地圖**
 

@@ -78,7 +78,7 @@ void ClientApp::render_numbers() {
             }
         }
         if (!pictures.empty()) {
-            ro::TextureImage sheet;
+            auto& sheet = number_art->sheet;
             std::vector<std::array<unsigned, 2>> corners;
             place(pictures, sheet, corners);
             for (std::size_t i = 0; i < pictures.size(); ++i) {
@@ -89,12 +89,15 @@ void ClientApp::render_numbers() {
                                       (y + h) / float(sheet.height)},
                                      -float(picture.origin_x), float(picture.origin_y), w, h});
             }
-            world.renderer->add_texture(texture_key, sheet);
         }
         if (!miss.empty()) number_art->miss = miss.front();
         // A digit and MISS stand round their own middle.
         for (auto& piece : number_art->digits) piece.left = -piece.width / 2, piece.top = piece.height / 2;
         if (number_art->miss) number_art->miss->left = -number_art->miss->width / 2, number_art->miss->top = number_art->miss->height / 2;
+    }
+    // load_world makes a new renderer for every map: without this the numbers were gone after the first warp.
+    if (!number_art->sheet.pixels.empty() && !world.renderer->has_texture(texture_key)) {
+        world.renderer->add_texture(texture_key, number_art->sheet);
     }
 
     using damage_number::Kind;

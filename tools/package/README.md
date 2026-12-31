@@ -8,7 +8,7 @@
 - `build_tables.bat`、`tools_readme.txt`：讓玩家自己重做 `data/tables/` 的啟動檔和說明。
 - `readme.txt`：給玩家看的說明，安裝後叫 `說明.txt`。
 - `LGPL-3.0.txt`：Qt 的授權，跟 `ro_studio` 一起裝進 `dist/licenses/`。
-- `install_server.py`：把 `ro_server` 和它要讀的 rAthena 資料裝進 `dist/server/`。
+- `install_server.py`：把 `ro_server` 和它要讀的 rAthena 資料裝進 `dist/server/`，連同免費服飾商店。使用者自己加的 NPC 和資料檔會留著，測試是 `ro_install_server_selftest`。
 
 ## 怎麼修改
 

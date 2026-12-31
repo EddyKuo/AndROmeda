@@ -34,8 +34,8 @@
 | `build_agent_gear_goals.py` | `ro_agent/gear_goals/*.yaml`（手寫的裝備目標），其他來源和 `build_agent_jobs.py` 相同，另外讀 `builds.json`、`eden_quests.json`、`level_penalty.yml` | `ro_agent/presets/gear_goals.json` | ro-agent 想要哪些裝備、怎麼拿（[格式](../../ro_agent/gear_goals/README.md)）。檢查物品、職業、等級、位置、洞數、卡片、商店、地圖、掉落和任務。`--find` 列出某職業某個位置拿得到的裝備，`--show` 印一個檔案的價錢和平均要打多久。進 Git，不要手改 |
 | `build_agent_routes.py` | `ro_agent/routes/*.yaml`（手寫的練功路線和 MVP 清單）、rAthena 的魔物出沒點與 `map_cache.dat`、`warper_tw.txt`、`towns.json`、`agent_catalog.tsv` | `ro_agent/presets/routes.json`、`ro_agent/src/ro_agent/rules/tables/one_way.json`、`ro_agent/src/ro_agent/rules/tables/wide_portals.json` | ro-agent 的 `route: 自動`（[265 §5.12](../../docs/2-dev/26-agent/265-agent-control-files.md#512-route練功路線)）。檢查怪、王、傳送師和城裡的貨，並算出巡邏路點，有錯就不寫檔。`--check` 只檢查是不是最新。進 Git，不要手改 |
 | `build_agent_route_pages.py` | `ro_agent/presets/routes.json` | `docs/1-guide/15-agent-routes/151-solo-routes/151a-each-route.md` | 每條單人路線每段等級去哪張圖的說明頁，改了路線會跟著重做 |
-| `build_agent_one_map.py` | `ro_agent/presets/` 的 `routes.json`、`maps.json`，和 `ro_agent/rules/grounds.py`、`tables/grounds.json` | `ro_agent/presets/one_map.json` | `單地圖練功`、`單地圖打寶` 每種打法、每個等級待哪一張地圖 |
-| `build_agent_careers.py` | `ro_agent/presets/` 的 `builds.json`、`routes.json`、`maps.json`、`one_map.json`、`gear_goals.json`，和 `ro_agent/rules/job_tree.py` | `ro_agent/presets/careers/*.yaml` | 二十種四轉職業的腳本（[12j](../../docs/1-guide/12-agent-leveling/12j-careers-and-one-map.md)）：轉職順序、流派、每個等級的地圖、裝備目標，和三個方案。路線、流派或裝備目標一改就要重跑，`check_agent_data.py --fix` 會照順序做。進 Git，不要手改 |
+| `build_agent_one_map.py` | `ro_agent/presets/` 的 `routes.json`、`maps.json`，和 `ro_agent/src/ro_agent/rules/grounds.py`、`tables/grounds.json` | `ro_agent/presets/one_map.json` | `單地圖練功`、`單地圖打寶` 每種打法、每個等級待哪一張地圖 |
+| `build_agent_careers.py` | `ro_agent/presets/` 的 `builds.json`、`routes.json`、`maps.json`、`one_map.json`、`gear_goals.json`，和 `ro_agent/src/ro_agent/rules/job_tree.py` | `ro_agent/presets/careers/*.yaml` | 二十種四轉職業的腳本（[12j](../../docs/1-guide/12-agent-leveling/12j-careers-and-one-map.md)）：轉職順序、流派、每個等級的地圖、裝備目標，和三個方案。路線、流派或裝備目標一改就要重跑，`check_agent_data.py --fix` 會照順序做。進 Git，不要手改 |
 | `build_agent_maps.py` | `ro_agent/maps/maps.yaml`（手寫的單張地圖腳本）、rAthena 的魔物、掉落、物品與技能資料、`map_cache.dat`、`warper_tw.txt`、`world_info.tsv`、`towns.json`、`agent_catalog.tsv` | `ro_agent/presets/maps.json`、`ro_agent/src/ro_agent/rules/tables/room.json` | ro-agent 的 `route: pay_fild02`，以及只寫 `lock_map` 的方案（[265 §5.18](../../docs/2-dev/26-agent/265-agent-control-files.md#518-route-寫地圖單張地圖練功和打寶)）。16 張有腳本，另外 303 張只有算出來的資料。`room.json` 是被牆隔成一間一間、伺服器又沒有傳點的地圖，每一間從哪裡到哪裡。檢查怪、掉落物、價錢和走得到的範圍，有錯就不寫檔。`--check` 只檢查是不是最新。進 Git，不要手改 |
 | `build_agent_bows.py` | rAthena 的 `item_db_equip.yml` 和職業編號、ro_server 的 `item_db.yml`，以及 `--tables` 資料夾裡的 `agent_catalog.tsv` | `ro_agent/src/ro_agent/rules/tables/bow.json` | ro-agent 手上沒弓時裝哪一把、哪些弓不賣（[265 §5.16](../../docs/2-dev/26-agent/265-agent-control-files.md#516-弓手的弓和其他職業的武器)）。進 Git，不要手改 |
 | `build_agent_weapons.py` | 同上 | `ro_agent/src/ro_agent/rules/tables/weapon.json` | ro-agent 右手空著時裝哪一把武器、哪一把不賣（弓以外的職業，[265 §5.16](../../docs/2-dev/26-agent/265-agent-control-files.md#516-弓手的弓和其他職業的武器)）。進 Git，不要手改 |
@@ -99,6 +99,12 @@ python tools/datagen/check_agent_data.py           # 全部重做一次再比對
 | `check_agent_data.py` | 看 ro-agent 的產物哪些過期，`--fix` 照順序重做，用法見上面 |
 | `agent_stamps.py` | 共用函式：各腳本寫檔時記下讀了什麼、寫了什麼（`agent_stamps.json`） |
 | `quest_files.py` | 共用函式：任務檔可以寫的欄位清單。腳本學會新欄位時要加進去，沒列到的欄位會當成寫錯 |
+| `agent_tables.py` | 共用函式：寫 `ro_agent/src/ro_agent/rules/tables/` 的 JSON，一行一筆，Git 才比得出差別 |
+| `gear_crafts.py` | 共用函式：請 NPC 做的、自己打造的、用代幣換的裝備 |
+| `listed_weapons.py`、`weapon_power.py` | 共用函式：照裝備清單練到某一級時手上是哪把武器；每種打法用那把武器打多痛 |
+| `maze.py`、`prey_spots.py` | 共用函式：小樓層很多的迷宮怎麼走；任務的怪出在地圖的哪裡 |
+| `weigh_weapons.py` | 列出一種打法在某一級拿得到的武器，和清單上那把比傷害，寫 `ro_agent/gear_goals` 時用 |
+| `compare_agent_materials.py` | 比較轉職任務的材料在哪張地圖打最快 |
 | `audit_mechanics.py` | 比對伺服器有的技能、物品、狀態、職業，client 有沒有名稱、圖示和特效。寫出 `summary.md` 和各項 TSV |
 | `list_agent_numbers.py` | 列出 ro-agent 還寫在 `behavior/` 和 `rules/` 裡的數字，照不做成設定的原因分類（[265 §5.37](../../docs/2-dev/26-agent/265-agent-control-files.md#537-還寫在程式裡的數字)）。`--all` 連註解一起印 |
 | `check_skill_tree.py` | 列出每個職業學得到、但技能視窗的技能樹沒有放的技能 |

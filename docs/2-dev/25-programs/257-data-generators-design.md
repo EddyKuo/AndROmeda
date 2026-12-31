@@ -691,9 +691,11 @@ flowchart LR
 | `check_packet_lengths.py` | `table ROOT` | `ro_packet_lengths` | 長度表格式，以及和 `packets.yaml` 一致 |
 | 同上 | `robrowser ROOT [--js FILE]` | `ro_packet_lengths_vs_robrowser` | 和 roBrowserLegacy 的差異都已登記；沒有來源時略過 |
 | `check_render_no_send.py` | `[ROOT]` | `ro_render_no_send` | 繪製程式不能送封包 |
+| `check_render_textures.py` | `[ROOT]` | `ro_render_textures` | 用 `add_texture` 放的圖，同一個檔案要先問 `has_texture`；換地圖後圖會不見 |
 | `test_datagen_parsers.py` | 無 | `ro_datagen_parsers_selftest` | §3 的解析函式 |
 | `test_build_mob_drops.py` | 無 | `ro_build_mob_drops_selftest` | 掉落、地圖專屬掉落、等級差、出怪數量與重生時間 |
 | `test_build_map_npcs.py` | 無 | `ro_build_map_npcs_selftest` | NPC 載入順序、傳點、複製、隱藏 |
+| `test_install_server.py` | 無 | `ro_install_server_selftest` | 免費服飾商店會裝、測試用 NPC 不會、使用者加的檔案留著 |
 | `test_own_names.py` | 無 | `ro_own_names_selftest` | 官方名稱優先，沒有才用 `own_*.tsv`；同名的技能和狀態分得開 |
 | `test_item_texts.py` | 無 | `ro_item_texts_selftest` | 從伺服器腳本產生的物品說明 |
 | `test_build_hd_pack.py` | 無 | `ro_build_hd_pack_selftest` | 暗邊、快取鍵、縮小；缺套件時略過 |

@@ -44,7 +44,7 @@ client 也可以連自己架的 [rAthena](https://github.com/rathena/rathena)（
 | 伺服器 | 自己架的 rAthena（repo 附 Docker Compose 設定），或本專案的 C# 伺服器 `ro_server`（開發中） | 官方伺服器 |
 | 封包 | PACKETVER 20260219 Main，不做封包混淆，長度表從 rAthena 標頭產生（1,309 筆） | 跟著 exe 的版本 |
 | 資料 | 讀你自己的 twRO GRF，再加上從裡面產生的資料表 | 安裝包內建 |
-| 中文 | rAthena 送來的是英文，client 查表換成中文。伺服器載入的 449 個 NPC 腳本都翻完了 | 伺服器直接送中文 |
+| 中文 | rAthena 送來的是英文，client 查表換成中文：怪物、NPC、地圖、物品、技能和對話都有，伺服器載入的 449 個 NPC 腳本都翻完了 | 伺服器直接送中文 |
 | 平台 | Windows；Linux 可以建置 | Windows |
 
 **原版沒有、本專案加的：**
@@ -63,6 +63,7 @@ client 也可以連自己架的 [rAthena](https://github.com/rathena/rathena)（
 | 人物平滑 | 角色、NPC、魔物的邊緣可以切換成平滑或原本的像素，Alt+F10 或 `/smooth` |
 | 魔物屬性圖示 | 魔物名字旁邊標出屬性和屬性等級，Alt+F9 或 `/element` 開關。見[說明](docs/3-features/33-ui/339-mob-elements.md) |
 | 小地圖標記 | 顯示 NPC 和傳送點，連 `ro_server` 時也標出同地圖的 MVP 和小王 |
+| 查掉落物 | 大地圖列出每種魔物掉什麼、機率多少；打 `/drops 物品名稱` 反查哪裡的哪些魔物會掉。見[說明](docs/3-features/33-ui/336-world-map-monsters.md) |
 | 離線看地圖 | `--map prontera` 不連伺服器也能逛任何一張地圖 |
 | `ro_studio` | GRF 瀏覽、紙娃娃試穿、物品列表、匯出 PNG |
 | 自動遊玩 | `ro-agent` 操作角色打怪、買賣、換地圖、轉職和組隊，遊戲裡有面板可以隨時暫停。見 [自動遊玩 ro-agent](#自動遊玩-ro-agent) |
@@ -72,30 +73,33 @@ client 也可以連自己架的 [rAthena](https://github.com/rathena/rathena)（
 
 - 介面的行為參考 [roBrowserLegacy](https://github.com/MrAntares/roBrowserLegacy)，外觀是自己設計的，不是 twRO 的原版介面。
 - 對照 roBrowserLegacy：介面元件做了 92／101 個（其餘 9 個不適用），收封包 393／563 種，送封包 263／276 種，剩下的都不適用（[覆蓋率](docs/4-status/42-coverage/421-client-coverage.md)）。
-- 技能 1,137 個中 897 個驗證完成，其餘被伺服器規則擋下（例如需要特定狀態）。有些特效 twRO 本身就沒有資料。
+- 技能 1,137 個，實測完成 1,073 個，51 個被伺服器規則擋下（例如需要特定狀態），13 個還有問題要處理（技能測試總帳（未公開））。有些特效 twRO 本身就沒有資料。
 - GPS 不會登上飛空艇、不會用分流移動器和緊急傳送，被攻擊也不會反擊。
 - 環境音沒有左右聲道，地圖是同步載入，沒有錄影重播。
 - client 用的 twRO 地圖和伺服器的地圖可走格不完全一樣，偶爾送出移動伺服器不理；GPS 會自己繞開，手動走的話換個點就好。
-- 大部分功能只對本機 rAthena 驗證過，沒有和官方 client 逐格比對。
+- 功能只對本機的 rAthena 和 `ro_server` 驗證過，沒有和官方 client 逐格比對。
 
 ## 自研伺服器 ro_server
 
-`ro_server/` 是用 C#（.NET 10）寫的伺服器，login、char、map 跑在同一個程式裡，資料存在 PostgreSQL。遊戲規則以 rAthena Renewal 為準。遊戲資料和 NPC 腳本直接讀 `upstream/rathena`，協定同樣是 PACKETVER 20260219 Main，所以 `ro_client` 不用改就能連。目前還在開發，正式遊玩請用 rAthena。
+`ro_server/` 是用 C#（.NET 10）寫的伺服器，login、char、map 跑在同一個程式裡，資料存在 PostgreSQL。遊戲規則以 rAthena Renewal 為準。遊戲資料和 NPC 腳本直接讀 `upstream/rathena`，協定同樣是 PACKETVER 20260219 Main，所以 `ro_client` 不用改就能連。打怪、轉職、組隊、公會、交易、商店、副本和戰場都能玩，還缺什麼見 ro_server 現況（未公開）。
 
-目前進度（2026-12-27）：
+目前進度（2026-12-31）：
 
 - 一轉到四轉的技能都做了，其中一部分和 rAthena 同時開起來比對過；做不到的記成可接受的差異並寫明原因（[技能涵蓋](docs/4-status/42-coverage/423-server-skills-coverage.md)）。
-- 普隆德拉、依斯魯得、吉芬、斐揚、夢羅克、艾爾貝塔六個城鎮的 NPC 腳本，自動爬行對話後語句涵蓋率 84.8%、分支 73.2%。
-- 和 rAthena 並排比對過封包，刻意不同的地方列在 [ro_server 和 rAthena 的差異](docs/4-status/42-coverage/426-rathena-diff.md)。還沒比完的是收養（family）情境和幾項要改 rAthena 設定才能比的規則。
+- 普隆德拉、依斯魯得、吉芬、斐揚、夢羅克、艾爾貝塔六個城鎮的 NPC 腳本，自動爬行對話後語句涵蓋率 97.2%、分支 91.0%（2026-12-18 量的）。
+- 和 rAthena 並排比對過封包，刻意不同的地方和還沒做的項目列在 [ro_server 和 rAthena 的差異](docs/4-status/42-coverage/426-rathena-diff.md)。
 - 每個職業從初心者到四轉的流程都能自動走一遍，步驟和截圖在 [轉職總覽](docs/1-guide/11-job-change/111-job-change-basics.md)。多數四轉沒有劇情任務，找普隆德拉南門內的四轉轉職官直接轉；生命締造者的任務是本專案自己寫的。
 - 商城有 2,304 件商品（服飾、租借箱、卷軸、消耗品、坐騎用韁繩），每件 1 點，清單可以自己改，見 [測試商店](docs/1-guide/105-test-shops.md) §6。
+- 普隆德拉中央有 14 個免費服飾商店，twRO 的 2,181 件服飾都是 0 Zeny，見 [測試商店](docs/1-guide/105-test-shops.md) §2。
 - 普隆德拉南門外有一位免費傳送師，用中文選單直接送到各城鎮、野外和迷宮，見 [使用說明](docs/1-guide/102-ro-server-quickstart.md) §10。
 - 角色欄位數、起始道具、倉庫大小（最多 32,767 格）、經驗與掉寶倍率等都是設定值，不用改程式，見 [使用說明](docs/1-guide/102-ro-server-quickstart.md) §7。
 - NPC 對話照 rAthena 處理：任何一步按 Esc 或關閉都會結束，死亡、重生和閒置太久也會結束，角色不會卡住不能動。
 - 騎商城坐騎時不能用技能和普通攻擊，騎狼只能用狼的技能，跟 rAthena 相同。
 - 商城、限量商店和輪盤任何一步失敗都整筆還原，不會只扣錢不給東西。
+- 玩家做的藥水和刻過字的婚戒，名稱前面會有製作者或配偶的名字，client 的背包、交易視窗和撿到東西的提示都看得到（[哪些東西會帶名字](docs/5-research/53-server/53e-names-on-items.md)）。
+- 離線擺攤和離線收購存在資料庫，伺服器重開後攤位自己開回來。
 - 關機時先關掉連線，等玩家最後的動作和跨地圖交易存好，才做最後一次存檔；連接埠被占用時立刻停下並顯示原因。
-- 自動測試 6,432 個，分在 7 個測試專案，都在本機跑。每個測試檔驗證什麼，見 [ro_server/tests](ro_server/tests/README.md)。
+- 自動測試 6,691 個，分在 7 個測試專案，都在本機跑。每個測試檔驗證什麼，見 [ro_server/tests](ro_server/tests/README.md)。
 
 | 免費傳送師的選單 | 商城 |
 | --- | --- |
@@ -120,6 +124,14 @@ $srv = 'build/ro_server/bin/RoServer.Host/Release/net10.0/ro_server.exe'
 dist/ro_client.exe --online --host 127.0.0.1 --port 7900
 ```
 
+平常玩的話，把伺服器裝進 `dist/server/`，client、伺服器和 ro-agent 就都在同一個資料夾：
+
+```powershell
+python tools/package/install_server.py dist
+```
+
+更新時關掉伺服器再跑一次。你改過的設定檔，以及自己放進 `data/import/npc/`、`data/import/db/` 的檔案都會留著（[102 §11](docs/1-guide/102-ro-server-quickstart.md#111-裝進-distserver)）。
+
 完整說明見 [ro_server 使用說明](docs/1-guide/102-ro-server-quickstart.md)，怎麼改見 [Server 開發指南](docs/2-dev/22-server/221-server-development.md)。
 
 ## 自動遊玩 ro-agent
@@ -137,7 +149,7 @@ dist/ro_client.exe --online --host 127.0.0.1 --port 7900
 | 打怪、撿物 | 照職業選打法，先打完手上這隻、撿完東西，才找下一隻。附近沒有怪時用蒼蠅翅膀找 |
 | 回城整理 | 負重到門檻或補給快用完就回城：鑑定、存倉、賣、買，再傳送回練功地圖 |
 | 選地圖 | 照職業和等級自己換；也可以只待一張地圖，或自己排一串 |
-| 用補品和技能 | 血量多少喝什麼、少了什麼狀態就補、被圍時飛走。每一條都能改 |
+| 用補品和技能 | 血量多少喝什麼、少了什麼狀態就補、被圍時飛走。打到的食物先吃，水果和蜂蜜也拿來補 SP（[怎麼算](docs/1-guide/12-agent-leveling/12g-found-food.md)）。每一條都能改 |
 | 存、賣、留、不撿 | 每樣東西各寫一行，也能整類一起寫，例如 `"@寶石": sell` |
 | 配點 | 照流派點素質和技能，換上撿到的好裝備 |
 | 精煉和裝備 | 照職業的清單買、打、換裝備，精煉和插卡；缺礦時自己去打（[說明](docs/1-guide/12-agent-leveling/12i-refining-and-cards.md)） |
@@ -145,6 +157,7 @@ dist/ro_client.exe --online --host 127.0.0.1 --port 7900
 | 轉職 | 自己跑一轉到四轉的任務：報名、收集材料、考試、轉職，再回去練功 |
 | 討伐任務 | 順路接每天能重做的任務：朱諾怪物學會、幻影調查團、伊甸園。預設關著，在方案寫 `exp_quests: true` 打開（[說明](docs/1-guide/14-exp-quests/141-novice-and-exp-quests.md)） |
 | 伊甸園裝備 | 自己加入伊甸園、上課、領不用錢的裝備並換上，也會做教學。預設關著，在方案寫 `eden_quests: true` 打開（[說明](ro_agent/README.md#做伊甸園的任務)） |
+| 劇情任務 | 照等級一章一章做，打開高等級的地圖和每日任務，寫好的有 195 段。預設關著，在方案寫 `story_quests: true` 打開（[說明](ro_agent/README.md#做各章的劇情任務)） |
 | 組隊 | 幾個角色自己集合、組隊、跟著隊長換圖，有坦克、輸出、補師、補助四種角色 |
 | 目標 | 練到某個等級、存到一筆錢、收集夠材料，就停下或換另一個方案 |
 | 倒下 | 回存檔點整補，先去較弱的地圖練，升級後再回來 |
@@ -171,6 +184,7 @@ dist/ro_client.exe --online --host 127.0.0.1 --port 7900
 | 全自動 | 照等級換地圖，轉職也自己去 |
 | 新手練功 | 新角色練到 Job 10，可以接著自動轉職 |
 | 存錢、收集材料 | 湊到指定的 Zeny 或材料就停 |
+| 採藥草 | 給要自己做藥水的鍊金術師系，存夠藍色、白色藥草就停 |
 | 自動組隊 | 每個角色一個帳號，一起練功 |
 
 `範本\職業` 資料夾裡有每種四轉職業的腳本，`範本` 裡另外有每種打法各一份完整的方案。
@@ -226,6 +240,7 @@ ro-agent 的視窗有五頁，用滑鼠點或按 1～5 切換：
 - 用 1 倍經驗、1 倍掉寶跑過長時間打寶：弓箭手在斐揚洞穴 237 分鐘打了 1,087 隻，一次都沒倒下，Zeny 從 50,000 變成 77,494；82 級的騎士和刺客各跑 147 分鐘，也沒倒下（[數字](docs/2-dev/28-agent-testing/results/farm-plans.md)）。
 - 二十種職業都從 1 級初心者自己走到四轉，沒有用 GM 給等級、Zeny 或物品（[每隻花的時間和倒下次數](docs/2-dev/28-agent-testing/287-full-career-scripts.md)）。伺服器的經驗和掉寶倍率調高過，途中也邊測邊修；1 倍倍率要花多久是算出來的。每種職業只有預設的打法這樣走過。
 - 單地圖的方案和 200 級以後的地圖，一條一條實際去打過，每條 5 到 20 分鐘，還沒有掛過一整晚（[結果](docs/2-dev/28-agent-testing/results/careers-final.md)）。
+- 劇情任務是分段測的：等級、職業和要交的材料由 GM 先給，再讓角色自己從頭走到尾。每一章走過什麼、什麼還不行，見[實測結果的清單](docs/2-dev/28-agent-testing/README.md)。
 - 只在本專案的 `ro_server` 上測過。打王的路線還沒實際打過，地圖的收入是用伺服器資料算的，拿調高倍率的錄影換算回 1 倍，實際的經驗和 Zeny 大約是算出來的八成。
 
 更多說明：[各職業怎麼練](docs/1-guide/12-agent-leveling/README.md) · [打寶、存錢、收集材料](docs/1-guide/12-agent-leveling/12c-steady-farming.md) · [`ro_agent` 的完整說明](ro_agent/README.md) · [設計文件](docs/2-dev/26-agent/README.md)
@@ -311,6 +326,8 @@ ro-agent 的視窗有五頁，用滑鼠點或按 1～5 切換：
 - **地圖**：RSM／RSM2 模型動畫、水面波動、霧、光照貼圖、地形平滑法線、角色腳下陰影；擋住角色的建築會淡出。
 - **天氣與畫面效果**：雨、雪、櫻花、落葉、煙火、八種雲，以及中毒、黑暗、幻覺的畫面效果。
 - **99 級光環**：完整、簡化、關閉三種。
+- **傷害數字**：用遊戲原本的數字圖和動作，暴擊有紅色的底，Miss、連擊和補血也各有樣子（[傷害數字](docs/3-features/32-skills/329-damage-numbers.md)）。
+- **獵鷹和狼**：獵人的鷹跟在頭上，遊俠的狼跟在腳邊（[坐騎身體](docs/3-features/31-render/319-mount-bodies.md)）。
 - **高解析度**：介面跟著 Windows 顯示縮放，文字用 TrueType 畫，高 DPI 螢幕也清楚。
 - **多重取樣抗鋸齒**：模型和地形邊緣比較平滑，開後處理時也保留。
 
@@ -612,7 +629,7 @@ client 會自己找 `assets/twro/*.grf`、外觀表和封包長度表，在 `dis
 
 再按一次同一個鍵、按 X 或 Esc 就關掉。完整 84 項按鍵見 [快捷鍵對照表](docs/3-features/35-movement/354-hotkeys.md)。
 
-**背包**：分道具、裝備、其他、最愛四頁。雙擊使用或穿上，拖到地上丟掉（一疊會先問數量），拖到快捷列放好，右鍵看物品資訊或比較裝備。滑鼠停在物品上會顯示名稱和物品說明，裝備視窗裡穿著的物品也一樣；說明太長時只列前面幾行，完整內容按右鍵看。說明框和右鍵的物品資訊都會列出這件裝備的卡片與附魔，連同各自的效果；裝備視窗裡的裝備也能這樣看。
+**背包**：分道具、裝備、其他、最愛四頁。雙擊使用或穿上，拖到地上丟掉（一疊會先問數量），拖到快捷列放好，右鍵看物品資訊或比較裝備。滑鼠停在物品上會顯示名稱和物品說明，裝備視窗裡穿著的物品也一樣；說明太長時只列前面幾行，完整內容按右鍵看。說明框和右鍵的物品資訊都會列出這件裝備的卡片與附魔，連同各自的效果，隨機屬性也寫出名稱和數值；裝備視窗裡的裝備也能這樣看。
 
 | 裝備（Alt+Q） | 能力值（Alt+A） |
 | --- | --- |
@@ -731,6 +748,7 @@ server 端怎麼加進 Claude Code、每一級能做什麼，見 [用 MCP 操作
 | 連不上 rAthena | `docker compose -f server/docker-compose.yml logs rathena`，要出現 `Map Server is now online.` |
 | 連不上 `ro_server` | 有沒有加 `--port 7900`；PostgreSQL 有沒有啟動 |
 | 建置時說檔案被占用 | 先關掉正在執行的 `ro_client.exe` 或 `ro_server.exe` |
+| 有些怪是半透明的 | 夢魘和幻影地圖的怪本來就這樣，透明度寫在遊戲自己的圖檔裡（[說明](docs/3-features/31-render/README.md#幻影和夢魘的怪為什麼半透明)） |
 
 ## 程式碼對照：功能寫在哪裡
 
@@ -830,7 +848,7 @@ flowchart LR
 | --- | --- |
 | 打怪、撿物、補血、逃命、組隊的判斷 | `behavior/`：`combat.py`、`loot.py`、`recovery.py`、`escape.py`、`party.py` |
 | 回城：存倉、賣、買、鑑定、修理、傳送 | `behavior/town/` |
-| 轉職任務 | `behavior/job_quest/`，每個職業的步驟在 [`job_quests/`](ro_agent/job_quests/README.md) |
+| 轉職、伊甸園和劇情任務 | `behavior/job_quest/`，步驟在 [`job_quests/`](ro_agent/job_quests/README.md)、[`eden_quests/`](ro_agent/eden_quests/README.md)、[`story_quests/`](ro_agent/story_quests/README.md) |
 | 讀 `設定.yaml`、檢查欄位 | `config/` |
 | 視窗的五個頁面 | `ui/` |
 | client 端的外掛介面、權限和遊戲內面板 | [`ro_client/src/plugins`](ro_client/src/plugins/README.md)、[`ro_client/src/game_api`](ro_client/src/game_api/README.md) |
@@ -880,7 +898,7 @@ flowchart LR
 **隔一段時間再回來開發**，照這個順序：
 
 1. `git pull`，再 `git submodule update --init --recursive`。
-2. 看還有什麼沒做：client 看 [功能索引](docs/3-features/README.md) 和 [覆蓋率](docs/4-status/42-coverage/421-client-coverage.md)，server 看 [技能涵蓋](docs/4-status/42-coverage/423-server-skills-coverage.md) 和 [跟 rAthena 的差異](docs/4-status/42-coverage/426-rathena-diff.md)。
+2. 看還有什麼沒做：client 看 [功能索引](docs/3-features/README.md) 和 [覆蓋率](docs/4-status/42-coverage/421-client-coverage.md)，server 看 ro_server 現況（未公開） 和 [跟 rAthena 的差異](docs/4-status/42-coverage/426-rathena-diff.md)。
 3. 兩邊都建置一次，跑 `ctest --test-dir build -C Release` 和 `dotnet test ro_server/RoServer.slnx -c Debug`。全部通過再開始改。
 4. 改完再跑一次同樣的測試，並更新文件。GitHub 上的 workflow 只能手動觸發，測試都在自己電腦跑。
 

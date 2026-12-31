@@ -20,6 +20,8 @@
   - `login/`：登入、選角、創角、PIN。
   - `locale/`：twRO 中文對照、職業名。
   - `control/`：測試用控制 socket（MCP 用）。
+  - `plugins/`：外掛宿主，ro-agent 從這裡接上。
+  - `game_api/`：外掛讀到的遊戲狀態和能做的操作。
   - `sweep/`：自動化測試模式（`--skill-sweep`、`--effect-sweep`）。
 - `tests/`：單元測試與兩份登記表檢查清單，見 [tests/README.md](tests/README.md)。
 - `CMakeLists.txt`：下載 SDL3、stb、dr_libs，`ro_client` 的原始檔清單和全部測試登記。

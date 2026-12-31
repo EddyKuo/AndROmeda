@@ -43,6 +43,7 @@
 | `gps_maze_case.py` | GPS 走過迷宮森林的傳點，以及點世界地圖傳送 |
 | `minimap_marks_case.py` | 小地圖的 NPC、傳點、中型魔物與 MVP 標記，滑鼠停留顯示名稱，凸面鏡的首領位置 |
 | `world_map_monsters_case.py` | 世界地圖的魔物卡片，以及依角色等級為地圖上色 |
+| `map_drops_case.py` | 世界地圖上的掉落物和機率 |
 
 ### NPC 對話與副本
 

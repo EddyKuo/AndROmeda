@@ -4,7 +4,7 @@ ro_server 在 rAthena 的 NPC 之外額外載入的腳本。啟動時先讀這�
 
 ## 內容
 
-- `ro_client_test.conf` — 載入 repo 的 `server/npc/ro_client_test.txt`，讓 ro_server 跟 Docker 的 rAthena 有同一組測試 NPC，NPC 編號的起點也相同。
+- `ro_client_test.conf` — 載入 repo 的 `server/npc/ro_client_test.txt`，讓 ro_server 跟 Docker 的 rAthena 有同一組測試 NPC，NPC 編號的起點也相同。只在 repo 裡用；裝進 `dist/server/` 時，安裝程式只拿其中要給玩家的部分，例如免費服飾商店寫成 `costume_shops_tw.txt`（[105 §2](../../../../docs/1-guide/105-test-shops.md#2-npc-商店zeny價格-0)）。
 - `warper_tw.conf` — 載入 `warper_tw.txt`。
 - `warper_tw.txt` — 普隆德拉南門外（`prt_fild08` 166,372）的免費傳送師，ro_server 自己加的 NPC。產生的檔案。
 - `fourth_job_tw.conf` — 載入 `fourth_job_tw.txt`。

@@ -62,3 +62,43 @@ python tools/datagen/check_agent_data.py --fix
 ```
 
 除了 job_quests 會查的（NPC 座標、任務編號、選項的中英文、物品、怪物），還會查 `after` 有沒有這一段、同一章的 `chapter` 一不一樣、名稱有沒有重複。
+
+## 有哪些章
+
+| 檔案 | 章 | 段數 |
+| --- | --- | --- |
+| `brasilis_*.yaml` | 巴西 | 4 |
+| `dewata_*.yaml` | 德瓦他 | 2 |
+| `dun200_*.yaml` | 200 級地城的雜事 | 4 |
+| `eclage_*.yaml` | 埃克拉珠 | 14 |
+| `einbroch_*.yaml` | 艾音布羅克 | 3 |
+| `ep13_1_*.yaml` | EP13.1 進入異界 | 5 |
+| `ep13_2_*.yaml` | EP13.2 與異種族的相遇 | 4 |
+| `ep13_3_*.yaml` | EP13.3 艾爾迪卡斯特 | 3 |
+| `ep14_3_*.yaml` | EP14.3 夢羅克 | 5 |
+| `ep15_1_*.yaml` | EP15.1 夢幻祕境 | 7 |
+| `ep15_2_*.yaml` | EP15.2 被遺忘的實驗室 | 7 |
+| `ep16_1_*.yaml` | EP16.1 七王 | 18 |
+| `ep16_2_*.yaml` | EP16.2 星火同盟 | 14 |
+| `ep17_1_*.yaml` | EP17.1 虛幻浮現 | 11 |
+| `ep17_2_*.yaml` | EP17.2 賢者遺跡 | 12 |
+| `ep18_*.yaml` | EP18 祈禱的方向 | 29 |
+| `garden_*.yaml` | 時間庭園 | 2 |
+| `hugel_*.yaml` | 毀葛 | 1 |
+| `illusion_ant_*.yaml` | 幻影螞蟻地獄 | 1 |
+| `illusion_ice_*.yaml` | 極凍幻影 | 1 |
+| `illusion_moon_*.yaml` | 月夜貓的惡夢 | 1 |
+| `illusion_sea_*.yaml` | 深淵海底洞穴 | 2 |
+| `illusion_teddy_*.yaml` | 羅斯里安帝國 | 1 |
+| `illusion_turtle_*.yaml` | 死寂良龜村 | 2 |
+| `illusion_vampire_*.yaml` | 第250頁 | 1 |
+| `instance_*.yaml` | 單人副本 | 2 |
+| `lighthalzen_*.yaml` | 里希塔樂 | 5 |
+| `malangdo_*.yaml` | 綿綿島 | 2 |
+| `malaya_*.yaml` | 馬來港 | 12 |
+| `mora_*.yaml` | 穆拉 | 8 |
+| `morocc_*.yaml` | 夢羅克 | 1 |
+| `moscovia_*.yaml` | 莫斯科 | 1 |
+| `rachel_*.yaml` | 拉赫 | 1 |
+| `rockridge_*.yaml` | 洛克理奇岩嶺 | 8 |
+| `thanatos_*.yaml` | 達納托斯塔 | 1 |

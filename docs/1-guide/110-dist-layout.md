@@ -71,7 +71,7 @@ set PORT=6900
 python tools/package/install_server.py dist
 ```
 
-會把 `ro_server` 和它要讀的 rAthena 資料裝進 `dist/server/`。設定檔已經有的話不會覆寫。玩家的電腦還是要有 Docker Desktop 跑資料庫。內容和選項見 [102 §11](102-ro-server-quickstart.md#11-發佈到別的資料夾或電腦)。
+會把 `ro_server` 和它要讀的 rAthena 資料裝進 `dist/server/`。設定檔已經有的話不會覆寫，自己加的 NPC 檔也會留著。玩家的電腦還是要有 Docker Desktop 跑資料庫。內容和選項見 [102 §11](102-ro-server-quickstart.md#11-發佈到別的資料夾或電腦)。
 
 `dist/server/` 不存在時，`start_ro_server.bat` 改用 repo 裡建好的伺服器。
 

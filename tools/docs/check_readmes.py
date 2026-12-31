@@ -4,7 +4,7 @@
 
 For each folder of the repo (only those under FOLDER, if given):
 
-1. it has a README.md;
+1. it has a README.md; under docs/ the document beside it will do (151-solo-routes.md for 151-solo-routes/);
 2. the README names each of the folder's files in `backticks`: by its name, by its
    name without the ending, by a pattern (`GmCommands.*.cs`, `map_water.*`) or by
    the end of a split class's name (`.Castles.cs`);
@@ -85,6 +85,8 @@ def main():
             continue
         checked += 1
         path = os.path.join(ROOT, d, "README.md")
+        if not os.path.isfile(path) and d.startswith("docs/"):
+            path = os.path.join(ROOT, d + ".md")  # 151-solo-routes.md speaks for the tables in 151-solo-routes/
         if not os.path.isfile(path):
             print(f"{d}: no README.md")
             wrong += 1

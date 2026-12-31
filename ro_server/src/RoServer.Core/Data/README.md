@@ -55,6 +55,7 @@
 | `MobSkillDb.cs` | `mob_skill_db.txt` 與 `mob_chat_db.yml`：魔物會用的技能、使用條件和台詞 |
 | `MobSummonDb.cs` | `mob_summon.yml`：枯樹枝、波利箱子等隨機召喚群組 |
 | `MobAvailDb.cs` | `mob_avail.yml`：讓魔物顯示成別的外觀，包含玩家職業造型 |
+| `MapDropDb.cs` | `map_drops.yml`：某張地圖額外的掉落，例如幻影地圖和生體研究所 |
 | `PetDb.cs` | `pet_db.yml`：寵物的捕捉率、飢餓、親密度、裝備與進化 |
 | `HomunculusDb.cs` | `homunculus_db.yml` 與 `exp_homun.yml`：生命體的能力、成長、進化與經驗表 |
 | `MercenaryDb.cs` | `mercenary_db.yml`：傭兵的能力與技能 |

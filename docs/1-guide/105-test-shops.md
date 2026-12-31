@@ -19,7 +19,10 @@ twRO 真正的商城清單由 twRO 的伺服器送出，client 資料裡沒有�
 
 ## 2. NPC 商店（zeny，價格 0）
 
-`server/npc/ro_client_test.txt` 最後 14 行，在 prontera 140–158、181–184。
+`server/npc/ro_client_test.txt` 最後 14 行，在 prontera 140–158、181–184。Docker 的 rAthena、在 repo 裡執行的 ro_server，還有裝進 `dist/server/` 的 ro_server 都有。
+
+- **`dist/server/`**：安裝程式把這 14 行寫成 `data/import/npc/costume_shops_tw.txt`。不想要就刪掉那個檔再重開伺服器，但下次重裝會再出現。
+- **伺服器開著時補回來**：GM 帳號下 `@loadnpc <repo 的完整路徑>/server/npc/ro_client_test.txt`。重開伺服器後要再下一次。2026-12-31 在 ro_server 試過，商店馬上出現。
 
 - **為什麼用 zeny 商店**：商城和 `cashshop` 類 NPC 都不收價格 0。商城讀檔時會擋（`upstream/rathena/src/map/cashshop.cpp` 「Price has to be greater than zero」），`cashshop` NPC 購買時會擋（`upstream/rathena/src/map/npc.cpp` `npc_cashshop_buylist` 的 `value <= 0`）。一般 zeny 商店只算 `value * amount`（`npc_buylist`），0 就是免費。
 - **`no`**：精靈圖後面寫 `,no,`，關掉購買折扣。不關的話 `pc_modifybuyvalue` 會把 0 拉到 `min_shop_buy`（1 zeny，`upstream/rathena/conf/battle/items.conf:134`）。rathena 自己的 `upstream/rathena/npc/re/merchants/3rd_trader.txt` 也這樣寫。
@@ -69,6 +72,11 @@ zeny、銀行、點數的上限都是 `INT_MAX`（`upstream/rathena/src/common/m
 
 - **NPC 商店**：`skilltest1` 點免費頭上1 → 購買，清單價格都是 0 z。買 (服飾)巴基利羽翼髮箍（5909）一件，聊天框顯示「購買完成」，資料庫裡物品進了背包、zeny 沒變。測完刪掉物品、角色移回 prt_fild05 200,198。
 - **商城**：`@reloadcashdb` 後 log 是「Done reading '5' entries in 'db/import/item_cash.yml'」，沒有警告。`/cashshop` 打開後新品分頁有 101 頁，每件「1 點」。沒有實際購買，因為 `skilltest1` 沒有點數。
+
+- **ro_server（2026-12-31）**：用安裝程式裝到測試資料夾，14 個商店都在。用真的 client 在「免費頭上1」買 (服飾)天使面紗（5915）一件，清單 190 件都是 0 z，物品進了背包，Zeny 沒變。
+
+
+**商店不見過一次（2026-12-27～31）**：12-25 整理 `dist/` 時，安裝程式把整個 `ro_client_test.txt` 當成測試用的東西略過。12-26 手動補進 `dist/server/`，但安裝程式每次都整個換掉 `data/import/npc/`，12-27 重裝伺服器就把補的檔案清掉了，之後每次重裝都一樣，也沒有任何提示。現在商店由安裝程式負責，自己加的檔案會留著，`tools/testing/test_install_server.py`（ctest `ro_install_server_selftest`）會檢查這兩件事。
 
 ## 6. ro_server 的商城
 

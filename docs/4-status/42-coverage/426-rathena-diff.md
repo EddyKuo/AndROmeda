@@ -160,7 +160,7 @@ ls ro_server/src/RoServer.Scripting/Commands/*.cs | wc -l
 | **待補功能 / 細節** | 少數 GM 與商店細項 | `@reloadbarterdb`、`@disguise` 在 2026-12-18 gm48 做了（`@monstersmall`/`@monsterbig` 早就有）；GM 權限在 2026-12-18 perm48 全部改成照 `groups.yml` 的指令名稱判斷（見 §7.4）；開著商店視窗時未擋 NPC 點擊（PRD §14.6）。實機第 43 批起 `NpcClick.CantAct2` 補上擺攤、收購、交易、倉庫、商店、以物易物和各種道具視窗（`pc.hpp:1156-1164`）；2026-12-18 feat46 補上 `opt1`、精煉、造型和背包擴充視窗，背包擴充（`0x0b14`～`0x0b19`，`clif.cpp:23017-23194`）也一起做了。`pc_cant_act`／`pc_cant_act2` 用在 NPC 點擊、走路、攻擊、撿東西、丟東西、穿脫裝備和背包擴充；2026-12-18 rules47a（`a49147f`）補上 `clif.cpp` 剩下的 8 處：交易請求（12498）、手推車放取（12590、12609）、對目標技能（12915，連同前面 NPC 對話中回 `MSI_BUSY` 的檢查）、地面技能兩種（13107、13136）、傳送選單回覆（13168）和全部卸下（22820，`CZ_REQ_TAKEOFF_EQUIP_ALL` 這個封包也是這次才做） |
 | **待補功能 / 細節** | 閒置時間只做了玩家本人 | 2026-12-18 feat46 加上 `sd->idletime`（`Core/Units/PlayerIdle.cs`）：照 `idletime_option`（預設 `0x7C1F`）在走路、技能、用道具、穿脫裝備、攻擊、聊天、坐站、表情、丟東西、指令和 NPC 對話回覆時更新；`idle_no_share` 改成照 `pc_isidle_party`（`pc.hpp:1152`）看閒置秒數，`checkidle` 也做了（Game API 0.47 `Player.IdleSeconds`）。生命體／傭兵的 `idletime_hom`／`idletime_mer`（預設關）在 perm48 補上（`checkidlehom`／`checkidlemer`、生命體單獨打死魔物時閒置主人拿不到經驗）。`idle_no_autoloot` 和生命體／傭兵打死魔物時的自動撿物在 gm48 跟 `@autoloot` 一起做了（`Core/Items/AutoLoot.cs`） |
 | **待補功能 / 細節** | GM 禁言的其他入口 | 2026-12-18 feat46 做了 `@mute`、`@unmute`、`@mutearea`（`@stfu`），以及 `MANNER_NOROOM` 擋聊天室、擺攤、收購（`clif.cpp:12375-12377`、`14238-14239`，`buyingstore.cpp:76-79`、`143-146`）。client 右鍵禁言的 `CZ_REQ_GIVE_MANNER_POINT`（`clif_parse_GMReqNoChat`，`clif.cpp:15034-15060`）在 rules47a（`a49147f`）做了，照 rAthena 組成 `@mute <值> <名字>` 走聊天指令的路 |
-| **待補驗證** | NPC bytecode 分支涵蓋率尚未達 80% | `baseline.json`（2026-12-16）為語句 84.8%、分支 73.2%（310 個六城鎮 NPC）；差額主要在 6 人以上隊伍、公會／結婚條件與 crawler 進不了聊天室 |
+| ~~待補驗證~~ | ~~NPC bytecode 分支涵蓋率尚未達 80%~~ | 2026-12-18 第十輪到語句 97.2%、分支 91.0%，已過門檻（439（未公開））。2026-12-16 是語句 84.8%、分支 73.2%（310 個六城鎮 NPC）；當時的差額主要在 6 人以上隊伍、公會／結婚條件與 crawler 進不了聊天室 |
 | ~~待補驗證~~ | ~~M6-3 技能單元觸發次數與傷害並排比對、M5 `family` 雙人並排驗收~~ | 已經比過：`family` 在實機第 18 批、觸發次數與傷害在第 19 批（`docs/4-status/43-testing/438-ro-server-acceptance.md`），這一列是舊的，實機第 47 批對過紀錄後標掉 |
 
 > **註（文件現況校正）**：`docs/2-dev/22-server/227-csharp-server-prd.md` §14.2 撰寫於 `0e33e63`（2026-12-11），當時列出的多項大型缺口在 `9ad16e0` **皆已補齊**：包括 `sc_data` 狀態存檔（`0013_sc_data.sql`）、`@autotrade` 離線掛店（`0014`/`0015`）、`bonus_script`（`0016`）、以物易物商店（`0020`）、二轉至四轉及生命體 S／傭兵／魔物技能（1,382 個技能 ID）、攻城戰（`WoeBattle.cs` + 守護者）與戰場（`Battlegrounds.cs`）。
@@ -187,7 +187,7 @@ ls ro_server/src/RoServer.Scripting/Commands/*.cs | wc -l
 | **V1 靜態腳本檢查（G-S1）** | `RoServer.Host --script-check --script-mode strict` | 836 / 836 檔解析、錯誤 0、停用 0 / 19,663、指令轉接 361 / 361；`Done loading`（24,186 / 4,149 / 374 / 19,663 / 3,889）與 rAthena 一致 | 既有紀錄：`baseline.json`（2026-12-12，rAthena `1c3305835`） |
 | **V2 腳本反組譯比對（G-S2）** | `RathenaDisassemblyTests` 對照開啟 `DEBUG_DISASM` 的 rAthena map-server | **9,358 / 9,358** 個 `script`/`function` 定義雜湊完全一致，差異 **0** | 既有紀錄：`docs/4-status/42-coverage/427-script-disassembly.md`（2026-12-11，fixture `rathena-disasm-digest.txt`） |
 | **V3 腳本行為一致（G-S3）** | `ro_server/tests/script_conformance/`（實測 16 個 `.txt` 檔）經 `conformance.py` 與 Docker rAthena 對跑 | **21 / 21** 次執行結果完全相同 | 檔案數**本次實測**；執行結果為既有紀錄（PRD §14.1 M3-7、`438-ro-server-acceptance.md` 第 15 批，2026-12-15） |
-| **V4 腳本與 NPC 涵蓋率（G-S4）** | `gs4_coverage.py`、`branch_coverage.py`、`npc_coverage.py` | 指令測試涵蓋（加權）**98.0%**（295/361 指令有測試）；C# 分支涵蓋：直譯器 **72.6%** / 指令轉接 **55.5%** / Core API **54.4%**；六城鎮 310 個 NPC bytecode：語句 **84.8%** / 分支 **73.2%** | 既有紀錄：`baseline.json`（`scriptCoverage` & `branchCoverage` 2026-12-12；`npcCoverage` **2026-12-16**） |
+| **V4 腳本與 NPC 涵蓋率（G-S4）** | `gs4_coverage.py`、`branch_coverage.py`、`npc_coverage.py` | 指令測試涵蓋（加權）**98.0%**（295/361 指令有測試）；C# 分支涵蓋：直譯器 **74.1%** / 指令轉接 **87.8%** / Core API **76.0%**；六城鎮 310 個 NPC bytecode：語句 **97.2%** / 分支 **91.0%** | 既有紀錄：`baseline.json`（`scriptCoverage` 2026-12-12；`branchCoverage`、`npcCoverage` **2026-12-18**） |
 | **Live Compare（G5 / M4-3 / 技能全測）** | `ro_diff`（6 情境）、`m43_side_by_side.py`、`skill_case`、`npc_placement_diff.py` | G5 L1 **0 差異**；M4-3 並排 **34 / 34** 通過；技能全測 **964 / 975 PASS**（2026-12-15 重跑 141 案例與 rAthena 0 差異）；六城鎮 NPC 爬行 **295 / 308** 相同；9 件裝備能力值 **86 / 87** 相同（僅差自然回復 HP 時間點） | 既有紀錄：PRD §14.1、§14.6、`docs/4-status/43-testing/438-ro-server-acceptance.md` 第 12、15、16 批（2026-12-12～15） |
 | **負載與混沌測試（G6）** | `g6_load.py` + `RoServer.Bot`（50 / 200 / 500 人，120 秒負載 + 90 秒混沌斷線重登） | 50 人 load p95 **1.093 ms**；200 人 load p95 **4.605 ms**（enter p95 201.82 ms，live heap +1.8%）；500 人 load p95 **16.595 ms**（chaos p95 22.634 ms，live heap +2.3%，全低於 50 ms 門檻） | 既有紀錄：`baseline.json`（2026-12-12） |
 | **當機原子性測試（G7）** | `ro_server/tools/gate/crash_test.py`（交易、存倉、走路途中硬殺程序 3 次） | 3 次硬殺後藥水總數皆為 **200 / 200**，零複製零遺失 | 既有紀錄：PRD §14.6、`docs/4-status/43-testing/439-ro-server-local-gates.md`（2026-12-12） |
@@ -201,12 +201,12 @@ ls ro_server/src/RoServer.Scripting/Commands/*.cs | wc -l
 ```mermaid
 xychart-beta
     title "ro_server 對照 rAthena 各維度覆蓋比例 (%)"
-    x-axis ["物品DB", "物品Bonus", "Renewal指令", "V2反組譯", "技能Factory", "技能DB", "NPC語句V4", "技能單元", "NPC分支V4", "全BUILDIN", "GM指令"]
+    x-axis ["物品DB", "物品Bonus", "Renewal指令", "V2反組譯", "NPC語句V4", "技能Factory", "NPC分支V4", "技能DB", "技能單元", "全BUILDIN", "GM指令"]
     y-axis "覆蓋比例 (%)" 0 --> 100
-    bar [100.0, 100.0, 100.0, 100.0, 96.4, 84.5, 84.8, 78.3, 73.2, 67.8, 41.9]
+    bar [100.0, 100.0, 100.0, 100.0, 97.2, 96.4, 91.0, 84.5, 78.3, 71.5, 41.9]
 ```
 
-> 說明：`技能單元` 78.3% 為 `144 / 184`（含全部 `enum e_skill_unit_id`）；若僅計 Renewal `skill_db.yml` 實際放置的 144 種單元則為 **100.0%**。`全BUILDIN` 67.8%（455 / 671）含 pre-Renewal 與未使用的冷門指令；Renewal 836 個 NPC 檔實際用到的 361 個指令已達 **100.0%**。
+> 說明：`技能單元` 78.3% 為 `144 / 184`（含全部 `enum e_skill_unit_id`）；若僅計 Renewal `skill_db.yml` 實際放置的 144 種單元則為 **100.0%**。`全BUILDIN` 71.5%（480 / 671，2026-12-31 的 `--script-check`）含 pre-Renewal 與未使用的冷門指令；Renewal 836 個 NPC 檔實際用到的 361 個指令已達 **100.0%**。
 
 ---
 

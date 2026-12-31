@@ -53,6 +53,9 @@ if(Python3_Interpreter_FOUND AND BUILD_TESTING)
     # What the monsters drop, for the world map and /drops (tools/datagen/build_mob_drops.py).
     add_test(NAME ro_build_mob_drops_selftest
              COMMAND ${Python3_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/testing/test_build_mob_drops.py)
+    # The free costume shops are installed, and what a user has added stays (tools/package/install_server.py).
+    add_test(NAME ro_install_server_selftest
+             COMMAND ${Python3_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/testing/test_install_server.py)
     # Our own Chinese names where twRO has none (tools/twro_text/own_names.py).
     add_test(NAME ro_own_names_selftest
              COMMAND ${Python3_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/testing/test_own_names.py)
@@ -73,6 +76,9 @@ if(Python3_Interpreter_FOUND AND BUILD_TESTING)
     set_tests_properties(ro_build_hd_pack_selftest PROPERTIES SKIP_RETURN_CODE 77)
     add_test(NAME ro_render_no_send
              COMMAND ${Python3_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/testing/check_render_no_send.py ${PROJECT_SOURCE_DIR})
+    # Every map has a renderer of its own: a picture added once is gone after a warp.
+    add_test(NAME ro_render_textures
+             COMMAND ${Python3_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/testing/check_render_textures.py ${PROJECT_SOURCE_DIR})
     # No English on the screen of the client (docs/3-features/34-text/344-client-text.md).
     add_test(NAME ro_client_text
              COMMAND ${Python3_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/testing/client_text_scan.py ${PROJECT_SOURCE_DIR})

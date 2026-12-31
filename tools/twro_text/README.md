@@ -14,6 +14,7 @@
 - `twro_text_gaps.py`：比對腳本和成品，列出仍是英文的內容。
 - `script_text.py`：讀 NPC 腳本。一行不是 UTF-8 時當成 CP949（EUC-KR），和 client 的 `readable_text` 相同。其他工具讀腳本都用它，自我測試是 `test_script_text.py`。
 - `server_text_scan.py`：找出 `ro_server/src` 會送到玩家眼前、但翻譯表沒有的句子。加 `--rathena` 時也查 GM 指令說明、副本名和代理公會名。自我測試是 `test_server_text_scan.py`。
+- `test_npc_plates.py`、`test_twro_text_parts.py`：自我測試，前者是 NPC 名牌和比對順序，後者是拼出來的句子。CTest 名稱是 `ro_npc_plates_selftest`、`ro_text_parts_selftest`。
 - `own_names.py`：twRO 沒有中文名時，改用 `tables/own_*.tsv` 裡我們自己取的名稱。
 - `item_script.py`、`item_texts.py`：從伺服器的物品腳本產生中文說明，給 twRO 沒有說明的物品用。
 - `tables/`：翻譯表，見 [tables/README.md](tables/README.md)。

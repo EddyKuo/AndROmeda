@@ -4,7 +4,7 @@
 
 program/     the server (dotnet publish); replaced each time
 rathena/     what it reads of rAthena: data, NPC scripts and the source files with the command names; replaced each time
-data/import  this project's data; replaced each time, except conf/
+data/import  this project's data; replaced each time, except conf/ and the files that you have put there yourself
 conf/, data/import/conf/  settings: only files that are not there yet are written
 docker/compose.yml        the database
 """
@@ -16,6 +16,9 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 SOURCE = {".cpp", ".hpp", ".h", ".inc"}
+TEST_NPCS = ROOT / "server/npc/ro_client_test.txt"  # loaded by the docker rAthena and, in this repo, by ro_server
+SHOPS = "costume_shops_tw.txt"
+OURS = "installed.txt"  # in data/import: which files came from here, so that the others are known to be the user's
 SETTINGS = ('  "PacketLengths": "../data/tables/packet_lengths_20260219.txt",\n'
             '  "McpInfoFile": "run/mcp.json",\n  "McpTraceDir": "run/traces",\n')
 
@@ -36,6 +39,43 @@ def replace(source: Path, to: Path, ignore=None) -> None:
 
 def only_source(folder: str, names: list[str]) -> set[str]:
     return {name for name in names if (Path(folder) / name).is_file() and Path(name).suffix not in SOURCE}
+
+
+def costume_shops(test_npcs: str) -> str:
+    """The free costume shops in the middle of Prontera, without the NPCs beside them that are only for tests."""
+    shops = [line for line in test_npcs.splitlines() if line.split("\t")[1:2] == ["shop"]]
+    if not shops:
+        raise ValueError("no shops among the test NPCs")
+    return ("// The free costume shops (docs/1-guide/105-test-shops.md), written by tools/package/install_server.py\n"
+            "// from server/npc/ro_client_test.txt. Installing again writes this file anew.\n" + "\n".join(shops) + "\n")
+
+
+def replace_data(source: Path, to: Path, before: set[str]) -> list[str]:
+    """Replaces the folder but keeps what the user has added; `before`: the files that the last installation wrote."""
+    ignore = shutil.ignore_patterns("ro_client_test.*", "__pycache__")
+    ours = {f"{to.name}/{path.relative_to(source).as_posix()}" for path in source.rglob("*")
+            if path.is_file() and not ignore(str(path.parent), [path.name])}
+    added = [path for path in to.rglob("*") if path.is_file()
+             and f"{to.name}/{path.relative_to(to).as_posix()}" not in ours | before | {f"npc/{SHOPS}"}]
+    yours = {path.relative_to(to): path.read_bytes() for path in added}
+    replace(source, to, ignore)
+    for name, content in yours.items():
+        (to / name).parent.mkdir(parents=True, exist_ok=True)
+        (to / name).write_bytes(content)
+        print(f"kept your {to / name}")
+    return sorted(ours)
+
+
+def install_data(source: Path, to: Path, test_npcs: Path = TEST_NPCS) -> None:
+    """db/ and npc/ of data/import, with the free costume shops."""
+    to.mkdir(parents=True, exist_ok=True)
+    listed = to / OURS
+    before = set(listed.read_text(encoding="utf-8").split("\n")) if listed.is_file() else set()
+    ours = [name for folder in ("db", "npc") for name in replace_data(source / folder, to / folder, before)]
+    if not (to / "npc/ro_client_test.txt").exists():  # put there by hand it has the shops already
+        (to / "npc" / SHOPS).write_text(costume_shops(test_npcs.read_text(encoding="utf-8")), encoding="utf-8", newline="\n")
+        ours.append(f"npc/{SHOPS}")
+    listed.write_text("\n".join(ours) + "\n", encoding="utf-8", newline="\n")
 
 
 def keep_settings(source: Path, to: Path) -> None:
@@ -83,8 +123,7 @@ def main() -> int:
     shutil.copy2(args.rathena / "LICENSE", server / "rathena")
 
     keep_settings(ours / "data/import/conf", server / "data/import/conf")
-    for name in ("db", "npc"):  # without the test NPCs (free shops, server/npc/ro_client_test.txt)
-        replace(ours / "data/import" / name, server / "data/import" / name, shutil.ignore_patterns("ro_client_test.*"))
+    install_data(ours / "data/import", server / "data/import")
     settings = server / "conf/ro_server.json"
     if settings.exists():
         print(f"kept your {settings}")

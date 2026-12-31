@@ -194,3 +194,30 @@ python tools/datagen/check_agent_data.py --fix     # 重建 presets/gear_goals.j
 兩個分支都改到 `gear_goals.json` 和 `agent_stamps.json` 時，併入會衝突，先隨便留一邊，再跑一次 `--fix`，就會照兩邊的 yaml 重做。
 
 少一種寫法，或 `--find` 找不到你確定拿得到的東西，寫進 [283 進城和換裝的教訓](../../docs/2-dev/28-agent-testing/283-agent-lessons-town-and-host.md)。
+
+## 有哪些檔案
+
+| 檔案 | 職業 |
+| --- | --- |
+| `abyss_chaser.yaml` | 深淵追跡者 |
+| `arch_mage.yaml` | 禁咒魔導士 |
+| `biolo.yaml` | 生命締造者 |
+| `cardinal.yaml` | 樞機主教 |
+| `dragon_knight.yaml` | 盧恩龍爵 |
+| `elemental_master.yaml` | 元素支配者 |
+| `hyper_novice.yaml` | 終極初學者 |
+| `imperial_guard.yaml` | 帝國聖衛軍 |
+| `inquisitor.yaml` | 聖裁者 |
+| `meister.yaml` | 機甲神匠 |
+| `night_watch.yaml` | 夜行使 |
+| `shadow_cross.yaml` | 十字影武 |
+| `shinkiro.yaml` | 流浪忍者 |
+| `shiranui.yaml` | 疾風忍者 |
+| `sky_emperor.yaml` | 天帝 |
+| `soul_ascetic.yaml` | 契靈士 |
+| `spirit_handler.yaml` | 魂靈師 |
+| `troubadour.yaml` | 天籟頌者 |
+| `trouvere.yaml` | 樂之舞靈 |
+| `windhawk.yaml` | 風鷹狩獵者 |
+
+共用的部分在子資料夾：[`shared/`](shared/README.md) 好幾個職業都要的、[`crafts/`](crafts/README.md) 請 NPC 做的、[`exchanges/`](exchanges/README.md) 用代幣換的、[`ores/`](ores/README.md) 精煉的礦石。

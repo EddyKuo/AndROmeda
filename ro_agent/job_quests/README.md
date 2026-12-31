@@ -228,3 +228,81 @@ cd ro_agent && uv run pytest tests/unit/job_quest/test_every_quest.py -k knight 
 ```
 
 假世界（`tests/unit/job_quest/course_world.py`）照檔案演：NPC 只會問 `answers` 裡有的題目，說完就照 `next` 換任務編號。所以它只能證明步驟接得起來、試煉走得完，不能證明檔案和真正的腳本一樣。那要靠產生器比對腳本，再到自己的伺服器上走一次。
+
+## 有哪些職業
+
+`parts/` 是好幾個任務共用的步驟，見 [parts](parts/README.md)。
+
+| 檔案 | 轉成 |
+| --- | --- |
+| `abyss_chaser.yaml` | 深淵追跡者 |
+| `alchemist.yaml` | 鍊金術師 |
+| `arch_bishop.yaml` | 大主教 |
+| `arch_mage.yaml` | 禁咒魔導士 |
+| `assassin.yaml` | 刺客 |
+| `assassin_cross.yaml` | 十字刺客 |
+| `bard.yaml` | 吟遊詩人 |
+| `biolo.yaml` | 生命締造者 |
+| `blacksmith.yaml` | 鐵匠 |
+| `cardinal.yaml` | 樞機主教 |
+| `champion.yaml` | 武術宗師 |
+| `clown.yaml` | 搞笑藝人 |
+| `creator.yaml` | 創造者 |
+| `crusader.yaml` | 十字軍 |
+| `dancer.yaml` | 舞孃 |
+| `dragon_knight.yaml` | 盧恩龍爵 |
+| `elemental_master.yaml` | 元素支配者 |
+| `genetic.yaml` | 基因學者 |
+| `guillotine_cross.yaml` | 十字斬首者 |
+| `gunslinger.yaml` | 槍手 |
+| `gypsy.yaml` | 冷豔舞姬 |
+| `high_priest.yaml` | 神官 |
+| `high_wizard.yaml` | 超魔導師 |
+| `hunter.yaml` | 獵人 |
+| `hyper_novice.yaml` | 終極初學者 |
+| `imperial_guard.yaml` | 帝國聖衛軍 |
+| `inquisitor.yaml` | 聖裁者 |
+| `kagerou.yaml` | 日影忍者 |
+| `knight.yaml` | 騎士 |
+| `lord_knight.yaml` | 騎士領主 |
+| `mechanic.yaml` | 機械工匠 |
+| `meister.yaml` | 機甲神匠 |
+| `minstrel.yaml` | 宮廷樂師 |
+| `monk.yaml` | 武道家 |
+| `night_watch.yaml` | 夜行使 |
+| `ninja.yaml` | 忍者 |
+| `oboro.yaml` | 月影忍者 |
+| `paladin.yaml` | 聖殿十字軍 |
+| `priest.yaml` | 祭司 |
+| `professor.yaml` | 智者 |
+| `ranger.yaml` | 遊俠 |
+| `rebellion.yaml` | 叛亂者 |
+| `rebirth.yaml` | 轉生 |
+| `rogue.yaml` | 流氓 |
+| `royal_guard.yaml` | 皇家禁衛隊 |
+| `rune_knight.yaml` | 盧恩騎士 |
+| `sage.yaml` | 賢者 |
+| `shadow_chaser.yaml` | 魅影追蹤者 |
+| `shadow_cross.yaml` | 十字影武 |
+| `shinkiro.yaml` | 流浪忍者 |
+| `shiranui.yaml` | 疾風忍者 |
+| `sky_emperor.yaml` | 天帝 |
+| `sniper.yaml` | 神射手 |
+| `sorcerer.yaml` | 妖術師 |
+| `soul_ascetic.yaml` | 契靈士 |
+| `soul_linker.yaml` | 悟靈士 |
+| `soul_reaper.yaml` | 獵靈士 |
+| `spirit_handler.yaml` | 魂靈師 |
+| `stalker.yaml` | 神行太保 |
+| `star_emperor.yaml` | 拳皇 |
+| `star_gladiator.yaml` | 拳聖 |
+| `super_novice.yaml` | 超級初學者 |
+| `super_novice_ex.yaml` | 擴充型超級初學者 |
+| `sura.yaml` | 修羅 |
+| `troubadour.yaml` | 天籟頌者 |
+| `trouvere.yaml` | 樂之舞靈 |
+| `wanderer.yaml` | 浪姬舞者 |
+| `warlock.yaml` | 咒術士 |
+| `whitesmith.yaml` | 神工匠 |
+| `windhawk.yaml` | 風鷹狩獵者 |
+| `wizard.yaml` | 巫師 |

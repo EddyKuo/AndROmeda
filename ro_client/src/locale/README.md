@@ -7,7 +7,7 @@
 | 檔案 | 實作的功能 |
 | --- | --- |
 | `twro_text.hpp`、`twro_text.cpp` | 伺服器送來的英文（怪物名、NPC 名、NPC 對話）查 `twro_text.tsv` 換成 twRO 中文。表格裡的換行寫成 `\n` 兩個字元 |
-| `message_texts.hpp`、`.cpp`、`.inc` | twRO 的 `msgstringtable.csv` 沒翻的列，讀表時換成中文 |
+| `message_texts.hpp`、`message_texts.cpp`、`message_texts.inc` | twRO 的 `msgstringtable.csv` 沒翻的列，讀表時換成中文 |
 | `network_text.hpp`、`.cpp` | 斷線、登入失敗的原因，顯示時才翻 |
 | `server_words.hpp`、`.cpp` | 伺服器直接給視窗的字：任務目標、副本、代理公會、公會職位、系統寄的信 |
 | `map_titles.hpp`、`.cpp` | 地圖代號換成中文名稱，畫面上要寫地圖時都用它 |

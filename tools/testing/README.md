@@ -32,6 +32,7 @@ client 的技能實測、特效掃描、重構前後比對，以及規則檢查�
 | `refactor_baseline.py` | `record` 保存固定情境的截圖和紀錄，`compare` 比較兩次結果，確認整理程式沒有改變行為 | － |
 | `check_packet_lengths.py` | `table`：長度表格式，和 `packets.yaml` 一致。`robrowser`：和 roBrowserLegacy 的差異都已登記 | `ro_packet_lengths`、`ro_packet_lengths_vs_robrowser` |
 | `check_render_no_send.py` | `ro_client/src/render/` 的繪製程式不能送封包 | `ro_render_no_send` |
+| `check_render_textures.py` | 用 `add_texture` 放進繪圖器的圖，同一個檔案要先問 `has_texture`，因為換地圖就會換一個繪圖器（[329 §7](../../docs/3-features/32-skills/329-damage-numbers.md)） | `ro_render_textures` |
 | `client_text_scan.py` | `ro_client/src` 裡玩家看得到的字串沒有英文。放行清單和理由在 `client_text_ok.tsv`，說明見 [344](../../docs/3-features/34-text/344-client-text.md) | `ro_client_text` |
 
 ### 自我測試
@@ -40,7 +41,9 @@ client 的技能實測、特效掃描、重構前後比對，以及規則檢查�
 | --- | --- | --- |
 | `test_datagen_parsers.py` | `tools/datagen` 的解析函式：非 ASCII 的 Lua 鍵、排序、JavaScript 註解與字串 | `ro_datagen_parsers_selftest` |
 | `test_build_mob_drops.py` | `build_mob_drops.py`：掉落、MVP 獎勵、地圖專屬掉落、等級差、出怪數量與重生時間 | `ro_build_mob_drops_selftest` |
+| `test_build_agent_gear_goals.py` | `build_agent_gear_goals.py` 找得出裝備目標檔裡寫錯的地方 | 沒有登記 |
 | `test_build_map_npcs.py` | `build_map_npcs.py`：腳本載入順序、傳點、複製與隱藏的 NPC、首領 | `ro_build_map_npcs_selftest` |
+| `test_install_server.py` | `tools/package/install_server.py`：免費服飾商店會一起裝，只給測試用的 NPC 不會；使用者自己加的檔案重裝後還在 | `ro_install_server_selftest` |
 | `test_own_names.py` | twRO 沒有中文時才用我們取的名稱，以及目錄裡的同名技能、狀態 | `ro_own_names_selftest` |
 | `test_item_texts.py` | `item_script.py`、`item_texts.py`：從伺服器腳本產生的物品說明 | `ro_item_texts_selftest` |
 | `test_build_hd_pack.py` | `build_hd_pack.py`：鏤空暗邊、快取鍵、縮成兩倍 | `ro_build_hd_pack_selftest` |

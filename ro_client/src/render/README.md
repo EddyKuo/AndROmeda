@@ -50,6 +50,7 @@ OpenGL 3.3 繪圖：地圖、單位、特效的繪製入口、文字、介面貼
 | --- | --- |
 | `entity_shadow.*` | 單位腳下的影子 |
 | `sprite_filter.hpp`、`sprite_filter_gl.hpp` | 人物圖用最近點還是平滑取樣（Alt+F10）；前者是計算，後者上傳貼圖 |
+| `doll_pictures.hpp` | 好幾個單位共用的紙娃娃合成圖：怪物、NPC、地上物品，同一張只合成一次 |
 | `str_layout.hpp` | STR 特效圖要對在單位腳下或格子上的哪個位置 |
 
 ### 畫質選項
@@ -75,6 +76,7 @@ OpenGL 3.3 繪圖：地圖、單位、特效的繪製入口、文字、介面貼
 - 新的畫面效果預設關閉；全部關閉時畫面要和加入前相同。
 - 不碰 GL 的計算放在獨立標頭（像 `supersample_plan.hpp`、`dof_math.hpp`），才能寫單元測試。
 - 新檔加進 `../../CMakeLists.txt` 的 `target_sources(ro_client PRIVATE ...)`。
+- `add_texture()` 放的圖只屬於目前這張地圖的 `MapRenderer`，換地圖就沒了。每次畫之前先問 `has_texture()`，沒有就再放一次；ctest `ro_render_textures` 會檢查（[329 §7](../../../docs/3-features/32-skills/329-damage-numbers.md)）。改了畫面要換過地圖再看一次。
 - 相關 CTest：`ro_render_map_test`、`ro_dof_math_test`、`ro_supersample_test`、`ro_str_layout_test`、`ro_render_no_send`。改了畫面要截圖自己看過：`ro_client --map prontera --no-prefs --screenshot out.bmp`。
 
 ```powershell

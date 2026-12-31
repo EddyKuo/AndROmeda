@@ -59,12 +59,21 @@
 | `SittingTests`、`SittingRestTests` | 坐下和站起、基本技能等級限制、坐著回復加倍、被迫坐下、跆拳系的休息技能 | `Units/Sitting.cs`、`Status/NaturalHeal.cs` |
 | `WeightStatusTests` | 負重 70% 和 90% 的圖示，以及對回復、技能、攻擊的限制 | `Status/WeightStatus.cs` |
 | `ScDataTests` | 登出時保留的狀態和剩餘時間 | `Status/ScData.cs` |
+| `StatusFlagTests` | 狀態的旗標：換武器就結束、弱的藥水蓋不掉強的、不能撿或丟東西 | `Status/` |
+| `StatusPassiveTests` | 加速藥水、食物、各職業的被動技能怎麼算進能力值 | `Status/StatusCalcPort.cs` |
+| `StatusEffectGapTests` | 狀態對技能傷害和能力值的影響，數字由 rAthena 的公式算出 | `Status/` |
+| `TargetCountTests` | 被三隻以上的怪鎖定時，迴避和防禦照隻數下降 | `World/MapInstance.cs` |
 | `ScDisplayTests` | 後來才看到玩家的人，也收得到那個玩家身上的狀態外觀 | `Status/ScDisplay.cs` |
 | `MannerTests` | 禁言狀態、每分鐘恢復、禁言時不能用的技能和道具 | `Status/Manner.cs` |
 | `AutoBonusTests` | 裝備自動加成的觸發和持續時間，卸下裝備時移除 | `Status/AutoBonus.cs` |
 | `ItemBonusTests`、`ItemBonusReadTests`、`ItemBonusRace2Tests` | 裝備和卡片加成：種族、屬性、體型、魔物族群、吸血、冷卻、掉寶率、持續扣 HP 和 SP | `Status/BonusPort.cs`、`Data/BonusState.cs`、`Battle/ItemDefense.cs` |
 | `InsertCardTests` | 把卡片插進裝備：哪些部位能插，最後一張用完，穿著的、沒鑑定的、製作的裝備不能插 | `Items/InsertCard.cs` |
+| `ItemUseRulesTests` | 誰能用一個道具、在哪裡能用、隔多久才能再用 | `Items/ItemUsePort.cs` |
+| `StorageWarpTests` | 開著倉庫時換地圖，倉庫會關上，之後的存取封包不算 | `Items/Storage.cs` |
 | `ChangeBaseTests` | 腳本 `changebase` 只換外觀職業，不換真正的職業；騎乘外觀 | `Units/ViewData.cs` |
+| `NpcCloakSeenTests` | 只給一個玩家看的隱形 NPC，走遠再回來還看得到 | `Units/Npc.cs` |
+| `NpcWalkShownTests` | 腳本叫 NPC 走路時，玩家看得到它在走 | `Units/Npc.cs` |
+| `SpawnLineEventTests` | 出怪設定那一行寫的事件，每一隻被打倒時都會觸發 | `Units/` |
 | `EquipLookTests` | 裝備外觀：服飾頭飾、武器、盾、鞋和頭飾特效 | `Units/ViewData.cs`、`Units/HatEffects.cs` |
 | `LiveCompareFixTests` | 狀態圖示的欄位、裝箭和換裝的封包順序、沒帶槍或聖水時的失敗訊息 | `Items/InventoryOps.cs`、`Status/` |
 | `LeftoverGapTests` | 套裝加成、寵物的自動加成、轉職時清掉舊狀態、對戰地圖的陷阱與技能目標、SP 消失效果 | `Status/ItemCombos.cs`、`Status/AutoBonus.cs` |
@@ -111,6 +120,7 @@
 | `CrusaderSkillTests` | 十字軍 | `CrusaderSkills.cs` |
 | `MonkSkillTests` | 武道家 | `MonkSkills.cs` |
 | `AlchemistRogueSkillTests` | 鍊金術師和流氓，含製藥與破壞裝備 | `AlchemistSkills.cs`、`RogueSkills.cs`、`ProduceMix.cs`、`EquipBreak.cs` |
+| `TwilightAlchemyTests` | 有鍊金術師之魂時，一次做很多瓶藥水 | `ClassicGapSkills.cs` |
 | `M6ExtraSkillTests` | 聖十字審判、騎乘、賢者和歌曲的其他效果、寶石減免 | `CrusaderSkills.cs`、`KnightSkills.cs`、`SageSkills.cs`、`BardSkills.cs` |
 | `OneTwoJobWrapUpTests` | 靈魂連結的 SP 折扣、冰牆和復活的地圖規則、補血經驗、隱藏的陷阱 | 一轉和二轉的 `<職業>Skills.cs` |
 | `LordKnightPaladinSkillTests` | 騎士領主和聖殿十字軍 | `LordKnightSkills.cs`、`PaladinSkills.cs` |

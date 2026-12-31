@@ -145,7 +145,7 @@ ro_server 已經可以正常遊玩：打怪、組隊、公會、交易、商店�
 
 - 魔物技能照 `mob_skill_db` 施放，MVP 會召喚手下，Fabre 會變身，Poring 會撿地上的東西。還沒跟 rAthena 逐一比對過封包，個別 NPC 技能的細節可能不一樣，見 [技能移植範圍](../4-status/42-coverage/423-server-skills-coverage.md)〈魔物技能〉。
 - 少數技能和特效還跟 rAthena 不一樣，見 [跟 rAthena 的差異](../4-status/42-coverage/426-rathena-diff.md)。
-- 道具還沒有冷卻時間，例如坐騎用韁繩（3 秒）、伊甸園徽章（20 分鐘）、蒲公英戒指（1 小時）可以連續使用。
+- 道具的等待時間（例如伊甸園徽章 20 分鐘）登出後不保留，重新登入就能再用；client 也看不到還要等幾秒。其他還沒做的見 411 §4（未公開）。
 
 ## 10. 南門外的免費傳送師
 
@@ -179,9 +179,15 @@ python tools/package/install_server.py dist --self-contained
 
 `--self-contained` 會把 .NET 一起包進去。目標電腦有 ASP.NET Core Runtime 10 的話可以不加，檔案小很多。`upstream/rathena` 不在這個 checkout 時，用 `--rathena <路徑>` 指定。
 
-測試用 NPC（免費商店等，`server/npc/ro_client_test.txt`）不會帶進去。要用的話，把檔案和 `ro_client_test.conf` 自己放進 `data/import/npc/`，並改 `.conf` 裡的路徑。
+普隆德拉中央的 14 個免費服飾商店會一起裝，檔案是 `data/import/npc/costume_shops_tw.txt`，內容和操作見 [105 §2](105-test-shops.md#2-npc-商店zeny價格-0)。同一個來源檔（`server/npc/ro_client_test.txt`）裡只給測試用的 NPC（例如 Input Tester、`@scstart`）不會帶進去。要用的話，把 `ro_client_test.txt` 自己放進 `data/import/npc/`；它已經有商店，安裝程式就不會再放一份。
 
-重跑會更新程式和資料，`conf/` 與 `data/import/conf/` 裡已經有的設定檔不會動。伺服器要先關掉。
+
+重跑會更新程式和資料，伺服器要先關掉。這些不會動：
+
+- `conf/` 與 `data/import/conf/` 裡已經有的設定檔。
+- 你自己放進 `data/import/npc/`、`data/import/db/` 的檔案，畫面會印 `kept your ...`。安裝程式把自己放了哪些檔案記在 `data/import/installed.txt`，不在裡面的就當成你的。
+
+**改過安裝程式放的檔案（例如 `item_cash.yml`），重跑會換回原版。** 要保留就先備份，或把改的內容放在另一個檔案。
 
 三支測試工具一般不用帶，需要時自己發佈到 `dist/` 以外的地方：
 

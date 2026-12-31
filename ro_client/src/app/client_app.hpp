@@ -859,6 +859,7 @@ public:
         };
         std::vector<Piece> digits, burst, lucky; // digits lie round their own middle
         std::optional<Piece> miss;
+        ro::TextureImage sheet; // kept: every map has a renderer of its own, which knows no picture yet
     };
     std::optional<NumberArt> number_art; // made on first use
     std::map<std::uint32_t, LabelStack> label_stacks; // players: a falcon hangs above them (collect_companions)

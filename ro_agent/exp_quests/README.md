@@ -16,7 +16,11 @@
 | `luanda.yaml`、`deep_sea.yaml` | 幻影地圖自己的每日任務，不用先做劇情：盧安達洞穴的布告欄（Base 160，四張）、水路下層的肯納（Base 180，兩個） |
 | `moonlight.yaml`、`abyss.yaml`、`teddy.yaml`、`turtles.yaml`、`ant_hell.yaml`、`vampire.yaml`、`vampire_circle.yaml` | 同樣是幻影地圖自己的，要先做完那張地圖的劇情（[story_quests](../story_quests/README.md) 的 `illusion_*.yaml`）：斐揚洞穴（Base 100，一個）、第250頁（130，六個）、深淵（140，兩個）、艾音貝赫礦坑（150，兩個）、死寂良龜村（150，兩個）、螞蟻地獄（160，四個） |
 | `dicastes_laponte.yaml`、`dicastes_kalipo.yaml`、`dicastes_pura.yaml`、`dicastes_tragis.yaml` | 艾爾迪卡斯特的公告任務，Base 80 起，四個人每天各給一個，由他們抽籤。要先做完 [story_quests](../story_quests/README.md) 的「艾爾迪卡斯特的邀請」 |
-| `eden_b11.yaml` 到 `eden_b91.yaml`，七個 | 伊甸園看板，Base 11–99，檔名是最低等級 |
+| `eden_b11.yaml`、`eden_b26.yaml`、`eden_b41.yaml`、`eden_b56.yaml`、`eden_b71.yaml`、`eden_b86.yaml`、`eden_b91.yaml` | 伊甸園看板，Base 11–99，檔名是最低等級 |
+| `verus.yaml`、`verus_core.yaml` | 夢幻祕境（EP15.1）的打怪任務和收集核心，要先做劇情 |
+| `prison.yaml`、`richard.yaml`、`werner.yaml` | 普隆德拉地下監獄、理查家的戰士修練（EP16.1）、維爾納研究所（EP16.2），要先做劇情 |
+| `brigan.yaml` | 《布里刊月刊》三位記者的委託，要先替主編把人找到 |
+| `rockridge.yaml`、`malaya.yaml`、`eclage.yaml`、`new_oz.yaml` | 洛克理奇岩嶺、馬來港、埃克拉珠、守護精靈之塔 3 樓，都要先做當地的劇情 |
 | `nightmare.yaml` | 夢羅克金字塔夢魘的可疑的貓咪，兩層各一個：地下 1 樓 Base 100–140，地下 2 樓 125–165。不用先做劇情 |
 | `eden.yaml`、`eden_100.yaml`、`eden_111.yaml` | 伊甸園每日任務裡經驗最多的：拉吉（Base 131–140）、Gelkah（100–110）、Mingmin（111–120） |
 | `eden_100b.yaml`、`eden_111b.yaml`、`eden_121.yaml`、`eden_131b.yaml` | 其餘的每日任務。121–130 要先做完 [eden_quests](../eden_quests/README.md) 的 `aigu.yaml` |

@@ -568,8 +568,11 @@ uv run python packaging/release.py rollback 遊戲資料夾/ro-agent
 | `src/ro_agent/starter.py` | 啟動選單（`--start`，`開始.cmd` 開的就是它），只管對話。選好的東西由 `store.py` 規定怎麼存：有 `設定.yaml` 時用 `home.py` 的 `SettingsFile`，從原始碼執行時用 `store.py` 的 `Choices`。`starter_help.py` 是「遇到問題時怎麼辦」的文字，`config/private_file.py` 限制密碼檔只有你讀得到，`whole_file.py` 把檔案整份換上，換到一半也不會壞 |
 | `presets/` | 隨附的設定範本：61 份職業打法、17 隻王的規則，`profiles/<方案>.yaml` 是現成的方案，`careers/<四轉職業>.yaml` 是二十種職業的腳本（由 `build_agent_careers.py` 產生），`怎麼寫設定.md` 由 `python -m ro_agent.config.manual` 從[12f](../docs/1-guide/12-agent-leveling/12f-how-to-write-yaml.md)產生。`routes.json`、`maps.json`、`builds.json`、`towns.json`、`gear.json` 由 `tools/datagen/` 產生 |
 | `routes/`、`maps/`、`builds/` | 練功路線、單張地圖腳本和流派的原始資料，手寫的 YAML |
+| `job_quests/`、`skill_quests/`、`eden_quests/`、`exp_quests/`、`story_quests/` | 轉職、技能、伊甸園、討伐和劇情任務的步驟，手寫的 YAML |
+| `gear_goals/`、`loot/` | 每種職業想要的裝備；掉落物的分組和會插的卡片，手寫的 YAML |
 | `schemas/` | 編輯器用的 JSON Schema，由 `python -m ro_agent.config.schema` 產生 |
 | `packaging/` | 打包、檢查、安裝和退回 |
+| `pyproject.toml` | 套件清單，以及 ruff、mypy、pytest 的設定 |
 | `tests/` | 測試。`tests/manual/` 是要開真的遊戲才能跑的[效能量測](tests/manual/README.md) |
 
 ## 測試

@@ -11,6 +11,8 @@
 - `AutoLootTests.cs` — `@autoloot` 的自動撿取。
 - `HomIdleShareTests.cs` — 只有生命體出手時，閒置主人的經驗。
 - `SpecialItemBroadcastTests.cs` — 物品表標了公告的掉寶，以及不給獎勵的魔物身上它撿過的道具。
+- `MapDropTests.cs` — 地圖額外的掉落、掉落物的隨機屬性、寶箱。
+- `MapFlagRewardTests.cs` — 地圖旗標對掉寶、經驗和死亡懲罰的影響，例如城鎮和轉職地圖不扣經驗。
 
 ## 怎麼修改
 

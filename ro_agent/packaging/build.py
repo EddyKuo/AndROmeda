@@ -162,7 +162,8 @@ def build(out: Path) -> Path:
         work = Path(name)
         folder = build_program(work)
         for data in ("presets", "schemas"):
-            shutil.copytree(PROJECT / data, folder / data)
+            # The README files of these folders are for who works on them, not for players.
+            shutil.copytree(PROJECT / data, folder / data, ignore=shutil.ignore_patterns("README.md"))
         if sys.platform == "win32":
             write_starter(folder)
         write_licences(folder)

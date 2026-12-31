@@ -30,6 +30,7 @@
 | `InventoryTests` | 給道具、收道具、負重檢查、穿脫裝備；失敗時背包不變 | `Api/InventoryApiService.cs` |
 | `EquipRequestTests` | 跟 NPC 對話中、道具未鑑定或損壞、死亡時不能裝備；刺客左手拿短劍；裝箭要有弓 | `RoServer.Core/Items/EquipRequest.cs` |
 | `UnitApiTests` | 腳本對單位的操作：鎖住行動、經驗、說話、狀態、變身、音效、找單位 | `Api/UnitApiService.cs` 和 `Api/UnitApiService.*.cs` |
+| `RandomMonsterSpawnTests` | 枯樹枝和各種箱子召喚的隨機魔物 | `Api/MonsterApiService.cs` |
 | `LookRepairMiscApiTests` | 造型、修理裝備、精確刪除道具、重置等級、聲望、`bonus_script` | `Api/UnitApiService.Misc.cs`、`RoServer.Core/Status/BonusScripts.cs` |
 | `MountEquipWallApiTests` | 坐騎、精煉費用、脫光裝備、隱形牆、租賃道具到期 | `Api/UnitApiService.Player.cs`、`RoServer.Core/World/Walls.cs`、`RoServer.Core/Items/Rentals.cs` |
 | `HatEffectApiTests` | 頭飾特效的開關 | `Api/UnitApiService.Misc.cs`、`RoServer.Core/Units/HatEffects.cs` |

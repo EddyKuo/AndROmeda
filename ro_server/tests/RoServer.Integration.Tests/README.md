@@ -36,6 +36,9 @@
 | `ServerStopLeavingTests`（在 `ServerStopTests.cs`） | 離線擺攤的人正在離開時關機，會等他存完，攤位下次不會再開 | `RoServer.Bootstrap/GameServer.cs`、`RoServer.Modules.Network/MapServer.cs` |
 | `StoredShopTests` | 開機後離線攤位還沒重開就關機或當機，攤位不會消失；開不了的會刪掉 | `RoServer.Modules.Network/MapServer.Autotrade.cs`、`RoServer.Modules.Persistence/AutotradeStore.cs` |
 | `RunningTasksTests` | 等背景工作時，中途才開始的也會等；其中一個失敗不影響其他 | `RoServer.Modules.Network/RunningTasks.cs` |
+| `SlowHandlerTests` | 封包處理一直沒結束時，log 會寫出是哪一種封包 | `RoServer.Modules.Network/SlowHandler.cs` |
+| `OldPharmacistTests` | 艾爾貝塔的老藥師：兩株藥草加空瓶換一瓶藥水，每個職業都能換 | rAthena 的 `npc/merchants/old_pharmacist.txt` |
+| `StatusScriptTests` | `status.yml` 裡寫的腳本真的有作用：食物、攻擊藥水、加速藥水、鎧甲屬性 | `RoServer.Core/Status` |
 | `HostLifetimeTests` | 啟動到一半失敗時，已經建立的模組都會收掉 | `RoServer.Bootstrap/HostLifetime.cs` |
 | `ServerConfigTests` | 設定檔不存在時報錯，數值限制在範圍內 | `RoServer.Bootstrap/ServerConfig.cs` |
 | `CommandLineTests` | 不認得的參數會指出來，說明裡列的參數都認得 | `RoServer.Bootstrap/CommandLine.cs` |

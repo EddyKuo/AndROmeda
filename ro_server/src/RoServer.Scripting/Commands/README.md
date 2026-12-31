@@ -47,6 +47,12 @@ rAthena 腳本指令的轉接層，307 個檔案。每個類別實作 `IScriptCo
 | 檔案 | 指令 |
 | --- | --- |
 | `Addtimer.cs` | `addtimer`、`deltimer` |
+| `Addhomintimacy.cs` | `addhomintimacy` |
+| `Geteleminfo.cs` | `geteleminfo` |
+| `Getitempos.cs` | `getitempos` |
+| `Guildgetexp.cs` | `guildgetexp` |
+| `Mercenary_heal.cs` | `mercenary_heal`、`mercenary_sc_start` |
+| `Recalculatestat.cs` | `recalculatestat` |
 | `Atoi.cs` | `atoi`、`axtoi`、`strtol` |
 | `Autobonus.cs` | `autobonus`、`autobonus2`、`autobonus3` |
 | `Bg_getareausers.cs` | `bg_getareausers`、`bg_updatescore` |

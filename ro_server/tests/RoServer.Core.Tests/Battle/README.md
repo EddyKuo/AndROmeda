@@ -6,6 +6,7 @@
 
 - `WeaponAttackTests.cs` — 普攻傷害（`WeaponAttack.Calc`），預期值依 rAthena Renewal 的公式手算。
 - `AttrSizeFixTests.cs` — 讀進來的屬性表（`db/re/attr_fix.yml`）和體型修正表（`db/size_fix.yml`），以及 Renewal 的屬性修正捨入。
+- `WeaponPassiveTests.cs` — 各職業的武器修練、命中、爆擊和狀態，怎麼加進普攻和武器技能。
 
 ## 怎麼修改
 

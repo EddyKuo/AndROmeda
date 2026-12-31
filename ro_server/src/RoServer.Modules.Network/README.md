@@ -12,6 +12,7 @@
 | --- | --- |
 | `ServerNetwork.cs` | 實作 `IServerNetwork`，建立 login、char、map 三個服務並一起開連接埠 |
 | `PacketConnection.cs` | `PacketListener` 和單條連線：照長度表切封包、送出佇列、1 MiB 上限（倉庫清單用 `SendBulk` 整份送，可以超過）與寫入逾時 |
+| `SlowHandler.cs` | 一個封包的處理一直沒有結束時，在 log 記下是哪一種封包。以前這種連線只會安靜地停住 |
 | `ConnectionClient.cs` | `Core` 的 `IClient` 的 socket 實作：送封包與斷線 |
 | `AuthRegistry.cs` | login → char → map 的一次性票證，30 秒有效 |
 | `LoginRequests.cs` | map 端要求封鎖、停權帳號的處理 |

@@ -39,3 +39,33 @@
 python tools/datagen/build_agent_eden_quests.py --rathena <rathena> --tables <dist>/data/tables           # 重建
 python tools/datagen/build_agent_eden_quests.py --rathena <rathena> --tables <dist>/data/tables --check   # 只檢查
 ```
+
+## 有哪些任務
+
+| 檔案 | 任務 |
+| --- | --- |
+| `aigu.yaml` | 旋律傑克的交易 |
+| `delivery_blanket.yaml` | 運送毛毯 |
+| `delivery_honey.yaml` | 運送蜂蜜 |
+| `delivery_insecticide.yaml` | 運送殺蟲劑 |
+| `gear2_100_ashvacuum.yaml` | 高階訓練 異界 |
+| `gear2_60_comodo.yaml` | 高階訓練 克魔島 |
+| `gear2_70_glastheim.yaml` | 高階訓練 克雷斯特漢姆古城 |
+| `gear2_80_einbroch.yaml` | 高階訓練 艾音布羅克 |
+| `gear2_90_icedungeon.yaml` | 高階訓練 拉赫冰穴 |
+| `gear2_errand.yaml` | 米賀爾的跑腿（防具附魔） |
+| `gear_1a_desert.yaml` | 伊甸園訓練一 征服沙漠 |
+| `gear_1b_culvert.yaml` | 伊甸園訓練一 征服地下水道 |
+| `gear_2a_ghost_cave.yaml` | 伊甸園訓練二 征服殭屍洞 |
+| `gear_2b_ant_hell.yaml` | 伊甸園訓練二 征服螞蟻地獄 |
+| `gear_3a_orc_village.yaml` | 伊甸園訓練三 征服獸人村 |
+| `gear_3b_orc_dungeon.yaml` | 伊甸園訓練三 征服獸人迷宮 |
+| `gear_3c_ocean_city.yaml` | 伊甸園訓練三 征服海底都市 |
+| `search.yaml` | 伊甸園搜索 |
+| `tickets.yaml` | 好運彩券換經驗 |
+| `token_1_banquet.yaml` | 王宮宴會 |
+| `token_2_sauce.yaml` | 宴會的醬料 |
+| `token_3_griffon.yaml` | 宴會的烤獅鷲 |
+| `token_4_dishes.yaml` | 宴會的碗盤 |
+| `tutorial_goal.yaml` | 五位達人的考試 |
+| `tutorial_instructor.yaml` | 附魔教學 |
