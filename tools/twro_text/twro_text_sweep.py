@@ -16,6 +16,10 @@ usage: twro_text_sweep.py --rathena upstream/rathena --table build/twro_text.tsv
            --replay build/ro_client/Release/ro_twro_text_replay.exe
            [--custom ro_server/data/import/npc] [--show N]
 Texts that a script puts together from variables stand here with {*}.
+What a script only keeps in a variable is looked at as well. Not everything in
+there is for the player to read: map codes and the effects of items (bonus ...)
+are left out. A piece that has a row of another kind is in order (a broadcast is
+a talk row, and this tool asks for say and menu rows only).
 exit status 1 when two options look the same.
 """
 
@@ -40,6 +44,7 @@ sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 STRING = r'"(?:[^"\\]|\\.)*"'
 CALL = re.compile(rf'\b(?:select|prompt)\s*\(((?:[^()"]|{STRING}|\((?:[^()"]|{STRING})*\))*)\)')
 COMMENT = re.compile(rf"({STRING})|/\*.*?\*/|//[^\n]*", re.S)
+BONUS = re.compile(r"\bbonus\d?\s+b[A-Z]")
 CHINESE = re.compile("[\u3400-\u9fff]")
 
 
@@ -55,11 +60,33 @@ def menus(script: str) -> list[tuple[int, list[str]]]:
     return found
 
 
-def texts(path: str) -> tuple[str, list[tuple[str, str]], list[tuple[int, list[str]]]]:
+def texts(path: str) -> tuple[str, list[tuple[str, str]], list[tuple[str, str]], list[tuple[int, list[str]]]]:
+    """What a script says, what it keeps in variables, and its menus."""
     rows = extract_npc_text.extract(path)
     rows = rows[0] if isinstance(rows, tuple) else rows
-    said = [(row[0], row[1]) for row in rows] + [(row[0], row[1]) for row in twro_text_parts.scan(path)]
-    return path, said, menus(script_text.read(path))
+    said, held = ([(row[0], row[1].replace("\n", "\\n")) for row in found if row[0] in ("say", "menu") and "\t" not in row[1]]
+                  for found in (rows, twro_text_parts.scan(path)))
+    return path, said, held, menus(script_text.read(path))
+
+
+def map_codes(rathena: str) -> set[str]:
+    lines = Path(rathena, "db", "map_index.txt").read_text(encoding="utf-8", errors="replace").splitlines()
+    return {line.split()[0] for line in lines if line.strip() and not line.startswith("//")}
+
+
+def rows_with_chinese(table: str) -> dict[str, set[str]]:
+    """Of which kinds the rows of an English text are."""
+    found = defaultdict(set)
+    with open(table, encoding="utf-8") as rows:
+        for row in (line.rstrip("\r\n").split("\t") for line in rows):
+            if len(row) == 3 and CHINESE.search(row[2]):
+                found[row[1]].add(row[0])
+    return found
+
+
+def is_code(text: str, maps: set[str]) -> bool:
+    """No words for the player: extract_npc_text.py takes every list of texts for a menu."""
+    return text in maps or bool(BONUS.search(text))
 
 
 def twins(options: list[str], shown: dict[str, str]) -> list[tuple[str, list[str]]]:
@@ -84,12 +111,14 @@ def main() -> int:
     args = parser.parse_args()
 
     scripts = twro_text_gaps.loaded_scripts(args.rathena, args.custom)
-    pages, choices, where = {}, {}, []
+    maps, rows = map_codes(args.rathena), rows_with_chinese(args.table)
+    pages, choices, where, spoken = {}, {}, [], set()
     with ProcessPoolExecutor(8) as pool:
-        for path, said, asked in pool.map(texts, scripts, chunksize=8):
-            for kind, text in said:
-                if kind in ("say", "menu") and "\t" not in text:
-                    (pages if kind == "say" else choices).setdefault(text.replace("\n", "\\n"), Path(path).name)
+        for path, said, held, asked in pool.map(texts, scripts, chunksize=8):
+            spoken.update(said)
+            for kind, text in said + held:
+                if not is_code(text, maps):
+                    (pages if kind == "say" else choices).setdefault(text, Path(path).name)
             for line, options in asked:
                 where.append((f"{Path(path).name}:{line}", options))
                 for option in options:
@@ -100,14 +129,16 @@ def main() -> int:
         asked_file.write_text("".join([f"{page}\t\n" for page in pages] + [f"\t{option}\n" for option in choices]),
                               encoding="utf-8", newline="\n")
         subprocess.run([Path(args.replay).resolve(), "--all", args.table, out, asked_file], check=True)
-        rows = [line.split("\t") for line in out.read_bytes().decode("utf-8", "replace").split("\n") if line]
+        looked_up = [line.split("\t") for line in out.read_bytes().decode("utf-8", "replace").split("\n") if line]
 
     keep = kept(Path(__file__).resolve().parent / "tables")
     left = defaultdict(list)
     shown = {}
-    for kind, english, chinese in (row for row in rows if len(row) == 3):
+    for kind, english, chinese in (row for row in looked_up if len(row) == 3):
         if kind == "menu":
             shown[english] = chinese
+        if (kind, english) not in spoken and rows.get(english, set()) - {kind}:
+            continue
         plain = re.sub(r"<INFO>.*?</INFO>|<[^>]*>|\^[0-9A-Fa-f]{6}", " ", chinese)
         if re.search("[A-Za-z]{3}", plain) and not CHINESE.search(plain) and english not in keep and chinese not in keep:
             left[kind].append((chinese, (pages if kind == "say" else choices).get(english, "")))

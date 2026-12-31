@@ -147,6 +147,16 @@ async def test_the_dead_are_started_only_to_rise_again() -> None:
     assert await at(await running(slowly({5: dead}), profile=left), 55) is RunState.PAUSED
 
 
+async def test_after_as_many_deaths_as_the_player_allows_it_is_over() -> None:
+    """Review 967: it was started again every five seconds, for ever, and lay there all the while."""
+    dead = {"own": me(alive=False, hp=0), "events": (event("Death", key="1:1"),)}
+    run = await running(slowly({5: dead}), profile=profile({**ON, "goal": {"max_deaths": 1}}))
+    run.controller._planner = RulePlanner()
+    assert await at(run, 40) is RunState.READY
+    assert "已達上限 1 次" in run.controller.view().state_reason
+    assert [entry[0] for entry in run.commands] == [START]
+
+
 async def test_refused_it_asks_less_and_less_and_after_a_no_never() -> None:
     for reason, most in (("還沒連上遊戲", 5), ("玩家沒有同意", 1)):
         sink = GrantingSink(HELD)

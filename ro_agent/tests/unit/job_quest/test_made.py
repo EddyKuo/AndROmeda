@@ -11,6 +11,8 @@ from typing import Any
 import pytest
 from quest_world import PRESETS, warper
 
+from ro_agent.behavior import wishes
+from ro_agent.behavior.job_quest.gather import CHANGES
 from ro_agent.behavior.planner import RulePlanner
 from ro_agent.config import gear_goals
 from ro_agent.config.catalog import JsonCatalog
@@ -43,11 +45,12 @@ from ro_agent.sources.mock_town import standard as town_with_fields
 
 BLACKSMITH, RED_POTION = 10, 501
 STEEL, IRON, HAMMER, MASK, KNIFE = 999, 998, 613, 2292, 1201
+CARD = 4092
 FORGING, SHOUT = 98, 155
 OLD, SMITHY = (176, 140), (180, 140)
 MASK_FEE, HAMMER_FEE = 2_000, 1_000
 COUNTERS = (152, 326), (151, 29)
-WORDS = {STEEL: "鋼鐵", IRON: "鐵", HAMMER: "鋼鐵錘子", MASK: "鋼鐵面具", KNIFE: "短刀"}
+WORDS = {STEEL: "鋼鐵", IRON: "鐵", HAMMER: "鋼鐵錘子", MASK: "鋼鐵面具", KNIFE: "短刀", CARD: "邪骸礦工卡片"}
 PLACE = {"map": "mjo_dun03", "map_name": "妙勒尼廢礦 3樓", "hunt": [[1169, "邪骸礦工"]], "bosses": []}
 PLACE |= {"waypoints": [[60, 60], [100, 60]]}
 HUNT = {"map": "mjo_dun03", "mobs": [[1169, 44, 1151, 77, 78, 200]], "kills_h": 479}
@@ -112,12 +115,26 @@ OWN_KNIFE = listed(
 )
 
 
+def knife_with_a_card() -> gear_goals.GearGoals:
+    """The one in the hand is what the list wants, and what belongs into its hole falls in the mine."""
+    name = f"{WORDS[CARD]}（{PLACE['map_name']}）"
+    hunt = {"when": {"lacks": {str(CARD): 1}}} | {k: v for k, v in gather({CARD: 1}).items() if k != "when"}
+    piece = {"job": f"piece:{name}", "name": name, "ids": [], "from": [], "zeny": 0, "quests": [], "keep": []}
+    piece |= {"weapon": None, "piece": CARD, "steps": [hunt]}
+    goal = {"from": 50, "slot": 2, "slots": 2, "item": KNIFE, "name": WORDS[KNIFE], "level": 1, "jobs": [BLACKSMITH]}
+    goal |= {"weapon": True, "holes": 1, "cards": [[CARD, WORDS[CARD]]], "get": []}
+    goal |= {"card_from": [{"kind": "drop", "from": 50, "piece": name, "most_ms": 7_200_000} | HUNT]}
+    career = {"name": "機甲神匠", "ids": [0, 5, BLACKSMITH], "styles": [], "goals": [goal]}
+    return gear_goals.GearGoals.from_data({"careers": [career], "pieces": [piece], "penalty": []})
+
+
 @pytest.fixture(autouse=True)
 def known(monkeypatch: pytest.MonkeyPatch) -> None:
     for item_id, name in WORDS.items():
         monkeypatch.setitem(NAMES, item_id, name)
         monkeypatch.setitem(WEIGHTS, item_id, 10)
         kind = "equipment" if item_id in (MASK, KNIFE) else "usable" if item_id == HAMMER else "etc"
+        kind = "card" if item_id == CARD else kind
         monkeypatch.setitem(CATEGORIES, item_id, kind)
     monkeypatch.setitem(PLACES, MASK, 512)
     monkeypatch.setitem(PLACES, KNIFE, 2)
@@ -281,3 +298,37 @@ async def test_without_a_list_no_second_hammer_is_paid_for(tmp_path: Path, monke
     await run.until(lambda: run.world.now_ms > 900_000, 20_000)
     used = [args for kind, args in run.world.done if kind is ActionKind.USE_ITEM and args["item_id"] == HAMMER]
     assert len(used) == 1 and not run.world.has(HAMMER)
+
+
+def armed(world: SmithWorld) -> None:
+    world.bag.append(replace(new_item(90, KNIFE, 1), equipped=True, worn_in=2, slots=1, identified=True))
+
+
+def called_off(run: Run) -> int:
+    """A reason stays the same for as long as nothing else is done."""
+    return len([reason for reason in run.reasons if reason == "任務告一段落，換回平常的設定"])
+
+
+async def test_a_hunt_for_a_card_is_not_called_off_by_its_own_settings(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """Seen live on 2026-12-31: a ranger of 145 stood in Prontera for ever. What the settings of the hunt say to keep
+    of the card was taken for the player's word that it is to be left alone. So there was nothing to hunt for, the usual
+    settings came back, and with them the wish for the card: twice a second."""
+    monkeypatch.setattr(gear_goals, "read", lambda presets: knife_with_a_card())
+    run = Run(tmp_path, {}, armed)
+    await run.until(lambda: run.world.now_ms > 60_000)
+    assert not called_off(run)
+    assert WORDS[CARD] in run.controller.view().profile_text
+
+
+async def test_what_is_wanted_and_not_wanted_by_turns_is_left_alone(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """Whatever the two are that do not agree. Here it is the mistake above, made once more."""
+    monkeypatch.setattr(gear_goals, "read", lambda presets: knife_with_a_card())
+    monkeypatch.setattr(wishes, "_is_of_the_errand", lambda s, ref: False)
+    run = Run(tmp_path, {}, armed)
+    await run.until(lambda: run.world.now_ms > 90_000)
+    assert called_off(run) == CHANGES
+    assert WORDS[CARD] not in run.controller.view().profile_text and run.world.me.map != TOWN

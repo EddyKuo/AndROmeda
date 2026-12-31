@@ -6,10 +6,10 @@ from __future__ import annotations
 
 from collections.abc import Sequence
 
+from ro_agent.behavior import claims
 from ro_agent.behavior.groups import word_for
-from ro_agent.behavior.job_quest import progress
 from ro_agent.behavior.situation import Halt, Hold, Outcome, Situation
-from ro_agent.behavior.town import counter, departure, goods, stock, talk, travel
+from ro_agent.behavior.town import counter, departure, goods, talk, travel
 from ro_agent.behavior.town.places import Place
 from ro_agent.config.routes import STRANDED
 from ro_agent.engine.types import ActionKind, BagItem, ShopState, Unit
@@ -94,11 +94,10 @@ def _goods(s: Situation) -> list[BagItem]:
     """The game lets nobody sell a card for us. What is not named anywhere goes too, unless the player keeps all that:
     nothing else makes the fare."""
     items, names = s.profile.settings.items, s.profile.names
-    needed = progress.needed_later(s) | progress.keeps(s)
-    carried = {item_id for item_id, _, _ in goods.supplies(s)}
+    claimed, carried = claims.of(s), {item_id for item_id, _, _ in goods.supplies(s)}
 
     def is_kept(item: BagItem) -> bool:
-        if item.item_id in needed or stock.is_wanted(s, item.item_id):
+        if item.item_id in claimed:
             return True
         if is_any(names, "item", items.sell_whitelist, item.item_id) is True:
             return False

@@ -362,9 +362,24 @@ public static class ClassicGapSkills
         }
     }
 
+    // Ported from rathena src/map/skill.cpp:8613-8619, src/map/party.cpp:228-266, 1122-1141 (commit 1c33058), GPL-3.0
+    /// <summary>party_skill_check for the second and the third: a member of this job is in the party and in the game, on
+    /// whatever map. ``job`` with JobDb.SecondMask: babies and the later jobs of a Super Novice count too, but a Star
+    /// Gladiator is no Taekwon any more.</summary>
+    private static bool InCompanyOf(MapInstance map, Player sd, int skillId, string job)
+    {
+        var jobs = map.Data!.Jobs;
+        if (map.World?.Social.Parties.Of(sd) is { } party
+            && party.OnlinePlayers.Any(m => jobs.Get(m.Character.Class) is { } j && jobs.IsJob(j.MapId, Data.JobDb.SecondMask, job))) return true;
+        UnitSkill.Fail(sd, skillId);
+        return false;
+    }
+
     /// <summary>AM_TWILIGHT2 (twilightalchemy2.cpp): 200 Slim White Potions.</summary>
     public sealed class TwilightAlchemy2() : SkillImpl(SkillIds.AM_TWILIGHT2)
     {
+        public override bool CheckCastBegin(MapInstance map, Player p, int lv) => InCompanyOf(map, p, SkillId, "SUPER_NOVICE");
+
         public override void CastEndNoDamageId(MapInstance map, Unit src, Unit target, int lv, long tick, int flag)
         {
             if (src is not Player sd) return;
@@ -377,6 +392,8 @@ public static class ClassicGapSkills
     /// three can be made and 200 Empty Bottles are held.</summary>
     public sealed class TwilightAlchemy3() : SkillImpl(SkillIds.AM_TWILIGHT3)
     {
+        public override bool CheckCastBegin(MapInstance map, Player p, int lv) => InCompanyOf(map, p, SkillId, "TAEKWON");
+
         public override void CastEndNoDamageId(MapInstance map, Unit src, Unit target, int lv, long tick, int flag)
         {
             if (src is not Player sd) return;

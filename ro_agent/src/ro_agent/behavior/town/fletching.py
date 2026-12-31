@@ -3,6 +3,7 @@ picked (266 §15). One piece is used up each time. In town before arrows are bou
 
 from __future__ import annotations
 
+from ro_agent.behavior import shafts
 from ro_agent.behavior.memory import CASTS
 from ro_agent.behavior.situation import Halt, Hold, Outcome, Situation
 from ro_agent.behavior.town import arrows, goods, identify, worktable
@@ -37,7 +38,7 @@ def in_the_field(s: Situation) -> Outcome:
     live: 1,000 plain arrows were in the bag as well, and the last wind arrows were shot with seven cat's eyes there."""
     if s.config.lock_map.attack_mode == "none" or s.memory.town.trip is not None or not due(s):
         return None
-    ours = arrows.shot(s)
+    ours = shafts.arrows(s)
     loose = sum(count(s.frame.bag, item_id) for item_id in ours)
     makes = goods.arrow_plan(s).makes
     low = s.profile.settings.items.craft_arrows.below

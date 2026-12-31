@@ -182,6 +182,7 @@ rathena `db/re/item_db_usable.yml`、`item_db_equip.yml`、`item_db_etc.yml` 共
 - 結婚：rathena 有 ZC_COUPLENAME（`clif_callpartner`）、`clif_wedding_effect`（ZC_CONGRATULATION）、`clif_divorced`（ZC_DIVORCE）。ZC_REQ_COUPLE 的 `clif_marriage_proposal` 整段註解掉，所以不會送。外觀上是婚紗職業 22（JOB_WEDDING），這個職業沒有名稱（見上）。
 - 收養：rathena 有 ZC_REQ_BABY（0x1f6，`clif_Adopt_request`）、CZ_REQ_JOIN_BABY（`clif_parse_Adopt_request`）、CZ_JOIN_BABY 回覆（`clif_parse_Adopt_reply`）和 ZC_BABYMSG（`clif_Adopt_reply`）。收養後角色變成養子職業，縮小已經處理。
 - fx-family 補上了這些封包（`ro_client/src/windows/family_data.cpp`）：求婚與收養邀請框、玩家選單的「邀請領養」、婚禮音效、離婚與收養失敗訊息。2026-12-06 用 tester／tester2 實機測過結婚、WE_CALLPARTNER、收養請求（收到 70 級限制訊息）和離婚。ZC_REQ_BABY 要三個角色才收得到，只做了單元測試。詳見 fx-family.md（未公開） §2–§3。
+- 婚戒刻字：rathena 沒有 NPC，ro_server 照 twRO 的位置加了一位，client 會顯示「配偶名字＋婚戒名稱」（2026-12-30，[53e](../../5-research/53-server/53e-names-on-items.md)）。
 
 ## 4. 其他機制
 

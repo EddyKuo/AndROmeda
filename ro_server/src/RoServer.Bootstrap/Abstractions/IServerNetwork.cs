@@ -21,6 +21,12 @@ public interface IServerNetwork
     /// </summary>
     Task<int> SaveAllAsync(bool waitForTrades = false);
 
+    /// <summary>
+    /// Waits for what the network layer still writes: the characters that are leaving (SaveAllAsync skips them, they are on
+    /// no map any more), the background saves, the bans asked for. Returns the logout saves lost since the start (R9-3).
+    /// </summary>
+    Task<long> FlushAsync();
+
     /// <summary>The map server as MCP inject_packet sees it.</summary>
     IPacketInjector Injector { get; }
 }

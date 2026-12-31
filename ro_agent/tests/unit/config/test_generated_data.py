@@ -75,6 +75,22 @@ def test_what_is_stale_is_told(stamps: ModuleType, tmp_path: Path) -> None:
     }
 
 
+def test_who_imports_a_table_is_stale_when_its_numbers_change(stamps: ModuleType, tmp_path: Path) -> None:
+    """The module that names the columns stays the same: the numbers are in the JSON beside it."""
+    module, numbers = "rules/gear_table.py", "rules/tables/gear.json"
+    (tmp_path / "rules/tables").mkdir(parents=True)
+    (tmp_path / module).write_bytes(b"GEAR = 1\n")
+    (tmp_path / numbers).write_bytes(b"[1]\n")
+    sources = {name: stamps.digest((tmp_path / name).read_bytes()) for name in (module, numbers)}
+    note = {"rathena": "abc", "folders": [], "from": sources, "made": {}}
+    assert stamps.stale({"build_x.py": note}, tmp_path) == {}
+    # Noted when the module still held the numbers itself.
+    older = {**note, "from": {module: sources[module]}}
+    assert stamps.stale({"build_x.py": older}, tmp_path) == {"build_x.py": [f"{numbers} is new"]}
+    (tmp_path / numbers).write_bytes(b"[2]\n")
+    assert stamps.stale({"build_x.py": note}, tmp_path) == {"build_x.py": [f"{numbers} is changed"]}
+
+
 def test_estimates_may_be_older_than_their_sources_but_not_changed_by_hand(stamps: ModuleType) -> None:
     late = next(iter(stamps.LATER))
     by_hand = f"presets/x.json {stamps.BY_HAND}"

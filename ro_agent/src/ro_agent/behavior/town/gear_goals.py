@@ -141,6 +141,9 @@ def _waiting(s: Situation, goal: Goal) -> Plan | None:
     best, no = Plan(goal, lack=lack), ""
     for way in s.profile.gear_goals.ores.get(lack.ore, ()):
         item, each = way.gives or (lack.ore, 1)
+        if {item, lack.ore} & ores.locked(s):
+            # It would lie on the locked heap (ores.why_missing says so).
+            continue
         missing = lack.count * each - (lack.rough.get(item, 0) if item != lack.ore else 0)
         one, why = _hours(s, goal, way)
         # Of the hours for one, those of the way there count once.
@@ -403,9 +406,10 @@ def wanted_refine(s: Situation, item: BagItem) -> int:
 
 
 def wanted_cards(s: Situation, item: BagItem) -> tuple[int, ...]:
-    """The cards that are still missing in it, as far as it has room for them."""
+    """The cards that are still missing in it, as far as it has room for them. None for what somebody has put more into:
+    so nobody hunts for them either."""
     goal = _goal_of(s, item)
-    if goal is None:
+    if goal is None or outfit.is_made_over(s, item):
         return ()
     inside = [card for card in item.cards or () if card]
     missing = []
@@ -418,11 +422,13 @@ def wanted_cards(s: Situation, item: BagItem) -> tuple[int, ...]:
 
 
 def _is_left_alone(s: Situation, card: int) -> bool:
-    """The player has said something else about this card. It would never come out again."""
+    """The player has said something else about this card. It would never come out again. What the hunt for it says is
+    not his word: seen live, a ranger wanted the card, took the settings for its hunt, read there that it is spoken for,
+    gave them back and wanted it again, twice a second, and never left Prontera."""
     rule, names = s.profile.settings.items.cards, s.profile.names
     if is_any(names, "item", rule.never, card) is True:
         return True
-    return wishes.is_named(s, card) and is_any(names, "item", rule.prefer, card) is not True
+    return wishes.is_named(s, card, errand=False) and is_any(names, "item", rule.prefer, card) is not True
 
 
 def _goal_of(s: Situation, item: BagItem) -> Goal | None:

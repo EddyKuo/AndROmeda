@@ -12,6 +12,8 @@ PHARMACY, LEARNING, OVERCHARGE = 228, 227, 38
 GUIDE, BOWL, BOTTLE = 7144, 7134, 1093
 GUIDE_ZENY, BOWL_ZENY, BOTTLE_ZENY = 100_000, 8, 10
 YELLOW, WHITE, BLUE = 503, 504, 505
+# 雪勒結晶, beside the herb in a blue one.
+SCELL = 911
 # What a potion weighs. The things that it is made of weigh 80 to 100.
 WEIGHT = 150
 
@@ -25,7 +27,7 @@ class Brew:
     bonus: int
 
 
-BREWS = (Brew(BLUE, (510, 911), 0), Brew(WHITE, (509,), 2_505), Brew(YELLOW, (508,), 2_505))
+BREWS = (Brew(BLUE, (510, SCELL), 0), Brew(WHITE, (509,), 2_505), Brew(YELLOW, (508,), 2_505))
 MAKES = frozenset(brew.makes for brew in BREWS)
 HERBS = frozenset(herb for brew in BREWS for herb in brew.herbs)
 TOOLS = frozenset({GUIDE, BOWL, BOTTLE})

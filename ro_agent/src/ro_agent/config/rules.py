@@ -6,6 +6,7 @@ import re
 from collections.abc import Mapping, Sequence
 from difflib import get_close_matches
 
+from ro_agent.config.denied import keeps_out_of_storage
 from ro_agent.config.job_quests import SEXES, ByHand, JobQuest, is_automatic
 from ro_agent.config.models import Conditions, JobChange
 from ro_agent.config.plan_name import plan_of
@@ -30,6 +31,10 @@ def cross_check(
     checks = _Checks(profile, by_hand or {})
     checks.run()
     return checks.problems, checks.warnings
+
+
+# Where the settings come from that nobody has written.
+SHIPPED = "presets/"
 
 
 class _Checks:
@@ -101,6 +106,7 @@ class _Checks:
         if 0 < len(config.lock_map.polygon) < 3:
             self.bad("多邊形至少要三個座標", "config", "lock_map", "polygon")
         self.waypoints()
+        self.script()
         lists: dict[str, Sequence[Conditions]] = {
             "buffs": config.buffs,
             "status_cure_skills": config.status_cure_skills,
@@ -130,6 +136,19 @@ class _Checks:
             self.warn(text, "config", "party", "members")
         if party.place is None and not config.town_service.enabled:
             self.warn("回城整補關著，隊伍沒有集合的地方，補給時也不會一起回城", "config", "party")
+
+    def script(self) -> None:
+        """``route`` finds the script of the job, ``lock_map`` does not: then the one of the settings that come with the
+        program is left, and that is an archer's."""
+        place, script = (self.profile.where("config", *path) for path in (("lock_map", "map"), ("includes",)))
+        if self.profile.training is not None or place is None or script is None:
+            return
+        if script.file.startswith(SHIPPED) and not place.file.startswith(SHIPPED):
+            text = (
+                "只寫了練功地圖（lock_map），沒有寫打法檔（includes），會用弓箭手的打法，沒有箭就停住。"
+                "別的職業請寫上自己職業的打法檔，或改用練功路線（route），打法會照職業挑"
+            )
+            self.warn(text, "config", "lock_map", "map")
 
     def waypoints(self) -> None:
         config = self.profile.settings.config
@@ -196,6 +215,12 @@ class _Checks:
             # The game's question says so too, but there is none when the player has allowed everything beforehand.
             names = "、".join(change.to for change in by_itself)
             self.warn(f"會自動轉職成{names}，轉了不能復原", "config", "job_change")
+        quests = [self.profile.job_quests.get(change.to) for change in changes]
+        bare = [quest.name for quest in quests if quest is not None and any(step.bare for step in quest.steps)]
+        if bare and (why := keeps_out_of_storage(self.profile)):
+            # Heard only in front of the one who wants to see an empty bag, it was hours too late.
+            text = f"{'、'.join(bare)}的任務要空手才能說話，但{why}，到時候會停下來，等你自己把東西脫下來存好"
+            self.warn(text, "config", "town_service", "auto_storage")
         seen: set[str] = set()
         # They are told of once, and not after days: it goes as far as it can and trains on there.
         later: list[int] = []

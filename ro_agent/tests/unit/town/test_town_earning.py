@@ -131,12 +131,43 @@ def test_a_ground_that_others_hunt_empty_is_left_for_the_next_best(in_the_cave: 
     assert earning.is_empty(in_the_cave, CAVE.name)
     chosen = routes._earner(in_the_cave, STAGES, 99)
     assert chosen is not None and chosen.map == "pay_fild02"
-    in_the_cave.now += earning.REST_MS
+    in_the_cave.now += 30 * 60_000
     assert routes._earner(in_the_cave, STAGES, 99) == CAVE
 
 
 def test_a_little_less_than_reckoned_is_no_reason_to_go(in_the_cave: Any) -> None:
     hunts(in_the_cave, 20, 5)
+    assert not earning.is_empty(in_the_cave, CAVE.name)
+
+
+@pytest.mark.parametrize(
+    ("own", "minutes", "kills_a_minute", "left"),
+    [
+        # Ten a minute are reckoned. Without a word of the player: after four minutes, below three a minute.
+        ({}, 3.9, 0, False),
+        ({}, 4.1, 2.9, True),
+        ({}, 4.1, 3.1, False),
+        ({"watch_min": 1}, 1.1, 2.9, True),
+        ({"watch_min": 10}, 9.5, 0, False),
+        ({"few_kills_pct": 60}, 4.1, 5, True),
+        # Never for the kills.
+        ({"few_kills_pct": 0}, 20, 0, False),
+    ],
+)
+def test_the_player_says_when_a_ground_is_empty(
+    in_the_cave: Any, own: dict[str, int], minutes: float, kills_a_minute: float, left: bool
+) -> None:
+    in_the_cave.config.when_poor = WhenPoor(**own)
+    hunts(in_the_cave, minutes, kills_a_minute)
+    assert earning.is_empty(in_the_cave, CAVE.name) is left
+
+
+def test_the_player_says_how_long_it_is_left_alone(in_the_cave: Any) -> None:
+    in_the_cave.config.when_poor = WhenPoor(empty_rest_min=5)
+    hunts(in_the_cave, 4, 0)
+    in_the_cave.now += 4 * 60_000
+    assert earning.is_empty(in_the_cave, CAVE.name)
+    in_the_cave.now += 60_000
     assert not earning.is_empty(in_the_cave, CAVE.name)
 
 

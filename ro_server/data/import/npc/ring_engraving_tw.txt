@@ -1,0 +1,60 @@
+//===== ro_server：把伴侶的名字刻在婚戒上 ============================
+//= twRO 的「證書和婚戒刻字」（Navi_Npc 27472，prt_in 285,167，4_DR_F_01），rAthena 沒有這個 NPC：227-csharp-server-prd.md「刻意不同」。
+//= 費用 30,000 Zeny、刻了之後附魔會消失、名字直接接在物品名稱前面：https://irowiki.org/wiki/Marriage_System 。
+//= 台詞是自己寫的。結婚證書不在這裡賣：rAthena 的 npc/other/marriage.txt 結婚時不收證書。
+//= 出處見 docs/5-research/53-server/53e-names-on-items.md。
+//====================================================================
+prt_in,285,167,4	script	證書和婚戒刻字#tw_engrave	4_DR_F_01,{
+	.@fee = 30000;
+	.@who$ = "[證書和婚戒刻字]";
+	.@partner = getpartnerid();
+	mes .@who$;
+	if (!.@partner) {
+		mes "我可以把伴侶的名字刻在結婚戒指上。";
+		mes "等你結了婚，帶著戒指再來找我。";
+		close;
+	}
+	.@ring = countitem(2634) ? 2634 : 2635; // Bridegroom_Ring, Bride_Ring
+	if (!countitem(.@ring)) {
+		mes "你沒有帶結婚戒指，我沒辦法刻字。";
+		close;
+	}
+	if (isequipped(.@ring)) {
+		mes "戒指戴在手上不能刻，請先脫下來。";
+		close;
+	}
+	mes "要把伴侶的名字刻在結婚戒指上嗎？";
+	mes "手續費是 ^0000FF" + callfunc("F_InsertComma", .@fee) + " Zeny^000000。";
+	mes "^FF0000戒指上的附魔會全部消失^000000，不能復原。";
+	next;
+	if (select("請幫我刻字:不用了") == 2) {
+		mes .@who$;
+		mes "想刻的時候再來找我。";
+		close;
+	}
+	mes .@who$;
+	// What was checked may have changed while the menu was open.
+	if (getpartnerid() != .@partner || !countitem(.@ring) || isequipped(.@ring)) {
+		mes "你的狀況和剛才不一樣了，請再跟我說一次。";
+		close;
+	}
+	getinventorylist;
+	for (.@i = 0; .@i < @inventorylist_count; .@i++) {
+		// CARD0_FORGE: the rings of @marry (atcommand.cpp getring).
+		if (@inventorylist_id[.@i] == .@ring && (@inventorylist_card1[.@i] == CARD0_CREATE || @inventorylist_card1[.@i] == CARD0_FORGE)
+		    && @inventorylist_card3[.@i] == (.@partner & 0xFFFF) && @inventorylist_card4[.@i] == (.@partner >> 16 & 0xFFFF)) {
+			mes "這枚戒指已經刻上你伴侶的名字了。";
+			close;
+		}
+	}
+	if (Zeny < .@fee) {
+		mes "你的 Zeny 不夠，手續費要 " + callfunc("F_InsertComma", .@fee) + " Zeny。";
+		close;
+	}
+	Zeny -= .@fee;
+	delitem .@ring, 1;
+	// As getnameditem writes it, which needs the partner online.
+	getitem2 .@ring, 1, 1, 0, 0, CARD0_CREATE, 0, .@partner & 0xFFFF, .@partner >> 16 & 0xFFFF;
+	mes "刻好了，祝你們幸福。";
+	close;
+}

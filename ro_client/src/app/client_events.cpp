@@ -389,6 +389,11 @@ void ClientApp::handle_events() {
                     break;
                 }
             }
+            // world-map-monsters: a map of the world map shows its drops.
+            if (event.button.button == SDL_BUTTON_RIGHT && pressed_top == "world_info" &&
+                game_windows.world_info.right_down(event.button.x, event.button.y)) {
+                break;
+            }
             // social: ContextMenu on a player or the hero's pet (EntityControl.js
             // onContextMenu) and on a party member (PartyFriendsCommon.js).
             if (event.button.button == SDL_BUTTON_RIGHT && online && text) {

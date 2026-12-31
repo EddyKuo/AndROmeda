@@ -61,12 +61,79 @@ plans:
 
 def test_a_plan_can_be_denied_what_is_optional_and_nothing_else(tmp_path: Path) -> None:
     asked = report(tmp_path, FULL, "甲").permissions
-    assert {need.name for need in asked if need.optional} == set(denied._WITHOUT)
+    # Shopping can be left out only where nobody goes to town for supplies.
+    assert {need.name for need in asked if need.optional} == set(denied._WITHOUT) - {"act.shop.buy"}
     for need in asked:
         if need.name not in REQUIRED:
             found = report(tmp_path, f"deny: [{need.name}]\n{FULL}", "甲")
             left = {one.name for one in needs.permissions_for(found.profile)} if found.profile else {need.name}
             assert found.ok is need.optional and (need.name in left) is not need.optional, need.name
+
+
+# Nothing else in it that puts things on or into the storage.
+JOB = """\
+plans:
+  甲:
+    mode: active
+    job_change: [{{ to: {to} }}]
+    town_service: {{ enabled: true, storage_npc: prontera 151 29, auto_storage: false, auto_repair: false }}
+    combat: {{ auto_ammo: [] }}
+    equip_rules: []
+    items: {{ gear: {{ enabled: false }}, refine: {{ enabled: false }}, cards: {{ enabled: false }} }}
+"""
+PUT_BY = {"act.storage.deposit", "act.storage.withdraw", "act.equip"}
+
+
+@pytest.mark.parametrize("to", ["轉生", "盧恩龍爵", "遊俠"])
+def test_who_must_own_nothing_for_a_job_asks_to_put_it_away(tmp_path: Path, to: str) -> None:
+    """It was asked for only once the character stood before the rebirth, and the game refused it."""
+    found = report(tmp_path, JOB.format(to=to), "甲")
+    assert found.ok, found.problems
+    needed = {need.name for need in found.permissions if not need.optional}
+    assert needed >= PUT_BY, PUT_BY - needed
+
+
+@pytest.mark.parametrize("to", ["盧恩龍爵", "轉生"])
+def test_and_who_is_denied_that_hears_it_before_the_start(tmp_path: Path, to: str) -> None:
+    found = report(tmp_path, "deny: [存入倉庫]\n" + JOB.format(to=to), "甲")
+    assert not found.ok
+    assert "deny 有「存入倉庫」" in str(found.problems[0]) and "存進倉庫" in str(found.problems[0])
+
+
+def test_who_switched_the_storage_off_hears_that_too(tmp_path: Path) -> None:
+    """It stops there and lets the player do it. ``auto_storage: false`` as it is built in says only that no trip goes
+    to the storage: who never wrote it is reborn as before."""
+    said = "轉生的任務要空手才能說話，但設定關掉了自動存領倉（auto_storage）"
+    text = JOB.format(to="轉生")
+    mine, built_in = report(tmp_path, text, "甲"), report(tmp_path, text.replace("auto_storage: false, ", ""), "甲")
+    assert mine.ok and built_in.ok
+    assert any(said in str(told) for told in mine.warnings)
+    assert not any("要空手才能說話" in str(told) for told in built_in.warnings)
+    assert built_in.profile is not None and not built_in.profile.settings.config.town_service.auto_storage
+
+
+@pytest.mark.parametrize(
+    ("more", "asks"),
+    [
+        ("route: 自動", True),
+        ("route: 自動, items: { gear: { goals: false } }", False),
+        ("lock_map: { map: prt_fild08 }", False),
+    ],
+)
+def test_gear_that_is_exchanged_for_asks_for_the_shop(tmp_path: Path, more: str, asks: bool) -> None:
+    """Also of who never goes to town to buy: the order at that counter is one of shopping (barter_buy). Not where the
+    player has named the map, for that one is not left for a piece."""
+    text = f"plans:\n  甲: {{ mode: active, town_service: {{ enabled: false }}, {more} }}\n"
+    found = report(tmp_path, text, "甲")
+    assert found.ok, found.problems
+    why = {need.name: need.reason for need in found.permissions}.get("act.shop.buy", "")
+    assert ("裝備清單" in why) is asks, why
+    # And the plan does without it.
+    denies = report(tmp_path, f"deny: [向 NPC 買東西]\n{text}", "甲")
+    assert denies.ok and "act.shop.buy" not in {need.name for need in denies.permissions}, denies.problems
+    assert any("不照清單準備裝備" in str(told) for told in denies.warnings) is asks
+    # Nor does it go for the medals that are given for it (「王宮宴會」 alone costs 50,000 Zeny).
+    assert denies.profile is not None and not denies.profile.gear_goals.careers and not denies.profile.eden_quests
 
 
 def test_the_table() -> None:

@@ -25,6 +25,7 @@
 | [53b-refine-card-barter-server.md](53b-refine-card-barter-server.md) | 精煉視窗、插卡、以物易物的伺服器規則：什麼請求會被默默丟掉、結果怎麼回、哪些 NPC 開視窗、哪裡換礦石 |
 | [53c-acolyte-line-facts.md](53c-acolyte-line-facts.md) | 服事系的伺服器規則：暗之障壁擋幾下、轉生術的成功率、一轉免費重置的 NPC、`gef_d01_i` 的守門人 |
 | [53d-town-quest-facts.md](53d-town-quest-facts.md) | 任務腳本常踩到的規則：隱形 NPC 的 `OnTouch`、對話到一半被帶走、`isbegin_quest` 的三種數字、`TimeLimit: 4h` 是幾點 |
+| [53e-names-on-items.md](53e-names-on-items.md) | 玩家自己做得出來的東西、哪些會帶玩家的名字、婚戒刻字 |
 | [56-eden-quests/](../56-eden-quests/README.md) | 伊甸園的全部任務，九份：入會和教學、裝備課程、11–99 級看板、100–140 級每日任務、官方差別和玩家建議 |
 
 ## 一頁結論

@@ -5,7 +5,7 @@ from __future__ import annotations
 from dataclasses import dataclass, replace
 from pathlib import Path
 
-from course_world import CourseWorld, Run
+from course_world import PLAN, CourseWorld, Run
 
 from ro_agent.engine.types import Cell
 from ro_agent.sources.mock_town import CATEGORIES, PLACES
@@ -56,8 +56,14 @@ def book(folder: Path) -> CharacterFiles:
 
 
 def run(
-    folder: Path, change: object = None, keep: CharacterFiles | None = None, world: type[CourseWorld] = Juno
+    folder: Path,
+    change: object = None,
+    keep: CharacterFiles | None = None,
+    world: type[CourseWorld] = Juno,
+    besides: str = "",
 ) -> Run:
+    """``besides``: one more line for the plan."""
     for item_id, place in GIFTS.items():
         CATEGORIES[item_id], PLACES[item_id] = "equipment", place
-    return Run(folder, "rebirth", 0, change, world=world, book=keep)  # type: ignore[arg-type]
+    plan = f"{PLAN}{besides}\n"
+    return Run(folder, "rebirth", 0, change, plan=plan, world=world, book=keep)  # type: ignore[arg-type]

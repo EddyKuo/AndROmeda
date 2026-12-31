@@ -4,11 +4,13 @@ from __future__ import annotations
 
 from ro_agent.behavior import boosts, close_up, combat, setbacks, thrift
 from ro_agent.behavior.escape import fly_off, get_away
+from ro_agent.behavior.job_quest import progress
 from ro_agent.behavior.memory import CASTS, HIT_MEMORY_MS
 from ro_agent.behavior.monsters import Assessed
 from ro_agent.behavior.movement import is_retreat_clear, leave, on_the_way, out_of_sight, stand_up
 from ro_agent.behavior.situation import Halt, Hold, Outcome, Situation
 from ro_agent.behavior.town import areas, departure, food, goods, potions
+from ro_agent.behavior.town.state import count
 from ro_agent.config.models import RecoveryItem
 from ro_agent.config.routes import MONEY
 from ro_agent.config.values import Amount
@@ -50,6 +52,13 @@ Line = list[tuple[int, RecoveryItem]]
 def is_critical(s: Situation) -> bool:
     """Any danger is taken as deadly then (263 §7)."""
     return s.config.teleport_auto.critical_below.above(s.me.hp, s.me.max_hp) is False
+
+
+def _heals_anyway(s: Situation) -> bool:
+    """So near to death nothing is kept for later (``teleport_auto.heal_anyway_below``)."""
+    auto = s.config.teleport_auto
+    limit = auto.critical_below if auto.heal_anyway_below is None else auto.heal_anyway_below
+    return limit.above(s.me.hp, s.me.max_hp) is False
 
 
 def flee(s: Situation) -> Outcome:
@@ -125,7 +134,7 @@ def _heal_on_the_road(s: Situation) -> Outcome:
     lately = s.now - max((at for what, at in s.memory.last_used.items() if what.startswith("skill:")), default=-HEAL_MS)
     if s.on_us and lately < HEAL_MS and s.waiting(*CASTS) is None:
         return None
-    return own_heal(s)[0]
+    return own_heal(s, urgent=bool(s.on_us))[0]
 
 
 def _deadly_blow(s: Situation) -> tuple[str, SourceRef | None] | None:
@@ -246,9 +255,8 @@ def use_recovery_item(s: Situation) -> Outcome:
         if keeps_up(rule) or (eaten and not rule.mine):
             continue
         quest = s.memory.quest
-        if id_of(s.profile.names, "item", rule.item) == SYRUP and (
-            quest.foe is not None or quest.saves_for is not None
-        ):
+        is_syrup = id_of(s.profile.names, "item", rule.item) == SYRUP
+        if is_syrup and (quest.foe is not None or quest.saves_for is not None):
             # Seen live: one of 7,000 Zeny drunk among the otters that were to bring the money for more of them.
             boosts = s.profile.settings.items.boosts
             if not s.foe_is_here and not (s.all_sp and _in_stock(s, SYRUP) > boosts.foe_syrups):
@@ -258,6 +266,8 @@ def use_recovery_item(s: Situation) -> Outcome:
             # It works once in ten seconds: who waits until the SP are gone strikes plain blows for most of the fight.
             rule = rule.model_copy(update={"sp_below": boosts.foe_sp_below if s.foe_is_here else SPENT_SP})
             line = [(line[0][0], rule), *line[1:]]
+        elif is_syrup and _keeps_for_a_fight(s, rule, line[0][0]):
+            continue
         elif (sooner := _sooner_for_a_foe(s, rule)) is not None:
             line = [(line[0][0], rule.model_copy(update={"hp_below": sooner})), *line[1:]]
         elif (above := thrift.sooner(s, rule, line[0][0])) is not None:
@@ -268,6 +278,18 @@ def use_recovery_item(s: Situation) -> Outcome:
     if meal is not None and meal.bite is None:
         s.hp_item_soon = s.hp_item_soon or meal.hp
     return None if meal is None else meal.bite
+
+
+def _keeps_for_a_fight(s: Situation, rule: RecoveryItem, index: int) -> bool:
+    """A syrup for SP costs 7,000 Zeny. Who can strike on by hand walks and flies about without SP just as well."""
+    if food.lives_on_sp(s) or s.target is not None or s.on_us:
+        return False
+    path = ("config", "recovery_items", index)
+    if rule.mine or rule.sp_below is None or not thrift.is_built_in(s, *path):
+        return False
+    if rule.sp_below.above(s.me.sp, s.me.max_sp) is False:
+        s.skip(s.label("item", rule.item), "打怪時才喝", s.profile.where(*path))
+    return True
 
 
 def _sooner_for_a_foe(s: Situation, rule: RecoveryItem) -> Amount | None:
@@ -456,8 +478,8 @@ def _take(
     s: Situation, rule: RecoveryItem, item_id: int, label: str, source: SourceRef | None, gone: str = ""
 ) -> Intent | None:
     """``gone``: what stands before it in its line and is not in the bag."""
-    if potions.saved(s, item_id):
-        s.skip(label, "任務、做藥水或賣錢要用，不喝", source)
+    if potions.saved(s, item_id) or _is_for_the_quest(s, item_id):
+        s.skip(label, "任務、收集目標、做藥水或賣錢要用，不喝", source)
         return None
     stacks = [b for b in s.frame.bag if b.item_id == item_id and b.amount > 0]
     left = _in_stock(s, item_id)
@@ -504,7 +526,12 @@ def _in_stock(s: Situation, item_id: int) -> int:
     """To drink. Seen live: an archer stood in town for a minute, waiting to eat the herbs of its next job."""
     if potions.saved(s, item_id):
         return 0
-    return s.memory.reservations.available(s.frame, item_key(item_id)) or 0
+    there = s.memory.reservations.available(s.frame, item_key(item_id)) or 0
+    return max(0, there - progress.asked_for(s, item_id))
+
+
+def _is_for_the_quest(s: Situation, item_id: int) -> bool:
+    return 0 < count(s.frame.bag, item_id) <= progress.asked_for(s, item_id)
 
 
 def _item_label(s: Situation, ticket: Ticket) -> str:
@@ -528,7 +555,11 @@ def low_hp(s: Situation) -> Outcome:
     now = f"HP {percent(s.me.hp, s.me.max_hp)}"
     auto = s.config.teleport_auto
     if (blow := _deadly_blow(s) or _low_and_attacked(s)) is not None:
-        return get_away(s, "danger", *blow, fly=True)
+        out = fly_off(s, *blow)
+        if out is None and _heals_anyway(s):
+            # No way to fly: a heal comes before the next blow of ours, and before a walk with them at our heels.
+            out, _ = _heal_first(s)
+        return leave(s, "danger", blow[0]) if out is None else out
     low = _is_low(s)
     sit = s.config.sit_auto
     if (
@@ -538,12 +569,10 @@ def low_hp(s: Situation) -> Outcome:
         and ("hp" in s.memory.resting or sit.hp_enter.below(s.me.hp, s.me.max_hp))
     ):
         return None
-    if low or s.used_up or is_critical(s):
-        heal, can_heal = own_heal(s)
+    if low or s.used_up or is_critical(s) or _heals_anyway(s):
+        heal, can_heal = _heal_first(s)
         if heal is not None or can_heal:
-            # Seen live: resting for SP, and a healing skill refused every two seconds, for nobody casts while sitting.
-            up = isinstance(heal, Intent) and s.me.sitting is True
-            return stand_up(s, "要施放補血技能", Priority.RECOVERY) if up else heal
+            return heal
     if s.waits is not None and s.safe:
         # With nothing at us the rest has time until the steps in between have been asked.
         return None
@@ -575,10 +604,25 @@ def _well_enough(s: Situation) -> bool:
     return sit.instead_of_items or (setbacks.goes_on(s) and sit.hp_enter.below(s.me.hp, s.me.max_hp) is False)
 
 
-def own_heal(s: Situation) -> tuple[Outcome, bool]:
-    """The healing skill among the buffs: cast now, and whether it is there at all to live on without potions."""
-    able = False
+def _heal_first(s: Situation) -> tuple[Outcome, bool]:
+    """``own_heal`` with no potion to be had, on our feet."""
+    heal, can_heal = own_heal(s, urgent=True)
+    if isinstance(heal, Intent) and s.me.sitting is True:
+        # Seen live: resting for SP, and a healing skill refused every two seconds, for nobody casts while sitting.
+        return stand_up(s, "要施放補血技能", Priority.RECOVERY), can_heal
+    return heal, can_heal
+
+
+def own_heal(s: Situation, *, urgent: bool = False) -> tuple[Outcome, bool]:
+    """The healing skill among the buffs: cast now, and whether it is there at all to live on without potions.
+
+    ``urgent``: no potion helps now. Close to death (``heal_anyway_below``) the settings then keep back no SP and do not
+    wait until nobody is beside us. That is for the hunt: a priest who saves 30 % of the SP for Holy Light would fall
+    with six heals left."""
+    able, anyway = False, urgent and _heals_anyway(s)
     for index, rule in s.heals:
+        if anyway:
+            rule = rule.model_copy(update={"sp_above": None, "min_sp_after": None, "only_when_safe": False})
         if s.waiting(*CASTS) is not None:
             return Hold("等待施法的結果"), True
         out = _shelter(s, index) or combat.try_rule(s, ("config", "buffs", index), rule, Priority.RECOVERY)
@@ -607,7 +651,9 @@ def _shelter(s: Situation, above: int) -> Outcome:
 def heal_in_a_trial(s: Situation) -> Intent | None:
     """Between two potions, where nothing but the trial has a turn. Seen live: a high priest with 2,200 SP struck a
     nightmare with Heal down to 2% and fell, for not one of them went to herself."""
-    heal, _ = own_heal(s) if s.me.casting is False and s.me.sitting is not True else (None, False)
+    if s.me.casting is not False or s.me.sitting is True:
+        return None
+    heal, _ = own_heal(s, urgent=True)
     return heal if isinstance(heal, Intent) else None
 
 

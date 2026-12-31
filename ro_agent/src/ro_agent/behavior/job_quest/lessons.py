@@ -8,38 +8,18 @@ on, ``job_quests.learn_skills`` the others.
 
 from __future__ import annotations
 
-from collections.abc import Mapping
-
-from ro_agent.behavior.job_quest import offers
+from ro_agent.behavior.job_quest import offers, untaught
 from ro_agent.behavior.job_quest.state import Lesson
 from ro_agent.behavior.situation import Situation
-from ro_agent.behavior.town import arrows, goods, next_job
-from ro_agent.config.job_quests import CRAFTING, JobQuest
+from ro_agent.behavior.town import goods
+from ro_agent.config.job_quests import JobQuest
 from ro_agent.config.plan_name import PlanName
 from ro_agent.rules import job_tree
-from ro_agent.rules.job_tree import REBIRTH
 
 MINUTE = 60_000
 AGAIN_MS = 6 * 60 * MINUTE
 # Frames farther apart than this are a pause.
 PAUSE_MS = 5_000
-
-
-def missing(s: Situation) -> JobQuest | None:
-    """The one whose skill is for us, whether or not it can be learned now."""
-    known = s.profile.skill_quests
-    if not known or not s.frame.skills or "skills" in s.frame.unread or s.memory is None:
-        return None
-    learned = {skill.skill_id for skill in s.frame.skills if skill.level > 0}
-    return next((q for q in known.values() if q.skill not in learned and _is_for(s, q)), None)
-
-
-def reserve(s: Situation) -> Mapping[int, int]:
-    """What it asks for, and how much of that stays in the bag from now on. What only a shop has is bought in time."""
-    quest = missing(s)
-    if quest is None or not _is_of_use(s, quest) or _comes_for_nothing(s, quest):
-        return {}
-    return {item.item: item.count for step in quest.steps for item in step.items if item.places}
 
 
 def find(s: Situation) -> JobQuest | None:
@@ -62,21 +42,12 @@ def _leave(s: Situation, lesson: Lesson, name: str) -> None:
     lesson.name = ""
 
 
-def _is_for(s: Situation, quest: JobQuest) -> bool:
-    return any(quest.before & job.every for job in job_tree.line_of(s.me.job_id))
-
-
-def _is_of_use(s: Situation, quest: JobQuest) -> bool:
-    """Arrow Crafting only for who shoots."""
-    return quest.skill != CRAFTING or bool(arrows.shot(s))
-
-
 def _find(s: Situation, lesson: Lesson, gone: int) -> str:
-    quest = missing(s)
+    quest = untaught.missing(s)
     if (
         quest is None
         or lesson.rests.why_not(quest.name, s.now)
-        or not _is_of_use(s, quest)
+        or not untaught.is_of_use(s, quest)
         or not _may_be_taught(s, quest)
     ):
         lesson.name = ""
@@ -115,7 +86,7 @@ def _is_free(s: Situation) -> bool:
 
 def _has_all(s: Situation) -> bool:
     """In the bag, or in the storage as it was when it was last open."""
-    return all(_has(s, i, n) for i, n in reserve(s).items())
+    return all(_has(s, i, n) for i, n in untaught.reserve(s).items())
 
 
 def _has(s: Situation, item_id: int, count: int) -> bool:
@@ -134,12 +105,4 @@ def _may_be_taught(s: Situation, quest: JobQuest) -> bool:
         return False
     if job.tier == job_tree.FIRST and (s.me.job_level or 0) < quest.job_level:
         return False
-    return not _comes_for_nothing(s, quest)
-
-
-def _comes_for_nothing(s: Situation, quest: JobQuest) -> bool:
-    """Whoever is born anew learns Arrow Crafting for nothing on becoming a high archer (npc/re/jobs/1-1/archer.txt):
-    from some Base on it is no longer worth the way before the rebirth."""
-    if (s.me.base_level or 0) < (quest.until or s.config.job_quests.skill_until_level):
-        return False
-    return any(entry.to == REBIRTH for entry in next_job.to_come(s))
+    return not untaught.comes_for_nothing(s, quest)

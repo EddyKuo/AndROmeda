@@ -7,7 +7,7 @@ from collections.abc import Container
 
 from ro_agent.behavior.memory import CASTS, WINGS, Memory, is_flight
 from ro_agent.behavior.monsters import on_lock_map
-from ro_agent.behavior.movement import MAX_FAILURES, leave, stand_up
+from ro_agent.behavior.movement import MAX_FAILURES, leave, on_the_way, stand_up
 from ro_agent.behavior.situation import Hold, Outcome, Situation
 from ro_agent.engine.ports import PlanContext
 from ro_agent.engine.types import ActionKind, Intent, Priority, SourceRef
@@ -183,7 +183,8 @@ def on_to_the_foe(s: Situation) -> Outcome:
     if s.memory.no_flights():
         return None
     why = "要找的不在這裡，別的怪不理"
-    return _by_wing(s, why, s.where("teleport_search", "enabled"), Priority.MOVE, s.wings_kept)
+    out = _by_wing(s, why, s.where("teleport_search", "enabled"), Priority.MOVE, s.wings_kept)
+    return stand_up(s, f"{why}，先起身才能用翅膀", Priority.MOVE) if out is not None and s.me.sitting else out
 
 
 def from_the_crowd_around_the_foe(s: Situation) -> Outcome:
@@ -207,7 +208,10 @@ def from_the_crowd_around_the_foe(s: Situation) -> Outcome:
     if s.flying:
         return Hold("等待瞬間移動的結果：找怪", yields=True)
     why = f"旁邊還有 {len(others)} 隻，先飛走，等等再回來打牠"
-    return _by_wing(s, why, s.where("teleport_search", "enabled"), Priority.DANGER, s.wings_kept)
+    out = _by_wing(s, why, s.where("teleport_search", "enabled"), Priority.DANGER, s.wings_kept)
+    if out is not None and s.me.sitting:
+        return on_the_way(stand_up(s, f"{why}，先起身才能用翅膀", Priority.DANGER))
+    return out
 
 
 def _by_skill(s: Situation, why: str, source: SourceRef | None, priority: Priority = Priority.DANGER) -> Intent | None:

@@ -51,6 +51,7 @@ std::optional<item_tooltip::Source> GameWindows::item_at(std::string_view key, f
     if (key == "mail_refine") return mail_refine.item_at(x, y);
     if (key == "equip_misc") return equip_misc.item_at(x, y);
     if (key == "partials") return partials.item_at(x, y);
+    if (key == "world_info") return world_info.item_at(x, y);
     return std::nullopt;
 }
 

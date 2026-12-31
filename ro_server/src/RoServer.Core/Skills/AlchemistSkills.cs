@@ -11,7 +11,8 @@
 // AM_LEARNINGPOTION (potion heal and Pharmacy rates).
 // AM_BERSERKPITCHER (aidberserkpotion.cpp, the AidPotion class with the target's equip level check).
 // AM_CANNIBALIZE / AM_SPHEREMINE (summonflora.cpp, summonmarinesphere.cpp; masters and slave AI in Units/MobSummons.cs).
-// Left out: AM_TWILIGHT1-3 (many potions in one go), SC_WATER_INSIGNIA / SC_CRITICALWOUND / SC_DEATHHURT / SC_NORECOVER_STATE on the potion
+// AM_TWILIGHT1-3 (many potions in one go): Skills/ClassicGapSkills.cs.
+// Left out: SC_WATER_INSIGNIA / SC_CRITICALWOUND / SC_DEATHHURT / SC_NORECOVER_STATE on the potion
 // target, item group heal rates of the thrower, healing a homunculus with Aid Potion (Companion HP is not healed here).
 using RoServer.Core.Battle;
 using RoServer.Core.Data;

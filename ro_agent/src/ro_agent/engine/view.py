@@ -5,6 +5,7 @@ from __future__ import annotations
 from collections.abc import Mapping
 from dataclasses import dataclass, field
 
+from ro_agent.config.plan_name import plan_of
 from ro_agent.engine.play import Play, SettingRow
 from ro_agent.engine.types import (
     ActionKind,
@@ -98,6 +99,7 @@ class DashboardView:
     run_state: RunState
     # Why it is in that state, for people.
     state_reason: str
+    # The whole name, by which the settings are loaded; on a step of a route it is no plan of a list (``chosen``).
     profile_name: str
     scenario: str | None = None
     # What it is called for a player.
@@ -145,6 +147,11 @@ class DashboardView:
     def plan(self) -> str:
         """The settings in use, for people."""
         return self.profile_text or self.profile_name
+
+    @property
+    def chosen(self) -> str:
+        """The plan in use as the player calls it and finds it in the lists, whatever step of its route is on."""
+        return plan_of(self.profile_name)
 
     @property
     def hands(self) -> str:

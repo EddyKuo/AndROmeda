@@ -130,5 +130,6 @@ private:
     std::uint32_t bag_test_ = 0;
     int screen_w_ = 1024, screen_h_ = 768;
     unsigned seen_announce_ = 0, seen_obtained_ = 0, seen_airship_ = 0;
+    unsigned obtained_names_ = 0; // SocialData::names_version when obtain_ was drawn
     bool hook_installed_ = false; // set after the first session's hook (review U5)
 };

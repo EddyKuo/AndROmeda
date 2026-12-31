@@ -2082,7 +2082,7 @@
             "type": "integer"
           },
           "default": {},
-          "description": "手上總共有這麼多就停，例如 { 燃燒的心臟: 100 }。背包、手推車和倉庫都算，不管是哪一次拿到的。倉庫要這次開過才知道裡面有什麼。寫在這裡的東西一定撿、不賣、存倉。寫好幾樣時，全部湊齊才停。",
+          "description": "手上總共有這麼多就停，例如 { 燃燒的心臟: 100 }。背包、手推車和倉庫都算，不管是哪一次拿到的。倉庫要這次開過才知道裡面有什麼。寫在這裡的東西一定撿、不賣、存倉，也不拿去做箭、做藥水、吃掉或精煉。寫好幾樣時，全部湊齊才停。",
           "type": "object"
         }
       },
@@ -4568,6 +4568,23 @@
           },
           "description": "HP 剩這麼少就算快死了：身邊的怪再弱也當成危險，沒有東西能補血時就逃走。"
         },
+        "heal_anyway_below": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "pattern": "^(100|[1-9]?[0-9])%$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "HP 剩這麼少、藥水又幫不上忙時，自己的補血技能只要 SP 夠就放，不看 sp_above、min_sp_after 和 only_when_safe。安全時坐下休息不算。沒寫＝和 critical_below 一樣，0＝再危險也照寫的條件。"
+        },
         "scratch_pct": {
           "default": 3,
           "description": "圍著你的怪各打一下，加起來不到最大 HP 的百分之幾，就不因為怪多而逃走（min_threat_weight 和 lock_map 的 max_hostiles）。0＝一律逃走。",
@@ -4763,7 +4780,7 @@
         },
         "auto_storage": {
           "default": false,
-          "description": "true＝自動存倉與領倉。",
+          "description": "true＝自動存倉與領倉。自己寫 false 時，轉生這類要空手才能說話的任務也不會替你存東西，會停下來等你存好。",
           "type": "boolean"
         },
         "auto_sell_whitelist": {
@@ -4917,6 +4934,27 @@
           "default": 75,
           "description": "〔微調〕收入有最好那張的百分之幾就算一樣好，幾個角色會分散到不同的地圖。",
           "maximum": 100,
+          "minimum": 1,
+          "type": "integer"
+        },
+        "watch_min": {
+          "default": 4,
+          "description": "〔微調〕自動選的賺錢地圖，每打幾分鐘看一次殺得夠不夠多。回城和坐著的時間不算。",
+          "maximum": 60,
+          "minimum": 1,
+          "type": "integer"
+        },
+        "few_kills_pct": {
+          "default": 30,
+          "description": "〔微調〕殺的怪不到估計的百分之幾，就當作別人打光了，先換一張。0＝不因為這樣換。",
+          "maximum": 100,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "empty_rest_min": {
+          "default": 30,
+          "description": "〔微調〕被打光的那張地圖，幾分鐘後才再選。",
+          "maximum": 1440,
           "minimum": 1,
           "type": "integer"
         }
@@ -5192,6 +5230,7 @@
         "single_hit_damage": null,
         "on_deadly_blow": false,
         "critical_below": "25%",
+        "heal_anyway_below": null,
         "scratch_pct": 3,
         "scratch_pct_on_the_way": 15
       },
@@ -5250,7 +5289,10 @@
         "sit_until": "55%",
         "from_level": 45,
         "novice_until_level": 40,
-        "as_good_pct": 75
+        "as_good_pct": 75,
+        "watch_min": 4,
+        "few_kills_pct": 30,
+        "empty_rest_min": 30
       },
       "description": "錢不夠買補給時怎麼辦。"
     },

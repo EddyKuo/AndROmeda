@@ -33,7 +33,11 @@ public sealed partial class MapServer
         {
             if (Player is not { } p || Interlocked.Exchange(ref _gone, 1) != 0) return;
             AutotradeState.Of(p).Flags = 0; // map_quit of an autotrader
-            _ = Task.Run(() => server.LeaveAsync(new Session { Player = p, ConnectNew = false }));
+            server._running.Add(Task.Run(async () =>
+            {
+                try { await server.LeaveAsync(new Session { Player = p, ConnectNew = false }); }
+                catch (Exception ex) { Console.Error.WriteLine($"map: {p.Character.Name}: leaving failed: {ex}"); } // no connection reports it
+            }));
         }
     }
 
@@ -51,20 +55,25 @@ public sealed partial class MapServer
     }
 
     /// <summary>
-    /// do_init_vending_autotrade: the stored autotrade shops come back (call before the map port opens). The shops were
-    /// read and the tables emptied by AutotradeStore.TakeAllAsync; each opens again after feature.autotrade_open_delay
-    /// and is written again by the save that follows. Returns how many characters were loaded.
+    /// do_init_vending_autotrade: the stored autotrade shops come back (call before the map port opens). Each opens again
+    /// after feature.autotrade_open_delay; its rows (IAutotradeStore.LoadShopsAsync) stay until the save that follows
+    /// replaces them, and go when the character cannot be loaded. After an error they stay for the next start. Returns how
+    /// many characters were loaded.
     /// </summary>
-    public async Task<int> RestoreAutotradersAsync(IReadOnlyList<AutotradeShop> shops, IAccountStore accounts)
+    public async Task<int> RestoreAutotradersAsync(IReadOnlyList<AutotradeShop> shops, IAccountStore accounts, IAutotradeStore store)
     {
+        Vending.IdsAfter(shops.Select(s => s.Id).DefaultIfEmpty().Max());
         var loaded = 0;
         var items = 0;
-        foreach (var stored in shops)
+        foreach (var shop in shops)
         {
-            var shop = Autotrade.WithOverrides(stored, world.Data.Battle);
             try
             {
-                if (!await RestoreAutotraderAsync(shop, accounts)) continue;
+                if (!await RestoreAutotraderAsync(shop, accounts))
+                {
+                    await store.RemoveShopAsync(shop.Id);
+                    continue;
+                }
                 loaded++;
                 items += shop.Items.Count;
             }
@@ -75,9 +84,9 @@ public sealed partial class MapServer
     }
 
     private Task<bool> RestoreAutotraderAsync(AutotradeShop shop, IAccountStore accounts) =>
-        RestoreAsync(shop.AccountId, shop.CharId, false, accounts, (map, p) =>
+        RestoreAsync(shop.AccountId, shop.CharId, p => Autotrade.MarkLoading(p, world.Data.Battle, shop, null), accounts, (map, p) =>
         {
-            var fail = Autotrade.Reopen(world, map, p, shop);
+            var fail = Autotrade.Reopen(world, map, p, Autotrade.WithOverrides(shop, world.Data.Battle));
             if (fail == 0)
                 Console.WriteLine($"map: Vending loaded for '{p.Character.Name}' with '{VendingState.Of(p).Entries.Count}' items at {map.Name} ({p.X},{p.Y})");
             else
@@ -89,25 +98,29 @@ public sealed partial class MapServer
     /// do_init_buyingstore_autotrade: the stored autotrade buying stores come back (call before the map port opens), like
     /// RestoreAutotradersAsync; each opens again by buyingstore_reopen. Returns how many characters were loaded.
     /// </summary>
-    public async Task<int> RestoreBuyingAutotradersAsync(IReadOnlyList<AutotradeBuyingStore> stores, IAccountStore accounts)
+    public async Task<int> RestoreBuyingAutotradersAsync(IReadOnlyList<AutotradeBuyingStore> stores, IAccountStore accounts, IAutotradeStore tables)
     {
+        BuyingStore.IdsAfter(stores.Select(s => s.Id).DefaultIfEmpty().Max());
         var loaded = 0;
         var items = 0;
-        foreach (var stored in stores)
+        foreach (var store in stores)
         {
-            var store = Autotrade.WithOverrides(stored, world.Data.Battle);
             try
             {
-                var ok = await RestoreAsync(store.AccountId, store.CharId, true, accounts, (map, p) =>
+                var ok = await RestoreAsync(store.AccountId, store.CharId, p => Autotrade.MarkLoading(p, world.Data.Battle, null, store), accounts, (map, p) =>
                 {
-                    var fail = Autotrade.ReopenBuying(world, map, p, store);
+                    var fail = Autotrade.ReopenBuying(world, map, p, Autotrade.WithOverrides(store, world.Data.Battle));
                     if (fail == 0)
                         Console.WriteLine($"map: Buyingstore loaded for '{p.Character.Name}' with '{store.Items.Count}' items at {map.Name} ({p.X},{p.Y})");
                     else
                         Console.Error.WriteLine($"buyingstore_reopen: (Error:{fail}) Load failed for autotrader '{p.Character.Name}' (CID={p.CharId}/AID={p.AccountId})");
                     return fail;
                 });
-                if (!ok) continue;
+                if (!ok)
+                {
+                    await tables.RemoveBuyingStoreAsync(store.Id);
+                    continue;
+                }
                 loaded++;
                 items += store.Items.Count;
             }
@@ -120,8 +133,9 @@ public sealed partial class MapServer
     /// <summary>
     /// The character of a stored shop enters without a client; after feature.autotrade_open_delay reopen opens the shop
     /// (pc_autotrade_timer: vending_reopen / buyingstore_reopen). A failure (non-zero) lets the character leave (map_quit).
+    /// False: the character cannot be loaded (deleted, on no map, its account already online).
     /// </summary>
-    private async Task<bool> RestoreAsync(int accountId, int charId, bool buyingStore, IAccountStore accounts, Func<MapInstance, Player, int> reopen)
+    private async Task<bool> RestoreAsync(int accountId, int charId, Action<Player> markLoading, IAccountStore accounts, Func<MapInstance, Player, int> reopen)
     {
         if (world.OnlineByAccount(accountId) is not null) return false;
         if (await accounts.GetAsync(accountId) is not { } account) return false;
@@ -135,7 +149,7 @@ public sealed partial class MapServer
         var client = new AutotradeClient(this);
         var p = new Player(client, accountId, account.GroupId, ch) { PendingMap = map };
         Core.World.EnterSequence.KeepHideOnlyWithTheCommand(p, world.Data); // pc_authok (pc.cpp:2180-2182)
-        Autotrade.MarkLoading(p, world.Data.Battle, buyingStore); // pc_setnewpc: state.autotrade = 1|2 or 1|4, at_monsterignore
+        markLoading(p); // pc_setnewpc: state.autotrade = 1|2 or 1|4, at_monsterignore
         await players.LoadAsync(p);
         var (cartType, cartItems) = world.Market.LoadCart(ch.CharId);
         Cart.Load(p, world.Data, cartType, cartItems);

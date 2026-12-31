@@ -48,6 +48,28 @@ int main() {
     require(description_lines("", 5).empty(), "no description, no lines");
     require(description_lines("a\r\nb", 0).size() == 2 && description_lines("a\r\nb", 0)[0] == "a", "CRLF");
 
+    // Whose name is on it. 150123 = 2 << 16 | 19051, as skill_produce_mix writes it.
+    {
+        const auto text = [](std::size_t id, const char* fallback) {
+            return id == 452 ? std::string("'s Ice") : std::string(fallback);
+        };
+        using Cards = std::array<std::uint32_t, 4>;
+        const Cards brewed{0x00fe, 0, 19051, 2}, plain{4001, 0, 19051, 2}, none{};
+        require(named_after(brewed) == 150123 && named_after(plain) == 0 && named_after(none) == 0, "whose name");
+        require(named_after({0x0100, 1, 19051, 2}) == 0, "a pet egg has no maker");
+        require(named(547, brewed, "白色纖細藥水", "Fay", text) == "Fay製造物品 白色纖細藥水", "a brewed potion");
+        require(named(501, none, "紅色藥水", "", text) == "紅色藥水", "one from a shop");
+        const auto forged = [&](std::uint32_t strength) {
+            return named(1207, {0x00ff, strength, 19051, 2}, "短劍", "Yeef", text);
+        };
+        require(forged(0) == "Yeef製造物品 短劍", "a plain forged weapon");
+        require(forged(1280 + 3) == "一級強悍 Yeef製造火屬性物品 短劍", "a Star Crumb and a Flame Heart: " + forged(1283));
+        require(forged(2560 + 1) == "二級強悍 Yeef's Ice 短劍", "two, with the client's own words");
+        require(forged(3840) == "三級強悍 Yeef製造物品 短劍", "three");
+        require(named(1207, {0x00ff, 0, 19051, 2}, "短劍", "", text) == "不明製造物品 短劍", "a maker who is gone");
+        require(named(2634, brewed, "新郎婚戒", "小美", text) == "小美新郎婚戒", "an engraved wedding ring");
+    }
+
     Item potion;
     potion.name = "紅色藥水";
     potion.amount = 3;

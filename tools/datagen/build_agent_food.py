@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-"""Builds ro_agent/src/ro_agent/rules/food_table.py: what monsters drop that gives back HP or SP when it is used, and
-does nothing else. ro-agent eats it where it finds it (docs/2-dev/26-agent/265 §5.25).
+"""Builds ro_agent/src/ro_agent/rules/tables/food.json: what monsters drop that gives back HP or SP when it is used,
+and does nothing else. ro-agent eats it where it finds it (docs/2-dev/26-agent/265 §5.25).
 
   python tools/datagen/build_agent_food.py --rathena upstream/rathena --tables dist/data/tables
   python tools/datagen/build_agent_food.py --rathena upstream/rathena --tables dist/data/tables --check
@@ -19,14 +19,15 @@ import argparse
 import re
 import sys
 from pathlib import Path
+from typing import Any
 
 import agent_items
 from agent_stamps import finish, watch
-from build_agent_bows import ROOT
+from agent_tables import TABLES, table
 from build_agent_worth import read_items
 from rank_hunting_spots import body
 
-OUT = ROOT / "ro_agent" / "src" / "ro_agent" / "rules" / "food_table.py"
+OUT = TABLES / "food.json"
 AMOUNT = r"(?:rand\((\d+),(\d+)\)|(\d+))"
 HEAL = re.compile(rf"itemheal {AMOUNT},{AMOUNT};")
 # To be rid of a bad state is no reason to keep it.
@@ -53,7 +54,8 @@ def healed(script: str) -> tuple[float, float] | None:
     )
 
 
-def build(rathena: Path, tables: Path) -> tuple[str, list[str]]:
+def build(rathena: Path, tables: Path) -> tuple[dict[int, tuple[Any, ...]], list[str]]:
+    """Item id to (name, HP, SP, weight, what a shop pays, level), and the lines about what is left out."""
     items, rows = read_items(rathena), agent_items.items(rathena)
     dropped = {
         items.ids[drop["Item"]]
@@ -66,7 +68,7 @@ def build(rathena: Path, tables: Path) -> tuple[str, list[str]]:
         cells = line.split("\t")
         if cells[0] == "item":
             names[int(cells[1])] = cells[3] or cells[2]
-    out, left_out = [], []
+    foods, left_out = {}, []
     for number in sorted(dropped & rows.keys()):
         row = rows[number]
         script = row.get("Script") or ""
@@ -78,20 +80,10 @@ def build(rathena: Path, tables: Path) -> tuple[str, list[str]]:
             why = "有自己的延遲" if "Delay" in row else other
             left_out.append(f"{number}\t{name}\t{why}\t{items.pays[number]}")
             continue
-        hp, sp = (f"{value:g}" for value in heals)
-        weight, level = row.get("Weight", 0), row.get("EquipLevelMin", 0)
-        out.append(f'    {number}: Food("{name}", {hp}, {sp}, {weight}, {items.pays[number]}, {level}),\n')
-    return (
-        '"""Made by tools/datagen/build_agent_food.py from the item and monster databases. '
-        'Not to be changed by hand."""\n'
-        "\nfrom __future__ import annotations\n\n"
-        "from collections.abc import Mapping\nfrom typing import NamedTuple\n\n\n"
-        "class Food(NamedTuple):\n    name: str\n    # On the average, without VIT, INT and skills.\n"
-        "    hp: float\n    sp: float\n    # In tenths of what the client shows.\n    weight: int\n"
-        "    # What a shop pays for it.\n    pays: int\n    level: int\n\n\n"
-        "# What monsters drop that heals and does nothing else.\n"
-        f"FOODS: Mapping[int, Food] = {{\n{''.join(out)}}}\n"
-    ), left_out
+        # 125 and not 125.0: most of them are whole numbers.
+        hp, sp = (int(value) if value.is_integer() else value for value in heals)
+        foods[number] = name, hp, sp, row.get("Weight", 0), items.pays[number], row.get("EquipLevelMin", 0)
+    return foods, left_out
 
 
 def main() -> int:
@@ -102,12 +94,12 @@ def main() -> int:
     parser.add_argument("--check", action="store_true", help="only say whether the file is up to date")
     parser.add_argument("--left-out", action="store_true", help="only list what heals and is not in the table, and why")
     args = parser.parse_args()
-    text, left_out = build(args.rathena, args.tables)
+    foods, left_out = build(args.rathena, args.tables)
     if args.left_out:
         print("\n".join(left_out))
         return 0
-    done = f"{OUT.name}: {text.count(': Food(')} things to eat, {len(left_out)} left out"
-    return finish({OUT: text}, args.rathena, args.check, done)
+    done = f"{OUT.name}: {len(foods)} things to eat, {len(left_out)} left out"
+    return finish({OUT: table(__file__, {"foods": foods})}, args.rathena, args.check, done)
 
 
 if __name__ == "__main__":

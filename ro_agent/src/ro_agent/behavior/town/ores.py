@@ -9,7 +9,8 @@ from collections import Counter
 from collections.abc import Mapping
 from dataclasses import dataclass
 
-from ro_agent.behavior import wishes
+from ro_agent.behavior import claims, wishes
+from ro_agent.behavior.claims import Who
 from ro_agent.behavior.job_quest import progress
 from ro_agent.behavior.situation import Situation
 from ro_agent.config.gear_goals import Goal
@@ -70,17 +71,28 @@ def everywhere(s: Situation) -> Counter[int]:
     return in_the_bag(s) + Counter(s.memory.town.stored)
 
 
+def locked(s: Situation) -> frozenset[int]:
+    """What the player has marked as a favourite, by kind. None of the kind is used up, and none is got for it: what
+    comes in lies on the same heap (rathena pc_additem), and the smith takes from any heap of it
+    (clif_parse_refineui_refine)."""
+    return frozenset(item.item_id for item in s.frame.bag if item.favorite)
+
+
 def to_use(s: Situation, found: Counter[int], stored: Mapping[int, int] | None = None) -> Counter[int]:
-    """Without what a quest or something on the gear list is made of, and without the rough ore that the player has
-    marked as a favourite: the client gives none of that kind away. ``stored``: what ``found`` does not count."""
-    kept, wanted = wishes.reserve(s), progress.needed_later(s) | (progress.materials(s) - _hunted_for_him(s))
+    """Without what others have a claim on, and without what the player has locked. ``stored``: what ``found`` does not
+    count."""
     elsewhere = s.memory.town.stored if stored is None else stored
-    for item_id in found.keys() & wanted:
-        spare = found[item_id] - max(0, kept[item_id] - elsewhere.get(item_id, 0)) if item_id in kept else 0
-        found[item_id] = max(0, spare)
-    for item in s.frame.bag:
-        if item.favorite and item.item_id in ROUGH:
-            found[item.item_id] = 0
+    # Not what a story only waits for: that may take weeks.
+    claimed, gathered = claims.of(s, now=False), progress.materials(s) - _hunted_for_him(s)
+    for item_id in list(found):
+        asked = claimed.on(item_id)
+        if item_id in gathered or any(claim.who is not Who.LIST for claim in asked):
+            found[item_id] = 0
+        elif asked:
+            # Of what the list is made of the rest is his.
+            found[item_id] = max(0, found[item_id] - max(0, (asked[0].many or 0) - elsewhere.get(item_id, 0)))
+    for item_id in found.keys() & locked(s):
+        found[item_id] = 0
     return found
 
 
@@ -92,17 +104,21 @@ def _hunted_for_him(s: Situation) -> frozenset[int]:
 class Till:
     """The stock and the money as they are after the blows so far."""
 
-    def __init__(self, stock: Mapping[int, int], zeny: int, shop: Dealer | None) -> None:
+    def __init__(self, stock: Mapping[int, int], zeny: int, shop: Dealer | None, shut: frozenset[int]) -> None:
         self.stock, self.zeny, self.shop = Counter(stock), zeny, shop
+        # Of these kinds nothing may be used, bought or changed for (``locked``).
+        self.shut = shut
         self.buy, self.swap = Counter[int](), Counter[int]()
 
     def copy(self) -> Till:
-        other = Till(self.stock, self.zeny, self.shop)
+        other = Till(self.stock, self.zeny, self.shop, self.shut)
         other.buy, other.swap = Counter(self.buy), Counter(self.swap)
         return other
 
     def cost(self, item_id: int) -> int | None:
         """In Zeny, to have one more of it. None: it cannot be had."""
+        if item_id in self.shut:
+            return None
         if self.stock[item_id] > 0:
             return 0
         if self.shop is None:
@@ -169,7 +185,7 @@ def lacking(s: Situation, goal: Goal) -> Lack | None:
     if level >= goal.wear_at or (goal.wear_at > limit and care(s).beyond_safe == "never"):
         return None
     # Money that is missing is no ore that is missing. Beyond the safe limit nobody knows how much it takes.
-    till, missing = Till(to_use(s, everywhere(s), {}), sys.maxsize, dealer(s)), Counter[int]()
+    till, missing = Till(to_use(s, everywhere(s), {}), sys.maxsize, dealer(s), locked(s)), Counter[int]()
     for step in refining.steps_of(goal.item)[level : min(goal.wear_at, limit)]:
         if (choice := sure(step, till)) is not None:
             till.strike(choice)
@@ -182,7 +198,9 @@ def lacking(s: Situation, goal: Goal) -> Lack | None:
 
 
 def why_missing(s: Situation, goal: Goal, lack: Lack) -> str:
-    return f"要精煉到 +{goal.wear_at} 才穿，還缺{s.label('item', lack.ore)} × {lack.count}"
+    kinds = [lack.ore, *(need for way in EXCHANGES.get(lack.ore, ()) for need in way.needs)]
+    shut = "".join(f"，{s.label('item', kind)}你鎖定了，不會拿來用" for kind in kinds if kind in locked(s))
+    return f"要精煉到 +{goal.wear_at} 才穿，還缺{s.label('item', lack.ore)} × {lack.count}{shut}"
 
 
 def why_put_by(s: Situation, item: BagItem) -> str | None:

@@ -87,6 +87,8 @@ TELEPORT_SKILL = 26
 WINGS_HOME = (FREE_BUTTERFLY_WING, BUTTERFLY_WING)
 # What the client says of an operation whose answer was lost, when it finds that nothing happened.
 NEVER_ARRIVED = frozenset({"NoEffect", "NoEvidence"})
+# So often in a row, and the storage is left as it is until the next trip: each time takes a quarter of a minute.
+SILENT = 4
 # The client's refusal when the NPC names a price above max_total.
 PRICE_NAMED = re.compile(r"BudgetExceeded: (\d+)")
 # Its refusal of a purchase over one of the player's own limits. How much is left it does not say.
@@ -217,6 +219,17 @@ class Talk:
 
 
 @dataclass(slots=True)
+class Visit:
+    """To the old pharmacist (behavior.town.pharmacist)."""
+
+    # Blue potions in the bag before: those are not from him.
+    had: int
+    # Not yet home again.
+    away: bool = True
+    made: int = 0
+
+
+@dataclass(slots=True)
 class Trip:
     code: str = field(metadata=until("trip"))
     reason: str = field(metadata=until("trip"))
@@ -242,6 +255,8 @@ class Trip:
     # Items that were refused, by what was asked for, with the reason. Kept apart: that a bow of +5 finds no place in
     # the storage is no reason not to sell the plain ones of the same kind.
     refused: dict[ActionKind, dict[int, str]] = field(default_factory=dict, metadata=until("pause"))
+    # How often in a row the storage took nothing in and gave nothing out, and did not say why.
+    silent: int = field(default=0, metadata=until("pause"))
     # Better gear that was taken out of the storage. Once a trip: if it is put back, it does not come out again.
     fetched: set[int] = field(default_factory=set, metadata=until("trip"))
     # And what was taken out of it to be sold.
@@ -268,6 +283,9 @@ class Trip:
     bought: set[int] = field(default_factory=set, metadata=until("trip"))
     # HP potions to set out with, once the shop has told what there is to spend (potions.pick).
     potions: dict[int, int] | None = field(default=None, metadata=until("trip"))
+    # Of these there were enough before, on this trip. What is drunk of them in town is made up for at the end of it
+    # (trip._drink_up), and no reason to turn round for.
+    had: set[int] = field(default_factory=set, metadata=until("trip"))
     # Since when we stand in town and drink, and how often what was drunk there has been bought again.
     drink_ms: int | None = field(default=None, metadata=until("trip"))
     refills: int = field(default=0, metadata=until("trip"))
@@ -306,7 +324,10 @@ class Trip:
     back_for_herbs: int = field(default=0, metadata=until("trip"))
     tools: dict[int, int] | None = field(default=None, metadata=until("trip"))
     fittings: int = field(default=0, metadata=until("trip"))
-    # Ore and cards that this trip has a use for, by item id: they come out of the storage and are not put in there.
+    # At the old pharmacist of Alberta with blue herbs (behavior.town.pharmacist). Once a trip.
+    visit: Visit | None = field(default=None, metadata=until("trip"))
+    # Ore, cards and herbs that this trip has a use for, by item id: they come out of the storage and are not put in
+    # there.
     # None: nobody has asked yet.
     for_the_smith: dict[int, int] | None = field(default=None, metadata=until("trip"))
     # Asked with the storage open.
@@ -321,7 +342,7 @@ class Trip:
     def shop_again(self, *others: str) -> None:
         """To all the shops once more, and what is to be bought there is reckoned out anew."""
         self.done = {name for name in self.done if kind_of(name) not in ("shop", *others)}
-        self.potions, self.bought = None, set()
+        self.potions, self.bought, self.had = None, set(), set()
 
     def refuse(self, kind: ActionKind, item_id: int, why: str) -> None:
         self.refused.setdefault(kind, {})[item_id] = why
@@ -889,6 +910,8 @@ class TownMemory:
             gone = next((kept for kept in self.undressed if kept[0] == ticket.args.get("item_id")), None)
             if gone is not None:
                 self.undressed.remove(gone)
+        if kind in (ActionKind.STORAGE_PUT, ActionKind.STORAGE_TAKE) and self.trip is not None:
+            self.trip.silent = self.trip.silent + 1 if ticket.reason in NEVER_ARRIVED else 0
         done = ticket.state in (TicketState.CONFIRMED, TicketState.NO_OP)
         if kind is ActionKind.DISMOUNT and done and ticket.args.get("all"):
             self.unburdened_ms = now

@@ -6,7 +6,7 @@ player can read, with the way of the jobs, the ways to fight, the map for each l
   python tools/datagen/build_agent_careers.py --rathena upstream/rathena --check
 
 All of it comes from what the other generators have made (builds.json, routes.json, maps.json, one_map.json,
-gear_goals.json, rules/grounds_table.py) and from the tree of the jobs, so run them first; check_agent_data.py --fix
+gear_goals.json, rules/tables/grounds.json) and from the tree of the jobs, so run them first; check_agent_data.py --fix
 knows the order.
 """
 

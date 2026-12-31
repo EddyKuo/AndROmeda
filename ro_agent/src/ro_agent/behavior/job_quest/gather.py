@@ -31,6 +31,8 @@ CARRIED_MS = 2_500
 NO_MORE_MS = 120_000
 # For the way back among the monsters of the foe's map: wings, and what they and a few potions cost.
 WINGS_BACK, ZENY_BACK = 30, 11_500
+# The settings of one errand, asked for so often within that time, come to nothing.
+CHANGES, CHANGES_MS = 3, 60_000
 # What the shops leave us of the price: percent off for each level, and on top (rathena pc_modifybuyvalue). The last
 # level of the merchant's gives one less.
 DISCOUNT, COMPULSION = 37, 224
@@ -458,6 +460,8 @@ def _place(q: QuestMemory, item: Material) -> str:
 def ask_for(s: Situation, q: QuestMemory, name: str, why: str) -> Outcome:
     """Other settings."""
     if q.wanted != name:
+        if _comes_to_nothing(s, name):
+            return Halt("quest_swings", f"一分鐘內換了 {CHANGES} 次設定都沒有進展")
         q.wanted, q.asked_ms = name, s.now
         s.memory.town.trip = None
         return Hold(why, profile=name)
@@ -465,6 +469,21 @@ def ask_for(s: Situation, q: QuestMemory, name: str, why: str) -> Outcome:
         return Hold(f"{why}；等待換設定", yields=True)
     q.wanted = None
     return Halt("profile_not_loaded", f"{why}：設定換不過去，原因在上面的紀錄")
+
+
+def _comes_to_nothing(s: Situation, name: str) -> bool:
+    """The same errand is set out for again and again within a minute. Nothing is hunted for and had, or given up, in
+    seconds: something says that it is wanted, and something else, by the settings of the errand, that it is not.
+    Whatever the two are, to train without it is better than to stand in town with a change of settings twice a second.
+    No errand in 854 logs of our tests did that and came to something."""
+    if not job_quests.is_gathering(name):
+        return False
+    late = tuple(change for change in s.memory.changes if s.now - change[1] < CHANGES_MS)
+    if sum(before == name for before, _ in late) >= CHANGES:
+        s.memory.changes = ()
+        return True
+    s.memory.changes = (*late, (name, s.now))
+    return False
 
 
 def in_vain(s: Situation, q: QuestMemory, step: QuestStep) -> str:

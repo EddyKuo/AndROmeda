@@ -1,6 +1,7 @@
 #include "windows/social_data.hpp"
 
 #include "windows/guild_window.hpp"
+#include "windows/item_tooltip.hpp" // named
 #include "windows/party_window.hpp"
 #include "ui/window_data.hpp"
 #include "ro/packets_gen.hpp"
@@ -401,6 +402,7 @@ bool SocialData::handle(std::span<const std::uint8_t> p) {
         // OwnerNameResolver.js onUpdateOwnerName: CNameTable[GID] = CName
         // (rathena flag 3 with a name, 2 without).
         names_[u32(p, 4)] = text(p, 8, 24);
+        answered_.insert(u32(p, 4));
         ++names_version;
         return true;
     }
@@ -524,9 +526,18 @@ void SocialData::return_mail(std::uint64_t mail_id) {
 
 std::string SocialData::char_name(std::uint32_t char_id) {
     if (!char_id) return {};
+    if (char_id == self_cid) return self_name;
     const auto [it, fresh] = names_.try_emplace(char_id);
     if (fresh) send(encode_reqname_bygid(char_id)); // CZ_REQNAME_BYGID2 (PACKETVER >= 20180307)
     return it->second;
+}
+
+std::string SocialData::name_on(std::uint32_t item_id, const std::array<std::uint32_t, 4>& cards, const std::string& name) {
+    const auto who = item_tooltip::named_after(cards);
+    if (!who) return name;
+    const auto owner = char_name(who);
+    if (owner.empty() && !answered_.contains(who)) return name;
+    return item_tooltip::named(item_id, cards, name, owner, [this](std::size_t id, const char* text) { return msg(id, text); });
 }
 
 void SocialData::said(const std::string& text) {

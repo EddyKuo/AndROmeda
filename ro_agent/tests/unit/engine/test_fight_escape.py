@@ -380,6 +380,22 @@ def test_sitting_or_casting() -> None:
     assert kind(Plans(settings).see(units=CROWD, skills=(HOP,), own=me(casting=True))) is None
 
 
+@pytest.mark.parametrize("beside_it", [False, True])
+def test_who_looks_for_one_monster_stands_up_before_the_wing(beside_it: bool) -> None:
+    """The client sends a wing off a chair too, and the server refuses it (rathena pc_useitem: what is only used up
+    after its effect is not for who sits). Then no wing is tried for half a minute."""
+    search = {"enabled": True, "use_wings": True, "keep_wings": 5}
+    plans, bag = Plans(profile({"teleport_search": search, **RUN})), (item(WING, 20),)
+    plans.planner._memory.quest.foe = BAPHOMET
+    others = tuple(monster(f"{10 + i}:1", (101 + i, 100), attacking_us=True) for i in range(8 if beside_it else 1))
+    units = (*others, monster("1:1", (100, 101), BAPHOMET)) if beside_it else others
+    up = plans.see(units=units, bag=bag, own=me(sitting=True))
+    assert kind(up) is ActionKind.SET_SITTING and args(up) == {"sitting": False}, up.intent
+    off = plans.see(units=units, bag=bag)
+    assert kind(off) is ActionKind.USE_ITEM and args(off)["item_id"] == WING, off.reason
+    assert ("旁邊還有 8 隻" if beside_it else "別的怪不理") in off.reason
+
+
 def test_after_landing_the_old_plans_are_gone() -> None:
     plans = Plans(profile(flying(single_hit_damage=100)))
     first = plans.see(units=CROWD[:1], skills=(HOP,), events=(damage("10:1", "self", 500),))
@@ -447,7 +463,7 @@ def test_who_waits_for_a_friend_goes_on_when_raised() -> None:
     plans.see(own=DEAD, now_ms=100_000)
     assert plans.see(own=DEAD, now_ms=219_000).halt is None
     assert plans.see(own=DEAD, now_ms=220_000).halt == "death"
-    assert Plans(settings, {"deaths": 3}).see(own=DEAD).halt == "death"
+    assert Plans(settings, {"deaths": 3}).see(own=DEAD).halt == "goal_reached"
 
 
 def fallen(plans: Plans, *at: int) -> Any:
@@ -478,7 +494,8 @@ def test_who_is_raised_only_to_fall_again_stops() -> None:
 
 
 def test_dying_too_often_is_the_end() -> None:
-    assert Plans(profile({**BACK, "goal": {"max_deaths": 2}}), {"deaths": 2}).see(own=DEAD).halt == "death"
+    limited = profile({**BACK, "goal": {"max_deaths": 2}})
+    assert Plans(limited, {"deaths": 2}).see(own=DEAD).halt == "goal_reached"
     soon = Plans(profile(BACK))
     soon.see(own=DEAD, now_ms=0)
     soon.see(now_ms=1_000)

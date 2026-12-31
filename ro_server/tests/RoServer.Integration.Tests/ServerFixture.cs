@@ -57,7 +57,11 @@ public class ServerFixture : IAsyncLifetime
     protected sealed record Started(PostgreSqlContainer Pg, CancellationTokenSource Stop, Task Run, ServerConfig Config, GameServer Server,
         Db Db, PostgresPersistence Store, IReadOnlyList<(int X, int Y)> PronteraNpcs);
 
-    protected static async Task<Started> StartAsync()
+    /// <param name="configure">Changes the settings before the server is built.</param>
+    /// <param name="network">The ports (ServerNetwork.Create when null).</param>
+    /// <param name="prepare">Fills the database before the server starts.</param>
+    protected static async Task<Started> StartAsync(Action<ServerConfig>? configure = null, Func<GameServer, IServerNetwork>? network = null,
+        Func<PostgresPersistence, Task>? prepare = null)
     {
         // Not shared between fixtures: the server writes into its GameData (Status.Scripts, CompanionServerAi) and the
         // tests change it (@setbattleflag, @reloadbarterdb), so two servers running at once need one each. It loads
@@ -69,10 +73,12 @@ public class ServerFixture : IAsyncLifetime
         config.Database = pg.GetConnectionString();
         (config.LoginPort, config.CharPort, config.MapPort) = FreePorts();
         config.PasswordIterations = 1000; // tests only; the real default stays 600k
+        configure?.Invoke(config);
         var db = new Db(config.Database);
         db.Migrate();
         var store = new PostgresPersistence(db);
-        var server = await GameServer.CreateAsync(config, await data, store, GmModule.Create, ServerNetwork.Create);
+        if (prepare is not null) await prepare(store);
+        var server = await GameServer.CreateAsync(config, await data, store, GmModule.Create, network ?? ServerNetwork.Create);
         var stop = new CancellationTokenSource();
         var run = server.RunAsync(stop.Token);
         await WaitForPort(config.MapPort, run);
@@ -83,14 +89,22 @@ public class ServerFixture : IAsyncLifetime
     public async Task<string> NewAccountWithCharAsync(string map = "prontera", int x = 156, int y = 191, int group = 0)
     {
         var user = "t" + Guid.NewGuid().ToString("N")[..10];
-        var aid = await Server.Accounts.CreateAsync(user, "secret", 'M', Config.PasswordIterations, group);
-        await Server.Chars.CreateAsync(new RoServer.Core.Units.CharacterRow
+        await NewCharAsync(Server.Accounts, Server.Chars, user, map, x, y, group);
+        return user;
+    }
+
+    /// <summary>A new account with one novice.</summary>
+    protected static async Task<(int AccountId, int CharId)> NewCharAsync(IAccountStore accounts, ICharStore chars, string user,
+        string map = "prontera", int x = 156, int y = 191, int group = 0)
+    {
+        var aid = await accounts.CreateAsync(user, "secret", 'M', 1000, group);
+        var cid = await chars.CreateAsync(new RoServer.Core.Units.CharacterRow
         {
             AccountId = aid, CharNum = 0, Name = "C" + user[1..], Str = 5, Agi = 5, Vit = 5, Int = 5, Dex = 5, Luk = 5,
             MaxHp = 40, Hp = 40, MaxSp = 11, Sp = 11, Hair = 1,
             LastMap = map, LastX = (short)x, LastY = (short)y, SaveMap = map, SaveX = (short)x, SaveY = (short)y, Sex = "M",
         }, [new StartItem(1201, 1, 2), new StartItem(2301, 1, 16), new StartItem(501, 5, 0)]);
-        return user;
+        return (aid, cid);
     }
 
     public async Task<string> NewEmptyAccountAsync()
@@ -234,7 +248,7 @@ public sealed class PluginServerCollection : ICollectionFixture<PluginServerFixt
 /// </summary>
 public sealed class PluginServerFixture : ServerFixture
 {
-    private static readonly Lazy<Task<Started>> Early = new(StartAsync);
+    private static readonly Lazy<Task<Started>> Early = new(() => StartAsync());
 
     public static void BeginEarly() => _ = Early.Value;
 

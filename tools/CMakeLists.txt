@@ -50,6 +50,9 @@ if(Python3_Interpreter_FOUND AND BUILD_TESTING)
     # minimap-markers: the NPC / warp list from the NPC scripts (tools/datagen/build_map_npcs.py).
     add_test(NAME ro_build_map_npcs_selftest
              COMMAND ${Python3_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/testing/test_build_map_npcs.py)
+    # What the monsters drop, for the world map and /drops (tools/datagen/build_mob_drops.py).
+    add_test(NAME ro_build_mob_drops_selftest
+             COMMAND ${Python3_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/testing/test_build_mob_drops.py)
     # Our own Chinese names where twRO has none (tools/twro_text/own_names.py).
     add_test(NAME ro_own_names_selftest
              COMMAND ${Python3_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/testing/test_own_names.py)

@@ -32,6 +32,7 @@ struct FakeHands final : Hands {
     RefineNow refine_;
     std::map<std::uint32_t, int> slots;
     OrderNow order_;
+    TimeNow time_;
     NavNow nav;
     bool route = true;
     std::optional<WarpMenuNow> warp;
@@ -120,6 +121,7 @@ struct FakeHands final : Hands {
         return slots.contains(id) ? std::optional(slots.at(id)) : std::nullopt;
     }
     OrderNow order() const override { return order_; }
+    TimeNow server_time() const override { return time_; }
     NavNow navigation() const override { return nav; }
     bool route_exists(const std::string&, int, int, std::int64_t) const override { return route; }
     std::optional<WarpMenuNow> warp_menu() const override { return warp; }

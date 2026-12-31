@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Builds ro_agent/src/ro_agent/rules/effect_table.py: which statuses an item gives, and what it heals. ro-agent needs
-it for ``auto_use`` (docs/2-dev/26-agent/265 §5.26): "the effect of this potion is missing", and which of a group of
-food is for HP and which for SP.
+"""Builds ro_agent/src/ro_agent/rules/tables/effect.json: which statuses an item gives, and what it heals. ro-agent
+needs it for ``auto_use`` (docs/2-dev/26-agent/265 §5.26): "the effect of this potion is missing", and which of a group
+of food is for HP and which for SP.
 
   python tools/datagen/build_agent_effects.py --rathena upstream/rathena --tables dist/data/tables
   python tools/datagen/build_agent_effects.py --rathena upstream/rathena --tables dist/data/tables --check
@@ -15,16 +15,15 @@ from __future__ import annotations
 import argparse
 import re
 import sys
-import textwrap
 from pathlib import Path
 from typing import Any
 
 from agent_items import USABLE, items
 from agent_stamps import finish, watch
-from build_agent_bows import ROOT
+from agent_tables import TABLES, table
 from rank_hunting_spots import body
 
-OUT = ROOT / "ro_agent" / "src" / "ro_agent" / "rules" / "effect_table.py"
+OUT = TABLES / "effect.json"
 # While a better one of these is on, a lesser potion does nothing (status.cpp): each with those that go before it.
 SPEED = ("EFST_ATTHASTE_POTION1", "EFST_ATTHASTE_POTION2", "EFST_ATTHASTE_POTION3", "EFST_ATTHASTE_INFINITY")
 
@@ -47,9 +46,9 @@ def heals(row: dict[str, Any]) -> tuple[float, float]:
     script = re.sub(r"\s", "", str(row.get("Script") or ""))
     found = re.fullmatch(rf"itemheal{number},{number};?", script)
     if found is None:
-        return 0, 0
+        return 0.0, 0.0
     low, high, plain, sp_low, sp_high, sp_plain = (int(part) if part else 0 for part in found.groups())
-    return plain or (low + high) / 2, sp_plain or (sp_low + sp_high) / 2
+    return float(plain or (low + high) / 2), float(sp_plain or (sp_low + sp_high) / 2)
 
 
 def build(rathena: Path, tables: Path) -> str:
@@ -67,42 +66,26 @@ def build(rathena: Path, tables: Path) -> str:
         for row in states
         if row.get("Icon") in numbers and not (row.get("Flags") or {}).get("Debuff")
     }
-    gives = {
+    skills = {
         row["Name"]: row["Status"].casefold()
         for row in body(rathena / "db/re/skill_db.yml")
         if "Status" in row and row.get("TargetType") in ("Self", "Support")
     }
-    rows, food = [], []
+    gives: dict[int, list[int]] = {}
+    food: dict[int, tuple[float, float]] = {}
     for number, row in items(rathena, USABLE).items():
         if number not in known:
             continue
-        if found := effects(row, icons, gives):
-            rows.append(f"{number}:{','.join(str(numbers[icon]) for icon in found)}")
-        hp, sp = heals(row)
-        if hp or sp:
-            food.append(f"{number}:{hp:g},{sp:g}")
-    return (
-        '"""Made by tools/datagen/build_agent_effects.py from the item database. Not to be changed by hand."""\n\n'
-        "from __future__ import annotations\n\n"
-        "from collections.abc import Mapping\n\n\n"
-        "def _rows(text: str) -> dict[int, list[str]]:\n"
-        '    return {int(id_): rest.split(",") for id_, _, rest in (row.partition(":") for row in text.split())}\n\n\n'
-        "# Item to the statuses it puts on whoever takes it, or that go before what it would put on.\n"
-        "GIVES: Mapping[int, tuple[int, ...]] = {\n    item: tuple(map(int, found))\n    for item, found in _rows(\n"
-        f'        """\n{_fill(rows)}\n        """\n    ).items()\n}}\n'
-        "# Item to the HP and the SP it heals on the average, without VIT, INT and skills.\n"
-        "HEALS: Mapping[int, tuple[float, float]] = {\n    item: (float(hp), float(sp))\n    for item, (hp, sp) in _rows(\n"
-        f'        """\n{_fill(food)}\n        """\n    ).items()\n}}\n'
-    )
-
-
-def _fill(rows: list[str]) -> str:
-    return textwrap.fill(" ".join(rows), 112, initial_indent=" " * 8, subsequent_indent=" " * 8)
+        if found := effects(row, icons, skills):
+            gives[number] = [numbers[icon] for icon in found]
+        if any(healed := heals(row)):
+            food[number] = healed
+    return table(__file__, {"gives": gives, "heals": food})
 
 
 def main() -> int:
     watch()
-    parser = argparse.ArgumentParser(description="Builds ro_agent/src/ro_agent/rules/effect_table.py")
+    parser = argparse.ArgumentParser(description="Builds ro_agent/src/ro_agent/rules/tables/effect.json")
     parser.add_argument("--rathena", type=Path, required=True)
     parser.add_argument("--tables", type=Path, required=True, help="the folder with agent_catalog.tsv")
     parser.add_argument("--check", action="store_true", help="only tell whether the file is up to date")

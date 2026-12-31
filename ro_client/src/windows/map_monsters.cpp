@@ -16,7 +16,7 @@ Range suggest(int typical_level, int max_level) {
     return {from, to};
 }
 
-Summary summarize(const WorldInfoDb& db, const std::string& map) {
+Summary summarize(const WorldInfoDb& db, const std::string& map, const MobDropDb* drops) {
     Summary out;
     std::map<std::pair<std::uint32_t, std::string>, std::size_t> index;
     for (const auto& row : db.mobs) {
@@ -33,6 +33,19 @@ Summary summarize(const WorldInfoDb& db, const std::string& map) {
         }
         index.emplace(key, out.monsters.size());
         out.monsters.push_back({row.name, mob_class, row.level, row.amount(), row.type == 301, is_plant(mob_class)});
+    }
+    if (const auto* spawns = drops ? drops->spawns(map) : nullptr) {
+        std::map<std::uint32_t, std::string> names;
+        for (const auto& m : out.monsters) names.emplace(m.mob_class, m.name);
+        out.monsters.clear();
+        out.served = true;
+        for (const auto& s : *spawns) {
+            const auto* mob = drops->mob(s.mob);
+            if (!mob) continue;
+            const auto known = names.find(s.mob);
+            out.monsters.push_back({known != names.end() ? known->second : mob->name, s.mob, mob->level, s.amount, s.mvp,
+                                    is_plant(s.mob), s.respawn_ms});
+        }
     }
     std::ranges::sort(out.monsters, [](const Monster& a, const Monster& b) {
         return a.level != b.level ? a.level < b.level : a.name < b.name;

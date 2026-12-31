@@ -23,6 +23,7 @@ client 的技能實測、特效掃描、重構前後比對，以及規則檢查�
 | `agent_stays.py` | 讀 ro-agent 的錄影檔，把每一次待在同一張地圖的時間整理成一列：殺了什麼、掉多少 HP、死幾次、當時的等級、素質和裝備。`tools/datagen/fit_agent_grounds.py` 用它校正收入和危險的估算 | 每段一列的 JSONL（`--out`） |
 | `agent_stalls.py` | 讀 ro-agent 的紀錄（`state/replays/*.jsonl`），列出角色站著 5 秒以上什麼都沒做的段落，依原因加總。電腦整台停住的時間不算，合理的等待另外列 | 每個原因一列的表，`--out` 另存每段一列的 JSONL |
 | `agent_trips.py` | 讀 ro-agent 的紀錄，算多久回城一次、為什麼回城、出城和回城時背包裝了什麼，以及每小時打幾隻、賺多少、花多少 | 每個角色一列，加上全部的中位數；`--each` 每趟一列，`--out` 存成 JSON Lines |
+| `agent_errands.py` | 不用開遊戲，檢查 ro-agent 挑了一件任務、換上那件任務的設定之後，還會不會挑同一件。不會的話，角色會在城裡一直換設定（[283 §9.19](../../docs/2-dev/28-agent-testing/283-agent-lessons-town-and-host.md)）。要用 ro-agent 的 Python 執行，全部職業約兩分鐘 | 檢查了幾件、哪幾件換了設定就不挑了 |
 
 ### 比對與規則檢查
 
@@ -38,6 +39,7 @@ client 的技能實測、特效掃描、重構前後比對，以及規則檢查�
 | 腳本 | 測什麼 | CTest 名稱 |
 | --- | --- | --- |
 | `test_datagen_parsers.py` | `tools/datagen` 的解析函式：非 ASCII 的 Lua 鍵、排序、JavaScript 註解與字串 | `ro_datagen_parsers_selftest` |
+| `test_build_mob_drops.py` | `build_mob_drops.py`：掉落、MVP 獎勵、地圖專屬掉落、等級差、出怪數量與重生時間 | `ro_build_mob_drops_selftest` |
 | `test_build_map_npcs.py` | `build_map_npcs.py`：腳本載入順序、傳點、複製與隱藏的 NPC、首領 | `ro_build_map_npcs_selftest` |
 | `test_own_names.py` | twRO 沒有中文時才用我們取的名稱，以及目錄裡的同名技能、狀態 | `ro_own_names_selftest` |
 | `test_item_texts.py` | `item_script.py`、`item_texts.py`：從伺服器腳本產生的物品說明 | `ro_item_texts_selftest` |

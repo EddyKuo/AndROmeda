@@ -322,7 +322,7 @@ class Goal(Model):
     stock: dict[ItemRef, Count] = Field(
         default={},
         description="手上總共有這麼多就停，例如 { 燃燒的心臟: 100 }。背包、手推車和倉庫都算，不管是哪一次拿到的。"
-        "倉庫要這次開過才知道裡面有什麼。寫在這裡的東西一定撿、不賣、存倉。寫好幾樣時，全部湊齊才停。",
+        "倉庫要這次開過才知道裡面有什麼。寫在這裡的東西一定撿、不賣、存倉，也不拿去做箭、做藥水、吃掉或精煉。寫好幾樣時，全部湊齊才停。",
     )
 
 
@@ -573,6 +573,11 @@ class TeleportAuto(Model):
         default=Amount(25, True),
         description="HP 剩這麼少就算快死了：身邊的怪再弱也當成危險，沒有東西能補血時就逃走。",
     )
+    heal_anyway_below: Amount | None = Field(
+        default=None,
+        description="HP 剩這麼少、藥水又幫不上忙時，自己的補血技能只要 SP 夠就放，不看 sp_above、min_sp_after 和 "
+        "only_when_safe。安全時坐下休息不算。沒寫＝和 critical_below 一樣，0＝再危險也照寫的條件。",
+    )
     scratch_pct: Pct = Field(
         default=3,
         description="圍著你的怪各打一下，加起來不到最大 HP 的百分之幾，就不因為怪多而逃走（min_threat_weight 和 "
@@ -695,6 +700,16 @@ class WhenPoor(Model):
     as_good_pct: Annotated[int, Field(ge=1, le=100)] = Field(
         default=75, description="〔微調〕收入有最好那張的百分之幾就算一樣好，幾個角色會分散到不同的地圖。"
     )
+    watch_min: Annotated[int, Field(ge=1, le=60)] = Field(
+        default=4, description="〔微調〕自動選的賺錢地圖，每打幾分鐘看一次殺得夠不夠多。回城和坐著的時間不算。"
+    )
+    few_kills_pct: Annotated[int, Field(ge=0, le=100)] = Field(
+        default=30,
+        description="〔微調〕殺的怪不到估計的百分之幾，就當作別人打光了，先換一張。0＝不因為這樣換。",
+    )
+    empty_rest_min: Annotated[int, Field(ge=1, le=1440)] = Field(
+        default=30, description="〔微調〕被打光的那張地圖，幾分鐘後才再選。"
+    )
 
 
 class Loot(Model):
@@ -745,7 +760,12 @@ class TownService(Model):
         "寫 home 時會自動填。",
     )
     repair_npc: str = Field(default="", description="修裝 NPC 的位置，寫成「地圖 X Y」。")
-    auto_storage: bool = Field(default=False, description="true＝自動存倉與領倉。")
+    auto_storage: bool = Field(
+        default=False,
+        description=(
+            "true＝自動存倉與領倉。自己寫 false 時，轉生這類要空手才能說話的任務也不會替你存東西，會停下來等你存好。"
+        ),
+    )
     auto_sell_whitelist: bool = Field(default=False, description="true＝自動賣掉 items 裡寫著要賣的東西。")
     auto_repair: bool = Field(default=False, description="true＝裝備損壞時自動修理。")
     hunt_min: Annotated[int, Field(ge=5, le=240)] = Field(
@@ -1858,6 +1878,12 @@ class AutoPotions(Model):
         default=[50, 30],
         description="eat_found 開著時，SP 低於百分之幾就吃補 SP 的食物，寫 [靠法術打怪的職業, 也會普攻的職業]。",
     )
+    sp_zeny: Annotated[list[Count], Field(min_length=2, max_length=2)] = Field(
+        default=[10, 10],
+        description="eat_found 開著時，補 1 SP 算值多少 Zeny，寫 [靠法術打怪的職業, 也會普攻的職業]。"
+        "商店收的價錢比補到的 SP 還值錢就賣掉，所以寫得越大吃得越多，0＝不為了 SP 吃。"
+        "身上的錢少於 sell_others_below_zeny 時最多算 2。",
+    )
     food_weight_pct: Pct = Field(
         default=10, description="撿到的食物最多占負重上限的百分之幾，只寫數字。再多的就拿去賣。"
     )
@@ -1875,7 +1901,7 @@ class Boosts(Model):
         default=False,
         description="true＝自動買、自動喝戰鬥用的藥水。會普攻的職業喝加速藥水（集中、覺醒、菠色克），"
         "買等級和職業能喝的最好一種，"
-        "打怪時沒有加速效果就喝。只靠法術的職業 60 級起買藍色糖漿補 SP。要寫 home 才知道哪裡有賣。",
+        "打怪時沒有加速效果就喝。會用技能的職業 60 級起也買藍色糖漿補 SP。要寫 home 才知道哪裡有賣。",
     )
     zeny_pct: Pct = Field(default=5, description="一趟最多花掉可用 Zeny 的百分之幾，只寫數字。買不起就買差一級的。")
     speed: list[ItemRef] = Field(
@@ -1887,6 +1913,11 @@ class Boosts(Model):
     )
     syrups: Annotated[int, Field(ge=0, le=500)] = Field(
         default=10, description="只靠法術的職業，藍色糖漿最多帶幾瓶。0＝不買。"
+    )
+    syrups_by_hand: Annotated[int, Field(ge=0, le=500)] = Field(
+        default=5,
+        description="也會普攻的職業，藍色糖漿最多帶幾瓶，打怪時 SP 快用完才喝。0＝不買。"
+        "一瓶 7,000 Zeny，和加速藥水一起算在 zeny_pct 裡，錢不多時買不到。",
     )
     foe_sp_below: Amount = Field(
         default=Amount(60, True), description="打轉職任務指定的怪時，SP 低於這個值就喝藍色糖漿，不必等到快用完。"
@@ -1960,6 +1991,13 @@ class Craft(Model):
         description="true＝鍊金術師系學會配藥後，撿到的藍色、白色、黃色藥草存倉庫，回城時自己做成藥水，"
         "再看喝掉還是賣掉比較划算。說明書 100,000 Zeny，等倉庫裡的藥草做出來賺得回來才買。"
         "false＝藥草照平常處理。在 each 寫了藥草或藥水怎麼處理，就照寫的。",
+    )
+    old_pharmacist: bool = Field(
+        default=True,
+        description="true＝撿到的藍色藥草和空瓶存倉庫，夠多時坐免費傳送師去艾爾貝塔，請老藥劑師換成藍色藥水來賣。"
+        "任何職業都行，不會失敗：2 個藍色藥草、1 個空瓶（沒有就買，400 Zeny）和 30 Zeny 工錢換 1 瓶，商店收 2,500。"
+        "存檔點要在普隆德拉或依斯魯得，Base 要到 gear.other_towns_from_level。鍊金術師系自己配比較賺的時候自己配。"
+        "false＝藍色藥草照平常處理。在 each 寫了藍色藥草怎麼處理，就照寫的。",
     )
     brew_per_trip: Annotated[int, Field(ge=1, le=2000)] = Field(
         default=200, description="回城一趟最多做幾瓶藥水，剩下的藥草下一趟再做。一瓶大約一秒。"
@@ -2112,7 +2150,7 @@ class RefineCare(Model):
         description="true＝自動精煉身上的武器和防具。補給、存倉、買裝備都辦完，還有多的錢時才做，"
         "材料先用背包和倉庫裡的，一、二級武器用的強化武器金屬會去買，神之金屬原石和鋁原石會拿去換。"
         "home 那個城要有精煉師：普隆德拉、斐揚、艾爾貝塔、朱諾、艾音布羅克、里希塔樂鎮。"
-        "你鎖定的、在 each 寫了怎麼處理的裝備不精煉。",
+        "你鎖定的、在 each 寫了怎麼處理的裝備不精煉。鎖定的材料不會用掉，那一種也不會再去買或換。",
     )
     weapon: Literal["safe"] | Annotated[int, Field(ge=0, le=20)] = Field(
         default="safe",
@@ -2128,7 +2166,7 @@ class RefineCare(Model):
         default="never",
         description="要不要衝過安全值。never＝不衝。no_break＝只用不會讓裝備消失的方法：鐵匠的祝福，"
         "或失敗只降級的材料，身上要有才行。if_it_pays＝先算平均要花多少錢、多久賺得回來，划算才衝，可能會爆；"
-        "武器要有備用的，或店裡買得到同一把，才會去衝。",
+        "武器要有備用的，或店裡買得到同一把，才會去衝。插了卡、有評級或附魔的不會拿去衝。",
     )
     zeny_pct: Pct = Field(
         default=50,
@@ -2161,7 +2199,7 @@ class CardCare(Model):
         default=False,
         description="true＝自動把便宜好用的卡片插進身上裝備的空洞，背包和倉庫裡有的才插，不會去買。"
         "只插 範本/卡片清單.txt 裡的普通卡片和 prefer 寫的，其他的卡片留著。插上去就拿不下來，所以貴的卡片請自己決定。"
-        "你鎖定的、在 each 寫了怎麼處理的裝備和卡片都不動。",
+        "你鎖定的、在 each 寫了怎麼處理的裝備和卡片都不動。有評級、附魔，或插了別種卡片的裝備也不插。",
     )
     prefer: list[ItemRef] = Field(
         default=[], description="最想插的卡片，寫前面的先插。每張只會插在它能插的部位。例如 [海葵卡片, 蟲蛹卡片]。"

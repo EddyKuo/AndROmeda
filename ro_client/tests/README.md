@@ -102,7 +102,8 @@
 | `minimap_marks_test.cpp` | 哪些單位要標、和導航表的位置合併、滑鼠下的標記 |
 | `minimap_npcs_test.cpp` | 全圖 NPC 與傳點清單、中文名稱、城鎮圖示、BOSS 名稱 |
 | `boss_radar_test.cpp` | `ro_server` 的全圖 BOSS 標記新增、移動、移除 |
-| `map_monsters_test.cpp` | 每張地圖的魔物清單與建議等級 |
+| `map_monsters_test.cpp` | 每張地圖的魔物清單與建議等級，有伺服器出怪資料時以它為準 |
+| `mob_drops_test.cpp` | 掉落率、等級差、反查物品出處；`build/` 有 `mob_drops.tsv` 時多檢查整張表 |
 
 ### 視窗的資料與封包
 

@@ -1,6 +1,7 @@
 #include "windows/world_map_window.hpp"
 
 #include "windows/map_monsters.hpp"
+#include "windows/mob_drops.hpp"
 #include "windows/world_info_data.hpp"
 #include "windows/world_info_ui.hpp"
 
@@ -62,8 +63,17 @@ void WorldMapWindow::hover(float x, float y) {
     }
 }
 
+std::optional<std::string> WorldMapWindow::map_at(float x, float y, const WorldInfoDb& db) const {
+    const auto hot = panel.hot_at(x, y);
+    if (!panel.place.visible || !hot || hot->action != section || world_ >= int(db.world_maps.size())) return std::nullopt;
+    const auto& sections = db.world_maps[std::size_t(world_)].sections;
+    if (hot->arg < 0 || hot->arg >= int(sections.size())) return std::nullopt;
+    return normalize_map(sections[std::size_t(hot->arg)].map);
+}
+
 std::optional<std::string> WorldMapWindow::on_hot(const ui::Hot& hot, const WorldInfoDb& db) {
     switch (hot.action) {
+    case unmark: mark(0); return std::nullopt;
     case pick:
         world_ = hot.arg;
         hover_ = -1;
@@ -89,7 +99,7 @@ std::optional<std::string> WorldMapWindow::on_hot(const ui::Hot& hot, const Worl
 }
 
 void WorldMapWindow::refresh(const WindowContext& ctx, const WorldInfoDb& db, const std::string& hero_map,
-                             const Navigator& navi) {
+                             const Navigator& navi, const MobDropDb& drop_db) {
     const std::string here = normalize_map(hero_map);
     const int hero_level = ctx.world ? ctx.world->base_level : 0;
     if (drawn_ == state_ && panel.width() && drawn_map_ == here && drawn_route_ == navi.version &&
@@ -100,7 +110,7 @@ void WorldMapWindow::refresh(const WindowContext& ctx, const WorldInfoDb& db, co
     if (summaries_db_ != &db) summaries_.clear(), summaries_db_ = &db;
     const auto summary = [&](const std::string& map) -> const map_monsters::Summary& {
         auto found = summaries_.find(map);
-        if (found == summaries_.end()) found = summaries_.emplace(map, map_monsters::summarize(db, map)).first;
+        if (found == summaries_.end()) found = summaries_.emplace(map, map_monsters::summarize(db, map, &drop_db)).first;
         return found->second;
     };
 
@@ -127,6 +137,9 @@ void WorldMapWindow::refresh(const WindowContext& ctx, const WorldInfoDb& db, co
         panel.button(ctx.text, bx, title_h + 5, 118, 22, name, pick, i, true, i == world_);
         bx += 122;
     }
+    if (drop_db.loaded()) {
+        panel.button(ctx.text, window_w - pad - 80 - 4 - 96 - 4 - 72, title_h + 5, 72, 22, "掉落物", drops, 0, true, marked_ != 0);
+    }
     panel.button(ctx.text, window_w - pad - 80 - 4 - 96, title_h + 5, 96, 22, teleport_ ? "點擊：傳送" : "點擊：導航",
                  teleport, 0, true, teleport_);
     panel.button(ctx.text, window_w - pad - 80, title_h + 5, 80, 22, monsters_ ? "魔物：開" : "魔物：關", monsters, 0,
@@ -152,6 +165,15 @@ void WorldMapWindow::refresh(const WindowContext& ctx, const WorldInfoDb& db, co
     std::vector<std::string> route;
     for (const auto& step : navi.steps()) route.push_back(step.map);
 
+    // Where the marked item drops: the best rate of each map.
+    std::map<std::string, int> marked;
+    if (marked_) {
+        for (const auto& source : drop_db.sources(marked_, hero_level)) {
+            auto& best = marked[source.map];
+            best = std::max(best, source.rate);
+        }
+    }
+
     const WorldInfoDb::Section* hovered = nullptr;
     for (std::size_t i = 0; i < world.sections.size(); ++i) {
         const auto& s = world.sections[i];
@@ -164,7 +186,10 @@ void WorldMapWindow::refresh(const WindowContext& ctx, const WorldInfoDb& db, co
         // world-map-monsters: with 魔物 on, each map is coloured by its
         // suggested level and, where the tile is big enough, labelled with it
         // (WorldMap.js show-lvls shows a level range on every section).
-        if (monsters_) {
+        if (const auto found = marked.find(map); found != marked.end()) {
+            wi::tint(out, x, y, w, h, {255, 170, 60, 130});
+            if (w >= 30 && h >= 12) panel.label(ctx.text, x + 2, y + 1, mob_drops::percent(found->second), white, 10);
+        } else if (monsters_ && !marked_) {
             if (const auto& m = summary(map); m.has_levels()) {
                 wi::tint(out, x, y, w, h, level_tint(m, hero_level));
                 if (w >= 30 && h >= 12) {
@@ -189,6 +214,15 @@ void WorldMapWindow::refresh(const WindowContext& ctx, const WorldInfoDb& db, co
         panel.area(x, y, w, h, section, int(i));
     }
 
+    // What is marked, along the lower edge.
+    if (marked_) {
+        const int y = view_y + view_h - 26;
+        fill(out, view_x, y, view_w, 26, ro::Rgba{16, 18, 26, 215});
+        panel.label(ctx.text, view_x + 8, y + 5,
+                    "橘色：會掉「" + ctx.name(marked_) + "」的地圖和最高機率。地下城不在這張圖上，看「掉落物」視窗", white, 12);
+        panel.button(ctx.text, view_x + view_w - 64, y + 2, 60, 22, "清除", unmark);
+    }
+
     // The hover card: Navi_Map name, map ID, then the map's monsters from
     // Navi_Mob (DB.getNavigationMapMonsters, WorldMapMonsterTooltip.js) with
     // their level range and a suggested level (map_monsters.hpp, inference).
@@ -205,24 +239,49 @@ void WorldMapWindow::refresh(const WindowContext& ctx, const WorldInfoDb& db, co
             if (hero_level > 0) {
                 static const char* fits[]{"偏難", "適合", "偏簡單"};
                 lines.push_back("你現在 Lv" + std::to_string(hero_level) + "：" +
-                                fits[map_monsters::fit(m, hero_level) + 1]);
+                                fits[map_monsters::fit(m, hero_level) + 1] + (drop_db.loaded() ? "（機率已算等級差）" : ""));
             }
         }
-        constexpr std::size_t shown_max = 10;
-        for (std::size_t i = 0; i < m.monsters.size() && i < shown_max; ++i) {
-            const auto& mob = m.monsters[i];
-            lines.push_back("Lv" + std::to_string(mob.level) + " " + mob.name + " ×" + std::to_string(mob.amount) +
-                            (mob.mvp ? "（MVP）" : ""));
+        constexpr std::size_t shown_max = 10, drops_max = 4;
+        const auto title = [](const map_monsters::Monster& mob) {
+            return "Lv" + std::to_string(mob.level) + " " + mob.name + " ×" + std::to_string(mob.amount) + (mob.mvp ? "（MVP）" : "");
+        };
+        if (marked_) {
+            // Only who drops the marked item.
+            bool any = false;
+            for (const auto& mob : m.monsters) {
+                for (const auto& c : drop_db.chances(mob.mob_class, map, hero_level)) {
+                    if (c.item != marked_) continue;
+                    any = true;
+                    lines.push_back(title(mob) + "　" + ctx.name(marked_) + " " + mob_drops::percent(c.rate) +
+                                    (mob.respawn_ms >= 0 ? "，" + mob_drops::respawn(mob.respawn_ms) + "重生" : ""));
+                }
+            }
+            if (!any) lines.push_back("這裡不掉「" + ctx.name(marked_) + "」");
         }
-        if (m.monsters.size() > shown_max) {
+        for (std::size_t i = 0; !marked_ && i < m.monsters.size() && i < shown_max; ++i) {
+            const auto& mob = m.monsters[i];
+            lines.push_back(title(mob));
+            // What it drops, the most frequent first.
+            const auto list = drop_db.chances(mob.mob_class, map, hero_level);
+            std::string line;
+            for (std::size_t d = 0; d < list.size() && d < drops_max; ++d) {
+                line += (d ? "、" : "　　") + ctx.name(list[d].item) + " " + mob_drops::percent(list[d].rate);
+            }
+            if (list.size() > drops_max) line += "……共 " + std::to_string(list.size()) + " 樣";
+            if (!line.empty()) lines.push_back(std::move(line));
+        }
+        if (!marked_ && m.monsters.size() > shown_max) {
             lines.push_back("……還有 " + std::to_string(m.monsters.size() - shown_max) + " 種");
         }
         if (m.monsters.empty()) lines.push_back("沒有魔物資料");
+        if (drop_db.loaded() && !m.served && !m.monsters.empty()) lines.push_back("（導航表的資料，伺服器的出怪檔沒有這張圖）");
         lines.push_back(teleport_ ? "點一下傳送過去（@warp，需要 GM 權限）" : "點一下開始導航");
+        if (drop_db.loaded() && !m.monsters.empty()) lines.push_back("右鍵：全部掉落物");
         const auto card = tooltip(ctx.text, lines);
         int tx = view_x + sx(hovered->left + hovered->width) + 8, ty = view_y + sy(hovered->top);
         if (tx + int(card.image.width) > window_w - 4) tx = view_x + sx(hovered->left) - int(card.image.width) - 8;
-        ty = std::clamp(ty, view_y, window_h - int(card.image.height) - 4);
+        ty = std::max(4, std::min(ty, window_h - int(card.image.height) - 4)); // a long card may start above the map
         blit(out, card.image, std::max(4, tx), ty);
     }
 }

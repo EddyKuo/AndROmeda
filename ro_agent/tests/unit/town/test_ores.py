@@ -8,7 +8,7 @@ from typing import Any
 
 import pytest
 import smithy
-from smithy import SCIMITAR, SWORD, goal, look, make_known, on_us, plan, round_trip, with_list, worn
+from smithy import EMVERETARCON, SCIMITAR, SWORD, goal, look, make_known, on_us, plan, round_trip, with_list, worn
 from town_fakes import Town
 
 from ro_agent.behavior import aims, outfit
@@ -18,8 +18,8 @@ from ro_agent.config.gear_goals import Hunt, Prey, Way
 from ro_agent.config.job_quests import JobQuest, Shop, from_data
 from ro_agent.engine.play import Aim
 from ro_agent.engine.types import ActionKind, BagItem, ShopCost, ShopRow
+from ro_agent.sources.mock_smith import BLESSING, ELUNIUM, ELUNIUM_STONE, ORIDECON, ORIDECON_STONE, SHIRT
 from ro_agent.sources.mock_smith import NAMES as SMITHS_NAMES
-from ro_agent.sources.mock_smith import ORIDECON, ORIDECON_STONE
 from ro_agent.sources.mock_town import INDOORS, TownWorld, new_item
 
 ORE, ROUGH = SMITHS_NAMES[ORIDECON], SMITHS_NAMES[ORIDECON_STONE]
@@ -125,16 +125,54 @@ async def test_rough_ore_out_of_the_storage_is_changed_for_it() -> None:
     assert on_us(town, SWORD).refine == 5 and town.world.has(ORIDECON) == 0
 
 
+# --- what the player has locked --------------------------------------------------------------------
+
+
+def locked(index: int, item_id: int, amount: int = 1) -> BagItem:
+    return new_item(index, item_id, amount, favorite=True)
+
+
+@pytest.mark.parametrize("item_id", [ORIDECON_STONE, ORIDECON, ELUNIUM, BLESSING])
 @pytest.mark.parametrize("marked", [False, True])
-def test_a_favourite_is_not_given_to_the_dealer(marked: bool) -> None:
-    """The client turns the whole kind away, also what the storage would add to it. Ore to refine with is another
-    thing: that is what one keeps it for."""
-    s = seen(
-        replace(new_item(80, ORIDECON_STONE, 5), favorite=marked), replace(new_item(81, ORIDECON, 2), favorite=marked)
-    )
-    s.memory.town.stored = {ORIDECON_STONE: 10}
-    assert ores.to_use(s, ores.everywhere(s), {})[ORIDECON_STONE] == (0 if marked else 15)
-    assert ores.to_use(s, ores.in_the_bag(s))[ORIDECON] == 2
+def test_nothing_of_a_kind_that_is_locked_is_used(item_id: int, marked: bool) -> None:
+    """966 R3-13. Also what lies in the storage: it would come to lie on the locked heap, and the smith takes from any
+    of the kind (rathena pc_additem, clif_parse_refineui_refine)."""
+    s = seen(new_item(80, item_id, 5, favorite=marked))
+    s.memory.town.stored = {item_id: 10}
+    assert ores.to_use(s, ores.everywhere(s), {})[item_id] == (0 if marked else 15)
+    assert ores.to_use(s, ores.in_the_bag(s))[item_id] == (0 if marked else 5)
+
+
+def test_a_blessing_that_is_locked_makes_no_try_safe() -> None:
+    bag, care = (worn(71, SHIRT, 7), new_item(80, ELUNIUM, 9)), {"armour": 9, "beyond_safe": "no_break"}
+    for blessing, tries in ((new_item(81, BLESSING, 1), 1), (locked(81, BLESSING), 0)):
+        s = look(*bag, blessing, refine=care)
+        assert len(forge.plan(s, ores.to_use(s, ores.in_the_bag(s)), 100_000).blows) == tries
+
+
+async def test_nor_is_more_of_it_bought() -> None:
+    """What is bought would lie on the locked heap as well: it would be bought again and again, and never struck."""
+    bag = (worn(70, SCIMITAR), worn(71, SHIRT), locked(80, EMVERETARCON), new_item(81, ELUNIUM, 4))
+    town = await Town(smithy.smithy(*bag), profile=plan()).begin()
+    await round_trip(town)
+    assert (on_us(town, SCIMITAR).refine, on_us(town, SHIRT).refine) == (0, 4)
+    assert town.world.has(EMVERETARCON) == 1
+
+
+async def test_nor_are_stones_changed_for_it() -> None:
+    bag = (worn(71, SHIRT), locked(80, ELUNIUM), new_item(81, ELUNIUM_STONE, 20))
+    town = await Town(smithy.smithy(*bag), profile=plan()).begin()
+    await round_trip(town)
+    assert on_us(town, SHIRT).refine == 0 and not town.did(ActionKind.BARTER_BUY)
+
+
+@pytest.mark.parametrize(("kind", "way"), [(ORIDECON, "direct"), (ORIDECON, "rough"), (ORIDECON_STONE, "rough")])
+def test_nor_does_anybody_hunt_for_it(kind: int, way: str) -> None:
+    """The player reads why: it lies there, and is not taken."""
+    ways = (direct() if way == "direct" else rough(chance=600),)
+    assert gear_goals.plans(seen(waiting(), new_item(80, kind, 1), ways=ways))[0].way is not None
+    (found,) = gear_goals.plans(seen(waiting(), locked(80, kind), ways=ways))
+    assert found.way is None and f"{SMITHS_NAMES[kind]}你鎖定了，不會拿來用" in found.why
 
 
 # --- the hunt ------------------------------------------------------------------------------------

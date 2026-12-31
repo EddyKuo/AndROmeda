@@ -101,6 +101,9 @@ def steps(twro: Path, upstream: Path, server_data: Path, work: Path):
                             "--tsv", work / "skill_list.tsv"], True),
         "agent_catalog.tsv": (("appearance_db.json", "skill_list.tsv", "twro_text.tsv", "ui_partials.tsv", "world_info.tsv"), (rathena / "db/re/mob_db.yml", own),
                               [datagen / "build_agent_catalog.py", "--rathena", rathena, "--tables", work], False),
+        "mob_drops.tsv": (("agent_catalog.tsv",), (rathena / "db/re/mob_db.yml", rathena / "npc/re/scripts_main.conf", server_data / "npc"),
+                          [datagen / "build_mob_drops.py", "--rathena", rathena, "--import", server_data,
+                           "--catalog", work / "agent_catalog.tsv"], False),
     }
 
 

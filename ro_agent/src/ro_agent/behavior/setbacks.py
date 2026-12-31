@@ -38,7 +38,7 @@ STORAGE_FULL = "storage_full"
 #: The one map that the player has named is too hard, or takes what we do not have (behavior.routes).
 CANNOT_STAY = "cannot_stay"
 WAITS_MS = (5_000, 15_000, 30_000, 60_000, 120_000, 300_000)
-# So long without a setback: the next one is a new one.
+# So long without a setback, after the wait for the last one was over: the next one is a new one.
 FORGET_MS = 600_000
 # With less than that there is not much to buy, and the storage may ask for all of it.
 ENOUGH_ZENY = 100
@@ -75,7 +75,11 @@ def bear(s: Situation, halt: Halt) -> Outcome:
             return closing
     memory, limit = s.memory, s.config.safety.retry_times
     last = memory.setback
-    if last is None or s.now - last.seen_ms > FORGET_MS or (memory.last_kill_ms or -1) > last.seen_ms:
+    if (
+        last is None
+        or s.now - max(last.seen_ms, last.until_ms or 0) > FORGET_MS
+        or (memory.last_kill_ms or -1) > last.seen_ms
+    ):
         last = memory.setback = Setback(s.now)
     last.seen_ms = s.now
     if last.until_ms is None:

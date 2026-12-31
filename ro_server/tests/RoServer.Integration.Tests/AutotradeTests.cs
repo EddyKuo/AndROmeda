@@ -62,7 +62,7 @@ public sealed class AutotradeTests(ServerFixture f)
         // the save of the closing connection wrote the shop with autotrade = 1
         await using (var check = await new Db(f.Config.Database).OpenAsync())
             Assert.True(await Until(() => check.ExecuteScalar<int>("SELECT COUNT(*) FROM vendings WHERE char_id = @cid AND autotrade = 1", new { cid }) == 1));
-        var shops = await AutotradeStore.TakeAllAsync(new Db(f.Config.Database), load: true);
+        var shops = await AutotradeStore.LoadShopsAsync(new Db(f.Config.Database), load: true);
         var shop = shops.Single(s => s.CharId == cid);
         Assert.Equal(("Offline", 1), (Encoding.Latin1.GetString(shop.Title), shop.Autotrade));
         Assert.Equal(3, Assert.Single(shop.Items).Amount);
@@ -72,7 +72,7 @@ public sealed class AutotradeTests(ServerFixture f)
         Assert.True(await Until(() => f.Server.World.OnlineByChar(cid) is null));
         await using (var db0 = await new Db(f.Config.Database).OpenAsync())
             await db0.ExecuteAsync("UPDATE \"char\" SET last_login = NULL WHERE char_id = @cid", new { cid });
-        Assert.Equal(1, await f.Server.Map.RestoreAutotradersAsync([shop], f.Server.Accounts));
+        Assert.Equal(1, await f.Server.Map.RestoreAutotradersAsync([shop], f.Server.Accounts, f.Store.Autotrade));
         vendor = await OnMapAsync(cid);
         // the autotrader's auth request marks it online and writes last_login (char_mapif.cpp:1033-1048, char.cpp:121-124)
         await using (var db1 = await new Db(f.Config.Database).OpenAsync())
@@ -102,6 +102,97 @@ public sealed class AutotradeTests(ServerFixture f)
         Assert.InRange(await db.ExecuteScalarAsync<int>("SELECT zeny FROM \"char\" WHERE char_id = @cid", new { cid }), 21, int.MaxValue); // 3 x 7 saved at map_quit
     }
 
+    /// <summary>
+    /// Code review R9-3: the rows of a stored shop stay until it is open again, so what happens meanwhile must not take
+    /// them: a save of the vendor, or the shop of someone else with the same id (rathena counts from 1 again at each start).
+    /// </summary>
+    [Fact]
+    public async Task AStoredShopThatIsNotOpenYetKeepsItsRows()
+    {
+        const string delay = "feature.autotrade_open_delay";
+        var (w, battle) = (f.Server.World, f.Server.World.Data.Battle);
+        var user = await f.NewAccountWithCharAsync();
+        AutotradeShop shop;
+        await using (var c = new TestClient(f))
+        {
+            await c.EnterMapAsync(user);
+            var p = await OnMapAsync((int)c.CharList!.Characters[0].Gid);
+            Assert.Equal((0, 0), await p.Map!.Actor.Ask(() => (OpenShop(p), Autotrade.Start(p.Map!, p, 0))));
+            await TestWait.Until(async () => await RowsAsync(p.CharId) is [_]);
+            shop = (await p.Map!.Actor.Ask(() => Autotrade.Capture(p, p.Map)))!;
+        }
+        var cid = shop.CharId;
+        async Task GoneAsync()
+        {
+            Assert.True(f.Server.Api.Admin.Kick(new CallContext(Caller.System), cid).Ok);
+            Assert.True(await Until(() => w.OnlineByChar(cid) is null));
+        }
+
+        // the server ends with this shop open, and the next one starts
+        async Task RestartAsync(string openDelay)
+        {
+            await using (var db = await f.Db.OpenAsync())
+            await using (var tx = await db.BeginTransactionAsync())
+            {
+                await AutotradeStore.WriteAsync(db, tx, cid, shop);
+                await tx.CommitAsync();
+            }
+            Assert.True(battle.Set(delay, openDelay));
+            try { await f.Server.Network.RestoreAutotradersAsync(); }
+            finally { battle.Set(delay, "5000"); }
+        }
+
+        await GoneAsync();
+        Assert.Empty(await RowsAsync(cid));
+        shop = shop with { Id = shop.Id + 1000 }; // the shops of the last run had higher ids than this one's so far
+        await RestartAsync("3600000");
+        var vendor = await OnMapAsync(cid);
+        Assert.False(Vending.IsOpen(vendor));
+        Assert.Equal([shop.Id], await RowsAsync(cid));
+
+        await f.Server.Network.SaveAllAsync(); // an autosave, or the stop
+        Assert.Equal([shop.Id], await RowsAsync(cid));
+
+        await using (var c = new TestClient(f))
+        {
+            await c.EnterMapAsync(await f.NewAccountWithCharAsync());
+            var other = await OnMapAsync((int)c.CharList!.Characters[0].Gid);
+            Assert.Equal(0, await other.Map!.Actor.Ask(() => OpenShop(other)));
+            Assert.True(VendingState.Of(other).VenderId > shop.Id, "a new shop has an id no stored one has");
+            await f.Server.Network.SaveAllAsync();
+            Assert.Equal([VendingState.Of(other).VenderId], await RowsAsync(other.CharId));
+        }
+        Assert.Equal([shop.Id], await RowsAsync(cid));
+
+        await GoneAsync(); // kicked, or its owner is back: the shop is closed for good
+        Assert.Empty(await RowsAsync(cid));
+
+        // open again: one shop, under its new id
+        await RestartAsync("0");
+        vendor = await OnMapAsync(cid);
+        Assert.True(await Until(() => Vending.IsOpen(vendor)));
+        await TestWait.Until(async () => await RowsAsync(cid) is [var id] && id == VendingState.Of(vendor).VenderId);
+        await GoneAsync();
+        Assert.Empty(await RowsAsync(cid));
+    }
+
+    private int OpenShop(Player p)
+    {
+        var w = f.Server.World;
+        p.Skills[Vending.SkillVending] = 10;
+        Cart.Set(w, p, 1, requireSkill: false);
+        InventoryOps.Add(p, w.Data, new InventoryItem { NameId = RedPotion, Identify = true }, 3);
+        Cart.Put(w, p, p.Inventory.First(i => i.NameId == RedPotion).Index, 3);
+        return Vending.OpenShop(w, p, Encoding.Latin1.GetBytes("Offline"), [(2, 3, 7)], requirePrevend: false);
+    }
+
+    /// <summary>The ids of the character's stored shops that have something to sell.</summary>
+    private async Task<int[]> RowsAsync(int cid)
+    {
+        await using var db = await f.Db.OpenAsync();
+        return [.. await db.QueryAsync<int>("SELECT DISTINCT id FROM vendings JOIN vending_items ON vending_id = id WHERE char_id = @cid", new { cid })];
+    }
+
     private const int Jellopy = 909;
 
     [Fact]
@@ -127,7 +218,7 @@ public sealed class AutotradeTests(ServerFixture f)
         // the save of the closing connection wrote the store with autotrade = 1 (buyingstore_create)
         await using (var check = await new Db(f.Config.Database).OpenAsync())
             Assert.True(await Until(() => check.ExecuteScalar<int>("SELECT COUNT(*) FROM buyingstores WHERE char_id = @cid AND autotrade = 1 AND \"limit\" = 500", new { cid }) == 1));
-        var stores = await AutotradeStore.TakeAllBuyingStoresAsync(new Db(f.Config.Database), load: true);
+        var stores = await AutotradeStore.LoadBuyingStoresAsync(new Db(f.Config.Database), load: true);
         var store = stores.Single(s => s.CharId == cid);
         Assert.Equal(("Buying", 500), (Encoding.Latin1.GetString(store.Title), store.Limit));
         Assert.Equal(new AutotradeBuyingItem(0, Jellopy, 3, 10), Assert.Single(store.Items));
@@ -135,7 +226,7 @@ public sealed class AutotradeTests(ServerFixture f)
         // as after a restart: do_init_buyingstore_autotrade -> buyingstore_reopen
         Assert.True(f.Server.Api.Admin.Kick(new CallContext(Caller.System), cid).Ok);
         Assert.True(await Until(() => f.Server.World.OnlineByChar(cid) is null));
-        Assert.Equal(1, await f.Server.Map.RestoreBuyingAutotradersAsync([store], f.Server.Accounts));
+        Assert.Equal(1, await f.Server.Map.RestoreBuyingAutotradersAsync([store], f.Server.Accounts, f.Store.Autotrade));
         var buyer = await OnMapAsync(cid);
         Assert.True(await Until(() => BuyingStoreState.Of(buyer).Open), "feature.autotrade_open_delay passed");
         Assert.True(Autotrade.IsOn(buyer));

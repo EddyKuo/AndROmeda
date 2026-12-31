@@ -9,6 +9,7 @@ import pytest
 from settings_folders import PRESETS
 
 from ro_agent import home
+from ro_agent.behavior.claims import Who
 from ro_agent.config import book, manual, reference
 from ro_agent.config.catalog import JsonCatalog
 from ro_agent.config.loader import FileProfileLoader
@@ -96,7 +97,10 @@ def test_the_reasons_of_the_bag_are_told_as_quoted() -> None:
     code = (Path(home.__file__).parent / "behavior").rglob("*.py")
     said = re.sub(r"\{[^{}]*\}", "N", "".join(path.read_text(encoding="utf-8") for path in code))
     assert len(reasons) > 12
-    assert not [reason for reason in reasons if reason not in said and reason != "---"]
+    # Whoever still wants a thing says so in two parts (goods.py).
+    wanted = {f"{who}，不賣" for who in Who}
+    assert wanted <= set(reasons)
+    assert not [reason for reason in reasons if reason not in said and reason not in wanted and reason != "---"]
 
 
 def test_the_table_of_chapters_is_whole() -> None:

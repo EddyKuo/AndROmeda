@@ -124,7 +124,7 @@ def plan(s: Situation, stock: Mapping[int, int]) -> list[Fitting]:
     left = Counter({item_id: amount for item_id, amount in stock.items() if item_id in PLACES and amount > 0})
     if not left:
         return []
-    found = list[Fitting]()
+    found, whole = list[Fitting](), forge.dressed(s)
     for item in _pieces(s):
         if forge.may_break(s, item):
             continue
@@ -134,8 +134,8 @@ def plan(s: Situation, stock: Mapping[int, int]) -> list[Fitting]:
             if left[card] > 0 and card not in s.memory.town.anvil.spoiled:
                 left[card] -= 1
                 found.append(Fitting(item, card, "裝備清單要的"))
-        wanted = [(card, why) for card, why in _liked(s, item) if left[card] > 0]
-        if not wanted or _gives_way_soon(s, item):
+        wanted = [(card, why) for card, why in _liked(whole, item) if left[card] > 0]
+        if not wanted or _gives_way_soon(whole, item):
             continue
         for _ in range(free_holes(item) - len(named)):
             card, why = next(((card, why) for card, why in wanted if left[card] > 0), (0, ""))
@@ -147,10 +147,10 @@ def plan(s: Situation, stock: Mapping[int, int]) -> list[Fitting]:
 
 
 def _pieces(s: Situation) -> list[BagItem]:
-    """What we wear, or have taken off for this, with room for a card."""
-    off = s.memory.town.anvil.off
-    ours = [i for i in s.frame.bag if i.equipped or (i.index in off and off[i.index][0] == i.item_id)]
-    ours = [item for item in ours if free_holes(item) and forge.why_left_alone(s, item) is None]
+    """What we wear, or have taken off for this, with room for a card. Not what somebody has put more into than we do:
+    its free hole is left to the player."""
+    ours = [item for item in s.frame.bag if forge.is_ours(s, item) and free_holes(item)]
+    ours = [i for i in ours if forge.why_left_alone(s, i) is None and not outfit.is_made_over(s, i)]
     return sorted(ours, key=lambda item: (forge.turn(_places(item)), item.index))
 
 
@@ -200,8 +200,8 @@ def _way(s: Situation) -> str:
 def _gives_way_soon(s: Situation, item: BagItem) -> bool:
     """A shop near us has a better one, for now or for a few levels from now, and we can pay it before long."""
     gear, level = GEAR.get(item.item_id), s.me.base_level or 0
-    if gear is None or not outfit.is_on(s) or s.memory.town.anvil.off:
-        # With it off anything would be better; and it was looked at before it came off.
+    if gear is None or not outfit.is_on(s) or s.memory.town.anvil.took_off(item):
+        # It was looked at before it came off. That goes for this one only: any other still waits for its turn.
         return False
     if forge.next_is_near(s, item):
         return True

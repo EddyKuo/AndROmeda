@@ -744,6 +744,9 @@ def _basic_attack(s: Situation, target: Assessed) -> Outcome:
         return Hold(f"持續攻擊{describe(target)}")
     if apart > 1 and target.unit.in_sight_line is False:
         return round_the_wall(s, target)
+    if apart > reach and target.unit.in_sight_line is None and target.unit.class_id in ONE_A_BLOW:
+        # Nobody has looked yet whether a wall is between (ipc.queries: the nearest eight). It does not come to us.
+        return close_in(s, target)
     if me is not None and apart > reach:
         # The host walks up by itself when the weapon does not reach, and knows nothing of avoid zones.
         if no_way(s, target, towards(me, target.unit.cell, apart - reach)):

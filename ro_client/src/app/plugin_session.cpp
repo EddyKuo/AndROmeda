@@ -39,6 +39,7 @@ void PluginSession::look() {
         active_ = active_ || (row.state != "Disabled" && row.state != "Stopped" && row.state != "Faulted" && row.state != "Invalid");
         controls_ = controls_ || row.controls;
     }
+    active_ = active_ || game_.runner().leaving();
 }
 
 void PluginSession::read(const game_api::ReaderContext& context, double now_ms) {
@@ -58,7 +59,7 @@ void PluginSession::pump(double now_ms) {
 }
 
 void PluginSession::player_acted(game_api::Input what) {
-    game_.runner().stop_automation();
+    game_.runner().stop_automation(false);
     host_->player_acted(what);
     look();
 }

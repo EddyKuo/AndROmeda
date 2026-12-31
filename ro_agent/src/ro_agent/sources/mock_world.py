@@ -361,6 +361,9 @@ class MockWorld:
             if (refusal := extra.refuse(self, intent)) is not None:
                 return refusal
         match intent.kind:
+            case ActionKind.USE_ITEM if args.get("item_id") == FLY_WING and self.me.sitting:
+                # The client lets it go, and the server says no (rathena pc_useitem, as of every DelayConsume item).
+                return "ServerRefused"
             case ActionKind.USE_ITEM | ActionKind.EQUIP_AMMO | ActionKind.EQUIP:
                 return _why_not_item(self.bag, args)
             case ActionKind.ATTACK:

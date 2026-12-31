@@ -38,7 +38,7 @@ def verdicts(s: Situation) -> list[goods.Verdict]:
         if stays is not None:
             one.why = stays
         elif not one.store:
-            one.why = "等一下精煉或插卡要用"
+            one.why = goods.why_with_us(one.item.item_id)
         elif (waits := ores.why_put_by(s, one.item)) is not None:
             one.why = waits
         elif rule is not None:

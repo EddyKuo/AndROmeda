@@ -40,14 +40,23 @@ public sealed class ServerNetwork : IServerNetwork
 
     public Task<int> SaveAllAsync(bool waitForTrades = false) => Map.SaveAllAsync(waitForTrades);
 
+    public async Task<long> FlushAsync()
+    {
+        var lost = await Map.FlushAsync();
+        await LoginRequests.FlushAsync(); // after the leaves: who leaves during a macro check is banned for it
+        return lost;
+    }
+
     public async Task RestoreAutotradersAsync()
     {
         var (world, persistence) = (_server.World, _server.Persistence);
         // do_init_vending_autotrade (chrif.cpp:558-562): the stored autotrade shops, before players can come in
-        try { await Map.RestoreAutotradersAsync(await persistence.Autotrade.TakeAllAsync(world.Data.Battle.Get("feature.autotrade", 1) != 0), _server.Accounts); }
+        var store = persistence.Autotrade;
+        var load = world.Data.Battle.Get("feature.autotrade", 1) != 0;
+        try { await Map.RestoreAutotradersAsync(await store.LoadShopsAsync(load), _server.Accounts, store); }
         catch (Exception ex) { Console.Error.WriteLine($"autotrade: restore failed: {ex.Message}"); }
         // do_init_buyingstore_autotrade (chrif.cpp:558-562): the stored autotrade buying stores
-        try { await Map.RestoreBuyingAutotradersAsync(await persistence.Autotrade.TakeAllBuyingStoresAsync(world.Data.Battle.Get("feature.autotrade", 1) != 0), _server.Accounts); }
+        try { await Map.RestoreBuyingAutotradersAsync(await store.LoadBuyingStoresAsync(load), _server.Accounts, store); }
         catch (Exception ex) { Console.Error.WriteLine($"autotrade: buying store restore failed: {ex.Message}"); }
     }
 

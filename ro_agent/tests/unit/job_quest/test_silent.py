@@ -68,6 +68,21 @@ def test_whoever_is_driven_off_a_place_goes_on_to_the_next_one(stood_ms: int, do
     assert memory.quest.course.doors == doors
 
 
+@pytest.mark.parametrize(("tries", "in_turn", "times"), [(2, False, 2), (5, False, 5), (4, True, 4), (1, True, 2)])
+def test_a_portal_that_does_nothing_is_given_up(tries: int, in_turn: bool, times: int) -> None:
+    """Review 967: off it and on again, for as long as the program ran. Each of several is tried once at least."""
+    way_on = replace(DIG, do="warp", npcs=((FIELD, 100, 100), (FIELD, 101, 100)), silent_ms=0, reach=2)
+    memory, look = beside_the_rocks({}, replace(way_on, tries=tries, in_turn=in_turn))
+    out, now, off = None, 1_000, 0
+    while not isinstance(out, Halt):
+        assert now < 60_000
+        out = look(now)
+        off += isinstance(out, Intent)
+        now += 500
+    assert (out.code, off) == ("quest_stuck", times - 1) and "都沒有反應" in out.reason
+    assert not memory.quest.course.doors and isinstance(look(now), Hold), "after a while it is tried again"
+
+
 def test_of_two_on_one_cell_the_other_is_asked_when_the_first_does_not_answer() -> None:
     """Seen live: the man in ice and the same man freed stand on one cell, and only one of them speaks."""
     word = replace(DIG, npcs=((FIELD, 103, 100),), silent_ms=0)

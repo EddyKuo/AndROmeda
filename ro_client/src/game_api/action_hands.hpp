@@ -164,6 +164,11 @@ struct OrderNow {
     bool chase_given_up = false; // an attack the server keeps calling out of reach
 };
 
+// The client asks for the server's time every ten seconds. How often so far, and how often it was told.
+struct TimeNow {
+    std::uint64_t asked = 0, answered = 0;
+};
+
 struct NavNow {
     enum class End { none, arrived, no_route, budget, stuck, service, dialog, dead, stopped } end = End::none;
     bool active = false;
@@ -216,6 +221,7 @@ public:
     [[nodiscard]] virtual ShopNow shop() const = 0;
     [[nodiscard]] virtual RefineNow refine() const = 0;
     [[nodiscard]] virtual OrderNow order() const = 0;
+    [[nodiscard]] virtual TimeNow server_time() const = 0;
     [[nodiscard]] virtual NavNow navigation() const = 0;
     // Whether navigate() would find a route now.
     [[nodiscard]] virtual bool route_exists(const std::string& map, int x, int y, std::int64_t max_zeny) const = 0;

@@ -6,8 +6,8 @@
 
 Writes ro_server/data/import/npc/warper_tw.txt, a script in the rAthena script
 dialect, with every town, field and dungeon the server loads, and beside it
-ro_agent/src/ro_agent/behavior/town/warper_table.py: which of its menu entries
-lead to which map, for ro-agent.
+ro_agent/src/ro_agent/rules/tables/warper.json: which of its menu entries lead to
+which map, for ro-agent (read by behavior/town/warper_table.py).
 
 Sources (read at build time):
 
@@ -37,14 +37,15 @@ import argparse
 import re
 import struct
 import sys
-import textwrap
 import zlib
 from collections import Counter, defaultdict
 from pathlib import Path
 
+from agent_tables import TABLES, table
+
 ROOT = Path(__file__).resolve().parents[2]
 OUT = ROOT / 'ro_server' / 'data' / 'import' / 'npc' / 'warper_tw.txt'
-TABLE = ROOT / 'ro_agent' / 'src' / 'ro_agent' / 'behavior' / 'town' / 'warper_table.py'
+TABLE = TABLES / 'warper.json'
 RATHENA = ROOT / 'upstream' / 'rathena'
 
 # Where the NPC stands: prt_fild08 just outside Prontera's south gate. Players from the gate land on 170,375
@@ -463,37 +464,11 @@ def render(towns, fields, dungeons) -> str:
     return '\n'.join(s.lines) + '\n'
 
 
-TABLE_HEAD = '''"""Which menu entries of 免費傳送師 lead to which map.
-
-Written by tools/datagen/build_warper_npc.py together with the NPC itself (warper_tw.txt): do not edit it by hand.
-A map that is not here is not offered by the warper. What the menus really show is compared again when talking.
-"""
-
-from __future__ import annotations
-
-# Kind of place to its regions: (menu entry, maps). The towns have no menu of regions.
-REGIONS: dict[str, tuple[tuple[str, str], ...]] = {
-'''
-
-
 def render_table(towns, fields, dungeons) -> str:
-    """As `ruff format` in ro_agent wants it: at most 120 columns, of which a Chinese character takes two."""
-    out = [TABLE_HEAD]
-    for kind, groups in (('城鎮', [('', towns)]), ('野外', fields), ('迷宮', dungeons)):
-        out.append(f'    "{kind}": (\n')
-        for name, entries in groups:
-            maps = ' '.join(e[0] for e in entries)
-            row = f'        ("{name}", "{maps}"),\n'
-            if sum(1 + (ord(c) > 0x2e7f) for c in row) - 1 <= 120:
-                out.append(row)
-                continue
-            out.append(f'        (\n            "{name}",\n')
-            lines = [maps] if len(maps) <= 105 else textwrap.wrap(maps, 91)
-            out += [f'            "{text} "\n' for text in lines[:-1]] + [f'            "{lines[-1]}",\n']
-            out.append('        ),\n')
-        out.append('    ),\n')
-    out.append('}\n')
-    return ''.join(out)
+    """Kind of place to its regions, each the menu entry and its maps. The towns have no menu of regions."""
+    kinds = {'城鎮': [('', towns)], '野外': fields, '迷宮': dungeons}
+    return table(__file__, {kind: [[name, ' '.join(e[0] for e in entries)] for name, entries in groups]
+                            for kind, groups in kinds.items()})
 
 
 def main() -> int:

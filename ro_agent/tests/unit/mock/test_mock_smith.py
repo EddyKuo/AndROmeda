@@ -148,6 +148,27 @@ def test_a_favourite_neither_gets_a_card_nor_is_one_that_goes_in(marked: int) ->
     assert Asks(world)(ActionKind.CARD_INSERT, **order).reason == "ProtectedItem: a favourite"
 
 
+@pytest.mark.parametrize(
+    ("marked", "reason"),
+    [(0, "a favourite"), (1, "it might take slot 6"), (2, "it might take slot 7")],
+)
+def test_nothing_locked_is_refined_or_used_up_for_it(marked: int, reason: str) -> None:
+    world = town(shirt(7), metal(), new_item(7, BLESSING, 9))
+    ask = Asks(world)
+    ask.to_the_smith()
+    ask(ActionKind.REFINE_PUT, **shirt(7).args())
+    world.bag[marked] = replace(world.bag[marked], favorite=True)
+    order = shirt(7).args() | {"material": ELUNIUM, "max_total": 10_000, "blessing": True}
+    assert ask(ActionKind.REFINE_DO, **order).reason == f"ProtectedItem: {reason}"
+
+
+def test_nothing_locked_is_put_into_the_window() -> None:
+    world = town(replace(shirt(), favorite=True))
+    ask = Asks(world)
+    ask.to_the_smith()
+    assert ask(ActionKind.REFINE_PUT, **shirt().args()).reason == "ProtectedItem: a favourite"
+
+
 def test_a_barter_shop_takes_things() -> None:
     world = town(new_item(6, ELUNIUM_STONE, 12))
     ask = Asks(world)
@@ -163,4 +184,115 @@ def test_a_barter_shop_takes_things() -> None:
     world.bag[0] = replace(world.bag[0], favorite=False)
     assert ask(ActionKind.BARTER_BUY, **key, rows=[line | {"amount": 2}]).result == {"spent": 0}
     assert world.has(ELUNIUM) == 2 and world.has(ELUNIUM_STONE) == 2
+    # The server leaves its window open, but the client closes it with the answer (ro_client windows/shops_inv_data.cpp,
+    # purchase_result, and its test shops_inv_test.cpp).
     assert world.frame(2).shop is not None and not world.frame(2).shop.open  # type: ignore[union-attr]
+    assert ask(ActionKind.SHOP_CLOSE).state is TicketState.NO_OP
+
+
+def test_what_lies_in_the_window_already_is_not_put_in_again() -> None:
+    world = town(shirt(), metal())
+    ask = Asks(world)
+    ask.to_the_smith()
+    ask(ActionKind.REFINE_PUT, **shirt().args())
+    lists = world.smith.revision
+    again = ask(ActionKind.REFINE_PUT, **shirt().args())
+    assert again.state is TicketState.NO_OP and world.smith.revision == lists
+    ask(ActionKind.REFINE_CLOSE)
+    assert ask(ActionKind.REFINE_CLOSE).state is TicketState.NO_OP
+
+
+def test_a_thing_without_materials_does_not_lie_in_the_window() -> None:
+    """The server's list is empty then and names no thing (ro_client windows/mail_refine_data.cpp)."""
+    world = town(shirt(20), metal())
+    ask = Asks(world)
+    ask.to_the_smith()
+    for lists in (1, 2):
+        assert (
+            ask(ActionKind.REFINE_PUT, **shirt(20).args()).reason == "InvalidTarget: it cannot be refined any further"
+        )
+        seen = world.frame(lists).refine
+        assert seen is not None and (seen.index, seen.item_id, seen.cannot_refine) == (None, None, True)
+        assert seen.revision == lists + 1
+
+
+@pytest.mark.parametrize("kind", [ActionKind.REFINE_PUT, ActionKind.REFINE_DO, ActionKind.CARD_INSERT])
+def test_the_dead_do_nothing_at_the_smith(kind: ActionKind) -> None:
+    world = town(shirt(), metal())
+    ask = Asks(world)
+    ask.to_the_smith()
+    world.me = replace(world.me, alive=False)
+    assert ask(kind, **shirt().args()).reason == "Dead"
+
+
+TWICE = "InvalidParams: a row or an item is listed twice"
+RISKY = "ProtectedItem: it might take slot 6"
+
+
+@pytest.mark.parametrize(
+    ("change", "lines", "why"),
+    [
+        # cost_refusal and plan_barter of ro_client game_api/action_plans.cpp, in their order.
+        ({}, [(1, SHIRT, 1), (1, SHIRT, 1)], TWICE),
+        ({}, [(1, SHIRT, 1), (2, SHIRT, 1)], TWICE),
+        ({}, [(1, SHIRT, 4)], "MissingItem: only 3 in stock"),
+        ({"cards": (HYDRA_CARD,)}, [(1, SHIRT, 1)], RISKY),
+        ({"grade": 1}, [(1, SHIRT, 1)], RISKY),
+        ({"options": 2}, [(1, SHIRT, 1)], RISKY),
+        ({"refine": 4}, [(1, SHIRT, 1)], RISKY),
+        ({"favorite": True}, [(1, SHIRT, 1)], RISKY),
+        # The server passes over what is worn, whatever is in it.
+        ({"equipped": True, "cards": (HYDRA_CARD,)}, [(1, SHIRT, 1)], f"MissingItem: item {FALCHION}"),
+        # Where a level is asked for, only that one counts.
+        ({"refine": 4}, [(3, ELUNIUM, 1)], f"MissingItem: item {FALCHION}"),
+        ({"refine": 7}, [(3, ELUNIUM, 1)], None),
+        ({}, [(1, SHIRT, 1)], None),
+    ],
+)
+def test_what_a_barter_shop_would_take(
+    change: dict[str, Any], lines: list[tuple[int, int, int]], why: str | None
+) -> None:
+    blade, seven = (ShopCost(FALCHION, 1),), (ShopCost(FALCHION, 1, refine=7),)
+    rows = (
+        ShopRow(SHIRT, 0, stock=3, row=1, cost=blade),
+        ShopRow(SHIRT, 0, row=2, cost=blade),
+        ShopRow(ELUNIUM, 0, row=3, cost=seven),
+    )
+    world = town(replace(new_item(6, FALCHION, 1), **change))
+    asked = swap(world, rows, lines)
+    assert (asked.state, asked.reason) == (
+        (TicketState.CONFIRMED, None) if why is None else (TicketState.REJECTED, why)
+    )
+    assert world.has(FALCHION) == (why is not None)
+
+
+def swap(world: TownWorld, rows: tuple[ShopRow, ...], lines: list[tuple[int, int, int]]) -> Ticket:
+    world.npcs = [replace(SWAPS, barter=rows)]
+    ask = Asks(world)
+    ask(ActionKind.DIALOG_TALK, target=SWAPS.key)
+    shop = world.frame(1).shop
+    assert shop is not None and shop.mode == "barter"
+    wanted = [{"row": row, "item_id": item, "amount": amount} for row, item, amount in lines]
+    return ask(ActionKind.BARTER_BUY, shop_key=shop.shop_key, revision=shop.revision, max_total=0, rows=wanted)
+
+
+def test_what_a_quest_needs_is_not_given_away() -> None:
+    world = town(new_item(6, ELUNIUM_STONE, 12))
+    world.protected = {ELUNIUM_STONE}
+    assert swap(world, (ORES,), [(1, ELUNIUM, 1)]).reason == f"ProtectedItem: a quest needs item {ELUNIUM_STONE}"
+
+
+@pytest.mark.parametrize(("room", "fits"), [(-800, True), (-801, False)])
+def test_a_barter_may_be_too_heavy(room: int, fits: bool) -> None:
+    """What is given away makes room for it: here five stones of 20 for one of 20."""
+    world = town(new_item(6, ELUNIUM_STONE, 5))
+    world.me = replace(world.me, weight=1_000, max_weight=1_000 + room)
+    asked = swap(world, (ORES,), [(1, ELUNIUM, 1)])
+    assert asked.reason == (None if fits else "Overweight") and world.has(ELUNIUM) == fits
+
+
+def test_what_is_worn_is_not_given_for_another() -> None:
+    worn, spare = new_item(5, FALCHION, 1, equipped=True), new_item(6, FALCHION, 1)
+    world = town(worn, spare)
+    assert swap(world, (ShopRow(SHIRT, 0, row=1, cost=(ShopCost(FALCHION, 1),)),), [(1, SHIRT, 1)]).reason is None
+    assert worn in world.bag and spare not in world.bag

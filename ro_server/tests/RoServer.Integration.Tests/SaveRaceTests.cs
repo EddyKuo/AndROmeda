@@ -97,6 +97,30 @@ public sealed class SaveRaceTests(ServerFixture f)
         Assert.Equal(5, Assert.Single(loaded, i => i.NameId == 501).Amount);
     }
 
+    [Fact]
+    public async Task ASaveThatComesAfterTheLogoutDoesNotUndoIt()
+    {
+        // code review R9-3: an autosave or map change save took its snapshot, the character left (a newer snapshot, then
+        // Unload), and only now the older one gets to the store
+        var (p, store, _, chars) = await OfflinePlayerAsync();
+        p.Character.Zeny = 100;
+        var late = new SaveSnapshot(p);
+        p.Character.Zeny = 40;
+        await store.SaveAsync(new SaveSnapshot(p));
+        store.Unload(p.CharId);
+        await store.SaveAsync(late);
+        Assert.Equal(40, (await chars.GetAsync(p.CharId))!.Zeny);
+        await store.SaveManyAsync([late]);
+        Assert.Equal(40, (await chars.GetAsync(p.CharId))!.Zeny);
+
+        // the next login goes on from there
+        var again = new Player(new NullClient(), p.AccountId, 0, (await chars.GetAsync(p.CharId))!);
+        await store.LoadAsync(again);
+        again.Character.Zeny = 55;
+        await store.SaveAsync(new SaveSnapshot(again));
+        Assert.Equal(55, (await chars.GetAsync(p.CharId))!.Zeny);
+    }
+
     private sealed class NullClient : RoServer.Core.IClient
     {
         public void Send(RoServer.Protocol.IPacket packet) { }

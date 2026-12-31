@@ -1,5 +1,5 @@
 # ro-agent 自己會插的卡片（items.cards，265 §5.29）。tools/datagen/build_agent_cards.py 由這份檔案產生
-#   ro_agent/src/ro_agent/rules/card_table.py（程式讀的表）
+#   ro_agent/src/ro_agent/rules/tables/card.json（程式讀的表）
 #
 # 每個部位一段，寫在前面的先插。每一張：
 #   card   「中文名 #id」。編號、名稱和能插的部位要和 rAthena 的 item_db_etc.yml 對得上。

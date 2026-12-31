@@ -121,6 +121,8 @@ def step(s: Situation) -> Outcome:
         # The training goes on without it.
         s.memory.quest = QuestMemory()
         return Hold(f"{name}先不做：{out.reason}")
+    if isinstance(out, Halt) and out.code == "quest_swings" and s.quest is not None and s.config.safety.keep_going:
+        return _later(s, s.quest, out.reason)
     return out
 
 
@@ -489,12 +491,13 @@ def bare_step(s: Situation) -> Outcome:
 
 
 def _wait(s: Situation, q: QuestMemory, step: QuestStep, name: str) -> Outcome:
-    """The time of a quest has to pass. For a longer one the others hunt. Or the script is about to take us on."""
+    """The time of a quest has to pass. For a longer one the others hunt. Or the script is about to take us on. That may
+    be in a field: whoever is struck there drinks and flees meanwhile."""
     if not step.when.timer:
         q.label, c = name, q.course
         c.there_ms = s.now if c.there_ms is None else c.there_ms
         if s.now - c.there_ms < TAKEN_ON_MS or not departure.can_request(s, "route"):
-            return Hold(name)
+            return Hold(name, yields=True)
         # It has forgotten us.
         return departure.start(s, "route", f"{name}：等不到，自己回去")
     left = progress.time_left(s, step.when.quests)
@@ -504,7 +507,7 @@ def _wait(s: Situation, q: QuestMemory, step: QuestStep, name: str) -> Outcome:
     if areas.on_ground(s):
         return None
     if left < WORTH_MS or not s.config.town_service.enabled or not departure.can_request(s, "route"):
-        return Hold(q.label)
+        return Hold(q.label, yields=True)
     return departure.start(s, "route", f"{q.label}，先去練功")
 
 
@@ -714,9 +717,10 @@ def _lead(s: Situation, q: QuestMemory, step: QuestStep, name: str) -> Outcome:
     if step.well_pct and q.talk is None and (out := _well(s, step)) is not None:
         return out
     if q.told_ms is not None and s.now - q.told_ms < SETTLE_MS:
-        return Hold(f"{name}：等待任務更新")
+        return Hold(f"{name}：等待任務更新", yields=True)
     if q.told_ms is not None and q.tries and s.now - q.told_ms < step.wait_ms:
-        return Hold(f"{name}：{(step.wait_ms - (s.now - q.told_ms)) // 1000 + 1} 秒後再問，NPC 說「{q.said}」")
+        seconds = (step.wait_ms - (s.now - q.told_ms)) // 1000 + 1
+        return Hold(f"{name}：{seconds} 秒後再問，NPC 說「{q.said}」", yields=True)
     if q.tries >= tries:
         q.tries = 0
         if step.when.guess:
@@ -809,8 +813,11 @@ def _step_in(s: Situation, q: QuestMemory, step: QuestStep, name: str) -> Outcom
             return Hold(f"{name}：{what}要我們等 {left // 1000 + 1} 秒")
         c.there_ms = s.now if c.there_ms is None else c.there_ms
         if s.now - c.there_ms < WARP_MS:
-            return Hold(f"{name}：等{what}反應")
+            return Hold(f"{name}：等{what}反應", yields=True)
         c.there_ms, c.doors = None, c.doors + 1
+        if c.doors >= max(step.tries, len(step.npcs) if step.in_turn else 1):
+            times, c.doors = c.doors, 0
+            return Halt("quest_stuck", f"{name}：走進{what} {times} 次都沒有反應")
         return arena.go(s, step.back or (x, y - OFF_CELLS), name, f"{what}沒有反應，退開再走一次")
     if step.in_turn and c.there_ms is not None and s.now - c.there_ms >= TRIED_MS:
         # Seen live in the temple of Odin: one of five places is open, the crowd there drove us off before the time was

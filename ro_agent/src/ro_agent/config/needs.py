@@ -61,11 +61,19 @@ class _Plan:
         self.seconds = [quests[change.to] for change in config.job_change if change.to in quests]
         self.trials = any(step.do == "trial" for job in self.seconds for step in job.steps)
         self.collects = any(step.items for job in self.seconds for step in job.steps)
+        # Somebody of the job talks only to who carries next to nothing, owns no Zeny, or has neither mount nor cart.
+        self.bares = any(step.bare for job in self.seconds for step in job.steps)
+        self.penniless = any(step.penniless for job in self.seconds for step in job.steps)
+        self.unburdened = any(step.unburdened for job in self.seconds for step in job.steps)
         self.builds = profile.builds.values()
         # Of the list of gear: the hunts, and what somebody makes. Who follows a leader goes nowhere for them.
         listed = self.items.gear.enabled and self.items.gear.goals and not config.party_follow.enabled
         self.pieces = profile.gear_goals.pieces.values() if listed else ()
         self.forges = any(step.do == "make" for piece in self.pieces for step in piece.steps)
+        # Nobody leaves a map that the player has named for a piece (job_quest.pieces).
+        plan = profile.training
+        stays = bool(plan.named or plan.aim) if plan is not None else config.lock_map.map is not None
+        self.barters = not stays and any(step.trades for piece in self.pieces for step in piece.steps)
         learns = any(PHARMACY == skill for one in self.builds for skill, *_ in one.skills)
         self.brews = town.enabled and self.items.craft.brew and learns
         # Every trip goes by the save point, one to hand in a quest too.
@@ -202,6 +210,8 @@ _ROWS = (
     _Row("act.equip", "精煉前脫下裝備，之後穿回去", _when(lambda p: p.refines, "items.refine")),
     _Row("act.equip", "插卡片前脫下裝備，之後穿回去", _when(lambda p: p.cards, "items.cards")),
     _Row("act.equip", "換上轉職送的武器", _when(lambda p: p.firsts or any(job.weapon for job in p.seconds), _CHANGE)),
+    _Row("act.equip", "轉職前把裝備脫下", _when(lambda p: p.bares, _CHANGE)),
+    _Row("act.equip", "轉職前下坐騎、放開獵鷹、卸下手推車", _when(lambda p: p.unburdened, _CHANGE)),
     _Row("act.equip", "練功路線的彈藥", _when(lambda p: p.routed, _ROUTE)),
     _Row("act.companion", "自動餵食", _config(_feeds, "companions"), optional=True),
     _Row(
@@ -237,6 +247,8 @@ _ROWS = (
     _Row("act.shop.buy", "購買裝備", _when(lambda p: p.buys_gear, "items.gear")),
     _Row("act.shop.buy", "購買精煉材料", _when(lambda p: p.refines, "items.refine")),
     _Row("act.shop.buy", "購買練功路線的補給", _when(lambda p: p.routed and p.town.enabled, _ROUTE)),
+    # The counter where one thing is given for another is a shop as well, and is gone to without ``town_service``.
+    _Row("act.shop.buy", "用材料換裝備清單上的裝備", _when(lambda p: p.barters, _GOALS), optional=True),
     _Row(
         "act.shop.sell",
         "賣出設定裡寫著要賣的物品",
@@ -247,6 +259,10 @@ _ROWS = (
     # A client from before 2026-12-29 cannot give this.
     _Row("act.refine", "精煉身上的武器和防具", _when(lambda p: p.refines, "items.refine"), optional=True),
     _Row("act.refine", "把卡片插進裝備", _when(lambda p: p.cards, "items.cards"), optional=True),
+    # Not optional, and before the trips: without it nobody is reborn, and that is to be heard before the start and not
+    # in front of the Valkyrie.
+    _Row("act.storage.deposit", "轉職前把身上的東西存進倉庫", _when(lambda p: p.bares, _CHANGE)),
+    _Row("act.storage.deposit", "轉生前把 Zeny 存進銀行", _when(lambda p: p.penniless, _CHANGE)),
     _Row("act.storage.deposit", "自動存倉", _when(lambda p: p.stores, _STORAGE), optional=True),
     # Not optional: things would go into the storage that nobody takes out again.
     _Row("act.storage.withdraw", "從倉庫領補給", _when(lambda p: p.stores and p.keeps, _STORAGE)),
@@ -259,6 +275,8 @@ _ROWS = (
     _Row("act.storage.withdraw", "從倉庫領精煉材料", _when(lambda p: p.stores and p.refines, "items.refine")),
     _Row("act.storage.withdraw", "從倉庫領要插的卡片", _when(lambda p: p.stores and p.cards, "items.cards")),
     _Row("act.storage.withdraw", "從倉庫領轉職的材料", _when(lambda p: p.collects, _CHANGE)),
+    _Row("act.storage.withdraw", "領回轉職前存進倉庫的東西", _when(lambda p: p.bares, _CHANGE)),
+    _Row("act.storage.withdraw", "領回轉生前存進銀行的 Zeny", _when(lambda p: p.penniless, _CHANGE)),
     _Row("act.storage.withdraw", "從倉庫領補給", _when(lambda p: p.stores and p.routed, _ROUTE)),
     # What the player has written goes before the build.
     _Row(

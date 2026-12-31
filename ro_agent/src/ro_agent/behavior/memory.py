@@ -195,9 +195,13 @@ class Patrol:
     stalled_ms: int = field(default=0, metadata=until("landing"))
     # Just come here, on foot or through the air: the round goes on with the nearest point.
     landed: bool = field(default=True, metadata=until("landing"))
-    # Without a round: where we are going, and where we have been or were going, oldest first.
+    # Without a round: where we are going, the stops on the way here, the last one at the end, and the parts of the map
+    # (movement.PART_CELLS) that we have been in.
     roam: Cell | None = field(default=None, metadata=until("landing"))
     roamed: list[Cell] = field(default_factory=list, metadata=until("landing"))
+    looked: set[Cell] = field(default_factory=set, metadata=until("landing"))
+    # From which corner of the map to which one the game found no way (movement.CORNER_CELLS).
+    no_way: set[tuple[Cell, Cell]] = field(default_factory=set, metadata=until("landing"))
     # Where the game would not go: no ground, or the end of the map.
     walls: list[Cell] = field(default_factory=list, metadata=until("landing"))
     # Out of the sight of a boss: where to, and how many ways in a row the game refused.
@@ -411,6 +415,8 @@ class Memory:
     chains: Chains = field(default_factory=Chains, metadata=until("parts"))
     # Job quests that did not work out (job_quest.put_off).
     quest_rests: Rests[str] = field(default_factory=Rests, metadata=until("stop"))
+    # The settings that errands have asked for of late, and when (job_quest.gather.ask_for).
+    changes: tuple[tuple[str, int], ...] = field(default=(), metadata=until("character"))
     # The step that a job quest had come to when its price was paid, where nothing else shows that it was. Kept on disk
     # (behavior/keeping.py) until the quest is in the log.
     paid: dict[str, int] = field(default_factory=dict, metadata=until("character"))

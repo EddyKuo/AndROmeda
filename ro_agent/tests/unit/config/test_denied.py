@@ -9,6 +9,8 @@ from settings_folders import PRESETS
 
 from ro_agent.config import book
 from ro_agent.config.catalog import JsonCatalog
+from ro_agent.config.denied import not_granted
+from ro_agent.config.gear_goals import GearGoals
 from ro_agent.config.loader import FileProfileLoader
 from ro_agent.config.needs import permissions_for
 from ro_agent.config.validate import ValidationReport, validate_profile
@@ -50,6 +52,23 @@ def test_a_plan_does_without_what_is_denied(tmp_path: Path, words: list[str], st
     assert found.ok and not labels & needs(found)
     told = " ".join(str(problem) for problem in found.warnings)
     assert all(f"：deny 有「{label}」，所以不" in told for label in labels) and "設定.yaml 第 1 行" in told
+
+
+@pytest.mark.parametrize("eden", ["false", "true", "{ enabled: true, gear: false }"])
+def test_without_loot_the_list_of_gear_and_its_quests_are_not_there(tmp_path: Path, eden: str) -> None:
+    """As if the plan itself had said that nothing goes by the list: what the player wants done there stays."""
+    text = f"plans:\n  甲: {{ {AUTO}, eden_quests: {eden} }}\n"
+    listed = report(tmp_path, text).profile
+    assert listed is not None and listed.gear_goals.careers and listed.eden_quests
+    denied = report(tmp_path, f"deny: [撿物品]\n{text}").profile
+    off = report(tmp_path, text.replace(" }\n", ", items: { gear: { goals: false } } }\n")).profile
+    assert denied is not None and off is not None and not denied.settings.items.gear.goals
+    assert denied.gear_goals == off.gear_goals == GearGoals()
+    assert denied.eden_quests == off.eden_quests and len(off.eden_quests) < len(listed.eden_quests)
+    assert bool(off.eden_quests) is (eden != "false")
+    # And what the game does not permit is the same.
+    lacks = not_granted(listed, set(LABELS) - {"act.pickup"})
+    assert (lacks.gear_goals, lacks.eden_quests) == (off.gear_goals, off.eden_quests)
 
 
 def test_both_places_count(tmp_path: Path) -> None:

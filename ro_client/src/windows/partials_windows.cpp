@@ -3,6 +3,7 @@
 #include "windows/companion_data.hpp"
 #include "windows/equip_misc_data.hpp"
 #include "windows/partials_data.hpp"
+#include "windows/social_data.hpp" // whose name an item carries
 
 #include <SDL3/SDL_timer.h>
 
@@ -487,7 +488,9 @@ void PartialsWindows::follow_server(const WindowContext& ctx, double now_ms) {
         seen_announce_ = data->announce_version;
         if (data->announce) announce_.set(ctx.text, data->announce->text, data->announce->color, now_ms);
     }
-    if (data->obtained_version != seen_obtained_) {
+    // Drawn again when the server has told whose name is on it.
+    const bool obtained_new = data->obtained_version != seen_obtained_;
+    if (obtained_new || (obtain_.visible(now_ms) && ctx.social && ctx.social->names_version != obtained_names_)) {
         seen_obtained_ = data->obtained_version;
         if (data->obtained) {
             const auto& item = data->obtained->item;
@@ -495,7 +498,9 @@ void PartialsWindows::follow_server(const WindowContext& ctx, double now_ms) {
             // DB.getItemName(item, { showItemSlots: false }): refine and name.
             std::string name = info ? (item.identified ? info->name : info->unid_name) : std::string{};
             if (name.empty()) name = ctx.name(item.item_id);
+            if (item.identified && ctx.social) name = ctx.social->name_on(item.item_id, item.cards, name);
             if (item.identified && item.refine) name = "+" + std::to_string(item.refine) + " " + name;
+            obtained_names_ = ctx.social ? ctx.social->names_version : 0;
             obtain_.set(ctx.text, ctx.item_icon ? ctx.item_icon(item.item_id) : nullptr, name, data->obtained->amount,
                         now_ms);
         }

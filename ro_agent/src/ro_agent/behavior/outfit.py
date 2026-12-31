@@ -340,6 +340,24 @@ def is_the_players(s: Situation, item: BagItem) -> bool:
     return bool(item.options and gear.level < ENCHANTED) or carded
 
 
+def is_made_over(s: Situation, item: BagItem) -> bool:
+    """Somebody has put more into it than we ever do: a grade, options, an enchantment, or a card that is not one of
+    ours. No card of ours goes into that, for good (town/cards.py), and it is not put at stake (town/forge.py).
+
+    Not the same as ``is_the_players``, which is about what stays on. That only the player can have put it on says
+    nothing here: so it is with every accessory, and there are cards for those. Nor do the cards that the list names for
+    it, for we put them in, and after the first one the second hole would stay empty. Nor the options of what is on the
+    list: the crimson weapons for Base 70 drop with them (rathena db/re/mob_db.yml), and we hunt for those."""
+    ours, gear = wishes.career(s), GEAR.get(item.item_id)
+    goals = [goal for goal in ours.goals if goal.item == item.item_id] if ours is not None else []
+    if item.grade or (item.options and not goals and (gear is None or gear.level < ENCHANTED)):
+        return True
+    named = PLAIN_CARDS | {card for goal in goals for card, _ in goal.cards}
+    return item.has_cards and any(
+        card and card not in named and not _is_preferred(s, card) for card in item.cards or ()
+    )
+
+
 def _in_the_way(s: Situation, item: BagItem) -> BagItem | None:
     """Of two accessories the game takes off the one on the left: the one on the right has to go first."""
     goal = wishes.of(s).to_wear(item.item_id)

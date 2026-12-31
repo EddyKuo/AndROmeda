@@ -12,12 +12,13 @@ from dataclasses import dataclass, field, replace
 
 from ro_agent.behavior import outfit, wishes
 from ro_agent.behavior.job_quest import progress
+from ro_agent.behavior.once import once_a_look
 from ro_agent.behavior.situation import LEFT_HAND, Situation, places_of
 from ro_agent.behavior.town import gear_goals, goods, money, outfitting
 from ro_agent.behavior.town.anvil import REFINE
 from ro_agent.behavior.town.balance import LEAST_MIN, Balance
 from ro_agent.behavior.town.money import For
-from ro_agent.behavior.town.ores import Till, care, dealer, everywhere, in_the_bag, is_on, sure, to_use
+from ro_agent.behavior.town.ores import Till, care, dealer, everywhere, in_the_bag, is_on, locked, sure, to_use
 from ro_agent.behavior.town.outfitting import Offer
 from ro_agent.behavior.town.state import RIGHT_HAND
 from ro_agent.config.gear_goals import Goal
@@ -122,7 +123,7 @@ def from_storage(s: Situation) -> Mapping[int, int]:
     risked = [blow.item for blow in found.blows if blow.choice.can_break and is_ours(s, blow.item)]
     if care(s).beyond_safe == "if_it_pays":
         # Whether it pays shows on a later trip, and by then the spare would be sold.
-        ours = (item for item in pieces(s) if not item.has_cards and is_ours(s, item))
+        ours = (item for item in pieces(s) if _has_its_like(s, item) and is_ours(s, item))
         risked += [item for item in ours if _may_be_risked_later(s, item)]
     others += [spare for item in risked if not _for_sale(s, item) and (spare := _spare(s, item, lying)) is not None]
     on_us = Counter(item.item_id for item in s.frame.bag if item.equipped)
@@ -155,8 +156,23 @@ def pieces(s: Situation, lying: tuple[BagItem, ...] = ()) -> list[BagItem]:
 
 
 def is_ours(s: Situation, item: BagItem) -> bool:
-    off = s.memory.town.anvil.off
-    return item.equipped or (item.index in off and off[item.index][0] == item.item_id)
+    return item.equipped or s.memory.town.anvil.took_off(item)
+
+
+@once_a_look(lambda s: tuple(s.memory.town.anvil.off.items()))
+def dressed(s: Situation) -> Situation:
+    """With all of it on that has come off for this work: so whatever is still on is asked about as it was before the
+    first piece came off. With an empty hand no shield is compared, and a rogue with a bow is taken for one with a
+    dagger."""
+    off = {item.index for item in s.frame.bag if not item.equipped and s.memory.town.anvil.took_off(item)}
+    if not off:
+        return s
+
+    def on(item: BagItem) -> BagItem:
+        return replace(item, equipped=True, worn_in=GEAR[item.item_id].slots if item.item_id in GEAR else item.fits_in)
+
+    bag = tuple(on(item) if item.index in off else item for item in s.frame.bag)
+    return replace(s, context=replace(s.context, frame=replace(s.frame, bag=bag)))
 
 
 def _listed(s: Situation, item: BagItem) -> Goal | None:
@@ -185,7 +201,7 @@ def _rank(item: BagItem) -> tuple[bool, int, int]:
 
 def next_is_near(s: Situation, item: BagItem) -> bool:
     """The list has something else for this place, and it is to be had before long: whatever is done to ours is lost."""
-    if item.index in s.memory.town.anvil.off:
+    if s.memory.town.anvil.took_off(item):
         # With nothing on there everything has room; and it was looked at before it came off. Seen live: a Katar was
         # taken off for the smith and put on again, trip after trip, and he never got it.
         return False
@@ -259,14 +275,14 @@ def _may_be_risked_later(s: Situation, item: BagItem) -> bool:
 def may_break(s: Situation, item: BagItem) -> bool:
     """It is to go on beyond the safe limit, or may be once we know whether that pays. No card before that: it would be
     lost too, and what holds one is not tried. Seen live: two cards went in on the way to the smith."""
-    if not is_on(s) or care(s).beyond_safe != "if_it_pays" or item.has_cards or not is_ours(s, item):
+    if not is_on(s) or care(s).beyond_safe != "if_it_pays" or not is_ours(s, item) or not _has_its_like(s, item):
         return False
     level, goal, lying = item.refine or 0, _goal(s, item), _lying(s)
     if max(level, refining.safe_limit(item.item_id)) >= goal or _another(s, item, lying) is None:
         return False
     if _may_be_risked_later(s, item):
         return True
-    till = Till(to_use(s, everywhere(s), {}), to_spend(s), dealer(s))
+    till = Till(to_use(s, everywhere(s), {}), to_spend(s), dealer(s), locked(s))
     return _dared(s, item, level, goal, till, lying) is not None
 
 
@@ -276,6 +292,9 @@ def within_reach(s: Situation) -> int:
 
 def _waits_for_a_better_one(s: Situation, item: BagItem, zeny: float, points: float, offers: list[Offer]) -> bool:
     """The next one of the shops gives more for the money, and is not out of reach."""
+    if s.memory.town.anvil.took_off(item):
+        # It was looked at before it came off.
+        return False
     slots, most = GEAR[item.item_id].slots, within_reach(s)
     return any(
         GEAR[offer.item_id].slots & slots
@@ -290,10 +309,10 @@ def _waits_for_a_better_one(s: Situation, item: BagItem, zeny: float, points: fl
 
 def plan(s: Situation, stock: Mapping[int, int], zeny: int, lying: tuple[BagItem, ...] = ()) -> Plan:
     """Up to the safe limits first, piece by piece; then the tries that can fail."""
-    till, blows = Till(stock, zeny, dealer(s)), list[Blow]()
+    till, blows = Till(stock, zeny, dealer(s), locked(s)), list[Blow]()
     left = care(s).tries_per_trip - s.memory.town.anvil.tries
-    # With something of ours off, anything would be better.
-    offers = [] if s.memory.town.anvil.off else outfitting.clear_offers(s)
+    whole = dressed(s)
+    offers = outfitting.clear_offers(whole)
     ours = [(item, _goal(s, item)) for item in pieces(s, lying)]
     for item, goal in ours:
         steps, found, trial = refining.steps_of(item.item_id), list[Blow](), till.copy()
@@ -306,7 +325,7 @@ def plan(s: Situation, stock: Mapping[int, int], zeny: int, lying: tuple[BagItem
         points = sum(map(_adds, found))
         if (
             found
-            and not next_is_near(s, item)
+            and not next_is_near(whole, item)
             and not _waits_for_a_better_one(s, item, till.zeny - trial.zeny, points, offers)
         ):
             till, blows = trial, blows + found
@@ -329,7 +348,7 @@ def _risky(
     begun = {blow.item.index for blow in before}
     for item, goal in ours:
         at = item.refine or 0
-        if item.index in begun or not _goes_beyond(s, item) or next_is_near(s, item):
+        if item.index in begun or not _goes_beyond(s, item) or next_is_near(dressed(s), item):
             continue
         choice = _dared(s, item, at, goal, till, lying)
         if choice is None:
@@ -368,9 +387,14 @@ def _dared(s: Situation, item: BagItem, at: int, goal: int, till: Till, lying: t
     return best
 
 
+def _has_its_like(s: Situation, item: BagItem) -> bool:
+    """Another one of the kind is as good: no card would be lost with it, nor what somebody has put into it."""
+    return not item.has_cards and not outfit.is_made_over(s, item)
+
+
 def _another(s: Situation, item: BagItem, lying: tuple[BagItem, ...] = ()) -> float | None:
-    """What it costs when this one breaks. None: there is nothing to take its place, or it holds a card."""
-    if item.has_cards:
+    """What it costs when this one breaks. None: there is nothing to take its place."""
+    if not _has_its_like(s, item):
         return None
     if not is_ours(s, item):
         # As it is it does not get worn.

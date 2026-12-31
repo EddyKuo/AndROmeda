@@ -142,6 +142,7 @@ boosts 加速與補 SP 藥水
 speed 加速藥水種類
 carry 帶幾瓶
 syrups 藍色糖漿瓶數
+syrups_by_hand 會普攻的帶幾瓶糖漿
 foe_sp_below 打任務怪喝糖漿的 SP
 foe_syrups 留給任務怪的糖漿
 
@@ -330,6 +331,7 @@ craft 製作裝備
 forge 自己打造
 Craft.npc 請 NPC 做
 brew 自己做藥水
+old_pharmacist 藍草換成藥水
 max_zeny 做一件最多花費
 goals 照裝備清單準備
 goal_max_hours 一件最多打幾小時
@@ -446,6 +448,7 @@ min_threat_weight 威脅到多少
 single_hit_damage 一下的傷害
 on_deadly_blow 下一擊會死
 critical_below 快死的 HP
+heal_anyway_below 不留 SP 也要補血
 scratch_pct 傷害太小不管
 scratch_pct_on_the_way 路上傷害太小不管
 after_sec 幾秒找不到怪
@@ -505,6 +508,7 @@ saving_zeny 存錢時當自己多窮
 cheap_first_above_pct 多少血以上喝便宜的
 eat_below_pct 血少於多少就吃
 eat_sp_below_pct 魔力少於多少就吃
+sp_zeny 補魔力值多少錢
 food_weight_pct 食物占負重幾 %
 food_counts_pct 食物抵多少藥水
 small_change_zeny 小錢不限比例
@@ -570,6 +574,9 @@ deaths_an_hour 賺錢時最多死幾次
 good_map_from_level 幾級起去好賺的
 novice_until_level 幾級前回新手區
 as_good_pct 差多少算一樣好
+watch_min 幾分鐘看一次殺多少
+few_kills_pct 殺太少就換圖
+empty_rest_min 被打光的隔多久再去
 money_map_min 賺錢地圖看幾分鐘
 early_loss_zeny 一開始虧多少就看
 early_loss_min 一開始撐不到幾分鐘

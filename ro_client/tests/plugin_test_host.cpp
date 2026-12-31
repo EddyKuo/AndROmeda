@@ -367,7 +367,7 @@ struct World : Game {
         if (walking) open.erase(a.ticket_id);
         return walking;
     }
-    void stop_automation() override {
+    void stop_automation(bool) override {
         target.clear();
         write();
         print(object({{"state", "automation stopped"}}));

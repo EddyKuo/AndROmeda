@@ -10,7 +10,7 @@ from pathlib import Path
 import pytest
 from quest_world import ARCHER, HUNTER_ID, PRESETS, warper
 
-from ro_agent.behavior.job_quest import lessons
+from ro_agent.behavior.job_quest import lessons, untaught
 from ro_agent.behavior.memory import Memory
 from ro_agent.behavior.planner import RulePlanner
 from ro_agent.behavior.situation import Situation
@@ -246,6 +246,20 @@ async def test_with_all_of_it_in_the_storage_only_the_way(tmp_path: Path, route:
     assert not run.world.been & {"pay_fild01", "pay_fild08", "pay_fild06", "pay_fild10"}
 
 
+async def test_the_potion_for_the_lesson_is_not_drunk(tmp_path: Path) -> None:
+    """Seen live: bought for him, drunk at 65 % HP by the usual settings, and bought again, 13 times."""
+
+    def hurt(world: LessonWorld) -> None:
+        world._take(RED_POTION, world.has(RED_POTION))
+        rest = [item for item in MATERIALS.values() if item.item != RED_POTION]
+        world.bag += [new_item(50 + at, item.item, item.count) for at, item in enumerate(rest)]
+        world.me = replace(world.me, max_hp=20_000, hp=13_000)
+
+    run = Run(tmp_path, hurt, more="    items: { gear: { goals: false } }")
+    await run.until(lambda: run.world.learned == 1)
+    assert len([why for why in run.reasons if why == "買補給"]) <= 2, run.reasons
+
+
 async def test_where_nothing_falls_the_training_goes_on(tmp_path: Path) -> None:
     run = Run(tmp_path, lambda world: setattr(world, "barren", True), more="    job_quests: { skill_max_min: 10 }")
     await run.until(lambda: is_gathering(run.controller.view().profile_name))
@@ -296,19 +310,19 @@ def me(**changes: object) -> Callable[[LessonWorld], None]:
 )
 def test_who_can_be_taught(tmp_path: Path, change: Callable[[LessonWorld], None], wanted: bool) -> None:
     s = seen(tmp_path, change)
-    quest = lessons.missing(s)
+    quest = untaught.missing(s)
     assert (quest is not None and lessons._may_be_taught(s, quest)) is wanted
 
 
 def test_not_when_it_is_off(tmp_path: Path) -> None:
     s = seen(tmp_path, nothing, more="    items: { craft_arrows: { enabled: false } }")
-    assert LESSON.name not in s.profile.skill_quests and lessons.find(s) is None and not lessons.reserve(s)
+    assert LESSON.name not in s.profile.skill_quests and lessons.find(s) is None and not untaught.reserve(s)
 
 
 def test_a_map_that_the_player_names_is_not_left_for_the_materials(tmp_path: Path) -> None:
     s = seen(tmp_path, nothing, "prt_fild08")
     s.memory.town.stored = {907: 20, 921: 7, 906: 41, TRUNK: 12}
-    assert lessons.reserve(s) and lessons.find(s) is None
+    assert untaught.reserve(s) and lessons.find(s) is None
     assert not lessons._has_all(s)
     s.memory.town.stored[TRUNK] = 13
     assert lessons._has_all(s)
@@ -318,7 +332,7 @@ def test_shortly_before_the_rebirth_it_is_left(tmp_path: Path) -> None:
     more = "    job_change: [{ to: 弓箭手 }, { to: 獵人 }, { to: 轉生 }]"
     for level, wanted in ((60, True), (90, False)):
         s = seen(tmp_path, me(job_id=HUNTER_ID, base_level=level), more=more)
-        quest = lessons.missing(s)
+        quest = untaught.missing(s)
         assert quest is not None and lessons._may_be_taught(s, quest) is wanted
 
 
@@ -328,7 +342,7 @@ def test_what_he_asks_for_is_kept_from_the_first_job_on(tmp_path: Path) -> None:
         world.me = replace(world.me, base_level=20, job_level=10)
 
     s = seen(tmp_path, loot)
-    assert lessons.reserve(s) == {907: 20, 921: 7, 906: 41, TRUNK: 13}
+    assert untaught.reserve(s) == {907: 20, 921: 7, 906: 41, TRUNK: 13}
     # And no more than that.
     assert [one.spare for one in storing.verdicts(s) if one.item.item_id == TRUNK] == [7]
 
@@ -396,7 +410,7 @@ def test_whoever_is_soon_born_anew_waits_for_the_skill_and_keeps_nothing_for_it(
     more = "    job_change: [{ to: 商人 }, { to: 鐵匠 }, { to: 轉生 }]"
     for level, wanted in ((88, {JUICE: 1, SPORES: 50}), (93, {})):
         s = on_the_way(seen(tmp_path, smith(base_level=level), more=more))
-        assert lessons.reserve(s) == wanted and (lessons.find(s) is not None) is bool(wanted)
+        assert untaught.reserve(s) == wanted and (lessons.find(s) is not None) is bool(wanted)
 
 
 def test_the_skills_can_be_left_to_the_player(tmp_path: Path) -> None:

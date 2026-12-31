@@ -13,6 +13,10 @@
 // - rathena's map server finalize runs map_quit for everyone, which closes the shops and deletes the rows, so its
 //   autotraders only come back after a crash. Here a clean stop saves the autotraders with their shops (GameServer
 //   SaveAllAsync) and they come back on the next start, which is what this feature is for.
+// - do_init_vending_autotrade empties the tables as soon as it has read them, so a crash before
+//   feature.autotrade_open_delay is over loses every shop. Here the rows of a shop stay until it is open again or
+//   cannot open (Capture gives the stored shop until then), and the ids of new shops start after the stored ones, not
+//   at 1 again (Vending.IdsAfter), so that no new shop takes the place of a stored one (code review R9-3).
 // - cartinventory_id is the cart item's database row id (rathena's cart_inventory id).
 // Buying stores: src/map/buyingstore.cpp:116-240 (buyingstore_create: the buyingstores / buyingstore_items rows),
 // 446-450 (buyingstore_trade: the limit), 596-655 (buyingstore_reopen), 660-760 (do_init_buyingstore_autotrade), with
@@ -52,6 +56,9 @@ public sealed class AutotradeState
     public int Flags { get => _flags; set => _flags = value; }
     /// <summary>The sit value of the vendings row (the character is sat down again when the shop reopens).</summary>
     public int Sit { get; set; }
+    /// <summary>The stored shop or buying store that opens again: what a save writes while Flags has 2 or 4.</summary>
+    public AutotradeShop? StoredShop { get; set; }
+    public AutotradeBuyingStore? StoredBuyingStore { get; set; }
 }
 
 public static class Autotrade
@@ -112,12 +119,12 @@ public static class Autotrade
     /// <summary>
     /// The vendings row of an open shop as vending_openvending / vending_update write it, or null when no shop is open
     /// (vending_closevending deletes the rows). Call where the player's state is read (its map queue). Sold out
-    /// entries and cart items without a row yet are not written.
+    /// entries and cart items without a row yet are not written. A stored shop that is not open again yet is as it was.
     /// </summary>
     public static AutotradeShop? Capture(Player p, MapInstance? map)
     {
         var st = VendingState.Of(p);
-        if (!st.Open) return null;
+        if (!st.Open) return AutotradeState.Of(p) is var at && (at.Flags & ReopenVending) != 0 ? at.StoredShop : null;
         var cart = CartState.Of(p);
         var items = new List<AutotradeItem>();
         foreach (var e in st.Entries)
@@ -132,12 +139,13 @@ public static class Autotrade
 
     /// <summary>
     /// The buyingstores row of an open buying store as buyingstore_create / buyingstore_trade write it, or null when none
-    /// is open (buyingstore_close deletes the rows). Call on the player's map queue.
+    /// is open (buyingstore_close deletes the rows). Call on the player's map queue. A stored one that is not open again
+    /// yet is as it was.
     /// </summary>
     public static AutotradeBuyingStore? CaptureBuyingStore(Player p, MapInstance? map)
     {
         var st = BuyingStoreState.Of(p);
-        if (!st.Open) return null;
+        if (!st.Open) return AutotradeState.Of(p) is var at && (at.Flags & ReopenBuyingStore) != 0 ? at.StoredBuyingStore : null;
         var items = st.Items.Select((it, i) => new AutotradeBuyingItem(i, it.ItemId, it.Amount, it.Price)).ToList();
         var name = (map ?? p.Map ?? p.PendingMap)?.Name ?? p.Character.LastMap;
         return new AutotradeBuyingStore(st.BuyerId, p.AccountId, p.CharId, p.Character.Sex == "F" ? "F" : "M", name, p.X, p.Y, st.Title,
@@ -194,10 +202,15 @@ public static class Autotrade
         };
     }
 
-    /// <summary>pc_setnewpc for an autotrader (state.autotrade = 1|2, or 1|4 for a buying store) and the at_monsterignore block.</summary>
-    public static void MarkLoading(Player p, Data.BattleConfig battle, bool buyingStore = false)
+    /// <summary>
+    /// pc_setnewpc for an autotrader (state.autotrade = 1|2 for its stored shop, 1|4 for its stored buying store) and the
+    /// at_monsterignore block.
+    /// </summary>
+    public static void MarkLoading(Player p, Data.BattleConfig battle, AutotradeShop? shop, AutotradeBuyingStore? store)
     {
-        AutotradeState.Of(p).Flags = On | (buyingStore ? ReopenBuyingStore : ReopenVending);
+        var st = AutotradeState.Of(p);
+        (st.StoredShop, st.StoredBuyingStore) = (shop, store);
+        st.Flags = On | (shop is not null ? ReopenVending : 0) | (store is not null ? ReopenBuyingStore : 0);
         ScriptUnits.SetBlock(p, ScriptUnits.PcBlockImmune, battle.Get("at_monsterignore", 0) != 0);
     }
 

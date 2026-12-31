@@ -21,7 +21,7 @@ from ro_agent.config.problem import Problem
 from ro_agent.config.routes import Named, Route, Stage, Step, Training, ammo_at
 from ro_agent.config.tree import Map, Node, Scalar, Seq, step, to_data
 from ro_agent.engine.types import SourceRef
-from ro_agent.rules import map_names
+from ro_agent.rules import map_names, room_table
 
 NAME = "maps.json"
 LABEL = f"presets/{NAME}"
@@ -196,11 +196,13 @@ def not_one(grounds: Grounds, text: str, some: Sequence[Ground]) -> str:
     why = WHY_NOT.get(grounds.without.get(text.casefold(), ""), "沒有這張地圖的資料")
     return (
         f"「{text}」不能直接拿來練功：{why}。遊戲裡打 /where 可以看地圖代號；"
-        f"真的要去，就拿掉 route，改寫 lock_map: {{ map: {text}, waypoints: [[X, Y], [X, Y]] }} 和 home: 補給的城"
+        f"真的要去，就拿掉 route，改寫 lock_map: {{ map: {text}, waypoints: [[X, Y], [X, Y]] }}、home: 補給的城，"
+        "和 includes: [職業的打法檔]"
     )
 
 
 def warnings(choices: Sequence[Choice]) -> list[Problem]:
+    """From room to room it flies by itself (behavior.movement), so there is nothing to be told about those maps."""
     return [
         Problem(
             f"{choice.ground.text}被隔成好幾塊，免費傳送師放你下來的那一塊只占 {choice.ground.share}%，"
@@ -209,7 +211,7 @@ def warnings(choices: Sequence[Choice]) -> list[Problem]:
             "config.route",
         )
         for choice in choices
-        if choice.ground.share < LITTLE
+        if choice.ground.share < LITTLE and choice.ground.map not in room_table.ROOMS
     ]
 
 

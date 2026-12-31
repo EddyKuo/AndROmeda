@@ -120,6 +120,7 @@ def test_the_ready_made_profiles_are_careful(loader: FileProfileLoader) -> None:
         "自動組隊",
         "存錢",
         "收集材料",
+        "採藥草",
         *PARTY,
     }
     for name in ("新手練功", "遠程獵人", "瞬移找怪"):

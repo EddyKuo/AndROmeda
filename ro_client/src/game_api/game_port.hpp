@@ -91,8 +91,9 @@ public:
     // True when nothing more will be sent for it.
     virtual bool cancel(const Action& action) = 0;
     // Takeover, lost lease, emergency stop, disconnect: ends every approach, repeat attack and navigation
-    // a plugin began. Never undoes what the server already has.
-    virtual void stop_automation() = 0;
+    // a plugin began. Never undoes what the server already has. close_windows: unless the player took over, what
+    // the server holds open for the plugin is closed as well, once no payment is under way.
+    virtual void stop_automation(bool close_windows) = 0;
 
     [[nodiscard]] virtual Price price_of(const Action& action) = 0;
     [[nodiscard]] virtual std::int64_t zeny() const = 0;

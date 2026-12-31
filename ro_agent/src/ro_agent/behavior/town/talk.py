@@ -70,6 +70,20 @@ def pick(texts: Sequence[str]) -> Chooser:
     return choose
 
 
+def by_words(s: Situation, wanted: Sequence[Sequence[str]]) -> Chooser:
+    """One menu after the other, by the words on the screen or by those that the server has sent."""
+
+    def choose(options: Sequence[str], menus: int) -> int | None:
+        sent = s.frame.dialog.server_options if s.frame.dialog is not None else ()
+        for shown in (options, sent) if menus < len(wanted) else ():
+            found = [i for i, option in enumerate(shown) if plain(option) in wanted[menus]]
+            if len(found) == 1:
+                return found[0]
+        return None
+
+    return choose
+
+
 def entry(index: int) -> Chooser:
     """That one of the first menu; another menu is not expected."""
 

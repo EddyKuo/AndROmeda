@@ -54,6 +54,13 @@ public static class BuyingStore
 
     private static int _nextId;
 
+    /// <summary>New stores get ids above id: the highest of the stored ones, whose rows are kept (Autotrade.cs).</summary>
+    public static void IdsAfter(int id)
+    {
+        int now;
+        while ((now = Volatile.Read(ref _nextId)) < id) Interlocked.CompareExchange(ref _nextId, id, now);
+    }
+
     /// <summary>
     /// buyingstore_setup (ALL_BUYING_STORE): the client opens the buying store window with slots entries. 0 on success, 1
     /// when the player cannot open one now.

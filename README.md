@@ -628,6 +628,10 @@ client 會自己找 `assets/twro/*.grf`、外觀表和封包長度表，在 `dis
 
 ![世界地圖](docs/images/world_map.jpg)
 
+**掉落物**：大地圖的說明框會列出每種魔物掉什麼、機率多少（已算上你的等級差）。在地圖上按右鍵打開完整清單，有圖示、機率、數量和重生時間。想找某樣東西時輸入 `/drops 藍色藥草`，會列出哪裡的哪些魔物會掉，包含地下城，大地圖上同時標成橘色。機率是伺服器 1 倍時的數字，說明見 [336 §7](docs/3-features/33-ui/336-world-map-monsters.md)。
+
+![掉落物反查](docs/images/map_drops.jpg)
+
 **隊伍、好友、公會**：主要用聊天指令，沒加入時視窗上就寫著要打什麼，例如 `/organize 隊名`、`/invite 名字`、`/friend 名字`、`/guild 公會名`。
 
 ![隊伍視窗](docs/images/party.jpg)

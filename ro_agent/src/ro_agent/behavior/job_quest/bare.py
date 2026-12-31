@@ -15,6 +15,7 @@ from ro_agent.behavior.situation import Halt, Hold, Outcome, Situation
 from ro_agent.behavior.town import departure, errands, goods, travel
 from ro_agent.behavior.town.places import Place, same_map
 from ro_agent.behavior.town.state import TALKING, TRADES, WINDOWS, Trip
+from ro_agent.config.denied import keeps_out_of_storage
 from ro_agent.config.job_quests import Bare, QuestStep
 from ro_agent.engine.types import ActionKind, BagItem, Priority, StorageState, Unit
 from ro_agent.rules.geometry import square_distance
@@ -64,6 +65,9 @@ def strip(s: Situation, q: QuestMemory, step: QuestStep, name: str) -> Outcome:
         if town.talk is not None and town.talk.about in ("storage", "save"):
             town.talk = None
         return None
+    if why := keeps_out_of_storage(s.profile):
+        # Before anything is taken off: naked and with a full bag is worse than dressed.
+        return Halt("quest_by_hand", f"{name}：要空手才能說話，但{why}，不會替你存。請自己把東西脫下來存好，再繼續")
     label = f"{name}：要空手才能說話，先把東西放進倉庫"
     if not s.config.town_service.storage_npc and step.bare.kafra is None:
         return Halt("quest_by_hand", f"{name}：負重要是 0，請把身上的東西脫下來、全部存進倉庫")
@@ -190,11 +194,12 @@ def _is_there(s: Situation, step: QuestStep) -> bool:
 
 
 def _drink(s: Situation, potion: BagItem, name: str) -> Outcome:
+    # Between two bottles we may flee, and drink one of those that the settings want for a low HP.
     if s.waiting(ActionKind.USE_ITEM) or (potion.ready_at_ms is not None and potion.ready_at_ms > s.now):
-        return Hold(f"{name}：喝完帶著上路的藥水")
+        return Hold(f"{name}：喝完帶著上路的藥水", yields=True)
     if (refused := s.memory.why_suspended(item_key(potion.item_id))) is not None:
         # Seen live: 935 times in two minutes.
-        return Hold(f"{name}：{goods.name_of(s, potion)}{refused}，等一下再喝")
+        return Hold(f"{name}：{goods.name_of(s, potion)}{refused}，等一下再喝", yields=True)
     label = f"喝掉{goods.name_of(s, potion)}，還有 {potion.amount:,} 瓶"
     return s.use(potion, label, f"{name}：要空手才能說話", None)
 

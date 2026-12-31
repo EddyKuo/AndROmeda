@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-"""Builds ro_agent/src/ro_agent/rules/boost_table.py: the potions of attack speed that shops sell, what they do, and
-which jobs can drink them. ro-agent buys and drinks the best one (docs/2-dev/26-agent/265 §5.13).
+"""Builds ro_agent/src/ro_agent/rules/tables/boost.json: the potions of attack speed that shops sell, what they do,
+and which jobs can drink them. ro-agent buys and drinks the best one (docs/2-dev/26-agent/265 §5.13).
 
   python tools/datagen/build_agent_boosts.py --rathena upstream/rathena --tables dist/data/tables
   python tools/datagen/build_agent_boosts.py --rathena upstream/rathena --tables dist/data/tables --check
@@ -14,16 +14,15 @@ from __future__ import annotations
 import argparse
 import re
 import sys
-import textwrap
 from pathlib import Path
 
 from agent_items import USABLE, items
 from agent_stamps import finish, watch
-from build_agent_bows import ROOT
+from agent_tables import TABLES, table
 from build_agent_routes import Tables
 from build_agent_weapons import LINES
 
-OUT = ROOT / "ro_agent" / "src" / "ro_agent" / "rules" / "boost_table.py"
+OUT = TABLES / "boost.json"
 EVERYBODY = LINES | {
     "Archer": ["archer", "archer_high"],
     "Hunter": ["hunter", "sniper", "ranger", "ranger_t", "windhawk"],
@@ -49,7 +48,7 @@ def build(rathena: Path, tables: Path) -> tuple[str, list[str]]:
         if cells[0] == "status" and cells[2] in ICONS:
             numbers[cells[2]] = int(cells[1])
     known = items(rathena, USABLE)
-    rows, jobs_of_all = [], []
+    speed = {}
     for item in DRINKS:
         row = known[item]
         found = re.search(r"SC_ASPDPOTION(\d),(\d+)", row["Script"])
@@ -57,31 +56,22 @@ def build(rathena: Path, tables: Path) -> tuple[str, list[str]]:
         jobs = row.get("Jobs") or {"All": True}
         lines = [ids for name, ids in EVERYBODY.items() if jobs.get(name, jobs.get("All", False))]
         ids = sorted({number for line in lines for number in names.ids_of(line, wrong)})
-        text = textwrap.fill(" ".join(map(str, ids)), 112, initial_indent=" " * 4, subsequent_indent=" " * 4)
-        status = numbers[ICONS[int(found[1])]]
-        jobs_of_all.append(f'    {item}: """\n{text}\n    """,\n')
-        rows.append(f"    {item}: Boost({status}, {row.get('EquipLevelMin', 0)}, _jobs({item})),\n")
-    text = (
-        '"""Made by tools/datagen/build_agent_boosts.py from the item database. Not to be changed by hand."""\n\n'
-        "from __future__ import annotations\n\n"
-        "from collections.abc import Mapping\nfrom typing import NamedTuple\n\n\n"
-        "class Boost(NamedTuple):\n    # What shows while it works, for half an hour.\n    status: int\n"
-        "    # Base level.\n    level: int\n    jobs: frozenset[int]\n\n\n"
-        f"_JOBS = {{\n{''.join(jobs_of_all)}}}\n\n\n"
-        "def _jobs(item: int) -> frozenset[int]:\n    return frozenset(map(int, _JOBS[item].split()))\n\n\n"
-        "# The best one first.\n"
-        f"SPEED: Mapping[int, Boost] = {{\n{''.join(rows)}}}\n"
-        "# While one of these is on, a potion that is no better does nothing.\n"
-        f"FASTER = {tuple(numbers[icon] for icon in ICONS)}\n"
-        "# 藍色糖漿: SP for who fights with magic. The blue potion itself is in no shop.\n"
-        f"SYRUP, SYRUP_LEVEL = {SYRUP}, {known[SYRUP]['EquipLevelMin']}\n"
+        speed[item] = numbers[ICONS[int(found[1])]], row.get("EquipLevelMin", 0), ids
+    text = table(
+        __file__,
+        {
+            "speed": speed,
+            "faster": [numbers[icon] for icon in ICONS],
+            "syrup": SYRUP,
+            "syrup_level": known[SYRUP]["EquipLevelMin"],
+        },
     )
     return text, wrong
 
 
 def main() -> int:
     watch()
-    parser = argparse.ArgumentParser(description="Builds ro_agent/src/ro_agent/rules/boost_table.py")
+    parser = argparse.ArgumentParser(description="Builds ro_agent/src/ro_agent/rules/tables/boost.json")
     parser.add_argument("--rathena", type=Path, required=True)
     parser.add_argument("--tables", type=Path, required=True, help="the folder with agent_catalog.tsv")
     parser.add_argument("--check", action="store_true", help="only tell whether the file is up to date")

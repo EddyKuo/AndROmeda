@@ -54,6 +54,13 @@ public static class Vending
     public const int MessageSize = 80;   // map.hpp MESSAGE_SIZE
     private static int _nextId;
 
+    /// <summary>New shops get ids above id: the highest of the stored ones, whose rows are kept (Autotrade.cs).</summary>
+    public static void IdsAfter(int id)
+    {
+        int now;
+        while ((now = Volatile.Read(ref _nextId)) < id) Interlocked.CompareExchange(ref _nextId, id, now);
+    }
+
     /// <summary>The player sells or is about to (pc_putitemtocart and friends refuse then).</summary>
     public static bool IsBusy(Player p) => VendingState.Of(p).Open || VendingState.Of(p).Prevend > 0 || BuyingStoreState.Of(p).Open;
 

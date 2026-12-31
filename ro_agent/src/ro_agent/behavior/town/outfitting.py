@@ -417,14 +417,9 @@ def _shops(s: Situation, ahead: bool) -> list[tuple[str, str]]:
     the wing home need not be there yet."""
     service = s.config.town_service
     found = [("", place) for place in service.gear_shops]
-    if _may_go_far(s) and (_can_come_back(s) or (ahead and _is_near(s))):
+    if warper.serves(s) and (_can_come_back(s) or (ahead and warper.is_near_home(s))):
         found += [(town, place) for town, places in service.far_armouries.items() for place in places]
     return found
-
-
-def _may_go_far(s: Situation) -> bool:
-    from_level = _rule(s).other_towns_from_level
-    return s.config.server_features.tw_warper and 0 < from_level <= (s.me.base_level or 0)
 
 
 def may_go_far(s: Situation) -> bool:
@@ -434,16 +429,18 @@ def may_go_far(s: Situation) -> bool:
 
 def can_go_far(s: Situation) -> bool:
     """Also for whoever buys no gear by himself."""
-    return _may_go_far(s) and _can_come_back(s)
+    return warper.serves(s) and _can_come_back(s)
 
 
-def _is_near(s: Situation) -> bool:
-    home = s.config.town_service.save_map
-    return home is not None and s.label("map", home).casefold() in warper.NEAR
+def will_go_far(s: Situation) -> bool:
+    """Or once the shop has sold us the wing for the way back."""
+    if can_go_far(s):
+        return True
+    return warper.serves(s) and warper.is_near_home(s) and goods.lacks_the_wing(s) and goods.budget(s) >= WING_MONEY
 
 
 def _can_come_back(s: Situation) -> bool:
-    near = _is_near(s)
+    near = warper.is_near_home(s)
     if near and s.memory.town.trip is None and goods.lacks_the_wing(s) and goods.budget(s) >= WING_MONEY:
         # The trip buys one first, with the supplies.
         return True

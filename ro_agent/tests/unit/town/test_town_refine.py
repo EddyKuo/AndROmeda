@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from collections import Counter
 from dataclasses import replace
+from pathlib import Path
 from typing import Any
 
 import pytest
@@ -23,16 +24,22 @@ from smithy import (
     plan,
     round_trip,
     smithy,
+    take_off,
     with_list,
+    with_shop,
     worn,
 )
 from town_fakes import Town
 
+import ro_agent
+from ro_agent.behavior import claims
+from ro_agent.behavior.claims import Claim, Who
 from ro_agent.behavior.situation import Hold, Situation
 from ro_agent.behavior.town import forge, ores, refine
 from ro_agent.behavior.town.anvil import Anvil
 from ro_agent.behavior.town.state import Trip
-from ro_agent.config.gear_goals import Needs, Part, Way
+from ro_agent.config import job_quests
+from ro_agent.config.gear_goals import Career, GearGoals, Needs, Part, Way
 from ro_agent.config.job_quests import Shop
 from ro_agent.config.models import JobChange
 from ro_agent.engine.ports import Command, CommandKind
@@ -40,6 +47,9 @@ from ro_agent.engine.types import ActionKind, BagItem, Intent, RefineState, RunS
 from ro_agent.rules import refining
 from ro_agent.sources.mock_smith import BLESSING, ELUNIUM, ELUNIUM_STONE, ORIDECON, SHIRT
 from ro_agent.sources.mock_town import FIELD, INDOORS, Npc, TownWorld, new_item
+
+PRESETS = Path(ro_agent.__file__).parents[2] / "presets"
+MERCHANT = 5
 
 
 @pytest.fixture(autouse=True)
@@ -286,6 +296,21 @@ def test_ore_that_something_on_the_list_is_made_of_is_not_struck() -> None:
     assert ores.to_use(s, Counter({ELUNIUM: 12}), {})[ELUNIUM] == 7
 
 
+def test_nor_what_the_next_job_wants_as_well() -> None:
+    """966 R3-01, with the quest of the alchemists, which asks for three rough Elunium. The list wants one of them, and
+    only that one was kept from the dealer."""
+    needs = Needs(parts=(Part(item=ELUNIUM_STONE, count=1),))
+    listed = goal(BOOTS, 1, Way(kind="craft", needs=needs), jobs=frozenset({MERCHANT}))
+    s = look(worn(71, SHIRT), new_item(80, ELUNIUM_STONE, 20), job=MERCHANT)
+    career = Career(name="工匠", ids=frozenset({MERCHANT}), styles=(), goals=(listed,))
+    lists, quests = GearGoals({career.name: career}), job_quests.read(PRESETS)
+    s.context = replace(s.context, profile=replace(s.profile, gear_goals=lists, job_quests=quests))
+    assert ores.to_use(s, ores.in_the_bag(s))[ELUNIUM_STONE] == 19 and len(planned(s).blows) == 4
+    configured(s, job_change=[JobChange(to="鍊金術師")])
+    assert claims.of(s).on(ELUNIUM_STONE) == (Claim(Who.LIST, 1), Claim(Who.JOB, 3))
+    assert ores.to_use(s, ores.in_the_bag(s))[ELUNIUM_STONE] == 0
+
+
 def test_for_tries_that_can_fail_all_that_helps_is_taken_along() -> None:
     stored = Counter({BLESSING: 5, EMVERETARCON: 30})
     s = look(worn(70, SCIMITAR, 7), refine={"weapon": 9, "beyond_safe": "no_break"})
@@ -327,6 +352,41 @@ def test_what_may_break_is_only_tried_when_it_pays(
     bag += [replace(worn(72, SHIRT), equipped=False, worn_in=0)] if spare else []
     found = planned(look(*bag, refine=dared, sold=sold, minutes=minutes)).blows
     assert [blow.at for blow in found] == ([4] if dares else [])
+
+
+@pytest.mark.parametrize(
+    ("more", "listed", "dares"),
+    [
+        ({"grade": 1}, False, False),
+        ({"grade": 1}, True, False),
+        ({"options": 2}, False, False),
+        # What we hunt for ourselves drops with them.
+        ({"options": 2}, True, True),
+        # A quest has signed it for us.
+        ({"cards": (0x00FE, 0, 5, 1)}, False, True),
+    ],
+)
+def test_what_has_not_its_like_is_never_at_stake(more: dict[str, Any], listed: bool, dares: bool) -> None:
+    """966 R3-02: a plain one of the shop was taken for its like."""
+    dared = {"armour": 6, "beyond_safe": "if_it_pays", "pays_back_hours": 100}
+    goals = (goal(SHIRT, refine=6),) if listed else ()
+    s = look(worn(71, SHIRT, 4, **more), new_item(80, ELUNIUM, 30), refine=dared, sold=1_000, goals=goals)
+    assert bool(planned(s).blows) is dares
+
+
+def test_but_up_to_the_safe_limit_it_is_refined() -> None:
+    """Nothing can fail there."""
+    s = look(worn(71, SHIRT, grade=1, cards=(4_142, 0, 0, 0)), new_item(80, ELUNIUM, 30))
+    assert [blow.item.index for blow in planned(s).blows] == [71] * 4
+
+
+@pytest.mark.parametrize("grade", [0, 1])
+def test_nor_is_what_only_waits_in_the_bag(grade: int) -> None:
+    """The list wants it at +7. As it is it is not worn, and so it was held to cost nothing."""
+    waits = replace(worn(71, SWORD, 5, grade=grade), equipped=False, worn_in=0)
+    bag = (worn(70, SCIMITAR, 6), waits, new_item(80, ORIDECON, 9))
+    s = look(*bag, goals=(goal(SWORD, refine=9, wear_at=7),), refine={"beyond_safe": "if_it_pays"})
+    assert len(planned(s).blows) == (0 if grade else 1)
 
 
 async def _knows_the_hunt(town: Town) -> None:
@@ -400,6 +460,30 @@ def test_a_weapon_that_is_soon_replaced_is_not_worth_it() -> None:
     )
     configured(s, town_service=known)
     assert not planned(s).blows
+
+
+@pytest.mark.parametrize("off", [False, True])
+def test_with_one_thing_off_the_next_is_still_not_worth_it(off: bool) -> None:
+    """966 R3-03: with the shirt in the bag nobody looked at the shops any more, and the blade was refined after all."""
+    s = look(worn(70, SCIMITAR), worn(71, SHIRT), new_item(80, ELUNIUM, 9), shop={SWORD: 4_000})
+    found = planned(take_off(s, SHIRT) if off else s).blows
+    assert {blow.item.item_id for blow in found} == {SHIRT}
+
+
+def test_what_came_off_is_not_put_off_for_a_better_one() -> None:
+    """It was looked at while it was on, and the money that has gone meanwhile must not leave it half done."""
+    s = look(worn(70, SCIMITAR), shop={SWORD: 4_000})
+    assert not planned(s).blows and len(planned(take_off(s, SCIMITAR)).blows) == 6
+
+
+async def test_only_the_one_that_stays_goes_to_the_smith() -> None:
+    """The ore for the other one is still in the bag where the settings keep such things there."""
+    bag = (worn(70, SCIMITAR), worn(71, SHIRT), new_item(80, ELUNIUM, 9), new_item(81, EMVERETARCON, 6))
+    found = with_shop(plan(gear={"enabled": True, "zeny_pct": 1}, default_excess="keep"), {SWORD: 3_000})
+    town = await Town(smithy(*bag), profile=found).begin()
+    await round_trip(town)
+    assert (on_us(town, SHIRT).refine, on_us(town, SCIMITAR).refine) == (4, 0)
+    assert [args["item_id"] for args in town.did(ActionKind.UNEQUIP)] == [SHIRT]
 
 
 def test_what_the_next_job_has_no_use_for_stays_as_it_is() -> None:

@@ -32,8 +32,9 @@ public sealed class ScriptCheckTests(ITestOutputHelper output)
         // data/import/npc/ro_client_test.conf (M3-5), so the counts are the container's, plus ro_server's own free
         // warper outside Prontera's south gate and its fourth-job NPC (1 script each) and the door to Prontera's new library (library_tw.txt, 2 warps; data/import/npc/*_tw.conf, not in the container on purpose,
         // 227-csharp-server-prd.md 「刻意不同」), and the keeper of the Rune Knight trial room (rune_room_tw.txt, 1 script), and the
-        // trial of the Endless Tower (tower_trial_tw.txt, 49 scripts: the timer, 46 statues, 2 entries).
-        Assert.Equal(new DoneLoadingCounts(24186 + 54, 4149 + 2, 374, 19663 + 52, 3889), report.DoneLoading);
+        // trial of the Endless Tower (tower_trial_tw.txt, 49 scripts: the timer, 46 statues, 2 entries), and the engraver of wedding rings
+        // (ring_engraving_tw.txt, 1 script).
+        Assert.Equal(new DoneLoadingCounts(24186 + 55, 4149 + 2, 374, 19663 + 53, 3889), report.DoneLoading);
     }
 
     [Fact]

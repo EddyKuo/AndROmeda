@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Builds ro_agent/src/ro_agent/rules/arrow_table.py: what Arrow Crafting makes of which loot, what each arrow is
+"""Builds ro_agent/src/ro_agent/rules/tables/arrow.json: what Arrow Crafting makes of which loot, what each arrow is
 worth, the best arrow of each hunting map, and which arrows belong to which bow. ro-agent decides by it which loot
 becomes arrows (docs/2-dev/26-agent/265 §5.27) and which arrows it fetches from far away (§5.33).
 
@@ -18,18 +18,17 @@ import argparse
 import json
 import re
 import sys
-import textwrap
 from pathlib import Path
 from typing import Any
 
 import yaml
 from agent_items import asks, items, numbers
 from agent_stamps import finish, watch
+from agent_tables import TABLES, table
 from build_agent_routes import ARROWS, PRESETS
 from rank_hunting_spots import World, body, is_boss, is_plant
 
-ROOT = Path(__file__).resolve().parents[2]
-OUT = ROOT / "ro_agent" / "src" / "ro_agent" / "rules" / "arrow_table.py"
+OUT = TABLES / "arrow.json"
 PLAIN = 1750
 # The one dealer of the arrows that belong to a bow, his shop, and the entry of his menu that opens it.
 DEALER, DEALERS_SHOP, DEALERS_ENTRY = "npc/re/merchants/quivers.txt", "Catch_Arrows", 2
@@ -73,7 +72,21 @@ def build(rathena: Path) -> str:
     maps = json.loads((PRESETS / "maps.json").read_text(encoding="utf-8"))["maps"]
     best = {row["map"]: row["arrows"][0] for row in maps if row.get("arrows")}
     ghosts = bare_fails(World(rathena), {place: ARROWS[arrow] for place, arrow in best.items()})
-    return render(arrows, crafts, better, best, ghosts, *pairs(rathena, ids, known))
+    pair, far = pairs(rathena, ids, known)
+    return table(
+        __file__,
+        {
+            "arrows": arrows,
+            "crafts": dict(sorted(crafts.items())),
+            "better": better,
+            "best": {
+                arrow: sorted(place for place, of in best.items() if of == arrow) for arrow in sorted({*best.values()})
+            },
+            "ghosts": ghosts,
+            "pairs": dict(sorted(pair.items())),
+            "far": far,
+        },
+    )
 
 
 def pairs(
@@ -118,58 +131,14 @@ def bare_fails(world: World, maps: dict[str, str]) -> list[str]:
     return sorted(found)
 
 
-def render(
-    arrows: dict[int, tuple[str, int, int]],
-    crafts: dict[int, tuple[tuple[int, int], ...]],
-    better: dict[int, tuple[int, ...]],
-    best: dict[str, int],
-    ghosts: list[str],
-    pair: dict[int, tuple[int, int]],
-    far: dict[int, tuple[str, int, int]],
-) -> str:
-    kinds = "".join(f'    {i}: Arrow("{ele}", {hits}, {price}),\n' for i, (ele, hits, price) in sorted(arrows.items()))
-    makes = "".join(f"    {source}: {made},\n" for source, made in sorted(crafts.items()))
-    above = "".join(f"    {item}: {found},\n" for item, found in sorted(better.items()))
-    on = {
-        arrow: " ".join(sorted(place for place, of in best.items() if of == arrow))
-        for arrow in sorted({*best.values()})
-    }
-    places = "".join(f'    {arrow}: """\n{textwrap.fill(names, 120)}\n""",\n' for arrow, names in on.items())
-    twos = "".join(f"    {bow}: {found},\n" for bow, found in sorted(pair.items()))
-    dealers = "".join(f'    {arrow}: ("{place}", {price}, {each}),\n' for arrow, (place, price, each) in far.items())
-    return (
-        '"""Made by tools/datagen/build_agent_arrows.py from the recipes, the item database and presets/maps.json. Not '
-        'to be\nchanged by hand."""\n\n'
-        "from __future__ import annotations\n\n"
-        "from collections.abc import Mapping\nfrom typing import NamedTuple\n\n\n"
-        "class Arrow(NamedTuple):\n    element: str\n    attack: int\n"
-        "    # What a shop asks for one. 0: none has it.\n    price: int\n\n\n"
-        f"ARROWS: Mapping[int, Arrow] = {{\n{kinds}}}\n"
-        "# Of one piece of the loot: which arrows, and how many of each.\n"
-        f"CRAFTS: Mapping[int, tuple[tuple[int, int], ...]] = {{\n{makes}}}\n"
-        "# To an arrow of the shops those of the same element that hit harder and that no shop has.\n"
-        f"BETTER: Mapping[int, tuple[int, ...]] = {{\n{above}}}\n"
-        "# To a hunting map the arrow of the shops that kills fastest what lives there.\n"
-        f"_ON = {{\n{places}}}\n"
-        "BEST: Mapping[str, int] = {place: arrow for arrow, on in _ON.items() for place in on.split()}\n"
-        "# Where one without an element is not worth shooting, whatever else speaks for it.\n"
-        f'GHOSTS = frozenset(\n    """\n{textwrap.fill(" ".join(ghosts), 120)}\n""".split()\n)\n'
-        "# To a bow the arrow that belongs to it, and by how many per cent the two hit harder from afar.\n"
-        f"PAIRS: Mapping[int, tuple[int, int]] = {{\n{twos}}}\n"
-        "# Of those arrows: who alone has them, as in the settings (map, cell, entry of his menu), the price of one,\n"
-        "# and its weight in tenths.\n"
-        f"FAR: Mapping[int, tuple[str, int, int]] = {{\n{dealers}}}\n"
-    )
-
-
 def main() -> int:
     watch()
-    parser = argparse.ArgumentParser(description="Builds ro_agent/src/ro_agent/rules/arrow_table.py")
+    parser = argparse.ArgumentParser(description="Builds ro_agent/src/ro_agent/rules/tables/arrow.json")
     parser.add_argument("--rathena", type=Path, required=True)
     parser.add_argument("--check", action="store_true", help="only tell whether the file is up to date")
     args = parser.parse_args()
     made = build(args.rathena)
-    return finish({OUT: made}, args.rathena, args.check, f"{OUT.name}: {made.count('Arrow(')} arrows")
+    return finish({OUT: made}, args.rathena, args.check, f"{OUT.name}: {len(made) // 1024} KB")
 
 
 if __name__ == "__main__":

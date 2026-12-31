@@ -5,6 +5,7 @@
 #include "ui/line_break.hpp"
 #include "ui/text_colour.hpp"
 #include "windows/item_tooltip.hpp"
+#include "windows/social_data.hpp" // whose name an item carries
 
 #include "ui/chat_tabs.hpp"
 
@@ -394,7 +395,7 @@ void ItemCompareWindow::refresh(const WindowContext& ctx) {
                std::to_string(it.cards[0]) + "," + std::to_string(it.cards[1]) + "," + std::to_string(it.cards[2]) + "," +
                std::to_string(it.cards[3]) + options_key(it);
     };
-    std::string key = item_key(item);
+    std::string key = item_key(item) + (ctx.social ? "@" + std::to_string(ctx.social->names_version) : std::string{});
     for (const auto* other : worn) key += "/" + item_key(*other);
     if (!dirty_ && key == drawn_ && panel.width()) return;
     dirty_ = false;
@@ -418,7 +419,9 @@ void ItemCompareWindow::refresh(const WindowContext& ctx) {
         panel.label(ctx.text, x + 6, y + 4, heading, gold, 12);
         put_icon(panel, ctx, it.item_id, x + 6, y + 22);
         panel.item(x, y, col_w, box_h, item_tooltip::source_of(it));
-        std::string name = refine_prefix(it.refine) + ctx.name(it.item_id);
+        std::string name = ctx.name(it.item_id);
+        if (it.identified && ctx.social) name = ctx.social->name_on(it.item_id, it.cards, name);
+        name = refine_prefix(it.refine) + name;
         if (!it.identified) name += "（未鑑定）";
         panel.label(ctx.text, x + 38, y + 22, name, white, 12);
         panel.label(ctx.text, x + 38, y + 40, "位置：" + slot_names(it.location), dim, 11);

@@ -20,18 +20,20 @@ from ro_agent.config import job_quests
 from ro_agent.config.models import Boosts, JobChange, Supply
 from ro_agent.config.profile import LoadedProfile
 from ro_agent.engine.ports import PlanContext
-from ro_agent.engine.types import ActionKind, Epochs, Frame, Mode, RunState, SelfState
+from ro_agent.engine.types import ActionKind, Epochs, Frame, Mode, RunState, SelfState, SkillState, SkillTarget
 from ro_agent.rules.bag import FLY_WING
 from ro_agent.rules.potions import Drinker
 from ro_agent.sources.mock_town import (
     ARROW,
     FIELD,
     INDOORS,
+    NAMES,
     RED_POTION,
     TOWN,
     WEIGHTS,
     WHITE_POTION,
     WING,
+    Npc,
     TownWorld,
     demo_profile,
     new_item,
@@ -298,6 +300,35 @@ async def test_what_is_drunk_beside_the_shop_is_bought_again_before_the_way_out(
     assert not town.sent(ActionKind.SET_SITTING) and len(town.did(ActionKind.SHOP_BUY)) <= 3
 
 
+@pytest.mark.parametrize("left", [17, 24])
+async def test_the_last_of_the_cheap_ones_are_not_fetched_again_on_the_way_to_the_syrups(
+    monkeypatch: pytest.MonkeyPatch, left: int
+) -> None:
+    """Seen live: a windhawk at 25 % HP had two red potions left when it was reckoned what to take along. It drank them
+    on the way to the next dealer, turned round for two more, drank those: 146 times, for four and a half minutes."""
+    monkeypatch.setitem(WEIGHTS, WHITE_SYRUP, 140)
+    monkeypatch.setitem(NAMES, WHITE_SYRUP, "白色糖漿")
+    other = f"{INDOORS} 118 70"
+    goods_ = {SHOP: {RED_POTION: 10, WING: 1_000}, other: {WHITE_SYRUP: 1_500}}
+
+    def hurt(world: TownWorld) -> None:
+        bare(world, 900_000)
+        world.me = replace(world.me, max_hp=60_000, hp=15_000, base_level=150, max_weight=72_000)
+        world._take(WING, world.has(WING))
+        world.bag.append(new_item(91, RED_POTION, left))
+        world.prices |= {WHITE_SYRUP: 1_500, WING: 1_000}
+        next(npc for npc in world.npcs if npc.shop).sells = frozenset({RED_POTION, WING})
+        world.npcs.append(Npc(591, "藥水商人", INDOORS, (118, 70), shop=True, sells=frozenset({WHITE_SYRUP})))
+
+    config = auto(town_service={"more_shops": [other], "goods": goods_})
+    items = config.settings.items.model_copy(update={"supplies": {"蝴蝶翅膀": Supply(min=1, buy_to=3)}})
+    config = replace(config, settings=config.settings.model_copy(update={"items": items}))
+    town = await Town(hurt, profile=config).begin()
+    await town.until(lambda: town.world.me.map != FIELD)
+    await town.until(lambda: town.world.me.map == FIELD, 1_500)
+    assert town.world.has(WHITE_SYRUP) > 20 and len(town.did(ActionKind.SHOP_BUY)) <= 3
+
+
 async def test_what_is_drunk_on_the_way_in_is_no_reason_to_turn_round() -> None:
     """Eleven times from the ice cave home for five potions, with 31 syrups in the bag."""
 
@@ -323,18 +354,28 @@ GREEN_SPEED, YELLOW_SPEED, RED_SPEED, SYRUP = 645, 656, 657, 11624
 
 
 def boosted(
-    zeny: int, *, level: int = 90, job: int = 7, magic: bool = False, shelf: tuple[int, ...] = (), pct: int = 12
+    zeny: int,
+    *,
+    level: int = 90,
+    job: int = 7,
+    magic: bool = False,
+    skilled: bool = False,
+    shelf: tuple[int, ...] = (),
+    pct: int = 12,
+    **more: Any,
 ) -> Situation:
     """In town, before a shop that has these."""
     prices = {GREEN_SPEED: 1_200, YELLOW_SPEED: 2_200, RED_SPEED: 4_500, SYRUP: 7_000}
     sold = {i: p for i, p in prices.items() if not shelf or i in shelf}
     profile = demo_profile(
-        {"boosts": {"enabled": True, "zeny_pct": pct}},
+        {"boosts": {"enabled": True, "zeny_pct": pct, **more}},
         town_service={"goods": {SHOP: sold}},
         combat={"basic_attack_fallback": not magic},
+        attack_skills=[{"skill": 19}] if skilled else [],
     )
     me = SelfState(name="自己", job_id=job, base_level=level, zeny=zeny, statuses=())
-    frame = Frame(1, 0, Epochs(session=1, map=1, control=1), me)
+    skills = (SkillState(19, 5, SkillTarget.ENEMY, sp_cost=20),) if skilled else ()
+    frame = Frame(1, 0, Epochs(session=1, map=1, control=1), me, skills=skills)
     return Situation(PlanContext(frame, profile, (), Mode.ACTIVE), Memory(), [], None, True, ())
 
 
@@ -360,6 +401,13 @@ def boosted(
         ({"zeny": 100_000, "shelf": (GREEN_SPEED, YELLOW_SPEED)}, {YELLOW_SPEED: 2}),
         ({"zeny": 200_000, "job": 9, "magic": True}, {SYRUP: 3}),
         ({"zeny": 200_000, "job": 9, "magic": True, "level": 59}, {}),
+        # Who has skills but strikes by hand as well: a few, of what the speed has left over.
+        ({"zeny": 200_000, "job": 11, "skilled": True}, {YELLOW_SPEED: 2, SYRUP: 2}),
+        ({"zeny": 90_000, "job": 11, "skilled": True}, {YELLOW_SPEED: 2}),
+        ({"zeny": 9_000_000, "job": 11, "skilled": True}, {YELLOW_SPEED: 2, SYRUP: Boosts().syrups_by_hand}),
+        ({"zeny": 9_000_000, "job": 11, "skilled": True, "syrups_by_hand": 0}, {YELLOW_SPEED: 2}),
+        ({"zeny": 9_000_000, "job": 11, "skilled": True, "level": 59}, {YELLOW_SPEED: 2}),
+        ({"zeny": 9_000_000, "job": 11}, {YELLOW_SPEED: 2}),
     ],
 )
 def test_which_potions_for_the_fight_are_bought(asked: dict[str, Any], expected: dict[int, int]) -> None:

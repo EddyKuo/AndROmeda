@@ -176,7 +176,7 @@ def test_in_a_trial_she_heals_herself_as_well(monkeypatch: pytest.MonkeyPatch, t
     heal = Intent(ActionKind.CAST_UNIT, {}, Priority.RECOVERY, "治癒術", "", Epochs())
     monkeypatch.setattr(trial.recovery, "use_recovery_item", lambda _: None)
     monkeypatch.setattr(trial.recovery, "fill_up", lambda *_: None)
-    monkeypatch.setattr(trial.recovery, "own_heal", lambda _: (heal, True))
+    monkeypatch.setattr(trial.recovery, "own_heal", lambda _, urgent: (heal, urgent))
     s: Any = SimpleNamespace(me=SimpleNamespace(cell=(120, 49), casting=False, sitting=False), on_us=(), now=0)
     step: Any = SimpleNamespace(trial={"start": [119, 49], "acts": []})
     q: Any = SimpleNamespace(course=Course(room=0, leg=0))

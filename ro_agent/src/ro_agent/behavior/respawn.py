@@ -29,7 +29,8 @@ def dead(s: Situation) -> Outcome:
     keeps_going = s.config.safety.keep_going
     deaths, most = s.memory.deaths, s.config.goal.max_deaths
     if 0 < most <= s.context.counters.get("deaths", 0):
-        return Halt("death", f"角色死亡，已達上限 {most} 次")
+        # The player's own limit, as those of time and money: with "death" it was started again every five seconds.
+        return Halt("goal_reached", f"角色死亡，已達上限 {most} 次")
     if how == "wait":
         many = s.config.safety.most_falls_in_5_min
         often = sum(1 for at in s.memory.falls if s.now - at < FALLS_MS) >= many

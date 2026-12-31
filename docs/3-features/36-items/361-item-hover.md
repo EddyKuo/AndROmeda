@@ -38,6 +38,7 @@
 ## 3. 內容
 
 - 名稱（含精煉值）、數量、插著的卡片和卡片效果、物品說明文字（系列、攻擊、重量、需求等級、可裝備的職業）。倉庫和手推車多一行「雙擊取出」。
+- 打造的武器、配出來的藥水、刻過字的婚戒，名稱前面有玩家的名字，例如「小明製造物品 白色藥水」。物品資訊、物品比較、撿到物品時頭上的文字也一樣。哪些東西會帶名字見 [53e](../../5-research/53-server/53e-names-on-items.md)。
 - 隨機屬性只顯示有幾條，跟背包一樣。client 沒有屬性名稱的對照表。
 - **還沒鑑定的物品**只顯示未鑑定時的名稱、「未鑑定」和未鑑定的說明，不會洩漏真正的內容。依據是 `upstream/roBrowserLegacy` 的 `ItemDatabase.js` `getItemName`。圖示仍是鑑定後的圖，背包也是這樣，這次沒有改。
 
@@ -55,6 +56,7 @@
 | --- | --- |
 | `ro_client/src/app/client_items.cpp` | `pointed_item`：最上層視窗在滑鼠下的物品；`show_item_info`：右鍵。說明框和右鍵都問這裡 |
 | `ro_client/src/render/render_windows.cpp` | `draw_pointed_tip`：畫說明框 |
+| `ro_client/src/windows/item_tooltip.*` 的 `named`、`social_data.*` 的 `name_on` | 組出帶玩家名字的名稱；向伺服器問名字 |
 | `ro_client/src/ui/ui_panel.*` | `Panel::item` 登記一塊區域是哪個物品，`Panel::item_at` 查詢 |
 | `ro_client/src/windows/inventory_window.*`、`trade_window.*` | `item_at`：算進分頁和捲動 |
 | `ro_client/src/windows/item_source.hpp` | 背包物品和清單列互相轉換 |
@@ -64,7 +66,8 @@
 ## 6. 測試
 
 - `ro_item_hover_test`：三個分頁、捲動、空格、標題和底列、關閉的視窗、交易兩邊、一般視窗的列、物品轉換、隨機屬性的條數。
-- `ro_item_tooltip_test`：加上「雙擊取出」。
+- `ro_item_tooltip_test`：加上「雙擊取出」、帶玩家名字的名稱。
+- `ro_social_test`：向伺服器問名字，只問一次，問不到時顯示「不明」。
 
 實機（2026-12-25，`ro_server` 測試伺服器，兩個暫用角色），用控制埠移動滑鼠並看截圖：
 

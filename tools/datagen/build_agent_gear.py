@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Builds what ro-agent has to know to buy, put on and keep gear (docs/2-dev/26-agent/265 §5.19):
 
-* ro_agent/src/ro_agent/rules/gear_table.py: every weapon, shield, headgear, body armour, garment and shoes, with
+* ro_agent/src/ro_agent/rules/tables/gear.json: every weapon, shield, headgear, body armour, garment and shoes, with
   what it is worth and who can wear it; and which weapons a skill can be used with.
 * ro_agent/presets/gear.json: which of these the shops of the towns sell, where and for how much; and for each first
   job and style what it could wear from them, by base level.
@@ -26,15 +26,15 @@ from typing import Any
 
 import build_agent_towns
 from agent_items import EQUIP, items
-from agent_stamps import finish, watch
-from build_agent_bows import ROOT
+from agent_stamps import ROOT, finish, watch
+from agent_tables import TABLES, table
 from build_agent_routes import Tables
 from build_agent_weapons import LINES as FIGHTERS
 from rank_hunting_spots import body
 
 from ro_agent.rules.gear_styles import FIRST, STYLES
 
-TABLE = ROOT / "ro_agent" / "src" / "ro_agent" / "rules" / "gear_table.py"
+GEAR = TABLES / "gear.json"
 SHOPS = ROOT / "ro_agent" / "presets" / "gear.json"
 # The lines of build_agent_weapons.py, and those that hold bows or nothing.
 LINES = FIGHTERS | {
@@ -78,6 +78,7 @@ CLASSES = {
 }
 PLACES = {"shield": 32, "head": 256 | 512 | 1, "body": 16, "garment": 4, "shoes": 64}
 
+# As Gear in rules/gear_table.py.
 Row = tuple[int, int, int, int, int, int, int, int, str, int, int, int]
 
 
@@ -149,24 +150,33 @@ def skills(rathena: Path) -> tuple[dict[int, list[str]], list[int]]:
 
 def build(rathena: Path, tables: Path) -> tuple[str, str, list[str]]:
     wrong: list[str] = []
-    names, table = Tables(rathena, tables), gear(items(rathena, EQUIP))
+    names, known = Tables(rathena, tables), gear(items(rathena, EQUIP))
     jobs = {number: name for name, line in LINES.items() for number in names.ids_of(line, wrong)}
     wrong += [f"no such line: {name}" for name in (*STYLES, *FIRST) if name not in LINES]
     kinds, magic = skills(rathena)
-    shops = shop_table(table, build_agent_towns.build(rathena, tables), names, wrong)
+    shops = shop_table(known, build_agent_towns.build(rathena, tables), names, wrong)
     sold = {item: row["name"] for item, row in shops["items"].items()}
-    return render_table(table, dict(sorted(jobs.items())), kinds, magic, sold), render_shops(shops), wrong
+    made = {
+        "lines": list(LINES),
+        "line_of": dict(sorted(jobs.items())),
+        # Most are for all forms of a job: that stands in Gear.
+        "gear": {item: row if row[-1] else row[:-1] for item, row in known.items()},
+        "sold": sold,
+        "skill_kinds": kinds,
+        "magic_skills": magic,
+    }
+    return table(__file__, made), render_shops(shops), wrong
 
 
-def shop_table(table: dict[int, Row], towns: dict[str, Any], names: Tables, wrong: list[str]) -> dict[str, Any]:
+def shop_table(known: dict[int, Row], towns: dict[str, Any], names: Tables, wrong: list[str]) -> dict[str, Any]:
     items: dict[int, dict[str, Any]] = {}
     for town, about in towns.items():
         for place, goods in about["shops"].items():
-            for item in sorted(set(map(int, goods)) & table.keys()):
+            for item in sorted(set(map(int, goods)) & known.keys()):
                 if (name := names.names.get(("item", str(item)))) is None:
                     wrong.append(f"no name for item {item}")
                     continue
-                _, power, magic, holes, _, level, _, _, kind, _, _, _ = table[item]
+                _, power, magic, holes, _, level, _, _, kind, _, _, _ = known[item]
                 about_it = {"name": name, "level": level, ("attack" if kind else "defence"): power}
                 about_it |= {"magic": magic} if magic else {}
                 about_it |= {"holes": holes, "price": goods[str(item)], "shops": {}}
@@ -175,14 +185,14 @@ def shop_table(table: dict[int, Row], towns: dict[str, Any], names: Tables, wron
                 row["shops"].setdefault(town, []).append(place)
 
     def worth(item: int) -> tuple[int, int, int]:
-        return table[item][5], table[item][1], item
+        return known[item][5], known[item][1], item
 
     lines = list(LINES)
     plans = {}
     for line, label in FIRST.items():
-        ours = sorted((i for i in items if table[i][10] >> lines.index(line) & 1), key=worth)
-        weapons = {style.name: [i for i in ours if table[i][8] in style.kinds] for style in STYLES[line]}
-        armour = {part: [i for i in ours if not table[i][8] and table[i][0] & bits] for part, bits in PLACES.items()}
+        ours = sorted((i for i in items if known[i][10] >> lines.index(line) & 1), key=worth)
+        weapons = {style.name: [i for i in ours if known[i][8] in style.kinds] for style in STYLES[line]}
+        armour = {part: [i for i in ours if not known[i][8] and known[i][0] & bits] for part, bits in PLACES.items()}
         plans[label] = {"weapons": weapons} | armour
     return {"jobs": plans, "items": dict(sorted(items.items()))}
 
@@ -201,72 +211,20 @@ def render_shops(shops: dict[str, Any]) -> str:
     return '{\n "jobs": {\n' + ",\n".join(jobs) + '\n },\n "items": {\n' + items + "\n }\n}\n"
 
 
-def render_table(
-    table: dict[int, Row], jobs: dict[int, str], kinds: dict[int, list[str]], magic: list[int], sold: dict[int, str]
-) -> str:
-    def asked(skill: int, names: list[str]) -> str:
-        quoted = [f'"{name}"' for name in names]
-        line = f"    {skill}: ({', '.join(quoted)}{',' * (len(names) == 1)}),\n"
-        rows = "".join(f"        {name},\n" for name in quoted)
-        return line if len(line) <= 121 else f"    {skill}: (\n{rows}    ),\n"
-
-    def forms(mask: int) -> str:
-        return f", {mask}" if mask else ""
-
-    rows = "".join(
-        f'    {item}: Gear({", ".join(map(str, row[:8]))}, "{row[8]}", {row[9]}, 0x{row[10]:X}{forms(row[11])}),\n'
-        for item, row in table.items()
-    )
-    lines = "".join(f'    {job}: "{name}",\n' for job, name in jobs.items())
-    called = "".join(f"    {item}: {json.dumps(name, ensure_ascii=False)},\n" for item, name in sold.items())
-    asks = "".join(asked(skill, names) for skill, names in kinds.items())
-    return (
-        '"""Made by tools/datagen/build_agent_gear.py from the databases. Not to be changed by hand."""\n\n'
-        "from __future__ import annotations\n\n"
-        "from collections.abc import Mapping\nfrom typing import NamedTuple\n\n\n"
-        "class Gear(NamedTuple):\n"
-        "    # Bits of the places it takes, all of them at once.\n    slots: int\n"
-        "    # Attack of a weapon, defence of the rest.\n    power: int\n    magic: int\n"
-        "    # For cards.\n    holes: int\n"
-        "    # 1 to 5; 0: no weapon.\n    weapon_level: int\n"
-        "    # Base level from which, and up to which (0: no end), it can be worn.\n    level: int\n    until: int\n"
-        "    # 0: it has only its numbers. 1: it does something besides. 2: it changes an element.\n    own: int\n"
-        "    # As in gear_styles; empty: no weapon.\n    kind: str\n"
-        "    # In tenths, as the game counts.\n    weight: int\n"
-        "    # The bit at the place of a line in LINES is set: it can wear this.\n    wearers: int\n"
-        "    # Which forms of a job can, as ITEMJ_* of rAthena; 0: all.\n    classes: int = 0\n\n\n"
-        f"LINES = (\n    {quoted_lines()},\n)\n\n"
-        f"# Job id to its line.\nLINE_OF: Mapping[int, str] = {{\n{lines}}}\n\n"
-        f"GEAR: Mapping[int, Gear] = {{\n{rows}}}\n\n"
-        f"# What the shops of the towns have, by its name.\nSOLD: Mapping[int, str] = {{\n{called}}}\n\n"
-        "# Skills that ask for a weapon, and the kinds that will do.\n"
-        f"SKILL_KINDS: Mapping[int, tuple[str, ...]] = {{\n{asks}}}\n\n"
-        f"MAGIC_SKILLS = frozenset(\n    {{\n{numbers(magic)}    }}\n)\n"
-    )
-
-
-def quoted_lines() -> str:
-    return ",\n    ".join(f'"{name}"' for name in LINES)
-
-
-def numbers(ids: list[int]) -> str:
-    return "".join(f"        {number},\n" for number in ids)
-
-
 def main() -> int:
     watch()
-    parser = argparse.ArgumentParser(description="Builds rules/gear_table.py and presets/gear.json of ro_agent")
+    parser = argparse.ArgumentParser(description="Builds rules/tables/gear.json and presets/gear.json of ro_agent")
     parser.add_argument("--rathena", type=Path, required=True)
     parser.add_argument("--tables", type=Path, required=True, help="the folder with agent_catalog.tsv")
     parser.add_argument("--check", action="store_true", help="only tell whether the files are up to date")
     args = parser.parse_args()
-    table, shops, wrong = build(args.rathena, args.tables)
+    worn, shops, wrong = build(args.rathena, args.tables)
     for line in wrong:
         print("wrong:", line, file=sys.stderr)
     if wrong:
         return 1
-    done = f"{TABLE.name}: {len(table) // 1024} KiB, {SHOPS.name}: {len(shops) // 1024} KiB"
-    return finish({TABLE: table, SHOPS: shops}, args.rathena, args.check, done)
+    done = f"tables/{GEAR.name}: {len(worn) // 1024} KiB, presets/{SHOPS.name}: {len(shops) // 1024} KiB"
+    return finish({GEAR: worn, SHOPS: shops}, args.rathena, args.check, done)
 
 
 if __name__ == "__main__":

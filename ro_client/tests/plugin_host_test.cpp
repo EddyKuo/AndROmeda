@@ -604,6 +604,7 @@ void lease() {
         r.poll();
     }
     CHECK(!r.row().controls && r.game.automation_stops == stops + 1 && r.state("a") == "Cancelled");
+    CHECK(r.game.closes_windows); // nobody is there to close them
     CHECK(code(r.call(1, "control.heartbeat", Json(Json::Object{{"controlEpoch", r.control}}))) == "LeaseLost"); // too late
     CHECK(code(r.submit("b", "move_to", R"({"x":1,"y":2})")) == "LeaseLost");
     const auto old = r.control.as_number();
@@ -614,11 +615,13 @@ void lease() {
     for (int i = 0; i < 5; ++i) r.pump(400); // but a slow computer does not keep it for ever
     CHECK(!r.row().controls);
     r.acquire();
+    r.game.closes_windows = false;
     CHECK(r.call(1, "control.release", Json(Json::Object{{"controlEpoch", r.control}}))["ok"].as_bool() && !r.row().controls);
+    CHECK(std::exchange(r.game.closes_windows, false));
     CHECK(r.call(2, "control.acquire")["ok"].as_bool() && r.row("other").controls);
     r.wire->gone.push_back({2, "gone"});
     r.pump();
-    CHECK(!r.row("other").controls && r.row("other").state == "Quiescing");
+    CHECK(!r.row("other").controls && r.row("other").state == "Quiescing" && r.game.closes_windows);
 }
 
 void takeover() {
@@ -636,6 +639,7 @@ void takeover() {
     CHECK(started == 2);
     r.host->player_acted(api::Input::move);
     CHECK(r.game.automation_stops == 1 && !r.row().controls); // in the same frame
+    CHECK(!r.game.closes_windows);                            // what is open is the player's now
     r.post(1, "action.submit", r.order("d", "stop_attack", "{}"));
     r.pump();
     CHECK(r.game.started.size() == started && r.state("a") == "Cancelled" && r.lookup("c")["reason"].as_string() == "LeaseLost");
@@ -671,6 +675,7 @@ void takeover() {
 
     r.acquire();
     r.host->pause("bot");
+    CHECK(std::exchange(r.game.closes_windows, false));
     CHECK(r.row().state == "Paused" && code(r.call(1, "control.acquire")) == "LeaseLost");
     r.poll();
     r.host->start("bot");
@@ -694,7 +699,7 @@ void takeover() {
     CHECK(r.row().controls);
     r.host->emergency_stop();
     CHECK(!r.row().controls && r.row().mode == "observe" && code(r.call(1, "control.acquire")) == "Forbidden");
-    CHECK(r.host->connected("bot"));
+    CHECK(r.host->connected("bot") && r.game.closes_windows);
 }
 
 void money() {
@@ -861,7 +866,7 @@ void late_answers() {
                 alive(900);
                 CHECK(r.state("a") == (how == "confirmed" ? "Confirmed" : "Rejected"));
                 CHECK(r.game.started.size() == 1);
-            } else if (how == "evidence" && (std::string(c.kind).starts_with("storage_") || std::string(c.kind) == "cart_put" || std::string(c.kind) == "card_insert")) {
+            } else if (how == "evidence" && (std::string(c.kind).starts_with("storage_") || std::string(c.kind) == "cart_put")) {
                 alive(3000); // 13 s
                 CHECK(r.state("a") == "Unknown");
                 alive(3000); // Things moved cost nothing: the server does not take it, and does not say so.
@@ -1040,6 +1045,10 @@ void unknown_purchase_waits_for_the_player() {
     pre.wait(200000); // this question has no end of its own
     pre.host->confirm_active("bot", true);
     CHECK(pre.lookup("buy")["reason"].as_string() == "ClosedByPlayer" && pre.row().mode == "active");
+    pre.acquire();
+    pre.profile = int(pre.call(1, "profile.status")["result"]["profileEpoch"].as_number());
+    pre.submit("more", "shop_buy", purchase(1, 1));
+    CHECK(pre.state("more") == "Sent"); // the player has looked: trade goes on
 }
 
 // --plugin-allow-active is a yes given before the game: the emergency stop takes it back too, or the plugin

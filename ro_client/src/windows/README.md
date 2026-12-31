@@ -84,6 +84,8 @@
 | --- | --- |
 | `world_map_window.*` | 世界地圖（Alt+0）與導航視窗（`/navi`） |
 | `map_monsters.*` | 世界地圖上每張圖的魔物清單和建議等級 |
+| `mob_drops.*` | 讀 `mob_drops.tsv`：魔物掉什麼、機率、等級差、哪裡找得到某樣物品 |
+| `drop_window.*` | 掉落物視窗（`/drops`、大地圖右鍵）：看一張地圖、一種魔物或一樣物品 |
 | `navigation.*` | 跨地圖路線規劃：傳點、卡普拉和其他服務 NPC，挑換圖次數少的路 |
 | `gps.*` | GPS 自動尋路的狀態機：分段走路、進傳點、和卡普拉對話，失敗時避開那條路重算 |
 | `gps_services.*` | GPS 會搭的其他服務：船、樂園團傳送員、朱諾飛空艇，以及各自要選的選單 |
@@ -123,10 +125,10 @@
 - 伺服器打開、等待回覆的視窗（製作清單、露天商店等），關閉時一定要送取消。
 - 有快捷鍵就加在 `../app/key_bindings.cpp`。
 - 部分視窗讀建置時產生的表（`world_info.tsv`、`ui_partials.tsv` 等，由 `tools/datagen/` 的 `build_*.py` 產生）；這些表不進 Git。
-- 相關 CTest：`ro_gps_test`、`ro_map_monsters_test`、`ro_command_table_test`、`ro_item_tooltip_test`、`ro_item_hover_test`、`ro_shop_hover_test`、`ro_shops_inv_test`、`ro_social_test`、`ro_memorial_test`、`ro_bg_queue_test`、`ro_coverage_extras_test`、`ro_skill_desc_test`、`ro_achievement_date_test`、`ro_final_polish_test`、`ro_gameplay_fix_test`、`ro_fx_family_test`、`ro_guild_skill_test`、`ro_unit_counters_test`。
+- 相關 CTest：`ro_gps_test`、`ro_map_monsters_test`、`ro_mob_drops_test`、`ro_command_table_test`、`ro_item_tooltip_test`、`ro_item_hover_test`、`ro_shop_hover_test`、`ro_shops_inv_test`、`ro_social_test`、`ro_memorial_test`、`ro_bg_queue_test`、`ro_coverage_extras_test`、`ro_skill_desc_test`、`ro_achievement_date_test`、`ro_final_polish_test`、`ro_gameplay_fix_test`、`ro_fx_family_test`、`ro_guild_skill_test`、`ro_unit_counters_test`。
 
 ```powershell
-ctest --test-dir build -C Release -R "^ro_(gps|map_monsters|command_table|item_tooltip|item_hover|shop|social|memorial|bg_queue)"
+ctest --test-dir build -C Release -R "^ro_(gps|map_monsters|mob_drops|command_table|item_tooltip|item_hover|shop|social|memorial|bg_queue)"
 ```
 
 ## 相關文件

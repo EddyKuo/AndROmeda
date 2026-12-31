@@ -44,7 +44,7 @@ ITEMS = {"supplies": {"箭矢": {"min": 100, "keep": 900, "buy_to": 900}}, "sell
 NAMES = (
     *("save", "wear", "repair", "glass", "identify", "unload:1", "arrows", "shop", "shop:1", "storage", "fetch"),
     *("fill:0", "steed", "gear", "cards", "refine", "pushcart", "quest:7", "job", "academy", "lessons", "back"),
-    *("far_arrows", "brew", "brew_tools"),
+    *("far_arrows", "brew", "brew_tools", "old_pharmacist"),
 )
 
 

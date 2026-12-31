@@ -18,9 +18,7 @@ from ro_agent.config.routes import MONEY, Stage
 from ro_agent.rules import grounds
 from ro_agent.rules.grounds import Yield
 
-# So long is looked how many fall. Below that share of what is reckoned (it is right within a third) others are at it,
-# and it is left alone for so long.
-LOOKS_MS, FEW, REST_MS = 240_000, 0.3, 1_800_000
+MINUTE, HOUR = 60_000, 3_600_000
 # Between two frames no more than that counts as hunting.
 LOOK_MS = 2_000
 
@@ -72,7 +70,9 @@ def is_empty(s: Situation, step: str | None) -> bool:
 
 
 def watch(s: Situation) -> None:
-    """In every frame: does enough fall on the ground for money?"""
+    """In every frame: does enough fall on the ground for money? What is reckoned is right within a third; when far less
+    falls, others are at it (``when_poor.watch_min``, ``few_kills_pct`` and ``empty_rest_min``)."""
+    rule = s.config.when_poor
     plan, seen, kills = s.profile.training, s.memory.training, s.context.counters.get("kills", 0)
     since, seen.looked_ms = seen.looked_ms, s.now
     if plan is None or plan.current is None or not plan.current.endswith(MONEY) or seen.stage != plan.current:
@@ -81,10 +81,11 @@ def watch(s: Situation) -> None:
     if s.memory.town.trip is not None or not areas.on_ground(s) or s.me.sitting:
         return
     seen.hunted_ms += min(LOOK_MS, max(0, s.now - since))
-    if seen.hunted_ms < LOOKS_MS:
+    if seen.hunted_ms < rule.watch_min * MINUTE:
         return
     ground = areas.ground(s)
     hour = ground_risk.for_money(s, ground.map) if ground is not None else None
-    if hour is not None and kills - seen.kills_before < FEW * hour.kills_h * seen.hunted_ms / 3_600_000:
-        seen.empty[plan.current] = s.now + REST_MS
+    killed = kills - seen.kills_before
+    if hour is not None and 100 * killed < rule.few_kills_pct * hour.kills_h * seen.hunted_ms / HOUR:
+        seen.empty[plan.current] = s.now + rule.empty_rest_min * MINUTE
     seen.hunted_ms, seen.kills_before = 0, kills

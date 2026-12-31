@@ -11,6 +11,7 @@ from itertools import chain
 
 from ro_agent.behavior.once import once_a_look
 from ro_agent.behavior.situation import Situation
+from ro_agent.config import job_quests
 from ro_agent.config.gear_goals import Career, Goal, Needs
 from ro_agent.engine.types import BagItem
 from ro_agent.rules import job_tree, refining
@@ -270,9 +271,15 @@ def _rank(item: BagItem) -> tuple[bool, int, int]:
 # --- what the player has chosen -------------------------------------------------------------------
 
 
-def is_named(s: Situation, item_id: int) -> bool:
-    """The player has said something about it: a rule, a number to carry, or that it is to be sold."""
+def is_named(s: Situation, item_id: int, *, errand: bool = True) -> bool:
+    """The player has said something about it: a rule, a number to carry, or that it is to be sold. ``errand``: or the
+    settings of the hunt that we are on, which name what it is for (config/route_layer.py quest_layers)."""
     items = s.profile.settings.items
     hands = [ref for rule in s.config.equip_rules for ref in (rule.right_hand, rule.left_hand) if ref is not None]
-    refs = [*items.supplies, *items.sell_whitelist, *hands]
-    return is_any(s.profile.names, "item", refs, item_id) is True
+    carried = [ref for ref in items.supplies if errand or not _is_of_the_errand(s, ref)]
+    return is_any(s.profile.names, "item", [*carried, *items.sell_whitelist, *hands], item_id) is True
+
+
+def _is_of_the_errand(s: Situation, ref: int | str) -> bool:
+    at = s.profile.where("items", "supplies", ref)
+    return at is not None and at.file == job_quests.LABEL

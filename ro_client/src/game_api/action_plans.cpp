@@ -591,8 +591,7 @@ Started ActionRunner::plan_shop(const Action& action, bool go) {
     if (shop.revision != std::uint64_t(integer(a, "revision"))) return refuse("StaleStep: the list changed");
     for (const auto& t : tracks_) {
         // The answer names no order, so a second one could not be told from the first.
-        const bool trade = t.kind == "shop_buy" || t.kind == "shop_sell" || t.kind == "barter_buy" || t.kind == "refine_do";
-        if (t.state == Progress::waiting && trade) return refuse("Busy: trading");
+        if (t.state == Progress::waiting && is_trade(t.kind)) return refuse("Busy: trading");
     }
     if (barter) return plan_barter(action, shop, go);
     return buying ? plan_buy(action, shop, go) : plan_sell(action, shop, go);
@@ -713,6 +712,7 @@ Started ActionRunner::plan_refine(const Action& action, bool go) {
     if (!now.open) return refuse("NotReady: no refining window is open");
     const Item* item = nullptr;
     if (auto why = item_refusal(hands_->bag(), action.args, &item); !why.empty()) return refuse(std::move(why));
+    if (item->favorite) return refuse("ProtectedItem: a favourite"); // a try may break it
     for (const auto& t : tracks_) {
         // An empty list names no thing, so the answer to a second one could not be told from the first.
         if (t.state == Progress::waiting && t.kind.starts_with("refine_")) return refuse("Busy: refining");
@@ -736,6 +736,11 @@ Started ActionRunner::plan_refine_try(const Action& action, const RefineNow& now
     const auto fee = refine_fee(now, material);
     if (!fee) return refuse("StaleStep: not one of the materials");
     const bool blessed = action.args["blessing"].as_bool();
+    for (const auto& [index, one] : hands_->bag()) {
+        // The server takes from any heap of the kind (rathena clif_parse_refineui_refine, pc_search_inventory).
+        const bool used = one.item_id == material || (blessed && one.item_id == blacksmith_blessing);
+        if (used && one.favorite) return refuse("ProtectedItem: it might take slot " + std::to_string(index));
+    }
     if (amount_of(hands_->bag(), material) < 1) return refuse("MissingItem: item " + std::to_string(material));
     if (blessed && now.blessing <= 0) return refuse("InvalidTarget: no blessing helps at this level");
     if (blessed && amount_of(hands_->bag(), blacksmith_blessing) < now.blessing) {

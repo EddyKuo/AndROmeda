@@ -43,6 +43,10 @@ public sealed partial class MapServer(ServerConfig config, GameWorld world, Auth
 
     private readonly SocialPackets _social = new(world); // parties, friends, chat rooms (M4)
 
+    /// <summary>The characters that are leaving and the background saves (FlushAsync).</summary>
+    private readonly RunningTasks _running = new();
+    private long _lostLogouts;
+
     public async Task HandleAsync(PacketConnection conn)
     {
         var s = new Session();
@@ -54,7 +58,7 @@ public sealed partial class MapServer(ServerConfig config, GameWorld world, Auth
         finally
         {
             _connections.TryRemove(conn.Id, out _);
-            if (!KeepAutotrader(s)) await LeaveAsync(s); // @autotrade: the character stays (MapServer.Autotrade.cs)
+            if (!KeepAutotrader(s)) await _running.Add(LeaveAsync(s)); // @autotrade: the character stays (MapServer.Autotrade.cs)
         }
     }
 
@@ -423,6 +427,7 @@ public sealed partial class MapServer(ServerConfig config, GameWorld world, Auth
                 }
                 catch (Exception ex)
                 {
+                    Interlocked.Increment(ref _lostLogouts);
                     Console.Error.WriteLine($"save: {p.Character.Name}: LOGOUT SAVE LOST after {attempt} attempts: {ex.Message}");
                     break;
                 }
@@ -454,7 +459,7 @@ public sealed partial class MapServer(ServerConfig config, GameWorld world, Auth
             return;
         }
         var snap = players.Capture(p);
-        _ = Task.Run(async () =>
+        _running.Add(Task.Run(async () =>
         {
             try
             {
@@ -466,7 +471,7 @@ public sealed partial class MapServer(ServerConfig config, GameWorld world, Auth
                 });
             }
             catch (Exception ex) { Console.Error.WriteLine($"save: {p.Character.Name}: {ex.Message}"); }
-        });
+        }));
     }
 
     /// <summary>
@@ -528,7 +533,8 @@ public sealed partial class MapServer(ServerConfig config, GameWorld world, Auth
     /// <summary>
     /// Saves every player in game; the number saved. waitForTrades (the stop, R7-3): a player in a cross-map trade that
     /// is still deciding is saved once the trade settled (its outcome, then the settlement posted to the player's map
-    /// queue), instead of being skipped for the next autosave that will not come.
+    /// queue), instead of being skipped for the next autosave that will not come. A player who is leaving is on no map any
+    /// more and is skipped: LeaveAsync saves it (FlushAsync waits for that).
     /// </summary>
     public async Task<int> SaveAllAsync(bool waitForTrades = false)
     {
@@ -564,5 +570,15 @@ public sealed partial class MapServer(ServerConfig config, GameWorld world, Auth
             }
         }
         return saved;
+    }
+
+    /// <summary>
+    /// Waits for the characters that are leaving (LeaveAsync with the logout save: a connection the listener gave up on,
+    /// or an offline vendor, which has none) and for the background saves. Returns the logout saves lost since the start.
+    /// </summary>
+    public async Task<long> FlushAsync()
+    {
+        await _running.DrainAsync();
+        return Interlocked.Read(ref _lostLogouts);
     }
 }

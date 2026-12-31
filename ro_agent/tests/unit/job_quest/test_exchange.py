@@ -15,14 +15,15 @@ from test_eden_quests import at
 from test_made import BLACKSMITH, MASK, SMITHY, Run, SmithWorld, known, talk
 
 from ro_agent.behavior.aims import AIMS
-from ro_agent.behavior.job_quest import chains, choice
+from ro_agent.behavior.job_quest import chains, choice, exchange
 from ro_agent.behavior.job_quest.state import QuestMemory, QuestTalk
+from ro_agent.behavior.situation import Halt
 from ro_agent.behavior.town import gear_goals as list_of_gear
 from ro_agent.config import gear_goals, job_quests
 from ro_agent.config.gear_goals import GearGoals
 from ro_agent.config.job_quests import from_data, read_chains
 from ro_agent.engine.play import Aim
-from ro_agent.engine.types import ActionKind, Cell, Quest, ShopCost, ShopRow, TicketState
+from ro_agent.engine.types import ActionKind, Cell, Intent, Quest, ShopCost, ShopRow, ShopState, TicketState
 from ro_agent.rules.geometry import square_distance
 from ro_agent.sources.mock_town import CATEGORIES, INDOORS, NAMES, TOWN, WEIGHTS, Npc, Page, Script, TownWorld
 from ro_agent.sources.mock_world import Monster, _Order
@@ -93,6 +94,9 @@ async def test_nothing_is_given_for_another_price_or_thing(
     run = Run(tmp_path, {TOKEN: 20}, counter(found))
     await run.until(lambda: run.world.now_ms > 400_000)
     assert run.world.has(TOKEN) == 20 and not run.world.has(MASK)
+    # Nothing was answered that would have closed his window, so we did (exchange.leftover).
+    did = [kind for kind, _ in run.world.done]
+    assert ActionKind.SHOP_CLOSE in did and run.world._shop_mode is None
 
 
 def eden(
@@ -116,6 +120,37 @@ def eden(
         profile = replace(s.profile, gear_goals=goals, eden_quests=ours, skill_quests={}, settings=settings)
         s = replace(s, context=replace(s.context, profile=profile))
     return s
+
+
+@pytest.mark.parametrize(
+    ("limits", "allowance", "sent"),
+    [
+        ({"town_service": {"min_zeny_reserve": 1_000_000 - FEE}}, None, True),
+        ({"town_service": {"min_zeny_reserve": 1_000_000 - FEE + 1}}, None, False),
+        ({"goal": {"max_zeny_spent": FEE - 1}}, None, False),
+        ({}, FEE - 1, False),
+    ],
+)
+def test_a_price_is_paid_only_out_of_what_may_be_spent_now(
+    tmp_path: Path, limits: dict[str, Any], allowance: int | None, sent: bool
+) -> None:
+    """It was reckoned with where the way began, and since then something may have been paid. Made up: none of today's
+    pieces costs Zeny."""
+    goals = paid_with(10, FEE)
+    (piece,) = goals.pieces.values()
+    s = eden(tmp_path, 105, goals, tokens=10)
+    settings, config = s.profile.settings, s.config
+    changed = {name: getattr(config, name).model_copy(update=values) for name, values in limits.items()}
+    settings = settings.model_copy(update={"config": config.model_copy(update=changed)})
+    window = ShopState(True, "950", 1, "barter", (row(10, FEE),))
+    frame, profile = replace(s.frame, shop=window), replace(s.profile, settings=settings)
+    s = replace(s, context=replace(s.context, frame=frame, profile=profile))
+    s.quest, s.memory.town.allowance = piece, allowance
+    out = exchange.step(s, s.memory.quest, piece.steps[0], piece.goal)
+    if sent:
+        assert isinstance(out, Intent) and out.kind is ActionKind.BARTER_BUY and out.args["max_total"] == FEE
+    else:
+        assert isinstance(out, Halt) and "要 500 Zeny" in out.reason, out
 
 
 def test_the_quests_of_the_tokens_are_for_whoever_lacks_tokens(tmp_path: Path) -> None:

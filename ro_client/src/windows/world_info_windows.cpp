@@ -18,7 +18,7 @@ const std::map<std::string, int>& names() {
     static const std::map<std::string, int> out{
         {"worldmap", 0},   {"navi", 1},     {"achievement", 2}, {"bank", 3},           {"attendance", 4},
         {"clan", 5},       {"reputation", 6}, {"sense", 7},     {"goldpc", 8},         {"captcha", 9},
-        {"captchapreview", 10}, {"captchaselect", 11}, {"questhelp", 12}, {"commands", 13}, {"gps", 99}};
+        {"captchapreview", 10}, {"captchaselect", 11}, {"questhelp", 12}, {"commands", 13}, {"drops", 14}, {"gps", 99}};
     return out;
 }
 
@@ -93,6 +93,7 @@ ui::Panel& WorldInfoWindows::panel(int id) {
     case preview_id: return preview_.panel;
     case select_id: return select_.panel;
     case cmd_id: return cmd_.panel;
+    case drop_id: return drop_.panel;
     default: return helper_.panel;
     }
 }
@@ -113,6 +114,10 @@ void WorldInfoWindows::show(int id, bool visible) {
         raise(id);
         // Centre a window the first time on a large screen.
         if (id == world_id && p.place.x == 20 && screen_w_ > 860) p.place.x = float((screen_w_ - 780) / 2);
+        if (id == drop_id && !std::exchange(drop_placed_, true)) { // at the right edge, so that most of the world map stays in sight
+            p.place.x = float(std::max(0, screen_w_ - DropWindow::width - 8));
+            p.place.y = float(std::clamp(screen_h_ - DropWindow::height - 100, 0, 196)); // below the minimap where there is room
+        }
     }
 }
 
@@ -120,6 +125,7 @@ void WorldInfoWindows::stop_typing() {
     nav_.stop_typing();
     bank_.stop_typing();
     answer_.stop_typing();
+    drop_.stop_typing();
 }
 
 void WorldInfoWindows::close(int id) {
@@ -130,6 +136,7 @@ void WorldInfoWindows::close(int id) {
     }
     if (id == nav_id) nav_.stop_typing();
     if (id == answer_id) answer_.stop_typing();
+    if (id == drop_id) drop_.stop_typing();
     panel(id).place.visible = false;
 }
 
@@ -150,6 +157,7 @@ void WorldInfoWindows::toggle(int id) {
         data_->open_ui(world_info::in_ui_attendance);
         return;
     }
+    if (id == drop_id && drop_.empty() && !hero_map_.empty()) drop_.open_map(hero_map_);
     show(id, true);
 }
 
@@ -192,6 +200,15 @@ bool WorldInfoWindows::command(const std::string& line, std::string& reply) {
         args >> map >> x >> y;
         navigate(map, x, y, nav_.use_services, {});
         if (navi.active()) show(nav_id, true);
+        return true;
+    }
+    if (verb == "/drops") { // "/drops 藍色藥草": an item, a monster or a map; alone: this map
+        if (rest.empty()) {
+            toggle(drop_id);
+        } else {
+            drop_.find(rest);
+            show(drop_id, true);
+        }
         return true;
     }
     if (verb == "/gps") {
@@ -313,18 +330,21 @@ void WorldInfoWindows::text_input(const std::string& utf8) {
     if (nav_.typing()) nav_.type(utf8);
     else if (bank_.typing()) bank_.type(utf8);
     else if (answer_.typing()) answer_.type(utf8);
+    else if (drop_.typing()) drop_.type(utf8);
 }
 
 void WorldInfoWindows::enter() {
     if (nav_.typing()) nav_.submit(db);
     else if (bank_.typing()) bank_.stop_typing();
     else if (answer_.typing() && last_ctx_) answer_.submit(*last_ctx_);
+    else if (drop_.typing()) drop_.submit();
 }
 
 void WorldInfoWindows::backspace() {
     if (nav_.typing()) nav_.backspace();
     else if (bank_.typing()) bank_.backspace();
     else if (answer_.typing()) answer_.backspace();
+    else if (drop_.typing()) drop_.backspace();
 }
 
 bool WorldInfoWindows::contains(float x, float y) const {
@@ -352,6 +372,7 @@ bool WorldInfoWindows::mouse_down(float x, float y, int, const WindowContext& ct
         if (id != nav_id) nav_.stop_typing();
         if (id != bank_id) bank_.stop_typing();
         if (id != answer_id) answer_.stop_typing();
+        if (id != drop_id) drop_.stop_typing();
         if (hot->action == ui::Panel::close) {
             close(id);
             return true;
@@ -360,6 +381,26 @@ bool WorldInfoWindows::mouse_down(float x, float y, int, const WindowContext& ct
         return true;
     }
     return false;
+}
+
+bool WorldInfoWindows::right_down(float x, float y) {
+    for (auto it = order_.rbegin(); it != order_.rend(); ++it) {
+        if (!panel(*it).contains(x, y)) continue;
+        const auto map = *it == world_id && drops.loaded() ? world_.map_at(x, y, db) : std::nullopt;
+        if (!map) return false;
+        drop_.open_map(*map);
+        show(drop_id, true);
+        world_.hover(-1, -1); // its card goes, the list says more
+        return true;
+    }
+    return false;
+}
+
+std::optional<item_tooltip::Source> WorldInfoWindows::item_at(float x, float y) const {
+    for (auto it = order_.rbegin(); it != order_.rend(); ++it) {
+        if (panel(*it).contains(x, y)) return panel(*it).item_at(x, y);
+    }
+    return std::nullopt;
 }
 
 // gps: the GPS / 取消 / 指令 buttons left of the minimap are drawn under every
@@ -397,7 +438,18 @@ bool WorldInfoWindows::windows_contain(float x, float y) const {
 
 void WorldInfoWindows::on_hot(int id, const ui::Hot& hot, const WindowContext& ctx) {
     switch (id) {
+    case drop_id:
+        if (const auto wish = drop_.on_hot(hot)) {
+            if (wish->world_map) show(world_id, true);
+            else navigate(wish->map, -1, -1, nav_.use_services, {});
+            if (!wish->world_map && navi.active()) show(nav_id, true);
+        }
+        break;
     case world_id:
+        if (hot.action == WorldMapWindow::drops) {
+            toggle(drop_id);
+            break;
+        }
         // WorldMap.js onWorldMapSectionClick: Navigation.navigateToMap.
         if (const auto map = world_.on_hot(hot, db)) {
             if (world_.teleport_mode()) {
@@ -452,7 +504,10 @@ void WorldInfoWindows::mouse_move(float x, float y, int screen_w, int screen_h) 
         auto& p = panel(id);
         p.place.drag_to(x, y, p.width(), p.height(), screen_w, screen_h);
     }
-    world_.hover(x, y);
+    // A map is pointed at only where no other window of the group lies over it.
+    const auto top = std::find_if(order_.rbegin(), order_.rend(), [&](int id) { return panel(id).contains(x, y); });
+    if (top != order_.rend() && *top == world_id) world_.hover(x, y);
+    else world_.hover(-1, -1);
 }
 
 bool WorldInfoWindows::wheel(float x, float y, float dy) {
@@ -462,6 +517,10 @@ bool WorldInfoWindows::wheel(float x, float y, float dy) {
     }
     if (ach_.panel.contains(x, y)) {
         ach_.scroll(dy > 0 ? -1 : 1);
+        return true;
+    }
+    if (drop_.panel.contains(x, y)) {
+        drop_.scroll(dy > 0 ? -3 : 3);
         return true;
     }
     return contains(x, y);
@@ -567,11 +626,14 @@ void WorldInfoWindows::draw(const WindowContext& ctx, const QuestDb& quest_db, s
     last_ctx_.emplace(ctx);
     follow_server(ctx);
     const double now_ms = ctx.world ? ctx.world->now_ms : 0;
+    // An item looked at in 掉落物 is marked on the world map, until 清除 or another item.
+    if (const auto item = drop_.panel.place.visible ? drop_.item() : 0; std::exchange(looked_at_, item) != item && item) world_.mark(item);
     for (const int id : order_) {
         auto& p = panel(id);
         if (!p.place.visible) continue;
         switch (id) {
-        case world_id: world_.refresh(ctx, db, hero_map_, navi); break;
+        case world_id: world_.refresh(ctx, db, hero_map_, navi, drops); break;
+        case drop_id: drop_.refresh(ctx, db, drops, hero_map_); break;
         case nav_id: nav_.refresh(ctx, db, navi); break;
         case ach_id: ach_.refresh(ctx, db, std::uint32_t(std::time(nullptr))); break;
         case bank_id: bank_.refresh(ctx); break;

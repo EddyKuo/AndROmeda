@@ -15,6 +15,7 @@
 | `ConnectionClient.cs` | `Core` 的 `IClient` 的 socket 實作：送封包與斷線 |
 | `AuthRegistry.cs` | login → char → map 的一次性票證，30 秒有效 |
 | `LoginRequests.cs` | map 端要求封鎖、停權帳號的處理 |
+| `RunningTasks.cs` | 記住背景中的工作（角色離開、背景存檔、封鎖要求），關機時等它們結束 |
 | `RoServer.Modules.Network.csproj` | 專案檔：引用 `RoServer.Bootstrap`、`RoServer.Core`、`RoServer.GameApi`、`RoServer.Protocol` |
 
 ### map server

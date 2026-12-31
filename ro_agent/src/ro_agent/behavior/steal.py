@@ -26,12 +26,12 @@ THEFTS: Final = frozenset({STEAL, MUG})
 
 @dataclass(slots=True)
 class Pockets:
-    """By unit and skill, how often we tried in vain, and which gave what they had."""
+    """By unit and skill, which operations came to nothing, and which units gave what they had."""
 
-    tried: dict[tuple[str, int], int] = field(default_factory=dict)
+    # By their ids: a ticket that is told of again is no new try. No more of them than a unit is tried for, and all are
+    # forgotten with the units at the next landing (Memory.pockets).
+    tried: dict[tuple[str, int], set[str]] = field(default_factory=dict)
     empty: set[tuple[str, int]] = field(default_factory=set)
-    # The last operation counted: a ticket stays listed for a while.
-    counted: str = ""
 
     def see_event(self, event: GameEvent) -> None:
         skill_id, target = events.our_skill(event), event.data.get("target")
@@ -49,10 +49,7 @@ class Pockets:
             or not (ticket.reason or "").startswith("ServerRefused")
         ):
             return False
-        if ticket.operation_id != self.counted:
-            self.counted = ticket.operation_id
-            key = target, int(str(skill_id))
-            self.tried[key] = self.tried.get(key, 0) + 1
+        self.tried.setdefault((target, int(str(skill_id))), set()).add(ticket.operation_id)
         return True
 
 
@@ -72,4 +69,6 @@ def checks(s: Situation, skill_id: int, target: Assessed | None) -> Iterator[Che
     yield Check("skill", key not in pockets.empty, "這隻已經偷過了")
     # At two in three for each try, the fourth would be for one monster in 27.
     tries = s.config.combat.steal_tries
-    yield Check("skill", pockets.tried.get(key, 0) < tries, f"這隻偷了 {tries} 次都沒有得手" if tries else "設定為不偷")
+    yield Check(
+        "skill", len(pockets.tried.get(key, ())) < tries, f"這隻偷了 {tries} 次都沒有得手" if tries else "設定為不偷"
+    )

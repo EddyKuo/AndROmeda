@@ -61,9 +61,9 @@ RO_ONLINE_HANDLER(Online::on_zc_item_pickup_ack) {
             slot = got.as_item(); // with refine, cards and options (clif_additem)
         }
         ++inventory_version_;
+        const auto plain = item_names.contains(got.item_id) ? item_names[got.item_id] : fallback_names::item(got.item_id);
         const auto name = (got.item.refine ? "+" + std::to_string(got.item.refine) + " " : std::string{}) +
-                          (item_names.contains(got.item_id) ? item_names[got.item_id]
-                                                            : fallback_names::item(got.item_id));
+                          (got.item.identified ? social.name_on(got.item_id, got.item.cards, plain) : plain);
         status_ = "picked up " + name + " x" + std::to_string(got.amount);
         if (link_->trace && (got.item.cards[0] || got.item.option_count || got.item.grade)) {
             std::string opts; // live-verify2: index=value/param of each random option

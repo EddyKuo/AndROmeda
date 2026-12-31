@@ -1,20 +1,5 @@
 // ro_server: login, char and map in one process (docs/2-dev/22-server/227-csharp-server-prd.md).
-//
-//   ro_server [--config FILE] [--mcp]          run the three servers (and the server MCP, PRD §11.1)
-//   ro_server ... --content-reload             reload the C# content and the plugins when their files change (PRD §3.2 #31)
-//   ro_server --migrate                        apply db/migrations and exit
-//   ro_server --add-account USER PASS M|F [GROUP]
-//   ro_server --add-char USER NAME [MAP X Y]   novice like server/sql/03-test-account.sql
-//   ro_server --add-accounts PREFIX COUNT PASS [GROUP] [ITERATIONS]
-//                                              PREFIX1..PREFIXCOUNT for the load bot (tools/RoServer.Bot);
-//                                              existing ones are skipped
-//   ro_server --script-check [--script-mode dev|strict] [--json FILE]
-//                                              parse every NPC file, print the V1 report (PRD §9.4) and exit;
-//                                              strict exits 1 when an NPC uses a command without an adapter
-//   ro_server --script-disasm OUTDIR [--rathena-log FILE] [--digest FILE]
-//                                              V2 (PRD §9.4): write our disassembly of every script/function;
-//                                              with a DEBUG_DISASM map-server log also compare (exit 1 on
-//                                              differences) and optionally write the digest fixture
+// Its options: RoServer.Bootstrap/CommandLine.cs.
 using RoServer.Bootstrap;
 using RoServer.Core.Data;
 using RoServer.Core.Units;
@@ -27,6 +12,13 @@ string? Arg(string name)
 {
     var i = Array.IndexOf(args, name);
     return i >= 0 && i + 1 < args.Length ? args[i + 1] : null;
+}
+
+if (CommandLine.Unknown(args) is { } word)
+{
+    if (CommandLine.IsHelp(word)) { Console.WriteLine(CommandLine.Usage); return 0; }
+    Console.Error.WriteLine($"ro_server: unknown option {word}. Nothing was started; --help lists the options.");
+    return 2;
 }
 
 var config = ServerConfig.Load(Arg("--config"));

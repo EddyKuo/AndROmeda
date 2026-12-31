@@ -48,6 +48,7 @@ public:
     [[nodiscard]] game_api::ShopNow shop() const override;
     [[nodiscard]] game_api::RefineNow refine() const override;
     [[nodiscard]] game_api::OrderNow order() const override;
+    [[nodiscard]] game_api::TimeNow server_time() const override;
     [[nodiscard]] game_api::NavNow navigation() const override;
     [[nodiscard]] bool route_exists(const std::string& map, int x, int y, std::int64_t max_zeny) const override;
     [[nodiscard]] std::optional<game_api::WarpMenuNow> warp_menu() const override;

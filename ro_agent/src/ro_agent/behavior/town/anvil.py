@@ -47,6 +47,10 @@ class Anvil:
     no_cards_ms: int = field(default=0, metadata=until("character"))
     why: str = field(default="", metadata=until("character"))
 
+    def took_off(self, item: BagItem) -> bool:
+        """This very thing is off for the work, or has been asked to come off."""
+        return item.index in self.off and self.off[item.index][0] == item.item_id
+
     def see(self, bag: Sequence[BagItem], undressed: list[Mark], redressed: dict[int, int]) -> None:
         """A new level or a card makes another thing of it. ``undressed`` waits to be worn again, also after a pause,
         so it is told; so it is once the thing is on."""

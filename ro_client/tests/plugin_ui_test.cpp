@@ -592,7 +592,7 @@ struct FakeGame final : client::game_api::GamePort {
     client::game_api::Started start(const client::game_api::Action&) override { return {}; }
     client::game_api::Polled poll(const client::game_api::Action&) override { return {}; }
     bool cancel(const client::game_api::Action&) override { return true; }
-    void stop_automation() override {}
+    void stop_automation(bool) override {}
     client::game_api::Price price_of(const client::game_api::Action&) override { return {}; }
     std::int64_t zeny() const override { return 0; }
     Json query(const std::string&, const Json&, std::string&) override { return {}; }

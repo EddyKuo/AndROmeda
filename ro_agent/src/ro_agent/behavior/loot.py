@@ -4,11 +4,12 @@ from __future__ import annotations
 
 from math import e
 
+from ro_agent.behavior import claims
 from ro_agent.behavior.groups import arrows_of_it, word_for
-from ro_agent.behavior.job_quest import lessons, progress
+from ro_agent.behavior.job_quest import progress
 from ro_agent.behavior.movement import crosses_avoid_zone, walk
 from ro_agent.behavior.situation import Halt, Hold, Outcome, Situation
-from ro_agent.behavior.town import food, stock
+from ro_agent.behavior.town import blue_herbs, food, stock
 from ro_agent.engine.types import ActionKind, Cell, GroundItem, Priority, SourceRef
 from ro_agent.rules.bag import BAG_SLOTS, MAX_WEIGHT_PCT, MAX_WEIGHT_WHEN_RESTING_PCT
 from ro_agent.rules.geometry import square_distance
@@ -225,7 +226,7 @@ def _not_worth_it(s: Situation, item: GroundItem) -> str | None:
     settings = s.profile.settings.items
     if not settings.pickup.by_worth or not s.config.town_service.enabled or not settings.sells:
         return None
-    price, each = PAYS.get(item.item_id), item.unit_weight
+    price, each = blue_herbs.on_the_ground(s, item.item_id) or PAYS.get(item.item_id), item.unit_weight
     if price == 0 and item.category == "equipment" and not _always_taken(s, item.item_id):
         # One may be rare. Seen live: three whips of 100 each that no shop wants, and home after four minutes.
         return "商店不收，背包裡已經有一件" if any(b.item_id == item.item_id for b in s.frame.bag) else None
@@ -266,11 +267,9 @@ def _is_always_taken(s: Situation, item_id: int) -> bool:
         return True
     if item_id in RARE or item_id in KINDS or item_id in AMMUNITION:
         return True
-    if stock.is_wanted(s, item_id) or food.is_wanted(s, item_id):
+    if item_id in claims.of(s) or food.is_wanted(s, item_id):
         return True
-    if is_any(s.profile.names, "item", [*items.supplies, *items.pickup.priority_items], item_id) is not False:
-        return True
-    return item_id in progress.keeps(s) or item_id in progress.needed_later(s) or item_id in lessons.reserve(s)
+    return is_any(s.profile.names, "item", [*items.supplies, *items.pickup.priority_items], item_id) is not False
 
 
 def _too_heavy(s: Situation, item: GroundItem) -> tuple[str, SourceRef | None] | None:

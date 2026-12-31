@@ -152,10 +152,13 @@ internal sealed partial class UnitApiService : ApiServiceBase, IUnitApi
         if (Unplaced(unitId) is { } loose)
             return mapName is not null ? ResultCode.Unavailable
                 : ScriptUnits.SetNpc(null, loose, _world.Data, type, value) ? ApiResult.Success : ResultCode.Unavailable;
+        // The spawns still posted are read before the maps: an id leaves them only after its unit is on the map, so one of
+        // the two has it. The other way round a spawn that ended between the two looks was found in neither (R9-3).
+        _pendingSpawns.TryGetValue(unitId, out var pm);
         if (FindUnit(unitId) is not var (u, map))
         {
             // A bg_monster whose spawn is still posted: the change goes behind it on the same actor
-            if (mapName is not null || !_pendingSpawns.TryGetValue(unitId, out var pm)) return ResultCode.NotFound;
+            if (mapName is not null || pm is null) return ResultCode.NotFound;
             pm.Actor.Post(() => { if (pm.Find(unitId) is Mob pmd) ScriptUnits.SetMob(pm, pmd, type, value); });
             return ApiResult.Success;
         }

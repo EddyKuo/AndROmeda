@@ -243,6 +243,27 @@ async def test_with_more_plans_than_fit_the_one_in_use_is_there(host: FakeHost, 
     await desk.panel.close()
 
 
+async def test_on_a_step_of_the_route_the_plan_is_shown_as_chosen(host: FakeHost, link: LiveLink) -> None:
+    """The list has the plans as the player calls them; a step is loaded under a name of its own."""
+    desk = Desk(link)
+    desk.names = tuple(f"方案{number}" for number in range(70))
+    desk.view = replace(desk.view, profile_name="方案69＠弓箭單人練功1")
+    await desk.panel.start()
+    await soon(lambda: host.panels.get("main", {}).get("revision"))
+    assert "方案69" in options(host) and "方案69＠弓箭單人練功1" not in options(host)
+    assert host.panels["main"]["values"].get("profile") == "方案69"
+
+    # The next step is no other plan: the list stays, and what the player presses meanwhile still counts.
+    before = host.panels["main"]["revision"]
+    desk.view = replace(desk.view, profile_name="方案69＠弓箭單人練功2＋轉職獵人4002：瑪哪樹枝1", state_reason="換地圖")
+    await soon(lambda: host.panels["main"]["revision"] > before)
+    assert len(host.asked("ui.register_panel")) == 1
+    host.press("start", revision=before)
+    await soon(lambda: desk.posted)
+    assert desk.posted == [(CommandKind.START, None)]
+    await desk.panel.close()
+
+
 async def test_a_panel_that_the_game_refuses_is_told(host: FakeHost, link: LiveLink) -> None:
     host.fail("ui.register_panel", "InvalidParams", "title must be text")
     desk = Desk(link)

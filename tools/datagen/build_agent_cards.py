@@ -2,8 +2,8 @@
 """Builds what ro-agent knows of cards from ro_agent/loot/cards.yaml, which is written by hand: those that it puts into
 its own gear when it has them (items.cards, docs/2-dev/26-agent/265 §5.29).
 
-  ro_agent/src/ro_agent/rules/card_table.py   for the program, and where every card there is can go
-  ro_agent/presets/card_list.txt              for players, becomes 範本/卡片清單.txt
+  ro_agent/src/ro_agent/rules/tables/card.json   for the program, and where every card there is can go
+  ro_agent/presets/card_list.txt                 for players, becomes 範本/卡片清單.txt
 
   python tools/datagen/build_agent_cards.py --rathena upstream/rathena --tables dist/data/tables
   python tools/datagen/build_agent_cards.py --rathena upstream/rathena --tables dist/data/tables --check
@@ -18,7 +18,6 @@ from __future__ import annotations
 import argparse
 import re
 import sys
-import textwrap
 from collections.abc import Iterable, Iterator, Mapping
 from functools import reduce
 from operator import or_
@@ -27,13 +26,13 @@ from typing import Any, NamedTuple
 
 import yaml
 from agent_items import items, numbers
-from agent_stamps import finish, watch
-from build_agent_bows import ROOT
+from agent_stamps import ROOT, finish, watch
+from agent_tables import TABLES, table
 from build_agent_gear import BITS
 from rank_hunting_spots import body
 
 SOURCE = ROOT / "ro_agent" / "loot" / "cards.yaml"
-OUT = ROOT / "ro_agent" / "src" / "ro_agent" / "rules" / "card_table.py"
+OUT = TABLES / "card.json"
 LIST = ROOT / "ro_agent" / "presets" / "card_list.txt"
 HEAD = """自動插的卡片
 
@@ -142,45 +141,11 @@ def fits(rows: Mapping[int, Any]) -> dict[int, list[int]]:
     return found
 
 
-def table(cards: list[Card], places: Mapping[int, list[int]]) -> str:
-    lines = [
-        '"""Made by tools/datagen/build_agent_cards.py from ro_agent/loot/cards.yaml. Not to be changed by hand."""',
-        "",
-        "# fmt: off",
-        "from __future__ import annotations",
-        "",
-        "from typing import NamedTuple",
-        "",
-        "",
-        "class Card(NamedTuple):",
-        "    item_id: int",
-        "    name: str",
-        "    # Bits of the places where it can go.",
-        "    slots: int",
-        "    # Of use to who fights like this.",
-        "    ways: frozenset[str]",
-        "    # From so much max HP on.",
-        "    hp: int",
-        "    why: str",
-        "",
-        "",
-        "ANY = frozenset({" + ", ".join(f'"{way}"' for way in WAYS) + "})",
-        "# Those of one place together, the best first.",
-        "CARDS: tuple[Card, ...] = (",
+def for_program(cards: list[Card], places: Mapping[int, list[int]]) -> str:
+    listed = [
+        (card.number, card.name, bits(PLACES[card.place]), sorted(card.ways), card.hp, card.why) for card in cards
     ]
-    for card in cards:
-        ways = "frozenset({" + ", ".join(f'"{way}"' for way in sorted(card.ways)) + "})"
-        ways = "ANY" if set(card.ways) == set(WAYS) else ways
-        slots = bits(PLACES[card.place])
-        lines.append(f'    Card({card.number}, "{card.name}", {slots}, {ways}, {card.hp}, "{card.why}"),')
-    lines += [")", "", "# Bits of the places, and every card that goes there.", "FITS: dict[int, tuple[int, ...]] = {"]
-    for slots, numbers_ in sorted(places.items()):
-        lines.append(f"    {slots}: (")
-        text = ", ".join(map(str, sorted(numbers_))) + ","
-        lines += textwrap.wrap(text, 112, initial_indent=" " * 8, subsequent_indent=" " * 8)
-        lines.append("    ),")
-    lines += ["}", "PLACES: dict[int, int] = {card: slots for slots, cards in FITS.items() for card in cards}", ""]
-    return "\n".join(lines)
+    return table(__file__, {"cards": listed, "fits": {slots: sorted(found) for slots, found in sorted(places.items())}})
 
 
 def for_players(cards: list[Card]) -> str:
@@ -206,7 +171,7 @@ def main() -> int:
     if problems:
         print("\n".join(problems), file=sys.stderr)
         return 1
-    made = {OUT: table(cards, fits(rows)), LIST: for_players(cards)}
+    made = {OUT: for_program(cards, fits(rows)), LIST: for_players(cards)}
     return finish(made, args.rathena, args.check, f"{OUT.name}: {len(cards)} rows")
 
 

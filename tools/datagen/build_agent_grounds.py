@@ -9,7 +9,7 @@ How it is reckoned stands in one place, ro_agent/src/ro_agent/rules/grounds.py: 
 it plays. Here they get the normal character of each route (ground_fighters.py) and the monsters (ground_nature.py).
 Written are
 
-* ro_agent/src/ro_agent/rules/grounds_table.py: monsters, maps and the normal characters, for ro-agent;
+* ro_agent/src/ro_agent/rules/tables/grounds.json: monsters, maps and the normal characters, for ro-agent;
 * ro_agent/presets/grounds.json: the best maps for each route and every ten levels, for the other generators and people;
 * docs/1-guide/15-agent-routes/152-map-yields: the same as tables, the hours and Zeny of whole careers, and how far off
   all this is (ground_measured.py).
@@ -21,11 +21,12 @@ import argparse
 import json
 import sys
 from concurrent.futures import ProcessPoolExecutor
-from dataclasses import astuple, fields, replace
+from dataclasses import astuple, replace
 from pathlib import Path
 from typing import Any
 
 from agent_stamps import finish, watch
+from agent_tables import TABLES, table
 from ground_careers import careers
 from ground_fighters import Normal, step_at
 from ground_measured import page
@@ -34,7 +35,7 @@ from ground_nature import ROOT, Nature
 from ro_agent.rules.grounds import DEADLY, EXP, MONEY, SAFETY, Book, Fighter, Yield, rank, reckon
 
 OUT = ROOT / "ro_agent" / "presets" / "grounds.json"
-TABLE = ROOT / "ro_agent" / "src" / "ro_agent" / "rules" / "grounds_table.py"
+TABLE = TABLES / "grounds.json"
 DOCS = ROOT / "docs" / "1-guide" / "15-agent-routes"
 #: From which level each band begins.
 BANDS = (1, *range(10, 280, 10))
@@ -82,59 +83,38 @@ def _one(work: tuple[str, int, Fighter, tuple[str, ...]]) -> tuple[str, int, dic
 # --- writing ---------------------------------------------------------------------------------------------------------
 
 
-def number(value: float) -> str:
-    text = f"{value:.4g}" if abs(value) < 1000 else str(round(value))
-    return text[1:] if text.startswith("0.") else text
-
-
-def literal(value: Any) -> str:
+def plain(value: Any) -> Any:
+    """As it is written down: four figures, whole numbers without a point, yes and no as 1 and 0."""
     if isinstance(value, bool):
-        return "1" if value else "0"
+        return int(value)
     if isinstance(value, float):
-        return number(value)
+        found = float(f"{value:.4g}") if abs(value) < 1000 else round(value)
+        return int(found) if found == int(found) else found
     if isinstance(value, tuple):
-        inner = ",".join(literal(v) for v in value)
-        return f"({inner},)" if len(value) == 1 else f"({inner})"
-    return repr(value) if not isinstance(value, str) else json.dumps(value, ensure_ascii=False)
+        return [plain(one) for one in value]
+    return value
 
 
-def table(book: Book) -> str:
-    foes = "\n".join(literal(tuple(foe)) + "," for _, foe in sorted(book.foes.items()))
-    grounds = "\n".join(literal(tuple(ground)) + "," for _, ground in sorted(book.grounds.items()))
-    normal = "\n".join(
-        f'"{key}": (\n' + "\n".join(f"({low}, {literal(astuple(who))})," for low, who in rows) + "\n),"
-        for key, rows in sorted(book.normal.items())
+def numbers(book: Book) -> str:
+    """rules/tables/grounds.json."""
+    elements: dict[str, dict[str, list[int]]] = {}
+    for (attack, element, level), rate in sorted(book.elements.items()):
+        elements.setdefault(attack, {}).setdefault(element, [100] * 4)[level - 1] = rate
+    return table(
+        __file__,
+        {
+            "foes": [plain(tuple(foe)) for _, foe in sorted(book.foes.items())],
+            "grounds": [plain(tuple(ground)) for _, ground in sorted(book.grounds.items())],
+            "elements": elements,
+            "penalty": {kind: plain(steps) for kind, steps in book.penalty.items()},
+            "normal": [
+                [key, low, *plain(astuple(who))] for key, rows in sorted(book.normal.items()) for low, who in rows
+            ],
+        },
     )
-    return f'''"""Made by tools/datagen/build_agent_grounds.py. Not to be changed by hand."""
-
-# fmt: off
-# ruff: noqa: E501
-from __future__ import annotations
-
-# As the fields of rules.grounds.Foe.
-FOES = (
-{foes}
-)
-# As the fields of Ground.
-GROUNDS = (
-{grounds}
-)
-ELEMENTS = {{
-{chr(10).join(f"{literal(key)}: {rate}," for key, rate in sorted(book.elements.items()))}
-}}
-PENALTY = {literal_dict(book.penalty)}
-# Each route: from which level on, and the fields of Fighter ({", ".join(f.name for f in fields(Fighter))}).
-NORMAL = {{
-{normal}
-}}
-'''
 
 
-def literal_dict(rows: Any) -> str:
-    return "{" + ", ".join(f'"{key}": {literal(value)}' for key, value in rows.items()) + "}"
-
-
-#: What stands in a row of grounds.json.
+#: What stands in a row of presets/grounds.json.
 COLUMNS = ("map", "exp_h", "job_h", "zeny_h", "cost_h", "net_h", "danger", "kills_h", "trips_h")
 
 
@@ -151,7 +131,7 @@ def short(value: float) -> int:
 
 
 def ledger(nature: Nature, styles: dict[str, Any]) -> str:
-    """grounds.json: what is true of a map for all stands once, the rest by route and band."""
+    """presets/grounds.json: what is true of a map for all stands once, the rest by route and band."""
     used = sorted({row[0] for style in styles.values() for band in style["bands"].values() for row in band["maps"]})
     book = nature.known
     maps = {
@@ -197,9 +177,7 @@ def build(rathena: Path, tables: Path, jobs: int) -> dict[Path, str]:
             who = who_of[key, at] = normal.fighter(key, middle(at))
             named = {step_at(route, level)["map"] for level in (max(low, begins), middle(at))}
             work.append((key, at, who, tuple(sorted(named))))
-    normals = {
-        key: tuple((BANDS[at] if at else 1, who) for (k, at), who in who_of.items() if k == key) for key in keys
-    }
+    normals = {key: tuple((BANDS[at] if at else 1, who) for (k, at), who in who_of.items() if k == key) for key in keys}
     book = nature.known = replace(book, normal=normals)
     found: dict[tuple[str, int], tuple[dict[str, list[Yield]], list[Yield]]] = {}
     with ProcessPoolExecutor(max_workers=jobs, initializer=_begin, initargs=(book,)) as pool:
@@ -218,7 +196,7 @@ def build(rathena: Path, tables: Path, jobs: int) -> dict[Path, str]:
                 "maps": [as_row(hour) for _, hour in sorted(rows.items())],
             }
         styles[key] = {"name": normal.routes[key]["name"], "styles": normal.routes[key]["styles"], "bands": bands}
-    out = {TABLE: table(book), OUT: ledger(nature, styles)}
+    out = {TABLE: numbers(book), OUT: ledger(nature, styles)}
     return out | careers(DOCS, nature, normal, found, BANDS) | page(nature, normal, DOCS)
 
 

@@ -154,8 +154,8 @@ class ClientPanel:
                 # Lost link, slow game: the next round tries again.
                 with contextlib.suppress(IpcError):
                     view = self._view()
-                    if self._generation != self._session.epochs.generation or self._lacks(view.profile_name):
-                        await self._register(view.profile_name)
+                    if self._generation != self._session.epochs.generation or self._lacks(view.chosen):
+                        await self._register(view.chosen)
                     await self._show(view)
             await asyncio.sleep(self._period)
 
@@ -232,14 +232,14 @@ class ClientPanel:
                     rows.insert(2, {"type": "text", "text": text, "tone": "warn"})
                 else:
                     self._notice = None
-            meaning = (view.run_state, view.mode, view.profile_name)
+            meaning = (view.run_state, view.mode, view.chosen)
             if rows != self._shown or meaning != self._meaning:
                 self._revision += 1
                 if meaning != self._meaning:
                     self._meaning, self._meant_since = meaning, self._revision
                 values: Row = {} if self._locked is not None else {"active": view.mode is Mode.ACTIVE}
-                if view.profile_name in self._names:
-                    values["profile"] = view.profile_name
+                if view.chosen in self._names:
+                    values["profile"] = view.chosen
                 params = {"panelId": PANEL_ID, "revision": self._revision, "rows": rows, "values": values}
                 self._has_panel = await self._send("ui.update_panel", params)
                 self._shown = rows

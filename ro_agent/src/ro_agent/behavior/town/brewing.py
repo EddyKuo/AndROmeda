@@ -6,8 +6,6 @@ that lie there pay for them and for the way."""
 
 from __future__ import annotations
 
-from collections.abc import Sequence
-
 from ro_agent.behavior.memory import Memory
 from ro_agent.behavior.situation import Halt, Hold, Outcome, Situation
 from ro_agent.behavior.town import brews, counter, gear_goals, goods, identify, outfitting, talk, travel, worktable
@@ -236,24 +234,10 @@ def _ask_for(s: Situation, item: int, many: int) -> Outcome:
         return npc
     about = f"{TOOLS}:{item}"
     if (
-        out := talk.converse(s, npc, about, _answers(s, ANSWERS[item]), label, source, number=max(1, many))
+        out := talk.converse(s, npc, about, talk.by_words(s, ANSWERS[item]), label, source, number=max(1, many))
     ) is not None:
         return out
     assert town.talk is not None
     if s.now - town.talk.last_ms < SHOWN_MS:
         return Hold(f"{label}：等東西進背包")
     return Halt("not_sold", "話說完了，背包裡沒有看到，不再付一次")
-
-
-def _answers(s: Situation, wanted: Sequence[Sequence[str]]) -> talk.Chooser:
-    """By the words on the screen, or by those that the server has sent."""
-
-    def choose(options: Sequence[str], menus: int) -> int | None:
-        sent = s.frame.dialog.server_options if s.frame.dialog is not None else ()
-        for shown in (options, sent) if menus < len(wanted) else ():
-            found = [i for i, option in enumerate(shown) if talk.plain(option) in wanted[menus]]
-            if len(found) == 1:
-                return found[0]
-        return None
-
-    return choose

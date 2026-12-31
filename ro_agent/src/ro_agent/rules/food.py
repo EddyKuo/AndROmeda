@@ -14,9 +14,9 @@ MEALS: Mapping[int, Food] = {item_id: food for item_id, food in FOODS.items() if
 LEAST = 0.015
 # What an HP costs that a red potion heals, where no price is known.
 HP_ZENY = 0.2
-# What an SP may cost: who fights with magic sits down for it, about 0.2 seconds each. Who can strike by hand as well
-# goes on without.
-SP_ZENY, SP_ZENY_BY_HAND = 5.0, 2.0
+# What an SP may cost whoever has little money (items.potions.sp_zeny for the others): a strawberry for 100 Zeny saves a
+# young fighter some five seconds, in which he earns 36.
+POOR_SP_ZENY = 2.0
 
 
 @dataclass(frozen=True, slots=True)
@@ -39,11 +39,12 @@ class Eater:
         enough = self.hp(item_id) >= LEAST * self.who.max_hp or self.sp(item_id) >= LEAST * max(1, self.max_sp)
         return MEALS[item_id].level <= self.who.level and enough
 
-    def is_worth(self, item_id: int, hp_zeny: float) -> bool:
+    def is_worth(self, item_id: int, hp_zeny: float, *, hp_only: bool = False) -> bool:
         """A shop pays less for it than what it heals is worth to us. ``hp_zeny``: what an HP costs in the shop. A bit
-        more than that is not too much, for the sale has to be carried to town, and the potion back."""
-        worth = self.hp(item_id) * hp_zeny * DEAR + self.sp(item_id) * self.sp_zeny
-        return MEALS[item_id].pays <= worth
+        more than that is not too much, for the sale has to be carried to town, and the potion back. ``hp_only``: there
+        is no room for its SP."""
+        sp = 0.0 if hp_only else self.sp(item_id) * self.sp_zeny
+        return MEALS[item_id].pays <= self.hp(item_id) * hp_zeny * DEAR + sp
 
 
 def price_of_hp(who: Drinker, prices: Mapping[int, int]) -> float:

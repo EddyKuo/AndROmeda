@@ -9,6 +9,7 @@
 - `ServerConfig.cs` — `conf/ro_server.json` 的設定，以及找出 `ro_server/` 根目錄的規則。
 - `GameServer.cs` — `CreateAsync` 依序建世界、接資料庫、建 GM 指令與三個服務、載入 NPC 和內容；`RunAsync` 開連接埠並跑背景工作。
 - `ModuleLoader.cs` — 依設定找出 `[assembly: RoServerModule(id, type)]` 標記的 L1 模組並建立。
+- `CommandLine.cs` — `ro_server` 的參數和 `--help` 的文字。不認得的參數會結束程式，不會開伺服器。
 - `HostLifetime.cs` — 模組和伺服器的建立、啟動、釋放順序，任何一步失敗都會把已建立的部分收掉。
 - `RequiredTasks.cs` — 一起管理長時間執行的工作，其中一個失敗其他都停。
 - `ContentSetup.cs`、`ContentSetup.Plugins.cs` — 把 C# 內容和外掛宿主接到遊戲世界。

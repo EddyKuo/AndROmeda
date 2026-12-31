@@ -304,13 +304,23 @@ python tools/twro_text/twro_text_parts.py --rathena upstream/rathena --custom se
 
 ```sh
 python tools/twro_text/twro_text_sweep.py --rathena upstream/rathena --table build/twro_text.tsv \
-  --replay build/ro_client/Release/ro_twro_text_replay.exe
+  --replay build/ro_client/Release/ro_twro_text_replay.exe --custom ro_server/data/import/npc
 ```
 
-大約一分鐘。2026-12-29 的結果：835 個腳本、90,096 頁、13,702 個選項、8,397 個選單。
+`--custom` 會把 ro_server 自己的中文腳本（傳送師、四轉、無限之塔加強、刻戒、符文工坊）也算進去。大約一分鐘。
 
-- 還是英文的有 484 行對話和 18 個選項，全部看過，都不該翻：魔怒克、史波浪壯麗、汶巴拉的虛構語言，打呼聲 `Zzz`，`500 Zeny`、`MATK+2%`、座標，密碼和咒文，GM 才看得到的變數（`dts_warper.txt`）。
+2026-12-30 的結果：841 個腳本、90,135 頁、14,100 個選項、8,489 個選單。
+
+- 還是英文的有 479 行對話和 18 個選項，全部看過，都不該翻：魔怒克、史波浪壯麗、汶巴拉的虛構語言，打呼聲 `Zzz`，`500 Zeny`、`MATK+2%`、座標，密碼和咒文，GM 才看得到的變數（`dts_warper.txt`）。
 - 同一個選單裡有兩個選項顯示成一樣的字：0 個。有的話結束碼是 1，因為玩家分不出來該選哪個。
+
+2026-12-30 之前加上 `--custom` 會多報 392 筆，都不是漏翻：
+
+| 多報的 | 筆數 | 實際情形 | 現在的做法 |
+| --- | --- | --- | --- |
+| 傳送師的地圖代碼，例如 `prt_fild08` | 358 | 腳本拿來傳送用的陣列；畫面上的選項是另一串中文 | 在 `db/map_index.txt` 裡的代碼不算文字 |
+| 無限之塔加強的道具效果，例如 `bonus bAspdRate,…` | 29 | 給伺服器執行的程式碼 | 有 `bonus…` 的不算文字 |
+| 攻城廣播 3 句、困難地下水道的任務名稱 2 句 | 5 | 早就翻了，但登記在 `talk` 或 `menu`，檢查工具只拿 `say` 去問 | 從變數裡抓出來的片段，另一類有中文就算翻好 |
 
 改完翻譯後要做的事：
 

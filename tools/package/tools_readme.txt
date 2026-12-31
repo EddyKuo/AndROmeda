@@ -60,6 +60,7 @@
   mob_element_db.tsv    build_mob_elements.py     魔物頭上的屬性圖示
   twro_text.tsv         build_twro_text.py        NPC 對話、魔物和 NPC 的中文名稱
   agent_catalog.tsv     build_agent_catalog.py    ro-agent 查物品、魔物、技能用的名稱
+  mob_drops.tsv         build_mob_drops.py        大地圖和 /drops 視窗的掉落物、機率、重生時間
 
   packet_lengths_*.txt 是封包長度表，跟著程式版本走，這裡不重做。
 

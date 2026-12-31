@@ -124,6 +124,14 @@ protocolVersion 是傳輸主版，clientApi.major／minor 是服務版本，cata
 
 control.acquire 成功回 controlEpoch 與 leaseMs，未授權、非 active 或已有持有者時拒絕。持有者以 control.heartbeat 或帶當前 controlEpoch 的 api.poll_tick 續約，預設期限 3000 ms（原本 1000 ms，電腦忙的時候會誤判成控制權逾時）。建議每三分之一租期前續約，長輪詢與分頁不能阻塞心跳。逾期的請求不能復活租約。control.release、人工接管、斷線及關機立即撤銷。取消未送主操作、導航與續動作，已送票據留待對帳。重新取得租約必須明確申請。
 
+撤銷租約時，client 會把外掛讓伺服器打開的四種視窗關掉：選擇清單（鑑定等）、製作清單、精煉視窗、以物易物商店。清單開著時伺服器不受理其他技能，精煉視窗和以物易物商店開著時連走路、攻擊、換裝都不受理（§15），所以不能留給不知情的玩家。規則如下：
+
+- 人工接管不關，這時視窗留給玩家。玩家自己打開的，任何情況都不關。
+- 還有買賣、兌換或精煉沒收到回覆時，先等回覆再關。
+- 撤銷後 5 秒內才打開的也會關。每個視窗只送一次關閉。
+- 外掛重新取得租約並送出操作後，視窗由外掛自己處理。
+- 一般商店、倉庫和 NPC 對話不會自動關。
+
 control.acquire 和 control.heartbeat 的回覆另外帶兩個數字，都扣掉了已花的、保留中的和最低留存：`payLeft` 是玩家的上限總共還讓外掛花多少 Zeny，`payOnce` 是單筆最多多少。對話裡付的錢沒辦法事先擋下，外掛要在開始對話前自己看 `payLeft`。舊的 client 不帶這兩個欄位，外掛要當成不知道。
 
 ## 10. 錯誤處理
@@ -285,15 +293,17 @@ ui.register_panel 登記 panelId 與控制項 ID，ui.update_panel 帶 panelId�
 
 **製作。** 製箭（技能 147）、製藥、打鐵和料理都會送來一份物品清單，用 `make` 選一樣，不做就 `make_cancel`。流程是對自己 `cast_unit` → 清單出現，那筆施放就算完成 → `make`。伺服器一次施放只收一次回答，答完清單就關，要再做得重新施放（`upstream/rathena/src/map/clif.cpp` 的 `clif_parse_SelectArrow`）。製箭清單裡列的是材料，不是箭：伺服器只列背包裡沒穿戴、鑑定過的材料，選了就用掉一個，給的箭看配方。伺服器不回製箭的成敗，所以改看背包；製藥和打鐵有結果封包（0x018f），`made` 是 `false` 代表做失敗，材料照樣沒了。清單開著時不能放其他技能。換地圖或倒下時，伺服器和客戶端都會收掉清單，還沒答完的 `make` 遇到換地圖以 `MapChanged` 結案。`make` 的拒絕：清單沒開是 `NotReady`，東西不在清單裡是 `StaleStep`。打鐵時可以多放的屬性石和星星碎片沒有開放，外掛做出來的一律不加。
 
-**精煉。** 走到精煉 NPC 旁邊 `dialog_talk`，把對話按完，精煉視窗就會打開（`refine.open`）。之後 `refine_put` 放裝備 → 看 `refine.materials` 挑材料 → `refine_do` → 要再精煉就用新的 `fingerprint` 再送一次 `refine_do`，不用重新放。視窗開著時伺服器不受理走路、攻擊、換裝和用技能（rAthena `pc_cant_act2`），所以要精煉的裝備得先脫下來再去找 NPC，做完一定要 `refine_close`。換地圖時視窗會自己關掉。`refine_do` 會花錢也可能弄壞裝備，照付款的規矩：結果不明的那一筆不會重送，會先比對材料有沒有少，對帳前也不接受下一筆交易；手續費算進玩家的花費上限。伺服器不收的請求不會有任何回覆，所以送出前 client 會先檢查，拒絕的代碼：視窗沒開、裝備穿著或沒鑑定是 `NotReady`；裝備是壞的是 `Damaged`；視窗裡放的是別件、材料不在清單裡是 `StaleStep`；材料或祝福不夠是 `MissingItem`；這件不能再精煉、這個精煉值不能用祝福是 `InvalidTarget`；錢不夠是 `NotEnoughZeny`，超過 `maxTotal` 或玩家的上限是 `BudgetExceeded`。
+**精煉。** 走到精煉 NPC 旁邊 `dialog_talk`，把對話按完，精煉視窗就會打開（`refine.open`）。之後 `refine_put` 放裝備 → 看 `refine.materials` 挑材料 → `refine_do` → 要再精煉就用新的 `fingerprint` 再送一次 `refine_do`，不用重新放。視窗開著時伺服器不受理走路、攻擊、換裝和用技能（rAthena `pc_cant_act2`），所以要精煉的裝備得先脫下來再去找 NPC，做完一定要 `refine_close`。換地圖時視窗會自己關掉。`refine_do` 會花錢也可能弄壞裝備，照付款的規矩：結果不明的那一筆不會重送，會先比對材料有沒有少，對帳前也不接受下一筆交易；手續費算進玩家的花費上限。伺服器不收的請求不會有任何回覆，所以送出前 client 會先檢查，拒絕的代碼：視窗沒開、裝備穿著或沒鑑定是 `NotReady`；裝備標成最愛，或要用的材料、祝福有一堆標成最愛，是 `ProtectedItem`；裝備是壞的是 `Damaged`；視窗裡放的是別件、材料不在清單裡是 `StaleStep`；材料或祝福不夠是 `MissingItem`；這件不能再精煉、這個精煉值不能用祝福是 `InvalidTarget`；錢不夠是 `NotEnoughZeny`，超過 `maxTotal` 或玩家的上限是 `BudgetExceeded`。
 
-**插卡。** 裝備要先脫下來，也要鑑定過。`InvalidTarget` 代表沒有空的洞，或卡片不能插在這個部位；卡片不見了是 `StaleFingerprint`，裝備或卡片標成最愛是 `ProtectedItem`。卡片能插在哪裡看它的 `equipSlots`，但剛撿到的卡片要等下次進遊戲才有這個值，之前是 0，client 也就沒辦法先擋。這時伺服器不會回答，票據會在對帳後以 `NoEffect` 結案，卡片還在。
+**插卡。** 裝備要先脫下來，也要鑑定過。`InvalidTarget` 代表沒有空的洞，或卡片不能插在這個部位；卡片不見了是 `StaleFingerprint`，裝備或卡片標成最愛是 `ProtectedItem`。卡片能插在哪裡看它的 `equipSlots`，但剛撿到的卡片要等下次進遊戲才有這個值，之前是 0，client 也就沒辦法先擋。這時伺服器不會回答。client 和等不到回覆的交易一樣，送出滿 10 秒後再等一次對時的回覆，卡片還在原來那一格就以 `NoEffect` 結案，不在就是 `Unknown`。卡片插上去拿不下來，所以不像存倉，15 秒沒動靜還不能當作沒發生。
 
 **以物易物。** 和打開一般商店一樣用 `dialog_talk`，有些 NPC 要先選選單。`shop.mode` 是 `barter` 時用 `barter_buy`，不想買就 `shop_close`。`barter_buy` 的拒絕：不是這種店或列對不上是 `StaleStep`，要交出的東西不夠是 `MissingItem`，其他和 `shop_buy` 相同。代價是裝備時，伺服器自己挑一件，不看有沒有插卡；背包裡同一種裝備只要有一件插了卡、精煉過、有附加能力或標成最愛，client 就回 `ProtectedItem`，先把那件存倉再換。材料這類可以疊的東西也看最愛：那一種有一格標成最愛，就不拿它去換。身上任務的說明提到的物品也不換，判斷方式和賣東西時相同（`action_plans.cpp` 的 `cost_refusal`）。
 
 **只能用對話做的。** 八個城鎮的精煉 NPC 都會開視窗，HD 材料也在視窗裡選。馬蘭多的 Clink、Holink 和影子裝備的改造只有對話，沒有對應的動作，要用就照一般對話用 `dialog_choose` 一步一步選。NPC 在哪裡、伺服器的規則見 [53b](../../5-research/53-server/53b-refine-card-barter-server.md)。
 
 `action.submit` 另可帶 `reason`（給人看的短文字，顯示在宿主面板，不影響語意與查重）。票據摘要為 `{operationId,ticketId,kind,args,state,reason,createdMs,updatedMs,expiresMs,result}`。`result` 是遊戲對結果的說明，也就是上表結案欄裡大括號的內容，例如 `{"result":"broken","refine":null,"spent":2000}`；沒有就省略。對帳後才結案的票據、2026-12-29 以前的 client 都沒有這一欄。`state` 為 `Queued`、`Approaching`、`Sent`、`Confirmed`、`Dispatched`、`NoOp`、`Rejected`、`Cancelled`、`TimedOut`、`Unknown`。已送出後逾時：先標 `TimedOut`，經下一次對帳仍不明轉 `Unknown`；對帳得到證據時改為 `Confirmed` 或 `Rejected`。
+
+**等不到回覆的交易。** 買賣、兌換和精煉的回覆沒有寫是哪一筆，有些請求伺服器根本不回。還有一筆在等回覆時，下一筆會被拒絕，代碼是 `Busy: trading` 或 `Busy: refining`，以免晚到的回覆算到別筆頭上。送出滿 10 秒後，client 改等伺服器回答下一次對時（`CZ_REQUEST_TIME2`，每 10 秒送一次）。rAthena 依序處理同一條連線的請求，收到這次對時的回覆，就表示前面那筆不會再有回覆，client 從此可以送新的交易。整段最多約 20 秒。這和票據是兩回事：票據仍是 `Unknown`，同一組操作照樣鎖住，等對帳看到證據、重新登入或玩家確認才結案，程式不會再付一次。`ro_server` 的對時不必排隊，買賣要等地圖處理；地圖卡住超過 10 秒，玩家又在這段時間按了確認並再買一次時，晚到的回覆仍可能算到新的那筆。
 
 `reason` 是英文代碼，後面可接 `: 細節`，例如 `Busy: a dialog is open`。程式只比對冒號前的代碼，細節給人看，用字可能會改。接收端遇到不認得的代碼照原文顯示。`action.check` 的 `reason` 用同一套代碼，已經達到目的時回 `NoOp`。
 

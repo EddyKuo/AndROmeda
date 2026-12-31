@@ -39,7 +39,7 @@
 | 333 | [視窗圓角](33-ui/333-round-corners.md) | 照 twRO 貼圖的角切掉 | [`ui/`](../../ro_client/src/ui/README.md) `ui.cpp` |
 | 334 | [捲軸拖曳](33-ui/334-scrollbar.md) | 背包、倉庫、商店等清單 | [`ui/`](../../ro_client/src/ui/README.md) `scroll_bar.cpp` |
 | 335 | [小地圖標記](33-ui/335-minimap-markers.md) | MVP、小王、NPC、城鎮圖示 | [`ui/`](../../ro_client/src/ui/README.md) `minimap.cpp`、`minimap_marks.cpp`、`boss_radar.cpp` |
-| 336 | [世界地圖的魔物](33-ui/336-world-map-monsters.md) | 魔物、等級與建議等級 | [`windows/`](../../ro_client/src/windows/README.md) `world_map_window.cpp`、`map_monsters.cpp` |
+| 336 | [世界地圖的魔物與掉落物](33-ui/336-world-map-monsters.md) | 魔物、等級與建議等級，掉落物與機率，反查物品在哪裡掉 | [`windows/`](../../ro_client/src/windows/README.md) `world_map_window.cpp`、`map_monsters.cpp`、`mob_drops.cpp`、`drop_window.cpp` |
 | 337 | [記憶迷宮視窗](33-ui/337-memorial.md) | 副本名稱、等候順序、限制時間 | [`windows/`](../../ro_client/src/windows/README.md) `memorial_window.cpp` |
 | 338 | [表情泡泡的位置](33-ui/338-emotion-anchor.md) | 依角色高度放在頭上 | [`world/`](../../ro_client/src/world/README.md) `head_anchor.hpp` |
 | 339 | [魔物頭上的屬性圖示](33-ui/339-mob-elements.md) | 10 種屬性和等級，Alt+F9 開關 | [`world/`](../../ro_client/src/world/README.md) `mob_elements.cpp` |

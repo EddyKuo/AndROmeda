@@ -20,10 +20,15 @@ public sealed class LoginRequests(GameWorld world, IAccountStore accounts, IChar
     /// <summary>Called when a request is done (tests).</summary>
     public event Action<string, LoginOperation>? Done;
 
+    private readonly RunningTasks _running = new();
+
     public void Request(int reporterAid, string targetName, LoginOperation op, int seconds) =>
-        _ = RunAsync(reporterAid, targetName, op, seconds).ContinueWith(
+        _running.Add(RunAsync(reporterAid, targetName, op, seconds).ContinueWith(
             t => Console.Error.WriteLine($"login request {op} for '{targetName}' failed: {t.Exception!.GetBaseException().Message}"),
-            CancellationToken.None, TaskContinuationOptions.OnlyOnFaulted, TaskScheduler.Default);
+            CancellationToken.None, TaskContinuationOptions.OnlyOnFaulted, TaskScheduler.Default));
+
+    /// <summary>Waits for the requests that are being written.</summary>
+    public Task FlushAsync() => _running.DrainAsync();
 
     private async Task RunAsync(int reporterAid, string targetName, LoginOperation op, int seconds)
     {

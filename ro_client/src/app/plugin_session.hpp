@@ -28,7 +28,8 @@ public:
     [[nodiscard]] game_api::ClientGamePort& game() { return game_; }
     [[nodiscard]] plugins::Consent* consent() { return consent_; } // the login screen's question
 
-    // A plugin runs or is starting: only then is the game watched and the player's input looked at.
+    // A plugin runs or is starting, or a window that one left open is still to be closed: only then is the game watched
+    // and the player's input looked at.
     [[nodiscard]] bool active() const { return active_; }
     // One of them holds the control lease.
     [[nodiscard]] bool controls() const { return controls_; }

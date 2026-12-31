@@ -38,7 +38,12 @@ public:
     bool cancel(const Action& action);
     // Ends every approach, repeat attack, walk and navigation begun here. What the player ordered since is
     // left alone, so a takeover never undoes the player's own click.
-    void stop_automation();
+    // close_windows: nobody is at the keys. What the server holds open because of something done here (a list to pick
+    // from, the refining window, a barter shop) is closed too, also when it comes a little later; but first an open
+    // payment gets its answer. Otherwise all of it is the player's now.
+    void stop_automation(bool close_windows);
+    // Something may still have to be closed after that: tick() has to go on, and the player's input to be told.
+    [[nodiscard]] bool leaving() const { return leaving_until_ >= 0; }
     [[nodiscard]] Price price_of(const Action& action) const;
 
     // A map change now would be one of ours (MapChanged.expected).
@@ -84,6 +89,8 @@ private:
         // Refining.
         unsigned lists = 0; // RefineNow::lists then
         int outcome = -1;   // of ZC_ACK_ITEMREFINING; -1: not told yet
+        // Trades and cards: the request for the time whose answer ends the waiting (TimeNow::asked); 0: not yet.
+        std::uint64_t time_asked = 0;
     };
 
     // Before sending; go: also send.
@@ -134,6 +141,7 @@ private:
     void on_event(Track& track, const GameEvent& event);
     void on_skill_event(Track& track, const GameEvent& event);
     void step(Track& track);
+    [[nodiscard]] bool answer_is_past(Track& track);
     void step_move(Track& track);
     void step_attack(Track& track);
     void step_cast(Track& track);
@@ -152,6 +160,8 @@ private:
     void send_piece(Track& track);
     void send_cast(Track& track);
     void close_left_menu();
+    void leave_windows();
+    void stop_leaving();
     [[nodiscard]] Json spent(const Track& track) const;
     [[nodiscard]] ro::GridPoint here() const;
 
@@ -163,6 +173,13 @@ private:
     double swung_ms_ = -1e9;       // our last blow, or the last order to strike
     double free_at_ = 0;           // until then the server drops a skill without a word (attack or cast motion)
     double menu_until_ = -1;       // a Teleport menu coming before this is ours to close
+    // Windows that the server holds open. ours: opened because of something done here.
+    struct Window {
+        bool open = false, ours = false;
+    };
+    Window picking_, making_, refining_, bartering_;
+    bool asked_ = false;        // the last to do something that can open one was us, not the player
+    double leaving_until_ = -1; // stopped: ours are closed, also those that come before this
 };
 
 namespace actions { // shared by action_plans.cpp and action_runner.cpp
@@ -182,6 +199,8 @@ inline constexpr double menu_again_ms = 600;
 inline constexpr std::uint32_t blacksmith_blessing = 6635; // rathena ITEMID_BLACKSMITH_BLESSING
 // The character's body does one of these at a time.
 [[nodiscard]] bool uses_body(const std::string& kind);
+// Paid for, or paid out, with an answer that does not say what for.
+[[nodiscard]] bool is_trade(const std::string& kind);
 // A Fly Wing, Butterfly Wing or their beginners' kind.
 [[nodiscard]] bool is_wing(std::uint32_t item_id);
 

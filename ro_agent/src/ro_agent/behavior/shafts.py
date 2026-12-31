@@ -11,7 +11,7 @@ from collections.abc import Sequence
 
 from ro_agent.behavior.situation import Situation
 from ro_agent.config.values import Ref
-from ro_agent.rules.arrow_table import GHOSTS, PAIRS
+from ro_agent.rules.arrow_table import ARROWS, GHOSTS, PAIRS
 from ro_agent.rules.names import id_of, map_key
 
 # A list of ammunition that is the player's own stays as it is.
@@ -47,3 +47,9 @@ def refs(s: Situation) -> Sequence[Ref]:
         return listed
     others = [ref for ref in listed if id_of(s.profile.names, "item", ref) != pair]
     return [*others, pair] if map_key(s.me.map) in GHOSTS else [pair, *others]
+
+
+def arrows(s: Situation) -> list[int]:
+    """The arrows among them. Empty: we do not shoot any."""
+    ids = (id_of(s.profile.names, "item", ref) for ref in refs(s))
+    return [item_id for item_id in ids if item_id in ARROWS and item_id is not None]

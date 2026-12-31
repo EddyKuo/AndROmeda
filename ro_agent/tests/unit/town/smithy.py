@@ -36,9 +36,10 @@ from ro_agent.sources.mock_town import (
 
 # Level 1, 2 and 3 of weapons, and what a knight wears. The mace is for swordmen, but not for a knight's skills.
 BLADE, SCIMITAR, SWORD, BOOTS, MACE = 1107, 1113, 1129, 2405, 1507
+GUARD, SHIELD = 2102, 2105
 PHRACON, EMVERETARCON = 1010, 1011
 SWORDMAN, KNIGHT = 1, 7
-CATALOG = {BLADE: "刀刃", SCIMITAR: "彎刀", SWORD: "火焰劍", BOOTS: "長靴", MACE: "釘鎚"}
+CATALOG = {BLADE: "刀刃", SCIMITAR: "彎刀", SWORD: "火焰劍", BOOTS: "長靴", MACE: "釘鎚", GUARD: "鐵盾", SHIELD: "鋼盾"}
 ORES = {PHRACON: "強化武器金屬1", EMVERETARCON: "強化武器金屬2"}
 SWAPS = (ShopRow(ELUNIUM, 0, "鋁", unit_weight=200, row=1, refine=0, cost=(ShopCost(ELUNIUM_STONE, 5, "鋁原石"),)),)
 
@@ -100,6 +101,14 @@ def with_list(found: LoadedProfile, *goals: Goal) -> LoadedProfile:
     return replace(found, gear_goals=GearGoals({career.name: career}))
 
 
+def with_shop(found: LoadedProfile, goods: dict[int, int]) -> LoadedProfile:
+    """Somebody in town sells this gear, at these prices."""
+    where, config = f"{INDOORS} 172 130", found.settings.config
+    town = config.town_service.model_copy(update={"gear_shops": [where], "goods": {where: goods}})
+    config = config.model_copy(update={"town_service": town})
+    return replace(found, settings=found.settings.model_copy(update={"config": config}))
+
+
 def smithy(
     *found: BagItem,
     zeny: int = 200_000,
@@ -146,6 +155,7 @@ def look(
     minutes: float = 60.0,
     sold: int = 0,
     goals: tuple[Goal, ...] = (),
+    shop: dict[int, int] | None = None,
     **me: Any,
 ) -> Situation:
     """In town. Half an hour of hunting has brought 600,000 Zeny and cost 300,000."""
@@ -155,9 +165,21 @@ def look(
         town = found.settings.config.town_service.model_copy(update={"goods": goods})
         config = found.settings.config.model_copy(update={"town_service": town})
         found = replace(found, settings=found.settings.model_copy(update={"config": config}))
+    if shop:
+        found = with_shop(found, shop)
     world = Town(smithy(*bag, **({"zeny": 3_000_000} | me)), profile=found).world
     s = Situation(PlanContext(world.frame(1), found, (), Mode.ACTIVE), Memory(), (), None, True)
     s.memory.town.wardrobe = ()
     balance = s.memory.town.balance
     balance.minutes, balance.brought, balance.spent = minutes, 1_200_000.0, 600_000.0
+    return s
+
+
+def take_off(s: Situation, item_id: int) -> Situation:
+    """The next look: this one has come off for the smith or for a card."""
+    (item,) = (item for item in s.frame.bag if item.item_id == item_id and item.equipped)
+    s.memory.town.anvil.off[item.index] = item.item_id, item.refine or 0, item.cards or ()
+    bag = tuple(replace(one, equipped=False, worn_in=0) if one is item else one for one in s.frame.bag)
+    s.context = replace(s.context, frame=replace(s.frame, bag=bag))
+    s.known.clear()
     return s

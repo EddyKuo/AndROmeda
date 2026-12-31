@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-"""Builds ro_agent/src/ro_agent/rules/map_names_table.py: what every map is called in Chinese, so that no line that a
-player reads has the code of a map alone.
+"""Builds ro_agent/src/ro_agent/rules/tables/map_names.json: what every map is called in Chinese, so that no line that
+a player reads has the code of a map alone.
 
   python tools/datagen/build_agent_map_names.py --rathena upstream/rathena --tables dist/data/tables
   python tools/datagen/build_agent_map_names.py --rathena upstream/rathena --tables dist/data/tables --check
@@ -19,9 +19,9 @@ from fnmatch import fnmatchcase
 from pathlib import Path
 
 from agent_stamps import finish, watch
+from agent_tables import TABLES, table
 
-ROOT = Path(__file__).resolve().parents[2]
-OUT = ROOT / "ro_agent" / "src" / "ro_agent" / "rules" / "map_names_table.py"
+OUT = TABLES / "map_names.json"
 BY_HAND = Path(__file__).with_name("agent_map_names.tsv")
 # A word that twRO's table has twice, and a sign that means nothing to a player.
 SLIPS = {"妙勒妙勒尼": "妙勒尼", "2F": "2樓"}
@@ -73,17 +73,6 @@ def build(rathena: Path, tables: Path) -> tuple[dict[str, str], list[str]]:
     return out, wrong
 
 
-def render(names: dict[str, str]) -> str:
-    rows = "\n".join(f"{code} {name}" for code, name in names.items())
-    return f'''"""Made by tools/datagen/build_agent_map_names.py. Not to be changed by hand."""
-
-# <code> <name>
-ROWS = """\\
-{rows}
-"""
-'''
-
-
 def main() -> int:
     watch()
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
@@ -96,7 +85,7 @@ def main() -> int:
         print("wrong:", line, file=sys.stderr)
     if wrong:
         return 1
-    return finish({OUT: render(names)}, args.rathena, args.check, f"{len(names)} maps")
+    return finish({OUT: table(__file__, {"names": names})}, args.rathena, args.check, f"{len(names)} maps")
 
 
 if __name__ == "__main__":

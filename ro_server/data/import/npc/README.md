@@ -13,6 +13,8 @@ ro_server 在 rAthena 的 NPC 之外額外載入的腳本。啟動時先讀這�
 - `tower_trial_tw.txt` — 無限之塔試煉的入口（`prt_fild08` 156,372 和 `e_tower` 79,108）、46 座女神像和 22 種強化，自己寫的腳本，直接改這個檔，每天次數等設定在最上面。改強化的數值時，`F_TwBoonScript` 的效果和 `F_TwBoonText` 的說明要一起改。做法見 [539](../../../../docs/5-research/53-server/539-tower-trial.md)。
 - `library_tw.conf` — 載入 `library_tw.txt`。
 - `library_tw.txt` — 舊圖書館（`prt_in` 157,66）通往新圖書館（`prt_elib`）的傳點，出來照 twRO 回到 `prontera` 192,264。rAthena 沒有進 `prt_elib` 的路，幻影深海洞窟的任務 NPC 傑利蒙就在裡面。加傳點或改位置後要重新產生 `world_info.tsv`（`build_world_info.py --import`），GPS 才知道。
+- `ring_engraving_tw.conf` — 載入 `ring_engraving_tw.txt`。
+- `ring_engraving_tw.txt` — 普隆德拉的「證書和婚戒刻字」（`prt_in` 285,167），收 30,000 Zeny 把配偶的名字刻在婚戒上，自己寫的腳本，直接改這個檔。位置照 twRO，出處見 [53e §4](../../../../docs/5-research/53-server/53e-names-on-items.md#4-婚戒刻字)。
 - `rune_room_tw.conf` — 載入 `rune_room_tw.txt`。
 - `rune_room_tw.txt` — 看不見的 NPC，把沒人用卻還記成有人的盧恩騎士測驗場（`job3_rune02`）空出來。rAthena 的腳本先記有人才傳送，玩家在中間斷線就會卡到重開伺服器。
 
@@ -30,6 +32,6 @@ python tools/datagen/build_warper_npc.py --world-info build/world_info.tsv --rep
 
 ## 相關文件
 
-- [102 ro_server 使用說明 §10](../../../../docs/1-guide/102-ro-server-quickstart.md)：免費傳送師、四轉轉職官、無限之塔試煉
+- [102 ro_server 使用說明 §10](../../../../docs/1-guide/102-ro-server-quickstart.md)：免費傳送師、四轉轉職官、無限之塔試煉、婚戒刻字
 - [232 C# NPC 操作參考](../../../../docs/2-dev/23-story/232-content-npc-howto.md)
 - [224 Script 設計](../../../../docs/2-dev/22-server/224-script-design.md)

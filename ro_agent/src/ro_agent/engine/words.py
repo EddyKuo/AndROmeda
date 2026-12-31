@@ -152,6 +152,7 @@ HALTS = {
     "cannot_stay": "這張地圖撐不下去",
     "job_unchanged": "沒有轉職成功",
     "quest_stuck": "轉職任務沒有進展",
+    "quest_swings": "任務的設定換來換去",
     "quest_failed": "轉職試煉沒有過",
     "quest_by_hand": "轉職任務要自己做一步",
     "profile_not_loaded": "方案換不過去",

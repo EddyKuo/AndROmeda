@@ -32,9 +32,13 @@
 | `PacketConnectionWriteLimitTests` | 寫入逾時的計時資源重複使用，結束時釋放 | `RoServer.Modules.Network/PacketConnection.cs` |
 | `MapPacketRouterTests` | client 送給 map server 的每種封包都剛好有一條路由，路由的前置條件正確 | `RoServer.Modules.Network/MapPacketRouter.cs` |
 | `ServerLifecycleTests` | 連接埠被占用時整台停止，並放掉其他連接埠 | `RoServer.Bootstrap/RequiredTasks.cs` |
-| `ServerStopTests` | 關閉伺服器時先斷線、等登出存檔做完 | `RoServer.Bootstrap/GameServer.cs` |
+| `ServerStopTests` | 關閉伺服器時先斷線、等登出存檔做完；外掛停止時排進去的寫入也會寫完 | `RoServer.Bootstrap/GameServer.cs` |
+| `ServerStopLeavingTests`（在 `ServerStopTests.cs`） | 離線擺攤的人正在離開時關機，會等他存完，攤位下次不會再開 | `RoServer.Bootstrap/GameServer.cs`、`RoServer.Modules.Network/MapServer.cs` |
+| `StoredShopTests` | 開機後離線攤位還沒重開就關機或當機，攤位不會消失；開不了的會刪掉 | `RoServer.Modules.Network/MapServer.Autotrade.cs`、`RoServer.Modules.Persistence/AutotradeStore.cs` |
+| `RunningTasksTests` | 等背景工作時，中途才開始的也會等；其中一個失敗不影響其他 | `RoServer.Modules.Network/RunningTasks.cs` |
 | `HostLifetimeTests` | 啟動到一半失敗時，已經建立的模組都會收掉 | `RoServer.Bootstrap/HostLifetime.cs` |
 | `ServerConfigTests` | 設定檔不存在時報錯，數值限制在範圍內 | `RoServer.Bootstrap/ServerConfig.cs` |
+| `CommandLineTests` | 不認得的參數會指出來，說明裡列的參數都認得 | `RoServer.Bootstrap/CommandLine.cs` |
 
 ### 存檔
 
@@ -43,7 +47,7 @@
 | 測試檔 | 驗證的功能 | 實作 |
 | --- | --- | --- |
 | `PersistenceTests` | 自動存檔和重開伺服器後，角色狀態不變；死亡的角色重登後仍是死亡 | `PlayerStore.cs`、`CharStore.cs` |
-| `SaveRaceTests` | 同一個角色的兩次存檔重疊時不掉道具 | `SaveSnapshot.cs` |
+| `SaveRaceTests` | 同一個角色的兩次存檔重疊時不掉道具；登出後才送到的舊快照不會蓋掉新資料 | `SaveSnapshot.cs`、`PlayerStore.cs` |
 | `StorageSaveTests` | 倉庫只寫有變動的列 | `SaveSnapshot.cs` |
 | `ScDataRelogTests` | 登出再登入後，身上的狀態還在 | `ScDataStore.cs` |
 | `ScriptVariableTests` | 角色、帳號和伺服器變數存進資料庫；真的 Renewal NPC 啟動事件 | `ScriptVarStore.cs` |
@@ -74,7 +78,7 @@
 | `RouletteWireTests` | 輪盤的開啟、轉動和領獎 | `RoServer.Modules.Network/ItemUiPackets.Roulette.cs` |
 | `EconomyTests` | 狩獵任務計數、倉庫、兩人交易；寫入資料庫失敗時雙方都不變 | `RoServer.Modules.Persistence/EconomyStore.cs`、`RoServer.Core/Items/EconomyCommit.cs` |
 | `MarketWireTests` | 擺攤、收購商店、帶附件的信件；寫入失敗時不掉道具 | `RoServer.Modules.Network/MarketPackets.cs`、`RoServer.Modules.Persistence/MarketStore.cs` |
-| `AutotradeTests` | 離線擺攤和收購，重開伺服器後恢復，賣完就關 | `RoServer.Modules.Network/MapServer.Autotrade.cs`、`RoServer.Modules.Persistence/AutotradeStore.cs` |
+| `AutotradeTests` | 離線擺攤和收購，重開伺服器後恢復，賣完就關；還沒重開時，存檔和別人的新攤位都不會動到它的資料列 | `RoServer.Modules.Network/MapServer.Autotrade.cs`、`RoServer.Modules.Persistence/AutotradeStore.cs` |
 | `BarterWireTests` | 以物易物商店的開啟、交換和庫存 | `RoServer.Core/Economy/NpcBarter.cs`、`RoServer.Modules.Persistence/NpcBarterStore.cs` |
 | `CrossMapTradeWireTests` | 不同地圖的兩人交易、`@trade`、一方斷線時取消 | `RoServer.Core/Items/Trade.Remote.cs` |
 | `M5Tests` | 成就、商城、銀行、氏族、租賃坐騎 | `RoServer.Modules.Network/M5Packets.cs`、`RoServer.Modules.Persistence/M5Persistence.cs` |
@@ -98,6 +102,7 @@
 | `DialogWireTests` | Game API 的對話變成封包，client 的回答讓腳本繼續 | `RoServer.Core/Api/DialogPackets.cs`、`RoServer.Core/Api/DialogSessions.cs` |
 | `WarperNpcTests` | 普隆德拉南門外的免費傳送員，每個目的地都能站 | `../data/import/npc/warper_tw.txt` |
 | `TowerTrialTests` | 無限之塔試煉：進場、神像三選一、每種強化都有效果、離開失效、斷線重連、隊伍 | `../data/import/npc/tower_trial_tw.txt` |
+| `RingEngravingTests` | 婚戒刻字：條件、費用、刻上的名字、client 問得到、存檔後還在 | `../data/import/npc/ring_engraving_tw.txt` |
 | `StringFidelityTests` | NPC 名稱、對話和魔物名稱送到 client 的位元組，跟腳本檔一樣 | `RoServer.Scripting/Rathena/NpcFileParser.cs` |
 | `ReloadNpcFileTests` | `@reloadnpcfile`、`@loadnpc`、`@unloadnpcfile` | `RoServer.Npcs/NpcSetup.cs`、`RoServer.Modules.Gm/GmCommands.cs` |
 | `KillMonsterEventTests` | `@killmonster` 對每隻魔物各觸發一次死亡事件 | `RoServer.Modules.Gm/GmCommands.cs` |

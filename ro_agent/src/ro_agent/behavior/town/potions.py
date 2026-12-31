@@ -5,6 +5,8 @@ from __future__ import annotations
 import math
 from collections.abc import Mapping
 
+from ro_agent.behavior import claims
+from ro_agent.behavior.claims import Who
 from ro_agent.behavior.job_quest import progress
 from ro_agent.behavior.memory import HIT_MEMORY_MS
 from ro_agent.behavior.situation import Situation
@@ -60,8 +62,8 @@ def is_ours(s: Situation, item_id: int) -> bool:
 
 
 def saved(s: Situation, item_id: int) -> bool:
-    """A quest will ask for these herbs, or an alchemist makes potions of them, and no shop has them. In town also the
-    potions that are for sale: making them takes SP, and the rule for that would drink the blue ones."""
+    """Somebody has a claim on these herbs, or an alchemist makes potions of them, and no shop has them. In town also
+    the potions that are for sale: making them takes SP, and the rule for that would drink the blue ones."""
     if item_id in brews.kept(s) or (s.memory.town.trip is not None and item_id in brews.for_the_shop(s)):
         return True
     # Seen live: of the six fruits of Yggdrasil that a story gives one by one, one was eaten on the way to the patient,
@@ -70,14 +72,9 @@ def saved(s: Situation, item_id: int) -> bool:
         return True
     if item_id not in FOUND:
         return False
-    if item_id in progress.keeps(s):
-        return True
-    # More than the quest will ask for: the rest is drunk like all others.
-    asked, there = (
-        progress.many_later(s).get(item_id),
-        s.memory.town.stored.get(item_id, 0) + count(s.frame.bag, item_id),
-    )
-    return item_id in progress.needed_later(s) and (asked is None or there <= asked)
+    there = s.memory.town.stored.get(item_id, 0) + count(s.frame.bag, item_id)
+    # More than a quest will ask for is drunk like all others.
+    return any(claim.many is None or claim.who is Who.LIST or there <= claim.many for claim in claims.of(s).on(item_id))
 
 
 def bag(s: Situation) -> dict[int, int]:

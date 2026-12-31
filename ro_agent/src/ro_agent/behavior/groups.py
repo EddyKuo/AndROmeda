@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from ro_agent.behavior.job_quest import progress
+from ro_agent.behavior import claims
 from ro_agent.behavior.situation import Situation
 from ro_agent.config.job_quests import CRAFTING
 from ro_agent.rules import job_tree
@@ -56,13 +56,13 @@ def _is_the_players(s: Situation, name: str) -> bool:
 
 
 def enough(s: Situation, item_id: int, *, of_the_account: bool = False) -> int | None:
-    """How many of a thing are worth keeping: the number of its group, and what the quests of the jobs to come may ask
+    """How many of a thing are worth keeping: the number of its group, and what the quests to come may ask
     for. None: all of it, or none.
     ``of_the_account``: in the storage lies also what another character put there to make arrows of."""
     word, name = word_for(s, item_id) or ("", "")
     if of_the_account and name == FOR_ARROWS:
         word = s.profile.settings.items.groups[name]
-    asked = progress.many_later(s).get(item_id, 0)
+    asked = claims.given_away(s, item_id)
     if word == "store":
         number = GROUPS[name][item_id]
         return max(number, asked) if number else None

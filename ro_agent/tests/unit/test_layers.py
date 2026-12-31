@@ -48,16 +48,8 @@ EXCEPTIONS = {
 #: The modules of ``behavior`` that import each other in a ring, so that none can be loaded, moved or tested without
 #: the others. The ring may only get smaller: whoever takes an edge out deletes it here.
 RING = {
-    "company": "town.travel",
-    "job_quest.beset": "recovery town.fly_on",
-    "job_quest.lessons": "job_quest.offers town.goods",
-    "job_quest.offers": "company town.goods town.jobs",
-    "recovery": "town.goods",
-    "town.fly_on": "recovery",
-    "town.goods": "job_quest.lessons",
-    "town.jobs": "town.goods town.travel",
-    "town.travel": "job_quest.beset town.fly_on town.goods town.wing_shops",
-    "town.wing_shops": "town.goods town.travel",
+    "town.travel": "town.wing_shops",
+    "town.wing_shops": "town.travel",
 }
 
 #: Inside the ring whole modules are imported and no names of them: with a name the order of loading would decide

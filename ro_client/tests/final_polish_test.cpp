@@ -161,7 +161,15 @@ int main() {
     ServerClock clock;
     check(!clock.known() && clock.now(5) == 0, "clock unknown");
     clock.sent(1000);
+    check(clock.asked() == 1 && clock.answered() == 0, "asked, not answered");
     clock.pong(50000, 1040);
+    check(clock.asked() == 1 && clock.answered() == 1, "answered");
+    ServerClock moved;
+    moved.sent(0), moved.sent(10000);
+    moved.map_changed();
+    check(moved.answered() == 2, "two that the server dropped between two maps are not waited for");
+    moved.sent(20000);
+    check(moved.asked() == 3 && moved.answered() == 2, "the next one is");
     check(clock.ping() == 40 && clock.now(1040) == 50020 && clock.now(1100) == 50080, "server tick");
     check(walk_skip_ms(50080, 50000, 600, 600) == 80, "skip 80 ms");
     check(walk_skip_ms(50080, 50000, 600, 50) == 50, "clamped");

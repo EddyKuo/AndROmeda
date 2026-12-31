@@ -399,7 +399,9 @@ void HostCore::reconcile(Ticket& t) {
     // one too many. Only a new session's state, or the player (confirm_active), ends it without evidence.
     // Not so for things moved between the bag, the storage and the cart: that costs nothing, a second order at worst
     // moves them once more, and a server that keeps quiet about what it does not take would end all trade for good.
-    const bool only_moved = t.spec->lock == Lock::storage && evidence == Evidence::nothing_changed && now_ - t.sent_ms >= moved_answer_ms;
+    // A card is not moved: it never comes out again, and the game itself says when it was not taken (ActionRunner).
+    const bool moves = t.spec->lock == Lock::storage && t.action.kind != "card_insert";
+    const bool only_moved = moves && evidence == Evidence::nothing_changed && now_ - t.sent_ms >= moved_answer_ms;
     if (same_session && t.irreversible() && !only_moved) return;
     if (evidence == Evidence::nothing_changed) return settle(t, State::Rejected, "NoEffect");
     // Nothing can be lost by asking again for the others, and what the character has now is known; a payment

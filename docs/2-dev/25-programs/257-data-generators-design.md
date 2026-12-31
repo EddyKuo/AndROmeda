@@ -19,6 +19,7 @@ client 需要的資料散在很多地方：twRO 的 `.lub` 和 GRF、rAthena 的
 
 - 大表用 TSV 或 JSON，client 啟動時讀。
 - 小而固定、不含遊戲原始資料的表產生成 C++ `.inc`，編譯進執行檔。
+- ro-agent 的表是 JSON，打包時一起裝進程式。產生器只寫資料，欄位的意思和型別寫在手寫的 Python 模組裡（[§1.5](#15-ro-agent-的資料表)）。
 - 封包結構由一份 YAML 產生 C++ 和 C# 程式碼，兩邊不會各寫各的。
 
 ### 1.2 需求與限制
@@ -48,6 +49,7 @@ $env:PYTHONUTF8 = 1
 | `*_db.tsv`、`world_info.tsv`、`ui_partials.tsv` | UTF-8、Tab 分隔。種類多的表用第一欄標明種類，例如 `map`、`link`、`npc` |
 | `ro_lub_dump` 的 JSON | table 是 `[[鍵, 值], …]`，非 ASCII 字串是 `{"bytes_hex": "…"}`；由 `tools/datagen/lub_json.py` 解碼 |
 | `protocol/packets.yaml` | 封包名稱、編號、長度和欄位，格式寫在檔案開頭 |
+| `ro_agent/src/ro_agent/rules/tables/*.json` | 一個 JSON 物件：`made` 寫是哪支產生器做的，其他每個鍵是一張表，格式見 §1.5 |
 
 twRO 的文字編碼不只一種：GRF 路徑是 CP949，多數 `.lub` 文字是 CP950，`iteminfo_new.lub` 是 UTF-8。`ro_lub_dump` 不猜編碼，由各腳本依檔案決定。
 
@@ -62,6 +64,25 @@ twRO 的文字編碼不只一種：GRF 路徑是 CP949，多數 `.lub` 文字是
 | 測試資料自己造 | 沒有遊戲資源的電腦也能跑自動測試 |
 
 `gen_skill_action.py` 和 `gen_weapon_action.py` 的產物也進 Git，但目前沒有 `--check`，要自己重新產生後用 `git diff` 看。
+
+### 1.5 ro-agent 的資料表
+
+`tools/datagen/build_agent_*.py` 從資料庫算出 19 張表：裝備、武器、弓、卡片、精煉、箭矢、箭筒、食物、加速藥水、技能條件、存倉分類、不能存倉的物品、收購價、狀態效果、練功地圖、地圖名稱、單程地圖、寬傳點，還有免費傳送師的選單。2026-12-30 以前產生的是 Python 程式碼，現在分成兩個檔：
+
+| 檔案 | 誰寫 | 內容 |
+| --- | --- | --- |
+| `rules/tables/<名稱>.json` | 產生器 | 只有資料，不要手改 |
+| `rules/<名稱>_table.py`（傳送師的在 `behavior/town/`） | 人 | 每個欄位的意思、型別，把 JSON 轉成程式用的 `NamedTuple`、`dict`、`frozenset` |
+
+其他程式一律從 `<名稱>_table.py` 匯入，不直接讀 JSON。
+
+- **寫檔**：產生器都呼叫 `tools/datagen/agent_tables.py` 的 `table()`。一列有好幾個值的，一列一行；只有單一值的，排滿 116 個字元才換行。資料庫更新時，`git diff` 看得出是哪一列變了。
+- **讀檔**：`rules/tables/__init__.py` 的 `read()`。打包用的 `--collect-data ro_agent` 會把 JSON 收進執行檔。
+- **一列的順序就是 `NamedTuple` 欄位的順序**。加欄位時兩邊要一起改，沒有預設值的欄位少給了，匯入時就會出錯。
+- **過期檢查**：JSON 在匯入模組時就讀完了，產生器開始記錄讀過哪些檔案時已經看不到它。所以 `agent_stamps.py` 看到 `<名稱>_table.py` 就把同名的 JSON 一起算進去。
+- **速度**：讀 JSON 比匯入編好的 Python 慢，最大的 `gear` 從 6 毫秒變成 14 毫秒，`grounds` 從 4 毫秒變成 11 毫秒，其他各多約 2 毫秒以內。整個 `ro_agent.app` 的匯入時間量不出差別，約 0.42 秒。
+
+改的時候用一支暫時的比對程式，把改前改後每個公開名稱的值、型別和順序全部列出來比，62 個名稱沒有一個不同。
 
 ## 2. 執行順序
 
@@ -91,10 +112,11 @@ flowchart TB
     LD --> WI["build_world_info.py<br/>world_info.tsv"]
     RB --> WI
     RA --> WI
-    WI --> WP["build_warper_npc.py<br/>warper_tw.txt、warper_table.py"]
+    WI --> WP["build_warper_npc.py<br/>warper_tw.txt、tables/warper.json"]
     RA --> WP
     WP --> MN["build_map_npcs.py<br/>map_npcs.tsv"]
     RA --> MN
+    RA --> MD["build_mob_drops.py<br/>mob_drops.tsv"]
     APP --> TT["build_twro_text.py<br/>twro_text.tsv"]
     TB["tables/*.tsv 翻譯"] --> TT
     LD --> TT
@@ -105,6 +127,7 @@ flowchart TB
     D --> CL
     WI --> CL
     MN --> CL
+    MD --> CL
     TT --> CL
     WP --> SV["ro_server"]
     APP --> ST["ro_studio"]
@@ -174,6 +197,10 @@ python tools/datagen/build_ui_partials.py --lub-tool build/tools/Release/ro_lub_
 
 # 5. 前面的表都完成後，產生外掛用的目錄
 python tools/datagen/build_agent_catalog.py --rathena upstream/rathena --tables build > build/agent_catalog.tsv
+
+# 6. 掉落物和機率，中文名稱取自上一步的目錄
+python tools/datagen/build_mob_drops.py --rathena upstream/rathena --import ro_server/data/import \
+  --catalog build/agent_catalog.tsv > build/mob_drops.tsv
 ```
 
 第 3 步會改寫 repo 裡的 `ro_server/data/import/npc/warper_tw.txt`。只想確認它是不是最新，加 `--check`。第 4 步之前要先建立 `build/twro_gaps/`。
@@ -281,14 +308,14 @@ twRO 的傳點和伺服器去處不同時以伺服器為準（`without_other_end
 
 ### 3.4 傳送 NPC：`build_warper_npc.py`
 
-讀 `world_info.tsv` 的中文地圖名、rAthena 的地圖清單與格子、魔物腳本，產生 `ro_server/data/import/npc/warper_tw.txt`，讓 `ro_server` 載入。同時寫出 ro-agent 用的對照表 `ro_agent/src/ro_agent/behavior/town/warper_table.py`（哪個選項通往哪張地圖），兩邊才不會不一樣。兩個檔案都進 Git，不要手改。
+讀 `world_info.tsv` 的中文地圖名、rAthena 的地圖清單與格子、魔物腳本，產生 `ro_server/data/import/npc/warper_tw.txt`，讓 `ro_server` 載入。同時寫出 ro-agent 用的對照表 `ro_agent/src/ro_agent/rules/tables/warper.json`，由 `behavior/town/warper_table.py` 讀進來（哪個選項通往哪張地圖），兩邊才不會不一樣。兩個檔案都進 Git，不要手改。
 
 | 參數 | 說明 |
 | --- | --- |
 | `--world-info TSV` | 必填 |
 | `--rathena DIR` | 預設 `upstream/rathena` |
 | `--out FILE` | 預設 `ro_server/data/import/npc/warper_tw.txt` |
-| `--table FILE` | 預設 `ro_agent/src/ro_agent/behavior/town/warper_table.py` |
+| `--table FILE` | 預設 `ro_agent/src/ro_agent/rules/tables/warper.json` |
 | `--check` | 只檢查，過期時回傳 1 |
 | `--report` | 印出數量和略過的地圖 |
 
@@ -317,6 +344,26 @@ CMake 建置時會自動執行。隱形的 NPC、沒有座標的腳本，以及�
 | `--allow-missing` | 少了表也照樣產生，那一類沒有中文名 |
 
 沒有這個檔案時遊戲照常執行，但外掛的 `query.catalog` 會回 `Unsupported`，種族、重量和價格都是未知。
+
+### 3.5.2 掉落物：`build_mob_drops.py`
+
+產生 `mob_drops.tsv`，給大地圖的說明框和 `/drops` 視窗使用（[336 §7](../../3-features/33-ui/336-world-map-monsters.md)）。每列第一欄是種類：
+
+| 種類 | 其他欄位 |
+| --- | --- |
+| `penalty` | 等級差（魔物減角色）、掉落率百分比 |
+| `mob` | 編號、等級、1 表示掉落率不受等級差影響、名稱 |
+| `drop` | 魔物編號、物品編號、機率（一萬分之幾）、1 表示 MVP 獎勵 |
+| `mapdrop` | 地圖、魔物編號（0 是全部）、物品編號、機率（十萬分之幾） |
+| `spawn` | 地圖、魔物編號、數量、重生毫秒數、1 表示 MVP |
+
+| 參數 | 說明 |
+| --- | --- |
+| `--rathena DIR` | 必填，讀 `db/re`、`db/import` 和 `npc` |
+| `--import DIR` | `ro_server/data/import`，加上自己的魔物腳本 |
+| `--catalog FILE` | `agent_catalog.tsv`，中文名稱的來源。沒給就用 `mob_db.yml` 的英文名 |
+
+`mob_db.yml` 寫了但物品資料庫沒有的物品名會列在 stderr，那一筆不輸出。
 
 ### 3.6 編譯進 client 的表
 
@@ -507,6 +554,7 @@ python tools/docs/build_index.py
 | `hd2d_timing_case.py` | HD-2D 的 GPU 時間 | `--cwd` repo 根目錄、`--user` `skilltest1`、`--char-name` `SkillTest1`、`--char-id` `150008` | `--steps`（`/graphics hd2d off\|/graphics hd2d on`）、`--graphics`、`--map`（`prontera,146,84`）、`--seconds`（`8`）、`--shots`、`--extra` |
 | `hd_toggle_case.py` | 切換 HD 材質；可離線 | `--client` `build/ro_client/Release/ro_client.exe`、`--cwd` repo 根目錄、`--user` `skilltest1`、`--char-name` `SkillTest1`、`--char-id` `150008` | `--mode offline\|online`（必填）、`--maps`（`prontera,veins`）、`--extra`（`6`）、`--client-args` |
 | `item_tooltip_case.py` | 物品提示 | `--cwd` repo 根目錄、`--user` `skilltest2`、`--char-name` `SkillTest2`、`--char-id` `150009` | — |
+| `item_names_case.py` | 物品上的玩家名字 | 沒有預設值；角色要是 GM、背包是空的、資料庫裡已經結婚，密碼放在 `RO_TEST_PASSWORD` | `--cwd`、`--port`、`--user`、`--char-id`、`--partner`（都必填）、`--female` |
 | `item_use_case.py` | 使用物品的特效 | `--user` `skilltest1` | `--host`（`127.0.0.1`）、`--port`（`6900`）、`--blvl`（`0`）、`--items`（腳本內建清單） |
 | `job_paths_case.py` | 走完轉職路線並拍下每個 NPC | — | `--work`（必填）、`--only`、`--shards`（`6`）、`--port-base`（`9400`）、`--db`（`ro_jobshots`）、`--config`（`Debug`）、`--ui-scale`（`2`）、`--steps`（`0`） |
 | `login_control_case.py` | 登入與選角畫面的控制 | — | — |
@@ -532,6 +580,7 @@ python tools/docs/build_index.py
 | `ui_live_checks_case.py` | 多個視窗的連線檢查 | `--user` `skilltest1`、`--char-id` `150008` | `--party-name`（`UiLiveCheck`） |
 | `weather_switch_case.py` | 天氣開關；可離線 | `--client` `build/ro_client/Release/ro_client.exe`、`--cwd` repo 根目錄、`--user` `skilltest2`、`--char-name` `SkillTest2`、`--char-id` `150009` | `--mode offline\|online`（必填） |
 | `window_alpha_case.py` | 視窗透明度 | `--user` `skilltest1`、`--char-id` `150008` | — |
+| `map_drops_case.py` | 大地圖的掉落物與 `/drops` 視窗，任何角色都行，不改伺服器資料 | `--port`、`--user`（必填，密碼放 `RO_TEST_PASSWORD`） | `--appearance`（`build/appearance_db.json`，`mob_drops.tsv` 放在它旁邊）、`--map` `prt_fild08` |
 | `world_map_monsters_case.py` | 世界地圖的魔物資訊 | `--user` `skilltest1`、`--char-name` `SkillTest1`、`--char-id` `150008` | `--tsv`（`build/world_info.tsv`） |
 
 會改角色的腳本在角色離線時先存一份資料，結束後還原。`test_backend.py` 提供兩種資料庫的存取，讓同一支情境能對 rAthena 和 `ro_server` 執行。只能用專門的測試帳號，不要拿平常玩的角色來跑。
@@ -643,6 +692,7 @@ flowchart LR
 | 同上 | `robrowser ROOT [--js FILE]` | `ro_packet_lengths_vs_robrowser` | 和 roBrowserLegacy 的差異都已登記；沒有來源時略過 |
 | `check_render_no_send.py` | `[ROOT]` | `ro_render_no_send` | 繪製程式不能送封包 |
 | `test_datagen_parsers.py` | 無 | `ro_datagen_parsers_selftest` | §3 的解析函式 |
+| `test_build_mob_drops.py` | 無 | `ro_build_mob_drops_selftest` | 掉落、地圖專屬掉落、等級差、出怪數量與重生時間 |
 | `test_build_map_npcs.py` | 無 | `ro_build_map_npcs_selftest` | NPC 載入順序、傳點、複製、隱藏 |
 | `test_own_names.py` | 無 | `ro_own_names_selftest` | 官方名稱優先，沒有才用 `own_*.tsv`；同名的技能和狀態分得開 |
 | `test_item_texts.py` | 無 | `ro_item_texts_selftest` | 從伺服器腳本產生的物品說明 |

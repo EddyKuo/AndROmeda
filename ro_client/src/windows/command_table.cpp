@@ -7,6 +7,7 @@ const std::vector<Category>& categories() {
         {"視窗",
          {{"navi", "導航"},
           {"worldmap", "世界地圖"},
+          {"drops", "掉落物查詢"},
           {"gps", "GPS 自動尋路"},
           {"quest", "任務"},
           {"achievement", "成就"},

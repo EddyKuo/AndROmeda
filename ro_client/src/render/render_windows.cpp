@@ -81,6 +81,7 @@ void ClientApp::render_windows() {
             const auto& item = pointed.item;
             auto tip = item_tooltip::item_of(pointed.source, item_name, [&](int id) { return game_windows.partials.db.option(id); });
             if (tip.name.empty()) tip.name = fallback_names::item(item.item_id);
+            if (online) tip.name = online->social.name_on(pointed.source.item_id, pointed.source.cards, tip.name);
             if (pointed.place != Place::listed) {
                 tip.amount = item.amount;
                 tip.worn = item.wear_state != 0;
@@ -419,14 +420,16 @@ void ClientApp::render_windows() {
                 trade_shown = ~0u;
             }
             if (!deal.open) trade_window.close();
-            if (deal.open && trade_shown != deal.version) {
-                trade_shown = deal.version;
+            // Both only grow: drawn again when the server has told whose name is on an item.
+            if (const auto shown = deal.version + online->social.names_version; deal.open && trade_shown != shown) {
+                trade_shown = shown;
                 const auto describe = [&](const ro::protocol::InventoryItem& item, std::uint32_t amount) {
                     TradeWindow::Entry entry{{}, icon_of(item.item_id), amount, item};
                     if (const auto info = db ? db->item_appearance(item.item_id) : std::nullopt) {
                         entry.name = info->display_name;
                     }
                     if (entry.name.empty()) entry.name = fallback_names::item(item.item_id);
+                    if (item.identified) entry.name = online->social.name_on(item.item_id, item.cards, entry.name);
                     if (item.refine) entry.name = "+" + std::to_string(item.refine) + " " + entry.name;
                     return entry;
                 };

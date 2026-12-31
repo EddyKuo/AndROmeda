@@ -109,6 +109,19 @@ int main() {
     name.resize(32);
     check(data.char_name(150000).empty() && data.take_outbox().size() == 1, "name asked once");
     check(data.handle(name) && data.char_name(150000) == "Tester" && data.take_outbox().empty(), "ZC_ACK_REQNAME_BYGID");
+    // A potion says who brewed it as soon as the server has answered; what we made ourselves needs no question.
+    const std::array<std::uint32_t, 4> theirs{0x00fe, 0, 150001 & 0xffff, 150001 >> 16}, ours{0x00fe, 0, 150123 & 0xffff, 150123 >> 16};
+    data.self_cid = 150123;
+    data.self_name = "Me";
+    check(data.name_on(501, ours, "P") == "Me製造物品 P" && data.take_outbox().empty(), "our own potion");
+    check(data.name_on(501, {}, "P") == "P" && data.take_outbox().empty(), "one from a shop");
+    check(data.name_on(501, theirs, "P") == "P" && data.take_outbox().size() == 1, "asked once, plain until then");
+    Bytes gone{0xf7, 0x0a, 2, 0};
+    put32(gone, 150001);
+    gone.resize(32);
+    check(data.name_on(501, theirs, "P") == "P" && data.take_outbox().empty(), "not asked again");
+    check(data.handle(gone) && data.name_on(501, theirs, "P") == "不明製造物品 P", "a maker who is gone");
+    data.self_cid = 0;
     check(data.handle(bytes({0xd6, 0x01, 19, 0})) && data.map_type == 19, "ZC_NOTIFY_MAPPROPERTY2");
     check(data.handle(bytes({0x74, 0x02, 9, 0, 0, 0, 0, 0})), "ZC_ACK_MAIL_RETURN");
     data.map_loaded();

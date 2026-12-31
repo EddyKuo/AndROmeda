@@ -1,5 +1,5 @@
 # 掉落物分組：哪些存倉、哪些賣掉。tools/datagen/build_agent_keep.py 由這份檔案產生
-#   ro_agent/src/ro_agent/rules/keep_table.py（程式讀的表）
+#   ro_agent/src/ro_agent/rules/tables/keep.json（程式讀的表）
 #   ro_agent/presets/keep_list.txt（玩家看的「範本/存賣清單.txt」）
 #
 # 每一組：
@@ -1427,7 +1427,7 @@
 
 藥草:
   do: sell
-  about: 各色藥草和葉子。能補血的先在打怪時吃掉，剩下的賣掉。會配藥的鍊金術師系會留下來做藥水。
+  about: 各色藥草和葉子。能補血的先在打怪時吃掉，剩下的賣掉。會配藥的鍊金術師系會留下來做藥水，藍色藥草留給艾爾貝塔的老藥劑師換藥水。
   parts:
     - why: 補得很少，只有製藥用得到
       source: [rathena:db/re/produce_db.txt]

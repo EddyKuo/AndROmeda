@@ -66,6 +66,13 @@ def _in_git(root: Path) -> set[Path]:
     return {root / name for name in done.stdout.decode("utf-8").split("\0") if name}
 
 
+def _tables_of(modules: Iterable[Path]) -> set[Path]:
+    """rules/x_table.py reads rules/tables/x.json while it is imported, and that is before ``watch`` hears of it. Who
+    imports the module needs the numbers."""
+    names = ((path, path.stem.removesuffix("_table")) for path in modules if path.stem.endswith("_table"))
+    return {table for path, name in names if (table := path.parent / "tables" / f"{name}.json").is_file()}
+
+
 def _stamp(made: Mapping[Path, str], partly: Iterable[Path], rathena: Path) -> dict[str, Any]:
     ours = _in_git(ROOT)
     modules = {Path(m.__file__).resolve() for m in list(sys.modules.values()) if getattr(m, "__file__", None)}
@@ -73,6 +80,7 @@ def _stamp(made: Mapping[Path, str], partly: Iterable[Path], rathena: Path) -> d
     # A hand-written file that is new belongs to it as much as one that is changed.
     folders = {f"{_name(path.parent)}/*{path.suffix}" for path in read if path.parent in _listed}
     read |= {path for folder in folders for path in ROOT.glob(folder)} & ours
+    read |= _tables_of(modules) & ours
     read |= {path for path in modules & ours if path.name not in ("__init__.py", Path(__file__).name)}
     commit = subprocess.run(["git", "rev-parse", "HEAD"], cwd=rathena, capture_output=True, check=True).stdout
     return {
@@ -162,6 +170,7 @@ def stale(stamps: Mapping[str, Any], root: Path = ROOT) -> dict[str, list[str]]:
     for generator, stamp in stamps.items():
         why = [f"{name} is changed" if now[name] else f"{name} is gone" for name in changed(stamp["from"])]
         there = {path.relative_to(root).as_posix() for folder in stamp["folders"] for path in root.glob(folder)}
+        there |= {path.relative_to(root).as_posix() for path in _tables_of(root / name for name in stamp["from"])}
         why += [f"{name} is new" for name in sorted(there - stamp["from"].keys() - stamp["made"].keys())]
         why += [f"{name} {BY_HAND}" for name in changed(stamp["made"])]
         if rathena not in (None, stamp["rathena"]):

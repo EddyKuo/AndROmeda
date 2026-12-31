@@ -6,15 +6,16 @@ from __future__ import annotations
 from collections.abc import Iterator
 from dataclasses import dataclass
 
-from ro_agent.behavior.job_quest import progress
+from ro_agent.behavior import claims
 from ro_agent.behavior.memory import HIT_MEMORY_MS
 from ro_agent.behavior.situation import Situation
+from ro_agent.behavior.town import brews
 from ro_agent.behavior.town.drinker import drinker, level_of, prices
 from ro_agent.behavior.town.state import count
 from ro_agent.config.models import Supply
 from ro_agent.engine.types import BagItem, Intent, Priority
 from ro_agent.rules.conditions import percent
-from ro_agent.rules.food import MEALS, SP_ZENY, SP_ZENY_BY_HAND, Eater, price_of_hp
+from ro_agent.rules.food import MEALS, POOR_SP_ZENY, Eater, price_of_hp
 from ro_agent.rules.food_table import FOODS as FOODS
 from ro_agent.rules.names import id_of, is_any
 from ro_agent.rules.potions import KINDS
@@ -49,14 +50,15 @@ def is_on(s: Situation) -> bool:
 
 
 def is_free(s: Situation, item_id: int) -> bool:
-    """Nobody else has a say in it: no line of the player, no quest, no pet and no rule of the settings."""
+    """Nobody else has a say in it: no line of the player, no quest or list, no pet, no rule of the settings, and no
+    potion is to be made of it."""
     if not is_on(s) or item_id not in MEALS:
         return False
     items, names = s.profile.settings.items, s.profile.names
     companions = (s.frame.pet, s.frame.homunculus)
     if any(c is not None and c.food_item_id == item_id for c in companions):
         return False
-    if item_id in progress.keeps(s) or item_id in progress.needed_later(s):
+    if item_id in claims.of(s) or item_id in brews.kept(s):
         return False
     # A name that could not be looked up may be this one.
     named = [*items.potions.never_eat, *items.supplies, *items.pickup.skip_items, *_sold_by_the_player(s)]
@@ -82,9 +84,25 @@ def _eater(s: Situation) -> Eater | None:
 
 def _sp_zeny(s: Situation) -> float:
     """What an SP is worth to us."""
-    if s.needs_sp or _heals_itself(s):
-        return SP_ZENY
-    return SP_ZENY_BY_HAND if any(skill.sp_cost for skill in s.attack_skills()) else 0.0
+    if not spends_sp(s):
+        return 0.0
+    items = s.profile.settings.items
+    zeny = float(items.potions.sp_zeny[_column(s)])
+    return min(zeny, POOR_SP_ZENY) if (s.me.zeny or 0) < items.sell_others_below_zeny else zeny
+
+
+def spends_sp(s: Situation) -> bool:
+    return lives_on_sp(s) or any(skill.sp_cost for skill in s.attack_skills())
+
+
+def lives_on_sp(s: Situation) -> bool:
+    """Who fights with magic, or heals itself. Others can strike on by hand."""
+    return s.needs_sp or _heals_itself(s)
+
+
+def _column(s: Situation) -> int:
+    """Of the settings with a number for the one kind and one for the other."""
+    return 0 if lives_on_sp(s) else 1
 
 
 def _heals_itself(s: Situation) -> bool:
@@ -104,7 +122,11 @@ def is_ours(s: Situation, item_id: int) -> bool:
 
 
 def _is_food(s: Situation, eater: Eater, item_id: int) -> bool:
-    return eater.can_use(item_id) and (not _sells(s) or eater.is_worth(item_id, price_of_hp(eater.who, prices(s))))
+    return eater.can_use(item_id) and (not _sells(s) or _is_worth(s, eater, item_id))
+
+
+def _is_worth(s: Situation, eater: Eater, item_id: int, *, hp_only: bool = False) -> bool:
+    return eater.is_worth(item_id, price_of_hp(eater.who, prices(s)), hp_only=hp_only)
 
 
 def to_keep(s: Situation) -> dict[int, int]:
@@ -180,6 +202,8 @@ def next_meal(s: Situation) -> Meal | None:
     food = [i for i in free if _is_food(s, eater, i)]
     bottles = [i for i in KINDS if count(s.frame.bag, i) and KINDS[i].level <= eater.who.level]
     pressed, rule = bool(s.on_us) and hp < PRESSED * max_hp, s.profile.settings.items.potions
+    sp = s.me.sp
+    thirsty = sp is not None and sp * 100 < rule.eat_sp_below_pct[_column(s)] * eater.max_sp
     item_id = None
     if not bottles and s.on_us and hp < IN_NEED * max_hp:
         # Whatever a shop would pay for it.
@@ -190,15 +214,14 @@ def next_meal(s: Situation) -> Meal | None:
         lost = sum(amount for _, amount in s.memory.hits) * BITE_MS / HIT_MEMORY_MS if bottles and s.on_us else 0.0
         strongest = max((eater.who.gets(i) for i in bottles), default=0.0) if pressed else 0.0
         least = max(lost, strongest)
-        fits = [i for i in food if eater.hp(i) > least and FITS * eater.hp(i) <= max_hp - hp]
+        for_hp = food if thirsty or not _sells(s) else [i for i in food if _is_worth(s, eater, i, hp_only=True)]
+        fits = [i for i in for_hp if eater.hp(i) > least and FITS * eater.hp(i) <= max_hp - hp]
         # The heavy ones first: that makes the bag lighter.
         item_id = min(fits, key=lambda i: (eater.hp(i) / max(1, MEALS[i].weight), i), default=None)
     if item_id is not None:
         why = f"HP {percent(hp, max_hp)}，先吃撿到的"
         return Meal(True, False, _bite(s, stacks[item_id], why, critical=hp < CRITICAL * max_hp))
-    # Who fights with magic, and who can strike by hand as well.
-    sp, share = s.me.sp, rule.eat_sp_below_pct[0 if eater.sp_zeny == SP_ZENY else 1]
-    if pressed or sp is None or not eater.max_sp or sp * 100 >= share * eater.max_sp:
+    if pressed or sp is None or not thirsty:
         return None
     fits = [i for i in food if eater.sp(i) and FITS * eater.sp(i) <= eater.max_sp - sp]
     item_id = min(fits, key=lambda i: (eater.sp(i) / max(1, MEALS[i].weight), i), default=None)

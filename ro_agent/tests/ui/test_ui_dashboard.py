@@ -206,6 +206,15 @@ async def test_f5_picks_a_profile_and_leaves_the_mode_alone() -> None:
         assert "換用方案 bow_ranged" in c.text
 
 
+async def test_f5_shows_the_plan_as_chosen_on_each_step_of_its_route() -> None:
+    async with console(full_view(profile_name="bow_ranged＠弓箭單人練功7")) as c:
+        await c.press("f5")
+        assert "bow_ranged（使用中）" in c.text and "弓手練功（使用中）" not in c.text
+        # The mark stands on it, so that Enter does not choose another one.
+        await c.press("enter")
+        assert c.fake.asked() == [("select_profile", "bow_ranged")]
+
+
 async def test_f5_survives_a_folder_that_cannot_be_read() -> None:
     def broken() -> Sequence[str]:
         raise OSError("[b]沒有權限")

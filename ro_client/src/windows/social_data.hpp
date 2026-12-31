@@ -183,6 +183,8 @@ public:
     // ZC_ACK_REQNAME_BYGID arrives; the first call asks the server.
     std::string char_name(std::uint32_t char_id);
     unsigned names_version = 0;
+    // An item's name with the one it carries (item_tooltip::named); the plain one while the server has not told whose.
+    std::string name_on(std::uint32_t item_id, const std::array<std::uint32_t, 4>& cards, const std::string& name);
     std::optional<std::uint16_t> map_type; // ZC_NOTIFY_MAPPROPERTY2 (MapState.js onMapType)
     // A public chat line the hero sent (MapEngine.js onRequestTalk): the
     // Super Novice chant, which sends CZ_CHOPOKGI on the line after the third.
@@ -210,6 +212,7 @@ private:
     std::vector<std::pair<std::uint32_t, std::uint8_t>> emotes_;
     std::set<std::uint32_t> dead_;
     std::map<std::uint32_t, std::string> names_;
+    std::set<std::uint32_t> answered_; // names the server has answered for, with a name or without
     std::uint32_t menu_guild_ = 0; // guild the menu flags belong to
     bool menu_asked_ = false;
     std::future<std::string> upload_;

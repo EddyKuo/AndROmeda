@@ -112,6 +112,12 @@ async def test_a_deposit_without_an_answer_is_told_and_not_sent_again(tmp_path: 
     assert quiet(r).asked.count(DEPOSIT) == 1
 
 
+async def test_who_denies_it_is_asked_to_put_the_money_away_alone(tmp_path: Path) -> None:
+    r = run(tmp_path, before_the_maze(), besides="deny: [存入倉庫]")
+    await r.until(lambda: any("設定不准存入倉庫" in reason and "Ctrl+B" in reason for reason in r.reasons))
+    assert r.world.me.zeny == PURSE and ActionKind.BANK_DEPOSIT not in {kind for kind, _ in r.world.done}
+
+
 async def test_a_closed_bank_is_told_before_any_money_is_sent(tmp_path: Path) -> None:
     """Else that order would be open for ever, and nothing could be bought or sold any more."""
     r = run(tmp_path, before_the_maze(quiet=(LOOK, DEPOSIT)), book(tmp_path), QuietBank)

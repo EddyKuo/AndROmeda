@@ -7,18 +7,32 @@ from __future__ import annotations
 from collections.abc import Iterator, Mapping, Sequence
 from dataclasses import dataclass, replace
 
-from ro_agent.behavior import boosts, bows, combat, outfit, setbacks, shafts, weapons, wishes
+from ro_agent.behavior import boosts, bows, claims, combat, outfit, setbacks, shafts, weapons
+from ro_agent.behavior.claims import Who
 from ro_agent.behavior.groups import beyond, enough, group_of, players_word, word_for
-from ro_agent.behavior.job_quest import lessons, progress
+from ro_agent.behavior.job_quest import progress, untaught
 from ro_agent.behavior.once import once_a_look
 from ro_agent.behavior.situation import Situation
-from ro_agent.behavior.town import arrows, brews, catalysts, food, magnify, money, pace, potions, quivers, stock, warper
+from ro_agent.behavior.town import (
+    arrows,
+    blue_herbs,
+    brews,
+    catalysts,
+    food,
+    magnify,
+    money,
+    pace,
+    potions,
+    quivers,
+    stock,
+    warper,
+)
 from ro_agent.behavior.town.counter import Move
 from ro_agent.behavior.town.money import For
 from ro_agent.behavior.town.state import count, damaged, items_of, wings_home
 from ro_agent.config.models import Supply
 from ro_agent.engine.types import ActionKind, BagItem, Ticket
-from ro_agent.rules import job_tree
+from ro_agent.rules import job_tree, pharmacist
 from ro_agent.rules.arrow_table import ARROWS as ARROW_KINDS
 from ro_agent.rules.arrow_table import GHOSTS
 from ro_agent.rules.bag import (
@@ -105,6 +119,9 @@ def _may_change(s: Situation) -> tuple[object, ...]:
         *(trip, town.prices, town.allowance),
         # The errands settle the potions; trip.step, barrow and mend have them settled again.
         *(None if trip is None else trip.potions, trip is not None and trip.looks.buying),
+        None if trip is None else frozenset(trip.had),
+        # And whether herbs go to the old pharmacist on this trip.
+        *(blue_herbs.flasks_to_buy(s), blue_herbs.made(s)),
         # Errands too: steeds, fletching, magnify. The last two are for the wing to the guild (guild_is_far, why_go).
         *(town.far_errand, town.bench.off_ms, len(town.no_glasses), town.wing_near, town.ripe_ms is None),
     )
@@ -128,6 +145,9 @@ def _supplies(s: Situation) -> Iterator[tuple[int, str, Supply]]:
     for item_id, name, amount in catalysts.to_carry(s, budget(s)):
         if item_id not in ours:
             yield item_id, name, Supply(keep=amount, buy_to=amount)
+    if flasks := blue_herbs.flasks_to_buy(s):
+        bottles = Supply(keep=flasks, buy_to=flasks, max_price=pharmacist.FLASK_ZENY)
+        yield pharmacist.FLASK, pharmacist.NAMES[pharmacist.FLASK], bottles
     if (glasses := _glasses(s)) is not None:
         yield magnify.GLASS, magnify.LABEL, glasses
     if (arrow := shafts.belongs(s)) is not None and arrow not in ours:
@@ -274,7 +294,7 @@ def _no_use(s: Situation, ref: str | int, item_id: int) -> bool:
     taekwon master. Nor for an archer before it has a bow."""
     if (item_id in ARROWS and s.no_bow) or not s.fires(item_id):
         return True
-    if item_id in brews.for_the_shop(s):
+    if item_id in brews.for_the_shop(s) or (item_id == pharmacist.FLASK and blue_herbs.flasks_to_buy(s)):
         return True
     # Until a route is chosen the settings of everybody are those of an archer. A high novice on the way to the swordmen
     # gave them a quarter of its money.
@@ -436,6 +456,8 @@ def _uses(s: Situation) -> dict[int, str]:
     ]
     found = {item_id for ref in refs if (item_id := id_of(s.profile.names, "item", ref)) is not None}
     found -= brews.for_the_shop(s) | brews.kept(s)
+    # Herbs that are gathered are not drunk, and 70 of them in the bag would only be weight.
+    found -= {item_id for item_id in found if stock.is_wanted(s, item_id) and potions.saved(s, item_id)}
     if config.town_service.save_map is not None:
         found.add(BUTTERFLY_WING)
     if s.me.ammo_item_id:
@@ -506,7 +528,7 @@ def to_be_sold(s: Situation, rules: Mapping[int, Supply]) -> list[Verdict]:
         elif amount > 0:
             one.sell = amount
         elif ore:
-            one.why = "等一下精煉或插卡要用"
+            one.why = why_with_us(item.item_id)
         elif later.get(item.item_id):
             one.why = "要拿來做箭"
     if any(one.sell for one in found) or trip is None or not stranded(s):
@@ -555,7 +577,7 @@ def _looked_through(s: Situation, rules: Mapping[int, Supply]) -> Iterator[tuple
         else:
             amount = 0 if why else item.amount
         # What becomes arrows here, and what a quest for a skill will ask for.
-        arrows_now, lesson = arrow_plan(s).now.get(item.item_id, 0), lessons.reserve(s).get(item.item_id, 0)
+        arrows_now, lesson = arrow_plan(s).now.get(item.item_id, 0), untaught.reserve(s).get(item.item_id, 0)
         brew = brews.plan(s).uses.get(item.item_id, 0)
         if arrows_now + lesson + brew >= item.amount and amount:
             why = "要拿來做箭" if arrows_now else "技能任務要用" if lesson else "等一下要做藥水"
@@ -591,11 +613,15 @@ def _why_untouched(s: Situation, item: BagItem, zeny: int) -> str | None:
 
 
 def for_the_smith(s: Situation, item: BagItem) -> int:
-    """How much of a stack of ore or cards this trip uses. The gear for him is not spare to begin with."""
+    """How much of a stack of ore, cards or herbs this trip uses. The gear for him is not spare to begin with."""
     trip = s.memory.town.trip
     if trip is None or trip.for_the_smith is None or item.category == "equipment":
         return 0
     return trip.for_the_smith.get(item.item_id, 0)
+
+
+def why_with_us(item_id: int) -> str:
+    return "等一下要換成藥水" if item_id in pharmacist.NAMES else "等一下精煉或插卡要用"
 
 
 def _is_for_the_smith(s: Situation, item: BagItem) -> bool:
@@ -659,13 +685,9 @@ def _is_for_sale(s: Situation, item: BagItem) -> tuple[bool, str]:
         return _if_plain(replace(item, cards=()) if brews.is_signed(item) else item, "喝糖漿比較划算，做好的藥水賣掉")
     if item.item_id in brews.kept(s):
         return False, "要拿來做藥水，不賣"
-    if item.item_id in wishes.reserve(s):
-        return False, "裝備清單要的東西用它做，不賣"
-    if (asked := progress.many_later(s).get(item.item_id)) and not _is_more_than(s, item, asked):
+    if (claim := _claim_on(s, item)) is not None:
         # Also when a list names it: the ones that come with the program do, and nothing is lost by storing it.
-        return False, "轉職任務要用，不賣"
-    if stock.is_wanted(s, item.item_id):
-        return False, "要存到目標數量（stock）的，不賣"
+        return False, f"{claim}，不賣"
     if _is_named(s, item.item_id):
         return _if_plain(item, why)
     if item.item_id in STORY_GEAR:
@@ -702,6 +724,16 @@ def _is_for_sale(s: Situation, item: BagItem) -> tuple[bool, str]:
     if not surplus and is_any(names, "item", kinds, item.item_id) is not False:
         return False, "補給和優先撿的東西，沒有寫要賣（sell）就不賣"
     return _if_plain(item, why)
+
+
+def _claim_on(s: Situation, item: BagItem) -> Who | None:
+    """The first that speaks against selling any of it. What the quest of the moment wants stays in the bag anyway
+    (``_uses``)."""
+    for claim in claims.of(s, now=False).on(item.item_id):
+        given = claims.given_away(s, item.item_id) if claim.who in (Who.JOB, Who.SKILL) else 0
+        if not given or not _is_more_than(s, item, given):
+            return claim.who
+    return None
 
 
 def _to_the_storage(group: str) -> str:
@@ -767,11 +799,11 @@ def sale_pays(s: Situation) -> bool:
 def too_many(s: Situation, item: BagItem) -> int | None:
     """None: no number is set, or it is sold for another reason."""
     if brews.may_be_sold(s, item):
-        return None
+        return brews.how_many_are_sold(s, item)
     if _is_named(s, item.item_id) or (item.category != "equipment" and _sold_for_the_money(s, item)):
         # But never what a quest will ask for.
-        asked = progress.many_later(s).get(item.item_id)
-        return None if asked is None else beyond(s, item.item_id, asked)
+        asked = claims.given_away(s, item.item_id)
+        return beyond(s, item.item_id, asked) if asked else None
     return beyond(s, item.item_id)
 
 
@@ -996,6 +1028,9 @@ def to_buy(s: Situation) -> list[tuple[int, int, str, Supply]]:
     # What was bought a moment ago and is being drunk is no reason to open the shop again for every single one. Nor is
     # what we use on the way out: seen live, back from the ice cave to Prontera for the one fly wing used in it.
     bought = trip.bought if trip is not None else ()
+    # Seen live: a windhawk at 25 % HP drank its last two red potions on the way to the dealer in syrups, turned round
+    # for two more and drank those: 146 times, for four and a half minutes.
+    had = {i for i in trip.had if potions.is_ours(s, i)} if trip is not None else set()
     under_way = trip is not None and trip.now == "back"
     # Those for the search get a share of the money, once: a quarter of what is left, again and again, is all of it.
     done = {FLY_WING} & set(bought) if s.config.teleport_search.use_wings else set()
@@ -1010,6 +1045,7 @@ def to_buy(s: Situation) -> list[tuple[int, int, str, Supply]]:
         for item_id, label, supply in supplies(s)
         if (there := have(s, item_id) + quivers.to_come(s, item_id) + arrows.instead(s, item_id)) < supply.buy_to
         and item_id not in done
+        and item_id not in had
         and not (only_ammo and item_id not in ammo(s))
         and not ((under_way or item_id in bought) and there * 2 >= supply.buy_to)
         # A share of the money too, and once: an archer with 639 Zeny gave a fifth of the rest twelve times, down to 46.

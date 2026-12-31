@@ -223,6 +223,9 @@ public sealed class FameTests
             env.Run(() => ok = ProduceMix.Produce(env.Map, smith, 0, r.NameId, StarCrumb, StarCrumb, StarCrumb, 1, r.Id));
             Assert.True(ok);
             Assert.Equal(expected, smith.Character.Fame); // fame_forge 10 only for weapon level 3 (skill.cpp:13291)
+            var made = smith.Inventory.Last(i => i.NameId == r.NameId); // whose it is, and three Star Crumbs (skill.cpp:13242-13246)
+            Assert.Equal((0x00FF, 3 * 5 << 8), (made.Cards[0], made.Cards[1]));
+            Assert.Equal((smith.CharId & 0xFFFF, smith.CharId >> 16), (made.Cards[2], made.Cards[3]));
         }
     }
 
@@ -237,6 +240,7 @@ public sealed class FameTests
         chemist.Status.Int = chemist.Status.Dex = chemist.Status.Luk = 5000;
         // AM_TWILIGHT1 makes several at once: 10 in a row = 1 + 3 + 10 + 50 points, and the counter starts again
         env.Run(() => ProduceMix.Produce(env.Map, chemist, SkillIds.AM_TWILIGHT1, RedSlimPotion, 0, 0, 0, 10, r.Id));
+        Assert.Equal(new[] { 0x00FE, 0, chemist.CharId & 0xFFFF, chemist.CharId >> 16 }, chemist.Inventory.Single(i => i.NameId == RedSlimPotion).Cards);
         Assert.Equal(64, chemist.Character.Fame);
         Assert.Equal(0, chemist.SkillState.PotionSuccessCounter);
         Assert.Equal(64u, Client(chemist).Of<ZcUpdateRankingPoint>().Single().Points); // one pc_addfame for the batch

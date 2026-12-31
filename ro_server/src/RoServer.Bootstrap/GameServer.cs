@@ -224,7 +224,7 @@ public sealed class GameServer : IAsyncDisposable
 
     /// <summary>
     /// The stop after RunAsync (its finally), or after a start that failed (CreateAsync, the host's cleanup: R7-5): the
-    /// final saves, then the NPCs, instances, the background write queues, the content and the world. Runs once.
+    /// final saves, then the NPCs, instances, the content, the background write queues and the world. Runs once.
     /// </summary>
     public async ValueTask DisposeAsync() => await StopAsync();
 
@@ -235,8 +235,17 @@ public sealed class GameServer : IAsyncDisposable
         // still online here is an autotrader or a player whose connection did not close in time; a cross-map trade
         // still deciding is waited for (waitForTrades), so its outcome is saved too.
         if (Network is not null) // null when the start failed before the ports were built
+        {
             try { await Network.SaveAllAsync(waitForTrades: true).WaitAsync(TimeSpan.FromSeconds(30)); }
             catch (Exception ex) { Console.Error.WriteLine($"save on stop: {ex.Message}"); }
+            // R9-3: who is leaving is on no map, so the save above skipped it: an offline vendor that was kicked or whose
+            // time is over has no connection that waited for its last save, and its shop would open again at the next
+            // start. After the save (one that leaves meanwhile counts too), and before what a leave needs or fills: the
+            // maps, the logout events of the NPCs, the '$' variables, the guild and party queues. One that leaves after
+            // this is stored as the save above left it, as if the stop had come a moment earlier. 30 s: the retries of a
+            // logout save alone take 15 s.
+            await DrainAsync("logout save", Network.FlushAsync(), seconds: 30);
+        }
         if (ScriptVars is not null)
             try { await ScriptVars.SaveServerAsync().WaitAsync(TimeSpan.FromSeconds(10)); } // script_save_mapreg on do_final
             catch (Exception ex) { Console.Error.WriteLine($"server variables on stop: {ex.Message}"); }
@@ -245,27 +254,29 @@ public sealed class GameServer : IAsyncDisposable
         // scripts were unloaded (do_final_npc / do_final_script run first), so no OnInstanceDestroy runs.
         World.Instances.Scripts = null;
         World.Instances.DestroyAll();
+        try { Content?.Dispose(); }
+        catch (Exception ex) { Console.Error.WriteLine($"content on stop: {ex.Message}"); }
         World.Guilds.PayExpTimer(); // the exp cache, then the pending guild writes
-        // Every background write queue, after what may queue a write has stopped (the connections, the NPC scripts):
-        // code review R8-2. A purchase is committed with the player at once, the shop's stock goes through its queue.
+        // Every background write queue, after what may queue a write has stopped (the connections, the NPC scripts, the
+        // content and the plugins): code review R8-2, R9-3. A purchase is committed with the player at once, the shop's
+        // stock goes through its queue.
         await Task.WhenAll(
             DrainAsync("guild", World.Guilds.FlushAsync()),
             DrainAsync("party and friend", World.Social.Flush()),
             DrainAsync("market stock", Core.Economy.NpcMarket.FlushAsync(World)),
             DrainAsync("barter stock", Core.Economy.NpcBarter.FlushAsync(World)),
             DrainAsync("command log", Core.World.AtCommandLog.FlushAsync(World)));
-        Content?.Dispose();
         World.Stop();
     }
 
-    /// <summary>Waits up to 10 s for a write queue and reports the writes it lost (R9-2) or did not get to.</summary>
-    private static async Task DrainAsync(string what, Task<long> drain)
+    /// <summary>Waits a limited time for a write queue and reports the writes it lost (R9-2) or did not get to.</summary>
+    private static async Task DrainAsync(string what, Task<long> drain, int seconds = 10)
     {
         try
         {
-            if (await drain.WaitAsync(TimeSpan.FromSeconds(10)) is > 0 and var lost)
+            if (await drain.WaitAsync(TimeSpan.FromSeconds(seconds)) is > 0 and var lost)
                 Console.Error.WriteLine($"stop: {lost} {what} write(s) failed since the start (see the log above)");
         }
-        catch (TimeoutException) { Console.Error.WriteLine($"stop: {what} writes not finished after 10 s"); }
+        catch (TimeoutException) { Console.Error.WriteLine($"stop: {what} writes not finished after {seconds} s"); }
     }
 }

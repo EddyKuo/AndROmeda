@@ -85,6 +85,7 @@ RO_ONLINE_HANDLER(Online::on_zc_npcack_mapmove) {
         ++cutin_version;
     }
     ++map_moves;
+    server_clock.map_changed();
     // Of units that are not here any more; the server sends a cart with its owner, a name is asked for again.
     carts.clear();
     death_sync_.clear();

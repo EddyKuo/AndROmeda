@@ -194,7 +194,7 @@ void walking() {
     r.tick();
     r.expect(a, cancelled, "Superseded", "the player's order counts");
     const auto after = r.game.sent.size();
-    r.runner.stop_automation();
+    r.runner.stop_automation(false);
     check(r.game.sent.size() == after, "taking over does not undo the player's order", r.game.last());
 
     r.game.me.walking = false;
@@ -257,7 +257,7 @@ void attacking() {
     r.game.push("_hit", {{"source", 1}, {"target", 100}, {"amount", 5}, {"miss", false}, {"skillId", 0}});
     r.tick();
     r.expect(a, confirmed, "", "and they go on");
-    r.runner.stop_automation();
+    r.runner.stop_automation(false);
     r.sent("stop_attack", "a settled ticket's repeat attack ends too");
     check(r.game.me.target == 0, "no target is left");
 
@@ -273,13 +273,13 @@ void attacking() {
     a = r.go("attack", R"({"target":"m2"})", "the other");
     r.game.attack(555); // the player clicks another monster
     const auto count = r.game.sent.size();
-    r.runner.stop_automation();
+    r.runner.stop_automation(false);
     check(r.game.sent.size() == count && r.game.me.target == 555, "the player's own attack goes on", r.game.last());
     r.game.me.target = 0;
     (void)r.go("attack", R"({"target":"m1x"})", "a third");
     r.game.attack(102); // the player clicks the very same monster
     const auto same = r.game.sent.size();
-    r.runner.stop_automation();
+    r.runner.stop_automation(false);
     check(r.game.sent.size() == same && r.game.me.target == 102, "the player's click on the same monster stays", r.game.last());
     r.game.me.target = 0;
     const auto none = r.runner.start(r.action("stop_attack", "{}"));
@@ -534,7 +534,7 @@ void teleporting() {
 
     // Taken over between the cast and the menu: the menu is closed, not left behind.
     a = r.go("teleport", R"({"choice":"random"})", "to somewhere");
-    r.runner.stop_automation();
+    r.runner.stop_automation(false);
     r.waiting(a, "the server may still ask");
     r.game.warp = WarpMenuNow{{"Random"}};
     r.tick();
@@ -918,7 +918,7 @@ void navigation() {
     a = r.go("navigate", R"({"map":"izlude","x":1,"y":1})", "again");
     const auto b = r.go("navigate", R"({"map":"geffen","x":1,"y":1})", "elsewhere");
     r.expect(a, cancelled, "Superseded", "the new trip replaces it");
-    r.runner.stop_automation();
+    r.runner.stop_automation(false);
     check(!r.game.nav.active, "taking over ends the trip");
     r.expect(b, cancelled, "Cancelled", "and its ticket");
     a = r.go("navigate", R"({"map":"izlude","x":1,"y":1})", "again");
@@ -992,6 +992,18 @@ void dialogs() {
     r.tick();
     r.waiting(a, "nothing taken yet");
     fee(50, "a fee after the window");
+
+    // A smith may open the refining window without a word, or right behind the last page (close2; refineui).
+    a = r.go("dialog_talk", R"({"target":"n1"})", "talk to a smith");
+    r.game.refine_.open = true;
+    r.tick();
+    r.expect(a, confirmed, "", "the refining window is the answer");
+    r.game.refine_ = {};
+    r.game.dialog_ = {Kind::close, true, 200, 14, {}, {}, ""};
+    a = r.go("dialog_close", R"({"step":14})", "close the smith's page");
+    r.game.refine_.open = true;
+    r.tick();
+    r.expect(a, confirmed, "", "no fee is waited for once the window is there");
 }
 
 void rooms() {
@@ -1272,6 +1284,7 @@ void refining() {
     unfit("InvalidTarget", "a potion", [](Item& i) { i.type = it_healing; });
     unfit("InvalidTarget", "a pet's egg", [](Item& i) { i.type = it_armor, i.cards[0] = 0x100; });
     unfit("Damaged", "damaged", [](Item& i) { i.damaged = true; });
+    unfit("ProtectedItem: a favourite", "a favourite", [](Item& i) { i.favorite = true; });
 
     auto a = r.go("refine_put", put(), "put it in");
     r.sent("refine put 7", "asked for its materials");
@@ -1302,6 +1315,17 @@ void refining() {
     window.index = std::uint16_t(9);
     r.refused("refine_do", attempt(), "StaleStep", "another thing lies in it");
     window.index = std::uint16_t(7);
+    r.game.bag_[7].favorite = true; // the player may have put it in, or marked it since
+    r.refused("refine_do", attempt(), "ProtectedItem: a favourite", "a favourite in the window");
+    r.game.bag_[7].favorite = false;
+    r.game.bag_[8].favorite = true;
+    r.refused("refine_do", attempt(), "ProtectedItem: it might take slot 8", "a favourite heap of the metal");
+    r.game.bag_[8].favorite = false;
+    r.game.bag_[9] = item(9, blessing, it_etc, 2);
+    r.game.bag_[9].favorite = true;
+    r.refused("refine_do", attempt(R"("maxTotal":2000,"blessing":true)"), "ProtectedItem: it might take slot 9", "favourite blessings");
+    check(r.runner.check(r.action("refine_do", attempt())).verdict != Verdict::refused, "without them it goes on");
+    r.game.bag_.erase(9);
     auto quote = r.runner.price_of(r.action("refine_do", attempt()));
     check(quote.known && quote.zeny == 2000, "the fee from the list");
     check(!r.runner.price_of(r.action("refine_do", attempt(R"("maxTotal":2000)", 985))).known, "no fee for what is not offered");
@@ -1511,6 +1535,213 @@ void bartering() {
     check(r.runner.start(r.action("shop_close", "{}")).verdict == Verdict::done, "closing is done at once");
 }
 
+// Some requests get no answer at all, and no answer names its order. The server does what one connection asks for one
+// after the other: with its answer to a later request for the time, that of the order cannot come any more.
+void without_an_answer() {
+    using namespace ro::protocol;
+    const auto silent = [](const std::string& kind, auto prepare) {
+        Rig r;
+        const std::string order = prepare(r.game);
+        r.game.time_ = {5, 5};
+        const auto a = r.go(kind, order, kind);
+        r.game.time_ = {6, 5};
+        r.tick(9900);
+        r.waiting(a, kind + ": no answer yet");
+        r.tick(200); // the host gives up about now
+        check(!r.runner.cancel(a), kind + ": the server has it");
+        r.game.time_.answered = 6;
+        r.tick();
+        r.waiting(a, kind + ": the time was asked for before");
+        r.refused(kind, order, "Busy", kind + ": a late answer could still be taken for another order's");
+        r.game.time_ = {7, 6};
+        r.tick(60000);
+        r.waiting(a, kind + ": a silent connection says nothing");
+        r.game.time_ = {7, 7};
+        r.tick();
+        r.expect(a, unknown, "Timeout", kind + ": whether it was done, nobody knows");
+        // Whether another one may be sent is for the host to say, which has the money locked.
+        const auto b = r.go(kind, order, kind + ": room for another one");
+        r.game.push(kind == "shop_sell" ? "_sell_result" : "_buy_result", {{"code", 1}});
+        r.tick();
+        r.expect(b, rejected, "", kind + ": the answer is the new one's");
+        r.expect(a, unknown, "Timeout", kind + ": and not the old one's");
+
+        const auto late = r.go(kind, order, kind + " again");
+        r.tick(11000);
+        r.game.push(kind == "shop_sell" ? "_sell_result" : "_buy_result", {{"code", 1}});
+        r.game.time_ = {8, 8};
+        r.tick();
+        r.expect(late, rejected, "", kind + ": an answer that is only late still counts");
+    };
+    silent("shop_buy", [](FakeHands& game) {
+        game.shop_ = {true, "s1", "buy", 3, {{501, 48}}, {}, {}};
+        return std::string(R"({"shopKey":"s1","revision":3,"items":[{"itemId":501,"amount":10,"unitPrice":48}],"maxTotal":480})");
+    });
+    silent("shop_sell", [](FakeHands& game) {
+        const auto junk = item(9, 909, it_etc, 20);
+        game.bag_[9] = junk, game.names[909] = "Jellopy";
+        game.shop_ = {true, "s1", "sell", 3, {}, {{9, 3}}, {}};
+        return R"({"shopKey":"s1","revision":3,"items":[)" + line(junk, 5) + "]}";
+    });
+    silent("barter_buy", [](FakeHands& game) {
+        game.bag_[2] = item(2, 756, it_etc, 12);
+        game.shop_ = {true, "b1", "barter", 4, {}, {}, {{3, 984, 0, -1, {{756, 5, 0}}}}};
+        return std::string(R"({"shopKey":"b1","revision":4,"rows":[{"row":3,"itemId":984,"amount":2}],"maxTotal":0})");
+    });
+    silent("refine_do", [](FakeHands& game) {
+        auto knife = item(7, 1201, it_weapon);
+        knife.equipment = true, knife.location = 2;
+        game.bag_[7] = knife, game.bag_[8] = item(8, 984, it_etc, 3);
+        game.refine_ = {true, false, std::uint16_t(7), {{984, 2000}}, 0, 1};
+        return line(knife).substr(0, line(knife).size() - 1) + R"(,"material":984,"maxTotal":2000})";
+    });
+
+    // A card that the server does not take: it says nothing, and the card is where it was.
+    Rig r;
+    auto shirt = item(7, 2302, it_armor);
+    shirt.equipment = true, shirt.location = equip::armor;
+    auto card = item(8, 4003, it_card);
+    card.location = equip::armor;
+    r.game.bag_[7] = shirt, r.game.bag_[8] = card;
+    const auto order = line(shirt).substr(0, line(shirt).size() - 1) + R"(,"cardIndex":8,"cardItemId":4003})";
+    auto a = r.go("card_insert", order, "insert");
+    r.tick(60000);
+    r.waiting(a, "the clock says nothing about a card");
+    r.game.time_ = {1, 1};
+    r.tick();
+    r.expect(a, rejected, "NoEffect", "not taken");
+    a = r.go("card_insert", order, "insert");
+    r.tick(11000);
+    r.game.bag_.erase(8);
+    r.game.time_ = {2, 2};
+    r.tick();
+    r.expect(a, unknown, "Timeout", "it is gone, and nobody knows where to");
+}
+
+// What the server holds open keeps the character from most else, so a plugin that has to stop does not leave it behind.
+void stopping_with_a_window_open() {
+    using namespace ro::protocol;
+    using Kind = DialogNow::Kind;
+    struct Window {
+        const char *name, *closed;
+        void (*open)(FakeHands&);
+        const char *kind, *order; // what a plugin does to get it
+    };
+    const char* glass = "use_item";
+    const Window windows[] = {
+        {"the list of what to identify", "pick cancel", [](FakeHands& g) { g.pick = ItemPickNow{"identify", {12}}; }, glass, ""},
+        {"the list of what to make", "make cancel", [](FakeHands& g) { g.making = MakeNow{"arrow", {990}}; }, "cast_unit",
+         R"({"skillId":147,"level":1,"target":"self"})"},
+        {"the refining window", "refine close", [](FakeHands& g) { g.refine_.open = true; }, "dialog_talk", R"({"target":"n1"})"},
+        {"the barter shop", "shop close", [](FakeHands& g) { g.shop_ = {true, "b1", "barter", 4, {}, {}, {}}; }, "dialog_talk", R"({"target":"n1"})"},
+    };
+    const auto prepare = [](Rig& r) {
+        r.game.units["n1"] = {UnitNow::Kind::npc, 200, 55, 50, true, false};
+        r.game.skills[147] = {1, 4, 10};
+        r.game.bag_[3] = item(3, 611, it_usable, 5);
+        r.game.dialog_ = {Kind::next, false, 0, 0, {}, {}, ""};
+        r.tick();
+    };
+    const auto closed = [](const Rig& r) {
+        return std::ranges::count_if(r.game.sent, [](const std::string& s) { return s.ends_with(" cancel") || s.ends_with(" close"); });
+    };
+    for (const auto& w : windows) {
+        const std::string name = w.name;
+        const auto ask = [&](Rig& r) { (void)r.go(w.kind, *w.order ? w.order : line(r.game.bag_[3]), name + ": asked for"); };
+        {
+            Rig r;
+            prepare(r);
+            ask(r);
+            w.open(r.game);
+            r.tick();
+            check(closed(r) == 0, name + ": stays open while the plugin goes on", r.game.last());
+            r.runner.stop_automation(true);
+            r.sent(w.closed, name + ": the server is told");
+            r.runner.stop_automation(true); // the emergency stop does it twice
+            r.tick();
+            check(closed(r) == 1, name + ": told once", r.game.last());
+        }
+        {
+            Rig r;
+            prepare(r);
+            ask(r);
+            r.runner.stop_automation(true); // before the answer is there
+            check(r.runner.leaving(), name + ": it may still come");
+            r.tick();
+            w.open(r.game);
+            r.tick();
+            r.sent(w.closed, name + ": comes behind the stop");
+            r.tick(6000);
+            check(closed(r) == 1 && !r.runner.leaving(), name + ": and that was all", r.game.last());
+        }
+        {
+            Rig r;
+            prepare(r);
+            ask(r);
+            w.open(r.game);
+            r.tick();
+            r.runner.stop_automation(false);
+            r.tick();
+            check(closed(r) == 0, name + ": the player is there, and has it now", r.game.last());
+            r.runner.stop_automation(true);
+            check(closed(r) == 0, name + ": still theirs", r.game.last());
+        }
+        {
+            Rig r;
+            prepare(r);
+            w.open(r.game); // by hand, before the plugin does anything
+            r.tick();
+            (void)r.go("use_item", line(r.game.bag_[3]), name + ": something on the side");
+            r.tick();
+            r.runner.stop_automation(true);
+            r.tick();
+            check(closed(r) == 0, name + ": opened by the player", r.game.last());
+        }
+        {
+            Rig r;
+            prepare(r);
+            ask(r);
+            r.runner.stop_automation(true);
+            r.runner.stop_automation(false); // the player goes on by hand
+            w.open(r.game);
+            r.tick();
+            check(closed(r) == 0, name + ": opened by the player after the stop", r.game.last());
+        }
+        {
+            Rig r;
+            prepare(r);
+            ask(r);
+            r.runner.stop_automation(true);
+            r.tick();
+            ask(r);
+            w.open(r.game);
+            r.tick();
+            check(closed(r) == 0, name + ": wanted again", r.game.last());
+        }
+    }
+
+    // Not while something is being paid for: first the answer.
+    Rig r;
+    prepare(r);
+    auto knife = item(7, 1201, it_weapon);
+    knife.equipment = true, knife.location = 2;
+    r.game.bag_[7] = knife, r.game.bag_[8] = item(8, 984, it_etc, 3);
+    (void)r.go("dialog_talk", R"({"target":"n1"})", "talk to the smith");
+    r.game.refine_ = {true, false, std::uint16_t(7), {{984, 2000}}, 0, 1};
+    r.tick();
+    const auto a = r.go("refine_do", line(knife).substr(0, line(knife).size() - 1) + R"(,"material":984,"maxTotal":2000})", "refine");
+    r.runner.stop_automation(true);
+    r.tick(9000);
+    check(closed(r) == 0 && r.runner.leaving(), "the try is not over", r.game.last());
+    r.game.push("_refine_ack", {{"index", 7}, {"result", 0}, {"refine", 1}});
+    ++r.game.refine_.lists;
+    r.tick();
+    r.expect(a, confirmed, "", "refined");
+    r.sent("refine close", "and then the window");
+    r.tick();
+    check(closed(r) == 1 && !r.runner.leaving(), "once", r.game.last());
+}
+
 void repairing() {
     using namespace ro::protocol;
     using Kind = DialogNow::Kind;
@@ -1706,6 +1937,8 @@ int main() {
     refining();
     inserting_cards();
     bartering();
+    without_an_answer();
+    stopping_with_a_window_open();
     repairing();
     storage();
     points();

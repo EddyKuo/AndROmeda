@@ -113,22 +113,8 @@ void ItemInfoWindow::refresh(const WindowContext& ctx, const PartialsDb& db) {
     // social: no slots for forged / made / pet items (ItemDatabase.js showslots = false).
     const bool made = item_.cards[0] == 0x00ff || item_.cards[0] == 0x00fe || item_.cards[0] == 0xff00;
     if (known && info && info->slots && equip && !made) name += " [" + std::to_string(info->slots) + "]";
-    // social: a forged weapon (card1 0x00ff), ItemDatabase.js getItemName:
-    // "<very> <maker><element> name", very by card2 (>= 3840 msg 461,
-    // >= 2560 460, >= 1024 459), element card2 % 10 (1 ice 452, 2 earth 454,
-    // 3 fire 451, 4 wind 453, else 450), the maker's char ID
-    // (card4 << 16) + card3 resolved with CZ_REQNAME_BYGID2.
-    if (known && item_.cards[0] == 0x00ff && ctx.social) {
-        const auto strength = item_.cards[1];
-        const std::size_t very_id = strength >= 3840 ? 461 : strength >= 2560 ? 460 : strength >= 1024 ? 459 : 0;
-        static constexpr std::size_t elements[]{450, 452, 454, 451, 453};
-        const auto element = std::size_t(strength % 10);
-        const std::size_t elem_id = element < 5 ? elements[element] : 450;
-        const std::uint32_t maker = std::uint32_t(item_.cards[3]) << 16 | item_.cards[2];
-        std::string owner = ctx.social->char_name(maker);
-        if (owner.empty()) owner = "不明";
-        name = (very_id ? ctx.social->msg(very_id, "") : std::string{}) + " " + owner + ctx.social->msg(elem_id, "") + " " + name;
-    }
+    // Forged, brewed or engraved: with the name of who made it (or of the partner).
+    if (known && ctx.social) name = ctx.social->name_on(item_.item_id, item_.cards, name);
     std::string description = info ? (known ? info->description : info->unid_description) : std::string{};
     // item tooltip: <NAVI>/<URL> link markup shown as its label (item_tooltip.hpp).
     description = item_tooltip::strip_links(description);

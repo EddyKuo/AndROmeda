@@ -41,6 +41,10 @@ bool uses_body(const std::string& kind) {
     return std::ranges::find(kinds, kind) != kinds.end();
 }
 
+bool is_trade(const std::string& kind) {
+    return kind == "shop_buy" || kind == "shop_sell" || kind == "barter_buy" || kind == "refine_do";
+}
+
 bool is_wing(std::uint32_t item_id) { return item_id == 601 || item_id == 602 || item_id == 12323 || item_id == 12324; }
 
 const Items& Route::source(const Hands& hands) const {
@@ -80,6 +84,8 @@ constexpr double motion_margin_ms = 140;
 constexpr double combo_margin_ms = 30;
 constexpr int max_asked_again = 4;
 constexpr double answer_gap_ms = 300, page_ms = 6000, late_fee_ms = 500, list_ms = 1000;
+constexpr double late_window_ms = 5000; // how long after a stop a window that we asked for may still come
+constexpr double answer_ms = 10000; // as long as the host waits for a trade (plugin_actions.cpp, settle_ms)
 
 int option_at(const std::vector<std::string>& options, const std::string& start) {
     const auto found = std::ranges::find_if(options, [&](const std::string& o) { return o.starts_with(start); });
@@ -145,6 +151,8 @@ ActionRunner::Track& ActionRunner::open(const Action& action) {
     t.listed = hands_->make_list().has_value();
     t.sp = hero_.sp;
     t.requests = hands_->order().sent;
+    if (t.kind == "use_item" || t.kind.starts_with("cast_") || t.kind.starts_with("dialog_")) asked_ = true;
+    leaving_until_ = -1; // the plugin goes on, and sees to its windows itself
     return t;
 }
 
@@ -221,7 +229,7 @@ bool ActionRunner::drop(Track& t) {
     return true;
 }
 
-void ActionRunner::stop_automation() {
+void ActionRunner::stop_automation(bool close_windows) {
     if (!hands_) return;
     hero_ = hands_->hero();
     for (auto& t : tracks_) {
@@ -232,6 +240,36 @@ void ActionRunner::stop_automation() {
         if (own_target_ && hands_->hero().target == own_target_) hands_->stop_attack();
     }
     own_target_ = 0;
+    if (!close_windows) {
+        for (auto* window : {&picking_, &making_, &refining_, &bartering_}) window->ours = false;
+        stop_leaving();
+    } else if (asked_) {
+        leaving_until_ = hands_->now_ms() + late_window_ms;
+        leave_windows();
+    }
+}
+
+void ActionRunner::stop_leaving() {
+    asked_ = false;
+    leaving_until_ = -1;
+}
+
+// While one of these is open the server drops the character's skills (rathena menuskill_id) or nearly everything
+// (pc_cant_act2), without a word. Each is told once that nothing is wanted.
+void ActionRunner::leave_windows() {
+    const bool paying = std::ranges::any_of(tracks_, [](const Track& t) { return t.state == Progress::waiting && is_trade(t.kind); });
+    const auto look = [&](Window& window, bool open, auto close) {
+        window.ours = open && (window.open ? window.ours : asked_);
+        window.open = open;
+        if (!window.ours || !leaving() || paying) return;
+        window.ours = false;
+        close();
+    };
+    look(picking_, hands_->item_pick().has_value(), [this] { hands_->answer_pick(std::nullopt); });
+    look(making_, hands_->make_list().has_value(), [this] { hands_->answer_make(std::nullopt); });
+    look(refining_, hands_->refine().open, [this] { hands_->refine_close(); });
+    look(bartering_, hands_->shop().mode == "barter", [this] { hands_->shop_close(); });
+    if (leaving() && !paying && hands_->now_ms() > leaving_until_) stop_leaving();
 }
 
 void ActionRunner::attach(Hands* hands) {
@@ -246,6 +284,8 @@ void ActionRunner::attach(Hands* hands) {
     own_target_ = 0;
     free_at_ = 0;
     menu_until_ = -1;
+    picking_ = making_ = refining_ = bartering_ = {};
+    stop_leaving();
 }
 
 bool ActionRunner::navigating() const {
@@ -334,6 +374,7 @@ void ActionRunner::tick() {
         if (t.state == Progress::waiting) step(t);
     }
     close_left_menu();
+    leave_windows();
 }
 
 void ActionRunner::on_event(Track& t, const GameEvent& e) {
@@ -536,10 +577,30 @@ void ActionRunner::step(Track& t) {
         if (!hands_->storage().open) finish(t, Progress::confirmed);
     } else if (kind.starts_with("storage_") || kind.starts_with("cart_")) {
         step_storage(t);
+    } else if (is_trade(kind)) {
+        // The host keeps the money locked until there is proof, or the player has looked. This only makes room after that.
+        if (answer_is_past(t)) finish(t, Progress::unknown, "Timeout");
+    } else if (kind == "card_insert") {
+        if (!answer_is_past(t)) return;
+        // rathena clif_parse_InsertCard: not a word about what it does not take, and the card stays where it was.
+        const auto card = hands_->bag().find(std::uint16_t(integer(t.args, "cardIndex")));
+        const bool there = card != hands_->bag().end() && card->second.item_id == t.item;
+        finish(t, there ? Progress::rejected : Progress::unknown, there ? "NoEffect" : "Timeout");
     } else if (kind == "companion_attack") {
         const auto unit = hands_->unit_by_id(t.unit);
         if (!unit || !unit->alive) finish(t, Progress::rejected, "TargetLost");
     }
+}
+
+// Some requests get no answer, and no answer names its order: one that is only late could be taken for that of the next
+// order. rathena does what a connection asks for one after the other (clif_parse), so with its answer to a later request
+// for the time, that of the order cannot come any more. ro_server answers for the time without asking the map, which may
+// be a little behind with the order; hence only a request made once the order has had its time counts.
+bool ActionRunner::answer_is_past(Track& t) {
+    if (hands_->now_ms() - t.sent_at < answer_ms) return false;
+    const auto time = hands_->server_time();
+    if (!t.time_asked) t.time_asked = time.asked + 1;
+    return time.answered >= t.time_asked;
 }
 
 void ActionRunner::send_piece(Track& t) {
@@ -773,7 +834,7 @@ void ActionRunner::step_navigate(Track& t) {
 void ActionRunner::step_dialog(Track& t) {
     const auto d = hands_->dialog();
     const auto settle = [&] { finish(t, Progress::confirmed, {}, spent(t)); };
-    if (hero_.moves != t.moves || hands_->shop().open || hands_->storage().open) return settle();
+    if (hero_.moves != t.moves || hands_->shop().open || hands_->storage().open || hands_->refine().open) return settle();
     if (t.kind == "dialog_talk") {
         if (d.open && d.npc == t.unit) settle();
         return;
@@ -864,6 +925,7 @@ void ActionRunner::step_refine(Track& t) {
     if (t.outcome < 0) {
         // The answer may be lost with the map; what was used up is still in the bag's list, or not.
         if (hero_.moves != t.moves) finish(t, Progress::unknown, "MapChanged");
+        else if (answer_is_past(t)) finish(t, Progress::unknown, "Timeout");
         return;
     }
     // Settled once the client shows it, so that the next try is planned with the new list and the new fingerprint. The

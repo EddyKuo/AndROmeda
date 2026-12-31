@@ -7,6 +7,8 @@ from typing import Any
 from unittest.mock import ANY
 
 import pytest
+import smithy
+from smithy import EMVERETARCON, SCIMITAR, on_us, worn
 from town_fakes import Town
 
 from ro_agent.behavior import orphans
@@ -14,7 +16,7 @@ from ro_agent.behavior.memory import Memory
 from ro_agent.behavior.planner import RulePlanner, _not_beside_a_lost_one
 from ro_agent.behavior.situation import Situation
 from ro_agent.behavior.town.bank import Transfer
-from ro_agent.behavior.town.state import Snapshot
+from ro_agent.behavior.town.state import SILENT, Snapshot
 from ro_agent.engine.ports import PlanContext, SourceKind
 from ro_agent.engine.reasons import FORGOTTEN, GAME_GONE
 from ro_agent.engine.types import (
@@ -31,15 +33,18 @@ from ro_agent.engine.types import (
     TicketState,
 )
 from ro_agent.sources.mock import MockSource
-from ro_agent.sources.mock_smith import ORIDECON
+from ro_agent.sources.mock_smith import ELUNIUM, ORIDECON, SHIRT
 from ro_agent.sources.mock_town import (
+    ACTS,
     ARROW,
     BOW,
     BURNT_TREE,
+    FIELD,
     JELLOPY,
     RED_POTION,
     TRUNK,
     WHITE_POTION,
+    Act,
     TownWorld,
     demo_profile,
     new_item,
@@ -315,6 +320,85 @@ async def test_a_purchase_in_doubt_holds_up_nothing_but_itself(when: str) -> Non
     assert len(told) == 1
 
 
+BLADE_NO, SHIRT_NO = 70, 71
+
+
+async def out_again(town: Town, *news: tuple[int, int]) -> None:
+    """Another trip for potions, with this in the bag, and back to the hunt. When it stops to ask, it is told to go
+    on."""
+    world = town.world
+    for item_id, amount in news:
+        world.give(item_id, amount)
+    if world.me.map == FIELD:
+        world._take(WHITE_POTION, world.has(WHITE_POTION) - 3)
+        await town.until(lambda: world.me.map != FIELD)
+    for _ in range(3):
+        await town.until(lambda: world.me.map == FIELD and world._goal is None, 12_000)
+        if town.state is RunState.RUNNING:
+            return
+        assert "結果不明" in town.why, town.why
+        town.go_on()
+    raise AssertionError(town.why)
+
+
+def struck(town: Town, index: int) -> int:
+    """How many tries were asked for, and with that were paid for."""
+    return sum(intent.args["index"] == index for intent in town.sent(ActionKind.REFINE_DO))
+
+
+@pytest.mark.parametrize("when", ["before", "after"])
+@pytest.mark.parametrize("keep_going", [True, False])
+async def test_a_refining_in_doubt_stays_so_over_the_next_trips(
+    keep_going: bool, when: str, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """966 R3-04: a trip begins with a clean sheet (Anvil.spoiled), but not with the thing that may have been paid for:
+    the order without an answer names it anew on every look."""
+    smithy.make_known(monkeypatch)
+    bag = (worn(BLADE_NO, SCIMITAR), worn(SHIRT_NO, SHIRT), new_item(80, EMVERETARCON, 6))
+    profile = smithy.plan(keep_going=keep_going, default_excess="keep")
+    town = await Town(smithy.smithy(*bag), profile=profile).begin()
+    await crash(town, ActionKind.REFINE_DO, when)
+    # Something else was paid for meanwhile, so the purse does not tell.
+    town.world.me = replace(town.world.me, zeny=(town.world.me.zeny or 0) - 500)
+    await out_again(town)
+    assert town.controller._book.consumption_unknown == 1
+    assert (struck(town, BLADE_NO), struck(town, SHIRT_NO)) == (1, 0)
+    # Nothing else has to wait for it.
+    await out_again(town, (ELUNIUM, 4))
+    assert (struck(town, BLADE_NO), struck(town, SHIRT_NO)) == (1, 4) and on_us(town, SHIRT).refine == 4
+    # Once it is known how it ended the blade has its turn again.
+    town.world.reconcile(ActionKind.REFINE_DO, TicketState.CONFIRMED if when == "after" else TicketState.REJECTED)
+    await out_again(town)
+    assert on_us(town, SCIMITAR).refine == 6 and struck(town, BLADE_NO) == (6 if when == "after" else 7)
+
+
+@pytest.mark.parametrize("hidden", [{"unread": ("bag",)}, {"zeny": None}])
+async def test_nor_is_it_paid_again_while_the_bag_or_the_purse_cannot_be_read(
+    hidden: dict[str, Any], monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """As long as that lasts nobody names it anew (orphans.settle)."""
+    smithy.make_known(monkeypatch)
+    bag = (worn(BLADE_NO, SCIMITAR), new_item(80, EMVERETARCON, 6))
+    town = await Town(smithy.smithy(*bag), profile=smithy.plan(keep_going=True, default_excess="keep")).begin()
+    await crash(town, ActionKind.REFINE_DO, "after")
+    town.world.me = replace(town.world.me, zeny=(town.world.me.zeny or 0) - 500)
+    await out_again(town)
+    seen, blind = TownWorld.frame, 0
+
+    def frame(world: TownWorld, index: int) -> Any:
+        nonlocal blind
+        whole = seen(world, index)
+        # On the whole trip one second out of four.
+        if world.me.map == FIELD or world.now_ms % 4_000 >= 1_000:
+            return whole
+        blind += 1
+        return replace(whole, self=replace(whole.self, zeny=None)) if "zeny" in hidden else replace(whole, **hidden)
+
+    monkeypatch.setattr(TownWorld, "frame", frame)
+    await out_again(town)
+    assert blind > 5 and struck(town, BLADE_NO) == 1
+
+
 async def test_without_keep_going_the_player_is_asked_once() -> None:
     """965 R2-03: after each start it stood still again."""
     town = await Town(lambda world: world.give(RED_POTION, 10), profile=two_potions()).begin()
@@ -327,6 +411,24 @@ async def test_without_keep_going_the_player_is_asked_once() -> None:
     await town.until(lambda: len(town.sent(ActionKind.ATTACK)) > fights, 3_000)
     assert town.state is RunState.RUNNING, town.why
     assert asked_for(town, WHITE_POTION) == 1
+
+
+async def test_a_storage_that_never_answers_is_left(monkeypatch: pytest.MonkeyPatch) -> None:
+    """Seen live: the server did not get on with this character, and each thing in the bag was offered to the storage
+    for a quarter of a minute, one after the other, for as long as there were any."""
+
+    def change(world: TownWorld) -> None:
+        for item_id in (TRUNK, BURNT_TREE, ELUNIUM, ORIDECON, RED_POTION, WHITE_POTION):
+            world.give(item_id, 1)
+
+    monkeypatch.setitem(ACTS, ActionKind.STORAGE_PUT, Act(TownWorld._do_store, lambda world, args: "NoEffect"))
+    items = {"supplies": {}, "sell_whitelist": ["傑勒比結晶"], "default_excess": "store"}
+    town = await Town(change, profile=demo_profile(items, safety={"keep_going": True})).begin()
+    await town.until(lambda: len(town.sent(ActionKind.STORAGE_PUT)) >= SILENT, 6_000)
+    fights = len(town.sent(ActionKind.ATTACK)) + 3
+    await town.until(lambda: len(town.sent(ActionKind.ATTACK)) > fights, 6_000)
+    assert len(town.sent(ActionKind.STORAGE_PUT)) == SILENT and town.state is RunState.RUNNING
+    assert any("倉庫沒有回應" in f"{choice.reason}{choice.skipped}" for choice in town.tape.decisions)
 
 
 @pytest.mark.parametrize("when", ["before", "after"])

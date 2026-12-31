@@ -53,6 +53,7 @@ public sealed class SaveSnapshot : IPlayerSnapshot, IEconomySnapshot
         var where = p.Map ?? p.PendingMap ?? lastMap;
         var now = where?.Now ?? 0;
         Sequence = Interlocked.Increment(ref _next);
+        _written = Written.GetValue(p, static _ => new StrongBox<long>());
         p.SaveTo(p.Character, lastMap);
         Character = p.Character.Clone();
         AccountId = p.AccountId;
@@ -117,6 +118,17 @@ public sealed class SaveSnapshot : IPlayerSnapshot, IEconomySnapshot
         return (_storage.ConvertAll(i => i.Copy), unchanged);
     }
 
+    /// <summary>
+    /// The newest snapshot of a Player that was written. PlayerStore keeps the same by character while it is online and
+    /// forgets it when it leaves (Unload); this goes with the Player, so a snapshot taken before the logout that gets to
+    /// the store after it is still known as old (code review R9-3). Read and set under the character's save gate.
+    /// </summary>
+    private static readonly ConditionalWeakTable<Player, StrongBox<long>> Written = new();
+    private readonly StrongBox<long> _written;
+
+    /// <summary>A newer snapshot of the same login is in the database: this one must not be written.</summary>
+    internal bool Outdated => _written.Value > Sequence;
+
     private IEnumerable<(InventoryItem Live, InventoryItem Copy)> Pairs => _storageLoaded ? _items.Concat(_storage) : _items;
 
     /// <summary>Before the write (under the character's save gate): copies take the row id of the newest committed write.</summary>
@@ -142,6 +154,7 @@ public sealed class SaveSnapshot : IPlayerSnapshot, IEconomySnapshot
         foreach (var (live, copy) in _storageWritten ? Pairs : _items)
             if (copy.DbId != 0 && !(Committed.TryGetValue(live, out var row) && ReferenceEquals(row, copy))) Committed.AddOrUpdate(live, copy);
         if (_storageWritten) StorageRows.AddOrUpdate(_storageState, _storage.Select(x => x.Copy.DbId).ToHashSet());
+        _written.Value = Sequence;
     }
 
     /// <summary>

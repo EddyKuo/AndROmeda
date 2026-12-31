@@ -105,6 +105,7 @@ target_sources(ro_client PRIVATE src/windows/equip_misc_data.cpp src/windows/equ
 target_sources(ro_client PRIVATE src/windows/world_info_db.cpp src/windows/world_info_db.hpp src/windows/world_info_data.cpp
                src/windows/world_info_data.hpp src/windows/navigation.cpp src/windows/navigation.hpp src/windows/world_info_ui.cpp src/windows/world_info_ui.hpp
                src/windows/world_map_window.cpp src/windows/world_map_window.hpp src/windows/map_monsters.cpp src/windows/map_monsters.hpp
+               src/windows/mob_drops.cpp src/windows/mob_drops.hpp src/windows/drop_window.cpp src/windows/drop_window.hpp
                src/windows/achievement_window.cpp src/windows/achievement_window.hpp
                src/windows/info_windows.cpp src/windows/info_windows.hpp src/windows/world_info_windows.cpp src/windows/world_info_windows.hpp
                src/windows/command_table.cpp src/windows/command_table.hpp src/windows/command_menu.cpp src/windows/command_menu.hpp)
@@ -641,7 +642,7 @@ if(BUILD_TESTING)
     endif()
     target_compile_features(ro_shops_inv_test PRIVATE cxx_std_20)
     add_test(NAME ro_shops_inv_test COMMAND ro_shops_inv_test)
-    add_executable(ro_social_test tests/social_test.cpp src/windows/social_data.cpp)
+    add_executable(ro_social_test tests/social_test.cpp src/windows/social_data.cpp src/windows/item_tooltip.cpp)
     target_link_libraries(ro_social_test PRIVATE ro_core)
     if(MSVC)
         target_compile_options(ro_social_test PRIVATE /utf-8)
@@ -771,7 +772,7 @@ if(BUILD_TESTING)
     target_compile_features(ro_entity_fx_test PRIVATE cxx_std_20)
     add_test(NAME ro_entity_fx_test COMMAND ro_entity_fx_test)
     # Pet talk, server clock, character list pages (final-polish).
-    add_executable(ro_final_polish_test tests/final_polish_test.cpp src/windows/pet_talk.cpp src/net/server_clock.cpp src/windows/social_data.cpp)
+    add_executable(ro_final_polish_test tests/final_polish_test.cpp src/windows/pet_talk.cpp src/net/server_clock.cpp src/windows/social_data.cpp src/windows/item_tooltip.cpp)
     target_link_libraries(ro_final_polish_test PRIVATE ro_core)
     if(MSVC)
         target_compile_options(ro_final_polish_test PRIVATE /utf-8)
@@ -799,7 +800,7 @@ if(BUILD_TESTING)
     target_compile_features(ro_gps_test PRIVATE cxx_std_20)
     add_test(NAME ro_gps_test COMMAND ro_gps_test)
     # world-map-monsters: the world map's monster summary and suggested level (map_monsters.hpp).
-    add_executable(ro_map_monsters_test tests/map_monsters_test.cpp src/windows/map_monsters.cpp src/windows/world_info_db.cpp src/locale/map_titles.cpp
+    add_executable(ro_map_monsters_test tests/map_monsters_test.cpp src/windows/map_monsters.cpp src/windows/mob_drops.cpp src/windows/world_info_db.cpp src/locale/map_titles.cpp
                    src/locale/message_texts.cpp)
     target_include_directories(ro_map_monsters_test PRIVATE src)
     target_link_libraries(ro_map_monsters_test PRIVATE ro_core)
@@ -808,6 +809,14 @@ if(BUILD_TESTING)
     endif()
     target_compile_features(ro_map_monsters_test PRIVATE cxx_std_20)
     add_test(NAME ro_map_monsters_test COMMAND ro_map_monsters_test)
+    # What the monsters drop, where an item is found, the level penalty (mob_drops.hpp).
+    add_executable(ro_mob_drops_test tests/mob_drops_test.cpp src/windows/mob_drops.cpp)
+    target_include_directories(ro_mob_drops_test PRIVATE src)
+    if(MSVC)
+        target_compile_options(ro_mob_drops_test PRIVATE /utf-8)
+    endif()
+    target_compile_features(ro_mob_drops_test PRIVATE cxx_std_20)
+    add_test(NAME ro_mob_drops_test COMMAND ro_mob_drops_test ${CMAKE_BINARY_DIR}/mob_drops.tsv)
     # minimap-markers: what the minimap marks and which mark is under the mouse (minimap_marks.hpp).
     add_executable(ro_minimap_marks_test tests/minimap_marks_test.cpp src/ui/minimap_marks.cpp src/windows/world_info_db.cpp src/locale/map_titles.cpp
                    src/locale/message_texts.cpp)

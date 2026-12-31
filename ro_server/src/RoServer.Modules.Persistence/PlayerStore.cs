@@ -235,6 +235,10 @@ public sealed class PlayerStore(Db db, CharStore chars) : IPlayerStore
 
     private SemaphoreSlim Gate(int charId) => _saving.GetOrAdd(charId, _ => new SemaphoreSlim(1, 1));
 
+    /// <summary>A newer state of the character is in the database (under its gate).</summary>
+    private bool Covered(SaveSnapshot s) =>
+        s.Outdated || (_written.TryGetValue(s.Character.CharId, out var last) && last > s.Sequence);
+
     /// <summary>Per character: one save in flight, the newest waiting snapshot behind it (review C2).</summary>
     private sealed class SaveQueue
     {
@@ -321,7 +325,7 @@ public sealed class PlayerStore(Db db, CharStore chars) : IPlayerStore
         var before = s.ResolveIds();
         try
         {
-            if (_written.TryGetValue(s.Character.CharId, out var last) && last > s.Sequence) return; // a newer state is in the database
+            if (Covered(s)) return;
             await using var c = await db.OpenAsync();
             await using var tx = await c.BeginTransactionAsync();
             var afterCommit = new List<Action>();
@@ -355,7 +359,7 @@ public sealed class PlayerStore(Db db, CharStore chars) : IPlayerStore
             await using var tx = await c.BeginTransactionAsync();
             var afterCommit = new List<Action>();
             // never go back in time (as WriteOneAsync): a snapshot older than the one in the database is covered by it
-            var written = snaps.Where(s => !(_written.TryGetValue(s.Character.CharId, out var last) && last > s.Sequence)).ToList();
+            var written = snaps.Where(s => !Covered(s)).ToList();
             foreach (var s in written) await WriteAsync(c, tx, s, afterCommit);
             if (extra is not null) await extra(c, tx);
             Faults.ThrowIfArmed();

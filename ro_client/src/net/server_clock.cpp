@@ -8,6 +8,7 @@ void ServerClock::pong(std::uint32_t server_time, double local_ms) {
     base_server_ = double(server_time) + ping_ms_ / 2; // MapEngine.js onPong
     base_local_ = local_ms;
     known_ = true;
+    if (answered_ < asked_) ++answered_;
 }
 
 double ServerClock::now(double local_ms) const {

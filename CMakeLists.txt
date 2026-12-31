@@ -100,14 +100,16 @@ endif()
 # section 2) and left out when they are not there. tools/release/tidy_dist.py has the same list.
 install(FILES protocol/packet_lengths_20260219.txt DESTINATION data/tables)
 foreach(table appearance_db.json twro_text.tsv ui_partials.tsv quest_db.tsv world_info.tsv shop_enchant_db.tsv map_npcs.tsv
-              server_cells.tsv hat_effect_db.tsv item_delay_db.tsv mob_element_db.tsv pet_db.tsv agent_catalog.tsv)
+              server_cells.tsv hat_effect_db.tsv item_delay_db.tsv mob_element_db.tsv pet_db.tsv agent_catalog.tsv
+              mob_drops.tsv)
     install(FILES "${CMAKE_BINARY_DIR}/${table}" DESTINATION data/tables OPTIONAL)
 endforeach()
 # What makes these tables, with its manual (docs/1-guide/110-dist-layout.md section 4). The same folders below tools/ as
 # here, because the scripts find each other by them. No Python beside them: they need nothing but Python itself.
 install(FILES tools/datagen/build_tables.py tools/datagen/lub_json.py tools/datagen/audit_mechanics.py
               tools/datagen/build_agent_catalog.py tools/datagen/build_appearance.py tools/datagen/build_hat_effects.py
-              tools/datagen/build_item_delays.py tools/datagen/build_map_npcs.py tools/datagen/build_mob_elements.py
+              tools/datagen/build_item_delays.py tools/datagen/build_map_npcs.py tools/datagen/build_mob_drops.py
+              tools/datagen/build_mob_elements.py
               tools/datagen/build_pet_db.py tools/datagen/build_quest_db.py tools/datagen/own_quests.tsv
               tools/datagen/build_server_cells.py
               tools/datagen/build_shop_enchant_db.py tools/datagen/build_warper_npc.py

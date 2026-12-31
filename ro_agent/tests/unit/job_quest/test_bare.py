@@ -44,6 +44,7 @@ def test_who_is_hurt_drinks_before_the_storage_is_opened(monkeypatch: pytest.Mon
     monkeypatch.setattr(bare.travel, "to_npc", lambda *args: Hold("walks to the storage"))
     monkeypatch.setattr(bare.errands, "opened", lambda s, trip, beside: there)
     step: Any = SimpleNamespace(do="talk", bare=told, npcs=())
+    settings = SimpleNamespace(config=SimpleNamespace(town_service=SimpleNamespace(auto_storage=False)))
 
     def does(hp: int, store: StorageState | None) -> Any:
         s: Any = SimpleNamespace(
@@ -52,6 +53,7 @@ def test_who_is_hurt_drinks_before_the_storage_is_opened(monkeypatch: pytest.Mon
             frame=SimpleNamespace(bag=[potion], storage=store),
             memory=SimpleNamespace(town=SimpleNamespace(talk=None, undressed=[], failed=lambda kind: 0)),
             config=SimpleNamespace(town_service=SimpleNamespace(storage_npc=None)),
+            profile=SimpleNamespace(denied={}, settings=settings, sources={}, path_of=lambda *parts: ".".join(parts)),
             waiting=lambda *kinds: None,
             intent=lambda *args: "stores",
         )

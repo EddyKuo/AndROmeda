@@ -70,6 +70,8 @@ def _to_the_bank(s: Situation, name: str) -> Outcome:
     if zeny == 0:
         # Also when nobody has answered: ``money_back`` finds out how much of it is there.
         return None
+    if "act.storage.deposit" in s.profile.denied:
+        return Halt("quest_by_hand", f"{label}，但設定不准存入倉庫（deny），不會替你存；請按 Ctrl+B 自己存，再繼續")
     if bank.fails >= MAX_FAILS:
         bank.rest(s.now)
     if s.now < bank.again_ms:

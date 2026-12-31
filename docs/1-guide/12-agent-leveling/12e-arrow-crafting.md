@@ -18,7 +18,7 @@ ro-agent 會自己判斷，設定是 `items.craft_arrows`，預設開，見 [265
 
 一個材料的好處 = 做出來的箭在商店要花的錢 − 材料賣給商店的錢。
 
-箭的價格照 `rules/arrow_table.py`，收購價照 `rules/worth_table.py`（沒算高價出售技能）。配方是 `upstream/rathena/db/create_arrow_db.yml`，自己的伺服器讀的是同一份（`ro_server/src/RoServer.Core/Data/CreateArrowDb.cs`）。
+箭的價格照 `rules/tables/arrow.json`，收購價照 `rules/tables/worth.json`（沒算高價出售技能）。配方是 `upstream/rathena/db/create_arrow_db.yml`，自己的伺服器讀的是同一份（`ro_server/src/RoServer.Core/Data/CreateArrowDb.cs`）。
 
 | 箭 | 攻擊 | 商店價 |
 | --- | ---: | ---: |
@@ -58,7 +58,7 @@ ro-agent 會自己判斷，設定是 `items.craft_arrows`，預設開，見 [265
 | 剎勒空結晶 | 180 | 銀箭矢 50 | 250 | 70 |
 | 綠色寶珠 | 443 | 地靈箭矢 100 | 500 | 57 |
 
-做得出兩種箭的材料，表裡只算主要的那一種；完整配方在 `rules/arrow_table.py` 的 `CRAFTS`。
+做得出兩種箭的材料，表裡只算主要的那一種；完整配方在 `rules/tables/arrow.json` 的 `crafts`。
 
 直接賣掉比較好的：
 

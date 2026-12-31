@@ -38,6 +38,18 @@ def test_waits_longer_each_time_and_then_hands_over() -> None:
     assert waits == [5_000, 15_500, 30_500]
 
 
+def test_a_long_wait_is_not_forgotten_while_it_lasts() -> None:
+    """Review 967: what else there is to do meanwhile does not ask for this again before the wait is over."""
+    settings = profile({"safety": {"retry_times": 10, "longest_retry_sec": 1_800}, **BOW})
+    plans, now = Plans(settings), 0
+    for number in range(1, 11):
+        assert f"第 {number} 次" in plans.see(now_ms=now, **EMPTY).reason
+        until_ms = plans.planner._memory.setback.until_ms
+        assert "再試一次" in plans.see(now_ms=until_ms + 1_000, **EMPTY).reason
+        now = until_ms + 1_500
+    assert plans.see(now_ms=now, **EMPTY).halt == "no_supply"
+
+
 def test_a_kill_begins_the_count_anew() -> None:
     plans = Plans(profile({**TRIES, **BOW}))
     assert "第 1 次" in plans.see(now_ms=0, **EMPTY).reason

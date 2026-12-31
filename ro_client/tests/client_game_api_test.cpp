@@ -21,6 +21,7 @@ using Socket = int;
 #include "app/client_options.hpp"
 #include "app/plugin_session.hpp"
 
+#include <algorithm>
 #include <chrono>
 #include <cstring>
 #include <functional>
@@ -345,6 +346,70 @@ void takeover(Bench& b) {
     c.frame(), c.frame();
 }
 
+// What the server holds open for a plugin is closed with the packet that it takes for a cancel (rathena
+// clif_parse_ItemIdentify, _SelectArrow, _refineui_close, _barter_close), also when no plugin is there any more.
+void left_open(Bench& b) {
+    auto& c = b.client;
+    auto& online = *b.app.online;
+    const auto item_list = [](std::uint16_t id, std::uint32_t entry, int bytes) {
+        auto out = packet(id, 4 + std::size_t(bytes));
+        put(out, 2, std::uint32_t(out.size()), 2), put(out, 4, entry, bytes);
+        return out;
+    };
+    struct Window {
+        const char* name;
+        std::function<void()> open;
+        Bytes close;
+    };
+    const auto cancel = [](std::uint16_t id, std::size_t size) {
+        auto out = packet(id, size);
+        std::fill(out.begin() + 2, out.end(), std::uint8_t(0xff));
+        return out;
+    };
+    const Window windows[] = {
+        {"identifying", [&] { (void)online.window_data.handle(item_list(0x0177, 12, 2)); }, cancel(0x0178, 4)},
+        {"making arrows", [&] { (void)online.equip_misc.handle(item_list(0x01ad, 990, 4), 0); }, cancel(0x01ae, 6)},
+        {"refining", [&] { (void)online.mail_refine.handle(packet(0x0aa0, 2)); }, cancel(0x0aa4, 2)},
+        {"the barter shop", [&] { (void)online.shops_inv.handle(item_list(0x0b78, 984, 31)); }, cancel(0x0b12, 2)},
+    };
+    const auto stop = [&] {
+        b.seen.work = [](GamePort& game) { game.stop_automation(true); };
+        c.frame();
+        return b.server.sent();
+    };
+    const auto talk = [&] { (void)b.act(action("dialog_talk", Json(Json::Object{{"target", b.key(npc)}})), Verdict::dispatched, "talk"); };
+    for (const auto& w : windows) {
+        const std::string name = w.name;
+        talk();
+        w.open();
+        c.frame();
+        check(b.server.sent().empty(), name + ": left alone while the plugin goes on");
+        check(stop() == w.close, name + ": closed at the stop");
+        check(stop().empty(), name + ": once");
+
+        talk();
+        check(stop().empty(), name + ": nothing to close yet");
+        b.seen.controls = false, b.seen.state = "Faulted"; // the program is gone
+        c.frame();
+        w.open();
+        c.frame();
+        check(b.server.sent() == w.close, name + ": it comes behind the stop, and no plugin is left");
+        c.frame([&] { b.app.online->request_move({41, 40}, b.app.hero); });
+        c.frame();
+        check(!b.app.online->feed, name + ": the player goes on, and nothing is watched any more");
+        w.open();
+        c.frame();
+        (void)b.server.sent();
+        b.seen.controls = true, b.seen.state = "Active";
+        c.frame(), c.frame();
+        check(stop().empty(), name + ": theirs");
+        // By hand.
+        online.window_data.drop_pick(), online.equip_misc.drop_make(), online.mail_refine.refine_drop(), online.shops_inv.drop_store();
+        c.frame();
+    }
+    b.seen.log.clear();
+}
+
 // A chat line left open is not the player's hand for ever.
 void open_chat(Bench& b) {
     auto& chat = b.app.chat;
@@ -425,9 +490,12 @@ int main() {
             std::cerr << "no loopback socket\n";
             return 1;
         }
+        b.app.online->server_clock.sent(0);
         b.client.enter(50, 50);
+        check(b.app.online->server_clock.answered() == 1, "a request for the time that the server drops at a map change");
         packets(b);
         dialog(b);
+        left_open(b);
         open_chat(b);
         takeover(b);
         sessions(b);

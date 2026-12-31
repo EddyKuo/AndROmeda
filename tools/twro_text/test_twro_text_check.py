@@ -61,6 +61,18 @@ case 1: prompt("A" + .@x$); }
         shown = {"Rogue": "盜賊", "Thief": "盜賊", "Mage": "魔法師"}
         self.assertEqual(twro_text_sweep.twins(["Rogue", "Thief", "Mage", "Mage"], shown), [("盜賊", ["Rogue", "Thief"])])
 
+    def test_what_is_kept_in_a_variable_is_not_always_words(self):
+        for text in ("prontera", "bonus5 bAutoSpell,14,3*.@l,{*};", "5); bonus bMatkRate,(.@l>1?12"):
+            self.assertTrue(twro_text_sweep.is_code(text, {"prontera"}), text)
+        for text in ("Prontera", "Go to prontera", "A bonus bag for you"):
+            self.assertFalse(twro_text_sweep.is_code(text, {"prontera"}), text)
+
+    def test_the_kinds_of_the_rows_with_chinese(self):
+        with tempfile.TemporaryDirectory() as folder:
+            table = Path(folder, "a.tsv")
+            table.write_text("talk\tIt fell.\t淪陷了。\nsay\tZzz\tZzz\nmenu\tYes\t\n", encoding="utf-8")
+            self.assertEqual(twro_text_sweep.rows_with_chinese(str(table)), {"It fell.": {"talk"}})
+
 
 if __name__ == "__main__":
     unittest.main()

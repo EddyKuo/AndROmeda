@@ -37,6 +37,7 @@
 | `party.jpg` | 隊伍 |
 | `navigation.jpg` | 導航 |
 | `world_map.jpg` | 世界地圖 |
+| `map_drops.jpg` | 反查藍色藥草在哪裡掉，大地圖標成橘色 |
 | `minimap.jpg` | 小地圖的 NPC 和傳點 |
 | `minimap_boss.jpg` | 小地圖的 MVP |
 | `command_menu.jpg` | 指令視窗 |

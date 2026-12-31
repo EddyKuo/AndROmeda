@@ -720,7 +720,7 @@ def test_a_check_that_takes_long_says_so_and_how_far_it_is(place: Place, monkeyp
 def test_a_second_plan_from_the_same_template(place: Place) -> None:
     ready(place)
     # Play, "new" 新手練功 (after the one we have), a name that is taken, one that cannot be, a good one.
-    rows = ("1", "9", "新手練功", "a/b", "小號 1", "小艾二", "", "", "0", "0")
+    rows = ("1", "10", "新手練功", "a/b", "小號 1", "小艾二", "", "", "0", "0")
     talk = Answers(*rows)
     assert place.start(talk) == 0
     assert _load(place, "小號 1").character.name == "小艾二"

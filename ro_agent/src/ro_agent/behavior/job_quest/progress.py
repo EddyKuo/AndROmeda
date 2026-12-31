@@ -2,7 +2,6 @@
 
 from __future__ import annotations
 
-from ro_agent.behavior import wishes
 from ro_agent.behavior.once import once_a_look
 from ro_agent.behavior.situation import Situation
 from ro_agent.behavior.town import next_job
@@ -380,10 +379,11 @@ def materials(s: Situation) -> frozenset[int]:
     return frozenset(item.item for item in found[1].items if not item.quest) if found is not None else frozenset()
 
 
-def needed_later(s: Situation) -> frozenset[int]:
-    """What the quests of the jobs still to come may ask for, and what the gear list has us make things of. Which set it
-    will be is known only once one has begun."""
-    return frozenset(many_later(s)) | wishes.reserve(s).keys()
+def asked_for(s: Situation, item_id: int) -> int:
+    """How many of it the quest that we are at takes, over all of its steps. Seen live: a hunter bought the red potion
+    for his lesson, drank it with the change back to the usual settings, and went to the shop for another, 13 times."""
+    steps = s.quest.steps if s.quest is not None else ()
+    return sum(item.count for step in steps for item in step.items if item.item == item_id and not item.quest)
 
 
 # It reads only the frame and the settings.

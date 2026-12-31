@@ -29,6 +29,7 @@
 | `tree_lines_case.py` | 技能樹的前置技能連線與滑鼠停留時的顯示 |
 | `scrollbar_case.py` | 背包、技能視窗、NPC 商店的捲軸拖曳和按軌道翻頁 |
 | `item_tooltip_case.py` | 背包和裝備視窗的物品提示，以及說明裡的 `<NAVI>` 連結 |
+| `item_names_case.py` | 物品上的玩家名字：藥水、打造的武器、婚戒刻字 |
 | `command_menu_case.py` | 指令按鈕的選單、把指令填進聊天框、拖動快捷列 |
 | `ui_live_checks_case.py` | 表情、丟棄、倉庫、手推車、信件、組隊小視窗、裝備切換、製作、捕捉寵物、滾輪等視窗的連線檢查。數量框開著時物品被換掉就不能送出 |
 | `login_control_case.py` | 登入和選角畫面能用控制介面操作，生命體列在單位清單裡，成就日期正確 |

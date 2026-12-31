@@ -18,7 +18,7 @@ from ro_agent.behavior.town import departure
 from ro_agent.behavior.town.places import Place
 from ro_agent.behavior.town.state import place_of
 from ro_agent.engine.types import NO_WAY, ActionKind, Cell, Intent, Priority, SourceRef
-from ro_agent.rules import pits
+from ro_agent.rules import pits, room_table
 from ro_agent.rules.blasts import FULL_SIGHT
 from ro_agent.rules.geometry import beyond, in_polygon, line, square_distance, towards
 from ro_agent.rules.one_a_blow import ONE_A_BLOW
@@ -53,6 +53,10 @@ UNSURE_MS = 2_000
 NEARER_MS = 8_000
 # Without a round: how far each walk goes, the farthest first, and how many places are kept in mind.
 ROAM_CELLS = (32, 20, 10)
+# A part of the map so wide has been looked at when we were in it: from its middle all of it is in sight.
+PART_CELLS = 16
+# When the game finds no way to a cell, it is not asked for the others in a corner so wide from here again.
+CORNER_CELLS = 8
 ROAMED = 24
 
 
@@ -485,7 +489,10 @@ def patrol(s: Situation) -> Outcome:
     if memory.landed:
         memory.landed = False
         here = s.me.cell
-        memory.index = min(range(len(points)), key=lambda i: (square_distance(here, points[i]), i))
+        memory.index = min(
+            range(len(points)),
+            key=lambda i: (room_table.apart(s.here, here, points[i]), square_distance(here, points[i]), i),
+        )
     unreachable = 0
     # A portal in the way is gone round if another point can be had, else risked: a corridor may have no other way.
     for turn in range(2 * len(points)):
@@ -496,6 +503,9 @@ def patrol(s: Situation) -> Outcome:
             memory.failures, town.arrived = 0, None
         elif (closed := s.memory.why_suspended(f"way:{place}")) is not None:
             s.skip(f"路點 {number + 1}", f"走不到：{closed}", source)
+            unreachable += turn < len(points)
+        elif room_table.apart(s.here, s.me.cell, goal):
+            s.skip(f"路點 {number + 1}", "在別的房間，沒有路過去", source)
             unreachable += turn < len(points)
         elif (outside := outside_area(goal, s.profile, s.me.map)) is not None and outside.name != "avoid_zones":
             # The next frame would call every monster there out of bounds.
@@ -545,18 +555,18 @@ def _open_ground(s: Situation, me: Cell) -> bool:
 
 
 def _roam(s: Situation, source: SourceRef | None) -> Outcome:
-    """Only the map is written: always on to where we have not been. What is no ground the game refuses at once."""
+    """Only the map is written: always on to where we have not been, and where there is no such place around us back the
+    way we came. What is no ground the game refuses at once."""
     me, memory = s.me.cell, s.memory.patrol
     if me is None:
         return Hold("自己的位置未知，先不移動")
+    memory.looked.add(_part(me))
     refused = memory.roam is not None and s.memory.why_suspended(f"cell:{memory.roam[0]}:{memory.roam[1]}") is not None
     if memory.roam is None or near(me, memory.roam, 2) or refused or memory.shrink or _crosses(s, memory.roam):
-        if memory.roam is not None:
-            if refused or memory.shrink:
-                memory.walls = [*memory.walls, memory.roam][-2 * ROAMED :]
-            else:
-                memory.roamed = [*memory.roamed, me][-ROAMED:]
-        memory.roam = _new_ground(s, me, memory.roamed or [me])
+        if memory.roam is not None and (refused or memory.shrink):
+            memory.walls = [*memory.walls, memory.roam][-2 * ROAMED :]
+            memory.no_way.add((_part(me, CORNER_CELLS), _part(memory.roam, CORNER_CELLS)))
+        memory.roam = _next_ground(s, me)
         # Another way is tried, not a shorter step on the same one.
         memory.shrink = memory.failures = 0
         if memory.roam is None:
@@ -570,10 +580,33 @@ def _roam(s: Situation, source: SourceRef | None) -> Outcome:
     return _walk_on(s, goal, f"巡邏到 {text(goal)}", reason, source)
 
 
-def _new_ground(s: Situation, me: Cell, been: Sequence[Cell]) -> Cell | None:
-    """The cell farthest from where we have been, of those around us that may be walked to."""
+def _part(cell: Cell, wide: int = PART_CELLS) -> Cell:
+    return cell[0] // wide, cell[1] // wide
+
+
+def _next_ground(s: Situation, me: Cell) -> Cell | None:
+    """Seen live: 340 seconds up and down one long corridor. Of the cells around us the one farthest from where we had
+    been was always at its other end, and the way on was behind us."""
+    memory = s.memory.patrol
+    if (cell := _new_ground(s, me, memory.roamed or [me], new=True)) is not None:
+        if not memory.roamed or not near(me, memory.roamed[-1], 2):
+            memory.roamed.append(me)
+        return cell
+    while memory.roamed:
+        back = memory.roamed.pop()
+        if not near(me, back, 2) and back not in memory.walls and not is_barred(s, back):
+            return back
+    # All that we could get to has been looked at: once more from here.
+    memory.looked = {_part(me)}
+    return _new_ground(s, me, [me])
+
+
+def _new_ground(s: Situation, me: Cell, been: Sequence[Cell], new: bool = False) -> Cell | None:
+    """The cell farthest from where we have been, of those around us that may be walked to. ``new``: only where we have
+    not looked yet."""
     # Near a place that could not be walked to there is hardly ground either.
-    walls = s.memory.patrol.walls
+    walls, looked, no_way = s.memory.patrol.walls, s.memory.patrol.looked, s.memory.patrol.no_way
+    here = _part(me, CORNER_CELLS)
     for portals, wary, far in [(p, w, far) for p in (True, False) for w in (True, False) for far in ROAM_CELLS]:
         cells = [
             cell
@@ -582,6 +615,7 @@ def _new_ground(s: Situation, me: Cell, been: Sequence[Cell]) -> Cell | None:
             if max(abs(dx), abs(dy)) == 1
             and min(cell := (me[0] + int(dx * far), me[1] + int(dy * far))) > 0
             and s.memory.why_suspended(f"cell:{cell[0]}:{cell[1]}") is None
+            and not (new and (_part(cell) in looked or (here, _part(cell, CORNER_CELLS)) in no_way))
             and not (wary and any(square_distance(cell, wall) <= far // 2 for wall in walls))
             and not _on_portal(s, cell)
             and not is_barred(s, cell)

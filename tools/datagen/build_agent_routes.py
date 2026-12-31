@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Builds ro_agent/presets/routes.json: for each job and style where to train at which level. ro-agent's setting
-``route: 自動`` follows it (docs/2-dev/26-agent/265).
+``route: 自動`` follows it (docs/2-dev/26-agent/265). And of the ways between the maps, in
+ro_agent/src/ro_agent/rules/tables: one_way.json, from where one cannot walk home, and wide_portals.json.
 
   python tools/datagen/build_agent_routes.py --rathena upstream/rathena --tables dist/data/tables
   python tools/datagen/build_agent_routes.py --rathena upstream/rathena --tables dist/data/tables --check
@@ -9,12 +10,14 @@ Source: ro_agent/routes/*.yaml, written by hand with the help of rank_hunting_sp
 checked here against what the server has (rAthena, read as data at build time), and completed from it:
 
 * what lives on a map (npc files): what is hunted must live there, and every MVP and mini boss must be named.
-* map_cache.dat, ro_server's warper_tw.txt and the gates behind his maps (ro_agent gates.py): points to walk round, on ground that can be walked to from where the
-  free warper sets one down. That must be half of the map or more, but for the place of a boss.
+* map_cache.dat, ro_server's warper_tw.txt and the gates behind his maps (ro_agent gates.py): points to walk round, on
+  ground that can be walked to from where the free warper sets one down. That must be half of the map or more, but for
+  the place of a boss.
 * presets/towns.json: the town must sell the potions and at least one kind of the ammunition.
 * attr_fix.yml: a step whose first ammunition is the silver arrow gets the arrow that kills what lives there
   fastest.
 * agent_catalog.tsv, skill_tree.yml, mmo.hpp: names and numbers.
+* world_info.tsv: which portal leads where, for one_way.json.
 
 Each MVP of routes/bosses.yaml that has a script (presets/encounters) becomes a route of one step, for every job.
 
@@ -30,7 +33,6 @@ import json
 import re
 import struct
 import sys
-import textwrap
 import zlib
 from collections import deque
 from pathlib import Path
@@ -38,6 +40,7 @@ from typing import Any
 
 import yaml
 from agent_stamps import finish, watch
+from agent_tables import TABLES, table
 from build_agent_builds import DOUBLES, jobs_of
 from rank_hunting_spots import WALKABLE, World, is_boss
 
@@ -48,8 +51,8 @@ from ro_agent.rules.gates import GATES  # noqa: E402
 AGENT = ROOT / "ro_agent"
 SOURCE, PRESETS = AGENT / "routes", AGENT / "presets"
 OUT = PRESETS / "routes.json"
-FAR = AGENT / "src" / "ro_agent" / "rules" / "one_way_table.py"
-WIDE = AGENT / "src" / "ro_agent" / "rules" / "wide_portals_table.py"
+FAR = TABLES / "one_way.json"
+WIDE = TABLES / "wide_portals.json"
 HOME = "prontera"
 # So many portals to it can be walked: Payon and Orc Dungeon are seven away, Juno ten.
 LONG = 8
@@ -142,16 +145,10 @@ def warps_of(rathena: Path) -> dict[str, list[tuple[int, int, int, int]]]:
     ):
         for line in path.read_text(encoding="utf-8", errors="replace").splitlines():
             cells = line.split("\t")
-            if (
-                line.startswith("//")
-                or len(cells) < 4
-                or cells[1].strip() not in ("warp", "warp2")
-            ):
+            if line.startswith("//") or len(cells) < 4 or cells[1].strip() not in ("warp", "warp2"):
                 continue
             place, span = cells[0].split(","), cells[3].split(",")
-            found.setdefault(place[0], []).append(
-                (int(place[1]), int(place[2]), int(span[0]), int(span[1]))
-            )
+            found.setdefault(place[0], []).append((int(place[1]), int(place[2]), int(span[0]), int(span[1])))
     return found
 
 
@@ -181,15 +178,11 @@ class Ground:
             flags=re.DOTALL,
         ):
             maps, xs, ys = ([v.strip(' "') for v in part.split(",")] for part in block)
-            self.landing |= {
-                m: (int(x), int(y)) for m, x, y in zip(maps, xs, ys, strict=True)
-            }
+            self.landing |= {m: (int(x), int(y)) for m, x, y in zip(maps, xs, ys, strict=True)}
         self.landing |= {name: gate.lands for name, gate in GATES.items()} | BORN
 
     @functools.lru_cache(maxsize=1)  # noqa: B019 - one for the whole run
-    def part(
-        self, name: str, start: tuple[int, int] | None = None
-    ) -> tuple[bytes, int]:
+    def part(self, name: str, start: tuple[int, int] | None = None) -> tuple[bytes, int]:
         """1 for each cell that one can walk to from where the warper sets one down (or from ``start``), and that part
         in percent of all ground. Links cut some maps into parts."""
         width, _, packed = self.packed[name]
@@ -204,59 +197,40 @@ class Ground:
             x = at % width
             for step in (-1, 1, -width, width):
                 to = at + step
-                if (
-                    (step == -1 and x == 0)
-                    or (step == 1 and x == width - 1)
-                    or not 0 <= to < len(cells)
-                ):
+                if (step == -1 and x == 0) or (step == 1 and x == width - 1) or not 0 <= to < len(cells):
                     continue
                 if not reached[to] and cells[to] in WALKABLE:
                     reached[to] = 1
                     todo.append(to)
-        return bytes(reached), 100 * sum(reached) // max(
-            1, len(cells) - len(cells.translate(None, WALKABLE))
-        )
+        return bytes(reached), 100 * sum(reached) // max(1, len(cells) - len(cells.translate(None, WALKABLE)))
 
-    def points(
-        self, name: str, start: tuple[int, int] | None = None
-    ) -> list[list[int]]:
+    def points(self, name: str, start: tuple[int, int] | None = None) -> list[list[int]]:
         width, height, _ = self.packed[name]
         start, (reached, _) = start or self.landing[name], self.part(name, start)
         found = []
         warps = self.warps.get(name, [])
 
         def carried_off(x: int, y: int) -> bool:
-            return any(
-                abs(x - wx) <= sx + WARP_CELLS and abs(y - wy) <= sy + WARP_CELLS
-                for wx, wy, sx, sy in warps
-            )
+            return any(abs(x - wx) <= sx + WARP_CELLS and abs(y - wy) <= sy + WARP_CELLS for wx, wy, sx, sy in warps)
 
         half = APART // 2
         for cy in range(half, height, APART):
             for cx in range(half, width, APART):
                 best = None
                 for y in range(max(2, cy - half + 5), min(height - 2, cy + half - 5)):
-                    for x in range(
-                        max(2, cx - half + 5), min(width - 2, cx + half - 5)
-                    ):
+                    for x in range(max(2, cx - half + 5), min(width - 2, cx + half - 5)):
                         if reached[y * width + x] and all(
-                            reached[(y + dy) * width + x + dx]
-                            for dx in (-2, 0, 2)
-                            for dy in (-2, 0, 2)
+                            reached[(y + dy) * width + x + dx] for dx in (-2, 0, 2) for dy in (-2, 0, 2)
                         ):
                             off = (x - cx) ** 2 + (y - cy) ** 2
-                            if (best is None or off < best[0]) and not carried_off(
-                                x, y
-                            ):
+                            if (best is None or off < best[0]) and not carried_off(x, y):
                                 best = off, x, y
                 if best is not None:
                     found.append((best[1], best[2]))
         # From where the warper sets one down always on to the nearest that is left.
         order, here = [], start
         while found:
-            here = min(
-                found, key=lambda p: ((p[0] - here[0]) ** 2 + (p[1] - here[1]) ** 2, p)
-            )
+            here = min(found, key=lambda p: ((p[0] - here[0]) ** 2 + (p[1] - here[1]) ** 2, p))
             found.remove(here)
             order.append(list(here))
         return order or [list(start)]
@@ -268,9 +242,7 @@ class Tables:
         self.jobs = jobs_of(rathena)
         self.names: dict[tuple[str, str], str] = {}
         self.items: dict[str, list[tuple[int, int]]] = {}
-        for line in (
-            (tables / "agent_catalog.tsv").read_text(encoding="utf-8").splitlines()
-        ):
+        for line in (tables / "agent_catalog.tsv").read_text(encoding="utf-8").splitlines():
             c = line.split("\t")
             if len(c) > 2 and c[0] == "map":
                 self.names["map", c[1]] = c[2].strip()
@@ -281,20 +253,12 @@ class Tables:
                 for name in {c[2], c[3].strip()} - {""}:
                     self.items.setdefault(name, []).append((int(c[1]), int(c[5] or 0)))
         # What no plan ever hunts: eggs, plants.
-        never = yaml.safe_load(
-            (PRESETS / "control" / "monsters.yaml").read_text(encoding="utf-8")
-        )["ignore_list"]
-        self.never = {
-            number
-            for (kind, number), name in self.names.items()
-            if kind == "mob" and name in never
-        }
+        never = yaml.safe_load((PRESETS / "control" / "monsters.yaml").read_text(encoding="utf-8"))["ignore_list"]
+        self.never = {number for (kind, number), name in self.names.items() if kind == "mob" and name in never}
         self.towns = json.loads((PRESETS / "towns.json").read_text(encoding="utf-8"))
         self.styles = {
             job: {style[1] for style in row["styles"]}
-            for row in json.loads(
-                (PRESETS / "builds.json").read_text(encoding="utf-8")
-            )["jobs"]
+            for row in json.loads((PRESETS / "builds.json").read_text(encoding="utf-8"))["jobs"]
             for job in row["ids"]
         }
 
@@ -362,19 +326,13 @@ def best_ammo(
         total = 0.0
         for name in hunt:
             mob = world.mobs[world.names[name]]
-            total += (
-                here[world.names[name]][0]
-                * mob["Hp"]
-                / hits(ammo, mob)
-            )
+            total += here[world.names[name]][0] * mob["Hp"] / hits(ammo, mob)
         return total
 
     return min((ammo for ammo in kinds if ammo in prices), key=time, default=None)
 
 
-def build_step(
-    tables: Tables, step: dict[str, Any], wrong: list[str], *, boss_place: bool = False
-) -> dict[str, Any]:
+def build_step(tables: Tables, step: dict[str, Any], wrong: list[str], *, boss_place: bool = False) -> dict[str, Any]:
     world, place = tables.world, step["map"]
     here = world.spawns.get(place, {})
     if place not in tables.ground.landing or place not in world.by_warper | BORN.keys():
@@ -382,14 +340,8 @@ def build_step(
         return {}
     if step["levels"][0] < world.least_level(place):
         wrong.append(f"one gets in there only from Base {world.least_level(place)} on")
-    if (
-        not boss_place
-        and place not in BORN
-        and (share := tables.ground.part(place)[1]) < LEAST_GROUND
-    ):
-        wrong.append(
-            f"only {share} % of the map can be walked to from where the warper sets one down"
-        )
+    if not boss_place and place not in BORN and (share := tables.ground.part(place)[1]) < LEAST_GROUND:
+        wrong.append(f"only {share} % of the map can be walked to from where the warper sets one down")
     hunt, avoid = step["hunt"], step.get("avoid") or []
     for mob in [*hunt, *avoid]:
         if world.names.get(mob) not in here:
@@ -399,40 +351,24 @@ def build_step(
         wrong.append("nothing to hunt")
     if wrong:
         return {}
-    bosses = [
-        i
-        for i in here
-        if is_boss(world.mobs[i]) and world.mobs[i]["AegisName"] not in hunt
-    ]
+    bosses = [i for i in here if is_boss(world.mobs[i]) and world.mobs[i]["AegisName"] not in hunt]
     for boss in bosses:
         if world.mobs[boss]["AegisName"] not in avoid:
-            wrong.append(
-                f"boss {world.mobs[boss]['AegisName']} is neither in hunt nor in avoid"
-            )
+            wrong.append(f"boss {world.mobs[boss]['AegisName']} is neither in hunt nor in avoid")
     town = tables.towns.get(step["home"])
     if town is None:
         wrong.append(f"{step['home']} is no town of towns.json")
         return {}
-    prices = {
-        int(item): price
-        for shop in town["shops"].values()
-        for item, price in shop.items()
-    }
+    prices = {int(item): price for shop in town["shops"].values() for item, price in shop.items()}
     goods: dict[str, list[list[Any]]] = {}
     for kind in ("ammo", "potions"):
         goods[kind] = []
         for label in step.get(kind) or []:
             name, _, number = label.partition(" #")
-            known = [
-                row for row in tables.items.get(name, []) if number in ("", str(row[0]))
-            ]
+            known = [row for row in tables.items.get(name, []) if number in ("", str(row[0]))]
             sold = [(item, weight) for item, weight in known if item in prices]
             if not sold:
-                wrong.append(
-                    f"{label}: {step['home']} does not sell it"
-                    if known
-                    else f"no such item: {label}"
-                )
+                wrong.append(f"{label}: {step['home']} does not sell it" if known else f"no such item: {label}")
                 continue
             item, weight = sold[0]
             by_level = KINDS.get(label, {}) if kind == "ammo" else {}
@@ -448,9 +384,7 @@ def build_step(
         "map_name": tables.names.get(("map", place)) or place,
         "home": step["home"],
         "hunt": [tables.monster(mob) for mob in hunt],
-        "avoid": [
-            tables.monster(mob) for mob in avoid if world.names[mob] not in bosses
-        ],
+        "avoid": [tables.monster(mob) for mob in avoid if world.names[mob] not in bosses],
         "bosses": bosses,
         **goods,
         "waypoints": tables.ground.points(place),
@@ -459,26 +393,18 @@ def build_step(
     }
 
 
-def build_boss(
-    tables: Tables, boss: dict[str, Any], jobs: list[int], wrong: list[str]
-) -> dict[str, Any]:
+def build_boss(tables: Tables, boss: dict[str, Any], jobs: list[int], wrong: list[str]) -> dict[str, Any]:
     """Whoever asks for it by name goes there from the level on that it takes with a party."""
     world = tables.world
     for member in boss["party"]["members"]:
-        wrong += [
-            f"no such job: {job}" for job in member["jobs"] if job not in tables.jobs
-        ]
+        wrong += [f"no such job: {job}" for job in member["jobs"] if job not in tables.jobs]
     others = [
         world.mobs[mob]["AegisName"]
         for mob in world.spawns.get(boss["map"], {})
         if is_boss(world.mobs[mob]) and world.mobs[mob]["AegisName"] != boss["mob"]
     ]
     solo = boss["solo"]
-    alone = (
-        f"一個人打建議 {solo['level']} 級以上（{solo['style']}）。"
-        if solo
-        else "不建議一個人打。"
-    )
+    alone = f"一個人打建議 {solo['level']} 級以上（{solo['style']}）。" if solo else "不建議一個人打。"
     step = {
         "levels": [boss["party"]["level"], TOP_LEVEL],
         "map": boss["map"],
@@ -489,13 +415,8 @@ def build_boss(
     }
     if not (PRESETS / boss["encounter"]).is_file():
         wrong.append(f"no file {boss['encounter']}")
-    built = build_step(tables, step, wrong, boss_place=True) | {
-        "encounter": boss["encounter"]
-    }
-    built["party"] = [
-        f"{MEMBERS[member['role']]}：{member['why']}"
-        for member in boss["party"]["members"]
-    ]
+    built = build_step(tables, step, wrong, boss_place=True) | {"encounter": boss["encounter"]}
+    built["party"] = [f"{MEMBERS[member['role']]}：{member['why']}" for member in boss["party"]["members"]]
     row = {
         "key": boss["mob"].lower(),
         "name": boss["name"],
@@ -534,32 +455,24 @@ def build(rathena: Path, tables_dir: Path) -> tuple[str, list[str]]:
                 steps.append(build_step(tables, step, bad))
                 mine += [f"{low}-{high} {step['map']}: {text}" for text in bad]
             wrong += [f"{who}: {text}" for text in mine]
-            rows.append(
-                {k: route[k] for k in ("key", "name", "mode")}
-                | {"jobs": jobs, "styles": route["styles"]}
-            )
+            rows.append({k: route[k] for k in ("key", "name", "mode")} | {"jobs": jobs, "styles": route["styles"]})
             rows[-1] |= {"script": route["script"], "steps": steps}
     everybody = sorted({job for row in rows for job in row["jobs"]})
     for boss in yaml.safe_load((SOURCE / BOSSES).read_text(encoding="utf-8"))["bosses"]:
         if boss["encounter"]:
-            mine = (
-                ["key or name twice"]
-                if {boss["mob"].lower(), boss["name"]} & seen
-                else []
-            )
+            mine = ["key or name twice"] if {boss["mob"].lower(), boss["name"]} & seen else []
             rows.append(build_boss(tables, boss, everybody, mine))
             wrong += [f"{BOSSES} {boss['mob']}: {text}" for text in mine]
     if wrong:
         return "", wrong
-    lines = ",\n".join(
-        json.dumps(row, ensure_ascii=False, separators=(",", ":")) for row in rows
-    )
+    lines = ",\n".join(json.dumps(row, ensure_ascii=False, separators=(",", ":")) for row in rows)
     return '{"routes":[\n' + lines + "\n]}\n", []
 
 
 def one_way(tables: Path) -> str:
     """The maps one gets to and has no free way home from: only links that are walked count (world_info.tsv, type 200),
-    between the parts of a map that they lead to. Of them those from where the ground of the castaways can be reached."""
+    between the parts of a map that they lead to. Of them those from where the ground of the castaways can be reached.
+    The maps with a long walk home, and all links."""
     links: dict[str, list[tuple[str, int, int]]] = {}
     maps = set()
     for line in (tables / "world_info.tsv").read_text(encoding="utf-8").splitlines():
@@ -593,123 +506,33 @@ def one_way(tables: Path) -> str:
     from_here = {name: reaches(name) for name in maps}
     none = sorted(name for name, there in from_here.items() if HOME not in there)
     near = sorted(name for name in none if ground in from_here[name])
-    long = sorted(
-        name for name, there in from_here.items() if there.get(HOME, 0) > LONG
-    )
+    long = sorted(name for name, there in from_here.items() if there.get(HOME, 0) > LONG)
 
-    ways = [
-        f"{name.lower()}:{','.join(sorted({to.lower() for to, _, _ in out}))}"
-        for name, out in sorted(links.items())
-    ]
-
-    def table(names: list[str]) -> str:
-        return "\n".join(
-            textwrap.wrap(
-                " ".join(names),
-                112,
-                initial_indent="    ",
-                subsequent_indent="    ",
-                break_on_hyphens=False,
-                break_long_words=False,
-            )
-        )
-
-    return f'''"""Maps from where no way that is free leads to Prontera. Made by tools/datagen/build_agent_routes.py."""
-
-ONE_WAY = frozenset(
-    """
-{table(none)}
-    """.split()
-)
-# From these one can walk to where the money for the way home is earned (ro_agent/routes: castaway).
-NEAR_MOROCC = frozenset(
-    """
-{table(near)}
-    """.split()
-)
-# More than {LONG} portals away from Prontera: a quarter of an hour on foot, and more.
-LONG_WALK = frozenset(
-    """
-{table(long)}
-    """.split()
-)
-# Where the portals of each map lead to, whatever lies between them.
-PORTALS = {{
-    name: tuple(to.split(","))
-    for name, _, to in (
-        line.partition(":")
-        for line in """
-{table(ways)}
-        """.split()
-    )
-}}
-'''
+    ways = {name.lower(): sorted({to.lower() for to, _, _ in out}) for name, out in sorted(links.items())}
+    return table(__file__, {"one_way": none, "near_morocc": near, "long_walk": long, "portals": ways})
 
 
 def wide_portals(rathena: Path) -> str:
     """The portals that reach further than is seen of them, as cells that lie SEEN_CELLS apart all over each."""
 
     def along(middle: int, span: int) -> list[int]:
-        return (
-            sorted(
-                {*range(middle - span, middle + span + 1, SEEN_CELLS), middle + span}
-            )
-            if span
-            else [middle]
-        )
+        return sorted({*range(middle - span, middle + span + 1, SEEN_CELLS), middle + span}) if span else [middle]
 
-    rows = []
+    found: dict[str, list[tuple[int, int]]] = {}
     for name, warps in sorted(warps_of(rathena).items()):
         cells = {
-            (x, y)
-            for wx, wy, sx, sy in warps
-            if max(sx, sy) > SEEN_CELLS
-            for x in along(wx, sx)
-            for y in along(wy, sy)
+            (x, y) for wx, wy, sx, sy in warps if max(sx, sy) > SEEN_CELLS for x in along(wx, sx) for y in along(wy, sy)
         }
         if cells:
-            rows.append(f"{name} " + " ".join(f"{x},{y}" for x, y in sorted(cells)))
-    lines = "\n".join(
-        line
-        for row in rows
-        for line in textwrap.wrap(
-            row, 116, subsequent_indent=" ", break_on_hyphens=False
-        )
-    )
-    return f'''"""Portals wider than what is seen of them: the map, then cells all over them. Made by
-tools/datagen/build_agent_routes.py."""
-
-_CELLS = """
-{lines}
-"""
-
-
-def _read() -> dict[str, tuple[tuple[int, int], ...]]:
-    found: dict[str, list[tuple[int, int]]] = {{}}
-    name = ""
-    for line in _CELLS.strip().splitlines():
-        words = line.split()
-        if not line.startswith(" "):
-            name, *words = words
-        for word in words:
-            x, y = word.split(",")
-            found.setdefault(name.casefold(), []).append((int(x), int(y)))
-    return {{name: tuple(cells) for name, cells in found.items()}}
-
-
-WIDE_PORTALS = _read()
-'''
+            found.setdefault(name.casefold(), []).extend(sorted(cells))
+    return table(__file__, {"cells": found})
 
 
 def main() -> int:
     watch()
-    parser = argparse.ArgumentParser(
-        description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter
-    )
+    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--rathena", type=Path, required=True)
-    parser.add_argument(
-        "--tables", type=Path, required=True, help="the folder with agent_catalog.tsv"
-    )
+    parser.add_argument("--tables", type=Path, required=True, help="the folder with agent_catalog.tsv")
     parser.add_argument(
         "--check",
         action="store_true",

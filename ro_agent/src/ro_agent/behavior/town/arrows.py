@@ -10,9 +10,8 @@ from __future__ import annotations
 from collections.abc import Container, Mapping
 from dataclasses import dataclass, field
 
-from ro_agent.behavior import shafts
+from ro_agent.behavior import claims, shafts
 from ro_agent.behavior.groups import players_word
-from ro_agent.behavior.job_quest import progress
 from ro_agent.behavior.situation import Situation
 from ro_agent.behavior.town import quivers
 from ro_agent.behavior.town.state import count
@@ -58,15 +57,9 @@ def is_on(s: Situation) -> bool:
     return s.profile.settings.items.craft_arrows.enabled
 
 
-def shot(s: Situation) -> list[int]:
-    """The arrows that the settings use, what is shot first in front."""
-    ids = (id_of(s.profile.names, "item", ref) for ref in shafts.refs(s))
-    return [item_id for item_id in ids if item_id in ARROWS and item_id is not None]
-
-
 def instead(s: Situation, arrow: int) -> int:
     """How many better ones are in the bag that are shot before this one."""
-    ours = shot(s)
+    ours = shafts.arrows(s)
     if _main(ours) != arrow:
         return 0
     return sum(count(s.frame.bag, other) + quivers.held(s, other) for other in BETTER.get(arrow, ()) if other in ours)
@@ -81,12 +74,15 @@ def plan(s: Situation, supplies: Mapping[int, int], ores: Container[int]) -> Pla
     """``supplies``: of what is bought item id to how many we want to have. ``ores``: what is never sold as loot."""
     if not is_on(s) or skill(s) is None or "bag" in s.frame.unread:
         return NOTHING
-    ours, stored = shot(s), s.memory.town.stored
+    ours, stored = shafts.arrows(s), s.memory.town.stored
     main = _main(ours)
     if main is None:
         return NOTHING
     bag = {item: n for item, n in _loot(s).items() if item not in supplies}
     chest = {item: n for item, n in stored.items() if item in CRAFTS and item not in ores and item not in REFINING}
+    # Taken out for arrows it would not be used for any, and be put away again on every trip.
+    claimed = claims.of(s)
+    chest = {item: n for item, n in chest.items() if item not in claimed}
     # To each arrow that is made the one of the shops whose place it takes: for now, and for the grounds to come.
     here = {arrow: arrow for arrow in ours if ARROWS[arrow].price and supplies.get(arrow)}
     here |= {better: main for better in BETTER.get(main, ()) if better in ours and main in here}
@@ -112,13 +108,12 @@ def plan(s: Situation, supplies: Mapping[int, int], ores: Container[int]) -> Pla
 
 
 def _loot(s: Situation) -> dict[int, int]:
-    """What the server would list, and what neither the player nor a quest has other plans for."""
-    wanted = progress.keeps(s) | progress.needed_later(s)
-    found: dict[int, int] = {}
+    """What the server would list, and what nobody has other plans for."""
+    found, claimed = dict[int, int](), claims.of(s)
     for item in s.frame.bag:
-        if item.item_id in CRAFTS and item.item_id not in REFINING | wanted and _is_plain(item):
+        if item.item_id in CRAFTS and item.item_id not in REFINING and _is_plain(item):
             found[item.item_id] = found.get(item.item_id, 0) + item.amount
-    return {item: n for item, n in found.items() if not has_a_rule(s, item)}
+    return {item: n for item, n in found.items() if item not in claimed and not has_a_rule(s, item)}
 
 
 def _is_plain(item: BagItem) -> bool:

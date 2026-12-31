@@ -6,6 +6,7 @@ from __future__ import annotations
 from dataclasses import replace
 from pathlib import Path
 
+import pytest
 from course_world import CourseWorld
 from juno_world import DONATION, Juno, book, run
 from quest_world import PRESETS
@@ -70,6 +71,16 @@ async def test_what_no_storage_takes_is_told_by_name(tmp_path: Path) -> None:
     r = run(tmp_path, lambda world: world.not_stored.add(BOW))
     await r.until(lambda: any("坎普茲弓" in reason and "存不進倉庫" in reason for reason in r.reasons))
     assert r.world.has(BOW) == 1 and not r.changed()
+
+
+@pytest.mark.parametrize("word", ["deny: [存入倉庫]", "town_service: {{ auto_storage: false }}"])
+async def test_who_wants_nothing_put_into_the_storage_is_told_and_stays_dressed(tmp_path: Path, word: str) -> None:
+    """All of it went in there, and with that switched off nothing would have taken it out again."""
+    r = run(tmp_path, besides=word)
+    before = {item.item_id for item in r.world.bag if item.equipped}
+    await r.until(lambda: any("請自己把東西脫下來存好" in reason for reason in r.reasons))
+    assert before and before == {item.item_id for item in r.world.bag if item.equipped}
+    assert not {ActionKind.STORAGE_PUT, ActionKind.UNEQUIP} & {kind for kind, _ in r.world.done}
 
 
 async def test_the_clothes_of_the_academy_are_sold_for_nobody_else_takes_them(tmp_path: Path) -> None:

@@ -301,6 +301,11 @@ OrderNow ClientHands::order() const {
     return {orders.given, orders.sent, orders.casts, o.pickup_target(), o.ground_skill_pending(), orders.chase_given_up};
 }
 
+TimeNow ClientHands::server_time() const {
+    const auto& clock = app_.online->server_clock;
+    return {clock.asked(), clock.answered()};
+}
+
 NavNow ClientHands::navigation() const {
     const auto& gps = app_.game_windows.world_info.gps;
     using From = Gps::End;

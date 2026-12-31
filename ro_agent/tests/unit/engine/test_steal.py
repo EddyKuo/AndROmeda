@@ -25,6 +25,11 @@ class Thief:
         self.wins, self.now, self.tries, self.key = wins, 0, 0, FOE
         self.under_way: Ticket | None = None
 
+    def hear(self, *told: Ticket) -> None:
+        """What came of earlier tries, while nothing is asked for."""
+        self.plans.planner.see(told, self.now)
+        self.now += 1000
+
     def step(self, *events: GameEvent) -> Decision:
         told: tuple[Ticket, ...] = ()
         if self.under_way is not None:
@@ -51,6 +56,12 @@ class Thief:
         return out
 
 
+def refused(operation: str, at_ms: int) -> Ticket:
+    """A theft from the first monster that came to nothing."""
+    asked = ticket(ActionKind.CAST_UNIT, TicketState.REJECTED, operation, at_ms, skill_id=STEAL, target=FOE)
+    return replace(asked, updated_ms=at_ms + 500, reason="ServerRefused: cause 0")
+
+
 def stolen(key: str, at_ms: int) -> GameEvent:
     return GameEvent(at_ms + 1, "SkillUsed", at_ms, None, {"source": "self", "skill_id": STEAL, "target": key})
 
@@ -75,6 +86,18 @@ def test_after_three_tries_in_vain_it_is_let_be_and_the_next_is_tried_at_once() 
     thief.key = NEXT
     thief.step()
     assert thief.tries == 4
+
+
+def test_a_refusal_told_again_beside_another_is_still_one_try() -> None:
+    """Only the last one counted was known: two of them made each other new again in each frame."""
+    thief = Thief()
+    first, second = refused("c1", 0), refused("c2", 700)
+    for told in ((first,), (first, second), (first, second), (), (first, second)):
+        thief.hear(*told)
+    assert "偷了" not in reasons(thief.step()) and thief.tries == 1
+    thief.hear(first, second, refused("c3", 1400))
+    out = thief.step()
+    assert "偷了 3 次" in reasons(out) and thief.tries == 1
 
 
 def test_what_a_blow_has_stolen_by_itself_is_not_asked_for_again() -> None:

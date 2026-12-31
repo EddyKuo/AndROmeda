@@ -7,27 +7,47 @@ from dataclasses import replace
 from typing import Any
 
 import pytest
-from smithy import SCIMITAR, SWORD, goal, look, make_known, on_us, plan, round_trip, smithy, worn
+from smithy import (
+    GUARD,
+    SCIMITAR,
+    SHIELD,
+    SWORD,
+    goal,
+    look,
+    make_known,
+    on_us,
+    plan,
+    round_trip,
+    smithy,
+    take_off,
+    with_shop,
+    worn,
+)
 from town_fakes import Town
 
 from ro_agent.behavior import outfit
-from ro_agent.behavior.town import cards
+from ro_agent.behavior.situation import Situation
+from ro_agent.behavior.town import cards, gear_goals
 from ro_agent.behavior.town.state import Trip
 from ro_agent.config.denied import without
 from ro_agent.engine.types import ActionKind, BagItem
 from ro_agent.rules.card_table import CARDS, PLACES
 from ro_agent.sources import mock_town
 from ro_agent.sources.mock_smith import ELUNIUM, HYDRA_CARD, PUPA_CARD, SHIRT
-from ro_agent.sources.mock_town import TownWorld, new_item
+from ro_agent.sources.mock_town import ARROW, BOW, TownWorld, new_item
 
 ANDRE, SKELETON, PECO, SHIELD_EGG, SHOOTER = 4043, 4025, 4031, 4012, 4094
+# Of a boss; and what is enchanted into something, here STR +1.
+ABYSMAL, STRENGTH = 4140, 4700
+ROGUE = 17
 ON = {"cards": {"enabled": True}}
 
 
 @pytest.fixture(autouse=True)
 def known(monkeypatch: pytest.MonkeyPatch) -> None:
     make_known(monkeypatch)
-    for card_id, name in {ANDRE: "白蟻卡片", SKELETON: "邪骸戰士卡片", PECO: "大嘴鳥卡片"}.items():
+    names = {ANDRE: "白蟻卡片", SKELETON: "邪骸戰士卡片", PECO: "大嘴鳥卡片", SHIELD_EGG: "盜蟲卵卡片"}
+    for card_id, name in (names | {SHOOTER: "邪骸弓箭手卡片"}).items():
         monkeypatch.setitem(mock_town.NAMES, card_id, name)
         monkeypatch.setitem(mock_town.WEIGHTS, card_id, 10)
         monkeypatch.setitem(mock_town.CATEGORIES, card_id, "card")
@@ -87,7 +107,10 @@ async def test_after_a_lost_answer_no_other_card_goes_in() -> None:
 
 
 def fitted(*bag: BagItem, rule: dict[str, Any] | None = None, **me: Any) -> list[tuple[int, int]]:
-    s = look(*bag, items={"cards": {"enabled": True, **(rule or {})}}, **me)
+    return planned(look(*bag, items={"cards": {"enabled": True, **(rule or {})}}, **me))
+
+
+def planned(s: Situation) -> list[tuple[int, int]]:
     return [(one.item.item_id, one.card_id) for one in cards.plan(s, cards._in_the_bag(s))]
 
 
@@ -150,8 +173,6 @@ def test_the_player_has_the_last_word_on_a_card_of_the_list(rule: dict[str, Any]
         ({"slots": None}, []),
         ({"slots": 0}, []),
         ({"cards": (HYDRA_CARD, 0, 0, 0)}, []),
-        # What is enchanted into it lies behind the hole.
-        ({"cards": (0, 0, 0, 4_700)}, [(SCIMITAR, ANDRE)]),
         # Forged by somebody: the name lies there.
         ({"cards": (0x00FF, 0, 5, 1)}, []),
         ({"favorite": True}, []),
@@ -160,6 +181,44 @@ def test_the_player_has_the_last_word_on_a_card_of_the_list(rule: dict[str, Any]
 )
 def test_only_into_a_free_hole(more: dict[str, Any], found: list[tuple[int, int]]) -> None:
     assert fitted(worn(70, SCIMITAR, **{"slots": 1, **more}), new_item(80, ANDRE, 1)) == found
+
+
+def test_what_is_enchanted_into_it_lies_behind_the_holes() -> None:
+    assert cards.free_holes(worn(70, SCIMITAR, slots=1, cards=(0, 0, 0, STRENGTH))) == 1
+
+
+@pytest.mark.parametrize(
+    "more",
+    [{"cards": (ABYSMAL,)}, {"cards": (ANDRE, ABYSMAL)}, {"cards": (0, 0, 0, STRENGTH)}, {"grade": 1}, {"options": 2}],
+)
+def test_what_somebody_has_put_more_into_gets_no_card_of_ours(more: dict[str, Any]) -> None:
+    """966 R3-02: the hole beside the card of a boss was filled with a common one, for good."""
+    assert fitted(worn(70, SCIMITAR, slots=3, **more), new_item(80, ANDRE, 1)) == []
+
+
+def test_ours_gets_its_second_card() -> None:
+    """What we have put into it ourselves makes it nobody else's: a card of our table, of ``prefer`` or of the list."""
+    ours = worn(70, SCIMITAR, slots=2, cards=(ANDRE,))
+    assert fitted(ours, new_item(80, ANDRE, 1)) == [(SCIMITAR, ANDRE)]
+    ours, more = replace(ours, cards=(HYDRA_CARD,)), new_item(80, HYDRA_CARD, 1)
+    assert fitted(ours, more) == []
+    assert fitted(ours, more, rule={"prefer": [HYDRA_CARD]}) == [(SCIMITAR, HYDRA_CARD)]
+    goals = (goal(SCIMITAR, cards=((HYDRA_CARD, "海葵卡片"),) * 2, holes=2),)
+    assert fitted(ours, more, goals=goals) == [(SCIMITAR, HYDRA_CARD)]
+
+
+@pytest.mark.parametrize(
+    ("more", "goes_in"), [({}, True), ({"options": 2}, True), ({"grade": 1}, False), ({"cards": (ABYSMAL,)}, False)]
+)
+def test_a_piece_of_the_list_may_have_dropped_with_options(more: dict[str, Any], goes_in: bool) -> None:
+    """The crimson weapons, for Base 70, always do (rathena db/re/mob_db.yml, Group_5), and we hunt for those: options
+    make them nobody's. For a card that would not go in there is no hunt either."""
+    blade, card = worn(70, SCIMITAR, 6, slots=2, **more), (HYDRA_CARD, "海葵卡片")
+    listed = goal(SCIMITAR, cards=(card,), holes=2)
+    assert fitted(blade, new_item(80, HYDRA_CARD, 1), goals=(listed,)) == [(SCIMITAR, HYDRA_CARD)] * goes_in
+    ways = (gear_goals.Way(kind="drop", piece="海葵卡片"),)
+    s = look(blade, goals=(replace(listed, card_ways=ways),), items=ON)
+    assert [plan.goal.item for plan in gear_goals.plans(s)] == [HYDRA_CARD] * goes_in
 
 
 def test_which_card_goes_first() -> None:
@@ -181,6 +240,14 @@ def test_percent_only_pays_with_much_hp(hp: int, card: int) -> None:
     assert [one.card_id for one in cards.plan(s, cards._in_the_bag(s))] == [card]
 
 
+@pytest.mark.parametrize(("marked", "taken"), [(False, {ANDRE: 2}), (True, {})])
+def test_a_card_whose_kind_is_locked_stays_in_the_storage(marked: bool, taken: dict[int, int]) -> None:
+    """It would come to lie on the locked heap, and be put away again: on every trip."""
+    s = look(worn(70, SCIMITAR, slots=2), new_item(80, ANDRE, 1, favorite=marked), items=ON)
+    s.memory.town.stored = {ANDRE: 5}
+    assert dict(cards.from_storage(s)) == taken
+
+
 def replace_me(s: Any, **me: Any) -> Any:
     frame = replace(s.context.frame, self=replace(s.context.frame.self, **me))
     s.context = replace(s.context, frame=frame)
@@ -199,6 +266,44 @@ def test_nothing_for_what_a_shop_replaces_soon() -> None:
     s.context = replace(s.context, profile=replace(s.profile, settings=settings))
     s.known.clear()
     assert cards.plan(s, cards._in_the_bag(s)) == []
+
+
+@pytest.mark.parametrize("off", [False, True])
+@pytest.mark.parametrize(
+    ("stays", "its_card", "goes", "sold"),
+    [
+        ((SHIRT, 71), PUPA_CARD, (SCIMITAR, 70, ANDRE), SWORD),
+        # Beside an empty hand no shield is compared.
+        ((SCIMITAR, 70), ANDRE, (GUARD, 72, SHIELD_EGG), SHIELD),
+    ],
+)
+def test_with_one_thing_off_the_next_is_still_replaced_soon(
+    stays: tuple[int, int], its_card: int, goes: tuple[int, int, int], sold: int, off: bool
+) -> None:
+    """966 R3-03: as soon as the first one lay in the bag the other was no longer asked about, and got a card."""
+    on_us = worn(stays[1], stays[0], slots=1), worn(goes[1], goes[0], slots=1)
+    s = look(*on_us, new_item(80, its_card, 1), new_item(81, goes[2], 1), items=ON, shop={sold: 90_000})
+    assert planned(take_off(s, stays[0]) if off else s) == [(stays[0], its_card)]
+
+
+async def test_only_the_one_that_stays_comes_off_for_its_card() -> None:
+    """The card for the other one is still in the bag where the settings keep such things there."""
+    bag = (worn(70, SCIMITAR, slots=1), worn(71, SHIRT, slots=1), new_item(80, ANDRE, 1), new_item(81, PUPA_CARD, 1))
+    items = {"gear": {"enabled": True}, "default_excess": "keep", **ON}
+    found = with_shop(plan({"enabled": False}, **items), {SWORD: 150_000})
+    town = await Town(smithy(*bag), profile=found).begin()
+    await round_trip(town)
+    assert (on_us(town, SHIRT).cards, on_us(town, SCIMITAR).cards) == ((PUPA_CARD,), ())
+    assert [args["item_id"] for args in town.did(ActionKind.UNEQUIP)] == [SHIRT]
+
+
+def test_with_the_bow_off_he_is_still_an_archer() -> None:
+    """966 R3-03: with an empty hand a rogue was taken for one with a dagger. The bow came off for its card, which was
+    then not wanted any more, and went on again."""
+    held = replace(worn(70, BOW, slots=4), worn_in=34), new_item(79, ARROW, 500)
+    s = look(*held, new_item(80, SHOOTER, 1), items=ON, job=ROGUE)
+    s = replace_me(s, ammo_item_id=ARROW)
+    assert planned(s) == planned(take_off(s, BOW)) == [(BOW, SHOOTER)]
 
 
 def test_our_own_cards_do_not_keep_a_thing_on_for_ever() -> None:

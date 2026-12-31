@@ -54,6 +54,7 @@ struct Game : api::GamePort {
     std::map<std::string, api::Started> verdicts; // kind -> what start() says; missing: dispatched
     bool cancel_works = true;                   // false: the server has it already
     int automation_stops = 0;
+    bool closes_windows = false; // what the last stop asked for
     api::Price price{true, 100};
     std::int64_t money = 100000;
     std::vector<std::pair<std::string, std::string>> logins; // method, params as text
@@ -107,7 +108,7 @@ struct Game : api::GamePort {
         if (cancel_works && !answers.contains(a.ticket_id)) answers[a.ticket_id] = {api::Progress::cancelled, "", Json()};
         return cancel_works;
     }
-    void stop_automation() override { ++automation_stops; }
+    void stop_automation(bool close_windows) override { ++automation_stops, closes_windows = close_windows; }
     api::Price price_of(const api::Action&) override { return price; }
     std::int64_t zeny() const override { return money; }
     Json query(const std::string&, const Json&, std::string& error) override {

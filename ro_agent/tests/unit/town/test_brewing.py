@@ -13,7 +13,7 @@ from town_fakes import Town
 from ro_agent.behavior.job_quest import progress
 from ro_agent.behavior.memory import Memory
 from ro_agent.behavior.situation import Situation
-from ro_agent.behavior.town import barrow, brewing, brews, goods, potions, storing
+from ro_agent.behavior.town import barrow, brewing, brews, food, goods, potions, storing
 from ro_agent.behavior.town.state import Trip
 from ro_agent.config.models import Craft
 from ro_agent.config.profile import LoadedProfile
@@ -138,6 +138,13 @@ def test_the_dear_ones_are_sold_and_the_herbs_kept() -> None:
     assert brews.for_the_shop(s) >= {BLUE, WHITE}, "what a white one brings buys three times the HP in syrups"
     assert sold(s).keys() & (HERBS | TOOLS) == set() and sold(s)[BLUE] == 4 and sold(s)[WHITE] == 6
     assert potions.saved(s, WHITE_HERB) and potions.saved(s, WHITE)
+
+
+@pytest.mark.parametrize("brews_them", [True, False])
+def test_herbs_for_a_potion_are_no_food(brews_them: bool) -> None:
+    more = {"potions": {"enabled": True, "eat_found": True}, "craft": {"brew": brews_them, "old_pharmacist": False}}
+    s = seen(has({**KIT, BLUE_HERB: 30, SCELL: 30}), alchemist(items=more), trip=False)
+    assert food.is_free(s, BLUE_HERB) is not brews_them, "the only herb that is eaten as found, for the SP"
 
 
 @pytest.mark.parametrize("about", ["group", "drinks"])

@@ -13,7 +13,7 @@ from typing import Any
 import pytest
 
 from ro_agent.engine.reasons import code_of, explain
-from ro_agent.engine.types import ActionKind, GroundItem, Intent, Priority, TicketState
+from ro_agent.engine.types import ActionKind, BagItem, GroundItem, Intent, Priority, TicketState
 from ro_agent.sources import mock_world
 from ro_agent.sources.mock import MockSource
 from ro_agent.sources.mock_scenarios import Scenario
@@ -26,7 +26,7 @@ from ro_agent.sources.mock_town import (
     demo_profile,
     standard,
 )
-from ro_agent.sources.mock_world import ARROW, DOUBLE_STRAFE, JELLOPY, WHITE_POTION
+from ro_agent.sources.mock_world import ARROW, DOUBLE_STRAFE, FLY_WING, JELLOPY, WHITE_POTION
 
 ROOT = Path(__file__).parents[4]
 WORLDS = [
@@ -146,6 +146,12 @@ def _sitting(world: TownWorld) -> dict[str, Any]:
     return {"x": 160, "y": 186}
 
 
+def _wing_on_a_chair(world: TownWorld) -> dict[str, Any]:
+    """The client sends it all the same (plan_item); it is the server that says no (rathena pc_useitem)."""
+    world.bag.append(BagItem(90, FLY_WING, 1, "601-0", "蒼蠅翅膀", "usable"))
+    return _item(world, FLY_WING) | _sitting(world)
+
+
 def _walled(world: TownWorld) -> dict[str, Any]:
     world.blocked = frozenset({(160, 186)})
     return {"x": 160, "y": 186}
@@ -252,6 +258,7 @@ CASES: list[tuple[ActionKind, str, Callable[[TownWorld], dict[str, Any]]]] = [
     (KIND.PICK_UP, "TargetLost", lambda w: {"key": "drop:1"}),
     (KIND.PICK_UP, "Overweight", _laden),
     (KIND.USE_ITEM, "StaleFingerprint", lambda w: _item(w, WHITE_POTION) | {"fingerprint": "older"}),
+    (KIND.USE_ITEM, "ServerRefused", _wing_on_a_chair),
     (KIND.EQUIP_AMMO, "StaleFingerprint", lambda w: _item(w, ARROW) | {"index": 77}),
     (KIND.NAVIGATE, "NoPath: none that is free", lambda w: {"map": "nowhere", "x": 1, "y": 1, "max_zeny": 0}),
     (KIND.NAVIGATE, "Busy: a dialog is open", _talking),

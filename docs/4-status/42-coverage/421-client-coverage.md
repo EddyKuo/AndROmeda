@@ -78,7 +78,7 @@
 | 38 | Intro | images | 不適用 | — | roBrowser 網頁版的啟動設定頁（選 GRF、伺服器） |
 | 39 | Inventory | InventoryV0～V3 | 已實作 | `ro_client/src/windows/inventory_window.hpp:19` | － |
 | 40 | ItemCompare |  | 已實作 | `ro_client/src/windows/misc_windows.hpp:97` | － |
-| 41 | ItemInfo |  | 已實作 | `ro_client/src/windows/partials_ui.hpp:32` | ui-partials.md（未公開）；製作者名稱見 `partials_ui.cpp:119`（social.md（未公開）） |
+| 41 | ItemInfo |  | 已實作 | `ro_client/src/windows/partials_ui.hpp:32` | ui-partials.md（未公開）；製作者名稱見 `windows/social_data.cpp` 的 `name_on`（[361 §3](../../3-features/36-items/361-item-hover.md)、[53e](../../5-research/53-server/53e-names-on-items.md)） |
 | 42 | ItemObtain |  | 已實作 | `ro_client/src/windows/partials_hud.hpp:42` `ObtainBox` | － |
 | 43 | ItemPreview |  | 已實作 | `ro_client/src/windows/misc_windows.hpp:118` | － |
 | 44 | ItemReform |  | 已實作 | `ro_client/src/windows/enchant_window.hpp:73` | － |

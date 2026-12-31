@@ -155,6 +155,8 @@ void ClientApp::init() {
         if (options.trace) std::cerr << "quest_db.tsv: " << game_windows.quest_db.size() << " quests\n";
         // world_info: world map, navigation and achievement tables (tools/datagen/build_world_info.py).
         game_windows.world_info.load(table_file(options, "world_info.tsv"));
+        const auto drop_rows = game_windows.world_info.drops.load(table_file(options, "mob_drops.tsv")); // build_mob_drops.py
+        if (options.trace) std::cerr << "mob_drops.tsv: " << drop_rows << " rows\n";
         if (options.trace) std::cerr << "world_info.tsv: " << game_windows.world_info.db.achievements.size() << " achievements" << std::endl;
         // minimap-markers: every NPC and warp the server loads (tools/datagen/build_map_npcs.py).
         map_npcs.load(table_file(options, "map_npcs.tsv"));

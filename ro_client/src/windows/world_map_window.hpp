@@ -1,6 +1,7 @@
 #pragma once
 
 #include "windows/map_monsters.hpp"
+#include "windows/mob_drops.hpp"
 #include "windows/navigation.hpp"
 #include "ui/ui_panel.hpp"
 #include "ui/window_context.hpp"
@@ -9,6 +10,7 @@
 #include <map>
 #include <optional>
 #include <string>
+#include <utility>
 #include <vector>
 
 // The world map (Alt+0), after roBrowserLegacy
@@ -22,11 +24,19 @@
 // navigation route are marked too. The look is this project's own.
 class WorldMapWindow {
 public:
-    enum Action { pick = 1, section, monsters, teleport };
+    enum Action { pick = 1, section, monsters, teleport, drops, unmark };
     ui::Panel panel;
     WorldMapWindow() { panel.place = {false, 20, 40}; }
 
-    void refresh(const WindowContext& ctx, const WorldInfoDb& db, const std::string& hero_map, const Navigator& navi);
+    void refresh(const WindowContext& ctx, const WorldInfoDb& db, const std::string& hero_map, const Navigator& navi,
+                 const MobDropDb& drop_db);
+    // Colours the maps where an item drops, with its best rate (0: none).
+    void mark(std::uint32_t item) {
+        if (std::exchange(marked_, item) != item) ++state_;
+    }
+    [[nodiscard]] std::uint32_t marked() const { return marked_; }
+    // The map rectangle under a screen point (a right click opens its drops).
+    [[nodiscard]] std::optional<std::string> map_at(float x, float y, const WorldInfoDb& db) const;
     // A click on a map rectangle returns that map.
     std::optional<std::string> on_hot(const ui::Hot& hot, const WorldInfoDb& db);
     // "點擊：傳送": a click on a map warps there (@warp, GM only) instead of
@@ -44,6 +54,7 @@ private:
     [[nodiscard]] bool shown(const WorldInfoDb::Section& s) const { return episode >= s.ep_from && episode < s.ep_to; }
     int world_ = 0;
     bool monsters_ = false, teleport_ = false;
+    std::uint32_t marked_ = 0;
     int hover_ = -1; // section index in the current world map
     float mouse_x_ = -1, mouse_y_ = -1;
     std::map<std::string, ro::TextureImage> pictures_;

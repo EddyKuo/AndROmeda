@@ -1,5 +1,6 @@
 #pragma once
 
+#include "windows/mob_drops.hpp"
 #include "windows/world_info_db.hpp"
 
 #include <cstdint>
@@ -25,6 +26,7 @@ struct Monster {
     int level = 0, amount = 0;
     bool mvp = false;   // Navi_Mob type 301: the monster gives MVP exp (navi.cpp write_spawn: mexp ? 301 : 300)
     bool plant = false; // a herb or mushroom (classes 1078..1085), not counted for the level
+    int respawn_ms = -1; // from the server's spawn lines; -1 not known
 };
 
 struct Summary {
@@ -36,6 +38,7 @@ struct Summary {
     // Suggested base level range (inference, see suggest()); 0 when none.
     int suggest_from = 0, suggest_to = 0;
     int counted = 0; // how many monsters (by amount) the levels are from
+    bool served = false; // the list is the server's own (MobDropDb::spawns), not Navi_Mob's
     [[nodiscard]] bool has_levels() const { return typical_level > 0; }
 };
 
@@ -55,8 +58,11 @@ struct Range {
 };
 [[nodiscard]] Range suggest(int typical_level, int max_level = 275);
 
-// Everything Navi_Mob has for map (normalized name, no ".gat").
-[[nodiscard]] Summary summarize(const WorldInfoDb& db, const std::string& map);
+// The monsters of map (normalized name, no ".gat"): what the server's scripts
+// put there when drops has a line for the map, with Navi_Mob's names where it
+// knows the monster; else everything Navi_Mob has. The two tables agree on
+// 298 of the 363 maps both have (336-world-map-monsters.md section 7).
+[[nodiscard]] Summary summarize(const WorldInfoDb& db, const std::string& map, const MobDropDb* drops = nullptr);
 
 // How the hero's base level fits the suggested range: -1 below it (the map is
 // hard), 0 inside, 1 above it (easy). 0 also when either is unknown.

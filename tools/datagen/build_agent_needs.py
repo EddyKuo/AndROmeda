@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Builds ro_agent/src/ro_agent/rules/needs_table.py: what the server asks for before it casts a skill, besides SP and
-the kind of weapon (rules/gear_table.py has that): a shield, a cart, a mount or a falcon, a state of ours, spheres of
-the spirit, the ammunition that is worn, and what is used up (docs/2-dev/26-agent/265 §4.6). And which of the skills for
-the ground or around oneself hurt at once, and whose cast no blow breaks off.
+"""Builds ro_agent/src/ro_agent/rules/tables/needs.json: what the server asks for before it casts a skill, besides SP
+and the kind of weapon (gear.json has that): a shield, a cart, a mount or a falcon, a state of ours, spheres of the
+spirit, the ammunition that is worn, and what is used up (docs/2-dev/26-agent/265 §4.6). And which of the skills for the
+ground or around oneself hurt at once, and whose cast no blow breaks off.
 
   python tools/datagen/build_agent_needs.py --rathena upstream/rathena
   python tools/datagen/build_agent_needs.py --rathena upstream/rathena --check
@@ -22,11 +22,11 @@ from pathlib import Path
 from typing import Any
 
 from agent_items import items, numbers
-from agent_stamps import finish, watch
-from build_agent_bows import ROOT
+from agent_stamps import ROOT, finish, watch
+from agent_tables import TABLES, table
 from rank_hunting_spots import body
 
-TABLE = ROOT / "ro_agent" / "src" / "ro_agent" / "rules" / "needs_table.py"
+NEEDS = TABLES / "needs.json"
 # For the test that looks for attacks which a build learns and no preset uses (test_fights.py).
 KINDS = ROOT / "ro_agent" / "tests" / "unit" / "config" / "skill_kinds.json"
 # States that ro-agent sees as statuses of ours.
@@ -39,6 +39,8 @@ STANCES = {
 # States that are left to the server: they pass, or nothing tells of them.
 UNSEEN = {"Move_Enable", "Water", "Recover_Weight_Rate", "Elementalspirit", "Elementalspirit2"}
 THINGS = {"Shield", "Cart", "Falcon", "Wug", "Riding", "Ridingdragon", "Mado"}
+# A skill that asks for nothing: the fields of Need in rules/needs_table.py, in their order.
+NOTHING = ("", (), (0,), (), 0, ((),), ())
 # Skills of players; those of monsters, guilds, homunculi and mercenaries have other numbers.
 PLAYERS = range(1, 8000)
 # Is over so soon that all of it is one wave.
@@ -132,7 +134,7 @@ def hits(row: dict[str, Any]) -> bool:
 
 def build(rathena: Path) -> str:
     status, (names, ammo) = states(rathena), things(rathena)
-    rows, on_mado, on_warg, soon, steady = [], [], [], [], []
+    needs, on_mado, on_warg, soon, steady = {}, [], [], [], []
     for row in sorted(body(rathena / "db/re/skill_db.yml"), key=lambda r: r["Id"]):
         skill, asks, most = row["Id"], row.get("Requires") or {}, row.get("MaxLevel", 1)
         if skill not in PLAYERS:
@@ -153,50 +155,22 @@ def build(rathena: Path) -> str:
         # Some have no number for the client: those are left to the server too.
         wanted = [status.get(name.casefold()) for name, on in (asks.get("Status") or {}).items() if on]
         told += [(number,) for number in wanted if number is not None]
-        fields = {
-            "state": state if state in THINGS else "",
-            "statuses": tuple(told),
-            "spheres": by_level(asks.get("SpiritSphereCost", 0), most),
-            "ammo": tuple(sorted(kind for kind, on in (asks.get("Ammo") or {}).items() if on)),
-            "shots": max(by_level(asks.get("AmmoAmount", 0), most)),
-            "items": used_up(asks.get("ItemCost") or [], names, most),
-            "worn": tuple(names[name.casefold()] for name, on in (asks.get("Equipment") or {}).items() if on),
-        }
-        empty = {"spheres": (0,), "items": ((),), "shots": 0}
-        said = ", ".join(f"{k}={v!r}" for k, v in fields.items() if v and v != empty.get(k))
-        if said:
-            rows.append(f"    {skill}: Need({said}),\n".replace("'", '"'))
-    kinds = "".join(f'    {item}: "{kind}",\n' for item, kind in ammo.items())
-
-    def numbers(ids: list[int]) -> str:
-        return "".join(f"        {number},\n" for number in ids)
-
-    return (
-        '"""Made by tools/datagen/build_agent_needs.py from the databases. Not to be changed by hand."""\n\n'
-        "# ruff: noqa: E501\n\n"
-        "from __future__ import annotations\n\n"
-        "from collections.abc import Mapping\nfrom typing import NamedTuple\n\n\n"
-        "class Need(NamedTuple):\n"
-        "    # Shield, Cart, Falcon, Wug, Riding, Ridingdragon or Mado; empty: none of them.\n"
-        '    state: str = ""\n'
-        "    # EFST ids: of each group we have to have one.\n    statuses: tuple[tuple[int, ...], ...] = ()\n"
-        "    # By level; a single number: for all of them. -1: all there are, at least one.\n"
-        "    spheres: tuple[int, ...] = (0,)\n"
-        "    # Kinds of ammunition of which one is worn, and how many a cast takes at most.\n"
-        "    ammo: tuple[str, ...] = ()\n    shots: int = 0\n"
-        "    # Item id and number, by level as above.\n"
-        "    items: tuple[tuple[tuple[int, int], ...], ...] = ((),)\n"
-        "    # Gear; what it is asked for is in rules/needs.py.\n    worn: tuple[int, ...] = ()\n\n\n"
-        f"# fmt: off\nNEEDS: Mapping[int, Need] = {{\n{''.join(rows)}}}\n# fmt: on\n\n"
-        "# The kind of each ammunition.\n"
-        f"AMMO: Mapping[int, str] = {{\n{kinds}}}\n\n"
-        "# On a madogear, or on the back of a warg, no other skill works.\n"
-        f"ON_MADO = frozenset(\n    {{\n{numbers(on_mado)}    }}\n)\n"
-        f"ON_WARG = frozenset(\n    {{\n{numbers(on_warg)}    }}\n)\n\n"
-        "# Cast on the ground or around oneself, and whoever stands there is hurt at once.\n"
-        f"AT_ONCE = frozenset(\n    {{\n{numbers(soon)}    }}\n)\n\n"
-        "# The cast goes on whatever strikes us.\n"
-        f"STEADY = frozenset(\n    {{\n{numbers(steady)}    }}\n)\n"
+        need = [
+            state if state in THINGS else "",
+            tuple(told),
+            by_level(asks.get("SpiritSphereCost", 0), most),
+            tuple(sorted(kind for kind, on in (asks.get("Ammo") or {}).items() if on)),
+            max(by_level(asks.get("AmmoAmount", 0), most)),
+            used_up(asks.get("ItemCost") or [], names, most),
+            tuple(names[name.casefold()] for name, on in (asks.get("Equipment") or {}).items() if on),
+        ]
+        while need and need[-1] == NOTHING[len(need) - 1]:
+            need.pop()
+        if need:
+            needs[skill] = need
+    return table(
+        __file__,
+        {"needs": needs, "ammo": ammo, "on_mado": on_mado, "on_warg": on_warg, "at_once": soon, "steady": steady},
     )
 
 
@@ -213,11 +187,11 @@ def kinds(rathena: Path) -> str:
 
 def main() -> int:
     watch()
-    parser = argparse.ArgumentParser(description="Builds rules/needs_table.py of ro_agent")
+    parser = argparse.ArgumentParser(description="Builds rules/tables/needs.json of ro_agent")
     parser.add_argument("--rathena", type=Path, required=True)
     parser.add_argument("--check", action="store_true", help="only tell whether the file is up to date")
     args = parser.parse_args()
-    made = {TABLE: build(args.rathena), KINDS: kinds(args.rathena)}
+    made = {NEEDS: build(args.rathena), KINDS: kinds(args.rathena)}
     done = ", ".join(f"{out.name}: {len(text) // 1024} KiB" for out, text in made.items())
     return finish(made, args.rathena, args.check, done)
 

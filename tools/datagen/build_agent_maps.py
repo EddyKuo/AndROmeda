@@ -15,7 +15,8 @@ Two kinds of maps:
 
 For both, from the same sources as build_agent_routes.py:
 
-* points to walk round in the part that the warper sets one down in.
+* points to walk round in the part that the warper sets one down in, and in every other room of a map without portals.
+  From where to where these rooms go stands in ro_agent/src/ro_agent/rules/tables/room.json.
 * the arrows from the best to the worst (attr_fix.yml, by the HP of what is hunted).
 * the plain things that drop there and that a shop pays for, without metals, ores, gems and what skills use up.
 * the town to buy and sell in: Prontera, where the free warper stands, for every map that he goes to. For the others the
@@ -30,6 +31,7 @@ from __future__ import annotations
 import argparse
 import json
 import sys
+import zlib
 from collections import deque
 from pathlib import Path
 from typing import Any
@@ -37,10 +39,11 @@ from typing import Any
 import yaml
 from agent_items import items, numbers, pays
 from agent_stamps import finish, watch
-from build_agent_routes import AGENT, ARROWS, LEAST_GROUND, PRESETS, Tables
+from agent_tables import TABLES, table
+from build_agent_routes import AGENT, ARROWS, LEAST_GROUND, PRESETS, WALKABLE, Tables
 from rank_hunting_spots import body, is_boss, is_plant
 
-SOURCE, OUT = AGENT / "maps" / "maps.yaml", PRESETS / "maps.json"
+SOURCE, OUT, ROOMS = AGENT / "maps" / "maps.yaml", PRESETS / "maps.json", TABLES / "room.json"
 PURPOSES, WHO = ("打寶", "練功", "卡片"), ("近戰", "弓箭", "魔法")
 HOME = "prontera"
 # Maps to walk from Prontera to the warper's map, and how many maps of way home a wing is worth.
@@ -55,6 +58,20 @@ PRECIOUS = frozenset(
 )
 # Around the level of the monsters, where they give full experience and do not hit too hard.
 BELOW, ABOVE = 5, 15
+# Of a map in rooms: with less of it in reach, in percent, the other rooms count (config.maps.LITTLE). Nobody comes down
+# within so many cells of its rim (map.cpp, map_search_freecell), and a room of fewer cells is a corner.
+LITTLE, EDGE, ROOM = 50, 15, 60
+
+
+def corners(room: bytes, width: int) -> list[int]:
+    """The lower left and the upper right cell."""
+    cells = [at for at, inside in enumerate(room) if inside]
+    across = [at % width for at in cells]
+    return [min(across), cells[0] // width, max(across), cells[-1] // width]
+
+
+def cross(one: list[int], other: list[int]) -> bool:
+    return one[0] <= other[2] and other[0] <= one[2] and one[1] <= other[3] and other[1] <= one[3]
 
 
 class Loot:
@@ -120,6 +137,8 @@ class Builder:
     def __init__(self, rathena: Path, tables: Path) -> None:
         self.tables, self.ways = Tables(rathena, tables), Ways(tables)
         self.loot = Loot(self.tables, rathena)
+        # Map to the boxes of its rooms, where only a wing leads from one to the other.
+        self.rooms: dict[str, list[list[int]]] = {}
         self.sold = {
             town: {int(item) for goods in row["shops"].values() for item in goods}
             for town, row in self.tables.towns.items()
@@ -175,9 +194,33 @@ class Builder:
             "keep": [[min(ids), name.partition(" #")[0]] for name, ids in self.kept.items() if ids & dropped],
             "loot": self.loot.plain(dropped - set().union(*self.kept.values())),
             "ground": self.tables.ground.part(place)[1],
-            "waypoints": self.tables.ground.points(place),
+            "waypoints": self.points(place),
         }
         return usual | more
+
+    def points(self, place: str) -> list[list[int]]:
+        """To walk round. Where the server has no portal from one room to the next only a wing leads there, and one comes
+        down in any of them: so each has points of its own. The round goes on with the nearest."""
+        ground = self.tables.ground
+        reached, share = ground.part(place)
+        found = ground.points(place)
+        if share >= LITTLE or ground.warps.get(place):
+            return found
+        boxes = [corners(reached, ground.packed[place][0])]
+        width, height, packed = ground.packed[place]
+        cells, seen = zlib.decompress(packed), bytearray(reached)
+        for y in range(EDGE, height - EDGE):
+            for x in range(EDGE, width - EDGE):
+                if cells[y * width + x] in WALKABLE and not seen[y * width + x]:
+                    room = ground.part(place, (x, y))[0]
+                    seen = bytearray(map(max, seen, room))
+                    if sum(room) >= ROOM:
+                        found += ground.points(place, (x, y))
+                        boxes.append(corners(room, width))
+        # A box is as good as a list of cells, but only where no room reaches into the box of another.
+        if not any(cross(one, other) for at, one in enumerate(boxes) for other in boxes[:at]):
+            self.rooms[place] = boxes
+        return found
 
     def script(self, step: dict[str, Any], wrong: list[str]) -> dict[str, Any]:
         """One of maps.yaml."""
@@ -238,7 +281,8 @@ class Builder:
         return found, without
 
 
-def build(rathena: Path, tables: Path) -> tuple[str, list[str]]:
+def build(rathena: Path, tables: Path) -> tuple[str, str, list[str]]:
+    """maps.json, room.json, and what is wrong."""
     builder, wrong, rows = Builder(rathena, tables), [], []
     scripts = yaml.safe_load(SOURCE.read_text(encoding="utf-8"))["maps"]
     for step in scripts:
@@ -249,7 +293,7 @@ def build(rathena: Path, tables: Path) -> tuple[str, list[str]]:
         if len({step[name] for step in scripts}) < len(scripts):
             wrong.append(f"one {name} twice")
     if wrong:
-        return "", wrong
+        return "", "", wrong
     others, without = builder.others({step["map"] for step in scripts})
     names = {arrow: builder.tables.names["item", str(arrow)] for arrow in ARROWS}
     weights = {item: weight for some in builder.tables.items.values() for item, weight in some}
@@ -259,7 +303,8 @@ def build(rathena: Path, tables: Path) -> tuple[str, list[str]]:
 
     arrows = text({arrow: [name, weights[arrow]] for arrow, name in names.items()})
     lines = ",\n".join(text(row) for row in [*rows, *others])
-    return f'{{"arrows":{arrows},\n"without":{text(without)},\n"maps":[\n{lines}\n]}}\n', []
+    rooms = table(__file__, {"rooms": builder.rooms})
+    return f'{{"arrows":{arrows},\n"without":{text(without)},\n"maps":[\n{lines}\n]}}\n', rooms, []
 
 
 def main() -> int:
@@ -269,13 +314,13 @@ def main() -> int:
     parser.add_argument("--tables", type=Path, required=True, help="the folder with agent_catalog.tsv")
     parser.add_argument("--check", action="store_true", help="write nothing; fail when maps.json is not up to date")
     args = parser.parse_args()
-    text, wrong = build(args.rathena, args.tables)
+    text, rooms, wrong = build(args.rathena, args.tables)
     for line in wrong:
         print("wrong:", line, file=sys.stderr)
     if wrong:
         return 1
     done = f"{len(json.loads(text)['maps'])} maps, {len(text.encode()) // 1024} KiB"
-    return finish({OUT: text}, args.rathena, args.check, done)
+    return finish({OUT: text, ROOMS: rooms}, args.rathena, args.check, done)
 
 
 if __name__ == "__main__":

@@ -244,6 +244,7 @@ Move-Item -LiteralPath build/appearance_db.json.tmp -Destination build/appearanc
 | twRO 怪物名、NPC 名稱及對話 | 產生 `build/twro_text.tsv`。 [twRO 文字產生流程](../3-features/34-text/341-twro-text.md) |
 | 物品冷卻提示 | 產生 `build/item_delay_db.tsv`，放在外觀表旁。 [物品延遲資料](../3-features/32-skills/327-cooldown-fan.md) |
 | 魔物屬性圖示 | 產生 `build/mob_element_db.tsv`，放在外觀表旁。 [屬性圖示](../3-features/33-ui/339-mob-elements.md) |
+| 大地圖的掉落物、`/drops` 視窗 | 先有 `build/agent_catalog.tsv`，再產生 `build/mob_drops.tsv`，兩個都放在外觀表旁。 [產生方式](../2-dev/25-programs/257-data-generators-design.md) |
 | 任務、寵物、附魔、導航等視窗資料 | 依功能產生對應 TSV。 [工具手冊](103-tools-usage.md) |
 | 自動遊玩外掛 ro-agent | 產生 `build/agent_catalog.tsv`，放在外觀表旁；沒有它，外掛查不到物品重量、價格與怪物種族等資料。 [產生方式](../2-dev/25-programs/257-data-generators-design.md) 再打包外掛，裝到 `dist/ro-agent/`，從裡面的 `開始.cmd` 開始玩。 [ro_agent](../../ro_agent/README.md#打包與安裝) |
 

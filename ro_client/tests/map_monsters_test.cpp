@@ -7,6 +7,7 @@
 #include <filesystem>
 #include <fstream>
 #include <iostream>
+#include <sstream>
 #include <string>
 
 namespace {
@@ -95,6 +96,21 @@ void empty_and_suggest(const WorldInfoDb& db) {
             "herbs and mushrooms 1078..1085");
 }
 
+// The server's own spawn lines go before Navi_Mob, whose names stay.
+void served(const WorldInfoDb& db) {
+    std::istringstream in("mob\t1002\t1\t0\tPoring\nmob\t1010\t8\t0\tWillow\nmob\t2398\t1\t0\tLittle Poring\n"
+                          "spawn\tpay_fild01\t1002\t30\t5000\t0\nspawn\tpay_fild01\t2398\t4\t60000\t0\n");
+    MobDropDb drops;
+    drops.read(in);
+    const auto s = map_monsters::summarize(db, "pay_fild01", &drops);
+    require(s.served && s.monsters.size() == 2, "only what the server puts there");
+    for (const auto& m : s.monsters) {
+        require(m.mob_class == 1002 ? m.name == "波利" && m.amount == 30 && m.respawn_ms == 5000 : m.name == "Little Poring", "names and numbers");
+    }
+    const auto other = map_monsters::summarize(db, "abbey01", &drops);
+    require(!other.served && other.monsters.size() == 1 && other.monsters[0].respawn_ms == -1, "a map without a line keeps Navi_Mob's");
+}
+
 } // namespace
 
 int main() {
@@ -103,6 +119,7 @@ int main() {
     maze(db);
     field(db);
     empty_and_suggest(db);
+    served(db);
     if (failures) {
         std::cerr << failures << " failure(s)\n";
         return EXIT_FAILURE;

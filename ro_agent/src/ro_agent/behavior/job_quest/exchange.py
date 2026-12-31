@@ -6,6 +6,7 @@ from __future__ import annotations
 from ro_agent.behavior.job_quest.state import QuestMemory
 from ro_agent.behavior.situation import Halt, Hold, Outcome, Situation
 from ro_agent.behavior.town import goods, talk
+from ro_agent.behavior.town.money import For
 from ro_agent.config.job_quests import QuestStep
 from ro_agent.engine.types import ActionKind, JsonValue, Priority, ShopState
 
@@ -34,6 +35,9 @@ def step(s: Situation, q: QuestMemory, step: QuestStep, name: str) -> Outcome:
     asked = None if row is None else {cost.item_id: cost.amount for cost in row.cost}
     if row is None or asked != dict(step.trades) or row.price > step.cost:
         return Halt("shop_missing", f"{name}：換不到{what}，或要的東西不一樣")
+    if row.price > (left := goods.budget(s, For.PURCHASE)):
+        # It was reckoned with before the way here, and that may have cost something. None of the pieces costs Zeny yet.
+        return Halt("quest_by_hand", f"{name}：換{what}要 {row.price:,} Zeny，現在能花的只有 {left:,}")
     lines: list[JsonValue] = [{"row": row.row, "item_id": step.makes, "amount": 1}]
     args = _args(window, lines, row.price)
     paid = "、".join(f"{goods.called(s, item)} × {count}" for item, count in step.trades)

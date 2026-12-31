@@ -16,6 +16,7 @@ from ro_agent.config.catalog import JsonCatalog
 from ro_agent.config.loader import FileProfileLoader
 from ro_agent.config.profile import ConfigError, LoadedProfile
 from ro_agent.config.towns import Towns
+from ro_agent.engine.types import SourceRef
 from ro_agent.rules.gear_table import GEAR
 from ro_agent.rules.keep_table import GROUPS, STORE
 from ro_agent.rules.one_way_table import ONE_WAY
@@ -52,6 +53,22 @@ def sold(profile: LoadedProfile) -> set[int | None]:
 
 
 # --- what the player writes ------------------------------------------------------------------------------
+
+
+@pytest.mark.parametrize(
+    ("plan", "told"),
+    [
+        ("lock_map: { map: mjolnir_04 }", True),
+        ("lock_map: { map: mjolnir_04 }\n    includes: [jobs/swordman_melee.yaml]", False),
+        ("route: mjolnir_04", False),
+        ("route: 自動", False),
+        ("mode: observe", False),
+    ],
+)
+def test_a_map_without_a_script_is_told_whose_script_it_gets(tmp_path: Path, plan: str, told: bool) -> None:
+    """Seen live: a knight stood in front of the plants and waited for arrows."""
+    found = [str(w) for w in load(tmp_path, plan).warnings if "弓箭手的打法" in str(w)]
+    assert len(found) == told and all("設定.yaml 第 3 行" in text and "includes" in text for text in found)
 
 
 @pytest.mark.parametrize("name", ["pay_fild02", "PAY_FILD02", "斐揚青蛇", "[pay_fild02]", "[{ map: pay_fild02 }]"])
@@ -248,6 +265,28 @@ def test_the_table_holds_together() -> None:
         assert set(ground.who) <= {"近戰", "弓箭", "魔法"} and ground.purpose in ("打寶", "練功", "卡片")
 
 
+def told(place: str) -> str:
+    ground = SHIPPED.known[place]
+    return "".join(str(p) for p in maps.warnings([maps.Choice(ground, ground.low, ground.high, SourceRef("x", 1))]))
+
+
+def test_every_room_that_only_a_wing_leads_to_has_points_of_its_own() -> None:
+    """Both floors of the wreck off Izlude are cut into rooms, and our server has no portal between them. With points
+    in the first room alone a flight into another one ended at a wall, and the next wing was used at once."""
+    rooms = {
+        "treasure_n1": [(58, 22, 79, 77), (150, 38, 177, 91), (142, 114, 167, 165), (38, 140, 99, 183)],
+        "treasure_n2": [(80, 22, 123, 103), (138, 28, 173, 101), (30, 30, 65, 101), (88, 118, 115, 167)],
+    }
+    for name, boxes in rooms.items():
+        points = SHIPPED.known[name].waypoints
+        for left, low, right, high in boxes:
+            assert any(left <= x <= right and low <= y <= high for x, y in points), (name, left, low)
+        assert not told(name), name  # from one room to the next it flies by itself
+    assert "隔成好幾塊" in told("prt_maze01")
+    # Through the others one walks from part to part, and what lies behind a portal is not for the round.
+    assert len(SHIPPED.known["treasure01"].waypoints) == 2
+
+
 def test_a_gun_for_little_money_is_known_wherever_we_live() -> None:
     """Seen live: with 300,000 Zeny and no gun a gunslinger bought none. The one at home costs 1,200,000."""
     towns = Towns.read(PRESETS)
@@ -269,7 +308,7 @@ def test_a_merchant_whom_the_server_moves_is_looked_for_where_he_stands_then() -
     assert shops["izlude_in 72 110"][13102] == 20_000
 
 
-FARMING = ("單地圖打寶", "存錢", "收集材料")
+FARMING = ("單地圖打寶", "存錢", "收集材料", "採藥草")
 
 
 @pytest.mark.parametrize("name", ["單地圖練功", *FARMING])
@@ -293,6 +332,10 @@ def test_a_plan_for_hours_of_farming_goes_nowhere_else(tmp_path: Path, name: str
     # From the first level on, one map after the other without a gap.
     found = stages(load(tmp_path, plan.replace("\n", "\n    ")))
     assert found[0][0] == 1 and all(before[1] + 1 >= after[0] for before, after in pairwise(found))
+    if name in ("收集材料", "採藥草"):
+        # Seen live: an alchemist without the list's gear went to the courses of the Eden Group first, to hunt orcs.
+        at_work = load(tmp_path, plan.replace("\n", "\n    "), f"{BOW}{plan_name.WITH}{found[-1][2]}")
+        assert not at_work.eden_quests and not at_work.gear_goals.pieces
     if name == "存錢":
         assert config.goal.zeny == 1_000_000
     if name == "收集材料":
@@ -303,6 +346,12 @@ def test_a_plan_for_hours_of_farming_goes_nowhere_else(tmp_path: Path, name: str
             one = load(tmp_path, f"\n    route: {route}\n    goal: {{ stock: {stock} }}\n")
             [(_, amount)] = one.settings.config.goal.stock.items()
             assert amount > 0 and {stage[2] for stage in stages(one)} == {route}
+    if name == "採藥草":
+        assert {stage[2] for stage in found} == {"treasure_n2"}
+        profile = load(tmp_path, plan.replace("\n", "\n    "), f"{BOW}{plan_name.WITH}treasure_n2")
+        # What is there is weak, but nobody came for it. Only a wing leads from room to room.
+        assert profile.settings.monsters.default_policy == "retaliate"
+        assert profile.settings.config.teleport_search.use_wings and profile.settings.config.goal.stock
 
 
 def test_the_list_for_the_player_has_every_script() -> None:

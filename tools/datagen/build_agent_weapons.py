@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Builds ro_agent/src/ro_agent/rules/weapon_table.py: how hard each weapon hits, and which jobs can hold it. ro-agent
-puts one on when a character holds none, and does not sell it (docs/2-dev/26-agent/265 §5.16). Bows are in
-bow_table.py, made by build_agent_bows.py.
+"""Builds ro_agent/src/ro_agent/rules/tables/weapon.json: how hard each weapon hits, and which jobs can hold it.
+ro-agent puts one on when a character holds none, and does not sell it (docs/2-dev/26-agent/265 §5.16). Bows are in
+bow.json, made by build_agent_bows.py.
 
   python tools/datagen/build_agent_weapons.py --rathena upstream/rathena --tables dist/data/tables
   python tools/datagen/build_agent_weapons.py --rathena upstream/rathena --tables dist/data/tables --check
@@ -19,10 +19,10 @@ from typing import Any
 
 from agent_items import EQUIP, items
 from agent_stamps import finish, watch
-from build_agent_bows import ROOT
+from agent_tables import TABLES, table
 from build_agent_routes import Tables
 
-OUT = ROOT / "ro_agent" / "src" / "ro_agent" / "rules" / "weapon_table.py"
+OUT = TABLES / "weapon.json"
 # What the item database calls a job, and that job with those after it. Archers and hunters hold bows. Taekwon and star
 # gladiators are left out: they fight with their feet, and a taekwon can hold nothing.
 LINES = {
@@ -83,28 +83,9 @@ def build(rathena: Path, tables: Path) -> tuple[dict[int, tuple[int, int, bool, 
     return weapons, dict(sorted(jobs.items())), wrong
 
 
-def render(weapons: dict[int, tuple[int, int, bool, int]], jobs: dict[int, int]) -> str:
-    rows = "".join(
-        f"    {item}: Weapon({attack}, {level}, {both}, 0x{bits:X}),\n"
-        for item, (attack, level, both, bits) in weapons.items()
-    )
-    lines = "".join(f"    {job}: {at},\n" for job, at in jobs.items())
-    return (
-        '"""Made by tools/datagen/build_agent_weapons.py from the item database. Not to be changed by hand."""\n\n'
-        "from __future__ import annotations\n\n"
-        "from collections.abc import Mapping\nfrom typing import NamedTuple\n\n\n"
-        "class Weapon(NamedTuple):\n"
-        "    # With its magic.\n    attack: int\n    # Base level.\n    level: int\n    both_hands: bool\n"
-        "    # The bit that HOLDERS gives a job is set: it can hold this.\n    holders: int\n\n\n"
-        "# Job id to its bit. No archers, and nobody who fights with bare feet.\n"
-        f"HOLDERS: Mapping[int, int] = {{\n{lines}}}\n\n"
-        f"WEAPONS: Mapping[int, Weapon] = {{\n{rows}}}\n"
-    )
-
-
 def main() -> int:
     watch()
-    parser = argparse.ArgumentParser(description="Builds ro_agent/src/ro_agent/rules/weapon_table.py")
+    parser = argparse.ArgumentParser(description="Builds rules/tables/weapon.json of ro_agent")
     parser.add_argument("--rathena", type=Path, required=True)
     parser.add_argument("--tables", type=Path, required=True, help="the folder with agent_catalog.tsv")
     parser.add_argument("--check", action="store_true", help="only tell whether the file is up to date")
@@ -115,7 +96,7 @@ def main() -> int:
     if wrong:
         return 1
     done = f"{OUT.name}: {len(weapons)} weapons, {len(jobs)} jobs"
-    return finish({OUT: render(weapons, jobs)}, args.rathena, args.check, done)
+    return finish({OUT: table(__file__, {"holders": jobs, "weapons": weapons})}, args.rathena, args.check, done)
 
 
 if __name__ == "__main__":

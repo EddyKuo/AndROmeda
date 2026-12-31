@@ -29,6 +29,7 @@ from ro_agent.behavior.town import (
     magnify,
     ores,
     outfitting,
+    pharmacist,
     pushcart,
     quivers,
     refine,
@@ -40,7 +41,7 @@ from ro_agent.behavior.town import (
 )
 from ro_agent.behavior.town.money import For
 from ro_agent.behavior.town.places import Place, menu_entry, parse_place, same_map
-from ro_agent.behavior.town.state import TALKING, TRADES, Trip, count, damaged, kind_of, number_of
+from ro_agent.behavior.town.state import SILENT, TALKING, TRADES, Trip, count, damaged, kind_of, number_of
 from ro_agent.config.models import QuestGoal
 from ro_agent.engine.play import Stage
 from ro_agent.engine.types import (
@@ -151,12 +152,15 @@ def queue(s: Situation, trip: Trip) -> list[str]:
         return [far_arrows.ERRAND]
     if brewing.is_away(trip) and brewing.TOOLS not in trip.done:
         return [brewing.TOOLS]
+    if pharmacist.is_away(trip) and pharmacist.ERRAND not in trip.done:
+        return [pharmacist.ERRAND]
     if outfitting.is_away(s, trip) and outfitting.ERRAND not in trip.done:
         # Everything else is at home.
         return [outfitting.ERRAND]
     if s.memory.town.undressing and trip.now is not None and trip.now not in trip.done:
         # Half dressed, whatever else is wanted seems to be so for that.
         return [trip.now]
+    trip.had |= {i for i, amount in (trip.potions or {}).items() if goods.have(s, i) >= amount}
     identify.sort_out(s, trip)
     if trip.for_the_smith is None:
         trip.for_the_smith = _for_our_gear(s)
@@ -237,6 +241,8 @@ def queue(s: Situation, trip: Trip) -> list[str]:
         ("repair", late),
         # After the potions and before the better armour.
         (steeds.ERRAND, steeds.due(s)),
+        # Before the dear things: what he makes is sold when we are back.
+        (pharmacist.ERRAND, pharmacist.due(s, trip)),
         # With what is left when all of that is done.
         (outfitting.ERRAND, outfitting.due(s, trip)),
         (far_arrows.ERRAND, far_arrows.due(s, trip)),
@@ -261,7 +267,10 @@ def queue(s: Situation, trip: Trip) -> list[str]:
         wanted.insert(1 if town.enabled else 0, ("job", True))
     if going_on is not None and going_on.startswith("quest:"):
         wanted.append((going_on, True))
-    return _to_do(trip, wanted)
+    names = _to_do(trip, wanted)
+    if not {"storage", "shop"} & set(names) and pharmacist.goes_back(s, trip):
+        return queue(s, trip)
+    return names
 
 
 def _to_do(trip: Trip, wanted: Iterable[tuple[str, bool]]) -> list[str]:
@@ -284,8 +293,8 @@ def _uses_storage(s: Situation, trip: Trip) -> bool:
 
 
 def _for_our_gear(s: Situation) -> dict[int, int]:
-    """Ore and cards that this trip is to have with it, out of the bag and the storage."""
-    return {**forge.from_storage(s), **cards.from_storage(s)}
+    """Ore, cards and herbs that this trip is to have with it, out of the bag and the storage."""
+    return {**forge.from_storage(s), **cards.from_storage(s), **pharmacist.from_storage(s)}
 
 
 def _to_fetch(s: Situation, trip: Trip) -> dict[int, int]:
@@ -386,6 +395,11 @@ def _storage(s: Situation, trip: Trip) -> Outcome:
     if not isinstance(store, StorageState):
         return store
     trip.stored = True
+    if trip.silent >= SILENT:
+        why = f"連續 {SILENT} 次都沒有存進去或領出來，這趟先不用倉庫"
+        trip.note(f"倉庫沒有回應，{why}")
+        s.skip("倉庫沒有回應", why, loud=True)
+        return None
     if not trip.smith_asked:
         # Now we know what lies there.
         trip.smith_asked = True
@@ -588,6 +602,8 @@ def _take(s: Situation, trip: Trip, store: StorageState) -> Outcome:
         found = max(alike, key=lambda item: item.refine or 0, default=None)
         if found is not None and (fits := buying.fits(s, item_id, min(amount, found.amount))):
             what, why = ("cards", "插卡片要用") if item_id in PLACES else ("refine", "精煉裝備要用")
+            if item_id in pharmacist.FOR_HIM:
+                what, why = "craft", "要換成藥水"
             label, source = f"領倉：{goods.name_of(s, found)} × {fits:,}", s.profile.where("items", what)
             return s.intent(ActionKind.STORAGE_TAKE, found.args(fits), Priority.SUPPORT, label, why, source)
     if (found := storing.for_sale_in(s, store.items)) is not None and (amount := storing.fits_to_sell(s, found)):
@@ -707,6 +723,7 @@ def _buy(s: Situation, trip: Trip, shop: ShopState, name: str) -> Outcome:
     if trip.potions is None and not trip.looks.buying:
         # All is sold by now. From here on the money goes down, and what is wanted stays.
         s.memory.town.potions = trip.potions = goods.reckon(s)
+        trip.had |= {i for i, amount in trip.potions.items() if goods.have(s, i) >= amount}
     wanted, notes = buying.purchases(s, shop.rows)
     last = trip.now == f"shop:{len(s.config.town_service.more_shops) - 1}" or not s.config.town_service.more_shops
     for text in notes:
@@ -820,6 +837,7 @@ ERRANDS: dict[str, Errand] = {
     barrow.FILL: Errand("把藥水放進手推車", Stage.SUPPLY, _one(barrow.fill)),
     "shop": Errand("買賣補給", Stage.SUPPLY, _shop, pays=True),
     steeds.ERRAND: Errand("租坐騎", Stage.SUPPLY, _one(steeds.fetch)),
+    pharmacist.ERRAND: Errand(pharmacist.LABEL, Stage.SUPPLY, _one(pharmacist.step), pays=True),
     outfitting.ERRAND: Errand("買裝備", Stage.SUPPLY, _one(outfitting.shop), pays=True),
     far_arrows.ERRAND: Errand(far_arrows.LABEL, Stage.SUPPLY, _one(far_arrows.fetch), pays=True),
     # They look themselves whether anything may be paid with: something of ours may be off.

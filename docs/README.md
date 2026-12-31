@@ -111,7 +111,7 @@
 
 | 編號 | 文件 |
 | --- | --- |
-| 151 | [單人路線，Base 60 到 275](1-guide/15-agent-routes/151-solo-routes.md) |
+| 151 | [單人路線，Base 1 到 275](1-guide/15-agent-routes/151-solo-routes.md) |
 | 152 | [每張圖一小時賺多少、有多危險](1-guide/15-agent-routes/152-map-yields.md) |
 
 ### 2 開發
@@ -241,7 +241,7 @@
 | 333 | [視窗圓角（2026-12-08）](3-features/33-ui/333-round-corners.md) |
 | 334 | [捲軸拖曳](3-features/33-ui/334-scrollbar.md) |
 | 335 | [小地圖標記：MVP、小王、NPC、城鎮圖示與滑鼠提示](3-features/33-ui/335-minimap-markers.md) |
-| 336 | [世界地圖的魔物與建議等級](3-features/33-ui/336-world-map-monsters.md) |
+| 336 | [世界地圖的魔物、建議等級與掉落物](3-features/33-ui/336-world-map-monsters.md) |
 | 337 | [記憶迷宮（副本）視窗](3-features/33-ui/337-memorial.md) |
 | 338 | [表情泡泡的位置（2026-12-08）](3-features/33-ui/338-emotion-anchor.md) |
 | 339 | [魔物頭上的屬性圖示（2026-12-20）](3-features/33-ui/339-mob-elements.md) |

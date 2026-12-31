@@ -1,11 +1,12 @@
 // Player shops kept for @autotrade (tables vendings / vending_items, db/migrations/0014). Follows rathena (commit
 // 1c33058), GPL-3.0: src/map/vending.cpp:58-73 vending_closevending (delete the rows), 390-412 vending_openvending (insert
 // them), 738-746 vending_update and 595-690 do_init_vending_autotrade (read the autotrade = 1 shops that have items,
-// then empty both tables). Here the rows are written with the character's save (PlayerStore), see
-// RoServer.Core/Items/Autotrade.cs.
+// then empty both tables). Here the rows are written with the character's save (PlayerStore), and the start only
+// deletes the rows it does not open again, see RoServer.Core/Items/Autotrade.cs.
 // Buying stores (tables buyingstores / buyingstore_items, db/migrations/0015): src/map/buyingstore.cpp:224-262
 // buyingstore_create (insert), 446-450 buyingstore_trade (the limit), buyingstore_close (delete) and 660-760
-// do_init_buyingstore_autotrade (read the autotrade = 1 stores with a limit and items, then empty both tables).
+// do_init_buyingstore_autotrade (read the autotrade = 1 stores with a limit and items, then empty both tables), with
+// the same difference.
 using System.Text;
 using Dapper;
 using Npgsql;
@@ -39,11 +40,10 @@ public static class AutotradeStore
     }
 
     /// <summary>
-    /// do_init_vending_autotrade: the autotrade = 1 shops that have items, with their items by index; then both tables
-    /// are emptied (the shops are written again once they are open). load false only empties the tables
-    /// (feature.autotrade off).
+    /// do_init_vending_autotrade: the autotrade = 1 shops that have items, with their items by index. Every other row goes
+    /// (load false, feature.autotrade off: all of them); the rows of these stay until the shop is open and saved.
     /// </summary>
-    public static async Task<List<AutotradeShop>> TakeAllAsync(Db db, bool load)
+    public static async Task<List<AutotradeShop>> LoadShopsAsync(Db db, bool load)
     {
         await using var c = await db.OpenAsync();
         await using var tx = await c.BeginTransactionAsync();
@@ -66,8 +66,7 @@ public static class AutotradeStore
                     r.BodyDirection, r.HeadDirection, r.Sit, 1, items));
             }
         }
-        // Everything is loaded fine, their entries will be reinserted once they are loaded
-        await c.ExecuteAsync("DELETE FROM vending_items; DELETE FROM vendings;", transaction: tx);
+        await c.ExecuteAsync("DELETE FROM vendings WHERE id <> ALL(@ids)", new { ids = shops.Select(s => s.Id).ToArray() }, tx);
         await tx.CommitAsync();
         return shops;
     }
@@ -95,10 +94,10 @@ public static class AutotradeStore
     }
 
     /// <summary>
-    /// do_init_buyingstore_autotrade: the autotrade = 1 stores with a limit and items, with their items by index; then
-    /// both tables are emptied. load false only empties the tables (feature.autotrade off).
+    /// do_init_buyingstore_autotrade: the autotrade = 1 stores with a limit and items, with their items by index. The other
+    /// rows go, as in LoadShopsAsync.
     /// </summary>
-    public static async Task<List<AutotradeBuyingStore>> TakeAllBuyingStoresAsync(Db db, bool load)
+    public static async Task<List<AutotradeBuyingStore>> LoadBuyingStoresAsync(Db db, bool load)
     {
         await using var c = await db.OpenAsync();
         await using var tx = await c.BeginTransactionAsync();
@@ -121,8 +120,7 @@ public static class AutotradeStore
                     r.Limit, r.BodyDirection, r.HeadDirection, r.Sit, 1, items));
             }
         }
-        // Everything is loaded fine, their entries will be reinserted once they are loaded
-        await c.ExecuteAsync("DELETE FROM buyingstore_items; DELETE FROM buyingstores;", transaction: tx);
+        await c.ExecuteAsync("DELETE FROM buyingstores WHERE id <> ALL(@ids)", new { ids = stores.Select(s => s.Id).ToArray() }, tx);
         await tx.CommitAsync();
         return stores;
     }
@@ -168,6 +166,14 @@ public static class AutotradeStore
 /// <summary>IAutotradeStore on a database (AutotradeStore's reads at the start).</summary>
 public sealed class AutotradeTables(Db db) : IAutotradeStore
 {
-    public Task<List<AutotradeShop>> TakeAllAsync(bool load) => AutotradeStore.TakeAllAsync(db, load);
-    public Task<List<AutotradeBuyingStore>> TakeAllBuyingStoresAsync(bool load) => AutotradeStore.TakeAllBuyingStoresAsync(db, load);
+    public Task<List<AutotradeShop>> LoadShopsAsync(bool load) => AutotradeStore.LoadShopsAsync(db, load);
+    public Task<List<AutotradeBuyingStore>> LoadBuyingStoresAsync(bool load) => AutotradeStore.LoadBuyingStoresAsync(db, load);
+    public Task RemoveShopAsync(int id) => RemoveAsync("DELETE FROM vendings WHERE id = @id", id);
+    public Task RemoveBuyingStoreAsync(int id) => RemoveAsync("DELETE FROM buyingstores WHERE id = @id", id);
+
+    private async Task RemoveAsync(string sql, int id) // the items go with it (ON DELETE CASCADE)
+    {
+        await using var c = await db.OpenAsync();
+        await c.ExecuteAsync(sql, new { id });
+    }
 }

@@ -233,6 +233,10 @@ class TownWorld(MockWorld):
         act = ACTS.get(kind)
         return act.refuses(self, args) if act is not None and act.refuses is not None else None
 
+    def _is_so(self, intent: Intent) -> bool:
+        act = ACTS.get(intent.kind)
+        return super()._is_so(intent) or (act is not None and act.is_so is not None and act.is_so(self, intent.args))
+
     def _begin(self, order: Order) -> None:
         kind, args = order.intent.kind, order.intent.args
         if self.breaks_at is not None and self.breaks_at[0] is kind:
@@ -795,6 +799,9 @@ class TownWorld(MockWorld):
         _put(self.bag, item_id, amount, like)
         self._weigh(amount * WEIGHTS[item_id])
 
+    def weight_of(self, item_id: int) -> int:
+        return WEIGHTS.get(item_id, 0)
+
     def _remove(self, where: list[BagItem], index: int, amount: int) -> None:
         for at, item in enumerate(where):
             if item.index == index:
@@ -894,6 +901,8 @@ class Act:
     does: Callable[[TownWorld, Args], bool | None] | None = None
     # Why it is not done, if it is not.
     refuses: Callable[[TownWorld, Args], str | None] | None = None
+    # Whether it is so already.
+    is_so: Callable[[TownWorld, Args], bool] | None = None
 
 
 ACTS = {
@@ -909,9 +918,11 @@ ACTS = {
     ActionKind.PICK_CANCEL: Act(TownWorld._do_pick_nothing),
     ActionKind.MAKE: Act(TownWorld._do_make, TownWorld._why_not_make),
     ActionKind.MAKE_CANCEL: Act(TownWorld._do_make_nothing),
-    ActionKind.REFINE_PUT: Act(mock_smith.put, mock_smith.why_not_put),
+    ActionKind.REFINE_PUT: Act(mock_smith.put, mock_smith.why_not_put, mock_smith.lies_there),
     ActionKind.REFINE_DO: Act(mock_smith.refine, mock_smith.why_not_refine),
-    ActionKind.REFINE_CLOSE: Act(lambda world, args: world.smith.close()),
+    ActionKind.REFINE_CLOSE: Act(
+        lambda world, args: world.smith.close(), is_so=lambda world, args: not world.smith.open
+    ),
     ActionKind.CARD_INSERT: Act(mock_smith.insert, mock_smith.why_not_insert),
     ActionKind.BARTER_BUY: Act(mock_smith.barter, mock_smith.why_not_barter),
     ActionKind.EQUIP: Act(TownWorld._do_put_on),
@@ -924,7 +935,7 @@ ACTS = {
     ActionKind.DIALOG_NUMBER: Act(TownWorld._do_number, TownWorld._why_not_number),
     ActionKind.REPAIR: Act(TownWorld._do_repair, TownWorld._why_not_repair),
     ActionKind.SHOP_OPEN: Act(TownWorld._do_open_shop, TownWorld._why_not_open_shop),
-    ActionKind.SHOP_CLOSE: Act(TownWorld._do_close_shop),
+    ActionKind.SHOP_CLOSE: Act(TownWorld._do_close_shop, is_so=lambda world, args: world._shop_mode is None),
     ActionKind.SHOP_BUY: Act(TownWorld._do_buy, TownWorld._why_not_buy),
     ActionKind.SHOP_SELL: Act(TownWorld._do_sell, TownWorld._why_not_sell),
     ActionKind.BANK_LOOK: Act(TownWorld._do_look_at_the_bank),

@@ -2,8 +2,10 @@
 
 #include "windows/achievement_window.hpp"
 #include "windows/command_menu.hpp"
+#include "windows/drop_window.hpp"
 #include "windows/gps.hpp"
 #include "windows/info_windows.hpp"
+#include "windows/mob_drops.hpp"
 #include "windows/navigation.hpp"
 #include "windows/quest_window.hpp"
 #include "ui/window_context.hpp"
@@ -30,6 +32,7 @@
 class WorldInfoWindows {
 public:
     WorldInfoDb db;
+    MobDropDb drops; // mob_drops.tsv (tools/datagen/build_mob_drops.py)
     Navigator navi;
     // gps: drives navi by itself (gps.hpp; app/client_gps.cpp runs it).
     Gps gps;
@@ -62,9 +65,13 @@ public:
     // "/navi", "/worldmap", "/achievement", "/bank", "/clan", "/cl", ...
     bool command(const std::string& line, std::string& reply);
     bool key(SDL_Keycode key, SDL_Keymod mod, const WindowContext& ctx);
-    [[nodiscard]] bool typing() const { return nav_.typing() || bank_.typing() || answer_.typing(); }
+    [[nodiscard]] bool typing() const { return nav_.typing() || bank_.typing() || answer_.typing() || drop_.typing(); }
     void text_input(const std::string& utf8);
     bool mouse_down(float x, float y, int clicks, const WindowContext& ctx);
+    // A right click on a map of the world map: its drops.
+    bool right_down(float x, float y);
+    // The item drawn there, for its hover box and information (GameWindows::item_at).
+    [[nodiscard]] std::optional<item_tooltip::Source> item_at(float x, float y) const;
     void mouse_up();
     void mouse_move(float x, float y, int screen_w, int screen_h);
     bool wheel(float x, float y, float dy);
@@ -98,7 +105,7 @@ public:
 
     // --ui-test helpers (game_windows.cpp): window names "worldmap", "navi",
     // "achievement", "bank", "attendance", "clan", "reputation", "sense",
-    // "goldpc", "captcha", "captchapreview", "captchaselect", "questhelp".
+    // "goldpc", "captcha", "captchapreview", "captchaselect", "questhelp", "drops".
     [[nodiscard]] bool knows(const std::string& name) const;
     [[nodiscard]] std::optional<std::array<float, 2>> centre_of(const std::string& name, int action, int arg) const;
     void open(const std::string& name);
@@ -107,6 +114,8 @@ public:
 
 private:
     std::vector<std::string> commands_;
+    bool drop_placed_ = false;
+    std::uint32_t looked_at_ = 0; // DropWindow::item of the last frame
     std::optional<std::string> prefill_;
     enum Id {
         world_id,
@@ -123,6 +132,7 @@ private:
         select_id,
         helper_id,
         cmd_id,
+        drop_id,
         count
     };
     ui::Panel& panel(int id);
@@ -151,6 +161,7 @@ private:
     CaptchaSelectorWindow select_;
     QuestHelperWindow helper_;
     CommandMenu cmd_;
+    DropWindow drop_;
     // Not windows: the PvP ranking / timer and the achievement banner.
     ui::Panel pvp_, banner_;
     ui::Panel gps_panel_; // gps: the GPS button (action 1) and, left of it while there is a route, 取消 (action 2)
@@ -163,7 +174,7 @@ private:
     double banner_until_ = -1;
 
     std::vector<int> order_{world_id, nav_id, ach_id, bank_id, attend_id, clan_id, repute_id, sense_id, goldpc_id,
-                            helper_id, select_id, preview_id, answer_id, cmd_id};
+                            helper_id, select_id, preview_id, answer_id, cmd_id, drop_id};
     WorldInfoData* data_ = nullptr; // from the last draw (commands have no context)
     std::optional<WindowContext> last_ctx_;
     std::string hero_map_;

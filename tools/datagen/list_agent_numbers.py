@@ -57,7 +57,7 @@ FILES = (
     (
         RECKONED,
         r"^rules/(grounds|potions|refining|boost_worth|food|arrows|blows|damage)\.|^behavior/(ground_risk|earning"
-        r"|balance|town/(balance|pace|potions|gear_goals|forge|brewing|food|outfitting|goods|why_go))",
+        r"|balance|town/(balance|pace|potions|gear_goals|forge|brewing|blue_herbs|pharmacist|food|outfitting|goods|why_go))",
     ),
     (DATA, r"^rules/"),
 )

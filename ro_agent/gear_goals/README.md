@@ -121,7 +121,7 @@ get:
 - {rough: true, drop: 1386, map: yuno_fild09, most_hours: 20}     # 打原石回去換
 ```
 
-`get` 的寫法和裝備的 `drop` 一樣。地圖一定要在練功點的帳裡（`rules/grounds_table.py`），不然程式不知道有多危險，不會去；`test_gear_goals.py` 會檢查。順序不重要，程式選估計最快的。
+`get` 的寫法和裝備的 `drop` 一樣。地圖一定要在練功點的帳裡（`rules/tables/grounds.json`），不然程式不知道有多危險，不會去；`test_gear_goals.py` 會檢查。順序不重要，程式選估計最快的。
 
 ## 挑裝備的幾件事
 

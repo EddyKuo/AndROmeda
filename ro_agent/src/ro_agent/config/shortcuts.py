@@ -27,6 +27,7 @@ from ro_agent.engine.types import SourceRef
 from ro_agent.rules import needs
 from ro_agent.rules.boost_table import SPEED, SYRUP
 from ro_agent.rules.keep_table import GROUPS
+from ro_agent.rules.pharmacist import FLASK
 from ro_agent.rules.potions import FOUND, KINDS
 
 Names = Mapping[tuple[str, Ref], Resolved]
@@ -200,12 +201,15 @@ def _drunk(merged: Map, names: Names) -> list[int]:
 
 
 def bought_besides(merged: Map, names: Names) -> list[int]:
-    """Only good to have: magnifiers, potions for the fight and what skills use up (``items.identify``, ``boosts``,
-    ``skill_items``)."""
+    """Only good to have: magnifiers, potions for the fight, what skills use up and the bottles for the old pharmacist
+    (``items.identify``, ``boosts``, ``skill_items``, ``craft``)."""
     items = chapter(merged, "items")
     glasses, boosts = _is_on(items, "identify"), _is_on(items, "boosts")
     used = _used_by_skills(merged, names) if _is_on(items, "skill_items") else []
-    return [*([GLASS] if glasses else []), *([*SPEED, SYRUP] if boosts else []), *used]
+    # On unless it is switched off (config.models.Craft).
+    asked = step(chapter(items, "craft"), "old_pharmacist")
+    bottles = asked is None or not isinstance(asked[0], Scalar) or asked[0].value is not False
+    return [*([GLASS] if glasses else []), *([*SPEED, SYRUP] if boosts else []), *used, *([FLASK] if bottles else [])]
 
 
 def _used_by_skills(merged: Map, names: Names) -> list[int]:

@@ -136,6 +136,20 @@
           "minItems": 2,
           "type": "array"
         },
+        "sp_zeny": {
+          "default": [
+            10,
+            10
+          ],
+          "description": "eat_found 開著時，補 1 SP 算值多少 Zeny，寫 [靠法術打怪的職業, 也會普攻的職業]。商店收的價錢比補到的 SP 還值錢就賣掉，所以寫得越大吃得越多，0＝不為了 SP 吃。身上的錢少於 sell_others_below_zeny 時最多算 2。",
+          "items": {
+            "minimum": 0,
+            "type": "integer"
+          },
+          "maxItems": 2,
+          "minItems": 2,
+          "type": "array"
+        },
         "food_weight_pct": {
           "default": 10,
           "description": "撿到的食物最多占負重上限的百分之幾，只寫數字。再多的就拿去賣。",
@@ -171,7 +185,7 @@
       "properties": {
         "enabled": {
           "default": false,
-          "description": "true＝自動買、自動喝戰鬥用的藥水。會普攻的職業喝加速藥水（集中、覺醒、菠色克），買等級和職業能喝的最好一種，打怪時沒有加速效果就喝。只靠法術的職業 60 級起買藍色糖漿補 SP。要寫 home 才知道哪裡有賣。",
+          "description": "true＝自動買、自動喝戰鬥用的藥水。會普攻的職業喝加速藥水（集中、覺醒、菠色克），買等級和職業能喝的最好一種，打怪時沒有加速效果就喝。會用技能的職業 60 級起也買藍色糖漿補 SP。要寫 home 才知道哪裡有賣。",
           "type": "boolean"
         },
         "zeny_pct": {
@@ -215,6 +229,13 @@
           "minimum": 0,
           "type": "integer"
         },
+        "syrups_by_hand": {
+          "default": 5,
+          "description": "也會普攻的職業，藍色糖漿最多帶幾瓶，打怪時 SP 快用完才喝。0＝不買。一瓶 7,000 Zeny，和加速藥水一起算在 zeny_pct 裡，錢不多時買不到。",
+          "maximum": 500,
+          "minimum": 0,
+          "type": "integer"
+        },
         "foe_sp_below": {
           "anyOf": [
             {
@@ -246,7 +267,7 @@
       "properties": {
         "enabled": {
           "default": false,
-          "description": "true＝自動把便宜好用的卡片插進身上裝備的空洞，背包和倉庫裡有的才插，不會去買。只插 範本/卡片清單.txt 裡的普通卡片和 prefer 寫的，其他的卡片留著。插上去就拿不下來，所以貴的卡片請自己決定。你鎖定的、在 each 寫了怎麼處理的裝備和卡片都不動。",
+          "description": "true＝自動把便宜好用的卡片插進身上裝備的空洞，背包和倉庫裡有的才插，不會去買。只插 範本/卡片清單.txt 裡的普通卡片和 prefer 寫的，其他的卡片留著。插上去就拿不下來，所以貴的卡片請自己決定。你鎖定的、在 each 寫了怎麼處理的裝備和卡片都不動。有評級、附魔，或插了別種卡片的裝備也不插。",
           "type": "boolean"
         },
         "prefer": {
@@ -385,6 +406,11 @@
         "brew": {
           "default": true,
           "description": "true＝鍊金術師系學會配藥後，撿到的藍色、白色、黃色藥草存倉庫，回城時自己做成藥水，再看喝掉還是賣掉比較划算。說明書 100,000 Zeny，等倉庫裡的藥草做出來賺得回來才買。false＝藥草照平常處理。在 each 寫了藥草或藥水怎麼處理，就照寫的。",
+          "type": "boolean"
+        },
+        "old_pharmacist": {
+          "default": true,
+          "description": "true＝撿到的藍色藥草和空瓶存倉庫，夠多時坐免費傳送師去艾爾貝塔，請老藥劑師換成藍色藥水來賣。任何職業都行，不會失敗：2 個藍色藥草、1 個空瓶（沒有就買，400 Zeny）和 30 Zeny 工錢換 1 瓶，商店收 2,500。存檔點要在普隆德拉或依斯魯得，Base 要到 gear.other_towns_from_level。鍊金術師系自己配比較賺的時候自己配。false＝藍色藥草照平常處理。在 each 寫了藍色藥草怎麼處理，就照寫的。",
           "type": "boolean"
         },
         "brew_per_trip": {
@@ -1045,7 +1071,7 @@
       "properties": {
         "enabled": {
           "default": false,
-          "description": "true＝自動精煉身上的武器和防具。補給、存倉、買裝備都辦完，還有多的錢時才做，材料先用背包和倉庫裡的，一、二級武器用的強化武器金屬會去買，神之金屬原石和鋁原石會拿去換。home 那個城要有精煉師：普隆德拉、斐揚、艾爾貝塔、朱諾、艾音布羅克、里希塔樂鎮。你鎖定的、在 each 寫了怎麼處理的裝備不精煉。",
+          "description": "true＝自動精煉身上的武器和防具。補給、存倉、買裝備都辦完，還有多的錢時才做，材料先用背包和倉庫裡的，一、二級武器用的強化武器金屬會去買，神之金屬原石和鋁原石會拿去換。home 那個城要有精煉師：普隆德拉、斐揚、艾爾貝塔、朱諾、艾音布羅克、里希塔樂鎮。你鎖定的、在 each 寫了怎麼處理的裝備不精煉。鎖定的材料不會用掉，那一種也不會再去買或換。",
           "type": "boolean"
         },
         "weapon": {
@@ -1080,7 +1106,7 @@
         },
         "beyond_safe": {
           "default": "never",
-          "description": "要不要衝過安全值。never＝不衝。no_break＝只用不會讓裝備消失的方法：鐵匠的祝福，或失敗只降級的材料，身上要有才行。if_it_pays＝先算平均要花多少錢、多久賺得回來，划算才衝，可能會爆；武器要有備用的，或店裡買得到同一把，才會去衝。",
+          "description": "要不要衝過安全值。never＝不衝。no_break＝只用不會讓裝備消失的方法：鐵匠的祝福，或失敗只降級的材料，身上要有才行。if_it_pays＝先算平均要花多少錢、多久賺得回來，划算才衝，可能會爆；武器要有備用的，或店裡買得到同一把，才會去衝。插了卡、有評級或附魔的不會拿去衝。",
           "enum": [
             "never",
             "no_break",
@@ -1376,6 +1402,10 @@
           50,
           30
         ],
+        "sp_zeny": [
+          10,
+          10
+        ],
         "food_weight_pct": 10,
         "food_counts_pct": 50,
         "small_change_zeny": 500,
@@ -1432,6 +1462,7 @@
         ],
         "carry": 2,
         "syrups": 10,
+        "syrups_by_hand": 5,
         "foe_sp_below": "60%",
         "foe_syrups": 9
       },
@@ -1518,6 +1549,7 @@
         "forge": true,
         "max_zeny": 1000000,
         "brew": true,
+        "old_pharmacist": true,
         "brew_per_trip": 200,
         "brew_least_gain_zeny": 30,
         "brew_tools": [

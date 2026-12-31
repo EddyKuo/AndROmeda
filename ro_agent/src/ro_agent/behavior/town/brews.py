@@ -8,15 +8,14 @@ from __future__ import annotations
 from collections.abc import Container, Mapping
 from dataclasses import dataclass, field
 
-from ro_agent.behavior import groups
-from ro_agent.behavior.job_quest import progress
+from ro_agent.behavior import claims, groups
 from ro_agent.behavior.once import once_a_look
 from ro_agent.behavior.situation import Situation
-from ro_agent.behavior.town import arrows
+from ro_agent.behavior.town import arrows, blue_herbs
 from ro_agent.behavior.town.drinker import drinker, level_of, prices
 from ro_agent.engine.types import BagItem, SkillState
 from ro_agent.rules import brewing
-from ro_agent.rules.brewing import BOTTLE, BOWL, BREWS, GUIDE, HERBS, MAKES, OVERCHARGE, TOOLS, Brew
+from ro_agent.rules.brewing import BLUE, BOTTLE, BOWL, BREWS, GUIDE, HERBS, MAKES, OVERCHARGE, SCELL, TOOLS, Brew
 from ro_agent.rules.names import id_of
 from ro_agent.rules.potions import KINDS, is_feeble
 from ro_agent.rules.worth_table import PAYS
@@ -95,31 +94,45 @@ def gain(s: Situation, brew: Brew) -> float:
 
 
 def _prices(s: Situation) -> tuple[object, ...]:
-    """departure.start forgets them."""
-    return tuple(s.memory.town.prices.items()) if is_on(s) else ()
+    """departure.start forgets them. And what the old pharmacist has made (blue_herbs.py)."""
+    return blue_herbs.made(s), *(s.memory.town.prices.items() if is_on(s) else ())
 
 
 @once_a_look(_prices)
 def kept(s: Situation) -> frozenset[int]:
     """The herbs and tools that are neither sold nor eaten."""
+    for_him = blue_herbs.kept(s)
     if not is_on(s):
-        return frozenset()
+        return for_him
     herbs = {herb for brew in BREWS if _is_wanted(s, brew) for herb in brew.herbs}
-    return frozenset(herbs | TOOLS) if herbs else frozenset()
+    return frozenset(herbs | TOOLS) | for_him if herbs else for_him
 
 
 def _is_wanted(s: Situation, brew: Brew) -> bool:
-    least = s.profile.settings.items.craft.brew_least_gain_zeny
+    least = float(s.profile.settings.items.craft.brew_least_gain_zeny)
+    if brew.makes == BLUE and blue_herbs.is_on(s):
+        # The old pharmacist never fails, and wants no guide for 100,000.
+        least = max(least, blue_herbs.worth(s) - sells_for(s, brew.herbs[0]))
     return gain(s, brew) >= least and not any(arrows.has_a_rule(s, herb) for herb in brew.herbs)
+
+
+def scells_for_blue(s: Situation) -> int:
+    """So many blue herbs are for our own potions: each takes a Scell too."""
+    blue = next(brew for brew in BREWS if brew.makes == BLUE)
+    return _there(s).get(SCELL, 0) if is_on(s) and _is_wanted(s, blue) else 0
 
 
 @once_a_look(_prices)
 def for_the_shop(s: Situation) -> frozenset[int]:
     """The potions that we make to sell them: for what a white one brings one buys three times the HP in syrups. Not
     before we have the guide: till then nothing changes."""
+    sells_his = blue_herbs.made(s) and not _is_spoken_for(s, BLUE) and BLUE not in claims.of(s)
+    his = {BLUE} if sells_his else set[int]()
     if not is_on(s) or not _there(s).get(GUIDE):
-        return frozenset()
-    return frozenset(item for item in MAKES if sells_for(s, item) > saves(s, item) and not _is_spoken_for(s, item))
+        return frozenset(his)
+    return frozenset(
+        item for item in MAKES if item in his or (sells_for(s, item) > saves(s, item) and not _is_spoken_for(s, item))
+    )
 
 
 def _is_spoken_for(s: Situation, item_id: int) -> bool:
@@ -134,8 +147,19 @@ def _is_spoken_for(s: Situation, item_id: int) -> bool:
 
 def may_be_sold(s: Situation, item: BagItem) -> bool:
     """Those that we made. Others lie in the storage of the account because the settings put them there."""
+    if item.item_id not in for_the_shop(s):
+        return False
+    return _is_plainly_for_sale(s, item) or (item.item_id == BLUE and blue_herbs.made(s) > 0)
+
+
+def _is_plainly_for_sale(s: Situation, item: BagItem) -> bool:
     word = groups.word_for(s, item.item_id)
-    return item.item_id in for_the_shop(s) and (is_signed(item) or word is None or word[0] == "sell")
+    return is_signed(item) or word is None or word[0] == "sell"
+
+
+def how_many_are_sold(s: Situation, item: BagItem) -> int | None:
+    """Of what may be sold. None: all of it."""
+    return None if _is_plainly_for_sale(s, item) else blue_herbs.made(s)
 
 
 def is_signed(item: BagItem) -> bool:
@@ -147,15 +171,16 @@ def is_signed(item: BagItem) -> bool:
 
 
 def _things(s: Situation) -> frozenset[int]:
-    """The tools, and the herbs that no quest has other plans for."""
-    return TOOLS | HERBS - progress.keeps(s) - progress.needed_later(s)
+    """The tools, and the herbs that nobody has other plans for."""
+    claimed = claims.of(s)
+    return TOOLS | {herb for herb in HERBS if herb not in claimed}
 
 
 def _bag(s: Situation) -> dict[int, int]:
-    found: dict[int, int] = {}
+    found, things = dict[int, int](), _things(s)
     for item in s.frame.bag:
         free = item.amount > 0 and not (item.equipped or item.favorite or item.bound)
-        if free and item.item_id in _things(s):
+        if free and item.item_id in things:
             found[item.item_id] = found.get(item.item_id, 0) + item.amount
     return found
 

@@ -5,6 +5,7 @@ from __future__ import annotations
 import functools
 from collections.abc import Sequence
 
+from ro_agent.behavior.situation import Situation
 from ro_agent.behavior.town.places import Place
 from ro_agent.behavior.town.talk import Chooser, plain
 from ro_agent.behavior.town.warper_table import REGIONS
@@ -16,6 +17,18 @@ PLACE = Place("prt_fild08", (166, 372))
 NEAR = frozenset({"prontera", "prt_in", "prt_fild08", "izlude", "izlude_in"})
 NEXT_PAGE = "下一頁"
 TOWNS = "城鎮"
+
+
+def serves(s: Situation) -> bool:
+    """He is there, and we are old enough to be taken to other towns (items.gear.other_towns_from_level)."""
+    from_level = s.profile.settings.items.gear.other_towns_from_level
+    return s.config.server_features.tw_warper and 0 < from_level <= (s.me.base_level or 0)
+
+
+def is_near_home(s: Situation) -> bool:
+    """A wing brings us to where he stands."""
+    home = s.config.town_service.save_map
+    return home is not None and s.label("map", home).casefold() in NEAR
 
 
 def is_shorter(here: str, goal: str) -> bool:

@@ -143,6 +143,32 @@ std::vector<std::uint32_t> card_ids(const std::array<std::uint32_t, 4>& cards) {
     return out;
 }
 
+std::uint32_t named_after(const std::array<std::uint32_t, 4>& cards) {
+    if (cards[0] != 0x00ff && cards[0] != 0x00fe) return 0;
+    return (cards[3] & 0xffff) << 16 | (cards[2] & 0xffff);
+}
+
+std::string named(std::uint32_t item_id, const std::array<std::uint32_t, 4>& cards, const std::string& name,
+                  const std::string& owner, const MessageText& message) {
+    if (!named_after(cards)) return name;
+    const auto who = owner.empty() ? std::string("不明") : owner;
+    constexpr std::uint32_t bridegroom_ring = 2634, bride_ring = 2635; // rathena pc.hpp WEDDING_RING_M / WEDDING_RING_F
+    if (item_id == bridegroom_ring || item_id == bride_ring) return who + name;
+    struct Row {
+        std::size_t id;
+        const char* text;
+    };
+    if (cards[0] == 0x00fe) return who + message(450, "製造物品") + " " + name;
+    static constexpr Row elements[]{{450, "製造物品"}, {452, "製造冰屬性物品"}, {454, "製造地屬性物品"}, {451, "製造火屬性物品"}, {453, "製造風屬性物品"}};
+    const auto strength = cards[1];
+    const auto element = strength % 10 < std::size(elements) ? strength % 10 : 0;
+    std::string out;
+    if (strength >= 3840) out = message(461, "三級強悍") + " ";
+    else if (strength >= 2560) out = message(460, "二級強悍") + " ";
+    else if (strength >= 1024) out = message(459, "一級強悍") + " ";
+    return out + who + message(elements[element].id, elements[element].text) + " " + name;
+}
+
 std::vector<Socket> sockets(const std::array<std::uint32_t, 4>& cards, int card_slots,
                             const std::function<std::string(std::uint32_t)>& name,
                             const std::function<std::string(std::uint32_t)>& description) {

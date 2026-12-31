@@ -72,10 +72,17 @@ public interface IPlayerStore
 /// <summary>The autotrade shops and buying stores kept over a restart (do_init_vending_autotrade).</summary>
 public interface IAutotradeStore
 {
-    /// <summary>Reads the stored shops and empties the tables; load false only empties them.</summary>
-    Task<List<AutotradeShop>> TakeAllAsync(bool load);
+    /// <summary>
+    /// The stored shops that open again. Their rows stay until the save of the open shop replaces them, or RemoveShopAsync;
+    /// every other row goes (load false: all of them).
+    /// </summary>
+    Task<List<AutotradeShop>> LoadShopsAsync(bool load);
     /// <summary>The same for the buying stores.</summary>
-    Task<List<AutotradeBuyingStore>> TakeAllBuyingStoresAsync(bool load);
+    Task<List<AutotradeBuyingStore>> LoadBuyingStoresAsync(bool load);
+    /// <summary>A stored shop that cannot open again.</summary>
+    Task RemoveShopAsync(int id);
+    /// <summary>A stored buying store that cannot open again.</summary>
+    Task RemoveBuyingStoreAsync(int id);
 }
 
 /// <summary>Script variables in the database: char / account ones with the character save, '$' ones on their own.</summary>

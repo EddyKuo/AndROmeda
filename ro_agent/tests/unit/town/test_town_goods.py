@@ -48,7 +48,7 @@ class _Asked:
             SelfState(job_id=11, base_level=60),
             SimpleNamespace(bag=[new_item(2, BOW, 1, equipped=True)]),
         )
-        self.memory, self.known = None, dict[Any, Any]()
+        self.memory, self.known = Memory(), dict[Any, Any]()
 
     def learned(self, skill_id: int) -> None:
         return None

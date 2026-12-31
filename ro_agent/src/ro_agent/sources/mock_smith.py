@@ -81,8 +81,11 @@ def window(world: TownWorld) -> RefineState:
     if item is None:
         return RefineState(True, smith.revision)
     materials = smith.offers(item)
-    safe = BLESSINGS.get(item.refine or 0, 0) if materials else 0
-    return RefineState(True, smith.revision, item.index, item.item_id, not materials, materials, safe)
+    if not materials:
+        # The server's list is empty then, and names no thing.
+        return RefineState(True, smith.revision, cannot_refine=True)
+    safe = BLESSINGS.get(item.refine or 0, 0)
+    return RefineState(True, smith.revision, item.index, item.item_id, False, materials, safe)
 
 
 def _in_it(world: TownWorld) -> BagItem | None:
@@ -109,13 +112,19 @@ def why_not_put(world: TownWorld, args: Args) -> str | None:
     if (why := _why_not_gear(world, args)) is not None:
         return why
     item = next(item for item in world.bag if item.index == args["index"])
+    if item.favorite:
+        return "ProtectedItem: a favourite"
     if item.damaged:
         return "Damaged"
     if not world.smith.offers(item):
-        # The server says so with an empty list: it lies in the window all the same.
+        # The server says so with an empty list.
         world.smith.show(item.index)
         return "InvalidTarget: it cannot be refined any further"
     return None
+
+
+def lies_there(world: TownWorld, args: Args) -> bool:
+    return window(world).index == int(args["index"])
 
 
 def put(world: TownWorld, args: Args) -> None:
@@ -128,12 +137,17 @@ def why_not_refine(world: TownWorld, args: Args) -> str | None:
         return "NotReady: no refining window is open"
     if (why := _why_not_item(world.bag, args)) is not None:
         return why
-    if smith.index != args["index"]:
-        return "StaleStep: another thing lies in the window"
+    if next(item for item in world.bag if item.index == args["index"]).favorite:
+        return "ProtectedItem: a favourite"
     seen = window(world)
+    if seen.index != args["index"]:
+        return "StaleStep: another thing lies in the window"
     material = next((one for one in seen.materials if one.item_id == args["material"]), None)
     if material is None:
         return "StaleStep: not one of the materials"
+    used = {material.item_id, BLESSING} if args.get("blessing") else {material.item_id}
+    if (kept := next((item for item in world.bag if item.item_id in used and item.favorite), None)) is not None:
+        return f"ProtectedItem: it might take slot {kept.index}"
     if world.has(material.item_id) < 1:
         return f"MissingItem: item {material.item_id}"
     if args.get("blessing") and not seen.blessing:
@@ -208,24 +222,55 @@ def _row(world: TownWorld, number: JsonValue) -> ShopRow | None:
 def why_not_barter(world: TownWorld, args: Args) -> str | None:
     if (why := world._why_no_trade("barter", args)) is not None:
         return why
-    total, wanted = 0, dict[int, int]()
+    total, weight, wanted, listed = 0, 0, dict[tuple[int, int], int](), set[tuple[str, int]]()
     for line in args["rows"]:
         row = _row(world, line["row"])
         if row is None or row.item_id != line["item_id"]:
             return f"StaleStep: row {line['row']} is something else"
+        these = {("row", line["row"]), ("item", row.item_id)}
+        if these & listed:
+            return "InvalidParams: a row or an item is listed twice"
+        listed |= these
         if row.stock is not None and line["amount"] > row.stock:
             return f"MissingItem: only {row.stock} in stock"
         total += row.price * line["amount"]
+        weight += world.weight_of(row.item_id) * line["amount"]
         for cost in row.cost:
-            wanted[cost.item_id] = wanted.get(cost.item_id, 0) + cost.amount * line["amount"]
-    short = next((item_id for item_id, amount in wanted.items() if world.has(item_id) < amount), None)
-    # The server takes any of the kind (ro_client/src/game_api/action_plans.cpp, cost_refusal).
-    kept = next((item for item in world.bag if item.item_id in wanted and item.favorite and not item.equipped), None)
-    if kept is not None:
-        return f"ProtectedItem: it might take slot {kept.index}"
-    if short is not None:
-        return f"MissingItem: item {short}"
-    return world._why_not_paid(total, int(args["max_total"]))
+            key, amount = (cost.item_id, cost.refine), cost.amount * line["amount"]
+            wanted[key] = wanted.get(key, 0) + amount
+            weight -= world.weight_of(cost.item_id) * amount
+    for (item_id, refine), amount in sorted(wanted.items()):
+        if (why := _why_not_given(world, item_id, refine, amount)) is not None:
+            return why
+    if (why := world._why_not_paid(total, int(args["max_total"]))) is not None:
+        return why
+    return "Overweight" if (world.me.weight or 0) + weight > (world.me.max_weight or 0) else None
+
+
+def _why_not_given(world: TownWorld, item_id: int, refine: int, amount: int) -> str | None:
+    """cost_refusal of the client (game_api/action_plans.cpp): the server takes any of the kind that is not worn."""
+    have = 0
+    for item in world.bag:
+        if item.item_id != item_id or item.equipped:
+            continue
+        if item.category == "equipment" and refine and item.refine != refine:
+            continue
+        own = any(item.cards or ()) or item.grade or item.options or (item.refine and not refine)
+        if item.favorite or (item.category == "equipment" and own):
+            return f"ProtectedItem: it might take slot {item.index}"
+        have += item.amount
+    if have and item_id in world.protected:
+        return f"ProtectedItem: a quest needs item {item_id}"
+    return f"MissingItem: item {item_id}" if have < amount else None
+
+
+def _give_away(world: TownWorld, item_id: int, refine: int, amount: int) -> None:
+    for item in [item for item in world.bag if item.item_id == item_id and not item.equipped]:
+        if amount and (item.category != "equipment" or not refine or item.refine == refine):
+            taken = min(amount, item.amount)
+            world._remove(world.bag, item.index, taken)
+            world._weigh(-(item.unit_weight or 0) * taken)
+            amount -= taken
 
 
 def barter(world: TownWorld, args: Args) -> None:
@@ -235,8 +280,9 @@ def barter(world: TownWorld, args: Args) -> None:
         assert row is not None
         spent += row.price * line["amount"]
         for cost in row.cost:
-            world._take(cost.item_id, cost.amount * line["amount"])
+            _give_away(world, cost.item_id, cost.refine, cost.amount * line["amount"])
         world.give(row.item_id, line["amount"])
     world._pay(spent)
     world.smith.told = {"spent": spent}
+    # The client closes the window with the answer (windows/shops_inv_data.cpp, purchase_result).
     world._do_close_shop({})

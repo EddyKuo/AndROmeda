@@ -44,6 +44,8 @@ class Assessed:
     soon: bool
     # Cells to walk, or in a straight line while the path is not known. None: our cell is not known.
     distance: int | None
+    # A plant that has what is gathered.
+    gathered: bool = False
 
     @property
     def wanted(self) -> bool:
@@ -56,10 +58,20 @@ def assess(
     given_up: dict[str, str],
     struck: Container[str] = (),
     nobodys: Container[str] = (),
+    plants: Container[int | None] = (),
 ) -> list[Assessed]:
-    """``struck``: those that our blows have reached. ``nobodys``: hurt, and nobody is there who fights them."""
+    """``struck``: those that our blows have reached. ``nobodys``: hurt, and nobody is there who fights them.
+    ``plants``: the kinds that have what is gathered (town.stock)."""
     found = [
-        _assess_one(unit, frame, profile, given_up.get(unit.key), unit.key in struck, unit.key in nobodys)
+        _assess_one(
+            unit,
+            frame,
+            profile,
+            given_up.get(unit.key),
+            unit.key in struck,
+            unit.key in nobodys,
+            unit.class_id in plants,
+        )
         for unit in frame.units
         if unit.kind is UnitKind.MONSTER and unit.alive
     ]
@@ -84,15 +96,21 @@ def key_order(key: str) -> tuple[tuple[int, ...], str]:
 
 
 def _assess_one(
-    unit: Unit, frame: Frame, profile: LoadedProfile, given_up: str | None, struck: bool, nobodys: bool = False
+    unit: Unit,
+    frame: Frame,
+    profile: LoadedProfile,
+    given_up: str | None,
+    struck: bool,
+    nobodys: bool = False,
+    gathered: bool = False,
 ) -> Assessed:
     monsters = profile.settings.monsters
     label = unit.name or (f"不認得的魔物（#{unit.class_id}）" if unit.class_id is not None else "不明魔物")
     ref, rule, rule_known = _rule_of(unit, profile)
-    policy: Policy = rule.policy if rule and rule.policy else monsters.default_policy
+    policy: Policy = rule.policy if rule and rule.policy else "attack" if gathered else monsters.default_policy
     weight = rule.threat_weight if rule and rule.threat_weight is not None else monsters.default_threat_weight
     rule_source = profile.where("monsters", "rules", ref) if ref is not None else None
-    forbidden, source = _forbidden(unit, policy, rule_known, rule_source, profile, struck)
+    forbidden, source = _forbidden(unit, policy, rule_known, rule_source, profile, struck, gathered)
     if forbidden == UNSURE and (nobodys or _nobodys(unit, frame)):
         forbidden = source = None
     me = frame.self.cell
@@ -103,14 +121,16 @@ def _assess_one(
     if forbidden is None:
         passed_over, source = given_up, rule_source
         if passed_over is None:
-            passed_over, source = _passed_over(unit, distance, frame, profile, rule, rule_source)
+            passed_over, source = _passed_over(unit, distance, frame, profile, rule, rule_source, gathered)
     leave_alone = forbidden or _too_early(unit, frame, rule)
     soon = (
         forbidden == UNSURE
         and given_up is None
         and _passed_over(unit, distance, frame, profile, rule, rule_source)[0] is None
     )
-    return Assessed(unit, label, policy, weight, rule, source, forbidden, passed_over, leave_alone, soon, distance)
+    return Assessed(
+        unit, label, policy, weight, rule, source, forbidden, passed_over, leave_alone, soon, distance, gathered
+    )
 
 
 def _rule_of(unit: Unit, profile: LoadedProfile) -> tuple[Ref | None, MonsterRule | None, bool]:
@@ -125,13 +145,22 @@ def _rule_of(unit: Unit, profile: LoadedProfile) -> tuple[Ref | None, MonsterRul
 
 
 def _forbidden(
-    unit: Unit, policy: Policy, rule_known: bool, rule_source: SourceRef | None, profile: LoadedProfile, struck: bool
+    unit: Unit,
+    policy: Policy,
+    rule_known: bool,
+    rule_source: SourceRef | None,
+    profile: LoadedProfile,
+    struck: bool,
+    gathered: bool,
 ) -> tuple[str | None, SourceRef | None]:
     names, monsters, area = profile.names, profile.settings.monsters, profile.settings.config.lock_map
     unsure: tuple[str, SourceRef | None] | None = None
     for index, ref in enumerate(monsters.ignore_list):
         match = is_one(names, "monster", ref, unit.class_id)
         where = profile.where("monsters", "ignore_list", index)
+        if match and gathered and where is not None and where.file.startswith("presets/"):
+            # That ban is only there because most plants are not worth the blows.
+            continue
         if match:
             return "在禁打名單內", where
         if match is None and unsure is None:
@@ -175,6 +204,7 @@ def _passed_over(
     profile: LoadedProfile,
     rule: MonsterRule | None,
     rule_source: SourceRef | None,
+    gathered: bool = False,
 ) -> tuple[str | None, SourceRef | None]:
     area = profile.settings.config.lock_map
     me = frame.self
@@ -182,8 +212,10 @@ def _passed_over(
         return "自己的位置未知", None
     if (outside := outside_area(unit.cell, profile, me.map)) is not None:
         return outside.text, profile.where("config", "lock_map", outside.name)
-    if distance > area.max_chase_cells:
-        far = f"距離 {distance} 格，超過追擊上限 {area.max_chase_cells} 格"
+    # A plant does not run, so the way to it may be as long as the way round a wall.
+    most = round(area.max_chase_cells * (area.detour_times if gathered else 1))
+    if distance > most:
+        far = f"距離 {distance} 格，超過追擊上限 {most} 格"
         why = "沒有路可以走到牠那裡" if distance == NO_WAY else far
         return why, profile.where("config", "lock_map", "max_chase_cells")
     ranged = profile.settings.config.combat.preferred_distance > 1 and square_distance(me.cell, unit.cell) > 1
@@ -291,7 +323,8 @@ def score(one: Assessed, all_of_them: Sequence[Assessed], profile: LoadedProfile
         if other is not one and not other.unit.attacking_us and square_distance(other.unit.cell, unit.cell) <= 3
     )
     pull = min(1.0, near / max(1, settings.config.lock_map.max_hostiles))
-    total = 40 * _liking(one, profile) + 30 * threat + 15 * _task(unit, profile, kills) + 15 * quick
+    task = 1.0 if one.gathered else _task(unit, profile, kills)
+    total = 40 * _liking(one, profile) + 30 * threat + 15 * task + 15 * quick
     return round(total - 25 * path - 35 * pull, 3)
 
 

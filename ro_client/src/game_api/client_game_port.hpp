@@ -48,7 +48,7 @@ public:
     [[nodiscard]] Started start(const Action& action) override { return runner_.start(action); }
     [[nodiscard]] Polled poll(const Action& action) override { return runner_.poll(action); }
     bool cancel(const Action& action) override { return runner_.cancel(action); }
-    void stop_automation() override { runner_.stop_automation(); }
+    void stop_automation(bool close_windows) override { runner_.stop_automation(close_windows); }
     [[nodiscard]] Price price_of(const Action& action) override { return runner_.price_of(action); }
     [[nodiscard]] std::int64_t zeny() const override { return hands_ ? hands_->hero().zeny : 0; }
     [[nodiscard]] Json query(const std::string& method, const Json& params, std::string& error) override {

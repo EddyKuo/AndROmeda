@@ -379,7 +379,7 @@ class AgentConsole(App[None]):
             self.tell("沒有可以選的方案")
             return
         choices = [(name, "") for name in names]
-        self._open(PickPage("選擇方案", choices, self.dashboard.profile_name, self._pick_profile))
+        self._open(PickPage("選擇方案", choices, self.dashboard.chosen, self._pick_profile))
 
     def _pick_profile(self, name: str) -> None:
         self._show_result(f"換用方案 {name}", self._post(CommandKind.SELECT_PROFILE, name))

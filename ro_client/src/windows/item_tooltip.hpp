@@ -56,6 +56,19 @@ struct Source {
 // 0x0100); the slots then hold the maker's data, not cards.
 [[nodiscard]] std::vector<std::uint32_t> card_ids(const std::array<std::uint32_t, 4>& cards);
 
+// The character whose name an item carries: who forged or brewed it, or the partner on an engraved wedding ring (rathena
+// skill_produce_mix and getnameditem: card 3 and 4 hold the low and the high word of the character's id). 0: nobody's.
+[[nodiscard]] std::uint32_t named_after(const std::array<std::uint32_t, 4>& cards);
+
+// The item's name with that character's in it, as roBrowserLegacy src/DB/Items/ItemDatabase.js getItemName builds it for
+// a forged weapon ("<very strong> <maker><'s Fire> <name>": card 2 holds 1280 for each Star Crumb plus the element) and
+// open-midgard src/item/Item.cpp GetItemName for what else is made ("<maker><'s> <name>"). A wedding ring says whose it
+// is without the "'s" and without a space ("SpouseNameWedding Ring", https://irowiki.org/wiki/Marriage_System). name:
+// the plain name, message: a row of msgstringtable or the text given for it. The plain name for all other items.
+using MessageText = std::function<std::string(std::size_t, const char*)>;
+[[nodiscard]] std::string named(std::uint32_t item_id, const std::array<std::uint32_t, 4>& cards, const std::string& name,
+                                const std::string& owner, const MessageText& message);
+
 // What each random option does, in twRO's words: text gives the pattern of an
 // option ("HIT + %d", "ATK + %d%%"; PartialsDb::option), empty when it has none.
 using OptionText = std::function<std::string(int)>;

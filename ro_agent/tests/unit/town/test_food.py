@@ -35,6 +35,7 @@ from ro_agent.engine.types import (
 from ro_agent.sources.mock_town import WEIGHTS, WHITE_POTION, TownWorld, demo_profile, new_item
 
 RED, APPLE, MEAT, HONEY, JELLY, STRAWBERRY, BLUE_HERB, CHEESE = 501, 512, 517, 518, 526, 578, 510, 548
+GRAPE, GRAPE_JUICE, ORANGE, BLUE_SYRUP = 514, 533, 582, 11_624
 CANDY, STEAK, RED_HERB = 530, 11706, 507
 DRINKS = [{"item": SYRUP, "hp_below": "50%"}, {"item": RED, "hp_below": "70%"}]
 EATS = {"enabled": True, "eat_found": True}
@@ -196,8 +197,51 @@ def test_sp_food_is_for_those_whose_sp_limit_them() -> None:
     assert bite(120, CHEESE, mage) is None, "1,400 Zeny for 12 SP"
     fighter = eats(attack_skills=[{"skill": 19}])
     assert bite(60, BLUE_HERB, fighter) == BLUE_HERB and bite(150, BLUE_HERB, fighter) is None
-    assert bite(60, STRAWBERRY, fighter) is None, "it strikes on by hand, and a shop pays 100"
+    assert bite(60, CHEESE, fighter) is None
     assert bite(60, BLUE_HERB, eats()) is None, "no skill that costs SP"
+
+
+@pytest.mark.parametrize("item", [STRAWBERRY, GRAPE, GRAPE_JUICE, ORANGE, HONEY])
+def test_who_strikes_by_hand_eats_what_is_cheap_for_sp_too(item: int) -> None:
+    """The player saw a hunter sell its strawberries for 100 Zeny each and go on without SP."""
+    bolt = SkillState(19, 5, SkillTarget.ENEMY, sp_cost=20)
+
+    def bite(zeny: int = 300_000, sp: int = 60, **potions: Any) -> int | None:
+        plan = eats({"potions": {**EATS, **potions}, "sell_others_below_zeny": 30_000}, attack_skills=[{"skill": 19}])
+        return used(look(own(1_000, sp=sp, max_sp=300, zeny=zeny), snack(item), settings=plan, skills=(bolt,)))
+
+    assert bite() == item and bite(sp=150) is None
+    assert bite(zeny=29_000) is None, "with so little money it is sold"
+    assert bite(sp_zeny=[10, 2]) is None and bite(sp_zeny=[10, 0]) is None, "as the player wants it"
+
+
+def test_a_syrup_for_sp_is_opened_in_a_fight_by_who_can_strike_on_by_hand() -> None:
+    """One is 7,000 Zeny: not for the way to town. A mage has to have SP before the next monster comes."""
+    bolt = SkillState(19, 5, SkillTarget.ENEMY, sp_cost=20)
+    line = {"recovery_items": [{"item": BLUE_SYRUP, "sp_below": "20%"}]}
+
+    def drunk(source: str, *on_us: str, **config: Any) -> int | None:
+        plan = replace(eats(**line, **config), sources={"config.recovery_items.0": SourceRef(source, 3)})
+        us = {"on_us": frozenset(on_us)} if on_us else {}
+        return used(look(own(1_000, sp=30, max_sp=300), stack(BLUE_SYRUP, 5), settings=plan, skills=(bolt,), **us))
+
+    shipped, fighter = "presets/control/config.yaml", {"attack_skills": [{"skill": 19}]}
+    assert drunk(shipped, **fighter) is None and drunk(shipped, "m:1", **fighter) == BLUE_SYRUP
+    assert drunk("設定.yaml", **fighter) == BLUE_SYRUP, "as the player has written it"
+    assert drunk(shipped, **BOLT) == BLUE_SYRUP
+
+
+def test_what_is_only_worth_its_sp_is_not_eaten_for_hp() -> None:
+    """Honey for 250 Zeny heals 85 HP: with all SP there a potion for 10 does that."""
+    bolt = SkillState(19, 5, SkillTarget.ENEMY, sp_cost=20)
+    fighter = eats(attack_skills=[{"skill": 19}])
+
+    def bite(sp: int, *bag: BagItem) -> int | None:
+        return used(look(own(600, sp=sp, max_sp=300), *bag, settings=fighter, skills=(bolt,)))
+
+    assert bite(300, snack(HONEY), stack(RED, 5)) == RED
+    assert bite(300, snack(HONEY), snack(APPLE)) == APPLE
+    assert bite(60, snack(HONEY), stack(RED, 5)) == HONEY, "good for both"
 
 
 def test_the_word_of_the_player_goes_first() -> None:

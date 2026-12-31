@@ -261,7 +261,7 @@ void HostCore::revoke_lease(const std::string& reason) {
     const auto holder = std::exchange(lease_.plugin, {});
     ++control_epoch_;
     cancel_unsent(holder, "LeaseLost");
-    if (game_) game_->stop_automation();
+    if (game_) game_->stop_automation(reason != "takeover");
     tell_all("ControlChanged", Json(Json::Object{{"controlEpoch", control_epoch_}, {"reason", reason}}));
     log("plugin " + holder + ": control ended (" + reason + ")");
 }
@@ -296,7 +296,7 @@ void HostCore::emergency_stop() {
     revoke_lease("emergency");
     for (auto& p : plugins_) demote(p, "emergency");
     setup_.allow_active.clear(); // a plugin that asks again must not get the yes given before the game
-    if (game_) game_->stop_automation(); // also what was left without a lease
+    if (game_) game_->stop_automation(true); // also what was left without a lease
     report_changed();
 }
 

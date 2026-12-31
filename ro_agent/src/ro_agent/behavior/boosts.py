@@ -8,6 +8,7 @@ from collections.abc import Iterator
 from ro_agent.behavior.job_quest import progress
 from ro_agent.behavior.memory import Memory
 from ro_agent.behavior.situation import Outcome, Situation
+from ro_agent.behavior.town import food
 from ro_agent.behavior.town.state import count
 from ro_agent.engine.types import ActionKind, Intent
 from ro_agent.rules.boost_table import FASTER, SPEED, SYRUP, SYRUP_LEVEL, Boost
@@ -44,8 +45,8 @@ def to_carry(s: Situation, zeny: int) -> Iterator[tuple[int, str, int]]:
     """Item, name and how many to set out with. ``zeny``: all that may be spent."""
     if not _on(s):
         return
-    share = 0 if progress.saving(s) else zeny * s.profile.settings.items.boosts.zeny_pct // 100
     settings = s.profile.settings.items.boosts
+    share, syrups = 0 if progress.saving(s) else zeny * settings.zeny_pct // 100, settings.syrups
     if not s.needs_sp or _by_line(s) & SPEED.keys():
         # With magic alone nothing is faster for it.
         best = True
@@ -57,11 +58,13 @@ def to_carry(s: Situation, zeny: int) -> Iterator[tuple[int, str, int]]:
             more = 0 if price is None or not best else min(max(0, settings.carry - there), share // price)
             if there or more:
                 yield item_id, NAMES[item_id], there + more
-                best = False
-        return
+                share, best = share - more * (price or 0), False
+        syrups = settings.syrups_by_hand
+        if not s.needs_sp and not (syrups and food.spends_sp(s)):
+            return
     price, there = _price(s, SYRUP), count(s.frame.bag, SYRUP)
     old_enough = (s.me.base_level or 0) >= SYRUP_LEVEL
-    more = 0 if price is None or not old_enough else min(max(0, settings.syrups - there), share // price)
+    more = 0 if price is None or not old_enough else min(max(0, syrups - there), share // price)
     if there or more:
         yield SYRUP, NAMES[SYRUP], there + more
 

@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Builds what ro-agent knows about storing and selling from ro_agent/loot/groups.yaml, which is written by hand:
 
-  ro_agent/src/ro_agent/rules/keep_table.py   groups of items that a plan can name, such as "@精煉材料"
-  ro_agent/presets/keep_list.txt              the same for players, becomes 範本/存賣清單.txt
+  ro_agent/src/ro_agent/rules/tables/keep.json   groups of items that a plan can name, such as "@精煉材料"
+  ro_agent/presets/keep_list.txt                 the same for players, becomes 範本/存賣清單.txt
 
   python tools/datagen/build_agent_keep.py --rathena upstream/rathena --tables dist/data/tables
   python tools/datagen/build_agent_keep.py --rathena upstream/rathena --tables dist/data/tables --check
@@ -17,7 +17,6 @@ from __future__ import annotations
 import argparse
 import re
 import sys
-import textwrap
 from collections.abc import Iterator, Mapping
 from dataclasses import dataclass
 from pathlib import Path
@@ -25,12 +24,12 @@ from typing import Any
 
 import yaml
 from agent_items import items, numbers, pays
-from agent_stamps import finish, watch
-from build_agent_bows import ROOT
+from agent_stamps import ROOT, finish, watch
+from agent_tables import TABLES, table
 from rank_hunting_spots import body
 
 SOURCE = ROOT / "ro_agent" / "loot" / "groups.yaml"
-TABLE = ROOT / "ro_agent" / "src" / "ro_agent" / "rules" / "keep_table.py"
+KEEP = TABLES / "keep.json"
 LIST = ROOT / "ro_agent" / "presets" / "keep_list.txt"
 NAME = re.compile(r"[\u4e00-\u9fff]{2,6}")
 ITEM = re.compile(r"(.+) #(\d+)")
@@ -142,59 +141,16 @@ def sources(source: Path, rathena: Path) -> Iterator[str]:
                     yield f"{name}: there is no {text}"
 
 
-def table(groups: list[Group]) -> str:
-    rows = "\n".join(
-        f"{group.name}\n" + _lines(" ".join(f"{item.number}:{item.most}" for item in group.items)) for group in groups
+def grouped(groups: list[Group]) -> str:
+    return table(
+        __file__,
+        {
+            "groups": {group.name: {item.number: item.most for item in group.items} for group in groups},
+            "about": {group.name: group.about for group in groups},
+            "store": [group.name for group in groups if group.store],
+            "sell": [group.name for group in groups if not group.store],
+        },
     )
-    about = "\n".join(f'    "{group.name}": "{group.about}",' for group in groups)
-    return f'''"""Made by tools/datagen/build_agent_keep.py from loot/groups.yaml. Not to be changed by hand."""
-
-from __future__ import annotations
-
-from collections.abc import Iterator, Mapping
-
-
-def _groups(text: str) -> Iterator[tuple[str, dict[int, int]]]:
-    """A line with the name, then lines of id:amount."""
-    name, items = "", dict[int, int]()
-    for word in text.split():
-        number, colon, most = word.partition(":")
-        if colon:
-            items[int(number)] = int(most)
-        else:
-            if name:
-                yield name, items
-            name, items = word, {{}}
-    yield name, items
-
-
-# Group, as a plan names it with an @ before it, to item id to how many are worth keeping when it is stored (0: all).
-# An item is in one group only. Cards are in none.
-GROUPS: Mapping[str, Mapping[int, int]] = dict(
-    _groups("""
-{rows}
-""")
-)
-# What it is, and why it is kept or sold.
-ABOUT: Mapping[str, str] = {{
-{about}
-}}
-# What becomes of them when the plan says nothing.
-STORE: tuple[str, ...] = (
-{_names(group for group in groups if group.store)}
-)
-SELL: tuple[str, ...] = (
-{_names(group for group in groups if not group.store)}
-)
-'''
-
-
-def _names(groups: Iterator[Group]) -> str:
-    return "\n".join(f'    "{group.name}",' for group in groups)
-
-
-def _lines(text: str) -> str:
-    return textwrap.fill(text, 116, break_on_hyphens=False)
 
 
 def listing(groups: list[Group], pays: Mapping[int, int]) -> str:
@@ -222,7 +178,7 @@ def main() -> int:
     if wrong := [*check(groups, known), *sources(SOURCE, args.rathena)]:
         print("\n".join(f"wrong: {line}" for line in wrong), file=sys.stderr)
         return 1
-    files = {TABLE: table(groups), LIST: listing(groups, known.pays)}
+    files = {KEEP: grouped(groups), LIST: listing(groups, known.pays)}
     done = "\n".join(f"{'store' if group.store else 'sell '} {group.name} {len(group.items)}" for group in groups)
     return finish(files, args.rathena, args.check, done)
 
